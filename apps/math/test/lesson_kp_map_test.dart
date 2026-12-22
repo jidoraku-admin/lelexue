@@ -1,0 +1,157 @@
+// MA-68 紧扣教材：每课教材知识点清单（docs/data/math-g3a-lesson-kp-map.json）覆盖校验。
+// 1) catalog 每课的每个产品知识点必须在清单里：要么列入 points，要么列入 outOfScope
+//    （超纲，须写移出行），不在清单里即报超纲；
+// 2) points：页码非空，且与 math-g3-unit0N-knowledge-points.json 一致；
+//    学页有对应要点（learn/unitNN.json 本课 keypoints 屏），练习有对应题（题库或应用题）；
+// 3) gaps（教材有、产品没有）与 outOfScope 必须写明对应的 WBS 行。
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+const _mapPath = '../../docs/data/math-g3a-lesson-kp-map.json';
+const _base = 'assets/pep/g3a';
+
+Map<String, dynamic> _json(String path) =>
+    jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
+
+String _p(int u) => u.toString().padLeft(2, '0');
+
+Set<String> _itemKps(String path) {
+  final s = <String>{};
+  for (final i in _json(path)['items'] as List) {
+    if (i.containsKey('knowledgePoint')) {
+      s.add(i['knowledgePoint'] as String);
+    }
+    if (i.containsKey('knowledgePoints')) {
+      s.addAll((i['knowledgePoints'] as List).cast<String>());
+    }
+  }
+  return s;
+}
+
+void main() {
+  final map = _json(_mapPath);
+  final catalog = _json('$_base/catalog.json');
+  final rowRe = RegExp(r'^MA-\d+$');
+
+  test('清单覆盖 7 单元 40 课，课号、课名与 catalog 一致', () {
+    final mu = map['units'] as List;
+    final cu = catalog['units'] as List;
+    expect(mu.length, cu.length);
+    var total = 0;
+    for (var i = 0; i < cu.length; i++) {
+      expect(mu[i]['unit'], cu[i]['no']);
+      final ml = mu[i]['lessons'] as List;
+      final cl = cu[i]['lessons'] as List;
+      expect(ml.length, cl.length, reason: '第 ${cu[i]['no']} 单元课数');
+      for (var j = 0; j < cl.length; j++) {
+        expect(ml[j]['lesson'], cl[j]['no']);
+        expect(ml[j]['title'], cl[j]['title']);
+        total++;
+      }
+    }
+    expect(total, 40);
+  });
+
+  test('catalog 每课每个产品知识点都在清单内，不在清单内即超纲', () {
+    final cu = catalog['units'] as List;
+    final mu = map['units'] as List;
+    for (var i = 0; i < cu.length; i++) {
+      final u = cu[i]['no'] as int;
+      final cl = cu[i]['lessons'] as List;
+      final ml = mu[i]['lessons'] as List;
+      for (var j = 0; j < cl.length; j++) {
+        final listed = <String>[
+          for (final p in ml[j]['points'] as List) p['kp'] as String,
+          for (final o in ml[j]['outOfScope'] as List) o['kp'] as String,
+        ];
+        final expected = [
+          for (final k in (cl[j]['kps'] as List))
+            'math.g3.v1.u${_p(u)}.$k',
+        ];
+        expect(listed.toSet(), expected.toSet(),
+            reason: '第 $u 单元第 ${j + 1} 课：产品知识点与清单不一致（超纲或漏列）');
+        expect(listed.length, expected.length, reason: '知识点重复列入');
+      }
+    }
+  });
+
+  test('每个对得上教材的知识点：页码一致，学页有要点，练习有题', () {
+    final mu = map['units'] as List;
+    for (final u in mu) {
+      final n = u['unit'] as int;
+      final doc = _json('../../docs/data/math-g3-unit${_p(n)}-knowledge-points.json');
+      final pages = <String, String>{};
+      for (final kp in (doc['units'] as Map).values.first as List) {
+        final pg = kp['pages'] ?? '';
+        pages[kp['id'] as String] = pg is List ? pg.join('、') : pg as String;
+      }
+      final learn = _json('$_base/learn/unit${_p(n)}.json');
+      final cu = (catalog['units'] as List).firstWhere((c) => c['no'] == n);
+      final kps = <String>{
+        ..._itemKps(cu['dataFile'].toString().replaceFirst('assets/', 'assets/')),
+        ..._itemKps(cu['applyDataFile'] as String),
+      };
+      for (final les in u['lessons'] as List) {
+        for (final p in les['points'] as List) {
+          final id = p['kp'] as String;
+          final where = '$id（第 $n 单元第 ${les['lesson']} 课）';
+          expect((p['pages'] as String).isNotEmpty, true, reason: '$where 缺页码');
+          expect(p['pages'], pages[id], reason: '$where 页码与知识点清单不一致');
+          expect(kps.contains(id), true, reason: '$where 练习没有题');
+          final ref = p['learn'] as Map;
+          final lesson = (learn['lessons'] as List)
+              .firstWhere((l) => l['lessonId'] == ref['lessonId']);
+          final screen = (lesson['screens'] as List)
+              .firstWhere((s) => s['type'] == 'keypoints');
+          final kpts = screen['keyPoints'] as List;
+          final idx = (ref['keyPoints'] as List).cast<int>();
+          expect(idx.isNotEmpty, true, reason: '$where 学页没有对应要点');
+          for (final k in idx) {
+            expect(k >= 0 && k < kpts.length, true, reason: '$where 要点序号越界');
+          }
+        }
+      }
+    }
+  });
+
+  test('缺口与超纲项都写明对应 WBS 行', () {
+    var gaps = 0;
+    var oos = 0;
+    for (final u in map['units'] as List) {
+      for (final les in u['lessons'] as List) {
+        for (final g in les['gaps'] as List) {
+          expect(rowRe.hasMatch(g['fixRow'] as String), true, reason: '${g['ref']} 缺补行');
+          expect((g['pages'] as String).isNotEmpty, true);
+          gaps++;
+        }
+        for (final o in les['outOfScope'] as List) {
+          expect(rowRe.hasMatch(o['removeRow'] as String), true, reason: '${o['kp']} 缺移出行');
+          oos++;
+        }
+      }
+    }
+    // 当前基线：缺口由 MA-70/MA-72 补，超纲由 MA-69 移出；补完后这里应降到 0。
+    expect(gaps, greaterThan(0));
+    expect(oos, 2);
+  });
+
+  test('教材页码在 1–103 之内', () {
+    final re = RegExp(r'\d+');
+    for (final u in map['units'] as List) {
+      for (final les in u['lessons'] as List) {
+        final all = [
+          for (final p in les['points'] as List) p['pages'] as String,
+          for (final g in les['gaps'] as List) g['pages'] as String,
+        ];
+        for (final s in all) {
+          for (final m in re.allMatches(s)) {
+            final v = int.parse(m.group(0)!);
+            expect(v >= 1 && v <= 103, true, reason: '页码 $v 越界');
+          }
+        }
+      }
+    }
+  });
+}
