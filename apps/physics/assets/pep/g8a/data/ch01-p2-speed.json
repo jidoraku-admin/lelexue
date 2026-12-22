@@ -64,7 +64,7 @@
     {
       "id": "physics.g8.v1.u01.i205", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
       "knowledgePoints": ["physics.g8.v1.u01.k002"], "itemType": "physics.speed_value", "level": 1, "difficulty": 2,
-      "stem": { "text": "灯灯：赛车在赛道上跑完 100 m，停表显示 8.0 s，赛车的平均速度是多少？" },
+      "stem": { "text": "灯灯：赛车在赛道上跑完 100 m，秒表显示 8.0 s，赛车的平均速度是多少？" },
       "answer": { "kind": "text", "accepted": ["12.5 m/s"] },
       "params": { "distanceM": 100.0, "timeS": 8.0 },
       "explanation": { "text": "平均速度 v = s ÷ t = 100 m ÷ 8.0 s = 12.5 m/s。" },

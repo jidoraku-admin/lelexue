@@ -99,14 +99,14 @@
         {
           "state": "A3-S0",
           "seconds": 6,
-          "scene": "斜面顶端小车，停表归零",
+          "scene": "斜面顶端小车，秒表归零",
           "subtitle": "现在量时间。",
           "lamp": "idle"
         },
         {
           "state": "A3-S1",
           "seconds": 16,
-          "scene": "小车下滑，停表读数 3.0 s",
+          "scene": "小车下滑，秒表读数 3.0 s",
           "subtitle": "松手时开始计时，到底端停止。用时 3.0 秒。",
           "lamp": "idle"
         },
