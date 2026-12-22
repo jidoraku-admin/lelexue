@@ -1,6 +1,6 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart'
-    show Color, Icon, IconData, Icons, Widget;
+    show Center, Color, Icon, IconData, Icons, SizedBox, Widget;
 
 import '../domain/learn_content.dart';
 
@@ -145,5 +145,17 @@ String? wordIllustration(String en) {
 Widget wordPicture(String en, {required double size, Color? color}) {
   final asset = wordIllustration(en);
   if (asset == null) return Icon(wordIcon(en), size: size, color: color);
-  return SvgPicture.asset(asset, width: size, height: size);
+  // 插画加载失败时退回通用图标，题干卡片不留空白（EN-T-324）。
+  Widget icon() => Icon(wordIcon(en), size: size, color: color);
+  return SvgPicture.asset(
+    asset,
+    width: size,
+    height: size,
+    placeholderBuilder: (_) => SizedBox(
+      width: size,
+      height: size,
+      child: Center(child: icon()),
+    ),
+    errorBuilder: (_, _, _) => icon(),
+  );
 }
