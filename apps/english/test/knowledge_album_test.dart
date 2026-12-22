@@ -42,6 +42,9 @@ void main() {
     expect(find.text('卡册 0/3'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey<String>('learn-1')));
     await tester.pumpAndSettle();
+    // EN-T-322：从头学先出讲解页，点「学会了」再进分屏学习。
+    await tester.tap(find.text('学会了'));
+    await tester.pumpAndSettle();
     expect(find.byType(LearnFlowPage), findsOneWidget);
     await tester.tap(find.byKey(const Key('learn-skip')));
     await tester.pumpAndSettle();
