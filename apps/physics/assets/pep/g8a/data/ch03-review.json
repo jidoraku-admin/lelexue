@@ -1620,6 +1620,276 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i837",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列关于蒸发的说法，正确的是？"
+   },
+   "options": [
+    {
+     "text": "任何温度下都能发生，只在液体表面进行"
+    },
+    {
+     "text": "只在 100 ℃ 时发生"
+    },
+    {
+     "text": "在液体内部和表面同时发生"
+    },
+    {
+     "text": "必须吸收外界热量并剧烈冒泡"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "蒸发在任何温度下都能发生，只发生在液体表面；沸腾才在内部和表面同时剧烈汽化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i838",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：夏天在手背上擦酒精会觉得凉，这是因为？"
+   },
+   "options": [
+    {
+     "text": "酒精蒸发吸热"
+    },
+    {
+     "text": "酒精凝固放热"
+    },
+    {
+     "text": "酒精液化放热"
+    },
+    {
+     "text": "酒精本身温度很低"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "蒸发要从周围物体吸收热量，所以有致冷作用。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i839",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：被 100 ℃ 水蒸气烫伤往往比被 100 ℃ 开水烫伤更严重，主要原因是？"
+   },
+   "options": [
+    {
+     "text": "水蒸气液化时要放出大量热"
+    },
+    {
+     "text": "水蒸气温度更高"
+    },
+    {
+     "text": "水蒸气比开水重"
+    },
+    {
+     "text": "水蒸气会蒸发吸热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "水蒸气遇到皮肤液化成水，液化放热，再加上热水的热量，所以更严重。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i840",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：揭开正在蒸东西的锅盖时，更安全的做法是？"
+   },
+   "options": [
+    {
+     "text": "避开冒出的蒸汽，让锅盖口朝向远离自己的方向"
+    },
+    {
+     "text": "脸正对锅盖快速掀开"
+    },
+    {
+     "text": "用湿手直接抓锅盖"
+    },
+    {
+     "text": "不用任何防护"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "锅内水蒸气遇冷会液化放热，打开时要避让蒸汽，防止烫伤。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i841",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列做法能加快蒸发的是？"
+   },
+   "options": [
+    {
+     "text": "把湿衣服摊开放在通风处晒"
+    },
+    {
+     "text": "把湿衣服团成一团"
+    },
+    {
+     "text": "把水盖上盖子"
+    },
+    {
+     "text": "把水放进冰箱"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "提高温度、增大液体表面积、加快液面空气流动都能加快蒸发。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i842",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：烧开水时壶嘴上方的“白气”是怎样形成的？"
+   },
+   "options": [
+    {
+     "text": "水蒸气遇冷液化成小水珠"
+    },
+    {
+     "text": "水直接升华"
+    },
+    {
+     "text": "空气凝固"
+    },
+    {
+     "text": "水蒸气本身是白色的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "白气是水蒸气遇冷液化成的小水珠，水蒸气本身看不见。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
