@@ -101,7 +101,17 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
             ),
           ),
           const SizedBox(height: 8),
-          Expanded(child: SingleChildScrollView(child: _body(context))),
+          Expanded(
+            // 内容较短时在可用高度内垂直居中，避免下半屏整块空白。
+            child: LayoutBuilder(
+              builder: (context, c) => SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: c.maxHeight),
+                  child: Center(child: _body(context)),
+                ),
+              ),
+            ),
+          ),
           Row(
             children: [
               LxButton.secondary(
