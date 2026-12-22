@@ -1,0 +1,73 @@
+{
+  "texts": {
+    "title": "{realm} · 书院考场",
+    "progress": "第 {n} / {total} 题",
+    "hit": "答对了，{examiner}接招，你出了一招。",
+    "miss": "这一式还要再练练。{explanation}",
+    "next": "下一题",
+    "result": "查看结果",
+    "passed": "通过考场！你出招 {hits} / {total} 次，过关要 {pass} 次。",
+    "retry": "再来一次（出招 {hits} / {total}，过关要 {pass} 次，已得的不会丢）",
+    "weakTitle": "回去温习这几式：",
+    "weakItem": "第 {n} 式",
+    "review": "去温习",
+    "close": "离开考场",
+    "loadError": "考场暂时打不开，请稍后再试。"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "examiner": "格物院先生",
+      "realmName": "寻物境",
+      "bossBank": "ch01-boss.json",
+      "reviewBank": "ch01-review.json",
+      "hp": 8,
+      "passDamage": 6
+    },
+    {
+      "chapter": 2,
+      "examiner": "格物院先生",
+      "realmName": "闻声境",
+      "bossBank": "ch02-boss.json",
+      "reviewBank": "ch02-review.json",
+      "hp": 8,
+      "passDamage": 6
+    },
+    {
+      "chapter": 3,
+      "examiner": "格物院先生",
+      "realmName": "寒暖境",
+      "bossBank": "ch03-boss.json",
+      "reviewBank": "ch03-review.json",
+      "hp": 8,
+      "passDamage": 6
+    },
+    {
+      "chapter": 4,
+      "examiner": "格物院先生",
+      "realmName": "观光境",
+      "bossBank": "ch04-boss.json",
+      "reviewBank": "ch04-review.json",
+      "hp": 9,
+      "passDamage": 7
+    },
+    {
+      "chapter": 5,
+      "examiner": "格物院先生",
+      "realmName": "明镜境",
+      "bossBank": "ch05-boss.json",
+      "reviewBank": "ch05-review.json",
+      "hp": 9,
+      "passDamage": 7
+    },
+    {
+      "chapter": 6,
+      "examiner": "格物院先生",
+      "realmName": "衡物境",
+      "bossBank": "ch06-boss.json",
+      "reviewBank": "ch06-review.json",
+      "hp": 8,
+      "passDamage": 6
+    }
+  ]
+}

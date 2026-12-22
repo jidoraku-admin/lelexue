@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "format": "期末闯关地图 v1：每个候选小关引用前六单元已有玩法与题范围，不复制题",
+    "note": "MA-61 R7 期末地图；原创；status=draft"
+  },
+  "stageCount": 4,
+  "candidates": [
+    {"id": "map-u01-occlusion", "play": "occlusion", "knowledgePoint": "math.g3.v1.u01.k005", "itemFrom": 0, "itemTo": 5},
+    {"id": "map-u01-net", "play": "net", "knowledgePoint": "math.g3.v1.u01.k006", "itemFrom": 0, "itemTo": 5},
+    {"id": "map-u02-expr", "play": "expr", "knowledgePoint": "math.g3.v1.u02.k001", "itemFrom": 0, "itemTo": 5},
+    {"id": "map-u03-ruler", "play": "ruler", "knowledgePoint": "math.g3.v1.u03.k005", "itemFrom": 0, "itemTo": 5},
+    {"id": "map-u04-place-value", "play": "placeValue", "knowledgePoint": "math.g3.v1.u04.k001", "itemFrom": 0, "itemTo": 5},
+    {"id": "map-u05-find-angle", "play": "findAngle", "knowledgePoint": "math.g3.v1.u05.k006", "itemFrom": 0, "itemTo": 5},
+    {"id": "map-u06-fraction-ops", "play": "fractionOps", "knowledgePoint": "math.g3.v1.u06.k005", "itemFrom": 0, "itemTo": 5}
+  ]
+}
