@@ -12,7 +12,7 @@ const _texts = '"texts":{"simPlaceholder":"占位说明","simLoadFailed":"失败
 String _reg(String entries, {String texts = _texts}) =>
     '{$texts,"entries":[$entries]}';
 
-String _e(String id, {String kind = 'ch03_melting'}) =>
+String _e(String id, {String kind = 'ch03_boiling'}) =>
     '{"simId":"$id","pageKind":"$kind","dataFile":"x.json","placeholder":true}';
 
 Set<String> _allSimIds() {
@@ -42,7 +42,7 @@ void main() {
         expect(e.placeholder, isTrue, reason: e.simId);
       }
     }
-    expect(reg.entries.where((e) => e.placeholder).length, lessThanOrEqualTo(22));
+    expect(reg.entries.where((e) => e.placeholder).length, lessThanOrEqualTo(20));
   });
 
   test('解析：缺字段、重复 simId、未知 pageKind、缺文案键都抛 FormatException', () {

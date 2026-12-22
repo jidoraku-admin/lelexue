@@ -56,13 +56,13 @@
    "simId": "ch03_melting_observation",
    "pageKind": "ch03_melting",
    "dataFile": "ch03-melting-observation.json",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "simId": "ch03_sublimation",
    "pageKind": "ch03_melting",
    "dataFile": "ch03-sublimation-concept.json",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "simId": "ch03_thermometer",

@@ -13,7 +13,11 @@ class Ch03MeltingObservationPage extends StatefulWidget {
     required this.curve,
     required this.ui,
     this.onCompared,
+    this.embedded = false,
   });
+
+  /// 学习屏只读嵌入：不带 Scaffold，对照结果不回调（不判星、不记掌握）。
+  final bool embedded;
 
   final MeltCurve curve;
 
@@ -41,12 +45,22 @@ class _Ch03MeltingObservationPageState
   @override
   Widget build(BuildContext context) {
     final c = widget.curve;
+    final body = _buildBody(context, c);
+    if (widget.embedded) return body;
     return LessonScaffold(
       subject: 'physics',
       title: '${PhysicsCatalog.current.unit(3).title}$hubTitleJoiner${PhysicsCatalog.current.unit(3).lessons[1].title}${_t('observeSuffix')}',
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
-      body: ListView(
+      body: body,
+    );
+  }
+
+  Widget _buildBody(BuildContext context, MeltCurve c) {
+    {
+      return ListView(
+        shrinkWrap: widget.embedded,
+        physics: widget.embedded ? const NeverScrollableScrollPhysics() : null,
         padding: const EdgeInsets.all(16),
         children: [
           Text(_t('promptTemplate').replaceAll('{substance}', c.substance)),
@@ -98,9 +112,11 @@ class _Ch03MeltingObservationPageState
               onPressed: _seenAll && !_compared
                   ? () {
                       setState(() => _compared = true);
-                      widget.onCompared?.call(
-                        isMeltPredictionCorrect(_prediction!, c),
-                      );
+                      if (!widget.embedded) {
+                        widget.onCompared?.call(
+                          isMeltPredictionCorrect(_prediction!, c),
+                        );
+                      }
                     }
                   : null,
               label: _t('compare'),
@@ -111,8 +127,8 @@ class _Ch03MeltingObservationPageState
             ],
           ],
         ],
-      ),
-    );
+      );
+    }
   }
 }
 
