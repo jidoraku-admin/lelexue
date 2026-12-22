@@ -1170,6 +1170,141 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i851",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：一块冰熔化成水，再被宇航员带到太空。它的质量怎样变化？"
+   },
+   "options": [
+    {
+     "text": "不变"
+    },
+    {
+     "text": "熔化后变小"
+    },
+    {
+     "text": "到太空后变小"
+    },
+    {
+     "text": "先变大后变小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "质量是物体本身的属性，不随形状、状态（熔化）、位置（太空）改变，所以质量不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1 节（质量不随形状、物态、位置改变）（概括，不入库原文）。PH-IN-54 补漏；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i852",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：查密度表知铝的密度是 2.7×10³ kg/m³。一块实心铝块的体积是 2 m³，质量是多少？"
+   },
+   "options": [
+    {
+     "text": "5.4×10³ kg"
+    },
+    {
+     "text": "1.35×10³ kg"
+    },
+    {
+     "text": "2.7×10³ kg"
+    },
+    {
+     "text": "5.4 kg"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "先从密度表查出铝的密度，再用 m = ρV = 2.7×10³ kg/m³ × 2 m³ = 5.4×10³ kg。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 2 节（密度表的使用）（概括，不入库原文）。PH-IN-54 补漏；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i853",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：查表得水的密度 1.0×10³ kg/m³、冰的密度 0.9×10³ kg/m³。体积 1 m³ 的冰和 1 m³ 的水，哪个质量大？"
+   },
+   "options": [
+    {
+     "text": "水"
+    },
+    {
+     "text": "冰"
+    },
+    {
+     "text": "一样大"
+    },
+    {
+     "text": "无法比较"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "体积相同，密度大的质量大。水的密度大于冰，所以 1 m³ 的水质量更大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 2 节（密度表的使用）（概括，不入库原文）。PH-IN-54 补漏；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
