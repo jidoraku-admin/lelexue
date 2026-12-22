@@ -62,7 +62,9 @@
     "english.g3.pep.u03.k002",
     "english.g3.pep.u03.k003",
     "english.g3.pep.u03.k004",
-    "english.g3.pep.u03.k005"
+    "english.g3.pep.u03.k005",
+    "english.g3.pep.u03.k006",
+    "english.g3.pep.u03.k007"
    ]
   },
   {
@@ -95,7 +97,8 @@
    "kps": [
     "english.g3.pep.u05.k001",
     "english.g3.pep.u05.k002",
-    "english.g3.pep.u05.k003"
+    "english.g3.pep.u05.k003",
+    "english.g3.pep.u05.k005"
    ]
   },
   {
