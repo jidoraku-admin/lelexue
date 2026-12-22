@@ -305,7 +305,11 @@
           "label": "第四章 观测：光的折射（先预测再拖拽光路）"
         },
         {
-          "type": "levels"
+          "type": "page",
+          "page": "t2_light_path",
+          "lesson": 5,
+          "label": "光路台：光的色散与反射、平面镜应用",
+          "key": "entry-ch04-light-path"
         }
       ],
       "review": {
