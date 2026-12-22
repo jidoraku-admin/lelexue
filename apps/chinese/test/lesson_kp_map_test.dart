@@ -109,13 +109,10 @@ void main() {
     expect(total, greaterThan(60));
   });
 
-  test('已知错字仍记录在缺口里（CH-93 修正后同步更新本断言）', () {
+  test('CH-93-a 错字已更正：缺口里不再有产品多出的错字', () {
     String card(String k) => (lessons[k]!['gaps'] as Map)['cardNotInTextbook'] as String;
-    expect(card('8'), '解');
-    expect(card('10'), '呜');
-    expect(card('12'), '晴嗝');
-    expect(card('18'), '含');
-    expect(card('22'), '贝萝');
-    expect(card('26'), '债');
+    for (final k in ['8', '10', '12', '18', '22', '26']) {
+      expect(card(k), '', reason: '第$k课');
+    }
   });
 }
