@@ -1,6 +1,8 @@
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/slices/learn/review_appendix_page.dart';
 import 'package:lelexue_chemistry/content/appendix_review_loader.dart';
 
 // C-IN-46：附录Ⅰ 仪器图鉴与第 5–7 单元整理与提升复盘数据校验（测试运行目录为 apps/chemistry）。
@@ -36,5 +38,23 @@ void main() {
         expect(n.summary, isNotEmpty);
       }
     }
+  });
+
+  testWidgets('复习与提高页：显示单元复盘与仪器图鉴卡', (tester) async {
+    final reviews = parseUnitReviews(
+      File('assets/rj/g9a/data/chemistry_unit_reviews.json').readAsStringSync(),
+    );
+    final ins = parseAppendixInstruments(
+      File(
+        'assets/rj/g9a/data/chemistry_appendix_instruments.json',
+      ).readAsStringSync(),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ReviewAppendixPage(reviews: reviews, instruments: ins),
+      ),
+    );
+    expect(find.byKey(const Key('review-unit-5')), findsOneWidget);
+    expect(find.text('仪器图鉴'), findsOneWidget);
   });
 }
