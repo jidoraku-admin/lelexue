@@ -13,7 +13,7 @@ void main() {
       File('assets/pep/g8a/data/ch02-sound-application.json').readAsStringSync(),
     );
     expect(level.id, 'ch02-sound-application');
-    expect(level.questions.length, 10);
+    expect(level.questions.length, 18); // PH-IN-51 补 8 题
     for (final q in level.questions) {
       for (var i = 0; i < q.options.length; i++) {
         expect(q.judge(i), i == q.correctIndex, reason: q.prompt);
@@ -38,7 +38,7 @@ void main() {
       expect(qs.where((q) => q['lesson'] == l).length, greaterThanOrEqualTo(5));
     }
     expect(
-        qs.every((q) => ['ch02-l3', 'ch02-l4'].contains(q['lesson'])), isTrue);
+        qs.every((q) => ['ch02-l1', 'ch02-l2', 'ch02-l3', 'ch02-l4'].contains(q['lesson'])), isTrue);
     expect(qs.map((q) => q['prompt']).toSet().length, qs.length);
   });
 }

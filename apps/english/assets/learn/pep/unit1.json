@@ -87,7 +87,7 @@
         {"type": "scene", "text": "朋友之间不只打招呼，还要做好朋友该做的小事。灯灯学了四个好习惯。"},
         {"type": "vocab", "text": "I smile 是我微笑，I listen 是我认真听。好朋友笑脸迎人，也愿意听别人说话。", "words": ["smile", "listen"]},
         {"type": "vocab", "text": "I help 是我帮忙，I share 是我分享。有人需要就帮一把，有好东西就一起用。", "words": ["help", "share"]},
-        {"type": "pattern", "text": "chant 里有一问一答：Am I a good friend? 好朋友会 smile、listen、help、share，所以答 Yes, I am.", "words": ["smile", "listen"]},
+        {"type": "pattern", "text": "chant 里有一问一答：Am I a good friend? 好朋友会 smile、listen、help、share，所以答 Yes, I am. 读一读：say 是“说”，I say Hello. 是我说你好；good 是“好的”，a good friend 是好朋友。", "words": ["smile", "listen"]},
         {"type": "pattern", "text": "同伴遇到小麻烦：铅笔断了、橡皮没带，他会说 Oh no!（糟糕！）。你可以安慰他：It's OK.（没关系。），再说 We can share.（我们可以分享。）。别人帮了你，要说 Thank you.（谢谢）。", "words": ["share"]},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "同学没带橡皮，你把自己的借给他用，这是哪个词？", "options": ["share", "listen", "smile"], "answer": 0, "replayScreen": 2}}
       ],
