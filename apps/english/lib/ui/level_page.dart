@@ -347,10 +347,14 @@ class _LevelPageState extends State<LevelPage> {
                         size: 96,
                         color: LxColors.text,
                       ),
-                    )
-                  else
+                    ),
+                  // 配图旁始终带文字题干：图慢、缺图时题干卡片也不空白（EN-T-324）。
+                  if (_showPicture(q) && q.prompt.trim().isNotEmpty)
+                    const SizedBox(height: 12),
+                  if (q.prompt.trim().isNotEmpty || !_showPicture(q))
                     Text(
                       q.prompt,
+                      key: const ValueKey('question-prompt'),
                       style: theme.textTheme.headlineSmall,
                       textAlign: TextAlign.center,
                     ),
