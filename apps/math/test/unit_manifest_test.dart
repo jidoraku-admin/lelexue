@@ -71,7 +71,7 @@ void main() {
     );
   });
 
-  test('MA-17：第 2 岛数据与 docs/data 同源，66 题、11 个知识点各 6 题', () {
+  test('MA-17：第 2 岛数据与 docs/data 同源，72 题、11 个知识点，k004、k008 各 9 题，其余各 6 题', () {
     final asset = File('assets/pep/g3a/data/math-g3-unit02-items.json')
         .readAsStringSync();
     expect(
@@ -81,7 +81,7 @@ void main() {
     final spec = unitSpecFor(2)!;
     expect(
       parseUnit01Items(asset, allowedGames: spec.allowedGames),
-      hasLength(66),
+      hasLength(72),
     );
     final json = jsonDecode(asset) as Map<String, dynamic>;
     final perKp = <String, int>{};
@@ -90,7 +90,14 @@ void main() {
       perKp[kp] = (perKp[kp] ?? 0) + 1;
     }
     expect(perKp.length, 11);
-    expect(perKp.values.every((n) => n == 6), isTrue);
+    expect(perKp['math.g3.v1.u02.k004'], 9);
+    expect(perKp['math.g3.v1.u02.k008'], 9);
+    expect(
+      perKp.entries
+          .where((e) => !['k004', 'k008'].any(e.key.endsWith))
+          .every((e) => e.value == 6),
+      isTrue,
+    );
   });
 
   test('MA-19-3b：第 3 岛数据与 docs/data 同源，78 题、11 个知识点，k007 含估测共 12 题，k001、k008 各 9 题，其余各 6 题', () {
@@ -138,7 +145,7 @@ void main() {
     expect(find.textContaining('1 厘米里面有几个 1 毫米'), findsOneWidget);
   });
 
-  test('MA-19-4b：第 4 岛数据与 docs/data 同源，72 题、12 个知识点各 6 题', () {
+  test('MA-19-4b：第 4 岛数据与 docs/data 同源，78 题、12 个知识点，k001、k007 各 9 题，其余各 6 题', () {
     final asset = File('assets/pep/g3a/data/math-g3-unit04-items.json')
         .readAsStringSync();
     expect(
@@ -150,7 +157,7 @@ void main() {
     final spec = unitSpecFor(4)!;
     expect(
       parseUnit01Items(asset, allowedGames: spec.allowedGames),
-      hasLength(72),
+      hasLength(78),
     );
     final json = jsonDecode(asset) as Map<String, dynamic>;
     final perKp = <String, int>{};
@@ -159,7 +166,14 @@ void main() {
       perKp[kp] = (perKp[kp] ?? 0) + 1;
     }
     expect(perKp.length, 12);
-    expect(perKp.values.every((n) => n == 6), isTrue);
+    expect(perKp['math.g3.v1.u04.k001'], 9);
+    expect(perKp['math.g3.v1.u04.k007'], 9);
+    expect(
+      perKp.entries
+          .where((e) => !['k001', 'k007'].any(e.key.endsWith))
+          .every((e) => e.value == 6),
+      isTrue,
+    );
   });
 
   test('MA-19-5b：第 5 岛数据与 docs/data 同源，54 题、9 个知识点各 6 题', () {

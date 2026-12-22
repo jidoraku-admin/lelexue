@@ -24,11 +24,12 @@ void main() {
 
   test('第一章应用关：一/2、3、4 各 5 题，均有入口课', () {
     final level = _load('ch01_application.json');
-    for (final l in [2, 3, 4]) {
-      expect(level.forLesson(lessonKey(1, l)).questions.length, 5);
-    }
+    expect(level.forLesson(lessonKey(1, 2)).questions.length, 5);
+    expect(level.forLesson(lessonKey(1, 3)).questions.length, 7); // PH-IN-49
+    expect(level.forLesson(lessonKey(1, 4)).questions.length, 7); // PH-IN-49
+    expect(level.forLesson(lessonKey(1, 1)).questions.length, 8); // PH-IN-49
     expect(dataLevelLesson['ch01-application'], 2);
-    expect(lessonExtra['ch01-application'], [3, 4]);
+    expect(lessonExtra['ch01-application'], [1, 3, 4]);
   });
 
   test('尚未按课标注的题库：筛选返回全部题目，入口不会变空', () {

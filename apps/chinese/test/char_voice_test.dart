@@ -17,7 +17,7 @@ void main() {
     CharVoice.enabled = true;
   });
 
-  test('每个生字卡的字都有读音文件', () {
+  test('每个生字卡的字都有读音文件，缺的已登记为待补', () {
     final missing = <String>[];
     void walk(Object? o) {
       if (o is Map) {
@@ -44,6 +44,17 @@ void main() {
         ),
       );
     }
-    expect(missing, isEmpty);
+    // CH-93-b：缺文件的字必须都登记在 pendingVoice
+    expect(missing.toSet().difference(CharVoice.pendingVoice), isEmpty);
+    for (final c in '孵吗睛嚼舍贞笋侦睬威'.split('')) {
+      expect(CharVoice.hasVoice(c), isTrue, reason: c);
+      expect(
+        File('assets/tongbian/g3a/voice/chars/${CharVoice.fileName(c)}')
+            .existsSync(),
+        isTrue,
+        reason: c,
+      );
+    }
+    expect(CharVoice.hasVoice('绒'), isTrue);
   });
 }

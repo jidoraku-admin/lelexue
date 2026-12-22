@@ -12,7 +12,7 @@ void main() {
       File('assets/pep/g8a/data/ch01_application.json').readAsStringSync(),
     );
     expect(level.id, 'ch01-application');
-    expect(level.questions.length, 15);
+    expect(level.questions.length, 27);
     for (final q in level.questions) {
       expect(q.options.length, inInclusiveRange(3, 4), reason: q.prompt);
       for (var i = 0; i < q.options.length; i++) {
@@ -25,7 +25,7 @@ void main() {
     final level = loader.parseLevel(
       File('assets/pep/g8a/data/ch01_application.json').readAsStringSync(),
     );
-    final q = level.questions[2];
+    final q = level.questions[8 + 2]; // 前 8 题为第 1 课（PH-IN-49）
     expect(q.options[q.correctIndex], '${1800 / 300} m/s'.replaceAll('.0', ''));
   });
 

@@ -22,13 +22,13 @@
           { "id": "p3", "kind": "feed", "label": "长颈漏斗（下端伸入液面以下）", "hint": "加液仪器下端要被液体封住" },
           { "id": "p4", "kind": "feed", "label": "长颈漏斗（下端在液面以上）", "hint": "气体会从漏斗口跑掉" },
           { "id": "p5", "kind": "stopper", "label": "带导管的单孔塞", "hint": "塞子要把瓶口塞紧并引出气体" },
-          { "id": "p6", "kind": "collector", "label": "向上排空气法集气瓶", "hint": "想一想氧气的密度比空气大还是小" },
-          { "id": "p7", "kind": "collector", "label": "向下排空气法集气瓶", "hint": "氧气的密度比空气略大" }
+          { "id": "p6", "kind": "collector", "label": "排水法集气瓶（瓶中先装满水）", "hint": "氧气不易溶于水，可以用排水法收集" },
+          { "id": "p7", "kind": "collector", "label": "没有装水的空集气瓶", "hint": "排水法要先把瓶中装满水" }
         ]
       },
       "answer": { "placements": { "sl1": "p1", "sl2": "p3", "sl3": "p5", "sl4": "p6" } },
       "extra": { "layout": "free", "ordered": true, "critical": ["sl2"], "lockCorrect": false, "shuffleSeed": 7, "source": "人教版九年级上册 第二单元 实验室制氧" },
-      "explain": "加液仪器下端伸入液面以下才能封住气体；氧气密度比空气略大，可用向上排空气法收集。"
+      "explain": "加液仪器下端伸入液面以下才能封住气体；氧气不易溶于水，可用排水法收集。"
     },
     {
       "id": "chemistry.g9.v1.u02.build.002",
@@ -54,7 +54,7 @@
           { "id": "p5", "kind": "heater", "label": "酒精灯" },
           { "id": "p6", "kind": "collector", "label": "集气瓶（导管伸到瓶底）", "hint": "导管伸到瓶底才能排尽空气" },
           { "id": "p7", "kind": "collector", "label": "集气瓶（导管只到瓶口）" },
-          { "id": "p8", "kind": "support", "label": "石棉网" }
+          { "id": "p8", "kind": "support", "label": "陶土网" }
         ]
       },
       "answer": { "placements": { "sl1": "p1", "sl2": "p2", "sl3": "p4", "sl4": "p5", "sl5": "p6" } },

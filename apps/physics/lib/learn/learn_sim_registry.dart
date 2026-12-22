@@ -10,18 +10,42 @@ import '../ch02_pitch_observation_page.dart';
 import '../ch03_boiling_observation_page.dart';
 import '../ch03_melting_observation.dart';
 import '../ch03_melting_observation_page.dart';
+import '../ch04_mirror_image_observation.dart';
+import '../ch04_mirror_image_observation_page.dart';
+import '../ch04_reflection_observation.dart';
+import '../ch04_reflection_observation_page.dart';
+import '../ch04_straight_light_observation.dart';
+import '../ch04_straight_light_observation_page.dart';
 import '../core/physics_assets.dart';
 
 const Set<String> kLearnSimPageKinds = {
-  'ch01_observation', 'ch02_pitch', 'ch02_workshop', 'ch03_melting',
-  'ch03_boiling', 'ch03_workshop', 'ch04_straight', 'ch04_reflection',
-  'ch04_mirror', 'ch04_refraction', 'ch05_lens_image', 'ch05_workshop',
-  'ch06_density', 't3_gauge', 't1_frame', 'static_note',
+  'ch01_observation',
+  'ch02_pitch',
+  'ch02_workshop',
+  'ch03_melting',
+  'ch03_boiling',
+  'ch03_workshop',
+  'ch04_straight',
+  'ch04_reflection',
+  'ch04_mirror',
+  'ch04_refraction',
+  'ch05_lens_image',
+  'ch05_workshop',
+  'ch06_density',
+  't3_gauge',
+  't1_frame',
+  'static_note',
 };
 
 /// 已有只读嵌入实现的 pageKind；其余登记项必须标 placeholder，随实现递减。
 const Set<String> kLearnSimImplemented = {
-  'ch01_observation', 'ch02_pitch', 'ch03_melting', 'ch03_boiling',
+  'ch01_observation',
+  'ch02_pitch',
+  'ch03_melting',
+  'ch03_boiling',
+  'ch04_straight',
+  'ch04_reflection',
+  'ch04_mirror',
 };
 
 const List<String> learnSimTextKeys = ['simPlaceholder', 'simLoadFailed'];
@@ -97,14 +121,16 @@ LearnSimRegistry parseLearnSimRegistry(String source) {
         params['$k'] = v;
       });
     }
-    out.add(LearnSimEntry(
-      simId: id,
-      pageKind: kind,
-      dataFile: file,
-      placeholder: r['placeholder'] == true,
-      initialParams: params,
-      hintKey: r['hintKey'] as String?,
-    ));
+    out.add(
+      LearnSimEntry(
+        simId: id,
+        pageKind: kind,
+        dataFile: file,
+        placeholder: r['placeholder'] == true,
+        initialParams: params,
+        hintKey: r['hintKey'] as String?,
+      ),
+    );
   }
   return LearnSimRegistry(out, texts);
 }
@@ -124,7 +150,7 @@ class _LearnSimLoader extends StatelessWidget {
       future: source != null
           ? Future.sync(() => parseLearnSimRegistry(source!))
           : loadPhysicsString(physicsData('learn_sim_registry.json'))
-              .then(parseLearnSimRegistry),
+                .then(parseLearnSimRegistry),
       builder: (context, snap) {
         if (snap.hasError) {
           return LxEmptyState(
@@ -133,7 +159,9 @@ class _LearnSimLoader extends StatelessWidget {
           );
         }
         final reg = snap.data;
-        if (reg == null) return const Center(child: CircularProgressIndicator());
+        if (reg == null) {
+          return const Center(child: CircularProgressIndicator());
+        }
         final e = reg.find(simId);
         if (e != null && e.pageKind == 'static_note') {
           return LxEmptyState(
@@ -153,6 +181,21 @@ class _LearnSimLoader extends StatelessWidget {
               ? const Ch02PitchObservationPage(embedded: true)
               : e.pageKind == 'ch03_boiling'
               ? const Ch03BoilingObservationPage(embedded: true)
+              : e.pageKind == 'ch04_reflection'
+              ? _EmbeddedReflection(
+                  file: e.dataFile,
+                  failText: reg.texts['simLoadFailed']!,
+                )
+              : e.pageKind == 'ch04_mirror'
+              ? _EmbeddedMirror(
+                  file: e.dataFile,
+                  failText: reg.texts['simLoadFailed']!,
+                )
+              : e.pageKind == 'ch04_straight'
+              ? _EmbeddedStraight(
+                  file: e.dataFile,
+                  failText: reg.texts['simLoadFailed']!,
+                )
               : e.pageKind == 'ch03_melting'
               ? _EmbeddedMelting(
                   file: e.dataFile,
@@ -187,6 +230,68 @@ class _EmbeddedObservation extends StatelessWidget {
           ui: d.$2,
           embedded: true,
         );
+      },
+    );
+  }
+}
+
+class _EmbeddedStraight extends StatelessWidget {
+  const _EmbeddedStraight({required this.file, required this.failText});
+  final String file;
+  final String failText;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<(List<LightScenario>, Map<String, dynamic>)>(
+      future: loadPhysicsString(physicsData(file))
+          .then((s) => (parseLightScenarios(s), parseObservationUi(s))),
+      builder: (context, snap) {
+        if (snap.hasError) return LxEmptyState(message: failText);
+        final d = snap.data;
+        if (d == null) return const Center(child: CircularProgressIndicator());
+        return Ch04StraightLightObservationPage(
+          scenario: d.$1.first,
+          ui: d.$2,
+          embedded: true,
+        );
+      },
+    );
+  }
+}
+
+class _EmbeddedReflection extends StatelessWidget {
+  const _EmbeddedReflection({required this.file, required this.failText});
+  final String file;
+  final String failText;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<ReflectionData>(
+      future: loadPhysicsString(physicsData(file)).then(parseReflectionData),
+      builder: (context, snap) {
+        if (snap.hasError) return LxEmptyState(message: failText);
+        final d = snap.data;
+        if (d == null) return const Center(child: CircularProgressIndicator());
+        return Ch04ReflectionObservationPage(data: d, embedded: true);
+      },
+    );
+  }
+}
+
+class _EmbeddedMirror extends StatelessWidget {
+  const _EmbeddedMirror({required this.file, required this.failText});
+  final String file;
+  final String failText;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<MirrorData>(
+      future: loadPhysicsString(physicsData(file)).then(parseMirrorData),
+      builder: (context, snap) {
+        if (snap.hasError) return LxEmptyState(message: failText);
+        final d = snap.data;
+        if (d == null) return const Center(child: CircularProgressIndicator());
+        return Ch04MirrorImageObservationPage(data: d, embedded: true);
       },
     );
   }
