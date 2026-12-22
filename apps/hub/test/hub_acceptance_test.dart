@@ -91,6 +91,10 @@ void main() {
 }
 
 class _AcceptAuthClient implements AuthClient {
+  @override
+  Future<AuthSession> refresh(String sessionToken) async =>
+      throw const AuthException('invalid_session');
+
   String? failWith;
 
   @override

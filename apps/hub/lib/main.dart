@@ -18,6 +18,7 @@ import 'growth_page.dart';
 import 'growth_wiring.dart';
 import 'identity.dart';
 import 'login_widgets.dart';
+import 'session_store.dart';
 import 'registry.dart';
 
 /// 身份服务地址，构建时用 `--dart-define=IDENTITY_BASE_URL=...` 覆盖。
@@ -30,12 +31,19 @@ Future<void> main() async {
   await installPersistentProgressStorage();
   // S-61-a：读五科名称表、已上线总数，并组成待复习数来源；某科读不到只让该科缺席。
   final growth = await loadGrowthWiring();
+  final prefs = await SharedPreferences.getInstance();
+  final auth = AuthController(
+    HttpAuthClient(baseUrl: _identityBaseUrl),
+    store: platformSessionStore(prefs),
+  );
+  // 决定 0084：刷新或重开后用已保存令牌恢复登录。
+  await auth.restore();
   runApp(HubApp(
     growthCatalog: growth.catalog,
     growthReviewDue: growth.reviewDue,
-    auth:AuthController(HttpAuthClient(baseUrl: _identityBaseUrl)),
+    auth: auth,
     editionMemory: SyncedEditionMemory(
-      PrefsEditionMemory(await SharedPreferences.getInstance()),
+      PrefsEditionMemory(prefs),
       ProgressStorageHolder.current,
     ),
   ));
@@ -309,7 +317,8 @@ class _HubHomePageState extends State<HubHomePage> {
             controller: _tasks,
             onLogin: () => Navigator.of(context).push(MaterialPageRoute<void>(
               builder: (_) =>
-                  SubjectLoginPage(auth: widget.auth, subjectName: '乐乐学'),
+                  SubjectLoginPage(
+                  auth: widget.auth, subjectName: '乐乐学', closeOnSuccess: true),
             )),
             onStart: _startTask,
           ),
