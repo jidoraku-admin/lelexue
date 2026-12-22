@@ -81,24 +81,28 @@
       {
         "id": "c-jue",
         "char": "掘",
+        "pinyin": "jué",
         "radical": "扌",
         "lesson": 11
       },
       {
         "id": "c-you",
         "char": "诱",
+        "pinyin": "yòu",
         "radical": "讠",
         "lesson": 13
       },
       {
         "id": "c-zha",
         "char": "渣",
+        "pinyin": "zhā",
         "radical": "氵",
         "lesson": 13
       },
       {
         "id": "c-shou",
         "char": "瘦",
+        "pinyin": "shòu",
         "radical": "疒",
         "lesson": 11
       }

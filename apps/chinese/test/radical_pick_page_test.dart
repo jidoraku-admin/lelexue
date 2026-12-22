@@ -31,7 +31,7 @@ void main() {
     final wrong = q.options.firstWhere((o) => o.id != q.answer.id);
     await tester.tap(find.byKey(ValueKey('option-${wrong.id}')));
     await tester.pump();
-    expect(find.text('再看看，这个字的偏旁不一样'), findsOneWidget);
+    expect(find.text('再看看，这个字不对'), findsOneWidget);
     expect(answers.single.correct, isFalse);
 
     // A2：答错翻讲解卡，不再直接重选；点「继续」后进下一题。

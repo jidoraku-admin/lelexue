@@ -40,7 +40,7 @@ void _expectNotBlank(WidgetTester tester) {
 
 Widget _workshop() => WorkshopPage(
   lessonTitle: '第 1 课',
-  config: buildRadicalPickConfig(_unit(), (_) {}, lesson: 1),
+  config: buildRadicalPickConfig(_unit(), (_) {}, lesson: 1, sound: false),
 );
 
 Widget _bridge() => WorkshopBridgePage(

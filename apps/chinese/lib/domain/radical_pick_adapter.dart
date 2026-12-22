@@ -23,6 +23,7 @@ List<RadicalQuestion> buildRadicalPickQuestions(
   ChineseUnitData data, {
   Random? random,
   int? lesson,
+  bool sound = true,
 }) {
   final rnd = random ?? Random();
   final pool = <({String id, String char, String radical})>[];
@@ -35,21 +36,45 @@ List<RadicalQuestion> buildRadicalPickQuestions(
   for (final c in pool) {
     // 按课出题（CH-63-c）：题目只取该课的字，干扰项仍取本单元其他偏旁的字。
     if (lesson != null && data.lessons[c.id] != lesson) continue;
-    final distractors = pool
-        .where((o) => o.radical != c.radical)
-        .take(radicalPickDistractorCount)
-        .toList();
+    // [sound] 为 false 时只出偏旁题（汉字工坊用，入口已下线）。
+    final py = sound ? data.cardPinyin[c.id] : null;
+    // CH-94：教材没有偏旁讲法的字改出字音辨认题；有拼音的卡出字音题，其余保留偏旁题。
+    final distractors = py != null
+        ? pool
+              .where((o) {
+                final op = data.cardPinyin[o.id];
+                return op != null && op != py;
+              })
+              .take(radicalPickDistractorCount)
+              .toList()
+        : pool
+              .where(
+                (o) =>
+                    (!sound || data.cardPinyin[o.id] == null) &&
+                    o.radical != c.radical,
+              )
+              .take(radicalPickDistractorCount)
+              .toList();
     if (distractors.isEmpty) continue;
 
-    final answer = GameItem(id: c.id, prompt: c.char, hint: c.radical);
+    final answer = GameItem(id: c.id, prompt: c.char, hint: py ?? c.radical);
     final options = [
       answer,
       for (final d in distractors)
-        GameItem(id: d.id, prompt: d.char, hint: d.radical),
+        GameItem(
+          id: d.id,
+          prompt: d.char,
+          hint: (py != null ? data.cardPinyin[d.id] : null) ?? d.radical,
+        ),
     ]..shuffle(rnd);
 
     questions.add(
-      RadicalQuestion(radical: c.radical, options: options, answer: answer),
+      RadicalQuestion(
+        radical: py ?? c.radical,
+        options: options,
+        answer: answer,
+        sound: py != null,
+      ),
     );
   }
   return questions;
@@ -61,9 +86,15 @@ RadicalPickConfig buildRadicalPickConfig(
   AnswerReporter onAnswer, {
   Random? random,
   int? lesson,
+  bool sound = true,
 }) {
   return RadicalPickConfig(
-    questions: buildRadicalPickQuestions(data, random: random, lesson: lesson),
+    questions: buildRadicalPickQuestions(
+      data,
+      random: random,
+      lesson: lesson,
+      sound: sound,
+    ),
     onAnswer: onAnswer,
   );
 }

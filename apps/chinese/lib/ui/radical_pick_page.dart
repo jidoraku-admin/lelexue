@@ -40,7 +40,7 @@ class RadicalPickPage extends StatefulWidget {
 }
 
 class _RadicalPickPageState extends State<RadicalPickPage> {
-  static const _hintIdle = '看偏旁，点选带这个偏旁的字';
+  static const _hintIdle = '看上面的偏旁或拼音，点选对的字';
 
   late RadicalPickSession _session = _newSession();
   final _streak = Streak();
@@ -66,7 +66,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
           _streak.miss();
           _wrongNow = true;
           _explain = asked;
-          _feedback = '再看看，这个字的偏旁不一样';
+          _feedback = '再看看，这个字不对';
       }
     });
   }
@@ -107,7 +107,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
     }
     return LessonScaffold(
       subject: 'chinese',
-      title: '字义与词义 · 偏旁选字',
+      title: '字义与词义 · 选字',
       phase: 1,
       step: _session.solvedCount,
       total: _session.total,
@@ -140,7 +140,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
             LxCard(
               key: const ValueKey('explain-card'),
               child: Text(
-                '偏旁「${_explain!.radical}」的字是「${_explain!.answer.prompt}」。'
+                '${_explain!.sound ? '读「${_explain!.radical}」' : '偏旁「${_explain!.radical}」'}的字是「${_explain!.answer.prompt}」。'
                 '这一题本组末尾再来一次。',
                 style: const TextStyle(fontSize: 20, color: LxColors.text),
               ),
