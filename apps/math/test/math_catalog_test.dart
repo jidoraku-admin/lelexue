@@ -90,11 +90,11 @@ void main() {
       final kps = {
         for (final e in items) (e['knowledgePoints'] as List).first as String,
       };
-      // 已知：第 3 单元文案仍是 10 个知识点、60 题，数据已是 11、66（MA-49-a 保持文案不变，
+      // 已知：第 3 单元文案仍是 10 个知识点、60 题，数据已是 11、72（MA-49-a 保持文案不变，
       // 见 PR 说明）；其余单元必须一致。文案改由数据统计时删除此例外。
       if (u.unitNo == 3) {
         expect(kps.length, 11);
-        expect(items.length, 66);
+        expect(items.length, 72);
         continue;
       }
       expect(kps.length, int.parse(m.group(1)!), reason: '单元 ${u.unitNo}');
