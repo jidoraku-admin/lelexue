@@ -1,6 +1,9 @@
 // 学习关播放（PH-IN-15）：一屏一件事，可暂停重看；小检查答错只重放对应屏，不出失败画面。
 import '../core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/explain/explain.dart';
+import 'package:shared/explain/explain_player.dart';
+import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../ch01_observation.dart';
@@ -18,6 +21,8 @@ class LearnLessonPage extends StatefulWidget {
     this.onLearned,
     this.simBuilder,
     this.texts,
+    this.explain,
+    this.explainBackendFactory,
   });
 
   final String title;
@@ -34,6 +39,12 @@ class LearnLessonPage extends StatefulWidget {
 
   /// 界面文案；为空则读取 learn/ui.json。
   final LearnTexts? texts;
+
+  /// 本课讲解（PH-IN-40）；有则在第一屏上方显示讲解播放器，缺片显示文字讲解。
+  final ExplainLesson? explain;
+
+  /// 讲解视频后端；默认用 video_player。
+  final StoryFilmBackendFactory? explainBackendFactory;
 
   @override
   State<LearnLessonPage> createState() => _LearnLessonPageState();
@@ -132,6 +143,19 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                   ),
                 if (_replayHint)
                   Text(tx['replayHint'], key: const Key('learn-replay-hint')),
+                if (_i == 0 && widget.explain != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: SizedBox(
+                      height: 300,
+                      child: ExplainPlayer(
+                        key: const Key('learn-explain'),
+                        lesson: widget.explain!,
+                        backendFactory: widget.explainBackendFactory ??
+                            VideoPlayerStoryFilmBackend.new,
+                      ),
+                    ),
+                  ),
                 Expanded(child: SingleChildScrollView(child: _body(s, tx))),
                 Row(
                   children: [

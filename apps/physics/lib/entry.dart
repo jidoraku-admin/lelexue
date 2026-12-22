@@ -6,6 +6,8 @@ import 'package:shared/progress/progress_store.dart';
 import 'package:shared/progress/persistent_progress_storage.dart'
     show ProgressStorageHolder;
 
+import 'package:shared/explain/explain.dart';
+import 'learn/learn_explain.dart';
 import 'physics_toast.dart';
 import 'ch01_boss_page.dart';
 import 'ch01_lab_puzzle.dart';
@@ -219,6 +221,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   PhysicsGrowth _growth = const PhysicsGrowth();
   Map<String, LearnLesson> _learn = const {};
   LearnTexts? _learnTexts;
+  Map<String, ExplainLesson> _explain = const {};
   HubTexts? _hub = HubTexts.cached;
   bool _catalogReady = PhysicsCatalog.isLoaded;
   late final PhysicsMasteryPublisher _publisher = PhysicsMasteryPublisher(
@@ -267,6 +270,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         })
         .then((d) {
           if (mounted) setState(() => _learn = d);
+          loadExplainScripts().then((m) {
+            if (mounted) setState(() => _explain = m);
+          });
           return widget.learnTexts ?? loadLearnTexts();
         })
         .then(
@@ -471,6 +477,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           lesson: data,
           initialScreen: screen,
           texts: _learnTexts,
+          explain: _explain[k],
           simBuilder: (id) => id == 'ch01_observation'
               ? const _Ch01ObservationLoader()
               : const SizedBox.shrink(),
