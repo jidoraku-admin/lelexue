@@ -628,6 +628,84 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.ch017",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词的意思是“说”？"
+   },
+   "options": [
+    {
+     "text": "say"
+    },
+    {
+     "text": "smile"
+    },
+    {
+     "text": "help"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "say 是说。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 词句（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.ch018",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想说“一个好朋友”，应该说 a ____ friend."
+   },
+   "options": [
+    {
+     "text": "good"
+    },
+    {
+     "text": "say"
+    },
+    {
+     "text": "share"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "good 是好的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 词句（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }
