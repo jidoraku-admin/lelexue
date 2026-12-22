@@ -198,7 +198,7 @@ void main() {
     }
     expect(perKp.length, 9);
     for (final k in ['k002', 'k005', 'k006']) {
-      expect(perKp['math.g3.v1.u05.' + k], 9);
+      expect(perKp['math.g3.v1.u05.$k'], 9);
     }
     expect(
       perKp.entries
