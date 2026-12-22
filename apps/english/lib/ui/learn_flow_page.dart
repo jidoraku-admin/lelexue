@@ -81,43 +81,46 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
   @override
   Widget build(BuildContext context) {
     final total = _screens.length + 1;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('学习 ${_index + 1}/$total'),
-        actions: [
-          LxButton.secondary(
-            key: const Key('learn-skip'),
-            onPressed: _onPoints ? null : () => _go(_screens.length),
-            label: '跳过本课学习',
-            expand: false,
+    // EN-T-326：用共通 LessonScaffold，顶部带「学」环节与进度游标（第几屏/共几屏）。
+    return LessonScaffold(
+      subject: 'english',
+      title: '学习',
+      phase: 0,
+      step: _index + 1,
+      total: total,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: Column(
+        children: [
+          Align(
+            alignment: Alignment.centerRight,
+            child: LxButton.secondary(
+              key: const Key('learn-skip'),
+              onPressed: _onPoints ? null : () => _go(_screens.length),
+              label: '跳过本课学习',
+              expand: false,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Expanded(child: SingleChildScrollView(child: _body(context))),
+          Row(
+            children: [
+              LxButton.secondary(
+                key: const Key('learn-prev'),
+                label: '上一屏',
+                expand: false,
+                onPressed: _index == 0 ? null : () => _go(_index - 1),
+              ),
+              const Spacer(),
+              if (!_onPoints)
+                LxButton.primary(
+                  key: const Key('learn-next'),
+                  label: '下一屏',
+                  expand: false,
+                  onPressed: _canNext ? () => _go(_index + 1) : null,
+                ),
+            ],
           ),
         ],
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Expanded(child: SingleChildScrollView(child: _body(context))),
-            Row(
-              children: [
-                LxButton.secondary(
-                  key: const Key('learn-prev'),
-                  label: '上一屏',
-                  expand: false,
-                  onPressed: _index == 0 ? null : () => _go(_index - 1),
-                ),
-                const Spacer(),
-                if (!_onPoints)
-                  LxButton.primary(
-                    key: const Key('learn-next'),
-                    label: '下一屏',
-                    expand: false,
-                    onPressed: _canNext ? () => _go(_index + 1) : null,
-                  ),
-              ],
-            ),
-          ],
-        ),
       ),
     );
   }
