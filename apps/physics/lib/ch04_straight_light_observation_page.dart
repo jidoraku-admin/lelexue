@@ -13,7 +13,11 @@ class Ch04StraightLightObservationPage extends StatefulWidget {
     required this.scenario,
     required this.ui,
     this.onCompared,
+    this.embedded = false,
   });
+
+  /// 学习屏只读嵌入：不带 Scaffold（PH-IN-39 R0）；只经 onCompared 回调，不写掌握事件。
+  final bool embedded;
 
   final LightScenario scenario;
 
@@ -41,13 +45,10 @@ class _Ch04StraightLightObservationPageState
   Widget build(BuildContext context) {
     final s = widget.scenario;
     final level = _level;
-    return LessonScaffold(
-      subject: 'physics',
-      title: '${PhysicsCatalog.current.unit(4).title}$hubTitleJoiner${PhysicsCatalog.current.unit(4).lessons[0].title}${_t('observeSuffix')}',
-      phase: 1,
-      onClose: () => Navigator.of(context).maybePop(),
-      body: ListView(
+    final body = ListView(
         padding: const EdgeInsets.all(16),
+        shrinkWrap: widget.embedded,
+        physics: widget.embedded ? const NeverScrollableScrollPhysics() : null,
         children: [
           Text(_t('promptTemplate').replaceAll('{name}', s.name)),
           Wrap(
@@ -111,7 +112,14 @@ class _Ch04StraightLightObservationPageState
             if (_compared) Text(lightConclusion(_prediction!, s, widget.ui)),
           ],
         ],
-      ),
+      );
+    if (widget.embedded) return body;
+    return LessonScaffold(
+      subject: 'physics',
+      title: '${PhysicsCatalog.current.unit(4).title}$hubTitleJoiner${PhysicsCatalog.current.unit(4).lessons[0].title}${_t('observeSuffix')}',
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: body,
     );
   }
 }
