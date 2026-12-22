@@ -58,7 +58,7 @@ void main() {
     expect(find.byKey(const Key('lesson-step-observe')), findsNothing);
   });
 
-  testWidgets('课页只列该课有题的步骤：第 1 单元第 1 课有基础、应用与方块搭建，无找被挡方块', (tester) async {
+  testWidgets('课页只列该课有题的步骤：第 1 单元第 1 课有基础、应用，无方块搭建与找被挡方块（MA-69）', (tester) async {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
     await _openUnit(tester, 1);
@@ -66,18 +66,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('lesson-step-observe')), findsOneWidget);
     expect(find.byKey(const Key('lesson-step-apply')), findsOneWidget);
-    expect(find.byKey(const Key('lesson-step-build')), findsOneWidget);
+    expect(find.byKey(const Key('lesson-step-build')), findsNothing);
     expect(find.byKey(const Key('lesson-step-occlusion')), findsNothing);
     expect(find.byKey(const Key('lesson-step-length')), findsNothing);
   });
 
-  testWidgets('题目按课筛选：第 1 课只出 k001、k002 的题（共 10 题）', (tester) async {
+  testWidgets('题目按课筛选：第 1 课只出 k001 的题（共 5 题）', (tester) async {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
     await _openUnit(tester, 1);
     await enterLessonStep(tester, 1, 1);
     final prompts = <String>{};
-    for (var i = 0; i < 10; i++) {
+    for (var i = 0; i < 5; i++) {
       prompts.add(tester.widget<Text>(find.byKey(const Key('prompt'))).data!);
       await tester.tap(
         find
@@ -90,8 +90,8 @@ void main() {
       await tapNext(tester);
       await tester.pumpAndSettle();
     }
-    expect(prompts.length, 10);
-    // 做完 10 题就结算，没有混入第 2、3 课的题。
+    expect(prompts.length, 5);
+    // 做完 5 题就结算，没有混入第 2、3 课的题。
     expect(find.byKey(const Key('summary')), findsOneWidget);
   });
 
@@ -132,9 +132,7 @@ void main() {
         xp: 60,
         awarded: {
           'math.g3.v1.u01.k001|1',
-          'math.g3.v1.u01.k002|1',
           'math.g3.v1.u01.k001|2',
-          'math.g3.v1.u01.k002|2',
         },
       ).toLedger(),
     );
@@ -162,7 +160,7 @@ void main() {
     await tester.pumpAndSettle();
     await _openUnit(tester, 1);
     await enterLessonStep(tester, 1, 1);
-    for (var i = 0; i < 10; i++) {
+    for (var i = 0; i < 5; i++) {
       final prompt = tester.widget<Text>(find.byKey(const Key('prompt'))).data!;
       await tester.tap(find.byKey(Key('option-${answers[prompt]}')));
       await tester.pumpAndSettle();
