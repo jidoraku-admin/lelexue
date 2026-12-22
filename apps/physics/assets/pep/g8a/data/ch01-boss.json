@@ -24,10 +24,10 @@
     {
       "id": "physics.g8.v1.u01.i503", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
       "knowledgePoints": ["physics.g8.v1.u01.k003"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
-      "stem": { "text": "某次实验得到小车的路程-时间图像是一条过原点的直线。小车做的是？" },
+      "stem": { "text": "小车在相等的时间内通过的路程总是相等。小车做的是？" },
       "options": [{ "text": "匀速直线运动" }, { "text": "变速直线运动" }],
       "answer": { "kind": "choice", "index": 0 },
-      "explanation": { "text": "过原点的直线说明相同时间内路程相等，是匀速直线运动。" },
+      "explanation": { "text": "快慢不变、沿直线的运动叫匀速直线运动；相等时间内路程相等，就是匀速直线运动。" },
       "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
       "version": 1, "status": "draft"
     },
@@ -106,11 +106,11 @@
     {
       "id": "physics.g8.v1.u01.i603", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
       "knowledgePoints": ["physics.g8.v1.u01.k003"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
-      "stem": { "text": "小车每隔 2 s 记录一次路程：0、3、6、9、12 m。它的路程-时间图像是？" },
-      "options": [{ "text": "一条过原点的直线" }, { "text": "一条水平直线" }, { "text": "一条向上弯曲的曲线" }, { "text": "无法判断" }],
+      "stem": { "text": "小车每隔 2 s 记录一次路程：0、3、6、9、12 m。它做的是？" },
+      "options": [{ "text": "匀速直线运动" }, { "text": "静止" }, { "text": "越来越快的运动" }, { "text": "无法判断" }],
       "answer": { "kind": "choice", "index": 0 },
       "params": { "role": "reserve" },
-      "explanation": { "text": "相同时间内路程都是 3 m，是匀速直线运动，图像为过原点的直线；水平直线表示静止。" },
+      "explanation": { "text": "每个 2 s 内路程都是 3 m，速度不变，是匀速直线运动。" },
       "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
       "version": 1, "status": "draft"
     },
