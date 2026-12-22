@@ -121,7 +121,8 @@ void main() {
   test('数据解析：键齐全、每关可命中、起点未命中、同类不超 3', () {
     final d = parseT2LightData(src);
     expect(d.scenes.length, greaterThanOrEqualTo(5));
-    expect(d.scenes.map((s) => s.kind).toSet(), LightKind.values.toSet());
+    expect(d.scenes.map((s) => s.kind).toSet(),
+        {LightKind.image, LightKind.reflect});
     for (final s in d.scenes) {
       expect(lightHit(s, s.start), isFalse, reason: s.id);
       var ok = false;
@@ -194,10 +195,10 @@ void main() {
     expect(find.byKey(const Key('light-solved')), findsOneWidget);
   });
 
-  testWidgets('直线传播场景：挡板越近影子越大', (t) async {
+  testWidgets('第三个平面镜场景：像到镜距离等于物到镜距离', (t) async {
     tall(t);
-    await t.pumpWidget(host(sceneId: 's1'));
-    await dragTo(t, 30);
+    await t.pumpWidget(host(sceneId: 'm3'));
+    await dragTo(t, 24);
     await tapKey(t, 'light-check');
     expect(find.byKey(const Key('light-solved')), findsOneWidget);
   });

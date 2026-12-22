@@ -4,8 +4,8 @@
  "texts": {
   "pageTitle": "光路台",
   "goalImage": "左右拖动蜡烛，让镜子里的像（靶圈）对上。",
-  "goalReflect": "左右拖动，改变入射角，让反射光射中靶。",
   "goalStraight": "左右拖动挡板，让光屏上的影子长到刻线处。",
+  "goalReflect": "左右拖动，改变入射角，让反射光射中靶。",
   "tierBasic": "基础",
   "tierStandard": "标准",
   "tierAdvanced": "提高",
@@ -38,9 +38,9 @@
   {"id": "r1", "kind": "reflect", "tier": 1, "min": 5, "max": 75, "start": 15, "radius": 3,
    "p": {"sx": 20, "sy": 10, "my": 50, "tx": 70, "ty": 20},
    "explain": "入射角约 35.5° 时，反射光正好经过靶。"},
-  {"id": "s1", "kind": "straight", "tier": 1, "min": 20, "max": 70, "start": 60, "radius": 3,
-   "p": {"sx": 10, "h": 10, "screenX": 90, "targetH": 40},
-   "explain": "挡板离灯 20 格时，影高是挡板的 4 倍。"},
+  {"id": "m3", "kind": "image", "tier": 1, "min": 10, "max": 45, "start": 40, "radius": 2.5,
+   "p": {"mx": 50, "oy": 30, "tx": 76, "ty": 30},
+   "explain": "像在镜后 26 格，所以蜡烛要放在镜前 26 格。"},
   {"id": "r2", "kind": "reflect", "tier": 2, "min": 5, "max": 75, "start": 60, "radius": 2,
    "p": {"sx": 20, "sy": 10, "my": 50, "tx": 85, "ty": 15},
    "explain": "入射角约 41° 时，反射光射中靶。"}
