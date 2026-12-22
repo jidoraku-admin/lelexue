@@ -226,19 +226,6 @@
           "explanation": "据质量守恒：100−56=44。"
         },
         {
-          "id": "u5c-q5",
-          "knowledgePointId": "chemistry.g9.v1.u05.k009",
-          "level": 1,
-          "prompt": "工业生产中原料往往不纯，计算时应？",
-          "options": [
-            "考虑实际情况，用纯物质质量计算",
-            "直接把混合物质量代入",
-            "不用计算"
-          ],
-          "answerIndex": 0,
-          "explanation": "化学方程式中的质量必须是纯净物的质量。"
-        },
-        {
           "id": "u5c-q6",
           "knowledgePointId": "chemistry.g9.v1.u05.k009",
           "level": 1,
