@@ -94,7 +94,7 @@
 | D-30 | 掌握事件发布 | 掌握度汇总只读接口 | 实现：services/data-platform 增加 GET /api/data-platform/mastery/summary?userId=，按学科分组返回 {knowledgePointId, level, achievedAt}（契约 docs/architecture/shared/growth-page.md，需求见 #92 2026-12-18 共通留言）；学生令牌只能读自己，家长令牌只能读名下已关联学生（identity Link），其他 403，无令牌或失效 401；身份只从会话令牌取（同 D-29）；补测试：本人可读、家长读名下学生、家长读非名下 403、无令牌 401、空结果为空数组；在 deploy/jidoraku02 的 DataPlatformServer.java 注册并在 Caddyfile 只放行该具体路径（同 D-29 做法） | 数据-43 | 12/21 | 12/22 | 已完成（PR #4468；接口、测试、DataPlatformServer 注册与 Caddyfile 放行；jidoraku02 实机部署另由部署处理） | D-28 | 与共通 S-61-a 并行 | 数据平台 | 待估 |
 | D-31 | 阿里云大陆上线 | 补开发（优先级排在紧扣教材行之后） | data-platform 正式启动入口，替代 deploy/jidoraku02/DataPlatformServer.java：完成标准：可运行 jar、环境变量配置、mvn test 通过；不改线上配置 | 数据-45 | 12/21 | 12/22 | 已完成（PR #4949） | 无 | 与共通 S-61-a 并行 | 数据平台 | 待估 |
 | D-27-16 | 审核与合并 | 审核 | 审核 数据-43 产出（D-30）：0018 证据、head sha、范围；核对学生只读自己、家长只读名下学生、其他 403、Caddyfile 只放行具体路径、0077 数据最小化；通过即合并（0032） | 数据-44 | 12/22 | 12/22 | 已完成（审核结论见 #92 留言） | D-30 | 与其他审核泳道并行 | 总监 | 待估 |
-| D-31-RV | 审核与合并 | 审核 | D-31 产出审核（0032；核对 jar 可运行、配置全走环境变量、mvn test 输出对应 head sha） | 数据-46 | 12/22 | 12/22 | 未开始 | D-31 | 与其他审核泳道并行 | 总监 | 待估 |
+| D-31-RV | 审核与合并 | 审核 | D-31 产出审核（0032；核对 jar 可运行、配置全走环境变量、mvn test 输出对应 head sha） | 数据-46 | 12/22 | 12/22 | 已完成（审核结论见 #92 留言） | D-31 | 与其他审核泳道并行 | 总监 | 待估 |
 
 ## 3. 里程碑
 
