@@ -7,6 +7,7 @@ import 'package:lelexue_chemistry/content/unit1_question_loader.dart';
 import 'package:lelexue_chemistry/content/unit2_experiment_loader.dart';
 import 'package:lelexue_chemistry/content/unit3_experiment_loader.dart';
 import 'package:lelexue_chemistry/content/unit4_experiment_loader.dart';
+import 'package:lelexue_chemistry/content/unit5_experiment_loader.dart';
 import 'package:lelexue_chemistry/content/unit6_experiment_loader.dart';
 import 'package:lelexue_chemistry/content/unit7_experiment_loader.dart';
 import 'package:lelexue_chemistry/content/unit_manifest.dart';
@@ -66,6 +67,7 @@ void main() {
       2: () => loadUnit2Experiments(rootBundle),
       3: () => loadUnit3Experiments(rootBundle),
       4: () => loadUnit4Experiments(rootBundle),
+      5: () => loadUnit5Experiments(rootBundle),
       6: () => loadUnit6Experiments(rootBundle),
       7: () => loadUnit7Experiments(rootBundle),
     };
