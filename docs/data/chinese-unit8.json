@@ -51,6 +51,54 @@
         "lesson": 24
       },
       {
+        "id": "cz24-差",
+        "char": "差",
+        "pinyin": "chà",
+        "lesson": 24
+      },
+      {
+        "id": "cz24-均",
+        "char": "均",
+        "pinyin": "jūn",
+        "lesson": 24
+      },
+      {
+        "id": "cz24-资",
+        "char": "资",
+        "pinyin": "zī",
+        "lesson": 24
+      },
+      {
+        "id": "cz24-授",
+        "char": "授",
+        "pinyin": "shòu",
+        "lesson": 24
+      },
+      {
+        "id": "cz24-项",
+        "char": "项",
+        "pinyin": "xiàng",
+        "lesson": 24
+      },
+      {
+        "id": "cz24-验",
+        "char": "验",
+        "pinyin": "yàn",
+        "lesson": 24
+      },
+      {
+        "id": "cz24-构",
+        "char": "构",
+        "pinyin": "gòu",
+        "lesson": 24
+      },
+      {
+        "id": "cz24-耐",
+        "char": "耐",
+        "pinyin": "nài",
+        "lesson": 24
+      },
+      {
         "id": "bang",
         "char": "棒",
         "pinyin": "bàng",
@@ -69,6 +117,48 @@
         "lesson": 25
       },
       {
+        "id": "cz25-硝",
+        "char": "硝",
+        "pinyin": "xiāo",
+        "lesson": 25
+      },
+      {
+        "id": "cz25-危",
+        "char": "危",
+        "pinyin": "wēi",
+        "lesson": 25
+      },
+      {
+        "id": "cz25-险",
+        "char": "险",
+        "pinyin": "xiǎn",
+        "lesson": 25
+      },
+      {
+        "id": "cz25-势",
+        "char": "势",
+        "pinyin": "shì",
+        "lesson": 25
+      },
+      {
+        "id": "cz25-瓦",
+        "char": "瓦",
+        "pinyin": "wǎ",
+        "lesson": 25
+      },
+      {
+        "id": "cz25-帘",
+        "char": "帘",
+        "pinyin": "lián",
+        "lesson": 25
+      },
+      {
+        "id": "cz25-担",
+        "char": "担",
+        "pinyin": "dān",
+        "lesson": 25
+      },
+      {
         "id": "ci",
         "char": "瓷",
         "pinyin": "cí",
@@ -78,6 +168,54 @@
         "id": "kang",
         "char": "抗",
         "pinyin": "kàng",
+        "lesson": 26
+      },
+      {
+        "id": "cz26-赵",
+        "char": "赵",
+        "pinyin": "zhào",
+        "lesson": 26
+      },
+      {
+        "id": "cz26-束",
+        "char": "束",
+        "pinyin": "shù",
+        "lesson": 26
+      },
+      {
+        "id": "cz26-缸",
+        "char": "缸",
+        "pinyin": "gāng",
+        "lesson": 26
+      },
+      {
+        "id": "cz26-顿",
+        "char": "顿",
+        "pinyin": "dùn",
+        "lesson": 26
+      },
+      {
+        "id": "cz26-灶",
+        "char": "灶",
+        "pinyin": "zào",
+        "lesson": 26
+      },
+      {
+        "id": "cz26-沾",
+        "char": "沾",
+        "pinyin": "zhān",
+        "lesson": 26
+      },
+      {
+        "id": "cz26-锅",
+        "char": "锅",
+        "pinyin": "guō",
+        "lesson": 26
+      },
+      {
+        "id": "cz26-侦",
+        "char": "侦",
+        "pinyin": "zhēn",
         "lesson": 26
       }
     ]

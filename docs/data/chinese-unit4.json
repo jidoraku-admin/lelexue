@@ -21,6 +21,54 @@
         "lesson": 11
       },
       {
+        "id": "cz11-普",
+        "char": "普",
+        "pinyin": "pǔ",
+        "lesson": 11
+      },
+      {
+        "id": "cz11-矩",
+        "char": "矩",
+        "pinyin": "jǔ",
+        "lesson": 11
+      },
+      {
+        "id": "cz11-丫",
+        "char": "丫",
+        "pinyin": "yā",
+        "lesson": 11
+      },
+      {
+        "id": "cz11-宫",
+        "char": "宫",
+        "pinyin": "gōng",
+        "lesson": 11
+      },
+      {
+        "id": "cz11-希",
+        "char": "希",
+        "pinyin": "xī",
+        "lesson": 11
+      },
+      {
+        "id": "cz11-联",
+        "char": "联",
+        "pinyin": "lián",
+        "lesson": 11
+      },
+      {
+        "id": "cz11-葵",
+        "char": "葵",
+        "pinyin": "kuí",
+        "lesson": 11
+      },
+      {
+        "id": "cz11-罢",
+        "char": "罢",
+        "pinyin": "bà",
+        "lesson": 11
+      },
+      {
         "id": "gu",
         "char": "骨",
         "pinyin": "gǔ",
@@ -39,6 +87,36 @@
         "lesson": 12
       },
       {
+        "id": "cz12-及",
+        "char": "及",
+        "pinyin": "jí",
+        "lesson": 12
+      },
+      {
+        "id": "cz12-碌",
+        "char": "碌",
+        "pinyin": "lù",
+        "lesson": 12
+      },
+      {
+        "id": "cz12-齿",
+        "char": "齿",
+        "pinyin": "chǐ",
+        "lesson": 12
+      },
+      {
+        "id": "cz12-嚼",
+        "char": "嚼",
+        "pinyin": "jiáo",
+        "lesson": 12
+      },
+      {
+        "id": "cz12-咽",
+        "char": "咽",
+        "pinyin": "yān",
+        "lesson": 12
+      },
+      {
         "id": "xuan",
         "char": "宣",
         "pinyin": "xuān",
@@ -54,6 +132,54 @@
         "id": "zha",
         "char": "渣",
         "pinyin": "zhā",
+        "lesson": 13
+      },
+      {
+        "id": "cz13-诱",
+        "char": "诱",
+        "pinyin": "yòu",
+        "lesson": 13
+      },
+      {
+        "id": "cz13-毅",
+        "char": "毅",
+        "pinyin": "yì",
+        "lesson": 13
+      },
+      {
+        "id": "cz13-纪",
+        "char": "纪",
+        "pinyin": "jì",
+        "lesson": 13
+      },
+      {
+        "id": "cz13-性",
+        "char": "性",
+        "pinyin": "xìng",
+        "lesson": 13
+      },
+      {
+        "id": "cz13-犯",
+        "char": "犯",
+        "pinyin": "fàn",
+        "lesson": 13
+      },
+      {
+        "id": "cz13-禁",
+        "char": "禁",
+        "pinyin": "jìn",
+        "lesson": 13
+      },
+      {
+        "id": "cz13-旧",
+        "char": "旧",
+        "pinyin": "jiù",
+        "lesson": 13
+      },
+      {
+        "id": "cz13-聚",
+        "char": "聚",
+        "pinyin": "jù",
         "lesson": 13
       }
     ]

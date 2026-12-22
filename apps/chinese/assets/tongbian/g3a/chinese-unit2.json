@@ -21,6 +21,36 @@
         "lesson": 4
       },
       {
+        "id": "cz4-未",
+        "char": "未",
+        "pinyin": "wèi",
+        "lesson": 4
+      },
+      {
+        "id": "cz4-磨",
+        "char": "磨",
+        "pinyin": "mó",
+        "lesson": 4
+      },
+      {
+        "id": "cz4-萧",
+        "char": "萧",
+        "pinyin": "xiāo",
+        "lesson": 4
+      },
+      {
+        "id": "cz4-挑",
+        "char": "挑",
+        "pinyin": "tiāo",
+        "lesson": 4
+      },
+      {
+        "id": "cz4-促",
+        "char": "促",
+        "pinyin": "cù",
+        "lesson": 4
+      },
+      {
         "id": "yin",
         "char": "印",
         "pinyin": "yìn",
@@ -30,6 +60,30 @@
         "id": "ling",
         "char": "凌",
         "pinyin": "líng",
+        "lesson": 5
+      },
+      {
+        "id": "cz5-粘",
+        "char": "粘",
+        "pinyin": "zhān",
+        "lesson": 5
+      },
+      {
+        "id": "cz5-列",
+        "char": "列",
+        "pinyin": "liè",
+        "lesson": 5
+      },
+      {
+        "id": "cz5-增",
+        "char": "增",
+        "pinyin": "zēng",
+        "lesson": 5
+      },
+      {
+        "id": "cz5-棕",
+        "char": "棕",
+        "pinyin": "zōng",
         "lesson": 5
       },
       {
@@ -45,6 +99,66 @@
         "lesson": 6
       },
       {
+        "id": "cz6-钥",
+        "char": "钥",
+        "pinyin": "yào",
+        "lesson": 6
+      },
+      {
+        "id": "cz6-匙",
+        "char": "匙",
+        "pinyin": "shi",
+        "lesson": 6
+      },
+      {
+        "id": "cz6-缤",
+        "char": "缤",
+        "pinyin": "bīn",
+        "lesson": 6
+      },
+      {
+        "id": "cz6-枚",
+        "char": "枚",
+        "pinyin": "méi",
+        "lesson": 6
+      },
+      {
+        "id": "cz6-橘",
+        "char": "橘",
+        "pinyin": "jú",
+        "lesson": 6
+      },
+      {
+        "id": "cz6-频",
+        "char": "频",
+        "pinyin": "pín",
+        "lesson": 6
+      },
+      {
+        "id": "cz6-梨",
+        "char": "梨",
+        "pinyin": "lí",
+        "lesson": 6
+      },
+      {
+        "id": "cz6-勾",
+        "char": "勾",
+        "pinyin": "gōu",
+        "lesson": 6
+      },
+      {
+        "id": "cz6-喇",
+        "char": "喇",
+        "pinyin": "lǎ",
+        "lesson": 6
+      },
+      {
+        "id": "cz6-叭",
+        "char": "叭",
+        "pinyin": "bā",
+        "lesson": 6
+      },
+      {
         "id": "dou",
         "char": "抖",
         "pinyin": "dǒu",
@@ -54,6 +168,36 @@
         "id": "kuo",
         "char": "阔",
         "pinyin": "kuò",
+        "lesson": 7
+      },
+      {
+        "id": "cz7-振",
+        "char": "振",
+        "pinyin": "zhèn",
+        "lesson": 7
+      },
+      {
+        "id": "cz7-韵",
+        "char": "韵",
+        "pinyin": "yùn",
+        "lesson": 7
+      },
+      {
+        "id": "cz7-掠",
+        "char": "掠",
+        "pinyin": "lüè",
+        "lesson": 7
+      },
+      {
+        "id": "cz7-吟",
+        "char": "吟",
+        "pinyin": "yín",
+        "lesson": 7
+      },
+      {
+        "id": "cz7-辽",
+        "char": "辽",
+        "pinyin": "liáo",
         "lesson": 7
       }
     ]

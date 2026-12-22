@@ -33,6 +33,54 @@
         "lesson": 16
       },
       {
+        "id": "cz16-饶",
+        "char": "饶",
+        "pinyin": "ráo",
+        "lesson": 16
+      },
+      {
+        "id": "cz16-优",
+        "char": "优",
+        "pinyin": "yōu",
+        "lesson": 16
+      },
+      {
+        "id": "cz16-崖",
+        "char": "崖",
+        "pinyin": "yá",
+        "lesson": 16
+      },
+      {
+        "id": "cz16-参",
+        "char": "参",
+        "pinyin": "shēn",
+        "lesson": 16
+      },
+      {
+        "id": "cz16-威",
+        "char": "威",
+        "pinyin": "wēi",
+        "lesson": 16
+      },
+      {
+        "id": "cz16-武",
+        "char": "武",
+        "pinyin": "wǔ",
+        "lesson": 16
+      },
+      {
+        "id": "cz16-厚",
+        "char": "厚",
+        "pinyin": "hòu",
+        "lesson": 16
+      },
+      {
+        "id": "cz16-粪",
+        "char": "粪",
+        "pinyin": "fèn",
+        "lesson": 16
+      },
+      {
         "id": "tan",
         "char": "滩",
         "pinyin": "tān",
@@ -57,6 +105,24 @@
         "lesson": 17
       },
       {
+        "id": "cz17-滨",
+        "char": "滨",
+        "pinyin": "bīn",
+        "lesson": 17
+      },
+      {
+        "id": "cz17-胳",
+        "char": "胳",
+        "pinyin": "gē",
+        "lesson": 17
+      },
+      {
+        "id": "cz17-载",
+        "char": "载",
+        "pinyin": "zài",
+        "lesson": 17
+      },
+      {
         "id": "rong",
         "char": "融",
         "pinyin": "róng",
@@ -69,6 +135,66 @@
         "lesson": 18
       },
       {
+        "id": "cz18-兴",
+        "char": "兴",
+        "pinyin": "xīng",
+        "lesson": 18
+      },
+      {
+        "id": "cz18-侧",
+        "char": "侧",
+        "pinyin": "cè",
+        "lesson": 18
+      },
+      {
+        "id": "cz18-欣",
+        "char": "欣",
+        "pinyin": "xīn",
+        "lesson": 18
+      },
+      {
+        "id": "cz18-封",
+        "char": "封",
+        "pinyin": "fēng",
+        "lesson": 18
+      },
+      {
+        "id": "cz18-乳",
+        "char": "乳",
+        "pinyin": "rǔ",
+        "lesson": 18
+      },
+      {
+        "id": "cz18-梢",
+        "char": "梢",
+        "pinyin": "shāo",
+        "lesson": 18
+      },
+      {
+        "id": "cz18-宿",
+        "char": "宿",
+        "pinyin": "sù",
+        "lesson": 18
+      },
+      {
+        "id": "cz18-舍",
+        "char": "舍",
+        "pinyin": "shè",
+        "lesson": 18
+      },
+      {
+        "id": "cz18-药",
+        "char": "药",
+        "pinyin": "yào",
+        "lesson": 18
+      },
+      {
+        "id": "cz18-眠",
+        "char": "眠",
+        "pinyin": "mián",
+        "lesson": 18
+      },
+      {
         "id": "mao",
         "char": "贸",
         "pinyin": "mào",
@@ -78,6 +204,60 @@
         "id": "kui",
         "char": "愧",
         "pinyin": "kuì",
+        "lesson": 19
+      },
+      {
+        "id": "cz19-仅",
+        "char": "仅",
+        "pinyin": "jǐn",
+        "lesson": 19
+      },
+      {
+        "id": "cz19-议",
+        "char": "议",
+        "pinyin": "yì",
+        "lesson": 19
+      },
+      {
+        "id": "cz19-政",
+        "char": "政",
+        "pinyin": "zhèng",
+        "lesson": 19
+      },
+      {
+        "id": "cz19-府",
+        "char": "府",
+        "pinyin": "fǔ",
+        "lesson": 19
+      },
+      {
+        "id": "cz19-赠",
+        "char": "赠",
+        "pinyin": "zèng",
+        "lesson": 19
+      },
+      {
+        "id": "cz19-幻",
+        "char": "幻",
+        "pinyin": "huàn",
+        "lesson": 19
+      },
+      {
+        "id": "cz19-焰",
+        "char": "焰",
+        "pinyin": "yàn",
+        "lesson": 19
+      },
+      {
+        "id": "cz19-澳",
+        "char": "澳",
+        "pinyin": "ào",
+        "lesson": 19
+      },
+      {
+        "id": "cz19-扮",
+        "char": "扮",
+        "pinyin": "bàn",
         "lesson": 19
       }
     ]
