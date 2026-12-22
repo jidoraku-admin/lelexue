@@ -1,0 +1,137 @@
+{
+  "source": "写字表 P112–113（docs/data/chinese-g3a-char-lists.json）按课归属；字形更正见 CH-93。只记字，不记教材原文（0003）。",
+  "total": 250,
+  "inDictation": 106,
+  "lessons": {
+    "1": {
+      "writeChars": "坡球招呼飘扬读热闹粗壮洁",
+      "dictationNow": "坡球招呼扬",
+      "missingCards": "飘读热闹粗壮洁"
+    },
+    "2": {
+      "writeChars": "轰湿润笛狂功罚互碰黄急",
+      "dictationNow": "轰湿润笛罚碰急",
+      "missingCards": "狂功互黄"
+    },
+    "3": {
+      "writeChars": "",
+      "dictationNow": "",
+      "missingCards": ""
+    },
+    "4": {
+      "writeChars": "庭相未寒径斜枫霜挑深落",
+      "dictationNow": "庭未寒径斜枫霜挑深落",
+      "missingCards": "相"
+    },
+    "5": {
+      "writeChars": "朗晶珠粘印案展列规则凌乱",
+      "dictationNow": "朗晶珠粘印展列凌乱",
+      "missingCards": "案规则"
+    },
+    "6": {
+      "writeChars": "凉杏枚邮票爽挤争菊频勾挖油",
+      "dictationNow": "凉枚邮爽菊",
+      "missingCards": "杏票挤争频勾挖油"
+    },
+    "7": {
+      "writeChars": "",
+      "dictationNow": "",
+      "missingCards": ""
+    },
+    "8": {
+      "writeChars": "屋板准备等暴哦钻爬漂晒恒圣萌妥轴阁培厘",
+      "dictationNow": "哦",
+      "missingCards": "屋板准备等暴钻爬漂晒恒圣萌妥轴阁培厘"
+    },
+    "9": {
+      "writeChars": "",
+      "dictationNow": "",
+      "missingCards": ""
+    },
+    "10": {
+      "writeChars": "",
+      "dictationNow": "",
+      "missingCards": ""
+    },
+    "11": {
+      "writeChars": "葫芦错普宫肯冒式怜",
+      "dictationNow": "葫芦错宫肯冒怜",
+      "missingCards": "普式"
+    },
+    "12": {
+      "writeChars": "旅另晴及卷救命尾齿胃管刚咬申介绍宗旨占乏",
+      "dictationNow": "旅晴尾齿胃咬",
+      "missingCards": "另及卷救命管刚申介绍宗旨占乏"
+    },
+    "13": {
+      "writeChars": "",
+      "dictationNow": "",
+      "missingCards": ""
+    },
+    "14": {
+      "writeChars": "搭亲祖披摇停羽翠蓝静悄吞捕",
+      "dictationNow": "搭披摇停捕",
+      "missingCards": "亲祖羽翠蓝静悄吞"
+    },
+    "15": {
+      "writeChars": "蒲英盛耍使劲脸欠朝钓察拢喜",
+      "dictationNow": "蒲英劲脸钓察拢喜",
+      "missingCards": "盛耍使欠朝"
+    },
+    "16": {
+      "writeChars": "景优淡浅底岩鹿划布茂密厚料",
+      "dictationNow": "优厚",
+      "missingCards": "景淡浅底岩鹿划布茂密料"
+    },
+    "17": {
+      "writeChars": "滨棕帆灰跟渔壳眯院透除踩",
+      "dictationNow": "滨棕帆渔",
+      "missingCards": "灰跟壳眯院透除踩"
+    },
+    "18": {
+      "writeChars": "抽封严挡坛显苍药材软刮捉",
+      "dictationNow": "封",
+      "missingCards": "抽严挡坛显苍药材软刮捉"
+    },
+    "19": {
+      "writeChars": "",
+      "dictationNow": "",
+      "missingCards": ""
+    },
+    "20": {
+      "writeChars": "返望断楚至岸孤饮亦欲抹宜",
+      "dictationNow": "返望断楚至岸亦抹宜",
+      "missingCards": "孤饮欲"
+    },
+    "21": {
+      "writeChars": "妙奏琴柔感充咸器汇鸣塘",
+      "dictationNow": "妙奏充器汇",
+      "missingCards": "琴柔感咸鸣塘"
+    },
+    "22": {
+      "writeChars": "虾昆仅序荣枯姿态刺梨部奥秘螺螃蟹鲤鲫鲨",
+      "dictationNow": "序姿奥",
+      "missingCards": "虾昆仅荣枯态刺梨部秘螺螃蟹鲤鲫鲨"
+    },
+    "23": {
+      "writeChars": "司登跌皆弃持击",
+      "dictationNow": "司登跌皆弃持击",
+      "missingCards": ""
+    },
+    "24": {
+      "writeChars": "念差考试均退努单留度奋",
+      "dictationNow": "差均",
+      "missingCards": "念考试退努单留度奋"
+    },
+    "25": {
+      "writeChars": "棒伤陆血取盘匆医迅速夺秒睁眨瞪瞅怒眶呆睹",
+      "dictationNow": "棒伤陆血取盘匆医迅速",
+      "missingCards": "夺秒睁眨瞪瞅怒眶呆睹"
+    },
+    "26": {
+      "writeChars": "",
+      "dictationNow": "",
+      "missingCards": ""
+    }
+  }
+}

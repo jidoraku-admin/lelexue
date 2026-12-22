@@ -76,6 +76,236 @@
    ]
   }
  },
+ "unitItems": {
+  "1": [
+   {
+    "kind": "语文要素",
+    "textbook": "关注有新鲜感的词语和句子",
+    "productIds": [
+     "u1-l1#skill",
+     "unit1.stepD_reading.r1",
+     "unit1.stepD_reading.r2",
+     "unit1.stepD_reading.r3"
+    ],
+    "status": "partial"
+   },
+   {
+    "kind": "口语交际",
+    "textbook": "口语交际《我的暑假生活》P9（选别人感兴趣的内容讲；借助图片或实物讲清楚）",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "习作",
+    "textbook": "习作《猜猜他是谁》P10（抓特点写人、不写名字；段首空两格）",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "语文园地等",
+    "textbook": "语文园地一 P11–12：梳理交流（新鲜感词句）；词句段运用（成语特点发现；朗读语气；给兴趣小组取名）；日积月累《所见》",
+    "productIds": [],
+    "status": "missing"
+   }
+  ],
+  "2": [
+   {
+    "kind": "语文要素",
+    "textbook": "运用多种方法理解难懂的词语",
+    "productIds": [
+     "u2-l4#skill",
+     "unit2.stepD_reading.r1",
+     "unit2.stepD_reading.r2",
+     "unit2.stepD_reading.r3"
+    ],
+    "status": "partial"
+   },
+   {
+    "kind": "习作",
+    "textbook": "习作《写日记》P24（内容、格式、好处）",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "语文园地等",
+    "textbook": "语文园地二 P25–26：梳理交流（理解词语的方法）；词句段运用（形容四季的词语；用什么方法理解加点词）；书写提示（横平竖直；钢笔执笔姿势）；日积月累《舟夜书所见》",
+    "productIds": [],
+    "status": "missing"
+   }
+  ],
+  "3": [
+   {
+    "kind": "语文要素",
+    "textbook": "预测的基本方法",
+    "productIds": [
+     "u3-l8#skill",
+     "unit3.stepD_reading.r1",
+     "unit3.stepD_reading.r2",
+     "unit3.stepD_reading.r3"
+    ],
+    "status": "covered"
+   },
+   {
+    "kind": "口语交际",
+    "textbook": "口语交际《名字里的故事》P41（讲清信息；表现交流兴趣）",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "习作",
+    "textbook": "习作《续写故事》P42",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "语文园地等",
+    "textbook": "语文园地三 P43–44：梳理交流（预测心得）；识字加油站（恒圣萌妥轴阁培厘，查字典认字）；词句段运用（提示语与标点；修改符号）；日积月累（4 句）",
+    "productIds": [],
+    "status": "missing"
+   }
+  ],
+  "4": [
+   {
+    "kind": "语文要素",
+    "textbook": "童话想象、编童话",
+    "productIds": [
+     "u4-l11#skill",
+     "unit4.stepD_reading.r1",
+     "unit4.stepD_reading.r2",
+     "unit4.stepD_reading.r3"
+    ],
+    "status": "partial"
+   },
+   {
+    "kind": "习作",
+    "textbook": "习作《我来编童话》P54（选词语组编；题目居中；用修改符号）",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "语文园地等",
+    "textbook": "语文园地四 P55–56：梳理交流（童话阅读体会）；识字加油站（形近字对比：申/介/宗/旨/占/乏）；词句段运用（多音字 处、假、中；口字旁动作词与拟声词；数字成语）；日积月累（3 句）；快乐读书吧《在那奇妙的王国里》P57–58",
+    "productIds": [],
+    "status": "missing"
+   }
+  ],
+  "5": [
+   {
+    "kind": "语文要素",
+    "textbook": "留心观察",
+    "productIds": [
+     "u5-l14#skill",
+     "unit5.stepD_reading.r1",
+     "unit5.stepD_reading.r2",
+     "unit5.stepD_reading.r3",
+     "unit5.stepD_reading.r4"
+    ],
+    "status": "covered"
+   },
+   {
+    "kind": "习作",
+    "textbook": "习作《我们眼中的缤纷世界》P65；例文《我家的小狗》《我爱故乡的杨梅》P66–68",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "语文园地等",
+    "textbook": "梳理与交流、初试身手 P64（留心观察的好处；用几句话写观察）",
+    "productIds": [],
+    "status": "missing"
+   }
+  ],
+  "6": [
+   {
+    "kind": "语文要素",
+    "textbook": "借助关键语句理解一段话",
+    "productIds": [
+     "u6-l16#skill",
+     "unit6.stepD_reading.r1",
+     "unit6.stepD_reading.r2",
+     "unit6.stepD_reading.r3",
+     "unit6.stepD_reading.r4"
+    ],
+    "status": "partial"
+   },
+   {
+    "kind": "习作",
+    "textbook": "习作《这儿真美》P80",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "语文园地等",
+    "textbook": "语文园地六 P81–82：梳理交流（关键语句位置）；词句段运用（「得」后补充；ABB/AABB 类词语；用开头句说一段话）；日积月累《早发白帝城》；另：第16课小练笔 P72",
+    "productIds": [],
+    "status": "missing"
+   }
+  ],
+  "7": [
+   {
+    "kind": "语文要素",
+    "textbook": "积累生动语句、记录想法",
+    "productIds": [
+     "u7-l20#skill",
+     "unit7.stepD_reading.r1",
+     "unit7.stepD_reading.r2",
+     "unit7.stepD_reading.r3",
+     "unit7.stepD_reading.r4"
+    ],
+    "status": "partial"
+   },
+   {
+    "kind": "口语交际",
+    "textbook": "口语交际《身边的“小事”》P91（清楚表达看法；汇总小组意见）",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "习作",
+    "textbook": "习作《我有一个想法》P92",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "语文园地等",
+    "textbook": "语文园地七 P93–94：梳理交流（摘抄方法）；识字加油站（虫字旁：田螺/螃蟹；鱼字旁：鲤鱼/鲫鱼/鲨鱼）；词句段运用（叠词；照样子说）；书写提示（撇捺舒展）；日积月累《采莲曲》",
+    "productIds": [],
+    "status": "missing"
+   }
+  ],
+  "8": [
+   {
+    "kind": "语文要素",
+    "textbook": "带着问题默读；写一件事",
+    "productIds": [
+     "u8-l23#skill",
+     "unit8.stepD_reading.r1",
+     "unit8.stepD_reading.r2",
+     "unit8.stepD_reading.r3",
+     "unit8.stepD_reading.r4"
+    ],
+    "status": "partial"
+   },
+   {
+    "kind": "口语交际",
+    "textbook": "口语交际《请教》P105（有礼貌请教；不清楚及时追问）",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "习作",
+    "textbook": "习作《那次经历真难忘》P106（把经过写清；注意标点）",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "语文园地等",
+    "textbook": "语文园地八 P107–108：梳理交流（默读的做法）；识字加油站（目字旁：睁眨瞪瞅怒眶呆睹）；词句段运用（近义词能否互换；列清单）；日积月累（3 条）",
+    "productIds": [],
+    "status": "missing"
+   }
+  ]
+ },
  "lessons": {
   "1": {
    "title": "大青树下的小学",
@@ -134,8 +364,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u1-l1.A",
-     "ch.explain.rad.提手旁.B",
-     "ch.explain.rad.绞丝旁.B",
      "ch.explain.u1.C"
     ]
    },
@@ -201,8 +429,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u1-l2.A",
-     "ch.explain.rad.三点水.B",
-     "ch.explain.rad.草字头.B",
      "ch.explain.u1.C"
     ]
    },
@@ -247,8 +473,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u1-l3.A",
-     "ch.explain.rad.单人旁.B",
-     "ch.explain.rad.言字旁.B",
      "ch.explain.u1.C"
     ]
    },
@@ -271,7 +495,7 @@
    "product": {
     "learnLessonId": "u2-l4",
     "charCards": "庭未斜径枫寒霜挑深落",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "庭未寒径斜枫霜挑深落",
     "matchIds": [
      "ting",
      "xie"
@@ -294,15 +518,12 @@
     ],
     "explainClipIds": [
      "ch.explain.u2-l4.A",
-     "ch.explain.rad.木字旁.B",
-     "ch.explain.rad.双人旁.B",
-     "ch.explain.rad.广字旁.B",
      "ch.explain.u2.C"
     ]
    },
    "gaps": {
     "shiziMissingCard": "磨萧促",
-    "dictationMissing": "庭相未寒径斜枫霜挑深落",
+    "dictationMissing": "相",
     "cardNotInTextbook": ""
    }
   },
@@ -334,7 +555,7 @@
    "product": {
     "learnLessonId": "u2-l5",
     "charCards": "粘印列凌增朗晶珠展乱",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "朗晶珠粘印展列凌乱",
     "matchIds": [
      "yin",
      "ling"
@@ -365,7 +586,7 @@
    },
    "gaps": {
     "shiziMissingCard": "棕",
-    "dictationMissing": "朗晶珠粘印案展列规则凌乱",
+    "dictationMissing": "案规则",
     "cardNotInTextbook": ""
    }
   },
@@ -397,7 +618,7 @@
    "product": {
     "learnLessonId": "u2-l6",
     "charCards": "钥匙缤枚邮爽橘梨菊凉",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "凉枚邮爽菊",
     "matchIds": [
      "you",
      "shuang"
@@ -424,15 +645,12 @@
     ],
     "explainClipIds": [
      "ch.explain.u2-l6.A",
-     "ch.explain.rad.木字旁.B",
-     "ch.explain.rad.绞丝旁.B",
-     "ch.explain.rad.金字旁.B",
      "ch.explain.u2.C"
     ]
    },
    "gaps": {
     "shiziMissingCard": "频勾喇叭",
-    "dictationMissing": "凉杏枚邮票爽挤争菊频勾挖油",
+    "dictationMissing": "杏票挤争频勾挖油",
     "cardNotInTextbook": ""
    }
   },
@@ -474,8 +692,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u2-l7.A",
-     "ch.explain.rad.口字旁.B",
-     "ch.explain.rad.提手旁.B",
      "ch.explain.u2.C"
     ]
    },
@@ -513,7 +729,7 @@
    "product": {
     "learnLessonId": "u3-l8",
     "charCards": "眯哦喵叽缝解偶尔",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "哦",
     "matchIds": [
      "miao",
      "feng"
@@ -540,14 +756,12 @@
     ],
     "explainClipIds": [
      "ch.explain.u3-l8.A",
-     "ch.explain.rad.口字旁.B",
-     "ch.explain.rad.绞丝旁.B",
      "ch.explain.u3.C"
     ]
    },
    "gaps": {
     "shiziMissingCard": "孵",
-    "dictationMissing": "屋板准备等暴哦钻爬漂晒",
+    "dictationMissing": "屋板准备等暴钻爬漂晒",
     "cardNotInTextbook": "解"
    }
   },
@@ -592,9 +806,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u3-l9.A",
-     "ch.explain.rad.言字旁.B",
-     "ch.explain.rad.左耳旁.B",
-     "ch.explain.rad.女字旁.B",
      "ch.explain.u3.C"
     ]
    },
@@ -648,9 +859,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u3-l10.A",
-     "ch.explain.rad.口字旁.B",
-     "ch.explain.rad.言字旁.B",
-     "ch.explain.rad.左耳旁.B",
      "ch.explain.u3.C"
     ]
    },
@@ -718,7 +926,7 @@
    "product": {
     "learnLessonId": "u4-l11",
     "charCards": "葫芦葵掘错怜宫冒肯",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "葫芦错宫肯冒怜",
     "matchIds": [
      "jue",
      "shou"
@@ -747,15 +955,12 @@
     ],
     "explainClipIds": [
      "ch.explain.u4-l11.A",
-     "ch.explain.rad.提手旁.B",
-     "ch.explain.rad.草字头.B",
-     "ch.explain.rad.金字旁.B",
      "ch.explain.u4.C"
     ]
    },
    "gaps": {
     "shiziMissingCard": "普少矩丫希冲联系瘦罢",
-    "dictationMissing": "葫芦错普宫肯冒式怜",
+    "dictationMissing": "普式",
     "cardNotInTextbook": ""
    }
   },
@@ -789,7 +994,7 @@
    "product": {
     "learnLessonId": "u4-l12",
     "charCards": "晴咬咽嗝旅胃齿骨尾",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "旅晴尾齿胃咬",
     "matchIds": [
      "gu",
      "tun",
@@ -817,13 +1022,12 @@
     ],
     "explainClipIds": [
      "ch.explain.u4-l12.A",
-     "ch.explain.rad.口字旁.B",
      "ch.explain.u4.C"
     ]
    },
    "gaps": {
     "shiziMissingCard": "答应及卷碌嚼吞",
-    "dictationMissing": "旅另睛及卷救命尾齿胃管刚咬",
+    "dictationMissing": "另睛及卷救命管刚",
     "cardNotInTextbook": "晴嗝"
    }
   },
@@ -869,8 +1073,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u4-l13.A",
-     "ch.explain.rad.言字旁.B",
-     "ch.explain.rad.三点水.B",
      "ch.explain.u4.C"
     ]
    },
@@ -929,7 +1131,7 @@
    "product": {
     "learnLessonId": "u5-l14",
     "charCards": "鹦鹉舱啦衔搭披摇捕停",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "搭披摇停捕",
     "matchIds": [
      "cang",
      "xian",
@@ -962,14 +1164,12 @@
     ],
     "explainClipIds": [
      "ch.explain.u5-l14.A",
-     "ch.explain.rad.口字旁.B",
-     "ch.explain.rad.双人旁.B",
      "ch.explain.u5.C"
     ]
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "搭亲祖披摇停羽翠蓝静悄吞捕",
+    "dictationMissing": "亲祖羽翠蓝静悄吞",
     "cardNotInTextbook": ""
    }
   },
@@ -998,7 +1198,7 @@
    "product": {
     "learnLessonId": "u5-l15",
     "charCards": "蒲英茸拢脸钓察劲喜",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "蒲英劲脸钓察拢喜",
     "matchIds": [
      "pu",
      "shua",
@@ -1030,15 +1230,12 @@
     ],
     "explainClipIds": [
      "ch.explain.u5-l15.A",
-     "ch.explain.rad.提手旁.B",
-     "ch.explain.rad.草字头.B",
-     "ch.explain.rad.金字旁.B",
      "ch.explain.u5.C"
     ]
    },
    "gaps": {
     "shiziMissingCard": "耍欠",
-    "dictationMissing": "蒲英盛耍使劲脸欠朝钓察拢喜",
+    "dictationMissing": "盛耍使欠朝",
     "cardNotInTextbook": ""
    }
   },
@@ -1072,7 +1269,7 @@
    "product": {
     "learnLessonId": "u6-l16",
     "charCards": "饶优崖参懒威武插栖厚",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "优厚",
     "matchIds": [
      "lan",
      "cha",
@@ -1099,13 +1296,12 @@
     ],
     "explainClipIds": [
      "ch.explain.u6-l16.A",
-     "ch.explain.rad.单人旁.B",
      "ch.explain.u6.C"
     ]
    },
    "gaps": {
     "shiziMissingCard": "划粪辈",
-    "dictationMissing": "景优淡浅底岩鹿划布茂密厚料",
+    "dictationMissing": "景淡浅底岩鹿划布茂密料",
     "cardNotInTextbook": ""
    }
   },
@@ -1140,7 +1336,7 @@
    "product": {
     "learnLessonId": "u6-l17",
     "charCards": "滨胳臂滩睬载逢棕帆渔",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "滨棕帆渔",
     "matchIds": [
      "tan",
      "bi",
@@ -1170,13 +1366,12 @@
     ],
     "explainClipIds": [
      "ch.explain.u6-l17.A",
-     "ch.explain.rad.三点水.B",
      "ch.explain.u6.C"
     ]
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "滨棕帆灰跟渔壳睬院透除踩",
+    "dictationMissing": "灰跟壳睬院透除踩",
     "cardNotInTextbook": ""
    }
   },
@@ -1210,7 +1405,7 @@
    "product": {
     "learnLessonId": "u6-l18",
     "charCards": "兴融侧欣封浸乳梢宿含",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "封",
     "matchIds": [
      "rong",
      "jin"
@@ -1234,13 +1429,12 @@
     ],
     "explainClipIds": [
      "ch.explain.u6-l18.A",
-     "ch.explain.rad.单人旁.B",
      "ch.explain.u6.C"
     ]
    },
    "gaps": {
     "shiziMissingCard": "舍药眠",
-    "dictationMissing": "抽封严挡坛显苍药材软刮捉",
+    "dictationMissing": "抽严挡坛显苍药材软刮捉",
     "cardNotInTextbook": "含"
    }
   },
@@ -1279,9 +1473,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u6-l19.A",
-     "ch.explain.rad.单人旁.B",
-     "ch.explain.rad.言字旁.B",
-     "ch.explain.rad.贝字旁.B",
      "ch.explain.u6.C"
     ]
    },
@@ -1304,7 +1495,7 @@
    "product": {
     "learnLessonId": "u7-l20",
     "charCards": "返苔亦抹宜望断楚至岸",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "返望断楚至岸亦抹宜",
     "matchIds": [
      "fan",
      "tai",
@@ -1335,14 +1526,12 @@
     ],
     "explainClipIds": [
      "ch.explain.u7-l20.A",
-     "ch.explain.rad.提手旁.B",
-     "ch.explain.rad.草字头.B",
      "ch.explain.u7.C"
     ]
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "返望断楚至岸孤饮亦欲抹宜",
+    "dictationMissing": "孤饮欲",
     "cardNotInTextbook": ""
    }
   },
@@ -1376,7 +1565,7 @@
    "product": {
     "learnLessonId": "u7-l21",
     "charCards": "妙奏呢喃激伟充击器汇",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "妙奏充器汇",
     "matchIds": [
      "miao",
      "zou",
@@ -1407,15 +1596,12 @@
     ],
     "explainClipIds": [
      "ch.explain.u7-l21.A",
-     "ch.explain.rad.口字旁.B",
-     "ch.explain.rad.三点水.B",
-     "ch.explain.rad.女字旁.B",
      "ch.explain.u7.C"
     ]
    },
    "gaps": {
     "shiziMissingCard": "哩",
-    "dictationMissing": "妙奏琴柔感充威器汇鸣塘",
+    "dictationMissing": "琴柔感威鸣塘",
     "cardNotInTextbook": ""
    }
   },
@@ -1450,7 +1636,7 @@
    "product": {
     "learnLessonId": "u7-l22",
     "charCards": "麻旋序贝姿萝超凡俗奥",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "序姿奥",
     "matchIds": [
      "xuan",
      "su"
@@ -1477,14 +1663,12 @@
     ],
     "explainClipIds": [
      "ch.explain.u7-l22.A",
-     "ch.explain.rad.贝字旁.B",
-     "ch.explain.rad.广字旁.B",
      "ch.explain.u7.C"
     ]
    },
    "gaps": {
     "shiziMissingCard": "贞笋秘",
-    "dictationMissing": "虾昆仅序荣枯姿态刺梨部奥秘",
+    "dictationMissing": "虾昆仅荣枯态刺梨部秘",
     "cardNotInTextbook": "贝萝"
    }
   },
@@ -1528,7 +1712,7 @@
    "product": {
     "learnLessonId": "u8-l23",
     "charCards": "司皆弃登跌持击",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "司登跌皆弃持击",
     "matchIds": [
      "si",
      "jie",
@@ -1551,13 +1735,12 @@
     ],
     "explainClipIds": [
      "ch.explain.u8-l23.A",
-     "ch.explain.rad.口字旁.B",
      "ch.explain.u8.C"
     ]
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "司登跌皆弃持击",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -1593,7 +1776,7 @@
    "product": {
     "learnLessonId": "u8-l24",
     "charCards": "差均资欧洲授项验耐励",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "差均",
     "matchIds": [
      "yu",
      "ou",
@@ -1619,13 +1802,12 @@
     ],
     "explainClipIds": [
      "ch.explain.u8-l24.A",
-     "ch.explain.rad.贝字旁.B",
      "ch.explain.u8.C"
     ]
    },
    "gaps": {
     "shiziMissingCard": "裕构",
-    "dictationMissing": "念差考试均退努单留度奋",
+    "dictationMissing": "念考试退努单留度奋",
     "cardNotInTextbook": ""
    }
   },
@@ -1658,7 +1840,7 @@
    "product": {
     "learnLessonId": "u8-l25",
     "charCards": "棒伤陆血取盘匆医迅速",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "棒伤陆血取盘匆医迅速",
     "matchIds": [
      "bang",
      "xun",
@@ -1685,15 +1867,12 @@
     ],
     "explainClipIds": [
      "ch.explain.u8-l25.A",
-     "ch.explain.rad.单人旁.B",
-     "ch.explain.rad.木字旁.B",
-     "ch.explain.rad.左耳旁.B",
      "ch.explain.u8.C"
     ]
    },
    "gaps": {
     "shiziMissingCard": "大硝危险势瓦帘担夺秒",
-    "dictationMissing": "棒伤陆血取盘匆医迅速夺秒",
+    "dictationMissing": "夺秒",
     "cardNotInTextbook": ""
    }
   },
@@ -1737,8 +1916,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u8-l26.A",
-     "ch.explain.rad.提手旁.B",
-     "ch.explain.rad.木字旁.B",
      "ch.explain.u8.C"
     ]
    },
