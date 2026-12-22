@@ -3641,6 +3641,160 @@
       ],
       "answerIndex": 1,
       "explanation": "一种物质生成两种物质，符合“一变多”。"
+    },
+    {
+      "id": "lq-u02-l1-19",
+      "lesson": "u02.l1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "level": 2,
+      "prompt": "空气质量指数（AQI）的数值从 50 升到 150，说明空气质量？",
+      "options": [
+        "变好了",
+        "变差了",
+        "没有变化"
+      ],
+      "answerIndex": 1,
+      "explanation": "AQI 数值越大，污染越重，级别越高，空气质量越差。"
+    },
+    {
+      "id": "lq-u02-l1-20",
+      "lesson": "u02.l1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "level": 1,
+      "prompt": "下列属于氧气用途的是？",
+      "options": [
+        "医疗急救供给呼吸",
+        "给食品充气防腐",
+        "制作霓虹灯"
+      ],
+      "answerIndex": 0,
+      "explanation": "氧气能供给呼吸，医疗急救、潜水、航天都要用；充氮防腐靠氮气，霓虹灯用稀有气体。"
+    },
+    {
+      "id": "lq-u02-l3-01",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 1,
+      "prompt": "工业上大量制取氧气的方法是？",
+      "options": [
+        "分离液态空气",
+        "加热高锰酸钾",
+        "电解盐水"
+      ],
+      "answerIndex": 0,
+      "explanation": "工业制氧以空气为原料，先液化再分离，成本低，适合大量生产。"
+    },
+    {
+      "id": "lq-u02-l3-02",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 1,
+      "prompt": "工业制氧的过程属于？",
+      "options": [
+        "化学变化",
+        "物理变化",
+        "既是物理变化又是化学变化"
+      ],
+      "answerIndex": 1,
+      "explanation": "分离液态空气是利用沸点不同把氮和氧分开，没有生成新物质，是物理变化。"
+    },
+    {
+      "id": "lq-u02-l3-03",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 1,
+      "prompt": "盛装工业制得的氧气的钢瓶通常漆成？",
+      "options": [
+        "蓝色",
+        "红色",
+        "黑色"
+      ],
+      "answerIndex": 0,
+      "explanation": "氧气钢瓶一般为蓝色，便于识别气体种类，避免用错。"
+    },
+    {
+      "id": "lq-u02-l3-04",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 2,
+      "prompt": "下列变化中，属于分解反应的是？",
+      "options": [
+        "硫在氧气中燃烧",
+        "加热高锰酸钾放出氧气",
+        "铁丝在氧气中燃烧"
+      ],
+      "answerIndex": 1,
+      "explanation": "分解反应是一种物质生成两种或两种以上物质；高锰酸钾受热生成锰酸钾、二氧化锰和氧气。"
+    },
+    {
+      "id": "lq-u02-l3-05",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 2,
+      "prompt": "下列变化中，属于化合反应的是？",
+      "options": [
+        "过氧化氢分解制氧气",
+        "木炭在氧气中燃烧生成二氧化碳",
+        "高锰酸钾加热分解"
+      ],
+      "answerIndex": 1,
+      "explanation": "化合反应是两种或两种以上物质生成一种物质（多变一），木炭和氧气生成二氧化碳符合。"
+    },
+    {
+      "id": "lq-u02-l3-06",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 2,
+      "prompt": "关于催化剂，下列说法正确的是？",
+      "options": [
+        "能增加生成物的质量",
+        "反应前后质量和化学性质不变",
+        "只能加快反应速率"
+      ],
+      "answerIndex": 1,
+      "explanation": "催化剂改变反应速率，本身的质量和化学性质在反应前后不变，也不会增加生成物的质量。"
+    },
+    {
+      "id": "lq-u02-l3-07",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 3,
+      "prompt": "硫、磷、铁丝在氧气中燃烧的反应，从反应类型看都属于？",
+      "options": [
+        "分解反应",
+        "化合反应",
+        "既是分解反应又是化合反应"
+      ],
+      "answerIndex": 1,
+      "explanation": "它们都是两种物质生成一种物质，属于化合反应，同时也都是氧化反应。"
+    },
+    {
+      "id": "lq-u02-l3-08",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 3,
+      "prompt": "过氧化氢溶液中加入二氧化锰后迅速冒气泡，要证明二氧化锰是催化剂，还需验证？",
+      "options": [
+        "反应后二氧化锰的质量和化学性质不变",
+        "反应后溶液变成蓝色",
+        "二氧化锰能燃烧"
+      ],
+      "answerIndex": 0,
+      "explanation": "催化剂的判断标准是改变反应速率，同时质量和化学性质在反应前后不变。"
+    },
+    {
+      "id": "lq-u02-l3-09",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 3,
+      "prompt": "下列关于分解反应与化合反应的说法正确的是？",
+      "options": [
+        "化合反应的生成物不止一种",
+        "分解反应的反应物只有一种",
+        "两类反应都不可能是氧化反应"
+      ],
+      "answerIndex": 1,
+      "explanation": "分解反应是一变多，反应物只有一种；化合反应是多变一，生成物只有一种，化合反应常是氧化反应。"
     }
   ]
 }
