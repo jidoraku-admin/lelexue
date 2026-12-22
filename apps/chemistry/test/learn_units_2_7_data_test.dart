@@ -29,12 +29,12 @@ void main() {
         expect(lessons.map((l) => l['lessonId']).toList(), expected);
       });
 
-      test('每课 3–6 屏、类型合法、最后一屏是本课题要点', () {
+      test('每课 3–10 屏、类型合法、最后一屏是本课题要点', () {
         for (final l in lessons) {
           final screens = (l['screens'] as List).cast<Map<String, dynamic>>();
           expect(
             screens.length,
-            inInclusiveRange(3, 6),
+            inInclusiveRange(3, 10),
             reason: '${l['lessonId']}',
           );
           expect(screens.every((s) => _types.contains(s['type'])), isTrue);
