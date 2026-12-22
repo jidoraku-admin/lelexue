@@ -55,18 +55,18 @@
       {"kind": "match", "label": "U1 仪器配对 仪器与用途", "introTitle": "U1 仪器用途 讲解"},
       {"kind": "safety", "label": "U1 安全讲解"}
     ]},
-    {"id": "u02.l1", "title": "课题1 我们周围的空气", "kind": "lesson"},
-    {"id": "u02.l2", "title": "课题2 氧气", "kind": "lesson", "points": ["u02.k001", "u02.k004"], "plays": ["U2-X2-2-a", "U2-X2-2-b"], "entries": [
+    {"id": "u02.l1", "title": "课题1 我们周围的空气", "kind": "lesson", "points": ["u02.k005", "u02.k006"]},
+    {"id": "u02.l2", "title": "课题2 氧气", "kind": "lesson", "points": ["u02.k001", "u02.k004", "u02.k007", "u02.k011"], "plays": ["U2-X2-2-a", "U2-X2-2-b"], "entries": [
       {"kind": "phenomenon", "label": "U2 现象播放 木炭在氧气中燃烧", "page": "U2-X2-2-a"}
     ]},
-    {"id": "u02.l3", "title": "课题3 制取氧气", "kind": "lesson", "points": ["u02.k002", "u02.k003"], "plays": ["B2-1", "B2-2", "S2-1", "S2-2"], "entries": [
+    {"id": "u02.l3", "title": "课题3 制取氧气", "kind": "lesson", "points": ["u02.k002", "u02.k003", "u02.k008", "u02.k009", "u02.k010"], "plays": ["B2-1", "B2-2", "S2-1", "S2-2"], "entries": [
       {"kind": "experiment", "page": "e1", "label": "E1 氧气的收集"},
       {"kind": "experiment", "page": "e2", "label": "E2 过氧化氢制氧"},
       {"kind": "experiment", "page": "e3", "label": "E3 氧气的检验"},
       {"kind": "experiment", "page": "e4", "label": "E4 木炭、铁丝在氧气中燃烧"}
     ]},
     {"id": "u02.a1", "title": "实验活动1 氧气的实验室制取与性质", "kind": "activity"},
-    {"id": "u02.x1", "title": "跨学科实践活动1 微型空气质量检测站", "kind": "practice"},
+    {"id": "u02.x1", "title": "跨学科实践活动1 微型空气质量检测站", "kind": "practice", "points": ["u02.k012"]},
     {"id": "u03.l1", "title": "课题1 分子和原子", "kind": "lesson", "points": ["u03.k001", "u03.k002", "u03.k003"], "plays": ["U3-X3-1-a", "U3-X3-1-b"]},
     {"id": "u03.l2", "title": "课题2 原子结构", "kind": "lesson", "points": ["u03.k004", "u03.k005", "u03.k006"]},
     {"id": "u03.l3", "title": "课题3 元素", "kind": "lesson", "points": ["u03.k007", "u03.k008", "u03.k009"]},
