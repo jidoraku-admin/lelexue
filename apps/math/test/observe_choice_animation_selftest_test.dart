@@ -25,7 +25,7 @@ void main() {
   Unit01Item byK(String k) => items.firstWhere((i) => i.id.endsWith(k));
 
   test('视觉健康：单段 ≤ 60 秒，镜头切换不超过每秒 3 次，字幕对比度 ≥ 4.5', () {
-    expect(ConceptKind.values.length, 7); // MA-32-b 增加第 2 单元两段
+    expect(ConceptKind.values.length, 5); // MA-32-b 增加第 2 单元两段
     for (final kind in ConceptKind.values) {
       final d = conceptDurationOf(kind);
       expect(d.inSeconds, lessThanOrEqualTo(60), reason: kind.name);
@@ -44,8 +44,6 @@ void main() {
   });
 
   for (final entry in {
-    'k002': '三个方块排成一排',
-    'k005': '两个方块上下叠放',
     'k006': '这是一个正方体',
   }.entries) {
     testWidgets('${entry.key}：动画期间不显示题干与选项，播完后判定正确', (tester) async {
@@ -72,12 +70,12 @@ void main() {
   }
 
   testWidgets('跳过动画后判定不变；k003 无动画直接判定', (tester) async {
-    final k002 = byK('k002');
-    await tester.pumpWidget(_app([k002]));
+    final k006 = byK('k006');
+    await tester.pumpWidget(_app([k006]));
     await tester.tap(find.byKey(const Key('concept-skip')));
     await tester.pump();
-    expect(judgeChoice(k002, k002.answer), isTrue);
-    await tester.tap(find.byKey(Key('option-${k002.answer}')));
+    expect(judgeChoice(k006, k006.answer), isTrue);
+    await tester.tap(find.byKey(Key('option-${k006.answer}')));
     await tester.pump();
     expect(find.byKey(const Key('feedback')), findsOneWidget);
 

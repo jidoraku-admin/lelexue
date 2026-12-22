@@ -17,7 +17,7 @@ import 'package:shared/progress/progress_store.dart';
 
 // MA-11-b 脚本化试玩（非真人，决定 0069）。
 // 从数学入口开始，按默认设置（入岛过场、概念动画、升级特效、第 2 岛解锁过场全部开启）
-// 模拟五类学生走完第 1 单元 30 题，记录完成率、第 1 分钟反馈、成长节点与时长。
+// 模拟五类学生走完第 1 单元 20 题，记录完成率、第 1 分钟反馈、成长节点与时长。
 // 时长为虚拟时钟：每题思考 8 秒、读答错提示 5 秒，动画按实际时长播完或立即跳过。
 // 记录见 apps/math/docs/unit01-playtest-record.md 第二节与 #191。
 
@@ -67,7 +67,7 @@ class Report {
   String fmt(Duration? d) => d == null ? '无' : '${d.inSeconds} 秒';
 
   void log(String name) => debugPrint(
-    '[playtest] $name｜完成 $questions/30｜首次答对 $firstTryCorrect/30｜'
+    '[playtest] $name｜完成 $questions/20｜首次答对 $firstTryCorrect/20｜'
     '首题 ${fmt(firstQuestion)}｜首次反馈 ${fmt(firstFeedback)}｜'
     '首次经验 ${fmt(firstXp)}｜升级 ${levelUps.map(fmt).join('、')}｜'
     '第 2 岛解锁 ${fmt(island2Unlock)}｜总时长 ${fmt(elapsed)}｜'
@@ -248,31 +248,31 @@ final _guesser = Profile(
 void main() {
   mathAutoAdvanceDelay = null; // 测试手动点「下一题」（MA-46-b）
   mathGroupSize = null; // 测试一次做完全部题（MA-46-b 分组）
-  testWidgets('A 认真型：30 题走完，第 1 分钟有反馈，15 题升 2 级并解锁第 2 岛，30 题升 3 级', (
+  testWidgets('A 认真型：20 题走完，第 1 分钟有反馈，10 题升 2 级并解锁第 2 岛，20 题满经验', (
     tester,
   ) async {
     final r = await Player(tester, _careful).play();
-    expect(r.questions, 30);
+    expect(r.questions, 20);
     expect(r.firstFeedback! < const Duration(minutes: 1), isTrue);
-    expect(r.levelUps.length, 2);
+    expect(r.levelUps.length, 1);
     expect(r.island2Unlock, isNotNull);
-    expect(r.level, '等级 3｜经验 60');
+    expect(r.level, '等级 2｜经验 40');
     expect(r.elapsed < restReminderAfter, isTrue, reason: '整单元一次走完不超过 20 分钟');
     expect(find.text('第二单元 混合运算'), findsOneWidget);
   });
 
-  testWidgets('B 典型型：每点 4/5 正确率 80%，仍全部掌握到 3 级', (tester) async {
+  testWidgets('B 典型型：每点 4/5 正确率 80%，仍全部掌握到 2 级', (tester) async {
     final r = await Player(tester, _typical).play();
-    expect(r.questions, 30);
-    expect(r.hintsShown, 6);
-    expect(r.levelUps.length, 2);
-    expect(r.level, '等级 3｜经验 60');
+    expect(r.questions, 20);
+    expect(r.hintsShown, 4);
+    expect(r.levelUps.length, 1);
+    expect(r.level, '等级 2｜经验 40');
   });
 
   testWidgets('C 吃力型：每点 3/5 正确率 60%，能走完但没有经验与升级（发现）', (tester) async {
     final r = await Player(tester, _struggling).play();
-    expect(r.questions, 30);
-    expect(r.hintsShown, 12);
+    expect(r.questions, 20);
+    expect(r.hintsShown, 8);
     expect(r.firstXp, isNull);
     expect(r.levelUps, isEmpty);
     expect(r.level, '等级 1｜经验 0');
@@ -280,18 +280,18 @@ void main() {
 
   testWidgets('D 跳过型：所有动画可跳过，成长节点不丢', (tester) async {
     final r = await Player(tester, _skipper).play();
-    expect(r.questions, 30);
+    expect(r.questions, 20);
     expect(r.animationsWatched, 0);
-    expect(r.levelUps.length, 2);
+    expect(r.levelUps.length, 1);
     expect(r.island2Unlock, isNotNull);
-    expect(r.level, '等级 3｜经验 60');
+    expect(r.level, '等级 2｜经验 40');
   });
 
   testWidgets('E 乱点型：总点第一个选项不能全对，不能刷出掌握', (tester) async {
     final r = await Player(tester, _guesser).play();
-    expect(r.questions, 30);
-    expect(r.firstTryCorrect, lessThan(24), reason: '答案位置已打散');
-    expect(r.levelUps.length, lessThan(2));
+    expect(r.questions, 20);
+    expect(r.firstTryCorrect, lessThan(20), reason: '答案位置已打散');
+    expect(r.levelUps.length, lessThan(1));
   });
 
   testWidgets('跨会话：走完后重进入口，等级与第 2 岛保持', (tester) async {
@@ -309,7 +309,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('等级 3｜经验 60'), findsOneWidget);
+    expect(find.text('等级 2｜经验 40'), findsOneWidget);
     expect(find.text('第二单元 混合运算'), findsOneWidget);
   });
 
@@ -348,7 +348,7 @@ void main() {
     expect(find.byKey(const Key('rest-reminder')), findsOneWidget);
   });
 
-  test('答案位置打散：30 题中答案在每个位置都出现', () {
+  test('答案位置打散：20 题中答案在每个位置都出现', () {
     final counts = <int, int>{};
     for (final item in _items) {
       final p = displayOptions(item).indexOf(item.answer);
@@ -358,6 +358,6 @@ void main() {
     }
     debugPrint('[playtest] 答案位置分布 $counts');
     expect(counts.keys.toSet(), {0, 1, 2});
-    expect(counts.values.every((c) => c >= 5), isTrue);
+    expect(counts.values.every((c) => c >= 4), isTrue);
   });
 }
