@@ -401,6 +401,10 @@ void main() {
 }
 
 class _FakeAuthClient implements AuthClient {
+  @override
+  Future<AuthSession> refresh(String sessionToken) async =>
+      throw const AuthException('invalid_session');
+
   String? failWith;
   Stage? stage;
   String? lastType;

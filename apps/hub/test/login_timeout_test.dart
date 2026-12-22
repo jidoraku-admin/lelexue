@@ -9,6 +9,10 @@ import 'package:lelexue_hub/login_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _PendingClient implements AuthClient {
+  @override
+  Future<AuthSession> refresh(String sessionToken) async =>
+      throw const AuthException('invalid_session');
+
   _PendingClient(this.completer);
   final Completer<AuthSession> completer;
   @override

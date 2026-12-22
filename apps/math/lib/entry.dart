@@ -527,6 +527,10 @@ class _MathEntryState extends State<MathEntry> {
     return parseLearnUnit(raw)[learnLessonId(lesson)];
   }
 
+  // MA-66：单元自己的缩略图；缺图用学科主插画。
+  String? _unitThumb(UnitSpec u) =>
+      u.thumbFile ?? MathCatalogRegistry.current.subjectArt;
+
   // MA-40-a：关卡内的工具入口；未开放时提示升级条件，不进入。
   Widget _toolButton(UnitSpec spec) {
     const table = ToolUnlockTable();
@@ -704,6 +708,8 @@ class _MathEntryState extends State<MathEntry> {
             MathEntryCard(
               key: const Key('math-unit01'),
               leading: Icons.menu_book,
+              thumb: _unitThumb(unitSpecFor(1)!),
+              thumbFallback: MathCatalogRegistry.current.subjectArt,
               title: unitSpecFor(1)!.entryText,
               onTap: () => _openUnit(unitSpecFor(1)!),
             ),
@@ -713,6 +719,8 @@ class _MathEntryState extends State<MathEntry> {
                 leading: _unlocks.isUnlocked(u.unitNo, _ledger.level)
                     ? Icons.menu_book
                     : Icons.lock,
+                thumb: _unitThumb(u),
+                thumbFallback: MathCatalogRegistry.current.subjectArt,
                 locked: !_unlocks.isUnlocked(u.unitNo, _ledger.level),
                 title: _unlocks.isUnlocked(u.unitNo, _ledger.level)
                     ? '${mathUnitLabel(u.unitNo)} ${u.title}'
