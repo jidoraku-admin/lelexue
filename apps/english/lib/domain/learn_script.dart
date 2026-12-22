@@ -4,6 +4,7 @@
 library;
 
 import '../data/english_edition.dart';
+
 import 'dart:convert';
 
 enum LearnScreenType { scene, vocab, pattern, check }
@@ -60,7 +61,9 @@ String? learnScriptAsset(String unitCode) {
     r'^unit\s*(\d+)$',
     caseSensitive: false,
   ).firstMatch(unitCode.trim());
-  return m == null ? null : '${englishEditionBase('assets/learn')}/unit${m.group(1)}.json';
+  return m == null
+      ? null
+      : '${englishEditionBase('assets/learn')}/unit${m.group(1)}.json';
 }
 
 /// 解析学习数据，返回「课号 → 脚本」。课号取自 lessonId 末尾的 `-l<N>`。

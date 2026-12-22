@@ -613,12 +613,16 @@ Widget _decorationStrip(List<String> ids) {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.home_work,
-                    size: 18, color: LxColors.textSecondary),
+                const Icon(
+                  Icons.home_work,
+                  size: 18,
+                  color: LxColors.textSecondary,
+                ),
                 const SizedBox(width: 6),
-                Text(decorationNames[id] ?? id,
-                    style: const TextStyle(
-                        fontSize: 14, color: LxColors.text)),
+                Text(
+                  decorationNames[id] ?? id,
+                  style: const TextStyle(fontSize: 14, color: LxColors.text),
+                ),
               ],
             ),
           ),

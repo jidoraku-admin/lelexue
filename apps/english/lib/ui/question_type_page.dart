@@ -89,8 +89,10 @@ class _QuestionTypePageState extends State<QuestionTypePage> {
                             ),
                           ),
                         ),
-                        const Icon(Icons.chevron_right,
-                            color: LxColors.textSecondary),
+                        const Icon(
+                          Icons.chevron_right,
+                          color: LxColors.textSecondary,
+                        ),
                       ],
                     ),
                   ),

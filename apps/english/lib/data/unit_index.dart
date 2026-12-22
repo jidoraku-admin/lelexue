@@ -34,17 +34,24 @@ class UnitIndex {
 
   /// 册别名（index.json 的 editionTitle，如「人教版三年级上」）；缺省为空串，换版本只换数据。
   Future<String> editionTitle() async {
-    final raw = await englishBundle.loadString('${englishEditionBase('assets/data')}/index.json');
-    return ((jsonDecode(raw) as Map<String, dynamic>)['editionTitle'] as String?) ?? '';
+    final raw = await englishBundle.loadString(
+      '${englishEditionBase('assets/data')}/index.json',
+    );
+    return ((jsonDecode(raw) as Map<String, dynamic>)['editionTitle']
+            as String?) ??
+        '';
   }
 
   Future<List<UnitIndexEntry>> load() async {
-    final raw = await englishBundle.loadString('${englishEditionBase('assets/data')}/index.json');
+    final raw = await englishBundle.loadString(
+      '${englishEditionBase('assets/data')}/index.json',
+    );
     final units = (jsonDecode(raw) as Map<String, dynamic>)['units'] as List;
     return [
       for (final u in units)
         UnitIndexEntry(
-          assetPath: '${englishEditionBase('assets/data')}/${(u as Map)['file']}',
+          assetPath:
+              '${englishEditionBase('assets/data')}/${(u as Map)['file']}',
           code: u['code'] as String,
           title: u['title'] as String,
           validation: u['validation'] as String,

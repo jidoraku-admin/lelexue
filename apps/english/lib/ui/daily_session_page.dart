@@ -336,23 +336,22 @@ class _PhasePill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: active ? LxColors.subjectColor('english') : Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color:
-                active ? LxColors.subjectColor('english') : LxColors.tileEdge,
-            width: 2,
-          ),
-        ),
-        child: Text(
-          text,
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            color: active ? Colors.white : LxColors.text,
-          ),
-        ),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    decoration: BoxDecoration(
+      color: active ? LxColors.subjectColor('english') : Colors.white,
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(
+        color: active ? LxColors.subjectColor('english') : LxColors.tileEdge,
+        width: 2,
+      ),
+    ),
+    child: Text(
+      text,
+      style: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        color: active ? Colors.white : LxColors.text,
+      ),
+    ),
+  );
 }

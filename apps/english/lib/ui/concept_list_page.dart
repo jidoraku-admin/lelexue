@@ -33,11 +33,15 @@ class ConceptListPage extends StatelessWidget {
           for (final e in entries)
             LxCard(
               padding: EdgeInsets.zero,
-              onTap: () => Navigator.of(context)
-                  .push(MaterialPageRoute(builder: (_) => e.build())),
+              onTap: () =>
+                  Navigator.of(context)
+                      .push(MaterialPageRoute(builder: (_) => e.build())),
               child: ListTile(
                 key: ValueKey<String>('concept-${e.id}'),
-                leading: Icon(Icons.movie, color: LxColors.subjectColor('english')),
+                leading: Icon(
+                  Icons.movie,
+                  color: LxColors.subjectColor('english'),
+                ),
                 title: Text(e.title),
                 subtitle: const Text('动画讲解 · 不计分，可跳过'),
               ),

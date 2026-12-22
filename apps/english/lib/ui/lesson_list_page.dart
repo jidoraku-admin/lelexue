@@ -240,44 +240,48 @@ class _LessonListPageState extends State<LessonListPage> {
           appBar: AppBar(
             title: Text(d == null ? '' : '${d.unit.code} ${d.unit.title}'),
             // 标题独占一行；按钮放到标题下方一行，避免 390 宽时标题被挤成「Un…」。
-            bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(72),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      if (d != null && d.scripts.isNotEmpty)
-                        LxButton.secondary(
-                          key: const ValueKey<String>('open-knowledge-album'),
-                          label: _albumLabel(d),
-                          expand: false,
-                          onPressed: () => _openAlbum(d),
-                        ),
-                      LxButton.secondary(
-                        key: const ValueKey<String>('open-unit-overview'),
-                        label: '单元总览',
-                        expand: false,
-                        onPressed: () async {
-                          await Navigator.of(context).push<void>(
-                            MaterialPageRoute(
-                              builder: (_) => UnitMapPage(
-                                assetPath: widget.assetPath,
-                                firstLevelLocked: widget.firstLevelLocked,
+            bottom: d == null
+                ? null
+                : PreferredSize(
+                    preferredSize: const Size.fromHeight(72),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (d.scripts.isNotEmpty)
+                              LxButton.secondary(
+                                key: const ValueKey<String>(
+                                  'open-knowledge-album',
+                                ),
+                                label: _albumLabel(d),
+                                expand: false,
+                                onPressed: () => _openAlbum(d),
                               ),
+                            const SizedBox(width: 8),
+                            LxButton.secondary(
+                              key: const ValueKey<String>('open-unit-overview'),
+                              label: '单元总览',
+                              expand: false,
+                              onPressed: () async {
+                                await Navigator.of(context).push<void>(
+                                  MaterialPageRoute(
+                                    builder: (_) => UnitMapPage(
+                                      assetPath: widget.assetPath,
+                                      firstLevelLocked: widget.firstLevelLocked,
+                                    ),
+                                  ),
+                                );
+                                if (mounted) _reload();
+                              },
                             ),
-                          );
-                          if (mounted) _reload();
-                        },
+                          ],
+                        ),
                       ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
-            ),
           ),
           body: _body(snap, d),
         );
@@ -381,8 +385,6 @@ class _LessonListPageState extends State<LessonListPage> {
               const Text('本课题目待补充')
             else
               Wrap(
-                spacing: 8,
-                runSpacing: 8,
                 children: [
                   for (var j = 0; j < lesson.steps.length; j++)
                     _stepButton(d, lessons, i, j),

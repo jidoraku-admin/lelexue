@@ -1,7 +1,9 @@
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+
 import 'lx_loading_view.dart';
+
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/dictation_store.dart';

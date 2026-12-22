@@ -18,7 +18,11 @@ const String concept001TooHint = '回答时多说一个 too，意思是“也”
 const StorySegment concept001Segment = StorySegment(
   title: '很高兴认识你',
   cues: [
-    SubtitleCue(shot: 'c1-1', duration: Duration(seconds: 5), zh: '第一次见面，该说什么？'),
+    SubtitleCue(
+      shot: 'c1-1',
+      duration: Duration(seconds: 5),
+      zh: '第一次见面，该说什么？',
+    ),
     SubtitleCue(
       shot: 'c1-2',
       duration: Duration(seconds: 9),

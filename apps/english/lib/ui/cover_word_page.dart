@@ -53,18 +53,14 @@ class _CoverWordPageState extends State<CoverWordPage> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    (_coverZh
-                        ? LxButton.primary
-                        : LxButton.secondary)(
+                    (_coverZh ? LxButton.primary : LxButton.secondary)(
                       key: const Key('cover-zh'),
                       label: '遮中文',
                       expand: false,
                       onPressed: () => _switchSide(true),
                     ),
                     const SizedBox(width: 12),
-                    (!_coverZh
-                        ? LxButton.primary
-                        : LxButton.secondary)(
+                    (!_coverZh ? LxButton.primary : LxButton.secondary)(
                       key: const Key('cover-en'),
                       label: '遮英文',
                       expand: false,
