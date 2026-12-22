@@ -3,7 +3,7 @@
     "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
     "subject": "math",
     "unit": "第 5 单元 线和角（人教版三年级上册，书页 61–72）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；9 个知识点，共 63 题（k002、k005、k006 各 9 题，其余每点 6 题），不依赖图片"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；9 个知识点，共 66 题（k002、k005、k006、k009 各 9 题，其余每点 6 题；MA-76 为 k009 补点子图、七巧板、剪角各 1 题），不依赖图片"
   },
   "items": [
     {
@@ -2832,6 +2832,141 @@
       },
       "explanation": {
         "text": "把折出的角和三角尺上的直角重合比一比，就能判断是不是直角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i064",
+      "legacyId": "math.g3.v1.u05.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "在点子图上画角，先在点子图上找一个点作顶点，再怎么做？"
+      },
+      "options": [
+        {
+          "text": "从这个点沿格点画出两条射线"
+        },
+        {
+          "text": "只画一条线段"
+        },
+        {
+          "text": "随便点三个点"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：角有一个顶点、两条边。"
+      },
+      "explanation": {
+        "text": "角由一个顶点和两条边组成，所以从顶点向外画两条射线（边）就得到一个角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i065",
+      "legacyId": "math.g3.v1.u05.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "七巧板里的小正方形，它的四个角都是什么角？"
+      },
+      "options": [
+        {
+          "text": "锐角"
+        },
+        {
+          "text": "直角"
+        },
+        {
+          "text": "钝角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：正方形的角可以用三角尺上的直角比一比。"
+      },
+      "explanation": {
+        "text": "小正方形的四个角都和三角尺上的直角一样大，都是直角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i066",
+      "legacyId": "math.g3.v1.u05.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "把一张纸剪出一个角，再和另一个角拼在一起，拼成的新角比原来每个角怎么样？"
+      },
+      "options": [
+        {
+          "text": "更大"
+        },
+        {
+          "text": "更小"
+        },
+        {
+          "text": "不变"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：把两个角拼在一起，张口会变大。"
+      },
+      "explanation": {
+        "text": "两个角拼在一起，新角的张口比原来每个角都大。"
       },
       "source": {
         "origin": "original",
