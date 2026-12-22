@@ -12,6 +12,7 @@ import 'dialogue_branch_page.dart';
 import 'frog_pond_game_page.dart';
 import 'gate_page.dart';
 import 'guess_game_page.dart';
+import 'sentence_blocks_page.dart';
 import 'word_drag_page.dart';
 import 'word_uno_page.dart';
 import 'match_game_page.dart';
@@ -108,6 +109,12 @@ class _GameHubPageState extends State<GameHubPage> {
         desc: '听到词，把字母块拖进空格拼出来，拼对的块越多图标越长大。',
         icon: Icons.spellcheck,
         page: WordDragPage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '句子积木',
+        desc: '把词块拖成一整句，拼对听整句朗读，顺序错了句子读不通。',
+        icon: Icons.view_module,
+        page: SentenceBlocksPage(assetPath: assetPath),
       ),
       _Game(
         title: '青蛙吃虫',
