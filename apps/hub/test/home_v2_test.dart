@@ -35,6 +35,27 @@ void main() {
     });
   }
 
+  testWidgets('S-66-b：1280 宽学科卡不过高，插画放大；390 不变', (tester) async {
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    Future<Size> cardSize(double w) async {
+      await tester.binding.setSurfaceSize(Size(w, 1000));
+      await tester.pumpWidget(HubApp(auth: AuthController(_NoAuth())));
+      await tester.pump();
+      return tester.getSize(find.byType(SubjectGradientCard).first);
+    }
+
+    double illu() => tester
+        .widget<SubjectGradientCard>(find.byType(SubjectGradientCard).first)
+        .illustrationSize;
+    final wide = await cardSize(1280);
+    expect(wide.height, lessThan(wide.width * 0.6));
+    expect(illu(), 96);
+    final narrow = await cardSize(390);
+    expect(narrow.width / narrow.height, closeTo(1.3, 0.05));
+    expect(illu(), 64);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('404 页显示吉祥物与回首页按钮', (tester) async {
     await tester.binding.setSurfaceSize(const Size(390, 800));
     addTearDown(() => tester.binding.setSurfaceSize(null));

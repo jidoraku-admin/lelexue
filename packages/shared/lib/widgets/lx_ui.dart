@@ -469,6 +469,7 @@ class SubjectGradientCard extends StatelessWidget {
     this.learned = 0,
     this.total = 0,
     this.illustration,
+    this.illustrationSize = 64,
   });
 
   final String subject;
@@ -480,6 +481,9 @@ class SubjectGradientCard extends StatelessWidget {
 
   /// 右下角学科主插画（S-58-d 的 SubjectIllustration）；缺省不显示。
   final Widget? illustration;
+
+  /// 插画槽边长；宽屏卡片变矮后由首页放大（S-66-b）。
+  final double illustrationSize;
 
   @override
   Widget build(BuildContext context) {
@@ -495,8 +499,8 @@ class SubjectGradientCard extends StatelessWidget {
             Positioned(
               right: 8,
               bottom: 8,
-              width: 64,
-              height: 64,
+              width: illustrationSize,
+              height: illustrationSize,
               child: ExcludeSemantics(child: illustration!),
             ),
           Padding(
