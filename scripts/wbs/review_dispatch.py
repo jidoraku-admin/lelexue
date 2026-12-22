@@ -22,7 +22,7 @@ def is_review(r, rid):
             or "未定稿" in r["status"] or "待总监定稿" in r["status"]
             # 与 claimable.py 一致：英语行负责写「英语」、行号无 RV 的审核/定稿行（如 EN-T-231「设计定稿」，二级功能「审核」）
             # claimable.py 已排除，这里若不派发则两边都不管
-            or (r.get("file", "").startswith("wbs-english") and "审核" in (r.get("title", "") + r.get("sec", ""))))
+            or (r.get("file", "").startswith("wbs-english") and "审核" in (r.get("title", "")[:30] + r.get("sec", ""))))
 
 
 NON_DELIVERABLE = ("见明细", "汇总行", "已裁定", "上线前", "持续", "记载", "后续", "已定")
