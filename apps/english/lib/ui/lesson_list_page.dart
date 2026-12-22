@@ -14,6 +14,7 @@ import '../domain/learn_script.dart';
 import '../domain/lesson_catalog.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
+import 'explain_page.dart';
 import 'learn_cards_page.dart';
 import 'learn_flow_page.dart';
 import 'knowledge_album_page.dart';
@@ -114,6 +115,21 @@ class _LessonListPageState extends State<LessonListPage> {
         )[lesson.number];
       } catch (_) {
         script = null;
+      }
+    }
+    // 讲解（EN-T-322）：从头学才先看讲解；答错回链、补学跳到指定屏时不重复。
+    if (startAt == null) {
+      final explain = await loadExplainLesson(d.unit.code, lesson.number);
+      if (!mounted) return;
+      if (explain != null) {
+        await Navigator.of(context).push<bool>(
+          MaterialPageRoute(
+            builder: (_) => ExplainPage(
+              lesson: explain,
+              backendFactory: widget.storyFilmBackendFactory,
+            ),
+          ),
+        );
       }
     }
     if (!mounted) return;
