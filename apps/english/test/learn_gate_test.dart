@@ -90,6 +90,8 @@ void main() {
     await tester.tap(find.byKey(const Key('learn-skip')));
     await tester.pumpAndSettle();
     final done = find.byKey(const Key('learn-complete'));
+    await tester.ensureVisible(done);
+    await tester.pump();
     await tester.tap(done);
     await tester.pumpAndSettle();
     expect(find.byType(LearnFlowPage), findsNothing);
