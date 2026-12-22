@@ -1,5 +1,5 @@
 // R3 赛道测速场页面（PH-IN-39，依 round2/briefs/r3-speed-track.md 的测速场部分）。
-// 玩法：拖终点旗 → 读路程 s 与停表 t → 填速度并选单位。无倒计时、无扣分；
+// 玩法：拖终点旗 → 读路程 s 与秒表 t → 填速度并选单位。无倒计时、无扣分；
 // 错了只说原因，可再试；连错 2 次降一档。原创内容，CustomPainter 自绘。
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
