@@ -126,22 +126,22 @@
    "id": "english.g3.pep.u05.cd004",
    "itemType": "complete_dialogue",
    "knowledgePoints": [
-    "english.g3.pep.u05.k004"
+    "english.g3.pep.u05.k002"
    ],
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "A: Look at the ____ bird!\nB: Wow! It is pink."
+    "text": "A: What colour is it?\nB: ____ pink."
    },
    "options": [
     {
-     "text": "cute"
+     "text": "It's"
     },
     {
      "text": "Bye"
     },
     {
-     "text": "is"
+     "text": "What"
     }
    ],
    "answer": {
@@ -149,7 +149,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "cute 是可爱的，Look at the cute bird! 说得通。"
+    "text": "被问颜色，用 It's ___. 回答：It's pink."
    },
    "source": {
     "origin": "original",

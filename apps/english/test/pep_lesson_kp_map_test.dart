@@ -47,7 +47,6 @@ void main() {
   const knownOutOfScope = <int, Set<String>>{
     1: {'goodbye'},
     2: {'friend'},
-    5: {'look'},
   };
 
   Map<String, dynamic> readJson(String path) =>

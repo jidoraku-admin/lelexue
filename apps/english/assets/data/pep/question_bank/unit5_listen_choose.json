@@ -249,23 +249,23 @@
    "id": "english.g3.pep.u05.lc007",
    "itemType": "listen_choose",
    "knowledgePoints": [
-    "english.g3.pep.u05.k004"
+    "english.g3.pep.u05.k003"
    ],
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "audio": "look",
+    "audio": "like",
     "text": "听一听，这个词是什么意思？"
    },
    "options": [
-    {
-     "text": "看"
-    },
     {
      "text": "喜欢"
     },
     {
      "text": "什么"
+    },
+    {
+     "text": "紫色"
     }
    ],
    "answer": {
@@ -273,7 +273,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "look 是看。"
+    "text": "like 是喜欢。"
    },
    "source": {
     "origin": "original",
@@ -289,7 +289,7 @@
    "id": "english.g3.pep.u05.lc008",
    "itemType": "listen_choose",
    "knowledgePoints": [
-    "english.g3.pep.u05.k004"
+    "english.g3.pep.u05.k002"
    ],
    "level": 2,
    "difficulty": 2,

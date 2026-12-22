@@ -62,14 +62,6 @@
       "slowAudioAsset": "assets/audio/slow/brown.wav"
     },
     {
-      "en": "look",
-      "zh": "看",
-      "example": "Look at the bird.",
-      "imageAsset": "assets/art/pep/words/look.svg",
-      "audioAsset": "assets/audio/look.wav",
-      "slowAudioAsset": "assets/audio/slow/look.wav"
-    },
-    {
       "en": "like",
       "zh": "喜欢",
       "example": "I like blue.",
@@ -109,14 +101,6 @@
       "examples": [
         "I like pink.",
         "I like brown."
-      ]
-    },
-    {
-      "pattern": "Look at the ___.",
-      "usage": "Look at the 后面接要看的东西。",
-      "examples": [
-        "Look at the flower.",
-        "Look at the bird."
       ]
     }
   ],

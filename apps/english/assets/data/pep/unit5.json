@@ -21,11 +21,6 @@
    "id": "english.g3.pep.u05.k003",
    "name": "说喜欢的颜色",
    "pattern": "I like ___."
-  },
-  {
-   "id": "english.g3.pep.u05.k004",
-   "name": "看颜色",
-   "pattern": "Look at the ___."
   }
  ],
  "words": [
@@ -56,10 +51,6 @@
   {
    "en": "brown",
    "zh": "棕色"
-  },
-  {
-   "en": "look",
-   "zh": "看"
   },
   {
    "en": "like",
@@ -100,11 +91,9 @@
    "lessonId": "u5-b",
    "title": "How do colours help us?",
    "knowledgePoints": [
-    "english.g3.pep.u05.k003",
-    "english.g3.pep.u05.k004"
+    "english.g3.pep.u05.k003"
    ],
    "words": [
-    "look",
     "like",
     "pink",
     "purple",

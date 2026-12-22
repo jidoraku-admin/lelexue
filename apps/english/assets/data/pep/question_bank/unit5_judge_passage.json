@@ -135,25 +135,25 @@
    "id": "english.g3.pep.u05.jp004",
    "itemType": "judge_passage",
    "knowledgePoints": [
-    "english.g3.pep.u05.k004"
+    "english.g3.pep.u05.k002"
    ],
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Amy: Look at the rainbow.\nAmy: I see red, orange and yellow.\nAmy 在看什么？"
+    "text": "Amy: What colour is it?\nBen: It's orange.\nBen 说它是什么颜色？"
    },
    "options": [
     {
-     "text": "彩虹"
+     "text": "橙色"
     },
     {
-     "text": "一只猫"
+     "text": "蓝色"
     },
     {
-     "text": "一棵树"
+     "text": "粉色"
     },
     {
-     "text": "一本书"
+     "text": "白色"
     }
    ],
    "answer": {
@@ -161,7 +161,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "Amy 在看 rainbow（彩虹）并说出颜色。"
+    "text": "Ben 回答 It's orange.，orange 是橙色。"
    },
    "source": {
     "origin": "original",

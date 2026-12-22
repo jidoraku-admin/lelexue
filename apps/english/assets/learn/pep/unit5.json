@@ -12,7 +12,7 @@
         {"type": "vocab", "text": "先认三种颜色：blue 是蓝色，black 是黑色，white 是白色。", "words": ["blue", "black", "white"]},
         {"type": "vocab", "text": "再认 orange 是橙色，what 是什么。", "words": ["orange", "what"]},
         {"type": "pattern", "text": "想问颜色，用 What colour is it? 回答用 It's ___. 比如 It's blue.", "words": ["what", "blue"]},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "有人问 What colour is it?，天空是蓝色，应该说？", "options": ["It's blue.", "I like pink.", "Look at the tree."], "answer": 0, "replayScreen": 3}}
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "有人问 What colour is it?，天空是蓝色，应该说？", "options": ["It's blue.", "I like pink.", "What colour is it?"], "answer": 0, "replayScreen": 3}}
       ],
       "keyPoints": [
         "blue 蓝，black 黑，white 白。",
@@ -26,14 +26,14 @@
       "screens": [
         {"type": "scene", "text": "阿圆打开一盒蜡笔，灯灯说：快看，还有好多颜色！"},
         {"type": "vocab", "text": "先认三种颜色：pink 是粉色，purple 是紫色，brown 是棕色。", "words": ["pink", "purple", "brown"]},
-        {"type": "vocab", "text": "再认两个常用词：look 是看，like 是喜欢。", "words": ["look", "like"]},
-        {"type": "pattern", "text": "想说喜欢的颜色，用 I like ___. 想让别人看，用 Look at the ___.", "words": ["like", "look"]},
+        {"type": "vocab", "text": "再认一个常用词：like 是喜欢。", "words": ["like"]},
+        {"type": "pattern", "text": "想说喜欢的颜色，用 I like ___. 比如 I like pink.", "words": ["like", "pink"]},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "你喜欢紫色，应该说？", "options": ["I like purple.", "It's black.", "What colour is it?"], "answer": 0, "replayScreen": 3}}
       ],
       "keyPoints": [
         "pink 粉，purple 紫，brown 棕。",
         "I like ___. 我喜欢___。",
-        "Look at the ___. 看那个___。"
+        "like 是喜欢，后面接颜色。"
       ]
     },
     {

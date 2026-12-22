@@ -31,8 +31,8 @@ void main() {
     expect(unit['source'], isNot(contains('source-texts')));
   });
 
-  test('词表：10 个词都有中文，课内词都在词表且有词图', () {
-    expect(words.length, 10);
+  test('词表：9 个词都有中文，课内词都在词表且有词图', () {
+    expect(words.length, 9);
     for (final w in words) {
       expect((w['en'] as String).trim(), isNotEmpty);
       expect((w['zh'] as String).trim(), isNotEmpty);

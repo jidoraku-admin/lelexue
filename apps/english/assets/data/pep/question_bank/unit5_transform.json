@@ -99,17 +99,17 @@
    "id": "english.g3.pep.u05.tr004",
    "itemType": "transform",
    "knowledgePoints": [
-    "english.g3.pep.u05.k004"
+    "english.g3.pep.u05.k002"
    ],
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "把 Look at the red flower. 改成看蓝色的花（用 blue）。"
+    "text": "把 It's red. 改成蓝色（用 blue）。"
    },
    "answer": {
     "kind": "text",
     "accepted": [
-     "Look at the blue flower."
+     "It's blue."
     ]
    },
    "explanation": {
