@@ -76,6 +76,236 @@
    ]
   }
  },
+ "unitItems": {
+  "1": [
+   {
+    "kind": "语文要素",
+    "textbook": "关注有新鲜感的词语和句子",
+    "productIds": [
+     "u1-l1#skill",
+     "unit1.stepD_reading.r1",
+     "unit1.stepD_reading.r2",
+     "unit1.stepD_reading.r3"
+    ],
+    "status": "partial"
+   },
+   {
+    "kind": "口语交际",
+    "textbook": "口语交际《我的暑假生活》P9（选别人感兴趣的内容讲；借助图片或实物讲清楚）",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "习作",
+    "textbook": "习作《猜猜他是谁》P10（抓特点写人、不写名字；段首空两格）",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "语文园地等",
+    "textbook": "语文园地一 P11–12：梳理交流（新鲜感词句）；词句段运用（成语特点发现；朗读语气；给兴趣小组取名）；日积月累《所见》",
+    "productIds": [],
+    "status": "missing"
+   }
+  ],
+  "2": [
+   {
+    "kind": "语文要素",
+    "textbook": "运用多种方法理解难懂的词语",
+    "productIds": [
+     "u2-l4#skill",
+     "unit2.stepD_reading.r1",
+     "unit2.stepD_reading.r2",
+     "unit2.stepD_reading.r3"
+    ],
+    "status": "partial"
+   },
+   {
+    "kind": "习作",
+    "textbook": "习作《写日记》P24（内容、格式、好处）",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "语文园地等",
+    "textbook": "语文园地二 P25–26：梳理交流（理解词语的方法）；词句段运用（形容四季的词语；用什么方法理解加点词）；书写提示（横平竖直；钢笔执笔姿势）；日积月累《舟夜书所见》",
+    "productIds": [],
+    "status": "missing"
+   }
+  ],
+  "3": [
+   {
+    "kind": "语文要素",
+    "textbook": "预测的基本方法",
+    "productIds": [
+     "u3-l8#skill",
+     "unit3.stepD_reading.r1",
+     "unit3.stepD_reading.r2",
+     "unit3.stepD_reading.r3"
+    ],
+    "status": "covered"
+   },
+   {
+    "kind": "口语交际",
+    "textbook": "口语交际《名字里的故事》P41（讲清信息；表现交流兴趣）",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "习作",
+    "textbook": "习作《续写故事》P42",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "语文园地等",
+    "textbook": "语文园地三 P43–44：梳理交流（预测心得）；识字加油站（恒圣萌妥轴阁培厘，查字典认字）；词句段运用（提示语与标点；修改符号）；日积月累（4 句）",
+    "productIds": [],
+    "status": "missing"
+   }
+  ],
+  "4": [
+   {
+    "kind": "语文要素",
+    "textbook": "童话想象、编童话",
+    "productIds": [
+     "u4-l11#skill",
+     "unit4.stepD_reading.r1",
+     "unit4.stepD_reading.r2",
+     "unit4.stepD_reading.r3"
+    ],
+    "status": "partial"
+   },
+   {
+    "kind": "习作",
+    "textbook": "习作《我来编童话》P54（选词语组编；题目居中；用修改符号）",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "语文园地等",
+    "textbook": "语文园地四 P55–56：梳理交流（童话阅读体会）；识字加油站（形近字对比：申/介/宗/旨/占/乏）；词句段运用（多音字 处、假、中；口字旁动作词与拟声词；数字成语）；日积月累（3 句）；快乐读书吧《在那奇妙的王国里》P57–58",
+    "productIds": [],
+    "status": "missing"
+   }
+  ],
+  "5": [
+   {
+    "kind": "语文要素",
+    "textbook": "留心观察",
+    "productIds": [
+     "u5-l14#skill",
+     "unit5.stepD_reading.r1",
+     "unit5.stepD_reading.r2",
+     "unit5.stepD_reading.r3",
+     "unit5.stepD_reading.r4"
+    ],
+    "status": "covered"
+   },
+   {
+    "kind": "习作",
+    "textbook": "习作《我们眼中的缤纷世界》P65；例文《我家的小狗》《我爱故乡的杨梅》P66–68",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "语文园地等",
+    "textbook": "梳理与交流、初试身手 P64（留心观察的好处；用几句话写观察）",
+    "productIds": [],
+    "status": "missing"
+   }
+  ],
+  "6": [
+   {
+    "kind": "语文要素",
+    "textbook": "借助关键语句理解一段话",
+    "productIds": [
+     "u6-l16#skill",
+     "unit6.stepD_reading.r1",
+     "unit6.stepD_reading.r2",
+     "unit6.stepD_reading.r3",
+     "unit6.stepD_reading.r4"
+    ],
+    "status": "partial"
+   },
+   {
+    "kind": "习作",
+    "textbook": "习作《这儿真美》P80",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "语文园地等",
+    "textbook": "语文园地六 P81–82：梳理交流（关键语句位置）；词句段运用（「得」后补充；ABB/AABB 类词语；用开头句说一段话）；日积月累《早发白帝城》；另：第16课小练笔 P72",
+    "productIds": [],
+    "status": "missing"
+   }
+  ],
+  "7": [
+   {
+    "kind": "语文要素",
+    "textbook": "积累生动语句、记录想法",
+    "productIds": [
+     "u7-l20#skill",
+     "unit7.stepD_reading.r1",
+     "unit7.stepD_reading.r2",
+     "unit7.stepD_reading.r3",
+     "unit7.stepD_reading.r4"
+    ],
+    "status": "partial"
+   },
+   {
+    "kind": "口语交际",
+    "textbook": "口语交际《身边的“小事”》P91（清楚表达看法；汇总小组意见）",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "习作",
+    "textbook": "习作《我有一个想法》P92",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "语文园地等",
+    "textbook": "语文园地七 P93–94：梳理交流（摘抄方法）；识字加油站（虫字旁：田螺/螃蟹；鱼字旁：鲤鱼/鲫鱼/鲨鱼）；词句段运用（叠词；照样子说）；书写提示（撇捺舒展）；日积月累《采莲曲》",
+    "productIds": [],
+    "status": "missing"
+   }
+  ],
+  "8": [
+   {
+    "kind": "语文要素",
+    "textbook": "带着问题默读；写一件事",
+    "productIds": [
+     "u8-l23#skill",
+     "unit8.stepD_reading.r1",
+     "unit8.stepD_reading.r2",
+     "unit8.stepD_reading.r3",
+     "unit8.stepD_reading.r4"
+    ],
+    "status": "partial"
+   },
+   {
+    "kind": "口语交际",
+    "textbook": "口语交际《请教》P105（有礼貌请教；不清楚及时追问）",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "习作",
+    "textbook": "习作《那次经历真难忘》P106（把经过写清；注意标点）",
+    "productIds": [],
+    "status": "missing"
+   },
+   {
+    "kind": "语文园地等",
+    "textbook": "语文园地八 P107–108：梳理交流（默读的做法）；识字加油站（目字旁：睁眨瞪瞅怒眶呆睹）；词句段运用（近义词能否互换；列清单）；日积月累（3 条）",
+    "productIds": [],
+    "status": "missing"
+   }
+  ]
+ },
  "lessons": {
   "1": {
    "title": "大青树下的小学",
@@ -134,8 +364,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u1-l1.A",
-     "ch.explain.rad.提手旁.B",
-     "ch.explain.rad.绞丝旁.B",
      "ch.explain.u1.C"
     ]
    },
@@ -201,8 +429,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u1-l2.A",
-     "ch.explain.rad.三点水.B",
-     "ch.explain.rad.草字头.B",
      "ch.explain.u1.C"
     ]
    },
@@ -247,8 +473,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u1-l3.A",
-     "ch.explain.rad.单人旁.B",
-     "ch.explain.rad.言字旁.B",
      "ch.explain.u1.C"
     ]
    },
@@ -294,9 +518,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u2-l4.A",
-     "ch.explain.rad.木字旁.B",
-     "ch.explain.rad.双人旁.B",
-     "ch.explain.rad.广字旁.B",
      "ch.explain.u2.C"
     ]
    },
@@ -424,9 +645,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u2-l6.A",
-     "ch.explain.rad.木字旁.B",
-     "ch.explain.rad.绞丝旁.B",
-     "ch.explain.rad.金字旁.B",
      "ch.explain.u2.C"
     ]
    },
@@ -474,8 +692,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u2-l7.A",
-     "ch.explain.rad.口字旁.B",
-     "ch.explain.rad.提手旁.B",
      "ch.explain.u2.C"
     ]
    },
@@ -540,8 +756,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u3-l8.A",
-     "ch.explain.rad.口字旁.B",
-     "ch.explain.rad.绞丝旁.B",
      "ch.explain.u3.C"
     ]
    },
@@ -592,9 +806,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u3-l9.A",
-     "ch.explain.rad.言字旁.B",
-     "ch.explain.rad.左耳旁.B",
-     "ch.explain.rad.女字旁.B",
      "ch.explain.u3.C"
     ]
    },
@@ -648,9 +859,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u3-l10.A",
-     "ch.explain.rad.口字旁.B",
-     "ch.explain.rad.言字旁.B",
-     "ch.explain.rad.左耳旁.B",
      "ch.explain.u3.C"
     ]
    },
@@ -747,9 +955,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u4-l11.A",
-     "ch.explain.rad.提手旁.B",
-     "ch.explain.rad.草字头.B",
-     "ch.explain.rad.金字旁.B",
      "ch.explain.u4.C"
     ]
    },
@@ -817,7 +1022,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u4-l12.A",
-     "ch.explain.rad.口字旁.B",
      "ch.explain.u4.C"
     ]
    },
@@ -869,8 +1073,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u4-l13.A",
-     "ch.explain.rad.言字旁.B",
-     "ch.explain.rad.三点水.B",
      "ch.explain.u4.C"
     ]
    },
@@ -962,8 +1164,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u5-l14.A",
-     "ch.explain.rad.口字旁.B",
-     "ch.explain.rad.双人旁.B",
      "ch.explain.u5.C"
     ]
    },
@@ -1030,9 +1230,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u5-l15.A",
-     "ch.explain.rad.提手旁.B",
-     "ch.explain.rad.草字头.B",
-     "ch.explain.rad.金字旁.B",
      "ch.explain.u5.C"
     ]
    },
@@ -1099,7 +1296,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u6-l16.A",
-     "ch.explain.rad.单人旁.B",
      "ch.explain.u6.C"
     ]
    },
@@ -1170,7 +1366,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u6-l17.A",
-     "ch.explain.rad.三点水.B",
      "ch.explain.u6.C"
     ]
    },
@@ -1234,7 +1429,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u6-l18.A",
-     "ch.explain.rad.单人旁.B",
      "ch.explain.u6.C"
     ]
    },
@@ -1279,9 +1473,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u6-l19.A",
-     "ch.explain.rad.单人旁.B",
-     "ch.explain.rad.言字旁.B",
-     "ch.explain.rad.贝字旁.B",
      "ch.explain.u6.C"
     ]
    },
@@ -1335,8 +1526,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u7-l20.A",
-     "ch.explain.rad.提手旁.B",
-     "ch.explain.rad.草字头.B",
      "ch.explain.u7.C"
     ]
    },
@@ -1407,9 +1596,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u7-l21.A",
-     "ch.explain.rad.口字旁.B",
-     "ch.explain.rad.三点水.B",
-     "ch.explain.rad.女字旁.B",
      "ch.explain.u7.C"
     ]
    },
@@ -1477,8 +1663,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u7-l22.A",
-     "ch.explain.rad.贝字旁.B",
-     "ch.explain.rad.广字旁.B",
      "ch.explain.u7.C"
     ]
    },
@@ -1551,7 +1735,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u8-l23.A",
-     "ch.explain.rad.口字旁.B",
      "ch.explain.u8.C"
     ]
    },
@@ -1619,7 +1802,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u8-l24.A",
-     "ch.explain.rad.贝字旁.B",
      "ch.explain.u8.C"
     ]
    },
@@ -1685,9 +1867,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u8-l25.A",
-     "ch.explain.rad.单人旁.B",
-     "ch.explain.rad.木字旁.B",
-     "ch.explain.rad.左耳旁.B",
      "ch.explain.u8.C"
     ]
    },
@@ -1737,8 +1916,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u8-l26.A",
-     "ch.explain.rad.提手旁.B",
-     "ch.explain.rad.木字旁.B",
      "ch.explain.u8.C"
     ]
    },
