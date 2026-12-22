@@ -28,12 +28,14 @@
         {"type": "vocab", "text": "先认三种颜色：pink 是粉色，purple 是紫色，brown 是棕色。", "words": ["pink", "purple", "brown"]},
         {"type": "vocab", "text": "再认一个常用词：like 是喜欢。", "words": ["like"]},
         {"type": "pattern", "text": "想说喜欢的颜色，用 I like ___. 比如 I like pink.", "words": ["like", "pink"]},
+        {"type": "pattern", "text": "Listen and do 听口令做动作：Sit down.（坐下）Turn around.（转身）Touch the ground.（摸地面）Jump up and down.（上下跳）", "words": []},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "你喜欢紫色，应该说？", "options": ["I like purple.", "It's black.", "What colour is it?"], "answer": 0, "replayScreen": 3}}
       ],
       "keyPoints": [
         "pink 粉，purple 紫，brown 棕。",
         "I like ___. 我喜欢___。",
-        "like 是喜欢，后面接颜色。"
+        "like 是喜欢，后面接颜色。",
+        "Sit down. 坐下。Turn around. 转身。"
       ]
     },
     {
