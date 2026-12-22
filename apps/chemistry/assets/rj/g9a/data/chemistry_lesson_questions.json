@@ -4425,6 +4425,118 @@
       ],
       "answerIndex": 1,
       "explanation": "分解反应是一变多，反应物只有一种；化合反应是多变一，生成物只有一种，化合反应常是氧化反应。"
+    },
+    {
+      "id": "lq-u03-l2-13",
+      "lesson": "u03.l2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k004",
+      "level": 2,
+      "prompt": "某原子结构示意图中，圆圈内的数字表示？",
+      "options": [
+        "核外电子层数",
+        "核内质子数",
+        "最外层电子数"
+      ],
+      "answerIndex": 1,
+      "explanation": "原子结构示意图中，圆圈内的数字表示核内质子数。"
+    },
+    {
+      "id": "lq-u03-l2-14",
+      "lesson": "u03.l2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k005",
+      "level": 3,
+      "prompt": "某原子结构示意图的弧线上依次标有 2、8、3，则该原子的核外电子层数和最外层电子数分别是？",
+      "options": [
+        "2 层，8 个",
+        "3 层，2 个",
+        "3 层，3 个"
+      ],
+      "answerIndex": 2,
+      "explanation": "三条弧线表示 3 个电子层，最外层是最后一条弧线上的 3 个电子。"
+    },
+    {
+      "id": "lq-u03-l3-13",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k009",
+      "level": 2,
+      "prompt": "下列元素符号书写正确的是？",
+      "options": [
+        "CA",
+        "Ca",
+        "cA"
+      ],
+      "answerIndex": 1,
+      "explanation": "元素符号第一个字母大写，第二个字母小写。"
+    },
+    {
+      "id": "lq-u03-l3-14",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k009",
+      "level": 3,
+      "prompt": "元素符号“Cu”除了表示铜元素，还可以表示？",
+      "options": [
+        "一个铜分子",
+        "两个铜原子",
+        "一个铜原子和铜这种物质"
+      ],
+      "answerIndex": 2,
+      "explanation": "由原子直接构成的金属，其元素符号还能表示该元素的一个原子和该物质。"
+    },
+    {
+      "id": "lq-u04-l3-16",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "level": 2,
+      "prompt": "氦气的化学式应该写成？",
+      "options": [
+        "He₂",
+        "2He",
+        "He"
+      ],
+      "answerIndex": 2,
+      "explanation": "稀有气体由原子直接构成，用元素符号表示化学式。"
+    },
+    {
+      "id": "lq-u04-l3-17",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "level": 3,
+      "prompt": "下列单质的化学式书写正确的是？",
+      "options": [
+        "铁 Fe₂",
+        "氧气 O₂",
+        "氢气 H"
+      ],
+      "answerIndex": 1,
+      "explanation": "氧气由氧分子构成，化学式是 O₂；铁用元素符号 Fe 表示；氢气是 H₂。"
+    },
+    {
+      "id": "lq-u04-l3-18",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 2,
+      "prompt": "已知镁显 +2 价、氧显 -2 价，氧化镁的化学式是？",
+      "options": [
+        "Mg₂O",
+        "MgO₂",
+        "MgO"
+      ],
+      "answerIndex": 2,
+      "explanation": "正负化合价总数相加为 0，+2 与 -2 个数相同，所以是 MgO。"
+    },
+    {
+      "id": "lq-u04-l3-19",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 3,
+      "prompt": "已知铝显 +3 价、氧显 -2 价，氧化铝的化学式是？",
+      "options": [
+        "Al₂O₃",
+        "Al₃O₂",
+        "AlO"
+      ],
+      "answerIndex": 0,
+      "explanation": "+3 与 -2 的最小公倍数是 6，铝取 2 个、氧取 3 个，所以是 Al₂O₃。"
     }
   ]
 }
