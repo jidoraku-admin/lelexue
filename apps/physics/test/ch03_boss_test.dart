@@ -59,8 +59,8 @@ void main() {
   });
 
   test('计算题答案与算式一致', () {
-    final diff = data.formal.firstWhere((q) => q.prompt.contains('温差'));
-    expect(diff.options[diff.correctIndex], '25 ℃');
+    final ice = data.formal.firstWhere((q) => q.prompt.contains('冰水混合物'));
+    expect(ice.options[ice.correctIndex], '0 ℃');
     final rise = data.formal.firstWhere((q) => q.prompt.contains('共升高'));
     expect(rise.options[rise.correctIndex], '${98 - 20} ℃');
   });
