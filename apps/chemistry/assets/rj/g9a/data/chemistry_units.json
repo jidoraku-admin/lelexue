@@ -338,6 +338,21 @@
       ],
       "experiments": [
         {
+          "id": "U6-X6-6-1",
+          "kind": "prediction",
+          "label": "实验 6-1 现象预测"
+        },
+        {
+          "id": "U6-X6-6-2",
+          "kind": "prediction",
+          "label": "实验 6-2 现象预测"
+        },
+        {
+          "id": "U6-X6-6-4",
+          "kind": "prediction",
+          "label": "实验 6-4 现象预测"
+        },
+        {
           "id": "U6-X6-1-a",
           "kind": "prediction",
           "label": "X6-1 现象预测"
@@ -391,6 +406,11 @@
         }
       ],
       "experiments": [
+        {
+          "id": "U7-X7-7-2",
+          "kind": "prediction",
+          "label": "实验 7-2 现象预测"
+        },
         {
           "id": "U7-X7-3-a",
           "kind": "prediction",
