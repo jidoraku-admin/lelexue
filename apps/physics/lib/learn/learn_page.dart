@@ -159,7 +159,22 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                   ),
                 ),
               ),
-            Expanded(child: SingleChildScrollView(child: _body(s, tx))),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, c) => SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: c.maxHeight),
+                    // 纯文字屏内容居中放大，下半屏不留整块空白（PH-IN-42）。
+                    child: _centered(s)
+                        ? Center(child: _body(s, tx))
+                        : Align(
+                            alignment: Alignment.topCenter,
+                            child: _body(s, tx),
+                          ),
+                  ),
+                ),
+              ),
+            ),
             Row(
               children: [
                 LxButton.secondary(
@@ -191,8 +206,13 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
     );
   }
 
+  bool _centered(LearnScreen s) =>
+      s.type == LearnScreenType.phenomenon ||
+      s.type == LearnScreenType.card ||
+      s.type == LearnScreenType.keypoints;
+
   Widget _body(LearnScreen s, LearnTexts tx) {
-    const big = TextStyle(fontSize: 20, height: 1.5);
+    final big = TextStyle(fontSize: _centered(s) ? 24 : 20, height: 1.5);
     switch (s.type) {
       case LearnScreenType.check:
         final c = s.check!;

@@ -70,5 +70,26 @@ void main() {
       await t.pumpAndSettle();
       expect(sc().step, 2);
     });
+
+    testWidgets('「学」页纯文字屏内容居中，不贴顶（$w 宽）', (t) async {
+      t.view.physicalSize = size;
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      final texts = parseLearnTexts(
+        File('assets/pep/g8a/learn/ui.json').readAsStringSync(),
+      );
+      final lesson = parseLearnChapter(
+        '{"source":"测试","authored_by":"human","lessons":[{"lessonId":"a",'
+        '"screens":[{"type":"phenomenon","text":"居中测试"}]}]}',
+      ).first;
+      await t.pumpWidget(
+        MaterialApp(
+          home: LearnLessonPage(title: 't', lesson: lesson, texts: texts),
+        ),
+      );
+      await t.pumpAndSettle();
+      final y = t.getCenter(find.text('居中测试')).dy;
+      expect(y, greaterThan(size.height * 0.3), reason: '文字不应贴在上半屏顶部');
+    });
   }
 }
