@@ -69,6 +69,8 @@ void main() {
     await t.tap(find.byKey(const Key('learn-next')));
     await t.pump();
     expect(find.byKey(const Key('learn-points')), findsOneWidget);
+    await t.ensureVisible(find.byKey(const Key('learn-complete')));
+    await t.pump();
     await t.tap(find.byKey(const Key('learn-complete')));
     await t.pumpAndSettle();
     expect(done, 1);

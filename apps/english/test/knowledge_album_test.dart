@@ -48,6 +48,8 @@ void main() {
     expect(find.byType(LearnFlowPage), findsOneWidget);
     await tester.tap(find.byKey(const Key('learn-skip')));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('learn-complete')));
+    await tester.pump();
     await tester.tap(find.byKey(const Key('learn-complete')));
     await tester.pumpAndSettle();
     expect(find.text('卡册 1/3'), findsOneWidget);
