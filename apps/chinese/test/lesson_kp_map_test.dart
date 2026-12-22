@@ -1,0 +1,70 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'volume_paths.dart';
+
+// CH-92（0085）：docs/data/chinese-g3a-lesson-kp-map.json 与教材三表、产品字卡逐字比对。
+// 产品数据变动后须重跑 tool/gen_lesson_kp_map.py，否则本测试失败（防止映射表过期）。
+
+Map<String, dynamic> _json(String path) =>
+    jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
+
+void main() {
+  final map = _json('../../docs/data/chinese-g3a-lesson-kp-map.json');
+  final lessons = (map['lessons'] as Map<String, dynamic>).cast<String, Map<String, dynamic>>();
+
+  test('写字表共 250 字，识字表去掉蓝色多音字后覆盖 8 个单元', () {
+    var write = 0;
+    final shizi = <String>{};
+    for (final l in lessons.values) {
+      final tb = l['textbook'] as Map<String, dynamic>;
+      write += (tb['xieziBiao'] as String).runes.length;
+      shizi.addAll((tb['shiziBiao'] as String).split(''));
+    }
+    expect(write, 250);
+    expect(shizi.length, greaterThanOrEqualTo(240));
+    expect((map['units'] as Map).length, 8);
+  });
+
+  test('每课字卡、听写字与产品学页数据一致', () {
+    for (var u = 1; u <= 8; u++) {
+      final d = _json('$testVolumeDir/chinese-learn-unit$u.json');
+      for (final l in (d['lessons'] as List).cast<Map<String, dynamic>>()) {
+        final e = lessons['${l['lesson']}']!;
+        final p = e['product'] as Map<String, dynamic>;
+        expect(p['learnLessonId'], l['lessonId']);
+        expect(p['charCards'], (l['charCards'] as Map).keys.join());
+        expect(p['dictationWriteChars'], ((l['writeChars'] as List?) ?? []).join());
+      }
+    }
+  });
+
+  test('缺口记录与教材表、产品字卡逐字重算一致', () {
+    for (final entry in lessons.entries) {
+      final tb = entry.value['textbook'] as Map<String, dynamic>;
+      final p = entry.value['product'] as Map<String, dynamic>;
+      final g = entry.value['gaps'] as Map<String, dynamic>;
+      final rec = tb['shiziBiao'] as String;
+      final wri = tb['xieziBiao'] as String;
+      final cards = p['charCards'] as String;
+      final dict = p['dictationWriteChars'] as String;
+      expect(g['shiziMissingCard'], rec.split('').where((c) => !cards.contains(c)).join(), reason: entry.key);
+      expect(g['dictationMissing'], wri.split('').where((c) => !dict.contains(c)).join(), reason: entry.key);
+      if (int.tryParse(entry.key) != null) {
+        expect(g['cardNotInTextbook'], cards.split('').where((c) => !(rec + wri).contains(c)).join(), reason: entry.key);
+      }
+    }
+  });
+
+  test('已知错字仍记录在缺口里（CH-93 修正后同步更新本断言）', () {
+    String card(String k) => (lessons[k]!['gaps'] as Map)['cardNotInTextbook'] as String;
+    expect(card('8'), '解');
+    expect(card('10'), '呜');
+    expect(card('12'), '晴嗝');
+    expect(card('18'), '含');
+    expect(card('22'), '贝萝');
+    expect(card('26'), '债');
+  });
+}
