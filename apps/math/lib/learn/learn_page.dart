@@ -123,59 +123,81 @@ class _LearnPageState extends State<LearnPage> {
       body: Column(
         children: [
           Expanded(
-            child: ListView(
-              key: const Key('learn-screen'),
-              padding: const EdgeInsets.all(16),
-              children: [
-                Text(
-                  '第 ${_i + 1} / $total 屏｜${_typeLabels[s.type] ?? ''}',
-                  key: const Key('learn-progress'),
-                  style: const TextStyle(fontSize: 14),
+            child: LayoutBuilder(
+              builder: (context, box) => SingleChildScrollView(
+                key: const Key('learn-screen'),
+                padding: const EdgeInsets.all(16),
+                // MA-66：内容至少撑满可视高度并垂直居中，下半屏不整块空白。
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: box.maxHeight - 32),
+                  child: Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          '第 ${_i + 1} / $total 屏｜${_typeLabels[s.type] ?? ''}',
+                          key: const Key('learn-progress'),
+                          style: const TextStyle(fontSize: 14),
+                        ),
+                        const SizedBox(height: 12),
+                        if (_i == 0 && (widget.goal ?? '').isNotEmpty) ...[
+                          Row(
+                            key: const Key('learn-goal'),
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Padding(
+                                padding: EdgeInsets.only(top: 2, right: 6),
+                                child: Icon(
+                                  Icons.flag_rounded,
+                                  key: Key('learn-goal-icon'),
+                                  size: 20,
+                                ),
+                              ),
+                              Expanded(
+                                child: Text(
+                                  '${widget.goal}',
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    height: 1.5,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+                        Text(
+                          s.text,
+                          style: const TextStyle(fontSize: 22, height: 1.6),
+                        ),
+                        const SizedBox(height: 16),
+                        if (_i == 0 && _explain != null)
+                          SizedBox(
+                            key: const Key('learn-explain'),
+                            height: 420,
+                            child: ExplainPlayer(
+                              lesson: _explain!,
+                              backendFactory: widget.explainBackendFactory,
+                            ),
+                          ),
+                        if (s.type == 'demo') _demo(),
+                        if (s.type == 'check' && s.check != null)
+                          _check(s.check!),
+                        if (s.type == 'keypoints')
+                          for (final k in s.keyPoints)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 4),
+                              child: Text(
+                                '• $k',
+                                style: const TextStyle(fontSize: 18),
+                              ),
+                            ),
+                      ],
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 12),
-                if (_i == 0 && (widget.goal ?? '').isNotEmpty) ...[
-                  Row(
-                    key: const Key('learn-goal'),
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Padding(
-                        padding: EdgeInsets.only(top: 2, right: 6),
-                        child: Icon(
-                          Icons.flag_rounded,
-                          key: Key('learn-goal-icon'),
-                          size: 20,
-                        ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          '${widget.goal}',
-                          style: const TextStyle(fontSize: 16, height: 1.5),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                ],
-                Text(s.text, style: const TextStyle(fontSize: 20, height: 1.5)),
-                const SizedBox(height: 16),
-                if (_i == 0 && _explain != null)
-                  SizedBox(
-                    key: const Key('learn-explain'),
-                    height: 420,
-                    child: ExplainPlayer(
-                      lesson: _explain!,
-                      backendFactory: widget.explainBackendFactory,
-                    ),
-                  ),
-                if (s.type == 'demo') _demo(),
-                if (s.type == 'check' && s.check != null) _check(s.check!),
-                if (s.type == 'keypoints')
-                  for (final k in s.keyPoints)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 4),
-                      child: Text('• $k', style: const TextStyle(fontSize: 18)),
-                    ),
-              ],
+              ),
             ),
           ),
           Padding(

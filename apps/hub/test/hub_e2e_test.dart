@@ -84,6 +84,10 @@ void main() {
 
 class _E2eAuthClient implements AuthClient {
   @override
+  Future<AuthSession> refresh(String sessionToken) async =>
+      throw const AuthException('invalid_session');
+
+  @override
   Future<AuthSession> login({
     required String type,
     required String loginName,
