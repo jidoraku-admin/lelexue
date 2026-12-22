@@ -184,8 +184,11 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
               ],
             ),
             const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
               children: [
                 if (!finished)
                   LxButton.secondary(
@@ -194,7 +197,6 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
                     expand: false,
                     onPressed: _toggle,
                   ),
-                const SizedBox(width: 8),
                 LxButton.secondary(
                   key: const ValueKey('anim-replay'),
                   label: '重看',
@@ -265,10 +267,7 @@ class _AnimScene extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: LxColors.explainBg,
                         borderRadius: BorderRadius.circular(32),
-                        border: Border.all(
-                          color: LxColors.sun,
-                          width: 2,
-                        ),
+                        border: Border.all(color: LxColors.sun, width: 2),
                       ),
                       child: Text(
                         ch,
@@ -283,9 +282,7 @@ class _AnimScene extends StatelessWidget {
                       width: 64,
                       height: 28,
                       decoration: BoxDecoration(
-                        color: cardsLit
-                            ? LxColors.sun
-                            : LxColors.starOff,
+                        color: cardsLit ? LxColors.sun : LxColors.starOff,
                         borderRadius: BorderRadius.circular(6),
                         border: Border.all(color: LxColors.outline),
                       ),
@@ -327,11 +324,7 @@ class _ScenePainter extends CustomPainter {
     final cx = size.width * (0.14 + 0.1 * progress);
     final cy = size.height * 0.68;
     final r = size.shortestSide * 0.1;
-    canvas.drawCircle(
-      Offset(cx, cy),
-      r,
-      Paint()..color = LxColors.sun,
-    );
+    canvas.drawCircle(Offset(cx, cy), r, Paint()..color = LxColors.sun);
     final leaf = Paint()..color = LxColors.correct;
     canvas.drawOval(
       Rect.fromCenter(
