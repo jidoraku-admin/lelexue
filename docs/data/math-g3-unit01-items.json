@@ -3,7 +3,7 @@
     "format": "question-model v1（S-13-c，映射见 apps/math/docs/ch01-question-mapping.md）",
     "subject": "math",
     "unit": "第 1 单元 观察物体（人教版三年级上册，国家平台目录核对，2026-11-22）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，explanation 已补预写文本（0016），发布需真人审核记录；视视定稿提示放在 params.hint；MA-07-e：每个知识点补到 5 题（共 30 题，决定见 #191），新增题 id 为 i007–i030；MA-70：补视图配对、球、猜形状、骰子对面和、组合体辨认共 8 题（i031–i038），替换原重复的正方体/圆柱/长方体「从上面/侧面看」8 题（i008–i010、i016–i018、i021、i022），每个知识点仍 5 题"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，explanation 已补预写文本（0016），发布需真人审核记录；视视定稿提示放在 params.hint；MA-07-e：每个知识点补到 5 题（共 30 题，决定见 #191），新增题 id 为 i007–i030；MA-70：补视图配对、球、猜形状、骰子对面和、组合体辨认共 8 题（i031–i038），替换原重复的正方体/圆柱/长方体「从上面/侧面看」8 题（i008–i010、i016–i018、i021、i022），每个知识点仍 5 题；MA-70（续）：补视图—位置配对 2 题、长方体与圆柱/球组合辨认 2 题（i039–i042），替换重复的 i007、i033、i019、i020，仍共 20 题"
   },
   "items": [
     {
@@ -52,7 +52,7 @@
       "status": "draft"
     },
     {
-      "id": "math.g3.v1.u01.i007",
+      "id": "math.g3.v1.u01.i039",
       "legacyId": "math.g3.v1.u01.k001",
       "subject": "math",
       "stage": "primary",
@@ -62,20 +62,20 @@
       "knowledgePoints": [
         "math.g3.v1.u01.k001"
       ],
-      "itemType": "math.match_viewpoint",
+      "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "从正面看一个正方体魔方，看到的形状是？"
+        "text": "小明从正前方看盒子，看到一个长方形；小红绕到盒子侧面看，看到的是一个正方形。这两个形状不同，说明什么？"
       },
       "options": [
         {
-          "text": "正方形"
+          "text": "两人站的位置不同，看到的形状就可能不同"
         },
         {
-          "text": "圆形"
+          "text": "其中一个人看错了"
         },
         {
-          "text": "三角形"
+          "text": "盒子的形状变了"
         }
       ],
       "answer": {
@@ -83,10 +83,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：从正面看，要看正方体朝向你的那一面。想想这一面是什么形状。"
+        "hint": "视视：先说清是站在哪里看的。"
       },
       "explanation": {
-        "text": "正方体的每个面都是正方形。从正面看，看到的是正面，所以是正方形。"
+        "text": "同一个物体，站的位置不同，看到的形状常常不同。"
       },
       "source": {
         "origin": "original",
@@ -187,7 +187,7 @@
       "status": "draft"
     },
     {
-      "id": "math.g3.v1.u01.i033",
+      "id": "math.g3.v1.u01.i040",
       "legacyId": "math.g3.v1.u01.k001",
       "subject": "math",
       "stage": "primary",
@@ -197,20 +197,20 @@
       "knowledgePoints": [
         "math.g3.v1.u01.k001"
       ],
-      "itemType": "math.match_viewpoint",
+      "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "从上面看一个圆柱形的罐头，看到的形状是？"
+        "text": "同一个长方体盒子，从上面看和从前面看，看到的形状大小一定一样吗？"
       },
       "options": [
         {
-          "text": "圆"
+          "text": "不一定一样"
         },
         {
-          "text": "长方形"
+          "text": "一定一样"
         },
         {
-          "text": "三角形"
+          "text": "只能看到圆形"
         }
       ],
       "answer": {
@@ -218,10 +218,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：从上面看，看到的是圆柱的上底面。"
+        "hint": "视视：想一想盒子的上面和前面是不是同一个面。"
       },
       "explanation": {
-        "text": "圆柱的上、下底面是圆，从上面看到的是圆。"
+        "text": "长方体不同方向的面大小可能不同，所以看到的形状常常不一样。"
       },
       "source": {
         "origin": "original",
@@ -502,7 +502,7 @@
       "status": "draft"
     },
     {
-      "id": "math.g3.v1.u01.i019",
+      "id": "math.g3.v1.u01.i041",
       "legacyId": "math.g3.v1.u01.k004",
       "subject": "math",
       "stage": "primary",
@@ -512,20 +512,20 @@
       "knowledgePoints": [
         "math.g3.v1.u01.k004"
       ],
-      "itemType": "math.match_viewpoint",
+      "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "从上面看一块平放的长方体橡皮，看到的形状是？"
+        "text": "桌上平放着一个长方体纸盒和一个立着的圆柱形水杯，从上面看，看到的是？"
       },
       "options": [
         {
-          "text": "长方形"
+          "text": "一个长方形和一个圆"
         },
         {
-          "text": "圆形"
+          "text": "两个圆"
         },
         {
-          "text": "三角形"
+          "text": "两个长方形"
         }
       ],
       "answer": {
@@ -533,10 +533,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：平放的橡皮，从上面看到的是它最大的那个面。想想它是什么形状。"
+        "hint": "视视：长方体平放，上面是长方形；圆柱立着，上面是圆。"
       },
       "explanation": {
-        "text": "平放的长方体橡皮，顶面是长方形，所以从上面看到的是长方形。"
+        "text": "长方体的上面是长方形，立着的圆柱从上面看是圆。"
       },
       "source": {
         "origin": "original",
@@ -547,7 +547,7 @@
       "status": "draft"
     },
     {
-      "id": "math.g3.v1.u01.i020",
+      "id": "math.g3.v1.u01.i042",
       "legacyId": "math.g3.v1.u01.k004",
       "subject": "math",
       "stage": "primary",
@@ -557,20 +557,20 @@
       "knowledgePoints": [
         "math.g3.v1.u01.k004"
       ],
-      "itemType": "math.match_viewpoint",
+      "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "从上面看一个平放的长方体铅笔盒，看到的形状是？"
+        "text": "一个长方体和一个球摆在一起，从任何方向看，一定能看到圆的是？"
       },
       "options": [
         {
-          "text": "长方形"
+          "text": "球"
         },
         {
-          "text": "圆形"
+          "text": "长方体"
         },
         {
-          "text": "三角形"
+          "text": "它们两个"
         }
       ],
       "answer": {
@@ -578,10 +578,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：从上面看，看到的是铅笔盒的盖子。盖子是什么形状？"
+        "hint": "视视：哪一个物体不管怎么转，看起来都是圆？"
       },
       "explanation": {
-        "text": "铅笔盒是长方体，平放时顶面是长方形，所以看到的是长方形。"
+        "text": "球从任何方向看都是圆，长方体不是。"
       },
       "source": {
         "origin": "original",
