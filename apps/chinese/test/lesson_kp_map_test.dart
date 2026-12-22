@@ -82,6 +82,33 @@ void main() {
     }
   });
 
+  test('课后题要点：每课逐条列出，引用的学页屏真实存在，状态不虚报', () {
+    final screens = <String, Set<String>>{};
+    for (var u = 1; u <= 8; u++) {
+      final learn = _json('$testVolumeDir/chinese-learn-unit$u.json');
+      for (final l in (learn['lessons'] as List).cast<Map<String, dynamic>>()) {
+        screens[l['lessonId'] as String] = {for (final s in (l['screens'] as List)) (s as Map)['type'] as String};
+      }
+    }
+    var total = 0;
+    for (final e in lessons.entries) {
+      final items = (e.value['afterClassItems'] as List).cast<Map<String, dynamic>>();
+      final tb = e.value['textbook'] as Map<String, dynamic>;
+      if ((tb['afterClass'] as String).isNotEmpty) expect(items, isNotEmpty, reason: e.key);
+      for (final it in items) {
+        total++;
+        expect(['covered', 'partial', 'missing'], contains(it['status']));
+        final ids = (it['productIds'] as List).cast<String>();
+        expect(ids.isEmpty, it['status'] == 'missing', reason: '${e.key} ${it['textbook']}');
+        for (final id in ids) {
+          final parts = id.split('#');
+          expect(screens[parts[0]], contains(parts[1]), reason: id);
+        }
+      }
+    }
+    expect(total, greaterThan(60));
+  });
+
   test('已知错字仍记录在缺口里（CH-93 修正后同步更新本断言）', () {
     String card(String k) => (lessons[k]!['gaps'] as Map)['cardNotInTextbook'] as String;
     expect(card('8'), '解');
