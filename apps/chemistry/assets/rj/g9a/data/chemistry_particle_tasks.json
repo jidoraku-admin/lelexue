@@ -20,16 +20,18 @@
     {
       "id": "particle-u04-water-ratio",
       "knowledgePointId": "chemistry.g9.v1.u04.k002",
-      "title": "粒子台：水通电后两种气体的体积比",
+      "title": "粒子台：水通电后生成哪两种气体",
       "groupSize": 1,
-      "explain": "水分解得到氢气和氧气，体积比约为 2∶1。",
+      "explain": "水通电分解，得到氢气和氧气两种气体（教材只写现象与检验，不比体积）。",
       "particles": [
         {"id": "h2", "label": "氢气（体积格）"},
         {"id": "o2", "label": "氧气（体积格）"}
       ],
       "rules": [
-        {"type": "ratio", "args": {"a": "h2", "b": "o2", "ra": 2, "rb": 1},
-         "hint": "两种气体都要有，再数数两边的格数，比一比谁多、多几倍。"}
+        {"type": "count_equals", "args": {"particle": "h2", "count": 1},
+         "hint": "水分解生成的氢气，放 1 格表示有它。"},
+        {"type": "count_equals", "args": {"particle": "o2", "count": 1},
+         "hint": "水分解生成的氧气，放 1 格表示有它。"}
       ]
     },
     {
