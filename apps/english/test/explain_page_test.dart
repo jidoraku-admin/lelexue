@@ -42,4 +42,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(result, isTrue);
   });
+
+  testWidgets('讲解页：390 宽无溢出，文字兜底可见', (tester) async {
+    final lesson = (await tester.runAsync(
+      () => loadExplainLesson('Unit 1', 1),
+    ))!;
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(home: ExplainPage(lesson: lesson)));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(const Key('explainTextFallback')), findsOneWidget);
+    expect(
+      tester.getSize(find.byKey(const Key('english-explain'))).width,
+      lessThanOrEqualTo(390),
+    );
+  });
 }
