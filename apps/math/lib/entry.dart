@@ -19,6 +19,7 @@ import 'unit01/unit01_page.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'build/angle_page.dart';
+import 'build/place_value_page.dart';
 import 'catalog/math_catalog.dart';
 import 'build/build_page.dart';
 import 'build/fraction_page.dart';
@@ -426,6 +427,8 @@ class _MathEntryState extends State<MathEntry> {
         return step('angle');
       case LessonStepKind.fraction:
         return step('fraction');
+      case LessonStepKind.placeValue:
+        return step('placeValue');
     }
   }
 
@@ -496,6 +499,11 @@ class _MathEntryState extends State<MathEntry> {
         );
       case LessonStepKind.angle:
         body = AnglePracticeLoader(
+          loadSource: src,
+          onMasteryDrafts: _onMasteryDrafts,
+        );
+      case LessonStepKind.placeValue:
+        body = PlaceValuePracticeLoader(
           loadSource: src,
           onMasteryDrafts: _onMasteryDrafts,
         );

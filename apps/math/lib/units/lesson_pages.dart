@@ -23,7 +23,8 @@ enum LessonStepKind {
   occlusion('找出被挡住的方块'),
   length('条块搭长度'),
   fraction('分块拼分数'),
-  angle('角卡拼搭');
+  angle('角卡拼搭'),
+  placeValue('数位竖式十换一');
 
   const LessonStepKind(this.label);
   final String label;
