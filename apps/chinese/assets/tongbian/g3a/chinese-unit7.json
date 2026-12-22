@@ -74,6 +74,7 @@
     "start": {
       "id": "c-start-ne",
       "char": "呢",
+      "pinyin": "ne",
       "radical": "口",
       "lesson": 21
     },
@@ -81,36 +82,42 @@
       {
         "id": "c-nan",
         "char": "喃",
+        "pinyin": "nán",
         "radical": "口",
         "lesson": 21
       },
       {
         "id": "c-ming",
         "char": "鸣",
+        "pinyin": "míng",
         "radical": "口",
         "lesson": 21
       },
       {
         "id": "c-tai",
         "char": "苔",
+        "pinyin": "tái",
         "radical": "艹",
         "lesson": 20
       },
       {
         "id": "c-luo",
         "char": "笋",
+        "pinyin": "sǔn",
         "radical": "⺮",
         "lesson": 22
       },
       {
         "id": "c-mo",
         "char": "抹",
+        "pinyin": "mǒ",
         "radical": "扌",
         "lesson": 20
       },
       {
         "id": "c-tang",
         "char": "塘",
+        "pinyin": "táng",
         "radical": "土",
         "lesson": 21
       },
