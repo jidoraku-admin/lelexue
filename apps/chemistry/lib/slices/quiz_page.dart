@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../content/chemistry_guide.dart';
+import 'chemistry_result.dart';
 import '../content/question.dart';
 import '../scoring/chemistry_scoring.dart';
 
@@ -279,45 +280,14 @@ class _QuizPageState extends State<QuizPage> {
   }
 
   Widget _buildSummary() {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        const Center(child: Mascot(MascotPose.happy, size: 120)),
-        const SizedBox(height: 8),
-        Text(
-          '本轮答对 $_correctCount / ${_queue.length}',
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.w800,
-            color: LxColors.text,
-          ),
-        ),
-        const SizedBox(height: 12),
-        LxCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (_linked)
-                Text(
-                  '本次学会了：${_learnedPoints.length} 个知识点，最高连击 $_bestStreak',
-                  key: const Key('quiz-learned-summary'),
-                ),
-              Text('本轮新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）', style: const TextStyle(color: LxColors.text)),
-              const SizedBox(height: 12),
-              Text(
-                '向导：${widget.guideCleared ?? guideClearedLine}',
-                key: const Key('guide-cleared'),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 24),
-        LxButton.primary(
-          label: '返回',
-          onPressed: () => Navigator.of(context).maybePop(),
-        ),
-      ],
+    return ChemistryResult(
+      correct: _correctCount,
+      total: _queue.length,
+      learnedCount: _linked ? _learnedPoints.length : _newMasteryCount,
+      extraLine: _linked
+          ? '本次学会了：${_learnedPoints.length} 个知识点，最高连击 $_bestStreak'
+          : null,
+      guideLine: widget.guideCleared ?? guideClearedLine,
     );
   }
 }
