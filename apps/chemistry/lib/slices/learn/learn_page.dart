@@ -1,4 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/explain/explain.dart';
+import 'package:shared/explain/explain_player.dart';
+import 'package:shared/story_film/story_film.dart';
+import 'package:shared/story_film/story_film_video_backend.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../../content/chemistry_catalog.dart';
@@ -7,6 +11,7 @@ import '../../learn/learn_progress.dart';
 import '../u1_safety/heat_tube_animation.dart';
 import '../u1_safety/u1_safety_page.dart';
 import '../unit_animation/unit_animation.dart';
+import '../unit_story_page.dart' show chemistryStoryFilmBackendOverride;
 
 /// 学习关播放页（C-IN-12）：一屏一件事，可上一屏、可重看、可随时退出（位置自动保存）。
 /// 小检查不计分；答错只回看对应屏，不出失败画面。看完「本课题要点」后收入知识卡册。
@@ -18,7 +23,11 @@ class LearnPage extends StatefulWidget {
     required this.progress,
     this.startAt,
     this.onLearned,
+    this.explain,
   });
+
+  /// 本课讲解（C-IN-37）；缺省不显示。缺片时播放器显示文字讲解兜底。
+  final ExplainLesson? explain;
 
   final LearnLesson lesson;
   final String title;
@@ -37,6 +46,7 @@ class _LearnPageState extends State<LearnPage> {
   int? _picked;
   int _checksRight = 0;
   final Set<int> _checked = {};
+  VideoPlayerStoryFilmBackend? _video;
 
   List<LearnScreen> get _screens => widget.lesson.screens;
   LearnScreen get _screen => _screens[_index];
@@ -63,49 +73,86 @@ class _LearnPageState extends State<LearnPage> {
     if (mounted) Navigator.of(context).maybePop();
   }
 
+  StoryFilmBackend _makeBackend() {
+    final o = chemistryStoryFilmBackendOverride;
+    if (o != null) return o();
+    return _video = VideoPlayerStoryFilmBackend();
+  }
+
+  Widget _explainCard(ExplainLesson e) {
+    final lesson = ExplainLesson(
+      lessonId: e.lessonId,
+      title: '讲明白：${widget.title}',
+      script: e.script,
+      clips: e.clips,
+      demo: e.demo,
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: LxCard(
+        key: const Key('learn-explain'),
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          children: [
+            if (_video != null) _video!.buildView(),
+            ExplainPlayer(lesson: lesson, backendFactory: _makeBackend),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final explain = widget.explain;
     return LessonScaffold(
       subject: 'chemistry',
       title: widget.title,
       phase: 0,
       onClose: () => Navigator.of(context).maybePop(),
-      body: ListView(
-        children: [
-          Text(
-            '第 ${_index + 1} / ${_screens.length} 屏',
-            key: const Key('learn-progress'),
-            style: const TextStyle(color: LxColors.textSecondary),
+      // 宽屏居中限宽（S-65-a 共通版心到位后改用共通组件）。
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 960),
+          child: ListView(
+            children: [
+              if (_index == 0 && explain != null) _explainCard(explain),
+              Text(
+                '第 ${_index + 1} / ${_screens.length} 屏',
+                key: const Key('learn-progress'),
+                style: const TextStyle(color: LxColors.textSecondary),
+              ),
+              const SizedBox(height: 12),
+              if (_index == 0 && widget.lesson.goal != null) ...[
+                LxCard(
+                  key: const Key('learn-goal'),
+                  color: LxColors.correctBg,
+                  padding: const EdgeInsets.all(12),
+                  child: Text(
+                    widget.lesson.goal!,
+                    style: const TextStyle(color: LxColors.text),
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+              if (_screen.safety != null) ...[
+                LxCard(
+                  key: const Key('learn-safety'),
+                  color: LxColors.explainBg,
+                  padding: const EdgeInsets.all(12),
+                  child: Text(
+                    '安全提示：${_screen.safety}',
+                    style: const TextStyle(color: LxColors.text),
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+              ..._body(),
+              const SizedBox(height: 16),
+              _nav(),
+            ],
           ),
-          const SizedBox(height: 12),
-          if (_index == 0 && widget.lesson.goal != null) ...[
-            LxCard(
-              key: const Key('learn-goal'),
-              color: LxColors.correctBg,
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                widget.lesson.goal!,
-                style: const TextStyle(color: LxColors.text),
-              ),
-            ),
-            const SizedBox(height: 12),
-          ],
-          if (_screen.safety != null) ...[
-            LxCard(
-              key: const Key('learn-safety'),
-              color: LxColors.explainBg,
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                '安全提示：${_screen.safety}',
-                style: const TextStyle(color: LxColors.text),
-              ),
-            ),
-            const SizedBox(height: 12),
-          ],
-          ..._body(),
-          const SizedBox(height: 16),
-          _nav(),
-        ],
+        ),
       ),
     );
   }
@@ -173,10 +220,7 @@ class _LearnPageState extends State<LearnPage> {
 
   List<Widget> _check(LearnCheck c) {
     return [
-      Text(
-        c.stem,
-        style: const TextStyle(fontSize: 20, color: LxColors.text),
-      ),
+      Text(c.stem, style: const TextStyle(fontSize: 20, color: LxColors.text)),
       const SizedBox(height: 12),
       for (var i = 0; i < c.options.length; i++)
         Padding(
@@ -188,10 +232,10 @@ class _LearnPageState extends State<LearnPage> {
             state: _picked == null
                 ? ChoiceState.normal
                 : i == c.answer
-                    ? ChoiceState.correct
-                    : _picked == i
-                        ? ChoiceState.selected
-                        : ChoiceState.normal,
+                ? ChoiceState.correct
+                : _picked == i
+                ? ChoiceState.selected
+                : ChoiceState.normal,
             onTap: _picked == i ? null : () => _pick(c, i),
           ),
         ),
@@ -310,7 +354,10 @@ class KnowledgeAlbumPage extends StatelessWidget {
                       ),
                     ),
                     for (final k in l.keyPoints)
-                      Text('· $k', style: const TextStyle(color: LxColors.text)),
+                      Text(
+                        '· $k',
+                        style: const TextStyle(color: LxColors.text),
+                      ),
                   ],
                 ),
               ),
