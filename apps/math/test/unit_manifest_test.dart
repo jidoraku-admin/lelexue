@@ -211,7 +211,7 @@ void main() {
     );
   });
 
-  test('MA-19-6b：第 6 岛数据与 docs/data 同源，73 题、10 个知识点，k003 为 13 题、k007 为 10 题、k008 为 8 题，其余各 6 题', () {
+  test('MA-19-6b：第 6 岛数据与 docs/data 同源，74 题、10 个知识点，k003 为 13 题、k007 为 10 题、k008 为 9 题，其余各 6 题', () {
     final asset = File('assets/pep/g3a/data/math-g3-unit06-items.json')
         .readAsStringSync();
     expect(
@@ -223,7 +223,7 @@ void main() {
     final spec = unitSpecFor(6)!;
     expect(
       parseUnit01Items(asset, allowedGames: spec.allowedGames),
-      hasLength(73),
+      hasLength(74),
     );
     final json = jsonDecode(asset) as Map<String, dynamic>;
     final perKp = <String, int>{};
@@ -233,7 +233,7 @@ void main() {
     }
     expect(perKp.length, 10);
     expect(perKp['math.g3.v1.u06.k003'], 13);
-    expect(perKp['math.g3.v1.u06.k008'], 8);
+    expect(perKp['math.g3.v1.u06.k008'], 9);
     expect(perKp['math.g3.v1.u06.k007'], 10);
     expect(
       perKp.entries
