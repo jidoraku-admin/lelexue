@@ -162,7 +162,14 @@ void main() {
     await t.pumpWidget(_app());
     await t.pumpAndSettle();
     expect(find.text(chineseUnitLabel(1)), findsOneWidget);
-    expect(find.text('${chineseUnitLabel(2)} 🔒'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('unit-2')),
+        matching: find.byIcon(Icons.lock_rounded),
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('🔒'), findsNothing);
     expect(
       find.text('${_toc.volumeName} · ${chineseUnitLabel(1)}'),
       findsOneWidget,
@@ -184,7 +191,13 @@ void main() {
     addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(_app(unlockAll: true));
     await t.pumpAndSettle();
-    expect(find.text('${chineseUnitLabel(2)} 🔒'), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('unit-2')),
+        matching: find.byIcon(Icons.lock_rounded),
+      ),
+      findsNothing,
+    );
     await t.tap(find.byKey(const ValueKey('unit-2')));
     await t.pumpAndSettle();
     expect(

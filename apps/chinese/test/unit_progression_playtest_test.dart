@@ -200,10 +200,9 @@ void main() {
     await t.pumpAndSettle();
     final s = _Student(t);
 
-    expect(
-      find.text('${chineseUnitLabel(_toc.unitNumbers[1])} 🔒'),
-      findsOneWidget,
-    );
+    expect(find.text(chineseUnitLabel(_toc.unitNumbers[1])), findsOneWidget);
+    expect(find.byKey(const ValueKey('unit-lock')), findsWidgets);
+    expect(find.textContaining('🔒'), findsNothing);
     expect(find.text('距下一级还差 100 经验'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('unit-2')));
     await t.pumpAndSettle();

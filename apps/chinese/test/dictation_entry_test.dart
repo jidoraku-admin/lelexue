@@ -62,6 +62,8 @@ void main() {
   });
 
   testWidgets('未学不出现', (t) async {
+    await t.binding.setSurfaceSize(const Size(900, 1800));
+    addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(_app());
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('minor-notice-dismiss')));
