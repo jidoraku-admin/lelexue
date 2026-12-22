@@ -9,7 +9,7 @@ Map<String, PhenomenonScene> _scenes() => parsePhenomenonScenes(
 );
 
 List<PredictionExperiment> _allPredictions() => [
-  for (final u in [2, 3, 4, 6, 7])
+  for (final u in [2, 3, 4, 5, 6, 7])
     ...parseExperimentSet(
       File(
         'assets/rj/g9a/data/chemistry_unit${u}_experiments.json',
@@ -20,7 +20,7 @@ List<PredictionExperiment> _allPredictions() => [
 void main() {
   test('全部预测题的 phenomenonKey 都有场景', () {
     final preds = _allPredictions();
-    expect(preds.length, 14);
+    expect(preds.length, 16);
     validatePhenomenaCover(preds, _scenes());
   });
 
