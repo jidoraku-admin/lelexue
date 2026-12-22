@@ -1,0 +1,181 @@
+import 'dart:convert';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/game_kit/game_kit.dart' show BuildResult;
+import 'package:shared/widgets/widgets.dart';
+
+import '../data/english_assets.dart';
+import '../data/speech_player.dart';
+import '../domain/listen_place_adapter.dart';
+import '../domain/listen_place_round.dart';
+import 'lx_loading_view.dart';
+
+/// 听音摆放（R3）：听指令，把物品拖到场景里的对应位置；摆错位置看得见，可无限重摆。
+/// 页面只做展示；进度与判定在 [ListenPlaceRound]，引擎与界面用共通 DragBuildEngine / DragBuildView。
+/// [assetPath] 为单元数据路径（如 assets/data/pep/unit1.json），场景数据在同目录 listen_place.json。
+class ListenPlacePage extends StatefulWidget {
+  const ListenPlacePage({super.key, required this.assetPath, this.seed = 0});
+
+  final String assetPath;
+  final int seed;
+
+  /// 同目录的场景数据路径。
+  static String dataPathFor(String assetPath) =>
+      '${assetPath.substring(0, assetPath.lastIndexOf('/') + 1)}listen_place.json';
+
+  /// 单元键，如 unit1。
+  static String unitKeyFor(String assetPath) => assetPath
+      .substring(assetPath.lastIndexOf('/') + 1)
+      .replaceAll('.json', '');
+
+  @override
+  State<ListenPlacePage> createState() => _ListenPlacePageState();
+}
+
+class _ListenPlacePageState extends State<ListenPlacePage> {
+  late final Future<Map<String, dynamic>> _future = englishBundle
+      .loadString(ListenPlacePage.dataPathFor(widget.assetPath))
+      .then((s) => jsonDecode(s) as Map<String, dynamic>);
+  final SpeechPlayer _speech = SpeechPlayer();
+  ListenPlaceRound? _round;
+  Map<String, dynamic>? _data;
+  int _seed = 0;
+  String? _message;
+  bool _finished = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _seed = widget.seed;
+  }
+
+  @override
+  void dispose() {
+    _speech.dispose();
+    super.dispose();
+  }
+
+  void _start(Map<String, dynamic> data) {
+    final items = listenPlaceItemsFromJson(
+      data,
+      ListenPlacePage.unitKeyFor(widget.assetPath),
+      seed: _seed++,
+    );
+    _round = items.isEmpty ? null : ListenPlaceRound(items: items, seed: _seed);
+    _message = null;
+    _finished = false;
+    if (_round != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _round != null) _speech.speak(_round!.current.audioId);
+      });
+    }
+  }
+
+  void _afterSubmit(BuildResult result) {
+    final r = _round!;
+    final ok = r.noteResult(result.completed);
+    setState(() {
+      _message = ok
+          ? '摆对了！${r.current.prompt}'
+          : r.justSimplified
+          ? '换个简单点的：干扰的物品已经拿走了。'
+          : '位置不对，再听一遍指令，重新摆一摆。';
+    });
+    if (ok) _speech.speak(r.current.audioId);
+  }
+
+  void _next() {
+    final r = _round!;
+    setState(() {
+      if (r.isFinished) {
+        _finished = true;
+      } else {
+        r.next();
+        _message = null;
+      }
+    });
+    if (!_finished) _speech.speak(r.current.audioId);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Map<String, dynamic>>(
+      future: _future,
+      builder: (context, snap) {
+        if (snap.hasError) return Center(child: Text('加载失败：${snap.error}'));
+        if (!snap.hasData) return const LxLoadingView();
+        if (_data == null) {
+          _data = snap.data;
+          _start(_data!);
+        }
+        final r = _round;
+        if (r == null) {
+          return const Scaffold(body: Center(child: Text('这个单元还没有可摆的场景')));
+        }
+        void close() => Navigator.of(context).maybePop();
+        if (_finished) {
+          return Scaffold(
+            body: ResultScaffold(
+              key: const ValueKey('listen-place-result'),
+              learnedNames: [for (final s in r.learned) s.item],
+              primaryLabel: '再来一组',
+              onPrimary: () => setState(() => _start(_data!)),
+              onGrowth: close,
+            ),
+          );
+        }
+        final item = r.current;
+        return LessonScaffold(
+          subject: 'english',
+          title: '听音摆放',
+          phase: 1,
+          step: r.index,
+          total: r.total,
+          onClose: close,
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                '听指令，把物品拖到对应的位置',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 18),
+              ),
+              TextButton.icon(
+                key: const ValueKey('listen-place-listen'),
+                onPressed: () => _speech.speak(item.audioId),
+                icon: const Icon(Icons.volume_up),
+                label: const Text('再听一遍'),
+              ),
+              Text(
+                '位置：${item.slots.map((s) => '${s.label}（${s.zh}）').join('　')}',
+                textAlign: TextAlign.center,
+              ),
+              DragBuildView(
+                key: ValueKey('listen-place-${r.index}-${r.engine.hashCode}'),
+                engine: r.engine,
+                submitLabel: '检查',
+                undoLabel: '撤回',
+                clearLabel: '清空',
+                onSubmitted: _afterSubmit,
+              ),
+              if (_message != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(_message!, textAlign: TextAlign.center),
+                ),
+              if (r.itemDone)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: LxButton.primary(
+                    key: const ValueKey('listen-place-next'),
+                    label: r.isFinished ? '看结果' : '下一题',
+                    onPressed: _next,
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
