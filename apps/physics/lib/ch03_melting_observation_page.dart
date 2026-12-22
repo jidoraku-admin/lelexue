@@ -5,7 +5,6 @@ import 'package:shared/widgets/widgets.dart';
 import 'core/catalog.dart';
 
 import 'ch03_melting_observation.dart';
-import 'hub_texts.dart';
 
 class Ch03MeltingObservationPage extends StatefulWidget {
   const Ch03MeltingObservationPage({
@@ -49,7 +48,8 @@ class _Ch03MeltingObservationPageState
     if (widget.embedded) return body;
     return LessonScaffold(
       subject: 'physics',
-      title: '${PhysicsCatalog.current.unit(3).title}$hubTitleJoiner${PhysicsCatalog.current.unit(3).lessons[1].title}${_t('observeSuffix')}',
+      title:
+          '${PhysicsCatalog.current.unit(3).lessons[1].title}${_t('observeSuffix')}',
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: body,
@@ -80,7 +80,8 @@ class _Ch03MeltingObservationPageState
           if (_prediction != null) ...[
             const SizedBox(height: 12),
             Text(
-              _t('predictionTemplate').replaceAll('{label}', _t(_prediction!.textKey)),
+              _t('predictionTemplate')
+                  .replaceAll('{label}', _t(_prediction!.textKey)),
             ),
             LxButton.primary(
               key: const Key('melt-step'),

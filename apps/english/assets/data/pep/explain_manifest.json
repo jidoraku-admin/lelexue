@@ -241,27 +241,54 @@
   },
   {
    "lessonId": "u4-a",
-   "title": "看植物与说喜欢的植物",
+   "title": "问喜不喜欢与回答",
    "knowledgePoints": [
     "english.g3.pep.u04.k001",
     "english.g3.pep.u04.k002"
    ],
    "script": {
-    "what": "看植物说 Look at the ___.，说喜欢的植物用 I like the ___.",
-    "why": "Look at 是「看」，让别人把目光放到某样东西上；like 说出自己的喜好。",
-    "demo": "点植物听 Look at the…，再点喜欢的植物，句子联动成 I like the ___."
+    "what": "问喜欢用 Do you like ___?，回答 Yes, I do. / No, I don't.，再用 I like ___. 说喜欢的水果。",
+    "why": "Do 开头的问句要用 do 回答：喜欢是 Yes, I do.，不喜欢是 No, I don't.",
+    "demo": "点一种水果听 Do you like…?，再选 Yes 或 No，句子联动成完整回答。"
+   },
+   "demo": {
+    "template": "compare",
+    "data": {
+     "a": {
+      "label": "Yes, I do.",
+      "text": "喜欢：Yes, I do."
+     },
+     "b": {
+      "label": "No, I don't.",
+      "text": "不喜欢：No, I don't. I like ___."
+     }
+    }
+   },
+   "sourceTemplate": "compare_toggle"
+  },
+  {
+   "lessonId": "u4-b",
+   "title": "怎么帮植物",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003",
+    "english.g3.pep.u04.k004"
+   ],
+   "script": {
+    "what": "问怎么帮忙用 How can we help?，回答 We can water the flowers.；说植物需要 Plants need air, water and sun.",
+    "why": "can 后面直接接动作；need 后面接要的东西。",
+    "demo": "点 air、water、sun 三样，看植物长高，句子联动成 Plants need ___."
    },
    "demo": {
     "template": "step_through",
     "data": {
      "steps": [
       {
-       "title": "拖一拖",
-       "text": "点植物听 Look at the…，再点喜欢的植物，句子联动成 I like the ___."
+       "title": "点一点",
+       "text": "点 air、water、sun，看植物一点点长高。"
       },
       {
        "title": "句子联动",
-       "text": "Look at the ___.  I like the ___."
+       "text": "Plants need air, water and sun. / We can water the flowers."
       }
      ]
     }
@@ -269,58 +296,35 @@
    "sourceTemplate": "drag_to_scene"
   },
   {
-   "lessonId": "u4-b",
-   "title": "植物高矮",
-   "knowledgePoints": [
-    "english.g3.pep.u04.k003"
-   ],
-   "script": {
-    "what": "说植物高矮：It's tall. / It's short.",
-    "why": "tall 和 short 是一对反义词，高矮是和参照线比出来的。",
-    "demo": "拖动植物长高，超过参照线切换成 tall，低于线是 short。"
-   },
-   "demo": {
-    "template": "compare",
-    "data": {
-     "a": {
-      "label": "tall",
-      "text": "It's tall. 超过参照线"
-     },
-     "b": {
-      "label": "short",
-      "text": "It's short. 低于参照线"
-     }
-    }
-   },
-   "sourceTemplate": "compare_toggle"
-  },
-  {
    "lessonId": "u4-c",
-   "title": "植物颜色",
+   "title": "植物与我们（复习）",
    "knowledgePoints": [
+    "english.g3.pep.u04.k001",
+    "english.g3.pep.u04.k002",
+    "english.g3.pep.u04.k003",
     "english.g3.pep.u04.k004"
    ],
    "script": {
-    "what": "说植物颜色：It's green / red / yellow.",
-    "why": "颜色词放在 It's 后面，说的是这样东西现在的样子。",
-    "demo": "给植物上色，上色同时出句子 It's ___."
+    "what": "复习水果与喜欢的问答、怎么帮植物、植物需要什么。",
+    "why": "把四个句型串起来：先问喜欢，再说怎么帮，最后说植物需要什么。",
+    "demo": "依次点水果、花园、阳光，句子联动。"
    },
    "demo": {
     "template": "step_through",
     "data": {
      "steps": [
       {
-       "title": "点选",
-       "text": "给植物上色，上色同时出句子 It's ___."
+       "title": "先问",
+       "text": "Do you like apples? Yes, I do. / No, I don't."
       },
       {
-       "title": "句子联动",
-       "text": "It's ___.（可选：green / red / yellow）"
+       "title": "再帮",
+       "text": "How can we help? We can water the flowers. Plants need air, water and sun."
       }
      ]
     }
    },
-   "sourceTemplate": "palette_pick"
+   "sourceTemplate": "drag_to_scene"
   },
   {
    "lessonId": "u5-a",

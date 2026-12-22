@@ -5,7 +5,6 @@ import 'package:shared/widgets/widgets.dart';
 import 'core/catalog.dart';
 
 import 'ch04_mirror_image_observation.dart';
-import 'hub_texts.dart';
 
 class Ch04MirrorImageObservationPage extends StatefulWidget {
   const Ch04MirrorImageObservationPage({
@@ -37,8 +36,9 @@ class _Ch04MirrorImageObservationPageState
     final first = d.readingFor(d.distances.first);
     return LessonScaffold(
       subject: 'physics',
-      title: '${PhysicsCatalog.current.unit(4).title}$hubTitleJoiner'
-          '${d.text('obsTitle', {'title': PhysicsCatalog.current.unit(4).lessons[2].title})}',
+      title: d.text('obsTitle', {
+        'title': PhysicsCatalog.current.unit(4).lessons[2].title,
+      }),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
