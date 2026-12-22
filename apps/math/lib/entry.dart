@@ -21,11 +21,9 @@ import 'package:shared/progress/progress_store.dart';
 import 'build/angle_page.dart';
 import 'build/place_value_page.dart';
 import 'catalog/math_catalog.dart';
-import 'build/build_page.dart';
 import 'build/fraction_page.dart';
 import 'build/length_page.dart';
 import 'build/net_page.dart';
-import 'build/occlusion_page.dart';
 import 'layout/math_layout.dart';
 import 'learn/learn_data.dart';
 import 'learn/learn_page.dart';
@@ -418,10 +416,6 @@ class _MathEntryState extends State<MathEntry> {
       case LessonStepKind.apply:
         final f = spec?.applyDataFile;
         return f == null ? null : read(f);
-      case LessonStepKind.build:
-        return step('build');
-      case LessonStepKind.occlusion:
-        return step('occlusion');
       case LessonStepKind.net:
         return step('net');
       case LessonStepKind.length:
@@ -479,16 +473,6 @@ class _MathEntryState extends State<MathEntry> {
                     ),
                   ),
                 ),
-        );
-      case LessonStepKind.build:
-        body = BuildPracticeLoader(
-          loadSource: src,
-          onMasteryDrafts: _onMasteryDrafts,
-        );
-      case LessonStepKind.occlusion:
-        body = OcclusionPracticeLoader(
-          loadSource: src,
-          onMasteryDrafts: _onMasteryDrafts,
         );
       case LessonStepKind.net:
         body = NetPracticeLoader(
