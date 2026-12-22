@@ -3,7 +3,7 @@
     "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
     "subject": "math",
     "unit": "第 3 单元 毫米、分米和千米（人教版三年级上册，含质量内容，书页 20–38）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 78 题（MA-43-b 增 k011 曹冲称象 6 题），不依赖图片；MA-72 k007 增估测 6 题（例3 先选标准，步长、步速）；MA-72 再增读秤（k008）、画指定长度线段（k001）各 3 题"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 82 题（MA-74 增 k008 称重动手 2 题、k010 成语质量单位 2 题；MA-43-b 增 k011 曹冲称象 6 题），不依赖图片；MA-72 k007 增估测 6 题（例3 先选标准，步长、步速）；MA-72 再增读秤（k008）、画指定长度线段（k001）各 3 题"
   },
   "items": [
     {
@@ -3511,6 +3511,186 @@
       "source": {
         "origin": "original",
         "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i079",
+      "legacyId": "math.g3.v1.u03.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "称重大挑战：想知道一袋大米是不是约 3 千克，手边有 3 袋标着 1 千克的盐。用天平怎样做最合适？"
+      },
+      "options": [
+        {
+          "text": "大米放一边，3 袋盐放另一边，看天平是否平衡"
+        },
+        {
+          "text": "看大米袋子大不大"
+        },
+        {
+          "text": "只掂一掂就能得到准确结果"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：已知质量的物品可以当标准。"
+      },
+      "explanation": {
+        "text": "3 袋盐一共 3 千克，作为标准放在天平另一边；平衡说明大米约 3 千克。只靠看或掂只能得到大概的感觉。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容）（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i080",
+      "legacyId": "math.g3.v1.u03.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "先掂一掂，小乐觉得一个苹果约 200 克，再用秤称得 250 克。这说明什么？"
+      },
+      "options": [
+        {
+          "text": "掂和估只能得到大概，要准确就用秤称"
+        },
+        {
+          "text": "掂出来的一定是准确的"
+        },
+        {
+          "text": "秤称得不准"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：掂是凭感觉，称才有准确数据。"
+      },
+      "explanation": {
+        "text": "掂、估能得到大概的质量，和称出的 250 克有差距很正常；要准确知道质量，就要用秤称。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容）（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i081",
+      "legacyId": "math.g3.v1.u03.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "成语「半斤八两」说两边一样重。由此知道旧时 1 斤等于几两？"
+      },
+      "options": [
+        {
+          "text": "16 两"
+        },
+        {
+          "text": "10 两"
+        },
+        {
+          "text": "8 两"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：半斤和八两一样重，那 1 斤是半斤的几倍？"
+      },
+      "explanation": {
+        "text": "半斤 = 八两，所以 1 斤 = 8 × 2 = 16 两。现在 1 斤 = 10 两，和旧时的说法不同。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容）（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i082",
+      "legacyId": "math.g3.v1.u03.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "现在 1 斤 = 10 两。按现在的规定，「半斤」和「八两」哪个重？"
+      },
+      "options": [
+        {
+          "text": "八两重"
+        },
+        {
+          "text": "半斤重"
+        },
+        {
+          "text": "一样重"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先算半斤是几两，再和八两比。"
+      },
+      "explanation": {
+        "text": "半斤 = 10 ÷ 2 = 5 两，5 两 < 8 两，所以八两更重。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容）（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,

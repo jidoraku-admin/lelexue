@@ -1,0 +1,111 @@
+/// EN-T-341：字母页（Letters and sounds）与 Reading time 的解析，数据在 assets/learn/pep/。
+library;
+
+import 'dart:convert';
+
+class LetterItem {
+  const LetterItem(this.upper, this.lower, this.sound, this.words);
+  final String upper, lower, sound;
+  final List<String> words;
+}
+
+class FirstSoundQ {
+  const FirstSoundQ(this.word, this.options, this.answer);
+  final String word;
+  final List<String> options;
+  final int answer;
+}
+
+class LettersPage {
+  const LettersPage({
+    required this.unit,
+    required this.title,
+    required this.goal,
+    required this.letters,
+    required this.questions,
+    required this.readWords,
+  });
+  final String unit, title, goal;
+  final List<LetterItem> letters;
+  final List<FirstSoundQ> questions;
+  final List<String> readWords;
+}
+
+class ReadingQ {
+  const ReadingQ(this.q, this.options, this.answer);
+  final String q;
+  final List<String> options;
+  final int answer;
+}
+
+class ReadingPassage {
+  const ReadingPassage({
+    required this.unit,
+    required this.title,
+    required this.sentences,
+    required this.keyWords,
+    required this.questions,
+  });
+  final String unit, title;
+  final List<String> sentences, keyWords;
+  final List<ReadingQ> questions;
+}
+
+bool _sameUnit(Object? a, String b) =>
+    (a as String).toLowerCase() == b.trim().toLowerCase();
+
+/// 取某单元（如 "Unit 1"）的字母页；没有返回 null。
+LettersPage? parseLettersPage(String source, String unitCode) {
+  final root = jsonDecode(source) as Map<String, dynamic>;
+  for (final raw in (root['pages'] as List)) {
+    final p = raw as Map<String, dynamic>;
+    if (!_sameUnit(p['unit'], unitCode)) continue;
+    return LettersPage(
+      unit: p['unit'] as String,
+      title: p['title'] as String,
+      goal: p['goal'] as String,
+      letters: [
+        for (final l in (p['letters'] as List))
+          LetterItem(
+            l['upper'] as String,
+            l['lower'] as String,
+            l['sound'] as String,
+            (l['words'] as List).cast<String>(),
+          ),
+      ],
+      questions: [
+        for (final q in (p['listenFirstSound'] as List))
+          FirstSoundQ(
+            q['word'] as String,
+            (q['options'] as List).cast<String>(),
+            q['answer'] as int,
+          ),
+      ],
+      readWords: (p['readWords'] as List).cast<String>(),
+    );
+  }
+  return null;
+}
+
+ReadingPassage? parseReadingPassage(String source, String unitCode) {
+  final root = jsonDecode(source) as Map<String, dynamic>;
+  for (final raw in (root['passages'] as List)) {
+    final p = raw as Map<String, dynamic>;
+    if (!_sameUnit(p['unit'], unitCode)) continue;
+    return ReadingPassage(
+      unit: p['unit'] as String,
+      title: p['title'] as String,
+      sentences: (p['sentences'] as List).cast<String>(),
+      keyWords: (p['keyWords'] as List).cast<String>(),
+      questions: [
+        for (final q in (p['questions'] as List))
+          ReadingQ(
+            q['q'] as String,
+            (q['options'] as List).cast<String>(),
+            q['answer'] as int,
+          ),
+      ],
+    );
+  }
+  return null;
+}
