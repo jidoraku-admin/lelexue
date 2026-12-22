@@ -11,6 +11,7 @@ import 'cover_word_page.dart';
 import 'dialogue_branch_page.dart';
 import 'frog_pond_game_page.dart';
 import 'dialogue_play_page.dart';
+import 'match_clear_page.dart';
 import 'gate_page.dart';
 import 'guess_game_page.dart';
 import 'listen_place_page.dart';
@@ -136,6 +137,12 @@ class _GameHubPageState extends State<GameHubPage> {
         desc: '扮演场景里的角色，选对回应把对话演完；选错也会有有趣的结果。',
         icon: Icons.theater_comedy,
         page: DialoguePlayPage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '消除配对',
+        desc: '点一张牌再点旁边的搭档，中英配成一对就消除并读音。',
+        icon: Icons.grid_view,
+        page: MatchClearPage(assetPath: assetPath),
       ),
       _Game(
         title: '青蛙吃虫',
