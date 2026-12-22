@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../../core/physics_assets.dart';
+import '../template_checks.dart';
 import '../template_common.dart';
 import 't2_optics.dart';
 
@@ -17,7 +18,19 @@ class T2LightPathPage extends StatefulWidget {
     this.mode = TemplateMode.practice,
     this.onDone,
     this.source,
+    this.check,
+    this.onCheckPassed,
+    this.checkSource,
+    this.checkMappingSource,
   });
+
+  /// 过关考验（R10）：给出则一组结束后在结算处接 2–3 道题；为空保持原流程。
+  final CheckSpec? check;
+  final VoidCallback? onCheckPassed;
+
+  /// 测试注入：考验题库与映射 JSON。
+  final String? checkSource;
+  final String? checkMappingSource;
 
   final String? sceneId;
   final TemplateMode mode;
@@ -216,6 +229,16 @@ class _T2LightPathPageState extends State<T2LightPathPage> {
                   d.text('finished', {'n': _hits}),
                   key: const Key('light-finished'),
                 ),
+                if (widget.check != null)
+                  SizedBox(
+                    height: 420,
+                    child: TemplateChecks(
+                      spec: widget.check!,
+                      onPassed: widget.onCheckPassed ?? () {},
+                      source: widget.checkSource,
+                      mappingSource: widget.checkMappingSource,
+                    ),
+                  ),
                 const SizedBox(height: 12),
                 LxButton.primary(
                   key: const Key('light-again'),
@@ -234,7 +257,8 @@ class _T2LightPathPageState extends State<T2LightPathPage> {
                   builder: (context, c) => GestureDetector(
                     key: const Key('light-drag'),
                     behavior: HitTestBehavior.opaque,
-                    onHorizontalDragUpdate: (e) => _drag(e.delta.dx, c.maxWidth),
+                    onHorizontalDragUpdate: (e) =>
+                        _drag(e.delta.dx, c.maxWidth),
                     child: CustomPaint(
                       key: const Key('light-canvas'),
                       size: Size(c.maxWidth, c.maxWidth * 0.6),
@@ -381,11 +405,7 @@ class LightPathPainter extends CustomPainter {
             ..color = accent
             ..strokeWidth = 6,
         );
-        canvas.drawLine(
-          o(sx, 30),
-          o(sc, 30 - sh / 2),
-          ray..strokeWidth = 1,
-        );
+        canvas.drawLine(o(sx, 30), o(sc, 30 - sh / 2), ray..strokeWidth = 1);
         canvas.drawLine(o(sx, 30), o(sc, 30 + sh / 2), ray);
         if (showTarget) {
           final t = p['targetH']! / 2;
