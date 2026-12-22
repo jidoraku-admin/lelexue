@@ -20,6 +20,9 @@ Widget _page(LessonLearn l, {void Function(String)? onSpeak}) => MaterialApp(
 );
 
 /// CH-73：各单元逐步补卡；已有卡的单元须字段齐全、笔画数与笔顺条数一致。
+/// CH-93-a 更正的字，笔顺待 CH-93-c 补齐。
+const _noStrokesYet = {'孵', '吗', '睛', '嚼', '舍', '贞', '笋', '侦'};
+
 void _checkUnitCards(int unit, {required int expectChars}) {
   test('第 $unit 单元每个生字都有卡与开源笔顺', () {
     final u = UnitLearn.fromJson(
@@ -39,6 +42,11 @@ void _checkUnitCards(int unit, {required int expectChars}) {
           expect(c.structure, isNotEmpty, reason: c.char);
           expect(c.meaning, isNotEmpty, reason: c.char);
           expect(c.words, isNotEmpty, reason: c.char);
+          // CH-93-a：更正后的字暂无笔顺数据（CH-93-c 补），先不显示笔顺
+          if (_noStrokesYet.contains(c.char)) {
+            expect(c.hasStrokes, isFalse, reason: c.char);
+            continue;
+          }
           expect(c.hasStrokes, isTrue, reason: c.char);
           expect(c.strokes.length, c.strokeCount, reason: c.char);
         }
@@ -209,6 +217,7 @@ void main() {
             expect(c.radical, isNotEmpty, reason: c.char);
             expect(c.meaning, isNotEmpty, reason: c.char);
             expect(c.words, isNotEmpty, reason: c.char);
+            if (_noStrokesYet.contains(c.char)) continue; // CH-93-c 补
             expect(c.hasStrokes, isTrue, reason: c.char);
             expect(c.strokes.length, c.strokeCount, reason: c.char);
           }
