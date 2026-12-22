@@ -86,6 +86,7 @@
     "start": {
       "id": "c-start-tan",
       "char": "滩",
+      "pinyin": "tān",
       "radical": "氵",
       "lesson": 17
     },
@@ -93,54 +94,63 @@
       {
         "id": "c-bin",
         "char": "滨",
+        "pinyin": "bīn",
         "radical": "氵",
         "lesson": 17
       },
       {
         "id": "c-yu",
         "char": "渔",
+        "pinyin": "yú",
         "radical": "氵",
         "lesson": 17
       },
       {
         "id": "c-jin",
         "char": "浸",
+        "pinyin": "jìn",
         "radical": "氵",
         "lesson": 18
       },
       {
         "id": "c-qi",
         "char": "栖",
+        "pinyin": "qī",
         "radical": "木",
         "lesson": 16
       },
       {
         "id": "c-mian",
         "char": "眠",
+        "pinyin": "mián",
         "radical": "目",
         "lesson": 18
       },
       {
         "id": "c-cai",
         "char": "睬",
+        "pinyin": "cǎi",
         "radical": "目",
         "lesson": 17
       },
       {
         "id": "c-lan",
         "char": "懒",
+        "pinyin": "lǎn",
         "radical": "忄",
         "lesson": 16
       },
       {
         "id": "c-ao",
         "char": "澳",
+        "pinyin": "ào",
         "radical": "氵",
         "lesson": 19
       },
       {
         "id": "c-ban",
         "char": "扮",
+        "pinyin": "bàn",
         "radical": "扌",
         "lesson": 19
       }

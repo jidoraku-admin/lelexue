@@ -81,13 +81,13 @@ void main() {
         ),
       ),
     );
-    for (final id in ['u01.l1', 'u02.l1', 'u03.l2', 'u07.x6']) {
+    for (final id in ['u01.l1', 'u02.a1', 'u03.l2', 'u07.x6']) {
       await findInEntry(tester, find.byKey(Key('chem-lesson-$id')));
       expect(find.byKey(Key('chem-lesson-$id')), findsOneWidget, reason: id);
     }
     // 没有题的课显示准备中，不显示星级。
-    expect(find.byKey(const Key('chem-lesson-u02.l1-empty')), findsOneWidget);
-    expect(find.byKey(const Key('chem-lesson-u02.l1-stars')), findsNothing);
+    expect(find.byKey(const Key('chem-lesson-u02.a1-empty')), findsOneWidget);
+    expect(find.byKey(const Key('chem-lesson-u02.a1-stars')), findsNothing);
     // 预置进度已达 2★：第一单元课题1 至少 2★。
     await findInEntry(
       tester,

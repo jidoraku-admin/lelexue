@@ -550,6 +550,84 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.ch015",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "同学的铅笔掉在地上断了，他说 Oh no! 你想安慰他，可以说："
+   },
+   "options": [
+    {
+     "text": "It's OK."
+    },
+    {
+     "text": "Bye!"
+    },
+    {
+     "text": "Hello!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Oh no! 表示糟糕；安慰别人说 It's OK.（没关系）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.ch016",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "朋友没带橡皮，你想把自己的分给他用，可以说："
+   },
+   "options": [
+    {
+     "text": "We can share."
+    },
+    {
+     "text": "Nice to meet you."
+    },
+    {
+     "text": "Goodbye!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "We can share. 的意思是我们可以分享。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }

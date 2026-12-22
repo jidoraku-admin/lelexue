@@ -62,6 +62,7 @@
     "start": {
       "id": "c-start-chi",
       "char": "持",
+      "pinyin": "chí",
       "radical": "扌",
       "lesson": 9
     },
@@ -69,48 +70,56 @@
       {
         "id": "c-kuo",
         "char": "括",
+        "pinyin": "kuò",
         "radical": "扌",
         "lesson": 9
       },
       {
         "id": "c-gao",
         "char": "搞",
+        "pinyin": "gǎo",
         "radical": "扌",
         "lesson": 10
       },
       {
         "id": "c-tao",
         "char": "讨",
+        "pinyin": "tǎo",
         "radical": "讠",
         "lesson": 10
       },
       {
         "id": "c-fang",
         "char": "访",
+        "pinyin": "fǎng",
         "radical": "讠",
         "lesson": 10
       },
       {
         "id": "c-tao2",
         "char": "陶",
+        "pinyin": "táo",
         "radical": "阝",
         "lesson": 9
       },
       {
         "id": "c-mo",
         "char": "陌",
+        "pinyin": "mò",
         "radical": "阝",
         "lesson": 10
       },
       {
         "id": "c-miao",
         "char": "喵",
+        "pinyin": "miāo",
         "radical": "口",
         "lesson": 8
       },
       {
         "id": "c-feng",
         "char": "缝",
+        "pinyin": "féng",
         "radical": "纟",
         "lesson": 8
       }

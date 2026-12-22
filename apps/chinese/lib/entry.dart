@@ -41,7 +41,9 @@ import 'ui/unit_thumb.dart';
 import 'ui/workshop_page.dart';
 import 'domain/http_minor_state_transport.dart';
 import 'domain/knowledge_map.dart';
+
 import 'package:shared/explain/explain_all.dart' show ExplainLesson;
+
 import 'data/explain_loader.dart';
 import 'domain/lesson_learn.dart';
 import 'domain/lesson_progress.dart';
@@ -65,8 +67,10 @@ import 'ui/reading_page.dart';
 import 'ui/sentence_fill_page.dart';
 import 'ui/story_page.dart';
 import 'ui/unit_story_film_page.dart';
+
 import 'package:shared/story_film/story_film_all.dart'
     show StoryFilmBackendFactory, StoryFilmCard, VideoPlayerStoryFilmBackend;
+
 import 'ui/word_chain_page.dart';
 
 /// 读取逐题知识点映射（CH-60-c）；读不到时退回空映射（作答走兜底编号）。
@@ -1018,6 +1022,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                       data,
                       _reporter(unit, 'radical'),
                       lesson: lesson,
+                      sound: false,
                     ),
                     onComplete: () =>
                         _complete(unit, chineseWorkshopStep, lesson: lesson),
