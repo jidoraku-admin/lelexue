@@ -6,6 +6,7 @@ import 'package:lelexue_physics/core/speed_answer.dart';
 import 'package:lelexue_physics/templates/t1_param/speed_track_data.dart';
 import 'package:lelexue_physics/templates/t1_param/speed_track_page.dart';
 import 'package:lelexue_physics/templates/t1_param/t1_speed.dart';
+import 'package:lelexue_physics/templates/template_checks.dart';
 import 'package:lelexue_physics/templates/template_common.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -160,5 +161,61 @@ void main() {
     await t.drag(find.byKey(const Key('st-track')), const Offset(100, 0));
     await t.pump();
     expect(calls, 0);
+  });
+
+  testWidgets('过关考验：结算处接 TemplateChecks，答完只上报一次', (t) async {
+    final bank = File('assets/pep/g8a/data/ch01_application.json')
+        .readAsStringSync();
+    final mapping = File('assets/pep/g8a/data/check_mapping.json')
+        .readAsStringSync();
+    var passed = 0;
+    await t.binding.setSurfaceSize(const Size(500, 1400));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      MaterialApp(
+        home: SpeedTrackPage(
+          source: src,
+          sceneId: 'track-b1',
+          check: const CheckSpec(
+            bankId: 'ch01_application',
+            count: 2,
+            knowledgeIds: ['ch01-l2', 'ch01-l3'],
+          ),
+          checkSource: bank,
+          checkMappingSource: mapping,
+          onCheckPassed: () => passed++,
+        ),
+      ),
+    );
+    await t.drag(find.byKey(const Key('st-track')), const Offset(200, 0));
+    await t.pump();
+    await answer(t, '2');
+    await t.tap(find.byKey(const Key('st-next')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('st-finished')), findsOneWidget);
+    // 答错的题回放一次后才算通过：一直点第一个选项直到通过。
+    var guard = 0;
+    while (find.byKey(const Key('checks-passed')).evaluate().isEmpty &&
+        guard++ < 8) {
+      await t.ensureVisible(find.byKey(const Key('checks-option-0')));
+      await t.tap(find.byKey(const Key('checks-option-0')));
+      await t.pump();
+      await t.ensureVisible(find.byKey(const Key('checks-next')));
+      await t.tap(find.byKey(const Key('checks-next')));
+      await t.pumpAndSettle();
+    }
+    expect(find.byKey(const Key('checks-passed')), findsOneWidget);
+    expect(passed, 1);
+  });
+
+  testWidgets('不传 check：结算页没有过关考验', (t) async {
+    await open(t, sceneId: 'track-b1');
+    await t.drag(find.byKey(const Key('st-track')), const Offset(200, 0));
+    await t.pump();
+    await answer(t, '2');
+    await t.tap(find.byKey(const Key('st-next')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('st-finished')), findsOneWidget);
+    expect(find.byKey(const Key('checks-prompt')), findsNothing);
   });
 }
