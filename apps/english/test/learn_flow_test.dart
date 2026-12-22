@@ -17,7 +17,7 @@ void main() {
   test('解析：Unit 1 三课，要点与小检查都在', () {
     expect(learnScriptAsset('Unit 1'), 'assets/learn/pep/unit1.json');
     expect(learnScriptAsset('abc'), isNull);
-    expect(scripts.keys, [1, 2, 3]);
+    expect(scripts.keys, [1, 2, 3, 4]);
     for (final s in scripts.values) {
       expect(s.keyPoints, isNotEmpty);
       expect(s.screens.last.type, LearnScreenType.check);
