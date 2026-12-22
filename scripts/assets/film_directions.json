@@ -56,25 +56,51 @@
           "id": "en-u3-story-01",
           "unit": "Unit 3",
           "title": "脚印是谁的",
-          "hint": "片名可用《脚印是谁的》。团团的院子里出现一串脚印，三个伙伴一路猜、一路问，认识了许多动物。要讲到：What's this?、It's a…、Do you have a pet?；宠物和野生动物的名称。"
+          "hint": "片名可用《脚印是谁的》。团团的院子里出现一串脚印，三个伙伴一路猜、一路问，认识了许多动物。要讲到：What's this?、It's a…、Do you have a pet?；宠物和野生动物的名称。",
+          "key_points": [
+            "问是什么 What's this? 回答 It's a …（第 31 页）",
+            "Do you have a pet? Yes, I do. / No, I don't.",
+            "Come in. / I like your dog.（第 28 页）",
+            "动物词：zoo、giraffe、red panda、fox 等（第 31、33 页）",
+            "形容动物：tall、fast、big、small、cute（第 33 页）"
+          ]
         },
         {
           "id": "en-u4-story-01",
           "unit": "Unit 4",
           "title": "一粒不肯发芽的种子",
-          "hint": "片名可用《一粒不肯发芽的种子》。阿圆种下一粒种子，每天来看，学会耐心照顾，也学会说出植物的样子。要讲到：seed、leaf、flower、tree、grass；Look at the…、It's…、I like the…。"
+          "hint": "片名可用《一粒不肯发芽的种子》。阿圆种下一粒种子，每天来看，学会耐心照顾，也学会说出植物的样子。要讲到：Do you like…?、Yes, I do. / No, I don't.、I like…；How can we help?、We can water the flowers.；Plants need air, water and sun.",
+          "key_points": [
+            "Do you like …? Yes, I do. / No, I don't. I like …",
+            "How can we help? We can water the flowers.（第 43 页）",
+            "We can plant new trees.（第 43 页）",
+            "Plants can give us many things.（第 45 页）",
+            "植物与高矮：tall、short（本单元词表）"
+          ]
         },
         {
           "id": "en-u5-story-01",
           "unit": "Unit 5",
           "title": "褪色的彩虹桥",
-          "hint": "片名可用《褪色的彩虹桥》。彩虹桥的颜色不见了，说对一种颜色，桥上就亮起一种颜色。要讲到：What colour is it?、It's…、I like…；本单元的颜色词。"
+          "hint": "片名可用《褪色的彩虹桥》。彩虹桥的颜色不见了，说对一种颜色，桥上就亮起一种颜色。要讲到：What colour is it?、It's…、I like…；本单元的颜色词。",
+          "key_points": [
+            "问颜色 What colour is it? 回答 It's …",
+            "What colours do you like? I like red and pink.（第 55 页）",
+            "颜色词：red、blue、green、yellow、purple、brown、orange、pink、white、black（第 52–55 页）",
+            "Red and blue make purple.（第 52 页）"
+          ]
         },
         {
           "id": "en-u6-story-01",
           "unit": "Unit 6",
           "title": "集市上的十盏灯",
-          "hint": "片名可用《集市上的十盏灯》。集市的十盏灯要按顺序数对才会亮，团团总是数漏，伙伴们陪他从头数。要讲到：one 到 ten 按顺序数；How many?、I see…。"
+          "hint": "片名可用《集市上的十盏灯》。集市的十盏灯要按顺序数对才会亮，团团总是数漏，伙伴们陪他从头数。要讲到：one 到 ten 按顺序数；How many…?、Two. / I have ten yuan.；How old are you?、I'm … years old.",
+          "key_points": [
+            "数数 one 到 ten，按顺序数",
+            "How many …? 回答数字",
+            "How old are you? I'm … years old.",
+            "I have ten yuan.（本单元对话）"
+          ]
         }
       ]
     },

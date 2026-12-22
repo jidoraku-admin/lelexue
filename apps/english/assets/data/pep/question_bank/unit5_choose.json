@@ -24,7 +24,7 @@
      "text": "What colour is it?"
     },
     {
-     "text": "Look at the tree."
+     "text": "It's black."
     }
    ],
    "answer": {
@@ -174,7 +174,7 @@
    },
    "options": [
     {
-     "text": "Look at the orange."
+     "text": "It's orange."
     },
     {
      "text": "I like orange."
@@ -243,22 +243,22 @@
    "id": "english.g3.pep.u05.ch007",
    "itemType": "choose",
    "knowledgePoints": [
-    "english.g3.pep.u05.k004"
+    "english.g3.pep.u05.k003"
    ],
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "你想让朋友看那朵紫色的花，应该说："
+    "text": "你想告诉朋友你喜欢紫色，应该说："
    },
    "options": [
     {
-     "text": "I like the purple."
-    },
-    {
-     "text": "Look at the flower."
-    },
-    {
      "text": "What colour is it?"
+    },
+    {
+     "text": "I like purple."
+    },
+    {
+     "text": "It's black."
     }
    ],
    "answer": {
@@ -266,7 +266,7 @@
     "index": 1
    },
    "explanation": {
-    "text": "让别人看东西，用 Look at the ___."
+    "text": "说自己喜欢的颜色，用 I like ___."
    },
    "source": {
     "origin": "original",
@@ -375,7 +375,7 @@
      "text": "It's orange."
     },
     {
-     "text": "Look at the ball."
+     "text": "What colour is it?"
     }
    ],
    "answer": {

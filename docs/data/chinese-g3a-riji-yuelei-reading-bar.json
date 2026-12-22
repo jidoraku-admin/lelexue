@@ -1,0 +1,27 @@
+{
+  "source": "统编版语文三年级上册各单元「日积月累」与第四单元「快乐读书吧」登记；依据 docs/planning/textbook-alignment/chinese.md 第 2 节逐单元核对表。只登记出处、篇名与条数，教材原文不入产品（0003、0012）；不收集学生作文，不做 AI 批改（0039 裁-6）。",
+  "authored_by": "ai",
+  "item": "CH-96",
+  "riji_yuelei": [
+    {"unit": 1, "garden": "语文园地一", "pages": "P11-12", "kind": "古诗", "title": "所见", "count": 1},
+    {"unit": 2, "garden": "语文园地二", "pages": "P25-26", "kind": "古诗", "title": "舟夜书所见", "count": 1},
+    {"unit": 3, "garden": "语文园地三", "pages": "P43-44", "kind": "句子", "title": null, "count": 4, "note": "只登记条数，句子原文不入产品"},
+    {"unit": 4, "garden": "语文园地四", "pages": "P55-56", "kind": "句子", "title": null, "count": 3, "note": "只登记条数，句子原文不入产品"},
+    {"unit": 5, "garden": null, "pages": null, "kind": null, "title": null, "count": 0, "note": "核对表本单元无日积月累登记"},
+    {"unit": 6, "garden": "语文园地六", "pages": "P81-82", "kind": "古诗", "title": "早发白帝城", "count": 1},
+    {"unit": 7, "garden": "语文园地七", "pages": "P93-94", "kind": "古诗", "title": "采莲曲", "count": 1},
+    {"unit": 8, "garden": "语文园地八", "pages": "P107-108", "kind": "句子", "title": null, "count": 3, "note": "只登记条数，句子原文不入产品"}
+  ],
+  "reading_bar": {
+    "unit": 4,
+    "pages": "P57-58",
+    "title": "在那奇妙的王国里",
+    "kind": "阅读打卡清单",
+    "books": [
+      {"title": "安徒生童话", "checkin": ["读完一篇，说说最喜欢的角色", "找出一个奇妙的情节并讲给同学听"]},
+      {"title": "稻草人", "checkin": ["读完一篇，说说故事里发生了什么", "说说你读后的感受"]},
+      {"title": "格林童话", "checkin": ["读完一篇，复述主要情节", "想想故事里的奇妙想象"]}
+    ],
+    "note": "只做自评打卡清单，不收集读后感文本，不做 AI 批改"
+  }
+}
