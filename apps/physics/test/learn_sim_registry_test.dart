@@ -12,7 +12,7 @@ const _texts = '"texts":{"simPlaceholder":"占位说明","simLoadFailed":"失败
 String _reg(String entries, {String texts = _texts}) =>
     '{$texts,"entries":[$entries]}';
 
-String _e(String id, {String kind = 'ch03_boiling'}) =>
+String _e(String id, {String kind = 'ch04_straight'}) =>
     '{"simId":"$id","pageKind":"$kind","dataFile":"x.json","placeholder":true}';
 
 Set<String> _allSimIds() {
