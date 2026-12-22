@@ -37,6 +37,12 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 300)),
     );
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('看图选词'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('看图选词'));
     await tester.pumpAndSettle();
     expect(find.byType(RecognizeGamePage), findsOneWidget);
