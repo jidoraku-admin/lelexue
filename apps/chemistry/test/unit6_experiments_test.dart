@@ -8,7 +8,7 @@ void main() {
     final set = parseUnit6Experiments(
       File(unit6ExperimentsAssetPath).readAsStringSync(),
     );
-    expect(set.predictions.length, 6);
+    expect(set.predictions.length, 7);
     final dosage = RegExp(r'\d\s*(mL|ml|g|克|毫升)');
     for (final p in set.predictions) {
       expect(p.unit, 'U6');

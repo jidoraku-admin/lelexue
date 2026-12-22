@@ -5657,6 +5657,650 @@
       ],
       "answerIndex": 0,
       "explanation": "排水法看溶解性，排空气法看密度。"
+    },
+    {
+      "id": "lq-u03-l1-15",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k001",
+      "level": 1,
+      "prompt": "做“探究分子运动”实验时，装浓氨水的小杯与装酚酞溶液的小杯没有接触，酚酞溶液却变红了。说明什么？",
+      "options": [
+        "氨分子在不断运动",
+        "酚酞分子变小了",
+        "水分子变成了氨分子"
+      ],
+      "answerIndex": 0,
+      "explanation": "氨分子运动到了酚酞溶液里，使酚酞变红，所以分子在不停运动。"
+    },
+    {
+      "id": "lq-u03-l1-16",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k001",
+      "level": 1,
+      "prompt": "品红滴入静止的水中，整杯水慢慢变红。这一现象说明什么？",
+      "options": [
+        "水分子变成了品红",
+        "品红分子分成了原子",
+        "品红的粒子在不断运动"
+      ],
+      "answerIndex": 2,
+      "explanation": "品红粒子运动到水中各处，所以颜色逐渐扩散。"
+    },
+    {
+      "id": "lq-u03-l1-17",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k001",
+      "level": 1,
+      "prompt": "下列物质中，由原子直接构成的是？",
+      "options": [
+        "二氧化碳",
+        "铁",
+        "水"
+      ],
+      "answerIndex": 1,
+      "explanation": "铁等金属由原子直接构成，水和二氧化碳由分子构成。"
+    },
+    {
+      "id": "lq-u03-l1-18",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k001",
+      "level": 1,
+      "prompt": "关于物质的构成，下列说法正确的是？",
+      "options": [
+        "物质是由分子、原子等微观粒子构成的",
+        "所有物质都只由分子构成",
+        "微观粒子之间没有间隔"
+      ],
+      "answerIndex": 0,
+      "explanation": "物质由分子、原子等微观粒子构成，粒子之间有间隔且不断运动。"
+    },
+    {
+      "id": "lq-u03-l1-19",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k001",
+      "level": 2,
+      "prompt": "一滴水里有数不清的水分子，这说明什么？",
+      "options": [
+        "水分子之间没有间隔",
+        "水分子不会运动",
+        "分子的质量和体积都很小"
+      ],
+      "answerIndex": 2,
+      "explanation": "一滴水里有极多的分子，可见每个分子的质量和体积都很小。"
+    },
+    {
+      "id": "lq-u03-l1-20",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k001",
+      "level": 1,
+      "prompt": "把一杯糖水喝一口，都是甜的。这说明分子的哪个特点？",
+      "options": [
+        "分子不能再分",
+        "分子体积很小且在运动",
+        "分子会变成原子"
+      ],
+      "answerIndex": 1,
+      "explanation": "糖分子很小，运动扩散到整杯水中，所以每一口都甜。"
+    },
+    {
+      "id": "lq-u03-l1-21",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k003",
+      "level": 1,
+      "prompt": "“氢分子分成氢原子，氯分子分成氯原子，氢原子和氯原子重新结合成氯化氢分子”，这个过程说明？",
+      "options": [
+        "化学变化中分子可分，原子重新组合",
+        "化学变化中原子可以再分",
+        "化学变化中分子种类不变"
+      ],
+      "answerIndex": 0,
+      "explanation": "化学变化中分子分成原子，原子重新组合成新分子，原子不再分。"
+    },
+    {
+      "id": "lq-u03-l1-22",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k003",
+      "level": 1,
+      "prompt": "氢气在氯气中燃烧前后，不变的是？",
+      "options": [
+        "分子的种类",
+        "物质的种类",
+        "原子的种类和个数"
+      ],
+      "answerIndex": 2,
+      "explanation": "化学变化前后原子的种类和个数都不变，分子种类变了。"
+    },
+    {
+      "id": "lq-u03-l1-23",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k003",
+      "level": 1,
+      "prompt": "最早提出“物质由不可再分的微小粒子组成”这一猜想的是古希腊的？",
+      "options": [
+        "拉瓦锡",
+        "德谟克利特",
+        "门捷列夫"
+      ],
+      "answerIndex": 1,
+      "explanation": "德谟克利特提出了原子的猜想，后来道尔顿提出了原子论。"
+    },
+    {
+      "id": "lq-u03-l1-24",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k003",
+      "level": 1,
+      "prompt": "十九世纪初提出原子论的科学家是？",
+      "options": [
+        "道尔顿",
+        "徐寿",
+        "卡文迪什"
+      ],
+      "answerIndex": 0,
+      "explanation": "道尔顿提出原子论，认为原子是构成物质的微小粒子。"
+    },
+    {
+      "id": "lq-u03-l2-22",
+      "lesson": "u03.l2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k004",
+      "level": 1,
+      "prompt": "氯原子核外电子分三层排布，最外层有 7 个电子。它容易？",
+      "options": [
+        "得到电子",
+        "失去电子",
+        "既不得也不失"
+      ],
+      "answerIndex": 0,
+      "explanation": "最外层多于 4 个电子的原子容易得到电子。"
+    },
+    {
+      "id": "lq-u03-l2-23",
+      "lesson": "u03.l2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k004",
+      "level": 2,
+      "prompt": "原子结构示意图中，圆圈内的数字表示？",
+      "options": [
+        "中子数",
+        "电子层数",
+        "质子数"
+      ],
+      "answerIndex": 2,
+      "explanation": "圆圈内写的是核内质子数（核电荷数）。"
+    },
+    {
+      "id": "lq-u03-l2-17",
+      "lesson": "u03.l2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k005",
+      "level": 1,
+      "prompt": "下列原子中，最外层电子数为 8 的稳定结构是？",
+      "options": [
+        "氧原子（核外 2、6）",
+        "氖原子（核外 2、8）",
+        "钠原子（核外 2、8、1）"
+      ],
+      "answerIndex": 1,
+      "explanation": "氖原子最外层有 8 个电子，是相对稳定结构。"
+    },
+    {
+      "id": "lq-u03-l2-18",
+      "lesson": "u03.l2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k005",
+      "level": 1,
+      "prompt": "钠原子最外层只有 1 个电子，它在化学反应中容易？",
+      "options": [
+        "失去电子",
+        "得到电子",
+        "失去中子"
+      ],
+      "answerIndex": 0,
+      "explanation": "最外层电子少于 4 个的原子容易失去电子。"
+    },
+    {
+      "id": "lq-u03-l2-19",
+      "lesson": "u03.l2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k005",
+      "level": 1,
+      "prompt": "决定原子化学性质的主要因素是？",
+      "options": [
+        "中子数",
+        "相对原子质量",
+        "最外层电子数"
+      ],
+      "answerIndex": 2,
+      "explanation": "原子的化学性质主要由最外层电子数决定。"
+    },
+    {
+      "id": "lq-u03-l2-20",
+      "lesson": "u03.l2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k006",
+      "level": 1,
+      "prompt": "相对原子质量是以什么为标准得出的比值？",
+      "options": [
+        "一个氧分子的质量",
+        "一种碳原子质量的 1/12",
+        "一个氢原子的质量"
+      ],
+      "answerIndex": 1,
+      "explanation": "相对原子质量是原子质量与一种碳原子质量的 1/12 相比所得的比。"
+    },
+    {
+      "id": "lq-u03-l2-21",
+      "lesson": "u03.l2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k006",
+      "level": 1,
+      "prompt": "关于相对原子质量，下列说法正确的是？",
+      "options": [
+        "它是一个比值，没有“克”这样的单位",
+        "它就是原子的实际质量",
+        "它的单位是千克"
+      ],
+      "answerIndex": 0,
+      "explanation": "相对原子质量是比值，不是实际质量。"
+    },
+    {
+      "id": "lq-u03-l3-21",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 1,
+      "prompt": "化学变化前后，一定不变的是？",
+      "options": [
+        "元素的种类",
+        "分子的种类",
+        "物质的种类"
+      ],
+      "answerIndex": 0,
+      "explanation": "化学变化中原子种类不变，所以元素种类也不变。"
+    },
+    {
+      "id": "lq-u03-l3-22",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 1,
+      "prompt": "氯的元素符号应写成？",
+      "options": [
+        "CL",
+        "cl",
+        "Cl"
+      ],
+      "answerIndex": 2,
+      "explanation": "元素符号第一个字母大写，第二个字母小写。"
+    },
+    {
+      "id": "lq-u03-l3-23",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k008",
+      "level": 1,
+      "prompt": "“Fe”可以表示的意义不包括？",
+      "options": [
+        "一个铁原子",
+        "一个铁分子",
+        "铁元素"
+      ],
+      "answerIndex": 1,
+      "explanation": "铁由原子直接构成，没有铁分子；Fe 可表示铁元素、一个铁原子和铁这种物质。"
+    },
+    {
+      "id": "lq-u03-l3-24",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k008",
+      "level": 1,
+      "prompt": "下列名称中，“汞”常温下是液态金属，其元素符号是？",
+      "options": [
+        "Hg",
+        "Ag",
+        "Au"
+      ],
+      "answerIndex": 0,
+      "explanation": "汞的元素符号是 Hg。"
+    },
+    {
+      "id": "lq-u03-l3-19",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k008",
+      "level": 1,
+      "prompt": "“硫”的元素名称带“石”字旁，说明它属于？",
+      "options": [
+        "金属元素",
+        "气态非金属元素",
+        "固态非金属元素"
+      ],
+      "answerIndex": 2,
+      "explanation": "固态非金属元素名称多带“石”字旁。"
+    },
+    {
+      "id": "lq-u03-l3-20",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k008",
+      "level": 1,
+      "prompt": "为许多元素确定中文名称的清末化学家是？",
+      "options": [
+        "拉瓦锡",
+        "徐寿",
+        "道尔顿"
+      ],
+      "answerIndex": 1,
+      "explanation": "徐寿为许多元素定了中文名称。"
+    },
+    {
+      "id": "lq-u04-l1-15",
+      "lesson": "u04.l1",
+      "knowledgePointId": "chemistry.g9.v1.u04.k001",
+      "level": 1,
+      "prompt": "地球上的水大部分是？",
+      "options": [
+        "海水",
+        "可直接饮用的淡水",
+        "地下淡水"
+      ],
+      "answerIndex": 0,
+      "explanation": "地球上的水大部分是海水，可直接利用的淡水很少。"
+    },
+    {
+      "id": "lq-u04-l1-16",
+      "lesson": "u04.l1",
+      "knowledgePointId": "chemistry.g9.v1.u04.k001",
+      "level": 1,
+      "prompt": "我国水资源的特点是？",
+      "options": [
+        "分布均匀，取之不尽",
+        "北方多、南方少",
+        "分布不均，人均占有量少"
+      ],
+      "answerIndex": 2,
+      "explanation": "我国水资源总量不少，但人均少且分布不均。"
+    },
+    {
+      "id": "lq-u04-l1-17",
+      "lesson": "u04.l1",
+      "knowledgePointId": "chemistry.g9.v1.u04.k002",
+      "level": 1,
+      "prompt": "向浑浊的水中加入明矾搅拌后静置，主要作用是？",
+      "options": [
+        "除去所有可溶性物质",
+        "使悬浮杂质沉降",
+        "杀灭细菌"
+      ],
+      "answerIndex": 1,
+      "explanation": "明矾溶于水形成胶状物，吸附悬浮杂质使其沉降。"
+    },
+    {
+      "id": "lq-u04-l1-18",
+      "lesson": "u04.l1",
+      "knowledgePointId": "chemistry.g9.v1.u04.k002",
+      "level": 1,
+      "prompt": "下列方法中，可以实现海水淡化的是？",
+      "options": [
+        "蒸馏",
+        "过滤",
+        "加明矾"
+      ],
+      "answerIndex": 0,
+      "explanation": "蒸馏可以把海水中的盐分除去，得到淡水；过滤、明矾不能除去溶解的盐。"
+    },
+    {
+      "id": "lq-u04-l1-19",
+      "lesson": "u04.l1",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
+      "level": 1,
+      "prompt": "含较多可溶性钙、镁化合物的水叫？",
+      "options": [
+        "软水",
+        "蒸馏水",
+        "硬水"
+      ],
+      "answerIndex": 2,
+      "explanation": "含较多钙、镁化合物的水叫硬水。"
+    },
+    {
+      "id": "lq-u04-l1-20",
+      "lesson": "u04.l1",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
+      "level": 1,
+      "prompt": "长期使用硬水可能带来的危害是？",
+      "options": [
+        "水里含氧气更多",
+        "烧水易结水垢，洗衣费肥皂",
+        "水变得有甜味"
+      ],
+      "answerIndex": 1,
+      "explanation": "硬水会结水垢，洗衣也要多用肥皂。"
+    },
+    {
+      "id": "lq-u04-l1-21",
+      "lesson": "u04.l1",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
+      "level": 1,
+      "prompt": "南水北调这类工程的主要目的是？",
+      "options": [
+        "缓解水资源分布不均",
+        "增加地球上的水总量",
+        "让海水变淡水"
+      ],
+      "answerIndex": 0,
+      "explanation": "调水工程是把水从水多的地方调到水少的地方。"
+    },
+    {
+      "id": "lq-u04-l2-21",
+      "lesson": "u04.l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k004",
+      "level": 1,
+      "prompt": "关于氢气的物理性质，下列说法正确的是？",
+      "options": [
+        "无色无臭，难溶于水，密度比空气小",
+        "有刺激性气味，易溶于水",
+        "密度比空气大"
+      ],
+      "answerIndex": 0,
+      "explanation": "氢气无色无臭，难溶于水。"
+    },
+    {
+      "id": "lq-u04-l2-22",
+      "lesson": "u04.l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "点燃氢气前必须先做的一步是？",
+      "options": [
+        "加入明矾",
+        "通入氧气",
+        "检验氢气的纯度"
+      ],
+      "answerIndex": 2,
+      "explanation": "氢气不纯时点燃可能爆炸，所以点燃前要先验纯。"
+    },
+    {
+      "id": "lq-u04-l2-23",
+      "lesson": "u04.l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "纯净的氢气在空气中燃烧，火焰的颜色是？",
+      "options": [
+        "紫色",
+        "淡蓝色",
+        "黄色"
+      ],
+      "answerIndex": 1,
+      "explanation": "氢气燃烧产生淡蓝色火焰。"
+    },
+    {
+      "id": "lq-u04-l2-24",
+      "lesson": "u04.l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "氢气燃烧时，在火焰上方罩一个干燥的冷烧杯，杯壁会？",
+      "options": [
+        "出现水雾",
+        "出现黑色固体",
+        "没有变化"
+      ],
+      "answerIndex": 0,
+      "explanation": "氢气燃烧生成水，水蒸气遇冷凝结成水雾。"
+    },
+    {
+      "id": "lq-u04-l2-25",
+      "lesson": "u04.l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "最先指出“水不是一种元素，而是由氢、氧两种元素组成”的科学家是？",
+      "options": [
+        "道尔顿",
+        "徐寿",
+        "拉瓦锡"
+      ],
+      "answerIndex": 2,
+      "explanation": "拉瓦锡重复实验后指出水由氢、氧元素组成。"
+    },
+    {
+      "id": "lq-u04-l2-26",
+      "lesson": "u04.l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "把物质按组成分为单质、化合物，这种做法属于？",
+      "options": [
+        "蒸馏",
+        "分类",
+        "过滤"
+      ],
+      "answerIndex": 1,
+      "explanation": "分类是一种科学方法，可以帮助我们认识和记忆物质。"
+    },
+    {
+      "id": "lq-u04-l2-27",
+      "lesson": "u04.l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "按组成分类，氢气和水分别属于？",
+      "options": [
+        "单质和化合物",
+        "化合物和单质",
+        "都是单质"
+      ],
+      "answerIndex": 0,
+      "explanation": "氢气只含一种元素，是单质；水含氢、氧两种元素，是化合物。"
+    },
+    {
+      "id": "lq-u04-l3-33",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "level": 1,
+      "prompt": "下列物质的化学式，用元素符号直接表示的是？",
+      "options": [
+        "氦气 He",
+        "氧气 O₂",
+        "水 H₂O"
+      ],
+      "answerIndex": 0,
+      "explanation": "稀有气体、金属等用元素符号直接表示化学式。"
+    },
+    {
+      "id": "lq-u04-l3-34",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "level": 1,
+      "prompt": "氖气的化学式是？",
+      "options": [
+        "Ne₂",
+        "N₂",
+        "Ne"
+      ],
+      "answerIndex": 2,
+      "explanation": "稀有气体由原子构成，化学式用元素符号表示。"
+    },
+    {
+      "id": "lq-u04-l3-26",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "level": 1,
+      "prompt": "“2H₂”表示？",
+      "options": [
+        "四个氢元素",
+        "两个氢分子",
+        "两个氢原子"
+      ],
+      "answerIndex": 1,
+      "explanation": "2H₂ 表示两个氢分子。"
+    },
+    {
+      "id": "lq-u04-l3-27",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "level": 1,
+      "prompt": "已知 Al 为 +3 价、O 为 −2 价，氧化铝的化学式是？",
+      "options": [
+        "Al₂O₃",
+        "AlO",
+        "Al₃O₂"
+      ],
+      "answerIndex": 0,
+      "explanation": "正负化合价总和为零：2×(+3)+3×(−2)=0。"
+    },
+    {
+      "id": "lq-u04-l3-28",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "level": 1,
+      "prompt": "已知 Mg 为 +2 价、Cl 为 −1 价，氯化镁的化学式是？",
+      "options": [
+        "Mg₂Cl",
+        "MgCl",
+        "MgCl₂"
+      ],
+      "answerIndex": 2,
+      "explanation": "(+2)+2×(−1)=0，所以是 MgCl₂。"
+    },
+    {
+      "id": "lq-u04-l3-29",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 1,
+      "prompt": "二氧化碳（CO₂）的相对分子质量是？（C-12，O-16）",
+      "options": [
+        "60",
+        "44",
+        "28"
+      ],
+      "answerIndex": 1,
+      "explanation": "12+16×2=44。"
+    },
+    {
+      "id": "lq-u04-l3-30",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 1,
+      "prompt": "水（H₂O）中氢、氧元素的质量比是？（H-1，O-16）",
+      "options": [
+        "1∶8",
+        "2∶1",
+        "1∶16"
+      ],
+      "answerIndex": 0,
+      "explanation": "氢∶氧=(1×2)∶16=1∶8。"
+    },
+    {
+      "id": "lq-u04-l3-31",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 1,
+      "prompt": "二氧化碳中碳元素的质量分数约为？（C-12，O-16）",
+      "options": [
+        "50%",
+        "73%",
+        "27%"
+      ],
+      "answerIndex": 2,
+      "explanation": "12÷44×100%≈27%。"
+    },
+    {
+      "id": "lq-u04-l3-32",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 2,
+      "prompt": "计算氧化镁（MgO）中镁元素的质量分数，正确的算式是？（Mg-24，O-16）",
+      "options": [
+        "16÷(24+16)×100%",
+        "24÷(24+16)×100%",
+        "24÷16×100%"
+      ],
+      "answerIndex": 1,
+      "explanation": "质量分数＝该元素原子量×个数÷相对分子质量×100%。"
     }
   ]
 }
