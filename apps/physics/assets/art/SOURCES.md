@@ -24,7 +24,7 @@
 | story/ch2/e3-s2-overlap.svg | PH-U2-A-005（E3-S2） | 原声与回声两条波形间隔太短而叠成一条；静态，图内无字 |
 | story/ch2/e3-s3-sonar.svg | PH-U2-A-005（E3-S3） | 蝙蝠与测距仪回声定位，旁有超声同心圆；静态，图内无字 |
 | story/ch2/e4-s1-decibel.svg | PH-U2-A-007（E4-S1） | 分贝计表盘三色分区与指针；静态，图内无字 |
-| story/ch2/e4-s2-three-places.svg | PH-U2-A-007（E4-S2） | 声源处、传播中、人耳处三处降噪示意；静态，图内无字 |
+| story/ch2/e4-s2-three-places.svg | PH-U2-A-007（E4-S2） | 防止产生、阻断传播、防止进入耳朵三类降噪示意；静态，图内无字 |
 | story/ch2/e4-s3-quiet-valley.svg | PH-U2-A-007（E4-S3） | 山谷恢复安静的远景；静态，图内无字 |
 
 ## 第 2 章四段整段静态插图（PH-206，#2859）

@@ -170,6 +170,19 @@ U = {
 }
 
 
+# 附录与 Revision（课本页，依据 docs/source-texts/english-pep-g3a-frontback-pages.md）。
+# 只登记页码与名称，不记教材原文；不要求学页/练习命中（待后续行补内容）。
+BACK = [
+    ("revision", "Revision Being a good guest", "p74-77", "revision"),
+    ("app1-songs", "Appendix 1 Songs", "p78-79", "appendix"),
+    ("app2-chants", "Appendix 2 Chants in Letters and sounds", "p80-82", "appendix"),
+    ("app3-unit-words", "Appendix 3 Words in each unit", "p83-85", "appendix"),
+    ("app4-vocabulary", "Appendix 4 Vocabulary", "p86-88", "appendix"),
+    ("app5-expressions", "Appendix 5 Useful expressions", "p89-90", "appendix"),
+    ("app6-alphabet", "Appendix 6 The alphabet", "p91", "appendix"),
+]
+
+
 def hit(term, text):
     p = re.escape(term)
     return re.search(r"(?<![A-Za-z])" + p + r"s?(?![A-Za-z])", text, re.I) is not None
@@ -228,6 +241,10 @@ def main():
         "note": "只记知识点名称、字词、句型与页码，不含教材原文（0003/0012）。"
                 "study=学页命中的课号；practice=题库命中的题号（每词最多 3 个）。",
         "units": units,
+        "backMatter": [
+            {"id": "en.g3a.back.%s" % i, "name": n, "pages": pg, "kind": k, "status": "registered"}
+            for i, n, pg, k in BACK
+        ],
     }
     with open(OUT, "w") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
