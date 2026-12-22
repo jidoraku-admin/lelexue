@@ -52,4 +52,72 @@ void main() {
         '"heights":[[1,0,0],[0,0,0],[0,0,0]]}]}';
     expect(() => parseOcclusionItems(noHidden), throwsFormatException);
   });
+
+  group('R9 补变化', () {
+    late List<OcclusionItem> more;
+    setUpAll(() {
+      more = parseOcclusionItems(
+        File('assets/pep/g3a/data/math-g3-unit01-occlusion-more-items.json')
+            .readAsStringSync(),
+      );
+    });
+
+    test('数据：≥12 题，id 不重复，与旧文件也不重复，含三种目标', () {
+      expect(more.length, greaterThanOrEqualTo(12));
+      final all = [...items, ...more].map((i) => i.id);
+      expect(all.toSet().length, all.length);
+      expect(more.map((i) => i.goal).toSet(), OcclusionGoal.values.toSet());
+      expect(items.every((i) => i.goal == OcclusionGoal.match), isTrue);
+    });
+
+    test('枚举：3×3 内最少／最多块数与数据 targetBlocks 一致', () {
+      for (final it in more.where((i) => i.goal != OcclusionGoal.match)) {
+        final r = blockRange(it.frontView!, it.leftView!)!;
+        final want = it.goal == OcclusionGoal.minBlocks ? r.min : r.max;
+        expect(it.targetBlocks, want, reason: it.id);
+      }
+      expect(blockRange([1, 1, 1], [1, 1, 1]), (min: 3, max: 9));
+    });
+
+    test('矛盾的视图无解；数据不自洽抛 FormatException', () {
+      // 正面最高 3、左面最高 1：没有一格能放 3 层。
+      expect(blockRange([3, 0, 0], [1, 1, 1]), isNull);
+      String one(String extra) =>
+          '{"items":[{"id":"a","itemType":"math.build","variant":"B3",'
+          '"knowledgePoint":"math.g3.v1.u01.k005","prompt":"p",$extra}]}';
+      expect(
+        () => parseOcclusionItems(
+          one(
+            '"goal":"minBlocks","frontView":[3,0,0],"leftView":[1,1,1],"targetBlocks":3',
+          ),
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => parseOcclusionItems(
+          one(
+            '"goal":"maxBlocks","frontView":[1,1,1],"leftView":[1,1,1],"targetBlocks":8',
+          ),
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => parseOcclusionItems(one('"goal":"nope"')),
+        throwsFormatException,
+      );
+    });
+
+    test('判定：视图符合且块数等于目标才对', () {
+      final it = more.firstWhere((i) => i.goal == OcclusionGoal.minBlocks);
+      final bad = judgeStack(it, [
+        for (var r = 0; r < 3; r++) [3, 3, 3],
+      ]);
+      expect(bad.viewsOk, isFalse);
+      expect(bad.correct, isFalse);
+      final empty = judgeStack(it, [
+        for (var r = 0; r < 3; r++) [0, 0, 0],
+      ]);
+      expect(empty.correct, isFalse);
+    });
+  });
 }
