@@ -23,12 +23,10 @@ void main() {
   ConceptAnimation? conceptAnimationFor(String step) =>
       ca.conceptAnimationFor(conceptAnimations, step);
 
-  test('七段脚本齐全，时长 30–60 秒，字幕停留不少于 字数÷4', () {
+  test('五段脚本齐全，时长 30–60 秒，字幕停留不少于 字数÷4', () {
     expect(conceptAnimations.map((a) => a.step), [
       'match',
-      'radical',
       'wordchain',
-      'falling',
       'sentence',
       'transfer',
       'reading',
