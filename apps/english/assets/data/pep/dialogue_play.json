@@ -1,0 +1,111 @@
+{
+ "edition": "pep",
+ "authored_by": "ai",
+ "validation": "not_checked",
+ "note": "对话摆演（R5）数据，新课只改此文件（决定 0082）。每步恰一个正确回应；错误回应也有结果动画，可重选不扣分",
+ "units": {
+  "unit1": {
+   "scenes": [
+    {
+     "title": "第一天上学",
+     "role": "你是新同学",
+     "steps": [
+      {"speaker": "Miss White", "line": "Hello!", "choices": [
+        {"text": "Hi!", "correct": true, "result": "老师笑着点头，请你进教室。", "anim": "smile"},
+        {"text": "Goodbye!", "correct": false, "result": "老师愣住了：你才刚到呀！", "anim": "confused"},
+        {"text": "I'm fine.", "correct": false, "result": "老师歪着头：我只是想打个招呼。", "anim": "confused"}]},
+      {"speaker": "Miss White", "line": "What's your name?", "choices": [
+        {"text": "I'm Amy.", "correct": true, "result": "老师在名单上写下了你的名字。", "anim": "smile"},
+        {"text": "Nice to meet you.", "correct": false, "result": "老师还是不知道你叫什么。", "anim": "confused"},
+        {"text": "Bye!", "correct": false, "result": "老师挥挥手：先别走。", "anim": "confused"}]},
+      {"speaker": "Miss White", "line": "Nice to meet you.", "choices": [
+        {"text": "Nice to meet you, too.", "correct": true, "result": "同学们鼓起掌来，欢迎你。", "anim": "clap"},
+        {"text": "Goodbye!", "correct": false, "result": "全班都笑了：这才刚见面。", "anim": "confused"}]}
+     ]
+    },
+    {
+     "title": "操场遇见朋友",
+     "role": "你是 Tom",
+     "steps": [
+      {"speaker": "Amy", "line": "Hi! What's your name?", "choices": [
+        {"text": "I'm Tom.", "correct": true, "result": "Amy 说：好听的名字！", "anim": "smile"},
+        {"text": "Goodbye!", "correct": false, "result": "Amy 追着问：你怎么走啦？", "anim": "confused"},
+        {"text": "Hello, hello!", "correct": false, "result": "Amy 笑着等你说出名字。", "anim": "confused"}]},
+      {"speaker": "Amy", "line": "Nice to meet you.", "choices": [
+        {"text": "Nice to meet you, too.", "correct": true, "result": "你们击了一下掌，成了朋友。", "anim": "clap"},
+        {"text": "I'm Tom.", "correct": false, "result": "Amy 说：这个我刚听过啦。", "anim": "confused"}]},
+      {"speaker": "Amy", "line": "Goodbye!", "choices": [
+        {"text": "Bye!", "correct": true, "result": "你们挥手告别，明天再见。", "anim": "wave"},
+        {"text": "Hello!", "correct": false, "result": "Amy 说：我们已经问过好啦。", "anim": "confused"}]}
+     ]
+    }
+   ]
+  },
+  "unit2": {
+   "scenes": [
+    {
+     "title": "到同学家做客",
+     "role": "你是客人",
+     "steps": [
+      {"speaker": "Mike", "line": "This is my mother.", "choices": [
+        {"text": "Nice to meet you.", "correct": true, "result": "妈妈笑着请你坐下。", "anim": "smile"},
+        {"text": "Yes, it is.", "correct": false, "result": "妈妈疑惑：什么 it 呀？", "anim": "confused"},
+        {"text": "No, it's my bag.", "correct": false, "result": "大家看着你的书包发愣。", "anim": "confused"}]},
+      {"speaker": "Mike", "line": "Is this your bag?", "choices": [
+        {"text": "Yes, it is.", "correct": true, "result": "Mike 把书包递给了你。", "anim": "smile"},
+        {"text": "Nice to meet you.", "correct": false, "result": "Mike 还在举着书包等你回答。", "anim": "confused"}]},
+      {"speaker": "Mike", "line": "Is that your pen?", "choices": [
+        {"text": "No, it's my brother's.", "correct": true, "result": "哥哥跑过来拿走了笔。", "anim": "wave"},
+        {"text": "This is my sister.", "correct": false, "result": "笔还在桌上没人认领。", "anim": "confused"}]}
+     ]
+    },
+    {
+     "title": "全家福",
+     "role": "你是 Amy",
+     "steps": [
+      {"speaker": "Tom", "line": "Who is this?", "choices": [
+        {"text": "This is my father.", "correct": true, "result": "Tom 说：他看起来很和蔼。", "anim": "smile"},
+        {"text": "Yes, it is.", "correct": false, "result": "Tom 说：我是在问他是谁。", "anim": "confused"},
+        {"text": "Goodbye!", "correct": false, "result": "Tom 说：照片还没看完呢。", "anim": "confused"}]},
+      {"speaker": "Tom", "line": "Is this your sister?", "choices": [
+        {"text": "Yes, it is.", "correct": true, "result": "Tom 说：你们长得真像。", "anim": "clap"},
+        {"text": "I'm Amy.", "correct": false, "result": "Tom 说：我知道你是 Amy。", "anim": "confused"}]}
+     ]
+    }
+   ]
+  },
+  "unit3": {
+   "scenes": [
+    {
+     "title": "动物园入口",
+     "role": "你是小游客",
+     "steps": [
+      {"speaker": "Guide", "line": "What's this?", "choices": [
+        {"text": "It's a panda.", "correct": true, "result": "熊猫挥了挥爪子。", "anim": "smile"},
+        {"text": "Yes, I do.", "correct": false, "result": "导游说：我在问这是什么动物。", "anim": "confused"},
+        {"text": "I like you.", "correct": false, "result": "导游笑着再指了指笼子。", "anim": "confused"}]},
+      {"speaker": "Guide", "line": "Do you have a pet?", "choices": [
+        {"text": "Yes, I do. I have a dog.", "correct": true, "result": "导游说：小狗一定很可爱！", "anim": "smile"},
+        {"text": "It's a dog.", "correct": false, "result": "导游说：是你家有吗？", "anim": "confused"}]},
+      {"speaker": "Guide", "line": "Do you like cats?", "choices": [
+        {"text": "No, I don't.", "correct": true, "result": "导游带你去看小狗区。", "anim": "wave"},
+        {"text": "It's an apple.", "correct": false, "result": "旁边的猫也被逗笑了。", "anim": "confused"}]}
+     ]
+    },
+    {
+     "title": "宠物店",
+     "role": "你是顾客",
+     "steps": [
+      {"speaker": "Shopkeeper", "line": "What's this?", "choices": [
+        {"text": "It's an elephant toy.", "correct": true, "result": "店员把玩具大象递给了你。", "anim": "smile"},
+        {"text": "No, I don't.", "correct": false, "result": "店员说：我在问这是什么。", "anim": "confused"}]},
+      {"speaker": "Shopkeeper", "line": "Do you have a pet?", "choices": [
+        {"text": "Yes, I do.", "correct": true, "result": "店员说：那给它买点好吃的吧。", "anim": "clap"},
+        {"text": "It's a cat.", "correct": false, "result": "店员说：是你自己养的吗？", "anim": "confused"},
+        {"text": "Nice to meet you.", "correct": false, "result": "店员眨了眨眼睛。", "anim": "confused"}]}
+     ]
+    }
+   ]
+  }
+ }
+}
