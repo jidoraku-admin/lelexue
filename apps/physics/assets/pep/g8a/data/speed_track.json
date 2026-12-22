@@ -1,0 +1,39 @@
+{
+  "id": "speed_track",
+  "groupSize": 5,
+  "texts": {
+    "pageTitle": "赛道测速场",
+    "goal": "把终点旗拖到赛道上，看停表走了多久，再算出小车的速度。",
+    "tierBasic": "基础",
+    "tierStandard": "标准",
+    "tierAdvanced": "提高",
+    "dragHint": "左右拖动终点旗，旗子每次移动 1 m。",
+    "measured": "旗子在 {s} m 处，小车到达时停表读数 {t} s。",
+    "answerLabel": "小车的速度 v = s ÷ t，填数字：",
+    "unitMps": "m/s",
+    "unitKmh": "km/h",
+    "askMps": "请用 m/s 作答。",
+    "askKmh": "请用 km/h 作答（1 m/s = 3.6 km/h）。",
+    "submit": "就是这个",
+    "tipFlag": "先把终点旗拖离起点，量出路程和时间。",
+    "tipValue": "再算一算：速度 = 路程 ÷ 时间，注意单位。",
+    "tipUnit": "单位不对哦，这题要用另一个单位作答。",
+    "tipLowered": "换个简单点的试试。",
+    "solved": "测准了！",
+    "lesson": "你刚才用到的道理：速度 v = s ÷ t；1 m/s = 3.6 km/h；匀速时不论量多长一段，比值都一样。",
+    "finished": "这一组你测准了 {n} 个。",
+    "again": "再来一个",
+    "explain": "旗在 {s} m 处，用时 {t} s，速度 {v} m/s。试着把旗子拖到别处，比值有没有变？",
+    "loadError": "题目暂时没有加载出来，请稍后再试。"
+  },
+  "scenes": [
+    {"id": "track-b1", "tier": 0, "trackLength": 20, "speed": 2, "askUnit": "mps"},
+    {"id": "track-b2", "tier": 0, "trackLength": 30, "speed": 5, "askUnit": "mps"},
+    {"id": "track-b3", "tier": 0, "trackLength": 40, "speed": 4, "askUnit": "mps"},
+    {"id": "track-s1", "tier": 1, "trackLength": 30, "speed": 2.5, "askUnit": "mps"},
+    {"id": "track-s2", "tier": 1, "trackLength": 25, "speed": 1.25, "askUnit": "mps"},
+    {"id": "track-s3", "tier": 1, "trackLength": 36, "speed": 1.5, "askUnit": "mps"},
+    {"id": "track-a1", "tier": 2, "trackLength": 30, "speed": 5, "askUnit": "kmh"},
+    {"id": "track-a2", "tier": 2, "trackLength": 40, "speed": 2.5, "askUnit": "kmh"}
+  ]
+}
