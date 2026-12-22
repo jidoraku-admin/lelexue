@@ -1,0 +1,21 @@
+[Unit]
+Description=Lelexue identity service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=lelexue
+Group=lelexue
+EnvironmentFile=/etc/lelexue/lelexue.env
+WorkingDirectory=/opt/lelexue
+ExecStart=/opt/lelexue/jdk/bin/java -Xmx512m -jar /opt/lelexue/app/identity/identity.jar --server.address=127.0.0.1 --server.port=${IDENTITY_PORT} --identity.allowed-callers=${IDENTITY_ALLOWED_CALLERS}
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/var/log/lelexue/identity.log
+StandardError=append:/var/log/lelexue/identity.log
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

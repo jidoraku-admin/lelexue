@@ -2585,7 +2585,7 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "钟面 3 时整，时针和分针成什么角？"
+        "text": "数学课本的一个角，是什么角？"
       },
       "options": [
         {
@@ -2603,10 +2603,10 @@
         "index": 1
       },
       "params": {
-        "hint": "视视：线段有两个端点，射线有一个端点，直线没有端点。"
+        "hint": "视视：用三角尺的直角比一比。"
       },
       "explanation": {
-        "text": "3 时整正好是直角。"
+        "text": "课本的角和三角尺的直角重合，正好是直角。"
       },
       "source": {
         "origin": "original",

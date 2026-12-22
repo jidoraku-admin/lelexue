@@ -3,6 +3,636 @@
   "reviewStatus": "pending-human-review",
   "questions": [
     {
+      "id": "lq-u01-l1-01",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 1,
+      "prompt": "化学主要研究什么？",
+      "options": [
+        "物质的组成、结构、性质、变化和应用",
+        "星星的运动规律",
+        "人体各器官的功能"
+      ],
+      "answerIndex": 0,
+      "explanation": "化学是研究物质的组成、结构、性质以及变化规律和应用的科学。"
+    },
+    {
+      "id": "lq-u01-l1-02",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 1,
+      "prompt": "下列生活现象中，与化学关系最密切的是？",
+      "options": [
+        "做饭时食物被加热变熟",
+        "月亮绕着地球转",
+        "电灯泡的钨丝发光"
+      ],
+      "answerIndex": 0,
+      "explanation": "食物变熟会生成新物质，属于化学变化，与化学密切相关。"
+    },
+    {
+      "id": "lq-u01-l1-03",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 2,
+      "prompt": "提出原子学说的科学家是？",
+      "options": [
+        "拉瓦锡",
+        "道尔顿",
+        "门捷列夫"
+      ],
+      "answerIndex": 1,
+      "explanation": "道尔顿提出原子学说，门捷列夫排出元素周期表，拉瓦锡研究了空气的成分。"
+    },
+    {
+      "id": "lq-u01-l1-04",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 2,
+      "prompt": "排出元素周期表的科学家是？",
+      "options": [
+        "阿伏加德罗",
+        "门捷列夫",
+        "道尔顿"
+      ],
+      "answerIndex": 1,
+      "explanation": "门捷列夫发现元素周期律并排出元素周期表。"
+    },
+    {
+      "id": "lq-u01-l1-05",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 1,
+      "prompt": "下列哪一项是我国古代在化学方面的成就？",
+      "options": [
+        "烧制陶瓷",
+        "发射卫星",
+        "制造蒸汽机"
+      ],
+      "answerIndex": 0,
+      "explanation": "造纸、火药、陶瓷、冶金等都是我国古代的化学成就。"
+    },
+    {
+      "id": "lq-u01-l1-06",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 2,
+      "prompt": "学好化学的做法中，哪一项最合适？",
+      "options": [
+        "只背结论，不做实验",
+        "多观察实验、勤做记录、爱思考",
+        "实验时不用记录现象"
+      ],
+      "answerIndex": 1,
+      "explanation": "化学是以实验为基础的科学，要观察、动手、记录并思考。"
+    },
+    {
+      "id": "lq-u01-l1-07",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 1,
+      "prompt": "实验 1-1 中，氢氧化钠溶液和硫酸铜溶液混合后看到的现象是？",
+      "options": [
+        "产生大量气泡",
+        "溶液变成无色",
+        "产生蓝色沉淀"
+      ],
+      "answerIndex": 2,
+      "explanation": "两者反应生成蓝色的氢氧化铜沉淀，说明有新物质生成。"
+    },
+    {
+      "id": "lq-u01-l1-08",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 2,
+      "prompt": "实验 1-1 中，下列哪一个变化是物理变化？",
+      "options": [
+        "大理石加稀盐酸冒气泡",
+        "水沸腾变成水蒸气",
+        "氢氧化钠溶液加硫酸铜溶液出沉淀"
+      ],
+      "answerIndex": 1,
+      "explanation": "水沸腾只是状态改变，没有新物质生成。"
+    },
+    {
+      "id": "lq-u01-l1-09",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 1,
+      "prompt": "实验图标中，提示「做完实验要洗手」的是哪个图标？",
+      "options": [
+        "洗手",
+        "明火",
+        "锐器"
+      ],
+      "answerIndex": 0,
+      "explanation": "洗手图标提醒做完实验要洗手，避免药品残留。"
+    },
+    {
+      "id": "lq-u01-l1-10",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 2,
+      "prompt": "看到「热烫」图标，正确的做法是？",
+      "options": [
+        "立即用手拿起来看看",
+        "不直接用手碰刚加热过的仪器",
+        "把仪器浸入冷水里"
+      ],
+      "answerIndex": 1,
+      "explanation": "刚加热的仪器温度很高，要等冷却或用夹持工具。"
+    },
+    {
+      "id": "lq-u01-l1-11",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 1,
+      "prompt": "描述实验现象时，应当写？",
+      "options": [
+        "自己推测的结论",
+        "课本上的原话",
+        "看到、闻到的现象"
+      ],
+      "answerIndex": 2,
+      "explanation": "现象只写观察到的，结论才写由现象推出的内容。"
+    },
+    {
+      "id": "lq-u01-l1-12",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 2,
+      "prompt": "下面哪句话是实验「现象」而不是「结论」？",
+      "options": [
+        "说明有新物质生成",
+        "溶液中出现蓝色沉淀",
+        "该变化是化学变化"
+      ],
+      "answerIndex": 1,
+      "explanation": "出现蓝色沉淀是看到的；另两项是由现象推出的结论。"
+    },
+    {
+      "id": "lq-u01-l1-13",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 2,
+      "prompt": "蜡烛先熔化、后燃烧，这个过程中？",
+      "options": [
+        "既有物理变化又有化学变化",
+        "只有物理变化",
+        "只有化学变化"
+      ],
+      "answerIndex": 0,
+      "explanation": "熔化是物理变化，燃烧生成新物质是化学变化，两者同时发生。"
+    },
+    {
+      "id": "lq-u01-l1-14",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 3,
+      "prompt": "点燃蜡烛，蜡烛变短、烧杯壁出现水雾，这是因为？",
+      "options": [
+        "烧杯本身会出水",
+        "蜡烛只是熔化后流走",
+        "蜡烛燃烧生成了水等新物质"
+      ],
+      "answerIndex": 2,
+      "explanation": "蜡烛燃烧是化学变化，生成了水和二氧化碳。"
+    },
+    {
+      "id": "lq-u01-l1-15",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 1,
+      "prompt": "实验 1-2 中，带火星的木条伸进氧气瓶里会？",
+      "options": [
+        "熄灭",
+        "复燃",
+        "没有变化"
+      ],
+      "answerIndex": 1,
+      "explanation": "氧气能支持燃烧，使带火星的木条复燃。"
+    },
+    {
+      "id": "lq-u01-l1-16",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 2,
+      "prompt": "把燃着的木条伸入二氧化碳气体中，现象是？",
+      "options": [
+        "木条烧得更旺",
+        "木条变成蓝色",
+        "木条熄灭"
+      ],
+      "answerIndex": 2,
+      "explanation": "二氧化碳不支持燃烧，燃着的木条会熄灭。"
+    },
+    {
+      "id": "lq-u01-l1-17",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 1,
+      "prompt": "用氦气充气球，是利用氦气的哪个性质？",
+      "options": [
+        "能燃烧",
+        "密度比空气小",
+        "有刺激性气味"
+      ],
+      "answerIndex": 1,
+      "explanation": "性质决定用途，氦气密度小且不易燃，适合充气球。"
+    },
+    {
+      "id": "lq-u01-l1-18",
+      "lesson": "u01.l1",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 2,
+      "prompt": "氧气可供呼吸、二氧化碳可用来灭火，这说明？",
+      "options": [
+        "物质的性质不同，用途也不同",
+        "所有气体用途都相同",
+        "用途与性质无关"
+      ],
+      "answerIndex": 0,
+      "explanation": "物质的性质决定它的用途。"
+    },
+    {
+      "id": "lq-u01-l2-01",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "prompt": "化学实验室最主要的作用是？",
+      "options": [
+        "存放杂物",
+        "做科学探究、验证猜想",
+        "用来吃饭"
+      ],
+      "answerIndex": 1,
+      "explanation": "实验室是进行科学探究的重要场所。"
+    },
+    {
+      "id": "lq-u01-l2-02",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 2,
+      "prompt": "现代化学实验室的前身，最早多是？",
+      "options": [
+        "炼丹炼金的作坊",
+        "图书馆",
+        "菜市场"
+      ],
+      "answerIndex": 0,
+      "explanation": "早期的实验多在炼丹、炼金的作坊里进行。"
+    },
+    {
+      "id": "lq-u01-l2-03",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "prompt": "进入实验室，下列做法正确的是？",
+      "options": [
+        "在里面追逐打闹",
+        "尝一尝药品的味道",
+        "听从老师安排，不乱动仪器药品"
+      ],
+      "answerIndex": 2,
+      "explanation": "遵守实验室规则是安全的基础。"
+    },
+    {
+      "id": "lq-u01-l2-04",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 2,
+      "prompt": "进实验室后，应当熟悉哪些位置？",
+      "options": [
+        "零食摆放处",
+        "疏散通道和灭火器材",
+        "电视机位置"
+      ],
+      "answerIndex": 1,
+      "explanation": "万一发生意外，要能快速疏散并使用灭火器材。"
+    },
+    {
+      "id": "lq-u01-l2-05",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "prompt": "试剂瓶上贴着「腐蚀品」标志，说明？",
+      "options": [
+        "药品有腐蚀性，要小心使用",
+        "药品可以直接食用",
+        "药品是纯净水"
+      ],
+      "answerIndex": 0,
+      "explanation": "危险化学品标志用来警示药品的危险性。"
+    },
+    {
+      "id": "lq-u01-l2-06",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 2,
+      "prompt": "遇到不认识的危险化学品标志，应该？",
+      "options": [
+        "直接打开使用",
+        "当作普通药品",
+        "先问老师，读懂后再动手"
+      ],
+      "answerIndex": 2,
+      "explanation": "没弄懂标志含义前不动手。"
+    },
+    {
+      "id": "lq-u01-l2-07",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "prompt": "取用块状固体药品，一般使用？",
+      "options": [
+        "手",
+        "镊子",
+        "量筒"
+      ],
+      "answerIndex": 1,
+      "explanation": "块状固体用镊子夹取，不用手拿。"
+    },
+    {
+      "id": "lq-u01-l2-08",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 2,
+      "prompt": "向试管里送入粉末状药品，正确的做法是？",
+      "options": [
+        "试管竖直，从高处倒入",
+        "用手抓一把放入",
+        "试管横放，用药匙或纸槽送到底部再竖起"
+      ],
+      "answerIndex": 2,
+      "explanation": "粉末不要沾在试管壁上，所以先横放送到底部。"
+    },
+    {
+      "id": "lq-u01-l2-09",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "prompt": "倾倒液体时，试剂瓶塞应？",
+      "options": [
+        "倒放在桌面上",
+        "随便放在口袋里",
+        "扔在地上"
+      ],
+      "answerIndex": 0,
+      "explanation": "瓶塞倒放可防止污染药品。"
+    },
+    {
+      "id": "lq-u01-l2-10",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 2,
+      "prompt": "倾倒液体时，标签应朝向？",
+      "options": [
+        "手背",
+        "手心",
+        "随意"
+      ],
+      "answerIndex": 1,
+      "explanation": "标签朝向手心，防止残液流下腐蚀标签。"
+    },
+    {
+      "id": "lq-u01-l2-11",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "prompt": "读取量筒内液体体积时，视线应与？",
+      "options": [
+        "液面最高处保持水平",
+        "量筒口保持水平",
+        "凹液面最低处保持水平"
+      ],
+      "answerIndex": 2,
+      "explanation": "凹液面最低处是读数的参照位置。"
+    },
+    {
+      "id": "lq-u01-l2-12",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 2,
+      "prompt": "仰视量筒读数，读出的体积比实际？",
+      "options": [
+        "偏小",
+        "偏大",
+        "相等"
+      ],
+      "answerIndex": 0,
+      "explanation": "仰视时视线斜向上，读数偏小；俯视则偏大。"
+    },
+    {
+      "id": "lq-u01-l2-13",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "prompt": "胶头滴管取液后，下列做法正确的是？",
+      "options": [
+        "把滴管倒过来放",
+        "伸进试管内部滴加",
+        "保持胶帽在上，不倒放不平放"
+      ],
+      "answerIndex": 2,
+      "explanation": "倒放会使液体流入胶帽，腐蚀胶帽并污染药品。"
+    },
+    {
+      "id": "lq-u01-l2-14",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 2,
+      "prompt": "用胶头滴管向试管中滴加液体时，滴管应？",
+      "options": [
+        "伸入试管内",
+        "悬空在试管口上方",
+        "紧贴试管内壁"
+      ],
+      "answerIndex": 1,
+      "explanation": "滴管伸入或接触容器会污染药品。"
+    },
+    {
+      "id": "lq-u01-l2-15",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "prompt": "实验 1-4 中，向石灰水滴入酚酞，溶液会变成？",
+      "options": [
+        "红色",
+        "蓝色",
+        "无色"
+      ],
+      "answerIndex": 0,
+      "explanation": "石灰水显碱性，使酚酞变红。"
+    },
+    {
+      "id": "lq-u01-l2-16",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 2,
+      "prompt": "实验 1-4 中，向变红的溶液加入足量稀盐酸，红色？",
+      "options": [
+        "更深",
+        "消失",
+        "不变"
+      ],
+      "answerIndex": 1,
+      "explanation": "盐酸与碱性物质反应，溶液不再显碱性。"
+    },
+    {
+      "id": "lq-u01-l2-17",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "prompt": "把玻璃管插入橡胶塞之前，应先？",
+      "options": [
+        "把玻璃管烤热",
+        "在橡胶塞上抹油漆",
+        "把玻璃管一端用水润湿"
+      ],
+      "answerIndex": 2,
+      "explanation": "润湿可以减小摩擦，防止玻璃管折断。"
+    },
+    {
+      "id": "lq-u01-l2-18",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 2,
+      "prompt": "连接玻璃管和橡胶塞时，正确的做法是？",
+      "options": [
+        "稍用力转动着插入",
+        "对着桌面使劲压",
+        "干燥着硬塞"
+      ],
+      "answerIndex": 0,
+      "explanation": "转动着插入既省力又不易折断，避免划伤手。"
+    },
+    {
+      "id": "lq-u01-l2-19",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "prompt": "检查装置气密性，导管一端放入水中后，用手？",
+      "options": [
+        "敲击试管底部",
+        "紧握试管外壁",
+        "扇动试管口"
+      ],
+      "answerIndex": 1,
+      "explanation": "手的热量使管内气体受热膨胀，看导管口有无气泡。"
+    },
+    {
+      "id": "lq-u01-l2-20",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 2,
+      "prompt": "松开手后，导管内形成一段水柱，说明？",
+      "options": [
+        "装置漏气",
+        "试管已经破裂",
+        "装置不漏气"
+      ],
+      "answerIndex": 2,
+      "explanation": "气体收缩把水吸入导管，说明装置气密性良好。"
+    },
+    {
+      "id": "lq-u01-l2-21",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "prompt": "玻璃仪器洗干净的标志是？",
+      "options": [
+        "内壁水既不聚成滴也不成股流下",
+        "内壁有水珠",
+        "内壁有污渍"
+      ],
+      "answerIndex": 0,
+      "explanation": "达到该状态才算洗净。"
+    },
+    {
+      "id": "lq-u01-l2-22",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "prompt": "探究蜡烛燃烧时，火焰最亮的部分是？",
+      "options": [
+        "焰心",
+        "外焰",
+        "内焰"
+      ],
+      "answerIndex": 1,
+      "explanation": "蜡烛火焰分外焰、内焰、焰心，外焰温度最高、最亮。"
+    },
+    {
+      "id": "lq-u01-l2-23",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 2,
+      "prompt": "用干冷烧杯罩在蜡烛火焰上方，烧杯内壁出现水雾，说明燃烧生成了？",
+      "options": [
+        "二氧化碳",
+        "氧气",
+        "水"
+      ],
+      "answerIndex": 2,
+      "explanation": "水雾由燃烧产生的水蒸气遇冷凝成。"
+    },
+    {
+      "id": "lq-u01-l2-24",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "prompt": "科学探究中，得到结论之前，需要？",
+      "options": [
+        "通过实验取得证据并分析",
+        "凭感觉直接判断",
+        "抄别人的答案"
+      ],
+      "answerIndex": 0,
+      "explanation": "探究要依据证据分析推理。"
+    },
+    {
+      "id": "lq-u01-l2-25",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 2,
+      "prompt": "科学探究中，实验做完之后还应该？",
+      "options": [
+        "立即把装置丢掉",
+        "交流评价，反思不足",
+        "不再思考"
+      ],
+      "answerIndex": 1,
+      "explanation": "最后还要交流与评价，改进方案。"
+    },
+    {
+      "id": "lq-u01-l2-26",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "prompt": "实验报告中，「现象」和「结论」的关系是？",
+      "options": [
+        "两者完全一样",
+        "只写结论不写现象",
+        "现象写看到的，结论写由现象推出的"
+      ],
+      "answerIndex": 2,
+      "explanation": "现象是观察，结论是推理，两者要分开写。"
+    },
+    {
+      "id": "lq-u01-l2-27",
+      "lesson": "u01.l2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 2,
+      "prompt": "实验报告一般需要包括？",
+      "options": [
+        "名称、目的、步骤、现象、结论",
+        "只写名字",
+        "只写日期"
+      ],
+      "answerIndex": 0,
+      "explanation": "完整的实验报告要写清多个部分。"
+    },
+    {
       "id": "lq-u03-l1-01",
       "lesson": "u03.l1",
       "knowledgePointId": "chemistry.g9.v1.u03.k001",
@@ -1123,6 +1753,34 @@
       "explanation": "HNO₃ 中氮为 +5 价，比 NO₂ 的 +4 价、NH₃ 的 -3 价都高。"
     },
     {
+      "id": "lq-u04-l3-14",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 2,
+      "prompt": "水（H₂O，相对分子质量 18）中氧元素的质量分数约为？",
+      "options": [
+        "88.9%",
+        "11.1%",
+        "50%"
+      ],
+      "answerIndex": 0,
+      "explanation": "16 ÷ 18 × 100% ≈ 88.9%。"
+    },
+    {
+      "id": "lq-u04-l3-15",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 3,
+      "prompt": "二氧化碳（CO₂，相对分子质量 44）中碳元素的质量分数约为？",
+      "options": [
+        "27.3%",
+        "72.7%",
+        "12%"
+      ],
+      "answerIndex": 0,
+      "explanation": "12 ÷ 44 × 100% ≈ 27.3%。"
+    },
+    {
       "id": "lq-u04-a2-01",
       "lesson": "u04.a2",
       "knowledgePointId": "chemistry.g9.v1.u04.k005",
@@ -1177,6 +1835,90 @@
       ],
       "answerIndex": 2,
       "explanation": "电解水生成氢气和氧气，说明水由氢、氧元素组成。"
+    },
+    {
+      "id": "lq-u04-a2-05",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "氢气在空气中燃烧时，在火焰上方罩一个干燥的冷烧杯，会看到？",
+      "options": [
+        "烧杯内壁出现水雾",
+        "烧杯内壁出现黑色固体",
+        "烧杯内壁没有变化"
+      ],
+      "answerIndex": 0,
+      "explanation": "氢气燃烧生成水，水蒸气遇冷凝结成小水珠。"
+    },
+    {
+      "id": "lq-u04-a2-06",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "点燃氢气之前，必须先做的一步是？",
+      "options": [
+        "加入大量水",
+        "检验氢气的纯度",
+        "盖紧瓶塞"
+      ],
+      "answerIndex": 1,
+      "explanation": "氢气不纯时点燃可能爆炸，要先验纯。"
+    },
+    {
+      "id": "lq-u04-a2-07",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "氢气燃烧和电解水两个实验，共同说明水是？",
+      "options": [
+        "由氢元素和氧元素组成",
+        "只由氢气组成",
+        "不能发生变化的单质"
+      ],
+      "answerIndex": 0,
+      "explanation": "燃烧生成水、电解得到氢气和氧气，都说明水由氢、氧元素组成。"
+    },
+    {
+      "id": "lq-u04-a2-08",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "氢气燃烧生成水，电解水生成氢气和氧气，这两个变化的关系是？",
+      "options": [
+        "都属于物理变化",
+        "方向相反的化学变化",
+        "都没有新物质生成"
+      ],
+      "answerIndex": 1,
+      "explanation": "一个由氢气和氧气生成水，一个是水分解，方向相反，都有新物质生成。"
+    },
+    {
+      "id": "lq-u04-a2-09",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "用燃着的木条检验两极气体：一极木条燃得更旺，另一极气体能燃烧。这两种气体依次是？",
+      "options": [
+        "氧气、氢气",
+        "氢气、氧气",
+        "氮气、氧气"
+      ],
+      "answerIndex": 0,
+      "explanation": "使木条燃得更旺的是氧气，自己能燃烧的是氢气。"
+    },
+    {
+      "id": "lq-u04-a2-10",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "要得出「水由氢元素和氧元素组成」，最关键的依据是？",
+      "options": [
+        "证明产物分别是氢气和氧气",
+        "记录通电时间长短",
+        "更换电源颜色"
+      ],
+      "answerIndex": 0,
+      "explanation": "确认产物是氢气和氧气，才能推出水含氢、氧两种元素。"
     },
     {
       "id": "lq-u04-x3-01",
@@ -3529,6 +4271,160 @@
       ],
       "answerIndex": 1,
       "explanation": "一种物质生成两种物质，符合“一变多”。"
+    },
+    {
+      "id": "lq-u02-l1-19",
+      "lesson": "u02.l1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "level": 2,
+      "prompt": "空气质量指数（AQI）的数值从 50 升到 150，说明空气质量？",
+      "options": [
+        "变好了",
+        "变差了",
+        "没有变化"
+      ],
+      "answerIndex": 1,
+      "explanation": "AQI 数值越大，污染越重，级别越高，空气质量越差。"
+    },
+    {
+      "id": "lq-u02-l1-20",
+      "lesson": "u02.l1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "level": 1,
+      "prompt": "下列属于氧气用途的是？",
+      "options": [
+        "医疗急救供给呼吸",
+        "给食品充气防腐",
+        "制作霓虹灯"
+      ],
+      "answerIndex": 0,
+      "explanation": "氧气能供给呼吸，医疗急救、潜水、航天都要用；充氮防腐靠氮气，霓虹灯用稀有气体。"
+    },
+    {
+      "id": "lq-u02-l3-01",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 1,
+      "prompt": "工业上大量制取氧气的方法是？",
+      "options": [
+        "分离液态空气",
+        "加热高锰酸钾",
+        "电解盐水"
+      ],
+      "answerIndex": 0,
+      "explanation": "工业制氧以空气为原料，先液化再分离，成本低，适合大量生产。"
+    },
+    {
+      "id": "lq-u02-l3-02",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 1,
+      "prompt": "工业制氧的过程属于？",
+      "options": [
+        "化学变化",
+        "物理变化",
+        "既是物理变化又是化学变化"
+      ],
+      "answerIndex": 1,
+      "explanation": "分离液态空气是利用沸点不同把氮和氧分开，没有生成新物质，是物理变化。"
+    },
+    {
+      "id": "lq-u02-l3-03",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 1,
+      "prompt": "盛装工业制得的氧气的钢瓶通常漆成？",
+      "options": [
+        "蓝色",
+        "红色",
+        "黑色"
+      ],
+      "answerIndex": 0,
+      "explanation": "氧气钢瓶一般为蓝色，便于识别气体种类，避免用错。"
+    },
+    {
+      "id": "lq-u02-l3-04",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 2,
+      "prompt": "下列变化中，属于分解反应的是？",
+      "options": [
+        "硫在氧气中燃烧",
+        "加热高锰酸钾放出氧气",
+        "铁丝在氧气中燃烧"
+      ],
+      "answerIndex": 1,
+      "explanation": "分解反应是一种物质生成两种或两种以上物质；高锰酸钾受热生成锰酸钾、二氧化锰和氧气。"
+    },
+    {
+      "id": "lq-u02-l3-05",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 2,
+      "prompt": "下列变化中，属于化合反应的是？",
+      "options": [
+        "过氧化氢分解制氧气",
+        "木炭在氧气中燃烧生成二氧化碳",
+        "高锰酸钾加热分解"
+      ],
+      "answerIndex": 1,
+      "explanation": "化合反应是两种或两种以上物质生成一种物质（多变一），木炭和氧气生成二氧化碳符合。"
+    },
+    {
+      "id": "lq-u02-l3-06",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 2,
+      "prompt": "关于催化剂，下列说法正确的是？",
+      "options": [
+        "能增加生成物的质量",
+        "反应前后质量和化学性质不变",
+        "只能加快反应速率"
+      ],
+      "answerIndex": 1,
+      "explanation": "催化剂改变反应速率，本身的质量和化学性质在反应前后不变，也不会增加生成物的质量。"
+    },
+    {
+      "id": "lq-u02-l3-07",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 3,
+      "prompt": "硫、磷、铁丝在氧气中燃烧的反应，从反应类型看都属于？",
+      "options": [
+        "分解反应",
+        "化合反应",
+        "既是分解反应又是化合反应"
+      ],
+      "answerIndex": 1,
+      "explanation": "它们都是两种物质生成一种物质，属于化合反应，同时也都是氧化反应。"
+    },
+    {
+      "id": "lq-u02-l3-08",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 3,
+      "prompt": "过氧化氢溶液中加入二氧化锰后迅速冒气泡，要证明二氧化锰是催化剂，还需验证？",
+      "options": [
+        "反应后二氧化锰的质量和化学性质不变",
+        "反应后溶液变成蓝色",
+        "二氧化锰能燃烧"
+      ],
+      "answerIndex": 0,
+      "explanation": "催化剂的判断标准是改变反应速率，同时质量和化学性质在反应前后不变。"
+    },
+    {
+      "id": "lq-u02-l3-09",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 3,
+      "prompt": "下列关于分解反应与化合反应的说法正确的是？",
+      "options": [
+        "化合反应的生成物不止一种",
+        "分解反应的反应物只有一种",
+        "两类反应都不可能是氧化反应"
+      ],
+      "answerIndex": 1,
+      "explanation": "分解反应是一变多，反应物只有一种；化合反应是多变一，生成物只有一种，化合反应常是氧化反应。"
     }
   ]
 }

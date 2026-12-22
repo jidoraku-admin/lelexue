@@ -2,104 +2,66 @@
   "edition": "pep",
   "authored_by": "ai",
   "validation": "not_checked",
-  "note": "分拣篮（R8）数据：每组把物件拖进对应的篮子。新课只改此文件（决定 0082）。字段：sets[].{id,title,groups[2-3].{id,label},items[4-10].{id,word,group,hint,zh}}；hint 为答对后的读音/规则提示。",
+  "note": "分拣篮（R8）数据：每组把物件拖进对应的篮子。新课只改此文件（决定 0082）。字段：sets[].{id,title,groups[2-3].{id,label},items[4-10].{id,word,group,hint,zh}}；hint 为答对后的读音/规则提示。；EN-T-329 已删 U1–U3（a/an 篮、only child/ant/owl/egg/onion）与 U5（暖冷色篮），教材没有，到相应课按教材重建",
   "units": {
-    "unit1": {
-      "sets": [
-        {
-          "id": "u1-s1",
-          "title": "a 篮还是 an 篮",
-          "groups": [
-            { "id": "a", "label": "a" },
-            { "id": "an", "label": "an" }
-          ],
-          "items": [
-            { "id": "pen", "word": "pen", "group": "a", "hint": "pen 以辅音 /p/ 开头，用 a。", "zh": "钢笔" },
-            { "id": "eraser", "word": "eraser", "group": "an", "hint": "eraser 以元音 /ɪ/ 开头，用 an。", "zh": "橡皮" },
-            { "id": "book", "word": "book", "group": "a", "hint": "book 以辅音 /b/ 开头，用 a。", "zh": "书" },
-            { "id": "orange", "word": "orange", "group": "an", "hint": "orange 以元音 /ɒ/ 开头，用 an。", "zh": "橙子" },
-            { "id": "bag", "word": "bag", "group": "a", "hint": "bag 以辅音 /b/ 开头，用 a。", "zh": "书包" },
-            { "id": "egg", "word": "egg", "group": "an", "hint": "egg 以元音 /e/ 开头，用 an。", "zh": "鸡蛋" }
-          ]
-        }
-      ]
-    },
-    "unit2": {
-      "sets": [
-        {
-          "id": "u2-s1",
-          "title": "家人该用 a 还是 an",
-          "groups": [
-            { "id": "a", "label": "a" },
-            { "id": "an", "label": "an" }
-          ],
-          "items": [
-            { "id": "uncle", "word": "uncle", "group": "an", "hint": "uncle 以元音 /ʌ/ 开头，用 an。", "zh": "叔叔" },
-            { "id": "sister", "word": "sister", "group": "a", "hint": "sister 以辅音 /s/ 开头，用 a。", "zh": "姐妹" },
-            { "id": "aunt", "word": "aunt", "group": "an", "hint": "aunt 以元音 /ɑː/ 开头，用 an。", "zh": "姑姑" },
-            { "id": "brother", "word": "brother", "group": "a", "hint": "brother 以辅音 /b/ 开头，用 a。", "zh": "兄弟" },
-            { "id": "cousin", "word": "cousin", "group": "a", "hint": "cousin 以辅音 /k/ 开头，用 a。", "zh": "堂表亲" },
-            { "id": "only-child", "word": "only child", "group": "an", "hint": "only 以元音 /əʊ/ 开头，用 an。", "zh": "独生子女" }
-          ]
-        }
-      ]
-    },
-    "unit3": {
-      "sets": [
-        {
-          "id": "u3-s1",
-          "title": "动物该用 a 还是 an",
-          "groups": [
-            { "id": "a", "label": "a" },
-            { "id": "an", "label": "an" }
-          ],
-          "items": [
-            { "id": "cat", "word": "cat", "group": "a", "hint": "cat 以辅音 /k/ 开头，用 a。", "zh": "猫" },
-            { "id": "elephant", "word": "elephant", "group": "an", "hint": "elephant 以元音 /e/ 开头，用 an。", "zh": "大象" },
-            { "id": "dog", "word": "dog", "group": "a", "hint": "dog 以辅音 /d/ 开头，用 a。", "zh": "狗" },
-            { "id": "ant", "word": "ant", "group": "an", "hint": "ant 以元音 /æ/ 开头，用 an。", "zh": "蚂蚁" },
-            { "id": "fish", "word": "fish", "group": "a", "hint": "fish 以辅音 /f/ 开头，用 a。", "zh": "鱼" },
-            { "id": "owl", "word": "owl", "group": "an", "hint": "owl 以元音 /aʊ/ 开头，用 an。", "zh": "猫头鹰" }
-          ]
-        }
-      ]
-    },
     "unit4": {
       "sets": [
         {
           "id": "u4-s1",
           "title": "水果篮和植物需要篮",
           "groups": [
-            { "id": "fruit", "label": "水果" },
-            { "id": "need", "label": "植物需要" }
+            {
+              "id": "fruit",
+              "label": "水果"
+            },
+            {
+              "id": "need",
+              "label": "植物需要"
+            }
           ],
           "items": [
-            { "id": "apple", "word": "apple", "group": "fruit", "hint": "apple 苹果是水果。", "zh": "苹果" },
-            { "id": "air", "word": "air", "group": "need", "hint": "植物需要 air 空气。", "zh": "空气" },
-            { "id": "banana", "word": "banana", "group": "fruit", "hint": "banana 香蕉是水果。", "zh": "香蕉" },
-            { "id": "water", "word": "water", "group": "need", "hint": "植物需要 water 水。", "zh": "水" },
-            { "id": "grape", "word": "grape", "group": "fruit", "hint": "grape 葡萄是水果。", "zh": "葡萄" },
-            { "id": "sun", "word": "sun", "group": "need", "hint": "植物需要 sun 太阳。", "zh": "太阳" }
-          ]
-        }
-      ]
-    },
-    "unit5": {
-      "sets": [
-        {
-          "id": "u5-s1",
-          "title": "暖色篮和冷色篮",
-          "groups": [
-            { "id": "warm", "label": "暖色" },
-            { "id": "cool", "label": "冷色" }
-          ],
-          "items": [
-            { "id": "red", "word": "red", "group": "warm", "hint": "red 红色像火，是暖色。", "zh": "红色" },
-            { "id": "blue", "word": "blue", "group": "cool", "hint": "blue 蓝色像水，是冷色。", "zh": "蓝色" },
-            { "id": "orange", "word": "orange", "group": "warm", "hint": "orange 橙色像太阳，是暖色。", "zh": "橙色" },
-            { "id": "green", "word": "green", "group": "cool", "hint": "green 绿色像草地，是冷色。", "zh": "绿色" },
-            { "id": "yellow", "word": "yellow", "group": "warm", "hint": "yellow 黄色像阳光，是暖色。", "zh": "黄色" },
-            { "id": "purple", "word": "purple", "group": "cool", "hint": "purple 紫色偏冷，是冷色。", "zh": "紫色" }
+            {
+              "id": "apple",
+              "word": "apple",
+              "group": "fruit",
+              "hint": "apple 苹果是水果。",
+              "zh": "苹果"
+            },
+            {
+              "id": "air",
+              "word": "air",
+              "group": "need",
+              "hint": "植物需要 air 空气。",
+              "zh": "空气"
+            },
+            {
+              "id": "banana",
+              "word": "banana",
+              "group": "fruit",
+              "hint": "banana 香蕉是水果。",
+              "zh": "香蕉"
+            },
+            {
+              "id": "water",
+              "word": "water",
+              "group": "need",
+              "hint": "植物需要 water 水。",
+              "zh": "水"
+            },
+            {
+              "id": "grape",
+              "word": "grape",
+              "group": "fruit",
+              "hint": "grape 葡萄是水果。",
+              "zh": "葡萄"
+            },
+            {
+              "id": "sun",
+              "word": "sun",
+              "group": "need",
+              "hint": "植物需要 sun 太阳。",
+              "zh": "太阳"
+            }
           ]
         }
       ]
@@ -110,16 +72,58 @@
           "id": "u6-s1",
           "title": "单数篮和双数篮",
           "groups": [
-            { "id": "odd", "label": "单数" },
-            { "id": "even", "label": "双数" }
+            {
+              "id": "odd",
+              "label": "单数"
+            },
+            {
+              "id": "even",
+              "label": "双数"
+            }
           ],
           "items": [
-            { "id": "one", "word": "one", "group": "odd", "hint": "one 是 1，单数。", "zh": "一" },
-            { "id": "two", "word": "two", "group": "even", "hint": "two 是 2，双数。", "zh": "二" },
-            { "id": "three", "word": "three", "group": "odd", "hint": "three 是 3，单数。", "zh": "三" },
-            { "id": "four", "word": "four", "group": "even", "hint": "four 是 4，双数。", "zh": "四" },
-            { "id": "five", "word": "five", "group": "odd", "hint": "five 是 5，单数。", "zh": "五" },
-            { "id": "six", "word": "six", "group": "even", "hint": "six 是 6，双数。", "zh": "六" }
+            {
+              "id": "one",
+              "word": "one",
+              "group": "odd",
+              "hint": "one 是 1，单数。",
+              "zh": "一"
+            },
+            {
+              "id": "two",
+              "word": "two",
+              "group": "even",
+              "hint": "two 是 2，双数。",
+              "zh": "二"
+            },
+            {
+              "id": "three",
+              "word": "three",
+              "group": "odd",
+              "hint": "three 是 3，单数。",
+              "zh": "三"
+            },
+            {
+              "id": "four",
+              "word": "four",
+              "group": "even",
+              "hint": "four 是 4，双数。",
+              "zh": "四"
+            },
+            {
+              "id": "five",
+              "word": "five",
+              "group": "odd",
+              "hint": "five 是 5，单数。",
+              "zh": "五"
+            },
+            {
+              "id": "six",
+              "word": "six",
+              "group": "even",
+              "hint": "six 是 6，双数。",
+              "zh": "六"
+            }
           ]
         }
       ]

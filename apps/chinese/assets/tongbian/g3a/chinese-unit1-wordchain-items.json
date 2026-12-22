@@ -2,7 +2,7 @@
   "_meta": {
     "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
     "subject": "chinese",
-    "unit": "第 1 单元（人教版三年级上册）词语接龙，CH-11-b3",
+    "unit": "第 1 单元（统编版三年级上册）词语接龙，CH-11-b3",
     "source": "按 CH-07-a 同字接龙规则（docs/product/chinese-word-chain-rule.md）原创出 6 题；接龙字均为本单元生字，词语为含该生字的通用规范词语",
     "note": "原创题目，不含课文原文（0003）；status=draft，发布需真人审核记录（question-model §4）；知识点按题编码 k021–k026；链规则放 params.chain，keys 与 options 一一对应；answer.indexes 为接龙字与起始词相同的选项"
   },
@@ -18,7 +18,7 @@
       "answer": { "kind": "multi", "indexes": [0, 1] },
       "params": { "lesson": 1, "chain": { "rule": "same-key", "startWord": "热闹", "startKey": "热", "keys": ["热", "热", "扬", "粗", "呼"] }, "hint": "看看哪些词语里也有「热」字。" },
       "explanation": { "text": "「热情」「热爱」都含有「热」字，可以接在「热闹」后面。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -33,7 +33,7 @@
       "answer": { "kind": "multi", "indexes": [0, 1] },
       "params": { "lesson": 1, "chain": { "rule": "same-key", "startWord": "招呼", "startKey": "呼", "keys": ["呼", "呼", "热", "洁"] }, "hint": "看看哪些词语里也有「呼」字。" },
       "explanation": { "text": "「呼吸」「呼唤」都含有「呼」字，可以接在「招呼」后面。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -48,7 +48,7 @@
       "answer": { "kind": "multi", "indexes": [0, 1] },
       "params": { "lesson": 2, "chain": { "rule": "same-key", "startWord": "湿润", "startKey": "湿", "keys": ["湿", "湿", "荒", "笛", "假"] }, "hint": "看看哪些词语里也有「湿」字。" },
       "explanation": { "text": "「潮湿」「湿地」都含有「湿」字，可以接在「湿润」后面。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -63,7 +63,7 @@
       "answer": { "kind": "multi", "indexes": [0, 1] },
       "params": { "lesson": 2, "chain": { "rule": "same-key", "startWord": "荒凉", "startKey": "荒", "keys": ["荒", "荒", "轰", "臂"] }, "hint": "看看哪些词语里也有「荒」字。" },
       "explanation": { "text": "「荒野」「荒地」都含有「荒」字，可以接在「荒凉」后面。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -78,7 +78,7 @@
       "answer": { "kind": "multi", "indexes": [0, 1] },
       "params": { "lesson": 3, "chain": { "rule": "same-key", "startWord": "详细", "startKey": "详", "keys": ["详", "详", "糊", "厉", "例"] }, "hint": "看看哪些词语里也有「详」字。" },
       "explanation": { "text": "「详情」「详尽」都含有「详」字，可以接在「详细」后面。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -93,7 +93,7 @@
       "answer": { "kind": "multi", "indexes": [0, 1] },
       "params": { "lesson": 3, "chain": { "rule": "same-key", "startWord": "诵读", "startKey": "诵", "keys": ["诵", "诵", "糊", "厉"] }, "hint": "看看哪些词语里也有「诵」字。" },
       "explanation": { "text": "「朗诵」「背诵」都含有「诵」字，可以接在「诵读」后面。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     }

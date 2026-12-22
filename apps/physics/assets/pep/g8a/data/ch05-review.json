@@ -810,6 +810,456 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i719",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：通过凸透镜两个球面球心的直线叫什么？"
+   },
+   "options": [
+    {
+     "text": "主光轴"
+    },
+    {
+     "text": "焦距"
+    },
+    {
+     "text": "光心"
+    },
+    {
+     "text": "焦点"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "通过透镜两个球面球心的直线叫主光轴。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第1节（概括，不入库原文）。PH-IN-50 补 5-1/5-4；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i720",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：凸透镜的“光心”有什么特点？"
+   },
+   "options": [
+    {
+     "text": "光线通过光心后被吸收"
+    },
+    {
+     "text": "光线通过光心后传播方向不改变"
+    },
+    {
+     "text": "光线通过光心后会聚到焦点"
+    },
+    {
+     "text": "光线通过光心后向外发散"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "薄透镜中心处的光心，通过它的光线传播方向不改变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第1节（概括，不入库原文）。PH-IN-50 补 5-1/5-4；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i721",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：两个凸透镜，甲的焦距 5 cm，乙的焦距 15 cm，哪个对光的会聚作用更强？"
+   },
+   "options": [
+    {
+     "text": "一样强"
+    },
+    {
+     "text": "无法比较"
+    },
+    {
+     "text": "甲"
+    },
+    {
+     "text": "乙"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "焦距越小，透镜对光的会聚作用越强，所以焦距 5 cm 的甲更强。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第1节（概括，不入库原文）。PH-IN-50 补 5-1/5-4；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i722",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：焦距是指焦点到什么的距离？"
+   },
+   "options": [
+    {
+     "text": "透镜边缘"
+    },
+    {
+     "text": "主光轴"
+    },
+    {
+     "text": "物体"
+    },
+    {
+     "text": "光心"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "焦点到光心的距离叫焦距。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第1节（概括，不入库原文）。PH-IN-50 补 5-1/5-4；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i723",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：用凸透镜正对太阳光，在纸上得到最小最亮的光斑，这个光斑到透镜光心的距离约等于？"
+   },
+   "options": [
+    {
+     "text": "焦距"
+    },
+    {
+     "text": "二倍焦距"
+    },
+    {
+     "text": "半倍焦距"
+    },
+    {
+     "text": "透镜直径"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "最小最亮的光斑就是焦点，它到光心的距离就是焦距。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第1节（概括，不入库原文）。PH-IN-50 补 5-1/5-4；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i724",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：看远近不同的物体时，眼睛主要靠哪个结构改变晶状体的厚薄？"
+   },
+   "options": [
+    {
+     "text": "虹膜"
+    },
+    {
+     "text": "睫状体"
+    },
+    {
+     "text": "角膜"
+    },
+    {
+     "text": "视网膜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "睫状体收缩或放松，调节晶状体的厚薄，使远近物体都能成像在视网膜上。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第4节（概括，不入库原文）。PH-IN-50 补 5-1/5-4；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i725",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：由看远处改为看近处时，晶状体会怎样变化？"
+   },
+   "options": [
+    {
+     "text": "不变"
+    },
+    {
+     "text": "变薄，焦距变小"
+    },
+    {
+     "text": "变厚，焦距变小"
+    },
+    {
+     "text": "变薄，焦距变大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "看近处时睫状体使晶状体变厚，折光能力变强，焦距变小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第4节（概括，不入库原文）。PH-IN-50 补 5-1/5-4；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i726",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：近视眼的远点与正常眼相比？"
+   },
+   "options": [
+    {
+     "text": "更远"
+    },
+    {
+     "text": "一样"
+    },
+    {
+     "text": "无法确定"
+    },
+    {
+     "text": "更近"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "近视眼只能看清较近的物体，所以远点比正常眼更近。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第4节（概括，不入库原文）。PH-IN-50 补 5-1/5-4；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i727",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：远视眼的近点与正常眼相比？"
+   },
+   "options": [
+    {
+     "text": "更远"
+    },
+    {
+     "text": "更近"
+    },
+    {
+     "text": "一样"
+    },
+    {
+     "text": "无法确定"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "远视眼看近处模糊，近点比正常眼更远，需凸透镜矫正。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第4节（概括，不入库原文）。PH-IN-50 补 5-1/5-4；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i728",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：望远镜的放大倍率等于？"
+   },
+   "options": [
+    {
+     "text": "目镜焦距"
+    },
+    {
+     "text": "物镜焦距与目镜焦距之比"
+    },
+    {
+     "text": "目镜焦距与物镜焦距之比"
+    },
+    {
+     "text": "物镜焦距与目镜焦距之和"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "望远镜放大倍率等于物镜焦距与目镜焦距之比；物体对眼睛的视角越大，看得越清楚。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第4节（概括，不入库原文）。PH-IN-50 补 5-1/5-4；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }

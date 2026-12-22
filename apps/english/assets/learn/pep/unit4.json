@@ -161,6 +161,14 @@
           ]
         },
         {
+          "type": "pattern",
+          "text": "chant 里反复问答水果：Do you like grapes? Yes, I do. 水果多个时词尾加 s，如 apples。",
+          "words": [
+            "apple",
+            "grape"
+          ]
+        },
+        {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
@@ -179,7 +187,8 @@
         "先问 Do you like ___?",
         "再答 Yes, I do. / No, I don't.",
         "帮忙说 We can water the flowers.",
-        "give 是给；植物能给我们水果。"
+        "give 是给；植物能给我们水果。",
+        "chant：Do you like grapes?"
       ]
     }
   ]

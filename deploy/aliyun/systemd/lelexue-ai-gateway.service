@@ -1,0 +1,21 @@
+[Unit]
+Description=Lelexue AI gateway (no student data, 0076)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=lelexue
+Group=lelexue
+EnvironmentFile=/etc/lelexue/lelexue.env
+WorkingDirectory=/opt/lelexue
+ExecStart=/opt/lelexue/jdk/bin/java -Xmx256m -cp /opt/lelexue/app/ai-gateway/ai-gateway.jar:/opt/lelexue/app/ai-gateway/lib/* jidoraku.lelexue.aigateway.GatewayMain
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/var/log/lelexue/ai-gateway.log
+StandardError=append:/var/log/lelexue/ai-gateway.log
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

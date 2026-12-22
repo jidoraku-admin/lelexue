@@ -44,8 +44,10 @@ void main() {
         group('第 $no 课', () {
           final screens = (l['screens'] as List).cast<Map<String, dynamic>>();
           final points = (l['keyPoints'] as List).cast<String>();
-          test('屏数 4～6，首屏导读，含小检查', () {
-            expect(screens.length, inInclusiveRange(4, 6));
+          test('屏数 4～6（字卡超过 10 个的课每多 5 字可多 1 屏），首屏导读，含小检查', () {
+            final cardCount = (l['charCards'] as Map).length;
+            final extra = cardCount > 10 ? ((cardCount - 10) + 4) ~/ 5 : 0;
+            expect(screens.length, inInclusiveRange(4, 6 + extra));
             expect(screens.first['type'], 'intro');
             expect(screens.any((s) => s['type'] == 'check'), isTrue);
           });
