@@ -13,6 +13,7 @@ import 'frog_pond_game_page.dart';
 import 'dialogue_play_page.dart';
 import 'match_clear_page.dart';
 import 'ruin_puzzle_page.dart';
+import 'guess_sort_page.dart';
 import 'gate_page.dart';
 import 'guess_game_page.dart';
 import 'listen_place_page.dart';
@@ -150,6 +151,12 @@ class _GameHubPageState extends State<GameHubPage> {
         desc: '遗迹石板碎了，把碎片句拖回正确顺序，修好整段话。',
         icon: Icons.extension,
         page: RuinPuzzlePage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '分拣篮',
+        desc: '把词拖进 a 篮或 an 篮（颜色、数字同理），边分边听读音。',
+        icon: Icons.shopping_basket,
+        page: GuessSortPage(assetPath: assetPath),
       ),
       _Game(
         title: '青蛙吃虫',
