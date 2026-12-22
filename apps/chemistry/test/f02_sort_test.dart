@@ -26,7 +26,7 @@ void main() {
     final qs = parseSortQuestions(
       File('assets/rj/g9a/data/chemistry_more_sort.json').readAsStringSync(),
     );
-    expect(qs.length, 6);
+    expect(qs.length, 7);
     for (final q in qs) {
       final e = SortEngine()..start(q.toConfig(onAnswer: (_) {}));
       expect(e.order.length, q.items.length);

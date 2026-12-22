@@ -103,6 +103,25 @@
       "explain": "先查气密性避免漏气；先固后液便于控制；验满放在瓶口检验是否已集满。"
     },
     {
+      "id": "chemistry.g9.v1.u06.sort.002",
+      "unit": 6,
+      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "itemType": "sequence",
+      "level": 2,
+      "title": "S6-2 木炭还原氧化铜（实验 6-2）的操作顺序",
+      "safety": "仅作教材实验示意，不在家操作；加热前后遵守老师指导。",
+      "options": [
+        { "id": "s1", "label": "把木炭粉与氧化铜混合装入试管，导管通入澄清石灰水", "hint": "先装好药品和装置" },
+        { "id": "s2", "label": "加热混合物", "hint": "装置连好后才加热" },
+        { "id": "s3", "label": "观察石灰水变浑浊、黑色粉末变红", "hint": "加热过程中看现象" },
+        { "id": "s4", "label": "先把导管从石灰水中撤出", "hint": "先撤导管，防止石灰水倒吸" },
+        { "id": "s5", "label": "再停止加热", "hint": "最后才停火" }
+      ],
+      "answer": { "order": ["s1", "s2", "s3", "s4", "s5"] },
+      "extra": { "critical": ["s4", "s5"], "lockCorrect": false, "shuffleSeed": 23, "source": "人教版九年级上册 实验 6-2" },
+      "explain": "实验结束先撤导管、再停止加热，防止石灰水倒吸使试管破裂。"
+    },
+    {
       "id": "chemistry.g9.v1.u07.sort.001",
       "unit": 7,
       "knowledgePointId": "chemistry.g9.v1.u07.k003",
