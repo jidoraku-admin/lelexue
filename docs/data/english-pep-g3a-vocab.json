@@ -2,7 +2,7 @@
   "edition": "pep",
   "volume": "g3a",
   "source": "人教版（PEP，主编吴欣）三年级上册（2022 年课标修订版） 各单元目录与词汇，汇总自 apps/english/assets/data/pep/unitN.json；仅记词与释义，不含课文原文",
-  "status": "not_checked：本轮无 PDF，未逐页核对；页码待 PDF 核对后补",
+  "status": "已核对（EN-T-327，对照教材文本与附录 3；超纲词 goodbye、seed、leaf、short、tall 等待 EN-T-329/331 删除）",
   "units": {
     "Unit 1": [
       {
