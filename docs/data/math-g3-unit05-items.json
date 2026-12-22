@@ -1505,7 +1505,7 @@
       "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "钟面上 3 时整，时针和分针组成的角是什么角？"
+        "text": "数学课本封面的一个角，是什么角？"
       },
       "options": [
         {
@@ -1523,10 +1523,10 @@
         "index": 2
       },
       "params": {
-        "hint": "视视：3 时整，指针一个指向 12，一个指向 3，就像墙角。"
+        "hint": "视视：用三角尺的直角比一比，看能不能重合。"
       },
       "explanation": {
-        "text": "3 时整时，时针和分针组成直角。"
+        "text": "课本封面的角和三角尺的直角正好重合，是直角。"
       },
       "source": {
         "origin": "original",
@@ -1730,7 +1730,7 @@
       "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "钟面上 2 时整，时针和分针组成的角是什么角？"
+        "text": "剪刀张开一点点，两个刀刃夹成的角比三角尺的直角小，是什么角？"
       },
       "options": [
         {
@@ -1748,10 +1748,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：2 时整的指针比 3 时整的“张口”小。"
+        "hint": "视视：先用三角尺的直角比一比。"
       },
       "explanation": {
-        "text": "2 时整时的角比 3 时整的直角小，是锐角。"
+        "text": "比直角小的角是锐角。"
       },
       "source": {
         "origin": "original",
@@ -1775,7 +1775,7 @@
       "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "钟面上 4 时整，时针和分针组成的角是什么角？"
+        "text": "翻开的书页，两页夹成的角比三角尺的直角大，是什么角？"
       },
       "options": [
         {
@@ -1793,10 +1793,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：4 时整的指针比 3 时整的“张口”大。"
+        "hint": "视视：先用三角尺的直角比一比。"
       },
       "explanation": {
-        "text": "4 时整时的角比 3 时整的直角大，是钝角。"
+        "text": "比直角大的角是钝角。"
       },
       "source": {
         "origin": "original",
@@ -2270,17 +2270,17 @@
       "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "一个五边形有几个角？"
+        "text": "一块三角尺有几个角？"
       },
       "options": [
+        {
+          "text": "2 个"
+        },
         {
           "text": "4 个"
         },
         {
-          "text": "6 个"
-        },
-        {
-          "text": "5 个"
+          "text": "3 个"
         }
       ],
       "answer": {
@@ -2291,7 +2291,7 @@
         "hint": "视视：多边形有几条边，就有几个角。"
       },
       "explanation": {
-        "text": "五边形有 5 条边，也有 5 个角。"
+        "text": "三角尺有 3 条边，也有 3 个角。"
       },
       "source": {
         "origin": "original",

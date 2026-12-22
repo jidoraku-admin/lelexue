@@ -1730,7 +1730,7 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "钟面上 1 点整，时针和分针夹成的角比直角小，这个角是什么角？"
+        "text": "折扇打开一点，两根扇骨夹成的角比直角小，这个角是什么角？"
       },
       "options": [
         {
@@ -2405,17 +2405,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一个五边形有几个角？"
+        "text": "一张课桌的桌面有几个角？"
       },
       "options": [
-        {
-          "text": "4 个"
-        },
         {
           "text": "6 个"
         },
         {
-          "text": "5 个"
+          "text": "3 个"
+        },
+        {
+          "text": "4 个"
         }
       ],
       "answer": {
@@ -2426,7 +2426,7 @@
         "hint": "视视：沿着图形的边走一圈，数数拐了几个弯。"
       },
       "explanation": {
-        "text": "五边形有 5 条边、5 个角。"
+        "text": "桌面是长方形，有 4 条边、4 个角。"
       },
       "source": {
         "origin": "original",
