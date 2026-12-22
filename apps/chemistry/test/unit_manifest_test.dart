@@ -4,6 +4,7 @@ import 'package:lelexue_chemistry/content/build_loader.dart';
 import 'package:lelexue_chemistry/content/experiment_models.dart';
 import 'package:lelexue_chemistry/content/sort_loader.dart';
 import 'package:lelexue_chemistry/content/unit1_question_loader.dart';
+import 'package:lelexue_chemistry/content/unit1_experiment_loader.dart';
 import 'package:lelexue_chemistry/content/unit2_experiment_loader.dart';
 import 'package:lelexue_chemistry/content/unit3_experiment_loader.dart';
 import 'package:lelexue_chemistry/content/unit4_experiment_loader.dart';
@@ -64,6 +65,7 @@ void main() {
   test('清单 experiments 的每个入口都能在对应数据里找到（CX-01）', () async {
     final manifest = await loadUnitManifest(rootBundle);
     final loaders = <int, Future<ExperimentSet> Function()>{
+      1: () => loadUnit1Experiments(rootBundle),
       2: () => loadUnit2Experiments(rootBundle),
       3: () => loadUnit3Experiments(rootBundle),
       4: () => loadUnit4Experiments(rootBundle),

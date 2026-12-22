@@ -14,6 +14,7 @@ import 'content/build_loader.dart';
 import 'content/build_run_model.dart';
 import 'content/lab_bench_model.dart';
 import 'content/phenomenon_model.dart';
+import 'content/unit1_experiment_loader.dart';
 import 'content/unit2_experiment_loader.dart';
 import 'content/unit3_experiment_loader.dart';
 import 'content/unit4_experiment_loader.dart';
@@ -398,6 +399,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             label: stepLabel(1, def.label),
             onTap: () async {
               final sets = [
+                await loadUnit1Experiments(chemistryBundle),
                 await loadUnit2Experiments(chemistryBundle),
                 await loadUnit3Experiments(chemistryBundle),
                 await loadUnit4Experiments(chemistryBundle),
