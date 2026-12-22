@@ -6,8 +6,8 @@
  "units": {
   "unit1": {
    "grid": [
-    4,
-    4
+    2,
+    6
    ],
    "pairs": [
     {
@@ -21,12 +21,6 @@
      "zh": "嗨",
      "img": "hi",
      "audio": "hi"
-    },
-    {
-     "en": "goodbye",
-     "zh": "再见",
-     "img": "goodbye",
-     "audio": "goodbye"
     },
     {
      "en": "bye",

@@ -54,7 +54,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "audio": "goodbye",
+    "audio": "bye",
     "text": "听一听，什么时候说这个词？"
    },
    "options": [
@@ -73,7 +73,7 @@
     "index": 1
    },
    "explanation": {
-    "text": "goodbye 是再见，分别时说。"
+    "text": "bye 是再见，分别时说。"
    },
    "source": {
     "origin": "original",
@@ -222,7 +222,7 @@
      "text": "Nice to meet you."
     },
     {
-     "text": "Goodbye."
+     "text": "Bye."
     },
     {
      "text": "Good night."
