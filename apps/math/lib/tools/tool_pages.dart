@@ -133,33 +133,173 @@ InputDecoration _mathCellDecoration(String label) {
 }
 
 /// 竖式格：按数位对齐的空格，学生自己填；不自动计算。
-class PlaceValueGrid extends StatelessWidget {
+class PlaceValueGrid extends StatefulWidget {
   const PlaceValueGrid({super.key});
   @override
+  State<PlaceValueGrid> createState() => _PlaceValueGridState();
+}
+
+class _PlaceValueGridState extends State<PlaceValueGrid> {
+  static const _heads = ['千位', '百位', '十位', '个位'];
+  static const _examples = [(358, 267), (1246, 538), (479, 365)];
+  int _ex = 0;
+  late List<TextEditingController> _ctrls = _newCtrls();
+  String _msg = '视视：先从个位加起，满十向前一位进 1。把得数按数位填进格子。';
+  bool _done = false;
+
+  List<TextEditingController> _newCtrls() =>
+      List.generate(4, (_) => TextEditingController());
+
+  @override
+  void dispose() {
+    for (final c in _ctrls) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  List<int> _digits(int n) =>
+      n.toString().padLeft(4, '0').split('').map(int.parse).toList();
+
+  void _check() {
+    final (a, b) = _examples[_ex];
+    final want = _digits(a + b);
+    final got = [for (final c in _ctrls) c.text.trim()];
+    if (got.any((t) => t.isEmpty)) {
+      // 前导零位允许留空：把空格当作 0 仅限最高位为 0 的格子。
+      for (var i = 0; i < 4; i++) {
+        if (got[i].isEmpty &&
+            !(want[i] == 0 && want.take(i + 1).every((d) => d == 0))) {
+          setState(() => _msg = '视视：${_heads[i]}的格子还空着，先把它填上。');
+          return;
+        }
+      }
+    }
+    // 从个位向高位找第一处不对的数位（竖式从个位算起），只提示方法，不报答案。
+    for (var i = 3; i >= 0; i--) {
+      final lead = want.take(i + 1).every((d) => d == 0);
+      final ok = got[i].isEmpty ? lead : int.tryParse(got[i]) == want[i];
+      if (!ok) {
+        final da = _digits(a)[i], db = _digits(b)[i];
+        setState(() {
+          _done = false;
+          _msg =
+              '视视：${_heads[i]}再算一算——这一位上是 $da 和 $db 相加，'
+              '别忘了加上低位进来的 1（如果有）。';
+        });
+        return;
+      }
+    }
+    setState(() {
+      _done = true;
+      _msg = '视视：太棒了！每一位都对齐了，竖式完成！';
+    });
+  }
+
+  void _next() {
+    for (final c in _ctrls) {
+      c.dispose();
+    }
+    setState(() {
+      _ex = (_ex + 1) % _examples.length;
+      _ctrls = _newCtrls();
+      _done = false;
+      _msg = '视视：换一道。先从个位加起，满十向前一位进 1。';
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    const heads = ['千位', '百位', '十位', '个位'];
-    return Column(
-      children: [
-        const Text('视视：把数字按数位填进格子里。'),
-        const SizedBox(height: 16),
-        Row(
-          children: [
-            for (var i = 0; i < heads.length; i++)
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(4),
-                  child: TextField(
-                    key: Key('grid-cell-$i'),
-                    keyboardType: TextInputType.number,
-                    maxLength: 1,
-                    textAlign: TextAlign.center,
-                    decoration: _mathCellDecoration(heads[i]),
-                  ),
-                ),
-              ),
-          ],
+    final (a, b) = _examples[_ex];
+    final da = _digits(a), db = _digits(b);
+    String cell(List<int> d, int i) =>
+        d.take(i + 1).every((x) => x == 0) ? '' : '${d[i]}';
+    Widget fixedCell(String t) => Expanded(
+      child: Container(
+        height: 56,
+        margin: const EdgeInsets.all(4),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: LxColors.outline.withValues(alpha: 0.15),
+          borderRadius: BorderRadius.circular(LxTheme.cardRadius / 2),
         ),
-      ],
+        child: Text(t, style: const TextStyle(fontSize: 26)),
+      ),
+    );
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1280),
+        child: LxCard(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('例题：$a + $b = ?', key: const Key('grid-question')),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    for (final h in _heads)
+                      Expanded(child: Center(child: Text(h))),
+                  ],
+                ),
+                Row(
+                  children: [
+                    for (var i = 0; i < 4; i++) fixedCell(cell(da, i)),
+                  ],
+                ),
+                Row(
+                  children: [
+                    for (var i = 0; i < 4; i++)
+                      fixedCell(
+                        cell(db, i).isEmpty && i == 0 ? '+' : cell(db, i),
+                      ),
+                  ],
+                ),
+                const Divider(thickness: 2),
+                Row(
+                  children: [
+                    for (var i = 0; i < 4; i++)
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.all(4),
+                          child: TextField(
+                            key: Key('grid-cell-$i'),
+                            controller: _ctrls[i],
+                            keyboardType: TextInputType.number,
+                            maxLength: 1,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(fontSize: 26),
+                            decoration: _mathCellDecoration(_heads[i]),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(_msg, key: const Key('grid-msg')),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 12,
+                  children: [
+                    FilledButton(
+                      key: const Key('grid-check'),
+                      onPressed: _check,
+                      child: const Text('核对'),
+                    ),
+                    if (_done)
+                      OutlinedButton(
+                        key: const Key('grid-next'),
+                        onPressed: _next,
+                        child: const Text('换一题'),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
