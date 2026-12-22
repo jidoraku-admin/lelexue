@@ -1529,20 +1529,6 @@
       "explanation": "3Fe + 2O₂ 点燃 Fe₃O₄，铁 3 个、氧 4 个两边相等。"
     },
     {
-      "id": "lq-u05-l2-10",
-      "lesson": "u05.l2",
-      "knowledgePointId": "chemistry.g9.v1.u05.k007",
-      "level": 3,
-      "prompt": "根据 2KClO₃ → 2KCl + 3O₂↑，若生成 96 份质量的氧气，需要氯酸钾多少份质量？",
-      "options": [
-        "245",
-        "122.5",
-        "149"
-      ],
-      "answerIndex": 0,
-      "explanation": "3O₂ 为 96，对应 2KClO₃ 为 2×122.5=245。"
-    },
-    {
       "id": "lq-u05-l2-11",
       "lesson": "u05.l2",
       "knowledgePointId": "chemistry.g9.v1.u05.k008",
@@ -1921,20 +1907,6 @@
       "explanation": "一氧化碳与灼热氧化铜反应生成二氧化碳。"
     },
     {
-      "id": "lq-u06-l2-10",
-      "lesson": "u06.l2",
-      "knowledgePointId": "chemistry.g9.v1.u06.k005",
-      "level": 3,
-      "prompt": "一氧化碳还原氧化铜实验中，尾气需要？",
-      "options": [
-        "直接排放",
-        "点燃或收集处理",
-        "通入水中吸收"
-      ],
-      "answerIndex": 1,
-      "explanation": "一氧化碳有毒且难溶于水，需点燃或收集。"
-    },
-    {
       "id": "lq-u06-l2-11",
       "lesson": "u06.l2",
       "knowledgePointId": "chemistry.g9.v1.u06.k007",
@@ -2023,14 +1995,14 @@
       "lesson": "u06.l3",
       "knowledgePointId": "chemistry.g9.v1.u06.k008",
       "level": 1,
-      "prompt": "制取二氧化碳时不宜用稀硫酸与大理石，是因为？",
+      "prompt": "石灰石与稀盐酸反应制取二氧化碳，产生的气体是？",
       "options": [
-        "反应太剧烈",
-        "不产生气体",
-        "生成微溶的硫酸钙阻碍反应"
+        "氧气",
+        "二氧化碳",
+        "氢气"
       ],
-      "answerIndex": 2,
-      "explanation": "硫酸钙微溶，覆盖在石灰石表面使反应停止。"
+      "answerIndex": 1,
+      "explanation": "石灰石与稀盐酸反应生成氯化钙、水和二氧化碳。"
     },
     {
       "id": "lq-u06-l3-06",
@@ -2107,14 +2079,14 @@
       "lesson": "u06.l3",
       "knowledgePointId": "chemistry.g9.v1.u06.k008",
       "level": 2,
-      "prompt": "下列气体中，可以用与二氧化碳相同的发生装置制取的是？",
+      "prompt": "检验收集到的气体是二氧化碳，应使用？",
       "options": [
-        "氧气（高锰酸钾法）",
-        "一氧化碳（炭还原法）",
-        "氢气"
+        "燃着的木条",
+        "澄清石灰水",
+        "带火星的木条"
       ],
-      "answerIndex": 2,
-      "explanation": "锌与稀硫酸属于固液常温型，装置相同。"
+      "answerIndex": 1,
+      "explanation": "二氧化碳能使澄清石灰水变浑浊。"
     },
     {
       "id": "lq-u06-l3-12",
@@ -2163,28 +2135,28 @@
       "lesson": "u06.l3",
       "knowledgePointId": "chemistry.g9.v1.u06.k008",
       "level": 3,
-      "prompt": "发生装置中用分液漏斗代替长颈漏斗的优点是？",
+      "prompt": "实验室制取二氧化碳，为什么不用排水法收集？",
       "options": [
-        "可控制反应速率",
-        "使反应更剧烈",
-        "不用检查气密性"
+        "二氧化碳能溶于水并与水反应",
+        "二氧化碳密度比水大",
+        "二氧化碳不能燃烧"
       ],
       "answerIndex": 0,
-      "explanation": "能控制液体滴加速度。"
+      "explanation": "二氧化碳能溶于水，且与水反应，所以用向上排空气法收集。"
     },
     {
       "id": "lq-u06-l3-16",
       "lesson": "u06.l3",
       "knowledgePointId": "chemistry.g9.v1.u06.k008",
       "level": 3,
-      "prompt": "制得的二氧化碳中混有少量氯化氢，可用什么除去氯化氢？",
+      "prompt": "制取二氧化碳时，为什么长颈漏斗下端要伸入液面以下？",
       "options": [
-        "澄清石灰水",
-        "饱和碳酸氢钠溶液",
-        "氢氧化钠固体"
+        "防止气体从漏斗口逸出",
+        "加快反应速率",
+        "节约药品"
       ],
-      "answerIndex": 1,
-      "explanation": "碳酸氢钠与氯化氢反应且不吸收二氧化碳（用石灰水会吸收二氧化碳）。"
+      "answerIndex": 0,
+      "explanation": "下端伸入液面以下形成液封，气体不会从长颈漏斗逸出。"
     },
     {
       "id": "lq-u06-l3-17",
@@ -2744,7 +2716,7 @@
         "二氧化碳"
       ],
       "answerIndex": 1,
-      "explanation": "氮气约占空气体积的五分之四。"
+      "explanation": "氮气约占空气体积的 78%。"
     },
     {
       "id": "lq-u02-l1-02",
@@ -3139,20 +3111,6 @@
       "explanation": "方程式中只代纯物质质量。"
     },
     {
-      "id": "lq-u05-l2-14",
-      "lesson": "u05.l2",
-      "knowledgePointId": "chemistry.g9.v1.u05.k007",
-      "level": 3,
-      "prompt": "2KClO₃ 受热分解制氧气，反应类型是？",
-      "options": [
-        "化合反应",
-        "置换反应",
-        "分解反应"
-      ],
-      "answerIndex": 2,
-      "explanation": "一种物质生成多种物质。"
-    },
-    {
       "id": "lq-u05-l2-15",
       "lesson": "u05.l2",
       "knowledgePointId": "chemistry.g9.v1.u05.k007",
@@ -3445,20 +3403,6 @@
       ],
       "answerIndex": 2,
       "explanation": "防止爆炸。"
-    },
-    {
-      "id": "lq-u07-l2-15",
-      "lesson": "u07.l2",
-      "knowledgePointId": "chemistry.g9.v1.u07.k007",
-      "level": 3,
-      "prompt": "天然气泄漏报警器应安装在？",
-      "options": [
-        "靠近天花板位置",
-        "靠近地面",
-        "任意位置"
-      ],
-      "answerIndex": 0,
-      "explanation": "甲烷密度比空气小。"
     },
     {
       "id": "lq-u07-l2-16",

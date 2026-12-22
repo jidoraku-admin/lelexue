@@ -1672,9 +1672,28 @@
         "years old",
         "Me too"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "How old are you": [
+         "u6-a"
+        ],
+        "years old": [
+         "u6-a",
+         "u6-b"
+        ]
+       },
+       "practice": {
+        "How old are you": [
+         "english.g3.pep.u06.ch006",
+         "english.g3.pep.u06.ch007",
+         "english.g3.pep.u06.ch011"
+        ],
+        "years old": [
+         "english.g3.pep.u06.ch004",
+         "english.g3.pep.u06.ch005",
+         "english.g3.pep.u06.ch006"
+        ]
+       },
+       "status": "covered"
       },
       {
        "id": "en.g3a.u06.a.numbers-1-5",
@@ -1690,20 +1709,18 @@
        ],
        "study": {
         "one": [
-         "u6-a",
-         "u6-c"
+         "u6-a"
         ],
         "two": [
          "u6-a",
-         "u6-c"
+         "u6-b"
         ],
         "three": [
          "u6-a",
-         "u6-c"
+         "u6-b"
         ],
         "four": [
-         "u6-a",
-         "u6-c"
+         "u6-a"
         ],
         "five": [
          "u6-a"
@@ -1713,22 +1730,22 @@
         "one": [
          "english.g3.pep.u06.ch002",
          "english.g3.pep.u06.ch003",
-         "english.g3.pep.u06.ch005"
+         "english.g3.pep.u06.cd006"
         ],
         "two": [
          "english.g3.pep.u06.ch003",
-         "english.g3.pep.u06.ch005",
-         "english.g3.pep.u06.ch011"
+         "english.g3.pep.u06.ch010",
+         "english.g3.pep.u06.cd002"
         ],
         "three": [
          "english.g3.pep.u06.ch001",
          "english.g3.pep.u06.ch003",
-         "english.g3.pep.u06.ch005"
+         "english.g3.pep.u06.ch012"
         ],
         "four": [
          "english.g3.pep.u06.ch002",
          "english.g3.pep.u06.ch003",
-         "english.g3.pep.u06.ch005"
+         "english.g3.pep.u06.cd006"
         ],
         "five": [
          "english.g3.pep.u06.ch002",
@@ -1776,9 +1793,9 @@
        },
        "practice": {
         "How many": [
-         "english.g3.pep.u06.ch006",
+         "english.g3.pep.u06.ch011",
          "english.g3.pep.u06.ch012",
-         "english.g3.pep.u06.cd001"
+         "english.g3.pep.u06.ch013"
         ]
        },
        "status": "covered"
@@ -1792,9 +1809,29 @@
         "yuan",
         "Here you are"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "yuan": [
+         "u6-a",
+         "u6-b"
+        ],
+        "Here you are": [
+         "u6-b",
+         "u6-c"
+        ]
+       },
+       "practice": {
+        "yuan": [
+         "english.g3.pep.u06.ch006",
+         "english.g3.pep.u06.ch013",
+         "english.g3.pep.u06.ch014"
+        ],
+        "Here you are": [
+         "english.g3.pep.u06.ch011",
+         "english.g3.pep.u06.ch013",
+         "english.g3.pep.u06.ch017"
+        ]
+       },
+       "status": "covered"
       },
       {
        "id": "en.g3a.u06.b.numbers-6-10",
@@ -1810,50 +1847,47 @@
        ],
        "study": {
         "six": [
-         "u6-b",
-         "u6-c"
-        ],
-        "seven": [
          "u6-b"
         ],
-        "eight": [
+        "seven": [
          "u6-b",
          "u6-c"
+        ],
+        "eight": [
+         "u6-b"
         ],
         "nine": [
          "u6-b"
         ],
         "ten": [
-         "u6-a",
-         "u6-b",
-         "u6-c"
+         "u6-b"
         ]
        },
        "practice": {
         "six": [
-         "english.g3.pep.u06.ch005",
-         "english.g3.pep.u06.ch007",
-         "english.g3.pep.u06.ch010"
+         "english.g3.pep.u06.ch010",
+         "english.g3.pep.u06.cd002",
+         "english.g3.pep.u06.jp007"
         ],
         "seven": [
-         "english.g3.pep.u06.ch007",
-         "english.g3.pep.u06.ch010",
-         "english.g3.pep.u06.cd004"
+         "english.g3.pep.u06.ch008",
+         "english.g3.pep.u06.ch016",
+         "english.g3.pep.u06.ch021"
         ],
         "eight": [
+         "english.g3.pep.u06.ch006",
          "english.g3.pep.u06.ch009",
-         "english.g3.pep.u06.ch010",
-         "english.g3.pep.u06.ch013"
+         "english.g3.pep.u06.cd007"
         ],
         "nine": [
-         "english.g3.pep.u06.ch008",
          "english.g3.pep.u06.ch009",
-         "english.g3.pep.u06.cd004"
+         "english.g3.pep.u06.cd007",
+         "english.g3.pep.u06.jp007"
         ],
         "ten": [
          "english.g3.pep.u06.ch003",
-         "english.g3.pep.u06.ch007",
-         "english.g3.pep.u06.ch009"
+         "english.g3.pep.u06.ch009",
+         "english.g3.pep.u06.ch010"
         ]
        },
        "status": "covered"
@@ -1870,9 +1904,51 @@
         "eat",
         "cake"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "o'clock": [
+         "u6-a",
+         "u6-c"
+        ],
+        "Happy birthday": [
+         "u6-b",
+         "u6-c"
+        ],
+        "cut": [
+         "u6-c"
+        ],
+        "eat": [
+         "u6-c"
+        ],
+        "cake": [
+         "u6-c"
+        ]
+       },
+       "practice": {
+        "o'clock": [
+         "english.g3.pep.u06.ch006",
+         "english.g3.pep.u06.ch012",
+         "english.g3.pep.u06.ch016"
+        ],
+        "Happy birthday": [
+         "english.g3.pep.u06.ch012",
+         "english.g3.pep.u06.ch013",
+         "english.g3.pep.u06.ch017"
+        ],
+        "cut": [
+         "english.g3.pep.u06.ch018",
+         "english.g3.pep.u06.cd004",
+         "english.g3.pep.u06.jp005"
+        ],
+        "eat": [
+         "english.g3.pep.u06.ch019"
+        ],
+        "cake": [
+         "english.g3.pep.u06.ch020",
+         "english.g3.pep.u06.cd004",
+         "english.g3.pep.u06.jp005"
+        ]
+       },
+       "status": "covered"
       }
      ]
     },
