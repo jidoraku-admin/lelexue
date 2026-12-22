@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
@@ -7,6 +9,7 @@ import 'package:shared/progress/persistent_progress_storage.dart'
     show ProgressStorageHolder;
 
 import 'package:shared/explain/explain.dart';
+
 import 'learn/learn_explain.dart';
 import 'physics_toast.dart';
 import 'ch01_boss_page.dart';
@@ -70,22 +73,18 @@ import 'templates/t3_gauge/t3_gauge_page.dart';
 import 'templates/t4_curve/state_conveyor_page.dart';
 import 'templates/t4_curve/t4_curve_page.dart';
 import 'templates/t6_weigh/t6_weigh_page.dart';
+import 'templates/template_checks.dart';
 import 'learn/knowledge_album_page.dart';
 import 'learn/learn_data.dart';
 import 'lamp/lamp_texts.dart';
 import 'learn/learn_page.dart';
 import 'learn/learn_texts.dart';
 import 'hub_texts.dart';
+
 import 'package:shared/story_film/story_film_all.dart' show StoryFilmCard;
 
 import 'package:shared/widgets/widgets.dart'
-    show
-        LxButton,
-        LxCard,
-        LxColors,
-        LxEmptyState,
-        SubjectBanner,
-        XpBar;
+    show LxButton, LxCard, LxColors, LxEmptyState, SubjectBanner, XpBar;
 
 /// 测试环境全部解锁（S-45-z 真人反馈 2026-12-14：测试阶段先不上锁）。
 /// 构建时传 `--dart-define=LELEXUE_UNLOCK_ALL=true` 打开；正式版不传，仍按章顺序开放。
@@ -504,9 +503,8 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   Future<void> _openStoryFilm(int ch) async {
     final film = PhysicsCatalog.current.unit(ch).storyFilm;
     if (film == null) return;
-    final goLesson = await Navigator.of(context).push<bool>(
-      physicsRoute(PhysicsStoryFilmPage(film: film)),
-    );
+    final goLesson = await Navigator.of(context)
+        .push<bool>(physicsRoute(PhysicsStoryFilmPage(film: film)));
     if (goLesson == true && mounted && _learn.containsKey(lessonKey(ch, 1))) {
       await _openLearn(ch, 1);
     }
@@ -1007,19 +1005,65 @@ class _Ch01ObservationLoader extends StatelessWidget {
   }
 }
 
+/// 第二轮游戏页接过关考验（R10）：按 check_mapping.json 取该游戏的第一条题库；
+/// 映射读不到时照常进入游戏、不挂考验。同一游戏的其余题库待页面支持多考验后再接。
+class _CheckedGame extends StatelessWidget {
+  const _CheckedGame(this.gameId, this.pageOf);
+
+  final String gameId;
+  final Widget Function(CheckSpec? check, VoidCallback onPassed) pageOf;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<CheckSpec?>(
+      future: loadPhysicsString(physicsData('check_mapping.json'))
+          .then<CheckSpec?>((s) {
+            final m = parseCheckMapping(jsonDecode(s));
+            final l = m.forGame(gameId);
+            return l.isEmpty ? null : l.first.spec;
+          })
+          .catchError((Object _) => null),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        return pageOf(snapshot.data, () {});
+      },
+    );
+  }
+}
+
 /// 页面注册表（PH-IN-21）：目录 steps 里的 `page` 编码 → 页面构造器。
 /// 目录只写编码与标题，页面类型在这里登记；新增册不改此处，只有新增页面类型才登记。
 final Map<String, Widget Function()> _pageRegistry = {
   // 第二轮重做游戏（PH-IN-39）：先登记页面编码，目录接线另行排期。
-  't1_speed_track': () => const SpeedTrackPage(),
+  't1_speed_track': () => _CheckedGame(
+    'speed_track',
+    (c, f) => SpeedTrackPage(check: c, onCheckPassed: f),
+  ),
   't1_frame_window': () => const FrameWindowPage(),
-  't1_pitch_console': () => const PitchConsolePage(),
-  't2_light_path': () => const T2LightPathPage(),
-  't2_camera_studio': () => const CameraStudioPage(),
+  't1_pitch_console': () => _CheckedGame(
+    'pitch_console',
+    (c, f) => PitchConsolePage(check: c, onCheckPassed: f),
+  ),
+  't2_light_path': () => _CheckedGame(
+    't2_light',
+    (c, f) => T2LightPathPage(check: c, onCheckPassed: f),
+  ),
+  't2_camera_studio': () => _CheckedGame(
+    'camera_studio',
+    (c, f) => CameraStudioPage(check: c, onCheckPassed: f),
+  ),
   't3_gauge': () => const T3GaugePage(),
-  't4_curve': () => const T4CurvePage(),
+  't4_curve': () => _CheckedGame(
+    'heat_control',
+    (c, f) => T4CurvePage(check: c, onCheckPassed: f),
+  ),
   't4_state_conveyor': () => const StateConveyorPage(),
-  't6_weigh': () => const T6WeighPage(),
+  't6_weigh': () => _CheckedGame(
+    'weigh_appraise',
+    (c, f) => T6WeighPage(check: c, onCheckPassed: f),
+  ),
   'ch01_lab_puzzle': () => const Ch01LabPuzzlePage(),
   'ch01_observation': () => const _Ch01ObservationLoader(),
   'ch02_pitch_observation': () => const Ch02PitchObservationPage(),
