@@ -111,10 +111,8 @@
   },
   {
    "simId": "ch04_reflection_observation",
-   "pageKind": "static_note",
-   "dataFile": "-",
-   "placeholder": false,
-   "hintKey": "ch04_reflection_observation"
+   "pageKind": "ch04_reflection",
+   "dataFile": "ch04-observation-reflection.json"
   },
   {
    "simId": "ch04_refraction_observation",

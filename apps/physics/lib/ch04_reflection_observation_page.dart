@@ -9,9 +9,16 @@ import 'core/catalog.dart';
 import 'ch04_reflection_observation.dart';
 
 class Ch04ReflectionObservationPage extends StatefulWidget {
-  const Ch04ReflectionObservationPage({super.key, required this.data});
+  const Ch04ReflectionObservationPage({
+    super.key,
+    required this.data,
+    this.embedded = false,
+  });
 
   final ReflectionData data;
+
+  /// 学习屏只读嵌入：不带 Scaffold，本页无进度回调（PH-IN-39 R0）。
+  final bool embedded;
 
   @override
   State<Ch04ReflectionObservationPage> createState() =>
@@ -30,15 +37,10 @@ class _Ch04ReflectionObservationPageState
   Widget build(BuildContext context) {
     final d = widget.data;
     final firstAngle = d.angles.first;
-    return LessonScaffold(
-      subject: 'physics',
-      title: d.text('obsTitle', {
-        'title': PhysicsCatalog.current.unit(4).lessons[1].title,
-      }),
-      phase: 1,
-      onClose: () => Navigator.of(context).maybePop(),
-      body: ListView(
+    final body = ListView(
         padding: const EdgeInsets.all(16),
+        shrinkWrap: widget.embedded,
+        physics: widget.embedded ? const NeverScrollableScrollPhysics() : null,
         children: [
           Text(d.text('obsIntro')),
           Wrap(
@@ -134,7 +136,16 @@ class _Ch04ReflectionObservationPageState
             ),
           ],
         ],
-      ),
+      );
+    if (widget.embedded) return body;
+    return LessonScaffold(
+      subject: 'physics',
+      title: d.text('obsTitle', {
+        'title': PhysicsCatalog.current.unit(4).lessons[1].title,
+      }),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: body,
     );
   }
 }
