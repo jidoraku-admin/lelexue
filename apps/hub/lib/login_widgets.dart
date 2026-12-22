@@ -196,10 +196,14 @@ class SubjectLoginPage extends StatefulWidget {
     super.key,
     required this.auth,
     required this.subjectName,
+    this.closeOnSuccess = false,
   });
 
   final AuthController auth;
   final String subjectName;
+
+  /// 单独压栈打开时（如首页每日任务卡），登录成功后关闭本页回到来源页（决定 0084）。
+  final bool closeOnSuccess;
 
   @override
   State<SubjectLoginPage> createState() => _SubjectLoginPageState();
@@ -251,7 +255,13 @@ class _SubjectLoginPageState extends State<SubjectLoginPage> {
                   ),
                   const SizedBox(height: 16),
                   LoginForm(
-                      key: ValueKey(_type), auth: widget.auth, type: _type),
+                    key: ValueKey(_type),
+                    auth: widget.auth,
+                    type: _type,
+                    onSuccess: widget.closeOnSuccess
+                        ? () => Navigator.of(context).maybePop()
+                        : null,
+                  ),
                   const SizedBox(height: 8),
                   TextButton(
                     key: const Key('subject-login-switch'),

@@ -6,6 +6,8 @@ import 'package:http/http.dart' as http;
 import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
 
+import 'session_store.dart';
+
 /// 解析响应中的 stage；缺失或未知值按 null 处理，学科回落到起步学段（0007）。
 Stage? _parseStage(Object? raw) {
   if (raw is! String) return null;
@@ -64,6 +66,9 @@ abstract class AuthClient {
   });
 
   Future<void> logout(String sessionToken);
+
+  /// 用旧令牌换新令牌（POST /sessions/refresh，决定 0084）；失败抛 [AuthException]。
+  Future<AuthSession> refresh(String sessionToken);
 }
 
 class HttpAuthClient implements AuthClient {
@@ -109,8 +114,12 @@ class HttpAuthClient implements AuthClient {
       } catch (_) {}
       throw AuthException(code);
     }
+    return _parseSession(res.body);
+  }
+
+  AuthSession _parseSession(String body) {
     try {
-      final m = jsonDecode(res.body) as Map<String, dynamic>;
+      final m = jsonDecode(body) as Map<String, dynamic>;
       return AuthSession(
         userId: UserId(m['userId'] as String),
         kind: m['kind'] == 'PARENT' ? AuthKind.parent : AuthKind.student,
@@ -121,6 +130,26 @@ class HttpAuthClient implements AuthClient {
     } catch (_) {
       throw const AuthException('network');
     }
+  }
+
+  @override
+  Future<AuthSession> refresh(String sessionToken) async {
+    final http.Response res;
+    try {
+      res = await _client
+          .post(
+            Uri.parse('$baseUrl/sessions/refresh'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({'sessionToken': sessionToken}),
+          )
+          .timeout(timeout);
+    } catch (_) {
+      throw const AuthException('network');
+    }
+    if (res.statusCode != 200) {
+      throw AuthException(res.statusCode == 401 ? 'invalid_session' : 'network');
+    }
+    return _parseSession(res.body);
   }
 
   @override
@@ -139,9 +168,11 @@ class HttpAuthClient implements AuthClient {
 
 /// hub 的登录状态。未登录时 [session] 为 null。
 class AuthController extends ChangeNotifier {
-  AuthController(this._client);
+  AuthController(this._client, {SessionStore? store})
+      : _store = store ?? MemorySessionStore();
 
   final AuthClient _client;
+  final SessionStore _store;
   AuthSession? _session;
 
   AuthSession? get session => _session;
@@ -159,12 +190,57 @@ class AuthController extends ChangeNotifier {
       loginName: loginName.trim(),
       password: password,
     );
+    await _persist();
     notifyListeners();
+  }
+
+  Future<void> _persist() async {
+    final s = _session;
+    if (s == null) return;
+    try {
+      await _store.save(StoredSession(
+        sessionToken: s.sessionToken,
+        expiresAt: s.expiresAt,
+      ));
+    } catch (_) {
+      // 保存失败只影响刷新后保持登录，不影响本次登录；不记录令牌。
+    }
+  }
+
+  /// 启动时恢复登录（决定 0084）：读已保存的令牌，用 refresh 换新令牌；
+  /// 没有、已过期或失败都回到未登录并清除。网络错误同样回到未登录但保留令牌，下次启动再试。
+  Future<void> restore({DateTime? now}) async {
+    StoredSession? saved;
+    try {
+      saved = await _store.load();
+    } catch (_) {
+      return;
+    }
+    if (saved == null) return;
+    final exp = saved.expiresAt == null ? null : DateTime.tryParse(saved.expiresAt!);
+    if (exp != null && !exp.isAfter(now ?? DateTime.now())) {
+      await _clearStore();
+      return;
+    }
+    try {
+      _session = await _client.refresh(saved.sessionToken);
+      await _persist();
+      notifyListeners();
+    } on AuthException catch (e) {
+      if (e.code != 'network') await _clearStore();
+    } catch (_) {}
+  }
+
+  Future<void> _clearStore() async {
+    try {
+      await _store.clear();
+    } catch (_) {}
   }
 
   Future<void> logout() async {
     final s = _session;
     _session = null;
+    await _clearStore();
     notifyListeners();
     if (s != null) await _client.logout(s.sessionToken);
   }
