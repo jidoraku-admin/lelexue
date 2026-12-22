@@ -2544,7 +2544,7 @@
       },
       "options": [
         {
-          "text": "平角"
+          "text": "直角"
         },
         {
           "text": "锐角"
@@ -2558,7 +2558,7 @@
         "index": 1
       },
       "params": {
-        "hint": "视视：直角是 90°。"
+        "hint": "视视：先想想直角，再比一比。"
       },
       "explanation": {
         "text": "小于直角的角叫锐角。"
@@ -2585,7 +2585,7 @@
       "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "比直角大、又比平角小的角是？"
+        "text": "比直角大的角是？"
       },
       "options": [
         {
@@ -2603,10 +2603,10 @@
         "index": 2
       },
       "params": {
-        "hint": "视视：介于直角和平角之间。"
+        "hint": "视视：比直角大的角。"
       },
       "explanation": {
-        "text": "大于直角小于平角的角叫钝角。"
+        "text": "比直角大的角叫钝角。"
       },
       "source": {
         "origin": "original",

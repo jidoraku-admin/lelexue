@@ -2630,7 +2630,7 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一个角比直角大、比平角小，这个角是什么角？"
+        "text": "一个角比直角大，这个角是什么角？"
       },
       "options": [
         {
@@ -2651,7 +2651,7 @@
         "hint": "视视：线段有两个端点，射线有一个端点，直线没有端点。"
       },
       "explanation": {
-        "text": "大于直角小于平角是钝角。"
+        "text": "比直角大的角是钝角。"
       },
       "source": {
         "origin": "original",
