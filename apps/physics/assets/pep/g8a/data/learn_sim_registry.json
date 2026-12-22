@@ -114,8 +114,8 @@
   },
   {
    "simId": "ch04_refraction_observation",
-   "pageKind": "static_note",
-   "dataFile": "-",
+   "pageKind": "ch04_refraction",
+   "dataFile": "ch04-observation-refraction.json",
    "placeholder": false,
    "hintKey": "ch04_refraction_observation"
   },
