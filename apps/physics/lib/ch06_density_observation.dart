@@ -14,7 +14,7 @@ class DensityPrediction {
   bool isCorrect(int choice) => choice == answer;
 }
 
-/// 对照用读数。石块用 m、v1、v2；液体用 m1、m2、v。
+/// 对照用读数。石块用 m、v1、v2；液体用 m1（杯和盐水）、m2（杯和剩余盐水）、v，质量 = m1 − m2。
 class DensityReading {
   const DensityReading({this.m, this.m1, this.m2, this.v1, this.v2, this.v});
 
@@ -25,7 +25,7 @@ class DensityReading {
   final double? v2;
   final double? v;
 
-  double get mass => m ?? (m2! - m1!);
+  double get mass => m ?? (m1! - m2!);
   double get volume => v ?? (v2! - v1!);
 
   /// ρ = m / V，单位 g/cm³（1 mL = 1 cm³）。

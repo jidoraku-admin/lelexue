@@ -2225,7 +2225,7 @@
       "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "两条直线相交，一共组成几个角（不含平角）？"
+        "text": "两条直线相交，一共组成几个角？"
       },
       "options": [
         {
