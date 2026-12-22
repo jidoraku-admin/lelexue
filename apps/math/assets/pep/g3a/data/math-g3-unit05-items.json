@@ -3,7 +3,7 @@
     "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
     "subject": "math",
     "unit": "第 5 单元 线和角（人教版三年级上册，书页 61–72）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；9 个知识点，每点 6 题，共 54 题，不依赖图片"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；9 个知识点，共 63 题（k002、k005、k006 各 9 题，其余每点 6 题），不依赖图片"
   },
   "items": [
     {
@@ -2427,6 +2427,411 @@
       },
       "explanation": {
         "text": "长方体有 6 个面，每个面有 4 个直角，共 24 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i055",
+      "legacyId": "math.g3.v1.u05.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "在纸上有 A、B 两点，要画直线 AB，下面做法对的是？"
+      },
+      "options": [
+        {
+          "text": "用直尺连接 A、B，并向两端延长，两头都不画端点"
+        },
+        {
+          "text": "只画 A 到 B 的一段，两头各画一个端点"
+        },
+        {
+          "text": "从 A 出发画，只向 B 的方向延长"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：直线没有端点，要向两端延长。"
+      },
+      "explanation": {
+        "text": "直线没有端点，向两端无限延长，所以画直线 AB 要经过 A、B 并向两端延长。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i056",
+      "legacyId": "math.g3.v1.u05.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "画射线 OP，应该怎样画？"
+      },
+      "options": [
+        {
+          "text": "从 O 点出发，经过 P 点，向 P 的方向延长"
+        },
+        {
+          "text": "从 O 点和 P 点各画一个端点"
+        },
+        {
+          "text": "经过 O、P 向两端都延长"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：射线只有一个端点。"
+      },
+      "explanation": {
+        "text": "射线只有一个端点 O，从 O 出发经过 P 向一端延长。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i057",
+      "legacyId": "math.g3.v1.u05.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "经过一个点，可以画几条直线？经过两个点呢？"
+      },
+      "options": [
+        {
+          "text": "经过一点能画无数条，经过两点只能画一条"
+        },
+        {
+          "text": "经过一点只能画一条，经过两点能画无数条"
+        },
+        {
+          "text": "两种情况都只能画一条"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：试着在纸上点一个点，用直尺转一转。"
+      },
+      "explanation": {
+        "text": "过一点可以画出无数条直线；过两点只能画出一条直线。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i058",
+      "legacyId": "math.g3.v1.u05.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "画一个角，先要画出什么？"
+      },
+      "options": [
+        {
+          "text": "先画出顶点，再从顶点画两条射线"
+        },
+        {
+          "text": "先画两条互相平行的线"
+        },
+        {
+          "text": "先画一条线段，再画一条直线"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：角由一个顶点和两条边组成。"
+      },
+      "explanation": {
+        "text": "角有一个顶点、两条边，所以先画顶点，再从顶点画两条射线（边）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i059",
+      "legacyId": "math.g3.v1.u05.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "画角时，角的两条边应该是什么线？"
+      },
+      "options": [
+        {
+          "text": "从同一个点出发的两条射线"
+        },
+        {
+          "text": "两条线段，两头都不相连"
+        },
+        {
+          "text": "两条直线，没有交点"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：角的两条边从同一个顶点出发。"
+      },
+      "explanation": {
+        "text": "角的两条边是从顶点出发的两条射线。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i060",
+      "legacyId": "math.g3.v1.u05.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明画了一个角，想让它再大一些，应该怎么做？"
+      },
+      "options": [
+        {
+          "text": "把两条边的张口张得更大"
+        },
+        {
+          "text": "把两条边画得更长"
+        },
+        {
+          "text": "把顶点画得更粗"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：角的大小看两条边张开的大小。"
+      },
+      "explanation": {
+        "text": "角的大小与边的长短无关，只看两条边张开的大小，张口越大角越大。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i061",
+      "legacyId": "math.g3.v1.u05.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "把一张纸对折，再对折，然后打开，折痕相交处形成的角是什么角？"
+      },
+      "options": [
+        {
+          "text": "直角"
+        },
+        {
+          "text": "锐角"
+        },
+        {
+          "text": "钝角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想想三角尺上的直角，和这个角比一比。"
+      },
+      "explanation": {
+        "text": "一张纸对折两次，折痕相交处的角和三角尺上的直角一样，是直角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i062",
+      "legacyId": "math.g3.v1.u05.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "想用一张纸折出直角，下面做法对的是？"
+      },
+      "options": [
+        {
+          "text": "先对折，再沿折痕对折，让折痕两边重合"
+        },
+        {
+          "text": "只沿任意方向折一次"
+        },
+        {
+          "text": "把纸揉成一团"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：第二次折要让第一条折痕两边完全重合。"
+      },
+      "explanation": {
+        "text": "第二次折时让第一次折痕两边重合，折出的角就是直角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.i063",
+      "legacyId": "math.g3.v1.u05.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小红折出一个角，想检验它是不是直角，可以怎么做？"
+      },
+      "options": [
+        {
+          "text": "用三角尺上的直角比一比"
+        },
+        {
+          "text": "用尺子量边的长度"
+        },
+        {
+          "text": "数一数纸有几个角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：直角有专门的检验办法。"
+      },
+      "explanation": {
+        "text": "把折出的角和三角尺上的直角重合比一比，就能判断是不是直角。"
       },
       "source": {
         "origin": "original",
