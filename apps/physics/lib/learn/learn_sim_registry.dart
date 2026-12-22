@@ -10,6 +10,8 @@ import '../ch02_pitch_observation_page.dart';
 import '../ch03_boiling_observation_page.dart';
 import '../ch03_melting_observation.dart';
 import '../ch03_melting_observation_page.dart';
+import '../ch04_reflection_observation.dart';
+import '../ch04_reflection_observation_page.dart';
 import '../ch04_straight_light_observation.dart';
 import '../ch04_straight_light_observation_page.dart';
 import '../core/physics_assets.dart';
@@ -24,7 +26,7 @@ const Set<String> kLearnSimPageKinds = {
 /// 已有只读嵌入实现的 pageKind；其余登记项必须标 placeholder，随实现递减。
 const Set<String> kLearnSimImplemented = {
   'ch01_observation', 'ch02_pitch', 'ch03_melting', 'ch03_boiling',
-  'ch04_straight',
+  'ch04_straight', 'ch04_reflection',
 };
 
 const List<String> learnSimTextKeys = ['simPlaceholder', 'simLoadFailed'];
@@ -156,6 +158,11 @@ class _LearnSimLoader extends StatelessWidget {
               ? const Ch02PitchObservationPage(embedded: true)
               : e.pageKind == 'ch03_boiling'
               ? const Ch03BoilingObservationPage(embedded: true)
+              : e.pageKind == 'ch04_reflection'
+              ? _EmbeddedReflection(
+                  file: e.dataFile,
+                  failText: reg.texts['simLoadFailed']!,
+                )
               : e.pageKind == 'ch04_straight'
               ? _EmbeddedStraight(
                   file: e.dataFile,
@@ -220,6 +227,25 @@ class _EmbeddedStraight extends StatelessWidget {
           ui: d.$2,
           embedded: true,
         );
+      },
+    );
+  }
+}
+
+class _EmbeddedReflection extends StatelessWidget {
+  const _EmbeddedReflection({required this.file, required this.failText});
+  final String file;
+  final String failText;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<ReflectionData>(
+      future: loadPhysicsString(physicsData(file)).then(parseReflectionData),
+      builder: (context, snap) {
+        if (snap.hasError) return LxEmptyState(message: failText);
+        final d = snap.data;
+        if (d == null) return const Center(child: CircularProgressIndicator());
+        return Ch04ReflectionObservationPage(data: d, embedded: true);
       },
     );
   }
