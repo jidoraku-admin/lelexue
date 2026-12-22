@@ -3591,14 +3591,14 @@
       "lesson": "u02.l1",
       "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 3,
-      "prompt": "将空气液化后升温，最先逸出的气体是？",
+      "prompt": "空气中含量仅次于氮气的气体是？",
       "options": [
-        "氮气",
         "氧气",
-        "二氧化碳"
+        "二氧化碳",
+        "稀有气体"
       ],
       "answerIndex": 0,
-      "explanation": "氮气沸点低于氧气，先蒸发出来。"
+      "explanation": "按体积计，氮气约占 78%，氧气约占 21%，氧气是含量第二多的气体。"
     },
     {
       "id": "lq-u02-l1-16",
