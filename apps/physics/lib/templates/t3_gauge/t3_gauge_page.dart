@@ -1,5 +1,5 @@
 // T3 量具读数台页面（PH-IN-39，依 round2/briefs/r2-gauge-reading.md）。
-// 玩法：拖动物体对准刻线 → 放大看右端 → 读到分度值 + 估读一位 → 提交。
+// 玩法：拖动物体对准刻线 → 放大看右端 → 读到对准的刻线（读整格，不估读）→ 提交。
 // 无倒计时、无扣分；错了只说原因，可再试；连错 2 次降一档。原创内容，CustomPainter 自绘。
 import 'dart:math' as math;
 
@@ -40,7 +40,6 @@ class _T3GaugePageState extends State<T3GaugePage> {
   double _pos = 0;
   bool _zoom = false;
   double _base = 0;
-  int _estimate = 0;
   int _misses = 0;
   int _hits = 0;
   bool _solved = false;
@@ -82,7 +81,6 @@ class _T3GaugePageState extends State<T3GaugePage> {
     _scene = s;
     _pos = s.objStart;
     _base = s.gauge.min;
-    _estimate = 0;
     _misses = 0;
     _solved = false;
     _zoom = false;
@@ -104,7 +102,7 @@ class _T3GaugePageState extends State<T3GaugePage> {
     final d = _data!;
     final s = _scene!;
     final g = s.gauge;
-    final end = composeReading(g, _base, _estimate);
+    final end = _base;
     final len = reduceByOffset(end, _pos);
     if (gaugeCorrect(g, len, s.objLength)) {
       setState(() {
@@ -188,7 +186,7 @@ class _T3GaugePageState extends State<T3GaugePage> {
     }
     final s = _scene!;
     final g = s.gauge;
-    final end = composeReading(g, _base, _estimate);
+    final end = _base;
     final len = reduceByOffset(end, _pos);
     final tierKey = const ['tierBasic', 'tierStandard', 'tierAdvanced'][s.tier];
     return LessonScaffold(
@@ -275,17 +273,6 @@ class _T3GaugePageState extends State<T3GaugePage> {
                     onChanged: _solved
                         ? null
                         : (x) => setState(() => _base = x),
-                  ),
-                  Text(d.text('estimateLabel', {'est': _estimate})),
-                  Slider(
-                    key: const Key('t3-est'),
-                    value: _estimate.toDouble(),
-                    min: 0,
-                    max: 9,
-                    divisions: 9,
-                    onChanged: _solved
-                        ? null
-                        : (x) => setState(() => _estimate = x.round()),
                   ),
                   Text(
                     d.text('readout', {
