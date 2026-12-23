@@ -96,7 +96,7 @@
    },
    "options": [
     {
-     "text": "Nice to meet you, too."
+     "text": "Nice to meet you too."
     },
     {
      "text": "Bye, too."
@@ -110,7 +110,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "别人说 Nice to meet you.，你说 Nice to meet you, too. 回应。"
+    "text": "别人说 Nice to meet you.，你说 Nice to meet you too. 回应。"
    },
    "source": {
     "origin": "original",

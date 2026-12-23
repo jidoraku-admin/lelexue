@@ -19,7 +19,7 @@ const Map<String, String> _sentenceZh = {
   'Hello!': '你好！',
   "What's your name?": '你叫什么名字？',
   'Nice to meet you.': '很高兴认识你。',
-  'Nice to meet you, too.': '我也很高兴认识你。',
+  'Nice to meet you too.': '我也很高兴认识你。',
 };
 
 /// 由单元数据（words、sentences）和语音索引构建可听写条目。
