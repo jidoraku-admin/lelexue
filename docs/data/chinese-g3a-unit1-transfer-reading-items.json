@@ -3,8 +3,8 @@
     "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
     "subject": "chinese",
     "unit": "第 1 单元（统编版三年级上册）举一反三与阅读选择，CH-11-b6",
-    "source": "由 chinese-unit1.json 的 stepTransfer 6 题与 stepD_reading 3 题逐题转换，句子、选项、答案不变；举一反三空缺保持「___」",
-    "note": "原创题目，不含课文原文（0003）；status=draft，发布需真人审核记录（question-model §4）；知识点 k051–k056（举一反三）、k061–k063（阅读），一题一码；课次与短文放 params"
+    "source": "由 chinese-unit1.json 的 stepTransfer 6 题与 stepD_reading 6 题（CH-102 增 3 道要素练习）逐题转换，句子、选项、答案不变；举一反三空缺保持「___」",
+    "note": "原创题目，不含课文原文（0003）；status=draft，发布需真人审核记录（question-model §4）；知识点 k051–k056（举一反三）、k061–k066（阅读），一题一码；课次与短文放 params"
   },
   "items": [
     {
@@ -1573,6 +1573,141 @@
       },
       "explanation": {
         "text": "风吹树叶沙沙响，像在问好，所以作者说“在和大家打招呼”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "语文对话原创短文，不复制课文原文（0003）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i604",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k064"
+      ],
+      "itemType": "chinese.reading_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪一句让你觉得最有新鲜感？"
+      },
+      "options": [
+        {
+          "text": "树叶沙沙作响，仿佛在和大家打招呼"
+        },
+        {
+          "text": "树叶是绿色的"
+        },
+        {
+          "text": "树上有很多叶子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "passage": "校园里有一棵大树，枝叶像一把绿伞。清晨，同学们踩着露水走进校园，先在树下读书，再去教室。午后，风轻轻吹过，树叶沙沙作响，仿佛在和大家打招呼。",
+        "hint": "回到短文里找一找答案。"
+      },
+      "explanation": {
+        "text": "答案：树叶沙沙作响，仿佛在和大家打招呼。对照语文要素回到短文里找一找。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "语文对话原创短文，不复制课文原文（0003）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i605",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k065"
+      ],
+      "itemType": "chinese.reading_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“枝叶像一把绿伞”把什么比作了什么？"
+      },
+      "options": [
+        {
+          "text": "把绿伞比作枝叶"
+        },
+        {
+          "text": "把枝叶比作绿伞"
+        },
+        {
+          "text": "把大树比作房子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "passage": "校园里有一棵大树，枝叶像一把绿伞。清晨，同学们踩着露水走进校园，先在树下读书，再去教室。午后，风轻轻吹过，树叶沙沙作响，仿佛在和大家打招呼。",
+        "hint": "回到短文里找一找答案。"
+      },
+      "explanation": {
+        "text": "答案：把枝叶比作绿伞。对照语文要素回到短文里找一找。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "语文对话原创短文，不复制课文原文（0003）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i606",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k066"
+      ],
+      "itemType": "chinese.reading_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "读到有新鲜感的词句时，下面哪种做法最好？"
+      },
+      "options": [
+        {
+          "text": "读过就忘"
+        },
+        {
+          "text": "跳过不读"
+        },
+        {
+          "text": "画下来，想一想为什么新鲜，再和同学交流"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "passage": "校园里有一棵大树，枝叶像一把绿伞。清晨，同学们踩着露水走进校园，先在树下读书，再去教室。午后，风轻轻吹过，树叶沙沙作响，仿佛在和大家打招呼。",
+        "hint": "回到短文里找一找答案。"
+      },
+      "explanation": {
+        "text": "答案：画下来，想一想为什么新鲜，再和同学交流。对照语文要素回到短文里找一找。"
       },
       "source": {
         "origin": "original",

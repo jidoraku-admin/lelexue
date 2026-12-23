@@ -16,5 +16,7 @@ void main() {
       expect(p.options.length, greaterThanOrEqualTo(2));
       expect(dosage.hasMatch(p.setup + p.explain), isFalse);
     }
+    expect(set.matches.length, 1);
+    expect(set.matches.single.lefts.length, 3);
   });
 }

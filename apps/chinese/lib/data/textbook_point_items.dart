@@ -95,6 +95,38 @@ List<TextbookPointGroup> parseTextbookPointItems(Map<String, dynamic> data) {
   return out;
 }
 
+/// CH-101：语文园地、习作、口语交际自测题的资源键（第 [unit] 单元一个文件）。
+List<String> gardenAssetKeys(
+  int unit, {
+  String edition = defaultChineseEdition,
+  String volume = defaultChineseVolume,
+}) => chineseAssetKeys(
+  'chinese-garden-unit$unit.json',
+  edition: edition,
+  volume: volume,
+);
+
+/// 读取第 1–8 单元园地类题组；缺文件或坏文件跳过，不抛错。
+Future<List<TextbookPointGroup>> loadGardenItems(
+  AssetBundle bundle, {
+  String edition = defaultChineseEdition,
+  String volume = defaultChineseVolume,
+}) async {
+  final out = <TextbookPointGroup>[];
+  for (var u = 1; u <= 8; u++) {
+    for (final key in gardenAssetKeys(u, edition: edition, volume: volume)) {
+      try {
+        final text = await bundle.loadString(key);
+        out.addAll(
+          parseTextbookPointItems(jsonDecode(text) as Map<String, dynamic>),
+        );
+        break;
+      } catch (_) {}
+    }
+  }
+  return out;
+}
+
 /// 从资源包读取。
 Future<List<TextbookPointGroup>> loadTextbookPointItems(
   AssetBundle bundle, {

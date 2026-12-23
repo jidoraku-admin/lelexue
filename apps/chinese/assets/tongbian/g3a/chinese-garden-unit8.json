@@ -1,0 +1,123 @@
+{
+ "source": "CH-101 第 8 单元语文园地各栏、习作、口语交际的自测题（题为语文对话原创，只考任务要求与方法，不含课文原文，0003、0012；不收集作文、不做 AI 批改，0039 裁-6）；依据 docs/planning/textbook-alignment/coverage-recount-2026-12-23/chinese.md 2.3。",
+ "authored_by": "ai",
+ "item": "CH-101",
+ "groups": [
+  {
+   "id": "garden8-silent",
+   "unit": 8,
+   "page": "P107–108",
+   "point": "园地八·默读的做法",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden8-silent-1",
+     "q": "默读时，下面哪种做法是对的？",
+     "options": [
+      "不出声、不指读，边读边想",
+      "大声读出来",
+      "用手指着一个字一个字读"
+     ],
+     "answer": "不出声、不指读，边读边想"
+    },
+    {
+     "id": "garden8-silent-2",
+     "q": "默读的好处是？",
+     "options": [
+      "读得快，也便于思考",
+      "不需要看书",
+      "可以随便翻页"
+     ],
+     "answer": "读得快，也便于思考"
+    }
+   ]
+  },
+  {
+   "id": "garden8-list",
+   "unit": 8,
+   "page": "P107–108",
+   "point": "园地八·列清单",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden8-list-1",
+     "q": "列清单时，应该？",
+     "options": [
+      "把要做的事或要带的物品一项一项写下来",
+      "把所有内容写成一大段",
+      "只写一个词"
+     ],
+     "answer": "把要做的事或要带的物品一项一项写下来"
+    },
+    {
+     "id": "garden8-list-2",
+     "q": "清单的好处是？",
+     "options": [
+      "条理清楚，不容易遗漏",
+      "字数最多",
+      "不用检查"
+     ],
+     "answer": "条理清楚，不容易遗漏"
+    }
+   ]
+  },
+  {
+   "id": "composition8",
+   "unit": 8,
+   "page": "P106",
+   "point": "习作八·那次经历真难忘",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "composition8-1",
+     "q": "写难忘的经历，要把什么写清？",
+     "options": [
+      "事情的经过",
+      "天气预报",
+      "作者简介"
+     ],
+     "answer": "事情的经过"
+    },
+    {
+     "id": "composition8-2",
+     "q": "写完后检查标点，应该注意？",
+     "options": [
+      "每句话末尾用对标点",
+      "全文不用标点",
+      "只用逗号"
+     ],
+     "answer": "每句话末尾用对标点"
+    }
+   ]
+  },
+  {
+   "id": "speak8",
+   "unit": 8,
+   "page": "P105",
+   "point": "口语交际八·请教",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "speak8-1",
+     "q": "向别人请教，应该？",
+     "options": [
+      "有礼貌，说清想请教的问题",
+      "直接命令对方",
+      "不说话"
+     ],
+     "answer": "有礼貌，说清想请教的问题"
+    },
+    {
+     "id": "speak8-2",
+     "q": "没听清对方的回答，应该？",
+     "options": [
+      "及时有礼貌地追问",
+      "假装听懂",
+      "走开"
+     ],
+     "answer": "及时有礼貌地追问"
+    }
+   ]
+  }
+ ]
+}

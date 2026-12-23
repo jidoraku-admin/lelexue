@@ -466,6 +466,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ).then((g) {
       if (mounted) setState(() => _pointGroups = g);
     }, onError: (_) {});
+    loadGardenItems(
+      rootBundle,
+      edition: widget.edition,
+      volume: widget.volume,
+    ).then((g) {
+      if (mounted && g.isNotEmpty) {
+        setState(() => _pointGroups = [..._pointGroups, ...g]);
+      }
+    }, onError: (_) {});
     loadAfterClassItems(
       rootBundle,
       edition: widget.edition,
