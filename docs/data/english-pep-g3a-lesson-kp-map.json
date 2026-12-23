@@ -170,6 +170,12 @@
         "Bye"
        ],
        "study": {
+        "Listen!": [
+         "u1-d"
+        ],
+        "Smile!": [
+         "u1-d"
+        ],
         "Bye": [
          "u1-a",
          "u1-b",
@@ -177,13 +183,19 @@
         ]
        },
        "practice": {
+        "Listen!": [
+         "english.g3.pep.u01.ch031"
+        ],
+        "Smile!": [
+         "english.g3.pep.u01.ch032"
+        ],
         "Bye": [
          "english.g3.pep.u01.ch001",
          "english.g3.pep.u01.ch002",
          "english.g3.pep.u01.ch004"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       },
       {
        "id": "en.g3a.u01.a.listen-do-cmds",
@@ -307,10 +319,12 @@
        "study": {
         "smile": [
          "u1-c",
+         "u1-d",
          "u1-e"
         ],
         "listen": [
          "u1-c",
+         "u1-d",
          "u1-e"
         ],
         "help": [
@@ -561,8 +575,8 @@
         ],
         "mum": [
          "english.g3.pep.u02.ch001",
-         "english.g3.pep.u02.jp001",
-         "english.g3.pep.u02.jp002"
+         "english.g3.pep.u02.cd002",
+         "english.g3.pep.u02.jp001"
         ],
         "dad": [
          "english.g3.pep.u02.ch002",
@@ -1267,7 +1281,8 @@
         ],
         "zoo": [
          "english.g3.pep.u03.ch017",
-         "english.g3.pep.u03.ch033"
+         "english.g3.pep.u03.ch033",
+         "english.g3.pep.u03.ch036"
         ],
         "Miss White": [
          "english.g3.pep.u03.ch033",
@@ -1340,6 +1355,9 @@
         "small": [
          "u3-b",
          "u3-d"
+        ],
+        "animal": [
+         "u3-b"
         ]
        },
        "practice": {

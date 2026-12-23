@@ -1174,6 +1174,84 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u01.ch031",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "听到 Listen! 应该怎么做？"
+   },
+   "options": [
+    {
+     "text": "安静地听"
+    },
+    {
+     "text": "笑一笑"
+    },
+    {
+     "text": "挥挥手"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Listen! 是“听！”，要安静地听。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据教材 p5 Listen and do 应答词（EN-T-335）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.ch032",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "听到 Smile! 应该怎么做？"
+   },
+   "options": [
+    {
+     "text": "笑一笑"
+    },
+    {
+     "text": "安静地听"
+    },
+    {
+     "text": "指耳朵"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Smile! 是“笑一笑！”，露出笑脸。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据教材 p5 Listen and do 应答词（EN-T-335）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }
