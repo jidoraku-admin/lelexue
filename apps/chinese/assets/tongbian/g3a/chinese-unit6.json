@@ -663,77 +663,77 @@
       {
         "id": "sf3",
         "lesson": 16,
-        "sentence": "他一点也不勤快，是个很___的孩子。",
+        "sentence": "山坡上有一块大___，小朋友爬上去望远。",
         "options": [
-          "懒惰",
-          "勇敢",
-          "大方"
+          "岩石",
+          "汽笛",
+          "渔民"
         ],
         "answerIndex": 0
       },
       {
         "id": "sf4",
         "lesson": 16,
-        "sentence": "海水很清，浅的地方能一直看到___。",
+        "sentence": "农民给菜地施了___，蔬菜长得又绿又壮。",
         "options": [
-          "海底",
-          "天空",
-          "屋顶"
+          "贝壳",
+          "肥料",
+          "汽笛"
         ],
-        "answerIndex": 0
+        "answerIndex": 1
       },
       {
         "id": "sf5",
         "lesson": 17,
-        "sentence": "孩子们在___上堆沙堡，玩得很开心。",
+        "sentence": "孩子们在海边捡到了许多漂亮的___。",
         "options": [
-          "海滩",
-          "雪山",
-          "厨房"
+          "鹿角",
+          "肥料",
+          "贝壳"
         ],
-        "answerIndex": 0
+        "answerIndex": 2
       },
       {
         "id": "sf6",
         "lesson": 17,
-        "sentence": "他举起___，向远处的同学挥了挥。",
+        "sentence": "天刚亮，___就驾着机帆船出海了。",
         "options": [
-          "手臂",
-          "眼睛",
-          "牙齿"
+          "渔民",
+          "皮球",
+          "条纹"
         ],
         "answerIndex": 0
       },
       {
         "id": "sf7",
         "lesson": 17,
-        "sentence": "打扫教室时，大家先把灰尘___干净。",
+        "sentence": "不管大家怎么叫他，他都不___。",
         "options": [
-          "除掉",
-          "放下",
-          "带走"
+          "发展",
+          "理睬",
+          "散发"
         ],
-        "answerIndex": 0
+        "answerIndex": 1
       },
       {
         "id": "sf8",
         "lesson": 18,
-        "sentence": "春天到了，河面上的冰雪慢慢___化。",
+        "sentence": "穿上新校服，小明___特别精神。",
         "options": [
-          "融",
-          "凝",
-          "冻"
+          "打扫",
+          "捕捉",
+          "显得"
         ],
-        "answerIndex": 0
+        "answerIndex": 2
       },
       {
         "id": "sf9",
         "lesson": 18,
-        "sentence": "看到孩子取得了好成绩，爸爸感到十分___。",
+        "sentence": "猫悄悄靠近，想___那只小老鼠。",
         "options": [
-          "欣慰",
-          "生气",
-          "害怕"
+          "捕捉",
+          "照射",
+          "显得"
         ],
         "answerIndex": 0
       },
