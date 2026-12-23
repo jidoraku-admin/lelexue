@@ -29,3 +29,42 @@ ShuffledOptions shuffleOptions(
     for (final i in order) options[i],
   ], order.indexOf(answerIndex));
 }
+
+/// 均衡放置：正确项放在 [slot] % 选项数 的位置，其余选项按 [id] 固定种子洗牌。
+/// 用于选项少、样本小的场景（如学页小检查），保证位置分布不偏。
+ShuffledOptions placeOptions(
+  String id,
+  List<String> options,
+  int answerIndex,
+  int slot,
+) {
+  final others = <String>[
+    for (var i = 0; i < options.length; i++)
+      if (i != answerIndex) options[i],
+  ]..shuffle(Random(_seedOf(id)));
+  final at = slot % options.length;
+  return ShuffledOptions([
+    ...others.take(at),
+    options[answerIndex],
+    ...others.skip(at),
+  ], at);
+}
+
+/// 位置均衡器：按已放置次数挑最少的位置（并列从偏移起点算），使正确项位置分布尽量均匀。
+class SlotBalancer {
+  SlotBalancer([this.offset = 0]);
+
+  /// 并列时的起点偏移（如单元号），避免各单元都从第 1 项开始。
+  final int offset;
+  final List<int> _used = [0, 0, 0, 0, 0, 0];
+
+  int next(int optionCount) {
+    var best = offset % optionCount;
+    for (var k = 1; k < optionCount; k++) {
+      final i = (offset + k) % optionCount;
+      if (_used[i] < _used[best]) best = i;
+    }
+    _used[best]++;
+    return best;
+  }
+}
