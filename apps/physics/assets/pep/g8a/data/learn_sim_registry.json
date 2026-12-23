@@ -58,7 +58,7 @@
   },
   {
    "simId": "ch02_vibration",
-   "pageKind": "static_note",
+   "pageKind": "ch02_vibration",
    "dataFile": "-",
    "placeholder": false,
    "hintKey": "ch02_vibration"
