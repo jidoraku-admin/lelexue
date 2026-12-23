@@ -454,6 +454,303 @@
           "罗"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "tr7",
+        "lesson": 11,
+        "sentence": "爷爷腰间挂着一个红色的酒___。",
+        "options": [
+          "葫芦",
+          "糊涂",
+          "胡同"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr8",
+        "lesson": 11,
+        "sentence": "这道题我做___了，要改正过来。",
+        "options": [
+          "措",
+          "错",
+          "借"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr9",
+        "lesson": 11,
+        "sentence": "这是一种很___通的小花，路边到处都有。",
+        "options": [
+          "晋",
+          "着",
+          "普"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr10",
+        "lesson": 11,
+        "sentence": "北京的故___是游客最爱去的地方之一。",
+        "options": [
+          "宫",
+          "官",
+          "管"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr11",
+        "lesson": 11,
+        "sentence": "他___动脑筋，所以进步很快。",
+        "options": [
+          "啃",
+          "肯",
+          "垦"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr12",
+        "lesson": 11,
+        "sentence": "天气变冷，出门要当心别感___。",
+        "options": [
+          "帽",
+          "胃",
+          "冒"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr13",
+        "lesson": 11,
+        "sentence": "这种新___的书包很受同学们喜欢。",
+        "options": [
+          "式",
+          "试",
+          "拭"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr14",
+        "lesson": 11,
+        "sentence": "看到小猫受伤了，大家都很同___它。",
+        "options": [
+          "邻",
+          "怜",
+          "伶"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr15",
+        "lesson": 12,
+        "sentence": "暑假里，我们一家人外出___行。",
+        "options": [
+          "族",
+          "施",
+          "旅"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr16",
+        "lesson": 12,
+        "sentence": "这个办法不行，我们___想一个吧。",
+        "options": [
+          "另",
+          "令",
+          "零"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr17",
+        "lesson": 12,
+        "sentence": "小鸟的眼___又黑又亮。",
+        "options": [
+          "晴",
+          "睛",
+          "清"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr18",
+        "lesson": 12,
+        "sentence": "他跑得很快，一会儿就赶___了前面的同学。",
+        "options": [
+          "汲",
+          "级",
+          "及"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr19",
+        "lesson": 12,
+        "sentence": "风很大，把地上的落叶___了起来。",
+        "options": [
+          "卷",
+          "眷",
+          "拳"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr20",
+        "lesson": 12,
+        "sentence": "落水的孩子被路过的叔叔___了上来。",
+        "options": [
+          "求",
+          "救",
+          "球"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr21",
+        "lesson": 12,
+        "sentence": "遇到危险时，要先保护好自己的生___。",
+        "options": [
+          "令",
+          "今",
+          "命"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr22",
+        "lesson": 12,
+        "sentence": "小狗摇着___巴跑了过来。",
+        "options": [
+          "尾",
+          "屋",
+          "居"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr23",
+        "lesson": 12,
+        "sentence": "吃得太急，他的___有些不舒服。",
+        "options": [
+          "谓",
+          "胃",
+          "渭"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr24",
+        "lesson": 12,
+        "sentence": "班长___着大家排好队。",
+        "options": [
+          "馆",
+          "官",
+          "管"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr25",
+        "lesson": 12,
+        "sentence": "我___好在门口遇见了他。",
+        "options": [
+          "刚",
+          "纲",
+          "岗"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr26",
+        "lesson": 12,
+        "sentence": "小猫一口___住了线团。",
+        "options": [
+          "交",
+          "咬",
+          "校"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr27",
+        "lesson": 12,
+        "sentence": "他向学校___请参加合唱队。",
+        "options": [
+          "伸",
+          "神",
+          "申"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr28",
+        "lesson": 12,
+        "sentence": "请你给大家___绍一下自己。",
+        "options": [
+          "介",
+          "界",
+          "价"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr29",
+        "lesson": 12,
+        "sentence": "老师给我们介___了一位著名的科学家。",
+        "options": [
+          "招",
+          "绍",
+          "昭"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr30",
+        "lesson": 12,
+        "sentence": "这个小组的___旨是帮助有困难的同学。",
+        "options": [
+          "综",
+          "棕",
+          "宗"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr31",
+        "lesson": 12,
+        "sentence": "这篇短文的主___很明确。",
+        "options": [
+          "旨",
+          "指",
+          "脂"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr32",
+        "lesson": 12,
+        "sentence": "这张桌子太大，___了不少地方。",
+        "options": [
+          "沾",
+          "占",
+          "站"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr33",
+        "lesson": 12,
+        "sentence": "运动了一整天，他觉得很疲___。",
+        "options": [
+          "泛",
+          "之",
+          "乏"
+        ],
+        "answerIndex": 2
       }
     ]
   },
