@@ -1,4 +1,5 @@
 // PH-IN-62：选项排布——学页、复习、boss、选择关答案位置打散，位置占比不超 50%。
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -6,6 +7,7 @@ import 'package:lelexue_physics/data/choice_level.dart';
 import 'package:lelexue_physics/data/option_shuffle.dart';
 import 'package:lelexue_physics/data/question_bank.dart';
 import 'package:lelexue_physics/learn/learn_data.dart';
+import 'package:lelexue_physics/templates/exam_hall/exam_logic.dart';
 
 void _expectSpread(String name, List<int> positions) {
   if (positions.length < 6) return;
@@ -14,8 +16,11 @@ void _expectSpread(String name, List<int> positions) {
     counts[p] = (counts[p] ?? 0) + 1;
   }
   for (final e in counts.entries) {
-    expect(e.value / positions.length, lessThanOrEqualTo(0.5),
-        reason: '$name：第 ${e.key + 1} 项占 ${e.value}/${positions.length}');
+    expect(
+      e.value / positions.length,
+      lessThanOrEqualTo(0.5),
+      reason: '$name：第 ${e.key + 1} 项占 ${e.value}/${positions.length}',
+    );
   }
 }
 
@@ -67,20 +72,34 @@ void main() {
 
   test('选择关：按章汇总答案位置占比不超 50%，且解析稳定', () {
     const loader = ChoiceLevelLoader();
-    final index =
-        loader.parseIndex(File('$dir/data/levels.json').readAsStringSync());
+    final index = loader.parseIndex(
+      File('$dir/data/levels.json').readAsStringSync(),
+    );
     final byChapter = <String, List<int>>{};
     for (final e in index) {
       final src = File(e.asset).readAsStringSync();
       final l1 = loader.parseLevel(src);
       final l2 = loader.parseLevel(src);
-      expect([for (final q in l1.questions) q.correctIndex],
-          [for (final q in l2.questions) q.correctIndex]);
+      expect(
+        [for (final q in l1.questions) q.correctIndex],
+        [for (final q in l2.questions) q.correctIndex],
+      );
       byChapter.putIfAbsent(e.id.substring(0, 4), () => []).addAll([
         for (final q in l1.questions)
           if (q.options.length >= 3) q.correctIndex,
       ]);
     }
     byChapter.forEach(_expectSpread);
+  });
+
+  test('考场题解析：答案位置占比不超 50%，且解析稳定', () {
+    final raw = jsonDecode(File('$dir/data/ch01-boss.json').readAsStringSync());
+    final a = parseExamQuestions(raw, 8);
+    final b = parseExamQuestions(raw, 8);
+    expect(
+      [for (final q in a) q.correctIndex],
+      [for (final q in b) q.correctIndex],
+    );
+    _expectSpread('exam ch01-boss', [for (final q in a) q.correctIndex]);
   });
 }
