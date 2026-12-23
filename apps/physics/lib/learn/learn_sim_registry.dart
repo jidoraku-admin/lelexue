@@ -20,6 +20,7 @@ import 'learn_sim_density.dart';
 import 'learn_sim_thermometer.dart';
 import 'learn_sim_vibration.dart';
 import 'learn_sim_dispersion.dart';
+import 'learn_sim_echo.dart';
 import '../ch06_density_observation.dart';
 import '../ch05_lens_image_observation.dart';
 import '../ch04_reflection_observation_page.dart';
@@ -32,6 +33,7 @@ const Set<String> kLearnSimPageKinds = {
   'ch02_pitch',
   'ch02_vibration',
   'ch02_workshop',
+  'ch02_echo',
   'ch03_melting',
   'ch03_boiling',
   'ch03_workshop',
@@ -54,6 +56,7 @@ const Set<String> kLearnSimImplemented = {
   'ch01_observation',
   'ch02_pitch',
   'ch02_vibration',
+  'ch02_echo',
   'ch03_melting',
   'ch03_boiling',
   'ch03_thermometer',
@@ -223,6 +226,8 @@ class _LearnSimLoader extends StatelessWidget {
                 )
               : e.pageKind == 'ch02_vibration'
               ? LearnVibrationSim(hint: reg.texts[e.hintKey] ?? '')
+              : e.pageKind == 'ch02_echo'
+              ? LearnEchoSim(hint: reg.texts[e.hintKey] ?? '')
               : e.pageKind == 'ch04_dispersion'
               ? LearnDispersionSim(hint: reg.texts[e.hintKey] ?? '')
               : e.pageKind == 'ch03_thermometer'

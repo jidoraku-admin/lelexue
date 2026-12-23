@@ -236,19 +236,19 @@
       {
         "id": "t-ne",
         "char": "呢",
-        "radical": "口",
+        "radical": "生字",
         "lesson": 21
       },
       {
         "id": "t-nan",
         "char": "喃",
-        "radical": "口",
+        "radical": "生字",
         "lesson": 21
       },
       {
         "id": "t-ming",
         "char": "鸣",
-        "radical": "口",
+        "radical": "生字",
         "lesson": 21
       }
     ],
@@ -256,29 +256,29 @@
       {
         "id": "d-tai",
         "char": "苔",
-        "radical": "艹",
+        "radical": "他课字",
         "lesson": 20
       },
       {
         "id": "d-mo",
         "char": "抹",
-        "radical": "扌",
+        "radical": "他课字",
         "lesson": 20
       },
       {
         "id": "d-tang",
         "char": "塘",
-        "radical": "土",
+        "radical": "他课字",
         "lesson": 21
       },
       {
         "id": "d-luo",
         "char": "笋",
-        "radical": "⺮",
+        "radical": "他课字",
         "lesson": 22
       }
     ],
-    "question": "选出偏旁为「口」的字",
+    "question": "选出本课要认的字（生字表里的字）",
     "lessonGroups": [
       {
         "lesson": 20,
