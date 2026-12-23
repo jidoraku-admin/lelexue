@@ -80,11 +80,11 @@
       ]
     },
     {
-      "pattern": "Nice to meet you. / Nice to meet you, too.",
+      "pattern": "Nice to meet you. / Nice to meet you too.",
       "usage": "第一次见面说 Nice to meet you，对方回答时加上 too。",
       "examples": [
         "Nice to meet you, Amy.",
-        "Nice to meet you, too."
+        "Nice to meet you too."
       ]
     },
     {
@@ -126,7 +126,7 @@
       "point": "初次见面问候",
       "explanation": "Nice to meet you 回答时加 too。",
       "patterns": [
-        "Nice to meet you. / Nice to meet you, too."
+        "Nice to meet you. / Nice to meet you too."
       ]
     },
     {

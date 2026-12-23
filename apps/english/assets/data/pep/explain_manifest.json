@@ -43,7 +43,7 @@
     "english.g3.pep.u01.k003"
    ],
    "script": {
-    "what": "初次见面说 Nice to meet you.，对方回 Nice to meet you, too.",
+    "what": "初次见面说 Nice to meet you.，对方回 Nice to meet you too.",
     "why": "第一次认识新朋友，说「很高兴认识你」是礼貌；对方回 too 表示「我也是」。",
     "demo": "同一个场景，早晨与晚上见同学，各说什么（片 V1）。"
    },
