@@ -2798,8 +2798,11 @@
     },
     {
      "textbook": "读描写声音的词语",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "u7-l21#word",
+      "unit7.stepSentenceFill.sfw21_1-sfw21_12"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "阅读链接",
