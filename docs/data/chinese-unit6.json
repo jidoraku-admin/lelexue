@@ -1131,6 +1131,61 @@
           "桌"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "tr35",
+        "lesson": 16,
+        "sentence": "这块蛋糕太薄，再切___一点吧。",
+        "options": [
+          "厚",
+          "后",
+          "候"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr36",
+        "lesson": 17,
+        "sentence": "夏天，我们去海___浴场游泳。",
+        "options": [
+          "滨",
+          "宾",
+          "傧"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr37",
+        "lesson": 17,
+        "sentence": "一艘小船扬起白色的___，向远方驶去。",
+        "options": [
+          "帆",
+          "凡",
+          "矾"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr38",
+        "lesson": 17,
+        "sentence": "爷爷是个___夫，每天出海打鱼。",
+        "options": [
+          "渔",
+          "鱼",
+          "鲁"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr39",
+        "lesson": 17,
+        "sentence": "我向他打招呼，他却不理___。",
+        "options": [
+          "睬",
+          "踩",
+          "彩"
+        ],
+        "answerIndex": 0
       }
     ]
   },
