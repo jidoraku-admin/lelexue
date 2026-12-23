@@ -25,9 +25,9 @@
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
-            "prompt": "别人问 What's your name? 你叫灯灯，应该答？",
+            "prompt": "别人问 What's your name? 你叫 Mike，应该答？",
             "options": [
-              "I'm Dengdeng.",
+              "I'm Mike.",
               "Bye!",
               "Nice to meet you."
             ],
