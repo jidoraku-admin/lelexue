@@ -2,7 +2,7 @@
   "textbook": "人教版九年级化学上册",
   "page_note": "教材印刷页码；阅读器页码=印刷页码+7",
   "source": "docs/planning/textbook-alignment/chemistry.md",
-  "kp_count": 191,
+  "kp_count": 192,
   "experiments": [
     {
       "kp": "KP-004",
@@ -1681,6 +1681,22 @@
             "quiz:lq-u03-l1-24",
             "quiz:lq-u03-l1-28",
             "quiz:lq-u03-l1-22"
+          ]
+        },
+        {
+          "id": "KP-192",
+          "page": 61,
+          "text": "科学·技术·社会：分子探针识别特定分子，用于医学与科学研究",
+          "product": {
+            "learn": true,
+            "quiz": true,
+            "game": false,
+            "explain": false
+          },
+          "content_ids": [
+            "learn:u03.l1#6",
+            "quiz:lq-u03-l1-30",
+            "quiz:lq-u03-l1-31"
           ]
         }
       ]
