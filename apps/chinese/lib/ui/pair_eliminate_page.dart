@@ -82,7 +82,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
     } else {
       final c = widget.fallingConfig!;
       _cards = [...c.targets, ...c.distractors];
-      _feedback = '点一个目标字，同偏旁的字会一起消除';
+      _feedback = '点一个目标字，同一组的字会一起消除';
     }
   }
 
@@ -152,7 +152,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
       setState(() {
         _streak.miss();
         _bounce = true;
-        _feedback = '「${item.prompt}」偏旁不一样，再看看';
+        _feedback = '「${item.prompt}」不在这一组，再看看';
       });
       return;
     }
@@ -166,7 +166,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
       _streak.hit();
       _bounce = false;
       _glow = group;
-      _feedback = _streak.decorate('同偏旁的字一起亮了');
+      _feedback = _streak.decorate('同一组的字一起亮了');
     });
     // 发光一瞬后连消。
     Future<void>.delayed(const Duration(milliseconds: 350), () {
