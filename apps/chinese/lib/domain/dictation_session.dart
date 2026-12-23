@@ -41,6 +41,7 @@ class DictationSession {
 
   /// 本组字数（重听不增加）。
   int get total => _queue.length - _replayed.length;
+
   /// 当前是第几个（从 0 起，含末尾重听）。
   int get index => _index;
   bool get isFinished => _index >= _queue.length;

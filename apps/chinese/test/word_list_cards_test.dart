@@ -14,9 +14,7 @@ void main() {
   final words = (plan['lessons'] as Map).cast<String, dynamic>();
 
   test('词语表 250 词，略读课与古诗课无词语', () {
-    final all = [
-      for (final v in words.values) ...(v as List).cast<String>(),
-    ];
+    final all = [for (final v in words.values) ...(v as List).cast<String>()];
     expect(all.length, 250);
     for (final k in ['3', '4', '7', '9', '10', '13', '19', '20', '23', '26']) {
       expect(words.containsKey(k), isFalse, reason: '第 $k 课');

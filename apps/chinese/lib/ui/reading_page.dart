@@ -116,8 +116,7 @@ class _ReadingPageState extends State<ReadingPage> {
       phase: 1,
       step: _session.solvedCount,
       total: _session.total,
-      onClose:
-          widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
+      onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
       feedback: sheet,
       body: ListView(
         children: [
