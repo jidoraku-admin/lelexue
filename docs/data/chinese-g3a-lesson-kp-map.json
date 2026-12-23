@@ -424,7 +424,8 @@
     ],
     "explainClipIds": [
      "ch.explain.u1-l1.A",
-     "ch.explain.u1.C"
+     "ch.explain.u1.C",
+     "ch.explain.u1.D"
     ]
    },
    "gaps": {
@@ -525,7 +526,8 @@
     ],
     "explainClipIds": [
      "ch.explain.u1-l2.A",
-     "ch.explain.u1.C"
+     "ch.explain.u1.C",
+     "ch.explain.u1.D"
     ]
    },
    "gaps": {
@@ -589,7 +591,8 @@
     ],
     "explainClipIds": [
      "ch.explain.u1-l3.A",
-     "ch.explain.u1.C"
+     "ch.explain.u1.C",
+     "ch.explain.u1.D"
     ]
    },
    "gaps": {
@@ -631,7 +634,12 @@
     "dictationWriteChars": "庭相未寒径斜枫霜挑深落",
     "matchIds": [
      "ting",
-     "xie"
+     "xie",
+     "cz4-未",
+     "cz4-磨",
+     "cz4-萧",
+     "cz4-挑",
+     "cz4-促"
     ],
     "radicalIds": [
      "c-start-tiao",
@@ -651,7 +659,14 @@
     "sentenceFillIds": [
      "sf1",
      "sf2",
-     "sf3"
+     "sf3",
+     "sfx1",
+     "sfx2",
+     "sfx3",
+     "sfx4",
+     "sfx5",
+     "sfx6",
+     "sfx7"
     ],
     "transferIds": [
      "tr6",
@@ -662,11 +677,18 @@
      "tr12",
      "tr13",
      "tr14",
-     "tr15"
+     "tr15",
+     "tr26",
+     "tr32",
+     "tr33",
+     "tr34",
+     "tr35",
+     "tr36"
     ],
     "explainClipIds": [
      "ch.explain.u2-l4.A",
-     "ch.explain.u2.C"
+     "ch.explain.u2.C",
+     "ch.explain.u2.D"
     ]
    },
    "gaps": {
@@ -735,7 +757,11 @@
     "dictationWriteChars": "朗晶珠粘印案展列规则凌乱",
     "matchIds": [
      "yin",
-     "ling"
+     "ling",
+     "cz5-粘",
+     "cz5-列",
+     "cz5-增",
+     "cz5-棕"
     ],
     "radicalIds": [
      "c-zong",
@@ -753,7 +779,13 @@
     ],
     "sentenceFillIds": [
      "sf4",
-     "sf5"
+     "sf5",
+     "sfx8",
+     "sfx9",
+     "sfx10",
+     "sfx11",
+     "sfx12",
+     "sfx13"
     ],
     "transferIds": [
      "tr5",
@@ -761,11 +793,20 @@
      "tr16",
      "tr17",
      "tr18",
-     "tr19"
+     "tr19",
+     "tr27",
+     "tr28",
+     "tr37",
+     "tr38",
+     "tr39",
+     "tr40",
+     "tr41",
+     "tr42"
     ],
     "explainClipIds": [
      "ch.explain.u2-l5.A",
-     "ch.explain.u2.C"
+     "ch.explain.u2.C",
+     "ch.explain.u2.D"
     ]
    },
    "gaps": {
@@ -827,7 +868,17 @@
     "dictationWriteChars": "凉杏枚邮票爽挤争菊频勾挖油",
     "matchIds": [
      "you",
-     "shuang"
+     "shuang",
+     "cz6-钥",
+     "cz6-匙",
+     "cz6-缤",
+     "cz6-枚",
+     "cz6-橘",
+     "cz6-频",
+     "cz6-梨",
+     "cz6-勾",
+     "cz6-喇",
+     "cz6-叭"
     ],
     "radicalIds": [
      "c-mei",
@@ -851,7 +902,19 @@
     "sentenceFillIds": [
      "sf6",
      "sf7",
-     "sf8"
+     "sf8",
+     "sfx14",
+     "sfx15",
+     "sfx16",
+     "sfx17",
+     "sfx18",
+     "sfx19",
+     "sfx20",
+     "sfx21",
+     "sfx22",
+     "sfx23",
+     "sfx24",
+     "sfx25"
     ],
     "transferIds": [
      "tr1",
@@ -861,11 +924,20 @@
      "tr22",
      "tr23",
      "tr24",
-     "tr25"
+     "tr25",
+     "tr29",
+     "tr30",
+     "tr31",
+     "tr43",
+     "tr44",
+     "tr45",
+     "tr46",
+     "tr47"
     ],
     "explainClipIds": [
      "ch.explain.u2-l6.A",
-     "ch.explain.u2.C"
+     "ch.explain.u2.C",
+     "ch.explain.u2.D"
     ]
    },
    "gaps": {
@@ -897,7 +969,12 @@
     "dictationWriteChars": "",
     "matchIds": [
      "dou",
-     "kuo"
+     "kuo",
+     "cz7-振",
+     "cz7-韵",
+     "cz7-掠",
+     "cz7-吟",
+     "cz7-辽"
     ],
     "radicalIds": [
      "c-dou",
@@ -919,7 +996,14 @@
     ],
     "sentenceFillIds": [
      "sf9",
-     "sf10"
+     "sf10",
+     "sfx26",
+     "sfx27",
+     "sfx28",
+     "sfx29",
+     "sfx30",
+     "sfx31",
+     "sfx32"
     ],
     "transferIds": [
      "tr3",
@@ -927,7 +1011,8 @@
     ],
     "explainClipIds": [
      "ch.explain.u2-l7.A",
-     "ch.explain.u2.C"
+     "ch.explain.u2.C",
+     "ch.explain.u2.D"
     ]
    },
    "gaps": {
@@ -984,7 +1069,13 @@
     "dictationWriteChars": "屋板准备等暴哦钻爬漂晒",
     "matchIds": [
      "miao",
-     "feng"
+     "feng",
+     "cz8-眯",
+     "cz8-哦",
+     "cz8-孵",
+     "cz8-叽",
+     "cz8-偶",
+     "cz8-尔"
     ],
     "radicalIds": [
      "c-miao",
@@ -1003,7 +1094,15 @@
     "sentenceFillIds": [
      "sf1",
      "sf2",
-     "sf3"
+     "sf3",
+     "sfx1",
+     "sfx2",
+     "sfx3",
+     "sfx4",
+     "sfx5",
+     "sfx6",
+     "sfx7",
+     "sfx8"
     ],
     "transferIds": [
      "tr3",
@@ -1025,11 +1124,20 @@
      "tr22",
      "tr23",
      "tr24",
-     "tr25"
+     "tr25",
+     "tr26",
+     "tr27",
+     "tr28",
+     "tr29",
+     "tr30",
+     "tr31",
+     "tr32",
+     "tr33"
     ],
     "explainClipIds": [
      "ch.explain.u3-l8.A",
-     "ch.explain.u3.C"
+     "ch.explain.u3.C",
+     "ch.explain.u3.D"
     ]
    },
    "gaps": {
@@ -1072,7 +1180,16 @@
     "matchIds": [
      "hun",
      "tu",
-     "bei"
+     "bei",
+     "cz9-陶",
+     "cz9-适",
+     "cz9-谈",
+     "cz9-庆",
+     "cz9-典",
+     "cz9-括",
+     "cz9-史",
+     "cz9-持",
+     "cz9-官"
     ],
     "radicalIds": [
      "c-start-chi",
@@ -1096,7 +1213,20 @@
      "sf4",
      "sf5",
      "sf6",
-     "sf7"
+     "sf7",
+     "sfx9",
+     "sfx10",
+     "sfx11",
+     "sfx12",
+     "sfx13",
+     "sfx14",
+     "sfx15",
+     "sfx16",
+     "sfx17",
+     "sfx18",
+     "sfx19",
+     "sfx20",
+     "sfx21"
     ],
     "transferIds": [
      "tr4",
@@ -1104,7 +1234,8 @@
     ],
     "explainClipIds": [
      "ch.explain.u3-l9.A",
-     "ch.explain.u3.C"
+     "ch.explain.u3.C",
+     "ch.explain.u3.D"
     ]
    },
    "gaps": {
@@ -1147,7 +1278,18 @@
     "matchIds": [
      "qu",
      "fengc",
-     "wang"
+     "wang",
+     "cz10-陌",
+     "cz10-吗",
+     "cz10-讨",
+     "cz10-厌",
+     "cz10-访",
+     "cz10-记",
+     "cz10-忍",
+     "cz10-委",
+     "cz10-弹",
+     "cz10-局",
+     "cz10-搞"
     ],
     "radicalIds": [
      "c-gao",
@@ -1173,7 +1315,22 @@
     "sentenceFillIds": [
      "sf8",
      "sf9",
-     "sf10"
+     "sf10",
+     "sfx22",
+     "sfx23",
+     "sfx24",
+     "sfx25",
+     "sfx26",
+     "sfx27",
+     "sfx28",
+     "sfx29",
+     "sfx30",
+     "sfx31",
+     "sfx32",
+     "sfx33",
+     "sfx34",
+     "sfx35",
+     "sfx36"
     ],
     "transferIds": [
      "tr1",
@@ -1182,7 +1339,8 @@
     ],
     "explainClipIds": [
      "ch.explain.u3-l10.A",
-     "ch.explain.u3.C"
+     "ch.explain.u3.C",
+     "ch.explain.u3.D"
     ]
    },
    "gaps": {
@@ -1265,7 +1423,15 @@
     "dictationWriteChars": "葫芦错普宫肯冒式怜",
     "matchIds": [
      "jue",
-     "shou"
+     "shou",
+     "cz11-普",
+     "cz11-矩",
+     "cz11-丫",
+     "cz11-宫",
+     "cz11-希",
+     "cz11-联",
+     "cz11-葵",
+     "cz11-罢"
     ],
     "radicalIds": [
      "c-jue",
@@ -1286,7 +1452,17 @@
     "sentenceFillIds": [
      "sf1",
      "sf2",
-     "sf3"
+     "sf3",
+     "sfx1",
+     "sfx2",
+     "sfx3",
+     "sfx4",
+     "sfx5",
+     "sfx6",
+     "sfx7",
+     "sfx8",
+     "sfx9",
+     "sfx10"
     ],
     "transferIds": [
      "tr4",
@@ -1302,7 +1478,8 @@
     ],
     "explainClipIds": [
      "ch.explain.u4-l11.A",
-     "ch.explain.u4.C"
+     "ch.explain.u4.C",
+     "ch.explain.u4.D"
     ]
    },
    "gaps": {
@@ -1362,7 +1539,12 @@
     "matchIds": [
      "gu",
      "tun",
-     "wei"
+     "wei",
+     "cz12-及",
+     "cz12-碌",
+     "cz12-齿",
+     "cz12-嚼",
+     "cz12-咽"
     ],
     "radicalIds": [
      "c-start-yan",
@@ -1378,7 +1560,15 @@
      "sf4",
      "sf5",
      "sf6",
-     "sf7"
+     "sf7",
+     "sfx11",
+     "sfx12",
+     "sfx13",
+     "sfx14",
+     "sfx15",
+     "sfx16",
+     "sfx17",
+     "sfx18"
     ],
     "transferIds": [
      "tr3",
@@ -1401,11 +1591,17 @@
      "tr30",
      "tr31",
      "tr32",
-     "tr33"
+     "tr33",
+     "tr34",
+     "tr35",
+     "tr36",
+     "tr37",
+     "tr38"
     ],
     "explainClipIds": [
      "ch.explain.u4-l12.A",
-     "ch.explain.u4.C"
+     "ch.explain.u4.C",
+     "ch.explain.u4.D"
     ]
    },
    "gaps": {
@@ -1443,7 +1639,15 @@
     "matchIds": [
      "xuan",
      "kong",
-     "zha"
+     "zha",
+     "cz13-诱",
+     "cz13-毅",
+     "cz13-纪",
+     "cz13-性",
+     "cz13-犯",
+     "cz13-禁",
+     "cz13-旧",
+     "cz13-聚"
     ],
     "radicalIds": [
      "c-you",
@@ -1464,7 +1668,18 @@
     "sentenceFillIds": [
      "sf8",
      "sf9",
-     "sf10"
+     "sf10",
+     "sfx19",
+     "sfx20",
+     "sfx21",
+     "sfx22",
+     "sfx23",
+     "sfx24",
+     "sfx25",
+     "sfx26",
+     "sfx27",
+     "sfx28",
+     "sfx29"
     ],
     "transferIds": [
      "tr1",
@@ -1472,7 +1687,8 @@
     ],
     "explainClipIds": [
      "ch.explain.u4-l13.A",
-     "ch.explain.u4.C"
+     "ch.explain.u4.C",
+     "ch.explain.u4.D"
     ]
    },
    "gaps": {
@@ -1548,7 +1764,10 @@
      "cang",
      "xian",
      "cui",
-     "bu"
+     "bu",
+     "cz14-啦",
+     "cz14-鹦",
+     "cz14-鹉"
     ],
     "radicalIds": [
      "c-start-da",
@@ -1575,16 +1794,34 @@
      "sf1",
      "sf2",
      "sf3",
-     "sf4"
+     "sf4",
+     "sfx1",
+     "sfx2",
+     "sfx3",
+     "sfx4",
+     "sfx5",
+     "sfx6",
+     "sfx7"
     ],
     "transferIds": [
      "tr1",
      "tr2",
-     "tr3"
+     "tr3",
+     "tr7",
+     "tr8",
+     "tr9",
+     "tr10",
+     "tr11",
+     "tr12",
+     "tr13",
+     "tr14",
+     "tr15",
+     "tr16"
     ],
     "explainClipIds": [
      "ch.explain.u5-l14.A",
-     "ch.explain.u5.C"
+     "ch.explain.u5.C",
+     "ch.explain.u5.D"
     ]
    },
    "gaps": {
@@ -1634,13 +1871,16 @@
    },
    "product": {
     "learnLessonId": "u5-l15",
-    "charCards": "蒲英茸拢脸钓察劲喜",
-    "dictationWriteChars": "蒲英劲脸钓察拢喜",
+    "charCards": "蒲英茸拢脸钓察劲喜盛耍使欠朝",
+    "dictationWriteChars": "蒲英盛耍使劲脸欠朝钓察拢喜",
     "matchIds": [
      "pu",
      "shua",
      "long",
-     "diao"
+     "diao",
+     "cz15-英",
+     "cz15-茸",
+     "cz15-欠"
     ],
     "radicalIds": [
      "c-diao",
@@ -1666,21 +1906,39 @@
      "sf7",
      "sf8",
      "sf9",
-     "sf10"
+     "sf10",
+     "sfx8",
+     "sfx9",
+     "sfx10",
+     "sfx11",
+     "sfx12",
+     "sfx13",
+     "sfx14"
     ],
     "transferIds": [
      "tr4",
      "tr5",
-     "tr6"
+     "tr6",
+     "tr17",
+     "tr18",
+     "tr19",
+     "tr20",
+     "tr21",
+     "tr22",
+     "tr23",
+     "tr24",
+     "tr25",
+     "tr26"
     ],
     "explainClipIds": [
      "ch.explain.u5-l15.A",
-     "ch.explain.u5.C"
+     "ch.explain.u5.C",
+     "ch.explain.u5.D"
     ]
    },
    "gaps": {
-    "shiziMissingCard": "耍欠",
-    "dictationMissing": "盛耍使欠朝",
+    "shiziMissingCard": "",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -1730,13 +1988,21 @@
    },
    "product": {
     "learnLessonId": "u6-l16",
-    "charCards": "饶优崖参懒威武插栖厚",
-    "dictationWriteChars": "优厚",
+    "charCards": "饶优崖参懒威武插栖厚景淡浅底岩鹿划布茂密料",
+    "dictationWriteChars": "景优淡浅底岩鹿划布茂密厚料",
     "matchIds": [
      "lan",
      "cha",
      "qi",
-     "bei"
+     "bei",
+     "cz16-饶",
+     "cz16-优",
+     "cz16-崖",
+     "cz16-参",
+     "cz16-威",
+     "cz16-武",
+     "cz16-厚",
+     "cz16-粪"
     ],
     "radicalIds": [
      "c-qi",
@@ -1762,16 +2028,28 @@
     ],
     "transferIds": [
      "tr1",
-     "tr2"
+     "tr2",
+     "tr9",
+     "tr10",
+     "tr11",
+     "tr12",
+     "tr13",
+     "tr14",
+     "tr15",
+     "tr16",
+     "tr17",
+     "tr18",
+     "tr35"
     ],
     "explainClipIds": [
      "ch.explain.u6-l16.A",
-     "ch.explain.u6.C"
+     "ch.explain.u6.C",
+     "ch.explain.u6.D"
     ]
    },
    "gaps": {
-    "shiziMissingCard": "划粪辈",
-    "dictationMissing": "景淡浅底岩鹿划布茂密料",
+    "shiziMissingCard": "粪辈",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -1812,13 +2090,16 @@
    },
    "product": {
     "learnLessonId": "u6-l17",
-    "charCards": "滨胳臂滩睬载逢棕帆渔",
-    "dictationWriteChars": "滨棕帆渔睬",
+    "charCards": "滨胳臂滩睬载逢棕帆渔灰跟壳院透除踩",
+    "dictationWriteChars": "滨棕帆灰跟渔壳睬院透除踩",
     "matchIds": [
      "tan",
      "bi",
      "cai",
-     "feng"
+     "feng",
+     "cz17-滨",
+     "cz17-胳",
+     "cz17-载"
     ],
     "radicalIds": [
      "c-start-tan",
@@ -1847,16 +2128,27 @@
     ],
     "transferIds": [
      "tr3",
-     "tr4"
+     "tr4",
+     "tr19",
+     "tr20",
+     "tr21",
+     "tr22",
+     "tr23",
+     "tr24",
+     "tr36",
+     "tr37",
+     "tr38",
+     "tr39"
     ],
     "explainClipIds": [
      "ch.explain.u6-l17.A",
-     "ch.explain.u6.C"
+     "ch.explain.u6.C",
+     "ch.explain.u6.D"
     ]
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "灰跟壳院透除踩",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -1915,7 +2207,17 @@
     "dictationWriteChars": "封",
     "matchIds": [
      "rong",
-     "jin"
+     "jin",
+     "cz18-兴",
+     "cz18-侧",
+     "cz18-欣",
+     "cz18-封",
+     "cz18-乳",
+     "cz18-梢",
+     "cz18-宿",
+     "cz18-舍",
+     "cz18-药",
+     "cz18-眠"
     ],
     "radicalIds": [
      "c-jin",
@@ -1940,11 +2242,22 @@
     ],
     "transferIds": [
      "tr5",
-     "tr6"
+     "tr6",
+     "tr25",
+     "tr26",
+     "tr27",
+     "tr28",
+     "tr29",
+     "tr30",
+     "tr31",
+     "tr32",
+     "tr33",
+     "tr34"
     ],
     "explainClipIds": [
      "ch.explain.u6-l18.A",
-     "ch.explain.u6.C"
+     "ch.explain.u6.C",
+     "ch.explain.u6.D"
     ]
    },
    "gaps": {
@@ -1976,7 +2289,16 @@
     "dictationWriteChars": "",
     "matchIds": [
      "mao",
-     "kui"
+     "kui",
+     "cz19-仅",
+     "cz19-议",
+     "cz19-政",
+     "cz19-府",
+     "cz19-赠",
+     "cz19-幻",
+     "cz19-焰",
+     "cz19-澳",
+     "cz19-扮"
     ],
     "radicalIds": [
      "c-ao",
@@ -2003,7 +2325,8 @@
     ],
     "explainClipIds": [
      "ch.explain.u6-l19.A",
-     "ch.explain.u6.C"
+     "ch.explain.u6.C",
+     "ch.explain.u6.D"
     ]
    },
    "gaps": {
@@ -2042,7 +2365,8 @@
      "fan",
      "tai",
      "mo",
-     "yi"
+     "yi",
+     "cz20-亦"
     ],
     "radicalIds": [
      "c-tai",
@@ -2068,11 +2392,19 @@
     ],
     "transferIds": [
      "tr1",
-     "tr2"
+     "tr2",
+     "tr7",
+     "tr8",
+     "tr9",
+     "tr10",
+     "tr11",
+     "tr12",
+     "tr13"
     ],
     "explainClipIds": [
      "ch.explain.u7-l20.A",
-     "ch.explain.u7.C"
+     "ch.explain.u7.C",
+     "ch.explain.u7.D"
     ]
    },
    "gaps": {
@@ -2138,7 +2470,13 @@
      "miao",
      "zou",
      "ji",
-     "wei"
+     "wei",
+     "cz21-呢",
+     "cz21-喃",
+     "cz21-充",
+     "cz21-器",
+     "cz21-汇",
+     "cz21-哩"
     ],
     "radicalIds": [
      "c-start-ne",
@@ -2160,11 +2498,20 @@
     ],
     "transferIds": [
      "tr3",
-     "tr4"
+     "tr4",
+     "tr14",
+     "tr15",
+     "tr16",
+     "tr17",
+     "tr18",
+     "tr19",
+     "tr20",
+     "tr21"
     ],
     "explainClipIds": [
      "ch.explain.u7-l21.A",
-     "ch.explain.u7.C"
+     "ch.explain.u7.C",
+     "ch.explain.u7.D"
     ]
    },
    "gaps": {
@@ -2229,7 +2576,16 @@
     "dictationWriteChars": "序姿奥",
     "matchIds": [
      "xuan",
-     "su"
+     "su",
+     "cz22-麻",
+     "cz22-序",
+     "cz22-贞",
+     "cz22-姿",
+     "cz22-笋",
+     "cz22-超",
+     "cz22-凡",
+     "cz22-奥",
+     "cz22-秘"
     ],
     "radicalIds": [
      "c-luo",
@@ -2252,11 +2608,32 @@
     ],
     "transferIds": [
      "tr5",
-     "tr6"
+     "tr6",
+     "tr22",
+     "tr23",
+     "tr24",
+     "tr25",
+     "tr26",
+     "tr27",
+     "tr28",
+     "tr29",
+     "tr30",
+     "tr31",
+     "tr32",
+     "tr33",
+     "tr34",
+     "tr35",
+     "tr36",
+     "tr37",
+     "tr38",
+     "tr39",
+     "tr40",
+     "tr41"
     ],
     "explainClipIds": [
      "ch.explain.u7-l22.A",
-     "ch.explain.u7.C"
+     "ch.explain.u7.C",
+     "ch.explain.u7.D"
     ]
    },
    "gaps": {
@@ -2354,11 +2731,17 @@
     ],
     "transferIds": [
      "tr1",
-     "tr2"
+     "tr2",
+     "tr9",
+     "tr10",
+     "tr11",
+     "tr12",
+     "tr13"
     ],
     "explainClipIds": [
      "ch.explain.u8-l23.A",
-     "ch.explain.u8.C"
+     "ch.explain.u8.C",
+     "ch.explain.u8.D"
     ]
    },
    "gaps": {
@@ -2416,7 +2799,15 @@
      "yu",
      "ou",
      "zhou",
-     "li"
+     "li",
+     "cz24-差",
+     "cz24-均",
+     "cz24-资",
+     "cz24-授",
+     "cz24-项",
+     "cz24-验",
+     "cz24-构",
+     "cz24-耐"
     ],
     "radicalIds": [
      "c-shou",
@@ -2441,11 +2832,22 @@
     ],
     "transferIds": [
      "tr3",
-     "tr7"
+     "tr7",
+     "tr14",
+     "tr15",
+     "tr16",
+     "tr17",
+     "tr18",
+     "tr19",
+     "tr20",
+     "tr21",
+     "tr22",
+     "tr23"
     ],
     "explainClipIds": [
      "ch.explain.u8-l24.A",
-     "ch.explain.u8.C"
+     "ch.explain.u8.C",
+     "ch.explain.u8.D"
     ]
    },
    "gaps": {
@@ -2504,7 +2906,14 @@
     "matchIds": [
      "bang",
      "xun",
-     "miao"
+     "miao",
+     "cz25-硝",
+     "cz25-危",
+     "cz25-险",
+     "cz25-势",
+     "cz25-瓦",
+     "cz25-帘",
+     "cz25-担"
     ],
     "radicalIds": [
      "c-shang",
@@ -2526,11 +2935,35 @@
     ],
     "transferIds": [
      "tr4",
-     "tr5"
+     "tr5",
+     "tr24",
+     "tr25",
+     "tr26",
+     "tr27",
+     "tr28",
+     "tr29",
+     "tr30",
+     "tr31",
+     "tr32",
+     "tr33",
+     "tr34",
+     "tr35",
+     "tr36",
+     "tr37",
+     "tr38",
+     "tr39",
+     "tr40",
+     "tr41",
+     "tr42",
+     "tr43",
+     "tr44",
+     "tr45",
+     "tr46"
     ],
     "explainClipIds": [
      "ch.explain.u8-l25.A",
-     "ch.explain.u8.C"
+     "ch.explain.u8.C",
+     "ch.explain.u8.D"
     ]
    },
    "gaps": {
@@ -2562,7 +2995,15 @@
     "dictationWriteChars": "",
     "matchIds": [
      "ci",
-     "kang"
+     "kang",
+     "cz26-赵",
+     "cz26-束",
+     "cz26-缸",
+     "cz26-顿",
+     "cz26-灶",
+     "cz26-沾",
+     "cz26-锅",
+     "cz26-侦"
     ],
     "radicalIds": [
      "c-kang",
@@ -2594,7 +3035,8 @@
     ],
     "explainClipIds": [
      "ch.explain.u8-l26.A",
-     "ch.explain.u8.C"
+     "ch.explain.u8.C",
+     "ch.explain.u8.D"
     ]
    },
    "gaps": {
