@@ -1,0 +1,94 @@
+{
+ "source": "CH-101 第 5 单元语文园地各栏、习作、口语交际的自测题（题为语文对话原创，只考任务要求与方法，不含课文原文，0003、0012；不收集作文、不做 AI 批改，0039 裁-6）；依据 docs/planning/textbook-alignment/coverage-recount-2026-12-23/chinese.md 2.3。",
+ "authored_by": "ai",
+ "item": "CH-101",
+ "groups": [
+  {
+   "id": "garden5-observe",
+   "unit": 5,
+   "page": "P64",
+   "point": "梳理与交流·留心观察的好处",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden5-observe-1",
+     "q": "留心观察对写作有什么帮助？",
+     "options": [
+      "能发现细节，写得更具体",
+      "可以少写几句",
+      "不用动脑"
+     ],
+     "answer": "能发现细节，写得更具体"
+    },
+    {
+     "id": "garden5-observe-2",
+     "q": "观察一样东西，下面哪种做法更好？",
+     "options": [
+      "多看几遍，边看边想有什么变化",
+      "看一眼就走",
+      "只听别人说"
+     ],
+     "answer": "多看几遍，边看边想有什么变化"
+    }
+   ]
+  },
+  {
+   "id": "garden5-try",
+   "unit": 5,
+   "page": "P64",
+   "point": "初试身手·用几句话写观察",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden5-try-1",
+     "q": "用几句话写自己的观察，应该？",
+     "options": [
+      "写清看到了什么、有什么特点",
+      "只写一个词",
+      "写与观察无关的事"
+     ],
+     "answer": "写清看到了什么、有什么特点"
+    },
+    {
+     "id": "garden5-try-2",
+     "q": "写观察所得，下面哪种说法更好？",
+     "options": [
+      "按看到的顺序写，句子连贯",
+      "想到哪里写到哪里",
+      "重复同一句话"
+     ],
+     "answer": "按看到的顺序写，句子连贯"
+    }
+   ]
+  },
+  {
+   "id": "composition5",
+   "unit": 5,
+   "page": "P65–68",
+   "point": "习作五·我们眼中的缤纷世界",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "composition5-1",
+     "q": "写这篇习作，应该先？",
+     "options": [
+      "选一个观察对象，认真观察",
+      "直接开写",
+      "抄例文"
+     ],
+     "answer": "选一个观察对象，认真观察"
+    },
+    {
+     "id": "composition5-2",
+     "q": "读例文的目的是？",
+     "options": [
+      "学习怎样把观察到的写具体",
+      "照着抄下来",
+      "只看标题"
+     ],
+     "answer": "学习怎样把观察到的写具体"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "source": "CH-101 第 7 单元语文园地各栏、习作、口语交际的自测题（题为语文对话原创，只考任务要求与方法，不含课文原文，0003、0012；不收集作文、不做 AI 批改，0039 裁-6）；依据 docs/planning/textbook-alignment/coverage-recount-2026-12-23/chinese.md 2.3。",
+ "authored_by": "ai",
+ "item": "CH-101",
+ "groups": [
+  {
+   "id": "garden7-excerpt",
+   "unit": 7,
+   "page": "P93–94",
+   "point": "园地七·摘抄的方法",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden7-excerpt-1",
+     "q": "摘抄时，下面哪一步最重要？",
+     "options": [
+      "抄得准确，并写明出处",
+      "随便抄几个字",
+      "不用读懂"
+     ],
+     "answer": "抄得准确，并写明出处"
+    },
+    {
+     "id": "garden7-excerpt-2",
+     "q": "摘抄的好处是？",
+     "options": [
+      "积累好词好句，方便以后用",
+      "可以不用阅读",
+      "节省纸张"
+     ],
+     "answer": "积累好词好句，方便以后用"
+    }
+   ]
+  },
+  {
+   "id": "garden7-redup",
+   "unit": 7,
+   "page": "P93–94",
+   "point": "园地七·叠词",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden7-redup-1",
+     "q": "下面哪个是叠词？",
+     "options": [
+      "轻轻",
+      "轻松",
+      "轻重"
+     ],
+     "answer": "轻轻"
+    },
+    {
+     "id": "garden7-redup-2",
+     "q": "用叠词写景，读起来会？",
+     "options": [
+      "更生动、有节奏",
+      "更难懂",
+      "更短"
+     ],
+     "answer": "更生动、有节奏"
+    }
+   ]
+  },
+  {
+   "id": "garden7-write",
+   "unit": 7,
+   "page": "P93–94",
+   "point": "园地七·书写提示",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden7-write-1",
+     "q": "写撇和捺时，应该写得？",
+     "options": [
+      "舒展，有力度",
+      "缩在一起",
+      "又短又粗"
+     ],
+     "answer": "舒展，有力度"
+    },
+    {
+     "id": "garden7-write-2",
+     "q": "下面哪一笔是捺？",
+     "options": [
+      "向右下方的长笔画",
+      "向左下方的笔画",
+      "横向的笔画"
+     ],
+     "answer": "向右下方的长笔画"
+    }
+   ]
+  },
+  {
+   "id": "composition7",
+   "unit": 7,
+   "page": "P92",
+   "point": "习作七·我有一个想法",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "composition7-1",
+     "q": "写自己的想法，应该？",
+     "options": [
+      "写清想法，并说出理由",
+      "只写「我有想法」",
+      "写别人的想法"
+     ],
+     "answer": "写清想法，并说出理由"
+    },
+    {
+     "id": "composition7-2",
+     "q": "想法写得有说服力，可以？",
+     "options": [
+      "用事例说明",
+      "写得越短越好",
+      "不写原因"
+     ],
+     "answer": "用事例说明"
+    }
+   ]
+  },
+  {
+   "id": "speak7",
+   "unit": 7,
+   "page": "P91",
+   "point": "口语交际七·身边的「小事」",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "speak7-1",
+     "q": "说看法时，应该？",
+     "options": [
+      "把看法说清楚，并说出理由",
+      "声音很小，含糊其辞",
+      "只说别人的意见"
+     ],
+     "answer": "把看法说清楚，并说出理由"
+    },
+    {
+     "id": "speak7-2",
+     "q": "小组讨论后，汇总意见时要？",
+     "options": [
+      "把大家的看法整理出来",
+      "只记自己的",
+      "不用记"
+     ],
+     "answer": "把大家的看法整理出来"
+    }
+   ]
+  }
+ ]
+}

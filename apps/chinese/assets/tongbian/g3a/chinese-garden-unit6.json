@@ -1,0 +1,162 @@
+{
+ "source": "CH-101 第 6 单元语文园地各栏、习作、口语交际的自测题（题为语文对话原创，只考任务要求与方法，不含课文原文，0003、0012；不收集作文、不做 AI 批改，0039 裁-6）；依据 docs/planning/textbook-alignment/coverage-recount-2026-12-23/chinese.md 2.3。",
+ "authored_by": "ai",
+ "item": "CH-101",
+ "groups": [
+  {
+   "id": "garden6-key",
+   "unit": 6,
+   "page": "P81–82",
+   "point": "园地六·关键语句的位置",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden6-key-1",
+     "q": "一段话里的关键语句常常出现在？",
+     "options": [
+      "开头或结尾",
+      "只在中间",
+      "从不出现"
+     ],
+     "answer": "开头或结尾"
+    },
+    {
+     "id": "garden6-key-2",
+     "q": "找到关键语句后有什么用？",
+     "options": [
+      "帮助快速抓住段落的大意",
+      "可以不读其他句子",
+      "没有用处"
+     ],
+     "answer": "帮助快速抓住段落的大意"
+    }
+   ]
+  },
+  {
+   "id": "garden6-de",
+   "unit": 6,
+   "page": "P81–82",
+   "point": "园地六·「得」后面补充内容",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden6-de-1",
+     "q": "「他跑得」后面，补上哪一项最通顺？",
+     "options": [
+      "飞快",
+      "飞快的",
+      "非常地"
+     ],
+     "answer": "飞快"
+    },
+    {
+     "id": "garden6-de-2",
+     "q": "「得」后面补充的内容，主要说明？",
+     "options": [
+      "动作进行得怎么样",
+      "动作的人是谁",
+      "动作的地点"
+     ],
+     "answer": "动作进行得怎么样"
+    }
+   ]
+  },
+  {
+   "id": "garden6-abb",
+   "unit": 6,
+   "page": "P81–82",
+   "point": "园地六·ABB、AABB 类词语",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden6-abb-1",
+     "q": "下面哪个词是 ABB 式？",
+     "options": [
+      "绿油油",
+      "明明白白",
+      "高高兴兴"
+     ],
+     "answer": "绿油油"
+    },
+    {
+     "id": "garden6-abb-2",
+     "q": "下面哪个词是 AABB 式？",
+     "options": [
+      "干干净净",
+      "红彤彤",
+      "沉甸甸"
+     ],
+     "answer": "干干净净"
+    },
+    {
+     "id": "garden6-abb-3",
+     "q": "「亮晶晶」「胖乎乎」都是什么式的词语？",
+     "options": [
+      "ABB 式",
+      "AABB 式",
+      "ABAB 式"
+     ],
+     "answer": "ABB 式"
+    }
+   ]
+  },
+  {
+   "id": "garden6-opening",
+   "unit": 6,
+   "page": "P81–82",
+   "point": "园地六·用开头句说一段话",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden6-opening-1",
+     "q": "用一句话开头，再说一段话，后面的句子应该？",
+     "options": [
+      "围绕开头句来说",
+      "说别的内容",
+      "重复开头句"
+     ],
+     "answer": "围绕开头句来说"
+    },
+    {
+     "id": "garden6-opening-2",
+     "q": "开头句好比这段话的？",
+     "options": [
+      "中心",
+      "结尾",
+      "页码"
+     ],
+     "answer": "中心"
+    }
+   ]
+  },
+  {
+   "id": "composition6",
+   "unit": 6,
+   "page": "P80",
+   "point": "习作六·这儿真美",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "composition6-1",
+     "q": "写一处美丽的地方，应该？",
+     "options": [
+      "把看到的景物按一定顺序写下来",
+      "只写感叹词",
+      "写和这个地方无关的事"
+     ],
+     "answer": "把看到的景物按一定顺序写下来"
+    },
+    {
+     "id": "composition6-2",
+     "q": "要让别人觉得美，可以怎样写？",
+     "options": [
+      "写出颜色、形状、声音等具体感受",
+      "只写「很美」两个字",
+      "不写景物"
+     ],
+     "answer": "写出颜色、形状、声音等具体感受"
+    }
+   ]
+  }
+ ]
+}
