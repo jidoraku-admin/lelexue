@@ -1096,6 +1096,45 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.ch029",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "bird 是什么动物？"
+   },
+   "options": [
+    {
+     "text": "鸟"
+    },
+    {
+     "text": "鱼"
+    },
+    {
+     "text": "猫"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "bird 的意思是“鸟”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型与词汇（EN-T-354）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
   }
  ]
 }
