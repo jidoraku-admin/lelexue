@@ -121,6 +121,42 @@
         "char": "挨",
         "pinyin": "āi",
         "lesson": 3
+      },
+      {
+        "id": "cz1-飘",
+        "char": "飘",
+        "pinyin": "piāo",
+        "lesson": 1
+      },
+      {
+        "id": "cz1-热",
+        "char": "热",
+        "pinyin": "rè",
+        "lesson": 1
+      },
+      {
+        "id": "cz1-闹",
+        "char": "闹",
+        "pinyin": "nào",
+        "lesson": 1
+      },
+      {
+        "id": "cz1-粗",
+        "char": "粗",
+        "pinyin": "cū",
+        "lesson": 1
+      },
+      {
+        "id": "cz1-壮",
+        "char": "壮",
+        "pinyin": "zhuàng",
+        "lesson": 1
+      },
+      {
+        "id": "cz1-洁",
+        "char": "洁",
+        "pinyin": "jié",
+        "lesson": 1
       }
     ]
   },

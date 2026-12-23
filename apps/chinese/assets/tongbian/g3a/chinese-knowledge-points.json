@@ -21,7 +21,13 @@
     "cz3-例": "chinese.g3.v1.u01.k103",
     "cz3-糊": "chinese.g3.v1.u01.k103",
     "cz3-戒": "chinese.g3.v1.u01.k103",
-    "cz3-挨": "chinese.g3.v1.u01.k103"
+    "cz3-挨": "chinese.g3.v1.u01.k103",
+    "cz1-飘": "chinese.g3.v1.u01.k101",
+    "cz1-热": "chinese.g3.v1.u01.k101",
+    "cz1-闹": "chinese.g3.v1.u01.k101",
+    "cz1-粗": "chinese.g3.v1.u01.k101",
+    "cz1-壮": "chinese.g3.v1.u01.k101",
+    "cz1-洁": "chinese.g3.v1.u01.k101"
    },
    "radical": {
     "c-start-zhao": "chinese.g3.v1.u01.k101",
