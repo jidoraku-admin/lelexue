@@ -1218,6 +1218,17 @@
         "answerIndex": 1
       },
       {
+        "id": "sfx36",
+        "lesson": 3,
+        "sentence": "选出正确的字：这支球队的进攻非常___害，对手都招架不住。",
+        "options": [
+          "例",
+          "历",
+          "厉"
+        ],
+        "answerIndex": 2
+      },
+      {
         "id": "sfw21",
         "lesson": 1,
         "sentence": "运动会上，同学们精神___，喊声响彻操场。",

@@ -2,23 +2,21 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/data/option_shuffle.dart';
 import 'package:lelexue_physics/templates/template_checks.dart';
 import 'package:material_ui/material_ui.dart';
 
 // PH-IN-39：R10 过关考验。
 void main() {
-  final mappingSrc = File(
-    'assets/pep/g8a/data/check_mapping.json',
-  ).readAsStringSync();
+  final mappingSrc = File('assets/pep/g8a/data/check_mapping.json')
+      .readAsStringSync();
   final mapping = parseCheckMapping(jsonDecode(mappingSrc));
 
   List<Map<String, dynamic>> loadBank(String f) => [
     for (final q
-        in (jsonDecode(
-              File('assets/pep/g8a/data/$f').readAsStringSync(),
-            )
-            as Map)['questions']
-        as List)
+        in (jsonDecode(File('assets/pep/g8a/data/$f').readAsStringSync())
+                as Map)['questions']
+            as List)
       Map<String, dynamic>.from(q as Map),
   ];
 
@@ -128,7 +126,10 @@ void main() {
     /// 正确选项下标：用与页面相同的抽题结果。
     int answerOf(String prompt) {
       final q = loadBank(bankFile).firstWhere((q) => q['prompt'] == prompt);
-      return q['answer'] as int;
+      final sh = shuffleOptions('${q['id'] ?? q['prompt']}', [
+        for (final o in q['options'] as List) o as String,
+      ], q['answer'] as int);
+      return sh.answer;
     }
 
     String prompt(WidgetTester t) =>
