@@ -51,7 +51,7 @@
           "slotId": "sl5",
           "wrongPartId": "p7",
           "sceneKey": "gas_miss",
-          "message": "导管只到瓶口，瓶底的空气排不出去，收集的氧气不纯。"
+          "message": "集气瓶里没有先装满水，氧气排不出水，收集不到氧气。"
         }
       ]
     },
