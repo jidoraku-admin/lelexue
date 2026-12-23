@@ -8,8 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 /// 缺口上限：已补齐，固定为 0。
 const int _gapCeiling = 0;
 
-/// content_ids 缺口上限（每点应≥1学＋≥2题）：当前 12 点待补，目标 0，只降不升。
-const int _contentGapCeiling = 12;
+/// content_ids 缺口上限（每点应≥1学＋≥2题）：已补齐（C-IN-63），固定为 0。
+const int _contentGapCeiling = 0;
 
 void main() {
   final kpFile = File('../../docs/data/chemistry-g9a-kp-map.json');
