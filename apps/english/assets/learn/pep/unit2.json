@@ -44,6 +44,7 @@
         {"type": "vocab", "text": "把家人的词连起来看：father、mother、brother、sister、uncle。", "words": ["father", "mother", "brother", "sister", "uncle"]},
         {"type": "vocab", "text": "再看另外几位：grandfather、grandmother、aunt、cousin。", "words": ["grandfather", "grandmother", "aunt", "cousin"]},
         {"type": "pattern", "text": "讲家庭树时说 This is my family tree. This is my ___. 一位接一位介绍，家人多少都可以。", "words": ["mum", "dad"]},
+        {"type": "pattern", "text": "读一读（Start to read）：big family 是大家庭，small family 是小家庭，small 是“小的”。不管家大家小，一家人互相关爱：They love each other.（他们彼此相爱。）", "words": ["big", "family"]},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "开始讲自己的家庭树，第一句可以说？", "options": ["This is my family tree.", "No, it's my cousin.", "Nice to meet you."], "answer": 0, "replayScreen": 3}}
       ],
       "keyPoints": [
