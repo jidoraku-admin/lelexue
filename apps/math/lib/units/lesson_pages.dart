@@ -25,6 +25,7 @@ enum LessonStepKind {
   angle('角卡拼搭'),
   findAngle('生活里找角'),
   geometry('线的延伸'),
+  fractionOps('分数条拼板'),
   placeValue('数位竖式十换一');
 
   const LessonStepKind(this.label);
