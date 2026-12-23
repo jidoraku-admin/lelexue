@@ -4387,13 +4387,11 @@
               },
               "questions": [
                 "ch06-balance-reading#1",
-                "physics.g8.v1.u06.i602",
-                "physics.g8.v1.u06.i603",
-                "physics.g8.v1.u06.i604",
-                "physics.g8.v1.u06.i607",
-                "physics.g8.v1.u06.i608"
+                "ch06-mass-density#1",
+                "ch06-mass-density#2",
+                "physics.g8.v1.u06.i855"
               ],
-              "questionCount": 55
+              "questionCount": 4
             },
             {
               "ref": "6.1.2",
@@ -4413,14 +4411,11 @@
                 ]
               },
               "questions": [
-                "physics.g8.v1.u06.i603",
-                "physics.g8.v1.u06.i612",
-                "ch06-density-application#4",
+                "ch06-mass-density#4",
                 "ch06-density-calculation#4",
-                "ch06-density-calculation#5",
-                "ch06-mass-density#4"
+                "ch06-density-application#4"
               ],
-              "questionCount": 11
+              "questionCount": 3
             },
             {
               "ref": "6.1.3",
@@ -4440,8 +4435,8 @@
                 ]
               },
               "questions": [
-                "ch06-density-application#1",
-                "physics.g8.v1.u06.i859"
+                "physics.g8.v1.u06.i859",
+                "ch06-mass-density#1"
               ],
               "questionCount": 2,
               "kind": "extension"
@@ -4479,14 +4474,14 @@
                 ]
               },
               "questions": [
-                "ch06-balance-reading#7",
-                "physics.g8.v1.u06.i601",
                 "physics.g8.v1.u06.i701",
                 "physics.g8.v1.u06.i702",
                 "physics.g8.v1.u06.i704",
-                "physics.g8.v1.u06.i705"
+                "physics.g8.v1.u06.i705",
+                "physics.g8.v1.u06.i601",
+                "ch06-balance-reading#7"
               ],
-              "questionCount": 11
+              "questionCount": 6
             },
             {
               "ref": "6.1.6",
@@ -4507,11 +4502,10 @@
                 "ch06-balance-reading#1",
                 "ch06-balance-reading#4",
                 "ch06-balance-reading#5",
-                "ch06-balance-reading#7",
-                "physics.g8.v1.u06.i601",
-                "physics.g8.v1.u06.i602"
+                "ch06-balance-reading#6",
+                "physics.g8.v1.u06.i601"
               ],
-              "questionCount": 19
+              "questionCount": 5
             },
             {
               "ref": "6.1.7",
@@ -4591,14 +4585,12 @@
                 ]
               },
               "questions": [
-                "physics.g8.v1.u06.i603",
-                "physics.g8.v1.u06.i604",
                 "physics.g8.v1.u06.i606",
-                "physics.g8.v1.u06.i608",
-                "physics.g8.v1.u06.i612",
-                "ch06-density-application#3"
+                "ch06-density-calculation#5",
+                "ch06-density-calculation#7",
+                "ch06-density-calculation#6"
               ],
-              "questionCount": 26
+              "questionCount": 4
             },
             {
               "ref": "6.2.2",
@@ -4616,14 +4608,12 @@
                 ]
               },
               "questions": [
-                "physics.g8.v1.u06.i603",
                 "physics.g8.v1.u06.i604",
-                "physics.g8.v1.u06.i606",
-                "physics.g8.v1.u06.i607",
                 "physics.g8.v1.u06.i608",
-                "physics.g8.v1.u06.i612"
+                "ch06-mass-density#5",
+                "ch06-density-calculation#1"
               ],
-              "questionCount": 42
+              "questionCount": 4
             },
             {
               "ref": "6.2.3",
@@ -4640,14 +4630,13 @@
                 ]
               },
               "questions": [
-                "physics.g8.v1.u06.i604",
-                "physics.g8.v1.u06.i606",
+                "ch06-density-calculation#8",
+                "ch06-mass-density#7",
                 "physics.g8.v1.u06.i607",
-                "physics.g8.v1.u06.i608",
                 "physics.g8.v1.u06.i614",
                 "ch06-density-application#1"
               ],
-              "questionCount": 23
+              "questionCount": 5
             },
             {
               "ref": "6.2.4",
@@ -4692,14 +4681,14 @@
                 ]
               },
               "questions": [
-                "physics.g8.v1.u06.i603",
                 "physics.g8.v1.u06.i604",
-                "physics.g8.v1.u06.i606",
                 "physics.g8.v1.u06.i607",
                 "physics.g8.v1.u06.i608",
-                "physics.g8.v1.u06.i612"
+                "physics.g8.v1.u06.i614",
+                "ch06-density-application#3",
+                "ch06-density-calculation#3"
               ],
-              "questionCount": 29
+              "questionCount": 6
             },
             {
               "ref": "6.2.6",
@@ -4720,12 +4709,12 @@
               "questions": [
                 "physics.g8.v1.u06.i603",
                 "physics.g8.v1.u06.i612",
-                "ch06-density-application#7",
                 "physics.g8.v1.u06.i722",
                 "physics.g8.v1.u06.i723",
-                "physics.g8.v1.u06.i861"
+                "ch06-density-application#5",
+                "ch06-density-application#7"
               ],
-              "questionCount": 8
+              "questionCount": 6
             },
             {
               "ref": "6.2.7",
@@ -4774,14 +4763,12 @@
                 ]
               },
               "questions": [
-                "physics.g8.v1.u06.i605",
                 "physics.g8.v1.u06.i613",
-                "ch06-density-calculation#2",
-                "physics.g8.v1.u06.i741",
                 "physics.g8.v1.u06.i742",
-                "physics.g8.v1.u06.i743"
+                "physics.g8.v1.u06.i743",
+                "physics.g8.v1.u06.i605"
               ],
-              "questionCount": 7
+              "questionCount": 4
             },
             {
               "ref": "6.3.2",
@@ -4799,14 +4786,11 @@
                 ]
               },
               "questions": [
-                "physics.g8.v1.u06.i605",
-                "physics.g8.v1.u06.i613",
-                "physics.g8.v1.u06.i741",
-                "physics.g8.v1.u06.i742",
-                "physics.g8.v1.u06.i743",
-                "physics.g8.v1.u06.i855"
+                "physics.g8.v1.u06.i855",
+                "physics.g8.v1.u06.i854",
+                "physics.g8.v1.u06.i613"
               ],
-              "questionCount": 7
+              "questionCount": 3
             },
             {
               "ref": "6.3.3",
@@ -4825,12 +4809,11 @@
               },
               "questions": [
                 "physics.g8.v1.u06.i605",
-                "ch06-density-application#4",
                 "physics.g8.v1.u06.i741",
                 "physics.g8.v1.u06.i742",
                 "physics.g8.v1.u06.i743"
               ],
-              "questionCount": 5
+              "questionCount": 4
             },
             {
               "ref": "6.3.4",
@@ -4924,14 +4907,11 @@
                 ]
               },
               "questions": [
-                "physics.g8.v1.u06.i604",
-                "physics.g8.v1.u06.i605",
-                "physics.g8.v1.u06.i607",
                 "physics.g8.v1.u06.i608",
-                "physics.g8.v1.u06.i612",
-                "physics.g8.v1.u06.i614"
+                "ch06-density-application#3",
+                "ch06-density-calculation#3"
               ],
-              "questionCount": 25
+              "questionCount": 3
             },
             {
               "ref": "6.4.3",
@@ -4949,8 +4929,8 @@
                 ]
               },
               "questions": [
+                "ch06-density-application#6",
                 "ch06-density-application#7",
-                "physics.g8.v1.u06.i861",
                 "physics.g8.v1.u06.i866"
               ],
               "questionCount": 3
@@ -4971,14 +4951,12 @@
                 ]
               },
               "questions": [
-                "ch06-mass-density#6",
                 "physics.g8.v1.u06.i754",
                 "physics.g8.v1.u06.i755",
                 "physics.g8.v1.u06.i756",
-                "physics.g8.v1.u06.i868",
                 "physics.g8.v1.u06.i869"
               ],
-              "questionCount": 6
+              "questionCount": 4
             },
             {
               "ref": "6.4.5",
@@ -4993,14 +4971,11 @@
                 ]
               },
               "questions": [
-                "ch06-mass-density#6",
-                "physics.g8.v1.u06.i754",
-                "physics.g8.v1.u06.i755",
-                "physics.g8.v1.u06.i756",
                 "physics.g8.v1.u06.i868",
-                "physics.g8.v1.u06.i869"
+                "physics.g8.v1.u06.i869",
+                "physics.g8.v1.u06.i756"
               ],
-              "questionCount": 6,
+              "questionCount": 3,
               "kind": "extension"
             }
           ],
