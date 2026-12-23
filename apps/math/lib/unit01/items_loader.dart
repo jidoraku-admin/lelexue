@@ -11,6 +11,9 @@ const Set<String> unit01Games = {'match_viewpoint', 'observe_choice'};
 
 const String _itemTypePrefix = 'math.';
 
+/// 数字输入/填空题的 itemType（MA-94）。
+const String _fillItemType = 'math.apply_fill';
+
 /// 解析数据文件的全文。格式不合法时抛出 [FormatException]。
 List<Unit01Item> parseUnit01Items(String source, {Set<String>? allowedGames}) {
   final games = allowedGames ?? unit01Games;
@@ -38,20 +41,41 @@ List<Unit01Item> parseUnit01Items(String source, {Set<String>? allowedGames}) {
     final stem = _requireMap(entry, 'stem');
     final prompt = _requireString(stem, 'text');
     final imageAsset = _optionalString(stem, 'image');
-    final options = _requireList(entry, 'options')
-        .map(
-          (o) => o is Map<String, dynamic>
-              ? _requireString(o, 'text')
-              : throw const FormatException('选项必须是对象'),
-        )
-        .toList();
     final answerSpec = _requireMap(entry, 'answer');
-    if (answerSpec['kind'] != 'choice') {
-      throw FormatException('answer.kind 必须是 choice：$id');
-    }
-    final index = answerSpec['index'];
-    if (index is! int || index < 0 || index >= options.length) {
-      throw FormatException('answer.index 超出选项范围：$id');
+    final isFill = itemType == _fillItemType;
+    // 填空题（MA-94）：answer.kind=fill，answer.values 每空一项，没有 options。
+    final List<String> options;
+    final List<String>? blanks;
+    var index = 0;
+    if (isFill) {
+      if (answerSpec['kind'] != 'fill') {
+        throw FormatException('填空题 answer.kind 必须是 fill：$id');
+      }
+      if (entry.containsKey('options')) {
+        throw FormatException('填空题不能有 options：$id');
+      }
+      blanks = _requireStrings(answerSpec, 'values');
+      if (blanks.isEmpty) {
+        throw FormatException('answer.values 不能为空：$id');
+      }
+      options = const [];
+    } else {
+      blanks = null;
+      options = _requireList(entry, 'options')
+          .map(
+            (o) => o is Map<String, dynamic>
+                ? _requireString(o, 'text')
+                : throw const FormatException('选项必须是对象'),
+          )
+          .toList();
+      if (answerSpec['kind'] != 'choice') {
+        throw FormatException('answer.kind 必须是 choice：$id');
+      }
+      final raw = answerSpec['index'];
+      if (raw is! int || raw < 0 || raw >= options.length) {
+        throw FormatException('answer.index 超出选项范围：$id');
+      }
+      index = raw;
     }
     final params = entry['params'];
     final hint = params is Map<String, dynamic>
@@ -70,11 +94,12 @@ List<Unit01Item> parseUnit01Items(String source, {Set<String>? allowedGames}) {
         !games.contains(itemType.substring(_itemTypePrefix.length))) {
       throw FormatException('未知题型 $itemType（$id）');
     }
-    if (options.length < 2 || options.toSet().length != options.length) {
+    if (!isFill &&
+        (options.length < 2 || options.toSet().length != options.length)) {
       throw FormatException('选项必须至少两项且互不相同：$id');
     }
 
-    final answer = options[index];
+    final answer = isFill ? blanks!.join('、') : options[index];
     items.add(
       Unit01Item(
         id: id,
@@ -85,6 +110,7 @@ List<Unit01Item> parseUnit01Items(String source, {Set<String>? allowedGames}) {
           for (var i = 0; i < options.length; i++)
             if (i != index) options[i],
         ],
+        blanks: blanks,
         hint: hint,
         imageAsset: imageAsset,
       ),

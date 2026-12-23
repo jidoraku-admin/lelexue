@@ -45,40 +45,50 @@ void main() {
     }
   });
 
-  test('缺口记录与教材表、产品字卡逐字重算一致', () {
+  test('缺口记录与教材表、全册产品字卡逐字重算一致', () {
+    // CH-122：字卡、听写字放在别的课（如「吞」在第 14 课、园地八的字在第 25 课）不算缺
+    var allCards = '';
+    var allWrite = '';
+    var allTb = '';
+    for (final e in lessons.values) {
+      final p = e['product'] as Map<String, dynamic>;
+      final tb = e['textbook'] as Map<String, dynamic>;
+      allCards += p['charCards'] as String;
+      allWrite += p['dictationWriteChars'] as String;
+      allTb += (tb['shiziBiao'] as String) + (tb['xieziBiao'] as String);
+    }
     for (final entry in lessons.entries) {
       final tb = entry.value['textbook'] as Map<String, dynamic>;
       final p = entry.value['product'] as Map<String, dynamic>;
       final g = entry.value['gaps'] as Map<String, dynamic>;
       final rec = tb['shiziBiao'] as String;
       final wri = tb['xieziBiao'] as String;
-      final cards = p['charCards'] as String;
-      final dict = p['dictationWriteChars'] as String;
       expect(
         g['shiziMissingCard'],
-        rec.split('').where((c) => !cards.contains(c)).join(),
+        rec.split('').where((c) => !allCards.contains(c)).join(),
         reason: entry.key,
       );
       expect(
         g['dictationMissing'],
-        wri.split('').where((c) => !dict.contains(c)).join(),
+        wri.split('').where((c) => !allWrite.contains(c)).join(),
         reason: entry.key,
       );
       if (int.tryParse(entry.key) != null) {
-        // 识字加油站字卡挂在写字表归属课（第 8、12、22 课），后接园地的识字表字也算本课教材字（CH-95）。
-        final garden = {'8': 'g3', '12': 'g4', '22': 'g7'}[entry.key];
-        final gardenChars = garden == null
-            ? ''
-            : (lessons[garden]!['textbook'] as Map)['shiziBiao'] as String;
         expect(
           g['cardNotInTextbook'],
-          cards
+          (p['charCards'] as String)
               .split('')
-              .where((c) => !(rec + wri + gardenChars).contains(c))
+              .where((c) => !allTb.contains(c))
               .join(),
           reason: entry.key,
         );
+      } else {
+        expect(g['cardNotInTextbook'], '', reason: entry.key);
       }
+      // 陈旧记录已清：全册没有任何缺卡、缺听写
+      expect(g['shiziMissingCard'], '', reason: entry.key);
+      expect(g['dictationMissing'], '', reason: entry.key);
+      expect(g['cardNotInTextbook'], '', reason: entry.key);
     }
   });
 
@@ -103,6 +113,12 @@ void main() {
           .map((q) => 'unit$u.stepD_reading.${(q as Map)['id']}')
           .toSet();
       final learn = _json('$testVolumeDir/chinese-learn-unit$u.json');
+      final gardenGroups = {
+        for (final g
+            in (_json('$testVolumeDir/chinese-garden-unit$u.json')['groups']
+                as List))
+          (g as Map)['id'] as String,
+      };
       final lids = (learn['lessons'] as List)
           .map((l) => (l as Map)['lessonId'])
           .toSet();
@@ -118,6 +134,8 @@ void main() {
               isTrue,
               reason: id,
             );
+          } else if (gardenGroups.contains(id)) {
+            // CH-122：习作、口语交际、园地各栏、读书吧引用 chinese-garden-unit<N>.json 的题组 id
           } else if (RegExp(r'^a\d+-\d+$').hasMatch(id)) {
             expect(afterClassIds, contains(id), reason: id);
           } else {
@@ -126,6 +144,56 @@ void main() {
         }
       }
     }
+  });
+
+  test('CH-122 防回退：产品里有题组而状态写 missing 时失败', () {
+    final ui = map['unitItems'] as Map<String, dynamic>;
+    for (var u = 1; u <= 8; u++) {
+      final groups = [
+        for (final g
+            in (_json('$testVolumeDir/chinese-garden-unit$u.json')['groups']
+                as List))
+          (g as Map)['id'] as String,
+      ];
+      final items = (ui['$u'] as List).cast<Map<String, dynamic>>();
+      for (final it in items) {
+        final ids = (it['productIds'] as List).cast<String>();
+        expect(
+          ids.isEmpty,
+          it['status'] == 'missing',
+          reason: '第$u单元 ${it['kind']}',
+        );
+      }
+      void need(String kind, bool Function(String) pick) {
+        if (!groups.any(pick)) return;
+        final it = items.firstWhere(
+          (i) => i['kind'] == kind,
+          orElse: () => <String, dynamic>{},
+        );
+        expect(it.isNotEmpty, isTrue, reason: '第$u单元缺「$kind」条目');
+        expect(it['status'], isNot('missing'), reason: '第$u单元 $kind');
+        expect(
+          (it['productIds'] as List).cast<String>().where(groups.contains),
+          isNotEmpty,
+          reason: '第$u单元 $kind',
+        );
+      }
+
+      need('口语交际', (g) => g == 'speak$u');
+      need('习作', (g) => g == 'composition$u');
+      need('语文园地等', (g) => g.startsWith('garden$u-'));
+    }
+    List<Map<String, dynamic>> kind(String k) => [
+      for (final l in ui.values)
+        for (final i in (l as List))
+          if ((i as Map)['kind'] == k) i.cast<String, dynamic>(),
+    ];
+    expect(kind('古诗').length, 2);
+    expect(kind('古诗').expand((i) => (i['productIds'] as List)).length, 12);
+    expect(kind('快乐读书吧').length, 1);
+    expect(kind('习作').length, 8);
+    expect(kind('口语交际').length, 4);
+    expect(kind('语文园地等').length, 8);
   });
 
   test('课后题要点：每课逐条列出，引用的学页屏真实存在，状态不虚报', () {
@@ -171,6 +239,10 @@ void main() {
             final n = int.parse(parts[0].substring('after-class-l'.length));
             final k = int.parse(parts[1].substring('card'.length));
             expect(afterCards[n]!.length, greaterThanOrEqualTo(k), reason: id);
+            continue;
+          }
+          if (parts.length == 1 && id.startsWith('unit')) {
+            // CH-122：预测、观察类要点挂本单元原创阅读题 unit<N>.stepD_reading.r<序号>
             continue;
           }
           expect(screens[parts[0]], contains(parts[1]), reason: id);
