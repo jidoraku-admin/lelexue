@@ -6,13 +6,13 @@
   "grade": 8,
   "volume": 1,
   "counts": {
-    "points": 191,
+    "points": 192,
     "main": 148,
-    "ext": 43,
-    "covered": 191,
+    "ext": 44,
+    "covered": 192,
     "gaps": 0,
     "covered_main": 148,
-    "covered_ext": 43
+    "covered_ext": 44
   },
   "outOfScope": [
     {
@@ -1757,6 +1757,25 @@
                 "physics.g8.v1.u03.i870"
               ],
               "questionCount": 3,
+              "kind": "extension"
+            },
+            {
+              "ref": "3.1.8",
+              "name": "用温度计测冰箱冷藏室、冷冻室不同位置的温度（选量程合适的温度计，不同食物放不同位置）",
+              "pages": "61",
+              "pdfPages": "68",
+              "learn": {
+                "lessonId": "ch03-l1",
+                "keyPoints": [],
+                "screens": [
+                  3
+                ]
+              },
+              "questions": [
+                "physics.g8.v1.u03.i926",
+                "physics.g8.v1.u03.i927"
+              ],
+              "questionCount": 2,
               "kind": "extension"
             }
           ],
