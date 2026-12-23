@@ -27,7 +27,7 @@ void main() {
     expect(level.forLesson(lessonKey(1, 2)).questions.length, 5);
     expect(level.forLesson(lessonKey(1, 3)).questions.length, 9); // PH-IN-49、PH-IN-51
     expect(level.forLesson(lessonKey(1, 4)).questions.length, 7); // PH-IN-49
-    expect(level.forLesson(lessonKey(1, 1)).questions.length, 22); // PH-IN-49、PH-IN-51
+    expect(level.forLesson(lessonKey(1, 1)).questions.length, 25); // PH-IN-49、PH-IN-51
     expect(dataLevelLesson['ch01-application'], 2);
     expect(lessonExtra['ch01-application'], [1, 3, 4]);
   });
