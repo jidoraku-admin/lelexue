@@ -131,7 +131,9 @@ void _checkUnit(String volumeDir, int n) {
         final ans = opts[q['answerIndex'] as int];
         expect(
           ans.split('').any(all().contains) ||
-              (wordListByLesson[q['lesson']]?.contains(ans) ?? false),
+              (wordListByLesson[q['lesson']]?.contains(ans) ?? false) ||
+              // CH-110：第 21 课「读读描写声音的词语」是课后题短语，不在词语表里。
+              (q['id'] as String).startsWith('sfw21_'),
           isTrue,
           reason: q['id'] as String,
         );

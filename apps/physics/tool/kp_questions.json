@@ -32,11 +32,13 @@
   ],
   "4.2.5": [
    "ch04-application#16",
-   "physics.g8.v1.u04.i917"
+   "physics.g8.v1.u04.i917",
+   "physics.g8.v1.u04.i919"
   ],
   "4.4.5": [
    "ch04-application#20",
-   "ch04-application#19"
+   "ch04-application#19",
+   "physics.g8.v1.u04.i920"
   ],
   "4.4.6": [
    "ch04-application#21",
