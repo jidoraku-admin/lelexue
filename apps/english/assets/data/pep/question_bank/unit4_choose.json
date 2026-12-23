@@ -823,6 +823,84 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u04.ch022",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Start to read 里说「植物能给我们很多东西」，应该是："
+   },
+   "options": [
+    {
+     "text": "Plants can give us many things."
+    },
+    {
+     "text": "Plants can water us."
+    },
+    {
+     "text": "Plants can like many things."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "give us 是「给我们」，Plants can give us many things."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 学页 u4-c（EN-T-335 U4 p45 Start to read，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u04.ch023",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "花园里的花需要水，我们想浇灌「它们」，应该说："
+   },
+   "options": [
+    {
+     "text": "We can water them."
+    },
+    {
+     "text": "We can water us."
+    },
+    {
+     "text": "We can water give."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "them 指「它们」，这里指花。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 学页 u4-c（EN-T-335 U4 p45 Start to read，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }
