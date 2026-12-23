@@ -46,51 +46,63 @@
  "words": [
   {
    "en": "dog",
-   "zh": "狗"
+   "zh": "狗",
+   "page": 28
   },
   {
    "en": "cat",
-   "zh": "猫"
+   "zh": "猫",
+   "page": 28
   },
   {
    "en": "bird",
-   "zh": "鸟"
+   "zh": "鸟",
+   "page": 29
   },
   {
    "en": "rabbit",
-   "zh": "兔子"
+   "zh": "兔子",
+   "page": 29
   },
   {
    "en": "fish",
-   "zh": "鱼"
+   "zh": "鱼",
+   "page": 29
   },
   {
    "en": "pet",
-   "zh": "宠物"
+   "zh": "宠物",
+   "page": 28
   },
   {
    "en": "fox",
-   "zh": "狐狸"
+   "zh": "狐狸",
+   "page": 31
   },
   {
    "en": "panda",
-   "zh": "熊猫"
+   "zh": "熊猫",
+   "page": 31
   },
   {
    "en": "elephant",
-   "zh": "大象"
+   "zh": "大象",
+   "page": 32
   },
   {
    "en": "monkey",
-   "zh": "猴子"
+   "zh": "猴子",
+   "page": 32
   },
   {
    "en": "tiger",
-   "zh": "老虎"
+   "zh": "老虎",
+   "page": 32
   },
   {
    "en": "lion",
-   "zh": "狮子"
+   "zh": "狮子",
+   "page": 32
   }
  ],
  "sentences": [
