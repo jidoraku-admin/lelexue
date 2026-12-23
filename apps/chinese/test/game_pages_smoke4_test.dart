@@ -43,11 +43,27 @@ Widget _workshop() => WorkshopPage(
   config: buildRadicalPickConfig(_unit(), (_) {}, lesson: 1, sound: false),
 );
 
-Widget _bridge() => WorkshopBridgePage(
-  card: _learn().lessons
+// CH-109：教材无偏旁讲法，学页数据不再带 workshopQuestion；工坊桥页仍保留，用内联数据冒烟。
+Widget _bridge() {
+  final c = _learn().lessons
       .expand((l) => l.charCards.values)
-      .firstWhere((c) => c.char == '扬'),
-);
+      .firstWhere((c) => c.char == '扬');
+  return WorkshopBridgePage(
+    card: CharCard.fromJson('扬', {
+      'pinyin': c.pinyin,
+      'radical': c.radical,
+      'strokeCount': c.strokeCount,
+      'structure': c.structure,
+      'meaning': c.meaning,
+      'words': c.words,
+      'workshopQuestion': {
+        'radical': '扌',
+        'options': ['扬', '墙', '绒'],
+        'reason': '提手旁表示手的动作。',
+      },
+    }),
+  );
+}
 
 void _size(WidgetTester tester, Size s) {
   tester.view.physicalSize = s;

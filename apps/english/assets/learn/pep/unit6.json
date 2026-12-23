@@ -41,6 +41,14 @@
           ]
         },
         {
+          "type": "pattern",
+          "text": "阿圆说 I'm five years old. 灯灯也是五岁，就可以回答 Me too.（我也是。）",
+          "words": [
+            "five",
+            "year"
+          ]
+        },
+        {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
@@ -59,7 +67,8 @@
         "old 岁，year 年、岁。",
         "one 到 five 是一到五。",
         "问年龄：How old are you?",
-        "答年龄：I'm five years old."
+        "答年龄：I'm five years old.",
+        "Me too. 我也是。"
       ]
     },
     {
@@ -182,11 +191,43 @@
     {
       "lessonId": "u6-d",
       "screens": [
-        {"type": "scene", "text": "同学的生日快到了，灯灯想亲手做一张生日卡送给他。"},
-        {"type": "pattern", "text": "Project 生日卡：卡上画一个大蛋糕，蛋糕上插几支蜡烛，就是他几岁。再写上 Happy birthday!，最后写一句 I'm six years old.", "words": ["cake", "old"]},
-        {"type": "pattern", "text": "送卡时一起说：Happy birthday! 对方可以问 How old are you? 你们用数字数一数蜡烛，再回答 I'm ___ years old.", "words": ["old"]},
-        {"type": "pattern", "text": "Self-check 自我检查：我会说 Happy birthday! 吗？我会问 How old are you? 吗？我会答 I'm ___ years old. 吗？都会了就给自己画颗星。"},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "生日卡上蜡烛画了七支，同学问 How old are you?，他可以答？", "options": ["I'm seven years old.", "It's seven o'clock.", "Here you are."], "answer": 0, "replayScreen": 2}}
+        {
+          "type": "scene",
+          "text": "同学的生日快到了，灯灯想亲手做一张生日卡送给他。"
+        },
+        {
+          "type": "pattern",
+          "text": "Project 生日卡：卡上画一个大蛋糕，蛋糕上插几支蜡烛，就是他几岁。再写上 Happy birthday!，最后写一句 I'm six years old.",
+          "words": [
+            "cake",
+            "old"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "送卡时一起说：Happy birthday! 对方可以问 How old are you? 你们用数字数一数蜡烛，再回答 I'm ___ years old.",
+          "words": [
+            "old"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "Self-check 自我检查：我会说 Happy birthday! 吗？我会问 How old are you? 吗？我会答 I'm ___ years old. 吗？都会了就给自己画颗星。"
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "生日卡上蜡烛画了七支，同学问 How old are you?，他可以答？",
+            "options": [
+              "I'm seven years old.",
+              "It's seven o'clock.",
+              "Here you are."
+            ],
+            "answer": 0,
+            "replayScreen": 2
+          }
+        }
       ],
       "keyPoints": [
         "生日卡：画蛋糕，写 Happy birthday!",
