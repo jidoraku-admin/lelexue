@@ -7,7 +7,7 @@
       "knowledgePointId": "chemistry.g9.v1.u02.k002",
       "itemType": "build",
       "level": 2,
-      "title": "B2-1 常温制取氧气的装置",
+      "title": "B2-1 排水法收集氧气的装配",
       "safety": "",
       "options": {
         "slots": [
@@ -17,18 +17,18 @@
           { "id": "sl4", "acceptsKind": ["collector"], "x": 0.70, "y": 0.55, "w": 0.2, "h": 0.25 }
         ],
         "parts": [
-          { "id": "p1", "kind": "vessel", "label": "锥形瓶", "hint": "液体与固体在瓶中反应，不需要加热" },
-          { "id": "p2", "kind": "vessel", "label": "烧杯", "hint": "烧杯不能塞紧并引出气体" },
-          { "id": "p3", "kind": "feed", "label": "长颈漏斗（下端伸入液面以下）", "hint": "加液仪器下端要被液体封住" },
-          { "id": "p4", "kind": "feed", "label": "长颈漏斗（下端在液面以上）", "hint": "气体会从漏斗口跑掉" },
-          { "id": "p5", "kind": "stopper", "label": "带导管的单孔塞", "hint": "塞子要把瓶口塞紧并引出气体" },
-          { "id": "p6", "kind": "collector", "label": "排水法集气瓶（瓶中先装满水）", "hint": "氧气不易溶于水，可以用排水法收集" },
-          { "id": "p7", "kind": "collector", "label": "没有装水的空集气瓶", "hint": "排水法要先把瓶中装满水" }
+          { "id": "p1", "kind": "vessel", "label": "水槽（盛有水）", "hint": "排水法要在水槽里进行，水槽中要有水" },
+          { "id": "p2", "kind": "vessel", "label": "空水槽（没有水）", "hint": "没有水，就无法把集气瓶倒扣在水中排水集气" },
+          { "id": "p3", "kind": "feed", "label": "导管口伸到集气瓶口下方", "hint": "气体要从导管口进入倒扣的集气瓶，把水排出" },
+          { "id": "p4", "kind": "feed", "label": "导管口离开集气瓶口", "hint": "气体会从水里直接逸散，进不了集气瓶" },
+          { "id": "p5", "kind": "stopper", "label": "带导管的塞子（塞紧试管口）", "hint": "塞子要把管口塞紧并引出气体" },
+          { "id": "p6", "kind": "collector", "label": "集气瓶（先装满水，倒扣在水槽里）", "hint": "氧气不易溶于水，可以用排水法收集" },
+          { "id": "p7", "kind": "collector", "label": "集气瓶（不装水，直接放在桌上）", "hint": "排水法要先把瓶中装满水" }
         ]
       },
       "answer": { "placements": { "sl1": "p1", "sl2": "p3", "sl3": "p5", "sl4": "p6" } },
-      "extra": { "layout": "free", "ordered": true, "critical": ["sl2"], "lockCorrect": false, "shuffleSeed": 7, "source": "人教版九年级上册 第二单元 实验室制氧" },
-      "explain": "加液仪器下端伸入液面以下才能封住气体；氧气不易溶于水，可用排水法收集。"
+      "extra": { "layout": "free", "ordered": true, "critical": ["sl2"], "lockCorrect": false, "shuffleSeed": 7, "source": "人教版九年级上册 第二单元 排水法收集氧气" },
+      "explain": "氧气不易溶于水，可用排水法收集：集气瓶先装满水倒扣在水槽里，导管口伸到瓶口下方，氧气把水排出。"
     },
     {
       "id": "chemistry.g9.v1.u02.build.002",
@@ -63,7 +63,7 @@
     }
   ],
   "criticalTips": {
-    "chemistry.g9.v1.u02.build.001": "加液仪器没被液体封住，气体会从加液口逸出，收集不到氧气。",
+    "chemistry.g9.v1.u02.build.001": "导管口离开集气瓶口，氧气进不了集气瓶，收集不到氧气。",
     "chemistry.g9.v1.u02.build.002": "试管口向上倾斜，冷凝水倒流会使热试管破裂；集气瓶里不先装满水，就无法用排水法收集氧气。"
   }
 }
