@@ -20,7 +20,7 @@ List<PredictionExperiment> _allPredictions() => [
 void main() {
   test('全部预测题的 phenomenonKey 都有场景', () {
     final preds = _allPredictions();
-    expect(preds.length, 27);
+    expect(preds.length, 28);
     validatePhenomenaCover(preds, _scenes());
   });
 
