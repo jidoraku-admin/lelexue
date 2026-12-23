@@ -147,7 +147,7 @@
   },
   {
    "simId": "ch05_telescope_workshop",
-   "pageKind": "static_note",
+   "pageKind": "ch05_telescope",
    "dataFile": "-",
    "placeholder": false,
    "hintKey": "ch05_telescope_workshop"
