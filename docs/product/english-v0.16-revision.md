@@ -87,7 +87,7 @@
 ## 6. 教材对齐
 
 ### 6.1 单元结构（人教版三年级上册，2022 修订版，官方目录）
-Unit 1 Greetings；Unit 2 School things；Unit 3 Toys；Revision 1；Unit 4 Friends；Unit 5 Drinks and fruits；Unit 6 Food；Revision 2；Appendix。每单元含 Lesson 1 至 3。
+Unit 1 Making friends；Unit 2 Different families；Unit 3 Our animal friends；Revision 1；Unit 4 Plants around us；Unit 5 The colourful world；Unit 6 Useful numbers；Revision 2；Appendix。每单元含 Lesson 1 至 3。
 
 ### 6.2 词表与句型映射
 - 词汇：以 `docs/data/english-g3a-vocab.json` 为准，共 136 条，按单元映射到认词关。

@@ -2,7 +2,7 @@
   "_meta": {
     "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
     "subject": "chinese",
-    "unit": "第 1 单元（人教版三年级上册）偏旁选字，CH-11-b2",
+    "unit": "第 1 单元（统编版三年级上册）偏旁选字，CH-11-b2",
     "source": "由 chinese-unit1.json 的 stepB_cardplay 与 stepC_falling 中的字及偏旁生成 7 道题；偏旁已由 CH-11-a2 逐字核对",
     "note": "原创题目，不含课文原文（0003）；status=draft，发布需真人审核记录（question-model §4）；知识点按偏旁编码 k011–k014；偏旁与课次放 params；每题仅一个选项带题干偏旁"
   },
@@ -18,7 +18,7 @@
       "answer": { "kind": "choice", "index": 1 },
       "params": { "lesson": 1, "radical": "扌", "hint": "先看每个字的左边，找一找哪个是「扌」。" },
       "explanation": { "text": "「招」的偏旁是「扌」，其他两个字的偏旁不同。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 1 课生字（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 1 课生字（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -33,7 +33,7 @@
       "answer": { "kind": "choice", "index": 0 },
       "params": { "lesson": 1, "radical": "扌", "hint": "先看每个字的左边，找一找哪个是「扌」。" },
       "explanation": { "text": "「扬」的偏旁是「扌」，其他两个字的偏旁不同。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 1 课生字（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 1 课生字（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -48,7 +48,7 @@
       "answer": { "kind": "choice", "index": 2 },
       "params": { "lesson": 3, "radical": "扌", "hint": "先看每个字的左边，找一找哪个是「扌」。" },
       "explanation": { "text": "「挨」的偏旁是「扌」，其他两个字的偏旁不同。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 3 课生字（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 3 课生字（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -63,7 +63,7 @@
       "answer": { "kind": "choice", "index": 0 },
       "params": { "lesson": 1, "radical": "讠", "hint": "先看每个字的左边，找一找哪个是「讠」。" },
       "explanation": { "text": "「读」的偏旁是「讠」，其他两个字的偏旁不同。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 1 课生字（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 1 课生字（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -78,7 +78,7 @@
       "answer": { "kind": "choice", "index": 1 },
       "params": { "lesson": 3, "radical": "讠", "hint": "先看每个字的左边，找一找哪个是「讠」。" },
       "explanation": { "text": "「诵」的偏旁是「讠」，其他两个字的偏旁不同。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 3 课生字（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 3 课生字（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -93,7 +93,7 @@
       "answer": { "kind": "choice", "index": 0 },
       "params": { "lesson": 1, "radical": "王", "hint": "先看每个字的左边，找一找哪个是「王」。" },
       "explanation": { "text": "「球」的偏旁是「王」，其他两个字的偏旁不同。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 1 课生字（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 1 课生字（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -108,7 +108,7 @@
       "answer": { "kind": "choice", "index": 2 },
       "params": { "lesson": 1, "radical": "口", "hint": "先看每个字的左边，找一找哪个是「口」。" },
       "explanation": { "text": "「呼」的偏旁是「口」，其他两个字的偏旁不同。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 1 课生字（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 1 课生字（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -123,7 +123,7 @@
       "answer": { "kind": "choice", "index": 1 },
       "params": { "lesson": 2, "radical": "氵", "hint": "先看每个字的左边，找一找哪个是「氵」。" },
       "explanation": { "text": "「湿」的偏旁是「氵」，其他两个字的偏旁不同。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 2 课生字（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -138,7 +138,7 @@
       "answer": { "kind": "choice", "index": 0 },
       "params": { "lesson": 2, "radical": "亻", "hint": "先看每个字的左边，找一找哪个是「亻」。" },
       "explanation": { "text": "「假」的偏旁是「亻」，其他两个字的偏旁不同。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 2 课生字（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     }
