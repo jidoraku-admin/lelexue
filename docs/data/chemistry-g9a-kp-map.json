@@ -3063,7 +3063,6 @@
           },
           "content_ids": [
             "learn:u06.l2#4",
-            "learn:u06.l2#5",
             "quiz:lq-u06-l2-11",
             "quiz:lq-u06-a3-02",
             "quiz:u6b-q5",
@@ -3100,7 +3099,6 @@
             "explain": false
           },
           "content_ids": [
-            "learn:u06.l2#5",
             "learn:u06.l2#4",
             "quiz:lq-u06-l2-c50-01",
             "quiz:lq-u06-l2-11",
@@ -3119,7 +3117,7 @@
             "explain": false
           },
           "content_ids": [
-            "learn:u06.l2#5",
+            "learn:u06.l2#4",
             "quiz:lq-u06-l2-c50-01",
             "quiz:lq-u06-l2-c50-02",
             "quiz:lq-u06-l2-06"
@@ -3184,7 +3182,7 @@
             "explain": false
           },
           "content_ids": [
-            "learn:u06.l2#6",
+            "learn:u06.l2#3",
             "quiz:lq-u06-l2-c50-03",
             "quiz:lq-u06-l2-c50r-03"
           ]
@@ -3203,10 +3201,13 @@
             "explain": false
           },
           "content_ids": [
-            "learn:u06.l2#7",
+            "learn:u06.l2#5",
             "quiz:lq-u06-l2-c50-05",
             "quiz:lq-u06-l2-13",
-            "quiz:lq-u06-l2-12"
+            "quiz:lq-u06-l2-12",
+            "learn:u06.l2#6",
+            "quiz:lq-u06-l2-c61-01",
+            "quiz:lq-u06-l2-c61-02"
           ]
         },
         {
@@ -3223,7 +3224,10 @@
             "explain": true
           },
           "content_ids": [
-            "learn:u06.x5#0"
+            "learn:u06.x5#0",
+            "learn:u06.l2#7",
+            "quiz:lq-u06-l2-c61-03",
+            "quiz:lq-u06-l2-c61-04"
           ]
         },
         {
@@ -3237,7 +3241,7 @@
             "explain": false
           },
           "content_ids": [
-            "learn:u06.l2#7",
+            "learn:u06.l2#5",
             "learn:u06.l2#9",
             "quiz:lq-u06-l2-c50-05",
             "quiz:lq-u06-l2-c50r-04",
@@ -3482,7 +3486,10 @@
             "explain": true
           },
           "content_ids": [
-            "learn:u06.x5#0"
+            "learn:u06.x5#0",
+            "learn:u06.x5#2",
+            "quiz:lq-u06-x5-c61-01",
+            "quiz:lq-u06-x5-c61-02"
           ]
         }
       ]

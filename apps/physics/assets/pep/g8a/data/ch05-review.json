@@ -227,51 +227,6 @@
    "status": "draft"
   },
   {
-   "id": "physics.g8.v1.u05.i706",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "u05",
-   "knowledgePoints": [
-    "physics.g8.v1.u05.k002"
-   ],
-   "itemType": "physics.choice",
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "text": "灯灯：备选——下列说法正确的是？"
-   },
-   "options": [
-    {
-     "text": "凹透镜能会聚光线"
-    },
-    {
-     "text": "凹透镜能发散光线"
-    },
-    {
-     "text": "凹透镜不改变光路"
-    },
-    {
-     "text": "凹透镜能成实像放大"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "explanation": {
-    "text": "凹透镜对光线有发散作用。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "physics.g8.v1.u05.i707",
    "subject": "physics",
    "stage": "junior",
@@ -1487,51 +1442,6 @@
    "status": "draft"
   },
   {
-   "id": "physics.g8.v1.u05.i734",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "u05",
-   "knowledgePoints": [
-    "physics.g8.v1.u05.k007"
-   ],
-   "itemType": "physics.choice",
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "text": "灯灯：简易望远镜中，物镜所成的像是？"
-   },
-   "options": [
-    {
-     "text": "缩小的实像"
-    },
-    {
-     "text": "放大的虚像"
-    },
-    {
-     "text": "放大的实像"
-    },
-    {
-     "text": "等大的虚像"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "物镜是焦距较大的凸透镜，远处物体经它成缩小的实像，目镜再把这个像当作放大镜放大。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "physics.g8.v1.u05.i735",
    "subject": "physics",
    "stage": "junior",
@@ -1982,51 +1892,6 @@
    "status": "draft"
   },
   {
-   "id": "physics.g8.v1.u05.i871",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "u05",
-   "knowledgePoints": [
-    "physics.g8.v1.u05.k001"
-   ],
-   "itemType": "physics.choice",
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "灯灯：用阳光测凸透镜焦距时，应怎样做？"
-   },
-   "options": [
-    {
-     "text": "让阳光正对透镜，找到纸上最小最亮的光斑，量光斑到透镜的距离"
-    },
-    {
-     "text": "让阳光斜着照透镜，量透镜的直径"
-    },
-    {
-     "text": "把透镜紧贴纸面，量纸的长度"
-    },
-    {
-     "text": "把透镜放在阴影里，量影子长度"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "最小最亮的光斑就是焦点，它到透镜中心的距离就是焦距。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第五章第 1 节（5.1.6 测焦距）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "physics.g8.v1.u05.i872",
    "subject": "physics",
    "stage": "junior",
@@ -2426,6 +2291,96 @@
    "source": {
     "origin": "original",
     "reference": "人教版八年级上册第五章第 5 节拓展点 5.5.6（p.134–135）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i920",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下面哪种光学器件对光线有发散作用？"
+   },
+   "options": [
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "凸透镜"
+    },
+    {
+     "text": "放大镜"
+    },
+    {
+     "text": "照相机镜头"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "凹透镜中间薄、边缘厚，对光线有发散作用；凸透镜对光线有会聚作用。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 1 节 5.1.3（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i921",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k007"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：用简易望远镜看远处的树，物镜所成的像再经目镜后，眼睛最终看到的是什么像？"
+   },
+   "options": [
+    {
+     "text": "放大的虚像"
+    },
+    {
+     "text": "缩小的实像"
+    },
+    {
+     "text": "放大的实像"
+    },
+    {
+     "text": "等大的虚像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "物镜先成一个缩小的实像，目镜像放大镜一样把它再放大，眼睛看到的是放大的虚像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 5 节 5.5.1（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
     "generator": "manual"
    },
    "version": 1,
