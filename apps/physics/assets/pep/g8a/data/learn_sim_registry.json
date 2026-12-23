@@ -83,7 +83,7 @@
   },
   {
    "simId": "ch03_sublimation",
-   "pageKind": "static_note",
+   "pageKind": "ch03_sublimation",
    "dataFile": "-",
    "placeholder": false,
    "hintKey": "ch03_sublimation"
