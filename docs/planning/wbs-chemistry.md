@@ -355,6 +355,8 @@
 | C-RV-142 | 审核与合并 | 审核 | C-IN-67 产出审核（0085、0087：对照教材逐点核对，缺口确已补齐且无超出） | 271 | 12/25 | 12/29 | 未开始 | C-IN-67 | 与其他审核泳道并行 | 总监（审核） | 待估 |
 | C-IN-68 | 紧扣教材 | 覆盖缺口：kp-map 校准与 CI | chemistry-g9a-kp-map.json 改正误引用（KP-015、016、019、025、028、144、083、119、120、135、155），product.game/explain 写明口径；check_kp_map.py/kp_map_test.dart 增校验：学引用须是 card/check/labdemo 且含该点关键词；option_shuffle_test.dart 补题组与实验预测的位置断言。验收（0085、0087）：以课为单位，知识点全覆盖（至少 1 处学加 2 道练）且不超范围；PR 描述附本课「教材知识点（页码）—产品内容」对照；缺口清单见 docs/planning/textbook-alignment/recount-5-2026-12-24/chemistry.md；题与卡原创，不抄课文（0003/0012） | 272 | 12/24 | 12/28 | 未开始 | 无 | 与其他开发行并行 | 化学 | 待估 |
 | C-RV-143 | 审核与合并 | 审核 | C-IN-68 产出审核（0085、0087：对照教材逐点核对，缺口确已补齐且无超出） | 273 | 12/25 | 12/29 | 未开始 | C-IN-68 | 与其他审核泳道并行 | 总监（审核） | 待估 |
+| C-IN-69 | 紧扣教材 | 覆盖缺口：洗牌接入跨端一致的共通件 | 接入共通洗牌件 shuffleChoiceOptions（S-69-a、S-69-b，Web 与 VM 序列一致）替换本科现用的 Random(seed) 洗牌，并加一个按 Web 平台运行的位置占比测试（flutter test --platform chrome 或等价）；答案重映射不变；涉及 apps/chemistry/lib/content/option_shuffle.dart 与 step_flow_adapter.dart、recipe_page.dart。验收（0085、0087）：以课为单位，知识点全覆盖（至少 1 处学加 2 道练）且不超范围；PR 描述附本课「教材知识点（页码）—产品内容」对照；缺口清单见 docs/planning/textbook-alignment/recount-5-2026-12-24/chemistry.md；题与卡原创，不抄课文（0003/0012） | 274 | 12/24 | 12/28 | 未开始 | S-69-b | 与其他开发行并行 | 化学 | 待估 |
+| C-RV-144 | 审核与合并 | 审核 | C-IN-69 产出审核（0085、0087：对照教材逐点核对，缺口确已补齐且无超出） | 275 | 12/25 | 12/29 | 未开始 | C-IN-69 | 与其他审核泳道并行 | 总监（审核） | 待估 |
 
 ## 待裁定事项（化学本地编号）
 
