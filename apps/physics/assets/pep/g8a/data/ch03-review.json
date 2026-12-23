@@ -857,141 +857,6 @@
    "status": "draft"
   },
   {
-   "id": "physics.g8.v1.u03.i845",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "physics.g8.v1.u03.k003"
-   ],
-   "itemType": "physics.choice",
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "text": "灯灯：石油气罐里的燃气是液态的，它是怎么被“装进”罐里的？"
-   },
-   "options": [
-    {
-     "text": "常温下加压，压缩体积使其液化"
-    },
-    {
-     "text": "加热使其汽化"
-    },
-    {
-     "text": "降低压强使其凝华"
-    },
-    {
-     "text": "放在阳光下使其升华"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "常温下压缩体积也能让气体液化，液化石油气就是这样装罐的。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "physics.g8.v1.u03.i847",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "physics.g8.v1.u03.k003"
-   ],
-   "itemType": "physics.choice",
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "text": "灯灯：被100 ℃的水蒸气烫伤比被100 ℃的开水烫伤更严重，是因为水蒸气接触皮肤后会发生什么？"
-   },
-   "options": [
-    {
-     "text": "汽化并吸收热量"
-    },
-    {
-     "text": "液化并放出大量热"
-    },
-    {
-     "text": "凝华并吸收热量"
-    },
-    {
-     "text": "升华并放出热量"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "explanation": {
-    "text": "水蒸气遇到较冷的皮肤液化成水，要放出大量的热，所以烫伤更严重。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "physics.g8.v1.u03.i848",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "physics.g8.v1.u03.k003"
-   ],
-   "itemType": "physics.choice",
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "text": "灯灯：液体沸腾时，下面说法正确的是哪一个？"
-   },
-   "options": [
-    {
-     "text": "只在液体表面发生汽化"
-    },
-    {
-     "text": "只在液体内部发生汽化"
-    },
-    {
-     "text": "液体内部和表面同时发生剧烈汽化"
-    },
-    {
-     "text": "不需要吸热"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 2
-   },
-   "explanation": {
-    "text": "沸腾是在液体内部和表面同时进行的剧烈汽化现象，沸腾要持续吸热。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "physics.g8.v1.u03.i818",
    "subject": "physics",
    "stage": "junior",
@@ -1252,51 +1117,6 @@
    },
    "explanation": {
     "text": "吹风加快空气流动，汗液蒸发更快，蒸发吸热，所以觉得凉快。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "physics.g8.v1.u03.i824",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "physics.g8.v1.u03.k003"
-   ],
-   "itemType": "physics.choice",
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "text": "灯灯：下面关于蒸发和沸腾的说法，哪一项正确？"
-   },
-   "options": [
-    {
-     "text": "蒸发只在液体表面进行，沸腾在液体内部和表面同时进行"
-    },
-    {
-     "text": "蒸发只能在 100 ℃ 时发生"
-    },
-    {
-     "text": "沸腾只在液体表面进行"
-    },
-    {
-     "text": "蒸发和沸腾都不需要吸热"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "蒸发在任何温度下都能发生，只在表面进行；沸腾在内部和表面同时发生，两者都要吸热。"
    },
    "source": {
     "origin": "original",
@@ -1847,51 +1667,6 @@
    "status": "draft"
   },
   {
-   "id": "physics.g8.v1.u03.i837",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "physics.g8.v1.u03.k005"
-   ],
-   "itemType": "physics.choice",
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "text": "灯灯：下列关于蒸发的说法，正确的是？"
-   },
-   "options": [
-    {
-     "text": "任何温度下都能发生，只在液体表面进行"
-    },
-    {
-     "text": "只在 100 ℃ 时发生"
-    },
-    {
-     "text": "在液体内部和表面同时发生"
-    },
-    {
-     "text": "必须吸收外界热量并剧烈冒泡"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "蒸发在任何温度下都能发生，只发生在液体表面；沸腾才在内部和表面同时剧烈汽化。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "physics.g8.v1.u03.i838",
    "subject": "physics",
    "stage": "junior",
@@ -1927,96 +1702,6 @@
    },
    "explanation": {
     "text": "空气流动加快使水蒸发更快，蒸发吸热更多，所以觉得冷。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "physics.g8.v1.u03.i839",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "physics.g8.v1.u03.k006"
-   ],
-   "itemType": "physics.choice",
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "text": "灯灯：被 100 ℃ 水蒸气烫伤往往比被 100 ℃ 开水烫伤更严重，主要原因是？"
-   },
-   "options": [
-    {
-     "text": "水蒸气液化时要放出大量热"
-    },
-    {
-     "text": "水蒸气温度更高"
-    },
-    {
-     "text": "水蒸气比开水重"
-    },
-    {
-     "text": "水蒸气会蒸发吸热"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "水蒸气遇到皮肤液化成水，液化放热，再加上热水的热量，所以更严重。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "physics.g8.v1.u03.i840",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "physics.g8.v1.u03.k006"
-   ],
-   "itemType": "physics.choice",
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "灯灯：揭开正在蒸东西的锅盖时，更安全的做法是？"
-   },
-   "options": [
-    {
-     "text": "避开冒出的蒸汽，让锅盖口朝向远离自己的方向"
-    },
-    {
-     "text": "脸正对锅盖快速掀开"
-    },
-    {
-     "text": "用湿手直接抓锅盖"
-    },
-    {
-     "text": "不用任何防护"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "锅内水蒸气遇冷会液化放热，打开时要避让蒸汽，防止烫伤。"
    },
    "source": {
     "origin": "original",
@@ -2567,51 +2252,6 @@
    "status": "draft"
   },
   {
-   "id": "physics.g8.v1.u03.i859",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "physics.g8.v1.u03.k003"
-   ],
-   "itemType": "physics.choice",
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "text": "灯灯：关于蒸发和沸腾，下列说法正确的是哪一个？"
-   },
-   "options": [
-    {
-     "text": "蒸发只在液体表面进行，沸腾在内部和表面同时进行"
-    },
-    {
-     "text": "蒸发和沸腾都只在表面进行"
-    },
-    {
-     "text": "蒸发要在一定温度下才发生，沸腾在任何温度下都能发生"
-    },
-    {
-     "text": "蒸发吸热，沸腾不吸热"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "蒸发只发生在液体表面，任何温度下都能进行；沸腾是在内部和表面同时发生的剧烈汽化，需达到沸点。两者都吸热。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补 3.3.10 蒸发与沸腾；上线前须教研抽查。",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "physics.g8.v1.u03.i860",
    "subject": "physics",
    "stage": "junior",
@@ -2651,51 +2291,6 @@
    "source": {
     "origin": "original",
     "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补 3.3.12 液化的方法；上线前须教研抽查。",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "physics.g8.v1.u03.i862",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "physics.g8.v1.u03.k003"
-   ],
-   "itemType": "physics.choice",
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "text": "灯灯：被 100 ℃ 的水蒸气烫伤，比被 100 ℃ 的开水烫伤更严重。下列解释合理的是哪一个？"
-   },
-   "options": [
-    {
-     "text": "水蒸气液化成水时要放出热量"
-    },
-    {
-     "text": "水蒸气蒸发时要吸收热量"
-    },
-    {
-     "text": "水蒸气的密度更小"
-    },
-    {
-     "text": "水蒸气比开水沸点更高"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "100 ℃ 的水蒸气接触皮肤会液化成水并放热，之后这些水还会继续降温放热，所以烫伤更重。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补 3.3.13 液化放热；上线前须教研抽查。",
     "generator": "manual"
    },
    "version": 1,
@@ -2927,51 +2522,6 @@
    "status": "draft"
   },
   {
-   "id": "physics.g8.v1.u03.i874",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "physics.g8.v1.u03.k003"
-   ],
-   "itemType": "physics.choice",
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "text": "灯灯：夏天人出汗后，吹风扇会觉得更凉快，主要原因是什么？"
-   },
-   "options": [
-    {
-     "text": "汗液蒸发加快，吸走更多热量"
-    },
-    {
-     "text": "汗液液化放热"
-    },
-    {
-     "text": "风扇吹出的空气温度很低"
-    },
-    {
-     "text": "汗液凝固放热"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "吹风加快汗液表面空气流动，蒸发变快，蒸发吸热使人觉得凉。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "physics.g8.v1.u03.i875",
    "subject": "physics",
    "stage": "junior",
@@ -3191,6 +2741,51 @@
    "source": {
     "origin": "original",
     "reference": "人教版八年级上册第三章第 5 节 3.5.4（p.83）（概括，不入库原文）。PH-IN-59 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i920",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：同样湿的两件衣服，哪种晾法干得最快？"
+   },
+   "options": [
+    {
+     "text": "摊开挂在有风、温度较高的地方"
+    },
+    {
+     "text": "叠起来放在阴凉角落"
+    },
+    {
+     "text": "卷成一团放在密闭柜里"
+    },
+    {
+     "text": "泡在水盆里"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "摊开增大液体表面积，有风加快空气流动，温度高蒸发更快，衣服干得最快。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 3 节 3.3.8（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
     "generator": "manual"
    },
    "version": 1,

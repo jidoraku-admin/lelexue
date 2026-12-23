@@ -43,8 +43,6 @@ const _stemTemplateOk = <String>{
   'ch03:i804|i813',
   'ch03:i804|i829',
   'ch03:i813|i829',
-  'ch03:i813|i859',
-  'ch03:i829|i859',
   'ch05:i701|i704',
   'ch06:i731|i732',
 };
