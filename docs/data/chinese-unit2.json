@@ -1765,28 +1765,6 @@
         "answerIndex": 2
       },
       {
-        "id": "tr3",
-        "lesson": 7,
-        "sentence": "他大声___着一首短诗，声音抑扬顿挫。",
-        "options": [
-          "吟诵",
-          "抖动",
-          "振作"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr4",
-        "lesson": 7,
-        "sentence": "遇到失败不要灰心，要重新___起来。",
-        "options": [
-          "辽阔",
-          "振作",
-          "频繁"
-        ],
-        "answerIndex": 1
-      },
-      {
         "id": "tr5",
         "lesson": 5,
         "sentence": "课间，同学们把书本按顺序___在书架上。",
@@ -1798,57 +1776,13 @@
         "answerIndex": 2
       },
       {
-        "id": "tr6",
-        "lesson": 5,
-        "sentence": "一阵___吹过，树叶沙沙作响。",
-        "options": [
-          "秋风",
-          "春雨",
-          "夏雷"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr7",
-        "lesson": 5,
-        "sentence": "公园的小路上铺满了金黄的___。",
-        "options": [
-          "落叶",
-          "雪花",
-          "沙子"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr8",
         "lesson": 5,
-        "sentence": "同学们把书本整齐地___在书架上。",
+        "sentence": "小朋友们按个子高矮___成一队。",
         "options": [
           "排列",
-          "撕碎",
-          "丢弃"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr9",
-        "lesson": 6,
-        "sentence": "山泉水喝下去，嘴里一阵___。",
-        "options": [
-          "清凉",
-          "灼热",
-          "辛辣"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr10",
-        "lesson": 6,
-        "sentence": "刚熟的桃子吃起来又___又多汁。",
-        "options": [
-          "香甜",
-          "苦涩",
-          "酸涩"
+          "打翻",
+          "拆散"
         ],
         "answerIndex": 0
       },
@@ -1864,68 +1798,24 @@
         "answerIndex": 2
       },
       {
-        "id": "tr12",
-        "lesson": 6,
-        "sentence": "秋天，农民伯伯迎来了大___。",
-        "options": [
-          "丰收",
-          "歉收",
-          "失败"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr13",
-        "lesson": 6,
-        "sentence": "重阳节前后，公园里的___开得正艳。",
-        "options": [
-          "菊花",
-          "荷花",
-          "桃花"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr14",
-        "lesson": 6,
-        "sentence": "老师听了他的回答，___点头。",
-        "options": [
-          "频频",
-          "静静",
-          "偷偷"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr15",
-        "lesson": 6,
-        "sentence": "路边的___叶子红了，像一片火。",
-        "options": [
-          "枫树",
-          "松树",
-          "竹子"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr16",
         "lesson": 5,
-        "sentence": "地毯上织着漂亮的花朵___。",
+        "sentence": "小鸟站在枝头快乐地___。",
         "options": [
-          "图案",
-          "声音",
-          "味道"
+          "歌唱",
+          "哭泣",
+          "沉睡"
         ],
         "answerIndex": 0
       },
       {
         "id": "tr17",
         "lesson": 5,
-        "sentence": "雨过天晴，天空变得格外___。",
+        "sentence": "这条围巾上有漂亮的花朵___。",
         "options": [
-          "明朗",
-          "阴暗",
-          "模糊"
+          "图案",
+          "味道",
+          "重量"
         ],
         "answerIndex": 0
       },
@@ -1943,11 +1833,11 @@
       {
         "id": "tr19",
         "lesson": 5,
-        "sentence": "做游戏要遵守___，不能耍赖。",
+        "sentence": "沿着这条小路走到___，就能看见小河。",
         "options": [
-          "规则",
-          "秘密",
-          "玩具"
+          "尽头",
+          "开头",
+          "正中"
         ],
         "answerIndex": 0
       },
@@ -1975,45 +1865,45 @@
       },
       {
         "id": "tr22",
-        "lesson": 5,
-        "sentence": "房间里玩具扔得到处都是，显得很___。",
+        "lesson": 6,
+        "sentence": "今年风调雨顺，田里喜获___。",
         "options": [
-          "凌乱",
-          "整齐",
-          "干净"
+          "丰收",
+          "歉收",
+          "荒废"
         ],
         "answerIndex": 0
       },
       {
         "id": "tr23",
-        "lesson": 5,
-        "sentence": "走到小路的___，就是那片树林。",
+        "lesson": 6,
+        "sentence": "重阳节，爷爷在院子里摆了几盆___。",
         "options": [
-          "尽头",
-          "起点",
-          "门口"
+          "菊花",
+          "荷花",
+          "梅花"
         ],
         "answerIndex": 0
       },
       {
         "id": "tr24",
         "lesson": 6,
-        "sentence": "小松鼠捧着一颗___，高兴地啃起来。",
+        "sentence": "我在信封的右上角贴了一枚___。",
         "options": [
-          "松果",
-          "石头",
-          "纽扣"
+          "邮票",
+          "树叶",
+          "糖果"
         ],
         "answerIndex": 0
       },
       {
         "id": "tr25",
         "lesson": 6,
-        "sentence": "花园里飘来一阵阵好闻的___。",
+        "sentence": "听到好消息，大家___点头微笑。",
         "options": [
-          "气味",
-          "声响",
-          "颜色"
+          "频频",
+          "悄悄",
+          "默默"
         ],
         "answerIndex": 0
       },
