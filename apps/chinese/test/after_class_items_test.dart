@@ -6,7 +6,7 @@ import 'package:lelexue_chinese/data/after_class_items.dart';
 
 import 'volume_paths.dart';
 
-/// CH-100：课后题要点（第 1–13 课）数据校验。
+/// CH-100：课后题要点（第 1–26 课）数据校验。
 void main() {
   final lessons = parseAfterClassItems(
     jsonDecode(
@@ -15,10 +15,10 @@ void main() {
     ) as Map<String, dynamic>,
   );
 
-  test('覆盖第 1–13 课，每课有要点卡', () {
+  test('覆盖第 1–26 课，每课有要点卡', () {
     expect([
       for (final l in lessons) l.lesson,
-    ], List.generate(13, (i) => i + 1));
+    ], List.generate(26, (i) => i + 1));
     for (final l in lessons) {
       expect(l.cards, isNotEmpty, reason: '第 ${l.lesson} 课');
     }
