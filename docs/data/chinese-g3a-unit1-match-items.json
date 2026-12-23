@@ -9,43 +9,207 @@
   "items": [
     {
       "id": "chinese.g3a.u01.i001",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k001"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k001"
+      ],
       "itemType": "chinese.match_char_pinyin",
       "difficulty": 1,
-      "stem": { "text": "把汉字和它的拼音连起来。" },
-      "answer": { "kind": "pairs", "pairs": [["坡", "pō"], ["球", "qiú"]] },
-      "params": { "lesson": 1, "pairIds": ["po", "qiu"], "hint": "先读一读汉字，再看拼音的声母和声调。" },
-      "explanation": { "text": "「坡」读 pō，「球」读 qiú。读的时候注意声调：pō 是第一声，qiú 是第二声。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 1 课生字（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "把汉字和它的拼音连起来。"
+      },
+      "answer": {
+        "kind": "pairs",
+        "pairs": [
+          [
+            "坡",
+            "pō"
+          ],
+          [
+            "球",
+            "qiú"
+          ],
+          [
+            "绒",
+            "róng"
+          ],
+          [
+            "昂",
+            "áng"
+          ],
+          [
+            "扬",
+            "yáng"
+          ],
+          [
+            "凤",
+            "fèng"
+          ],
+          [
+            "墙",
+            "qiáng"
+          ],
+          [
+            "晃",
+            "huǎng"
+          ]
+        ]
+      },
+      "params": {
+        "lesson": 1,
+        "pairIds": [
+          "po",
+          "qiu",
+          "cz1-绒",
+          "cz1-昂",
+          "cz1-扬",
+          "cz1-凤",
+          "cz1-墙",
+          "cz1-晃"
+        ],
+        "hint": "先读一读汉字，再看拼音的声母和声调。"
+      },
+      "explanation": {
+        "text": "本课字音：「坡」读 pō，「球」读 qiú，「绒」读 róng，「昂」读 áng，「扬」读 yáng，「凤」读 fèng，「墙」读 qiáng，「晃」读 huǎng。读的时候注意声调。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课生字（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "chinese.g3a.u01.i002",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k002"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k002"
+      ],
       "itemType": "chinese.match_char_pinyin",
       "difficulty": 1,
-      "stem": { "text": "把汉字和它的拼音连起来。" },
-      "answer": { "kind": "pairs", "pairs": [["湿", "shī"], ["笛", "dí"]] },
-      "params": { "lesson": 2, "pairIds": ["shi", "di"], "hint": "读一读，注意 shī 和 dí 的声调不一样。" },
-      "explanation": { "text": "「湿」读 shī，是第一声；「笛」读 dí，是第二声。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "把汉字和它的拼音连起来。"
+      },
+      "answer": {
+        "kind": "pairs",
+        "pairs": [
+          [
+            "湿",
+            "shī"
+          ],
+          [
+            "笛",
+            "dí"
+          ],
+          [
+            "轰",
+            "hōng"
+          ],
+          [
+            "荒",
+            "huāng"
+          ],
+          [
+            "罚",
+            "fá"
+          ]
+        ]
+      },
+      "params": {
+        "lesson": 2,
+        "pairIds": [
+          "shi",
+          "di",
+          "cz2-轰",
+          "cz2-荒",
+          "cz2-罚"
+        ],
+        "hint": "读一读，注意 shī 和 dí 的声调不一样。"
+      },
+      "explanation": {
+        "text": "本课字音：「湿」读 shī，「笛」读 dí，「轰」读 hōng，「荒」读 huāng，「罚」读 fá。读的时候注意声调。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课生字（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "chinese.g3a.u01.i003",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k003"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k003"
+      ],
       "itemType": "chinese.match_char_pinyin",
       "difficulty": 1,
-      "stem": { "text": "把汉字和它的拼音连起来。" },
-      "answer": { "kind": "pairs", "pairs": [["诵", "sòng"], ["详", "xiáng"]] },
-      "params": { "lesson": 3, "pairIds": ["song", "xiang"], "hint": "sòng 是第四声，xiáng 是第二声，读一读再选。" },
-      "explanation": { "text": "「诵」读 sòng，是第四声；「详」读 xiáng，是第二声。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 3 课生字（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "把汉字和它的拼音连起来。"
+      },
+      "answer": {
+        "kind": "pairs",
+        "pairs": [
+          [
+            "诵",
+            "sòng"
+          ],
+          [
+            "详",
+            "xiáng"
+          ],
+          [
+            "例",
+            "lì"
+          ],
+          [
+            "糊",
+            "hú"
+          ],
+          [
+            "戒",
+            "jiè"
+          ],
+          [
+            "挨",
+            "āi"
+          ]
+        ]
+      },
+      "params": {
+        "lesson": 3,
+        "pairIds": [
+          "song",
+          "xiang",
+          "cz3-例",
+          "cz3-糊",
+          "cz3-戒",
+          "cz3-挨"
+        ],
+        "hint": "sòng 是第四声，xiáng 是第二声，读一读再选。"
+      },
+      "explanation": {
+        "text": "本课字音：「诵」读 sòng，「详」读 xiáng，「例」读 lì，「糊」读 hú，「戒」读 jiè，「挨」读 āi。读的时候注意声调。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 3 课生字（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     }
