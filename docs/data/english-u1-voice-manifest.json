@@ -18,7 +18,7 @@
     { "shot": "3-4", "speaker": "ayuan", "text": "Hi, Tuantuan! I'm Ayuan.", "slot_s": 12, "core": true },
     { "shot": "3-5", "speaker": "tuantuan", "text": "Hi, {name}!", "slot_s": 6, "core": true, "dynamic_player_name": true, "note": "玩家名由播放器替换，不预生成音频；只显示字幕" },
     { "shot": "4-1", "speaker": "xiaoli", "text": "Nice to meet you!", "slot_s": 10, "core": true },
-    { "shot": "4-2", "speaker": "ayuan", "text": "Nice to meet you, too!", "slot_s": 10, "core": true },
+    { "shot": "4-2", "speaker": "ayuan", "text": "Nice to meet you too!", "slot_s": 10, "core": true },
     { "shot": "4-3", "speaker": "tuantuan", "text": "We are friends!", "slot_s": 10, "core": true },
     { "shot": "4-4", "speaker": "xiaoli", "text": "Let's play together!", "slot_s": 10, "core": true },
     { "shot": "4-5", "speaker": "ayuan", "text": "Hello, hi, nice to meet you.", "slot_s": 14, "core": true },
