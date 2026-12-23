@@ -46,67 +46,83 @@
   "words": [
     {
       "en": "old",
-      "zh": "…岁；老的"
+      "zh": "…岁；老的",
+      "page": 64
     },
     {
       "en": "year",
-      "zh": "年；岁"
+      "zh": "年；岁",
+      "page": 64
     },
     {
       "en": "one",
-      "zh": "一"
+      "zh": "一",
+      "page": 65
     },
     {
       "en": "two",
-      "zh": "二"
+      "zh": "二",
+      "page": 65
     },
     {
       "en": "three",
-      "zh": "三"
+      "zh": "三",
+      "page": 65
     },
     {
       "en": "four",
-      "zh": "四"
+      "zh": "四",
+      "page": 65
     },
     {
       "en": "five",
-      "zh": "五"
+      "zh": "五",
+      "page": 64
     },
     {
       "en": "six",
-      "zh": "六"
+      "zh": "六",
+      "page": 67
     },
     {
       "en": "seven",
-      "zh": "七"
+      "zh": "七",
+      "page": 68
     },
     {
       "en": "eight",
-      "zh": "八"
+      "zh": "八",
+      "page": 68
     },
     {
       "en": "nine",
-      "zh": "九"
+      "zh": "九",
+      "page": 68
     },
     {
       "en": "ten",
-      "zh": "十"
+      "zh": "十",
+      "page": 67
     },
     {
       "en": "o'clock",
-      "zh": "……点钟"
+      "zh": "……点钟",
+      "page": 69
     },
     {
       "en": "cut",
-      "zh": "切；剪"
+      "zh": "切；剪",
+      "page": 69
     },
     {
       "en": "eat",
-      "zh": "吃"
+      "zh": "吃",
+      "page": 69
     },
     {
       "en": "cake",
-      "zh": "蛋糕"
+      "zh": "蛋糕",
+      "page": 69
     }
   ],
   "sentences": [
