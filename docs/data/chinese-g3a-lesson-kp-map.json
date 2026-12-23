@@ -1470,7 +1470,7 @@
    },
    "product": {
     "learnLessonId": "u4-l11",
-    "charCards": "葫芦葵掘错怜宫冒肯普式矩丫希联系瘦罢",
+    "charCards": "葫芦葵掘错怜宫冒肯普式矩丫希联系瘦罢少冲",
     "dictationWriteChars": "葫芦错普宫肯冒式怜",
     "matchIds": [
      "jue",
@@ -1540,7 +1540,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "少冲",
+    "shiziMissingCard": "",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -1699,7 +1699,7 @@
    },
    "product": {
     "learnLessonId": "u4-l13",
-    "charCards": "宣诱渣犯恐纪性禁旧聚毅",
+    "charCards": "宣诱渣犯恐纪性禁旧聚毅处",
     "dictationWriteChars": "",
     "matchIds": [
      "xuan",
@@ -1775,7 +1775,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "处强",
+    "shiziMissingCard": "强",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -2401,7 +2401,7 @@
    },
    "product": {
     "learnLessonId": "u6-l19",
-    "charCards": "贸愧仅议政府赠幻焰澳扮",
+    "charCards": "贸愧仅议政府赠幻焰澳扮角",
     "dictationWriteChars": "",
     "matchIds": [
      "mao",
@@ -2459,7 +2459,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "角",
+    "shiziMissingCard": "",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
