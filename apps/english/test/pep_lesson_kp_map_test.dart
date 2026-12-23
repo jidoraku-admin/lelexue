@@ -29,7 +29,6 @@ void main() {
     'en.g3a.u05.b.start-to-read',
     'en.g3a.u05.r.reading',
     'en.g3a.u06.a.letters-v-z',
-    'en.g3a.u06.c.project-self',
     'en.g3a.u06.r.reading',
   };
   // 已知超纲词（单元序号 -> 词）。EN-T-329/331 删除后从这里删除。
