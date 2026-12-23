@@ -14,7 +14,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Mike: What colour is it?\nAmy: It's white.\nAmy 说它是什么颜色？"
+    "text": "Mike: What colour is it?\nChen Jie: It's white.\nChen Jie 说它是什么颜色？"
    },
    "options": [
     {
@@ -56,7 +56,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Sarah: What colour is it?\nBen: It's orange.\nAmy: I like orange.\nAmy 喜欢什么颜色？"
+    "text": "Sarah: What colour is it?\nWu Binbin: It's orange.\nChen Jie: I like orange.\nChen Jie 喜欢什么颜色？"
    },
    "options": [
     {
@@ -98,7 +98,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Sarah: I like pink.\nBen: I like brown.\nTom: I like purple.\n谁喜欢紫色？"
+    "text": "Sarah: I like pink.\nWu Binbin: I like brown.\nTom: I like purple.\n谁喜欢紫色？"
    },
    "options": [
     {
@@ -140,7 +140,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Sarah: What colour is it?\nBen: It's orange.\nBen 说它是什么颜色？"
+    "text": "Sarah: What colour is it?\nWu Binbin: It's orange.\nWu Binbin 说它是什么颜色？"
    },
    "options": [
     {
