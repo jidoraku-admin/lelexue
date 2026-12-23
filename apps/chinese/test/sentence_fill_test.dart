@@ -32,7 +32,11 @@ void main() {
         final words = (rawQ['options'] as List).cast<String>();
         expect(q.id, rawQ['id']);
         expect(q.sentence, contains('___'));
-        expect(q.options.map((o) => o.prompt).toList(), words);
+        // CH-112：选项按题 id 固定洗牌，只比较集合。
+        expect(
+          q.options.map((o) => o.prompt).toList()..sort(),
+          [...words]..sort(),
+        );
         expect(q.answer.prompt, words[rawQ['answerIndex'] as int]);
       }
     });
