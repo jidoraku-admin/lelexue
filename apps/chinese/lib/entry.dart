@@ -1268,7 +1268,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'falling',
-        '第三步 举一反三：找字（点出偏旁一致的字）',
+        '第三步 举一反三：找字（按题干点出要找的字）',
         d.fallingTargets.isEmpty
             ? null
             : () => _pushPractice(
