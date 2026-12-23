@@ -195,9 +195,27 @@ def hit(term, text):
     return re.search(r"(?<![A-Za-z])" + p + r"s?(?![A-Za-z])", text, re.I) is not None
 
 
+def expand_slash(text):
+    """把「Point to your ear/mouth」这类合写拆成两句，各自可被匹配（EN-T-370）。
+    只在比对文本里追加拆开后的句子，不改原数据。"""
+    extra = []
+    for m in re.finditer(r"((?:[A-Za-z']+ )+)([A-Za-z']+)/([A-Za-z']+)", text):
+        extra.append(m.group(1) + m.group(2))
+        extra.append(m.group(1) + m.group(3))
+    return text + " " + " ".join(extra) if extra else text
+
+
 def learn_texts(u):
+    """「学」= learn/pep 学页 + cards 词卡 + explain_manifest 讲解（EN-T-370）。"""
     d = json.load(open(os.path.join(ASSETS, "learn/pep/unit%d.json" % u)))
-    return {l["lessonId"]: json.dumps(l, ensure_ascii=False) for l in d["lessons"]}
+    out = {l["lessonId"]: json.dumps(l, ensure_ascii=False) for l in d["lessons"]}
+    cards = json.load(open(os.path.join(ASSETS, "data/pep/cards/unit%d.json" % u)))
+    out["cards"] = json.dumps(cards, ensure_ascii=False)
+    man = json.load(open(os.path.join(ASSETS, "data/pep/explain_manifest.json")))
+    for l in man["lessons"]:
+        if l["lessonId"].startswith("u%d-" % u):
+            out["explain:" + l["lessonId"]] = json.dumps(l, ensure_ascii=False)
+    return {k: expand_slash(v) for k, v in out.items()}
 
 
 def bank_texts(u):
