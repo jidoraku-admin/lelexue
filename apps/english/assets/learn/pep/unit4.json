@@ -24,7 +24,7 @@
         },
         {
           "type": "vocab",
-          "text": "再认两个：farm 是农场，air 是空气。农场的空气很新鲜。",
+          "text": "再认两个：farm 是农场，air 是空气。农场的空气很新鲜。 深吸一口气可以说 I like the fresh air.（我喜欢新鲜空气。）",
           "words": [
             "farm",
             "air"
@@ -56,7 +56,7 @@
       "keyPoints": [
         "apple 苹果，banana 香蕉。",
         "grape 葡萄，orange 橙子。",
-        "farm 农场，air 空气。",
+        "farm 农场；I like the fresh air.",
         "Do you like ___? 你喜欢___吗？",
         "Yes, I do. / No, I don't."
       ]
@@ -90,7 +90,7 @@
         },
         {
           "type": "pattern",
-          "text": "问怎么帮忙，用 How can we help? 回答比如 We can water the flowers.",
+          "text": "问怎么帮忙，用 How can we help? 回答比如 We can water the flowers. 学校（school）里还可以种新（new）树：We can plant new trees.",
           "words": [
             "water",
             "flower"
@@ -121,7 +121,7 @@
       ],
       "keyPoints": [
         "air 空气，water 水，sun 太阳。",
-        "How can we help? 怎么帮忙？",
+        "We can plant new trees. 种新树",
         "We can water the flowers.",
         "植物需要 air、water 和 sun。",
         "give us 给我们，them 它们。"
@@ -194,11 +194,36 @@
     {
       "lessonId": "u4-d",
       "screens": [
-        {"type": "scene", "text": "学校的小花园要变漂亮，灯灯和同学们决定动手做一座纸花园。"},
-        {"type": "pattern", "text": "Project 纸花园：用彩纸剪出 flower、tree、grass，贴在一张大纸上，再画上 sun 和 water。"},
-        {"type": "pattern", "text": "做完后介绍给大家：This is my paper garden. I plant flowers. We can water the flowers."},
-        {"type": "pattern", "text": "Self-check 自我检查：我会说 Plants need air, water and sun. 吗？我会问 Do you like ___? 吗？我会说 We can water the flowers. 吗？都会了就给自己画颗星。"},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "做纸花园时，哪个词不是图上要贴的植物？", "options": ["flower", "tree", "water"], "answer": 2, "replayScreen": 1}}
+        {
+          "type": "scene",
+          "text": "学校的小花园要变漂亮，灯灯和同学们决定动手做一座纸花园。"
+        },
+        {
+          "type": "pattern",
+          "text": "Project 纸花园：用彩纸剪出 flower、tree、grass，贴在一张大纸上，再画上 sun 和 water。"
+        },
+        {
+          "type": "pattern",
+          "text": "做完后介绍给大家：This is my paper garden. I plant flowers. We can water the flowers."
+        },
+        {
+          "type": "pattern",
+          "text": "Self-check 自我检查：我会说 Plants need air, water and sun. 吗？我会问 Do you like ___? 吗？我会说 We can water the flowers. 吗？都会了就给自己画颗星。"
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "做纸花园时，哪个词不是图上要贴的植物？",
+            "options": [
+              "flower",
+              "tree",
+              "water"
+            ],
+            "answer": 2,
+            "replayScreen": 1
+          }
+        }
       ],
       "keyPoints": [
         "纸花园：剪花、树、草贴一贴。",

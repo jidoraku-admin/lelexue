@@ -105,7 +105,7 @@ U = {
         ]),
         ("B", "How can we help plants?", [
             ("we-can-help", "The school gardens need help. / We can water the flowers. / How can we help?",
-             "p43", "sentence", ["need help", "We can water", "We can plant", "How can we help"]),
+             "p43", "sentence", ["need help", "We can water", "We can plant", "plant new trees", "How can we help"]),
             ("plant-words", "sun、air、water、trees、flowers、grass、garden、plant", "p43-44", "word",
              ["sun", "water", "tree", "flower", "grass", "garden", "plant", "school", "new", "them"]),
             ("plants-need", "Plants need air, water and sun.", "p44", "sentence", ["Plants need"]),

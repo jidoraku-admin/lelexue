@@ -901,6 +901,201 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u04.ch030",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "在农场，你想说「我喜欢新鲜的空气」，应该说："
+   },
+   "options": [
+    {
+     "text": "I like the fresh air."
+    },
+    {
+     "text": "I like the fresh water."
+    },
+    {
+     "text": "I like the fresh farm."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "fresh air 是新鲜空气，I like the fresh air."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 学页（EN-T-350 U4 p40 fresh air，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u04.ch031",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "fresh air 的意思是："
+   },
+   "options": [
+    {
+     "text": "新鲜空气"
+    },
+    {
+     "text": "新鲜水果"
+    },
+    {
+     "text": "新鲜花朵"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "fresh 是新鲜的，air 是空气。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 学页（EN-T-350 U4 p40 fresh air，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u04.ch032",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想说「我们可以种新树」，应该说："
+   },
+   "options": [
+    {
+     "text": "We can plant new trees."
+    },
+    {
+     "text": "We can water new trees."
+    },
+    {
+     "text": "We can like new trees."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "plant 是种，We can plant new trees."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 学页（EN-T-350 U4 p43 plant new trees，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u04.ch033",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "We can plant new trees. 里的 new 是："
+   },
+   "options": [
+    {
+     "text": "新的"
+    },
+    {
+     "text": "旧的"
+    },
+    {
+     "text": "很多"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "new 的意思是「新的」。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 学页（EN-T-350 U4 p43 new，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u04.ch034",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "在 school 的花园里种树。school 是："
+   },
+   "options": [
+    {
+     "text": "学校"
+    },
+    {
+     "text": "农场"
+    },
+    {
+     "text": "动物园"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "school 的意思是「学校」。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 学页（EN-T-350 U4 p43 school，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
   }
  ]
 }
