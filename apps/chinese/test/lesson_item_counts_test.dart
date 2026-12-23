@@ -43,6 +43,15 @@ void main() {
     }
   }
 
+  // CH-127：迁移题多字答案只用词语表内的词，教材无词语表的课（第 3、4、7、9、10、13、19、26 课）不设多字词迁移题，也不要求最少迁移题量。
+  final wordTable = {
+    for (final e in (_json(
+      '$testDocsDataDir/chinese-$defaultChineseVolume-word-list.json',
+    )['lessons'] as Map<String, dynamic>).entries)
+      int.parse(e.key): (e.value as List).cast<String>().toSet(),
+  };
+  final wordTableLessons = wordTable.keys.toSet();
+
   final data = {
     for (var u = 1; u <= 8; u++) u: _json('$testVolumeDir/chinese-unit$u.json'),
   };
@@ -113,11 +122,13 @@ void main() {
           greaterThanOrEqualTo(_minFalling),
           reason: '第 $l 课找字',
         );
-        expect(
-          transfer[l] ?? 0,
-          greaterThanOrEqualTo(_minTransfer),
-          reason: '第 $l 课选词迁移',
-        );
+        if (wordTableLessons.contains(l)) {
+          expect(
+            transfer[l] ?? 0,
+            greaterThanOrEqualTo(_minTransfer),
+            reason: '第 $l 课选词迁移',
+          );
+        }
       }
     }
   });
@@ -200,11 +211,11 @@ void main() {
 
   test('句中选词与选词迁移：CH-63-b 新补题的答案词含所标课次生字、选项互不相同', () {
     const added = <int, Set<String>>{
-      1: {'sf8', 'sf9', 'sf10', 'sf11', 'tr7', 'tr8', 'tr9'},
-      2: {'tr7', 'tr8'},
+      1: {'sf8', 'sf9', 'sf10', 'sf11', 'tr7', 'tr8'},
+      2: {'tr8'},
       3: {'tr7'},
-      6: {'sf11', 'tr7', 'tr8'},
-      8: {'tr7', 'tr8'},
+      6: {'sf11'},
+      8: {'tr7'},
     };
     added.forEach((u, ids) {
       final d = data[u]!;
@@ -218,7 +229,8 @@ void main() {
           final ans = opts[q['answerIndex'] as int];
           expect((q['sentence'] as String).contains(ans), isFalse);
           expect(
-            ans.split('').any(lessonChars[q['lesson']]!.contains),
+            ans.split('').any(lessonChars[q['lesson']]!.contains) ||
+                (wordTable[q['lesson']]?.contains(ans) ?? false),
             isTrue,
             reason: 'u$u ${q['id']} 「$ans」不含第 ${q['lesson']} 课生字',
           );
