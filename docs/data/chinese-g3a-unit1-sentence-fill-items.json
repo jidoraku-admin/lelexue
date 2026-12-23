@@ -3,7 +3,7 @@
     "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
     "subject": "chinese",
     "unit": "第 1 单元（统编版三年级上册）句中选词，CH-11-b5",
-    "source": "由 chinese-unit1.json 的 stepSentenceFill 7 题逐题转换，句子、选项、答案不变；句中空缺保持「___」；CH-98 另补形近字辨认题 23 题（sfx1–sfx23）；CH-105 另补词语表词选词填空 20 题（sfw1–sfw20）；CH-110 另补第 1 课读读记记词选词填空 24 题（sfw21–sfw44）",
+    "source": "由 chinese-unit1.json 的 stepSentenceFill 7 题逐题转换，句子、选项、答案不变；句中空缺保持「___」；CH-98 另补形近字辨认题 23 题（sfx1–sfx23）；CH-105 另补词语表词选词填空 20 题（sfw1–sfw20）；CH-111 另补写字表字形近字辨认题 12 题（sfx24–sfx35）；CH-110 另补第 1 课读读记记词选词填空 24 题（sfw21–sfw44）",
     "note": "原创题目，不含课文原文（0003）；status=draft，发布需真人审核记录（question-model §4）；知识点 k041–k047，一题一码；课次放 params"
   },
   "items": [
@@ -2450,6 +2450,546 @@
       "itemType": "chinese.fill_word",
       "difficulty": 2,
       "stem": {
+        "text": "选出正确的字：秋风一吹，树叶___落了一地。"
+      },
+      "options": [
+        {
+          "text": "飘"
+        },
+        {
+          "text": "瓢"
+        },
+        {
+          "text": "票"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「飘」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课写字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i456",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k119"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：操场上又热___又开心。"
+      },
+      "options": [
+        {
+          "text": "间"
+        },
+        {
+          "text": "闹"
+        },
+        {
+          "text": "问"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「闹」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课写字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i457",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k120"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：这棵大树的树干很___，两个人才抱得住。"
+      },
+      "options": [
+        {
+          "text": "组"
+        },
+        {
+          "text": "租"
+        },
+        {
+          "text": "粗"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「粗」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课写字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i458",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k121"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：他的身体很强___，一点也不怕冷。"
+      },
+      "options": [
+        {
+          "text": "壮"
+        },
+        {
+          "text": "状"
+        },
+        {
+          "text": "牡"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「壮」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课写字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i459",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k122"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：小明把房间打扫得干净整___。"
+      },
+      "options": [
+        {
+          "text": "结"
+        },
+        {
+          "text": "洁"
+        },
+        {
+          "text": "沽"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「洁」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课写字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i460",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k123"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：涂了护手霜，手上的皮肤变得很滋___。"
+      },
+      "options": [
+        {
+          "text": "闰"
+        },
+        {
+          "text": "间"
+        },
+        {
+          "text": "润"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「润」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课写字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i461",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k124"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：台风来了，外面刮起了___风。"
+      },
+      "options": [
+        {
+          "text": "狂"
+        },
+        {
+          "text": "狠"
+        },
+        {
+          "text": "往"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「狂」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课写字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i462",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k125"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：小明每天坚持练字，终于成___了。"
+      },
+      "options": [
+        {
+          "text": "攻"
+        },
+        {
+          "text": "功"
+        },
+        {
+          "text": "工"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「功」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课写字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i463",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k126"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：同学之间要___相帮助，团结友爱。"
+      },
+      "options": [
+        {
+          "text": "互"
+        },
+        {
+          "text": "五"
+        },
+        {
+          "text": "牙"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「互」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课写字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i464",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k127"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：小狗跑得太急，一头___在了门上。"
+      },
+      "options": [
+        {
+          "text": "磁"
+        },
+        {
+          "text": "砰"
+        },
+        {
+          "text": "碰"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「碰」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课写字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i465",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k128"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：秋天到了，银杏树的叶子变___了。"
+      },
+      "options": [
+        {
+          "text": "横"
+        },
+        {
+          "text": "黄"
+        },
+        {
+          "text": "荒"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「黄」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课写字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i466",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k129"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：他写作业写得太___，错了好几个字。"
+      },
+      "options": [
+        {
+          "text": "忌"
+        },
+        {
+          "text": "急"
+        },
+        {
+          "text": "思"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「急」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课写字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i467",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k130"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
         "text": "运动会上，同学们精神___，喊声响彻操场。"
       },
       "options": [
@@ -2483,14 +3023,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i456",
+      "id": "chinese.g3a.u01.i468",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k119"
+        "chinese.g3.v1.u01.k131"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -2528,14 +3068,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i457",
+      "id": "chinese.g3a.u01.i469",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k120"
+        "chinese.g3.v1.u01.k132"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -2573,14 +3113,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i458",
+      "id": "chinese.g3a.u01.i470",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k121"
+        "chinese.g3.v1.u01.k133"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -2618,14 +3158,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i459",
+      "id": "chinese.g3a.u01.i471",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k122"
+        "chinese.g3.v1.u01.k134"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -2663,14 +3203,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i460",
+      "id": "chinese.g3a.u01.i472",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k123"
+        "chinese.g3.v1.u01.k135"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -2708,14 +3248,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i461",
+      "id": "chinese.g3a.u01.i473",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k124"
+        "chinese.g3.v1.u01.k136"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -2753,14 +3293,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i462",
+      "id": "chinese.g3a.u01.i474",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k125"
+        "chinese.g3.v1.u01.k137"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -2798,14 +3338,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i463",
+      "id": "chinese.g3a.u01.i475",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k126"
+        "chinese.g3.v1.u01.k138"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -2843,14 +3383,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i464",
+      "id": "chinese.g3a.u01.i476",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k127"
+        "chinese.g3.v1.u01.k139"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -2888,14 +3428,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i465",
+      "id": "chinese.g3a.u01.i477",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k128"
+        "chinese.g3.v1.u01.k140"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -2933,14 +3473,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i466",
+      "id": "chinese.g3a.u01.i478",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k129"
+        "chinese.g3.v1.u01.k141"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -2978,14 +3518,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i467",
+      "id": "chinese.g3a.u01.i479",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k130"
+        "chinese.g3.v1.u01.k142"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -3023,14 +3563,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i468",
+      "id": "chinese.g3a.u01.i480",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k131"
+        "chinese.g3.v1.u01.k143"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -3068,14 +3608,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i469",
+      "id": "chinese.g3a.u01.i481",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k132"
+        "chinese.g3.v1.u01.k144"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -3113,14 +3653,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i470",
+      "id": "chinese.g3a.u01.i482",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k133"
+        "chinese.g3.v1.u01.k145"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -3158,14 +3698,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i471",
+      "id": "chinese.g3a.u01.i483",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k134"
+        "chinese.g3.v1.u01.k146"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -3203,14 +3743,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i472",
+      "id": "chinese.g3a.u01.i484",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k135"
+        "chinese.g3.v1.u01.k147"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -3248,14 +3788,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i473",
+      "id": "chinese.g3a.u01.i485",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k136"
+        "chinese.g3.v1.u01.k148"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -3293,14 +3833,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i474",
+      "id": "chinese.g3a.u01.i486",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k137"
+        "chinese.g3.v1.u01.k149"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -3338,14 +3878,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i475",
+      "id": "chinese.g3a.u01.i487",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k138"
+        "chinese.g3.v1.u01.k150"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -3383,14 +3923,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i476",
+      "id": "chinese.g3a.u01.i488",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k139"
+        "chinese.g3.v1.u01.k151"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -3428,14 +3968,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i477",
+      "id": "chinese.g3a.u01.i489",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k140"
+        "chinese.g3.v1.u01.k152"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
@@ -3473,14 +4013,14 @@
       "status": "draft"
     },
     {
-      "id": "chinese.g3a.u01.i478",
+      "id": "chinese.g3a.u01.i490",
       "subject": "chinese",
       "stage": "primary",
       "grade": 3,
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "chinese.g3.v1.u01.k141"
+        "chinese.g3.v1.u01.k153"
       ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,

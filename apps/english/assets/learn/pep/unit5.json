@@ -11,7 +11,7 @@
         {"type": "scene", "text": "下雨后天边出现了彩虹，灯灯和阿圆想知道每种颜色叫什么。"},
         {"type": "vocab", "text": "先认三种颜色：blue 是蓝色，black 是黑色，white 是白色。", "words": ["blue", "black", "white"]},
         {"type": "vocab", "text": "再认 orange 是橙色。", "words": ["orange"]},
-        {"type": "pattern", "text": "想问颜色，用 What colour is it? 回答用 It's ___. 比如 It's blue.", "words": ["blue"]},
+        {"type": "pattern", "text": "想问颜色，用 What colour is it? 回答用 It's ___. 比如 It's blue. 草地是 It's green.", "words": ["blue"]},
         {"type": "pattern", "text": "两种颜色放在一起会变出新颜色：Red and blue make purple.（红和蓝变成紫）", "words": ["red", "blue", "make"]},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "有人问 What colour is it?，天空是蓝色，应该说？", "options": ["It's blue.", "I like pink.", "What colour is it?"], "answer": 0, "replayScreen": 3}}
       ],
@@ -28,7 +28,7 @@
       "screens": [
         {"type": "scene", "text": "阿圆打开一盒蜡笔，灯灯说：快看，还有好多颜色！"},
         {"type": "vocab", "text": "先认三种颜色：pink 是粉色，purple 是紫色，brown 是棕色。", "words": ["pink", "purple", "brown"]},
-        {"type": "pattern", "text": "想说喜欢的颜色，用 I like ___. 比如 I like pink. 喜欢两种颜色用 and：I like red and pink. 想画画：draw 是画，some 是一些，draw some colours 就是画些颜色。", "words": ["pink"]},
+        {"type": "pattern", "text": "想问对方喜欢什么颜色，用 What colours do you like?（你喜欢什么颜色？）想说喜欢的颜色，用 I like ___. 比如 I like pink. 喜欢两种颜色用 and：I like red and pink. 想画画：draw 是画，some 是一些，draw some colours 就是画些颜色。", "words": ["pink"]},
         {"type": "pattern", "text": "Listen and do 听口令做动作：Sit down.（坐下）Turn around.（转身）Touch the ground.（摸地面）Jump up and down.（上下跳）", "words": []},
         {"type": "pattern", "text": "Start to read 小阅读：颜色有含义。红色 red 说 No!（不行！）绿色 green 说 Go!（走！）黄色 yellow 说 Be careful!（小心！）蓝色 blue 说 Use again!（再用！）混色：yellow 加 red，会变成 orange。", "words": ["red", "green", "yellow", "blue"]},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "你喜欢紫色，应该说？", "options": ["I like purple.", "It's black.", "What colour is it?"], "answer": 0, "replayScreen": 3}}

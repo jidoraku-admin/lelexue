@@ -1291,6 +1291,84 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.ch034",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "颜色有含义：蓝色提醒我们「再用一次」，英文是："
+   },
+   "options": [
+    {
+     "text": "Use again!"
+    },
+    {
+     "text": "Go!"
+    },
+    {
+     "text": "Be careful!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "蓝色的含义是 Use again!（再用一次）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep/unit5.json 学页（EN-T-360 U5 p57 Use again!，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.ch035",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "草地是绿色的。别人问 What colour is it? 你应该答："
+   },
+   "options": [
+    {
+     "text": "It's green."
+    },
+    {
+     "text": "It's blue."
+    },
+    {
+     "text": "I like green."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回答颜色用 It's ___.，草是绿色，答 It's green."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep/unit5.json 学页（EN-T-360 U5 p52 It's green.，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
   }
  ]
 }
