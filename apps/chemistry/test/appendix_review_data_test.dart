@@ -24,13 +24,13 @@ void main() {
     }
   });
 
-  test('整理与提升：第 5、6、7 单元各 4 个结构节点，页码对应教材', () {
+  test('整理与提升：第 1–7 单元各 4 个结构节点，页码对应教材', () {
     final raw = File(
       'assets/rj/g9a/data/chemistry_unit_reviews.json',
     ).readAsStringSync();
     final list = parseUnitReviews(raw);
-    expect(list.map((u) => u.unit).toList(), [5, 6, 7]);
-    expect(list.map((u) => u.page).toList(), ['P123', 'P151', 'P178']);
+    expect(list.map((u) => u.unit).toList(), [1, 2, 3, 4, 5, 6, 7]);
+    expect(list.map((u) => u.page).toList(), ['P34', 'P57', 'P85', 'P111', 'P123', 'P151', 'P178']);
     for (final u in list) {
       expect(u.nodes.length, 4);
       for (final n in u.nodes) {
@@ -54,7 +54,13 @@ void main() {
         home: ReviewAppendixPage(reviews: reviews, instruments: ins),
       ),
     );
-    expect(find.byKey(const Key('review-unit-5')), findsOneWidget);
+    expect(find.byKey(const Key('review-unit-1')), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('review-unit-7')),
+      200,
+    );
+    expect(find.byKey(const Key('review-unit-7')), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('仪器图鉴'), 200);
     expect(find.text('仪器图鉴'), findsOneWidget);
   });
 }
