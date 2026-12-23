@@ -10843,6 +10843,18 @@
       "还书",
       "归还"
      ]
+    },
+    "禁": {
+     "pinyin": "jīn",
+     "radical": "示",
+     "radicalName": "示字旁",
+     "strokeCount": 13,
+     "structure": "上下",
+     "meaning": "「情不自禁」，抑制不住",
+     "words": [
+      "情不自禁",
+      "不禁"
+     ]
     }
    }
   }
