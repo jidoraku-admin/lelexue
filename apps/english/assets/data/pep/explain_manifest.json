@@ -276,7 +276,7 @@
     "english.g3.pep.u04.k004"
    ],
    "script": {
-    "what": "问怎么帮忙用 How can we help?，回答 We can water the flowers.；说植物需要 Plants need air, water and sun.；在学校还可以 We can plant new trees.（新的树）。",
+    "what": "先说花园的情况 The school gardens need help.；问怎么帮忙用 How can we help?，回答 We can water the flowers.；说植物需要 Plants need air, water and sun.；在学校还可以 We can plant new trees.（新的树）。",
     "why": "can 后面直接接动作；need 后面接要的东西。",
     "demo": "点 air、water、sun 三样，看植物长高，句子联动成 Plants need ___."
    },
