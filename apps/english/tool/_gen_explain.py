@@ -60,16 +60,12 @@ ls = [
       "问句开头 Do 对应答句里的 do；有说 Yes, I do.，没有说 No, I don't.",
       "朋友家门口问答有没有宠物的短故事（片 V2）。", video="en-u3-a-pet-question",
       voice="在朋友家门口，小朋友问 Do you have a pet? 朋友笑着回答 Yes, I do."),
-    L("u3-b", ["u03.k001", "u03.k002"], "demo", "sort_baskets",
-      "问是什么动物：What's this? It's a / an ___.；元音开头的词前用 an。",
-      "an 后面的词以元音音（a e i o u 的读音）开头，a 和 an 连起来读更顺；apple 读起来以元音音开头，所以是 an apple。",
-      "把动物或物品词拖进 a 篮或 an 篮，放进去时听 a / an 加词的连读差别。",
-      {"baskets": [{"label": "a", "hint": "后面是辅音音"}, {"label": "an", "hint": "后面是元音音"}],
-       "items": [{"word": "apple", "basket": "an"}, {"word": "elephant", "basket": "an"},
-                 {"word": "orange", "basket": "an"}, {"word": "cat", "basket": "a"},
-                 {"word": "dog", "basket": "a"}, {"word": "bear", "basket": "a"}],
-       "audioHint": "连读"},
-      note="样板：新课只换 items 与 baskets"),
+    L("u3-b", ["u03.k001", "u03.k002"], "demo", "qa_pair",
+      "问是什么动物：What's this? It's a / an ___.；教材第 32 页有 It's an elephant. 整句跟着说。",
+      "教材第 32 页的句子 It's an elephant. 里是 an，整句记住、跟着读就行。",
+      "先听问句 What's this?，再听答句 It's an elephant.，整句跟读。",
+      {"q": "What's this?", "a": "It's an elephant."},
+      note="只讲教材整句，不演示 a/an 元音规则（EN-T-368）"),
     L("u3-c", ["u03.k005"], "keep", "",
       "说喜欢或拥有的动物：I like ___. / I have a ___.",
       "like 表示「喜欢」，have 表示「有」，说话先想清是喜欢还是拥有。",
@@ -163,12 +159,8 @@ def shared(d):
         if t == "compare_toggle":
             tpl, data = "compare", {"a": {"label": "tall", "text": dm["sentences"][0] + " 超过参照线"},
                                     "b": {"label": "short", "text": dm["sentences"][1] + " 低于参照线"}}
-        elif t == "sort_baskets":
-            by = {"a": [], "an": []}
-            for it in dm["items"]:
-                by[it["basket"]].append(it["word"])
-            tpl, data = "compare", {"a": {"label": "a 篮（后面是辅音音）", "text": "a " + "、a ".join(by["a"])},
-                                    "b": {"label": "an 篮（后面是元音音）", "text": "an " + "、an ".join(by["an"])}}
+        elif t == "qa_pair":
+            tpl, data = "compare", {"a": {"label": "问", "text": dm["q"]}, "b": {"label": "答", "text": dm["a"]}}
         else:
             tpl, data = "step_through", {"steps": steps_of(d)}
         o["demo"] = {"template": tpl, "data": data}
