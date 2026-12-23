@@ -1207,6 +1207,9 @@
         ],
         "zoo": [
          "u3-b"
+        ],
+        "Miss White": [
+         "u3-b"
         ]
        },
        "practice": {
@@ -1243,10 +1246,15 @@
          "english.g3.pep.u03.jp005"
         ],
         "zoo": [
-         "english.g3.pep.u03.ch017"
+         "english.g3.pep.u03.ch017",
+         "english.g3.pep.u03.ch033"
+        ],
+        "Miss White": [
+         "english.g3.pep.u03.ch033",
+         "english.g3.pep.u03.ch034"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       },
       {
        "id": "en.g3a.u03.b.its-a-an",
@@ -1434,6 +1442,9 @@
         "No, I don't": [
          "u4-a",
          "u4-c"
+        ],
+        "fresh air": [
+         "u4-a"
         ]
        },
        "practice": {
@@ -1451,9 +1462,13 @@
          "english.g3.pep.u04.ch002",
          "english.g3.pep.u04.ch003",
          "english.g3.pep.u04.ch005"
+        ],
+        "fresh air": [
+         "english.g3.pep.u04.ch030",
+         "english.g3.pep.u04.ch031"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       },
       {
        "id": "en.g3a.u04.a.fruit-words",
@@ -1517,7 +1532,7 @@
         "farm": [
          "english.g3.pep.u04.ch006",
          "english.g3.pep.u04.ch010",
-         "english.g3.pep.u04.jp002"
+         "english.g3.pep.u04.ch030"
         ],
         "air": [
          "english.g3.pep.u04.ch006",
@@ -1557,6 +1572,7 @@
         "need help",
         "We can water",
         "We can plant",
+        "plant new trees",
         "How can we help"
        ],
        "study": {
@@ -1564,6 +1580,12 @@
          "u4-b",
          "u4-c",
          "u4-d"
+        ],
+        "We can plant": [
+         "u4-b"
+        ],
+        "plant new trees": [
+         "u4-b"
         ],
         "How can we help": [
          "u4-b",
@@ -1575,6 +1597,14 @@
          "english.g3.pep.u04.ch008",
          "english.g3.pep.u04.ch014",
          "english.g3.pep.u04.ch022"
+        ],
+        "We can plant": [
+         "english.g3.pep.u04.ch032",
+         "english.g3.pep.u04.ch033"
+        ],
+        "plant new trees": [
+         "english.g3.pep.u04.ch032",
+         "english.g3.pep.u04.ch033"
         ],
         "How can we help": [
          "english.g3.pep.u04.ch007",
@@ -1632,6 +1662,12 @@
          "u4-c",
          "u4-d"
         ],
+        "school": [
+         "u4-b"
+        ],
+        "new": [
+         "u4-b"
+        ],
         "them": [
          "u4-b",
          "u4-c"
@@ -1649,7 +1685,9 @@
          "english.g3.pep.u04.ch012"
         ],
         "tree": [
-         "english.g3.pep.u04.ch018"
+         "english.g3.pep.u04.ch018",
+         "english.g3.pep.u04.ch032",
+         "english.g3.pep.u04.ch033"
         ],
         "flower": [
          "english.g3.pep.u04.ch008",
@@ -1668,11 +1706,18 @@
          "english.g3.pep.u04.ch008",
          "english.g3.pep.u04.ch009"
         ],
+        "school": [
+         "english.g3.pep.u04.ch034"
+        ],
+        "new": [
+         "english.g3.pep.u04.ch032",
+         "english.g3.pep.u04.ch033"
+        ],
         "them": [
          "english.g3.pep.u04.ch023"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       },
       {
        "id": "en.g3a.u04.b.plants-need",
@@ -2236,6 +2281,9 @@
          "u6-b",
          "u6-c",
          "u6-d"
+        ],
+        "Me too": [
+         "u6-a"
         ]
        },
        "practice": {
@@ -2248,9 +2296,13 @@
          "english.g3.pep.u06.ch004",
          "english.g3.pep.u06.ch005",
          "english.g3.pep.u06.ch006"
+        ],
+        "Me too": [
+         "english.g3.pep.u06.ch033",
+         "english.g3.pep.u06.ch034"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       },
       {
        "id": "en.g3a.u06.a.numbers-1-5",
