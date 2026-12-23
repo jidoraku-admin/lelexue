@@ -107,10 +107,8 @@
    {
     "kind": "语文园地等",
     "textbook": "语文园地一 P11–12：梳理交流（新鲜感词句）；词句段运用（成语特点发现；朗读语气；给兴趣小组取名）；日积月累《所见》",
-    "productIds": [
-     "garden.u1"
-    ],
-    "status": "covered"
+    "productIds": [],
+    "status": "missing"
    }
   ],
   "2": [
@@ -137,23 +135,8 @@
    {
     "kind": "语文园地等",
     "textbook": "语文园地二 P25–26：梳理交流（理解词语的方法）；词句段运用（形容四季的词语；用什么方法理解加点词）；书写提示（横平竖直；钢笔执笔姿势）；日积月累《舟夜书所见》",
-    "productIds": [
-     "garden.u2"
-    ],
-    "status": "covered"
-   },
-   {
-    "kind": "古诗",
-    "textbook": "古诗三首 P14–15：望洞庭、山行、夜书所见（背诵、默写《山行》；判断季节；借注释说诗意）",
-    "productIds": [
-     "a4-7",
-     "a4-8",
-     "a4-9",
-     "a4-10",
-     "a4-11",
-     "a4-12"
-    ],
-    "status": "covered"
+    "productIds": [],
+    "status": "missing"
    }
   ],
   "3": [
@@ -183,10 +166,8 @@
    {
     "kind": "语文园地等",
     "textbook": "语文园地三 P43–44：梳理交流（预测心得）；识字加油站（恒圣萌妥轴阁培厘，查字典认字）；词句段运用（提示语与标点；修改符号）；日积月累（4 句）",
-    "productIds": [
-     "garden.u3"
-    ],
-    "status": "covered"
+    "productIds": [],
+    "status": "missing"
    }
   ],
   "4": [
@@ -210,18 +191,8 @@
    {
     "kind": "语文园地等",
     "textbook": "语文园地四 P55–56：梳理交流（童话阅读体会）；识字加油站（形近字对比：申/介/宗/旨/占/乏）；词句段运用（多音字 处、假、中；口字旁动作词与拟声词；数字成语）；日积月累（3 句）；快乐读书吧《在那奇妙的王国里》P57–58",
-    "productIds": [
-     "garden.u4"
-    ],
-    "status": "covered"
-   },
-   {
-    "kind": "快乐读书吧",
-    "textbook": "快乐读书吧《在那奇妙的王国里》P57–58（童话推荐阅读）",
-    "productIds": [
-     "garden.u4"
-    ],
-    "status": "covered"
+    "productIds": [],
+    "status": "missing"
    }
   ],
   "5": [
@@ -246,10 +217,8 @@
    {
     "kind": "语文园地等",
     "textbook": "梳理与交流、初试身手 P64（留心观察的好处；用几句话写观察）",
-    "productIds": [
-     "garden.u5"
-    ],
-    "status": "covered"
+    "productIds": [],
+    "status": "missing"
    }
   ],
   "6": [
@@ -274,10 +243,8 @@
    {
     "kind": "语文园地等",
     "textbook": "语文园地六 P81–82：梳理交流（关键语句位置）；词句段运用（「得」后补充；ABB/AABB 类词语；用开头句说一段话）；日积月累《早发白帝城》；另：第16课小练笔 P72",
-    "productIds": [
-     "garden.u6"
-    ],
-    "status": "partial"
+    "productIds": [],
+    "status": "missing"
    }
   ],
   "7": [
@@ -311,23 +278,8 @@
    {
     "kind": "语文园地等",
     "textbook": "语文园地七 P93–94：梳理交流（摘抄方法）；识字加油站（虫字旁：田螺/螃蟹；鱼字旁：鲤鱼/鲫鱼/鲨鱼）；词句段运用（叠词；照样子说）；书写提示（撇捺舒展）；日积月累《采莲曲》",
-    "productIds": [
-     "garden.u7"
-    ],
-    "status": "covered"
-   },
-   {
-    "kind": "古诗",
-    "textbook": "古诗三首 P84–85：鹿柴、望天门山、饮湖上初晴后雨（背诵、默写《望天门山》；借注释说诗意并想象景色）",
-    "productIds": [
-     "a20-4",
-     "a20-5",
-     "a20-6",
-     "a20-7",
-     "a20-8",
-     "a20-9"
-    ],
-    "status": "covered"
+    "productIds": [],
+    "status": "missing"
    }
   ],
   "8": [
@@ -360,10 +312,8 @@
    {
     "kind": "语文园地等",
     "textbook": "语文园地八 P107–108：梳理交流（默读的做法）；识字加油站（目字旁：睁眨瞪瞅怒眶呆睹）；词句段运用（近义词能否互换；列清单）；日积月累（3 条）",
-    "productIds": [
-     "garden.u8"
-    ],
-    "status": "covered"
+    "productIds": [],
+    "status": "missing"
    }
   ]
  },
@@ -372,23 +322,31 @@
    "afterClassItems": [
     {
      "textbook": "朗读并想象画面",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l1#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "画出有新鲜感的词句并交流",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l1#card2"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "说这所学校的特别之处",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l1#card3"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "选场景说自己的学校",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l1#card4"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "读记词语四组（昂扬/飘扬/墙壁/摇晃的词语）",
@@ -431,7 +389,13 @@
      "cz1-扬",
      "cz1-凤",
      "cz1-墙",
-     "cz1-晃"
+     "cz1-晃",
+     "cz1-飘",
+     "cz1-热",
+     "cz1-闹",
+     "cz1-粗",
+     "cz1-壮",
+     "cz1-洁"
     ],
     "radicalIds": [
      "c-start-zhao",
@@ -477,7 +441,36 @@
      "sfw8",
      "sfw9",
      "sfw10",
-     "sfw11"
+     "sfw11",
+     "sfx24",
+     "sfx25",
+     "sfx26",
+     "sfx27",
+     "sfx28",
+     "sfw21",
+     "sfw22",
+     "sfw23",
+     "sfw24",
+     "sfw25",
+     "sfw26",
+     "sfw27",
+     "sfw28",
+     "sfw29",
+     "sfw30",
+     "sfw31",
+     "sfw32",
+     "sfw33",
+     "sfw34",
+     "sfw35",
+     "sfw36",
+     "sfw37",
+     "sfw38",
+     "sfw39",
+     "sfw40",
+     "sfw41",
+     "sfw42",
+     "sfw43",
+     "sfw44"
     ],
     "transferIds": [
      "tr1",
@@ -514,23 +507,31 @@
    "afterClassItems": [
     {
      "textbook": "朗读并想象花「跳舞、狂欢」",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l2#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "体会加点词句（湿润、碰触着、簌簌地等）的表达",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l2#card2"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "仿写「…一来，他们便…」",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l2#card3"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "资料袋（泰戈尔）",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l2#card4"
+     ],
+     "status": "covered"
     }
    ],
    "title": "花的学校",
@@ -562,7 +563,14 @@
      "di",
      "cz2-轰",
      "cz2-荒",
-     "cz2-罚"
+     "cz2-罚",
+     "cz2-润",
+     "cz2-狂",
+     "cz2-功",
+     "cz2-互",
+     "cz2-碰",
+     "cz2-黄",
+     "cz2-急"
     ],
     "radicalIds": [
      "c-shi",
@@ -603,7 +611,14 @@
      "sfw17",
      "sfw18",
      "sfw19",
-     "sfw20"
+     "sfw20",
+     "sfx29",
+     "sfx30",
+     "sfx31",
+     "sfx32",
+     "sfx33",
+     "sfx34",
+     "sfx35"
     ],
     "transferIds": [
      "tr7",
@@ -636,13 +651,17 @@
    "afterClassItems": [
     {
      "textbook": "默读，说课文讲了什么事并谈看法",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l3#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "画出有新鲜感的词句交流",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l3#card2"
+     ],
+     "status": "covered"
     }
    ],
    "title": "不懂就要问",
@@ -689,7 +708,8 @@
      "sfx18",
      "sfx19",
      "sfx20",
-     "sfx23"
+     "sfx23",
+     "sfx36"
     ],
     "transferIds": [
      "tr5",
@@ -711,18 +731,24 @@
    "afterClassItems": [
     {
      "textbook": "朗读、背诵三首古诗，默写《山行》",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l4#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "判断三首写的季节",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l4#card2"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "结合注释说诗句意思（望洞庭、山行、夜书所见）",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l4#card3"
+     ],
+     "status": "covered"
     }
    ],
    "title": "古诗三首",
@@ -805,13 +831,17 @@
    "afterClassItems": [
     {
      "textbook": "朗读，抄喜欢的句子",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l5#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "说出理解加点词（明朗、规则/凌乱）的方法",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l5#card2"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "读记词语两组（印、列）",
@@ -822,13 +852,17 @@
     },
     {
      "textbook": "选做：写上学路上的景色",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l5#card3"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "阅读链接",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l5#card4"
+     ],
+     "status": "covered"
     }
    ],
    "title": "铺满金色巴掌的水泥道",
@@ -913,7 +947,31 @@
      "sfw19",
      "sfw20",
      "sfw21",
-     "sfw22"
+     "sfw22",
+     "sfw41",
+     "sfw42",
+     "sfw43",
+     "sfw44",
+     "sfw45",
+     "sfw46",
+     "sfw47",
+     "sfw48",
+     "sfw49",
+     "sfw50",
+     "sfw51",
+     "sfw52",
+     "sfw53",
+     "sfw54",
+     "sfw55",
+     "sfw56",
+     "sfw57",
+     "sfw58",
+     "sfw59",
+     "sfw60",
+     "sfw61",
+     "sfw62",
+     "sfw63",
+     "sfw64"
     ],
     "transferIds": [
      "tr5",
@@ -947,23 +1005,31 @@
    "afterClassItems": [
     {
      "textbook": "朗读，背第2自然段",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l6#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "课文从哪几方面写秋天",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l6#card2"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "仿写「它把黄色给了银杏树…」",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l6#card3"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "旁批：理解词语的方法",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l6#card4"
+     ],
+     "status": "covered"
     }
    ],
    "title": "秋天的雨",
@@ -1062,7 +1128,8 @@
      "sfw37",
      "sfw38",
      "sfw39",
-     "sfw40"
+     "sfw40",
+     "sfw65"
     ],
     "transferIds": [
      "tr1",
@@ -1098,8 +1165,10 @@
    "afterClassItems": [
     {
      "textbook": "朗读并想象，交流听到的秋天声音",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l7#card1"
+     ],
+     "status": "covered"
     }
    ],
    "title": "听听，秋的声音",
@@ -1181,8 +1250,10 @@
     },
     {
      "textbook": "说老屋的印象",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l8#card1"
+     ],
+     "status": "covered"
     }
    ],
    "title": "总也倒不了的老屋",
@@ -1221,7 +1292,14 @@
      "cz8-孵",
      "cz8-叽",
      "cz8-偶",
-     "cz8-尔"
+     "cz8-尔",
+     "cz8-屋",
+     "cz8-板",
+     "cz8-准",
+     "cz8-备",
+     "cz8-等",
+     "cz8-暴",
+     "cz8-漂"
     ],
     "radicalIds": [
      "c-miao",
@@ -1282,7 +1360,15 @@
      "sfw24",
      "sfw25",
      "sfw26",
-     "sfw27"
+     "sfw27",
+     "sfx8_deng",
+     "sfx48",
+     "sfx49",
+     "sfx50",
+     "sfx51",
+     "sfx52",
+     "sfx53",
+     "sfx54"
     ],
     "transferIds": [
      "tr3",
@@ -1340,8 +1426,10 @@
     },
     {
      "textbook": "读标题、书名猜内容",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l9#card1"
+     ],
+     "status": "covered"
     }
    ],
    "title": "犟龟",
@@ -1430,13 +1518,17 @@
     },
     {
      "textbook": "说喜欢的内容",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l10#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "选书读给同学并在停顿处让对方猜",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l10#card2"
+     ],
+     "status": "covered"
     }
    ],
    "title": "小狗学叫",
@@ -1575,13 +1667,17 @@
    "afterClassItems": [
     {
      "textbook": "朗读",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l11#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "说奶奶讲了哪些宝葫芦的故事（感受想象）",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l11#card2"
+     ],
+     "status": "covered"
     }
    ],
    "title": "宝葫芦的秘密",
@@ -1624,7 +1720,9 @@
      "cz11-葵",
      "cz11-罢",
      "cz11-冲",
-     "cz11-系"
+     "cz11-系",
+     "cz11-芦",
+     "cz11-葫"
     ],
     "radicalIds": [
      "c-jue",
@@ -1684,7 +1782,9 @@
      "sfw22",
      "sfw23",
      "sfw24",
-     "sfw25"
+     "sfw25",
+     "sfx50",
+     "sfx51"
     ],
     "transferIds": [
      "tr4",
@@ -1714,18 +1814,24 @@
    "afterClassItems": [
     {
      "textbook": "分角色朗读，读出语气",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l12#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "找三处看出「非常要好的朋友」",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l12#card2"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "画红头旅行路线并讲故事",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l12#card3"
+     ],
+     "status": "covered"
     }
    ],
    "title": "在牛肚子里旅行",
@@ -1825,7 +1931,18 @@
      "sfw48",
      "sfw49",
      "sfw50",
-     "sfw51"
+     "sfw51",
+     "sfw60",
+     "sfw61",
+     "sfw62",
+     "sfw63",
+     "sfw64",
+     "sfw65",
+     "sfw66",
+     "sfw67",
+     "sfw68",
+     "sfw69",
+     "sfw70"
     ],
     "transferIds": [
      "tr3",
@@ -1873,13 +1990,17 @@
    "afterClassItems": [
     {
      "textbook": "默读，说围绕一块奶酪讲了什么事",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l13#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "说喜不喜欢蚂蚁队长及理由",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l13#card2"
+     ],
+     "status": "covered"
     }
    ],
    "title": "一块奶酪",
@@ -2008,8 +2129,10 @@
     },
     {
      "textbook": "读句子想象翠鸟捕鱼（加点动词）",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l14#card1"
+     ],
+     "status": "covered"
     }
    ],
    "title": "搭船的鸟",
@@ -2124,18 +2247,24 @@
    "afterClassItems": [
     {
      "textbook": "朗读并想象",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l15#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "补充第3自然段（草地早、中、晚的变化及原因）",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l15#card2"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "交流留意到的事物变化",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l15#card3"
+     ],
+     "status": "covered"
     }
    ],
    "title": "金色的草地",
@@ -2258,18 +2387,24 @@
    "afterClassItems": [
     {
      "textbook": "朗读，说从哪看出风景优美、物产丰富",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l16#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "选喜欢的部分向别人介绍",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l16#card2"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "小练笔：围绕一个意思写几句",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l16#card3"
+     ],
+     "status": "covered"
     }
    ],
    "title": "富饶的西沙群岛",
@@ -2411,8 +2546,10 @@
    "afterClassItems": [
     {
      "textbook": "朗读，说写了海滨小城哪些景象",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l17#card1"
+     ],
+     "status": "covered"
     }
    ],
    "title": "海滨小城",
@@ -2547,23 +2684,31 @@
    "afterClassItems": [
     {
      "textbook": "朗读，说为什么是「大花园」「宝库」",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l18#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "体会加点词（抽出、浸）好在哪",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l18#card2"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "选季节旅游说理由",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l18#card3"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "选做：家乡哪个季节最美",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l18#card4"
+     ],
+     "status": "covered"
     }
    ],
    "title": "美丽的小兴安岭",
@@ -2641,7 +2786,40 @@
      "sfx28",
      "sfx29",
      "sfx30",
-     "sfx31"
+     "sfx31",
+     "sfw158",
+     "sfw159",
+     "sfw160",
+     "sfw161",
+     "sfw162",
+     "sfw163",
+     "sfw164",
+     "sfw165",
+     "sfw166",
+     "sfw167",
+     "sfw168",
+     "sfw169",
+     "sfw170",
+     "sfw171",
+     "sfw172",
+     "sfw173",
+     "sfw174",
+     "sfw175",
+     "sfw176",
+     "sfw177",
+     "sfw178",
+     "sfw179",
+     "sfw180",
+     "sfw181",
+     "sfw182",
+     "sfw183",
+     "sfw184",
+     "sfw185",
+     "sfw186",
+     "sfw187",
+     "sfw188",
+     "sfw189",
+     "sfw190"
     ],
     "transferIds": [
      "tr5",
@@ -2673,8 +2851,10 @@
    "afterClassItems": [
     {
      "textbook": "默读，找段落关键语句，说介绍了香港哪些内容，为什么叫「璀璨的明珠」",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l19#card1"
+     ],
+     "status": "covered"
     }
    ],
    "title": "香港，璀璨的明珠",
@@ -2755,13 +2935,17 @@
    "afterClassItems": [
     {
      "textbook": "朗读、背诵三首古诗，默写《望天门山》",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l20#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "说诗句意思并想象景色（鹿柴、望天门山、饮湖上初晴后雨）",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l20#card2"
+     ],
+     "status": "covered"
     }
    ],
    "title": "古诗三首",
@@ -2838,25 +3022,31 @@
    "afterClassItems": [
     {
      "textbook": "朗读体会声音之美，背第2～3自然段",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l21#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "填一填说写了哪些声音",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l21#card2"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "读描写声音的词语",
      "productIds": [
-      "u7-l21#word"
+      "after-class-l21#card3"
      ],
      "status": "covered"
     },
     {
      "textbook": "阅读链接",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l21#card4"
+     ],
+     "status": "covered"
     }
    ],
    "title": "大自然的声音",
@@ -2929,7 +3119,48 @@
      "sfx13",
      "sfx14",
      "sfx15",
-     "sfx27"
+     "sfx27",
+     "sfw1",
+     "sfw2",
+     "sfw3",
+     "sfw4",
+     "sfw5",
+     "sfw6",
+     "sfw7",
+     "sfw8",
+     "sfw9",
+     "sfw10",
+     "sfw11",
+     "sfw12",
+     "sfw13",
+     "sfw14",
+     "sfw15",
+     "sfw16",
+     "sfw17",
+     "sfw18",
+     "sfw19",
+     "sfw20",
+     "sfw21",
+     "sfw22",
+     "sfw23",
+     "sfw24",
+     "sfw25",
+     "sfw26",
+     "sfw27",
+     "sfw28",
+     "sfw29",
+     "sfw21_1",
+     "sfw21_2",
+     "sfw21_3",
+     "sfw21_4",
+     "sfw21_5",
+     "sfw21_6",
+     "sfw21_7",
+     "sfw21_8",
+     "sfw21_9",
+     "sfw21_10",
+     "sfw21_11",
+     "sfw21_12"
     ],
     "transferIds": [
      "tr3",
@@ -2959,23 +3190,31 @@
    "afterClassItems": [
     {
      "textbook": "朗读感受自然的乐趣",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l22#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "说写了哪些「好玩的东西」",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l22#card2"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "读句子体会生动语言并找类似语句",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l22#card3"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "交流读到了什么",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l22#card4"
+     ],
+     "status": "covered"
     }
    ],
    "title": "读不完的大书",
@@ -3053,6 +3292,47 @@
      "sfx26",
      "sfx28",
      "sfx29",
+     "sfw22_1",
+     "sfw22_2",
+     "sfw22_3",
+     "sfw22_4",
+     "sfw22_5",
+     "sfw22_6",
+     "sfw22_7",
+     "sfw22_8",
+     "sfw22_9",
+     "sfw22_10",
+     "sfw22_11",
+     "sfw22_12",
+     "sfw22_13",
+     "sfw22_14",
+     "sfw22_15",
+     "sfw22_16",
+     "sfw22_17",
+     "sfw22_18",
+     "sfw22_19",
+     "sfw22_20",
+     "sfw22_21",
+     "sfw22_22",
+     "sfw22_23",
+     "sfw22_24",
+     "sfw22_25",
+     "sfw22_26",
+     "sfw22_27",
+     "sfw22_28",
+     "sfw22_29",
+     "sfw22_30",
+     "sfw22_31",
+     "sfw22_32",
+     "sfw22_33",
+     "sfw22_34",
+     "sfw22_35",
+     "sfw22_36",
+     "sfw22_37",
+     "sfw22_38",
+     "sfw22_39",
+     "sfw22_40",
+     "sfw22_41",
      "sfx30"
     ],
     "transferIds": [
@@ -3129,23 +3409,31 @@
    "afterClassItems": [
     {
      "textbook": "（文言）读准字音、把握停顿",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l23#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "背诵",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l23#card2"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "借注释用自己的话讲故事",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l23#card3"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "说这篇课文语言与其他课文的不同",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l23#card4"
+     ],
+     "status": "covered"
     }
    ],
    "title": "司马光",
@@ -3212,13 +3500,17 @@
    "afterClassItems": [
     {
      "textbook": "默读，找童第周在什么情况下想到「一定要争气」、怎样争气",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l24#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "读加点词句体会品质",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l24#card2"
+     ],
+     "status": "covered"
     }
    ],
    "title": "一定要争气",
@@ -3298,7 +3590,39 @@
      "sfx12",
      "sfx13",
      "sfx14",
-     "sfx15"
+     "sfx15",
+     "sfw24_1",
+     "sfw24_2",
+     "sfw24_3",
+     "sfw24_4",
+     "sfw24_5",
+     "sfw24_6",
+     "sfw24_7",
+     "sfw24_8",
+     "sfw24_9",
+     "sfw24_10",
+     "sfw24_11",
+     "sfw24_12",
+     "sfw24_13",
+     "sfw24_14",
+     "sfw24_15",
+     "sfw24_16",
+     "sfw24_17",
+     "sfw24_18",
+     "sfw24_19",
+     "sfw24_20",
+     "sfw24_21",
+     "sfw24_22",
+     "sfw24_23",
+     "sfw24_24",
+     "sfw24_25",
+     "sfw24_26",
+     "sfw24_27",
+     "sfw24_28",
+     "sfw24_29",
+     "sfw24_30",
+     "sfw24_31",
+     "sfw24_32"
     ],
     "transferIds": [
      "tr3",
@@ -3339,18 +3663,24 @@
    "afterClassItems": [
     {
      "textbook": "默读，体会战斗激烈，说对「手术台就是阵地」的理解",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l25#card1"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "用什么方法理解加点词",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l25#card2"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "找描写白求恩的语句交流",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l25#card3"
+     ],
+     "status": "covered"
     }
    ],
    "title": "手术台就是阵地",
@@ -3392,7 +3722,8 @@
      "cz25-险",
      "cz25-势",
      "cz25-瓦",
-     "cz25-帘"
+     "cz25-帘",
+     "cz25-夺"
     ],
     "radicalIds": [
      "c-shang",
@@ -3424,6 +3755,46 @@
      "sfx40",
      "sfx41",
      "sfx42",
+     "sfw25_1",
+     "sfw25_2",
+     "sfw25_3",
+     "sfw25_4",
+     "sfw25_5",
+     "sfw25_6",
+     "sfw25_7",
+     "sfw25_8",
+     "sfw25_9",
+     "sfw25_10",
+     "sfw25_11",
+     "sfw25_12",
+     "sfw25_13",
+     "sfw25_14",
+     "sfw25_15",
+     "sfw25_16",
+     "sfw25_17",
+     "sfw25_18",
+     "sfw25_19",
+     "sfw25_20",
+     "sfw25_21",
+     "sfw25_22",
+     "sfw25_23",
+     "sfw25_24",
+     "sfw25_25",
+     "sfw25_26",
+     "sfw25_27",
+     "sfw25_28",
+     "sfw25_29",
+     "sfw25_30",
+     "sfw25_31",
+     "sfw25_32",
+     "sfw25_33",
+     "sfw25_34",
+     "sfw25_35",
+     "sfw25_36",
+     "sfw25_37",
+     "sfw25_38",
+     "sfw25_39",
+     "sfw25_40",
      "sfx43",
      "sfx44",
      "sfx45",
@@ -3475,8 +3846,10 @@
    "afterClassItems": [
     {
      "textbook": "带着问题默读，和同学说一说",
-     "productIds": [],
-     "status": "missing"
+     "productIds": [
+      "after-class-l26#card1"
+     ],
+     "status": "covered"
     }
    ],
    "title": "一个粗瓷大碗",
