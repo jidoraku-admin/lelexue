@@ -472,6 +472,162 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u02.ch013",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "朋友问你 How are you? 哪一句回答合适？"
+   },
+   "options": [
+    {
+     "text": "Fine, thank you."
+    },
+    {
+     "text": "This is my dad."
+    },
+    {
+     "text": "Is this your aunt?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "How are you? 是问候“你好吗”，常答 Fine, thank you."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u02.ch014",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "chant 里 How do you do? 是在什么时候说的？"
+   },
+   "options": [
+    {
+     "text": "初次见面问好"
+    },
+    {
+     "text": "介绍家人"
+    },
+    {
+     "text": "告别"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "How do you do? 是初次见面的客气问候。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u02.ch015",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "做家庭树时，中间画谁？"
+   },
+   "options": [
+    {
+     "text": "自己"
+    },
+    {
+     "text": "cousin"
+    },
+    {
+     "text": "baby sister"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "家庭树把自己画在中间，家人画在旁边的枝上。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u02.ch016",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "讲完家庭树后做 Self-check，要问自己什么？"
+   },
+   "options": [
+    {
+     "text": "我会介绍家人吗？"
+    },
+    {
+     "text": "我今天吃了什么？"
+    },
+    {
+     "text": "我有几支笔？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Self-check 是检查自己是否学会本单元内容。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }

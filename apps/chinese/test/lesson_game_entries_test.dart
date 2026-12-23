@@ -1,0 +1,71 @@
+import 'volume_paths.dart';
+
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chinese/domain/textbook_toc.dart';
+import 'package:lelexue_chinese/domain/unit_data.dart';
+import 'package:lelexue_chinese/domain/word_chain_session.dart';
+import 'package:lelexue_chinese/domain/mastery.dart';
+import 'package:lelexue_chinese/entry.dart';
+import 'package:lelexue_chinese/ui/pair_eliminate_page.dart';
+import 'package:lelexue_chinese/ui/word_road_page.dart';
+import 'package:lelexue_chinese/ui/word_tile_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/user_id.dart';
+import 'package:shared/progress/progress_store.dart';
+
+// CH-103：三个重做游戏页（配对消除、词卡拖拼、词牌搭路）接进课页的冒烟测试。
+
+Map<String, dynamic> _json(String path) =>
+    jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
+
+final _toc = TextbookToc.fromJson(_json('$testVolumeDir/toc.json'));
+ChineseUnitData _unit(int n) =>
+    ChineseUnitData.fromJson(_json('$testVolumeDir/chinese-unit$n.json'));
+List<WordChainRound> _chain(int n) => parseWordChainRounds(
+  _json('$testVolumeDir/chinese-unit$n-wordchain-items.json'),
+);
+
+void main() {
+  final cases = <String, Type>{
+    'game-pair-1': PairEliminatePage,
+    'game-tile-1': WordTilePage,
+    'game-road-1': WordRoadPage,
+  };
+  for (final c in cases.entries) {
+    testWidgets('第 1 课入口 ${c.key} 能打开游戏页', (t) async {
+      await t.binding.setSurfaceSize(const Size(900, 2400));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      await t.pumpWidget(
+        MaterialApp(
+          home: ChineseEntry(
+            userId: UserId('game-entry-u'),
+            tocLoader: () async => _toc,
+            onExit: () {},
+            loader: () async => _unit(1),
+            onAnswer: (_) {},
+            storyLoader: (_) async => throw UnimplementedError(),
+            wordChainLoader: () async => _chain(1),
+            masteryLoader: () async => ChineseMastery.fromJson(
+              _json('mastery-rules/chinese.json'),
+              _json('mastery-rules/chinese-xp.json'),
+            ),
+            unitLoader: (n) async => _unit(n),
+            unitWordChainLoader: (n) async => _chain(n),
+            storage: InMemoryProgressStorage(),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('lesson-1')));
+      await t.pumpAndSettle();
+      final f = find.byKey(ValueKey(c.key));
+      await t.ensureVisible(f);
+      await t.tap(f);
+      await t.pumpAndSettle();
+      expect(find.byType(c.value), findsOneWidget);
+    });
+  }
+}

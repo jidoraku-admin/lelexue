@@ -76,6 +76,10 @@ import 'package:shared/story_film/story_film_all.dart'
     show StoryFilmBackendFactory, StoryFilmCard, VideoPlayerStoryFilmBackend;
 
 import 'ui/word_chain_page.dart';
+import 'ui/pair_eliminate_page.dart';
+import 'ui/word_road_page.dart';
+import 'ui/word_tile_page.dart';
+import 'domain/word_tile_adapter.dart';
 
 /// 读取逐题知识点映射（CH-60-c）；读不到时退回空映射（作答走兜底编号）。
 Future<ChineseKnowledgeMap> loadChineseKnowledgeMap({
@@ -1215,7 +1219,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'radical',
-        '第一步 字义与词义：偏旁选字',
+        '第一步 字义与词义：字音字形辨认',
         data.cardsOfLesson(lesson).isEmpty
             ? null
             : () => _pushPractice(
@@ -1298,6 +1302,59 @@ class _ChineseEntryState extends State<ChineseEntry> {
         lesson: lesson,
         stars: stars('transfer'),
       ),
+      ..._gameEntries(data, d, lesson, lessonRounds),
+    ];
+  }
+
+  /// CH-103：CH-86 重做的三个游戏页（配对消除、词卡拖拼、词牌搭路）的课页入口。
+  /// 独立入口，不计单元通关与星级；答题照常上报，计入游戏触及点。
+  List<Widget> _gameEntries(
+    ChineseUnitData data,
+    ChineseUnitData d,
+    int lesson,
+    List<WordChainRound> lessonRounds,
+  ) {
+    final unit = _unit;
+    Widget entry(String key, String label, Widget Function() page) => Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: LxButton.secondary(
+        key: ValueKey(key),
+        label: label,
+        onPressed: () => _push(page()),
+      ),
+    );
+    final tiles = wordTileFromUnitRecords(d.sentenceFills);
+    return [
+      if (d.matchPairs.isNotEmpty)
+        entry(
+          'game-pair-$lesson',
+          '玩一玩：配对消除',
+          () => PairEliminatePage(
+            mode: PairMode.pinyin,
+            matchConfig: buildMatchConfig(d, _reporter(unit, 'match')),
+            onExit: () => Navigator.of(context).maybePop(),
+          ),
+        ),
+      if (tiles.isNotEmpty)
+        entry(
+          'game-tile-$lesson',
+          '玩一玩：词卡拖拼',
+          () => WordTilePage(
+            items: tiles,
+            onAnswer: _reporter(unit, 'sentence'),
+            onComplete: () => Navigator.of(context).maybePop(),
+          ),
+        ),
+      if (lessonRounds.isNotEmpty)
+        entry(
+          'game-road-$lesson',
+          '玩一玩：词牌搭路',
+          () => WordRoadPage(
+            rounds: lessonRounds,
+            onAnswer: _reporter(unit, 'wordchain'),
+            onComplete: () => Navigator.of(context).maybePop(),
+          ),
+        ),
     ];
   }
 

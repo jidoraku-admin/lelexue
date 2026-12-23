@@ -15,10 +15,11 @@ QuestionBank _bank() =>
     const QuestionBankLoader().parse(File(ch02ReviewAsset).readAsStringSync());
 
 void main() {
-  test('数据：6 个知识点各 3 题（2 正式 + 1 备选），均为选择题且有解释', () {
+  test('数据：6 个知识点各至少 3 题（2 正式 + 备选，含 PH-IN-55 拓展题），均为选择题且有解释', () {
     final bank = _bank();
     for (final kp in kpNames('ch02').keys) {
-      expect(bank.items.where((i) => i.knowledgePoint == kp).length, 3, reason: kp);
+      expect(bank.items.where((i) => i.knowledgePoint == kp).length,
+          greaterThanOrEqualTo(3), reason: kp);
     }
     for (final it in bank.items) {
       expect(it.answerKind, 'choice');
@@ -37,7 +38,8 @@ void main() {
       expect(prompts.any((p) => it.stem.contains(p)), isFalse, reason: it.id);
     }
     for (final kp in ['physics.g8.v1.u02.k003', 'physics.g8.v1.u02.k006']) {
-      expect(bank.items.where((i) => i.knowledgePoint == kp).length, 3, reason: kp);
+      expect(bank.items.where((i) => i.knowledgePoint == kp).length,
+          greaterThanOrEqualTo(3), reason: kp);
     }
   });
 

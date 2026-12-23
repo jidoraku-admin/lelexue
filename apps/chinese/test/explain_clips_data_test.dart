@@ -36,6 +36,15 @@ void main() {
     expect(clips.any((c) => (c['id'] as String).contains('.rad.')), false);
   });
 
+  test('8 单元各一条 D 片（课后题要点，CH-103），指向本单元的课', () {
+    final ds = clips.where((c) => c['kind'] == 'D').toList();
+    expect(ds.length, 8);
+    expect(ds.map((c) => c['unit']).toSet().length, 8);
+    for (final c in ds) {
+      expect((c['lessonIds'] as List), isNotEmpty);
+    }
+  });
+
   test('每课有讲解片引用且引用的片段存在', () {
     final ids = clips.map((c) => c['id']).toSet();
     final lessons = (data['lessons'] as List).cast<Map<String, dynamic>>();
