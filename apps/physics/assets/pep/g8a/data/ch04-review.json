@@ -1980,6 +1980,276 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i921",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：为了表示光的传播路径和方向，我们画一条带箭头的直线，它叫什么？"
+   },
+   "options": [
+    {
+     "text": "光斑"
+    },
+    {
+     "text": "光线"
+    },
+    {
+     "text": "光束"
+    },
+    {
+     "text": "光源"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "用带箭头的直线表示光传播的路径和方向，这条线叫光线。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 4 节 4.4.5（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i922",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：用一个小孔让烛焰在光屏上成像，像的特点是什么？"
+   },
+   "options": [
+    {
+     "text": "倒立的虚像"
+    },
+    {
+     "text": "正立的虚像"
+    },
+    {
+     "text": "倒立的实像"
+    },
+    {
+     "text": "正立的实像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "小孔成像是光沿直线传播形成的，像是倒立的，能在光屏上承接。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 4 节 4.4.5（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i923",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：夜里没开灯，我们看不见屋里的书桌，是因为什么？"
+   },
+   "options": [
+    {
+     "text": "桌子不反射光"
+    },
+    {
+     "text": "桌子把光全部吸收了"
+    },
+    {
+     "text": "眼睛不能发光"
+    },
+    {
+     "text": "没有光射到桌面再反射进入眼睛"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "看见物体要有光进入眼睛；没有光，也就没有反射光。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 4 节 4.4.5（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i924",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：一束光垂直射向玻璃表面进入玻璃，光的传播方向怎样？"
+   },
+   "options": [
+    {
+     "text": "不改变"
+    },
+    {
+     "text": "偏向法线"
+    },
+    {
+     "text": "偏离法线"
+    },
+    {
+     "text": "被反射回去"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "光垂直射到界面上时，传播方向不变，折射角等于 0°。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 4 节 4.4.5（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i925",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：夜视仪能在黑夜里看清人体，主要利用了什么？"
+   },
+   "options": [
+    {
+     "text": "超声波"
+    },
+    {
+     "text": "红外线"
+    },
+    {
+     "text": "紫外线"
+    },
+    {
+     "text": "可见光的色散"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "温度越高的物体红外辐射越强，夜视仪就是接收红外线成像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 4 节 4.4.5（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i926",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：医院用来给器械杀菌的灯，发出的是哪种光？"
+   },
+   "options": [
+    {
+     "text": "红光"
+    },
+    {
+     "text": "绿光"
+    },
+    {
+     "text": "紫外线"
+    },
+    {
+     "text": "红外线"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "紫外线能杀死微生物，所以可以用来杀菌消毒。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 4 节 4.4.5（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
