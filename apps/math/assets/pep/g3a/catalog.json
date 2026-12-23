@@ -399,7 +399,8 @@
         }
       ],
       "stepFiles": {
-        "angle": "assets/pep/g3a/data/math-g3-unit05-build-items.json"
+        "angle": "assets/pep/g3a/data/math-g3-unit05-build-items.json",
+        "findAngle": "assets/pep/g3a/data/math-g3-unit05-find-angle-items.json"
       },
       "learnFile": "assets/pep/g3a/learn/unit05.json"
     },
