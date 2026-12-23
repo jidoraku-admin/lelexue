@@ -259,6 +259,12 @@
         "char": "扮",
         "pinyin": "bàn",
         "lesson": 19
+      },
+      {
+        "id": "cz16-划",
+        "char": "划",
+        "pinyin": "huá",
+        "lesson": 16
       }
     ]
   },
@@ -1214,6 +1220,39 @@
           "粉"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "sfx43",
+        "lesson": 16,
+        "sentence": "选出正确的字：我们一起___船去湖中心。",
+        "options": [
+          "划",
+          "刻",
+          "别"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx44",
+        "lesson": 19,
+        "sentence": "选出正确的字：他躲在墙___，不敢出声。",
+        "options": [
+          "用",
+          "角",
+          "解"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx45",
+        "lesson": 19,
+        "sentence": "选出正确的字：牛头上长着两只___。",
+        "options": [
+          "解",
+          "触",
+          "角"
+        ],
+        "answerIndex": 2
       }
     ]
   },

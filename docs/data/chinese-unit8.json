@@ -1047,6 +1047,50 @@
           "祯"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "sfx36",
+        "lesson": 26,
+        "sentence": "选出正确的字：太阳下山了，他___没有回家。",
+        "options": [
+          "还",
+          "不",
+          "环"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx37",
+        "lesson": 26,
+        "sentence": "选出正确的字：借的书要按时归___。",
+        "options": [
+          "环",
+          "还",
+          "违"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx38",
+        "lesson": 26,
+        "sentence": "选出正确的字：教室里___止喧哗。",
+        "options": [
+          "林",
+          "楚",
+          "禁"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx39",
+        "lesson": 26,
+        "sentence": "选出正确的字：看到这么搞笑的场面，大家忍不住笑，情不自___。",
+        "options": [
+          "禁",
+          "林",
+          "焚"
+        ],
+        "answerIndex": 0
       }
     ]
   },
