@@ -45,13 +45,13 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "对方叫 Ben，请你用 I'm 开头介绍自己，名字也叫 Ben。"
+    "text": "对方叫 Wu Binbin，请你用 I'm 开头介绍自己，名字也叫 Wu Binbin。"
    },
    "answer": {
     "kind": "text",
     "accepted": [
-     "I'm Ben.",
-     "I'm Ben"
+     "I'm Wu Binbin.",
+     "I'm Wu Binbin"
     ]
    },
    "explanation": {

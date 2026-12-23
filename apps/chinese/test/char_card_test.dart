@@ -96,6 +96,7 @@ const _noStrokesYet = {
   '飘', '读', '热', '闹', '粗', '壮', '洁', '狂', '功', '互', '黄', // CH-95 补卡
   '少', '冲', '处', '角', // CH-95 蓝字多音字补卡
   '中', '答', '大', '担', // CH-95 蓝字多音字补卡（二）
+  '记', '哩', // CH-95 补卡（三）
 };
 
 void _checkUnitCards(int unit, {required int expectChars}) {

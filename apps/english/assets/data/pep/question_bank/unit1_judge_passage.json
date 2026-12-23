@@ -14,7 +14,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Tom: Hi, Amy!\nAmy: Hello, Tom!\n他们在做什么？"
+    "text": "Mike: Hi, Sarah!\nAmy: Hello, Mike!\n他们在做什么？"
    },
    "options": [
     {
@@ -98,7 +98,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Amy: Hi, I'm Amy.\nBen: Hi, I'm Ben. Nice to meet you.\nAmy: Nice to meet you too.\n他们是第一次见面吗？"
+    "text": "Sarah: Hi, I'm Sarah.\nBen: Hi, I'm Wu Binbin. Nice to meet you.\nAmy: Nice to meet you too.\n他们是第一次见面吗？"
    },
    "options": [
     {
@@ -140,14 +140,14 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Amy: I smile.\nBen: I listen.\nSam: I help.\n谁在认真听别人说话？"
+    "text": "Sarah: I smile.\nBen: I listen.\nSam: I help.\n谁在认真听别人说话？"
    },
    "options": [
     {
-     "text": "Ben"
+     "text": "Wu Binbin"
     },
     {
-     "text": "Amy"
+     "text": "Sarah"
     },
     {
      "text": "Sam"
@@ -161,7 +161,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "listen 是听，Ben 说 I listen.。"
+    "text": "listen 是听，Wu Binbin 说 I listen.。"
    },
    "source": {
     "origin": "original",
@@ -182,7 +182,7 @@
    "level": 3,
    "difficulty": 3,
    "stem": {
-    "text": "Mia: Oh no! I need help.\nTom: It's OK. We can share.\nTom 想怎么帮 Mia？"
+    "text": "Chen Jie: Oh no! I need help.\nTom: It's OK. We can share.\nTom 想怎么帮 Chen Jie？"
    },
    "options": [
     {

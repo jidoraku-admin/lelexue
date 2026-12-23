@@ -14,7 +14,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Amy: This is my mum.\nAmy: This is my dad.\nAmy 在做什么？"
+    "text": "Sarah: This is my mum.\nAmy: This is my dad.\nAmy 在做什么？"
    },
    "options": [
     {
@@ -56,17 +56,17 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Amy: Mum, this is my friend Tom.\nMum: Nice to meet you, Tom.\nTom: Nice to meet you too.\n这段对话里谁在被介绍？"
+    "text": "Sarah: Mum, this is my friend Mike.\nMum: Nice to meet you, Mike.\nTom: Nice to meet you too.\n这段对话里谁在被介绍？"
    },
    "options": [
     {
-     "text": "Tom"
+     "text": "Mike"
     },
     {
      "text": "Mum"
     },
     {
-     "text": "Amy"
+     "text": "Sarah"
     },
     {
      "text": "老师"
@@ -77,7 +77,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "Amy 把朋友 Tom 介绍给妈妈。"
+    "text": "Sarah 把朋友 Mike 介绍给妈妈。"
    },
    "source": {
     "origin": "original",
@@ -98,7 +98,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Tom: Is that your aunt?\nAmy: No, it's my mum.\n那个人是 Amy 的什么人？"
+    "text": "Mike: Is that your aunt?\nAmy: No, it's my mum.\n那个人是 Sarah 的什么人？"
    },
    "options": [
     {
@@ -119,7 +119,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "Amy 说 No, it's my mum.，那是妈妈。"
+    "text": "Sarah 说 No, it's my mum.，那是妈妈。"
    },
    "source": {
     "origin": "original",
@@ -140,7 +140,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Ben: Is this your baby sister?\nAmy: Yes, it is.\nAmy 的回答表示什么？"
+    "text": "Wu Binbin: Is this your baby sister?\nAmy: Yes, it is.\nAmy 的回答表示什么？"
    },
    "options": [
     {
@@ -182,20 +182,20 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Amy: I have a big family.\nAmy: I have a grandpa and a grandma.\n这段话在说什么？"
+    "text": "Sarah: I have a big family.\nAmy: I have a grandpa and a grandma.\n这段话在说什么？"
    },
    "options": [
     {
-     "text": "Amy 的家人"
+     "text": "Sarah 的家人"
     },
     {
-     "text": "Amy 的玩具"
+     "text": "Sarah 的玩具"
     },
     {
-     "text": "Amy 的宠物"
+     "text": "Sarah 的宠物"
     },
     {
-     "text": "Amy 的老师"
+     "text": "Sarah 的老师"
     }
    ],
    "answer": {
@@ -203,7 +203,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "Amy 在说家里有爷爷和奶奶。"
+    "text": "Sarah 在说家里有爷爷和奶奶。"
    },
    "source": {
     "origin": "original",
