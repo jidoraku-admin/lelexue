@@ -44,7 +44,7 @@
      "sound": "/d/",
      "words": [
       "dog",
-      "dad"
+      "sad"
      ]
     }
    ],
@@ -124,7 +124,7 @@
      "sound": "/f/",
      "words": [
       "fish",
-      "fed"
+      "beef"
      ]
     },
     {
@@ -312,7 +312,7 @@
      "sound": "/m/",
      "words": [
       "map",
-      "men"
+      "mum"
      ]
     },
     {
@@ -321,7 +321,7 @@
      "sound": "/n/",
      "words": [
       "new",
-      "nap"
+      "fan"
      ]
     },
     {
@@ -330,7 +330,7 @@
      "sound": "/ɒ/",
      "words": [
       "orange",
-      "hop"
+      "fox"
      ]
     },
     {
@@ -339,7 +339,7 @@
      "sound": "/p/",
      "words": [
       "pen",
-      "pig"
+      "cup"
      ]
     }
    ],
@@ -411,7 +411,7 @@
      "sound": "/kw/",
      "words": [
       "queen",
-      "quit"
+      "quiet"
      ]
     },
     {
@@ -544,7 +544,7 @@
      "lower": "w",
      "sound": "/w/",
      "words": [
-      "web",
+      "we",
       "win"
      ]
     },
@@ -562,8 +562,8 @@
      "lower": "y",
      "sound": "/j/",
      "words": [
-      "yes",
-      "yell"
+      "yellow",
+      "yo-yo"
      ]
     },
     {
@@ -571,8 +571,8 @@
      "lower": "z",
      "sound": "/z/",
      "words": [
-      "zoo",
-      "zip"
+      "Zip",
+      "quiz"
      ]
     }
    ],
@@ -589,7 +589,7 @@
      "answer": 0
     },
     {
-     "word": "web",
+     "word": "we",
      "options": [
       "v",
       "w",
@@ -611,7 +611,7 @@
      "answer": 2
     },
     {
-     "word": "yes",
+     "word": "yellow",
      "options": [
       "v",
       "w",
