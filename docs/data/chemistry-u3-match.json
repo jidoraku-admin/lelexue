@@ -5,6 +5,7 @@
   "level": 1,
   "source": "原创题干与解释；依据 docs/data/chemistry-g9a-u3-summary.md 的知识点概括；不引用教材原文",
   "reviewStatus": "pending-human-review",
+  "scopeNote": "未接入产品的备用数据，待核对是否超出人教版九上教材范围，核对前不得接入（C-IN-42）",
   "rounds": [
     {
       "items": [
