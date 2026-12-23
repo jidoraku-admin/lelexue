@@ -39,11 +39,14 @@ void main() {
 
   // CH-105：词语表词（按课）作答案时不要求含生字。
   final wordListByLesson = {
-    for (final e in ((jsonDecode(
-              File('$testDocsDataDir/chinese-$defaultChineseVolume-word-list.json')
-                  .readAsStringSync(),
-            ) as Map<String, dynamic>)['lessons'] as Map<String, dynamic>)
-        .entries)
+    for (final e
+        in ((jsonDecode(
+                  File(
+                    '$testDocsDataDir/chinese-$defaultChineseVolume-word-list.json',
+                  ).readAsStringSync(),
+                ) as Map<String, dynamic>)['lessons']
+                as Map<String, dynamic>)
+            .entries)
       int.parse(e.key): (e.value as List).cast<String>().toSet(),
   };
 
