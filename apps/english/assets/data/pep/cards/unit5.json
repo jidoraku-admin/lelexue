@@ -80,7 +80,7 @@
     {
       "en": "pink",
       "zh": "粉色",
-      "example": "I like pink.",
+      "example": "I like red and pink.",
       "imageAsset": "assets/art/pep/words/pink.svg",
       "audioAsset": "assets/audio/pink.wav",
       "slowAudioAsset": "assets/audio/slow/pink.wav"
