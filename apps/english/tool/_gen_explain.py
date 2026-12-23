@@ -32,7 +32,7 @@ ls = [
       "初次见面说 Nice to meet you.，对方回 Nice to meet you too.",
       "第一次认识新朋友，说「很高兴认识你」是礼貌；对方回 too 表示「我也是」。",
       "同一个场景，早晨与晚上见同学，各说什么（片 V1）。", video="en-u1-b-greeting-scene",
-      voice="早晨在校门口遇到新同学，笑着说 Nice to meet you。对方也笑着回答 Nice to meet you, too。"),
+      voice="早晨在校门口遇到新同学，笑着说 Nice to meet you。对方也笑着回答 Nice to meet you too。"),
     L("u1-c", ["u01.k004"], "video", "",
       "smile、listen、help、share 是做好朋友的四件小事。",
       "微笑让人愿意靠近，认真听让人觉得被重视，帮助和分享让友谊更牢；四件事都是动作词。",

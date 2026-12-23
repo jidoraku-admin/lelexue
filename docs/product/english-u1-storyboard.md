@@ -12,7 +12,7 @@
 | What's your name? | 2 |
 | I'm ___. | 2 |
 | Hi, ___. I'm ___. | 3 |
-| Nice to meet you. / Nice to meet you, too. | 4、5 |
+| Nice to meet you. / Nice to meet you too. | 4、5 |
 | Goodbye. / Bye. | 5 |
 
 核心词：hello、hi、I'm、what's、your、name、nice、meet、friends；Goodbye/Bye 出现在第 5 段。EN-T-271 按 PEP 三上第一单元主题改写，具体词句以 EN-T-261 词表为准，词表定稿后再核对一遍并微调。其余词汇词（boy、girl、stand up、sit down、Miss、Mr、dad）本故事不强行出现，由练习关覆盖；不引入超出 Unit 1 词表的新词（叙事用语见第 5 节）。
@@ -59,7 +59,7 @@
 | 镜 | 画面 | 台词（英） | 字幕（中） | 时长 | 闪烁 |
 |---|---|---|---|---|---|
 | 4-1 | 三位朋友在门前站成一排，小栗向小手伸出手。 | Nice to meet you! | 很高兴认识你！ | 10s | 无 |
-| 4-2 | 小手回握，阿圆也伸出机械手。 | Nice to meet you, too! | 我也很高兴认识你！ | 10s | 无 |
+| 4-2 | 小手回握，阿圆也伸出机械手。 | Nice to meet you too! | 我也很高兴认识你！ | 10s | 无 |
 | 4-3 | 团团把空篮子举过头顶，大家围成一圈。 | We are friends! | 我们是朋友！ | 10s | 无 |
 | 4-4 | 小栗指向镇里的小路，团团拉着阿圆往前跑。 | Let's play together! | 一起玩吧！ | 10s | 无 |
 | 4-5 | 阿圆放慢重复，画面三格并列定格（挥手、握手、围圈，图标，无文字）。 | Hello, hi, nice to meet you. | 你好，嗨，很高兴认识你。 | 14s | 无 |
