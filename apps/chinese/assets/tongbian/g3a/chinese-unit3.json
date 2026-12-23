@@ -555,7 +555,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 3 单元生字组成的词。 CH-98：另补第 3 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 3 单元生字组成的词。 CH-98：另补第 3 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补词语表词选词填空 27 题（id 以 sfw 开头），使第 8 课词语表词每词至少 2 道练。",
     "questions": [
       {
         "id": "sf1",
@@ -1170,6 +1170,303 @@
           "理",
           "里",
           "厘"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw1",
+        "lesson": 8,
+        "sentence": "雨太大了，爸爸把___关好，不让风吹进来。",
+        "options": [
+          "门板",
+          "秋风",
+          "书包"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw2",
+        "lesson": 8,
+        "sentence": "老师说，上课前要把书和本子___好。",
+        "options": [
+          "旁边",
+          "准备",
+          "漂亮"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw3",
+        "lesson": 8,
+        "sentence": "你要的剪刀就在桌子___，一伸手就拿到了。",
+        "options": [
+          "意思",
+          "注意",
+          "旁边"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw4",
+        "lesson": 8,
+        "sentence": "我家的小路___有一排高高的杨树。",
+        "options": [
+          "旁边",
+          "母鸡",
+          "恒心"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw5",
+        "lesson": 8,
+        "sentence": "妈妈说，有她在身边，你可以___睡觉。",
+        "options": [
+          "吃力",
+          "安心",
+          "低头"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw6",
+        "lesson": 8,
+        "sentence": "作业都做完了，我才___地去玩。",
+        "options": [
+          "因此",
+          "再见",
+          "安心"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw7",
+        "lesson": 8,
+        "sentence": "他不好意思地___，不敢看大家。",
+        "options": [
+          "低头",
+          "再见",
+          "屋子"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw8",
+        "lesson": 8,
+        "sentence": "走路时不要一直___看手机，会撞到人。",
+        "options": [
+          "准备",
+          "低头",
+          "神圣"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw9",
+        "lesson": 8,
+        "sentence": "这袋米太重了，小明背得很___。",
+        "options": [
+          "漂亮",
+          "安心",
+          "吃力"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw10",
+        "lesson": 8,
+        "sentence": "弟弟力气小，搬凳子有点___。",
+        "options": [
+          "吃力",
+          "旁边",
+          "意思"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw11",
+        "lesson": 8,
+        "sentence": "放学了，同学们互相说一声“___”，各自回家。",
+        "options": [
+          "注意",
+          "再见",
+          "门板"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw12",
+        "lesson": 8,
+        "sentence": "火车要开了，妈妈挥着手说：“___，路上小心！”",
+        "options": [
+          "低头",
+          "安心",
+          "再见"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw13",
+        "lesson": 8,
+        "sentence": "院子里，一只___带着小鸡在找虫子吃。",
+        "options": [
+          "母鸡",
+          "屋子",
+          "旁边"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw14",
+        "lesson": 8,
+        "sentence": "___下了一窝蛋，农民伯伯很高兴。",
+        "options": [
+          "准备",
+          "母鸡",
+          "因此"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw15",
+        "lesson": 8,
+        "sentence": "过马路时要___看车，注意安全。",
+        "options": [
+          "漂亮",
+          "再见",
+          "注意"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw16",
+        "lesson": 8,
+        "sentence": "老师提醒大家，考试时要___听讲，别走神。",
+        "options": [
+          "注意",
+          "吃力",
+          "母鸡"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw17",
+        "lesson": 8,
+        "sentence": "这个词是什么___？请你查一查字典。",
+        "options": [
+          "旁边",
+          "意思",
+          "低头"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw18",
+        "lesson": 8,
+        "sentence": "他笑了笑，我明白了他的___。",
+        "options": [
+          "安心",
+          "准备",
+          "意思"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw19",
+        "lesson": 8,
+        "sentence": "昨天下大雨，___运动会改到了今天。",
+        "options": [
+          "因此",
+          "注意",
+          "再见"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw20",
+        "lesson": 8,
+        "sentence": "他每天坚持练字，___字越写越好看。",
+        "options": [
+          "意思",
+          "因此",
+          "吃力"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw21",
+        "lesson": 8,
+        "sentence": "学习要有___，不能三天打鱼两天晒网。",
+        "options": [
+          "暴风雨",
+          "屋子",
+          "恒心"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw22",
+        "lesson": 8,
+        "sentence": "春天一到，种子就___出了嫩芽。",
+        "options": [
+          "萌发",
+          "妥当",
+          "阁楼"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw23",
+        "lesson": 8,
+        "sentence": "出门前，妈妈把一切都安排得很___。",
+        "options": [
+          "厘米",
+          "妥当",
+          "培植"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw24",
+        "lesson": 8,
+        "sentence": "自行车的___转动，车子就向前走了。",
+        "options": [
+          "阁楼",
+          "恒心",
+          "车轴"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw25",
+        "lesson": 8,
+        "sentence": "旧箱子被放在___里，落满了灰。",
+        "options": [
+          "阁楼",
+          "车轴",
+          "萌发"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw26",
+        "lesson": 8,
+        "sentence": "园丁精心___着一盆盆花。",
+        "options": [
+          "妥当",
+          "培植",
+          "厘米"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw27",
+        "lesson": 8,
+        "sentence": "这片叶子长约五___。",
+        "options": [
+          "培植",
+          "神圣",
+          "厘米"
         ],
         "answerIndex": 2
       }
