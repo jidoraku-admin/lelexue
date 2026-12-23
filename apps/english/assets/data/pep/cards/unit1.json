@@ -22,14 +22,6 @@
       "slowAudioAsset": "assets/audio/slow/hi.wav"
     },
     {
-      "en": "goodbye",
-      "zh": "再见",
-      "example": "Goodbye, Miss Li.",
-      "imageAsset": "assets/art/pep/words/goodbye.svg",
-      "audioAsset": "assets/audio/goodbye.wav",
-      "slowAudioAsset": "assets/audio/slow/goodbye.wav"
-    },
-    {
       "en": "bye",
       "zh": "再见",
       "example": "Bye, Mike!",
@@ -72,8 +64,8 @@
   ],
   "sentences": [
     {
-      "pattern": "Hello! / Hi! / Goodbye! / Bye!",
-      "usage": "见面说 Hello 或 Hi，分别说 Goodbye 或 Bye；Hi 和 Bye 更口语。",
+      "pattern": "Hello! / Hi! / Bye!",
+      "usage": "见面说 Hello 或 Hi，分别说 Bye；Hi 和 Bye 更口语。",
       "examples": [
         "Hello, Amy!",
         "Bye, Tom!"
@@ -116,9 +108,9 @@
     {
       "id": "g-greet",
       "point": "打招呼与道别",
-      "explanation": "Hello、Hi 用来见面，Goodbye、Bye 用来分别。",
+      "explanation": "Hello、Hi 用来见面，Bye 用来分别。",
       "patterns": [
-        "Hello! / Hi! / Goodbye! / Bye!"
+        "Hello! / Hi! / Bye!"
       ]
     },
     {
@@ -153,7 +145,7 @@
       "whyWrong": "你拼的单词少了或错了字母，对照一遍字母顺序。"
     },
     "wordChoice": {
-      "rule": "问候要看场合：见面用 Hello 或 Hi，分别用 Goodbye 或 Bye。",
+      "rule": "问候要看场合：见面用 Hello 或 Hi，分别用 Bye。",
       "correctUsage": "Hi, Amy! … Bye, Amy!",
       "whyWrong": "你选的词和题目要求对不上，先看清题目。"
     },
@@ -163,7 +155,7 @@
       "whyWrong": "句子里词的顺序或形式不对，对照句型重新排一遍。"
     },
     "meaning": {
-      "rule": "问候要看场合：见面用 Hello 或 Hi，分别用 Goodbye 或 Bye。",
+      "rule": "问候要看场合：见面用 Hello 或 Hi，分别用 Bye。",
       "correctUsage": "Hi, Amy! … Bye, Amy!",
       "whyWrong": "你选的意思与这个词不一致，再想想它的意思。"
     },
@@ -173,7 +165,7 @@
       "whyWrong": "你听到的词和选的不是同一个，可以重听。"
     },
     "other": {
-      "rule": "问候要看场合：见面用 Hello 或 Hi，分别用 Goodbye 或 Bye。",
+      "rule": "问候要看场合：见面用 Hello 或 Hi，分别用 Bye。",
       "correctUsage": "Hi, Amy! … Bye, Amy!",
       "whyWrong": "答案与题目要求不一致，回到题目找关键词。"
     }
