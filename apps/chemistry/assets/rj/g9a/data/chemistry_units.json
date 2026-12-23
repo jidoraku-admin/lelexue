@@ -116,6 +116,11 @@
           "label": "X2-2 现象预测"
         },
         {
+          "id": "U2-X2-3",
+          "kind": "prediction",
+          "label": "X2-3 现象预测"
+        },
+        {
           "id": "chemistry.g9.v1.u02.build.001",
           "kind": "build",
           "label": "搭建"
@@ -179,6 +184,11 @@
           "label": "X3-1 现象预测"
         },
         {
+          "id": "U3-X3-0",
+          "kind": "prediction",
+          "label": "X3-1 品红扩散预测"
+        },
+        {
           "id": "U3-X3-3-a",
           "kind": "match",
           "label": "X3-3 符号配对"
@@ -235,6 +245,16 @@
           "id": "U4-X4-3-b",
           "kind": "prediction",
           "label": "X4-3 现象预测"
+        },
+        {
+          "id": "U4-X4-1-alum",
+          "kind": "prediction",
+          "label": "X4-1 明矾沉降预测"
+        },
+        {
+          "id": "U4-X4-4-h2",
+          "kind": "prediction",
+          "label": "X4-4 氢气燃烧预测"
         },
         {
           "id": "U4-X4-1-a",
