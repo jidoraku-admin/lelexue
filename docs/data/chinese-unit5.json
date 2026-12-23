@@ -33,6 +33,24 @@
         "lesson": 14
       },
       {
+        "id": "cz14-啦",
+        "char": "啦",
+        "pinyin": "lā",
+        "lesson": 14
+      },
+      {
+        "id": "cz14-鹦",
+        "char": "鹦",
+        "pinyin": "yīng",
+        "lesson": 14
+      },
+      {
+        "id": "cz14-鹉",
+        "char": "鹉",
+        "pinyin": "wǔ",
+        "lesson": 14
+      },
+      {
         "id": "pu",
         "char": "蒲",
         "pinyin": "pú",
@@ -54,6 +72,24 @@
         "id": "diao",
         "char": "钓",
         "pinyin": "diào",
+        "lesson": 15
+      },
+      {
+        "id": "cz15-英",
+        "char": "英",
+        "pinyin": "yīng",
+        "lesson": 15
+      },
+      {
+        "id": "cz15-茸",
+        "char": "茸",
+        "pinyin": "róng",
+        "lesson": 15
+      },
+      {
+        "id": "cz15-欠",
+        "char": "欠",
+        "pinyin": "qiàn",
         "lesson": 15
       }
     ]
