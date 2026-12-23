@@ -3002,7 +3002,8 @@
      "sfx25",
      "sfx26",
      "sfx28",
-     "sfx29"
+     "sfx29",
+     "sfx30"
     ],
     "transferIds": [
      "tr5",
@@ -3372,7 +3373,11 @@
      "sfx25",
      "sfx40",
      "sfx41",
-     "sfx42"
+     "sfx42",
+     "sfx43",
+     "sfx44",
+     "sfx45",
+     "sfx46"
     ],
     "transferIds": [
      "tr4",
