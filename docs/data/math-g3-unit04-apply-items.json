@@ -3,7 +3,7 @@
     "format": "question-model v1（MA-34；2★ 应用题，规则见 docs/product/math-2star-3star-draft.md）",
     "subject": "math",
     "unit": "第 4 单元 多位数乘一位数（人教版三年级上册，含数字编码）",
-    "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；12 个知识点共 74 题（k009 含 2 道提出问题题，MA-80）；status=draft，发布需真人题库审核（0016）；MA-34 第 3 批（第 4 单元），第 1 单元与第 5–7 单元后续批次导入"
+    "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；12 个知识点共 76 题（k009 含 2 道提出问题题，MA-80；k012 含 2 道填空式／说理由题，MA-88）；status=draft，发布需真人题库审核（0016）；MA-34 第 3 批（第 4 单元），第 1 单元与第 5–7 单元后续批次导入"
   },
   "items": [
     {
@@ -3335,6 +3335,96 @@
       },
       "version": 1,
       "status": "draft"
+    },
+    {
+        "id": "math.g3.v1.u04.a075",
+        "legacyId": "math.g3.v1.u04.k012",
+        "subject": "math",
+        "stage": "primary",
+        "grade": 3,
+        "volume": 1,
+        "unit": "u04",
+        "knowledgePoints": [
+            "math.g3.v1.u04.k012"
+        ],
+        "itemType": "math.apply_choice",
+        "difficulty": 2,
+        "stem": {
+            "text": "编班级号：6 个年级，每个年级最多 9 个班，号码是「年级＋班级」。填空：年级用 __ 位，班级用 __ 位，一共 __ 位。"
+        },
+        "options": [
+            {
+                "text": "1、1、2"
+            },
+            {
+                "text": "1、2、3"
+            },
+            {
+                "text": "2、2、4"
+            }
+        ],
+        "answer": {
+            "kind": "choice",
+            "index": 0
+        },
+        "params": {
+            "hint": "视视：最大的数是 6 和 9，都是一位数。"
+        },
+        "explanation": {
+            "text": "年级最大 6，班级最大 9，各用 1 位就够，合起来 2 位，不会重复。"
+        },
+        "source": {
+            "origin": "original",
+            "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+            "generator": "manual"
+        },
+        "version": 1,
+        "status": "draft"
+    },
+    {
+        "id": "math.g3.v1.u04.a076",
+        "legacyId": "math.g3.v1.u04.k012",
+        "subject": "math",
+        "stage": "primary",
+        "grade": 3,
+        "volume": 1,
+        "unit": "u04",
+        "knowledgePoints": [
+            "math.g3.v1.u04.k012"
+        ],
+        "itemType": "math.apply_choice",
+        "difficulty": 2,
+        "stem": {
+            "text": "给 150 名运动员编号，小乐选 2 位号，小欣选 3 位号。选谁的方案，并说明理由？"
+        },
+        "options": [
+            {
+                "text": "小欣：3 位号最多到 999，够 150 人"
+            },
+            {
+                "text": "小乐：2 位号最多到 99，位数少更好记"
+            },
+            {
+                "text": "两人都行，位数不重要"
+            }
+        ],
+        "answer": {
+            "kind": "choice",
+            "index": 0
+        },
+        "params": {
+            "hint": "视视：先想最多要编到几，再看够不够。"
+        },
+        "explanation": {
+            "text": "150 是 3 位数，2 位号最多编到 99 不够，所以要选 3 位号。"
+        },
+        "source": {
+            "origin": "original",
+            "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+            "generator": "manual"
+        },
+        "version": 1,
+        "status": "draft"
     }
   ]
 }
