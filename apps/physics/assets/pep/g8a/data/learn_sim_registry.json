@@ -126,7 +126,7 @@
   },
   {
    "simId": "ch05_eye",
-   "pageKind": "static_note",
+   "pageKind": "ch05_eye",
    "dataFile": "-",
    "placeholder": false,
    "hintKey": "ch05_eye"
