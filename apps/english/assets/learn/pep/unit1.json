@@ -15,7 +15,7 @@
         },
         {
           "type": "pattern",
-          "text": "见面先说 Hello! 或者 Hi! 都是“你好”，Hi 更轻松。要分开时说 Goodbye! 或者 Bye!"
+          "text": "见面先说 Hello! 或者 Hi! 都是“你好”，Hi 更轻松。要分开时说 Bye!"
         },
         {
           "type": "pattern",
@@ -28,7 +28,7 @@
             "prompt": "别人问 What's your name? 你叫灯灯，应该答？",
             "options": [
               "I'm Dengdeng.",
-              "Goodbye!",
+              "Bye!",
               "Nice to meet you."
             ],
             "answer": 0,
@@ -38,7 +38,7 @@
       ],
       "keyPoints": [
         "Hello 和 Hi 都是打招呼。",
-        "Goodbye 和 Bye 是再见。",
+        "Bye 是再见。",
         "问名字用 What's your name?",
         "回答名字说 I'm ___."
       ]
@@ -84,12 +84,55 @@
       "lessonId": "u1-c",
       "goal": "学完你能说出 smile、listen、help、share 这四个词。",
       "screens": [
-        {"type": "scene", "text": "朋友之间不只打招呼，还要做好朋友该做的小事。灯灯学了四个好习惯。"},
-        {"type": "vocab", "text": "I smile 是我微笑，I listen 是我认真听。好朋友笑脸迎人，也愿意听别人说话。", "words": ["smile", "listen"]},
-        {"type": "vocab", "text": "I help 是我帮忙，I share 是我分享。有人需要就帮一把，有好东西就一起用。", "words": ["help", "share"]},
-        {"type": "pattern", "text": "chant 里有一问一答：Am I a good friend? 好朋友会 smile、listen、help、share，所以答 Yes, I am. 读一读：say 是“说”，I say Hello. 是我说你好；good 是“好的”，a good friend 是好朋友。", "words": ["smile", "listen"]},
-        {"type": "pattern", "text": "同伴遇到小麻烦：铅笔断了、橡皮没带，他会说 Oh no!（糟糕！）。你可以安慰他：It's OK.（没关系。），再说 We can share.（我们可以分享。）。别人帮了你，要说 Thank you.（谢谢）。", "words": ["share"]},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "同学没带橡皮，你把自己的借给他用，这是哪个词？", "options": ["share", "listen", "smile"], "answer": 0, "replayScreen": 2}}
+        {
+          "type": "scene",
+          "text": "朋友之间不只打招呼，还要做好朋友该做的小事。灯灯学了四个好习惯。"
+        },
+        {
+          "type": "vocab",
+          "text": "I smile 是我微笑，I listen 是我认真听。好朋友笑脸迎人，也愿意听别人说话。",
+          "words": [
+            "smile",
+            "listen"
+          ]
+        },
+        {
+          "type": "vocab",
+          "text": "I help 是我帮忙，I share 是我分享。有人需要就帮一把，有好东西就一起用。",
+          "words": [
+            "help",
+            "share"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "chant 里有一问一答：Am I a good friend? 好朋友会 smile、listen、help、share，所以答 Yes, I am. 读一读：say 是“说”，I say Hello. 是我说你好；good 是“好的”，a good friend 是好朋友。",
+          "words": [
+            "smile",
+            "listen"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "同伴遇到小麻烦：铅笔断了、橡皮没带，他会说 Oh no!（糟糕！）。你可以安慰他：It's OK.（没关系。），再说 We can share.（我们可以分享。）。别人帮了你，要说 Thank you.（谢谢）。",
+          "words": [
+            "share"
+          ]
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "同学没带橡皮，你把自己的借给他用，这是哪个词？",
+            "options": [
+              "share",
+              "listen",
+              "smile"
+            ],
+            "answer": 0,
+            "replayScreen": 2
+          }
+        }
       ],
       "keyPoints": [
         "smile 微笑，listen 听。",
@@ -151,6 +194,48 @@
         "ear 耳朵，eye 眼睛，mouth 嘴。",
         "hand 手，arm 手臂。",
         "Wave your hand. 是挥挥手。"
+      ]
+    },
+    {
+      "lessonId": "u1-e",
+      "goal": "学完你能做一张交友思维导图，并完成 Self-check 自我检查。",
+      "screens": [
+        {
+          "type": "scene",
+          "text": "单元学完啦！灯灯要做一张交友思维导图，把学过的东西画成一棵“朋友树”。"
+        },
+        {
+          "type": "pattern",
+          "text": "思维导图：中间写 friend，旁边画出打招呼的话 Hello、Hi，还有 smile、listen、help、share 四个好习惯。"
+        },
+        {
+          "type": "pattern",
+          "text": "画好以后，对新朋友介绍自己：Hi, I'm ___. My name is ___. Nice to meet you."
+        },
+        {
+          "type": "pattern",
+          "text": "Self-check 自我检查，问问自己：我会打招呼吗？我会说自己的名字吗？我知道好朋友要做哪些事吗？都会了就给自己画颗星。"
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "交友思维导图中间写哪个词？",
+            "options": [
+              "friend",
+              "arm",
+              "bye"
+            ],
+            "answer": 0,
+            "replayScreen": 1
+          }
+        }
+      ],
+      "keyPoints": [
+        "做交友思维导图，中间写 friend。",
+        "介绍自己：Hi, I'm ___.",
+        "My name is ___.",
+        "Self-check：会的就画星。"
       ]
     }
   ]

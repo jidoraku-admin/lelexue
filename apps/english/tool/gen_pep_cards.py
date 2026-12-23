@@ -12,7 +12,7 @@ def slug(s):
 
 
 EX = {
-    1: {'hello': 'Hello, Amy!', 'hi': 'Hi, Tom!', 'goodbye': 'Goodbye, Miss Li.', 'bye': 'Bye, Mike!',
+    1: {'hello': 'Hello, Amy!', 'hi': 'Hi, Tom!', 'bye': 'Bye, Mike!',
         'smile': 'I smile at you.', 'listen': 'I listen to my friend.', 'help': 'I help my friend.', 'share': 'I share my book.'},
     2: {'grandmother': 'This is my grandmother.', 'grandma': 'Hi, Grandma!', 'mother': 'My mother is nice.',
         'mum': 'I love my mum.', 'father': 'This is my father.', 'dad': 'Dad, this is Amy.', 'me': 'Look at me!',
@@ -39,7 +39,7 @@ EX = {
 
 # 句型卡：pattern 与单元数据 knowledgePoints[].pattern 逐条一致。
 SENT = {
-    1: [('Hello! / Hi! / Goodbye! / Bye!', '见面说 Hello 或 Hi，分别说 Goodbye 或 Bye；Hi 和 Bye 更口语。', ['Hello, Amy!', 'Bye, Tom!']),
+    1: [('Hello! / Hi! / Bye!', '见面说 Hello 或 Hi，分别说 Bye；Hi 和 Bye 更口语。', ['Hello, Amy!', 'Bye, Tom!']),
         ("What's your name? / I'm ___.", "问名字用 What's your name?，回答把名字放在 I'm 后面。", ["What's your name? — I'm Amy.", "I'm Tom."]),
         ('Nice to meet you. / Nice to meet you, too.', '第一次见面说 Nice to meet you，对方回答时加上 too。', ['Nice to meet you, Amy.', 'Nice to meet you, too.']),
         ('I smile. / I listen. / I help. / I share.', 'I 后面直接接动作词，说自己做的好事。', ['I smile at Tom.', 'I share my pen.'])],
@@ -71,7 +71,7 @@ SENT = {
 
 # 语法小讲解：(编号, 语法点, 讲解, 映射的句型序号)
 GRAM = {
-    1: [('g-greet', '打招呼与道别', 'Hello、Hi 用来见面，Goodbye、Bye 用来分别。', 0),
+    1: [('g-greet', '打招呼与道别', 'Hello、Hi 用来见面，Bye 用来分别。', 0),
         ('g-name', '问名字与答名字', "What 开头是在问「什么」，答名字放在 I'm 后面。", 1),
         ('g-meet', '初次见面问候', 'Nice to meet you 回答时加 too。', 2),
         ('g-verb', 'I + 动词', 'I 后面直接接动作词，不加别的词。', 3)],
@@ -99,7 +99,7 @@ GRAM = {
 # 错因：每单元三组 (规则, 正确用法)：拼写、选词、句子结构。
 ERR = {
     1: (('Hello 是 H-e-l-l-o，中间两个 l。', "Hello, I'm Amy."),
-        ('问候要看场合：见面用 Hello 或 Hi，分别用 Goodbye 或 Bye。', 'Hi, Amy! … Bye, Amy!'),
+        ('问候要看场合：见面用 Hello 或 Hi，分别用 Bye。', 'Hi, Amy! … Bye, Amy!'),
         ("问名字用 What's your name?，回答把名字放在 I'm 后面。", "What's your name? — I'm Amy.")),
     2: (('family 的字母顺序是 f-a-m-i-l-y，别漏了 i。', 'This is my family.'),
         ('称呼要对：妈妈 mum，爸爸 dad，近处用 this，远处用 that。', 'Is that your aunt?'),

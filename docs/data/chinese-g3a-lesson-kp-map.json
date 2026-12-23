@@ -85,7 +85,10 @@
      "u1-l1#skill",
      "unit1.stepD_reading.r1",
      "unit1.stepD_reading.r2",
-     "unit1.stepD_reading.r3"
+     "unit1.stepD_reading.r3",
+     "unit1.stepD_reading.r4",
+     "unit1.stepD_reading.r5",
+     "unit1.stepD_reading.r6"
     ],
     "status": "partial"
    },
@@ -116,7 +119,10 @@
      "u2-l4#skill",
      "unit2.stepD_reading.r1",
      "unit2.stepD_reading.r2",
-     "unit2.stepD_reading.r3"
+     "unit2.stepD_reading.r3",
+     "unit2.stepD_reading.r4",
+     "unit2.stepD_reading.r5",
+     "unit2.stepD_reading.r6"
     ],
     "status": "partial"
    },
@@ -250,7 +256,10 @@
      "unit7.stepD_reading.r1",
      "unit7.stepD_reading.r2",
      "unit7.stepD_reading.r3",
-     "unit7.stepD_reading.r4"
+     "unit7.stepD_reading.r4",
+     "unit7.stepD_reading.r5",
+     "unit7.stepD_reading.r6",
+     "unit7.stepD_reading.r7"
     ],
     "status": "partial"
    },
@@ -282,7 +291,9 @@
      "unit8.stepD_reading.r1",
      "unit8.stepD_reading.r2",
      "unit8.stepD_reading.r3",
-     "unit8.stepD_reading.r4"
+     "unit8.stepD_reading.r4",
+     "unit8.stepD_reading.r5",
+     "unit8.stepD_reading.r6"
     ],
     "status": "partial"
    },
@@ -360,8 +371,8 @@
    },
    "product": {
     "learnLessonId": "u1-l1",
-    "charCards": "绒昂扬凤墙晃坡球招呼",
-    "dictationWriteChars": "坡球招呼扬",
+    "charCards": "绒昂扬凤墙晃坡球招呼飘读热闹粗壮洁",
+    "dictationWriteChars": "坡球招呼飘扬读热闹粗壮洁",
     "matchIds": [
      "po",
      "qiu"
@@ -378,7 +389,15 @@
      "t-yang",
      "d-hu",
      "d-du",
-     "d-re"
+     "d-re",
+     "g1-t-0",
+     "g1-t-1",
+     "g1-t-2",
+     "g1-t-3",
+     "g1-d-糊",
+     "g1-d-笛",
+     "g1-d-例",
+     "g1-d-假"
     ],
     "sentenceFillIds": [
      "sf8",
@@ -389,7 +408,19 @@
      "tr2",
      "tr3",
      "tr4",
-     "tr6"
+     "tr6",
+     "tr10",
+     "tr11",
+     "tr12",
+     "tr13",
+     "tr14",
+     "tr15",
+     "tr16",
+     "tr17",
+     "tr18",
+     "tr19",
+     "tr20",
+     "tr21"
     ],
     "explainClipIds": [
      "ch.explain.u1-l1.A",
@@ -398,7 +429,7 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "飘读热闹粗壮洁",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -447,8 +478,8 @@
    },
    "product": {
     "learnLessonId": "u1-l2",
-    "charCards": "轰湿荒笛罚假臂润碰急",
-    "dictationWriteChars": "轰湿润笛罚碰急",
+    "charCards": "轰湿荒笛罚假臂润碰急狂功互黄",
+    "dictationWriteChars": "轰湿润笛狂功罚互碰黄急",
     "matchIds": [
      "shi",
      "di"
@@ -459,11 +490,14 @@
     ],
     "fallingIds": [
      "d-shi",
-     "g2-t-shi",
-     "g2-t-run",
-     "g2-d-jia",
-     "g2-d-kuang",
-     "g2-d-huang"
+     "g2-t-0",
+     "g2-t-1",
+     "g2-t-2",
+     "g2-t-3",
+     "g2-d-扬",
+     "g2-d-厉",
+     "g2-d-戒",
+     "g2-d-晃"
     ],
     "sentenceFillIds": [
      "sf1",
@@ -476,7 +510,18 @@
     ],
     "transferIds": [
      "tr7",
-     "tr8"
+     "tr8",
+     "tr22",
+     "tr23",
+     "tr24",
+     "tr25",
+     "tr26",
+     "tr27",
+     "tr28",
+     "tr29",
+     "tr30",
+     "tr31",
+     "tr32"
     ],
     "explainClipIds": [
      "ch.explain.u1-l2.A",
@@ -485,7 +530,7 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "狂功互黄",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -524,7 +569,15 @@
      "c-song"
     ],
     "fallingIds": [
-     "t-ai"
+     "t-ai",
+     "g3-t-0",
+     "g3-t-1",
+     "g3-t-2",
+     "g3-t-3",
+     "g3-d-假",
+     "g3-d-湿",
+     "g3-d-凤",
+     "g3-d-昂"
     ],
     "sentenceFillIds": [
      "sf10",
@@ -574,8 +627,8 @@
    },
    "product": {
     "learnLessonId": "u2-l4",
-    "charCards": "庭未斜径枫寒霜挑深落",
-    "dictationWriteChars": "庭未寒径斜枫霜挑深落",
+    "charCards": "庭未斜径枫寒霜挑深落相",
+    "dictationWriteChars": "庭相未寒径斜枫霜挑深落",
     "matchIds": [
      "ting",
      "xie"
@@ -585,7 +638,15 @@
      "c-feng"
     ],
     "fallingIds": [
-     "t-tiao"
+     "t-tiao",
+     "g4-t-0",
+     "g4-t-1",
+     "g4-t-2",
+     "g4-t-3",
+     "g4-d-粘",
+     "g4-d-印",
+     "g4-d-列",
+     "g4-d-凌"
     ],
     "sentenceFillIds": [
      "sf1",
@@ -594,7 +655,14 @@
     ],
     "transferIds": [
      "tr6",
-     "tr7"
+     "tr7",
+     "tr9",
+     "tr10",
+     "tr11",
+     "tr12",
+     "tr13",
+     "tr14",
+     "tr15"
     ],
     "explainClipIds": [
      "ch.explain.u2-l4.A",
@@ -603,7 +671,7 @@
    },
    "gaps": {
     "shiziMissingCard": "磨萧促",
-    "dictationMissing": "相",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -663,8 +731,8 @@
    },
    "product": {
     "learnLessonId": "u2-l5",
-    "charCards": "粘印列凌增朗晶珠展乱",
-    "dictationWriteChars": "朗晶珠粘印展列凌乱",
+    "charCards": "粘印列凌增朗晶珠展乱案规则",
+    "dictationWriteChars": "朗晶珠粘印案展列规则凌乱",
     "matchIds": [
      "yin",
      "ling"
@@ -674,11 +742,14 @@
      "c-zhu"
     ],
     "fallingIds": [
-     "g5-t-lie",
-     "g5-t-ze",
-     "g5-d-zeng",
-     "g5-d-zhu",
-     "g5-d-nian"
+     "g5-t-0",
+     "g5-t-1",
+     "g5-t-2",
+     "g5-t-3",
+     "g5-d-斜",
+     "g5-d-萧",
+     "g5-d-挑",
+     "g5-d-促"
     ],
     "sentenceFillIds": [
      "sf4",
@@ -686,7 +757,11 @@
     ],
     "transferIds": [
      "tr5",
-     "tr8"
+     "tr8",
+     "tr16",
+     "tr17",
+     "tr18",
+     "tr19"
     ],
     "explainClipIds": [
      "ch.explain.u2-l5.A",
@@ -695,7 +770,7 @@
    },
    "gaps": {
     "shiziMissingCard": "棕",
-    "dictationMissing": "案规则",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -748,8 +823,8 @@
    },
    "product": {
     "learnLessonId": "u2-l6",
-    "charCards": "钥匙缤枚邮爽橘梨菊凉",
-    "dictationWriteChars": "凉枚邮爽菊",
+    "charCards": "钥匙缤枚邮爽橘梨菊凉杏票挤争频勾挖油",
+    "dictationWriteChars": "凉杏枚邮票爽挤争菊频勾挖油",
     "matchIds": [
      "you",
      "shuang"
@@ -763,7 +838,15 @@
      "t-ji",
      "d-mei",
      "d-yue",
-     "d-you"
+     "d-you",
+     "g6-t-0",
+     "g6-t-1",
+     "g6-t-2",
+     "g6-t-3",
+     "g6-d-促",
+     "g6-d-粘",
+     "g6-d-印",
+     "g6-d-列"
     ],
     "sentenceFillIds": [
      "sf6",
@@ -772,7 +855,13 @@
     ],
     "transferIds": [
      "tr1",
-     "tr2"
+     "tr2",
+     "tr20",
+     "tr21",
+     "tr22",
+     "tr23",
+     "tr24",
+     "tr25"
     ],
     "explainClipIds": [
      "ch.explain.u2-l6.A",
@@ -780,8 +869,8 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "频勾喇叭",
-    "dictationMissing": "杏票挤争频勾挖油",
+    "shiziMissingCard": "喇叭",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -818,7 +907,15 @@
     "fallingIds": [
      "t-dou",
      "t-zhen",
-     "d-yin"
+     "d-yin",
+     "g7-t-0",
+     "g7-t-1",
+     "g7-t-2",
+     "g7-t-3",
+     "g7-d-列",
+     "g7-d-凌",
+     "g7-d-增",
+     "g7-d-棕"
     ],
     "sentenceFillIds": [
      "sf9",
@@ -883,8 +980,8 @@
    },
    "product": {
     "learnLessonId": "u3-l8",
-    "charCards": "眯哦喵叽缝孵偶尔",
-    "dictationWriteChars": "哦",
+    "charCards": "眯哦喵叽缝孵偶尔屋板准备等暴钻爬漂晒",
+    "dictationWriteChars": "屋板准备等暴哦钻爬漂晒",
     "matchIds": [
      "miao",
      "feng"
@@ -894,11 +991,14 @@
      "c-feng"
     ],
     "fallingIds": [
-     "g8-t-e",
-     "g8-t-miao",
-     "g8-d-mi",
-     "g8-d-feng",
-     "g8-d-ou"
+     "g8-t-0",
+     "g8-t-1",
+     "g8-t-2",
+     "g8-t-3",
+     "g8-d-陶",
+     "g8-d-适",
+     "g8-d-谈",
+     "g8-d-婚"
     ],
     "sentenceFillIds": [
      "sf1",
@@ -907,7 +1007,25 @@
     ],
     "transferIds": [
      "tr3",
-     "tr7"
+     "tr7",
+     "tr8",
+     "tr9",
+     "tr10",
+     "tr11",
+     "tr12",
+     "tr13",
+     "tr14",
+     "tr15",
+     "tr16",
+     "tr17",
+     "tr18",
+     "tr19",
+     "tr20",
+     "tr21",
+     "tr22",
+     "tr23",
+     "tr24",
+     "tr25"
     ],
     "explainClipIds": [
      "ch.explain.u3-l8.A",
@@ -916,7 +1034,7 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "屋板准备等暴钻爬漂晒",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -964,7 +1082,15 @@
     "fallingIds": [
      "t-tan",
      "d-kuo",
-     "d-tao"
+     "d-tao",
+     "g9-t-0",
+     "g9-t-1",
+     "g9-t-2",
+     "g9-t-3",
+     "g9-d-孵",
+     "g9-d-叽",
+     "g9-d-缝",
+     "g9-d-偶"
     ],
     "sentenceFillIds": [
      "sf4",
@@ -1034,7 +1160,15 @@
      "t-fang",
      "t-ji",
      "d-wang",
-     "d-mo"
+     "d-mo",
+     "g10-t-0",
+     "g10-t-1",
+     "g10-t-2",
+     "g10-t-3",
+     "g10-d-偶",
+     "g10-d-尔",
+     "g10-d-陶",
+     "g10-d-适"
     ],
     "sentenceFillIds": [
      "sf8",
@@ -1127,8 +1261,8 @@
    },
    "product": {
     "learnLessonId": "u4-l11",
-    "charCards": "葫芦葵掘错怜宫冒肯",
-    "dictationWriteChars": "葫芦错宫肯冒怜",
+    "charCards": "葫芦葵掘错怜宫冒肯普式",
+    "dictationWriteChars": "葫芦错普宫肯冒式怜",
     "matchIds": [
      "jue",
      "shou"
@@ -1140,11 +1274,14 @@
     "fallingIds": [
      "d-jue",
      "d-shou",
-     "g11-t-hu",
-     "g11-t-kui",
-     "g11-d-jue",
-     "g11-d-shou",
-     "g11-d-lian"
+     "g11-t-0",
+     "g11-t-1",
+     "g11-t-2",
+     "g11-t-3",
+     "g11-d-齿",
+     "g11-d-答",
+     "g11-d-咽",
+     "g11-d-渣"
     ],
     "sentenceFillIds": [
      "sf1",
@@ -1153,7 +1290,15 @@
     ],
     "transferIds": [
      "tr4",
-     "tr6"
+     "tr6",
+     "tr7",
+     "tr8",
+     "tr9",
+     "tr10",
+     "tr11",
+     "tr12",
+     "tr13",
+     "tr14"
     ],
     "explainClipIds": [
      "ch.explain.u4-l11.A",
@@ -1161,8 +1306,8 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "普少矩丫希冲联系瘦罢",
-    "dictationMissing": "普式",
+    "shiziMissingCard": "少矩丫希冲联系瘦罢",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -1237,7 +1382,26 @@
     ],
     "transferIds": [
      "tr3",
-     "tr5"
+     "tr5",
+     "tr15",
+     "tr16",
+     "tr17",
+     "tr18",
+     "tr19",
+     "tr20",
+     "tr21",
+     "tr22",
+     "tr23",
+     "tr24",
+     "tr25",
+     "tr26",
+     "tr27",
+     "tr28",
+     "tr29",
+     "tr30",
+     "tr31",
+     "tr32",
+     "tr33"
     ],
     "explainClipIds": [
      "ch.explain.u4-l12.A",
@@ -1288,10 +1452,14 @@
     "fallingIds": [
      "d-you",
      "d-zha",
-     "g13-t-fan",
-     "g13-d-zha",
-     "g13-d-you",
-     "g13-d-ji"
+     "g13-t-0",
+     "g13-t-1",
+     "g13-t-2",
+     "g13-t-3",
+     "g13-d-嚼",
+     "g13-d-应",
+     "g13-d-掘",
+     "g13-d-矩"
     ],
     "sentenceFillIds": [
      "sf8",
@@ -1393,7 +1561,15 @@
      "t-da",
      "t-pi",
      "t-yao",
-     "d-cang"
+     "d-cang",
+     "g14-t-0",
+     "g14-t-1",
+     "g14-t-2",
+     "g14-t-3",
+     "g14-d-蒲",
+     "g14-d-英",
+     "g14-d-耍",
+     "g14-d-茸"
     ],
     "sentenceFillIds": [
      "sf1",
@@ -1474,7 +1650,15 @@
      "t-long",
      "d-diao",
      "d-pu",
-     "d-lian"
+     "d-lian",
+     "g15-t-0",
+     "g15-t-1",
+     "g15-t-2",
+     "g15-t-3",
+     "g15-d-鹉",
+     "g15-d-衔",
+     "g15-d-舱",
+     "g15-d-啦"
     ],
     "sentenceFillIds": [
      "sf5",
@@ -1560,7 +1744,15 @@
     ],
     "fallingIds": [
      "t-dan",
-     "d-qi"
+     "d-qi",
+     "g16-t-0",
+     "g16-t-1",
+     "g16-t-2",
+     "g16-t-3",
+     "g16-d-滨",
+     "g16-d-胳",
+     "g16-d-臂",
+     "g16-d-滩"
     ],
     "sentenceFillIds": [
      "sf1",
@@ -1621,7 +1813,7 @@
    "product": {
     "learnLessonId": "u6-l17",
     "charCards": "滨胳臂滩睬载逢棕帆渔",
-    "dictationWriteChars": "滨棕帆渔",
+    "dictationWriteChars": "滨棕帆渔睬",
     "matchIds": [
      "tan",
      "bi",
@@ -1638,7 +1830,15 @@
      "t-bin",
      "t-tan",
      "t-yu",
-     "d-fan"
+     "d-fan",
+     "g17-t-0",
+     "g17-t-1",
+     "g17-t-2",
+     "g17-t-3",
+     "g17-d-参",
+     "g17-d-懒",
+     "g17-d-划",
+     "g17-d-威"
     ],
     "sentenceFillIds": [
      "sf5",
@@ -1656,7 +1856,7 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "灰跟壳睬院透除踩",
+    "dictationMissing": "灰跟壳院透除踩",
     "cardNotInTextbook": ""
    }
   },
@@ -1724,7 +1924,15 @@
     "fallingIds": [
      "t-jin",
      "d-mian",
-     "d-shao"
+     "d-shao",
+     "g18-t-0",
+     "g18-t-1",
+     "g18-t-2",
+     "g18-t-3",
+     "g18-d-威",
+     "g18-d-武",
+     "g18-d-插",
+     "g18-d-栖"
     ],
     "sentenceFillIds": [
      "sf8",
@@ -1775,7 +1983,15 @@
      "c-ban"
     ],
     "fallingIds": [
-     "t-ao"
+     "t-ao",
+     "g19-t-0",
+     "g19-t-1",
+     "g19-t-2",
+     "g19-t-3",
+     "g19-d-栖",
+     "g19-d-厚",
+     "g19-d-粪",
+     "g19-d-辈"
     ],
     "sentenceFillIds": [
      "sf10",
@@ -1835,10 +2051,14 @@
     "fallingIds": [
      "d-tai",
      "d-mo",
-     "g20-t-fan",
-     "g20-d-tai",
-     "g20-d-mo",
-     "g20-d-gu"
+     "g20-t-0",
+     "g20-t-1",
+     "g20-t-2",
+     "g20-t-3",
+     "g20-d-激",
+     "g20-d-妙",
+     "g20-d-充",
+     "g20-d-贞"
     ],
     "sentenceFillIds": [
      "sf1",
@@ -2017,11 +2237,14 @@
     ],
     "fallingIds": [
      "d-luo",
-     "g22-t-ku",
-     "g22-t-li",
-     "g22-d-xia",
-     "g22-d-su",
-     "g22-d-bu"
+     "g22-t-0",
+     "g22-t-1",
+     "g22-t-2",
+     "g22-t-3",
+     "g22-d-宜",
+     "g22-d-亦",
+     "g22-d-哩",
+     "g22-d-喃"
     ],
     "sentenceFillIds": [
      "sf9",
@@ -2116,7 +2339,14 @@
      "c-jie"
     ],
     "fallingIds": [
-     "t-chi"
+     "t-chi",
+     "g23-t-0",
+     "g23-t-1",
+     "g23-t-2",
+     "g23-d-耐",
+     "g23-d-瓷",
+     "g23-d-沾",
+     "g23-d-项"
     ],
     "sentenceFillIds": [
      "sf1",
@@ -2194,7 +2424,15 @@
     ],
     "fallingIds": [
      "t-shou",
-     "d-zhou"
+     "d-zhou",
+     "g24-t-0",
+     "g24-t-1",
+     "g24-t-2",
+     "g24-t-3",
+     "g24-d-锅",
+     "g24-d-危",
+     "g24-d-灶",
+     "g24-d-赵"
     ],
     "sentenceFillIds": [
      "sf3",
@@ -2273,11 +2511,14 @@
      "c-pan"
     ],
     "fallingIds": [
-     "g25-t-xun",
-     "g25-t-su",
-     "g25-d-bang",
-     "g25-d-shang",
-     "g25-d-miao"
+     "g25-t-0",
+     "g25-t-1",
+     "g25-t-2",
+     "g25-t-3",
+     "g25-d-洲",
+     "g25-d-还",
+     "g25-d-沾",
+     "g25-d-授"
     ],
     "sentenceFillIds": [
      "sf6",
@@ -2332,7 +2573,15 @@
      "t-kang",
      "d-zhan",
      "d-zao",
-     "d-guo"
+     "d-guo",
+     "g26-t-0",
+     "g26-t-1",
+     "g26-t-2",
+     "g26-t-3",
+     "g26-d-险",
+     "g26-d-帘",
+     "g26-d-洲",
+     "g26-d-硝"
     ],
     "sentenceFillIds": [
      "sf8",

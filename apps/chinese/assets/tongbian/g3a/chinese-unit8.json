@@ -337,39 +337,219 @@
     "question": "选出偏旁为「扌」的字",
     "lessonGroups": [
       {
-        "lesson": 25,
-        "question": "选出偏旁为「辶」的字",
+        "lesson": 23,
+        "question": "选出本课要认的字（生字表里的字）",
         "targets": [
           {
-            "id": "g25-t-xun",
-            "char": "迅",
-            "radical": "辶",
+            "id": "g23-t-0",
+            "char": "司",
+            "radical": "生字",
+            "lesson": 23
+          },
+          {
+            "id": "g23-t-1",
+            "char": "皆",
+            "radical": "生字",
+            "lesson": 23
+          },
+          {
+            "id": "g23-t-2",
+            "char": "弃",
+            "radical": "生字",
+            "lesson": 23
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g23-d-耐",
+            "char": "耐",
+            "radical": "他课字",
+            "lesson": 24
+          },
+          {
+            "id": "g23-d-瓷",
+            "char": "瓷",
+            "radical": "他课字",
+            "lesson": 26
+          },
+          {
+            "id": "g23-d-沾",
+            "char": "沾",
+            "radical": "他课字",
+            "lesson": 26
+          },
+          {
+            "id": "g23-d-项",
+            "char": "项",
+            "radical": "他课字",
+            "lesson": 24
+          }
+        ]
+      },
+      {
+        "lesson": 24,
+        "question": "选出本课要认的字（生字表里的字）",
+        "targets": [
+          {
+            "id": "g24-t-0",
+            "char": "裕",
+            "radical": "生字",
+            "lesson": 24
+          },
+          {
+            "id": "g24-t-1",
+            "char": "差",
+            "radical": "生字",
+            "lesson": 24
+          },
+          {
+            "id": "g24-t-2",
+            "char": "均",
+            "radical": "生字",
+            "lesson": 24
+          },
+          {
+            "id": "g24-t-3",
+            "char": "资",
+            "radical": "生字",
+            "lesson": 24
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g24-d-锅",
+            "char": "锅",
+            "radical": "他课字",
+            "lesson": 26
+          },
+          {
+            "id": "g24-d-危",
+            "char": "危",
+            "radical": "他课字",
             "lesson": 25
           },
           {
-            "id": "g25-t-su",
-            "char": "速",
-            "radical": "辶",
+            "id": "g24-d-灶",
+            "char": "灶",
+            "radical": "他课字",
+            "lesson": 26
+          },
+          {
+            "id": "g24-d-赵",
+            "char": "赵",
+            "radical": "他课字",
+            "lesson": 26
+          }
+        ]
+      },
+      {
+        "lesson": 25,
+        "question": "选出本课要认的字（生字表里的字）",
+        "targets": [
+          {
+            "id": "g25-t-0",
+            "char": "硝",
+            "radical": "生字",
+            "lesson": 25
+          },
+          {
+            "id": "g25-t-1",
+            "char": "危",
+            "radical": "生字",
+            "lesson": 25
+          },
+          {
+            "id": "g25-t-2",
+            "char": "险",
+            "radical": "生字",
+            "lesson": 25
+          },
+          {
+            "id": "g25-t-3",
+            "char": "势",
+            "radical": "生字",
             "lesson": 25
           }
         ],
         "distractors": [
           {
-            "id": "g25-d-bang",
-            "char": "棒",
-            "radical": "木",
+            "id": "g25-d-洲",
+            "char": "洲",
+            "radical": "他课字",
+            "lesson": 24
+          },
+          {
+            "id": "g25-d-还",
+            "char": "还",
+            "radical": "他课字",
+            "lesson": 26
+          },
+          {
+            "id": "g25-d-沾",
+            "char": "沾",
+            "radical": "他课字",
+            "lesson": 26
+          },
+          {
+            "id": "g25-d-授",
+            "char": "授",
+            "radical": "他课字",
+            "lesson": 24
+          }
+        ]
+      },
+      {
+        "lesson": 26,
+        "question": "选出本课要认的字（生字表里的字）",
+        "targets": [
+          {
+            "id": "g26-t-0",
+            "char": "瓷",
+            "radical": "生字",
+            "lesson": 26
+          },
+          {
+            "id": "g26-t-1",
+            "char": "赵",
+            "radical": "生字",
+            "lesson": 26
+          },
+          {
+            "id": "g26-t-2",
+            "char": "抗",
+            "radical": "生字",
+            "lesson": 26
+          },
+          {
+            "id": "g26-t-3",
+            "char": "束",
+            "radical": "生字",
+            "lesson": 26
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g26-d-险",
+            "char": "险",
+            "radical": "他课字",
             "lesson": 25
           },
           {
-            "id": "g25-d-shang",
-            "char": "伤",
-            "radical": "亻",
+            "id": "g26-d-帘",
+            "char": "帘",
+            "radical": "他课字",
             "lesson": 25
           },
           {
-            "id": "g25-d-miao",
-            "char": "秒",
-            "radical": "禾",
+            "id": "g26-d-洲",
+            "char": "洲",
+            "radical": "他课字",
+            "lesson": 24
+          },
+          {
+            "id": "g26-d-硝",
+            "char": "硝",
+            "radical": "他课字",
             "lesson": 25
           }
         ]
@@ -627,6 +807,26 @@
           "骄傲自大"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "r5",
+        "question": "带着问题默读：“小林是怎样帮助小华的？”答案在文中哪里？",
+        "options": [
+          "每天抄笔记、帮他复习",
+          "小华摔伤了腿",
+          "小华说谢谢"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "r6",
+        "question": "默读前先提出问题：“小华为什么成绩没落下？”最可能的答案是？",
+        "options": [
+          "小华很爱玩",
+          "小林每天送笔记、帮他复习",
+          "老师放假了"
+        ],
+        "answerIndex": 1
       }
     ]
   }

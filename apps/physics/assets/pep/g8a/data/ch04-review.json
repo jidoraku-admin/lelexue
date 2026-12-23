@@ -1170,6 +1170,186 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i817",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "汽车的后视镜和路口的反光镜是凸面镜，用它的好处是？"
+   },
+   "options": [
+    {
+     "text": "能看到更大范围的景物"
+    },
+    {
+     "text": "能把像放得更大"
+    },
+    {
+     "text": "能让像变成实像"
+    },
+    {
+     "text": "能让光线全部会聚"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "凸面镜对光线有发散作用，成缩小的像，视野范围大，所以用作后视镜和路口反光镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第3节拓展点（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i818",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "太阳灶和汽车前灯的反射装置用的是凹面镜，利用了它对光的什么作用？"
+   },
+   "options": [
+    {
+     "text": "会聚光线（或把点光源的光变成平行光）"
+    },
+    {
+     "text": "发散光线"
+    },
+    {
+     "text": "吸收光线"
+    },
+    {
+     "text": "使光线沿曲线传播"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "凹面镜能把平行光会聚到一点（太阳灶），也能把焦点处光源的光反射成平行光束（前灯）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第3节拓展点（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i819",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "潜望镜里用平面镜改变光的传播方向，使人在隐蔽处看到前方景物。看到的像是？"
+   },
+   "options": [
+    {
+     "text": "正立的虚像"
+    },
+    {
+     "text": "倒立的实像"
+    },
+    {
+     "text": "放大的实像"
+    },
+    {
+     "text": "缩小的虚像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "平面镜成正立、等大的虚像，潜望镜利用两次平面镜反射改变光路，像仍是正立虚像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第3节拓展点（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i820",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "牙医用小平面镜（口镜）伸进口腔检查牙齿，主要是利用平面镜能？"
+   },
+   "options": [
+    {
+     "text": "改变光的传播方向，让医生看到不易直视的部位"
+    },
+    {
+     "text": "把牙齿放大"
+    },
+    {
+     "text": "使光线会聚"
+    },
+    {
+     "text": "使牙齿变成实像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "口镜是平面镜，反射光线改变传播方向，医生借此看到直接看不到的位置。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第3节拓展点（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }

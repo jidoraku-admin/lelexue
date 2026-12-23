@@ -8,12 +8,15 @@ import 'package:shared/progress/progress_store.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'config.dart';
+import 'content/appendix_review_loader.dart';
+import 'slices/learn/review_appendix_page.dart';
 import 'data/platform_sync.dart';
 import 'content/basket_model.dart';
 import 'content/build_loader.dart';
 import 'content/build_run_model.dart';
 import 'content/lab_bench_model.dart';
 import 'content/phenomenon_model.dart';
+import 'content/unit1_experiment_loader.dart';
 import 'content/unit2_experiment_loader.dart';
 import 'content/unit3_experiment_loader.dart';
 import 'content/unit4_experiment_loader.dart';
@@ -398,6 +401,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             label: stepLabel(1, def.label),
             onTap: () async {
               final sets = [
+                await loadUnit1Experiments(chemistryBundle),
                 await loadUnit2Experiments(chemistryBundle),
                 await loadUnit3Experiments(chemistryBundle),
                 await loadUnit4Experiments(chemistryBundle),
@@ -611,6 +615,26 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             ),
           ),
         ],
+        const SizedBox(height: 12),
+        _EntryCard(
+          cardKey: const Key('chem-review'),
+          label: '复习与提高',
+          onTap: () async {
+            final reviews = parseUnitReviews(
+              await chemistryBundle.loadString(unitReviewsAssetPath),
+            );
+            final instruments = parseAppendixInstruments(
+              await chemistryBundle.loadString(appendixInstrumentsAssetPath),
+            );
+            if (!mounted) return;
+            await _open(
+              () => ReviewAppendixPage(
+                reviews: reviews,
+                instruments: instruments,
+              ),
+            );
+          },
+        ),
         const SizedBox(height: 16),
         // 按单元分组，按教材顺序开放（全面自评 2026-12-13，见 content/unit_gate.dart）。
         FutureBuilder<_UnitsData>(

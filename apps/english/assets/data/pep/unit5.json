@@ -1,130 +1,158 @@
 {
- "edition": "pep",
- "volume": "g3a",
- "unit": "Unit 5",
- "title": "The colourful world",
- "source": "人教版（PEP，吴欣主编）三年级上册 Unit 5 The colourful world 单元主题与词汇；句型与知识点名称自写，不含课本原文",
- "authored_by": "ai",
- "validation": "not_checked",
- "knowledgePoints": [
-  {
-   "id": "english.g3.pep.u05.k001",
-   "name": "问颜色",
-   "pattern": "What colour is it?"
-  },
-  {
-   "id": "english.g3.pep.u05.k002",
-   "name": "说颜色",
-   "pattern": "It's ___."
-  },
-  {
-   "id": "english.g3.pep.u05.k003",
-   "name": "说喜欢的颜色",
-   "pattern": "I like ___."
-  },
-  {
-   "id": "english.g3.pep.u05.k005",
-   "name": "听指令做动作",
-   "pattern": "Sit down. / Turn around. / Touch the ground. / Jump up and down."
-  }
- ],
- "words": [
-  {
-   "en": "blue",
-   "zh": "蓝色"
-  },
-  {
-   "en": "black",
-   "zh": "黑色"
-  },
-  {
-   "en": "white",
-   "zh": "白色"
-  },
-  {
-   "en": "orange",
-   "zh": "橙色"
-  },
-  {
-   "en": "pink",
-   "zh": "粉色"
-  },
-  {
-   "en": "purple",
-   "zh": "紫色"
-  },
-  {
-   "en": "brown",
-   "zh": "棕色"
-  },
-  {
-   "en": "like",
-   "zh": "喜欢"
-  },
-  {
-   "en": "what",
-   "zh": "什么"
-  }
- ],
- "sentences": [
-  "What colour is it?",
-  "It's blue.",
-  "It's black.",
-  "It's white.",
-  "It's orange.",
-  "I like pink.",
-  "I like purple.",
-  "I like brown.",
-  "Sit down.",
-  "Turn around.",
-  "Touch the ground.",
-  "Jump up and down."
- ],
- "lessons": [
-  {
-   "lessonId": "u5-a",
-   "title": "What colours do you see?",
-   "knowledgePoints": [
-    "english.g3.pep.u05.k001",
-    "english.g3.pep.u05.k002"
-   ],
-   "words": [
-    "what",
-    "blue",
-    "black",
-    "white",
-    "orange"
-   ]
-  },
-  {
-   "lessonId": "u5-b",
-   "title": "How do colours help us?",
-   "knowledgePoints": [
-    "english.g3.pep.u05.k003",
-    "english.g3.pep.u05.k005"
-   ],
-   "words": [
-    "like",
-    "pink",
-    "purple",
-    "brown"
-   ]
-  },
-  {
-   "lessonId": "u5-c",
-   "title": "Project 与 Self-check",
-   "knowledgePoints": [
-    "english.g3.pep.u05.k001",
-    "english.g3.pep.u05.k002",
-    "english.g3.pep.u05.k003"
-   ],
-   "words": [
-    "blue",
-    "black",
-    "white",
-    "orange",
-    "pink"
-   ]
-  }
- ]
+  "edition": "pep",
+  "volume": "g3a",
+  "unit": "Unit 5",
+  "title": "The colourful world",
+  "source": "人教版（PEP，吴欣主编）三年级上册 Unit 5 The colourful world 单元主题与词汇；句型与知识点名称自写，不含课本原文",
+  "authored_by": "ai",
+  "validation": "not_checked",
+  "knowledgePoints": [
+    {
+      "id": "english.g3.pep.u05.k001",
+      "name": "问颜色",
+      "pattern": "What colour is it?"
+    },
+    {
+      "id": "english.g3.pep.u05.k002",
+      "name": "说颜色",
+      "pattern": "It's ___."
+    },
+    {
+      "id": "english.g3.pep.u05.k003",
+      "name": "说喜欢的颜色",
+      "pattern": "I like ___."
+    },
+    {
+      "id": "english.g3.pep.u05.k005",
+      "name": "听指令做动作",
+      "pattern": "Sit down. / Turn around. / Touch the ground. / Jump up and down."
+    }
+  ],
+  "words": [
+    {
+      "en": "red",
+      "zh": "红色"
+    },
+    {
+      "en": "yellow",
+      "zh": "黄色"
+    },
+    {
+      "en": "green",
+      "zh": "绿色"
+    },
+    {
+      "en": "colour",
+      "zh": "颜色"
+    },
+    {
+      "en": "make",
+      "zh": "混合成；做"
+    },
+    {
+      "en": "blue",
+      "zh": "蓝色"
+    },
+    {
+      "en": "black",
+      "zh": "黑色"
+    },
+    {
+      "en": "white",
+      "zh": "白色"
+    },
+    {
+      "en": "orange",
+      "zh": "橙红色"
+    },
+    {
+      "en": "pink",
+      "zh": "粉色"
+    },
+    {
+      "en": "purple",
+      "zh": "紫色"
+    },
+    {
+      "en": "brown",
+      "zh": "棕色"
+    },
+    {
+      "en": "like",
+      "zh": "喜欢"
+    },
+    {
+      "en": "what",
+      "zh": "什么"
+    }
+  ],
+  "sentences": [
+    "What colour is it?",
+    "It's blue.",
+    "It's black.",
+    "It's white.",
+    "It's orange.",
+    "I like pink.",
+    "I like purple.",
+    "I like brown.",
+    "What colours do you like?",
+    "I like red and pink.",
+    "Red and blue make purple.",
+    "Sit down.",
+    "Turn around.",
+    "Touch the ground.",
+    "Jump up and down."
+  ],
+  "lessons": [
+    {
+      "lessonId": "u5-a",
+      "title": "What colours do you see?",
+      "knowledgePoints": [
+        "english.g3.pep.u05.k001",
+        "english.g3.pep.u05.k002"
+      ],
+      "words": [
+        "what",
+        "blue",
+        "black",
+        "white",
+        "orange",
+        "colour",
+        "red",
+        "yellow",
+        "green"
+      ]
+    },
+    {
+      "lessonId": "u5-b",
+      "title": "How do colours help us?",
+      "knowledgePoints": [
+        "english.g3.pep.u05.k003",
+        "english.g3.pep.u05.k005"
+      ],
+      "words": [
+        "like",
+        "pink",
+        "purple",
+        "brown",
+        "make"
+      ]
+    },
+    {
+      "lessonId": "u5-c",
+      "title": "Project 与 Self-check",
+      "knowledgePoints": [
+        "english.g3.pep.u05.k001",
+        "english.g3.pep.u05.k002",
+        "english.g3.pep.u05.k003"
+      ],
+      "words": [
+        "blue",
+        "black",
+        "white",
+        "orange",
+        "pink"
+      ]
+    }
+  ]
 }

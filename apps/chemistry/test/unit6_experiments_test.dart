@@ -8,7 +8,7 @@ void main() {
     final set = parseUnit6Experiments(
       File(unit6ExperimentsAssetPath).readAsStringSync(),
     );
-    expect(set.predictions.length, 3);
+    expect(set.predictions.length, 7);
     final dosage = RegExp(r'\d\s*(mL|ml|g|克|毫升)');
     for (final p in set.predictions) {
       expect(p.unit, 'U6');
@@ -16,5 +16,7 @@ void main() {
       expect(p.options.length, greaterThanOrEqualTo(2));
       expect(dosage.hasMatch(p.setup + p.explain), isFalse);
     }
+    expect(set.matches.length, 1);
+    expect(set.matches.single.lefts.length, 3);
   });
 }

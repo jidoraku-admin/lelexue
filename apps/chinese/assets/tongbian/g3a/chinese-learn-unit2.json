@@ -2689,10 +2689,23 @@
        ]
       ]
      ]
+    },
+    "相": {
+     "pinyin": "xiāng",
+     "radical": "木",
+     "radicalName": "木字旁",
+     "strokeCount": 9,
+     "structure": "左右",
+     "meaning": "彼此；互相",
+     "words": [
+      "相同",
+      "互相"
+     ]
     }
    },
    "writeChars": [
     "庭",
+    "相",
     "未",
     "寒",
     "径",
@@ -2739,10 +2752,16 @@
     },
     {
      "type": "word",
-     "text": "词语卡：秋风、放晴、明朗、地面、亮晶晶。选一个词，说一说你见过的情景，或造一个句子。",
+     "text": "词语卡（教材词语表）：秋风、放晴、明朗、地面、亮晶晶、落叶、图案、闪闪发光、尽头、排列、规则、凌乱、歌唱、迟到。选一个词，说一说你见过的情景。",
      "chars": [
-       "朗",
-       "晶"
+      "朗",
+      "晶",
+      "案",
+      "列",
+      "规",
+      "则",
+      "凌",
+      "乱"
      ]
     },
     {
@@ -5282,6 +5301,42 @@
        ]
       ]
      ]
+    },
+    "案": {
+     "pinyin": "àn",
+     "radical": "木",
+     "radicalName": "木字底",
+     "strokeCount": 10,
+     "structure": "上下",
+     "meaning": "办法或计划；事情的记录",
+     "words": [
+      "答案",
+      "方案"
+     ]
+    },
+    "规": {
+     "pinyin": "guī",
+     "radical": "见",
+     "radicalName": "见字旁",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "一定的标准或章程",
+     "words": [
+      "规则",
+      "规定"
+     ]
+    },
+    "则": {
+     "pinyin": "zé",
+     "radical": "刂",
+     "radicalName": "立刀旁",
+     "strokeCount": 6,
+     "structure": "左右",
+     "meaning": "规章；准则",
+     "words": [
+      "规则",
+      "原则"
+     ]
     }
    },
    "writeChars": [
@@ -5290,8 +5345,11 @@
     "珠",
     "粘",
     "印",
+    "案",
     "展",
     "列",
+    "规",
+    "则",
     "凌",
     "乱"
    ]
@@ -5331,11 +5389,14 @@
     },
     {
      "type": "word",
-     "text": "词语卡：秋天、清凉、炎热、枫树、邮票。选一个词，说一说你见过的情景，或造一个句子。",
+     "text": "词语卡（教材词语表）：秋天、清凉、炎热、枫树、邮票、凉爽、果树、菊花、仙子、频频、气味、香甜、松果、丰收。选一个词，说一说你见过的情景。",
      "chars": [
-       "凉",
-       "邮",
-       "票"
+      "凉",
+      "邮",
+      "票",
+      "爽",
+      "菊",
+      "频"
      ]
     },
     {
@@ -8087,14 +8148,118 @@
        ]
       ]
      ]
+    },
+    "杏": {
+     "pinyin": "xìng",
+     "radical": "木",
+     "radicalName": "木字头",
+     "strokeCount": 7,
+     "structure": "上下",
+     "meaning": "杏树，也指杏树的果实",
+     "words": [
+      "杏子",
+      "杏花"
+     ]
+    },
+    "票": {
+     "pinyin": "piào",
+     "radical": "示",
+     "radicalName": "示字底",
+     "strokeCount": 11,
+     "structure": "上下",
+     "meaning": "作凭证的纸片",
+     "words": [
+      "邮票",
+      "车票"
+     ]
+    },
+    "挤": {
+     "pinyin": "jǐ",
+     "radical": "扌",
+     "radicalName": "提手旁",
+     "strokeCount": 9,
+     "structure": "左右",
+     "meaning": "人或东西紧紧挨着；用力压",
+     "words": [
+      "拥挤",
+      "挤满"
+     ]
+    },
+    "争": {
+     "pinyin": "zhēng",
+     "radical": "⺈",
+     "radicalName": "争字头",
+     "strokeCount": 6,
+     "structure": "上下",
+     "meaning": "想得到；互相不让",
+     "words": [
+      "争先",
+      "竞争"
+     ]
+    },
+    "频": {
+     "pinyin": "pín",
+     "radical": "页",
+     "radicalName": "页字旁",
+     "strokeCount": 13,
+     "structure": "左右",
+     "meaning": "次数多，接连不断",
+     "words": [
+      "频繁",
+      "频道"
+     ]
+    },
+    "勾": {
+     "pinyin": "gōu",
+     "radical": "勹",
+     "radicalName": "包字头",
+     "strokeCount": 4,
+     "structure": "半包围",
+     "meaning": "用笔画出线条或符号",
+     "words": [
+      "勾画",
+      "勾起"
+     ]
+    },
+    "挖": {
+     "pinyin": "wā",
+     "radical": "扌",
+     "radicalName": "提手旁",
+     "strokeCount": 9,
+     "structure": "左右",
+     "meaning": "用工具向下或向里掏出东西",
+     "words": [
+      "挖土",
+      "挖掘"
+     ]
+    },
+    "油": {
+     "pinyin": "yóu",
+     "radical": "氵",
+     "radicalName": "三点水",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "动物、植物或矿物里的脂肪",
+     "words": [
+      "油菜",
+      "汽油"
+     ]
     }
    },
    "writeChars": [
     "凉",
+    "杏",
     "枚",
     "邮",
+    "票",
     "爽",
-    "菊"
+    "挤",
+    "争",
+    "菊",
+    "频",
+    "勾",
+    "挖",
+    "油"
    ]
   },
   {

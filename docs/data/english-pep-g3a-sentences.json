@@ -6,7 +6,7 @@
   "units": {
     "Unit 1": [
       "Hello! / Hi!",
-      "Goodbye! / Bye!",
+      "Bye!",
       "What's your name?",
       "I'm ___.",
       "Nice to meet you.",
@@ -58,6 +58,9 @@
       "I like pink.",
       "I like purple.",
       "I like brown.",
+      "What colours do you like?",
+      "I like red and pink.",
+      "Red and blue make purple.",
       "Sit down.",
       "Turn around.",
       "Touch the ground.",

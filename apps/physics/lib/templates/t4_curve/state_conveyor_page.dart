@@ -251,15 +251,6 @@ class _StateConveyorPageState extends State<StateConveyorPage> {
                   ),
                 ],
                 const SizedBox(height: 8),
-                CustomPaint(
-                  key: const Key('state-molecules'),
-                  size: const Size(double.infinity, 140),
-                  painter: MolecularPainter(
-                    matter: _matter,
-                    ink: Theme.of(context).colorScheme.onSurface,
-                    accent: Theme.of(context).colorScheme.primary,
-                  ),
-                ),
                 Text(_stateName(d, _matter), key: const Key('state-current')),
                 const SizedBox(height: 8),
                 if (!_solved) ...[
@@ -302,50 +293,4 @@ class _StateConveyorPageState extends State<StateConveyorPage> {
             ),
     );
   }
-}
-
-/// 分子点阵：固态紧密、液态较松、气态很散；[spacing] 随态变化。
-class MolecularPainter extends CustomPainter {
-  MolecularPainter({
-    required this.matter,
-    required this.ink,
-    required this.accent,
-  });
-
-  final Matter matter;
-  final Color ink;
-  final Color accent;
-
-  /// 点间距（逻辑像素）。
-  double get spacing => switch (matter) {
-    Matter.solid => 16,
-    Matter.liquid => 26,
-    Matter.gas => 52,
-  };
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()
-        ..color = ink
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2,
-    );
-    canvas.clipRect(Offset.zero & size);
-    final paint = Paint()..color = accent;
-    final g = spacing;
-    var row = 0;
-    for (var y = g / 2; y < size.height; y += g) {
-      // 气态与液态错位排布，固态整齐。
-      final off = matter == Matter.solid ? 0.0 : (row.isOdd ? g / 3 : 0.0);
-      for (var x = g / 2 + off; x < size.width; x += g) {
-        canvas.drawCircle(Offset(x, y), 5, paint);
-      }
-      row++;
-    }
-  }
-
-  @override
-  bool shouldRepaint(MolecularPainter old) => old.matter != matter;
 }

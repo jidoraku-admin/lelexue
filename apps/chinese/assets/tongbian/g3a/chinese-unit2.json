@@ -332,39 +332,225 @@
     "question": "选出偏旁为「扌」的字",
     "lessonGroups": [
       {
-        "lesson": 5,
-        "question": "选出偏旁为「刂」的字",
+        "lesson": 4,
+        "question": "选出本课要认的字（生字表里的字）",
         "targets": [
           {
-            "id": "g5-t-lie",
-            "char": "列",
-            "radical": "刂",
+            "id": "g4-t-0",
+            "char": "庭",
+            "radical": "生字",
+            "lesson": 4
+          },
+          {
+            "id": "g4-t-1",
+            "char": "未",
+            "radical": "生字",
+            "lesson": 4
+          },
+          {
+            "id": "g4-t-2",
+            "char": "磨",
+            "radical": "生字",
+            "lesson": 4
+          },
+          {
+            "id": "g4-t-3",
+            "char": "斜",
+            "radical": "生字",
+            "lesson": 4
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g4-d-粘",
+            "char": "粘",
+            "radical": "他课字",
             "lesson": 5
           },
           {
-            "id": "g5-t-ze",
-            "char": "则",
-            "radical": "刂",
+            "id": "g4-d-印",
+            "char": "印",
+            "radical": "他课字",
+            "lesson": 5
+          },
+          {
+            "id": "g4-d-列",
+            "char": "列",
+            "radical": "他课字",
+            "lesson": 5
+          },
+          {
+            "id": "g4-d-凌",
+            "char": "凌",
+            "radical": "他课字",
+            "lesson": 5
+          }
+        ]
+      },
+      {
+        "lesson": 5,
+        "question": "选出本课要认的字（生字表里的字）",
+        "targets": [
+          {
+            "id": "g5-t-0",
+            "char": "粘",
+            "radical": "生字",
+            "lesson": 5
+          },
+          {
+            "id": "g5-t-1",
+            "char": "印",
+            "radical": "生字",
+            "lesson": 5
+          },
+          {
+            "id": "g5-t-2",
+            "char": "列",
+            "radical": "生字",
+            "lesson": 5
+          },
+          {
+            "id": "g5-t-3",
+            "char": "凌",
+            "radical": "生字",
             "lesson": 5
           }
         ],
         "distractors": [
           {
-            "id": "g5-d-zeng",
-            "char": "增",
-            "radical": "土",
-            "lesson": 5
+            "id": "g5-d-斜",
+            "char": "斜",
+            "radical": "他课字",
+            "lesson": 4
           },
           {
-            "id": "g5-d-zhu",
-            "char": "珠",
-            "radical": "王",
-            "lesson": 5
+            "id": "g5-d-萧",
+            "char": "萧",
+            "radical": "他课字",
+            "lesson": 4
           },
           {
-            "id": "g5-d-nian",
+            "id": "g5-d-挑",
+            "char": "挑",
+            "radical": "他课字",
+            "lesson": 4
+          },
+          {
+            "id": "g5-d-促",
+            "char": "促",
+            "radical": "他课字",
+            "lesson": 4
+          }
+        ]
+      },
+      {
+        "lesson": 6,
+        "question": "选出本课要认的字（生字表里的字）",
+        "targets": [
+          {
+            "id": "g6-t-0",
+            "char": "钥",
+            "radical": "生字",
+            "lesson": 6
+          },
+          {
+            "id": "g6-t-1",
+            "char": "匙",
+            "radical": "生字",
+            "lesson": 6
+          },
+          {
+            "id": "g6-t-2",
+            "char": "缤",
+            "radical": "生字",
+            "lesson": 6
+          },
+          {
+            "id": "g6-t-3",
+            "char": "枚",
+            "radical": "生字",
+            "lesson": 6
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g6-d-促",
+            "char": "促",
+            "radical": "他课字",
+            "lesson": 4
+          },
+          {
+            "id": "g6-d-粘",
             "char": "粘",
-            "radical": "米",
+            "radical": "他课字",
+            "lesson": 5
+          },
+          {
+            "id": "g6-d-印",
+            "char": "印",
+            "radical": "他课字",
+            "lesson": 5
+          },
+          {
+            "id": "g6-d-列",
+            "char": "列",
+            "radical": "他课字",
+            "lesson": 5
+          }
+        ]
+      },
+      {
+        "lesson": 7,
+        "question": "选出本课要认的字（生字表里的字）",
+        "targets": [
+          {
+            "id": "g7-t-0",
+            "char": "抖",
+            "radical": "生字",
+            "lesson": 7
+          },
+          {
+            "id": "g7-t-1",
+            "char": "振",
+            "radical": "生字",
+            "lesson": 7
+          },
+          {
+            "id": "g7-t-2",
+            "char": "韵",
+            "radical": "生字",
+            "lesson": 7
+          },
+          {
+            "id": "g7-t-3",
+            "char": "掠",
+            "radical": "生字",
+            "lesson": 7
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g7-d-列",
+            "char": "列",
+            "radical": "他课字",
+            "lesson": 5
+          },
+          {
+            "id": "g7-d-凌",
+            "char": "凌",
+            "radical": "他课字",
+            "lesson": 5
+          },
+          {
+            "id": "g7-d-增",
+            "char": "增",
+            "radical": "他课字",
+            "lesson": 5
+          },
+          {
+            "id": "g7-d-棕",
+            "char": "棕",
+            "radical": "他课字",
             "lesson": 5
           }
         ]
@@ -799,6 +985,36 @@
           "同学们在读书"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "r4",
+        "question": "读到不懂的词，可以联系上下文。“沙沙”在短文里最可能指什么？",
+        "options": [
+          "落叶被踩时发出的声音",
+          "叶子的颜色",
+          "小林的名字"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "r5",
+        "question": "想知道“夹进书里”的“夹”是什么意思，下面哪种方法最合适？",
+        "options": [
+          "只看它的偏旁",
+          "想一想动作：把叶子放在两页中间",
+          "直接跳过"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "r6",
+        "question": "理解难懂词语，下面哪种不是好方法？",
+        "options": [
+          "联系上下文",
+          "查字典",
+          "随便猜一个就算了"
+        ],
+        "answerIndex": 2
       }
     ]
   }

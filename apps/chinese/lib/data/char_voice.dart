@@ -10,7 +10,11 @@ class CharVoice {
   /// CH-93-b：错字更正后的字读音已由 chinese-char-voice 生成入库；
   /// 余「毅」（尚无生字卡）与第 25 课新补的 7 字（硝 危 险 势 瓦 帘 担，CH-93），
   /// 读音待 chinese-char-voice 生成后移出。
-  static const Set<String> pendingVoice = {'毅', '硝', '危', '险', '势', '瓦', '帘', '担'};
+  static const Set<String> pendingVoice = {
+    '相', '案', '规', '则', '杏', '票', '挤', '争', '频', '勾', '挖', '油', // CH-95 第 4–6 课补卡
+    '屋', '板', '准', '备', '等', '暴', '钻', '爬', '漂', '晒', '普', '式', // CH-95 第 8、11 课补卡
+    '飘', '读', '热', '闹', '粗', '壮', '洁', '狂', '功', '互', '黄', // CH-95 补卡
+    '毅','硝', '危', '险', '势', '瓦', '帘', '担'};
 
   /// 该字有读音文件可播。
   static bool hasVoice(String char) => !pendingVoice.contains(char);

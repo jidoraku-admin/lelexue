@@ -338,39 +338,169 @@
     "lessonGroups": [
       {
         "lesson": 8,
-        "question": "选出偏旁为「口」的字",
+        "question": "选出本课要认的字（生字表里的字）",
         "targets": [
           {
-            "id": "g8-t-e",
-            "char": "哦",
-            "radical": "口",
+            "id": "g8-t-0",
+            "char": "眯",
+            "radical": "生字",
             "lesson": 8
           },
           {
-            "id": "g8-t-miao",
+            "id": "g8-t-1",
+            "char": "哦",
+            "radical": "生字",
+            "lesson": 8
+          },
+          {
+            "id": "g8-t-2",
             "char": "喵",
-            "radical": "口",
+            "radical": "生字",
+            "lesson": 8
+          },
+          {
+            "id": "g8-t-3",
+            "char": "孵",
+            "radical": "生字",
             "lesson": 8
           }
         ],
         "distractors": [
           {
-            "id": "g8-d-mi",
-            "char": "眯",
-            "radical": "目",
+            "id": "g8-d-陶",
+            "char": "陶",
+            "radical": "他课字",
+            "lesson": 9
+          },
+          {
+            "id": "g8-d-适",
+            "char": "适",
+            "radical": "他课字",
+            "lesson": 9
+          },
+          {
+            "id": "g8-d-谈",
+            "char": "谈",
+            "radical": "他课字",
+            "lesson": 9
+          },
+          {
+            "id": "g8-d-婚",
+            "char": "婚",
+            "radical": "他课字",
+            "lesson": 9
+          }
+        ]
+      },
+      {
+        "lesson": 9,
+        "question": "选出本课要认的字（生字表里的字）",
+        "targets": [
+          {
+            "id": "g9-t-0",
+            "char": "陶",
+            "radical": "生字",
+            "lesson": 9
+          },
+          {
+            "id": "g9-t-1",
+            "char": "适",
+            "radical": "生字",
+            "lesson": 9
+          },
+          {
+            "id": "g9-t-2",
+            "char": "谈",
+            "radical": "生字",
+            "lesson": 9
+          },
+          {
+            "id": "g9-t-3",
+            "char": "婚",
+            "radical": "生字",
+            "lesson": 9
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g9-d-孵",
+            "char": "孵",
+            "radical": "他课字",
             "lesson": 8
           },
           {
-            "id": "g8-d-feng",
+            "id": "g9-d-叽",
+            "char": "叽",
+            "radical": "他课字",
+            "lesson": 8
+          },
+          {
+            "id": "g9-d-缝",
             "char": "缝",
-            "radical": "纟",
+            "radical": "他课字",
             "lesson": 8
           },
           {
-            "id": "g8-d-ou",
+            "id": "g9-d-偶",
             "char": "偶",
-            "radical": "亻",
+            "radical": "他课字",
             "lesson": 8
+          }
+        ]
+      },
+      {
+        "lesson": 10,
+        "question": "选出本课要认的字（生字表里的字）",
+        "targets": [
+          {
+            "id": "g10-t-0",
+            "char": "陌",
+            "radical": "生字",
+            "lesson": 10
+          },
+          {
+            "id": "g10-t-1",
+            "char": "吗",
+            "radical": "生字",
+            "lesson": 10
+          },
+          {
+            "id": "g10-t-2",
+            "char": "讨",
+            "radical": "生字",
+            "lesson": 10
+          },
+          {
+            "id": "g10-t-3",
+            "char": "厌",
+            "radical": "生字",
+            "lesson": 10
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g10-d-偶",
+            "char": "偶",
+            "radical": "他课字",
+            "lesson": 8
+          },
+          {
+            "id": "g10-d-尔",
+            "char": "尔",
+            "radical": "他课字",
+            "lesson": 8
+          },
+          {
+            "id": "g10-d-陶",
+            "char": "陶",
+            "radical": "他课字",
+            "lesson": 9
+          },
+          {
+            "id": "g10-d-适",
+            "char": "适",
+            "radical": "他课字",
+            "lesson": 9
           }
         ]
       }
@@ -568,6 +698,204 @@
           "偶尔",
           "喵喵",
           "缝补"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr8",
+        "lesson": 8,
+        "sentence": "下雨了，我们快躲进___里避一避。",
+        "options": [
+          "屋子",
+          "河水",
+          "田野"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr9",
+        "lesson": 8,
+        "sentence": "爸爸在墙上钉了一块木___，用来放书。",
+        "options": [
+          "木板",
+          "木瓜",
+          "木船"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr10",
+        "lesson": 8,
+        "sentence": "明天要出门远足，我今晚就把东西___好了。",
+        "options": [
+          "准备",
+          "忘记",
+          "丢掉"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr11",
+        "lesson": 8,
+        "sentence": "同学们在教室门口___老师，准备一起去操场。",
+        "options": [
+          "等待",
+          "躲避",
+          "嘲笑"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr12",
+        "lesson": 8,
+        "sentence": "天空乌云密布，一场___的雨马上就要落下来了。",
+        "options": [
+          "暴雨",
+          "小雪",
+          "微风"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr13",
+        "lesson": 8,
+        "sentence": "听了老师的讲解，我恍然大悟，“___”了一声。",
+        "options": [
+          "哦",
+          "啊呀呀",
+          "哎哟喂"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr14",
+        "lesson": 8,
+        "sentence": "工人叔叔用一把电___在墙上打了个洞。",
+        "options": [
+          "钻",
+          "拍",
+          "锯"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr15",
+        "lesson": 8,
+        "sentence": "小松鼠灵巧地___上高高的松树。",
+        "options": [
+          "爬",
+          "跌",
+          "滚"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr16",
+        "lesson": 8,
+        "sentence": "妈妈穿上新买的裙子，看起来很___。",
+        "options": [
+          "漂亮",
+          "勇敢",
+          "结实"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr17",
+        "lesson": 8,
+        "sentence": "天晴了，奶奶把被子搬到院子里___太阳。",
+        "options": [
+          "晒",
+          "泡",
+          "煮"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr18",
+        "lesson": 8,
+        "sentence": "学习要有___心，不能三天打鱼，两天晒网。",
+        "options": [
+          "恒",
+          "狂",
+          "急"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr19",
+        "lesson": 8,
+        "sentence": "国庆节那天，升旗仪式庄严而___。",
+        "options": [
+          "神圣",
+          "热闹",
+          "嘈杂"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr20",
+        "lesson": 8,
+        "sentence": "春风一吹，枯草下面___出了新绿。",
+        "options": [
+          "萌发",
+          "落下",
+          "沉没"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr21",
+        "lesson": 8,
+        "sentence": "这件事交给他办，大家都觉得很___。",
+        "options": [
+          "妥当",
+          "糊涂",
+          "危险"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr22",
+        "lesson": 8,
+        "sentence": "这幅古画卷在一根木___上，挂起来很好看。",
+        "options": [
+          "轴",
+          "轨",
+          "辆"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr23",
+        "lesson": 8,
+        "sentence": "故宫里有许多古老的亭台楼___，十分壮观。",
+        "options": [
+          "阁",
+          "盒",
+          "搁"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr24",
+        "lesson": 8,
+        "sentence": "老师常说，好习惯要从小___。",
+        "options": [
+          "培养",
+          "埋怨",
+          "丢弃"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr25",
+        "lesson": 8,
+        "sentence": "这根线很短，只有一___米长。",
+        "options": [
+          "厘",
+          "里",
+          "理"
         ],
         "answerIndex": 0
       }

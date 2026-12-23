@@ -1,0 +1,172 @@
+{
+ "source": "CH-101 第 3 单元语文园地各栏、习作、口语交际的自测题（题为语文对话原创，只考任务要求与方法，不含课文原文，0003、0012；不收集作文、不做 AI 批改，0039 裁-6）；依据 docs/planning/textbook-alignment/coverage-recount-2026-12-23/chinese.md 2.3。",
+ "authored_by": "ai",
+ "item": "CH-101",
+ "groups": [
+  {
+   "id": "garden3-predict",
+   "unit": 3,
+   "page": "P43–44",
+   "point": "园地三·预测的心得",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden3-predict-1",
+     "q": "读故事时做预测，最可靠的依据是？",
+     "options": [
+      "题目、插图和前文的线索",
+      "随便想想",
+      "最后一页的答案"
+     ],
+     "answer": "题目、插图和前文的线索"
+    },
+    {
+     "id": "garden3-predict-2",
+     "q": "读完后发现和自己的预测不一样，应该？",
+     "options": [
+      "想想为什么不同，再调整预测",
+      "说故事写错了",
+      "不再读下去"
+     ],
+     "answer": "想想为什么不同，再调整预测"
+    }
+   ]
+  },
+  {
+   "id": "garden3-punct",
+   "unit": 3,
+   "page": "P43–44",
+   "point": "园地三·提示语与标点",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden3-punct-1",
+     "q": "提示语在话的前面时，提示语后面通常用？",
+     "options": [
+      "冒号",
+      "句号",
+      "顿号"
+     ],
+     "answer": "冒号"
+    },
+    {
+     "id": "garden3-punct-2",
+     "q": "提示语在话的后面时，话的末尾（提示语前）通常用？",
+     "options": [
+      "逗号（或问号、感叹号）",
+      "冒号",
+      "顿号"
+     ],
+     "answer": "逗号（或问号、感叹号）"
+    },
+    {
+     "id": "garden3-punct-3",
+     "q": "提示语在话的中间时，提示语的前后一般用？",
+     "options": [
+      "逗号",
+      "冒号",
+      "省略号"
+     ],
+     "answer": "逗号"
+    }
+   ]
+  },
+  {
+   "id": "garden3-proof",
+   "unit": 3,
+   "page": "P43–44",
+   "point": "园地三·修改符号",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden3-proof-1",
+     "q": "发现多了一个字，应该用哪种修改符号表示删去？",
+     "options": [
+      "删除号",
+      "添加号",
+      "调换号"
+     ],
+     "answer": "删除号"
+    },
+    {
+     "id": "garden3-proof-2",
+     "q": "发现漏了一个字，应该用？",
+     "options": [
+      "添加号",
+      "删除号",
+      "段落号"
+     ],
+     "answer": "添加号"
+    },
+    {
+     "id": "garden3-proof-3",
+     "q": "两个字的顺序写反了，应该用？",
+     "options": [
+      "调换号",
+      "删除号",
+      "添加号"
+     ],
+     "answer": "调换号"
+    }
+   ]
+  },
+  {
+   "id": "composition3",
+   "unit": 3,
+   "page": "P42",
+   "point": "习作三·续写故事",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "composition3-1",
+     "q": "续写故事时，开头应该？",
+     "options": [
+      "接着原来的故事和人物往下想",
+      "完全换一个新故事",
+      "重复原来的内容"
+     ],
+     "answer": "接着原来的故事和人物往下想"
+    },
+    {
+     "id": "composition3-2",
+     "q": "续写的内容怎样才合理？",
+     "options": [
+      "和前面的情节前后呼应",
+      "随意出现无关的人物",
+      "一句话就结束"
+     ],
+     "answer": "和前面的情节前后呼应"
+    }
+   ]
+  },
+  {
+   "id": "speak3",
+   "unit": 3,
+   "page": "P41",
+   "point": "口语交际三·名字里的故事",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "speak3-1",
+     "q": "讲名字里的故事，要先做到？",
+     "options": [
+      "把名字的来历讲清楚",
+      "声音越小越好",
+      "只说名字的笔画"
+     ],
+     "answer": "把名字的来历讲清楚"
+    },
+    {
+     "id": "speak3-2",
+     "q": "别人在讲时，听的人应该？",
+     "options": [
+      "认真听，有想问的及时交流",
+      "打断他换话题",
+      "做自己的事"
+     ],
+     "answer": "认真听，有想问的及时交流"
+    }
+   ]
+  }
+ ]
+}

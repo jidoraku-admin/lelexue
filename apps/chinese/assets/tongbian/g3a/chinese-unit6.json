@@ -401,7 +401,233 @@
         "lesson": 18
       }
     ],
-    "question": "选出偏旁为「氵」的字"
+    "question": "选出偏旁为「氵」的字",
+    "lessonGroups": [
+      {
+        "lesson": 16,
+        "question": "选出本课要认的字（生字表里的字）",
+        "targets": [
+          {
+            "id": "g16-t-0",
+            "char": "饶",
+            "radical": "生字",
+            "lesson": 16
+          },
+          {
+            "id": "g16-t-1",
+            "char": "优",
+            "radical": "生字",
+            "lesson": 16
+          },
+          {
+            "id": "g16-t-2",
+            "char": "崖",
+            "radical": "生字",
+            "lesson": 16
+          },
+          {
+            "id": "g16-t-3",
+            "char": "参",
+            "radical": "生字",
+            "lesson": 16
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g16-d-滨",
+            "char": "滨",
+            "radical": "他课字",
+            "lesson": 17
+          },
+          {
+            "id": "g16-d-胳",
+            "char": "胳",
+            "radical": "他课字",
+            "lesson": 17
+          },
+          {
+            "id": "g16-d-臂",
+            "char": "臂",
+            "radical": "他课字",
+            "lesson": 17
+          },
+          {
+            "id": "g16-d-滩",
+            "char": "滩",
+            "radical": "他课字",
+            "lesson": 17
+          }
+        ]
+      },
+      {
+        "lesson": 17,
+        "question": "选出本课要认的字（生字表里的字）",
+        "targets": [
+          {
+            "id": "g17-t-0",
+            "char": "滨",
+            "radical": "生字",
+            "lesson": 17
+          },
+          {
+            "id": "g17-t-1",
+            "char": "胳",
+            "radical": "生字",
+            "lesson": 17
+          },
+          {
+            "id": "g17-t-2",
+            "char": "臂",
+            "radical": "生字",
+            "lesson": 17
+          },
+          {
+            "id": "g17-t-3",
+            "char": "滩",
+            "radical": "生字",
+            "lesson": 17
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g17-d-参",
+            "char": "参",
+            "radical": "他课字",
+            "lesson": 16
+          },
+          {
+            "id": "g17-d-懒",
+            "char": "懒",
+            "radical": "他课字",
+            "lesson": 16
+          },
+          {
+            "id": "g17-d-划",
+            "char": "划",
+            "radical": "他课字",
+            "lesson": 16
+          },
+          {
+            "id": "g17-d-威",
+            "char": "威",
+            "radical": "他课字",
+            "lesson": 16
+          }
+        ]
+      },
+      {
+        "lesson": 18,
+        "question": "选出本课要认的字（生字表里的字）",
+        "targets": [
+          {
+            "id": "g18-t-0",
+            "char": "兴",
+            "radical": "生字",
+            "lesson": 18
+          },
+          {
+            "id": "g18-t-1",
+            "char": "融",
+            "radical": "生字",
+            "lesson": 18
+          },
+          {
+            "id": "g18-t-2",
+            "char": "侧",
+            "radical": "生字",
+            "lesson": 18
+          },
+          {
+            "id": "g18-t-3",
+            "char": "欣",
+            "radical": "生字",
+            "lesson": 18
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g18-d-威",
+            "char": "威",
+            "radical": "他课字",
+            "lesson": 16
+          },
+          {
+            "id": "g18-d-武",
+            "char": "武",
+            "radical": "他课字",
+            "lesson": 16
+          },
+          {
+            "id": "g18-d-插",
+            "char": "插",
+            "radical": "他课字",
+            "lesson": 16
+          },
+          {
+            "id": "g18-d-栖",
+            "char": "栖",
+            "radical": "他课字",
+            "lesson": 16
+          }
+        ]
+      },
+      {
+        "lesson": 19,
+        "question": "选出本课要认的字（生字表里的字）",
+        "targets": [
+          {
+            "id": "g19-t-0",
+            "char": "贸",
+            "radical": "生字",
+            "lesson": 19
+          },
+          {
+            "id": "g19-t-1",
+            "char": "愧",
+            "radical": "生字",
+            "lesson": 19
+          },
+          {
+            "id": "g19-t-2",
+            "char": "仅",
+            "radical": "生字",
+            "lesson": 19
+          },
+          {
+            "id": "g19-t-3",
+            "char": "议",
+            "radical": "生字",
+            "lesson": 19
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g19-d-栖",
+            "char": "栖",
+            "radical": "他课字",
+            "lesson": 16
+          },
+          {
+            "id": "g19-d-厚",
+            "char": "厚",
+            "radical": "他课字",
+            "lesson": 16
+          },
+          {
+            "id": "g19-d-粪",
+            "char": "粪",
+            "radical": "他课字",
+            "lesson": 16
+          },
+          {
+            "id": "g19-d-辈",
+            "char": "辈",
+            "radical": "他课字",
+            "lesson": 16
+          }
+        ]
+      }
+    ]
   },
   "stepSentenceFill": {
     "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 6 单元生字组成的词。",

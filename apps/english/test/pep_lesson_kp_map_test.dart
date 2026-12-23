@@ -15,9 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   // 待补缺口（单元.板块.知识点）。补齐后从这里删除。
   const knownGaps = <String>{
-    'en.g3a.u01.a.body-words',
     'en.g3a.u01.a.letters-a-d',
-    'en.g3a.u01.c.project-self',
     'en.g3a.u01.r.reading',
     'en.g3a.u02.a.greet-chant',
     'en.g3a.u02.a.letters-e-h',
@@ -42,7 +40,6 @@ void main() {
   };
   // 已知超纲词（单元序号 -> 词）。EN-T-329/331 删除后从这里删除。
   const knownOutOfScope = <int, Set<String>>{
-    1: {'goodbye'},
     2: {'friend'},
   };
 
@@ -180,6 +177,16 @@ void main() {
         isEmpty,
         reason: 'Unit $u 这些词已不超纲，请从 knownOutOfScope 删除',
       );
+    }
+  });
+
+  test('Revision 与附录 1–6 已登记页码（EN-T-327）', () {
+    final back = (map['backMatter'] as List).cast<Map<String, dynamic>>();
+    expect(back.length, 7);
+    expect(back.first['pages'], 'p74-77');
+    expect(back.last['pages'], 'p91');
+    for (final b in back) {
+      expect(b['pages'], matches(RegExp(r'^p\d+(-\d+)?$')));
     }
   });
 }

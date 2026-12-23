@@ -200,7 +200,121 @@
         "lesson": 15
       }
     ],
-    "question": "选出偏旁为「扌」的字"
+    "question": "选出偏旁为「扌」的字",
+    "lessonGroups": [
+      {
+        "lesson": 14,
+        "question": "选出本课要认的字（生字表里的字）",
+        "targets": [
+          {
+            "id": "g14-t-0",
+            "char": "舱",
+            "radical": "生字",
+            "lesson": 14
+          },
+          {
+            "id": "g14-t-1",
+            "char": "啦",
+            "radical": "生字",
+            "lesson": 14
+          },
+          {
+            "id": "g14-t-2",
+            "char": "鹦",
+            "radical": "生字",
+            "lesson": 14
+          },
+          {
+            "id": "g14-t-3",
+            "char": "鹉",
+            "radical": "生字",
+            "lesson": 14
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g14-d-蒲",
+            "char": "蒲",
+            "radical": "他课字",
+            "lesson": 15
+          },
+          {
+            "id": "g14-d-英",
+            "char": "英",
+            "radical": "他课字",
+            "lesson": 15
+          },
+          {
+            "id": "g14-d-耍",
+            "char": "耍",
+            "radical": "他课字",
+            "lesson": 15
+          },
+          {
+            "id": "g14-d-茸",
+            "char": "茸",
+            "radical": "他课字",
+            "lesson": 15
+          }
+        ]
+      },
+      {
+        "lesson": 15,
+        "question": "选出本课要认的字（生字表里的字）",
+        "targets": [
+          {
+            "id": "g15-t-0",
+            "char": "蒲",
+            "radical": "生字",
+            "lesson": 15
+          },
+          {
+            "id": "g15-t-1",
+            "char": "英",
+            "radical": "生字",
+            "lesson": 15
+          },
+          {
+            "id": "g15-t-2",
+            "char": "耍",
+            "radical": "生字",
+            "lesson": 15
+          },
+          {
+            "id": "g15-t-3",
+            "char": "茸",
+            "radical": "生字",
+            "lesson": 15
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g15-d-鹉",
+            "char": "鹉",
+            "radical": "他课字",
+            "lesson": 14
+          },
+          {
+            "id": "g15-d-衔",
+            "char": "衔",
+            "radical": "他课字",
+            "lesson": 14
+          },
+          {
+            "id": "g15-d-舱",
+            "char": "舱",
+            "radical": "他课字",
+            "lesson": 14
+          },
+          {
+            "id": "g15-d-啦",
+            "char": "啦",
+            "radical": "他课字",
+            "lesson": 14
+          }
+        ]
+      }
+    ]
   },
   "stepSentenceFill": {
     "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 5 单元生字组成的词。",

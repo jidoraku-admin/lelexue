@@ -24,6 +24,9 @@ Widget _page(LessonLearn l, {void Function(String)? onSpeak}) => MaterialApp(
 const _noStrokesYet = {
   '孵', '吗', '睛', '嚼', '舍', '贞', '笋', '侦', // CH-93-a
   '硝', '危', '险', '势', '瓦', '帘', '担', // CH-93 第 25 课新补
+  '相', '案', '规', '则', '杏', '票', '挤', '争', '频', '勾', '挖', '油', // CH-95 第 4–6 课补卡
+  '屋', '板', '准', '备', '等', '暴', '钻', '爬', '漂', '晒', '普', '式', // CH-95 第 8、11 课补卡
+  '飘', '读', '热', '闹', '粗', '壮', '洁', '狂', '功', '互', '黄', // CH-95 补卡
 };
 
 void _checkUnitCards(int unit, {required int expectChars}) {

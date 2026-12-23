@@ -1,0 +1,133 @@
+{
+ "source": "CH-101 第 4 单元语文园地各栏、习作、口语交际的自测题（题为语文对话原创，只考任务要求与方法，不含课文原文，0003、0012；不收集作文、不做 AI 批改，0039 裁-6）；依据 docs/planning/textbook-alignment/coverage-recount-2026-12-23/chinese.md 2.3。",
+ "authored_by": "ai",
+ "item": "CH-101",
+ "groups": [
+  {
+   "id": "garden4-fairy",
+   "unit": 4,
+   "page": "P55–56",
+   "point": "园地四·读童话的体会",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden4-fairy-1",
+     "q": "童话里常见的特点是？",
+     "options": [
+      "充满想象，用故事讲道理",
+      "只写真实发生的事",
+      "全是介绍性文字"
+     ],
+     "answer": "充满想象，用故事讲道理"
+    },
+    {
+     "id": "garden4-fairy-2",
+     "q": "读完一篇童话，可以怎样交流体会？",
+     "options": [
+      "说说喜欢的角色和从故事里明白的道理",
+      "只说有几页",
+      "不用说"
+     ],
+     "answer": "说说喜欢的角色和从故事里明白的道理"
+    }
+   ]
+  },
+  {
+   "id": "garden4-number",
+   "unit": 4,
+   "page": "P55–56",
+   "point": "园地四·带数字的成语",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden4-number-1",
+     "q": "成语「一心一意」里的数字「一」表示？",
+     "options": [
+      "专一、全心全意",
+      "只有一个",
+      "第一名"
+     ],
+     "answer": "专一、全心全意"
+    },
+    {
+     "id": "garden4-number-2",
+     "q": "下面哪个是含数字的成语？",
+     "options": [
+      "四面八方",
+      "天高云淡",
+      "风和日丽"
+     ],
+     "answer": "四面八方"
+    }
+   ]
+  },
+  {
+   "id": "composition4",
+   "unit": 4,
+   "page": "P54",
+   "point": "习作四·我来编童话",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "composition4-1",
+     "q": "编童话时，下面哪种做法合适？",
+     "options": [
+      "选几个词语，想一个有趣的故事",
+      "只抄现成的童话",
+      "不用想情节"
+     ],
+     "answer": "选几个词语，想一个有趣的故事"
+    },
+    {
+     "id": "composition4-2",
+     "q": "童话的题目应该怎么写？",
+     "options": [
+      "写在第一行中间",
+      "贴着左边",
+      "写在最后"
+     ],
+     "answer": "写在第一行中间"
+    },
+    {
+     "id": "composition4-3",
+     "q": "写完后发现有错，应该？",
+     "options": [
+      "用修改符号标出并改正",
+      "擦掉重写整篇",
+      "就这样交"
+     ],
+     "answer": "用修改符号标出并改正"
+    }
+   ]
+  },
+  {
+   "id": "reading-bar4",
+   "unit": 4,
+   "page": "P57–58",
+   "point": "快乐读书吧四·在那奇妙的王国里",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "reading-bar4-1",
+     "q": "这个读书吧推荐读哪类书？",
+     "options": [
+      "童话",
+      "科学论文",
+      "字典"
+     ],
+     "answer": "童话"
+    },
+    {
+     "id": "reading-bar4-2",
+     "q": "读书打卡清单应该怎么用？",
+     "options": [
+      "自己勾选读过的书",
+      "由别人替你勾",
+      "写满一千字读后感"
+     ],
+     "answer": "自己勾选读过的书"
+    }
+   ]
+  }
+ ]
+}
