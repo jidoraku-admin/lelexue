@@ -208,22 +208,22 @@
    "script": {
     "what": "问是什么动物：What's this? It's a / an ___.；教材第 32 页有 It's an elephant. 整句跟着说。",
     "why": "教材第 32 页的句子 It's an elephant. 里是 an，整句记住、跟着读就行。",
-    "demo": "把动物或物品词拖进 a 篮或 an 篮，放进去时听 a / an 加词的连读差别。"
+    "demo": "先听问句 What's this?，再听答句 It's an elephant.，整句跟读。"
    },
    "demo": {
     "template": "compare",
     "data": {
      "a": {
-      "label": "a 篮（后面是辅音音）",
-      "text": "a cat、a dog、a bear"
+      "label": "问",
+      "text": "What's this?"
      },
      "b": {
-      "label": "an 篮（后面是元音音）",
-      "text": "an apple、an elephant、an orange"
+      "label": "答",
+      "text": "It's an elephant."
      }
     }
    },
-   "sourceTemplate": "sort_baskets"
+   "sourceTemplate": "qa_pair"
   },
   {
    "lessonId": "u3-c",
