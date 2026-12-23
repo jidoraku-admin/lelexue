@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'option_shuffle.dart';
+
 /// 短文判断题（WBS 9.5，英语-41）：从题库 JSON 解析出的题目。
 /// [passage] 为题干全文（短文与问题合在同一段文字里）。
 class PassageQuestion {
@@ -43,12 +45,13 @@ List<PassageQuestion> parsePassageBank(String source) {
         if (o is Map && o['text'] is String) o['text'] as String,
     ];
     if (texts.length != options.length) continue;
+    final sh = shuffleOptions(id, texts, index);
     result.add(
       PassageQuestion(
         id: id,
         passage: text,
-        options: texts,
-        answerIndex: index,
+        options: sh.options,
+        answerIndex: sh.answerIndex,
         level: level,
         explanation: ((raw['explanation'] as Map?)?['text'] as String?) ?? '',
       ),
