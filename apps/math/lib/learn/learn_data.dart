@@ -19,12 +19,16 @@ class LearnScreen {
     required this.type,
     required this.text,
     this.demoKind,
+    this.demoSteps = const [],
     this.check,
     this.keyPoints = const [],
   });
   final String type; // scene|demo|method|check|keypoints
   final String text;
   final String? demoKind;
+
+  /// 「steps」演示的分步文字，点一次「动一动」多显示一步。
+  final List<String> demoSteps;
   final LearnCheck? check;
   final List<String> keyPoints;
 }
@@ -68,6 +72,9 @@ Map<String, LearnLesson> parseLearnUnit(String raw) {
             type: s['type'] as String,
             text: s['text'] as String,
             demoKind: s['demoKind'] as String?,
+            demoSteps: [
+              for (final k in (s['demoSteps'] as List? ?? const [])) '$k',
+            ],
             check: check,
             keyPoints: [
               for (final k in (s['keyPoints'] as List? ?? const [])) '$k',
