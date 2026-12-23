@@ -67,6 +67,7 @@ keys = sorted(set(REC) | set(WRI) | set(WORDS) | set(UNIT), key=sort_key)
 keys = sorted(keys, key=lambda k: (UNIT[k], sort_key(k)))
 
 prod = {}
+GARDEN_CARRIER = {'g3': 8, 'g4': 12, 'g7': 22}
 
 
 def add(les, key, val):
@@ -110,6 +111,12 @@ for k in keys:
     for n in LIST_KEYS:
         if n in p:
             product[n] = p[n]
+    # 识字加油站字卡按写字表归属挂在第 8、12、22 课（园地三、四、七），园地条目取同一批字的卡，教材字也算上园地字
+    if isinstance(k, str) and k in GARDEN_CARRIER:
+        cards = ''.join(c for c in REC[k] if c in ''.join(LEARN[GARDEN_CARRIER[k]]['charCards']))
+        dictation = ''.join(c for c in WRI[k] if c in (LEARN[GARDEN_CARRIER[k]].get('writeChars') or []))
+        product = {'learnLessonId': None, 'charCards': cards, 'dictationWriteChars': dictation}
+    garden_chars = REC.get(next((g for g, c in GARDEN_CARRIER.items() if c == k), None), '')
     out_lessons[str(k)] = {
         'afterClassItems': after_class_items(k, p),
         'title': TITLE.get(k),
@@ -126,7 +133,7 @@ for k in keys:
         'gaps': {
             'shiziMissingCard': ''.join(c for c in rec if c not in cards),
             'dictationMissing': ''.join(c for c in wri if c not in dictation),
-            'cardNotInTextbook': '' if isinstance(k, str) else ''.join(c for c in cards if c not in rec + wri),
+            'cardNotInTextbook': '' if isinstance(k, str) else ''.join(c for c in cards if c not in rec + wri + garden_chars),
         },
     }
 
