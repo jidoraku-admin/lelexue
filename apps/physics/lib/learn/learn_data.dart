@@ -45,11 +45,7 @@ class LearnScreen {
 }
 
 class LearnLesson {
-  const LearnLesson({
-    required this.lessonId,
-    required this.screens,
-    this.goal,
-  });
+  const LearnLesson({required this.lessonId, required this.screens, this.goal});
 
   final String lessonId;
   final List<LearnScreen> screens;
@@ -75,6 +71,7 @@ String? _goal(Object? v) {
 List<LearnLesson> parseLearnChapter(String raw) {
   try {
     final m = jsonDecode(raw) as Map<String, dynamic>;
+    var checkNo = 0; // 本章第几道小检查：答案位置按序号轮换（PH-IN-67）
     return [
       for (final l in m['lessons'] as List)
         LearnLesson(
@@ -82,7 +79,7 @@ List<LearnLesson> parseLearnChapter(String raw) {
           goal: _goal(l['goal']),
           screens: [
             for (final s in l['screens'] as List)
-              _parseScreen(s as Map<String, dynamic>),
+              _parseScreen(s as Map<String, dynamic>, () => checkNo++),
           ],
         ),
     ];
@@ -91,7 +88,7 @@ List<LearnLesson> parseLearnChapter(String raw) {
   }
 }
 
-LearnScreen _parseScreen(Map<String, dynamic> s) {
+LearnScreen _parseScreen(Map<String, dynamic> s, int Function() nextCheck) {
   final c = s['check'] as Map<String, dynamic>?;
   final sh = c == null
       ? null
@@ -99,6 +96,7 @@ LearnScreen _parseScreen(Map<String, dynamic> s) {
           c['stem'] as String,
           (c['options'] as List).cast<String>(),
           c['answer'] as int,
+          slot: nextCheck(),
         );
   return LearnScreen(
     type: LearnScreenType.values.byName(s['type'] as String),
