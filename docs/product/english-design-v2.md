@@ -1,7 +1,7 @@
 # 英语设计稿 v2（三年级上 Unit 1–3 试玩，游戏化与动画故事）
 
 - 状态：stage:design（草稿，已完成项目总监自审，待总监定稿）
-- 依据：0006 第一节试玩反馈；0006 第六节官方单元名（Unit 1 Greetings、Unit 2 School things、Unit 3 Toys）
+- 依据：0006 第一节试玩反馈；0006 第六节旧单元名（精通版 Unit 1 Greetings、Unit 2 School things、Unit 3 Toys，已废；现为 PEP：Making friends、Different families、Our animal friends）
 - 范围：本稿只覆盖 Unit 1–3 的游戏与故事，Unit 4–6 沿用同一结构，不在本稿内设计。
 
 ## 一、回应四点反馈

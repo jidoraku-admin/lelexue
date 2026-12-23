@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """CH-95：给听写缺卡的写字表字补字卡（无笔顺、无读音，待 CH-93-b/c 补），并把本课写字表字全部并入 writeChars。
-文本插入，不重排 JSON。用法：python3 apps/chinese/tool/add_char_cards.py
+文本插入，不重排 JSON；自动识别各单元文件的缩进。用法：python3 apps/chinese/tool/add_char_cards.py
 """
 import json
 import os
@@ -9,22 +9,28 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')
 LEARN = os.path.join(ROOT, 'apps', 'chinese', 'assets', 'tongbian', 'g3a')
 GRID = json.load(open(os.path.join(ROOT, 'docs', 'data', 'chinese-g3a-write-chars.json'), encoding='utf-8'))['lessons']
 
+# 课 -> 单元
+UNIT_OF = {4: 2, 5: 2, 6: 2}  # 第 1、2 课已在 PR #5198 补过，不再重跑
+
 # 字: (拼音, 部首, 部首名, 笔画数, 结构, 释义, 组词)
 CARDS = {
-    1: {
-        '飘': ('piāo', '风', '风字旁', 15, '左右', '在空中随风摆动或飞扬', ['飘扬', '飘落']),
-        '读': ('dú', '讠', '言字旁', 10, '左右', '看着文字念出声来', ['读书', '朗读']),
-        '热': ('rè', '灬', '四点底', 10, '上下', '温度高', ['热闹', '热水']),
-        '闹': ('nào', '门', '门字框', 8, '半包围', '吵；场面喧哗欢腾', ['热闹', '闹钟']),
-        '粗': ('cū', '米', '米字旁', 11, '左右', '长条东西横截面大；不细', ['粗壮', '粗细']),
-        '壮': ('zhuàng', '士', '士字旁', 6, '左右', '身体结实有力', ['粗壮', '强壮']),
-        '洁': ('jié', '氵', '三点水', 9, '左右', '干净，没有脏东西', ['洁白', '清洁']),
+    4: {
+        '相': ('xiāng', '木', '木字旁', 9, '左右', '彼此；互相', ['相同', '互相']),
     },
-    2: {
-        '狂': ('kuáng', '犭', '反犬旁', 7, '左右', '猛烈；放开了尽情地', ['狂风', '狂欢']),
-        '功': ('gōng', '力', '力字旁', 5, '左右', '成绩，做事的成效', ['功劳', '成功']),
-        '互': ('hù', '二', '二字旁', 4, '独体', '彼此相对地', ['互相', '互助']),
-        '黄': ('huáng', '黄', '黄字头', 11, '上下', '像金子或向日葵花的颜色', ['黄色', '金黄']),
+    5: {
+        '案': ('àn', '木', '木字底', 10, '上下', '办法或计划；事情的记录', ['答案', '方案']),
+        '规': ('guī', '见', '见字旁', 8, '左右', '一定的标准或章程', ['规则', '规定']),
+        '则': ('zé', '刂', '立刀旁', 6, '左右', '规章；准则', ['规则', '原则']),
+    },
+    6: {
+        '杏': ('xìng', '木', '木字头', 7, '上下', '杏树，也指杏树的果实', ['杏子', '杏花']),
+        '票': ('piào', '示', '示字底', 11, '上下', '作凭证的纸片', ['邮票', '车票']),
+        '挤': ('jǐ', '扌', '提手旁', 9, '左右', '人或东西紧紧挨着；用力压', ['拥挤', '挤满']),
+        '争': ('zhēng', '⺈', '争字头', 6, '上下', '想得到；互相不让', ['争先', '竞争']),
+        '频': ('pín', '页', '页字旁', 13, '左右', '次数多，接连不断', ['频繁', '频道']),
+        '勾': ('gōu', '勹', '包字头', 4, '半包围', '用笔画出线条或符号', ['勾画', '勾起']),
+        '挖': ('wā', '扌', '提手旁', 9, '左右', '用工具向下或向里掏出东西', ['挖土', '挖掘']),
+        '油': ('yóu', '氵', '三点水', 8, '左右', '动物、植物或矿物里的脂肪', ['油菜', '汽油']),
     },
 }
 
@@ -33,8 +39,8 @@ def q(s):
     return json.dumps(s, ensure_ascii=False)
 
 
-def card_blocks(items, pad):
-    i = pad + '  '
+def card_blocks(items, pad, sp):
+    i = pad + sp
     blocks = []
     for ch, (p, r, rn, n, st, m, ws) in items:
         blocks.append([
@@ -42,7 +48,7 @@ def card_blocks(items, pad):
             i + '"pinyin": %s,' % q(p), i + '"radical": %s,' % q(r), i + '"radicalName": %s,' % q(rn),
             i + '"strokeCount": %d,' % n, i + '"structure": %s,' % q(st), i + '"meaning": %s,' % q(m),
             i + '"words": [',
-            i + '  ' + (',\n' + i + '  ').join(q(w) for w in ws),
+            i + sp + (',\n' + i + sp).join(q(w) for w in ws),
             i + ']',
             pad + '}',
         ])
@@ -52,22 +58,26 @@ def card_blocks(items, pad):
 
 
 def main():
-    path = os.path.join(LEARN, 'chinese-learn-unit1.json')
-    lines = open(path, encoding='utf-8').read().split('\n')
-    for lesson in sorted(CARDS, reverse=True):
-        i = next(n for n, s in enumerate(lines) if s == '      "lessonId": "u1-l%d",' % lesson)
-        cc = next(n for n in range(i, len(lines)) if lines[n] == '      "charCards": {')
-        end = next(n for n in range(cc, len(lines)) if lines[n] == '      },')
-        assert lines[end + 1] == '      "writeChars": ['
-        we = next(n for n in range(end, len(lines)) if lines[n] == '      ]')
-        write = list(GRID[str(lesson)]['writeChars'])
-        lines[end + 1:we] = ['      "writeChars": ['] + [
-            '        "%s"%s' % (c, ',' if k < len(write) - 1 else '') for k, c in enumerate(write)]
-        assert lines[end - 1] == '        }'
-        lines[end - 1] = '        },'
-        lines[end:end] = card_blocks(list(CARDS[lesson].items()), '        ')
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write('\n'.join(lines))
+    for unit in sorted(set(UNIT_OF[l] for l in CARDS)):
+        path = os.path.join(LEARN, 'chinese-learn-unit%d.json' % unit)
+        lines = open(path, encoding='utf-8').read().split('\n')
+        for lesson in sorted((l for l in CARDS if UNIT_OF[l] == unit), reverse=True):
+            i = next(n for n, s in enumerate(lines) if s.strip() == '"lessonId": "u%d-l%d",' % (unit, lesson))
+            ind = lines[i][:len(lines[i]) - len(lines[i].lstrip())]
+            cc = next(n for n in range(i, len(lines)) if lines[n] == ind + '"charCards": {')
+            step = len(lines[cc + 1]) - len(lines[cc + 1].lstrip()) - len(ind)
+            sp = ' ' * step
+            end = next(n for n in range(cc, len(lines)) if lines[n] == ind + '},')
+            assert lines[end + 1] == ind + '"writeChars": ['
+            we = next(n for n in range(end, len(lines)) if lines[n] == ind + ']')
+            write = list(GRID[str(lesson)]['writeChars'])
+            lines[end + 1:we] = [ind + '"writeChars": ['] + [
+                ind + sp + '"%s"%s' % (c, ',' if k < len(write) - 1 else '') for k, c in enumerate(write)]
+            assert lines[end - 1] == ind + sp + '}'
+            lines[end - 1] = ind + sp + '},'
+            lines[end:end] = card_blocks(list(CARDS[lesson].items()), ind + sp, sp)
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write('\n'.join(lines))
 
 
 if __name__ == '__main__':
