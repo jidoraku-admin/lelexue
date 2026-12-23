@@ -1,5 +1,5 @@
 {
- "source": "人教版（PEP，吴欣主编）三年级上册附录 2「Letters and sounds 语音歌谣」（p80–82）与附录 5「常用表达法」（p89–90）的知识点；只记歌谣对应的字母与首音、表达法的名称与句型，歌词、课文一律不抄，例词与题目为自编（0003/0012）",
+ "source": "人教版（PEP，吴欣主编）三年级上册附录 2「Letters and sounds 语音歌谣」（p80–82）与附录 5「常用表达法」（p89–90）的知识点；只记歌谣对应的字母与首音、表达法的名称与句型，歌词、课文一律不抄，例词与题目为自编（0003/0012）；附录 6「字母表」（p91）只记 26 个字母的大小写与自编例词，不含课本原文",
  "authored_by": "ai",
  "edition": "pep",
  "volume": "g3a",
@@ -435,6 +435,164 @@
      "explain": "How many ___? 可以回答 Six apples."
     }
    ]
+  }
+ ],
+ "appendix6": [
+  {
+   "upper": "A",
+   "lower": "a",
+   "textbookPage": 91,
+   "exampleWord": "apple"
+  },
+  {
+   "upper": "B",
+   "lower": "b",
+   "textbookPage": 91,
+   "exampleWord": "bag"
+  },
+  {
+   "upper": "C",
+   "lower": "c",
+   "textbookPage": 91,
+   "exampleWord": "cat"
+  },
+  {
+   "upper": "D",
+   "lower": "d",
+   "textbookPage": 91,
+   "exampleWord": "dog"
+  },
+  {
+   "upper": "E",
+   "lower": "e",
+   "textbookPage": 91,
+   "exampleWord": "egg"
+  },
+  {
+   "upper": "F",
+   "lower": "f",
+   "textbookPage": 91,
+   "exampleWord": "fish"
+  },
+  {
+   "upper": "G",
+   "lower": "g",
+   "textbookPage": 91,
+   "exampleWord": "girl"
+  },
+  {
+   "upper": "H",
+   "lower": "h",
+   "textbookPage": 91,
+   "exampleWord": "hat"
+  },
+  {
+   "upper": "I",
+   "lower": "i",
+   "textbookPage": 91,
+   "exampleWord": "ill"
+  },
+  {
+   "upper": "J",
+   "lower": "j",
+   "textbookPage": 91,
+   "exampleWord": "jet"
+  },
+  {
+   "upper": "K",
+   "lower": "k",
+   "textbookPage": 91,
+   "exampleWord": "kite"
+  },
+  {
+   "upper": "L",
+   "lower": "l",
+   "textbookPage": 91,
+   "exampleWord": "leg"
+  },
+  {
+   "upper": "M",
+   "lower": "m",
+   "textbookPage": 91,
+   "exampleWord": "map"
+  },
+  {
+   "upper": "N",
+   "lower": "n",
+   "textbookPage": 91,
+   "exampleWord": "new"
+  },
+  {
+   "upper": "O",
+   "lower": "o",
+   "textbookPage": 91,
+   "exampleWord": "orange"
+  },
+  {
+   "upper": "P",
+   "lower": "p",
+   "textbookPage": 91,
+   "exampleWord": "pen"
+  },
+  {
+   "upper": "Q",
+   "lower": "q",
+   "textbookPage": 91,
+   "exampleWord": "queen"
+  },
+  {
+   "upper": "R",
+   "lower": "r",
+   "textbookPage": 91,
+   "exampleWord": "red"
+  },
+  {
+   "upper": "S",
+   "lower": "s",
+   "textbookPage": 91,
+   "exampleWord": "sit"
+  },
+  {
+   "upper": "T",
+   "lower": "t",
+   "textbookPage": 91,
+   "exampleWord": "tap"
+  },
+  {
+   "upper": "U",
+   "lower": "u",
+   "textbookPage": 91,
+   "exampleWord": "up"
+  },
+  {
+   "upper": "V",
+   "lower": "v",
+   "textbookPage": 91,
+   "exampleWord": "van"
+  },
+  {
+   "upper": "W",
+   "lower": "w",
+   "textbookPage": 91,
+   "exampleWord": "we"
+  },
+  {
+   "upper": "X",
+   "lower": "x",
+   "textbookPage": 91,
+   "exampleWord": "box"
+  },
+  {
+   "upper": "Y",
+   "lower": "y",
+   "textbookPage": 91,
+   "exampleWord": "yellow"
+  },
+  {
+   "upper": "Z",
+   "lower": "z",
+   "textbookPage": 91,
+   "exampleWord": "zip"
   }
  ]
 }

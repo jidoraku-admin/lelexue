@@ -51,6 +51,18 @@ void main() {
     }
   });
 
+  test('附录 6：字母表 26 个字母大小写齐全，页码 91，例词含本字母', () {
+    final abc = (d['appendix6'] as List).cast<Map<String, dynamic>>();
+    expect(abc.length, 26);
+    expect(abc.map((e) => e['lower']).join(), 'abcdefghijklmnopqrstuvwxyz');
+    for (final e in abc) {
+      final lower = e['lower'] as String;
+      expect(e['upper'], lower.toUpperCase());
+      expect(e['textbookPage'], 91);
+      expect((e['exampleWord'] as String).toLowerCase(), contains(lower));
+    }
+  });
+
   test('附录 5：表达法句型齐全，页码在 89–90，每条至少 2 题', () {
     final patterns = exps.map((e) => e['pattern']).toList();
     for (final k in [
