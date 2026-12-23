@@ -70,6 +70,49 @@ S[(6, 3)] = {0: ('视线|量筒', '量筒|mL'), 1: ('天平测质量|量筒测�
 S[(6, 4)] = {0: ('m = ρV', '质量.*(多少|是)|求质量|m = ρV'), 1: ('V = m', '体积.*(多少|是)|求体积'),
              2: ('鉴别', '鉴别|是不是|纯')}
 
+
+# PH-IN-59：补全此前未写检索词的 27 个主线点与 43 个拓展点（0085/0087 口径：不再信 SPEC 表里的「产品 ✓」自填列）。
+# 键 (章, 节, 行序号)；主线点要求「学至少一处 + 题至少两道」，拓展点「学至少一张卡 + 题至少一道」。
+X = {
+    (1, 1, 0): ('标准量|物理量', '标准量|物理量'), (1, 1, 1): ('μm|nm', 'μm|nm|换算|mm'),
+    (1, 1, 4): ('估测|身体', '估测|估计|拃|步'), (1, 1, 5): ('1 min = 60|秒表', 'min|h|秒表'),
+    (1, 1, 6): ('秒表|日晷', '秒表|停表|日晷|沙漏'), (1, 1, 7): ('误差', '误差'),
+    (1, 1, 8): ('国际单位制|国际', '国际单位|国际'),
+    (1, 3, 3): ('曲线', '曲线'), (1, 3, 8): ('车程', '车程|行驶|全程'),
+    (1, 4, 1): ('区间测速', '区间测速|测速'), (1, 4, 4): ('传感器|超声', '传感器|超声'),
+    (2, 1, 1): ('记录|唱片|磁带', '唱片|磁带|录音|存储'), (2, 1, 4): ('声波', '声波'),
+    (2, 1, 7): ('骨传导', '骨传导'), (2, 2, 4): ('猫|狗', '猫|狗|动物'),
+    (2, 2, 6): ('远近|距离', '远近|距离.*响度|响度.*距离'), (2, 2, 8): ('乐音|乐器', '乐音|乐器|琴|鼓|笛'),
+    (2, 3, 0): ('次声', '次声'), (2, 3, 4): ('探伤|裂纹', '探伤|裂纹|检测'),
+    (2, 3, 8): ('天坛', '天坛|回音壁'), (2, 4, 1): ('波形', '波形'),
+    (2, 4, 3): ('90|70|50', '90|70|50|分贝|dB'), (2, 4, 4): ('危害|听力', '危害|听力|伤害'),
+    (2, 5, 3): ('评价|空间', '评价|空间|材料.*环保|成本'),
+    (3, 1, 5): ('体温计', '体温计'), (3, 1, 6): ('电子体温|测温枪|热电偶', '电子体温|测温枪|热电偶|红外'),
+    (3, 2, 5): ('熔点表|凝固点', '凝固点|酒精温度计|水银'), (3, 2, 7): ('冰饮|菜窖', '菜窖|冰饮|保鲜|冰块'),
+    (3, 3, 4): ('沸点', '沸点'), (3, 3, 6): ('着火点|纸锅', '着火点|纸锅'),
+    (3, 3, 7): ('蒸发', '蒸发'), (3, 3, 8): ('蒸发.*(吸热|致冷|变凉)|酒精', '蒸发.*(吸热|致冷|变凉)|酒精|出汗'),
+    (3, 3, 9): ('两种形式|蒸发.*沸腾', '蒸发.*沸腾|沸腾.*蒸发|汽化'),
+    (3, 3, 11): ('压缩体积|降低温度', '压缩|液化石油气|降低温度'),
+    (3, 3, 13): ('冰箱|热棒', '冰箱|热棒|青藏'),
+    (3, 4, 6): ('节水|水资源', '节水|水资源'), (3, 5, 2): ('烫伤', '烫伤|揭锅盖|蒸汽'),
+    (4, 1, 0): ('光源', '光源'), (4, 1, 3): ('激光|三点一线|准直', '激光|三点一线|准直|队列'),
+    (4, 1, 6): ('3×10|光速', '光速|3×10|雷|闪电'), (4, 1, 7): ('光年', '光年'),
+    (4, 2, 0): ('反射', '看见|反射光'), (4, 2, 6): ('光污染|幕墙', '光污染|幕墙'),
+    (4, 3, 3): ('潜望镜|口镜', '潜望镜|口镜'), (4, 3, 4): ('凸面镜|凹面镜|太阳灶', '凸面镜|凹面镜|太阳灶|后视镜'),
+    (4, 4, 6): ('海市蜃楼', '海市蜃楼'), (4, 5, 3): ('红外', '红外'), (4, 5, 4): ('紫外', '紫外'),
+    (5, 1, 1): ('主光轴|光心', '主光轴|光心'), (5, 1, 3): ('会聚透镜|发散透镜', '会聚透镜|发散透镜|会聚|发散'),
+    (5, 1, 5): ('阳光|焦距', '阳光|太阳光.*焦|焦距'), (5, 1, 6): ('冰透镜|引火|取火', '冰透镜|引火|取火|瓶装水|水瓶'),
+    (5, 2, 4): ('数码|电荷', '数码|感光|电荷'), (5, 2, 5): ('自制|模型照相机', '自制|模型|暗箱'),
+    (5, 4, 1): ('睫状体', '睫状体|调节'), (5, 4, 2): ('明视|近点|远点', '明视|近点|远点|25 cm'),
+    (5, 4, 5): ('度数|焦度', '度数|焦度'), (5, 4, 6): ('爱眼|预防', '爱眼|预防|用眼|眼保健'),
+    (5, 5, 1): ('视角', '视角'), (5, 5, 2): ('放大倍率|倍', '放大倍率|倍率|焦距之比'), (5, 5, 5): ('宇宙', '宇宙|天文'),
+    (6, 1, 2): ('数量级|质量', '数量级|约为|大约'), (6, 1, 3): ('台秤|案秤|电子秤', '台秤|案秤|电子秤'),
+    (6, 1, 4): ('镊子|不超', '镊子|不超|称量|潮湿|腐蚀'), (6, 1, 6): ('电子天平|粉末|液体', '电子天平|粉末|烧杯'),
+    (6, 1, 7): ('千克', '千克的由来|原器|标准'), (6, 2, 6): ('4 ℃|4℃|温度', '4 ℃|4℃|冻裂|水管'),
+    (6, 3, 4): ('瑞利|氩', '瑞利|氩'), (6, 4, 3): ('选材|泡沫|碳纤维', '选材|泡沫|碳纤维|材料'),
+    (6, 4, 4): ('材料|社会', '材料|社会|合金|纳米'),
+}
+
 # 补行：第一、二章 PH-IN-49，第三至六章 PH-IN-50；超纲项移出行见 OUT_OF_SCOPE。
 def fix_row(ch):
     return 'PH-IN-49' if ch <= 2 else 'PH-IN-50'
@@ -158,14 +201,11 @@ def main():
                 base = {'ref': f"{c}.{s}.{r['idx'] + 1}", 'name': r['name'],
                         'pages': norm_pages(r['pages']), 'pdfPages': pdf_pages(r['pages'])}
                 totals['points'] += 1
-                if r['cls'] == '拓':
-                    totals['ext'] += 1
-                    lesson['extension'].append({**base, 'status': '已有' if r['prod'] == '✓' else '未做'})
-                    continue
-                totals['main'] += 1
-                spec = S.get((c, s), {}).get(r['idx'])
-                if r['prod'] != '✓' or not spec:
-                    lesson['gaps'].append({**base, 'fixRow': fix_row(c), 'reason': '教材有、产品没有'})
+                ext = r['cls'] == '拓'
+                totals['ext' if ext else 'main'] += 1
+                spec = X.get((c, s, r['idx'])) or S.get((c, s), {}).get(r['idx'])
+                if not spec:
+                    lesson['gaps'].append({**base, 'fixRow': 'PH-IN-59', 'reason': '没有检索词'})
                     totals['gaps'] += 1
                     continue
                 lre, qre = re.compile(spec[0]), re.compile(spec[1])
@@ -174,21 +214,26 @@ def main():
                               if sc['type'] in ('card', 'check', 'phenomenon', 'keypoints')
                               and lre.search(json.dumps(sc, ensure_ascii=False))]
                 qids = [qid for (qc, qid, txt) in qs if qc == c and qre.search(txt)]
-                if (kidx or screen_hit) and len(qids) >= 2:
-                    lesson['points'].append({**base, 'learn': {'lessonId': les['lessonId'], 'keyPoints': kidx,
-                                                               'screens': screen_hit},
-                                             'questions': qids[:6], 'questionCount': len(qids)})
+                need = 1 if ext else 2
+                if (kidx or screen_hit) and len(qids) >= need:
+                    item = {**base, 'learn': {'lessonId': les['lessonId'], 'keyPoints': kidx,
+                                              'screens': screen_hit},
+                            'questions': qids[:6], 'questionCount': len(qids)}
+                    if ext:
+                        item['kind'] = 'extension'
+                    lesson['points'].append(item)
                     totals['covered'] += 1
+                    totals['covered_ext' if ext else 'covered_main'] = totals.get('covered_ext' if ext else 'covered_main', 0) + 1
                 else:
-                    why = '学页无对应要点' if not (kidx or screen_hit) else f'题不足 2 道（{len(qids)}）'
-                    lesson['gaps'].append({**base, 'fixRow': fix_row(c), 'reason': why})
+                    why = '学页无对应内容' if not (kidx or screen_hit) else f'题不足 {need} 道（{len(qids)}）'
+                    lesson['gaps'].append({**base, 'fixRow': 'PH-IN-59', 'reason': why, 'kind': '拓展' if ext else '主线'})
                     totals['gaps'] += 1
             lessons.append(lesson)
         chapters.append({'chapter': ch, 'lessons': lessons})
     doc = {
         'source': '依据 docs/planning/textbook-alignment/physics.md（0085）；只写页码、知识点名称，不抄教材原文（0003/0012）。',
-        'status': 'PH-IN-45（#4256）。points：教材主线知识点已有学页与不少于两道题；gaps：教材主线点产品没有或证据不足，须由补行补齐；'
-                  'extension：科学世界、STSE、想想做做等拓展点，只记录不设门槛；outOfScope：产品有而教材没有，须由移出行删除。'
+        'status': 'PH-IN-45、PH-IN-59（#4256）。points：逐点实测，主线点至少一处学页加两道直接题，拓展点至少一张学页卡加一道题（0085/0087）；'
+                  'gaps：实测不足的点，须由补行补齐；outOfScope：产品有而教材没有，须由移出行删除。'
                   '校验见 apps/physics/test/lesson_kp_map_test.dart；本文件由 apps/physics/tool/gen_lesson_kp_map.py 生成。',
         'pageNote': '页码为教材书内印刷页码；PDF 页 = 书内页 + 7（pdfPages 列同写）。',
         'subject': 'physics', 'grade': 8, 'volume': 1,

@@ -20,54 +20,49 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「频」。起始词语「频繁」，哪些词语可以接上？"
+        "text": "接龙字是「凉」。起始词语「清凉」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "频道"
+          "text": "凉爽"
         },
         {
-          "text": "频率"
+          "text": "菊花"
         },
         {
-          "text": "邮票"
+          "text": "香甜"
         },
         {
-          "text": "爽快"
-        },
-        {
-          "text": "抖动"
+          "text": "丰收"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
-          1
+          0
         ]
       },
       "params": {
         "lesson": 6,
         "chain": {
           "rule": "same-key",
-          "startWord": "频繁",
-          "startKey": "频",
+          "startWord": "清凉",
+          "startKey": "凉",
           "keys": [
-            "频",
-            "频",
-            "邮",
-            "爽",
-            "抖"
+            "凉",
+            "菊",
+            "香",
+            "丰"
           ]
         },
-        "hint": "看看哪些词语里也有「频」字。"
+        "hint": "看看哪些词语里也有「凉」字。"
       },
       "explanation": {
-        "text": "「频道」「频率」都含有「频」字，可以接在「频繁」后面。"
+        "text": "「凉爽」含有「凉」字，可以接在「清凉」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 2 单元 第 6 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册第 2 单元 第 6 课词语表（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -86,54 +81,49 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「邮」。起始词语「邮票」，哪些词语可以接上？"
+        "text": "接龙字是「爽」。起始词语「凉爽」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "邮局"
+          "text": "秋高气爽"
         },
         {
-          "text": "邮件"
+          "text": "菊花"
         },
         {
-          "text": "梨花"
+          "text": "仙子"
         },
         {
-          "text": "抖动"
-        },
-        {
-          "text": "增加"
+          "text": "松果"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
-          1
+          0
         ]
       },
       "params": {
         "lesson": 6,
         "chain": {
           "rule": "same-key",
-          "startWord": "邮票",
-          "startKey": "邮",
+          "startWord": "凉爽",
+          "startKey": "爽",
           "keys": [
-            "邮",
-            "邮",
-            "梨",
-            "抖",
-            "增"
+            "爽",
+            "菊",
+            "仙",
+            "松"
           ]
         },
-        "hint": "看看哪些词语里也有「邮」字。"
+        "hint": "看看哪些词语里也有「爽」字。"
       },
       "explanation": {
-        "text": "「邮局」「邮件」都含有「邮」字，可以接在「邮票」后面。"
+        "text": "「秋高气爽」含有「爽」字，可以接在「凉爽」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 2 单元 第 6 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册第 2 单元 第 6 课词语表（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
