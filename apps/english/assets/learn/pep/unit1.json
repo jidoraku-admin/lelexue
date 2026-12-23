@@ -57,7 +57,7 @@
         },
         {
           "type": "pattern",
-          "text": "认识新朋友很高兴，就说 Nice to meet you. 对方回答 Nice to meet you, too. 意思是“我也很高兴认识你”。"
+          "text": "认识新朋友很高兴，就说 Nice to meet you. 对方回答 Nice to meet you too. 意思是“我也很高兴认识你”。"
         },
         {
           "type": "check",
@@ -65,7 +65,7 @@
           "check": {
             "prompt": "新朋友对你说 Nice to meet you. 你应该答？",
             "options": [
-              "Nice to meet you, too.",
+              "Nice to meet you too.",
               "What's your name?",
               "Bye!"
             ],
@@ -77,7 +77,7 @@
       "keyPoints": [
         "介绍自己：Hi, I'm ___.",
         "认识新朋友说 Nice to meet you.",
-        "回答说 Nice to meet you, too."
+        "回答说 Nice to meet you too."
       ]
     },
     {

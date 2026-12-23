@@ -177,7 +177,7 @@
      "text": "What's your name?"
     },
     {
-     "text": "Nice to meet you, too."
+     "text": "Nice to meet you too."
     },
     {
      "text": "Bye!"
@@ -188,7 +188,7 @@
     "index": 1
    },
    "explanation": {
-    "text": "回应说 Nice to meet you, too.，意思是我也很高兴认识你。"
+    "text": "回应说 Nice to meet you too.，意思是我也很高兴认识你。"
    },
    "source": {
     "origin": "original",

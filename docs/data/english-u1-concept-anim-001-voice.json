@@ -9,14 +9,14 @@
   "note": "按 PEP 三上 Making friends 改写（决定 0082）；与故事段 english-u1-voice-manifest.json 分开存放；声线与交付规格沿用 english-u1-voiceover.md；音频由 0068 的 CI 流程按本清单重新生成，本文件不含音频；重生成前 assets/voice/concept/001 仍是旧稿。",
   "lines": [
     { "shot": "c1-2", "speaker": "xiaoli", "text": "Nice to meet you!", "slot_s": 9, "repeat": 2, "core": true, "file": "c1-2.mp3" },
-    { "shot": "c1-3", "speaker": "tuantuan", "text": "Nice to meet you, too!", "slot_s": 9, "repeat": 2, "core": true, "file": "c1-3.mp3" },
-    { "shot": "c1-4", "speaker": "ayuan", "text": "Nice to meet you! Nice to meet you, too!", "slot_s": 12, "repeat": 1, "gap_ms": 1000, "core": true, "file": "c1-4.mp3" }
+    { "shot": "c1-3", "speaker": "tuantuan", "text": "Nice to meet you too!", "slot_s": 9, "repeat": 2, "core": true, "file": "c1-3.mp3" },
+    { "shot": "c1-4", "speaker": "ayuan", "text": "Nice to meet you! Nice to meet you too!", "slot_s": 12, "repeat": 1, "gap_ms": 1000, "core": true, "file": "c1-4.mp3" }
   ],
   "subtitles": [
     { "shot": "c1-1", "start_s": 0, "end_s": 5, "zh": "第一次见面，该说什么？", "en": null },
     { "shot": "c1-2", "start_s": 5, "end_s": 14, "zh": "很高兴认识你！", "en": "Nice to meet you!" },
-    { "shot": "c1-3", "start_s": 14, "end_s": 23, "zh": "我也很高兴认识你！", "en": "Nice to meet you, too!", "hint_zh": "回答时多说一个 too，意思是“也”。" },
-    { "shot": "c1-4", "start_s": 23, "end_s": 35, "zh": "很高兴认识你！/ 我也很高兴认识你！", "en": "Nice to meet you! Nice to meet you, too!" },
+    { "shot": "c1-3", "start_s": 14, "end_s": 23, "zh": "我也很高兴认识你！", "en": "Nice to meet you too!", "hint_zh": "回答时多说一个 too，意思是“也”。" },
+    { "shot": "c1-4", "start_s": 23, "end_s": 35, "zh": "很高兴认识你！/ 我也很高兴认识你！", "en": "Nice to meet you! Nice to meet you too!" },
     { "shot": "c1-5", "start_s": 35, "end_s": 45, "zh": "很高兴认识你！", "en": "Nice to meet you!" }
   ]
 }
