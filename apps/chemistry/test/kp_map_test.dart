@@ -1,12 +1,12 @@
 // C-IN-41 CI 校验：知识点清单结构、教材不存在的实验号、source 引用编号；
-// 缺学页/题库的缺口数只许减少（棘轮），由 C-IN-42~52 补齐后收紧到 0。
+// 缺学页/题库的缺口数只许减少（棘轮），C-IN-57 起每点须 ≥1 学＋≥2 题，仅余 C-IN-55 待补的 2 点。
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
 /// 当前缺口上限（scripts/chemistry/check_kp_map.py 警告里「缺学页或题库」条数）。
-const int _gapCeiling = 99;
+const int _gapCeiling = 2; // KP-127、KP-177，C-IN-55 补齐后改 0
 
 void main() {
   final kpFile = File('../../docs/data/chemistry-g9a-kp-map.json');
