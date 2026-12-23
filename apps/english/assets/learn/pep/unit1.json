@@ -159,7 +159,7 @@
         },
         {
           "type": "pattern",
-          "text": "听指令做动作，指令很短：Wave your hand.（挥挥手）、Wave your arm.（挥挥手臂）、Point to your ear/mouth.（指耳朵/嘴巴）、Look into my eyes.（看着我的眼睛）。做完动作，别人会回应：Listen!（听！）是请大家安静听，Smile!（笑一笑！）是请大家露出笑脸。"
+          "text": "听指令做动作，每条指令配一个要说的词：Wave your hand.（挥挥手）——Hello!；Look into my eyes.（看着我的眼睛）——Hi!；Point to your ear.（指耳朵）——Listen!（听！）；Point to your mouth.（指嘴巴）——Smile!（笑一笑！）；Wave your arm.（挥挥手臂）——Bye!。"
         },
         {
           "type": "check",
