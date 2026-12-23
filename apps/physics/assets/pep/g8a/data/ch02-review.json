@@ -1890,6 +1890,141 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i907",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：控制噪声有哪三条途径？"
+   },
+   "options": [
+    {
+     "text": "防止产生、阻断传播、防止进入耳朵"
+    },
+    {
+     "text": "只能关门关窗"
+    },
+    {
+     "text": "只能戴耳塞"
+    },
+    {
+     "text": "只能把声音调小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "控制噪声可从声源处、传播途径中、接收处三方面入手。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 4 节 2.4.6（p.51）（概括，不入库原文）。PH-IN-59 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i908",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：工地围上隔音墙、给发动机装消声器，分别属于哪类途径？"
+   },
+   "options": [
+    {
+     "text": "都是防止噪声进入耳朵"
+    },
+    {
+     "text": "隔音墙阻断传播，消声器防止产生"
+    },
+    {
+     "text": "隔音墙防止产生，消声器阻断传播"
+    },
+    {
+     "text": "都是阻断传播"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "消声器在声源处减弱噪声，隔音墙在传播过程中阻断噪声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 4 节 2.4.6（p.51）（概括，不入库原文）。PH-IN-59 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i909",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k007"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：隔音房间模型做好后进行展示评价，下列哪项不属于评价维度？"
+   },
+   "options": [
+    {
+     "text": "隔音性能"
+    },
+    {
+     "text": "占用空间大小"
+    },
+    {
+     "text": "材料是否容易得到、是否环保"
+    },
+    {
+     "text": "模型的颜色是否鲜艳"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "评价看隔音性能、空间占用、材料易得和安全环保，颜色不是隔音方案的评价重点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 5 节 2.5.4（p.54）（概括，不入库原文）。PH-IN-59 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
