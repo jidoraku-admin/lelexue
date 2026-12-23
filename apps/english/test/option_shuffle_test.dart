@@ -5,7 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/domain/choose_question.dart';
 import 'package:lelexue_english/domain/dialogue_play_adapter.dart';
 import 'package:lelexue_english/domain/listen_choose_question.dart';
+import 'package:lelexue_english/domain/dialogue_question.dart';
+import 'package:lelexue_english/domain/learn_script.dart';
 import 'package:lelexue_english/domain/option_shuffle.dart';
+import 'package:lelexue_english/domain/passage_question.dart';
+import 'package:lelexue_english/domain/pep_appendix.dart';
 import 'package:lelexue_english/domain/pep_extras.dart';
 
 void main() {
@@ -56,11 +60,7 @@ void main() {
     final counts = <int, int>{};
     var total = 0;
     for (final key in (data['units'] as Map).keys) {
-      final scenes = dialogueScenesFromJson(
-        data,
-        key as String,
-        count: 1000,
-      );
+      final scenes = dialogueScenesFromJson(data, key as String, count: 1000);
       for (final sc in scenes) {
         for (final st in sc.steps) {
           final i = st.choices.indexWhere((c) => c.correct);
@@ -92,5 +92,64 @@ void main() {
     for (final c in counts.values) {
       expect(c / total, lessThanOrEqualTo(0.5), reason: '$counts');
     }
+  });
+
+  void expectBalanced(List<int> answers, String name) {
+    expect(answers.length, greaterThan(5), reason: name);
+    final counts = <int, int>{};
+    for (final a in answers) {
+      counts[a] = (counts[a] ?? 0) + 1;
+    }
+    for (final c in counts.values) {
+      expect(
+        c / answers.length,
+        lessThanOrEqualTo(0.5),
+        reason: '$name $counts',
+      );
+    }
+  }
+
+  test('complete_dialogue / judge_passage 各位置答案占比不超 50%（EN-T-366）', () {
+    final dir = Directory('assets/data/pep/question_bank');
+    final dlg = <int>[];
+    final psg = <int>[];
+    for (final f in dir.listSync().whereType<File>()) {
+      final name = f.path.split('/').last;
+      final src = f.readAsStringSync();
+      if (name.endsWith('_complete_dialogue.json')) {
+        dlg.addAll(parseDialogueBank(src).map((q) => q.answerIndex));
+      } else if (name.endsWith('_judge_passage.json')) {
+        psg.addAll(parsePassageBank(src).map((q) => q.answerIndex));
+      }
+    }
+    expectBalanced(dlg, 'complete_dialogue');
+    expectBalanced(psg, 'judge_passage');
+  });
+
+  test('学页检查题各位置答案占比不超 50%（EN-T-366）', () {
+    final answers = <int>[];
+    for (var u = 1; u <= 6; u++) {
+      final f = File('assets/learn/pep/unit$u.json');
+      if (!f.existsSync()) continue;
+      for (final ls in parseLearnScripts(f.readAsStringSync()).values) {
+        for (final sc in ls.screens) {
+          if (sc.check != null) answers.add(sc.check!.answer);
+        }
+      }
+    }
+    expectBalanced(answers, 'learn_check');
+  });
+
+  test('appendix 练习题各位置答案占比不超 50%（EN-T-366）', () {
+    final d = parseAppendix(
+      File('assets/learn/pep/appendix.json').readAsStringSync(),
+    );
+    final answers = <int>[
+      for (final r in d.revisions) ...r.practice.map((q) => q.answer),
+      for (final r in d.songs) ...r.practice.map((q) => q.answer),
+      for (final r in d.chants) ...r.practice.map((q) => q.answer),
+      ...d.alphabetPractice.map((q) => q.answer),
+    ];
+    expectBalanced(answers, 'appendix');
   });
 }
