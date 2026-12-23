@@ -6,6 +6,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/option_shuffle.dart';
 import '../core/physics_assets.dart';
 import 'template_common.dart';
 
@@ -215,7 +216,7 @@ class _TemplateChecksState extends State<TemplateChecks> {
       final bs = widget.source ?? await loadPhysicsString(physicsData(file));
       final bank = [
         for (final q in (jsonDecode(bs) as Map)['questions'] as List)
-          Map<String, dynamic>.from(q as Map),
+          _shuffled(Map<String, dynamic>.from(q as Map)),
       ];
       final picked = pickChecks(bank, widget.spec, seed: widget.seed);
       if (picked.isEmpty) throw const FormatException('题库为空');
@@ -317,4 +318,15 @@ class _TemplateChecksState extends State<TemplateChecks> {
       ),
     );
   }
+}
+
+/// 选项排布（PH-IN-62）：按题 id（无则题干）固定种子洗牌并重映射 answer。
+Map<String, dynamic> _shuffled(Map<String, dynamic> q) {
+  final opts = q['options'];
+  final ans = q['answer'];
+  if (opts is! List || ans is! int) return q;
+  final sh = shuffleOptions('${q['id'] ?? q['prompt']}', [
+    for (final o in opts) o as String,
+  ], ans);
+  return {...q, 'options': sh.options, 'answer': sh.answer};
 }

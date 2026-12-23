@@ -1,4 +1,5 @@
 // R11 书院考场的纯逻辑（PH-IN-39，依 round2/briefs/r11-exam-hall.md）。无界面依赖，原创。
+import '../../data/option_shuffle.dart';
 
 class ExamQuestion {
   const ExamQuestion({
@@ -108,14 +109,16 @@ List<ExamQuestion> parseExamQuestions(Object? root, int count) {
     if (it is! Map) continue;
     final params = it['params'];
     if (params is Map && params['role'] == 'reserve') continue;
+    // 选项排布（PH-IN-62）：按题 id 固定种子洗牌并重映射答案下标。
+    final sh = shuffleOptions('${it['id'] ?? (it['stem'] as Map)['text']}', [
+      for (final o in it['options'] as List) (o as Map)['text'] as String,
+    ], (it['answer'] as Map)['index'] as int);
     out.add(
       ExamQuestion(
         prompt: (it['stem'] as Map)['text'] as String,
         pointId: (it['knowledgePoints'] as List).first as String,
-        options: [
-          for (final o in it['options'] as List) (o as Map)['text'] as String,
-        ],
-        correctIndex: (it['answer'] as Map)['index'] as int,
+        options: sh.options,
+        correctIndex: sh.answer,
         explanation: (it['explanation'] as Map)['text'] as String,
       ),
     );
