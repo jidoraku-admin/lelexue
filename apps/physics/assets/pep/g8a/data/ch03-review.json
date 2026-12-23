@@ -2925,6 +2925,96 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i872",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：水在自然界中不断循环，下列哪一项说法正确？"
+   },
+   "options": [
+    {
+     "text": "水蒸气升空遇冷液化或凝华，形成云、雨、雪"
+    },
+    {
+     "text": "水只会蒸发，不会再变回液态"
+    },
+    {
+     "text": "水蒸气升空后一直是气态"
+    },
+    {
+     "text": "雪是水蒸气升华形成的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "水蒸气升空遇冷液化成小水滴或凝华成小冰晶，形成云，再降为雨或雪，水在三态间循环。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第4节拓展点 3.4.7（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i873",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "淡水资源有限，下面哪种做法有利于节水？"
+   },
+   "options": [
+    {
+     "text": "洗菜水留着冲厕所"
+    },
+    {
+     "text": "水龙头一直开着刷牙"
+    },
+    {
+     "text": "用大量自来水冲洗地面"
+    },
+    {
+     "text": "发现水管漏水也不修"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "一水多用能减少用水量；水虽能循环，但可直接利用的淡水有限，要节约用水。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第4节拓展点 3.4.7（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
