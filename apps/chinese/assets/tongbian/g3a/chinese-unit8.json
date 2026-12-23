@@ -1179,6 +1179,72 @@
           "堵"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr47",
+        "lesson": 24,
+        "sentence": "这道题我想再___一次，看看结果对不对。",
+        "options": [
+          "试",
+          "式",
+          "拭"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr48",
+        "lesson": 24,
+        "sentence": "老师给每人发了一张练习___。",
+        "options": [
+          "掸",
+          "弹",
+          "单"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr49",
+        "lesson": 24,
+        "sentence": "下课后，老师把我___下来问了几句话。",
+        "options": [
+          "留",
+          "溜",
+          "榴"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr50",
+        "lesson": 24,
+        "sentence": "暑假我在外婆家___过了一个月。",
+        "options": [
+          "镀",
+          "度",
+          "渡"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr51",
+        "lesson": 24,
+        "sentence": "听到好消息，大家兴___得跳了起来。",
+        "options": [
+          "奔",
+          "夯",
+          "奋"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr52",
+        "lesson": 25,
+        "sentence": "听了这话，他心中的___火一下子升了起来。",
+        "options": [
+          "怒",
+          "努",
+          "奴"
+        ],
+        "answerIndex": 0
       }
     ]
   },
