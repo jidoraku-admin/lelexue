@@ -1367,10 +1367,11 @@
          "english.g3.pep.u03.ch024"
         ],
         "animal": [
-         "english.g3.pep.u03.ch035"
+         "english.g3.pep.u03.ch035",
+         "english.g3.pep.u03.ch036"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       }
      ]
     },
