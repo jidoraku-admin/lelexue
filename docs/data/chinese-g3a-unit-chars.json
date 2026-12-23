@@ -2,7 +2,7 @@
   "subject": "chinese",
   "grade": 3,
   "volume": 1,
-  "source": "国家中小学智慧教育平台，人教版语文三年级上册电子教材（同 docs/data/chinese-g3a-char-lists.json 的来源页面）。2026-11-24 由语文对话从页面读取，只记字符与拼音，不记课文正文（0003）。",
+  "source": "国家中小学智慧教育平台，统编版语文三年级上册电子教材（同 docs/data/chinese-g3a-char-lists.json 的来源页面）。2026-11-24 由语文对话从页面读取，只记字符与拼音，不记课文正文（0003）。",
   "status": "partial",
   "pageNote": "page 为教材印刷页码（CH-93 更正；此前误用视图页=印刷页+5）。",
   "pending": "第 2、4、5、6、7、8 单元已并入（CH-21、CH-34、CH-35、CH-36、CH-37、CH-28）",
