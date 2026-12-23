@@ -367,10 +367,204 @@
    "physics.g8.v1.u03.i828",
    "physics.g8.v1.u03.i921"
   ],
+  "3.1.2": [
+   "physics.g8.v1.u03.i701",
+   "physics.g8.v1.u03.i801",
+   "ch03-temperature-concept#1"
+  ],
+  "3.1.3": [
+   "physics.g8.v1.u03.i702",
+   "physics.g8.v1.u03.i802",
+   "physics.g8.v1.u03.i803",
+   "ch03-temperature-concept#2",
+   "ch03-temperature-concept#5"
+  ],
+  "3.1.4": [
+   "ch03-thermometer-reading#1",
+   "ch03-thermometer-reading#2",
+   "ch03-thermometer-reading#3",
+   "ch03-thermometer-reading#4"
+  ],
+  "3.1.5": [
+   "ch03-temperature-concept#4",
+   "ch03-thermometer-reading#6",
+   "ch03-thermometer-reading#7"
+  ],
+  "3.1.6": [
+   "physics.g8.v1.u03.i818",
+   "physics.g8.v1.u03.i819",
+   "physics.g8.v1.u03.i871",
+   "ch03-thermometer-reading#5"
+  ],
+  "3.1.7": [
+   "physics.g8.v1.u03.i820",
+   "physics.g8.v1.u03.i869",
+   "physics.g8.v1.u03.i870"
+  ],
+  "3.2.1": [
+   "physics.g8.v1.u03.i708",
+   "physics.g8.v1.u03.i830",
+   "physics.g8.v1.u03.i872"
+  ],
+  "3.2.2": [
+   "physics.g8.v1.u03.i822",
+   "physics.g8.v1.u03.i836",
+   "physics.g8.v1.u03.i857"
+  ],
+  "3.2.3": [
+   "ch03-melting-observation#1",
+   "ch03-melting-observation#2",
+   "physics.g8.v1.u03.i806",
+   "physics.g8.v1.u03.i704"
+  ],
+  "3.2.4": [
+   "physics.g8.v1.u03.i703",
+   "physics.g8.v1.u03.i804",
+   "physics.g8.v1.u03.i806",
+   "physics.g8.v1.u03.i805",
+   "ch03-melting-observation#1",
+   "ch03-melting-observation#2"
+  ],
+  "3.2.5": [
+   "ch03-melting-observation#3",
+   "physics.g8.v1.u03.i710",
+   "physics.g8.v1.u03.i804"
+  ],
+  "3.2.6": [
+   "physics.g8.v1.u03.i821",
+   "physics.g8.v1.u03.i855",
+   "physics.g8.v1.u03.i856"
+  ],
+  "3.2.7": [
+   "physics.g8.v1.u03.i710",
+   "physics.g8.v1.u03.i857",
+   "physics.g8.v1.u03.i822",
+   "physics.g8.v1.u03.i704"
+  ],
+  "3.2.8": [
+   "physics.g8.v1.u03.i857",
+   "physics.g8.v1.u03.i822",
+   "physics.g8.v1.u03.i836"
+  ],
+  "3.3.1": [
+   "physics.g8.v1.u03.i816",
+   "physics.g8.v1.u03.i875",
+   "physics.g8.v1.u03.i842"
+  ],
   "3.3.2": [
    "ch03-boiling-observation#1",
    "physics.g8.v1.u03.i875",
    "physics.g8.v1.u03.i829"
+  ],
+  "3.3.3": [
+   "physics.g8.v1.u03.i705",
+   "physics.g8.v1.u03.i807",
+   "physics.g8.v1.u03.i834",
+   "ch03-boiling-observation#1"
+  ],
+  "3.3.4": [
+   "physics.g8.v1.u03.i809",
+   "physics.g8.v1.u03.i803",
+   "physics.g8.v1.u03.i849"
+  ],
+  "3.3.5": [
+   "physics.g8.v1.u03.i849",
+   "physics.g8.v1.u03.i850",
+   "physics.g8.v1.u03.i829"
+  ],
+  "3.3.6": [
+   "ch03-boiling-observation#2",
+   "ch03-boiling-observation#3",
+   "physics.g8.v1.u03.i711",
+   "physics.g8.v1.u03.i808",
+   "physics.g8.v1.u03.i834"
+  ],
+  "3.3.7": [
+   "physics.g8.v1.u03.i851",
+   "physics.g8.v1.u03.i852"
+  ],
+  "3.3.8": [
+   "physics.g8.v1.u03.i813",
+   "physics.g8.v1.u03.i814",
+   "physics.g8.v1.u03.i841",
+   "physics.g8.v1.u03.i920"
+  ],
+  "3.3.9": [
+   "physics.g8.v1.u03.i815",
+   "physics.g8.v1.u03.i823",
+   "physics.g8.v1.u03.i838",
+   "physics.g8.v1.u03.i843"
+  ],
+  "3.3.10": [
+   "physics.g8.v1.u03.i816",
+   "physics.g8.v1.u03.i844",
+   "physics.g8.v1.u03.i875"
+  ],
+  "3.3.11": [
+   "physics.g8.v1.u03.i833",
+   "physics.g8.v1.u03.i842",
+   "physics.g8.v1.u03.i860"
+  ],
+  "3.3.12": [
+   "physics.g8.v1.u03.i825",
+   "physics.g8.v1.u03.i826",
+   "physics.g8.v1.u03.i876"
+  ],
+  "3.3.13": [
+   "physics.g8.v1.u03.i817",
+   "physics.g8.v1.u03.i878",
+   "physics.g8.v1.u03.i832"
+  ],
+  "3.3.14": [
+   "physics.g8.v1.u03.i853",
+   "physics.g8.v1.u03.i854"
+  ],
+  "3.4.1": [
+   "physics.g8.v1.u03.i707",
+   "physics.g8.v1.u03.i810",
+   "physics.g8.v1.u03.i811",
+   "physics.g8.v1.u03.i712"
+  ],
+  "3.4.2": [
+   "physics.g8.v1.u03.i712",
+   "physics.g8.v1.u03.i811"
+  ],
+  "3.4.3": [
+   "physics.g8.v1.u03.i707",
+   "physics.g8.v1.u03.i810",
+   "physics.g8.v1.u03.i835"
+  ],
+  "3.4.4": [
+   "physics.g8.v1.u03.i708",
+   "physics.g8.v1.u03.i812"
+  ],
+  "3.4.5": [
+   "physics.g8.v1.u03.i708",
+   "physics.g8.v1.u03.i830",
+   "physics.g8.v1.u03.i872"
+  ],
+  "3.4.6": [
+   "physics.g8.v1.u03.i830",
+   "physics.g8.v1.u03.i831",
+   "physics.g8.v1.u03.i872"
+  ],
+  "3.4.7": [
+   "physics.g8.v1.u03.i873"
+  ],
+  "3.5.1": [
+   "physics.g8.v1.u03.i833",
+   "physics.g8.v1.u03.i842",
+   "physics.g8.v1.u03.i878"
+  ],
+  "3.5.2": [
+   "physics.g8.v1.u03.i834",
+   "physics.g8.v1.u03.i808",
+   "ch03-boiling-observation#2"
+  ],
+  "3.5.3": [
+   "physics.g8.v1.u03.i817",
+   "physics.g8.v1.u03.i832",
+   "physics.g8.v1.u03.i878"
   ],
   "3.5.4": [
    "physics.g8.v1.u03.i910",
