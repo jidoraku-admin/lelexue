@@ -111,6 +111,12 @@
         "lesson": 25
       },
       {
+        "id": "su",
+        "char": "速",
+        "pinyin": "sù",
+        "lesson": 25
+      },
+      {
         "id": "miao",
         "char": "秒",
         "pinyin": "miǎo",
@@ -1113,6 +1119,17 @@
           "夸"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "sfx42",
+        "lesson": 25,
+        "sentence": "选出正确的字：高铁的___度非常快。",
+        "options": [
+          "速",
+          "束",
+          "陈"
+        ],
+        "answerIndex": 0
       }
     ]
   },
