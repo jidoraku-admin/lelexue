@@ -172,7 +172,8 @@
       "usage": "问年龄用 How old are you?，回答用 I am 加岁数 years old。",
       "examples": [
         "How old are you?",
-        "I'm five years old."
+        "I'm five years old.",
+        "I'm five years old. — Me too."
       ]
     },
     {

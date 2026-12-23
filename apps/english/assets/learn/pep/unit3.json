@@ -100,7 +100,7 @@
         },
         {
           "type": "pattern",
-          "text": "老师说 Let's go to the zoo!（我们去动物园吧！）zoo 是动物园。近处的动物问 What's this? 远处的动物问 What's that? 看到 red panda（小熊猫），可以说 It's cute!（真可爱！）长颈鹿 giraffe 很 tall（高），兔子跑得 fast（快），big 大，small 小。"
+          "text": "老师说 Let's go to the zoo!（我们去动物园吧！）zoo 是动物园。近处的动物问 What's this? 远处的动物问 What's that? 看到 red panda（小熊猫），可以说 It's cute!（真可爱！）长颈鹿 giraffe 很 tall（高），兔子跑得 fast（快），big 大，small 小。 带队的老师是 Miss White（怀特老师），见到她要说 Hello, Miss White!"
         },
         {
           "type": "check",
@@ -121,7 +121,8 @@
         "fox 狐狸，panda 熊猫，lion 狮子。",
         "monkey 猴子，tiger 老虎。",
         "问是什么动物说 What's this?",
-        "回答说 It's a ___. 元音前用 an。"
+        "回答说 It's a ___. 元音前用 an。",
+        "称呼老师：Hello, Miss White!"
       ]
     },
     {
