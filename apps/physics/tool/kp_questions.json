@@ -239,8 +239,7 @@
   ],
   "2.2.6": [
    "physics.g8.v1.u02.i911",
-   "physics.g8.v1.u02.i912",
-   "physics.g8.v1.u02.i808"
+   "physics.g8.v1.u02.i912"
   ],
   "2.2.7": [
    "physics.g8.v1.u02.i813",
@@ -599,7 +598,7 @@
   ],
   "4.1.6": [
    "ch04-application#14",
-   "physics.g8.v1.u04.i703"
+   "physics.g8.v1.u04.b702"
   ],
   "4.1.7": [
    "physics.g8.v1.u04.i808",
@@ -914,6 +913,9 @@
    "physics.g8.v1.u06.i859",
    "ch06-mass-density#1"
   ],
+  "6.1.4": [
+   "physics.g8.v1.u06.i860"
+  ],
   "6.1.5": [
    "physics.g8.v1.u06.i701",
    "physics.g8.v1.u06.i702",
@@ -928,6 +930,11 @@
    "ch06-balance-reading#5",
    "ch06-balance-reading#6",
    "physics.g8.v1.u06.i601"
+  ],
+  "6.1.7": [
+   "physics.g8.v1.u06.i854",
+   "physics.g8.v1.u06.i855",
+   "physics.g8.v1.u06.i856"
   ],
   "6.1.8": [
    "physics.g8.v1.u06.i861"
@@ -951,6 +958,11 @@
    "physics.g8.v1.u06.i614",
    "ch06-density-application#1"
   ],
+  "6.2.4": [
+   "ch06-density-application#4",
+   "physics.g8.v1.u06.i852",
+   "physics.g8.v1.u06.i853"
+  ],
   "6.2.5": [
    "physics.g8.v1.u06.i604",
    "physics.g8.v1.u06.i607",
@@ -966,6 +978,9 @@
    "physics.g8.v1.u06.i723",
    "ch06-density-application#5",
    "ch06-density-application#7"
+  ],
+  "6.2.7": [
+   "physics.g8.v1.u06.i858"
   ],
   "6.3.1": [
    "physics.g8.v1.u06.i613",
@@ -988,6 +1003,9 @@
    "physics.g8.v1.u06.i605",
    "physics.g8.v1.u06.i914",
    "physics.g8.v1.u06.i741"
+  ],
+  "6.3.5": [
+   "physics.g8.v1.u06.i866"
   ],
   "6.4.1": [
    "ch06-density-application#1",

@@ -1033,10 +1033,9 @@
               },
               "questions": [
                 "physics.g8.v1.u02.i911",
-                "physics.g8.v1.u02.i912",
-                "physics.g8.v1.u02.i808"
+                "physics.g8.v1.u02.i912"
               ],
-              "questionCount": 3
+              "questionCount": 2
             },
             {
               "ref": "2.2.7",
@@ -2717,7 +2716,7 @@
               },
               "questions": [
                 "ch04-application#14",
-                "physics.g8.v1.u04.i703"
+                "physics.g8.v1.u04.b702"
               ],
               "questionCount": 2
             },
