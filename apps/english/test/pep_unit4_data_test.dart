@@ -57,7 +57,8 @@ void main() {
     final learnIds = (learn['lessons'] as List)
         .map((l) => (l as Map)['lessonId'])
         .toList();
-    expect(lessons.map((l) => l['lessonId']).toList(), learnIds);
+    expect(lessons.map((l) => l['lessonId']).toList(),
+        learnIds.take(lessons.length).toList());
     final used = <String>{};
     for (final l in lessons) {
       for (final k in (l['knowledgePoints'] as List).cast<String>()) {

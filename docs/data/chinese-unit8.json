@@ -1091,6 +1091,28 @@
           "焚"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "sfx40",
+        "lesson": 25,
+        "sentence": "选出正确的字：不小心划破了手，流了一点___。",
+        "options": [
+          "皿",
+          "盟",
+          "血"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx41",
+        "lesson": 25,
+        "sentence": "选出正确的字：赛场上，两队都想___取胜利。",
+        "options": [
+          "奋",
+          "夺",
+          "夸"
+        ],
+        "answerIndex": 1
       }
     ]
   },
