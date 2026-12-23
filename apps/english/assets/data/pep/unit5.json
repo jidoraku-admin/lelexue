@@ -31,51 +31,63 @@
   "words": [
     {
       "en": "red",
-      "zh": "红色"
+      "zh": "红色",
+      "page": 52
     },
     {
       "en": "yellow",
-      "zh": "黄色"
+      "zh": "黄色",
+      "page": 53
     },
     {
       "en": "green",
-      "zh": "绿色"
+      "zh": "绿色",
+      "page": 52
     },
     {
       "en": "colour",
-      "zh": "颜色"
+      "zh": "颜色",
+      "page": 52
     },
     {
       "en": "make",
-      "zh": "混合成；做"
+      "zh": "混合成；做",
+      "page": 52
     },
     {
       "en": "blue",
-      "zh": "蓝色"
+      "zh": "蓝色",
+      "page": 52
     },
     {
       "en": "black",
-      "zh": "黑色"
+      "zh": "黑色",
+      "page": 56
     },
     {
       "en": "white",
-      "zh": "白色"
+      "zh": "白色",
+      "page": 56
     },
     {
       "en": "orange",
-      "zh": "橙红色"
+      "zh": "橙红色",
+      "page": 52
     },
     {
       "en": "pink",
-      "zh": "粉色"
+      "zh": "粉色",
+      "page": 55
     },
     {
       "en": "purple",
-      "zh": "紫色"
+      "zh": "紫色",
+      "page": 52
     },
     {
       "en": "brown",
-      "zh": "棕色"
+      "zh": "棕色",
+      "page": 53
     },
     {
       "en": "like",
