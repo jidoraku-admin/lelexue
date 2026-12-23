@@ -411,7 +411,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题，不属于框架），对应 §6B 第 2 步「句中运用」（《花的学校》）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 2 课生字组成的词。 CH-98：另补第 1 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。",
+    "note": "句中选词填空（学科内静态题，不属于框架），对应 §6B 第 2 步「句中运用」（《花的学校》）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 2 课生字组成的词。 CH-98：另补第 1 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补词语表词选词填空 20 题（id 以 sfw 开头），使第 1、2 课词语表词每词至少 2 道练。",
     "questions": [
       {
         "id": "sf1",
@@ -784,6 +784,226 @@
           "励",
           "厉",
           "历"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw1",
+        "lesson": 1,
+        "sentence": "每天早上，同学们背着书包走进___。",
+        "options": [
+          "学校",
+          "山坡",
+          "声音"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw2",
+        "lesson": 1,
+        "sentence": "我们的___里有操场、教室和图书馆。",
+        "options": [
+          "热闹",
+          "学校",
+          "古老"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw3",
+        "lesson": 1,
+        "sentence": "语文老师让我们在家预习新的___。",
+        "options": [
+          "学校",
+          "枝干",
+          "课文"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw4",
+        "lesson": 1,
+        "sentence": "这篇___写得很生动，我读了两遍。",
+        "options": [
+          "课文",
+          "山坡",
+          "粗壮"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw5",
+        "lesson": 1,
+        "sentence": "安静的夜里，远处传来了清脆的___。",
+        "options": [
+          "枝干",
+          "声音",
+          "山坡"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw6",
+        "lesson": 1,
+        "sentence": "他的___很好听，唱起歌来大家都爱听。",
+        "options": [
+          "古老",
+          "学校",
+          "声音"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw7",
+        "lesson": 1,
+        "sentence": "这座___的石桥已经有几百年历史了。",
+        "options": [
+          "古老",
+          "热闹",
+          "洁白"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw8",
+        "lesson": 1,
+        "sentence": "爷爷给我们讲了一个很___的传说。",
+        "options": [
+          "粗壮",
+          "古老",
+          "洁白"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw9",
+        "lesson": 1,
+        "sentence": "大风吹来，树的___轻轻摇晃起来。",
+        "options": [
+          "课文",
+          "声音",
+          "枝干"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw10",
+        "lesson": 1,
+        "sentence": "冬天，树叶落光了，只剩下光秃秃的___。",
+        "options": [
+          "枝干",
+          "学校",
+          "热闹"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw11",
+        "lesson": 1,
+        "sentence": "雪后的原野一片___，像铺了一层棉被。",
+        "options": [
+          "热闹",
+          "洁白",
+          "古老"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw12",
+        "lesson": 2,
+        "sentence": "午后下了一场___，空气一下子凉爽了。",
+        "options": [
+          "风笛",
+          "功课",
+          "阵雨"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw13",
+        "lesson": 2,
+        "sentence": "乌云飘过来，一场___说下就下。",
+        "options": [
+          "阵雨",
+          "放学",
+          "老师"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw14",
+        "lesson": 2,
+        "sentence": "我___这道题有点难，想请老师讲一讲。",
+        "options": [
+          "湿润",
+          "觉得",
+          "狂欢"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw15",
+        "lesson": 2,
+        "sentence": "他___今天的天气很舒服，就出去散步了。",
+        "options": [
+          "风笛",
+          "轰响",
+          "觉得"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw16",
+        "lesson": 2,
+        "sentence": "到了___的时间，同学们背起书包回家了。",
+        "options": [
+          "放学",
+          "风笛",
+          "狂欢"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw17",
+        "lesson": 2,
+        "sentence": "铃声一响就___了，同学们排队走出校门。",
+        "options": [
+          "阵雨",
+          "放学",
+          "湿润"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw18",
+        "lesson": 2,
+        "sentence": "上课了，___在黑板上写下了今天要学的生字。",
+        "options": [
+          "阵雨",
+          "风笛",
+          "老师"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw19",
+        "lesson": 2,
+        "sentence": "我们都很尊敬教我们语文的___。",
+        "options": [
+          "老师",
+          "功课",
+          "湿润"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw20",
+        "lesson": 2,
+        "sentence": "节日的夜晚，广场上的人们尽情地___。",
+        "options": [
+          "觉得",
+          "狂欢",
+          "放学"
         ],
         "answerIndex": 1
       }
