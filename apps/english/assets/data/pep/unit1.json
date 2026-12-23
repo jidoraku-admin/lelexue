@@ -35,18 +35,6 @@
  ],
  "words": [
   {
-   "en": "hello",
-   "zh": "你好"
-  },
-  {
-   "en": "hi",
-   "zh": "嗨；你好"
-  },
-  {
-   "en": "bye",
-   "zh": "再见"
-  },
-  {
    "en": "smile",
    "zh": "微笑",
    "page": 8
@@ -143,9 +131,13 @@
     "english.g3.pep.u01.k002"
    ],
    "words": [
-    "hello",
-    "hi",
-    "bye"
+    "name",
+    "nice",
+    "ear",
+    "hand",
+    "eye",
+    "mouth",
+    "arm"
    ]
   },
   {
@@ -156,8 +148,10 @@
     "english.g3.pep.u01.k003"
    ],
    "words": [
-    "hello",
-    "hi"
+    "can",
+    "say",
+    "friend",
+    "good"
    ]
   },
   {
