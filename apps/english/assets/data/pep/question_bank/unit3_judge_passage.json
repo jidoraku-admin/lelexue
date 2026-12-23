@@ -56,7 +56,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Sarah: Look! It's an elephant.\nBen: It's big!\n他们看到了什么？"
+    "text": "Sarah: Look! It's an elephant.\nWu Binbin: It's big!\n他们看到了什么？"
    },
    "options": [
     {
@@ -98,7 +98,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Sarah: Do you have a pet?\nBen: Yes, I do. I have a fish.\nBen 有什么宠物？"
+    "text": "Sarah: Do you have a pet?\nWu Binbin: Yes, I do. I have a fish.\nWu Binbin 有什么宠物？"
    },
    "options": [
     {
@@ -182,7 +182,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Sarah: I like tigers.\nBen: I like lions.\nTom: I have a fox.\n谁养了狐狸？"
+    "text": "Sarah: I like tigers.\nWu Binbin: I like lions.\nTom: I have a fox.\n谁养了狐狸？"
    },
    "options": [
     {
