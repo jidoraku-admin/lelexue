@@ -750,7 +750,11 @@
        "terms": [
         "I have"
        ],
-       "study": {},
+       "study": {
+        "I have": [
+         "u2-b"
+        ]
+       },
        "practice": {
         "I have": [
          "english.g3.pep.u02.ch001",
@@ -758,7 +762,7 @@
          "english.g3.pep.u02.ch011"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       },
       {
        "id": "en.g3a.u02.b.start-to-read",
@@ -1665,7 +1669,8 @@
          "u4-b"
         ],
         "them": [
-         "u4-b"
+         "u4-b",
+         "u4-c"
         ]
        },
        "practice": {
@@ -1749,21 +1754,25 @@
        ],
        "study": {
         "give us": [
-         "u4-b"
+         "u4-b",
+         "u4-c"
         ],
         "Plants can give": [
-         "u4-b"
+         "u4-b",
+         "u4-c"
         ]
        },
        "practice": {
         "give us": [
-         "english.g3.pep.u04.ch022"
+         "english.g3.pep.u04.ch022",
+         "english.g3.pep.u04.ch023"
         ],
         "Plants can give": [
-         "english.g3.pep.u04.ch022"
+         "english.g3.pep.u04.ch022",
+         "english.g3.pep.u04.ch023"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       }
      ]
     },
