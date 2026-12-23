@@ -38,7 +38,7 @@
   },
   {
    "simId": "ch02_noise",
-   "pageKind": "static_note",
+   "pageKind": "ch02_noise",
    "dataFile": "-",
    "placeholder": false,
    "hintKey": "ch02_noise"
