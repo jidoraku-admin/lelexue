@@ -1,5 +1,5 @@
 {
- "source": "人教版（PEP，吴欣主编）三年级上册附录 2「Letters and sounds 语音歌谣」（p80–82）与附录 5「常用表达法」（p89–90）的知识点；只记歌谣对应的字母与首音、表达法的名称与句型，歌词、课文一律不抄，例词与题目为自编（0003/0012）；附录 6「字母表」（p91）只记 26 个字母的大小写与自编例词，不含课本原文",
+ "source": "人教版（PEP，吴欣主编）三年级上册附录 2「Letters and sounds 语音歌谣」（p80–82）与附录 5「常用表达法」（p89–90）的知识点；只记歌谣对应的字母与首音、表达法的名称与句型，歌词、课文一律不抄，例词与题目为自编（0003/0012）；附录 6「字母表」（p91）只记 26 个字母的大小写与自编例词，不含课本原文；Revision Being a good guest（p74–77）只记知识点名称与自编题，不含课本原文",
  "authored_by": "ai",
  "edition": "pep",
  "volume": "g3a",
@@ -593,6 +593,144 @@
    "lower": "z",
    "textbookPage": 91,
    "exampleWord": "zip"
+  }
+ ],
+ "revision": [
+  {
+   "revId": "r1",
+   "textbookPage": 74,
+   "title": "听并认身体部位",
+   "goal": "学完你能听到 arm、ear、eye、hand、mouth 时指出对应的身体部位。（自编，不抄课文）",
+   "points": [
+    "arm",
+    "ear",
+    "eye",
+    "hand",
+    "mouth"
+   ],
+   "practice": [
+    {
+     "stem": "听到 ear，应该指哪里？",
+     "options": [
+      "耳朵",
+      "嘴巴",
+      "手"
+     ],
+     "answer": 0,
+     "explain": "ear 是耳朵。"
+    },
+    {
+     "stem": "用来看东西的是：",
+     "options": [
+      "mouth",
+      "eye",
+      "arm"
+     ],
+     "answer": 1,
+     "explain": "eye 是眼睛，用来看。"
+    }
+   ]
+  },
+  {
+   "revId": "r2",
+   "textbookPage": 75,
+   "title": "看图回答：数量、颜色、怎么帮忙",
+   "goal": "学完你能看图用 How many ___? 问数量，用 What colour ___? 问颜色，并说出 We can ___. 的帮忙方式。（自编）",
+   "points": [
+    "How many ___?",
+    "What colour ___?",
+    "How can we help?",
+    "We can ___."
+   ],
+   "practice": [
+    {
+     "stem": "想问「有多少个？」，应该说：",
+     "options": [
+      "How many ___?",
+      "How old are you?",
+      "Do you like ___?"
+     ],
+     "answer": 0,
+     "explain": "How many ___? 用来问数量。"
+    },
+    {
+     "stem": "How can we help?（我们怎样帮忙？）可以回答：",
+     "options": [
+      "We can water the trees.",
+      "I'm six.",
+      "It's red."
+     ],
+     "answer": 0,
+     "explain": "We can ___. 说出帮忙的做法。"
+    }
+   ]
+  },
+  {
+   "revId": "r3",
+   "textbookPage": 76,
+   "title": "读并谈：Being a good guest",
+   "goal": "学完你能说出做客时的礼貌表达：打招呼、说谢谢、说再见。（chant 不抄原文，用自编提示）",
+   "points": [
+    "Hello!",
+    "Thank you.",
+    "Goodbye!"
+   ],
+   "practice": [
+    {
+     "stem": "别人给你东西，你应该说：",
+     "options": [
+      "Thank you.",
+      "Goodbye!",
+      "How many?"
+     ],
+     "answer": 0,
+     "explain": "收到东西说 Thank you.（谢谢）。"
+    },
+    {
+     "stem": "到别人家做客，见面先说：",
+     "options": [
+      "Hello!",
+      "Goodbye!",
+      "Oh no!"
+     ],
+     "answer": 0,
+     "explain": "见面先问好：Hello!"
+    }
+   ]
+  },
+  {
+   "revId": "r4",
+   "textbookPage": 77,
+   "title": "Knock! Knock!：敲门、问好、道谢、告别",
+   "goal": "学完你能按顺序用 Hello!、Thank you.、Goodbye! 完成一次礼貌做客。Goodbye 只在本页出现。（自编）",
+   "points": [
+    "Knock! Knock!",
+    "Hello!",
+    "Thank you.",
+    "Goodbye!"
+   ],
+   "practice": [
+    {
+     "stem": "离开朋友家时，应该说：",
+     "options": [
+      "Goodbye!",
+      "Hello!",
+      "Thank you."
+     ],
+     "answer": 0,
+     "explain": "Goodbye! 是再见。"
+    },
+    {
+     "stem": "做客的正确顺序是：",
+     "options": [
+      "Hello! → Thank you. → Goodbye!",
+      "Goodbye! → Hello! → Thank you.",
+      "Thank you. → Goodbye! → Hello!"
+     ],
+     "answer": 0,
+     "explain": "先问好，再道谢，最后告别。"
+    }
+   ]
   }
  ]
 }
