@@ -1,3 +1,5 @@
+import '../../content/option_shuffle.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -43,9 +45,10 @@ class _RecipePageState extends State<RecipePage> {
 
   List<String> _options(RecipeStep s, int index) {
     final all = [...s.wrongs, if (_tier == RecipeTier.advanced) s.distractor];
-    // 正确项位置随步骤轮换，避免总在第一个。
-    all.insert(index % (all.length + 1), s.correct);
-    return all;
+    // 正确项位置按步骤 id 种子洗牌，避免总在固定位置。
+    all.add(s.correct);
+    final sh = shuffleOptions(s.id, all, all.length - 1);
+    return sh.options;
   }
 
   Future<void> _pick(RecipeStep s, String option) async {

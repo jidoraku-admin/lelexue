@@ -7,10 +7,12 @@ import 'package:shared/story_film/story_film.dart';
 import 'package:shared/story_film/story_film_widgets.dart';
 
 // C-IN-28：单元页「看故事」入口。
-const _withFilm = '{"units":[{"unit":1,"title":"t","questionSets":[],'
+const _withFilm =
+    '{"units":[{"unit":1,"title":"t","questionSets":[],'
     '"storyFilm":{"id":"c1","title":"氧气的故事","url":"https://x.test/c1.mp4",'
     '"durationSec":60}}]}';
-const _badFilm = '{"units":[{"unit":1,"title":"t","questionSets":[],'
+const _badFilm =
+    '{"units":[{"unit":1,"title":"t","questionSets":[],'
     '"storyFilm":{"id":"c1"}}]}';
 const _noFilm = '{"units":[{"unit":1,"title":"t","questionSets":[]}]}';
 
@@ -53,16 +55,16 @@ const _film = StoryFilm(
 );
 
 Widget _host(Widget Function(BuildContext) page) => MaterialApp(
-      home: Builder(
-        builder: (ctx) => Scaffold(
-          body: TextButton(
-            onPressed: () => Navigator.of(ctx)
-                .push(MaterialPageRoute(builder: (c) => page(c))),
-            child: const Text('go'),
-          ),
-        ),
+  home: Builder(
+    builder: (ctx) => Scaffold(
+      body: TextButton(
+        onPressed: () =>
+            Navigator.of(ctx).push(MaterialPageRoute(builder: (c) => page(c))),
+        child: const Text('go'),
       ),
-    );
+    ),
+  ),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -76,13 +78,16 @@ void main() {
 
   test('现有清单不含片子时卡片不显示', () async {
     final m = await loadUnitManifest(rootBundle);
-    expect(m.every((u) => u.storyFilm == null || u.storyFilm!.id.isNotEmpty),
-        isTrue);
+    expect(
+      m.every((u) => u.storyFilm == null || u.storyFilm!.id.isNotEmpty),
+      isTrue,
+    );
   });
 
   testWidgets('卡片：没有片子不占位', (tester) async {
-    await tester.pumpWidget(MaterialApp(
-        home: StoryFilmCard(film: null, onOpen: () {})));
+    await tester.pumpWidget(
+      MaterialApp(home: StoryFilmCard(film: null, onOpen: () {})),
+    );
     expect(find.text('看故事'), findsNothing);
   });
 

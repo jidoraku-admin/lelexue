@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'option_shuffle.dart';
+
 /// 第 2–7 单元新实验交互的数据模型（CX-01，设计稿 docs/product/chemistry-experiments-u2-u7.md §2）。
 /// 三类学科内交互：现象预测、变量控制、找错。题面一律数据化（0024）。
 
@@ -46,13 +48,15 @@ class PredictionExperiment {
     if (safety != null && safety is! String) {
       throw const FormatException('safety 必须是字符串');
     }
+    final id = _str(m, 'id');
+    final sh = shuffleOptions(id, options, answer);
     return PredictionExperiment(
-      id: _str(m, 'id'),
+      id: id,
       unit: _str(m, 'unit'),
       safety: (safety as String?) ?? '',
       setup: _str(m, 'setup'),
-      options: options,
-      answerIndex: answer,
+      options: sh.options,
+      answerIndex: sh.answerIndex,
       explain: _str(m, 'explain'),
       phenomenonKey: _str(m, 'phenomenonKey'),
       source: _str(m, 'source'),
@@ -248,13 +252,15 @@ class ChoiceExperiment {
         answer >= options.length) {
       throw const FormatException('answer 必须是 options 的下标，且选项不少于 2 个');
     }
+    final id = _str(m, 'id');
+    final sh = shuffleOptions(id, options, answer);
     return ChoiceExperiment(
-      id: _str(m, 'id'),
+      id: id,
       unit: _str(m, 'unit'),
       safety: (m['safety'] as String?) ?? '',
       question: _str(m, 'question'),
-      options: options,
-      answerIndex: answer,
+      options: sh.options,
+      answerIndex: sh.answerIndex,
       explain: _str(m, 'explain'),
       source: _str(m, 'source'),
     );
