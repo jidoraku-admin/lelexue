@@ -2990,7 +2990,7 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "3 位同学互相下一盘棋（每两人下一盘），一共几盘？"
+        "text": "班级象棋赛，3 名同学每两人比一场，一共几场？"
       },
       "options": [
         {
