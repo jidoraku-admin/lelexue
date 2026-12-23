@@ -19,8 +19,9 @@ void main() {
   };
 
   test('册功力预算相等：Σ unitGains + finishBonus == finishSegments × 童生每段功力 100', () {
-    final v = (_load('rank-ladder.volumes.json')['volumes'] as List).single
-        as Map<String, dynamic>;
+    final v =
+        (_load('rank-ladder.volumes.json')['volumes'] as List).single
+            as Map<String, dynamic>;
     final gains = (v['unitGains'] as Map).values.cast<int>();
     expect(gains.every((g) => g >= 0), isTrue);
     expect(v['finishBonus'] as int, greaterThanOrEqualTo(0));
@@ -59,7 +60,8 @@ void main() {
     // 八个单元各有一页，且知识点与考场规则的单元知识点一致（去掉共通的 k150/k200）。
     final pages = c['pages'] as List;
     expect(pages, hasLength(8));
-    final unitKps = (_load('exam-rules.json')['unitExam'] as Map)['unitKps'] as Map;
+    final unitKps =
+        (_load('exam-rules.json')['unitExam'] as Map)['unitKps'] as Map;
     for (final p in pages) {
       final id = (p as Map)['unitId'] as String;
       final expected = (unitKps[id] as List)
@@ -76,7 +78,11 @@ void main() {
     ]) {
       final t = File('$testVolumeDir/growth/$f').readAsStringSync();
       for (final k in [
-        '"realName"', '"photo"', '"avatarUrl"', '"phone"', '"birthday"',
+        '"realName"',
+        '"photo"',
+        '"avatarUrl"',
+        '"phone"',
+        '"birthday"',
         '"school"',
       ]) {
         expect(t.contains(k), isFalse, reason: '$f 含 $k');

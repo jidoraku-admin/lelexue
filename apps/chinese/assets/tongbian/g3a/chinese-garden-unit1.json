@@ -1,5 +1,5 @@
 {
- "source": "CH-101 第 1 单元语文园地各栏、习作、口语交际的自测题（题为语文对话原创，只考任务要求与方法，不含课文原文，0003、0012；不收集作文、不做 AI 批改，0039 裁-6）；依据 docs/planning/textbook-alignment/coverage-recount-2026-12-23/chinese.md 2.3。",
+ "source": "CH-101 第 1 单元语文园地各栏、习作、口语交际的自测题（题为语文对话原创，只考任务要求与方法，不含课文原文，0003、0012；不收集作文、不做 AI 批改，0039 裁-6）；依据 docs/planning/textbook-alignment/coverage-recount-2026-12-23/chinese.md 2.3。 CH-106 补栏练：识字加油站、多音字、近义词替换、日积月累等缺题栏各补题。",
  "authored_by": "ai",
  "item": "CH-101",
  "groups": [
@@ -155,6 +155,64 @@
       "背诵课文"
      ],
      "answer": "图片或实物"
+    }
+   ]
+  },
+  {
+   "id": "garden1-fresh",
+   "unit": 1,
+   "page": "P11–12",
+   "point": "园地一·梳理交流",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden1-fresh-1",
+     "q": "交流「有新鲜感的词句」时，哪种最合适？",
+     "options": [
+      "每课都有的",
+      "最短的",
+      "读起来眼前一亮、平时少见的"
+     ],
+     "answer": "读起来眼前一亮、平时少见的"
+    },
+    {
+     "id": "garden1-fresh-2",
+     "q": "找到有新鲜感的词句后，还应该？",
+     "options": [
+      "不用说理由",
+      "说说它新在哪里、好在哪里",
+      "立刻抄十遍"
+     ],
+     "answer": "说说它新在哪里、好在哪里"
+    }
+   ]
+  },
+  {
+   "id": "garden1-riji",
+   "unit": 1,
+   "page": "P11–12",
+   "point": "园地一·日积月累",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden1-riji-1",
+     "q": "园地一「日积月累」登记的古诗是哪一首？",
+     "options": [
+      "《舟夜书所见》",
+      "《采莲曲》",
+      "《所见》"
+     ],
+     "answer": "《所见》"
+    },
+    {
+     "id": "garden1-riji-2",
+     "q": "积累古诗时，最好怎样做？",
+     "options": [
+      "只背最后一句",
+      "读准、理解大意后再背",
+      "只看不读"
+     ],
+     "answer": "读准、理解大意后再背"
     }
    ]
   }

@@ -12,10 +12,8 @@ void main() {
     for (var u = 1; u <= 8; u++)
       ...parseTextbookPointItems(
         jsonDecode(
-              File('$testVolumeDir/chinese-garden-unit$u.json')
-                  .readAsStringSync(),
-            )
-            as Map<String, dynamic>,
+          File('$testVolumeDir/chinese-garden-unit$u.json').readAsStringSync(),
+        ) as Map<String, dynamic>,
       ),
   ];
 

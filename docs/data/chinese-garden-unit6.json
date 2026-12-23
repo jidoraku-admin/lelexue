@@ -1,5 +1,5 @@
 {
- "source": "CH-101 第 6 单元语文园地各栏、习作、口语交际的自测题（题为语文对话原创，只考任务要求与方法，不含课文原文，0003、0012；不收集作文、不做 AI 批改，0039 裁-6）；依据 docs/planning/textbook-alignment/coverage-recount-2026-12-23/chinese.md 2.3。",
+ "source": "CH-101 第 6 单元语文园地各栏、习作、口语交际的自测题（题为语文对话原创，只考任务要求与方法，不含课文原文，0003、0012；不收集作文、不做 AI 批改，0039 裁-6）；依据 docs/planning/textbook-alignment/coverage-recount-2026-12-23/chinese.md 2.3。 CH-106 补栏练：识字加油站、多音字、近义词替换、日积月累等缺题栏各补题。",
  "authored_by": "ai",
  "item": "CH-101",
  "groups": [
@@ -155,6 +155,35 @@
       "不写景物"
      ],
      "answer": "写出颜色、形状、声音等具体感受"
+    }
+   ]
+  },
+  {
+   "id": "garden6-riji",
+   "unit": 6,
+   "page": "P81–82",
+   "point": "园地六·日积月累",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden6-riji-1",
+     "q": "园地六「日积月累」登记的古诗是哪一首？",
+     "options": [
+      "《早发白帝城》",
+      "《采莲曲》",
+      "《所见》"
+     ],
+     "answer": "《早发白帝城》"
+    },
+    {
+     "id": "garden6-riji-2",
+     "q": "读古诗时，怎样帮助理解？",
+     "options": [
+      "只数字数",
+      "只看最后一个字",
+      "联系题目、注释和画面想大意"
+     ],
+     "answer": "联系题目、注释和画面想大意"
     }
    ]
   }

@@ -172,7 +172,9 @@ void main() {
     testWidgets('点词卡后句子文本更新；确认判对；无计时控件', (tester) async {
       final got = <GameAnswer>[];
       await tester.pumpWidget(
-        MaterialApp(home: WordTilePage(items: _synthetic(), onAnswer: got.add)),
+        MaterialApp(
+          home: WordTilePage(items: _synthetic(), onAnswer: got.add),
+        ),
       );
       expect(find.textContaining('秒'), findsNothing);
       expect(find.text('他___地跑'), findsOneWidget);
@@ -192,7 +194,9 @@ void main() {
     testWidgets('拖放：把词卡拖进空里句子更新；错答出讲解卡', (tester) async {
       final got = <GameAnswer>[];
       await tester.pumpWidget(
-        MaterialApp(home: WordTilePage(items: _synthetic(), onAnswer: got.add)),
+        MaterialApp(
+          home: WordTilePage(items: _synthetic(), onAnswer: got.add),
+        ),
       );
       await tester.drag(
         find.byKey(const ValueKey('wt-word-高兴')),
