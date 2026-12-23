@@ -667,6 +667,162 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u04.ch018",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "做纸花园 Project 时，可以用彩纸剪出哪一组？"
+   },
+   "options": [
+    {
+     "text": "dog、cat、bird"
+    },
+    {
+     "text": "pen、book、bag"
+    },
+    {
+     "text": "flower、tree、grass"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "纸花园要剪 flower、tree、grass，再画 sun 和 water。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 学页 u4-d（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u04.ch019",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "纸花园做好后，介绍时可以说哪一句？"
+   },
+   "options": [
+    {
+     "text": "This is my paper garden."
+    },
+    {
+     "text": "How are you?"
+    },
+    {
+     "text": "Is this your aunt?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "介绍作品用 This is my paper garden."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 学页 u4-d（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u04.ch020",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Self-check 是做什么的？"
+   },
+   "options": [
+    {
+     "text": "比谁跑得快"
+    },
+    {
+     "text": "检查自己有没有学会本单元"
+    },
+    {
+     "text": "给别人打分"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Self-check 是自己检查学会了没有，会的就画星。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 学页 u4-d（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u04.ch021",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Self-check 里，下面哪一句是要检查的？"
+   },
+   "options": [
+    {
+     "text": "I have a big family."
+    },
+    {
+     "text": "Plants need air, water and sun."
+    },
+    {
+     "text": "Wave your hand."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "本单元要会说 Plants need air, water and sun."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 学页 u4-d（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }
