@@ -28,6 +28,8 @@ void main() {
       'angle',
       'findAngle',
       'geometry',
+      'fractionOps',
+      'pairing',
       'fraction',
       'placeValue',
     };
@@ -41,7 +43,7 @@ void main() {
 
   test('目录里没有声明的步骤、挑战与开岛动画，单元就没有', () {
     final u7 = catalog.units.firstWhere((u) => u.unitNo == 7);
-    expect(u7.stepFiles, isEmpty);
+    expect(u7.stepFiles.keys, ['pairing']); // MA-72：只接入搭配树
     expect(u7.hasChallenge, isFalse);
     expect(u7.intro, isNull);
     expect(u7.viewpointConcepts, isFalse);
@@ -63,6 +65,8 @@ void main() {
     expect(having('findAngle'), {5}); // MA-72：生活里找角接入第 5 单元
     expect(having('geometry'), {5}); // MA-72：线的延伸接入第 5 单元
     expect(having('fraction'), {6});
+    expect(having('fractionOps'), {6}); // MA-72：分数条拼板接入第 6 单元
+    expect(having('pairing'), {7}); // MA-72：搭配树接入第 7 单元
     expect(having('placeValue'), {4});
   });
 }

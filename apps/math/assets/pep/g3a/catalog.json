@@ -482,7 +482,8 @@
         }
       ],
       "stepFiles": {
-        "fraction": "assets/pep/g3a/data/math-g3-unit06-build-items.json"
+        "fraction": "assets/pep/g3a/data/math-g3-unit06-build-items.json",
+        "fractionOps": "assets/pep/g3a/data/math-g3-unit06-fraction-ops-items.json"
       },
       "learnFile": "assets/pep/g3a/learn/unit06.json"
     },
@@ -557,6 +558,9 @@
           "opening": "视视：搭配和比赛场次，有序地数就不会漏！"
         }
       ],
+      "stepFiles": {
+        "pairing": "assets/pep/g3a/data/math-g3-unit07-pairing-items.json"
+      },
       "learnFile": "assets/pep/g3a/learn/unit07.json"
     }
   ]
