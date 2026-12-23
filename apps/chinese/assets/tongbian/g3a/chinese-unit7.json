@@ -33,6 +33,12 @@
         "lesson": 20
       },
       {
+        "id": "cz20-亦",
+        "char": "亦",
+        "pinyin": "yì",
+        "lesson": 20
+      },
+      {
         "id": "miao",
         "char": "妙",
         "pinyin": "miào",
@@ -57,6 +63,42 @@
         "lesson": 21
       },
       {
+        "id": "cz21-呢",
+        "char": "呢",
+        "pinyin": "ní",
+        "lesson": 21
+      },
+      {
+        "id": "cz21-喃",
+        "char": "喃",
+        "pinyin": "nán",
+        "lesson": 21
+      },
+      {
+        "id": "cz21-充",
+        "char": "充",
+        "pinyin": "chōng",
+        "lesson": 21
+      },
+      {
+        "id": "cz21-器",
+        "char": "器",
+        "pinyin": "qì",
+        "lesson": 21
+      },
+      {
+        "id": "cz21-汇",
+        "char": "汇",
+        "pinyin": "huì",
+        "lesson": 21
+      },
+      {
+        "id": "cz21-哩",
+        "char": "哩",
+        "pinyin": "lǐ",
+        "lesson": 21
+      },
+      {
         "id": "xuan",
         "char": "旋",
         "pinyin": "xuán",
@@ -66,6 +108,60 @@
         "id": "su",
         "char": "俗",
         "pinyin": "sú",
+        "lesson": 22
+      },
+      {
+        "id": "cz22-麻",
+        "char": "麻",
+        "pinyin": "má",
+        "lesson": 22
+      },
+      {
+        "id": "cz22-序",
+        "char": "序",
+        "pinyin": "xù",
+        "lesson": 22
+      },
+      {
+        "id": "cz22-贞",
+        "char": "贞",
+        "pinyin": "zhēn",
+        "lesson": 22
+      },
+      {
+        "id": "cz22-姿",
+        "char": "姿",
+        "pinyin": "zī",
+        "lesson": 22
+      },
+      {
+        "id": "cz22-笋",
+        "char": "笋",
+        "pinyin": "sǔn",
+        "lesson": 22
+      },
+      {
+        "id": "cz22-超",
+        "char": "超",
+        "pinyin": "chāo",
+        "lesson": 22
+      },
+      {
+        "id": "cz22-凡",
+        "char": "凡",
+        "pinyin": "fán",
+        "lesson": 22
+      },
+      {
+        "id": "cz22-奥",
+        "char": "奥",
+        "pinyin": "ào",
+        "lesson": 22
+      },
+      {
+        "id": "cz22-秘",
+        "char": "秘",
+        "pinyin": "mì",
         "lesson": 22
       }
     ]
