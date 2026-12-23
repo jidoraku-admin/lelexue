@@ -9,9 +9,9 @@
     "points": 191,
     "main": 148,
     "ext": 43,
-    "covered": 178,
-    "gaps": 13,
-    "covered_main": 139,
+    "covered": 179,
+    "gaps": 12,
+    "covered_main": 140,
     "covered_ext": 39
   },
   "outOfScope": [
@@ -1590,19 +1590,31 @@
                 "ch02-sound-application#31"
               ],
               "questionCount": 4
-            }
-          ],
-          "gaps": [
+            },
             {
               "ref": "2.5.4",
               "name": "展示评价：隔音性能、空间占用、材料易得/安全/环保；改进",
               "pages": "54",
               "pdfPages": "61",
-              "fixRow": "PH-IN-59",
-              "reason": "学页无对应内容",
-              "kind": "主线"
+              "learn": {
+                "lessonId": "ch02-l5",
+                "keyPoints": [
+                  3,
+                  4
+                ],
+                "screens": [
+                  2,
+                  4
+                ]
+              },
+              "questions": [
+                "ch02-sound-application#29",
+                "ch02-sound-application#31"
+              ],
+              "questionCount": 2
             }
           ],
+          "gaps": [],
           "extension": []
         }
       ]
