@@ -2760,14 +2760,12 @@
                 ]
               },
               "questions": [
-                "ch04-application#12",
                 "physics.g8.v1.u04.i806",
                 "physics.g8.v1.u04.i807",
                 "physics.g8.v1.u04.i812",
-                "physics.g8.v1.u04.i818",
                 "physics.g8.v1.u04.i915"
               ],
-              "questionCount": 6
+              "questionCount": 4
             },
             {
               "ref": "4.1.2",
@@ -2787,14 +2785,12 @@
                 ]
               },
               "questions": [
-                "ch04-application#1",
-                "ch04-application#5",
-                "ch04-application#14",
-                "ch04-application#17",
                 "physics.g8.v1.u04.i701",
-                "physics.g8.v1.u04.i702"
+                "physics.g8.v1.u04.i702",
+                "physics.g8.v1.u04.i912",
+                "physics.g8.v1.u04.i703"
               ],
-              "questionCount": 17
+              "questionCount": 4
             },
             {
               "ref": "4.1.3",
@@ -2819,14 +2815,10 @@
                 ]
               },
               "questions": [
-                "ch04-application#1",
-                "ch04-application#2",
-                "ch04-application#4",
-                "ch04-application#7",
                 "ch04-application#12",
                 "ch04-application#13"
               ],
-              "questionCount": 25
+              "questionCount": 2
             },
             {
               "ref": "4.1.4",
@@ -2841,9 +2833,10 @@
                 ]
               },
               "questions": [
-                "physics.g8.v1.u04.i912"
+                "physics.g8.v1.u04.i912",
+                "physics.g8.v1.u04.i703"
               ],
-              "questionCount": 1,
+              "questionCount": 2,
               "kind": "extension"
             },
             {
@@ -2886,13 +2879,9 @@
               },
               "questions": [
                 "ch04-application#14",
-                "physics.g8.v1.u04.i702",
-                "physics.g8.v1.u04.i709",
-                "physics.g8.v1.u04.i703",
-                "physics.g8.v1.u04.i715",
-                "physics.g8.v1.u04.i823"
+                "physics.g8.v1.u04.i703"
               ],
-              "questionCount": 6
+              "questionCount": 2
             },
             {
               "ref": "4.1.7",
@@ -2910,13 +2899,11 @@
                 ]
               },
               "questions": [
-                "ch04-application#20",
-                "physics.g8.v1.u04.i807",
                 "physics.g8.v1.u04.i808",
                 "physics.g8.v1.u04.i809",
-                "physics.g8.v1.u04.i824"
+                "physics.g8.v1.u04.i810"
               ],
-              "questionCount": 5
+              "questionCount": 3
             },
             {
               "ref": "4.1.8",
@@ -2969,14 +2956,10 @@
                 ]
               },
               "questions": [
-                "ch04-application#2",
-                "ch04-application#15",
-                "ch04-application#17",
-                "physics.g8.v1.u04.i802",
-                "ch04-observation-reflection#3",
-                "ch04-observation-reflection#4"
+                "physics.g8.v1.u04.i811",
+                "physics.g8.v1.u04.i812"
               ],
-              "questionCount": 16
+              "questionCount": 2
             },
             {
               "ref": "4.2.2",
@@ -3021,14 +3004,11 @@
                 ]
               },
               "questions": [
+                "ch04-observation-reflection#5",
                 "ch04-application#2",
-                "ch04-application#6",
-                "ch04-application#7",
-                "ch04-application#12",
-                "ch04-application#15",
-                "ch04-application#16"
+                "ch04-application#7"
               ],
-              "questionCount": 24
+              "questionCount": 3
             },
             {
               "ref": "4.2.4",
@@ -3046,14 +3026,13 @@
                 ]
               },
               "questions": [
-                "ch04-application#6",
-                "ch04-application#7",
-                "ch04-application#16",
-                "physics.g8.v1.u04.i703",
+                "physics.g8.v1.u04.i705",
                 "physics.g8.v1.u04.i704",
-                "ch04-observation-reflection#1"
+                "ch04-observation-reflection#2",
+                "ch04-observation-reflection#4",
+                "physics.g8.v1.u04.i706"
               ],
-              "questionCount": 10
+              "questionCount": 5
             },
             {
               "ref": "4.2.5",
@@ -3148,14 +3127,11 @@
                 ]
               },
               "questions": [
-                "ch04-application#1",
-                "ch04-application#2",
-                "ch04-application#3",
-                "ch04-application#4",
-                "ch04-application#5",
-                "ch04-application#6"
+                "ch04-observation-mirror-image#1",
+                "ch04-observation-mirror-image#2",
+                "ch04-observation-mirror-image#5"
               ],
-              "questionCount": 28
+              "questionCount": 3
             },
             {
               "ref": "4.3.2",
@@ -3174,14 +3150,13 @@
                 ]
               },
               "questions": [
-                "ch04-application#3",
-                "ch04-application#4",
                 "ch04-application#9",
                 "ch04-application#10",
                 "ch04-application#11",
-                "physics.g8.v1.u04.i705"
+                "physics.g8.v1.u04.i707",
+                "ch04-observation-mirror-image#2"
               ],
-              "questionCount": 17
+              "questionCount": 5
             },
             {
               "ref": "4.3.3",
@@ -3199,14 +3174,11 @@
                 ]
               },
               "questions": [
-                "ch04-application#4",
-                "ch04-application#16",
-                "ch04-application#20",
-                "physics.g8.v1.u04.i706",
                 "ch04-observation-mirror-image#3",
+                "ch04-application#4",
                 "physics.g8.v1.u04.i708"
               ],
-              "questionCount": 7
+              "questionCount": 3
             },
             {
               "ref": "4.3.4",
@@ -3221,9 +3193,9 @@
                 ]
               },
               "questions": [
-                "ch04-application#1",
                 "physics.g8.v1.u04.i819",
-                "physics.g8.v1.u04.i820"
+                "physics.g8.v1.u04.i820",
+                "ch04-application#1"
               ],
               "questionCount": 3,
               "kind": "extension"
@@ -3275,14 +3247,11 @@
                 ]
               },
               "questions": [
-                "ch04-application#1",
                 "ch04-application#5",
-                "ch04-application#8",
-                "ch04-application#14",
-                "ch04-application#19",
-                "ch04-application#20"
+                "physics.g8.v1.u04.i711",
+                "physics.g8.v1.u04.i804"
               ],
-              "questionCount": 19
+              "questionCount": 3
             },
             {
               "ref": "4.4.2",
@@ -3301,14 +3270,11 @@
                 ]
               },
               "questions": [
-                "ch04-application#7",
-                "ch04-application#12",
-                "ch04-application#15",
-                "ch04-application#18",
                 "ch04-application#19",
-                "physics.g8.v1.u04.i703"
+                "physics.g8.v1.u04.i920",
+                "physics.g8.v1.u04.i710"
               ],
-              "questionCount": 16
+              "questionCount": 3
             },
             {
               "ref": "4.4.3",
@@ -3327,14 +3293,11 @@
                 ]
               },
               "questions": [
-                "ch04-application#18",
+                "physics.g8.v1.u04.i710",
                 "ch04-application#19",
-                "ch04-application#20",
-                "physics.g8.v1.u04.i707",
-                "physics.g8.v1.u04.i708",
-                "physics.g8.v1.u04.i710"
+                "physics.g8.v1.u04.i711"
               ],
-              "questionCount": 6
+              "questionCount": 3
             },
             {
               "ref": "4.4.4",
@@ -3351,14 +3314,10 @@
                 ]
               },
               "questions": [
-                "ch04-application#6",
                 "ch04-application#18",
-                "ch04-application#19",
-                "physics.g8.v1.u04.i704",
-                "physics.g8.v1.u04.i802",
-                "ch04-observation-mirror-image#5"
+                "physics.g8.v1.u04.i712"
               ],
-              "questionCount": 11
+              "questionCount": 2
             },
             {
               "ref": "4.4.5",
@@ -3448,14 +3407,11 @@
                 ]
               },
               "questions": [
-                "ch04-application#1",
-                "ch04-application#8",
-                "physics.g8.v1.u04.i702",
-                "physics.g8.v1.u04.i709",
-                "physics.g8.v1.u04.i801",
-                "physics.g8.v1.u04.i804"
+                "ch04-dispersion-concept#1",
+                "ch04-dispersion-concept#2",
+                "physics.g8.v1.u04.i713"
               ],
-              "questionCount": 16
+              "questionCount": 3
             },
             {
               "ref": "4.5.2",
@@ -3474,13 +3430,11 @@
                 ]
               },
               "questions": [
-                "physics.g8.v1.u04.i702",
-                "physics.g8.v1.u04.i709",
                 "ch04-dispersion-concept#3",
-                "physics.g8.v1.u04.i713",
-                "physics.g8.v1.u04.i715"
+                "physics.g8.v1.u04.i715",
+                "ch04-dispersion-concept#1"
               ],
-              "questionCount": 5
+              "questionCount": 3
             },
             {
               "ref": "4.5.3",
@@ -3499,13 +3453,12 @@
                 ]
               },
               "questions": [
-                "physics.g8.v1.u04.i805",
-                "ch04-dispersion-concept#2",
                 "ch04-dispersion-concept#4",
                 "ch04-dispersion-concept#5",
-                "physics.g8.v1.u04.i714"
+                "physics.g8.v1.u04.i714",
+                "physics.g8.v1.u04.i805"
               ],
-              "questionCount": 5
+              "questionCount": 4
             },
             {
               "ref": "4.5.4",
@@ -3524,10 +3477,9 @@
               },
               "questions": [
                 "physics.g8.v1.u04.i813",
-                "physics.g8.v1.u04.i814",
-                "physics.g8.v1.u04.i815"
+                "physics.g8.v1.u04.i814"
               ],
-              "questionCount": 3
+              "questionCount": 2
             },
             {
               "ref": "4.5.5",
@@ -3545,11 +3497,10 @@
                 ]
               },
               "questions": [
-                "physics.g8.v1.u04.i813",
                 "physics.g8.v1.u04.i815",
                 "physics.g8.v1.u04.i816"
               ],
-              "questionCount": 3
+              "questionCount": 2
             }
           ],
           "gaps": [],
