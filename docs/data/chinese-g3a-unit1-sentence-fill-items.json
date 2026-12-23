@@ -27,10 +27,10 @@
           "text": "湿润"
         },
         {
-          "text": "荒凉"
+          "text": "粗壮"
         },
         {
-          "text": "轰隆"
+          "text": "洁白"
         }
       ],
       "answer": {
@@ -69,25 +69,25 @@
       },
       "options": [
         {
-          "text": "假期"
+          "text": "风笛"
         },
         {
-          "text": "罚站"
+          "text": "阵雨"
         },
         {
-          "text": "笛子"
+          "text": "课文"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 0
       },
       "params": {
         "lesson": 2,
         "hint": "读一读句子，想一想哪个词放进去最通顺。"
       },
       "explanation": {
-        "text": "这里应选「笛子」，句意才通顺。"
+        "text": "这里应选「风笛」，句意才通顺。"
       },
       "source": {
         "origin": "original",
@@ -245,17 +245,17 @@
       "itemType": "chinese.fill_word",
       "difficulty": 2,
       "stem": {
-        "text": "他把___高高举起，向大家打招呼。"
+        "text": "花香___来了一群蜜蜂，在花丛里忙个不停。"
       },
       "options": [
         {
-          "text": "手臂"
+          "text": "招引"
         },
         {
-          "text": "假期"
+          "text": "阵雨"
         },
         {
-          "text": "湿润"
+          "text": "风笛"
         }
       ],
       "answer": {
@@ -263,11 +263,11 @@
         "index": 0
       },
       "params": {
-        "lesson": 2,
+        "lesson": 1,
         "hint": "读一读句子，想一想哪个词放进去最通顺。"
       },
       "explanation": {
-        "text": "这里应选「手臂」，句意才通顺。"
+        "text": "这里应选「招引」，句意才通顺。"
       },
       "source": {
         "origin": "original",
@@ -290,29 +290,29 @@
       "itemType": "chinese.fill_word",
       "difficulty": 2,
       "stem": {
-        "text": "上课讲话的同学，被老师___在教室后面。"
+        "text": "听说妈妈来接，他___地跑向校门。"
       },
       "options": [
         {
-          "text": "笛子"
+          "text": "湿润"
         },
         {
-          "text": "荒凉"
+          "text": "急急忙忙"
         },
         {
-          "text": "罚站"
+          "text": "功课"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
         "lesson": 2,
         "hint": "读一读句子，想一想哪个词放进去最通顺。"
       },
       "explanation": {
-        "text": "这里应选「罚站」，句意才通顺。"
+        "text": "这里应选「急急忙忙」，句意才通顺。"
       },
       "source": {
         "origin": "original",
@@ -342,10 +342,10 @@
           "text": "山坡"
         },
         {
-          "text": "笛子"
+          "text": "风笛"
         },
         {
-          "text": "荒凉"
+          "text": "洁白"
         }
       ],
       "answer": {
@@ -380,29 +380,29 @@
       "itemType": "chinese.fill_word",
       "difficulty": 2,
       "stem": {
-        "text": "我们都生活在美丽的___上，要爱护它。"
+        "text": "清晨，操场上的红旗在风中___。"
       },
       "options": [
         {
-          "text": "假期"
+          "text": "飘扬"
         },
         {
-          "text": "地球"
+          "text": "热闹"
         },
         {
-          "text": "轰隆"
+          "text": "古老"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
         "lesson": 1,
         "hint": "读一读句子，想一想哪个词放进去最通顺。"
       },
       "explanation": {
-        "text": "这里应选「地球」，句意才通顺。"
+        "text": "这里应选「飘扬」，句意才通顺。"
       },
       "source": {
         "origin": "original",
@@ -425,29 +425,29 @@
       "itemType": "chinese.fill_word",
       "difficulty": 2,
       "stem": {
-        "text": "语文课上，老师请同学们大声___这首儿歌。"
+        "text": "周末的集市上人来人往，十分___。"
       },
       "options": [
         {
-          "text": "例如"
+          "text": "洁白"
         },
         {
-          "text": "糊涂"
+          "text": "热闹"
         },
         {
-          "text": "朗诵"
+          "text": "粗壮"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "lesson": 3,
+        "lesson": 1,
         "hint": "读一读句子，想一想哪个词放进去最通顺。"
       },
       "explanation": {
-        "text": "这里应选「朗诵」，句意才通顺。"
+        "text": "这里应选「热闹」，句意才通顺。"
       },
       "source": {
         "origin": "original",
@@ -470,29 +470,29 @@
       "itemType": "chinese.fill_word",
       "difficulty": 2,
       "stem": {
-        "text": "水果有很多种，___苹果和香蕉。"
+        "text": "这棵大树的树干又高又___，几个人才抱得过来。"
       },
       "options": [
         {
-          "text": "厉害"
+          "text": "洁白"
         },
         {
-          "text": "例如"
+          "text": "古老"
         },
         {
-          "text": "诵读"
+          "text": "粗壮"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 2
       },
       "params": {
-        "lesson": 3,
+        "lesson": 1,
         "hint": "读一读句子，想一想哪个词放进去最通顺。"
       },
       "explanation": {
-        "text": "这里应选「例如」，句意才通顺。"
+        "text": "这里应选「粗壮」，句意才通顺。"
       },
       "source": {
         "origin": "original",
