@@ -395,7 +395,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 7 单元生字组成的词。 CH-98：另补第 7 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 7 单元生字组成的词。 CH-98：另补第 7 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补第 21 课词语表词选词填空 29 题（sfw1 起），使第 21 课词语表词每词至少 2 道练。",
     "questions": [
       {
         "id": "sf1",
@@ -825,6 +825,325 @@
           "卸"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "sfw1",
+        "lesson": 21,
+        "sentence": "___里的花草树木，一年四季都在变化。",
+        "options": [
+          "大自然",
+          "河流",
+          "屋顶"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw2",
+        "lesson": 21,
+        "sentence": "我们要热爱___，保护身边的一草一木。",
+        "options": [
+          "歌手",
+          "大自然",
+          "乐器"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw3",
+        "lesson": 21,
+        "sentence": "这位___谱写了许多动听的曲子。",
+        "options": [
+          "歌手",
+          "大自然",
+          "音乐家"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw4",
+        "lesson": 21,
+        "sentence": "他长大后想当一名___，写出好听的歌。",
+        "options": [
+          "音乐家",
+          "河流",
+          "屋顶"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw5",
+        "lesson": 21,
+        "sentence": "爷爷拉起___，悠扬的曲子飘满了院子。",
+        "options": [
+          "屋顶",
+          "手风琴",
+          "水塘"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw6",
+        "lesson": 21,
+        "sentence": "这架___的琴键按下去，发出清脆的声音。",
+        "options": [
+          "河流",
+          "威力",
+          "手风琴"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw7",
+        "lesson": 21,
+        "sentence": "舞台上的___唱起了一首欢快的歌。",
+        "options": [
+          "歌手",
+          "手风琴",
+          "音乐家"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw8",
+        "lesson": 21,
+        "sentence": "她的嗓音很甜，是我们最喜欢的___。",
+        "options": [
+          "乐器",
+          "歌手",
+          "大自然"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw9",
+        "lesson": 21,
+        "sentence": "读了这首诗，我对春天有了更深的___。",
+        "options": [
+          "合唱",
+          "威力",
+          "感受"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw10",
+        "lesson": 21,
+        "sentence": "请说说你对这件事的___。",
+        "options": [
+          "感受",
+          "屋顶",
+          "河流"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw11",
+        "lesson": 21,
+        "sentence": "妈妈用___的声音哄小宝宝入睡。",
+        "options": [
+          "轻快",
+          "温柔",
+          "充满"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw12",
+        "lesson": 21,
+        "sentence": "春风___地拂过脸颊，让人十分舒服。",
+        "options": [
+          "威力",
+          "合唱",
+          "温柔"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw13",
+        "lesson": 21,
+        "sentence": "教室里___了欢声笑语。",
+        "options": [
+          "充满",
+          "温柔",
+          "感受"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw14",
+        "lesson": 21,
+        "sentence": "她的眼睛里___了对未来的期待。",
+        "options": [
+          "轻快",
+          "充满",
+          "乐器"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw15",
+        "lesson": 21,
+        "sentence": "台风的___很大，吹倒了不少大树。",
+        "options": [
+          "轻快",
+          "音乐家",
+          "威力"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw16",
+        "lesson": 21,
+        "sentence": "大海发怒时，波浪显示出巨大的___。",
+        "options": [
+          "威力",
+          "温柔",
+          "手风琴"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw17",
+        "lesson": 21,
+        "sentence": "钢琴、小提琴都是常见的___。",
+        "options": [
+          "河流",
+          "乐器",
+          "屋顶"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw18",
+        "lesson": 21,
+        "sentence": "音乐课上，同学们各自拿着一件___。",
+        "options": [
+          "歌手",
+          "大自然",
+          "乐器"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw19",
+        "lesson": 21,
+        "sentence": "雨点打在___上，发出嗒嗒的响声。",
+        "options": [
+          "屋顶",
+          "水塘",
+          "河流"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw20",
+        "lesson": 21,
+        "sentence": "小猫跳上了房子的___晒太阳。",
+        "options": [
+          "乐器",
+          "屋顶",
+          "手风琴"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw21",
+        "lesson": 21,
+        "sentence": "这条___从山里流出来，一直流向大海。",
+        "options": [
+          "屋顶",
+          "水塘",
+          "河流"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw22",
+        "lesson": 21,
+        "sentence": "春天到了，冰雪融化，___里的水涨起来了。",
+        "options": [
+          "河流",
+          "乐器",
+          "歌手"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw23",
+        "lesson": 21,
+        "sentence": "他迈着___的步子走进了校园。",
+        "options": [
+          "威力",
+          "轻快",
+          "温柔"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw24",
+        "lesson": 21,
+        "sentence": "这首曲子节奏___，听了让人心情愉快。",
+        "options": [
+          "充满",
+          "感受",
+          "轻快"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw25",
+        "lesson": 21,
+        "sentence": "我们班准备在联欢会上表演___。",
+        "options": [
+          "合唱",
+          "乐器",
+          "屋顶"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw26",
+        "lesson": 21,
+        "sentence": "大家一起唱，这首歌变成了热闹的___。",
+        "options": [
+          "歌手",
+          "合唱",
+          "河流"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw27",
+        "lesson": 21,
+        "sentence": "清晨的鸟鸣声十分___，像一首动听的歌。",
+        "options": [
+          "轻快",
+          "温柔",
+          "美妙"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw28",
+        "lesson": 21,
+        "sentence": "几位同学一起___，乐曲更加丰富动听。",
+        "options": [
+          "合奏",
+          "合唱",
+          "感受"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw29",
+        "lesson": 21,
+        "sentence": "雨后，田边的小___里蹲着几只青蛙。",
+        "options": [
+          "屋顶",
+          "水塘",
+          "河流"
+        ],
+        "answerIndex": 1
       }
     ]
   },
