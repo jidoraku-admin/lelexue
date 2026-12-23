@@ -33,7 +33,11 @@ else
   fail "缺 $ENV_FILE（复制 env.example 并填值）"
 fi
 if [ -x "$JAVA" ]; then
-  "$JAVA" -version 2>&1 | grep -q '"21' || fail "JDK 版本不是 21"
+  JAVA_VER="$("$JAVA" -version 2>&1)"
+  case "$JAVA_VER" in
+    *'"21'*) ;;
+    *) fail "JDK 版本不是 21" ;;
+  esac
 else
   fail "缺 /opt/lelexue/jdk（需 JDK 21）"
 fi
