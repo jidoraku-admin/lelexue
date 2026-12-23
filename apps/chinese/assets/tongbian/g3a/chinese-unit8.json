@@ -1928,6 +1928,50 @@
           "充耳不闻"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "sfx43",
+        "lesson": 25,
+        "sentence": "选出正确的字：小猫蹲在鱼缸旁，眼睛直___着那条小鱼。",
+        "options": [
+          "瞅",
+          "秋",
+          "愁"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx44",
+        "lesson": 25,
+        "sentence": "选出正确的字：他___视着对面的人，一句话也没说。",
+        "options": [
+          "怒",
+          "恕",
+          "怨"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx45",
+        "lesson": 25,
+        "sentence": "选出正确的字：她的眼___红红的，好像刚刚哭过。",
+        "options": [
+          "眶",
+          "框",
+          "筐"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx46",
+        "lesson": 25,
+        "sentence": "选出正确的字：这场大雨造成的损失，大家都亲眼目___。",
+        "options": [
+          "睹",
+          "堵",
+          "诸"
+        ],
+        "answerIndex": 0
       }
     ]
   },
