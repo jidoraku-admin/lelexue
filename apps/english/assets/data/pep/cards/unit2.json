@@ -193,10 +193,10 @@
     },
     {
       "pattern": "Nice to meet you.",
-      "usage": "第一次见面的问候，回答也可以说 Nice to meet you, too.",
+      "usage": "第一次见面的问候，回答也可以说 Nice to meet you too.",
       "examples": [
         "Nice to meet you, Uncle.",
-        "Nice to meet you, too."
+        "Nice to meet you too."
       ]
     },
     {
