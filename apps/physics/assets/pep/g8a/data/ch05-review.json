@@ -1665,6 +1665,276 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i863",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：正常眼看书时最舒服的距离（明视距离）约为？"
+   },
+   "options": [
+    {
+     "text": "约 25 cm"
+    },
+    {
+     "text": "约 2.5 cm"
+    },
+    {
+     "text": "约 250 cm"
+    },
+    {
+     "text": "约 25 m"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "正常眼的明视距离约 25 cm，书本放得太近或太远都容易疲劳。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 4 节（5.4.3 明视距离）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i864",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：眼睛能看清的最近的点叫什么？"
+   },
+   "options": [
+    {
+     "text": "远点"
+    },
+    {
+     "text": "近点"
+    },
+    {
+     "text": "焦点"
+    },
+    {
+     "text": "光心"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "眼睛能看清的最近点叫近点，最远点叫远点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 4 节（5.4.3 远点近点）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i865",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：一副眼镜的度数是 −300 度，它是哪种透镜？"
+   },
+   "options": [
+    {
+     "text": "凸透镜"
+    },
+    {
+     "text": "平面镜"
+    },
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "无法判断"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "度数为负是凹透镜（近视镜），度数为正是凸透镜（远视镜）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 4 节（5.4.6 眼镜度数）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i866",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：透镜焦距越短，它对光的会聚或发散作用越？"
+   },
+   "options": [
+    {
+     "text": "弱，焦度越小"
+    },
+    {
+     "text": "不变"
+    },
+    {
+     "text": "无法比较"
+    },
+    {
+     "text": "强，焦度越大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "焦距越短，作用越强，焦度越大，眼镜度数的绝对值也越大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 4 节（5.4.6 度数与焦度）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i867",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下面哪种做法有利于预防近视？"
+   },
+   "options": [
+    {
+     "text": "连续看书后远眺休息"
+    },
+    {
+     "text": "躺着看书"
+    },
+    {
+     "text": "在昏暗灯光下看书"
+    },
+    {
+     "text": "把书贴近眼睛"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "用眼一段时间后远眺放松睫状体，姿势端正、光线合适才护眼。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 4 节（5.4.7 预防近视）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i868",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下面哪个不属于爱眼护眼的好习惯？"
+   },
+   "options": [
+    {
+     "text": "每天适当户外活动"
+    },
+    {
+     "text": "长时间盯着屏幕不休息"
+    },
+    {
+     "text": "读写姿势端正"
+    },
+    {
+     "text": "按时检查视力"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "长时间盯屏幕会让睫状肌持续紧张，容易近视，应适时休息。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 4 节（5.4.7 爱眼措施）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
