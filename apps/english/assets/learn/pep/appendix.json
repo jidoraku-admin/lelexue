@@ -310,8 +310,8 @@
     "l"
    ],
    "exampleWords": [
-    "ink",
-    "jam",
+    "ill",
+    "jet",
     "kite",
     "lion"
    ],
@@ -319,12 +319,12 @@
     {
      "stem": "哪个词以 i 开头？",
      "options": [
-      "ink",
+      "ill",
       "pig",
       "sun"
      ],
      "answer": 0,
-     "explain": "ink 以 i 开头。"
+     "explain": "ill 以 i 开头。"
     },
     {
      "stem": "哪个词以 l 开头？",
@@ -352,7 +352,7 @@
    ],
    "exampleWords": [
     "map",
-    "nose",
+    "new",
     "orange",
     "pig"
    ],
@@ -435,9 +435,9 @@
     "z"
    ],
    "exampleWords": [
-    "umbrella",
+    "up",
     "van",
-    "window",
+    "win",
     "box",
     "yo-yo",
     "zoo"
@@ -446,12 +446,12 @@
     {
      "stem": "哪个词以 u 开头？",
      "options": [
-      "umbrella",
+      "up",
       "pig",
       "sun"
      ],
      "answer": 0,
-     "explain": "umbrella 以 u 开头。"
+     "explain": "up 以 u 开头。"
     },
     {
      "stem": "哪个词以 z 开头？",
