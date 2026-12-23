@@ -1251,6 +1251,28 @@
           "之"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr39",
+        "lesson": 12,
+        "sentence": "新同学上台向大家做自我___。",
+        "options": [
+          "介绍",
+          "绍介",
+          "介招"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr40",
+        "lesson": 12,
+        "sentence": "这篇短文的___是告诉我们要爱护身边的小动物。",
+        "options": [
+          "主旨",
+          "主意",
+          "注意"
+        ],
+        "answerIndex": 0
       }
     ]
   },

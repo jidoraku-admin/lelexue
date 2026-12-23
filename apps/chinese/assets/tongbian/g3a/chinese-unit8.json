@@ -1630,6 +1630,72 @@
           "奴"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr53",
+        "lesson": 24,
+        "sentence": "离开家乡很多年，他常常___远方的亲人。",
+        "options": [
+          "想念",
+          "相念",
+          "想令"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr54",
+        "lesson": 24,
+        "sentence": "明天要___语文，我今晚得好好复习。",
+        "options": [
+          "考试",
+          "考式",
+          "烤试"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr55",
+        "lesson": 24,
+        "sentence": "前面是一条死路，我们只好往后___。",
+        "options": [
+          "退",
+          "很",
+          "狠"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr56",
+        "lesson": 24,
+        "sentence": "只要___学习，你的成绩一定会越来越好。",
+        "options": [
+          "努力",
+          "怒力",
+          "奴力"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr57",
+        "lesson": 25,
+        "sentence": "两队___冠军，比赛打得十分激烈。",
+        "options": [
+          "争夺",
+          "争夸",
+          "争奋"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr58",
+        "lesson": 25,
+        "sentence": "他在最后一___冲过了终点线，赢得了比赛。",
+        "options": [
+          "秒",
+          "妙",
+          "沙"
+        ],
+        "answerIndex": 0
       }
     ]
   },
