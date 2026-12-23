@@ -1102,6 +1102,204 @@
           "堵"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "tr40",
+        "lesson": 24,
+        "sentence": "离开家乡很久了，他常常想___远方的亲人。",
+        "options": [
+          "令",
+          "念",
+          "今"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr41",
+        "lesson": 24,
+        "sentence": "明天要___语文，我今晚早点休息。",
+        "options": [
+          "烤",
+          "拷",
+          "考"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr42",
+        "lesson": 24,
+        "sentence": "这道题我想再___一次，看看结果对不对。",
+        "options": [
+          "试",
+          "式",
+          "拭"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr43",
+        "lesson": 24,
+        "sentence": "遇到困难不能往后___，要勇敢向前。",
+        "options": [
+          "狠",
+          "退",
+          "很"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr44",
+        "lesson": 24,
+        "sentence": "老师给每人发了一张练习___。",
+        "options": [
+          "掸",
+          "弹",
+          "单"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr45",
+        "lesson": 24,
+        "sentence": "下课后，老师把我___下来问了几句话。",
+        "options": [
+          "留",
+          "溜",
+          "榴"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr46",
+        "lesson": 24,
+        "sentence": "暑假我在外婆家___过了一个月。",
+        "options": [
+          "镀",
+          "度",
+          "渡"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr47",
+        "lesson": 24,
+        "sentence": "听到好消息，大家兴___得跳了起来。",
+        "options": [
+          "奔",
+          "夯",
+          "奋"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr48",
+        "lesson": 25,
+        "sentence": "运动会上，他在百米赛跑中___得了第一名。",
+        "options": [
+          "夺",
+          "奋",
+          "套"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr49",
+        "lesson": 25,
+        "sentence": "他在一___钟之内就跑到了终点。",
+        "options": [
+          "妙",
+          "秒",
+          "抄"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr50",
+        "lesson": 25,
+        "sentence": "清晨，小明___开眼睛，看见窗外洒满阳光。",
+        "options": [
+          "挣",
+          "狰",
+          "睁"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr51",
+        "lesson": 25,
+        "sentence": "小猫好奇地___着眼睛看着我。",
+        "options": [
+          "眨",
+          "乏",
+          "泛"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr52",
+        "lesson": 25,
+        "sentence": "他气得___大了眼睛，说不出话来。",
+        "options": [
+          "澄",
+          "瞪",
+          "蹬"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr53",
+        "lesson": 25,
+        "sentence": "我悄悄___了一眼窗外，雨还没停。",
+        "options": [
+          "愁",
+          "秋",
+          "瞅"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr54",
+        "lesson": 25,
+        "sentence": "听了这话，他心中的___火一下子升了起来。",
+        "options": [
+          "怒",
+          "努",
+          "奴"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr55",
+        "lesson": 25,
+        "sentence": "她感动得眼___都红了。",
+        "options": [
+          "匡",
+          "眶",
+          "框"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr56",
+        "lesson": 25,
+        "sentence": "看到这么大的彩虹，我们都看___了。",
+        "options": [
+          "杲",
+          "保",
+          "呆"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr57",
+        "lesson": 25,
+        "sentence": "亲眼目___了这一幕，他才相信。",
+        "options": [
+          "睹",
+          "赌",
+          "堵"
+        ],
+        "answerIndex": 0
       }
     ]
   },
