@@ -37,6 +37,12 @@ void main() {
           await tester.ensureVisible(last);
           await tester.tap(last, warnIfMissed: false);
         } else {
+          if (buttons.evaluate().isEmpty) {
+            // 随机答案：猜中后结算卡在列表上方，列表被滚到下面时它不在构建范围内，先滚回顶部。
+            await tester.drag(find.byType(ListView), const Offset(0, 3000));
+            await tester.pump(const Duration(milliseconds: 100));
+            if (done.evaluate().isNotEmpty) continue;
+          }
           final ask = buttons.first;
           await tester.ensureVisible(ask);
           await tester.tap(ask, warnIfMissed: false);
