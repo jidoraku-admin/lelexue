@@ -54,13 +54,17 @@ void main() {
           .readAsStringSync(),
     ) as Map<String, dynamic>;
     final groups = parseTextbookPointItems(data);
-    final dict = pinyinGroups(groups, unit: 3).single;
+    final dict = pinyinGroups(groups, unit: 3).firstWhere(
+      (g) => g.id == 'dict-lookup-u3',
+    );
     final fill = buildTextbookPointChoiceConfig(dict, (_) {})!;
     expect(fill.questions.length, 4);
     expect(fill.questions.first.sentence, contains('___'));
     final match = buildTextbookPointMatchConfig(dict, (_) {})!;
     expect(match.pairs.length, 6);
-    final poly = pinyinGroups(groups, unit: 4).single;
+    final poly = pinyinGroups(groups, unit: 4).firstWhere(
+      (g) => g.id == 'polyphone-u4',
+    );
     expect(buildTextbookPointMatchConfig(poly, (_) {}), isNull);
     expect(buildTextbookPointChoiceConfig(poly, (_) {})!.questions.length, 6);
   });
