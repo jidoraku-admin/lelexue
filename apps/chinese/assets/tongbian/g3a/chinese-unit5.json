@@ -317,7 +317,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 5 单元生字组成的词。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 5 单元生字组成的词。 CH-98：另补第 5 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。",
     "questions": [
       {
         "id": "sf1",
@@ -428,6 +428,160 @@
           "盛开"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "sfx1",
+        "lesson": 14,
+        "sentence": "选出正确的字：工人叔叔带我参观了轮船的船___。",
+        "options": [
+          "舱",
+          "仓",
+          "苍"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx2",
+        "lesson": 14,
+        "sentence": "选出正确的字：燕子嘴里___着泥，飞回屋檐下筑巢。",
+        "options": [
+          "街",
+          "衔",
+          "衍"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx3",
+        "lesson": 14,
+        "sentence": "选出正确的字：春天到了，山坡上一片___绿。",
+        "options": [
+          "粹",
+          "萃",
+          "翠"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx4",
+        "lesson": 14,
+        "sentence": "选出正确的字：青蛙一跳，就___住了一只飞虫。",
+        "options": [
+          "捕",
+          "浦",
+          "哺"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx5",
+        "lesson": 14,
+        "sentence": "选出正确的字：下课___，同学们都跑到操场上去了。",
+        "options": [
+          "拉",
+          "啦",
+          "垃"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx6",
+        "lesson": 14,
+        "sentence": "选出正确的字：___鹉能学着人说话，很招人喜欢。",
+        "options": [
+          "婴",
+          "樱",
+          "鹦"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx7",
+        "lesson": 14,
+        "sentence": "选出正确的字：鹦___的羽毛五颜六色，十分好看。",
+        "options": [
+          "鹉",
+          "武",
+          "舞"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx8",
+        "lesson": 15,
+        "sentence": "选出正确的字：___公英的种子长着小绒毛，能随风飞远。",
+        "options": [
+          "浦",
+          "蒲",
+          "捕"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx9",
+        "lesson": 15,
+        "sentence": "选出正确的字：小猫在院子里玩___一个毛线团。",
+        "options": [
+          "要",
+          "妥",
+          "耍"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx10",
+        "lesson": 15,
+        "sentence": "选出正确的字：弟弟把散开的积木___到一起。",
+        "options": [
+          "笼",
+          "拢",
+          "垄"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx11",
+        "lesson": 15,
+        "sentence": "选出正确的字：他拿着鱼竿去河边___鱼。",
+        "options": [
+          "钓",
+          "钩",
+          "约"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx12",
+        "lesson": 15,
+        "sentence": "选出正确的字：___勇的战士守卫着祖国的边疆。",
+        "options": [
+          "映",
+          "央",
+          "英"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx13",
+        "lesson": 15,
+        "sentence": "选出正确的字：小鸭子身上毛___的，摸起来软软的。",
+        "options": [
+          "荣",
+          "茸",
+          "葺"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx14",
+        "lesson": 15,
+        "sentence": "选出正确的字：他___了同学一本书，打算明天还给人家。",
+        "options": [
+          "久",
+          "次",
+          "欠"
+        ],
+        "answerIndex": 2
       }
     ]
   },

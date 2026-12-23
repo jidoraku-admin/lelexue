@@ -857,6 +857,28 @@
           "节"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr33",
+        "lesson": 22,
+        "sentence": "这个故事分成上、下两___。",
+        "options": [
+          "部",
+          "陪",
+          "倍"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr34",
+        "lesson": 22,
+        "sentence": "池塘边的石头缝里藏着一只___蟹。",
+        "options": [
+          "螃",
+          "旁",
+          "磅"
+        ],
+        "answerIndex": 0
       }
     ]
   },
