@@ -67,11 +67,16 @@ void main() {
       expect(find.byKey(Key('alphabet-$c'), skipOffstage: false), findsOneWidget);
     }
     // 附录 6 整表顺序题：答对后出现解释。
-    final opt = find.byKey(const Key('abc-q0-option-0'));
-    await tester.ensureVisible(opt);
-    await tester.pumpAndSettle();
-    await tester.tap(opt);
-    await tester.pumpAndSettle();
+    // 选项已按题固定洗牌：依次点选直到答对。
+    for (var i = 0; i < 4; i++) {
+      final opt = find.byKey(Key('abc-q0-option-$i'));
+      if (opt.evaluate().isEmpty) break;
+      await tester.ensureVisible(opt);
+      await tester.pumpAndSettle();
+      await tester.tap(opt);
+      await tester.pumpAndSettle();
+      if (find.textContaining('答对了').evaluate().isNotEmpty) break;
+    }
     expect(find.textContaining('答对了'), findsOneWidget);
   });
 }
