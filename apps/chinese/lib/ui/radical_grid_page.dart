@@ -53,7 +53,7 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
   String _feedback = '';
   bool _wrongNow = false;
 
-  static const _hint = '看清题目，把偏旁一样的字都点出来';
+  static const _hint = '看清题目，把符合题目的字都点出来';
 
   @override
   void initState() {
@@ -86,7 +86,7 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
         _wrong.add(item.id);
         _streak.miss();
         _wrongNow = true;
-        _feedback = '「${item.prompt}」不是，再看看偏旁';
+        _feedback = '「${item.prompt}」不是，再看看题目';
       }
     });
     if (_engine.won) widget.onComplete?.call();
