@@ -92,8 +92,7 @@ class SentenceFillSession {
   bool get isComplete => _index >= _queue.length;
 
   /// 当前题；全部答完后为 null。
-  SentenceFillQuestion? get current =>
-      isComplete ? null : _queue[_index];
+  SentenceFillQuestion? get current => isComplete ? null : _queue[_index];
 
   /// 点选当前题的第 [optionIndex] 个候选词。
   /// 答对则进入下一题；答错留在本题，允许立即重试。

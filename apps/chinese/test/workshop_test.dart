@@ -69,7 +69,12 @@ void main() {
       MaterialApp(
         home: WorkshopPage(
           lessonTitle: '第 1 课',
-          config: buildRadicalPickConfig(_data(), (_) {}, lesson: 1, sound: false),
+          config: buildRadicalPickConfig(
+            _data(),
+            (_) {},
+            lesson: 1,
+            sound: false,
+          ),
           onComplete: () => done++,
         ),
       ),

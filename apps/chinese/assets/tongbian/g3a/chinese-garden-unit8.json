@@ -1,5 +1,5 @@
 {
- "source": "CH-101 第 8 单元语文园地各栏、习作、口语交际的自测题（题为语文对话原创，只考任务要求与方法，不含课文原文，0003、0012；不收集作文、不做 AI 批改，0039 裁-6）；依据 docs/planning/textbook-alignment/coverage-recount-2026-12-23/chinese.md 2.3。",
+ "source": "CH-101 第 8 单元语文园地各栏、习作、口语交际的自测题（题为语文对话原创，只考任务要求与方法，不含课文原文，0003、0012；不收集作文、不做 AI 批改，0039 裁-6）；依据 docs/planning/textbook-alignment/coverage-recount-2026-12-23/chinese.md 2.3。 CH-106 补栏练：识字加油站、多音字、近义词替换、日积月累等缺题栏各补题。",
  "authored_by": "ai",
  "item": "CH-101",
  "groups": [
@@ -116,6 +116,93 @@
       "走开"
      ],
      "answer": "及时有礼貌地追问"
+    }
+   ]
+  },
+  {
+   "id": "garden8-char",
+   "unit": 8,
+   "page": "P107–108",
+   "point": "园地八·识字加油站（目字旁）",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden8-char-1",
+     "q": "「睁」「眨」「瞪」都是目字旁，意思多和什么有关？",
+     "options": [
+      "手",
+      "眼睛和看",
+      "水"
+     ],
+     "answer": "眼睛和看"
+    },
+    {
+     "id": "garden8-char-2",
+     "q": "「眨」读什么？",
+     "options": [
+      "zhǎ",
+      "zhā",
+      "zhà"
+     ],
+     "answer": "zhǎ"
+    }
+   ]
+  },
+  {
+   "id": "garden8-synonym",
+   "unit": 8,
+   "page": "P107–108",
+   "point": "园地八·近义词能否替换",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden8-synonym-1",
+     "q": "判断两个近义词能不能互相替换，应该？",
+     "options": [
+      "凭感觉",
+      "放进句子读一读，看意思和语气是否合适",
+      "只看字数"
+     ],
+     "answer": "放进句子读一读，看意思和语气是否合适"
+    },
+    {
+     "id": "garden8-synonym-2",
+     "q": "近义词意思相近，但放进句子里？",
+     "options": [
+      "有时不能互相替换",
+      "一定能互相替换",
+      "没有区别"
+     ],
+     "answer": "有时不能互相替换"
+    }
+   ]
+  },
+  {
+   "id": "garden8-riji",
+   "unit": 8,
+   "page": "P107–108",
+   "point": "园地八·日积月累",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden8-riji-1",
+     "q": "园地八「日积月累」登记了几条句子？",
+     "options": [
+      "5 条",
+      "3 条",
+      "1 条"
+     ],
+     "answer": "3 条"
+    },
+    {
+     "id": "garden8-riji-2",
+     "q": "积累句子时，应该？",
+     "options": [
+      "读懂、记住并在合适时用上",
+      "只抄不读",
+      "不理解也行"
+     ],
+     "answer": "读懂、记住并在合适时用上"
     }
    ]
   }
