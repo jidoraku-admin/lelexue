@@ -429,7 +429,7 @@
       },
       "options": [
         {
-          "text": "斜坡"
+          "text": "山坡"
         },
         {
           "text": "池塘"
@@ -447,7 +447,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「斜坡」，放进句子里意思才通顺。"
+        "text": "这里应选「山坡」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -470,17 +470,17 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "课间，操场上的同学们正在踢___。"
+        "text": "春天，花香把小蝴蝶___了过来。"
       },
       "options": [
         {
-          "text": "皮球"
+          "text": "招引"
         },
         {
-          "text": "铅笔"
+          "text": "赶走"
         },
         {
-          "text": "雨伞"
+          "text": "吓跑"
         }
       ],
       "answer": {
@@ -492,7 +492,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「皮球」，放进句子里意思才通顺。"
+        "text": "这里应选「招引」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -792,7 +792,7 @@
           "text": "安静"
         },
         {
-          "text": "吵闹"
+          "text": "热闹"
         },
         {
           "text": "整齐"
@@ -807,7 +807,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「吵闹」，放进句子里意思才通顺。"
+        "text": "这里应选「热闹」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -875,11 +875,11 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "坚持锻炼，身体才会变得更___。"
+        "text": "小树苗长了几年，树干变得又___又结实。"
       },
       "options": [
         {
-          "text": "强壮"
+          "text": "粗壮"
         },
         {
           "text": "瘦弱"
@@ -897,7 +897,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「强壮」，放进句子里意思才通顺。"
+        "text": "这里应选「粗壮」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -920,17 +920,17 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "值日生把教室打扫得很___。"
+        "text": "新买的衬衫像雪一样___。"
       },
       "options": [
         {
-          "text": "整洁"
+          "text": "洁白"
         },
         {
-          "text": "热闹"
+          "text": "漆黑"
         },
         {
-          "text": "糊涂"
+          "text": "鲜红"
         }
       ],
       "answer": {
@@ -942,7 +942,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「整洁」，放进句子里意思才通顺。"
+        "text": "这里应选「洁白」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -965,11 +965,11 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "这个好消息一传开，全城都___了。"
+        "text": "天边的雷声___，小猫吓得躲了起来。"
       },
       "options": [
         {
-          "text": "轰动"
+          "text": "轰响"
         },
         {
           "text": "安静"
@@ -987,7 +987,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「轰动」，放进句子里意思才通顺。"
+        "text": "这里应选「轰响」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -1010,14 +1010,14 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "下过雨，地面还很___，走路要小心。"
+        "text": "下过雨，空气变得___，吸一口很舒服。"
       },
       "options": [
         {
           "text": "干燥"
         },
         {
-          "text": "潮湿"
+          "text": "湿润"
         },
         {
           "text": "明亮"
@@ -1032,7 +1032,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「潮湿」，放进句子里意思才通顺。"
+        "text": "这里应选「湿润」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -1100,11 +1100,11 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "远处传来一声长长的___，轮船要出港了。"
+        "text": "远处传来悠扬的___，牧人正在吹奏。"
       },
       "options": [
         {
-          "text": "汽笛"
+          "text": "风笛"
         },
         {
           "text": "铃铛"
@@ -1122,7 +1122,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「汽笛」，放进句子里意思才通顺。"
+        "text": "这里应选「风笛」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -1235,29 +1235,29 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "考试作弊要受到___，大家都要诚实。"
+        "text": "晚上，我先认真完成___，再去玩。"
       },
       "options": [
         {
-          "text": "表扬"
+          "text": "功课"
         },
         {
-          "text": "处罚"
+          "text": "雨伞"
         },
         {
-          "text": "奖励"
+          "text": "皮球"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
         "lesson": 2,
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「处罚」，放进句子里意思才通顺。"
+        "text": "这里应选「功课」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -1415,29 +1415,29 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "上学快迟到了，他___得满头大汗。"
+        "text": "上学快迟到了，他___地跑出了家门。"
       },
       "options": [
         {
-          "text": "高兴"
+          "text": "急急忙忙"
         },
         {
-          "text": "着急"
+          "text": "慢慢吞吞"
         },
         {
-          "text": "骄傲"
+          "text": "安安静静"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
         "lesson": 2,
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「着急」，放进句子里意思才通顺。"
+        "text": "这里应选「急急忙忙」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
