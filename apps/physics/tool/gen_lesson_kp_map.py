@@ -155,6 +155,32 @@ def learn_data():
     return res
 
 
+STEMS = {}
+
+
+def _bigrams(t):
+    t = re.sub(r'\s+', '', t if isinstance(t, str) else json.dumps(t, ensure_ascii=False))
+    return {t[i:i + 2] for i in range(len(t) - 1)}
+
+
+def _dice(a, b):
+    return 2 * len(a & b) / (len(a) + len(b)) if a and b else 0.0
+
+
+def dedupe_ids(ids):
+    """PH-IN-60 ④：题表去重。同 id 只留一次；题干 Dice ≥ 0.75 的近重复只算一道（留先出现的）。"""
+    out, grams = [], []
+    for qid in ids:
+        if qid in out:
+            continue
+        g = _bigrams(STEMS[qid])
+        if any(_dice(g, h) >= 0.75 for h in grams):
+            continue
+        out.append(qid)
+        grams.append(g)
+    return out
+
+
 def q_corpus():
     qs = []  # (chapter, id, text)
     for f in sorted(glob.glob(str(BASE / 'data/*.json'))):
@@ -169,10 +195,14 @@ def q_corpus():
             continue
         if isinstance(d, dict) and 'questions' in d and 'bank' not in d and 'items' not in d:
             for n, q in enumerate(d['questions']):
-                qs.append((ch, f"{d['id']}#{n + 1}", json.dumps(q, ensure_ascii=False)))
+                # 题号 1-based（ch0X-application#N）= questions 列表 0-based 下标 N-1，与测试同口径。
+                qid = f"{d['id']}#{n + 1}"
+                STEMS[qid] = q.get('prompt') or q.get('stem') or json.dumps(q, ensure_ascii=False)
+                qs.append((ch, qid, json.dumps(q, ensure_ascii=False)))
         elif isinstance(d, dict) and 'items' in d:
             for q in d['items']:
                 if 'stem' in q:
+                    STEMS[q['id']] = q['stem']
                     qs.append((ch, q['id'], json.dumps(
                         {'s': q['stem'], 'o': q.get('options'), 'e': q.get('explanation')}, ensure_ascii=False)))
     return qs
@@ -214,7 +244,7 @@ def main():
                 screen_hit = [i for i, sc in enumerate(screens)
                               if sc['type'] in ('card', 'check', 'phenomenon', 'keypoints')
                               and lre.search(json.dumps(sc, ensure_ascii=False))]
-                qids = [qid for (qc, qid, txt) in qs if qc == c and qre.search(txt)]
+                qids = dedupe_ids([qid for (qc, qid, txt) in qs if qc == c and qre.search(txt)])
                 need = 1 if ext else 2
                 if (kidx or screen_hit) and len(qids) >= need:
                     item = {**base, 'learn': {'lessonId': les['lessonId'], 'keyPoints': kidx,
