@@ -1145,14 +1145,14 @@
       "level": 1,
       "difficulty": 1,
       "stem": {
-        "text": "Listen and chant 里数小狗的腿，应该说："
+        "text": "Listen and chant 里数蜘蛛 spider 的腿，应该说："
       },
       "options": [
         {
-          "text": "four legs"
+          "text": "eight legs"
         },
         {
-          "text": "two legs"
+          "text": "four legs"
         },
         {
           "text": "five legs"
@@ -1163,7 +1163,7 @@
         "index": 0
       },
       "explanation": {
-        "text": "小狗有四条腿，说 four legs。"
+        "text": "spider 蜘蛛有八条腿，说 eight legs。"
       },
       "source": {
         "origin": "original",
@@ -1184,7 +1184,7 @@
       "level": 1,
       "difficulty": 1,
       "stem": {
-        "text": "人有几条腿？"
+        "text": "Listen and chant 里 child 孩子有几条腿？"
       },
       "options": [
         {
@@ -1194,7 +1194,7 @@
           "text": "four legs"
         },
         {
-          "text": "ten legs"
+          "text": "eight legs"
         }
       ],
       "answer": {
@@ -1202,7 +1202,7 @@
         "index": 0
       },
       "explanation": {
-        "text": "人有两条腿，说 two legs。"
+        "text": "child 孩子有两条腿，说 two legs。"
       },
       "source": {
         "origin": "original",
