@@ -180,6 +180,22 @@
       "imageAsset": "assets/art/pep/words/family.svg",
       "audioAsset": "assets/audio/family.wav",
       "slowAudioAsset": "assets/audio/slow/family.wav"
+    },
+    {
+      "en": "have",
+      "zh": "有",
+      "example": "I have a pen.",
+      "imageAsset": "assets/art/pep/words/have.svg",
+      "audioAsset": "assets/audio/have.wav",
+      "slowAudioAsset": "assets/audio/slow/have.wav"
+    },
+    {
+      "en": "small",
+      "zh": "小的",
+      "example": "The baby is small.",
+      "imageAsset": "assets/art/pep/words/small.svg",
+      "audioAsset": "assets/audio/small.wav",
+      "slowAudioAsset": "assets/audio/slow/small.wav"
     }
   ],
   "sentences": [
