@@ -51,7 +51,7 @@
   },
   {
    "simId": "ch02_soundproof_workshop",
-   "pageKind": "static_note",
+   "pageKind": "ch02_soundproof",
    "dataFile": "-",
    "placeholder": false,
    "hintKey": "ch02_soundproof_workshop"
