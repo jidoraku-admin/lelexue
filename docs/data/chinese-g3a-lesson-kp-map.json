@@ -95,20 +95,30 @@
    {
     "kind": "口语交际",
     "textbook": "口语交际《我的暑假生活》P9（选别人感兴趣的内容讲；借助图片或实物讲清楚）",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "speak1"
+    ],
+    "status": "covered"
    },
    {
     "kind": "习作",
     "textbook": "习作《猜猜他是谁》P10（抓特点写人、不写名字；段首空两格）",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "composition1"
+    ],
+    "status": "covered"
    },
    {
     "kind": "语文园地等",
     "textbook": "语文园地一 P11–12：梳理交流（新鲜感词句）；词句段运用（成语特点发现；朗读语气；给兴趣小组取名）；日积月累《所见》",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "garden1-chengyu",
+     "garden1-tone",
+     "garden1-teamname",
+     "garden1-fresh",
+     "garden1-riji"
+    ],
+    "status": "covered"
    }
   ],
   "2": [
@@ -129,14 +139,34 @@
    {
     "kind": "习作",
     "textbook": "习作《写日记》P24（内容、格式、好处）",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "composition2"
+    ],
+    "status": "covered"
    },
    {
     "kind": "语文园地等",
     "textbook": "语文园地二 P25–26：梳理交流（理解词语的方法）；词句段运用（形容四季的词语；用什么方法理解加点词）；书写提示（横平竖直；钢笔执笔姿势）；日积月累《舟夜书所见》",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "garden2-season",
+     "garden2-method",
+     "garden2-write",
+     "garden2-riji"
+    ],
+    "status": "covered"
+   },
+   {
+    "kind": "古诗",
+    "textbook": "古诗三首 P14–15：望洞庭、山行、夜书所见（背诵、默写《山行》、注释说诗意、判断季节）",
+    "productIds": [
+     "a4-7",
+     "a4-8",
+     "a4-9",
+     "a4-10",
+     "a4-11",
+     "a4-12"
+    ],
+    "status": "covered"
    }
   ],
   "3": [
@@ -154,20 +184,30 @@
    {
     "kind": "口语交际",
     "textbook": "口语交际《名字里的故事》P41（讲清信息；表现交流兴趣）",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "speak3"
+    ],
+    "status": "covered"
    },
    {
     "kind": "习作",
     "textbook": "习作《续写故事》P42",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "composition3"
+    ],
+    "status": "covered"
    },
    {
     "kind": "语文园地等",
     "textbook": "语文园地三 P43–44：梳理交流（预测心得）；识字加油站（恒圣萌妥轴阁培厘，查字典认字）；词句段运用（提示语与标点；修改符号）；日积月累（4 句）",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "garden3-predict",
+     "garden3-punct",
+     "garden3-proof",
+     "garden3-dict",
+     "garden3-riji"
+    ],
+    "status": "covered"
    }
   ],
   "4": [
@@ -185,14 +225,31 @@
    {
     "kind": "习作",
     "textbook": "习作《我来编童话》P54（选词语组编；题目居中；用修改符号）",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "composition4"
+    ],
+    "status": "covered"
    },
    {
     "kind": "语文园地等",
     "textbook": "语文园地四 P55–56：梳理交流（童话阅读体会）；识字加油站（形近字对比：申/介/宗/旨/占/乏）；词句段运用（多音字 处、假、中；口字旁动作词与拟声词；数字成语）；日积月累（3 句）；快乐读书吧《在那奇妙的王国里》P57–58",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "garden4-fairy",
+     "garden4-number",
+     "garden4-char",
+     "garden4-poly",
+     "garden4-sound",
+     "garden4-riji"
+    ],
+    "status": "covered"
+   },
+   {
+    "kind": "快乐读书吧",
+    "textbook": "快乐读书吧《在那奇妙的王国里》P57–58（童话推荐阅读）",
+    "productIds": [
+     "reading-bar4"
+    ],
+    "status": "covered"
    }
   ],
   "5": [
@@ -211,14 +268,20 @@
    {
     "kind": "习作",
     "textbook": "习作《我们眼中的缤纷世界》P65；例文《我家的小狗》《我爱故乡的杨梅》P66–68",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "composition5"
+    ],
+    "status": "covered"
    },
    {
     "kind": "语文园地等",
     "textbook": "梳理与交流、初试身手 P64（留心观察的好处；用几句话写观察）",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "garden5-observe",
+     "garden5-try",
+     "garden5-wrap"
+    ],
+    "status": "covered"
    }
   ],
   "6": [
@@ -237,14 +300,22 @@
    {
     "kind": "习作",
     "textbook": "习作《这儿真美》P80",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "composition6"
+    ],
+    "status": "covered"
    },
    {
     "kind": "语文园地等",
     "textbook": "语文园地六 P81–82：梳理交流（关键语句位置）；词句段运用（「得」后补充；ABB/AABB 类词语；用开头句说一段话）；日积月累《早发白帝城》；另：第16课小练笔 P72",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "garden6-key",
+     "garden6-de",
+     "garden6-abb",
+     "garden6-opening",
+     "garden6-riji"
+    ],
+    "status": "partial"
    }
   ],
   "7": [
@@ -266,20 +337,43 @@
    {
     "kind": "口语交际",
     "textbook": "口语交际《身边的“小事”》P91（清楚表达看法；汇总小组意见）",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "speak7"
+    ],
+    "status": "covered"
    },
    {
     "kind": "习作",
     "textbook": "习作《我有一个想法》P92",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "composition7"
+    ],
+    "status": "covered"
    },
    {
     "kind": "语文园地等",
     "textbook": "语文园地七 P93–94：梳理交流（摘抄方法）；识字加油站（虫字旁：田螺/螃蟹；鱼字旁：鲤鱼/鲫鱼/鲨鱼）；词句段运用（叠词；照样子说）；书写提示（撇捺舒展）；日积月累《采莲曲》",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "garden7-excerpt",
+     "garden7-redup",
+     "garden7-write",
+     "garden7-char",
+     "garden7-riji"
+    ],
+    "status": "covered"
+   },
+   {
+    "kind": "古诗",
+    "textbook": "古诗三首 P84–85：鹿柴、望天门山、饮湖上初晴后雨（背诵、默写《望天门山》、说诗句意思并想象景色）",
+    "productIds": [
+     "a20-4",
+     "a20-5",
+     "a20-6",
+     "a20-7",
+     "a20-8",
+     "a20-9"
+    ],
+    "status": "covered"
    }
   ],
   "8": [
@@ -300,20 +394,30 @@
    {
     "kind": "口语交际",
     "textbook": "口语交际《请教》P105（有礼貌请教；不清楚及时追问）",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "speak8"
+    ],
+    "status": "covered"
    },
    {
     "kind": "习作",
     "textbook": "习作《那次经历真难忘》P106（把经过写清；注意标点）",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "composition8"
+    ],
+    "status": "covered"
    },
    {
     "kind": "语文园地等",
     "textbook": "语文园地八 P107–108：梳理交流（默读的做法）；识字加油站（目字旁：睁眨瞪瞅怒眶呆睹）；词句段运用（近义词能否互换；列清单）；日积月累（3 条）",
-    "productIds": [],
-    "status": "missing"
+    "productIds": [
+     "garden8-silent",
+     "garden8-list",
+     "garden8-char",
+     "garden8-synonym",
+     "garden8-riji"
+    ],
+    "status": "covered"
    }
   ]
  },
@@ -1240,13 +1344,23 @@
    "afterClassItems": [
     {
      "textbook": "（阅读策略）读时预测后面内容，说怎么猜的",
-     "productIds": ["u3-l8#skill"],
-     "status": "partial"
+     "productIds": [
+      "u3-l8#skill",
+      "unit3.stepD_reading.r1",
+      "unit3.stepD_reading.r2",
+      "unit3.stepD_reading.r3"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "预测线索=题目、插图、内容线索",
-     "productIds": ["u3-l8#skill"],
-     "status": "partial"
+     "productIds": [
+      "u3-l8#skill",
+      "unit3.stepD_reading.r1",
+      "unit3.stepD_reading.r2",
+      "unit3.stepD_reading.r3"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "说老屋的印象",
@@ -1416,13 +1530,23 @@
    "afterClassItems": [
     {
      "textbook": "读故事边读边预测",
-     "productIds": ["u3-l9#skill"],
-     "status": "partial"
+     "productIds": [
+      "u3-l9#skill",
+      "unit3.stepD_reading.r1",
+      "unit3.stepD_reading.r2",
+      "unit3.stepD_reading.r3"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "预测要有依据，读完与原文对照并修正",
-     "productIds": ["u3-l9#skill"],
-     "status": "partial"
+     "productIds": [
+      "u3-l9#skill",
+      "unit3.stepD_reading.r1",
+      "unit3.stepD_reading.r2",
+      "unit3.stepD_reading.r3"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "读标题、书名猜内容",
@@ -1513,8 +1637,13 @@
    "afterClassItems": [
     {
      "textbook": "预测故事结局并说理由，听结局后对照",
-     "productIds": ["u3-l10#skill"],
-     "status": "partial"
+     "productIds": [
+      "u3-l10#skill",
+      "unit3.stepD_reading.r1",
+      "unit3.stepD_reading.r2",
+      "unit3.stepD_reading.r3"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "说喜欢的内容",
@@ -1981,7 +2110,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "吞",
+    "shiziMissingCard": "",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -2124,8 +2253,14 @@
    "afterClassItems": [
     {
      "textbook": "默读，找作者细致观察了哪些事物",
-     "productIds": ["u5-l14#skill"],
-     "status": "partial"
+     "productIds": [
+      "u5-l14#skill",
+      "unit5.stepD_reading.r1",
+      "unit5.stepD_reading.r2",
+      "unit5.stepD_reading.r3",
+      "unit5.stepD_reading.r4"
+     ],
+     "status": "covered"
     },
     {
      "textbook": "读句子想象翠鸟捕鱼（加点动词）",
@@ -3839,7 +3974,7 @@
    "gaps": {
     "shiziMissingCard": "",
     "dictationMissing": "",
-    "cardNotInTextbook": "睁眨瞪瞅怒眶呆睹"
+    "cardNotInTextbook": ""
    }
   },
   "26": {
@@ -3954,8 +4089,8 @@
     "dictationWriteChars": ""
    },
    "gaps": {
-    "shiziMissingCard": "睁眨瞪瞅怒眶呆睹",
-    "dictationMissing": "睁眨瞪瞅怒眶呆睹",
+    "shiziMissingCard": "",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   }
