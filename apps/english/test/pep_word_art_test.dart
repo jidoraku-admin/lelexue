@@ -42,6 +42,7 @@ const _words = [
   'grandma', 'grandpa', 'me', 'that', 'family', //
   'for', 'has', //
   'farm', 'air', 'plant', 'give', //
+  'go', 'zoo', 'giraffe', 'fast', //
   'old', 'year', 'oclock', 'cut', 'eat', 'colour',
 ];
 

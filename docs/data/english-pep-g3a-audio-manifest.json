@@ -4,7 +4,9 @@
   "engine": "Piper（决定 0068）",
   "generated": false,
   "words": [
+    "Miss",
     "air",
+    "animal",
     "apple",
     "arm",
     "aunt",
@@ -23,6 +25,7 @@
     "colour",
     "cousin",
     "cut",
+    "cute",
     "dad",
     "dog",
     "ear",
@@ -32,6 +35,7 @@
     "eye",
     "family",
     "farm",
+    "fast",
     "father",
     "fish",
     "five",
@@ -39,7 +43,9 @@
     "four",
     "fox",
     "friend",
+    "giraffe",
     "give",
+    "go",
     "good",
     "goodbye",
     "grandfather",
@@ -87,6 +93,7 @@
     "small",
     "smile",
     "sun",
+    "tall",
     "ten",
     "that",
     "this",
@@ -100,7 +107,8 @@
     "white",
     "year",
     "yellow",
-    "your"
+    "your",
+    "zoo"
   ],
   "sentences": [
     "Amy",
