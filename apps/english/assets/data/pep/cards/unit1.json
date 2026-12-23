@@ -60,6 +60,94 @@
       "imageAsset": "assets/art/pep/words/share.svg",
       "audioAsset": "assets/audio/share.wav",
       "slowAudioAsset": "assets/audio/slow/share.wav"
+    },
+    {
+      "en": "name",
+      "zh": "名字",
+      "example": "What's your name?",
+      "imageAsset": "assets/art/pep/words/name.svg",
+      "audioAsset": "assets/audio/name.wav",
+      "slowAudioAsset": "assets/audio/slow/name.wav"
+    },
+    {
+      "en": "nice",
+      "zh": "好的；令人愉快的",
+      "example": "Nice to meet you.",
+      "imageAsset": "assets/art/pep/words/nice.svg",
+      "audioAsset": "assets/audio/nice.wav",
+      "slowAudioAsset": "assets/audio/slow/nice.wav"
+    },
+    {
+      "en": "ear",
+      "zh": "耳朵",
+      "example": "I have two ears.",
+      "imageAsset": "assets/art/pep/words/ear.svg",
+      "audioAsset": "assets/audio/ear.wav",
+      "slowAudioAsset": "assets/audio/slow/ear.wav"
+    },
+    {
+      "en": "hand",
+      "zh": "手",
+      "example": "I have two hands.",
+      "imageAsset": "assets/art/pep/words/hand.svg",
+      "audioAsset": "assets/audio/hand.wav",
+      "slowAudioAsset": "assets/audio/slow/hand.wav"
+    },
+    {
+      "en": "eye",
+      "zh": "眼睛",
+      "example": "I have two eyes.",
+      "imageAsset": "assets/art/pep/words/eye.svg",
+      "audioAsset": "assets/audio/eye.wav",
+      "slowAudioAsset": "assets/audio/slow/eye.wav"
+    },
+    {
+      "en": "mouth",
+      "zh": "嘴",
+      "example": "I have a mouth.",
+      "imageAsset": "assets/art/pep/words/mouth.svg",
+      "audioAsset": "assets/audio/mouth.wav",
+      "slowAudioAsset": "assets/audio/slow/mouth.wav"
+    },
+    {
+      "en": "arm",
+      "zh": "手臂",
+      "example": "I have two arms.",
+      "imageAsset": "assets/art/pep/words/arm.svg",
+      "audioAsset": "assets/audio/arm.wav",
+      "slowAudioAsset": "assets/audio/slow/arm.wav"
+    },
+    {
+      "en": "can",
+      "zh": "能；会",
+      "example": "We can share.",
+      "imageAsset": "assets/art/pep/words/can.svg",
+      "audioAsset": "assets/audio/can.wav",
+      "slowAudioAsset": "assets/audio/slow/can.wav"
+    },
+    {
+      "en": "say",
+      "zh": "说",
+      "example": "I say Hello.",
+      "imageAsset": "assets/art/pep/words/say.svg",
+      "audioAsset": "assets/audio/say.wav",
+      "slowAudioAsset": "assets/audio/slow/say.wav"
+    },
+    {
+      "en": "friend",
+      "zh": "朋友",
+      "example": "You are my friend.",
+      "imageAsset": "assets/art/pep/words/friend.svg",
+      "audioAsset": "assets/audio/friend.wav",
+      "slowAudioAsset": "assets/audio/slow/friend.wav"
+    },
+    {
+      "en": "good",
+      "zh": "好的",
+      "example": "I am a good friend.",
+      "imageAsset": "assets/art/pep/words/good.svg",
+      "audioAsset": "assets/audio/good.wav",
+      "slowAudioAsset": "assets/audio/slow/good.wav"
     }
   ],
   "sentences": [
