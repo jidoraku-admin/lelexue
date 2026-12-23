@@ -8570,10 +8570,153 @@
        ]
       ]
      ]
+    },
+    "抽": {
+     "pinyin": "chōu",
+     "radical": "扌",
+     "radicalName": "提手旁",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "从中拉出来",
+     "words": [
+      "抽出",
+      "抽屉"
+     ]
+    },
+    "严": {
+     "pinyin": "yán",
+     "radical": "一",
+     "radicalName": "横",
+     "strokeCount": 7,
+     "structure": "半包围",
+     "meaning": "紧密；厉害",
+     "words": [
+      "严寒",
+      "严格"
+     ]
+    },
+    "挡": {
+     "pinyin": "dǎng",
+     "radical": "扌",
+     "radicalName": "提手旁",
+     "strokeCount": 9,
+     "structure": "左右",
+     "meaning": "拦住；遮住",
+     "words": [
+      "阻挡",
+      "挡住"
+     ]
+    },
+    "坛": {
+     "pinyin": "tán",
+     "radical": "土",
+     "radicalName": "提土旁",
+     "strokeCount": 7,
+     "structure": "左右",
+     "meaning": "用土石堆成的高台",
+     "words": [
+      "花坛",
+      "论坛"
+     ]
+    },
+    "显": {
+     "pinyin": "xiǎn",
+     "radical": "日",
+     "radicalName": "日字头",
+     "strokeCount": 9,
+     "structure": "上下",
+     "meaning": "露在外面容易看出来",
+     "words": [
+      "显出",
+      "明显"
+     ]
+    },
+    "苍": {
+     "pinyin": "cāng",
+     "radical": "艹",
+     "radicalName": "草字头",
+     "strokeCount": 7,
+     "structure": "上下",
+     "meaning": "深绿色；灰白色",
+     "words": [
+      "苍翠",
+      "苍老"
+     ]
+    },
+    "药": {
+     "pinyin": "yào",
+     "radical": "艹",
+     "radicalName": "草字头",
+     "strokeCount": 9,
+     "structure": "上下",
+     "meaning": "治病的东西",
+     "words": [
+      "药材",
+      "吃药"
+     ]
+    },
+    "材": {
+     "pinyin": "cái",
+     "radical": "木",
+     "radicalName": "木字旁",
+     "strokeCount": 7,
+     "structure": "左右",
+     "meaning": "原料；木料",
+     "words": [
+      "材料",
+      "药材"
+     ]
+    },
+    "软": {
+     "pinyin": "ruǎn",
+     "radical": "车",
+     "radicalName": "车字旁",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "不硬；柔和",
+     "words": [
+      "柔软",
+      "软绵绵"
+     ]
+    },
+    "刮": {
+     "pinyin": "guā",
+     "radical": "刂",
+     "radicalName": "立刀旁",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "用刀等贴着物体表面去掉；风吹过",
+     "words": [
+      "刮风",
+      "刮胡子"
+     ]
+    },
+    "捉": {
+     "pinyin": "zhuō",
+     "radical": "扌",
+     "radicalName": "提手旁",
+     "strokeCount": 10,
+     "structure": "左右",
+     "meaning": "用手抓住",
+     "words": [
+      "捉住",
+      "捉迷藏"
+     ]
     }
    },
    "writeChars": [
-    "封"
+    "抽",
+    "封",
+    "严",
+    "挡",
+    "坛",
+    "显",
+    "苍",
+    "药",
+    "材",
+    "软",
+    "刮",
+    "捉"
    ]
   },
   {
