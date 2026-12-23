@@ -1301,6 +1301,72 @@
           "纸张"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "tr26",
+        "lesson": 4,
+        "sentence": "秋天到了，山上的___叶红得像火。",
+        "options": [
+          "枫",
+          "风",
+          "疯"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr27",
+        "lesson": 5,
+        "sentence": "夜空中的星星一闪一闪，亮___晶的。",
+        "options": [
+          "晶",
+          "品",
+          "昌"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr28",
+        "lesson": 5,
+        "sentence": "她把一颗颗___子穿成了漂亮的项链。",
+        "options": [
+          "珠",
+          "株",
+          "朱"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr29",
+        "lesson": 6,
+        "sentence": "看电影前，我们先去买___。",
+        "options": [
+          "票",
+          "漂",
+          "飘"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr30",
+        "lesson": 6,
+        "sentence": "公共汽车上人很多，大家___在一起。",
+        "options": [
+          "挤",
+          "济",
+          "齐"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr31",
+        "lesson": 6,
+        "sentence": "重阳节那天，我们一起去赏___花。",
+        "options": [
+          "菊",
+          "鞠",
+          "匊"
+        ],
+        "answerIndex": 0
       }
     ]
   },
