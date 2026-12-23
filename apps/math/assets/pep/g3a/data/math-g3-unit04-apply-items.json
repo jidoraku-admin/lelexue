@@ -3,7 +3,7 @@
     "format": "question-model v1（MA-34；2★ 应用题，规则见 docs/product/math-2star-3star-draft.md）",
     "subject": "math",
     "unit": "第 4 单元 多位数乘一位数（人教版三年级上册，含数字编码）",
-    "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；12 个知识点共 78 题（k009 含 2 道提出问题题，MA-80；k012 含 4 道填空式／说理由题，MA-88、MA-90）；status=draft，发布需真人题库审核（0016）；MA-34 第 3 批（第 4 单元），第 1 单元与第 5–7 单元后续批次导入"
+    "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；12 个知识点共 78 题（k009 含 2 道提出问题题，MA-80；k012 含 4 道填空式／说理由题，MA-88、MA-90）；status=draft，发布需真人题库审核（0016）；MA-34 第 3 批（第 4 单元），第 1 单元与第 5–7 单元后续批次导入；MA-94：a075、a077 改为 math.apply_fill 真填空（answer.kind=fill，values 每空一项）"
   },
   "items": [
     {
@@ -3347,25 +3347,18 @@
         "knowledgePoints": [
             "math.g3.v1.u04.k012"
         ],
-        "itemType": "math.apply_choice",
+        "itemType": "math.apply_fill",
         "difficulty": 2,
         "stem": {
             "text": "编班级号：6 个年级，每个年级最多 9 个班，号码是「年级＋班级」。填空：年级用 __ 位，班级用 __ 位，一共 __ 位。"
         },
-        "options": [
-            {
-                "text": "1、1、2"
-            },
-            {
-                "text": "1、2、3"
-            },
-            {
-                "text": "2、2、4"
-            }
-        ],
         "answer": {
-            "kind": "choice",
-            "index": 0
+            "kind": "fill",
+            "values": [
+                "1",
+                "1",
+                "2"
+            ]
         },
         "params": {
             "hint": "视视：最大的数是 6 和 9，都是一位数。"
@@ -3437,25 +3430,17 @@
         "knowledgePoints": [
             "math.g3.v1.u04.k012"
         ],
-        "itemType": "math.apply_choice",
+        "itemType": "math.apply_fill",
         "difficulty": 2,
         "stem": {
             "text": "学校有 300 名同学参加运动会，要给每人编号。填空：最大的号是 300，它是 __ 位数，所以号码至少要用 __ 位。"
         },
-        "options": [
-            {
-                "text": "2、2"
-            },
-            {
-                "text": "3、3"
-            },
-            {
-                "text": "3、2"
-            }
-        ],
         "answer": {
-            "kind": "choice",
-            "index": 1
+            "kind": "fill",
+            "values": [
+                "3",
+                "3"
+            ]
         },
         "params": {
             "hint": "视视：先数一数 300 有几位，号码位数要够用。"
