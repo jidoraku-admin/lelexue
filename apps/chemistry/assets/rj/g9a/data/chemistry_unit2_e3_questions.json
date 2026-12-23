@@ -47,14 +47,14 @@
           "id": "e3-q4",
           "knowledgePointId": "chemistry.g9.v1.u02.k003",
           "level": 1,
-          "prompt": "预测：把燃着的木条伸入一瓶二氧化碳中，木条的现象是？",
+          "prompt": "预测：把燃着的木条伸入一瓶氧气中，木条的现象是？",
           "options": [
             "木条熄灭",
             "木条燃烧更旺",
             "木条发出蓝色火焰"
           ],
-          "answerIndex": 0,
-          "explanation": "二氧化碳不燃烧也不支持燃烧，燃着的木条会熄灭。"
+          "answerIndex": 1,
+          "explanation": "氧气能支持燃烧，燃着的木条在氧气中燃烧得更旺。"
         },
         {
           "id": "e3-q5",
