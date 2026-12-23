@@ -17,7 +17,6 @@ void main() {
   const knownGaps = <String>{
     'en.g3a.u01.a.letters-a-d',
     'en.g3a.u01.r.reading',
-    'en.g3a.u02.a.greet-chant',
     'en.g3a.u02.a.letters-e-h',
     'en.g3a.u02.b.i-have',
     'en.g3a.u02.r.reading',
