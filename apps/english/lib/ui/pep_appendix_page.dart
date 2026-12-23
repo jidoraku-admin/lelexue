@@ -6,7 +6,7 @@ import '../data/english_edition.dart';
 import '../data/speech_player.dart';
 import '../domain/pep_appendix.dart';
 
-/// EN-T-352：「复习与附录」——Revision 4 页、附录 2 六首歌谣、附录 5 六句表达法、附录 6 字母表，各带练习。
+/// EN-T-352：「复习与附录」——Revision 4 页、附录 1 六首歌曲、附录 2 六首歌谣、附录 5 六句表达法、附录 6 字母表，各带练习。
 class PepAppendixPage extends StatefulWidget {
   const PepAppendixPage({super.key});
 
@@ -99,6 +99,33 @@ class _PepAppendixPageState extends State<PepAppendixPage> {
               ),
               for (var j = 0; j < d.revisions[i].practice.length; j++)
                 _quiz('rev$i-q$j', d.revisions[i].practice[j]),
+            ],
+          ),
+        ),
+      ),
+  ];
+
+  List<Widget> _songs(AppendixData d) => [
+    for (var i = 0; i < d.songs.length; i++)
+      LxCard(
+        key: Key('song-${i + 1}'),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'p${d.songs[i].page} ${d.songs[i].title}',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              Text(d.songs[i].goal),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                children: [for (final w in d.songs[i].points) _word(w)],
+              ),
+              for (var j = 0; j < d.songs[i].practice.length; j++)
+                _quiz('song$i-q$j', d.songs[i].practice[j]),
             ],
           ),
         ),
@@ -199,6 +226,7 @@ class _PepAppendixPageState extends State<PepAppendixPage> {
             padding: const EdgeInsets.all(16),
             children: [
               _section('revision', 'Revision 复习（${d.revisions.length} 页）', _revision(d)),
+              _section('songs', '附录 1 歌曲（${d.songs.length} 首）', _songs(d)),
               _section('chants', '附录 2 语音歌谣（${d.chants.length} 首）', _chants(d)),
               _section('expressions', '附录 5 常用表达法（${d.expressions.length} 句）', _expressions(d)),
               _section('alphabet', '附录 6 字母表（${d.alphabet.length} 个字母）', _alphabet(d)),

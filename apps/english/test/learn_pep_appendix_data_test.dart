@@ -27,6 +27,18 @@ void main() {
     expect(['ai', 'human'], contains(d['authored_by']));
   });
 
+  test('附录 1：六首歌曲，页码 78–79，每首 ≥2 题，覆盖 Unit 1–6', () {
+    final songs = (d['appendix1'] as List).cast<Map<String, dynamic>>();
+    expect(songs.length, 6);
+    expect(songs.map((s) => s['unit']).toList(),
+        [for (var i = 1; i <= 6; i++) 'Unit $i']);
+    for (final s in songs) {
+      expect(s['textbookPage'], inInclusiveRange(78, 79));
+      expect((s['points'] as List), isNotEmpty);
+      checkPractice(s);
+    }
+  });
+
   test('附录 2：六首歌谣合计覆盖 26 个字母，页码在 80–82', () {
     expect(chants.length, 6);
     final all = <String>[];

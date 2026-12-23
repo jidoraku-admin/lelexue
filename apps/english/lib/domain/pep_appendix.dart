@@ -1,4 +1,4 @@
-/// EN-T-352：复习与附录（Revision、附录 2/5/6）解析，数据在 assets/learn/pep/appendix.json。
+/// EN-T-352：复习与附录（Revision、附录 1/2/5/6）解析，数据在 assets/learn/pep/appendix.json。
 library;
 
 import 'dart:convert';
@@ -12,6 +12,14 @@ class AppendixQ {
 
 class RevisionPage {
   const RevisionPage(this.page, this.title, this.goal, this.points, this.practice);
+  final int page;
+  final String title, goal;
+  final List<String> points;
+  final List<AppendixQ> practice;
+}
+
+class SongItem {
+  const SongItem(this.page, this.title, this.goal, this.points, this.practice);
   final int page;
   final String title, goal;
   final List<String> points;
@@ -41,12 +49,14 @@ class AlphabetLetter {
 class AppendixData {
   const AppendixData({
     required this.revisions,
+    required this.songs,
     required this.chants,
     required this.expressions,
     required this.alphabet,
     required this.alphabetPractice,
   });
   final List<RevisionPage> revisions;
+  final List<SongItem> songs;
   final List<ChantItem> chants;
   final List<ExpressionItem> expressions;
   final List<AlphabetLetter> alphabet;
@@ -76,6 +86,16 @@ AppendixData parseAppendix(String source) {
           r['goal'] as String,
           (r['points'] as List).cast<String>(),
           _qs(r['practice']),
+        ),
+    ],
+    songs: [
+      for (final c in list('appendix1'))
+        SongItem(
+          c['textbookPage'] as int,
+          c['title'] as String,
+          c['goal'] as String,
+          (c['points'] as List).cast<String>(),
+          _qs(c['practice']),
         ),
     ],
     chants: [
