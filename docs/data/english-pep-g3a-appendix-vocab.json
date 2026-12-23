@@ -5,6 +5,7 @@
   "status": "not_checked：本轮无 PDF，未与课本附录词表做差集比对；拿到 PDF 后核对再改状态",
   "headwords": [
     "air",
+    "animal",
     "apple",
     "arm",
     "aunt",
@@ -23,6 +24,7 @@
     "colour",
     "cousin",
     "cut",
+    "cute",
     "dad",
     "dog",
     "ear",
@@ -32,6 +34,7 @@
     "eye",
     "family",
     "farm",
+    "fast",
     "father",
     "fish",
     "five",
@@ -39,7 +42,9 @@
     "four",
     "fox",
     "friend",
+    "giraffe",
     "give",
+    "go",
     "good",
     "grandfather",
     "grandma",
@@ -58,6 +63,7 @@
     "listen",
     "make",
     "me",
+    "miss",
     "monkey",
     "mother",
     "mouth",
@@ -86,6 +92,7 @@
     "small",
     "smile",
     "sun",
+    "tall",
     "ten",
     "that",
     "this",
@@ -99,6 +106,7 @@
     "white",
     "year",
     "yellow",
-    "your"
+    "your",
+    "zoo"
   ]
 }
