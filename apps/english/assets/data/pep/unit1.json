@@ -48,19 +48,23 @@
   },
   {
    "en": "smile",
-   "zh": "微笑"
+   "zh": "微笑",
+   "page": 8
   },
   {
    "en": "listen",
-   "zh": "听"
+   "zh": "听",
+   "page": 8
   },
   {
    "en": "help",
-   "zh": "帮助"
+   "zh": "帮助",
+   "page": 8
   },
   {
    "en": "share",
-   "zh": "分享"
+   "zh": "分享",
+   "page": 7
   }
  ],
  "sentences": [

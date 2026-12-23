@@ -1102,6 +1102,83 @@
           "堵"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "tr40",
+        "lesson": 25,
+        "sentence": "早晨，他___开惺忪的睡眼，窗外已经亮了。",
+        "options": [
+          "睁",
+          "挣",
+          "峥"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr41",
+        "lesson": 25,
+        "sentence": "小女孩___着大眼睛，一下一下地看着雪花。",
+        "options": [
+          "眨",
+          "乏",
+          "贬"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr42",
+        "lesson": 25,
+        "sentence": "弟弟把眼睛___得圆圆的，盯着魔术师的手。",
+        "options": [
+          "瞪",
+          "澄",
+          "凳"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr43",
+        "lesson": 25,
+        "sentence": "他躲在树后，___着远处走来的客人。",
+        "options": [
+          "瞅",
+          "揪",
+          "啾"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr44",
+        "lesson": 25,
+        "sentence": "听了妈妈的故事，姐姐感动得眼___湿润了。",
+        "options": [
+          "眶",
+          "框",
+          "匡"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr45",
+        "lesson": 25,
+        "sentence": "小鹿看见陌生人，吓得___在原地不敢动。",
+        "options": [
+          "呆",
+          "保",
+          "杲"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr46",
+        "lesson": 25,
+        "sentence": "这次考试作弊的事，有目共___，没人能抵赖。",
+        "options": [
+          "睹",
+          "赌",
+          "堵"
+        ],
+        "answerIndex": 0
       }
     ]
   },
