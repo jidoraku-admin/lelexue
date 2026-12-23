@@ -46,7 +46,7 @@ void main() {
     final u = load(1);
     final ls = lessonsOf(u);
     final w1 = ls[0].steps.first.level.questions.map((q) => q.id).toSet();
-    expect(w1.contains('w-hello') || w1.contains('wz-hello'), isTrue);
+    expect(w1.contains('w-name') || w1.contains('wz-name'), isTrue);
     final ids = [
       for (final l in ls)
         for (final q in l.questions) q.id,

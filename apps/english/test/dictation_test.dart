@@ -24,7 +24,7 @@ void main() {
 
   test('池子：词与短句都有音频键，模板句不入组', () {
     final pool = buildDictationPool(_unit(), _audio());
-    expect(pool.where((e) => e.isWord).length, 12);
+    expect(pool.where((e) => e.isWord).length, 9);
     expect(pool.where((e) => !e.isWord), isNotEmpty);
     for (final e in pool) {
       expect(_audio(), contains(e.text));
@@ -34,8 +34,8 @@ void main() {
   });
 
   test('无音频的条目不入组', () {
-    final pool = buildDictationPool(_unit(), {'hello'});
-    expect(pool.map((e) => e.text), ['hello']);
+    final pool = buildDictationPool(_unit(), {'name'});
+    expect(pool.map((e) => e.text), ['name']);
   });
 
   test('一组 5 个、不重复、词与短句交替', () {

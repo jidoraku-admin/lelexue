@@ -6,30 +6,6 @@
   "validation": "not_checked",
   "vocab": [
     {
-      "en": "hello",
-      "zh": "你好",
-      "example": "Hello, Amy!",
-      "imageAsset": "assets/art/pep/words/hello.svg",
-      "audioAsset": "assets/audio/hello.wav",
-      "slowAudioAsset": "assets/audio/slow/hello.wav"
-    },
-    {
-      "en": "hi",
-      "zh": "嗨；你好",
-      "example": "Hi, Tom!",
-      "imageAsset": "assets/art/pep/words/hi.svg",
-      "audioAsset": "assets/audio/hi.wav",
-      "slowAudioAsset": "assets/audio/slow/hi.wav"
-    },
-    {
-      "en": "bye",
-      "zh": "再见",
-      "example": "Bye, Mike!",
-      "imageAsset": "assets/art/pep/words/bye.svg",
-      "audioAsset": "assets/audio/bye.wav",
-      "slowAudioAsset": "assets/audio/slow/bye.wav"
-    },
-    {
       "en": "smile",
       "zh": "微笑",
       "example": "I smile at you.",
