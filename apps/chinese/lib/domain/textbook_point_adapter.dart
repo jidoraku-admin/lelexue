@@ -61,15 +61,21 @@ SentenceFillConfig? buildTextbookPointChoiceConfig(
   AnswerReporter onAnswer,
 ) {
   final questions = <SentenceFillQuestion>[];
+  var seq = 0;
   for (final i in group.items) {
     final answer = i.answer;
     if (answer == null || i.options.length < 2 || !i.options.contains(answer)) {
       continue;
     }
-    final options = shuffledById(i.id, [
+    final shuffled = shuffledById(i.id, [
       for (var k = 0; k < i.options.length; k++)
         GameItem(id: '${i.id}-$k', prompt: i.options[k]),
     ]);
+    // 组内按出题顺序轮转答案位置，保证各位置占比均衡（小样本下纯哈希会偏）。
+    final from = shuffled.indexWhere((o) => o.prompt == answer);
+    final to = seq++ % shuffled.length;
+    final options = [...shuffled];
+    options.insert(to, options.removeAt(from));
     questions.add(
       SentenceFillQuestion(
         id: '${group.id}-${i.id}',

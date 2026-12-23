@@ -386,8 +386,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u01.l1#13",
@@ -405,8 +405,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": true,
-            "explain": true
+            "game": false,
+            "explain": false
           },
           "content_ids": [
             "learn:u01.l1#13",
@@ -427,8 +427,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": true,
-            "explain": true
+            "game": false,
+            "explain": false
           },
           "content_ids": [
             "learn:u01.l1#5",
@@ -446,7 +446,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -490,7 +490,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -529,7 +529,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u01.l2#11",
@@ -567,7 +567,9 @@
           },
           "content_ids": [
             "learn:u01.l2#3",
-            "learn:u01.l2#14"
+            "learn:u01.l2#14",
+            "quiz:lq-u01-l2-03",
+            "quiz:lq-u01-l2-07"
           ]
         },
         {
@@ -615,7 +617,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u01.l2#4",
@@ -631,7 +633,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u01.l2#15",
@@ -664,7 +666,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u01.l2#5",
@@ -681,7 +683,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u01.l2#19",
@@ -718,7 +720,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -737,7 +739,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -756,8 +758,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": true,
-            "explain": true
+            "game": false,
+            "explain": false
           },
           "content_ids": [
             "learn:u01.l2#9",
@@ -772,7 +774,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -819,7 +821,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -838,7 +840,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -857,7 +859,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -877,7 +879,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u02.l1#5",
@@ -933,7 +935,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u02.l1#6",
@@ -973,7 +975,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -993,7 +995,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u02.l1#9",
@@ -1010,7 +1012,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u02.l1#7",
@@ -1038,7 +1040,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u02.l2#6",
@@ -1079,7 +1081,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u02.l2#2",
@@ -1097,7 +1099,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": true
           },
           "content_ids": [
@@ -1117,7 +1119,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u02.l2#3",
@@ -1136,7 +1138,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u02.l2#6",
@@ -1171,7 +1173,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u02.l2#6",
@@ -1219,7 +1221,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u02.l3#2",
@@ -1237,8 +1239,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u02.l3#6",
@@ -1298,7 +1300,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u02.l3#6",
@@ -1353,7 +1355,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u02.l3#7",
@@ -1381,7 +1383,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u02.a1#7",
@@ -1398,7 +1400,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u02.a1#7",
@@ -1435,8 +1437,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u02.a1#5",
@@ -1478,7 +1480,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u03.l1#3",
@@ -1499,7 +1501,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u03.l1#5",
@@ -1556,7 +1558,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u03.l1#1",
@@ -1593,8 +1595,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u03.l1#4",
@@ -1612,8 +1614,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u03.l1#5",
@@ -1631,8 +1633,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u03.l1#4",
@@ -1715,7 +1717,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": true
           },
           "content_ids": [
@@ -1734,8 +1736,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u03.l2#8",
@@ -1753,8 +1755,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u03.l2#1",
@@ -1772,7 +1774,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -1849,7 +1851,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u03.l2#0",
@@ -1909,7 +1911,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -1928,7 +1930,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": true
           },
           "content_ids": [
@@ -1947,7 +1949,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -1966,7 +1968,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -2011,7 +2013,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u04.l1#9",
@@ -2049,7 +2051,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u04.l1#6",
@@ -2084,7 +2086,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u04.l1#3",
@@ -2120,7 +2122,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u04.l1#2",
@@ -2157,7 +2159,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u04.l1#7",
@@ -2176,8 +2178,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": true,
-            "explain": true
+            "game": false,
+            "explain": false
           },
           "content_ids": [
             "learn:u04.l1#5",
@@ -2240,7 +2242,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -2281,7 +2283,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -2363,7 +2365,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": true,
+            "game": false,
             "explain": true
           },
           "content_ids": [
@@ -2387,7 +2389,8 @@
           },
           "content_ids": [
             "learn:u04.l3#1",
-            "quiz:lq-u04-l3-09"
+            "quiz:lq-u04-l3-09",
+            "quiz:lq-u04-l3-03"
           ]
         },
         {
@@ -2397,8 +2400,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u04.l3#4",
@@ -2417,7 +2420,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u04.l3#4",
@@ -2435,7 +2438,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -2454,7 +2457,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -2474,7 +2477,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u04.l3#6",
@@ -2553,7 +2556,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u04.l2#9",
@@ -2614,8 +2617,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u05.l1#4",
@@ -2633,7 +2636,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": true
           },
           "content_ids": [
@@ -2652,7 +2655,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": true
           },
           "content_ids": [
@@ -2671,8 +2674,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u05.l1#6",
@@ -2709,8 +2712,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u05.l1#7",
@@ -2737,7 +2740,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": true
           },
           "content_ids": [
@@ -2757,7 +2760,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u05.l2#7",
@@ -2775,7 +2778,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -2793,8 +2796,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": true,
-            "explain": true
+            "game": false,
+            "explain": false
           },
           "content_ids": [
             "learn:u05.l2#7",
@@ -2815,7 +2818,12 @@
             "game": false,
             "explain": false
           },
-          "content_ids": []
+          "content_ids": [
+            "learn:u05.l2#1",
+            "learn:u05.l2#6",
+            "quiz:lq-u05-l2-04",
+            "quiz:lq-u05-l2-06"
+          ]
         },
         {
           "id": "KP-133",
@@ -2827,8 +2835,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u05.l2#4",
@@ -2850,7 +2858,9 @@
             "explain": false
           },
           "content_ids": [
-            "quiz:lq-u05-l2-c50r-02"
+            "quiz:lq-u05-l2-c50r-02",
+            "learn:u05.l2#5",
+            "quiz:lq-u05-l2-c50r-01"
           ]
         },
         {
@@ -2885,7 +2895,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": true
           },
           "content_ids": [
@@ -2944,7 +2954,11 @@
             "game": false,
             "explain": false
           },
-          "content_ids": []
+          "content_ids": [
+            "learn:u06.l1#1",
+            "quiz:lq-u06-l1-07",
+            "quiz:lq-u06-l1-08"
+          ]
         },
         {
           "id": "KP-140",
@@ -2990,7 +3004,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -3009,7 +3023,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -3029,7 +3043,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u06.l1#6",
@@ -3056,7 +3070,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u06.l2#4",
@@ -3074,7 +3088,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -3093,7 +3107,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u06.l2#1",
@@ -3112,7 +3126,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u06.l2#4",
@@ -3146,12 +3160,15 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": true,
-            "explain": true
+            "game": false,
+            "explain": false
           },
           "content_ids": [
             "quiz:lq-u06-l2-06",
-            "quiz:lq-u06-l3-07"
+            "quiz:lq-u06-l3-07",
+            "learn:u06.l2#1",
+            "learn:u06.l2#8",
+            "quiz:lq-u06-l2-02"
           ]
         },
         {
@@ -3178,13 +3195,14 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": true,
-            "explain": true
+            "game": false,
+            "explain": false
           },
           "content_ids": [
             "quiz:lq-u06-l2-c50r-03",
             "quiz:lq-u06-l2-c50-06",
-            "quiz:lq-u06-l2-15"
+            "quiz:lq-u06-l2-15",
+            "learn:u06.l2#2"
           ]
         },
         {
@@ -3237,10 +3255,13 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u06.x5#0",
+            "learn:u06.x5#4",
+            "quiz:lq-u06-x5-01",
+            "quiz:lq-u06-x5-02",
             "learn:u06.l2#7",
             "quiz:lq-u06-l2-c61-03",
             "quiz:lq-u06-l2-c61-04"
@@ -3253,8 +3274,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u06.l2#5",
@@ -3322,7 +3343,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": true
           },
           "content_ids": [
@@ -3342,7 +3363,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u06.l3#4",
@@ -3397,7 +3418,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": true,
+            "game": false,
             "explain": false
           },
           "content_ids": [
@@ -3415,8 +3436,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u06.l3#4",
@@ -3444,7 +3465,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u06.a3#6",
@@ -3466,7 +3487,7 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u06.a3#2",
@@ -3484,11 +3505,12 @@
             "learn": true,
             "quiz": true,
             "game": true,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u06.a3#4",
-            "quiz:lq-u06-a3-c50-01"
+            "quiz:lq-u06-a3-c50-01",
+            "quiz:lq-u06-a3-c50-02"
           ]
         },
         {
@@ -3499,11 +3521,14 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u06.x5#0",
             "learn:u06.x5#2",
+            "learn:u06.x5#3",
+            "quiz:lq-u06-x5-01",
+            "quiz:lq-u06-x5-02",
             "quiz:lq-u06-x5-c61-01",
             "quiz:lq-u06-x5-c61-02"
           ]
@@ -3524,8 +3549,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u07.l1#9",
@@ -3562,11 +3587,13 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
-            "quiz:lq-u07-l1-32"
+            "quiz:lq-u07-l1-32",
+            "learn:u07.l1#1",
+            "quiz:lq-u07-l1-33"
           ]
         },
         {
@@ -3598,8 +3625,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u07.l1#4",
@@ -3617,8 +3644,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u07.l1#5",
@@ -3652,7 +3679,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": true
           },
           "content_ids": [
@@ -3753,7 +3780,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u07.l2#2",
@@ -3808,8 +3835,8 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
-            "explain": false
+            "game": true,
+            "explain": true
           },
           "content_ids": [
             "learn:u07.l2#5",
@@ -3832,7 +3859,8 @@
           },
           "content_ids": [
             "learn:u07.l2#6",
-            "quiz:lq-u07-l2-26"
+            "quiz:lq-u07-l2-26",
+            "quiz:lq-u07-l2-25"
           ]
         },
         {
@@ -3843,7 +3871,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u07.l2#1",
@@ -3865,7 +3893,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u07.l2#1",
@@ -3886,7 +3914,7 @@
           "product": {
             "learn": true,
             "quiz": true,
-            "game": false,
+            "game": true,
             "explain": false
           },
           "content_ids": [
@@ -3907,7 +3935,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": false
+            "explain": true
           },
           "content_ids": [
             "learn:u07.l2#7",
@@ -3944,7 +3972,7 @@
             "learn": true,
             "quiz": true,
             "game": false,
-            "explain": true
+            "explain": false
           },
           "content_ids": [
             "learn:u07.l2#1",
