@@ -9,10 +9,10 @@
     "points": 191,
     "main": 148,
     "ext": 43,
-    "covered": 179,
-    "gaps": 12,
-    "covered_main": 139,
-    "covered_ext": 40
+    "covered": 190,
+    "gaps": 1,
+    "covered_main": 148,
+    "covered_ext": 42
   },
   "outOfScope": [
     {
@@ -529,6 +529,7 @@
                   3
                 ],
                 "screens": [
+                  2,
                   4
                 ]
               },
@@ -541,6 +542,28 @@
                 "physics.g8.v1.u01.i304"
               ],
               "questionCount": 9
+            },
+            {
+              "ref": "1.3.7",
+              "name": "平均速度（变速运动的粗略描述）",
+              "pages": "23",
+              "pdfPages": "30",
+              "learn": {
+                "lessonId": "ch01-l3",
+                "keyPoints": [],
+                "screens": [
+                  2
+                ]
+              },
+              "questions": [
+                "physics.g8.v1.u01.i502",
+                "physics.g8.v1.u01.i506",
+                "physics.g8.v1.u01.i602",
+                "physics.g8.v1.u01.i201",
+                "physics.g8.v1.u01.i202",
+                "physics.g8.v1.u01.i203"
+              ],
+              "questionCount": 20
             },
             {
               "ref": "1.3.8",
@@ -594,17 +617,7 @@
               "kind": "extension"
             }
           ],
-          "gaps": [
-            {
-              "ref": "1.3.7",
-              "name": "平均速度（变速运动的粗略描述）",
-              "pages": "23",
-              "pdfPages": "30",
-              "fixRow": "PH-IN-59",
-              "reason": "学页无对应内容",
-              "kind": "主线"
-            }
-          ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -822,6 +835,28 @@
               "questionCount": 13
             },
             {
+              "ref": "2.1.4",
+              "name": "固体、液体、气体都能传声",
+              "pages": "34",
+              "pdfPages": "41",
+              "learn": {
+                "lessonId": "ch02-l1",
+                "keyPoints": [],
+                "screens": [
+                  2
+                ]
+              },
+              "questions": [
+                "physics.g8.v1.u02.i801",
+                "physics.g8.v1.u02.i705",
+                "physics.g8.v1.u02.i706",
+                "physics.g8.v1.u02.i887",
+                "physics.g8.v1.u02.i888",
+                "ch02-sound-concept#1"
+              ],
+              "questionCount": 7
+            },
+            {
               "ref": "2.1.5",
               "name": "声以声波形式传播（类比水波）",
               "pages": "33–34",
@@ -916,17 +951,7 @@
               "kind": "extension"
             }
           ],
-          "gaps": [
-            {
-              "ref": "2.1.4",
-              "name": "固体、液体、气体都能传声",
-              "pages": "34",
-              "pdfPages": "41",
-              "fixRow": "PH-IN-59",
-              "reason": "学页无对应内容",
-              "kind": "主线"
-            }
-          ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -956,7 +981,7 @@
                 "physics.g8.v1.u02.i704",
                 "physics.g8.v1.u02.i707"
               ],
-              "questionCount": 31
+              "questionCount": 32
             },
             {
               "ref": "2.2.2",
@@ -1005,6 +1030,28 @@
                 "physics.g8.v1.u02.i894"
               ],
               "questionCount": 4
+            },
+            {
+              "ref": "2.2.4",
+              "name": "人耳听觉范围 20–20 000 Hz；超声波、次声波的定义",
+              "pages": "39",
+              "pdfPages": "46",
+              "learn": {
+                "lessonId": "ch02-l2",
+                "keyPoints": [],
+                "screens": [
+                  2
+                ]
+              },
+              "questions": [
+                "physics.g8.v1.u02.i705",
+                "physics.g8.v1.u02.i708",
+                "physics.g8.v1.u02.i710",
+                "physics.g8.v1.u02.i711",
+                "physics.g8.v1.u02.i712",
+                "physics.g8.v1.u02.i713"
+              ],
+              "questionCount": 20
             },
             {
               "ref": "2.2.5",
@@ -1123,17 +1170,7 @@
               "kind": "extension"
             }
           ],
-          "gaps": [
-            {
-              "ref": "2.2.4",
-              "name": "人耳听觉范围 20–20 000 Hz；超声波、次声波的定义",
-              "pages": "39",
-              "pdfPages": "46",
-              "fixRow": "PH-IN-59",
-              "reason": "学页无对应内容",
-              "kind": "主线"
-            }
-          ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -1384,7 +1421,7 @@
                 "physics.g8.v1.u02.i711",
                 "physics.g8.v1.u02.i717"
               ],
-              "questionCount": 17
+              "questionCount": 19
             },
             {
               "ref": "2.4.2",
@@ -1482,6 +1519,26 @@
               "questionCount": 5
             },
             {
+              "ref": "2.4.6",
+              "name": "控制噪声三个方面：防止产生、阻断传播、防止进入耳朵",
+              "pages": "51",
+              "pdfPages": "58",
+              "learn": {
+                "lessonId": "ch02-l4",
+                "keyPoints": [
+                  1
+                ],
+                "screens": [
+                  4
+                ]
+              },
+              "questions": [
+                "physics.g8.v1.u02.i907",
+                "physics.g8.v1.u02.i908"
+              ],
+              "questionCount": 2
+            },
+            {
               "ref": "2.4.7",
               "name": "生活中的控制措施举例（消声器、隔音墙、耳罩、禁鸣）",
               "pages": "51",
@@ -1506,20 +1563,10 @@
                 "physics.g8.v1.u02.i719",
                 "physics.g8.v1.u02.i720"
               ],
-              "questionCount": 17
+              "questionCount": 20
             }
           ],
-          "gaps": [
-            {
-              "ref": "2.4.6",
-              "name": "控制噪声三个方面：防止产生、阻断传播、防止进入耳朵",
-              "pages": "51",
-              "pdfPages": "58",
-              "fixRow": "PH-IN-59",
-              "reason": "题不足 2 道（0）",
-              "kind": "主线"
-            }
-          ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -1553,7 +1600,7 @@
                 "physics.g8.v1.u02.i719",
                 "physics.g8.v1.u02.i720"
               ],
-              "questionCount": 15
+              "questionCount": 17
             },
             {
               "ref": "2.5.2",
@@ -1578,7 +1625,7 @@
                 "physics.g8.v1.u02.i718",
                 "physics.g8.v1.u02.i719"
               ],
-              "questionCount": 17
+              "questionCount": 19
             },
             {
               "ref": "2.5.3",
@@ -1602,19 +1649,30 @@
                 "ch02-sound-application#31"
               ],
               "questionCount": 4
-            }
-          ],
-          "gaps": [
+            },
             {
               "ref": "2.5.4",
               "name": "展示评价：隔音性能、空间占用、材料易得/安全/环保；改进",
               "pages": "54",
               "pdfPages": "61",
-              "fixRow": "PH-IN-59",
-              "reason": "题不足 2 道（1）",
-              "kind": "主线"
+              "learn": {
+                "lessonId": "ch02-l5",
+                "keyPoints": [
+                  3
+                ],
+                "screens": [
+                  2,
+                  4
+                ]
+              },
+              "questions": [
+                "physics.g8.v1.u02.i909",
+                "ch02-sound-application#30"
+              ],
+              "questionCount": 2
             }
           ],
+          "gaps": [],
           "extension": []
         }
       ]
@@ -2095,7 +2153,7 @@
                 "physics.g8.v1.u03.i705",
                 "physics.g8.v1.u03.i706"
               ],
-              "questionCount": 25
+              "questionCount": 26
             },
             {
               "ref": "3.3.3",
@@ -2120,7 +2178,7 @@
                 "physics.g8.v1.u03.i711",
                 "physics.g8.v1.u03.i801"
               ],
-              "questionCount": 19
+              "questionCount": 20
             },
             {
               "ref": "3.3.4",
@@ -2557,19 +2615,27 @@
                 "physics.g8.v1.u03.i872"
               ],
               "questionCount": 3
-            }
-          ],
-          "gaps": [
+            },
             {
               "ref": "3.4.7",
               "name": "水资源与节水（STSE）",
               "pages": "79",
               "pdfPages": "86",
-              "fixRow": "PH-IN-59",
-              "reason": "学页无对应内容",
-              "kind": "拓展"
+              "learn": {
+                "lessonId": "ch03-l4",
+                "keyPoints": [],
+                "screens": [
+                  2
+                ]
+              },
+              "questions": [
+                "physics.g8.v1.u03.i873"
+              ],
+              "questionCount": 1,
+              "kind": "extension"
             }
           ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -2602,7 +2668,7 @@
                 "physics.g8.v1.u03.i810",
                 "physics.g8.v1.u03.i813"
               ],
-              "questionCount": 42
+              "questionCount": 43
             },
             {
               "ref": "3.5.2",
@@ -2628,29 +2694,53 @@
                 "physics.g8.v1.u03.i705",
                 "physics.g8.v1.u03.i706"
               ],
-              "questionCount": 25
-            }
-          ],
-          "gaps": [
+              "questionCount": 26
+            },
             {
               "ref": "3.5.3",
               "name": "水蒸气烫伤更严重，揭锅盖要避让",
               "pages": "83",
               "pdfPages": "90",
-              "fixRow": "PH-IN-59",
-              "reason": "学页无对应内容",
-              "kind": "主线"
+              "learn": {
+                "lessonId": "ch03-l5",
+                "keyPoints": [],
+                "screens": [
+                  2
+                ]
+              },
+              "questions": [
+                "physics.g8.v1.u03.i817",
+                "physics.g8.v1.u03.i847",
+                "physics.g8.v1.u03.i832",
+                "physics.g8.v1.u03.i839",
+                "physics.g8.v1.u03.i840",
+                "physics.g8.v1.u03.i862"
+              ],
+              "questionCount": 7
             },
             {
               "ref": "3.5.4",
               "name": "提出改进建议、实施检验、展示交流",
               "pages": "83",
               "pdfPages": "90",
-              "fixRow": "PH-IN-59",
-              "reason": "题不足 2 道（0）",
-              "kind": "主线"
+              "learn": {
+                "lessonId": "ch03-l5",
+                "keyPoints": [
+                  3
+                ],
+                "screens": [
+                  2,
+                  4
+                ]
+              },
+              "questions": [
+                "physics.g8.v1.u03.i910",
+                "physics.g8.v1.u03.i911"
+              ],
+              "questionCount": 2
             }
           ],
+          "gaps": [],
           "extension": []
         }
       ]
@@ -2714,7 +2804,7 @@
                 "physics.g8.v1.u04.i701",
                 "physics.g8.v1.u04.i702"
               ],
-              "questionCount": 17
+              "questionCount": 18
             },
             {
               "ref": "4.1.3",
@@ -2746,7 +2836,25 @@
                 "ch04-application#12",
                 "ch04-application#13"
               ],
-              "questionCount": 22
+              "questionCount": 23
+            },
+            {
+              "ref": "4.1.4",
+              "name": "直线传播的应用（激光引导掘进、三点一线）",
+              "pages": "90",
+              "pdfPages": "97",
+              "learn": {
+                "lessonId": "ch04-l1",
+                "keyPoints": [],
+                "screens": [
+                  2
+                ]
+              },
+              "questions": [
+                "physics.g8.v1.u04.i912"
+              ],
+              "questionCount": 1,
+              "kind": "extension"
             },
             {
               "ref": "4.1.5",
@@ -2840,17 +2948,7 @@
               "kind": "extension"
             }
           ],
-          "gaps": [
-            {
-              "ref": "4.1.4",
-              "name": "直线传播的应用（激光引导掘进、三点一线）",
-              "pages": "90",
-              "pdfPages": "97",
-              "fixRow": "PH-IN-59",
-              "reason": "学页无对应内容",
-              "kind": "拓展"
-            }
-          ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -2888,7 +2986,28 @@
                 "ch04-observation-reflection#3",
                 "ch04-observation-reflection#4"
               ],
-              "questionCount": 15
+              "questionCount": 16
+            },
+            {
+              "ref": "4.2.2",
+              "name": "实验：探究光的反射定律（纸板、量角器、折转纸板）",
+              "pages": "93–94",
+              "pdfPages": "100–101",
+              "learn": {
+                "lessonId": "ch04-l2",
+                "keyPoints": [
+                  0
+                ],
+                "screens": [
+                  2,
+                  5
+                ]
+              },
+              "questions": [
+                "ch04-application#14",
+                "physics.g8.v1.u04.i913"
+              ],
+              "questionCount": 2
             },
             {
               "ref": "4.2.3",
@@ -2918,7 +3037,7 @@
                 "ch04-application#15",
                 "ch04-application#16"
               ],
-              "questionCount": 23
+              "questionCount": 24
             },
             {
               "ref": "4.2.4",
@@ -2943,7 +3062,7 @@
                 "physics.g8.v1.u04.i704",
                 "ch04-observation-reflection#1"
               ],
-              "questionCount": 9
+              "questionCount": 10
             },
             {
               "ref": "4.2.5",
@@ -3007,17 +3126,7 @@
               "kind": "extension"
             }
           ],
-          "gaps": [
-            {
-              "ref": "4.2.2",
-              "name": "实验：探究光的反射定律（纸板、量角器、折转纸板）",
-              "pages": "93–94",
-              "pdfPages": "100–101",
-              "fixRow": "PH-IN-59",
-              "reason": "题不足 2 道（1）",
-              "kind": "主线"
-            }
-          ],
+          "gaps": [],
           "extension": []
         },
         {
@@ -3182,7 +3291,7 @@
                 "ch04-application#17",
                 "ch04-application#19"
               ],
-              "questionCount": 17
+              "questionCount": 18
             },
             {
               "ref": "4.4.2",
@@ -3208,7 +3317,7 @@
                 "ch04-application#19",
                 "physics.g8.v1.u04.i703"
               ],
-              "questionCount": 15
+              "questionCount": 16
             },
             {
               "ref": "4.4.3",
@@ -3354,7 +3463,7 @@
                 "physics.g8.v1.u04.i801",
                 "physics.g8.v1.u04.i804"
               ],
-              "questionCount": 16
+              "questionCount": 17
             },
             {
               "ref": "4.5.2",
@@ -4284,7 +4393,7 @@
                 "physics.g8.v1.u06.i603",
                 "physics.g8.v1.u06.i604"
               ],
-              "questionCount": 59
+              "questionCount": 60
             },
             {
               "ref": "6.1.2",
@@ -4402,7 +4511,7 @@
                 "ch06-balance-reading#5",
                 "ch06-balance-reading#7"
               ],
-              "questionCount": 21
+              "questionCount": 22
             },
             {
               "ref": "6.1.7",
@@ -4489,7 +4598,7 @@
                 "physics.g8.v1.u06.i612",
                 "ch06-density-application#3"
               ],
-              "questionCount": 26
+              "questionCount": 27
             },
             {
               "ref": "6.2.2",
@@ -4514,7 +4623,7 @@
                 "physics.g8.v1.u06.i608",
                 "physics.g8.v1.u06.i612"
               ],
-              "questionCount": 43
+              "questionCount": 44
             },
             {
               "ref": "6.2.3",
@@ -4590,7 +4699,7 @@
                 "physics.g8.v1.u06.i608",
                 "physics.g8.v1.u06.i612"
               ],
-              "questionCount": 28
+              "questionCount": 29
             },
             {
               "ref": "6.2.6",
@@ -4672,7 +4781,7 @@
                 "physics.g8.v1.u06.i742",
                 "physics.g8.v1.u06.i743"
               ],
-              "questionCount": 6
+              "questionCount": 7
             },
             {
               "ref": "6.3.2",
@@ -4697,7 +4806,7 @@
                 "physics.g8.v1.u06.i743",
                 "physics.g8.v1.u06.i855"
               ],
-              "questionCount": 6
+              "questionCount": 7
             },
             {
               "ref": "6.3.3",
@@ -4724,6 +4833,27 @@
               "questionCount": 5
             },
             {
+              "ref": "6.3.4",
+              "name": "实验：测小石块密度",
+              "pages": "150",
+              "pdfPages": "157",
+              "learn": {
+                "lessonId": "ch06-l3",
+                "keyPoints": [
+                  0
+                ],
+                "screens": [
+                  2,
+                  4
+                ]
+              },
+              "questions": [
+                "physics.g8.v1.u06.i605",
+                "physics.g8.v1.u06.i914"
+              ],
+              "questionCount": 2
+            },
+            {
               "ref": "6.3.5",
               "name": "细微差别中的重大发现：瑞利与氩（科学世界）",
               "pages": "150",
@@ -4742,17 +4872,7 @@
               "kind": "extension"
             }
           ],
-          "gaps": [
-            {
-              "ref": "6.3.4",
-              "name": "实验：测小石块密度",
-              "pages": "150",
-              "pdfPages": "157",
-              "fixRow": "PH-IN-59",
-              "reason": "题不足 2 道（1）",
-              "kind": "主线"
-            }
-          ],
+          "gaps": [],
           "extension": []
         },
         {
