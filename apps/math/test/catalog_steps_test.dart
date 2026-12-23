@@ -28,6 +28,7 @@ void main() {
       'angle',
       'findAngle',
       'geometry',
+      'fractionOps',
       'fraction',
       'placeValue',
     };
@@ -63,6 +64,7 @@ void main() {
     expect(having('findAngle'), {5}); // MA-72：生活里找角接入第 5 单元
     expect(having('geometry'), {5}); // MA-72：线的延伸接入第 5 单元
     expect(having('fraction'), {6});
+    expect(having('fractionOps'), {6}); // MA-72：分数条拼板接入第 6 单元
     expect(having('placeValue'), {4});
   });
 }
