@@ -6707,6 +6707,34 @@
       ],
       "answerIndex": 0,
       "explanation": "漏斗下端的管口紧靠烧杯内壁，液体沿内壁流下，不会溅出。"
+    },
+    {
+      "id": "lq-u03-l1-30",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k001",
+      "level": 1,
+      "prompt": "分子探针能与特定的分子结合并把它标记出来。它主要可以帮助人们做什么？",
+      "options": [
+        "追踪特定分子，研究疾病",
+        "把分子变成原子",
+        "给溶液加热"
+      ],
+      "answerIndex": 0,
+      "explanation": "分子探针能识别并标记目标分子，所以可用于医学与科学研究中追踪特定分子。"
+    },
+    {
+      "id": "lq-u03-l1-31",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k001",
+      "level": 2,
+      "prompt": "关于分子探针，下列说法正确的是？",
+      "options": [
+        "它能识别特定的分子",
+        "它能识别所有的分子",
+        "它只能用来称量原子质量"
+      ],
+      "answerIndex": 0,
+      "explanation": "分子探针的特点是只识别特定的目标分子，而不是所有分子。"
     }
   ]
 }
