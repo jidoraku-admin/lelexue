@@ -86,17 +86,20 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「奏」。起始词语「演奏」，哪些词语可以接上？"
+        "text": "接龙字是「塘」。起始词语「水塘」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "合奏"
+          "text": "池塘"
         },
         {
           "text": "美妙"
         },
         {
-          "text": "池塘"
+          "text": "合奏"
+        },
+        {
+          "text": "乐器"
         }
       ],
       "answer": {
@@ -109,22 +112,23 @@
         "lesson": 21,
         "chain": {
           "rule": "same-key",
-          "startWord": "演奏",
-          "startKey": "奏",
+          "startWord": "水塘",
+          "startKey": "塘",
           "keys": [
-            "奏",
+            "塘",
             "妙",
-            "塘"
+            "奏",
+            "器"
           ]
         },
-        "hint": "看看哪些词语里也有「奏」字。"
+        "hint": "看看哪些词语里也有「塘」字。"
       },
       "explanation": {
-        "text": "「合奏」含有「奏」字，可以接在「演奏」后面。"
+        "text": "「池塘」含有「塘」字，可以接在「水塘」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 7 单元 第 21 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册第 7 单元 第 21、22 课词语表（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
