@@ -28,8 +28,9 @@ const _u03Fixture = '''
     {"id": "e", "label": "氮气", "basketId": "simple", "reason": "只含氮元素。"}]}]}
 ''';
 
-Widget _app(ChemistryScoring s, BasketQuestion q) =>
-    MaterialApp(home: BasketPage(scoring: s, question: q));
+Widget _app(ChemistryScoring s, BasketQuestion q) => MaterialApp(
+  home: BasketPage(scoring: s, question: q),
+);
 
 Future<void> _put(WidgetTester t, String item, String basket) async {
   await t.ensureVisible(find.byKey(Key('basket-card-$item')));
@@ -42,9 +43,7 @@ Future<void> _put(WidgetTester t, String item, String basket) async {
 
 void main() {
   testWidgets('能进入；无计时、排名、下落；保留不在家操作', (tester) async {
-    await tester.pumpWidget(
-      _app(ChemistryScoring(userId: UserId('u')), _q()),
-    );
+    await tester.pumpWidget(_app(ChemistryScoring(userId: UserId('u')), _q()));
     expect(find.text('仅作教材实验示意，不在家操作'), findsOneWidget);
     for (final w in ['倒计时', '排名', '快点', '剩余时间', '下落']) {
       expect(find.textContaining(w), findsNothing);

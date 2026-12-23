@@ -21,7 +21,9 @@ void main() {
         ),
       );
       await tester.pump();
-      final size = tester.getSize(find.ancestor(of: find.text('学习进度'), matching: find.byType(LxCard)));
+      final size = tester.getSize(
+        find.ancestor(of: find.text('学习进度'), matching: find.byType(LxCard)),
+      );
       expect(size.width, lessThanOrEqualTo(840));
       expect(size.height, greaterThanOrEqualTo(56));
       if (w > 840) {
