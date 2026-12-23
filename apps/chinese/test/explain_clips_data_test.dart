@@ -55,7 +55,7 @@ void main() {
       for (final id in (l['clips'] as List)) {
         expect(ids, contains(id));
       }
-      expect((l['radicalDemo'] as Map)['template'], '字卡拆字拼字');
+      expect(l.containsKey('radicalDemo'), isFalse); // CH-109：教材无偏旁讲法
     }
   });
 

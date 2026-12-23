@@ -249,7 +249,7 @@
     "english.g3.pep.u04.k002"
    ],
    "script": {
-    "what": "问喜欢用 Do you like ___?，回答 Yes, I do. / No, I don't.，再用 I like ___. 说喜欢的水果。",
+    "what": "问喜欢用 Do you like ___?，回答 Yes, I do. / No, I don't.，再用 I like ___. 说喜欢的水果；在农场还可以说 I like the fresh air.（新鲜空气）。",
     "why": "Do 开头的问句要用 do 回答：喜欢是 Yes, I do.，不喜欢是 No, I don't.",
     "demo": "点一种水果听 Do you like…?，再选 Yes 或 No，句子联动成完整回答。"
    },
@@ -276,7 +276,7 @@
     "english.g3.pep.u04.k004"
    ],
    "script": {
-    "what": "问怎么帮忙用 How can we help?，回答 We can water the flowers.；说植物需要 Plants need air, water and sun.",
+    "what": "问怎么帮忙用 How can we help?，回答 We can water the flowers.；说植物需要 Plants need air, water and sun.；在学校还可以 We can plant new trees.（新的树）。",
     "why": "can 后面直接接动作；need 后面接要的东西。",
     "demo": "点 air、water、sun 三样，看植物长高，句子联动成 Plants need ___."
    },
@@ -425,7 +425,7 @@
     "english.g3.pep.u06.k004"
    ],
    "script": {
-    "what": "问年龄：How old are you?，答年龄：I'm ___ years old.，并按顺序数 one 到 five。",
+    "what": "问年龄：How old are you?，答年龄：I'm ___ years old.，并按顺序数 one 到 five；对方和你同岁，可答 Me too.（我也是）。",
     "why": "How old 问的是年龄，答案是数字加 years old；数字有固定顺序。",
     "demo": "先点问句，再依次点亮 one 到 five，最后说 I'm five years old."
    },
