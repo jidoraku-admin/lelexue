@@ -178,10 +178,18 @@ class _U1MatchPageState extends State<U1MatchPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('向导提醒：$guideSafetyLine', key: const Key('guide-safety'), style: const TextStyle(color: LxColors.text)),
+          Text(
+            '向导提醒：$guideSafetyLine',
+            key: const Key('guide-safety'),
+            style: const TextStyle(color: LxColors.text),
+          ),
           const SizedBox(height: 12),
           if (_roundIndex == 0) ...[
-            Text('向导：$guideOpeningLine', key: const Key('guide-opening'), style: const TextStyle(color: LxColors.text)),
+            Text(
+              '向导：$guideOpeningLine',
+              key: const Key('guide-opening'),
+              style: const TextStyle(color: LxColors.text),
+            ),
             const SizedBox(height: 12),
           ],
           Text(
@@ -210,10 +218,18 @@ class _U1MatchPageState extends State<U1MatchPage> {
               ),
             ),
             const SizedBox(height: 4),
-            Text(judgement!.explanation, key: const Key('match-explanation'), style: const TextStyle(color: LxColors.text)),
+            Text(
+              judgement!.explanation,
+              key: const Key('match-explanation'),
+              style: const TextStyle(color: LxColors.text),
+            ),
             if (!lastCorrect) ...[
               const SizedBox(height: 4),
-              Text('向导：$guideMatchWrongLine', key: const Key('guide-wrong'), style: const TextStyle(color: LxColors.text)),
+              Text(
+                '向导：$guideMatchWrongLine',
+                key: const Key('guide-wrong'),
+                style: const TextStyle(color: LxColors.text),
+              ),
             ],
             const SizedBox(height: 12),
           ],
@@ -242,8 +258,8 @@ class _U1MatchPageState extends State<U1MatchPage> {
               state: _paired.containsKey(i)
                   ? ChoiceState.correct
                   : _selected == i
-                      ? ChoiceState.selected
-                      : ChoiceState.normal,
+                  ? ChoiceState.selected
+                  : ChoiceState.normal,
               onTap: _paired.containsKey(i) ? null : () => _selectInstrument(i),
             ),
           ),
@@ -302,7 +318,12 @@ class U1MatchLoader extends StatelessWidget {
             subject: 'chemistry',
             title: 'U1 仪器配对',
             onClose: () => Navigator.of(context).maybePop(),
-            body: const Center(child: Text('题目数据读取失败，请稍后再试。', style: TextStyle(color: LxColors.text))),
+            body: const Center(
+              child: Text(
+                '题目数据读取失败，请稍后再试。',
+                style: TextStyle(color: LxColors.text),
+              ),
+            ),
           );
         }
         if (!snapshot.hasData) {

@@ -62,7 +62,10 @@ class _PredictionPageState extends State<PredictionPage> {
             style: const TextStyle(color: LxColors.text),
           ),
         const SizedBox(height: 12),
-        Text(e.setup, style: const TextStyle(fontSize: 18, color: LxColors.text)),
+        Text(
+          e.setup,
+          style: const TextStyle(fontSize: 18, color: LxColors.text),
+        ),
         const SizedBox(height: 16),
         for (var i = 0; i < e.options.length; i++)
           Padding(

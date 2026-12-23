@@ -91,9 +91,7 @@ void main() {
     expect(find.text(first.explanation), findsOneWidget);
     expect(find.byKey(const Key('guide-wrong')), findsNothing);
 
-    final btn = tester.widget<LxButton>(
-      find.byKey(const Key('bin-physical')),
-    );
+    final btn = tester.widget<LxButton>(find.byKey(const Key('bin-physical')));
     expect(btn.onPressed, isNull);
   });
 

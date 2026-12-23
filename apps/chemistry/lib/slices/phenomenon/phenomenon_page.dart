@@ -120,10 +120,7 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
         ],
         if (_phase == _Phase.compare) ..._compare(e),
         const SizedBox(height: 12),
-        const Text(
-          '仅作教材实验示意，不在家操作',
-          style: TextStyle(color: LxColors.text),
-        ),
+        const Text('仅作教材实验示意，不在家操作', style: TextStyle(color: LxColors.text)),
       ],
     );
   }
