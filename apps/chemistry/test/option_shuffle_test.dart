@@ -69,4 +69,56 @@ void main() {
       expect(n / pos.length, lessThanOrEqualTo(0.55), reason: '位置 $p');
     }
   });
+
+  /// 收集 [key] 数组下各题洗牌后的正确项位置（nested 时取每个题组的 questions）。
+  List<int> collect(
+    String key, {
+    required String answerKey,
+    bool nested = false,
+  }) {
+    final pos = <int>[];
+    void add(Object? q) {
+      if (q is! Map || q['options'] is! List || q[answerKey] is! int) return;
+      final opts = (q['options'] as List).cast<String>();
+      final ai = q[answerKey] as int;
+      final sh = shuffleOptions('${q['id']}', opts, ai);
+      expect(sh.options[sh.answerIndex], opts[ai]);
+      pos.add(sh.answerIndex);
+    }
+
+    for (final f in Directory('assets').listSync(recursive: true)) {
+      if (f is! File || !f.path.endsWith('.json')) continue;
+      final j = jsonDecode(f.readAsStringSync());
+      if (j is! Map || j[key] is! List) continue;
+      for (final e in (j[key] as List)) {
+        if (nested) {
+          if (e is Map && e['questions'] is List) {
+            (e['questions'] as List).forEach(add);
+          }
+        } else {
+          add(e);
+        }
+      }
+    }
+    return pos;
+  }
+
+  void expectBalanced(List<int> pos, double limit) {
+    for (var p = 0; p < 4; p++) {
+      final n = pos.where((i) => i == p).length;
+      expect(n / pos.length, lessThanOrEqualTo(limit), reason: '位置 $p');
+    }
+  }
+
+  test('单元题组（sets）：洗牌后正确项位置占比不超 50%（C-IN-68）', () {
+    final pos = collect('sets', answerKey: 'answerIndex', nested: true);
+    expect(pos.length, greaterThan(100));
+    expectBalanced(pos, 0.5);
+  });
+
+  test('实验预测（predictions）：洗牌后正确项位置占比不超 50%（C-IN-68）', () {
+    final pos = collect('predictions', answerKey: 'answer');
+    expect(pos.length, greaterThan(20));
+    expectBalanced(pos, 0.5);
+  });
 }
