@@ -11,6 +11,9 @@ const int _gapCeiling = 0;
 /// content_ids 缺口上限（每点应≥1学＋≥2题）：已补齐（C-IN-63），固定为 0。
 const int _contentGapCeiling = 0;
 
+String _qText(Map<String, dynamic> q) =>
+    '${q['prompt']}${(q['options'] as List).join()}${q['explanation'] ?? ''}';
+
 void main() {
   final kpFile = File('../../docs/data/chemistry-g9a-kp-map.json');
   final kp = jsonDecode(kpFile.readAsStringSync()) as Map<String, dynamic>;
@@ -36,24 +39,31 @@ void main() {
 
   test('content_ids 引用的学页与题真实存在；缺口不超过上限', () {
     final qIds = <String>{};
+    final qInfo = <String, String>{}; // 题 id -> 题干＋选项＋解析
     final lq = jsonDecode(
       File('assets/rj/g9a/data/chemistry_lesson_questions.json')
           .readAsStringSync(),
     ) as Map<String, dynamic>;
     for (final q in lq['questions'] as List) {
-      qIds.add((q as Map<String, dynamic>)['id'] as String);
+      final m = q as Map<String, dynamic>;
+      qIds.add(m['id'] as String);
+      qInfo[m['id'] as String] = _qText(m);
     }
     for (final f in Directory('assets/rj/g9a/data').listSync()) {
       if (f is File && f.path.contains('_questions.json')) {
         final j = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
         for (final s in (j['sets'] as List? ?? const [])) {
           for (final q in (s as Map<String, dynamic>)['questions'] as List) {
-            qIds.add((q as Map<String, dynamic>)['id'] as String);
+            final m = q as Map<String, dynamic>;
+            qIds.add(m['id'] as String);
+            qInfo[m['id'] as String] = _qText(m);
           }
         }
       }
     }
     final screens = <String, int>{};
+    final screenType = <String, String>{}; // 键 -> 屏类型
+    final screenText = <String, String>{}; // 键 -> 文本（含小检查题干与选项）
     for (final f in Directory('assets/rj/g9a/learn').listSync()) {
       if (f is File && RegExp(r'unit0\d\.json$').hasMatch(f.path)) {
         final j = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
@@ -64,13 +74,28 @@ void main() {
                 '',
               )] =
               (m['screens'] as List).length;
+          final lid = (m['lessonId'] as String).replaceFirst(
+            'chemistry.g9.v1.',
+            '',
+          );
+          final sc = m['screens'] as List;
+          for (var i = 0; i < sc.length; i++) {
+            final s = sc[i] as Map<String, dynamic>;
+            final chk = s['check'] as Map<String, dynamic>?;
+            screenType['$lid#$i'] = s['type'] as String;
+            screenText['$lid#$i'] =
+                '${s['text'] ?? ''}${chk?['stem'] ?? ''}'
+                '${(chk?['options'] as List? ?? const []).join()}';
+          }
         }
       }
     }
     var gaps = 0;
     for (final k in kps) {
       final ids = (k['content_ids'] as List).cast<String>();
-      var learn = 0, quiz = 0;
+      var learn = 0, quiz = 0, learnHit = 0, quizHit = 0;
+      final kw = (k['kw'] as List? ?? const []).cast<String>();
+      bool hit(String t) => kw.any(t.contains);
       for (final id in ids) {
         if (id.startsWith('quiz:')) {
           expect(
@@ -79,6 +104,7 @@ void main() {
             reason: '${k['id']} $id',
           );
           quiz++;
+          if (hit(qInfo[id.substring(5)] ?? '')) quizHit++;
         } else if (id.startsWith('learn:')) {
           final parts = id.substring(6).split('#');
           final n = screens[parts[0]];
@@ -87,8 +113,32 @@ void main() {
             isTrue,
             reason: '${k['id']} $id',
           );
-          learn++;
+          // 只有 card/check/labdemo 计学；keypoints/phenomenon 不计
+          final counts = const {
+            'card',
+            'check',
+            'labdemo',
+          }.contains(screenType[id.substring(6)]);
+          if (kw.isNotEmpty) {
+            expect(
+              counts,
+              isTrue,
+              reason: '${k['id']} $id 不是 card/check/labdemo',
+            );
+          }
+          if (counts) {
+            learn++;
+            if (hit(screenText[id.substring(6)] ?? '')) learnHit++;
+          }
         }
+      }
+      if (kw.isNotEmpty) {
+        expect(learnHit, greaterThanOrEqualTo(1), reason: '${k['id']} 学引用无关键词');
+        expect(
+          quizHit,
+          greaterThanOrEqualTo(2),
+          reason: '${k['id']} 题引用关键词不足 2',
+        );
       }
       if (learn < 1 || quiz < 2) gaps++;
     }
