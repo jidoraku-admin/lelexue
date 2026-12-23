@@ -1558,7 +1558,7 @@
                 "physics.g8.v1.u02.i720",
                 "physics.g8.v1.u02.i721"
               ],
-              "questionCount": 19
+              "questionCount": 20
             }
           ],
           "gaps": [],
@@ -1595,7 +1595,7 @@
                 "physics.g8.v1.u02.i720",
                 "physics.g8.v1.u02.i721"
               ],
-              "questionCount": 16
+              "questionCount": 17
             },
             {
               "ref": "2.5.2",
@@ -1620,7 +1620,7 @@
                 "physics.g8.v1.u02.i719",
                 "physics.g8.v1.u02.i720"
               ],
-              "questionCount": 18
+              "questionCount": 19
             },
             {
               "ref": "2.5.3",
@@ -1662,9 +1662,10 @@
               },
               "questions": [
                 "physics.g8.v1.u02.i909",
-                "ch02-sound-application#30"
+                "ch02-sound-application#30",
+                "physics.g8.v1.u02.i910"
               ],
-              "questionCount": 2
+              "questionCount": 3
             }
           ],
           "gaps": [],
@@ -1698,9 +1699,10 @@
               },
               "questions": [
                 "physics.g8.v1.u03.i827",
-                "physics.g8.v1.u03.i828"
+                "physics.g8.v1.u03.i828",
+                "physics.g8.v1.u03.i921"
               ],
-              "questionCount": 2
+              "questionCount": 3
             },
             {
               "ref": "3.1.2",
@@ -2721,9 +2723,10 @@
               },
               "questions": [
                 "physics.g8.v1.u03.i910",
-                "physics.g8.v1.u03.i911"
+                "physics.g8.v1.u03.i911",
+                "physics.g8.v1.u03.i922"
               ],
-              "questionCount": 2
+              "questionCount": 3
             }
           ],
           "gaps": [],
