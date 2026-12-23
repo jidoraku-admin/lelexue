@@ -252,8 +252,8 @@
     },
     {
       "id": "g-an",
-      "point": "a 与 an",
-      "explanation": "元音音素开头的词前用 an。",
+      "point": "It's an elephant.",
+      "explanation": "教材第 32 页的整句，照着说就行：It's an elephant.",
       "patterns": [
         "It's an elephant."
       ]
