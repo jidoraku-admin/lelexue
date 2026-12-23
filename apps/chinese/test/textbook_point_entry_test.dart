@@ -102,4 +102,27 @@ void main() {
     expect(total, greaterThan(0));
     expect(notFirst, greaterThan(0));
   });
+
+  test('CH-112：教材点选择题答案位置分布，任一位置占比不超过 50%', () {
+    final data = jsonDecode(
+      File('$testVolumeDir/chinese-g3a-textbook-point-items.json')
+          .readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final counts = <int, int>{};
+    var total = 0;
+    for (final g in parseTextbookPointItems(data)) {
+      final c = buildTextbookPointChoiceConfig(g, (_) {});
+      if (c == null) continue;
+      for (final q in c.questions) {
+        final pos = q.options.indexWhere((o) => o.id == q.answer.id);
+        expect(pos, greaterThanOrEqualTo(0));
+        counts[pos] = (counts[pos] ?? 0) + 1;
+        total++;
+      }
+    }
+    expect(total, greaterThan(0));
+    for (final e in counts.entries) {
+      expect(e.value / total, lessThanOrEqualTo(0.5), reason: '位置 ${e.key}');
+    }
+  });
 }
