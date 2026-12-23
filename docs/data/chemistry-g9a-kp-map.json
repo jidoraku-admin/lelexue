@@ -513,12 +513,16 @@
             "explain": false
           },
           "content_ids": [
+            "learn:u01.l2#18",
             "learn:u01.l2#2",
-            "learn:u01.l2#11",
             "quiz:lq-u01-l2-04",
-            "quiz:lq-u01-l2-03",
-            "quiz:lq-u01-l2-02",
-            "quiz:lq-u01-l2-01"
+            "quiz:lq-u01-l2-03"
+          ],
+          "kw": [
+            "疏散通道",
+            "灭火器材",
+            "实验室规则",
+            "听从老师"
           ]
         },
         {
@@ -532,11 +536,13 @@
             "explain": false
           },
           "content_ids": [
-            "learn:u01.l2#11",
-            "learn:u01.l2#0",
-            "quiz:lq-u01-l2-02",
-            "quiz:lq-u01-l2-01",
-            "quiz:lq-u01-l2-03"
+            "learn:u01.l2#1",
+            "quiz:u1b-q1",
+            "quiz:u1b-q2",
+            "quiz:u1b-q3"
+          ],
+          "kw": [
+            "仪器"
           ]
         },
         {
@@ -585,10 +591,13 @@
           "content_ids": [
             "learn:u01.l2#13",
             "learn:u01.l2#3",
-            "quiz:lq-u01-l2-08",
             "quiz:lq-u01-l2-07",
-            "quiz:lq-u01-l2-16",
-            "quiz:lq-u01-l2-15"
+            "quiz:lq-u01-l2-08"
+          ],
+          "kw": [
+            "固体",
+            "粉末",
+            "药品"
           ]
         },
         {
@@ -686,12 +695,15 @@
             "explain": false
           },
           "content_ids": [
-            "learn:u01.l2#19",
             "learn:u01.l2#1",
-            "quiz:lq-u01-l2-14",
-            "quiz:lq-u01-l2-16",
-            "quiz:lq-u01-l2-15",
-            "quiz:lq-u01-l2-13"
+            "learn:u01.l2#19",
+            "quiz:u1b-q4",
+            "quiz:u1b-l2-q2",
+            "quiz:u1b-l3-q1",
+            "quiz:u1b-l3-q5"
+          ],
+          "kw": [
+            "加热"
           ]
         },
         {
@@ -744,11 +756,11 @@
           },
           "content_ids": [
             "learn:u01.l2#8",
-            "learn:u01.l2#17",
             "quiz:lq-u01-l2-21",
-            "quiz:lq-u01-l2-16",
-            "quiz:lq-u01-l2-15",
-            "quiz:lq-u01-l2-03"
+            "quiz:u1b-l3-q6"
+          ],
+          "kw": [
+            "洗"
           ]
         },
         {
@@ -1854,9 +1866,15 @@
             "explain": false
           },
           "content_ids": [
-            "learn:u03.l2#0",
+            "learn:u03.l2#7",
             "quiz:lq-u03-x2-01",
-            "quiz:lq-u03-x2-02"
+            "quiz:lq-u03-x2-02",
+            "quiz:lq-u03-x2-03"
+          ],
+          "kw": [
+            "模型",
+            "原子核",
+            "修正"
           ]
         }
       ]
@@ -2575,11 +2593,16 @@
             "explain": true
           },
           "content_ids": [
-            "learn:u04.l2#9",
-            "quiz:lq-u04-l2-17",
-            "quiz:lq-u04-l2-13",
+            "learn:u04.a2#1",
+            "learn:u04.a2#2",
+            "quiz:lq-u04-a2-07",
             "quiz:lq-u04-a2-08",
-            "quiz:lq-u04-a2-07"
+            "quiz:lq-u04-a2-09"
+          ],
+          "kw": [
+            "电解",
+            "氢气",
+            "木条"
           ]
         },
         {
@@ -2593,10 +2616,16 @@
             "explain": true
           },
           "content_ids": [
-            "learn:u04.x3#5",
-            "quiz:lq-u04-x3-03",
+            "learn:u04.x3#1",
+            "learn:u04.x3#2",
+            "quiz:lq-u04-x3-01",
             "quiz:lq-u04-x3-02",
-            "quiz:lq-u04-x3-01"
+            "quiz:lq-u04-x3-03"
+          ],
+          "kw": [
+            "净水",
+            "水质",
+            "饮用"
           ]
         }
       ]
@@ -2890,9 +2919,15 @@
             "explain": true
           },
           "content_ids": [
-            "learn:u05.x4#0",
+            "learn:u05.x4#1",
+            "learn:u05.x4#2",
             "quiz:lq-u05-x4-01",
-            "quiz:lq-u05-x4-02"
+            "quiz:lq-u05-x4-02",
+            "quiz:lq-u05-x4-03"
+          ],
+          "kw": [
+            "供氧",
+            "氧气"
           ]
         }
       ]
@@ -3063,10 +3098,16 @@
           },
           "content_ids": [
             "learn:u06.l1#6",
-            "quiz:lq-u06-l1-09",
-            "quiz:u5a-q1",
-            "quiz:u1a-q2",
-            "quiz:u5c-q2"
+            "quiz:lq-u06-l1-01",
+            "quiz:lq-u06-l1-03",
+            "quiz:lq-u06-l1-04"
+          ],
+          "kw": [
+            "性质",
+            "用途",
+            "导电",
+            "吸附",
+            "排列"
           ]
         }
       ]
@@ -3274,13 +3315,20 @@
             "explain": false
           },
           "content_ids": [
-            "learn:u06.x5#0",
-            "learn:u06.x5#4",
+            "learn:u06.x5#1",
+            "learn:u06.x5#2",
+            "learn:u06.l2#7",
             "quiz:lq-u06-x5-01",
             "quiz:lq-u06-x5-02",
-            "learn:u06.l2#7",
             "quiz:lq-u06-l2-c61-03",
             "quiz:lq-u06-l2-c61-04"
+          ],
+          "kw": [
+            "低碳",
+            "碳中和",
+            "碳达峰",
+            "植树",
+            "二氧化碳"
           ]
         },
         {
@@ -3998,5 +4046,7 @@
         }
       ]
     }
-  ]
+  ],
+  "kw_note": "kw：该点的内容关键词（C-IN-68）；有 kw 的点，其学引用中至少一张卡、题引用至少 2 道（题干＋选项＋解析）须含其中一个词。学引用类型须是 card/check/labdemo。",
+  "product_note": "product.game/explain 口径（C-IN-68）：按知识点逐点人工回填——game 表示有玩法关卡直接练到该点，explain 表示讲解片脚本讲到该点；2026-12-24 复核用关键词法实测为 81/88，与逐点标记的 90/78 口径不同，两者均只作覆盖参考，不进 CI 门槛。"
 }
