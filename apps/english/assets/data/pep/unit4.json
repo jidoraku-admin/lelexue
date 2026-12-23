@@ -31,59 +31,73 @@
  "words": [
   {
    "en": "apple",
-   "zh": "苹果"
+   "zh": "苹果",
+   "page": 40
   },
   {
    "en": "banana",
-   "zh": "香蕉"
+   "zh": "香蕉",
+   "page": 40
   },
   {
    "en": "grape",
-   "zh": "葡萄"
+   "zh": "葡萄",
+   "page": 41
   },
   {
    "en": "orange",
-   "zh": "橙子"
+   "zh": "橙子",
+   "page": 41
   },
   {
    "en": "farm",
-   "zh": "农场"
+   "zh": "农场",
+   "page": 40
   },
   {
    "en": "air",
-   "zh": "空气"
+   "zh": "空气",
+   "page": 40
   },
   {
    "en": "sun",
-   "zh": "太阳"
+   "zh": "太阳",
+   "page": 44
   },
   {
    "en": "water",
-   "zh": "水"
+   "zh": "水",
+   "page": 43
   },
   {
    "en": "plant",
-   "zh": "植物"
+   "zh": "植物",
+   "page": 43
   },
   {
    "en": "need",
-   "zh": "需要"
+   "zh": "需要",
+   "page": 43
   },
   {
    "en": "give",
-   "zh": "给"
+   "zh": "给",
+   "page": 45
   },
   {
    "en": "flower",
-   "zh": "花"
+   "zh": "花",
+   "page": 43
   },
   {
    "en": "tree",
-   "zh": "树"
+   "zh": "树",
+   "page": 43
   },
   {
    "en": "grass",
-   "zh": "草"
+   "zh": "草",
+   "page": 43
   }
  ],
  "sentences": [
