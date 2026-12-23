@@ -595,14 +595,14 @@
       "lesson": "u01.l2",
       "knowledgePointId": "chemistry.g9.v1.u01.k002",
       "level": 2,
-      "prompt": "科学探究中，实验做完之后还应该？",
+      "prompt": "写探究报告时，除了目的、用品、过程、结论，还要写什么？",
       "options": [
         "立即把装置丢掉",
-        "交流评价，反思不足",
+        "问题和建议",
         "不再思考"
       ],
       "answerIndex": 1,
-      "explanation": "最后还要交流与评价，改进方案。"
+      "explanation": "教材 P23 的探究报告格式最后要写「问题和建议」。"
     },
     {
       "id": "lq-u01-l2-26",
@@ -6931,6 +6931,62 @@
       ],
       "answerIndex": 0,
       "explanation": "氢气难溶于水可用排水法；密度比空气小可用向下排空气法。"
+    },
+    {
+      "id": "lq-u02-l1-c65-01",
+      "lesson": "u02.l1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k006",
+      "level": 1,
+      "prompt": "下列哪一项属于计入空气质量指数（AQI）的污染物？",
+      "options": [
+        "氮气",
+        "PM2.5",
+        "氧气"
+      ],
+      "answerIndex": 1,
+      "explanation": "AQI 计入二氧化硫、一氧化碳、二氧化氮、PM10、PM2.5 和臭氧；氮气、氧气是空气的正常成分。"
+    },
+    {
+      "id": "lq-u02-l1-c65-02",
+      "lesson": "u02.l1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k006",
+      "level": 1,
+      "prompt": "下列哪种现象与空气污染有关？",
+      "options": [
+        "臭氧层破坏和酸雨",
+        "水的三态变化",
+        "铁丝在氧气中燃烧"
+      ],
+      "answerIndex": 0,
+      "explanation": "臭氧层破坏和酸雨都与空气污染有关。"
+    },
+    {
+      "id": "lq-u04-l1-c65-01",
+      "lesson": "u04.l1",
+      "knowledgePointId": "chemistry.g9.v1.u04.k002",
+      "level": 1,
+      "prompt": "自来水厂净水的过程中，用来杀灭水中细菌的一步是？",
+      "options": [
+        "沉降",
+        "消毒",
+        "过滤"
+      ],
+      "answerIndex": 1,
+      "explanation": "自来水厂依次进行沉降、过滤、吸附、消毒，其中消毒杀灭细菌。"
+    },
+    {
+      "id": "lq-u04-l1-c65-02",
+      "lesson": "u04.l1",
+      "knowledgePointId": "chemistry.g9.v1.u04.k004",
+      "level": 1,
+      "prompt": "做蒸馏实验时，下列做法正确的是？",
+      "options": [
+        "烧瓶里加沸石防暴沸，并弃去开始馏出的部分",
+        "直接把最先馏出的液体全部收集",
+        "不加任何防暴沸物质"
+      ],
+      "answerIndex": 0,
+      "explanation": "蒸馏要加沸石（或碎瓷片）防暴沸，开始馏出的部分弃去，再收集约 10 mL。"
     }
   ]
 }

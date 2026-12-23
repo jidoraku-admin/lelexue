@@ -70,6 +70,38 @@ void main() {
     }
   });
 
+  test('学页检查题：全册汇总（PH-IN-67）占比不超 50%，每章第 3 项不超 50%', () {
+    final all = <int>[];
+    for (var ch = 1; ch <= 6; ch++) {
+      final raw = File('$dir/learn/ch0$ch.json').readAsStringSync();
+      final pos = <int>[
+        for (final l in parseLearnChapter(raw))
+          for (final s in l.screens)
+            if (s.check != null && s.check!.options.length >= 3)
+              s.check!.answer,
+      ];
+      all.addAll(pos);
+      if (pos.isNotEmpty) {
+        expect(
+          pos.where((p) => p == 2).length / pos.length,
+          lessThanOrEqualTo(0.5),
+          reason: 'learn ch0$ch 第 3 项',
+        );
+      }
+    }
+    expect(all.length, greaterThanOrEqualTo(20));
+    _expectSpread('learn 全册', all);
+  });
+
+  test('shuffleOptions 指定 slot：答案落在该位置且选项不变', () {
+    for (var s = 0; s < 8; s++) {
+      final r = shuffleOptions('k$s', ['甲', '乙', '丙', '丁'], 1, slot: s);
+      expect(r.answer, s % 4);
+      expect(r.options[r.answer], '乙');
+      expect(r.options.toSet(), {'甲', '乙', '丙', '丁'});
+    }
+  });
+
   test('选择关：按章汇总答案位置占比不超 50%，且解析稳定', () {
     const loader = ChoiceLevelLoader();
     final index = loader.parseIndex(

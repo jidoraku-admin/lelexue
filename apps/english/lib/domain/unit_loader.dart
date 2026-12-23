@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:shared/story_film/story_film_all.dart';
 
 import 'knowledge_points.dart';
+import 'option_shuffle.dart';
 import 'unit.dart';
 
 /// 把单元数据文件（assets/data/unitN.json）组装为单元。所有单元共用这一份代码。
@@ -156,13 +157,15 @@ class UnitLoader {
 
     var distractors = pick(strict: true);
     if (distractors.length < 3) distractors = pick(strict: false);
-    final answerIndex = index % 4;
-    final options = [...distractors]..insert(answerIndex, value(target));
+    final qid = '${forward ? 'w' : 'wz'}-${target.en}';
+    final raw = [value(target), ...distractors];
+    // EN-T-366：按词 id 固定种子洗牌，答案位置不再随词序循环。
+    final sh = shuffleOptions(qid, raw, 0);
     return Question(
-      id: '${forward ? 'w' : 'wz'}-${target.en}',
+      id: qid,
       prompt: forward ? target.en : target.zh,
-      options: options,
-      answer: answerIndex,
+      options: sh.options,
+      answer: sh.answerIndex,
       picture: forward ? null : target.en,
       explanation: target.page > 0
           ? '${target.en} 的意思是「${target.zh}」（课本第 ${target.page} 页）。'
