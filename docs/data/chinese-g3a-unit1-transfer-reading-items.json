@@ -155,17 +155,17 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "妈妈让我把房间收拾得干干净净，要保持___。"
+        "text": "新买的衬衫洗得___，像一朵云。"
       },
       "options": [
         {
-          "text": "清洁"
+          "text": "洁白"
         },
         {
-          "text": "详细"
+          "text": "漆黑"
         },
         {
-          "text": "糊涂"
+          "text": "灰暗"
         }
       ],
       "answer": {
@@ -177,56 +177,11 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「清洁」，放进句子里意思才通顺。"
+        "text": "这里应选「洁白」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
         "reference": "统编版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chinese.g3a.u01.i505",
-      "subject": "chinese",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chinese.g3.v1.u01.k055"
-      ],
-      "itemType": "chinese.reading_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "你的作文把事情的经过讲得清清楚楚，写得很___。"
-      },
-      "options": [
-        {
-          "text": "热闹"
-        },
-        {
-          "text": "糊涂"
-        },
-        {
-          "text": "详细"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "lesson": 3,
-        "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
-      },
-      "explanation": {
-        "text": "这里应选「详细」，放进句子里意思才通顺。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "统编版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -245,29 +200,29 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "同学见面时，我们互相___。"
+        "text": "同学们读书的___整齐又响亮。"
       },
       "options": [
         {
-          "text": "例如"
+          "text": "声音"
         },
         {
-          "text": "招呼"
+          "text": "颜色"
         },
         {
-          "text": "糊涂"
+          "text": "味道"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
         "lesson": 1,
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「招呼」，放进句子里意思才通顺。"
+        "text": "这里应选「声音」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -290,17 +245,17 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "同学之间要___帮助，大家才能一起进步。"
+        "text": "下午最后一节课结束，___的铃声响了。"
       },
       "options": [
         {
-          "text": "互相"
+          "text": "放学"
         },
         {
-          "text": "假期"
+          "text": "上课"
         },
         {
-          "text": "手臂"
+          "text": "考试"
         }
       ],
       "answer": {
@@ -312,7 +267,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「互相」，放进句子里意思才通顺。"
+        "text": "这里应选「放学」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -335,78 +290,33 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "骑车拐弯时，要小心别和行人___。"
+        "text": "同学们有不懂的题，都去请教___。"
       },
       "options": [
         {
-          "text": "罚站"
+          "text": "老师"
         },
         {
-          "text": "碰撞"
+          "text": "司机"
         },
         {
-          "text": "荒凉"
+          "text": "厨师"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
         "lesson": 2,
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「碰撞」，放进句子里意思才通顺。"
+        "text": "这里应选「老师」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
         "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chinese.g3a.u01.i509",
-      "subject": "chinese",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chinese.g3.v1.u01.k059"
-      ],
-      "itemType": "chinese.reading_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "小狗冷得发抖，紧紧___在妈妈身边。"
-      },
-      "options": [
-        {
-          "text": "例如"
-        },
-        {
-          "text": "挨着"
-        },
-        {
-          "text": "糊涂"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "lesson": 3,
-        "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
-      },
-      "explanation": {
-        "text": "这里应选「挨着」，放进句子里意思才通顺。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "统编版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -515,17 +425,17 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "远远看见朋友，我高兴地___。"
+        "text": "清晨，我背着书包走进___。"
       },
       "options": [
         {
-          "text": "招手"
+          "text": "学校"
         },
         {
-          "text": "摇头"
+          "text": "商店"
         },
         {
-          "text": "低头"
+          "text": "医院"
         }
       ],
       "answer": {
@@ -537,7 +447,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「招手」，放进句子里意思才通顺。"
+        "text": "这里应选「学校」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -560,29 +470,29 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "运动会上，大家齐声___加油。"
+        "text": "老师请大家翻开书，朗读这篇___。"
       },
       "options": [
         {
-          "text": "沉默"
+          "text": "课文"
         },
         {
-          "text": "呼喊"
+          "text": "地图"
         },
         {
-          "text": "睡觉"
+          "text": "信封"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
         "lesson": 1,
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「呼喊」，放进句子里意思才通顺。"
+        "text": "这里应选「课文」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -605,17 +515,17 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "秋风吹过，一片树叶轻轻___下来。"
+        "text": "羊群在绿绿的___上吃草。"
       },
       "options": [
         {
-          "text": "飘落"
+          "text": "山坡"
         },
         {
-          "text": "跑开"
+          "text": "海面"
         },
         {
-          "text": "升起"
+          "text": "屋顶"
         }
       ],
       "answer": {
@@ -627,7 +537,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「飘落」，放进句子里意思才通顺。"
+        "text": "这里应选「山坡」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -650,17 +560,17 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "汽车驶过，路上___起一阵尘土。"
+        "text": "这座___的石桥已经有几百年历史了。"
       },
       "options": [
         {
-          "text": "飞扬"
+          "text": "古老"
         },
         {
-          "text": "沉没"
+          "text": "崭新"
         },
         {
-          "text": "结束"
+          "text": "年轻"
         }
       ],
       "answer": {
@@ -672,7 +582,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「飞扬」，放进句子里意思才通顺。"
+        "text": "这里应选「古老」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -695,17 +605,17 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "放学后，我喜欢去图书馆___课外书。"
+        "text": "花香___着小蜜蜂飞过来。"
       },
       "options": [
         {
-          "text": "阅读"
+          "text": "招引"
         },
         {
-          "text": "打扫"
+          "text": "赶走"
         },
         {
-          "text": "整理"
+          "text": "吓跑"
         }
       ],
       "answer": {
@@ -717,7 +627,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「阅读」，放进句子里意思才通顺。"
+        "text": "这里应选「招引」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -830,29 +740,29 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "他做题总是___，把数字抄错了。"
+        "text": "冬天，树上的叶子掉光了，只剩下光秃秃的___。"
       },
       "options": [
         {
-          "text": "细心"
+          "text": "枝干"
         },
         {
-          "text": "粗心"
+          "text": "果实"
         },
         {
-          "text": "耐心"
+          "text": "花朵"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
         "lesson": 1,
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「粗心」，放进句子里意思才通顺。"
+        "text": "这里应选「枝干」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -1055,17 +965,17 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "春雨___着大地，小草长得更绿了。"
+        "text": "下过雨，泥土变得又黑又___。"
       },
       "options": [
         {
-          "text": "滋润"
+          "text": "湿润"
         },
         {
-          "text": "惊吓"
+          "text": "干燥"
         },
         {
-          "text": "遗忘"
+          "text": "坚硬"
         }
       ],
       "answer": {
@@ -1077,7 +987,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「滋润」，放进句子里意思才通顺。"
+        "text": "这里应选「湿润」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -1145,29 +1055,29 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "夜里刮起了___，窗户被吹得哗哗响。"
+        "text": "天气闷热，午后下了一场___，凉快多了。"
       },
       "options": [
         {
-          "text": "微风"
+          "text": "阵雨"
         },
         {
-          "text": "狂风"
+          "text": "大雪"
         },
         {
-          "text": "暖风"
+          "text": "冰雹"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
         "lesson": 2,
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「狂风」，放进句子里意思才通顺。"
+        "text": "这里应选「阵雨」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -1190,29 +1100,29 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "经过反复练习，他终于___了。"
+        "text": "回到家，我先认真完成今天的___。"
       },
       "options": [
         {
-          "text": "失败"
+          "text": "功课"
         },
         {
-          "text": "成功"
+          "text": "玩具"
         },
         {
-          "text": "迟到"
+          "text": "电视"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
         "lesson": 2,
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「成功」，放进句子里意思才通顺。"
+        "text": "这里应选「功课」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -1280,17 +1190,17 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "同学之间要___帮助，团结友爱。"
+        "text": "他___地跑出门，连书包都忘了拿。"
       },
       "options": [
         {
-          "text": "互助"
+          "text": "急急忙忙"
         },
         {
-          "text": "争吵"
+          "text": "慢慢悠悠"
         },
         {
-          "text": "嘲笑"
+          "text": "安安静静"
         }
       ],
       "answer": {
@@ -1302,7 +1212,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「互助」，放进句子里意思才通顺。"
+        "text": "这里应选「急急忙忙」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -1325,17 +1235,17 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "拐弯时，我差点和迎面跑来的同学___。"
+        "text": "读完这个故事，我___很有趣。"
       },
       "options": [
         {
-          "text": "碰见"
+          "text": "觉得"
         },
         {
-          "text": "告别"
+          "text": "忘记"
         },
         {
-          "text": "送给"
+          "text": "拒绝"
         }
       ],
       "answer": {
@@ -1347,7 +1257,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「碰见」，放进句子里意思才通顺。"
+        "text": "这里应选「觉得」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -1370,17 +1280,17 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "秋天到了，稻田一片___，像铺了金子。"
+        "text": "雷声在天边___，雨马上就要来了。"
       },
       "options": [
         {
-          "text": "金黄"
+          "text": "轰响"
         },
         {
-          "text": "雪白"
+          "text": "飘落"
         },
         {
-          "text": "墨绿"
+          "text": "静止"
         }
       ],
       "answer": {
@@ -1392,7 +1302,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「金黄」，放进句子里意思才通顺。"
+        "text": "这里应选「轰响」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
