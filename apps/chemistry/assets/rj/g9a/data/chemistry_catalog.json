@@ -60,7 +60,7 @@
       {"kind": "safety", "label": "U1 安全讲解"}
     ]},
     {"id": "u02.l1", "title": "课题1 我们周围的空气", "kind": "lesson", "points": ["u02.k005", "u02.k006"]},
-    {"id": "u02.l2", "title": "课题2 氧气", "kind": "lesson", "points": ["u02.k001", "u02.k004", "u02.k007", "u02.k011"], "plays": ["U2-X2-2-a", "U2-X2-2-b"], "entries": [
+    {"id": "u02.l2", "title": "课题2 氧气", "kind": "lesson", "points": ["u02.k001", "u02.k004", "u02.k007", "u02.k011"], "plays": ["U2-X2-2-a", "U2-X2-2-b", "U2-X2-3"], "entries": [
       {"kind": "phenomenon", "label": "U2 现象播放 木炭在氧气中燃烧", "page": "U2-X2-2-a"}
     ]},
     {"id": "u02.l3", "title": "课题3 制取氧气", "kind": "lesson", "points": ["u02.k002", "u02.k003", "u02.k008", "u02.k009", "u02.k010"], "plays": ["B2-1", "B2-2", "S2-1", "S2-2"], "entries": [
@@ -71,12 +71,12 @@
     ]},
     {"id": "u02.a1", "title": "实验活动1 氧气的实验室制取与性质", "kind": "activity"},
     {"id": "u02.x1", "title": "跨学科实践活动1 微型空气质量检测站", "kind": "practice", "points": ["u02.k012"]},
-    {"id": "u03.l1", "title": "课题1 分子和原子", "kind": "lesson", "points": ["u03.k001", "u03.k002", "u03.k003"], "plays": ["U3-X3-1-a", "U3-X3-1-b"]},
+    {"id": "u03.l1", "title": "课题1 分子和原子", "kind": "lesson", "points": ["u03.k001", "u03.k002", "u03.k003"], "plays": ["U3-X3-1-a", "U3-X3-1-b", "U3-X3-0"]},
     {"id": "u03.l2", "title": "课题2 原子结构", "kind": "lesson", "points": ["u03.k004", "u03.k005", "u03.k006"]},
     {"id": "u03.l3", "title": "课题3 元素", "kind": "lesson", "points": ["u03.k007", "u03.k008", "u03.k009"]},
     {"id": "u03.x2", "title": "跨学科实践活动2 模型与科学家历程", "kind": "practice"},
-    {"id": "u04.l1", "title": "课题1 水资源及其利用", "kind": "lesson", "points": ["u04.k001", "u04.k002", "u04.k003", "u04.k004"], "plays": ["X4-1", "S4-1", "S4-2"]},
-    {"id": "u04.l2", "title": "课题2 水的组成", "kind": "lesson", "points": ["u04.k005"], "plays": ["S4-3", "U4-X4-3-a", "U4-X4-3-b"]},
+    {"id": "u04.l1", "title": "课题1 水资源及其利用", "kind": "lesson", "points": ["u04.k001", "u04.k002", "u04.k003", "u04.k004"], "plays": ["X4-1", "S4-1", "S4-2", "U4-X4-1-alum"]},
+    {"id": "u04.l2", "title": "课题2 水的组成", "kind": "lesson", "points": ["u04.k005"], "plays": ["S4-3", "U4-X4-3-a", "U4-X4-3-b", "U4-X4-4-h2"]},
     {"id": "u04.l3", "title": "课题3 物质组成的表示", "kind": "lesson", "points": ["u04.k006", "u04.k007", "u04.k008"]},
     {"id": "u04.a2", "title": "实验活动2 水的组成及变化的探究", "kind": "activity"},
     {"id": "u04.x3", "title": "跨学科实践活动3 水质检测及自制净水器", "kind": "practice", "plays": ["X4-4", "B4-4"]},

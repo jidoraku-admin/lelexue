@@ -3,7 +3,7 @@
     "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
     "subject": "math",
     "unit": "第 7 单元 复习与关联（人教版三年级上册，书页 92–103）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；13 个知识点，每点 6 题（k010 另含「观察物体与展开图」复习 4 题），共 90 题（MA-78 补 8 题：k013 线段图、综合题、估一估连一连 6 题，k010 圆规作线段与画角 2 题），不依赖图片"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；13 个知识点，每点 6 题（k011 另含「用三个不同数字组两位数」1 题（MA-83）；k010 另含「观察物体与展开图」复习 4 题），共 91 题（MA-78 补 8 题：k013 线段图、综合题、估一估连一连 6 题，k010 圆规作线段与画角 2 题），不依赖图片"
   },
   "items": [
     {
@@ -4047,6 +4047,51 @@
       },
       "explanation": {
         "text": "沿三角尺直角边画出的两条射线组成直角；比直角小的是锐角，比直角大的是钝角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i091",
+      "legacyId": "math.g3.v1.u07.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用 3、6、8 三个数字组两位数（十位和个位数字不同），其中最大的是几？"
+      },
+      "options": [
+        {
+          "text": "88"
+        },
+        {
+          "text": "86"
+        },
+        {
+          "text": "68"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：十位放最大的数字，个位放剩下里最大的。"
+      },
+      "explanation": {
+        "text": "十位放 8，个位放 6，得 86。3、6、8 共能组成 6 个不同的两位数，要一个一个排，不重复不遗漏。"
       },
       "source": {
         "origin": "original",

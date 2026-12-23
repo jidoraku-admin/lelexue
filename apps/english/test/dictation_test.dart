@@ -24,7 +24,7 @@ void main() {
 
   test('池子：词与短句都有音频键，模板句不入组', () {
     final pool = buildDictationPool(_unit(), _audio());
-    expect(pool.where((e) => e.isWord).length, 7);
+    expect(pool.where((e) => e.isWord).length, 12);
     expect(pool.where((e) => !e.isWord), isNotEmpty);
     for (final e in pool) {
       expect(_audio(), contains(e.text));

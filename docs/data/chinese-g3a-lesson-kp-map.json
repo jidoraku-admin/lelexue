@@ -375,7 +375,13 @@
     "dictationWriteChars": "坡球招呼飘扬读热闹粗壮洁",
     "matchIds": [
      "po",
-     "qiu"
+     "qiu",
+     "cz1-绒",
+     "cz1-昂",
+     "cz1-扬",
+     "cz1-凤",
+     "cz1-墙",
+     "cz1-晃"
     ],
     "radicalIds": [
      "c-start-zhao",
@@ -401,7 +407,13 @@
     ],
     "sentenceFillIds": [
      "sf8",
-     "sf9"
+     "sf9",
+     "sfx1",
+     "sfx2",
+     "sfx3",
+     "sfx4",
+     "sfx5",
+     "sfx6"
     ],
     "transferIds": [
      "tr1",
@@ -483,7 +495,10 @@
     "dictationWriteChars": "轰湿润笛狂功罚互碰黄急",
     "matchIds": [
      "shi",
-     "di"
+     "di",
+     "cz2-轰",
+     "cz2-荒",
+     "cz2-罚"
     ],
     "radicalIds": [
      "c-shi",
@@ -507,7 +522,14 @@
      "sf4",
      "sf5",
      "sf6",
-     "sf7"
+     "sf7",
+     "sfx7",
+     "sfx8",
+     "sfx9",
+     "sfx10",
+     "sfx11",
+     "sfx12",
+     "sfx13"
     ],
     "transferIds": [
      "tr7",
@@ -564,7 +586,11 @@
     "dictationWriteChars": "",
     "matchIds": [
      "song",
-     "xiang"
+     "xiang",
+     "cz3-例",
+     "cz3-糊",
+     "cz3-戒",
+     "cz3-挨"
     ],
     "radicalIds": [
      "c-ai",
@@ -583,7 +609,14 @@
     ],
     "sentenceFillIds": [
      "sf10",
-     "sf11"
+     "sf11",
+     "sfx14",
+     "sfx15",
+     "sfx16",
+     "sfx17",
+     "sfx18",
+     "sfx19",
+     "sfx20"
     ],
     "transferIds": [
      "tr5",
@@ -630,7 +663,7 @@
    },
    "product": {
     "learnLessonId": "u2-l4",
-    "charCards": "庭未斜径枫寒霜挑深落相",
+    "charCards": "庭未斜径枫寒霜挑深落相磨萧促",
     "dictationWriteChars": "庭相未寒径斜枫霜挑深落",
     "matchIds": [
      "ting",
@@ -692,7 +725,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "磨萧促",
+    "shiziMissingCard": "",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -753,7 +786,7 @@
    },
    "product": {
     "learnLessonId": "u2-l5",
-    "charCards": "粘印列凌增朗晶珠展乱案规则",
+    "charCards": "粘印列凌增朗晶珠展乱案规则棕",
     "dictationWriteChars": "朗晶珠粘印案展列规则凌乱",
     "matchIds": [
      "yin",
@@ -810,7 +843,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "棕",
+    "shiziMissingCard": "",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -864,7 +897,7 @@
    },
    "product": {
     "learnLessonId": "u2-l6",
-    "charCards": "钥匙缤枚邮爽橘梨菊凉杏票挤争频勾挖油",
+    "charCards": "钥匙缤枚邮爽橘梨菊凉杏票挤争频勾挖油喇叭",
     "dictationWriteChars": "凉杏枚邮票爽挤争菊频勾挖油",
     "matchIds": [
      "you",
@@ -941,7 +974,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "喇叭",
+    "shiziMissingCard": "",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -1175,7 +1208,7 @@
    },
    "product": {
     "learnLessonId": "u3-l9",
-    "charCards": "陶适谈婚庆典途括史持",
+    "charCards": "陶适谈婚庆典途括史持倍官",
     "dictationWriteChars": "",
     "matchIds": [
      "hun",
@@ -1226,7 +1259,8 @@
      "sfx18",
      "sfx19",
      "sfx20",
-     "sfx21"
+     "sfx21",
+     "sfx37"
     ],
     "transferIds": [
      "tr4",
@@ -1239,7 +1273,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "倍几官",
+    "shiziMissingCard": "几",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -1273,7 +1307,7 @@
    },
    "product": {
     "learnLessonId": "u3-l10",
-    "charCards": "陌吗讨厌访忍屈弹疯汪",
+    "charCards": "陌吗讨厌访忍屈弹疯汪委局搞",
     "dictationWriteChars": "",
     "matchIds": [
      "qu",
@@ -1289,7 +1323,15 @@
      "cz10-委",
      "cz10-弹",
      "cz10-局",
-     "cz10-搞"
+     "cz10-搞",
+     "cz10-恒",
+     "cz10-圣",
+     "cz10-萌",
+     "cz10-妥",
+     "cz10-轴",
+     "cz10-阁",
+     "cz10-培",
+     "cz10-厘"
     ],
     "radicalIds": [
      "c-gao",
@@ -1330,7 +1372,16 @@
      "sfx33",
      "sfx34",
      "sfx35",
-     "sfx36"
+     "sfx36",
+     "sfx38",
+     "sfx39",
+     "sfx40",
+     "sfx41",
+     "sfx42",
+     "sfx43",
+     "sfx44",
+     "sfx45",
+     "sfx46"
     ],
     "transferIds": [
      "tr1",
@@ -1344,7 +1395,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "记委中局搞",
+    "shiziMissingCard": "记中",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -1419,7 +1470,7 @@
    },
    "product": {
     "learnLessonId": "u4-l11",
-    "charCards": "葫芦葵掘错怜宫冒肯普式",
+    "charCards": "葫芦葵掘错怜宫冒肯普式矩丫希联系瘦罢",
     "dictationWriteChars": "葫芦错普宫肯冒式怜",
     "matchIds": [
      "jue",
@@ -1431,7 +1482,9 @@
      "cz11-希",
      "cz11-联",
      "cz11-葵",
-     "cz11-罢"
+     "cz11-罢",
+     "cz11-冲",
+     "cz11-系"
     ],
     "radicalIds": [
      "c-jue",
@@ -1462,7 +1515,11 @@
      "sfx7",
      "sfx8",
      "sfx9",
-     "sfx10"
+     "sfx10",
+     "sfx30",
+     "sfx31",
+     "sfx32",
+     "sfx33"
     ],
     "transferIds": [
      "tr4",
@@ -1483,7 +1540,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "少矩丫希冲联系瘦罢",
+    "shiziMissingCard": "少冲",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -1534,7 +1591,7 @@
    },
    "product": {
     "learnLessonId": "u4-l12",
-    "charCards": "睛咬咽嚼旅胃齿骨尾另及卷救命管刚申介绍宗旨占乏",
+    "charCards": "睛咬咽嚼旅胃齿骨尾另及卷救命管刚申介绍宗旨占乏碌",
     "dictationWriteChars": "旅另睛及卷救命尾齿胃管刚咬申介绍宗旨占乏",
     "matchIds": [
      "gu",
@@ -1568,7 +1625,13 @@
      "sfx15",
      "sfx16",
      "sfx17",
-     "sfx18"
+     "sfx18",
+     "sfx34",
+     "sfx35",
+     "sfx36",
+     "sfx37",
+     "sfx38",
+     "sfx39"
     ],
     "transferIds": [
      "tr3",
@@ -1607,7 +1670,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "答应碌吞",
+    "shiziMissingCard": "答应吞",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -1649,7 +1712,15 @@
      "cz13-犯",
      "cz13-禁",
      "cz13-旧",
-     "cz13-聚"
+     "cz13-聚",
+     "cz13-强",
+     "cz13-申",
+     "cz13-介",
+     "cz13-绍",
+     "cz13-宗",
+     "cz13-旨",
+     "cz13-占",
+     "cz13-乏"
     ],
     "radicalIds": [
      "c-you",
@@ -1681,7 +1752,17 @@
      "sfx26",
      "sfx27",
      "sfx28",
-     "sfx29"
+     "sfx29",
+     "sfx40",
+     "sfx41",
+     "sfx42",
+     "sfx43",
+     "sfx44",
+     "sfx45",
+     "sfx46",
+     "sfx47",
+     "sfx48",
+     "sfx49"
     ],
     "transferIds": [
      "tr1",
@@ -1990,7 +2071,7 @@
    },
    "product": {
     "learnLessonId": "u6-l16",
-    "charCards": "饶优崖参懒威武插栖厚景淡浅底岩鹿划布茂密料",
+    "charCards": "饶优崖参懒威武插栖厚景淡浅底岩鹿划布茂密料粪辈",
     "dictationWriteChars": "景优淡浅底岩鹿划布茂密厚料",
     "matchIds": [
      "lan",
@@ -2004,7 +2085,8 @@
      "cz16-威",
      "cz16-武",
      "cz16-厚",
-     "cz16-粪"
+     "cz16-粪",
+     "cz16-划"
     ],
     "radicalIds": [
      "c-qi",
@@ -2038,7 +2120,8 @@
      "sfx9",
      "sfx10",
      "sfx11",
-     "sfx12"
+     "sfx12",
+     "sfx43"
     ],
     "transferIds": [
      "tr1",
@@ -2062,7 +2145,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "粪辈",
+    "shiziMissingCard": "",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -2224,7 +2307,7 @@
    },
    "product": {
     "learnLessonId": "u6-l18",
-    "charCards": "兴融侧欣封浸乳梢宿舍抽严挡坛显苍药材软刮捉",
+    "charCards": "兴融侧欣封浸乳梢宿舍抽严挡坛显苍药材软刮捉眠",
     "dictationWriteChars": "抽封严挡坛显苍药材软刮捉",
     "matchIds": [
      "rong",
@@ -2294,7 +2377,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "眠",
+    "shiziMissingCard": "",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -2318,7 +2401,7 @@
    },
    "product": {
     "learnLessonId": "u6-l19",
-    "charCards": "贸愧仅议政府赠幻焰澳",
+    "charCards": "贸愧仅议政府赠幻焰澳扮",
     "dictationWriteChars": "",
     "matchIds": [
      "mao",
@@ -2361,7 +2444,9 @@
      "sfx39",
      "sfx40",
      "sfx41",
-     "sfx42"
+     "sfx42",
+     "sfx44",
+     "sfx45"
     ],
     "transferIds": [
      "tr7",
@@ -2374,7 +2459,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "扮角",
+    "shiziMissingCard": "角",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -2525,7 +2610,8 @@
      "cz21-充",
      "cz21-器",
      "cz21-汇",
-     "cz21-哩"
+     "cz21-哩",
+     "cz21-击"
     ],
     "radicalIds": [
      "c-start-ne",
@@ -2553,7 +2639,8 @@
      "sfx12",
      "sfx13",
      "sfx14",
-     "sfx15"
+     "sfx15",
+     "sfx27"
     ],
     "transferIds": [
      "tr3",
@@ -2803,7 +2890,10 @@
     ],
     "sentenceFillIds": [
      "sf1",
-     "sf2"
+     "sf2",
+     "sfx1",
+     "sfx2",
+     "sfx3"
     ],
     "transferIds": [
      "tr1",
@@ -2869,7 +2959,7 @@
    },
    "product": {
     "learnLessonId": "u8-l24",
-    "charCards": "差均资欧洲授项验耐励念考试退努单留度奋",
+    "charCards": "差均资欧洲授项验耐励念考试退努单留度奋裕构",
     "dictationWriteChars": "念差考试均退努单留度奋",
     "matchIds": [
      "yu",
@@ -2904,7 +2994,19 @@
     "sentenceFillIds": [
      "sf3",
      "sf4",
-     "sf5"
+     "sf5",
+     "sfx4",
+     "sfx5",
+     "sfx6",
+     "sfx7",
+     "sfx8",
+     "sfx9",
+     "sfx10",
+     "sfx11",
+     "sfx12",
+     "sfx13",
+     "sfx14",
+     "sfx15"
     ],
     "transferIds": [
      "tr3",
@@ -2936,7 +3038,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "裕构",
+    "shiziMissingCard": "",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -2963,7 +3065,7 @@
    "unit": 8,
    "textbook": {
     "pages": "P100–102",
-    "shiziBiao": "棒大血硝危险势瓦帘迅速夺秒",
+    "shiziBiao": "棒大血硝危险势瓦帘担迅速夺秒",
     "xieziBiao": "棒伤陆血取盘匆医迅速夺秒",
     "ciyuBiao": [
      "手术台",
@@ -3015,7 +3117,17 @@
     ],
     "sentenceFillIds": [
      "sf6",
-     "sf7"
+     "sf7",
+     "sfx16",
+     "sfx17",
+     "sfx18",
+     "sfx19",
+     "sfx20",
+     "sfx21",
+     "sfx22",
+     "sfx23",
+     "sfx24",
+     "sfx25"
     ],
     "transferIds": [
      "tr4",
@@ -3054,7 +3166,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "大",
+    "shiziMissingCard": "大担",
     "dictationMissing": "",
     "cardNotInTextbook": "睁眨瞪瞅怒眶呆睹"
    }
@@ -3114,7 +3226,21 @@
     "sentenceFillIds": [
      "sf8",
      "sf9",
-     "sf10"
+     "sf10",
+     "sfx26",
+     "sfx27",
+     "sfx28",
+     "sfx29",
+     "sfx30",
+     "sfx31",
+     "sfx32",
+     "sfx33",
+     "sfx34",
+     "sfx35",
+     "sfx36",
+     "sfx37",
+     "sfx38",
+     "sfx39"
     ],
     "transferIds": [
      "tr6",

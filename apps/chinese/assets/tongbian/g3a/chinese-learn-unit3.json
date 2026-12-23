@@ -5112,6 +5112,30 @@
        ]
       ]
      ]
+    },
+    "倍": {
+     "pinyin": "bèi",
+     "radical": "亻",
+     "radicalName": "单人旁",
+     "strokeCount": 10,
+     "structure": "左右",
+     "meaning": "加等量；成倍",
+     "words": [
+      "加倍",
+      "倍数"
+     ]
+    },
+    "官": {
+     "pinyin": "guān",
+     "radical": "宀",
+     "radicalName": "宝盖头",
+     "strokeCount": 8,
+     "structure": "上下",
+     "meaning": "政府中的公职人员",
+     "words": [
+      "官员",
+      "官兵"
+     ]
     }
    }
   },
@@ -7323,6 +7347,42 @@
         152
        ]
       ]
+     ]
+    },
+    "委": {
+     "pinyin": "wěi",
+     "radical": "女",
+     "radicalName": "女字底",
+     "strokeCount": 8,
+     "structure": "上下",
+     "meaning": "托付；曲折",
+     "words": [
+      "委屈",
+      "委托"
+     ]
+    },
+    "局": {
+     "pinyin": "jú",
+     "radical": "尸",
+     "radicalName": "尸字头",
+     "strokeCount": 7,
+     "structure": "半包围",
+     "meaning": "机构；部分",
+     "words": [
+      "邮局",
+      "局面"
+     ]
+    },
+    "搞": {
+     "pinyin": "gǎo",
+     "radical": "扌",
+     "radicalName": "提手旁",
+     "strokeCount": 13,
+     "structure": "左右",
+     "meaning": "做；弄",
+     "words": [
+      "搞好",
+      "搞清"
      ]
     }
    }
