@@ -163,6 +163,12 @@
         "char": "秘",
         "pinyin": "mì",
         "lesson": 22
+      },
+      {
+        "id": "cz21-击",
+        "char": "击",
+        "pinyin": "jī",
+        "lesson": 21
       }
     ]
   },
@@ -786,6 +792,17 @@
           "泌"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "sfx27",
+        "lesson": 21,
+        "sentence": "选出正确的字：队员们奋力___球，赢得了比赛。",
+        "options": [
+          "击",
+          "占",
+          "去"
+        ],
+        "answerIndex": 0
       }
     ]
   },
