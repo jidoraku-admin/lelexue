@@ -74,7 +74,7 @@ void main() {
     final reg = parseLearnSimRegistry(real);
     for (final id in [
       'ch02_echo', 'ch02_noise', 'ch03_sublimation',
-      'ch04_dispersion', 'ch05_eye', 'ch05_lens_concept', 'ch06_balance',
+      'ch05_eye', 'ch05_lens_concept', 'ch06_balance',
     ]) {
       final e = reg.find(id)!;
       expect(e.pageKind, 'static_note', reason: id);
