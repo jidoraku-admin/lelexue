@@ -3,6 +3,217 @@
  "authored_by": "ai",
  "edition": "pep",
  "volume": "g3a",
+ "appendix1": [
+  {
+   "songId": "s1",
+   "unit": "Unit 1",
+   "textbookPage": 78,
+   "title": "附录 1 歌曲：问候歌",
+   "goal": "学完你能在歌里认出 Hello! / Hi! 与 What's your name? 这类问候和问名字的句子，并会回答。（只记知识点，不抄歌词，自编）",
+   "points": [
+    "Hello!",
+    "Hi!",
+    "What's your name?"
+   ],
+   "practice": [
+    {
+     "stem": "歌里有人问 What's your name?，你应该答：",
+     "options": [
+      "My name is Mike.",
+      "Goodbye!",
+      "Thank you."
+     ],
+     "answer": 0,
+     "explain": "问名字要回答 My name is ___."
+    },
+    {
+     "stem": "见面打招呼可以说：",
+     "options": [
+      "Hello!",
+      "Sorry.",
+      "Bye!"
+     ],
+     "answer": 0,
+     "explain": "Hello! 是见面问候。"
+    }
+   ]
+  },
+  {
+   "songId": "s2",
+   "unit": "Unit 2",
+   "textbookPage": 78,
+   "title": "附录 1 歌曲：家庭歌",
+   "goal": "学完你能在歌里说出 father、mother、grandmother 等家人，并会用 This is my ___. 介绍。（只记知识点，不抄歌词，自编）",
+   "points": [
+    "father",
+    "mother",
+    "grandmother",
+    "This is my ___."
+   ],
+   "practice": [
+    {
+     "stem": "介绍妈妈，可以说：",
+     "options": [
+      "This is my mother.",
+      "This is my duck.",
+      "This is my pen."
+     ],
+     "answer": 0,
+     "explain": "mother 是妈妈。"
+    },
+    {
+     "stem": "grandmother 是：",
+     "options": [
+      "奶奶/外婆",
+      "爸爸",
+      "弟弟"
+     ],
+     "answer": 0,
+     "explain": "grandmother 是祖母或外祖母。"
+    }
+   ]
+  },
+  {
+   "songId": "s3",
+   "unit": "Unit 3",
+   "textbookPage": 79,
+   "title": "附录 1 歌曲：动物园歌",
+   "goal": "学完你能在歌里认出 What's that? 与 It's a ___. 和几种动物。（只记知识点，不抄歌词，自编）",
+   "points": [
+    "What's that?",
+    "It's a ___.",
+    "zoo",
+    "giraffe"
+   ],
+   "practice": [
+    {
+     "stem": "看到远处的动物问：",
+     "options": [
+      "What's that?",
+      "How old are you?",
+      "Nice to meet you."
+     ],
+     "answer": 0,
+     "explain": "What's that? 问那是什么。"
+    },
+    {
+     "stem": "脖子很长的动物是：",
+     "options": [
+      "giraffe",
+      "duck",
+      "bear"
+     ],
+     "answer": 0,
+     "explain": "giraffe 是长颈鹿。"
+    }
+   ]
+  },
+  {
+   "songId": "s4",
+   "unit": "Unit 4",
+   "textbookPage": 79,
+   "title": "附录 1 歌曲：植物与自然歌",
+   "goal": "学完你能在歌里认出 plant、tree、flower 等词，并会说 We can plant trees.（只记知识点，不抄歌词，自编）",
+   "points": [
+    "plant",
+    "tree",
+    "flower",
+    "We can plant trees."
+   ],
+   "practice": [
+    {
+     "stem": "We can plant trees. 的意思是：",
+     "options": [
+      "我们可以种树。",
+      "我们可以吃树。",
+      "我们可以画树。"
+     ],
+     "answer": 0,
+     "explain": "plant 在这里是种。"
+    },
+    {
+     "stem": "下面哪个是花？",
+     "options": [
+      "flower",
+      "friend",
+      "school"
+     ],
+     "answer": 0,
+     "explain": "flower 是花。"
+    }
+   ]
+  },
+  {
+   "songId": "s5",
+   "unit": "Unit 5",
+   "textbookPage": 79,
+   "title": "附录 1 歌曲：颜色歌",
+   "goal": "学完你能在歌里认出 red、yellow、blue、green 等颜色，并会说 I like ___.（只记知识点，不抄歌词，自编）",
+   "points": [
+    "red",
+    "yellow",
+    "blue",
+    "green",
+    "I like ___."
+   ],
+   "practice": [
+    {
+     "stem": "喜欢红色，可以说：",
+     "options": [
+      "I like red.",
+      "I am red.",
+      "It's a red."
+     ],
+     "answer": 0,
+     "explain": "I like ___. 表示喜欢。"
+    },
+    {
+     "stem": "blue 是：",
+     "options": [
+      "蓝色",
+      "绿色",
+      "黄色"
+     ],
+     "answer": 0,
+     "explain": "blue 是蓝色。"
+    }
+   ]
+  },
+  {
+   "songId": "s6",
+   "unit": "Unit 6",
+   "textbookPage": 79,
+   "title": "附录 1 歌曲：生日歌",
+   "goal": "学完你能在歌里认出 birthday、cake、How old are you?，并会回答年龄。（只记知识点，不抄歌词，自编）",
+   "points": [
+    "birthday",
+    "cake",
+    "How old are you?"
+   ],
+   "practice": [
+    {
+     "stem": "别人问 How old are you?，你要说：",
+     "options": [
+      "I'm eight years old.",
+      "I'm a cake.",
+      "Happy New Year."
+     ],
+     "answer": 0,
+     "explain": "回答年龄用 I'm ___ years old."
+    },
+    {
+     "stem": "生日时常吃的是：",
+     "options": [
+      "cake",
+      "bear",
+      "pen"
+     ],
+     "answer": 0,
+     "explain": "cake 是蛋糕。"
+    }
+   ]
+  }
+ ],
  "appendix2": [
   {
    "chantId": "u1-chant",

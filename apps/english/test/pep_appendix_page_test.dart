@@ -3,9 +3,9 @@ import 'package:lelexue_english/ui/lesson_list_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// EN-T-352：从单元列表的入口进入「复习与附录」，学到 Revision 4 页、6 首歌谣、6 句表达法、26 个字母。
+/// EN-T-352：从单元列表的入口进入「复习与附录」，学到 Revision 4 页、6 首歌曲、6 首歌谣、6 句表达法、26 个字母。
 void main() {
-  testWidgets('入口 → 复习与附录：4 页 Revision、6 首歌谣、6 句表达法、26 个字母', (tester) async {
+  testWidgets('入口 → 复习与附录：4 页 Revision、6 首歌曲、6 首歌谣、6 句表达法、26 个字母', (tester) async {
     SharedPreferences.setMockInitialValues({});
     tester.view.physicalSize = const Size(900, 4000);
     tester.view.devicePixelRatio = 1;
@@ -25,6 +25,8 @@ void main() {
     Future<void> open(String id) async {
       final s = find.byKey(Key('appendix-section-$id'));
       await tester.scrollUntilVisible(s, 200);
+      await tester.ensureVisible(s);
+      await tester.pumpAndSettle();
       await tester.tap(s);
       await tester.pumpAndSettle();
     }
@@ -45,6 +47,11 @@ void main() {
     expect(find.text("What's this?", skipOffstage: false), findsWidgets);
 
     await close('revision');
+    await open('songs');
+    for (var i = 1; i <= 6; i++) {
+      expect(find.byKey(Key('song-$i'), skipOffstage: false), findsOneWidget);
+    }
+    await close('songs');
     await open('chants');
     for (var i = 1; i <= 6; i++) {
       expect(find.byKey(Key('chant-$i'), skipOffstage: false), findsOneWidget);
