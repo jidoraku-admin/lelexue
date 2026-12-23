@@ -200,14 +200,14 @@
   },
   {
    "lessonId": "u3-b",
-   "title": "a 与 an",
+   "title": "It's an elephant.",
    "knowledgePoints": [
     "english.g3.pep.u03.k001",
     "english.g3.pep.u03.k002"
    ],
    "script": {
-    "what": "问是什么动物：What's this? It's a / an ___.；元音开头的词前用 an。",
-    "why": "an 后面的词以元音音（a e i o u 的读音）开头，a 和 an 连起来读更顺；apple 读起来以元音音开头，所以是 an apple。",
+    "what": "问是什么动物：What's this? It's a / an ___.；教材第 32 页有 It's an elephant. 整句跟着说。",
+    "why": "教材第 32 页的句子 It's an elephant. 里是 an，整句记住、跟着读就行。",
     "demo": "把动物或物品词拖进 a 篮或 an 篮，放进去时听 a / an 加词的连读差别。"
    },
    "demo": {
