@@ -1995,9 +1995,17 @@
         "Go!",
         "Be careful"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "No!": ["u5-b"],
+        "Go!": ["u5-b"],
+        "Be careful": ["u5-b"]
+       },
+       "practice": {
+        "Go!": ["english.g3.pep.u05.ch026"],
+        "No!": ["english.g3.pep.u05.ch028"],
+        "Be careful": ["english.g3.pep.u05.ch029"]
+       },
+       "status": "covered"
       }
      ]
     },
