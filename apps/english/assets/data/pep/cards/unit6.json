@@ -106,8 +106,8 @@
       "zh": "……点钟",
       "example": "It's seven o'clock.",
       "imageAsset": "assets/art/pep/words/oclock.svg",
-      "audioAsset": "assets/audio/o'clock.wav",
-      "slowAudioAsset": "assets/audio/slow/o'clock.wav"
+      "audioAsset": "assets/audio/o-clock.wav",
+      "slowAudioAsset": "assets/audio/slow/o-clock.wav"
     },
     {
       "en": "cut",
