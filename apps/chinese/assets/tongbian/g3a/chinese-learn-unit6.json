@@ -2951,6 +2951,30 @@
       "材料",
       "布料"
      ]
+    },
+    "粪": {
+     "pinyin": "fèn",
+     "radical": "米",
+     "radicalName": "米字旁",
+     "strokeCount": 12,
+     "structure": "上下",
+     "meaning": "屎；肥料",
+     "words": [
+      "牛粪",
+      "粪肥"
+     ]
+    },
+    "辈": {
+     "pinyin": "bèi",
+     "radical": "车",
+     "radicalName": "车字底",
+     "strokeCount": 12,
+     "structure": "上下",
+     "meaning": "同族人的世代次序",
+     "words": [
+      "长辈",
+      "晚辈"
+     ]
     }
    },
    "writeChars": [
@@ -8702,6 +8726,18 @@
       "捉住",
       "捉迷藏"
      ]
+    },
+    "眠": {
+     "pinyin": "mián",
+     "radical": "目",
+     "radicalName": "目字旁",
+     "strokeCount": 10,
+     "structure": "左右",
+     "meaning": "睡觉",
+     "words": [
+      "睡眠",
+      "冬眠"
+     ]
     }
    },
    "writeChars": [
@@ -11304,6 +11340,18 @@
         14
        ]
       ]
+     ]
+    },
+    "扮": {
+     "pinyin": "bàn",
+     "radical": "扌",
+     "radicalName": "提手旁",
+     "strokeCount": 7,
+     "structure": "左右",
+     "meaning": "装成；打扮",
+     "words": [
+      "打扮",
+      "扮演"
      ]
     }
    }
