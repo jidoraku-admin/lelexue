@@ -68,6 +68,17 @@ jobs:
       - name: 确认 MySQL 版本
         run: mysql -h 127.0.0.1 -P 3306 -u identity_ci -pci-ephemeral-password -e "SELECT VERSION();" identity_test
 
+      - name: 空库迁移演练（S-68-d，只用 CI 临时 MySQL）
+        env:
+          IDENTITY_DRILL_URL: "jdbc:mysql://127.0.0.1:3306/identity_drill?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+          IDENTITY_DRILL_USER: root
+          IDENTITY_DRILL_PASSWORD: ci-root-only-ephemeral
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -uroot -pci-root-only-ephemeral -e "CREATE DATABASE identity_drill CHARACTER SET utf8mb4; SELECT VERSION() AS mysql_version, @@character_set_server AS server_charset;"
+          mvn -B test -Dtest=MigrationDrillTest | tee /tmp/drill.log
+          line="$(grep -m1 'DRILL migrationsExecuted' /tmp/drill.log || true)"
+          echo "::notice title=S-68-d 演练结果::${line:-未找到演练输出}"
+
       - name: 运行测试
         run: mvn -B test
 
