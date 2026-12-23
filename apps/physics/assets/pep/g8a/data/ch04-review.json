@@ -1620,6 +1620,96 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i912",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：激光引导掘进机沿直线开挖隧道，利用的是光的什么性质？"
+   },
+   "options": [
+    {
+     "text": "光在同种均匀介质中沿直线传播"
+    },
+    {
+     "text": "光的反射"
+    },
+    {
+     "text": "光的折射"
+    },
+    {
+     "text": "光的色散"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "激光束沿直线传播，可作笔直的方向基准。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 1 节 4.1.4（p.90）（概括，不入库原文）。PH-IN-59 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i913",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：探究光的反射定律时，把可折转的纸板右半块向后折，看不到反射光，说明什么？"
+   },
+   "options": [
+    {
+     "text": "反射光线、入射光线和法线在同一平面内"
+    },
+    {
+     "text": "反射角大于入射角"
+    },
+    {
+     "text": "光不再反射"
+    },
+    {
+     "text": "法线消失了"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "折转纸板后两块纸板不在同一平面，看不到反射光，说明三线共面。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 2 节 4.2.2（p.93–94）（概括，不入库原文）。PH-IN-59 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
