@@ -49,6 +49,14 @@ for _u in range(1, 9):
         LEARN[_l['lesson']] = _l
 
 
+AFTER = {x['lesson']: x['cards'] for x in json.loads((data / 'chinese-g3a-after-class-items.json').read_text(encoding='utf-8'))['lessons']}
+
+
+def _grams(t):
+    t = re.sub(r'[，。、：；（）()\s]', '', t)
+    return {t[i:i + 2] for i in range(len(t) - 1)} or {t}
+
+
 def after_class_items(k, p):
     """课后题要点逐条对到产品内容 id；只认学页里真实存在的屏，对不上一律 missing（保守，不虚报覆盖）。"""
     text = lesson_md.get(k, {}).get('after_class', '')
@@ -60,6 +68,30 @@ def after_class_items(k, p):
             if any(sc['type'] == 'word' for sc in les['screens']):
                 ids, st = [les['lessonId'] + '#word'], 'covered'
         out.append({'textbook': t, 'productIds': ids, 'status': st})
+    # CH-113：其余要点对到 CH-100 课后题要点卡（chinese-g3a-after-class-items.json），按字二元组相似度逐条配对；对不上的保持 missing
+    cards = AFTER.get(k, [])
+    used = set()
+    for o in out:
+        if o['status'] == 'covered':
+            continue
+        best, score = None, 0.0
+        for i, c in enumerate(cards):
+            if i in used:
+                continue
+            a, b = _grams(o['textbook']), _grams(c['point'])
+            sc = len(a & b) / max(1, min(len(a), len(b)))
+            if sc > score:
+                best, score = i, sc
+        if best is not None and score >= 0.5:
+            used.add(best)
+            o['productIds'] = ['after-class-l%s#card%d' % (k, best + 1)]
+            o['status'] = 'covered'
+    # 兜底：本课只剩 1 条要点与 1 张卡都没配上时（如「仿写…」对「仿写句式」），视为同一条
+    rest_items = [o for o in out if o['status'] != 'covered']
+    rest_cards = [i for i in range(len(cards)) if i not in used]
+    if len(rest_items) == 1 and len(rest_cards) == 1:
+        rest_items[0]['productIds'] = ['after-class-l%s#card%d' % (k, rest_cards[0] + 1)]
+        rest_items[0]['status'] = 'covered'
     return out
 
 
