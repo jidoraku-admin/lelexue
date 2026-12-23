@@ -159,71 +159,113 @@
     "lessonGroups": [
       {
         "lesson": 11,
-        "question": "选出偏旁为「艹」的字",
+        "question": "选出本课要认的字（生字表里的字）",
         "targets": [
           {
-            "id": "g11-t-hu",
-            "char": "葫",
-            "radical": "艹",
+            "id": "g11-t-0",
+            "char": "普",
+            "radical": "生字",
             "lesson": 11
           },
           {
-            "id": "g11-t-kui",
-            "char": "葵",
-            "radical": "艹",
+            "id": "g11-t-1",
+            "char": "少",
+            "radical": "生字",
+            "lesson": 11
+          },
+          {
+            "id": "g11-t-2",
+            "char": "矩",
+            "radical": "生字",
+            "lesson": 11
+          },
+          {
+            "id": "g11-t-3",
+            "char": "丫",
+            "radical": "生字",
             "lesson": 11
           }
         ],
         "distractors": [
           {
-            "id": "g11-d-jue",
-            "char": "掘",
-            "radical": "扌",
-            "lesson": 11
+            "id": "g11-d-齿",
+            "char": "齿",
+            "radical": "他课字",
+            "lesson": 12
           },
           {
-            "id": "g11-d-shou",
-            "char": "瘦",
-            "radical": "疒",
-            "lesson": 11
+            "id": "g11-d-答",
+            "char": "答",
+            "radical": "他课字",
+            "lesson": 12
           },
           {
-            "id": "g11-d-lian",
-            "char": "怜",
-            "radical": "忄",
-            "lesson": 11
+            "id": "g11-d-咽",
+            "char": "咽",
+            "radical": "他课字",
+            "lesson": 12
+          },
+          {
+            "id": "g11-d-渣",
+            "char": "渣",
+            "radical": "他课字",
+            "lesson": 13
           }
         ]
       },
       {
         "lesson": 13,
-        "question": "选出偏旁为「犭」的字",
+        "question": "选出本课要认的字（生字表里的字）",
         "targets": [
           {
-            "id": "g13-t-fan",
-            "char": "犯",
-            "radical": "犭",
+            "id": "g13-t-0",
+            "char": "宣",
+            "radical": "生字",
+            "lesson": 13
+          },
+          {
+            "id": "g13-t-1",
+            "char": "处",
+            "radical": "生字",
+            "lesson": 13
+          },
+          {
+            "id": "g13-t-2",
+            "char": "恐",
+            "radical": "生字",
+            "lesson": 13
+          },
+          {
+            "id": "g13-t-3",
+            "char": "诱",
+            "radical": "生字",
             "lesson": 13
           }
         ],
         "distractors": [
           {
-            "id": "g13-d-zha",
-            "char": "渣",
-            "radical": "氵",
-            "lesson": 13
+            "id": "g13-d-嚼",
+            "char": "嚼",
+            "radical": "他课字",
+            "lesson": 12
           },
           {
-            "id": "g13-d-you",
-            "char": "诱",
-            "radical": "讠",
-            "lesson": 13
+            "id": "g13-d-应",
+            "char": "应",
+            "radical": "他课字",
+            "lesson": 12
           },
           {
-            "id": "g13-d-ji",
-            "char": "纪",
-            "radical": "纟",
-            "lesson": 13
+            "id": "g13-d-掘",
+            "char": "掘",
+            "radical": "他课字",
+            "lesson": 11
+          },
+          {
+            "id": "g13-d-矩",
+            "char": "矩",
+            "radical": "他课字",
+            "lesson": 11
           }
         ]
       }

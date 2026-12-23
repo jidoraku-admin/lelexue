@@ -3,7 +3,7 @@
     "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
     "subject": "math",
     "unit": "第 3 单元 毫米、分米和千米（人教版三年级上册，含质量内容，书页 20–38）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 82 题（MA-74 增 k008 称重动手 2 题、k010 成语质量单位 2 题；MA-43-b 增 k011 曹冲称象 6 题），不依赖图片；MA-72 k007 增估测 6 题（例3 先选标准，步长、步速）；MA-72 再增读秤（k008）、画指定长度线段（k001）各 3 题"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 82 题（MA-74 增 k008 称重动手 2 题、k010 成语质量单位 2 题；MA-43-b 增 k011 曹冲称象 6 题），不依赖图片；MA-72 k007 增估测 6 题（例3 先选标准，步长、步速）；MA-72 再增读秤（k008）、画指定长度线段（k001）各 3 题；MA-72 再增动手量（k001）3 题（量书的厚度、用毫米表示宽、起点不在 0 刻度时量边长），共 85 题"
   },
   "items": [
     {
@@ -3691,6 +3691,141 @@
       "source": {
         "origin": "original",
         "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容）（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i083",
+      "legacyId": "math.g3.v1.u03.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "用直尺量一本数学书的厚度，书的一侧刚好对着 0 刻度，另一侧对着 7 毫米处。这本书厚多少？"
+      },
+      "options": [
+        {
+          "text": "7 毫米"
+        },
+        {
+          "text": "7 厘米"
+        },
+        {
+          "text": "70 毫米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：厚度很小，直尺上读到的是小格数，一小格就是 1 毫米。"
+      },
+      "explanation": {
+        "text": "对着 7 毫米处，说明厚 7 小格，就是 7 毫米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（动手量，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i084",
+      "legacyId": "math.g3.v1.u03.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "量数学书封面的宽，从 0 刻度量到 18 厘米 5 毫米处。把宽只用毫米作单位，是多少？"
+      },
+      "options": [
+        {
+          "text": "185 毫米"
+        },
+        {
+          "text": "1805 毫米"
+        },
+        {
+          "text": "18 毫米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：1 厘米 = 10 毫米，先把 18 厘米换成毫米，再加 5 毫米。"
+      },
+      "explanation": {
+        "text": "18 厘米 = 180 毫米，180 + 5 = 185，所以是 185 毫米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（动手量，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i085",
+      "legacyId": "math.g3.v1.u03.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明量一张方卡片的边长，从尺子的 1 厘米刻度线量到 5 厘米 3 毫米处。这条边长多少毫米？"
+      },
+      "options": [
+        {
+          "text": "43 毫米"
+        },
+        {
+          "text": "53 毫米"
+        },
+        {
+          "text": "63 毫米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：起点不在 0 刻度时，长度是终点读数减去起点读数。"
+      },
+      "explanation": {
+        "text": "5 厘米 3 毫米 = 53 毫米，1 厘米 = 10 毫米，53 − 10 = 43，所以是 43 毫米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（动手量，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
