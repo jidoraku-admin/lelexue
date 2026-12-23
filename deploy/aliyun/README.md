@@ -28,3 +28,15 @@ sudo ./start.sh --no-systemd  # 无 systemd 的容器：以 lelexue 用户后台
 - 健康检查：服务没有专门的 `/health`，对本机端口发 HTTP 请求，有任意状态码即视为进程在服务；端口无响应则失败。
 - 日志查看：`journalctl -u lelexue-identity` 或 `tail -f /var/log/lelexue/identity.log`。
 - 升级：替换 `/opt/lelexue/app` 下的 jar 后 `sudo systemctl restart lelexue-<服务>`。
+
+## 反向代理（S-68-b）
+
+`Caddyfile` 监听公网 80/443，域名取 `API_DOMAIN`，证书由 Caddy 自动申请（需域名已解析到本机并备案，安全组只放行 80/443，不放行 8081～8083）。
+
+- 白名单：只转发身份服务的登录、刷新、登出与账号下 4 个子路径，以及数据平台 6 个事件与同步接口；其余路径一律 404（建账号、管理接口不对外）。
+- CORS：只对 `WEB_ORIGIN` 放行（含预检）。
+- 服务密钥：由代理以调用方 `web-gateway` 注入 `LELEXUE_SVC_KEY_WEB_GATEWAY`，不进前端。
+- 启动：先导入 `/etc/lelexue/lelexue.env`，再 `caddy run --config deploy/aliyun/Caddyfile`；正式用 systemd 单元加 `EnvironmentFile=/etc/lelexue/lelexue.env` 运行（单元随真机验证 S-68-g 一并确认）。
+- 校验：`caddy validate --config deploy/aliyun/Caddyfile`（需先导入环境变量）。
+- 改用阿里云证书：证书与私钥放 `/etc/lelexue/tls/`（权限 600），打开 Caddyfile 中注释的 `tls` 行。
+- 未验证：云端容器没有 caddy，本行未做 `caddy validate` 与白名单外 404 的实测，已并入 S-68-g 真机验证。
