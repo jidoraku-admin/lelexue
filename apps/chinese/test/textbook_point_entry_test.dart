@@ -40,6 +40,11 @@ void main() {
     expect(find.byKey(const ValueKey('point-similar-chars-u4')), findsNothing);
     await t.tap(find.byKey(const ValueKey('unit-4')));
     await t.pumpAndSettle();
+    // 教材点题目经 rootBundle 真实 IO 异步加载，不受 fake async 控制；等一下再刷新。
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 500)),
+    );
+    await t.pumpAndSettle();
     final entry = find.byKey(const ValueKey('point-similar-chars-u4'));
     expect(entry, findsOneWidget);
     expect(find.byKey(const ValueKey('point-polyphone-u4')), findsOneWidget);
