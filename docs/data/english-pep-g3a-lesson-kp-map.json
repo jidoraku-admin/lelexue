@@ -1267,7 +1267,8 @@
         ],
         "zoo": [
          "english.g3.pep.u03.ch017",
-         "english.g3.pep.u03.ch033"
+         "english.g3.pep.u03.ch033",
+         "english.g3.pep.u03.ch035"
         ],
         "Miss White": [
          "english.g3.pep.u03.ch033",
@@ -1340,6 +1341,9 @@
         "small": [
          "u3-b",
          "u3-d"
+        ],
+        "animal": [
+         "u3-b"
         ]
        },
        "practice": {
@@ -1365,9 +1369,13 @@
          "english.g3.pep.u03.ch021",
          "english.g3.pep.u03.ch023",
          "english.g3.pep.u03.ch024"
+        ],
+        "animal": [
+         "english.g3.pep.u03.ch035",
+         "english.g3.pep.u03.ch036"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       }
      ]
     },

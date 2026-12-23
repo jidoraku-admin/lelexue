@@ -20,7 +20,6 @@ void main() {
     'en.g3a.u01.a.listen-do-cmds',
     'en.g3a.u02.a.family-words-a',
     'en.g3a.u02.b.is-this-your',
-    'en.g3a.u03.b.start-to-read',
     'en.g3a.u04.b.we-can-help',
     'en.g3a.u05.a.what-colour',
     'en.g3a.u05.b.colours-you-like',
