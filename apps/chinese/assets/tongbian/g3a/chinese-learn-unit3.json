@@ -2286,10 +2286,140 @@
        ]
       ]
      ]
+    },
+    "屋": {
+     "pinyin": "wū",
+     "radical": "尸",
+     "radicalName": "尸字头",
+     "strokeCount": 9,
+     "structure": "半包围",
+     "meaning": "房子",
+     "words": [
+      "房屋",
+      "屋子"
+     ]
+    },
+    "板": {
+     "pinyin": "bǎn",
+     "radical": "木",
+     "radicalName": "木字旁",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "片状的硬东西",
+     "words": [
+      "木板",
+      "黑板"
+     ]
+    },
+    "准": {
+     "pinyin": "zhǔn",
+     "radical": "冫",
+     "radicalName": "两点水",
+     "strokeCount": 10,
+     "structure": "左右",
+     "meaning": "允许；一定的标准",
+     "words": [
+      "准备",
+      "标准"
+     ]
+    },
+    "备": {
+     "pinyin": "bèi",
+     "radical": "夂",
+     "radicalName": "折文头",
+     "strokeCount": 8,
+     "structure": "上下",
+     "meaning": "事先安排好",
+     "words": [
+      "准备",
+      "预备"
+     ]
+    },
+    "等": {
+     "pinyin": "děng",
+     "radical": "竹",
+     "radicalName": "竹字头",
+     "strokeCount": 12,
+     "structure": "上下",
+     "meaning": "等候；同样",
+     "words": [
+      "等待",
+      "平等"
+     ]
+    },
+    "暴": {
+     "pinyin": "bào",
+     "radical": "日",
+     "radicalName": "日字头",
+     "strokeCount": 15,
+     "structure": "上下",
+     "meaning": "突然而猛烈",
+     "words": [
+      "暴雨",
+      "暴风"
+     ]
+    },
+    "钻": {
+     "pinyin": "zuān",
+     "radical": "钅",
+     "radicalName": "金字旁",
+     "strokeCount": 10,
+     "structure": "左右",
+     "meaning": "用尖的东西打洞或穿过去",
+     "words": [
+      "钻洞",
+      "钻进"
+     ]
+    },
+    "爬": {
+     "pinyin": "pá",
+     "radical": "爪",
+     "radicalName": "爪字头",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "手脚并用向上或向前移动",
+     "words": [
+      "爬山",
+      "爬行"
+     ]
+    },
+    "漂": {
+     "pinyin": "piāo",
+     "radical": "氵",
+     "radicalName": "三点水",
+     "strokeCount": 14,
+     "structure": "左右",
+     "meaning": "浮在水面上",
+     "words": [
+      "漂浮",
+      "漂流"
+     ]
+    },
+    "晒": {
+     "pinyin": "shài",
+     "radical": "日",
+     "radicalName": "日字旁",
+     "strokeCount": 10,
+     "structure": "左右",
+     "meaning": "太阳光照在物体上",
+     "words": [
+      "晒太阳",
+      "晾晒"
+     ]
     }
    },
    "writeChars": [
-    "哦"
+    "屋",
+    "板",
+    "准",
+    "备",
+    "等",
+    "暴",
+    "哦",
+    "钻",
+    "爬",
+    "漂",
+    "晒"
    ]
   },
   {
