@@ -14,6 +14,7 @@ import '../layout/math_layout.dart';
 import 'learn_data.dart';
 import 'angle_demo.dart';
 import 'fraction_demo.dart';
+import 'steps_demo.dart';
 import 'ruler_demo.dart';
 import 'scale_demo.dart';
 
@@ -65,6 +66,7 @@ class _LearnPageState extends State<LearnPage> {
   int _angleStep = 0;
   int _scaleStep = 0;
   int _fractionStep = 0;
+  int _stepsShown = 0;
   final List<List<int>> _heights = [
     [1, 0, 0],
     [1, 2, 0],
@@ -98,6 +100,7 @@ class _LearnPageState extends State<LearnPage> {
     _i = i;
     _picked = null;
     _demoDone = false;
+    _stepsShown = 0;
   });
 
   void _next() {
@@ -312,6 +315,20 @@ class _LearnPageState extends State<LearnPage> {
             expand: false,
             onPressed: () => setState(() {
               _fractionStep++;
+              _demoDone = true;
+            }),
+          ),
+        ] else if (_s.demoKind == 'steps' && _s.demoSteps.isNotEmpty) ...[
+          StepsDemo(steps: _s.demoSteps, shown: _stepsShown),
+          const SizedBox(height: 8),
+          LxButton.secondary(
+            key: const Key('learn-demo-act'),
+            label: '动一动',
+            expand: false,
+            onPressed: () => setState(() {
+              _stepsShown = _stepsShown >= _s.demoSteps.length
+                  ? 1
+                  : _stepsShown + 1;
               _demoDone = true;
             }),
           ),
