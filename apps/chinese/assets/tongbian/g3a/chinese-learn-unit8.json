@@ -8283,6 +8283,29 @@
      "words": [
       "目睹"
      ]
+    },
+    "大": {
+     "pinyin": "dài",
+     "radical": "大",
+     "radicalName": "大字旁",
+     "strokeCount": 3,
+     "structure": "独体",
+     "meaning": "「大夫」指医生",
+     "words": [
+      "大夫"
+     ]
+    },
+    "担": {
+     "pinyin": "dān",
+     "radical": "扌",
+     "radicalName": "提手旁",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "用肩挑；承当",
+     "words": [
+      "担心",
+      "担任"
+     ]
     }
    },
    "writeChars": [
