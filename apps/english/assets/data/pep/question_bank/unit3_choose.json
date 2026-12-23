@@ -1220,20 +1220,20 @@
    "knowledgePoints": [
     "english.g3.pep.u03.k001"
    ],
-   "level": 2,
-   "difficulty": 2,
+   "level": 1,
+   "difficulty": 1,
    "stem": {
-    "text": "animal 的意思是："
+    "text": "动物园里有狮子、老虎和小鸟，它们都是 animal。animal 的意思是："
    },
    "options": [
     {
      "text": "动物"
     },
     {
-     "text": "宠物"
+     "text": "植物"
     },
     {
-     "text": "动物园"
+     "text": "玩具"
     }
    ],
    "answer": {
@@ -1241,12 +1241,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "animal 是动物；zoo 才是动物园。"
+    "text": "animal 是「动物」。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit3.json 学页（EN-T-335 U3 p33 animal，不抄课文）"
+    "reference": "人工编写，依据 learn/pep/unit3.json 学页（EN-T-360 U3 p33 animal，不抄课文）"
    },
    "version": 1,
    "status": "draft",

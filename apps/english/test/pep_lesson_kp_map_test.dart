@@ -20,10 +20,7 @@ void main() {
     'en.g3a.u01.a.listen-do-cmds',
     'en.g3a.u02.a.family-words-a',
     'en.g3a.u02.b.is-this-your',
-    'en.g3a.u04.b.we-can-help',
     'en.g3a.u05.a.what-colour',
-    'en.g3a.u05.b.colours-you-like',
-    'en.g3a.u05.b.listen-do',
   };
   // 已知超纲词（单元序号 -> 词）。EN-T-329/331 删除后从这里删除。
   const knownOutOfScope = <int, Set<String>>{};
