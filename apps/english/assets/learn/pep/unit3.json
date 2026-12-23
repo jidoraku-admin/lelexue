@@ -92,7 +92,7 @@
         },
         {
           "type": "pattern",
-          "text": "想知道是什么动物，问 What's this? 回答用 It's a ___. 注意 elephant 的开头是元音，要说 It's an elephant.",
+          "text": "想知道是什么动物，问 What's this? 回答用教材整句：It's a lion. It's an elephant.",
           "words": [
             "tiger",
             "elephant"
@@ -124,7 +124,7 @@
         "fox 狐狸，panda 熊猫，lion 狮子。",
         "monkey 猴子，tiger 老虎；animal 动物。",
         "问是什么动物说 What's this?",
-        "回答说 It's a ___. 元音前用 an。",
+        "回答说 It's an elephant.",
         "称呼老师：Hello, Miss White!"
       ]
     },
