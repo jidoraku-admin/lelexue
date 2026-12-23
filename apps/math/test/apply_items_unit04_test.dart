@@ -21,14 +21,21 @@ void main() {
     expect(spec.allowedGames, contains('apply_choice'));
     final parsed = parseUnit01Items(asset, allowedGames: spec.allowedGames);
     expect(parsed, hasLength(78));
-    expect(parsed.every((i) => i.game == 'apply_choice'), isTrue);
+    expect(parsed.where((i) => i.game == 'apply_choice'), hasLength(76));
+    expect(parsed.where((i) => i.game == 'apply_fill'), hasLength(2));
     final json = jsonDecode(asset) as Map<String, dynamic>;
     final perKp = <String, int>{};
     final ids = <String>{};
     for (final i in json['items'] as List) {
       expect(i['difficulty'], 2);
-      expect(i['itemType'], mathLevel2ItemType);
       expect(ids.add(i['id'] as String), isTrue);
+      if (i['itemType'] == 'math.apply_fill') {
+        expect(i.containsKey('options'), isFalse); // MA-94：真填空，无选项
+        final kp = (i['knowledgePoints'] as List).single as String;
+        perKp[kp] = (perKp[kp] ?? 0) + 1;
+        continue;
+      }
+      expect(i['itemType'], mathLevel2ItemType);
       final opts = i['options'] as List;
       expect(opts, hasLength(3));
       expect(opts.map((o) => o['text']).toSet(), hasLength(3));
