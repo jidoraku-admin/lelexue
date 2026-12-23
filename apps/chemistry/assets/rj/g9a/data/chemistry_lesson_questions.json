@@ -4693,6 +4693,20 @@
       "explanation": "科学家通过精确称量得到证据，才逐步确立了质量守恒定律。"
     },
     {
+      "id": "lq-u05-l1-c55-02",
+      "lesson": "u05.l1",
+      "knowledgePointId": "chemistry.g9.v1.u05.k001",
+      "level": 2,
+      "prompt": "质量守恒定律的发现过程，主要说明科学结论是怎样得来的？",
+      "options": [
+        "靠多位科学家反复做定量实验、比较称量数据",
+        "只凭一位科学家的猜想",
+        "不需要实验，推理即可"
+      ],
+      "answerIndex": 0,
+      "explanation": "波义耳、罗蒙诺索夫、拉瓦锡等通过精确称量积累证据，定律才被确立。"
+    },
+    {
       "id": "lq-u06-l1-c50-01",
       "lesson": "u06.l1",
       "knowledgePointId": "chemistry.g9.v1.u06.k002",
