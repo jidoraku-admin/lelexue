@@ -1800,6 +1800,96 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i893",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "用示波器分别观察音叉和嘈杂施工声的波形，施工声的波形有什么特点？"
+   },
+   "options": [
+    {
+     "text": "杂乱无规律"
+    },
+    {
+     "text": "和音叉一样整齐重复"
+    },
+    {
+     "text": "一条水平直线"
+    },
+    {
+     "text": "只有一个尖峰"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "噪声是无规则振动产生的，波形杂乱；音叉的波形则是有规律的重复。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 4 节拓展点 2.4.2（p.49）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i894",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下列关于音叉声音与噪声波形的说法，正确的是？"
+   },
+   "options": [
+    {
+     "text": "音叉的波形有规律，噪声的波形无规律"
+    },
+    {
+     "text": "两者波形完全相同"
+    },
+    {
+     "text": "音叉的波形杂乱，噪声的波形有规律"
+    },
+    {
+     "text": "声音没有波形"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "从波形看，规则振动的音叉波形整齐，无规则振动的噪声波形杂乱。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 4 节拓展点 2.4.2（p.49）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
