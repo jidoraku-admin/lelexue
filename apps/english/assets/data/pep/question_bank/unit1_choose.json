@@ -1184,17 +1184,17 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "text": "听到 Listen! 应该怎么做？"
+    "text": "做 Point to your ear.（指耳朵）这个动作时，要说哪个词？"
    },
    "options": [
     {
-     "text": "安静地听"
+     "text": "Listen!"
     },
     {
-     "text": "笑一笑"
+     "text": "Smile!"
     },
     {
-     "text": "挥挥手"
+     "text": "Bye!"
     }
    ],
    "answer": {
@@ -1202,7 +1202,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "Listen! 是“听！”，要安静地听。"
+    "text": "Point to your ear. 配的词是 Listen!（听！）。"
    },
    "source": {
     "origin": "original",
@@ -1223,17 +1223,95 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "text": "听到 Smile! 应该怎么做？"
+    "text": "做 Point to your mouth.（指嘴巴）这个动作时，要说哪个词？"
    },
    "options": [
     {
-     "text": "笑一笑"
+     "text": "Hello!"
     },
     {
-     "text": "安静地听"
+     "text": "Smile!"
     },
     {
-     "text": "指耳朵"
+     "text": "Hi!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Point to your mouth. 配的词是 Smile!（笑一笑！）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据教材 p5 Listen and do 应答词（EN-T-335）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.ch033",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "做 Look into my eyes.（看着我的眼睛）这个动作时，要说哪个词？"
+   },
+   "options": [
+    {
+     "text": "Bye!"
+    },
+    {
+     "text": "Hi!"
+    },
+    {
+     "text": "Listen!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Look into my eyes. 配的词是 Hi!（你好）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据教材 p5 Listen and do 应答词（EN-T-364）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.ch034",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "做 Wave your arm.（挥挥手臂）这个动作时，要说哪个词？"
+   },
+   "options": [
+    {
+     "text": "Bye!"
+    },
+    {
+     "text": "Hello!"
+    },
+    {
+     "text": "Smile!"
     }
    ],
    "answer": {
@@ -1241,12 +1319,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "Smile! 是“笑一笑！”，露出笑脸。"
+    "text": "Wave your arm. 配的词是 Bye!（再见）。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据教材 p5 Listen and do 应答词（EN-T-335）"
+    "reference": "人工编写，依据教材 p5 Listen and do 应答词（EN-T-364）"
    },
    "version": 1,
    "status": "draft",
