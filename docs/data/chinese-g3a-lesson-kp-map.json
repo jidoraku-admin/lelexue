@@ -2222,8 +2222,8 @@
    },
    "product": {
     "learnLessonId": "u6-l18",
-    "charCards": "兴融侧欣封浸乳梢宿舍",
-    "dictationWriteChars": "封",
+    "charCards": "兴融侧欣封浸乳梢宿舍抽严挡坛显苍药材软刮捉",
+    "dictationWriteChars": "抽封严挡坛显苍药材软刮捉",
     "matchIds": [
      "rong",
      "jin",
@@ -2292,8 +2292,8 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "药眠",
-    "dictationMissing": "抽严挡坛显苍药材软刮捉",
+    "shiziMissingCard": "眠",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -2401,8 +2401,8 @@
    },
    "product": {
     "learnLessonId": "u7-l20",
-    "charCards": "返苔亦抹宜望断楚至岸",
-    "dictationWriteChars": "返望断楚至岸亦抹宜",
+    "charCards": "返苔亦抹宜望断楚至岸孤饮欲",
+    "dictationWriteChars": "返望断楚至岸孤饮亦欲抹宜",
     "matchIds": [
      "fan",
      "tai",
@@ -2456,7 +2456,7 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "孤饮欲",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -2511,8 +2511,8 @@
    },
    "product": {
     "learnLessonId": "u7-l21",
-    "charCards": "妙奏呢喃激伟充击器汇",
-    "dictationWriteChars": "妙奏充器汇",
+    "charCards": "妙奏呢喃激伟充击器汇琴柔感威鸣塘",
+    "dictationWriteChars": "妙奏琴柔感充威器汇鸣塘",
     "matchIds": [
      "miao",
      "zou",
@@ -2573,7 +2573,7 @@
    },
    "gaps": {
     "shiziMissingCard": "哩",
-    "dictationMissing": "琴柔感威鸣塘",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
