@@ -395,7 +395,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 7 单元生字组成的词。 CH-98：另补第 7 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补第 21 课词语表词选词填空 29 题（sfw1 起），使第 21 课词语表词每词至少 2 道练。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 7 单元生字组成的词。 CH-98：另补第 7 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补第 21 课词语表词选词填空 29 题（sfw1 起），使第 21 课词语表词每词至少 2 道练。 CH-105：另补第 22 课词语表词选词填空 28 题（sfw22_ 起），使第 22 课词语表词每词至少 2 道练。",
     "questions": [
       {
         "id": "sf1",
@@ -1142,6 +1142,314 @@
           "屋顶",
           "水塘",
           "河流"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw22_1",
+        "lesson": 22,
+        "sentence": "春风一吹，___都苏醒了，到处是生机。",
+        "options": [
+          "河流",
+          "万物",
+          "房屋"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw22_2",
+        "lesson": 22,
+        "sentence": "大自然里的___都有自己的生长方式。",
+        "options": [
+          "歌手",
+          "池塘",
+          "万物"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw22_3",
+        "lesson": 22,
+        "sentence": "他望着窗外，陷入了___。",
+        "options": [
+          "沉思",
+          "游玩",
+          "画册"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw22_4",
+        "lesson": 22,
+        "sentence": "老师提了个难题，大家都低头___起来。",
+        "options": [
+          "搬家",
+          "沉思",
+          "倒映"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw22_5",
+        "lesson": 22,
+        "sentence": "小蚂蚁们排着队___，忙个不停。",
+        "options": [
+          "沉思",
+          "游玩",
+          "搬家"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw22_6",
+        "lesson": 22,
+        "sentence": "下雨前，蚂蚁都忙着___到高处去。",
+        "options": [
+          "搬家",
+          "画册",
+          "无穷"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw22_7",
+        "lesson": 22,
+        "sentence": "同学们排着队走进教室，显得___。",
+        "options": [
+          "秋高气爽",
+          "井然有序",
+          "无穷无尽"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw22_8",
+        "lesson": 22,
+        "sentence": "书架上的书摆得___，一找就着。",
+        "options": [
+          "千姿百态",
+          "鲜美",
+          "井然有序"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw22_9",
+        "lesson": 22,
+        "sentence": "早晨锻炼后，他一整天都很有___。",
+        "options": [
+          "精神",
+          "画册",
+          "池塘"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw22_10",
+        "lesson": 22,
+        "sentence": "运动员们___抖擞地走上赛场。",
+        "options": [
+          "搬家",
+          "精神",
+          "沉思"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw22_11",
+        "lesson": 22,
+        "sentence": "花园里种着各种各样的___。",
+        "options": [
+          "画册",
+          "池塘",
+          "植物"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw22_12",
+        "lesson": 22,
+        "sentence": "___需要阳光和水才能长大。",
+        "options": [
+          "植物",
+          "游玩",
+          "精神"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw22_13",
+        "lesson": 22,
+        "sentence": "公园里的菊花___，美极了。",
+        "options": [
+          "井然有序",
+          "千姿百态",
+          "秋高气爽"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw22_14",
+        "lesson": 22,
+        "sentence": "山间的奇石___，有的像猴，有的像鸟。",
+        "options": [
+          "无穷无尽",
+          "鲜美",
+          "千姿百态"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw22_15",
+        "lesson": 22,
+        "sentence": "这碗鱼汤味道___，大家都爱喝。",
+        "options": [
+          "鲜美",
+          "千姿百态",
+          "沉思"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw22_16",
+        "lesson": 22,
+        "sentence": "刚摘下来的果子又甜又___。",
+        "options": [
+          "无穷",
+          "鲜美",
+          "井然有序"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw22_17",
+        "lesson": 22,
+        "sentence": "湖面平静，岸边的柳树___在水中。",
+        "options": [
+          "游玩",
+          "搬家",
+          "倒映"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw22_18",
+        "lesson": 22,
+        "sentence": "月亮___在池水里，像一面银盘。",
+        "options": [
+          "倒映",
+          "沉思",
+          "画册"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw22_19",
+        "lesson": 22,
+        "sentence": "周末我们全家去公园___。",
+        "options": [
+          "倒映",
+          "游玩",
+          "沉思"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw22_20",
+        "lesson": 22,
+        "sentence": "小朋友们在草地上开心地___。",
+        "options": [
+          "画册",
+          "精神",
+          "游玩"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw22_21",
+        "lesson": 22,
+        "sentence": "他把自己的作品装订成一本___。",
+        "options": [
+          "画册",
+          "植物",
+          "游玩"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw22_22",
+        "lesson": 22,
+        "sentence": "图书馆里有一本介绍花鸟的___。",
+        "options": [
+          "万物",
+          "画册",
+          "搬家"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw22_23",
+        "lesson": 22,
+        "sentence": "科学的世界充满___的奥秘。",
+        "options": [
+          "鲜美",
+          "画册",
+          "无穷"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw22_24",
+        "lesson": 22,
+        "sentence": "大海的力量是___的。",
+        "options": [
+          "无穷",
+          "沉思",
+          "游玩"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw22_25",
+        "lesson": 22,
+        "sentence": "夜空里有___的星星，数也数不完。",
+        "options": [
+          "画册",
+          "无尽",
+          "倒映"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw22_26",
+        "lesson": 22,
+        "sentence": "他对大自然有___的好奇。",
+        "options": [
+          "搬家",
+          "精神",
+          "无尽"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw22_27",
+        "lesson": 22,
+        "sentence": "夏天，___里的荷花开得真好看。",
+        "options": [
+          "池塘",
+          "画册",
+          "精神"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw22_28",
+        "lesson": 22,
+        "sentence": "___的日子里，我们一起去郊外放风筝。",
+        "options": [
+          "井然有序",
+          "秋高气爽",
+          "千姿百态"
         ],
         "answerIndex": 1
       }

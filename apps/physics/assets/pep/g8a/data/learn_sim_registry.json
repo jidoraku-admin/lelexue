@@ -154,7 +154,7 @@
   },
   {
    "simId": "ch06_balance",
-   "pageKind": "static_note",
+   "pageKind": "ch06_balance",
    "dataFile": "-",
    "placeholder": false,
    "hintKey": "ch06_balance"
