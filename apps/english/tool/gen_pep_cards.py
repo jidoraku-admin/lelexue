@@ -41,10 +41,10 @@ EX = {
 SENT = {
     1: [('Hello! / Hi! / Bye!', '见面说 Hello 或 Hi，分别说 Bye；Hi 和 Bye 更口语。', ['Hello, Amy!', 'Bye, Tom!']),
         ("What's your name? / I'm ___.", "问名字用 What's your name?，回答把名字放在 I'm 后面。", ["What's your name? — I'm Amy.", "I'm Tom."]),
-        ('Nice to meet you. / Nice to meet you, too.', '第一次见面说 Nice to meet you，对方回答时加上 too。', ['Nice to meet you, Amy.', 'Nice to meet you, too.']),
+        ('Nice to meet you. / Nice to meet you too.', '第一次见面说 Nice to meet you，对方回答时加上 too。', ['Nice to meet you, Amy.', 'Nice to meet you too.']),
         ('I smile. / I listen. / I help. / I share.', 'I 后面直接接动作词，说自己做的好事。', ['I smile at Tom.', 'I share my pen.'])],
     2: [('This is my ___.', '介绍身边的人：This is my 加家人的称呼。', ['This is my mum.', 'This is my brother.']),
-        ('Nice to meet you.', '第一次见面的问候，回答也可以说 Nice to meet you, too.', ['Nice to meet you, Uncle.', 'Nice to meet you, too.']),
+        ('Nice to meet you.', '第一次见面的问候，回答也可以说 Nice to meet you too.', ['Nice to meet you, Uncle.', 'Nice to meet you too.']),
         ('Is this your ___? / Is that your ___?', '近处的人用 this，远处的用 that；Is 放在句首就是问句。', ['Is this your sister?', 'Is that your aunt?']),
         ("Yes, it is. / No, it's my ___.", "回答是用 Yes, it is.；不是时纠正说 No, it's my 加词。", ['Yes, it is.', "No, it's my cousin."]),
         ('I have a ___.', 'I have a 后面接自己有的人或物，a 后面是单数。', ['I have a brother.', 'I have a baby cousin.'])],

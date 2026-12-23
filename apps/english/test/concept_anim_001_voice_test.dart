@@ -16,7 +16,7 @@ void main() {
     expect(lines.map((l) => l['file']).toSet().length, 3);
     expect(lines.take(2).map((l) => l['text']), [
       'Nice to meet you!',
-      'Nice to meet you, too!',
+      'Nice to meet you too!',
     ]);
   });
 
