@@ -51,6 +51,23 @@
         "介绍家人时一位一位说 This is my ___.",
         "能说出这些家人的词，就能画家庭树。"
       ]
+    },
+    {
+      "lessonId": "u2-d",
+      "screens": [
+        {"type": "scene", "text": "家人聚在一起，大家见面先问好。灯灯一边拍手一边念 chant，再动手做家庭树。"},
+        {"type": "pattern", "text": "chant 里有两个问候：How do you do?（你好！初次见面的客气话）和 How are you?（你好吗？）。回答 Fine, thank you. 就是“很好，谢谢”。"},
+        {"type": "pattern", "text": "Project 家庭树：中间画自己，旁边一枝一枝画上 mum、dad、grandpa、grandma、sister、brother，不同的家人数量不一样也没关系。"},
+        {"type": "pattern", "text": "做完介绍给大家：This is my family tree. This is my ___. Nice to meet you."},
+        {"type": "pattern", "text": "Self-check 自我检查：我会介绍家人吗？我会问 Is this your ___? 吗？我认识 uncle、aunt、cousin 吗？都会了就给自己画颗星。"},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "别人对你说 How are you? 你可以回答？", "options": ["Fine, thank you.", "This is my mum.", "No, it's my cousin."], "answer": 0, "replayScreen": 1}}
+      ],
+      "keyPoints": [
+        "How do you do? 是初次见面问好。",
+        "How are you? 答 Fine.",
+        "家庭树：自己在中间，家人在枝上。",
+        "Self-check：会的就画星。"
+      ]
     }
   ]
 }
