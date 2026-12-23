@@ -6707,6 +6707,90 @@
       ],
       "answerIndex": 0,
       "explanation": "漏斗下端的管口紧靠烧杯内壁，液体沿内壁流下，不会溅出。"
+    },
+    {
+      "id": "lq-u06-l2-c61-01",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k009",
+      "level": 2,
+      "prompt": "自然界碳循环中，能把大气中的二氧化碳转化为有机物的过程是？",
+      "options": [
+        "动植物的呼吸",
+        "绿色植物的光合作用",
+        "化石燃料的燃烧"
+      ],
+      "answerIndex": 1,
+      "explanation": "绿色植物通过光合作用吸收二氧化碳，呼吸和燃烧则是把二氧化碳放回大气。"
+    },
+    {
+      "id": "lq-u06-l2-c61-02",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k009",
+      "level": 2,
+      "prompt": "下列过程中，会向大气释放二氧化碳的是？",
+      "options": [
+        "植物光合作用",
+        "煤炭燃烧",
+        "植树造林"
+      ],
+      "answerIndex": 1,
+      "explanation": "含碳燃料燃烧生成二氧化碳并释放到大气中；光合作用和植树造林是吸收二氧化碳。"
+    },
+    {
+      "id": "lq-u06-l2-c61-03",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k010",
+      "level": 2,
+      "prompt": "“碳中和”的含义是？",
+      "options": [
+        "完全不排放二氧化碳",
+        "排放的二氧化碳与吸收的二氧化碳相互抵消",
+        "只使用含碳燃料"
+      ],
+      "answerIndex": 1,
+      "explanation": "碳中和是通过节能减排、植树造林等方式，使二氧化碳排放量与吸收量相抵消，并非完全不排放。"
+    },
+    {
+      "id": "lq-u06-l2-c61-04",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k010",
+      "level": 2,
+      "prompt": "“碳达峰”是指？",
+      "options": [
+        "二氧化碳排放量达到最高点后不再增长并逐步下降",
+        "大气中不再含有二氧化碳",
+        "所有工厂停止生产"
+      ],
+      "answerIndex": 0,
+      "explanation": "碳达峰是二氧化碳排放量增长到峰值后，不再继续增加并逐步回落。"
+    },
+    {
+      "id": "lq-u06-x5-c61-01",
+      "lesson": "u06.x5",
+      "knowledgePointId": "chemistry.g9.v1.u06.k011",
+      "level": 1,
+      "prompt": "设计碳中和方案时，下列思路合理的是？",
+      "options": [
+        "只减少排放，不考虑吸收",
+        "既减少排放，又增加吸收",
+        "只增加吸收，不管排放"
+      ],
+      "answerIndex": 1,
+      "explanation": "碳中和要让排放量与吸收量抵消，所以方案要从减少排放和增加吸收两头入手。"
+    },
+    {
+      "id": "lq-u06-x5-c61-02",
+      "lesson": "u06.x5",
+      "knowledgePointId": "chemistry.g9.v1.u06.k011",
+      "level": 1,
+      "prompt": "借助碳循环分析，下列属于“增加吸收”的做法是？",
+      "options": [
+        "多植树造林",
+        "多乘私家车出行",
+        "随手开灯不关"
+      ],
+      "answerIndex": 0,
+      "explanation": "植物光合作用吸收二氧化碳，植树造林可增加吸收；其余做法增加排放。"
     }
   ]
 }
