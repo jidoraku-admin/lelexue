@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show AssetBundle;
 
+import 'option_shuffle.dart';
 import 'question.dart';
 import 'chemistry_edition.dart';
 
@@ -128,14 +129,15 @@ UnitQuestionSet parseUnitQuestions(String raw) {
       if (opts.length < 2 || answerIndex < 0 || answerIndex >= opts.length) {
         throw FormatException('选项或答案下标不合法：$id');
       }
+      final sh = shuffleOptions(id, opts, answerIndex);
       list.add(
         Question(
           id: id,
           knowledgePointId: kp,
           level: level,
           prompt: prompt,
-          options: opts,
-          answerIndex: answerIndex,
+          options: sh.options,
+          answerIndex: sh.answerIndex,
           explanation: explanation,
         ),
       );

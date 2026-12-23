@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show AssetBundle;
 
+import '../content/option_shuffle.dart';
+
 import '../content/chemistry_edition.dart';
 import '../content/chemistry_catalog.dart';
 
@@ -103,10 +105,11 @@ LearnLibrary parseLearnUnit(String raw) {
         final opts = (c['options'] as List).cast<String>();
         final ans = c['answer'] as int;
         if (ans < 0 || ans >= opts.length) _bad('小检查答案无效（$id）');
+        final sh = shuffleOptions('$id#${screens.length}', opts, ans);
         check = LearnCheck(
           stem: c['stem'] as String,
-          options: opts,
-          answer: ans,
+          options: sh.options,
+          answer: sh.answerIndex,
           replayScreen: (c['replayScreen'] as int?) ?? 0,
         );
       }
