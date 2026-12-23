@@ -25,8 +25,6 @@ void main() {
     'en.g3a.u05.a.what-colour',
     'en.g3a.u05.b.colours-you-like',
     'en.g3a.u05.b.listen-do',
-    'en.g3a.u06.b.chant-body',
-    'en.g3a.u06.b.odd-even',
   };
   // 已知超纲词（单元序号 -> 词）。EN-T-329/331 删除后从这里删除。
   const knownOutOfScope = <int, Set<String>>{};

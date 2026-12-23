@@ -1135,6 +1135,162 @@
       "status": "draft",
       "validation": "not_checked",
       "lesson": 1
+    },
+    {
+      "id": "english.g3.pep.u06.ch035",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "Listen and chant 里数小狗的腿，应该说："
+      },
+      "options": [
+        {
+          "text": "four legs"
+        },
+        {
+          "text": "two legs"
+        },
+        {
+          "text": "five legs"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "小狗有四条腿，说 four legs。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json u6-c 学页（EN-T-335 U6 p68–69 Listen and chant、odd/even，不抄课文）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch036",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "人有几条腿？"
+      },
+      "options": [
+        {
+          "text": "two legs"
+        },
+        {
+          "text": "four legs"
+        },
+        {
+          "text": "ten legs"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "人有两条腿，说 two legs。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json u6-c 学页（EN-T-335 U6 p68–69 Listen and chant、odd/even，不抄课文）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch037",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "3 是单数，英语说它是："
+      },
+      "options": [
+        {
+          "text": "odd"
+        },
+        {
+          "text": "even"
+        },
+        {
+          "text": "legs"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "单数 odd，双数 even。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json u6-c 学页（EN-T-335 U6 p68–69 Listen and chant、odd/even，不抄课文）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch038",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "4 是双数，英语说它是："
+      },
+      "options": [
+        {
+          "text": "even"
+        },
+        {
+          "text": "odd"
+        },
+        {
+          "text": "chant"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "双数 even，单数 odd。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json u6-c 学页（EN-T-335 U6 p68–69 Listen and chant、odd/even，不抄课文）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
     }
   ]
 }
