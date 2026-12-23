@@ -27,7 +27,6 @@ void main() {
     'en.g3a.u04.r.reading',
     'en.g3a.u05.a.letters-q-u',
     'en.g3a.u05.b.start-to-read',
-    'en.g3a.u05.c.project-self',
     'en.g3a.u05.r.reading',
     'en.g3a.u06.a.letters-v-z',
     'en.g3a.u06.c.project-self',
