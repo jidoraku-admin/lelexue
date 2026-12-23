@@ -1890,6 +1890,96 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i919",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：小明从平面镜里看到了小红的眼睛。下面哪句话说明了「光路可逆」？"
+   },
+   "options": [
+    {
+     "text": "小红也一定能从这面镜子里看到小明的眼睛"
+    },
+    {
+     "text": "小明的像比他本人小"
+    },
+    {
+     "text": "镜子把光吸收了一部分"
+    },
+    {
+     "text": "小红的像在镜子后面"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "光在反射时路径可逆：小明看到小红的眼睛，说明小红的光沿某条路径射向小明；反过来，小明的光也沿同一路径射向小红。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 2 节 4.2.5（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i920",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：一束光从水中斜射入空气，折射光线沿某条路径射出。若让光从这条折射光线的方向反过来射向水面，光会怎样走？"
+   },
+   "options": [
+    {
+     "text": "沿着原来水中入射光线的方向射回水中"
+    },
+    {
+     "text": "沿水面射出"
+    },
+    {
+     "text": "不发生折射，直接反射"
+    },
+    {
+     "text": "垂直射入水中"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "光在折射时光路也是可逆的：把折射光线当作入射光线反向射入，折射光会沿原来的入射光线射出。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 4 节 4.4.5（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
