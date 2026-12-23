@@ -4,6 +4,7 @@ import 'dart:convert';
 
 import '../core/catalog.dart';
 import '../core/physics_assets.dart';
+import '../data/option_shuffle.dart';
 
 enum LearnScreenType { phenomenon, sim, card, check, keypoints }
 
@@ -92,6 +93,13 @@ List<LearnLesson> parseLearnChapter(String raw) {
 
 LearnScreen _parseScreen(Map<String, dynamic> s) {
   final c = s['check'] as Map<String, dynamic>?;
+  final sh = c == null
+      ? null
+      : shuffleOptions(
+          c['stem'] as String,
+          (c['options'] as List).cast<String>(),
+          c['answer'] as int,
+        );
   return LearnScreen(
     type: LearnScreenType.values.byName(s['type'] as String),
     text: (s['text'] as String?) ?? '',
@@ -102,8 +110,8 @@ LearnScreen _parseScreen(Map<String, dynamic> s) {
         ? null
         : LearnCheck(
             stem: c['stem'] as String,
-            options: (c['options'] as List).cast<String>(),
-            answer: c['answer'] as int,
+            options: sh!.options,
+            answer: sh.answer,
             replayScreen: (c['replayScreen'] as int?) ?? 0,
           ),
     keyPoints: ((s['keyPoints'] as List?) ?? const []).cast<String>(),
