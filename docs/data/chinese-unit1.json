@@ -43,6 +43,84 @@
         "char": "详",
         "pinyin": "xiáng",
         "lesson": 3
+      },
+      {
+        "id": "cz1-绒",
+        "char": "绒",
+        "pinyin": "róng",
+        "lesson": 1
+      },
+      {
+        "id": "cz1-昂",
+        "char": "昂",
+        "pinyin": "áng",
+        "lesson": 1
+      },
+      {
+        "id": "cz1-扬",
+        "char": "扬",
+        "pinyin": "yáng",
+        "lesson": 1
+      },
+      {
+        "id": "cz1-凤",
+        "char": "凤",
+        "pinyin": "fèng",
+        "lesson": 1
+      },
+      {
+        "id": "cz1-墙",
+        "char": "墙",
+        "pinyin": "qiáng",
+        "lesson": 1
+      },
+      {
+        "id": "cz1-晃",
+        "char": "晃",
+        "pinyin": "huǎng",
+        "lesson": 1
+      },
+      {
+        "id": "cz2-轰",
+        "char": "轰",
+        "pinyin": "hōng",
+        "lesson": 2
+      },
+      {
+        "id": "cz2-荒",
+        "char": "荒",
+        "pinyin": "huāng",
+        "lesson": 2
+      },
+      {
+        "id": "cz2-罚",
+        "char": "罚",
+        "pinyin": "fá",
+        "lesson": 2
+      },
+      {
+        "id": "cz3-例",
+        "char": "例",
+        "pinyin": "lì",
+        "lesson": 3
+      },
+      {
+        "id": "cz3-糊",
+        "char": "糊",
+        "pinyin": "hú",
+        "lesson": 3
+      },
+      {
+        "id": "cz3-戒",
+        "char": "戒",
+        "pinyin": "jiè",
+        "lesson": 3
+      },
+      {
+        "id": "cz3-挨",
+        "char": "挨",
+        "pinyin": "āi",
+        "lesson": 3
       }
     ]
   },
@@ -333,7 +411,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题，不属于框架），对应 §6B 第 2 步「句中运用」（《花的学校》）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 2 课生字组成的词。",
+    "note": "句中选词填空（学科内静态题，不属于框架），对应 §6B 第 2 步「句中运用」（《花的学校》）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 2 课生字组成的词。 CH-98：另补第 1 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。",
     "questions": [
       {
         "id": "sf1",
@@ -453,6 +531,226 @@
           "厉害",
           "例如",
           "诵读"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx1",
+        "lesson": 1,
+        "sentence": "选出正确的字：小猫的毛软软的，像___布一样。",
+        "options": [
+          "线",
+          "戎",
+          "绒"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx2",
+        "lesson": 1,
+        "sentence": "选出正确的字：今天他的情绪很高___，一路唱着歌。",
+        "options": [
+          "仰",
+          "昂",
+          "印"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx3",
+        "lesson": 1,
+        "sentence": "选出正确的字：红旗在风中飘___。",
+        "options": [
+          "杨",
+          "扬",
+          "汤"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx4",
+        "lesson": 1,
+        "sentence": "选出正确的字：屋顶上落着一只美丽的___凰。",
+        "options": [
+          "风",
+          "凤",
+          "凡"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx5",
+        "lesson": 1,
+        "sentence": "选出正确的字：小鸟落在院子的___头上。",
+        "options": [
+          "墙",
+          "嫱",
+          "蔷"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx6",
+        "lesson": 1,
+        "sentence": "选出正确的字：他摇头___脑地背着课文。",
+        "options": [
+          "晃",
+          "恍",
+          "幌"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx7",
+        "lesson": 2,
+        "sentence": "选出正确的字：远处传来___的一声巨响。",
+        "options": [
+          "轰",
+          "轩",
+          "轨"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx8",
+        "lesson": 2,
+        "sentence": "选出正确的字：这块地很久没人种，长满了___草。",
+        "options": [
+          "慌",
+          "荒",
+          "谎"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx9",
+        "lesson": 2,
+        "sentence": "选出正确的字：做错了事要认___，下次改正。",
+        "options": [
+          "罚",
+          "罢",
+          "罗"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx10",
+        "lesson": 2,
+        "sentence": "选出正确的字：下了一场雨，衣服被淋___了。",
+        "options": [
+          "温",
+          "湿",
+          "显"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx11",
+        "lesson": 2,
+        "sentence": "选出正确的字：他吹起了一支竹___，声音很悦耳。",
+        "options": [
+          "笛",
+          "笃",
+          "笙"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx12",
+        "lesson": 2,
+        "sentence": "选出正确的字：暑___里我去了海边。",
+        "options": [
+          "暇",
+          "假",
+          "段"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx13",
+        "lesson": 2,
+        "sentence": "选出正确的字：他举起手___向大家挥手。",
+        "options": [
+          "避",
+          "臂",
+          "壁"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx14",
+        "lesson": 3,
+        "sentence": "选出正确的字：同学们大声朗___古诗。",
+        "options": [
+          "通",
+          "诵",
+          "涌"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx15",
+        "lesson": 3,
+        "sentence": "选出正确的字：老师举了一个___子来帮助我们理解。",
+        "options": [
+          "列",
+          "例",
+          "倒"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx16",
+        "lesson": 3,
+        "sentence": "选出正确的字：他把字写得模___，看不清。",
+        "options": [
+          "胡",
+          "糊",
+          "湖"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx17",
+        "lesson": 3,
+        "sentence": "选出正确的字：小心火烛，要提高警___。",
+        "options": [
+          "戒",
+          "戎",
+          "戏"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx18",
+        "lesson": 3,
+        "sentence": "选出正确的字：老师的神情很严___，大家都不敢出声。",
+        "options": [
+          "励",
+          "厉",
+          "历"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx19",
+        "lesson": 3,
+        "sentence": "选出正确的字：请你把经过___细地说一遍。",
+        "options": [
+          "样",
+          "详",
+          "祥"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx20",
+        "lesson": 3,
+        "sentence": "选出正确的字：我们排好队，一个___着一个走进教室。",
+        "options": [
+          "埃",
+          "挨",
+          "唉"
         ],
         "answerIndex": 1
       }
