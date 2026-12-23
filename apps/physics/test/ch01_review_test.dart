@@ -25,13 +25,13 @@ DailyReviewPlan _plan(List<String> ids) =>
     DailyReviewPlan(knowledgePointIds: ids, overflow: 0);
 
 void main() {
-  test('数据：4 个知识点各 2 道选择题，均有解释', () {
+  test('数据：4 个知识点各至少 2 道选择题（含拓展题），均有解释', () {
     final bank = _bank();
-    expect(bank.items.length, 8);
+    expect(bank.items.length, 16);
     for (final kp in kpNames('ch01').keys) {
       expect(
         bank.items.where((i) => i.knowledgePoint == kp).length,
-        2,
+        greaterThanOrEqualTo(2),
         reason: kp,
       );
     }

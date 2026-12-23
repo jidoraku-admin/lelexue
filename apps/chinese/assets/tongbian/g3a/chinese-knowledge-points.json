@@ -171,7 +171,15 @@
     "cz10-委": "chinese.g3.v1.u03.k110",
     "cz10-弹": "chinese.g3.v1.u03.k110",
     "cz10-局": "chinese.g3.v1.u03.k110",
-    "cz10-搞": "chinese.g3.v1.u03.k110"
+    "cz10-搞": "chinese.g3.v1.u03.k110",
+    "cz10-恒": "chinese.g3.v1.u03.k110",
+    "cz10-圣": "chinese.g3.v1.u03.k110",
+    "cz10-萌": "chinese.g3.v1.u03.k110",
+    "cz10-妥": "chinese.g3.v1.u03.k110",
+    "cz10-轴": "chinese.g3.v1.u03.k110",
+    "cz10-阁": "chinese.g3.v1.u03.k110",
+    "cz10-培": "chinese.g3.v1.u03.k110",
+    "cz10-厘": "chinese.g3.v1.u03.k110"
    },
    "radical": {
     "c-start-chi": "chinese.g3.v1.u03.k109",
@@ -245,7 +253,14 @@
     "cz13-聚": "chinese.g3.v1.u04.k113",
     "cz11-冲": "chinese.g3.v1.u04.k111",
     "cz11-系": "chinese.g3.v1.u04.k111",
-    "cz13-强": "chinese.g3.v1.u04.k113"
+    "cz13-强": "chinese.g3.v1.u04.k113",
+    "cz13-申": "chinese.g3.v1.u04.k113",
+    "cz13-介": "chinese.g3.v1.u04.k113",
+    "cz13-绍": "chinese.g3.v1.u04.k113",
+    "cz13-宗": "chinese.g3.v1.u04.k113",
+    "cz13-旨": "chinese.g3.v1.u04.k113",
+    "cz13-占": "chinese.g3.v1.u04.k113",
+    "cz13-乏": "chinese.g3.v1.u04.k113"
    },
    "radical": {
     "c-start-yan": "chinese.g3.v1.u04.k112",

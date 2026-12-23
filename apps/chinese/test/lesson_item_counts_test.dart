@@ -35,6 +35,8 @@ void main() {
       final n = l['lesson'] as int;
       lessonChars[n] = {
         ...((l['headerChars'] as List?) ?? const []).cast<String>(),
+        // 识字加油站字（语文园地，CH-98）：归入该单元末课，不是课文生字。
+        ...((l['gardenChars'] as List?) ?? const []).cast<String>(),
         ...((l['writeGrid'] as List?) ?? const []).cast<String>(),
       };
       (unitLessons[u['unit'] as int] ??= []).add(n);
