@@ -6,6 +6,7 @@
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
+import 'textbook_point_adapter.dart' show shuffledById;
 import 'word_chain_rule.dart';
 
 /// 一道接龙题：起始词语与手牌（含接不上的干扰词）。
@@ -54,12 +55,24 @@ List<WordChainRound> parseWordChainRounds(Map<String, dynamic> json) {
         startKey is! String) {
       throw FormatException('接龙题 $id 的 chain 不合法');
     }
-    final hand = <WordCard>[
+    // CH-124：按「单元号＋题 id」固定种子洗牌，key 与词随牌一起走，保持一一对应。
+    final unit = m['unit'];
+    final unitNo = unit is String
+        ? (int.tryParse(unit.replaceAll(RegExp(r'\D'), '')) ?? 0)
+        : 0;
+    final shuffled = shuffledById('u$unitNo:$id', [
       for (var i = 0; i < options.length; i++)
+        GameItem(
+          id: '$i',
+          prompt: (options[i] as Map<String, dynamic>)['text'] as String,
+        ),
+    ]);
+    final hand = <WordCard>[
+      for (final o in shuffled)
         WordCard(
-          id: '$id-$i',
-          word: (options[i] as Map<String, dynamic>)['text'] as String,
-          key: keys[i] as String,
+          id: '$id-${o.id}',
+          word: o.prompt,
+          key: keys[int.parse(o.id)] as String,
         ),
     ];
     final hint = params['hint'];

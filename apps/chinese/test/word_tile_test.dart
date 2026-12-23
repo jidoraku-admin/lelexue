@@ -114,13 +114,17 @@ void main() {
         );
         final items = _unit(n);
         expect(items, isNotEmpty);
+        var reordered = 0;
         for (final old in data.sentenceFills) {
           final it = items.where((i) => i.id == old.id);
           if (it.isEmpty) continue; // 候选词重复的旧题不转
           expect(it.single.answers.single, old.options[old.answerIndex]);
           expect(it.single.sentence, old.sentence);
-          expect(it.single.candidates, old.options);
+          expect(it.single.candidates, unorderedEquals(old.options));
+          if (it.single.candidates.join() != old.options.join()) reordered++;
         }
+        // CH-124：候选词盘按题 id 固定洗牌，顺序与旧数据不同的题应存在。
+        expect(reordered, greaterThan(0));
         final got = <GameAnswer>[];
         final s = WordTileSession(items, got.add);
         while (!s.isDone) {
