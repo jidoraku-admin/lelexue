@@ -902,51 +902,6 @@
    "status": "draft"
   },
   {
-   "id": "physics.g8.v1.u03.i846",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "physics.g8.v1.u03.k003"
-   ],
-   "itemType": "physics.choice",
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "text": "灯灯：家用液化石油气是用什么办法装进钢瓶里的？"
-   },
-   "options": [
-    {
-     "text": "常温下压缩体积使它液化"
-    },
-    {
-     "text": "加热使它液化"
-    },
-    {
-     "text": "让它升华"
-    },
-    {
-     "text": "让它凝固成固体"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "在常温下用压缩体积的方法使石油气液化，便于储存和运输。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "physics.g8.v1.u03.i847",
    "subject": "physics",
    "stage": "junior",
@@ -2702,51 +2657,6 @@
    "status": "draft"
   },
   {
-   "id": "physics.g8.v1.u03.i861",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "physics.g8.v1.u03.k003"
-   ],
-   "itemType": "physics.choice",
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "text": "灯灯：家里用的液化石油气，是用什么办法变成液体装进钢瓶的？"
-   },
-   "options": [
-    {
-     "text": "常温下压缩体积"
-    },
-    {
-     "text": "把它加热到很高温度"
-    },
-    {
-     "text": "把它放在太阳下晒"
-    },
-    {
-     "text": "把它抽成真空"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "液化石油气是在常温下用压缩体积的方法使气体液化，再装入钢瓶。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补 3.3.12 液化石油气；上线前须教研抽查。",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
    "id": "physics.g8.v1.u03.i862",
    "subject": "physics",
    "stage": "junior",
@@ -3142,51 +3052,6 @@
    },
    "explanation": {
     "text": "降低温度使水蒸气放热液化；压缩体积是另一种液化方法，加热和膨胀不会使其液化。"
-   },
-   "source": {
-    "origin": "original",
-    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
-    "generator": "manual"
-   },
-   "version": 1,
-   "status": "draft"
-  },
-  {
-   "id": "physics.g8.v1.u03.i877",
-   "subject": "physics",
-   "stage": "junior",
-   "grade": 8,
-   "volume": 1,
-   "unit": "u03",
-   "knowledgePoints": [
-    "physics.g8.v1.u03.k003"
-   ],
-   "itemType": "physics.choice",
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "text": "灯灯：家用液化石油气是用什么方法变成液体装进钢瓶的？"
-   },
-   "options": [
-    {
-     "text": "常温下压缩体积"
-    },
-    {
-     "text": "升高温度"
-    },
-    {
-     "text": "降低气压"
-    },
-    {
-     "text": "加热蒸发"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "液化石油气是在常温下用压缩体积的办法使它液化，便于储存和运输。"
    },
    "source": {
     "origin": "original",
