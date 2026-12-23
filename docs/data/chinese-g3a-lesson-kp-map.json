@@ -1307,7 +1307,7 @@
    },
    "product": {
     "learnLessonId": "u3-l10",
-    "charCards": "陌吗讨厌访忍屈弹疯汪委局搞中",
+    "charCards": "陌吗讨厌访忍屈弹疯汪委局搞中记",
     "dictationWriteChars": "",
     "matchIds": [
      "qu",
@@ -1395,7 +1395,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "记",
+    "shiziMissingCard": "",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -2598,7 +2598,7 @@
    },
    "product": {
     "learnLessonId": "u7-l21",
-    "charCards": "妙奏呢喃激伟充击器汇琴柔感威鸣塘",
+    "charCards": "妙奏呢喃激伟充击器汇琴柔感威鸣塘哩",
     "dictationWriteChars": "妙奏琴柔感充威器汇鸣塘",
     "matchIds": [
      "miao",
@@ -2661,7 +2661,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "哩",
+    "shiziMissingCard": "",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
