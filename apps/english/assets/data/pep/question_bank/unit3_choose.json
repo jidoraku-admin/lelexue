@@ -1135,6 +1135,84 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.ch033",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "动物园里遇见怀特老师，应该说："
+   },
+   "options": [
+    {
+     "text": "Hello, Miss White!"
+    },
+    {
+     "text": "Hello, Miss Cat!"
+    },
+    {
+     "text": "Hello, Miss Zoo!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "称呼老师用 Miss 加姓，怀特老师是 Miss White。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 学页（EN-T-350 U3 p31 Miss White，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.ch034",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k006"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Miss White 在这里指："
+   },
+   "options": [
+    {
+     "text": "怀特老师"
+    },
+    {
+     "text": "一只白色的猫"
+    },
+    {
+     "text": "动物园的名字"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Miss White 是对怀特老师的称呼。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 学页（EN-T-350 U3 p31 Miss White，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
   }
  ]
 }
