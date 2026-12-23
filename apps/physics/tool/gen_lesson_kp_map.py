@@ -204,6 +204,8 @@ def q_corpus():
         elif isinstance(d, dict) and 'items' in d:
             for q in d['items']:
                 if 'stem' in q:
+                    if q['id'] in STEMS:  # PH-IN-66：同名 id 不再静默覆盖，直接报错
+                        raise SystemExit('题 id 重复：%s（%s）' % (q['id'], name))
                     STEMS[q['id']] = q['stem']
                     qs.append((ch, q['id'], json.dumps(
                         {'s': q['stem'], 'o': q.get('options'), 'e': q.get('explanation')}, ensure_ascii=False)))

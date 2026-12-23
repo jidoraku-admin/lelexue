@@ -158,6 +158,35 @@ void main() {
     }
   });
 
+  test('全部题库 id 全局唯一（boss 与 review 不再同名，PH-IN-66）', () {
+    final seen = <String, String>{};
+    for (final f in Directory('$_base/data').listSync().whereType<File>()) {
+      final name = f.path.split('/').last;
+      if (!RegExp(r'^ch0\d').hasMatch(name) || !name.endsWith('.json')) continue;
+      final d = _json(f.path);
+      if (d is! Map || d['items'] is! List) continue;
+      for (final q in d['items'] as List) {
+        if (q is! Map || q['stem'] == null) continue;
+        final id = q['id'] as String;
+        expect(seen.containsKey(id), false, reason: '题 id 重复：$id（${seen[id]} 与 $name）');
+        seen[id] = name;
+      }
+    }
+    expect(seen.isNotEmpty, true);
+  });
+
+  test('人工题表覆盖全部 191 个教材知识点，且题 id 真实存在', () {
+    final kp = _json('tool/kp_questions.json') as Map<String, dynamic>;
+    final pts = kp['points'] as Map<String, dynamic>;
+    expect(pts.length, 191);
+    final ids = _allQuestionIds();
+    for (final e in pts.entries) {
+      for (final q in e.value as List) {
+        expect(ids.contains(q), true, reason: '${e.key} 引用的题不存在：$q');
+      }
+    }
+  });
+
   test('复习库没有近重复题（同题多写会让「至少两道练」充数）', () {
     Set<String> grams(String s) {
       final x = s.replaceAll(RegExp(r'\s+'), '');
