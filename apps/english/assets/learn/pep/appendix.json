@@ -600,13 +600,15 @@
    "revId": "r1",
    "textbookPage": 74,
    "title": "听并认身体部位",
-   "goal": "学完你能听到 arm、ear、eye、hand、mouth 时指出对应的身体部位。（自编，不抄课文）",
+   "goal": "学完你能听到 arm、ear、eye、hand、mouth 时指出对应的身体部位，并会回应 Nice to meet you. 和递东西时说 This is for you.。（自编，不抄课文）",
    "points": [
     "arm",
     "ear",
     "eye",
     "hand",
-    "mouth"
+    "mouth",
+    "Nice to meet you too.",
+    "This is for you."
    ],
    "practice": [
     {
@@ -628,6 +630,26 @@
      ],
      "answer": 1,
      "explain": "eye 是眼睛，用来看。"
+    },
+    {
+     "stem": "朋友对你说 Nice to meet you.，你可以回答：",
+     "options": [
+      "Nice to meet you too.",
+      "Goodbye!",
+      "How many?"
+     ],
+     "answer": 0,
+     "explain": "Nice to meet you too. 是「我也很高兴见到你」。"
+    },
+    {
+     "stem": "把礼物递给朋友时，可以说：",
+     "options": [
+      "This is for you.",
+      "Knock! Knock!",
+      "I'm six."
+     ],
+     "answer": 0,
+     "explain": "This is for you. 是「这是给你的」。"
     }
    ]
   },
@@ -669,11 +691,15 @@
    "revId": "r3",
    "textbookPage": 76,
    "title": "读并谈：Being a good guest",
-   "goal": "学完你能说出做客时的礼貌表达：打招呼、说谢谢、说再见。（chant 不抄原文，用自编提示）",
+   "goal": "学完你能说出做客时的礼貌表达：打招呼、说谢谢、说再见，并会用 What's this? 和 Is that a ...? 问答动物。（chant 不抄原文，用自编提示）",
    "points": [
     "Hello!",
     "Thank you.",
-    "Goodbye!"
+    "Goodbye!",
+    "What's this?",
+    "It's a bear.",
+    "Is that a tiger?",
+    "No, it's a lion."
    ],
    "practice": [
     {
@@ -695,6 +721,26 @@
      ],
      "answer": 0,
      "explain": "见面先问好：Hello!"
+    },
+    {
+     "stem": "指着一只熊问「这是什么？」，应该说：",
+     "options": [
+      "What's this?",
+      "How old are you?",
+      "Thank you."
+     ],
+     "answer": 0,
+     "explain": "What's this? 用来问「这是什么」，可以回答 It's a bear."
+    },
+    {
+     "stem": "有人问 Is that a tiger?，如果其实是狮子，可以回答：",
+     "options": [
+      "No, it's a lion.",
+      "Yes, it's a bear.",
+      "Goodbye!"
+     ],
+     "answer": 0,
+     "explain": "不是老虎就说 No，再说出正确的动物：No, it's a lion."
     }
    ]
   },
@@ -731,6 +777,38 @@
      "explain": "先问好，再道谢，最后告别。"
     }
    ]
+  }
+ ],
+ "appendix6Practice": [
+  {
+   "stem": "字母表里，A 后面的字母是：",
+   "options": [
+    "B",
+    "C",
+    "Z"
+   ],
+   "answer": 0,
+   "explain": "字母表顺序：A、B、C……"
+  },
+  {
+   "stem": "字母表里，最后一个字母是：",
+   "options": [
+    "X",
+    "Z",
+    "Y"
+   ],
+   "answer": 1,
+   "explain": "26 个字母的最后一个是 Z z。"
+  },
+  {
+   "stem": "M 排在哪两个字母中间？",
+   "options": [
+    "K 和 L",
+    "L 和 N",
+    "N 和 O"
+   ],
+   "answer": 1,
+   "explain": "顺序是 …L、M、N…，M 在 L 和 N 中间。"
   }
  ]
 }
