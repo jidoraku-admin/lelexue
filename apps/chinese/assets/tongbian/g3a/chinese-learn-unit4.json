@@ -2494,6 +2494,30 @@
       "罢了",
       "作罢"
      ]
+    },
+    "少": {
+     "pinyin": "shào",
+     "radical": "小",
+     "radicalName": "小字头",
+     "strokeCount": 4,
+     "structure": "上下",
+     "meaning": "年纪轻；年轻",
+     "words": [
+      "少年",
+      "少先队"
+     ]
+    },
+    "冲": {
+     "pinyin": "chòng",
+     "radical": "冫",
+     "radicalName": "两点水",
+     "strokeCount": 6,
+     "structure": "左右",
+     "meaning": "对着；向着",
+     "words": [
+      "冲着",
+      "冲鼻"
+     ]
     }
    },
    "writeChars": [
@@ -8286,6 +8310,18 @@
         17
        ]
       ]
+     ]
+    },
+    "处": {
+     "pinyin": "chǔ",
+     "radical": "夂",
+     "radicalName": "夂字头",
+     "strokeCount": 5,
+     "structure": "半包围",
+     "meaning": "相处；办理",
+     "words": [
+      "相处",
+      "处理"
      ]
     }
    }
