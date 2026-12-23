@@ -63,7 +63,7 @@
      "text": "Bye!"
     },
     {
-     "text": "I'm Tom."
+     "text": "I'm Mike."
     }
    ],
    "answer": {
@@ -96,7 +96,7 @@
    },
    "options": [
     {
-     "text": "I'm Amy."
+     "text": "I'm Sarah."
     },
     {
      "text": "What's your name?"
@@ -209,17 +209,17 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "介绍自己叫 Amy，下面哪句正确？"
+    "text": "介绍自己叫 Sarah，下面哪句正确？"
    },
    "options": [
     {
-     "text": "Hi, I'm Amy."
+     "text": "Hi, I'm Sarah."
     },
     {
-     "text": "Hi, What's Amy?"
+     "text": "Hi, What's Sarah?"
     },
     {
-     "text": "Hi, you're Amy."
+     "text": "Hi, you're Sarah."
     }
    ],
    "answer": {
@@ -492,7 +492,7 @@
      "text": "Yes, I do."
     },
     {
-     "text": "I'm Tom."
+     "text": "I'm Mike."
     }
    ],
    "answer": {
