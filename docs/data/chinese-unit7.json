@@ -879,6 +879,83 @@
           "磅"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr35",
+        "lesson": 22,
+        "sentence": "沙滩上有一只漂亮的海___壳，里面还藏着小秘密。",
+        "options": [
+          "螺",
+          "骡",
+          "裸"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr36",
+        "lesson": 22,
+        "sentence": "海边的礁石下躲着一只横行的___蟹。",
+        "options": [
+          "螃",
+          "旁",
+          "磅"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr37",
+        "lesson": 22,
+        "sentence": "池塘里游来一条金色的___鱼，尾巴摆得真好看。",
+        "options": [
+          "鲤",
+          "哩",
+          "理"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr38",
+        "lesson": 22,
+        "sentence": "渔夫网里捞上来几条银色的___鱼，鲜活极了。",
+        "options": [
+          "鲫",
+          "即",
+          "节"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr39",
+        "lesson": 22,
+        "sentence": "深海里的___鱼游得很快，小鱼都躲着它。",
+        "options": [
+          "鲨",
+          "纱",
+          "沙"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr40",
+        "lesson": 22,
+        "sentence": "夜晚的草丛里，萤火虫和蟋蟀、蝈蝈、___虫一起热闹起来。",
+        "options": [
+          "昆",
+          "混",
+          "棍"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr41",
+        "lesson": 22,
+        "sentence": "听到好消息，他的神___一下子变得轻松起来。",
+        "options": [
+          "态",
+          "太",
+          "泰"
+        ],
+        "answerIndex": 0
       }
     ]
   },
