@@ -454,7 +454,7 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "audio": "Sleep!",
+    "audio": "Sleep",
     "text": "听一听，口令让你做什么？"
    },
    "options": [
@@ -534,7 +534,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "audio": "Swim!",
+    "audio": "Run",
     "text": "听一听，口令让你做什么？"
    },
    "options": [
@@ -550,10 +550,10 @@
    ],
    "answer": {
     "kind": "choice",
-    "index": 0
+    "index": 1
    },
    "explanation": {
-    "text": "swim 是游。"
+    "text": "run 是跑。"
    },
    "source": {
     "origin": "original",
