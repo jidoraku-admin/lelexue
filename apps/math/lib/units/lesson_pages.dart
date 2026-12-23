@@ -19,6 +19,7 @@ enum LessonStepKind {
   net('展开图折纸盒'),
   length('条块搭长度'),
   ruler('刻度尺量一量'),
+  measure('天平称一称'),
   fraction('分块拼分数'),
   angle('角卡拼搭'),
   placeValue('数位竖式十换一');

@@ -945,6 +945,186 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i805",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "狗能听到人耳听不到的高频声音，这说明狗的听觉频率范围怎样？"
+   },
+   "options": [
+    {
+     "text": "上限比人耳的高"
+    },
+    {
+     "text": "上限比人耳的低"
+    },
+    {
+     "text": "和人耳完全相同"
+    },
+    {
+     "text": "只能听到低音"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "人耳听觉范围约 20～20000 Hz，猫、狗等动物能听到的频率范围与人不同，狗的上限比人高，所以能听到人听不到的高频声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第2节拓展点 2.2.5（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i806",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "要发出人耳听不到、但听觉上限更高的动物能听到的声音，频率应约为？"
+   },
+   "options": [
+    {
+     "text": "10 Hz"
+    },
+    {
+     "text": "1000 Hz"
+    },
+    {
+     "text": "30000 Hz"
+    },
+    {
+     "text": "100 Hz"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "人耳的听觉范围约 20～20000 Hz，30000 Hz 高于上限，人耳听不到；只有听觉上限更高的动物才可能听到。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第2节拓展点 2.2.5（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i807",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "吹笛子时，用手指依次按住不同的孔，改变了什么，从而改变音调？"
+   },
+   "options": [
+    {
+     "text": "笛内空气柱的长度"
+    },
+    {
+     "text": "笛子的颜色"
+    },
+    {
+     "text": "笛子的材料"
+    },
+    {
+     "text": "吹气人的体重"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "管乐器靠管内空气柱振动发声，按孔改变空气柱的长短，空气柱越短，振动越快，音调越高。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第2节拓展点 2.2.9（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i808",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "拨动吉他的弦，要使音调变高，下列做法可行的是？"
+   },
+   "options": [
+    {
+     "text": "把弦拧紧一些"
+    },
+    {
+     "text": "把弦放松一些"
+    },
+    {
+     "text": "换更粗的弦且不改松紧"
+    },
+    {
+     "text": "把弦拨得更用力"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "弦拧紧、变短或变细，振动变快，频率变高，音调变高；拨得更用力只增大振幅，改变响度。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第2节拓展点 2.2.9（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
