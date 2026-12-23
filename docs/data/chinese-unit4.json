@@ -1779,6 +1779,28 @@
           "介绍"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "sfx50",
+        "lesson": 11,
+        "sentence": "选出正确的字：他手里提着一个黄色的___芦。",
+        "options": [
+          "胡",
+          "糊",
+          "葫"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx51",
+        "lesson": 11,
+        "sentence": "选出正确的字：爷爷腰上挂着一个酒葫___。",
+        "options": [
+          "炉",
+          "芦",
+          "卢"
+        ],
+        "answerIndex": 1
       }
     ]
   },

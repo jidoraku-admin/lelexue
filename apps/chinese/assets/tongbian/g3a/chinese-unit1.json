@@ -1006,6 +1006,138 @@
           "放学"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "sfx24",
+        "lesson": 1,
+        "sentence": "选出正确的字：秋风一吹，树叶___落了一地。",
+        "options": [
+          "飘",
+          "瓢",
+          "票"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx25",
+        "lesson": 1,
+        "sentence": "选出正确的字：操场上又热___又开心。",
+        "options": [
+          "间",
+          "闹",
+          "问"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx26",
+        "lesson": 1,
+        "sentence": "选出正确的字：这棵大树的树干很___，两个人才抱得住。",
+        "options": [
+          "组",
+          "租",
+          "粗"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx27",
+        "lesson": 1,
+        "sentence": "选出正确的字：他的身体很强___，一点也不怕冷。",
+        "options": [
+          "壮",
+          "状",
+          "牡"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx28",
+        "lesson": 1,
+        "sentence": "选出正确的字：小明把房间打扫得干净整___。",
+        "options": [
+          "结",
+          "洁",
+          "沽"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx29",
+        "lesson": 2,
+        "sentence": "选出正确的字：涂了护手霜，手上的皮肤变得很滋___。",
+        "options": [
+          "闰",
+          "间",
+          "润"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx30",
+        "lesson": 2,
+        "sentence": "选出正确的字：台风来了，外面刮起了___风。",
+        "options": [
+          "狂",
+          "狠",
+          "往"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx31",
+        "lesson": 2,
+        "sentence": "选出正确的字：小明每天坚持练字，终于成___了。",
+        "options": [
+          "攻",
+          "功",
+          "工"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx32",
+        "lesson": 2,
+        "sentence": "选出正确的字：同学之间要___相帮助，团结友爱。",
+        "options": [
+          "互",
+          "五",
+          "牙"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx33",
+        "lesson": 2,
+        "sentence": "选出正确的字：小狗跑得太急，一头___在了门上。",
+        "options": [
+          "磁",
+          "砰",
+          "碰"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx34",
+        "lesson": 2,
+        "sentence": "选出正确的字：秋天到了，银杏树的叶子变___了。",
+        "options": [
+          "横",
+          "黄",
+          "荒"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx35",
+        "lesson": 2,
+        "sentence": "选出正确的字：他写作业写得太___，错了好几个字。",
+        "options": [
+          "忌",
+          "急",
+          "思"
+        ],
+        "answerIndex": 1
       }
     ]
   },
