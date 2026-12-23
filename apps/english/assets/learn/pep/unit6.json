@@ -159,7 +159,7 @@
         },
         {
           "type": "pattern",
-          "text": "Listen and chant：边数边说，数一数身体部位和小动物的腿。人有 two legs，小狗有 four legs，数字 one 到 five 顺着数。",
+          "text": "Listen and chant：边数边说。child 孩子有 two legs（两条腿）、ten toes（十个脚趾）；spider 蜘蛛有 eight legs（八条腿）、eight eyes（八只眼）；bee 蜜蜂有 four wings（四个翅膀）、six legs（六条腿）。",
           "words": [
             "two",
             "four"
@@ -195,7 +195,7 @@
         "o'clock 是几点钟。",
         "cut 切，eat 吃，cake 蛋糕。",
         "It's seven o'clock.",
-        "chant：two legs, four legs。",
+        "chant：child、spider、bee 的腿与翅。",
         "odd 是单数，even 是双数。"
       ]
     },
