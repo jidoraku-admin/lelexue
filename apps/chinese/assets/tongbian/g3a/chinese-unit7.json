@@ -571,6 +571,314 @@
           "荣"
         ],
         "answerIndex": 2
+      },
+      {
+        "id": "tr7",
+        "lesson": 20,
+        "sentence": "站在山顶向远处眺___，田野一望无际。",
+        "options": [
+          "忘",
+          "亡",
+          "望"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr8",
+        "lesson": 20,
+        "sentence": "他一不小心，把树枝踩___了。",
+        "options": [
+          "继",
+          "断",
+          "段"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr9",
+        "lesson": 20,
+        "sentence": "我们坐了一整天的车，终于到___了外婆家。",
+        "options": [
+          "致",
+          "到",
+          "至"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr10",
+        "lesson": 20,
+        "sentence": "小船慢慢靠近了河___。",
+        "options": [
+          "炭",
+          "岸",
+          "崖"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr11",
+        "lesson": 20,
+        "sentence": "出门前，妈妈叮嘱我多___水。",
+        "options": [
+          "饮",
+          "饭",
+          "饰"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr12",
+        "lesson": 20,
+        "sentence": "我读了这个故事，___觉得很有意思。",
+        "options": [
+          "弈",
+          "变",
+          "亦"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr13",
+        "lesson": 20,
+        "sentence": "他有很强的求知___，每天都爱读书。",
+        "options": [
+          "浴",
+          "欲",
+          "俗"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr14",
+        "lesson": 21,
+        "sentence": "这段琴声多么美___啊！",
+        "options": [
+          "炒",
+          "抄",
+          "妙"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr15",
+        "lesson": 21,
+        "sentence": "乐队正在演___欢快的乐曲。",
+        "options": [
+          "秦",
+          "奏",
+          "泰"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr16",
+        "lesson": 21,
+        "sentence": "爷爷喜欢在院子里弹___。",
+        "options": [
+          "今",
+          "琵",
+          "琴"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr17",
+        "lesson": 21,
+        "sentence": "看到这一幕，我心里很___动。",
+        "options": [
+          "惑",
+          "咸",
+          "感"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr18",
+        "lesson": 21,
+        "sentence": "这个书包很大，可以___分装下所有的书。",
+        "options": [
+          "充",
+          "允",
+          "统"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr19",
+        "lesson": 21,
+        "sentence": "老虎是森林里很有___风的动物。",
+        "options": [
+          "戚",
+          "咸",
+          "威"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr20",
+        "lesson": 21,
+        "sentence": "实验室里摆放着各种仪___。",
+        "options": [
+          "嚣",
+          "器",
+          "哭"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr21",
+        "lesson": 21,
+        "sentence": "池___边的柳树随风摇摆。",
+        "options": [
+          "糖",
+          "唐",
+          "塘"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr22",
+        "lesson": 22,
+        "sentence": "___虫在花丛中飞来飞去。",
+        "options": [
+          "混",
+          "昆",
+          "毘"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr23",
+        "lesson": 22,
+        "sentence": "这个班___有二十名同学参加，其他人都没来。",
+        "options": [
+          "权",
+          "汉",
+          "仅"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr24",
+        "lesson": 22,
+        "sentence": "读书要按顺___一页一页地看。",
+        "options": [
+          "予",
+          "字",
+          "序"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr25",
+        "lesson": 22,
+        "sentence": "秋天到了，路边的草都___黄了。",
+        "options": [
+          "姑",
+          "枯",
+          "估"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr26",
+        "lesson": 22,
+        "sentence": "仙人掌的身上长满了___。",
+        "options": [
+          "制",
+          "刺",
+          "利"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr27",
+        "lesson": 22,
+        "sentence": "妈妈削了一个___，我们分着吃。",
+        "options": [
+          "犁",
+          "梨",
+          "利"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr28",
+        "lesson": 22,
+        "sentence": "海边的沙滩上有许多小海___壳。",
+        "options": [
+          "骡",
+          "螺",
+          "裸"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr29",
+        "lesson": 22,
+        "sentence": "河边的沙滩上，一只小___横着爬来爬去。",
+        "options": [
+          "蟹",
+          "解",
+          "邂"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr30",
+        "lesson": 22,
+        "sentence": "红色的___鱼跃出水面，溅起一朵朵水花。",
+        "options": [
+          "哩",
+          "理",
+          "鲤"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr31",
+        "lesson": 22,
+        "sentence": "海里的___鱼有锋利的牙齿，游得很快。",
+        "options": [
+          "纱",
+          "沙",
+          "鲨"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr32",
+        "lesson": 22,
+        "sentence": "小朋友在河边钓到了一条大___鱼。",
+        "options": [
+          "鲫",
+          "即",
+          "节"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr33",
+        "lesson": 22,
+        "sentence": "这个故事分成上、下两___。",
+        "options": [
+          "部",
+          "陪",
+          "倍"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr34",
+        "lesson": 22,
+        "sentence": "池塘边的石头缝里藏着一只___蟹。",
+        "options": [
+          "螃",
+          "旁",
+          "磅"
+        ],
+        "answerIndex": 0
       }
     ]
   },

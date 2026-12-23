@@ -761,6 +761,347 @@
           "铁锅"
         ],
         "answerIndex": 2
+      },
+      {
+        "id": "tr9",
+        "lesson": 23,
+        "sentence": "这家公___的员工都很爱护环境。",
+        "options": [
+          "司",
+          "可",
+          "同"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr10",
+        "lesson": 23,
+        "sentence": "爷爷每天早晨___着拐杖去公园散步。",
+        "options": [
+          "特",
+          "持",
+          "待"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr11",
+        "lesson": 23,
+        "sentence": "他用力___鼓，鼓声咚咚响。",
+        "options": [
+          "去",
+          "击",
+          "吉"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr12",
+        "lesson": 23,
+        "sentence": "遇到再大的困难，我们也不能轻易放___。",
+        "options": [
+          "弃",
+          "奔",
+          "养"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr13",
+        "lesson": 23,
+        "sentence": "大家___认为这个办法最好。",
+        "options": [
+          "比",
+          "背",
+          "皆"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr14",
+        "lesson": 24,
+        "sentence": "过年了，他十分想___远方的亲人。",
+        "options": [
+          "念",
+          "今",
+          "含"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr15",
+        "lesson": 24,
+        "sentence": "老师夸我这次___试发挥得很好。",
+        "options": [
+          "考",
+          "烤",
+          "孝"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr16",
+        "lesson": 24,
+        "sentence": "期末考___结束了，我们终于放假了。",
+        "options": [
+          "式",
+          "拭",
+          "试"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr17",
+        "lesson": 24,
+        "sentence": "这两个班的成绩相___无几。",
+        "options": [
+          "差",
+          "着",
+          "羞"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr18",
+        "lesson": 24,
+        "sentence": "比赛时他向后___了一步，让同伴先过。",
+        "options": [
+          "腿",
+          "退",
+          "褪"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr19",
+        "lesson": 24,
+        "sentence": "这块蛋糕被他们平___分成了四份。",
+        "options": [
+          "钧",
+          "均",
+          "匀"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr20",
+        "lesson": 24,
+        "sentence": "他把作业___在家里了，没有带来学校。",
+        "options": [
+          "流",
+          "留",
+          "溜"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr21",
+        "lesson": 24,
+        "sentence": "这个房间的颜色太___调了，只有白色。",
+        "options": [
+          "单",
+          "蝉",
+          "战"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr22",
+        "lesson": 24,
+        "sentence": "他___力划桨，小船飞快向前。",
+        "options": [
+          "奋",
+          "奔",
+          "夺"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr23",
+        "lesson": 24,
+        "sentence": "夏天的温___很高，大家都爱吃冷饮。",
+        "options": [
+          "渡",
+          "度",
+          "席"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr24",
+        "lesson": 25,
+        "sentence": "他的篮球打得真___，大家都夸他。",
+        "options": [
+          "捧",
+          "棒",
+          "奉"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr25",
+        "lesson": 25,
+        "sentence": "他不小心摔倒，腿上受了___。",
+        "options": [
+          "伤",
+          "场",
+          "扬"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr26",
+        "lesson": 25,
+        "sentence": "这条路从山脚直通___地，非常平坦。",
+        "options": [
+          "陆",
+          "陕",
+          "睦"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr27",
+        "lesson": 25,
+        "sentence": "他从课桌里___出一本书开始阅读。",
+        "options": [
+          "耿",
+          "取",
+          "最"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr28",
+        "lesson": 25,
+        "sentence": "桌上放着一个圆圆的果___，里面装满了苹果。",
+        "options": [
+          "盘",
+          "般",
+          "船"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr29",
+        "lesson": 25,
+        "sentence": "他___忙跑进教室，生怕迟到。",
+        "options": [
+          "勿",
+          "匆",
+          "匈"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr30",
+        "lesson": 25,
+        "sentence": "他生病了，妈妈带他去___院看病。",
+        "options": [
+          "医",
+          "区",
+          "匹"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr31",
+        "lesson": 25,
+        "sentence": "现在是一分一___都不能浪费的时候。",
+        "options": [
+          "抄",
+          "沙",
+          "秒"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr32",
+        "lesson": 25,
+        "sentence": "天亮了，他慢慢___开了眼睛。",
+        "options": [
+          "睁",
+          "争",
+          "挣"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr33",
+        "lesson": 25,
+        "sentence": "小鸟吃惊地___了一下眼睛。",
+        "options": [
+          "贬",
+          "眨",
+          "乏"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr34",
+        "lesson": 25,
+        "sentence": "他气得___大了眼睛。",
+        "options": [
+          "登",
+          "澄",
+          "瞪"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr35",
+        "lesson": 25,
+        "sentence": "他从门缝里偷偷___了一眼。",
+        "options": [
+          "啾",
+          "揪",
+          "瞅"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr36",
+        "lesson": 25,
+        "sentence": "他听到这个消息，气得___气冲天。",
+        "options": [
+          "怒",
+          "努",
+          "奴"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr37",
+        "lesson": 25,
+        "sentence": "听了这个好消息，他高兴得热泪盈___。",
+        "options": [
+          "框",
+          "眶",
+          "匡"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr38",
+        "lesson": 25,
+        "sentence": "看到眼前的奇景，大家都___住了。",
+        "options": [
+          "果",
+          "保",
+          "呆"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr39",
+        "lesson": 25,
+        "sentence": "这种行为有目共___，大家都看在眼里。",
+        "options": [
+          "赌",
+          "睹",
+          "堵"
+        ],
+        "answerIndex": 1
       }
     ]
   },

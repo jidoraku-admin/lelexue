@@ -1440,6 +1440,231 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i857",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "一般物质受热体积变大、质量不变，温度升高后它的密度会怎样变化？"
+   },
+   "options": [
+    {
+     "text": "变小"
+    },
+    {
+     "text": "变大"
+    },
+    {
+     "text": "不变"
+    },
+    {
+     "text": "先变大后变小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "质量不变而体积变大，由 ρ = m / V 知密度变小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第2节拓展点 6.2.7（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i858",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "水在 4 ℃ 时密度最大。冬天水管里的水结成冰后，水管可能被冻裂，主要原因是什么？"
+   },
+   "options": [
+    {
+     "text": "水结冰后体积变大"
+    },
+    {
+     "text": "水结冰后质量变大"
+    },
+    {
+     "text": "水结冰后密度变大"
+    },
+    {
+     "text": "水管本身变轻"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "水结冰后质量不变、密度变小，体积变大，把水管胀裂。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第2节拓展点 6.2.7（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i859",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "一枚普通鸡蛋的质量最接近下面哪个数值？"
+   },
+   "options": [
+    {
+     "text": "50 g"
+    },
+    {
+     "text": "5 g"
+    },
+    {
+     "text": "500 g"
+    },
+    {
+     "text": "5 kg"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "一枚鸡蛋约 50 g，常见物体的质量要有数量级概念。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第1节拓展点 6.1.3（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i860",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "要称一袋约 20 kg 的大米，下面哪种工具最合适？"
+   },
+   "options": [
+    {
+     "text": "台秤"
+    },
+    {
+     "text": "托盘天平"
+    },
+    {
+     "text": "分析用小天平"
+    },
+    {
+     "text": "直尺"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "称量较大的物体用台秤、案秤等；托盘天平量程小，不适合。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第1节拓展点 6.1.4（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i861",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "关于千克的规定，下面说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "最初由一定体积纯水的质量规定，后来用国际千克原器作标准"
+    },
+    {
+     "text": "一直由一块石头的质量规定"
+    },
+    {
+     "text": "由一杯水的质量随意规定"
+    },
+    {
+     "text": "每个国家各自规定不同的千克"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "千克是国际通用的质量单位，最初以纯水的质量规定，后以国际千克原器为标准。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第1节拓展点 6.1.8（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }

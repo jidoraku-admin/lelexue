@@ -142,6 +142,9 @@
           "opening": "视视：把学过的运算顺序再理一理吧！"
         }
       ],
+      "stepFiles": {
+        "expr": "assets/pep/g3a/data/math-g3-unit02-expr-items.json"
+      },
       "learnFile": "assets/pep/g3a/learn/unit02.json"
     },
     {
@@ -223,7 +226,9 @@
         }
       ],
       "stepFiles": {
-        "length": "assets/pep/g3a/data/math-g3-unit03-build-items.json"
+        "length": "assets/pep/g3a/data/math-g3-unit03-build-items.json",
+        "ruler": "assets/pep/g3a/data/math-g3-unit03-ruler-items.json",
+        "measure": "assets/pep/g3a/data/math-g3-unit03-measure-items.json"
       },
       "learnFile": "assets/pep/g3a/learn/unit03.json"
     },
@@ -394,7 +399,9 @@
         }
       ],
       "stepFiles": {
-        "angle": "assets/pep/g3a/data/math-g3-unit05-build-items.json"
+        "angle": "assets/pep/g3a/data/math-g3-unit05-build-items.json",
+        "findAngle": "assets/pep/g3a/data/math-g3-unit05-find-angle-items.json",
+        "geometry": "assets/pep/g3a/data/math-g3-unit05-geometry-items.json"
       },
       "learnFile": "assets/pep/g3a/learn/unit05.json"
     },

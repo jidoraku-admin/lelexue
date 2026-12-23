@@ -18,8 +18,13 @@ enum LessonStepKind {
   apply('应用挑战（2★）'),
   net('展开图折纸盒'),
   length('条块搭长度'),
+  ruler('刻度尺量一量'),
+  measure('天平称一称'),
+  expr('运算顺序排一排'),
   fraction('分块拼分数'),
   angle('角卡拼搭'),
+  findAngle('生活里找角'),
+  geometry('线的延伸'),
   placeValue('数位竖式十换一');
 
   const LessonStepKind(this.label);

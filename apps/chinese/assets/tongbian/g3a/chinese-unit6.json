@@ -845,6 +845,347 @@
           "贸易"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr9",
+        "lesson": 16,
+        "sentence": "傍晚的湖面很美，湖光山___倒映在水里。",
+        "options": [
+          "景",
+          "影",
+          "京"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr10",
+        "lesson": 16,
+        "sentence": "这杯茶味道很___，一点也不苦。",
+        "options": [
+          "谈",
+          "淡",
+          "炎"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr11",
+        "lesson": 16,
+        "sentence": "小河里的水很___，刚好没过脚踝。",
+        "options": [
+          "线",
+          "钱",
+          "浅"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr12",
+        "lesson": 16,
+        "sentence": "鱼缸的___部铺着一层细细的沙子。",
+        "options": [
+          "底",
+          "低",
+          "抵"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr13",
+        "lesson": 16,
+        "sentence": "山上有一块大___石，像一只蹲着的小狗。",
+        "options": [
+          "炭",
+          "岸",
+          "岩"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr14",
+        "lesson": 16,
+        "sentence": "林间的小___低头在溪边喝水。",
+        "options": [
+          "鹿",
+          "麓",
+          "庶"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr15",
+        "lesson": 16,
+        "sentence": "妈妈用一块花___做了一个书包。",
+        "options": [
+          "步",
+          "布",
+          "怖"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr16",
+        "lesson": 16,
+        "sentence": "雨后，竹林里的竹子长得又高又___。",
+        "options": [
+          "戊",
+          "茂",
+          "成"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr17",
+        "lesson": 16,
+        "sentence": "这篇文章的原___我已经找到了。",
+        "options": [
+          "科",
+          "斗",
+          "料"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr18",
+        "lesson": 16,
+        "sentence": "树林长得很___，阳光几乎照不进来。",
+        "options": [
+          "蜜",
+          "宓",
+          "密"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr19",
+        "lesson": 17,
+        "sentence": "炉子里的火熄了，只剩下一堆___。",
+        "options": [
+          "灰",
+          "恢",
+          "炭"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr20",
+        "lesson": 17,
+        "sentence": "小狗一路___着主人跑回了家。",
+        "options": [
+          "根",
+          "跟",
+          "银"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr21",
+        "lesson": 17,
+        "sentence": "海边的沙滩上，到处是五颜六色的贝___。",
+        "options": [
+          "壳",
+          "亮",
+          "吉"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr22",
+        "lesson": 17,
+        "sentence": "小朋友们在___子里踢毽子，玩得很开心。",
+        "options": [
+          "院",
+          "完",
+          "元"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr23",
+        "lesson": 17,
+        "sentence": "阳光透过窗户，___进了房间。",
+        "options": [
+          "秀",
+          "诱",
+          "透"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr24",
+        "lesson": 17,
+        "sentence": "过年前，爸爸把院子里的旧东西都清___了。",
+        "options": [
+          "徐",
+          "除",
+          "涂"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr25",
+        "lesson": 18,
+        "sentence": "他从抽屉里___出一张纸，写下了地址。",
+        "options": [
+          "曲",
+          "抽",
+          "油"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr26",
+        "lesson": 18,
+        "sentence": "老师对我们要求很___，作业不许马虎。",
+        "options": [
+          "严",
+          "产",
+          "亚"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr27",
+        "lesson": 18,
+        "sentence": "大风吹来，他举起书包___住了脸。",
+        "options": [
+          "档",
+          "当",
+          "挡"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr28",
+        "lesson": 18,
+        "sentence": "奶奶腌了一___咸菜，放在厨房里。",
+        "options": [
+          "谈",
+          "坛",
+          "檀"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr29",
+        "lesson": 18,
+        "sentence": "这种药的效果很___，病人好得很快。",
+        "options": [
+          "明",
+          "显",
+          "县"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr30",
+        "lesson": 18,
+        "sentence": "山路两旁松柏___翠，空气十分清新。",
+        "options": [
+          "苍",
+          "仓",
+          "沧"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr31",
+        "lesson": 18,
+        "sentence": "爸爸用木___给我做了一把小凳子。",
+        "options": [
+          "才",
+          "材",
+          "财"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr32",
+        "lesson": 18,
+        "sentence": "这条毛毯又轻又___，盖着很舒服。",
+        "options": [
+          "较",
+          "软",
+          "转"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr33",
+        "lesson": 18,
+        "sentence": "风很大，吹得人脸上像刀___一样疼。",
+        "options": [
+          "割",
+          "刮",
+          "括"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr34",
+        "lesson": 18,
+        "sentence": "小猫一下子扑过去，___住了地上的毛线球。",
+        "options": [
+          "促",
+          "捉",
+          "桌"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr35",
+        "lesson": 16,
+        "sentence": "这块蛋糕太薄，再切___一点吧。",
+        "options": [
+          "厚",
+          "后",
+          "候"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr36",
+        "lesson": 17,
+        "sentence": "夏天，我们去海___浴场游泳。",
+        "options": [
+          "滨",
+          "宾",
+          "傧"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr37",
+        "lesson": 17,
+        "sentence": "一艘小船扬起白色的___，向远方驶去。",
+        "options": [
+          "帆",
+          "凡",
+          "矾"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr38",
+        "lesson": 17,
+        "sentence": "爷爷是个___夫，每天出海打鱼。",
+        "options": [
+          "渔",
+          "鱼",
+          "鲁"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr39",
+        "lesson": 17,
+        "sentence": "我向他打招呼，他却不理___。",
+        "options": [
+          "睬",
+          "踩",
+          "彩"
+        ],
+        "answerIndex": 0
       }
     ]
   },

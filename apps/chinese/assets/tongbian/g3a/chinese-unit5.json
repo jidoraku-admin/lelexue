@@ -317,7 +317,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 5 单元生字组成的词。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 5 单元生字组成的词。 CH-98：另补第 5 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。",
     "questions": [
       {
         "id": "sf1",
@@ -428,6 +428,160 @@
           "盛开"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "sfx1",
+        "lesson": 14,
+        "sentence": "选出正确的字：工人叔叔带我参观了轮船的船___。",
+        "options": [
+          "舱",
+          "仓",
+          "苍"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx2",
+        "lesson": 14,
+        "sentence": "选出正确的字：燕子嘴里___着泥，飞回屋檐下筑巢。",
+        "options": [
+          "街",
+          "衔",
+          "衍"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx3",
+        "lesson": 14,
+        "sentence": "选出正确的字：春天到了，山坡上一片___绿。",
+        "options": [
+          "粹",
+          "萃",
+          "翠"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx4",
+        "lesson": 14,
+        "sentence": "选出正确的字：青蛙一跳，就___住了一只飞虫。",
+        "options": [
+          "捕",
+          "浦",
+          "哺"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx5",
+        "lesson": 14,
+        "sentence": "选出正确的字：下课___，同学们都跑到操场上去了。",
+        "options": [
+          "拉",
+          "啦",
+          "垃"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx6",
+        "lesson": 14,
+        "sentence": "选出正确的字：___鹉能学着人说话，很招人喜欢。",
+        "options": [
+          "婴",
+          "樱",
+          "鹦"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx7",
+        "lesson": 14,
+        "sentence": "选出正确的字：鹦___的羽毛五颜六色，十分好看。",
+        "options": [
+          "鹉",
+          "武",
+          "舞"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx8",
+        "lesson": 15,
+        "sentence": "选出正确的字：___公英的种子长着小绒毛，能随风飞远。",
+        "options": [
+          "浦",
+          "蒲",
+          "捕"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx9",
+        "lesson": 15,
+        "sentence": "选出正确的字：小猫在院子里玩___一个毛线团。",
+        "options": [
+          "要",
+          "妥",
+          "耍"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx10",
+        "lesson": 15,
+        "sentence": "选出正确的字：弟弟把散开的积木___到一起。",
+        "options": [
+          "笼",
+          "拢",
+          "垄"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx11",
+        "lesson": 15,
+        "sentence": "选出正确的字：他拿着鱼竿去河边___鱼。",
+        "options": [
+          "钓",
+          "钩",
+          "约"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx12",
+        "lesson": 15,
+        "sentence": "选出正确的字：___勇的战士守卫着祖国的边疆。",
+        "options": [
+          "映",
+          "央",
+          "英"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx13",
+        "lesson": 15,
+        "sentence": "选出正确的字：小鸭子身上毛___的，摸起来软软的。",
+        "options": [
+          "荣",
+          "茸",
+          "葺"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx14",
+        "lesson": 15,
+        "sentence": "选出正确的字：他___了同学一本书，打算明天还给人家。",
+        "options": [
+          "久",
+          "次",
+          "欠"
+        ],
+        "answerIndex": 2
       }
     ]
   },
@@ -497,6 +651,226 @@
           "险",
           "验",
           "脸"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr7",
+        "lesson": 14,
+        "sentence": "我们一起___帐篷，准备在草地上过夜。",
+        "options": [
+          "搭",
+          "塔",
+          "答"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr8",
+        "lesson": 14,
+        "sentence": "姐姐和___人一起去公园散步。",
+        "options": [
+          "新",
+          "亲",
+          "视"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr9",
+        "lesson": 14,
+        "sentence": "小明很崇拜自己的___父，他是个老渔夫。",
+        "options": [
+          "租",
+          "姐",
+          "祖"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr10",
+        "lesson": 14,
+        "sentence": "天冷了，奶奶给我___上一件外套。",
+        "options": [
+          "破",
+          "披",
+          "被"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr11",
+        "lesson": 14,
+        "sentence": "公共汽车在站牌前___了下来。",
+        "options": [
+          "亭",
+          "停",
+          "仃"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr12",
+        "lesson": 14,
+        "sentence": "小鸟抖了抖身上的___毛，飞上了树梢。",
+        "options": [
+          "习",
+          "扇",
+          "羽"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr13",
+        "lesson": 14,
+        "sentence": "晴朗的天空是___色的，像一块大宝石。",
+        "options": [
+          "兰",
+          "篮",
+          "蓝"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr14",
+        "lesson": 14,
+        "sentence": "夜深了，院子里很安___，只有虫儿在叫。",
+        "options": [
+          "静",
+          "争",
+          "青"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr15",
+        "lesson": 14,
+        "sentence": "弟弟___悄地走进房间，生怕吵醒妈妈。",
+        "options": [
+          "消",
+          "悄",
+          "稍"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr16",
+        "lesson": 14,
+        "sentence": "他饿坏了，狼___虎咽地把饭菜都吃光了。",
+        "options": [
+          "吞",
+          "春",
+          "呑"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr17",
+        "lesson": 15,
+        "sentence": "池塘里长着一片绿绿的___草。",
+        "options": [
+          "浦",
+          "蒲",
+          "捕"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr18",
+        "lesson": 15,
+        "sentence": "她是一位___语老师，教我们念英文。",
+        "options": [
+          "央",
+          "映",
+          "英"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr19",
+        "lesson": 15,
+        "sentence": "院子里的菊花开得正___，香气扑鼻。",
+        "options": [
+          "盛",
+          "成",
+          "晟"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr20",
+        "lesson": 15,
+        "sentence": "小弟弟在沙滩上___玩，一点儿也不累。",
+        "options": [
+          "要",
+          "耍",
+          "刷"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr21",
+        "lesson": 15,
+        "sentence": "跑步时他___出全身的力气，冲过了终点。",
+        "options": [
+          "使",
+          "吏",
+          "便"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr22",
+        "lesson": 15,
+        "sentence": "我们一起___着学习，每个人都很用功。",
+        "options": [
+          "动",
+          "勤",
+          "劲"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr23",
+        "lesson": 15,
+        "sentence": "这道题我弄错了，心里有点儿___疚。",
+        "options": [
+          "久",
+          "次",
+          "欠"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr24",
+        "lesson": 15,
+        "sentence": "太阳从东方升起，___霞映红了天空。",
+        "options": [
+          "期",
+          "朝",
+          "潮"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr25",
+        "lesson": 15,
+        "sentence": "放学了，同学们___上来问老师问题。",
+        "options": [
+          "拢",
+          "笼",
+          "垄"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr26",
+        "lesson": 15,
+        "sentence": "我最___欢和小伙伴们一起玩游戏。",
+        "options": [
+          "善",
+          "嘉",
+          "喜"
         ],
         "answerIndex": 2
       }
