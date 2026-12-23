@@ -96,6 +96,31 @@
     {
       "en": "what",
       "zh": "什么"
+    },
+    {
+      "en": "bear",
+      "zh": "熊",
+      "page": 53
+    },
+    {
+      "en": "duck",
+      "zh": "鸭子",
+      "page": 53
+    },
+    {
+      "en": "sea",
+      "zh": "大海",
+      "page": 53
+    },
+    {
+      "en": "some",
+      "zh": "一些",
+      "page": 55
+    },
+    {
+      "en": "draw",
+      "zh": "画",
+      "page": 55
     }
   ],
   "sentences": [
