@@ -3,7 +3,7 @@
     "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
     "subject": "chinese",
     "unit": "第 1 单元（统编版三年级上册）句中选词，CH-11-b5",
-    "source": "由 chinese-unit1.json 的 stepSentenceFill 7 题逐题转换，句子、选项、答案不变；句中空缺保持「___」；CH-98 另补形近字辨认题 23 题（sfx1–sfx23）；CH-105 另补词语表词选词填空 20 题（sfw1–sfw20）",
+    "source": "由 chinese-unit1.json 的 stepSentenceFill 7 题逐题转换，句子、选项、答案不变；句中空缺保持「___」；CH-98 另补形近字辨认题 23 题（sfx1–sfx23）；CH-105 另补词语表词选词填空 20 题（sfw1–sfw20）；CH-110 另补第 1 课读读记记词选词填空 24 题（sfw21–sfw44）",
     "note": "原创题目，不含课文原文（0003）；status=draft，发布需真人审核记录（question-model §4）；知识点 k041–k047，一题一码；课次放 params"
   },
   "items": [
@@ -2432,6 +2432,1086 @@
       "source": {
         "origin": "original",
         "reference": "统编版三年级上册第 1 单元 第 2 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i455",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k118"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "运动会上，同学们精神___，喊声响彻操场。"
+      },
+      "options": [
+        {
+          "text": "昂扬"
+        },
+        {
+          "text": "疲倦"
+        },
+        {
+          "text": "安静"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「昂扬」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i456",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k119"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "听到这个好消息，大家的斗志更加___了。"
+      },
+      "options": [
+        {
+          "text": "沉默"
+        },
+        {
+          "text": "昂扬"
+        },
+        {
+          "text": "迟到"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「昂扬」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i457",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k120"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "这块手表价格___，妈妈觉得不值得买。"
+      },
+      "options": [
+        {
+          "text": "便宜"
+        },
+        {
+          "text": "结实"
+        },
+        {
+          "text": "昂贵"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「昂贵」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i458",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k121"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "他攒了很久的钱，也没舍得买那件___的玩具。"
+      },
+      "options": [
+        {
+          "text": "昂贵"
+        },
+        {
+          "text": "破旧"
+        },
+        {
+          "text": "普通"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「昂贵」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i459",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k122"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "升旗时，同学们___地站着，神情庄重。"
+      },
+      "options": [
+        {
+          "text": "东张西望"
+        },
+        {
+          "text": "昂首挺胸"
+        },
+        {
+          "text": "无精打采"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「昂首挺胸」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i460",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k123"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "走上领奖台，他___，脸上洋溢着自豪。"
+      },
+      "options": [
+        {
+          "text": "低头"
+        },
+        {
+          "text": "弯腰"
+        },
+        {
+          "text": "昂首挺胸"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「昂首挺胸」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i461",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k124"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "节日里，一面面彩旗在广场上空___。"
+      },
+      "options": [
+        {
+          "text": "飘扬"
+        },
+        {
+          "text": "沉没"
+        },
+        {
+          "text": "落下"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「飘扬」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i462",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k125"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "悠扬的歌声随着风___到很远的地方。"
+      },
+      "options": [
+        {
+          "text": "停住"
+        },
+        {
+          "text": "飘扬"
+        },
+        {
+          "text": "沉默"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「飘扬」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i463",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k126"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "老师当众___了他乐于助人的行为。"
+      },
+      "options": [
+        {
+          "text": "批评"
+        },
+        {
+          "text": "嘲笑"
+        },
+        {
+          "text": "表扬"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「表扬」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i464",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k127"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "他得到了老师的___，心里美滋滋的。"
+      },
+      "options": [
+        {
+          "text": "表扬"
+        },
+        {
+          "text": "批评"
+        },
+        {
+          "text": "争吵"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「表扬」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i465",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k128"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "说起这次旅行，她___，话也多了起来。"
+      },
+      "options": [
+        {
+          "text": "无精打采"
+        },
+        {
+          "text": "神采飞扬"
+        },
+        {
+          "text": "垂头丧气"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「神采飞扬」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i466",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k129"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "领奖时，他___地向大家挥手。"
+      },
+      "options": [
+        {
+          "text": "愁眉苦脸"
+        },
+        {
+          "text": "默默无声"
+        },
+        {
+          "text": "神采飞扬"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「神采飞扬」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i467",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k130"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "教室的___上贴满了同学们画的画。"
+      },
+      "options": [
+        {
+          "text": "墙壁"
+        },
+        {
+          "text": "地面"
+        },
+        {
+          "text": "屋顶"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「墙壁」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i468",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k131"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "他轻轻敲了敲___，听听里面有没有声音。"
+      },
+      "options": [
+        {
+          "text": "窗户"
+        },
+        {
+          "text": "墙壁"
+        },
+        {
+          "text": "桌子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「墙壁」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i469",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k132"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "我们登上古老的___，远处的街道尽收眼底。"
+      },
+      "options": [
+        {
+          "text": "走廊"
+        },
+        {
+          "text": "池塘"
+        },
+        {
+          "text": "城墙"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「城墙」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i470",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k133"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "这段___已经有几百年的历史了。"
+      },
+      "options": [
+        {
+          "text": "城墙"
+        },
+        {
+          "text": "铅笔"
+        },
+        {
+          "text": "雨伞"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「城墙」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i471",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k134"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "战士们筑起了___般的防线，谁也无法通过。"
+      },
+      "options": [
+        {
+          "text": "一盘散沙"
+        },
+        {
+          "text": "铜墙铁壁"
+        },
+        {
+          "text": "不堪一击"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「铜墙铁壁」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i472",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k135"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "大家团结一心，就像一座___，什么困难都不怕。"
+      },
+      "options": [
+        {
+          "text": "一盘散沙"
+        },
+        {
+          "text": "纸糊房子"
+        },
+        {
+          "text": "铜墙铁壁"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「铜墙铁壁」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i473",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k136"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "小船在水面上轻轻___。"
+      },
+      "options": [
+        {
+          "text": "摇晃"
+        },
+        {
+          "text": "安静"
+        },
+        {
+          "text": "停住"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「摇晃」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i474",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k137"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "他把瓶子用力___了几下，里面的糖豆哗哗直响。"
+      },
+      "options": [
+        {
+          "text": "整理"
+        },
+        {
+          "text": "摇晃"
+        },
+        {
+          "text": "放下"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「摇晃」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i475",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k138"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "树叶在微风中轻轻___。"
+      },
+      "options": [
+        {
+          "text": "安静"
+        },
+        {
+          "text": "落下"
+        },
+        {
+          "text": "晃动"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「晃动」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i476",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k139"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "灯光在墙上不停地___，像一只调皮的小鸟。"
+      },
+      "options": [
+        {
+          "text": "晃动"
+        },
+        {
+          "text": "停住"
+        },
+        {
+          "text": "熄灭"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「晃动」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i477",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k140"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "他___地背着课文，样子十分有趣。"
+      },
+      "options": [
+        {
+          "text": "一动不动"
+        },
+        {
+          "text": "摇头晃脑"
+        },
+        {
+          "text": "低头不语"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「摇头晃脑」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i478",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k141"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "小弟弟听着音乐，___地打着拍子。"
+      },
+      "options": [
+        {
+          "text": "一动不动"
+        },
+        {
+          "text": "呆呆站着"
+        },
+        {
+          "text": "摇头晃脑"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「摇头晃脑」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课「读一读，记一记」词选词填空（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
