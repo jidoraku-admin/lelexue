@@ -2025,6 +2025,51 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i914",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：测小石块密度，下列步骤顺序合理的是？"
+   },
+   "options": [
+    {
+     "text": "先用天平测小石块质量，再用量筒测体积"
+    },
+    {
+     "text": "先把小石块放入水中再称质量"
+    },
+    {
+     "text": "只测体积不测质量"
+    },
+    {
+     "text": "先测体积后直接称沾水小石块质量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "先测质量再测体积，可避免小石块沾水造成质量偏大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 3 节 6.3.4（p.150）（概括，不入库原文）。PH-IN-59 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
