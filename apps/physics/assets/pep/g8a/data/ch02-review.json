@@ -2070,6 +2070,276 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i911",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：用大小不同的力敲同一面鼓，鼓面振动的幅度不同。振动幅度越大，听到的声音的哪个特性越大？"
+   },
+   "options": [
+    {
+     "text": "响度"
+    },
+    {
+     "text": "音调"
+    },
+    {
+     "text": "音色"
+    },
+    {
+     "text": "声速"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "振幅是物体振动时偏离原位置的最大距离；振幅越大，响度越大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 2 节 2.2.6（p.38）（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i912",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：两个声音的波形图，甲的波峰比乙高，疏密程度相同。下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "甲的振幅更大，响度更大"
+    },
+    {
+     "text": "甲的音调更高"
+    },
+    {
+     "text": "甲的音色更好"
+    },
+    {
+     "text": "甲的声速更快"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "波峰更高表示振幅更大，响度更大；疏密相同说明频率相同，音调相同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 2 节 2.2.6（p.38）（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i913",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：用示波器观察同一音叉发出的两个声音，第二个声音的波形比第一个更密。第二个声音的什么更高？"
+   },
+   "options": [
+    {
+     "text": "音调"
+    },
+    {
+     "text": "响度"
+    },
+    {
+     "text": "声速"
+    },
+    {
+     "text": "振幅"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "波形更密，说明相同时间内振动次数更多，频率更高，音调更高。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 2 节 2.2.3（p.37）（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i914",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：同一个音，用钢琴和小提琴分别演奏，我们仍能分辨出是哪种乐器。这是因为两种乐器的什么不同？"
+   },
+   "options": [
+    {
+     "text": "音色"
+    },
+    {
+     "text": "音调"
+    },
+    {
+     "text": "响度"
+    },
+    {
+     "text": "声速"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "音色由发声体的材料、结构决定，音色不同，波形也不同，所以能分辨乐器。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 2 节 2.2.8（p.38）（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i915",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：倒车雷达向后方发出超声波，根据回声判断障碍物的远近。它利用的是什么？"
+   },
+   "options": [
+    {
+     "text": "回声定位"
+    },
+    {
+     "text": "声音能在真空中传播"
+    },
+    {
+     "text": "声音的记录与重现"
+    },
+    {
+     "text": "声音的音色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "倒车雷达与蝙蝠相似，靠发出超声波并接收回声来判断距离。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 3 节 2.3.2（p.44）（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i916",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：声音在空气中传播时，传开的是什么？"
+   },
+   "options": [
+    {
+     "text": "声源的振动，以声波的形式一层层传开"
+    },
+    {
+     "text": "空气本身被搬运到远处"
+    },
+    {
+     "text": "声源里的物质"
+    },
+    {
+     "text": "一束沿直线飞行的粒子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "声以声波的形式传播，传开的是振动，介质并不随声音一起搬走。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 1 节 2.1.5（p.31）（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }

@@ -169,6 +169,63 @@
    "physics.g8.v1.u01.i905",
    "physics.g8.v1.u01.i906"
   ],
+  "2.1.1": [
+   "ch02-sound-concept#1",
+   "ch02-sound-concept#5",
+   "physics.g8.v1.u02.i702",
+   "physics.g8.v1.u02.i703"
+  ],
+  "2.1.2": [
+   "physics.g8.v1.u02.i885",
+   "physics.g8.v1.u02.i886"
+  ],
+  "2.1.3": [
+   "ch02-sound-concept#2",
+   "ch02-sound-concept#4",
+   "ch02-sound-concept#5"
+  ],
+  "2.1.4": [
+   "ch02-sound-concept#3",
+   "physics.g8.v1.u02.i888",
+   "physics.g8.v1.u02.i887"
+  ],
+  "2.1.5": [
+   "ch02-sound-application#19",
+   "ch02-sound-application#35",
+   "physics.g8.v1.u02.i916"
+  ],
+  "2.1.6": [
+   "ch02-sound-application#20",
+   "ch02-sound-application#21",
+   "ch02-sound-application#22",
+   "ch02-sound-application#36",
+   "physics.g8.v1.u02.i801"
+  ],
+  "2.1.7": [
+   "ch02-sound-application#11",
+   "physics.g8.v1.u02.i872",
+   "ch02-sound-application#12",
+   "physics.g8.v1.u02.i873"
+  ],
+  "2.1.8": [
+   "physics.g8.v1.u02.i887"
+  ],
+  "2.2.1": [
+   "physics.g8.v1.u02.i709",
+   "physics.g8.v1.u02.i807",
+   "physics.g8.v1.u02.i808",
+   "physics.g8.v1.u02.i802"
+  ],
+  "2.2.2": [
+   "ch02-sound-application#13",
+   "ch02-sound-application#14",
+   "physics.g8.v1.u02.i711"
+  ],
+  "2.2.3": [
+   "physics.g8.v1.u02.i913",
+   "physics.g8.v1.u02.i912",
+   "physics.g8.v1.u02.i894"
+  ],
   "2.2.4": [
    "ch02-sound-application#15",
    "ch02-sound-application#25",
@@ -176,10 +233,129 @@
    "physics.g8.v1.u02.i805",
    "physics.g8.v1.u02.i806"
   ],
+  "2.2.5": [
+   "physics.g8.v1.u02.i805",
+   "physics.g8.v1.u02.i806"
+  ],
+  "2.2.6": [
+   "physics.g8.v1.u02.i911",
+   "physics.g8.v1.u02.i912",
+   "physics.g8.v1.u02.i808"
+  ],
+  "2.2.7": [
+   "physics.g8.v1.u02.i813",
+   "ch02-sound-application#23",
+   "ch02-sound-application#24"
+  ],
+  "2.2.8": [
+   "ch02-sound-application#16",
+   "ch02-sound-application#17",
+   "physics.g8.v1.u02.i914"
+  ],
+  "2.2.9": [
+   "physics.g8.v1.u02.i807",
+   "physics.g8.v1.u02.i808",
+   "physics.g8.v1.u02.i709"
+  ],
+  "2.3.1": [
+   "physics.g8.v1.u02.i812",
+   "ch02-sound-application#25",
+   "physics.g8.v1.u02.i710",
+   "ch02-sound-application#1"
+  ],
+  "2.3.2": [
+   "physics.g8.v1.u02.i713",
+   "physics.g8.v1.u02.i715",
+   "physics.g8.v1.u02.i915"
+  ],
+  "2.3.3": [
+   "ch02-sound-application#3",
+   "ch02-sound-application#4",
+   "physics.g8.v1.u02.i715"
+  ],
+  "2.3.4": [
+   "ch02-sound-application#1",
+   "physics.g8.v1.u02.i710",
+   "physics.g8.v1.u02.i889"
+  ],
+  "2.3.5": [
+   "physics.g8.v1.u02.i889",
+   "physics.g8.v1.u02.i890"
+  ],
+  "2.3.6": [
+   "ch02-sound-application#2",
+   "ch02-sound-application#5",
+   "physics.g8.v1.u02.i712"
+  ],
+  "2.3.7": [
+   "ch02-sound-application#2",
+   "ch02-sound-application#5",
+   "physics.g8.v1.u02.i712"
+  ],
+  "2.3.8": [
+   "ch02-sound-application#4",
+   "physics.g8.v1.u02.i714",
+   "physics.g8.v1.u02.i803"
+  ],
+  "2.3.9": [
+   "physics.g8.v1.u02.i891",
+   "physics.g8.v1.u02.i892"
+  ],
+  "2.4.1": [
+   "ch02-sound-application#9",
+   "ch02-sound-application#18",
+   "ch02-sound-application#6"
+  ],
+  "2.4.2": [
+   "physics.g8.v1.u02.i893",
+   "physics.g8.v1.u02.i894"
+  ],
+  "2.4.3": [
+   "physics.g8.v1.u02.i716",
+   "physics.g8.v1.u02.i809",
+   "ch02-sound-application#26",
+   "physics.g8.v1.u02.i810"
+  ],
+  "2.4.4": [
+   "physics.g8.v1.u02.i809",
+   "physics.g8.v1.u02.i810",
+   "ch02-sound-application#26",
+   "ch02-sound-application#27"
+  ],
+  "2.4.5": [
+   "physics.g8.v1.u02.i811",
+   "ch02-sound-application#28",
+   "physics.g8.v1.u02.i809"
+  ],
   "2.4.6": [
    "physics.g8.v1.u02.i907",
    "physics.g8.v1.u02.i908",
    "ch02-sound-application#7"
+  ],
+  "2.4.7": [
+   "physics.g8.v1.u02.i804",
+   "physics.g8.v1.u02.i718",
+   "ch02-sound-application#6",
+   "ch02-sound-application#7",
+   "ch02-sound-application#8",
+   "ch02-sound-application#10",
+   "physics.g8.v1.u02.i908"
+  ],
+  "2.5.1": [
+   "physics.g8.v1.u02.i719",
+   "physics.g8.v1.u02.i721",
+   "ch02-sound-application#33"
+  ],
+  "2.5.2": [
+   "ch02-sound-application#34",
+   "ch02-sound-application#33",
+   "physics.g8.v1.u02.i721"
+  ],
+  "2.5.3": [
+   "physics.g8.v1.u02.i720",
+   "ch02-sound-application#29",
+   "ch02-sound-application#31",
+   "ch02-sound-application#32"
   ],
   "2.5.4": [
    "physics.g8.v1.u02.i909",
