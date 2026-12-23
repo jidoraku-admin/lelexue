@@ -133,7 +133,7 @@
   },
   {
    "simId": "ch05_lens_concept",
-   "pageKind": "static_note",
+   "pageKind": "ch05_lens_concept",
    "dataFile": "-",
    "placeholder": false,
    "hintKey": "ch05_lens_concept"
