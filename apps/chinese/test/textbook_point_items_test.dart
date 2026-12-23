@@ -15,14 +15,19 @@ void main() {
     ) as Map<String, dynamic>,
   );
 
-  test('四类教材点齐全，共 24 题', () {
+  test('四类教材点齐全，加 CH-108 蓝字多音字 5 组，共 48 题', () {
     expect(groups.map((g) => g.id).toSet(), {
       'dict-lookup-u3',
       'similar-chars-u4',
       'polyphone-u4',
       'synonym-u8',
+      'polyphone-blue-u3',
+      'polyphone-blue-u4',
+      'polyphone-blue-u6',
+      'polyphone-blue-u7',
+      'polyphone-blue-u8',
     });
-    expect(groups.fold<int>(0, (n, g) => n + g.items.length), 24);
+    expect(groups.fold<int>(0, (n, g) => n + g.items.length), 48);
   });
 
   test('题号唯一，选择题答案在选项内，连线题成对', () {
