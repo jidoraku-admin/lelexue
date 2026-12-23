@@ -53,4 +53,15 @@ void main() {
     expect(demos, hasLength(2));
     expect(demos.every((s) => s.demoSteps.length >= 3), isTrue);
   });
+
+  test('第二单元 5 处 steps 演示都带分步内容', () {
+    final raw = File('assets/pep/g3a/learn/unit02.json').readAsStringSync();
+    final demos = [
+      for (final l in parseLearnUnit(raw).values)
+        for (final s in l.screens)
+          if (s.demoKind == 'steps') s,
+    ];
+    expect(demos, hasLength(5));
+    expect(demos.every((s) => s.demoSteps.length >= 3), isTrue);
+  });
 }
