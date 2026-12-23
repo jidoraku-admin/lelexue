@@ -636,7 +636,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 6 单元生字组成的词。 CH-98：另补第 6 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补第 16、17 课词语表词选词填空 58 题（sfw100 起），使第 16、17 课词语表词每词至少 2 道练。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 6 单元生字组成的词。 CH-98：另补第 6 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补第 16、17 课词语表词选词填空 58 题（sfw100 起），使第 16、17 课词语表词每词至少 2 道练。 CH-105：另补第 18 课词语表词选词填空 30 题（sfw158 起）。",
     "questions": [
       {
         "id": "sf1",
@@ -1891,6 +1891,336 @@
           "庭院"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "sfw158",
+        "lesson": 18,
+        "sentence": "我家在中国的___，冬天很冷。",
+        "options": [
+          "东北",
+          "山谷",
+          "景色"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw159",
+        "lesson": 18,
+        "sentence": "我家在中国的___，那里的冬天会下很大的雪。",
+        "options": [
+          "宝库",
+          "东北",
+          "野兔"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw160",
+        "lesson": 18,
+        "sentence": "树林里的树长得___，几乎不见阳光。",
+        "options": [
+          "严严实实",
+          "各种各样",
+          "密密层层"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw161",
+        "lesson": 18,
+        "sentence": "春天，田里的小草长得___，把泥土盖住了。",
+        "options": [
+          "严严实实",
+          "密密层层",
+          "苍翠"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw162",
+        "lesson": 18,
+        "sentence": "他爬到高处，___一下子开阔了。",
+        "options": [
+          "景色",
+          "视线",
+          "花坛"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw163",
+        "lesson": 18,
+        "sentence": "大雾散去后，我们的___变得清楚了。",
+        "options": [
+          "药材",
+          "山谷",
+          "视线"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw164",
+        "lesson": 18,
+        "sentence": "小溪从___里流出来，哗哗地响。",
+        "options": [
+          "山谷",
+          "东北",
+          "视线"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw165",
+        "lesson": 18,
+        "sentence": "我们沿着___往前走，两旁都是高高的山。",
+        "options": [
+          "宝库",
+          "山谷",
+          "花坛"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw166",
+        "lesson": 18,
+        "sentence": "雨停了，阳光___着湿漉漉的草地。",
+        "options": [
+          "起来",
+          "显得",
+          "照射"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw167",
+        "lesson": 18,
+        "sentence": "听到好消息，大家都高兴地跳___。",
+        "options": [
+          "起来",
+          "景色",
+          "捕捉"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw168",
+        "lesson": 18,
+        "sentence": "阳光___在湖面上，波光闪闪。",
+        "options": [
+          "视线",
+          "照射",
+          "起来"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw169",
+        "lesson": 18,
+        "sentence": "强烈的光线___着大地，天气很热。",
+        "options": [
+          "显得",
+          "药材",
+          "照射"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw170",
+        "lesson": 18,
+        "sentence": "集市上卖___的水果，让人眼花缭乱。",
+        "options": [
+          "各种各样",
+          "密密层层",
+          "野兔"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw171",
+        "lesson": 18,
+        "sentence": "书架上摆着___的书，有故事书，也有科学书。",
+        "options": [
+          "严严实实",
+          "各种各样",
+          "宝库"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw172",
+        "lesson": 18,
+        "sentence": "学校门口有一个小___，里面种满了花。",
+        "options": [
+          "山谷",
+          "药材",
+          "花坛"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw173",
+        "lesson": 18,
+        "sentence": "我们给___里的花浇了水。",
+        "options": [
+          "花坛",
+          "东北",
+          "景色"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw174",
+        "lesson": 18,
+        "sentence": "经过雨水洗过，树叶___更绿了。",
+        "options": [
+          "起来",
+          "显得",
+          "照射"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw175",
+        "lesson": 18,
+        "sentence": "她穿上新裙子，___特别精神。",
+        "options": [
+          "视线",
+          "捕捉",
+          "显得"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw176",
+        "lesson": 18,
+        "sentence": "山上的松树___挺拔，一年四季都是绿的。",
+        "options": [
+          "苍翠",
+          "景色",
+          "花坛"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw177",
+        "lesson": 18,
+        "sentence": "雨后，田野里一片___。",
+        "options": [
+          "山谷",
+          "苍翠",
+          "起来"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw178",
+        "lesson": 18,
+        "sentence": "爷爷在山上采了不少___，回家煎汤。",
+        "options": [
+          "苍翠",
+          "野兔",
+          "药材"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw179",
+        "lesson": 18,
+        "sentence": "药店里放着许多晒干的___。",
+        "options": [
+          "药材",
+          "花坛",
+          "各种各样"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw180",
+        "lesson": 18,
+        "sentence": "小猫悄悄地走过去，想___那只蝴蝶。",
+        "options": [
+          "视线",
+          "捕捉",
+          "照射"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw181",
+        "lesson": 18,
+        "sentence": "摄影师用相机___了一个精彩的瞬间。",
+        "options": [
+          "宝库",
+          "显得",
+          "捕捉"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw182",
+        "lesson": 18,
+        "sentence": "一只___从草丛里窜出来，跑得飞快。",
+        "options": [
+          "野兔",
+          "药材",
+          "山谷"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw183",
+        "lesson": 18,
+        "sentence": "小___竖着长耳朵，在草地上蹦蹦跳跳。",
+        "options": [
+          "花坛",
+          "野兔",
+          "东北"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw184",
+        "lesson": 18,
+        "sentence": "秋天的山林是一幅美丽的___。",
+        "options": [
+          "视线",
+          "野兔",
+          "景色"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw185",
+        "lesson": 18,
+        "sentence": "湖边的___让人流连忘返。",
+        "options": [
+          "景色",
+          "苍翠",
+          "起来"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw186",
+        "lesson": 18,
+        "sentence": "大海是一座___，里面藏着许多宝贝。",
+        "options": [
+          "景色",
+          "宝库",
+          "药材"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw187",
+        "lesson": 18,
+        "sentence": "图书馆是知识的___，我们可以在那里读到很多书。",
+        "options": [
+          "东北",
+          "花坛",
+          "宝库"
+        ],
+        "answerIndex": 2
       }
     ]
   },
