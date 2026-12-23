@@ -1,7 +1,7 @@
 {
   "source": "写字表 P112–113（docs/data/chinese-g3a-char-lists.json）按课归属；字形更正见 CH-93。只记字，不记教材原文（0003）。",
   "total": 250,
-  "inDictation": 229,
+  "inDictation": 250,
   "lessons": {
     "1": {
       "writeChars": "坡球招呼飘扬读热闹粗壮洁",
@@ -40,8 +40,8 @@
     },
     "8": {
       "writeChars": "屋板准备等暴哦钻爬漂晒恒圣萌妥轴阁培厘",
-      "dictationNow": "屋板准备等暴哦钻爬漂晒",
-      "missingCards": "恒圣萌妥轴阁培厘"
+      "dictationNow": "屋板准备等暴哦钻爬漂晒恒圣萌妥轴阁培厘",
+      "missingCards": ""
     },
     "9": {
       "writeChars": "",
@@ -60,8 +60,8 @@
     },
     "12": {
       "writeChars": "旅另睛及卷救命尾齿胃管刚咬申介绍宗旨占乏",
-      "dictationNow": "旅另睛及卷救命尾齿胃管刚咬",
-      "missingCards": "申介绍宗旨占乏"
+      "dictationNow": "旅另睛及卷救命尾齿胃管刚咬申介绍宗旨占乏",
+      "missingCards": ""
     },
     "13": {
       "writeChars": "",
@@ -110,8 +110,8 @@
     },
     "22": {
       "writeChars": "虾昆仅序荣枯姿态刺梨部奥秘螺螃蟹鲤鲫鲨",
-      "dictationNow": "虾昆仅序荣枯姿态刺梨部奥秘",
-      "missingCards": "螺螃蟹鲤鲫鲨"
+      "dictationNow": "虾昆仅序荣枯姿态刺梨部奥秘螺螃蟹鲤鲫鲨",
+      "missingCards": ""
     },
     "23": {
       "writeChars": "司登跌皆弃持击",

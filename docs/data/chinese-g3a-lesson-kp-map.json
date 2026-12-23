@@ -1065,8 +1065,8 @@
    },
    "product": {
     "learnLessonId": "u3-l8",
-    "charCards": "眯哦喵叽缝孵偶尔屋板准备等暴钻爬漂晒",
-    "dictationWriteChars": "屋板准备等暴哦钻爬漂晒",
+    "charCards": "眯哦喵叽缝孵偶尔屋板准备等暴钻爬漂晒恒圣萌妥轴阁培厘",
+    "dictationWriteChars": "屋板准备等暴哦钻爬漂晒恒圣萌妥轴阁培厘",
     "matchIds": [
      "miao",
      "feng",
@@ -1371,12 +1371,12 @@
    },
    "product": {
     "learnLessonId": null,
-    "charCards": "",
-    "dictationWriteChars": ""
+    "charCards": "恒圣萌妥轴阁培厘",
+    "dictationWriteChars": "恒圣萌妥轴阁培厘"
    },
    "gaps": {
-    "shiziMissingCard": "恒圣萌妥轴阁培厘",
-    "dictationMissing": "恒圣萌妥轴阁培厘",
+    "shiziMissingCard": "",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -1534,8 +1534,8 @@
    },
    "product": {
     "learnLessonId": "u4-l12",
-    "charCards": "睛咬咽嚼旅胃齿骨尾另及卷救命管刚",
-    "dictationWriteChars": "旅另睛及卷救命尾齿胃管刚咬",
+    "charCards": "睛咬咽嚼旅胃齿骨尾另及卷救命管刚申介绍宗旨占乏",
+    "dictationWriteChars": "旅另睛及卷救命尾齿胃管刚咬申介绍宗旨占乏",
     "matchIds": [
      "gu",
      "tun",
@@ -1596,7 +1596,9 @@
      "tr35",
      "tr36",
      "tr37",
-     "tr38"
+     "tr38",
+     "tr39",
+     "tr40"
     ],
     "explainClipIds": [
      "ch.explain.u4-l12.A",
@@ -1716,12 +1718,12 @@
    },
    "product": {
     "learnLessonId": null,
-    "charCards": "",
-    "dictationWriteChars": ""
+    "charCards": "申介绍宗旨占乏",
+    "dictationWriteChars": "申介绍宗旨占乏"
    },
    "gaps": {
-    "shiziMissingCard": "申介绍宗旨占乏",
-    "dictationMissing": "申介绍宗旨占乏",
+    "shiziMissingCard": "",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -2629,8 +2631,8 @@
    },
    "product": {
     "learnLessonId": "u7-l22",
-    "charCards": "麻旋序贞姿笋超凡俗奥虾昆仅荣枯态刺梨部秘",
-    "dictationWriteChars": "虾昆仅序荣枯姿态刺梨部奥秘",
+    "charCards": "麻旋序贞姿笋超凡俗奥虾昆仅荣枯态刺梨部秘螺螃蟹鲤鲫鲨",
+    "dictationWriteChars": "虾昆仅序荣枯姿态刺梨部奥秘螺螃蟹鲤鲫鲨",
     "matchIds": [
      "xuan",
      "su",
@@ -2696,7 +2698,13 @@
      "tr38",
      "tr39",
      "tr40",
-     "tr41"
+     "tr41",
+     "tr42",
+     "tr43",
+     "tr44",
+     "tr45",
+     "tr46",
+     "tr47"
     ],
     "explainClipIds": [
      "ch.explain.u7-l22.A",
@@ -2729,12 +2737,12 @@
    },
    "product": {
     "learnLessonId": null,
-    "charCards": "",
-    "dictationWriteChars": ""
+    "charCards": "螺螃蟹鲤鲫鲨",
+    "dictationWriteChars": "螺螃蟹鲤鲫鲨"
    },
    "gaps": {
-    "shiziMissingCard": "螺螃蟹鲤鲫鲨",
-    "dictationMissing": "螺螃蟹鲤鲫鲨",
+    "shiziMissingCard": "",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -2915,7 +2923,11 @@
      "tr48",
      "tr49",
      "tr50",
-     "tr51"
+     "tr51",
+     "tr53",
+     "tr54",
+     "tr55",
+     "tr56"
     ],
     "explainClipIds": [
      "ch.explain.u8-l24.A",
@@ -3031,7 +3043,9 @@
      "tr44",
      "tr45",
      "tr46",
-     "tr52"
+     "tr52",
+     "tr57",
+     "tr58"
     ],
     "explainClipIds": [
      "ch.explain.u8-l25.A",
