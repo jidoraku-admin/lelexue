@@ -90,14 +90,6 @@
       "page": 53
     },
     {
-      "en": "like",
-      "zh": "喜欢"
-    },
-    {
-      "en": "what",
-      "zh": "什么"
-    },
-    {
       "en": "bear",
       "zh": "熊",
       "page": 53
@@ -146,7 +138,6 @@
         "english.g3.pep.u05.k002"
       ],
       "words": [
-        "what",
         "blue",
         "black",
         "white",
@@ -165,7 +156,6 @@
         "english.g3.pep.u05.k005"
       ],
       "words": [
-        "like",
         "pink",
         "purple",
         "brown",

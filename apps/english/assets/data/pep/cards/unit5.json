@@ -102,22 +102,6 @@
       "slowAudioAsset": "assets/audio/slow/brown.wav"
     },
     {
-      "en": "like",
-      "zh": "喜欢",
-      "example": "I like blue.",
-      "imageAsset": "assets/art/pep/words/like.svg",
-      "audioAsset": "assets/audio/like.wav",
-      "slowAudioAsset": "assets/audio/slow/like.wav"
-    },
-    {
-      "en": "what",
-      "zh": "什么",
-      "example": "What colour is it?",
-      "imageAsset": "assets/art/pep/words/what.svg",
-      "audioAsset": "assets/audio/what.wav",
-      "slowAudioAsset": "assets/audio/slow/what.wav"
-    },
-    {
       "en": "bear",
       "zh": "熊",
       "example": "The bear is brown.",
