@@ -3035,7 +3035,7 @@
       "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "3 个同学互相握一次手，一共握几次？"
+        "text": "班级乒乓球赛，3 名同学每两人比一场，一共比几场？"
       },
       "options": [
         {
@@ -3056,7 +3056,7 @@
         "hint": "视视：A 与 B、A 与 C、B 与 C。"
       },
       "explanation": {
-        "text": "逐一数：AB、AC、BC，共 3 次。"
+        "text": "逐一数：AB、AC、BC，共 3 场。"
       },
       "source": {
         "origin": "original",
@@ -3125,7 +3125,7 @@
       "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "4 个小朋友互相送一张卡片（每两人互送一次），一共需要送几张？"
+        "text": "班级跳棋赛，4 名同学每两人比一场，一共要比几场？"
       },
       "options": [
         {
@@ -3140,13 +3140,13 @@
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：每人给其他 3 人各送一张。"
+        "hint": "视视：先数每人要比的场数，再想每场被数了几次。"
       },
       "explanation": {
-        "text": "4 × 3 = 12（张）。"
+        "text": "4 × 3 = 12，每场被数了 2 次，12 ÷ 2 = 6（场）。"
       },
       "source": {
         "origin": "original",

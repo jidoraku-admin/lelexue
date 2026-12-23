@@ -28,7 +28,7 @@
     ], "hint": "比直角大的角，开口比直角宽。"},
     {"id": "math.g3.v1.u05.f004", "itemType": "math.build", "variant": "find_angle", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "图上藏着直角，把它们找出来。", "target": "right", "corners": [
       {"id": "a", "label": "地砖的一角", "degrees": 90},
-      {"id": "b", "label": "时钟三点整的时针与分针", "degrees": 90},
+      {"id": "b", "label": "三角尺最大的一角", "degrees": 90},
       {"id": "c", "label": "红旗的尖角", "degrees": 60},
       {"id": "d", "label": "梯子靠墙的角", "degrees": 75}
     ], "hint": "直角像书本的角，方方正正。"},
