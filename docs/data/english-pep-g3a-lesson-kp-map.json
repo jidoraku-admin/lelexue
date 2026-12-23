@@ -142,16 +142,19 @@
          "english.g3.pep.u01.ch023"
         ],
         "eye": [
-         "english.g3.pep.u01.ch024"
+         "english.g3.pep.u01.ch024",
+         "english.g3.pep.u01.ch027"
         ],
         "mouth": [
-         "english.g3.pep.u01.ch025"
+         "english.g3.pep.u01.ch025",
+         "english.g3.pep.u01.ch028"
         ],
         "hand": [
          "english.g3.pep.u01.ch026"
         ],
         "arm": [
-         "english.g3.pep.u01.ch019"
+         "english.g3.pep.u01.ch019",
+         "english.g3.pep.u01.ch029"
         ]
        },
        "status": "covered"
@@ -193,13 +196,30 @@
         "Point to your mouth",
         "Wave your arm"
        ],
-       "study": {},
+       "study": {
+        "Look into my eyes": [
+         "u1-d"
+        ],
+        "Point to your ear": [
+         "u1-d"
+        ],
+        "Wave your arm": [
+         "u1-d"
+        ]
+       },
        "practice": {
+        "Look into my eyes": [
+         "english.g3.pep.u01.ch027"
+        ],
         "Point to your ear": [
          "english.g3.pep.u01.ch023"
         ],
         "Point to your mouth": [
-         "english.g3.pep.u01.ch025"
+         "english.g3.pep.u01.ch025",
+         "english.g3.pep.u01.ch028"
+        ],
+        "Wave your arm": [
+         "english.g3.pep.u01.ch029"
         ]
        },
        "status": "gap"
@@ -2020,6 +2040,9 @@
         "I like pink"
        ],
        "study": {
+        "I like red and pink": [
+         "u5-b"
+        ],
         "I like pink": [
          "u5-a",
          "u5-b"
@@ -2086,6 +2109,12 @@
          "u5-b",
          "u5-c",
          "u5-d"
+        ],
+        "draw": [
+         "u5-b"
+        ],
+        "some": [
+         "u5-b"
         ]
        },
        "practice": {
@@ -2128,7 +2157,7 @@
          "english.g3.pep.u05.ch033"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       },
       {
        "id": "en.g3a.u05.b.listen-do",
