@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'option_shuffle.dart';
+
 /// 补全对话题（WBS 9.5，英语-39）：从题库 JSON 解析出的题目。
 class DialogueQuestion {
   const DialogueQuestion({
@@ -50,13 +52,14 @@ List<DialogueQuestion> parseDialogueBank(String source) {
         if (o is Map && o['text'] is String) o['text'] as String,
     ];
     if (texts.length != options.length) continue;
+    final sh = shuffleOptions(raw['id'] as String? ?? '', texts, index);
     result.add(
       DialogueQuestion(
         id: raw['id'] as String,
         lineBefore: parts[0].trim(),
         lineAfter: parts[1].trim(),
-        options: texts,
-        answerIndex: index,
+        options: sh.options,
+        answerIndex: sh.answerIndex,
         level: level,
         explanation: ((raw['explanation'] as Map?)?['text'] as String?) ?? '',
       ),
