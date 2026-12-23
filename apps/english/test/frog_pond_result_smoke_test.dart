@@ -72,7 +72,10 @@ void main() {
       }
       expect(again, findsOneWidget, reason: '$width 没有到结算页');
       expect(find.text('太棒了！'), findsOneWidget, reason: '$width');
-      expect(find.textContaining('进度 6/6'), findsOneWidget, reason: '$width');
+      // 目标数 = min(10, 词数 − 1)，随单元词表变化。
+      final goal = items.length - 1 < 10 ? items.length - 1 : 10;
+      expect(find.textContaining('进度 $goal/$goal'), findsOneWidget,
+          reason: '$width');
       // 收掉 toast 定时器。
       await tester.pump(const Duration(seconds: 1));
     }
