@@ -557,7 +557,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 8 单元生字组成的词。 CH-98：另补第 8 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 8 单元生字组成的词。 CH-98：另补第 8 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补第 24 课词语表词选词填空 32 题（sfw24_ 起），使第 24 课词语表词每词至少 2 道练。",
     "questions": [
       {
         "id": "sf1",
@@ -1130,6 +1130,358 @@
           "陈"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "sfw24_1",
+        "lesson": 24,
+        "sentence": "池塘里的各种___都靠阳光和水生活。",
+        "options": [
+          "房间",
+          "生物",
+          "铅笔"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw24_2",
+        "lesson": 24,
+        "sentence": "科学课上，我们认识了许多海洋___。",
+        "options": [
+          "作业",
+          "桌椅",
+          "生物"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw24_3",
+        "lesson": 24,
+        "sentence": "爸爸一直___教育工作，很受学生喜欢。",
+        "options": [
+          "从事",
+          "游戏",
+          "平均"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw24_4",
+        "lesson": 24,
+        "sentence": "她想长大后___医生这个职业。",
+        "options": [
+          "同意",
+          "从事",
+          "地位"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw24_5",
+        "lesson": 24,
+        "sentence": "这位科学家取得了很大的___。",
+        "options": [
+          "考试",
+          "铃声",
+          "成就"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw24_6",
+        "lesson": 24,
+        "sentence": "小小的进步也是一份值得高兴的___。",
+        "options": [
+          "成就",
+          "学期",
+          "台灯"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw24_7",
+        "lesson": 24,
+        "sentence": "新___开始了，我们领到了新课本。",
+        "options": [
+          "国家",
+          "学期",
+          "成就"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw24_8",
+        "lesson": 24,
+        "sentence": "这个___，我读完了十本课外书。",
+        "options": [
+          "满分",
+          "桌子",
+          "学期"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw24_9",
+        "lesson": 24,
+        "sentence": "明天要___，今晚我早早睡了。",
+        "options": [
+          "考试",
+          "努力",
+          "值班"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw24_10",
+        "lesson": 24,
+        "sentence": "妈妈___叮嘱我，过马路要看红绿灯。",
+        "options": [
+          "难得",
+          "再三",
+          "同意"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw24_11",
+        "lesson": 24,
+        "sentence": "他___考虑，还是决定参加比赛。",
+        "options": [
+          "兴奋",
+          "平均",
+          "再三"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw24_12",
+        "lesson": 24,
+        "sentence": "老师___我们把活动改到下午。",
+        "options": [
+          "同意",
+          "难度",
+          "环节"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw24_13",
+        "lesson": 24,
+        "sentence": "大家都___他的办法，一起动手做起来。",
+        "options": [
+          "刻苦",
+          "同意",
+          "国家"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw24_14",
+        "lesson": 24,
+        "sentence": "这样晴朗的好天气，真是___。",
+        "options": [
+          "值班",
+          "学期",
+          "难得"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw24_15",
+        "lesson": 24,
+        "sentence": "能见到老朋友，机会十分___。",
+        "options": [
+          "难得",
+          "成就",
+          "满分"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw24_16",
+        "lesson": 24,
+        "sentence": "今天轮到我们小组___，要打扫教室。",
+        "options": [
+          "刻苦",
+          "值班",
+          "生物"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw24_17",
+        "lesson": 24,
+        "sentence": "叔叔夜里要去医院___。",
+        "options": [
+          "难度",
+          "考试",
+          "值班"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw24_18",
+        "lesson": 24,
+        "sentence": "只要肯___，就能把字写得更漂亮。",
+        "options": [
+          "努力",
+          "地位",
+          "国家"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw24_19",
+        "lesson": 24,
+        "sentence": "这次听写，他得了___。",
+        "options": [
+          "环节",
+          "满分",
+          "生物"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw24_20",
+        "lesson": 24,
+        "sentence": "数学小测验，她拿到了___，笑得很开心。",
+        "options": [
+          "学期",
+          "同意",
+          "满分"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw24_21",
+        "lesson": 24,
+        "sentence": "我们要爱护自己的___，努力学习本领。",
+        "options": [
+          "国家",
+          "从事",
+          "难得"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw24_22",
+        "lesson": 24,
+        "sentence": "世界上有许多不同的___和民族。",
+        "options": [
+          "再三",
+          "国家",
+          "值班"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw24_23",
+        "lesson": 24,
+        "sentence": "这位老教授在学校里很有___。",
+        "options": [
+          "铅笔",
+          "考试",
+          "地位"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw24_24",
+        "lesson": 24,
+        "sentence": "每个人在班里的___是平等的。",
+        "options": [
+          "地位",
+          "学期",
+          "满分"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw24_25",
+        "lesson": 24,
+        "sentence": "比赛分为好几个___，我们一个一个完成。",
+        "options": [
+          "兴奋",
+          "环节",
+          "同意"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw24_26",
+        "lesson": 24,
+        "sentence": "做实验时，每个___都不能出错。",
+        "options": [
+          "国家",
+          "生物",
+          "环节"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw24_27",
+        "lesson": 24,
+        "sentence": "这道题的___不小，大家讨论了很久。",
+        "options": [
+          "难度",
+          "成就",
+          "值班"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw24_28",
+        "lesson": 24,
+        "sentence": "这次游戏提高了___，更有挑战。",
+        "options": [
+          "学期",
+          "难度",
+          "努力"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw24_29",
+        "lesson": 24,
+        "sentence": "他学习十分___，每天都练字到很晚。",
+        "options": [
+          "难得",
+          "地位",
+          "刻苦"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw24_30",
+        "lesson": 24,
+        "sentence": "___训练的运动员，终于站上了领奖台。",
+        "options": [
+          "刻苦",
+          "同意",
+          "环节"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw24_31",
+        "lesson": 24,
+        "sentence": "听到要去春游，同学们都很___。",
+        "options": [
+          "再三",
+          "兴奋",
+          "难度"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw24_32",
+        "lesson": 24,
+        "sentence": "把苹果___分给每个小朋友。",
+        "options": [
+          "生物",
+          "兴奋",
+          "平均"
+        ],
+        "answerIndex": 2
       }
     ]
   },
