@@ -86,11 +86,11 @@
      "unit1.stepD_reading.r1",
      "unit1.stepD_reading.r2",
      "unit1.stepD_reading.r3",
-    "unit1.stepD_reading.r4",
-    "unit1.stepD_reading.r5",
-    "unit1.stepD_reading.r6"
+     "unit1.stepD_reading.r4",
+     "unit1.stepD_reading.r5",
+     "unit1.stepD_reading.r6"
     ],
-    "status": "covered"
+    "status": "partial"
    },
    {
     "kind": "口语交际",
@@ -120,11 +120,11 @@
      "unit2.stepD_reading.r1",
      "unit2.stepD_reading.r2",
      "unit2.stepD_reading.r3",
-    "unit2.stepD_reading.r4",
-    "unit2.stepD_reading.r5",
-    "unit2.stepD_reading.r6"
+     "unit2.stepD_reading.r4",
+     "unit2.stepD_reading.r5",
+     "unit2.stepD_reading.r6"
     ],
-    "status": "covered"
+    "status": "partial"
    },
    {
     "kind": "习作",
@@ -257,11 +257,11 @@
      "unit7.stepD_reading.r2",
      "unit7.stepD_reading.r3",
      "unit7.stepD_reading.r4",
-    "unit7.stepD_reading.r5",
-    "unit7.stepD_reading.r6",
-    "unit7.stepD_reading.r7"
+     "unit7.stepD_reading.r5",
+     "unit7.stepD_reading.r6",
+     "unit7.stepD_reading.r7"
     ],
-    "status": "covered"
+    "status": "partial"
    },
    {
     "kind": "口语交际",
@@ -292,10 +292,10 @@
      "unit8.stepD_reading.r2",
      "unit8.stepD_reading.r3",
      "unit8.stepD_reading.r4",
-    "unit8.stepD_reading.r5",
-    "unit8.stepD_reading.r6"
+     "unit8.stepD_reading.r5",
+     "unit8.stepD_reading.r6"
     ],
-    "status": "covered"
+    "status": "partial"
    },
    {
     "kind": "口语交际",
@@ -980,8 +980,8 @@
    },
    "product": {
     "learnLessonId": "u3-l8",
-    "charCards": "眯哦喵叽缝孵偶尔",
-    "dictationWriteChars": "哦",
+    "charCards": "眯哦喵叽缝孵偶尔屋板准备等暴钻爬漂晒",
+    "dictationWriteChars": "屋板准备等暴哦钻爬漂晒",
     "matchIds": [
      "miao",
      "feng"
@@ -1034,7 +1034,7 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "屋板准备等暴钻爬漂晒",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -1261,8 +1261,8 @@
    },
    "product": {
     "learnLessonId": "u4-l11",
-    "charCards": "葫芦葵掘错怜宫冒肯",
-    "dictationWriteChars": "葫芦错宫肯冒怜",
+    "charCards": "葫芦葵掘错怜宫冒肯普式",
+    "dictationWriteChars": "葫芦错普宫肯冒式怜",
     "matchIds": [
      "jue",
      "shou"
@@ -1290,7 +1290,15 @@
     ],
     "transferIds": [
      "tr4",
-     "tr6"
+     "tr6",
+     "tr7",
+     "tr8",
+     "tr9",
+     "tr10",
+     "tr11",
+     "tr12",
+     "tr13",
+     "tr14"
     ],
     "explainClipIds": [
      "ch.explain.u4-l11.A",
@@ -1298,8 +1306,8 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "普少矩丫希冲联系瘦罢",
-    "dictationMissing": "普式",
+    "shiziMissingCard": "少矩丫希冲联系瘦罢",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -1374,7 +1382,26 @@
     ],
     "transferIds": [
      "tr3",
-     "tr5"
+     "tr5",
+     "tr15",
+     "tr16",
+     "tr17",
+     "tr18",
+     "tr19",
+     "tr20",
+     "tr21",
+     "tr22",
+     "tr23",
+     "tr24",
+     "tr25",
+     "tr26",
+     "tr27",
+     "tr28",
+     "tr29",
+     "tr30",
+     "tr31",
+     "tr32",
+     "tr33"
     ],
     "explainClipIds": [
      "ch.explain.u4-l12.A",
