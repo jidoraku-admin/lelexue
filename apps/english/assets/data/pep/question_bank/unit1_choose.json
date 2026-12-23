@@ -1018,6 +1018,162 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.ch027",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "老师说 Look into my eyes. 你应该看哪里？"
+   },
+   "options": [
+    {
+     "text": "老师的眼睛"
+    },
+    {
+     "text": "老师的手"
+    },
+    {
+     "text": "老师的嘴巴"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "eye 是“眼睛”，Look into my eyes. 是看着我的眼睛。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据教材 p5/p9 知识点（EN-T-335）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.ch028",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "Point to your mouth. 要指向哪里？"
+   },
+   "options": [
+    {
+     "text": "嘴巴"
+    },
+    {
+     "text": "耳朵"
+    },
+    {
+     "text": "手臂"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "mouth 是“嘴巴”，Point to 是“指向”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据教材 p5/p9 知识点（EN-T-335）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.ch029",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "听到 Wave your arm. 应该做什么？"
+   },
+   "options": [
+    {
+     "text": "挥挥手臂"
+    },
+    {
+     "text": "指指耳朵"
+    },
+    {
+     "text": "张张嘴巴"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "arm 是“手臂”，Wave your arm. 是挥挥手臂。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据教材 p5/p9 知识点（EN-T-335）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.ch030",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "I am nice to my friends. 的意思是："
+   },
+   "options": [
+    {
+     "text": "我对朋友很友好。"
+    },
+    {
+     "text": "我有很多朋友。"
+    },
+    {
+     "text": "我想和朋友玩。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "nice 是“友好的”，to my friends 是“对我的朋友”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据教材 p5/p9 知识点（EN-T-335）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
   }
  ]
 }
