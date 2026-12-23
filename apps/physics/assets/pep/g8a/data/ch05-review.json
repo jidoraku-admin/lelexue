@@ -1935,6 +1935,276 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i869",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：发散透镜指的是哪种透镜？"
+   },
+   "options": [
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "凸透镜"
+    },
+    {
+     "text": "平面镜"
+    },
+    {
+     "text": "三棱镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "凹透镜对光有发散作用，又叫发散透镜；凸透镜又叫会聚透镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 1 节（5.1.4 别名）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i870",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：会聚透镜就是我们常说的哪种透镜？"
+   },
+   "options": [
+    {
+     "text": "凸透镜"
+    },
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "平面镜"
+    },
+    {
+     "text": "玻璃砖"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "凸透镜对光有会聚作用，所以又叫会聚透镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 1 节（5.1.4 别名）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i871",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：用阳光测凸透镜焦距时，应怎样做？"
+   },
+   "options": [
+    {
+     "text": "让阳光正对透镜，找到纸上最小最亮的光斑，量光斑到透镜的距离"
+    },
+    {
+     "text": "让阳光斜着照透镜，量透镜的直径"
+    },
+    {
+     "text": "把透镜紧贴纸面，量纸的长度"
+    },
+    {
+     "text": "把透镜放在阴影里，量影子长度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "最小最亮的光斑就是焦点，它到透镜中心的距离就是焦距。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 1 节（5.1.6 测焦距）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i872",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：测焦距时，纸上光斑最小最亮，说明纸正好在透镜的什么位置？"
+   },
+   "options": [
+    {
+     "text": "焦点处"
+    },
+    {
+     "text": "光心处"
+    },
+    {
+     "text": "两倍焦距处"
+    },
+    {
+     "text": "透镜表面"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "平行光会聚的那一点是焦点，此时光斑最小最亮。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 1 节（5.1.6 测焦距）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i873",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：用冰磨成的透镜能把阳光会聚取火，它应该做成什么形状？"
+   },
+   "options": [
+    {
+     "text": "中间厚、边缘薄"
+    },
+    {
+     "text": "中间薄、边缘厚"
+    },
+    {
+     "text": "两面都是平面"
+    },
+    {
+     "text": "中间有洞"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "取火要会聚阳光，需要凸透镜，也就是中间厚、边缘薄。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 1 节（5.1.7 冰透镜取火）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i874",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：为什么干燥的林地里不要乱丢装了水的圆瓶？"
+   },
+   "options": [
+    {
+     "text": "圆瓶装水像凸透镜，会聚阳光可能引起火灾"
+    },
+    {
+     "text": "水会把土地弄湿"
+    },
+    {
+     "text": "瓶子会反射声音"
+    },
+    {
+     "text": "水会发散阳光变得更冷"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "装水的圆瓶中间厚边缘薄，相当于凸透镜，能会聚阳光，存在起火风险。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 1 节（5.1.7 瓶装水引火）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
