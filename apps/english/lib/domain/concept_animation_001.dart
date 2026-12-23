@@ -11,7 +11,7 @@ import 'story_player.dart';
 const Duration concept001MinDuration = Duration(seconds: 30);
 const Duration concept001MaxDuration = Duration(seconds: 60);
 
-/// 第 3 镜（Nice to meet you, too!）的补充提示，由播放器显示。
+/// 第 3 镜（Nice to meet you too!）的补充提示，由播放器显示。
 const String concept001TooHint = '回答时多说一个 too，意思是“也”。';
 
 /// 分镜：总长 45 秒；第 1 镜无台词（只有中文提示）。按 PEP 三上 Making friends 改写（决定 0082）。
@@ -28,13 +28,13 @@ const StorySegment concept001Segment = StorySegment(
     SubtitleCue(
       shot: 'c1-3',
       duration: Duration(seconds: 9),
-      en: 'Nice to meet you, too!',
+      en: 'Nice to meet you too!',
       zh: '我也很高兴认识你！',
     ),
     SubtitleCue(
       shot: 'c1-4',
       duration: Duration(seconds: 12),
-      en: 'Nice to meet you! Nice to meet you, too!',
+      en: 'Nice to meet you! Nice to meet you too!',
       zh: '很高兴认识你！/ 我也很高兴认识你！',
     ),
     SubtitleCue(

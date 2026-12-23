@@ -81,11 +81,11 @@
    "answer": {
     "kind": "text",
     "accepted": [
-     "Nice to meet you, too."
+     "Nice to meet you too."
     ]
    },
    "explanation": {
-    "text": "回应用 Nice to meet you, too.，too 放在最后，前面加逗号。"
+    "text": "回应用 Nice to meet you too.，too 放在最后，前面不加逗号。"
    },
    "source": {
     "origin": "original",
