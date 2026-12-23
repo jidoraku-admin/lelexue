@@ -2925,6 +2925,231 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i874",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：夏天人出汗后，吹风扇会觉得更凉快，主要原因是什么？"
+   },
+   "options": [
+    {
+     "text": "汗液蒸发加快，吸走更多热量"
+    },
+    {
+     "text": "汗液液化放热"
+    },
+    {
+     "text": "风扇吹出的空气温度很低"
+    },
+    {
+     "text": "汗液凝固放热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "吹风加快汗液表面空气流动，蒸发变快，蒸发吸热使人觉得凉。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i875",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：关于蒸发和沸腾，下面说法正确的是哪一个？"
+   },
+   "options": [
+    {
+     "text": "蒸发只在液体表面进行，沸腾在液体内部和表面同时进行"
+    },
+    {
+     "text": "蒸发和沸腾都只在表面进行"
+    },
+    {
+     "text": "蒸发要在沸点下才发生"
+    },
+    {
+     "text": "沸腾不需要吸热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "蒸发在任何温度下只在表面发生；沸腾在沸点下，内部和表面同时剧烈汽化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i876",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：使气体液化有两种方法，下面哪一组正确？"
+   },
+   "options": [
+    {
+     "text": "降低温度、压缩体积"
+    },
+    {
+     "text": "升高温度、压缩体积"
+    },
+    {
+     "text": "降低温度、增大体积"
+    },
+    {
+     "text": "升高温度、增大体积"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "使气体液化的方法是降低温度和压缩体积。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i877",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：家用液化石油气是用什么方法变成液体装进钢瓶的？"
+   },
+   "options": [
+    {
+     "text": "常温下压缩体积"
+    },
+    {
+     "text": "升高温度"
+    },
+    {
+     "text": "降低气压"
+    },
+    {
+     "text": "加热蒸发"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "液化石油气是在常温下用压缩体积的办法使它液化，便于储存和运输。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i878",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：被100 ℃的水蒸气烫伤，往往比被100 ℃的开水烫伤更严重，原因是什么？"
+   },
+   "options": [
+    {
+     "text": "水蒸气液化时要放出大量热"
+    },
+    {
+     "text": "水蒸气温度更高"
+    },
+    {
+     "text": "水蒸气汽化吸热"
+    },
+    {
+     "text": "水蒸气凝华放热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "水蒸气遇到皮肤液化成水，要放出热量，再加上100 ℃的水带来的热量，所以烫伤更重。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
