@@ -32,7 +32,7 @@
       "options": [{ "text": "汽笛" }, { "text": "狂欢" }, { "text": "放学" }, { "text": "阵雨" }],
       "answer": { "kind": "multi", "indexes": [0] },
       "params": { "lesson": 2, "chain": { "rule": "same-key", "startWord": "风笛", "startKey": "笛", "keys": ["笛", "狂", "学", "阵"] }, "hint": "看看哪些词语里也有「笛」字。" },
-      "explanation": { "text": "「潮湿」「湿地」都含有「笛」字，可以接在「湿润」后面。" },
+      "explanation": { "text": "「汽笛」含有「笛」字，可以接在「风笛」后面。" },
       "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
