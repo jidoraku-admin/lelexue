@@ -901,6 +901,162 @@
       "status": "draft",
       "validation": "not_checked",
       "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch024",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "做生日卡 Project 时，卡上蜡烛的数量表示什么？"
+      },
+      "options": [
+        {
+          "text": "他几岁"
+        },
+        {
+          "text": "他几点起床"
+        },
+        {
+          "text": "他喜欢什么颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "蜡烛数就是年龄，如 I'm six years old."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 学页 u6-d（EN-T-335 U6 p70–71，不抄课文）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch025",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "生日卡上蜡烛画了七支，同学问 How old are you?，他可以答？"
+      },
+      "options": [
+        {
+          "text": "I'm seven years old."
+        },
+        {
+          "text": "It's seven o'clock."
+        },
+        {
+          "text": "Here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "问年龄答 I'm ___ years old."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 学页 u6-d（EN-T-335 U6 p70–71，不抄课文）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch026",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "Self-check 里，下面哪一句是要检查自己会不会说的？"
+      },
+      "options": [
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "Come in."
+        },
+        {
+          "text": "What colour is it?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "Self-check 要检查：我会说 Happy birthday! 吗？"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 学页 u6-d（EN-T-335 U6 p70–71，不抄课文）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch027",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "Self-check 是做什么的？"
+      },
+      "options": [
+        {
+          "text": "比谁做得快"
+        },
+        {
+          "text": "检查自己有没有学会本单元"
+        },
+        {
+          "text": "给别人打分"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "Self-check 是自己检查学会了没有，会的就画星。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 学页 u6-d（EN-T-335 U6 p70–71，不抄课文）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
     }
   ]
 }

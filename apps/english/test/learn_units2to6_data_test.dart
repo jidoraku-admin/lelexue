@@ -33,6 +33,7 @@ void main() {
           if (n == 3) 'u3-d',
           if (n == 4) 'u4-d',
           if (n == 5) 'u5-d',
+          if (n == 6) 'u6-d',
         ]);
         for (final l in lessons) {
           expect((l['screens'] as List).length, inInclusiveRange(3, 6));

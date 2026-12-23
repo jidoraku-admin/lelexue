@@ -23,7 +23,7 @@ void main() {
   });
 
   test('三课各有 3–6 屏，要点 3–5 条且不超过 30 字', () {
-    expect(lessons.map((l) => l['lessonId']), ['u6-a', 'u6-b', 'u6-c']);
+    expect(lessons.map((l) => l['lessonId']), ['u6-a', 'u6-b', 'u6-c', 'u6-d']);
     for (final l in lessons) {
       expect((l['screens'] as List).length, inInclusiveRange(3, 6));
       final kp = (l['keyPoints'] as List).cast<String>();
