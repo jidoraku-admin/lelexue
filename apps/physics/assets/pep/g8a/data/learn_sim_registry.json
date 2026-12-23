@@ -140,8 +140,8 @@
   },
   {
    "simId": "ch05_lens_image_observation",
-   "pageKind": "static_note",
-   "dataFile": "-",
+   "pageKind": "ch05_lens_image",
+   "dataFile": "ch05-observation-lens-image.json",
    "placeholder": false,
    "hintKey": "ch05_lens_image_observation"
   },
