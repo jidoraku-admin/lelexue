@@ -98,7 +98,7 @@
         },
         {
           "type": "pattern",
-          "text": "说植物需要什么：Plants need air, water and sun.",
+          "text": "说植物需要什么：Plants need air, water and sun. Start to read 里还有：Plants can give us many things.（植物能给我们很多东西。）us 是我们，them 是它们。",
           "words": [
             "plant",
             "need"
@@ -121,10 +121,10 @@
       ],
       "keyPoints": [
         "air 空气，water 水，sun 太阳。",
-        "plant 植物，need 需要。",
         "How can we help? 怎么帮忙？",
         "We can water the flowers.",
-        "植物需要 air、water 和 sun。"
+        "植物需要 air、water 和 sun。",
+        "give us 给我们，them 它们。"
       ]
     },
     {

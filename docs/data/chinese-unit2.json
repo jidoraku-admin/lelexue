@@ -558,7 +558,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 2 单元生字组成的词。 CH-98：另补每个识字表字 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 2 单元生字组成的词。 CH-98：另补每个识字表字 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补词语表词选词填空 40 题（id 以 sfw 开头），使第 5、6 课词语表词每词至少 2 道练。",
     "questions": [
       {
         "id": "sf1",
@@ -1021,6 +1021,446 @@
           "迈"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "sfw1",
+        "lesson": 5,
+        "sentence": "___一吹，树叶就黄了。",
+        "options": [
+          "秋风",
+          "地面",
+          "图案"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw2",
+        "lesson": 5,
+        "sentence": "凉爽的___吹在脸上，真舒服。",
+        "options": [
+          "落叶",
+          "秋风",
+          "规则"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw3",
+        "lesson": 5,
+        "sentence": "雨停了，天空渐渐___，太阳露出了笑脸。",
+        "options": [
+          "迟到",
+          "歌唱",
+          "放晴"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw4",
+        "lesson": 5,
+        "sentence": "过了一会儿，乌云散开，天气___了。",
+        "options": [
+          "放晴",
+          "凌乱",
+          "图案"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw5",
+        "lesson": 5,
+        "sentence": "雨后，天空变得格外___，一朵云也没有。",
+        "options": [
+          "规则",
+          "明朗",
+          "尽头"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw6",
+        "lesson": 5,
+        "sentence": "下过雨的___湿漉漉的，要小心滑倒。",
+        "options": [
+          "秋风",
+          "图案",
+          "地面"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw7",
+        "lesson": 5,
+        "sentence": "我弯下腰，把___上的纸屑捡了起来。",
+        "options": [
+          "地面",
+          "尽头",
+          "规则"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw8",
+        "lesson": 5,
+        "sentence": "夜空中，星星像___的小眼睛。",
+        "options": [
+          "凌乱",
+          "亮晶晶",
+          "迟到"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw9",
+        "lesson": 5,
+        "sentence": "草叶上的露珠___的，真好看。",
+        "options": [
+          "歌唱",
+          "规则",
+          "亮晶晶"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw10",
+        "lesson": 5,
+        "sentence": "一阵风过，树上飘下片片___。",
+        "options": [
+          "落叶",
+          "地面",
+          "图案"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw11",
+        "lesson": 5,
+        "sentence": "妹妹在手帕上绣了一个漂亮的___。",
+        "options": [
+          "秋风",
+          "图案",
+          "歌唱"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw12",
+        "lesson": 5,
+        "sentence": "窗花上剪出了各种有趣的___。",
+        "options": [
+          "迟到",
+          "地面",
+          "图案"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw13",
+        "lesson": 5,
+        "sentence": "金色的奖杯在灯光下___。",
+        "options": [
+          "闪闪发光",
+          "迟到",
+          "放晴"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw14",
+        "lesson": 5,
+        "sentence": "夜里，湖面上的星光___，美极了。",
+        "options": [
+          "凌乱",
+          "闪闪发光",
+          "歌唱"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw15",
+        "lesson": 5,
+        "sentence": "沿着这条小路走到___，就是一片树林。",
+        "options": [
+          "图案",
+          "落叶",
+          "尽头"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw16",
+        "lesson": 5,
+        "sentence": "长长的走廊的___有一扇小门。",
+        "options": [
+          "尽头",
+          "规则",
+          "秋风"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw17",
+        "lesson": 5,
+        "sentence": "做游戏时，大家都要遵守游戏___。",
+        "options": [
+          "凌乱",
+          "规则",
+          "明朗"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw18",
+        "lesson": 5,
+        "sentence": "弟弟的房间被玩具弄得很___。",
+        "options": [
+          "规则",
+          "明朗",
+          "凌乱"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw19",
+        "lesson": 5,
+        "sentence": "清晨，小鸟在枝头快乐地___。",
+        "options": [
+          "歌唱",
+          "迟到",
+          "地面"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw20",
+        "lesson": 5,
+        "sentence": "同学们站在舞台上，放声___。",
+        "options": [
+          "放晴",
+          "歌唱",
+          "图案"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw21",
+        "lesson": 5,
+        "sentence": "闹钟没响，我今天差点儿___了。",
+        "options": [
+          "歌唱",
+          "放晴",
+          "迟到"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw22",
+        "lesson": 5,
+        "sentence": "为了不___，他一路小跑去了学校。",
+        "options": [
+          "迟到",
+          "图案",
+          "落叶"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw23",
+        "lesson": 6,
+        "sentence": "___到了，田野里的稻子黄澄澄的。",
+        "options": [
+          "枫树",
+          "秋天",
+          "邮票"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw24",
+        "lesson": 6,
+        "sentence": "果园里苹果红了，___是收获的季节。",
+        "options": [
+          "菊花",
+          "仙子",
+          "秋天"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw25",
+        "lesson": 6,
+        "sentence": "山间的溪水又___又干净。",
+        "options": [
+          "清凉",
+          "炎热",
+          "香甜"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw26",
+        "lesson": 6,
+        "sentence": "夏天中午，太阳火辣辣的，天气十分___。",
+        "options": [
+          "清凉",
+          "炎热",
+          "频频"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw27",
+        "lesson": 6,
+        "sentence": "深秋时节，___的叶子红得像火。",
+        "options": [
+          "邮票",
+          "气味",
+          "枫树"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw28",
+        "lesson": 6,
+        "sentence": "哥哥喜欢集___，本子里贴满了各种图案。",
+        "options": [
+          "邮票",
+          "秋天",
+          "松果"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw29",
+        "lesson": 6,
+        "sentence": "果园里的___上挂满了沉甸甸的果子。",
+        "options": [
+          "邮票",
+          "果树",
+          "仙子"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw30",
+        "lesson": 6,
+        "sentence": "春天，___开满了白色的花。",
+        "options": [
+          "气味",
+          "秋天",
+          "果树"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw31",
+        "lesson": 6,
+        "sentence": "故事里的___挥动魔法棒，花儿一下子都开了。",
+        "options": [
+          "仙子",
+          "果树",
+          "松果"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw32",
+        "lesson": 6,
+        "sentence": "妹妹扮成花___，在台上翩翩起舞。",
+        "options": [
+          "邮票",
+          "仙子",
+          "秋天"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw33",
+        "lesson": 6,
+        "sentence": "厨房里飘出一股好闻的___。",
+        "options": [
+          "松果",
+          "丰收",
+          "气味"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw34",
+        "lesson": 6,
+        "sentence": "这种花的___很淡，要凑近才能闻到。",
+        "options": [
+          "气味",
+          "仙子",
+          "枫树"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw35",
+        "lesson": 6,
+        "sentence": "刚摘下的葡萄又大又___。",
+        "options": [
+          "炎热",
+          "香甜",
+          "清凉"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw36",
+        "lesson": 6,
+        "sentence": "奶奶做的桂花糕很___，我吃了两块。",
+        "options": [
+          "气味",
+          "邮票",
+          "香甜"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw37",
+        "lesson": 6,
+        "sentence": "小松鼠抱着一颗___，在树上跑来跑去。",
+        "options": [
+          "松果",
+          "果树",
+          "仙子"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw38",
+        "lesson": 6,
+        "sentence": "秋天，松树下掉了好多___。",
+        "options": [
+          "气味",
+          "松果",
+          "邮票"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw39",
+        "lesson": 6,
+        "sentence": "今年粮食___，农民伯伯笑得合不拢嘴。",
+        "options": [
+          "秋天",
+          "香甜",
+          "丰收"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw40",
+        "lesson": 6,
+        "sentence": "金色的田野里，到处是___的景象。",
+        "options": [
+          "丰收",
+          "炎热",
+          "清凉"
+        ],
+        "answerIndex": 0
       }
     ]
   },

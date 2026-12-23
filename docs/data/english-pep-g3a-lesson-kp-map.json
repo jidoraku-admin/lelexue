@@ -75,6 +75,10 @@
          "english.g3.pep.u01.ch002",
          "english.g3.pep.u01.ch003",
          "english.g3.pep.u01.ch004"
+        ],
+        "My name is": [
+         "english.g3.pep.u01.ch021",
+         "english.g3.pep.u01.ch022"
         ]
        },
        "status": "covered"
@@ -134,11 +138,23 @@
         ]
        },
        "practice": {
+        "ear": [
+         "english.g3.pep.u01.ch023"
+        ],
+        "eye": [
+         "english.g3.pep.u01.ch024"
+        ],
+        "mouth": [
+         "english.g3.pep.u01.ch025"
+        ],
+        "hand": [
+         "english.g3.pep.u01.ch026"
+        ],
         "arm": [
          "english.g3.pep.u01.ch019"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       },
       {
        "id": "en.g3a.u01.a.listen-do",
@@ -178,7 +194,14 @@
         "Wave your arm"
        ],
        "study": {},
-       "practice": {},
+       "practice": {
+        "Point to your ear": [
+         "english.g3.pep.u01.ch023"
+        ],
+        "Point to your mouth": [
+         "english.g3.pep.u01.ch025"
+        ]
+       },
        "status": "gap"
       },
       {
@@ -244,6 +267,7 @@
          "english.g3.pep.u01.jp005"
         ],
         "Thank": [
+         "english.g3.pep.u01.ch022",
          "english.g3.pep.u01.cd006"
         ]
        },
@@ -530,7 +554,11 @@
          "english.g3.pep.u02.ch011",
          "english.g3.pep.u02.ch015"
         ],
+        "grandmother": [
+         "english.g3.pep.u02.ch021"
+        ],
         "mother": [
+         "english.g3.pep.u02.ch021",
          "english.g3.pep.u02.lc001",
          "english.g3.pep.u02.tr001"
         ],
@@ -538,6 +566,7 @@
          "english.g3.pep.u02.ch004"
         ],
         "grandfather": [
+         "english.g3.pep.u02.ch021",
          "english.g3.pep.u02.lc002"
         ],
         "me": [
@@ -993,6 +1022,9 @@
          "english.g3.pep.u03.ch011",
          "english.g3.pep.u03.ch014",
          "english.g3.pep.u03.jp003"
+        ],
+        "bird": [
+         "english.g3.pep.u03.ch029"
         ],
         "rabbit": [
          "english.g3.pep.u03.ch004",
@@ -1538,7 +1570,7 @@
         "We can water": [
          "english.g3.pep.u04.ch008",
          "english.g3.pep.u04.ch014",
-         "english.g3.pep.u04.cd003"
+         "english.g3.pep.u04.ch022"
         ],
         "How can we help": [
          "english.g3.pep.u04.ch007",
@@ -1595,6 +1627,9 @@
          "u4-b",
          "u4-c",
          "u4-d"
+        ],
+        "them": [
+         "u4-b"
         ]
        },
        "practice": {
@@ -1627,6 +1662,9 @@
          "english.g3.pep.u04.ch007",
          "english.g3.pep.u04.ch008",
          "english.g3.pep.u04.ch009"
+        ],
+        "them": [
+         "english.g3.pep.u04.ch023"
         ]
        },
        "status": "gap"
@@ -1664,8 +1702,22 @@
         "give us",
         "Plants can give"
        ],
-       "study": {},
-       "practice": {},
+       "study": {
+        "give us": [
+         "u4-b"
+        ],
+        "Plants can give": [
+         "u4-b"
+        ]
+       },
+       "practice": {
+        "give us": [
+         "english.g3.pep.u04.ch022"
+        ],
+        "Plants can give": [
+         "english.g3.pep.u04.ch022"
+        ]
+       },
        "status": "gap"
       }
      ]
@@ -1920,6 +1972,13 @@
         ]
        },
        "practice": {
+        "What colours do you like": [
+         "english.g3.pep.u05.ch030",
+         "english.g3.pep.u05.ch031"
+        ],
+        "I like red and pink": [
+         "english.g3.pep.u05.ch031"
+        ],
         "I like pink": [
          "english.g3.pep.u05.ch001",
          "english.g3.pep.u05.ch006",
@@ -1979,7 +2038,7 @@
         "pink": [
          "english.g3.pep.u05.ch001",
          "english.g3.pep.u05.ch006",
-         "english.g3.pep.u05.cd004"
+         "english.g3.pep.u05.ch031"
         ],
         "orange": [
          "english.g3.pep.u05.ch003",
@@ -2005,6 +2064,14 @@
          "english.g3.pep.u05.ch001",
          "english.g3.pep.u05.ch002",
          "english.g3.pep.u05.ch005"
+        ],
+        "draw": [
+         "english.g3.pep.u05.ch032",
+         "english.g3.pep.u05.ch033"
+        ],
+        "some": [
+         "english.g3.pep.u05.ch032",
+         "english.g3.pep.u05.ch033"
         ]
        },
        "status": "gap"
