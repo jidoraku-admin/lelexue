@@ -1065,6 +1065,28 @@
       },
       {
         "id": "sfx37",
+        "lesson": 9,
+        "sentence": "选出正确的字：桌子上放着___本书。",
+        "options": [
+          "几",
+          "凡",
+          "九"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx38",
+        "lesson": 10,
+        "sentence": "选出正确的字：教室___间摆着一张大桌子。",
+        "options": [
+          "申",
+          "中",
+          "甲"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx39",
         "lesson": 10,
         "sentence": "选出正确的字：他做事有___心，每天坚持练字，从不间断。",
         "options": [
@@ -1075,7 +1097,7 @@
         "answerIndex": 1
       },
       {
-        "id": "sfx38",
+        "id": "sfx40",
         "lesson": 10,
         "sentence": "选出正确的字：冬天，山顶上盖着一层___洁的白雪。",
         "options": [
@@ -1086,7 +1108,7 @@
         "answerIndex": 2
       },
       {
-        "id": "sfx39",
+        "id": "sfx41",
         "lesson": 10,
         "sentence": "选出正确的字：春天到了，小草悄悄地___出了嫩芽。",
         "options": [
@@ -1097,7 +1119,7 @@
         "answerIndex": 1
       },
       {
-        "id": "sfx40",
+        "id": "sfx42",
         "lesson": 10,
         "sentence": "选出正确的字：这件事安排得很___当，大家都放心。",
         "options": [
@@ -1108,7 +1130,7 @@
         "answerIndex": 2
       },
       {
-        "id": "sfx41",
+        "id": "sfx43",
         "lesson": 10,
         "sentence": "选出正确的字：他把画___慢慢展开，同学们都围过来看。",
         "options": [
@@ -1119,7 +1141,7 @@
         "answerIndex": 1
       },
       {
-        "id": "sfx42",
+        "id": "sfx44",
         "lesson": 10,
         "sentence": "选出正确的字：山顶上有一座古老的楼___，一共三层。",
         "options": [
@@ -1130,7 +1152,7 @@
         "answerIndex": 1
       },
       {
-        "id": "sfx43",
+        "id": "sfx45",
         "lesson": 10,
         "sentence": "选出正确的字：老师耐心地___养我们爱读书的好习惯。",
         "options": [
@@ -1141,7 +1163,7 @@
         "answerIndex": 2
       },
       {
-        "id": "sfx44",
+        "id": "sfx46",
         "lesson": 10,
         "sentence": "选出正确的字：这条线段长五___米，用直尺量一量就知道。",
         "options": [

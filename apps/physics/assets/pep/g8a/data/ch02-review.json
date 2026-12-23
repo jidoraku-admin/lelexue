@@ -1440,6 +1440,456 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i885",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "录音机、存储卡能把声音「存下来」再播放，基本做法是什么？"
+   },
+   "options": [
+    {
+     "text": "把声音的振动变成可保存的记录，播放时再还原成振动发声"
+    },
+    {
+     "text": "把声音装进盒子里保存"
+    },
+    {
+     "text": "把声音变成光保存"
+    },
+    {
+     "text": "直接保存空气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "唱片、磁带、存储卡都是先把声音的振动变成能保存的记录，播放时再还原成振动，扬声器就发出声音。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 1 节拓展点 2.1.2（p.32–33）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i886",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下列哪种做法利用了声音的记录与重现？"
+   },
+   "options": [
+    {
+     "text": "用手机录下一段讲话，之后反复播放"
+    },
+    {
+     "text": "对着山谷喊话听到回声"
+    },
+    {
+     "text": "用手按住正在发声的音叉"
+    },
+    {
+     "text": "在真空罩里敲铃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "录音后再播放，是把声音记录下来并重现；回声是声音反射，与记录无关。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 1 节拓展点 2.1.2（p.32–33）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i887",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "骨传导耳机让人「听到」声音，声音主要是通过什么传到听觉神经的？"
+   },
+   "options": [
+    {
+     "text": "头骨等固体"
+    },
+    {
+     "text": "真空"
+    },
+    {
+     "text": "纯空气传到鼓膜"
+    },
+    {
+     "text": "光"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "骨传导是声音的振动经头骨等固体传到听觉神经，不必完全靠空气和鼓膜，说明固体也能传声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 1 节拓展点 2.1.8（p.35–36）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i888",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "以下哪个事实能说明固体可以传声？"
+   },
+   "options": [
+    {
+     "text": "把耳朵贴在桌面上，能听到另一端轻敲桌子的声音"
+    },
+    {
+     "text": "在真空中听到铃声"
+    },
+    {
+     "text": "声音在月球上传得很远"
+    },
+    {
+     "text": "对着空杯子说话"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "耳朵贴着桌面听到敲击声，声音是通过桌子这种固体传来的，说明固体能传声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 1 节拓展点 2.1.8（p.35–36）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i889",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "工人想知道锅炉的金属板内部有没有裂纹，又不能把板切开，可以怎么做？"
+   },
+   "options": [
+    {
+     "text": "用超声照射金属板，根据反射情况判断内部有无裂纹"
+    },
+    {
+     "text": "用次声照射金属板"
+    },
+    {
+     "text": "用手敲板，听音调高低就能确定"
+    },
+    {
+     "text": "把板放进水里看是否沉底"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "超声能进入金属，遇到裂纹会反射，据此可在不破坏构件的情况下检查内部。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 3 节拓展点 2.3.5（p.45）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i890",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "关于超声检测，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "它利用了声音可以传递信息"
+    },
+    {
+     "text": "它利用了声音可以传递能量把裂纹焊住"
+    },
+    {
+     "text": "它靠人耳直接听到超声"
+    },
+    {
+     "text": "它只能用在空气里"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "超声检测靠分析反射回来的超声获得内部信息，属于声传递信息。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 3 节拓展点 2.3.5（p.45）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i891",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "北京天坛的回音壁、三音石等建筑，能让人听到清晰的回声，主要利用了声音的什么性质？"
+   },
+   "options": [
+    {
+     "text": "声音遇到障碍物会反射"
+    },
+    {
+     "text": "声音在真空中传播"
+    },
+    {
+     "text": "声音的频率低于 20 Hz"
+    },
+    {
+     "text": "声音的速度与温度无关"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "这些建筑通过光滑墙面等对声音的反射，使声音传得更远、更清楚。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 3 节拓展点 2.3.9（p.46–47）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i892",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "在大型音乐厅设计墙面时，参考天坛建筑声学的思路，主要是为了控制什么？"
+   },
+   "options": [
+    {
+     "text": "声音的反射，使声音清晰、不混乱"
+    },
+    {
+     "text": "光的折射"
+    },
+    {
+     "text": "物体的质量"
+    },
+    {
+     "text": "空气的温度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "建筑声学研究如何利用和控制声音的反射，让听众听得清楚。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 3 节拓展点 2.3.9（p.46–47）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i893",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "用示波器分别观察音叉和嘈杂施工声的波形，施工声的波形有什么特点？"
+   },
+   "options": [
+    {
+     "text": "杂乱无规律"
+    },
+    {
+     "text": "和音叉一样整齐重复"
+    },
+    {
+     "text": "一条水平直线"
+    },
+    {
+     "text": "只有一个尖峰"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "噪声是无规则振动产生的，波形杂乱；音叉的波形则是有规律的重复。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 4 节拓展点 2.4.2（p.49）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i894",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下列关于音叉声音与噪声波形的说法，正确的是？"
+   },
+   "options": [
+    {
+     "text": "音叉的波形有规律，噪声的波形无规律"
+    },
+    {
+     "text": "两者波形完全相同"
+    },
+    {
+     "text": "音叉的波形杂乱，噪声的波形有规律"
+    },
+    {
+     "text": "声音没有波形"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "从波形看，规则振动的音叉波形整齐，无规则振动的噪声波形杂乱。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 4 节拓展点 2.4.2（p.49）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }

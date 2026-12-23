@@ -12,13 +12,15 @@
         {"type": "vocab", "text": "先认三种颜色：blue 是蓝色，black 是黑色，white 是白色。", "words": ["blue", "black", "white"]},
         {"type": "vocab", "text": "再认 orange 是橙色，what 是什么。", "words": ["orange", "what"]},
         {"type": "pattern", "text": "想问颜色，用 What colour is it? 回答用 It's ___. 比如 It's blue.", "words": ["what", "blue"]},
+        {"type": "pattern", "text": "两种颜色放在一起会变出新颜色：Red and blue make purple.（红和蓝变成紫）", "words": ["red", "blue", "make"]},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "有人问 What colour is it?，天空是蓝色，应该说？", "options": ["It's blue.", "I like pink.", "What colour is it?"], "answer": 0, "replayScreen": 3}}
       ],
       "keyPoints": [
         "blue 蓝，black 黑，white 白。",
         "orange 是橙色。",
         "What colour is it? 它是什么颜色？",
-        "回答用 It's ___."
+        "回答用 It's ___.",
+        "Red and blue make purple."
       ]
     },
     {
@@ -45,13 +47,15 @@
         {"type": "vocab", "text": "回忆一下：blue、black、white、orange、pink。", "words": ["blue", "black", "white", "orange", "pink"]},
         {"type": "pattern", "text": "先问 What colour is it? 再答 It's ___. 最后说 I like ___.", "words": ["what", "like"]},
         {"type": "pattern", "text": "chant 里一边指颜色一边问答：What colour is it? It's blue. 换成 black、white 也一样。", "words": ["blue", "black"]},
+        {"type": "pattern", "text": "chant 里还有小动物和大海：duck 是鸭子，bear 是熊，sea 是大海。", "words": []},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "下面哪一个是颜色的名字？", "options": ["orange", "dog", "cat"], "answer": 0, "replayScreen": 1}}
       ],
       "keyPoints": [
         "先问 What colour is it?",
         "再答 It's ___.",
         "最后说喜欢 I like ___.",
-        "chant：What colour is it?"
+        "chant：What colour is it?",
+        "duck 鸭，bear 熊，sea 海。"
       ]
     }
   ]

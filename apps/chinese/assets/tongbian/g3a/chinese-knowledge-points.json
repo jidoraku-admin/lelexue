@@ -251,6 +251,9 @@
     "cz13-禁": "chinese.g3.v1.u04.k113",
     "cz13-旧": "chinese.g3.v1.u04.k113",
     "cz13-聚": "chinese.g3.v1.u04.k113",
+    "cz11-冲": "chinese.g3.v1.u04.k111",
+    "cz11-系": "chinese.g3.v1.u04.k111",
+    "cz13-强": "chinese.g3.v1.u04.k113",
     "cz13-申": "chinese.g3.v1.u04.k113",
     "cz13-介": "chinese.g3.v1.u04.k113",
     "cz13-绍": "chinese.g3.v1.u04.k113",
@@ -391,7 +394,8 @@
     "cz19-幻": "chinese.g3.v1.u06.k119",
     "cz19-焰": "chinese.g3.v1.u06.k119",
     "cz19-澳": "chinese.g3.v1.u06.k119",
-    "cz19-扮": "chinese.g3.v1.u06.k119"
+    "cz19-扮": "chinese.g3.v1.u06.k119",
+    "cz16-划": "chinese.g3.v1.u06.k116"
    },
    "radical": {
     "c-start-tan": "chinese.g3.v1.u06.k117",
@@ -457,7 +461,8 @@
     "cz22-超": "chinese.g3.v1.u07.k122",
     "cz22-凡": "chinese.g3.v1.u07.k122",
     "cz22-奥": "chinese.g3.v1.u07.k122",
-    "cz22-秘": "chinese.g3.v1.u07.k122"
+    "cz22-秘": "chinese.g3.v1.u07.k122",
+    "cz21-击": "chinese.g3.v1.u07.k121"
    },
    "radical": {
     "c-start-ne": "chinese.g3.v1.u07.k121",
