@@ -2205,6 +2205,186 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i879",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "数码照相机里，把镜头所成的像转换成电信号的部件叫什么？"
+   },
+   "options": [
+    {
+     "text": "电荷耦合器件（感光元件）"
+    },
+    {
+     "text": "光屏玻璃"
+    },
+    {
+     "text": "平面镜"
+    },
+    {
+     "text": "凹透镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "数码照相机用电荷耦合器件等感光元件接收镜头所成的像，并把光信号转换成电信号保存。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 2 节拓展点 5.2.5（p.119）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i880",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "数码照相机的镜头成像时，感光元件应放在哪里？"
+   },
+   "options": [
+    {
+     "text": "镜头所成实像的位置"
+    },
+    {
+     "text": "镜头前面"
+    },
+    {
+     "text": "焦点以内的虚像处"
+    },
+    {
+     "text": "任意位置都行"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "镜头成倒立、缩小的实像，感光元件放在像的位置才能接收到清晰的像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 2 节拓展点 5.2.5（p.119）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i881",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "自制模型照相机时，用什么材料当「光屏」来接收像？"
+   },
+   "options": [
+    {
+     "text": "半透明的薄纸（如描图纸）"
+    },
+    {
+     "text": "不透明的厚纸板"
+    },
+    {
+     "text": "平面镜"
+    },
+    {
+     "text": "黑色塑料"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "半透明薄纸能让像显示出来，从另一侧可以看见；不透明材料看不到像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 2 节拓展点 5.2.6（p.119）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i882",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "用自制模型照相机对着窗外的树，在半透明纸上看到的像是怎样的？"
+   },
+   "options": [
+    {
+     "text": "倒立、缩小的实像"
+    },
+    {
+     "text": "正立、放大的虚像"
+    },
+    {
+     "text": "正立、缩小的虚像"
+    },
+    {
+     "text": "倒立、放大的虚像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "远处物体在二倍焦距以外，凸透镜成倒立、缩小的实像，与照相机相同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 2 节拓展点 5.2.6（p.119）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
