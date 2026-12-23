@@ -15,8 +15,8 @@
     "english.g3.pep.u01.k002"
    ],
    "script": {
-    "what": "Hello 和 Hi 都是打招呼，Goodbye 和 Bye 是再见；问名字说 What's your name?，答 I'm ___.",
-    "why": "Hi 和 Bye 更轻松，对同学、朋友用；Hello 和 Goodbye 稍正式一点，见老师、长辈也合适。",
+    "what": "Hello 和 Hi 都是打招呼，Bye 是再见；问名字说 What's your name?，答 I'm ___.",
+    "why": "Hi 和 Bye 更轻松，对同学、朋友用；Hello 稍正式一点，见老师、长辈也合适。",
     "demo": "把角色拖到「教室门口」「放学路上」两个场景，句子随场景换成合适的问候；再把名牌拖进空格，拼出 I'm ___."
    },
    "demo": {
@@ -29,7 +29,7 @@
       },
       {
        "title": "句子联动",
-       "text": "Hello! / Hi!  Goodbye! / Bye!  I'm ___."
+       "text": "Hello! / Hi!  Bye!  I'm ___."
       }
      ]
     }

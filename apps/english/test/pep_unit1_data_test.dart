@@ -44,7 +44,7 @@ void main() {
         .expand((l) => ((l as Map)['words'] as List).cast<String>());
     for (final w in lessonWords) {
       expect(all, contains(w), reason: '课词不在词表：$w');
-      final key = const {'hi': 'hello', 'bye': 'goodbye'}[w] ?? w;
+      final key = const {'hi': 'hello'}[w] ?? w;
       expect(art, contains(key), reason: '缺词图：$w');
     }
   });
