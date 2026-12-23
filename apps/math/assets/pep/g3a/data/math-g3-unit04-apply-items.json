@@ -3,7 +3,7 @@
     "format": "question-model v1（MA-34；2★ 应用题，规则见 docs/product/math-2star-3star-draft.md）",
     "subject": "math",
     "unit": "第 4 单元 多位数乘一位数（人教版三年级上册，含数字编码）",
-    "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；12 个知识点共 76 题（k009 含 2 道提出问题题，MA-80；k012 含 2 道填空式／说理由题，MA-88）；status=draft，发布需真人题库审核（0016）；MA-34 第 3 批（第 4 单元），第 1 单元与第 5–7 单元后续批次导入"
+    "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；12 个知识点共 78 题（k009 含 2 道提出问题题，MA-80；k012 含 4 道填空式／说理由题，MA-88、MA-90）；status=draft，发布需真人题库审核（0016）；MA-34 第 3 批（第 4 单元），第 1 单元与第 5–7 单元后续批次导入"
   },
   "items": [
     {
@@ -3417,6 +3417,96 @@
         },
         "explanation": {
             "text": "150 是 3 位数，2 位号最多编到 99 不够，所以要选 3 位号。"
+        },
+        "source": {
+            "origin": "original",
+            "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+            "generator": "manual"
+        },
+        "version": 1,
+        "status": "draft"
+    },
+    {
+        "id": "math.g3.v1.u04.a077",
+        "legacyId": "math.g3.v1.u04.k012",
+        "subject": "math",
+        "stage": "primary",
+        "grade": 3,
+        "volume": 1,
+        "unit": "u04",
+        "knowledgePoints": [
+            "math.g3.v1.u04.k012"
+        ],
+        "itemType": "math.apply_choice",
+        "difficulty": 2,
+        "stem": {
+            "text": "学校有 300 名同学参加运动会，要给每人编号。填空：最大的号是 300，它是 __ 位数，所以号码至少要用 __ 位。"
+        },
+        "options": [
+            {
+                "text": "2、2"
+            },
+            {
+                "text": "3、3"
+            },
+            {
+                "text": "3、2"
+            }
+        ],
+        "answer": {
+            "kind": "choice",
+            "index": 1
+        },
+        "params": {
+            "hint": "视视：先数一数 300 有几位，号码位数要够用。"
+        },
+        "explanation": {
+            "text": "300 是 3 位数，2 位号最多编到 99，不够；号码至少 3 位。"
+        },
+        "source": {
+            "origin": "original",
+            "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+            "generator": "manual"
+        },
+        "version": 1,
+        "status": "draft"
+    },
+    {
+        "id": "math.g3.v1.u04.a078",
+        "legacyId": "math.g3.v1.u04.k012",
+        "subject": "math",
+        "stage": "primary",
+        "grade": 3,
+        "volume": 1,
+        "unit": "u04",
+        "knowledgePoints": [
+            "math.g3.v1.u04.k012"
+        ],
+        "itemType": "math.apply_choice",
+        "difficulty": 2,
+        "stem": {
+            "text": "给 80 个座位编号，要选方案并说理由。你选哪个，理由是什么？"
+        },
+        "options": [
+            {
+                "text": "选 1 位号：1 位号方便记"
+            },
+            {
+                "text": "选 2 位号：2 位号最多到 99，够 80 个"
+            },
+            {
+                "text": "选 3 位号：位数越多越好"
+            }
+        ],
+        "answer": {
+            "kind": "choice",
+            "index": 1
+        },
+        "params": {
+            "hint": "视视：先看要编到几，再比较哪种位数刚好够用。"
+        },
+        "explanation": {
+            "text": "80 是 2 位数，2 位号最多到 99，刚好够用；1 位号只能到 9，不够；3 位号太长，没有必要。"
         },
         "source": {
             "origin": "original",

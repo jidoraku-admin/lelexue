@@ -1800,6 +1800,96 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i917",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：一束光沿着原来反射光线的方向反过来射向平面镜，反射光会怎样走？"
+   },
+   "options": [
+    {
+     "text": "沿着原来入射光线的方向射出"
+    },
+    {
+     "text": "沿着镜面射出"
+    },
+    {
+     "text": "被镜面吸收"
+    },
+    {
+     "text": "沿法线射出"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "在反射现象中光路是可逆的：让光沿反射光线的方向反向入射，反射光会沿原来入射光线的方向射出。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 2 节 4.2.5（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i918",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：探究光的反射定律时，要改变入射角、多做几次实验，目的是什么？"
+   },
+   "options": [
+    {
+     "text": "使结论具有普遍性，避免偶然"
+    },
+    {
+     "text": "让光线变得更亮"
+    },
+    {
+     "text": "减小量角器的分度值"
+    },
+    {
+     "text": "让纸板更平整"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "只做一次实验，结论可能是偶然的；改变入射角多次测量反射角，才能得出普遍成立的规律。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 2 节 4.2.2（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }

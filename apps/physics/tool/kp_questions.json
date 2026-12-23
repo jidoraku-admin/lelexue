@@ -1,0 +1,65 @@
+{
+ "_说明": "PH-IN-61：人工题表。键为教材知识点编号（章.节.序号），值为人工核对过的题 id；有人工表的点不再用 gen_lesson_kp_map.py 的关键词匹配。题 id 必须真实存在（生成时校验）。",
+ "points": {
+  "1.1.6": [
+   "ch01-application#2",
+   "ch01-application#4",
+   "ch01-application#33",
+   "physics.g8.v1.u01.i898"
+  ],
+  "2.2.4": [
+   "ch02-sound-application#15",
+   "ch02-sound-application#25",
+   "physics.g8.v1.u02.i711",
+   "physics.g8.v1.u02.i805",
+   "physics.g8.v1.u02.i806"
+  ],
+  "3.3.2": [
+   "ch03-boiling-observation#1",
+   "physics.g8.v1.u03.i875",
+   "physics.g8.v1.u03.i829"
+  ],
+  "4.1.5": [
+   "physics.g8.v1.u04.i702",
+   "physics.g8.v1.u04.i801",
+   "physics.g8.v1.u04.i915",
+   "physics.g8.v1.u04.i916"
+  ],
+  "4.2.2": [
+   "physics.g8.v1.u04.i913",
+   "physics.g8.v1.u04.i802",
+   "physics.g8.v1.u04.i918"
+  ],
+  "4.2.5": [
+   "ch04-application#16",
+   "physics.g8.v1.u04.i917"
+  ],
+  "4.4.5": [
+   "ch04-application#20",
+   "ch04-application#19"
+  ],
+  "4.4.6": [
+   "ch04-application#21",
+   "ch04-application#5",
+   "physics.g8.v1.u04.i711"
+  ],
+  "6.4.1": [
+   "ch06-density-application#1",
+   "ch06-density-application#2",
+   "ch06-density-calculation#2",
+   "physics.g8.v1.u06.i607",
+   "physics.g8.v1.u06.i614",
+   "physics.g8.v1.u06.i852"
+  ],
+  "2.4.6": [
+   "physics.g8.v1.u02.i907",
+   "physics.g8.v1.u02.i908",
+   "ch02-sound-application#7"
+  ],
+  "6.3.4": [
+   "physics.g8.v1.u06.i605",
+   "physics.g8.v1.u06.i914",
+   "physics.g8.v1.u06.i741"
+  ]
+ }
+}
