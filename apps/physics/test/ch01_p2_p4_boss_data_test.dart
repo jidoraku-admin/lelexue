@@ -37,9 +37,12 @@ void main() {
         (it.params['cumulativeM'] as List).map((e) => (e as num).toDouble()),
         q.cumulativeM,
       );
-      expect(it.options, ['匀速', '变速']);
-      expect(it.correctIndex, it.computedMotionIndex);
-      expect(it.correctIndex, q.answer == MotionKind.uniform ? 0 : 1);
+      // 选项按题 id 洗牌（PH-IN-62）：按文字核对正确选项。
+      expect(it.options.toSet(), {'匀速', '变速'});
+      expect(
+        it.options[it.correctIndex!],
+        q.answer == MotionKind.uniform ? '匀速' : '变速',
+      );
       expect(it.explanation, isNotEmpty);
     }
   });

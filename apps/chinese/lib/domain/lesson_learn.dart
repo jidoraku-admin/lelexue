@@ -3,6 +3,7 @@
 // 完成记录写在原单元进度 completedSteps 的 `lesson<N>.learn` 内，不新建存储；
 // `chineseLessonSteps` 不含 learn，因此课星级、单元完成判定不变。
 import 'lesson_progress.dart';
+import 'option_shuffle.dart';
 
 /// 学习关步骤名（不进入 [chineseLessonSteps]）。
 const String chineseLearnStep = 'learn';
@@ -31,15 +32,26 @@ class LearnScreen {
 
   bool get isCheck => type == 'check' && options.isNotEmpty;
 
-  factory LearnScreen.fromJson(Map<String, dynamic> j) => LearnScreen(
-    type: j['type'] as String,
-    text: j['text'] as String,
-    chars: ((j['chars'] as List?) ?? const []).cast<String>(),
-    hint: j['hint'] as String?,
-    options: ((j['options'] as List?) ?? const []).cast<String>(),
-    answerIndex: j['answerIndex'] as int?,
-    replayScreen: j['replayScreen'] as int?,
-  );
+  factory LearnScreen.fromJson(Map<String, dynamic> j) {
+    final text = j['text'] as String;
+    var options = ((j['options'] as List?) ?? const []).cast<String>();
+    var answerIndex = j['answerIndex'] as int?;
+    // CH-121：小检查选项按题干固定洗牌并重映射答案下标。
+    if (options.length > 1 && answerIndex != null) {
+      final sh = shuffleOptions(text, options, answerIndex);
+      options = sh.options;
+      answerIndex = sh.answerIndex;
+    }
+    return LearnScreen(
+      type: j['type'] as String,
+      text: text,
+      chars: ((j['chars'] as List?) ?? const []).cast<String>(),
+      hint: j['hint'] as String?,
+      options: options,
+      answerIndex: answerIndex,
+      replayScreen: j['replayScreen'] as int?,
+    );
+  }
 }
 
 /// CH-75：生字卡 → 汉字工坊「单字」衔接题（可选字段 workshopQuestion；缺省不显示按钮）。

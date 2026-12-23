@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'option_shuffle.dart';
+
 /// 选择题（WBS 9.5，英语-38）：从题库 JSON 解析出的题目。
 class ChooseQuestion {
   const ChooseQuestion({
@@ -37,12 +39,13 @@ List<ChooseQuestion> parseChooseBank(String source) {
         if (o is Map && o['text'] is String) o['text'] as String,
     ];
     if (texts.length != options.length) continue;
+    final sh = shuffleOptions(raw['id'] as String? ?? '', texts, index);
     result.add(
       ChooseQuestion(
         id: raw['id'] as String,
         stem: text,
-        options: texts,
-        answerIndex: index,
+        options: sh.options,
+        answerIndex: sh.answerIndex,
         explanation: ((raw['explanation'] as Map?)?['text'] as String?) ?? '',
       ),
     );

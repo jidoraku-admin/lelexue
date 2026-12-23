@@ -14,7 +14,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Sarah: This is my mum.\nAmy: This is my dad.\nAmy 在做什么？"
+    "text": "Sarah: This is my mum.\nChen Jie: This is my dad.\nChen Jie 在做什么？"
    },
    "options": [
     {
@@ -98,7 +98,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Mike: Is that your aunt?\nAmy: No, it's my mum.\n那个人是 Sarah 的什么人？"
+    "text": "Mike: Is that your aunt?\nChen Jie: No, it's my mum.\n那个人是 Sarah 的什么人？"
    },
    "options": [
     {
@@ -140,7 +140,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Wu Binbin: Is this your baby sister?\nAmy: Yes, it is.\nAmy 的回答表示什么？"
+    "text": "Wu Binbin: Is this your baby sister?\nChen Jie: Yes, it is.\nChen Jie 的回答表示什么？"
    },
    "options": [
     {
@@ -182,7 +182,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Sarah: I have a big family.\nAmy: I have a grandpa and a grandma.\n这段话在说什么？"
+    "text": "Sarah: I have a big family.\nChen Jie: I have a grandpa and a grandma.\n这段话在说什么？"
    },
    "options": [
     {

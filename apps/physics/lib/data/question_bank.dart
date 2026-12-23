@@ -10,6 +10,7 @@ import '../core/readings.dart' show isCorrectRulerLength;
 import '../core/speed_answer.dart';
 import '../core/uniform_motion.dart';
 import 'choice_level.dart' show LevelFormatException;
+import 'option_shuffle.dart';
 
 /// 一道 S-13 题目（只保留物理判题与展示需要的字段）。
 class BankItem {
@@ -137,6 +138,17 @@ class QuestionBankLoader {
       final params = m['params'];
       final stem = _obj(m['stem'], '$where.stem');
       final explanation = _obj(m['explanation'], '$where.explanation');
+      final computed = _computedMotionIndex(m, kind);
+      if (computed != null && computed != index) {
+        throw LevelFormatException('$where 的答案与路程数据算出的结果不一致');
+      }
+      if (kind == 'choice') {
+        final sh = shuffleOptions(itemId, options, index!);
+        options
+          ..clear()
+          ..addAll(sh.options);
+        index = sh.answer;
+      }
       final item = BankItem(
         id: itemId,
         itemType: _str(m['itemType'], '$where.itemType'),
@@ -149,10 +161,6 @@ class QuestionBankLoader {
         accepted: accepted,
         correctIndex: index,
       );
-      final computed = item.computedMotionIndex;
-      if (computed != null && computed != index) {
-        throw LevelFormatException('$where 的答案与路程数据算出的结果不一致');
-      }
       items.add(item);
     }
     final rawTexts = root['texts'];
@@ -163,6 +171,19 @@ class QuestionBankLoader {
       }
     }
     return QuestionBank(id, items, texts: texts);
+  }
+
+  /// 洗牌前按路程数据算出的匀速/变速答案下标（仅 motion_classify 题）。
+  int? _computedMotionIndex(Map<String, dynamic> m, String kind) {
+    if (kind != 'choice' || m['itemType'] != 'physics.motion_classify') {
+      return null;
+    }
+    final p = m['params'];
+    if (p is! Map<String, dynamic> || p['cumulativeM'] is! List) return null;
+    final data = (p['cumulativeM'] as List)
+        .map((e) => (e as num).toDouble())
+        .toList();
+    return classifyMotion(data) == MotionKind.uniform ? 0 : 1;
   }
 
   String _firstKnowledgePoint(Object? v) =>
