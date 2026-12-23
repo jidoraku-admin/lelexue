@@ -90,7 +90,7 @@
         },
         {
           "type": "pattern",
-          "text": "问怎么帮忙，用 How can we help? 回答比如 We can water the flowers. 学校（school）里还可以种新（new）树：We can plant new trees.",
+          "text": "先说花园的情况：The school gardens need help.（学校的花园需要帮助。）再问怎么帮忙，用 How can we help? 回答比如 We can water the flowers. 学校（school）里还可以种新（new）树：We can plant new trees.",
           "words": [
             "water",
             "flower"

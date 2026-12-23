@@ -1096,6 +1096,84 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u04.ch035",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "学校的花园缺水，花都蔫了。想说「学校的花园需要帮助」，应该说："
+   },
+   "options": [
+    {
+     "text": "The school gardens need help."
+    },
+    {
+     "text": "The school gardens are new."
+    },
+    {
+     "text": "We can plant new trees."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "need help 是「需要帮助」，用 The school gardens need help."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep/unit4.json 学页（EN-T-360 U4 p43 need help，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u04.ch036",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "说完 The school gardens need help. 后，想问大家怎么帮忙，应该接着说："
+   },
+   "options": [
+    {
+     "text": "How can we help?"
+    },
+    {
+     "text": "Do you like apples?"
+    },
+    {
+     "text": "Plants need air."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "花园需要帮助，就问 How can we help?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep/unit4.json 学页（EN-T-360 U4 p43 need help，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
   }
  ]
 }

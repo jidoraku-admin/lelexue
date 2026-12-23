@@ -1480,6 +1480,83 @@
           "打扰"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "sfx48",
+        "lesson": 8,
+        "sentence": "选出正确的字：雪下得很大，小木___的顶上盖了一层白雪。",
+        "options": [
+          "屋",
+          "居",
+          "展"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx49",
+        "lesson": 8,
+        "sentence": "选出正确的字：老师在黑___上写下了今天的题目。",
+        "options": [
+          "饭",
+          "板",
+          "坂"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx50",
+        "lesson": 8,
+        "sentence": "选出正确的字：他的射箭水平很高，每一箭都射得很___。",
+        "options": [
+          "淮",
+          "准",
+          "谁"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx51",
+        "lesson": 8,
+        "sentence": "选出正确的字：出发前，我们要准___好雨伞和水。",
+        "options": [
+          "各",
+          "务",
+          "备"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx52",
+        "lesson": 8,
+        "sentence": "选出正确的字：我在车站___了很久，车才来。",
+        "options": [
+          "第",
+          "竿",
+          "等"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx53",
+        "lesson": 8,
+        "sentence": "选出正确的字：夏天的午后，突然下起了___雨。",
+        "options": [
+          "暴",
+          "爆",
+          "曝"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx54",
+        "lesson": 8,
+        "sentence": "选出正确的字：他的字写得很___亮，老师夸了他。",
+        "options": [
+          "飘",
+          "漂",
+          "瓢"
+        ],
+        "answerIndex": 1
       }
     ]
   },
