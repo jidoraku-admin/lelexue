@@ -24,6 +24,7 @@ import 'catalog/math_catalog.dart';
 import 'build/fraction_page.dart';
 import 'build/length_page.dart';
 import 'build/net_page.dart';
+import 'build/measure_page.dart';
 import 'build/ruler_page.dart';
 import 'layout/math_layout.dart';
 import 'learn/learn_data.dart';
@@ -423,6 +424,8 @@ class _MathEntryState extends State<MathEntry> {
         return step('length');
       case LessonStepKind.ruler:
         return step('ruler');
+      case LessonStepKind.measure:
+        return step('measure');
       case LessonStepKind.angle:
         return step('angle');
       case LessonStepKind.fraction:
@@ -489,6 +492,11 @@ class _MathEntryState extends State<MathEntry> {
         );
       case LessonStepKind.ruler:
         body = RulerPracticeLoader(
+          loadSource: src,
+          onMasteryDrafts: _onMasteryDrafts,
+        );
+      case LessonStepKind.measure:
+        body = MassPracticeLoader(
           loadSource: src,
           onMasteryDrafts: _onMasteryDrafts,
         );
