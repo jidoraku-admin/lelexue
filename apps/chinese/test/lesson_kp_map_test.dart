@@ -138,6 +138,15 @@ void main() {
         };
       }
     }
+    final afterCards = {
+      for (final l
+          in (_json(
+                    '../../docs/data/chinese-g3a-after-class-items.json',
+                  )['lessons']
+                  as List)
+              .cast<Map<String, dynamic>>())
+        l['lesson'] as int: l['cards'] as List,
+    };
     var total = 0;
     for (final e in lessons.entries) {
       final items = (e.value['afterClassItems'] as List)
@@ -157,6 +166,13 @@ void main() {
         );
         for (final id in ids) {
           final parts = id.split('#');
+          if (parts[0].startsWith('after-class-l')) {
+            // CH-113：课后题要点卡 after-class-l<课>#card<序号>，对应 CH-100 数据里该课第 N 张卡
+            final n = int.parse(parts[0].substring('after-class-l'.length));
+            final k = int.parse(parts[1].substring('card'.length));
+            expect(afterCards[n]!.length, greaterThanOrEqualTo(k), reason: id);
+            continue;
+          }
           expect(screens[parts[0]], contains(parts[1]), reason: id);
         }
       }
