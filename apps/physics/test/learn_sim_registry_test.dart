@@ -72,8 +72,9 @@ void main() {
 
   test('PH-IN-48：错配项改为静态说明，每项都有自己的一句话', () {
     final reg = parseLearnSimRegistry(real);
-    for (final id in [
-      'ch03_sublimation',
+    for (final id in <String>[
+      'ch02_soundproof_workshop',
+      'ch03_kitchen_workshop',
     ]) {
       final e = reg.find(id)!;
       expect(e.pageKind, 'static_note', reason: id);
