@@ -22,6 +22,7 @@ void main() {
       'occlusion',
       'net',
       'length',
+      'ruler',
       'angle',
       'fraction',
       'placeValue',
@@ -51,6 +52,7 @@ void main() {
     expect(having('occlusion'), isEmpty);
     expect(having('net'), {1});
     expect(having('length'), {3});
+    expect(having('ruler'), {3}); // MA-72：刻度尺量一量接入第 3 单元
     expect(having('angle'), {5});
     expect(having('fraction'), {6});
     expect(having('placeValue'), {4});
