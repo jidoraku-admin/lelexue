@@ -2405,6 +2405,42 @@
        ]
       ]
      ]
+    },
+    "孤": {
+     "pinyin": "gū",
+     "radical": "子",
+     "radicalName": "子字旁",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "单独一个",
+     "words": [
+      "孤单",
+      "孤舟"
+     ]
+    },
+    "饮": {
+     "pinyin": "yǐn",
+     "radical": "饣",
+     "radicalName": "食字旁",
+     "strokeCount": 7,
+     "structure": "左右",
+     "meaning": "喝",
+     "words": [
+      "饮水",
+      "饮料"
+     ]
+    },
+    "欲": {
+     "pinyin": "yù",
+     "radical": "欠",
+     "radicalName": "欠字旁",
+     "strokeCount": 11,
+     "structure": "左右",
+     "meaning": "想要；将要",
+     "words": [
+      "欲望",
+      "欲滴"
+     ]
     }
    },
    "writeChars": [
@@ -2414,7 +2450,10 @@
     "楚",
     "至",
     "岸",
+    "孤",
+    "饮",
     "亦",
+    "欲",
     "抹",
     "宜"
    ]
@@ -4906,14 +4945,92 @@
        ]
       ]
      ]
+    },
+    "琴": {
+     "pinyin": "qín",
+     "radical": "王",
+     "radicalName": "王字头",
+     "strokeCount": 12,
+     "structure": "上下",
+     "meaning": "乐器的一类",
+     "words": [
+      "钢琴",
+      "琴声"
+     ]
+    },
+    "柔": {
+     "pinyin": "róu",
+     "radical": "木",
+     "radicalName": "木字底",
+     "strokeCount": 9,
+     "structure": "上下",
+     "meaning": "软；不强硬",
+     "words": [
+      "柔软",
+      "温柔"
+     ]
+    },
+    "感": {
+     "pinyin": "gǎn",
+     "radical": "心",
+     "radicalName": "心字底",
+     "strokeCount": 13,
+     "structure": "上下",
+     "meaning": "觉得；受到影响",
+     "words": [
+      "感动",
+      "感觉"
+     ]
+    },
+    "威": {
+     "pinyin": "wēi",
+     "radical": "女",
+     "radicalName": "女字旁",
+     "strokeCount": 9,
+     "structure": "半包围",
+     "meaning": "使人敬畏的力量",
+     "words": [
+      "威风",
+      "威力"
+     ]
+    },
+    "鸣": {
+     "pinyin": "míng",
+     "radical": "口",
+     "radicalName": "口字旁",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "鸟兽或虫叫；发出声音",
+     "words": [
+      "鸣叫",
+      "鸟鸣"
+     ]
+    },
+    "塘": {
+     "pinyin": "táng",
+     "radical": "土",
+     "radicalName": "提土旁",
+     "strokeCount": 13,
+     "structure": "左右",
+     "meaning": "水池",
+     "words": [
+      "池塘",
+      "荷塘"
+     ]
     }
    },
    "writeChars": [
     "妙",
     "奏",
+    "琴",
+    "柔",
+    "感",
     "充",
+    "威",
     "器",
-    "汇"
+    "汇",
+    "鸣",
+    "塘"
    ]
   },
   {
