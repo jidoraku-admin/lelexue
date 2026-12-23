@@ -14,7 +14,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Mike: Hi, Sarah!\nAmy: Hello, Mike!\n他们在做什么？"
+    "text": "Mike: Hi, Sarah!\nChen Jie: Hello, Mike!\n他们在做什么？"
    },
    "options": [
     {
@@ -98,7 +98,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Sarah: Hi, I'm Sarah.\nBen: Hi, I'm Wu Binbin. Nice to meet you.\nAmy: Nice to meet you too.\n他们是第一次见面吗？"
+    "text": "Sarah: Hi, I'm Sarah.\nWu Binbin: Hi, I'm Wu Binbin. Nice to meet you.\nChen Jie: Nice to meet you too.\n他们是第一次见面吗？"
    },
    "options": [
     {
@@ -140,7 +140,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Sarah: I smile.\nBen: I listen.\nSam: I help.\n谁在认真听别人说话？"
+    "text": "Sarah: I smile.\nWu Binbin: I listen.\nSam: I help.\n谁在认真听别人说话？"
    },
    "options": [
     {

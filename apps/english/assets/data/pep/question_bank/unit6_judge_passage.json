@@ -14,7 +14,7 @@
       "level": 3,
       "difficulty": 4,
       "stem": {
-        "text": "Sarah: How old are you?\nBen: I'm eight years old.\nBen 几岁？"
+        "text": "Sarah: How old are you?\nWu Binbin: I'm eight years old.\nWu Binbin 几岁？"
       },
       "options": [
         {
@@ -57,7 +57,7 @@
       "level": 3,
       "difficulty": 4,
       "stem": {
-        "text": "Sarah: How many bananas?\nBen: Three.\n有几根香蕉？"
+        "text": "Sarah: How many bananas?\nWu Binbin: Three.\n有几根香蕉？"
       },
       "options": [
         {
@@ -141,7 +141,7 @@
       "level": 3,
       "difficulty": 4,
       "stem": {
-        "text": "Mum: It's seven o'clock.\nAmy: Happy birthday, Mum!\n现在几点？"
+        "text": "Mum: It's seven o'clock.\nChen Jie: Happy birthday, Mum!\n现在几点？"
       },
       "options": [
         {
@@ -183,7 +183,7 @@
       "level": 3,
       "difficulty": 4,
       "stem": {
-        "text": "Wu Binbin: Let's cut the cake!\nAmy: Yes! I like cake.\n他们要做什么？"
+        "text": "Wu Binbin: Let's cut the cake!\nChen Jie: Yes! I like cake.\n他们要做什么？"
       },
       "options": [
         {
@@ -225,7 +225,7 @@
       "level": 3,
       "difficulty": 4,
       "stem": {
-        "text": "Sarah: One, two, three, four, five.\nBen: Yes, five!\nAmy 数到了几？"
+        "text": "Sarah: One, two, three, four, five.\nWu Binbin: Yes, five!\nChen Jie 数到了几？"
       },
       "options": [
         {
@@ -267,7 +267,7 @@
       "level": 3,
       "difficulty": 4,
       "stem": {
-        "text": "Mike: I have six apples.\nAmy: I have nine apples.\n谁的苹果多？"
+        "text": "Mike: I have six apples.\nChen Jie: I have nine apples.\n谁的苹果多？"
       },
       "options": [
         {
