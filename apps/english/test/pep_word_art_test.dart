@@ -16,28 +16,28 @@ const _words = [
   'leg', 'pig', 'baby', 'tree', 'egg', 'hat', 'kite', //
   // pencil、eraser 已按 EN-T-329 删除
   'pen', 'ruler', 'bus', //
-  'face', 'hair', 'nose', 'apple', 'banana', 'orange', 'grape', //
+  'apple', 'banana', 'orange', 'grape', //
   'water', 'cake', //
   'flower', 'grass', 'red', 'yellow', 'blue', 'green', //
   'one', 'two', 'three', 'four', 'five', //
   'boy', 'girl', 'big', 'small', 'tall', 'long', //
   //
   'purple', 'white', 'black', 'pink', 'brown', //
-  'head', 'foot', 'duck', 'bear', 'mouse', //
+  'head', 'duck', 'bear', //
   'six', 'seven', 'eight', 'nine', 'ten', //
   'book', 'bag', //
-  'sun', 'moon', 'star', //
+  'sun', //
   'pet', 'animal', 'nest', 'sing', 'play', 'dig', //
   'fruit', //
   'friend', 'dad', //
-  'stand_up', 'sit_down', 'mum', 'miss', 'mr', 'buy', 'make', //
+  'stand_up', 'sit_down', 'mum', 'miss', 'mr', 'make', //
   'cute', //
-  'hello', 'goodbye', 'good_morning', 'happy_birthday', //
+  'hello', 'good_morning', 'happy_birthday', //
   'thank_you', 'look', 'yes', 'no', //
-  'good', 'bad', 'new', 'nice', 'like', 'want', 'name', //
-  'tomorrow', //
+  'good', 'bad', 'new', 'nice', 'like', 'name', //
+  //
   'hi', 'bye', 'he', 'they', 'you', 'use', 'my', 'have', //
-  'i', 'your', 'his', 'her', 'this', 'can', 'need', 'some', 'too', 'what', //
+  'i', 'your', 'his', 'this', 'can', 'need', 'some', 'too', 'what', //
   'am', 'is', 'it', 'a', 'and', 'ok', 'or', 'are', 'but', //
   'grandma', 'grandpa', 'me', 'that', 'family', //
   'for', 'has', //
