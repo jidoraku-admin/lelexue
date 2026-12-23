@@ -8,6 +8,9 @@ import 'package:flutter_test/flutter_test.dart';
 /// 缺口上限：已补齐，固定为 0。
 const int _gapCeiling = 0;
 
+/// content_ids 缺口上限（每点应≥1学＋≥2题）：当前 12 点待补，目标 0，只降不升。
+const int _contentGapCeiling = 12;
+
 void main() {
   final kpFile = File('../../docs/data/chemistry-g9a-kp-map.json');
   final kp = jsonDecode(kpFile.readAsStringSync()) as Map<String, dynamic>;
@@ -29,6 +32,55 @@ void main() {
       return !(p['learn'] == true && p['quiz'] == true);
     }).length;
     expect(gaps, equals(_gapCeiling));
+  });
+
+  test('content_ids 引用的学页与题真实存在；缺口不超过上限', () {
+    final qIds = <String>{};
+    final lq = jsonDecode(File('assets/rj/g9a/data/chemistry_lesson_questions.json')
+        .readAsStringSync()) as Map<String, dynamic>;
+    for (final q in lq['questions'] as List) {
+      qIds.add((q as Map<String, dynamic>)['id'] as String);
+    }
+    for (final f in Directory('assets/rj/g9a/data').listSync()) {
+      if (f is File && f.path.contains('_questions.json')) {
+        final j = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
+        for (final s in (j['sets'] as List? ?? const [])) {
+          for (final q in (s as Map<String, dynamic>)['questions'] as List) {
+            qIds.add((q as Map<String, dynamic>)['id'] as String);
+          }
+        }
+      }
+    }
+    final screens = <String, int>{};
+    for (final f in Directory('assets/rj/g9a/learn').listSync()) {
+      if (f is File && RegExp(r'unit0\d\.json$').hasMatch(f.path)) {
+        final j = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
+        for (final l in j['lessons'] as List) {
+          final m = l as Map<String, dynamic>;
+          screens[(m['lessonId'] as String).replaceFirst('chemistry.g9.v1.', '')] =
+              (m['screens'] as List).length;
+        }
+      }
+    }
+    var gaps = 0;
+    for (final k in kps) {
+      final ids = (k['content_ids'] as List).cast<String>();
+      var learn = 0, quiz = 0;
+      for (final id in ids) {
+        if (id.startsWith('quiz:')) {
+          expect(qIds.contains(id.substring(5)), isTrue, reason: '${k['id']} $id');
+          quiz++;
+        } else if (id.startsWith('learn:')) {
+          final parts = id.substring(6).split('#');
+          final n = screens[parts[0]];
+          expect(n != null && int.parse(parts[1]) < n, isTrue,
+              reason: '${k['id']} $id');
+          learn++;
+        }
+      }
+      if (learn < 1 || quiz < 2) gaps++;
+    }
+    expect(gaps, lessThanOrEqualTo(_contentGapCeiling));
   });
 
   final exps = (kp['experiments'] as List)
