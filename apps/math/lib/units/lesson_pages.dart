@@ -23,6 +23,7 @@ enum LessonStepKind {
   expr('运算顺序排一排'),
   fraction('分块拼分数'),
   angle('角卡拼搭'),
+  findAngle('生活里找角'),
   placeValue('数位竖式十换一');
 
   const LessonStepKind(this.label);
