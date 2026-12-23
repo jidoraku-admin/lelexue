@@ -62,6 +62,21 @@
    "physics.g8.v1.u06.i605",
    "physics.g8.v1.u06.i914",
    "physics.g8.v1.u06.i741"
+  ],
+  "2.5.4": [
+   "physics.g8.v1.u02.i909",
+   "ch02-sound-application#30",
+   "physics.g8.v1.u02.i910"
+  ],
+  "3.1.1": [
+   "physics.g8.v1.u03.i827",
+   "physics.g8.v1.u03.i828",
+   "physics.g8.v1.u03.i921"
+  ],
+  "3.5.4": [
+   "physics.g8.v1.u03.i910",
+   "physics.g8.v1.u03.i911",
+   "physics.g8.v1.u03.i922"
   ]
  }
 }
