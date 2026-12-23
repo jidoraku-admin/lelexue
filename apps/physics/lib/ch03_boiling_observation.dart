@@ -5,6 +5,8 @@
 
 import 'dart:convert';
 
+import 'package:lelexue_physics/data/option_shuffle.dart';
+
 /// 页面文案键（PH-IN-24：文案在数据文件 texts 中，缺键解析即报错）。
 const boilingTextKeys = [
   'title',
@@ -89,12 +91,7 @@ class BoilingObservation {
       pressureHint: m['pressureHint'] as String,
       questions: [
         for (final q in m['questions'] as List<dynamic>)
-          BoilingQuestion(
-            id: (q as Map<String, dynamic>)['id'] as String,
-            prompt: q['prompt'] as String,
-            options: List<String>.from(q['options'] as List<dynamic>),
-            correctIndex: q['correctIndex'] as int,
-          ),
+          _shuffledBoiling(q as Map<String, dynamic>),
       ],
     );
   }
@@ -173,4 +170,19 @@ class BoilingObservation {
   String conclusion(BoilingPrediction p) => isPredictionCorrect(p)
       ? text('conclusionRight')
       : text('conclusionWrong');
+}
+
+/// 选项排布（PH-IN-67）：按题 id 固定种子洗牌，答案下标随之重映射。
+BoilingQuestion _shuffledBoiling(Map<String, dynamic> q) {
+  final sh = shuffleOptions(
+    q['id'] as String,
+    List<String>.from(q['options'] as List<dynamic>),
+    q['correctIndex'] as int,
+  );
+  return BoilingQuestion(
+    id: q['id'] as String,
+    prompt: q['prompt'] as String,
+    options: sh.options,
+    correctIndex: sh.answer,
+  );
 }

@@ -6,6 +6,8 @@ import 'package:shared/game_kit/game_kit.dart';
 
 import 'ch05_lens_image_observation.dart';
 
+import 'package:lelexue_physics/data/option_shuffle.dart';
+
 class TelescopePart {
   const TelescopePart(this.id, this.kind, this.label, this.focal);
 
@@ -133,6 +135,10 @@ TelescopeData parseTelescopeData(String source) {
   final j = jsonDecode(source) as Map<String, dynamic>;
   final slotsJson = (j['slots'] as List).cast<Map<String, dynamic>>();
   final summary = j['summary'] as Map<String, dynamic>;
+  // 选项排布（PH-IN-67）：总结题按题干固定种子洗牌。
+  final sumSh = shuffleOptions(summary['q'] as String, [
+    for (final o in summary['options'] as List) o as String,
+  ], (summary['answer'] as num).toInt());
   final d = TelescopeData(
     id: j['id'] as String,
     title: j['title'] as String,
@@ -163,8 +169,8 @@ TelescopeData parseTelescopeData(String source) {
     gapOffsets: [for (final o in j['gapOffsets'] as List) (o as num).toInt()],
     predictOptions: [for (final o in j['predictOptions'] as List) o as String],
     summaryQuestion: summary['q'] as String,
-    summaryOptions: [for (final o in summary['options'] as List) o as String],
-    summaryAnswer: (summary['answer'] as num).toInt(),
+    summaryOptions: sumSh.options,
+    summaryAnswer: sumSh.answer,
     texts: {
       for (final e in (j['texts'] as Map<String, dynamic>).entries)
         e.key: e.value as String,
