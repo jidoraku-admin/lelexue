@@ -29,6 +29,7 @@ void main() {
           'u$n-a',
           'u$n-b',
           'u$n-c',
+          if (n == 2) 'u2-d',
         ]);
         for (final l in lessons) {
           expect((l['screens'] as List).length, inInclusiveRange(3, 6));

@@ -533,9 +533,25 @@
         "How do you do",
         "How are you"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "How do you do": [
+         "u2-d"
+        ],
+        "How are you": [
+         "u2-d"
+        ]
+       },
+       "practice": {
+        "How do you do": [
+         "english.g3.pep.u02.ch014",
+         "english.g3.pep.u02.ch013"
+        ],
+        "How are you": [
+         "english.g3.pep.u02.ch013",
+         "english.g3.pep.u02.ch014"
+        ]
+       },
+       "status": "covered"
       },
       {
        "id": "en.g3a.u02.a.letters-e-h",
@@ -732,12 +748,21 @@
        ],
        "study": {
         "家庭树": [
-         "u2-c"
+         "u2-c",
+         "u2-d"
+        ],
+        "Self-check": [
+         "u2-d"
         ]
        },
        "practice": {
         "家庭树": [
-         "english.g3.pep.u02.ch010"
+         "english.g3.pep.u02.ch010",
+         "english.g3.pep.u02.ch015"
+        ],
+        "Self-check": [
+         "english.g3.pep.u02.ch015",
+         "english.g3.pep.u02.ch016"
         ]
        },
        "status": "covered"
