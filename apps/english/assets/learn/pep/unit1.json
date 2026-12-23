@@ -106,7 +106,7 @@
         },
         {
           "type": "pattern",
-          "text": "chant 里有一问一答：Am I a good friend? 好朋友会 smile、listen、help、share，所以答 Yes, I am. 读一读：say 是“说”，I say Hello. 是我说你好；good 是“好的”，a good friend 是好朋友。",
+          "text": "chant 里有一问一答：Am I a good friend? 好朋友会 smile、listen、help、share，所以答 Yes, I am. 读一读：say 是“说”，I say Hello. 是我说你好；good 是“好的”，a good friend 是好朋友。还有 I am nice to my friends.（我对朋友很友好。）",
           "words": [
             "smile",
             "listen"
@@ -159,7 +159,7 @@
         },
         {
           "type": "pattern",
-          "text": "听指令做动作，指令很短：Wave your hand. 就是“挥挥手”。听到什么就做什么，做对了就赢。"
+          "text": "听指令做动作，指令很短：Wave your hand.（挥挥手）、Wave your arm.（挥挥手臂）、Point to your ear/mouth.（指耳朵/嘴巴）、Look into my eyes.（看着我的眼睛）。"
         },
         {
           "type": "check",
@@ -193,7 +193,8 @@
       "keyPoints": [
         "ear 耳朵，eye 眼睛，mouth 嘴。",
         "hand 手，arm 手臂。",
-        "Wave your hand. 是挥挥手。"
+        "Wave your hand. 是挥挥手。",
+        "Point to your ear. 指耳朵。"
       ]
     },
     {
