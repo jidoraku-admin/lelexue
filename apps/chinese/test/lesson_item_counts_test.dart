@@ -240,14 +240,16 @@ void main() {
     });
   });
 
-  test('接龙题的接龙字是所标课次的生字', () {
+  test('接龙题的接龙字是所标课次的生字，或本课词语表内词的共字（决定 0089）', () {
     for (var u = 1; u <= 8; u++) {
       for (final q in _list(chains[u]!['items'])) {
         final p = q['params'] as Map<String, dynamic>;
-        final key = (p['chain'] as Map)['startKey'];
+        final key = (p['chain'] as Map)['startKey'] as String;
+        final table = wordTable[p['lesson']] ?? const <String>{};
+        final sharedByTableWords = table.where((w) => w.contains(key)).length >= 2;
         expect(
-          lessonChars[p['lesson']],
-          contains(key),
+          lessonChars[p['lesson']]!.contains(key) || sharedByTableWords,
+          isTrue,
           reason: q['id'] as String,
         );
       }

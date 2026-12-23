@@ -86,29 +86,28 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「速」。起始词语「迅速」，哪些词语可以接上？"
+        "text": "接龙字是「眼」。起始词语「眨眼」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "速度"
+          "text": "战斗"
         },
         {
-          "text": "加速"
-        },
-        {
-          "text": "夺冠"
+          "text": "眼眶"
         },
         {
           "text": "医生"
         },
         {
-          "text": "血液"
+          "text": "迅速"
+        },
+        {
+          "text": "匆匆"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -116,24 +115,24 @@
         "lesson": 25,
         "chain": {
           "rule": "same-key",
-          "startWord": "迅速",
-          "startKey": "速",
+          "startWord": "眨眼",
+          "startKey": "眼",
           "keys": [
-            "速",
-            "速",
-            "夺",
+            "战",
+            "眼",
             "医",
-            "血"
+            "迅",
+            "匆"
           ]
         },
-        "hint": "看看哪些词语里也有「速」字。"
+        "hint": "看看哪些词语里也有「眼」字。"
       },
       "explanation": {
-        "text": "「速度」「加速」都含有「速」字，可以接在「迅速」后面。"
+        "text": "「眼眶」都含有「眼」字，可以接在「眨眼」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 8 单元 第 25 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册第 8 单元 第 25 课词语表（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -218,29 +217,28 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「励」。起始词语「鼓励」，哪些词语可以接上？"
+        "text": "接龙字是「难」。起始词语「难得」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "励志"
+          "text": "学期"
         },
         {
-          "text": "奖励"
+          "text": "难度"
         },
         {
-          "text": "授课"
+          "text": "努力"
         },
         {
-          "text": "耐心"
+          "text": "国家"
         },
         {
-          "text": "均匀"
+          "text": "考试"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -248,24 +246,24 @@
         "lesson": 24,
         "chain": {
           "rule": "same-key",
-          "startWord": "鼓励",
-          "startKey": "励",
+          "startWord": "难得",
+          "startKey": "难",
           "keys": [
-            "励",
-            "励",
-            "授",
-            "耐",
-            "均"
+            "学",
+            "难",
+            "努",
+            "国",
+            "考"
           ]
         },
-        "hint": "看看哪些词语里也有「励」字。"
+        "hint": "看看哪些词语里也有「难」字。"
       },
       "explanation": {
-        "text": "「励志」「奖励」都含有「励」字，可以接在「鼓励」后面。"
+        "text": "「难度」都含有「难」字，可以接在「难得」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 8 单元 第 24 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册第 8 单元 第 24 课词语表（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
