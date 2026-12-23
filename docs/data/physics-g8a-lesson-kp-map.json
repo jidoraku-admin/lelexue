@@ -9,10 +9,10 @@
     "points": 191,
     "main": 148,
     "ext": 43,
-    "covered": 178,
-    "gaps": 13,
+    "covered": 179,
+    "gaps": 12,
     "covered_main": 139,
-    "covered_ext": 39
+    "covered_ext": 40
   },
   "outOfScope": [
     {
@@ -105,7 +105,7 @@
                 "ch01-application#36",
                 "ch01-application#41"
               ],
-              "questionCount": 7
+              "questionCount": 6
             },
             {
               "ref": "1.1.3",
@@ -203,9 +203,9 @@
                 "physics.g8.v1.u01.i704",
                 "physics.g8.v1.u01.i898",
                 "physics.g8.v1.u01.i902",
-                "ch01-application#1"
+                "physics.g8.v1.u01.i904"
               ],
-              "questionCount": 51
+              "questionCount": 53
             },
             {
               "ref": "1.1.7",
@@ -221,13 +221,13 @@
               },
               "questions": [
                 "physics.g8.v1.u01.i205",
+                "physics.g8.v1.u01.i906",
                 "ch01-application#4",
                 "ch01-application#14",
                 "ch01-application#32",
-                "ch01-application#33",
-                "ch01-application#39"
+                "ch01-application#33"
               ],
-              "questionCount": 7
+              "questionCount": 8
             },
             {
               "ref": "1.1.8",
@@ -310,7 +310,7 @@
                 "physics.g8.v1.u01.i402",
                 "physics.g8.v1.u01.i403"
               ],
-              "questionCount": 7
+              "questionCount": 8
             },
             {
               "ref": "1.2.2",
@@ -386,7 +386,7 @@
                 "physics.g8.v1.u01.i401",
                 "physics.g8.v1.u01.i402"
               ],
-              "questionCount": 16
+              "questionCount": 17
             }
           ],
           "gaps": [],
@@ -447,7 +447,7 @@
                 "physics.g8.v1.u01.i201",
                 "physics.g8.v1.u01.i202"
               ],
-              "questionCount": 25
+              "questionCount": 27
             },
             {
               "ref": "1.3.3",
@@ -473,7 +473,7 @@
                 "physics.g8.v1.u01.i203",
                 "physics.g8.v1.u01.i204"
               ],
-              "questionCount": 17
+              "questionCount": 18
             },
             {
               "ref": "1.3.4",
@@ -568,7 +568,7 @@
                 "physics.g8.v1.u01.i202",
                 "physics.g8.v1.u01.i203"
               ],
-              "questionCount": 21
+              "questionCount": 24
             },
             {
               "ref": "1.3.9",
@@ -637,7 +637,7 @@
                 "physics.g8.v1.u01.i202",
                 "physics.g8.v1.u01.i203"
               ],
-              "questionCount": 19
+              "questionCount": 23
             },
             {
               "ref": "1.4.2",
@@ -655,10 +655,13 @@
                 ]
               },
               "questions": [
+                "physics.g8.v1.u01.i903",
+                "physics.g8.v1.u01.i904",
+                "physics.g8.v1.u01.i906",
                 "ch01-application#26",
                 "ch01-application#27"
               ],
-              "questionCount": 2,
+              "questionCount": 5,
               "kind": "extension"
             },
             {
@@ -712,19 +715,28 @@
                 "ch01-application#21"
               ],
               "questionCount": 7
-            }
-          ],
-          "gaps": [
+            },
             {
               "ref": "1.4.5",
               "name": "拓展实验：传感器测速；科学世界：超声波测距",
               "pages": "26–27",
               "pdfPages": "33–34",
-              "fixRow": "PH-IN-59",
-              "reason": "学页无对应内容",
-              "kind": "拓展"
+              "learn": {
+                "lessonId": "ch01-l4",
+                "keyPoints": [],
+                "screens": [
+                  2
+                ]
+              },
+              "questions": [
+                "physics.g8.v1.u01.i905",
+                "physics.g8.v1.u01.i906"
+              ],
+              "questionCount": 2,
+              "kind": "extension"
             }
           ],
+          "gaps": [],
           "extension": []
         }
       ]
@@ -1599,7 +1611,7 @@
               "pages": "54",
               "pdfPages": "61",
               "fixRow": "PH-IN-59",
-              "reason": "学页无对应内容",
+              "reason": "题不足 2 道（1）",
               "kind": "主线"
             }
           ],
@@ -1992,7 +2004,7 @@
                 "physics.g8.v1.u03.i710",
                 "physics.g8.v1.u03.i711"
               ],
-              "questionCount": 34
+              "questionCount": 35
             },
             {
               "ref": "3.2.8",
@@ -2184,7 +2196,7 @@
                 "physics.g8.v1.u03.i708",
                 "physics.g8.v1.u03.i711"
               ],
-              "questionCount": 30
+              "questionCount": 31
             },
             {
               "ref": "3.3.7",
@@ -2498,7 +2510,7 @@
                 "physics.g8.v1.u03.i710",
                 "physics.g8.v1.u03.i711"
               ],
-              "questionCount": 34
+              "questionCount": 35
             },
             {
               "ref": "3.4.5",
@@ -3064,12 +3076,12 @@
               "questions": [
                 "ch04-application#3",
                 "ch04-application#4",
+                "ch04-application#9",
                 "ch04-application#10",
                 "ch04-application#11",
-                "physics.g8.v1.u04.i705",
-                "physics.g8.v1.u04.i706"
+                "physics.g8.v1.u04.i705"
               ],
-              "questionCount": 16
+              "questionCount": 17
             },
             {
               "ref": "4.3.3",
@@ -4016,7 +4028,7 @@
                 "physics.g8.v1.u05.i714",
                 "physics.g8.v1.u05.i715"
               ],
-              "questionCount": 10
+              "questionCount": 11
             },
             {
               "ref": "5.4.5",
