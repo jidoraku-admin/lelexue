@@ -717,6 +717,15 @@
        "study": {
         "family": [
          "u2-c"
+        ],
+        "big": [
+         "u2-c"
+        ],
+        "small": [
+         "u2-c"
+        ],
+        "love each other": [
+         "u2-c"
         ]
        },
        "practice": {
@@ -727,6 +736,14 @@
         "family": [
          "english.g3.pep.u02.jp005",
          "english.g3.pep.u02.lc004"
+        ],
+        "small": [
+         "english.g3.pep.u02.ch017",
+         "english.g3.pep.u02.ch018"
+        ],
+        "love each other": [
+         "english.g3.pep.u02.ch019",
+         "english.g3.pep.u02.ch020"
         ]
        },
        "status": "covered"
