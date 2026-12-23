@@ -85,6 +85,15 @@ void main() {
   test('单元级条目：8 个单元都有语文要素，引用的学页与阅读题 id 真实存在', () {
     final ui = map['unitItems'] as Map<String, dynamic>;
     expect(ui.length, 8);
+    final afterClassIds = <String>{
+      for (final l
+          in (_json(
+                '$testVolumeDir/chinese-g3a-after-class-items.json',
+              )['lessons']
+              as List))
+        for (final i in ((l as Map)['items'] as List))
+          (i as Map)['id'] as String,
+    };
     for (var u = 1; u <= 8; u++) {
       final items = (ui['$u'] as List).cast<Map<String, dynamic>>();
       expect(items.first['kind'], '语文要素');
@@ -102,6 +111,15 @@ void main() {
         for (final id in (it['productIds'] as List).cast<String>()) {
           if (id.endsWith('#skill')) {
             expect(lids, contains(id.split('#').first), reason: id);
+          } else if (id.startsWith('garden.u')) {
+            expect(id, 'garden.u$u');
+            expect(
+              File('$testVolumeDir/chinese-garden-unit$u.json').existsSync(),
+              isTrue,
+              reason: id,
+            );
+          } else if (RegExp(r'^a\d+-\d+$').hasMatch(id)) {
+            expect(afterClassIds, contains(id), reason: id);
           } else {
             expect(rq, contains(id), reason: id);
           }
