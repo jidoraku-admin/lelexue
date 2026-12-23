@@ -784,6 +784,162 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.ch021",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "长颈鹿很高，可以说：It's ___.（giraffe 是长颈鹿）"
+   },
+   "options": [
+    {
+     "text": "tall"
+    },
+    {
+     "text": "small"
+    },
+    {
+     "text": "cute"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "tall 是高的，giraffe 长颈鹿很高。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（EN-T-335 U3 p33 Start to read）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.ch022",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "兔子跑得很快，可以说：It's ___."
+   },
+   "options": [
+    {
+     "text": "fast"
+    },
+    {
+     "text": "tall"
+    },
+    {
+     "text": "big"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "fast 是快的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（EN-T-335 U3 p33 Start to read）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.ch023",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "大象很大，可以说：It's ___."
+   },
+   "options": [
+    {
+     "text": "big"
+    },
+    {
+     "text": "small"
+    },
+    {
+     "text": "fast"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "big 是大的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（EN-T-335 U3 p33 Start to read）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.ch024",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小老鼠很小，可以说：It's ___.（small 是小的）"
+   },
+   "options": [
+    {
+     "text": "small"
+    },
+    {
+     "text": "big"
+    },
+    {
+     "text": "tall"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "small 是小的，和 big 相反。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（EN-T-335 U3 p33 Start to read）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
   }
  ]
 }
