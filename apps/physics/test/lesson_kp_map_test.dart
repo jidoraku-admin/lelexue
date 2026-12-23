@@ -1,6 +1,6 @@
 // PH-IN-45 / PH-IN-59 紧扣教材：每节教材知识点清单（docs/data/physics-g8a-lesson-kp-map.json）覆盖校验，合并门槛。
 // 口径（0085、0087）：逐点实测，不信自填字段。
-// 1) 6 章 28 节，章节号、课名与 catalog.json 一致，共 191 个知识点（主线 148、拓展 43）；
+// 1) 6 章 28 节，章节号、课名与 catalog.json 一致，共 192 个知识点（主线 148、拓展 44）；
 // 2) 已覆盖点：页码非空、PDF 页 = 书内页 + 7，学页有对应内容；主线至少 2 道题，拓展点（kind=extension）至少 1 道题，题 id 真实存在；
 // 3) 缺口与超纲项都写明对应 WBS 行；缺口数只许减少；
 // 4) 每节至少有一个已覆盖点；
@@ -53,7 +53,7 @@ void main() {
   final rowRe = RegExp(r'^PH-IN-\d+$');
   final chapters = map['chapters'] as List;
 
-  test('清单覆盖 6 章 28 节，章节号与课名与 catalog 一致，共 191 点', () {
+  test('清单覆盖 6 章 28 节，章节号与课名与 catalog 一致，共 192 点', () {
     final units = catalog['units'] as List;
     expect(chapters.length, units.length);
     var lessons = 0;
@@ -71,10 +71,10 @@ void main() {
       }
     }
     expect(lessons, 28);
-    expect(points, 191);
+    expect(points, 192);
     final c = map['counts'] as Map;
     expect(c['main'], 148);
-    expect(c['ext'], 43);
+    expect(c['ext'], 44);
   });
 
   test('已覆盖的主线点：页码双写，学页有内容，至少 2 道真实存在的题', () {
@@ -154,6 +154,35 @@ void main() {
             expect(v >= 1 && v <= 163, true, reason: '页码 $s 越界');
           }
         }
+      }
+    }
+  });
+
+  test('全部题库 id 全局唯一（boss 与 review 不再同名，PH-IN-66）', () {
+    final seen = <String, String>{};
+    for (final f in Directory('$_base/data').listSync().whereType<File>()) {
+      final name = f.path.split('/').last;
+      if (!RegExp(r'^ch0\d').hasMatch(name) || !name.endsWith('.json')) continue;
+      final d = _json(f.path);
+      if (d is! Map || d['items'] is! List) continue;
+      for (final q in d['items'] as List) {
+        if (q is! Map || q['stem'] == null) continue;
+        final id = q['id'] as String;
+        expect(seen.containsKey(id), false, reason: '题 id 重复：$id（${seen[id]} 与 $name）');
+        seen[id] = name;
+      }
+    }
+    expect(seen.isNotEmpty, true);
+  });
+
+  test('人工题表覆盖全部 191 个教材知识点，且题 id 真实存在', () {
+    final kp = _json('tool/kp_questions.json') as Map<String, dynamic>;
+    final pts = kp['points'] as Map<String, dynamic>;
+    expect(pts.length, 191);
+    final ids = _allQuestionIds();
+    for (final e in pts.entries) {
+      for (final q in e.value as List) {
+        expect(ids.contains(q), true, reason: '${e.key} 引用的题不存在：$q');
       }
     }
   });
