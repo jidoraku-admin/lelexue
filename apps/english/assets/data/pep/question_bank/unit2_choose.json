@@ -628,6 +628,162 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u02.ch017",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "small 的意思是？"
+   },
+   "options": [
+    {
+     "text": "小的"
+    },
+    {
+     "text": "大的"
+    },
+    {
+     "text": "高的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "small 是小的，small family 是小家庭。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u02.ch018",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "small family 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "小家庭"
+    },
+    {
+     "text": "大家庭"
+    },
+    {
+     "text": "新家庭"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "small 是小，family 是家庭。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u02.ch019",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "一家人互相关爱，可以说？"
+   },
+   "options": [
+    {
+     "text": "They love each other."
+    },
+    {
+     "text": "This is my family tree."
+    },
+    {
+     "text": "How do you do?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "They love each other. 的意思是他们彼此相爱。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u02.ch020",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "They love each other. 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "他们彼此相爱。"
+    },
+    {
+     "text": "他们是邻居。"
+    },
+    {
+     "text": "他们是同学。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "love each other 是彼此相爱。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }
