@@ -11,6 +11,7 @@ void main() {
         .map((l) => l.trim())
         .toSet();
     for (var i = 1; i <= 6; i++) {
+      if (i == 2) continue; // 002 含教材外 Goodbye，EN-T-358 已移除
       final n = i.toString().padLeft(3, '0');
       for (final kind in ['art', 'voice']) {
         final dir = 'assets/$kind/concept/$n/';
