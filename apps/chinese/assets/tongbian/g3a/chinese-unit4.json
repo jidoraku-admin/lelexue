@@ -458,7 +458,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 4 单元生字组成的词。 CH-98：另补第 4 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 4 单元生字组成的词。 CH-98：另补第 4 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补词语表词选词填空 25 题（id 以 sfw 开头），使第 11 课词语表词每词至少 2 道练。",
     "questions": [
       {
         "id": "sf1",
@@ -1108,6 +1108,281 @@
           "乏"
         ],
         "answerIndex": 2
+      },
+      {
+        "id": "sfw1",
+        "lesson": 11,
+        "sentence": "他把水装进___里，挂在腰间带着走。",
+        "options": [
+          "葫芦",
+          "衣服",
+          "条件"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw2",
+        "lesson": 11,
+        "sentence": "妈妈给我买了一件新___。",
+        "options": [
+          "指甲",
+          "衣服",
+          "科学"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw3",
+        "lesson": 11,
+        "sentence": "天冷了，要多穿___。",
+        "options": [
+          "神仙",
+          "得到",
+          "衣服"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw4",
+        "lesson": 11,
+        "sentence": "校长在会上发表了一份重要的___。",
+        "options": [
+          "声明",
+          "葫芦",
+          "最好"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw5",
+        "lesson": 11,
+        "sentence": "公司发出___，说明这次事故的原因。",
+        "options": [
+          "衣服",
+          "声明",
+          "让步"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw6",
+        "lesson": 11,
+        "sentence": "故事里的___能变出很多宝贝。",
+        "options": [
+          "指甲",
+          "要是",
+          "神仙"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw7",
+        "lesson": 11,
+        "sentence": "传说天上住着许多___。",
+        "options": [
+          "神仙",
+          "条件",
+          "所以"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw8",
+        "lesson": 11,
+        "sentence": "弟弟哭着不肯___，非要把玩具带走。",
+        "options": [
+          "得到",
+          "让步",
+          "声明"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw9",
+        "lesson": 11,
+        "sentence": "两个人都不肯___，争吵越来越凶。",
+        "options": [
+          "科学",
+          "衣服",
+          "让步"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw10",
+        "lesson": 11,
+        "sentence": "要想把花养好，需要阳光和水这两个___。",
+        "options": [
+          "条件",
+          "指甲",
+          "神仙"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw11",
+        "lesson": 11,
+        "sentence": "参加比赛的___是年满八岁。",
+        "options": [
+          "葫芦",
+          "条件",
+          "最好"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw12",
+        "lesson": 11,
+        "sentence": "该剪___了，不然会划伤别人。",
+        "options": [
+          "让步",
+          "条件",
+          "指甲"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw13",
+        "lesson": 11,
+        "sentence": "她的手指上留着长长的___。",
+        "options": [
+          "指甲",
+          "科学",
+          "所以"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw14",
+        "lesson": 11,
+        "sentence": "经过努力，他终于___了第一名。",
+        "options": [
+          "衣服",
+          "得到",
+          "普通"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw15",
+        "lesson": 11,
+        "sentence": "只有认真学习，才能___好成绩。",
+        "options": [
+          "声明",
+          "要是",
+          "得到"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw16",
+        "lesson": 11,
+        "sentence": "天下雨了，___我带了伞，没有被淋湿。",
+        "options": [
+          "所以",
+          "科学",
+          "可怜"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw17",
+        "lesson": 11,
+        "sentence": "他生病了，___今天没有来上学。",
+        "options": [
+          "神仙",
+          "所以",
+          "最好"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw18",
+        "lesson": 11,
+        "sentence": "___明天不下雨，我们就去公园。",
+        "options": [
+          "所以",
+          "葫芦",
+          "要是"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw19",
+        "lesson": 11,
+        "sentence": "___你有空，请来帮我一下。",
+        "options": [
+          "要是",
+          "条件",
+          "得到"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw20",
+        "lesson": 11,
+        "sentence": "考试前，___早点睡觉。",
+        "options": [
+          "声明",
+          "最好",
+          "指甲"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw21",
+        "lesson": 11,
+        "sentence": "这件事___问问老师，别自己乱猜。",
+        "options": [
+          "让步",
+          "衣服",
+          "最好"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw22",
+        "lesson": 11,
+        "sentence": "这是一件___的小事，没什么了不起。",
+        "options": [
+          "普通",
+          "科学",
+          "神仙"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw23",
+        "lesson": 11,
+        "sentence": "地上的小鸟受了伤，样子很___。",
+        "options": [
+          "条件",
+          "可怜",
+          "最好"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw24",
+        "lesson": 11,
+        "sentence": "我们要相信___，不要迷信。",
+        "options": [
+          "指甲",
+          "葫芦",
+          "科学"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw25",
+        "lesson": 11,
+        "sentence": "爱因斯坦是一位伟大的___家。",
+        "options": [
+          "科学",
+          "让步",
+          "所以"
+        ],
+        "answerIndex": 0
       }
     ]
   },
