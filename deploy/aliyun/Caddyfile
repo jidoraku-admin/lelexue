@@ -1,0 +1,57 @@
+# 正式环境反向代理（S-68-b，阿里云大陆 ECS）。依据 production-aliyun-mainland.md 第 3.2 节、0077。
+# 由 jidoraku02 的 Caddyfile 改来：去掉 auto_https off 与仅本机监听，改为公网 HTTPS，证书由 Caddy 自动申请。
+# 全部地址与密钥来自环境变量（0077 第 4 条），见 env.example；真实值不入仓库。
+#  - 只对外放行浏览器需要的接口（白名单），其余一律 404；管理接口、建账号接口不对外。
+#  - 身份服务要求服务密钥（ServiceKeyFilter）：由本代理以调用方 web-gateway 注入，密钥不进前端。
+#  - CORS 只允许 WEB_ORIGIN（前端域名）。
+#  - 后端服务只监听 127.0.0.1，公网只开本代理的 80/443（80 仅用于证书申请与跳转 HTTPS）。
+# 用阿里云证书代替自动申请：打开下面站点块里注释的 tls 行，指向 /etc/lelexue/tls 下的证书与私钥（见 README）。
+{
+	admin off
+}
+
+{$API_DOMAIN} {
+	# tls /etc/lelexue/tls/api.pem /etc/lelexue/tls/api.key
+
+	@preflight {
+		method OPTIONS
+		header Origin {$WEB_ORIGIN}
+	}
+	handle @preflight {
+		header Access-Control-Allow-Origin {$WEB_ORIGIN}
+		header Access-Control-Allow-Methods "GET, POST, OPTIONS"
+		header Access-Control-Allow-Headers "Content-Type, Authorization, X-Lelexue-Session-Token"
+		header Access-Control-Max-Age 600
+		header Vary Origin
+		respond 204
+	}
+
+	header {
+		Access-Control-Allow-Origin {$WEB_ORIGIN}
+		Vary Origin
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+
+	@identity path_regexp ^/api/identity/(login|sessions/(refresh|logout)|accounts/[A-Za-z0-9_-]{1,64}/(minor-state|playtime-config|entitlement|password))$
+	handle @identity {
+		reverse_proxy 127.0.0.1:{$IDENTITY_PORT} {
+			header_up X-Lelexue-Caller web-gateway
+			header_up X-Lelexue-Service-Key {$LELEXUE_SVC_KEY_WEB_GATEWAY}
+		}
+	}
+
+	@dataplatform path /api/data-platform/analytics/events /api/data-platform/referral/rewards /api/data-platform/mastery/events /api/data-platform/progress/sync /api/data-platform/progress/snapshots /api/data-platform/mastery/summary
+	handle @dataplatform {
+		reverse_proxy 127.0.0.1:{$DATA_PLATFORM_PORT}
+	}
+
+	handle /healthz {
+		respond "ok" 200
+	}
+
+	handle {
+		respond 404
+	}
+}
