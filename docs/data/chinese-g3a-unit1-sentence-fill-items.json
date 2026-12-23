@@ -2,7 +2,7 @@
   "_meta": {
     "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
     "subject": "chinese",
-    "unit": "第 1 单元（人教版三年级上册）句中选词，CH-11-b5",
+    "unit": "第 1 单元（统编版三年级上册）句中选词，CH-11-b5",
     "source": "由 chinese-unit1.json 的 stepSentenceFill 7 题逐题转换，句子、选项、答案不变；句中空缺保持「___」",
     "note": "原创题目，不含课文原文（0003）；status=draft，发布需真人审核记录（question-model §4）；知识点 k041–k047，一题一码；课次放 params"
   },
@@ -18,7 +18,7 @@
       "answer": { "kind": "choice", "index": 0 },
       "params": { "lesson": 2, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
       "explanation": { "text": "这里应选「湿润」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -33,7 +33,7 @@
       "answer": { "kind": "choice", "index": 2 },
       "params": { "lesson": 2, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
       "explanation": { "text": "这里应选「笛子」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -48,7 +48,7 @@
       "answer": { "kind": "choice", "index": 0 },
       "params": { "lesson": 2, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
       "explanation": { "text": "这里应选「荒凉」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -63,7 +63,7 @@
       "answer": { "kind": "choice", "index": 1 },
       "params": { "lesson": 2, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
       "explanation": { "text": "这里应选「假期」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -78,7 +78,7 @@
       "answer": { "kind": "choice", "index": 1 },
       "params": { "lesson": 2, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
       "explanation": { "text": "这里应选「轰隆」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -93,7 +93,7 @@
       "answer": { "kind": "choice", "index": 0 },
       "params": { "lesson": 2, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
       "explanation": { "text": "这里应选「手臂」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -108,7 +108,7 @@
       "answer": { "kind": "choice", "index": 2 },
       "params": { "lesson": 2, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
       "explanation": { "text": "这里应选「罚站」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -123,7 +123,7 @@
       "answer": { "kind": "choice", "index": 0 },
       "params": { "lesson": 1, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
       "explanation": { "text": "这里应选「山坡」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -138,7 +138,7 @@
       "answer": { "kind": "choice", "index": 1 },
       "params": { "lesson": 1, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
       "explanation": { "text": "这里应选「地球」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -153,7 +153,7 @@
       "answer": { "kind": "choice", "index": 2 },
       "params": { "lesson": 3, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
       "explanation": { "text": "这里应选「朗诵」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     },
@@ -168,7 +168,7 @@
       "answer": { "kind": "choice", "index": 1 },
       "params": { "lesson": 3, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
       "explanation": { "text": "这里应选「例如」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
     }
