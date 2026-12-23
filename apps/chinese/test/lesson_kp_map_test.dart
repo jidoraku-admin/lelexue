@@ -13,7 +13,8 @@ Map<String, dynamic> _json(String path) =>
 
 void main() {
   final map = _json('../../docs/data/chinese-g3a-lesson-kp-map.json');
-  final lessons = (map['lessons'] as Map<String, dynamic>).cast<String, Map<String, dynamic>>();
+  final lessons = (map['lessons'] as Map<String, dynamic>)
+      .cast<String, Map<String, dynamic>>();
 
   test('写字表共 250 字，识字表去掉蓝色多音字后覆盖 8 个单元', () {
     var write = 0;
@@ -36,7 +37,10 @@ void main() {
         final p = e['product'] as Map<String, dynamic>;
         expect(p['learnLessonId'], l['lessonId']);
         expect(p['charCards'], (l['charCards'] as Map).keys.join());
-        expect(p['dictationWriteChars'], ((l['writeChars'] as List?) ?? []).join());
+        expect(
+          p['dictationWriteChars'],
+          ((l['writeChars'] as List?) ?? []).join(),
+        );
       }
     }
   });
@@ -50,13 +54,30 @@ void main() {
       final wri = tb['xieziBiao'] as String;
       final cards = p['charCards'] as String;
       final dict = p['dictationWriteChars'] as String;
-      expect(g['shiziMissingCard'], rec.split('').where((c) => !cards.contains(c)).join(), reason: entry.key);
-      expect(g['dictationMissing'], wri.split('').where((c) => !dict.contains(c)).join(), reason: entry.key);
+      expect(
+        g['shiziMissingCard'],
+        rec.split('').where((c) => !cards.contains(c)).join(),
+        reason: entry.key,
+      );
+      expect(
+        g['dictationMissing'],
+        wri.split('').where((c) => !dict.contains(c)).join(),
+        reason: entry.key,
+      );
       if (int.tryParse(entry.key) != null) {
         // 识字加油站字卡挂在写字表归属课（第 8、12、22 课），后接园地的识字表字也算本课教材字（CH-95）。
         final garden = {'8': 'g3', '12': 'g4', '22': 'g7'}[entry.key];
-        final gardenChars = garden == null ? '' : (lessons[garden]!['textbook'] as Map)['shiziBiao'] as String;
-        expect(g['cardNotInTextbook'], cards.split('').where((c) => !(rec + wri + gardenChars).contains(c)).join(), reason: entry.key);
+        final gardenChars = garden == null
+            ? ''
+            : (lessons[garden]!['textbook'] as Map)['shiziBiao'] as String;
+        expect(
+          g['cardNotInTextbook'],
+          cards
+              .split('')
+              .where((c) => !(rec + wri + gardenChars).contains(c))
+              .join(),
+          reason: entry.key,
+        );
       }
     }
   });
@@ -69,9 +90,13 @@ void main() {
       expect(items.first['kind'], '语文要素');
       final unit = _json('$testVolumeDir/chinese-unit$u.json');
       final qs = (unit['stepD_reading'] as Map)['questions'] as List;
-      final rq = qs.map((q) => 'unit$u.stepD_reading.${(q as Map)['id']}').toSet();
+      final rq = qs
+          .map((q) => 'unit$u.stepD_reading.${(q as Map)['id']}')
+          .toSet();
       final learn = _json('$testVolumeDir/chinese-learn-unit$u.json');
-      final lids = (learn['lessons'] as List).map((l) => (l as Map)['lessonId']).toSet();
+      final lids = (learn['lessons'] as List)
+          .map((l) => (l as Map)['lessonId'])
+          .toSet();
       for (final it in items) {
         expect(['covered', 'partial', 'missing'], contains(it['status']));
         for (final id in (it['productIds'] as List).cast<String>()) {
@@ -90,19 +115,28 @@ void main() {
     for (var u = 1; u <= 8; u++) {
       final learn = _json('$testVolumeDir/chinese-learn-unit$u.json');
       for (final l in (learn['lessons'] as List).cast<Map<String, dynamic>>()) {
-        screens[l['lessonId'] as String] = {for (final s in (l['screens'] as List)) (s as Map)['type'] as String};
+        screens[l['lessonId'] as String] = {
+          for (final s in (l['screens'] as List)) (s as Map)['type'] as String,
+        };
       }
     }
     var total = 0;
     for (final e in lessons.entries) {
-      final items = (e.value['afterClassItems'] as List).cast<Map<String, dynamic>>();
+      final items = (e.value['afterClassItems'] as List)
+          .cast<Map<String, dynamic>>();
       final tb = e.value['textbook'] as Map<String, dynamic>;
-      if ((tb['afterClass'] as String).isNotEmpty) expect(items, isNotEmpty, reason: e.key);
+      if ((tb['afterClass'] as String).isNotEmpty) {
+        expect(items, isNotEmpty, reason: e.key);
+      }
       for (final it in items) {
         total++;
         expect(['covered', 'partial', 'missing'], contains(it['status']));
         final ids = (it['productIds'] as List).cast<String>();
-        expect(ids.isEmpty, it['status'] == 'missing', reason: '${e.key} ${it['textbook']}');
+        expect(
+          ids.isEmpty,
+          it['status'] == 'missing',
+          reason: '${e.key} ${it['textbook']}',
+        );
         for (final id in ids) {
           final parts = id.split('#');
           expect(screens[parts[0]], contains(parts[1]), reason: id);
@@ -113,7 +147,8 @@ void main() {
   });
 
   test('CH-93-a 错字已更正：缺口里不再有产品多出的错字', () {
-    String card(String k) => (lessons[k]!['gaps'] as Map)['cardNotInTextbook'] as String;
+    String card(String k) =>
+        (lessons[k]!['gaps'] as Map)['cardNotInTextbook'] as String;
     for (final k in ['8', '10', '12', '18', '22', '26']) {
       expect(card(k), '', reason: '第$k课');
     }

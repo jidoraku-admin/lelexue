@@ -7,11 +7,9 @@ import 'volume_paths.dart';
 
 /// CH-85：讲解数据校验（只验数据结构与覆盖，不含课本原文）。
 void main() {
-  final data =
-      jsonDecode(
-            File('$testVolumeDir/chinese-explain-clips.json').readAsStringSync(),
-          )
-          as Map<String, dynamic>;
+  final data = jsonDecode(
+    File('$testVolumeDir/chinese-explain-clips.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final clips = (data['clips'] as List).cast<Map<String, dynamic>>();
   final templates = (data['templates'] as List).cast<String>();
 
@@ -19,7 +17,11 @@ void main() {
     for (final c in clips) {
       final three = c['three'] as Map<String, dynamic>;
       for (final k in ['what', 'why', 'demo']) {
-        expect((three[k] as String).trim(), isNotEmpty, reason: '${c['id']} $k');
+        expect(
+          (three[k] as String).trim(),
+          isNotEmpty,
+          reason: '${c['id']} $k',
+        );
       }
       expect(templates, contains(c['template']), reason: '${c['id']}');
       expect((c['clip'] as Map)['maxSeconds'], lessThanOrEqualTo(60));
@@ -60,7 +62,10 @@ void main() {
   test('人物只用原创角色', () {
     const allowed = {'xiaoya', 'gugu', 'huahuajie', 'daqing-yeye'};
     for (final c in clips) {
-      expect(allowed.containsAll((c['characters'] as List).cast<String>()), true);
+      expect(
+        allowed.containsAll((c['characters'] as List).cast<String>()),
+        true,
+      );
     }
   });
 }

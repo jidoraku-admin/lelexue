@@ -42,19 +42,12 @@ void _big(WidgetTester t) {
 
 void main() {
   test('splitSentences：保留标点，按 。！？ 切分', () {
-    expect(splitSentences('春天来了。小草绿了！你看到花了吗？'), [
-      '春天来了。',
-      '小草绿了！',
-      '你看到花了吗？',
-    ]);
+    expect(splitSentences('春天来了。小草绿了！你看到花了吗？'), ['春天来了。', '小草绿了！', '你看到花了吗？']);
   });
 
   test('splitSentences：引号内标点不切，省略号不切，无结尾标点保留尾句', () {
     expect(splitSentences('他说：“真好！”我们走了。'), ['他说：“真好！”', '我们走了。']);
-    expect(splitSentences('他说：“你好。我来了。”然后走了。'), [
-      '他说：“你好。我来了。”',
-      '然后走了。',
-    ]);
+    expect(splitSentences('他说：“你好。我来了。”然后走了。'), ['他说：“你好。我来了。”', '然后走了。']);
     expect(splitSentences('等一等……再走。'), ['等一等……再走。']);
     expect(splitSentences('没有句号'), ['没有句号']);
     expect(splitSentences(''), isEmpty);
@@ -93,8 +86,9 @@ void main() {
   for (final n in [1, 2]) {
     test('unit$n 现有阅读数据：无 answerSentence 时回退选择题页面', () {
       final data = ChineseUnitData.fromJson(
-        jsonDecode(File('$testVolumeDir/chinese-unit$n.json').readAsStringSync())
-            as Map<String, dynamic>,
+        jsonDecode(
+          File('$testVolumeDir/chinese-unit$n.json').readAsStringSync(),
+        ) as Map<String, dynamic>,
       );
       if (data.reading.supportsCircle) return;
       final w = buildReadingPage(data: data.reading, onAnswer: (_) {});

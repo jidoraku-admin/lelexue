@@ -26,6 +26,8 @@ U = {
             ("nice-to-meet", "初次见面问候", "p4", "sentence", ["Nice to meet you"]),
             ("body-words", "身体部位词", "p5", "word", ["ear", "eye", "mouth", "hand", "arm"]),
             ("listen-do", "Listen and do 指令", "p5", "sentence", ["Listen!", "Smile!", "Bye"]),
+            ("listen-do-cmds", "Listen and do 其余指令（眼、耳、口、手臂）", "p5", "sentence",
+             ["Look into my eyes", "Point to your ear", "Point to your mouth", "Wave your arm"]),
             ("letters-a-d", "Letters and sounds Aa–Dd", "p6", "phonics", ["Aa", "Bb", "Cc", "Dd"]),
         ]),
         ("B", "How can we be a good friend?", [
@@ -133,6 +135,8 @@ U = {
              ["What colours do you like", "I like red and pink", "I like pink"]),
             ("colour-words-b", "pink、orange、red、white、black、colour、draw、some", "p55-56", "word",
              ["pink", "orange", "red", "white", "black", "colour", "draw", "some"]),
+            ("listen-do", "Listen and do：Black, black, sit down 类动作指令", "p56", "sentence",
+             ["sit down", "stand up"]),
             ("start-to-read", "Start to read：颜色含义与混色", "p57", "reading",
              ["No!", "Go!", "Be careful"]),
         ]),
@@ -157,6 +161,9 @@ U = {
              ["yuan", "Here you are"]),
             ("numbers-6-10", "six、seven、eight、nine、ten", "p68", "word",
              ["six", "seven", "eight", "nine", "ten"]),
+            ("chant-body", "Listen and chant：数身体部位与动物腿数", "p68", "sentence",
+             ["Listen and chant", "legs"]),
+            ("odd-even", "odd / even 单双数分组", "p69", "word", ["odd", "even"]),
             ("start-to-read", "Start to read：o'clock、Happy birthday、cut、eat、cake", "p69", "word",
              ["o'clock", "Happy birthday", "cut", "eat", "cake"]),
         ]),
@@ -202,6 +209,22 @@ def bank_texts(u):
     return out
 
 
+def extras(u, kind, terms):
+    """字母页/Reading time 专用数据（letters.json、reading_time.json）的判定：
+    返回 (词句全有学, 练习题数)。"""
+    base = os.path.join(ASSETS, "learn/pep")
+    if kind == "phonics":
+        for pg in json.load(open(os.path.join(base, "letters.json")))["pages"]:
+            if pg["unit"] == "Unit %d" % u:
+                have = {l["upper"] + l["lower"] for l in pg["letters"]}
+                return all(t in have for t in terms), len(pg.get("listenFirstSound", []))
+    if kind == "reading":
+        for ps in json.load(open(os.path.join(base, "reading_time.json")))["passages"]:
+            if ps["unit"] == "Unit %d" % u:
+                return bool(ps["sentences"]), len(ps.get("questions", []))
+    return None
+
+
 def main():
     units = []
     for u, (title, bq, parts) in U.items():
@@ -212,18 +235,27 @@ def main():
             pts = []
             for pid, name, pages, kind, terms in items:
                 study, prac = {}, {}
+                Q_ALL = {}
                 for t in terms:
                     s = [k for k, v in L.items() if hit(t, v)]
                     q = [k for k, v in Q.items() if hit(t, v)]
                     if s:
                         study[t] = s
+                    Q_ALL[t] = q
                     if q:
                         prac[t] = q[:3]
+                ex = extras(u, kind, terms) if kind in ("phonics", "reading") else None
+                if ex:
+                    ok = ex[0] and ex[1] >= 2
+                else:
+                    # 0085/0087 严格口径：每个词句各至少 1 处学，整点至少 2 道练
+                    ok = len(study) == len(terms) and len(
+                        {q for t in terms for q in Q_ALL.get(t, [])}) >= 2
                 pts.append({
                     "id": "en.g3a.u%02d.%s.%s" % (u, part.lower(), pid),
                     "name": name, "pages": pages, "kind": kind, "terms": terms,
                     "study": study, "practice": prac,
-                    "status": "covered" if study and prac else "gap",
+                    "status": "covered" if ok else "gap",
                 })
             out_parts.append({"part": part, "title": ptitle, "points": pts})
         allterms = " | ".join(t for _, _, items in parts for it in items for t in it[4])

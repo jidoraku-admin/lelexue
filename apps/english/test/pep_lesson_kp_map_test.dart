@@ -8,30 +8,35 @@ import 'package:flutter_test/flutter_test.dart';
 /// 清单：docs/data/english-pep-g3a-lesson-kp-map.json（知识点→页码→关键词）。
 /// 规则：
 /// 1. 清单结构完整（单元、板块、页码、关键词）；
-/// 2. 每个知识点要有学页与练习各一处，否则必须登记在 [knownGaps]（待 EN-T-329～335 补齐）；
+/// 2. 严格口径（0085/0087）：每个词句各至少 1 处学、整点至少 2 道练（字母页、Reading time
+///    按 letters.json / reading_time.json：字母全在、听首音或题目至少 2 道），否则必须登记在 [knownGaps]（待 EN-T-329～335 补齐）；
 ///    已补齐的缺口仍留在清单里会报错，逼着删除，清单只减不增；
 /// 3. 单元词表里不在本单元教材知识点内的词，必须登记在 [knownOutOfScope]（待删除）；
 ///    新增超纲词会立即报错。
 void main() {
   // 待补缺口（单元.板块.知识点）。补齐后从这里删除。
   const knownGaps = <String>{
-    'en.g3a.u01.a.letters-a-d',
-    'en.g3a.u01.r.reading',
-    'en.g3a.u02.a.letters-e-h',
+    'en.g3a.u01.a.listen-do',
+    'en.g3a.u01.a.listen-do-cmds',
+    'en.g3a.u02.a.family-words-a',
     'en.g3a.u02.b.i-have',
-    'en.g3a.u02.r.reading',
-    'en.g3a.u03.a.letters-i-l',
-    'en.g3a.u03.r.reading',
-    'en.g3a.u04.a.letters-m-p',
-    'en.g3a.u04.r.reading',
-    'en.g3a.u05.a.letters-q-u',
-    'en.g3a.u05.r.reading',
-    'en.g3a.u06.a.letters-v-z',
-    'en.g3a.u06.r.reading',
+    'en.g3a.u02.b.is-this-your',
+    'en.g3a.u03.b.start-to-read',
+    'en.g3a.u03.b.wild-words',
+    'en.g3a.u04.a.do-you-like',
+    'en.g3a.u04.b.plant-words',
+    'en.g3a.u04.b.start-to-read',
+    'en.g3a.u04.b.we-can-help',
+    'en.g3a.u05.a.what-colour',
+    'en.g3a.u05.b.colour-words-b',
+    'en.g3a.u05.b.colours-you-like',
+    'en.g3a.u05.b.listen-do',
+    'en.g3a.u06.a.how-old',
+    'en.g3a.u06.b.chant-body',
+    'en.g3a.u06.b.odd-even',
   };
   // 已知超纲词（单元序号 -> 词）。EN-T-329/331 删除后从这里删除。
-  const knownOutOfScope = <int, Set<String>>{
-  };
+  const knownOutOfScope = <int, Set<String>>{};
 
   Map<String, dynamic> readJson(String path) =>
       jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
@@ -67,6 +72,34 @@ void main() {
       }
     }
     return out;
+  }
+
+  // 字母页与 Reading time 专用数据：(词句全有学, 练习题数)。
+  (bool, int) extras(int u, String kind, List<String> terms) {
+    if (kind == 'phonics') {
+      final d = readJson('assets/learn/pep/letters.json');
+      for (final pg in (d['pages'] as List).cast<Map<String, dynamic>>()) {
+        if (pg['unit'] != 'Unit $u') continue;
+        final have = {
+          for (final l in (pg['letters'] as List).cast<Map>())
+            '${l['upper']}${l['lower']}',
+        };
+        return (
+          terms.every(have.contains),
+          (pg['listenFirstSound'] as List? ?? const []).length,
+        );
+      }
+    } else {
+      final d = readJson('assets/learn/pep/reading_time.json');
+      for (final ps in (d['passages'] as List).cast<Map<String, dynamic>>()) {
+        if (ps['unit'] != 'Unit $u') continue;
+        return (
+          (ps['sentences'] as List).isNotEmpty,
+          (ps['questions'] as List? ?? const []).length,
+        );
+      }
+    }
+    return (false, 0);
   }
 
   test('清单结构：六个单元，Unit 3 名称为 Our animal friends，页码与关键词齐全', () {
@@ -127,8 +160,22 @@ void main() {
       for (final part in (units[i]['parts'] as List).cast<Map>()) {
         for (final p in (part['points'] as List).cast<Map>()) {
           final terms = (p['terms'] as List).cast<String>();
-          final study = terms.any((t) => learn.values.any((v) => hit(t, v)));
-          final prac = terms.any((t) => bank.values.any((v) => hit(t, v)));
+          final kind = p['kind'] as String;
+          final bool study;
+          final bool prac;
+          if (kind == 'phonics' || kind == 'reading') {
+            final ex = extras(u, kind, terms);
+            study = ex.$1;
+            prac = ex.$2 >= 2;
+          } else {
+            study = terms.every((t) => learn.values.any((v) => hit(t, v)));
+            final qs = <String>{
+              for (final t in terms)
+                for (final e in bank.entries)
+                  if (hit(t, e.value)) e.key,
+            };
+            prac = qs.length >= 2;
+          }
           final id = p['id'] as String;
           if (!(study && prac)) actualGaps.add(id);
           expect(

@@ -3,7 +3,8 @@
 // 无计时、无分数；拼错提示「再想想它和什么有关」，错两次高亮正确项。
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show ChoiceState, ChoiceTile, LessonScaffold, LxButton, LxColors;
+import 'package:shared/widgets/widgets.dart'
+    show ChoiceState, ChoiceTile, LessonScaffold, LxButton, LxColors;
 
 import '../domain/lesson_learn.dart';
 import '../domain/workshop_bridge_session.dart';
