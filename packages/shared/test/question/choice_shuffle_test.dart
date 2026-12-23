@@ -80,4 +80,20 @@ void main() {
             questionId: 'a', options: opts(4), answerIndexes: []),
         throwsArgumentError);
   });
+
+  test('固定输入对应固定顺序（各端含 Web 一致）', () {
+    const cases = {
+      'q-1': [2, 0, 1, 3],
+      'math-3.1.2-07': [1, 2, 0, 3],
+      '语文-阅读-12': [0, 1, 3, 2],
+    };
+    cases.forEach((id, expected) {
+      final r = shuffleChoiceOptions(
+        questionId: id,
+        options: opts(4),
+        answerIndexes: [0],
+      );
+      expect(r.order, expected, reason: id);
+    });
+  });
 }

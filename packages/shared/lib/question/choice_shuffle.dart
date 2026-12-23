@@ -26,11 +26,22 @@ class ChoiceShuffleResult {
   int get answerIndex => answerIndexes.first;
 }
 
+/// 32 位无符号乘法。拆成高低 16 位，每步乘积小于 2^48，
+/// 在 Web（dart2js，int 为 double，2^53 以上丢精度）与原生上结果一致。
+int _mul32(int a, int b) {
+  final ah = (a >> 16) & 0xffff;
+  final al = a & 0xffff;
+  final bh = (b >> 16) & 0xffff;
+  final bl = b & 0xffff;
+  final high = (ah * bl + al * bh) & 0xffff;
+  return ((high << 16) + al * bl) & 0xffffffff;
+}
+
 int _fnv1a(String s) {
   var h = 0x811c9dc5;
   for (final c in s.codeUnits) {
     h ^= c;
-    h = (h * 0x01000193) & 0xffffffff;
+    h = _mul32(h, 0x01000193);
   }
   return h;
 }
@@ -69,12 +80,12 @@ ChoiceShuffleResult shuffleChoiceOptions({
   final shuffled = List<int>.of(movable);
 
   // splitmix32 风格生成器，种子来自题 id（+salt）。
-  var state = (_fnv1a(questionId) ^ (salt * 0x9e3779b1)) & 0xffffffff;
+  var state = (_fnv1a(questionId) ^ _mul32(salt & 0xffffffff, 0x9e3779b1)) & 0xffffffff;
   int next() {
     state = (state + 0x9e3779b9) & 0xffffffff;
     var z = state;
-    z = ((z ^ (z >> 16)) * 0x85ebca6b) & 0xffffffff;
-    z = ((z ^ (z >> 13)) * 0xc2b2ae35) & 0xffffffff;
+    z = _mul32(z ^ (z >> 16), 0x85ebca6b);
+    z = _mul32(z ^ (z >> 13), 0xc2b2ae35);
     return (z ^ (z >> 16)) & 0xffffffff;
   }
 
