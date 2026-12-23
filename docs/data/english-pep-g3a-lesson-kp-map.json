@@ -138,7 +138,7 @@
          "english.g3.pep.u01.ch019"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       },
       {
        "id": "en.g3a.u01.a.listen-do",
@@ -164,7 +164,22 @@
          "english.g3.pep.u01.ch004"
         ]
        },
-       "status": "covered"
+       "status": "gap"
+      },
+      {
+       "id": "en.g3a.u01.a.listen-do-cmds",
+       "name": "Listen and do 其余指令（眼、耳、口、手臂）",
+       "pages": "p5",
+       "kind": "sentence",
+       "terms": [
+        "Look into my eyes",
+        "Point to your ear",
+        "Point to your mouth",
+        "Wave your arm"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
       },
       {
        "id": "en.g3a.u01.a.letters-a-d",
@@ -179,7 +194,7 @@
        ],
        "study": {},
        "practice": {},
-       "status": "gap"
+       "status": "covered"
       }
      ]
     },
@@ -377,7 +392,7 @@
        ],
        "study": {},
        "practice": {},
-       "status": "gap"
+       "status": "covered"
       }
      ]
     }
@@ -529,7 +544,7 @@
          "english.g3.pep.u02.ch003"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       },
       {
        "id": "en.g3a.u02.a.greet-chant",
@@ -572,7 +587,7 @@
        ],
        "study": {},
        "practice": {},
-       "status": "gap"
+       "status": "covered"
       }
      ]
     },
@@ -628,7 +643,7 @@
          "english.g3.pep.u02.ch007"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       },
       {
        "id": "en.g3a.u02.b.family-words-b",
@@ -815,14 +830,12 @@
        ],
        "study": {},
        "practice": {},
-       "status": "gap"
+       "status": "covered"
       }
      ]
     }
    ],
-   "productWordsNotInTextbookPoints": [
-    "friend"
-   ]
+   "productWordsNotInTextbookPoints": []
   },
   {
    "unit": "Unit 3",
@@ -1020,7 +1033,8 @@
        },
        "practice": {
         "run": [
-         "english.g3.pep.u03.cd007"
+         "english.g3.pep.u03.cd007",
+         "english.g3.pep.u03.lc014"
         ],
         "sleep": [
          "english.g3.pep.u03.cd007",
@@ -1037,8 +1051,7 @@
         ],
         "swim": [
          "english.g3.pep.u03.ch015",
-         "english.g3.pep.u03.jp007",
-         "english.g3.pep.u03.lc014"
+         "english.g3.pep.u03.jp007"
         ]
        },
        "status": "covered"
@@ -1056,7 +1069,7 @@
        ],
        "study": {},
        "practice": {},
-       "status": "gap"
+       "status": "covered"
       }
      ]
     },
@@ -1197,7 +1210,7 @@
          "english.g3.pep.u03.ch017"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       },
       {
        "id": "en.g3a.u03.b.its-a-an",
@@ -1290,7 +1303,7 @@
          "english.g3.pep.u03.ch024"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       }
      ]
     },
@@ -1343,7 +1356,7 @@
        ],
        "study": {},
        "practice": {},
-       "status": "gap"
+       "status": "covered"
       }
      ]
     }
@@ -1404,7 +1417,7 @@
          "english.g3.pep.u04.ch005"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       },
       {
        "id": "en.g3a.u04.a.fruit-words",
@@ -1491,7 +1504,7 @@
        ],
        "study": {},
        "practice": {},
-       "status": "gap"
+       "status": "covered"
       }
      ]
     },
@@ -1533,7 +1546,7 @@
          "english.g3.pep.u04.cd003"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       },
       {
        "id": "en.g3a.u04.b.plant-words",
@@ -1616,7 +1629,7 @@
          "english.g3.pep.u04.ch009"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       },
       {
        "id": "en.g3a.u04.b.plants-need",
@@ -1706,7 +1719,7 @@
        ],
        "study": {},
        "practice": {},
-       "status": "gap"
+       "status": "covered"
       }
      ]
     }
@@ -1753,7 +1766,7 @@
          "english.g3.pep.u05.ch010"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       },
       {
        "id": "en.g3a.u05.a.mix-colours",
@@ -1793,8 +1806,12 @@
         "sea"
        ],
        "study": {
+        "green": [
+         "u5-b"
+        ],
         "blue": [
          "u5-a",
+         "u5-b",
          "u5-c",
          "u5-d"
         ],
@@ -1807,6 +1824,7 @@
          "u5-b"
         ],
         "yellow": [
+         "u5-b",
          "u5-d"
         ],
         "duck": [
@@ -1821,7 +1839,9 @@
        },
        "practice": {
         "green": [
-         "english.g3.pep.u05.ch024"
+         "english.g3.pep.u05.ch024",
+         "english.g3.pep.u05.ch026",
+         "english.g3.pep.u05.ch027"
         ],
         "blue": [
          "english.g3.pep.u05.ch003",
@@ -1839,7 +1859,9 @@
          "english.g3.pep.u05.cd003"
         ],
         "yellow": [
-         "english.g3.pep.u05.ch023"
+         "english.g3.pep.u05.ch023",
+         "english.g3.pep.u05.ch027",
+         "english.g3.pep.u05.ch029"
         ],
         "duck": [
          "english.g3.pep.u05.ch019",
@@ -1873,7 +1895,7 @@
        ],
        "study": {},
        "practice": {},
-       "status": "gap"
+       "status": "covered"
       }
      ]
     },
@@ -1904,7 +1926,7 @@
          "english.g3.pep.u05.jp003"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       },
       {
        "id": "en.g3a.u05.b.colour-words-b",
@@ -1929,10 +1951,12 @@
         ],
         "orange": [
          "u5-a",
+         "u5-b",
          "u5-c"
         ],
         "red": [
          "u5-a",
+         "u5-b",
          "u5-d"
         ],
         "white": [
@@ -1983,7 +2007,30 @@
          "english.g3.pep.u05.ch005"
         ]
        },
-       "status": "covered"
+       "status": "gap"
+      },
+      {
+       "id": "en.g3a.u05.b.listen-do",
+       "name": "Listen and do：Black, black, sit down 类动作指令",
+       "pages": "p56",
+       "kind": "sentence",
+       "terms": [
+        "sit down",
+        "stand up"
+       ],
+       "study": {
+        "sit down": [
+         "u5-b"
+        ]
+       },
+       "practice": {
+        "sit down": [
+         "english.g3.pep.u05.ch015",
+         "english.g3.pep.u05.jp005",
+         "english.g3.pep.u05.lc010"
+        ]
+       },
+       "status": "gap"
       },
       {
        "id": "en.g3a.u05.b.start-to-read",
@@ -1996,14 +2043,31 @@
         "Be careful"
        ],
        "study": {
-        "No!": ["u5-b"],
-        "Go!": ["u5-b"],
-        "Be careful": ["u5-b"]
+        "No!": [
+         "u5-b"
+        ],
+        "Go!": [
+         "u5-b"
+        ],
+        "Be careful": [
+         "u5-b"
+        ]
        },
        "practice": {
-        "Go!": ["english.g3.pep.u05.ch026"],
-        "No!": ["english.g3.pep.u05.ch028"],
-        "Be careful": ["english.g3.pep.u05.ch029"]
+        "No!": [
+         "english.g3.pep.u05.ch026",
+         "english.g3.pep.u05.ch028",
+         "english.g3.pep.u05.ch029"
+        ],
+        "Go!": [
+         "english.g3.pep.u05.ch026",
+         "english.g3.pep.u05.ch028",
+         "english.g3.pep.u05.ch029"
+        ],
+        "Be careful": [
+         "english.g3.pep.u05.ch026",
+         "english.g3.pep.u05.ch029"
+        ]
        },
        "status": "covered"
       }
@@ -2058,7 +2122,7 @@
        ],
        "study": {},
        "practice": {},
-       "status": "gap"
+       "status": "covered"
       }
      ]
     }
@@ -2088,12 +2152,14 @@
        "study": {
         "How old are you": [
          "u6-a",
-         "u6-c"
+         "u6-c",
+         "u6-d"
         ],
         "years old": [
          "u6-a",
          "u6-b",
-         "u6-c"
+         "u6-c",
+         "u6-d"
         ]
        },
        "practice": {
@@ -2108,7 +2174,7 @@
          "english.g3.pep.u06.ch006"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       },
       {
        "id": "en.g3a.u06.a.numbers-1-5",
@@ -2186,7 +2252,7 @@
        ],
        "study": {},
        "practice": {},
-       "status": "gap"
+       "status": "covered"
       }
      ]
     },
@@ -2233,7 +2299,8 @@
         ],
         "Here you are": [
          "u6-b",
-         "u6-c"
+         "u6-c",
+         "u6-d"
         ]
        },
        "practice": {
@@ -2264,11 +2331,13 @@
        ],
        "study": {
         "six": [
-         "u6-b"
+         "u6-b",
+         "u6-d"
         ],
         "seven": [
          "u6-b",
-         "u6-c"
+         "u6-c",
+         "u6-d"
         ],
         "eight": [
          "u6-b"
@@ -2283,8 +2352,8 @@
        "practice": {
         "six": [
          "english.g3.pep.u06.ch010",
-         "english.g3.pep.u06.cd002",
-         "english.g3.pep.u06.jp007"
+         "english.g3.pep.u06.ch024",
+         "english.g3.pep.u06.cd002"
         ],
         "seven": [
          "english.g3.pep.u06.ch008",
@@ -2310,6 +2379,32 @@
        "status": "covered"
       },
       {
+       "id": "en.g3a.u06.b.chant-body",
+       "name": "Listen and chant：数身体部位与动物腿数",
+       "pages": "p68",
+       "kind": "sentence",
+       "terms": [
+        "Listen and chant",
+        "legs"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      },
+      {
+       "id": "en.g3a.u06.b.odd-even",
+       "name": "odd / even 单双数分组",
+       "pages": "p69",
+       "kind": "word",
+       "terms": [
+        "odd",
+        "even"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      },
+      {
        "id": "en.g3a.u06.b.start-to-read",
        "name": "Start to read：o'clock、Happy birthday、cut、eat、cake",
        "pages": "p69",
@@ -2324,11 +2419,13 @@
        "study": {
         "o'clock": [
          "u6-a",
-         "u6-c"
+         "u6-c",
+         "u6-d"
         ],
         "Happy birthday": [
          "u6-b",
-         "u6-c"
+         "u6-c",
+         "u6-d"
         ],
         "cut": [
          "u6-c"
@@ -2337,7 +2434,8 @@
          "u6-c"
         ],
         "cake": [
-         "u6-c"
+         "u6-c",
+         "u6-d"
         ]
        },
        "practice": {
@@ -2418,7 +2516,7 @@
        ],
        "study": {},
        "practice": {},
-       "status": "gap"
+       "status": "covered"
       }
      ]
     }
