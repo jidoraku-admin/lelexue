@@ -11,10 +11,12 @@ import 'volume_paths.dart';
 /// 单元数据里的每个字都必须在教材字表里，防止再出现 解/呜/晴 之类错字。
 void main() {
   const dir = '$testDocsDataDir/chinese-$defaultChineseVolume';
-  final units = jsonDecode(File('$dir-unit-chars.json').readAsStringSync())
-      as Map<String, dynamic>;
-  final lists = jsonDecode(File('$dir-char-lists.json').readAsStringSync())
-      as Map<String, dynamic>;
+  final units = jsonDecode(
+    File('$dir-unit-chars.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
+  final lists = jsonDecode(
+    File('$dir-char-lists.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final shizi = (lists['shiziBiao_p109_p111'] as String).split('').toSet();
   final xiezi = (lists['xiezibiao_p112_p113'] as String).split('').toSet();
   final header = <String>{};
@@ -36,8 +38,11 @@ void main() {
 
   test('已更正的 11 个字在教材字表里', () {
     for (final good in '孵吗睛嚼舍贞笋侦毅睬威'.split('')) {
-      expect(shizi.contains(good) || xiezi.contains(good), isTrue,
-          reason: good);
+      expect(
+        shizi.contains(good) || xiezi.contains(good),
+        isTrue,
+        reason: good,
+      );
     }
   });
 }
