@@ -1,7 +1,7 @@
 {
   "source": "写字表 P112–113（docs/data/chinese-g3a-char-lists.json）按课归属；字形更正见 CH-93。只记字，不记教材原文（0003）。",
   "total": 250,
-  "inDictation": 200,
+  "inDictation": 229,
   "lessons": {
     "1": {
       "writeChars": "坡球招呼飘扬读热闹粗壮洁",
@@ -110,8 +110,8 @@
     },
     "22": {
       "writeChars": "虾昆仅序荣枯姿态刺梨部奥秘螺螃蟹鲤鲫鲨",
-      "dictationNow": "序姿奥",
-      "missingCards": "虾昆仅荣枯态刺梨部秘螺螃蟹鲤鲫鲨"
+      "dictationNow": "虾昆仅序荣枯姿态刺梨部奥秘",
+      "missingCards": "螺螃蟹鲤鲫鲨"
     },
     "23": {
       "writeChars": "司登跌皆弃持击",
@@ -120,13 +120,13 @@
     },
     "24": {
       "writeChars": "念差考试均退努单留度奋",
-      "dictationNow": "差均",
-      "missingCards": "念考试退努单留度奋"
+      "dictationNow": "念差考试均退努单留度奋",
+      "missingCards": ""
     },
     "25": {
       "writeChars": "棒伤陆血取盘匆医迅速夺秒睁眨瞪瞅怒眶呆睹",
-      "dictationNow": "棒伤陆血取盘匆医迅速",
-      "missingCards": "夺秒睁眨瞪瞅怒眶呆睹"
+      "dictationNow": "棒伤陆血取盘匆医迅速夺秒睁眨瞪瞅怒眶呆睹",
+      "missingCards": ""
     },
     "26": {
       "writeChars": "",

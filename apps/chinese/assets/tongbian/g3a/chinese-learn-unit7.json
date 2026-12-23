@@ -7536,12 +7536,141 @@
        ]
       ]
      ]
+    },
+    "虾": {
+     "pinyin": "xiā",
+     "radical": "虫",
+     "radicalName": "虫字旁",
+     "strokeCount": 9,
+     "structure": "左右",
+     "meaning": "生活在水里的小动物",
+     "words": [
+      "鱼虾",
+      "虾米"
+     ]
+    },
+    "昆": {
+     "pinyin": "kūn",
+     "radical": "日",
+     "radicalName": "日字头",
+     "strokeCount": 8,
+     "structure": "上下",
+     "meaning": "昆虫；后代",
+     "words": [
+      "昆虫"
+     ]
+    },
+    "仅": {
+     "pinyin": "jǐn",
+     "radical": "亻",
+     "radicalName": "单人旁",
+     "strokeCount": 4,
+     "structure": "左右",
+     "meaning": "只；才",
+     "words": [
+      "不仅",
+      "仅仅"
+     ]
+    },
+    "荣": {
+     "pinyin": "róng",
+     "radical": "艹",
+     "radicalName": "草字头",
+     "strokeCount": 9,
+     "structure": "上下",
+     "meaning": "光荣；草木茂盛",
+     "words": [
+      "光荣",
+      "繁荣"
+     ]
+    },
+    "枯": {
+     "pinyin": "kū",
+     "radical": "木",
+     "radicalName": "木字旁",
+     "strokeCount": 9,
+     "structure": "左右",
+     "meaning": "草木干了；没有水分",
+     "words": [
+      "枯草",
+      "枯叶"
+     ]
+    },
+    "态": {
+     "pinyin": "tài",
+     "radical": "心",
+     "radicalName": "心字底",
+     "strokeCount": 8,
+     "structure": "上下",
+     "meaning": "样子；状况",
+     "words": [
+      "姿态",
+      "态度"
+     ]
+    },
+    "刺": {
+     "pinyin": "cì",
+     "radical": "刂",
+     "radicalName": "立刀旁",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "尖的东西；用尖东西戳",
+     "words": [
+      "刺猬",
+      "针刺"
+     ]
+    },
+    "梨": {
+     "pinyin": "lí",
+     "radical": "木",
+     "radicalName": "木字底",
+     "strokeCount": 11,
+     "structure": "上下",
+     "meaning": "一种水果",
+     "words": [
+      "梨子",
+      "雪梨"
+     ]
+    },
+    "部": {
+     "pinyin": "bù",
+     "radical": "阝",
+     "radicalName": "右耳旁",
+     "strokeCount": 10,
+     "structure": "左右",
+     "meaning": "部分；机关或单位",
+     "words": [
+      "部分",
+      "全部"
+     ]
+    },
+    "秘": {
+     "pinyin": "mì",
+     "radical": "禾",
+     "radicalName": "禾木旁",
+     "strokeCount": 10,
+     "structure": "左右",
+     "meaning": "不公开的；隐藏的",
+     "words": [
+      "秘密",
+      "神秘"
+     ]
     }
    },
    "writeChars": [
+    "虾",
+    "昆",
+    "仅",
     "序",
+    "荣",
+    "枯",
     "姿",
-    "奥"
+    "态",
+    "刺",
+    "梨",
+    "部",
+    "奥",
+    "秘"
    ]
   }
  ]
