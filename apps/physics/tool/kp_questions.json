@@ -14,10 +14,30 @@
    "physics.g8.v1.u02.i805",
    "physics.g8.v1.u02.i806"
   ],
+  "2.4.6": [
+   "physics.g8.v1.u02.i907",
+   "physics.g8.v1.u02.i908",
+   "ch02-sound-application#7"
+  ],
+  "2.5.4": [
+   "physics.g8.v1.u02.i909",
+   "ch02-sound-application#30",
+   "physics.g8.v1.u02.i910"
+  ],
+  "3.1.1": [
+   "physics.g8.v1.u03.i827",
+   "physics.g8.v1.u03.i828",
+   "physics.g8.v1.u03.i921"
+  ],
   "3.3.2": [
    "ch03-boiling-observation#1",
    "physics.g8.v1.u03.i875",
    "physics.g8.v1.u03.i829"
+  ],
+  "3.5.4": [
+   "physics.g8.v1.u03.i910",
+   "physics.g8.v1.u03.i911",
+   "physics.g8.v1.u03.i922"
   ],
   "4.1.5": [
    "physics.g8.v1.u04.i702",
@@ -45,6 +65,96 @@
    "ch04-application#5",
    "physics.g8.v1.u04.i711"
   ],
+  "6.1.1": [
+   "ch06-balance-reading#1",
+   "ch06-mass-density#1",
+   "ch06-mass-density#2",
+   "physics.g8.v1.u06.i855"
+  ],
+  "6.1.2": [
+   "ch06-mass-density#4",
+   "ch06-density-calculation#4",
+   "ch06-density-application#4"
+  ],
+  "6.1.3": [
+   "physics.g8.v1.u06.i859",
+   "ch06-mass-density#1"
+  ],
+  "6.1.5": [
+   "physics.g8.v1.u06.i701",
+   "physics.g8.v1.u06.i702",
+   "physics.g8.v1.u06.i704",
+   "physics.g8.v1.u06.i705",
+   "physics.g8.v1.u06.i601",
+   "ch06-balance-reading#7"
+  ],
+  "6.1.6": [
+   "ch06-balance-reading#1",
+   "ch06-balance-reading#4",
+   "ch06-balance-reading#5",
+   "ch06-balance-reading#6",
+   "physics.g8.v1.u06.i601"
+  ],
+  "6.1.8": [
+   "physics.g8.v1.u06.i861"
+  ],
+  "6.2.1": [
+   "physics.g8.v1.u06.i606",
+   "ch06-density-calculation#5",
+   "ch06-density-calculation#7",
+   "ch06-density-calculation#6"
+  ],
+  "6.2.2": [
+   "physics.g8.v1.u06.i604",
+   "physics.g8.v1.u06.i608",
+   "ch06-mass-density#5",
+   "ch06-density-calculation#1"
+  ],
+  "6.2.3": [
+   "ch06-density-calculation#8",
+   "ch06-mass-density#7",
+   "physics.g8.v1.u06.i607",
+   "physics.g8.v1.u06.i614",
+   "ch06-density-application#1"
+  ],
+  "6.2.5": [
+   "physics.g8.v1.u06.i604",
+   "physics.g8.v1.u06.i607",
+   "physics.g8.v1.u06.i608",
+   "physics.g8.v1.u06.i614",
+   "ch06-density-application#3",
+   "ch06-density-calculation#3"
+  ],
+  "6.2.6": [
+   "physics.g8.v1.u06.i603",
+   "physics.g8.v1.u06.i612",
+   "physics.g8.v1.u06.i722",
+   "physics.g8.v1.u06.i723",
+   "ch06-density-application#5",
+   "ch06-density-application#7"
+  ],
+  "6.3.1": [
+   "physics.g8.v1.u06.i613",
+   "physics.g8.v1.u06.i742",
+   "physics.g8.v1.u06.i743",
+   "physics.g8.v1.u06.i605"
+  ],
+  "6.3.2": [
+   "physics.g8.v1.u06.i855",
+   "physics.g8.v1.u06.i854",
+   "physics.g8.v1.u06.i613"
+  ],
+  "6.3.3": [
+   "physics.g8.v1.u06.i605",
+   "physics.g8.v1.u06.i741",
+   "physics.g8.v1.u06.i742",
+   "physics.g8.v1.u06.i743"
+  ],
+  "6.3.4": [
+   "physics.g8.v1.u06.i605",
+   "physics.g8.v1.u06.i914",
+   "physics.g8.v1.u06.i741"
+  ],
   "6.4.1": [
    "ch06-density-application#1",
    "ch06-density-application#2",
@@ -53,30 +163,26 @@
    "physics.g8.v1.u06.i614",
    "physics.g8.v1.u06.i852"
   ],
-  "2.4.6": [
-   "physics.g8.v1.u02.i907",
-   "physics.g8.v1.u02.i908",
-   "ch02-sound-application#7"
+  "6.4.2": [
+   "physics.g8.v1.u06.i608",
+   "ch06-density-application#3",
+   "ch06-density-calculation#3"
   ],
-  "6.3.4": [
-   "physics.g8.v1.u06.i605",
-   "physics.g8.v1.u06.i914",
-   "physics.g8.v1.u06.i741"
+  "6.4.3": [
+   "ch06-density-application#6",
+   "ch06-density-application#7",
+   "physics.g8.v1.u06.i866"
   ],
-  "2.5.4": [
-   "physics.g8.v1.u02.i909",
-   "ch02-sound-application#30",
-   "physics.g8.v1.u02.i910"
+  "6.4.4": [
+   "physics.g8.v1.u06.i754",
+   "physics.g8.v1.u06.i755",
+   "physics.g8.v1.u06.i756",
+   "physics.g8.v1.u06.i869"
   ],
-  "3.1.1": [
-   "physics.g8.v1.u03.i827",
-   "physics.g8.v1.u03.i828",
-   "physics.g8.v1.u03.i921"
-  ],
-  "3.5.4": [
-   "physics.g8.v1.u03.i910",
-   "physics.g8.v1.u03.i911",
-   "physics.g8.v1.u03.i922"
+  "6.4.5": [
+   "physics.g8.v1.u06.i868",
+   "physics.g8.v1.u06.i869",
+   "physics.g8.v1.u06.i756"
   ]
  }
 }
