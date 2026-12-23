@@ -1242,6 +1242,72 @@
           "泰"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr42",
+        "lesson": 22,
+        "sentence": "海边的沙滩上，一只小___正慢慢地爬着。",
+        "options": [
+          "小虾",
+          "小瞎",
+          "小霞"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr43",
+        "lesson": 22,
+        "sentence": "他在比赛中为班级赢得了___，大家都为他高兴。",
+        "options": [
+          "光荣",
+          "光容",
+          "先荣"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr44",
+        "lesson": 22,
+        "sentence": "冬天到了，路边的草都变成了___黄色。",
+        "options": [
+          "枯",
+          "姑",
+          "苦"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr45",
+        "lesson": 22,
+        "sentence": "阳光太强了，照得人睁不开眼，真是___眼。",
+        "options": [
+          "刺",
+          "束",
+          "次"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr46",
+        "lesson": 22,
+        "sentence": "这本书我只读了一小___，还没有读完。",
+        "options": [
+          "部分",
+          "步分",
+          "布分"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr47",
+        "lesson": 22,
+        "sentence": "沙滩上有一只横着走路的___，钳子很大。",
+        "options": [
+          "螃蟹",
+          "螃解",
+          "旁蟹"
+        ],
+        "answerIndex": 0
       }
     ]
   },
