@@ -36,8 +36,10 @@ void main() {
 
   test('content_ids 引用的学页与题真实存在；缺口不超过上限', () {
     final qIds = <String>{};
-    final lq = jsonDecode(File('assets/rj/g9a/data/chemistry_lesson_questions.json')
-        .readAsStringSync()) as Map<String, dynamic>;
+    final lq = jsonDecode(
+      File('assets/rj/g9a/data/chemistry_lesson_questions.json')
+          .readAsStringSync(),
+    ) as Map<String, dynamic>;
     for (final q in lq['questions'] as List) {
       qIds.add((q as Map<String, dynamic>)['id'] as String);
     }
@@ -57,7 +59,10 @@ void main() {
         final j = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
         for (final l in j['lessons'] as List) {
           final m = l as Map<String, dynamic>;
-          screens[(m['lessonId'] as String).replaceFirst('chemistry.g9.v1.', '')] =
+          screens[(m['lessonId'] as String).replaceFirst(
+                'chemistry.g9.v1.',
+                '',
+              )] =
               (m['screens'] as List).length;
         }
       }
@@ -68,13 +73,20 @@ void main() {
       var learn = 0, quiz = 0;
       for (final id in ids) {
         if (id.startsWith('quiz:')) {
-          expect(qIds.contains(id.substring(5)), isTrue, reason: '${k['id']} $id');
+          expect(
+            qIds.contains(id.substring(5)),
+            isTrue,
+            reason: '${k['id']} $id',
+          );
           quiz++;
         } else if (id.startsWith('learn:')) {
           final parts = id.substring(6).split('#');
           final n = screens[parts[0]];
-          expect(n != null && int.parse(parts[1]) < n, isTrue,
-              reason: '${k['id']} $id');
+          expect(
+            n != null && int.parse(parts[1]) < n,
+            isTrue,
+            reason: '${k['id']} $id',
+          );
           learn++;
         }
       }
