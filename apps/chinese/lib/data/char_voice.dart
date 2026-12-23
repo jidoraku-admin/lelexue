@@ -11,6 +11,9 @@ class CharVoice {
   /// 余「毅」（尚无生字卡）与第 25 课新补的 6 字（硝 危 险 势 瓦 帘，CH-93），
   /// 读音待 chinese-char-voice 生成后移出。
   static const Set<String> pendingVoice = {
+    '记', // CH-108 补卡
+    '强',
+    '哩',
     '相',
     '案',
     '规',
