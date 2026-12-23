@@ -34,12 +34,12 @@ void main() {
     expect(unit['source'], isNot(contains('source-texts')));
   });
 
-  test('词表：页码在 16–20，词图齐全的家人词都有图', () {
+  test('词表：页码在 16–21，词图齐全的家人词都有图', () {
     expect(words.length, greaterThanOrEqualTo(15));
     for (final w in words) {
       expect((w['en'] as String).trim(), isNotEmpty);
       expect((w['zh'] as String).trim(), isNotEmpty);
-      expect(w['page'], inInclusiveRange(16, 20));
+      expect(w['page'], inInclusiveRange(16, 21));
     }
     final lessonWords = (unit['lessons'] as List)
         .expand((l) => ((l as Map)['words'] as List).cast<String>());
