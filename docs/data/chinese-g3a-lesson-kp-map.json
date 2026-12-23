@@ -2629,8 +2629,8 @@
    },
    "product": {
     "learnLessonId": "u7-l22",
-    "charCards": "麻旋序贞姿笋超凡俗奥",
-    "dictationWriteChars": "序姿奥",
+    "charCards": "麻旋序贞姿笋超凡俗奥虾昆仅荣枯态刺梨部秘",
+    "dictationWriteChars": "虾昆仅序荣枯姿态刺梨部奥秘",
     "matchIds": [
      "xuan",
      "su",
@@ -2705,8 +2705,8 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "秘",
-    "dictationMissing": "虾昆仅荣枯态刺梨部秘",
+    "shiziMissingCard": "",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -2861,8 +2861,8 @@
    },
    "product": {
     "learnLessonId": "u8-l24",
-    "charCards": "差均资欧洲授项验耐励",
-    "dictationWriteChars": "差均",
+    "charCards": "差均资欧洲授项验耐励念考试退努单留度奋",
+    "dictationWriteChars": "念差考试均退努单留度奋",
     "matchIds": [
      "yu",
      "ou",
@@ -2925,7 +2925,7 @@
    },
    "gaps": {
     "shiziMissingCard": "裕构",
-    "dictationMissing": "念考试退努单留度奋",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -2974,8 +2974,8 @@
    },
    "product": {
     "learnLessonId": "u8-l25",
-    "charCards": "棒伤陆血取盘匆医迅速硝危险势瓦帘担",
-    "dictationWriteChars": "棒伤陆血取盘匆医迅速",
+    "charCards": "棒伤陆血取盘匆医迅速硝危险势瓦帘担夺秒睁眨瞪瞅怒眶呆睹",
+    "dictationWriteChars": "棒伤陆血取盘匆医迅速夺秒睁眨瞪瞅怒眶呆睹",
     "matchIds": [
      "bang",
      "xun",
@@ -3041,9 +3041,9 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "大夺秒",
-    "dictationMissing": "夺秒",
-    "cardNotInTextbook": ""
+    "shiziMissingCard": "大",
+    "dictationMissing": "",
+    "cardNotInTextbook": "睁眨瞪瞅怒眶呆睹"
    }
   },
   "26": {
