@@ -16,6 +16,7 @@ import 'package:lelexue_chinese/ui/story_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/widgets/widgets.dart';
 
 // 全面自评（0053 第 2 条）脚本化试玩（非真人，0069）：
 // 从语文入口开始，全对学生按顺序通关第 1 单元的 7 个步骤，
@@ -204,6 +205,7 @@ void main() {
     expect(find.byKey(const ValueKey('unit-lock')), findsWidgets);
     expect(find.textContaining('🔒'), findsNothing);
     expect(find.text('距下一级还差 100 经验'), findsOneWidget);
+    final levelBefore = t.widget<LevelBadge>(find.byType(LevelBadge)).level;
     await t.tap(find.byKey(const ValueKey('unit-2')));
     await t.pumpAndSettle();
     expect(
@@ -225,7 +227,13 @@ void main() {
     final xpText = find.textContaining('距下一级还差');
     final xpLine = t.widget<Text>(xpText).data!;
     debugPrint('[playtest] 第 1 单元后：$xpLine');
-    expect(xpLine, isNot('距下一级还差 100 经验'), reason: '全对通关应获得经验');
+    // 经验可能恰好升到下一级且「还差」数与初始相同（如 150 经验），故同时看等级。
+    final levelAfter = t.widget<LevelBadge>(find.byType(LevelBadge)).level;
+    expect(
+      xpLine != '距下一级还差 100 经验' || levelAfter > levelBefore,
+      isTrue,
+      reason: '全对通关应获得经验',
+    );
 
     // 进入第 2 单元：题目与剧情随单元变化
     await t.tap(find.byKey(const ValueKey('unit-2')));

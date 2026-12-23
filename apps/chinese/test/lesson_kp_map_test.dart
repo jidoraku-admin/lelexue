@@ -53,7 +53,10 @@ void main() {
       expect(g['shiziMissingCard'], rec.split('').where((c) => !cards.contains(c)).join(), reason: entry.key);
       expect(g['dictationMissing'], wri.split('').where((c) => !dict.contains(c)).join(), reason: entry.key);
       if (int.tryParse(entry.key) != null) {
-        expect(g['cardNotInTextbook'], cards.split('').where((c) => !(rec + wri).contains(c)).join(), reason: entry.key);
+        // 识字加油站字卡挂在写字表归属课（第 8、12、22 课），后接园地的识字表字也算本课教材字（CH-95）。
+        final garden = {'8': 'g3', '12': 'g4', '22': 'g7'}[entry.key];
+        final gardenChars = garden == null ? '' : (lessons[garden]!['textbook'] as Map)['shiziBiao'] as String;
+        expect(g['cardNotInTextbook'], cards.split('').where((c) => !(rec + wri + gardenChars).contains(c)).join(), reason: entry.key);
       }
     }
   });

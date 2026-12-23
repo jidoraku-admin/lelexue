@@ -7655,6 +7655,74 @@
       "秘密",
       "神秘"
      ]
+    },
+    "螺": {
+     "pinyin": "luó",
+     "radical": "虫",
+     "radicalName": "虫字旁",
+     "strokeCount": 17,
+     "structure": "左右",
+     "meaning": "有螺旋纹壳的软体动物",
+     "words": [
+      "海螺",
+      "田螺"
+     ]
+    },
+    "螃": {
+     "pinyin": "páng",
+     "radical": "虫",
+     "radicalName": "虫字旁",
+     "strokeCount": 16,
+     "structure": "左右",
+     "meaning": "用于「螃蟹」",
+     "words": [
+      "螃蟹"
+     ]
+    },
+    "蟹": {
+     "pinyin": "xiè",
+     "radical": "虫",
+     "radicalName": "虫字底",
+     "strokeCount": 19,
+     "structure": "上下",
+     "meaning": "身体有硬壳、横着爬的水生动物",
+     "words": [
+      "螃蟹",
+      "河蟹"
+     ]
+    },
+    "鲤": {
+     "pinyin": "lǐ",
+     "radical": "鱼",
+     "radicalName": "鱼字旁",
+     "strokeCount": 15,
+     "structure": "左右",
+     "meaning": "一种淡水鱼",
+     "words": [
+      "鲤鱼"
+     ]
+    },
+    "鲫": {
+     "pinyin": "jì",
+     "radical": "鱼",
+     "radicalName": "鱼字旁",
+     "strokeCount": 15,
+     "structure": "左右",
+     "meaning": "一种淡水鱼",
+     "words": [
+      "鲫鱼"
+     ]
+    },
+    "鲨": {
+     "pinyin": "shā",
+     "radical": "鱼",
+     "radicalName": "鱼字旁",
+     "strokeCount": 15,
+     "structure": "左右",
+     "meaning": "一种凶猛的大型海鱼",
+     "words": [
+      "鲨鱼"
+     ]
     }
    },
    "writeChars": [
@@ -7670,7 +7738,13 @@
     "梨",
     "部",
     "奥",
-    "秘"
+    "秘",
+    "螺",
+    "螃",
+    "蟹",
+    "鲤",
+    "鲫",
+    "鲨"
    ]
   }
  ]

@@ -3,172 +3,1402 @@
     "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
     "subject": "chinese",
     "unit": "第 1 单元（统编版三年级上册）句中选词，CH-11-b5",
-    "source": "由 chinese-unit1.json 的 stepSentenceFill 7 题逐题转换，句子、选项、答案不变；句中空缺保持「___」",
+    "source": "由 chinese-unit1.json 的 stepSentenceFill 7 题逐题转换，句子、选项、答案不变；句中空缺保持「___」；CH-98 另补形近字辨认题 20 题（sfx1–sfx20）",
     "note": "原创题目，不含课文原文（0003）；status=draft，发布需真人审核记录（question-model §4）；知识点 k041–k047，一题一码；课次放 params"
   },
   "items": [
     {
       "id": "chinese.g3a.u01.i401",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k041"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k041"
+      ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
-      "stem": { "text": "春雨过后，田野里的泥土变得很___。" },
-      "options": [{ "text": "湿润" }, { "text": "荒凉" }, { "text": "轰隆" }],
-      "answer": { "kind": "choice", "index": 0 },
-      "params": { "lesson": 2, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
-      "explanation": { "text": "这里应选「湿润」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "春雨过后，田野里的泥土变得很___。"
+      },
+      "options": [
+        {
+          "text": "湿润"
+        },
+        {
+          "text": "荒凉"
+        },
+        {
+          "text": "轰隆"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「湿润」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "chinese.g3a.u01.i402",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k042"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k042"
+      ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
-      "stem": { "text": "小明坐在树下，轻轻吹起了___，悠扬的声音传得很远。" },
-      "options": [{ "text": "假期" }, { "text": "罚站" }, { "text": "笛子" }],
-      "answer": { "kind": "choice", "index": 2 },
-      "params": { "lesson": 2, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
-      "explanation": { "text": "这里应选「笛子」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "小明坐在树下，轻轻吹起了___，悠扬的声音传得很远。"
+      },
+      "options": [
+        {
+          "text": "假期"
+        },
+        {
+          "text": "罚站"
+        },
+        {
+          "text": "笛子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「笛子」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "chinese.g3a.u01.i403",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k043"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k043"
+      ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
-      "stem": { "text": "这片山坡多年没有人住，显得很___。" },
-      "options": [{ "text": "荒凉" }, { "text": "湿润" }, { "text": "轰隆" }],
-      "answer": { "kind": "choice", "index": 0 },
-      "params": { "lesson": 2, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
-      "explanation": { "text": "这里应选「荒凉」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "这片山坡多年没有人住，显得很___。"
+      },
+      "options": [
+        {
+          "text": "荒凉"
+        },
+        {
+          "text": "湿润"
+        },
+        {
+          "text": "轰隆"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「荒凉」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "chinese.g3a.u01.i404",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k044"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k044"
+      ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
-      "stem": { "text": "暑假里，我们去外婆家过了一个快乐的___。" },
-      "options": [{ "text": "罚站" }, { "text": "假期" }, { "text": "笛子" }],
-      "answer": { "kind": "choice", "index": 1 },
-      "params": { "lesson": 2, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
-      "explanation": { "text": "这里应选「假期」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "暑假里，我们去外婆家过了一个快乐的___。"
+      },
+      "options": [
+        {
+          "text": "罚站"
+        },
+        {
+          "text": "假期"
+        },
+        {
+          "text": "笛子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「假期」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "chinese.g3a.u01.i405",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k045"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k045"
+      ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
-      "stem": { "text": "雷声___地响起，吓得小狗钻进了屋子。" },
-      "options": [{ "text": "湿润" }, { "text": "轰隆" }, { "text": "荒凉" }],
-      "answer": { "kind": "choice", "index": 1 },
-      "params": { "lesson": 2, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
-      "explanation": { "text": "这里应选「轰隆」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "雷声___地响起，吓得小狗钻进了屋子。"
+      },
+      "options": [
+        {
+          "text": "湿润"
+        },
+        {
+          "text": "轰隆"
+        },
+        {
+          "text": "荒凉"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「轰隆」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "chinese.g3a.u01.i406",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k046"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k046"
+      ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
-      "stem": { "text": "他把___高高举起，向大家打招呼。" },
-      "options": [{ "text": "手臂" }, { "text": "假期" }, { "text": "湿润" }],
-      "answer": { "kind": "choice", "index": 0 },
-      "params": { "lesson": 2, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
-      "explanation": { "text": "这里应选「手臂」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "他把___高高举起，向大家打招呼。"
+      },
+      "options": [
+        {
+          "text": "手臂"
+        },
+        {
+          "text": "假期"
+        },
+        {
+          "text": "湿润"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「手臂」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "chinese.g3a.u01.i407",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k047"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k047"
+      ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
-      "stem": { "text": "上课讲话的同学，被老师___在教室后面。" },
-      "options": [{ "text": "笛子" }, { "text": "荒凉" }, { "text": "罚站" }],
-      "answer": { "kind": "choice", "index": 2 },
-      "params": { "lesson": 2, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
-      "explanation": { "text": "这里应选「罚站」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "上课讲话的同学，被老师___在教室后面。"
+      },
+      "options": [
+        {
+          "text": "笛子"
+        },
+        {
+          "text": "荒凉"
+        },
+        {
+          "text": "罚站"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「罚站」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "chinese.g3a.u01.i408",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k071"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k071"
+      ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
-      "stem": { "text": "我们沿着长长的___往上走，很快就到了山顶。" },
-      "options": [{ "text": "山坡" }, { "text": "笛子" }, { "text": "荒凉" }],
-      "answer": { "kind": "choice", "index": 0 },
-      "params": { "lesson": 1, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
-      "explanation": { "text": "这里应选「山坡」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "我们沿着长长的___往上走，很快就到了山顶。"
+      },
+      "options": [
+        {
+          "text": "山坡"
+        },
+        {
+          "text": "笛子"
+        },
+        {
+          "text": "荒凉"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「山坡」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "chinese.g3a.u01.i409",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k072"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k072"
+      ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
-      "stem": { "text": "我们都生活在美丽的___上，要爱护它。" },
-      "options": [{ "text": "假期" }, { "text": "地球" }, { "text": "轰隆" }],
-      "answer": { "kind": "choice", "index": 1 },
-      "params": { "lesson": 1, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
-      "explanation": { "text": "这里应选「地球」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "我们都生活在美丽的___上，要爱护它。"
+      },
+      "options": [
+        {
+          "text": "假期"
+        },
+        {
+          "text": "地球"
+        },
+        {
+          "text": "轰隆"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「地球」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "chinese.g3a.u01.i410",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k073"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k073"
+      ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
-      "stem": { "text": "语文课上，老师请同学们大声___这首儿歌。" },
-      "options": [{ "text": "例如" }, { "text": "糊涂" }, { "text": "朗诵" }],
-      "answer": { "kind": "choice", "index": 2 },
-      "params": { "lesson": 3, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
-      "explanation": { "text": "这里应选「朗诵」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "语文课上，老师请同学们大声___这首儿歌。"
+      },
+      "options": [
+        {
+          "text": "例如"
+        },
+        {
+          "text": "糊涂"
+        },
+        {
+          "text": "朗诵"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 3,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「朗诵」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "chinese.g3a.u01.i411",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k074"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k074"
+      ],
       "itemType": "chinese.fill_word",
       "difficulty": 2,
-      "stem": { "text": "水果有很多种，___苹果和香蕉。" },
-      "options": [{ "text": "厉害" }, { "text": "例如" }, { "text": "诵读" }],
-      "answer": { "kind": "choice", "index": 1 },
-      "params": { "lesson": 3, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
-      "explanation": { "text": "这里应选「例如」，句意才通顺。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "水果有很多种，___苹果和香蕉。"
+      },
+      "options": [
+        {
+          "text": "厉害"
+        },
+        {
+          "text": "例如"
+        },
+        {
+          "text": "诵读"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 3,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「例如」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i412",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k075"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：小猫的毛软软的，像___布一样。"
+      },
+      "options": [
+        {
+          "text": "线"
+        },
+        {
+          "text": "戎"
+        },
+        {
+          "text": "绒"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「绒」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i413",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k076"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：今天他的情绪很高___，一路唱着歌。"
+      },
+      "options": [
+        {
+          "text": "仰"
+        },
+        {
+          "text": "昂"
+        },
+        {
+          "text": "印"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「昂」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i414",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k077"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：红旗在风中飘___。"
+      },
+      "options": [
+        {
+          "text": "杨"
+        },
+        {
+          "text": "扬"
+        },
+        {
+          "text": "汤"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「扬」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i415",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k078"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：屋顶上落着一只美丽的___凰。"
+      },
+      "options": [
+        {
+          "text": "风"
+        },
+        {
+          "text": "凤"
+        },
+        {
+          "text": "凡"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「凤」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i416",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k079"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：小鸟落在院子的___头上。"
+      },
+      "options": [
+        {
+          "text": "墙"
+        },
+        {
+          "text": "嫱"
+        },
+        {
+          "text": "蔷"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「墙」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i417",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k080"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：他摇头___脑地背着课文。"
+      },
+      "options": [
+        {
+          "text": "晃"
+        },
+        {
+          "text": "恍"
+        },
+        {
+          "text": "幌"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「晃」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i418",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k081"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：远处传来___的一声巨响。"
+      },
+      "options": [
+        {
+          "text": "轰"
+        },
+        {
+          "text": "轩"
+        },
+        {
+          "text": "轨"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「轰」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i419",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k082"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：这块地很久没人种，长满了___草。"
+      },
+      "options": [
+        {
+          "text": "慌"
+        },
+        {
+          "text": "荒"
+        },
+        {
+          "text": "谎"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「荒」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i420",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k083"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：做错了事要认___，下次改正。"
+      },
+      "options": [
+        {
+          "text": "罚"
+        },
+        {
+          "text": "罢"
+        },
+        {
+          "text": "罗"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「罚」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i421",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k084"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：下了一场雨，衣服被淋___了。"
+      },
+      "options": [
+        {
+          "text": "温"
+        },
+        {
+          "text": "湿"
+        },
+        {
+          "text": "显"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「湿」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i422",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k085"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：他吹起了一支竹___，声音很悦耳。"
+      },
+      "options": [
+        {
+          "text": "笛"
+        },
+        {
+          "text": "笃"
+        },
+        {
+          "text": "笙"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「笛」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i423",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k086"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：暑___里我去了海边。"
+      },
+      "options": [
+        {
+          "text": "暇"
+        },
+        {
+          "text": "假"
+        },
+        {
+          "text": "段"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「假」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i424",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k087"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：他举起手___向大家挥手。"
+      },
+      "options": [
+        {
+          "text": "避"
+        },
+        {
+          "text": "臂"
+        },
+        {
+          "text": "壁"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「臂」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i425",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k088"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：同学们大声朗___古诗。"
+      },
+      "options": [
+        {
+          "text": "通"
+        },
+        {
+          "text": "诵"
+        },
+        {
+          "text": "涌"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 3,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「诵」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 3 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i426",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k089"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：老师举了一个___子来帮助我们理解。"
+      },
+      "options": [
+        {
+          "text": "列"
+        },
+        {
+          "text": "例"
+        },
+        {
+          "text": "倒"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 3,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「例」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 3 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i427",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k090"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：他把字写得模___，看不清。"
+      },
+      "options": [
+        {
+          "text": "胡"
+        },
+        {
+          "text": "糊"
+        },
+        {
+          "text": "湖"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 3,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「糊」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 3 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i428",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k091"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：小心火烛，要提高警___。"
+      },
+      "options": [
+        {
+          "text": "戒"
+        },
+        {
+          "text": "戎"
+        },
+        {
+          "text": "戏"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 3,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「戒」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 3 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i429",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k092"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：老师的神情很严___，大家都不敢出声。"
+      },
+      "options": [
+        {
+          "text": "励"
+        },
+        {
+          "text": "厉"
+        },
+        {
+          "text": "历"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 3,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「厉」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 3 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i430",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k093"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：请你把经过___细地说一遍。"
+      },
+      "options": [
+        {
+          "text": "样"
+        },
+        {
+          "text": "详"
+        },
+        {
+          "text": "祥"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 3,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「详」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 3 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i431",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k094"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：我们排好队，一个___着一个走进教室。"
+      },
+      "options": [
+        {
+          "text": "埃"
+        },
+        {
+          "text": "挨"
+        },
+        {
+          "text": "唉"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 3,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「挨」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 3 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     }
