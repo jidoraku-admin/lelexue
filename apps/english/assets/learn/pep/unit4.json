@@ -175,8 +175,8 @@
             "prompt": "Plants need ___. 哪个词合适？",
             "options": [
               "water",
-              "bus",
-              "ball"
+              "dog",
+              "cat"
             ],
             "answer": 0,
             "replayScreen": 1
