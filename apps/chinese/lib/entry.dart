@@ -1219,7 +1219,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'radical',
-        '第一步 字义与词义：偏旁选字',
+        '第一步 字义与词义：字音字形辨认',
         data.cardsOfLesson(lesson).isEmpty
             ? null
             : () => _pushPractice(
