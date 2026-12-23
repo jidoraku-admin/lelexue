@@ -5092,6 +5092,89 @@
       "刚才",
       "刚好"
      ]
+    },
+    "申": {
+     "pinyin": "shēn",
+     "radical": "田",
+     "radicalName": "田字旁",
+     "strokeCount": 5,
+     "structure": "独体",
+     "meaning": "说明；提出",
+     "words": [
+      "申请",
+      "申明"
+     ]
+    },
+    "介": {
+     "pinyin": "jiè",
+     "radical": "人",
+     "radicalName": "人字头",
+     "strokeCount": 4,
+     "structure": "上下",
+     "meaning": "处在两者之间；使互相认识",
+     "words": [
+      "介绍",
+      "中介"
+     ]
+    },
+    "绍": {
+     "pinyin": "shào",
+     "radical": "纟",
+     "radicalName": "绞丝旁",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "接续；使认识",
+     "words": [
+      "介绍"
+     ]
+    },
+    "宗": {
+     "pinyin": "zōng",
+     "radical": "宀",
+     "radicalName": "宝盖头",
+     "strokeCount": 8,
+     "structure": "上下",
+     "meaning": "家族；主要的目的",
+     "words": [
+      "宗旨",
+      "祖宗"
+     ]
+    },
+    "旨": {
+     "pinyin": "zhǐ",
+     "radical": "日",
+     "radicalName": "日字底",
+     "strokeCount": 6,
+     "structure": "上下",
+     "meaning": "目的；意义",
+     "words": [
+      "宗旨",
+      "主旨"
+     ]
+    },
+    "占": {
+     "pinyin": "zhàn",
+     "radical": "卜",
+     "radicalName": "卜字头",
+     "strokeCount": 5,
+     "structure": "上下",
+     "meaning": "占据；取得",
+     "words": [
+      "占有",
+      "占领"
+     ]
+    },
+    "乏": {
+     "pinyin": "fá",
+     "radical": "丿",
+     "radicalName": "撇",
+     "strokeCount": 4,
+     "structure": "独体",
+     "meaning": "缺少；疲倦",
+     "words": [
+      "缺乏",
+      "疲乏"
+     ]
     }
    },
    "writeChars": [
@@ -5107,7 +5190,14 @@
     "胃",
     "管",
     "刚",
-    "咬"
+    "咬",
+    "申",
+    "介",
+    "绍",
+    "宗",
+    "旨",
+    "占",
+    "乏"
    ]
   },
   {

@@ -2406,6 +2406,101 @@
       "晒太阳",
       "晾晒"
      ]
+    },
+    "恒": {
+     "pinyin": "héng",
+     "radical": "忄",
+     "radicalName": "竖心旁",
+     "strokeCount": 9,
+     "structure": "左右",
+     "meaning": "长久；固定不变",
+     "words": [
+      "恒心",
+      "永恒"
+     ]
+    },
+    "圣": {
+     "pinyin": "shèng",
+     "radical": "土",
+     "radicalName": "土字底",
+     "strokeCount": 5,
+     "structure": "上下",
+     "meaning": "最崇高的；神圣",
+     "words": [
+      "神圣",
+      "圣地"
+     ]
+    },
+    "萌": {
+     "pinyin": "méng",
+     "radical": "艹",
+     "radicalName": "草字头",
+     "strokeCount": 11,
+     "structure": "上下",
+     "meaning": "植物发芽；开始发生",
+     "words": [
+      "萌发",
+      "萌芽"
+     ]
+    },
+    "妥": {
+     "pinyin": "tuǒ",
+     "radical": "女",
+     "radicalName": "女字底",
+     "strokeCount": 7,
+     "structure": "上下",
+     "meaning": "合适；稳当",
+     "words": [
+      "妥当",
+      "妥善"
+     ]
+    },
+    "轴": {
+     "pinyin": "zhóu",
+     "radical": "车",
+     "radicalName": "车字旁",
+     "strokeCount": 9,
+     "structure": "左右",
+     "meaning": "穿在轮子中间的圆杆",
+     "words": [
+      "车轴",
+      "轴心"
+     ]
+    },
+    "阁": {
+     "pinyin": "gé",
+     "radical": "门",
+     "radicalName": "门字框",
+     "strokeCount": 9,
+     "structure": "半包围",
+     "meaning": "楼房；一种建筑",
+     "words": [
+      "阁楼",
+      "楼阁"
+     ]
+    },
+    "培": {
+     "pinyin": "péi",
+     "radical": "土",
+     "radicalName": "提土旁",
+     "strokeCount": 11,
+     "structure": "左右",
+     "meaning": "把土堆在根部；养育",
+     "words": [
+      "培植",
+      "培养"
+     ]
+    },
+    "厘": {
+     "pinyin": "lí",
+     "radical": "厂",
+     "radicalName": "厂字头",
+     "strokeCount": 9,
+     "structure": "半包围",
+     "meaning": "长度单位",
+     "words": [
+      "厘米"
+     ]
     }
    },
    "writeChars": [
@@ -2419,7 +2514,15 @@
     "钻",
     "爬",
     "漂",
-    "晒"
+    "晒",
+    "恒",
+    "圣",
+    "萌",
+    "妥",
+    "轴",
+    "阁",
+    "培",
+    "厘"
    ]
   },
   {
