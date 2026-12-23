@@ -1833,24 +1833,24 @@
       {
         "id": "tr1",
         "lesson": 13,
-        "sentence": "上课要遵守___，不随便讲话。",
+        "sentence": "他向学校___加入合唱团。",
         "options": [
-          "聚会",
-          "纪律",
-          "宣传"
+          "申请",
+          "占领",
+          "乏力"
         ],
-        "answerIndex": 1
+        "answerIndex": 0
       },
       {
         "id": "tr2",
         "lesson": 13,
-        "sentence": "夜里一个人走山路，他心里很___。",
+        "sentence": "小明向同学们___了自己的家乡。",
         "options": [
-          "宣传",
-          "毁坏",
-          "恐惧"
+          "介绍",
+          "占领",
+          "乏力"
         ],
-        "answerIndex": 2
+        "answerIndex": 0
       },
       {
         "id": "tr3",

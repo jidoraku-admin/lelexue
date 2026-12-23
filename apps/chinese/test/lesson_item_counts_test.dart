@@ -199,6 +199,11 @@ void main() {
   });
 
   test('句中选词与选词迁移：CH-63-b 新补题的答案词含所标课次生字、选项互不相同', () {
+    // CH-127：答案词可以是本课词语表里的词（不含生字也行）。
+    final wordList = (_json(
+      '$testDocsDataDir/chinese-$defaultChineseVolume-word-list.json',
+    )['lessons'] as Map<String, dynamic>)
+        .map((k, v) => MapEntry(int.parse(k), (v as List).cast<String>()));
     const added = <int, Set<String>>{
       1: {'sf8', 'sf9', 'sf10', 'sf11', 'tr7', 'tr8', 'tr9'},
       2: {'tr7', 'tr8'},
@@ -218,7 +223,8 @@ void main() {
           final ans = opts[q['answerIndex'] as int];
           expect((q['sentence'] as String).contains(ans), isFalse);
           expect(
-            ans.split('').any(lessonChars[q['lesson']]!.contains),
+            ans.split('').any(lessonChars[q['lesson']]!.contains) ||
+                (wordList[q['lesson']]?.contains(ans) ?? false),
             isTrue,
             reason: 'u$u ${q['id']} 「$ans」不含第 ${q['lesson']} 课生字',
           );
