@@ -4089,11 +4089,127 @@
        ]
       ]
      ]
+    },
+    "念": {
+     "pinyin": "niàn",
+     "radical": "心",
+     "radicalName": "心字底",
+     "strokeCount": 8,
+     "structure": "上下",
+     "meaning": "想；惦记",
+     "words": [
+      "想念",
+      "纪念"
+     ]
+    },
+    "考": {
+     "pinyin": "kǎo",
+     "radical": "耂",
+     "radicalName": "老字头",
+     "strokeCount": 6,
+     "structure": "上下",
+     "meaning": "测验；检查",
+     "words": [
+      "考试",
+      "考查"
+     ]
+    },
+    "试": {
+     "pinyin": "shì",
+     "radical": "讠",
+     "radicalName": "言字旁",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "尝；测验",
+     "words": [
+      "考试",
+      "试试"
+     ]
+    },
+    "退": {
+     "pinyin": "tuì",
+     "radical": "辶",
+     "radicalName": "走之旁",
+     "strokeCount": 9,
+     "structure": "半包围",
+     "meaning": "向后；离开",
+     "words": [
+      "后退",
+      "退步"
+     ]
+    },
+    "努": {
+     "pinyin": "nǔ",
+     "radical": "力",
+     "radicalName": "力字底",
+     "strokeCount": 7,
+     "structure": "上下",
+     "meaning": "用力；尽力",
+     "words": [
+      "努力"
+     ]
+    },
+    "单": {
+     "pinyin": "dān",
+     "radical": "丷",
+     "radicalName": "两点头",
+     "strokeCount": 8,
+     "structure": "上下",
+     "meaning": "只有一个；不复杂",
+     "words": [
+      "单独",
+      "简单"
+     ]
+    },
+    "留": {
+     "pinyin": "liú",
+     "radical": "田",
+     "radicalName": "田字底",
+     "strokeCount": 10,
+     "structure": "上下",
+     "meaning": "不走；保存",
+     "words": [
+      "留下",
+      "留念"
+     ]
+    },
+    "度": {
+     "pinyin": "dù",
+     "radical": "广",
+     "radicalName": "广字旁",
+     "strokeCount": 9,
+     "structure": "半包围",
+     "meaning": "过；程度",
+     "words": [
+      "度过",
+      "长度"
+     ]
+    },
+    "奋": {
+     "pinyin": "fèn",
+     "radical": "大",
+     "radicalName": "大字头",
+     "strokeCount": 8,
+     "structure": "上下",
+     "meaning": "振作；用力",
+     "words": [
+      "奋斗",
+      "兴奋"
+     ]
     }
    },
    "writeChars": [
+    "念",
     "差",
-    "均"
+    "考",
+    "试",
+    "均",
+    "退",
+    "努",
+    "单",
+    "留",
+    "度",
+    "奋"
    ]
   },
   {
@@ -8248,6 +8364,124 @@
        ]
       ]
      ]
+    },
+    "夺": {
+     "pinyin": "duó",
+     "radical": "大",
+     "radicalName": "大字头",
+     "strokeCount": 6,
+     "structure": "上下",
+     "meaning": "用力抢；争先取得",
+     "words": [
+      "夺取",
+      "争夺"
+     ]
+    },
+    "秒": {
+     "pinyin": "miǎo",
+     "radical": "禾",
+     "radicalName": "禾木旁",
+     "strokeCount": 9,
+     "structure": "左右",
+     "meaning": "时间单位；很短的时间",
+     "words": [
+      "秒针",
+      "一秒"
+     ]
+    },
+    "睁": {
+     "pinyin": "zhēng",
+     "radical": "目",
+     "radicalName": "目字旁",
+     "strokeCount": 12,
+     "structure": "左右",
+     "meaning": "把眼睛张开",
+     "words": [
+      "睁开",
+      "睁眼"
+     ]
+    },
+    "眨": {
+     "pinyin": "zhǎ",
+     "radical": "目",
+     "radicalName": "目字旁",
+     "strokeCount": 9,
+     "structure": "左右",
+     "meaning": "眼睛一闭一开",
+     "words": [
+      "眨眼",
+      "眨巴"
+     ]
+    },
+    "瞪": {
+     "pinyin": "dèng",
+     "radical": "目",
+     "radicalName": "目字旁",
+     "strokeCount": 17,
+     "structure": "左右",
+     "meaning": "睁大眼睛看",
+     "words": [
+      "瞪眼",
+      "瞪大"
+     ]
+    },
+    "瞅": {
+     "pinyin": "chǒu",
+     "radical": "目",
+     "radicalName": "目字旁",
+     "strokeCount": 12,
+     "structure": "左右",
+     "meaning": "看",
+     "words": [
+      "瞅见",
+      "瞅着"
+     ]
+    },
+    "怒": {
+     "pinyin": "nù",
+     "radical": "心",
+     "radicalName": "心字底",
+     "strokeCount": 9,
+     "structure": "上下",
+     "meaning": "生气；气势旺盛",
+     "words": [
+      "发怒",
+      "怒火"
+     ]
+    },
+    "眶": {
+     "pinyin": "kuàng",
+     "radical": "目",
+     "radicalName": "目字旁",
+     "strokeCount": 11,
+     "structure": "左右",
+     "meaning": "眼睛的周围",
+     "words": [
+      "眼眶"
+     ]
+    },
+    "呆": {
+     "pinyin": "dāi",
+     "radical": "口",
+     "radicalName": "口字头",
+     "strokeCount": 7,
+     "structure": "上下",
+     "meaning": "发愣；不灵活",
+     "words": [
+      "发呆",
+      "呆住"
+     ]
+    },
+    "睹": {
+     "pinyin": "dǔ",
+     "radical": "目",
+     "radicalName": "目字旁",
+     "strokeCount": 13,
+     "structure": "左右",
+     "meaning": "看见",
+     "words": [
+      "目睹"
+     ]
     }
    },
    "writeChars": [
@@ -8260,7 +8494,17 @@
     "匆",
     "医",
     "迅",
-    "速"
+    "速",
+    "夺",
+    "秒",
+    "睁",
+    "眨",
+    "瞪",
+    "瞅",
+    "怒",
+    "眶",
+    "呆",
+    "睹"
    ]
   },
   {
