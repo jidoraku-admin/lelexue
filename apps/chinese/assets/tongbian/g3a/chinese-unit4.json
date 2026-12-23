@@ -181,6 +181,24 @@
         "char": "聚",
         "pinyin": "jù",
         "lesson": 13
+      },
+      {
+        "id": "cz11-冲",
+        "char": "冲",
+        "pinyin": "chōng",
+        "lesson": 11
+      },
+      {
+        "id": "cz11-系",
+        "char": "系",
+        "pinyin": "xì",
+        "lesson": 11
+      },
+      {
+        "id": "cz13-强",
+        "char": "强",
+        "pinyin": "qiáng",
+        "lesson": 13
       }
     ]
   },
@@ -828,6 +846,149 @@
           "聚"
         ],
         "answerIndex": 2
+      },
+      {
+        "id": "sfx30",
+        "lesson": 11,
+        "sentence": "选出正确的字：盘子里的苹果只剩下很___了。",
+        "options": [
+          "少",
+          "小",
+          "沙"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx31",
+        "lesson": 11,
+        "sentence": "选出正确的字：这个月的零花钱已经用得很___了。",
+        "options": [
+          "沙",
+          "少",
+          "妙"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx32",
+        "lesson": 11,
+        "sentence": "选出正确的字：雨停了，他一口气___出了教室。",
+        "options": [
+          "仲",
+          "钟",
+          "冲"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx33",
+        "lesson": 11,
+        "sentence": "选出正确的字：请你和老师取得联___。",
+        "options": [
+          "系",
+          "素",
+          "紧"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx34",
+        "lesson": 12,
+        "sentence": "选出正确的字：老师提问，他站起来大声___。",
+        "options": [
+          "合",
+          "答",
+          "苔"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx35",
+        "lesson": 12,
+        "sentence": "选出正确的字：他回___得又快又准确。",
+        "options": [
+          "合",
+          "苔",
+          "答"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx36",
+        "lesson": 12,
+        "sentence": "选出正确的字：妈妈___许我周末去公园。",
+        "options": [
+          "应",
+          "座",
+          "庆"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx37",
+        "lesson": 12,
+        "sentence": "选出正确的字：听到老师叫他，他立刻___了一声。",
+        "options": [
+          "座",
+          "应",
+          "庆"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx38",
+        "lesson": 12,
+        "sentence": "选出正确的字：他把画___成一个筒，放进了书包。",
+        "options": [
+          "券",
+          "眷",
+          "卷"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx39",
+        "lesson": 12,
+        "sentence": "选出正确的字：风很大，把地上的树叶___了起来。",
+        "options": [
+          "卷",
+          "券",
+          "眷"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx40",
+        "lesson": 13,
+        "sentence": "选出正确的字：这个小区的环境很好，到___都是花草。",
+        "options": [
+          "外",
+          "处",
+          "久"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx41",
+        "lesson": 13,
+        "sentence": "选出正确的字：他有一个好___，做事总是很认真。",
+        "options": [
+          "外",
+          "久",
+          "处"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx42",
+        "lesson": 13,
+        "sentence": "选出正确的字：他的身体很___壮，从不生病。",
+        "options": [
+          "强",
+          "张",
+          "弓"
+        ],
+        "answerIndex": 0
       }
     ]
   },
