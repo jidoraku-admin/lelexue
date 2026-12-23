@@ -1710,6 +1710,96 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i915",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：要在墙上得到影子，至少需要哪三样东西？"
+   },
+   "options": [
+    {
+     "text": "光源、不透明物体、屏"
+    },
+    {
+     "text": "光源、透明玻璃、屏"
+    },
+    {
+     "text": "只要光源和屏"
+    },
+    {
+     "text": "不透明物体和透明物体"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "影子是光被不透明物体挡住后，在屏上形成的暗区，需要光源、不透明物体和屏。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 1 节 4.1.5（概括，不入库原文）。PH-IN-60 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i916",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：手电筒照着铅笔，墙上出现铅笔的影子，这个现象说明什么？"
+   },
+   "options": [
+    {
+     "text": "光在同种均匀介质中沿直线传播"
+    },
+    {
+     "text": "光会发生折射"
+    },
+    {
+     "text": "光会被墙吸收后消失"
+    },
+    {
+     "text": "光的传播需要介质"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "光沿直线传播，被不透明的铅笔挡住，后面光到不了的地方就是影子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 1 节 4.1.5（概括，不入库原文）。PH-IN-60 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
