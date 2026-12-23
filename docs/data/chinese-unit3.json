@@ -507,7 +507,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 3 单元生字组成的词。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 3 单元生字组成的词。 CH-98：另补第 3 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。",
     "questions": [
       {
         "id": "sf1",
@@ -618,6 +618,402 @@
           "委屈"
         ],
         "answerIndex": 2
+      },
+      {
+        "id": "sfx1",
+        "lesson": 8,
+        "sentence": "选出正确的字：小猫轻轻地叫了一声“___”。",
+        "options": [
+          "喵",
+          "描",
+          "苗"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx2",
+        "lesson": 8,
+        "sentence": "选出正确的字：妈妈拿针线把破了的衣服___好了。",
+        "options": [
+          "逢",
+          "缝",
+          "峰"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx3",
+        "lesson": 8,
+        "sentence": "选出正确的字：阳光太亮了，小明把眼睛___成了一条缝。",
+        "options": [
+          "咪",
+          "眯",
+          "迷"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx4",
+        "lesson": 8,
+        "sentence": "选出正确的字：老师讲完后，小明“___”了一声，一下子明白了。",
+        "options": [
+          "哦",
+          "我",
+          "饿"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx5",
+        "lesson": 8,
+        "sentence": "选出正确的字：母鸡趴在窝里，耐心地___小鸡。",
+        "options": [
+          "孚",
+          "孵",
+          "俘"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx6",
+        "lesson": 8,
+        "sentence": "选出正确的字：小鸟站在树枝上，___叽喳喳地唱着歌。",
+        "options": [
+          "叽",
+          "机",
+          "饥"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx7",
+        "lesson": 8,
+        "sentence": "选出正确的字：他平时不爱看电视，只有周末___尔看一会儿。",
+        "options": [
+          "偶",
+          "隅",
+          "遇"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx8",
+        "lesson": 8,
+        "sentence": "选出正确的字：他不常迟到，只是偶___迟到过一两次。",
+        "options": [
+          "示",
+          "尔",
+          "介"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx9",
+        "lesson": 9,
+        "sentence": "选出正确的字：姐姐明年就要结___了。",
+        "options": [
+          "昏",
+          "婚",
+          "唇"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx10",
+        "lesson": 9,
+        "sentence": "选出正确的字：这次旅___很顺利，我们按时到了家。",
+        "options": [
+          "途",
+          "徐",
+          "涂"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx11",
+        "lesson": 9,
+        "sentence": "选出正确的字：这次的数量是上次的两___。",
+        "options": [
+          "陪",
+          "培",
+          "倍"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx12",
+        "lesson": 9,
+        "sentence": "选出正确的字：妈妈买了一个漂亮的___罐，放在书架上。",
+        "options": [
+          "陶",
+          "淘",
+          "掏"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx13",
+        "lesson": 9,
+        "sentence": "选出正确的字：这双鞋大小正合___，穿着很舒服。",
+        "options": [
+          "括",
+          "适",
+          "舌"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx14",
+        "lesson": 9,
+        "sentence": "选出正确的字：同学们坐在一起，轻声___论今天的趣事。",
+        "options": [
+          "淡",
+          "谈",
+          "炎"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx15",
+        "lesson": 9,
+        "sentence": "选出正确的字：国旗在国___那天高高飘扬。",
+        "options": [
+          "床",
+          "庆",
+          "应"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx16",
+        "lesson": 9,
+        "sentence": "选出正确的字：这是一本很有名的经___著作，大家都爱读。",
+        "options": [
+          "曲",
+          "典",
+          "共"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx17",
+        "lesson": 9,
+        "sentence": "选出正确的字：请把这几段话的意思概___一下。",
+        "options": [
+          "抬",
+          "括",
+          "活"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx18",
+        "lesson": 9,
+        "sentence": "选出正确的字：历___老师给我们讲了很多古代的故事。",
+        "options": [
+          "吏",
+          "史",
+          "使"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx19",
+        "lesson": 9,
+        "sentence": "选出正确的字：这道题他想了___遍，终于做对了。",
+        "options": [
+          "几",
+          "凡",
+          "机"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx20",
+        "lesson": 9,
+        "sentence": "选出正确的字：只要坚___锻炼，身体就会越来越好。",
+        "options": [
+          "侍",
+          "诗",
+          "持"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx21",
+        "lesson": 9,
+        "sentence": "选出正确的字：那位政府官___正在认真听大家的意见。",
+        "options": [
+          "宫",
+          "管",
+          "官"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx22",
+        "lesson": 10,
+        "sentence": "选出正确的字：夜晚走在___生的小路上，我有点害怕。",
+        "options": [
+          "阵",
+          "陌",
+          "陋"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx23",
+        "lesson": 10,
+        "sentence": "选出正确的字：小狗汪汪叫，你听见了___？",
+        "options": [
+          "吗",
+          "码",
+          "妈"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx24",
+        "lesson": 10,
+        "sentence": "选出正确的字：同学们围在一起___论怎么布置教室。",
+        "options": [
+          "寸",
+          "讨",
+          "时"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx25",
+        "lesson": 10,
+        "sentence": "选出正确的字：弟弟吃饭总挑食，真让人讨___。",
+        "options": [
+          "厌",
+          "庆",
+          "压"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx26",
+        "lesson": 10,
+        "sentence": "选出正确的字：下个月我们要去外婆家拜___。",
+        "options": [
+          "访",
+          "仿",
+          "防"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx27",
+        "lesson": 10,
+        "sentence": "选出正确的字：请把今天学到的内容___在本子上。",
+        "options": [
+          "已",
+          "纪",
+          "记"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx28",
+        "lesson": 10,
+        "sentence": "选出正确的字：看到小狗受伤了，我实在不___心走开。",
+        "options": [
+          "刃",
+          "忍",
+          "认"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx29",
+        "lesson": 10,
+        "sentence": "选出正确的字：他觉得自己被冤枉了，心里很委___。",
+        "options": [
+          "届",
+          "屈",
+          "掘"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx30",
+        "lesson": 10,
+        "sentence": "选出正确的字：他觉得很___屈，一句话也没说。",
+        "options": [
+          "季",
+          "委",
+          "秀"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx31",
+        "lesson": 10,
+        "sentence": "选出正确的字：他射箭很准，箭箭都射___靶心。",
+        "options": [
+          "中",
+          "申",
+          "由"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx32",
+        "lesson": 10,
+        "sentence": "选出正确的字：小朋友___钢琴，指尖在琴键上轻轻跳动。",
+        "options": [
+          "弹",
+          "蝉",
+          "单"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx33",
+        "lesson": 10,
+        "sentence": "选出正确的字：孩子们在草地上玩得很___，笑声不断。",
+        "options": [
+          "疯",
+          "风",
+          "枫"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx34",
+        "lesson": 10,
+        "sentence": "选出正确的字：这次比赛的结___还没有公布。",
+        "options": [
+          "局",
+          "句",
+          "居"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx35",
+        "lesson": 10,
+        "sentence": "选出正确的字：池塘里蓄满了一___清水。",
+        "options": [
+          "注",
+          "汪",
+          "江"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx36",
+        "lesson": 10,
+        "sentence": "选出正确的字：别把房间___得乱七八糟，要保持整洁。",
+        "options": [
+          "稿",
+          "搞",
+          "镐"
+        ],
+        "answerIndex": 1
       }
     ]
   },
