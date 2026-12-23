@@ -29,7 +29,7 @@ EX = {
         'plant': 'Plants need water.', 'need': 'Plants need air.', 'give': 'Plants give us fruit.',
         'flower': 'We can water the flowers.', 'tree': 'We can plant a tree.', 'grass': 'We can water the grass.'},
     5: {'blue': "It's blue.", 'black': "It's black.", 'white': "It's white.", 'orange': "It's orange.",
-        'pink': 'I like pink.', 'purple': 'I like purple.', 'brown': "It's brown.",
+        'pink': 'I like red and pink.', 'purple': 'I like purple.', 'brown': "It's brown.",
         'like': 'I like blue.', 'what': 'What colour is it?'},
     6: {'old': 'How old are you?', 'year': "I'm five years old.", 'one': 'One, two, three.', 'two': 'Two apples.',
         'three': 'Three bananas.', 'four': 'Four apples.', 'five': "I'm five years old.", 'six': 'Six bananas.',
