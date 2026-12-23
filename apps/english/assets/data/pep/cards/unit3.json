@@ -120,7 +120,7 @@
     {
       "en": "zoo",
       "zh": "动物园",
-      "example": "I see a panda at the zoo.",
+      "example": "Let's go to the zoo.",
       "imageAsset": "assets/art/pep/words/zoo.svg",
       "audioAsset": "assets/audio/zoo.wav",
       "slowAudioAsset": "assets/audio/slow/zoo.wav"

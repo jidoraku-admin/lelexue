@@ -3,7 +3,7 @@
     "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
     "subject": "chinese",
     "unit": "第 1 单元（统编版三年级上册）句中选词，CH-11-b5",
-    "source": "由 chinese-unit1.json 的 stepSentenceFill 7 题逐题转换，句子、选项、答案不变；句中空缺保持「___」；CH-98 另补形近字辨认题 23 题（sfx1–sfx23）",
+    "source": "由 chinese-unit1.json 的 stepSentenceFill 7 题逐题转换，句子、选项、答案不变；句中空缺保持「___」；CH-98 另补形近字辨认题 23 题（sfx1–sfx23）；CH-105 另补词语表词选词填空 20 题（sfw1–sfw20）",
     "note": "原创题目，不含课文原文（0003）；status=draft，发布需真人审核记录（question-model §4）；知识点 k041–k047，一题一码；课次放 params"
   },
   "items": [
@@ -1532,6 +1532,906 @@
       "source": {
         "origin": "original",
         "reference": "统编版三年级上册第 1 单元 第 3 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i435",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k098"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "每天早上，同学们背着书包走进___。"
+      },
+      "options": [
+        {
+          "text": "学校"
+        },
+        {
+          "text": "山坡"
+        },
+        {
+          "text": "声音"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「学校」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i436",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k099"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "我们的___里有操场、教室和图书馆。"
+      },
+      "options": [
+        {
+          "text": "热闹"
+        },
+        {
+          "text": "学校"
+        },
+        {
+          "text": "古老"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「学校」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i437",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k100"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "语文老师让我们在家预习新的___。"
+      },
+      "options": [
+        {
+          "text": "学校"
+        },
+        {
+          "text": "枝干"
+        },
+        {
+          "text": "课文"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「课文」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i438",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k101"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "这篇___写得很生动，我读了两遍。"
+      },
+      "options": [
+        {
+          "text": "课文"
+        },
+        {
+          "text": "山坡"
+        },
+        {
+          "text": "粗壮"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「课文」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i439",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k102"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "安静的夜里，远处传来了清脆的___。"
+      },
+      "options": [
+        {
+          "text": "枝干"
+        },
+        {
+          "text": "声音"
+        },
+        {
+          "text": "山坡"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「声音」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i440",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k103"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "他的___很好听，唱起歌来大家都爱听。"
+      },
+      "options": [
+        {
+          "text": "古老"
+        },
+        {
+          "text": "学校"
+        },
+        {
+          "text": "声音"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「声音」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i441",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k104"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "这座___的石桥已经有几百年历史了。"
+      },
+      "options": [
+        {
+          "text": "古老"
+        },
+        {
+          "text": "热闹"
+        },
+        {
+          "text": "洁白"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「古老」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i442",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k105"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "爷爷给我们讲了一个很___的传说。"
+      },
+      "options": [
+        {
+          "text": "粗壮"
+        },
+        {
+          "text": "古老"
+        },
+        {
+          "text": "洁白"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「古老」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i443",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k106"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "大风吹来，树的___轻轻摇晃起来。"
+      },
+      "options": [
+        {
+          "text": "课文"
+        },
+        {
+          "text": "声音"
+        },
+        {
+          "text": "枝干"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「枝干」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i444",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k107"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "冬天，树叶落光了，只剩下光秃秃的___。"
+      },
+      "options": [
+        {
+          "text": "枝干"
+        },
+        {
+          "text": "学校"
+        },
+        {
+          "text": "热闹"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「枝干」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i445",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k108"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "雪后的原野一片___，像铺了一层棉被。"
+      },
+      "options": [
+        {
+          "text": "热闹"
+        },
+        {
+          "text": "洁白"
+        },
+        {
+          "text": "古老"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 1,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「洁白」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i446",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k109"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "午后下了一场___，空气一下子凉爽了。"
+      },
+      "options": [
+        {
+          "text": "风笛"
+        },
+        {
+          "text": "功课"
+        },
+        {
+          "text": "阵雨"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「阵雨」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i447",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k110"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "乌云飘过来，一场___说下就下。"
+      },
+      "options": [
+        {
+          "text": "阵雨"
+        },
+        {
+          "text": "放学"
+        },
+        {
+          "text": "老师"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「阵雨」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i448",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k111"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "我___这道题有点难，想请老师讲一讲。"
+      },
+      "options": [
+        {
+          "text": "湿润"
+        },
+        {
+          "text": "觉得"
+        },
+        {
+          "text": "狂欢"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「觉得」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i449",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k112"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "他___今天的天气很舒服，就出去散步了。"
+      },
+      "options": [
+        {
+          "text": "风笛"
+        },
+        {
+          "text": "轰响"
+        },
+        {
+          "text": "觉得"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「觉得」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i450",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k113"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "到了___的时间，同学们背起书包回家了。"
+      },
+      "options": [
+        {
+          "text": "放学"
+        },
+        {
+          "text": "风笛"
+        },
+        {
+          "text": "狂欢"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「放学」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i451",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k114"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "铃声一响就___了，同学们排队走出校门。"
+      },
+      "options": [
+        {
+          "text": "阵雨"
+        },
+        {
+          "text": "放学"
+        },
+        {
+          "text": "湿润"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「放学」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i452",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k115"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "上课了，___在黑板上写下了今天要学的生字。"
+      },
+      "options": [
+        {
+          "text": "阵雨"
+        },
+        {
+          "text": "风笛"
+        },
+        {
+          "text": "老师"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「老师」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i453",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k116"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "我们都很尊敬教我们语文的___。"
+      },
+      "options": [
+        {
+          "text": "老师"
+        },
+        {
+          "text": "功课"
+        },
+        {
+          "text": "湿润"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「老师」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课词语表词选词填空（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i454",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k117"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "节日的夜晚，广场上的人们尽情地___。"
+      },
+      "options": [
+        {
+          "text": "觉得"
+        },
+        {
+          "text": "狂欢"
+        },
+        {
+          "text": "放学"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "读一读句子，想一想哪个词放进去最通顺。"
+      },
+      "explanation": {
+        "text": "这里应选「狂欢」，句意才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课词语表词选词填空（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,

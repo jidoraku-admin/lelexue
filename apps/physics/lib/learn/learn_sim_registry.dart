@@ -15,6 +15,10 @@ import '../ch04_mirror_image_observation_page.dart';
 import '../ch04_reflection_observation.dart';
 import '../ch04_refraction_observation.dart';
 import 'learn_sim_refraction.dart';
+import 'learn_sim_lens.dart';
+import 'learn_sim_density.dart';
+import '../ch06_density_observation.dart';
+import '../ch05_lens_image_observation.dart';
 import '../ch04_reflection_observation_page.dart';
 import '../ch04_straight_light_observation.dart';
 import '../ch04_straight_light_observation_page.dart';
@@ -49,6 +53,8 @@ const Set<String> kLearnSimImplemented = {
   'ch04_reflection',
   'ch04_mirror',
   'ch04_refraction',
+  'ch05_lens_image',
+  'ch06_density',
 };
 
 const List<String> learnSimTextKeys = ['simPlaceholder', 'simLoadFailed'];
@@ -196,6 +202,18 @@ class _LearnSimLoader extends StatelessWidget {
                 )
               : e.pageKind == 'ch04_refraction'
               ? _EmbeddedRefraction(
+                  file: e.dataFile,
+                  hint: reg.texts[e.hintKey] ?? '',
+                  failText: reg.texts['simLoadFailed']!,
+                )
+              : e.pageKind == 'ch05_lens_image'
+              ? _EmbeddedLens(
+                  file: e.dataFile,
+                  hint: reg.texts[e.hintKey] ?? '',
+                  failText: reg.texts['simLoadFailed']!,
+                )
+              : e.pageKind == 'ch06_density'
+              ? _EmbeddedDensity(
                   file: e.dataFile,
                   hint: reg.texts[e.hintKey] ?? '',
                   failText: reg.texts['simLoadFailed']!,
@@ -353,6 +371,54 @@ class _EmbeddedMelting extends StatelessWidget {
           ui: d.$2,
           embedded: true,
         );
+      },
+    );
+  }
+}
+
+class _EmbeddedLens extends StatelessWidget {
+  const _EmbeddedLens({
+    required this.file,
+    required this.hint,
+    required this.failText,
+  });
+  final String file;
+  final String hint;
+  final String failText;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<LensData>(
+      future: loadPhysicsString(physicsData(file)).then(parseLensData),
+      builder: (context, snap) {
+        if (snap.hasError) return LxEmptyState(message: failText);
+        final d = snap.data;
+        if (d == null) return const Center(child: CircularProgressIndicator());
+        return LearnLensSim(data: d, hint: hint);
+      },
+    );
+  }
+}
+
+class _EmbeddedDensity extends StatelessWidget {
+  const _EmbeddedDensity({
+    required this.file,
+    required this.hint,
+    required this.failText,
+  });
+  final String file;
+  final String hint;
+  final String failText;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<DensityData>(
+      future: loadPhysicsString(physicsData(file)).then(parseDensityData),
+      builder: (context, snap) {
+        if (snap.hasError) return LxEmptyState(message: failText);
+        final d = snap.data;
+        if (d == null) return const Center(child: CircularProgressIndicator());
+        return LearnDensitySim(data: d, hint: hint);
       },
     );
   }

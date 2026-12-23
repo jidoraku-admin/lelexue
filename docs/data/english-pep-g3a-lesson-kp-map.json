@@ -1651,8 +1651,8 @@
         "give us",
         "Plants can give"
        ],
-       "study": {"give us": ["u4-c"], "Plants can give": ["u4-c"]},
-       "practice": {"give us": ["english.g3.pep.u04.ch022"], "Plants can give": ["english.g3.pep.u04.ch022"]},
+       "study": {"give us": ["u4-b"], "Plants can give": ["u4-b"]},
+       "practice": {"give us": ["english.g3.pep.u04.ch022"], "Plants can give": ["english.g3.pep.u04.ch022", "english.g3.pep.u04.ch023"]},
        "status": "covered"
       }
      ]
