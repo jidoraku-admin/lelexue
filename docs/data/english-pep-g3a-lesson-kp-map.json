@@ -1059,6 +1059,15 @@
         "What's this": [
          "u3-b",
          "u3-c"
+        ],
+        "Let's go to the zoo": [
+         "u3-b"
+        ],
+        "What's that": [
+         "u3-b"
+        ],
+        "It's cute": [
+         "u3-b"
         ]
        },
        "practice": {
@@ -1066,6 +1075,15 @@
          "english.g3.pep.u03.ch001",
          "english.g3.pep.u03.ch003",
          "english.g3.pep.u03.ch005"
+        ],
+        "Let's go to the zoo": [
+         "english.g3.pep.u03.ch017"
+        ],
+        "What's that": [
+         "english.g3.pep.u03.ch019"
+        ],
+        "It's cute": [
+         "english.g3.pep.u03.ch020"
         ]
        },
        "status": "covered"
@@ -1111,6 +1129,12 @@
         "fox": [
          "u3-b",
          "u3-c"
+        ],
+        "zoo": [
+         "u3-b"
+        ],
+        "red panda": [
+         "u3-b"
         ]
        },
        "practice": {
@@ -1141,6 +1165,12 @@
         "fox": [
          "english.g3.pep.u03.ch008",
          "english.g3.pep.u03.jp005"
+        ],
+        "zoo": [
+         "english.g3.pep.u03.ch017"
+        ],
+        "red panda": [
+         "english.g3.pep.u03.ch018"
         ]
        },
        "status": "covered"
