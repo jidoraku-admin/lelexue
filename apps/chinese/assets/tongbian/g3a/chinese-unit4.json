@@ -463,46 +463,46 @@
       {
         "id": "sf1",
         "lesson": 11,
-        "sentence": "老师常说，做事要守___，不能随便破坏。",
+        "sentence": "这是一个___的水杯，商店里到处都能买到。",
         "options": [
-          "规矩",
-          "希望",
-          "普通"
+          "普通",
+          "神仙",
+          "指甲"
         ],
         "answerIndex": 0
       },
       {
         "id": "sf2",
         "lesson": 11,
-        "sentence": "他生病后变得很___，衣服都显得大了。",
+        "sentence": "爷爷腰间挂着一个___，里面装着水。",
         "options": [
-          "瘦弱",
-          "希望",
-          "联系"
+          "葫芦",
+          "指甲",
+          "条件"
         ],
         "answerIndex": 0
       },
       {
         "id": "sf3",
-        "lesson": 11,
-        "sentence": "放学后，我打电话和远方的朋友___。",
+        "lesson": 12,
+        "sentence": "他___还在教室里，现在不知去哪儿了。",
         "options": [
-          "普通",
-          "联系",
-          "规矩"
+          "刚才",
+          "做梦",
+          "当然"
         ],
-        "answerIndex": 1
+        "answerIndex": 0
       },
       {
         "id": "sf4",
         "lesson": 12,
-        "sentence": "药片太大，他费了好大劲才___下去。",
+        "sentence": "同学掉进了水里，大家大声喊___。",
         "options": [
-          "吞咽",
-          "答应",
-          "骨头"
+          "旅行",
+          "救命",
+          "牙齿"
         ],
-        "answerIndex": 0
+        "answerIndex": 1
       },
       {
         "id": "sf5",
@@ -518,57 +518,57 @@
       {
         "id": "sf6",
         "lesson": 12,
-        "sentence": "小狗叼着一根___跑开了。",
+        "sentence": "小狗摇着___，高兴地跑了过来。",
         "options": [
-          "骨头",
-          "胃口",
+          "旅行",
+          "尾巴",
           "答应"
         ],
-        "answerIndex": 0
+        "answerIndex": 1
       },
       {
         "id": "sf7",
         "lesson": 12,
-        "sentence": "他生了病，一点儿___也没有。",
+        "sentence": "小猫的___又尖又白，一口咬住了鱼。",
         "options": [
-          "骨头",
-          "吞咽",
-          "胃口"
+          "食物",
+          "尾巴",
+          "牙齿"
         ],
         "answerIndex": 2
       },
       {
         "id": "sf8",
-        "lesson": 13,
-        "sentence": "校长在会上___了新的比赛安排。",
+        "lesson": 12,
+        "sentence": "暑假里，我们一家人去海边___。",
         "options": [
-          "毁坏",
-          "宣布",
-          "聚集"
+          "旅行",
+          "尾巴",
+          "牙齿"
         ],
-        "answerIndex": 1
+        "answerIndex": 0
       },
       {
         "id": "sf9",
-        "lesson": 13,
-        "sentence": "他每天坚持练习，真有___啊。",
+        "lesson": 12,
+        "sentence": "他向学校___参加比赛。",
         "options": [
-          "毅力",
-          "宣布",
-          "聚集"
+          "申请",
+          "让步",
+          "所以"
         ],
         "answerIndex": 0
       },
       {
         "id": "sf10",
-        "lesson": 13,
-        "sentence": "周末，同学们___在操场上练习跳绳。",
+        "lesson": 11,
+        "sentence": "小猫被雨淋湿了，样子很___。",
         "options": [
-          "毁坏",
-          "宣布",
-          "聚集"
+          "可怜",
+          "葫芦",
+          "条件"
         ],
-        "answerIndex": 2
+        "answerIndex": 0
       },
       {
         "id": "sfx1",
