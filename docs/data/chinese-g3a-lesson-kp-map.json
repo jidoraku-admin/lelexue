@@ -1240,13 +1240,13 @@
    "afterClassItems": [
     {
      "textbook": "（阅读策略）读时预测后面内容，说怎么猜的",
-     "productIds": [],
-     "status": "missing"
+     "productIds": ["u3-l8#skill"],
+     "status": "partial"
     },
     {
      "textbook": "预测线索=题目、插图、内容线索",
-     "productIds": [],
-     "status": "missing"
+     "productIds": ["u3-l8#skill"],
+     "status": "partial"
     },
     {
      "textbook": "说老屋的印象",
@@ -1416,13 +1416,13 @@
    "afterClassItems": [
     {
      "textbook": "读故事边读边预测",
-     "productIds": [],
-     "status": "missing"
+     "productIds": ["u3-l9#skill"],
+     "status": "partial"
     },
     {
      "textbook": "预测要有依据，读完与原文对照并修正",
-     "productIds": [],
-     "status": "missing"
+     "productIds": ["u3-l9#skill"],
+     "status": "partial"
     },
     {
      "textbook": "读标题、书名猜内容",
@@ -1513,8 +1513,8 @@
    "afterClassItems": [
     {
      "textbook": "预测故事结局并说理由，听结局后对照",
-     "productIds": [],
-     "status": "missing"
+     "productIds": ["u3-l10#skill"],
+     "status": "partial"
     },
     {
      "textbook": "说喜欢的内容",
@@ -2124,8 +2124,8 @@
    "afterClassItems": [
     {
      "textbook": "默读，找作者细致观察了哪些事物",
-     "productIds": [],
-     "status": "missing"
+     "productIds": ["u5-l14#skill"],
+     "status": "partial"
     },
     {
      "textbook": "读句子想象翠鸟捕鱼（加点动词）",
