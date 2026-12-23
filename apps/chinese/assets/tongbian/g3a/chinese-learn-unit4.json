@@ -2386,15 +2386,41 @@
        ]
       ]
      ]
+    },
+    "普": {
+     "pinyin": "pǔ",
+     "radical": "日",
+     "radicalName": "日字底",
+     "strokeCount": 12,
+     "structure": "上下",
+     "meaning": "全面；一般",
+     "words": [
+      "普通",
+      "普遍"
+     ]
+    },
+    "式": {
+     "pinyin": "shì",
+     "radical": "弋",
+     "radicalName": "弋字头",
+     "strokeCount": 6,
+     "structure": "半包围",
+     "meaning": "样子；格式",
+     "words": [
+      "样式",
+      "式样"
+     ]
     }
    },
    "writeChars": [
     "葫",
     "芦",
     "错",
+    "普",
     "宫",
     "肯",
     "冒",
+    "式",
     "怜"
    ]
   },

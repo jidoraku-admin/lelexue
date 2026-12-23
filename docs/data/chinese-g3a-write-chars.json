@@ -1,7 +1,7 @@
 {
   "source": "写字表 P112–113（docs/data/chinese-g3a-char-lists.json）按课归属；字形更正见 CH-93。只记字，不记教材原文（0003）。",
   "total": 250,
-  "inDictation": 130,
+  "inDictation": 142,
   "lessons": {
     "1": {
       "writeChars": "坡球招呼飘扬读热闹粗壮洁",
@@ -40,8 +40,8 @@
     },
     "8": {
       "writeChars": "屋板准备等暴哦钻爬漂晒恒圣萌妥轴阁培厘",
-      "dictationNow": "哦",
-      "missingCards": "屋板准备等暴钻爬漂晒恒圣萌妥轴阁培厘"
+      "dictationNow": "屋板准备等暴哦钻爬漂晒",
+      "missingCards": "恒圣萌妥轴阁培厘"
     },
     "9": {
       "writeChars": "",
@@ -55,8 +55,8 @@
     },
     "11": {
       "writeChars": "葫芦错普宫肯冒式怜",
-      "dictationNow": "葫芦错宫肯冒怜",
-      "missingCards": "普式"
+      "dictationNow": "葫芦错普宫肯冒式怜",
+      "missingCards": ""
     },
     "12": {
       "writeChars": "旅另睛及卷救命尾齿胃管刚咬申介绍宗旨占乏",
