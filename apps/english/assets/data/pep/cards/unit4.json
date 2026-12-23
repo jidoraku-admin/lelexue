@@ -116,6 +116,46 @@
       "imageAsset": "assets/art/pep/words/grass.svg",
       "audioAsset": "assets/audio/grass.wav",
       "slowAudioAsset": "assets/audio/slow/grass.wav"
+    },
+    {
+      "en": "school",
+      "zh": "学校",
+      "example": "We go to school.",
+      "imageAsset": "assets/art/pep/words/school.svg",
+      "audioAsset": "assets/audio/school.wav",
+      "slowAudioAsset": "assets/audio/slow/school.wav"
+    },
+    {
+      "en": "garden",
+      "zh": "花园",
+      "example": "The school garden is nice.",
+      "imageAsset": "assets/art/pep/words/garden.svg",
+      "audioAsset": "assets/audio/garden.wav",
+      "slowAudioAsset": "assets/audio/slow/garden.wav"
+    },
+    {
+      "en": "new",
+      "zh": "新的",
+      "example": "We have a new garden.",
+      "imageAsset": "assets/art/pep/words/new.svg",
+      "audioAsset": "assets/audio/new.wav",
+      "slowAudioAsset": "assets/audio/slow/new.wav"
+    },
+    {
+      "en": "us",
+      "zh": "我们",
+      "example": "Plants give us air.",
+      "imageAsset": "assets/art/pep/words/us.svg",
+      "audioAsset": "assets/audio/us.wav",
+      "slowAudioAsset": "assets/audio/slow/us.wav"
+    },
+    {
+      "en": "them",
+      "zh": "他们；它们",
+      "example": "We can water them.",
+      "imageAsset": "assets/art/pep/words/them.svg",
+      "audioAsset": "assets/audio/them.wav",
+      "slowAudioAsset": "assets/audio/slow/them.wav"
     }
   ],
   "sentences": [
