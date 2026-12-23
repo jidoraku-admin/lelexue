@@ -23,7 +23,6 @@ void main() {
     'en.g3a.u03.a.letters-i-l',
     'en.g3a.u03.r.reading',
     'en.g3a.u04.a.letters-m-p',
-    'en.g3a.u04.b.start-to-read',
     'en.g3a.u04.r.reading',
     'en.g3a.u05.a.letters-q-u',
     'en.g3a.u05.r.reading',
