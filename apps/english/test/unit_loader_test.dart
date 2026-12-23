@@ -230,8 +230,8 @@ void main() {
       expect(words.length, unit2.words.length);
     });
 
-    test('未核对的单元标记为 not_checked', () {
-      expect(unit2.isValidated, isFalse);
+    test('Unit 2 已按 #5296 对照课本核对，标记为 passed', () {
+      expect(unit2.isValidated, isTrue);
     });
   });
 }
