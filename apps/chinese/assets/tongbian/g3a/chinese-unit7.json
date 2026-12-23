@@ -803,6 +803,28 @@
           "去"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "sfx28",
+        "lesson": 22,
+        "sentence": "选出正确的字：螃___的两只大钳子很有力。",
+        "options": [
+          "蟹",
+          "解",
+          "邂"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx29",
+        "lesson": 22,
+        "sentence": "选出正确的字：餐桌上摆着一盘香喷喷的大闸___。",
+        "options": [
+          "蟹",
+          "懈",
+          "卸"
+        ],
+        "answerIndex": 0
       }
     ]
   },
