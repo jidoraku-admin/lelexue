@@ -1530,6 +1530,96 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i883",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "「光年」是哪一种物理量的单位？"
+   },
+   "options": [
+    {
+     "text": "长度（距离）"
+    },
+    {
+     "text": "时间"
+    },
+    {
+     "text": "速度"
+    },
+    {
+     "text": "质量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "光年是光在真空中一年走过的距离，虽然名字里有「年」，但它是长度单位。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 1 节拓展点 4.1.8（p.91–92）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i884",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "天文学家为什么常用「光年」表示恒星之间的距离？"
+   },
+   "options": [
+    {
+     "text": "恒星之间的距离非常大，用米、千米数字太大"
+    },
+    {
+     "text": "因为光年比米更短"
+    },
+    {
+     "text": "因为光年是时间单位，好计算"
+    },
+    {
+     "text": "因为恒星离我们只有一年的路程"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "恒星间距离极大，用光走一年的距离做单位，数字更简洁。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 1 节拓展点 4.1.8（p.91–92）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
