@@ -8,6 +8,8 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
 kp = json.loads((root / "docs/data/chemistry-g9a-kp-map.json").read_text(encoding="utf-8"))
+# 待补缺口只许减少：C-IN-55 补齐 KP-127 练、KP-177 学后从这里删除
+PENDING = {"KP-127", "KP-177"}
 errors, warns = [], []
 ids = set()
 for l in kp["lessons"]:
@@ -17,7 +19,9 @@ for l in kp["lessons"]:
         ids.add(k["id"])
         pr = k["product"]
         if not (pr["learn"] and pr["quiz"]):
-            warns.append("%s %s P%s 缺学页或题库" % (k["id"], l["title"], k["page"]))
+            # C-IN-57 硬校验：每点 ≥1 学＋≥2 题；只允许 PENDING 登记的待补点
+            (warns if k["id"] in PENDING else errors).append(
+                "%s %s P%s 缺学页或题库" % (k["id"], l["title"], k["page"]))
 if kp["kp_count"] != len(ids):
     errors.append("kp_count 与实际不符")
 tb_nums = {e["name"].replace("实验", "") for e in kp["experiments"] if re.match(r"实验\d-\d", e["name"])}

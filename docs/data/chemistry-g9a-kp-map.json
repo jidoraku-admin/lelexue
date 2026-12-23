@@ -231,8 +231,8 @@
      ],
      "text": "化学研究物质组成结构性质转化应用；化学与衣食住行",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -243,8 +243,8 @@
      "page": 3,
      "text": "化学发展：古代化学实践、拉瓦锡/道尔顿/阿伏加德罗/门捷列夫",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -255,8 +255,8 @@
      "page": 4,
      "text": "我国化学成就、本书栏目说明",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -276,8 +276,8 @@
      "page": 8,
      "text": "实验1-1 水沸腾/石蜡熔化/氢氧化钠+硫酸铜/大理石+盐酸",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -288,8 +288,8 @@
      "page": 8,
      "text": "实验图标与安全(护目镜、洗手、用电、排风、热烫、明火、锐器)",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -300,8 +300,8 @@
      "page": 10,
      "text": "方法导引：实验现象的观察与描述",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -375,8 +375,8 @@
      "page": 12,
      "text": "实验1-2 氧气与二氧化碳性质比较",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -387,8 +387,8 @@
      "page": 12,
      "text": "性质决定用途",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -408,8 +408,8 @@
      "page": 14,
      "text": "化学实验室的由来、科学探究的重要场所",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -420,8 +420,8 @@
      "page": 14,
      "text": "实验室规则、布局、疏散通道与灭火器材",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -432,7 +432,7 @@
      "page": 15,
      "text": "常用化学实验仪器(图1-9、附录Ⅰ)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": true,
       "explain": true
@@ -444,8 +444,8 @@
      "page": 15,
      "text": "危险化学品标志与试剂柜",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -468,7 +468,7 @@
      "page": 16,
      "text": "固体试剂取用(药匙、镊子、块状横放、粉末纸槽) 实验1-3",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -480,8 +480,8 @@
      "page": 17,
      "text": "液体试剂取用(倾倒法：瓶塞倒放、标签向手心、瓶口紧挨)",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": true,
       "explain": false
      },
@@ -492,8 +492,8 @@
      "page": 17,
      "text": "量筒量取与读数(凹液面最低处；仰视俯视)",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": true
      },
@@ -504,7 +504,7 @@
      "page": 17,
      "text": "胶头滴管的使用",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": true,
       "explain": true
@@ -516,8 +516,8 @@
      "page": 18,
      "text": "实验1-4 石灰水+酚酞；碳酸钠/大理石+稀盐酸",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -528,7 +528,7 @@
      "page": 18,
      "text": "酒精灯使用(禁止添加/引燃/吹灭；灯帽盖灭；湿抹布扑盖)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": true,
       "explain": true
@@ -552,8 +552,8 @@
      "page": 20,
      "text": "仪器装置的连接(导管、橡胶塞的连接方法)",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -564,8 +564,8 @@
      "page": 20,
      "text": "检查装置气密性(手握法)",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -579,7 +579,7 @@
      ],
      "text": "玻璃仪器的洗涤标准 实验1-6",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -592,7 +592,7 @@
      "text": "探究：观察与描述蜡烛及其燃烧",
      "product": {
       "learn": true,
-      "quiz": false,
+      "quiz": true,
       "game": true,
       "explain": true
      },
@@ -604,7 +604,7 @@
      "text": "科学探究：观察实验获取证据，分析推理得结论",
      "product": {
       "learn": true,
-      "quiz": false,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -615,8 +615,8 @@
      "page": 23,
      "text": "探究(实验)报告格式",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -636,8 +636,8 @@
      "page": 30,
      "text": "拉瓦锡用汞研究空气成分",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -648,8 +648,8 @@
      "page": 31,
      "text": "稀有气体的发现",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -660,7 +660,7 @@
      "page": 31,
      "text": "空气成分体积分数(78/21/0.94/0.04/0.02)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -697,7 +697,7 @@
      "text": "数字化实验测氧气含量(STS)",
      "product": {
       "learn": true,
-      "quiz": false,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -708,8 +708,8 @@
      "page": 33,
      "text": "氧气的用途(呼吸、炼钢、医疗、气焊、航天)",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -723,7 +723,7 @@
      ],
      "text": "氮气的性质与用途(氮肥、保护气、液氮冷冻)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -855,7 +855,7 @@
      "page": 41,
      "text": "化合反应",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -868,7 +868,7 @@
      "text": "氧化反应与缓慢氧化(呼吸、腐烂、酿醋)",
      "product": {
       "learn": true,
-      "quiz": false,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -891,8 +891,8 @@
      ],
      "text": "工业制氧(分离液态空气，蓝色钢瓶)",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -904,7 +904,7 @@
      "text": "实验2-5 加热高锰酸钾制氧(棉花、排水法、气泡连续均匀)",
      "product": {
       "learn": true,
-      "quiz": false,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -916,7 +916,7 @@
      "text": "高锰酸钾分解的文字表达式(锰酸钾+二氧化锰+氧气)",
      "product": {
       "learn": true,
-      "quiz": false,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -954,7 +954,7 @@
      "page": 46,
      "text": "分解反应",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -966,8 +966,8 @@
      "page": 46,
      "text": "分类的科学方法(物质、反应分类)",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -978,8 +978,8 @@
      "page": 47,
      "text": "方法导引：实验探究的一般思路",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -990,8 +990,8 @@
      "page": 47,
      "text": "STS：催化剂在化工中的应用(合成氨、石油炼制)",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1035,7 +1035,7 @@
      "page": 53,
      "text": "实验活动1 氧气性质(木炭→石灰水变浑浊；铁丝瓶底留水)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": true,
       "explain": false
@@ -1047,7 +1047,7 @@
      "page": 53,
      "text": "实验活动1 问题与交流(气密性其他方法、氧气不纯原因、木炭缓慢插入)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -1096,7 +1096,7 @@
      "text": "物质由分子、原子等微观粒子构成",
      "product": {
       "learn": true,
-      "quiz": false,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1131,8 +1131,8 @@
      "page": 58,
      "text": "探究：分子运动现象(酚酞与浓氨水)",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": true,
       "explain": false
      },
@@ -1155,7 +1155,7 @@
      "page": 59,
      "text": "物理变化中分子不变、化学变化中分子改变；分子是保持化学性质的最小粒子",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -1168,7 +1168,7 @@
      "text": "分子由原子构成(氧、氢、二氧化碳、氨分子的构成)",
      "product": {
       "learn": true,
-      "quiz": false,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1191,8 +1191,8 @@
      "page": 61,
      "text": "思考讨论 氢气在氯气中燃烧 分子原子的变化",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1206,8 +1206,8 @@
      ],
      "text": "科学史话 原子的猜想与证实(道尔顿、德谟克利特等)",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1263,7 +1263,7 @@
      "page": 66,
      "text": "原子结构示意图",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -1275,7 +1275,7 @@
      "page": 67,
      "text": "最外层电子数与化学性质(稳定结构、得失电子)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -1299,7 +1299,7 @@
      "page": 68,
      "text": "相对原子质量(碳原子质量的1/12)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -1356,7 +1356,7 @@
      "page": 73,
      "text": "化学变化中元素种类不变；物质由原子/分子/离子构成",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -1380,8 +1380,8 @@
      "page": 75,
      "text": "元素名称偏旁规律、徐寿",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1437,8 +1437,8 @@
      "page": 83,
      "text": "海水淡化",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1464,8 +1464,8 @@
      "page": 84,
      "text": "STS：南水北调、都江堰等调水工程",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1476,7 +1476,7 @@
      "page": 86,
      "text": "自来水厂净水流程(沉降、过滤、吸附、消毒)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": true
@@ -1584,8 +1584,8 @@
      "page": 91,
      "text": "实验4-4 氢气燃烧，罩干燥烧杯",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1611,8 +1611,8 @@
      "page": 93,
      "text": "科学史话：水的组成揭秘(普里斯特利、卡文迪什、拉瓦锡)",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1647,8 +1647,8 @@
      "page": 94,
      "text": "分类是一种科学方法",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1680,7 +1680,7 @@
      "page": 97,
      "text": "H、2H、H2、2H2的意义",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -1692,8 +1692,8 @@
      "page": 97,
      "text": "单质化学式书写(稀有气体、金属、气态非金属)",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1704,7 +1704,7 @@
      "page": 97,
      "text": "化合物化学式书写与读法(某化某)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -1728,8 +1728,8 @@
      "page": 99,
      "text": "常见元素和根的化合价、原子团(根)",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1740,7 +1740,7 @@
      "page": 100,
      "text": "根据化合价推求化学式(最小公倍数法)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -1753,7 +1753,7 @@
      "text": "相对分子质量计算",
      "product": {
       "learn": true,
-      "quiz": false,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1779,8 +1779,8 @@
      ],
      "text": "元素质量分数计算",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1792,7 +1792,7 @@
      "text": "实验活动2 水的生成与分解(氢气燃烧+电解水，木条检验)",
      "product": {
       "learn": true,
-      "quiz": false,
+      "quiz": true,
       "game": true,
       "explain": false
      },
@@ -1824,8 +1824,8 @@
      "page": 110,
      "text": "拉瓦锡氧化汞定量实验",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1836,8 +1836,8 @@
      "page": 111,
      "text": "探究：铜+氧气、铁+硫酸铜 反应前后总质量的测定",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -1872,7 +1872,7 @@
      "page": 113,
      "text": "实验5-2 镁条燃烧质量变化",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -1896,7 +1896,7 @@
      "page": 114,
      "text": "科学史话：质量守恒定律的发现(波义耳、罗蒙诺索夫)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": false,
       "game": false,
       "explain": false
@@ -1980,7 +1980,7 @@
      ],
      "text": "根据化学方程式进行简单计算(设、写、找、列、答)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -1992,7 +1992,7 @@
      "page": 121,
      "text": "含杂质计算以后学习",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -2037,8 +2037,8 @@
      "page": 129,
      "text": "木炭、焦炭、活性炭、炭黑",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -2085,7 +2085,7 @@
      "page": 132,
      "text": "碳与氧气反应(充分→CO2，不充分→CO)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -2097,7 +2097,7 @@
      "page": 133,
      "text": "实验6-2 木炭还原氧化铜；还原反应",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -2109,7 +2109,7 @@
      "page": 133,
      "text": "碳还原氧化物用于冶金；CO2+C→2CO",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -2121,8 +2121,8 @@
      "page": 135,
      "text": "物质的性质与结构、用途的关系",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": true
      },
@@ -2154,7 +2154,7 @@
      "page": 136,
      "text": "实验6-4 CO2溶于水(塑料瓶变瘪)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -2190,7 +2190,7 @@
      "page": 138,
      "text": "碳酸不稳定易分解",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -2238,8 +2238,8 @@
      "page": 139,
      "text": "CO2对人体健康的影响(浓度)；不能供给呼吸",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -2280,8 +2280,8 @@
      "page": 141,
      "text": "STS：二氧化碳捕集、利用与封存",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -2364,8 +2364,8 @@
      "page": 147,
      "text": "方案设计：选择仪器、设计CO2装置，评价与反思",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -2388,8 +2388,8 @@
      "page": 148,
      "text": "实验室制取气体的一般思路和方法",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -2436,8 +2436,8 @@
      "page": 155,
      "text": "实验活动3 问题与交流(证明汽水含CO2)",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": true,
       "explain": true
      },
@@ -2469,7 +2469,7 @@
      "page": 159,
      "text": "探究燃烧条件(铜片白磷红磷、热水白磷、通氧气)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -2494,7 +2494,7 @@
      "text": "控制变量方法",
      "product": {
       "learn": true,
-      "quiz": false,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -2520,8 +2520,8 @@
      ],
      "text": "探究：简易灭火器的设计与制作(碳酸钠+盐酸)",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -2532,8 +2532,8 @@
      "page": 163,
      "text": "灭火器种类(干粉、二氧化碳、水基型)与适用范围",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -2545,7 +2545,7 @@
      "text": "火险处理(119、沉着、湿毛巾捂口鼻、自救)",
      "product": {
       "learn": true,
-      "quiz": false,
+      "quiz": true,
       "game": true,
       "explain": false
      },
@@ -2556,7 +2556,7 @@
      "page": 164,
      "text": "易燃物、易爆物安全知识；爆炸极限；严禁烟火",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": true
@@ -2568,7 +2568,7 @@
      "page": 165,
      "text": "燃料充分燃烧(足够空气、足够接触面积)",
      "product": {
-      "learn": true,
+      "learn": false,
       "quiz": true,
       "game": false,
       "explain": false
@@ -2580,7 +2580,7 @@
      "page": 165,
      "text": "化学反应中的能量变化(放热、吸热)；乙醇燃烧",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": true,
       "explain": false
@@ -2592,7 +2592,7 @@
      "page": 166,
      "text": "实验7-1 生石灰与水放热",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": true,
       "explain": false
@@ -2640,7 +2640,7 @@
      ],
      "text": "石油炼制与分馏(沸点不同)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -2652,8 +2652,8 @@
      "page": 170,
      "text": "液化石油气",
      "product": {
-      "learn": false,
-      "quiz": false,
+      "learn": true,
+      "quiz": true,
       "game": false,
       "explain": false
      },
@@ -2664,7 +2664,7 @@
      "page": 171,
      "text": "天然气与甲烷；实验7-2 甲烷燃烧(点燃前检验纯度)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -2676,7 +2676,7 @@
      "page": 172,
      "text": "沼气、可燃冰",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -2688,7 +2688,7 @@
      "page": 173,
      "text": "化石能源储量与可开采年限",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -2703,7 +2703,7 @@
      ],
      "text": "降低化石能源利用对环境的影响(酸雨、尾气、温室效应、脱硫)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
@@ -2745,7 +2745,7 @@
      "page": 181,
      "text": "实验活动4 小木块/小煤块加热比较；蜡烛与烧杯说明需要氧气",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": true,
       "explain": false

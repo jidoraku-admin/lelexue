@@ -190,6 +190,21 @@
         "give 是给；植物能给我们水果。",
         "chant：Do you like grapes?"
       ]
+    },
+    {
+      "lessonId": "u4-d",
+      "screens": [
+        {"type": "scene", "text": "学校的小花园要变漂亮，灯灯和同学们决定动手做一座纸花园。"},
+        {"type": "pattern", "text": "Project 纸花园：用彩纸剪出 flower、tree、grass，贴在一张大纸上，再画上 sun 和 water。"},
+        {"type": "pattern", "text": "做完后介绍给大家：This is my paper garden. I plant flowers. We can water the flowers."},
+        {"type": "pattern", "text": "Self-check 自我检查：我会说 Plants need air, water and sun. 吗？我会问 Do you like ___? 吗？我会说 We can water the flowers. 吗？都会了就给自己画颗星。"},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "做纸花园时，哪个词不是图上要贴的植物？", "options": ["flower", "tree", "water"], "answer": 2, "replayScreen": 1}}
+      ],
+      "keyPoints": [
+        "纸花园：剪花、树、草贴一贴。",
+        "介绍：This is my paper garden.",
+        "Self-check：会的就画星。"
+      ]
     }
   ]
 }
