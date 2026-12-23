@@ -1,8 +1,10 @@
-// PH-IN-45 紧扣教材：每节教材知识点清单（docs/data/physics-g8a-lesson-kp-map.json）覆盖校验，合并门槛。
+// PH-IN-45 / PH-IN-59 紧扣教材：每节教材知识点清单（docs/data/physics-g8a-lesson-kp-map.json）覆盖校验，合并门槛。
+// 口径（0085、0087）：逐点实测，不信自填字段。
 // 1) 6 章 28 节，章节号、课名与 catalog.json 一致，共 191 个知识点（主线 148、拓展 43）；
-// 2) 已覆盖的主线点：页码非空、PDF 页 = 书内页 + 7，学页有对应内容，题库至少 2 道题，且题 id 真实存在；
-// 3) 缺口（教材主线有、产品没有或证据不足）与超纲项都写明对应 WBS 行；缺口数只许减少；
-// 4) 每节主线知识点至少有一个已覆盖点（至少一处学页加两题）。
+// 2) 已覆盖点：页码非空、PDF 页 = 书内页 + 7，学页有对应内容；主线至少 2 道题，拓展点（kind=extension）至少 1 道题，题 id 真实存在；
+// 3) 缺口与超纲项都写明对应 WBS 行；缺口数只许减少；
+// 4) 每节至少有一个已覆盖点；
+// 5) 复习库近重复题检查：同一复习库内题干加选项的字符二元组 Dice 相似度 >= 0.75 视为同题多写，不许有。
 import 'dart:convert';
 import 'dart:io';
 
@@ -55,9 +57,7 @@ void main() {
         expect(ml[j]['lesson'], j + 1);
         expect(ml[j]['title'], cl[j]['title']);
         lessons++;
-        points += (ml[j]['points'] as List).length +
-            (ml[j]['gaps'] as List).length +
-            (ml[j]['extension'] as List).length;
+        points += (ml[j]['points'] as List).length + (ml[j]['gaps'] as List).length;
       }
     }
     expect(lessons, 28);
@@ -98,8 +98,9 @@ void main() {
             expect(s >= 0 && s < screens.length, true, reason: '$r 学页屏序号越界');
           }
           final qs = (p['questions'] as List).cast<String>();
-          expect(p['questionCount'] >= 2, true, reason: '$r 题少于 2 道');
-          expect(qs.length >= 2, true, reason: '$r 题少于 2 道');
+          final need = p['kind'] == 'extension' ? 1 : 2;
+          expect(p['questionCount'] >= need, true, reason: '$r 题少于 $need 道');
+          expect(qs.length >= need, true, reason: '$r 题少于 $need 道');
           for (final q in qs) {
             expect(ids.contains(q), true, reason: '$r 题 $q 不存在');
           }
@@ -125,8 +126,8 @@ void main() {
     for (final o in map['outOfScope'] as List) {
       expect(rowRe.hasMatch(o['removeRow'] as String), true, reason: '${o['item']} 缺移出行');
     }
-    // 基线：补行 PH-IN-49/50 补完后这里应降到 0，只许减少、不许增加。
-    expect(gaps <= 48, true, reason: '缺口数 $gaps 超过基线 48');
+    // 基线（PH-IN-59 实测 13 处：主线 8、拓展 5）；补齐后降到 0，只许减少、不许增加。
+    expect(gaps <= 13, true, reason: '缺口数 $gaps 超过基线 13');
   });
 
   test('教材页码在 1–170 之内（书内页 ≤ 163）', () {
@@ -136,13 +137,36 @@ void main() {
         final all = [
           for (final p in les['points'] as List) p['pages'] as String,
           for (final g in les['gaps'] as List) g['pages'] as String,
-          for (final e in les['extension'] as List) e['pages'] as String,
         ];
         for (final s in all) {
           for (final m in re.allMatches(s)) {
             final v = int.parse(m.group(0)!);
             expect(v >= 1 && v <= 163, true, reason: '页码 $s 越界');
           }
+        }
+      }
+    }
+  });
+
+  test('复习库没有近重复题（同题多写会让「至少两道练」充数）', () {
+    Set<String> grams(String s) {
+      final x = s.replaceAll(RegExp(r'\s+'), '');
+      return {for (var i = 0; i + 1 < x.length; i++) x.substring(i, i + 2)};
+    }
+
+    for (final f in Directory('$_base/data').listSync().whereType<File>()) {
+      final name = f.path.split('/').last;
+      if (!RegExp(r'^ch0\d-review\.json$').hasMatch(name)) continue;
+      final items = (_json(f.path) as Map)['items'] as List;
+      final sig = [
+        for (final q in items)
+          grams('${q['stem']['text']}${[for (final o in (q['options'] as List? ?? [])) o['text']].join()}')
+      ];
+      for (var i = 0; i < items.length; i++) {
+        for (var j = i + 1; j < items.length; j++) {
+          final inter = sig[i].intersection(sig[j]).length;
+          final dice = 2 * inter / (sig[i].length + sig[j].length);
+          expect(dice < 0.75, true, reason: '$name ${items[i]['id']} 与 ${items[j]['id']} 近重复（$dice）');
         }
       }
     }
