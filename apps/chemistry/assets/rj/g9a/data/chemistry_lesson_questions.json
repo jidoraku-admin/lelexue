@@ -6331,6 +6331,34 @@
       "explanation": "质量分数＝该元素原子量×个数÷相对分子质量×100%。"
     },
     {
+      "id": "lq-u04-l3-40",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 1,
+      "prompt": "看产品说明书标签时，想比较不同产品里某种元素含得多不多，可以先根据化学式计算什么？",
+      "options": [
+        "该元素的质量分数",
+        "产品的颜色",
+        "包装的大小"
+      ],
+      "answerIndex": 0,
+      "explanation": "根据成分的化学式算出元素的质量分数，就能比较含量高低。"
+    },
+    {
+      "id": "lq-u04-l3-41",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 2,
+      "prompt": "标签上写着成分是水（H₂O）。要算其中氢元素的质量分数，算式是？（H-1，O-16）",
+      "options": [
+        "2÷18×100%",
+        "1÷18×100%",
+        "2÷16×100%"
+      ],
+      "answerIndex": 0,
+      "explanation": "水里有 2 个氢原子，相对分子质量是 18，所以是 2÷18×100%。"
+    },
+    {
       "id": "lq-u03-l1-25",
       "lesson": "u03.l1",
       "knowledgePointId": "chemistry.g9.v1.u03.k002",
