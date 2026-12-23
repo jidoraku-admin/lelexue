@@ -28,12 +28,13 @@ void main() {
     'u04.sort.001',
     'u04.sort.002',
     'u04.sort.003',
+    'u05.sort.001',
     'u06.sort.001',
     'u06.sort.002',
     'u07.sort.001',
   ];
 
-  test('9 题全部有 spec 且步数一致，知识点与原排序题一致', () {
+  test('10 题全部有 spec 且步数一致，知识点与原排序题一致', () {
     final specs = _specs();
     final sorts = _sorts();
     for (final id in ids) {
@@ -46,7 +47,7 @@ void main() {
       expect(b.level, q.level);
       expect(b.groupSize, q.expectedOrder.length);
     }
-    expect(specs.length, 9);
+    expect(specs.length, 10);
   });
 
   test('正确顺序走完；打乱顺序每一步出 consequence', () {

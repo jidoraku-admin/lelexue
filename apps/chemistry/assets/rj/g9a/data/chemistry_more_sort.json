@@ -84,6 +84,25 @@
       "explain": "先断电再检验气体，保证操作安全；两极气体体积要在通电期间观察。"
     },
     {
+      "id": "chemistry.g9.v1.u05.sort.001",
+      "unit": 5,
+      "knowledgePointId": "chemistry.g9.v1.u05.k009",
+      "itemType": "sequence",
+      "level": 2,
+      "title": "S5-1 根据化学方程式计算的 5 步格式",
+      "safety": "纸笔计算，不涉及实验操作。",
+      "options": [
+        { "id": "s1", "label": "设：设未知量（不带单位）", "hint": "先说清要求什么" },
+        { "id": "s2", "label": "写：写出配平的化学方程式", "hint": "方程式是计算的依据" },
+        { "id": "s3", "label": "找：写出相关物质的质量比与已知量、未知量", "hint": "在对应物质下面标注" },
+        { "id": "s4", "label": "列：列比例式，求出未知量", "hint": "有了质量比才能列式" },
+        { "id": "s5", "label": "答：简明地写出答案", "hint": "最后作答" }
+      ],
+      "answer": { "order": ["s1", "s2", "s3", "s4", "s5"] },
+      "extra": { "critical": ["s2"], "lockCorrect": false, "shuffleSeed": 29, "source": "人教版九年级上册 第五单元 课题 2 例题 1、2" },
+      "explain": "格式五步：设、写、找、列、答；方程式必须配平，质量比才正确。"
+    },
+    {
       "id": "chemistry.g9.v1.u06.sort.001",
       "unit": 6,
       "knowledgePointId": "chemistry.g9.v1.u06.k004",
