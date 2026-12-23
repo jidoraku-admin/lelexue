@@ -50,4 +50,18 @@ void main() {
     }
     expect(seen, expected.keys.toSet());
   });
+
+  test('字音配对里 骨、臂 与教材蓝字读法一致', () {
+    final want = {4: ('骨', 'gū'), 6: ('臂', 'bei')};
+    want.forEach((u, e) {
+      final d = jsonDecode(
+          File('$testVolumeDir/chinese-unit$u.json').readAsStringSync());
+      final pairs = (d['stepA_match']['pairs'] as List).cast<Map>();
+      final hit = pairs.where((p) => p['char'] == e.$1).toList();
+      expect(hit, isNotEmpty, reason: '${e.$1} 第 $u 单元配对');
+      for (final p in hit) {
+        expect(p['pinyin'], e.$2, reason: '${e.$1} 配对');
+      }
+    });
+  });
 }
