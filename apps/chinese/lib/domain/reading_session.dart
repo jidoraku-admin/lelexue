@@ -2,6 +2,8 @@
 //
 // 纯学科内逻辑，不属于共通玩法框架。短文与题目为语文对话原创（0003）。
 
+import 'option_shuffle.dart';
+
 /// 一道阅读选择题。
 class ReadingQuestion {
   const ReadingQuestion({
@@ -64,12 +66,14 @@ class ReadingData {
       if (sentence != null && (sentence is! int || sentence < 0)) {
         throw FormatException('题目 $id 的 answerSentence 不合法');
       }
+      // CH-121：按题 id 固定洗牌，答案不再恒在第 1 项。
+      final sh = shuffleOptions(id, options.cast<String>(), answerIndex);
       return ReadingQuestion(
         answerSentence: sentence as int?,
         id: id,
         question: question,
-        options: options.cast<String>(),
-        answerIndex: answerIndex,
+        options: sh.options,
+        answerIndex: sh.answerIndex,
       );
     }).toList();
     return ReadingData(passage: passage, questions: questions);
