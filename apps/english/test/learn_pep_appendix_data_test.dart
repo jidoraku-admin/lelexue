@@ -79,4 +79,16 @@ void main() {
       checkPractice(e);
     }
   });
+
+  test('Revision Being a good guest：p74–77 共 4 页，每页至少 2 题，含 Goodbye', () {
+    final rev = (d['revision'] as List).cast<Map<String, dynamic>>();
+    expect(rev.map((e) => e['textbookPage']).toList(), [74, 75, 76, 77]);
+    for (final r in rev) {
+      checkPractice(r);
+    }
+    final pts = rev.expand((r) => (r['points'] as List).cast<String>());
+    for (final k in ['arm', 'ear', 'eye', 'hand', 'mouth', 'Thank you.', 'Goodbye!']) {
+      expect(pts, contains(k));
+    }
+  });
 }
