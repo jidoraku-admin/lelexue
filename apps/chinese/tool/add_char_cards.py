@@ -10,12 +10,13 @@ LEARN = os.path.join(ROOT, 'apps', 'chinese', 'assets', 'tongbian', 'g3a')
 GRID = json.load(open(os.path.join(ROOT, 'docs', 'data', 'chinese-g3a-write-chars.json'), encoding='utf-8'))['lessons']
 
 # 课 -> 单元。本批只补课文语境读法已核实的蓝色多音字（记 jì，哩 lī 依 chinese-unit7 第 21 课已定读音）；
-# 几 应 强 还读音未核，不补。已补的各批字卡见 git 历史。
-UNIT_OF = {12: 4}
+# 几 jī、还 huán 依 recount-3 页图核对结论；强 禁读法未核，不补。已补的各批字卡见 git 历史。
+UNIT_OF = {9: 3, 26: 8}
 
 # 字: (拼音, 部首, 部首名, 笔画数, 结构, 释义, 组词)
 CARDS = {
-    12: {'应': ('yīng', '广', '广字旁', 7, '半包围', '答应；应当', ['答应', '应该'])},
+    9: {'几': ('jī', '几', '几字旁', 2, '独体', '「几乎」，差不多', ['几乎'])},
+    26: {'还': ('huán', '辶', '走之旁', 7, '半包围', '归还；返回', ['还书', '归还'])},
 }
 
 def q(s):
