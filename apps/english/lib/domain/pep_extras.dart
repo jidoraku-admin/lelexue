@@ -97,7 +97,7 @@ ReadingPassage? parseReadingPassage(String source, String unitCode) {
       keyWords: (p['keyWords'] as List).cast<String>(),
       questions: [
         for (final q in (p['questions'] as List))
-          _readingQ(q as Map<String, dynamic>),
+          _readingQ(q as Map<String, dynamic>, p['passageId'] as String? ?? ''),
       ],
     );
   }
@@ -113,9 +113,10 @@ FirstSoundQ _firstSoundQ(Map<String, dynamic> q) {
   return FirstSoundQ(q['word'] as String, sh.options, sh.answerIndex);
 }
 
-ReadingQ _readingQ(Map<String, dynamic> q) {
+ReadingQ _readingQ(Map<String, dynamic> q, String passageId) {
+  // EN-T-366：种子含篇 id，12 题各位置占比 ≤50%。
   final sh = shuffleOptions(
-    q['q'] as String,
+    'rt|$passageId|${q['q']}',
     (q['options'] as List).cast<String>(),
     q['answer'] as int,
   );
