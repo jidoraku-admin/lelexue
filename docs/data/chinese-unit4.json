@@ -458,7 +458,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 4 单元生字组成的词。 CH-98：另补第 4 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补词语表词选词填空 25 题（id 以 sfw 开头），使第 11 课词语表词每词至少 2 道练。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 4 单元生字组成的词。 CH-98：另补第 4 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补词语表词选词填空 25 题（id 以 sfw 开头），使第 11 课词语表词每词至少 2 道练。 另补第 12 课词语表词选词填空 26 题（sfw26 起），使第 12 课词语表词每词至少 2 道练。",
     "questions": [
       {
         "id": "sf1",
@@ -1383,6 +1383,292 @@
           "所以"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "sfw26",
+        "lesson": 12,
+        "sentence": "红头和青头是___的朋友，常常一起玩。",
+        "options": [
+          "要好",
+          "食物",
+          "光亮"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw27",
+        "lesson": 12,
+        "sentence": "你们俩___，说话总是那么亲热。",
+        "options": [
+          "要好",
+          "当然",
+          "知觉"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw28",
+        "lesson": 12,
+        "sentence": "妈妈在门外喊我，我连忙___了一声。",
+        "options": [
+          "旅行",
+          "答应",
+          "消化"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw29",
+        "lesson": 12,
+        "sentence": "我夜里___，梦见自己飞上了天空。",
+        "options": [
+          "来得及",
+          "做梦",
+          "救命"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw30",
+        "lesson": 12,
+        "sentence": "他睡得正香，一个劲儿地___。",
+        "options": [
+          "肚皮",
+          "做梦",
+          "光亮"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw31",
+        "lesson": 12,
+        "sentence": "快点跑，还___赶上最后一班车。",
+        "options": [
+          "大吃一惊",
+          "知觉",
+          "来得及"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw32",
+        "lesson": 12,
+        "sentence": "别着急，现在出发还___。",
+        "options": [
+          "来得及",
+          "食物",
+          "当然"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw33",
+        "lesson": 12,
+        "sentence": "看到河里有人落水，岸上的人大喊：“___啊！”",
+        "options": [
+          "牙齿",
+          "旅行",
+          "救命"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw34",
+        "lesson": 12,
+        "sentence": "他突然看见一头大象走进教室，___。",
+        "options": [
+          "光亮",
+          "大吃一惊",
+          "消化"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw35",
+        "lesson": 12,
+        "sentence": "听说考了满分，小华___，不敢相信。",
+        "options": [
+          "肚皮",
+          "大吃一惊",
+          "食物"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw36",
+        "lesson": 12,
+        "sentence": "小猫摇着长长的___，在草地上跳来跳去。",
+        "options": [
+          "知觉",
+          "旅行",
+          "尾巴"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw37",
+        "lesson": 12,
+        "sentence": "妈妈说，吃完饭要刷___，不然会长蛀牙。",
+        "options": [
+          "牙齿",
+          "光亮",
+          "肚皮"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw38",
+        "lesson": 12,
+        "sentence": "吃得太饱，小弟弟的___鼓得圆圆的。",
+        "options": [
+          "要好",
+          "来得及",
+          "肚皮"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw39",
+        "lesson": 12,
+        "sentence": "小猪躺在地上晒太阳，露出圆滚滚的___。",
+        "options": [
+          "消化",
+          "做梦",
+          "肚皮"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw40",
+        "lesson": 12,
+        "sentence": "小鸟飞来飞去，辛苦地找___喂小鸟。",
+        "options": [
+          "当然",
+          "救命",
+          "食物"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw41",
+        "lesson": 12,
+        "sentence": "冰箱里放着新鲜的___，够全家吃两天。",
+        "options": [
+          "尾巴",
+          "大吃一惊",
+          "食物"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw42",
+        "lesson": 12,
+        "sentence": "吃进嘴里的东西，要靠胃慢慢___。",
+        "options": [
+          "旅行",
+          "牙齿",
+          "消化"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw43",
+        "lesson": 12,
+        "sentence": "饭后散散步，有帮助___。",
+        "options": [
+          "光亮",
+          "要好",
+          "消化"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw44",
+        "lesson": 12,
+        "sentence": "你问我喜不喜欢这本书？我___喜欢！",
+        "options": [
+          "知觉",
+          "肚皮",
+          "当然"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw45",
+        "lesson": 12,
+        "sentence": "春天到了，小草___会从土里钻出来。",
+        "options": [
+          "当然",
+          "答应",
+          "食物"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw46",
+        "lesson": 12,
+        "sentence": "他的腿麻了，一点___也没有。",
+        "options": [
+          "旅行",
+          "尾巴",
+          "知觉"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw47",
+        "lesson": 12,
+        "sentence": "手被冻僵了，慢慢才恢复了___。",
+        "options": [
+          "当然",
+          "救命",
+          "知觉"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw48",
+        "lesson": 12,
+        "sentence": "洞里一片漆黑，只有远处有一点___。",
+        "options": [
+          "光亮",
+          "消化",
+          "做梦"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw49",
+        "lesson": 12,
+        "sentence": "天刚蒙蒙亮，窗外透进了一丝___。",
+        "options": [
+          "肚皮",
+          "来得及",
+          "光亮"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw50",
+        "lesson": 12,
+        "sentence": "下个月，我们全家要去海边___。",
+        "options": [
+          "知觉",
+          "旅行",
+          "要好"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw51",
+        "lesson": 12,
+        "sentence": "你___还在这里？我刚才明明看见你出去了。",
+        "options": [
+          "要好",
+          "当然",
+          "刚才"
+        ],
+        "answerIndex": 2
       }
     ]
   },
