@@ -1469,6 +1469,17 @@
           "厘米"
         ],
         "answerIndex": 2
+      },
+      {
+        "id": "sfx8_deng",
+        "lesson": 8,
+        "sentence": "弟弟坐在门口，耐心地___妈妈下班回家。",
+        "options": [
+          "等待",
+          "躲避",
+          "打扰"
+        ],
+        "answerIndex": 0
       }
     ]
   },
