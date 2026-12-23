@@ -268,7 +268,7 @@
      "stem": "想表达「我的名字是…。」，应该说：",
      "options": [
       "My name is ….",
-      "Goodbye!",
+      "Bye!",
       "Here you are."
      ],
      "answer": 0,
@@ -298,7 +298,7 @@
      "stem": "想表达「很高兴见到你。」，应该说：",
      "options": [
       "Nice to meet you.",
-      "Goodbye!",
+      "Bye!",
       "Here you are."
      ],
      "answer": 0,
@@ -307,7 +307,7 @@
     {
      "stem": "“Nice to meet you.”（第一次见面时用）要怎么接话？",
      "options": [
-      "Goodbye!",
+      "Bye!",
       "Nice to meet you, too.",
       "I like dogs."
      ],
@@ -328,7 +328,7 @@
      "stem": "想表达「你有宠物吗？」，应该说：",
      "options": [
       "Do you have a pet?",
-      "Goodbye!",
+      "Bye!",
       "Here you are."
      ],
      "answer": 0,
@@ -358,7 +358,7 @@
      "stem": "想表达「你喜欢…吗？」，应该说：",
      "options": [
       "Do you like …?",
-      "Goodbye!",
+      "Bye!",
       "Here you are."
      ],
      "answer": 0,
@@ -388,7 +388,7 @@
      "stem": "想表达「你几岁了？」，应该说：",
      "options": [
       "How old are you?",
-      "Goodbye!",
+      "Bye!",
       "Here you are."
      ],
      "answer": 0,
@@ -418,7 +418,7 @@
      "stem": "想表达「有多少个…？」，应该说：",
      "options": [
       "How many …?",
-      "Goodbye!",
+      "Bye!",
       "Here you are."
      ],
      "answer": 0,
