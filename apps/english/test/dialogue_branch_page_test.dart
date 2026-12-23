@@ -53,8 +53,9 @@ void main() {
   testWidgets('选对顺利，错两次走岔路，顺利数达标聊天成功', (tester) async {
     await tester.pumpWidget(_page(_bank()));
     await tester.pumpAndSettle();
+    // 选项按题 id 固定洗牌，按文字点：0=对（正确），1=错。
     Future<void> pick(int i) async {
-      await tester.tap(find.byKey(Key('dl-option-$i')));
+      await tester.tap(find.text(i == 0 ? '对' : '错'));
       await tester.pumpAndSettle();
     }
 

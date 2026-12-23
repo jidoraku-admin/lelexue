@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../domain/option_shuffle.dart';
+
 import 'english_assets.dart';
 
 import '../domain/unit.dart';
@@ -55,12 +57,13 @@ List<Question> parseAcceptanceBank(String source) {
     if (texts.length != options.length || index < 0 || index >= texts.length) {
       continue;
     }
+    final sh = shuffleOptions(id, texts, index);
     result.add(
       Question(
         id: id,
         prompt: text,
-        options: texts,
-        answer: index,
+        options: sh.options,
+        answer: sh.answerIndex,
         explanation: ((raw['explanation'] as Map?)?['text'] as String?) ?? '',
         knowledgePointId: kps.first as String,
       ),

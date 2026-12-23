@@ -3,6 +3,8 @@ library;
 
 import 'dart:convert';
 
+import 'option_shuffle.dart';
+
 class AppendixQ {
   const AppendixQ(this.stem, this.options, this.answer, this.explain);
   final String stem, explain;
@@ -11,7 +13,13 @@ class AppendixQ {
 }
 
 class RevisionPage {
-  const RevisionPage(this.page, this.title, this.goal, this.points, this.practice);
+  const RevisionPage(
+    this.page,
+    this.title,
+    this.goal,
+    this.points,
+    this.practice,
+  );
   final int page;
   final String title, goal;
   final List<String> points;
@@ -27,7 +35,14 @@ class SongItem {
 }
 
 class ChantItem {
-  const ChantItem(this.page, this.title, this.goal, this.letters, this.words, this.practice);
+  const ChantItem(
+    this.page,
+    this.title,
+    this.goal,
+    this.letters,
+    this.words,
+    this.practice,
+  );
   final int page;
   final String title, goal;
   final List<String> letters, words;
@@ -35,7 +50,13 @@ class ChantItem {
 }
 
 class ExpressionItem {
-  const ExpressionItem(this.page, this.pattern, this.meaning, this.usage, this.practice);
+  const ExpressionItem(
+    this.page,
+    this.pattern,
+    this.meaning,
+    this.usage,
+    this.practice,
+  );
   final int page;
   final String pattern, meaning, usage;
   final List<AppendixQ> practice;
@@ -65,13 +86,22 @@ class AppendixData {
 
 List<AppendixQ> _qs(Object? raw) => [
   for (final q in (raw as List? ?? const []).cast<Map<String, dynamic>>())
-    AppendixQ(
-      q['stem'] as String,
-      (q['options'] as List).cast<String>(),
-      q['answer'] as int,
-      (q['explain'] as String?) ?? '',
-    ),
+    _appendixQ(q),
 ];
+
+AppendixQ _appendixQ(Map<String, dynamic> q) {
+  final sh = shuffleOptions(
+    q['stem'] as String,
+    (q['options'] as List).cast<String>(),
+    q['answer'] as int,
+  );
+  return AppendixQ(
+    q['stem'] as String,
+    sh.options,
+    sh.answerIndex,
+    (q['explain'] as String?) ?? '',
+  );
+}
 
 AppendixData parseAppendix(String source) {
   final d = jsonDecode(source) as Map<String, dynamic>;
@@ -121,7 +151,11 @@ AppendixData parseAppendix(String source) {
     ],
     alphabet: [
       for (final a in list('appendix6'))
-        AlphabetLetter(a['upper'] as String, a['lower'] as String, a['exampleWord'] as String),
+        AlphabetLetter(
+          a['upper'] as String,
+          a['lower'] as String,
+          a['exampleWord'] as String,
+        ),
     ],
     alphabetPractice: _qs(d['appendix6Practice']),
   );
