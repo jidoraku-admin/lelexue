@@ -1845,6 +1845,96 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i866",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "科学家发现：从空气中得到的氮，密度比从含氮化合物中得到的氮略大一点点。这个细微差别最可能说明什么？"
+   },
+   "options": [
+    {
+     "text": "空气中的氮里混有别的气体，可能发现了新物质"
+    },
+    {
+     "text": "测量一定出了错误，可以直接忽略"
+    },
+    {
+     "text": "两种氮的质量一定相同"
+    },
+    {
+     "text": "两种氮的体积一定不同"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "同种纯物质的密度一定。密度出现细微而稳定的差别，说明其中混有别的物质，顺着这个线索发现了新的气体氩。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第3节拓展点 6.3.5（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i867",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "这个发现给我们的启示是什么？"
+   },
+   "options": [
+    {
+     "text": "精确测量密度，细微而稳定的差别也可能带来重大发现"
+    },
+    {
+     "text": "测量值只要差不多就行，不必精确"
+    },
+    {
+     "text": "密度只能用来区分固体"
+    },
+    {
+     "text": "误差越大越容易有新发现"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "精确测量得到的细微而稳定的差别不是误差，值得追究；追究它，可能发现新物质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第3节拓展点 6.3.5（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
