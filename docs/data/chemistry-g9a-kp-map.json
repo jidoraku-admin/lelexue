@@ -1897,11 +1897,15 @@
      "text": "科学史话：质量守恒定律的发现(波义耳、罗蒙诺索夫)",
      "product": {
       "learn": true,
-      "quiz": false,
+      "quiz": true,
       "game": false,
       "explain": false
      },
-     "content_ids": []
+     "content_ids": [
+      "learn:unit05",
+      "lq-u05-l1-c55-01",
+      "lq-u05-l1-c55-02"
+     ]
     }
    ]
   },
@@ -2568,12 +2572,16 @@
      "page": 165,
      "text": "燃料充分燃烧(足够空气、足够接触面积)",
      "product": {
-      "learn": false,
+      "learn": true,
       "quiz": true,
       "game": false,
       "explain": false
      },
-     "content_ids": []
+     "content_ids": [
+      "learn:unit07",
+      "lq-u07-l1-12",
+      "lq-u07-l1-17"
+     ]
     },
     {
      "id": "KP-178",
