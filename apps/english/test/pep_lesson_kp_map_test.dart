@@ -15,11 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 ///    新增超纲词会立即报错。
 void main() {
   // 待补缺口（单元.板块.知识点）。补齐后从这里删除。
-  const knownGaps = <String>{
-    'en.g3a.u02.a.family-words-a',
-    'en.g3a.u02.b.is-this-your',
-    'en.g3a.u05.a.what-colour',
-  };
+  const knownGaps = <String>{};
   // 已知超纲词（单元序号 -> 词）。EN-T-329/331 删除后从这里删除。
   const knownOutOfScope = <int, Set<String>>{};
 
@@ -37,12 +33,32 @@ void main() {
   final map = readJson('../../docs/data/english-pep-g3a-lesson-kp-map.json');
   final units = (map['units'] as List).cast<Map<String, dynamic>>();
 
+  // 合写「Point to your ear/mouth」拆成两句再匹配，与 gen_kp_map.py 的 expand_slash 一致。
+  String expandSlash(String text) {
+    final extra = <String>[];
+    final re = RegExp(r"((?:[A-Za-z']+ )+)([A-Za-z']+)/([A-Za-z']+)");
+    for (final m in re.allMatches(text)) {
+      extra.add('${m[1]}${m[2]}');
+      extra.add('${m[1]}${m[3]}');
+    }
+    return extra.isEmpty ? text : '$text ${extra.join(' ')}';
+  }
+
+  // 「学」= 学页 + cards 词卡 + explain_manifest 讲解（与 gen_kp_map.py 一致）。
   Map<String, String> learnTexts(int u) {
     final d = readJson('assets/learn/pep/unit$u.json');
-    return {
+    final out = <String, String>{
       for (final l in (d['lessons'] as List).cast<Map<String, dynamic>>())
         l['lessonId'] as String: jsonEncode(l),
+      'cards': jsonEncode(readJson('assets/data/pep/cards/unit$u.json')),
     };
+    final man = readJson('assets/data/pep/explain_manifest.json');
+    for (final l in (man['lessons'] as List).cast<Map<String, dynamic>>()) {
+      if ((l['lessonId'] as String).startsWith('u$u-')) {
+        out['explain:${l['lessonId']}'] = jsonEncode(l);
+      }
+    }
+    return {for (final e in out.entries) e.key: expandSlash(e.value)};
   }
 
   Map<String, String> bankTexts(int u) {
