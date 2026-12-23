@@ -2410,6 +2410,90 @@
       "样式",
       "式样"
      ]
+    },
+    "矩": {
+     "pinyin": "jǔ",
+     "radical": "矢",
+     "radicalName": "矢字旁",
+     "strokeCount": 9,
+     "structure": "左右",
+     "meaning": "画直角或方形的工具",
+     "words": [
+      "规矩",
+      "矩形"
+     ]
+    },
+    "丫": {
+     "pinyin": "yā",
+     "radical": "丨",
+     "radicalName": "竖",
+     "strokeCount": 3,
+     "structure": "独体",
+     "meaning": "上端分叉的东西",
+     "words": [
+      "丫头",
+      "树丫"
+     ]
+    },
+    "希": {
+     "pinyin": "xī",
+     "radical": "巾",
+     "radicalName": "巾字旁",
+     "strokeCount": 7,
+     "structure": "上下",
+     "meaning": "盼望；稀少",
+     "words": [
+      "希望",
+      "希奇"
+     ]
+    },
+    "联": {
+     "pinyin": "lián",
+     "radical": "耳",
+     "radicalName": "耳字旁",
+     "strokeCount": 12,
+     "structure": "左右",
+     "meaning": "连接；联合",
+     "words": [
+      "联系",
+      "联合"
+     ]
+    },
+    "系": {
+     "pinyin": "xì",
+     "radical": "糸",
+     "radicalName": "绞丝底",
+     "strokeCount": 7,
+     "structure": "上下",
+     "meaning": "联结；关联",
+     "words": [
+      "联系",
+      "关系"
+     ]
+    },
+    "瘦": {
+     "pinyin": "shòu",
+     "radical": "疒",
+     "radicalName": "病字头",
+     "strokeCount": 14,
+     "structure": "半包围",
+     "meaning": "肉少；不肥",
+     "words": [
+      "瘦小",
+      "消瘦"
+     ]
+    },
+    "罢": {
+     "pinyin": "bà",
+     "radical": "罒",
+     "radicalName": "四字头",
+     "strokeCount": 10,
+     "structure": "上下",
+     "meaning": "停止；完毕",
+     "words": [
+      "罢了",
+      "作罢"
+     ]
     }
    },
    "writeChars": [
@@ -5174,6 +5258,18 @@
      "words": [
       "缺乏",
       "疲乏"
+     ]
+    },
+    "碌": {
+     "pinyin": "lù",
+     "radical": "石",
+     "radicalName": "石字旁",
+     "strokeCount": 13,
+     "structure": "左右",
+     "meaning": "忙；事务繁杂",
+     "words": [
+      "忙碌",
+      "骨碌"
      ]
     }
    },
