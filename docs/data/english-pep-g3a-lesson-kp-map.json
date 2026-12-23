@@ -1220,13 +1220,42 @@
         "big",
         "small"
        ],
-       "study": {},
-       "practice": {
+       "study": {
+        "giraffe": [
+         "u3-b"
+        ],
+        "tall": [
+         "u3-b"
+        ],
+        "fast": [
+         "u3-b"
+        ],
         "big": [
-         "english.g3.pep.u03.jp002"
+         "u3-b"
+        ],
+        "small": [
+         "u3-b"
         ]
        },
-       "status": "gap"
+       "practice": {
+        "big": [
+         "english.g3.pep.u03.jp002",
+         "english.g3.pep.u03.ch023"
+        ],
+        "giraffe": [
+         "english.g3.pep.u03.ch021"
+        ],
+        "tall": [
+         "english.g3.pep.u03.ch021"
+        ],
+        "fast": [
+         "english.g3.pep.u03.ch022"
+        ],
+        "small": [
+         "english.g3.pep.u03.ch024"
+        ]
+       },
+       "status": "covered"
       }
      ]
     },
