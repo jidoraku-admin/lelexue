@@ -29,6 +29,7 @@
         "Hello": [
          "u1-a",
          "u1-c",
+         "u1-d",
          "u1-e",
          "cards",
          "explain:u1-a"
@@ -36,6 +37,7 @@
         "Hi": [
          "u1-a",
          "u1-b",
+         "u1-d",
          "u1-e",
          "cards",
          "explain:u1-a"
@@ -152,22 +154,26 @@
        },
        "practice": {
         "ear": [
-         "english.g3.pep.u01.ch023"
+         "english.g3.pep.u01.ch023",
+         "english.g3.pep.u01.ch031"
         ],
         "eye": [
          "english.g3.pep.u01.ch024",
-         "english.g3.pep.u01.ch027"
+         "english.g3.pep.u01.ch027",
+         "english.g3.pep.u01.ch033"
         ],
         "mouth": [
          "english.g3.pep.u01.ch025",
-         "english.g3.pep.u01.ch028"
+         "english.g3.pep.u01.ch028",
+         "english.g3.pep.u01.ch032"
         ],
         "hand": [
          "english.g3.pep.u01.ch026"
         ],
         "arm": [
          "english.g3.pep.u01.ch019",
-         "english.g3.pep.u01.ch029"
+         "english.g3.pep.u01.ch029",
+         "english.g3.pep.u01.ch034"
         ]
        },
        "status": "covered"
@@ -192,6 +198,7 @@
         "Bye": [
          "u1-a",
          "u1-b",
+         "u1-d",
          "u1-e",
          "cards",
          "explain:u1-a"
@@ -199,10 +206,13 @@
        },
        "practice": {
         "Listen!": [
-         "english.g3.pep.u01.ch031"
+         "english.g3.pep.u01.ch031",
+         "english.g3.pep.u01.ch033"
         ],
         "Smile!": [
-         "english.g3.pep.u01.ch032"
+         "english.g3.pep.u01.ch031",
+         "english.g3.pep.u01.ch032",
+         "english.g3.pep.u01.ch034"
         ],
         "Bye": [
          "english.g3.pep.u01.ch001",
@@ -239,17 +249,21 @@
        },
        "practice": {
         "Look into my eyes": [
-         "english.g3.pep.u01.ch027"
+         "english.g3.pep.u01.ch027",
+         "english.g3.pep.u01.ch033"
         ],
         "Point to your ear": [
-         "english.g3.pep.u01.ch023"
+         "english.g3.pep.u01.ch023",
+         "english.g3.pep.u01.ch031"
         ],
         "Point to your mouth": [
          "english.g3.pep.u01.ch025",
-         "english.g3.pep.u01.ch028"
+         "english.g3.pep.u01.ch028",
+         "english.g3.pep.u01.ch032"
         ],
         "Wave your arm": [
-         "english.g3.pep.u01.ch029"
+         "english.g3.pep.u01.ch029",
+         "english.g3.pep.u01.ch034"
         ]
        },
        "status": "covered"
@@ -1754,7 +1768,8 @@
        "study": {
         "need help": [
          "u4-b",
-         "cards"
+         "cards",
+         "explain:u4-b"
         ],
         "We can water": [
          "u4-b",
@@ -1865,7 +1880,8 @@
         "garden": [
          "u4-b",
          "u4-d",
-         "cards"
+         "cards",
+         "explain:u4-b"
         ],
         "plant": [
          "u4-b",
@@ -1877,7 +1893,8 @@
         ],
         "school": [
          "u4-b",
-         "cards"
+         "cards",
+         "explain:u4-b"
         ],
         "new": [
          "u4-b",
@@ -2659,7 +2676,7 @@
         "two": [
          "english.g3.pep.u06.ch003",
          "english.g3.pep.u06.ch010",
-         "english.g3.pep.u06.ch035"
+         "english.g3.pep.u06.ch036"
         ],
         "three": [
          "english.g3.pep.u06.ch001",
@@ -2779,6 +2796,7 @@
        "study": {
         "six": [
          "u6-b",
+         "u6-c",
          "u6-d",
          "cards"
         ],
@@ -2791,6 +2809,7 @@
         ],
         "eight": [
          "u6-b",
+         "u6-c",
          "cards"
         ],
         "nine": [
@@ -2799,6 +2818,7 @@
         ],
         "ten": [
          "u6-b",
+         "u6-c",
          "cards",
          "explain:u6-b"
         ]
@@ -2817,7 +2837,7 @@
         "eight": [
          "english.g3.pep.u06.ch006",
          "english.g3.pep.u06.ch009",
-         "english.g3.pep.u06.cd007"
+         "english.g3.pep.u06.ch035"
         ],
         "nine": [
          "english.g3.pep.u06.ch009",
