@@ -595,14 +595,14 @@
       "lesson": "u01.l2",
       "knowledgePointId": "chemistry.g9.v1.u01.k002",
       "level": 2,
-      "prompt": "科学探究中，实验做完之后还应该？",
+      "prompt": "写探究报告时，除了目的、用品、过程、结论，还要写什么？",
       "options": [
         "立即把装置丢掉",
-        "交流评价，反思不足",
+        "问题和建议",
         "不再思考"
       ],
       "answerIndex": 1,
-      "explanation": "最后还要交流与评价，改进方案。"
+      "explanation": "教材 P23 的探究报告格式最后要写「问题和建议」。"
     },
     {
       "id": "lq-u01-l2-26",
