@@ -4919,7 +4919,7 @@
     {
       "id": "lq-u02-l3-c48-02",
       "lesson": "u02.l3",
-      "knowledgePointId": "chemistry.g9.v1.u02.k008",
+      "knowledgePointId": "chemistry.g9.v1.u02.k016",
       "level": 2,
       "prompt": "下列哪个文字表达式表示的反应是分解反应？",
       "options": [
@@ -4975,7 +4975,7 @@
     {
       "id": "lq-u02-a1-c48-02",
       "lesson": "u02.a1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k018",
       "level": 1,
       "prompt": "探究实验的一般思路里，得出结论之前要先做？",
       "options": [
@@ -6511,6 +6511,160 @@
       ],
       "answerIndex": 1,
       "explanation": "化学变化中分子分成原子、原子重新组合，原子的种类和数目不变，分子的种类改变。"
+    },
+    {
+      "id": "lq-u02-l1-c53-01",
+      "lesson": "u02.l1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k013",
+      "level": 2,
+      "prompt": "拉瓦锡用汞在密闭容器中加热研究空气成分，得出的结论是？",
+      "options": [
+        "空气由氮气和氧气组成，氧气约占其体积的五分之一",
+        "空气中只含有氧气",
+        "空气中氧气约占一半"
+      ],
+      "answerIndex": 0,
+      "explanation": "他发现容器内约五分之一体积的气体被汞消耗，得出空气由氧气和氮气组成、氧气约占五分之一。"
+    },
+    {
+      "id": "lq-u02-l1-c53-02",
+      "lesson": "u02.l1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k013",
+      "level": 3,
+      "prompt": "关于拉瓦锡的实验，下列说法正确的是？",
+      "options": [
+        "他的实验说明空气是单一的纯净物",
+        "他通过定量实验研究，认识了空气的成分",
+        "他最先发现了所有稀有气体"
+      ],
+      "answerIndex": 1,
+      "explanation": "拉瓦锡靠定量实验得出空气成分的结论，体现了用实验证据说话的科学方法。"
+    },
+    {
+      "id": "lq-u02-l1-c53-03",
+      "lesson": "u02.l1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k014",
+      "level": 2,
+      "prompt": "稀有气体是在人们已经认识氮气、氧气之后才被发现的，原因主要是？",
+      "options": [
+        "它们在空气中含量很少，化学性质又很不活泼",
+        "它们有刺激性气味",
+        "它们只存在于地下"
+      ],
+      "answerIndex": 0,
+      "explanation": "稀有气体含量少、几乎不与其他物质反应，难以被察觉，所以发现得晚。"
+    },
+    {
+      "id": "lq-u02-l1-c53-04",
+      "lesson": "u02.l1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k014",
+      "level": 3,
+      "prompt": "稀有气体的发现过程给我们的启示是？",
+      "options": [
+        "科学家应忽略微小的实验差异",
+        "认真对待实验中的微小差异，可能带来新发现",
+        "新发现都是偶然的，与实验无关"
+      ],
+      "answerIndex": 1,
+      "explanation": "对微小差异的认真追究，常常引出新的科学发现。"
+    },
+    {
+      "id": "lq-u02-l1-c53-05",
+      "lesson": "u02.l1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k015",
+      "level": 2,
+      "prompt": "用数字化传感器测定红磷燃烧过程中瓶内氧气的含量，其优点是？",
+      "options": [
+        "能实时记录氧气含量的变化，数据更直观",
+        "不需要红磷也能测",
+        "可以不用密闭装置"
+      ],
+      "answerIndex": 0,
+      "explanation": "传感器能连续采集数据并画出曲线，便于分析反应过程。"
+    },
+    {
+      "id": "lq-u02-l1-c53-06",
+      "lesson": "u02.l1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k015",
+      "level": 3,
+      "prompt": "数字化实验测得氧气含量曲线先下降后趋于平稳，说明？",
+      "options": [
+        "氧气被消耗，反应基本结束",
+        "装置在不断进入空气",
+        "氧气在不断增加"
+      ],
+      "answerIndex": 0,
+      "explanation": "曲线平稳表示氧气不再减少，红磷燃烧已基本停止。"
+    },
+    {
+      "id": "lq-u02-l3-c53-01",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k016",
+      "level": 3,
+      "prompt": "下列哪个文字表达式正确表示加热高锰酸钾制氧气？",
+      "options": [
+        "高锰酸钾 →(加热) 锰酸钾 + 二氧化锰 + 氧气",
+        "高锰酸钾 →(加热) 氧气",
+        "氧气 + 锰酸钾 →(加热) 高锰酸钾"
+      ],
+      "answerIndex": 0,
+      "explanation": "反应物是高锰酸钾，条件是加热，生成锰酸钾、二氧化锰和氧气。"
+    },
+    {
+      "id": "lq-u02-l3-c53-02",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k017",
+      "level": 2,
+      "prompt": "工业上合成氨、炼制石油时常使用催化剂，主要作用是？",
+      "options": [
+        "改变化学反应的速率",
+        "增加生成物的总质量",
+        "参与反应并被消耗完"
+      ],
+      "answerIndex": 0,
+      "explanation": "催化剂改变反应速率，反应前后自身质量和化学性质不变。"
+    },
+    {
+      "id": "lq-u02-l3-c53-03",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k017",
+      "level": 3,
+      "prompt": "关于催化剂在化工生产中的应用，下列说法正确的是？",
+      "options": [
+        "催化剂能使生产更高效，因此应用很广",
+        "使用催化剂就能让不能发生的反应发生",
+        "催化剂用过一次就失去全部质量"
+      ],
+      "answerIndex": 0,
+      "explanation": "催化剂可提高生产效率，但不能让本不可能的反应发生，其质量也不变。"
+    },
+    {
+      "id": "lq-u02-a1-c53-01",
+      "lesson": "u02.a1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k018",
+      "level": 1,
+      "prompt": "实验探究的一般思路中，“提出问题”之后紧接着的一步是？",
+      "options": [
+        "猜想与假设",
+        "得出结论",
+        "反思与交流"
+      ],
+      "answerIndex": 0,
+      "explanation": "教材六步顺序：提出问题、猜想与假设、设计并进行实验、收集证据、得出结论、反思与交流。"
+    },
+    {
+      "id": "lq-u02-a1-c53-02",
+      "lesson": "u02.a1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k018",
+      "level": 1,
+      "prompt": "实验探究的最后一步是？",
+      "options": [
+        "反思与交流",
+        "提出问题",
+        "收集证据"
+      ],
+      "answerIndex": 0,
+      "explanation": "得出结论之后还要反思过程、与他人交流。"
     }
   ]
 }

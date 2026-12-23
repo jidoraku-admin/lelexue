@@ -753,6 +753,39 @@
           "唉"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "sfx21",
+        "lesson": 2,
+        "sentence": "选出正确的字：他生病了，向老师请___。",
+        "options": [
+          "暇",
+          "假",
+          "段"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx22",
+        "lesson": 2,
+        "sentence": "选出正确的字：妈妈的左___上戴着一块红袖章。",
+        "options": [
+          "避",
+          "臂",
+          "壁"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx23",
+        "lesson": 3,
+        "sentence": "选出正确的字：小明跑得真快，太___害了。",
+        "options": [
+          "励",
+          "厉",
+          "历"
+        ],
+        "answerIndex": 1
       }
     ]
   },
