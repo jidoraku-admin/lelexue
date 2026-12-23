@@ -360,8 +360,8 @@
    },
    "product": {
     "learnLessonId": "u1-l1",
-    "charCards": "绒昂扬凤墙晃坡球招呼",
-    "dictationWriteChars": "坡球招呼扬",
+    "charCards": "绒昂扬凤墙晃坡球招呼飘读热闹粗壮洁",
+    "dictationWriteChars": "坡球招呼飘扬读热闹粗壮洁",
     "matchIds": [
      "po",
      "qiu"
@@ -389,7 +389,19 @@
      "tr2",
      "tr3",
      "tr4",
-     "tr6"
+     "tr6",
+     "tr10",
+     "tr11",
+     "tr12",
+     "tr13",
+     "tr14",
+     "tr15",
+     "tr16",
+     "tr17",
+     "tr18",
+     "tr19",
+     "tr20",
+     "tr21"
     ],
     "explainClipIds": [
      "ch.explain.u1-l1.A",
@@ -398,7 +410,7 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "飘读热闹粗壮洁",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -447,8 +459,8 @@
    },
    "product": {
     "learnLessonId": "u1-l2",
-    "charCards": "轰湿荒笛罚假臂润碰急",
-    "dictationWriteChars": "轰湿润笛罚碰急",
+    "charCards": "轰湿荒笛罚假臂润碰急狂功互黄",
+    "dictationWriteChars": "轰湿润笛狂功罚互碰黄急",
     "matchIds": [
      "shi",
      "di"
@@ -476,7 +488,18 @@
     ],
     "transferIds": [
      "tr7",
-     "tr8"
+     "tr8",
+     "tr22",
+     "tr23",
+     "tr24",
+     "tr25",
+     "tr26",
+     "tr27",
+     "tr28",
+     "tr29",
+     "tr30",
+     "tr31",
+     "tr32"
     ],
     "explainClipIds": [
      "ch.explain.u1-l2.A",
@@ -485,7 +508,7 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "狂功互黄",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -585,7 +608,15 @@
      "c-feng"
     ],
     "fallingIds": [
-     "t-tiao"
+     "t-tiao",
+     "g4-t-0",
+     "g4-t-1",
+     "g4-t-2",
+     "g4-t-3",
+     "g4-d-粘",
+     "g4-d-印",
+     "g4-d-列",
+     "g4-d-凌"
     ],
     "sentenceFillIds": [
      "sf1",
@@ -594,7 +625,14 @@
     ],
     "transferIds": [
      "tr6",
-     "tr7"
+     "tr7",
+     "tr9",
+     "tr10",
+     "tr11",
+     "tr12",
+     "tr13",
+     "tr14",
+     "tr15"
     ],
     "explainClipIds": [
      "ch.explain.u2-l4.A",
@@ -674,11 +712,14 @@
      "c-zhu"
     ],
     "fallingIds": [
-     "g5-t-lie",
-     "g5-t-ze",
-     "g5-d-zeng",
-     "g5-d-zhu",
-     "g5-d-nian"
+     "g5-t-0",
+     "g5-t-1",
+     "g5-t-2",
+     "g5-t-3",
+     "g5-d-斜",
+     "g5-d-萧",
+     "g5-d-挑",
+     "g5-d-促"
     ],
     "sentenceFillIds": [
      "sf4",
@@ -686,7 +727,11 @@
     ],
     "transferIds": [
      "tr5",
-     "tr8"
+     "tr8",
+     "tr16",
+     "tr17",
+     "tr18",
+     "tr19"
     ],
     "explainClipIds": [
      "ch.explain.u2-l5.A",
@@ -763,7 +808,15 @@
      "t-ji",
      "d-mei",
      "d-yue",
-     "d-you"
+     "d-you",
+     "g6-t-0",
+     "g6-t-1",
+     "g6-t-2",
+     "g6-t-3",
+     "g6-d-促",
+     "g6-d-粘",
+     "g6-d-印",
+     "g6-d-列"
     ],
     "sentenceFillIds": [
      "sf6",
@@ -772,7 +825,13 @@
     ],
     "transferIds": [
      "tr1",
-     "tr2"
+     "tr2",
+     "tr20",
+     "tr21",
+     "tr22",
+     "tr23",
+     "tr24",
+     "tr25"
     ],
     "explainClipIds": [
      "ch.explain.u2-l6.A",
@@ -818,7 +877,15 @@
     "fallingIds": [
      "t-dou",
      "t-zhen",
-     "d-yin"
+     "d-yin",
+     "g7-t-0",
+     "g7-t-1",
+     "g7-t-2",
+     "g7-t-3",
+     "g7-d-列",
+     "g7-d-凌",
+     "g7-d-增",
+     "g7-d-棕"
     ],
     "sentenceFillIds": [
      "sf9",
@@ -894,11 +961,14 @@
      "c-feng"
     ],
     "fallingIds": [
-     "g8-t-e",
-     "g8-t-miao",
-     "g8-d-mi",
-     "g8-d-feng",
-     "g8-d-ou"
+     "g8-t-0",
+     "g8-t-1",
+     "g8-t-2",
+     "g8-t-3",
+     "g8-d-陶",
+     "g8-d-适",
+     "g8-d-谈",
+     "g8-d-婚"
     ],
     "sentenceFillIds": [
      "sf1",
@@ -907,7 +977,25 @@
     ],
     "transferIds": [
      "tr3",
-     "tr7"
+     "tr7",
+     "tr8",
+     "tr9",
+     "tr10",
+     "tr11",
+     "tr12",
+     "tr13",
+     "tr14",
+     "tr15",
+     "tr16",
+     "tr17",
+     "tr18",
+     "tr19",
+     "tr20",
+     "tr21",
+     "tr22",
+     "tr23",
+     "tr24",
+     "tr25"
     ],
     "explainClipIds": [
      "ch.explain.u3-l8.A",
@@ -964,7 +1052,15 @@
     "fallingIds": [
      "t-tan",
      "d-kuo",
-     "d-tao"
+     "d-tao",
+     "g9-t-0",
+     "g9-t-1",
+     "g9-t-2",
+     "g9-t-3",
+     "g9-d-孵",
+     "g9-d-叽",
+     "g9-d-缝",
+     "g9-d-偶"
     ],
     "sentenceFillIds": [
      "sf4",
@@ -1034,7 +1130,15 @@
      "t-fang",
      "t-ji",
      "d-wang",
-     "d-mo"
+     "d-mo",
+     "g10-t-0",
+     "g10-t-1",
+     "g10-t-2",
+     "g10-t-3",
+     "g10-d-偶",
+     "g10-d-尔",
+     "g10-d-陶",
+     "g10-d-适"
     ],
     "sentenceFillIds": [
      "sf8",
@@ -1393,7 +1497,15 @@
      "t-da",
      "t-pi",
      "t-yao",
-     "d-cang"
+     "d-cang",
+     "g14-t-0",
+     "g14-t-1",
+     "g14-t-2",
+     "g14-t-3",
+     "g14-d-蒲",
+     "g14-d-英",
+     "g14-d-耍",
+     "g14-d-茸"
     ],
     "sentenceFillIds": [
      "sf1",
@@ -1474,7 +1586,15 @@
      "t-long",
      "d-diao",
      "d-pu",
-     "d-lian"
+     "d-lian",
+     "g15-t-0",
+     "g15-t-1",
+     "g15-t-2",
+     "g15-t-3",
+     "g15-d-鹉",
+     "g15-d-衔",
+     "g15-d-舱",
+     "g15-d-啦"
     ],
     "sentenceFillIds": [
      "sf5",
@@ -1560,7 +1680,15 @@
     ],
     "fallingIds": [
      "t-dan",
-     "d-qi"
+     "d-qi",
+     "g16-t-0",
+     "g16-t-1",
+     "g16-t-2",
+     "g16-t-3",
+     "g16-d-滨",
+     "g16-d-胳",
+     "g16-d-臂",
+     "g16-d-滩"
     ],
     "sentenceFillIds": [
      "sf1",
@@ -1621,7 +1749,7 @@
    "product": {
     "learnLessonId": "u6-l17",
     "charCards": "滨胳臂滩睬载逢棕帆渔",
-    "dictationWriteChars": "滨棕帆渔",
+    "dictationWriteChars": "滨棕帆渔睬",
     "matchIds": [
      "tan",
      "bi",
@@ -1638,7 +1766,15 @@
      "t-bin",
      "t-tan",
      "t-yu",
-     "d-fan"
+     "d-fan",
+     "g17-t-0",
+     "g17-t-1",
+     "g17-t-2",
+     "g17-t-3",
+     "g17-d-参",
+     "g17-d-懒",
+     "g17-d-划",
+     "g17-d-威"
     ],
     "sentenceFillIds": [
      "sf5",
@@ -1656,7 +1792,7 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "灰跟壳睬院透除踩",
+    "dictationMissing": "灰跟壳院透除踩",
     "cardNotInTextbook": ""
    }
   },
@@ -1724,7 +1860,15 @@
     "fallingIds": [
      "t-jin",
      "d-mian",
-     "d-shao"
+     "d-shao",
+     "g18-t-0",
+     "g18-t-1",
+     "g18-t-2",
+     "g18-t-3",
+     "g18-d-威",
+     "g18-d-武",
+     "g18-d-插",
+     "g18-d-栖"
     ],
     "sentenceFillIds": [
      "sf8",
@@ -1775,7 +1919,15 @@
      "c-ban"
     ],
     "fallingIds": [
-     "t-ao"
+     "t-ao",
+     "g19-t-0",
+     "g19-t-1",
+     "g19-t-2",
+     "g19-t-3",
+     "g19-d-栖",
+     "g19-d-厚",
+     "g19-d-粪",
+     "g19-d-辈"
     ],
     "sentenceFillIds": [
      "sf10",

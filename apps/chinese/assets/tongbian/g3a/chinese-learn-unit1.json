@@ -2570,6 +2570,90 @@
               ]
             ]
           ]
+        },
+        "飘": {
+          "pinyin": "piāo",
+          "radical": "风",
+          "radicalName": "风字旁",
+          "strokeCount": 15,
+          "structure": "左右",
+          "meaning": "在空中随风摆动或飞扬",
+          "words": [
+            "飘扬",
+            "飘落"
+          ]
+        },
+        "读": {
+          "pinyin": "dú",
+          "radical": "讠",
+          "radicalName": "言字旁",
+          "strokeCount": 10,
+          "structure": "左右",
+          "meaning": "看着文字念出声来",
+          "words": [
+            "读书",
+            "朗读"
+          ]
+        },
+        "热": {
+          "pinyin": "rè",
+          "radical": "灬",
+          "radicalName": "四点底",
+          "strokeCount": 10,
+          "structure": "上下",
+          "meaning": "温度高",
+          "words": [
+            "热闹",
+            "热水"
+          ]
+        },
+        "闹": {
+          "pinyin": "nào",
+          "radical": "门",
+          "radicalName": "门字框",
+          "strokeCount": 8,
+          "structure": "半包围",
+          "meaning": "吵；场面喧哗欢腾",
+          "words": [
+            "热闹",
+            "闹钟"
+          ]
+        },
+        "粗": {
+          "pinyin": "cū",
+          "radical": "米",
+          "radicalName": "米字旁",
+          "strokeCount": 11,
+          "structure": "左右",
+          "meaning": "长条东西横截面大；不细",
+          "words": [
+            "粗壮",
+            "粗细"
+          ]
+        },
+        "壮": {
+          "pinyin": "zhuàng",
+          "radical": "士",
+          "radicalName": "士字旁",
+          "strokeCount": 6,
+          "structure": "左右",
+          "meaning": "身体结实有力",
+          "words": [
+            "粗壮",
+            "强壮"
+          ]
+        },
+        "洁": {
+          "pinyin": "jié",
+          "radical": "氵",
+          "radicalName": "三点水",
+          "strokeCount": 9,
+          "structure": "左右",
+          "meaning": "干净，没有脏东西",
+          "words": [
+            "洁白",
+            "清洁"
+          ]
         }
       },
       "writeChars": [
@@ -2577,7 +2661,14 @@
         "球",
         "招",
         "呼",
-        "扬"
+        "飘",
+        "扬",
+        "读",
+        "热",
+        "闹",
+        "粗",
+        "壮",
+        "洁"
       ]
     },
     {
@@ -5438,6 +5529,54 @@
               ]
             ]
           ]
+        },
+        "狂": {
+          "pinyin": "kuáng",
+          "radical": "犭",
+          "radicalName": "反犬旁",
+          "strokeCount": 7,
+          "structure": "左右",
+          "meaning": "猛烈；放开了尽情地",
+          "words": [
+            "狂风",
+            "狂欢"
+          ]
+        },
+        "功": {
+          "pinyin": "gōng",
+          "radical": "力",
+          "radicalName": "力字旁",
+          "strokeCount": 5,
+          "structure": "左右",
+          "meaning": "成绩，做事的成效",
+          "words": [
+            "功劳",
+            "成功"
+          ]
+        },
+        "互": {
+          "pinyin": "hù",
+          "radical": "二",
+          "radicalName": "二字旁",
+          "strokeCount": 4,
+          "structure": "独体",
+          "meaning": "彼此相对地",
+          "words": [
+            "互相",
+            "互助"
+          ]
+        },
+        "黄": {
+          "pinyin": "huáng",
+          "radical": "黄",
+          "radicalName": "黄字头",
+          "strokeCount": 11,
+          "structure": "上下",
+          "meaning": "像金子或向日葵花的颜色",
+          "words": [
+            "黄色",
+            "金黄"
+          ]
         }
       },
       "writeChars": [
@@ -5445,8 +5584,12 @@
         "湿",
         "润",
         "笛",
+        "狂",
+        "功",
         "罚",
+        "互",
         "碰",
+        "黄",
         "急"
       ]
     },
