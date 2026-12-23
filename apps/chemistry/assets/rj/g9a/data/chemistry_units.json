@@ -437,6 +437,11 @@
           "label": "实验 7-2 现象预测"
         },
         {
+          "id": "U7-P-burn-cond",
+          "kind": "prediction",
+          "label": "探究燃烧条件 现象预测"
+        },
+        {
           "id": "U7-P161-extinguisher",
           "kind": "prediction",
           "label": "简易灭火器 现象预测"
