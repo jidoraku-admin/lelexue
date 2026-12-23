@@ -1305,7 +1305,7 @@
    },
    "product": {
     "learnLessonId": "u3-l9",
-    "charCards": "陶适谈婚庆典途括史持倍官",
+    "charCards": "陶适谈婚庆典途括史持倍官几",
     "dictationWriteChars": "",
     "matchIds": [
      "hun",
@@ -1366,7 +1366,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "几",
+    "shiziMissingCard": "",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -3375,7 +3375,7 @@
    },
    "product": {
     "learnLessonId": "u8-l26",
-    "charCards": "瓷赵抗束缸顿灶沾锅侦",
+    "charCards": "瓷赵抗束缸顿灶沾锅侦还",
     "dictationWriteChars": "",
     "matchIds": [
      "ci",
@@ -3438,7 +3438,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "还禁",
+    "shiziMissingCard": "禁",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
