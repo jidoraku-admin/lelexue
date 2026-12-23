@@ -240,6 +240,7 @@
       "applyDataFile": "assets/pep/g3a/data/math-g3-unit04-apply-items.json",
       "allowedGames": [
         "apply_choice",
+        "apply_fill",
         "observe_choice"
       ],
       "guideOpening": "视视：先从最简单的开始吧，20 元的过山车，3 个人要多少钱呢？",
