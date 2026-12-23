@@ -65,6 +65,61 @@
    "en": "share",
    "zh": "分享",
    "page": 7
+  },
+  {
+   "en": "name",
+   "zh": "名字",
+   "page": 4
+  },
+  {
+   "en": "nice",
+   "zh": "好的；令人愉快的",
+   "page": 4
+  },
+  {
+   "en": "ear",
+   "zh": "耳朵",
+   "page": 5
+  },
+  {
+   "en": "hand",
+   "zh": "手",
+   "page": 5
+  },
+  {
+   "en": "eye",
+   "zh": "眼睛",
+   "page": 5
+  },
+  {
+   "en": "mouth",
+   "zh": "嘴",
+   "page": 5
+  },
+  {
+   "en": "arm",
+   "zh": "手臂",
+   "page": 5
+  },
+  {
+   "en": "can",
+   "zh": "能；会",
+   "page": 7
+  },
+  {
+   "en": "say",
+   "zh": "说",
+   "page": 9
+  },
+  {
+   "en": "friend",
+   "zh": "朋友",
+   "page": 9
+  },
+  {
+   "en": "good",
+   "zh": "好的",
+   "page": 9
   }
  ],
  "sentences": [

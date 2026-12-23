@@ -3,7 +3,7 @@
     "format": "question-model v1（MA-34；2★ 应用题，规则见 docs/product/math-2star-3star-draft.md）",
     "subject": "math",
     "unit": "第 4 单元 多位数乘一位数（人教版三年级上册，含数字编码）",
-    "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；12 个知识点各 6 题共 72 题；status=draft，发布需真人题库审核（0016）；MA-34 第 3 批（第 4 单元），第 1 单元与第 5–7 单元后续批次导入"
+    "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；12 个知识点共 74 题（k009 含 2 道提出问题题，MA-80）；status=draft，发布需真人题库审核（0016）；MA-34 第 3 批（第 4 单元），第 1 单元与第 5–7 单元后续批次导入"
   },
   "items": [
     {
@@ -3237,6 +3237,96 @@
       },
       "explanation": {
         "text": "年级 3，班级 2，座号 06，得 3206。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.a073",
+      "legacyId": "math.g3.v1.u04.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小乐说：“每本故事书 15 元，我买了 3 本。”下面哪个问题可以用 15 × 3 解答？"
+      },
+      "options": [
+        {
+          "text": "小乐一共花了多少钱？"
+        },
+        {
+          "text": "每本比 3 元贵多少？"
+        },
+        {
+          "text": "小乐买了几本？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：看条件里有什么数，再想哪个问题要用到它们。"
+      },
+      "explanation": {
+        "text": "每本 15 元，买 3 本，求 3 个 15 是多少，问“一共花了多少钱”，列式 15 × 3 = 45（元）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.a074",
+      "legacyId": "math.g3.v1.u04.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "图书角有 24 本绘本，故事书的本数是绘本的 3 倍。根据这两个条件，能提出并解答的问题是？"
+      },
+      "options": [
+        {
+          "text": "故事书有多少本？列式 24 × 3 = 72"
+        },
+        {
+          "text": "绘本有几个书架？"
+        },
+        {
+          "text": "故事书比绘本少多少本？列式 24 − 3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：提出的问题，要能用已知条件算出来。"
+      },
+      "explanation": {
+        "text": "故事书是绘本的 3 倍，求 3 个 24 是多少：24 × 3 = 72（本）；另两个问题缺少条件，或列式不对。"
       },
       "source": {
         "origin": "original",
