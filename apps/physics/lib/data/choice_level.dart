@@ -6,6 +6,8 @@
 // 不需要改动任何 Dart 代码。
 import 'dart:convert';
 
+import 'option_shuffle.dart';
+
 /// 数据文件格式不符合要求时抛出，信息中写明出错的字段。
 class LevelFormatException implements Exception {
   LevelFormatException(this.message);
@@ -162,10 +164,12 @@ class ChoiceLevelLoader {
       if (answer is! int || answer < 0 || answer >= options.length) {
         throw LevelFormatException('$where.answer 须为 0 到 ${options.length - 1} 的整数');
       }
+      final prompt = _string(q['prompt'], '$where.prompt');
+      final sh = shuffleOptions('$id|$prompt', options, answer);
       questions.add(ChoiceQuestion(
-        _string(q['prompt'], '$where.prompt'),
-        options: options,
-        correctIndex: answer,
+        prompt,
+        options: sh.options,
+        correctIndex: sh.answer,
         lesson: switch (q['lesson']) {
           null => null,
           final String l when l.trim().isNotEmpty => l,

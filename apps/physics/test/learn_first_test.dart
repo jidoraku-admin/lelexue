@@ -53,7 +53,7 @@ void main() {
       await t.tap(find.byKey(const Key('learn-next')));
       await t.pumpAndSettle();
     }
-    await t.tap(find.byKey(const Key('learn-option-1')));
+    await t.tap(find.text('对')); // 选项按题干种子洗牌（PH-IN-62），按文字点
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('learn-next')));
     await t.pumpAndSettle();
@@ -109,12 +109,12 @@ void main() {
     await t.tap(find.byKey(const Key('learn-next')));
     await t.pumpAndSettle();
     // 答错：重放第 2 屏（规律卡），无失败画面。
-    await t.tap(find.byKey(const Key('learn-option-0')));
+    await t.tap(find.text('错'));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('learn-formula')), findsOneWidget);
     await t.tap(find.byKey(const Key('learn-next')));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const Key('learn-option-1')));
+    await t.tap(find.text('对'));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('learn-next')));
     await t.pumpAndSettle();
