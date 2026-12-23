@@ -1,5 +1,6 @@
 // 学习关数据（MA-46-b，按 MA-RV-79 定稿第 2 节）：解析 assets/pep/g3a/learn/unitNN.json。
 import 'dart:convert';
+import 'dart:math';
 
 class LearnCheck {
   const LearnCheck({
@@ -44,6 +45,28 @@ class LearnLesson {
   ];
 }
 
+/// 学页检查题选项排布（MA-91）：数据里答案多在第 1 项，按题干种子做确定性洗牌
+/// 并重映射 answer，同一题每次顺序相同；答案越界时原样返回。
+({List<String> options, int answer}) shuffleCheckOptions(
+  String stem,
+  List<String> options,
+  int answer,
+) {
+  if (answer < 0 || answer >= options.length || options.length < 2) {
+    return (options: options, answer: answer);
+  }
+  var seed = 29;
+  for (final c in stem.codeUnits) {
+    seed = (seed * 31 + c) & 0x7fffffff;
+  }
+  final idx = List<int>.generate(options.length, (i) => i)
+    ..shuffle(Random(seed));
+  return (
+    options: [for (final i in idx) options[i]],
+    answer: idx.indexOf(answer),
+  );
+}
+
 /// 解析一个单元的学习数据，按 lessonId 索引；损坏时返回空表（该课隐藏「学」）。
 Map<String, LearnLesson> parseLearnUnit(String raw) {
   try {
@@ -60,10 +83,14 @@ Map<String, LearnLesson> parseLearnUnit(String raw) {
         LearnCheck? check;
         final c = s['check'];
         if (c is Map && c['options'] is List && c['answer'] is int) {
+          final stem = '${c['stem']}';
+          final shuffled = shuffleCheckOptions(stem, [
+            for (final o in c['options'] as List) '$o',
+          ], c['answer'] as int);
           check = LearnCheck(
-            stem: '${c['stem']}',
-            options: [for (final o in c['options'] as List) '$o'],
-            answer: c['answer'] as int,
+            stem: stem,
+            options: shuffled.options,
+            answer: shuffled.answer,
             replayScreen: (c['replayScreen'] as int?) ?? 0,
           );
         }

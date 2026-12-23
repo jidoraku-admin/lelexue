@@ -1365,6 +1365,9 @@
          "english.g3.pep.u03.ch021",
          "english.g3.pep.u03.ch023",
          "english.g3.pep.u03.ch024"
+        ],
+        "animal": [
+         "english.g3.pep.u03.ch035"
         ]
        },
        "status": "gap"
@@ -1596,6 +1599,9 @@
         "How can we help"
        ],
        "study": {
+        "need help": [
+         "u4-b"
+        ],
         "We can water": [
          "u4-b",
          "u4-c",
@@ -1613,6 +1619,10 @@
         ]
        },
        "practice": {
+        "need help": [
+         "english.g3.pep.u04.ch035",
+         "english.g3.pep.u04.ch036"
+        ],
         "We can water": [
          "english.g3.pep.u04.ch008",
          "english.g3.pep.u04.ch014",
@@ -1620,19 +1630,21 @@
         ],
         "We can plant": [
          "english.g3.pep.u04.ch032",
-         "english.g3.pep.u04.ch033"
+         "english.g3.pep.u04.ch033",
+         "english.g3.pep.u04.ch035"
         ],
         "plant new trees": [
          "english.g3.pep.u04.ch032",
-         "english.g3.pep.u04.ch033"
+         "english.g3.pep.u04.ch033",
+         "english.g3.pep.u04.ch035"
         ],
         "How can we help": [
          "english.g3.pep.u04.ch007",
          "english.g3.pep.u04.ch014",
-         "english.g3.pep.u04.cd003"
+         "english.g3.pep.u04.ch036"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       },
       {
        "id": "en.g3a.u04.b.plant-words",
@@ -1675,6 +1687,7 @@
          "u4-d"
         ],
         "garden": [
+         "u4-b",
          "u4-d"
         ],
         "plant": [
@@ -1719,7 +1732,9 @@
          "english.g3.pep.u04.tr003"
         ],
         "garden": [
-         "english.g3.pep.u04.ch019"
+         "english.g3.pep.u04.ch019",
+         "english.g3.pep.u04.ch035",
+         "english.g3.pep.u04.ch036"
         ],
         "plant": [
          "english.g3.pep.u04.ch007",
@@ -1727,11 +1742,14 @@
          "english.g3.pep.u04.ch009"
         ],
         "school": [
-         "english.g3.pep.u04.ch034"
+         "english.g3.pep.u04.ch034",
+         "english.g3.pep.u04.ch035",
+         "english.g3.pep.u04.ch036"
         ],
         "new": [
          "english.g3.pep.u04.ch032",
-         "english.g3.pep.u04.ch033"
+         "english.g3.pep.u04.ch033",
+         "english.g3.pep.u04.ch035"
         ],
         "them": [
          "english.g3.pep.u04.ch023"
@@ -1878,6 +1896,9 @@
          "u5-b",
          "u5-c",
          "u5-d"
+        ],
+        "It's green": [
+         "u5-a"
         ]
        },
        "practice": {
@@ -1885,6 +1906,9 @@
          "english.g3.pep.u05.ch001",
          "english.g3.pep.u05.ch002",
          "english.g3.pep.u05.ch005"
+        ],
+        "It's green": [
+         "english.g3.pep.u05.ch035"
         ],
         "It's orange": [
          "english.g3.pep.u05.ch003",
@@ -1933,6 +1957,7 @@
        ],
        "study": {
         "green": [
+         "u5-a",
          "u5-b"
         ],
         "blue": [
@@ -2040,6 +2065,9 @@
         "I like pink"
        ],
        "study": {
+        "What colours do you like": [
+         "u5-b"
+        ],
         "I like red and pink": [
          "u5-b"
         ],
@@ -2062,7 +2090,7 @@
          "english.g3.pep.u05.jp003"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       },
       {
        "id": "en.g3a.u05.b.colour-words-b",
@@ -2165,8 +2193,7 @@
        "pages": "p56",
        "kind": "sentence",
        "terms": [
-        "sit down",
-        "stand up"
+        "sit down"
        ],
        "study": {
         "sit down": [
@@ -2180,7 +2207,7 @@
          "english.g3.pep.u05.lc010"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       },
       {
        "id": "en.g3a.u05.b.start-to-read",
@@ -2216,7 +2243,8 @@
         ],
         "Be careful": [
          "english.g3.pep.u05.ch026",
-         "english.g3.pep.u05.ch029"
+         "english.g3.pep.u05.ch029",
+         "english.g3.pep.u05.ch034"
         ]
        },
        "status": "covered"

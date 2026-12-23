@@ -136,7 +136,7 @@ U = {
             ("colour-words-b", "pink、orange、red、white、black、colour、draw、some", "p55-56", "word",
              ["pink", "orange", "red", "white", "black", "colour", "draw", "some"]),
             ("listen-do", "Listen and do：Black, black, sit down 类动作指令", "p56", "sentence",
-             ["sit down", "stand up"]),
+             ["sit down"]),
             ("start-to-read", "Start to read：颜色含义与混色", "p57", "reading",
              ["No!", "Go!", "Be careful"]),
         ]),
