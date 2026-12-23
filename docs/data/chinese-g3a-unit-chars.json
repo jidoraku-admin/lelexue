@@ -215,7 +215,15 @@
             "偶",
             "尔"
           ],
-          "writeGrid": null,
+          "writeGrid": [
+            "屋",
+            "板",
+            "准",
+            "备",
+            "等",
+            "暴",
+            "漂"
+          ],
           "status": "verified-source-p31",
           "note": "依 docs/source-texts p31 核对；CH-93-a（2026-12-22）：原误作「解」，按教材页图更正为「孵」"
         },
