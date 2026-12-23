@@ -4196,6 +4196,30 @@
       "奋斗",
       "兴奋"
      ]
+    },
+    "裕": {
+     "pinyin": "yù",
+     "radical": "衤",
+     "radicalName": "衣字旁",
+     "strokeCount": 12,
+     "structure": "左右",
+     "meaning": "丰富；宽绰",
+     "words": [
+      "富裕",
+      "宽裕"
+     ]
+    },
+    "构": {
+     "pinyin": "gòu",
+     "radical": "木",
+     "radicalName": "木字旁",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "结成；造",
+     "words": [
+      "构成",
+      "结构"
+     ]
     }
    },
    "writeChars": [
