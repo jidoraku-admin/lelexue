@@ -64,7 +64,8 @@ void main() {
     expect(answer['kind'], 'choice');
     final q = p4FrameQuestions.first;
     expect((example['stem'] as Map)['text'], q.prompt);
-    expect(options, q.options);
-    expect(answer['index'], q.correctIndex);
+    // 题库解析按题 id 洗牌（PH-IN-62）：选项集合一致，正确选项文字一致。
+    expect(options.toSet(), q.options.toSet());
+    expect(options[answer['index'] as int], q.options[q.correctIndex]);
   });
 }
