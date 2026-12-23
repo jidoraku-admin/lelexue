@@ -1,11 +1,173 @@
 {
  "_说明": "PH-IN-61：人工题表。键为教材知识点编号（章.节.序号），值为人工核对过的题 id；有人工表的点不再用 gen_lesson_kp_map.py 的关键词匹配。题 id 必须真实存在（生成时校验）。",
  "points": {
+  "1.1.1": [
+   "ch01-application#28",
+   "ch01-application#29",
+   "ch01-application#38"
+  ],
+  "1.1.2": [
+   "ch01-application#1",
+   "ch01-application#3",
+   "ch01-application#36",
+   "ch01-application#37",
+   "ch01-application#41",
+   "ch01-application#42"
+  ],
+  "1.1.3": [
+   "physics.g8.v1.u01.i501",
+   "physics.g8.v1.u01.i601",
+   "physics.g8.v1.u01.i702",
+   "ch01-application#44",
+   "ch01-application#7"
+  ],
+  "1.1.4": [
+   "physics.g8.v1.u01.i505",
+   "physics.g8.v1.u01.i701",
+   "ch01-application#45",
+   "ch01-application#46",
+   "ch01-application#8",
+   "ch01-application#6"
+  ],
+  "1.1.5": [
+   "physics.g8.v1.u01.i895",
+   "physics.g8.v1.u01.i896"
+  ],
   "1.1.6": [
    "ch01-application#2",
    "ch01-application#4",
    "ch01-application#33",
    "physics.g8.v1.u01.i898"
+  ],
+  "1.1.7": [
+   "ch01-application#4",
+   "ch01-application#33",
+   "ch01-application#32",
+   "ch01-application#39",
+   "ch01-application#40"
+  ],
+  "1.1.8": [
+   "ch01-application#5",
+   "ch01-application#6",
+   "ch01-application#34",
+   "ch01-application#35",
+   "ch01-application#40",
+   "ch01-application#43"
+  ],
+  "1.1.9": [
+   "physics.g8.v1.u01.i897",
+   "physics.g8.v1.u01.i898"
+  ],
+  "1.2.1": [
+   "physics.g8.v1.u01.i604",
+   "physics.g8.v1.u01.i707",
+   "physics.g8.v1.u01.i402",
+   "ch01-application#15"
+  ],
+  "1.2.2": [
+   "physics.g8.v1.u01.i401",
+   "physics.g8.v1.u01.i402",
+   "physics.g8.v1.u01.i404",
+   "physics.g8.v1.u01.i504",
+   "ch01-application#9",
+   "ch01-application#15"
+  ],
+  "1.2.3": [
+   "physics.g8.v1.u01.i604",
+   "physics.g8.v1.u01.i402",
+   "physics.g8.v1.u01.i401",
+   "physics.g8.v1.u01.i504"
+  ],
+  "1.2.4": [
+   "physics.g8.v1.u01.i403",
+   "physics.g8.v1.u01.i405",
+   "physics.g8.v1.u01.i508",
+   "physics.g8.v1.u01.i708",
+   "ch01-application#10",
+   "ch01-application#16",
+   "ch01-application#17"
+  ],
+  "1.3.1": [
+   "ch01-application#12",
+   "ch01-application#30",
+   "physics.g8.v1.u01.i602"
+  ],
+  "1.3.2": [
+   "physics.g8.v1.u01.i502",
+   "physics.g8.v1.u01.i506",
+   "physics.g8.v1.u01.i201",
+   "physics.g8.v1.u01.i703",
+   "ch01-application#18",
+   "ch01-application#11"
+  ],
+  "1.3.3": [
+   "physics.g8.v1.u01.i704",
+   "ch01-application#19",
+   "ch01-application#31"
+  ],
+  "1.3.4": [
+   "physics.g8.v1.u01.i899",
+   "physics.g8.v1.u01.i900"
+  ],
+  "1.3.5": [
+   "physics.g8.v1.u01.i503",
+   "physics.g8.v1.u01.i705",
+   "physics.g8.v1.u01.i301",
+   "physics.g8.v1.u01.i603",
+   "ch01-application#13"
+  ],
+  "1.3.6": [
+   "physics.g8.v1.u01.i706",
+   "physics.g8.v1.u01.i507",
+   "physics.g8.v1.u01.i302",
+   "physics.g8.v1.u01.i304"
+  ],
+  "1.3.7": [
+   "ch01-application#24",
+   "physics.g8.v1.u01.i201",
+   "physics.g8.v1.u01.i202",
+   "physics.g8.v1.u01.i203",
+   "physics.g8.v1.u01.i205",
+   "physics.g8.v1.u01.i602"
+  ],
+  "1.3.8": [
+   "ch01-application#25",
+   "ch01-application#18",
+   "ch01-application#11",
+   "physics.g8.v1.u01.i202",
+   "physics.g8.v1.u01.i205"
+  ],
+  "1.3.9": [
+   "physics.g8.v1.u01.i901",
+   "physics.g8.v1.u01.i902"
+  ],
+  "1.4.1": [
+   "ch01-application#14",
+   "ch01-application#20",
+   "physics.g8.v1.u01.i202"
+  ],
+  "1.4.2": [
+   "physics.g8.v1.u01.i903",
+   "physics.g8.v1.u01.i904",
+   "ch01-application#26",
+   "ch01-application#27"
+  ],
+  "1.4.3": [
+   "ch01-application#14",
+   "ch01-application#20",
+   "ch01-application#21",
+   "ch01-application#22",
+   "physics.g8.v1.u01.i202",
+   "physics.g8.v1.u01.i203"
+  ],
+  "1.4.4": [
+   "ch01-application#23",
+   "physics.g8.v1.u01.i204",
+   "physics.g8.v1.u01.i202"
+  ],
+  "1.4.5": [
+   "physics.g8.v1.u01.i905",
+   "physics.g8.v1.u01.i906"
   ],
   "2.2.4": [
    "ch02-sound-application#15",
