@@ -3,7 +3,7 @@
     "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
     "subject": "chinese",
     "unit": "第 1 单元（统编版三年级上册）句中选词，CH-11-b5",
-    "source": "由 chinese-unit1.json 的 stepSentenceFill 7 题逐题转换，句子、选项、答案不变；句中空缺保持「___」；CH-98 另补形近字辨认题 20 题（sfx1–sfx20）",
+    "source": "由 chinese-unit1.json 的 stepSentenceFill 7 题逐题转换，句子、选项、答案不变；句中空缺保持「___」；CH-98 另补形近字辨认题 23 题（sfx1–sfx23）",
     "note": "原创题目，不含课文原文（0003）；status=draft，发布需真人审核记录（question-model §4）；知识点 k041–k047，一题一码；课次放 params"
   },
   "items": [
@@ -1393,6 +1393,141 @@
       },
       "explanation": {
         "text": "这里应选「挨」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 3 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i432",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k095"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：他生病了，向老师请___。"
+      },
+      "options": [
+        {
+          "text": "暇"
+        },
+        {
+          "text": "假"
+        },
+        {
+          "text": "段"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「假」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i433",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k096"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：妈妈的左___上戴着一块红袖章。"
+      },
+      "options": [
+        {
+          "text": "避"
+        },
+        {
+          "text": "臂"
+        },
+        {
+          "text": "壁"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 2,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「臂」，三个字字形相近，要看清写法和意思。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课识字表字形近字辨认（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i434",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k097"
+      ],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": {
+        "text": "选出正确的字：小明跑得真快，太___害了。"
+      },
+      "options": [
+        {
+          "text": "励"
+        },
+        {
+          "text": "厉"
+        },
+        {
+          "text": "历"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "lesson": 3,
+        "hint": "想一想哪个字的写法和意思放进去最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「厉」，三个字字形相近，要看清写法和意思。"
       },
       "source": {
         "origin": "original",
