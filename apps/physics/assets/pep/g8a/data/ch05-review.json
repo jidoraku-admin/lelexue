@@ -2385,6 +2385,96 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i883",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "天文学家用大型望远镜观察遥远的天体，主要是为了做什么？"
+   },
+   "options": [
+    {
+     "text": "收集来自天体的光，看清并研究它们"
+    },
+    {
+     "text": "让天体离地球更近"
+    },
+    {
+     "text": "改变天体的运动"
+    },
+    {
+     "text": "让天体发出更多的光"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "望远镜的作用是收集天体发来的微弱光线并成像，我们才能研究遥远的天体，它并不能改变天体本身。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 5 节拓展点 5.5.6（p.134–135）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i884",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "太空望远镜放在大气层之外观测，有什么好处？"
+   },
+   "options": [
+    {
+     "text": "不受大气的干扰，观测到的像更清晰"
+    },
+    {
+     "text": "离天体近得多"
+    },
+    {
+     "text": "口径可以不用很大"
+    },
+    {
+     "text": "不需要透镜或反射镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "大气会使光线抖动、吸收一部分光，太空望远镜在大气层外，成像更清晰，还能接收到被大气挡住的波段。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 5 节拓展点 5.5.6（p.134–135）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
