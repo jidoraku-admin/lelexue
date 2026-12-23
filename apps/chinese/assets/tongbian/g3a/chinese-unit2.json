@@ -558,7 +558,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 2 单元生字组成的词。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 2 单元生字组成的词。 CH-98：另补每个识字表字 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。",
     "questions": [
       {
         "id": "sf1",
@@ -669,6 +669,358 @@
           "辽阔"
         ],
         "answerIndex": 2
+      },
+      {
+        "id": "sfx1",
+        "lesson": 4,
+        "sentence": "选出正确的字：姥姥家的___院里种满了菊花。",
+        "options": [
+          "庭",
+          "廷",
+          "延"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx2",
+        "lesson": 4,
+        "sentence": "选出正确的字：旗杆被风吹得有些倾___。",
+        "options": [
+          "科",
+          "斜",
+          "料"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx3",
+        "lesson": 4,
+        "sentence": "选出正确的字：___来的日子一定会更美好。",
+        "options": [
+          "末",
+          "朱",
+          "未"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx4",
+        "lesson": 4,
+        "sentence": "选出正确的字：爷爷把菜刀___得很锋利。",
+        "options": [
+          "磨",
+          "摩",
+          "魔"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx5",
+        "lesson": 4,
+        "sentence": "选出正确的字：秋风吹过，田野一片___条。",
+        "options": [
+          "肃",
+          "萧",
+          "箫"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx6",
+        "lesson": 4,
+        "sentence": "选出正确的字：我从笔筒里___了一支红色的笔。",
+        "options": [
+          "桃",
+          "跳",
+          "挑"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx7",
+        "lesson": 4,
+        "sentence": "选出正确的字：妈妈在一旁催___我快点吃饭。",
+        "options": [
+          "促",
+          "捉",
+          "侦"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx8",
+        "lesson": 5,
+        "sentence": "选出正确的字：这次旅行给我留下了深刻的___象。",
+        "options": [
+          "却",
+          "印",
+          "即"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx9",
+        "lesson": 5,
+        "sentence": "选出正确的字：___晨四点，街上还很安静。",
+        "options": [
+          "陵",
+          "棱",
+          "凌"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx10",
+        "lesson": 5,
+        "sentence": "选出正确的字：用胶水把两张纸___在一起。",
+        "options": [
+          "粘",
+          "枯",
+          "沾"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx11",
+        "lesson": 5,
+        "sentence": "选出正确的字：同学们整整齐齐地排成一___。",
+        "options": [
+          "刘",
+          "列",
+          "烈"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx12",
+        "lesson": 5,
+        "sentence": "选出正确的字：这个月我的体重___加了两斤。",
+        "options": [
+          "曾",
+          "僧",
+          "增"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx13",
+        "lesson": 5,
+        "sentence": "选出正确的字：动物园里有一只___色的大熊。",
+        "options": [
+          "棕",
+          "粽",
+          "踪"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx14",
+        "lesson": 6,
+        "sentence": "选出正确的字：爸爸把明信片投进了___筒。",
+        "options": [
+          "油",
+          "邮",
+          "由"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx15",
+        "lesson": 6,
+        "sentence": "选出正确的字：雨后的空气格外清___。",
+        "options": [
+          "奏",
+          "奖",
+          "爽"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx16",
+        "lesson": 6,
+        "sentence": "选出正确的字：我找不到开门的___匙了。",
+        "options": [
+          "钥",
+          "钓",
+          "钩"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx17",
+        "lesson": 6,
+        "sentence": "选出正确的字：桌上放着一把钥___。",
+        "options": [
+          "是",
+          "匙",
+          "提"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx18",
+        "lesson": 6,
+        "sentence": "选出正确的字：花园里的花五彩___纷。",
+        "options": [
+          "宾",
+          "滨",
+          "缤"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx19",
+        "lesson": 6,
+        "sentence": "选出正确的字：他的集邮册里多了一___新邮票。",
+        "options": [
+          "枚",
+          "收",
+          "牧"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx20",
+        "lesson": 6,
+        "sentence": "选出正确的字：树上挂满了红彤彤的___子。",
+        "options": [
+          "横",
+          "橘",
+          "桶"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx21",
+        "lesson": 6,
+        "sentence": "选出正确的字：这条路上车辆往来___繁。",
+        "options": [
+          "颗",
+          "颜",
+          "频"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx22",
+        "lesson": 6,
+        "sentence": "选出正确的字：秋天到了，又甜又脆的___成熟了。",
+        "options": [
+          "梨",
+          "犁",
+          "利"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx23",
+        "lesson": 6,
+        "sentence": "选出正确的字：做对的题后面要打一个___。",
+        "options": [
+          "句",
+          "勾",
+          "匀"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx24",
+        "lesson": 6,
+        "sentence": "选出正确的字：远处传来汽车的___叭声。",
+        "options": [
+          "刺",
+          "赖",
+          "喇"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx25",
+        "lesson": 6,
+        "sentence": "选出正确的字：他吹响了手里的喇___。",
+        "options": [
+          "叭",
+          "吧",
+          "扒"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx26",
+        "lesson": 7,
+        "sentence": "选出正确的字：天太冷了，小明冷得直发___。",
+        "options": [
+          "斗",
+          "抖",
+          "料"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx27",
+        "lesson": 7,
+        "sentence": "选出正确的字：站在山顶，眼前是一片辽___的草原。",
+        "options": [
+          "活",
+          "括",
+          "阔"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx28",
+        "lesson": 7,
+        "sentence": "选出正确的字：遇到困难别灰心，要___作精神。",
+        "options": [
+          "振",
+          "震",
+          "赈"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx29",
+        "lesson": 7,
+        "sentence": "选出正确的字：这首小诗读起来音___很美。",
+        "options": [
+          "均",
+          "韵",
+          "韧"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx30",
+        "lesson": 7,
+        "sentence": "选出正确的字：一只燕子从水面轻轻___过。",
+        "options": [
+          "凉",
+          "晾",
+          "掠"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx31",
+        "lesson": 7,
+        "sentence": "选出正确的字：他低声___诵着一首古诗。",
+        "options": [
+          "吟",
+          "含",
+          "吩"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx32",
+        "lesson": 7,
+        "sentence": "选出正确的字：这片草原真___阔啊！",
+        "options": [
+          "边",
+          "辽",
+          "迈"
+        ],
+        "answerIndex": 1
       }
     ]
   },
