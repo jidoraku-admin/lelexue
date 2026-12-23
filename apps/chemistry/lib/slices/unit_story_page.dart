@@ -44,17 +44,19 @@ class _UnitStoryPageState extends State<UnitStoryPage> {
       phase: 0,
       onClose: _leave,
       body: SingleChildScrollView(
-        child: Column(children: [
-          if (_video != null) _video!.buildView(),
-          StoryFilmPlayer(
-            film: widget.film,
-            backendFactory: _make,
-            onFinishedGoLesson: _leave,
-            onSkip: _leave,
-            onFallback: () =>
-                WidgetsBinding.instance.addPostFrameCallback((_) => _leave()),
-          ),
-        ]),
+        child: Column(
+          children: [
+            if (_video != null) _video!.buildView(),
+            StoryFilmPlayer(
+              film: widget.film,
+              backendFactory: _make,
+              onFinishedGoLesson: _leave,
+              onSkip: _leave,
+              onFallback: () =>
+                  WidgetsBinding.instance.addPostFrameCallback((_) => _leave()),
+            ),
+          ],
+        ),
       ),
     );
   }

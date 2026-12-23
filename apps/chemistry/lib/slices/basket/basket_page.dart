@@ -172,9 +172,7 @@ class _BasketPageState extends State<BasketPage> {
             padding: const EdgeInsets.all(10),
             child: Text(
               i.label,
-              style: TextStyle(
-                color: selected ? LxColors.text : LxColors.text,
-              ),
+              style: TextStyle(color: selected ? LxColors.text : LxColors.text),
             ),
           ),
         ),
