@@ -73,7 +73,7 @@ void main() {
   test('PH-IN-48：错配项改为静态说明，每项都有自己的一句话', () {
     final reg = parseLearnSimRegistry(real);
     for (final id in [
-      'ch02_echo', 'ch02_noise', 'ch02_vibration', 'ch03_sublimation',
+      'ch02_echo', 'ch02_noise', 'ch03_sublimation',
       'ch04_dispersion', 'ch05_eye', 'ch05_lens_concept', 'ch06_balance',
     ]) {
       final e = reg.find(id)!;
