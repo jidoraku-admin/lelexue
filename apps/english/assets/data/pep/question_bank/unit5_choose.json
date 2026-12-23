@@ -1135,6 +1135,162 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.ch030",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想问朋友喜欢什么颜色，应该说："
+   },
+   "options": [
+    {
+     "text": "What colours do you like?"
+    },
+    {
+     "text": "What colour is it?"
+    },
+    {
+     "text": "I like red."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问对方喜欢哪些颜色用 What colours do you like?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型与词汇（EN-T-354）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.ch031",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "有人问 What colours do you like? 你喜欢红色和粉色，应该答："
+   },
+   "options": [
+    {
+     "text": "It's red and pink."
+    },
+    {
+     "text": "I like red and pink."
+    },
+    {
+     "text": "What colour is it?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "回答喜欢的颜色用 I like ___ and ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型与词汇（EN-T-354）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.ch032",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想对朋友说“画一画”，应该说："
+   },
+   "options": [
+    {
+     "text": "draw"
+    },
+    {
+     "text": "some"
+    },
+    {
+     "text": "pink"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "draw 的意思是“画”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型与词汇（EN-T-354）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.ch033",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“一些”用哪个词表示？"
+   },
+   "options": [
+    {
+     "text": "draw"
+    },
+    {
+     "text": "some"
+    },
+    {
+     "text": "red"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "some 的意思是“一些”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型与词汇（EN-T-354）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
   }
  ]
 }

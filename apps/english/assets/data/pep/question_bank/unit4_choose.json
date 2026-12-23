@@ -823,6 +823,84 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u04.ch022",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想说“植物能给我们很多东西”，应该说："
+   },
+   "options": [
+    {
+     "text": "Plants can give us many things."
+    },
+    {
+     "text": "Plants need air."
+    },
+    {
+     "text": "We can water the flowers."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "give us 是给我们，Plants can give us many things."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 学页 u4-b（EN-T-335 U4 p45 Start to read，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u04.ch023",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Start to read 里，“它们”用哪个词？"
+   },
+   "options": [
+    {
+     "text": "us"
+    },
+    {
+     "text": "them"
+    },
+    {
+     "text": "give"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "them 是它们；us 是我们。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 学页 u4-b（EN-T-335 U4 p45 Start to read，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
   }
  ]
 }
