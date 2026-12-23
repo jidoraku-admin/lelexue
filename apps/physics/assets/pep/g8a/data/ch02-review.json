@@ -1440,6 +1440,186 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i885",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "录音机、存储卡能把声音「存下来」再播放，基本做法是什么？"
+   },
+   "options": [
+    {
+     "text": "把声音的振动变成可保存的记录，播放时再还原成振动发声"
+    },
+    {
+     "text": "把声音装进盒子里保存"
+    },
+    {
+     "text": "把声音变成光保存"
+    },
+    {
+     "text": "直接保存空气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "唱片、磁带、存储卡都是先把声音的振动变成能保存的记录，播放时再还原成振动，扬声器就发出声音。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 1 节拓展点 2.1.2（p.32–33）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i886",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下列哪种做法利用了声音的记录与重现？"
+   },
+   "options": [
+    {
+     "text": "用手机录下一段讲话，之后反复播放"
+    },
+    {
+     "text": "对着山谷喊话听到回声"
+    },
+    {
+     "text": "用手按住正在发声的音叉"
+    },
+    {
+     "text": "在真空罩里敲铃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "录音后再播放，是把声音记录下来并重现；回声是声音反射，与记录无关。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 1 节拓展点 2.1.2（p.32–33）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i887",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "骨传导耳机让人「听到」声音，声音主要是通过什么传到听觉神经的？"
+   },
+   "options": [
+    {
+     "text": "头骨等固体"
+    },
+    {
+     "text": "真空"
+    },
+    {
+     "text": "纯空气传到鼓膜"
+    },
+    {
+     "text": "光"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "骨传导是声音的振动经头骨等固体传到听觉神经，不必完全靠空气和鼓膜，说明固体也能传声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 1 节拓展点 2.1.8（p.35–36）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i888",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "以下哪个事实能说明固体可以传声？"
+   },
+   "options": [
+    {
+     "text": "把耳朵贴在桌面上，能听到另一端轻敲桌子的声音"
+    },
+    {
+     "text": "在真空中听到铃声"
+    },
+    {
+     "text": "声音在月球上传得很远"
+    },
+    {
+     "text": "对着空杯子说话"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "耳朵贴着桌面听到敲击声，声音是通过桌子这种固体传来的，说明固体能传声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 1 节拓展点 2.1.8（p.35–36）（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
