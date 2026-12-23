@@ -1,0 +1,51 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'volume_paths.dart';
+
+/// CH-93：教材识字表（P109–110）蓝色多音字在字卡里按教材读法，不用字典读法。
+/// 依据 docs/planning/textbook-alignment/chinese.md 第 259 行。
+void main() {
+  const expected = <String, String>{
+    '假': 'jià',
+    '骨': 'gū',
+    '啦': 'lā',
+    '参': 'shēn',
+    '臂': 'bei', // 第 6 单元（胳臂）
+    '兴': 'xīng',
+    '呢': 'ní',
+  };
+
+  test('蓝色多音字字卡读音与教材一致', () {
+    final seen = <String>{};
+    for (var u = 1; u <= 8; u++) {
+      final f = File('$testVolumeDir/chinese-learn-unit$u.json');
+      if (!f.existsSync()) continue;
+      void walk(Object? o) {
+        if (o is Map) {
+          final cards = o['charCards'];
+          if (cards is Map) {
+            cards.forEach((k, v) {
+              if (expected.containsKey(k) && !(k == '臂' && u == 1)) {
+                seen.add(k as String);
+                expect((v as Map)['pinyin'], expected[k], reason: '$k 第 $u 单元');
+              }
+            });
+          }
+          for (final v in o.values) {
+            walk(v);
+          }
+        } else if (o is List) {
+          for (final v in o) {
+            walk(v);
+          }
+        }
+      }
+
+      walk(jsonDecode(f.readAsStringSync()));
+    }
+    expect(seen, expected.keys.toSet());
+  });
+}
