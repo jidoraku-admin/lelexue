@@ -1057,6 +1057,84 @@
       "status": "draft",
       "validation": "not_checked",
       "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch033",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k005"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "阿圆说 I'm five years old.，你也是五岁，应该回答："
+      },
+      "options": [
+        {
+          "text": "Me too."
+        },
+        {
+          "text": "Thank you."
+        },
+        {
+          "text": "Here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "Me too. 的意思是「我也是」。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 学页（EN-T-350 U6 p64 Me too，不抄课文）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.pep.u06.ch034",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "Me too. 的意思是："
+      },
+      "options": [
+        {
+          "text": "我也是"
+        },
+        {
+          "text": "我不是"
+        },
+        {
+          "text": "请给我"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "Me too. 表示「我也是」。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 学页（EN-T-350 U6 p64 Me too，不抄课文）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
     }
   ]
 }
