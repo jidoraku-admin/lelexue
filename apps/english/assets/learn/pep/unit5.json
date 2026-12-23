@@ -30,13 +30,15 @@
         {"type": "vocab", "text": "先认三种颜色：pink 是粉色，purple 是紫色，brown 是棕色。", "words": ["pink", "purple", "brown"]},
         {"type": "pattern", "text": "想说喜欢的颜色，用 I like ___. 比如 I like pink.", "words": ["pink"]},
         {"type": "pattern", "text": "Listen and do 听口令做动作：Sit down.（坐下）Turn around.（转身）Touch the ground.（摸地面）Jump up and down.（上下跳）", "words": []},
+        {"type": "pattern", "text": "Start to read 小阅读：颜色有含义。红色 red 说 No!（不行！）绿色 green 说 Go!（走！）黄色 yellow 说 Be careful!（小心！）蓝色 blue 说 Use again!（再用！）混色：yellow 加 red，会变成 orange。", "words": ["red", "green", "yellow", "blue"]},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "你喜欢紫色，应该说？", "options": ["I like purple.", "It's black.", "What colour is it?"], "answer": 0, "replayScreen": 3}}
       ],
       "keyPoints": [
         "pink 粉，purple 紫，brown 棕。",
         "I like ___. 我喜欢___。",
         "like 是喜欢，后面接颜色。",
-        "Sit down. 坐下。Turn around. 转身。"
+        "Sit down. 坐下。Turn around. 转身。",
+        "红 No!，绿 Go!，黄 Be careful!。"
       ]
     },
     {

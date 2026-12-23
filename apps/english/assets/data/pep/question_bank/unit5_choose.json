@@ -979,6 +979,162 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u05.ch026",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Start to read 里，绿色 green 对应哪一句？"
+   },
+   "options": [
+    {
+     "text": "Go!"
+    },
+    {
+     "text": "No!"
+    },
+    {
+     "text": "Be careful!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "绿色表示 Go!（走！）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 学页 u5-b（EN-T-335 U5 p57 Start to read，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.ch027",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "yellow 加 red，会变成什么颜色？"
+   },
+   "options": [
+    {
+     "text": "orange"
+    },
+    {
+     "text": "green"
+    },
+    {
+     "text": "black"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "黄加红是 orange（橙色）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 学页 u5-b（EN-T-335 U5 p57 Start to read，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.ch028",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Start to read 里，红色 red 对应哪一句？"
+   },
+   "options": [
+    {
+     "text": "No!"
+    },
+    {
+     "text": "Go!"
+    },
+    {
+     "text": "Use again!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "红色表示 No!（不行！）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 学页 u5-b（EN-T-335 U5 p57 Start to read，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.ch029",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Start to read 里，黄色 yellow 对应哪一句？"
+   },
+   "options": [
+    {
+     "text": "Go!"
+    },
+    {
+     "text": "Be careful!"
+    },
+    {
+     "text": "No!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "黄色表示 Be careful!（小心！）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 学页 u5-b（EN-T-335 U5 p57 Start to read，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
   }
  ]
 }
