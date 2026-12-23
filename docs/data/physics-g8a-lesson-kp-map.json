@@ -9,10 +9,10 @@
     "points": 191,
     "main": 148,
     "ext": 43,
-    "covered": 190,
-    "gaps": 1,
+    "covered": 191,
+    "gaps": 0,
     "covered_main": 148,
-    "covered_ext": 42
+    "covered_ext": 43
   },
   "outOfScope": [
     {
@@ -4239,7 +4239,7 @@
                 "physics.g8.v1.u05.i733",
                 "physics.g8.v1.u05.i734"
               ],
-              "questionCount": 8
+              "questionCount": 10
             },
             {
               "ref": "5.5.2",
@@ -4313,7 +4313,7 @@
                 "physics.g8.v1.u05.i602",
                 "physics.g8.v1.u05.i603"
               ],
-              "questionCount": 40
+              "questionCount": 42
             },
             {
               "ref": "5.5.5",
@@ -4341,20 +4341,28 @@
                 "physics.g8.v1.u05.i733",
                 "physics.g8.v1.u05.i734"
               ],
-              "questionCount": 8
-            }
-          ],
-          "gaps": [
+              "questionCount": 10
+            },
             {
               "ref": "5.5.6",
               "name": "望远镜与宇宙探索（科学世界）",
               "pages": "134–135",
               "pdfPages": "141–142",
-              "fixRow": "PH-IN-59",
-              "reason": "学页无对应内容",
-              "kind": "拓展"
+              "learn": {
+                "lessonId": "ch05-l5",
+                "keyPoints": [],
+                "screens": [
+                  2
+                ]
+              },
+              "questions": [
+                "physics.g8.v1.u05.i883"
+              ],
+              "questionCount": 1,
+              "kind": "extension"
             }
           ],
+          "gaps": [],
           "extension": []
         }
       ]
