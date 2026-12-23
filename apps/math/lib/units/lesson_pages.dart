@@ -20,6 +20,7 @@ enum LessonStepKind {
   length('条块搭长度'),
   ruler('刻度尺量一量'),
   measure('天平称一称'),
+  expr('运算顺序排一排'),
   fraction('分块拼分数'),
   angle('角卡拼搭'),
   placeValue('数位竖式十换一');
