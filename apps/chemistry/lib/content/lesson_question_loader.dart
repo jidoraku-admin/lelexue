@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show AssetBundle;
 
+import 'option_shuffle.dart';
 import 'question.dart';
 import 'chemistry_edition.dart';
 
@@ -24,6 +25,7 @@ Map<String, List<Question>> parseLessonQuestions(String raw) {
     if (answer is! int || answer < 0 || answer >= options.length) {
       throw FormatException('按课补题：答案下标无效 ${q['id']}');
     }
+    final sh = shuffleOptions(q['id'] as String, options, answer);
     out
         .putIfAbsent(q['lesson'] as String, () => [])
         .add(
@@ -32,8 +34,8 @@ Map<String, List<Question>> parseLessonQuestions(String raw) {
             knowledgePointId: q['knowledgePointId'] as String,
             level: q['level'] as int,
             prompt: q['prompt'] as String,
-            options: options,
-            answerIndex: answer,
+            options: sh.options,
+            answerIndex: sh.answerIndex,
             explanation: q['explanation'] as String,
           ),
         );

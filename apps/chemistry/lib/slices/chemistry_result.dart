@@ -30,9 +30,7 @@ class ChemistryResult extends StatelessWidget {
       children: [
         Expanded(
           child: ResultScaffold(
-            learnedNames: [
-              for (var i = 1; i <= learnedCount; i++) '知识点 $i',
-            ],
+            learnedNames: [for (var i = 1; i <= learnedCount; i++) '知识点 $i'],
             rewardLine: '本轮答对 $correct / $total',
             primaryLabel: '返回',
             onPrimary: back,

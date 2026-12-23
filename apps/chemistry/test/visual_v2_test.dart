@@ -18,7 +18,9 @@ void main() {
       addTearDown(tester.view.reset);
       final scoring = ChemistryScoring(userId: UserId('v2-user'));
       await tester.pumpWidget(
-        MaterialApp(home: E1Page(scoring: scoring, questions: e1Questions)),
+        MaterialApp(
+          home: E1Page(scoring: scoring, questions: e1Questions),
+        ),
       );
       await tester.pump();
       expect(find.byType(LessonScaffold), findsOneWidget);
@@ -40,7 +42,9 @@ void main() {
   testWidgets('答对：浅绿反馈面板 FeedbackSheet.correct', (tester) async {
     final scoring = ChemistryScoring(userId: UserId('v2-user2'));
     await tester.pumpWidget(
-      MaterialApp(home: E1Page(scoring: scoring, questions: e1Questions)),
+      MaterialApp(
+        home: E1Page(scoring: scoring, questions: e1Questions),
+      ),
     );
     final q = e1Questions.first;
     await tester.tap(find.text(q.options[q.answerIndex]));
