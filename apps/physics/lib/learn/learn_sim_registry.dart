@@ -28,6 +28,7 @@ import 'learn_sim_noise.dart';
 import 'learn_sim_balance.dart';
 import 'learn_sim_sublimation.dart';
 import 'learn_sim_density_app.dart';
+import 'learn_sim_soundproof.dart';
 import '../ch06_density_observation.dart';
 import '../ch05_lens_image_observation.dart';
 import '../ch04_reflection_observation_page.dart';
@@ -60,6 +61,7 @@ const Set<String> kLearnSimPageKinds = {
   'ch06_balance',
   'ch03_sublimation',
   'ch06_density_application',
+  'ch02_soundproof',
   't3_gauge',
   't1_frame',
   'static_note',
@@ -88,6 +90,7 @@ const Set<String> kLearnSimImplemented = {
   'ch06_balance',
   'ch03_sublimation',
   'ch06_density_application',
+  'ch02_soundproof',
 };
 
 const List<String> learnSimTextKeys = ['simPlaceholder', 'simLoadFailed'];
@@ -257,6 +260,8 @@ class _LearnSimLoader extends StatelessWidget {
               ? LearnSublimationSim(hint: reg.texts[e.hintKey] ?? '')
               : e.pageKind == 'ch06_density_application'
               ? LearnDensityAppSim(hint: reg.texts[e.hintKey] ?? '')
+              : e.pageKind == 'ch02_soundproof'
+              ? LearnSoundproofSim(hint: reg.texts[e.hintKey] ?? '')
               : e.pageKind == 'ch02_noise'
               ? LearnNoiseSim(hint: reg.texts[e.hintKey] ?? '')
               : e.pageKind == 'ch05_telescope'
