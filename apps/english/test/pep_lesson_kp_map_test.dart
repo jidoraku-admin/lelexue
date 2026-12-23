@@ -20,7 +20,6 @@ void main() {
     'en.g3a.u01.a.listen-do-cmds',
     'en.g3a.u02.a.family-words-a',
     'en.g3a.u02.b.is-this-your',
-    'en.g3a.u03.b.start-to-read',
     'en.g3a.u05.a.what-colour',
   };
   // 已知超纲词（单元序号 -> 词）。EN-T-329/331 删除后从这里删除。

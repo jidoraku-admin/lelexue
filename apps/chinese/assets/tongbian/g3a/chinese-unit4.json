@@ -1793,6 +1793,17 @@
         "answerIndex": 0
       },
       {
+        "id": "sfw70",
+        "lesson": 12,
+        "sentence": "小明被急流卷走了，岸上的同学着急地大喊：“___！”",
+        "options": [
+          "救命",
+          "食物",
+          "做梦"
+        ],
+        "answerIndex": 0
+      },
+      {
         "id": "sfx50",
         "lesson": 11,
         "sentence": "选出正确的字：他手里提着一个黄色的___芦。",
