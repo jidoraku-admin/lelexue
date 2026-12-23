@@ -70,7 +70,7 @@
   },
   {
    "simId": "ch03_kitchen_workshop",
-   "pageKind": "static_note",
+   "pageKind": "ch03_kitchen",
    "dataFile": "-",
    "placeholder": false,
    "hintKey": "ch03_kitchen_workshop"

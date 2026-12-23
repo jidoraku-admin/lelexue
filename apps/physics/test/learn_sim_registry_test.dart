@@ -72,12 +72,8 @@ void main() {
 
   test('PH-IN-48：错配项改为静态说明，每项都有自己的一句话', () {
     final reg = parseLearnSimRegistry(real);
-    for (final id in <String>[
-      'ch03_kitchen_workshop',
-    ]) {
-      final e = reg.find(id)!;
-      expect(e.pageKind, 'static_note', reason: id);
-      expect(reg.texts[e.hintKey], isNotNull, reason: id);
+    for (final e in reg.entries.where((e) => e.pageKind == 'static_note')) {
+      expect(reg.texts[e.hintKey], isNotNull, reason: e.simId);
     }
     expect(reg.entries.where((e) => e.placeholder), isEmpty);
   });
