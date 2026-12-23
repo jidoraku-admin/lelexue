@@ -15,7 +15,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Amy: Do you like apples?\nBen: No, I don't. I like bananas.\nBen 喜欢什么？"
+    "text": "Sarah: Do you like apples?\nBen: No, I don't. I like bananas.\nBen 喜欢什么？"
    },
    "options": [
     {
@@ -36,7 +36,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "Ben 说 No, I don't，又说 I like bananas。"
+    "text": "Wu Binbin 说 No, I don't，又说 I like bananas。"
    },
    "source": {
     "origin": "original",
@@ -57,7 +57,7 @@
    "level": 3,
    "difficulty": 3,
    "stem": {
-    "text": "Amy: Do you like the farm?\nBen: Yes, I do.\nBen 喜欢农场吗？"
+    "text": "Sarah: Do you like the farm?\nBen: Yes, I do.\nBen 喜欢农场吗？"
    },
    "options": [
     {
@@ -93,7 +93,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Amy: How can we help the flowers?\nBen: We can water the flowers.\nBen 说可以怎么帮花？"
+    "text": "Sarah: How can we help the flowers?\nBen: We can water the flowers.\nBen 说可以怎么帮花？"
    },
    "options": [
     {
