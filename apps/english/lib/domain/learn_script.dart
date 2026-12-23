@@ -4,6 +4,8 @@
 library;
 
 import '../data/english_edition.dart';
+import 'option_shuffle.dart';
+
 import 'dart:convert';
 
 enum LearnScreenType { scene, vocab, pattern, check }
@@ -60,7 +62,9 @@ String? learnScriptAsset(String unitCode) {
     r'^unit\s*(\d+)$',
     caseSensitive: false,
   ).firstMatch(unitCode.trim());
-  return m == null ? null : '${englishEditionBase('assets/learn')}/unit${m.group(1)}.json';
+  return m == null
+      ? null
+      : '${englishEditionBase('assets/learn')}/unit${m.group(1)}.json';
 }
 
 /// 解析学习数据，返回「课号 → 脚本」。课号取自 lessonId 末尾的 `-l<N>`。
@@ -84,10 +88,15 @@ Map<int, LessonScript> parseLearnScripts(String source) {
       LearnCheck? check;
       final c = s['check'];
       if (c is Map<String, dynamic>) {
+        final sh = shuffleOptions(
+          '${s['text']}|${c['prompt']}',
+          (c['options'] as List).cast<String>(),
+          c['answer'] as int,
+        );
         check = LearnCheck(
           prompt: c['prompt'] as String,
-          options: (c['options'] as List).cast<String>(),
-          answer: c['answer'] as int,
+          options: sh.options,
+          answer: sh.answerIndex,
           replayScreen: (c['replayScreen'] as int?) ?? 0,
         );
       }

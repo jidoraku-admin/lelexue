@@ -27,7 +27,7 @@ void main() {
     final qs = parseAcceptanceBank(src);
     expect(qs.map((q) => q.id), ['a']);
     expect(qs.single.knowledgePointId, 'k1');
-    expect(qs.single.answer, 1);
+    expect(qs.single.options[qs.single.answer], 'y');
   });
 
   for (var n = 1; n <= 6; n++) {

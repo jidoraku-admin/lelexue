@@ -3,6 +3,8 @@ library;
 
 import 'dart:convert';
 
+import 'option_shuffle.dart';
+
 class LetterItem {
   const LetterItem(this.upper, this.lower, this.sound, this.words);
   final String upper, lower, sound;
@@ -75,11 +77,7 @@ LettersPage? parseLettersPage(String source, String unitCode) {
       ],
       questions: [
         for (final q in (p['listenFirstSound'] as List))
-          FirstSoundQ(
-            q['word'] as String,
-            (q['options'] as List).cast<String>(),
-            q['answer'] as int,
-          ),
+          _firstSoundQ(q as Map<String, dynamic>),
       ],
       readWords: (p['readWords'] as List).cast<String>(),
     );
@@ -99,13 +97,27 @@ ReadingPassage? parseReadingPassage(String source, String unitCode) {
       keyWords: (p['keyWords'] as List).cast<String>(),
       questions: [
         for (final q in (p['questions'] as List))
-          ReadingQ(
-            q['q'] as String,
-            (q['options'] as List).cast<String>(),
-            q['answer'] as int,
-          ),
+          _readingQ(q as Map<String, dynamic>),
       ],
     );
   }
   return null;
+}
+
+FirstSoundQ _firstSoundQ(Map<String, dynamic> q) {
+  final sh = shuffleOptions(
+    q['word'] as String,
+    (q['options'] as List).cast<String>(),
+    q['answer'] as int,
+  );
+  return FirstSoundQ(q['word'] as String, sh.options, sh.answerIndex);
+}
+
+ReadingQ _readingQ(Map<String, dynamic> q) {
+  final sh = shuffleOptions(
+    q['q'] as String,
+    (q['options'] as List).cast<String>(),
+    q['answer'] as int,
+  );
+  return ReadingQ(q['q'] as String, sh.options, sh.answerIndex);
 }
