@@ -1935,6 +1935,96 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i868",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "人类社会发展中，不同时代常用的主要材料不断变化。新材料不断出现的主要推动力是什么？"
+   },
+   "options": [
+    {
+     "text": "人们对材料性能（如密度、强度）的需求不断提高"
+    },
+    {
+     "text": "材料的密度必须越来越大"
+    },
+    {
+     "text": "旧材料全都不能再用"
+    },
+    {
+     "text": "新材料一定比旧材料便宜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "人们为了让工具和设备更轻、更结实、更耐用，不断研究新材料；新旧材料各有用处，不是一概替代。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第4节拓展点 6.4.5（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i869",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "要制造又轻又结实的航空航天部件，研究人员会优先寻找怎样的新材料？"
+   },
+   "options": [
+    {
+     "text": "密度小而强度高"
+    },
+    {
+     "text": "密度大而强度低"
+    },
+    {
+     "text": "密度大且很重"
+    },
+    {
+     "text": "只看颜色好看"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "航空航天部件要减轻质量又要承受力，所以优先考虑密度小、强度高的材料。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第4节拓展点 6.4.5（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
