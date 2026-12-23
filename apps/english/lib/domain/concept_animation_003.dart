@@ -41,8 +41,8 @@ const StorySegment concept003Segment = StorySegment(
     SubtitleCue(
       shot: 'c3-5',
       duration: Duration(seconds: 10),
-      en: 'Hello! / Hi! / Goodbye! / Bye!',
-      zh: '见面说 Hello. / Hi.，分开说 Goodbye. / Bye.',
+      en: 'Hello! / Hi!',
+      zh: '见面说 Hello. / Hi.',
     ),
     SubtitleCue(
       shot: 'c3-6',

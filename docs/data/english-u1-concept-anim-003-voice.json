@@ -11,7 +11,7 @@
     { "shot": "c3-2", "speaker": "xiaoli", "text": "Hello!", "slot_s": 9, "repeat": 2, "core": true, "file": "c3-2.mp3" },
     { "shot": "c3-3", "speaker": "ayuan", "text": "Hello, Xiaoli.", "slot_s": 8, "repeat": 1, "core": true, "file": "c3-3.mp3" },
     { "shot": "c3-4", "speaker": "xiaoli", "text": "Hi!", "slot_s": 8, "repeat": 2, "core": true, "file": "c3-4.mp3" },
-    { "shot": "c3-5", "speaker": "xiaoli", "text": "Hello! Hi! Goodbye! Bye!", "slot_s": 10, "repeat": 1, "gap_ms": 800, "core": false, "file": "c3-5.mp3" },
+    { "shot": "c3-5", "speaker": "xiaoli", "text": "Hello! Hi!", "slot_s": 10, "repeat": 1, "gap_ms": 800, "core": false, "file": "c3-5.mp3" },
     { "shot": "c3-6", "speaker": "ayuan", "text": "Hello! Hi!", "slot_s": 5, "repeat": 1, "core": true, "file": "c3-6.mp3" }
   ],
   "subtitles": [
@@ -19,7 +19,7 @@
     { "shot": "c3-2", "start_s": 5, "end_s": 14, "zh": "你好！", "en": "Hello!" },
     { "shot": "c3-3", "start_s": 14, "end_s": 22, "zh": "你好，小栗。", "en": "Hello, Xiaoli." },
     { "shot": "c3-4", "start_s": 22, "end_s": 30, "zh": "嗨！", "en": "Hi!", "hint_zh": "Hi. 更随意，和朋友说很自然。" },
-    { "shot": "c3-5", "start_s": 30, "end_s": 40, "zh": "见面说 Hello. / Hi.，分开说 Goodbye. / Bye.", "en": "Hello! / Hi! / Goodbye! / Bye!" },
+    { "shot": "c3-5", "start_s": 30, "end_s": 40, "zh": "见面说 Hello. / Hi.", "en": "Hello! / Hi!" },
     { "shot": "c3-6", "start_s": 40, "end_s": 45, "zh": "你好！嗨！", "en": "Hello! / Hi!" }
   ]
 }
