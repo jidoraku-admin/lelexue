@@ -183,10 +183,7 @@ void main() {
     final up = withTok.reqs.firstWhere((r) => r.method == 'POST');
     expect(up.url.path, progressSyncPath);
     expect(up.headers['authorization'], 'Bearer tok-e');
-    expect(
-      (jsonDecode(up.body) as Map)['unit'],
-      'chemistry:u02',
-    );
+    expect((jsonDecode(up.body) as Map)['unit'], 'chemistry:u02');
 
     final noTok = _Rec();
     await pumpEntry(tester, rec: noTok);

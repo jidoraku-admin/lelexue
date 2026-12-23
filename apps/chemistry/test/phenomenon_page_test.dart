@@ -7,9 +7,8 @@ import 'package:lelexue_chemistry/slices/phenomenon/phenomenon_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 PredictionExperiment _pred(int unit, int i) => parseExperimentSet(
-  File(
-    'assets/rj/g9a/data/chemistry_unit${unit}_experiments.json',
-  ).readAsStringSync(),
+  File('assets/rj/g9a/data/chemistry_unit${unit}_experiments.json')
+      .readAsStringSync(),
 ).predictions[i];
 
 Map<String, PhenomenonScene> _scenes() => parsePhenomenonScenes(

@@ -90,10 +90,18 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('向导提醒：$guideSafetyLine', key: const Key('guide-safety'), style: const TextStyle(color: LxColors.text)),
+        Text(
+          '向导提醒：$guideSafetyLine',
+          key: const Key('guide-safety'),
+          style: const TextStyle(color: LxColors.text),
+        ),
         const SizedBox(height: 12),
         if (_index == 0) ...[
-          Text('向导：$guideOpeningLine', key: const Key('guide-opening'), style: const TextStyle(color: LxColors.text)),
+          Text(
+            '向导：$guideOpeningLine',
+            key: const Key('guide-opening'),
+            style: const TextStyle(color: LxColors.text),
+          ),
           const SizedBox(height: 12),
         ],
         Expanded(
@@ -156,7 +164,11 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
             ),
           ),
           const SizedBox(height: 4),
-          Text(q.explanation, key: const Key('drop-explanation'), style: const TextStyle(color: LxColors.text)),
+          Text(
+            q.explanation,
+            key: const Key('drop-explanation'),
+            style: const TextStyle(color: LxColors.text),
+          ),
           if (_chosen != q.answerIndex) ...[
             const SizedBox(height: 4),
             Text(
