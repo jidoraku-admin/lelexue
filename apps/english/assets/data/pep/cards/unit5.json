@@ -102,20 +102,44 @@
       "slowAudioAsset": "assets/audio/slow/brown.wav"
     },
     {
-      "en": "like",
-      "zh": "喜欢",
-      "example": "I like blue.",
-      "imageAsset": "assets/art/pep/words/like.svg",
-      "audioAsset": "assets/audio/like.wav",
-      "slowAudioAsset": "assets/audio/slow/like.wav"
+      "en": "bear",
+      "zh": "熊",
+      "example": "The bear is brown.",
+      "imageAsset": "assets/art/pep/words/bear.svg",
+      "audioAsset": "assets/audio/bear.wav",
+      "slowAudioAsset": "assets/audio/slow/bear.wav"
     },
     {
-      "en": "what",
-      "zh": "什么",
-      "example": "What colour is it?",
-      "imageAsset": "assets/art/pep/words/what.svg",
-      "audioAsset": "assets/audio/what.wav",
-      "slowAudioAsset": "assets/audio/slow/what.wav"
+      "en": "duck",
+      "zh": "鸭子",
+      "example": "The duck is yellow.",
+      "imageAsset": "assets/art/pep/words/duck.svg",
+      "audioAsset": "assets/audio/duck.wav",
+      "slowAudioAsset": "assets/audio/slow/duck.wav"
+    },
+    {
+      "en": "sea",
+      "zh": "大海",
+      "example": "The sea is blue.",
+      "imageAsset": "assets/art/pep/words/sea.svg",
+      "audioAsset": "assets/audio/sea.wav",
+      "slowAudioAsset": "assets/audio/slow/sea.wav"
+    },
+    {
+      "en": "some",
+      "zh": "一些",
+      "example": "I like some colours.",
+      "imageAsset": "assets/art/pep/words/some.svg",
+      "audioAsset": "assets/audio/some.wav",
+      "slowAudioAsset": "assets/audio/slow/some.wav"
+    },
+    {
+      "en": "draw",
+      "zh": "画",
+      "example": "I can draw a red apple.",
+      "imageAsset": "assets/art/pep/words/draw.svg",
+      "audioAsset": "assets/audio/draw.wav",
+      "slowAudioAsset": "assets/audio/slow/draw.wav"
     }
   ],
   "sentences": [

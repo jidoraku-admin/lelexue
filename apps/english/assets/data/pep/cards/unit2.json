@@ -126,46 +126,6 @@
       "slowAudioAsset": "assets/audio/slow/brother.wav"
     },
     {
-      "en": "friend",
-      "zh": "朋友",
-      "example": "You are my friend.",
-      "imageAsset": "assets/art/pep/words/friend.svg",
-      "audioAsset": "assets/audio/friend.wav",
-      "slowAudioAsset": "assets/audio/slow/friend.wav"
-    },
-    {
-      "en": "this",
-      "zh": "这；这个",
-      "example": "This is my mum.",
-      "imageAsset": "assets/art/pep/words/this.svg",
-      "audioAsset": "assets/audio/this.wav",
-      "slowAudioAsset": "assets/audio/slow/this.wav"
-    },
-    {
-      "en": "my",
-      "zh": "我的",
-      "example": "This is my dad.",
-      "imageAsset": "assets/art/pep/words/my.svg",
-      "audioAsset": "assets/audio/my.wav",
-      "slowAudioAsset": "assets/audio/slow/my.wav"
-    },
-    {
-      "en": "your",
-      "zh": "你的；你们的",
-      "example": "Is this your uncle?",
-      "imageAsset": "assets/art/pep/words/your.svg",
-      "audioAsset": "assets/audio/your.wav",
-      "slowAudioAsset": "assets/audio/slow/your.wav"
-    },
-    {
-      "en": "that",
-      "zh": "那；那个",
-      "example": "Is that your aunt?",
-      "imageAsset": "assets/art/pep/words/that.svg",
-      "audioAsset": "assets/audio/that.wav",
-      "slowAudioAsset": "assets/audio/slow/that.wav"
-    },
-    {
       "en": "big",
       "zh": "大的",
       "example": "We are a big family.",

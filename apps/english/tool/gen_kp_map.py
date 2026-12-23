@@ -132,7 +132,7 @@ U = {
             ("colours-you-like", "What colours do you like? I like red and pink.", "p55", "sentence",
              ["What colours do you like", "I like red and pink", "I like pink"]),
             ("colour-words-b", "pink、orange、red、white、black、colour、draw、some", "p55-56", "word",
-             ["pink", "orange", "red", "white", "black", "colour", "draw"]),
+             ["pink", "orange", "red", "white", "black", "colour", "draw", "some"]),
             ("start-to-read", "Start to read：颜色含义与混色", "p57", "reading",
              ["No!", "Go!", "Be careful"]),
         ]),
