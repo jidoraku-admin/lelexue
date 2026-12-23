@@ -56,6 +56,8 @@ import 'domain/textbook_toc.dart';
 import 'domain/sentence_fill_adapter.dart';
 import 'domain/textbook_point_adapter.dart';
 import 'data/textbook_point_items.dart';
+import 'data/after_class_items.dart';
+import 'ui/after_class_page.dart';
 import 'domain/word_chain_session.dart';
 import 'ui/concept_animation_page.dart';
 import 'ui/dictation_page.dart';
@@ -310,6 +312,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
 
   /// 教材点题型（CH-96：形近字对比、近义词替换），读入后在对应单元出现专练入口。
   List<TextbookPointGroup> _pointGroups = const [];
+  List<AfterClassLesson> _afterClass = const [];
   late final Future<ChineseMastery> _mastery = widget.masteryLoader();
   ChineseMastery? _m;
   ChineseKnowledgeMap _kp = const ChineseKnowledgeMap.empty();
@@ -462,6 +465,13 @@ class _ChineseEntryState extends State<ChineseEntry> {
       volume: widget.volume,
     ).then((g) {
       if (mounted) setState(() => _pointGroups = g);
+    }, onError: (_) {});
+    loadAfterClassItems(
+      rootBundle,
+      edition: widget.edition,
+      volume: widget.volume,
+    ).then((a) {
+      if (mounted) setState(() => _afterClass = a);
     }, onError: (_) {});
     widget.knowledgeMapLoader().then((k) {
       if (mounted) setState(() => _kp = k);
@@ -1022,6 +1032,77 @@ class _ChineseEntryState extends State<ChineseEntry> {
             },
           ),
         ),
+      for (final g in pinyinGroups(_pointGroups, unit: _unit)) ...[
+        if (buildTextbookPointChoiceConfig(g, widget.onAnswer) != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: LxButton.secondary(
+              key: ValueKey('point-${g.id}'),
+              label: '教材点专练：${g.point}（${g.page}）',
+              onPressed: () {
+                final cfg = buildTextbookPointChoiceConfig(g, widget.onAnswer);
+                if (cfg == null) return;
+                _push(
+                  SentenceFillPage(
+                    title: '教材点专练 · ${g.point}',
+                    config: cfg,
+                    onExit: () => Navigator.of(context).maybePop(),
+                  ),
+                );
+              },
+            ),
+          ),
+        if (buildTextbookPointMatchConfig(g, widget.onAnswer) != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: LxButton.secondary(
+              key: ValueKey('point-match-${g.id}'),
+              label: '教材点连线：${g.point}（${g.page}）',
+              onPressed: () {
+                final cfg = buildTextbookPointMatchConfig(g, widget.onAnswer);
+                if (cfg == null) return;
+                _push(
+                  MatchPage(
+                    config: cfg,
+                    onExit: () => Navigator.of(context).maybePop(),
+                  ),
+                );
+              },
+            ),
+          ),
+      ],
+    ];
+  }
+
+  /// 课后题要点（CH-100）：本课要点卡与选择题练习，独立入口，不计单元进度与成长。
+  List<Widget> _afterClassEntry(int lesson) {
+    final a = _afterClass.where((e) => e.lesson == lesson && e.unit == _unit);
+    if (a.isEmpty) return const [];
+    final l = a.first;
+    final cfg = buildTextbookPointChoiceConfig(l.group, widget.onAnswer);
+    return [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: LxButton.secondary(
+          key: const ValueKey('step-after-class'),
+          label: '课后题要点：读一读，练一练',
+          onPressed: () => _push(
+            AfterClassPage(
+              lesson: l,
+              onPractice: cfg == null
+                  ? null
+                  : () => _push(
+                      SentenceFillPage(
+                        title: '课后题要点 · 第 ${l.lesson} 课',
+                        config: cfg,
+                        onExit: () => Navigator.of(context).maybePop(),
+                      ),
+                    ),
+              onExit: () => Navigator.of(context).maybePop(),
+            ),
+          ),
+        ),
+      ),
     ];
   }
 
@@ -1403,6 +1484,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         ..._learnEntries(_lesson!),
                         ..._lessonSteps(data, _lesson!),
                         ..._dictationEntry(_lesson!),
+                        ..._afterClassEntry(_lesson!),
                         ..._workshopEntry(data, _lesson!),
                       ],
                     ],

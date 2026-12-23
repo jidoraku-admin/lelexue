@@ -3080,7 +3080,7 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "5 位同学互相握手一次，一共握几次？"
+        "text": "5 个小队两两比赛一场，一共要比几场？"
       },
       "options": [
         {

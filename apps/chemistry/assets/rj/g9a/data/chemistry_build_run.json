@@ -5,26 +5,26 @@
       "buildKey": "B2-1",
       "ok": {
         "sceneKey": "bubbles",
-        "caption": "试运行成功：液体封住了漏斗下端，气泡平稳冒出，氧气被集气瓶收集。"
+        "caption": "试运行成功：导管口伸到瓶口下方，气泡平稳冒出，把集气瓶里的水排出，氧气被收集。"
       },
       "failReasons": [
         {
           "slotId": "sl1",
           "wrongPartId": "p2",
           "sceneKey": "gas_leak",
-          "message": "烧杯口敞开，盖不严，产生的气体从瓶口跑掉了。"
+          "message": "水槽里没有水，集气瓶无法倒扣排水，气体没法用排水法收集。"
         },
         {
           "slotId": "sl2",
           "wrongPartId": "p4",
           "sceneKey": "gas_leak",
-          "message": "漏斗下端在液面以上，气体顺着漏斗跑掉了（所以要液封）。"
+          "message": "导管口离开了集气瓶口，气体直接逸散，进不了集气瓶。"
         },
         {
           "slotId": "sl4",
           "wrongPartId": "p7",
           "sceneKey": "gas_miss",
-          "message": "氧气比空气略重，向下排空气法收不满，集气瓶里气体不纯。"
+          "message": "集气瓶里没有先装满水，排不出水，收集不到纯净的氧气。"
         }
       ]
     },
