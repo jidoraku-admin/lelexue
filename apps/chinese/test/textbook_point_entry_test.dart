@@ -54,18 +54,47 @@ void main() {
           .readAsStringSync(),
     ) as Map<String, dynamic>;
     final groups = parseTextbookPointItems(data);
-    final dict = pinyinGroups(groups, unit: 3).firstWhere(
-      (g) => g.id == 'dict-lookup-u3',
-    );
+    final dict = pinyinGroups(
+      groups,
+      unit: 3,
+    ).firstWhere((g) => g.id == 'dict-lookup-u3');
     final fill = buildTextbookPointChoiceConfig(dict, (_) {})!;
     expect(fill.questions.length, 4);
     expect(fill.questions.first.sentence, contains('___'));
     final match = buildTextbookPointMatchConfig(dict, (_) {})!;
     expect(match.pairs.length, 6);
-    final poly = pinyinGroups(groups, unit: 4).firstWhere(
-      (g) => g.id == 'polyphone-u4',
-    );
+    final poly = pinyinGroups(
+      groups,
+      unit: 4,
+    ).firstWhere((g) => g.id == 'polyphone-u4');
     expect(buildTextbookPointMatchConfig(poly, (_) {}), isNull);
     expect(buildTextbookPointChoiceConfig(poly, (_) {})!.questions.length, 6);
+  });
+
+  test('CH-112：选项按题 id 固定洗牌，答案仍在选项中且不恒在第 1 项', () {
+    final data = jsonDecode(
+      File('$testVolumeDir/chinese-g3a-textbook-point-items.json')
+          .readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final groups = parseTextbookPointItems(data);
+    var notFirst = 0;
+    var total = 0;
+    for (final g in pinyinGroups(groups)) {
+      final a = buildTextbookPointChoiceConfig(g, (_) {});
+      final b = buildTextbookPointChoiceConfig(g, (_) {});
+      if (a == null || b == null) continue;
+      for (var k = 0; k < a.questions.length; k++) {
+        final q = a.questions[k];
+        expect(q.options.map((o) => o.prompt), contains(q.answer.prompt));
+        expect(
+          q.options.map((o) => o.id).toList(),
+          b.questions[k].options.map((o) => o.id).toList(),
+        );
+        total++;
+        if (q.options.first.id != q.answer.id) notFirst++;
+      }
+    }
+    expect(total, greaterThan(0));
+    expect(notFirst, greaterThan(0));
   });
 }

@@ -6,6 +6,8 @@
 
 import 'package:shared/game_kit/game_kit.dart';
 
+import 'textbook_point_adapter.dart' show shuffledById;
+
 import 'unit_data.dart';
 import 'sentence_fill_session.dart';
 
@@ -27,15 +29,17 @@ SentenceFillConfig _configFrom(
   AnswerReporter onAnswer,
 ) {
   final questions = items.map((s) {
-    final options = [
+    final raw = [
       for (var i = 0; i < s.options.length; i++)
         GameItem(id: '${s.id}-$i', prompt: s.options[i]),
     ];
+    final answerId = raw[s.answerIndex].id;
+    final options = shuffledById(s.id, raw);
     return SentenceFillQuestion(
       id: s.id,
       sentence: s.sentence,
       options: options,
-      answer: options[s.answerIndex],
+      answer: options.firstWhere((o) => o.id == answerId),
     );
   }).toList();
   return SentenceFillConfig(questions: questions, onAnswer: onAnswer);
