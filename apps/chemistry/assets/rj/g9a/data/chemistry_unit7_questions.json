@@ -237,19 +237,6 @@
           ],
           "answerIndex": 0,
           "explanation": "氢气燃烧只生成水，不污染空气，也不排放二氧化碳。"
-        },
-        {
-          "id": "u7c-q6",
-          "knowledgePointId": "chemistry.g9.v1.u07.k008",
-          "level": 1,
-          "prompt": "实验室制取氢气常用什么药品？",
-          "options": [
-            "锌与稀硫酸",
-            "铜与稀硫酸",
-            "木炭与氧气"
-          ],
-          "answerIndex": 0,
-          "explanation": "锌与稀硫酸反应生成硫酸锌和氢气；铜不与稀硫酸反应。"
         }
       ]
     }
