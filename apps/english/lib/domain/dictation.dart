@@ -17,7 +17,6 @@ class DictationItem {
 /// 句子的中文意思（自写，不含课本原文）。
 const Map<String, String> _sentenceZh = {
   'Hello!': '你好！',
-  'Goodbye!': '再见！',
   "What's your name?": '你叫什么名字？',
   'Nice to meet you.': '很高兴认识你。',
   'Nice to meet you, too.': '我也很高兴认识你。',
