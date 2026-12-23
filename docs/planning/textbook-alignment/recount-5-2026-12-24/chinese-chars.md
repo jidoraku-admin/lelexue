@@ -19,4 +19,7 @@
 1. 厉：已由 #5655 补齐。
 2. 螺瞅怒眶睹：这 5 字是词语表词内的迁移字，不属识字/写字表，不能走字音配对。要么补 1 道考查字音/字形的句选（选项集与现有 tr28、tr35～39 不同），要么由总监裁定这 5 点不计入字点 527 的分母。需新开行或并入 CH-118，不在本行自行改排期。
 
-CH-120 状态：进行中，待上述 5 字补齐后再标「已完成」。
+## 补齐（本轮）
+螺瞅怒眶睹 5 字各补 1 道形近字句选（选项集与原 tr 题不同）：unit7 sfx30（螺，第 22 课）、unit8 sfx43–46（瞅怒眶睹，第 25 课）；已写入 lesson-kp-map 的 sentenceFillIds。重跑：527/527 全部「字卡≥1＋有效练≥2」。flutter analyze：No issues found；match_session_test、unit_data_test、knowledge_points_test、match_items_contract_test 等 43 tests passed（另 word_tile_test、unit_progression_playtest_test 14 passed）。
+
+CH-120 状态：已完成。
