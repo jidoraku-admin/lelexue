@@ -406,12 +406,14 @@
        "study": {
         "This is my": [
          "u2-a",
-         "u2-c"
+         "u2-c",
+         "u2-d"
         ],
         "Nice to meet you": [
          "u2-a",
          "u2-b",
-         "u2-c"
+         "u2-c",
+         "u2-d"
         ]
        },
        "practice": {
@@ -447,23 +449,28 @@
        ],
        "study": {
         "grandma": [
-         "u2-a"
+         "u2-a",
+         "u2-d"
         ],
         "grandpa": [
-         "u2-a"
+         "u2-a",
+         "u2-d"
         ],
         "mum": [
          "u2-a",
-         "u2-c"
+         "u2-c",
+         "u2-d"
         ],
         "dad": [
          "u2-a",
-         "u2-c"
+         "u2-c",
+         "u2-d"
         ],
         "sister": [
          "u2-a",
          "u2-b",
-         "u2-c"
+         "u2-c",
+         "u2-d"
         ],
         "grandmother": [
          "u2-a",
@@ -506,7 +513,7 @@
         "sister": [
          "english.g3.pep.u02.ch006",
          "english.g3.pep.u02.ch011",
-         "english.g3.pep.u02.cd004"
+         "english.g3.pep.u02.ch015"
         ],
         "mother": [
          "english.g3.pep.u02.lc001",
@@ -544,11 +551,10 @@
        "practice": {
         "How do you do": [
          "english.g3.pep.u02.ch014",
-         "english.g3.pep.u02.ch013"
+         "english.g3.pep.u02.ch019"
         ],
         "How are you": [
-         "english.g3.pep.u02.ch013",
-         "english.g3.pep.u02.ch014"
+         "english.g3.pep.u02.ch013"
         ]
        },
        "status": "covered"
@@ -588,14 +594,16 @@
        "study": {
         "Is this your": [
          "u2-a",
-         "u2-b"
+         "u2-b",
+         "u2-d"
         ],
         "Yes, it is": [
          "u2-b"
         ],
         "No, it's my": [
          "u2-b",
-         "u2-c"
+         "u2-c",
+         "u2-d"
         ]
        },
        "practice": {
@@ -638,15 +646,18 @@
         "uncle": [
          "u2-a",
          "u2-b",
-         "u2-c"
+         "u2-c",
+         "u2-d"
         ],
         "aunt": [
          "u2-b",
-         "u2-c"
+         "u2-c",
+         "u2-d"
         ],
         "cousin": [
          "u2-b",
-         "u2-c"
+         "u2-c",
+         "u2-d"
         ],
         "baby sister": [
          "u2-b"
@@ -654,7 +665,8 @@
         "brother": [
          "u2-a",
          "u2-b",
-         "u2-c"
+         "u2-c",
+         "u2-d"
         ]
        },
        "practice": {
@@ -666,7 +678,7 @@
         "aunt": [
          "english.g3.pep.u02.ch007",
          "english.g3.pep.u02.ch009",
-         "english.g3.pep.u02.cd001"
+         "english.g3.pep.u02.ch013"
         ],
         "cousin": [
          "english.g3.pep.u02.ch003",
@@ -674,6 +686,7 @@
          "english.g3.pep.u02.ch012"
         ],
         "baby sister": [
+         "english.g3.pep.u02.ch015",
          "english.g3.pep.u02.jp004",
          "english.g3.pep.u02.lc010"
         ],
@@ -715,14 +728,15 @@
         "love each other"
        ],
        "study": {
-        "family": [
-         "u2-c"
-        ],
         "big": [
          "u2-c"
         ],
         "small": [
          "u2-c"
+        ],
+        "family": [
+         "u2-c",
+         "u2-d"
         ],
         "love each other": [
          "u2-c"
@@ -733,13 +747,14 @@
          "english.g3.pep.u02.jp005",
          "english.g3.pep.u02.lc009"
         ],
-        "family": [
-         "english.g3.pep.u02.jp005",
-         "english.g3.pep.u02.lc004"
-        ],
         "small": [
          "english.g3.pep.u02.ch017",
          "english.g3.pep.u02.ch018"
+        ],
+        "family": [
+         "english.g3.pep.u02.ch017",
+         "english.g3.pep.u02.ch018",
+         "english.g3.pep.u02.ch019"
         ],
         "love each other": [
          "english.g3.pep.u02.ch019",
@@ -775,10 +790,10 @@
        "practice": {
         "家庭树": [
          "english.g3.pep.u02.ch010",
-         "english.g3.pep.u02.ch015"
+         "english.g3.pep.u02.ch015",
+         "english.g3.pep.u02.ch016"
         ],
         "Self-check": [
-         "english.g3.pep.u02.ch015",
          "english.g3.pep.u02.ch016"
         ]
        },
@@ -833,17 +848,20 @@
        ],
        "study": {
         "Do you have a pet": [
-         "u3-a"
+         "u3-a",
+         "u3-d"
         ],
         "Yes, I do": [
          "u3-a",
-         "u3-b"
+         "u3-b",
+         "u3-d"
         ],
         "No, I don't": [
          "u3-a"
         ],
         "Come in": [
-         "u3-a"
+         "u3-a",
+         "u3-d"
         ],
         "I like your dog": [
          "u3-a"
@@ -868,7 +886,7 @@
         "Come in": [
          "english.g3.pep.u03.ch013",
          "english.g3.pep.u03.ch014",
-         "english.g3.pep.u03.jp006"
+         "english.g3.pep.u03.ch026"
         ],
         "I like your dog": [
          "english.g3.pep.u03.cd006"
@@ -888,7 +906,8 @@
         "I like": [
          "u3-a",
          "u3-b",
-         "u3-c"
+         "u3-c",
+         "u3-d"
         ]
        },
        "practice": {
@@ -916,7 +935,8 @@
        "study": {
         "pet": [
          "u3-a",
-         "u3-c"
+         "u3-c",
+         "u3-d"
         ],
         "dog": [
          "u3-a",
@@ -1056,12 +1076,13 @@
         "It's cute"
        ],
        "study": {
-        "What's this": [
-         "u3-b",
-         "u3-c"
-        ],
         "Let's go to the zoo": [
          "u3-b"
+        ],
+        "What's this": [
+         "u3-b",
+         "u3-c",
+         "u3-d"
         ],
         "What's that": [
          "u3-b"
@@ -1071,13 +1092,13 @@
         ]
        },
        "practice": {
+        "Let's go to the zoo": [
+         "english.g3.pep.u03.ch017"
+        ],
         "What's this": [
          "english.g3.pep.u03.ch001",
          "english.g3.pep.u03.ch003",
          "english.g3.pep.u03.ch005"
-        ],
-        "Let's go to the zoo": [
-         "english.g3.pep.u03.ch017"
         ],
         "What's that": [
          "english.g3.pep.u03.ch019"
@@ -1107,7 +1128,11 @@
        "study": {
         "panda": [
          "u3-b",
-         "u3-c"
+         "u3-c",
+         "u3-d"
+        ],
+        "red panda": [
+         "u3-b"
         ],
         "monkey": [
          "u3-b",
@@ -1116,7 +1141,8 @@
         "tiger": [
          "u3-a",
          "u3-b",
-         "u3-c"
+         "u3-c",
+         "u3-d"
         ],
         "elephant": [
          "u3-b",
@@ -1132,9 +1158,6 @@
         ],
         "zoo": [
          "u3-b"
-        ],
-        "red panda": [
-         "u3-b"
         ]
        },
        "practice": {
@@ -1143,14 +1166,18 @@
          "english.g3.pep.u03.ch009",
          "english.g3.pep.u03.ch012"
         ],
+        "red panda": [
+         "english.g3.pep.u03.ch018"
+        ],
         "monkey": [
          "english.g3.pep.u03.ch008",
+         "english.g3.pep.u03.ch026",
          "english.g3.pep.u03.lc004"
         ],
         "tiger": [
          "english.g3.pep.u03.ch005",
          "english.g3.pep.u03.ch010",
-         "english.g3.pep.u03.jp005"
+         "english.g3.pep.u03.ch025"
         ],
         "elephant": [
          "english.g3.pep.u03.ch004",
@@ -1168,9 +1195,6 @@
         ],
         "zoo": [
          "english.g3.pep.u03.ch017"
-        ],
-        "red panda": [
-         "english.g3.pep.u03.ch018"
         ]
        },
        "status": "covered"
@@ -1188,7 +1212,8 @@
         "It's a": [
          "u3-a",
          "u3-b",
-         "u3-c"
+         "u3-c",
+         "u3-d"
         ],
         "It's an": [
          "u3-b"
@@ -1222,9 +1247,6 @@
         "animal"
        ],
        "study": {
-        "animal": [
-         "u3-b"
-        ],
         "giraffe": [
          "u3-b"
         ],
@@ -1235,30 +1257,36 @@
          "u3-b"
         ],
         "big": [
-         "u3-b"
+         "u3-b",
+         "u3-d"
         ],
         "small": [
-         "u3-b"
+         "u3-b",
+         "u3-d"
         ]
        },
        "practice": {
-        "animal": [
-         "english.g3.pep.u03.ch021"
-        ],
-        "big": [
-         "english.g3.pep.u03.jp002",
-         "english.g3.pep.u03.ch023"
-        ],
         "giraffe": [
          "english.g3.pep.u03.ch021"
         ],
         "tall": [
-         "english.g3.pep.u03.ch021"
-        ],
-        "fast": [
+         "english.g3.pep.u03.ch020",
+         "english.g3.pep.u03.ch021",
          "english.g3.pep.u03.ch022"
         ],
+        "fast": [
+         "english.g3.pep.u03.ch020",
+         "english.g3.pep.u03.ch022",
+         "english.g3.pep.u03.ch023"
+        ],
+        "big": [
+         "english.g3.pep.u03.ch022",
+         "english.g3.pep.u03.ch023",
+         "english.g3.pep.u03.ch024"
+        ],
         "small": [
+         "english.g3.pep.u03.ch021",
+         "english.g3.pep.u03.ch023",
          "english.g3.pep.u03.ch024"
         ]
        },
@@ -1347,7 +1375,8 @@
         "Do you like": [
          "u4-a",
          "u4-b",
-         "u4-c"
+         "u4-c",
+         "u4-d"
         ],
         "Yes, I do": [
          "u4-a",
@@ -1412,7 +1441,8 @@
         ],
         "air": [
          "u4-a",
-         "u4-b"
+         "u4-b",
+         "u4-d"
         ]
        },
        "practice": {
@@ -1483,7 +1513,8 @@
        "study": {
         "We can water": [
          "u4-b",
-         "u4-c"
+         "u4-c",
+         "u4-d"
         ],
         "How can we help": [
          "u4-b",
@@ -1516,29 +1547,41 @@
         "flower",
         "grass",
         "garden",
-        "plant"
+        "plant",
+        "school",
+        "new",
+        "them"
        ],
        "study": {
         "sun": [
-         "u4-b"
+         "u4-b",
+         "u4-d"
         ],
         "water": [
          "u4-b",
-         "u4-c"
+         "u4-c",
+         "u4-d"
         ],
         "tree": [
-         "u4-b"
+         "u4-b",
+         "u4-d"
         ],
         "flower": [
          "u4-b",
-         "u4-c"
+         "u4-c",
+         "u4-d"
         ],
         "grass": [
-         "u4-b"
+         "u4-b",
+         "u4-d"
+        ],
+        "garden": [
+         "u4-d"
         ],
         "plant": [
          "u4-b",
-         "u4-c"
+         "u4-c",
+         "u4-d"
         ]
        },
        "practice": {
@@ -1552,13 +1595,20 @@
          "english.g3.pep.u04.ch009",
          "english.g3.pep.u04.ch012"
         ],
+        "tree": [
+         "english.g3.pep.u04.ch018"
+        ],
         "flower": [
          "english.g3.pep.u04.ch008",
          "english.g3.pep.u04.ch014",
-         "english.g3.pep.u04.cd003"
+         "english.g3.pep.u04.ch018"
         ],
         "grass": [
+         "english.g3.pep.u04.ch018",
          "english.g3.pep.u04.tr003"
+        ],
+        "garden": [
+         "english.g3.pep.u04.ch019"
         ],
         "plant": [
          "english.g3.pep.u04.ch007",
@@ -1579,14 +1629,15 @@
        "study": {
         "Plants need": [
          "u4-b",
-         "u4-c"
+         "u4-c",
+         "u4-d"
         ]
        },
        "practice": {
         "Plants need": [
          "english.g3.pep.u04.ch008",
          "english.g3.pep.u04.ch009",
-         "english.g3.pep.u04.cd004"
+         "english.g3.pep.u04.ch021"
         ]
        },
        "status": "covered"
@@ -1745,6 +1796,7 @@
          "u5-c"
         ],
         "purple": [
+         "u5-a",
          "u5-b"
         ],
         "brown": [
@@ -1769,7 +1821,7 @@
         "purple": [
          "english.g3.pep.u05.ch007",
          "english.g3.pep.u05.ch009",
-         "english.g3.pep.u05.jp003"
+         "english.g3.pep.u05.ch017"
         ],
         "brown": [
          "english.g3.pep.u05.ch004",
@@ -1777,12 +1829,18 @@
          "english.g3.pep.u05.cd003"
         ],
         "duck": [
-         "english.g3.pep.u05.ch019"
+         "english.g3.pep.u05.ch019",
+         "english.g3.pep.u05.ch020",
+         "english.g3.pep.u05.ch021"
         ],
         "bear": [
-         "english.g3.pep.u05.ch020"
+         "english.g3.pep.u05.ch019",
+         "english.g3.pep.u05.ch020",
+         "english.g3.pep.u05.ch021"
         ],
         "sea": [
+         "english.g3.pep.u05.ch019",
+         "english.g3.pep.u05.ch020",
          "english.g3.pep.u05.ch021"
         ]
        },
@@ -1859,6 +1917,9 @@
          "u5-a",
          "u5-c"
         ],
+        "red": [
+         "u5-a"
+        ],
         "white": [
          "u5-a",
          "u5-c"
@@ -1886,6 +1947,8 @@
          "english.g3.pep.u05.ch010"
         ],
         "red": [
+         "english.g3.pep.u05.ch017",
+         "english.g3.pep.u05.ch018",
          "english.g3.pep.u05.tr004"
         ],
         "white": [
