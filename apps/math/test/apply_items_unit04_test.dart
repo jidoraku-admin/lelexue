@@ -8,7 +8,7 @@ import 'package:lelexue_math/unit01/items_loader.dart';
 import 'package:lelexue_math/units/unit_manifest.dart';
 
 void main() {
-  test('第 4 单元应用题与 docs/data 同源，72 题、12 个知识点各 6 题', () {
+  test('第 4 单元应用题与 docs/data 同源，74 题、12 个知识点（k009 为 8 题，其余各 6 题）', () {
     final asset = File('assets/pep/g3a/data/math-g3-unit04-apply-items.json')
         .readAsStringSync();
     expect(
@@ -20,7 +20,7 @@ void main() {
     expect(spec.applyDataFile, 'assets/pep/g3a/data/math-g3-unit04-apply-items.json');
     expect(spec.allowedGames, contains('apply_choice'));
     final parsed = parseUnit01Items(asset, allowedGames: spec.allowedGames);
-    expect(parsed, hasLength(72));
+    expect(parsed, hasLength(74));
     expect(parsed.every((i) => i.game == 'apply_choice'), isTrue);
     final json = jsonDecode(asset) as Map<String, dynamic>;
     final perKp = <String, int>{};
@@ -38,6 +38,8 @@ void main() {
       perKp[kp] = (perKp[kp] ?? 0) + 1;
     }
     expect(perKp.length, 12);
-    expect(perKp.values.every((n) => n == 6), isTrue);
+    for (final e in perKp.entries) {
+      expect(e.value, e.key.endsWith('k009') ? 8 : 6);
+    }
   });
 }

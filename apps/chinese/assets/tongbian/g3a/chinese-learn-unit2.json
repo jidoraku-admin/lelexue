@@ -2701,6 +2701,42 @@
       "相同",
       "互相"
      ]
+    },
+    "磨": {
+     "pinyin": "mó",
+     "radical": "石",
+     "radicalName": "石字旁",
+     "strokeCount": 16,
+     "structure": "半包围",
+     "meaning": "摩擦；折磨",
+     "words": [
+      "磨刀",
+      "磨炼"
+     ]
+    },
+    "萧": {
+     "pinyin": "xiāo",
+     "radical": "艹",
+     "radicalName": "草字头",
+     "strokeCount": 11,
+     "structure": "上下",
+     "meaning": "冷落；不热闹",
+     "words": [
+      "萧条",
+      "萧瑟"
+     ]
+    },
+    "促": {
+     "pinyin": "cù",
+     "radical": "亻",
+     "radicalName": "单人旁",
+     "strokeCount": 9,
+     "structure": "左右",
+     "meaning": "急迫；催",
+     "words": [
+      "催促",
+      "促进"
+     ]
     }
    },
    "writeChars": [
@@ -5336,6 +5372,18 @@
      "words": [
       "规则",
       "原则"
+     ]
+    },
+    "棕": {
+     "pinyin": "zōng",
+     "radical": "木",
+     "radicalName": "木字旁",
+     "strokeCount": 12,
+     "structure": "左右",
+     "meaning": "棕榈树；像棕毛的颜色",
+     "words": [
+      "棕色",
+      "棕熊"
      ]
     }
    },
@@ -8243,6 +8291,28 @@
      "words": [
       "油菜",
       "汽油"
+     ]
+    },
+    "喇": {
+     "pinyin": "lǎ",
+     "radical": "口",
+     "radicalName": "口字旁",
+     "strokeCount": 12,
+     "structure": "左右",
+     "meaning": "用于「喇叭」",
+     "words": [
+      "喇叭"
+     ]
+    },
+    "叭": {
+     "pinyin": "bā",
+     "radical": "口",
+     "radicalName": "口字旁",
+     "strokeCount": 5,
+     "structure": "左右",
+     "meaning": "用于「喇叭」",
+     "words": [
+      "喇叭"
      ]
     }
    },
