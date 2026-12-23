@@ -40,7 +40,6 @@ void main() {
   };
   // 已知超纲词（单元序号 -> 词）。EN-T-329/331 删除后从这里删除。
   const knownOutOfScope = <int, Set<String>>{
-    1: {'goodbye'},
     2: {'friend'},
   };
 
