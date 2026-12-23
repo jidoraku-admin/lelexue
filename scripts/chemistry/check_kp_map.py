@@ -8,8 +8,8 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
 kp = json.loads((root / "docs/data/chemistry-g9a-kp-map.json").read_text(encoding="utf-8"))
-# 待补缺口只许减少：C-IN-55 补齐 KP-127 练、KP-177 学后从这里删除
-PENDING = {"KP-127", "KP-177"}
+# 待补缺口只许减少：C-IN-55 已补齐，现为空，不得再新增
+PENDING = set()
 errors, warns = [], []
 ids = set()
 for l in kp["lessons"]:
