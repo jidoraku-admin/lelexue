@@ -6847,6 +6847,90 @@
       ],
       "answerIndex": 0,
       "explanation": "植物光合作用吸收二氧化碳，植树造林可增加吸收；其余做法增加排放。"
+    },
+    {
+      "id": "lq-u04-l3-42",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 1,
+      "prompt": "氢氧根（OH）、硫酸根（SO₄）这类由几个原子结合成的集体，常叫什么？",
+      "options": [
+        "原子团（根）",
+        "分子",
+        "离子晶体"
+      ],
+      "answerIndex": 0,
+      "explanation": "几种原子结合成的集体，在反应中常作为整体参加反应，叫原子团，也叫根。"
+    },
+    {
+      "id": "lq-u04-l3-43",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 2,
+      "prompt": "氢氧根 OH 的化合价是 −1。写氢氧化钠（钠为 +1）的化学式，正确的是？",
+      "options": [
+        "NaOH",
+        "Na(OH)₂",
+        "NaO₂H"
+      ],
+      "answerIndex": 0,
+      "explanation": "钠 +1、氢氧根 −1，一个钠配一个氢氧根，总价为 0，写成 NaOH。"
+    },
+    {
+      "id": "lq-u06-l1-c66-01",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k001",
+      "level": 1,
+      "prompt": "碳纳米管和石墨烯与金刚石、石墨、C₆₀ 相比，组成上有什么共同点？",
+      "options": [
+        "都只含碳元素",
+        "都含碳和氧两种元素",
+        "都是化合物"
+      ],
+      "answerIndex": 0,
+      "explanation": "它们都是碳元素组成的单质，只是碳原子的排列方式不同。"
+    },
+    {
+      "id": "lq-u06-l1-c66-02",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k001",
+      "level": 2,
+      "prompt": "碳纳米管、石墨烯、C₆₀ 的性质各有特色，主要是因为它们的什么不同？",
+      "options": [
+        "碳原子的排列方式",
+        "组成元素的种类",
+        "碳原子的种类"
+      ],
+      "answerIndex": 0,
+      "explanation": "它们都由碳原子构成，碳原子排列方式不同，物理性质就不同。"
+    },
+    {
+      "id": "lq-u07-l2-c66-01",
+      "lesson": "u07.l2",
+      "knowledgePointId": "chemistry.g9.v1.u07.k008",
+      "level": 1,
+      "prompt": "实验室里制取氢气，常用的药品是？",
+      "options": [
+        "锌和稀硫酸",
+        "铜和稀硫酸",
+        "木炭和水"
+      ],
+      "answerIndex": 0,
+      "explanation": "锌与稀硫酸反应生成硫酸锌和氢气，是实验室制氢的常用方法。"
+    },
+    {
+      "id": "lq-u07-l2-c66-02",
+      "lesson": "u07.l2",
+      "knowledgePointId": "chemistry.g9.v1.u07.k008",
+      "level": 2,
+      "prompt": "氢气难溶于水、密度比空气小，实验室收集氢气可以用？",
+      "options": [
+        "排水法或向下排空气法",
+        "只能用向上排空气法",
+        "只能用排水法"
+      ],
+      "answerIndex": 0,
+      "explanation": "氢气难溶于水可用排水法；密度比空气小可用向下排空气法。"
     }
   ]
 }
