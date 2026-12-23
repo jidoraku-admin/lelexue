@@ -61,23 +61,22 @@ class _WordTilePageState extends State<WordTilePage> {
     _wrongNow = false;
   });
 
-  Widget _chip(String word, {Key? key, VoidCallback? onTap}) =>
-      GestureDetector(
-        key: key,
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          decoration: BoxDecoration(
-            color: LxColors.background,
-            border: Border.all(color: LxColors.outline),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Text(
-            word,
-            style: const TextStyle(fontSize: 22, color: LxColors.text),
-          ),
-        ),
-      );
+  Widget _chip(String word, {Key? key, VoidCallback? onTap}) => GestureDetector(
+    key: key,
+    onTap: onTap,
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      decoration: BoxDecoration(
+        color: LxColors.background,
+        border: Border.all(color: LxColors.outline),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Text(
+        word,
+        style: const TextStyle(fontSize: 22, color: LxColors.text),
+      ),
+    ),
+  );
 
   Widget _slot(int i) {
     final word = _s.slots[i];

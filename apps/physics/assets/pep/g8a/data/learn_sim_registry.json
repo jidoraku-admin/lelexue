@@ -90,7 +90,7 @@
   },
   {
    "simId": "ch03_thermometer",
-   "pageKind": "static_note",
+   "pageKind": "ch03_thermometer",
    "dataFile": "-",
    "placeholder": false,
    "hintKey": "ch03_thermometer"

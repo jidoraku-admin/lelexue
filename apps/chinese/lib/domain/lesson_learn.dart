@@ -141,6 +141,7 @@ class LessonLearn {
 
   /// CH-76：本课学习目标「学完你能……」（原创短句，数据驱动；缺省不显示）。
   final String? goal;
+
   /// 本课生字卡（字 → 卡）；没有数据的课为空，学习关回退为原来的字列表。
   final Map<String, CharCard> charCards;
 

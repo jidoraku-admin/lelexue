@@ -14,10 +14,9 @@ import 'volume_paths.dart';
 
 List<WordChainRound> _unit(int n) => parseWordChainRounds(
   jsonDecode(
-        File('$testVolumeDir/chinese-unit$n-wordchain-items.json')
-            .readAsStringSync(),
-      )
-      as Map<String, dynamic>,
+    File('$testVolumeDir/chinese-unit$n-wordchain-items.json')
+        .readAsStringSync(),
+  ) as Map<String, dynamic>,
 );
 
 Widget _app(List<WordChainRound> rounds, List<GameAnswer> got) => MaterialApp(
@@ -90,10 +89,7 @@ void main() {
     await tester.pump();
     final good = r.hand.firstWhere((c) => c.key == r.start.key);
     final box = tester.widget<Container>(
-      find.descendant(
-        of: _tap(good.id),
-        matching: find.byType(Container),
-      ),
+      find.descendant(of: _tap(good.id), matching: find.byType(Container)),
     );
     final border = (box.decoration as BoxDecoration).border as Border;
     expect(border.top.width, 3);
@@ -122,21 +118,14 @@ void main() {
       await tester.pump();
     }
     expect(completed, isTrue);
-    expect(
-      find.text('你接对了 ${rounds.length} 条路'),
-      findsOneWidget,
-    );
+    expect(find.text('你接对了 ${rounds.length} 条路'), findsOneWidget);
   });
 
   test('同接龙字连续不超 3 条', () {
     final base = _unit(1).first;
     final many = [
       for (var i = 0; i < 6; i++)
-        WordChainRound(
-          id: 'a$i',
-          start: base.start,
-          hand: base.hand,
-        ),
+        WordChainRound(id: 'a$i', start: base.start, hand: base.hand),
       for (var i = 0; i < 3; i++)
         WordChainRound(
           id: 'b$i',

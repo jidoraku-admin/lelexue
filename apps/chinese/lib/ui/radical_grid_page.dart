@@ -12,7 +12,8 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
-import 'package:shared/widgets/widgets.dart' show ChoiceState, ChoiceTile, LessonScaffold, LxButton, LxColors;
+import 'package:shared/widgets/widgets.dart'
+    show ChoiceState, ChoiceTile, LessonScaffold, LxButton, LxColors;
 
 import '../domain/streak.dart';
 import 'learn_page.dart';
@@ -125,7 +126,8 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
               key: const ValueKey('pick-feedback'),
               style: const TextStyle(color: LxColors.text),
             ),
-            if (_wrongNow && !_engine.finished) const BackToLearnButton(kind: 'char'),
+            if (_wrongNow && !_engine.finished)
+              const BackToLearnButton(kind: 'char'),
             const SizedBox(height: 12),
             Expanded(
               child: SingleChildScrollView(
@@ -151,9 +153,7 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
       alignment: WrapAlignment.center,
       spacing: 12,
       runSpacing: 12,
-      children: [
-        for (final item in _cards) _card(item),
-      ],
+      children: [for (final item in _cards) _card(item)],
     );
   }
 

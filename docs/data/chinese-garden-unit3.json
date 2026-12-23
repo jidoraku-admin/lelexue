@@ -1,5 +1,5 @@
 {
- "source": "CH-101 第 3 单元语文园地各栏、习作、口语交际的自测题（题为语文对话原创，只考任务要求与方法，不含课文原文，0003、0012；不收集作文、不做 AI 批改，0039 裁-6）；依据 docs/planning/textbook-alignment/coverage-recount-2026-12-23/chinese.md 2.3。",
+ "source": "CH-101 第 3 单元语文园地各栏、习作、口语交际的自测题（题为语文对话原创，只考任务要求与方法，不含课文原文，0003、0012；不收集作文、不做 AI 批改，0039 裁-6）；依据 docs/planning/textbook-alignment/coverage-recount-2026-12-23/chinese.md 2.3。 CH-106 补栏练：识字加油站、多音字、近义词替换、日积月累等缺题栏各补题。",
  "authored_by": "ai",
  "item": "CH-101",
  "groups": [
@@ -165,6 +165,64 @@
       "做自己的事"
      ],
      "answer": "认真听，有想问的及时交流"
+    }
+   ]
+  },
+  {
+   "id": "garden3-dict",
+   "unit": 3,
+   "page": "P43–44",
+   "point": "园地三·识字加油站",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden3-dict-1",
+     "q": "不知道读音的字，应该用哪种方法查字典？",
+     "options": [
+      "部首查字法",
+      "音序查字法",
+      "不用查"
+     ],
+     "answer": "部首查字法"
+    },
+    {
+     "id": "garden3-dict-2",
+     "q": "用查字典认读「轴」，它的读音是？",
+     "options": [
+      "zhòu",
+      "zhóng",
+      "zhóu"
+     ],
+     "answer": "zhóu"
+    }
+   ]
+  },
+  {
+   "id": "garden3-riji",
+   "unit": 3,
+   "page": "P43–44",
+   "point": "园地三·日积月累",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden3-riji-1",
+     "q": "园地三「日积月累」登记了几条句子？",
+     "options": [
+      "4 条",
+      "1 条",
+      "8 条"
+     ],
+     "answer": "4 条"
+    },
+    {
+     "id": "garden3-riji-2",
+     "q": "积累好句子，最好的办法是？",
+     "options": [
+      "只抄不读",
+      "只背不懂",
+      "读懂意思，再在合适的时候用一用"
+     ],
+     "answer": "读懂意思，再在合适的时候用一用"
     }
    ]
   }

@@ -58,6 +58,8 @@ import 'domain/textbook_point_adapter.dart';
 import 'data/textbook_point_items.dart';
 import 'data/after_class_items.dart';
 import 'ui/after_class_page.dart';
+import 'data/garden_cards.dart';
+import 'ui/garden_cards_page.dart';
 import 'domain/word_chain_session.dart';
 import 'ui/concept_animation_page.dart';
 import 'ui/dictation_page.dart';
@@ -317,6 +319,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
   /// 教材点题型（CH-96：形近字对比、近义词替换），读入后在对应单元出现专练入口。
   List<TextbookPointGroup> _pointGroups = const [];
   List<AfterClassLesson> _afterClass = const [];
+  List<GardenUnit> _gardenCards = const [];
   late final Future<ChineseMastery> _mastery = widget.masteryLoader();
   ChineseMastery? _m;
   ChineseKnowledgeMap _kp = const ChineseKnowledgeMap.empty();
@@ -485,6 +488,13 @@ class _ChineseEntryState extends State<ChineseEntry> {
       volume: widget.volume,
     ).then((a) {
       if (mounted) setState(() => _afterClass = a);
+    }, onError: (_) {});
+    loadGardenCards(
+      rootBundle,
+      edition: widget.edition,
+      volume: widget.volume,
+    ).then((c) {
+      if (mounted) setState(() => _gardenCards = c);
     }, onError: (_) {});
     widget.knowledgeMapLoader().then((k) {
       if (mounted) setState(() => _kp = k);
@@ -1087,6 +1097,56 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ];
   }
 
+  /// 语文园地学页（CH-106）：本单元园地各栏任务与方法、日积月累篇名、读书吧打卡清单；
+  /// 练习为本单元园地、读书吧的选择题，独立入口，不计单元进度与成长。
+  List<Widget> _gardenEntry() {
+    final g = _gardenCards.where((e) => e.unit == _unit);
+    if (g.isEmpty) return const [];
+    final garden = g.first;
+    final items = [
+      for (final grp in pinyinGroups(_pointGroups, unit: _unit))
+        if (grp.id.startsWith('garden') || grp.id.startsWith('reading-bar'))
+          ...grp.items,
+    ];
+    final cfg = items.isEmpty
+        ? null
+        : buildTextbookPointChoiceConfig(
+            TextbookPointGroup(
+              id: 'garden-all-$_unit',
+              unit: _unit,
+              page: garden.page,
+              point: garden.garden,
+              template: 'pinyin-match',
+              items: items,
+            ),
+            widget.onAnswer,
+          );
+    return [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: LxButton.secondary(
+          key: const ValueKey('step-garden'),
+          label: '${garden.garden}：读一读，练一练',
+          onPressed: () => _push(
+            GardenCardsPage(
+              garden: garden,
+              onPractice: cfg == null
+                  ? null
+                  : () => _push(
+                      SentenceFillPage(
+                        title: '${garden.garden} · 练习',
+                        config: cfg,
+                        onExit: () => Navigator.of(context).maybePop(),
+                      ),
+                    ),
+              onExit: () => Navigator.of(context).maybePop(),
+            ),
+          ),
+        ),
+      ),
+    ];
+  }
+
   /// 课后题要点（CH-100）：本课要点卡与选择题练习，独立入口，不计单元进度与成长。
   List<Widget> _afterClassEntry(int lesson) {
     final a = _afterClass.where((e) => e.lesson == lesson && e.unit == _unit);
@@ -1521,6 +1581,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         _lessonList(data),
                         ..._unitDictationEntry(),
                         ..._textbookPointEntries(),
+                        ..._gardenEntry(),
                         _stepButton(
                           'reading',
                           '单元阅读：分析内容主要意思',

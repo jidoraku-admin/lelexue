@@ -8,11 +8,9 @@ import 'package:lelexue_chinese/domain/textbook_point_adapter.dart';
 void main() {
   final groups = parseTextbookPointItems(
     jsonDecode(
-          File(
-            'assets/tongbian/g3a/chinese-g3a-textbook-point-items.json',
-          ).readAsStringSync(),
-        )
-        as Map<String, dynamic>,
+      File('assets/tongbian/g3a/chinese-g3a-textbook-point-items.json')
+          .readAsStringSync(),
+    ) as Map<String, dynamic>,
   );
 
   test('只取 sentence-fill 组，可按单元筛选', () {

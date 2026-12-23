@@ -1,5 +1,5 @@
 {
- "source": "CH-101 第 4 单元语文园地各栏、习作、口语交际的自测题（题为语文对话原创，只考任务要求与方法，不含课文原文，0003、0012；不收集作文、不做 AI 批改，0039 裁-6）；依据 docs/planning/textbook-alignment/coverage-recount-2026-12-23/chinese.md 2.3。",
+ "source": "CH-101 第 4 单元语文园地各栏、习作、口语交际的自测题（题为语文对话原创，只考任务要求与方法，不含课文原文，0003、0012；不收集作文、不做 AI 批改，0039 裁-6）；依据 docs/planning/textbook-alignment/coverage-recount-2026-12-23/chinese.md 2.3。 CH-106 补栏练：识字加油站、多音字、近义词替换、日积月累等缺题栏各补题。",
  "authored_by": "ai",
  "item": "CH-101",
  "groups": [
@@ -126,6 +126,132 @@
       "写满一千字读后感"
      ],
      "answer": "自己勾选读过的书"
+    }
+   ]
+  },
+  {
+   "id": "garden4-char",
+   "unit": 4,
+   "page": "P55–56",
+   "point": "园地四·识字加油站（形近字）",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden4-char-1",
+     "q": "比较形近字，最先要做的是？",
+     "options": [
+      "把它们当成同一个字",
+      "只看第一笔",
+      "找出它们哪里不同"
+     ],
+     "answer": "找出它们哪里不同"
+    },
+    {
+     "id": "garden4-char-2",
+     "q": "「旨」读什么？",
+     "options": [
+      "zhí",
+      "zhǐ",
+      "zhī"
+     ],
+     "answer": "zhǐ"
+    }
+   ]
+  },
+  {
+   "id": "garden4-poly",
+   "unit": 4,
+   "page": "P55–56",
+   "point": "园地四·多音字处、假、中",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden4-poly-1",
+     "q": "「假期」的「假」读？",
+     "options": [
+      "jiǎ",
+      "jiā",
+      "jià"
+     ],
+     "answer": "jià"
+    },
+    {
+     "id": "garden4-poly-2",
+     "q": "「中奖」的「中」读？",
+     "options": [
+      "zhǒng",
+      "zhòng",
+      "zhōng"
+     ],
+     "answer": "zhòng"
+    },
+    {
+     "id": "garden4-poly-3",
+     "q": "「处理」的「处」读？",
+     "options": [
+      "chǔ",
+      "chù",
+      "chū"
+     ],
+     "answer": "chǔ"
+    }
+   ]
+  },
+  {
+   "id": "garden4-sound",
+   "unit": 4,
+   "page": "P55–56",
+   "point": "园地四·动作词与拟声词",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden4-sound-1",
+     "q": "下面哪个词是模仿声音的拟声词？",
+     "options": [
+      "漂亮",
+      "安静",
+      "哗啦"
+     ],
+     "answer": "哗啦"
+    },
+    {
+     "id": "garden4-sound-2",
+     "q": "积累动作词、拟声词后，应该？",
+     "options": [
+      "不再使用",
+      "各用它说一句通顺的话",
+      "只抄一遍"
+     ],
+     "answer": "各用它说一句通顺的话"
+    }
+   ]
+  },
+  {
+   "id": "garden4-riji",
+   "unit": 4,
+   "page": "P55–56",
+   "point": "园地四·日积月累",
+   "template": "pinyin-match",
+   "items": [
+    {
+     "id": "garden4-riji-1",
+     "q": "园地四「日积月累」登记了几条句子？",
+     "options": [
+      "1 条",
+      "6 条",
+      "3 条"
+     ],
+     "answer": "3 条"
+    },
+    {
+     "id": "garden4-riji-2",
+     "q": "积累句子时，应该？",
+     "options": [
+      "只看标点",
+      "体会句子好在哪里",
+      "只数字数"
+     ],
+     "answer": "体会句子好在哪里"
     }
    ]
   }
