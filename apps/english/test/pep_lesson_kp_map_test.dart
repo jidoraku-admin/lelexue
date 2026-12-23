@@ -21,7 +21,6 @@ void main() {
     'en.g3a.u02.b.i-have',
     'en.g3a.u02.r.reading',
     'en.g3a.u03.a.letters-i-l',
-    'en.g3a.u03.b.start-to-read',
     'en.g3a.u03.c.project-self',
     'en.g3a.u03.r.reading',
     'en.g3a.u04.a.letters-m-p',
