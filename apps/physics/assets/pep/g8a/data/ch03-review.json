@@ -3015,6 +3015,96 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i926",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：要测冰箱冷冻室里的温度，冷冻室可能低到零下十几摄氏度，应该选哪种温度计？"
+   },
+   "options": [
+    {
+     "text": "量程包含零下十几摄氏度的温度计"
+    },
+    {
+     "text": "量程是 35～42 ℃ 的体温计"
+    },
+    {
+     "text": "量程 0～100 ℃ 的温度计"
+    },
+    {
+     "text": "随便哪支都行"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "温度不能超出温度计的量程，冷冻室温度很低，要选量程能包含它的温度计。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 1 节拓展点 3.1.8（p.61，概括，不入库原文）。PH-IN-63 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i927",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：用温度计测出冰箱冷藏室上层和冷冻室的温度不同，这说明放食物时应该怎样？"
+   },
+   "options": [
+    {
+     "text": "不同的食物按需要放在温度合适的不同位置"
+    },
+    {
+     "text": "所有食物都放同一层"
+    },
+    {
+     "text": "只看冰箱外面的颜色"
+    },
+    {
+     "text": "全部放进冷冻室"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "冰箱里不同位置温度不同，测过温度再决定不同食物放哪里。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 1 节拓展点 3.1.8（p.61，概括，不入库原文）。PH-IN-63 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
