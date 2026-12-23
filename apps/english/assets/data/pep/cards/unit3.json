@@ -233,11 +233,11 @@
       ]
     },
     {
-      "pattern": "Run! / Sleep! / Sing! / Hop! / Swim!",
-      "usage": "听到动作口令就做出对应动作：跑、睡、唱、单脚跳、游。",
+      "pattern": "Run, run, run like a ___.",
+      "usage": "歌谣句式：动作词说三遍，再接 like a 加动物；替换动作与动物说句子。",
       "examples": [
-        "Run!",
-        "Swim!"
+        "Run, run, run like a dog.",
+        "Swim, swim, swim like a ___."
       ]
     }
   ],
@@ -276,10 +276,10 @@
     },
     {
       "id": "g-command",
-      "point": "动作口令",
-      "explanation": "口令直接说动作词，听到什么就做什么。",
+      "point": "歌谣句式",
+      "explanation": "动作词说三遍，再接 like a 加动物。",
       "patterns": [
-        "Run! / Sleep! / Sing! / Hop! / Swim!"
+        "Run, run, run like a ___."
       ]
     }
   ],

@@ -40,7 +40,7 @@
   {
    "id": "english.g3.pep.u03.k007",
    "name": "听指令做动作",
-   "pattern": "Run! / Sleep! / Sing! / Hop! / Swim!"
+   "pattern": "Run, run, run like a ___."
   }
  ],
  "words": [
@@ -167,7 +167,7 @@
   "Come in.",
   "Good morning.",
   "I like your dog.",
-  "Run! Sleep! Sing! Hop! Swim!"
+  "Run, run, run like a ___."
  ],
  "lessons": [
   {
