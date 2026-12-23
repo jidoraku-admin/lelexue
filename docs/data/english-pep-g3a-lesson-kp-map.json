@@ -1672,9 +1672,18 @@
        "terms": [
         "make"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "make": [
+         "u5-a"
+        ]
+       },
+       "practice": {
+        "make": [
+         "english.g3.pep.u05.ch017",
+         "english.g3.pep.u05.ch018"
+        ]
+       },
+       "status": "covered"
       },
       {
        "id": "en.g3a.u05.a.colour-words-a",
@@ -1701,6 +1710,15 @@
         ],
         "brown": [
          "u5-b"
+        ],
+        "duck": [
+         "u5-c"
+        ],
+        "bear": [
+         "u5-c"
+        ],
+        "sea": [
+         "u5-c"
         ]
        },
        "practice": {
@@ -1718,6 +1736,15 @@
          "english.g3.pep.u05.ch004",
          "english.g3.pep.u05.ch008",
          "english.g3.pep.u05.cd003"
+        ],
+        "duck": [
+         "english.g3.pep.u05.ch019"
+        ],
+        "bear": [
+         "english.g3.pep.u05.ch020"
+        ],
+        "sea": [
+         "english.g3.pep.u05.ch021"
         ]
        },
        "status": "covered"

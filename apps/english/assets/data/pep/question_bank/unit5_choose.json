@@ -628,6 +628,201 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.ch017",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Red and blue make ___.（红和蓝混在一起）"
+   },
+   "options": [
+    {
+     "text": "purple"
+    },
+    {
+     "text": "black"
+    },
+    {
+     "text": "white"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Red and blue make purple. 红加蓝变成紫色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型（EN-T-335 U5 p52 混色）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.ch018",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "句子 Red and blue make purple. 里，make 的意思是："
+   },
+   "options": [
+    {
+     "text": "变成、做出"
+    },
+    {
+     "text": "喜欢"
+    },
+    {
+     "text": "它是"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "make 在这里是“变出、做成”的意思。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型（EN-T-335 U5 p52 混色）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.ch019",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "duck 是什么？"
+   },
+   "options": [
+    {
+     "text": "鸭子"
+    },
+    {
+     "text": "熊"
+    },
+    {
+     "text": "大海"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "duck 是鸭子。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型（EN-T-335 U5 p53 duck/bear/sea）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u05.ch020",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "bear 是什么？"
+   },
+   "options": [
+    {
+     "text": "熊"
+    },
+    {
+     "text": "鸭子"
+    },
+    {
+     "text": "大海"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "bear 是熊。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型（EN-T-335 U5 p53 duck/bear/sea）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u05.ch021",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "sea 是什么？"
+   },
+   "options": [
+    {
+     "text": "大海"
+    },
+    {
+     "text": "熊"
+    },
+    {
+     "text": "鸭子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "sea 是大海。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型（EN-T-335 U5 p53 duck/bear/sea）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }
