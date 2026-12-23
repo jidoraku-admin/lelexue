@@ -12,7 +12,6 @@ const Map<String, IconData> _byWord = {
   'good afternoon': Icons.wb_twilight,
   'good evening': Icons.nights_stay,
   'good night': Icons.bedtime,
-  'goodbye': Icons.directions_walk,
   'bye': Icons.directions_walk,
   'name': Icons.badge,
   'i': Icons.person,
