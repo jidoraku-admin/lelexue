@@ -81,29 +81,28 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「渔」。起始词语「渔船」，哪些词语可以接上？"
+        "text": "接龙字是「海」。起始词语「海滨」，哪些词语可以接上？"
       },
       "options": [
+        {
+          "text": "街道"
+        },
+        {
+          "text": "出海"
+        },
         {
           "text": "渔民"
         },
         {
-          "text": "打渔"
+          "text": "贝壳"
         },
         {
-          "text": "帆船"
-        },
-        {
-          "text": "海滩"
-        },
-        {
-          "text": "院子"
+          "text": "汽笛"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -111,24 +110,24 @@
         "lesson": 17,
         "chain": {
           "rule": "same-key",
-          "startWord": "渔船",
-          "startKey": "渔",
+          "startWord": "海滨",
+          "startKey": "海",
           "keys": [
+            "街",
+            "海",
             "渔",
-            "渔",
-            "帆",
-            "滩",
-            "院"
+            "贝",
+            "汽"
           ]
         },
-        "hint": "看看哪些词语里也有「渔」字。"
+        "hint": "看看哪些词语里也有「海」字。"
       },
       "explanation": {
-        "text": "「渔民」「打渔」都含有「渔」字，可以接在「渔船」后面。"
+        "text": "「出海」都含有「海」字，可以接在「海滨」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 6 单元 第 17 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册第 6 单元 第 17 课词语表（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,

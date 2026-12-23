@@ -86,45 +86,45 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「塘」。起始词语「水塘」，哪些词语可以接上？"
+        "text": "接龙字是「合」。起始词语「合奏」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "池塘"
-        },
-        {
-          "text": "美妙"
-        },
-        {
-          "text": "合奏"
-        },
-        {
           "text": "乐器"
+        },
+        {
+          "text": "合唱"
+        },
+        {
+          "text": "河流"
+        },
+        {
+          "text": "水塘"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0
+          1
         ]
       },
       "params": {
         "lesson": 21,
         "chain": {
           "rule": "same-key",
-          "startWord": "水塘",
-          "startKey": "塘",
+          "startWord": "合奏",
+          "startKey": "合",
           "keys": [
-            "塘",
-            "妙",
-            "奏",
-            "器"
+            "乐",
+            "合",
+            "河",
+            "水"
           ]
         },
-        "hint": "看看哪些词语里也有「塘」字。"
+        "hint": "看看哪些词语里也有「合」字。"
       },
       "explanation": {
-        "text": "「池塘」含有「塘」字，可以接在「水塘」后面。"
+        "text": "「合唱」都含有「合」字，可以接在「合奏」后面。"
       },
       "source": {
         "origin": "original",
@@ -147,54 +147,54 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「秘」。起始词语「秘密」，哪些词语可以接上？"
+        "text": "接龙字是「鱼」。起始词语「鲤鱼」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "神秘"
-        },
-        {
-          "text": "奥秘"
-        },
-        {
-          "text": "姿态"
-        },
-        {
-          "text": "荣誉"
-        },
-        {
           "text": "昆虫"
+        },
+        {
+          "text": "鲫鱼"
+        },
+        {
+          "text": "植物"
+        },
+        {
+          "text": "鲨鱼"
+        },
+        {
+          "text": "画册"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
-          1
+          1,
+          3
         ]
       },
       "params": {
         "lesson": 22,
         "chain": {
           "rule": "same-key",
-          "startWord": "秘密",
-          "startKey": "秘",
+          "startWord": "鲤鱼",
+          "startKey": "鱼",
           "keys": [
-            "秘",
-            "秘",
-            "姿",
-            "荣",
-            "昆"
+            "昆",
+            "鱼",
+            "植",
+            "鱼",
+            "画"
           ]
         },
-        "hint": "看看哪些词语里也有「秘」字。"
+        "hint": "看看哪些词语里也有「鱼」字。"
       },
       "explanation": {
-        "text": "「神秘」「奥秘」都含有「秘」字，可以接在「秘密」后面。"
+        "text": "「鲫鱼」「鲨鱼」都含有「鱼」字，可以接在「鲤鱼」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 7 单元 第 22 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册第 7 单元 第 22 课词语表（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,

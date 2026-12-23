@@ -177,9 +177,13 @@ void _checkUnit(String volumeDir, int n) {
       ];
       expect((q['answer'] as Map)['indexes'], playable, reason: id);
       expect(playable.length, lessThan(words.length), reason: id);
+      // 决定 0089：接龙字可取本课词语表内词（含课后读读记记词）的共字。
+      final lesson = (q['params'] as Map)['lesson'];
+      final table = wordListByLesson[lesson] ?? const <String>{};
       expect(
-        lessonChars[(q['params'] as Map)['lesson']],
-        contains(p['startKey']),
+        lessonChars[lesson]!.contains(p['startKey']) ||
+            table.where((w) => w.contains(p['startKey'] as String)).length >= 2,
+        isTrue,
         reason: id,
       );
     }
