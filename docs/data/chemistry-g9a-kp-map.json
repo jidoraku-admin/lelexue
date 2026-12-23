@@ -2,7 +2,7 @@
   "textbook": "人教版九年级化学上册",
   "page_note": "教材印刷页码；阅读器页码=印刷页码+7",
   "source": "docs/planning/textbook-alignment/chemistry.md",
-  "kp_count": 192,
+  "kp_count": 193,
   "experiments": [
     {
       "kp": "KP-004",
@@ -2546,6 +2546,22 @@
             "quiz:lq-u04-l3-31",
             "quiz:lq-u04-l3-25",
             "quiz:lq-u04-l3-15"
+          ]
+        },
+        {
+          "id": "KP-193",
+          "page": 102,
+          "text": "看说明书标签上的成分与质量分数",
+          "product": {
+            "learn": true,
+            "quiz": true,
+            "game": false,
+            "explain": false
+          },
+          "content_ids": [
+            "learn:u04.l3#7",
+            "quiz:lq-u04-l3-40",
+            "quiz:lq-u04-l3-41"
           ]
         },
         {
