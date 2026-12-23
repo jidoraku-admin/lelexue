@@ -110,17 +110,17 @@
       "itemType": "chinese.fill_word",
       "difficulty": 2,
       "stem": {
-        "text": "这片山坡多年没有人住，显得很___。"
+        "text": "节日里，大家在广场上尽情___，笑声一片。"
       },
       "options": [
         {
-          "text": "荒凉"
+          "text": "狂欢"
         },
         {
           "text": "湿润"
         },
         {
-          "text": "轰隆"
+          "text": "功课"
         }
       ],
       "answer": {
@@ -132,7 +132,7 @@
         "hint": "读一读句子，想一想哪个词放进去最通顺。"
       },
       "explanation": {
-        "text": "这里应选「荒凉」，句意才通顺。"
+        "text": "这里应选「狂欢」，句意才通顺。"
       },
       "source": {
         "origin": "original",
@@ -155,17 +155,17 @@
       "itemType": "chinese.fill_word",
       "difficulty": 2,
       "stem": {
-        "text": "暑假里，我们去外婆家过了一个快乐的___。"
+        "text": "放学回家后，我先认真完成今天的___，再去玩耍。"
       },
       "options": [
         {
-          "text": "罚站"
+          "text": "湿润"
         },
         {
-          "text": "假期"
+          "text": "功课"
         },
         {
-          "text": "笛子"
+          "text": "狂欢"
         }
       ],
       "answer": {
@@ -177,7 +177,7 @@
         "hint": "读一读句子，想一想哪个词放进去最通顺。"
       },
       "explanation": {
-        "text": "这里应选「假期」，句意才通顺。"
+        "text": "这里应选「功课」，句意才通顺。"
       },
       "source": {
         "origin": "original",
@@ -200,29 +200,29 @@
       "itemType": "chinese.fill_word",
       "difficulty": 2,
       "stem": {
-        "text": "雷声___地响起，吓得小狗钻进了屋子。"
+        "text": "夏天的雷声___，窗户都被震得微微发抖。"
       },
       "options": [
         {
-          "text": "湿润"
+          "text": "功课"
         },
         {
-          "text": "轰隆"
+          "text": "狂欢"
         },
         {
-          "text": "荒凉"
+          "text": "轰响"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 2
       },
       "params": {
         "lesson": 2,
         "hint": "读一读句子，想一想哪个词放进去最通顺。"
       },
       "explanation": {
-        "text": "这里应选「轰隆」，句意才通顺。"
+        "text": "这里应选「轰响」，句意才通顺。"
       },
       "source": {
         "origin": "original",
