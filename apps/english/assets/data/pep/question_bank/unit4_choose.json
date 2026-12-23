@@ -1096,6 +1096,84 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u04.ch035",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "学校的小花园缺水，花都蔫了。想说“学校的花园需要帮助”，应该说："
+   },
+   "options": [
+    {
+     "text": "The school gardens need help."
+    },
+    {
+     "text": "The school gardens are nice."
+    },
+    {
+     "text": "Do you like the gardens?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "need help 是需要帮助：The school gardens need help."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep/unit4.json 学页（EN-T-360 U4 p43 need help，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u04.ch036",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "The school gardens need help. 里的 help 是："
+   },
+   "options": [
+    {
+     "text": "帮助"
+    },
+    {
+     "text": "花园"
+    },
+    {
+     "text": "新的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "help 的意思是「帮助、帮忙」。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 learn/pep/unit4.json 学页（EN-T-360 U4 p43 need help，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
   }
  ]
 }
