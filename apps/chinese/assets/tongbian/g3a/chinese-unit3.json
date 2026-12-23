@@ -1294,6 +1294,94 @@
           "理"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr26",
+        "lesson": 8,
+        "sentence": "他每天坚持练字，这份___心让大家佩服。",
+        "options": [
+          "恒",
+          "桓",
+          "垣"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr27",
+        "lesson": 8,
+        "sentence": "雪山洁白___洁，让人看了心里很宁静。",
+        "options": [
+          "圣",
+          "胜",
+          "盛"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr28",
+        "lesson": 8,
+        "sentence": "春天一到，小树开始___发新芽。",
+        "options": [
+          "萌",
+          "明",
+          "盟"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr29",
+        "lesson": 8,
+        "sentence": "这件事我已经安排___当，请放心。",
+        "options": [
+          "妥",
+          "受",
+          "爱"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr30",
+        "lesson": 8,
+        "sentence": "自行车的车___一转动，车轮就飞快地转起来。",
+        "options": [
+          "轴",
+          "抽",
+          "袖"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr31",
+        "lesson": 8,
+        "sentence": "登上高高的楼___，可以望见远处的江面。",
+        "options": [
+          "阁",
+          "搁",
+          "格"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr32",
+        "lesson": 8,
+        "sentence": "农民伯伯___育出了新的稻谷品种。",
+        "options": [
+          "培",
+          "陪",
+          "赔"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr33",
+        "lesson": 8,
+        "sentence": "桌子长一米，宽六十___米。",
+        "options": [
+          "厘",
+          "里",
+          "理"
+        ],
+        "answerIndex": 0
       }
     ]
   },
