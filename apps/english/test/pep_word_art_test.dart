@@ -43,7 +43,7 @@ const _words = [
   'for', 'has', //
   'farm', 'air', 'plant', 'give', //
   'go', 'zoo', 'giraffe', 'fast', //
-  'school', 'garden', 'us', 'them', //
+  'school', 'garden', 'us', 'them', 'sea', 'draw', //
   'old', 'year', 'oclock', 'cut', 'eat', 'colour',
 ];
 
