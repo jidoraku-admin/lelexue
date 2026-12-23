@@ -246,7 +246,7 @@ void main() {
     );
   });
 
-  test('MA-19-7b：第 7 岛数据与 docs/data 同源，90 题、13 个知识点，k010、k013 各 12 题，其余各 6 题', () {
+  test('MA-19-7b：第 7 岛数据与 docs/data 同源，91 题、13 个知识点，k010、k013 各 12 题，k011 为 7 题，其余各 6 题', () {
     final asset = File('assets/pep/g3a/data/math-g3-unit07-items.json')
         .readAsStringSync();
     expect(
@@ -258,7 +258,7 @@ void main() {
     final spec = unitSpecFor(7)!;
     expect(
       parseUnit01Items(asset, allowedGames: spec.allowedGames),
-      hasLength(90),
+      hasLength(91),
     );
     final json = jsonDecode(asset) as Map<String, dynamic>;
     final perKp = <String, int>{};
@@ -267,11 +267,14 @@ void main() {
       perKp[kp] = (perKp[kp] ?? 0) + 1;
     }
     expect(perKp.length, 13);
+    expect(perKp['math.g3.v1.u07.k011'], 7);
     expect(perKp['math.g3.v1.u07.k010'], 12);
     expect(perKp['math.g3.v1.u07.k013'], 12);
     expect(
       perKp.entries
-          .where((e) => !e.key.endsWith('k010') && !e.key.endsWith('k013'))
+          .where((e) => !e.key.endsWith('k010') &&
+              !e.key.endsWith('k011') &&
+              !e.key.endsWith('k013'))
           .every((e) => e.value == 6),
       isTrue,
     );
