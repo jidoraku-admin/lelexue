@@ -34,8 +34,8 @@ void main() {
     expect(unit['source'], isNot(contains('source-texts')));
   });
 
-  test('词表：12 个词都有中文，课内词都在词表且有词图', () {
-    expect(words.length, 12);
+  test('词表：22 个词都有中文，课内词都在词表且有词图', () {
+    expect(words.length, 22);
     for (final w in words) {
       expect((w['en'] as String).trim(), isNotEmpty);
       expect((w['zh'] as String).trim(), isNotEmpty);
@@ -48,7 +48,7 @@ void main() {
       expect(art, contains(w), reason: '缺词图：$w');
     }
     for (final w in all) {
-      expect(art, contains(w), reason: '缺词图：$w');
+      expect(art, contains((w as String).toLowerCase()), reason: '缺词图：$w');
     }
   });
 
