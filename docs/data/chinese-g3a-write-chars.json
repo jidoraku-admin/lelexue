@@ -1,17 +1,17 @@
 {
   "source": "写字表 P112–113（docs/data/chinese-g3a-char-lists.json）按课归属；字形更正见 CH-93。只记字，不记教材原文（0003）。",
   "total": 250,
-  "inDictation": 106,
+  "inDictation": 118,
   "lessons": {
     "1": {
       "writeChars": "坡球招呼飘扬读热闹粗壮洁",
-      "dictationNow": "坡球招呼扬",
-      "missingCards": "飘读热闹粗壮洁"
+      "dictationNow": "坡球招呼飘扬读热闹粗壮洁",
+      "missingCards": ""
     },
     "2": {
       "writeChars": "轰湿润笛狂功罚互碰黄急",
-      "dictationNow": "轰湿润笛罚碰急",
-      "missingCards": "狂功互黄"
+      "dictationNow": "轰湿润笛狂功罚互碰黄急",
+      "missingCards": ""
     },
     "3": {
       "writeChars": "",
@@ -85,8 +85,8 @@
     },
     "17": {
       "writeChars": "滨棕帆灰跟渔壳睬院透除踩",
-      "dictationNow": "滨棕帆渔",
-      "missingCards": "灰跟壳睬院透除踩"
+      "dictationNow": "滨棕帆渔睬",
+      "missingCards": "灰跟壳院透除踩"
     },
     "18": {
       "writeChars": "抽封严挡坛显苍药材软刮捉",
