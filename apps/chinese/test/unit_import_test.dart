@@ -74,6 +74,15 @@ void _checkUnit(String volumeDir, int n) {
     }
   }
   Set<String> all() => lessonChars.values.expand((s) => s).toSet();
+  // CH-105：词语表词（按课）作答案时不要求含生字。
+  final wordListByLesson = {
+    for (final e in ((jsonDecode(
+              File('$testDocsDataDir/chinese-$defaultChineseVolume-word-list.json')
+                  .readAsStringSync(),
+            ) as Map<String, dynamic>)['lessons'] as Map<String, dynamic>)
+        .entries)
+      int.parse(e.key): (e.value as List).cast<String>().toSet(),
+  };
 
   final raw = jsonDecode(
     File('$volumeDir/chinese-unit$n.json').readAsStringSync(),
@@ -121,7 +130,8 @@ void _checkUnit(String volumeDir, int n) {
         expect(opts.toSet().length, opts.length, reason: q['id'] as String);
         final ans = opts[q['answerIndex'] as int];
         expect(
-          ans.split('').any(all().contains),
+          ans.split('').any(all().contains) ||
+              (wordListByLesson[q['lesson']]?.contains(ans) ?? false),
           isTrue,
           reason: q['id'] as String,
         );

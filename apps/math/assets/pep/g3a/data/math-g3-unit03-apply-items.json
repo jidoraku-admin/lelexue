@@ -3,7 +3,7 @@
   "format": "question-model v1（MA-34；2★ 应用题，规则见 docs/product/math-2star-3star-draft.md）",
   "subject": "math",
   "unit": "第 3 单元 毫米、分米和千米（人教版三年级上册，含质量内容）",
-  "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；11 个知识点各 6 题共 66 题（MA-43-b 增 k011 曹冲称象 6 题）；status=draft，发布需真人题库审核（0016）；MA-34 第 2 批（第 3 单元），第 1 单元与第 4–7 单元后续批次导入"
+  "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；11 个知识点各 6 题共 68 题（MA-43-b 增 k011 曹冲称象 6 题；MA-88 增 k008 小调查 2 题）；status=draft，发布需真人题库审核（0016）；MA-34 第 2 批（第 3 单元），第 1 单元与第 4–7 单元后续批次导入"
  },
  "items": [
   {
@@ -2975,6 +2975,96 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+    "id": "math.g3.v1.u03.a067",
+    "legacyId": "math.g3.v1.u03.k008",
+    "subject": "math",
+    "stage": "primary",
+    "grade": 3,
+    "volume": 1,
+    "unit": "u03",
+    "knowledgePoints": [
+      "math.g3.v1.u03.k008"
+    ],
+    "itemType": "math.apply_choice",
+    "difficulty": 2,
+    "stem": {
+      "text": "质量小调查：想知道班里同学书包有多重，怎样记录数据最清楚？"
+    },
+    "options": [
+      {
+        "text": "用表格写下每个人的名字和书包质量"
+      },
+      {
+        "text": "只在心里记个大概"
+      },
+      {
+        "text": "只记最重的一个"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "index": 0
+    },
+    "params": {
+      "hint": "视视：调查要把每项数据都记下来，方便比较。"
+    },
+    "explanation": {
+      "text": "小调查要记录每一项数据，用表格写上对象和质量，才能比较谁重谁轻。"
+    },
+    "source": {
+      "origin": "original",
+      "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容；小调查，概括，不入库原文）",
+      "generator": "manual"
+    },
+    "version": 1,
+    "status": "draft"
+  },
+  {
+    "id": "math.g3.v1.u03.a068",
+    "legacyId": "math.g3.v1.u03.k008",
+    "subject": "math",
+    "stage": "primary",
+    "grade": 3,
+    "volume": 1,
+    "unit": "u03",
+    "knowledgePoints": [
+      "math.g3.v1.u03.k008"
+    ],
+    "itemType": "math.apply_choice",
+    "difficulty": 2,
+    "stem": {
+      "text": "小调查：苹果 250 克，梨 300 克，橘子 150 克。三样水果一共多重？"
+    },
+    "options": [
+      {
+        "text": "700 克"
+      },
+      {
+        "text": "600 克"
+      },
+      {
+        "text": "700 千克"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "index": 0
+    },
+    "params": {
+      "hint": "视视：三个质量相加，单位都是克。"
+    },
+    "explanation": {
+      "text": "250 + 300 + 150 = 700（克）。"
+    },
+    "source": {
+      "origin": "original",
+      "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容；小调查，概括，不入库原文）",
+      "generator": "manual"
+    },
+    "version": 1,
+    "status": "draft"
   }
  ]
 }
