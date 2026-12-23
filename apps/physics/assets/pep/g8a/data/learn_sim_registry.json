@@ -31,7 +31,7 @@
   },
   {
    "simId": "ch02_echo",
-   "pageKind": "static_note",
+   "pageKind": "ch02_echo",
    "dataFile": "-",
    "placeholder": false,
    "hintKey": "ch02_echo"
