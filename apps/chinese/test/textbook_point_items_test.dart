@@ -10,11 +10,9 @@ import 'volume_paths.dart';
 void main() {
   final groups = parseTextbookPointItems(
     jsonDecode(
-          File(
-            '$testVolumeDir/chinese-g3a-textbook-point-items.json',
-          ).readAsStringSync(),
-        )
-        as Map<String, dynamic>,
+      File('$testVolumeDir/chinese-g3a-textbook-point-items.json')
+          .readAsStringSync(),
+    ) as Map<String, dynamic>,
   );
 
   test('四类教材点齐全，共 24 题', () {

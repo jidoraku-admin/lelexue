@@ -5,7 +5,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
-    show FeedbackSheet, LessonScaffold, LxButton, LxCard, LxColors, ResultScaffold;
+    show
+        FeedbackSheet,
+        LessonScaffold,
+        LxButton,
+        LxCard,
+        LxColors,
+        ResultScaffold;
 
 import '../domain/passage_sentences.dart';
 import '../domain/reading_session.dart';
@@ -158,7 +164,9 @@ class _PassageCirclePageState extends State<PassageCirclePage> {
                       key: ValueKey(
                         i == _right
                             ? 'sentence-right'
-                            : (i == hint ? 'sentence-hint' : 'sentence-plain-$i'),
+                            : (i == hint
+                                  ? 'sentence-hint'
+                                  : 'sentence-plain-$i'),
                       ),
                       color: _bg(i, hint),
                       child: Text(

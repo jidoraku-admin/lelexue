@@ -59,7 +59,8 @@ void main() {
     final want = {4: ('骨', 'gū'), 6: ('臂', 'bei')};
     want.forEach((u, e) {
       final d = jsonDecode(
-          File('$testVolumeDir/chinese-unit$u.json').readAsStringSync());
+        File('$testVolumeDir/chinese-unit$u.json').readAsStringSync(),
+      );
       final pairs = (d['stepA_match']['pairs'] as List).cast<Map>();
       final hit = pairs.where((p) => p['char'] == e.$1).toList();
       expect(hit, isNotEmpty, reason: '${e.$1} 第 $u 单元配对');
