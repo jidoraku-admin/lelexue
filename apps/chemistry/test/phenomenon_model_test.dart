@@ -11,9 +11,8 @@ Map<String, PhenomenonScene> _scenes() => parsePhenomenonScenes(
 List<PredictionExperiment> _allPredictions() => [
   for (final u in [1, 2, 3, 4, 5, 6, 7])
     ...parseExperimentSet(
-      File(
-        'assets/rj/g9a/data/chemistry_unit${u}_experiments.json',
-      ).readAsStringSync(),
+      File('assets/rj/g9a/data/chemistry_unit${u}_experiments.json')
+          .readAsStringSync(),
     ).predictions,
 ];
 

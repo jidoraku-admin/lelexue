@@ -1,6 +1,7 @@
 // 脚本化试玩（非真人，决定 0069）：从入口开始，第一单元 1★ → 第二单元开放；
 // 单元内 2★ 在 1★ 达到前不可点。全面自评 2026-12-13。
 import 'package:shared/widgets/widgets.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -16,7 +17,7 @@ import 'package:shared/progress/progress_store.dart';
 
 import 'support/unlocked_storage.dart';
 
-Map<String, int> _answers(String set) {
+Map<String, String> _answers(String set) {
   final root = jsonDecode(
     File('assets/rj/g9a/data/chemistry_unit1_questions.json')
         .readAsStringSync(),
@@ -26,7 +27,8 @@ Map<String, int> _answers(String set) {
   );
   return {
     for (final q in (s['questions'] as List).cast<Map<String, dynamic>>())
-      q['prompt'] as String: q['answerIndex'] as int,
+      q['prompt'] as String:
+          ((q['options'] as List)[q['answerIndex'] as int]) as String,
   };
 }
 
@@ -49,11 +51,13 @@ Future<int> _playAllCorrect(WidgetTester tester, String set) async {
       orElse: () => '',
     );
     if (prompt.isEmpty) break;
-    final options = find.descendant(
-      of: find.byType(ChoiceTile),
-      matching: find.byType(Text),
+    // 选项按题 id 洗牌（C-IN-64），按正确项文字点选。
+    await tester.tap(
+      find.descendant(
+        of: find.byType(ChoiceTile),
+        matching: find.text(answers[prompt]!),
+      ),
     );
-    await tester.tap(options.at(answers[prompt]!));
     await tester.pump();
     n++;
     final next = find.text('下一题');
