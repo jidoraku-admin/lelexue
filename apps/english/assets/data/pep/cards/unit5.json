@@ -161,8 +161,9 @@
     },
     {
       "pattern": "I like ___.",
-      "usage": "I like 后面接喜欢的颜色。",
+      "usage": "问喜欢的颜色用 What colours do you like?，回答用 I like 加颜色。",
       "examples": [
+        "What colours do you like?",
         "I like pink.",
         "I like brown."
       ]

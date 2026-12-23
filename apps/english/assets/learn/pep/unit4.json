@@ -90,9 +90,8 @@
         },
         {
           "type": "pattern",
-          "text": "先说需要：The school gardens need help.（学校的花园需要帮助。）help 是帮助。再问怎么帮忙：How can we help? 回答比如 We can water the flowers. 还可以：We can plant new trees.",
+          "text": "先说花园的情况：The school gardens need help.（学校的花园需要帮助。）再问怎么帮忙，用 How can we help? 回答比如 We can water the flowers. 学校（school）里还可以种新（new）树：We can plant new trees.",
           "words": [
-            "help",
             "water",
             "flower"
           ]
@@ -123,7 +122,7 @@
       "keyPoints": [
         "air 空气，water 水，sun 太阳。",
         "We can plant new trees. 种新树",
-        "The school gardens need help.",
+        "We can water the flowers.",
         "植物需要 air、water 和 sun。",
         "give us 给我们，them 它们。"
       ]

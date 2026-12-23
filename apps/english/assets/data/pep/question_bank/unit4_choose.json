@@ -1103,20 +1103,20 @@
    "knowledgePoints": [
     "english.g3.pep.u04.k003"
    ],
-   "level": 1,
-   "difficulty": 1,
+   "level": 2,
+   "difficulty": 2,
    "stem": {
-    "text": "学校的小花园缺水，花都蔫了。想说“学校的花园需要帮助”，应该说："
+    "text": "学校的花园缺水，花都蔫了。想说「学校的花园需要帮助」，应该说："
    },
    "options": [
     {
      "text": "The school gardens need help."
     },
     {
-     "text": "The school gardens are nice."
+     "text": "The school gardens are new."
     },
     {
-     "text": "Do you like the gardens?"
+     "text": "We can plant new trees."
     }
    ],
    "answer": {
@@ -1124,7 +1124,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "need help 是需要帮助：The school gardens need help."
+    "text": "need help 是「需要帮助」，用 The school gardens need help."
    },
    "source": {
     "origin": "original",
@@ -1142,20 +1142,20 @@
    "knowledgePoints": [
     "english.g3.pep.u04.k003"
    ],
-   "level": 1,
-   "difficulty": 1,
+   "level": 2,
+   "difficulty": 2,
    "stem": {
-    "text": "The school gardens need help. 里的 help 是："
+    "text": "说完 The school gardens need help. 后，想问大家怎么帮忙，应该接着说："
    },
    "options": [
     {
-     "text": "帮助"
+     "text": "How can we help?"
     },
     {
-     "text": "花园"
+     "text": "Do you like apples?"
     },
     {
-     "text": "新的"
+     "text": "Plants need air."
     }
    ],
    "answer": {
@@ -1163,7 +1163,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "help 的意思是「帮助、帮忙」。"
+    "text": "花园需要帮助，就问 How can we help?"
    },
    "source": {
     "origin": "original",
