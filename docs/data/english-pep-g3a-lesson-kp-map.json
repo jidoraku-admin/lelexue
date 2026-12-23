@@ -2302,13 +2302,11 @@
        "study": {
         "How old are you": [
          "u6-a",
-         "u6-c",
          "u6-d"
         ],
         "years old": [
          "u6-a",
          "u6-b",
-         "u6-c",
          "u6-d"
         ],
         "Me too": [
@@ -2352,14 +2350,17 @@
         ],
         "two": [
          "u6-a",
-         "u6-b"
+         "u6-b",
+         "u6-c"
         ],
         "three": [
          "u6-a",
-         "u6-b"
+         "u6-b",
+         "u6-c"
         ],
         "four": [
-         "u6-a"
+         "u6-a",
+         "u6-c"
         ],
         "five": [
          "u6-a",
@@ -2375,7 +2376,7 @@
         "two": [
          "english.g3.pep.u06.ch003",
          "english.g3.pep.u06.ch010",
-         "english.g3.pep.u06.cd002"
+         "english.g3.pep.u06.ch035"
         ],
         "three": [
          "english.g3.pep.u06.ch001",
@@ -2385,7 +2386,7 @@
         "four": [
          "english.g3.pep.u06.ch002",
          "english.g3.pep.u06.ch003",
-         "english.g3.pep.u06.cd006"
+         "english.g3.pep.u06.ch035"
         ],
         "five": [
          "english.g3.pep.u06.ch002",
@@ -2544,9 +2545,27 @@
         "Listen and chant",
         "legs"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "Listen and chant": [
+         "u6-c"
+        ],
+        "legs": [
+         "u6-c"
+        ]
+       },
+       "practice": {
+        "Listen and chant": [
+         "english.g3.pep.u06.ch035",
+         "english.g3.pep.u06.ch036",
+         "english.g3.pep.u06.ch037"
+        ],
+        "legs": [
+         "english.g3.pep.u06.ch035",
+         "english.g3.pep.u06.ch036",
+         "english.g3.pep.u06.ch037"
+        ]
+       },
+       "status": "covered"
       },
       {
        "id": "en.g3a.u06.b.odd-even",
@@ -2557,9 +2576,27 @@
         "odd",
         "even"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "odd": [
+         "u6-c"
+        ],
+        "even": [
+         "u6-c"
+        ]
+       },
+       "practice": {
+        "odd": [
+         "english.g3.pep.u06.ch035",
+         "english.g3.pep.u06.ch036",
+         "english.g3.pep.u06.ch037"
+        ],
+        "even": [
+         "english.g3.pep.u06.ch035",
+         "english.g3.pep.u06.ch036",
+         "english.g3.pep.u06.ch037"
+        ]
+       },
+       "status": "covered"
       },
       {
        "id": "en.g3a.u06.b.start-to-read",
