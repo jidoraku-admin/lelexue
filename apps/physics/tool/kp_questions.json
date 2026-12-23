@@ -39,21 +39,124 @@
    "physics.g8.v1.u03.i911",
    "physics.g8.v1.u03.i922"
   ],
+  "4.1.1": [
+   "physics.g8.v1.u04.i806",
+   "physics.g8.v1.u04.i807",
+   "physics.g8.v1.u04.i812",
+   "physics.g8.v1.u04.i915"
+  ],
+  "4.1.2": [
+   "physics.g8.v1.u04.i701",
+   "physics.g8.v1.u04.i702",
+   "physics.g8.v1.u04.i912",
+   "physics.g8.v1.u04.i703"
+  ],
+  "4.1.3": [
+   "ch04-application#12",
+   "ch04-application#13"
+  ],
+  "4.1.4": [
+   "physics.g8.v1.u04.i912",
+   "physics.g8.v1.u04.i703"
+  ],
   "4.1.5": [
    "physics.g8.v1.u04.i702",
    "physics.g8.v1.u04.i801",
    "physics.g8.v1.u04.i915",
    "physics.g8.v1.u04.i916"
   ],
+  "4.1.6": [
+   "ch04-application#14",
+   "physics.g8.v1.u04.i703"
+  ],
+  "4.1.7": [
+   "physics.g8.v1.u04.i808",
+   "physics.g8.v1.u04.i809",
+   "physics.g8.v1.u04.i810"
+  ],
+  "4.1.8": [
+   "physics.g8.v1.u04.i883",
+   "physics.g8.v1.u04.i884"
+  ],
+  "4.2.1": [
+   "physics.g8.v1.u04.i811",
+   "physics.g8.v1.u04.i812"
+  ],
   "4.2.2": [
    "physics.g8.v1.u04.i913",
    "physics.g8.v1.u04.i802",
    "physics.g8.v1.u04.i918"
   ],
+  "4.2.3": [
+   "ch04-observation-reflection#5",
+   "ch04-application#2",
+   "ch04-application#7"
+  ],
+  "4.2.4": [
+   "physics.g8.v1.u04.i705",
+   "physics.g8.v1.u04.i704",
+   "ch04-observation-reflection#2",
+   "ch04-observation-reflection#4",
+   "physics.g8.v1.u04.i706"
+  ],
   "4.2.5": [
    "ch04-application#16",
    "physics.g8.v1.u04.i917",
    "physics.g8.v1.u04.i919"
+  ],
+  "4.2.6": [
+   "ch04-application#8",
+   "physics.g8.v1.u04.i821",
+   "physics.g8.v1.u04.i822"
+  ],
+  "4.2.7": [
+   "physics.g8.v1.u04.i821",
+   "physics.g8.v1.u04.i822"
+  ],
+  "4.3.1": [
+   "ch04-observation-mirror-image#1",
+   "ch04-observation-mirror-image#2",
+   "ch04-observation-mirror-image#5"
+  ],
+  "4.3.2": [
+   "ch04-application#9",
+   "ch04-application#10",
+   "ch04-application#11",
+   "physics.g8.v1.u04.i707",
+   "ch04-observation-mirror-image#2"
+  ],
+  "4.3.3": [
+   "ch04-observation-mirror-image#3",
+   "ch04-application#4",
+   "physics.g8.v1.u04.i708"
+  ],
+  "4.3.4": [
+   "physics.g8.v1.u04.i819",
+   "physics.g8.v1.u04.i820",
+   "ch04-application#1"
+  ],
+  "4.3.5": [
+   "physics.g8.v1.u04.i817",
+   "physics.g8.v1.u04.i818"
+  ],
+  "4.4.1": [
+   "ch04-application#5",
+   "physics.g8.v1.u04.i711",
+   "physics.g8.v1.u04.i804"
+  ],
+  "4.4.2": [
+   "ch04-application#19",
+   "physics.g8.v1.u04.i920",
+   "physics.g8.v1.u04.i710"
+  ],
+  "4.4.3": [
+   "physics.g8.v1.u04.i710",
+   "ch04-application#19",
+   "physics.g8.v1.u04.i711"
+  ],
+  "4.4.4": [
+   "ch04-application#18",
+   "physics.g8.v1.u04.i712"
   ],
   "4.4.5": [
    "ch04-application#20",
@@ -64,6 +167,34 @@
    "ch04-application#21",
    "ch04-application#5",
    "physics.g8.v1.u04.i711"
+  ],
+  "4.4.7": [
+   "physics.g8.v1.u04.i823",
+   "physics.g8.v1.u04.i824"
+  ],
+  "4.5.1": [
+   "ch04-dispersion-concept#1",
+   "ch04-dispersion-concept#2",
+   "physics.g8.v1.u04.i713"
+  ],
+  "4.5.2": [
+   "ch04-dispersion-concept#3",
+   "physics.g8.v1.u04.i715",
+   "ch04-dispersion-concept#1"
+  ],
+  "4.5.3": [
+   "ch04-dispersion-concept#4",
+   "ch04-dispersion-concept#5",
+   "physics.g8.v1.u04.i714",
+   "physics.g8.v1.u04.i805"
+  ],
+  "4.5.4": [
+   "physics.g8.v1.u04.i813",
+   "physics.g8.v1.u04.i814"
+  ],
+  "4.5.5": [
+   "physics.g8.v1.u04.i815",
+   "physics.g8.v1.u04.i816"
   ],
   "5.1.1": [
    "physics.g8.v1.u05.i601",
