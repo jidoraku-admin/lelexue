@@ -211,6 +211,54 @@
         "char": "搞",
         "pinyin": "gǎo",
         "lesson": 10
+      },
+      {
+        "id": "cz10-恒",
+        "char": "恒",
+        "pinyin": "héng",
+        "lesson": 10
+      },
+      {
+        "id": "cz10-圣",
+        "char": "圣",
+        "pinyin": "shèng",
+        "lesson": 10
+      },
+      {
+        "id": "cz10-萌",
+        "char": "萌",
+        "pinyin": "méng",
+        "lesson": 10
+      },
+      {
+        "id": "cz10-妥",
+        "char": "妥",
+        "pinyin": "tuǒ",
+        "lesson": 10
+      },
+      {
+        "id": "cz10-轴",
+        "char": "轴",
+        "pinyin": "zhóu",
+        "lesson": 10
+      },
+      {
+        "id": "cz10-阁",
+        "char": "阁",
+        "pinyin": "gé",
+        "lesson": 10
+      },
+      {
+        "id": "cz10-培",
+        "char": "培",
+        "pinyin": "péi",
+        "lesson": 10
+      },
+      {
+        "id": "cz10-厘",
+        "char": "厘",
+        "pinyin": "lí",
+        "lesson": 10
       }
     ]
   },
@@ -1036,6 +1084,94 @@
           "甲"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "sfx39",
+        "lesson": 10,
+        "sentence": "选出正确的字：他做事有___心，每天坚持练字，从不间断。",
+        "options": [
+          "桓",
+          "恒",
+          "垣"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx40",
+        "lesson": 10,
+        "sentence": "选出正确的字：冬天，山顶上盖着一层___洁的白雪。",
+        "options": [
+          "怪",
+          "经",
+          "圣"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx41",
+        "lesson": 10,
+        "sentence": "选出正确的字：春天到了，小草悄悄地___出了嫩芽。",
+        "options": [
+          "明",
+          "萌",
+          "盟"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx42",
+        "lesson": 10,
+        "sentence": "选出正确的字：这件事安排得很___当，大家都放心。",
+        "options": [
+          "受",
+          "爱",
+          "妥"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx43",
+        "lesson": 10,
+        "sentence": "选出正确的字：他把画___慢慢展开，同学们都围过来看。",
+        "options": [
+          "抽",
+          "轴",
+          "袖"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx44",
+        "lesson": 10,
+        "sentence": "选出正确的字：山顶上有一座古老的楼___，一共三层。",
+        "options": [
+          "格",
+          "阁",
+          "搁"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx45",
+        "lesson": 10,
+        "sentence": "选出正确的字：老师耐心地___养我们爱读书的好习惯。",
+        "options": [
+          "陪",
+          "赔",
+          "培"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx46",
+        "lesson": 10,
+        "sentence": "选出正确的字：这条线段长五___米，用直尺量一量就知道。",
+        "options": [
+          "理",
+          "里",
+          "厘"
+        ],
+        "answerIndex": 2
       }
     ]
   },

@@ -199,6 +199,48 @@
         "char": "强",
         "pinyin": "qiáng",
         "lesson": 13
+      },
+      {
+        "id": "cz13-申",
+        "char": "申",
+        "pinyin": "shēn",
+        "lesson": 13
+      },
+      {
+        "id": "cz13-介",
+        "char": "介",
+        "pinyin": "jiè",
+        "lesson": 13
+      },
+      {
+        "id": "cz13-绍",
+        "char": "绍",
+        "pinyin": "shào",
+        "lesson": 13
+      },
+      {
+        "id": "cz13-宗",
+        "char": "宗",
+        "pinyin": "zōng",
+        "lesson": 13
+      },
+      {
+        "id": "cz13-旨",
+        "char": "旨",
+        "pinyin": "zhǐ",
+        "lesson": 13
+      },
+      {
+        "id": "cz13-占",
+        "char": "占",
+        "pinyin": "zhàn",
+        "lesson": 13
+      },
+      {
+        "id": "cz13-乏",
+        "char": "乏",
+        "pinyin": "fá",
+        "lesson": 13
       }
     ]
   },
@@ -989,6 +1031,83 @@
           "弓"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "sfx43",
+        "lesson": 13,
+        "sentence": "选出正确的字：想参加比赛的同学，可以向老师___请报名。",
+        "options": [
+          "由",
+          "申",
+          "电"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx44",
+        "lesson": 13,
+        "sentence": "选出正确的字：请允许我来向大家___绍一位新朋友。",
+        "options": [
+          "个",
+          "今",
+          "介"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx45",
+        "lesson": 13,
+        "sentence": "选出正确的字：___兴是浙江的一座古城，水乡风光很迷人。",
+        "options": [
+          "召",
+          "招",
+          "绍"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx46",
+        "lesson": 13,
+        "sentence": "选出正确的字：我们要继承祖___留下来的优良传统。",
+        "options": [
+          "棕",
+          "宗",
+          "踪"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx47",
+        "lesson": 13,
+        "sentence": "选出正确的字：老师请大家说说这篇短文的主___是什么。",
+        "options": [
+          "指",
+          "旨",
+          "脂"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx48",
+        "lesson": 13,
+        "sentence": "选出正确的字：他把座位让给了老奶奶，没有___着不放。",
+        "options": [
+          "站",
+          "占",
+          "粘"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx49",
+        "lesson": 13,
+        "sentence": "选出正确的字：连续走了一天的山路，大家都感到很疲___。",
+        "options": [
+          "泛",
+          "之",
+          "乏"
+        ],
+        "answerIndex": 2
       }
     ]
   },

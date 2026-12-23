@@ -65,6 +65,8 @@ void _checkUnit(String volumeDir, int n) {
     for (final l in (u['lessons'] as List).cast<Map<String, dynamic>>()) {
       lessonChars[l['lesson'] as int] = {
         ...((l['headerChars'] as List?) ?? const []).cast<String>(),
+        // 识字加油站字（语文园地，CH-98）：归入该单元末课，不是课文生字。
+        ...((l['gardenChars'] as List?) ?? const []).cast<String>(),
         ...((l['writeGrid'] as List?) ?? const []).cast<String>(),
         // 无 writeGrid 的课（如第 8 课）会写字取写字表归属（CH-95 write-chars）。
         ...(writeChars[l['lesson'].toString()] ?? '').split(''),
