@@ -161,7 +161,7 @@
   },
   {
    "simId": "ch06_density_application",
-   "pageKind": "static_note",
+   "pageKind": "ch06_density_application",
    "dataFile": "-",
    "placeholder": false,
    "hintKey": "ch06_density_application"
