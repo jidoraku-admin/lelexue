@@ -2340,6 +2340,51 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i917",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：下列哪种情况说明噪声对人的危害？"
+   },
+   "options": [
+    {
+     "text": "听轻柔的音乐入睡"
+    },
+    {
+     "text": "在建筑工地旁工作，总觉得烦躁、听不清"
+    },
+    {
+     "text": "在图书馆里安静地看书"
+    },
+    {
+     "text": "轻声哼歌很放松"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "噪声会干扰休息和工作，长期强噪声还会损伤听力。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 1 节 2.1.5（p.31）（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
