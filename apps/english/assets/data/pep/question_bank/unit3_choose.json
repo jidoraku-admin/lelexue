@@ -940,6 +940,162 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.ch025",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "做动物图画书 Project 时，一页可以怎么做？"
+   },
+   "options": [
+    {
+     "text": "一页画一只动物，再写一句话"
+    },
+    {
+     "text": "一页只写数字"
+    },
+    {
+     "text": "一页画很多房子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "图画书一页画一只动物，下面写一句话，如 It's a tiger."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 学页 u3-d（EN-T-335 U3 p34–35，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.ch026",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "介绍图画书里的动物，同学问 What's this?，你可以答？"
+   },
+   "options": [
+    {
+     "text": "It's a monkey."
+    },
+    {
+     "text": "Fine, thank you."
+    },
+    {
+     "text": "Come in."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问 What's this? 答 It's a ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 学页 u3-d（EN-T-335 U3 p34–35，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.ch027",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Self-check 里，下面哪一句是要检查自己会不会问的？"
+   },
+   "options": [
+    {
+     "text": "Do you have a pet?"
+    },
+    {
+     "text": "How do you do?"
+    },
+    {
+     "text": "This is my mum."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Self-check 要检查：我会问 What's this? 和 Do you have a pet? 吗？"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 学页 u3-d（EN-T-335 U3 p34–35，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.ch028",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Self-check 是做什么的？"
+   },
+   "options": [
+    {
+     "text": "比谁跑得快"
+    },
+    {
+     "text": "检查自己有没有学会本单元"
+    },
+    {
+     "text": "给别人打分"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Self-check 是自己检查学会了没有，会的就画星。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 学页 u3-d（EN-T-335 U3 p34–35，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
   }
  ]
 }

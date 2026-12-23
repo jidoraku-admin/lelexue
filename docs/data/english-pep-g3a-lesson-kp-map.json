@@ -1272,9 +1272,25 @@
         "图画书",
         "Self-check"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "图画书": [
+         "u3-d"
+        ],
+        "Self-check": [
+         "u3-d"
+        ]
+       },
+       "practice": {
+        "图画书": [
+         "english.g3.pep.u03.ch025",
+         "english.g3.pep.u03.ch026"
+        ],
+        "Self-check": [
+         "english.g3.pep.u03.ch027",
+         "english.g3.pep.u03.ch028"
+        ]
+       },
+       "status": "covered"
       }
      ]
     },
