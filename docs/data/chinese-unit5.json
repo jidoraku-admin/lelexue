@@ -317,7 +317,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 5 单元生字组成的词。 CH-98：另补第 5 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 5 单元生字组成的词。 CH-98：另补第 5 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补第 14、15 课词语表词选词填空 38 题（sfw100 起），使第 14、15 课词语表词每词至少 2 道练。",
     "questions": [
       {
         "id": "sf1",
@@ -582,6 +582,424 @@
           "欠"
         ],
         "answerIndex": 2
+      },
+      {
+        "id": "sfw100",
+        "lesson": 14,
+        "sentence": "我放学晚了，___在门口等我，还给我披上外衣。",
+        "options": [
+          "母亲",
+          "船夫",
+          "羽毛"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw101",
+        "lesson": 14,
+        "sentence": "小明的___总是把家里收拾得干干净净。",
+        "options": [
+          "翠鸟",
+          "母亲",
+          "静悄悄"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw102",
+        "lesson": 14,
+        "sentence": "节日那天，我去看望住在乡下的___。",
+        "options": [
+          "捕鱼",
+          "翠绿",
+          "外祖父"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw103",
+        "lesson": 14,
+        "sentence": "___的白胡子被风吹得一飘一飘的，笑起来很慈祥。",
+        "options": [
+          "外祖父",
+          "羽毛",
+          "船夫"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw104",
+        "lesson": 14,
+        "sentence": "渡口的___撑着小船，把我们送到了对岸。",
+        "options": [
+          "母亲",
+          "船夫",
+          "翠绿"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw105",
+        "lesson": 14,
+        "sentence": "河面上的___一边划桨，一边哼着小调。",
+        "options": [
+          "翠鸟",
+          "羽毛",
+          "船夫"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw106",
+        "lesson": 14,
+        "sentence": "鸟儿的___又轻又软，落在地上也没有声音。",
+        "options": [
+          "羽毛",
+          "捕鱼",
+          "外祖父"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw107",
+        "lesson": 14,
+        "sentence": "小鸭子的___被雨水打湿了，一抖就掉下水珠。",
+        "options": [
+          "静悄悄",
+          "羽毛",
+          "母亲"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw108",
+        "lesson": 14,
+        "sentence": "夏天，柳树的叶子一片___，看着心里很舒服。",
+        "options": [
+          "羽毛",
+          "捕鱼",
+          "翠绿"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw109",
+        "lesson": 14,
+        "sentence": "春天到了，田野里的麦苗___一片。",
+        "options": [
+          "翠绿",
+          "船夫",
+          "静悄悄"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw110",
+        "lesson": 14,
+        "sentence": "同学们都在午睡，教室里___的，一点声音也没有。",
+        "options": [
+          "翠绿",
+          "静悄悄",
+          "母亲"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw111",
+        "lesson": 14,
+        "sentence": "夜深了，小路上___的，连脚步声都听得见。",
+        "options": [
+          "外祖父",
+          "翠鸟",
+          "静悄悄"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw112",
+        "lesson": 14,
+        "sentence": "一只___停在树枝上，盯着水里的小鱼。",
+        "options": [
+          "翠鸟",
+          "捕鱼",
+          "船夫"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw113",
+        "lesson": 14,
+        "sentence": "溪边飞来一只羽毛漂亮的___，转眼又不见了。",
+        "options": [
+          "翠绿",
+          "翠鸟",
+          "母亲"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw114",
+        "lesson": 14,
+        "sentence": "渔民每天清晨出海___，傍晚才回来。",
+        "options": [
+          "翠鸟",
+          "羽毛",
+          "捕鱼"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw115",
+        "lesson": 14,
+        "sentence": "爷爷带着鱼竿去河边，不是为了玩，而是想___。",
+        "options": [
+          "捕鱼",
+          "静悄悄",
+          "外祖父"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw116",
+        "lesson": 15,
+        "sentence": "孩子们在___上追逐嬉戏，笑声传得很远。",
+        "options": [
+          "钓鱼",
+          "草地",
+          "观察"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw117",
+        "lesson": 15,
+        "sentence": "雨后的___湿漉漉的，踩上去软软的。",
+        "options": [
+          "喜爱",
+          "盛开",
+          "草地"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw118",
+        "lesson": 15,
+        "sentence": "风一吹，___的白色绒毛飘到了空中。",
+        "options": [
+          "蒲公英",
+          "草地",
+          "张开"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw119",
+        "lesson": 15,
+        "sentence": "小路边长着一丛___，轻轻一吹，种子就飞走了。",
+        "options": [
+          "玩耍",
+          "蒲公英",
+          "使劲"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw120",
+        "lesson": 15,
+        "sentence": "春天一到，院子里的桃花竞相___。",
+        "options": [
+          "合拢",
+          "喜爱",
+          "盛开"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw121",
+        "lesson": 15,
+        "sentence": "公园里的菊花___，引来许多人拍照。",
+        "options": [
+          "盛开",
+          "钓鱼",
+          "草地"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw122",
+        "lesson": 15,
+        "sentence": "放学后，弟弟和小伙伴在院子里___。",
+        "options": [
+          "观察",
+          "玩耍",
+          "张开"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw123",
+        "lesson": 15,
+        "sentence": "小狗在草地上欢快地___，一会儿跑一会儿跳。",
+        "options": [
+          "盛开",
+          "合拢",
+          "玩耍"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw124",
+        "lesson": 15,
+        "sentence": "老师问得很认真，他也___地回答，没有一点笑意。",
+        "options": [
+          "一本正经",
+          "使劲",
+          "喜爱"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw125",
+        "lesson": 15,
+        "sentence": "他明明在开玩笑，却___地板着脸。",
+        "options": [
+          "钓鱼",
+          "一本正经",
+          "玩耍"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw126",
+        "lesson": 15,
+        "sentence": "我___推了一下，沉重的木门终于开了。",
+        "options": [
+          "张开",
+          "观察",
+          "使劲"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw127",
+        "lesson": 15,
+        "sentence": "妈妈___拧瓶盖，可瓶盖还是纹丝不动。",
+        "options": [
+          "使劲",
+          "一本正经",
+          "蒲公英"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw128",
+        "lesson": 15,
+        "sentence": "周末，爸爸带我到湖边___，我钓到了两条小鱼。",
+        "options": [
+          "玩耍",
+          "钓鱼",
+          "草地"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw129",
+        "lesson": 15,
+        "sentence": "他坐在河边安静地___，鱼竿一动就赶紧提起。",
+        "options": [
+          "盛开",
+          "合拢",
+          "钓鱼"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw130",
+        "lesson": 15,
+        "sentence": "科学课上，我们用放大镜___小虫子的样子。",
+        "options": [
+          "观察",
+          "喜爱",
+          "使劲"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw131",
+        "lesson": 15,
+        "sentence": "他每天___天上的云，还把变化记在本子上。",
+        "options": [
+          "钓鱼",
+          "观察",
+          "张开"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw132",
+        "lesson": 15,
+        "sentence": "到了晚上，含羞草的叶子会慢慢___。",
+        "options": [
+          "张开",
+          "盛开",
+          "合拢"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw133",
+        "lesson": 15,
+        "sentence": "天黑了，花瓣一片片___，好像要睡觉了。",
+        "options": [
+          "合拢",
+          "观察",
+          "玩耍"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw134",
+        "lesson": 15,
+        "sentence": "小鸟___翅膀，向蓝天飞去。",
+        "options": [
+          "合拢",
+          "张开",
+          "钓鱼"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw135",
+        "lesson": 15,
+        "sentence": "医生让我把嘴巴___，检查一下喉咙。",
+        "options": [
+          "喜爱",
+          "草地",
+          "张开"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw136",
+        "lesson": 15,
+        "sentence": "我最___的玩具是爷爷亲手做的小木马。",
+        "options": [
+          "喜爱",
+          "一本正经",
+          "使劲"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw137",
+        "lesson": 15,
+        "sentence": "孩子们都很___这只温顺的小白兔。",
+        "options": [
+          "合拢",
+          "喜爱",
+          "观察"
+        ],
+        "answerIndex": 1
       }
     ]
   },
