@@ -68,7 +68,9 @@ void main() {
   group('格式错误时报出具体字段', () {
     test('正确格式可以解析', () {
       final level = _loader.parseLevel(_level());
-      expect(level.questions.single.correctIndex, 1);
+      final q = level.questions.single;
+      expect(q.options.toSet(), {'甲', '乙'});
+      expect(q.options[q.correctIndex], '乙'); // 选项洗牌后按文字核对
       expect(level.wrongFeedback, '再想想');
     });
 
@@ -116,8 +118,9 @@ void main() {
       expect(find.byType(ChoiceLevelPage), findsOneWidget);
       expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
 
-      // 第一题标准答案为下标 1（见 assets/pep/g8a/data/ch02-sound-concept.json）。
-      await tester.tap(find.byKey(const Key('choice-option-1')));
+      // 选项按题 id 洗牌（PH-IN-62），点正确选项的当前下标。
+      await tester.tap(
+          find.byKey(Key('choice-option-${level.questions.first.correctIndex}')));
       await tester.pump();
       expect(find.textContaining('回答正确'), findsOneWidget);
     });
@@ -125,11 +128,12 @@ void main() {
     testWidgets('选错给出追问，且只能作答一次', (tester) async {
       final level = _loader.parseLevel(_level());
       await tester.pumpWidget(MaterialApp(home: ChoiceLevelPage(lampTexts: testLampTexts, level: level)));
-      await tester.tap(find.byKey(const Key('choice-option-0')));
+      final wrong = 1 - level.questions.single.correctIndex;
+      await tester.tap(find.byKey(Key('choice-option-$wrong')));
       await tester.pump();
       expect(find.text('再想想'), findsOneWidget);
 
-      await tester.tap(find.byKey(const Key('choice-option-1')),
+      await tester.tap(find.byKey(Key('choice-option-${1 - wrong}')),
           warnIfMissed: false);
       await tester.pump();
       expect(find.text('对'), findsNothing);
