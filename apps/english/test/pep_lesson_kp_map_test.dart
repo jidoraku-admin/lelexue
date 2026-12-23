@@ -16,7 +16,6 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   // 待补缺口（单元.板块.知识点）。补齐后从这里删除。
   const knownGaps = <String>{
-    'en.g3a.u01.a.listen-do',
     'en.g3a.u01.a.listen-do-cmds',
     'en.g3a.u02.a.family-words-a',
     'en.g3a.u02.b.is-this-your',
