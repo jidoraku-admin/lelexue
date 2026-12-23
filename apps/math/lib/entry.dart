@@ -28,6 +28,7 @@ import 'build/fraction_page.dart';
 import 'build/geometry_page.dart';
 import 'build/length_page.dart';
 import 'build/net_page.dart';
+import 'build/pairing_page.dart';
 import 'build/measure_page.dart';
 import 'build/ruler_page.dart';
 import 'layout/math_layout.dart';
@@ -442,6 +443,8 @@ class _MathEntryState extends State<MathEntry> {
         return step('fraction');
       case LessonStepKind.fractionOps:
         return step('fractionOps');
+      case LessonStepKind.pairing:
+        return step('pairing');
       case LessonStepKind.placeValue:
         return step('placeValue');
     }
@@ -524,6 +527,11 @@ class _MathEntryState extends State<MathEntry> {
         );
       case LessonStepKind.fractionOps:
         body = FractionOpsPracticeLoader(
+          loadSource: src,
+          onMasteryDrafts: _onMasteryDrafts,
+        );
+      case LessonStepKind.pairing:
+        body = PairingPracticeLoader(
           loadSource: src,
           onMasteryDrafts: _onMasteryDrafts,
         );
