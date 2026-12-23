@@ -168,8 +168,8 @@
   },
   {
    "simId": "ch06_density_observation",
-   "pageKind": "static_note",
-   "dataFile": "-",
+   "pageKind": "ch06_density",
+   "dataFile": "ch06-observation-density.json",
    "placeholder": false,
    "hintKey": "ch06_density_observation"
   }
