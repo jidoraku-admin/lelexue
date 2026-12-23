@@ -6,8 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 // C-IN-35 讲解数据校验：三问齐全、模板明确、片名占位、无原文搬运痕迹。
 void main() {
   final root = Directory('assets/rj/g9a/learn');
-  final data = jsonDecode(File('${root.path}/explain_scripts.json').readAsStringSync())
-      as Map<String, dynamic>;
+  final data = jsonDecode(
+    File('${root.path}/explain_scripts.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final lessons = (data['lessons'] as List).cast<Map<String, dynamic>>();
 
   test('每课三问齐全且标明模板', () {
@@ -15,7 +16,11 @@ void main() {
     for (final l in lessons) {
       final s = l['script'] as Map<String, dynamic>;
       for (final k in ['what', 'why', 'demo']) {
-        expect((s[k] as String).trim(), isNotEmpty, reason: '${l['lessonId']} $k');
+        expect(
+          (s[k] as String).trim(),
+          isNotEmpty,
+          reason: '${l['lessonId']} $k',
+        );
       }
       expect((l['template'] as String).trim(), isNotEmpty);
       expect(['clip', 'demo', 'existing'], contains(l['mode']));
