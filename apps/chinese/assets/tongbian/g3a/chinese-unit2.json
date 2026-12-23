@@ -1367,6 +1367,182 @@
           "匊"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr32",
+        "lesson": 4,
+        "sentence": "这对双胞胎长得很___像。",
+        "options": [
+          "相",
+          "想",
+          "箱"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr33",
+        "lesson": 4,
+        "sentence": "冬天到了，北风带来阵阵___意。",
+        "options": [
+          "寒",
+          "塞",
+          "赛"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr34",
+        "lesson": 4,
+        "sentence": "我们沿着山间小___往上走。",
+        "options": [
+          "径",
+          "经",
+          "茎"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr35",
+        "lesson": 4,
+        "sentence": "清晨，草叶上结了一层白___。",
+        "options": [
+          "霜",
+          "箱",
+          "想"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr36",
+        "lesson": 4,
+        "sentence": "秋天到了，树叶一片片飘___。",
+        "options": [
+          "落",
+          "洛",
+          "络"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr37",
+        "lesson": 5,
+        "sentence": "他读课文的声音清晰而___。",
+        "options": [
+          "朗",
+          "郎",
+          "浪"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr38",
+        "lesson": 5,
+        "sentence": "老师把作业的答___写在黑板上。",
+        "options": [
+          "案",
+          "按",
+          "桉"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr39",
+        "lesson": 5,
+        "sentence": "同学们的美术作品在走廊里___出。",
+        "options": [
+          "展",
+          "辗",
+          "振"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr40",
+        "lesson": 5,
+        "sentence": "比赛开始前，裁判先讲清楚___矩。",
+        "options": [
+          "规",
+          "现",
+          "视"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr41",
+        "lesson": 5,
+        "sentence": "做事要讲原___，不能随意改变。",
+        "options": [
+          "则",
+          "侧",
+          "测"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr42",
+        "lesson": 5,
+        "sentence": "房间里东西放得很___，得好好收拾。",
+        "options": [
+          "乱",
+          "舌",
+          "乳"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr43",
+        "lesson": 6,
+        "sentence": "夏天喝一杯___茶最解渴。",
+        "options": [
+          "凉",
+          "晾",
+          "谅"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr44",
+        "lesson": 6,
+        "sentence": "春天，___花开满了枝头。",
+        "options": [
+          "杏",
+          "否",
+          "吞"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr45",
+        "lesson": 6,
+        "sentence": "两队队员在球场上激烈___夺。",
+        "options": [
+          "争",
+          "净",
+          "挣"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr46",
+        "lesson": 6,
+        "sentence": "工人叔叔正在路边___一条水沟。",
+        "options": [
+          "挖",
+          "洼",
+          "蛙"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr47",
+        "lesson": 6,
+        "sentence": "妈妈用___炒了一盘青菜。",
+        "options": [
+          "油",
+          "由",
+          "袖"
+        ],
+        "answerIndex": 0
       }
     ]
   },

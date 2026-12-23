@@ -14,13 +14,13 @@ const _words = [
   'uncle', 'aunt', 'cousin', //
   'smile', 'listen', 'say', 'share', 'help', //
   'leg', 'pig', 'baby', 'tree', 'egg', 'hat', 'kite', //
-  'pencil', 'eraser', //
-  'pen', 'ruler', 'ball', 'bus', //
+  // pencil、eraser 已按 EN-T-329 删除
+  'pen', 'ruler', 'bus', //
   'face', 'hair', 'nose', 'apple', 'banana', 'orange', 'grape', //
   'water', 'cake', //
-  'flower', 'grass', 'leaf', 'seed', 'red', 'yellow', 'blue', 'green', //
+  'flower', 'grass', 'red', 'yellow', 'blue', 'green', //
   'one', 'two', 'three', 'four', 'five', //
-  'boy', 'girl', 'big', 'small', 'tall', 'long', 'short', //
+  'boy', 'girl', 'big', 'small', 'tall', 'long', //
   //
   'purple', 'white', 'black', 'pink', 'brown', //
   'head', 'foot', 'duck', 'bear', 'mouse', //
@@ -36,7 +36,7 @@ const _words = [
   'thank_you', 'look', 'yes', 'no', //
   'good', 'bad', 'new', 'nice', 'like', 'want', 'name', //
   'tomorrow', //
-  'hi', 'bye', 'he', 'they', 'you', 'find', 'use', 'my', 'have', //
+  'hi', 'bye', 'he', 'they', 'you', 'use', 'my', 'have', //
   'i', 'your', 'his', 'her', 'this', 'can', 'need', 'some', 'too', 'what', //
   'am', 'is', 'it', 'a', 'and', 'ok', 'or', 'are', 'but', //
   'grandma', 'grandpa', 'me', 'that', 'family', //
