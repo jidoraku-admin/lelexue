@@ -142,6 +142,9 @@
           "opening": "视视：把学过的运算顺序再理一理吧！"
         }
       ],
+      "stepFiles": {
+        "expr": "assets/pep/g3a/data/math-g3-unit02-expr-items.json"
+      },
       "learnFile": "assets/pep/g3a/learn/unit02.json"
     },
     {

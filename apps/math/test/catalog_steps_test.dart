@@ -24,6 +24,7 @@ void main() {
       'length',
       'ruler',
       'measure',
+      'expr',
       'angle',
       'fraction',
       'placeValue',
@@ -37,11 +38,11 @@ void main() {
   });
 
   test('目录里没有声明的步骤、挑战与开岛动画，单元就没有', () {
-    final u2 = catalog.units.firstWhere((u) => u.unitNo == 2);
-    expect(u2.stepFiles, isEmpty);
-    expect(u2.hasChallenge, isFalse);
-    expect(u2.intro, isNull);
-    expect(u2.viewpointConcepts, isFalse);
+    final u7 = catalog.units.firstWhere((u) => u.unitNo == 7);
+    expect(u7.stepFiles, isEmpty);
+    expect(u7.hasChallenge, isFalse);
+    expect(u7.intro, isNull);
+    expect(u7.viewpointConcepts, isFalse);
   });
 
   test('三上快照：第 1 单元不再有搭建与遮挡（MA-69），长度第 3，角度第 5，分数第 6', () {
@@ -55,6 +56,7 @@ void main() {
     expect(having('length'), {3});
     expect(having('ruler'), {3}); // MA-72：刻度尺量一量接入第 3 单元
     expect(having('measure'), {3}); // MA-72：天平称一称接入第 3 单元
+    expect(having('expr'), {2}); // MA-72：运算顺序排一排接入第 2 单元
     expect(having('angle'), {5});
     expect(having('fraction'), {6});
     expect(having('placeValue'), {4});

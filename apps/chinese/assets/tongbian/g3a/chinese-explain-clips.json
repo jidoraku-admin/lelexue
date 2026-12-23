@@ -4,7 +4,8 @@
  "authored_by": "ai",
  "templates": [
   "explain-short/read-and-imagine",
-  "explain-short/find-answer-sentence"
+  "explain-short/find-answer-sentence",
+  "explain-short/after-class-points"
  ],
  "clips": [
   {
@@ -1125,6 +1126,280 @@
    "characters": [
     "xiaoya",
     "daqing-yeye"
+   ]
+  },
+  {
+   "id": "ch.explain.u1.D",
+   "kind": "D",
+   "knowledgePoint": "课后题要点（第1单元：朗读想画面、说学校与场景、读记词语）",
+   "unit": 1,
+   "lessonIds": [
+    "u1-l1",
+    "u1-l2",
+    "u1-l3"
+   ],
+   "template": "explain-short/after-class-points",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文想画面，画出新鲜词句并交流；说说学校的特别之处，选一个场景介绍自己的学校；按四组读记词语。",
+    "why": "知道课后题要我们做什么，才能有方法地读、说、写、背。",
+    "demo": "逐条出示课后题要求→小芽示范一条做法→学生照做一遍；一条一页，与学页要点卡同源。"
+   },
+   "scriptSummary": "第1单元课后题读/说/背/写类要点提要；只写题目要求与方法，不放课文原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u1_D.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u1_D.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：课后题要我们做三件事。",
+    "第一，朗读时想画面，把让你觉得新鲜的词句画下来，和同学说说好在哪里。",
+    "第二，说一说学校有什么特别，再选一个场景，介绍你自己的学校。",
+    "第三，把词语分组读一读、记一记。做完这三件，本单元的课后题就都有数了！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u2.D",
+   "kind": "D",
+   "knowledgePoint": "课后题要点（第2单元：朗读想象、体会加点词、仿写、背诵、资料袋）",
+   "unit": 2,
+   "lessonIds": [
+    "u2-l4",
+    "u2-l5",
+    "u2-l6",
+    "u2-l7"
+   ],
+   "template": "explain-short/after-class-points",
+   "status": "script-ready",
+   "three": {
+    "what": "朗读并想象画面；结合句子体会加点词；照样子仿写句子；背诵指定段落；读资料袋了解作者。",
+    "why": "知道课后题要我们做什么，才能有方法地读、说、写、背。",
+    "demo": "逐条出示课后题要求→小芽示范一条做法→学生照做一遍；一条一页，与学页要点卡同源。"
+   },
+   "scriptSummary": "第2单元课后题读/说/背/写类要点提要；只写题目要求与方法，不放课文原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u2_D.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u2_D.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：这个单元的课后题有读、有说、有写、有背。",
+    "读：朗读并想象，再读读加点的词，想想它们好在哪里。",
+    "写：照着课后题给的句式，换上自己的内容仿写一句。",
+    "背：先分清层次，再一句一句背；资料袋读一读，了解作者。"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u3.D",
+   "kind": "D",
+   "knowledgePoint": "课后题要点（第3单元：默读说事、说印象、猜内容、选书读给同学听）",
+   "unit": 3,
+   "lessonIds": [
+    "u3-l8",
+    "u3-l9",
+    "u3-l10"
+   ],
+   "template": "explain-short/after-class-points",
+   "status": "script-ready",
+   "three": {
+    "what": "默读后说主要内容并谈看法；说对课文的印象；读标题猜内容；选书读给同学并在停顿处让对方猜。",
+    "why": "知道课后题要我们做什么，才能有方法地读、说、写、背。",
+    "demo": "逐条出示课后题要求→小芽示范一条做法→学生照做一遍；一条一页，与学页要点卡同源。"
+   },
+   "scriptSummary": "第3单元课后题读/说/背/写类要点提要；只写题目要求与方法，不放课文原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u3_D.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u3_D.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：本单元的课后题多是说一说。",
+    "默读完，用一两句话说清讲了什么事，再说说你的看法。",
+    "读标题、看书名，先猜猜里面会写什么；再选一本书读给同学听。",
+    "读到关键处停一停，让同学猜接下来会发生什么！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u4.D",
+   "kind": "D",
+   "knowledgePoint": "课后题要点（第4单元：朗读想象、分角色读、说故事、说看法）",
+   "unit": 4,
+   "lessonIds": [
+    "u4-l11",
+    "u4-l12",
+    "u4-l13"
+   ],
+   "template": "explain-short/after-class-points",
+   "status": "script-ready",
+   "three": {
+    "what": "朗读并说故事里的想象；分角色朗读读出语气；按路线讲故事；默读后说讲了什么事，谈对人物的看法。",
+    "why": "知道课后题要我们做什么，才能有方法地读、说、写、背。",
+    "demo": "逐条出示课后题要求→小芽示范一条做法→学生照做一遍；一条一页，与学页要点卡同源。"
+   },
+   "scriptSummary": "第4单元课后题读/说/背/写类要点提要；只写题目要求与方法，不放课文原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u4_D.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u4_D.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：童话单元的课后题，要读出想象，说出看法。",
+    "分角色读时，想一想这个人物此时的心情，语气就出来了。",
+    "讲故事时，按路线或事情的顺序，一步一步说。",
+    "说看法别忘了理由：喜欢或不喜欢，是从哪里看出来的。"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u5.D",
+   "kind": "D",
+   "knowledgePoint": "课后题要点（第5单元：朗读想象、补写段落、交流变化）",
+   "unit": 5,
+   "lessonIds": [
+    "u5-l14",
+    "u5-l15"
+   ],
+   "template": "explain-short/after-class-points",
+   "status": "script-ready",
+   "three": {
+    "what": "朗读并想象画面；根据课文补充一段，说说变化及原因；交流留意到的事物变化。",
+    "why": "知道课后题要我们做什么，才能有方法地读、说、写、背。",
+    "demo": "逐条出示课后题要求→小芽示范一条做法→学生照做一遍；一条一页，与学页要点卡同源。"
+   },
+   "scriptSummary": "第5单元课后题读/说/背/写类要点提要；只写题目要求与方法，不放课文原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u5_D.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u5_D.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：本单元要留心观察。",
+    "读的时候想画面，看看事物怎么变。",
+    "补充段落时，先想清楚什么时候、有什么变化、为什么变。",
+    "最后说一说你身边留意到的变化吧！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u6.D",
+   "kind": "D",
+   "knowledgePoint": "课后题要点（第6单元：找关键句、介绍、小练笔、抄写好句）",
+   "unit": 6,
+   "lessonIds": [
+    "u6-l16",
+    "u6-l17",
+    "u6-l18",
+    "u6-l19"
+   ],
+   "template": "explain-short/after-class-points",
+   "status": "script-ready",
+   "three": {
+    "what": "默读找出段落关键语句；选喜欢的部分向别人介绍；围绕一个意思写几句；画出好句抄写交流。",
+    "why": "知道课后题要我们做什么，才能有方法地读、说、写、背。",
+    "demo": "逐条出示课后题要求→小芽示范一条做法→学生照做一遍；一条一页，与学页要点卡同源。"
+   },
+   "scriptSummary": "第6单元课后题读/说/背/写类要点提要；只写题目要求与方法，不放课文原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u6_D.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u6_D.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：先学找关键句：一段话里，帮助我们理解的那句重要的话。",
+    "介绍时，选你最喜欢的部分，说清它美在哪里、有什么特别。",
+    "小练笔，围绕一个意思，写上几句。",
+    "读到写得好的句子，画下来，抄一抄，再和同学交流。"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u7.D",
+   "kind": "D",
+   "knowledgePoint": "课后题要点（第7单元：朗读背诵、体会声音、读词语、说乐趣）",
+   "unit": 7,
+   "lessonIds": [
+    "u7-l20",
+    "u7-l21",
+    "u7-l22"
+   ],
+   "template": "explain-short/after-class-points",
+   "status": "script-ready",
+   "three": {
+    "what": "朗读体会声音之美并背诵指定段落；填一填写了哪些声音；读描写声音的词语；说写了哪些好玩的东西。",
+    "why": "知道课后题要我们做什么，才能有方法地读、说、写、背。",
+    "demo": "逐条出示课后题要求→小芽示范一条做法→学生照做一遍；一条一页，与学页要点卡同源。"
+   },
+   "scriptSummary": "第7单元课后题读/说/背/写类要点提要；只写题目要求与方法，不放课文原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u7_D.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u7_D.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：这个单元，用耳朵去读。",
+    "读出声音的美，再背一背指定的段落。",
+    "填一填，说一说课文写了哪些声音、哪些好玩的东西。",
+    "读到喜欢的词句，积累下来，还能用到自己的话里！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u8.D",
+   "kind": "D",
+   "knowledgePoint": "课后题要点（第8单元：默读找答案、借注释讲故事、背诵、体会品质）",
+   "unit": 8,
+   "lessonIds": [
+    "u8-l23",
+    "u8-l24",
+    "u8-l25",
+    "u8-l26"
+   ],
+   "template": "explain-short/after-class-points",
+   "status": "script-ready",
+   "three": {
+    "what": "带着问题默读；借助注释用自己的话讲故事并背诵；找关键语句体会人物品质；联系生活谈理解。",
+    "why": "知道课后题要我们做什么，才能有方法地读、说、写、背。",
+    "demo": "逐条出示课后题要求→小芽示范一条做法→学生照做一遍；一条一页，与学页要点卡同源。"
+   },
+   "scriptSummary": "第8单元课后题读/说/背/写类要点提要；只写题目要求与方法，不放课文原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u8_D.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u8_D.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：最后一个单元，做题要有根据。",
+    "默读时带着问题，边读边找答案；读文言文，借助注释，用自己的话讲故事。",
+    "体会人物品质，要找到动作和语言的句子，再说说你的理解。",
+    "还可以联系生活想一想：这句话对我有什么启发。"
+   ],
+   "characters": [
+    "xiaoya"
    ]
   }
  ],
