@@ -23,6 +23,7 @@ void main() {
       'net',
       'length',
       'ruler',
+      'measure',
       'angle',
       'fraction',
       'placeValue',
@@ -53,6 +54,7 @@ void main() {
     expect(having('net'), {1});
     expect(having('length'), {3});
     expect(having('ruler'), {3}); // MA-72：刻度尺量一量接入第 3 单元
+    expect(having('measure'), {3}); // MA-72：天平称一称接入第 3 单元
     expect(having('angle'), {5});
     expect(having('fraction'), {6});
     expect(having('placeValue'), {4});
