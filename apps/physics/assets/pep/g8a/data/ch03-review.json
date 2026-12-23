@@ -3240,6 +3240,96 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i910",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：想改进厨房煮粥时溢锅的做法，下列建议哪个合理？"
+   },
+   "options": [
+    {
+     "text": "沸腾后改用小火，保持微沸"
+    },
+    {
+     "text": "一直用大火"
+    },
+    {
+     "text": "不停地加冷水"
+    },
+    {
+     "text": "盖紧锅盖加大火"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "水沸腾后温度不再升高，改小火同样保持沸腾，更省燃料也不易溢锅。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 5 节 3.5.4（p.83）（概括，不入库原文）。PH-IN-59 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i911",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：提出改进建议后，下一步应该怎么做才科学？"
+   },
+   "options": [
+    {
+     "text": "直接认定有效"
+    },
+    {
+     "text": "动手实施并检验效果"
+    },
+    {
+     "text": "不再讨论"
+    },
+    {
+     "text": "只靠想象"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "提出改进建议后要实施检验，再展示交流结果。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 5 节 3.5.4（p.83）（概括，不入库原文）。PH-IN-59 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
