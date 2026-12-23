@@ -186,10 +186,7 @@ class _CharCardViewState extends State<CharCardView>
             ),
           Wrap(
             children: [
-              _chip(
-                '部首：${c.radical} ${c.radicalName}'.trim(),
-                const ValueKey('char-card-radical'),
-              ),
+              // CH-94：教材没有部首讲法，字卡不再显示「部首」标签（数据字段保留）。
               _chip(
                 '笔画：${c.strokeCount} 画',
                 const ValueKey('char-card-strokecount'),
