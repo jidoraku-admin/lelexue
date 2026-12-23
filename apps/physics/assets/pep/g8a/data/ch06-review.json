@@ -1440,6 +1440,96 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i857",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "一般物质受热体积变大、质量不变，温度升高后它的密度会怎样变化？"
+   },
+   "options": [
+    {
+     "text": "变小"
+    },
+    {
+     "text": "变大"
+    },
+    {
+     "text": "不变"
+    },
+    {
+     "text": "先变大后变小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "质量不变而体积变大，由 ρ = m / V 知密度变小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第2节拓展点 6.2.7（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i858",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "水在 4 ℃ 时密度最大。冬天水管里的水结成冰后，水管可能被冻裂，主要原因是什么？"
+   },
+   "options": [
+    {
+     "text": "水结冰后体积变大"
+    },
+    {
+     "text": "水结冰后质量变大"
+    },
+    {
+     "text": "水结冰后密度变大"
+    },
+    {
+     "text": "水管本身变轻"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "水结冰后质量不变、密度变小，体积变大，把水管胀裂。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第2节拓展点 6.2.7（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
