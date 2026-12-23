@@ -211,7 +211,7 @@ class ChineseUnitData {
       ).map(rad).toList(),
       fallingQuestion: str(falling, 'question'),
       fallingGroups: groups,
-      reading: ReadingData.fromJson(reading),
+      reading: ReadingData.fromJson(reading, unit: unitNo),
       sentenceFills: _parseSentenceFills(json['stepSentenceFill']),
       transferFills: _parseSentenceFills(json['stepTransfer']),
     );

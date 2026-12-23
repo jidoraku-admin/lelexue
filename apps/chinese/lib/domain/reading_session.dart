@@ -34,7 +34,7 @@ class ReadingData {
   bool get supportsCircle => questions.every((q) => q.answerSentence != null);
 
   /// 字段缺失、类型不符或答案越界时抛出 FormatException。
-  factory ReadingData.fromJson(Map<String, dynamic> json) {
+  factory ReadingData.fromJson(Map<String, dynamic> json, {int? unit}) {
     final passage = json['passage'];
     if (passage is! String || passage.isEmpty) {
       throw const FormatException('缺少字段 passage');
@@ -67,7 +67,9 @@ class ReadingData {
         throw FormatException('题目 $id 的 answerSentence 不合法');
       }
       // CH-121：按题 id 固定洗牌，答案不再恒在第 1 项。
-      final sh = shuffleOptions(id, options.cast<String>(), answerIndex);
+      // CH-123：各单元题 id 都是 r1～r7，种子带单元号才不会洗出同一排列。
+      final seed = unit == null ? id : 'u$unit-$id';
+      final sh = shuffleOptions(seed, options.cast<String>(), answerIndex);
       return ReadingQuestion(
         answerSentence: sentence as int?,
         id: id,
