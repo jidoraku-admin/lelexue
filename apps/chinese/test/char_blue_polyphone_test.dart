@@ -22,6 +22,7 @@ void main() {
     '冲': 'chòng',
     '处': 'chǔ',
     '角': 'jué',
+    '吗': 'má', // 第 3 单元（第 10 课）
   };
 
   test('蓝色多音字字卡读音与教材一致', () {
@@ -55,18 +56,24 @@ void main() {
     expect(seen, expected.keys.toSet());
   });
 
-  test('字音配对里 骨、臂 与教材蓝字读法一致', () {
-    final want = {4: ('骨', 'gū'), 6: ('臂', 'bei')};
-    want.forEach((u, e) {
+  test('字音配对里 吗、骨、臂 与教材蓝字读法一致', () {
+    final want = [
+      (3, '吗', 'má'),
+      (4, '骨', 'gū'),
+      (4, '冲', 'chòng'),
+      (6, '臂', 'bei'),
+      (7, '哩', 'lī'),
+    ];
+    for (final (u, c, py) in want) {
       final d = jsonDecode(
         File('$testVolumeDir/chinese-unit$u.json').readAsStringSync(),
       );
       final pairs = (d['stepA_match']['pairs'] as List).cast<Map>();
-      final hit = pairs.where((p) => p['char'] == e.$1).toList();
-      expect(hit, isNotEmpty, reason: '${e.$1} 第 $u 单元配对');
+      final hit = pairs.where((p) => p['char'] == c).toList();
+      expect(hit, isNotEmpty, reason: '$c 第 $u 单元配对');
       for (final p in hit) {
-        expect(p['pinyin'], e.$2, reason: '${e.$1} 配对');
+        expect(p['pinyin'], py, reason: '$c 配对');
       }
-    });
+    }
   });
 }

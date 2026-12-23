@@ -125,8 +125,9 @@ void main() {
       final items = (e.value['afterClassItems'] as List)
           .cast<Map<String, dynamic>>();
       final tb = e.value['textbook'] as Map<String, dynamic>;
-      if ((tb['afterClass'] as String).isNotEmpty)
+      if ((tb['afterClass'] as String).isNotEmpty) {
         expect(items, isNotEmpty, reason: e.key);
+      }
       for (final it in items) {
         total++;
         expect(['covered', 'partial', 'missing'], contains(it['status']));
