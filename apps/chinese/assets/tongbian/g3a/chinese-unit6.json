@@ -636,7 +636,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 6 单元生字组成的词。 CH-98：另补第 6 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 6 单元生字组成的词。 CH-98：另补第 6 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补第 16、17 课词语表词选词填空 58 题（sfw100 起），使第 16、17 课词语表词每词至少 2 道练。",
     "questions": [
       {
         "id": "sf1",
@@ -1253,6 +1253,644 @@
           "角"
         ],
         "answerIndex": 2
+      },
+      {
+        "id": "sfw100",
+        "lesson": 16,
+        "sentence": "公园里的___四季不同，春天开满了花。",
+        "options": [
+          "风景",
+          "肥料",
+          "皮球"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw101",
+        "lesson": 16,
+        "sentence": "我们坐在山顶，欣赏着远处的___。",
+        "options": [
+          "事业",
+          "风景",
+          "肥料"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw102",
+        "lesson": 16,
+        "sentence": "她唱歌的声音十分___，大家听得入了迷。",
+        "options": [
+          "茂密",
+          "周身",
+          "优美"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw103",
+        "lesson": 16,
+        "sentence": "我们的家乡___丰富，有稻米、茶叶和水果。",
+        "options": [
+          "物产",
+          "条纹",
+          "皮球"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw104",
+        "lesson": 16,
+        "sentence": "老师带我们了解各地的___，认识了很多特产。",
+        "options": [
+          "肥料",
+          "物产",
+          "鹿角"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw105",
+        "lesson": 16,
+        "sentence": "公园里小路纵横___，一不小心就会走错。",
+        "options": [
+          "优美",
+          "茂密",
+          "交错"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw106",
+        "lesson": 16,
+        "sentence": "夜晚，车灯的光影在街上___，真好看。",
+        "options": [
+          "交错",
+          "发展",
+          "祖国"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw107",
+        "lesson": 16,
+        "sentence": "山脚下有许多坚硬的___，有的像小山一样大。",
+        "options": [
+          "皮球",
+          "岩石",
+          "肥料"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw108",
+        "lesson": 16,
+        "sentence": "梅花鹿头上长着一对漂亮的___。",
+        "options": [
+          "条纹",
+          "岩石",
+          "鹿角"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw109",
+        "lesson": 16,
+        "sentence": "博物馆里摆着一只大大的___，据说是很久以前留下的。",
+        "options": [
+          "鹿角",
+          "事业",
+          "物产"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw110",
+        "lesson": 16,
+        "sentence": "放学了，同学们___地走出校门。",
+        "options": [
+          "交错",
+          "成群结队",
+          "布满"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw111",
+        "lesson": 16,
+        "sentence": "秋天，大雁___地向南方飞去。",
+        "options": [
+          "优美",
+          "周身",
+          "成群结队"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw112",
+        "lesson": 16,
+        "sentence": "夜空中___了闪烁的星星。",
+        "options": [
+          "布满",
+          "发展",
+          "优美"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw113",
+        "lesson": 16,
+        "sentence": "雨后，草地上___了亮晶晶的水珠。",
+        "options": [
+          "成群结队",
+          "布满",
+          "交错"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw114",
+        "lesson": 16,
+        "sentence": "小斑马身上有黑白相间的___。",
+        "options": [
+          "皮球",
+          "鹿角",
+          "条纹"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw115",
+        "lesson": 16,
+        "sentence": "妹妹穿了一件带蓝色___的衬衫。",
+        "options": [
+          "条纹",
+          "事业",
+          "祖国"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw116",
+        "lesson": 16,
+        "sentence": "跑完步，他觉得___都是汗。",
+        "options": [
+          "事业",
+          "周身",
+          "肥料"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw117",
+        "lesson": 16,
+        "sentence": "冬天一进屋，暖气让我___暖洋洋的。",
+        "options": [
+          "风景",
+          "物产",
+          "周身"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw118",
+        "lesson": 16,
+        "sentence": "小明在操场上拍着一个红色的___。",
+        "options": [
+          "皮球",
+          "岩石",
+          "条纹"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw119",
+        "lesson": 16,
+        "sentence": "弟弟不小心把___踢到了房顶上。",
+        "options": [
+          "周身",
+          "皮球",
+          "优美"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw120",
+        "lesson": 16,
+        "sentence": "森林里的树木长得十分___，阳光很难照进来。",
+        "options": [
+          "发展",
+          "周身",
+          "茂密"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw121",
+        "lesson": 16,
+        "sentence": "春天到了，爷爷往果树下撒了一些___。",
+        "options": [
+          "肥料",
+          "皮球",
+          "鹿角"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw122",
+        "lesson": 16,
+        "sentence": "我爱我的___，爱她的大好河山。",
+        "options": [
+          "条纹",
+          "祖国",
+          "肥料"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw123",
+        "lesson": 16,
+        "sentence": "运动员在赛场上为___争得了荣誉。",
+        "options": [
+          "岩石",
+          "皮球",
+          "祖国"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw124",
+        "lesson": 16,
+        "sentence": "爸爸一心扑在科研___上，常常忙到很晚。",
+        "options": [
+          "事业",
+          "皮球",
+          "条纹"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw125",
+        "lesson": 16,
+        "sentence": "叔叔放弃了城里的工作，投身到教育___中去。",
+        "options": [
+          "风景",
+          "事业",
+          "周身"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw126",
+        "lesson": 16,
+        "sentence": "这几年，我们的家乡___得越来越快。",
+        "options": [
+          "布满",
+          "鹿角",
+          "发展"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw127",
+        "lesson": 16,
+        "sentence": "读书能让我们的思维得到更好的___。",
+        "options": [
+          "发展",
+          "岩石",
+          "物产"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw128",
+        "lesson": 17,
+        "sentence": "暑假，我们全家去___城市度假。",
+        "options": [
+          "庭院",
+          "海滨",
+          "贝壳"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw129",
+        "lesson": 17,
+        "sentence": "这座___小城空气清新，一年四季游人不断。",
+        "options": [
+          "汽笛",
+          "朝阳",
+          "海滨"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw130",
+        "lesson": 17,
+        "sentence": "清晨，环卫工人在___上扫地。",
+        "options": [
+          "街道",
+          "水平线",
+          "贝壳"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw131",
+        "lesson": 17,
+        "sentence": "雨后的___被冲洗得干干净净。",
+        "options": [
+          "渔民",
+          "街道",
+          "机帆船"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw132",
+        "lesson": 17,
+        "sentence": "这条河正好在两个省的___处。",
+        "options": [
+          "打扫",
+          "散发",
+          "交界"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw133",
+        "lesson": 17,
+        "sentence": "山脚下是两个村子的___，路边立着一块石碑。",
+        "options": [
+          "交界",
+          "朝阳",
+          "汽笛"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw134",
+        "lesson": 17,
+        "sentence": "远处，海面与天空相接，形成一条___。",
+        "options": [
+          "庭院",
+          "水平线",
+          "渔民"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw135",
+        "lesson": 17,
+        "sentence": "太阳慢慢从___上升了起来。",
+        "options": [
+          "街道",
+          "贝壳",
+          "水平线"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw136",
+        "lesson": 17,
+        "sentence": "海面上有几艘___，扬着白色的帆。",
+        "options": [
+          "机帆船",
+          "朝阳",
+          "街道"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw137",
+        "lesson": 17,
+        "sentence": "渔民们驾着___出海捕鱼。",
+        "options": [
+          "庭院",
+          "机帆船",
+          "贝壳"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw138",
+        "lesson": 17,
+        "sentence": "车站里人们___，非常热闹。",
+        "options": [
+          "银光闪闪",
+          "干净",
+          "来来往往"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw139",
+        "lesson": 17,
+        "sentence": "节日的街上，行人___，到处是笑声。",
+        "options": [
+          "来来往往",
+          "打扫",
+          "散发"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw140",
+        "lesson": 17,
+        "sentence": "___从东方升起，把天空染成了红色。",
+        "options": [
+          "汽笛",
+          "朝阳",
+          "庭院"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw141",
+        "lesson": 17,
+        "sentence": "我们迎着___，精神饱满地跑向学校。",
+        "options": [
+          "渔民",
+          "街道",
+          "朝阳"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw142",
+        "lesson": 17,
+        "sentence": "___把捕到的鱼装满了一筐又一筐。",
+        "options": [
+          "渔民",
+          "庭院",
+          "朝阳"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw143",
+        "lesson": 17,
+        "sentence": "沙滩上躺着一枚漂亮的___，里面还能听到“海的声音”。",
+        "options": [
+          "街道",
+          "贝壳",
+          "汽笛"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw144",
+        "lesson": 17,
+        "sentence": "小狗在门口叫了半天，可是没有人___它。",
+        "options": [
+          "打扫",
+          "散发",
+          "理睬"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw145",
+        "lesson": 17,
+        "sentence": "轮船鸣响了___，缓缓离开了码头。",
+        "options": [
+          "汽笛",
+          "庭院",
+          "贝壳"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw146",
+        "lesson": 17,
+        "sentence": "远处传来火车的___声，大家知道列车进站了。",
+        "options": [
+          "朝阳",
+          "汽笛",
+          "渔民"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw147",
+        "lesson": 17,
+        "sentence": "天一亮，渔船就要___捕鱼了。",
+        "options": [
+          "打扫",
+          "散发",
+          "出海"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw148",
+        "lesson": 17,
+        "sentence": "风浪太大了，渔民们今天不能___。",
+        "options": [
+          "出海",
+          "干净",
+          "理睬"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw149",
+        "lesson": 17,
+        "sentence": "月光洒在湖面上，湖水___。",
+        "options": [
+          "来来往往",
+          "银光闪闪",
+          "干净"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw150",
+        "lesson": 17,
+        "sentence": "雪后的树枝挂满冰花，___，美极了。",
+        "options": [
+          "出海",
+          "打扫",
+          "银光闪闪"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw151",
+        "lesson": 17,
+        "sentence": "奶奶家的___里种着一棵大石榴树。",
+        "options": [
+          "庭院",
+          "汽笛",
+          "水平线"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw152",
+        "lesson": 17,
+        "sentence": "桂花开了，空气中___着阵阵清香。",
+        "options": [
+          "打扫",
+          "散发",
+          "交界"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw153",
+        "lesson": 17,
+        "sentence": "刚出炉的面包___着诱人的香味。",
+        "options": [
+          "出海",
+          "理睬",
+          "散发"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw154",
+        "lesson": 17,
+        "sentence": "周末，我们一起把教室___得干干净净。",
+        "options": [
+          "打扫",
+          "出海",
+          "散发"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw155",
+        "lesson": 17,
+        "sentence": "妈妈每天早上都要___屋子。",
+        "options": [
+          "来来往往",
+          "打扫",
+          "朝阳"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw156",
+        "lesson": 17,
+        "sentence": "洗完手，我的手变得又白又___。",
+        "options": [
+          "交界",
+          "汽笛",
+          "干净"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw157",
+        "lesson": 17,
+        "sentence": "小红的房间总是收拾得很___。",
+        "options": [
+          "干净",
+          "散发",
+          "庭院"
+        ],
+        "answerIndex": 0
       }
     ]
   },
