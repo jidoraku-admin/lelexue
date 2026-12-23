@@ -91,6 +91,9 @@ LearnLibrary parseLearnUnit(String raw) {
   }
   if (root['lessons'] is! List) _bad('lessons 必须是数组');
   final out = <String, LearnLesson>{};
+  final slots = SlotBalancer(
+    (root['unit'] as int?) ?? 0,
+  ); // 学页小检查正确项位置均衡（C-IN-64）
   for (final l in root['lessons'] as List) {
     final id = (l as Map<String, dynamic>)['lessonId'] as String?;
     if (id == null) _bad('缺 lessonId');
@@ -105,7 +108,12 @@ LearnLibrary parseLearnUnit(String raw) {
         final opts = (c['options'] as List).cast<String>();
         final ans = c['answer'] as int;
         if (ans < 0 || ans >= opts.length) _bad('小检查答案无效（$id）');
-        final sh = shuffleOptions('$id#${screens.length}', opts, ans);
+        final sh = placeOptions(
+          '$id#${screens.length}',
+          opts,
+          ans,
+          slots.next(opts.length),
+        );
         check = LearnCheck(
           stem: c['stem'] as String,
           options: sh.options,
