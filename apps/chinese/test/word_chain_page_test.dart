@@ -141,6 +141,7 @@ void main() {
     final r2 = rounds[1];
     expect(find.textContaining('接龙字「${r2.start.key}」'), findsOneWidget);
     for (final c in r2.hand.where((c) => c.key == r2.start.key)) {
+      await tester.ensureVisible(card(c.id));
       await tester.tap(card(c.id));
       await tester.pump();
     }

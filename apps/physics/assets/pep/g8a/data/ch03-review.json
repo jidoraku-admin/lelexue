@@ -2895,6 +2895,141 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
+    "text": "灯灯：把温度计插入热水后，细管里的液柱会上升，这说明了什么？"
+   },
+   "options": [
+    {
+     "text": "液体受热质量变大"
+    },
+    {
+     "text": "液体受热变成了气体"
+    },
+    {
+     "text": "玻璃管变短了"
+    },
+    {
+     "text": "液体受热体积变大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "液体受热膨胀，细管里的液柱就升高，温度计正是利用这一点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 5 节 3.5.4（p.83）（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i924",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：冬天室外冰冻的衣服变干，但没有看到水，这主要是哪种物态变化？"
+   },
+   "options": [
+    {
+     "text": "液化"
+    },
+    {
+     "text": "升华"
+    },
+    {
+     "text": "凝固"
+    },
+    {
+     "text": "熔化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "冰直接变成水蒸气，是固态直接变气态，叫升华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 5 节 3.5.4（p.83）（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i925",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：下列现象中，物质要吸收热量的是哪一个？"
+   },
+   "options": [
+    {
+     "text": "露珠的形成"
+    },
+    {
+     "text": "霜的形成"
+    },
+    {
+     "text": "冰雕在零下低温下慢慢变小"
+    },
+    {
+     "text": "窗玻璃上的冰花"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "冰雕变小是升华，升华要吸热；霜、冰花是凝华，露珠是液化，都放热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 5 节 3.5.4（p.83）（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i926",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
     "text": "灯灯：要测冰箱冷冻室里的温度，冷冻室可能低到零下十几摄氏度，应该选哪种温度计？"
    },
    "options": [
@@ -2927,7 +3062,7 @@
    "status": "draft"
   },
   {
-   "id": "physics.g8.v1.u03.i924",
+   "id": "physics.g8.v1.u03.i927",
    "subject": "physics",
    "stage": "junior",
    "grade": 8,

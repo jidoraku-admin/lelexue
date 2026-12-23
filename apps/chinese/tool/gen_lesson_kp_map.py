@@ -92,10 +92,23 @@ def after_class_items(k, p):
     if len(rest_items) == 1 and len(rest_cards) == 1:
         rest_items[0]['productIds'] = ['after-class-l%s#card%d' % (k, rest_cards[0] + 1)]
         rest_items[0]['status'] = 'covered'
+    if k in READING_COVER:
+        u, n = READING_COVER[k]
+        for o in out:
+            if o['status'] != 'covered':
+                o['productIds'] = [LEARN[k]['lessonId'] + '#skill'] + [
+                    'unit%d.stepD_reading.r%d' % (u, i) for i in range(1, n + 1)]
+                o['status'] = 'covered'
     return out
 
 
+# CH-122：第 8、9、10、14 课预测与观察类 6 条要点，口径＝学页要素屏（#skill）＋本单元原创阅读题（预测 r1～r3、观察 r1～r4）
+READING_COVER = {8: (3, 3), 9: (3, 3), 10: (3, 3), 14: (5, 4)}
 keys = sorted(set(REC) | set(WRI) | set(WORDS) | set(UNIT), key=sort_key)
+# CH-122：缺口按全册产品重算——字卡、听写字放在别的课（如「吞」卡在第 14 课、园地八的字卡在第 25 课）不算缺
+ALL_CARDS = ''.join(''.join(l['charCards']) for lv in LEARN.values() for l in [lv])
+ALL_WRITE = ''.join(''.join(lv.get('writeChars') or []) for lv in LEARN.values())
+ALL_TB = ''.join(REC.values()) + ''.join(WRI.values())
 keys = sorted(keys, key=lambda k: (UNIT[k], sort_key(k)))
 
 prod = {}
@@ -163,9 +176,9 @@ for k in keys:
         'product': product,
         # 逐字比对：教材表有而产品没有 / 产品字卡有而教材识字表与写字表都没有
         'gaps': {
-            'shiziMissingCard': ''.join(c for c in rec if c not in cards),
-            'dictationMissing': ''.join(c for c in wri if c not in dictation),
-            'cardNotInTextbook': '' if isinstance(k, str) else ''.join(c for c in cards if c not in rec + wri + garden_chars),
+            'shiziMissingCard': ''.join(c for c in rec if c not in ALL_CARDS),
+            'dictationMissing': ''.join(c for c in wri if c not in ALL_WRITE),
+            'cardNotInTextbook': '' if isinstance(k, str) else ''.join(c for c in cards if c not in ALL_TB),
         },
     }
 
@@ -182,6 +195,16 @@ ELEMENT = {
     7: ('积累生动语句、记录想法', 'u7-l20', 'partial'),
     8: ('带着问题默读；写一件事', 'u8-l23', 'partial'),
 }
+# 园地六含第 16 课小练笔 P72，产品无对应题组，保持 partial
+GARDEN_STATUS = {6: 'partial'}
+# 古诗 6 首（课后题要点卡 a4-7～12、a20-4～9）与快乐读书吧（reading-bar4 题组）：教材文本 chinese.md 单元条目里没有，这里写明页码与名称
+EXTRA = {
+    2: [('古诗', '古诗三首 P14–15：望洞庭、山行、夜书所见（背诵、默写《山行》、注释说诗意、判断季节）',
+         ['a4-%d' % i for i in range(7, 13)])],
+    4: [('快乐读书吧', '快乐读书吧《在那奇妙的王国里》P57–58（童话推荐阅读）', ['reading-bar4'])],
+    7: [('古诗', '古诗三首 P84–85：鹿柴、望天门山、饮湖上初晴后雨（背诵、默写《望天门山》、说诗句意思并想象景色）',
+         ['a20-%d' % i for i in range(4, 10)])],
+}
 UNIT_ITEMS = {}
 for u, v in units.items():
     name, lesson_id, st = ELEMENT[u]
@@ -189,10 +212,18 @@ for u, v in units.items():
     items = [{'kind': '语文要素', 'textbook': name,
               'productIds': [lesson_id + '#skill'] + ['unit%d.stepD_reading.%s' % (u, q['id']) for q in reading],
               'status': st}]
+    # CH-122：园地各栏、习作、口语交际的 productIds 取自 chinese-garden-unit<N>.json 的题组 id，生成时读取，不手写
+    gids = [g['id'] for g in json.loads((data / ('chinese-garden-unit%d.json' % u)).read_text(encoding='utf-8'))['groups']]
     for t in v['items']:
-        for kind in ('口语交际', '习作', '语文园地等'):
+        for kind, pick in (('口语交际', lambda g: g == 'speak%d' % u),
+                           ('习作', lambda g: g == 'composition%d' % u),
+                           ('语文园地等', lambda g: g.startswith('garden%d-' % u))):
             if t.startswith(kind + '：') and not t.endswith('：—'):
-                items.append({'kind': kind, 'textbook': t.split('：', 1)[1], 'productIds': [], 'status': 'missing'})
+                ids = [g for g in gids if pick(g)]
+                items.append({'kind': kind, 'textbook': t.split('：', 1)[1], 'productIds': ids,
+                              'status': (GARDEN_STATUS.get(u, 'covered') if kind == '语文园地等' else 'covered') if ids else 'missing'})
+    for kind, text, ids in EXTRA.get(u, []):
+        items.append({'kind': kind, 'textbook': text, 'productIds': ids, 'status': 'covered'})
     UNIT_ITEMS[str(u)] = items
 
 result = {

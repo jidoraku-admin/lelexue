@@ -251,8 +251,14 @@ class _Unit01PageState extends State<Unit01Page> {
     });
   }
 
-  void _answer(Unit01Item item, String choice) {
-    final correct = judgeChoice(item, choice);
+  void _answer(Unit01Item item, String choice) =>
+      _record(item, judgeChoice(item, choice));
+
+  /// 填空题交卷（MA-94）：每个空一个输入框，全部填完才可提交。
+  void _answerFill(Unit01Item item, List<String> values) =>
+      _record(item, judgeFill(item, values));
+
+  void _record(Unit01Item item, bool correct) {
     final isRetry = _index >= _base.length;
     if (!correct &&
         !isRetry &&
@@ -444,17 +450,25 @@ class _Unit01PageState extends State<Unit01Page> {
               style: const TextStyle(fontSize: 20),
             ),
             const SizedBox(height: 16),
-            MathOptionGrid(
-              children: [
-                for (final option in displayOptions(item))
-                  ChoiceTile(
-                    key: Key('option-$option'),
-                    subject: 'math',
-                    label: option,
-                    onTap: _solved ? null : () => _answer(item, option),
-                  ),
-              ],
-            ),
+            if (item.isFill)
+              _FillInput(
+                key: ValueKey('fill-$_index-${item.id}'),
+                blanks: item.blanks!.length,
+                locked: _solved,
+                onSubmit: (values) => _answerFill(item, values),
+              )
+            else
+              MathOptionGrid(
+                children: [
+                  for (final option in displayOptions(item))
+                    ChoiceTile(
+                      key: Key('option-$option'),
+                      subject: 'math',
+                      label: option,
+                      onTap: _solved ? null : () => _answer(item, option),
+                    ),
+                ],
+              ),
             const SizedBox(height: 16),
             // 随时可停（A3）：作答已逐题记入掌握度，先到这里直接看小结，不丢进度。
             Align(
@@ -513,4 +527,67 @@ class _Unit01PageState extends State<Unit01Page> {
       ),
     );
   }
+}
+
+/// 数字输入/填空作答区（MA-94）：按空数给输入框，全部有内容才能提交；答对后锁定。
+class _FillInput extends StatefulWidget {
+  const _FillInput({
+    super.key,
+    required this.blanks,
+    required this.locked,
+    required this.onSubmit,
+  });
+
+  final int blanks;
+  final bool locked;
+  final void Function(List<String> values) onSubmit;
+
+  @override
+  State<_FillInput> createState() => _FillInputState();
+}
+
+class _FillInputState extends State<_FillInput> {
+  late final List<TextEditingController> _controllers = [
+    for (var i = 0; i < widget.blanks; i++) TextEditingController(),
+  ];
+
+  @override
+  void dispose() {
+    for (final c in _controllers) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  bool get _ready => _controllers.every((c) => c.text.trim().isNotEmpty);
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (var i = 0; i < _controllers.length; i++) ...[
+        if (widget.locked)
+          Text(
+            '第 ${i + 1} 空：${_controllers[i].text}',
+            key: Key('fill-done-$i'),
+          )
+        else
+          LxTextField(
+            key: Key('fill-$i'),
+            controller: _controllers[i],
+            hint: '第 ${i + 1} 空',
+            keyboardType: TextInputType.number,
+            onChanged: (_) => setState(() {}),
+          ),
+        const SizedBox(height: 8),
+      ],
+      LxButton.primary(
+        key: const Key('fill-submit'),
+        label: '提交',
+        onPressed: widget.locked || !_ready
+            ? null
+            : () => widget.onSubmit([for (final c in _controllers) c.text]),
+      ),
+    ],
+  );
 }

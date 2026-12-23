@@ -325,7 +325,8 @@
   "2.4.5": [
    "physics.g8.v1.u02.i811",
    "ch02-sound-application#28",
-   "physics.g8.v1.u02.i809"
+   "physics.g8.v1.u02.i809",
+   "physics.g8.v1.u02.i917"
   ],
   "2.4.6": [
    "physics.g8.v1.u02.i907",
@@ -370,7 +371,8 @@
   "3.1.2": [
    "physics.g8.v1.u03.i701",
    "physics.g8.v1.u03.i801",
-   "ch03-temperature-concept#1"
+   "ch03-temperature-concept#1",
+   "physics.g8.v1.u03.i923"
   ],
   "3.1.3": [
    "physics.g8.v1.u03.i702",
@@ -402,8 +404,8 @@
    "physics.g8.v1.u03.i870"
   ],
   "3.1.8": [
-   "physics.g8.v1.u03.i923",
-   "physics.g8.v1.u03.i924"
+   "physics.g8.v1.u03.i926",
+   "physics.g8.v1.u03.i927"
   ],
   "3.2.1": [
    "physics.g8.v1.u03.i708",
@@ -531,7 +533,8 @@
   ],
   "3.4.2": [
    "physics.g8.v1.u03.i712",
-   "physics.g8.v1.u03.i811"
+   "physics.g8.v1.u03.i811",
+   "physics.g8.v1.u03.i924"
   ],
   "3.4.3": [
    "physics.g8.v1.u03.i707",
@@ -540,7 +543,8 @@
   ],
   "3.4.4": [
    "physics.g8.v1.u03.i708",
-   "physics.g8.v1.u03.i812"
+   "physics.g8.v1.u03.i812",
+   "physics.g8.v1.u03.i925"
   ],
   "3.4.5": [
    "physics.g8.v1.u03.i708",
@@ -589,7 +593,8 @@
   ],
   "4.1.3": [
    "ch04-application#12",
-   "ch04-application#13"
+   "ch04-application#13",
+   "physics.g8.v1.u04.i921"
   ],
   "4.1.4": [
    "physics.g8.v1.u04.i912",
@@ -603,7 +608,8 @@
   ],
   "4.1.6": [
    "ch04-application#14",
-   "physics.g8.v1.u04.i703"
+   "physics.g8.v1.u04.i703",
+   "physics.g8.v1.u04.i922"
   ],
   "4.1.7": [
    "physics.g8.v1.u04.i808",
@@ -616,7 +622,8 @@
   ],
   "4.2.1": [
    "physics.g8.v1.u04.i811",
-   "physics.g8.v1.u04.i812"
+   "physics.g8.v1.u04.i812",
+   "physics.g8.v1.u04.i923"
   ],
   "4.2.2": [
    "physics.g8.v1.u04.i913",
@@ -692,7 +699,8 @@
   ],
   "4.4.4": [
    "ch04-application#18",
-   "physics.g8.v1.u04.i712"
+   "physics.g8.v1.u04.i712",
+   "physics.g8.v1.u04.i924"
   ],
   "4.4.5": [
    "ch04-application#20",
@@ -726,11 +734,13 @@
   ],
   "4.5.4": [
    "physics.g8.v1.u04.i813",
-   "physics.g8.v1.u04.i814"
+   "physics.g8.v1.u04.i814",
+   "physics.g8.v1.u04.i925"
   ],
   "4.5.5": [
    "physics.g8.v1.u04.i815",
-   "physics.g8.v1.u04.i816"
+   "physics.g8.v1.u04.i816",
+   "physics.g8.v1.u04.i926"
   ],
   "5.1.1": [
    "physics.g8.v1.u05.i601",

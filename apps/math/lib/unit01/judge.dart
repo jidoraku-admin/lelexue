@@ -15,6 +15,7 @@ class Unit01Item {
     required this.distractors,
     this.hint,
     this.imageAsset,
+    this.blanks,
   });
 
   final String id;
@@ -29,8 +30,33 @@ class Unit01Item {
   /// 题干配图资源路径（可选，第 5、6 单元用）。
   final String? imageAsset;
 
-  /// 选项 = 答案 + 干扰项。
-  List<String> get options => [answer, ...distractors];
+  /// 填空题（math.apply_fill，MA-94）的标准答案，每个空一项；选择题为 null。
+  /// 此时 [answer] 是各空用「、」连起来的展示文字，[distractors] 为空。
+  final List<String>? blanks;
+
+  bool get isFill => blanks != null;
+
+  /// 选项 = 答案 + 干扰项（填空题没有选项）。
+  List<String> get options => isFill ? const [] : [answer, ...distractors];
+}
+
+/// 判断填空作答：空数一致，且每空去掉首尾空白、全角数字转半角后与标准答案一致。
+bool judgeFill(Unit01Item item, List<String> values) {
+  final expected = item.blanks;
+  if (expected == null || values.length != expected.length) return false;
+  for (var i = 0; i < expected.length; i++) {
+    if (normalizeFill(values[i]) != normalizeFill(expected[i])) return false;
+  }
+  return true;
+}
+
+/// 填空答案归一：去空白，全角数字转半角。
+String normalizeFill(String s) {
+  final b = StringBuffer();
+  for (final c in s.trim().runes) {
+    b.writeCharCode(c >= 0xFF10 && c <= 0xFF19 ? c - 0xFF10 + 0x30 : c);
+  }
+  return b.toString().replaceAll(RegExp(r'\s+'), '');
 }
 
 /// 判断作答是否正确：所选必须是该题选项之一，且与答案一致。
