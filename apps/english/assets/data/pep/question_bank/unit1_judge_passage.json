@@ -182,11 +182,11 @@
    "level": 3,
    "difficulty": 3,
    "stem": {
-    "text": "Mia: Oh no! I have no pencil.\nTom: It's OK. We can share.\nTom 想怎么帮 Mia？"
+    "text": "Mia: Oh no! I need help.\nTom: It's OK. We can share.\nTom 想怎么帮 Mia？"
    },
    "options": [
     {
-     "text": "一起用他的铅笔"
+     "text": "愿意一起分享、帮忙"
     },
     {
      "text": "不理她"

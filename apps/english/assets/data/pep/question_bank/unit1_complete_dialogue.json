@@ -131,7 +131,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "A: My friend has no pencil.\nB: I ____."
+    "text": "A: My friend needs help.\nB: I ____."
    },
    "options": [
     {
@@ -209,7 +209,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "A: Here is a pencil for you.\nB: ____"
+    "text": "A: Here is a cake for you.\nB: ____"
    },
    "options": [
     {
