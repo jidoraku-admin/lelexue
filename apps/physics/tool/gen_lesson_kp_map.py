@@ -156,6 +156,7 @@ def learn_data():
 
 
 STEMS = {}
+MANUAL = json.load(open(Path(__file__).with_name('kp_questions.json')))['points']
 
 
 def _bigrams(t):
@@ -244,7 +245,14 @@ def main():
                 screen_hit = [i for i, sc in enumerate(screens)
                               if sc['type'] in ('card', 'check', 'phenomenon', 'keypoints')
                               and lre.search(json.dumps(sc, ensure_ascii=False))]
-                qids = dedupe_ids([qid for (qc, qid, txt) in qs if qc == c and qre.search(txt)])
+                if base['ref'] in MANUAL:
+                    # PH-IN-61：人工题表优先，题 id 必须真实存在。
+                    missing = [x for x in MANUAL[base['ref']] if x not in STEMS]
+                    if missing:
+                        raise SystemExit('kp_questions.json 题不存在：%s %s' % (base['ref'], missing))
+                    qids = dedupe_ids(MANUAL[base['ref']])
+                else:
+                    qids = dedupe_ids([qid for (qc, qid, txt) in qs if qc == c and qre.search(txt)])
                 need = 1 if ext else 2
                 if (kidx or screen_hit) and len(qids) >= need:
                     item = {**base, 'learn': {'lessonId': les['lessonId'], 'keyPoints': kidx,
@@ -263,7 +271,7 @@ def main():
         chapters.append({'chapter': ch, 'lessons': lessons})
     doc = {
         'source': '依据 docs/planning/textbook-alignment/physics.md（0085）；只写页码、知识点名称，不抄教材原文（0003/0012）。',
-        'status': 'PH-IN-45、PH-IN-59（#4256）。points：逐点实测，主线点至少一处学页加两道直接题，拓展点至少一张学页卡加一道题（0085/0087）；'
+        'status': 'PH-IN-45、PH-IN-59、PH-IN-61（#4256）。points：逐点实测，主线点至少一处学页加两道直接题，拓展点至少一张学页卡加一道题（0085/0087）；'
                   'gaps：实测不足的点，须由补行补齐；outOfScope：产品有而教材没有，须由移出行删除。'
                   '校验见 apps/physics/test/lesson_kp_map_test.dart；本文件由 apps/physics/tool/gen_lesson_kp_map.py 生成。',
         'pageNote': '页码为教材书内印刷页码；PDF 页 = 书内页 + 7（pdfPages 列同写）。',
