@@ -37,6 +37,16 @@ void main() {
       },
   };
 
+  // CH-105：词语表词（按课）作答案时不要求含生字。
+  final wordListByLesson = {
+    for (final e in ((jsonDecode(
+              File('$testDocsDataDir/chinese-$defaultChineseVolume-word-list.json')
+                  .readAsStringSync(),
+            ) as Map<String, dynamic>)['lessons'] as Map<String, dynamic>)
+        .entries)
+      int.parse(e.key): (e.value as List).cast<String>().toSet(),
+  };
+
   String answerOf(Map q) =>
       (q['options'] as List)[q['answerIndex'] as int] as String;
 
@@ -72,7 +82,8 @@ void main() {
         final w = answerOf(q);
         final set = lessonChars[q['lesson']]!;
         expect(
-          w.split('').any(set.contains),
+          w.split('').any(set.contains) ||
+              (wordListByLesson[q['lesson']]?.contains(w) ?? false),
           isTrue,
           reason: '${q['id']} 「$w」不含第 ${q['lesson']} 课生字',
         );
