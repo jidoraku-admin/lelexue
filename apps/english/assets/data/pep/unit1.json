@@ -10,7 +10,7 @@
   {
    "id": "english.g3.pep.u01.k001",
    "name": "打招呼与道别",
-   "pattern": "Hello! / Hi! / Goodbye! / Bye!"
+   "pattern": "Hello! / Hi! / Bye!"
   },
   {
    "id": "english.g3.pep.u01.k002",
@@ -43,10 +43,6 @@
    "zh": "嗨；你好"
   },
   {
-   "en": "goodbye",
-   "zh": "再见"
-  },
-  {
    "en": "bye",
    "zh": "再见"
   },
@@ -69,7 +65,7 @@
  ],
  "sentences": [
   "Hello! / Hi!",
-  "Goodbye! / Bye!",
+  "Bye!",
   "What's your name?",
   "I'm ___.",
   "Nice to meet you.",
@@ -90,7 +86,6 @@
    "words": [
     "hello",
     "hi",
-    "goodbye",
     "bye"
    ]
   },
