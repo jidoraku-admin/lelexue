@@ -5008,14 +5008,105 @@
        ]
       ]
      ]
+    },
+    "另": {
+     "pinyin": "lìng",
+     "radical": "口",
+     "radicalName": "口字旁",
+     "strokeCount": 5,
+     "structure": "左右",
+     "meaning": "别的；另外",
+     "words": [
+      "另外",
+      "另一个"
+     ]
+    },
+    "及": {
+     "pinyin": "jí",
+     "radical": "又",
+     "radicalName": "又字旁",
+     "strokeCount": 3,
+     "structure": "独体",
+     "meaning": "赶上；到",
+     "words": [
+      "及时",
+      "来不及"
+     ]
+    },
+    "卷": {
+     "pinyin": "juǎn",
+     "radical": "卩",
+     "radicalName": "单耳旁",
+     "strokeCount": 8,
+     "structure": "上下",
+     "meaning": "把东西弯转裹成圆筒",
+     "words": [
+      "卷起",
+      "卷尺"
+     ]
+    },
+    "救": {
+     "pinyin": "jiù",
+     "radical": "攵",
+     "radicalName": "反文旁",
+     "strokeCount": 11,
+     "structure": "左右",
+     "meaning": "帮助人脱离危险",
+     "words": [
+      "救人",
+      "救命"
+     ]
+    },
+    "命": {
+     "pinyin": "mìng",
+     "radical": "口",
+     "radicalName": "口字旁",
+     "strokeCount": 8,
+     "structure": "上下",
+     "meaning": "生命；性命",
+     "words": [
+      "生命",
+      "救命"
+     ]
+    },
+    "管": {
+     "pinyin": "guǎn",
+     "radical": "竹",
+     "radicalName": "竹字头",
+     "strokeCount": 14,
+     "structure": "上下",
+     "meaning": "管理；负责",
+     "words": [
+      "管理",
+      "不管"
+     ]
+    },
+    "刚": {
+     "pinyin": "gāng",
+     "radical": "刂",
+     "radicalName": "立刀旁",
+     "strokeCount": 6,
+     "structure": "左右",
+     "meaning": "才；恰好",
+     "words": [
+      "刚才",
+      "刚好"
+     ]
     }
    },
    "writeChars": [
     "旅",
+    "另",
     "睛",
+    "及",
+    "卷",
+    "救",
+    "命",
     "尾",
     "齿",
     "胃",
+    "管",
+    "刚",
     "咬"
    ]
   },

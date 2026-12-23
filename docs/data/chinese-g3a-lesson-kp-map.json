@@ -1357,8 +1357,8 @@
    },
    "product": {
     "learnLessonId": "u4-l12",
-    "charCards": "睛咬咽嚼旅胃齿骨尾",
-    "dictationWriteChars": "旅睛尾齿胃咬",
+    "charCards": "睛咬咽嚼旅胃齿骨尾另及卷救命管刚",
+    "dictationWriteChars": "旅另睛及卷救命尾齿胃管刚咬",
     "matchIds": [
      "gu",
      "tun",
@@ -1409,8 +1409,8 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "答应及卷碌吞",
-    "dictationMissing": "另及卷救命管刚",
+    "shiziMissingCard": "答应碌吞",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -1542,8 +1542,8 @@
    },
    "product": {
     "learnLessonId": "u5-l14",
-    "charCards": "鹦鹉舱啦衔搭披摇捕停",
-    "dictationWriteChars": "搭披摇停捕",
+    "charCards": "鹦鹉舱啦衔搭披摇捕停亲祖羽翠蓝静悄吞",
+    "dictationWriteChars": "搭亲祖披摇停羽翠蓝静悄吞捕",
     "matchIds": [
      "cang",
      "xian",
@@ -1589,7 +1589,7 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "亲祖羽翠蓝静悄吞",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
