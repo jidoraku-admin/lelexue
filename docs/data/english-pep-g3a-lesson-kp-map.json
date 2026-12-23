@@ -1218,9 +1218,13 @@
         "tall",
         "fast",
         "big",
-        "small"
+        "small",
+        "animal"
        ],
        "study": {
+        "animal": [
+         "u3-b"
+        ],
         "giraffe": [
          "u3-b"
         ],
@@ -1238,6 +1242,9 @@
         ]
        },
        "practice": {
+        "animal": [
+         "english.g3.pep.u03.ch021"
+        ],
         "big": [
          "english.g3.pep.u03.jp002",
          "english.g3.pep.u03.ch023"

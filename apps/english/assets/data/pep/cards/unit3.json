@@ -100,6 +100,86 @@
       "imageAsset": "assets/art/pep/words/lion.svg",
       "audioAsset": "assets/audio/lion.wav",
       "slowAudioAsset": "assets/audio/slow/lion.wav"
+    },
+    {
+      "en": "like",
+      "zh": "喜欢",
+      "example": "I like dogs.",
+      "imageAsset": "assets/art/pep/words/like.svg",
+      "audioAsset": "assets/audio/like.wav",
+      "slowAudioAsset": "assets/audio/slow/like.wav"
+    },
+    {
+      "en": "go",
+      "zh": "去",
+      "example": "I go to the zoo.",
+      "imageAsset": "assets/art/pep/words/go.svg",
+      "audioAsset": "assets/audio/go.wav",
+      "slowAudioAsset": "assets/audio/slow/go.wav"
+    },
+    {
+      "en": "zoo",
+      "zh": "动物园",
+      "example": "I see a panda at the zoo.",
+      "imageAsset": "assets/art/pep/words/zoo.svg",
+      "audioAsset": "assets/audio/zoo.wav",
+      "slowAudioAsset": "assets/audio/slow/zoo.wav"
+    },
+    {
+      "en": "Miss",
+      "zh": "小姐；女士",
+      "example": "Miss Li is at the zoo.",
+      "imageAsset": "assets/art/pep/words/miss.svg",
+      "audioAsset": "assets/audio/miss.wav",
+      "slowAudioAsset": "assets/audio/slow/miss.wav"
+    },
+    {
+      "en": "red",
+      "zh": "红色的",
+      "example": "The fox is red.",
+      "imageAsset": "assets/art/pep/words/red.svg",
+      "audioAsset": "assets/audio/red.wav",
+      "slowAudioAsset": "assets/audio/slow/red.wav"
+    },
+    {
+      "en": "cute",
+      "zh": "可爱的",
+      "example": "The panda is cute.",
+      "imageAsset": "assets/art/pep/words/cute.svg",
+      "audioAsset": "assets/audio/cute.wav",
+      "slowAudioAsset": "assets/audio/slow/cute.wav"
+    },
+    {
+      "en": "animal",
+      "zh": "动物",
+      "example": "A lion is an animal.",
+      "imageAsset": "assets/art/pep/words/animal.svg",
+      "audioAsset": "assets/audio/animal.wav",
+      "slowAudioAsset": "assets/audio/slow/animal.wav"
+    },
+    {
+      "en": "giraffe",
+      "zh": "长颈鹿",
+      "example": "The giraffe is tall.",
+      "imageAsset": "assets/art/pep/words/giraffe.svg",
+      "audioAsset": "assets/audio/giraffe.wav",
+      "slowAudioAsset": "assets/audio/slow/giraffe.wav"
+    },
+    {
+      "en": "tall",
+      "zh": "高的",
+      "example": "The giraffe is tall.",
+      "imageAsset": "assets/art/pep/words/tall.svg",
+      "audioAsset": "assets/audio/tall.wav",
+      "slowAudioAsset": "assets/audio/slow/tall.wav"
+    },
+    {
+      "en": "fast",
+      "zh": "快的",
+      "example": "The tiger is fast.",
+      "imageAsset": "assets/art/pep/words/fast.svg",
+      "audioAsset": "assets/audio/fast.wav",
+      "slowAudioAsset": "assets/audio/slow/fast.wav"
     }
   ],
   "sentences": [
