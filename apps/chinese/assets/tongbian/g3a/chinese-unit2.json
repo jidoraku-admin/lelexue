@@ -558,7 +558,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 2 单元生字组成的词。 CH-98：另补每个识字表字 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补词语表词选词填空 40 题（id 以 sfw 开头），使第 5、6 课词语表词每词至少 2 道练。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 2 单元生字组成的词。 CH-98：另补每个识字表字 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补词语表词选词填空 40 题（id 以 sfw 开头），使第 5、6 课词语表词每词至少 2 道练。 CH-110：另补第 5 课「读一读，记一记」12 词选词填空 24 题（sfw41 起），每词 2 道。",
     "questions": [
       {
         "id": "sf1",
@@ -1461,6 +1461,270 @@
           "清凉"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "sfw41",
+        "lesson": 5,
+        "sentence": "雪地上留下了一串小小的___。",
+        "options": [
+          "影子",
+          "树枝",
+          "脚印"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw42",
+        "lesson": 5,
+        "sentence": "沙滩上的___很快被海浪抹平了。",
+        "options": [
+          "脚印",
+          "贝壳",
+          "石头"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw43",
+        "lesson": 5,
+        "sentence": "妈妈在文件上盖了一枚红色的___。",
+        "options": [
+          "铅笔",
+          "印章",
+          "尺子"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw44",
+        "lesson": 5,
+        "sentence": "他刻了一方自己名字的___，爱不释手。",
+        "options": [
+          "笔筒",
+          "橡皮",
+          "印章"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw45",
+        "lesson": 5,
+        "sentence": "这本书的___非常清晰，字迹一点也不模糊。",
+        "options": [
+          "印刷",
+          "朗读",
+          "抄写"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw46",
+        "lesson": 5,
+        "sentence": "工人们正在工厂里___新出版的课本。",
+        "options": [
+          "朗读",
+          "印刷",
+          "收藏"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw47",
+        "lesson": 5,
+        "sentence": "___四点，街上只有清洁工人在忙碌。",
+        "options": [
+          "中午",
+          "傍晚",
+          "凌晨"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw48",
+        "lesson": 5,
+        "sentence": "他___就起床，赶早班火车去外地。",
+        "options": [
+          "凌晨",
+          "中午",
+          "晚上"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw49",
+        "lesson": 5,
+        "sentence": "运动员___一跃，稳稳接住了飞来的球。",
+        "options": [
+          "低头",
+          "凌空",
+          "蹲下"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw50",
+        "lesson": 5,
+        "sentence": "燕子___掠过水面，又飞向蓝天。",
+        "options": [
+          "慢慢爬过",
+          "静静躺着",
+          "凌空"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw51",
+        "lesson": 5,
+        "sentence": "他说话___，让大家很不舒服。",
+        "options": [
+          "盛气凌人",
+          "和气",
+          "谦虚"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw52",
+        "lesson": 5,
+        "sentence": "对待别人要谦和有礼，不能___。",
+        "options": [
+          "彬彬有礼",
+          "盛气凌人",
+          "平易近人"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw53",
+        "lesson": 5,
+        "sentence": "同学们按高矮顺序整齐地___成两行。",
+        "options": [
+          "打扫",
+          "回收",
+          "排列"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw54",
+        "lesson": 5,
+        "sentence": "请把这些数字按从小到大的顺序___。",
+        "options": [
+          "排列",
+          "擦掉",
+          "读完"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw55",
+        "lesson": 5,
+        "sentence": "这次比赛，两个小组___第一名。",
+        "options": [
+          "错过",
+          "并列",
+          "放弃"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw56",
+        "lesson": 5,
+        "sentence": "这两个句子是___关系，不分主次。",
+        "options": [
+          "对立",
+          "断开",
+          "并列"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw57",
+        "lesson": 5,
+        "sentence": "一列高速___从站台缓缓驶出。",
+        "options": [
+          "列车",
+          "池塘",
+          "雨伞"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw58",
+        "lesson": 5,
+        "sentence": "我坐着___去外婆家，窗外的风景飞快向后退。",
+        "options": [
+          "铅笔",
+          "列车",
+          "走廊"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw59",
+        "lesson": 5,
+        "sentence": "新栽的花草为校园___了不少生气。",
+        "options": [
+          "减少",
+          "丢掉",
+          "增添"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw60",
+        "lesson": 5,
+        "sentence": "节日的彩灯给街道___了喜庆的气氛。",
+        "options": [
+          "增添",
+          "减少",
+          "带走"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw61",
+        "lesson": 5,
+        "sentence": "随着练习次数的___，他的成绩越来越好。",
+        "options": [
+          "减少",
+          "增加",
+          "停止"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw62",
+        "lesson": 5,
+        "sentence": "这个月班里的图书又___了二十本。",
+        "options": [
+          "减少",
+          "丢失",
+          "增加"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw63",
+        "lesson": 5,
+        "sentence": "离家越久，他对亲人的想念就___。",
+        "options": [
+          "与日俱增",
+          "日渐减少",
+          "烟消云散"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw64",
+        "lesson": 5,
+        "sentence": "看着小树苗一天天长高，我的喜悦___。",
+        "options": [
+          "日渐减少",
+          "与日俱增",
+          "逐渐消失"
+        ],
+        "answerIndex": 1
       }
     ]
   },
