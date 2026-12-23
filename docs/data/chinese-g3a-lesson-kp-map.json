@@ -1634,7 +1634,7 @@
    },
    "product": {
     "learnLessonId": "u4-l13",
-    "charCards": "宣诱渣犯恐纪性禁旧聚",
+    "charCards": "宣诱渣犯恐纪性禁旧聚毅",
     "dictationWriteChars": "",
     "matchIds": [
      "xuan",
@@ -1692,7 +1692,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "处毅强",
+    "shiziMissingCard": "处强",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
@@ -2024,7 +2024,19 @@
      "sf1",
      "sf2",
      "sf3",
-     "sf4"
+     "sf4",
+     "sfx1",
+     "sfx2",
+     "sfx3",
+     "sfx4",
+     "sfx5",
+     "sfx6",
+     "sfx7",
+     "sfx8",
+     "sfx9",
+     "sfx10",
+     "sfx11",
+     "sfx12"
     ],
     "transferIds": [
      "tr1",
@@ -2124,7 +2136,14 @@
     "sentenceFillIds": [
      "sf5",
      "sf6",
-     "sf7"
+     "sf7",
+     "sfx13",
+     "sfx14",
+     "sfx15",
+     "sfx16",
+     "sfx17",
+     "sfx18",
+     "sfx19"
     ],
     "transferIds": [
      "tr3",
@@ -2238,7 +2257,19 @@
     ],
     "sentenceFillIds": [
      "sf8",
-     "sf9"
+     "sf9",
+     "sfx20",
+     "sfx21",
+     "sfx22",
+     "sfx23",
+     "sfx24",
+     "sfx25",
+     "sfx26",
+     "sfx27",
+     "sfx28",
+     "sfx29",
+     "sfx30",
+     "sfx31"
     ],
     "transferIds": [
      "tr5",
@@ -2317,7 +2348,18 @@
     ],
     "sentenceFillIds": [
      "sf10",
-     "sf11"
+     "sf11",
+     "sfx32",
+     "sfx33",
+     "sfx34",
+     "sfx35",
+     "sfx36",
+     "sfx37",
+     "sfx38",
+     "sfx39",
+     "sfx40",
+     "sfx41",
+     "sfx42"
     ],
     "transferIds": [
      "tr7",
@@ -2388,7 +2430,12 @@
      "sf1",
      "sf2",
      "sf3",
-     "sf4"
+     "sf4",
+     "sfx1",
+     "sfx2",
+     "sfx3",
+     "sfx4",
+     "sfx5"
     ],
     "transferIds": [
      "tr1",
@@ -2494,7 +2541,17 @@
      "sf5",
      "sf6",
      "sf7",
-     "sf8"
+     "sf8",
+     "sfx6",
+     "sfx7",
+     "sfx8",
+     "sfx9",
+     "sfx10",
+     "sfx11",
+     "sfx12",
+     "sfx13",
+     "sfx14",
+     "sfx15"
     ],
     "transferIds": [
      "tr3",
@@ -2604,7 +2661,18 @@
     ],
     "sentenceFillIds": [
      "sf9",
-     "sf10"
+     "sf10",
+     "sfx16",
+     "sfx17",
+     "sfx18",
+     "sfx19",
+     "sfx20",
+     "sfx21",
+     "sfx22",
+     "sfx23",
+     "sfx24",
+     "sfx25",
+     "sfx26"
     ],
     "transferIds": [
      "tr5",
@@ -2842,7 +2910,12 @@
      "tr20",
      "tr21",
      "tr22",
-     "tr23"
+     "tr23",
+     "tr47",
+     "tr48",
+     "tr49",
+     "tr50",
+     "tr51"
     ],
     "explainClipIds": [
      "ch.explain.u8-l24.A",
@@ -2958,7 +3031,8 @@
      "tr43",
      "tr44",
      "tr45",
-     "tr46"
+     "tr46",
+     "tr52"
     ],
     "explainClipIds": [
      "ch.explain.u8-l25.A",
