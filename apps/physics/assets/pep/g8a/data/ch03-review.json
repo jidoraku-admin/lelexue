@@ -2790,6 +2790,96 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i921",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：左手放进热水、右手放进冰水，一会儿后两手同时放进温水，感觉会怎样？"
+   },
+   "options": [
+    {
+     "text": "两只手感觉一样"
+    },
+    {
+     "text": "左手觉得凉、右手觉得热"
+    },
+    {
+     "text": "左手觉得热、右手觉得凉"
+    },
+    {
+     "text": "都感觉不到"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "先前热的手觉得温水凉，先前冷的手觉得温水热，说明仅凭感觉判断温度不可靠，要用温度计。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 1 节 3.1.1（p.58）（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i922",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：小组改进了测水温的方案，展示交流时最应该拿出什么？"
+   },
+   "options": [
+    {
+     "text": "检验后的实验记录和改进前后的对比"
+    },
+    {
+     "text": "只说“我们很棒”"
+    },
+    {
+     "text": "别人的结果"
+    },
+    {
+     "text": "没有测过的猜想"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "改进建议要经过实施检验，再用记录和对比向同学展示交流。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第 5 节 3.5.4（p.83）（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
