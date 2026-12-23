@@ -1350,6 +1350,96 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i872",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：回声到达人耳比原声晚多久以上，人才能把回声和原声区分开？"
+   },
+   "options": [
+    {
+     "text": "0.1 s"
+    },
+    {
+     "text": "0.01 s"
+    },
+    {
+     "text": "1 s"
+    },
+    {
+     "text": "10 s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回声比原声晚 0.1 s 以上，人耳才能分开；不到 0.1 s，两个声音混在一起。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第1节回声 p.35（概括，不入库原文）。PH-IN-49 补漏；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i873",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：在很小的房间里拍手，只觉得声音变响，听不到单独的回声。原因是什么？"
+   },
+   "options": [
+    {
+     "text": "回声比原声晚到不足 0.1 s，与原声混在一起"
+    },
+    {
+     "text": "房间里没有空气"
+    },
+    {
+     "text": "小房间不会反射声音"
+    },
+    {
+     "text": "回声的速度太慢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "房间小，声音往返时间很短，回声与原声间隔不足 0.1 s，人耳分不开，只觉得声音变响。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第1节回声 p.35（概括，不入库原文）。PH-IN-49 补漏；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
