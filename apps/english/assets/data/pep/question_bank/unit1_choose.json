@@ -131,11 +131,11 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "别人问 What's your name? 你叫灯灯，应该答："
+    "text": "别人问 What's your name? 你叫 Chen Jie，应该答："
    },
    "options": [
     {
-     "text": "I'm Dengdeng."
+     "text": "I'm Chen Jie."
     },
     {
      "text": "Bye!"
