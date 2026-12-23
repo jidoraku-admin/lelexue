@@ -1196,6 +1196,61 @@
           "乏"
         ],
         "answerIndex": 2
+      },
+      {
+        "id": "tr34",
+        "lesson": 12,
+        "sentence": "同学们纷纷举手___请参加朗读比赛。",
+        "options": [
+          "申",
+          "伸",
+          "神"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr35",
+        "lesson": 12,
+        "sentence": "小明向大家___绍了自己的家乡。",
+        "options": [
+          "介",
+          "界",
+          "价"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr36",
+        "lesson": 12,
+        "sentence": "这次活动的___旨是保护环境。",
+        "options": [
+          "宗",
+          "棕",
+          "综"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr37",
+        "lesson": 12,
+        "sentence": "书桌___了教室的一大半地方。",
+        "options": [
+          "占",
+          "站",
+          "沾"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr38",
+        "lesson": 12,
+        "sentence": "他缺___锻炼，爬几级台阶就累了。",
+        "options": [
+          "乏",
+          "泛",
+          "之"
+        ],
+        "answerIndex": 0
       }
     ]
   },
