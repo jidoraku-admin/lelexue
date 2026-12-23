@@ -308,11 +308,11 @@
      "stem": "“Nice to meet you.”（第一次见面时用）要怎么接话？",
      "options": [
       "Goodbye!",
-      "Nice to meet you, too.",
+      "Nice to meet you too.",
       "I like dogs."
      ],
      "answer": 1,
-     "explain": "Nice to meet you. 可以回答 Nice to meet you, too."
+     "explain": "Nice to meet you. 可以回答 Nice to meet you too."
     }
    ]
   },
