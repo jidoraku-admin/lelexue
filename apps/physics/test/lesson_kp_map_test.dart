@@ -4,7 +4,7 @@
 // 2) 已覆盖点：页码非空、PDF 页 = 书内页 + 7，学页有对应内容；主线至少 2 道题，拓展点（kind=extension）至少 1 道题，题 id 真实存在；
 // 3) 缺口与超纲项都写明对应 WBS 行；缺口数只许减少；
 // 4) 每节至少有一个已覆盖点；
-// 5) 复习库近重复题检查：同一复习库内题干加选项的字符二元组 Dice 相似度 >= 0.75 视为同题多写，不许有。
+// 5) 复习库近重复题检查：同一复习库内题干加选项、或仅题干的字符二元组 Dice 相似度 >= 0.75 视为同题多写，不许有。
 import 'dart:convert';
 import 'dart:io';
 
@@ -36,6 +36,18 @@ Set<String> _allQuestionIds() {
   }
   return ids;
 }
+
+// 例外清单（仅题干口径）：题干同一句式、但考不同概念的题对（长度/时间、晶体/蒸发/沸腾、凸/凹透镜、求 m/求 V），答案与选项各不相同。
+const _stemTemplateOk = <String>{
+  'ch01:i897|i898',
+  'ch03:i804|i813',
+  'ch03:i804|i829',
+  'ch03:i813|i829',
+  'ch03:i813|i859',
+  'ch03:i829|i859',
+  'ch05:i701|i704',
+  'ch06:i731|i732',
+};
 
 void main() {
   final map = _json(_mapPath) as Map<String, dynamic>;
@@ -158,16 +170,21 @@ void main() {
       final name = f.path.split('/').last;
       if (!RegExp(r'^ch0\d-review\.json$').hasMatch(name)) continue;
       final items = (_json(f.path) as Map)['items'] as List;
-      final sig = [
-        for (final q in items)
-          grams('${q['stem']['text']}${[for (final o in (q['options'] as List? ?? [])) o['text']].join()}')
+      // 两种口径都查：题干+选项、仅题干（0085/0087，PH-IN-60 ③）。
+      final sigs = [
+        [for (final q in items) grams('${q['stem']['text']}${[for (final o in (q['options'] as List? ?? [])) o['text']].join()}')],
+        [for (final q in items) grams('${q['stem']['text']}')],
       ];
+      for (final sig in sigs) {
       for (var i = 0; i < items.length; i++) {
         for (var j = i + 1; j < items.length; j++) {
           final inter = sig[i].intersection(sig[j]).length;
           final dice = 2 * inter / (sig[i].length + sig[j].length);
+          final pair = '${items[i]['id'].toString().split('.').last}|${items[j]['id'].toString().split('.').last}';
+          if (_stemTemplateOk.contains('${name.substring(0, 4)}:$pair')) continue;
           expect(dice < 0.75, true, reason: '$name ${items[i]['id']} 与 ${items[j]['id']} 近重复（$dice）');
         }
+      }
       }
     }
   });
