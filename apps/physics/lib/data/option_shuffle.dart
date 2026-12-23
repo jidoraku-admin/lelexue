@@ -6,8 +6,9 @@ import 'dart:math';
 ({List<String> options, int answer}) shuffleOptions(
   String seedKey,
   List<String> options,
-  int answer,
-) {
+  int answer, {
+  int? slot,
+}) {
   if (answer < 0 || answer >= options.length || options.length < 2) {
     return (options: options, answer: answer);
   }
@@ -17,8 +18,14 @@ import 'dart:math';
   }
   final idx = List<int>.generate(options.length, (i) => i)
     ..shuffle(Random(seed));
-  return (
-    options: [for (final i in idx) options[i]],
-    answer: idx.indexOf(answer),
-  );
+  var pos = idx.indexOf(answer);
+  // PH-IN-67：指定 [slot] 时把答案换到该位置（学页按序号轮换，保证各位置占比均匀）。
+  if (slot != null && options.length >= 3) {
+    final t = slot % options.length;
+    final tmp = idx[t];
+    idx[t] = idx[pos];
+    idx[pos] = tmp;
+    pos = t;
+  }
+  return (options: [for (final i in idx) options[i]], answer: pos);
 }
