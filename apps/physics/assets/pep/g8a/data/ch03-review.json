@@ -2790,6 +2790,141 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i869",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：电子体温计测体温，和水银体温计相比，主要的不同是什么？"
+   },
+   "options": [
+    {
+     "text": "用温度传感器测温，直接显示数字"
+    },
+    {
+     "text": "不用接触人体"
+    },
+    {
+     "text": "测量范围更小所以更准"
+    },
+    {
+     "text": "靠液体的热胀冷缩工作"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "电子体温计用温度传感器把温度变成电信号，再显示数字，不靠液柱的热胀冷缩。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第1节拓展点 3.1.7（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i870",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：工厂里要测很高的炉温，液体温度计不能用，可以选哪类温度计？"
+   },
+   "options": [
+    {
+     "text": "热电偶等测高温的温度计"
+    },
+    {
+     "text": "体温计"
+    },
+    {
+     "text": "酒精温度计"
+    },
+    {
+     "text": "实验室用水银温度计"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "液体温度计受液体沸点限制，炉温太高会超出量程；测高温可用热电偶等其他温度计。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第1节拓展点 3.1.7（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i871",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：下列关于体温计的说法，正确的是哪一个？"
+   },
+   "options": [
+    {
+     "text": "可以离开人体读数，用前要先甩一甩"
+    },
+    {
+     "text": "用完可以放进沸水里消毒"
+    },
+    {
+     "text": "不用甩就能连续测不同人的体温"
+    },
+    {
+     "text": "量程是 0～100 ℃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "体温计玻璃泡上方有狭道，水银柱不会自己退回，所以可离体读数，用前要甩；它的量程只有 35～42 ℃，不能放进沸水。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第1节拓展点 3.1.6（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
