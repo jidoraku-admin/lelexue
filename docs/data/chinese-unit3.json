@@ -1014,6 +1014,28 @@
           "镐"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "sfx37",
+        "lesson": 9,
+        "sentence": "选出正确的字：桌子上放着___本书。",
+        "options": [
+          "几",
+          "凡",
+          "九"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx38",
+        "lesson": 10,
+        "sentence": "选出正确的字：教室___间摆着一张大桌子。",
+        "options": [
+          "申",
+          "中",
+          "甲"
+        ],
+        "answerIndex": 1
       }
     ]
   },
