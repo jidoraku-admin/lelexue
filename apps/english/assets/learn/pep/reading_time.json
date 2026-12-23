@@ -10,7 +10,7 @@
       "textbookPage": 12,
       "title": "My good friend",
       "sentences": [
-        "Hello! I am Mia.",
+        "Hello! I am Sarah.",
         "I can smile. I can listen.",
         "I can help my friend.",
         "I can share. I am a good friend!",
@@ -26,7 +26,7 @@
       ],
       "questions": [
         {
-          "q": "Mia can ___ her friend.",
+          "q": "Sarah can ___ her friend.",
           "options": [
             "help",
             "eat",
@@ -37,7 +37,7 @@
         {
           "q": "Who is the story about?",
           "options": [
-            "Mia",
+            "Sarah",
             "Mum",
             "a panda"
           ],
