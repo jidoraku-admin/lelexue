@@ -81,9 +81,9 @@ void main() {
     await tester.tap(find.byKey(const Key('unit-anim-skip')));
     await tester.pump();
     expect(finished, isTrue);
-    expect(find.textContaining('再验证一遍'), findsOneWidget);
+    expect(find.textContaining('动手做一做'), findsOneWidget);
     await tester.tap(find.byKey(const Key('unit-anim-replay')));
     await tester.pump();
-    expect(find.textContaining('密度和溶解性'), findsOneWidget);
+    expect(find.textContaining('氧气有什么性质'), findsOneWidget);
   });
 }

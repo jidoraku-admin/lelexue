@@ -5580,13 +5580,78 @@
        ]
       ]
      ]
+    },
+    "盛": {
+     "pinyin": "shèng",
+     "radical": "皿",
+     "radicalName": "皿字底",
+     "strokeCount": 11,
+     "structure": "上下",
+     "meaning": "兴旺；丰富",
+     "words": [
+      "盛开",
+      "茂盛"
+     ]
+    },
+    "耍": {
+     "pinyin": "shuǎ",
+     "radical": "而",
+     "radicalName": "而字旁",
+     "strokeCount": 9,
+     "structure": "上下",
+     "meaning": "玩；戏弄",
+     "words": [
+      "玩耍",
+      "耍赖"
+     ]
+    },
+    "使": {
+     "pinyin": "shǐ",
+     "radical": "亻",
+     "radicalName": "单人旁",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "用；让",
+     "words": [
+      "使用",
+      "使劲"
+     ]
+    },
+    "欠": {
+     "pinyin": "qiàn",
+     "radical": "欠",
+     "radicalName": "欠字旁",
+     "strokeCount": 4,
+     "structure": "独体",
+     "meaning": "缺少；不够",
+     "words": [
+      "欠债",
+      "欠缺"
+     ]
+    },
+    "朝": {
+     "pinyin": "cháo",
+     "radical": "月",
+     "radicalName": "月字旁",
+     "strokeCount": 12,
+     "structure": "左右",
+     "meaning": "面对；向着",
+     "words": [
+      "朝着",
+      "朝阳"
+     ]
     }
    },
    "writeChars": [
     "蒲",
     "英",
+    "盛",
+    "耍",
+    "使",
     "劲",
     "脸",
+    "欠",
+    "朝",
     "钓",
     "察",
     "拢",
