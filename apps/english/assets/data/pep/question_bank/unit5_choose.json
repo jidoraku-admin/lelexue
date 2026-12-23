@@ -823,6 +823,162 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u05.ch022",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "做颜色翻翻书 Project 时，翻开的一页下面写什么？"
+   },
+   "options": [
+    {
+     "text": "这个颜色的名字"
+    },
+    {
+     "text": "一个数字"
+    },
+    {
+     "text": "一个人的名字"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "翻翻书翻开后，下面写这个颜色，如 red、blue。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 学页 u5-d（EN-T-335 U5 p58–59，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u05.ch023",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "翻翻书翻开是黄色，同学问 What colour is it?，你可以答？"
+   },
+   "options": [
+    {
+     "text": "It's yellow."
+    },
+    {
+     "text": "I'm fine."
+    },
+    {
+     "text": "Nice to meet you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问 What colour is it? 答 It's ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 学页 u5-d（EN-T-335 U5 p58–59，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u05.ch024",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Self-check 里，下面哪一句是要检查自己会不会说的？"
+   },
+   "options": [
+    {
+     "text": "I like green."
+    },
+    {
+     "text": "How old are you?"
+    },
+    {
+     "text": "Come in."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Self-check 要检查：我会说 I like ___. 吗？"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 学页 u5-d（EN-T-335 U5 p58–59，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u05.ch025",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Self-check 是做什么的？"
+   },
+   "options": [
+    {
+     "text": "比谁画得快"
+    },
+    {
+     "text": "检查自己有没有学会本单元"
+    },
+    {
+     "text": "给别人打分"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Self-check 是自己检查学会了没有，会的就画星。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 学页 u5-d（EN-T-335 U5 p58–59，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }

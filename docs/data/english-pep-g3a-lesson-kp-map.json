@@ -1928,9 +1928,25 @@
         "翻翻书",
         "Self-check"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "翻翻书": [
+         "u5-d"
+        ],
+        "Self-check": [
+         "u5-d"
+        ]
+       },
+       "practice": {
+        "翻翻书": [
+         "english.g3.pep.u05.ch022",
+         "english.g3.pep.u05.ch023"
+        ],
+        "Self-check": [
+         "english.g3.pep.u05.ch024",
+         "english.g3.pep.u05.ch025"
+        ]
+       },
+       "status": "covered"
       }
      ]
     },

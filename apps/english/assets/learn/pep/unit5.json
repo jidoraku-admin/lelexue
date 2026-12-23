@@ -57,6 +57,21 @@
         "chant：What colour is it?",
         "duck 鸭，bear 熊，sea 海。"
       ]
+    },
+    {
+      "lessonId": "u5-d",
+      "screens": [
+        {"type": "scene", "text": "彩虹画好了，灯灯想把学到的颜色做成一本颜色翻翻书，送给同学。"},
+        {"type": "pattern", "text": "Project 颜色翻翻书：每一页盖一块颜色的小翻页，翻开后下面写这个颜色，比如 red、blue。两种颜色叠在一起，还能混出新颜色：Red and blue make purple.", "words": ["red", "blue"]},
+        {"type": "pattern", "text": "做完介绍给大家：What colour is it? 翻开看，It's yellow. 最后说 I like yellow.（我喜欢黄色。）", "words": ["what", "like"]},
+        {"type": "pattern", "text": "Self-check 自我检查：我会问 What colour is it? 吗？我会答 It's ___. 吗？我会说 I like ___. 吗？都会了就给自己画颗星。"},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "翻翻书翻开一页是蓝色，同学问 What colour is it?，你可以答？", "options": ["It's blue.", "Yes, I do.", "Come in."], "answer": 0, "replayScreen": 2}}
+      ],
+      "keyPoints": [
+        "翻翻书：翻开页写颜色名。",
+        "问颜色用 What colour is it?",
+        "Self-check：会的就画星。"
+      ]
     }
   ]
 }
