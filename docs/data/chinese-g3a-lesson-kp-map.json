@@ -1699,7 +1699,7 @@
    },
    "product": {
     "learnLessonId": "u4-l13",
-    "charCards": "宣诱渣犯恐纪性禁旧聚毅处",
+    "charCards": "宣诱渣犯恐纪性禁旧聚毅处强",
     "dictationWriteChars": "",
     "matchIds": [
      "xuan",
@@ -1775,7 +1775,7 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "强",
+    "shiziMissingCard": "",
     "dictationMissing": "",
     "cardNotInTextbook": ""
    }
