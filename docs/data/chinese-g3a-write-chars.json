@@ -1,7 +1,7 @@
 {
   "source": "写字表 P112–113（docs/data/chinese-g3a-char-lists.json）按课归属；字形更正见 CH-93。只记字，不记教材原文（0003）。",
   "total": 250,
-  "inDictation": 142,
+  "inDictation": 157,
   "lessons": {
     "1": {
       "writeChars": "坡球招呼飘扬读热闹粗壮洁",
@@ -60,8 +60,8 @@
     },
     "12": {
       "writeChars": "旅另睛及卷救命尾齿胃管刚咬申介绍宗旨占乏",
-      "dictationNow": "旅睛尾齿胃咬",
-      "missingCards": "另及卷救命管刚申介绍宗旨占乏"
+      "dictationNow": "旅另睛及卷救命尾齿胃管刚咬",
+      "missingCards": "申介绍宗旨占乏"
     },
     "13": {
       "writeChars": "",
@@ -70,8 +70,8 @@
     },
     "14": {
       "writeChars": "搭亲祖披摇停羽翠蓝静悄吞捕",
-      "dictationNow": "搭披摇停捕",
-      "missingCards": "亲祖羽翠蓝静悄吞"
+      "dictationNow": "搭亲祖披摇停羽翠蓝静悄吞捕",
+      "missingCards": ""
     },
     "15": {
       "writeChars": "蒲英盛耍使劲脸欠朝钓察拢喜",
