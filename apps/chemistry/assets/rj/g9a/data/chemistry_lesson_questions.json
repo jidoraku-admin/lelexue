@@ -4679,6 +4679,20 @@
       "explanation": "多位科学家的定量实验推动了该定律的发现。"
     },
     {
+      "id": "lq-u05-l1-c55-01",
+      "lesson": "u05.l1",
+      "knowledgePointId": "chemistry.g9.v1.u05.k001",
+      "level": 2,
+      "prompt": "波义耳、罗蒙诺索夫、拉瓦锡都做过加热金属的定量实验，这些实验的意义是？",
+      "options": [
+        "用称量结果检验反应前后的质量关系，推动了质量守恒定律的建立",
+        "证明金属加热后质量一定变小",
+        "说明化学反应不需要考虑质量"
+      ],
+      "answerIndex": 0,
+      "explanation": "科学家通过精确称量得到证据，才逐步确立了质量守恒定律。"
+    },
+    {
       "id": "lq-u06-l1-c50-01",
       "lesson": "u06.l1",
       "knowledgePointId": "chemistry.g9.v1.u06.k002",
