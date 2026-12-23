@@ -86,7 +86,7 @@ U = {
              ["panda", "red panda", "monkey", "tiger", "elephant", "lion", "fox", "zoo", "Miss White"]),
             ("its-a-an", "It's a/an ___.", "p32", "sentence", ["It's a", "It's an"]),
             ("start-to-read", "Start to read：giraffe、tall、fast、big、small", "p33", "word",
-             ["giraffe", "tall", "fast", "big", "small"]),
+             ["giraffe", "tall", "fast", "big", "small", "animal"]),
         ]),
         ("C", "Project 与 Self-check", [
             ("project-self", "Project 动物图画书与 Self-check", "p34-35", "project", ["图画书", "Self-check"]),
@@ -107,7 +107,7 @@ U = {
             ("we-can-help", "The school gardens need help. / We can water the flowers. / How can we help?",
              "p43", "sentence", ["need help", "We can water", "We can plant", "How can we help"]),
             ("plant-words", "sun、air、water、trees、flowers、grass、garden、plant", "p43-44", "word",
-             ["sun", "water", "tree", "flower", "grass", "garden", "plant"]),
+             ["sun", "water", "tree", "flower", "grass", "garden", "plant", "school", "new", "them"]),
             ("plants-need", "Plants need air, water and sun.", "p44", "sentence", ["Plants need"]),
             ("start-to-read", "Start to read：Plants can give us many things", "p45", "sentence",
              ["give us", "Plants can give"]),
