@@ -389,7 +389,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 7 单元生字组成的词。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 7 单元生字组成的词。 CH-98：另补第 7 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。",
     "questions": [
       {
         "id": "sf1",
@@ -500,6 +500,292 @@
           "名字"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "sfx1",
+        "lesson": 20,
+        "sentence": "选出正确的字：放学后他按时___家。",
+        "options": [
+          "返",
+          "饭",
+          "反"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx2",
+        "lesson": 20,
+        "sentence": "选出正确的字：石头上长满了青___。",
+        "options": [
+          "台",
+          "苔",
+          "抬"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx3",
+        "lesson": 20,
+        "sentence": "选出正确的字：她用毛巾___去桌上的水。",
+        "options": [
+          "沫",
+          "末",
+          "抹"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx4",
+        "lesson": 20,
+        "sentence": "选出正确的字：这里气候适___，四季如春。",
+        "options": [
+          "宜",
+          "宣",
+          "宙"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx5",
+        "lesson": 20,
+        "sentence": "选出正确的字：玩得不___乐乎。",
+        "options": [
+          "弈",
+          "亦",
+          "亥"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx6",
+        "lesson": 21,
+        "sentence": "选出正确的字：这个办法真___。",
+        "options": [
+          "炒",
+          "抄",
+          "妙"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx7",
+        "lesson": 21,
+        "sentence": "选出正确的字：乐队开始演___。",
+        "options": [
+          "奏",
+          "秦",
+          "泰"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx8",
+        "lesson": 21,
+        "sentence": "选出正确的字：听到好消息，他十分___动。",
+        "options": [
+          "邀",
+          "激",
+          "浇"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx9",
+        "lesson": 21,
+        "sentence": "选出正确的字：长城是___大的建筑。",
+        "options": [
+          "违",
+          "讳",
+          "伟"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx10",
+        "lesson": 21,
+        "sentence": "选出正确的字：燕子在梁上___喃。",
+        "options": [
+          "呢",
+          "泥",
+          "尼"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx11",
+        "lesson": 21,
+        "sentence": "选出正确的字：她轻轻___喃自语。",
+        "options": [
+          "楠",
+          "喃",
+          "南"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx12",
+        "lesson": 21,
+        "sentence": "选出正确的字：水杯里___满了热水。",
+        "options": [
+          "冲",
+          "允",
+          "充"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx13",
+        "lesson": 21,
+        "sentence": "选出正确的字：他爱好乐___。",
+        "options": [
+          "器",
+          "嚣",
+          "哭"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx14",
+        "lesson": 21,
+        "sentence": "选出正确的字：河水___入大海。",
+        "options": [
+          "泛",
+          "汇",
+          "汽"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx15",
+        "lesson": 21,
+        "sentence": "选出正确的字：他一边走一边哼着___哩啦啦的小曲。",
+        "options": [
+          "埋",
+          "理",
+          "哩"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx16",
+        "lesson": 22,
+        "sentence": "选出正确的字：风车在风中___转。",
+        "options": [
+          "旋",
+          "施",
+          "族"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx17",
+        "lesson": 22,
+        "sentence": "选出正确的字：过年贴春联是传统习___。",
+        "options": [
+          "浴",
+          "俗",
+          "裕"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx18",
+        "lesson": 22,
+        "sentence": "选出正确的字：他蹲得太久，腿发___了。",
+        "options": [
+          "磨",
+          "摩",
+          "麻"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx19",
+        "lesson": 22,
+        "sentence": "选出正确的字：排队要按顺___走。",
+        "options": [
+          "序",
+          "厅",
+          "字"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx20",
+        "lesson": 22,
+        "sentence": "选出正确的字：他对朋友忠___不渝。",
+        "options": [
+          "页",
+          "贞",
+          "员"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx21",
+        "lesson": 22,
+        "sentence": "选出正确的字：她跳舞的___势很美。",
+        "options": [
+          "咨",
+          "资",
+          "姿"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx22",
+        "lesson": 22,
+        "sentence": "选出正确的字：春雨过后，竹___长得很快。",
+        "options": [
+          "笋",
+          "荀",
+          "苟"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx23",
+        "lesson": 22,
+        "sentence": "选出正确的字：他跑得比我快，___过了我。",
+        "options": [
+          "招",
+          "超",
+          "迢"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx24",
+        "lesson": 22,
+        "sentence": "选出正确的字：这件事很平___。",
+        "options": [
+          "几",
+          "风",
+          "凡"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx25",
+        "lesson": 22,
+        "sentence": "选出正确的字：宇宙有许多___秘。",
+        "options": [
+          "奥",
+          "粤",
+          "澳"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx26",
+        "lesson": 22,
+        "sentence": "选出正确的字：这是我们之间的___密。",
+        "options": [
+          "必",
+          "秘",
+          "泌"
+        ],
+        "answerIndex": 1
       }
     ]
   },
@@ -877,6 +1163,83 @@
           "螃",
           "旁",
           "磅"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr35",
+        "lesson": 22,
+        "sentence": "沙滩上有一只漂亮的海___壳，里面还藏着小秘密。",
+        "options": [
+          "螺",
+          "骡",
+          "裸"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr36",
+        "lesson": 22,
+        "sentence": "海边的礁石下躲着一只横行的___蟹。",
+        "options": [
+          "螃",
+          "旁",
+          "磅"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr37",
+        "lesson": 22,
+        "sentence": "池塘里游来一条金色的___鱼，尾巴摆得真好看。",
+        "options": [
+          "鲤",
+          "哩",
+          "理"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr38",
+        "lesson": 22,
+        "sentence": "渔夫网里捞上来几条银色的___鱼，鲜活极了。",
+        "options": [
+          "鲫",
+          "即",
+          "节"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr39",
+        "lesson": 22,
+        "sentence": "深海里的___鱼游得很快，小鱼都躲着它。",
+        "options": [
+          "鲨",
+          "纱",
+          "沙"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr40",
+        "lesson": 22,
+        "sentence": "夜晚的草丛里，萤火虫和蟋蟀、蝈蝈、___虫一起热闹起来。",
+        "options": [
+          "昆",
+          "混",
+          "棍"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr41",
+        "lesson": 22,
+        "sentence": "听到好消息，他的神___一下子变得轻松起来。",
+        "options": [
+          "态",
+          "太",
+          "泰"
         ],
         "answerIndex": 0
       }

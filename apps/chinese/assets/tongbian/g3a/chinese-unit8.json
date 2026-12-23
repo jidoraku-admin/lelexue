@@ -1102,6 +1102,149 @@
           "堵"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "tr40",
+        "lesson": 25,
+        "sentence": "早晨，他___开惺忪的睡眼，窗外已经亮了。",
+        "options": [
+          "睁",
+          "挣",
+          "峥"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr41",
+        "lesson": 25,
+        "sentence": "小女孩___着大眼睛，一下一下地看着雪花。",
+        "options": [
+          "眨",
+          "乏",
+          "贬"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr42",
+        "lesson": 25,
+        "sentence": "弟弟把眼睛___得圆圆的，盯着魔术师的手。",
+        "options": [
+          "瞪",
+          "澄",
+          "凳"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr43",
+        "lesson": 25,
+        "sentence": "他躲在树后，___着远处走来的客人。",
+        "options": [
+          "瞅",
+          "揪",
+          "啾"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr44",
+        "lesson": 25,
+        "sentence": "听了妈妈的故事，姐姐感动得眼___湿润了。",
+        "options": [
+          "眶",
+          "框",
+          "匡"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr45",
+        "lesson": 25,
+        "sentence": "小鹿看见陌生人，吓得___在原地不敢动。",
+        "options": [
+          "呆",
+          "保",
+          "杲"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr46",
+        "lesson": 25,
+        "sentence": "这次考试作弊的事，有目共___，没人能抵赖。",
+        "options": [
+          "睹",
+          "赌",
+          "堵"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr47",
+        "lesson": 24,
+        "sentence": "这道题我想再___一次，看看结果对不对。",
+        "options": [
+          "试",
+          "式",
+          "拭"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr48",
+        "lesson": 24,
+        "sentence": "老师给每人发了一张练习___。",
+        "options": [
+          "掸",
+          "弹",
+          "单"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr49",
+        "lesson": 24,
+        "sentence": "下课后，老师把我___下来问了几句话。",
+        "options": [
+          "留",
+          "溜",
+          "榴"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr50",
+        "lesson": 24,
+        "sentence": "暑假我在外婆家___过了一个月。",
+        "options": [
+          "镀",
+          "度",
+          "渡"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr51",
+        "lesson": 24,
+        "sentence": "听到好消息，大家兴___得跳了起来。",
+        "options": [
+          "奔",
+          "夯",
+          "奋"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr52",
+        "lesson": 25,
+        "sentence": "听了这话，他心中的___火一下子升了起来。",
+        "options": [
+          "怒",
+          "努",
+          "奴"
+        ],
+        "answerIndex": 0
       }
     ]
   },

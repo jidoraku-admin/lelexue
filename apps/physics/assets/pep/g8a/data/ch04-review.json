@@ -1350,6 +1350,186 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i821",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：高楼的玻璃幕墙在阳光下特别刺眼，造成光污染，主要原因是？"
+   },
+   "options": [
+    {
+     "text": "玻璃表面光滑，强光被集中反射"
+    },
+    {
+     "text": "玻璃会自己发光"
+    },
+    {
+     "text": "玻璃把光全部吸收"
+    },
+    {
+     "text": "玻璃让光发生了色散"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "表面光滑的玻璃发生镜面反射，反射光集中射向同一方向，十分刺眼。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第2节拓展点（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i822",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪种做法有利于减少光污染？"
+   },
+   "options": [
+    {
+     "text": "大面积使用镜面玻璃装饰外墙"
+    },
+    {
+     "text": "外墙改用表面粗糙的材料"
+    },
+    {
+     "text": "把路灯都换成更亮的灯"
+    },
+    {
+     "text": "在路口加装强光灯"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "表面粗糙的材料使光向各方向漫反射，不会集中成一束强光，可减少光污染。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第2节拓展点（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i823",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：夏天在沙漠里有时能看到远处空中浮着景物的像，这是什么现象？"
+   },
+   "options": [
+    {
+     "text": "光的折射"
+    },
+    {
+     "text": "光的直线传播"
+    },
+    {
+     "text": "光的色散"
+    },
+    {
+     "text": "小孔成像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "空气冷热不均，光在其中传播时不断折射，形成海市蜃楼。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第4节拓展点（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i824",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "海市蜃楼说明了什么？"
+   },
+   "options": [
+    {
+     "text": "光在不均匀的空气中传播方向会改变"
+    },
+    {
+     "text": "光只能沿直线传播"
+    },
+    {
+     "text": "空中真的有一座城"
+    },
+    {
+     "text": "光速在空气中变为零"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "光在密度不均匀的空气中会不断折射，传播方向改变，所以看到浮在空中的像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第4节拓展点（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }

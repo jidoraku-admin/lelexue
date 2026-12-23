@@ -630,7 +630,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 6 单元生字组成的词。",
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 6 单元生字组成的词。 CH-98：另补第 6 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。",
     "questions": [
       {
         "id": "sf1",
@@ -752,6 +752,468 @@
           "扮演"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "sfx1",
+        "lesson": 16,
+        "sentence": "选出正确的字：他一点也不勤快，是个又___又贪睡的孩子。",
+        "options": [
+          "懒",
+          "赖",
+          "嫩"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx2",
+        "lesson": 16,
+        "sentence": "选出正确的字：请把这束花___进花瓶里。",
+        "options": [
+          "抽",
+          "插",
+          "捅"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx3",
+        "lesson": 16,
+        "sentence": "选出正确的字：小鸟在树枝上___息。",
+        "options": [
+          "栖",
+          "西",
+          "柄"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx4",
+        "lesson": 16,
+        "sentence": "选出正确的字：他是我们家年纪最大的长___。",
+        "options": [
+          "背",
+          "悲",
+          "辈"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx5",
+        "lesson": 16,
+        "sentence": "选出正确的字：这片土地肥沃又富___。",
+        "options": [
+          "绕",
+          "饶",
+          "烧"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx6",
+        "lesson": 16,
+        "sentence": "选出正确的字：这里的风景很___美。",
+        "options": [
+          "忧",
+          "优",
+          "扰"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx7",
+        "lesson": 16,
+        "sentence": "选出正确的字：他小心地沿着山___往下走。",
+        "options": [
+          "涯",
+          "崖",
+          "岩"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx8",
+        "lesson": 16,
+        "sentence": "选出正确的字：明天我要___加学校的运动会。",
+        "options": [
+          "参",
+          "叁",
+          "惨"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx9",
+        "lesson": 16,
+        "sentence": "选出正确的字：大老虎很有___风。",
+        "options": [
+          "咸",
+          "感",
+          "威"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx10",
+        "lesson": 16,
+        "sentence": "选出正确的字：他从小练___，身体很结实。",
+        "options": [
+          "武",
+          "式",
+          "试"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx11",
+        "lesson": 16,
+        "sentence": "选出正确的字：冬天很冷，他穿了一件___棉衣。",
+        "options": [
+          "原",
+          "厚",
+          "后"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx12",
+        "lesson": 16,
+        "sentence": "选出正确的字：农民伯伯给菜地施了一些肥料，也就是___肥。",
+        "options": [
+          "粪",
+          "异",
+          "类"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx13",
+        "lesson": 17,
+        "sentence": "选出正确的字：孩子们在沙___上捡贝壳。",
+        "options": [
+          "难",
+          "摊",
+          "滩"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx14",
+        "lesson": 17,
+        "sentence": "选出正确的字：他伸出手___，拉住了小伙伴。",
+        "options": [
+          "避",
+          "臂",
+          "壁"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx15",
+        "lesson": 17,
+        "sentence": "选出正确的字：不管别人怎么叫他，他都不理___。",
+        "options": [
+          "采",
+          "睬",
+          "菜"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx16",
+        "lesson": 17,
+        "sentence": "选出正确的字：每___周末，我都去公园散步。",
+        "options": [
+          "缝",
+          "逢",
+          "峰"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx17",
+        "lesson": 17,
+        "sentence": "选出正确的字：我们住在海___小城里。",
+        "options": [
+          "宾",
+          "滨",
+          "缤"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx18",
+        "lesson": 17,
+        "sentence": "选出正确的字：他的左___膊受了点轻伤。",
+        "options": [
+          "胳",
+          "路",
+          "格"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx19",
+        "lesson": 17,
+        "sentence": "选出正确的字：这辆大卡车能___很多货物。",
+        "options": [
+          "栽",
+          "载",
+          "裁"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx20",
+        "lesson": 18,
+        "sentence": "选出正确的字：春天来了，河面上的冰雪慢慢___化。",
+        "options": [
+          "融",
+          "隔",
+          "虫"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx21",
+        "lesson": 18,
+        "sentence": "选出正确的字：把种子放进水里___泡一夜。",
+        "options": [
+          "侵",
+          "浸",
+          "寝"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx22",
+        "lesson": 18,
+        "sentence": "选出正确的字：看到好朋友来了，大家都很高___。",
+        "options": [
+          "兴",
+          "典",
+          "共"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx23",
+        "lesson": 18,
+        "sentence": "选出正确的字：他向___边走了两步，让出了路。",
+        "options": [
+          "测",
+          "侧",
+          "则"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx24",
+        "lesson": 18,
+        "sentence": "选出正确的字：看到满山的红叶，大家___喜不已。",
+        "options": [
+          "斤",
+          "听",
+          "欣"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx25",
+        "lesson": 18,
+        "sentence": "选出正确的字：我给远方的朋友写了一___信。",
+        "options": [
+          "封",
+          "对",
+          "村"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx26",
+        "lesson": 18,
+        "sentence": "选出正确的字：小牛正在吃母牛的___汁。",
+        "options": [
+          "孔",
+          "乳",
+          "孕"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx27",
+        "lesson": 18,
+        "sentence": "选出正确的字：一只小鸟停在树___上唱歌。",
+        "options": [
+          "稍",
+          "梢",
+          "捎"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx28",
+        "lesson": 18,
+        "sentence": "选出正确的字：晚上，我们在山脚下的小屋里住___。",
+        "options": [
+          "宿",
+          "缩",
+          "寂"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx29",
+        "lesson": 18,
+        "sentence": "选出正确的字：他舍不得离开这个美丽的校园，真是依依不___。",
+        "options": [
+          "合",
+          "舍",
+          "含"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx30",
+        "lesson": 18,
+        "sentence": "选出正确的字：生病了要按时吃___。",
+        "options": [
+          "约",
+          "药",
+          "跃"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx31",
+        "lesson": 18,
+        "sentence": "选出正确的字：冬天到了，小熊躲进洞里___觉。",
+        "options": [
+          "眠",
+          "民",
+          "明"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx32",
+        "lesson": 19,
+        "sentence": "选出正确的字：这个港口的___易非常繁荣。",
+        "options": [
+          "留",
+          "贸",
+          "贫"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx33",
+        "lesson": 19,
+        "sentence": "选出正确的字：做错了事，他心里感到很惭___。",
+        "options": [
+          "愧",
+          "槐",
+          "鬼"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx34",
+        "lesson": 19,
+        "sentence": "选出正确的字：这件事___有他一个人知道。",
+        "options": [
+          "仅",
+          "谨",
+          "近"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx35",
+        "lesson": 19,
+        "sentence": "选出正确的字：同学们围在一起___论春游的事。",
+        "options": [
+          "仪",
+          "议",
+          "义"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx36",
+        "lesson": 19,
+        "sentence": "选出正确的字：市___府为居民修建了新公园。",
+        "options": [
+          "正",
+          "征",
+          "政"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfx37",
+        "lesson": 19,
+        "sentence": "选出正确的字：市政___门口停着一排汽车。",
+        "options": [
+          "付",
+          "府",
+          "腐"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx38",
+        "lesson": 19,
+        "sentence": "选出正确的字：毕业时，老师___给我们每人一本书。",
+        "options": [
+          "增",
+          "赠",
+          "憎"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx39",
+        "lesson": 19,
+        "sentence": "选出正确的字：夜晚的城市灯光变___出不同的颜色。",
+        "options": [
+          "幼",
+          "幻",
+          "纠"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx40",
+        "lesson": 19,
+        "sentence": "选出正确的字：夜空中绽放出美丽的烟火，火___五彩缤纷。",
+        "options": [
+          "焰",
+          "陷",
+          "馅"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfx41",
+        "lesson": 19,
+        "sentence": "选出正确的字：她的姨妈住在___门。",
+        "options": [
+          "奥",
+          "澳",
+          "懊"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfx42",
+        "lesson": 19,
+        "sentence": "选出正确的字：在联欢会上，小明___成了一只小白兔。",
+        "options": [
+          "扮",
+          "份",
+          "粉"
+        ],
+        "answerIndex": 0
       }
     ]
   },

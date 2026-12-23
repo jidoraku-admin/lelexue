@@ -3112,13 +3112,117 @@
        ]
       ]
      ]
+    },
+    "亲": {
+     "pinyin": "qīn",
+     "radical": "立",
+     "radicalName": "立字旁",
+     "strokeCount": 9,
+     "structure": "上下",
+     "meaning": "关系近；亲人",
+     "words": [
+      "亲人",
+      "亲切"
+     ]
+    },
+    "祖": {
+     "pinyin": "zǔ",
+     "radical": "礻",
+     "radicalName": "示字旁",
+     "strokeCount": 9,
+     "structure": "左右",
+     "meaning": "父母亲的上一辈",
+     "words": [
+      "祖先",
+      "祖国"
+     ]
+    },
+    "羽": {
+     "pinyin": "yǔ",
+     "radical": "羽",
+     "radicalName": "羽字旁",
+     "strokeCount": 6,
+     "structure": "独体",
+     "meaning": "鸟的羽毛",
+     "words": [
+      "羽毛",
+      "羽翼"
+     ]
+    },
+    "翠": {
+     "pinyin": "cuì",
+     "radical": "羽",
+     "radicalName": "羽字头",
+     "strokeCount": 14,
+     "structure": "上下",
+     "meaning": "青绿色",
+     "words": [
+      "翠绿",
+      "翠鸟"
+     ]
+    },
+    "蓝": {
+     "pinyin": "lán",
+     "radical": "艹",
+     "radicalName": "草字头",
+     "strokeCount": 13,
+     "structure": "上下",
+     "meaning": "像晴朗天空的颜色",
+     "words": [
+      "蓝天",
+      "蓝色"
+     ]
+    },
+    "静": {
+     "pinyin": "jìng",
+     "radical": "青",
+     "radicalName": "青字旁",
+     "strokeCount": 14,
+     "structure": "左右",
+     "meaning": "不出声；不动",
+     "words": [
+      "安静",
+      "寂静"
+     ]
+    },
+    "悄": {
+     "pinyin": "qiāo",
+     "radical": "忄",
+     "radicalName": "竖心旁",
+     "strokeCount": 10,
+     "structure": "左右",
+     "meaning": "没有声音",
+     "words": [
+      "悄悄",
+      "悄声"
+     ]
+    },
+    "吞": {
+     "pinyin": "tūn",
+     "radical": "口",
+     "radicalName": "口字底",
+     "strokeCount": 7,
+     "structure": "上下",
+     "meaning": "整个咽下去",
+     "words": [
+      "吞下",
+      "吞食"
+     ]
     }
    },
    "writeChars": [
     "搭",
+    "亲",
+    "祖",
     "披",
     "摇",
     "停",
+    "羽",
+    "翠",
+    "蓝",
+    "静",
+    "悄",
+    "吞",
     "捕"
    ]
   },
@@ -5476,13 +5580,78 @@
        ]
       ]
      ]
+    },
+    "盛": {
+     "pinyin": "shèng",
+     "radical": "皿",
+     "radicalName": "皿字底",
+     "strokeCount": 11,
+     "structure": "上下",
+     "meaning": "兴旺；丰富",
+     "words": [
+      "盛开",
+      "茂盛"
+     ]
+    },
+    "耍": {
+     "pinyin": "shuǎ",
+     "radical": "而",
+     "radicalName": "而字旁",
+     "strokeCount": 9,
+     "structure": "上下",
+     "meaning": "玩；戏弄",
+     "words": [
+      "玩耍",
+      "耍赖"
+     ]
+    },
+    "使": {
+     "pinyin": "shǐ",
+     "radical": "亻",
+     "radicalName": "单人旁",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "用；让",
+     "words": [
+      "使用",
+      "使劲"
+     ]
+    },
+    "欠": {
+     "pinyin": "qiàn",
+     "radical": "欠",
+     "radicalName": "欠字旁",
+     "strokeCount": 4,
+     "structure": "独体",
+     "meaning": "缺少；不够",
+     "words": [
+      "欠债",
+      "欠缺"
+     ]
+    },
+    "朝": {
+     "pinyin": "cháo",
+     "radical": "月",
+     "radicalName": "月字旁",
+     "strokeCount": 12,
+     "structure": "左右",
+     "meaning": "面对；向着",
+     "words": [
+      "朝着",
+      "朝阳"
+     ]
     }
    },
    "writeChars": [
     "蒲",
     "英",
+    "盛",
+    "耍",
+    "使",
     "劲",
     "脸",
+    "欠",
+    "朝",
     "钓",
     "察",
     "拢",
