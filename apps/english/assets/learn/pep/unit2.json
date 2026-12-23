@@ -27,11 +27,13 @@
         {"type": "scene", "text": "朋友的家人更多：有叔叔阿姨，还有小宝宝。每个家都不一样，灯灯想一个个问清楚。"},
         {"type": "vocab", "text": "uncle 是叔叔或舅舅，aunt 是阿姨或姑姑，cousin 是堂兄弟姐妹或表兄弟姐妹。", "words": ["uncle", "aunt", "cousin"]},
         {"type": "vocab", "text": "brother 是哥哥或弟弟。baby sister 是还在襁褓里的小妹妹。", "words": ["brother", "baby", "sister"]},
+        {"type": "pattern", "text": "说自己有什么亲人，用 I have a/an ___.，比如 I have a brother. I have an uncle.（uncle 以元音开头，前面用 an）", "words": ["brother", "uncle"]},
         {"type": "pattern", "text": "想确认是谁，就问 Is this your ___? 答对说 Yes, it is. 答错说 No, it's my ___. 换词多问几遍。", "words": ["brother", "cousin"]},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "别人问 Is this your brother? 他其实是你的表哥，应该答？", "options": ["No, it's my cousin.", "Yes, it is.", "Nice to meet you."], "answer": 0, "replayScreen": 3}}
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "别人问 Is this your brother? 他其实是你的表哥，应该答？", "options": ["No, it's my cousin.", "Yes, it is.", "Nice to meet you."], "answer": 0, "replayScreen": 4}}
       ],
       "keyPoints": [
         "uncle 叔叔，aunt 阿姨，cousin 表亲。",
+        "I have a/an ___. 我有___。",
         "确认家人用 Is this your ___?",
         "不是就说 No, it's my ___.",
         "是就说 Yes, it is."
