@@ -1737,7 +1737,8 @@
         "What colour is it": [
          "u5-a",
          "u5-b",
-         "u5-c"
+         "u5-c",
+         "u5-d"
         ]
        },
        "practice": {
@@ -1764,7 +1765,8 @@
        ],
        "study": {
         "make": [
-         "u5-a"
+         "u5-a",
+         "u5-d"
         ]
        },
        "practice": {
@@ -1793,14 +1795,19 @@
        "study": {
         "blue": [
          "u5-a",
-         "u5-c"
+         "u5-c",
+         "u5-d"
         ],
         "purple": [
          "u5-a",
-         "u5-b"
+         "u5-b",
+         "u5-d"
         ],
         "brown": [
          "u5-b"
+        ],
+        "yellow": [
+         "u5-d"
         ],
         "duck": [
          "u5-c"
@@ -1813,6 +1820,9 @@
         ]
        },
        "practice": {
+        "green": [
+         "english.g3.pep.u05.ch024"
+        ],
         "blue": [
          "english.g3.pep.u05.ch003",
          "english.g3.pep.u05.ch004",
@@ -1827,6 +1837,9 @@
          "english.g3.pep.u05.ch004",
          "english.g3.pep.u05.ch008",
          "english.g3.pep.u05.cd003"
+        ],
+        "yellow": [
+         "english.g3.pep.u05.ch023"
         ],
         "duck": [
          "english.g3.pep.u05.ch019",
@@ -1905,7 +1918,8 @@
         "white",
         "black",
         "colour",
-        "draw"
+        "draw",
+        "some"
        ],
        "study": {
         "pink": [
@@ -1918,7 +1932,8 @@
          "u5-c"
         ],
         "red": [
-         "u5-a"
+         "u5-a",
+         "u5-d"
         ],
         "white": [
          "u5-a",
@@ -1932,7 +1947,8 @@
         "colour": [
          "u5-a",
          "u5-b",
-         "u5-c"
+         "u5-c",
+         "u5-d"
         ]
        },
        "practice": {
@@ -1949,7 +1965,7 @@
         "red": [
          "english.g3.pep.u05.ch017",
          "english.g3.pep.u05.ch018",
-         "english.g3.pep.u05.tr004"
+         "english.g3.pep.u05.ch022"
         ],
         "white": [
          "english.g3.pep.u05.ch002",
