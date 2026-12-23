@@ -23,7 +23,6 @@ void main() {
     'en.g3a.u03.b.start-to-read',
     'en.g3a.u04.b.we-can-help',
     'en.g3a.u05.a.what-colour',
-    'en.g3a.u05.b.colour-words-b',
     'en.g3a.u05.b.colours-you-like',
     'en.g3a.u05.b.listen-do',
     'en.g3a.u06.b.chant-body',
