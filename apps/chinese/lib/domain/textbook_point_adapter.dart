@@ -29,16 +29,16 @@ SentenceFillConfig? buildTextbookPointFillConfig(
       continue;
     }
     final sentence = i.question.replaceAll(RegExp('_{3,}'), '___');
-    final options = [
+    final options = shuffledById(i.id, [
       for (var k = 0; k < i.options.length; k++)
         GameItem(id: '${i.id}-$k', prompt: i.options[k]),
-    ];
+    ]);
     questions.add(
       SentenceFillQuestion(
         id: '${group.id}-${i.id}',
         sentence: sentence,
         options: options,
-        answer: options[i.options.indexOf(answer)],
+        answer: options.firstWhere((o) => o.prompt == answer),
       ),
     );
   }
@@ -66,21 +66,43 @@ SentenceFillConfig? buildTextbookPointChoiceConfig(
     if (answer == null || i.options.length < 2 || !i.options.contains(answer)) {
       continue;
     }
-    final options = [
+    final options = shuffledById(i.id, [
       for (var k = 0; k < i.options.length; k++)
         GameItem(id: '${i.id}-$k', prompt: i.options[k]),
-    ];
+    ]);
     questions.add(
       SentenceFillQuestion(
         id: '${group.id}-${i.id}',
         sentence: '${i.question}  ___',
         options: options,
-        answer: options[i.options.indexOf(answer)],
+        answer: options.firstWhere((o) => o.prompt == answer),
       ),
     );
   }
   if (questions.isEmpty) return null;
   return SentenceFillConfig(questions: questions, onAnswer: onAnswer);
+}
+
+/// CH-112：按题 id 固定种子洗牌（同一题每次顺序一致，可复现），避免答案恒在第 1 项。
+List<GameItem> shuffledById(String id, List<GameItem> items) {
+  var h = 0x811c9dc5;
+  for (final c in id.codeUnits) {
+    h = ((h ^ c) * 0x01000193) & 0x7fffffff;
+  }
+  var state = h == 0 ? 1 : h;
+  int next() {
+    state = (state * 1103515245 + 12345) & 0x7fffffff;
+    return state >> 8;
+  }
+
+  final out = [...items];
+  for (var n = out.length - 1; n > 0; n--) {
+    final j = next() % (n + 1);
+    final t = out[n];
+    out[n] = out[j];
+    out[j] = t;
+  }
+  return out;
 }
 
 /// 字音类组里的连线题转配对配置：每道连线题的各对合并为一局；没有连线题返回 null。
