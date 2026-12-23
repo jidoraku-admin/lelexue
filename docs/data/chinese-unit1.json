@@ -99,6 +99,48 @@
         "lesson": 2
       },
       {
+        "id": "cz2-润",
+        "char": "润",
+        "pinyin": "rùn",
+        "lesson": 2
+      },
+      {
+        "id": "cz2-狂",
+        "char": "狂",
+        "pinyin": "kuáng",
+        "lesson": 2
+      },
+      {
+        "id": "cz2-功",
+        "char": "功",
+        "pinyin": "gōng",
+        "lesson": 2
+      },
+      {
+        "id": "cz2-互",
+        "char": "互",
+        "pinyin": "hù",
+        "lesson": 2
+      },
+      {
+        "id": "cz2-碰",
+        "char": "碰",
+        "pinyin": "pèng",
+        "lesson": 2
+      },
+      {
+        "id": "cz2-黄",
+        "char": "黄",
+        "pinyin": "huáng",
+        "lesson": 2
+      },
+      {
+        "id": "cz2-急",
+        "char": "急",
+        "pinyin": "jí",
+        "lesson": 2
+      },
+      {
         "id": "cz3-例",
         "char": "例",
         "pinyin": "lì",
@@ -411,7 +453,7 @@
     ]
   },
   "stepSentenceFill": {
-    "note": "句中选词填空（学科内静态题，不属于框架），对应 §6B 第 2 步「句中运用」（《花的学校》）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 2 课生字组成的词。 CH-98：另补第 1 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补词语表词选词填空 20 题（id 以 sfw 开头），使第 1、2 课词语表词每词至少 2 道练。",
+    "note": "句中选词填空（学科内静态题，不属于框架），对应 §6B 第 2 步「句中运用」（《花的学校》）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 2 课生字组成的词。 CH-98：另补第 1 单元识字表字各 1 道形近字辨认题（id 以 sfx 开头，沿用句中选词模板）。 CH-105：另补词语表词选词填空 20 题（id 以 sfw 开头），使第 1、2 课词语表词每词至少 2 道练。 CH-110：另补第 1 课「读一读，记一记」12 词选词填空 24 题（sfw21 起），每词 2 道。",
     "questions": [
       {
         "id": "sf1",
@@ -1138,6 +1180,270 @@
           "思"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "sfw21",
+        "lesson": 1,
+        "sentence": "运动会上，同学们精神___，喊声响彻操场。",
+        "options": [
+          "昂扬",
+          "疲倦",
+          "安静"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw22",
+        "lesson": 1,
+        "sentence": "听到这个好消息，大家的斗志更加___了。",
+        "options": [
+          "沉默",
+          "昂扬",
+          "迟到"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw23",
+        "lesson": 1,
+        "sentence": "这块手表价格___，妈妈觉得不值得买。",
+        "options": [
+          "便宜",
+          "结实",
+          "昂贵"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw24",
+        "lesson": 1,
+        "sentence": "他攒了很久的钱，也没舍得买那件___的玩具。",
+        "options": [
+          "昂贵",
+          "破旧",
+          "普通"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw25",
+        "lesson": 1,
+        "sentence": "升旗时，同学们___地站着，神情庄重。",
+        "options": [
+          "东张西望",
+          "昂首挺胸",
+          "无精打采"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw26",
+        "lesson": 1,
+        "sentence": "走上领奖台，他___，脸上洋溢着自豪。",
+        "options": [
+          "低头",
+          "弯腰",
+          "昂首挺胸"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw27",
+        "lesson": 1,
+        "sentence": "节日里，一面面彩旗在广场上空___。",
+        "options": [
+          "飘扬",
+          "沉没",
+          "落下"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw28",
+        "lesson": 1,
+        "sentence": "悠扬的歌声随着风___到很远的地方。",
+        "options": [
+          "停住",
+          "飘扬",
+          "沉默"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw29",
+        "lesson": 1,
+        "sentence": "老师当众___了他乐于助人的行为。",
+        "options": [
+          "批评",
+          "嘲笑",
+          "表扬"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw30",
+        "lesson": 1,
+        "sentence": "他得到了老师的___，心里美滋滋的。",
+        "options": [
+          "表扬",
+          "批评",
+          "争吵"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw31",
+        "lesson": 1,
+        "sentence": "说起这次旅行，她___，话也多了起来。",
+        "options": [
+          "无精打采",
+          "神采飞扬",
+          "垂头丧气"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw32",
+        "lesson": 1,
+        "sentence": "领奖时，他___地向大家挥手。",
+        "options": [
+          "愁眉苦脸",
+          "默默无声",
+          "神采飞扬"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw33",
+        "lesson": 1,
+        "sentence": "教室的___上贴满了同学们画的画。",
+        "options": [
+          "墙壁",
+          "地面",
+          "屋顶"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw34",
+        "lesson": 1,
+        "sentence": "他轻轻敲了敲___，听听里面有没有声音。",
+        "options": [
+          "窗户",
+          "墙壁",
+          "桌子"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw35",
+        "lesson": 1,
+        "sentence": "我们登上古老的___，远处的街道尽收眼底。",
+        "options": [
+          "走廊",
+          "池塘",
+          "城墙"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw36",
+        "lesson": 1,
+        "sentence": "这段___已经有几百年的历史了。",
+        "options": [
+          "城墙",
+          "铅笔",
+          "雨伞"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw37",
+        "lesson": 1,
+        "sentence": "战士们筑起了___般的防线，谁也无法通过。",
+        "options": [
+          "一盘散沙",
+          "铜墙铁壁",
+          "不堪一击"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw38",
+        "lesson": 1,
+        "sentence": "大家团结一心，就像一座___，什么困难都不怕。",
+        "options": [
+          "一盘散沙",
+          "纸糊房子",
+          "铜墙铁壁"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw39",
+        "lesson": 1,
+        "sentence": "小船在水面上轻轻___。",
+        "options": [
+          "摇晃",
+          "安静",
+          "停住"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw40",
+        "lesson": 1,
+        "sentence": "他把瓶子用力___了几下，里面的糖豆哗哗直响。",
+        "options": [
+          "整理",
+          "摇晃",
+          "放下"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw41",
+        "lesson": 1,
+        "sentence": "树叶在微风中轻轻___。",
+        "options": [
+          "安静",
+          "落下",
+          "晃动"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sfw42",
+        "lesson": 1,
+        "sentence": "灯光在墙上不停地___，像一只调皮的小鸟。",
+        "options": [
+          "晃动",
+          "停住",
+          "熄灭"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sfw43",
+        "lesson": 1,
+        "sentence": "他___地背着课文，样子十分有趣。",
+        "options": [
+          "一动不动",
+          "摇头晃脑",
+          "低头不语"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sfw44",
+        "lesson": 1,
+        "sentence": "小弟弟听着音乐，___地打着拍子。",
+        "options": [
+          "一动不动",
+          "呆呆站着",
+          "摇头晃脑"
+        ],
+        "answerIndex": 2
       }
     ]
   },
