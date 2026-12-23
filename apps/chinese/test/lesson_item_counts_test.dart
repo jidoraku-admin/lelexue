@@ -166,7 +166,6 @@ void main() {
   });
 
   test('按课找字组：目标字偏旁与题干一致，干扰字偏旁不同，目标字为该课生字', () {
-    var n = 0;
     for (var u = 1; u <= 8; u++) {
       final fl = data[u]!['stepC_falling'] as Map<String, dynamic>;
       for (final g in _list(fl['lessonGroups'] ?? const [])) {
@@ -180,7 +179,6 @@ void main() {
           }
           continue;
         }
-        n++;
         final want = RegExp('「(.+)」')
             .firstMatch(g['question'] as String)!
             .group(1);
@@ -195,7 +193,7 @@ void main() {
         }
       }
     }
-    expect(n, greaterThanOrEqualTo(3), reason: '偏旁组（U1、U4、U7、U8 保留）需要按课找字组（单元偏旁在该课无生字）');
+    // CH-94：U1、U4、U7、U8 按课找字组也改为字形辨认，偏旁组只剩教材讲偏旁的 U4 口字旁、U7 等顶层目标，不再要求按课偏旁组。
   });
 
   test('句中选词与选词迁移：CH-63-b 新补题的答案词含所标课次生字、选项互不相同', () {
