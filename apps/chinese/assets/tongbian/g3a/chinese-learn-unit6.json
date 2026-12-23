@@ -2819,11 +2819,154 @@
        ]
       ]
      ]
+    },
+    "景": {
+     "pinyin": "jǐng",
+     "radical": "日",
+     "radicalName": "日字头",
+     "strokeCount": 12,
+     "structure": "上下",
+     "meaning": "风景；情形",
+     "words": [
+      "风景",
+      "景色"
+     ]
+    },
+    "淡": {
+     "pinyin": "dàn",
+     "radical": "氵",
+     "radicalName": "三点水",
+     "strokeCount": 11,
+     "structure": "左右",
+     "meaning": "不浓；颜色浅",
+     "words": [
+      "淡水",
+      "浅淡"
+     ]
+    },
+    "浅": {
+     "pinyin": "qiǎn",
+     "radical": "氵",
+     "radicalName": "三点水",
+     "strokeCount": 8,
+     "structure": "左右",
+     "meaning": "从上到下距离小",
+     "words": [
+      "浅水",
+      "深浅"
+     ]
+    },
+    "底": {
+     "pinyin": "dǐ",
+     "radical": "广",
+     "radicalName": "广字旁",
+     "strokeCount": 8,
+     "structure": "半包围",
+     "meaning": "最下面的部分",
+     "words": [
+      "水底",
+      "底下"
+     ]
+    },
+    "岩": {
+     "pinyin": "yán",
+     "radical": "山",
+     "radicalName": "山字头",
+     "strokeCount": 8,
+     "structure": "上下",
+     "meaning": "岩石",
+     "words": [
+      "岩石",
+      "岩洞"
+     ]
+    },
+    "鹿": {
+     "pinyin": "lù",
+     "radical": "鹿",
+     "radicalName": "鹿字旁",
+     "strokeCount": 11,
+     "structure": "半包围",
+     "meaning": "一种善跑的动物",
+     "words": [
+      "小鹿",
+      "梅花鹿"
+     ]
+    },
+    "划": {
+     "pinyin": "huá",
+     "radical": "刂",
+     "radicalName": "立刀旁",
+     "strokeCount": 6,
+     "structure": "左右",
+     "meaning": "用桨拨水前进",
+     "words": [
+      "划船",
+      "划水"
+     ]
+    },
+    "布": {
+     "pinyin": "bù",
+     "radical": "巾",
+     "radicalName": "巾字旁",
+     "strokeCount": 5,
+     "structure": "上下",
+     "meaning": "用棉麻等织成的材料",
+     "words": [
+      "布料",
+      "瀑布"
+     ]
+    },
+    "茂": {
+     "pinyin": "mào",
+     "radical": "艹",
+     "radicalName": "草字头",
+     "strokeCount": 8,
+     "structure": "上下",
+     "meaning": "草木旺盛",
+     "words": [
+      "茂盛",
+      "茂密"
+     ]
+    },
+    "密": {
+     "pinyin": "mì",
+     "radical": "宀",
+     "radicalName": "宝盖头",
+     "strokeCount": 11,
+     "structure": "上下",
+     "meaning": "距离近；空隙小",
+     "words": [
+      "茂密",
+      "密林"
+     ]
+    },
+    "料": {
+     "pinyin": "liào",
+     "radical": "斗",
+     "radicalName": "斗字旁",
+     "strokeCount": 10,
+     "structure": "左右",
+     "meaning": "材料",
+     "words": [
+      "材料",
+      "布料"
+     ]
     }
    },
    "writeChars": [
+    "景",
     "优",
-    "厚"
+    "淡",
+    "浅",
+    "底",
+    "岩",
+    "鹿",
+    "划",
+    "布",
+    "茂",
+    "密",
+    "厚",
+    "料"
    ]
   },
   {
@@ -5793,14 +5936,105 @@
        ]
       ]
      ]
+    },
+    "灰": {
+     "pinyin": "huī",
+     "radical": "火",
+     "radicalName": "火字旁",
+     "strokeCount": 6,
+     "structure": "半包围",
+     "meaning": "像木柴烧完后的颜色",
+     "words": [
+      "灰色",
+      "灰尘"
+     ]
+    },
+    "跟": {
+     "pinyin": "gēn",
+     "radical": "足",
+     "radicalName": "足字旁",
+     "strokeCount": 13,
+     "structure": "左右",
+     "meaning": "在后面紧接着；和",
+     "words": [
+      "跟着",
+      "跟随"
+     ]
+    },
+    "壳": {
+     "pinyin": "qiào",
+     "radical": "士",
+     "radicalName": "士字头",
+     "strokeCount": 7,
+     "structure": "上下",
+     "meaning": "坚硬的外皮",
+     "words": [
+      "地壳",
+      "甲壳"
+     ]
+    },
+    "院": {
+     "pinyin": "yuàn",
+     "radical": "阝",
+     "radicalName": "左耳旁",
+     "strokeCount": 9,
+     "structure": "左右",
+     "meaning": "房屋围着的空地",
+     "words": [
+      "院子",
+      "庭院"
+     ]
+    },
+    "透": {
+     "pinyin": "tòu",
+     "radical": "辶",
+     "radicalName": "走之旁",
+     "strokeCount": 10,
+     "structure": "半包围",
+     "meaning": "穿过；明显",
+     "words": [
+      "透明",
+      "透过"
+     ]
+    },
+    "除": {
+     "pinyin": "chú",
+     "radical": "阝",
+     "radicalName": "左耳旁",
+     "strokeCount": 9,
+     "structure": "左右",
+     "meaning": "去掉",
+     "words": [
+      "除去",
+      "除了"
+     ]
+    },
+    "踩": {
+     "pinyin": "cǎi",
+     "radical": "足",
+     "radicalName": "足字旁",
+     "strokeCount": 15,
+     "structure": "左右",
+     "meaning": "脚底接触物体并用力",
+     "words": [
+      "踩踏",
+      "踩水"
+     ]
     }
    },
    "writeChars": [
     "滨",
     "棕",
     "帆",
+    "灰",
+    "跟",
     "渔",
-    "睬"
+    "壳",
+    "睬",
+    "院",
+    "透",
+    "除",
+    "踩"
    ]
   },
   {
