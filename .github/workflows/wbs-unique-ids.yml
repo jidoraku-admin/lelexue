@@ -1,0 +1,19 @@
+name: WBS 行号唯一性检查
+
+# 多个规划 PR 同时新增行时，合并冲突不会提示同一行号被占两次；这里在改 WBS 的 PR 上检查重复行号。
+on:
+  pull_request:
+    paths:
+      - 'docs/planning/wbs-*.md'
+      - 'scripts/wbs/test_unique_ids.py'
+
+permissions:
+  contents: read
+
+jobs:
+  unique-ids:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest scripts/wbs/test_unique_ids.py
