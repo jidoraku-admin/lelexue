@@ -1,3 +1,4 @@
+import '../feedback_entry.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -112,7 +113,7 @@ class _FrogPondGamePageState extends State<FrogPondGamePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('青蛙吃虫')),
+      appBar: AppBar(title: const Text('青蛙吃虫'), actions: [englishReportButton(gameId: 'frog_pond_game')]),
       body: FutureBuilder<Unit>(
         future: _future,
         builder: (context, snapshot) {

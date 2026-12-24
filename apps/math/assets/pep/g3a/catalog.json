@@ -31,7 +31,8 @@
           "kps": [
             "k001"
           ],
-          "opening": "视视：先从一个方块开始，换个位置看看它的样子吧！"
+          "opening": "视视：先从一个方块开始，换个位置看看它的样子吧！",
+          "noGameReason": "本册还没有可转动、可换位置观察的立体组件，屏幕上无法让学生真的绕物体走一圈；先靠「学」里的换位置动画演示，再用视图配对选择题练"
         },
         {
           "no": 2,
@@ -41,7 +42,8 @@
             "k003",
             "k004"
           ],
-          "opening": "视视：看到的面告诉你物体可能是什么，一起来猜猜！"
+          "opening": "视视：看到的面告诉你物体可能是什么，一起来猜猜！",
+          "noGameReason": "由看到的面反推物体需要多角度立体展示，目前没有这类可操作组件，硬做成拖拽会变成换皮选择题；用讲解加视图配对选择题练，待立体组件上线后再补玩法"
         },
         {
           "no": 3,
@@ -154,7 +156,8 @@
         }
       ],
       "stepFiles": {
-        "expr": "assets/pep/g3a/data/math-g3-unit02-expr-items.json"
+        "expr": "assets/pep/g3a/data/math-g3-unit02-expr-items.json",
+        "sumPick": "assets/pep/g3a/data/math-g3-unit02-sum-pick-items.json"
       },
       "learnFile": "assets/pep/g3a/learn/unit02.json"
     },
@@ -352,7 +355,8 @@
         }
       ],
       "stepFiles": {
-        "placeValue": "assets/pep/g3a/data/math-g3-unit04-place-value-items.json"
+        "placeValue": "assets/pep/g3a/data/math-g3-unit04-place-value-items.json",
+        "sumPick": "assets/pep/g3a/data/math-g3-unit04-sum-pick-items.json"
       },
       "learnFile": "assets/pep/g3a/learn/unit04.json"
     },

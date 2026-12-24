@@ -6,7 +6,8 @@ import 'package:shared/widgets/widgets.dart'
     show LessonScaffold, LxCard, LxColors, LxTheme;
 
 /// 视觉 v2 顶栏：v2 底色、无阴影与滚动着色、标题加粗用 v2 文字色。
-AppBar mathAppBar(String title) => AppBar(
+AppBar mathAppBar(String title, {List<Widget>? actions}) => AppBar(
+  actions: actions,
   title: Text(
     title,
     style: const TextStyle(fontWeight: FontWeight.w800, color: LxColors.text),

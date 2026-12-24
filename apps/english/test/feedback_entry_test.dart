@@ -2,6 +2,7 @@ import 'package:flutter/services.dart' show CachingAssetBundle, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/feedback_entry.dart';
 import 'package:lelexue_english/ui/match_clear_page.dart';
+import 'package:lelexue_english/ui/recognize_game_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/feedback/feedback.dart';
 
@@ -46,6 +47,26 @@ void main() {
     expect(s.context.targetKind, FeedbackTargetKind.game);
     expect(s.context.hasPosition, isTrue);
     expect(s.wrongTarget, 'spelling');
+  });
+
+  testWidgets('看图选词页顶栏有入口且不挡选项', (tester) async {
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: RecognizeGamePage(assetPath: 'assets/data/pep/unit1.json'),
+      ),
+    );
+    final option = find.byKey(const Key('rec-option-0'));
+    for (var i = 0; i < 40 && option.evaluate().isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 200)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
+    expect(option, findsOneWidget);
   });
 
   test('本科模板：发音与拼写', () {

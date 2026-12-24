@@ -1,3 +1,4 @@
+import '../feedback_entry.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'lx_loading_view.dart';
@@ -24,7 +25,7 @@ class _RecognizeGamePageState extends State<RecognizeGamePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('看图选词')),
+      appBar: AppBar(title: const Text('看图选词'), actions: [englishReportButton(gameId: 'recognize_game')]),
       body: FutureBuilder<Unit>(
         future: _future,
         builder: (context, snapshot) {
