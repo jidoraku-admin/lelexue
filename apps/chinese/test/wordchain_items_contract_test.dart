@@ -45,7 +45,7 @@ void main() {
           .expand((l) => (l as List).cast<String>())
           .toSet();
 
-  test('每道题通过契约 v1 校验（V1–V10），状态为 draft，id 与知识点唯一', () {
+  test('每道题通过契约 v1 校验（V1–V10），状态为 pending_review，id 与知识点唯一', () {
     expect(items, isNotEmpty);
     for (final q in items) {
       expect(
@@ -53,7 +53,7 @@ void main() {
         isEmpty,
         reason: q['id'] as String,
       );
-      expect(q['status'], 'draft');
+      expect(q['status'], 'pending_review');
     }
     expect(items.map((q) => q['id']).toSet().length, items.length);
     final kps = items.expand((q) => q['knowledgePoints'] as List).toList();
