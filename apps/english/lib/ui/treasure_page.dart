@@ -98,18 +98,42 @@ class _TreasurePageState extends State<TreasurePage> {
       padding: const EdgeInsets.all(16),
       children: [
         Text(
-          '第 ${r.currentIndex + 1} / ${r.questions.length} 处',
+          '点一格挖宝：第 ${r.currentIndex + 1} 格（共 ${r.questions.length} 格）',
           key: const Key('treasure-progress'),
         ),
-        Row(
+        // 挖宝格：点一格去挖，挖到的亮钻石，错过的打叉。
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
           children: [
-            for (final s in r.states)
-              Icon(
-                s == TreasureState.found
-                    ? Icons.diamond
-                    : s == TreasureState.missed
-                    ? Icons.cancel_outlined
-                    : Icons.help_outline,
+            for (var i = 0; i < r.states.length; i++)
+              InkWell(
+                key: Key('treasure-spot-$i'),
+                onTap: r.states[i] == TreasureState.hidden
+                    ? () => setState(() {
+                        if (r.selectSpot(i)) {
+                          _verdict = null;
+                          _cardSeed++;
+                        }
+                      })
+                    : null,
+                child: Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    color: i == r.currentIndex
+                        ? const Color(0xFFFFE082)
+                        : const Color(0xFFD7CCC8),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Icon(
+                    r.states[i] == TreasureState.found
+                        ? Icons.diamond
+                        : r.states[i] == TreasureState.missed
+                        ? Icons.cancel_outlined
+                        : Icons.grid_view,
+                  ),
+                ),
               ),
           ],
         ),
