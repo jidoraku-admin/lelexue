@@ -1,3 +1,4 @@
+import 'package:shared/feedback/feedback.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/story_film/story_film.dart';
 import 'package:shared/story_film/story_film_video_backend.dart';
@@ -43,7 +44,11 @@ class _UnitStoryPageState extends State<UnitStoryPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: widget.film.title,
-      report: ChemReportButton(targetId: widget.film.title),
+      report: ChemReportButton(
+        targetId: widget.film.id,
+        kind: FeedbackTargetKind.video,
+        sceneId: 'story',
+      ),
       phase: 0,
       onClose: _leave,
       body: SingleChildScrollView(
