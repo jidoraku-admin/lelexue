@@ -68,4 +68,36 @@ void main() {
       expect(find.byType(c.value), findsOneWidget);
     });
   }
+
+  testWidgets('CH-131：课内「练」游戏入口排在选择题步骤之前', (t) async {
+    await t.binding.setSurfaceSize(const Size(900, 2400));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      MaterialApp(
+        home: ChineseEntry(
+          userId: UserId('game-order-u'),
+          tocLoader: () async => _toc,
+          onExit: () {},
+          loader: () async => _unit(1),
+          onAnswer: (_) {},
+          storyLoader: (_) async => throw UnimplementedError(),
+          wordChainLoader: () async => _chain(1),
+          masteryLoader: () async => ChineseMastery.fromJson(
+            _json('mastery-rules/chinese.json'),
+            _json('mastery-rules/chinese-xp.json'),
+          ),
+          unitLoader: (n) async => _unit(n),
+          unitWordChainLoader: (n) async => _chain(n),
+          storage: InMemoryProgressStorage(),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('lesson-1')));
+    await t.pumpAndSettle();
+    double y(String k) => t.getTopLeft(find.byKey(ValueKey(k))).dy;
+    expect(y('practice-play-title'), lessThan(y('game-pair-1')));
+    expect(y('game-pair-1'), lessThan(y('practice-review-title')));
+    expect(y('practice-review-title'), lessThan(y('step-match')));
+  });
 }

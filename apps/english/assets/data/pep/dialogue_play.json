@@ -12,7 +12,7 @@
      "steps": [
       {"speaker": "Miss White", "line": "Hello!", "choices": [
         {"text": "Hi!", "correct": true, "result": "老师笑着点头，请你进教室。", "anim": "smile"},
-        {"text": "I'm fine.", "correct": false, "result": "老师歪着头：我只是想打个招呼。", "anim": "confused"}]},
+        {"text": "Bye!", "correct": false, "result": "老师歪着头：我只是想打个招呼。", "anim": "confused"}]},
       {"speaker": "Miss White", "line": "What's your name?", "choices": [
         {"text": "I'm Sarah.", "correct": true, "result": "老师在名单上写下了你的名字。", "anim": "smile"},
         {"text": "Nice to meet you.", "correct": false, "result": "老师还是不知道你叫什么。", "anim": "confused"},

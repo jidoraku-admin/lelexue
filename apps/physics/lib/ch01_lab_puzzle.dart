@@ -207,6 +207,7 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
                   selected: _tier == p,
                   onSelected: (_) => setState(() {
                     _tier = p;
+                    _solved = false;
                     _misses = 0;
                     _tip = null;
                   }),
@@ -233,7 +234,10 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
             min: 0,
             max: 2,
             divisions: 2,
-            onChanged: (x) => setState(() => _slope = x.round()),
+            onChanged: (x) => setState(() {
+              _slope = x.round();
+              _solved = false;
+            }),
           ),
           Text(d.text('startLabel')),
           Slider(
@@ -242,7 +246,10 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
             min: 0,
             max: 2,
             divisions: 2,
-            onChanged: (x) => setState(() => _start = x.round()),
+            onChanged: (x) => setState(() {
+              _start = x.round();
+              _solved = false;
+            }),
           ),
           Text(
             d.text('readout', {

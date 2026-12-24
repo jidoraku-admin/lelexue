@@ -482,11 +482,11 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "朋友问你 How are you? 哪一句回答合适？"
+    "text": "初次见面，哪一句合适？"
    },
    "options": [
     {
-     "text": "Fine, thank you."
+     "text": "Nice to meet you."
     },
     {
      "text": "This is my dad."
@@ -500,7 +500,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "How are you? 是问候“你好吗”，常答 Fine, thank you."
+    "text": "初次见面常说 Nice to meet you."
    },
    "source": {
     "origin": "original",

@@ -1,0 +1,58 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/lx_ui.dart';
+import 'package:shared/widgets/mascot.dart';
+import 'package:shared/widgets/settlement_panel.dart';
+
+Widget _wrap(Widget child) => MaterialApp(home: Scaffold(body: child));
+
+void main() {
+  test('星级随首次正确率变化，3/6 不再给三星', () {
+    expect(settlementStars(6, 6), 3);
+    expect(settlementStars(5, 6), 2);
+    expect(settlementStars(3, 6), 1);
+    expect(settlementStars(1, 6), 0);
+    expect(settlementStars(0, 0), 0);
+    expect(settlementStars(9, 6), 3);
+  });
+
+  test('乐乐表情随星级', () {
+    expect(settlementPose(3), MascotPose.happy);
+    expect(settlementPose(2), MascotPose.cheer);
+    expect(settlementPose(0), MascotPose.think);
+  });
+
+  testWidgets('显示乐乐、星级、成绩、奖励与三个按钮并可点击', (tester) async {
+    var next = 0, replay = 0, back = 0;
+    await tester.pumpWidget(
+      _wrap(
+        SettlementPanel(
+          firstTryCorrect: 3,
+          total: 6,
+          rewardText: '获得古籍《论语》',
+          onNext: () => next++,
+          onReplay: () => replay++,
+          onBackToLesson: () => back++,
+        ),
+      ),
+    );
+    expect(find.byType(Mascot), findsOneWidget);
+    expect(find.bySemanticsLabel('1 星'), findsOneWidget);
+    expect(find.text('一次答对 3 / 6 题'), findsOneWidget);
+    expect(find.text('获得古籍《论语》'), findsOneWidget);
+    expect(find.byType(LxButton), findsNWidgets(3));
+    await tester.tap(find.text('下一步'));
+    await tester.tap(find.text('再玩一组'));
+    await tester.ensureVisible(find.text('回到课'));
+    await tester.tap(find.text('回到课'));
+    expect([next, replay, back], [1, 1, 1]);
+  });
+
+  testWidgets('无奖励、无回调时不显示对应部分', (tester) async {
+    await tester.pumpWidget(
+      _wrap(const SettlementPanel(firstTryCorrect: 6, total: 6)),
+    );
+    expect(find.byType(LxButton), findsNothing);
+    expect(find.text('太棒了！'), findsOneWidget);
+  });
+}

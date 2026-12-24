@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton, LxCard, LxColors;
+import 'package:shared/widgets/widgets.dart'
+    show LessonScaffold, LxButton, LxCard, LxColors;
 
 import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
@@ -226,37 +227,39 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
   Widget _buildQuestion() {
     final q = _q;
     final showIntro = _index == 0 && _rulerResults.isEmpty && !_introDismissed;
-    return SingleChildScrollView(child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (showIntro) ...[_buildIntro(), const SizedBox(height: 12)],
-        LampCoach(controller: _lamp, hintText: _t('lampHint')),
-        const SizedBox(height: 8),
-        Text(
-          _t('progress')
-              .replaceAll('{n}', '${_index + 1}')
-              .replaceAll('{total}', '${widget.questions.length}'),
-          style: Theme.of(context).textTheme.labelLarge,
-        ),
-        const SizedBox(height: 8),
-        Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 16),
-        if (q is RulerQuestion) _buildRuler(q),
-        const SizedBox(height: 12),
-        if (_feedback.isNotEmpty)
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (showIntro) ...[_buildIntro(), const SizedBox(height: 12)],
+          LampCoach(controller: _lamp, hintText: _t('lampHint')),
+          const SizedBox(height: 8),
           Text(
-            _feedback,
-            style: TextStyle(
-              color: _lastCorrect == true ? LxColors.correct : LxColors.error,
-            ),
+            _t('progress')
+                .replaceAll('{n}', '${_index + 1}')
+                .replaceAll('{total}', '${widget.questions.length}'),
+            style: Theme.of(context).textTheme.labelLarge,
           ),
-        const SizedBox(height: 16),
-        if (_lastCorrect == null)
-          const SizedBox.shrink()
-        else
-          LxButton.primary(onPressed: _next, label: _t('next')),
-      ],
-    ));
+          const SizedBox(height: 8),
+          Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 16),
+          if (q is RulerQuestion) _buildRuler(q),
+          const SizedBox(height: 12),
+          if (_feedback.isNotEmpty)
+            Text(
+              _feedback,
+              style: TextStyle(
+                color: _lastCorrect == true ? LxColors.correct : LxColors.error,
+              ),
+            ),
+          const SizedBox(height: 16),
+          if (_lastCorrect == null)
+            const SizedBox.shrink()
+          else
+            LxButton.primary(onPressed: _next, label: _t('next')),
+        ],
+      ),
+    );
   }
 
   Widget _buildRuler(RulerQuestion q) {
@@ -333,13 +336,6 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
           settlementText(kind: MasteryKind.recognition, results: _rulerResults),
         ),
         const SizedBox(height: 8),
-        Text(
-          _t('masteryLine')
-              .replaceAll('{kp}', widget.knowledgePointId)
-              .replaceAll('{star}', '${ok ? 1 : 0}')
-              .replaceAll('{ok}', '${allResults.where((r) => r).length}')
-              .replaceAll('{total}', '${allResults.length}'),
-        ),
         const SizedBox(height: 16),
         if (Navigator.canPop(context))
           LxButton.primary(
