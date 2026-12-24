@@ -285,6 +285,15 @@ class _QuizPageState extends State<QuizPage> {
             answered: answered,
             onSubmit: _submitClassify,
           )
+        else if (q.level == 3 && q.options.length >= 3)
+          // C-IN-81 ⑦：迁移档改成排除法——逐个划掉不对的，剩下的就是答案。
+          _EliminateOptions(
+            key: ValueKey('eliminate-${q.id}-$_index'),
+            options: q.options,
+            answerIndex: q.answerIndex,
+            answered: answered,
+            onSubmit: _choose,
+          )
         else
           // 手机单列、宽屏（内容区≥600）两列；选项大卡高≥64、字号≥18。
           LayoutBuilder(
@@ -420,6 +429,78 @@ class _ClassifyOptionsState extends State<_ClassifyOptions> {
             label: '确认',
             onPressed: ready
                 ? () => widget.onSubmit([for (final e in _placed) e == true])
+                : null,
+          ),
+      ],
+    );
+  }
+}
+
+/// 迁移档的排除法玩法：点说法把它划掉，只剩一个时点「确认」，剩下的就是你的答案。
+class _EliminateOptions extends StatefulWidget {
+  const _EliminateOptions({
+    super.key,
+    required this.options,
+    required this.answerIndex,
+    required this.answered,
+    required this.onSubmit,
+  });
+
+  final List<String> options;
+  final int answerIndex;
+  final bool answered;
+  final void Function(int option) onSubmit;
+
+  @override
+  State<_EliminateOptions> createState() => _EliminateOptionsState();
+}
+
+class _EliminateOptionsState extends State<_EliminateOptions> {
+  late final List<bool> _out = List.filled(widget.options.length, false);
+
+  int get _left => _out.where((e) => !e).length;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Text(
+          '排除法：点一下划掉你认为不对的说法，只剩一个时点「确认」。再点一次可以恢复。',
+          key: Key('eliminate-hint'),
+          style: TextStyle(color: LxColors.text),
+        ),
+        const SizedBox(height: 8),
+        for (var i = 0; i < widget.options.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: InkWell(
+              key: Key('eliminate-card-$i'),
+              onTap: widget.answered
+                  ? null
+                  : () => setState(() => _out[i] = !_out[i]),
+              child: LxCard(
+                color: widget.answered && i == widget.answerIndex
+                    ? LxColors.correctBg
+                    : (_out[i] ? LxColors.explainBg : Colors.white),
+                padding: const EdgeInsets.all(12),
+                child: Text(
+                  widget.options[i],
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: LxColors.text,
+                    decoration: _out[i] ? TextDecoration.lineThrough : null,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        if (!widget.answered)
+          LxButton.primary(
+            key: const Key('eliminate-submit'),
+            label: '确认',
+            onPressed: _left == 1
+                ? () => widget.onSubmit(_out.indexOf(false))
                 : null,
           ),
       ],
