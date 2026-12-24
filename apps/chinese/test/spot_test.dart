@@ -60,6 +60,13 @@ void main() {
     await t.pump();
     await t.tap(find.byKey(ValueKey('spot-opt-${e.right}')));
     await t.pump();
+    // 回归（CH-131 排查空胶囊）：按钮上必须有文字。
+    final label = find.descendant(
+      of: find.byKey(const ValueKey('spot-next')),
+      matching: find.byType(Text),
+    );
+    expect(label, findsOneWidget);
+    expect(t.widget<Text>(label).data, '完成');
     await t.tap(find.byKey(const ValueKey('spot-next')));
     await t.pump();
     expect(find.byKey(const ValueKey('spot-result')), findsOneWidget);
