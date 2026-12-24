@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'math_settlement.dart';
 import 'line_clear_judge.dart';
 import '../catalog/kp_id.dart';
 
@@ -299,7 +300,7 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
   @override
   Widget build(BuildContext context) {
     if (_index >= widget.items.length) {
-      return const Center(child: Text('全部消完啦！', key: Key('lc-summary')));
+      return mathSettlement(prefix: 'lc', tracker: _tracker);
     }
     final item = widget.items[_index];
     return SingleChildScrollView(
