@@ -11,6 +11,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'build_button_theme.dart';
+import 'math_settlement.dart';
 import 'fraction_judge.dart';
 
 /// 把一个整体平均分成 [parts] 份的圆饼，已摆出的 [filled] 份涂色（格数与题目分母一致，不写分数）。
@@ -227,11 +228,12 @@ class _FractionPracticePageState extends State<FractionPracticePage> {
   @override
   Widget build(BuildContext context) {
     if (_index >= widget.items.length) {
-      return Center(
-        child: Text(
-          '分块练习完成！本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
-          key: const Key('fraction-summary'),
-        ),
+      return mathSettlement(
+        prefix: 'fraction',
+        tracker: _tracker,
+        learned: mathLearnedItems([
+          for (final it in widget.items) (title: it.prompt, hint: it.hint),
+        ]),
       );
     }
     final item = _item;

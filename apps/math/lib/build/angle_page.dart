@@ -12,6 +12,7 @@ import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'angle_judge.dart';
 import 'build_button_theme.dart';
+import 'math_settlement.dart';
 
 /// 摆出的卡拼成的角：直角卡 90°、半直角卡 45°，依次接在同一个顶点上（只画图，不写度数）。
 class AnglePreview extends StatelessWidget {
@@ -250,11 +251,12 @@ class _AnglePracticePageState extends State<AnglePracticePage> {
   @override
   Widget build(BuildContext context) {
     if (_index >= widget.items.length) {
-      return Center(
-        child: Text(
-          '角卡练习完成！本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
-          key: const Key('angle-summary'),
-        ),
+      return mathSettlement(
+        prefix: 'angle',
+        tracker: _tracker,
+        learned: mathLearnedItems([
+          for (final it in widget.items) (title: it.prompt, hint: it.hint),
+        ]),
       );
     }
     final item = _item;
