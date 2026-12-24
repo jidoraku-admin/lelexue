@@ -101,7 +101,7 @@ class _TreasurePageState extends State<TreasurePage> {
           '点一格挖宝：第 ${r.currentIndex + 1} 格（共 ${r.questions.length} 格）',
           key: const Key('treasure-progress'),
         ),
-        // 挖宝格：点一格去挖，挖到的亮钻石，错过的打叉。
+        // 挖宝格：点一格去挖，挖到的亮宝石，错过的打叉。
         Wrap(
           spacing: 8,
           runSpacing: 8,
