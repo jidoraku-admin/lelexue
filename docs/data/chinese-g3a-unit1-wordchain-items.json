@@ -4,7 +4,7 @@
     "subject": "chinese",
     "unit": "第 1 单元（统编版三年级上册）词语接龙，CH-11-b3",
     "source": "按 CH-07-a 同字接龙规则（docs/product/chinese-word-chain-rule.md）原创出 6 题；接龙字均为本单元生字，词语为含该生字的通用规范词语",
-    "note": "原创题目，不含课文原文（0003）；status=draft，发布需真人审核记录（question-model §4）；知识点按题编码 k021–k026；链规则放 params.chain，keys 与 options 一一对应；answer.indexes 为接龙字与起始词相同的选项"
+    "note": "原创题目，不含课文原文（0003）；status=pending_review（自审完成，待真人审核），发布需真人审核记录（question-model §4）；知识点按题编码 k021–k026；链规则放 params.chain，keys 与 options 一一对应；answer.indexes 为接龙字与起始词相同的选项"
   },
   "items": [
     {
@@ -66,7 +66,7 @@
         "generator": "manual"
       },
       "version": 1,
-      "status": "draft"
+      "status": "pending_review"
     },
     {
       "id": "chinese.g3a.u01.i203",
@@ -127,7 +127,7 @@
         "generator": "manual"
       },
       "version": 1,
-      "status": "draft"
+      "status": "pending_review"
     },
     {
       "id": "chinese.g3a.u01.i205",
@@ -188,7 +188,7 @@
         "generator": "manual"
       },
       "version": 1,
-      "status": "draft"
+      "status": "pending_review"
     },
     {
       "id": "chinese.g3a.u01.i206",
@@ -249,7 +249,7 @@
         "generator": "manual"
       },
       "version": 1,
-      "status": "draft"
+      "status": "pending_review"
     }
   ]
 }

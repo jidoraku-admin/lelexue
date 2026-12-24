@@ -66,7 +66,7 @@
         "generator": "manual"
       },
       "version": 1,
-      "status": "draft"
+      "status": "pending_review"
     },
     {
       "id": "chinese.g3a.u05.i502",
@@ -127,7 +127,7 @@
         "generator": "manual"
       },
       "version": 1,
-      "status": "draft"
+      "status": "pending_review"
     },
     {
       "id": "chinese.g3a.u05.i503",
@@ -188,7 +188,7 @@
         "generator": "manual"
       },
       "version": 1,
-      "status": "draft"
+      "status": "pending_review"
     },
     {
       "id": "chinese.g3a.u05.i504",
@@ -249,7 +249,7 @@
         "generator": "manual"
       },
       "version": 1,
-      "status": "draft"
+      "status": "pending_review"
     }
   ]
 }
