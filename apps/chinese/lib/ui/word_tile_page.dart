@@ -3,11 +3,13 @@
 // 词卡用 Flutter 自带 Draggable/DragTarget（DragBuildView 只支持固定网格槽位，不合句中空位，故自写）。
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
     show FeedbackSheet, LessonScaffold, LxButton, LxCard, LxColors;
 
 import '../domain/word_tile_data.dart';
+import '../feedback_entry.dart';
 import '../domain/word_tile_session.dart';
 
 class WordTilePage extends StatefulWidget {
@@ -127,6 +129,10 @@ class _WordTilePageState extends State<WordTilePage> {
       return LessonScaffold(
         subject: 'chinese',
         title: widget.title,
+        report: chineseReportButton(
+          targetId: 'word_tile',
+          kind: FeedbackTargetKind.game,
+        ),
         phase: 1,
         step: _s.total,
         total: _s.total,
@@ -152,6 +158,10 @@ class _WordTilePageState extends State<WordTilePage> {
     return LessonScaffold(
       subject: 'chinese',
       title: widget.title,
+      report: chineseReportButton(
+        targetId: 'word_tile',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: _s.step,
       total: _s.total,
