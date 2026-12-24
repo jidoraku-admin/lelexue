@@ -10,29 +10,31 @@ void main() {
 
   DragBuildEngine start() {
     final e = DragBuildEngine(nowMs: () => 0);
-    e.start(DragBuildConfig(
-      onAnswer: (_) {},
-      onResult: results.add,
-      id: 'b1',
-      slots: const [
-        DragSlot(id: 's1', acceptsKind: {'a'}, x: 0, y: 0, w: 90, h: 50),
-        DragSlot(id: 's2', acceptsKind: {'b'}, x: 100, y: 0, w: 90, h: 50),
-      ],
-      parts: const [
-        DragPart(id: 'p1', kind: 'a', label: '甲'),
-        DragPart(id: 'p2', kind: 'b', label: '乙'),
-      ],
-      solution: const {'s1': 'p1', 's2': 'p2'},
-      shuffleSeed: 1,
-    ));
+    e.start(
+      DragBuildConfig(
+        onAnswer: (_) {},
+        onResult: results.add,
+        id: 'b1',
+        slots: const [
+          DragSlot(id: 's1', acceptsKind: {'a'}, x: 0, y: 0, w: 90, h: 50),
+          DragSlot(id: 's2', acceptsKind: {'b'}, x: 100, y: 0, w: 90, h: 50),
+        ],
+        parts: const [
+          DragPart(id: 'p1', kind: 'a', label: '甲'),
+          DragPart(id: 'p2', kind: 'b', label: '乙'),
+        ],
+        solution: const {'s1': 'p1', 's2': 'p2'},
+        shuffleSeed: 1,
+      ),
+    );
     return e;
   }
 
   Widget host(DragBuildEngine e) => MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(child: DragBuildView(engine: e)),
-        ),
-      );
+    home: Scaffold(
+      body: SingleChildScrollView(child: DragBuildView(engine: e)),
+    ),
+  );
 
   Finder slot(String id) => find.byKey(ValueKey('slot-$id'));
   Finder part(String id) => find.byKey(ValueKey('part-$id'));
@@ -59,11 +61,15 @@ void main() {
     final e = start();
     await tester.pumpWidget(host(e));
     await tester.drag(
-        part('p1'), tester.getCenter(slot('s2')) - tester.getCenter(part('p1')));
+      part('p1'),
+      tester.getCenter(slot('s2')) - tester.getCenter(part('p1')),
+    );
     await tester.pump();
     expect(e.placements, isEmpty);
     await tester.drag(
-        part('p1'), tester.getCenter(slot('s1')) - tester.getCenter(part('p1')));
+      part('p1'),
+      tester.getCenter(slot('s1')) - tester.getCenter(part('p1')),
+    );
     await tester.pump();
     expect(e.placements, {'s1': 'p1'});
   });
@@ -81,5 +87,134 @@ void main() {
     await tester.tap(find.text('撤回'));
     await tester.pump();
     expect(e.placements, isEmpty);
+  });
+
+  // S-73-e：三处缺陷修复（0094：有真拖到槽、槽全对的组件测试与 golden）。
+  DragBuildEngine startWide() {
+    final e = DragBuildEngine(nowMs: () => 0);
+    e.start(
+      DragBuildConfig(
+        onAnswer: (_) {},
+        onResult: results.add,
+        id: 'b2',
+        slots: const [
+          DragSlot(
+            id: 's1',
+            acceptsKind: {'a'},
+            x: 0,
+            y: 0,
+            w: 90,
+            h: 50,
+            label: '槽一',
+          ),
+          DragSlot(
+            id: 's2',
+            acceptsKind: {'b'},
+            x: 100,
+            y: 0,
+            w: 90,
+            h: 50,
+            label: '槽二',
+          ),
+          DragSlot(
+            id: 's3',
+            acceptsKind: {'c'},
+            x: 200,
+            y: 0,
+            w: 90,
+            h: 50,
+            label: '槽三',
+          ),
+          DragSlot(
+            id: 's4',
+            acceptsKind: {'d'},
+            x: 300,
+            y: 0,
+            w: 90,
+            h: 50,
+            label: '槽四',
+          ),
+          DragSlot(
+            id: 's5',
+            acceptsKind: {'e'},
+            x: 400,
+            y: 0,
+            w: 90,
+            h: 50,
+            label: '槽五',
+          ),
+        ],
+        parts: const [
+          DragPart(id: 'p1', kind: 'a', label: '甲'),
+          DragPart(id: 'p2', kind: 'b', label: '乙'),
+          DragPart(id: 'p3', kind: 'c', label: '丙'),
+          DragPart(id: 'p4', kind: 'd', label: '丁'),
+          DragPart(id: 'p5', kind: 'e', label: '戊'),
+        ],
+        solution: const {
+          's1': 'p1',
+          's2': 'p2',
+          's3': 'p3',
+          's4': 'p4',
+          's5': 'p5',
+        },
+        shuffleSeed: 1,
+      ),
+    );
+    return e;
+  }
+
+  Color slotColor(WidgetTester tester, String id) {
+    final box = tester.widget<Container>(
+      find.descendant(of: slot(id), matching: find.byType(Container)).first,
+    );
+    return (box.decoration! as BoxDecoration).color!;
+  }
+
+  testWidgets('空槽显示槽名，放入后显示部件名', (tester) async {
+    final e = startWide();
+    await tester.binding.setSurfaceSize(const Size(360, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(host(e));
+    expect(find.text('槽一'), findsOneWidget);
+    await tester.tap(find.text('甲'));
+    await tester.pump();
+    await tester.tap(slot('s1'));
+    await tester.pump();
+    expect(find.text('槽一'), findsNothing);
+  });
+
+  testWidgets('板子宽于屏幕时整体缩放，第 5 槽完整可见；拖满后槽色为绿', (tester) async {
+    final e = startWide();
+    await tester.binding.setSurfaceSize(const Size(360, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      RepaintBoundary(key: const ValueKey('golden'), child: host(e)),
+    );
+    expect(tester.getTopRight(slot('s5')).dx, lessThanOrEqualTo(360));
+    expect(tester.getTopLeft(slot('s1')).dx, greaterThanOrEqualTo(0));
+    await expectLater(
+      find.byKey(const ValueKey('golden')),
+      matchesGoldenFile('goldens/drag_build_wide_empty.png'),
+    );
+    for (var i = 1; i <= 5; i++) {
+      await tester.drag(
+        part('p$i'),
+        tester.getCenter(slot('s$i')) - tester.getCenter(part('p$i')),
+      );
+      await tester.pump();
+    }
+    expect(e.placements.length, 5);
+    await tester.tap(find.text('检查'));
+    await tester.pump();
+    expect(results.single.completed, isTrue);
+    expect(find.text('搭建完成！'), findsOneWidget);
+    for (var i = 1; i <= 5; i++) {
+      expect(slotColor(tester, 's$i'), const Color(0xFFDFF5E1));
+    }
+    await expectLater(
+      find.byKey(const ValueKey('golden')),
+      matchesGoldenFile('goldens/drag_build_wide_done.png'),
+    );
   });
 }
