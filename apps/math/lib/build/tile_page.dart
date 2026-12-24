@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'math_settlement.dart';
 import 'tile_judge.dart';
 
 class TilePracticePage extends StatefulWidget {
@@ -314,7 +315,7 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
   @override
   Widget build(BuildContext context) {
     if (_index >= widget.items.length) {
-      return const Center(child: Text('全部拼好啦！', key: Key('tile-summary')));
+      return mathSettlement(prefix: 'tile', tracker: _tracker);
     }
     final item = widget.items[_index];
     return SingleChildScrollView(
