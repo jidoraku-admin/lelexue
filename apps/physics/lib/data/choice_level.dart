@@ -165,7 +165,8 @@ class ChoiceLevelLoader {
         throw LevelFormatException('$where.answer 须为 0 到 ${options.length - 1} 的整数');
       }
       final prompt = _string(q['prompt'], '$where.prompt');
-      final sh = shuffleOptions('$id|$prompt', options, answer);
+      // PH-IN-69：按题序号轮换答案位置，使每个关卡文件占比 ≤50%。
+      final sh = shuffleOptions('$id|$prompt', options, answer, slot: i);
       questions.add(ChoiceQuestion(
         prompt,
         options: sh.options,

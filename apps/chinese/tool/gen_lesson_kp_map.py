@@ -92,6 +92,9 @@ def after_class_items(k, p):
     if len(rest_items) == 1 and len(rest_cards) == 1:
         rest_items[0]['productIds'] = ['after-class-l%s#card%d' % (k, rest_cards[0] + 1)]
         rest_items[0]['status'] = 'covered'
+    # CH-128：教材课后题有而 chinese.md 单元表没写的 6 条，逐条挂到 CH-100 要点卡（卡序号从 1 起）
+    for t, ci in EXTRA_AFTER.get(k, []):
+        out.append({'textbook': t, 'productIds': ['after-class-l%s#card%d' % (k, ci)], 'status': 'covered'})
     if k in READING_COVER:
         u, n = READING_COVER[k]
         for o in out:
@@ -102,6 +105,13 @@ def after_class_items(k, p):
     return out
 
 
+# CH-128：补回课后题漏项 6 条（第 11 课 +2、第 17 课 +2、第 21 课 +1、第 24 课 +1），只写要点名称，不抄课文
+EXTRA_AFTER = {
+    11: [('说主人公为什么想要宝葫芦、自己会怎么用', 3), ('选做：读整本书《宝葫芦的秘密》', 4)],
+    17: [('找出能帮助理解一段话的重要句子', 2), ('画出写得好的句子、抄写并交流', 3)],
+    21: [('选做：用积累的词句写几句话', 5)],
+    24: [('联系生活谈对「一定要争气」的理解', 3)],
+}
 # CH-122：第 8、9、10、14 课预测与观察类 6 条要点，口径＝学页要素屏（#skill）＋本单元原创阅读题（预测 r1～r3、观察 r1～r4）
 READING_COVER = {8: (3, 3), 9: (3, 3), 10: (3, 3), 14: (5, 4)}
 keys = sorted(set(REC) | set(WRI) | set(WORDS) | set(UNIT), key=sort_key)
@@ -185,18 +195,19 @@ for k in keys:
 
 # 单元级：语文要素、口语交际、习作、园地 → 产品内容 id 与覆盖状态（对照 chinese.md 2.4，后续泳道补内容后更新状态）。
 # 状态：covered 对得上；partial 部分；missing 产品无内容。
+# CH-128 口径：语文要素 covered＝学页要素屏（#skill）＋本单元原创阅读题（stepD_reading），八个单元要素均已有学加练。
 ELEMENT = {
-    1: ('关注有新鲜感的词语和句子', 'u1-l1', 'partial'),
-    2: ('运用多种方法理解难懂的词语', 'u2-l4', 'partial'),
+    1: ('关注有新鲜感的词语和句子', 'u1-l1', 'covered'),
+    2: ('运用多种方法理解难懂的词语', 'u2-l4', 'covered'),
     3: ('预测的基本方法', 'u3-l8', 'covered'),
-    4: ('童话想象、编童话', 'u4-l11', 'partial'),
+    4: ('童话想象、编童话', 'u4-l11', 'covered'),
     5: ('留心观察', 'u5-l14', 'covered'),
-    6: ('借助关键语句理解一段话', 'u6-l16', 'partial'),
-    7: ('积累生动语句、记录想法', 'u7-l20', 'partial'),
-    8: ('带着问题默读；写一件事', 'u8-l23', 'partial'),
+    6: ('借助关键语句理解一段话', 'u6-l16', 'covered'),
+    7: ('积累生动语句、记录想法', 'u7-l20', 'covered'),
+    8: ('带着问题默读；写一件事', 'u8-l23', 'covered'),
 }
-# 园地六含第 16 课小练笔 P72，产品无对应题组，保持 partial
-GARDEN_STATUS = {6: 'partial'}
+# CH-128：园地六含第 16 课小练笔 P72，产品内容＝CH-100 要点卡 after-class-l16#card3 与 a16-6，改 covered 并挂 id
+GARDEN_EXTRA_IDS = {6: ['after-class-l16#card3', 'a16-6']}
 # 古诗 6 首（课后题要点卡 a4-7～12、a20-4～9）与快乐读书吧（reading-bar4 题组）：教材文本 chinese.md 单元条目里没有，这里写明页码与名称
 EXTRA = {
     2: [('古诗', '古诗三首 P14–15：望洞庭、山行、夜书所见（背诵、默写《山行》、注释说诗意、判断季节）',
@@ -220,8 +231,10 @@ for u, v in units.items():
                            ('语文园地等', lambda g: g.startswith('garden%d-' % u))):
             if t.startswith(kind + '：') and not t.endswith('：—'):
                 ids = [g for g in gids if pick(g)]
+                if kind == '语文园地等':
+                    ids = ids + GARDEN_EXTRA_IDS.get(u, [])
                 items.append({'kind': kind, 'textbook': t.split('：', 1)[1], 'productIds': ids,
-                              'status': (GARDEN_STATUS.get(u, 'covered') if kind == '语文园地等' else 'covered') if ids else 'missing'})
+                              'status': 'covered' if ids else 'missing'})
     for kind, text, ids in EXTRA.get(u, []):
         items.append({'kind': kind, 'textbook': text, 'productIds': ids, 'status': 'covered'})
     UNIT_ITEMS[str(u)] = items

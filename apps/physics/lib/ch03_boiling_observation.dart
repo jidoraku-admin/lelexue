@@ -90,8 +90,8 @@ class BoilingObservation {
       bubbleBoiling: bubble['boiling'] as String,
       pressureHint: m['pressureHint'] as String,
       questions: [
-        for (final q in m['questions'] as List<dynamic>)
-          _shuffledBoiling(q as Map<String, dynamic>),
+        for (final (i, q) in (m['questions'] as List<dynamic>).indexed)
+          _shuffledBoiling(q as Map<String, dynamic>, i),
       ],
     );
   }
@@ -173,11 +173,12 @@ class BoilingObservation {
 }
 
 /// 选项排布（PH-IN-67）：按题 id 固定种子洗牌，答案下标随之重映射。
-BoilingQuestion _shuffledBoiling(Map<String, dynamic> q) {
+BoilingQuestion _shuffledBoiling(Map<String, dynamic> q, int slot) {
   final sh = shuffleOptions(
     q['id'] as String,
     List<String>.from(q['options'] as List<dynamic>),
     q['correctIndex'] as int,
+    slot: slot, // PH-IN-69：按序号轮换答案位置，按文件校平
   );
   return BoilingQuestion(
     id: q['id'] as String,

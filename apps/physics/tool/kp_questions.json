@@ -239,7 +239,8 @@
   ],
   "2.2.6": [
    "physics.g8.v1.u02.i911",
-   "physics.g8.v1.u02.i912"
+   "physics.g8.v1.u02.i912",
+   "physics.g8.v1.u02.i918"
   ],
   "2.2.7": [
    "physics.g8.v1.u02.i813",
@@ -699,7 +700,8 @@
   "4.4.4": [
    "ch04-application#18",
    "physics.g8.v1.u04.i712",
-   "physics.g8.v1.u04.i924"
+   "physics.g8.v1.u04.i924",
+   "physics.g8.v1.u04.i927"
   ],
   "4.4.5": [
    "ch04-application#20",

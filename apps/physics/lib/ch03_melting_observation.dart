@@ -113,12 +113,13 @@ class MeltQuestion {
     required this.curveIndex,
   });
 
-  factory MeltQuestion.fromJson(Map<String, dynamic> j) {
+  factory MeltQuestion.fromJson(Map<String, dynamic> j, [int slot = 0]) {
     // 选项排布（PH-IN-67）：按题 id 固定种子洗牌。
     final sh = shuffleOptions(
       j['id'] as String,
       List<String>.from(j['options'] as List),
       j['correctIndex'] as int,
+      slot: slot, // PH-IN-69：按序号轮换答案位置，按文件校平
     );
     return MeltQuestion(
       id: j['id'] as String,
@@ -139,9 +140,10 @@ class MeltQuestion {
 }
 
 List<MeltQuestion> parseMeltQuestions(String source) => [
-  for (final q
-      in (jsonDecode(source) as Map<String, dynamic>)['questions'] as List)
-    MeltQuestion.fromJson(q as Map<String, dynamic>),
+  for (final (i, q)
+      in ((jsonDecode(source) as Map<String, dynamic>)['questions'] as List)
+          .indexed)
+    MeltQuestion.fromJson(q as Map<String, dynamic>, i),
 ];
 
 /// 5 题应用正确率 ≥80%（设计 2.4）得 2★。
