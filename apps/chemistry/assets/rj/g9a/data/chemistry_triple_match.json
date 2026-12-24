@@ -214,6 +214,43 @@
           "reason": "氩的符号是 Ar，常充入灯泡作保护气。"
         }
       ]
+    },
+    {
+      "id": "tm-u05-k005",
+      "knowledgePointId": "chemistry.g9.v1.u05.k005",
+      "level": 1,
+      "title": "三合一消除：写方程式要用的化学式",
+      "explain": "书写化学方程式第一步是写出反应物和生成物的正确化学式。",
+      "groups": [
+        {
+          "id": "mgo",
+          "name": "氧化镁",
+          "symbol": "MgO",
+          "picture": "⚪",
+          "reason": "氧化镁的化学式是 MgO，镁条燃烧后生成白色固体。"
+        },
+        {
+          "id": "fe3o4",
+          "name": "四氧化三铁",
+          "symbol": "Fe₃O₄",
+          "picture": "⚫",
+          "reason": "铁丝在氧气中燃烧生成黑色的 Fe₃O₄。"
+        },
+        {
+          "id": "p2o5",
+          "name": "五氧化二磷",
+          "symbol": "P₂O₅",
+          "picture": "☁️",
+          "reason": "红磷燃烧产生白烟，生成 P₂O₅。"
+        },
+        {
+          "id": "kmno4",
+          "name": "高锰酸钾",
+          "symbol": "KMnO₄",
+          "picture": "🟣",
+          "reason": "高锰酸钾 KMnO₄ 是紫黑色固体。"
+        }
+      ]
     }
   ]
 }

@@ -8,6 +8,9 @@ import 'package:shared/widgets/widgets.dart'
 
 import '../domain/radical_pick_session.dart';
 import '../domain/workshop.dart';
+import '../feedback_entry.dart';
+
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 class WorkshopPage extends StatefulWidget {
   const WorkshopPage({
@@ -92,6 +95,10 @@ class _WorkshopPageState extends State<WorkshopPage> {
     return LessonScaffold(
       subject: 'chinese',
       title: '汉字工坊 · ${widget.lessonTitle}',
+      report: chineseReportButton(
+        targetId: 'workshop',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: s?.solvedCount ?? 0,
       total: s?.total ?? 0,

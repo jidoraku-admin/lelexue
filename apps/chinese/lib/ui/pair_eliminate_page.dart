@@ -11,6 +11,9 @@ import 'package:shared/widgets/widgets.dart'
 
 import '../domain/match_session.dart';
 import '../domain/streak.dart';
+import '../feedback_entry.dart';
+
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 enum PairMode { pinyin, radical }
 
@@ -318,6 +321,10 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
     return LessonScaffold(
       subject: 'chinese',
       title: _isPinyin ? '配对消除 · 字音' : '配对消除 · 找字',
+      report: chineseReportButton(
+        targetId: 'pair_eliminate',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: step,
       total: total,

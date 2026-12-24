@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
+import 'package:shared/feedback/feedback.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared/widgets/ui_kit.dart';
@@ -10,6 +11,7 @@ import 'package:shared/daily_task/daily_task.dart';
 import 'package:shared/growth/growth_summary.dart';
 
 import 'auth.dart';
+import 'feedback_audio.dart';
 import 'daily_task_card.dart';
 import 'edition_nav.dart';
 import 'edition_pages.dart';
@@ -31,6 +33,10 @@ Future<void> main() async {
   await installPersistentProgressStorage();
   // S-61-a：读五科名称表、已上线总数，并组成待复习数来源；某科读不到只让该科缺席。
   final growth = await loadGrowthWiring();
+  // S-73-b：安装对错反馈音效的进程级默认实例，各科 AnswerFeedback 自动使用。
+  FeedbackSound.instance = FeedbackSound(
+      settings: await FeedbackSettings.load(),
+      backend: AudioplayersFeedbackBackend());
   final prefs = await SharedPreferences.getInstance();
   final auth = AuthController(
     HttpAuthClient(baseUrl: _identityBaseUrl),

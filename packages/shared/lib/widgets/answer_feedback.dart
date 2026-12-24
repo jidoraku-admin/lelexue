@@ -22,6 +22,8 @@ class AnswerFeedback extends StatefulWidget {
   /// 答错时的原因说明（一句话）；答对时可放补充。
   final String? why;
   final FeedbackSound? sound;
+
+  FeedbackSound? get _sound => sound ?? FeedbackSound.instance;
   final String correctWord;
   final String wrongWord;
 
@@ -38,13 +40,14 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
   @override
   void initState() {
     super.initState();
-    _silent = widget.sound == null || !widget.sound!.settings.audible;
+    final s = widget._sound;
+    _silent = s == null || !s.settings.audible;
     _c.forward();
     _play();
   }
 
   Future<void> _play() async {
-    final s = widget.sound;
+    final s = widget._sound;
     if (s == null) return;
     final ok =
         await s.play(widget.correct ? FeedbackTone.correct : FeedbackTone.wrong);

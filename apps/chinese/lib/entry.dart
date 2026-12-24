@@ -56,6 +56,8 @@ import 'domain/textbook_toc.dart';
 import 'domain/sentence_fill_adapter.dart';
 import 'domain/textbook_point_adapter.dart';
 import 'data/textbook_point_items.dart';
+import 'data/spot_items.dart';
+import 'ui/spot_page.dart';
 import 'data/after_class_items.dart';
 import 'ui/after_class_page.dart';
 import 'data/garden_cards.dart';
@@ -320,6 +322,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
 
   /// 教材点题型（CH-96：形近字对比、近义词替换），读入后在对应单元出现专练入口。
   List<TextbookPointGroup> _pointGroups = const [];
+  List<SpotPassage> _spotPassages = const [];
   List<AfterClassLesson> _afterClass = const [];
   List<GardenUnit> _gardenCards = const [];
   late final Future<ChineseMastery> _mastery = widget.masteryLoader();
@@ -474,6 +477,13 @@ class _ChineseEntryState extends State<ChineseEntry> {
       volume: widget.volume,
     ).then((g) {
       if (mounted) setState(() => _pointGroups = g);
+    }, onError: (_) {});
+    loadSpotItems(
+      rootBundle,
+      edition: widget.edition,
+      volume: widget.volume,
+    ).then((g) {
+      if (mounted) setState(() => _spotPassages = g);
     }, onError: (_) {});
     loadGardenItems(
       rootBundle,
@@ -1037,7 +1047,26 @@ class _ChineseEntryState extends State<ChineseEntry> {
 
   /// 教材点专练（CH-96）：本单元的句中选词类教材点题，独立入口，不计入单元进度与成长。
   List<Widget> _textbookPointEntries() {
+    final spot = [
+      for (final p in _spotPassages)
+        if (p.unit == _unit) p,
+    ];
     return [
+      if (spot.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: LxButton.secondary(
+            key: const ValueKey('spot-entry'),
+            label: '文字找茬：当小老师找错字',
+            onPressed: () => _push(
+              SpotPage(
+                passages: spot,
+                onAnswer: widget.onAnswer,
+                onExit: () => Navigator.of(context).maybePop(),
+              ),
+            ),
+          ),
+        ),
       for (final g in sentenceFillGroups(_pointGroups, unit: _unit))
         Padding(
           padding: const EdgeInsets.only(bottom: 12),

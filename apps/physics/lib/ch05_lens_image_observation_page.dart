@@ -3,6 +3,9 @@
 import 'core/catalog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import 'feedback_entry.dart';
 
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
@@ -76,6 +79,11 @@ class _Ch05LensImageObservationPageState
       title: d.text('title', {'unit': PhysicsCatalog.current.unit(5).title, 'lesson': PhysicsCatalog.current.unit(5).lessons[2].title}),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch05_lens_image_observation',
+        kind: FeedbackTargetKind.game,
+        unit: 'u5',
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

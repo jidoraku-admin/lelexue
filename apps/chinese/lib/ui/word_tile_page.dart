@@ -229,20 +229,20 @@ class _WordTilePageState extends State<WordTilePage> {
               onContinue: () => setState(() => _wrongNow = false),
             )
           else
-            // 禁用的主按钮是半透明橙底白字，几乎看不到字（只剩空胶囊）；
-            // 未填满时改用深字次按钮，填满后换回主按钮。
-            if (_s.allFilled)
-              LxButton.primary(
-                key: const ValueKey('wt-confirm'),
-                label: '就这个',
-                onPressed: _confirm,
-              )
-            else
-              const LxButton.secondary(
-                key: ValueKey('wt-confirm'),
-                label: '就这个（先把空填满）',
-                onPressed: null,
-              ),
+          // 禁用的主按钮是半透明橙底白字，几乎看不到字（只剩空胶囊）；
+          // 未填满时改用深字次按钮，填满后换回主按钮。
+          if (_s.allFilled)
+            LxButton.primary(
+              key: const ValueKey('wt-confirm'),
+              label: '就这个',
+              onPressed: _confirm,
+            )
+          else
+            const LxButton.secondary(
+              key: ValueKey('wt-confirm'),
+              label: '就这个（先把空填满）',
+              onPressed: null,
+            ),
         ],
       ),
     );
