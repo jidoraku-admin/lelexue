@@ -12,6 +12,7 @@ Widget mathSettlement({
   required MasteryTracker tracker,
   List<SettlementLearnedItem> learned = const [],
   VoidCallback? onBack,
+  VoidCallback? onReplay,
 }) {
   return KeyedSubtree(
     key: Key('$prefix-rest'),
@@ -25,6 +26,7 @@ Widget mathSettlement({
               total: tracker.totalAttempts,
               learned: learned,
               onBackToLesson: onBack,
+              onReplay: onReplay,
             ),
           ),
           const Padding(

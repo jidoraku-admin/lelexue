@@ -204,8 +204,10 @@ class AnglePracticePage extends StatefulWidget {
 }
 
 class _AnglePracticePageState extends State<AnglePracticePage> {
-  late final MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
+  late MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
   int _index = 0;
+  // 再玩一组：只为本局星级计分，不再重复记入掌握度。
+  bool _replay = false;
   bool _recorded = false;
   String? _feedback;
   late DragBuildEngine _engine = _newEngine();
@@ -230,7 +232,7 @@ class _AnglePracticePageState extends State<AnglePracticePage> {
       _recorded = true;
       _tracker.record(item.knowledgePointId, r.completed);
       final drafts = _tracker.takeNewDrafts();
-      if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
+      if (!_replay && drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
     setState(() {
       _feedback = r.completed
@@ -248,12 +250,24 @@ class _AnglePracticePageState extends State<AnglePracticePage> {
     });
   }
 
+  void _again() {
+    setState(() {
+      _replay = true;
+      _tracker = MasteryTracker();
+      _index = 0;
+      _recorded = false;
+      _feedback = null;
+      _engine = _newEngine();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_index >= widget.items.length) {
       return mathSettlement(
         prefix: 'angle',
         tracker: _tracker,
+        onReplay: _again,
         learned: mathLearnedItems([
           for (final it in widget.items) (title: it.prompt, hint: it.hint),
         ]),
