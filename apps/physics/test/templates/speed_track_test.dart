@@ -126,6 +126,25 @@ void main() {
     expect(results.single.misses, 2);
   });
 
+  testWidgets('放小车跑一趟：旗在起点先提示，拖旗后动画跑完，进度行显示', (t) async {
+    await open(t);
+    await t.tap(find.byKey(const Key('st-run')));
+    await t.pump();
+    expect(
+      t.widget<Text>(find.byKey(const Key('st-tip'))).data,
+      contains('终点旗'),
+    );
+    await t.drag(find.byKey(const Key('st-track')), const Offset(200, 0));
+    await t.pump();
+    await t.tap(find.byKey(const Key('st-run')));
+    await t.pump(const Duration(milliseconds: 300));
+    await t.pumpAndSettle();
+    expect(
+      t.widget<Text>(find.byKey(const Key('st-progress'))).data,
+      contains('0 / 5'),
+    );
+  });
+
   testWidgets('提高档：数值对但单位不是要求的，提示单位，可再试', (t) async {
     await open(t, sceneId: 'track-a1');
     await t.drag(find.byKey(const Key('st-track')), const Offset(100, 0));

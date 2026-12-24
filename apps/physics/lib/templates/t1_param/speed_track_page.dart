@@ -45,7 +45,9 @@ class SpeedTrackPage extends StatefulWidget {
   State<SpeedTrackPage> createState() => _SpeedTrackPageState();
 }
 
-class _SpeedTrackPageState extends State<SpeedTrackPage> {
+class _SpeedTrackPageState extends State<SpeedTrackPage>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _run = AnimationController(vsync: this);
   SpeedTrackData? _data;
   Object? _error;
   final Set<String> _played = {};
@@ -79,6 +81,7 @@ class _SpeedTrackPageState extends State<SpeedTrackPage> {
 
   @override
   void dispose() {
+    _run.dispose();
     _input.dispose();
     super.dispose();
   }
@@ -98,6 +101,8 @@ class _SpeedTrackPageState extends State<SpeedTrackPage> {
 
   void _enter(SpeedTrackScene s) {
     _scene = s;
+    _run.stop();
+    _run.value = 0;
     _flag = 0;
     _unit = SpeedUnit.metersPerSecond;
     _input.clear();
@@ -111,7 +116,18 @@ class _SpeedTrackPageState extends State<SpeedTrackPage> {
   void _drag(double dx, double width) {
     final len = _scene!.trackLength;
     final raw = _flag + dx / width * len;
+    _run.stop();
+    _run.value = 0;
     setState(() => _flag = raw.round().clamp(0, len.floor()).toDouble());
+  }
+
+  /// 放小车跑一趟：小车从起点跑到旗子处，动画时长随秒表读数缩放（0.6–3 秒）。
+  void _runCar() {
+    if (_flag <= 0) return _miss(_data!.text('tipFlag'));
+    _run.duration = Duration(
+      milliseconds: (_time * 400).clamp(600, 3000).round(),
+    );
+    _run.forward(from: 0);
   }
 
   void _miss(String tip) {
@@ -245,16 +261,31 @@ class _SpeedTrackPageState extends State<SpeedTrackPage> {
                     onHorizontalDragUpdate: _solved
                         ? null
                         : (e) => _drag(e.delta.dx, c.maxWidth),
-                    child: CustomPaint(
-                      size: Size(c.maxWidth, 80),
-                      painter: _TrackPainter(
-                        length: s.trackLength,
-                        flag: _flag,
-                        ink: Theme.of(context).colorScheme.onSurface,
-                        accent: Theme.of(context).colorScheme.primary,
+                    child: AnimatedBuilder(
+                      animation: _run,
+                      builder: (context, _) => CustomPaint(
+                        size: Size(c.maxWidth, 80),
+                        painter: _TrackPainter(
+                          length: s.trackLength,
+                          flag: _flag,
+                          car: _flag * _run.value,
+                          ink: Theme.of(context).colorScheme.onSurface,
+                          accent: Theme.of(context).colorScheme.primary,
+                        ),
                       ),
                     ),
                   ),
+                ),
+                if (!_solved)
+                  LxButton.secondary(
+                    key: const Key('st-run'),
+                    label: d.text('run'),
+                    expand: false,
+                    onPressed: _runCar,
+                  ),
+                Text(
+                  d.text('progress', {'n': _hits, 'm': d.groupSize}),
+                  key: const Key('st-progress'),
                 ),
                 Text(
                   d.text('measured', {'s': _fmt(_flag), 't': _fmt(_time)}),
@@ -345,12 +376,14 @@ class _TrackPainter extends CustomPainter {
   _TrackPainter({
     required this.length,
     required this.flag,
+    required this.car,
     required this.ink,
     required this.accent,
   });
 
   final double length;
   final double flag;
+  final double car;
   final Color ink;
   final Color accent;
 
@@ -372,7 +405,7 @@ class _TrackPainter extends CustomPainter {
     // 小车（起点处的小方块）与终点旗。
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        const Rect.fromLTWH(0, y - 22, 28, 18),
+        Rect.fromLTWH(x(car), y - 22, 28, 18),
         const Radius.circular(4),
       ),
       Paint()..color = accent.withValues(alpha: 0.7),
@@ -394,5 +427,5 @@ class _TrackPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_TrackPainter old) =>
-      old.flag != flag || old.length != length;
+      old.flag != flag || old.car != car || old.length != length;
 }
