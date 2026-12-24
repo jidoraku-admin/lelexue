@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/domain/unit.dart';
 import 'package:lelexue_english/domain/lesson_catalog.dart';
 
 void main() {
@@ -19,5 +20,24 @@ void main() {
     expect(filterBankByLesson(src, 1, max: lessonQuizMax).$2, 6);
     expect(filterBankByLesson(src, 1).$2, 10);
     expect(filterBankByLesson(src, 2, max: lessonQuizMax).$2, 1);
+  });
+
+  Question cq(String id) => Question(
+    id: id,
+    prompt: id,
+    options: const ['a', 'b'],
+    answer: 0,
+    explanation: '',
+  );
+
+  test('本课小测不取认读那一批题（EN-T-392⑨）', () {
+    final words = [cq('w1'), cq('w2')];
+    final got = lessonQuizCandidates(words, [cq('s1')], [cq('u1')]);
+    expect(got.map((q) => q.id), ['s1', 'u1']);
+  });
+
+  test('句型与运用不足 2 道时退回含认读题，小测仍可出现', () {
+    final got = lessonQuizCandidates([cq('w1'), cq('w2')], [cq('s1')], []);
+    expect(got.map((q) => q.id), ['w1', 'w2', 's1']);
   });
 }

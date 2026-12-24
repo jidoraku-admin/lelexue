@@ -85,6 +85,17 @@ List<Question> lessonQuizPick(List<Question> all) {
   ];
 }
 
+/// 本课小测的候选题（EN-T-392⑨）：不再取「认读」那一批，只从句型与运用里出，
+/// 避免小测和认读是同一批题；句型与运用合起来不足 2 道时才退回含认读题，保证小测仍可出现。
+List<Question> lessonQuizCandidates(
+  List<Question> words,
+  List<Question> sentences,
+  List<Question> uses,
+) {
+  final own = [...sentences, ...uses];
+  return own.length > 1 ? own : [...words, ...sentences, ...uses];
+}
+
 class Lesson {
   const Lesson({required this.number, required this.steps});
 
@@ -186,7 +197,9 @@ List<Lesson> lessonsOf(Unit unit, {Map<String, String> banks = const {}}) {
       );
     }
 
-    final quizQs = lessonQuizPick([...words, ...sentences, ...uses]);
+    final quizQs = lessonQuizPick(
+      lessonQuizCandidates(words, sentences, uses),
+    );
     final steps = [
       step(LessonStepKind.word, words, 0.6),
       bankStep(LessonStepKind.listen),

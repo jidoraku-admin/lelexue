@@ -2,11 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import 'dialogue_play_page.dart';
 import 'exam_hall_page.dart';
+import 'fragment_word_page.dart';
 import 'guess_sort_page.dart';
 import 'listen_place_page.dart';
 import 'match_clear_page.dart';
 import 'ruin_puzzle_page.dart';
 import 'sentence_blocks_page.dart';
+import 'sentence_tap_page.dart';
 import 'shop_stall_page.dart';
 import 'word_drag_page.dart';
 
@@ -20,11 +22,16 @@ class LessonPlayGame {
 final Map<String, LessonPlayGame> lessonPlayGames = {
   'word_drag': LessonPlayGame('词卡拖拼', (p) => WordDragPage(assetPath: p)),
   'match_clear': LessonPlayGame('消除配对', (p) => MatchClearPage(assetPath: p)),
+  'fragment_word': LessonPlayGame(
+    '碎片拼词',
+    (p) => FragmentWordPage(assetPath: p),
+  ),
   'sort_basket': LessonPlayGame('分拣篮', (p) => GuessSortPage(assetPath: p)),
   'sentence_blocks': LessonPlayGame(
     '句子积木',
     (p) => SentenceBlocksPage(assetPath: p),
   ),
+  'sentence_tap': LessonPlayGame('点词成句', (p) => SentenceTapPage(assetPath: p)),
   'listen_place': LessonPlayGame('听音摆放', (p) => ListenPlacePage(assetPath: p)),
   'shop_stall': LessonPlayGame('摆摊找零', (p) => ShopStallPage(assetPath: p)),
   'dialogue_play': LessonPlayGame(

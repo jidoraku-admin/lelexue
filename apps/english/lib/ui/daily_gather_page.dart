@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../feedback_entry.dart';
+
 import '../domain/daily_gather.dart';
 
 /// 今日集结页（features §5；game-design §3 第 1 步）：今天要学的据点、需要复习的据点、一句吐槽。
@@ -19,7 +21,10 @@ class DailyGatherPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('今日集结 · $unitCode')),
+      appBar: AppBar(
+        title: Text('今日集结 · $unitCode'),
+        actions: [englishReportButton(gameId: 'daily_gather', unit: unitCode)],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

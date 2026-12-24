@@ -1,3 +1,4 @@
+import '../feedback_entry.dart';
 import '../data/english_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -75,7 +76,10 @@ class _GatePageState extends State<GatePage> {
   Widget build(BuildContext context) {
     final r = _round;
     return Scaffold(
-      appBar: AppBar(title: const Text('机关门')),
+      appBar: AppBar(
+        title: const Text('机关门'),
+        actions: [englishReportButton(gameId: 'gate')],
+      ),
       body: !_loaded
           ? const LxLoadingView()
           : r!.questions.isEmpty

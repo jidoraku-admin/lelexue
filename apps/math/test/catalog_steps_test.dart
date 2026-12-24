@@ -33,6 +33,7 @@ void main() {
       'fraction',
       'placeValue',
       'sumPick',
+      'tilePlace',
     };
     for (final u in catalog.units) {
       for (final e in u.stepFiles.entries) {
@@ -70,5 +71,6 @@ void main() {
     expect(having('pairing'), {7}); // MA-72：搭配树接入第 7 单元
     expect(having('placeValue'), {4});
     expect(having('sumPick'), {2, 4});
+    expect(having('tilePlace'), {6}); // MA-104
   });
 }

@@ -192,13 +192,13 @@ class _GeometryPracticePageState extends State<GeometryPracticePage> {
             children: [
               LxButton.secondary(
                 key: const Key('geometry-left'),
-                label: _left ? '左端：收回成端点' : '左端：向外延伸',
+                label: _left ? '左端：现在向外延伸（点一下收回）' : '左端：现在是端点（点一下延伸）',
                 expand: false,
                 onPressed: _solved ? null : () => _toggle(LineEnd.left),
               ),
               LxButton.secondary(
                 key: const Key('geometry-right'),
-                label: _right ? '右端：收回成端点' : '右端：向外延伸',
+                label: _right ? '右端：现在向外延伸（点一下收回）' : '右端：现在是端点（点一下延伸）',
                 expand: false,
                 onPressed: _solved ? null : () => _toggle(LineEnd.right),
               ),

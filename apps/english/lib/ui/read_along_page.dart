@@ -1,3 +1,5 @@
+import '../feedback_entry.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'lx_loading_view.dart';
@@ -73,7 +75,10 @@ class _ReadAlongPageState extends State<ReadAlongPage> {
   Widget build(BuildContext context) {
     final word = _s.currentWord;
     return Scaffold(
-      appBar: AppBar(title: const Text('跟读练习')),
+      appBar: AppBar(
+        title: const Text('跟读练习'),
+        actions: [englishReportButton(gameId: 'read_along')],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: word == null
@@ -208,7 +213,10 @@ class _ReadAlongGamePageState extends State<ReadAlongGamePage> {
           );
         }
         return Scaffold(
-          appBar: AppBar(title: const Text('跟读练习')),
+          appBar: AppBar(
+            title: const Text('跟读练习'),
+            actions: [englishReportButton(gameId: 'read_along')],
+          ),
           body: snapshot.hasError
               ? Center(child: Text('加载失败：${snapshot.error}'))
               : const LxLoadingView(),
