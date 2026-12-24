@@ -1,6 +1,8 @@
 // 第 5 单元 B6「角卡拼搭」练习页（MA-13，#3）。
 // 放置、撤回、判定由共通 DragBuildView 完成；数学只负责题干、反馈文案与掌握度（只记第一次提交）。
 // 无倒计时、无扣分；答错只说多了或少了，不显示正确份数。
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
@@ -10,6 +12,76 @@ import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'angle_judge.dart';
 import 'build_button_theme.dart';
+
+/// 摆出的卡拼成的角：直角卡 90°、半直角卡 45°，依次接在同一个顶点上（只画图，不写度数）。
+class AnglePreview extends StatelessWidget {
+  const AnglePreview({
+    super.key,
+    required this.rightCards,
+    required this.halfCards,
+  });
+  final int rightCards;
+  final int halfCards;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 200,
+    height: 130,
+    child: CustomPaint(
+      key: const Key('angle-preview'),
+      painter: AnglePreviewPainter(rightCards, halfCards),
+    ),
+  );
+}
+
+class AnglePreviewPainter extends CustomPainter {
+  AnglePreviewPainter(this.rightCards, this.halfCards);
+  final int rightCards;
+  final int halfCards;
+
+  /// 每张卡的扇形角度（弧度），先直角卡后半直角卡。
+  List<double> get sweeps => [
+    for (var i = 0; i < rightCards; i++) math.pi / 2,
+    for (var i = 0; i < halfCards; i++) math.pi / 4,
+  ];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final o = Offset(24, size.height - 14);
+    const r = 100.0;
+    var start = 0.0; // 从水平向右的边起，逆时针往上转
+    const colors = [Color(0xFF64B5F6), Color(0xFFFFB74D), Color(0xFF81C784)];
+    var i = 0;
+    for (final sw in sweeps) {
+      final paint = Paint()
+        ..color = colors[i++ % colors.length].withValues(alpha: 0.75);
+      canvas.drawArc(
+        Rect.fromCircle(center: o, radius: r),
+        -start - sw,
+        sw,
+        true,
+        paint,
+      );
+      start += sw;
+    }
+    final line = Paint()
+      ..color = const Color(0xFF37474F)
+      ..strokeWidth = 2
+      ..style = PaintingStyle.stroke;
+    canvas.drawLine(o, o + const Offset(r, 0), line);
+    if (start > 0) {
+      canvas.drawLine(
+        o,
+        o + Offset(math.cos(start) * r, -math.sin(start) * r),
+        line,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(AnglePreviewPainter old) =>
+      old.rightCards != rightCards || old.halfCards != halfCards;
+}
 
 const String angleRightKind = 'right-card';
 const String angleHalfKind = 'half-card';
@@ -202,11 +274,25 @@ class _AnglePracticePageState extends State<AnglePracticePage> {
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 12),
-          BuildButtonTheme(
-            child: DragBuildView(
-              key: ValueKey(item.id),
-              engine: _engine,
-              submitLabel: '检查',
+          Builder(
+            builder: (_) {
+              final c = angleCountsOf(_engine.placements);
+              return AnglePreview(rightCards: c.right, halfCards: c.half);
+            },
+          ),
+          const SizedBox(height: 8),
+          Listener(
+            // 放卡、撤回、清空都以抬手结束，抬手后刷新上方的扇形角。
+            onPointerUp: (_) =>
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) setState(() {});
+                }),
+            child: BuildButtonTheme(
+              child: DragBuildView(
+                key: ValueKey(item.id),
+                engine: _engine,
+                submitLabel: '检查',
+              ),
             ),
           ),
           if (_feedback != null) ...[

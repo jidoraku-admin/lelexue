@@ -110,4 +110,58 @@ void main() {
       expect(y('step-garden'), lessThan(y('practice-review-title')));
     }
   });
+
+  testWidgets('CH-131：从课内「练」进词牌搭路，能玩到结算', (t) async {
+    await t.binding.setSurfaceSize(const Size(900, 2400));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      MaterialApp(
+        home: ChineseEntry(
+          userId: UserId('game-road-play-u'),
+          tocLoader: () async => _toc,
+          onExit: () {},
+          loader: () async => _unit(1),
+          onAnswer: (_) {},
+          storyLoader: (_) async => throw UnimplementedError(),
+          wordChainLoader: () async => _chain(1),
+          masteryLoader: () async => ChineseMastery.fromJson(
+            _json('mastery-rules/chinese.json'),
+            _json('mastery-rules/chinese-xp.json'),
+          ),
+          unitLoader: (n) async => _unit(n),
+          unitWordChainLoader: (n) async => _chain(n),
+          storage: InMemoryProgressStorage(),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('lesson-1')));
+    await t.pumpAndSettle();
+    final f = find.byKey(const ValueKey('game-road-1'));
+    await t.ensureVisible(f);
+    await t.tap(f);
+    await t.pumpAndSettle();
+    final all = _chain(1);
+    for (var guard = 0; guard < 60; guard++) {
+      if (find.byKey(const ValueKey('road-result')).evaluate().isNotEmpty) {
+        break;
+      }
+      final next = find.byKey(const ValueKey('road-next-btn'));
+      if (next.evaluate().isNotEmpty) {
+        await t.tap(next);
+        await t.pump();
+        continue;
+      }
+      for (final r in all) {
+        for (final c in r.hand) {
+          final tile = find.byKey(ValueKey('road-tap-${c.id}'));
+          if (c.key == r.start.key && tile.evaluate().isNotEmpty) {
+            await t.tap(tile);
+            await t.pump();
+          }
+        }
+      }
+    }
+    expect(find.byKey(const ValueKey('road-result')), findsOneWidget);
+  });
 }
