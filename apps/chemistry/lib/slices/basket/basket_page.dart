@@ -110,17 +110,22 @@ class _BasketPageState extends State<BasketPage> {
               style: TextStyle(color: LxColors.text),
             ),
             const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [for (final i in tray) _card(i)],
-            ),
-            const SizedBox(height: 12),
+            // 篮子位置固定在上方；待分类卡区预留最小高度，放走卡片不再让篮子上跳。
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (final b in q.baskets) Expanded(child: _basket(b)),
               ],
+            ),
+            const SizedBox(height: 12),
+            ConstrainedBox(
+              key: const Key('basket-tray'),
+              constraints: const BoxConstraints(minHeight: 120),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [for (final i in tray) _card(i)],
+              ),
             ),
             if (_hint != null)
               Padding(
