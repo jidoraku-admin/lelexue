@@ -51,6 +51,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('遗迹修复'), 200);
+    await tester.ensureVisible(find.text('遗迹修复'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('遗迹修复'));
     await tester.pump();
     await tester.runAsync(
