@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
-    show LessonScaffold, LxButton, LxCard, LxColors;
+    show LessonScaffold, LxButton, LxCard, LxColors, SettlementLearnedItem;
 
 import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
@@ -15,6 +15,7 @@ import 'hub_texts.dart';
 import 'lamp/lamp_coach.dart';
 import 'lamp/lamp_state_machine.dart';
 import 'mastery/mastery_settlement.dart';
+import 'physics_settlement.dart';
 import 'story/race_story.dart' show StorySegment;
 import 'story/story_chain.dart';
 import 'story/story_data.dart';
@@ -317,30 +318,33 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
     final allResults = _rulerResults;
     final ok =
         starsEarned(kind: MasteryKind.recognition, results: allResults) >= 1;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Stack(
       children: [
-        Text(
-          _t('settleScore')
-              .replaceAll('{ok}', '${allResults.where((r) => r).length}')
-              .replaceAll('{total}', '${allResults.length}'),
+        PhysicsSettlement(
+          key: const Key('settlement'),
+          results: allResults,
+          summaryLine: settlementText(
+            kind: MasteryKind.recognition,
+            results: allResults,
+          ),
+          learned: [
+            SettlementLearnedItem(
+              title: '这一局练了什么',
+              explanation: settlementText(
+                kind: MasteryKind.recognition,
+                results: allResults,
+              ),
+            ),
+          ],
+          nextLabel: _t('backToObserve'),
+          onNext: Navigator.canPop(context)
+              ? () => Navigator.of(context).pop(ok)
+              : null,
         ),
         if (ok)
-          Center(
+          Align(
+            alignment: Alignment.topCenter,
             child: FirstClearEffectPlayer(service: firstClearServiceFor()),
-          ),
-        const SizedBox(height: 8),
-        Text(ok ? _t('starPass') : _t('starFail')),
-        const SizedBox(height: 8),
-        Text(
-          settlementText(kind: MasteryKind.recognition, results: _rulerResults),
-        ),
-        const SizedBox(height: 8),
-        const SizedBox(height: 16),
-        if (Navigator.canPop(context))
-          LxButton.primary(
-            onPressed: () => Navigator.of(context).pop(ok),
-            label: _t('backToObserve'),
           ),
       ],
     );
