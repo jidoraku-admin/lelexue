@@ -57,7 +57,7 @@ void main() {
     await tester.tap(find.text('查看结果'));
     await tester.pump();
 
-    expect(find.text('向导：$guideClearedLine'), findsOneWidget);
+    expect(find.textContaining('还有 1 处没一次答对'), findsOneWidget);
   });
 
   testWidgets('可以替换为氧博士的开场与通关台词', (tester) async {
