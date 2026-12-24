@@ -5,6 +5,8 @@ import 'package:lelexue_physics/ch01_boss_page.dart';
 import 'package:lelexue_physics/ch04_reflection_observation.dart';
 import 'package:lelexue_physics/ch04_reflection_observation_page.dart';
 import 'package:lelexue_physics/ch05_lens_concept_page.dart';
+import 'package:lelexue_physics/ch06_density_observation_page.dart';
+import 'package:lelexue_physics/templates/t6_weigh/t6_weigh_page.dart';
 import 'package:lelexue_physics/choice_level_page.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
 import 'package:lelexue_physics/feedback_entry.dart';
@@ -159,6 +161,57 @@ void main() {
     await tester.tap(find.text('提交'));
     await tester.pumpAndSettle();
     expect(fake.submitted.single.context.targetId, 'ch05_lens_concept');
+    expect(fake.submitted.single.context.hasPosition, isTrue);
+  });
+
+  Future<void> submitReport(WidgetTester tester) async {
+    await tester.tap(find.byKey(const Key('feedbackButton')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('target:单位')));
+    await tester.tap(find.byKey(const Key('kind:答案不对')));
+    await tester.tap(find.byKey(const Key('expected:我不确定')));
+    await tester.pump();
+    await tester.tap(find.text('提交'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('第六章密度观察页有入口，位置带玩法 id', (tester) async {
+    final fake = FakeFeedbackClient();
+    physicsFeedbackClient = fake;
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final src = File('assets/pep/g8a/data/ch06-observation-density.json')
+        .readAsStringSync();
+    await tester.pumpWidget(
+      MaterialApp(home: Ch06DensityObservationPage(source: src)),
+    );
+    await tester.pump();
+    expect(find.byKey(const Key('dens-opt-0')), findsOneWidget);
+    await submitReport(tester);
+    expect(fake.submitted.single.context.targetId, 'ch06_density_observation');
+    expect(fake.submitted.single.context.hasPosition, isTrue);
+  });
+
+  testWidgets('称量台页有入口，位置带玩法 id', (tester) async {
+    final fake = FakeFeedbackClient();
+    physicsFeedbackClient = fake;
+    tester.view.physicalSize = const Size(800, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: T6WeighPage(
+          source: File('assets/pep/g8a/data/weigh_appraise.json')
+              .readAsStringSync(),
+          tableSource: File('assets/pep/g8a/data/substance_table.json')
+              .readAsStringSync(),
+        ),
+      ),
+    );
+    await tester.pump();
+    await submitReport(tester);
+    expect(fake.submitted.single.context.targetId, 't6_weigh');
     expect(fake.submitted.single.context.hasPosition, isTrue);
   });
 }
