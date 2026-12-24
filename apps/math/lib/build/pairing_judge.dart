@@ -9,6 +9,9 @@ const int pairingDefaultGroupSize = 5;
 
 enum PairingMode { product, roundRobin }
 
+/// 画面主题：clothes 衣裤帽；meal 主食×饮料（碗和杯）。
+enum PairingTheme { clothes, meal }
+
 class PairingItem {
   const PairingItem({
     required this.id,
@@ -19,6 +22,7 @@ class PairingItem {
     required this.mode,
     this.groupC = const [],
     this.hint,
+    this.theme = PairingTheme.clothes,
   });
   final String id;
   final String knowledgePointId;
@@ -29,6 +33,7 @@ class PairingItem {
   final List<String> groupB;
   final PairingMode mode;
   final String? hint;
+  final PairingTheme theme;
 
   /// product 模式下可选的第三组（帽子）；为空就是两组搭配。
   /// 三组时第二个下标编码为 j * groupC.length + k。
@@ -158,6 +163,11 @@ List<PairingItem> parsePairingItems(String source) {
         groupC: c,
         mode: mode,
         hint: e['hint'] as String?,
+        theme: switch (e['theme']) {
+          null || 'clothes' => PairingTheme.clothes,
+          'meal' => PairingTheme.meal,
+          _ => throw FormatException('$id：theme 须为 clothes 或 meal'),
+        },
       ),
     );
   }
