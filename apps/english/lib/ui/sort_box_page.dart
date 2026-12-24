@@ -9,6 +9,7 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/sort_box_adapter.dart';
 import '../domain/sort_box_round.dart';
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 import 'word_icon.dart';
 
@@ -108,14 +109,21 @@ class _SortBoxPageState extends State<SortBoxPage> {
           );
         }
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('sort-box-result'),
-              learnedNames: r.learned,
-              primaryLabel: '再来一组',
-              onPrimary: () => setState(() => _start(_data!)),
-              onGrowth: close,
-            ),
+          final total = r.items.length;
+          return EnglishSettlement(
+            key: const ValueKey('sort-box-result'),
+            firstTryCorrect: (total - r.bounces).clamp(0, total),
+            total: total,
+            learned: [
+              for (final i in r.done)
+                SettlementLearnedItem(
+                  title: r.items[i].label,
+                  explanation:
+                      '${r.items[i].label} 放进「${r.items[i].category}」盒',
+                ),
+            ],
+            onReplay: () => setState(() => _start(_data!)),
+            onBack: close,
           );
         }
         final pickable = r.pickable.toSet();
