@@ -3,7 +3,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart';
 import 'package:shared/story_film/story_film_all.dart';
+
+import '../feedback_entry.dart';
 
 class PhysicsStoryFilmPage extends StatefulWidget {
   const PhysicsStoryFilmPage({
@@ -45,6 +48,10 @@ class _PhysicsStoryFilmPageState extends State<PhysicsStoryFilmPage> {
       title: widget.film.title,
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: widget.film.id,
+        kind: FeedbackTargetKind.video,
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(

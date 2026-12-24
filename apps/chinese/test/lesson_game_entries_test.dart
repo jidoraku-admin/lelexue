@@ -104,5 +104,10 @@ void main() {
     if (ac.evaluate().isNotEmpty) {
       expect(y('step-after-class'), lessThan(y('practice-review-title')));
     }
+    // 园地字卡入口也在「巩固」之前（若本单元有园地数据）。
+    final gd = find.byKey(const ValueKey('step-garden'));
+    if (gd.evaluate().isNotEmpty) {
+      expect(y('step-garden'), lessThan(y('practice-review-title')));
+    }
   });
 }
