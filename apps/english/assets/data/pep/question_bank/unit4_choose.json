@@ -4,7 +4,7 @@
  "unit": "u04",
  "itemType": "choose",
  "shuffleSalt": 3,
- "validation": "not_checked",
+ "validation": "passed",
  "shuffleSalt": 3,
  "questions": [
   {
@@ -43,7 +43,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -82,7 +82,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -121,7 +121,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -160,7 +160,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -199,7 +199,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -238,7 +238,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -277,7 +277,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   },
   {
@@ -316,7 +316,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   },
   {
@@ -355,7 +355,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   },
   {
@@ -394,7 +394,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   },
   {
@@ -433,7 +433,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   },
   {
@@ -472,7 +472,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   },
   {
@@ -511,7 +511,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 3
   },
   {
@@ -550,7 +550,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 3
   },
   {
@@ -589,7 +589,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 3
   },
   {
@@ -628,7 +628,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 3
   },
   {
@@ -667,7 +667,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 3
   },
   {
@@ -706,7 +706,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 3
   },
   {
@@ -745,7 +745,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 3
   },
   {
@@ -784,7 +784,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 3
   },
   {
@@ -823,7 +823,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 3
   },
   {
@@ -862,7 +862,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -901,7 +901,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -940,7 +940,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -979,7 +979,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -1018,7 +1018,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   },
   {
@@ -1057,7 +1057,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   },
   {
@@ -1096,7 +1096,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   },
   {
@@ -1135,7 +1135,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   },
   {
@@ -1174,7 +1174,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   }
  ]
