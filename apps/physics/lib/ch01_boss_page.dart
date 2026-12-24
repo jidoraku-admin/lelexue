@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'ch01_boss_logic.dart';
 import 'feedback_entry.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+import 'boss_figure.dart';
 import 'core/catalog.dart';
 
 class Ch01BossPage extends StatefulWidget {
@@ -147,6 +148,8 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        BossFigure(hp: hp, maxHp: bossMaxHp),
+        const SizedBox(height: 8),
         Text(_t('hp', {'hp': hp, 'max': bossMaxHp, 'pass': bossPassDamage})),
         const SizedBox(height: 6),
         LinearProgressIndicator(
