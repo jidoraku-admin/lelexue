@@ -161,6 +161,11 @@ class LxTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
+          // S-73-c ③：底色与字色显式指定，各科裸 FilledButton 不再靠推导，杜绝空胶囊。
+          backgroundColor: LxColors.brandEdge,
+          foregroundColor: Colors.white,
+          disabledBackgroundColor: const Color(0xFFD9DCE5),
+          disabledForegroundColor: LxColors.text,
           minimumSize: const Size(48, buttonHeight),
           textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
           shape: RoundedRectangleBorder(

@@ -153,11 +153,11 @@ class _Ch03BossPageState extends State<Ch03BossPage> {
         kind: FeedbackTargetKind.game,
         unit: 'u3',
       ),
-      trailing: LxButton.secondary(
+      trailing: LxIconButton(
         key: const Key('frost-story-open'),
         onPressed: _openStory,
-        label: _t('story'),
-        expand: false,
+        icon: Icons.auto_stories_rounded,
+        tooltip: _t('story'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),

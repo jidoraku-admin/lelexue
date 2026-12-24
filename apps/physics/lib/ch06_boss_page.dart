@@ -5,6 +5,9 @@
 // 不设时限与连击加成（docs/product/physics-ch6-new-gameplay-design.md 第 3.1 节）。
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import 'feedback_entry.dart';
 
 import 'ch06_boss_logic.dart';
 import 'core/catalog.dart';
@@ -140,11 +143,16 @@ class _Ch06BossPageState extends State<Ch06BossPage> {
       title: t.text('title', {'unit': _unit.title}),
       phase: 2,
       onClose: () => Navigator.of(context).maybePop(),
-      trailing: LxButton.secondary(
+      report: physicsReportButton(
+        targetId: 'ch06_boss',
+        kind: FeedbackTargetKind.game,
+        unit: 'u6',
+      ),
+      trailing: LxIconButton(
         key: const Key('gem-story-open'),
         onPressed: _openStory,
-        label: t.text('story'),
-        expand: false,
+        icon: Icons.auto_stories_rounded,
+        tooltip: t.text('story'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),

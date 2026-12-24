@@ -20,8 +20,15 @@ class KitUnoRound {
     int pairs = 6,
     int wilds = 2,
     int seed = 0,
+    bool opponent = false,
   }) => KitUnoRound._(
-    WordUno.fromItems(items, pairs: pairs, wilds: wilds, seed: seed),
+    WordUno.fromItems(
+      items,
+      pairs: pairs,
+      wilds: wilds,
+      seed: seed,
+      opponent: opponent,
+    ),
   );
 
   final WordUno _game;
@@ -34,6 +41,9 @@ class KitUnoRound {
   UnoCard get top => _game.top;
   int get draws => _game.draws;
   bool get isWon => _game.isWon;
+  bool get opponentWon => _game.opponentWon;
+  int get opponentCards => _game.opponentHand.length;
+  String opponentTurn() => _game.opponentTurn();
   bool get isStuck => _game.isStuck;
   bool get canDraw => _game.canDraw;
   bool draw() => _game.draw();

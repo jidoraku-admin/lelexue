@@ -18,6 +18,9 @@ import 'package:shared/widgets/widgets.dart'
 import '../domain/streak.dart';
 import '../domain/radical_pick_session.dart';
 import 'learn_page.dart';
+import '../feedback_entry.dart';
+
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 class RadicalPickPage extends StatefulWidget {
   const RadicalPickPage({
@@ -108,6 +111,10 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
     return LessonScaffold(
       subject: 'chinese',
       title: '字义与词义 · 选字',
+      report: chineseReportButton(
+        targetId: 'radical_pick',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: _session.solvedCount,
       total: _session.total,

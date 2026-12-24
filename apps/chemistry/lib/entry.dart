@@ -1148,16 +1148,11 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       }
       for (final q in play.sorts.where((q) => inLesson(_playKey(q.title)))) {
         buttons.add(
-          _button(experimentLabel('步骤排序：${_playTitle(q.title)}'), () {
-            // C-R5：有步骤执行数据的排序题改走实验台，无数据回退 SortPage。
-            final spec = play.stepFlows[q.id];
-            return spec == null
-                ? SortPage(scoring: _scoring, question: q)
-                : LabBenchPage(
-                    scoring: _scoring,
-                    question: sortToLabBench(q, spec),
-                  );
-          }),
+          // C-IN-81 ⑥：步骤排序是真排序，不再复用实验台。
+          _button(
+            experimentLabel('步骤排序：${_playTitle(q.title)}'),
+            () => SortPage(scoring: _scoring, question: q),
+          ),
         );
       }
     }

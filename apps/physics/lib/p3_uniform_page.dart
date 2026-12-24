@@ -169,11 +169,11 @@ class _P3UniformPageState extends State<P3UniformPage> {
         kind: FeedbackTargetKind.game,
         unit: 'u1',
       ),
-      trailing: LxButton.secondary(
+      trailing: LxIconButton(
         key: const Key('concept-k5-open'),
         onPressed: _openConcept,
-        label: d.text('conceptOpen'),
-        expand: false,
+        icon: Icons.play_circle_rounded,
+        tooltip: d.text('conceptOpen'),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),

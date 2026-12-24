@@ -52,4 +52,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('feedback-silent-hint')), findsOneWidget);
   });
+
+  testWidgets('不传 sound 时使用进程级默认实例', (tester) async {
+    final be = _Fake();
+    FeedbackSound.instance =
+        FeedbackSound(settings: FeedbackSettings(), backend: be);
+    addTearDown(() => FeedbackSound.instance = null);
+    await tester.pumpWidget(_wrap(const AnswerFeedback(correct: false)));
+    await tester.pumpAndSettle();
+    expect(be.played.length, 1);
+    expect(find.byKey(const Key('feedback-silent-hint')), findsNothing);
+  });
 }
