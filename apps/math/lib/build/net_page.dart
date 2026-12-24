@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'math_settlement.dart';
 import 'net_judge.dart';
 
 String netFeedback(NetItem item, {required bool correct, List<String>? open}) {
@@ -204,21 +205,14 @@ class _NetPageState extends State<NetPracticePage>
   @override
   Widget build(BuildContext context) {
     if (_index >= _count) {
-      return Center(
-        child: LxCard(
-          key: const Key('net-rest'),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                '这一组做完啦！答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
-                key: const Key('net-summary'),
-              ),
-              const SizedBox(height: 8),
-              const Text('视视：站起来动一动，让眼睛休息一下吧。进度已经记好了，想继续随时回来。'),
-            ],
-          ),
-        ),
+      return mathSettlement(
+        prefix: 'net',
+        tracker: _tracker,
+        learned: mathLearnedItems([
+          for (var i = 0; i < _count; i++)
+            (title: widget.items[i].prompt, hint: widget.items[i].hint),
+        ]),
+        onBack: widget.onBackToLearn,
       );
     }
     final item = _item;

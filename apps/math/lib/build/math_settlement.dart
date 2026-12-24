@@ -1,0 +1,50 @@
+// MA-106：数学各玩法过关页统一接入共通结算页（SettlementPanel）。
+// 乐乐按成绩换表情，星级随首次正确率，「这一局学到了什么」点开看本题已有的提示文字，不另写。
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import '../mastery/mastery_tracker.dart';
+
+/// 过关页。保持各玩法原有的 `<prefix>-rest` / `<prefix>-summary` Key；
+/// [learned] 取各题已有的讲解（提示）文字；[onBack] 有则显示「回到课」。
+Widget mathSettlement({
+  required String prefix,
+  required MasteryTracker tracker,
+  List<SettlementLearnedItem> learned = const [],
+  VoidCallback? onBack,
+}) {
+  return KeyedSubtree(
+    key: Key('$prefix-rest'),
+    child: KeyedSubtree(
+      key: Key('$prefix-summary'),
+      child: Column(
+        children: [
+          Expanded(
+            child: SettlementPanel(
+              firstTryCorrect: tracker.totalCorrect,
+              total: tracker.totalAttempts,
+              learned: learned,
+              onBackToLesson: onBack,
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(24, 0, 24, 16),
+            child: Text(
+              '视视：站起来动一动，让眼睛休息一下吧。进度已经记好了，想继续随时回来。',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// 把各题的标题与提示做成「这一局学到了什么」条目；没有提示的题跳过。
+List<SettlementLearnedItem> mathLearnedItems(
+  Iterable<({String title, String? hint})> items,
+) => [
+  for (final i in items)
+    if (i.hint != null && i.hint!.isNotEmpty)
+      SettlementLearnedItem(title: i.title, explanation: i.hint!),
+];
