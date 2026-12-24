@@ -1048,6 +1048,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
               _push(
                 SentenceFillPage(
                   title: '教材点专练 · ${g.point}',
+                  hint: '读一读题目，选出正确的答案',
                   config: cfg,
                   onExit: () => Navigator.of(context).maybePop(),
                 ),
@@ -1068,6 +1069,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 _push(
                   SentenceFillPage(
                     title: '教材点专练 · ${g.point}',
+                    hint: '读一读题目，选出正确的答案',
                     config: cfg,
                     onExit: () => Navigator.of(context).maybePop(),
                   ),
@@ -1167,6 +1169,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   : () => _push(
                       SentenceFillPage(
                         title: '课后题要点 · 第 ${l.lesson} 课',
+                        hint: '读一读题目，选出正确的答案',
                         config: cfg,
                         onExit: () => Navigator.of(context).maybePop(),
                       ),
