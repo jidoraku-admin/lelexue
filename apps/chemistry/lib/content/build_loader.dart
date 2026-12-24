@@ -65,6 +65,22 @@ class BuildQuestion {
   );
 }
 
+/// C-IN-81 ①：数据里槽位坐标是 0–1 的比例，共通 DragBuildView 按像素摆放，
+/// 不换算则 4 个槽全塌在左上角同一点。装配板按 [kBuildBoardW]×[kBuildBoardH] 像素换算；
+/// 大于 1 的值视为已是像素，原样使用。
+const double kBuildBoardW = 360;
+const double kBuildBoardH = 380;
+const double kSlotMinW = 72;
+const double kSlotMinH = 56;
+
+double slotPx(double v, double board) => v <= 1 ? v * board : v;
+
+double _slotSize(double? v, double board, double min) {
+  if (v == null) return min;
+  final px = slotPx(v, board);
+  return px < min ? min : px;
+}
+
 final RegExp _dosage = RegExp(r'\d\s*(mL|ml|g|克|毫升)');
 
 /// 解析并校验。数据不合法时抛 FormatException。
@@ -84,10 +100,10 @@ List<BuildQuestion> parseBuildQuestions(String raw) {
           acceptsKind: {
             for (final k in s['acceptsKind'] as List<dynamic>) k as String,
           },
-          x: (s['x'] as num).toDouble(),
-          y: (s['y'] as num).toDouble(),
-          w: (s['w'] as num?)?.toDouble(),
-          h: (s['h'] as num?)?.toDouble(),
+          x: slotPx((s['x'] as num).toDouble(), kBuildBoardW),
+          y: slotPx((s['y'] as num).toDouble(), kBuildBoardH),
+          w: _slotSize((s['w'] as num?)?.toDouble(), kBuildBoardW, kSlotMinW),
+          h: _slotSize((s['h'] as num?)?.toDouble(), kBuildBoardH, kSlotMinH),
         ),
     ];
     final parts = [
