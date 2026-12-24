@@ -1,4 +1,6 @@
 // 第一章 P2「测量小车的平均速度」页面：输入「数值 + 单位」，用 speed_answer.dart 判题。
+import 'feedback_entry.dart';
+import 'package:shared/feedback/feedback.dart';
 import 'core/catalog.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -132,6 +134,11 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
       title: _t('title', {'unit': PhysicsCatalog.current.unit(1).title}),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'p2_speed',
+        kind: FeedbackTargetKind.game,
+        unit: 'u1',
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
