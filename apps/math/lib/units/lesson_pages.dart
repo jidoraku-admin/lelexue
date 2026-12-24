@@ -390,6 +390,36 @@ class LessonStepsPage extends StatefulWidget {
   State<LessonStepsPage> createState() => _LessonStepsPageState();
 }
 
+bool _isChoiceStep(LessonStepKind k) =>
+    k == LessonStepKind.observe || k == LessonStepKind.apply;
+
+/// 本课目录声明的操作玩法（R8）；没声明、名称不认识或本课没有这步数据时返回 null。
+LessonStepKind? mainGameKind(LessonSpec lesson, List<LessonStepKind> steps) {
+  final name = lesson.mainGame;
+  if (name == null) return null;
+  for (final k in steps) {
+    if (k.name == name && !_isChoiceStep(k)) return k;
+  }
+  return null;
+}
+
+/// R8：有操作玩法的课，主玩法排第一，其余操作玩法随后，选择题（基础练习、应用挑战）降到最后；
+/// 没有的课保持原顺序。只改顺序，不删任何步骤，知识点覆盖不变。
+List<LessonStepKind> orderStepsForLesson(
+  LessonSpec lesson,
+  List<LessonStepKind> steps,
+) {
+  final main = mainGameKind(lesson, steps);
+  if (main == null) return steps;
+  return [
+    main,
+    for (final k in steps)
+      if (k != main && !_isChoiceStep(k)) k,
+    for (final k in steps)
+      if (_isChoiceStep(k)) k,
+  ];
+}
+
 class _LessonStepsPageState extends State<LessonStepsPage> {
   bool get _isLearned =>
       widget.learned?.call().contains(learnLessonId(widget.lesson)) ?? false;
@@ -416,7 +446,8 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
   @override
   Widget build(BuildContext context) {
     final lesson = widget.lesson;
-    final steps = widget.catalog.stepsOf(lesson);
+    final steps = orderStepsForLesson(lesson, widget.catalog.stepsOf(lesson));
+    final mainKind = mainGameKind(lesson, steps);
     final hasLearn = widget.learn != null;
     final practiceOpen = !hasLearn || _isLearned || widget.unlockAll;
     return Scaffold(
@@ -457,7 +488,11 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                     : Icons.lock_outline,
                 title: kind.label,
                 subtitle: practiceOpen
-                    ? (hasLearn ? '想不起来？点上面的「学」再看一遍' : null)
+                    ? (kind == mainKind
+                          ? '主练习：动手玩一玩'
+                          : mainKind != null && _isChoiceStep(kind)
+                          ? '小检查：巩固一下'
+                          : (hasLearn ? '想不起来？点上面的「学」再看一遍' : null))
                     : '学完这一课再来练',
                 onTap: () {
                   if (!practiceOpen) {
