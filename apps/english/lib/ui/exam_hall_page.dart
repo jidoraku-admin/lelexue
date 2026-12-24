@@ -208,7 +208,10 @@ class _ExamHallPageState extends State<ExamHallPage> {
         }
         final r = _round;
         if (r == null) {
-          return const Scaffold(body: Center(child: Text('这个单元还没有考场')));
+          return Scaffold(
+            appBar: AppBar(leading: const BackButton()),
+            body: const Center(child: Text('这个单元还没有考场，敬请期待')),
+          );
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) return _result(r, close);

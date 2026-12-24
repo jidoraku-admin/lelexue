@@ -109,7 +109,10 @@ class _RuinPuzzlePageState extends State<RuinPuzzlePage> {
         }
         final r = _round;
         if (r == null) {
-          return const Scaffold(body: Center(child: Text('这个单元还没有可修复的遗迹')));
+          return Scaffold(
+            appBar: AppBar(leading: const BackButton()),
+            body: const Center(child: Text('这个单元还没有可修复的遗迹，敬请期待')),
+          );
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
