@@ -3,6 +3,8 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'feedback_entry.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/widgets/widgets.dart';
 
 import 'data/choice_level.dart';
@@ -153,6 +155,11 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
       step: _finished ? total : (_index + 1).clamp(0, total),
       total: total,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: widget.level.id,
+        kind: FeedbackTargetKind.game,
+        unit: null,
+      ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
