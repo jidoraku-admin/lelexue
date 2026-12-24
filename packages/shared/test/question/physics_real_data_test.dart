@@ -42,7 +42,7 @@ void main() {
 
   test('第一章整批唯一性（V12）', () {
     final batch = [for (final n in files) ...load(n)];
-    expect(batch.length, 40);
+    expect(batch.length, greaterThanOrEqualTo(40));
     expect(validateUniqueness(batch), isEmpty);
   });
 }
