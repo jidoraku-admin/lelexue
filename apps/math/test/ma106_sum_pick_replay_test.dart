@@ -44,6 +44,10 @@ void main() {
     expect(find.byType(LxStars), findsOneWidget);
     expect(find.text('再玩一组'), findsOneWidget);
     final firstRun = reports;
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ma106_sum_pick_settlement.png'),
+    );
 
     await t.tap(find.text('再玩一组'));
     await t.pump();
