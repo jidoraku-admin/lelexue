@@ -44,7 +44,7 @@ void main() {
     }
   });
 
-  testWidgets('入口点击下落选择按钮，加载 JSON 并显示第一题', (tester) async {
+  testWidgets('C-IN-74 入口已无下落选择，改为分类篮', (tester) async {
     tester.view.physicalSize = const Size(800, 3000);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -64,24 +64,7 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 200)),
     );
     await tester.pumpAndSettle();
-    const label = '认识 1★ · 下落选择 物理变化与化学变化';
-    await tester.ensureVisible(find.text(label));
-    await tester.tap(find.text(label));
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 200)),
-    );
-    await tester.pump(const Duration(milliseconds: 500));
-    await tester.pump(const Duration(milliseconds: 500));
-    await tester.tap(find.byKey(const Key('intro-start')));
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 200)),
-    );
-    await tester.pumpAndSettle();
-
-    final first = parseU1DropQuestions(File(u1DropAssetPath).readAsStringSync())
-        .first;
-    expect(find.text(first.prompt), findsOneWidget);
-    expect(find.byKey(const Key('bin-chemical')), findsOneWidget);
-    expect(find.byKey(const Key('bin-physical')), findsOneWidget);
+    expect(find.textContaining('下落选择'), findsNothing);
+    expect(find.text('认识 1★ · 分类篮 物理变化与化学变化'), findsWidgets);
   });
 }
