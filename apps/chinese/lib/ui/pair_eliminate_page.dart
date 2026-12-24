@@ -7,7 +7,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
-    show ChoiceState, ChoiceTile, LessonScaffold, LxColors, ResultScaffold;
+    show ChoiceState, ChoiceTile, LessonScaffold, LxColors, SettlementPanel;
 
 import '../domain/match_session.dart';
 import '../domain/streak.dart';
@@ -55,6 +55,9 @@ class PairEliminatePage extends StatefulWidget {
 class _PairEliminatePageState extends State<PairEliminatePage> {
   late MatchSession _match;
   final _streak = Streak();
+
+  /// 配错或点错的次数，结算页据此算「一次答对」题数。
+  int _misses = 0;
   String _feedback = '';
   bool _bounce = false;
   bool _completed = false;
@@ -75,6 +78,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
 
   void _begin() {
     _streak.reset();
+    _misses = 0;
     _bounce = false;
     _completed = false;
     _gone.clear();
@@ -117,6 +121,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
           widget.onSpeak?.call(left.prompt);
         case MatchOutcome.wrong:
           _streak.miss();
+          _misses++;
           _bounce = true;
           _feedback = '弹开了，再读一读「${left.prompt}」';
         case MatchOutcome.selected:
@@ -154,6 +159,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
     if (!isTarget) {
       setState(() {
         _streak.miss();
+        _misses++;
         _bounce = true;
         _feedback = '「${item.prompt}」不在这一组，再看看';
       });
@@ -356,13 +362,13 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
           const SizedBox(height: 12),
           Expanded(
             child: _done
-                ? ResultScaffold(
+                ? SettlementPanel(
                     key: const ValueKey('session-result'),
-                    learnedNames: const [],
-                    rewardLine: _streak.summary(total),
-                    primaryLabel: '再玩一次',
-                    onPrimary: () => setState(_begin),
-                    onGrowth:
+                    firstTryCorrect: total - _misses,
+                    total: total,
+                    rewardText: _streak.summary(total),
+                    onReplay: () => setState(_begin),
+                    onBackToLesson:
                         widget.onExit ??
                         () => Navigator.maybeOf(context)?.maybePop(),
                   )

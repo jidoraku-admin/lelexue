@@ -12,9 +12,9 @@ import 'package:shared/widgets/widgets.dart'
         ChoiceTile,
         FeedbackSheet,
         LessonScaffold,
-        ResultScaffold,
         LxCard,
-        LxColors;
+        LxColors,
+        SettlementPanel;
 
 import 'tap_guide.dart';
 import '../domain/match_session.dart';
@@ -54,6 +54,9 @@ class _MatchPageState extends State<MatchPage> {
   bool _wrongNow = false;
   final _streak = Streak();
 
+  /// 配错过的字，用于结算页「一次配对」题数。
+  final _missed = <Object>{};
+
   /// CH-66-b A2：刚配错的字，翻出讲解卡（字与正确拼音），点「继续」收起。
   (GameItem, GameItem)? _explain;
 
@@ -78,6 +81,7 @@ class _MatchPageState extends State<MatchPage> {
           _streak.miss();
           _feedback = '再想想，读一读这个字';
           if (leftItem != null) {
+            _missed.add(leftItem.id);
             _explain = widget.config.pairs.firstWhere(
               (p) => p.$1.id == leftItem.id,
             );
@@ -95,6 +99,7 @@ class _MatchPageState extends State<MatchPage> {
       _wrongNow = false;
       _explain = null;
       _streak.reset();
+      _missed.clear();
     });
   }
 
@@ -133,7 +138,7 @@ class _MatchPageState extends State<MatchPage> {
           _feedback = _hintIdle;
         }),
       );
-    } else if (_feedback != _hintIdle) {
+    } else if (_feedback != _hintIdle && !_session.isComplete) {
       sheet = FeedbackSheet.correct(
         key: const ValueKey('match-feedback-sheet'),
         message: _feedback,
@@ -182,13 +187,13 @@ class _MatchPageState extends State<MatchPage> {
           const SizedBox(height: 12),
           Expanded(
             child: _session.isComplete
-                ? ResultScaffold(
+                ? SettlementPanel(
                     key: const ValueKey('session-result'),
-                    learnedNames: const [],
-                    rewardLine: _streak.summary(left.length),
-                    primaryLabel: '再玩一次',
-                    onPrimary: _restart,
-                    onGrowth:
+                    firstTryCorrect: left.length - _missed.length,
+                    total: left.length,
+                    rewardText: _streak.summary(left.length),
+                    onReplay: _restart,
+                    onBackToLesson:
                         widget.onExit ??
                         () => Navigator.maybeOf(context)?.maybePop(),
                   )
