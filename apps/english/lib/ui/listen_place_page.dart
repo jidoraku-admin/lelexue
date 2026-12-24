@@ -10,6 +10,7 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/listen_place_adapter.dart';
 import '../domain/listen_place_round.dart';
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
 /// 听音摆放（R3）：听指令，把物品拖到场景里的对应位置；摆错位置看得见，可无限重摆。
@@ -119,14 +120,16 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('listen-place-result'),
-              learnedNames: [for (final s in r.learned) s.item],
-              primaryLabel: '再来一组',
-              onPrimary: () => setState(() => _start(_data!)),
-              onGrowth: close,
-            ),
+          return EnglishSettlement(
+            key: const ValueKey('listen-place-result'),
+            firstTryCorrect: (r.total - r.totalWrong).clamp(0, r.total),
+            total: r.total,
+            learned: [
+              for (final s in r.learned)
+                SettlementLearnedItem(title: s.item, explanation: s.prompt),
+            ],
+            onReplay: () => setState(() => _start(_data!)),
+            onBack: close,
           );
         }
         final item = r.current;
