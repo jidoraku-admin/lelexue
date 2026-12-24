@@ -77,6 +77,11 @@ class ReadAlongTexts {
   static const String consentBody = '跟读时会用手机自己的语音识别听你读，判断读得像几成。'
       '声音只在这台设备上处理，不会上传，也不会保存。'
       '需要家长同意后才能使用，家长可以随时关闭。';
+  /// 家长页的未成年人条款（上线前须法务复核）。
+  static const String guardianTerms = '1. 跟读评分只在家长同意后开启，孩子自己不能开启。\n'
+      '2. 声音只在这台设备上识别，不上传、不保存，我们不会拿到录音。\n'
+      '3. 结果只显示「像几成」和鼓励的话，不扣分、不排名。\n'
+      '4. 家长或孩子随时可以关闭；关闭后再开启需要家长重新同意。';
   static const String unsupportedHint = '这台设备暂时不能打分，先听一听、跟着读吧。';
   static const String offlineHint = '需要先下载离线语音包才能打分，先听一听、跟着读吧。';
   static const Map<ReadAlongTier, String> encouragement = {

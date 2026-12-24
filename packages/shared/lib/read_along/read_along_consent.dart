@@ -53,7 +53,10 @@ class _BoundSource implements ReadAlongConsentSource {
 /// 调用方保留听读对比。绝不接入云端识别。
 Future<ReadAlongService> createReadAlongService({
   required ReadAlongConsentSource consent,
+  ReadAlongEngine? localEngine,
 }) async {
-  final engine = await ReadAlongChannelEngine.create();
+  // localEngine：Web 本机模型等「在设备上运行」的引擎；runsOnDevice 为 false 时
+  // 服务按无引擎处理。原生通道优先，其次 localEngine。
+  final engine = await ReadAlongChannelEngine.create() ?? localEngine;
   return ReadAlongService(engine: engine, consent: consent);
 }
