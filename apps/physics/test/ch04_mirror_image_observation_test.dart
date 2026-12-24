@@ -7,6 +7,7 @@ import 'package:lelexue_physics/ch04_mirror_image_observation_page.dart';
 import 'package:lelexue_physics/ch04_mirror_image_series_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'support/settlement_expect.dart';
 
 void main() {
   final data = parseMirrorData(
@@ -108,5 +109,6 @@ void main() {
       await tester.pump();
     }
     expect(find.text('小题答对 5 / 5，获得 2★'), findsOneWidget);
+    expectSettlementShown();
   });
 }
