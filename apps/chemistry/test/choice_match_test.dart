@@ -13,8 +13,10 @@ void main() {
 ''';
     final set = parseExperimentSet(raw);
     expect(set.choices.length, 1);
-    expect(set.choices.first.isCorrect(0), isTrue);
-    expect(set.choices.first.isCorrect(1), isFalse);
+    final c = set.choices.first;
+    final right = c.options.indexOf('通入澄清石灰水，看是否变浑浊');
+    expect(c.isCorrect(right), isTrue);
+    expect(c.isCorrect(1 - right), isFalse);
   });
 
   test('X7-2 配对可解析并判分', () {
