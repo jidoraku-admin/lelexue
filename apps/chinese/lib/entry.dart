@@ -926,7 +926,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
     final practiced = chineseLessonSteps.any(
       (s) => _lessonStepStars(data, l.no, s) >= 1,
     );
-    final challenged = lessonStepDone(done, l.no, chineseWorkshopStep);
+    // CH-136 ⑧：汉字工坊入口关闭时没有「闯」可玩，课卡只显示「学、练」两盏灯，学且练过即算完成。
+    final challenged =
+        _workshopEntryEnabled &&
+        lessonStepDone(done, l.no, chineseWorkshopStep);
     final stars = _lessonStarsOf(data, l.no);
     return UnitTile(
       key: ValueKey('lesson-${l.no}'),
@@ -937,13 +940,13 @@ class _ChineseEntryState extends State<ChineseEntry> {
         edition: widget.edition,
         volume: widget.volume,
       ),
-      status: challenged
+      status: (_workshopEntryEnabled ? challenged : (learned && practiced))
           ? UnitStatus.done
           : (learned || practiced
                 ? UnitStatus.inProgress
                 : UnitStatus.notStarted),
       stars: stars > 0 ? stars.clamp(0, 3) : null,
-      lights: [learned, practiced, challenged],
+      lights: [learned, practiced, if (_workshopEntryEnabled) challenged],
       onTap: () => setState(() => _lesson = l.no),
     );
   }

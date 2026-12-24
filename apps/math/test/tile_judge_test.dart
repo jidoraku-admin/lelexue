@@ -30,6 +30,16 @@ void main() {
     }
   });
 
+  test('面积方块拼放数据可解析，块总格数等于目标格数', () {
+    final src = File('assets/pep/g3a/data/math-g3-unit07-tile-items.json')
+        .readAsStringSync();
+    final items = parseTileItems(src);
+    expect(items, hasLength(5));
+    for (final it in items) {
+      expect(it.pieces.fold<int>(0, (s, p) => s + p.area), it.targetArea);
+    }
+  });
+
   test('块总格数与目标不符时抛 FormatException', () {
     const bad =
         '{"items":[{"id":"x","itemType":"math.build","variant":"tile_fraction",'
