@@ -1,0 +1,157 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/services.dart' show CachingAssetBundle, rootBundle;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/data/speech_player.dart';
+import 'package:lelexue_english/domain/sentence_tap_round.dart';
+import 'package:lelexue_english/ui/sentence_tap_page.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// EN-T-398：点词成句——判定逻辑、数据校验、冒烟（390、1280 宽能玩到结算页）。
+const _unit = 'assets/data/pep/unit1.json';
+
+const _items = [
+  SentenceTapItem(id: 'a', en: 'I like red apples.', zh: '我喜欢红苹果。'),
+  SentenceTapItem(id: 'b', en: 'Nice to meet you.', zh: '很高兴认识你。'),
+];
+
+void main() {
+  SpeechPlayer.enabled = false;
+  setUp(() => (rootBundle as CachingAssetBundle).clear());
+
+  group('SentenceTapRound', () {
+    test('按顺序点对拼成整句，点错不扣分只计数', () {
+      final r = SentenceTapRound(items: _items, seed: 1);
+      expect(r.cards.join(' ') == 'I like red apples.', isFalse, reason: '要打乱');
+      final wrong = r.cards.indexWhere((c) => c != 'I');
+      expect(r.tap(wrong), isFalse);
+      expect(r.wrongInItem, 1);
+      expect(r.placed, 0);
+      for (final w in ['I', 'like', 'red', 'apples.']) {
+        expect(r.tap(r.cards.indexOf(w)), isTrue);
+      }
+      expect(r.itemDone, isTrue);
+      expect(r.built.join(' '), 'I like red apples.');
+      expect(r.learned, hasLength(1));
+      expect(r.isFinished, isFalse);
+      r.next();
+      expect(r.index, 1);
+      expect(r.placed, 0);
+    });
+
+    test('点错 2 次自动亮出下一张；提示指向下一张且不计错', () {
+      final r = SentenceTapRound(items: _items, seed: 2);
+      final bad = r.cards.indexWhere((c) => c != 'I');
+      r.tap(bad);
+      expect(r.autoHint, isFalse);
+      r.tap(bad);
+      expect(r.autoHint, isTrue);
+      expect(r.cards[r.nextCard!], 'I');
+      final before = r.totalWrong;
+      expect(r.cards[r.hint()!], 'I');
+      expect(r.totalWrong, before);
+      expect(r.hintsUsed, 1);
+    });
+
+    test('已点掉的卡与完成后的点击不计错', () {
+      final r = SentenceTapRound(items: _items);
+      final i = r.cards.indexOf('I');
+      expect(r.tap(i), isTrue);
+      expect(r.tap(i), isFalse);
+      expect(r.wrongInItem, 0);
+    });
+
+    test('数据过滤：缺中文、词数不合规、重复 id 跳过', () {
+      final json = {
+        'units': {
+          'unit1': {
+            'items': [
+              {'id': '1', 'en': 'Nice to meet you.', 'zh': '很高兴认识你。'},
+              {'id': '2', 'en': 'Hello!', 'zh': '你好！'},
+              {'id': '3', 'en': 'I like red apples.', 'zh': ''},
+              {'id': '1', 'en': 'We can share.', 'zh': '我们可以分享。'},
+            ],
+          },
+        },
+      };
+      final out = sentenceTapItemsFromJson(json, 'unit1');
+      expect(out.map((e) => e.id), ['1']);
+      expect(sentenceTapItemsFromJson(json, 'unit9'), isEmpty);
+    });
+
+    test('sentence_tap.json：各单元句子合规、有中文意思、有语音', () {
+      final data = jsonDecode(
+        File('assets/data/pep/sentence_tap.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final audio = jsonDecode(
+        File('assets/audio/audio_index.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      for (var u = 1; u <= 6; u++) {
+        final items = sentenceTapItemsFromJson(data, 'unit$u', count: 99);
+        expect(items.length, greaterThanOrEqualTo(4), reason: 'unit$u');
+        for (final it in items) {
+          expect(audio.containsKey(it.en), isTrue, reason: it.en);
+        }
+      }
+    });
+  });
+
+  for (final width in [390.0, 1280.0]) {
+    testWidgets('点词成句：${width.toInt()} 宽能打开、玩到结算页', (tester) async {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        const MaterialApp(home: SentenceTapPage(assetPath: _unit)),
+      );
+      for (var i = 0; i < 25; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 200)),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+        if (find
+            .byKey(const ValueKey('sentence-tap-zh'))
+            .evaluate()
+            .isNotEmpty) {
+          break;
+        }
+      }
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const ValueKey('sentence-tap-zh')), findsOneWidget);
+      expect(find.byIcon(Icons.touch_app), findsOneWidget, reason: '第一句要有手指教学');
+
+      final data = jsonDecode(
+        File('assets/data/pep/sentence_tap.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final all = sentenceTapItemsFromJson(data, 'unit1', count: 99);
+      final byZh = {for (final i in all) i.zh: i};
+      for (var n = 0; n < 5; n++) {
+        final zh = (tester.widget(
+          find.byKey(const ValueKey('sentence-tap-zh')),
+        ) as Text).data!;
+        final words = byZh[zh]!.words;
+        for (final w in words) {
+          await tester.pump(const Duration(seconds: 2));
+          final card = find.descendant(
+            of: find.byType(Wrap),
+            matching: find.text(w),
+          );
+          await tester.tap(card.first);
+          await tester.pump();
+        }
+        await tester.pump(const Duration(seconds: 1));
+        await tester.tap(find.byKey(const ValueKey('sentence-tap-next')));
+        await tester.pump(const Duration(seconds: 1));
+        expect(tester.takeException(), isNull);
+        if (find
+            .byKey(const ValueKey('sentence-tap-result'))
+            .evaluate()
+            .isNotEmpty) {
+          break;
+        }
+      }
+      expect(find.byKey(const ValueKey('sentence-tap-result')), findsOneWidget);
+    });
+  }
+}

@@ -7,6 +7,7 @@ import 'listen_place_page.dart';
 import 'match_clear_page.dart';
 import 'ruin_puzzle_page.dart';
 import 'sentence_blocks_page.dart';
+import 'sentence_tap_page.dart';
 import 'shop_stall_page.dart';
 import 'word_drag_page.dart';
 
@@ -25,6 +26,7 @@ final Map<String, LessonPlayGame> lessonPlayGames = {
     '句子积木',
     (p) => SentenceBlocksPage(assetPath: p),
   ),
+  'sentence_tap': LessonPlayGame('点词成句', (p) => SentenceTapPage(assetPath: p)),
   'listen_place': LessonPlayGame('听音摆放', (p) => ListenPlacePage(assetPath: p)),
   'shop_stall': LessonPlayGame('摆摊找零', (p) => ShopStallPage(assetPath: p)),
   'dialogue_play': LessonPlayGame(
