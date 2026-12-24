@@ -132,7 +132,7 @@ U = {
         ]),
         ("B", "How do colours help us?", [
             ("colours-you-like", "What colours do you like? I like red and pink.", "p55", "sentence",
-             ["What colours do you like", "I like red and pink", "I like pink"]),
+             ["What colours do you like", "I like red and pink"]),
             ("colour-words-b", "pink、orange、red、white、black、colour、draw、some", "p55-56", "word",
              ["pink", "orange", "red", "white", "black", "colour", "draw", "some"]),
             ("listen-do", "Listen and do：Black, black, sit down 类动作指令", "p56", "sentence",
@@ -162,7 +162,7 @@ U = {
             ("numbers-6-10", "six、seven、eight、nine、ten", "p68", "word",
              ["six", "seven", "eight", "nine", "ten"]),
             ("chant-body", "Listen and chant：数身体部位与动物腿数", "p68", "sentence",
-             ["Listen and chant", "legs"]),
+             ["Listen and chant", "legs", "bee", "wings", "eyes", "toes"]),
             ("odd-even", "odd / even 单双数分组", "p69", "word", ["odd", "even"]),
             ("start-to-read", "Start to read：o'clock、Happy birthday、cut、eat、cake", "p69", "word",
              ["o'clock", "Happy birthday", "cut", "eat", "cake"]),
