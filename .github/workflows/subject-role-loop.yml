@@ -760,6 +760,18 @@ jobs:
             echo "PR #$N 已不是 open 状态，跳过同步。"
             exit 0
           fi
+          # main 合并频繁时，每次审核都同步会换 head，审核结论永远对不上当前 head（S-69-a #5612 空转 1.5 小时）。
+          # 只在与 main 冲突（dirty）时才同步；其余情况保持 head 不变，PR 的 CI 本就跑在与 main 的合并结果上。
+          STATE=""
+          for _ in 1 2 3; do
+            STATE=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$N" --jq .mergeable_state 2>/dev/null || true)
+            [ -n "$STATE" ] && [ "$STATE" != "unknown" ] && break
+            sleep 5
+          done
+          if [ "$STATE" != "dirty" ]; then
+            echo "PR #$N 与 main 无冲突（mergeable_state=$STATE），不同步 main，保持 head 不变。"
+            exit 0
+          fi
           if gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$N/update-branch" >/dev/null 2>&1; then
             echo "已把 main 合并进本 PR 分支（merge，非 force）。"
             exit 0
