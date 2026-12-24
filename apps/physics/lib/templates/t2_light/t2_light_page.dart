@@ -5,6 +5,9 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import '../../feedback_entry.dart';
 
 import '../../core/physics_assets.dart';
 import '../template_checks.dart';
@@ -221,6 +224,11 @@ class _T2LightPathPageState extends State<T2LightPathPage> {
       title: d.text('pageTitle'),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 't2_light_path',
+        kind: FeedbackTargetKind.game,
+        unit: 'u4',
+      ),
       body: _finished
           ? ListView(
               padding: const EdgeInsets.all(16),
