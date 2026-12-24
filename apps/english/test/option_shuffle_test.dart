@@ -182,4 +182,34 @@ void main() {
     ];
     expectBalanced(answers, 'appendix');
   });
+
+  test('每个单元题库文件各位置答案占比不超 50%（EN-T-380）', () {
+    final dir = Directory('assets/data/pep/question_bank');
+    final suffixes = <String, List<int> Function(String)>{
+      '_choose.json': (s) =>
+          parseChooseBank(s).map((q) => q.answerIndex).toList(),
+      '_listen_choose.json': (s) =>
+          parseListenChooseBank(s).map((q) => q.answerIndex).toList(),
+      '_complete_dialogue.json': (s) =>
+          parseDialogueBank(s).map((q) => q.answerIndex).toList(),
+      '_judge_passage.json': (s) =>
+          parsePassageBank(s).map((q) => q.answerIndex).toList(),
+    };
+    for (final f in dir.listSync().whereType<File>()) {
+      final name = f.path.split('/').last;
+      for (final e in suffixes.entries) {
+        if (!name.endsWith(e.key)) continue;
+        final answers = e.value(f.readAsStringSync());
+        if (answers.length < 3) continue;
+        final counts = <int, int>{};
+        for (final a in answers) {
+          counts[a] = (counts[a] ?? 0) + 1;
+        }
+        for (final c in counts.values) {
+          expect(c / answers.length, lessThanOrEqualTo(0.5),
+              reason: '$name $counts');
+        }
+      }
+    }
+  });
 }

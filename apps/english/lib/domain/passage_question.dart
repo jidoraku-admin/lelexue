@@ -25,6 +25,8 @@ class PassageQuestion {
 /// 解析 assets/data/question_bank/unitN_judge_passage.json。结构不合格的题目直接跳过。
 List<PassageQuestion> parsePassageBank(String source) {
   final root = jsonDecode(source) as Map<String, dynamic>;
+  // 单元小库可在文件顶层写 shuffleSalt，调整洗牌使最大位置占比 ≤50%（EN-T-380）。
+  final bankSalt = (root['shuffleSalt'] as int?) ?? 0;
   final result = <PassageQuestion>[];
   for (final raw in (root['questions'] as List? ?? const [])) {
     if (raw is! Map<String, dynamic>) continue;
@@ -45,12 +47,7 @@ List<PassageQuestion> parsePassageBank(String source) {
         if (o is Map && o['text'] is String) o['text'] as String,
     ];
     if (texts.length != options.length) continue;
-    final sh = shuffleOptions(
-      id,
-      texts,
-      index,
-      salt: (root['shuffleSalt'] as int?) ?? 0,
-    );
+    final sh = shuffleOptions(id, texts, index, salt: bankSalt);
     result.add(
       PassageQuestion(
         id: id,
