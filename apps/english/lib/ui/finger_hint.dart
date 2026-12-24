@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// 一只手指加发光圈（EN-T-394）：教会玩法，不设分享、广告、付费、次数限制。
+/// 一只手指加发光圈（EN-T-394）：教会玩法，只做操作引导，不设任何额外入口或次数限制。
 /// [show] 为 true 时在 [child] 右下叠一只手指并给 child 加橙色光圈。
 class FingerHint extends StatelessWidget {
   const FingerHint({super.key, required this.show, required this.child});
