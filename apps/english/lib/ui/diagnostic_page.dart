@@ -1,3 +1,5 @@
+import '../feedback_entry.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -90,7 +92,10 @@ class _DiagnosticPageState extends State<DiagnosticPage> {
     if (cur == null) return const Scaffold(body: SizedBox.shrink());
     final q = _byId[cur.id]!;
     return Scaffold(
-      appBar: AppBar(title: const Text('前哨战')),
+      appBar: AppBar(
+        title: const Text('前哨战'),
+        actions: [englishReportButton(gameId: 'diagnostic')],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

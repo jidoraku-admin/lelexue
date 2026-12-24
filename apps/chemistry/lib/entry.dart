@@ -1,4 +1,7 @@
 import 'content/chemistry_assets.dart';
+import 'content/fragment_words_model.dart';
+import 'content/pour_sort_model.dart';
+import 'content/triple_match_model.dart';
 
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
@@ -8,6 +11,9 @@ import 'package:shared/progress/progress_store.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'config.dart';
+import 'slices/fragment_words/fragment_words_page.dart';
+import 'slices/pour_sort/pour_sort_page.dart';
+import 'slices/triple_match/triple_match_page.dart';
 import 'content/appendix_review_loader.dart';
 import 'slices/learn/review_appendix_page.dart';
 import 'data/platform_sync.dart';
@@ -79,6 +85,7 @@ import 'slices/u1_match/instrument_use_animation.dart';
 import 'slices/u1_safety/u1_safety_page.dart';
 import 'slices/u1_match/u1_match_page.dart';
 import 'slices/unit_animation/unit_animation.dart';
+import 'slices/report_entry.dart';
 
 /// hub 调用的学科入口（契约 #141 第 2 节）。
 ///
@@ -256,6 +263,11 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   ExplainLibrary _explainLib = const {};
   // 实验配方（H-9）：从数据文件后台加载。
   List<Recipe> _recipes = const [];
+  // 碎片拼词（C-IN-83）：后台加载，读取失败时不显示入口。
+  List<FragmentLevel> _fragments = const [];
+  // 倒水分类、三合一消除（C-IN-82）：后台加载，读取失败时不显示入口。
+  List<PourLevel> _pours = const [];
+  List<TripleLevel> _triples = const [];
   // 「闯」进度（C-IN-15）：实验配方通关与待回收错步。
   late final ChallengeProgress _challenge = ChallengeProgress(
     storage: widget.storage ?? ProgressStorageHolder.current,
@@ -285,6 +297,24 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       _recipes = rs;
       if (mounted) setState(() {});
     });
+    loadFragmentLevels(widget.learnBundle ?? chemistryBundle)
+        .then((fs) {
+          _fragments = fs;
+          if (mounted) setState(() {});
+        })
+        .catchError((_) {});
+    loadPourLevels(widget.learnBundle ?? chemistryBundle)
+        .then((ps) {
+          _pours = ps;
+          if (mounted) setState(() {});
+        })
+        .catchError((_) {});
+    loadTripleLevels(widget.learnBundle ?? chemistryBundle)
+        .then((ts) {
+          _triples = ts;
+          if (mounted) setState(() {});
+        })
+        .catchError((_) {});
     loadExplainLibrary(
       widget.learnBundle ?? chemistryBundle,
       chemistryCatalog.shortId,
@@ -813,6 +843,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             builder: (ctx) => LessonScaffold(
               subject: 'chemistry',
               title: spec.title,
+              report: ChemReportButton(targetId: spec.title),
               phase: 0,
               onClose: () => Navigator.of(ctx).maybePop(),
               body: UnitAnimation(
@@ -1127,6 +1158,45 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                     question: sortToLabBench(q, spec),
                   );
           }),
+        );
+      }
+    }
+
+    if (!isStray) {
+      for (final f in _fragments.where(
+        (f) => lesson.ownsPoint(f.knowledgePointId),
+      )) {
+        buttons.add(
+          _button(
+            experimentLabel(f.title),
+            () => FragmentWordsPage(scoring: _scoring, level: f),
+            key: Key('chem-lesson-${lesson.id}-fragment-${f.id}'),
+          ),
+        );
+      }
+    }
+
+    if (!isStray) {
+      for (final p in _pours.where(
+        (p) => lesson.ownsPoint(p.knowledgePointId),
+      )) {
+        buttons.add(
+          _button(
+            experimentLabel(p.title),
+            () => PourSortPage(scoring: _scoring, level: p),
+            key: Key('chem-lesson-${lesson.id}-pour-${p.id}'),
+          ),
+        );
+      }
+      for (final t in _triples.where(
+        (t) => lesson.ownsPoint(t.knowledgePointId),
+      )) {
+        buttons.add(
+          _button(
+            experimentLabel(t.title),
+            () => TripleMatchPage(scoring: _scoring, level: t),
+            key: Key('chem-lesson-${lesson.id}-triple-${t.id}'),
+          ),
         );
       }
     }

@@ -3,6 +3,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/basket_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../report_entry.dart';
 
 /// C-R1 分类篮：把物品卡放进篮子（拖过去，或先点卡再点篮子）。
 /// 放错卡片回到待分类并提示判据，不扣分、不计时；放对卡片落入篮子并显示依据。
@@ -70,6 +71,7 @@ class _BasketPageState extends State<BasketPage> {
       return LessonScaffold(
         subject: 'chemistry',
         title: q.title,
+        report: ChemReportButton(targetId: q.title),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: Padding(
@@ -98,6 +100,7 @@ class _BasketPageState extends State<BasketPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: q.title,
+      report: ChemReportButton(targetId: q.title),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(

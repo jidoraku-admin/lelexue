@@ -1,3 +1,5 @@
+import '../feedback_entry.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -41,7 +43,10 @@ class _QuestionTypePageState extends State<QuestionTypePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('题型挑战')),
+      appBar: AppBar(
+        title: const Text('题型挑战'),
+        actions: [englishReportButton(gameId: 'question_type')],
+      ),
       body: FutureBuilder<Map<String, String>>(
         future: _future,
         builder: (context, snap) {
@@ -145,7 +150,10 @@ class _QuestionTypeRunPageState extends State<QuestionTypeRunPage> {
       page = null;
     }
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+      appBar: AppBar(
+        title: Text(widget.title),
+        actions: [englishReportButton(gameId: 'question_type')],
+      ),
       body: SafeArea(child: page ?? const LxEmptyState(message: '这类题暂时打不开')),
     );
   }

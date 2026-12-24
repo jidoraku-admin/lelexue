@@ -1,7 +1,7 @@
 {
  "edition": "pep",
  "authored_by": "ai",
- "validation": "not_checked",
+ "validation": "passed",
  "note": "消除配对（R6）数据，词取自同单元 unit<N>.json 的词表，新课只改此文件（决定 0082）。字段：grid=[行,列]（行列均为偶数），pairs[].{en,zh,img,audio}",
  "units": {
   "unit1": {

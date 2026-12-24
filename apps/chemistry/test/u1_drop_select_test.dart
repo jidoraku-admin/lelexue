@@ -142,4 +142,39 @@ void main() {
     expect(drafts, isNotEmpty);
     expect(drafts.every((d) => d.level == 1), isTrue);
   });
+
+  testWidgets('下落选择：卡片随时间真的下落，落地没投算答错并扣一格', (tester) async {
+    final scoring = ChemistryScoring(userId: UserId('test-user'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: U1DropSelectPage(
+          scoring: scoring,
+          questions: u1DropQuestions,
+          fallSeconds: 4,
+        ),
+      ),
+    );
+    final y0 = tester.getTopLeft(find.byType(LxCard)).dy;
+    await tester.pump(const Duration(seconds: 2));
+    final y1 = tester.getTopLeft(find.byType(LxCard)).dy;
+    expect(y1, greaterThan(y0));
+    expect(find.textContaining('■■■'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.textContaining('卡片落地了，掉进地里，扣一格'), findsOneWidget);
+    expect(find.textContaining('■■□'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('下落选择：投错掉进地里扣一格，答对不扣', (tester) async {
+    final scoring = ChemistryScoring(userId: UserId('test-user'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: U1DropSelectPage(scoring: scoring, questions: u1DropQuestions),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('bin-physical'))); // 第一题答案是化学变化
+    await tester.pump();
+    expect(find.textContaining('■■□'), findsOneWidget);
+  });
 }

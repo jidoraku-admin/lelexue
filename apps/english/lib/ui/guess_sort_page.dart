@@ -1,3 +1,5 @@
+import '../feedback_entry.dart';
+
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -168,6 +170,7 @@ class _GuessSortPageState extends State<GuessSortPage> {
           step: r.setIndex,
           total: r.total,
           onClose: close,
+          report: englishReportButton(gameId: 'guess_sort'),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

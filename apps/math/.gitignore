@@ -33,6 +33,9 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# golden 比对失败产物
+/test/failures/
+
 # Symbolication related
 app.*.symbols
 

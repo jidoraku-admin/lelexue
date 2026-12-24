@@ -10,6 +10,8 @@ import 'core/catalog.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+import 'feedback_entry.dart';
 
 import 'build_button_theme.dart';
 
@@ -231,6 +233,11 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
       title: _title,
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch03_workshop_kitchen',
+        kind: FeedbackTargetKind.game,
+        unit: 'u3',
+      ),
       body: ListView(padding: const EdgeInsets.all(16), children: c),
     );
   }

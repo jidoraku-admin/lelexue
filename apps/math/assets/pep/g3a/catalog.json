@@ -26,25 +26,30 @@
       "lessons": [
         {
           "no": 1,
-          "title": "观察简单的立体图形", "goal": "学完你能从不同的位置观察一个立体图形，说出它的样子。",
+          "title": "观察简单的立体图形",
+          "goal": "学完你能从不同的位置观察一个立体图形，说出它的样子。",
           "kps": [
             "k001"
           ],
-          "opening": "视视：先从一个方块开始，换个位置看看它的样子吧！"
+          "opening": "视视：先从一个方块开始，换个位置看看它的样子吧！",
+          "noGameReason": "本册还没有可转动、可换位置观察的立体组件，屏幕上无法让学生真的绕物体走一圈；先靠「学」里的换位置动画演示，再用视图配对选择题练"
         },
         {
           "no": 2,
-          "title": "根据看到的面猜物体", "goal": "学完你能根据看到的面，猜出物体可能是什么。",
+          "title": "根据看到的面猜物体",
+          "goal": "学完你能根据看到的面，猜出物体可能是什么。",
           "kps": [
             "k003",
             "k004"
           ],
-          "opening": "视视：看到的面告诉你物体可能是什么，一起来猜猜！"
+          "opening": "视视：看到的面告诉你物体可能是什么，一起来猜猜！",
+          "noGameReason": "由看到的面反推物体需要多角度立体展示，目前没有这类可操作组件，硬做成拖拽会变成换皮选择题；用讲解加视图配对选择题练，待立体组件上线后再补玩法"
         },
         {
           "no": 3,
           "mainGame": "net",
-          "title": "长方体纸盒的展开", "goal": "学完你能说出长方体纸盒展开后是什么样。",
+          "title": "长方体纸盒的展开",
+          "goal": "学完你能说出长方体纸盒展开后是什么样。",
           "kps": [
             "k006"
           ],
@@ -151,7 +156,8 @@
         }
       ],
       "stepFiles": {
-        "expr": "assets/pep/g3a/data/math-g3-unit02-expr-items.json"
+        "expr": "assets/pep/g3a/data/math-g3-unit02-expr-items.json",
+        "sumPick": "assets/pep/g3a/data/math-g3-unit02-sum-pick-items.json"
       },
       "learnFile": "assets/pep/g3a/learn/unit02.json"
     },
@@ -205,7 +211,8 @@
           "kps": [
             "k006"
           ],
-          "opening": "视视：千米是量很长的路用的，1 千米 = 1000 米。"
+          "opening": "视视：千米是量很长的路用的，1 千米 = 1000 米。",
+          "noGameReason": "千米远超方块条与刻度尺能摆出的长度，没有可操作的对象；靠生活里的路程联想和进率换算，用讲解加选择题练"
         },
         {
           "no": 4,
@@ -213,7 +220,8 @@
           "kps": [
             "k007"
           ],
-          "opening": "视视：估一估路有多远，用熟悉的路程来比一比！"
+          "opening": "视视：估一估路有多远，用熟悉的路程来比一比！",
+          "noGameReason": "估测距离是凭生活经验口头估计并说理，没有可操作的对象，用讲解加选择题练估测"
         },
         {
           "no": 5,
@@ -233,7 +241,8 @@
             "k011"
           ],
           "extension": true,
-          "opening": "视视：曹冲是怎么称出大象的？一起想办法！"
+          "opening": "视视：曹冲是怎么称出大象的？一起想办法！",
+          "noGameReason": "曹冲称象是故事型综合与实践，核心是等量代换的推理表达，不适合做成操作玩法"
         }
       ],
       "stepFiles": {
@@ -320,7 +329,8 @@
           "kps": [
             "k008"
           ],
-          "opening": "视视：不用算得很准，估一估大概是多少。"
+          "opening": "视视：不用算得很准，估一估大概是多少。",
+          "noGameReason": "乘法估算是把数看成整十整百后口算判断，步骤短且无可摆弄的对象，用选择题练判断估得合不合理"
         },
         {
           "no": 7,
@@ -340,11 +350,13 @@
             "k012"
           ],
           "extension": true,
-          "opening": "视视：数字也能当编码，一起来找找规律！"
+          "opening": "视视：数字也能当编码，一起来找找规律！",
+          "noGameReason": "数字编码是综合与实践的信息整理活动，答案开放，不适合自动判定的操作玩法"
         }
       ],
       "stepFiles": {
-        "placeValue": "assets/pep/g3a/data/math-g3-unit04-place-value-items.json"
+        "placeValue": "assets/pep/g3a/data/math-g3-unit04-place-value-items.json",
+        "sumPick": "assets/pep/g3a/data/math-g3-unit04-sum-pick-items.json"
       },
       "learnFile": "assets/pep/g3a/learn/unit04.json"
     },
@@ -388,7 +400,8 @@
           "kps": [
             "k004"
           ],
-          "opening": "视视：用圆规量一量，比比哪条线段更长。"
+          "opening": "视视：用圆规量一量，比比哪条线段更长。",
+          "noGameReason": "本册没有圆规操作组件，比较线段长短靠画图工具实操，屏幕上无法替代；用讲解加选择题练比较思路"
         },
         {
           "no": 3,
@@ -416,7 +429,8 @@
             "k008",
             "k009"
           ],
-          "opening": "视视：线和角的知识，一起整理一下吧！"
+          "opening": "视视：线和角的知识，一起整理一下吧！",
+          "noGameReason": "整理和复习课，回看本单元已有玩法与选择题，不新增玩法"
         }
       ],
       "stepFiles": {
@@ -494,7 +508,8 @@
           "kps": [
             "k008"
           ],
-          "opening": "视视：读懂题目，用分数来解决问题。"
+          "opening": "视视：读懂题目，用分数来解决问题。",
+          "noGameReason": "分数的问题解决是文字题读题列式，用选择题练读题与判断"
         },
         {
           "no": 6,
@@ -503,12 +518,14 @@
             "k009",
             "k010"
           ],
-          "opening": "视视：分数还能表示一部分，再深入认识它！"
+          "opening": "视视：分数还能表示一部分，再深入认识它！",
+          "noGameReason": "进一步认识分数是在已玩过的分数玩法之上做归纳拓展，不新增玩法，回看本单元已有玩法并用选择题巩固"
         }
       ],
       "stepFiles": {
         "fraction": "assets/pep/g3a/data/math-g3-unit06-build-items.json",
-        "fractionOps": "assets/pep/g3a/data/math-g3-unit06-fraction-ops-items.json"
+        "fractionOps": "assets/pep/g3a/data/math-g3-unit06-fraction-ops-items.json",
+        "tilePlace": "assets/pep/g3a/data/math-g3-unit06-tile-items.json"
       },
       "learnFile": "assets/pep/g3a/learn/unit06.json"
     },
@@ -545,7 +562,8 @@
             "k005",
             "k013"
           ],
-          "opening": "视视：数和运算的本领，一起回顾一下吧！"
+          "opening": "视视：数和运算的本领，一起回顾一下吧！",
+          "noGameReason": "复习课，回看前面各单元已有玩法，不新增玩法"
         },
         {
           "no": 2,
@@ -554,7 +572,8 @@
             "k006",
             "k007"
           ],
-          "opening": "视视：几分之几的分数，再回顾一次。"
+          "opening": "视视：几分之几的分数，再回顾一次。",
+          "noGameReason": "复习课，回看前面各单元已有玩法，不新增玩法"
         },
         {
           "no": 3,
@@ -563,7 +582,8 @@
             "k008",
             "k009"
           ],
-          "opening": "视视：长度和质量的单位，别混淆哦！"
+          "opening": "视视：长度和质量的单位，别混淆哦！",
+          "noGameReason": "复习课，回看前面各单元已有玩法，不新增玩法"
         },
         {
           "no": 4,
@@ -571,7 +591,8 @@
           "kps": [
             "k010"
           ],
-          "opening": "视视：图形和角的知识，再来想一想。"
+          "opening": "视视：图形和角的知识，再来想一想。",
+          "noGameReason": "复习课，回看前面各单元已有玩法，不新增玩法"
         },
         {
           "no": 5,

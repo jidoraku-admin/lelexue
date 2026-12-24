@@ -1,3 +1,5 @@
+import '../feedback_entry.dart';
+
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -134,6 +136,7 @@ class _RuinPuzzlePageState extends State<RuinPuzzlePage> {
           step: r.index,
           total: r.total,
           onClose: close,
+          report: englishReportButton(gameId: 'ruin_puzzle'),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

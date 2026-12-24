@@ -1,3 +1,5 @@
+import '../feedback_entry.dart';
+
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -204,7 +206,10 @@ class _DictationPageState extends State<DictationPage> {
       );
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('听写')),
+      appBar: AppBar(
+        title: const Text('听写'),
+        actions: [englishReportButton(gameId: 'dictation')],
+      ),
       body: body,
     );
   }

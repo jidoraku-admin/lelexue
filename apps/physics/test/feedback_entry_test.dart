@@ -1,13 +1,46 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/ch01_boss_page.dart';
+import 'package:lelexue_physics/choice_level_page.dart';
+import 'package:lelexue_physics/data/choice_level.dart';
 import 'package:lelexue_physics/feedback_entry.dart';
 import 'package:lelexue_physics/p2_speed_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/feedback/feedback.dart';
 
 import 'support/ch01_fixture.dart';
+import 'support/lamp_texts_fixture.dart';
 
 // PH-IN-80：报告问题入口挂在玩法页顶栏；位置信息正确，提交带本科模板项。
 void main() {
+  testWidgets('选择关页有入口，不挡选项，位置带关卡 id', (tester) async {
+    final fake = FakeFeedbackClient();
+    physicsFeedbackClient = fake;
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final level = const ChoiceLevelLoader().parseLevel(
+      File('assets/pep/g8a/data/ch01_application.json').readAsStringSync(),
+    );
+    await tester.pumpWidget(
+      MaterialApp(home: ChoiceLevelPage(lampTexts: testLampTexts, level: level)),
+    );
+    expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
+    expect(find.byKey(const Key('choice-option-0')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('feedbackButton')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('target:单位')));
+    await tester.tap(find.byKey(const Key('kind:答案不对')));
+    await tester.tap(find.byKey(const Key('expected:我不确定')));
+    await tester.pump();
+    await tester.tap(find.text('提交'));
+    await tester.pumpAndSettle();
+    expect(fake.submitted.single.context.targetId, level.id);
+    expect(fake.submitted.single.context.hasPosition, isTrue);
+  });
+
+
   testWidgets('P2 玩法页有入口，不挡作答区，提交带玩法 id 与位置', (tester) async {
     final fake = FakeFeedbackClient();
     physicsFeedbackClient = fake;
@@ -38,6 +71,35 @@ void main() {
     expect(s.context.targetKind, FeedbackTargetKind.game);
     expect(s.context.hasPosition, isTrue);
     expect(s.wrongTarget, 'unit');
+  });
+
+  testWidgets('第一章 Boss 页有入口，位置带玩法 id', (tester) async {
+    final fake = FakeFeedbackClient();
+    physicsFeedbackClient = fake;
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Ch01BossPage(
+          questions: ch01BossQuestions,
+          reserve: ch01BossReserve,
+          texts: ch01BossTexts,
+        ),
+      ),
+    );
+    expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
+    expect(find.byKey(const Key('boss-option-0')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('feedbackButton')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('target:单位')));
+    await tester.tap(find.byKey(const Key('kind:答案不对')));
+    await tester.tap(find.byKey(const Key('expected:我不确定')));
+    await tester.pump();
+    await tester.tap(find.text('提交'));
+    await tester.pumpAndSettle();
+    expect(fake.submitted.single.context.targetId, 'ch01_boss');
+    expect(fake.submitted.single.context.hasPosition, isTrue);
   });
 
   test('本科模板：实验步骤与单位', () {

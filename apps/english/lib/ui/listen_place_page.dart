@@ -1,3 +1,5 @@
+import '../feedback_entry.dart';
+
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -135,6 +137,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
           step: r.index,
           total: r.total,
           onClose: close,
+          report: englishReportButton(gameId: 'listen_place'),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

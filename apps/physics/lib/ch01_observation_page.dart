@@ -8,6 +8,8 @@ import 'package:shared/animation/animation.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'ch01_observation.dart';
+import 'feedback_entry.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'ch01_observation_sim.dart';
 
 class Ch01ObservationPage extends StatefulWidget {
@@ -132,6 +134,11 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
       title: '${PhysicsCatalog.current.unit(1).chapterLabel}${_t('titleSuffix')}',
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch01_observation',
+        kind: FeedbackTargetKind.game,
+        unit: 'u1',
+      ),
       body: ListView(padding: const EdgeInsets.all(16), children: children),
     );
   }

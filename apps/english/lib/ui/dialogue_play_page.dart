@@ -1,3 +1,5 @@
+import '../feedback_entry.dart';
+
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -149,6 +151,7 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
           step: r.done,
           total: r.total,
           onClose: close,
+          report: englishReportButton(gameId: 'dialogue_play'),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

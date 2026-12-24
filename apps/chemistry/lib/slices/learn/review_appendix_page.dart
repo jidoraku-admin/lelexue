@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../../content/appendix_review_loader.dart';
+import '../report_entry.dart';
 
 /// 复习与提高入口（C-IN-46）：第 5–7 单元「整理与提升」知识结构 + 附录Ⅰ 仪器图鉴。
 /// 纯展示，不计分；文字均为自写概括，不含教材原文。
@@ -26,6 +27,7 @@ class ReviewAppendixPage extends StatelessWidget {
     return LessonScaffold(
       subject: 'chemistry',
       title: '复习与提高',
+      report: ChemReportButton(targetId: '复习与提高'),
       phase: 0,
       onClose: () => Navigator.of(context).maybePop(),
       body: ListView(

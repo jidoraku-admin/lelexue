@@ -85,4 +85,26 @@ void main() {
     }
     expect(find.textContaining('休息一下'), findsOneWidget);
   });
+
+  testWidgets('台面有示意图，做对一步后图随状态重绘', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LabBenchPage(
+          scoring: ChemistryScoring(userId: UserId('u')),
+          question: parseLabBenchQuestions(_u04Fixture).first,
+        ),
+      ),
+    );
+    await tester.ensureVisible(find.byKey(const Key('lab-art')));
+    expect(find.byKey(const Key('lab-art')), findsOneWidget);
+    CustomPaint paint() => tester.widget<CustomPaint>(
+      find.descendant(
+        of: find.byKey(const Key('lab-art')),
+        matching: find.byType(CustomPaint),
+      ),
+    );
+    expect((paint().painter! as LabBenchArtPainter).states, isEmpty);
+    await _do(tester, '导管', '连接');
+    expect((paint().painter! as LabBenchArtPainter).states.length, 1);
+  });
 }

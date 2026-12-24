@@ -87,13 +87,31 @@ def write_all(items, out_dir):
     return written
 
 
+def snake(key):
+    return "".join("_" + c.lower() if c.isupper() else c for c in key)
+
+
+def normalize(item):
+    """identity 服务回小驼峰（positionSec），样例用下划线；统一成下划线，已有的下划线键优先。"""
+    out = {snake(k): v for k, v in item.items()}
+    out.update({k: v for k, v in item.items() if k == snake(k)})
+    return out
+
+
 def unwrap(data):
-    return data.get("items", []) if isinstance(data, dict) else data
+    items = data.get("items", []) if isinstance(data, dict) else data
+    return [normalize(i) for i in items]
 
 
 def fetch(base_url, token, status):
     url = f"{base_url.rstrip('/')}/api/identity/admin/feedback/adopted?status={status}"
-    req = urllib.request.Request(url, headers={"X-Lelexue-Operator-Token": token})
+    headers = {"X-Lelexue-Operator-Token": token}
+    caller = os.environ.get("LELEXUE_CALLER")
+    svc_key = os.environ.get("LELEXUE_SERVICE_KEY")
+    if caller and svc_key:  # identity 全部接口要求服务密钥（0015）
+        headers["X-Lelexue-Caller"] = caller
+        headers["X-Lelexue-Service-Key"] = svc_key
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=30) as resp:
         return unwrap(json.load(resp))
 

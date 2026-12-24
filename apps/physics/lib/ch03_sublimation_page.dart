@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/widgets/sort_order_view.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+import 'feedback_entry.dart';
 
 import 'ch03_sublimation_questions.dart';
 import 'mastery/mastery_settlement.dart';
@@ -76,6 +78,11 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
       title: _level.title,
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch03_sublimation',
+        kind: FeedbackTargetKind.game,
+        unit: 'u3',
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: _finished ? _summary() : _question(context),

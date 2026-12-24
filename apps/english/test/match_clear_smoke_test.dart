@@ -44,6 +44,14 @@ void main() {
       await _settle(tester);
       expect(tester.takeException(), isNull);
       expect(_cards(), isNotEmpty, reason: '整屏空白：没有棋盘牌');
+      // 牌面字必须有明确的深色，不能随主题变成白字。
+      final first = find.descendant(
+        of: find.byKey(ValueKey('$_prefix${_cards().first}')),
+        matching: find.byType(Text),
+      );
+      final t = tester.widget<Text>(first);
+      expect(t.data, isNotEmpty);
+      expect(t.style?.color, const Color(0xFF1A1A1A));
 
       final result = find.byKey(const ValueKey('match-clear-result'));
       var guard = 0;

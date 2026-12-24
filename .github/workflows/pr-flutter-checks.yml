@@ -56,11 +56,32 @@ jobs:
           done
           exit $FAIL
 
+      # S-69-c：洗牌在 Web（dart2js）与 VM 序列须一致，只在 Web 平台跑洗牌相关测试以控制耗时。
+      # packages/shared 的 choice_shuffle_test、各科 test/web_platform、英语 option_shuffle_web_test。
+      - name: Web 平台洗牌测试
+        id: web
+        if: steps.pk.outputs.pkgs != ''
+        run: |
+          set -uo pipefail
+          FAIL=0
+          echo "===== web 平台洗牌测试 =====" >> "$RUNNER_TEMP/result.txt"
+          for d in ${{ steps.pk.outputs.pkgs }}; do
+            T=""
+            [ -d "$d/test/web_platform" ] && T="$T test/web_platform"
+            [ -f "$d/test/option_shuffle_web_test.dart" ] && T="$T test/option_shuffle_web_test.dart"
+            [ "$d" = "packages/shared" ] && T="$T test/question/choice_shuffle_test.dart"
+            [ -z "$T" ] && continue
+            echo "--- $d:$T" | tee -a "$RUNNER_TEMP/result.txt"
+            ( cd "$d" && flutter test --platform chrome $T ) >> "$RUNNER_TEMP/result.txt" 2>&1 || { FAIL=1; echo "WEB FAILED: $d" | tee -a "$RUNNER_TEMP/result.txt"; }
+          done
+          exit $FAIL
+
       - name: 把结果附到 PR
         if: always()
         run: |
           set -uo pipefail
           STATUS="${{ steps.run.outcome }}"
+          WEB="${{ steps.web.outcome }}"
           PKGS="${{ steps.pk.outputs.pkgs }}"
           if [ -z "$PKGS" ]; then BODY="本次改动不涉及 Flutter 包，未运行测试。head: $SHA"
           else
@@ -68,6 +89,7 @@ jobs:
             BODY="## Flutter 检查（head \`$SHA\`）
           - 测试包：$PKGS
           - 结论：$STATUS
+          - Web 平台洗牌测试：$WEB
 
           <details><summary>输出（末尾 6000 字节）</summary>
 

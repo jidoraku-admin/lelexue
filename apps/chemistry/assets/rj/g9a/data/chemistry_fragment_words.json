@@ -1,0 +1,60 @@
+{
+  "levels": [
+    {
+      "id": "fw-u02-k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 1,
+      "title": "碎片拼词：过氧化氢制氧（化学式与物质名）",
+      "explain": "过氧化氢在二氧化锰催化下分解，生成水和氧气。",
+      "targets": [
+        {"id": "h2o2", "prompt": "过氧化氢的化学式", "answer": ["H", "₂", "O", "₂"], "learn": "过氧化氢的化学式是 H₂O₂，分解时二氧化锰做催化剂。"},
+        {"id": "mno2", "prompt": "二氧化锰的化学式", "answer": ["Mn", "O", "₂"], "learn": "二氧化锰的化学式是 MnO₂，它加快过氧化氢分解，自己不变。"},
+        {"id": "o2", "prompt": "氧气的化学式", "answer": ["O", "₂"], "learn": "氧气的化学式是 O₂，一个氧分子由两个氧原子构成。"},
+        {"id": "h2o", "prompt": "H₂O 的名称", "answer": ["水"], "learn": "H₂O 是水的化学式，过氧化氢分解后生成水和氧气。"}
+      ],
+      "extraFragments": []
+    },
+    {
+      "id": "fw-u02-k004",
+      "knowledgePointId": "chemistry.g9.v1.u02.k004",
+      "level": 1,
+      "title": "碎片拼词：木炭与铁丝燃烧（化学式与物质名）",
+      "explain": "木炭在氧气中燃烧生成二氧化碳，铁丝在氧气中燃烧生成四氧化三铁。",
+      "targets": [
+        {"id": "co2", "prompt": "二氧化碳的化学式", "answer": ["C", "O", "₂"], "learn": "二氧化碳的化学式是 CO₂，木炭在氧气中燃烧生成它。"},
+        {"id": "fe3o4", "prompt": "四氧化三铁的化学式", "answer": ["Fe", "₃", "O", "₄"], "learn": "四氧化三铁的化学式是 Fe₃O₄，铁丝在氧气中燃烧生成黑色固体。"},
+        {"id": "name-co2", "prompt": "CO₂ 的名称", "answer": ["二", "氧", "化", "碳"], "learn": "CO₂ 读作二氧化碳。"},
+        {"id": "name-fe3o4", "prompt": "Fe₃O₄ 的名称", "answer": ["四", "氧", "化", "三", "铁"], "learn": "Fe₃O₄ 读作四氧化三铁。"}
+      ],
+      "extraFragments": ["Mn"]
+    },
+    {
+      "id": "fw-u04-k005",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "title": "碎片拼词：水的组成（化学式与物质名）",
+      "explain": "水通电分解生成氢气和氧气，说明水由氢元素和氧元素组成；每个水分子由 2 个氢原子和 1 个氧原子构成。",
+      "targets": [
+        {"id": "h2o", "prompt": "水的化学式", "answer": ["H", "₂", "O"], "learn": "水的化学式是 H₂O，每个水分子由 2 个氢原子和 1 个氧原子构成。"},
+        {"id": "h2", "prompt": "氢气的化学式", "answer": ["H", "₂"], "learn": "氢气的化学式是 H₂，电解水时在负极一侧产生。"},
+        {"id": "o2", "prompt": "氧气的化学式", "answer": ["O", "₂"], "learn": "氧气的化学式是 O₂，电解水时在正极一侧产生。"},
+        {"id": "name-h2", "prompt": "H₂ 的名称", "answer": ["氢", "气"], "learn": "H₂ 读作氢气。"}
+      ],
+      "extraFragments": ["₃"]
+    },
+    {
+      "id": "fw-u04-k006",
+      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "level": 1,
+      "title": "碎片拼词：化学式的书写（化学式与物质名）",
+      "explain": "化学式用元素符号和数字表示物质组成；氧化物一般把氧元素写在右边，原子个数用右下角数字表示，个数为 1 时省略。",
+      "targets": [
+        {"id": "co2", "prompt": "二氧化碳的化学式", "answer": ["C", "O", "₂"], "learn": "二氧化碳的化学式是 CO₂，氧元素写在右边，碳原子个数为 1 省略不写。"},
+        {"id": "p2o5", "prompt": "五氧化二磷的化学式", "answer": ["P", "₂", "O", "₅"], "learn": "磷为 +5 价、氧为 −2 价，化学式是 P₂O₅。"},
+        {"id": "ne", "prompt": "氖气的化学式", "answer": ["Ne"], "learn": "稀有气体用元素符号表示，氖气的化学式是 Ne。"},
+        {"id": "fe", "prompt": "铁的化学式", "answer": ["Fe"], "learn": "金属用元素符号表示，铁的化学式是 Fe。"}
+      ],
+      "extraFragments": ["₃", "H"]
+    }
+  ]
+}

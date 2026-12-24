@@ -1,7 +1,7 @@
 {
  "edition": "pep",
  "authored_by": "ai",
- "validation": "not_checked",
+ "validation": "passed",
  "note": "对话摆演（R5）数据，新课只改此文件（决定 0082）。每步恰一个正确回应；错误回应也有结果动画，可重选不扣分",
  "units": {
   "unit1": {

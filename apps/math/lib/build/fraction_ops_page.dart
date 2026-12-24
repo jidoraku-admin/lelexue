@@ -285,8 +285,8 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
   List<Widget> _compareBoard(FractionOpsItem item) {
     final d = item.denominator;
     const names = {
-      FractionCompare.greater: '左边长',
-      FractionCompare.less: '右边长',
+      FractionCompare.greater: '上面长',
+      FractionCompare.less: '下面长',
       FractionCompare.equal: '一样长',
     };
     return [

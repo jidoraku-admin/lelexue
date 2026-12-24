@@ -1436,9 +1436,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
           'game-road-$lesson',
           '玩一玩：词牌搭路',
           () => WordRoadPage(
-            rounds: lessonRounds,
+            // CH-136 ②：每次出 5 条路，做完停在结算页（再玩一次／退出）。
+            rounds: roadRoundsForPlay(lessonRounds, _rounds),
             onAnswer: _reporter(unit, 'wordchain'),
-            onComplete: () => Navigator.of(context).maybePop(),
           ),
         ),
     ];

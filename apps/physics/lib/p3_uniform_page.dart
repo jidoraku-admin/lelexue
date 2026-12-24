@@ -3,6 +3,8 @@
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+import 'feedback_entry.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/widgets/widgets.dart';
 
 import 'core/catalog.dart';
@@ -162,6 +164,11 @@ class _P3UniformPageState extends State<P3UniformPage> {
       }),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'p3_uniform',
+        kind: FeedbackTargetKind.game,
+        unit: 'u1',
+      ),
       trailing: LxButton.secondary(
         key: const Key('concept-k5-open'),
         onPressed: _openConcept,

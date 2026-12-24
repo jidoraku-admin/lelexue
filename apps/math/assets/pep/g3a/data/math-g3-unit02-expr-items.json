@@ -263,6 +263,510 @@
     "start": 0,
     "end": 1
    }
+  },
+  {
+   "id": "math.g3.v1.u02.e011",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k001",
+   "prompt": "36 颗糖每 4 颗装一袋，每袋卖 3 元。只有乘除，顺序怎么排？",
+   "tokens": [
+    "36",
+    "÷",
+    "4",
+    "×",
+    "3"
+   ],
+   "order": [
+    0,
+    1
+   ],
+   "steps": [
+    9,
+    27
+   ],
+   "hint": "只有乘除时，从左往右一步一步来。"
+  },
+  {
+   "id": "math.g3.v1.u02.e012",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k001",
+   "prompt": "书架有 50 本书，借走 12 本，又还回 9 本。",
+   "tokens": [
+    "50",
+    "-",
+    "12",
+    "+",
+    "9"
+   ],
+   "order": [
+    0,
+    1
+   ],
+   "steps": [
+    38,
+    47
+   ],
+   "hint": "只有加减时，从左往右算。"
+  },
+  {
+   "id": "math.g3.v1.u02.e013",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k001",
+   "prompt": "7 个盒子每盒 4 个球，再平均分给 2 个班。",
+   "tokens": [
+    "7",
+    "×",
+    "4",
+    "÷",
+    "2"
+   ],
+   "order": [
+    0,
+    1
+   ],
+   "steps": [
+    28,
+    14
+   ],
+   "hint": "只有乘除，从左往右。"
+  },
+  {
+   "id": "math.g3.v1.u02.e014",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k002",
+   "prompt": "30 元买了 4 支笔，每支 5 元。要算还剩多少，先算哪一步？",
+   "tokens": [
+    "30",
+    "-",
+    "4",
+    "×",
+    "5"
+   ],
+   "order": [
+    1,
+    0
+   ],
+   "steps": [
+    20,
+    10
+   ],
+   "hint": "乘法比减法先算。"
+  },
+  {
+   "id": "math.g3.v1.u02.e015",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k002",
+   "prompt": "24 个苹果平均分给 6 人，再加上 9 个。",
+   "tokens": [
+    "24",
+    "÷",
+    "6",
+    "+",
+    "9"
+   ],
+   "order": [
+    0,
+    1
+   ],
+   "steps": [
+    4,
+    13
+   ],
+   "hint": "先分，再加。有除法就先算除法。"
+  },
+  {
+   "id": "math.g3.v1.u02.e016",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k002",
+   "prompt": "5 个球再加上 36 个球平均分给 4 人的份数，排一排：先算哪一步？",
+   "tokens": [
+    "5",
+    "+",
+    "36",
+    "÷",
+    "4"
+   ],
+   "order": [
+    1,
+    0
+   ],
+   "steps": [
+    9,
+    14
+   ],
+   "hint": "除法先算，再加。"
+  },
+  {
+   "id": "math.g3.v1.u02.e017",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k003",
+   "prompt": "12 个红球加 8 个蓝球，平均分给 5 人。括号圈在哪里？",
+   "tokens": [
+    "12",
+    "+",
+    "8",
+    "÷",
+    "5"
+   ],
+   "order": [
+    0,
+    1
+   ],
+   "steps": [
+    20,
+    4
+   ],
+   "hint": "先合起来再分，要把加法圈起来。",
+   "parens": {
+    "start": 0,
+    "end": 1
+   }
+  },
+  {
+   "id": "math.g3.v1.u02.e018",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k004",
+   "prompt": "40 元里先拿出 6 元和 9 元，再算还剩多少。括号圈在哪里？",
+   "tokens": [
+    "40",
+    "-",
+    "6",
+    "+",
+    "9"
+   ],
+   "order": [
+    1,
+    0
+   ],
+   "steps": [
+    15,
+    25
+   ],
+   "hint": "括号里的先算。",
+   "parens": {
+    "start": 1,
+    "end": 2
+   }
+  },
+  {
+   "id": "math.g3.v1.u02.e019",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k007",
+   "prompt": "3 个 4 元的本子，加 2 个 5 元的尺子。",
+   "tokens": [
+    "4",
+    "×",
+    "3",
+    "+",
+    "5",
+    "×",
+    "2"
+   ],
+   "order": [
+    0,
+    2,
+    1
+   ],
+   "steps": [
+    12,
+    10,
+    22
+   ],
+   "hint": "两个乘法先算，最后加。",
+   "equivalentOrders": [
+    [
+     2,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "math.g3.v1.u02.e020",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k007",
+   "prompt": "原有 30 个，又来 12 个，再卖出 8 个。",
+   "tokens": [
+    "30",
+    "+",
+    "12",
+    "-",
+    "8"
+   ],
+   "order": [
+    0,
+    1
+   ],
+   "steps": [
+    42,
+    34
+   ],
+   "hint": "只有加减，从左往右最稳；先算后两个也对。",
+   "equivalentOrders": [
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "math.g3.v1.u02.e021",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k007",
+   "prompt": "有 25 元，再赚 4 次每次 6 元。",
+   "tokens": [
+    "25",
+    "+",
+    "6",
+    "×",
+    "4"
+   ],
+   "order": [
+    1,
+    0
+   ],
+   "steps": [
+    24,
+    49
+   ],
+   "hint": "先算 6 × 4，再加 25。"
+  },
+  {
+   "id": "math.g3.v1.u02.e022",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k008",
+   "prompt": "100 元买 4 个 5 元的本子，又收到 8 元。",
+   "tokens": [
+    "100",
+    "-",
+    "4",
+    "×",
+    "5",
+    "+",
+    "8"
+   ],
+   "order": [
+    1,
+    0,
+    2
+   ],
+   "steps": [
+    20,
+    80,
+    88
+   ],
+   "hint": "先乘，再从左往右。"
+  },
+  {
+   "id": "math.g3.v1.u02.e023",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k008",
+   "prompt": "6 盒每盒 5 个，减去 24 个平均分成 4 份的数。",
+   "tokens": [
+    "6",
+    "×",
+    "5",
+    "-",
+    "24",
+    "÷",
+    "4"
+   ],
+   "order": [
+    0,
+    2,
+    1
+   ],
+   "steps": [
+    30,
+    6,
+    24
+   ],
+   "hint": "乘和除都先算，最后减。",
+   "equivalentOrders": [
+    [
+     2,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "math.g3.v1.u02.e024",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k008",
+   "prompt": "18 加上 42 个平均分给 6 人的份数，再减去 5。",
+   "tokens": [
+    "18",
+    "+",
+    "42",
+    "÷",
+    "6",
+    "-",
+    "5"
+   ],
+   "order": [
+    1,
+    0,
+    2
+   ],
+   "steps": [
+    7,
+    25,
+    20
+   ],
+   "hint": "先算除法，再加减。",
+   "equivalentOrders": [
+    [
+     1,
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "math.g3.v1.u02.e025",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k009",
+   "prompt": "100 元减去 45 元和 25 元的和，括号圈在哪里？",
+   "tokens": [
+    "100",
+    "-",
+    "45",
+    "+",
+    "25"
+   ],
+   "order": [
+    1,
+    0
+   ],
+   "steps": [
+    70,
+    30
+   ],
+   "hint": "先算括号里的。",
+   "parens": {
+    "start": 1,
+    "end": 2
+   }
+  },
+  {
+   "id": "math.g3.v1.u02.e026",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k009",
+   "prompt": "3 个人，每人买书和笔，算 3 × (14 − 6)，先后怎么排？",
+   "tokens": [
+    "3",
+    "×",
+    "14",
+    "-",
+    "6"
+   ],
+   "order": [
+    1,
+    0
+   ],
+   "steps": [
+    8,
+    24
+   ],
+   "hint": "括号里的先算。",
+   "parens": {
+    "start": 1,
+    "end": 2
+   }
+  },
+  {
+   "id": "math.g3.v1.u02.e027",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k009",
+   "prompt": "30 个红球加 18 个蓝球，平均分给 6 人。",
+   "tokens": [
+    "30",
+    "+",
+    "18",
+    "÷",
+    "6"
+   ],
+   "order": [
+    0,
+    1
+   ],
+   "steps": [
+    48,
+    8
+   ],
+   "hint": "先合起来要加括号。",
+   "parens": {
+    "start": 0,
+    "end": 1
+   }
+  },
+  {
+   "id": "math.g3.v1.u02.e028",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k010",
+   "prompt": "比一比：2 × 5 + 7 不加括号，顺序怎么排？",
+   "tokens": [
+    "2",
+    "×",
+    "5",
+    "+",
+    "7"
+   ],
+   "order": [
+    0,
+    1
+   ],
+   "steps": [
+    10,
+    17
+   ],
+   "hint": "乘法先算。"
+  },
+  {
+   "id": "math.g3.v1.u02.e029",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k010",
+   "prompt": "72 ÷ (3 + 5)，先后怎么排？",
+   "tokens": [
+    "72",
+    "÷",
+    "3",
+    "+",
+    "5"
+   ],
+   "order": [
+    1,
+    0
+   ],
+   "steps": [
+    8,
+    9
+   ],
+   "hint": "括号里的先算。",
+   "parens": {
+    "start": 1,
+    "end": 2
+   }
   }
  ]
 }

@@ -1,0 +1,193 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import '../../content/triple_match_model.dart';
+import '../../scoring/chemistry_scoring.dart';
+import '../report_entry.dart';
+
+/// C-IN-82 三合一消除：点三张卡，名称、符号、图同组才消。
+/// 不限时、不会输；选错三张轻轻弹回并说明原因，不扣分；再点已选的卡可放回。
+/// 每组首次凑齐或首次凑错各计一次作答（questionId 为组 id），重试不重复计。
+class TripleMatchPage extends StatefulWidget {
+  const TripleMatchPage({
+    super.key,
+    required this.scoring,
+    required this.level,
+  });
+
+  final ChemistryScoring scoring;
+  final TripleLevel level;
+
+  @override
+  State<TripleMatchPage> createState() => _TripleMatchPageState();
+}
+
+class _TripleMatchPageState extends State<TripleMatchPage> {
+  final List<String> _picked = [];
+  final Set<String> _cleared = {}; // 已消的组
+  final Set<String> _scored = {};
+  String? _note;
+  String? _reason;
+  late final List<TripleCard> _cards;
+
+  @override
+  void initState() {
+    super.initState();
+    // 交错排列：同组的三张不相邻（按 名称/符号/图 三段轮转）。
+    final all = widget.level.cards;
+    final n = widget.level.groups.length;
+    _cards = [
+      for (var k = 0; k < 3; k++)
+        for (var g = 0; g < n; g++) all[((g + k) % n) * 3 + k],
+    ];
+  }
+
+  bool get _done => _cleared.length == widget.level.groups.length;
+
+  void _tap(TripleCard c) {
+    if (_cleared.contains(c.groupId)) return;
+    setState(() {
+      if (_picked.contains(c.id)) {
+        _picked.remove(c.id);
+        return;
+      }
+      if (_picked.length >= 3) return;
+      _picked.add(c.id);
+      if (_picked.length < 3) return;
+      final cards = [
+        for (final x in _cards)
+          if (_picked.contains(x.id)) x,
+      ];
+      final r = judgeTriple(widget.level, cards);
+      final gid = cards.first.groupId;
+      if (r.cleared) {
+        if (_scored.add(gid)) _record(true, gid);
+        _cleared.add(gid);
+        _reason = r.group!.reason;
+        _note = null;
+      } else {
+        if (cards.every((x) => x.groupId == gid) == false) {
+          // 凑错：每个涉及的组首次出错记一次。
+          final key =
+              'w-${cards.map((x) => x.groupId).toSet().toList()..sort()}';
+          if (_scored.add(key)) _record(false, cards.first.groupId);
+        }
+        _note = r.wrongNote;
+        _reason = null;
+      }
+      _picked.clear();
+    });
+  }
+
+  void _record(bool ok, String qid) => widget.scoring.recordAnswer(
+    knowledgePointId: widget.level.knowledgePointId,
+    level: widget.level.level,
+    correct: ok,
+    answeredAt: DateTime.now().toUtc(),
+    questionId: qid,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final lv = widget.level;
+    final total = lv.groups.length;
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: lv.title,
+      report: ChemReportButton(targetId: lv.title),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text(
+              '点三张：元素名称、符号、图是同一种元素，就能消掉。',
+              style: TextStyle(color: LxColors.text),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '已消 ${_cleared.length}/$total 组',
+              key: const Key('tm-progress'),
+              style: const TextStyle(
+                color: LxColors.text,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 12),
+            if (_cleared.isEmpty && _picked.isEmpty)
+              const Text(
+                '👆 先点一张卡试试',
+                key: Key('tm-finger'),
+                style: TextStyle(color: LxColors.brandAccent),
+              ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final c in _cards)
+                  if (!_cleared.contains(c.groupId)) _card(c),
+              ],
+            ),
+            if (_note != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  _note!,
+                  key: const Key('tm-note'),
+                  style: const TextStyle(color: LxColors.text),
+                ),
+              ),
+            if (_reason != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  '✓ $_reason',
+                  key: const Key('tm-reason'),
+                  style: const TextStyle(color: LxColors.text),
+                ),
+              ),
+            if (_done) ...[
+              const SizedBox(height: 12),
+              FeedbackSheet.correct(message: '全部消完。${lv.explain}'),
+              const SizedBox(height: 8),
+              const RestHintBar(message: '这一关完成了，休息一下再继续吧，进度已保存。'),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _card(TripleCard c) {
+    final sel = _picked.contains(c.id);
+    final big = c.kind != TripleKind.name;
+    return Material(
+      color: sel ? LxColors.brandAccent : LxColors.background,
+      borderRadius: BorderRadius.circular(8),
+      child: InkWell(
+        key: Key('tm-card-${c.id}'),
+        borderRadius: BorderRadius.circular(8),
+        onTap: () => _tap(c),
+        child: Container(
+          constraints: const BoxConstraints(minWidth: 72, minHeight: 56),
+          alignment: Alignment.center,
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            border: Border.all(color: LxColors.textSecondary),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            c.label,
+            style: TextStyle(
+              color: LxColors.text,
+              fontSize: big ? 28 : 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

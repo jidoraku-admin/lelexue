@@ -1,6 +1,8 @@
 // 第三章 物态变化 · 概念关「温度」页面：学生选择选项，用 ChoiceQuestion.judge 判题。
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+import 'feedback_entry.dart';
 
 
 import 'data/choice_level.dart';
@@ -47,6 +49,11 @@ class _Ch03TemperaturePageState extends State<Ch03TemperaturePage> {
       title: widget.level.title,
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch03_temperature',
+        kind: FeedbackTargetKind.game,
+        unit: 'u3',
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: _finished ? _buildSummary() : _buildQuestion(context),

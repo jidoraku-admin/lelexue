@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/story_film/story_film_all.dart';
 
+import '../feedback_entry.dart';
 import 'story_intro_page.dart';
 
 /// 单元「看故事」播放页（EN-T-298）：点卡片才进来，进来也不自动播放（0043）。
@@ -48,6 +49,7 @@ class _StoryFilmPageState extends State<StoryFilmPage> {
             if (b is VideoPlayerStoryFilmBackend) b.buildView(),
             StoryFilmPlayer(
               film: widget.film,
+              feedback: englishFilmFeedback(filmId: widget.film.id),
               backendFactory: _create,
               onFinishedGoLesson: () => Navigator.of(context).pop(true),
               onSkip: () => Navigator.of(context).pop(true),

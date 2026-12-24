@@ -5,6 +5,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/recipe_data.dart';
 import '../../learn/challenge_progress.dart';
+import '../report_entry.dart';
 
 /// 「实验配方」闯关页（C-IN-15）：按正确步骤完成虚拟实验。
 /// 无倒计时、无扣血、无排名；选错只给温和文字再回到该步；游戏结束给「你刚才用到的道理」。
@@ -99,6 +100,9 @@ class _RecipePageState extends State<RecipePage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: _recycle ? '错题回收 · ${r.title}' : r.title,
+      report: ChemReportButton(
+        targetId: _recycle ? '错题回收 · ${r.title}' : r.title,
+      ),
       phase: 2,
       onClose: () => Navigator.of(context).maybePop(),
       body: _tier == null

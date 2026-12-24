@@ -7,6 +7,7 @@ import '../../content/e1_question_loader.dart';
 import '../../content/question.dart';
 import '../../scoring/chemistry_scoring.dart';
 import '../quiz_page.dart';
+import '../report_entry.dart';
 
 /// E1：氧气的收集方法（学科内选择题，k001）。题目从数据文件加载（C2-01）。
 class E1Page extends StatefulWidget {
@@ -37,6 +38,7 @@ class _E1PageState extends State<E1Page> {
           return LessonScaffold(
             subject: 'chemistry',
             title: 'E1 氧气的收集',
+            report: ChemReportButton(targetId: 'E1 氧气的收集'),
             onClose: () => Navigator.of(context).maybePop(),
             body: Center(
               child: snap.hasError
