@@ -1515,13 +1515,13 @@
       {
         "id": "sfx8_deng",
         "lesson": 8,
-        "sentence": "弟弟坐在门口，耐心地___妈妈下班回家。",
+        "sentence": "出门前，妈妈帮我___好了书包和水杯。",
         "options": [
-          "等待",
-          "躲避",
-          "打扰"
+          "漂亮",
+          "准备",
+          "意思"
         ],
-        "answerIndex": 0
+        "answerIndex": 1
       },
       {
         "id": "sfx48",
