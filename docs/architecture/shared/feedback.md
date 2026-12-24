@@ -12,6 +12,15 @@
 - PUT /admin/feedback/{id}/done：标已处理。
 非运营会话一律 403（同 playtime-config）。
 
+实现约定（S-72-a，services/identity，FeedbackService / FeedbackController）：
+- JSON 字段用小驼峰：targetKind、subject、unit、lesson、targetId、positionSec、kind、wrongTarget、wrongKind、expected、textbookPage、reasons[]、rating、sceneId、recentOps[{type,option}]（≤5）、category、text、appVersion。请求体里没有身份字段，提交人身份按会话账号类型判定（STUDENT=student，PARENT=parent，CLASS_OR_INSTITUTION=teacher），运营会话提交回 403。学生的 ageBand 由其学段得出（primary=小学，其余=初中）。
+- POST 新增回 201 {id}，同账号同目标同位置（positionSec 与 sceneId）同类别同种类重复回 200 {id}，重复不占每日额度；超每日 10 条（按 UTC 日）回 429 rate_limited。
+- 错误码：pii_suspected（text、expected、textbookPage 含手机号或证件号形态，数字间的空格与横线先去掉再查）、evidence_missing（纠错缺 wrongTarget 或 expected，老师 expected=unsure；评价缺 rating、reasons 或位置）、其余格式错误回 400 bad_request。纠错缺 wrongKind 或位置时仍收下，evidenceComplete=false。textbookPage 只收老师的。
+- GET /admin/feedback 回 {items,page,pageSize,total}，每页 50，筛选参数 status、subject、category、submitter_role，排序同第 6 节；条目不含账号；expected 为 unsure 时 expected 回空、expectedUnsure=true（后台标「提交人不确定正确答案」）。
+- PUT decision 的 note ≤200 字；adopted 的 owner 必须是科目或 shared；done 之后不可再改判。GET /admin/feedback/adopted?status=adopted（默认；可写 adopted,done 供导出脚本把已处理移到文末）回 {items}。
+- 运营令牌无效、缺失、非运营一律 403。rejected/duplicate 在审核列表读取时顺带清理满 90 天的。
+- 老师会话此前签发失败（identity_session.kind 仅 VARCHAR(16)，放不下 CLASS_OR_INSTITUTION），V10 一并加宽到 32。
+
 ## 3. 客户端
 - packages/shared/lib/feedback/：FeedbackButton 与 FeedbackSheet（类别下拉、一句话、隐私提示、提交成功/失败/超限提示）、FeedbackContext（科目、单元、课、目标 id、片内秒数）、FeedbackClient（走 Identity 客户端，接口可替换为测试用假实现）。视频页入口取当前播放秒数；提交时不中断播放（先暂停，关闭后可继续）。
 - 挂载：共通先挂 story_film 页与 game_kit 壳；各科把 context 传入（科目、单元、课、玩法 id）。
