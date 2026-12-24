@@ -14,6 +14,7 @@ import 'package:shared/widgets/widgets.dart'
 import '../data/spot_items.dart';
 import '../domain/spot_session.dart';
 import '../feedback_entry.dart';
+import 'tap_guide.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
@@ -40,6 +41,7 @@ class _SpotPageState extends State<SpotPage> {
   int _index = 0;
   late SpotSession _s = SpotSession(widget.passages[0], widget.onAnswer);
   String _msg = _idle;
+  bool _guide = true;
 
   bool get _allDone => _index >= widget.passages.length;
 
@@ -65,6 +67,7 @@ class _SpotPageState extends State<SpotPage> {
 
   void _tap(int i) {
     setState(() {
+      _guide = false;
       switch (_s.tap(i)) {
         case SpotTap.notError:
           _msg = '这个字没有错，再读一读';
@@ -158,6 +161,7 @@ class _SpotPageState extends State<SpotPage> {
             ),
             const SizedBox(height: 4),
             Text(_msg, key: const ValueKey('spot-msg')),
+            if (_guide) const TapGuide(label: '点一下你觉得不对的字'),
             const SizedBox(height: 12),
             LxCard(
               child: Wrap(

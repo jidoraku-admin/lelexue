@@ -16,6 +16,7 @@ import 'package:shared/widgets/widgets.dart'
         LxCard,
         LxColors;
 
+import 'tap_guide.dart';
 import '../domain/match_session.dart';
 import '../domain/streak.dart';
 import 'learn_page.dart';
@@ -59,10 +60,13 @@ class _MatchPageState extends State<MatchPage> {
   MatchSession _newSession() =>
       MatchSession(widget.config, rightOrder: widget.rightOrder);
 
+  bool _guide = true;
+
   void _tap(MatchSide side, int index) {
     final leftIdx = side == MatchSide.left ? index : _session.selectedLeft;
     final leftItem = leftIdx == null ? null : _session.leftItems[leftIdx];
     setState(() {
+      _guide = false;
       switch (_session.tap(side, index)) {
         case MatchOutcome.correct:
           _wrongNow = false;
@@ -157,6 +161,7 @@ class _MatchPageState extends State<MatchPage> {
             style: const TextStyle(color: LxColors.textSecondary),
           ),
           if (sheet == null) ...[
+            if (_guide) const TapGuide(label: '先点左边的字，再点右边配的'),
             const SizedBox(height: 4),
             Text(
               _feedback,
