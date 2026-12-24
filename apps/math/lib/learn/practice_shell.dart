@@ -3,6 +3,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' hide XpBar;
 
+import '../feedback/math_feedback.dart';
 import 'learn_data.dart';
 import 'learn_page.dart';
 
@@ -13,6 +14,9 @@ class PracticeShell extends StatefulWidget {
     required this.body,
     required this.learn,
     required this.onLearned,
+    this.gameId,
+    this.unitNo,
+    this.lessonNo,
   });
 
   final String title;
@@ -21,6 +25,11 @@ class PracticeShell extends StatefulWidget {
   /// 本课学习数据；读不到（null）时不显示「回到学习」。
   final Future<LearnLesson?> learn;
   final VoidCallback onLearned;
+
+  /// 玩法 id 与位置（纠错评价入口用，MA-100）。
+  final String? gameId;
+  final int? unitNo;
+  final int? lessonNo;
 
   @override
   State<PracticeShell> createState() => _PracticeShellState();
@@ -61,6 +70,11 @@ class _PracticeShellState extends State<PracticeShell> {
       title: widget.title,
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: MathFeedback.forGame(
+        gameId: widget.gameId ?? widget.title,
+        unit: widget.unitNo,
+        lesson: widget.lessonNo,
+      ),
       trailing: _lesson == null
           ? null
           : LxIconButton(
