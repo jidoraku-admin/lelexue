@@ -561,6 +561,58 @@
         }
       ],
       "extraFragments": []
+    },
+    {
+      "id": "fw-u07-k005",
+      "knowledgePointId": "chemistry.g9.v1.u07.k005",
+      "level": 1,
+      "title": "碎片拼词：生石灰与水反应（化学式与物质名）",
+      "explain": "生石灰（氧化钙）与水反应生成氢氧化钙，同时放出热量。",
+      "targets": [
+        {
+          "id": "cao",
+          "prompt": "氧化钙的化学式",
+          "answer": [
+            "Ca",
+            "O"
+          ],
+          "learn": "氧化钙的化学式是 CaO，俗称生石灰，遇水会放出热量。"
+        },
+        {
+          "id": "h2o",
+          "prompt": "水的化学式",
+          "answer": [
+            "H",
+            "₂",
+            "O"
+          ],
+          "learn": "水的化学式是 H₂O，生石灰与水反应时它是反应物。"
+        },
+        {
+          "id": "caoh2",
+          "prompt": "氢氧化钙的化学式",
+          "answer": [
+            "Ca",
+            "(",
+            "O",
+            "H",
+            ")",
+            "₂"
+          ],
+          "learn": "氢氧化钙的化学式是 Ca(OH)₂，是氧化钙与水反应的生成物。"
+        },
+        {
+          "id": "name-cao",
+          "prompt": "CaO 的名称",
+          "answer": [
+            "氧",
+            "化",
+            "钙"
+          ],
+          "learn": "CaO 读作氧化钙，俗称生石灰。"
+        }
+      ],
+      "extraFragments": []
     }
   ]
 }
