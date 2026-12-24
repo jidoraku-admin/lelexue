@@ -29,7 +29,8 @@ enum LessonStepKind {
   fractionOps('分数条拼板'),
   pairing('搭配树'),
   placeValue('数位竖式十换一'),
-  sumPick('凑数框选');
+  sumPick('凑数框选'),
+  tilePlace('方块拼放');
 
   const LessonStepKind(this.label);
   final String label;
