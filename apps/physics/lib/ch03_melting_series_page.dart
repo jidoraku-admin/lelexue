@@ -13,6 +13,7 @@ import 'feedback_entry.dart';
 import 'ch03_melting_observation.dart';
 import 'ch03_melting_observation_page.dart';
 import 'hub_texts.dart';
+import 'physics_settlement.dart';
 
 class Ch03MeltingSeriesPage extends StatefulWidget {
   const Ch03MeltingSeriesPage({super.key, this.source, this.loader});
@@ -35,6 +36,7 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
   Object? _error;
   int _round = 0; // 先 3 轮预测对照，再 2 道选择题，最后结算
   int _correct = 0;
+  final List<bool> _results = [];
   bool _roundDone = false;
   int? _picked;
 
@@ -118,6 +120,7 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
               ui: _ui,
               onCompared: (ok) {
                 if (ok) _correct++;
+                _results.add(ok);
                 setState(() => _roundDone = true);
               },
             ),
@@ -146,14 +149,27 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
         kind: FeedbackTargetKind.game,
         unit: 'u3',
       ),
-      body: Center(
-        child: Text(
-          _t('resultTemplate')
-              .replaceAll('{correct}', '$_correct')
-              .replaceAll('{total}', '$_total')
-              .replaceAll('{stars}', '$stars'),
-          key: const Key('melt-series-result'),
-        ),
+      body: PhysicsSettlement(
+        key: const Key('melt-series-result'),
+        results: _results,
+        summaryLine: _t('resultTemplate')
+            .replaceAll('{correct}', '$_correct')
+            .replaceAll('{total}', '$_total')
+            .replaceAll('{stars}', '$stars'),
+        learned: [
+          for (final c in curves)
+            SettlementLearnedItem(
+              title: c.substance,
+              explanation: c.plateau == null
+                  ? _t('factAmorphous')
+                  : _t('factCrystal')
+                        .replaceAll('{from}', '${c.plateau![0]}')
+                        .replaceAll('{to}', '${c.plateau![1]}')
+                        .replaceAll('{point}', '${c.meltingPoint}'),
+            ),
+        ],
+        onNext: () => Navigator.of(context).maybePop(),
+        onBackToLesson: () => Navigator.of(context).maybePop(),
       ),
     );
   }
@@ -183,6 +199,7 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
                   : () => setState(() {
                       _picked = i;
                       if (q.judge(i)) _correct++;
+                      _results.add(q.judge(i));
                     }),
               label: q.options[i],
             ),

@@ -6,6 +6,7 @@ import 'package:lelexue_physics/ch03_melting_observation.dart';
 import 'package:lelexue_physics/ch03_melting_observation_page.dart';
 import 'package:lelexue_physics/ch03_melting_series_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'support/settlement_expect.dart';
 
 void main() {
   final curves = parseMeltCurves(
@@ -92,6 +93,7 @@ void main() {
       await tester.pump();
     }
     expect(find.text('答对 6 / 6 题，获得 2★'), findsOneWidget);
+    expectSettlementShown();
   });
 
   testWidgets('读取失败或缺少 ui 块时显示兜底提示', (tester) async {
