@@ -183,35 +183,41 @@ class _MatchClearPageState extends State<MatchClearPage> {
     final hinted = hint == i;
     return SizedBox(
       height: 56,
-      child: OutlinedButton(
-        key: ValueKey('match-clear-card-$i'),
-        style: OutlinedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 3),
-          minimumSize: const Size(0, 56),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          backgroundColor: selected ? const Color(0xFFE3F2FD) : Colors.white,
-          foregroundColor: const Color(0xFF1A1A1A),
+      // 不用 OutlinedButton：宿主主题会改它的前景色/形状，线上牌面曾显示成空圆。
+      // 自绘 Material+InkWell+Container，底色、边框、字色全部写死，不受主题影响。
+      child: Material(
+        color: selected ? const Color(0xFFE3F2FD) : Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
           side: BorderSide(
             width: selected || hinted ? 3 : 1,
             color: hinted ? Colors.orange : Colors.blue,
           ),
         ),
-        onPressed: () => _tap(i),
-        // 窄屏 2×6 时每格只有约 50px，英文词不能折行；用 ellipsis 会被截成「…」像空圆，
-        // 所以整词按格宽缩小显示，不截断。
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            card.label,
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            softWrap: false,
-            style: const TextStyle(
-              color: Color(0xFF1A1A1A),
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
+        child: InkWell(
+          key: ValueKey('match-clear-card-$i'),
+          customBorder: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          onTap: () => _tap(i),
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 3),
+              // 窄屏 2×6 时每格约 50px，整词按格宽缩小，不折行不截断。
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  card.label,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: const TextStyle(
+                    color: Color(0xFF1A1A1A),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
             ),
           ),
         ),
