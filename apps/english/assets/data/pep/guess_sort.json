@@ -2,132 +2,8 @@
  "edition": "pep",
  "authored_by": "ai",
  "validation": "passed",
- "note": "分拣篮（R8）数据：每组把物件拖进对应的篮子。新课只改此文件（决定 0082）。字段：sets[].{id,title,groups[2-3].{id,label},items[4-10].{id,word,group,hint,zh}}；hint 为答对后的读音/规则提示。；EN-T-329 已删 U1–U3（a/an 篮、only child/ant/owl/egg/onion）与 U5（暖冷色篮），教材没有，到相应课按教材重建；EN-T-392① 已按教材词表补 U1（脸上/手和手臂/朋友小事）、U2（女/男性家人）",
+ "note": "分拣篮（R8）数据：每组把物件拖进对应的篮子。新课只改此文件（决定 0082）。字段：sets[].{id,title,groups[2-3].{id,label},items[4-10].{id,word,group,hint,zh}}；hint 为答对后的读音/规则提示。；EN-T-329 已删 U1–U3（a/an 篮、only child/ant/owl/egg/onion）与 U5（暖冷色篮），教材没有，到相应课按教材重建；EN-T-392① 已按教材词表补 U1（脸上/手和手臂/朋友小事）、U2（女/男性家人）；EN-T-394 补 U3（宠物/野生动物）、U5（颜色/动物）供听词收盒用",
  "units": {
-  "unit4": {
-   "sets": [
-    {
-     "id": "u4-s1",
-     "title": "水果篮和植物需要篮",
-     "groups": [
-      {
-       "id": "fruit",
-       "label": "水果"
-      },
-      {
-       "id": "need",
-       "label": "植物需要"
-      }
-     ],
-     "items": [
-      {
-       "id": "apple",
-       "word": "apple",
-       "group": "fruit",
-       "hint": "apple 苹果是水果。",
-       "zh": "苹果"
-      },
-      {
-       "id": "air",
-       "word": "air",
-       "group": "need",
-       "hint": "植物需要 air 空气。",
-       "zh": "空气"
-      },
-      {
-       "id": "banana",
-       "word": "banana",
-       "group": "fruit",
-       "hint": "banana 香蕉是水果。",
-       "zh": "香蕉"
-      },
-      {
-       "id": "water",
-       "word": "water",
-       "group": "need",
-       "hint": "植物需要 water 水。",
-       "zh": "水"
-      },
-      {
-       "id": "grape",
-       "word": "grape",
-       "group": "fruit",
-       "hint": "grape 葡萄是水果。",
-       "zh": "葡萄"
-      },
-      {
-       "id": "sun",
-       "word": "sun",
-       "group": "need",
-       "hint": "植物需要 sun 太阳。",
-       "zh": "太阳"
-      }
-     ]
-    }
-   ]
-  },
-  "unit6": {
-   "sets": [
-    {
-     "id": "u6-s1",
-     "title": "单数篮和双数篮",
-     "groups": [
-      {
-       "id": "odd",
-       "label": "单数"
-      },
-      {
-       "id": "even",
-       "label": "双数"
-      }
-     ],
-     "items": [
-      {
-       "id": "one",
-       "word": "one",
-       "group": "odd",
-       "hint": "one 是 1，单数。",
-       "zh": "一"
-      },
-      {
-       "id": "two",
-       "word": "two",
-       "group": "even",
-       "hint": "two 是 2，双数。",
-       "zh": "二"
-      },
-      {
-       "id": "three",
-       "word": "three",
-       "group": "odd",
-       "hint": "three 是 3，单数。",
-       "zh": "三"
-      },
-      {
-       "id": "four",
-       "word": "four",
-       "group": "even",
-       "hint": "four 是 4，双数。",
-       "zh": "四"
-      },
-      {
-       "id": "five",
-       "word": "five",
-       "group": "odd",
-       "hint": "five 是 5，单数。",
-       "zh": "五"
-      },
-      {
-       "id": "six",
-       "word": "six",
-       "group": "even",
-       "hint": "six 是 6，双数。",
-       "zh": "六"
-      }
-     ]
-    }
-   ]
-  },
   "unit1": {
    "sets": [
     {
@@ -286,6 +162,254 @@
        "group": "m",
        "hint": "dad 爸爸是男性家人。",
        "zh": "爸爸"
+      }
+     ]
+    }
+   ]
+  },
+  "unit3": {
+   "sets": [
+    {
+     "id": "u3-s1",
+     "title": "宠物和野生动物",
+     "groups": [
+      {
+       "id": "pet",
+       "label": "宠物"
+      },
+      {
+       "id": "wild",
+       "label": "野生动物"
+      }
+     ],
+     "items": [
+      {
+       "id": "dog",
+       "word": "dog",
+       "group": "pet",
+       "hint": "dog 狗是宠物。",
+       "zh": "狗"
+      },
+      {
+       "id": "tiger",
+       "word": "tiger",
+       "group": "wild",
+       "hint": "tiger 老虎是野生动物。",
+       "zh": "老虎"
+      },
+      {
+       "id": "cat",
+       "word": "cat",
+       "group": "pet",
+       "hint": "cat 猫是宠物。",
+       "zh": "猫"
+      },
+      {
+       "id": "lion",
+       "word": "lion",
+       "group": "wild",
+       "hint": "lion 狮子是野生动物。",
+       "zh": "狮子"
+      },
+      {
+       "id": "rabbit",
+       "word": "rabbit",
+       "group": "pet",
+       "hint": "rabbit 兔子是宠物。",
+       "zh": "兔子"
+      },
+      {
+       "id": "elephant",
+       "word": "elephant",
+       "group": "wild",
+       "hint": "elephant 大象是野生动物。",
+       "zh": "大象"
+      }
+     ]
+    }
+   ]
+  },
+  "unit4": {
+   "sets": [
+    {
+     "id": "u4-s1",
+     "title": "水果篮和植物需要篮",
+     "groups": [
+      {
+       "id": "fruit",
+       "label": "水果"
+      },
+      {
+       "id": "need",
+       "label": "植物需要"
+      }
+     ],
+     "items": [
+      {
+       "id": "apple",
+       "word": "apple",
+       "group": "fruit",
+       "hint": "apple 苹果是水果。",
+       "zh": "苹果"
+      },
+      {
+       "id": "air",
+       "word": "air",
+       "group": "need",
+       "hint": "植物需要 air 空气。",
+       "zh": "空气"
+      },
+      {
+       "id": "banana",
+       "word": "banana",
+       "group": "fruit",
+       "hint": "banana 香蕉是水果。",
+       "zh": "香蕉"
+      },
+      {
+       "id": "water",
+       "word": "water",
+       "group": "need",
+       "hint": "植物需要 water 水。",
+       "zh": "水"
+      },
+      {
+       "id": "grape",
+       "word": "grape",
+       "group": "fruit",
+       "hint": "grape 葡萄是水果。",
+       "zh": "葡萄"
+      },
+      {
+       "id": "sun",
+       "word": "sun",
+       "group": "need",
+       "hint": "植物需要 sun 太阳。",
+       "zh": "太阳"
+      }
+     ]
+    }
+   ]
+  },
+  "unit5": {
+   "sets": [
+    {
+     "id": "u5-s1",
+     "title": "颜色和动物",
+     "groups": [
+      {
+       "id": "colour",
+       "label": "颜色"
+      },
+      {
+       "id": "animal",
+       "label": "动物"
+      }
+     ],
+     "items": [
+      {
+       "id": "red",
+       "word": "red",
+       "group": "colour",
+       "hint": "red 红色是颜色。",
+       "zh": "红色"
+      },
+      {
+       "id": "bear",
+       "word": "bear",
+       "group": "animal",
+       "hint": "bear 熊是动物。",
+       "zh": "熊"
+      },
+      {
+       "id": "yellow",
+       "word": "yellow",
+       "group": "colour",
+       "hint": "yellow 黄色是颜色。",
+       "zh": "黄色"
+      },
+      {
+       "id": "duck",
+       "word": "duck",
+       "group": "animal",
+       "hint": "duck 鸭子是动物。",
+       "zh": "鸭子"
+      },
+      {
+       "id": "green",
+       "word": "green",
+       "group": "colour",
+       "hint": "green 绿色是颜色。",
+       "zh": "绿色"
+      },
+      {
+       "id": "blue",
+       "word": "blue",
+       "group": "colour",
+       "hint": "blue 蓝色是颜色。",
+       "zh": "蓝色"
+      }
+     ]
+    }
+   ]
+  },
+  "unit6": {
+   "sets": [
+    {
+     "id": "u6-s1",
+     "title": "单数篮和双数篮",
+     "groups": [
+      {
+       "id": "odd",
+       "label": "单数"
+      },
+      {
+       "id": "even",
+       "label": "双数"
+      }
+     ],
+     "items": [
+      {
+       "id": "one",
+       "word": "one",
+       "group": "odd",
+       "hint": "one 是 1，单数。",
+       "zh": "一"
+      },
+      {
+       "id": "two",
+       "word": "two",
+       "group": "even",
+       "hint": "two 是 2，双数。",
+       "zh": "二"
+      },
+      {
+       "id": "three",
+       "word": "three",
+       "group": "odd",
+       "hint": "three 是 3，单数。",
+       "zh": "三"
+      },
+      {
+       "id": "four",
+       "word": "four",
+       "group": "even",
+       "hint": "four 是 4，双数。",
+       "zh": "四"
+      },
+      {
+       "id": "five",
+       "word": "five",
+       "group": "odd",
+       "hint": "five 是 5，单数。",
+       "zh": "五"
+      },
+      {
+       "id": "six",
+       "word": "six",
+       "group": "even",
+       "hint": "six 是 6，双数。",
+       "zh": "六"
       }
      ]
     }
