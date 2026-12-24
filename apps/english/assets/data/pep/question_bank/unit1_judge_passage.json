@@ -4,6 +4,7 @@
  "unit": "u01",
  "itemType": "judge_passage",
  "validation": "not_checked",
+ "shuffleSalt": 1,
  "questions": [
   {
    "id": "english.g3.pep.u01.jp001",

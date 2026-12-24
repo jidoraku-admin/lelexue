@@ -4,6 +4,7 @@
   "unit": "u06",
   "itemType": "complete_dialogue",
   "validation": "not_checked",
+  "shuffleSalt": 1,
   "questions": [
     {
       "id": "english.g3.pep.u06.cd001",

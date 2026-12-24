@@ -4,6 +4,7 @@
  "unit": "u04",
  "itemType": "choose",
  "validation": "not_checked",
+ "shuffleSalt": 3,
  "questions": [
   {
    "id": "english.g3.pep.u04.ch001",

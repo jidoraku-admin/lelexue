@@ -126,6 +126,36 @@ void main() {
     expectBalanced(psg, 'judge_passage');
   });
 
+  test('题库每个单元文件的最大答案位置占比不超 50%（EN-T-380）', () {
+    final dir = Directory('assets/data/pep/question_bank');
+    var checked = 0;
+    for (final f in dir.listSync().whereType<File>()) {
+      final name = f.path.split('/').last;
+      final src = f.readAsStringSync();
+      List<int> a;
+      if (name.endsWith('_listen_choose.json')) {
+        a = parseListenChooseBank(src).map((q) => q.answerIndex).toList();
+      } else if (name.endsWith('_choose.json')) {
+        a = parseChooseBank(src).map((q) => q.answerIndex).toList();
+      } else if (name.endsWith('_complete_dialogue.json')) {
+        a = parseDialogueBank(src).map((q) => q.answerIndex).toList();
+      } else if (name.endsWith('_judge_passage.json')) {
+        a = parsePassageBank(src).map((q) => q.answerIndex).toList();
+      } else {
+        continue;
+      }
+      final counts = <int, int>{};
+      for (final i in a) {
+        counts[i] = (counts[i] ?? 0) + 1;
+      }
+      for (final c in counts.values) {
+        expect(c / a.length, lessThanOrEqualTo(0.5), reason: '$name $counts');
+      }
+      checked++;
+    }
+    expect(checked, 24);
+  });
+
   test('学页检查题各位置答案占比不超 50%（EN-T-366）', () {
     final answers = <int>[];
     for (var u = 1; u <= 6; u++) {

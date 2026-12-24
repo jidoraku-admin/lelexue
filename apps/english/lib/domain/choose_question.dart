@@ -39,7 +39,12 @@ List<ChooseQuestion> parseChooseBank(String source) {
         if (o is Map && o['text'] is String) o['text'] as String,
     ];
     if (texts.length != options.length) continue;
-    final sh = shuffleOptions(raw['id'] as String? ?? '', texts, index);
+    final sh = shuffleOptions(
+      raw['id'] as String? ?? '',
+      texts,
+      index,
+      salt: (root['shuffleSalt'] as int?) ?? 0,
+    );
     result.add(
       ChooseQuestion(
         id: raw['id'] as String,
