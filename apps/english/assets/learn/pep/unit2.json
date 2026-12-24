@@ -8,7 +8,7 @@
     {
       "lessonId": "u2-a",
       "screens": [
-        {"type": "scene", "text": "灯灯到朋友家做客，门一开，一家人都在笑。先认认谁住在这个家里吧。"},
+        {"type": "scene", "text": "Mike到朋友家做客，门一开，一家人都在笑。先认认谁住在这个家里吧。"},
         {"type": "vocab", "text": "先认长辈：爸爸 father，也叫 dad；妈妈 mother，也叫 mum。", "words": ["father", "dad", "mother", "mum"]},
         {"type": "vocab", "text": "再认爷爷奶奶（外公外婆也一样）：grandfather 叫 grandpa，grandmother 叫 grandma。还有 sister，就是姐姐或妹妹。", "words": ["grandfather", "grandmother", "sister"]},
         {"type": "pattern", "text": "介绍家人用 This is my ___. 把家人的词放进空里，比如 This is my mum. 再向新朋友问好说 Nice to meet you.", "words": ["mum", "dad"]},
@@ -24,7 +24,7 @@
     {
       "lessonId": "u2-b",
       "screens": [
-        {"type": "scene", "text": "朋友的家人更多：有叔叔阿姨，还有小宝宝。每个家都不一样，灯灯想一个个问清楚。"},
+        {"type": "scene", "text": "朋友的家人更多：有叔叔阿姨，还有小宝宝。每个家都不一样，Mike想一个个问清楚。"},
         {"type": "vocab", "text": "uncle 是叔叔或舅舅，aunt 是阿姨或姑姑，cousin 是堂兄弟姐妹或表兄弟姐妹。", "words": ["uncle", "aunt", "cousin"]},
         {"type": "vocab", "text": "brother 是哥哥或弟弟。baby sister 是还在襁褓里的小妹妹。", "words": ["brother", "baby", "sister"]},
         {"type": "pattern", "text": "说自己有什么亲人，用 I have a/an ___.，比如 I have a brother. I have an uncle.（uncle 以元音开头，前面用 an）", "words": ["brother", "uncle"]},
@@ -42,7 +42,7 @@
     {
       "lessonId": "u2-c",
       "screens": [
-        {"type": "scene", "text": "灯灯要画一张家庭树，把每位家人放到小树枝上，再讲给大家听。"},
+        {"type": "scene", "text": "Mike要画一张家庭树，把每位家人放到小树枝上，再讲给大家听。"},
         {"type": "vocab", "text": "把家人的词连起来看：father、mother、brother、sister、uncle。", "words": ["father", "mother", "brother", "sister", "uncle"]},
         {"type": "vocab", "text": "再看另外几位：grandfather、grandmother、aunt、cousin。", "words": ["grandfather", "grandmother", "aunt", "cousin"]},
         {"type": "pattern", "text": "讲家庭树时说 This is my family tree. This is my ___. 一位接一位介绍，家人多少都可以。", "words": ["mum", "dad"]},
@@ -58,7 +58,7 @@
     {
       "lessonId": "u2-d",
       "screens": [
-        {"type": "scene", "text": "家人聚在一起，大家见面先问好。灯灯一边拍手一边念 chant，再动手做家庭树。"},
+        {"type": "scene", "text": "家人聚在一起，大家见面先问好。Mike一边拍手一边念 chant，再动手做家庭树。"},
         {"type": "pattern", "text": "chant 里有两个问候：How do you do?（你好！初次见面的客气话）和 How are you?（你好吗？）。回答 Fine, thank you. 就是“很好，谢谢”。"},
         {"type": "pattern", "text": "Project 家庭树：中间画自己，旁边一枝一枝画上 mum、dad、grandpa、grandma、sister、brother，不同的家人数量不一样也没关系。"},
         {"type": "pattern", "text": "做完介绍给大家：This is my family tree. This is my ___. Nice to meet you."},
