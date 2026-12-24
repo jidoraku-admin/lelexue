@@ -1,3 +1,4 @@
+import '../feedback_entry.dart';
 import '../data/english_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -77,7 +78,10 @@ class _TreasurePageState extends State<TreasurePage> {
   Widget build(BuildContext context) {
     final r = _round;
     return Scaffold(
-      appBar: AppBar(title: const Text('寻宝配对')),
+      appBar: AppBar(
+        title: const Text('寻宝配对'),
+        actions: [englishReportButton(gameId: 'treasure')],
+      ),
       body: !_loaded
           ? const LxLoadingView()
           : r!.questions.isEmpty

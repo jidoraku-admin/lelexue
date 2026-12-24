@@ -1,4 +1,5 @@
 import '../feedback_entry.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -90,7 +91,10 @@ class _WordUnoPageState extends State<WordUnoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('单词 UNO'), actions: [englishReportButton(gameId: 'word_uno')]),
+      appBar: AppBar(
+        title: const Text('单词 UNO'),
+        actions: [englishReportButton(gameId: 'word_uno')],
+      ),
       body: FutureBuilder<Unit>(
         future: _future,
         builder: (context, snapshot) {
