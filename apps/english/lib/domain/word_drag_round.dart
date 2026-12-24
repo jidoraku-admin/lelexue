@@ -47,6 +47,9 @@ class WordDragRound {
   bool justSimplified = false;
   int wrongInWord = 0;
   int totalWrong = 0;
+
+  /// 一次就拼对的词数（结算页星级用）。
+  int firstTryCorrect = 0;
   final List<WordDragItem> learned = [];
   late kit.DragBuildEngine engine;
 
@@ -136,6 +139,7 @@ class WordDragRound {
   bool noteResult(bool completed) {
     justSimplified = false;
     if (completed) {
+      if (wrongInWord == 0) firstTryCorrect++;
       learned.add(current);
       return true;
     }
