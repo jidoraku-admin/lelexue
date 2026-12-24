@@ -1,3 +1,5 @@
+import '../feedback_entry.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -68,6 +70,7 @@ class _RemediationPageState extends State<RemediationPage> {
           icon: Icons.arrow_back,
           onPressed: () => Navigator.of(context).pop(_finished),
         ),
+        actions: [englishReportButton(gameId: 'remediation')],
       ),
       body: _body(context),
     );
