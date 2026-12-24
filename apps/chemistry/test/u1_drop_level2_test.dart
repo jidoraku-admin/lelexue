@@ -114,7 +114,7 @@ void main() {
     }
     expect(scoring.isMastered('chemistry.g9.v1.u01.k001', 2), isTrue);
     expect(find.textContaining('掌握草稿'), findsNothing);
-    expect(find.byType(ResultScaffold), findsOneWidget);
+    expect(find.byType(SettlementPanel), findsOneWidget);
     expect(find.byIcon(Icons.star_rounded), findsWidgets);
   });
 
