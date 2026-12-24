@@ -41,7 +41,7 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.text('题1'), findsOneWidget, reason: '整屏空白：没有题面');
       for (var i = 0; i < 3; i++) {
-        await tester.tap(find.byKey(const Key('ch-option-0')));
+        await tester.tap(find.text('对'));
         await tester.pumpAndSettle();
       }
       expect(tester.takeException(), isNull);
