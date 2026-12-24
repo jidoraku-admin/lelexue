@@ -30,7 +30,8 @@ enum LessonStepKind {
   pairing('搭配树'),
   placeValue('数位竖式十换一'),
   sumPick('凑数框选'),
-  tilePlace('方块拼放');
+  tilePlace('方块拼放'),
+  lineClear('分数条消行');
 
   const LessonStepKind(this.label);
   final String label;
