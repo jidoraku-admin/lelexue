@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/feedback.dart';
 import 'package:shared/story_film/story_film_all.dart';
 
 class FakeBackend implements StoryFilmBackend {
@@ -120,6 +121,41 @@ void main() {
     expect(opened, 0);
     await t.tap(find.text('小灯灯的难题'));
     expect(opened, 1);
+  });
+
+  testWidgets('故事片页：报告问题入口暂停并带当前秒数', (t) async {
+    final b = FakeBackend();
+    final c = FakeFeedbackClient();
+    await t.pumpWidget(_wrap(StoryFilmPlayer(
+      film: _film,
+      backendFactory: () => b,
+      onFinishedGoLesson: () {},
+      onFallback: () {},
+      feedback: StoryFilmFeedback(
+        role: FeedbackRole.student,
+        client: c,
+        context: FeedbackContext(
+            subject: 'math',
+            targetKind: FeedbackTargetKind.video,
+            targetId: _film.id,
+            elements: const [FeedbackElement('sub', '字幕')]),
+      ),
+    )));
+    await t.pump();
+    await t.tap(find.text('播放'));
+    await t.pump();
+    expect(b.isPlaying, isTrue);
+    await t.tap(find.byKey(const Key('feedbackButton')));
+    await t.pumpAndSettle();
+    expect(b.isPlaying, isFalse);
+    await t.tap(find.byKey(const Key('target:字幕')));
+    await t.tap(find.byKey(const Key('kind:说法不清')));
+    await t.tap(find.byKey(const Key('expected:我不确定')));
+    await t.pump();
+    await t.tap(find.text('提交'));
+    await t.pumpAndSettle();
+    expect(c.submitted.single.toJson()['position_sec'], 0);
+    expect(c.submitted.single.toJson()['target_id'], 'math-g7-u1');
   });
 
   testWidgets('播放器：不自动播放，可播放、暂停、拖动、重看，有字幕', (t) async {
