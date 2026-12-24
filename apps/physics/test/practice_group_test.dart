@@ -47,7 +47,7 @@ void main() {
     await t.tap(find.byKey(const Key('choice-option-0')));
     await t.pump(const Duration(milliseconds: 1300));
     expect(find.byKey(const Key('practice-learned')), findsOneWidget);
-    expect(find.textContaining('答对 1 / 2'), findsOneWidget);
+    expect(find.textContaining('一次答对 1 / 2'), findsOneWidget);
   });
 
   testWidgets('无学习入口时行为不变：答对不自动前进', (t) async {

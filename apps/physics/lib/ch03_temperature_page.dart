@@ -1,9 +1,12 @@
 // 第三章 物态变化 · 概念关「温度」页面：学生选择选项，用 ChoiceQuestion.judge 判题。
 import 'package:material_ui/material_ui.dart';
+
+import 'physics_settlement.dart';
+
 import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
-import 'feedback_entry.dart';
 
+import 'feedback_entry.dart';
 
 import 'data/choice_level.dart';
 
@@ -69,7 +72,10 @@ class _Ch03TemperaturePageState extends State<Ch03TemperaturePage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          widget.level.text('progress', {'n': _index + 1, 'total': widget.questions.length}),
+          widget.level.text('progress', {
+            'n': _index + 1,
+            'total': widget.questions.length,
+          }),
           style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: 8),
@@ -93,16 +99,27 @@ class _Ch03TemperaturePageState extends State<Ch03TemperaturePage> {
             ),
           ),
         const Spacer(),
-        if (_answered) LxButton.primary(onPressed: _next, label: widget.level.text('next')),
+        if (_answered)
+          LxButton.primary(onPressed: _next, label: widget.level.text('next')),
       ],
     );
   }
 
   Widget _buildSummary() {
     final correct = _results.where((r) => r).length;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [Text(widget.level.text('summary', {'correct': correct, 'total': _results.length}))],
+    return PhysicsSettlement(
+      results: _results,
+      summaryLine: widget.level.text('summary', {
+        'correct': correct,
+        'total': _results.length,
+      }),
+      learned: [
+        SettlementLearnedItem(
+          title: widget.level.title,
+          explanation: widget.level.correctFeedback,
+        ),
+      ],
+      onBackToLesson: () => Navigator.of(context).maybePop(),
     );
   }
 }

@@ -6,6 +6,9 @@ import 'package:shared/feedback/feedback.dart';
 import 'core/catalog.dart';
 
 import 'package:material_ui/material_ui.dart';
+
+import 'physics_settlement.dart';
+
 import 'package:shared/widgets/widgets.dart';
 
 import 'concept/concept_player.dart';
@@ -293,21 +296,24 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
   Widget _buildSummary() {
     final correct = _results.where((r) => r).length;
     final passed = passesSliceLevel(correct: correct, total: _results.length);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(_t('summary', {'correct': correct, 'total': _results.length})),
-        const SizedBox(height: 8),
-        Text(_t(passed ? 'passed' : 'failed')),
-        const SizedBox(height: 8),
-        Text(settlementText(kind: MasteryKind.application, results: _results)),
-        const SizedBox(height: 16),
-        if (Navigator.canPop(context))
-          LxButton.primary(
-            onPressed: () => Navigator.of(context).pop(passed),
-            label: _t('back'),
+    return PhysicsSettlement(
+      results: _results,
+      summaryLine:
+          '${_t('summary', {'correct': correct, 'total': _results.length})} '
+          '${_t(passed ? 'passed' : 'failed')}',
+      learned: [
+        SettlementLearnedItem(
+          title: '这一局练了什么',
+          explanation: settlementText(
+            kind: MasteryKind.application,
+            results: _results,
           ),
+        ),
       ],
+      nextLabel: _t('back'),
+      onNext: Navigator.canPop(context)
+          ? () => Navigator.of(context).pop(passed)
+          : null,
     );
   }
 }
