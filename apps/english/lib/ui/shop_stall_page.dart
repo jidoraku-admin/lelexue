@@ -10,6 +10,7 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/shop_stall_adapter.dart';
 import '../domain/shop_stall_round.dart';
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
 /// 摆摊找零（R4）：按顾客的话把货拖到柜台，摆对后读出句型；摆错可无限重摆。
@@ -41,6 +42,7 @@ class _ShopStallPageState extends State<ShopStallPage> {
   int _seed = 0;
   String? _message;
   bool _finished = false;
+  int _firstTry = 0;
 
   @override
   void initState() {
@@ -65,6 +67,7 @@ class _ShopStallPageState extends State<ShopStallPage> {
         : ShopStallRound(orders: orders, seed: _seed);
     _message = null;
     _finished = false;
+    _firstTry = 0;
     if (_round != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && _round != null) _speech.speak(_round!.current.audioId);
@@ -74,7 +77,9 @@ class _ShopStallPageState extends State<ShopStallPage> {
 
   void _afterSubmit(BuildResult result) {
     final r = _round!;
+    final clean = r.wrongInOrder == 0;
     final ok = r.noteResult(result.completed);
+    if (ok && clean) _firstTry++;
     setState(() {
       _message = ok
           ? '顾客满意了！${r.current.sentence}'
@@ -118,14 +123,19 @@ class _ShopStallPageState extends State<ShopStallPage> {
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('shop-stall-result'),
-              learnedNames: [for (final o in r.learned) o.sentence],
-              primaryLabel: '再来一组',
-              onPrimary: () => setState(() => _start(_data!)),
-              onGrowth: close,
-            ),
+          return EnglishSettlement(
+            key: const ValueKey('shop-stall-result'),
+            firstTryCorrect: _firstTry,
+            total: r.learned.length,
+            learned: [
+              for (final o in r.learned)
+                SettlementLearnedItem(
+                  title: o.sentence,
+                  explanation: '顾客说：${o.sentence}',
+                ),
+            ],
+            onReplay: () => setState(() => _start(_data!)),
+            onBack: close,
           );
         }
         final order = r.current;
