@@ -17,11 +17,15 @@ class FragmentWordPage extends StatefulWidget {
     required this.words,
     required this.onAnswer,
     this.title = '碎片拼词',
+    this.explanations = const {},
     this.onComplete,
   });
 
   /// 本单元课本里的词（已去重）。
   final List<String> words;
+
+  /// 词 → 课本解析，结算页点词展开。
+  final Map<String, String> explanations;
   final AnswerReporter onAnswer;
   final String title;
   final VoidCallback? onComplete;
@@ -35,6 +39,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
   late FragmentWordSession _s = _make();
   bool _bounce = false;
   bool _guide = true;
+  String? _open;
 
   FragmentWordSession _make() => FragmentWordSession(
     pickFragmentWords(widget.words, _round),
@@ -54,6 +59,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
     _round++;
     _s = _make();
     _bounce = false;
+    _open = null;
   });
 
   Widget _chip(String t, {bool on = false}) => Container(
@@ -98,8 +104,24 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
               alignment: WrapAlignment.center,
               spacing: 10,
               runSpacing: 10,
-              children: [for (final w in _s.targets) _chip(w)],
+              children: [
+                for (final w in _s.targets)
+                  InkWell(
+                    key: ValueKey('frag-learned-$w'),
+                    onTap: () => setState(() => _open = _open == w ? null : w),
+                    child: _chip(w, on: _open == w),
+                  ),
+              ],
             ),
+            if (_open != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                widget.explanations[_open] ?? '「$_open」是本单元课本里的词语。',
+                key: const ValueKey('frag-explain'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 18, color: LxColors.text),
+              ),
+            ],
             const SizedBox(height: 16),
             LxButton.primary(
               key: const ValueKey('frag-again'),

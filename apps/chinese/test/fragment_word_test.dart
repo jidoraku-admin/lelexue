@@ -2,6 +2,8 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chinese/domain/fragment_word_session.dart';
+import 'package:lelexue_chinese/domain/word_chain_rule.dart';
+import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:lelexue_chinese/ui/fragment_word_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
@@ -66,5 +68,45 @@ void main() {
     expect(find.byKey(const ValueKey('frag-result')), findsOneWidget);
     expect(find.byKey(const ValueKey('frag-again')), findsOneWidget);
     expect(got.where((a) => a.correct).length, 2);
+  });
+
+  testWidgets('结算页：点词展开课本解析', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FragmentWordPage(
+          words: const ['春天', '花开'],
+          onAnswer: (_) {},
+          explanations: const {'春天': '「春天」是四季之一。'},
+        ),
+      ),
+    );
+    for (final c in ['春', '天', '花', '开']) {
+      await tester.tap(
+        find
+            .ancestor(of: find.text(c), matching: find.byType(GestureDetector))
+            .first,
+      );
+      await tester.pump();
+    }
+    expect(find.byKey(const ValueKey('frag-explain')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('frag-learned-春天')));
+    await tester.pump();
+    expect(find.text('「春天」是四季之一。'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('frag-learned-花开')));
+    await tester.pump();
+    expect(find.text('「花开」是本单元课本里的词语。'), findsOneWidget);
+  });
+
+  test('explanationsFromRounds 取提到该词的第一条解析', () {
+    const w = WordCard(id: 'a', word: '炎热', key: '热');
+    final r = WordChainRound(
+      id: 'x',
+      start: const WordCard(id: 's', word: '热闹', key: '热'),
+      hand: const [w],
+      explanation: '「炎热」含有「热」字，可以接在「热闹」后面。',
+    );
+    final m = explanationsFromRounds([r]);
+    expect(m['炎热'], contains('含有'));
+    expect(m['热闹'], contains('后面'));
   });
 }
