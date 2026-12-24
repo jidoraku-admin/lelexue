@@ -2,7 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/content/experiment_models.dart';
 import 'package:lelexue_chemistry/content/option_shuffle.dart';
+import 'package:lelexue_chemistry/content/recipe_data.dart';
+import 'package:lelexue_chemistry/content/unit1_question_loader.dart';
 
 void main() {
   test('洗牌可复现，且答案文字不变', () {
@@ -70,39 +73,6 @@ void main() {
     }
   });
 
-  /// 收集 [key] 数组下各题洗牌后的正确项位置（nested 时取每个题组的 questions）。
-  List<int> collect(
-    String key, {
-    required String answerKey,
-    bool nested = false,
-  }) {
-    final pos = <int>[];
-    void add(Object? q) {
-      if (q is! Map || q['options'] is! List || q[answerKey] is! int) return;
-      final opts = (q['options'] as List).cast<String>();
-      final ai = q[answerKey] as int;
-      final sh = shuffleOptions('${q['id']}', opts, ai);
-      expect(sh.options[sh.answerIndex], opts[ai]);
-      pos.add(sh.answerIndex);
-    }
-
-    for (final f in Directory('assets').listSync(recursive: true)) {
-      if (f is! File || !f.path.endsWith('.json')) continue;
-      final j = jsonDecode(f.readAsStringSync());
-      if (j is! Map || j[key] is! List) continue;
-      for (final e in (j[key] as List)) {
-        if (nested) {
-          if (e is Map && e['questions'] is List) {
-            (e['questions'] as List).forEach(add);
-          }
-        } else {
-          add(e);
-        }
-      }
-    }
-    return pos;
-  }
-
   void expectBalanced(List<int> pos, double limit) {
     for (var p = 0; p < 4; p++) {
       final n = pos.where((i) => i == p).length;
@@ -110,15 +80,71 @@ void main() {
     }
   }
 
-  test('单元题组（sets）：洗牌后正确项位置占比不超 50%（C-IN-68）', () {
-    final pos = collect('sets', answerKey: 'answerIndex', nested: true);
-    expect(pos.length, greaterThan(100));
-    expectBalanced(pos, 0.5);
+  /// 按文件统计正确项位置：每个文件内任一位置不超过 ceil(n/2)（2 选项时奇数条必有一位多 1 条）。
+  void expectPerFile(Map<String, List<int>> byFile, {int minItems = 6}) {
+    expect(byFile, isNotEmpty);
+    byFile.forEach((file, pos) {
+      if (pos.length < minItems) return;
+      final cap = (pos.length + 1) ~/ 2;
+      for (var p = 0; p < 4; p++) {
+        final n = pos.where((i) => i == p).length;
+        expect(
+          n,
+          lessThanOrEqualTo(cap),
+          reason: '$file 位置 $p（$n/${pos.length}）',
+        );
+      }
+    });
+  }
+
+  test('单元题组（sets）：按文件走加载器，正确项位置占比不超 50%（C-IN-70）', () {
+    final byFile = <String, List<int>>{};
+    for (final f in Directory('assets/rj/g9a/data').listSync()) {
+      if (f is! File || !f.path.endsWith('_questions.json')) continue;
+      final j = jsonDecode(f.readAsStringSync());
+      if (j is! Map || j['sets'] is! List) continue;
+      final parsed = parseUnitQuestions(f.readAsStringSync());
+      byFile[f.path] = [
+        for (final qs in parsed.sets.values)
+          for (final q in qs) q.answerIndex,
+      ];
+    }
+    expectPerFile(byFile);
   });
 
-  test('实验预测（predictions）：洗牌后正确项位置占比不超 50%（C-IN-68）', () {
-    final pos = collect('predictions', answerKey: 'answer');
-    expect(pos.length, greaterThan(20));
-    expectBalanced(pos, 0.5);
+  test('实验预测与选择：按文件走加载器，正确项位置占比不超 50%（C-IN-70）', () {
+    final byFile = <String, List<int>>{};
+    for (final f in Directory('assets/rj/g9a/data').listSync()) {
+      if (f is! File || !f.path.endsWith('_experiments.json')) continue;
+      final set = parseExperimentSet(f.readAsStringSync());
+      byFile['${f.path}#predictions'] = [
+        for (final e in set.predictions) e.answerIndex,
+      ];
+      byFile['${f.path}#choices'] = [
+        for (final e in set.choices) e.answerIndex,
+      ];
+    }
+    expectPerFile(byFile, minItems: 3);
+  });
+
+  test('配方基础档：整体与逐配方正确项位置占比不超 50%（C-IN-70）', () {
+    final recipes = parseRecipes(
+      File('assets/rj/g9a/data/recipes.json').readAsStringSync(),
+    );
+    final all = <int>[];
+    final byRecipe = <String, List<int>>{};
+    for (final r in recipes) {
+      for (var i = 0; i < r.steps.length; i++) {
+        final s = r.steps[i];
+        // 与 recipe_page.dart 的 _options 同一做法：按步骤序号轮转正确项位置。
+        final opts = [...s.wrongs, s.correct];
+        final sh = placeOptions(s.id, opts, opts.length - 1, i);
+        expect(sh.options[sh.answerIndex], s.correct);
+        all.add(sh.answerIndex);
+        byRecipe.putIfAbsent(r.lessonShortId, () => []).add(sh.answerIndex);
+      }
+    }
+    expectBalanced(all, 0.5);
+    expectPerFile(byRecipe, minItems: 3);
   });
 }

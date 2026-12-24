@@ -47,7 +47,9 @@ class _RecipePageState extends State<RecipePage> {
     final all = [...s.wrongs, if (_tier == RecipeTier.advanced) s.distractor];
     // 正确项位置按步骤 id 种子洗牌，避免总在固定位置。
     all.add(s.correct);
-    final sh = shuffleOptions(s.id, all, all.length - 1);
+    // C-IN-70：按步骤在配方中的序号轮转正确项位置，8 步 3 选项时每位 2～3 步。
+    final slot = widget.recipe.steps.indexOf(s);
+    final sh = placeOptions(s.id, all, all.length - 1, slot < 0 ? index : slot);
     return sh.options;
   }
 

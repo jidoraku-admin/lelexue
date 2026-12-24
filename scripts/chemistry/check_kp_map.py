@@ -56,7 +56,8 @@ def walk(o, fname):
 for f in sorted((root / "apps/chemistry/assets/rj/g9a").rglob("*.json")):
     walk(json.loads(f.read_text(encoding="utf-8")), f.name)
 
-# C-IN-68：学引用必须是 card/check/labdemo；有 kw 的点，学卡与题须含该点关键词
+# C-IN-68/C-IN-70：学引用必须是 card/check/labdemo；全部点都须有 kw（点专属词，不用宽词），学卡与题须含该点关键词
+WIDE = {"洗", "加热", "性质", "用途", "化学", "物质", "氧气", "二氧化碳", "氢气", "实验", "变化", "反应", "水", "气体", "检验", "木条"}
 D = root / "apps/chemistry/assets/rj/g9a"
 screens = {}
 for f in sorted((D / "learn").glob("unit0?.json")):
@@ -82,9 +83,8 @@ for l in kp["lessons"]:
                 typ, txt = screens.get(cid[6:], (None, ""))
                 counts = typ in ("card", "check", "labdemo")
                 learn_ok += counts
-                # 有 kw 的点（已逐点校准）学引用一律须是 card/check/labdemo；
-                # 其余点允许多挂 keypoints/phenomenon 屏，但不计学
-                if not counts and k.get("kw"):
+                # 学引用一律须是 card/check/labdemo（keypoints/phenomenon 不计学）
+                if not counts:
                     errors.append("%s 学引用 %s 不是 card/check/labdemo（%s）" % (k["id"], cid, typ))
                 if counts and any(w in txt for w in k.get("kw", [])):
                     learn_hit += 1
@@ -98,11 +98,17 @@ for l in kp["lessons"]:
                     quiz_hit += 1
         if learn_ok < 1:
             errors.append("%s 没有计入的学引用（须 card/check/labdemo）" % k["id"])
-        if k.get("kw"):
+        kws = k.get("kw") or []
+        if not kws:
+            errors.append("%s 缺 kw（C-IN-70：全部点须有点专属 kw）" % k["id"])
+        for w in kws:
+            if w in WIDE or (len(w) < 2 and w not in "↑↓"):
+                errors.append("%s kw「%s」是宽词，请改用点专属词" % (k["id"], w))
+        if kws:
             if learn_hit < 1:
-                errors.append("%s 学引用没有一张含关键词 %s" % (k["id"], k["kw"]))
+                errors.append("%s 学引用没有一张含关键词 %s" % (k["id"], kws))
             if quiz_hit < 2:
-                errors.append("%s 题引用含关键词的不足 2 道 %s" % (k["id"], k["kw"]))
+                errors.append("%s 题引用含关键词的不足 2 道 %s" % (k["id"], kws))
 for w in warns:
     print("WARN", w)
 for e in errors:
