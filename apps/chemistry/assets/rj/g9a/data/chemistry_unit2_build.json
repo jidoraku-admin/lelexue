@@ -8,7 +8,7 @@
       "itemType": "build",
       "level": 2,
       "title": "B2-1 排水法收集氧气的装配",
-      "safety": "",
+      "safety": "用排水法收集氧气结束时，先把导管移出水面，再熄灭酒精灯，防止水倒吸；仅作示意，不在家操作。",
       "options": {
         "slots": [
           { "id": "sl1", "acceptsKind": ["vessel"], "x": 0.15, "y": 0.60, "w": 0.2, "h": 0.25 },
