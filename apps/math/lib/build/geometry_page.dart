@@ -172,7 +172,10 @@ class _GeometryPracticePageState extends State<GeometryPracticePage> {
       padding: const EdgeInsets.all(24),
       child: Column(
         children: [
-          Text('第 ${_index + 1} / $_count 题', key: const Key('geometry-progress')),
+          Text(
+            '第 ${_index + 1} / $_count 题',
+            key: const Key('geometry-progress'),
+          ),
           const SizedBox(height: 8),
           Text(
             item.prompt,
@@ -258,7 +261,9 @@ class _GeometryPracticePageState extends State<GeometryPracticePage> {
         : Icons.circle;
     return Icon(
       icon,
-      key: Key('geometry-${left ? 'left' : 'right'}-${extended ? 'arrow' : 'dot'}'),
+      key: Key(
+        'geometry-${left ? 'left' : 'right'}-${extended ? 'arrow' : 'dot'}',
+      ),
       size: extended ? 32 : 16,
       color: LxColors.brandAccent,
     );
