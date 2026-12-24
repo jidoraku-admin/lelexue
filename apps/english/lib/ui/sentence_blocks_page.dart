@@ -10,6 +10,7 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/sentence_blocks_adapter.dart';
 import '../domain/sentence_blocks_round.dart';
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
 /// 句子积木（R2）：拖词块拼成整句，拼对听整句朗读，顺序错句子读不通。
@@ -34,6 +35,7 @@ class _SentenceBlocksPageState extends State<SentenceBlocksPage> {
   int _seed = 0;
   String? _message;
   bool _finished = false;
+  int _firstTry = 0;
 
   @override
   void initState() {
@@ -54,11 +56,14 @@ class _SentenceBlocksPageState extends State<SentenceBlocksPage> {
         : SentenceBlocksRound(items: items, seed: _seed);
     _message = null;
     _finished = false;
+    _firstTry = 0;
   }
 
   void _afterSubmit(BuildResult result) {
     final r = _round!;
+    final clean = r.wrongInItem == 0;
     final ok = r.noteResult(result.completed);
+    if (ok && clean) _firstTry++;
     setState(() {
       _message = ok
           ? '拼对了！听听整句。'
@@ -101,20 +106,19 @@ class _SentenceBlocksPageState extends State<SentenceBlocksPage> {
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('sentence-blocks-result'),
-              // 结算页成就条不换行，长句截短，390 宽不溢出。
-              learnedNames: [
-                for (final s in r.learned)
-                  s.sentence.length > 16
-                      ? '${s.sentence.substring(0, 15)}…'
-                      : s.sentence,
-              ],
-              primaryLabel: '再来一组',
-              onPrimary: () => setState(() => _start(_unit!)),
-              onGrowth: close,
-            ),
+          return EnglishSettlement(
+            key: const ValueKey('sentence-blocks-result'),
+            firstTryCorrect: _firstTry,
+            total: r.learned.length,
+            learned: [
+              for (final s in r.learned)
+                SettlementLearnedItem(
+                  title: s.sentence,
+                  explanation: s.zh.isNotEmpty ? s.zh : s.sentence,
+                ),
+            ],
+            onReplay: () => setState(() => _start(_unit!)),
+            onBack: close,
           );
         }
         final item = r.current;
