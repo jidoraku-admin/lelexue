@@ -934,10 +934,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         qs.where((q) => lesson.ownsPoint(q.knowledgePointId)).toList();
 
     // 专用玩法入口（H-4）：由课表数据 entries 声明，按 kind 派发。
+    // C-IN-74：E1–E4 是选择题实验页，改排到本课动手玩法之后，只作巩固。
+    final quizTail = <Widget>[];
     for (final def in lesson.entries) {
       if (def.kind == 'basket2') continue; // 2★ 入口在题组循环里按星级插入
       final w = _entryButton(def);
-      if (w != null) buttons.add(w);
+      if (w == null) continue;
+      (def.kind == 'experiment' ? quizTail : buttons).add(w);
     }
 
     // 清单驱动的选择题题组（0024）：只取本课知识点的题，按 1★ → 2★ → 3★ 排列并依序开放。
@@ -1127,6 +1130,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         );
       }
     }
+
+    buttons.addAll(quizTail);
 
     Widget learnButton(String label, {int? startAt}) => Padding(
       padding: const EdgeInsets.only(bottom: 12),

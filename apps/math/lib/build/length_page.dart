@@ -1,9 +1,8 @@
 // 第 3 单元 B4「条块搭长度」练习页（MA-13，#3）。
-// 放置、撤回、判定由共通 DragBuildView 完成；数学只负责题干、反馈文案与掌握度（只记第一次提交）。
+// MA-103②：条块按真实长度比例画（1 毫米 : 1 厘米 : 1 分米 = 1 : 10 : 100），点托盘里的条块加到拼板，点拼板上的条块撤回；
+// 拼板自动换行、最多 10 根，「检查」按钮固定在拼板下方，不会被条块顶出屏幕。只记第一次提交的掌握度。
 // 无倒计时、无扣分；答错只说长了或短了，不显示正确摆法与换算结果。
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/game_kit/engines.dart';
-import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../layout/math_layout.dart';
@@ -11,69 +10,57 @@ import '../mastery/mastery_tracker.dart';
 import 'build_button_theme.dart';
 import 'length_judge.dart';
 
-// —— 适配共通 DragBuild：数据与判定规则在 length_judge.dart（#2758），此处只做拖拽配置与反馈文案 ——
-const String lengthKind = 'bar';
+// —— 数据与判定规则在 length_judge.dart（#2758），此处只做按比例画条块与反馈文案 ——
 const Map<String, String> lengthBarLabel = {
   'mm': '1 毫米条',
   'cm': '1 厘米条',
   'dm': '1 分米条',
 };
 
-String lengthBarOf(String partId) => partId.substring(0, partId.indexOf('-'));
+/// 每毫米画多少像素：目标长度留 30% 余量，且至少能放下本题最长的可用条块。
+double lengthScale(LengthItem item, double width) {
+  final longest = item.allowedUnits
+      .map((u) => lengthUnitMm[u]!)
+      .reduce((a, b) => a > b ? a : b);
+  final span = item.targetMm * 1.3;
+  return width / (span > longest ? span : longest);
+}
 
-/// 把拖拽放置结果转成条块种类列表（按槽位顺序）。
-List<String> lengthPartsOf(Placements p) => [
-  for (final id in p.values) lengthBarOf(id),
-];
+const Map<String, Color> _barColor = {
+  'mm': Color(0xFFE4572E),
+  'cm': Color(0xFF2E86DE),
+  'dm': Color(0xFF2FA36B),
+};
+
+/// 一根按比例画的条块；宽度 = 毫米数 × [scale]（过细时最少 3 像素，保证看得见）。
+class LengthBar extends StatelessWidget {
+  const LengthBar({super.key, required this.unit, required this.scale});
+
+  final String unit;
+  final double scale;
+
+  @override
+  Widget build(BuildContext context) {
+    final w = lengthUnitMm[unit]! * scale;
+    return Container(
+      width: w < 3 ? 3 : w,
+      height: 28,
+      decoration: BoxDecoration(
+        color: _barColor[unit],
+        border: Border.all(color: Colors.white, width: 0.5),
+      ),
+    );
+  }
+}
 
 /// 答错提示：只说长了/短了/用错了条，不给数字。
-String lengthFeedback(LengthItem item, Placements p) {
-  final parts = lengthPartsOf(p);
+String lengthFeedback(LengthItem item, List<String> parts) {
   if (parts.isEmpty) return '先放几根条块试试吧。';
   if (parts.any((b) => !item.allowedUnits.contains(b))) {
     return '这一题的条块不能这样选哦。';
   }
   final t = judgeLength(item, parts).totalMm;
   return t > item.targetMm ? '拼得有点长了，再调一调。' : '拼得有点短了，再调一调。';
-}
-
-DragBuildConfig lengthConfigFor(
-  LengthItem item, {
-  required AnswerReporter onAnswer,
-  BuildResultReporter? onResult,
-}) {
-  var seed = 11;
-  for (final c in item.id.codeUnits) {
-    seed = (seed * 31 + c) & 0x7fffffff;
-  }
-  return DragBuildConfig(
-    onAnswer: onAnswer,
-    onResult: onResult,
-    id: item.id,
-    layout: BuildLayout.grid,
-    slots: [
-      for (var i = 0; i < lengthMaxSlots; i++)
-        DragSlot(
-          id: 's$i',
-          acceptsKind: const {lengthKind},
-          row: i ~/ 4, // 每行最多 4 格，窄屏（390）不溢出
-          col: i % 4,
-        ),
-    ],
-    parts: [
-      for (final bar in item.allowedUnits)
-        for (var k = 0; k < lengthMaxSlots; k++)
-          DragPart(
-            id: '$bar-$k',
-            kind: lengthKind,
-            label: lengthBarLabel[bar]!,
-            reusable: true,
-          ),
-    ],
-    judge: (p) =>
-        JudgeResult(correct: judgeLength(item, lengthPartsOf(p)).correct),
-    shuffleSeed: seed,
-  );
 }
 
 class LengthPracticeLoader extends StatelessWidget {
@@ -137,35 +124,44 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
   late final MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
   int _index = 0;
   bool _recorded = false;
+  bool _completed = false;
   String? _feedback;
-  late DragBuildEngine _engine = _newEngine();
+  final List<String> _placed = [];
 
   LengthItem get _item => widget.items[_index];
 
-  DragBuildEngine _newEngine() {
-    final e = DragBuildEngine();
-    e.start(
-      lengthConfigFor(
-        widget.items[_index],
-        onAnswer: (_) {},
-        onResult: _onResult,
-      ),
-    );
-    return e;
+  void _add(String unit) {
+    if (_completed || _placed.length >= lengthMaxSlots) return;
+    setState(() {
+      _placed.add(unit);
+      _feedback = null;
+    });
   }
 
-  void _onResult(BuildResult r) {
+  void _removeAt(int i) {
+    if (_completed) return;
+    setState(() {
+      _placed.removeAt(i);
+      _feedback = null;
+    });
+  }
+
+  void _submit() {
     final item = _item;
+    if (_placed.isEmpty) {
+      setState(() => _feedback = lengthFeedback(item, _placed));
+      return;
+    }
+    final ok = judgeLength(item, _placed).correct;
     if (!_recorded) {
       _recorded = true;
-      _tracker.record(item.knowledgePointId, r.completed);
+      _tracker.record(item.knowledgePointId, ok);
       final drafts = _tracker.takeNewDrafts();
       if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
     setState(() {
-      _feedback = r.completed
-          ? '拼对啦！长度正好。'
-          : lengthFeedback(item, _engine.placements);
+      _completed = ok;
+      _feedback = ok ? '拼对啦！长度正好。' : lengthFeedback(item, _placed);
     });
   }
 
@@ -173,8 +169,9 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
     setState(() {
       _index++;
       _recorded = false;
+      _completed = false;
       _feedback = null;
-      if (_index < widget.items.length) _engine = _newEngine();
+      _placed.clear();
     });
   }
 
@@ -189,44 +186,130 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
       );
     }
     final item = _item;
-    final hint = _engine.hintsAvailable ? item.hint : null;
+    final hint = _recorded && !_completed ? item.hint : null;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
-      child: Column(
-        children: [
-          Text(
-            '第 ${_index + 1} / ${widget.items.length} 题',
-            key: const Key('length-progress'),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            item.prompt,
-            key: const Key('length-prompt'),
-            style: const TextStyle(fontSize: 20),
-          ),
-          const SizedBox(height: 12),
-          BuildButtonTheme(
-            child: DragBuildView(
-              key: ValueKey(item.id),
-              engine: _engine,
-              submitLabel: '检查',
-            ),
-          ),
-          if (_feedback != null) ...[
-            const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('length-feedback')),
-          ],
-          if (hint != null) Text('视视提示：$hint', key: const Key('length-hint')),
-          if (_engine.completed)
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: LxButton.primary(
-                key: const Key('length-next'),
-                onPressed: _next,
-                label: _index + 1 < widget.items.length ? '下一题' : '完成',
-              ),
-            ),
-        ],
+      child: BuildButtonTheme(
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final scale = lengthScale(item, box.maxWidth);
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Text(
+                    '第 ${_index + 1} / ${widget.items.length} 题',
+                    key: const Key('length-progress'),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Center(
+                  child: Text(
+                    item.prompt,
+                    key: const Key('length-prompt'),
+                    style: const TextStyle(fontSize: 20),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const Text('点一下条块放到拼板上（条块长短是真实比例）：'),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    for (final u in item.allowedUnits)
+                      InkWell(
+                        key: Key('length-add-$u'),
+                        onTap: () => _add(u),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              LengthBar(unit: u, scale: scale),
+                              const SizedBox(width: 6),
+                              Text(lengthBarLabel[u]!),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Container(
+                  key: const Key('length-board'),
+                  width: double.infinity,
+                  constraints: const BoxConstraints(minHeight: 48),
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.black26),
+                  ),
+                  child: Wrap(
+                    runSpacing: 4,
+                    children: [
+                      for (var i = 0; i < _placed.length; i++)
+                        InkWell(
+                          key: Key('length-placed-$i'),
+                          onTap: () => _removeAt(i),
+                          child: LengthBar(unit: _placed[i], scale: scale),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  _placed.length >= lengthMaxSlots
+                      ? '拼板放满了，点一根条块可以撤回。'
+                      : '点拼板上的条块可以撤回。',
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    TextButton(
+                      key: const Key('length-clear'),
+                      onPressed: _completed || _placed.isEmpty
+                          ? null
+                          : () => setState(() {
+                              _placed.clear();
+                              _feedback = null;
+                            }),
+                      child: const Text('清空'),
+                    ),
+                    const SizedBox(width: 12),
+                    FilledButton(
+                      key: const Key('length-check'),
+                      onPressed: _completed ? null : _submit,
+                      child: const Text('检查'),
+                    ),
+                  ],
+                ),
+                if (_feedback != null) ...[
+                  const SizedBox(height: 8),
+                  Center(
+                    child: Text(_feedback!, key: const Key('length-feedback')),
+                  ),
+                ],
+                if (hint != null)
+                  Center(
+                    child: Text('视视提示：$hint', key: const Key('length-hint')),
+                  ),
+                if (_completed)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Center(
+                      child: LxButton.primary(
+                        key: const Key('length-next'),
+                        onPressed: _next,
+                        label: _index + 1 < widget.items.length ? '下一题' : '完成',
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

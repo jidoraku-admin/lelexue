@@ -22,12 +22,31 @@ Key _keyFor(MotionKind k) =>
 MotionKind _other(MotionKind k) =>
     k == MotionKind.uniform ? MotionKind.variable : MotionKind.uniform;
 
+Future<void> _measureAll(WidgetTester tester) async {
+  for (var i = 1; i < 10; i++) {
+    final f = find.byKey(Key('p3-seg-$i'));
+    if (f.evaluate().isEmpty) break;
+    await tester.tap(f);
+    await tester.pump();
+  }
+}
+
 Future<void> _pick(WidgetTester tester, MotionKind k) async {
+  await _measureAll(tester);
   await tester.tap(find.byKey(_keyFor(k)));
   await tester.pump();
 }
 
 void main() {
+  testWidgets('没量完每一段时，匀速/变速按钮不可点（PH-IN-73）', (tester) async {
+    await _open(tester);
+    await tester.tap(find.byKey(const Key('p3-uniform')), warnIfMissed: false);
+    await tester.pump();
+    expect(find.textContaining('回答正确'), findsNothing);
+    await _measureAll(tester);
+    expect(find.textContaining('走了'), findsWidgets);
+  });
+
   test('P3 页面文案数据：键齐全，缺键报错', () {
     final d = parseP3PageData(p3PageSource);
     for (final k in p3PageTextKeys) {
@@ -85,7 +104,8 @@ void main() {
       expect(find.textContaining('第 ${i + 1} / $total 题'), findsOneWidget);
       await _pick(tester, p3UniformQuestions[i].answer);
       expect(find.textContaining('回答正确'), findsOneWidget);
-      await tester.tap(find.text('下一题'));
+      await tester.ensureVisible(find.byKey(const Key('p3-next')));
+      await tester.tap(find.byKey(const Key('p3-next')));
       await tester.pump();
     }
     expect(find.textContaining('本关结束：答对 $total / $total'), findsOneWidget);
@@ -108,7 +128,8 @@ void main() {
     final total = p3UniformQuestions.length;
     for (var i = 0; i < total; i++) {
       await _pick(tester, _other(p3UniformQuestions[i].answer));
-      await tester.tap(find.text('下一题'));
+      await tester.ensureVisible(find.byKey(const Key('p3-next')));
+      await tester.tap(find.byKey(const Key('p3-next')));
       await tester.pump();
     }
     expect(find.textContaining('本关结束：答对 0 / $total'), findsOneWidget);

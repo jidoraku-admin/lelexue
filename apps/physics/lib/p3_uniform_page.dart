@@ -31,6 +31,9 @@ const p3PageTextKeys = [
   'back',
   'tableTime',
   'tableDistance',
+  'measureHint',
+  'measureSeg',
+  'measureDone',
 ];
 
 class P3PageData {
@@ -77,6 +80,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
   final List<bool> _results = [];
   int _index = 0;
   MotionKind? _chosen;
+  final Set<int> _measured = {};
   P3PageData? _data;
   Object? _error;
 
@@ -98,6 +102,9 @@ class _P3UniformPageState extends State<P3UniformPage> {
 
   bool get _finished => _index >= widget.questions.length;
   bool get _answered => _chosen != null;
+  bool get _allMeasured =>
+      !_finished &&
+      _measured.length >= widget.questions[_index].cumulativeM.length - 1;
 
   void _choose(MotionKind kind) {
     if (_answered) return;
@@ -128,6 +135,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
     setState(() {
       _index++;
       _chosen = null;
+      _measured.clear();
     });
   }
 
@@ -171,54 +179,91 @@ class _P3UniformPageState extends State<P3UniformPage> {
     final q = widget.questions[_index];
     final chosen = _chosen;
     final correct = chosen != null && q.judge(chosen);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          d.text('progress', {
-            'n': _index + 1,
-            'total': widget.questions.length,
-          }),
-          style: Theme.of(context).textTheme.labelLarge,
-        ),
-        const SizedBox(height: 8),
-        Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 16),
-        _DataTable(question: q, data: d),
-        const SizedBox(height: 16),
-        Row(
-          children: [
-            Expanded(
-              child: LxButton.secondary(
-                key: const Key('p3-uniform'),
-                onPressed: _answered ? null : () => _choose(MotionKind.uniform),
-                label: d.text('uniform'),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: LxButton.secondary(
-                key: const Key('p3-variable'),
-                onPressed: _answered
-                    ? null
-                    : () => _choose(MotionKind.variable),
-                label: d.text('variable'),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        if (chosen != null)
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
           Text(
-            d.text(correct ? 'feedbackCorrect' : 'feedbackWrong'),
-            style: TextStyle(
-              color: correct ? LxColors.correct : LxColors.error,
-            ),
+            d.text('progress', {
+              'n': _index + 1,
+              'total': widget.questions.length,
+            }),
+            style: Theme.of(context).textTheme.labelLarge,
           ),
-        const Spacer(),
-        if (_answered)
-          LxButton.primary(onPressed: _next, label: d.text('next')),
-      ],
+          const SizedBox(height: 8),
+          Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 16),
+          _DataTable(question: q, data: d),
+          const SizedBox(height: 12),
+          Text(
+            d.text(_allMeasured ? 'measureDone' : 'measureHint'),
+            key: const Key('p3-measure-hint'),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (var i = 1; i < q.cumulativeM.length; i++)
+                _measured.contains(i)
+                    ? Chip(
+                        key: Key('p3-seg-$i'),
+                        label: Text(
+                          d.text('measureSeg', {
+                            'i': i,
+                            'ds': _fmt(q.cumulativeM[i] - q.cumulativeM[i - 1]),
+                          }),
+                        ),
+                      )
+                    : LxButton.secondary(
+                        key: Key('p3-seg-$i'),
+                        expand: false,
+                        onPressed: () => setState(() => _measured.add(i)),
+                        label: '第 $i 段',
+                      ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: LxButton.secondary(
+                  key: const Key('p3-uniform'),
+                  onPressed: _answered || !_allMeasured
+                      ? null
+                      : () => _choose(MotionKind.uniform),
+                  label: d.text('uniform'),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: LxButton.secondary(
+                  key: const Key('p3-variable'),
+                  onPressed: _answered || !_allMeasured
+                      ? null
+                      : () => _choose(MotionKind.variable),
+                  label: d.text('variable'),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          if (chosen != null)
+            Text(
+              d.text(correct ? 'feedbackCorrect' : 'feedbackWrong'),
+              style: TextStyle(
+                color: correct ? LxColors.correct : LxColors.error,
+              ),
+            ),
+          const SizedBox(height: 16),
+          if (_answered)
+            LxButton.primary(
+              key: const Key('p3-next'),
+              onPressed: _next,
+              label: d.text('next'),
+            ),
+        ],
+      ),
     );
   }
 
@@ -243,6 +288,9 @@ class _P3UniformPageState extends State<P3UniformPage> {
     );
   }
 }
+
+String _fmt(double v) =>
+    v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toString();
 
 /// 路程-时间数据表：第一行时间，第二行累计路程。
 class _DataTable extends StatelessWidget {
