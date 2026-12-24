@@ -1,3 +1,4 @@
+import '../feedback_entry.dart';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -134,6 +135,7 @@ class _ShopStallPageState extends State<ShopStallPage> {
           step: r.index,
           total: r.total,
           onClose: close,
+          report: englishReportButton(gameId: 'shop_stall'),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

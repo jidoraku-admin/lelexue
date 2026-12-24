@@ -1,3 +1,4 @@
+import '../feedback_entry.dart';
 import 'dart:async';
 
 import 'package:flutter_svg/flutter_svg.dart';
@@ -285,6 +286,7 @@ class _LevelPageState extends State<LevelPage> {
         title: level.title,
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
+        report: englishReportButton(gameId: 'level'),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
