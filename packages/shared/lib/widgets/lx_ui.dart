@@ -920,6 +920,7 @@ class LessonScaffold extends StatelessWidget {
     this.total = 0,
     this.trailing,
     this.feedback,
+    this.report,
   });
 
   static const phases = ['学', '练', '闯'];
@@ -937,6 +938,9 @@ class LessonScaffold extends StatelessWidget {
 
   /// 底部反馈面板（FeedbackSheet），不遮题干。
   final Widget? feedback;
+
+  /// 顶栏「报告问题」入口（FeedbackButton，S-72-b）；放在标题与右槽之间，不挡题干与操作区。
+  final Widget? report;
 
   @override
   Widget build(BuildContext context) {
@@ -970,6 +974,7 @@ class LessonScaffold extends StatelessWidget {
                         ),
                       ),
                     ),
+                    if (report != null) report!,
                     SizedBox(
                       width: 48,
                       child: trailing == null ? null : Center(child: trailing),

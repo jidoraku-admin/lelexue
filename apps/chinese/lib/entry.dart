@@ -1277,6 +1277,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
           ),
         ),
       ...games,
+      // CH-131：课后题要点（读一读+练一练）并入「练」的动手部分，不再排在选择题之后。
+      ..._afterClassEntry(lesson),
+      // CH-131：语文园地字卡（读一读，练一练）也从课内「练」点得到，不只在单元页。
+      ..._gardenEntry(),
       const Padding(
         padding: EdgeInsets.only(bottom: 8),
         child: Text(
@@ -1633,7 +1637,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         ..._learnEntries(_lesson!),
                         ..._lessonSteps(data, _lesson!),
                         ..._dictationEntry(_lesson!),
-                        ..._afterClassEntry(_lesson!),
                         ..._workshopEntry(data, _lesson!),
                       ],
                     ],

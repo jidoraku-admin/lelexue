@@ -99,5 +99,15 @@ void main() {
     expect(y('practice-play-title'), lessThan(y('game-pair-1')));
     expect(y('game-pair-1'), lessThan(y('practice-review-title')));
     expect(y('practice-review-title'), lessThan(y('step-match')));
+    // 课后题要点入口也在「巩固」之前（若本课有课后题数据）。
+    final ac = find.byKey(const ValueKey('step-after-class'));
+    if (ac.evaluate().isNotEmpty) {
+      expect(y('step-after-class'), lessThan(y('practice-review-title')));
+    }
+    // 园地字卡入口也在「巩固」之前（若本单元有园地数据）。
+    final gd = find.byKey(const ValueKey('step-garden'));
+    if (gd.evaluate().isNotEmpty) {
+      expect(y('step-garden'), lessThan(y('practice-review-title')));
+    }
   });
 }

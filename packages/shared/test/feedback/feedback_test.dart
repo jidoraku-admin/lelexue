@@ -151,4 +151,39 @@ void main() {
     await t.pumpAndSettle();
     expect(find.textContaining('稍后再试'), findsOneWidget);
   });
+
+  testWidgets('学生版短句有图标，老师版没有', (t) async {
+    for (final role in [FeedbackRole.student, FeedbackRole.teacher]) {
+      await t.pumpWidget(_host(role, FakeFeedbackClient()));
+      await t.tap(find.byKey(const Key('feedbackButton')));
+      await t.pumpAndSettle();
+      expect(
+        find.byKey(const Key('icon:这里的＿＿错了')),
+        role == FeedbackRole.student ? findsOneWidget : findsNothing,
+      );
+      await t.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('golden 学生版纠错表单', (t) async {
+    await t.binding.setSurfaceSize(const Size(390, 640));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: Scaffold(
+          body: FeedbackSheet(
+            role: FeedbackRole.student,
+            client: FakeFeedbackClient(),
+            context: _ctx(),
+          ),
+        ),
+      ),
+    );
+    await t.pump();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/feedback_sheet_student.png'),
+    );
+  });
 }

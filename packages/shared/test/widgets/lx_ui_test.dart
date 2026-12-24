@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/feedback/feedback.dart' as fb;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -158,6 +159,38 @@ void main() {
     expect(find.text('✓ 答对了！'), findsOneWidget);
     await tester.tap(find.byKey(const Key('lesson-close')));
     expect(closed, 1);
+  });
+
+  testWidgets('LessonScaffold：顶栏报告问题入口不挡题干，点开带游戏位置', (tester) async {
+    final client = fb.FakeFeedbackClient();
+    await tester.pumpWidget(MaterialApp(
+      theme: UiTokens.theme(),
+      home: LessonScaffold(
+        subject: 'math',
+        title: '加法',
+        onClose: () {},
+        body: const Text('题干', key: Key('stem')),
+        report: fb.FeedbackButton(
+          role: fb.FeedbackRole.student,
+          client: client,
+          contextBuilder: () => fb.FeedbackContext(
+            subject: 'math',
+            targetKind: fb.FeedbackTargetKind.game,
+            targetId: 'match-1',
+            sceneId: 'q1',
+          ),
+        ),
+      ),
+    ));
+    expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
+    expect(find.byKey(const Key('stem')), findsOneWidget);
+    expect(
+      tester.getRect(find.byKey(const Key('feedbackButton'))).bottom,
+      lessThanOrEqualTo(tester.getRect(find.byKey(const Key('stem'))).top),
+    );
+    await tester.tap(find.byKey(const Key('feedbackButton')));
+    await tester.pumpAndSettle();
+    expect(find.byType(fb.FeedbackSheet), findsOneWidget);
   });
 
   testWidgets('LessonScaffold：吉祥物游标静态且随进度定位', (tester) async {
