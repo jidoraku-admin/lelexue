@@ -7,6 +7,7 @@ import '../data/unit_repository.dart';
 import '../domain/crossword_round.dart';
 import '../domain/unit.dart';
 import '../feedback_entry.dart';
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
 /// 交叉填字（EN-T-396 第二阶段）：看中文意思，点字母盘把单词填进格子，横竖词共用字母。
@@ -30,6 +31,8 @@ class _CrosswordPageState extends State<CrosswordPage> {
   int _turn = 0;
   int _wrongInRow = 0;
   bool _finished = false;
+  int _firstTry = 0;
+  bool _wordWrong = false;
   String? _message;
 
   @override
@@ -45,8 +48,15 @@ class _CrosswordPageState extends State<CrosswordPage> {
     _turn++;
     _round = placed == null ? null : CrosswordRound(placed);
     _wrongInRow = 0;
+    _firstTry = 0;
+    _wordWrong = false;
     _finished = false;
     _message = null;
+  }
+
+  void _countWord() {
+    if (!_wordWrong) _firstTry++;
+    _wordWrong = false;
   }
 
   void _put(String ch) {
@@ -62,15 +72,18 @@ class _CrosswordPageState extends State<CrosswordPage> {
           break;
         case CrossMove.wrong:
           _wrongInRow++;
+          _wordWrong = true;
           _message = '换一个字母试试，不扣分。';
         case CrossMove.accepted:
           _wrongInRow = 0;
           _message = null;
         case CrossMove.wordDone:
           _wrongInRow = 0;
+          _countWord();
           _message = '拼好了：${before.word.word}';
           _speech.speak(before.word.word);
         case CrossMove.finished:
+          _countWord();
           _speech.speak(before.word.word);
           _finished = true;
       }
@@ -99,14 +112,17 @@ class _CrosswordPageState extends State<CrosswordPage> {
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('crossword-result'),
-              learnedNames: [for (final w in r.learned) '${w.word} ${w.zh}'],
-              primaryLabel: '再来一局',
-              onPrimary: () => setState(() => _start(_unit!)),
-              onGrowth: close,
-            ),
+          return EnglishSettlement(
+            key: const ValueKey('crossword-result'),
+            firstTryCorrect: _firstTry,
+            total: r.placed.length,
+            learned: [
+              for (final w in r.learned)
+                SettlementLearnedItem(title: w.word, explanation: w.zh),
+            ],
+            replayLabel: '再来一局',
+            onReplay: () => setState(() => _start(_unit!)),
+            onBack: close,
           );
         }
         final next = r.nextCell;
