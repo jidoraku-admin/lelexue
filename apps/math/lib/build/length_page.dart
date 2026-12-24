@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'build_button_theme.dart';
 import 'length_judge.dart';
 
 // —— 适配共通 DragBuild：数据与判定规则在 length_judge.dart（#2758），此处只做拖拽配置与反馈文案 ——
@@ -204,10 +205,12 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 12),
-          DragBuildView(
-            key: ValueKey(item.id),
-            engine: _engine,
-            submitLabel: '检查',
+          BuildButtonTheme(
+            child: DragBuildView(
+              key: ValueKey(item.id),
+              engine: _engine,
+              submitLabel: '检查',
+            ),
           ),
           if (_feedback != null) ...[
             const SizedBox(height: 8),

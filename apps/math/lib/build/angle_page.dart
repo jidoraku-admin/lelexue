@@ -9,6 +9,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'angle_judge.dart';
+import 'build_button_theme.dart';
 
 const String angleRightKind = 'right-card';
 const String angleHalfKind = 'half-card';
@@ -201,10 +202,12 @@ class _AnglePracticePageState extends State<AnglePracticePage> {
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 12),
-          DragBuildView(
-            key: ValueKey(item.id),
-            engine: _engine,
-            submitLabel: '检查',
+          BuildButtonTheme(
+            child: DragBuildView(
+              key: ValueKey(item.id),
+              engine: _engine,
+              submitLabel: '检查',
+            ),
           ),
           if (_feedback != null) ...[
             const SizedBox(height: 8),
