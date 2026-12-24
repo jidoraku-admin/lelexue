@@ -6,7 +6,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
-    show FeedbackSheet, LessonScaffold, LxButton, LxCard, LxColors;
+    show
+        FeedbackSheet,
+        LessonScaffold,
+        LxButton,
+        LxCard,
+        LxColors,
+        SettlementPanel;
 
 import '../domain/word_tile_data.dart';
 import '../feedback_entry.dart';
@@ -161,37 +167,31 @@ class _WordTilePageState extends State<WordTilePage> {
         total: _s.total,
         onClose: () => Navigator.of(context).maybePop(),
         body: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (_groupCount > 1)
-              Text(
-                '第 ${_group + 1} / $_groupCount 组完成',
-                key: const ValueKey('wt-group'),
-                style: const TextStyle(color: LxColors.textSecondary),
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  '第 ${_group + 1} / $_groupCount 组完成',
+                  key: const ValueKey('wt-group'),
+                  style: const TextStyle(color: LxColors.textSecondary),
+                ),
               ),
             Text(
               '你用对了 ${_s.usedRight} 个词',
               key: const ValueKey('wt-result'),
               style: const TextStyle(fontSize: 22, color: LxColors.text),
             ),
-            const SizedBox(height: 12),
-            if (!_lastGroup)
-              LxButton.primary(
-                key: const ValueKey('wt-next'),
-                label: '下一组',
-                onPressed: _next,
-              )
-            else
-              LxButton.primary(
-                key: const ValueKey('wt-again'),
-                label: '再玩一次',
-                onPressed: _again,
+            Expanded(
+              child: SettlementPanel(
+                key: const ValueKey('wt-settlement'),
+                firstTryCorrect: _s.firstTryCorrect,
+                total: _s.total,
+                nextLabel: '下一组',
+                onNext: _lastGroup ? null : _next,
+                onReplay: _lastGroup ? _again : null,
+                onBackToLesson: () => Navigator.of(context).maybePop(),
               ),
-            const SizedBox(height: 8),
-            LxButton.secondary(
-              key: const ValueKey('wt-exit'),
-              label: '退出',
-              onPressed: () => Navigator.of(context).maybePop(),
             ),
           ],
         ),
