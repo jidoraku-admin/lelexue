@@ -497,6 +497,13 @@
           "page": "ch06_density_observation",
           "lesson": 3,
           "label": "第六章 观测：测量液体和固体的密度"
+        },
+        {
+          "type": "page",
+          "page": "t6_weigh_density",
+          "lesson": 3,
+          "label": "称量台：量体积、称质量、算密度",
+          "key": "entry-ch06-weigh-density"
         }
       ],
       "review": {
