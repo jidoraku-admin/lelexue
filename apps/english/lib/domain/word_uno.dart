@@ -30,10 +30,14 @@ class UnoCard {
 /// 单词 UNO（单人清牌）：顶牌是一张英文或中文。手里的牌若与顶牌同色，或是它的对应一半，就能出。
 /// 出不了就摸牌。手牌全部出完即胜利。
 class WordUno {
-  WordUno._(this.hand, this.drawPile, this.top, this._rng);
+  WordUno._(this.hand, this.drawPile, this.top, this._rng, this.opponentHand);
 
   final List<UnoCard> hand;
   final List<UnoCard> drawPile;
+
+  /// 电脑对手的手牌；没有对手时为空，[opponentWon] 恒为 false。
+  final List<UnoCard> opponentHand;
+  bool _hasOpponent = false;
   final List<UnoCard> discard = []; // 已出过的牌，摸牌堆空了就洗回去
   UnoCard top;
   int draws = 0;
@@ -47,6 +51,7 @@ class WordUno {
     int pairs = 6,
     int wilds = 2,
     int seed = 0,
+    bool opponent = false,
   }) {
     final chosen = items.take(pairs).toList();
     final deck = <UnoCard>[];
@@ -75,10 +80,59 @@ class WordUno {
     final handSize = deck.length ~/ 2;
     final hand = deck.sublist(0, handSize);
     final drawPile = deck.sublist(handSize);
-    return WordUno._(hand, drawPile, top, _Rng(seed + 7));
+    final oppHand = <UnoCard>[];
+    if (opponent) {
+      // 对手拿的张数与你相同，但至少给摸牌堆留 2 张。
+      final n = min(handSize, max(0, drawPile.length - 2));
+      for (var i = 0; i < n; i++) {
+        oppHand.add(drawPile.removeLast());
+      }
+    }
+    return WordUno._(hand, drawPile, top, _Rng(seed + 7), oppHand)
+      .._hasOpponent = opponent;
   }
 
   bool get isWon => hand.isEmpty;
+
+  /// 电脑对手先出完牌就算对手赢。
+  bool get opponentWon => _hasOpponent && opponentHand.isEmpty;
+
+  /// 轮到电脑：能出普通牌就出，其次万能牌（选它手里最多的颜色），否则摸一张。
+  /// 返回电脑这一步做了什么：'play'、'wild'、'draw' 或 'pass'（无牌可摸）。
+  String opponentTurn() {
+    if (!_hasOpponent || opponentHand.isEmpty || isWon) return 'pass';
+    for (final c in opponentHand) {
+      if (!c.isWild && canPlay(c)) {
+        opponentHand.remove(c);
+        discard.add(top);
+        top = c;
+        return 'play';
+      }
+    }
+    final wildIndex = opponentHand.indexWhere((c) => c.isWild);
+    if (wildIndex >= 0) {
+      final counts = List<int>.filled(colorCount, 0);
+      for (final c in opponentHand) {
+        if (!c.isWild) counts[c.color]++;
+      }
+      var best = 0;
+      for (var i = 1; i < colorCount; i++) {
+        if (counts[i] > counts[best]) best = i;
+      }
+      opponentHand.removeAt(wildIndex);
+      discard.add(top);
+      top = UnoCard(pairId: -1, text: '万能', isEnglish: false, color: best);
+      return 'wild';
+    }
+    if (drawPile.isEmpty && discard.isNotEmpty) {
+      drawPile.addAll(discard);
+      discard.clear();
+      drawPile.shuffle(_rng);
+    }
+    if (drawPile.isEmpty) return 'pass';
+    opponentHand.add(drawPile.removeLast());
+    return 'draw';
+  }
 
   /// 手里没有能出的牌，而且摸牌堆和弃牌堆都空了，才算真正卡住。
   bool get isStuck => !hand.any(canPlay) && drawPile.isEmpty && discard.isEmpty;
