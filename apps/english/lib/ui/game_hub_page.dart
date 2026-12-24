@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -43,6 +45,9 @@ class _GameHubPageState extends State<GameHubPage> {
   /// 依赖单元题库的游戏：题库缺失或为空时不在列表出现（EN-T-236②）。
   Set<String>? _empty;
 
+  /// 按单元存数据的游戏：本单元没有数据时灰掉并写「敬请期待」（EN-T-392①）。
+  Set<String> _comingSoon = {};
+
   String get assetPath => widget.assetPath;
 
   @override
@@ -86,8 +91,26 @@ class _GameHubPageState extends State<GameHubPage> {
     for (final e in checks.entries) {
       if (!await e.value) empty.add(e.key);
     }
+    final soon = <String>{};
+    final unitKey = assetPath
+        .substring(assetPath.lastIndexOf('/') + 1)
+        .replaceAll('.json', '');
+    final dir = assetPath.substring(0, assetPath.lastIndexOf('/') + 1);
+    for (final e in _unitDataGames.entries) {
+      var has = false;
+      try {
+        final j = jsonDecode(await englishBundle.loadString('$dir${e.value}'));
+        final u = (j as Map)['units'];
+        final unit = u is Map ? u[unitKey] : null;
+        has = unit is Map && unit.isNotEmpty;
+      } catch (_) {}
+      if (!has) soon.add(e.key);
+    }
     if (!mounted) return;
-    setState(() => _empty = empty);
+    setState(() {
+      _empty = empty;
+      _comingSoon = soon;
+    });
   }
 
   @override
@@ -238,28 +261,36 @@ class _GameHubPageState extends State<GameHubPage> {
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: LxCard(
-                onTap: () =>
-                    Navigator.of(context)
-                        .push(MaterialPageRoute(builder: (_) => g.page)),
-                child: Row(
-                  children: [
-                    CircleAvatar(child: Icon(g.icon)),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            g.title,
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: 2),
-                          Text(g.desc),
-                        ],
+                onTap: _comingSoon.contains(g.title)
+                    ? null
+                    : () =>
+                          Navigator.of(context)
+                              .push(MaterialPageRoute(builder: (_) => g.page)),
+                child: Opacity(
+                  opacity: _comingSoon.contains(g.title) ? 0.5 : 1,
+                  child: Row(
+                    children: [
+                      CircleAvatar(child: Icon(g.icon)),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              g.title,
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: 2),
+                            Text(g.desc),
+                          ],
+                        ),
                       ),
-                    ),
-                    const Icon(Icons.chevron_right),
-                  ],
+                      if (_comingSoon.contains(g.title))
+                        const Text('敬请期待')
+                      else
+                        const Icon(Icons.chevron_right),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -268,6 +299,12 @@ class _GameHubPageState extends State<GameHubPage> {
     );
   }
 }
+
+const _unitDataGames = {
+  '听音摆放': 'listen_place.json',
+  '摆摊找零': 'shop_stall.json',
+  '分拣篮': 'guess_sort.json',
+};
 
 const _bankGames = {'机关门', '商店交易', '对话分支', '寻宝配对', '遗迹修复'};
 

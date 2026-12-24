@@ -42,6 +42,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('对话分支'), 200);
+    await tester.ensureVisible(find.text('对话分支'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('对话分支'));
     await tester.pump();
     await tester.runAsync(

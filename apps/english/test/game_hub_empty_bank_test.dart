@@ -23,4 +23,19 @@ void main() {
     expect(find.byType(LxCard), findsWidgets);
     expect(find.byType(ListTile), findsNothing);
   });
+
+  // EN-T-392①：本单元没有数据的听音摆放等在大厅灰掉并写「敬请期待」。
+  testWidgets('Unit 1 听音摆放没数据：灰掉并写敬请期待', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: GameHubPage(assetPath: 'assets/data/pep/unit1.json'),
+      ),
+    );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('听音摆放'), findsOneWidget);
+    expect(find.text('敬请期待'), findsWidgets);
+  });
 }
