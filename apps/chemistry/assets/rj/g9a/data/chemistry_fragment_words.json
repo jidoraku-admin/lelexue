@@ -125,6 +125,20 @@
         {"id": "name-co2", "prompt": "CO₂ 的名称", "answer": ["二", "氧", "化", "碳"], "learn": "CO₂ 读作二氧化碳。"}
       ],
       "extraFragments": ["H"]
+    },
+    {
+      "id": "fw-u05-k003",
+      "knowledgePointId": "chemistry.g9.v1.u05.k003",
+      "level": 1,
+      "title": "碎片拼词：碳酸钙与稀盐酸反应（化学式与物质名）",
+      "explain": "碳酸钙与稀盐酸反应生成氯化钙、水和二氧化碳；二氧化碳逸出，敞口容器里天平读数会变小。",
+      "targets": [
+        {"id": "caco3", "prompt": "碳酸钙的化学式", "answer": ["Ca", "C", "O", "₃"], "learn": "碳酸钙的化学式是 CaCO₃，是大理石、石灰石的主要成分。"},
+        {"id": "hcl", "prompt": "氯化氢（盐酸中的溶质）的化学式", "answer": ["H", "Cl"], "learn": "氯化氢的化学式是 HCl，它的水溶液叫盐酸。"},
+        {"id": "cacl2", "prompt": "氯化钙的化学式", "answer": ["Ca", "Cl", "₂"], "learn": "氯化钙的化学式是 CaCl₂，是这个反应的生成物之一。"},
+        {"id": "co2", "prompt": "二氧化碳的化学式", "answer": ["C", "O", "₂"], "learn": "二氧化碳的化学式是 CO₂，它逸出使敞口容器质量变小。"}
+      ],
+      "extraFragments": ["Na"]
     }
   ]
 }
