@@ -313,8 +313,9 @@ class _MassPracticePageState extends State<MassPracticePage> {
       color: enabled ? LxColors.explainBg : LxColors.background,
       child: Text(massLabel(g), style: const TextStyle(fontSize: 18)),
     );
-    if (!enabled)
+    if (!enabled) {
       return KeyedSubtree(key: Key('measure-weight-$g'), child: chip);
+    }
     return Draggable<int>(
       key: Key('measure-weight-$g'),
       data: g,

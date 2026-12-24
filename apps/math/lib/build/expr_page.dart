@@ -318,8 +318,9 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
     final b = StringBuffer('(');
     for (var i = s.start; i <= s.end; i++) {
       b.write(item.tokens[2 * i]);
-      if (i < s.end)
+      if (i < s.end) {
         b.write(' ${item.operatorAt(i) == '-' ? '−' : item.operatorAt(i)} ');
+      }
     }
     b.write(')');
     return b.toString();
