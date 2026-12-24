@@ -17,6 +17,9 @@ import 'package:shared/widgets/widgets.dart'
 
 import '../domain/streak.dart';
 import 'learn_page.dart';
+import '../feedback_entry.dart';
+
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 class RadicalGridPage extends StatefulWidget {
   const RadicalGridPage({
@@ -98,6 +101,10 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
     return LessonScaffold(
       subject: 'chinese',
       title: '找字',
+      report: chineseReportButton(
+        targetId: 'radical_grid',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: _engine.caughtCount,
       total: widget.config.targets.length,
