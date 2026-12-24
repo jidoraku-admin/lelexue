@@ -401,6 +401,126 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u02.lc011",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "father",
+    "text": "听一听，这是家里的谁？"
+   },
+   "options": [
+    {
+     "text": "爸爸"
+    },
+    {
+     "text": "妈妈"
+    },
+    {
+     "text": "叔叔"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "father 是爸爸。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型（Lesson 3 复习课，EN-T-384）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u02.lc012",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Is this your sister?",
+    "text": "听一听，对方在问什么？"
+   },
+   "options": [
+    {
+     "text": "这是你的姐妹吗"
+    },
+    {
+     "text": "这是你的兄弟吗"
+    },
+    {
+     "text": "你有姐妹吗"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Is this your sister? 是问这是你的姐妹吗。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型（Lesson 3 复习课，EN-T-384）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u02.lc013",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "No, it's my cousin.",
+    "text": "听一听，这句话表示什么？"
+   },
+   "options": [
+    {
+     "text": "不是，是我的堂（表）兄弟姐妹"
+    },
+    {
+     "text": "是的，是我的姐姐"
+    },
+    {
+     "text": "不是，是我的妈妈"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "No, it's my cousin. 是否定回答，说明这是我的堂（表）兄弟姐妹。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型（Lesson 3 复习课，EN-T-384）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }

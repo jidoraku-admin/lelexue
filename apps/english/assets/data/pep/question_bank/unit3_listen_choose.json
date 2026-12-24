@@ -564,6 +564,126 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.lc015",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "dog",
+    "text": "听一听，这是什么动物？"
+   },
+   "options": [
+    {
+     "text": "狗"
+    },
+    {
+     "text": "猫"
+    },
+    {
+     "text": "鱼"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "dog 是狗。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（Lesson 3 复习课，EN-T-384）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u03.lc016",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Do you have a pet?",
+    "text": "听一听，对方在问什么？"
+   },
+   "options": [
+    {
+     "text": "你有宠物吗"
+    },
+    {
+     "text": "这是什么"
+    },
+    {
+     "text": "你喜欢熊猫吗"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Do you have a pet? 是问你有宠物吗。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（Lesson 3 复习课，EN-T-384）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u03.lc017",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "I have a cat.",
+    "text": "听一听，说话人有什么动物？"
+   },
+   "options": [
+    {
+     "text": "猫"
+    },
+    {
+     "text": "狗"
+    },
+    {
+     "text": "老虎"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I have a cat. 说的是我有一只猫。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（Lesson 3 复习课，EN-T-384）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }
