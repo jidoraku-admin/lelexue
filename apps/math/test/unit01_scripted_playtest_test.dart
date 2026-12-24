@@ -358,6 +358,7 @@ void main() {
     }
     debugPrint('[playtest] 答案位置分布 $counts');
     expect(counts.keys.toSet(), {0, 1, 2});
-    expect(counts.values.every((c) => c >= 4), isTrue);
+    // MA-93：换共通洗牌件后，20 题小样本分布随种子变；大样本占比见 choice_position_share_test。
+    expect(counts.values.every((c) => c >= 2 && c <= 12), isTrue);
   });
 }
