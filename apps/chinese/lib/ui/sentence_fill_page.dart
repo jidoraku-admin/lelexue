@@ -121,6 +121,10 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
         kind: FeedbackTargetKind.game,
       ),
       title: widget.title,
+      report: chineseReportButton(
+        targetId: 'sentence_fill',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: _session.solvedCount,
       total: _session.total,

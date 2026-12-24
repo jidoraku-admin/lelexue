@@ -122,6 +122,10 @@ class _SpotPageState extends State<SpotPage> {
           kind: FeedbackTargetKind.game,
         ),
         title: '文字找茬',
+        report: chineseReportButton(
+          targetId: 'spot',
+          kind: FeedbackTargetKind.game,
+        ),
         phase: 1,
         step: widget.passages.length,
         total: widget.passages.length,
@@ -144,6 +148,10 @@ class _SpotPageState extends State<SpotPage> {
         kind: FeedbackTargetKind.game,
       ),
       title: '文字找茬 · 当小老师',
+      report: chineseReportButton(
+        targetId: 'spot',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: _index,
       total: widget.passages.length,

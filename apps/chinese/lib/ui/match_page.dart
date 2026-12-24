@@ -144,6 +144,10 @@ class _MatchPageState extends State<MatchPage> {
         kind: FeedbackTargetKind.game,
       ),
       title: '字义与词义 · 字音配对',
+      report: chineseReportButton(
+        targetId: 'match',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: _session.matchedCount,
       total: left.length,

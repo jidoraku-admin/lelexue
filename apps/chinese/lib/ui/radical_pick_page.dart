@@ -115,6 +115,10 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
         kind: FeedbackTargetKind.game,
       ),
       title: '字义与词义 · 选字',
+      report: chineseReportButton(
+        targetId: 'radical_pick',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: _session.solvedCount,
       total: _session.total,

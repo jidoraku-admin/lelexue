@@ -26,6 +26,7 @@ Future<void> _measureAll(WidgetTester tester) async {
   for (var i = 1; i < 10; i++) {
     final f = find.byKey(Key('p3-seg-$i'));
     if (f.evaluate().isEmpty) break;
+    await tester.ensureVisible(f);
     await tester.tap(f);
     await tester.pump();
   }
@@ -33,6 +34,7 @@ Future<void> _measureAll(WidgetTester tester) async {
 
 Future<void> _pick(WidgetTester tester, MotionKind k) async {
   await _measureAll(tester);
+  await tester.ensureVisible(find.byKey(_keyFor(k)));
   await tester.tap(find.byKey(_keyFor(k)));
   await tester.pump();
 }

@@ -325,6 +325,10 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
         kind: FeedbackTargetKind.game,
       ),
       title: _isPinyin ? '配对消除 · 字音' : '配对消除 · 找字',
+      report: chineseReportButton(
+        targetId: 'pair_eliminate',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: step,
       total: total,

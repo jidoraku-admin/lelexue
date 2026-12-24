@@ -73,6 +73,6 @@ void main() {
     expect(having('placeValue'), {4});
     expect(having('sumPick'), {2, 3, 4, 6}); // MA-105
     expect(having('tilePlace'), {6}); // MA-104
-    expect(having('lineClear'), {6}); // MA-104
+    expect(having('lineClear'), {4, 6}); // MA-104：第 4 单元凑十、第 6 单元分数
   });
 }

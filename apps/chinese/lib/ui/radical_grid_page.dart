@@ -105,6 +105,10 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
         kind: FeedbackTargetKind.game,
       ),
       title: '找字',
+      report: chineseReportButton(
+        targetId: 'radical_grid',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: _engine.caughtCount,
       total: widget.config.targets.length,

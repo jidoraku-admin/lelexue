@@ -87,6 +87,20 @@ class _QuizPageState extends State<QuizPage> {
     if (_linked && correct) _next();
   }
 
+  /// 分类作答：[placed] 为每个说法是否被放进「对的」。全部放对才算答对，
+  /// 答错时记为选了第一个放错的说法，沿用原有反馈与计分。
+  void _submitClassify(List<bool> placed) {
+    final q = _current;
+    var pick = q.answerIndex;
+    for (var i = 0; i < placed.length; i++) {
+      if (placed[i] != (i == q.answerIndex)) {
+        pick = i == q.answerIndex ? (i + 1) % placed.length : i;
+        break;
+      }
+    }
+    _choose(pick);
+  }
+
   void _next() {
     if (_index + 1 >= _queue.length) {
       setState(() => _finished = true);
@@ -262,35 +276,54 @@ class _QuizPageState extends State<QuizPage> {
           ),
         ),
         const SizedBox(height: 16),
-        // 手机单列、宽屏（内容区≥600）两列；选项大卡高≥64、字号≥18。
-        LayoutBuilder(
-          builder: (context, c) {
-            final twoCols = c.maxWidth >= 600;
-            final w = twoCols ? (c.maxWidth - 12) / 2 : c.maxWidth;
-            return Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: [
-                for (var i = 0; i < q.options.length; i++)
-                  SizedBox(
-                    width: w,
-                    child: ChoiceTile(
-                      subject: 'chemistry',
-                      label: q.options[i],
-                      state: !answered
-                          ? ChoiceState.normal
-                          : i == q.answerIndex
-                          ? ChoiceState.correct
-                          : i == _selected
-                          ? ChoiceState.selected
-                          : ChoiceState.normal,
-                      onTap: answered ? null : () => _choose(i),
+        if (q.level == 2 && q.options.length >= 2)
+          // C-IN-81 ⑦：应用档改成分类——把每个说法放进「对的」或「不对」。
+          _ClassifyOptions(
+            key: ValueKey('classify-${q.id}-$_index'),
+            options: q.options,
+            answerIndex: q.answerIndex,
+            answered: answered,
+            onSubmit: _submitClassify,
+          )
+        else if (q.level == 3 && q.options.length >= 3)
+          // C-IN-81 ⑦：迁移档改成排除法——逐个划掉不对的，剩下的就是答案。
+          _EliminateOptions(
+            key: ValueKey('eliminate-${q.id}-$_index'),
+            options: q.options,
+            answerIndex: q.answerIndex,
+            answered: answered,
+            onSubmit: _choose,
+          )
+        else
+          // 手机单列、宽屏（内容区≥600）两列；选项大卡高≥64、字号≥18。
+          LayoutBuilder(
+            builder: (context, c) {
+              final twoCols = c.maxWidth >= 600;
+              final w = twoCols ? (c.maxWidth - 12) / 2 : c.maxWidth;
+              return Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  for (var i = 0; i < q.options.length; i++)
+                    SizedBox(
+                      width: w,
+                      child: ChoiceTile(
+                        subject: 'chemistry',
+                        label: q.options[i],
+                        state: !answered
+                            ? ChoiceState.normal
+                            : i == q.answerIndex
+                            ? ChoiceState.correct
+                            : i == _selected
+                            ? ChoiceState.selected
+                            : ChoiceState.normal,
+                        onTap: answered ? null : () => _choose(i),
+                      ),
                     ),
-                  ),
-              ],
-            );
-          },
-        ),
+                ],
+              );
+            },
+          ),
       ],
     );
   }
@@ -304,6 +337,173 @@ class _QuizPageState extends State<QuizPage> {
           ? '本次学会了：${_learnedPoints.length} 个知识点，最高连击 $_bestStreak'
           : null,
       guideLine: widget.guideCleared ?? guideClearedLine,
+    );
+  }
+}
+
+/// 应用档的分类玩法：每个说法点「对的」或「不对」放进篮子，放完点「确认」。
+class _ClassifyOptions extends StatefulWidget {
+  const _ClassifyOptions({
+    super.key,
+    required this.options,
+    required this.answerIndex,
+    required this.answered,
+    required this.onSubmit,
+  });
+
+  final List<String> options;
+  final int answerIndex;
+  final bool answered;
+  final void Function(List<bool> placed) onSubmit;
+
+  @override
+  State<_ClassifyOptions> createState() => _ClassifyOptionsState();
+}
+
+class _ClassifyOptionsState extends State<_ClassifyOptions> {
+  late final List<bool?> _placed = List.filled(widget.options.length, null);
+
+  @override
+  Widget build(BuildContext context) {
+    final ready = _placed.every((e) => e != null);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Text(
+          '把每个说法放进篮子：对的放「对的」，不对的放「不对」。',
+          key: Key('classify-hint'),
+          style: TextStyle(color: LxColors.text),
+        ),
+        const SizedBox(height: 8),
+        for (var i = 0; i < widget.options.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: LxCard(
+              key: Key('classify-card-$i'),
+              color: !widget.answered
+                  ? Colors.white
+                  : (_placed[i] == (i == widget.answerIndex)
+                        ? LxColors.correctBg
+                        : LxColors.explainBg),
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    widget.options[i],
+                    style: const TextStyle(fontSize: 18, color: LxColors.text),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      for (final v in [true, false])
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: _placed[i] == v
+                              ? LxButton.primary(
+                                  key: Key('classify-${v ? 'yes' : 'no'}-$i'),
+                                  label: v ? '对的' : '不对',
+                                  expand: false,
+                                  onPressed: widget.answered
+                                      ? null
+                                      : () => setState(() => _placed[i] = v),
+                                )
+                              : LxButton.secondary(
+                                  key: Key('classify-${v ? 'yes' : 'no'}-$i'),
+                                  label: v ? '对的' : '不对',
+                                  expand: false,
+                                  onPressed: widget.answered
+                                      ? null
+                                      : () => setState(() => _placed[i] = v),
+                                ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        if (!widget.answered)
+          LxButton.primary(
+            key: const Key('classify-submit'),
+            label: '确认',
+            onPressed: ready
+                ? () => widget.onSubmit([for (final e in _placed) e == true])
+                : null,
+          ),
+      ],
+    );
+  }
+}
+
+/// 迁移档的排除法玩法：点说法把它划掉，只剩一个时点「确认」，剩下的就是你的答案。
+class _EliminateOptions extends StatefulWidget {
+  const _EliminateOptions({
+    super.key,
+    required this.options,
+    required this.answerIndex,
+    required this.answered,
+    required this.onSubmit,
+  });
+
+  final List<String> options;
+  final int answerIndex;
+  final bool answered;
+  final void Function(int option) onSubmit;
+
+  @override
+  State<_EliminateOptions> createState() => _EliminateOptionsState();
+}
+
+class _EliminateOptionsState extends State<_EliminateOptions> {
+  late final List<bool> _out = List.filled(widget.options.length, false);
+
+  int get _left => _out.where((e) => !e).length;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Text(
+          '排除法：点一下划掉你认为不对的说法，只剩一个时点「确认」。再点一次可以恢复。',
+          key: Key('eliminate-hint'),
+          style: TextStyle(color: LxColors.text),
+        ),
+        const SizedBox(height: 8),
+        for (var i = 0; i < widget.options.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: InkWell(
+              key: Key('eliminate-card-$i'),
+              onTap: widget.answered
+                  ? null
+                  : () => setState(() => _out[i] = !_out[i]),
+              child: LxCard(
+                color: widget.answered && i == widget.answerIndex
+                    ? LxColors.correctBg
+                    : (_out[i] ? LxColors.explainBg : Colors.white),
+                padding: const EdgeInsets.all(12),
+                child: Text(
+                  widget.options[i],
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: LxColors.text,
+                    decoration: _out[i] ? TextDecoration.lineThrough : null,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        if (!widget.answered)
+          LxButton.primary(
+            key: const Key('eliminate-submit'),
+            label: '确认',
+            onPressed: _left == 1
+                ? () => widget.onSubmit(_out.indexOf(false))
+                : null,
+          ),
+      ],
     );
   }
 }

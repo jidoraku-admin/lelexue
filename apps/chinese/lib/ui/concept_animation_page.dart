@@ -116,6 +116,10 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
         kind: FeedbackTargetKind.game,
       ),
       title: '看动画：${widget.animation.title}',
+      report: chineseReportButton(
+        targetId: 'concept_animation',
+        kind: FeedbackTargetKind.video,
+      ),
       phase: 0,
       step: _shot + 1,
       total: _shots.length,

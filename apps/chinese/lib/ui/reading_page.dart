@@ -120,6 +120,10 @@ class _ReadingPageState extends State<ReadingPage> {
         kind: FeedbackTargetKind.game,
       ),
       title: '阅读选择',
+      report: chineseReportButton(
+        targetId: 'reading',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: _session.solvedCount,
       total: _session.total,

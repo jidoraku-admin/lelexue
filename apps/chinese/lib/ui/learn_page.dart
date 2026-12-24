@@ -215,6 +215,10 @@ class _LearnPageState extends State<LearnPage> {
         kind: FeedbackTargetKind.game,
       ),
       title: widget.lesson.title,
+      report: chineseReportButton(
+        targetId: 'learn',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 0,
       step: _i + 1,
       total: _count,
@@ -310,6 +314,10 @@ class KnowledgeCardBookPage extends StatelessWidget {
         kind: FeedbackTargetKind.game,
       ),
       title: '知识卡册',
+      report: chineseReportButton(
+        targetId: 'learn',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 0,
       onClose: () => Navigator.maybeOf(context)?.maybePop(),
       body: cards.isEmpty

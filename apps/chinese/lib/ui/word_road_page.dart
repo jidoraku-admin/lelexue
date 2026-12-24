@@ -150,6 +150,10 @@ class _WordRoadPageState extends State<WordRoadPage> {
           kind: FeedbackTargetKind.game,
         ),
         title: widget.title,
+        report: chineseReportButton(
+          targetId: 'word_road',
+          kind: FeedbackTargetKind.game,
+        ),
         phase: 1,
         step: _queue.length,
         total: _queue.length,
@@ -181,6 +185,10 @@ class _WordRoadPageState extends State<WordRoadPage> {
         kind: FeedbackTargetKind.game,
       ),
       title: widget.title,
+      report: chineseReportButton(
+        targetId: 'word_road',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: _index,
       total: _queue.length,

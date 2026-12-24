@@ -1,0 +1,12 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build，variant=line_clear（凑十消行）",
+    "note": "MA-104：每行 10 格，凑满 10 就消，对应乘法笔算里「满十进一」；原创题面；rows 为各行容量，pieces 为手上的块，块的总和等于各行容量之和；status=draft，发布需真人题库审核（0016）"
+  },
+  "items": [
+    {"id": "math.g3.v1.u04.l001", "itemType": "math.build", "variant": "line_clear", "knowledgePoint": "math.g3.v1.u04.k004", "prompt": "个位上凑满 10 个，就要向十位进 1。这一行 10 格，把 6 和 4 放进去，凑十消行。", "rows": [10], "pieces": [6, 4]},
+    {"id": "math.g3.v1.u04.l002", "itemType": "math.build", "variant": "line_clear", "knowledgePoint": "math.g3.v1.u04.k004", "prompt": "两行都是 10 格。手上有 3、7、8、2，每行凑满 10 就消，想想哪两块是好朋友。", "rows": [10, 10], "pieces": [3, 7, 8, 2]},
+    {"id": "math.g3.v1.u04.l003", "itemType": "math.build", "variant": "line_clear", "knowledgePoint": "math.g3.v1.u04.k005", "prompt": "连续进位时，每一位都可能凑出十。三行各 10 格，把 5、5、9、1、6、4 放进去。", "rows": [10, 10, 10], "pieces": [5, 5, 9, 1, 6, 4]},
+    {"id": "math.g3.v1.u04.l004", "itemType": "math.build", "variant": "line_clear", "knowledgePoint": "math.g3.v1.u04.k005", "prompt": "手上的块有大有小：2、3、5、4、6。两行各 10 格，凑满就消。", "rows": [10, 10], "pieces": [2, 3, 5, 4, 6]}
+  ]
+}

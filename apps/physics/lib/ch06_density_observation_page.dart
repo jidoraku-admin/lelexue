@@ -11,6 +11,9 @@ import 'core/catalog.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import 'feedback_entry.dart';
 
 import 'ch06_density_observation.dart';
 
@@ -185,6 +188,11 @@ class _Ch06DensityObservationPageState
       title: _title,
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch06_density_observation',
+        kind: FeedbackTargetKind.game,
+        unit: 'u6',
+      ),
       body: ListView(padding: const EdgeInsets.all(16), children: children),
     );
   }

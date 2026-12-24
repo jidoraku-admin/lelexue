@@ -49,6 +49,10 @@ class _WorkshopBridgePageState extends State<WorkshopBridgePage> {
         kind: FeedbackTargetKind.game,
       ),
       title: '用部件拼一拼',
+      report: chineseReportButton(
+        targetId: 'workshop_bridge',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 0,
       step: _s.isDone ? 1 : 0,
       total: 1,

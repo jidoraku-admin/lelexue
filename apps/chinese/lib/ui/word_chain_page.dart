@@ -136,6 +136,10 @@ class _WordChainPageState extends State<WordChainPage> {
         kind: FeedbackTargetKind.game,
       ),
       title: '词语接龙',
+      report: chineseReportButton(
+        targetId: 'word_chain',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: _roundIndex,
       total: _queue.length,

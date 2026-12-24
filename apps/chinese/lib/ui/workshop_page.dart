@@ -99,6 +99,10 @@ class _WorkshopPageState extends State<WorkshopPage> {
         kind: FeedbackTargetKind.game,
       ),
       title: '汉字工坊 · ${widget.lessonTitle}',
+      report: chineseReportButton(
+        targetId: 'workshop',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: s?.solvedCount ?? 0,
       total: s?.total ?? 0,

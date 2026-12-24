@@ -62,6 +62,7 @@ import 'data/after_class_items.dart';
 import 'ui/after_class_page.dart';
 import 'data/garden_cards.dart';
 import 'ui/garden_cards_page.dart';
+import 'domain/fragment_word_session.dart';
 import 'domain/word_chain_session.dart';
 import 'ui/concept_animation_page.dart';
 import 'ui/dictation_page.dart';
@@ -81,6 +82,7 @@ import 'package:shared/story_film/story_film_all.dart'
 
 import 'ui/word_chain_page.dart';
 import 'ui/pair_eliminate_page.dart';
+import 'ui/fragment_word_page.dart';
 import 'ui/word_road_page.dart';
 import 'ui/word_tile_page.dart';
 import 'domain/word_tile_adapter.dart';
@@ -1454,11 +1456,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
         entry(
           'game-tile-$lesson',
           '玩一玩：词卡拖拼',
-          () => WordTilePage(
-            items: tiles,
-            onAnswer: _reporter(unit, 'sentence'),
-            onComplete: () => Navigator.of(context).maybePop(),
-          ),
+          () =>
+              WordTilePage(items: tiles, onAnswer: _reporter(unit, 'sentence')),
         ),
       if (lessonRounds.isNotEmpty)
         entry(
@@ -1467,6 +1466,21 @@ class _ChineseEntryState extends State<ChineseEntry> {
           () => WordRoadPage(
             // CH-136 ②：每次出 5 条路，做完停在结算页（再玩一次／退出）。
             rounds: roadRoundsForPlay(lessonRounds, _rounds),
+            onAnswer: _reporter(unit, 'wordchain'),
+          ),
+        ),
+      // CH-138 第一阶段：碎片拼词，词语取本课（不足用本单元）接龙题里的课本词。
+      if (fragmentWordsFromRounds(
+            lessonRounds.isNotEmpty ? lessonRounds : _rounds,
+          ).length >=
+          2)
+        entry(
+          'game-fragment-$lesson',
+          '玩一玩：碎片拼词',
+          () => FragmentWordPage(
+            words: fragmentWordsFromRounds(
+              lessonRounds.isNotEmpty ? lessonRounds : _rounds,
+            ),
             onAnswer: _reporter(unit, 'wordchain'),
           ),
         ),

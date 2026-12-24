@@ -233,9 +233,23 @@
         },
         {
           "type": "page",
+          "page": "t4_curve_melt",
+          "lesson": 2,
+          "label": "控温台：熔化与凝固（调火力看曲线）",
+          "key": "entry-ch03-heat-melt"
+        },
+        {
+          "type": "page",
           "page": "ch03_boiling_observation",
           "lesson": 3,
           "label": "第三章 观测：水的沸腾（先预测再对照）"
+        },
+        {
+          "type": "page",
+          "page": "t4_curve_boil",
+          "lesson": 3,
+          "label": "控温台：水的沸腾（保持沸腾）",
+          "key": "entry-ch03-heat-boil"
         },
         {
           "type": "page",
