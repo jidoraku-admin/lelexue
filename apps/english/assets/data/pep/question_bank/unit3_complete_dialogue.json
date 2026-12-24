@@ -72,7 +72,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "elephant 以元音开头，前面用 an。"
+    "text": "整句记住：It's an elephant."
    },
    "source": {
     "origin": "original",
@@ -210,7 +210,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "A: Look at my dog!\nB: I like ____ dog."
+    "text": "A: This is my dog.\nB: I like ____ dog."
    },
    "options": [
     {
