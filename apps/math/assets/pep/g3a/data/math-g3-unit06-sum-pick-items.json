@@ -1,0 +1,252 @@
+{
+ "_meta": {
+  "format": "math.build variant=sum_pick（MA-105 凑数框选；设计依据 docs/planning/round2-gameplay-refs-batch2-2026-12-24.md）",
+  "note": "原创题面；第 6 单元同分母分数加减，数字是分子，目标数是分母（凑成 1）；不涉及通分；status=draft，发布需真人题库审核（0016）"
+ },
+ "groupSize": 5,
+ "items": [
+  {
+   "id": "math.g3.v1.u06.sp001",
+   "itemType": "math.build",
+   "variant": "sum_pick",
+   "knowledgePoint": "math.g3.v1.u06.k006",
+   "prompt": "数字是几个五分之一。框出加起来是 5 的相邻数，5 个五分之一就是 1。",
+   "target": 5,
+   "rows": [
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "solution": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     2,
+     1
+    ]
+   ],
+   "needGroups": 3,
+   "hint": "分母是 5，分子加起来是 5，就凑成 1。",
+   "learned": {
+    "title": "5/5 ＝ 1",
+    "explain": "2/5 ＋ 3/5 ＝ 5/5 ＝ 1：分母相同，分子相加，分子等于分母就是 1。"
+   }
+  },
+  {
+   "id": "math.g3.v1.u06.sp002",
+   "itemType": "math.build",
+   "variant": "sum_pick",
+   "knowledgePoint": "math.g3.v1.u06.k006",
+   "prompt": "数字是几个八分之一。框出加起来是 8 的相邻数，凑够 8 个八分之一就是 1。",
+   "target": 8,
+   "rows": [
+    [
+     3,
+     5,
+     6
+    ],
+    [
+     4,
+     4,
+     2
+    ]
+   ],
+   "solution": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     2
+    ]
+   ],
+   "needGroups": 3,
+   "hint": "分子加起来是 8，就凑成 1。",
+   "learned": {
+    "title": "8/8 ＝ 1",
+    "explain": "3/8 ＋ 5/8 ＝ 8/8 ＝ 1：同分母分数相加，分母不变，分子相加。"
+   }
+  },
+  {
+   "id": "math.g3.v1.u06.sp003",
+   "itemType": "math.build",
+   "variant": "sum_pick",
+   "knowledgePoint": "math.g3.v1.u06.k006",
+   "prompt": "数字是几个六分之一。框出加起来是 6 的相邻数，每框一组就是 1。",
+   "target": 6,
+   "rows": [
+    [
+     1,
+     5,
+     2
+    ],
+    [
+     4,
+     2,
+     3
+    ],
+    [
+     3,
+     3,
+     3
+    ]
+   ],
+   "solution": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     2,
+     2,
+     2
+    ]
+   ],
+   "needGroups": 3,
+   "hint": "分母是 6，分子凑成 6 就是 1。",
+   "learned": {
+    "title": "6/6 ＝ 1",
+    "explain": "1/6 ＋ 5/6 ＝ 6/6 ＝ 1，4/6 ＋ 2/6 ＝ 6/6 ＝ 1。"
+   }
+  },
+  {
+   "id": "math.g3.v1.u06.sp004",
+   "itemType": "math.build",
+   "variant": "sum_pick",
+   "knowledgePoint": "math.g3.v1.u06.k007",
+   "prompt": "一个 1 平均分成 10 份。框出加起来是 10 的相邻数，看看 1 减去几分之几还剩几分之几。",
+   "target": 10,
+   "rows": [
+    [
+     4,
+     6,
+     5
+    ],
+    [
+     3,
+     7,
+     5
+    ]
+   ],
+   "solution": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     2
+    ]
+   ],
+   "needGroups": 3,
+   "hint": "1 ＝ 10/10，凑成 10 的两个数，一个是另一个被减后剩下的。",
+   "learned": {
+    "title": "1 － 4/10 ＝ 6/10",
+    "explain": "1 ＝ 10/10，所以 1 － 4/10 ＝ 10/10 － 4/10 ＝ 6/10；4 和 6 凑成 10。"
+   }
+  },
+  {
+   "id": "math.g3.v1.u06.sp005",
+   "itemType": "math.build",
+   "variant": "sum_pick",
+   "knowledgePoint": "math.g3.v1.u06.k007",
+   "prompt": "一个 1 平均分成 9 份。框出加起来是 9 的相邻数，每一组都是 1 的拆分。",
+   "target": 9,
+   "rows": [
+    [
+     2,
+     3,
+     5
+    ],
+    [
+     7,
+     6,
+     4
+    ]
+   ],
+   "solution": [
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     2
+    ]
+   ],
+   "needGroups": 3,
+   "hint": "1 ＝ 9/9，上下两个数凑成 9。",
+   "learned": {
+    "title": "1 － 2/9 ＝ 7/9",
+    "explain": "1 ＝ 9/9，所以 1 － 2/9 ＝ 7/9，同分母相减，分母不变，分子相减。"
+   }
+  }
+ ]
+}

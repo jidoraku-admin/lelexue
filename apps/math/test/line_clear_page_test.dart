@@ -1,0 +1,76 @@
+// MA-104 消行画面：点选放置、放不下提示、全消后记对、可解性自检。
+import 'dart:io';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_math/build/line_clear_page.dart';
+
+void main() {
+  test('题目文件全部可解', () {
+    final src = File('assets/pep/g3a/data/math-g3-unit06-line-clear-items.json')
+        .readAsStringSync();
+    expect(parseLineClearItems(src), hasLength(4));
+  });
+
+  test('凑不满的题被拒绝', () {
+    const bad =
+        '{"items":[{"id":"a","itemType":"math.build","variant":"line_clear",'
+        '"knowledgePoint":"math.g3.v1.u06.k006","prompt":"p","rows":[8],"pieces":[3,4]}]}';
+    expect(() => parseLineClearItems(bad), throwsFormatException);
+  });
+
+  testWidgets('放不下提示多出份数，再放对后消完', (tester) async {
+    var done = 0, miss = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: LineClearPage(
+            item: const LineClearItem(
+              id: 'x',
+              prompt: 'p',
+              capacities: [5],
+              pieces: [3, 2],
+              knowledgePointId: 'math.g3.v1.u06.k006',
+            ),
+            onDone: () => done++,
+            onMiss: () => miss++,
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('lc-piece-0')));
+    await tester.tap(find.byKey(const Key('lc-row-0')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('lc-piece-0')));
+    await tester.tap(find.byKey(const Key('lc-row-0')));
+    await tester.pump();
+    expect(done, 1);
+    expect(miss, 0);
+    expect(find.byKey(const Key('lc-done')), findsOneWidget);
+  });
+
+  testWidgets('块比空位大：提示多了几份并记一次未成功', (tester) async {
+    var miss = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: LineClearPage(
+            item: const LineClearItem(
+              id: 'y',
+              prompt: 'p',
+              capacities: [4, 5],
+              pieces: [3, 1, 5],
+              knowledgePointId: 'math.g3.v1.u06.k006',
+            ),
+            onMiss: () => miss++,
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('lc-piece-2'))); // 5 份
+    await tester.tap(find.byKey(const Key('lc-row-0'))); // 只有 4 格
+    await tester.pump();
+    expect(miss, 1);
+    expect(find.textContaining('多了 1 份'), findsOneWidget);
+  });
+}
