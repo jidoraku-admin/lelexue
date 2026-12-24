@@ -5,10 +5,12 @@
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/widgets/widgets.dart'
     show LessonScaffold, LxButton, LxColors, LxIconButton;
 
 import '../domain/dictation_session.dart';
+import '../feedback_entry.dart';
 import '../domain/lesson_learn.dart';
 import 'char_card_view.dart';
 import 'stroke_compare_view.dart';
@@ -68,6 +70,10 @@ class _DictationPageState extends State<DictationPage> {
     return LessonScaffold(
       subject: 'chinese',
       title: '听写',
+      report: chineseReportButton(
+        targetId: 'dictation',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: cur == null ? _s.total : _s.index,
       total: _s.total,

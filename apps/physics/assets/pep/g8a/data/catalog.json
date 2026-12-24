@@ -71,6 +71,13 @@
         },
         {
           "type": "page",
+          "page": "t3_gauge",
+          "lesson": 1,
+          "label": "量具读数台：长度与时间读数",
+          "key": "entry-ch01-gauge"
+        },
+        {
+          "type": "page",
           "page": "ch01_observation",
           "lesson": 4,
           "label": "第一章 观测：速度变化（先预测再对照）",

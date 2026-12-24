@@ -1,6 +1,9 @@
 // 第四章「平面镜成像」观测关页面：先预测像的位置，调节物距至少 2 档后对照。
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import 'feedback_entry.dart';
 
 import 'core/catalog.dart';
 
@@ -52,6 +55,11 @@ class _Ch04MirrorImageObservationPageState
       }),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch04_mirror_image_observation',
+        kind: FeedbackTargetKind.game,
+        unit: 'u4',
+      ),
       body: list,
     );
   }
