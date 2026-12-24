@@ -1,3 +1,5 @@
+import '../feedback_entry.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -35,7 +37,10 @@ class _CoverWordPageState extends State<CoverWordPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('遮词自测')),
+      appBar: AppBar(
+        title: const Text('遮词自测'),
+        actions: [englishReportButton(gameId: 'cover_word')],
+      ),
       body: FutureBuilder<Unit>(
         future: _future,
         builder: (context, snapshot) {
