@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../feedback/math_feedback.dart';
 import '../mastery/mastery_tracker.dart';
 import '../unit01/judge.dart' show isValidKnowledgePointId;
 
@@ -201,6 +202,10 @@ class _FinalMapPageState extends State<FinalMapPage> {
   Widget build(BuildContext context) {
     final all = _passed.length == widget.stages.length;
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('期末闯关'),
+        actions: [MathFeedback.forGame(gameId: 'final-map')],
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),

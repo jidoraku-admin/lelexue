@@ -1,3 +1,5 @@
+import '../feedback_entry.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -41,7 +43,10 @@ class _LearnCardsPageState extends State<LearnCardsPage> {
     final c = widget.content;
     final h = Theme.of(context).textTheme.titleMedium;
     return Scaffold(
-      appBar: AppBar(title: const Text('讲解卡')),
+      appBar: AppBar(
+        title: const Text('讲解卡'),
+        actions: [englishReportButton(gameId: 'learn_cards')],
+      ),
       body: ListView(
         key: const Key('learn-cards-list'),
         padding: const EdgeInsets.all(16),

@@ -1,3 +1,4 @@
+import '../feedback_entry.dart';
 import '../data/english_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -75,7 +76,10 @@ class _ShopPageState extends State<ShopPage> {
   Widget build(BuildContext context) {
     final r = _round;
     return Scaffold(
-      appBar: AppBar(title: const Text('商店交易')),
+      appBar: AppBar(
+        title: const Text('商店交易'),
+        actions: [englishReportButton(gameId: 'shop')],
+      ),
       body: !_loaded
           ? const LxLoadingView()
           : r!.questions.isEmpty

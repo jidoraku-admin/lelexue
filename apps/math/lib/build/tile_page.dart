@@ -2,12 +2,22 @@
 // 无计时、无扣分、不设失败；「重新摆」可清空。原型通过后再做完整关卡。
 import 'package:material_ui/material_ui.dart';
 
+import '../layout/math_layout.dart';
+import '../mastery/mastery_tracker.dart';
 import 'tile_judge.dart';
 
 class TilePracticePage extends StatefulWidget {
-  const TilePracticePage({super.key, required this.item, this.onDone});
+  const TilePracticePage({
+    super.key,
+    required this.item,
+    this.onDone,
+    this.onMiss,
+  });
   final TileItem item;
   final VoidCallback? onDone;
+
+  /// 点「摆好了」但没拼满：只用于记录，不扣分。
+  final VoidCallback? onMiss;
 
   @override
   State<TilePracticePage> createState() => _TilePracticePageState();
@@ -115,7 +125,11 @@ class _TilePracticePageState extends State<TilePracticePage> {
               key: const Key('tile-check'),
               onPressed: () {
                 setState(() => _checked = true);
-                if (result.correct) widget.onDone?.call();
+                if (result.correct) {
+                  widget.onDone?.call();
+                } else {
+                  widget.onMiss?.call();
+                }
               },
               child: const Text('摆好了'),
             ),
@@ -176,6 +190,117 @@ class _PieceShape extends StatelessWidget {
                   color: const Color(0xFF4DB6AC),
                 ),
               ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 读取题目文件后进入一组方块拼放关卡。
+class TilePracticeLoader extends StatelessWidget {
+  const TilePracticeLoader({
+    super.key,
+    required this.loadSource,
+    this.onMasteryDrafts,
+  });
+  final Future<String> Function() loadSource;
+  final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<String>(
+      future: loadSource(),
+      builder: (context, snap) {
+        if (snap.hasError) {
+          return mathLoadFrame(
+            context,
+            const Center(
+              key: Key('tile-load-error'),
+              child: Text('这组题暂时打不开，先去做别的题吧。'),
+            ),
+          );
+        }
+        if (!snap.hasData) {
+          return mathLoadFrame(
+            context,
+            const Center(child: CircularProgressIndicator()),
+          );
+        }
+        return mathLoadFrame(
+          context,
+          TileSeriesPage(
+            items: parseTileItems(snap.data!),
+            onMasteryDrafts: onMasteryDrafts,
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// 一组关卡依次拼；每关第一次「摆好了」就拼满记对，否则记错。无计时、不设失败。
+class TileSeriesPage extends StatefulWidget {
+  const TileSeriesPage({
+    super.key,
+    required this.items,
+    this.tracker,
+    this.onMasteryDrafts,
+  });
+  final List<TileItem> items;
+  final MasteryTracker? tracker;
+  final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+
+  @override
+  State<TileSeriesPage> createState() => _TileSeriesPageState();
+}
+
+class _TileSeriesPageState extends State<TileSeriesPage> {
+  late final MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
+  int _index = 0;
+  bool _missed = false;
+  bool _solved = false;
+
+  void _record() {
+    _tracker.record(widget.items[_index].knowledgePointId, !_missed);
+    final drafts = _tracker.takeNewDrafts();
+    if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_index >= widget.items.length) {
+      return const Center(child: Text('全部拼好啦！', key: Key('tile-summary')));
+    }
+    final item = widget.items[_index];
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        children: [
+          Text(
+            '第 ${_index + 1} / ${widget.items.length} 关',
+            key: const Key('tile-progress'),
+          ),
+          TilePracticePage(
+            key: ValueKey(item.id),
+            item: item,
+            onMiss: () => _missed = true,
+            onDone: () {
+              if (_solved) return;
+              _solved = true;
+              _record();
+              setState(() {});
+            },
+          ),
+          if (_solved)
+            ElevatedButton(
+              key: const Key('tile-next'),
+              onPressed: () => setState(() {
+                _index++;
+                _missed = false;
+                _solved = false;
+              }),
+              child: Text(_index + 1 >= widget.items.length ? '完成' : '下一关'),
             ),
         ],
       ),
