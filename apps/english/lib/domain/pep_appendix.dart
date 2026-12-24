@@ -94,6 +94,7 @@ AppendixQ _appendixQ(Map<String, dynamic> q) {
     q['stem'] as String,
     (q['options'] as List).cast<String>(),
     q['answer'] as int,
+    salt: 1,
   );
   return AppendixQ(
     q['stem'] as String,

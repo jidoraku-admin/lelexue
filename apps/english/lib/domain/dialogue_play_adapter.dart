@@ -37,6 +37,7 @@ List<DialogueScene> dialogueScenesFromJson(
         'a$unitKey|${m['title'] ?? ''}|${steps.length}|${sm['line'] ?? ''}',
         [for (final c in rawChoices) c.text],
         okIdx,
+        salt: 6,
       );
       final order = sh.options.length == rawChoices.length && okIdx >= 0
           ? [
