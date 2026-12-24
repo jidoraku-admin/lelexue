@@ -560,6 +560,9 @@ class _MathEntryState extends State<MathEntry> {
       MaterialPageRoute(
         builder: (_) => PracticeShell(
           title: kind.label,
+          gameId: kind.name,
+          unitNo: lesson.unitNo,
+          lessonNo: lesson.lessonNo,
           body: body,
           learn: _readLearnLesson(lesson),
           onLearned: () => _markLearned(learnLessonId(lesson)),
