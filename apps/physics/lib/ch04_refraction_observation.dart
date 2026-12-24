@@ -4,6 +4,8 @@ import 'dart:convert';
 
 import 'package:shared/game_kit/game_kit.dart';
 
+import 'data/option_shuffle.dart';
+
 class RefractionPrediction {
   const RefractionPrediction(this.q, this.from, this.to, this.options);
 
@@ -109,6 +111,18 @@ class RefractionData {
       p.options[choice] == bendOption(bendFor(p.from, p.to));
 }
 
+/// 选项排布（PH-IN-69）：判定按选项文字比对，只需重排；数据里正确项在第 1 项，按序号换到第 i 位。
+RefractionPrediction _shuffledPrediction(Map p, int i) {
+  final options = [for (final o in p['options'] as List) o as String];
+  final sh = shuffleOptions(p['q'] as String, options, 0, slot: i);
+  return RefractionPrediction(
+    p['q'] as String,
+    p['from'] as String,
+    p['to'] as String,
+    sh.options,
+  );
+}
+
 RefractionData parseRefractionData(String source) {
   final j = jsonDecode(source) as Map<String, dynamic>;
   final texts = {
@@ -124,13 +138,8 @@ RefractionData parseRefractionData(String source) {
         e.key as String: (e.value as num).toDouble(),
     },
     [
-      for (final p in j['predictions'] as List)
-        RefractionPrediction(
-          (p as Map)['q'] as String,
-          p['from'] as String,
-          p['to'] as String,
-          [for (final o in p['options'] as List) o as String],
-        ),
+      for (final (i, p) in (j['predictions'] as List).indexed)
+        _shuffledPrediction(p as Map, i),
     ],
     [
       for (final b in j['builds'] as List)

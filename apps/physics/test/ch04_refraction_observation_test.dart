@@ -73,7 +73,7 @@ void main() {
       MaterialApp(home: Ch04RefractionSeriesPage(source: src)),
     );
     for (var i = 0; i < 2; i++) {
-      await tester.tap(find.byKey(const Key('refr-opt-0')));
+      await tester.tap(find.text('向法线偏折').first);
       await tester.pump();
       await tester.tap(find.byKey(const Key('refr-next')));
       await tester.pump();
