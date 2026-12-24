@@ -4,6 +4,9 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import 'feedback_entry.dart';
 
 import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
@@ -108,6 +111,11 @@ class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage>
       title: '转镜子引光',
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch04_mirror_aim',
+        kind: FeedbackTargetKind.game,
+        unit: 'u4',
+      ),
       body: done ? _summary() : _play(),
     );
   }

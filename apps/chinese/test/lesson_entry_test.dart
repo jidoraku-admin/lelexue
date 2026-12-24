@@ -177,7 +177,7 @@ void main() {
       final tiles = t.widgetList<UnitTile>(find.byType(UnitTile)).toList();
       expect(tiles.length, _toc.lessonsOf(1).length);
       for (final tile in tiles) {
-        expect(tile.lights, [false, false, false]);
+        expect(tile.lights, [false, false]);
         expect(tile.status, UnitStatus.notStarted);
       }
       // 单元页不再直接列六步，只有单元阅读。

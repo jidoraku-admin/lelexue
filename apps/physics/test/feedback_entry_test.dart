@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch01_boss_page.dart';
+import 'package:lelexue_physics/ch04_mirror_aim_page.dart';
 import 'package:lelexue_physics/ch04_reflection_observation.dart';
 import 'package:lelexue_physics/ch04_reflection_observation_page.dart';
 import 'package:lelexue_physics/ch05_lens_concept_page.dart';
@@ -19,6 +20,7 @@ import 'support/lamp_texts_fixture.dart';
 
 // PH-IN-80：报告问题入口挂在玩法页顶栏；位置信息正确，提交带本科模板项。
 void main() {
+  _templateEntryCheck();
   testWidgets('选择关页有入口，不挡选项，位置带关卡 id', (tester) async {
     final fake = FakeFeedbackClient();
     physicsFeedbackClient = fake;
@@ -29,7 +31,9 @@ void main() {
       File('assets/pep/g8a/data/ch01_application.json').readAsStringSync(),
     );
     await tester.pumpWidget(
-      MaterialApp(home: ChoiceLevelPage(lampTexts: testLampTexts, level: level)),
+      MaterialApp(
+        home: ChoiceLevelPage(lampTexts: testLampTexts, level: level),
+      ),
     );
     expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
     expect(find.byKey(const Key('choice-option-0')), findsOneWidget);
@@ -44,7 +48,6 @@ void main() {
     expect(fake.submitted.single.context.targetId, level.id);
     expect(fake.submitted.single.context.hasPosition, isTrue);
   });
-
 
   testWidgets('P2 玩法页有入口，不挡作答区，提交带玩法 id 与位置', (tester) async {
     final fake = FakeFeedbackClient();
@@ -137,7 +140,10 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('提交'));
     await tester.pumpAndSettle();
-    expect(fake.submitted.single.context.targetId, 'ch04_reflection_observation');
+    expect(
+      fake.submitted.single.context.targetId,
+      'ch04_reflection_observation',
+    );
     expect(fake.submitted.single.context.hasPosition, isTrue);
   });
 
@@ -150,7 +156,9 @@ void main() {
     final level = const ChoiceLevelLoader().parseLevel(
       File('assets/pep/g8a/data/ch05-lens-concept.json').readAsStringSync(),
     );
-    await tester.pumpWidget(MaterialApp(home: Ch05LensConceptPage(level: level)));
+    await tester.pumpWidget(
+      MaterialApp(home: Ch05LensConceptPage(level: level)),
+    );
     expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
     await tester.tap(find.byKey(const Key('feedbackButton')));
     await tester.pumpAndSettle();
@@ -213,5 +221,50 @@ void main() {
     await submitReport(tester);
     expect(fake.submitted.single.context.targetId, 't6_weigh');
     expect(fake.submitted.single.context.hasPosition, isTrue);
+  });
+
+  testWidgets('第四章转镜子引光页有入口，位置带玩法 id', (tester) async {
+    final fake = FakeFeedbackClient();
+    physicsFeedbackClient = fake;
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const MaterialApp(home: Ch04MirrorAimPage()));
+    expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('feedbackButton')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.byKey(const Key('target:单位')));
+    await tester.tap(find.byKey(const Key('kind:答案不对')));
+    await tester.tap(find.byKey(const Key('expected:我不确定')));
+    await tester.pump();
+    await tester.tap(find.text('提交'));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(fake.submitted.single.context.targetId, 'ch04_mirror_aim');
+    expect(fake.submitted.single.context.hasPosition, isTrue);
+  });
+}
+
+// PH-IN-80：实验谜题与 8 个模板页的主界面都挂了报告入口（LessonScaffold.report 槽）。
+void _templateEntryCheck() {
+  test('实验谜题与模板页主界面接入报告入口', () {
+    const files = {
+      'lib/ch01_lab_puzzle.dart': 'ch01_lab_puzzle',
+      'lib/templates/t1_param/speed_track_page.dart': 't1_speed_track',
+      'lib/templates/t1_param/frame_window_page.dart': 't1_frame_window',
+      'lib/templates/t1_param/pitch_console_page.dart': 't1_pitch_console',
+      'lib/templates/t2_light/t2_light_page.dart': 't2_light_path',
+      'lib/templates/t2_light/camera_studio_page.dart': 't2_camera_studio',
+      'lib/templates/t3_gauge/t3_gauge_page.dart': 't3_gauge',
+      'lib/templates/t4_curve/state_conveyor_page.dart': 't4_state_conveyor',
+      'lib/templates/t4_curve/t4_curve_page.dart': 't4_curve',
+    };
+    files.forEach((path, id) {
+      final s = File(path).readAsStringSync();
+      expect(s, contains("targetId: '$id'"), reason: path);
+      expect(s, contains('report: physicsReportButton('), reason: path);
+    });
   });
 }

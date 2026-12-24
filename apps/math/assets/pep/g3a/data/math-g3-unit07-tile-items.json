@@ -1,0 +1,164 @@
+{
+ "_meta": {
+  "format": "question-model v1，itemType=math.build，variant=tile_area",
+  "subject": "math",
+  "unit": "第 7 单元 复习与关联（图形与几何）",
+  "note": "MA-104 方块拼放（面积）；原创；status=draft；# 表示格、. 表示空"
+ },
+ "groupSize": 5,
+ "items": [
+  {
+   "id": "math.g3.v1.u07.t001",
+   "itemType": "math.build",
+   "variant": "tile_area",
+   "knowledgePoint": "math.g3.v1.u07.k010",
+   "prompt": "一块 2×3 的长方形垫子，用手上的块拼满，数一数一共盖了几格。",
+   "target": [
+    "###",
+    "###"
+   ],
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": [
+      "###"
+     ]
+    },
+    {
+     "id": "p2",
+     "shape": [
+      "###"
+     ]
+    }
+   ],
+   "hint": "每行 3 格，两行一共 6 格。"
+  },
+  {
+   "id": "math.g3.v1.u07.t002",
+   "itemType": "math.build",
+   "variant": "tile_area",
+   "knowledgePoint": "math.g3.v1.u07.k010",
+   "prompt": "一块 3×3 的正方形地砖区，用三块 3 格的块拼满，面积是几格？",
+   "target": [
+    "###",
+    "###",
+    "###"
+   ],
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": [
+      "##",
+      "#."
+     ]
+    },
+    {
+     "id": "p2",
+     "shape": [
+      ".#",
+      "##"
+     ]
+    },
+    {
+     "id": "p3",
+     "shape": [
+      "###"
+     ]
+    }
+   ],
+   "hint": "先拼两个角，再补长条。"
+  },
+  {
+   "id": "math.g3.v1.u07.t003",
+   "itemType": "math.build",
+   "variant": "tile_area",
+   "knowledgePoint": "math.g3.v1.u07.k010",
+   "prompt": "一块 2×4 的长方形，用两块 2×2 的方块拼满，别留空也别叠在一起。",
+   "target": [
+    "####",
+    "####"
+   ],
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": [
+      "##",
+      "##"
+     ]
+    },
+    {
+     "id": "p2",
+     "shape": [
+      "##",
+      "##"
+     ]
+    }
+   ],
+   "hint": "两块 2×2 并排。"
+  },
+  {
+   "id": "math.g3.v1.u07.t004",
+   "itemType": "math.build",
+   "variant": "tile_area",
+   "knowledgePoint": "math.g3.v1.u07.k010",
+   "prompt": "L 形花坛一共 4 格，用 2 格竖块和 2 格横块拼满。",
+   "target": [
+    "#.",
+    "#.",
+    "##"
+   ],
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": [
+      "#",
+      "#"
+     ]
+    },
+    {
+     "id": "p2",
+     "shape": [
+      "##"
+     ]
+    }
+   ],
+   "hint": "先竖着放 2 格，再把横块放到底部。"
+  },
+  {
+   "id": "math.g3.v1.u07.t005",
+   "itemType": "math.build",
+   "variant": "tile_area",
+   "knowledgePoint": "math.g3.v1.u07.k010",
+   "prompt": "一块 3×2 的长方形，用三块竖条拼满，面积是几格？",
+   "target": [
+    "##",
+    "##",
+    "##"
+   ],
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": [
+      "#",
+      "#",
+      "#"
+     ]
+    },
+    {
+     "id": "p2",
+     "shape": [
+      "#",
+      "#"
+     ]
+    },
+    {
+     "id": "p3",
+     "shape": [
+      "#"
+     ]
+    }
+   ],
+   "hint": "一共要盖 6 格。"
+  }
+ ]
+}

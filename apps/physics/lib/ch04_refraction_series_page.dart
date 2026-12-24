@@ -6,6 +6,9 @@ import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import 'feedback_entry.dart';
 
 import 'build_button_theme.dart';
 
@@ -78,6 +81,11 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
         title: _title,
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
+        report: physicsReportButton(
+          targetId: 'ch04_refraction_series',
+          kind: FeedbackTargetKind.game,
+          unit: 'u4',
+        ),
         body: const Center(child: LevelLoadFailedText()),
       );
     }
@@ -88,6 +96,11 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
         title: _title,
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
+        report: physicsReportButton(
+          targetId: 'ch04_refraction_series',
+          kind: FeedbackTargetKind.game,
+          unit: 'u4',
+        ),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -105,6 +118,11 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
       title: d.text('settle', {'title': _ttlName}),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch04_refraction_series',
+        kind: FeedbackTargetKind.game,
+        unit: 'u4',
+      ),
       body: Center(
         child: Text(
           d.text('result', {
@@ -130,6 +148,11 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
       }),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch04_refraction_series',
+        kind: FeedbackTargetKind.game,
+        unit: 'u4',
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -176,6 +199,11 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
       }),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch04_refraction_series',
+        kind: FeedbackTargetKind.game,
+        unit: 'u4',
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
