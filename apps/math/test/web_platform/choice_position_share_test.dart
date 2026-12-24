@@ -1,4 +1,6 @@
-// MA-93：共通洗牌件接入后的位置占比（Web 与 VM 均可跑：flutter test --platform chrome）。
+// MA-93：共通洗牌件接入后的位置占比。
+// 同一文件用 `flutter test` 与 `flutter test --platform chrome` 各跑一次
+// （同目录 flutter_test_config.dart 不读磁盘，Web 可加载）。
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/learn/learn_data.dart';
 import 'package:lelexue_math/unit01/judge.dart';
