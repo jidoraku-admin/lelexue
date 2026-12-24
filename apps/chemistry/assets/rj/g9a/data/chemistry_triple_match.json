@@ -7,9 +7,27 @@
       "title": "三合一消除：元素名、符号、图（第一关）",
       "explain": "每种元素都有自己的名称和符号，符号用一个或两个字母表示。",
       "groups": [
-        {"id": "h", "name": "氢", "symbol": "H", "picture": "🎈", "reason": "氢元素的符号是 H，氢气比空气轻，能把气球托起来。"},
-        {"id": "o", "name": "氧", "symbol": "O", "picture": "🫁", "reason": "氧元素的符号是 O，呼吸需要氧气。"},
-        {"id": "c", "name": "碳", "symbol": "C", "picture": "✏️", "reason": "碳元素的符号是 C，铅笔芯的石墨由碳组成。"}
+        {
+          "id": "h",
+          "name": "氢",
+          "symbol": "H",
+          "picture": "🎈",
+          "reason": "氢元素的符号是 H，氢气比空气轻，能把气球托起来。"
+        },
+        {
+          "id": "o",
+          "name": "氧",
+          "symbol": "O",
+          "picture": "🫁",
+          "reason": "氧元素的符号是 O，呼吸需要氧气。"
+        },
+        {
+          "id": "c",
+          "name": "碳",
+          "symbol": "C",
+          "picture": "✏️",
+          "reason": "碳元素的符号是 C，铅笔芯的石墨由碳组成。"
+        }
       ]
     },
     {
@@ -19,10 +37,34 @@
       "title": "三合一消除：元素名、符号、图（第二关）",
       "explain": "符号第一个字母大写，第二个字母小写，如 Fe、Ca。",
       "groups": [
-        {"id": "fe", "name": "铁", "symbol": "Fe", "picture": "🔩", "reason": "铁元素的符号是 Fe，螺丝、铁钉主要由铁组成。"},
-        {"id": "ca", "name": "钙", "symbol": "Ca", "picture": "🥛", "reason": "钙元素的符号是 Ca，牛奶、骨骼里都含钙。"},
-        {"id": "mg", "name": "镁", "symbol": "Mg", "picture": "🎆", "reason": "镁元素的符号是 Mg，镁条燃烧发出耀眼白光。"},
-        {"id": "cu", "name": "铜", "symbol": "Cu", "picture": "🪙", "reason": "铜元素的符号是 Cu，硬币和电线常用铜。"}
+        {
+          "id": "fe",
+          "name": "铁",
+          "symbol": "Fe",
+          "picture": "🔩",
+          "reason": "铁元素的符号是 Fe，螺丝、铁钉主要由铁组成。"
+        },
+        {
+          "id": "ca",
+          "name": "钙",
+          "symbol": "Ca",
+          "picture": "🥛",
+          "reason": "钙元素的符号是 Ca，牛奶、骨骼里都含钙。"
+        },
+        {
+          "id": "mg",
+          "name": "镁",
+          "symbol": "Mg",
+          "picture": "🎆",
+          "reason": "镁元素的符号是 Mg，镁条燃烧发出耀眼白光。"
+        },
+        {
+          "id": "cu",
+          "name": "铜",
+          "symbol": "Cu",
+          "picture": "🪙",
+          "reason": "铜元素的符号是 Cu，硬币和电线常用铜。"
+        }
       ]
     },
     {
@@ -32,11 +74,145 @@
       "title": "三合一消除：元素名、符号、图（第三关）",
       "explain": "有的元素符号来自拉丁名，如钠 Na、钾 K，要多看几次记住。",
       "groups": [
-        {"id": "n", "name": "氮", "symbol": "N", "picture": "🌬️", "reason": "氮元素的符号是 N，空气中约五分之四是氮气。"},
-        {"id": "s", "name": "硫", "symbol": "S", "picture": "🌋", "reason": "硫元素的符号是 S，火山口常见黄色的硫。"},
-        {"id": "na", "name": "钠", "symbol": "Na", "picture": "🧂", "reason": "钠元素的符号是 Na，食盐里含钠元素。"},
-        {"id": "al", "name": "铝", "symbol": "Al", "picture": "🥫", "reason": "铝元素的符号是 Al，易拉罐用铝制成。"},
-        {"id": "k", "name": "钾", "symbol": "K", "picture": "🍌", "reason": "钾元素的符号是 K，香蕉含较多钾。"}
+        {
+          "id": "n",
+          "name": "氮",
+          "symbol": "N",
+          "picture": "🌬️",
+          "reason": "氮元素的符号是 N，空气中约五分之四是氮气。"
+        },
+        {
+          "id": "s",
+          "name": "硫",
+          "symbol": "S",
+          "picture": "🌋",
+          "reason": "硫元素的符号是 S，火山口常见黄色的硫。"
+        },
+        {
+          "id": "na",
+          "name": "钠",
+          "symbol": "Na",
+          "picture": "🧂",
+          "reason": "钠元素的符号是 Na，食盐里含钠元素。"
+        },
+        {
+          "id": "al",
+          "name": "铝",
+          "symbol": "Al",
+          "picture": "🥫",
+          "reason": "铝元素的符号是 Al，易拉罐用铝制成。"
+        },
+        {
+          "id": "k",
+          "name": "钾",
+          "symbol": "K",
+          "picture": "🍌",
+          "reason": "钾元素的符号是 K，香蕉含较多钾。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u03-4",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 1,
+      "title": "三合一消除：更多元素名、符号、图",
+      "explain": "元素种类由质子数（核电荷数）决定，每种元素有固定的名称和符号。",
+      "groups": [
+        {
+          "id": "k",
+          "name": "钾",
+          "symbol": "K",
+          "picture": "🍌",
+          "reason": "钾元素的符号是 K，香蕉等水果含钾。"
+        },
+        {
+          "id": "zn",
+          "name": "锌",
+          "symbol": "Zn",
+          "picture": "🔋",
+          "reason": "锌元素的符号是 Zn，干电池外壳常用锌。"
+        },
+        {
+          "id": "ag",
+          "name": "银",
+          "symbol": "Ag",
+          "picture": "🥄",
+          "reason": "银元素的符号是 Ag，银勺、银饰由银制成。"
+        },
+        {
+          "id": "au",
+          "name": "金",
+          "symbol": "Au",
+          "picture": "👑",
+          "reason": "金元素的符号是 Au，金饰品由金制成。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u04-k006",
+      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "level": 1,
+      "title": "三合一消除：物质名、化学式、图",
+      "explain": "化学式用元素符号和数字表示物质的组成，如 H₂O、CO₂。",
+      "groups": [
+        {
+          "id": "h2o",
+          "name": "水",
+          "symbol": "H₂O",
+          "picture": "💧",
+          "reason": "水的化学式是 H₂O，由氢、氧两种元素组成。"
+        },
+        {
+          "id": "co2",
+          "name": "二氧化碳",
+          "symbol": "CO₂",
+          "picture": "🫧",
+          "reason": "二氧化碳的化学式是 CO₂，汽水里的气泡含有它。"
+        },
+        {
+          "id": "o2",
+          "name": "氧气",
+          "symbol": "O₂",
+          "picture": "🫁",
+          "reason": "氧气的化学式是 O₂，呼吸需要氧气。"
+        },
+        {
+          "id": "nacl",
+          "name": "氯化钠",
+          "symbol": "NaCl",
+          "picture": "🧂",
+          "reason": "氯化钠的化学式是 NaCl，是食盐的主要成分。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u02-k014",
+      "knowledgePointId": "chemistry.g9.v1.u02.k014",
+      "level": 1,
+      "title": "三合一消除：稀有气体的名称、符号、图",
+      "explain": "稀有气体化学性质很不活泼，常用作保护气和电光源。",
+      "groups": [
+        {
+          "id": "he",
+          "name": "氦",
+          "symbol": "He",
+          "picture": "🎈",
+          "reason": "氦的符号是 He，密度小又不燃烧，可充气球。"
+        },
+        {
+          "id": "ne",
+          "name": "氖",
+          "symbol": "Ne",
+          "picture": "🪧",
+          "reason": "氖的符号是 Ne，通电发红光，用于霓虹灯。"
+        },
+        {
+          "id": "ar",
+          "name": "氩",
+          "symbol": "Ar",
+          "picture": "💡",
+          "reason": "氩的符号是 Ar，常充入灯泡作保护气。"
+        }
       ]
     }
   ]
