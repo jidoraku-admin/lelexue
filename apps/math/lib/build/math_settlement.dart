@@ -5,6 +5,27 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../mastery/mastery_tracker.dart';
 
+/// 课内步骤流转（MA-106 重开补充二）：由课页外壳放在练习页之上，
+/// 结算页的「下一步」据此跳到本课下一个练习；最后一个练习则回到课。
+class MathStepFlow extends InheritedWidget {
+  const MathStepFlow({
+    super.key,
+    required this.onNext,
+    required this.isLast,
+    required super.child,
+  });
+
+  final VoidCallback onNext;
+  final bool isLast;
+
+  static MathStepFlow? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<MathStepFlow>();
+
+  @override
+  bool updateShouldNotify(MathStepFlow old) =>
+      old.onNext != onNext || old.isLast != isLast;
+}
+
 /// 过关页。保持各玩法原有的 `<prefix>-rest` / `<prefix>-summary` Key；
 /// [learned] 取各题已有的讲解（提示）文字；[onBack] 有则显示「回到课」；[onReplay] 有则显示「再玩一组」，
 /// 此时星级用本组的 [firstTryCorrect]/[total]（不含上一组）。
@@ -17,6 +38,35 @@ Widget mathSettlement({
   int? firstTryCorrect,
   int? total,
 }) {
+  return Builder(
+    builder: (context) {
+      final flow = MathStepFlow.maybeOf(context);
+      return _settlement(
+        prefix: prefix,
+        tracker: tracker,
+        learned: learned,
+        onBack: onBack,
+        onReplay: onReplay,
+        firstTryCorrect: firstTryCorrect,
+        total: total,
+        onNext: flow?.onNext,
+        nextLabel: (flow?.isLast ?? false) ? '完成，回到课' : '下一步',
+      );
+    },
+  );
+}
+
+Widget _settlement({
+  required String prefix,
+  required MasteryTracker tracker,
+  required List<SettlementLearnedItem> learned,
+  required VoidCallback? onBack,
+  required VoidCallback? onReplay,
+  required int? firstTryCorrect,
+  required int? total,
+  required VoidCallback? onNext,
+  required String nextLabel,
+}) {
   return KeyedSubtree(
     key: Key('$prefix-rest'),
     child: KeyedSubtree(
@@ -28,6 +78,8 @@ Widget mathSettlement({
               firstTryCorrect: firstTryCorrect ?? tracker.totalCorrect,
               total: total ?? tracker.totalAttempts,
               learned: learned,
+              onNext: onNext,
+              nextLabel: nextLabel,
               onReplay: onReplay,
               onBackToLesson: onBack,
             ),
