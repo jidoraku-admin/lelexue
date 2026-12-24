@@ -226,8 +226,9 @@ class _PepAppendixPageState extends State<PepAppendixPage> {
             return const LxEmptyState(message: '这部分暂时打不开，请稍后再试');
           }
           final d = snap.data;
-          if (d == null)
+          if (d == null) {
             return const Center(child: CircularProgressIndicator());
+          }
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [

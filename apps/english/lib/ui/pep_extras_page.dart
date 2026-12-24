@@ -142,8 +142,9 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
             return const LxEmptyState(message: '这部分暂时打不开，请稍后再试');
           }
           final d = snap.data;
-          if (d == null)
+          if (d == null) {
             return const Center(child: CircularProgressIndicator());
+          }
           final letters = d.$1, reading = d.$2;
           if (letters == null && reading == null) {
             return const LxEmptyState(message: '这个单元没有字母与阅读内容');
