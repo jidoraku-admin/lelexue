@@ -389,6 +389,83 @@
           "why": "沙子不能燃烧也不能提供能量，不是能源。"
         }
       ]
+    },
+    {
+      "id": "ps-u05-k002",
+      "knowledgePointId": "chemistry.g9.v1.u05.k002",
+      "level": 1,
+      "title": "倒水分类：化学反应前后什么变、什么不变",
+      "explain": "化学反应前后，原子的种类、数目、质量和元素种类、物质总质量一定不变；分子种类、物质种类一定改变。",
+      "bottles": [
+        {
+          "id": "same",
+          "name": "一定不变"
+        },
+        {
+          "id": "diff",
+          "name": "一定改变"
+        },
+        {
+          "id": "maybe",
+          "name": "可能改变"
+        }
+      ],
+      "items": [
+        {
+          "id": "atype",
+          "label": "原子种类",
+          "bottle": "same",
+          "why": "化学反应只是原子重新组合，原子种类不会变。"
+        },
+        {
+          "id": "anum",
+          "label": "原子数目",
+          "bottle": "same",
+          "why": "原子重新组合，没有增减，数目不变。"
+        },
+        {
+          "id": "amass",
+          "label": "原子质量",
+          "bottle": "same",
+          "why": "原子本身没变，质量也不变。"
+        },
+        {
+          "id": "etype",
+          "label": "元素种类",
+          "bottle": "same",
+          "why": "原子种类不变，所以元素种类不变。"
+        },
+        {
+          "id": "tmass",
+          "label": "物质总质量",
+          "bottle": "same",
+          "why": "这正是质量守恒定律的内容。"
+        },
+        {
+          "id": "mtype",
+          "label": "分子种类",
+          "bottle": "diff",
+          "why": "旧分子拆开、新分子生成，分子种类一定变。"
+        },
+        {
+          "id": "stype",
+          "label": "物质种类",
+          "bottle": "diff",
+          "why": "有新物质生成是化学变化的特征。"
+        },
+        {
+          "id": "mnum",
+          "label": "分子数目",
+          "bottle": "maybe",
+          "why": "如 2H₂+O₂=2H₂O 分子数变少，H₂+Cl₂=2HCl 分子数不变。"
+        },
+        {
+          "id": "val",
+          "label": "元素化合价",
+          "bottle": "maybe",
+          "why": "有的反应化合价变，有的不变。"
+        }
+      ]
     }
   ]
 }
