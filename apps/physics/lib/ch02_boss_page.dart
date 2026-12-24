@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'ch02_boss_logic.dart';
+import 'ch02_wave_figure.dart';
 import 'core/catalog.dart';
 import 'hub_texts.dart';
 import 'story/race_story.dart' show StorySegment;
@@ -204,6 +205,10 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
         const SizedBox(height: 8),
         Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 12),
+        if (ch02WaveFigureFor(q.prompt) case final traces?) ...[
+          Ch02WaveFigure(traces: traces),
+          const SizedBox(height: 12),
+        ],
         _OptionList(
           keyPrefix: 'boss-option',
           options: q.options,
