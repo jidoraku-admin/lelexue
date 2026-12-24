@@ -284,9 +284,11 @@ class _TemplateChecksState extends State<TemplateChecks> {
     final options = [for (final o in q['options'] as List) o as String];
     final ok = _chosen == q['answer'];
     final last = _index + 1 >= _queue.length && (_replay || _wrong.isEmpty);
-    return SingleChildScrollView(
+    // 嵌在结算页的列表里：不再自带滚动与定高，避免与下方「再来一次」按钮重叠。
+    return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(_t('title'), style: Theme.of(context).textTheme.titleMedium),
