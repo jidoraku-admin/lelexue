@@ -48,7 +48,7 @@ void main() {
         await tester.tap(find.text('下一题'));
         await tester.pump();
       }
-      expect(find.text('本关结束：答对 $n / $n'), findsOneWidget);
+      expect(find.text('一次答对 $n / $n 题'), findsOneWidget);
     });
   }
 }

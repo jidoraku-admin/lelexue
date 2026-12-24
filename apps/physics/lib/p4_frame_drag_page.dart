@@ -6,7 +6,10 @@ import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+
+import 'physics_settlement.dart';
 import 'feedback_entry.dart';
+
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/widgets/widgets.dart';
 
@@ -58,9 +61,21 @@ class P4DragData {
 }
 
 const p4DragTextKeys = [
-  'pageTitle', 'conceptOpen', 'progress', 'hint', 'goalStatic', 'goalMoving',
-  'relStatic', 'relMoving', 'feedbackCorrect', 'feedbackWrong', 'next',
-  'summary', 'passed', 'failed', 'back',
+  'pageTitle',
+  'conceptOpen',
+  'progress',
+  'hint',
+  'goalStatic',
+  'goalMoving',
+  'relStatic',
+  'relMoving',
+  'feedbackCorrect',
+  'feedbackWrong',
+  'next',
+  'summary',
+  'passed',
+  'failed',
+  'back',
 ];
 
 P4DragData parseP4DragData(String source) {
@@ -275,9 +290,8 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
                       border: Border.all(
                         color: chosen == i
                             ? (correct ? LxColors.correct : LxColors.error)
-                            : LxColors.subjectColor(
-                                'physics',
-                              ).withValues(alpha: cand.isNotEmpty ? 1 : 0.3),
+                            : LxColors.subjectColor('physics')
+                                  .withValues(alpha: cand.isNotEmpty ? 1 : 0.3),
                         width: chosen == i || cand.isNotEmpty ? 3 : 1.5,
                       ),
                       borderRadius: BorderRadius.circular(12),
@@ -351,21 +365,22 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
   Widget _buildSummary(P4DragData d) {
     final correct = _results.where((r) => r).length;
     final passed = passesSliceLevel(correct: correct, total: _results.length);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(d.text('summary', {'correct': correct, 'total': _results.length})),
-        const SizedBox(height: 8),
-        Text(d.text(passed ? 'passed' : 'failed')),
-        const SizedBox(height: 8),
-        Text(settlementText(kind: MasteryKind.recognition, results: _results)),
-        const SizedBox(height: 16),
-        if (Navigator.canPop(context))
-          LxButton.primary(
-            onPressed: () => Navigator.of(context).pop(passed),
-            label: d.text('back'),
+    return PhysicsSettlement(
+      results: _results,
+      summaryLine:
+          '${d.text('summary', {'correct': correct, 'total': _results.length})} '
+          '${d.text(passed ? 'passed' : 'failed')}',
+      learned: [
+        SettlementLearnedItem(
+          title: '这一局练了什么',
+          explanation: settlementText(
+            kind: MasteryKind.recognition,
+            results: _results,
           ),
+        ),
       ],
+      nextLabel: d.text('back'),
+      onNext: () => Navigator.of(context).maybePop(passed),
     );
   }
 }
