@@ -1,4 +1,6 @@
 // MA-100：纠错评价入口——入口在、不挡操作区、提交带正确位置。
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/feedback/math_feedback.dart';
 import 'package:lelexue_math/learn/learn_data.dart';
@@ -6,6 +8,8 @@ import 'package:lelexue_math/learn/learn_page.dart';
 import 'package:lelexue_math/learn/practice_shell.dart';
 import 'package:lelexue_math/tools/tool_pages.dart';
 import 'package:lelexue_math/units/final_map.dart';
+import 'package:lelexue_math/units/lesson_manifest.dart';
+import 'package:lelexue_math/units/lesson_pages.dart';
 import 'package:lelexue_math/units/unit_manifest.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/feedback/feedback.dart';
@@ -110,5 +114,34 @@ void main() {
     await t.tap(find.byKey(const Key('feedbackButton')));
     await t.pumpAndSettle();
     expect(find.byType(FeedbackSheet), findsOneWidget);
+  });
+
+  testWidgets('课内步骤页：入口在，gameId=lesson-steps，带单元与课', (t) async {
+    final raw = File(unitSpecFor(1)!.dataFile!).readAsStringSync();
+    final catalog = await t.runAsync(
+      () => LessonCatalog.load(
+        1,
+        (u, k) async => k == LessonStepKind.observe ? raw : null,
+      ),
+    );
+    final lesson = lessonsOfUnit(1).first;
+    await t.pumpWidget(
+      MaterialApp(
+        home: LessonStepsPage(
+          lesson: lesson,
+          catalog: catalog!,
+          openStep: (a, b, c) {},
+        ),
+      ),
+    );
+    await t.pump();
+    expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
+    await t.tap(find.byKey(const Key('feedbackButton')));
+    await t.pumpAndSettle();
+    final sheet = t.widget<FeedbackSheet>(find.byType(FeedbackSheet));
+    expect(sheet.context.targetId, 'lesson-steps');
+    expect(sheet.context.unit, '1');
+    expect(sheet.context.lesson, '${lesson.lessonNo}');
+    expect(sheet.context.hasPosition, isTrue);
   });
 }
