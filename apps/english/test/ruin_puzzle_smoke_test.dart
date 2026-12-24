@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/ui/ruin_puzzle_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show Mascot;
 
 /// EN-T-325：拼修复（R7）冒烟——390、1280 宽能打开、不空白，
 /// 用单元数据把碎片逐块点选换位拼对，玩到结算页并显示结果。
@@ -75,6 +76,11 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(result, findsOneWidget);
       expect(find.text('再来一组'), findsOneWidget);
+      // EN-T-400：统一结算页有乐乐、星级、下一步。
+      expect(find.byType(Mascot), findsOneWidget);
+      expect(find.byIcon(Icons.star_rounded), findsWidgets);
+      expect(find.text('回到课'), findsOneWidget);
+      expect(find.text('这一局学到了什么'), findsOneWidget);
     });
   }
 }
