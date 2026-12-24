@@ -17,6 +17,11 @@ const reviewTextKeys = [
   'recycleDone',
   'recycleHint',
   'recycleProgress',
+  'pairTitle',
+  'pairHint',
+  'pairWrong',
+  'pairDone',
+  'pairContinue',
   'loadFailed',
 ];
 
