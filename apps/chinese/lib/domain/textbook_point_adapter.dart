@@ -3,6 +3,7 @@
 // 题目为原创，不含课文原文（0003、0012）。
 
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/question/choice_shuffle.dart';
 
 import '../data/textbook_point_items.dart';
 import 'sentence_fill_session.dart';
@@ -89,26 +90,17 @@ SentenceFillConfig? buildTextbookPointChoiceConfig(
   return SentenceFillConfig(questions: questions, onAnswer: onAnswer);
 }
 
-/// CH-112：按题 id 固定种子洗牌（同一题每次顺序一致，可复现），避免答案恒在第 1 项。
+/// CH-112、CH-125：按题 id 固定种子洗牌（同一题每次顺序一致，可复现），避免答案恒在第 1 项。
+/// 洗牌由共通件 shuffleChoiceOptions 完成（只用 32 位整数运算，Web 与 VM 序列一致）。
 List<GameItem> shuffledById(String id, List<GameItem> items) {
-  var h = 0x811c9dc5;
-  for (final c in id.codeUnits) {
-    h = ((h ^ c) * 0x01000193) & 0x7fffffff;
-  }
-  var state = h == 0 ? 1 : h;
-  int next() {
-    state = (state * 1103515245 + 12345) & 0x7fffffff;
-    return state >> 8;
-  }
-
-  final out = [...items];
-  for (var n = out.length - 1; n > 0; n--) {
-    final j = next() % (n + 1);
-    final t = out[n];
-    out[n] = out[j];
-    out[j] = t;
-  }
-  return out;
+  // 共通件要求 2～6 项；超出时保持原序。
+  if (items.length < 2 || items.length > 6) return [...items];
+  final r = shuffleChoiceOptions(
+    questionId: id,
+    options: [for (final i in items) i.id],
+    answerIndexes: const [0],
+  );
+  return [for (final k in r.order) items[k]];
 }
 
 /// 字音类组里的连线题转配对配置：每道连线题的各对合并为一局；没有连线题返回 null。
