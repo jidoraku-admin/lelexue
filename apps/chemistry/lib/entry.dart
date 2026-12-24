@@ -439,6 +439,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           ),
         );
       case 'basket':
+      case 'basket2':
         // C-R1 分类篮：def.page 为题目 id，题面全在 chemistry_basket.json。
         return Padding(
           padding: const EdgeInsets.only(bottom: 12),
@@ -934,7 +935,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
 
     // 专用玩法入口（H-4）：由课表数据 entries 声明，按 kind 派发。
     for (final def in lesson.entries) {
-      if (def.kind == 'drop2') continue; // 2★ 入口在题组循环里按星级插入
+      if (def.kind == 'basket2') continue; // 2★ 入口在题组循环里按星级插入
       final w = _entryButton(def);
       if (w != null) buttons.add(w);
     }
@@ -968,7 +969,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         );
       }
       if (level == 2) {
-        for (final def in lesson.entries.where((e) => e.kind == 'drop2')) {
+        for (final def in lesson.entries.where((e) => e.kind == 'basket2')) {
           final label = stepLabel(2, def.label);
           if (chemistryUnlockAll || _scoring.isMastered(_u1DropPoint, 1)) {
             buttons.add(_entryButton(def)!);
