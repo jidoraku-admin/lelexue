@@ -48,6 +48,9 @@ class _RuinPageState extends State<RuinPage> {
   bool _loaded = false;
   int _cardSeed = 0;
   int _answered = 0;
+  int _lit = 0;
+  String? _hint;
+  bool? _lastOk;
   final Map<String, ChooseQuestion> _byId = {};
 
   DateTime get _today => widget.today ?? DateTime.now();
@@ -100,9 +103,18 @@ class _RuinPageState extends State<RuinPage> {
   }
 
   void _choose(int index) {
-    final v = _round!.submit(index);
+    final r = _round!;
+    final q = _byId[r.currentQuestion?.id];
+    final v = r.submit(index);
     if (v == JudgeVerdict.invalid) return;
     setState(() {
+      _lastOk = v == JudgeVerdict.correct;
+      if (_lastOk!) {
+        _lit++;
+        _hint = '答对了，点亮一块石板！';
+      } else {
+        _hint = q == null ? '答错了' : '答错了，正确答案：${q.options[q.answerIndex]}';
+      }
       _answered++;
       _cardSeed++;
     });
@@ -132,6 +144,21 @@ class _RuinPageState extends State<RuinPage> {
           '已完成题目 $_answered / ${r.totalQuestions}',
           key: const Key('ruin-progress'),
         ),
+        _stones(r.totalQuestions),
+        if (_hint != null)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text(
+              _hint!,
+              key: const Key('ruin-hint'),
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                color: _lastOk!
+                    ? const Color(0xFF2E7D32)
+                    : const Color(0xFFB26A00),
+              ),
+            ),
+          ),
         ChooseCard(
           key: ValueKey('${q.id}-$_cardSeed'),
           stemText: q.stem,
@@ -142,6 +169,18 @@ class _RuinPageState extends State<RuinPage> {
     );
   }
 
+  Widget _stones(int total) => Wrap(
+    key: const Key('ruin-stones'),
+    spacing: 4,
+    children: [
+      for (var i = 0; i < total; i++)
+        Icon(
+          Icons.square_rounded,
+          color: i < _lit ? const Color(0xFFF2B01E) : const Color(0xFFD9DCE5),
+        ),
+    ],
+  );
+
   Widget _result(RuinRound r) {
     final results = r.results(_today);
     final repaired = results.where((e) => e.repaired).length;
@@ -151,6 +190,10 @@ class _RuinPageState extends State<RuinPage> {
         children: [
           Icon(
             repaired == results.length ? Icons.account_balance : Icons.build,
+          ),
+          Text(
+            '点亮了 $_lit / ${r.totalQuestions} 块石板',
+            key: const Key('ruin-lit'),
           ),
           Text(
             '修复了 $repaired / ${results.length} 处遗迹',
