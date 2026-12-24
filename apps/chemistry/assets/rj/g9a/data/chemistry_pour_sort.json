@@ -962,6 +962,26 @@
         { "id": "switch", "label": "打开电灯或抽油烟机", "bottle": "wrong", "why": "开关可能产生电火花，遇到泄漏的燃气会引起爆炸。" },
         { "id": "lighter", "label": "点火查看泄漏处", "bottle": "wrong", "why": "明火会点燃混有空气的燃气，引起爆炸。" }
       ]
+    },
+    {
+      "id": "ps-u07-k004",
+      "knowledgePointId": "chemistry.g9.v1.u07.k004",
+      "level": 1,
+      "title": "倒水分类：燃烧是否充分",
+      "explain": "氧气充足时燃料完全燃烧，放热多、产物是二氧化碳；氧气不足时不完全燃烧，放热少，还会产生一氧化碳和炭黑。",
+      "bottles": [
+        { "id": "full", "name": "充分燃烧" },
+        { "id": "part", "name": "不充分燃烧" },
+        { "id": "fix", "name": "改善办法" }
+      ],
+      "items": [
+        { "id": "blue", "label": "燃气灶火焰呈淡蓝色", "bottle": "full", "why": "空气充足，燃气燃烧充分，火焰呈淡蓝色。" },
+        { "id": "co2", "label": "燃烧只生成二氧化碳", "bottle": "full", "why": "氧气充足时碳完全燃烧，生成二氧化碳。" },
+        { "id": "yellow", "label": "火焰发黄并冒黑烟", "bottle": "part", "why": "空气不足，燃料不完全燃烧，产生炭黑。" },
+        { "id": "co", "label": "产生有毒的一氧化碳", "bottle": "part", "why": "氧气不足时碳不完全燃烧会生成一氧化碳。" },
+        { "id": "air", "label": "增大进风口", "bottle": "fix", "why": "提供足量空气，燃料才能充分燃烧。" },
+        { "id": "area", "label": "把煤做成蜂窝状", "bottle": "fix", "why": "增大与空气的接触面积，使燃烧更充分。" }
+      ]
     }
   ]
 }
