@@ -1,9 +1,11 @@
 // 复习卡界面（PH-113-b，物理-121）：逐张复习卡作答，答后立即给出原理解释。
 // 结束时把每个知识点的答对数与题数交给 [onFinished]，由调用方写回 [PhysicsReviewBook]。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/feedback.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/question_bank.dart';
+import '../feedback_entry.dart';
 import '../story/rest_reminder_banner.dart';
 import 'review_pairing.dart';
 import 'review_session.dart';
@@ -132,6 +134,10 @@ class _ReviewPageState extends State<ReviewPage> {
       title: widget.title ?? tx['title'],
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'review',
+        kind: FeedbackTargetKind.game,
+      ),
       body: Column(
         children: [
           const RestReminderBanner(),
@@ -262,6 +268,10 @@ class _ReviewRecyclePageState extends State<ReviewRecyclePage> {
       title: widget.texts['recycleTitle'],
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'review_recycle',
+        kind: FeedbackTargetKind.game,
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: done ? _done() : _question(context),
