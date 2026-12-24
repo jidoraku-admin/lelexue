@@ -5,6 +5,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../content/chemistry_catalog.dart';
 import '../scoring/chemistry_scoring.dart';
+import 'report_entry.dart';
 
 /// 进度页（设计稿第 4.6 节：家长可看到学生掌握了哪些知识点）。
 ///
@@ -36,6 +37,7 @@ class ProgressPage extends StatelessWidget {
     return LessonScaffold(
       subject: 'chemistry',
       title: '学习进度',
+      report: ChemReportButton(targetId: '学习进度'),
       phase: 0,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(

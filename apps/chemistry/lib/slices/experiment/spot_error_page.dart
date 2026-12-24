@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../../content/experiment_models.dart';
+import '../report_entry.dart';
 
 /// C-R6 查错热点：点自认为错误的地方；点对圈出并显示纠正说明，点没错处只提示，不扣分。
 /// 找出全部 isError 热点即完成。无 rect 的旧数据回退为列表式热点。
@@ -44,6 +45,7 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: '查错 ${e.id}',
+      report: ChemReportButton(targetId: '查错 ${e.id}'),
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

@@ -4,6 +4,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../../content/chemistry_guide.dart';
 import '../../content/question.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../report_entry.dart';
 
 /// 3★ 间隔复习页：一道回访题（学科内）。
 ///
@@ -45,6 +46,7 @@ class _ReviewPageState extends State<ReviewPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: '复查（3★）',
+      report: ChemReportButton(targetId: '复查（3★）'),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(

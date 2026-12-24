@@ -3,6 +3,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/experiment_models.dart';
 import '../../content/phenomenon_model.dart';
+import '../report_entry.dart';
 
 /// C-R3 现象播放：先选预测 → 点「开始」逐幕看现象 → 对照预测。
 /// 不计时：每一幕由学生点「下一幕」，无自动倒计时；答错不扣分，只高亮差异并解释。
@@ -51,6 +52,7 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: '现象播放 ${e.id}',
+      report: ChemReportButton(targetId: '现象播放 ${e.id}'),
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

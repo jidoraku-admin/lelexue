@@ -13,6 +13,7 @@ import '../u1_safety/u1_safety_page.dart';
 import '../unit_animation/unit_animation.dart';
 import '../chem_svg.dart';
 import '../unit_story_page.dart' show chemistryStoryFilmBackendOverride;
+import '../report_entry.dart';
 
 /// 学习关播放页（C-IN-12）：一屏一件事，可上一屏、可重看、可随时退出（位置自动保存）。
 /// 小检查不计分；答错只回看对应屏，不出失败画面。看完「本课题要点」后收入知识卡册。
@@ -109,6 +110,7 @@ class _LearnPageState extends State<LearnPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: widget.title,
+      report: ChemReportButton(targetId: widget.title),
       phase: 0,
       step: _index + 1,
       total: _screens.length,
@@ -341,6 +343,7 @@ class KnowledgeAlbumPage extends StatelessWidget {
     return LessonScaffold(
       subject: 'chemistry',
       title: '知识卡册',
+      report: ChemReportButton(targetId: '知识卡册'),
       phase: 0,
       onClose: () => Navigator.of(context).maybePop(),
       body: ListView(

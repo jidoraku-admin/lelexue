@@ -5,6 +5,7 @@ import '../content/chemistry_guide.dart';
 import 'chemistry_result.dart';
 import '../content/question.dart';
 import '../scoring/chemistry_scoring.dart';
+import 'report_entry.dart';
 
 /// 学科内选择题页面（E1、E3 共用）。答对与答错都给出原理解释，不扣分。
 class QuizPage extends StatefulWidget {
@@ -103,6 +104,7 @@ class _QuizPageState extends State<QuizPage> {
       return LessonScaffold(
         subject: 'chemistry',
         title: widget.title,
+        report: ChemReportButton(targetId: widget.title),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: Center(
@@ -118,6 +120,7 @@ class _QuizPageState extends State<QuizPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: widget.title,
+      report: ChemReportButton(targetId: widget.title),
       phase: 1,
       step: _index + 1,
       total: _queue.length,

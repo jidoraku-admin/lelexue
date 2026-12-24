@@ -13,7 +13,8 @@ void main() {
     );
     await t.tap(find.byKey(const Key('concept-k6-open')));
     await t.pump();
-    expect(find.text('占位 K6-S0'), findsOneWidget);
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('learn-sim')), findsOneWidget);
     await t.tap(find.byKey(const Key('concept-skip')));
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));

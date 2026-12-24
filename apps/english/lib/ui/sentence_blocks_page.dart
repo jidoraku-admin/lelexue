@@ -1,3 +1,4 @@
+import '../feedback_entry.dart';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -123,6 +124,7 @@ class _SentenceBlocksPageState extends State<SentenceBlocksPage> {
           step: r.index,
           total: r.total,
           onClose: close,
+          report: englishReportButton(gameId: 'sentence_blocks'),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

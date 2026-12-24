@@ -10,6 +10,7 @@ import 'package:shared/story_film/story_film_all.dart'
 import 'package:shared/widgets/widgets.dart' hide XpBar;
 
 import '../build/block_scene.dart';
+import '../feedback/math_feedback.dart';
 import '../layout/math_layout.dart';
 import 'learn_data.dart';
 import 'angle_demo.dart';
@@ -38,6 +39,8 @@ class LearnPage extends StatefulWidget {
     required this.onLearned,
     this.jumpTo = 0,
     this.goal,
+    this.unitNo,
+    this.lessonNo,
     this.explain,
     this.explainBackendFactory = VideoPlayerStoryFilmBackend.new,
   });
@@ -53,6 +56,10 @@ class LearnPage extends StatefulWidget {
 
   /// 本课学习目标（MA-51），只在第一屏显示；为空则不显示。
   final String? goal;
+
+  /// 报告问题入口带的单元、课（MA-100）；为空时只带课 id。
+  final int? unitNo;
+  final int? lessonNo;
 
   @override
   State<LearnPage> createState() => _LearnPageState();
@@ -130,6 +137,12 @@ class _LearnPageState extends State<LearnPage> {
       step: _i + 1,
       total: total,
       onClose: () => Navigator.of(context).maybePop(),
+      report: MathFeedback.forGame(
+        gameId: 'learn:${widget.lesson.lessonId}',
+        unit: widget.unitNo,
+        lesson: widget.lessonNo,
+        stateId: () => 'learn:${widget.lesson.lessonId}:screen${_i + 1}',
+      ),
       // 版心由共通 LessonScaffold（LxContentFrame，S-65-a）提供：宽屏居中并放大。
       body: Column(
         children: [

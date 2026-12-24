@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../../content/experiment_models.dart';
+import '../report_entry.dart';
 
 /// 现象预测页（设计稿 §2.1）：安全提示读完才进入 → 选预测 → 看结果与解释。
 /// 答错不扣分；结果以文字呈现（颜色之外附文字），无闪烁动效，动画键留给 CX-02。
@@ -27,6 +28,7 @@ class _PredictionPageState extends State<PredictionPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: '现象预测 ${e.id}',
+      report: ChemReportButton(targetId: '现象预测 ${e.id}'),
       onClose: () => Navigator.of(context).maybePop(),
       body: Padding(
         padding: const EdgeInsets.all(16),

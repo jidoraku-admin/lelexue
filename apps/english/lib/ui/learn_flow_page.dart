@@ -1,3 +1,4 @@
+import '../feedback_entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -89,6 +90,7 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
       step: _index + 1,
       total: total,
       onClose: () => Navigator.of(context).maybePop(),
+      report: englishReportButton(gameId: 'learn_flow'),
       body: Column(
         children: [
           Align(

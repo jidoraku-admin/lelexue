@@ -48,14 +48,18 @@ String? lessonBankType(LessonStepKind k) => switch (k) {
 };
 
 /// 按 `lesson` 字段筛出本课题目，返回（筛后题库 JSON，题数）；无法解析时题数为 0。
-(String, int) filterBankByLesson(String source, int lesson) {
+(String, int) filterBankByLesson(String source, int lesson, {int? max}) {
   try {
     final root = jsonDecode(source) as Map<String, dynamic>;
     final qs = [
       for (final q in (root['questions'] as List? ?? const []))
         if (q is Map && q['lesson'] == lesson) q,
     ];
-    return (jsonEncode({...root, 'questions': qs}), qs.length);
+    // 听选、补全对话也只留少量巩固（EN-T-386）：题多时等距抽样。
+    final picked = (max == null || qs.length <= max)
+        ? qs
+        : [for (var i = 0; i < max; i++) qs[i * qs.length ~/ max]];
+    return (jsonEncode({...root, 'questions': picked}), picked.length);
   } catch (_) {
     return ('', 0);
   }
@@ -76,7 +80,8 @@ const lessonQuizMax = 6;
 List<Question> lessonQuizPick(List<Question> all) {
   if (all.length <= lessonQuizMax) return all;
   return [
-    for (var i = 0; i < lessonQuizMax; i++) all[i * all.length ~/ lessonQuizMax],
+    for (var i = 0; i < lessonQuizMax; i++)
+      all[i * all.length ~/ lessonQuizMax],
   ];
 }
 
@@ -165,7 +170,7 @@ List<Lesson> lessonsOf(Unit unit, {Map<String, String> banks = const {}}) {
     LessonStep? bankStep(LessonStepKind k) {
       final src = banks[lessonBankType(k)];
       if (src == null) return null;
-      final (filtered, count) = filterBankByLesson(src, n);
+      final (filtered, count) = filterBankByLesson(src, n, max: lessonQuizMax);
       if (count == 0) return null;
       return LessonStep(
         kind: k,

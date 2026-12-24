@@ -42,3 +42,9 @@ scripts/feedback/export_adopted.py：读 GET /admin/feedback/adopted，按 owner
 - 纠错：必填 wrong_target（点选）、wrong_kind 与 expected（或学生的 unsure）；评价：必填至少 1 个 reasons 且有位置，不能只打星。缺则界面先提示，服务端仍缺则 400 evidence_missing。
 - 低年级以点选完成，文字可选；老师可填 textbook_page。
 - 后台列表显示依据是否齐全；排序：老师内容错误 > 依据齐全 > 其他，同级按时间倒序。
+
+## 8. 联调记录（S-72-e，2026-12-24，部分完成）
+- 云端槽没有可用的 MySQL（本机 mysqld 初始化需审批，docker 不可用），未能起本地 identity 服务跑「学生提交→运营审核采用→导出清单」「老师提交内容错误置顶」两条真实路径；这两条仍待在装有 MySQL 的机器上按 services/identity/LOCAL.md 跑，S-72-e 因此只算部分完成。
+- 按接口代码逐项核对导出链路，发现缺陷并已修（scripts/feedback/export_adopted.py）：
+  1. 服务 GET /admin/feedback/adopted 回小驼峰（targetId、positionSec、sceneId、submitterRole、adoptNote），脚本只认下划线，导出清单的位置、身份、怎么改会全空；现 unwrap 时统一转成下划线，并加了按服务实际字段形状的测试。
+  2. 脚本请求不带服务密钥头，会被 identity 拒绝 401；现读环境变量 LELEXUE_CALLER、LELEXUE_SERVICE_KEY 带上 X-Lelexue-Caller / X-Lelexue-Service-Key。

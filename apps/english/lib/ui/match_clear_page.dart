@@ -1,3 +1,4 @@
+import '../feedback_entry.dart';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -122,6 +123,7 @@ class _MatchClearPageState extends State<MatchClearPage> {
           step: r.clearedPairs,
           total: r.totalPairs,
           onClose: close,
+          report: englishReportButton(gameId: 'match_clear'),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -172,6 +174,8 @@ class _MatchClearPageState extends State<MatchClearPage> {
         key: ValueKey('match-clear-card-$i'),
         style: OutlinedButton.styleFrom(
           padding: const EdgeInsets.symmetric(horizontal: 2),
+          backgroundColor: selected ? const Color(0xFFE3F2FD) : Colors.white,
+          foregroundColor: const Color(0xFF1A1A1A),
           side: BorderSide(
             width: selected || hinted ? 3 : 1,
             color: hinted ? Colors.orange : Colors.blue,
@@ -183,6 +187,11 @@ class _MatchClearPageState extends State<MatchClearPage> {
           textAlign: TextAlign.center,
           overflow: TextOverflow.ellipsis,
           maxLines: 2,
+          style: const TextStyle(
+            color: Color(0xFF1A1A1A),
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
     );

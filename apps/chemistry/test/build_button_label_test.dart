@@ -55,7 +55,10 @@ void main() {
   testWidgets('装配页：提交按钮有字且对比度够', (t) async {
     await _check(
       t,
-      BuildPage(scoring: ChemistryScoring(userId: UserId('u')), question: q),
+      BuildPage(
+        scoring: ChemistryScoring(userId: UserId('u')),
+        question: q,
+      ),
       '检查',
     );
   });

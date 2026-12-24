@@ -14,6 +14,7 @@ class LessonSpec {
     required this.kpPrefix,
     this.extension = false,
     this.mainGame,
+    this.noGameReason,
     this.checkItemIds = const [],
     this.groupSize = 5,
   });
@@ -28,6 +29,9 @@ class LessonSpec {
 
   /// 本课操作玩法（R8，目录数据 mainGame 字段）；null＝没有，保持现状。
   final String? mainGame;
+
+  /// 没有 mainGame 时写明不做操作玩法的理由（目录数据 noGameReason 字段）。
+  final String? noGameReason;
 
   /// 末尾「小检查」题号。
   final List<String> checkItemIds;

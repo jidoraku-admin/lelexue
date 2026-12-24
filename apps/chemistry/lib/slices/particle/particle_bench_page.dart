@@ -3,6 +3,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/particle_bench_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../report_entry.dart';
 
 /// C-R8 粒子/配平台：往台面加减粒子，搭出目标或配平，点「检查」看哪条规则没满足。
 /// 首次检查计一次作答；之后重试只给提示，不扣分。
@@ -63,6 +64,7 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: t.title,
+      report: ChemReportButton(targetId: t.title),
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
