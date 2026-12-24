@@ -11,6 +11,26 @@ const int _gapCeiling = 0;
 /// content_ids 缺口上限（每点应≥1学＋≥2题）：已补齐（C-IN-63），固定为 0。
 const int _contentGapCeiling = 0;
 
+/// 宽词（不能当点专属 kw），与 scripts/chemistry/check_kp_map.py 的 WIDE 一致。
+const Set<String> _wideKw = {
+  '洗',
+  '加热',
+  '性质',
+  '用途',
+  '化学',
+  '物质',
+  '氧气',
+  '二氧化碳',
+  '氢气',
+  '实验',
+  '变化',
+  '反应',
+  '水',
+  '气体',
+  '检验',
+  '木条',
+};
+
 String _qText(Map<String, dynamic> q) =>
     '${q['prompt']}${(q['options'] as List).join()}${q['explanation'] ?? ''}';
 
@@ -119,27 +139,29 @@ void main() {
             'check',
             'labdemo',
           }.contains(screenType[id.substring(6)]);
-          if (kw.isNotEmpty) {
-            expect(
-              counts,
-              isTrue,
-              reason: '${k['id']} $id 不是 card/check/labdemo',
-            );
-          }
+          // C-IN-70：全部 193 点的学引用都须是 card/check/labdemo
+          expect(
+            counts,
+            isTrue,
+            reason: '${k['id']} $id 不是 card/check/labdemo',
+          );
           if (counts) {
             learn++;
             if (hit(screenText[id.substring(6)] ?? '')) learnHit++;
           }
         }
       }
-      if (kw.isNotEmpty) {
-        expect(learnHit, greaterThanOrEqualTo(1), reason: '${k['id']} 学引用无关键词');
+      // C-IN-70：全部点须有点专属 kw（不用宽词），学引用含 kw、题引用至少 2 道含 kw
+      expect(kw, isNotEmpty, reason: '${k['id']} 缺 kw');
+      for (final w in kw) {
         expect(
-          quizHit,
-          greaterThanOrEqualTo(2),
-          reason: '${k['id']} 题引用关键词不足 2',
+          _wideKw.contains(w) || (w.length < 2 && !'↑↓'.contains(w)),
+          isFalse,
+          reason: '${k['id']} kw「$w」是宽词',
         );
       }
+      expect(learnHit, greaterThanOrEqualTo(1), reason: '${k['id']} 学引用无关键词');
+      expect(quizHit, greaterThanOrEqualTo(2), reason: '${k['id']} 题引用关键词不足 2');
       if (learn < 1 || quiz < 2) gaps++;
     }
     expect(gaps, lessThanOrEqualTo(_contentGapCeiling));

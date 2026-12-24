@@ -38,7 +38,10 @@ class PredictionExperiment {
     required this.source,
   });
 
-  factory PredictionExperiment.fromJson(Map<String, dynamic> m) {
+  factory PredictionExperiment.fromJson(
+    Map<String, dynamic> m, {
+    SlotBalancer? balancer,
+  }) {
     final options = _list(m, 'options').cast<String>();
     final answer = m['answer'];
     if (answer is! int || answer < 0 || answer >= options.length) {
@@ -49,7 +52,10 @@ class PredictionExperiment {
       throw const FormatException('safety 必须是字符串');
     }
     final id = _str(m, 'id');
-    final sh = shuffleOptions(id, options, answer);
+    // C-IN-70：同一文件内按位置均衡放置正确项，避免小样本偏位。
+    final sh = balancer == null
+        ? shuffleOptions(id, options, answer)
+        : placeOptions(id, options, answer, balancer.next(options.length));
     return PredictionExperiment(
       id: id,
       unit: _str(m, 'unit'),
@@ -243,7 +249,10 @@ class ChoiceExperiment {
     required this.source,
   });
 
-  factory ChoiceExperiment.fromJson(Map<String, dynamic> m) {
+  factory ChoiceExperiment.fromJson(
+    Map<String, dynamic> m, {
+    SlotBalancer? balancer,
+  }) {
     final options = _list(m, 'options').cast<String>();
     final answer = m['answer'];
     if (options.length < 2 ||
@@ -253,7 +262,9 @@ class ChoiceExperiment {
       throw const FormatException('answer 必须是 options 的下标，且选项不少于 2 个');
     }
     final id = _str(m, 'id');
-    final sh = shuffleOptions(id, options, answer);
+    final sh = balancer == null
+        ? shuffleOptions(id, options, answer)
+        : placeOptions(id, options, answer, balancer.next(options.length));
     return ChoiceExperiment(
       id: id,
       unit: _str(m, 'unit'),
@@ -357,14 +368,23 @@ ExperimentSet parseExperimentSet(String raw) {
     return v.map((e) => f(_obj(e))).toList();
   }
 
+  // C-IN-70：预测题与选择题各用一个位置均衡器（按文件）。
+  final predBalancer = SlotBalancer();
+  final choiceBalancer = SlotBalancer(1);
   final set = ExperimentSet(
-    predictions: read('predictions', PredictionExperiment.fromJson),
+    predictions: read(
+      'predictions',
+      (m) => PredictionExperiment.fromJson(m, balancer: predBalancer),
+    ),
     variableControls: read(
       'variableControls',
       VariableControlExperiment.fromJson,
     ),
     spotErrors: read('spotErrors', SpotErrorExperiment.fromJson),
-    choices: read('choices', ChoiceExperiment.fromJson),
+    choices: read(
+      'choices',
+      (m) => ChoiceExperiment.fromJson(m, balancer: choiceBalancer),
+    ),
     matches: read('matches', MatchExperiment.fromJson),
   );
   final ids = <String>[

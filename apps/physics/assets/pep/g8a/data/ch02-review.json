@@ -2385,6 +2385,51 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i918",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：下列做法中，主要是为了减小声音响度的是？"
+   },
+   "options": [
+    {
+     "text": "把电视机的音量调小"
+    },
+    {
+     "text": "把琴弦拧得更紧"
+    },
+    {
+     "text": "换成另一种乐器演奏"
+    },
+    {
+     "text": "让歌手唱得更高"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "响度表示声音的强弱，与振幅有关；把音量调小就是减小响度。拧紧琴弦、唱得更高改变的是音调，换乐器改变的是音色。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章第 2 节 2.2.6（p.40）（概括，不入库原文）。PH-IN-70 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }

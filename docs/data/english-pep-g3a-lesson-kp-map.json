@@ -1118,14 +1118,12 @@
         "dog": [
          "u3-a",
          "u3-c",
-         "cards",
-         "explain:u3-b"
+         "cards"
         ],
         "cat": [
          "u3-a",
          "u3-c",
-         "cards",
-         "explain:u3-b"
+         "cards"
         ],
         "fish": [
          "u3-a",
@@ -1442,7 +1440,7 @@
         "It's an": [
          "english.g3.pep.u03.ch004",
          "english.g3.pep.u03.ch006",
-         "english.g3.pep.u03.ch011"
+         "english.g3.pep.u03.ch036"
         ]
        },
        "status": "covered"
@@ -2291,8 +2289,7 @@
        "kind": "sentence",
        "terms": [
         "What colours do you like",
-        "I like red and pink",
-        "I like pink"
+        "I like red and pink"
        ],
        "study": {
         "What colours do you like": [
@@ -2304,11 +2301,6 @@
          "u5-b",
          "cards",
          "explain:u5-b"
-        ],
-        "I like pink": [
-         "u5-a",
-         "u5-b",
-         "cards"
         ]
        },
        "practice": {
@@ -2318,11 +2310,6 @@
         ],
         "I like red and pink": [
          "english.g3.pep.u05.ch031"
-        ],
-        "I like pink": [
-         "english.g3.pep.u05.ch001",
-         "english.g3.pep.u05.ch006",
-         "english.g3.pep.u05.jp003"
         ]
        },
        "status": "covered"
@@ -2827,7 +2814,7 @@
         "six": [
          "english.g3.pep.u06.ch010",
          "english.g3.pep.u06.ch024",
-         "english.g3.pep.u06.cd002"
+         "english.g3.pep.u06.ch040"
         ],
         "seven": [
          "english.g3.pep.u06.ch008",
@@ -2859,13 +2846,29 @@
        "kind": "sentence",
        "terms": [
         "Listen and chant",
-        "legs"
+        "legs",
+        "bee",
+        "wings",
+        "eyes",
+        "toes"
        ],
        "study": {
         "Listen and chant": [
          "u6-c"
         ],
         "legs": [
+         "u6-c"
+        ],
+        "bee": [
+         "u6-c"
+        ],
+        "wings": [
+         "u6-c"
+        ],
+        "eyes": [
+         "u6-c"
+        ],
+        "toes": [
          "u6-c"
         ]
        },
@@ -2879,6 +2882,19 @@
          "english.g3.pep.u06.ch035",
          "english.g3.pep.u06.ch036",
          "english.g3.pep.u06.ch037"
+        ],
+        "bee": [
+         "english.g3.pep.u06.ch039",
+         "english.g3.pep.u06.ch040"
+        ],
+        "wings": [
+         "english.g3.pep.u06.ch039"
+        ],
+        "eyes": [
+         "english.g3.pep.u06.ch041"
+        ],
+        "toes": [
+         "english.g3.pep.u06.ch042"
         ]
        },
        "status": "covered"
