@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart';
 
 List<SortQuestion> _load() => parseSortQuestions(
   File('assets/rj/g9a/data/chemistry_unit2_sort.json').readAsStringSync(),
@@ -112,5 +113,28 @@ void main() {
     await tester.pump();
     expect(find.text('仅作教材实验示意，不在家操作'), findsOneWidget);
     expect(find.text('检查'), findsOneWidget);
+  });
+
+  testWidgets('排好顺序后走到结算页：乐乐、星级、下一步', (tester) async {
+    final q = _load()[0];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SortPage(
+          scoring: ChemistryScoring(userId: UserId('u')),
+          question: q,
+        ),
+      ),
+    );
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
+    final st = tester.state(find.byType(SortPage)) as dynamic;
+    final e = st.debugEngine as SortEngine;
+    _arrange(e, [...q.expectedOrder]);
+    await tester.tap(find.text('检查'));
+    await tester.pump();
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.byType(Mascot), findsOneWidget);
+    expect(find.byType(LxStars), findsOneWidget);
+    expect(find.text('下一步'), findsOneWidget);
   });
 }
