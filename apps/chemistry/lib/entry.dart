@@ -57,6 +57,10 @@ import 'slices/e2_h2o2_oxygen/e2_page.dart';
 import 'slices/e3_oxygen_test/e3_page.dart';
 import 'slices/e4_charcoal_iron/e4_page.dart';
 import 'slices/experiment/prediction_page.dart';
+import 'slices/experiment/spot_error_page.dart';
+import 'slices/experiment/variable_dial_page.dart';
+import 'slices/particle/particle_bench_page.dart';
+import 'content/particle_bench_model.dart';
 import 'slices/basket/basket_page.dart';
 import 'slices/f01_build/build_page.dart';
 import 'slices/lab_bench/lab_bench_page.dart';
@@ -871,7 +875,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   bool _hasStrayPlay(int n, _PlayEntries d) =>
       d.predictions.any((e) => lessonOfPlay(n, e.id) == null) ||
       d.builds.any((q) => lessonOfPlay(n, _playKey(q.title)) == null) ||
-      d.sorts.any((q) => lessonOfPlay(n, _playKey(q.title)) == null);
+      d.sorts.any((q) => lessonOfPlay(n, _playKey(q.title)) == null) ||
+      d.spots.any((e) => lessonOfPlay(n, e.id) == null) ||
+      d.dials.any((e) => lessonOfPlay(n, e.id) == null);
 
   /// 一节课：标题与星级，下面列出该课的掌握步骤按钮（题组按课筛选）。
   List<Widget> _lessonSection(
@@ -1048,6 +1054,39 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           ),
         );
       }
+      for (final e in play.spots.where((e) => inLesson(e.id))) {
+        buttons.add(
+          _button(
+            experimentLabel('查错：${e.id}'),
+            () => SpotErrorPage(experiment: e),
+            key: Key('chem-lesson-${lesson.id}-spot-${e.id}'),
+          ),
+        );
+      }
+      for (final e in play.dials.where((e) => inLesson(e.id))) {
+        buttons.add(
+          _button(
+            experimentLabel('变量旋钮：${e.varied}'),
+            () => VariableDialPage(experiment: e),
+            key: Key('chem-lesson-${lesson.id}-dial-${e.id}'),
+          ),
+        );
+      }
+      for (final t in play.particles.where(
+        (t) => isStray
+            ? !chemistryLessons.any(
+                (l) => l.unit == n && l.ownsPoint(t.knowledgePointId),
+              )
+            : lesson.ownsPoint(t.knowledgePointId),
+      )) {
+        buttons.add(
+          _button(
+            experimentLabel(t.title),
+            () => ParticleBenchPage(scoring: _scoring, task: t),
+            key: Key('chem-lesson-${lesson.id}-particle-${t.id}'),
+          ),
+        );
+      }
       for (final q in play.builds.where((q) => inLesson(_playKey(q.title)))) {
         final run = play.runs[buildRunKey(q)];
         buttons.add(
@@ -1218,8 +1257,16 @@ class _PlayEntries {
     this.sorts,
     this.runs, [
     this.stepFlows = const {},
+    this.spots = const [],
+    this.dials = const [],
+    this.particles = const [],
   ]);
   final List<PredictionExperiment> predictions;
+
+  /// C-IN-72：查错热点、变量旋钮、粒子台（原先只有测试引用，现按课挂入口）。
+  final List<SpotErrorExperiment> spots;
+  final List<VariableControlExperiment> dials;
+  final List<ParticleTask> particles;
   final List<BuildQuestion> builds;
   final List<SortQuestion> sorts;
 
@@ -1251,12 +1298,35 @@ Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
     () => loadStepFlowSpecs(bundle),
     const <String, StepFlowSpec>{},
   );
+  final particleTasks = await safe(
+    () async =>
+        parseParticleTasks(await bundle.loadString(particleBenchAssetPath)),
+    const <ParticleTask>[],
+  );
+  // 粒子台按知识点（chemistry.g9.v1.uNN.kNNN）归到单元。
+  final particleByUnit = <int, List<ParticleTask>>{};
+  for (final t in particleTasks) {
+    final m = RegExp(r'\.u(\d\d)\.').firstMatch(t.knowledgePointId);
+    if (m != null) {
+      (particleByUnit[int.parse(m.group(1)!)] ??= []).add(t);
+    }
+  }
   final result = <int, _PlayEntries>{};
-  for (final e in chemistryCatalog.playFiles.entries) {
+  final files = {
+    for (final u in particleByUnit.keys) u: const CatalogPlayFiles(),
+    ...chemistryCatalog.playFiles,
+  };
+  for (final e in files.entries) {
     final f = e.value;
     final exp = f.experiments;
     final builds = f.builds;
     final sorts = f.sorts;
+    final set = exp == null
+        ? null
+        : await safe<ExperimentSet?>(
+            () async => parseExperimentSet(await bundle.loadString(exp)),
+            null,
+          );
     result[e.key] = _PlayEntries(
       exp == null
           ? const <PredictionExperiment>[]
@@ -1279,6 +1349,9 @@ Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
             ),
       runs,
       flows,
+      set?.spotErrors ?? const <SpotErrorExperiment>[],
+      set?.variableControls ?? const <VariableControlExperiment>[],
+      particleByUnit[e.key] ?? const <ParticleTask>[],
     );
   }
   return result;
