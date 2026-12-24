@@ -13,6 +13,7 @@ export 'lx_ui.dart';
 export 'mascot.dart';
 export 'notification_list.dart';
 export 'reward_toast.dart';
+export 'settlement_panel.dart';
 export 'rest_hint.dart';
 export 'sort_order_view.dart';
 export 'ui_feedback.dart';
