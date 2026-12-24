@@ -9,9 +9,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
-import org.springframework.test.web.servlet.request.RequestPostProcessor;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+
+import javax.sql.DataSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -22,7 +25,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** S-72-a：纠错评价提交、审核、导出接口（决定 0092）。 */
+/** S-72-a：纠错评价入口接口（限频、去重、拒收、403、身份判定、依据缺失）。 */
 @SpringBootTest(properties = "LELEXUE_SVC_KEY_MATH=test-service-key")
 @AutoConfigureMockMvc
 class FeedbackApiTest {
@@ -35,233 +38,240 @@ class FeedbackApiTest {
     @Autowired private Flyway flyway;
     @Autowired private IdentityService identity;
     @Autowired private SessionService sessions;
+    @Autowired private FeedbackService feedback;
+    @Autowired private DataSource dataSource;
 
+    private String studentToken;
+    private String parentToken;
+    private String teacherToken;
     private String operatorToken;
 
-    private static RequestPostProcessor svc() {
-        return request -> {
-            request.addHeader("X-Lelexue-Caller", "math");
-            request.addHeader("X-Lelexue-Service-Name", "math");
-            request.addHeader("X-Lelexue-Service-Key", "test-service-key");
-            return request;
-        };
+    private static MockHttpServletRequestBuilder svc(MockHttpServletRequestBuilder b) {
+        return b.header("X-Lelexue-Caller", "math").header("X-Lelexue-Service-Name", "math")
+                .header("X-Lelexue-Service-Key", "test-service-key");
     }
 
     @BeforeEach
     void setUp() throws Exception {
         flyway.clean();
         flyway.migrate();
+        mvc.perform(svc(post("/api/identity/parents")).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"userId\":\"fb-p1\"}")).andExpect(status().isCreated());
+        mvc.perform(svc(post("/api/identity/parents/fb-p1/students")).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"studentId\":\"fb-s1\",\"loginName\":\"fbstudent1\"}")).andExpect(status().isCreated());
+        identity.setStage("fb-s1", "primary");
+        studentToken = sessions.issue("fb-s1", AccountKind.STUDENT).token();
+        parentToken = sessions.issue("fb-p1", AccountKind.PARENT).token();
+        teacherToken = sessions.issue("fb-t1", AccountKind.CLASS_OR_INSTITUTION).token();
         identity.registerOperator("op-fb", "fboperator1", "operator-pass-1");
         operatorToken = sessions.issue("op-fb", AccountKind.OPERATOR).token();
     }
 
-    private String token(String userId, AccountKind kind) {
-        return sessions.issue(userId, kind).token();
+    private static String correction(String position, String expected) {
+        return "{\"targetKind\":\"video\",\"subject\":\"english\",\"unit\":\"U1\",\"lesson\":\"L3\",\"targetId\":\"film-u1\","
+                + position + ",\"kind\":\"correction\",\"wrongTarget\":\"word-3\",\"wrongKind\":\"wrong_answer\","
+                + "\"expected\":\"" + expected + "\",\"category\":\"content_error\"}";
     }
 
     private ResultActions submit(String token, String body) throws Exception {
-        var req = post(FB).with(svc()).contentType(MediaType.APPLICATION_JSON).content(body);
+        var req = svc(post(FB)).contentType(MediaType.APPLICATION_JSON).content(body);
         if (token != null) {
             req = req.header(IdentityController.SESSION_HEADER, token);
         }
         return mvc.perform(req);
     }
 
-    /** 带齐依据的纠错；extra 为追加或覆盖的字段（JSON 片段，以逗号开头）。 */
-    private static String correction(String targetId, String extra) {
-        return "{\"target_kind\":\"video\",\"subject\":\"english\",\"unit\":\"u1\",\"lesson\":\"l3\","
-                + "\"target_id\":\"" + targetId + "\",\"position_sec\":12,\"kind\":\"correction\","
-                + "\"wrong_target\":\"word-3\",\"wrong_kind\":\"wrong_answer\",\"expected\":\"apple\","
-                + "\"category\":\"content_error\",\"scene_id\":\"s1\"" + extra + "}";
-    }
-
-    private JsonNode adminList(String query) throws Exception {
-        String body = mvc.perform(get(ADMIN + query).with(svc()).header("X-Lelexue-Operator-Token", operatorToken))
-                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
-        return JSON.readTree(body).get("items");
-    }
-
-    @Test
-    void roleIsDecidedByServerNotBody() throws Exception {
-        // body 里声称是 teacher 的学生，仍按会话判为 student（多余字段被忽略）
-        submit(token("fb-s1", AccountKind.STUDENT), correction("film-a", ",\"submitter_role\":\"teacher\""))
-                .andExpect(status().isCreated());
-        submit(token("fb-t1", AccountKind.CLASS_OR_INSTITUTION), correction("film-b", ",\"textbook_page\":\"45\""))
-                .andExpect(status().isCreated());
-        submit(token("fb-p1", AccountKind.PARENT), correction("film-c", "")).andExpect(status().isCreated());
-        JsonNode items = adminList("");
-        assertEquals(3, items.size());
-        for (JsonNode it : items) {
-            String film = it.get("target_id").asText();
-            String role = it.get("submitter_role").asText();
-            assertEquals(switch (film) {
-                case "film-a" -> "student";
-                case "film-b" -> "teacher";
-                default -> "parent";
-            }, role);
-            assertFalse(it.has("account_id"));
+    private ResultActions adminGet(String token, String path) throws Exception {
+        var req = svc(get(path));
+        if (token != null) {
+            req = req.header("X-Lelexue-Operator-Token", token);
         }
+        return mvc.perform(req);
+    }
+
+    private ResultActions adminPut(String token, String path, String body) throws Exception {
+        var req = svc(put(path)).contentType(MediaType.APPLICATION_JSON).content(body);
+        if (token != null) {
+            req = req.header("X-Lelexue-Operator-Token", token);
+        }
+        return mvc.perform(req);
+    }
+
+    private long id(ResultActions a) throws Exception {
+        JsonNode n = JSON.readTree(a.andReturn().getResponse().getContentAsString());
+        return n.get("id").asLong();
     }
 
     @Test
-    void operatorSessionCannotSubmitAndNoSessionIs401() throws Exception {
-        submit(operatorToken, correction("film-a", "")).andExpect(status().isForbidden());
-        submit(null, correction("film-a", "")).andExpect(status().isUnauthorized());
+    void studentSubmitsAndRoleIsDecidedByServer() throws Exception {
+        // 请求体里即使塞了身份字段也被忽略：身份只按会话账号类型判定。
+        String body = correction("\"positionSec\":42,\"sceneId\":\"scene-7\"", "apple")
+                .replace("{", "{\"submitterRole\":\"teacher\",");
+        long sid = id(submit(studentToken, body).andExpect(status().isCreated()));
+        adminGet(operatorToken, ADMIN).andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].id").value(sid))
+                .andExpect(jsonPath("$.items[0].submitterRole").value("student"))
+                .andExpect(jsonPath("$.items[0].ageBand").value("小学"))
+                .andExpect(jsonPath("$.items[0].evidenceComplete").value(true));
     }
 
     @Test
-    void nonOperatorGets403OnAdminEndpoints() throws Exception {
-        String student = token("fb-s2", AccountKind.STUDENT);
-        mvc.perform(get(ADMIN).with(svc()).header("X-Lelexue-Operator-Token", student)).andExpect(status().isForbidden());
-        mvc.perform(get(ADMIN).with(svc())).andExpect(status().isForbidden());
-        mvc.perform(get(ADMIN + "/adopted").with(svc()).header("X-Lelexue-Operator-Token", student))
-                .andExpect(status().isForbidden());
-        mvc.perform(put(ADMIN + "/1/decision").with(svc()).header("X-Lelexue-Operator-Token", student)
-                .contentType(MediaType.APPLICATION_JSON).content("{\"decision\":\"rejected\"}"))
-                .andExpect(status().isForbidden());
-        mvc.perform(put(ADMIN + "/1/done").with(svc()).header("X-Lelexue-Operator-Token", student))
-                .andExpect(status().isForbidden());
+    void parentAndTeacherRolesAreJudgedFromSession() throws Exception {
+        submit(parentToken, correction("\"positionSec\":10", "pear")).andExpect(status().isCreated());
+        submit(teacherToken, correction("\"positionSec\":20", "plum").replace("\"kind\"", "\"textbookPage\":\"12\",\"kind\"")
+        ).andExpect(status().isCreated());
+        adminGet(operatorToken, ADMIN + "?submitter_role=teacher").andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(1))
+                .andExpect(jsonPath("$.items[0].submitterRole").value("teacher"))
+                .andExpect(jsonPath("$.items[0].textbookPage").value("12"));
+        adminGet(operatorToken, ADMIN + "?submitter_role=parent").andExpect(jsonPath("$.total").value(1));
     }
 
     @Test
-    void duplicateReturns200AndDoesNotAddRow() throws Exception {
-        String t = token("fb-s3", AccountKind.STUDENT);
-        submit(t, correction("film-a", "")).andExpect(status().isCreated());
-        submit(t, correction("film-a", ",\"text\":\"again\"")).andExpect(status().isOk())
-                .andExpect(jsonPath("$.duplicate").value(true));
-        assertEquals(1, adminList("").size());
-        // 位置不同则不算重复
-        submit(t, correction("film-b", "")).andExpect(status().isCreated());
-        assertEquals(2, adminList("").size());
+    void submitNeedsValidSessionAndOperatorCannotSubmit() throws Exception {
+        String body = correction("\"positionSec\":1", "a");
+        submit(null, body).andExpect(status().isUnauthorized());
+        submit("bogus-token", body).andExpect(status().isUnauthorized());
+        submit(operatorToken, body).andExpect(status().isForbidden());
+    }
+
+    @Test
+    void studentCanBeUnsureButTeacherCannot() throws Exception {
+        submit(studentToken, correction("\"positionSec\":5", "unsure")).andExpect(status().isCreated());
+        adminGet(operatorToken, ADMIN).andExpect(jsonPath("$.items[0].expectedUnsure").value(true))
+                .andExpect(jsonPath("$.items[0].expected").doesNotExist());
+        submit(teacherToken, correction("\"positionSec\":5", "unsure")).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("evidence_missing"));
+    }
+
+    @Test
+    void correctionWithoutEvidenceIsRejected() throws Exception {
+        String noTarget = correction("\"positionSec\":5", "a").replace("\"wrongTarget\":\"word-3\",", "");
+        submit(studentToken, noTarget).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("evidence_missing"));
+        String noExpected = correction("\"positionSec\":5", "a").replace("\"expected\":\"a\",", "");
+        submit(studentToken, noExpected).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("evidence_missing"));
+    }
+
+    @Test
+    void correctionWithoutPositionOrKindIsKeptButNotComplete() throws Exception {
+        submit(studentToken, correction("\"sceneId\":null", "a")).andExpect(status().isCreated());
+        adminGet(operatorToken, ADMIN).andExpect(jsonPath("$.items[0].evidenceComplete").value(false));
+    }
+
+    @Test
+    void ratingNeedsReasonsAndPosition() throws Exception {
+        String base = "{\"targetKind\":\"game\",\"subject\":\"math\",\"targetId\":\"g-add\",\"kind\":\"rating\","
+                + "\"rating\":\"bad\",%s}";
+        submit(studentToken, base.formatted("\"sceneId\":\"q-3\"")).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("evidence_missing"));
+        submit(studentToken, base.formatted("\"reasons\":[\"too_hard\"]")).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("evidence_missing"));
+        long rid = id(submit(studentToken, base.formatted(
+                "\"reasons\":[\"too_hard\"],\"sceneId\":\"q-3\",\"recentOps\":[{\"type\":\"tap\",\"option\":\"2\"}]"))
+                .andExpect(status().isCreated()));
+        adminGet(operatorToken, ADMIN).andExpect(jsonPath("$.items[0].id").value(rid))
+                .andExpect(jsonPath("$.items[0].reasons[0]").value("too_hard"))
+                .andExpect(jsonPath("$.items[0].evidenceComplete").value(true));
+    }
+
+    @Test
+    void personalInformationIsRejected() throws Exception {
+        String phone = correction("\"positionSec\":5", "a").replace("}", ",\"text\":\"call 13812345678\"}");
+        submit(studentToken, phone).andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").value("pii_suspected"));
+        String spaced = correction("\"positionSec\":5", "a").replace("}", ",\"text\":\"138 1234-5678\"}");
+        submit(studentToken, spaced).andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").value("pii_suspected"));
+        String idNo = correction("\"positionSec\":5", "a").replace("}", ",\"text\":\"11010519491231002X\"}");
+        submit(studentToken, idNo).andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").value("pii_suspected"));
+        String longText = correction("\"positionSec\":5", "a").replace("}", ",\"text\":\"" + "字".repeat(201) + "\"}");
+        submit(studentToken, longText).andExpect(status().isBadRequest());
+        assertFalse(FeedbackService.looksLikePii("第 12 页，第 3 题"));
+    }
+
+    @Test
+    void sameAccountSamePositionSameCategoryIsDeduplicated() throws Exception {
+        String body = correction("\"positionSec\":42", "apple");
+        long first = id(submit(studentToken, body).andExpect(status().isCreated()));
+        long again = id(submit(studentToken, body).andExpect(status().isOk()));
+        assertEquals(first, again);
+        submit(parentToken, body).andExpect(status().isCreated());
+        submit(studentToken, correction("\"positionSec\":43", "apple")).andExpect(status().isCreated());
+        adminGet(operatorToken, ADMIN).andExpect(jsonPath("$.total").value(3));
     }
 
     @Test
     void dailyLimitIsTenPerAccount() throws Exception {
-        String t = token("fb-s4", AccountKind.STUDENT);
         for (int i = 0; i < 10; i++) {
-            submit(t, correction("film-" + i, "")).andExpect(status().isCreated());
+            submit(studentToken, correction("\"positionSec\":" + i, "a")).andExpect(status().isCreated());
         }
-        submit(t, correction("film-10", "")).andExpect(status().isTooManyRequests())
-                .andExpect(jsonPath("$.error").value("daily_limit"));
-        // 其他账号不受影响；重复提交也不报超限
-        submit(token("fb-s5", AccountKind.STUDENT), correction("film-0", "")).andExpect(status().isCreated());
-        submit(t, correction("film-0", "")).andExpect(status().isOk());
+        submit(studentToken, correction("\"positionSec\":99", "a")).andExpect(status().isTooManyRequests())
+                .andExpect(jsonPath("$.error").value("rate_limited"));
+        // 重复提交不占额度，也不报超限；其他账号不受影响。
+        submit(studentToken, correction("\"positionSec\":3", "a")).andExpect(status().isOk());
+        submit(parentToken, correction("\"positionSec\":99", "a")).andExpect(status().isCreated());
     }
 
     @Test
-    void phoneAndIdNumbersAreRejected() throws Exception {
-        String t = token("fb-s6", AccountKind.STUDENT);
-        submit(t, correction("film-a", ",\"text\":\"打我电话13812345678\"")).andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.error").value("pii_suspected"));
-        submit(t, correction("film-a", ",\"text\":\"身份证110101199001011234\"")).andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.error").value("pii_suspected"));
-        submit(t, correction("film-a", ",\"textbook_page\":\"13812345678\"")).andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.error").value("pii_suspected"));
-        // 普通数字不误拒
-        submit(t, correction("film-a", ",\"text\":\"第 12 页 3 行\"")).andExpect(status().isCreated());
-        assertEquals(1, adminList("").size());
+    void adminEndpointsRequireOperator() throws Exception {
+        adminGet(null, ADMIN).andExpect(status().isForbidden());
+        adminGet("bogus", ADMIN).andExpect(status().isForbidden());
+        adminGet(studentToken, ADMIN).andExpect(status().isForbidden());
+        adminGet(parentToken, ADMIN + "/adopted").andExpect(status().isForbidden());
+        adminPut(teacherToken, ADMIN + "/1/decision", "{\"decision\":\"rejected\"}").andExpect(status().isForbidden());
+        adminPut(studentToken, ADMIN + "/1/done", "{}").andExpect(status().isForbidden());
     }
 
     @Test
-    void missingEvidenceIs400() throws Exception {
-        String s = token("fb-s7", AccountKind.STUDENT);
-        String t = token("fb-t7", AccountKind.CLASS_OR_INSTITUTION);
-        // 纠错缺错处
-        submit(s, correction("a", "").replace("\"wrong_target\":\"word-3\",", "")).andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.error").value("evidence_missing"));
-        // 纠错缺应该是什么
-        submit(s, correction("a", "").replace("\"expected\":\"apple\",", "")).andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.error").value("evidence_missing"));
-        // 老师选「我不确定」被拒；学生可以
-        String unsure = correction("a", "").replace("\"expected\":\"apple\"", "\"expected\":\"unsure\"");
-        submit(t, unsure).andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").value("evidence_missing"));
-        submit(s, unsure).andExpect(status().isCreated());
-        // 评价缺理由、缺位置
-        String rating = "{\"target_kind\":\"game\",\"subject\":\"math\",\"kind\":\"rating\",\"rating\":\"bad\","
-                + "\"category\":\"not_fun\",\"scene_id\":\"lvl-2\"";
-        submit(s, rating + "}").andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").value("evidence_missing"));
-        submit(s, rating.replace(",\"scene_id\":\"lvl-2\"", "") + ",\"reasons\":[\"too_hard\"]}")
-                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").value("evidence_missing"));
-        submit(s, rating + ",\"reasons\":[\"too_hard\"],\"recent_ops\":[\"tap:1\",\"tap:2\"]}")
-                .andExpect(status().isCreated());
+    void adminViewHasNoAccountAndTeacherContentErrorComesFirst() throws Exception {
+        submit(studentToken, correction("\"positionSec\":1", "a")).andExpect(status().isCreated());
+        long teacherId = id(submit(teacherToken, correction("\"positionSec\":2", "b")).andExpect(status().isCreated()));
+        submit(parentToken, correction("\"sceneId\":null", "c")).andExpect(status().isCreated());
+        String raw = adminGet(operatorToken, ADMIN).andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].id").value(teacherId))
+                .andReturn().getResponse().getContentAsString();
+        assertFalse(raw.contains("fb-s1") || raw.contains("fb-p1") || raw.contains("fb-t1"), "审核接口不得返回账号");
+        assertFalse(raw.toLowerCase().contains("account"), "审核接口不得带 account 字段");
+        JsonNode items = JSON.readTree(raw).get("items");
+        assertTrue(items.get(1).get("evidenceComplete").asBoolean(), "依据齐全排在不齐全前");
+        assertFalse(items.get(2).get("evidenceComplete").asBoolean());
+        adminGet(operatorToken, ADMIN + "?subject=math").andExpect(jsonPath("$.total").value(0));
+        adminGet(operatorToken, ADMIN + "?category=bogus").andExpect(status().isBadRequest());
     }
 
     @Test
-    void evidenceCompleteIsComputedByServer() throws Exception {
-        String s = token("fb-s8", AccountKind.STUDENT);
-        submit(s, correction("full", ",\"evidence_complete\":false")).andExpect(status().isCreated());
-        // 缺 wrong_kind：可提交但依据不齐
-        submit(s, correction("partial", "").replace("\"wrong_kind\":\"wrong_answer\",", ""))
-                .andExpect(status().isCreated());
-        for (JsonNode it : adminList("")) {
-            assertEquals("full".equals(it.get("target_id").asText()), it.get("evidence_complete").asBoolean());
-        }
-    }
-
-    @Test
-    void listOrdersTeacherContentErrorFirstThenCompleteEvidence() throws Exception {
-        String s = token("fb-s9", AccountKind.STUDENT);
-        String t = token("fb-t9", AccountKind.CLASS_OR_INSTITUTION);
-        submit(s, correction("partial", "").replace("\"wrong_kind\":\"wrong_answer\",", "")).andExpect(status().isCreated());
-        submit(s, correction("full", "")).andExpect(status().isCreated());
-        submit(t, correction("teacher-err", "")).andExpect(status().isCreated());
-        JsonNode items = adminList("");
-        assertEquals("teacher-err", items.get(0).get("target_id").asText());
-        assertEquals("full", items.get(1).get("target_id").asText());
-        assertEquals("partial", items.get(2).get("target_id").asText());
-        // 筛选
-        assertEquals(1, adminList("?submitter_role=teacher").size());
-        assertEquals(0, adminList("?subject=math").size());
-        mvc.perform(get(ADMIN + "?status=bogus").with(svc()).header("X-Lelexue-Operator-Token", operatorToken))
+    void decisionFlowAdoptedThenDoneAndExportList() throws Exception {
+        long fid = id(submit(studentToken, correction("\"positionSec\":8", "a")).andExpect(status().isCreated()));
+        String dec = ADMIN + "/" + fid + "/decision";
+        adminPut(operatorToken, dec, "{\"decision\":\"adopted\"}").andExpect(status().isBadRequest());
+        adminPut(operatorToken, dec, "{\"decision\":\"adopted\",\"note\":\"改为 apple\",\"owner\":\"nowhere\"}")
                 .andExpect(status().isBadRequest());
+        adminPut(operatorToken, dec, "{\"decision\":\"bogus\"}").andExpect(status().isBadRequest());
+        adminPut(operatorToken, ADMIN + "/9999/decision", "{\"decision\":\"rejected\"}").andExpect(status().isNotFound());
+        adminPut(operatorToken, dec, "{\"decision\":\"adopted\",\"note\":\"改为 apple\",\"owner\":\"english\"}")
+                .andExpect(status().isOk());
+        adminGet(operatorToken, ADMIN + "/adopted?status=adopted").andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].id").value(fid))
+                .andExpect(jsonPath("$.items[0].owner").value("english"))
+                .andExpect(jsonPath("$.items[0].adoptNote").value("改为 apple"));
+        adminPut(operatorToken, ADMIN + "/" + fid + "/done", "{}").andExpect(status().isOk());
+        adminGet(operatorToken, ADMIN + "/adopted").andExpect(jsonPath("$.items.length()").value(0));
+        adminGet(operatorToken, ADMIN + "/adopted?status=adopted,done").andExpect(jsonPath("$.items[0].status").value("done"));
+        adminPut(operatorToken, dec, "{\"decision\":\"rejected\"}").andExpect(status().isBadRequest());
+        adminPut(operatorToken, ADMIN + "/" + fid + "/done", "{}").andExpect(status().isBadRequest());
+        adminGet(operatorToken, ADMIN + "/adopted?status=new").andExpect(status().isBadRequest());
     }
 
     @Test
-    void unsureIsFlaggedForReviewer() throws Exception {
-        submit(token("fb-s10", AccountKind.STUDENT),
-                correction("a", "").replace("\"expected\":\"apple\"", "\"expected\":\"unsure\""))
-                .andExpect(status().isCreated());
-        assertTrue(adminList("").get(0).get("unsure").asBoolean());
-    }
-
-    @Test
-    void decisionAdoptNeedsNoteAndOwnerThenExportAndDone() throws Exception {
-        String t = token("fb-s11", AccountKind.STUDENT);
-        long id = JSON.readTree(submit(t, correction("a", "")).andExpect(status().isCreated()).andReturn()
-                .getResponse().getContentAsString()).get("id").asLong();
-        String path = ADMIN + "/" + id + "/decision";
-        // 采用缺改法或归属 → 400
-        decide(path, "{\"decision\":\"adopted\",\"owner\":\"english\"}").andExpect(status().isBadRequest());
-        decide(path, "{\"decision\":\"adopted\",\"note\":\"改成 apple\"}").andExpect(status().isBadRequest());
-        decide(path, "{\"decision\":\"maybe\"}").andExpect(status().isBadRequest());
-        decide(ADMIN + "/99999/decision", "{\"decision\":\"rejected\"}").andExpect(status().isNotFound());
-        // 未采用的不能标已处理
-        mvc.perform(put(ADMIN + "/" + id + "/done").with(svc()).header("X-Lelexue-Operator-Token", operatorToken))
-                .andExpect(status().isNotFound());
-        decide(path, "{\"decision\":\"adopted\",\"note\":\"改成 apple\",\"owner\":\"english\"}")
-                .andExpect(status().isOk());
-        JsonNode adopted = JSON.readTree(mvc.perform(get(ADMIN + "/adopted").with(svc())
-                        .header("X-Lelexue-Operator-Token", operatorToken))
-                .andExpect(status().isOk()).andReturn().getResponse()
-                .getContentAsString(java.nio.charset.StandardCharsets.UTF_8)).get("items");
-        assertEquals(1, adopted.size());
-        assertEquals("english", adopted.get(0).get("owner").asText());
-        assertEquals("改成 apple", adopted.get(0).get("adopt_note").asText());
-        assertFalse(adopted.get(0).has("account_id"));
-        mvc.perform(put(ADMIN + "/" + id + "/done").with(svc()).header("X-Lelexue-Operator-Token", operatorToken))
-                .andExpect(status().isOk());
-        assertEquals(0, JSON.readTree(mvc.perform(get(ADMIN + "/adopted").with(svc())
-                        .header("X-Lelexue-Operator-Token", operatorToken)).andReturn().getResponse()
-                .getContentAsString()).get("items").size());
-        assertEquals(1, JSON.readTree(mvc.perform(get(ADMIN + "/adopted?status=done").with(svc())
-                        .header("X-Lelexue-Operator-Token", operatorToken)).andReturn().getResponse()
-                .getContentAsString()).get("items").size());
-        // 已处理后不能再改决定
-        decide(path, "{\"decision\":\"rejected\"}").andExpect(status().isNotFound());
-    }
-
-    private ResultActions decide(String path, String body) throws Exception {
-        return mvc.perform(put(path).with(svc()).header("X-Lelexue-Operator-Token", operatorToken)
-                .contentType(MediaType.APPLICATION_JSON).content(body));
+    void rejectedAndDuplicateAreRemovedAfter90Days() throws Exception {
+        long a = id(submit(studentToken, correction("\"positionSec\":1", "a")).andExpect(status().isCreated()));
+        long b = id(submit(studentToken, correction("\"positionSec\":2", "a")).andExpect(status().isCreated()));
+        adminPut(operatorToken, ADMIN + "/" + a + "/decision", "{\"decision\":\"rejected\"}").andExpect(status().isOk());
+        adminPut(operatorToken, ADMIN + "/" + b + "/decision", "{\"decision\":\"duplicate\"}").andExpect(status().isOk());
+        assertEquals(0, feedback.purgeResolved());
+        new JdbcTemplate(dataSource).update(
+                "UPDATE identity_feedback SET reviewed_at = TIMESTAMPADD(DAY, -91, CURRENT_TIMESTAMP(3)) WHERE id = ?", a);
+        assertEquals(1, feedback.purgeResolved());
+        adminGet(operatorToken, ADMIN).andExpect(jsonPath("$.total").value(1));
     }
 }

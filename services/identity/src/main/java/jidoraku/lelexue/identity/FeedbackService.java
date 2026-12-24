@@ -1,211 +1,265 @@
 package jidoraku.lelexue.identity;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
+import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.sql.Timestamp;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
-import java.util.HexFormat;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
- * 纠错评价（S-72-a，决定 0092，docs/architecture/shared/feedback.md）。
- * 提交人身份由服务端按会话账号类型判定；审核接口返回项不含 account_id。
+ * 纠错评价入口的后端（S-72-a，决定 0092，docs/architecture/shared/feedback.md）。
+ * 提交人身份由服务端按会话账号类型判定，请求体里没有身份字段；审核视图不含 account_id。
  */
 @Service
 public class FeedbackService {
 
+    public static final String RATE_LIMITED = "rate_limited";
     public static final String EVIDENCE_MISSING = "evidence_missing";
     public static final String PII_SUSPECTED = "pii_suspected";
-    public static final String DAILY_LIMIT = "daily_limit";
+    public static final int DAILY_LIMIT = 10;
+    public static final int PAGE_SIZE = 50;
+    public static final int RESOLVED_RETENTION_DAYS = 90;
     public static final String UNSURE = "unsure";
-    static final int DAILY_MAX = 10;
-    static final int PAGE_SIZE = 50;
 
-    private static final Set<String> TARGET_KINDS = Set.of("video", "game");
     private static final Set<String> SUBJECTS = Set.of("english", "math", "chinese", "physics", "chemistry", "shared");
+    private static final Set<String> TARGET_KINDS = Set.of("video", "game");
     private static final Set<String> KINDS = Set.of("correction", "rating");
-    private static final Set<String> WRONG_KINDS =
-            Set.of("wrong_answer", "wrong_char_or_pinyin", "wrong_picture_sound", "unclear", "other");
-    private static final Set<String> CATEGORIES =
-            Set.of("content_error", "picture_sound", "too_hard_easy", "not_fun", "bug", "other");
+    private static final Set<String> WRONG_KINDS = Set.of(
+            "wrong_answer", "wrong_char_or_pinyin", "wrong_picture_sound", "unclear", "other");
+    private static final Set<String> CATEGORIES = Set.of(
+            "content_error", "picture_sound", "too_hard_easy", "not_fun", "bug", "other");
     private static final Set<String> RATINGS = Set.of("good", "ok", "bad");
-    private static final Set<String> STATUSES = Set.of("new", "adopted", "rejected", "duplicate", "done");
     private static final Set<String> DECISIONS = Set.of("adopted", "rejected", "duplicate");
-    private static final Set<String> ROLES = Set.of("teacher", "student", "parent");
-    private static final Pattern TOKEN = Pattern.compile("[A-Za-z0-9_.:-]{1,32}");
-    /** 11 位手机号、18 位证件号形态（前后不紧邻其他数字）。 */
+    private static final Set<String> ADMIN_STATUSES = Set.of("new", "adopted", "rejected", "duplicate", "done");
+    private static final Pattern TOKEN = Pattern.compile("[A-Za-z0-9_.:\\-]{1,64}");
+    private static final Pattern SHORT = Pattern.compile("[A-Za-z0-9_.:\\- ]{1,32}");
+    /** 11 位手机号与 18 位证件号形态（先去掉数字间的空格与横线再查）。 */
     private static final Pattern PHONE = Pattern.compile("(?<!\\d)1\\d{10}(?!\\d)");
-    private static final Pattern ID_CARD = Pattern.compile("(?<!\\d)\\d{17}[0-9Xx](?!\\d)");
+    private static final Pattern ID_NO = Pattern.compile("(?<!\\d)\\d{17}[\\dXx](?!\\d)");
+    private static final Pattern DIGIT_GAP = Pattern.compile("(?<=\\d)[\\s\\-]+(?=\\d)");
 
-    /** 提交内容（字段名同 feedback.md 第 1 节，JSON 用 snake_case）。提交人身份不在其中，由会话决定。 */
-    public record Submission(
-            @JsonProperty("target_kind") String targetKind,
-            String subject, String unit, String lesson,
-            @JsonProperty("target_id") String targetId,
-            @JsonProperty("position_sec") Integer positionSec,
-            String kind,
-            @JsonProperty("wrong_target") String wrongTarget,
-            @JsonProperty("wrong_kind") String wrongKind,
-            String expected,
-            @JsonProperty("textbook_page") String textbookPage,
-            List<String> reasons, String rating,
-            @JsonProperty("scene_id") String sceneId,
-            @JsonProperty("recent_ops") List<String> recentOps,
-            String category, String text,
-            @JsonProperty("app_version") String appVersion) {}
+    public record RecentOp(String type, String option) {}
 
-    public record Receipt(long id, boolean duplicate) {}
+    public record SubmitRequest(
+            String targetKind, String subject, String unit, String lesson, String targetId, Integer positionSec,
+            String kind, String wrongTarget, String wrongKind, String expected, String textbookPage,
+            List<String> reasons, String rating, String sceneId, List<RecentOp> recentOps,
+            String category, String text, String appVersion) {}
+
+    /** 提交结果：duplicate=true 表示同账号同位置同类别已收到，没有新增。 */
+    public record SubmitResult(long id, boolean duplicate) {}
+
+    /** 审核视图：不含账号。 */
+    public record AdminItem(
+            long id, String createdAt, String submitterRole, String ageBand, String targetKind, String subject,
+            String unit, String lesson, String targetId, Integer positionSec, String kind, String wrongTarget,
+            String wrongKind, String expected, boolean expectedUnsure, String textbookPage, List<String> reasons,
+            String rating, String sceneId, String recentOps, boolean evidenceComplete, String category, String text,
+            String appVersion, String status, String adoptNote, String owner, String reviewedAt) {}
+
+    public record AdminPage(List<AdminItem> items, int page, int pageSize, long total) {}
 
     private final DataSource dataSource;
-    private final IdentityService identity;
     private final ObjectMapper json = new ObjectMapper();
 
     @Autowired
-    public FeedbackService(DataSource dataSource, IdentityService identity) {
+    public FeedbackService(DataSource dataSource) {
         this.dataSource = dataSource;
-        this.identity = identity;
     }
 
-    /** 账号类型 → 提交人身份。运营会话不得提交。 */
     static String roleOf(AccountKind kind) {
         return switch (kind) {
-            case CLASS_OR_INSTITUTION -> "teacher";
             case STUDENT -> "student";
             case PARENT -> "parent";
+            case CLASS_OR_INSTITUTION -> "teacher";
             case OPERATOR -> throw new IdentityException(IdentityException.FORBIDDEN, "operator cannot submit feedback");
         };
     }
 
-    public Receipt submit(String accountId, AccountKind kind, Submission s) {
-        String role = roleOf(kind);
+    private static String blankToNull(String s) {
+        return s == null || s.isBlank() ? null : s.trim();
+    }
+
+    private static void requireIn(Set<String> allowed, String v, String field) {
+        if (v == null || !allowed.contains(v)) {
+            throw new IdentityException("invalid " + field);
+        }
+    }
+
+    private static void requireToken(String v, String field, boolean required) {
+        if (v == null) {
+            if (required) {
+                throw new IdentityException(field + " required");
+            }
+            return;
+        }
+        if (!TOKEN.matcher(v).matches()) {
+            throw new IdentityException("invalid " + field);
+        }
+    }
+
+    static boolean looksLikePii(String s) {
         if (s == null) {
+            return false;
+        }
+        String squeezed = DIGIT_GAP.matcher(s).replaceAll("");
+        return PHONE.matcher(squeezed).find() || ID_NO.matcher(squeezed).find();
+    }
+
+    public SubmitResult submit(String accountId, AccountKind accountKind, SubmitRequest r) {
+        String role = roleOf(accountKind);
+        if (r == null) {
             throw new IdentityException("body required");
         }
-        requireIn(s.targetKind(), TARGET_KINDS, "target_kind");
-        requireIn(s.subject(), SUBJECTS, "subject");
-        requireIn(s.kind(), KINDS, "kind");
-        requireIn(s.category(), CATEGORIES, "category");
-        limit(s.unit(), 64, "unit");
-        limit(s.lesson(), 64, "lesson");
-        limit(s.targetId(), 64, "target_id");
-        limit(s.sceneId(), 64, "scene_id");
-        limit(s.wrongTarget(), 64, "wrong_target");
-        limit(s.textbookPage(), 32, "textbook_page");
-        limit(s.appVersion(), 32, "app_version");
-        limit(s.text(), 200, "text");
-        limit(s.expected(), 100, "expected");
-        if (s.positionSec() != null && (s.positionSec() < 0 || s.positionSec() > 86400)) {
-            throw new IdentityException("position_sec out of range");
+        requireIn(TARGET_KINDS, r.targetKind(), "targetKind");
+        requireIn(SUBJECTS, r.subject(), "subject");
+        requireIn(KINDS, r.kind(), "kind");
+        requireToken(r.targetId(), "targetId", true);
+        String unit = blankToNull(r.unit());
+        String lesson = blankToNull(r.lesson());
+        if ((unit != null && !SHORT.matcher(unit).matches()) || (lesson != null && !SHORT.matcher(lesson).matches())) {
+            throw new IdentityException("invalid unit or lesson");
         }
-        if (s.wrongKind() != null && !WRONG_KINDS.contains(s.wrongKind())) {
-            throw new IdentityException("wrong_kind invalid");
+        String wrongTarget = blankToNull(r.wrongTarget());
+        requireToken(wrongTarget, "wrongTarget", false);
+        String sceneId = blankToNull(r.sceneId());
+        requireToken(sceneId, "sceneId", false);
+        String appVersion = blankToNull(r.appVersion());
+        if (appVersion != null && !SHORT.matcher(appVersion).matches()) {
+            throw new IdentityException("invalid appVersion");
         }
-        List<String> reasons = tokens(s.reasons(), 8, "reasons");
-        List<String> ops = tokens(s.recentOps(), 5, "recent_ops");
-        // 先拒个人信息，再看依据
-        for (String free : new String[] {s.text(), s.expected(), s.textbookPage(), s.wrongTarget()}) {
-            if (looksLikePii(free)) {
-                throw new IdentityException(PII_SUSPECTED, "text looks like a phone or id number");
+        if (r.positionSec() != null && (r.positionSec() < 0 || r.positionSec() > 86_400)) {
+            throw new IdentityException("invalid positionSec");
+        }
+        String text = blankToNull(r.text());
+        if (text != null && text.codePointCount(0, text.length()) > 200) {
+            throw new IdentityException("text too long");
+        }
+        String expected = blankToNull(r.expected());
+        if (expected != null && expected.codePointCount(0, expected.length()) > 100) {
+            throw new IdentityException("expected too long");
+        }
+        String page = blankToNull(r.textbookPage());
+        if (page != null && (page.length() > 16 || !"teacher".equals(role))) {
+            throw new IdentityException("invalid textbookPage");
+        }
+        if (looksLikePii(text) || looksLikePii(expected) || looksLikePii(page)) {
+            throw new IdentityException(PII_SUSPECTED, "personal information is not accepted");
+        }
+        List<RecentOp> ops = r.recentOps() == null ? List.of() : r.recentOps();
+        if (ops.size() > 5) {
+            throw new IdentityException("recentOps at most 5");
+        }
+        for (RecentOp op : ops) {
+            if (op == null) {
+                throw new IdentityException("invalid recentOps");
             }
+            requireToken(op.type(), "recentOps.type", true);
+            requireToken(op.option(), "recentOps.option", false);
         }
-        boolean hasPosition = s.positionSec() != null || notBlank(s.sceneId());
+        List<String> reasons = r.reasons() == null ? List.of() : r.reasons();
+        if (reasons.size() > 6) {
+            throw new IdentityException("reasons at most 6");
+        }
+        for (String reason : reasons) {
+            requireToken(reason, "reasons", true);
+        }
+        boolean hasPosition = r.positionSec() != null || sceneId != null;
+        String wrongKind = blankToNull(r.wrongKind());
+        String rating = blankToNull(r.rating());
         boolean complete;
-        if ("correction".equals(s.kind())) {
-            boolean unsure = UNSURE.equals(s.expected());
-            if (!notBlank(s.wrongTarget()) || !notBlank(s.expected()) || (unsure && "teacher".equals(role))) {
-                throw new IdentityException(EVIDENCE_MISSING, "wrong_target and expected required");
+        String category;
+        if ("correction".equals(r.kind())) {
+            if (wrongKind != null) {
+                requireIn(WRONG_KINDS, wrongKind, "wrongKind");
             }
-            complete = notBlank(s.wrongKind()) && hasPosition;
+            if (wrongTarget == null || expected == null) {
+                throw new IdentityException(EVIDENCE_MISSING, "wrongTarget and expected required");
+            }
+            if (UNSURE.equals(expected) && "teacher".equals(role)) {
+                throw new IdentityException(EVIDENCE_MISSING, "teacher must give the expected answer");
+            }
+            complete = wrongKind != null && hasPosition;
+            category = r.category() == null ? "content_error" : r.category();
         } else {
-            if (reasons.isEmpty() || !hasPosition) {
-                throw new IdentityException(EVIDENCE_MISSING, "reasons and position required");
+            if (rating != null) {
+                requireIn(RATINGS, rating, "rating");
             }
-            requireIn(s.rating(), RATINGS, "rating");
+            if (rating == null || reasons.isEmpty() || !hasPosition) {
+                throw new IdentityException(EVIDENCE_MISSING, "rating needs rating, reasons and position");
+            }
             complete = true;
+            category = r.category() == null ? "other" : r.category();
         }
-        String ageBand = null;
-        if (kind == AccountKind.STUDENT) {
-            try {
-                ageBand = identity.getStage(accountId);
-            } catch (IdentityException e) {
-                ageBand = null;
-            }
+        requireIn(CATEGORIES, category, "category");
+        String reasonsText = reasons.isEmpty() ? null : String.join(",", reasons);
+        String opsText;
+        try {
+            opsText = ops.isEmpty() ? null : json.writeValueAsString(ops);
+        } catch (JsonProcessingException e) {
+            throw new IdentityException("invalid recentOps");
         }
-        String key = dedupKey(s);
+
         try (Connection c = dataSource.getConnection()) {
-            try (PreparedStatement ps = c.prepareStatement(
-                    "SELECT id FROM identity_feedback WHERE account_id = ? AND dedup_key = ? ORDER BY id LIMIT 1")) {
-                ps.setString(1, accountId);
-                ps.setString(2, key);
-                try (ResultSet rs = ps.executeQuery()) {
-                    if (rs.next()) {
-                        return new Receipt(rs.getLong(1), true);
-                    }
-                }
+            String ageBand = "student".equals(role) ? ageBandOf(c, accountId) : null;
+            Long existing = findDuplicate(c, accountId, r, sceneId, category);
+            if (existing != null) {
+                return new SubmitResult(existing, true);
+            }
+            if (countToday(c, accountId) >= DAILY_LIMIT) {
+                throw new IdentityException(RATE_LIMITED, "daily feedback limit reached");
             }
             try (PreparedStatement ps = c.prepareStatement(
-                    "SELECT COUNT(*) FROM identity_feedback WHERE account_id = ? AND created_at >= ?")) {
-                ps.setString(1, accountId);
-                ps.setTimestamp(2, Timestamp.valueOf(LocalDate.now().atStartOfDay()));
-                try (ResultSet rs = ps.executeQuery()) {
-                    rs.next();
-                    if (rs.getInt(1) >= DAILY_MAX) {
-                        throw new IdentityException(DAILY_LIMIT, "at most " + DAILY_MAX + " feedbacks per day");
-                    }
-                }
-            }
-            try (PreparedStatement ps = c.prepareStatement(
-                    "INSERT INTO identity_feedback (account_id, dedup_key, submitter_role, age_band, target_kind, subject, "
-                            + "unit, lesson, target_id, position_sec, kind, wrong_target, wrong_kind, expected, textbook_page, "
-                            + "reasons, rating, scene_id, recent_ops, evidence_complete, category, text, app_version) "
-                            + "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                    Statement.RETURN_GENERATED_KEYS)) {
+                    "INSERT INTO identity_feedback (account_id, submitter_role, age_band, target_kind, subject, unit, lesson, "
+                            + "target_id, position_sec, kind, wrong_target, wrong_kind, expected, textbook_page, reasons, rating, "
+                            + "scene_id, recent_ops, evidence_complete, category, text, app_version) "
+                            + "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    java.sql.Statement.RETURN_GENERATED_KEYS)) {
                 int i = 1;
                 ps.setString(i++, accountId);
-                ps.setString(i++, key);
                 ps.setString(i++, role);
                 ps.setString(i++, ageBand);
-                ps.setString(i++, s.targetKind());
-                ps.setString(i++, s.subject());
-                ps.setString(i++, s.unit());
-                ps.setString(i++, s.lesson());
-                ps.setString(i++, s.targetId());
-                ps.setObject(i++, s.positionSec(), java.sql.Types.INTEGER);
-                ps.setString(i++, s.kind());
-                ps.setString(i++, s.wrongTarget());
-                ps.setString(i++, s.wrongKind());
-                ps.setString(i++, s.expected());
-                ps.setString(i++, s.textbookPage());
-                ps.setString(i++, reasons.isEmpty() ? null : toJson(reasons));
-                ps.setString(i++, "rating".equals(s.kind()) ? s.rating() : null);
-                ps.setString(i++, s.sceneId());
-                ps.setString(i++, ops.isEmpty() ? null : toJson(ops));
+                ps.setString(i++, r.targetKind());
+                ps.setString(i++, r.subject());
+                ps.setString(i++, unit);
+                ps.setString(i++, lesson);
+                ps.setString(i++, r.targetId());
+                if (r.positionSec() == null) {
+                    ps.setNull(i++, java.sql.Types.INTEGER);
+                } else {
+                    ps.setInt(i++, r.positionSec());
+                }
+                ps.setString(i++, r.kind());
+                ps.setString(i++, wrongTarget);
+                ps.setString(i++, wrongKind);
+                ps.setString(i++, expected);
+                ps.setString(i++, page);
+                ps.setString(i++, reasonsText);
+                ps.setString(i++, rating);
+                ps.setString(i++, sceneId);
+                ps.setString(i++, opsText);
                 ps.setBoolean(i++, complete);
-                ps.setString(i++, s.category());
-                ps.setString(i++, s.text());
-                ps.setString(i, s.appVersion());
+                ps.setString(i++, category);
+                ps.setString(i++, text);
+                ps.setString(i, appVersion);
                 ps.executeUpdate();
-                try (ResultSet rs = ps.getGeneratedKeys()) {
-                    rs.next();
-                    return new Receipt(rs.getLong(1), false);
+                try (ResultSet keys = ps.getGeneratedKeys()) {
+                    keys.next();
+                    return new SubmitResult(keys.getLong(1), false);
                 }
             }
         } catch (SQLException e) {
@@ -213,142 +267,60 @@ public class FeedbackService {
         }
     }
 
-    /** 审核列表：不含 account_id。排序：老师内容错误 > 依据齐全 > 其他，同级按时间倒序。 */
-    public Map<String, Object> list(AccountKind kind, String status, String subject, String category,
-                                    String submitterRole, int page) {
-        requireOperator(kind);
-        if (status != null) requireIn(status, STATUSES, "status");
-        if (subject != null) requireIn(subject, SUBJECTS, "subject");
-        if (category != null) requireIn(category, CATEGORIES, "category");
-        if (submitterRole != null) requireIn(submitterRole, ROLES, "submitter_role");
-        if (page < 1) throw new IdentityException("page must be >= 1");
-        StringBuilder where = new StringBuilder(" WHERE 1=1");
-        List<String> args = new ArrayList<>();
-        addFilter(where, args, "status", status);
-        addFilter(where, args, "subject", subject);
-        addFilter(where, args, "category", category);
-        addFilter(where, args, "submitter_role", submitterRole);
-        String order = " ORDER BY CASE WHEN submitter_role = 'teacher' AND category = 'content_error' THEN 0 "
-                + "WHEN evidence_complete THEN 1 ELSE 2 END, created_at DESC, id DESC";
-        return query(where.toString(), args, order, (page - 1) * PAGE_SIZE, PAGE_SIZE, page);
-    }
-
-    /** 已采用清单（导出脚本用）：status 只许 adopted 或 done，默认 adopted。 */
-    public Map<String, Object> adopted(AccountKind kind, String status) {
-        requireOperator(kind);
-        String st = status == null ? "adopted" : status;
-        if (!st.equals("adopted") && !st.equals("done")) {
-            throw new IdentityException("status must be adopted or done");
-        }
-        return query(" WHERE status = ?", List.of(st), " ORDER BY id", 0, 100000, 1);
-    }
-
-    public void decide(String operatorId, AccountKind kind, long id, String decision, String note, String owner) {
-        requireOperator(kind);
-        requireIn(decision, DECISIONS, "decision");
-        limit(note, 500, "note");
-        if (looksLikePii(note)) {
-            throw new IdentityException(PII_SUSPECTED, "note looks like a phone or id number");
-        }
-        String ownerValue = owner;
-        if ("adopted".equals(decision)) {
-            if (!notBlank(note) || !notBlank(owner)) {
-                throw new IdentityException("note and owner required when adopted");
-            }
-            requireIn(owner, SUBJECTS, "owner");
-        } else {
-            ownerValue = null;
-        }
-        try (Connection c = dataSource.getConnection();
-             PreparedStatement ps = c.prepareStatement(
-                     "UPDATE identity_feedback SET status = ?, adopt_note = ?, owner = ?, reviewed_by = ?, "
-                             + "reviewed_at = CURRENT_TIMESTAMP(3) WHERE id = ? AND status <> 'done'")) {
-            ps.setString(1, decision);
-            ps.setString(2, note);
-            ps.setString(3, ownerValue);
-            ps.setString(4, operatorId);
-            ps.setLong(5, id);
-            if (ps.executeUpdate() == 0) {
-                throw new IdentityException(IdentityException.NOT_FOUND, "feedback not found or already done");
-            }
-        } catch (SQLException e) {
-            throw new IdentityException("decide feedback failed: " + e.getMessage());
-        }
-    }
-
-    public void done(String operatorId, AccountKind kind, long id) {
-        requireOperator(kind);
-        try (Connection c = dataSource.getConnection();
-             PreparedStatement ps = c.prepareStatement(
-                     "UPDATE identity_feedback SET status = 'done', reviewed_by = ?, reviewed_at = CURRENT_TIMESTAMP(3) "
-                             + "WHERE id = ? AND status = 'adopted'")) {
-            ps.setString(1, operatorId);
-            ps.setLong(2, id);
-            if (ps.executeUpdate() == 0) {
-                throw new IdentityException(IdentityException.NOT_FOUND, "no adopted feedback with this id");
-            }
-        } catch (SQLException e) {
-            throw new IdentityException("mark done failed: " + e.getMessage());
-        }
-    }
-
-    // ---- 内部 ----
-
-    private Map<String, Object> query(String where, List<String> args, String order, int offset, int size, int page) {
-        String sql = "SELECT id, created_at, submitter_role, age_band, target_kind, subject, unit, lesson, target_id, "
-                + "position_sec, kind, wrong_target, wrong_kind, expected, textbook_page, reasons, rating, scene_id, "
-                + "recent_ops, evidence_complete, category, text, app_version, status, adopt_note, owner "
-                + "FROM identity_feedback" + where + order + " LIMIT ? OFFSET ?";
-        List<Map<String, Object>> items = new ArrayList<>();
-        try (Connection c = dataSource.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
-            int i = 1;
-            for (String a : args) ps.setString(i++, a);
-            ps.setInt(i++, size);
-            ps.setInt(i, offset);
+    private static String ageBandOf(Connection c, String studentId) throws SQLException {
+        try (PreparedStatement ps = c.prepareStatement("SELECT stage FROM identity_account WHERE user_id = ?")) {
+            ps.setString(1, studentId);
             try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    Map<String, Object> m = new LinkedHashMap<>();
-                    m.put("id", rs.getLong("id"));
-                    m.put("created_at", String.valueOf(rs.getTimestamp("created_at").toInstant()));
-                    for (String col : new String[] {"submitter_role", "age_band", "target_kind", "subject", "unit",
-                            "lesson", "target_id"}) {
-                        m.put(col, rs.getString(col));
-                    }
-                    int sec = rs.getInt("position_sec");
-                    m.put("position_sec", rs.wasNull() ? null : sec);
-                    for (String col : new String[] {"kind", "wrong_target", "wrong_kind", "expected", "textbook_page"}) {
-                        m.put(col, rs.getString(col));
-                    }
-                    m.put("reasons", fromJson(rs.getString("reasons")));
-                    m.put("rating", rs.getString("rating"));
-                    m.put("scene_id", rs.getString("scene_id"));
-                    m.put("recent_ops", fromJson(rs.getString("recent_ops")));
-                    m.put("evidence_complete", rs.getBoolean("evidence_complete"));
-                    for (String col : new String[] {"category", "text", "app_version", "status", "adopt_note", "owner"}) {
-                        m.put(col, rs.getString(col));
-                    }
-                    m.put("unsure", UNSURE.equals(rs.getString("expected")));
-                    items.add(m);
+                if (!rs.next()) {
+                    return null;
                 }
+                String stage = rs.getString(1);
+                if (stage == null) {
+                    return null;
+                }
+                return "primary".equals(stage) ? "小学" : "初中";
             }
-        } catch (SQLException e) {
-            throw new IdentityException("list feedback failed: " + e.getMessage());
-        }
-        Map<String, Object> out = new LinkedHashMap<>();
-        out.put("items", items);
-        out.put("page", page);
-        return out;
-    }
-
-    private static void addFilter(StringBuilder where, List<String> args, String col, String value) {
-        if (value != null) {
-            where.append(" AND ").append(col).append(" = ?");
-            args.add(value);
         }
     }
 
-    private static boolean looksLikePii(String s) {
-        return s != null && (PHONE.matcher(s).find() || ID_CARD.matcher(s).find());
+    /** 同账号、同目标、同位置（片内秒数与画面标识）、同类别视为同一条。 */
+    private static Long findDuplicate(Connection c, String accountId, SubmitRequest r, String sceneId, String category)
+            throws SQLException {
+        try (PreparedStatement ps = c.prepareStatement(
+                "SELECT id FROM identity_feedback WHERE account_id = ? AND target_kind = ? AND subject = ? AND target_id = ? "
+                        + "AND category = ? AND kind = ? AND (position_sec <=> ?) AND (scene_id <=> ?) "
+                        + "AND (unit <=> ?) AND (lesson <=> ?) ORDER BY id LIMIT 1")) {
+            ps.setString(1, accountId);
+            ps.setString(2, r.targetKind());
+            ps.setString(3, r.subject());
+            ps.setString(4, r.targetId());
+            ps.setString(5, category);
+            ps.setString(6, r.kind());
+            if (r.positionSec() == null) {
+                ps.setNull(7, java.sql.Types.INTEGER);
+            } else {
+                ps.setInt(7, r.positionSec());
+            }
+            ps.setString(8, sceneId);
+            ps.setString(9, blankToNull(r.unit()));
+            ps.setString(10, blankToNull(r.lesson()));
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getLong(1) : null;
+            }
+        }
+    }
+
+    private static long countToday(Connection c, String accountId) throws SQLException {
+        Instant start = LocalDate.now(ZoneOffset.UTC).atStartOfDay().toInstant(ZoneOffset.UTC);
+        try (PreparedStatement ps = c.prepareStatement(
+                "SELECT COUNT(*) FROM identity_feedback WHERE account_id = ? AND created_at >= ?")) {
+            ps.setString(1, accountId);
+            ps.setTimestamp(2, Timestamp.from(start));
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getLong(1);
+            }
+        }
     }
 
     private static void requireOperator(AccountKind kind) {
@@ -357,63 +329,195 @@ public class FeedbackService {
         }
     }
 
-    private static void requireIn(String value, Set<String> allowed, String name) {
-        if (value == null || !allowed.contains(value)) {
-            throw new IdentityException(name + " invalid");
+    private static final String ORDER =
+            " ORDER BY (CASE WHEN submitter_role = 'teacher' AND category = 'content_error' THEN 0 ELSE 1 END), "
+                    + "(CASE WHEN evidence_complete THEN 0 ELSE 1 END), created_at DESC, id DESC";
+
+    /** 审核列表：老师内容错误 > 依据齐全 > 其他，同级按时间倒序。 */
+    public AdminPage list(AccountKind kind, String status, String subject, String category, String submitterRole, int page) {
+        requireOperator(kind);
+        if (status != null) {
+            requireIn(ADMIN_STATUSES, status, "status");
+        }
+        if (subject != null) {
+            requireIn(SUBJECTS, subject, "subject");
+        }
+        if (category != null) {
+            requireIn(CATEGORIES, category, "category");
+        }
+        if (submitterRole != null) {
+            requireIn(Set.of("teacher", "student", "parent"), submitterRole, "submitter_role");
+        }
+        int p = Math.max(page, 1);
+        List<String> where = new ArrayList<>();
+        List<String> args = new ArrayList<>();
+        addFilter(where, args, "status", status);
+        addFilter(where, args, "subject", subject);
+        addFilter(where, args, "category", category);
+        addFilter(where, args, "submitter_role", submitterRole);
+        String clause = where.isEmpty() ? "" : " WHERE " + String.join(" AND ", where);
+        try (Connection c = dataSource.getConnection()) {
+            purgeResolved(c);
+            long total;
+            try (PreparedStatement ps = c.prepareStatement("SELECT COUNT(*) FROM identity_feedback" + clause)) {
+                bind(ps, args);
+                try (ResultSet rs = ps.executeQuery()) {
+                    rs.next();
+                    total = rs.getLong(1);
+                }
+            }
+            List<AdminItem> items = new ArrayList<>();
+            try (PreparedStatement ps = c.prepareStatement(
+                    "SELECT * FROM identity_feedback" + clause + ORDER + " LIMIT " + PAGE_SIZE
+                            + " OFFSET " + (long) (p - 1) * PAGE_SIZE)) {
+                bind(ps, args);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        items.add(toItem(rs));
+                    }
+                }
+            }
+            return new AdminPage(items, p, PAGE_SIZE, total);
+        } catch (SQLException e) {
+            throw new IdentityException("list feedback failed: " + e.getMessage());
         }
     }
 
-    private static void limit(String value, int max, String name) {
-        if (value != null && value.length() > max) {
-            throw new IdentityException(name + " too long");
+    /** 供导出脚本：按状态（可逗号分隔，仅 adopted/done）取清单，按编号升序。 */
+    public List<AdminItem> adopted(AccountKind kind, String statuses) {
+        requireOperator(kind);
+        List<String> wanted = new ArrayList<>();
+        for (String s : (statuses == null || statuses.isBlank() ? "adopted" : statuses).split(",")) {
+            String t = s.trim();
+            if (!t.equals("adopted") && !t.equals("done")) {
+                throw new IdentityException("invalid status");
+            }
+            wanted.add(t);
+        }
+        String marks = String.join(",", wanted.stream().map(w -> "?").toList());
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT * FROM identity_feedback WHERE status IN (" + marks + ") ORDER BY id")) {
+            bind(ps, wanted);
+            List<AdminItem> items = new ArrayList<>();
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    items.add(toItem(rs));
+                }
+            }
+            return items;
+        } catch (SQLException e) {
+            throw new IdentityException("list adopted failed: " + e.getMessage());
         }
     }
 
-    private static boolean notBlank(String s) {
-        return s != null && !s.isBlank();
+    public void decide(AccountKind kind, String operatorId, long id, String decision, String note, String owner) {
+        requireOperator(kind);
+        requireIn(DECISIONS, decision, "decision");
+        String n = blankToNull(note);
+        String o = blankToNull(owner);
+        if ("adopted".equals(decision)) {
+            if (n == null || o == null) {
+                throw new IdentityException("adopted needs note and owner");
+            }
+            requireIn(SUBJECTS, o, "owner");
+        } else {
+            o = null;
+        }
+        if (n != null && n.codePointCount(0, n.length()) > 200) {
+            throw new IdentityException("note too long");
+        }
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "UPDATE identity_feedback SET status = ?, adopt_note = ?, owner = ?, reviewed_by = ?, "
+                             + "reviewed_at = CURRENT_TIMESTAMP(3) WHERE id = ? AND status <> 'done'")) {
+            ps.setString(1, decision);
+            ps.setString(2, n);
+            ps.setString(3, o);
+            ps.setString(4, operatorId);
+            ps.setLong(5, id);
+            if (ps.executeUpdate() == 0) {
+                requireExists(c, id);
+                throw new IdentityException("feedback already done");
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("decide feedback failed: " + e.getMessage());
+        }
     }
 
-    private static List<String> tokens(List<String> in, int max, String name) {
-        if (in == null) return List.of();
-        if (in.size() > max) {
-            throw new IdentityException(name + " too many");
+    public void markDone(AccountKind kind, String operatorId, long id) {
+        requireOperator(kind);
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "UPDATE identity_feedback SET status = 'done', reviewed_by = ?, reviewed_at = CURRENT_TIMESTAMP(3) "
+                             + "WHERE id = ? AND status = 'adopted'")) {
+            ps.setString(1, operatorId);
+            ps.setLong(2, id);
+            if (ps.executeUpdate() == 0) {
+                requireExists(c, id);
+                throw new IdentityException("only adopted feedback can be marked done");
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("mark done failed: " + e.getMessage());
         }
-        for (String t : in) {
-            if (t == null || !TOKEN.matcher(t).matches()) {
-                throw new IdentityException(name + " invalid");
+    }
+
+    private static void requireExists(Connection c, long id) throws SQLException {
+        try (PreparedStatement ps = c.prepareStatement("SELECT 1 FROM identity_feedback WHERE id = ?")) {
+            ps.setLong(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    throw new IdentityException(IdentityException.NOT_FOUND, "feedback not found");
+                }
             }
         }
-        return in;
     }
 
-    private static String dedupKey(Submission s) {
-        String raw = String.join("\u001f", nz(s.targetKind()), nz(s.subject()), nz(s.unit()), nz(s.lesson()),
-                nz(s.targetId()), String.valueOf(s.positionSec()), nz(s.sceneId()), nz(s.kind()), nz(s.category()));
-        try {
-            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw.getBytes(StandardCharsets.UTF_8)));
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException(e);
+    /** rejected/duplicate 满 90 天清理（feedback.md §1）。 */
+    int purgeResolved() {
+        try (Connection c = dataSource.getConnection()) {
+            return purgeResolved(c);
+        } catch (SQLException e) {
+            throw new IdentityException("purge feedback failed: " + e.getMessage());
         }
     }
 
-    private static String nz(String s) {
-        return s == null ? "" : s;
-    }
-
-    private String toJson(Object o) {
-        try {
-            return json.writeValueAsString(o);
-        } catch (JsonProcessingException e) {
-            throw new IdentityException("json failed");
+    private static int purgeResolved(Connection c) throws SQLException {
+        try (PreparedStatement ps = c.prepareStatement(
+                "DELETE FROM identity_feedback WHERE status IN ('rejected','duplicate') AND reviewed_at < ?")) {
+            ps.setTimestamp(1, Timestamp.from(Instant.now().minus(RESOLVED_RETENTION_DAYS, ChronoUnit.DAYS)));
+            return ps.executeUpdate();
         }
     }
 
-    private List<String> fromJson(String s) {
-        if (s == null) return List.of();
-        try {
-            return json.readValue(s, json.getTypeFactory().constructCollectionType(List.class, String.class));
-        } catch (JsonProcessingException e) {
-            return List.of();
+    private static void addFilter(List<String> where, List<String> args, String column, String value) {
+        if (value != null && !value.isBlank()) {
+            where.add(column + " = ?");
+            args.add(value);
         }
+    }
+
+    private static void bind(PreparedStatement ps, List<String> args) throws SQLException {
+        for (int i = 0; i < args.size(); i++) {
+            ps.setString(i + 1, args.get(i));
+        }
+    }
+
+    private static AdminItem toItem(ResultSet rs) throws SQLException {
+        String reasons = rs.getString("reasons");
+        String expected = rs.getString("expected");
+        int pos = rs.getInt("position_sec");
+        Integer position = rs.wasNull() ? null : pos;
+        Timestamp reviewed = rs.getTimestamp("reviewed_at");
+        return new AdminItem(
+                rs.getLong("id"), rs.getTimestamp("created_at").toInstant().toString(),
+                rs.getString("submitter_role"), rs.getString("age_band"), rs.getString("target_kind"),
+                rs.getString("subject"), rs.getString("unit"), rs.getString("lesson"), rs.getString("target_id"),
+                position, rs.getString("kind"), rs.getString("wrong_target"), rs.getString("wrong_kind"),
+                UNSURE.equals(expected) ? null : expected, UNSURE.equals(expected), rs.getString("textbook_page"),
+                reasons == null ? List.of() : List.of(reasons.split(",")), rs.getString("rating"),
+                rs.getString("scene_id"), rs.getString("recent_ops"), rs.getBoolean("evidence_complete"),
+                rs.getString("category"), rs.getString("text"), rs.getString("app_version"), rs.getString("status"),
+                rs.getString("adopt_note"), rs.getString("owner"), reviewed == null ? null : reviewed.toInstant().toString());
     }
 }
