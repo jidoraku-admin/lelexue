@@ -9,6 +9,7 @@ import 'package:shared/widgets/widgets.dart'
 
 import '../domain/crossword_session.dart';
 import '../feedback_entry.dart';
+import 'tap_guide.dart';
 
 class CrosswordPage extends StatefulWidget {
   const CrosswordPage({
@@ -32,6 +33,7 @@ class _CrosswordPageState extends State<CrosswordPage> {
   int _round = 0;
   late CrosswordSession? _s = _make();
   bool _bounce = false;
+  bool _guide = true;
 
   CrosswordSession? _make() {
     final p = pickCrossPair(widget.words, _round);
@@ -41,6 +43,7 @@ class _CrosswordPageState extends State<CrosswordPage> {
   void _tap(int b) {
     final s = _s!;
     setState(() {
+      _guide = false;
       final o = s.tapBank(b);
       _bounce = o == CrossOutcome.bounced;
       if (o == CrossOutcome.filled && s.isDone) widget.onComplete?.call();
@@ -151,6 +154,7 @@ class _CrosswordPageState extends State<CrosswordPage> {
             textAlign: TextAlign.center,
             style: TextStyle(color: LxColors.textSecondary),
           ),
+          if (_guide) const TapGuide(label: '点一下下面的字'),
           const SizedBox(height: 12),
           Center(
             child: SizedBox(

@@ -9,6 +9,7 @@ import 'package:shared/widgets/widgets.dart'
 
 import '../domain/fragment_word_session.dart';
 import '../feedback_entry.dart';
+import 'tap_guide.dart';
 
 class FragmentWordPage extends StatefulWidget {
   const FragmentWordPage({
@@ -33,6 +34,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
   int _round = 0;
   late FragmentWordSession _s = _make();
   bool _bounce = false;
+  bool _guide = true;
 
   FragmentWordSession _make() => FragmentWordSession(
     pickFragmentWords(widget.words, _round),
@@ -41,6 +43,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
 
   void _tap(int i) {
     setState(() {
+      _guide = false;
       final o = _s.tap(i);
       _bounce = o == FragmentOutcome.bounced;
       if (o == FragmentOutcome.struck && _s.isDone) widget.onComplete?.call();
@@ -132,6 +135,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
             textAlign: TextAlign.center,
             style: TextStyle(color: LxColors.textSecondary),
           ),
+          if (_guide) const TapGuide(label: '点一下碎片'),
           const SizedBox(height: 12),
           LxCard(
             child: Wrap(
