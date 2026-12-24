@@ -1081,6 +1081,11 @@ final Map<String, Widget Function()> _pageRegistry = {
     't2_light',
     (c, f) => T2LightPathPage(check: c, onCheckPassed: f),
   ),
+  // PH-IN-81：第二章第 1 节（声音的产生与传播）的练落在调音台「调大振幅，声音变响」场景。
+  't1_pitch_console_vibration': () => _CheckedGame(
+    'pitch_console',
+    (c, f) => PitchConsolePage(check: c, onCheckPassed: f, sceneId: 'l1'),
+  ),
   // PH-IN-73：第四章第 2、3 课的练直接落在光路台对应场景（反射→转镜引光，平面镜→摆蜡烛对准像）。
   't2_light_reflect': () => _CheckedGame(
     't2_light',
