@@ -58,7 +58,9 @@ void main() {
     expect(find.byKey(const Key('lesson-step-observe')), findsNothing);
   });
 
-  testWidgets('课页只列该课有题的步骤：第 1 单元第 1 课有基础、应用，无方块搭建与找被挡方块（MA-69）', (tester) async {
+  testWidgets('课页只列该课有题的步骤：第 1 单元第 1 课有基础、应用，无方块搭建与找被挡方块（MA-69）', (
+    tester,
+  ) async {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
     await _openUnit(tester, 1);
@@ -130,10 +132,7 @@ void main() {
     await MathProgressRepository(storage, userId: user).save(
       const MathProgress(
         xp: 60,
-        awarded: {
-          'math.g3.v1.u01.k001|1',
-          'math.g3.v1.u01.k001|2',
-        },
+        awarded: {'math.g3.v1.u01.k001|1', 'math.g3.v1.u01.k001|2'},
       ).toLedger(),
     );
     await tester.pumpWidget(_app(storage: storage));

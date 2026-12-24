@@ -17,7 +17,10 @@ void main() {
           .readAsStringSync(),
     );
     final spec = unitSpecFor(4)!;
-    expect(spec.applyDataFile, 'assets/pep/g3a/data/math-g3-unit04-apply-items.json');
+    expect(
+      spec.applyDataFile,
+      'assets/pep/g3a/data/math-g3-unit04-apply-items.json',
+    );
     expect(spec.allowedGames, contains('apply_choice'));
     final parsed = parseUnit01Items(asset, allowedGames: spec.allowedGames);
     expect(parsed, hasLength(78));
@@ -46,7 +49,14 @@ void main() {
     }
     expect(perKp.length, 12);
     for (final e in perKp.entries) {
-      expect(e.value, e.key.endsWith('k009') ? 8 : e.key.endsWith('k012') ? 10 : 6);
+      expect(
+        e.value,
+        e.key.endsWith('k009')
+            ? 8
+            : e.key.endsWith('k012')
+            ? 10
+            : 6,
+      );
     }
   });
 }

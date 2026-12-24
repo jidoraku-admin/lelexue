@@ -59,9 +59,7 @@ class MathCatalog {
   final String? subjectArt;
 
   /// 换上概念动画与搭建题（加载器读完附属文件后调用）。
-  MathCatalog withData({
-    List<UnitConcept>? concepts,
-  }) => MathCatalog(
+  MathCatalog withData({List<UnitConcept>? concepts}) => MathCatalog(
     edition: edition,
     volume: volume,
     kpPrefix: kpPrefix,

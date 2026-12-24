@@ -17,7 +17,10 @@ void main() {
           .readAsStringSync(),
     );
     final spec = unitSpecFor(1)!;
-    expect(spec.applyDataFile, 'assets/pep/g3a/data/math-g3-unit01-apply-items.json');
+    expect(
+      spec.applyDataFile,
+      'assets/pep/g3a/data/math-g3-unit01-apply-items.json',
+    );
     expect(spec.allowedGames, contains('apply_choice'));
     final parsed = parseUnit01Items(asset, allowedGames: spec.allowedGames);
     expect(parsed, hasLength(24));

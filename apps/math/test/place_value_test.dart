@@ -37,7 +37,8 @@ void main() {
   late List<PlaceValueItem> items;
   setUpAll(() {
     items = parsePlaceValueItems(
-      File('assets/pep/g3a/data/math-g3-unit04-place-value-items.json').readAsStringSync(),
+      File('assets/pep/g3a/data/math-g3-unit04-place-value-items.json')
+          .readAsStringSync(),
     );
   });
 

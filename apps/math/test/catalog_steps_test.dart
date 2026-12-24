@@ -46,7 +46,12 @@ void main() {
 
   test('目录里没有声明的步骤、挑战与开岛动画，单元就没有', () {
     final u7 = catalog.units.firstWhere((u) => u.unitNo == 7);
-    expect(u7.stepFiles.keys, ['pairing', 'tilePlace', 'lineClear', 'sumPick']); // MA-72 搭配树、MA-104 方块拼放、MA-105 凑数框选
+    expect(u7.stepFiles.keys, [
+      'pairing',
+      'tilePlace',
+      'lineClear',
+      'sumPick',
+    ]); // MA-72 搭配树、MA-104 方块拼放、MA-105 凑数框选
     expect(u7.hasChallenge, isFalse);
     expect(u7.intro, isNull);
     expect(u7.viewpointConcepts, isFalse);
@@ -72,7 +77,15 @@ void main() {
     expect(having('pairing'), {7}); // MA-72：搭配树接入第 7 单元
     expect(having('placeValue'), {4});
     expect(having('sumPick'), {2, 3, 4, 6, 7}); // MA-105
-    expect(having('tilePlace'), {4, 6, 7}); // MA-104：第 4 单元乘法面积模型、第 6 单元分数、第 7 单元面积
-    expect(having('lineClear'), {4, 6, 7}); // MA-104：第 4 单元凑十、第 6 单元分数、第 7 单元分数复习
+    expect(having('tilePlace'), {
+      4,
+      6,
+      7,
+    }); // MA-104：第 4 单元乘法面积模型、第 6 单元分数、第 7 单元面积
+    expect(having('lineClear'), {
+      4,
+      6,
+      7,
+    }); // MA-104：第 4 单元凑十、第 6 单元分数、第 7 单元分数复习
   });
 }

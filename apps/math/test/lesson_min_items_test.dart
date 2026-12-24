@@ -61,7 +61,9 @@ void main() {
   }
 
   test('第 3 单元条块搭长度：长度换算与选单位一课（k003–k005）补到每点 ≥1，课合计 ≥3', () {
-    final counts = _countByKp('assets/pep/g3a/data/math-g3-unit03-build-items.json');
+    final counts = _countByKp(
+      'assets/pep/g3a/data/math-g3-unit03-build-items.json',
+    );
     for (final k in [3, 4, 5]) {
       expect(counts[_kp(3, k)] ?? 0, greaterThanOrEqualTo(1), reason: 'k$k');
     }
@@ -76,9 +78,13 @@ void main() {
   });
 
   test('第 5 单元第 3 课角卡拼搭（k005）与第 6 单元第 4 课分块拼分数（k006、k007）各 ≥3 题', () {
-    final u5 = _countByKp('assets/pep/g3a/data/math-g3-unit05-build-items.json');
+    final u5 = _countByKp(
+      'assets/pep/g3a/data/math-g3-unit05-build-items.json',
+    );
     expect(u5[_kp(5, 5)] ?? 0, greaterThanOrEqualTo(3));
-    final u6 = _countByKp('assets/pep/g3a/data/math-g3-unit06-build-items.json');
+    final u6 = _countByKp(
+      'assets/pep/g3a/data/math-g3-unit06-build-items.json',
+    );
     expect(
       (u6[_kp(6, 6)] ?? 0) + (u6[_kp(6, 7)] ?? 0),
       greaterThanOrEqualTo(3),
@@ -86,9 +92,15 @@ void main() {
   });
 
   test('新增第 3 单元 k011（曹冲称象）观察选择与应用题各 6 题，并录入知识点清单', () {
-    expect(_countByKp('assets/pep/g3a/data/math-g3-unit03-items.json')[_kp(3, 11)], 6);
     expect(
-      _countByKp('assets/pep/g3a/data/math-g3-unit03-apply-items.json')[_kp(3, 11)],
+      _countByKp('assets/pep/g3a/data/math-g3-unit03-items.json')[_kp(3, 11)],
+      6,
+    );
+    expect(
+      _countByKp('assets/pep/g3a/data/math-g3-unit03-apply-items.json')[_kp(
+        3,
+        11,
+      )],
       6,
     );
     final kps = File('../../docs/data/math-g3-unit03-knowledge-points.json')

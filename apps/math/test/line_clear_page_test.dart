@@ -84,8 +84,9 @@ void main() {
 
   testWidgets('关掉特效开关后消行不出现淡出', (tester) async {
     // 本机已存「关」：页面启动时 load() 读回，开关为关（持久化生效）。
-    SharedPreferences.setMockInitialValues(
-        {'lx_math_line_clear_effects': false});
+    SharedPreferences.setMockInitialValues({
+      'lx_math_line_clear_effects': false,
+    });
     LineClearEffects.enabled.value = true;
     addTearDown(() => LineClearEffects.enabled.value = true);
     await tester.pumpWidget(

@@ -40,7 +40,9 @@ void main() {
     testWidgets('算式拆解台 ${width.toInt()} 宽：玩到结算页并显示结果', (t) async {
       setView(t);
       await t.pumpWidget(
-        MaterialApp(home: Scaffold(body: ExprPracticePage(items: [expr]))),
+        MaterialApp(
+          home: Scaffold(body: ExprPracticePage(items: [expr])),
+        ),
       );
       final p = expr.parens;
       if (expr.askParens && p != null) {
@@ -56,7 +58,9 @@ void main() {
     testWidgets('数位竖式 ${width.toInt()} 宽：玩到结算页并显示结果', (t) async {
       setView(t);
       await t.pumpWidget(
-        MaterialApp(home: Scaffold(body: PlaceValuePracticePage(items: [pv]))),
+        MaterialApp(
+          home: Scaffold(body: PlaceValuePracticePage(items: [pv])),
+        ),
       );
       final count = <int, int>{};
       for (var p = 0; p < pv.blocksPerPlace.length; p++) {

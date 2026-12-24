@@ -12,7 +12,11 @@ void main() {
   });
 
   test('凑十：放不下时不改棋盘并给出多出份数', () {
-    final b = LineClearBoard(rows: [ClearRow(capacity: 10, filled: [7])]);
+    final b = LineClearBoard(
+      rows: [
+        ClearRow(capacity: 10, filled: [7]),
+      ],
+    );
     final r = b.place(0, 5);
     expect(r.outcome, PlaceOutcome.overflow);
     expect(r.over, 2);

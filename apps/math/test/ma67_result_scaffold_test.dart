@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/unit01/judge.dart';
 import 'package:lelexue_math/unit01/unit01_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LxStars, ResultScaffold;
+import 'package:shared/widgets/widgets.dart' show LxStars, SettlementPanel;
 
 final _items = [
   for (var i = 1; i <= 2; i++)
@@ -33,11 +33,11 @@ void main() {
         await tester.tap(find.text('下一题'));
         await tester.pump();
       }
-      expect(find.byType(ResultScaffold), findsOneWidget);
+      expect(find.byType(SettlementPanel), findsOneWidget);
       expect(find.byType(LxStars), findsOneWidget);
-      expect(find.text('再来一次'), findsOneWidget);
+      expect(find.text('再玩一组'), findsOneWidget);
       expect(find.byKey(const Key('summary')), findsOneWidget);
-      await tester.tap(find.text('再来一次'));
+      await tester.tap(find.text('再玩一组'));
       await tester.pump();
       expect(find.text('第1题'), findsOneWidget);
     });

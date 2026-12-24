@@ -11,7 +11,8 @@ void main() {
   late List<FractionItem> items;
   setUpAll(() {
     items = parseFractionItems(
-      File('assets/pep/g3a/data/math-g3-unit06-build-items.json').readAsStringSync(),
+      File('assets/pep/g3a/data/math-g3-unit06-build-items.json')
+          .readAsStringSync(),
     );
   });
 
@@ -68,7 +69,13 @@ void main() {
   });
 
   test('圆饼按分母分格、摆几块涂几块', () {
-    expect(FractionPiePainter(4, 2).shouldRepaint(FractionPiePainter(4, 3)), isTrue);
-    expect(FractionPiePainter(4, 2).shouldRepaint(FractionPiePainter(4, 2)), isFalse);
+    expect(
+      FractionPiePainter(4, 2).shouldRepaint(FractionPiePainter(4, 3)),
+      isTrue,
+    );
+    expect(
+      FractionPiePainter(4, 2).shouldRepaint(FractionPiePainter(4, 2)),
+      isFalse,
+    );
   });
 }
