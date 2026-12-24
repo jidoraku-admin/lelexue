@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart' show Size;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_physics/physics_settlement.dart';
@@ -29,5 +30,31 @@ void main() {
     await tester.tap(find.text('升华'));
     await tester.pump();
     expect(find.text('固态直接变成气态。'), findsOneWidget);
+  });
+
+  testWidgets('golden：结算页有乐乐、3 颗星、下一步按钮（决定 0094）', (tester) async {
+    tester.view.physicalSize = const Size(800, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: PhysicsSettlement(
+            results: const [true, true, true, true],
+            learned: const [
+              SettlementLearnedItem(title: '升华', explanation: '固态直接变成气态。'),
+            ],
+            onNext: () {},
+            onBackToLesson: () {},
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await expectLater(
+      find.byType(Scaffold),
+      matchesGoldenFile('goldens/settlement_panel.png'),
+    );
   });
 }
