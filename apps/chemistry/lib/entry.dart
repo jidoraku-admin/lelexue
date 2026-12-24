@@ -1,4 +1,5 @@
 import 'content/chemistry_assets.dart';
+import 'content/fragment_words_model.dart';
 
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
@@ -8,6 +9,7 @@ import 'package:shared/progress/progress_store.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'config.dart';
+import 'slices/fragment_words/fragment_words_page.dart';
 import 'content/appendix_review_loader.dart';
 import 'slices/learn/review_appendix_page.dart';
 import 'data/platform_sync.dart';
@@ -257,6 +259,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   ExplainLibrary _explainLib = const {};
   // 实验配方（H-9）：从数据文件后台加载。
   List<Recipe> _recipes = const [];
+  // 碎片拼词（C-IN-83）：后台加载，读取失败时不显示入口。
+  List<FragmentLevel> _fragments = const [];
   // 「闯」进度（C-IN-15）：实验配方通关与待回收错步。
   late final ChallengeProgress _challenge = ChallengeProgress(
     storage: widget.storage ?? ProgressStorageHolder.current,
@@ -286,6 +290,12 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       _recipes = rs;
       if (mounted) setState(() {});
     });
+    loadFragmentLevels(widget.learnBundle ?? chemistryBundle)
+        .then((fs) {
+          _fragments = fs;
+          if (mounted) setState(() {});
+        })
+        .catchError((_) {});
     loadExplainLibrary(
       widget.learnBundle ?? chemistryBundle,
       chemistryCatalog.shortId,
@@ -1129,6 +1139,20 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                     question: sortToLabBench(q, spec),
                   );
           }),
+        );
+      }
+    }
+
+    if (!isStray) {
+      for (final f in _fragments.where(
+        (f) => lesson.ownsPoint(f.knowledgePointId),
+      )) {
+        buttons.add(
+          _button(
+            experimentLabel(f.title),
+            () => FragmentWordsPage(scoring: _scoring, level: f),
+            key: Key('chem-lesson-${lesson.id}-fragment-${f.id}'),
+          ),
         );
       }
     }
