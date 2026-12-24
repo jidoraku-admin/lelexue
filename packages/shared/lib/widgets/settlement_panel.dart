@@ -1,0 +1,131 @@
+/// 统一结算页组件（S-73-a）。只接收数据，不调用接口，不计算经验或积分。
+/// 星级随首次正确率变化；乐乐按成绩换表情；提供「下一步 / 再玩一组 / 回到课」按钮；
+/// 可选显示新得古籍或经验提示。不显示任何内部编号或字样。
+library settlement_panel;
+
+import 'package:flutter/widgets.dart';
+
+import 'lx_ui.dart';
+import 'mascot.dart';
+
+/// 星级：按首次正确率给 0～3 星。≥90% 三星，≥60% 两星，≥30% 一星，其余零星。
+/// 答对 3/6（50%）只得一星，不再白送三星。
+int settlementStars(int firstTryCorrect, int total) {
+  if (total <= 0) return 0;
+  final r = firstTryCorrect.clamp(0, total) / total;
+  if (r >= 0.9) return 3;
+  if (r >= 0.6) return 2;
+  if (r >= 0.3) return 1;
+  return 0;
+}
+
+/// 乐乐表情：三星开心，两星加油，其余想一想（鼓励而不责备）。
+MascotPose settlementPose(int stars) => switch (stars) {
+  3 => MascotPose.happy,
+  2 => MascotPose.cheer,
+  _ => MascotPose.think,
+};
+
+String settlementHeadline(int stars) => switch (stars) {
+  3 => '太棒了！',
+  2 => '做得不错！',
+  1 => '再练一练就更好了',
+  _ => '别灰心，再来一次',
+};
+
+class SettlementPanel extends StatelessWidget {
+  const SettlementPanel({
+    super.key,
+    required this.firstTryCorrect,
+    required this.total,
+    this.rewardText,
+    this.onNext,
+    this.onReplay,
+    this.onBackToLesson,
+    this.nextLabel = '下一步',
+  });
+
+  /// 首次作答就答对的题数。
+  final int firstTryCorrect;
+  final int total;
+
+  /// 可选：新得古籍或经验提示，例如「获得古籍《论语》」「经验 +20」。
+  final String? rewardText;
+  final VoidCallback? onNext;
+  final VoidCallback? onReplay;
+  final VoidCallback? onBackToLesson;
+  final String nextLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final stars = settlementStars(firstTryCorrect, total);
+    final shown = total <= 0 ? 0 : firstTryCorrect.clamp(0, total);
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Mascot(settlementPose(stars), size: 140),
+              const SizedBox(height: 12),
+              Text(
+                settlementHeadline(stars),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w800,
+                  color: LxColors.text,
+                ),
+              ),
+              const SizedBox(height: 12),
+              LxStars(count: stars, size: 44),
+              const SizedBox(height: 8),
+              Text(
+                '一次答对 $shown / $total 题',
+                style: const TextStyle(
+                  fontSize: 16,
+                  color: LxColors.textSecondary,
+                ),
+              ),
+              if (rewardText != null && rewardText!.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: LxColors.explainBg,
+                    borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+                  ),
+                  child: Text(
+                    rewardText!,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: LxColors.text,
+                    ),
+                  ),
+                ),
+              ],
+              const SizedBox(height: 24),
+              if (onNext != null)
+                LxButton.primary(label: nextLabel, onPressed: onNext),
+              if (onReplay != null) ...[
+                const SizedBox(height: 12),
+                LxButton.secondary(label: '再玩一组', onPressed: onReplay),
+              ],
+              if (onBackToLesson != null) ...[
+                const SizedBox(height: 12),
+                LxButton.secondary(label: '回到课', onPressed: onBackToLesson),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
