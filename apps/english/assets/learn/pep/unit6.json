@@ -10,7 +10,7 @@
       "screens": [
         {
           "type": "scene",
-          "text": "灯灯过生日，阿圆问：你几岁啦？"
+          "text": "Mike过生日，阿圆问：你几岁啦？"
         },
         {
           "type": "vocab",
@@ -42,7 +42,7 @@
         },
         {
           "type": "pattern",
-          "text": "阿圆说 I'm five years old. 灯灯也是五岁，就可以回答 Me too.（我也是。）",
+          "text": "阿圆说 I'm five years old. Mike也是五岁，就可以回答 Me too.（我也是。）",
           "words": [
             "five",
             "year"
@@ -76,7 +76,7 @@
       "screens": [
         {
           "type": "scene",
-          "text": "灯灯和阿圆去小店买东西，数一数有几个、要多少钱。"
+          "text": "Mike和阿圆去小店买东西，数一数有几个、要多少钱。"
         },
         {
           "type": "vocab",
@@ -137,7 +137,7 @@
       "screens": [
         {
           "type": "scene",
-          "text": "灯灯的生日会开始了，大家一起切蛋糕。"
+          "text": "Mike的生日会开始了，大家一起切蛋糕。"
         },
         {
           "type": "vocab",
@@ -204,7 +204,7 @@
       "screens": [
         {
           "type": "scene",
-          "text": "同学的生日快到了，灯灯想亲手做一张生日卡送给他。"
+          "text": "同学的生日快到了，Mike想亲手做一张生日卡送给他。"
         },
         {
           "type": "pattern",
