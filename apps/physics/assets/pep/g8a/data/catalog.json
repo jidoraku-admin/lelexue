@@ -142,6 +142,13 @@
       "steps": [
         {
           "type": "page",
+          "page": "t1_pitch_console_vibration",
+          "lesson": 1,
+          "label": "声音调音台：振动越大声音越响（练）",
+          "key": "entry-ch02-pitch-console-l1"
+        },
+        {
+          "type": "page",
           "page": "t1_pitch_console",
           "lesson": 3,
           "label": "声音调音台：音调、响度与声的利用",
