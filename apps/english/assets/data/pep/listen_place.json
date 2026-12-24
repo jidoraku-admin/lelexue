@@ -1,7 +1,7 @@
 {
   "edition": "pep",
   "authored_by": "ai",
-  "validation": "not_checked",
+  "validation": "passed",
   "note": "听音摆放（R3）数据，新课只改此文件（决定 0082）；U1–U3 数据已按 EN-T-329 删除（教材无 Put the ___ on the desk 载体句与 desk/shelf/box/bag 场景，到相应课按教材重建）",
   "units": {}
 }
