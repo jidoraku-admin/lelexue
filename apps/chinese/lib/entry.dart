@@ -1050,6 +1050,50 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ];
   }
 
+  /// CH-137：课内「练」里的文字找茬与教材点连线入口（本单元数据，换数据不增加练习总量）。
+  List<Widget> _lessonSpotAndLinkEntries() {
+    final spot = [
+      for (final p in _spotPassages)
+        if (p.unit == _unit) p,
+    ];
+    return [
+      if (spot.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: LxButton.secondary(
+            key: const ValueKey('lesson-spot-entry'),
+            label: '文字找茬：当小老师找错字',
+            onPressed: () => _push(
+              SpotPage(
+                passages: spot,
+                onAnswer: widget.onAnswer,
+                onExit: () => Navigator.of(context).maybePop(),
+              ),
+            ),
+          ),
+        ),
+      for (final g in pinyinGroups(_pointGroups, unit: _unit))
+        if (buildTextbookPointMatchConfig(g, widget.onAnswer) != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: LxButton.secondary(
+              key: ValueKey('lesson-point-match-${g.id}'),
+              label: '教材点连线：${g.point}（${g.page}）',
+              onPressed: () {
+                final cfg = buildTextbookPointMatchConfig(g, widget.onAnswer);
+                if (cfg == null) return;
+                _push(
+                  MatchPage(
+                    config: cfg,
+                    onExit: () => Navigator.of(context).maybePop(),
+                  ),
+                );
+              },
+            ),
+          ),
+    ];
+  }
+
   /// 教材点专练（CH-96）：本单元的句中选词类教材点题，独立入口，不计入单元进度与成长。
   List<Widget> _textbookPointEntries() {
     final spot = [
@@ -1425,6 +1469,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
         lesson: lesson,
         stars: stars('transfer'),
       ),
+      // CH-137：文字找茬、字音连线也从课内「练」点得到。
+      ..._lessonSpotAndLinkEntries(),
     ];
   }
 

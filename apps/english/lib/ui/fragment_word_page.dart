@@ -7,6 +7,7 @@ import '../data/unit_repository.dart';
 import '../domain/fragment_word_round.dart';
 import '../domain/unit.dart';
 import '../feedback_entry.dart';
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
 /// 碎片拼词（EN-T-396 第一阶段）：上方词表，下面散着碎片，点碎片按顺序拼词，
@@ -31,6 +32,8 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
   int _turn = 0;
   int _wrongInRow = 0;
   bool _finished = false;
+  int _firstTry = 0;
+  bool _wordWrong = false;
   String? _message;
 
   @override
@@ -53,9 +56,16 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
     _turn++;
     _round = FragmentWordRound(words: rotated);
     _wrongInRow = 0;
+    _firstTry = 0;
+    _wordWrong = false;
     _finished = false;
     _message = null;
     _speech.speak(_round!.current.word);
+  }
+
+  void _countWord() {
+    if (!_wordWrong) _firstTry++;
+    _wordWrong = false;
   }
 
   void _pick(int i) {
@@ -72,15 +82,18 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
           break;
         case FragmentMove.wrong:
           _wrongInRow++;
+          _wordWrong = true;
           _message = '换一片试试，不扣分。';
         case FragmentMove.accepted:
           _wrongInRow = 0;
           _message = null;
         case FragmentMove.wordDone:
           _wrongInRow = 0;
+          _countWord();
           _message = '拼好了：${before.word}';
           _speech.speak(r.current.word);
         case FragmentMove.finished:
+          _countWord();
           _speech.speak(before.word);
           _finished = true;
       }
@@ -109,14 +122,16 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('fragment-word-result'),
-              learnedNames: [for (final w in r.learned) '${w.word} ${w.zh}'],
-              primaryLabel: '再来一组',
-              onPrimary: () => setState(() => _start(_unit!)),
-              onGrowth: close,
-            ),
+          return EnglishSettlement(
+            key: const ValueKey('fragment-word-result'),
+            firstTryCorrect: _firstTry,
+            total: r.totalWords,
+            learned: [
+              for (final w in r.learned)
+                SettlementLearnedItem(title: w.word, explanation: w.zh),
+            ],
+            onReplay: () => setState(() => _start(_unit!)),
+            onBack: close,
           );
         }
         // 教学发光圈：本局第一个词的第一片，或连错两次后。

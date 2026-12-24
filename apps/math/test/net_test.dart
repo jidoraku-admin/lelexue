@@ -315,6 +315,21 @@ void main() {
         contains('已选中'),
       );
     });
+    testWidgets('放到盒面后，展开图上的那一片标出「→面名」', (t) async {
+      final it = _foldable();
+      await _pump(t, [it]);
+      final p = it.faces.keys.firstWhere((k) => k != it.fixedPiece);
+      final face = it.faces[p]!;
+      await _tapKey(t, 'net-piece-$p');
+      await _tapKey(t, 'net-slot-$face');
+      expect(
+        find.descendant(
+          of: find.byKey(Key('net-piece-$p')),
+          matching: find.textContaining('→${netFaceLabel[face]}'),
+        ),
+        findsOneWidget,
+      );
+    });
     testWidgets('折对时播折叠动画并出现折好的盒子', (t) async {
       final it = _foldable();
       await _pump(t, [it]);

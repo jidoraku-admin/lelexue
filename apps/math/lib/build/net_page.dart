@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'math_settlement.dart';
 import 'net_judge.dart';
 
 String netFeedback(NetItem item, {required bool correct, List<String>? open}) {
@@ -128,6 +129,14 @@ class _NetPageState extends State<NetPracticePage>
     super.dispose();
   }
 
+  /// 面片已放到盒子的哪一面（没放返回 null）；展开图上据此标「→上面」，方向不用猜。
+  String? _faceOf(String pieceId) {
+    for (final e in _slots.entries) {
+      if (e.value == pieceId) return e.key;
+    }
+    return null;
+  }
+
   bool _isPlaced(String pieceId) => _slots.containsValue(pieceId);
 
   void _selectPiece(String id) {
@@ -204,21 +213,14 @@ class _NetPageState extends State<NetPracticePage>
   @override
   Widget build(BuildContext context) {
     if (_index >= _count) {
-      return Center(
-        child: LxCard(
-          key: const Key('net-rest'),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                '这一组做完啦！答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
-                key: const Key('net-summary'),
-              ),
-              const SizedBox(height: 8),
-              const Text('视视：站起来动一动，让眼睛休息一下吧。进度已经记好了，想继续随时回来。'),
-            ],
-          ),
-        ),
+      return mathSettlement(
+        prefix: 'net',
+        tracker: _tracker,
+        learned: mathLearnedItems([
+          for (var i = 0; i < _count; i++)
+            (title: widget.items[i].prompt, hint: widget.items[i].hint),
+        ]),
+        onBack: widget.onBackToLearn,
       );
     }
     final item = _item;
@@ -364,7 +366,9 @@ class _NetPageState extends State<NetPracticePage>
                     child: Text(
                       e.key == item.fixedPiece
                           ? '底\n${shapeOf[e.key]}'
-                          : shapeOf[e.key]!,
+                          : (_faceOf(e.key) != null
+                                ? '${shapeOf[e.key]}\n→${netFaceLabel[_faceOf(e.key)]}'
+                                : shapeOf[e.key]!),
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontSize: 12),
                     ),

@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/sentence_tap_round.dart';
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
 /// 点词成句（EN-T-398）：听句子，按顺序点掉落的词卡拼成整句，下面配中文意思。
@@ -42,6 +43,7 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
   int? _shake;
   int? _glow;
   bool _finished = false;
+  int _firstTry = 0;
 
   @override
   void initState() {
@@ -65,6 +67,7 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
     _message = null;
     _shake = null;
     _glow = null;
+    _firstTry = 0;
     _finished = false;
     if (_round != null) _speech.speak(_round!.current.en);
   }
@@ -96,6 +99,7 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
 
   void _next() {
     final r = _round!;
+    if (r.wrongInItem == 0) _firstTry++;
     setState(() {
       if (r.isFinished) {
         _finished = true;
@@ -129,13 +133,16 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
-          return Scaffold(
-            body: _SentenceResult(
-              key: const ValueKey('sentence-tap-result'),
-              sentences: r.learned,
-              onAgain: () => setState(() => _start(_data!)),
-              onGrowth: close,
-            ),
+          return EnglishSettlement(
+            key: const ValueKey('sentence-tap-result'),
+            firstTryCorrect: _firstTry,
+            total: r.items.length,
+            learned: [
+              for (final s in r.learned)
+                SettlementLearnedItem(title: s.en, explanation: s.zh),
+            ],
+            onReplay: () => setState(() => _start(_data!)),
+            onBack: close,
           );
         }
         final item = r.current;
@@ -327,91 +334,6 @@ class _DropCard extends StatelessWidget {
         ),
       ),
       child: stacked,
-    );
-  }
-}
-
-/// 结算页：这一局拼出的句子竖排列出（英文整句 + 中文意思），不截断。
-class _SentenceResult extends StatelessWidget {
-  const _SentenceResult({
-    super.key,
-    required this.sentences,
-    required this.onAgain,
-    required this.onGrowth,
-  });
-
-  final List<SentenceTapItem> sentences;
-  final VoidCallback onAgain;
-  final VoidCallback onGrowth;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFFFE9D6), LxColors.background],
-        ),
-      ),
-      child: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 640),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const SizedBox(height: 8),
-                Text(
-                  '这一局你拼对了 ${sentences.length} 句',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w800,
-                    color: LxColors.text,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                const LxStars(count: 3, size: 40),
-                const SizedBox(height: 16),
-                for (final s in sentences)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: LxCard(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            s.en,
-                            key: ValueKey('sentence-tap-result-en-${s.id}'),
-                            style: const TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: LxColors.text,
-                            ),
-                          ),
-                          Text(
-                            s.zh,
-                            style: const TextStyle(
-                              fontSize: 15,
-                              color: LxColors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                const SizedBox(height: 16),
-                LxButton.primary(label: '再来一组', onPressed: onAgain),
-                const SizedBox(height: 12),
-                LxButton.secondary(label: '看看成长', onPressed: onGrowth),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
