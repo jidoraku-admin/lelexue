@@ -86,7 +86,7 @@ void main() {
     expect(find.text('向导：$unit2ClearedLine'), findsOneWidget);
   });
 
-  testWidgets('通关结算页能看到乐乐、星级、下一步，点开「学到了什么」看讲解', (tester) async {
+  testWidgets('通关结算页能看到乐乐、星级、「返回」（即结算页的下一步按钮，无后续时 nextLabel 为返回），点开「学到了什么」看讲解', (tester) async {
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(
       MaterialApp(
