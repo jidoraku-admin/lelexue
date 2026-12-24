@@ -8,6 +8,9 @@ import 'package:shared/widgets/widgets.dart'
 
 import '../domain/lesson_learn.dart';
 import '../domain/workshop_bridge_session.dart';
+import '../feedback_entry.dart';
+
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 class WorkshopBridgePage extends StatefulWidget {
   const WorkshopBridgePage({super.key, required this.card});
@@ -41,6 +44,10 @@ class _WorkshopBridgePageState extends State<WorkshopBridgePage> {
     final b = widget.card.workshop!;
     return LessonScaffold(
       subject: 'chinese',
+      report: chineseReportButton(
+        targetId: 'workshop_bridge',
+        kind: FeedbackTargetKind.game,
+      ),
       title: '用部件拼一拼',
       phase: 0,
       step: _s.isDone ? 1 : 0,

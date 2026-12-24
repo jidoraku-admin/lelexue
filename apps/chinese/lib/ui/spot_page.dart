@@ -13,6 +13,9 @@ import 'package:shared/widgets/widgets.dart'
 
 import '../data/spot_items.dart';
 import '../domain/spot_session.dart';
+import '../feedback_entry.dart';
+
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 class SpotPage extends StatefulWidget {
   const SpotPage({
@@ -114,6 +117,10 @@ class _SpotPageState extends State<SpotPage> {
     if (_allDone) {
       return LessonScaffold(
         subject: 'chinese',
+        report: chineseReportButton(
+          targetId: 'spot',
+          kind: FeedbackTargetKind.game,
+        ),
         title: '文字找茬',
         phase: 1,
         step: widget.passages.length,
@@ -132,6 +139,10 @@ class _SpotPageState extends State<SpotPage> {
     final e = _s.pickingError;
     return LessonScaffold(
       subject: 'chinese',
+      report: chineseReportButton(
+        targetId: 'spot',
+        kind: FeedbackTargetKind.game,
+      ),
       title: '文字找茬 · 当小老师',
       phase: 1,
       step: _index,

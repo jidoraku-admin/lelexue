@@ -11,6 +11,9 @@ import 'package:shared/widgets/widgets.dart'
 import '../domain/streak.dart';
 import 'learn_page.dart';
 import '../domain/reading_session.dart';
+import '../feedback_entry.dart';
+
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 class ReadingPage extends StatefulWidget {
   const ReadingPage({
@@ -112,6 +115,10 @@ class _ReadingPageState extends State<ReadingPage> {
     }
     return LessonScaffold(
       subject: 'chinese',
+      report: chineseReportButton(
+        targetId: 'reading',
+        kind: FeedbackTargetKind.game,
+      ),
       title: '阅读选择',
       phase: 1,
       step: _session.solvedCount,

@@ -9,6 +9,9 @@ import 'package:shared/widgets/widgets.dart'
 
 import '../domain/word_chain_session.dart';
 import 'word_road_board.dart';
+import '../feedback_entry.dart';
+
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 /// 重排题序，使同一接龙字连续不超过 [maxRun] 条路（不累七条）。
 /// 贪心：每次取第一条不会造成超限的；取不到时按原序（数据本身无法满足）。
@@ -142,6 +145,10 @@ class _WordRoadPageState extends State<WordRoadPage> {
     if (_allDone) {
       return LessonScaffold(
         subject: 'chinese',
+        report: chineseReportButton(
+          targetId: 'word_road',
+          kind: FeedbackTargetKind.game,
+        ),
         title: widget.title,
         phase: 1,
         step: _queue.length,
@@ -169,6 +176,10 @@ class _WordRoadPageState extends State<WordRoadPage> {
     final top = _s.top.attribute;
     return LessonScaffold(
       subject: 'chinese',
+      report: chineseReportButton(
+        targetId: 'word_road',
+        kind: FeedbackTargetKind.game,
+      ),
       title: widget.title,
       phase: 1,
       step: _index,

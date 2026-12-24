@@ -5,6 +5,9 @@ import 'package:shared/widgets/widgets.dart'
     show ChoiceState, ChoiceTile, LessonScaffold, LxButton, LxColors;
 
 import '../data/concept_animations.dart';
+import '../feedback_entry.dart';
+
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 /// 概念动画播放页（CH-60-a，脚本见 CH-29-a～g；视觉健康 0043）。
 ///
@@ -108,6 +111,10 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
     final finished = _c.isCompleted;
     return LessonScaffold(
       subject: 'chinese',
+      report: chineseReportButton(
+        targetId: 'concept_animation',
+        kind: FeedbackTargetKind.game,
+      ),
       title: '看动画：${widget.animation.title}',
       phase: 0,
       step: _shot + 1,

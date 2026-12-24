@@ -18,6 +18,9 @@ import 'package:shared/widgets/widgets.dart'
 import '../domain/streak.dart';
 import '../domain/sentence_fill_session.dart';
 import 'learn_page.dart';
+import '../feedback_entry.dart';
+
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 class SentenceFillPage extends StatefulWidget {
   const SentenceFillPage({
@@ -113,6 +116,10 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
     }
     return LessonScaffold(
       subject: 'chinese',
+      report: chineseReportButton(
+        targetId: 'sentence_fill',
+        kind: FeedbackTargetKind.game,
+      ),
       title: widget.title,
       phase: 1,
       step: _session.solvedCount,
