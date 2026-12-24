@@ -73,8 +73,10 @@ class SumPickPracticePage extends StatefulWidget {
 }
 
 class _SumPickPageState extends State<SumPickPracticePage> {
-  late final MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
+  late MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
   int _index = 0;
+  // 再玩一组：只为本局星级计分，不再重复记入掌握度。
+  bool _replay = false;
   bool _recorded = false;
   int _groups = 0;
   bool _missed = false; // 本题框错过：不影响过关，只影响记录
@@ -116,7 +118,7 @@ class _SumPickPageState extends State<SumPickPracticePage> {
       _recorded = true;
       _tracker.record(item.knowledgePointId, !_missed);
       final drafts = _tracker.takeNewDrafts();
-      if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
+      if (!_replay && drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
   }
 
@@ -132,6 +134,23 @@ class _SumPickPageState extends State<SumPickPracticePage> {
       _anchor = null;
       _dragFrom = null;
       _preview = null;
+    });
+  }
+
+  void _again() {
+    setState(() {
+      _replay = true;
+      _tracker = MasteryTracker();
+      _done.clear();
+      _index = 0;
+      _recorded = false;
+      _missed = false;
+      _groups = 0;
+      _feedback = null;
+      _anchor = null;
+      _dragFrom = null;
+      _preview = null;
+      _cleared.clear();
     });
   }
 
@@ -330,6 +349,7 @@ class _SumPickPageState extends State<SumPickPracticePage> {
   Widget _summary() => mathSettlement(
     prefix: 'sum-pick',
     tracker: _tracker,
+    onReplay: _again,
     learned: [
       for (final d in _done)
         SettlementLearnedItem(

@@ -154,18 +154,21 @@ class _DragBuildViewState extends State<DragBuildView> {
       if (bottom > height) height = bottom;
     }
     return Center(
-      child: SizedBox(
-        width: width,
-        height: height,
-        child: Stack(
-          children: [
-            for (final s in c.slots)
-              Positioned(
-                left: s.x,
-                top: s.y,
-                child: _slot(s, s.w ?? 80, s.h ?? 56),
-              ),
-          ],
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: SizedBox(
+          width: width,
+          height: height,
+          child: Stack(
+            children: [
+              for (final s in c.slots)
+                Positioned(
+                  left: s.x,
+                  top: s.y,
+                  child: _slot(s, s.w ?? 80, s.h ?? 56),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -178,6 +181,8 @@ class _DragBuildViewState extends State<DragBuildView> {
     Color color = const Color(0xFFF3F3F3);
     if (ok == true && partId != null) color = const Color(0xFFDFF5E1);
     if (ok == false) color = const Color(0xFFFFE3E0);
+    // 槽全对（搭建完成）时一律取绿，不再残留红色。
+    if (_e.completed && partId != null) color = const Color(0xFFDFF5E1);
     return DragTarget<String>(
       key: ValueKey('slot-${slot.id}'),
       onWillAcceptWithDetails: (d) =>
@@ -200,7 +205,12 @@ class _DragBuildViewState extends State<DragBuildView> {
             ),
           ),
           child: partId == null
-              ? null
+              ? (slot.label == null
+                    ? null
+                    : Text(
+                        slot.label!,
+                        style: const TextStyle(color: Color(0xFF9E9E9E)),
+                      ))
               : Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
