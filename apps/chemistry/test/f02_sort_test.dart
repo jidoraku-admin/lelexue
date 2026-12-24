@@ -115,7 +115,7 @@ void main() {
     expect(find.text('检查'), findsOneWidget);
   });
 
-  testWidgets('排好顺序后走到结算页：乐乐、星级、下一步', (tester) async {
+  testWidgets('页面：排对后走到结算页，有乐乐、星级、下一步', (tester) async {
     final q = _load()[0];
     await tester.pumpWidget(
       MaterialApp(
@@ -127,9 +127,21 @@ void main() {
     );
     await tester.tap(find.text('我读完了'));
     await tester.pump();
-    final st = tester.state(find.byType(SortPage)) as dynamic;
-    final e = st.debugEngine as SortEngine;
-    _arrange(e, [...q.expectedOrder]);
+    final label = {for (final i in q.items) i.id: i.label};
+    for (var i = 0; i < q.expectedOrder.length; i++) {
+      final ids = q.expectedOrder;
+      final ys = {
+        for (final id in ids) id: tester.getCenter(find.text(label[id]!)).dy,
+      };
+      final cur = ids.toList()..sort((a, b) => ys[a]!.compareTo(ys[b]!));
+      final from = cur.indexOf(ids[i]);
+      if (from != i) {
+        await tester.tap(find.text(label[ids[i]]!));
+        await tester.pump();
+        await tester.tap(find.text(label[cur[i]]!));
+        await tester.pump();
+      }
+    }
     await tester.tap(find.text('检查'));
     await tester.pump();
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);

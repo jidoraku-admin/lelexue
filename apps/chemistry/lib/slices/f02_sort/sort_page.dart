@@ -22,9 +22,6 @@ class SortPage extends StatefulWidget {
 
 class _SortPageState extends State<SortPage> {
   late final SortEngine _engine;
-
-  @visibleForTesting
-  SortEngine get debugEngine => _engine;
   late bool _ready;
   String? _tip;
   String? _result;
@@ -103,7 +100,9 @@ class _SortPageState extends State<SortPage> {
           firstTryCorrect: _firstTry ? 1 : 0,
           total: 1,
           learned: [
-            SettlementLearnedItem(title: q.title, explanation: q.explain),
+            SettlementLearnedItem(title: '这一关排序', explanation: q.explain),
+            if (q.criticalTip.isNotEmpty)
+              SettlementLearnedItem(title: '安全提示', explanation: q.criticalTip),
           ],
         ),
       );

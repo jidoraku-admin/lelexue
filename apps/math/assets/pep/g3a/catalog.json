@@ -613,6 +613,7 @@
       "stepFiles": {
         "pairing": "assets/pep/g3a/data/math-g3-unit07-pairing-items.json",
         "tilePlace": "assets/pep/g3a/data/math-g3-unit07-tile-items.json",
+        "lineClear": "assets/pep/g3a/data/math-g3-unit07-line-clear-items.json",
         "sumPick": "assets/pep/g3a/data/math-g3-unit07-sum-pick-items.json"
       },
       "learnFile": "assets/pep/g3a/learn/unit07.json"
