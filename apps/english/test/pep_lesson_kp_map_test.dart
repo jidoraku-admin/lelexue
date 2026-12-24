@@ -218,6 +218,26 @@ void main() {
     }
   });
 
+  test('U5 p55 terms 只保留教材原句；U6 p68 chant 每个词都有练（EN-T-378）', () {
+    final pts = [
+      for (final u in units)
+        for (final part in (u['parts'] as List).cast<Map>())
+          ...(part['points'] as List).cast<Map<String, dynamic>>(),
+    ];
+    Map<String, dynamic> byId(String id) =>
+        pts.firstWhere((p) => p['id'] == id);
+    expect(byId('en.g3a.u05.b.colours-you-like')['terms'], [
+      'What colours do you like',
+      'I like red and pink',
+    ]);
+    final chant = byId('en.g3a.u06.b.chant-body');
+    final practice = chant['practice'] as Map;
+    for (final t in ['legs', 'bee', 'wings', 'eyes', 'toes']) {
+      expect(chant['terms'], contains(t));
+      expect((practice[t] as List), isNotEmpty, reason: 'chant 词 $t 无练');
+    }
+  });
+
   test('Revision 与附录 1–6 已登记页码（EN-T-327）', () {
     final back = (map['backMatter'] as List).cast<Map<String, dynamic>>();
     expect(back.length, 7);

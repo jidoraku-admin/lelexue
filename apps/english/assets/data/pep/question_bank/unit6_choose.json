@@ -1291,6 +1291,162 @@
       "status": "draft",
       "validation": "not_checked",
       "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch039",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "Listen and chant 里 bee 蜜蜂有几个翅膀（wings）？"
+      },
+      "options": [
+        {
+          "text": "four wings"
+        },
+        {
+          "text": "two wings"
+        },
+        {
+          "text": "eight wings"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "bee 蜜蜂有 four wings（四个翅膀）。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json u6-c 学页（EN-T-378 U6 p68 Listen and chant 补练，不抄课文）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch040",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "Listen and chant 里 bee 蜜蜂有几条腿（legs）？"
+      },
+      "options": [
+        {
+          "text": "six legs"
+        },
+        {
+          "text": "four legs"
+        },
+        {
+          "text": "eight legs"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "bee 蜜蜂有 six legs（六条腿）。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json u6-c 学页（EN-T-378 U6 p68 Listen and chant 补练，不抄课文）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch041",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "Listen and chant 里 spider 蜘蛛有几只眼睛（eyes）？"
+      },
+      "options": [
+        {
+          "text": "eight eyes"
+        },
+        {
+          "text": "two eyes"
+        },
+        {
+          "text": "six eyes"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "spider 蜘蛛有 eight eyes（八只眼）。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json u6-c 学页（EN-T-378 U6 p68 Listen and chant 补练，不抄课文）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch042",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "Listen and chant 里 child 孩子有几个脚趾（toes）？"
+      },
+      "options": [
+        {
+          "text": "ten toes"
+        },
+        {
+          "text": "two toes"
+        },
+        {
+          "text": "eight toes"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "child 孩子有 ten toes（十个脚趾）。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json u6-c 学页（EN-T-378 U6 p68 Listen and chant 补练，不抄课文）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
     }
   ]
 }
