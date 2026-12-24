@@ -5,6 +5,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/sort_loader.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../chemistry_result.dart';
 import '../report_entry.dart';
 
 /// F-02 实验步骤排序页（化学适配层）。无倒计时；首次提交计一次作答（一次成功才算正确），
@@ -25,6 +26,7 @@ class _SortPageState extends State<SortPage> {
   String? _tip;
   String? _result;
   bool _passed = false;
+  bool _firstTry = false;
 
   @override
   void initState() {
@@ -36,6 +38,7 @@ class _SortPageState extends State<SortPage> {
 
   void _onResult(SortResult r) {
     if (r.attempt == 1) {
+      _firstTry = r.completed;
       widget.scoring.recordAnswer(
         knowledgePointId: widget.question.knowledgePointId,
         level: widget.question.level,
@@ -83,6 +86,21 @@ class _SortPageState extends State<SortPage> {
               ),
             ],
           ),
+        ),
+      );
+    }
+    if (_passed) {
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: q.title,
+        report: ChemReportButton(targetId: q.title),
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: ChemistryResult(
+          correct: _firstTry ? 1 : 0,
+          total: 1,
+          learnedCount: _firstTry ? 1 : 0,
+          guideLine: _result ?? q.explain,
         ),
       );
     }
