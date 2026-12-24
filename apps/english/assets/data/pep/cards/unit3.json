@@ -193,7 +193,7 @@
     },
     {
       "pattern": "It's an elephant.",
-      "usage": "动物名以元音音素开头时，前面用 an 而不是 a。",
+      "usage": "整句记住：It's an elephant.，说大象时用 an。",
       "examples": [
         "It's an elephant.",
         "It's a lion."
@@ -295,7 +295,7 @@
       "whyWrong": "你选的词和题目要求对不上，先看清题目。"
     },
     "grammar": {
-      "rule": "元音开头用 an；回答 Do 开头的问句用 Yes, I do. 或 No, I don't.。",
+      "rule": "回答 Do 开头的问句用 Yes, I do. 或 No, I don't.。",
       "correctUsage": "Do you have a pet? — Yes, I do.",
       "whyWrong": "句子里词的顺序或形式不对，对照句型重新排一遍。"
     },
