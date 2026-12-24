@@ -32,6 +32,13 @@ void main() {
     await tester.pump();
     expect(find.text('试运行'), findsOneWidget);
     expect(find.text('仅作教材实验示意，不在家操作'), findsOneWidget);
+    // 决定 0094 补充：golden 图证明标题显示「排水法收集氧气的装配」，无 B2-1 编号。
+    expect(find.textContaining('排水法收集氧气的装配'), findsOneWidget);
+    expect(find.textContaining('B2-1'), findsNothing);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/build_run_title.png'),
+    );
     for (final w in ['倒计时', '排名', '快点', '剩余时间']) {
       expect(find.textContaining(w), findsNothing);
     }
