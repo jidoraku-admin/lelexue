@@ -36,8 +36,10 @@ Future<void> _solve(WidgetTester t, String name, String p) async {
   } else if (name == '配对') {
     final it = parsePairingItems(_data('unit07-pairing-items')).first;
     for (final pr in it.allPairs) {
-      await tapKey('pairing-cell-${pr.$1}-${pr.$2}');
+      await tapKey('pairing-top-${pr.$1}');
+      await tapKey('pairing-bottom-${pr.$2}');
     }
+    await tapKey('pairing-total-${it.allPairs.length}');
     await tapKey('pairing-check');
   } else {
     final it = parseFractionOpsItems(_data('unit06-fraction-ops-items')).first;
