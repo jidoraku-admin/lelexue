@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
-/// 化学结算页：共通 [ResultScaffold]（星星、奖励标签）＋向导一句话。
+/// 化学结算页：共通 [SettlementPanel]（星级随正确率、乐乐表情）＋向导一句话。
 /// 面向学生只写看得懂的话，内部用语（掌握草稿、数据平台）不外露。
 class ChemistryResult extends StatelessWidget {
   const ChemistryResult({
@@ -29,12 +29,12 @@ class ChemistryResult extends StatelessWidget {
     return Column(
       children: [
         Expanded(
-          child: ResultScaffold(
-            learnedNames: [for (var i = 1; i <= learnedCount; i++) '知识点 $i'],
-            rewardLine: '本轮答对 $correct / $total',
-            primaryLabel: '返回',
-            onPrimary: back,
-            onGrowth: back,
+          child: SettlementPanel(
+            firstTryCorrect: correct,
+            total: total,
+            rewardText: '本轮答对 $correct / $total',
+            nextLabel: '返回',
+            onNext: back,
           ),
         ),
         if (extraLine != null)

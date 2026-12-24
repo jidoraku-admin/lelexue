@@ -57,9 +57,12 @@ class _DialoguePageState extends State<DialoguePage> {
       return const Center(child: Text('暂无补全对话题'));
     }
     if (_current >= widget.questions.length) {
-      return Center(
+      return SettlementPanel(
         key: const Key('dlp-done'),
-        child: Text('完成！得分 $_score / ${widget.questions.length}'),
+        firstTryCorrect: _score,
+        total: widget.questions.length,
+        nextLabel: '返回',
+        onNext: () => Navigator.of(context).maybePop(),
       );
     }
     final q = widget.questions[_current];

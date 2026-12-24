@@ -57,9 +57,12 @@ class _PassagePageState extends State<PassagePage> {
       return const Center(child: Text('暂无短文判断题'));
     }
     if (_current >= widget.questions.length) {
-      return Center(
+      return SettlementPanel(
         key: const Key('psp-done'),
-        child: Text('完成！得分 $_score / ${widget.questions.length}'),
+        firstTryCorrect: _score,
+        total: widget.questions.length,
+        nextLabel: '返回',
+        onNext: () => Navigator.of(context).maybePop(),
       );
     }
     final q = widget.questions[_current];

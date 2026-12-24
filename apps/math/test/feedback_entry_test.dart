@@ -4,6 +4,8 @@ import 'package:lelexue_math/feedback/math_feedback.dart';
 import 'package:lelexue_math/learn/learn_data.dart';
 import 'package:lelexue_math/learn/learn_page.dart';
 import 'package:lelexue_math/learn/practice_shell.dart';
+import 'package:lelexue_math/tools/tool_pages.dart';
+import 'package:lelexue_math/units/unit_manifest.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/feedback/feedback.dart';
 
@@ -80,5 +82,15 @@ void main() {
     expect(f.context.targetId, 'u2-story');
     expect(f.context.unit, '2');
     expect(f.client, same(fake));
+  });
+
+  testWidgets('工具页：入口在，点开表单', (t) async {
+    final tool = unitSpecFor(2)!.tool!;
+    await t.pumpWidget(MaterialApp(home: ToolPage(tool: tool)));
+    await t.pump();
+    expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
+    await t.tap(find.byKey(const Key('feedbackButton')));
+    await t.pumpAndSettle();
+    expect(find.byType(FeedbackSheet), findsOneWidget);
   });
 }
