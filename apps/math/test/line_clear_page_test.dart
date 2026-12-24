@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/build/line_clear_page.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   test('题目文件全部可解', () {
@@ -79,7 +80,10 @@ void main() {
   });
 
   testWidgets('关掉特效开关后消行不出现淡出', (tester) async {
-    LineClearEffects.enabled.value = false;
+    // 本机已存「关」：页面启动时 load() 读回，开关为关（持久化生效）。
+    SharedPreferences.setMockInitialValues(
+        {'lx_math_line_clear_effects': false});
+    LineClearEffects.enabled.value = true;
     addTearDown(() => LineClearEffects.enabled.value = true);
     await tester.pumpWidget(
       MaterialApp(
@@ -98,6 +102,8 @@ void main() {
         ),
       ),
     );
+    await tester.pump();
+    expect(LineClearEffects.enabled.value, isFalse);
     expect(find.byKey(const Key('lc-effects-switch')), findsOneWidget);
     await tester.tap(find.byKey(const Key('lc-piece-0')));
     await tester.tap(find.byKey(const Key('lc-row-0')));

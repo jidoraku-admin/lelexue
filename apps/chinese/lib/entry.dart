@@ -1486,6 +1486,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
             words: fragmentWordsFromRounds(
               lessonRounds.isNotEmpty ? lessonRounds : _rounds,
             ),
+            explanations: explanationsFromRounds(
+              lessonRounds.isNotEmpty ? lessonRounds : _rounds,
+            ),
             onAnswer: _reporter(unit, 'wordchain'),
           ),
         ),
@@ -1502,6 +1505,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
           '玩一玩：交叉填字',
           () => CrosswordPage(
             words: fragmentWordsFromRounds(
+              lessonRounds.isNotEmpty ? lessonRounds : _rounds,
+            ),
+            explanations: explanationsFromRounds(
               lessonRounds.isNotEmpty ? lessonRounds : _rounds,
             ),
             onAnswer: _reporter(unit, 'wordchain'),

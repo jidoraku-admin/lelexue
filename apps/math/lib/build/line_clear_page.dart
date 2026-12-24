@@ -129,6 +129,12 @@ class _LineClearPageState extends State<LineClearPage> {
   final List<(int, int)> _ghosts = []; // (编号, 消掉那行的格数)
   int _ghostSeq = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    LineClearEffects.load(); // 读回本机保存的特效开关
+  }
+
   void _tapRow(int r) {
     final s = _selected;
     if (s == null) {

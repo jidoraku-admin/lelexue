@@ -683,6 +683,26 @@
         { "id": "pipe", "label": "先移出导管再熄灭酒精灯", "bottle": "note", "why": "防止水倒吸入热的试管使试管炸裂。" },
         { "id": "plate", "label": "集满后盖好玻璃片正放", "bottle": "note", "why": "氧气密度比空气大，正放在桌上不易逸散。" }
       ]
+    },
+    {
+      "id": "ps-u02-k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 1,
+      "title": "倒水分类：过氧化氢制氧",
+      "explain": "过氧化氢在二氧化锰催化下分解，生成水和氧气。二氧化锰是催化剂，能改变反应速率，本身的质量和化学性质在反应前后不变。",
+      "bottles": [
+        { "id": "cat", "name": "催化剂" },
+        { "id": "prod", "name": "生成物" },
+        { "id": "set", "name": "装置与操作" }
+      ],
+      "items": [
+        { "id": "mno2", "label": "二氧化锰", "bottle": "cat", "why": "二氧化锰加快过氧化氢分解，是这个反应的催化剂。" },
+        { "id": "mass", "label": "反应前后质量不变", "bottle": "cat", "why": "催化剂本身的质量在反应前后不变。" },
+        { "id": "water", "label": "水", "bottle": "prod", "why": "过氧化氢分解生成水和氧气，水是生成物。" },
+        { "id": "oxygen", "label": "氧气", "bottle": "prod", "why": "氧气是过氧化氢分解的另一种生成物。" },
+        { "id": "cold", "label": "反应不需要加热", "bottle": "set", "why": "过氧化氢在二氧化锰作用下常温就能分解，用固体与液体不加热的装置。" },
+        { "id": "funnel", "label": "长颈漏斗下端伸到液面以下", "bottle": "set", "why": "形成液封，防止产生的氧气从漏斗口逸出。" }
+      ]
     }
   ]
 }
