@@ -78,6 +78,27 @@ void main() {
     expect(done, 1);
   });
 
+  testWidgets('C-IN-81：窄屏（320 宽）最后一步「完成」不超出右边', (tester) async {
+    tester.view.physicalSize = const Size(320, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(child: UnitAnimation(spec: spec(2))),
+        ),
+      ),
+    );
+    for (var i = 0; i < 6; i++) {
+      await tester.tap(find.byKey(const Key('unit-anim-next')));
+      await tester.pump();
+    }
+    final r = tester.getRect(find.byKey(const Key('unit-anim-done')));
+    expect(r.right, lessThanOrEqualTo(320));
+    expect(r.left, greaterThanOrEqualTo(0));
+    expect(tester.takeException(), isNull);
+  });
+
   test('脚本缺失或格式不对时抛出 FormatException', () {
     expect(
       () => parseChemistryCatalog(
