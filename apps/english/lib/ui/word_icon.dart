@@ -51,8 +51,6 @@ const Map<String, IconData> _byWord = {
   'fish': Icons.set_meal,
   'dinner': Icons.dinner_dining,
   'sharpener': Icons.content_cut,
-  'hair': Icons.face_3,
-  'nose': Icons.face_retouching_natural,
   'mouth': Icons.sentiment_very_satisfied,
   'juice': Icons.local_bar,
   'cola': Icons.sports_bar,
