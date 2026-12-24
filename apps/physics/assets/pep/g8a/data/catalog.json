@@ -426,6 +426,27 @@
         },
         {
           "type": "page",
+          "page": "t2_camera_photo",
+          "lesson": 2,
+          "label": "摄影棚：照相机拍远处的物体",
+          "key": "entry-ch05-camera-photo"
+        },
+        {
+          "type": "page",
+          "page": "t2_camera_projector",
+          "lesson": 2,
+          "label": "摄影棚：投影仪成放大的像",
+          "key": "entry-ch05-camera-projector"
+        },
+        {
+          "type": "page",
+          "page": "t2_camera_magnifier",
+          "lesson": 4,
+          "label": "摄影棚：放大镜看虚像",
+          "key": "entry-ch05-camera-magnifier"
+        },
+        {
+          "type": "page",
           "page": "ch05_lens_concept",
           "lesson": 1,
           "label": "第五章 概念关：透镜的会聚与发散"

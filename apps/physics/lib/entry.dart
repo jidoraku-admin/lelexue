@@ -1094,6 +1094,19 @@ final Map<String, Widget Function()> _pageRegistry = {
     'camera_studio',
     (c, f) => CameraStudioPage(check: c, onCheckPassed: f),
   ),
+  // PH-IN-73：第五章第 2、4 课的练直接落在摄影棚对应场景（照相机 c1、投影仪 p1、放大镜 m1）。
+  't2_camera_photo': () => _CheckedGame(
+    'camera_studio',
+    (c, f) => CameraStudioPage(check: c, onCheckPassed: f, sceneId: 'c1'),
+  ),
+  't2_camera_projector': () => _CheckedGame(
+    'camera_studio',
+    (c, f) => CameraStudioPage(check: c, onCheckPassed: f, sceneId: 'p1'),
+  ),
+  't2_camera_magnifier': () => _CheckedGame(
+    'camera_studio',
+    (c, f) => CameraStudioPage(check: c, onCheckPassed: f, sceneId: 'm1'),
+  ),
   't3_gauge': () => const T3GaugePage(),
   't4_curve': () => _CheckedGame(
     'heat_control',
