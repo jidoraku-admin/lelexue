@@ -14,6 +14,7 @@ import 'feedback_entry.dart';
 import 'ch04_straight_light_observation.dart';
 import 'ch04_straight_light_observation_page.dart';
 import 'hub_texts.dart';
+import 'physics_settlement.dart';
 
 class Ch04StraightLightSeriesPage extends StatefulWidget {
   const Ch04StraightLightSeriesPage({super.key, this.source, this.loader});
@@ -37,6 +38,7 @@ class _Ch04StraightLightSeriesPageState
   Object? _error;
   int _round = 0;
   int _correct = 0;
+  final List<bool> _results = [];
   bool _roundDone = false;
 
   @override
@@ -124,14 +126,24 @@ class _Ch04StraightLightSeriesPageState
           kind: FeedbackTargetKind.game,
           unit: 'u4',
         ),
-        body: Center(
-          child: Text(
-            _t('resultTemplate')
-                .replaceAll('{correct}', '$_correct')
-                .replaceAll('{total}', '${list.length}')
-                .replaceAll('{stars}', '$stars'),
-            key: const Key('light-series-result'),
-          ),
+        body: PhysicsSettlement(
+          key: const Key('light-series-result'),
+          results: _results,
+          summaryLine: _t('resultTemplate')
+              .replaceAll('{correct}', '$_correct')
+              .replaceAll('{total}', '${list.length}')
+              .replaceAll('{stars}', '$stars'),
+          learned: [
+            for (final sc in list)
+              SettlementLearnedItem(
+                title: sc.name,
+                explanation: (sc.spotAppears
+                    ? _t('factAppears')
+                    : _t('factNone')),
+              ),
+          ],
+          onNext: () => Navigator.of(context).maybePop(),
+          onBackToLesson: () => Navigator.of(context).maybePop(),
         ),
       );
     }
@@ -144,6 +156,7 @@ class _Ch04StraightLightSeriesPageState
             ui: _ui,
             onCompared: (ok) {
               if (ok) _correct++;
+              _results.add(ok);
               setState(() => _roundDone = true);
             },
           ),
