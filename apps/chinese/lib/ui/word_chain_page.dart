@@ -13,6 +13,9 @@ import 'package:shared/game_kit/game_kit.dart';
 
 import '../domain/word_chain_session.dart';
 import 'learn_page.dart';
+import '../feedback_entry.dart';
+
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 /// 自动进下一题的停留时长（测试用）。
 const autoNextDelayForTest = Duration(milliseconds: 1500);
@@ -129,6 +132,10 @@ class _WordChainPageState extends State<WordChainPage> {
     return LessonScaffold(
       subject: 'chinese',
       title: '词语接龙',
+      report: chineseReportButton(
+        targetId: 'word_chain',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: _roundIndex,
       total: _queue.length,
