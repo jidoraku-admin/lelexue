@@ -6,6 +6,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../../content/build_loader.dart';
 import '../../content/build_run_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import 'build_button_theme.dart';
 import 'run_stage.dart';
 
 /// C-R4 搭建加「试运行」：装好后点「试运行」，装置按装配结果出现现象。
@@ -102,10 +103,12 @@ class _BuildRunPageState extends State<BuildRunPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            DragBuildView(
-              engine: _engine,
-              submitLabel: '试运行',
-              onSubmitted: (_) => setState(() {}),
+            BuildButtonTheme(
+              child: DragBuildView(
+                engine: _engine,
+                submitLabel: '试运行',
+                onSubmitted: (_) => setState(() {}),
+              ),
             ),
             if (o != null) ...[
               const SizedBox(height: 12),
