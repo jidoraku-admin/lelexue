@@ -33,6 +33,20 @@ List<WordChainRound> orderRoadRounds(
   return out;
 }
 
+/// CH-136 ②：词牌搭路一次出 [count] 条路：先取本课的，不足用单元内其他课补。
+List<WordChainRound> roadRoundsForPlay(
+  List<WordChainRound> lesson,
+  List<WordChainRound> unit, {
+  int count = 5,
+}) {
+  final out = List.of(lesson);
+  for (final r in unit) {
+    if (out.length >= count) break;
+    if (!out.contains(r)) out.add(r);
+  }
+  return out.take(count).toList();
+}
+
 class WordRoadPage extends StatefulWidget {
   const WordRoadPage({
     super.key,
