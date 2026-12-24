@@ -142,29 +142,25 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「增」。起始词语「增加」，哪些词语可以接上？"
+        "text": "接龙字是「秋」。起始词语「秋风」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "增长"
+          "text": "放晴"
         },
         {
-          "text": "增添"
+          "text": "秋天"
         },
         {
-          "text": "落叶"
+          "text": "明朗"
         },
         {
-          "text": "排列"
-        },
-        {
-          "text": "图案"
+          "text": "地面"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -172,24 +168,23 @@
         "lesson": 5,
         "chain": {
           "rule": "same-key",
-          "startWord": "增加",
-          "startKey": "增",
+          "startWord": "秋风",
+          "startKey": "秋",
           "keys": [
-            "增",
-            "增",
-            "落",
-            "列",
-            "图"
+            "放",
+            "秋",
+            "明",
+            "地"
           ]
         },
-        "hint": "看看哪些词语里也有「增」字。"
+        "hint": "看看哪些词语里也有「秋」字。"
       },
       "explanation": {
-        "text": "「增长」「增添」都含有「增」字，可以接在「增加」后面。"
+        "text": "「秋天」都含有「秋」字，可以接在「秋风」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 2 单元 第 5 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -208,29 +203,25 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「斜」。起始词语「斜坡」，哪些词语可以接上？"
+        "text": "接龙字是「凉」。起始词语「清凉」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "斜阳"
+          "text": "秋风"
         },
         {
-          "text": "斜线"
+          "text": "凉爽"
         },
         {
-          "text": "庭院"
+          "text": "放晴"
         },
         {
-          "text": "磨刀"
-        },
-        {
-          "text": "萧条"
+          "text": "明朗"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -238,24 +229,23 @@
         "lesson": 4,
         "chain": {
           "rule": "same-key",
-          "startWord": "斜坡",
-          "startKey": "斜",
+          "startWord": "清凉",
+          "startKey": "凉",
           "keys": [
-            "斜",
-            "斜",
-            "庭",
-            "磨",
-            "萧"
+            "秋",
+            "凉",
+            "放",
+            "明"
           ]
         },
-        "hint": "看看哪些词语里也有「斜」字。"
+        "hint": "看看哪些词语里也有「凉」字。"
       },
       "explanation": {
-        "text": "「斜阳」「斜线」都含有「斜」字，可以接在「斜坡」后面。"
+        "text": "「凉爽」都含有「凉」字，可以接在「清凉」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 2 单元 第 4 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -274,29 +264,25 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「阔」。起始词语「宽阔」，哪些词语可以接上？"
+        "text": "接龙字是「树」。起始词语「枫树」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "阔步"
+          "text": "秋风"
         },
         {
-          "text": "开阔"
+          "text": "果树"
         },
         {
-          "text": "抖动"
+          "text": "放晴"
         },
         {
-          "text": "吟唱"
-        },
-        {
-          "text": "辽远"
+          "text": "明朗"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -304,24 +290,23 @@
         "lesson": 7,
         "chain": {
           "rule": "same-key",
-          "startWord": "宽阔",
-          "startKey": "阔",
+          "startWord": "枫树",
+          "startKey": "树",
           "keys": [
-            "阔",
-            "阔",
-            "抖",
-            "吟",
-            "辽"
+            "秋",
+            "树",
+            "放",
+            "明"
           ]
         },
-        "hint": "看看哪些词语里也有「阔」字。"
+        "hint": "看看哪些词语里也有「树」字。"
       },
       "explanation": {
-        "text": "「阔步」「开阔」都含有「阔」字，可以接在「宽阔」后面。"
+        "text": "「果树」都含有「树」字，可以接在「枫树」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 2 单元 第 7 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,

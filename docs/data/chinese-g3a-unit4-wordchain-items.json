@@ -20,29 +20,25 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「聚」。起始词语「聚会」，哪些词语可以接上？"
+        "text": "接龙字是「得」。起始词语「得到」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "聚集"
+          "text": "葫芦"
         },
         {
-          "text": "相聚"
+          "text": "来得及"
         },
         {
-          "text": "宣传"
+          "text": "声明"
         },
         {
-          "text": "吞咽"
-        },
-        {
-          "text": "恐惧"
+          "text": "神仙"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -50,24 +46,23 @@
         "lesson": 13,
         "chain": {
           "rule": "same-key",
-          "startWord": "聚会",
-          "startKey": "聚",
+          "startWord": "得到",
+          "startKey": "得",
           "keys": [
-            "聚",
-            "聚",
-            "宣",
-            "吞",
-            "恐"
+            "葫",
+            "得",
+            "声",
+            "神"
           ]
         },
-        "hint": "看看哪些词语里也有「聚」字。"
+        "hint": "看看哪些词语里也有「得」字。"
       },
       "explanation": {
-        "text": "「聚集」「相聚」都含有「聚」字，可以接在「聚会」后面。"
+        "text": "「来得及」都含有「得」字，可以接在「得到」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 4 单元 第 13 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -86,29 +81,25 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「宣」。起始词语「宣布」，哪些词语可以接上？"
+        "text": "接龙字是「要」。起始词语「要是」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "宣传"
+          "text": "葫芦"
         },
         {
-          "text": "宣读"
+          "text": "要好"
         },
         {
-          "text": "毁坏"
+          "text": "声明"
         },
         {
-          "text": "聚会"
-        },
-        {
-          "text": "恐惧"
+          "text": "神仙"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -116,24 +107,23 @@
         "lesson": 13,
         "chain": {
           "rule": "same-key",
-          "startWord": "宣布",
-          "startKey": "宣",
+          "startWord": "要是",
+          "startKey": "要",
           "keys": [
-            "宣",
-            "宣",
-            "毁",
-            "聚",
-            "恐"
+            "葫",
+            "要",
+            "声",
+            "神"
           ]
         },
-        "hint": "看看哪些词语里也有「宣」字。"
+        "hint": "看看哪些词语里也有「要」字。"
       },
       "explanation": {
-        "text": "「宣传」「宣读」都含有「宣」字，可以接在「宣布」后面。"
+        "text": "「要好」都含有「要」字，可以接在「要是」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 4 单元 第 13 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -152,29 +142,25 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「骨」。起始词语「骨头」，哪些词语可以接上？"
+        "text": "接龙字是「好」。起始词语「最好」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "骨架"
+          "text": "旅行"
         },
         {
-          "text": "排骨"
+          "text": "要好"
         },
         {
-          "text": "尾巴"
+          "text": "答应"
         },
         {
-          "text": "肚皮"
-        },
-        {
-          "text": "牙齿"
+          "text": "做梦"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -182,24 +168,23 @@
         "lesson": 12,
         "chain": {
           "rule": "same-key",
-          "startWord": "骨头",
-          "startKey": "骨",
+          "startWord": "最好",
+          "startKey": "好",
           "keys": [
-            "骨",
-            "骨",
-            "尾",
-            "肚",
-            "齿"
+            "旅",
+            "好",
+            "答",
+            "做"
           ]
         },
-        "hint": "看看哪些词语里也有「骨」字。"
+        "hint": "看看哪些词语里也有「好」字。"
       },
       "explanation": {
-        "text": "「骨架」「排骨」都含有「骨」字，可以接在「骨头」后面。"
+        "text": "「要好」都含有「好」字，可以接在「最好」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 4 单元 第 12 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -218,29 +203,25 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「瘦」。起始词语「瘦小」，哪些词语可以接上？"
+        "text": "接龙字是「得」。起始词语「来得及」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "瘦弱"
+          "text": "葫芦"
         },
         {
-          "text": "消瘦"
+          "text": "得到"
         },
         {
-          "text": "指甲"
+          "text": "声明"
         },
         {
-          "text": "衣服"
-        },
-        {
-          "text": "科学"
+          "text": "神仙"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -248,24 +229,23 @@
         "lesson": 11,
         "chain": {
           "rule": "same-key",
-          "startWord": "瘦小",
-          "startKey": "瘦",
+          "startWord": "来得及",
+          "startKey": "得",
           "keys": [
-            "瘦",
-            "瘦",
-            "指",
-            "衣",
-            "科"
+            "葫",
+            "得",
+            "声",
+            "神"
           ]
         },
-        "hint": "看看哪些词语里也有「瘦」字。"
+        "hint": "看看哪些词语里也有「得」字。"
       },
       "explanation": {
-        "text": "「瘦弱」「消瘦」都含有「瘦」字，可以接在「瘦小」后面。"
+        "text": "「得到」都含有「得」字，可以接在「来得及」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 4 单元 第 11 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,

@@ -20,29 +20,25 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「宜」。起始词语「适宜」，哪些词语可以接上？"
+        "text": "接龙字是「美」。起始词语「美妙」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "宜人"
+          "text": "大自然"
         },
         {
-          "text": "便宜"
+          "text": "鲜美"
         },
         {
-          "text": "返回"
+          "text": "音乐家"
         },
         {
-          "text": "青苔"
-        },
-        {
-          "text": "孤单"
+          "text": "手风琴"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -50,24 +46,23 @@
         "lesson": 20,
         "chain": {
           "rule": "same-key",
-          "startWord": "适宜",
-          "startKey": "宜",
+          "startWord": "美妙",
+          "startKey": "美",
           "keys": [
-            "宜",
-            "宜",
-            "返",
-            "苔",
-            "孤"
+            "大",
+            "美",
+            "音",
+            "手"
           ]
         },
-        "hint": "看看哪些词语里也有「宜」字。"
+        "hint": "看看哪些词语里也有「美」字。"
       },
       "explanation": {
-        "text": "「宜人」「便宜」都含有「宜」字，可以接在「适宜」后面。"
+        "text": "「鲜美」都含有「美」字，可以接在「美妙」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 7 单元 第 20 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,

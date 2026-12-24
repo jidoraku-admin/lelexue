@@ -9,61 +9,245 @@
   "items": [
     {
       "id": "chinese.g3a.u01.i201",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k021"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k021"
+      ],
       "itemType": "chinese.word_chain",
       "difficulty": 2,
-      "stem": { "text": "接龙字是「热」。起始词语「热闹」，哪些词语可以接上？" },
-      "options": [{ "text": "炎热" }, { "text": "飘扬" }, { "text": "粗壮" }, { "text": "洁白" }],
-      "answer": { "kind": "multi", "indexes": [0] },
-      "params": { "lesson": 1, "chain": { "rule": "same-key", "startWord": "热闹", "startKey": "热", "keys": ["热", "扬", "粗", "洁"] }, "hint": "看看哪些词语里也有「热」字。" },
-      "explanation": { "text": "「炎热」含有「热」字，可以接在「热闹」后面。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "接龙字是「热」。起始词语「热闹」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "炎热"
+        },
+        {
+          "text": "飘扬"
+        },
+        {
+          "text": "粗壮"
+        },
+        {
+          "text": "洁白"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0
+        ]
+      },
+      "params": {
+        "lesson": 1,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "热闹",
+          "startKey": "热",
+          "keys": [
+            "热",
+            "扬",
+            "粗",
+            "洁"
+          ]
+        },
+        "hint": "看看哪些词语里也有「热」字。"
+      },
+      "explanation": {
+        "text": "「炎热」含有「热」字，可以接在「热闹」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "chinese.g3a.u01.i203",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k023"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k023"
+      ],
       "itemType": "chinese.word_chain",
       "difficulty": 2,
-      "stem": { "text": "接龙字是「笛」。起始词语「风笛」，哪些词语可以接上？" },
-      "options": [{ "text": "汽笛" }, { "text": "狂欢" }, { "text": "放学" }, { "text": "阵雨" }],
-      "answer": { "kind": "multi", "indexes": [0] },
-      "params": { "lesson": 2, "chain": { "rule": "same-key", "startWord": "风笛", "startKey": "笛", "keys": ["笛", "狂", "学", "阵"] }, "hint": "看看哪些词语里也有「笛」字。" },
-      "explanation": { "text": "「汽笛」含有「笛」字，可以接在「风笛」后面。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "接龙字是「笛」。起始词语「风笛」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "汽笛"
+        },
+        {
+          "text": "狂欢"
+        },
+        {
+          "text": "放学"
+        },
+        {
+          "text": "阵雨"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0
+        ]
+      },
+      "params": {
+        "lesson": 2,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "风笛",
+          "startKey": "笛",
+          "keys": [
+            "笛",
+            "狂",
+            "学",
+            "阵"
+          ]
+        },
+        "hint": "看看哪些词语里也有「笛」字。"
+      },
+      "explanation": {
+        "text": "「汽笛」含有「笛」字，可以接在「风笛」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "chinese.g3a.u01.i205",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k025"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k025"
+      ],
       "itemType": "chinese.word_chain",
       "difficulty": 2,
-      "stem": { "text": "接龙字是「详」。起始词语「详细」，哪些词语可以接上？" },
-      "options": [{ "text": "详情" }, { "text": "详尽" }, { "text": "糊涂" }, { "text": "厉害" }, { "text": "例如" }],
-      "answer": { "kind": "multi", "indexes": [0, 1] },
-      "params": { "lesson": 3, "chain": { "rule": "same-key", "startWord": "详细", "startKey": "详", "keys": ["详", "详", "糊", "厉", "例"] }, "hint": "看看哪些词语里也有「详」字。" },
-      "explanation": { "text": "「详情」「详尽」都含有「详」字，可以接在「详细」后面。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "接龙字是「学」。起始词语「学校」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "山坡"
+        },
+        {
+          "text": "放学"
+        },
+        {
+          "text": "飘扬"
+        },
+        {
+          "text": "课文"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          1
+        ]
+      },
+      "params": {
+        "lesson": 3,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "学校",
+          "startKey": "学",
+          "keys": [
+            "山",
+            "学",
+            "飘",
+            "课"
+          ]
+        },
+        "hint": "看看哪些词语里也有「学」字。"
+      },
+      "explanation": {
+        "text": "「放学」都含有「学」字，可以接在「学校」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "chinese.g3a.u01.i206",
-      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["chinese.g3.v1.u01.k026"],
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k026"
+      ],
       "itemType": "chinese.word_chain",
       "difficulty": 2,
-      "stem": { "text": "接龙字是「诵」。起始词语「诵读」，哪些词语可以接上？" },
-      "options": [{ "text": "朗诵" }, { "text": "背诵" }, { "text": "糊涂" }, { "text": "厉害" }],
-      "answer": { "kind": "multi", "indexes": [0, 1] },
-      "params": { "lesson": 3, "chain": { "rule": "same-key", "startWord": "诵读", "startKey": "诵", "keys": ["诵", "诵", "糊", "厉"] }, "hint": "看看哪些词语里也有「诵」字。" },
-      "explanation": { "text": "「朗诵」「背诵」都含有「诵」字，可以接在「诵读」后面。" },
-      "source": { "origin": "original", "reference": "统编版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "接龙字是「课」。起始词语「课文」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "山坡"
+        },
+        {
+          "text": "功课"
+        },
+        {
+          "text": "学校"
+        },
+        {
+          "text": "飘扬"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          1
+        ]
+      },
+      "params": {
+        "lesson": 3,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "课文",
+          "startKey": "课",
+          "keys": [
+            "山",
+            "课",
+            "学",
+            "飘"
+          ]
+        },
+        "hint": "看看哪些词语里也有「课」字。"
+      },
+      "explanation": {
+        "text": "「功课」都含有「课」字，可以接在「课文」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     }
