@@ -1136,6 +1136,11 @@ final Map<String, Widget Function()> _pageRegistry = {
     'weigh_appraise',
     (c, f) => T6WeighPage(check: c, onCheckPassed: f, sceneId: 'w1'),
   ),
+  // PH-IN-73：第六章第 4 课（密度的应用）的练落在称量台鉴宝场景，称、量、算后判断真假。
+  't6_weigh_appraise': () => _CheckedGame(
+    'weigh_appraise',
+    (c, f) => T6WeighPage(check: c, onCheckPassed: f, sceneId: 'w3'),
+  ),
   'ch01_lab_puzzle': () => const Ch01LabPuzzlePage(),
   'ch01_observation': () => const _Ch01ObservationLoader(),
   'ch02_pitch_observation': () => const Ch02PitchObservationPage(),

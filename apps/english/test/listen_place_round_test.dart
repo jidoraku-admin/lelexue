@@ -95,9 +95,18 @@ void main() {
   final data = jsonDecode(
     File('assets/data/pep/listen_place.json').readAsStringSync(),
   ) as Map<String, dynamic>;
-  for (final n in [1, 2, 3]) {
+  for (final n in [2, 3]) {
     test('EN-T-329：Unit $n 无教材外的听音摆放数据', () {
       expect(listenPlaceItemsFromJson(data, 'unit$n', seed: 3), isEmpty);
     });
   }
+
+  test('EN-T-392：Unit 1 按教材 Point to your ___ 重建，答案都在选项里', () {
+    final items = listenPlaceItemsFromJson(data, 'unit1', seed: 3, count: 5);
+    expect(items, hasLength(5));
+    for (final it in items) {
+      expect(it.options, contains(it.item));
+      expect(it.slot, it.item);
+    }
+  });
 }

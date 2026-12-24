@@ -64,7 +64,14 @@ void main() {
       await _tap(t, 'ps-item-${i.id}');
       await _tap(t, 'ps-bottle-${i.bottleId}');
     }
-    expect(find.textContaining('🌸'), findsNWidgets(3));
-    expect(find.byType(FeedbackSheet), findsOneWidget);
+    // 走到结算页：乐乐、星级、下一步。
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.byType(Mascot), findsOneWidget);
+    expect(find.byType(LxStars), findsOneWidget);
+    expect(find.text('下一步'), findsOneWidget);
+    expect(
+      find.textContaining('一次答对 ${l.items.length - 1} /'),
+      findsOneWidget,
+    );
   });
 }

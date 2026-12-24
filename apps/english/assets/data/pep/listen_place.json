@@ -2,6 +2,23 @@
   "edition": "pep",
   "authored_by": "ai",
   "validation": "passed",
-  "note": "听音摆放（R3）数据，新课只改此文件（决定 0082）；U1–U3 数据已按 EN-T-329 删除（教材无 Put the ___ on the desk 载体句与 desk/shelf/box/bag 场景，到相应课按教材重建）",
-  "units": {}
+  "note": "听音摆放（R3）数据，新课只改此文件（决定 0082）；U2、U3 数据已按 EN-T-329 删除；U1 按教材 p5 Point to your ___ / Wave your ___ 指令重建（EN-T-392）：听到指令，把对应部位的词卡放到身体上",
+  "units": {
+    "unit1": {
+      "slots": [
+        {"id": "ear", "label": "ear", "zh": "耳朵"},
+        {"id": "eye", "label": "eye", "zh": "眼睛"},
+        {"id": "mouth", "label": "mouth", "zh": "嘴"},
+        {"id": "hand", "label": "hand", "zh": "手"},
+        {"id": "arm", "label": "arm", "zh": "手臂"}
+      ],
+      "tasks": [
+        {"item": "ear", "slot": "ear", "prompt": "Point to your ear.", "audio": "Point to your ear.", "options": ["ear", "eye", "mouth", "hand", "arm"]},
+        {"item": "eye", "slot": "eye", "prompt": "Point to your eye.", "audio": "Point to your eye.", "options": ["ear", "eye", "mouth", "hand", "arm"]},
+        {"item": "mouth", "slot": "mouth", "prompt": "Point to your mouth.", "audio": "Point to your mouth.", "options": ["ear", "eye", "mouth", "hand", "arm"]},
+        {"item": "hand", "slot": "hand", "prompt": "Wave your hand.", "audio": "Wave your hand.", "options": ["ear", "eye", "mouth", "hand", "arm"]},
+        {"item": "arm", "slot": "arm", "prompt": "Wave your arm.", "audio": "Wave your arm.", "options": ["ear", "eye", "mouth", "hand", "arm"]}
+      ]
+    }
+  }
 }

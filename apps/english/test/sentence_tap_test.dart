@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/services.dart' show CachingAssetBundle, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/widgets/settlement_panel.dart';
+import 'package:shared/widgets/widgets.dart' show Mascot;
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/domain/sentence_tap_round.dart';
 import 'package:lelexue_english/ui/sentence_tap_page.dart';
@@ -157,18 +159,13 @@ void main() {
         }
       }
       expect(find.byKey(const ValueKey('sentence-tap-result')), findsOneWidget);
-      // 结算页：5 句整句竖排列出，不截断。
-      final ens = find.byWidgetPredicate(
-        (w) =>
-            w.key is ValueKey<String> &&
-            (w.key! as ValueKey<String>).value.startsWith(
-              'sentence-tap-result-en-',
-            ),
-      );
-      expect(ens, findsNWidgets(5));
-      for (final e in ens.evaluate()) {
-        expect((e.widget as Text).data!.contains('…'), isFalse);
-      }
+      // 结算页（EN-T-400）：套共通结算面板，学到的 5 句收在「这一局学到了什么」里。
+      expect(find.byType(SettlementPanel), findsOneWidget);
+      expect(find.byType(Mascot), findsOneWidget, reason: '看到乐乐');
+      expect(find.byIcon(Icons.star_rounded), findsWidgets, reason: '看到星级');
+      expect(find.text('再来一组'), findsOneWidget, reason: '看到下一步');
+      expect(find.text('回到课'), findsOneWidget);
+      expect(find.text('这一局学到了什么'), findsOneWidget);
     });
   }
 }

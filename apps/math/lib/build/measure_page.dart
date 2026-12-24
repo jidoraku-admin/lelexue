@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'math_settlement.dart';
 import 'measure_judge.dart';
 
 /// 答错提示：只说方向。
@@ -153,21 +154,14 @@ class _MassPracticePageState extends State<MassPracticePage> {
   @override
   Widget build(BuildContext context) {
     if (_index >= _count) {
-      return Center(
-        child: LxCard(
-          key: const Key('measure-rest'),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                '这一组做完啦！答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
-                key: const Key('measure-summary'),
-              ),
-              const SizedBox(height: 8),
-              const Text('视视：站起来动一动，让眼睛休息一下吧。进度已经记好了，想继续随时回来。'),
-            ],
-          ),
-        ),
+      return mathSettlement(
+        prefix: 'measure',
+        tracker: _tracker,
+        learned: mathLearnedItems([
+          for (var i = 0; i < _count; i++)
+            (title: widget.items[i].prompt, hint: widget.items[i].hint),
+        ]),
+        onBack: widget.onBackToLearn,
       );
     }
     final item = _item;
@@ -187,7 +181,7 @@ class _MassPracticePageState extends State<MassPracticePage> {
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 12),
-          _balance(item, tilt),
+          _balance(item, tilt, _pan.fold<int>(0, (a, b) => a + b) - item.objectG),
           const SizedBox(height: 12),
           const Text('砝码：拖进右盘，或点一下放进去'),
           const SizedBox(height: 6),
@@ -248,11 +242,13 @@ class _MassPracticePageState extends State<MassPracticePage> {
     );
   }
 
-  Widget _balance(MassItem item, BalanceTilt tilt) {
+  Widget _balance(MassItem item, BalanceTilt tilt, int diffG) {
+    // 倾斜随差距变化：差得越多歪得越明显，差一点也看得出（最小 0.1，最大 0.35 弧度）。
+    final mag = (0.1 + 0.5 * diffG.abs() / item.objectG).clamp(0.1, 0.35);
     final angle = switch (tilt) {
       BalanceTilt.level => 0.0,
-      BalanceTilt.objectHeavier => -0.12,
-      BalanceTilt.weightsHeavier => 0.12,
+      BalanceTilt.objectHeavier => -mag,
+      BalanceTilt.weightsHeavier => mag,
     };
     final left = Column(
       children: [
