@@ -1,0 +1,88 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/content/fragment_words_model.dart';
+import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
+import 'package:lelexue_chemistry/slices/fragment_words/fragment_words_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/core.dart';
+
+List<FragmentLevel> _levels() => parseFragmentLevels(
+  File('assets/rj/g9a/data/chemistry_fragment_words.json').readAsStringSync(),
+);
+
+void main() {
+  test('数据：化学式与名称拼写正确，碎片池数量对', () {
+    final lv = _levels();
+    expect(lv.length, greaterThanOrEqualTo(2));
+    final texts = {
+      for (final l in lv)
+        for (final t in l.targets) t.id: t.text,
+    };
+    expect(texts['h2o2'], 'H₂O₂');
+    expect(texts['mno2'], 'MnO₂');
+    expect(texts['co2'], 'CO₂');
+    expect(texts['fe3o4'], 'Fe₃O₄');
+    expect(texts['name-fe3o4'], '四氧化三铁');
+    for (final l in lv) {
+      final need = l.targets.fold<int>(0, (a, t) => a + t.answer.length);
+      expect(l.pool.length, need + l.extraFragments.length);
+    }
+  });
+
+  test('判定：顺序须一致，未凑够不判', () {
+    final t = _levels().first.targets.first; // H₂O₂
+    expect(judgeFragments(t, ['H', '₂']), FragmentVerdict.incomplete);
+    expect(judgeFragments(t, ['H', '₂', 'O', '₂']), FragmentVerdict.correct);
+    expect(judgeFragments(t, ['₂', 'H', 'O', '₂']), FragmentVerdict.wrong);
+  });
+
+  test('数据校验：缺字段报错', () {
+    expect(() => parseFragmentLevels('{"levels": []}'), throwsFormatException);
+    expect(() => parseFragmentLevels('{"x":1}'), throwsFormatException);
+  });
+
+  testWidgets('页面：拼错放回并提示，拼对划掉，全部拼完出现学到内容', (t) async {
+    final s = ChemistryScoring(userId: UserId('u'));
+    final l = _levels().first;
+    final pool = l.pool;
+    await t.binding.setSurfaceSize(const Size(500, 1600));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      MaterialApp(
+        home: FragmentWordsPage(scoring: s, level: l),
+      ),
+    );
+    expect(find.byKey(const Key('fw-finger')), findsOneWidget);
+
+    Future<void> spell(List<String> seq) async {
+      final used = <int>{};
+      for (final f in seq) {
+        final i = [
+          for (var k = 0; k < pool.length; k++)
+            if (pool[k] == f && !used.contains(k)) k,
+        ].first;
+        used.add(i);
+        await t.tap(find.byKey(Key('fw-frag-$i')));
+        await t.pump();
+      }
+    }
+
+    // 目标 1 H₂O₂：先拼错。
+    await spell(['O', 'O', '₂', 'H']);
+    expect(find.byKey(const Key('fw-note')), findsOneWidget);
+    expect(find.text('已拼好 0/4 个'), findsOneWidget);
+
+    for (final tg in l.targets) {
+      await t.tap(find.byKey(Key('fw-target-${tg.id}')));
+      await t.pump();
+      await spell(tg.answer);
+    }
+    expect(find.text('已拼好 4/4 个'), findsOneWidget);
+    expect(find.byKey(const Key('fw-learned')), findsOneWidget);
+    await t.ensureVisible(find.byKey(const Key('fw-learn-o2')));
+    await t.tap(find.byKey(const Key('fw-learn-o2')));
+    await t.pumpAndSettle();
+    expect(find.textContaining('一个氧分子'), findsOneWidget);
+  });
+}
