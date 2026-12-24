@@ -34,6 +34,7 @@ void main() {
       'placeValue',
       'sumPick',
       'tilePlace',
+      'lineClear',
     };
     for (final u in catalog.units) {
       for (final e in u.stepFiles.entries) {
@@ -72,5 +73,6 @@ void main() {
     expect(having('placeValue'), {4});
     expect(having('sumPick'), {2, 3, 4, 6}); // MA-105
     expect(having('tilePlace'), {6}); // MA-104
+    expect(having('lineClear'), {6}); // MA-104
   });
 }

@@ -2,7 +2,6 @@ import 'package:lelexue_chinese/domain/lesson_learn.dart';
 import 'package:lelexue_chinese/ui/dictation_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LxIconButton;
 
 CharCard _c(String ch, String word) => CharCard(
   char: ch,
@@ -58,13 +57,14 @@ void main() {
     expect(find.textContaining('%'), findsNothing);
   });
 
-  testWidgets('没有读音资源时喇叭置灰', (t) async {
+  testWidgets('CH-136 ④：没有录音时改看拼音写字，仍可走完', (t) async {
     await t.pumpWidget(
       MaterialApp(home: DictationPage(cards: [_c('清', '清水')])),
     );
-    final b = t.widget<LxIconButton>(
-      find.byKey(const ValueKey('dictation-speak')),
-    );
-    expect(b.onPressed, isNull);
+    expect(find.byKey(const ValueKey('dictation-speak')), findsNothing);
+    expect(find.text('p'), findsOneWidget);
+    expect(find.text('□水'), findsOneWidget);
+    await _round(t, correct: true);
+    expect(find.byKey(const ValueKey('dictation-done')), findsOneWidget);
   });
 }

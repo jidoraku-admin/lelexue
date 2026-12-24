@@ -121,27 +121,56 @@ class _DictationPageState extends State<DictationPage> {
     );
   }
 
-  Widget _listen(String ch) => Column(
-    children: [
-      const Text(
-        '听一听，是哪个字？',
-        style: TextStyle(fontSize: 18, color: LxColors.text),
-      ),
-      LxIconButton(
-        key: const ValueKey('dictation-speak'),
-        tooltip: widget.onSpeak == null ? '读音录音还没准备好' : '再听一遍',
-        icon: Icons.volume_up,
-        onPressed: widget.onSpeak == null
-            ? null
-            : () => widget.onSpeak!(_clue(ch)),
-      ),
-      LxButton.primary(
-        key: const ValueKey('dictation-to-write'),
-        label: '听好了',
-        onPressed: () => setState(() => _phase = _Phase.write),
-      ),
-    ],
-  );
+  Widget _listen(String ch) {
+    // CH-136 ④：没有录音时改「看拼音写字」，不再出现点不了的喇叭。
+    if (widget.onSpeak == null) {
+      final clue = _clue(ch);
+      final hint = clue == ch ? '' : clue.replaceAll(ch, '□');
+      return Column(
+        children: [
+          const Text(
+            '看拼音，想一想是哪个字？',
+            style: TextStyle(fontSize: 18, color: LxColors.text),
+          ),
+          Text(
+            widget.cards[ch]!.pinyin,
+            key: const ValueKey('dictation-pinyin'),
+            style: const TextStyle(fontSize: 32, color: LxColors.text),
+          ),
+          if (hint.isNotEmpty)
+            Text(
+              hint,
+              key: const ValueKey('dictation-pinyin-word'),
+              style: const TextStyle(fontSize: 20, color: LxColors.text),
+            ),
+          LxButton.primary(
+            key: const ValueKey('dictation-to-write'),
+            label: '想好了',
+            onPressed: () => setState(() => _phase = _Phase.write),
+          ),
+        ],
+      );
+    }
+    return Column(
+      children: [
+        const Text(
+          '听一听，是哪个字？',
+          style: TextStyle(fontSize: 18, color: LxColors.text),
+        ),
+        LxIconButton(
+          key: const ValueKey('dictation-speak'),
+          tooltip: '再听一遍',
+          icon: Icons.volume_up,
+          onPressed: () => widget.onSpeak!(_clue(ch)),
+        ),
+        LxButton.primary(
+          key: const ValueKey('dictation-to-write'),
+          label: '听好了',
+          onPressed: () => setState(() => _phase = _Phase.write),
+        ),
+      ],
+    );
+  }
 
   Widget _write() => Column(
     children: [

@@ -6,6 +6,9 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import '../../feedback_entry.dart';
 
 import '../../core/physics_assets.dart';
 import '../t3_gauge/t3_gauge.dart';
@@ -972,6 +975,11 @@ class _T6WeighPageState extends State<T6WeighPage> {
       title: d.text('pageTitle'),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 't6_weigh',
+        kind: FeedbackTargetKind.game,
+        unit: 'u6',
+      ),
       body: body,
     );
   }

@@ -9,6 +9,9 @@ import 'package:shared/widgets/widgets.dart'
 import '../domain/lesson_learn.dart';
 import 'char_card_view.dart';
 import 'lesson_art.dart';
+import '../feedback_entry.dart';
+
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 /// CH-66-b：每课「学习关」。一屏只做一件事，可上一屏、下一屏、跳过；
 /// 小检查答错重放对应屏，第二次答错也放行（不卡人）；末屏为本课要点，点「完成」才算学完。
@@ -208,6 +211,10 @@ class _LearnPageState extends State<LearnPage> {
     return LessonScaffold(
       subject: 'chinese',
       title: widget.lesson.title,
+      report: chineseReportButton(
+        targetId: 'learn',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 0,
       step: _i + 1,
       total: _count,
@@ -299,6 +306,10 @@ class KnowledgeCardBookPage extends StatelessWidget {
     return LessonScaffold(
       subject: 'chinese',
       title: '知识卡册',
+      report: chineseReportButton(
+        targetId: 'learn',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 0,
       onClose: () => Navigator.maybeOf(context)?.maybePop(),
       body: cards.isEmpty

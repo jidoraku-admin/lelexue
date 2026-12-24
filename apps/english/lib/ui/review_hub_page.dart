@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/progress_store.dart';
+import '../feedback_entry.dart';
 import '../domain/progress.dart';
 import '../domain/review_card.dart';
 import '../domain/spaced_review.dart';
@@ -70,7 +71,10 @@ class ReviewHubPage extends StatelessWidget {
           ).questions;
 
     return Scaffold(
-      appBar: AppBar(title: Text('复习 · ${unit.code}')),
+      appBar: AppBar(
+        title: Text('复习 · ${unit.code}'),
+        actions: [englishReportButton(gameId: 'review_hub')],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -190,7 +194,10 @@ class _PracticeSetPageState extends State<PracticeSetPage> {
   Widget build(BuildContext context) {
     if (_done) {
       return Scaffold(
-        appBar: AppBar(title: Text(widget.title)),
+        appBar: AppBar(
+          title: Text(widget.title),
+          actions: [englishReportButton(gameId: 'review_practice')],
+        ),
         body: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -210,7 +217,10 @@ class _PracticeSetPageState extends State<PracticeSetPage> {
     }
     final q = widget.questions[_i];
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+      appBar: AppBar(
+        title: Text(widget.title),
+        actions: [englishReportButton(gameId: 'review_practice')],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

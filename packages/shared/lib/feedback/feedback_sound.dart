@@ -15,6 +15,10 @@ class FeedbackSound {
   final FeedbackSettings settings;
   final FeedbackSoundBackend? backend;
 
+  /// 进程级默认实例：hub 启动时安装，各科的 AnswerFeedback 不传 sound 时自动使用，
+  /// 各科不必自己接音频后端。未安装时为 null（组件显示「声音已关闭」）。
+  static FeedbackSound? instance;
+
   /// 返回是否真的发出了声音（静音时为 false，界面据此显示可见替代）。
   Future<bool> play(FeedbackTone tone) async {
     final b = backend;

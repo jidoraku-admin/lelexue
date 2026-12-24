@@ -4,6 +4,7 @@ import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'line_clear_judge.dart';
 import '../catalog/kp_id.dart';
@@ -250,6 +251,48 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// 读题目文件后进入消行关卡；读不出时给友好提示。
+class LineClearPracticeLoader extends StatelessWidget {
+  const LineClearPracticeLoader({
+    super.key,
+    required this.loadSource,
+    this.onMasteryDrafts,
+  });
+  final Future<String> Function() loadSource;
+  final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<String>(
+      future: loadSource(),
+      builder: (context, snap) {
+        if (snap.hasError) {
+          return mathLoadFrame(
+            context,
+            const Center(
+              key: Key('lc-load-error'),
+              child: Text('这组题暂时打不开，先去做别的题吧。'),
+            ),
+          );
+        }
+        if (!snap.hasData) {
+          return mathLoadFrame(
+            context,
+            const Center(child: CircularProgressIndicator()),
+          );
+        }
+        return mathLoadFrame(
+          context,
+          LineClearSeriesPage(
+            items: parseLineClearItems(snap.data!),
+            onMasteryDrafts: onMasteryDrafts,
+          ),
+        );
+      },
     );
   }
 }
