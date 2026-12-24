@@ -11,6 +11,7 @@
 - GET /admin/feedback/adopted?status=adopted：供导出脚本，运营令牌。
 - PUT /admin/feedback/{id}/done：标已处理。
 非运营会话一律 403（同 playtime-config）。
+实现细节（S-72-a）：提交成功 201 {id, duplicate:false}，重复 200 {id, duplicate:true}；超每日 10 条 429 daily_limit；text/expected/textbook_page/wrong_target 含手机号或证件号形态 400 pii_suspected；运营会话提交 403。审核列表回 {items, page}（每页 50，JSON 字段 snake_case，unsure=expected 为 unsure）；/admin/feedback/adopted 接受 status=adopted（默认）或 done；done 只能由 adopted 转入。依据判定：纠错缺 wrong_target 或 expected、老师选 unsure、评价缺 reasons 或位置 → 400 evidence_missing；缺 wrong_kind 或位置的纠错可提交，evidence_complete=false。V10 同时把 identity_session.kind 加宽到 32（原 16 装不下老师账号 CLASS_OR_INSTITUTION）。
 
 ## 3. 客户端
 - packages/shared/lib/feedback/：FeedbackButton 与 FeedbackSheet（类别下拉、一句话、隐私提示、提交成功/失败/超限提示）、FeedbackContext（科目、单元、课、目标 id、片内秒数）、FeedbackClient（走 Identity 客户端，接口可替换为测试用假实现）。视频页入口取当前播放秒数；提交时不中断播放（先暂停，关闭后可继续）。
