@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'report_entry.dart';
+
 /// 关卡讲解前置页：先显示讲解动画，点「开始」后进入关卡本体。
 /// 动画自带「跳过」；本页的按钮随时可进入关卡，不强制看完。
 class IntroGate extends StatefulWidget {
@@ -30,6 +32,7 @@ class _IntroGateState extends State<IntroGate> {
     return LessonScaffold(
       subject: 'chemistry',
       title: widget.title,
+      report: ChemReportButton(targetId: widget.title),
       phase: 0,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(

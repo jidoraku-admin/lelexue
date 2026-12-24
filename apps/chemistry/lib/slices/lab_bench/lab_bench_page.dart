@@ -3,6 +3,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/lab_bench_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../report_entry.dart';
 
 /// C-R2 实验台：先在仪器架取一件仪器，再选一个操作，台面出现对应状态。
 /// 做错台面不前进，只给「应该怎样」的提示；可撤销重做。不计时，做错不扣分。
@@ -73,6 +74,7 @@ class _LabBenchPageState extends State<LabBenchPage> {
       return LessonScaffold(
         subject: 'chemistry',
         title: q.title,
+        report: ChemReportButton(targetId: q.title),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: Padding(
@@ -98,6 +100,7 @@ class _LabBenchPageState extends State<LabBenchPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: q.title,
+      report: ChemReportButton(targetId: q.title),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(

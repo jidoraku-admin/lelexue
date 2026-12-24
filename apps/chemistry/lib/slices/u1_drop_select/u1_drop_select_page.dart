@@ -6,6 +6,7 @@ import '../chemistry_result.dart';
 import '../../content/chemistry_unit1_drop_content.dart';
 import '../../content/question.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../report_entry.dart';
 
 /// 第一单元「下落选择」：一张变化的卡片从上方落下，学生把它投进「化学变化」或「物理变化」的箱子。
 ///
@@ -69,6 +70,7 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: widget.title,
+      report: ChemReportButton(targetId: widget.title),
       phase: 1,
       step: _finished ? 0 : _index + 1,
       total: _finished ? 0 : widget.questions.length,

@@ -4,6 +4,8 @@ import 'package:shared/story_film/story_film_video_backend.dart';
 import 'package:shared/story_film/story_film_widgets.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'report_entry.dart';
+
 /// 测试用：替换播放后端；默认走 video_player。
 StoryFilmBackendFactory? chemistryStoryFilmBackendOverride;
 
@@ -41,6 +43,7 @@ class _UnitStoryPageState extends State<UnitStoryPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: widget.film.title,
+      report: ChemReportButton(targetId: widget.film.title),
       phase: 0,
       onClose: _leave,
       body: SingleChildScrollView(
