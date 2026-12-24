@@ -1,7 +1,7 @@
 {
  "edition": "pep",
  "authored_by": "ai",
- "validation": "not_checked",
+ "validation": "passed",
  "note": "考场切磋（R11）数据：每单元的考官、古籍页和任务列表，任务引用 R1–R3 数据；新课只改此文件（决定 0082）。字段：units.<unit>.examiner.name、scroll.title/text、tasks[].kind(word_drag|sentence_blocks|listen_place)/count",
  "units": {
   "unit1": {
