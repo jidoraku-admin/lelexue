@@ -4,6 +4,7 @@ import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/feedback/feedback.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
@@ -93,6 +94,27 @@ class LineClearPage extends StatefulWidget {
   State<LineClearPage> createState() => _LineClearPageState();
 }
 
+/// 消行特效开关（淡出与音效），默认开；只存本机。
+class LineClearEffects {
+  static final ValueNotifier<bool> enabled = ValueNotifier<bool>(true);
+  static const _k = 'lx_math_line_clear_effects';
+
+  static Future<void> load() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      enabled.value = p.getBool(_k) ?? true;
+    } catch (_) {}
+  }
+
+  static Future<void> set(bool v) async {
+    enabled.value = v;
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setBool(_k, v);
+    } catch (_) {}
+  }
+}
+
 class _LineClearPageState extends State<LineClearPage> {
   late final LineClearBoard _board = LineClearBoard(
     rows: [for (final c in widget.item.capacities) ClearRow(capacity: c)],
@@ -131,11 +153,13 @@ class _LineClearPageState extends State<LineClearPage> {
           _selected = null;
           _msg = '凑满啦！${[..._placed[r], size].join('+')}=$cap，这一行消掉！';
           _placed.removeAt(r); // 棋盘消行后行下标整体前移
-          if (!(MediaQuery.maybeOf(context)?.disableAnimations ?? false)) {
-            _ghosts.add((_ghostSeq++, cap));
+          if (LineClearEffects.enabled.value) {
+            if (!(MediaQuery.maybeOf(context)?.disableAnimations ?? false)) {
+              _ghosts.add((_ghostSeq++, cap));
+            }
+            // 音效走共通对错反馈；静音或无后端时静默，画面淡出与文字就是替代。
+            FeedbackSound.instance?.play(FeedbackTone.correct);
           }
-          // 音效走共通对错反馈；静音或无后端时静默，画面淡出与文字就是替代。
-          FeedbackSound.instance?.play(FeedbackTone.correct);
         case PlaceOutcome.invalid:
           break;
       }
@@ -149,6 +173,16 @@ class _LineClearPageState extends State<LineClearPage> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(widget.item.prompt, key: const Key('lc-prompt')),
+        ValueListenableBuilder<bool>(
+          valueListenable: LineClearEffects.enabled,
+          builder: (context, on, _) => SwitchListTile(
+            key: const Key('lc-effects-switch'),
+            dense: true,
+            title: const Text('消行特效与音效'),
+            value: on,
+            onChanged: LineClearEffects.set,
+          ),
+        ),
         for (final (gid, cap) in List.of(_ghosts))
           TweenAnimationBuilder<double>(
             key: ValueKey('ghost-$gid'),

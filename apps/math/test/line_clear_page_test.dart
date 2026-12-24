@@ -78,6 +78,33 @@ void main() {
     expect(find.byKey(const Key('lc-ghost')), findsNothing);
   });
 
+  testWidgets('关掉特效开关后消行不出现淡出', (tester) async {
+    LineClearEffects.enabled.value = false;
+    addTearDown(() => LineClearEffects.enabled.value = true);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: LineClearPage(
+              item: const LineClearItem(
+                id: 'z',
+                prompt: 'p',
+                capacities: [4],
+                pieces: [4],
+                knowledgePointId: 'math.g3.v1.u06.k006',
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.byKey(const Key('lc-effects-switch')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('lc-piece-0')));
+    await tester.tap(find.byKey(const Key('lc-row-0')));
+    await tester.pump();
+    expect(find.byKey(const Key('lc-ghost')), findsNothing);
+  });
+
   testWidgets('块比空位大：提示多了几份并记一次未成功', (tester) async {
     var miss = 0;
     await tester.pumpWidget(
