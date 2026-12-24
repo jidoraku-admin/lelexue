@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch01_boss_page.dart';
 import 'package:lelexue_physics/ch04_reflection_observation.dart';
 import 'package:lelexue_physics/ch04_reflection_observation_page.dart';
+import 'package:lelexue_physics/ch05_lens_concept_page.dart';
 import 'package:lelexue_physics/choice_level_page.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
 import 'package:lelexue_physics/feedback_entry.dart';
@@ -135,6 +136,29 @@ void main() {
     await tester.tap(find.text('提交'));
     await tester.pumpAndSettle();
     expect(fake.submitted.single.context.targetId, 'ch04_reflection_observation');
+    expect(fake.submitted.single.context.hasPosition, isTrue);
+  });
+
+  testWidgets('第五章透镜概念页有入口，位置带玩法 id', (tester) async {
+    final fake = FakeFeedbackClient();
+    physicsFeedbackClient = fake;
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final level = const ChoiceLevelLoader().parseLevel(
+      File('assets/pep/g8a/data/ch05-lens-concept.json').readAsStringSync(),
+    );
+    await tester.pumpWidget(MaterialApp(home: Ch05LensConceptPage(level: level)));
+    expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('feedbackButton')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('target:单位')));
+    await tester.tap(find.byKey(const Key('kind:答案不对')));
+    await tester.tap(find.byKey(const Key('expected:我不确定')));
+    await tester.pump();
+    await tester.tap(find.text('提交'));
+    await tester.pumpAndSettle();
+    expect(fake.submitted.single.context.targetId, 'ch05_lens_concept');
     expect(fake.submitted.single.context.hasPosition, isTrue);
   });
 }

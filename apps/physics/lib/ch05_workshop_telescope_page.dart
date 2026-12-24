@@ -7,6 +7,9 @@ import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/drag_build_view.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import 'feedback_entry.dart';
 
 import 'build_button_theme.dart';
 
@@ -61,6 +64,11 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
           '${PhysicsCatalog.current.unit(5).chapterLabel} ${_d.text('workshopTitle', {'title': _d.title})}',
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch05_workshop_telescope',
+        kind: FeedbackTargetKind.game,
+        unit: 'u5',
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
