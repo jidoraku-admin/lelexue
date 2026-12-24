@@ -55,6 +55,40 @@ void main() {
     expect(find.textContaining('再想想'), findsOneWidget);
   });
 
+  const q3 = Question(
+    id: 'e3',
+    knowledgePointId: 'chemistry.g9.v1.u01.k001',
+    level: 3,
+    prompt: 'p',
+    options: ['冰融化', '铁生锈', '水蒸发'],
+    answerIndex: 1,
+    explanation: 'e',
+  );
+
+  testWidgets('3★ 迁移档是排除法：剩下正确项才算对', (tester) async {
+    await _open(tester, q3);
+    expect(find.byKey(const Key('eliminate-hint')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('eliminate-card-0')));
+    await tester.pump();
+    final submit = find.byKey(const Key('eliminate-submit'));
+    await tester.tap(find.byKey(const Key('eliminate-card-2')));
+    await tester.pump();
+    await tester.tap(submit);
+    await tester.pump();
+    expect(find.text('查看结果'), findsOneWidget);
+    expect(find.textContaining('再想想'), findsNothing);
+  });
+
+  testWidgets('3★ 排除错了：给出正确答案', (tester) async {
+    await _open(tester, q3);
+    await tester.tap(find.byKey(const Key('eliminate-card-1')));
+    await tester.tap(find.byKey(const Key('eliminate-card-2')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('eliminate-submit')));
+    await tester.pump();
+    expect(find.textContaining('再想想'), findsOneWidget);
+  });
+
   testWidgets('1★ 仍是选择题', (tester) async {
     await _open(
       tester,
