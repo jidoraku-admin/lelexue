@@ -9,6 +9,7 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/guess_sort_adapter.dart';
 import '../domain/guess_sort_round.dart';
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
 /// 分拣篮（R8）：把词拖进（或点）正确的篮子并听读音；放错回弹，可重来，不扣分。
@@ -40,6 +41,8 @@ class _GuessSortPageState extends State<GuessSortPage> {
   int _seed = 0;
   String? _message;
   bool _finished = false;
+  int _firstTry = 0;
+  int _placed = 0;
 
   @override
   void initState() {
@@ -61,13 +64,20 @@ class _GuessSortPageState extends State<GuessSortPage> {
     _round = sets.isEmpty ? null : GuessSortRound(sets: sets, seed: _seed++);
     _message = null;
     _finished = false;
+    _firstTry = 0;
+    _placed = 0;
   }
 
   void _drop(String groupId) {
     final r = _round!;
     if (r.setDone) return;
     final t = r.thing;
+    final clean = r.wrongInItem == 0;
     final ok = r.place(groupId);
+    if (ok) {
+      _placed++;
+      if (clean) _firstTry++;
+    }
     setState(() {
       _message = ok
           ? '对了！${t.hint}'
@@ -152,14 +162,21 @@ class _GuessSortPageState extends State<GuessSortPage> {
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('guess-sort-result'),
-              learnedNames: [for (final t in r.learned) t.word],
-              primaryLabel: '再来一组',
-              onPrimary: () => setState(() => _start(_data!)),
-              onGrowth: close,
-            ),
+          return EnglishSettlement(
+            key: const ValueKey('guess-sort-result'),
+            firstTryCorrect: _firstTry,
+            total: _placed,
+            learned: [
+              for (final t in r.learned)
+                SettlementLearnedItem(
+                  title: t.word,
+                  explanation: t.hint.isNotEmpty
+                      ? t.hint
+                      : (t.zh.isNotEmpty ? '${t.word}：${t.zh}' : t.word),
+                ),
+            ],
+            onReplay: () => setState(() => _start(_data!)),
+            onBack: close,
           );
         }
         final s = r.current;
