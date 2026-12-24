@@ -1,0 +1,182 @@
+{
+ "edition": "pep",
+ "authored_by": "ai",
+ "validation": "passed",
+ "note": "点词成句（EN-T-398）数据：句子取自同单元 cards/unit<N>.json 的例句与 unit<N>.json 的句型，zh 为中文意思；新课只改此文件。字段：units.unitN.items[].{id,en,zh}",
+ "units": {
+  "unit1": {
+   "items": [
+    {
+     "id": "u1-s1",
+     "en": "What's your name?",
+     "zh": "你叫什么名字？"
+    },
+    {
+     "id": "u1-s2",
+     "en": "Nice to meet you.",
+     "zh": "很高兴认识你。"
+    },
+    {
+     "id": "u1-s3",
+     "en": "Nice to meet you too.",
+     "zh": "我也很高兴认识你。"
+    },
+    {
+     "id": "u1-s4",
+     "en": "We can share.",
+     "zh": "我们可以分享。"
+    }
+   ]
+  },
+  "unit2": {
+   "items": [
+    {
+     "id": "u2-s1",
+     "en": "This is my brother.",
+     "zh": "这是我的哥哥。"
+    },
+    {
+     "id": "u2-s2",
+     "en": "This is my sister.",
+     "zh": "这是我的姐姐。"
+    },
+    {
+     "id": "u2-s3",
+     "en": "This is my uncle.",
+     "zh": "这是我的叔叔。"
+    },
+    {
+     "id": "u2-s4",
+     "en": "Nice to meet you.",
+     "zh": "很高兴认识你。"
+    }
+   ]
+  },
+  "unit3": {
+   "items": [
+    {
+     "id": "u3-s1",
+     "en": "Do you have a pet?",
+     "zh": "你有宠物吗？"
+    },
+    {
+     "id": "u3-s2",
+     "en": "I have a fish.",
+     "zh": "我有一条鱼。"
+    },
+    {
+     "id": "u3-s3",
+     "en": "I like your dog.",
+     "zh": "我喜欢你的狗。"
+    },
+    {
+     "id": "u3-s4",
+     "en": "It's a tiger.",
+     "zh": "它是一只老虎。"
+    },
+    {
+     "id": "u3-s5",
+     "en": "It's an elephant.",
+     "zh": "它是一头大象。"
+    }
+   ]
+  },
+  "unit4": {
+   "items": [
+    {
+     "id": "u4-s1",
+     "en": "Do you like apples?",
+     "zh": "你喜欢苹果吗？"
+    },
+    {
+     "id": "u4-s2",
+     "en": "Do you like bananas?",
+     "zh": "你喜欢香蕉吗？"
+    },
+    {
+     "id": "u4-s3",
+     "en": "I like bananas.",
+     "zh": "我喜欢香蕉。"
+    },
+    {
+     "id": "u4-s4",
+     "en": "How can we help?",
+     "zh": "我们怎么帮忙？"
+    },
+    {
+     "id": "u4-s5",
+     "en": "We can water the flowers.",
+     "zh": "我们可以给花浇水。"
+    },
+    {
+     "id": "u4-s6",
+     "en": "Plants need air, water and sun.",
+     "zh": "植物需要空气、水和阳光。"
+    }
+   ]
+  },
+  "unit5": {
+   "items": [
+    {
+     "id": "u5-s1",
+     "en": "What colour is it?",
+     "zh": "它是什么颜色？"
+    },
+    {
+     "id": "u5-s2",
+     "en": "What colours do you like?",
+     "zh": "你喜欢什么颜色？"
+    },
+    {
+     "id": "u5-s3",
+     "en": "I like purple.",
+     "zh": "我喜欢紫色。"
+    },
+    {
+     "id": "u5-s4",
+     "en": "I like red and pink.",
+     "zh": "我喜欢红色和粉色。"
+    },
+    {
+     "id": "u5-s5",
+     "en": "Red and blue make purple.",
+     "zh": "红色和蓝色混合成紫色。"
+    }
+   ]
+  },
+  "unit6": {
+   "items": [
+    {
+     "id": "u6-s1",
+     "en": "How old are you?",
+     "zh": "你几岁了？"
+    },
+    {
+     "id": "u6-s2",
+     "en": "I'm five years old.",
+     "zh": "我五岁了。"
+    },
+    {
+     "id": "u6-s3",
+     "en": "It's seven o'clock.",
+     "zh": "现在七点钟。"
+    },
+    {
+     "id": "u6-s4",
+     "en": "I have eight yuan.",
+     "zh": "我有八元钱。"
+    },
+    {
+     "id": "u6-s5",
+     "en": "That's ten yuan, please.",
+     "zh": "请付十元。"
+    },
+    {
+     "id": "u6-s6",
+     "en": "How many apples?",
+     "zh": "有多少个苹果？"
+    }
+   ]
+  }
+ }
+}

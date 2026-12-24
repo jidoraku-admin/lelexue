@@ -5,18 +5,66 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'audio/audio_sfx_player.dart';
+import 'audio/sfx_cues.dart';
 import 'ch04_mirror_aim_logic.dart';
 
 class Ch04MirrorAimPage extends StatefulWidget {
-  const Ch04MirrorAimPage({super.key, this.levels = aimLevels});
+  const Ch04MirrorAimPage({super.key, this.levels = aimLevels, this.sfx});
 
   final List<AimLevel> levels;
+
+  /// 音效播放器；为空时用默认的 AudioSfxPlayer（失败静默）。
+  final SfxPlayer? sfx;
 
   @override
   State<Ch04MirrorAimPage> createState() => _Ch04MirrorAimPageState();
 }
 
-class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage> {
+class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _glow = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  )..repeat(reverse: true);
+  late final AudioSfxPlayer? _ownSfx = widget.sfx == null
+      ? AudioSfxPlayer()
+      : null;
+  SfxPlayer get _sfx => widget.sfx ?? _ownSfx!;
+  bool _rotatedOnce = false;
+
+  @override
+  void dispose() {
+    _glow.dispose();
+    _ownSfx?.dispose();
+    super.dispose();
+  }
+
+  /// 第一关的一指教学：先指向「转镜子」，转过后指向「发射光线」。
+  Widget _guide(String which, Widget child) {
+    final show =
+        _level == 0 &&
+        (which == 'rotate' ? !_rotatedOnce : _rotatedOnce && !_fired);
+    if (!show) return child;
+    return AnimatedBuilder(
+      animation: _glow,
+      builder: (_, c) => Container(
+        key: Key('aim-guide-$which'),
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: const Color(0xFFFFB300)
+                .withValues(alpha: 0.4 + 0.6 * _glow.value),
+            width: 3,
+          ),
+        ),
+        child: c,
+      ),
+      child: child,
+    );
+  }
+
   int _level = 0;
   late List<int> _surfaces = _initial();
   bool _fired = false;
@@ -32,16 +80,22 @@ class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage> {
     _surfaces = [..._surfaces]..[i] = nextOption(_cur.mirrors[i], _surfaces[i]);
     _fired = false;
     _hit = false;
+    _rotatedOnce = true;
   });
 
   void _fire() => setState(() {
     _fired = true;
     _hit = hitsTarget(_cur, _surfaces);
+    _sfx.play(_hit ? SfxCue.correct : SfxCue.wrong);
   });
 
   void _next() => setState(() {
     _level++;
-    if (_level < widget.levels.length) _surfaces = _initial();
+    if (_level < widget.levels.length) {
+      _surfaces = _initial();
+    } else {
+      _sfx.play(SfxCue.levelPass);
+    }
     _fired = false;
     _hit = false;
   });
@@ -89,15 +143,21 @@ class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage> {
           spacing: 8,
           children: [
             for (final (i, _) in _cur.mirrors.indexed)
-              LxButton.secondary(
-                key: Key('aim-mirror-$i'),
-                onPressed: () => _rotate(i),
-                label: '转镜子${i + 1}（现在 ${_surfaces[i]}°）',
+              _guide(
+                i == 0 ? 'rotate' : '',
+                LxButton.secondary(
+                  key: Key('aim-mirror-$i'),
+                  onPressed: () => _rotate(i),
+                  label: '转镜子${i + 1}（现在 ${_surfaces[i]}°）',
+                ),
               ),
-            LxButton.primary(
-              key: const Key('aim-fire'),
-              onPressed: _fire,
-              label: '发射光线',
+            _guide(
+              'fire',
+              LxButton.primary(
+                key: const Key('aim-fire'),
+                onPressed: _fire,
+                label: '发射光线',
+              ),
             ),
           ],
         ),

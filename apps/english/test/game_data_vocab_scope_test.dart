@@ -97,6 +97,7 @@ void main() {
         'shop_stall',
         'match_clear',
         'guess_sort',
+        'sentence_tap',
       ])
         File('assets/data/pep/$n.json'),
     ];

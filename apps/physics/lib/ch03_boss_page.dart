@@ -5,6 +5,8 @@
 // 不设时限与连击加成（docs/product/physics-ch3-new-gameplay-design.md 第 5.1 节）。
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+import 'feedback_entry.dart';
 
 import 'ch03_boss_logic.dart';
 import 'core/catalog.dart';
@@ -146,6 +148,11 @@ class _Ch03BossPageState extends State<Ch03BossPage> {
       title: _t('title', {'unit': _unit.title}),
       phase: 2,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch03_boss',
+        kind: FeedbackTargetKind.game,
+        unit: 'u3',
+      ),
       trailing: LxButton.secondary(
         key: const Key('frost-story-open'),
         onPressed: _openStory,
