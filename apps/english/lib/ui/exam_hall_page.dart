@@ -1,3 +1,4 @@
+import '../feedback_entry.dart';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -224,6 +225,7 @@ class _ExamHallPageState extends State<ExamHallPage> {
           step: r.stageIndex,
           total: r.stageCount,
           onClose: close,
+          report: englishReportButton(gameId: 'exam_hall'),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

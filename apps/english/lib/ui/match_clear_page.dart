@@ -1,3 +1,4 @@
+import '../feedback_entry.dart';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -122,6 +123,7 @@ class _MatchClearPageState extends State<MatchClearPage> {
           step: r.clearedPairs,
           total: r.totalPairs,
           onClose: close,
+          report: englishReportButton(gameId: 'match_clear'),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
