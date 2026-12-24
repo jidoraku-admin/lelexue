@@ -150,7 +150,7 @@ void main() {
     ) as Map<String, dynamic>;
     for (var u = 1; u <= 6; u++) {
       final sets = sortSetsFromJson(json, 'unit$u');
-      if ([1, 2, 3, 5].contains(u)) {
+      if ([3, 5].contains(u)) {
         // EN-T-329：教材没有的内容已清空
         expect(sets, isEmpty, reason: 'unit$u');
         continue;

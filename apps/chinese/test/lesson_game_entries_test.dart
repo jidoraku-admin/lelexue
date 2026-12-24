@@ -164,4 +164,45 @@ void main() {
     }
     expect(find.byKey(const ValueKey('road-result')), findsOneWidget);
   });
+
+  testWidgets('CH-131：从课内「练」进配对消除，能玩到结算', (t) async {
+    await t.binding.setSurfaceSize(const Size(900, 2400));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      MaterialApp(
+        home: ChineseEntry(
+          userId: UserId('game-pair-play-u'),
+          tocLoader: () async => _toc,
+          onExit: () {},
+          loader: () async => _unit(1),
+          onAnswer: (_) {},
+          storyLoader: (_) async => throw UnimplementedError(),
+          wordChainLoader: () async => _chain(1),
+          masteryLoader: () async => ChineseMastery.fromJson(
+            _json('mastery-rules/chinese.json'),
+            _json('mastery-rules/chinese-xp.json'),
+          ),
+          unitLoader: (n) async => _unit(n),
+          unitWordChainLoader: (n) async => _chain(n),
+          storage: InMemoryProgressStorage(),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('lesson-1')));
+    await t.pumpAndSettle();
+    final f = find.byKey(const ValueKey('game-pair-1'));
+    await t.ensureVisible(f);
+    await t.tap(f);
+    await t.pumpAndSettle();
+    for (final p in _unit(1).matchPairs) {
+      final pick = find.byKey(ValueKey('pair-pick-${p.id}'));
+      if (pick.evaluate().isEmpty) continue;
+      await t.tap(pick);
+      await t.pump();
+      await t.tap(find.byKey(ValueKey('pair-tap-${p.id}')));
+      await t.pumpAndSettle();
+    }
+    expect(find.byKey(const ValueKey('session-result')), findsOneWidget);
+  });
 }

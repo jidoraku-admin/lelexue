@@ -17,6 +17,19 @@ double _ratio(Color a, Color b) {
 }
 
 void main() {
+  testWidgets('全局主题下裸 FilledButton 底色字色显式且对比度 ≥ 4.5:1（S-73-c ③）',
+      (tester) async {
+    await tester.pumpWidget(_wrap(
+      FilledButton(onPressed: () {}, child: const Text('检查')),
+    ));
+    final style = UiTokens.theme().filledButtonTheme.style!;
+    final bg = style.backgroundColor!.resolve(<WidgetState>{})!;
+    final fg = style.foregroundColor!.resolve(<WidgetState>{})!;
+    expect(bg, isNot(fg));
+    expect(_ratio(bg, fg), greaterThanOrEqualTo(4.5));
+    expect(find.text('检查'), findsOneWidget);
+  });
+
   test('UiTokens.theme() 返回 v2：背景冷浅底', () {
     expect(UiTokens.theme().scaffoldBackgroundColor, LxColors.background);
     expect(UiTokens.background, const Color(0xFFF4F7FF));

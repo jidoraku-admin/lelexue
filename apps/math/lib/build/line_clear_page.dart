@@ -1,0 +1,298 @@
+// MA-104 下落方块消行画面：点一块、再点要放的行；满行即消。
+// 不自动下落、不加速、不计时；放不下只标「多了几份」，不扣分、不失败。
+import 'dart:convert';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../layout/math_layout.dart';
+import '../mastery/mastery_tracker.dart';
+import 'line_clear_judge.dart';
+import '../catalog/kp_id.dart';
+
+class LineClearItem {
+  const LineClearItem({
+    required this.id,
+    required this.prompt,
+    required this.capacities,
+    required this.pieces,
+    required this.knowledgePointId,
+  });
+  final String id;
+  final String prompt;
+  final List<int> capacities;
+  final List<int> pieces;
+  final String knowledgePointId;
+}
+
+/// 解析消行题目；块的份数必须恰好能凑满所有行（出题自检），否则抛 [FormatException]。
+List<LineClearItem> parseLineClearItems(String source) {
+  final decoded = jsonDecode(source);
+  if (decoded is! Map<String, dynamic> || decoded['items'] is! List) {
+    throw const FormatException('根节点须含 items 数组');
+  }
+  final seen = <String>{};
+  final items = <LineClearItem>[];
+  for (final e in decoded['items'] as List) {
+    if (e is! Map<String, dynamic>) {
+      throw const FormatException('每个 item 必须是对象');
+    }
+    final id = e['id'];
+    final kp = e['knowledgePoint'];
+    final prompt = e['prompt'];
+    if (id is! String || kp is! String || prompt is! String) {
+      throw const FormatException('id、knowledgePoint、prompt 必须是字符串');
+    }
+    if (e['itemType'] != 'math.build' || e['variant'] != 'line_clear') {
+      throw FormatException('$id：itemType 须为 math.build，variant 须为 line_clear');
+    }
+    if (!seen.add(id)) throw FormatException('$id：id 重复');
+    if (!isValidKnowledgePointId(kp)) {
+      throw FormatException('$id：knowledgePoint 格式不合法');
+    }
+    List<int> ints(String k) {
+      final v = e[k];
+      if (v is! List || v.isEmpty || v.any((x) => x is! int || x <= 0)) {
+        throw FormatException('$id：$k 须是正整数数组');
+      }
+      return v.cast<int>();
+    }
+
+    final caps = ints('rows');
+    final pieces = ints('pieces');
+    if (!LineClearBoard.solvable(caps, pieces)) {
+      throw FormatException('$id：块凑不满各行');
+    }
+    items.add(
+      LineClearItem(
+        id: id,
+        prompt: prompt,
+        capacities: caps,
+        pieces: pieces,
+        knowledgePointId: kp,
+      ),
+    );
+  }
+  return items;
+}
+
+class LineClearPage extends StatefulWidget {
+  const LineClearPage({
+    super.key,
+    required this.item,
+    this.onDone,
+    this.onMiss,
+  });
+  final LineClearItem item;
+  final VoidCallback? onDone;
+
+  /// 放不下时回调，只用于记录，不扣分。
+  final VoidCallback? onMiss;
+
+  @override
+  State<LineClearPage> createState() => _LineClearPageState();
+}
+
+class _LineClearPageState extends State<LineClearPage> {
+  late final LineClearBoard _board = LineClearBoard(
+    rows: [for (final c in widget.item.capacities) ClearRow(capacity: c)],
+  );
+  late final List<int> _hand = List.of(widget.item.pieces);
+  int? _selected; // 手上第几块
+  String _msg = '先点一块，再点要放的那一行。';
+
+  void _tapRow(int r) {
+    final s = _selected;
+    if (s == null) {
+      setState(() => _msg = '先点手上的一块。');
+      return;
+    }
+    final res = _board.place(r, _hand[s]);
+    setState(() {
+      switch (res.outcome) {
+        case PlaceOutcome.overflow:
+          _msg = '这一行放不下，多了 ${res.over} 份，换一行试试。';
+          widget.onMiss?.call();
+        case PlaceOutcome.placed:
+          _hand.removeAt(s);
+          _selected = null;
+          _msg = '放好了。';
+        case PlaceOutcome.cleared:
+          _hand.removeAt(s);
+          _selected = null;
+          _msg = '凑满啦，这一行消掉！';
+        case PlaceOutcome.invalid:
+          break;
+      }
+    });
+    if (_board.isDone) widget.onDone?.call();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(widget.item.prompt, key: const Key('lc-prompt')),
+        for (var r = 0; r < _board.rows.length; r++)
+          GestureDetector(
+            key: Key('lc-row-$r'),
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _tapRow(r),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (var i = 0; i < _board.rows[r].capacity; i++)
+                    Container(
+                      width: 28,
+                      height: 28,
+                      margin: const EdgeInsets.all(1),
+                      color: i < _board.rows[r].used
+                          ? const Color(0xFF81C784)
+                          : const Color(0xFFE3F2FD),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        if (_board.isDone)
+          const Text('全部消完啦！', key: Key('lc-done'))
+        else
+          Wrap(
+            spacing: 8,
+            children: [
+              for (var i = 0; i < _hand.length; i++)
+                GestureDetector(
+                  key: Key('lc-piece-$i'),
+                  onTap: () => setState(() => _selected = i),
+                  child: Container(
+                    width: _hand[i] * 28.0,
+                    height: 32,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF4DB6AC),
+                      border: Border.all(
+                        width: 3,
+                        color: _selected == i
+                            ? const Color(0xFFFFB300)
+                            : const Color(0x00000000),
+                      ),
+                    ),
+                    child: Text('${_hand[i]}'),
+                  ),
+                ),
+            ],
+          ),
+        Text(_msg, key: const Key('lc-msg')),
+      ],
+    );
+  }
+}
+
+/// 一组消行关卡依次做；每关没放不下过就记对，否则记错。无计时、不设失败。
+class LineClearSeriesPage extends StatefulWidget {
+  const LineClearSeriesPage({
+    super.key,
+    required this.items,
+    this.tracker,
+    this.onMasteryDrafts,
+  });
+  final List<LineClearItem> items;
+  final MasteryTracker? tracker;
+  final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+
+  @override
+  State<LineClearSeriesPage> createState() => _LineClearSeriesPageState();
+}
+
+class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
+  late final MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
+  int _index = 0;
+  bool _missed = false;
+  bool _solved = false;
+
+  @override
+  Widget build(BuildContext context) {
+    if (_index >= widget.items.length) {
+      return const Center(child: Text('全部消完啦！', key: Key('lc-summary')));
+    }
+    final item = widget.items[_index];
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        children: [
+          Text(
+            '第 ${_index + 1} / ${widget.items.length} 关',
+            key: const Key('lc-progress'),
+          ),
+          LineClearPage(
+            key: ValueKey(item.id),
+            item: item,
+            onMiss: () => _missed = true,
+            onDone: () {
+              if (_solved) return;
+              _solved = true;
+              _tracker.record(item.knowledgePointId, !_missed);
+              final drafts = _tracker.takeNewDrafts();
+              if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
+              setState(() {});
+            },
+          ),
+          if (_solved)
+            ElevatedButton(
+              key: const Key('lc-next'),
+              onPressed: () => setState(() {
+                _index++;
+                _missed = false;
+                _solved = false;
+              }),
+              child: Text(_index + 1 >= widget.items.length ? '完成' : '下一关'),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 读题目文件后进入消行关卡；读不出时给友好提示。
+class LineClearPracticeLoader extends StatelessWidget {
+  const LineClearPracticeLoader({
+    super.key,
+    required this.loadSource,
+    this.onMasteryDrafts,
+  });
+  final Future<String> Function() loadSource;
+  final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<String>(
+      future: loadSource(),
+      builder: (context, snap) {
+        if (snap.hasError) {
+          return mathLoadFrame(
+            context,
+            const Center(
+              key: Key('lc-load-error'),
+              child: Text('这组题暂时打不开，先去做别的题吧。'),
+            ),
+          );
+        }
+        if (!snap.hasData) {
+          return mathLoadFrame(
+            context,
+            const Center(child: CircularProgressIndicator()),
+          );
+        }
+        return mathLoadFrame(
+          context,
+          LineClearSeriesPage(
+            items: parseLineClearItems(snap.data!),
+            onMasteryDrafts: onMasteryDrafts,
+          ),
+        );
+      },
+    );
+  }
+}

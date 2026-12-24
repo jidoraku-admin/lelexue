@@ -5,6 +5,9 @@
 // 不设时限与连击加成（docs/product/physics-ch5-new-gameplay-design.md 第 3.1 节）。
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import 'feedback_entry.dart';
 
 import 'ch05_boss_logic.dart';
 import 'core/catalog.dart';
@@ -118,6 +121,11 @@ class _Ch05BossPageState extends State<Ch05BossPage> {
       title: _t('title', {'unit': _unit.title}),
       phase: 2,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch05_boss',
+        kind: FeedbackTargetKind.game,
+        unit: 'u5',
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

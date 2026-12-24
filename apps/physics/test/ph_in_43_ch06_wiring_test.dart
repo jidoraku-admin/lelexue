@@ -33,6 +33,8 @@ void main() {
       }
       final entry = find.byKey(const Key('entry-ch06-weigh-appraise'));
       await tester.scrollUntilVisible(entry, 200);
+      await tester.ensureVisible(entry);
+      await tester.pumpAndSettle();
       await tester.tap(entry);
       await tester.pump(const Duration(milliseconds: 600));
       await tester.pump(const Duration(milliseconds: 600));
