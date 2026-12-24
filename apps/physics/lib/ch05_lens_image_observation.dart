@@ -1,6 +1,8 @@
 // 第五章「凸透镜成像的规律」观测关纯逻辑（原创）：先预测成像性质，再对照模拟；结论由 1/u+1/v=1/f 推出。
 import 'dart:convert';
 
+import 'package:lelexue_physics/data/option_shuffle.dart';
+
 enum LensSize { smaller, same, larger }
 
 enum LensRegion { beyondTwoF, atTwoF, betweenFAndTwoF, atF, insideF }
@@ -82,12 +84,37 @@ class LensQuestion {
 
 /// 页面文案键（PH-IN-24：文案在数据文件 texts 中，缺键解析即报错）。
 const lensTextKeys = [
-  'title', 'intro', 'sizeLabel', 'uprightLabel', 'virtualLabel',
-  'smaller', 'same', 'larger', 'upright', 'inverted', 'realImage',
-  'virtualImage', 'submit', 'moveLamp', 'stageChip', 'compare', 'noImage',
-  'noImageDetail', 'whereVirtual', 'whereReal', 'reading', 'correctItems',
-  'itemSize', 'itemUpright', 'itemVirtual', 'itemSep', 'resultSep', 'fact',
-  'virtualExtra', 'conclusionRight', 'conclusionWrong',
+  'title',
+  'intro',
+  'sizeLabel',
+  'uprightLabel',
+  'virtualLabel',
+  'smaller',
+  'same',
+  'larger',
+  'upright',
+  'inverted',
+  'realImage',
+  'virtualImage',
+  'submit',
+  'moveLamp',
+  'stageChip',
+  'compare',
+  'noImage',
+  'noImageDetail',
+  'whereVirtual',
+  'whereReal',
+  'reading',
+  'correctItems',
+  'itemSize',
+  'itemUpright',
+  'itemVirtual',
+  'itemSep',
+  'resultSep',
+  'fact',
+  'virtualExtra',
+  'conclusionRight',
+  'conclusionWrong',
 ];
 
 class LensData {
@@ -128,7 +155,10 @@ class LensData {
       'fact': text('fact', {'result': describe(r)}),
       'extra': r.virtual ? text('virtualExtra') : '',
     };
-    return text(predictionCorrect ? 'conclusionRight' : 'conclusionWrong', args);
+    return text(
+      predictionCorrect ? 'conclusionRight' : 'conclusionWrong',
+      args,
+    );
   }
 
   LensStage stageFor(String label) =>
@@ -156,15 +186,7 @@ LensData parseLensData(String source) {
           (s['star'] as num).toInt(),
         ),
     ],
-    [
-      for (final q in j['questions'] as List)
-        LensQuestion(
-          (q as Map)['q'] as String,
-          [for (final o in q['options'] as List) o as String],
-          (q['answer'] as num).toInt(),
-          (q['star'] as num).toInt(),
-        ),
-    ],
+    [for (final q in j['questions'] as List) _lensQ(q as Map)],
     texts,
   );
 }
@@ -198,3 +220,16 @@ bool predictionAllCorrect(LensPrediction p, LensResult r) {
 
 /// 调节至少 3 个不同档位后才可对照。
 bool canCompare(Set<String> triedStages) => triedStages.length >= 3;
+
+/// 选项排布（PH-IN-67）：按题干固定种子洗牌。
+LensQuestion _lensQ(Map q) {
+  final sh = shuffleOptions(q['q'] as String, [
+    for (final o in q['options'] as List) o as String,
+  ], (q['answer'] as num).toInt());
+  return LensQuestion(
+    q['q'] as String,
+    sh.options,
+    sh.answer,
+    (q['star'] as num).toInt(),
+  );
+}

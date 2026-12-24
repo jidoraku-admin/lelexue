@@ -1,6 +1,8 @@
 // 第四章「光的反射」观测关纯逻辑（原创）：先预测，再对照量角器读数；答案由数据推出。
 import 'dart:convert';
 
+import 'package:lelexue_physics/data/option_shuffle.dart';
+
 enum AngleRelation { less, equal, greater }
 
 /// 观测页文案键（PH-IN-24：文案在数据文件 texts 中，缺键解析即报错）。
@@ -103,14 +105,7 @@ ReflectionData parseReflectionData(String source) {
           (r['reflected'] as num).toInt(),
         ),
     ],
-    [
-      for (final q in j['questions'] as List)
-        ReflectionQuestion(
-          (q as Map)['q'] as String,
-          [for (final o in q['options'] as List) o as String],
-          (q['answer'] as num).toInt(),
-        ),
-    ],
+    [for (final q in j['questions'] as List) _reflectionQ(q as Map)],
     texts,
   );
 }
@@ -124,7 +119,15 @@ bool isDegreeCorrect(int guess, ReflectionReading r) => guess == r.reflected;
 /// 调节不同入射角达到 2 档才可对照。
 bool canCompare(Set<int> triedAngles) => triedAngles.length >= 2;
 
-String reflectionConclusion(AngleRelation p, ReflectionData d) =>
-    d.text(isRelationCorrect(p, d) ? 'concCorrect' : 'concWrong', {
-      'fact': d.text('fact'),
-    });
+String reflectionConclusion(AngleRelation p, ReflectionData d) => d.text(
+  isRelationCorrect(p, d) ? 'concCorrect' : 'concWrong',
+  {'fact': d.text('fact')},
+);
+
+/// 选项排布（PH-IN-67）：按题干固定种子洗牌。
+ReflectionQuestion _reflectionQ(Map q) {
+  final sh = shuffleOptions(q['q'] as String, [
+    for (final o in q['options'] as List) o as String,
+  ], (q['answer'] as num).toInt());
+  return ReflectionQuestion(q['q'] as String, sh.options, sh.answer);
+}

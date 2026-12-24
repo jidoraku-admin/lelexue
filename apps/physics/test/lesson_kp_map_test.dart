@@ -175,10 +175,10 @@ void main() {
     expect(seen.isNotEmpty, true);
   });
 
-  test('人工题表覆盖全部 191 个教材知识点，且题 id 真实存在', () {
+  test('人工题表覆盖全部 192 个教材知识点，且题 id 真实存在', () {
     final kp = _json('tool/kp_questions.json') as Map<String, dynamic>;
     final pts = kp['points'] as Map<String, dynamic>;
-    expect(pts.length, 191);
+    expect(pts.length, 192);
     final ids = _allQuestionIds();
     for (final e in pts.entries) {
       for (final q in e.value as List) {

@@ -134,4 +134,31 @@ void main() {
     );
     _expectSpread('exam ch01-boss', [for (final q in a) q.correctIndex]);
   });
+
+  test('template_checks 路径（check_mapping 题库）：全部 bank 汇总答案位置占比不超 50%', () {
+    final map = jsonDecode(
+      File('$dir/data/check_mapping.json').readAsStringSync(),
+    );
+    final files = <String>{
+      for (final g in map['games'] as List) (g as Map)['bankFile'] as String,
+    };
+    expect(files, isNotEmpty);
+    final all = <int>[];
+    for (final f in files) {
+      final raw = jsonDecode(File('$dir/data/$f').readAsStringSync()) as Map;
+      for (final q in raw['questions'] as List) {
+        final o = (q as Map)['options'];
+        final a = q['answer'];
+        if (o is List && o.length >= 3 && a is int) {
+          all.add(
+            shuffleOptions('${q['id'] ?? q['prompt']}', [
+              for (final x in o) x as String,
+            ], a).answer,
+          );
+        }
+      }
+    }
+    expect(all.length, greaterThanOrEqualTo(20));
+    _expectSpread('template_checks 汇总', all);
+  });
 }
