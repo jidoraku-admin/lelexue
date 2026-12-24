@@ -181,7 +181,9 @@ void main() {
     expect(find.text('端点读数：2 厘米'), findsOneWidget);
     await _tapKey(t, 'ruler-unit-mm');
     expect(find.text('端点读数：20 毫米'), findsOneWidget);
-    expect(find.byKey(const Key('ruler-tick-200')), findsOneWidget);
+    expect(find.byKey(const Key('ruler-tick-20')), findsOneWidget);
+    expect(find.byKey(const Key('ruler-object-bar')), findsOneWidget);
+    expect(find.byKey(const Key('ruler-tick-200')), findsNothing, reason: '毫米尺只每 10 毫米标数字');
   });
 
   testWidgets('空尺点检查不记作答；答错有回去看讲解的入口', (t) async {
