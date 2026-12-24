@@ -2,6 +2,7 @@
 /// 组件只接收数据，不调用接口，不计算经验、等级或积分。
 library widgets;
 
+export 'answer_feedback.dart';
 export 'badge_wall.dart';
 export 'coin_counter.dart';
 export 'drag_build_view.dart';
