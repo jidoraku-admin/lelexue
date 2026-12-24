@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../feedback_entry.dart';
+
 import '../data/english_assets.dart';
 import '../data/english_edition.dart';
 import '../data/speech_player.dart';
@@ -134,7 +136,12 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('${widget.unitCode} 字母与阅读')),
+      appBar: AppBar(
+        title: Text('${widget.unitCode} 字母与阅读'),
+        actions: [
+          englishReportButton(gameId: 'pep_extras', unit: widget.unitCode),
+        ],
+      ),
       body: FutureBuilder<(LettersPage?, ReadingPassage?)>(
         future: _future,
         builder: (context, snap) {

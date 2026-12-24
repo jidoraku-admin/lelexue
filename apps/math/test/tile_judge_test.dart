@@ -97,4 +97,41 @@ void main() {
     expect(find.text('正好拼满，一格不多一格不少！'), findsOneWidget);
     expect(done, isTrue);
   });
+
+  testWidgets('一组关卡：拼满后出现下一关', (tester) async {
+    final items = [
+      for (final id in ['s1', 's2'])
+        TileItem(
+          id: id,
+          prompt: 'p',
+          target: {(0, 0)},
+          pieces: const [
+            TilePiece(id: 'a', cells: [(0, 0)]),
+          ],
+          knowledgePointId: 'math.g3.v1.u06.k005',
+        ),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Material(
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: TileSeriesPage(items: items),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('第 1 / 2 关'), findsOneWidget);
+    final board = tester.getTopLeft(find.byKey(const Key('tile-board')));
+    final from = tester.getTopLeft(find.byKey(const Key('tile-piece-a')));
+    final g = await tester.startGesture(from + const Offset(5, 5));
+    await g.moveTo(board + const Offset(5, 5));
+    await g.up();
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('tile-check')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('tile-next')));
+    await tester.pump();
+    expect(find.text('第 2 / 2 关'), findsOneWidget);
+  });
 }

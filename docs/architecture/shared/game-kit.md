@@ -236,3 +236,13 @@ BuildResult { attempt: int, perSlot: Map<String,bool>?, wrongCritical: List<Stri
 
 - 单元测试由共通在 S-20 中写：`solution` 比对与 `ordered`、`judge` 采信、`kind` 不兼容弹回、非法配置、托盘初始不等于正解、`lockCorrect`、`critical` 上报、撤回与清空、点选与拖动结果一致、`onPlace` 模式。
 - 学科测试只覆盖题目数据与适配层。S-20-e 由总监验收泳道按本节逐项核对。
+
+## 11. 新游戏的「可单独拆出」写法（决定 0093，2026-12-24）
+
+适用于之后新写的游戏，老游戏不动，在途 PR 不因此返工：
+
+1. 一个游戏一个目录；页面构造只收「数据＋结果回调」，不 import 本科 `entry.dart`，不读全局状态。
+2. 数据只经 JSON 与各科 `<科>_edition.dart` 的 assetPath 读取；资源放游戏自己的 assets 子目录并在 pubspec 单列。
+3. 计分与进度只经 `packages/shared` 接口（结果回调、`ProgressStore`），不直接依赖本科 scoring 类。
+
+「附 3 行 standalone main（本机存储、无登录）」作为验收，现在不排，真要单独发布某个游戏时再做。

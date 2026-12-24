@@ -2,6 +2,7 @@
 // 进入后可选第 1 单元「观察物体」，含 k001–k006 全部关卡。
 // 独立运行的 main.dart 保留，不受影响；hub 注册表由共通负责登记。
 import 'feedback/math_feedback.dart';
+
 import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
@@ -31,6 +32,7 @@ import 'build/length_page.dart';
 import 'build/net_page.dart';
 import 'build/pairing_page.dart';
 import 'build/sum_pick_page.dart';
+import 'build/tile_page.dart';
 import 'build/measure_page.dart';
 import 'build/ruler_page.dart';
 import 'layout/math_layout.dart';
@@ -460,6 +462,8 @@ class _MathEntryState extends State<MathEntry> {
         return step('placeValue');
       case LessonStepKind.sumPick:
         return step('sumPick');
+      case LessonStepKind.tilePlace:
+        return step('tilePlace');
     }
   }
 
@@ -570,6 +574,11 @@ class _MathEntryState extends State<MathEntry> {
         );
       case LessonStepKind.sumPick:
         body = SumPickPracticeLoader(
+          loadSource: src,
+          onMasteryDrafts: _onMasteryDrafts,
+        );
+      case LessonStepKind.tilePlace:
+        body = TilePracticeLoader(
           loadSource: src,
           onMasteryDrafts: _onMasteryDrafts,
         );

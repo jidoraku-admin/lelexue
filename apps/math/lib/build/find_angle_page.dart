@@ -19,6 +19,33 @@ String findAngleFeedback(FindAngleItem item, Set<String> selected) {
   return '还有没找到的角，再找找看。';
 }
 
+/// 每个选项配一个生活物品小图（emoji）；没有登记的物品用 📐。
+const Map<String, String> findAngleIcons = {
+  '三角尺最大的一角': '📐',
+  '三角尺最尖的一角': '📐',
+  '三角尺的一角': '📐',
+  '书本的一角': '📖',
+  '剪刀张开的口': '✂️',
+  '半开的门缝': '🚪',
+  '地砖的一角': '🟫',
+  '屋顶的尖角': '🏠',
+  '平放的折叠椅': '🪑',
+  '打开的书页': '📖',
+  '打开的折扇': '🪭',
+  '打开的笔记本电脑': '💻',
+  '梯子靠墙的角': '🪜',
+  '椅子靠背与坐垫': '🪑',
+  '窗户的一角': '🪟',
+  '红旗的尖角': '🚩',
+  '红领巾的尖角': '🧣',
+  '课桌的一角': '🏫',
+  '铅笔尖': '✏️',
+  '镜框的一角': '🖼️',
+  '黑板的一角': '🧑\u200d🏫',
+};
+
+String findAngleIcon(String label) => findAngleIcons[label] ?? '📐';
+
 class FindAnglePracticeLoader extends StatelessWidget {
   const FindAnglePracticeLoader({
     super.key,
@@ -205,13 +232,32 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
 
   Widget _corner(FindAngleCorner c) {
     final on = _selected.contains(c.id);
+    // 检查后，选错的角圈红；已答对时不圈。
+    final wrong = _checked && !_solved && on && !_item.answerIds.contains(c.id);
     return InkWell(
       key: Key('find-angle-corner-${c.id}'),
       onTap: _solved ? null : () => _toggle(c.id),
-      child: SizedBox(
+      child: Container(
         width: 140,
+        decoration: wrong
+            ? BoxDecoration(
+                border: Border.all(color: const Color(0xFFD32F2F), width: 3),
+                borderRadius: BorderRadius.circular(12),
+              )
+            : null,
         child: Column(
           children: [
+            Text(
+              findAngleIcon(c.label),
+              key: Key('find-angle-icon-${c.id}'),
+              style: const TextStyle(fontSize: 32),
+            ),
+            if (wrong)
+              Text(
+                '圈出的这个不太符合',
+                key: Key('find-angle-wrong-${c.id}'),
+                style: const TextStyle(fontSize: 12),
+              ),
             CustomPaint(
               size: const Size(100, 80),
               painter: _AnglePainter(c.degrees, on),

@@ -1,0 +1,240 @@
+import '../feedback_entry.dart';
+
+import 'dart:convert';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import '../data/english_assets.dart';
+import '../data/speech_player.dart';
+import '../domain/match_clear_round.dart' show MatchPair;
+import '../domain/triple_clear_adapter.dart';
+import '../domain/triple_clear_round.dart';
+import 'lx_loading_view.dart';
+import 'word_icon.dart';
+
+/// 三合一消除（EN-T-394 ①）：词、图、读音三张同组才消。
+/// 页面只做展示；取牌、放回、判定在 [TripleClearRound]。数据沿用单元 match_clear.json。
+class TripleClearPage extends StatefulWidget {
+  const TripleClearPage({super.key, required this.assetPath, this.seed = 0});
+
+  final String assetPath;
+  final int seed;
+
+  static String dataPathFor(String assetPath) =>
+      '${assetPath.substring(0, assetPath.lastIndexOf('/') + 1)}match_clear.json';
+
+  static String unitKeyFor(String assetPath) => assetPath
+      .substring(assetPath.lastIndexOf('/') + 1)
+      .replaceAll('.json', '');
+
+  @override
+  State<TripleClearPage> createState() => _TripleClearPageState();
+}
+
+class _TripleClearPageState extends State<TripleClearPage> {
+  late final Future<Map<String, dynamic>> _future = englishBundle
+      .loadString(TripleClearPage.dataPathFor(widget.assetPath))
+      .then((s) => jsonDecode(s) as Map<String, dynamic>);
+  final SpeechPlayer _speech = SpeechPlayer();
+  TripleClearRound? _round;
+  Map<String, dynamic>? _data;
+  int _seed = 0;
+  String? _notice;
+  bool _finished = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _seed = widget.seed;
+  }
+
+  @override
+  void dispose() {
+    _speech.dispose();
+    super.dispose();
+  }
+
+  void _start(Map<String, dynamic> data) {
+    final List<MatchPair>? pairs = tripleClearFromJson(
+      data,
+      TripleClearPage.unitKeyFor(widget.assetPath),
+    );
+    _round = pairs == null
+        ? null
+        : TripleClearRound(pairs: pairs, seed: _seed++);
+    _notice = null;
+    _finished = false;
+  }
+
+  void _pick(int i) {
+    final r = _round!;
+    final card = r.cards[i];
+    final res = r.pick(i);
+    setState(() {
+      _notice = res == TripleMove.full ? '托盘满了，点托盘里的牌可以放回去，不算失败。' : null;
+      if (r.isFinished) _finished = true;
+    });
+    if (res == TripleMove.picked || res == TripleMove.cleared) {
+      _speech.speak(card.audioId);
+    }
+  }
+
+  void _putBack(int i) {
+    setState(() {
+      _round!.putBack(i);
+      _notice = null;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Map<String, dynamic>>(
+      future: _future,
+      builder: (context, snap) {
+        if (snap.hasError) return Center(child: Text('加载失败：${snap.error}'));
+        if (!snap.hasData) return const LxLoadingView();
+        if (_data == null) {
+          _data = snap.data;
+          _start(_data!);
+        }
+        final r = _round;
+        if (r == null) {
+          return Scaffold(
+            appBar: AppBar(leading: const BackButton()),
+            body: const Center(child: Text('这个单元还没有可玩的三合一，敬请期待')),
+          );
+        }
+        void close() => Navigator.of(context).maybePop();
+        if (_finished) {
+          return Scaffold(
+            body: ResultScaffold(
+              key: const ValueKey('triple-clear-result'),
+              learnedNames: r.learned,
+              primaryLabel: '再来一组',
+              onPrimary: () => setState(() => _start(_data!)),
+              onGrowth: close,
+            ),
+          );
+        }
+        final hint = r.hint;
+        return LessonScaffold(
+          subject: 'english',
+          title: '三合一消除',
+          phase: 1,
+          step: r.clearedGroups,
+          total: r.totalGroups,
+          onClose: close,
+          report: englishReportButton(gameId: 'triple_clear'),
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                '从下面取牌放进托盘：同一个词的单词、图片、读音三张凑齐就消除。',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  for (var p = 0; p < r.piles.length; p++)
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: _pile(r, p, hint),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Text('托盘 ${r.tray.length}/${r.trayCapacity}'),
+              const SizedBox(height: 4),
+              Wrap(
+                key: const ValueKey('triple-clear-tray'),
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final t in r.tray)
+                    SizedBox(
+                      width: 72,
+                      height: 72,
+                      child: _face(
+                        r.cards[t],
+                        key: ValueKey('triple-clear-tray-$t'),
+                        onTap: () => _putBack(t),
+                      ),
+                    ),
+                ],
+              ),
+              if (_notice != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    _notice!,
+                    key: const ValueKey('triple-clear-notice'),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _pile(TripleClearRound r, int p, int? hint) {
+    final pile = r.piles[p];
+    if (pile.isEmpty) return const SizedBox(height: 88);
+    final top = pile.last;
+    return Column(
+      children: [
+        SizedBox(
+          height: 72,
+          child: _face(
+            r.cards[top],
+            key: ValueKey('triple-clear-card-$top'),
+            hinted: hint == top,
+            onTap: () => _pick(top),
+          ),
+        ),
+        Text('${pile.length} 张', style: const TextStyle(fontSize: 12)),
+      ],
+    );
+  }
+
+  Widget _face(
+    TripleCard c, {
+    required Key key,
+    required VoidCallback onTap,
+    bool hinted = false,
+  }) {
+    final Widget content = switch (c.kind) {
+      TripleKind.word => Text(
+        c.label,
+        textAlign: TextAlign.center,
+        overflow: TextOverflow.ellipsis,
+        maxLines: 2,
+        style: const TextStyle(
+          color: Color(0xFF1A1A1A),
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      TripleKind.picture => wordPicture(c.label, size: 36),
+      TripleKind.sound => const Icon(Icons.volume_up, size: 32),
+    };
+    return OutlinedButton(
+      key: key,
+      style: OutlinedButton.styleFrom(
+        padding: const EdgeInsets.all(2),
+        backgroundColor: Colors.white,
+        foregroundColor: const Color(0xFF1A1A1A),
+        side: BorderSide(
+          width: hinted ? 3 : 1,
+          color: hinted ? Colors.orange : Colors.blue,
+        ),
+      ),
+      onPressed: onTap,
+      child: content,
+    );
+  }
+}

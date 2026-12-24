@@ -21,17 +21,24 @@ int settlementStars(int firstTryCorrect, int total) {
 
 /// 乐乐表情：三星开心，两星加油，其余想一想（鼓励而不责备）。
 MascotPose settlementPose(int stars) => switch (stars) {
-  3 => MascotPose.happy,
-  2 => MascotPose.cheer,
-  _ => MascotPose.think,
-};
+      3 => MascotPose.happy,
+      2 => MascotPose.cheer,
+      _ => MascotPose.think,
+    };
 
 String settlementHeadline(int stars) => switch (stars) {
-  3 => '太棒了！',
-  2 => '做得不错！',
-  1 => '再练一练就更好了',
-  _ => '别灰心，再来一次',
-};
+      3 => '太棒了！',
+      2 => '做得不错！',
+      1 => '再练一练就更好了',
+      _ => '别灰心，再来一次',
+    };
+
+/// 本局学到的一个知识点：标题 + 各科已有的讲解文字（不另写）。
+class SettlementLearnedItem {
+  const SettlementLearnedItem({required this.title, required this.explanation});
+  final String title;
+  final String explanation;
+}
 
 class SettlementPanel extends StatelessWidget {
   const SettlementPanel({
@@ -39,6 +46,7 @@ class SettlementPanel extends StatelessWidget {
     required this.firstTryCorrect,
     required this.total,
     this.rewardText,
+    this.learned = const [],
     this.onNext,
     this.onReplay,
     this.onBackToLesson,
@@ -51,6 +59,9 @@ class SettlementPanel extends StatelessWidget {
 
   /// 可选：新得古籍或经验提示，例如「获得古籍《论语》」「经验 +20」。
   final String? rewardText;
+
+  /// 可选：「这一局学到了什么」，列出本局涉及的知识点，点开看讲解（S-73-d）。
+  final List<SettlementLearnedItem> learned;
   final VoidCallback? onNext;
   final VoidCallback? onReplay;
   final VoidCallback? onBackToLesson;
@@ -111,6 +122,10 @@ class SettlementPanel extends StatelessWidget {
                   ),
                 ),
               ],
+              if (learned.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                SettlementLearnedList(items: learned),
+              ],
               const SizedBox(height: 24),
               if (onNext != null)
                 LxButton.primary(label: nextLabel, onPressed: onNext),
@@ -126,6 +141,88 @@ class SettlementPanel extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// 「这一局学到了什么」：每个知识点一行，点开显示讲解，再点收起。
+class SettlementLearnedList extends StatefulWidget {
+  const SettlementLearnedList({super.key, required this.items});
+  final List<SettlementLearnedItem> items;
+
+  @override
+  State<SettlementLearnedList> createState() => _SettlementLearnedListState();
+}
+
+class _SettlementLearnedListState extends State<SettlementLearnedList> {
+  final Set<int> _open = {};
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Text(
+          '这一局学到了什么',
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w800,
+            color: LxColors.text,
+          ),
+        ),
+        for (var i = 0; i < widget.items.length; i++) ...[
+          const SizedBox(height: 8),
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => setState(
+              () => _open.contains(i) ? _open.remove(i) : _open.add(i),
+            ),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              decoration: BoxDecoration(
+                color: LxColors.explainBg,
+                borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          widget.items[i].title,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: LxColors.text,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        _open.contains(i) ? '收起' : '点开看',
+                        style: const TextStyle(
+                          fontSize: 14,
+                          color: LxColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (_open.contains(i)) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      widget.items[i].explanation,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        color: LxColors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

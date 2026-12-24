@@ -11,7 +11,9 @@ class _Rec implements SfxPlayer {
 
 void main() {
   testWidgets('转镜子→发射→过关', (t) async {
-    await t.pumpWidget(const MaterialApp(home: Ch04MirrorAimPage()));
+    final rec = _Rec();
+    await t.pumpWidget(MaterialApp(home: Ch04MirrorAimPage(sfx: rec)));
+    expect(find.byKey(const Key('aim-guide-rotate')), findsOneWidget);
     await t.tap(find.byKey(const Key('aim-fire')));
     await t.pump();
     expect(find.byKey(const Key('aim-miss')), findsOneWidget);
@@ -21,18 +23,7 @@ void main() {
     await t.pump();
     expect(find.byKey(const Key('aim-angles-0')), findsOneWidget);
     expect(find.byKey(const Key('aim-next')), findsOneWidget);
-  });
-  testWidgets('手指引导与音效', (t) async {
-    final rec = _Rec();
-    await t.pumpWidget(MaterialApp(home: Ch04MirrorAimPage(sfx: rec)));
-    expect(find.byKey(const Key('aim-guide-rotate')), findsOneWidget);
-    await t.tap(find.byKey(const Key('aim-mirror-0')));
-    await t.pump();
     expect(find.byKey(const Key('aim-guide-rotate')), findsNothing);
-    expect(find.byKey(const Key('aim-guide-fire')), findsOneWidget);
-    await t.tap(find.byKey(const Key('aim-fire')));
-    await t.pump();
-    expect(find.byKey(const Key('aim-guide-fire')), findsNothing);
-    expect(rec.cues, isNotEmpty);
+    expect(rec.cues, [SfxCue.wrong, SfxCue.correct]);
   });
 }

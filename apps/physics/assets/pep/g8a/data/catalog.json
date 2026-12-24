@@ -71,6 +71,13 @@
         },
         {
           "type": "page",
+          "page": "t3_gauge",
+          "lesson": 1,
+          "label": "量具读数台：长度与时间读数",
+          "key": "entry-ch01-gauge"
+        },
+        {
+          "type": "page",
           "page": "ch01_observation",
           "lesson": 4,
           "label": "第一章 观测：速度变化（先预测再对照）",
@@ -222,6 +229,13 @@
           "page": "ch03_boiling_observation",
           "lesson": 3,
           "label": "第三章 观测：水的沸腾（先预测再对照）"
+        },
+        {
+          "type": "page",
+          "page": "t4_state_conveyor",
+          "lesson": 4,
+          "label": "三态传送带：升华与凝华",
+          "key": "entry-ch03-state-conveyor"
         },
         {
           "type": "page",

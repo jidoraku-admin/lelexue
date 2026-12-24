@@ -5,6 +5,8 @@ import 'core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+import 'feedback_entry.dart';
 
 import 'core/catalog.dart';
 
@@ -80,6 +82,11 @@ class _Ch03BoilingObservationPageState
               PhysicsCatalog.current.unit(3).title,
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch03_boiling_observation',
+        kind: FeedbackTargetKind.game,
+        unit: 'u3',
+      ),
       body: _error != null
           ? const Center(child: LevelLoadFailedText())
           : obs == null

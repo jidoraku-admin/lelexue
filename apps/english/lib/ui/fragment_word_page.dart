@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show SystemSound, SystemSoundType;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -61,6 +62,10 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
     final r = _round!;
     final before = r.current;
     final m = r.pick(i);
+    // 点对一片给一声轻响；点错不出声，不惩罚。
+    if (m != FragmentMove.ignored && m != FragmentMove.wrong) {
+      SystemSound.play(SystemSoundType.click);
+    }
     setState(() {
       switch (m) {
         case FragmentMove.ignored:

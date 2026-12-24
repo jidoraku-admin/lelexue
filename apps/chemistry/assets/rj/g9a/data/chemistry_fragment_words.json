@@ -27,6 +27,62 @@
         {"id": "name-fe3o4", "prompt": "Fe₃O₄ 的名称", "answer": ["四", "氧", "化", "三", "铁"], "learn": "Fe₃O₄ 读作四氧化三铁。"}
       ],
       "extraFragments": ["Mn"]
+    },
+    {
+      "id": "fw-u04-k005",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "title": "碎片拼词：水的组成（化学式与物质名）",
+      "explain": "水通电分解生成氢气和氧气，说明水由氢元素和氧元素组成；每个水分子由 2 个氢原子和 1 个氧原子构成。",
+      "targets": [
+        {"id": "h2o", "prompt": "水的化学式", "answer": ["H", "₂", "O"], "learn": "水的化学式是 H₂O，每个水分子由 2 个氢原子和 1 个氧原子构成。"},
+        {"id": "h2", "prompt": "氢气的化学式", "answer": ["H", "₂"], "learn": "氢气的化学式是 H₂，电解水时在负极一侧产生。"},
+        {"id": "o2", "prompt": "氧气的化学式", "answer": ["O", "₂"], "learn": "氧气的化学式是 O₂，电解水时在正极一侧产生。"},
+        {"id": "name-h2", "prompt": "H₂ 的名称", "answer": ["氢", "气"], "learn": "H₂ 读作氢气。"}
+      ],
+      "extraFragments": ["₃"]
+    },
+    {
+      "id": "fw-u04-k006",
+      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "level": 1,
+      "title": "碎片拼词：化学式的书写（化学式与物质名）",
+      "explain": "化学式用元素符号和数字表示物质组成；氧化物一般把氧元素写在右边，原子个数用右下角数字表示，个数为 1 时省略。",
+      "targets": [
+        {"id": "co2", "prompt": "二氧化碳的化学式", "answer": ["C", "O", "₂"], "learn": "二氧化碳的化学式是 CO₂，氧元素写在右边，碳原子个数为 1 省略不写。"},
+        {"id": "p2o5", "prompt": "五氧化二磷的化学式", "answer": ["P", "₂", "O", "₅"], "learn": "磷为 +5 价、氧为 −2 价，化学式是 P₂O₅。"},
+        {"id": "ne", "prompt": "氖气的化学式", "answer": ["Ne"], "learn": "稀有气体用元素符号表示，氖气的化学式是 Ne。"},
+        {"id": "fe", "prompt": "铁的化学式", "answer": ["Fe"], "learn": "金属用元素符号表示，铁的化学式是 Fe。"}
+      ],
+      "extraFragments": ["₃", "H"]
+    },
+    {
+      "id": "fw-u06-k008",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 1,
+      "title": "碎片拼词：实验室制二氧化碳（化学式与物质名）",
+      "explain": "实验室用石灰石（主要成分碳酸钙）与稀盐酸反应制取二氧化碳。",
+      "targets": [
+        {"id": "caco3", "prompt": "碳酸钙的化学式", "answer": ["Ca", "C", "O", "₃"], "learn": "碳酸钙的化学式是 CaCO₃，它是石灰石、大理石的主要成分。"},
+        {"id": "hcl", "prompt": "氯化氢（溶于水成盐酸）的化学式", "answer": ["H", "Cl"], "learn": "氯化氢的化学式是 HCl，它的水溶液叫盐酸。"},
+        {"id": "name-caco3", "prompt": "CaCO₃ 的名称", "answer": ["碳", "酸", "钙"], "learn": "CaCO₃ 读作碳酸钙。"},
+        {"id": "name-co2", "prompt": "CO₂ 的名称", "answer": ["二", "氧", "化", "碳"], "learn": "CO₂ 读作二氧化碳，石灰石与稀盐酸反应生成它。"}
+      ],
+      "extraFragments": ["₂"]
+    },
+    {
+      "id": "fw-u07-k008",
+      "knowledgePointId": "chemistry.g9.v1.u07.k008",
+      "level": 1,
+      "title": "碎片拼词：天然气的主要成分（化学式与物质名）",
+      "explain": "天然气主要含甲烷，燃烧生成二氧化碳和水。",
+      "targets": [
+        {"id": "ch4", "prompt": "甲烷的化学式", "answer": ["C", "H", "₄"], "learn": "甲烷的化学式是 CH₄，是天然气的主要成分。"},
+        {"id": "name-ch4", "prompt": "CH₄ 的名称", "answer": ["甲", "烷"], "learn": "CH₄ 读作甲烷。"},
+        {"id": "h2o-u7", "prompt": "水的化学式", "answer": ["H", "₂", "O"], "learn": "甲烷燃烧生成水，水的化学式是 H₂O。"},
+        {"id": "name-co2-u7", "prompt": "CO₂ 的名称", "answer": ["二", "氧", "化", "碳"], "learn": "甲烷燃烧还生成二氧化碳 CO₂。"}
+      ],
+      "extraFragments": ["₃"]
     }
   ]
 }

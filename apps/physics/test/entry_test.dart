@@ -108,6 +108,8 @@ void main() {
       await tester.pumpAndSettle();
       final f = find.text(c.$1);
       await tester.scrollUntilVisible(f, 300);
+      await tester.ensureVisible(f);
+      await tester.pump();
       await tester.tap(f);
       await tester.pumpAndSettle();
       expect(

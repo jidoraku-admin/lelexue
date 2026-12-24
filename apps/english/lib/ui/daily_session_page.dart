@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../feedback_entry.dart';
+
 import '../data/story_repository.dart';
 import '../domain/av_safety.dart';
 import '../domain/daily_complete.dart';
@@ -161,7 +163,12 @@ class _DailySessionPageState extends State<DailySessionPage> {
   Widget build(BuildContext context) {
     final current = _session.current;
     return Scaffold(
-      appBar: AppBar(title: Text('今日学习 · ${widget.unitCode}')),
+      appBar: AppBar(
+        title: Text('今日学习 · ${widget.unitCode}'),
+        actions: [
+          englishReportButton(gameId: 'daily_session', unit: widget.unitCode),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

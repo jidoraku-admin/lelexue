@@ -7,6 +7,8 @@ import 'core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+import 'feedback_entry.dart';
 
 import 'ch03_melting_observation.dart';
 import 'ch03_melting_observation_page.dart';
@@ -139,6 +141,11 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
       title: '$_ttlName$hubTitleJoiner${_t('settleTitle')}',
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch03_melting_series',
+        kind: FeedbackTargetKind.game,
+        unit: 'u3',
+      ),
       body: Center(
         child: Text(
           _t('resultTemplate')
@@ -159,6 +166,11 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
           "$_ttlName$hubTitleJoiner${_t('questionTitle').replaceAll('{n}', '${qi + 1}')}",
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch03_melting_series',
+        kind: FeedbackTargetKind.game,
+        unit: 'u3',
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
