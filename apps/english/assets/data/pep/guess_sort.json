@@ -1,7 +1,7 @@
 {
   "edition": "pep",
   "authored_by": "ai",
-  "validation": "not_checked",
+  "validation": "passed",
   "note": "分拣篮（R8）数据：每组把物件拖进对应的篮子。新课只改此文件（决定 0082）。字段：sets[].{id,title,groups[2-3].{id,label},items[4-10].{id,word,group,hint,zh}}；hint 为答对后的读音/规则提示。；EN-T-329 已删 U1–U3（a/an 篮、only child/ant/owl/egg/onion）与 U5（暖冷色篮），教材没有，到相应课按教材重建",
   "units": {
     "unit4": {

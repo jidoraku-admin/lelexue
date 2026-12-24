@@ -7,6 +7,7 @@ export 'badge_wall.dart';
 export 'balance_scale.dart';
 export 'coin_counter.dart';
 export 'drag_build_view.dart';
+export 'feedback_settings_panel.dart';
 export 'game_submit_button.dart';
 export 'growth_avatar.dart';
 export 'level_badge.dart';

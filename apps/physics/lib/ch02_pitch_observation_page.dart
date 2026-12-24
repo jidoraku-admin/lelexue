@@ -10,6 +10,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'ch02_pitch_observation.dart';
+import 'feedback_entry.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'story/race_story.dart' show StorySegment;
 import 'story/story_data.dart';
 import 'story/rest_reminder_banner.dart';
@@ -170,6 +172,11 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
       title: _ui['titleSuffix'] ?? '',
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch02_pitch_observation',
+        kind: FeedbackTargetKind.game,
+        unit: 'u2',
+      ),
       trailing: LxButton.secondary(
         key: const Key('echo-story-open'),
         onPressed: _openStory,

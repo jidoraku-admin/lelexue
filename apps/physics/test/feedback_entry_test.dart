@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/ch01_boss_page.dart';
 import 'package:lelexue_physics/choice_level_page.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
 import 'package:lelexue_physics/feedback_entry.dart';
@@ -70,6 +71,35 @@ void main() {
     expect(s.context.targetKind, FeedbackTargetKind.game);
     expect(s.context.hasPosition, isTrue);
     expect(s.wrongTarget, 'unit');
+  });
+
+  testWidgets('第一章 Boss 页有入口，位置带玩法 id', (tester) async {
+    final fake = FakeFeedbackClient();
+    physicsFeedbackClient = fake;
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Ch01BossPage(
+          questions: ch01BossQuestions,
+          reserve: ch01BossReserve,
+          texts: ch01BossTexts,
+        ),
+      ),
+    );
+    expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
+    expect(find.byKey(const Key('boss-option-0')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('feedbackButton')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('target:单位')));
+    await tester.tap(find.byKey(const Key('kind:答案不对')));
+    await tester.tap(find.byKey(const Key('expected:我不确定')));
+    await tester.pump();
+    await tester.tap(find.text('提交'));
+    await tester.pumpAndSettle();
+    expect(fake.submitted.single.context.targetId, 'ch01_boss');
+    expect(fake.submitted.single.context.hasPosition, isTrue);
   });
 
   test('本科模板：实验步骤与单位', () {

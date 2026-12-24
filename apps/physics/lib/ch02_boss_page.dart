@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'ch02_boss_logic.dart';
+import 'feedback_entry.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'ch02_wave_figure.dart';
 import 'core/catalog.dart';
 import 'hub_texts.dart';
@@ -147,6 +149,11 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
       title: _t('title', {'unit': _unit.title}),
       phase: 2,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch02_boss',
+        kind: FeedbackTargetKind.game,
+        unit: 'u2',
+      ),
       trailing: LxButton.secondary(
         key: const Key('echo-story-open'),
         onPressed: _openStory,
