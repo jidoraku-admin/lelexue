@@ -7,3 +7,4 @@
 - 设置面板：`FeedbackSettingsPanel`（静音开关＋音量滑块，静音时滑块置灰），放进各科或 hub 设置页即可。
 - 默认实例：hub 启动时安装 `FeedbackSound.instance`（audioplayers 后端，apps/hub/lib/feedback_audio.dart）；`AnswerFeedback` 不传 `sound` 时自动使用，各科只需放组件，不必自接音频。
 - 各科接入：由各科对话在自己目录接入（在 #4255 提需求），本 PR 只交付共通部分。
+- hub 入口：「我的成长」页右上角音量图标打开底部面板（FeedbackSettingsPanel）；未安装默认实例时不显示。

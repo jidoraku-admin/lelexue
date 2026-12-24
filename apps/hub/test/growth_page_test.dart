@@ -6,6 +6,7 @@ import 'package:lelexue_hub/auth.dart';
 import 'package:lelexue_hub/growth_page.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
+import 'package:shared/feedback/feedback.dart';
 import 'package:shared/growth/growth_summary.dart';
 
 class _Auth implements AuthClient {
@@ -106,6 +107,26 @@ Widget _app(AuthController auth, MasterySummarySource src,
     );
 
 void main() {
+  testWidgets('答题音效设置入口：安装默认实例才显示，可静音（S-73-b）', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(800, 1600));
+    final auth = await _login(AuthKind.student);
+    FeedbackSound.instance = null;
+    await tester.pumpWidget(_app(auth, _Source(_records)));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('feedback-settings-open')), findsNothing);
+
+    final settings = FeedbackSettings();
+    FeedbackSound.instance = FeedbackSound(settings: settings);
+    addTearDown(() => FeedbackSound.instance = null);
+    await tester.pumpWidget(_app(auth, _Source(_records)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('feedback-settings-open')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('feedback-mute')));
+    await tester.pumpAndSettle();
+    expect(settings.muted, isTrue);
+  });
+
   testWidgets('家长视图读名下学生，多名时可切换，不读家长自己', (tester) async {
     await tester.binding.setSurfaceSize(const Size(800, 1600));
     final auth = await _login(AuthKind.parent);

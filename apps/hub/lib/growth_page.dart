@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
+import 'package:shared/feedback/feedback_sound.dart';
 import 'package:shared/growth/growth_summary.dart';
+import 'package:shared/widgets/feedback_settings_panel.dart';
 import 'package:shared/widgets/lx_ui.dart';
 import 'package:shared/widgets/mascot.dart';
 
@@ -175,7 +177,22 @@ class _GrowthPageState extends State<GrowthPage> {
   Widget build(BuildContext context) {
     final isParent = widget.auth.session?.kind == AuthKind.parent;
     return Scaffold(
-      appBar: AppBar(title: const Text('我的成长')),
+      appBar: AppBar(title: const Text('我的成长'), actions: [
+        // S-73-b：答题音效的静音与音量设置入口（默认实例未安装时不显示）。
+        if (FeedbackSound.instance != null)
+          IconButton(
+            key: const Key('feedback-settings-open'),
+            tooltip: '答题音效设置',
+            icon: const Icon(Icons.volume_up_outlined),
+            onPressed: () => showModalBottomSheet<void>(
+              context: context,
+              builder: (_) => SafeArea(
+                child: FeedbackSettingsPanel(
+                    settings: FeedbackSound.instance!.settings),
+              ),
+            ),
+          ),
+      ]),
       body: !widget.auth.isLoggedIn
           ? const Center(child: Text('请先登录'))
           : isParent && !widget.parentEnabled
