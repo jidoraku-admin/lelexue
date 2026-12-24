@@ -58,5 +58,16 @@ class ExportTest(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(out, "英语.md")))
 
 
+class CamelCaseTest(unittest.TestCase):
+    def test_service_shape(self):
+        # identity 服务 AdminItem 的实际形状（小驼峰）；联调发现脚本曾只认下划线
+        item = {"id": 3, "owner": "math", "subject": "math", "unit": "3", "lesson": "2", "targetId": "story1",
+                "positionSec": 41, "sceneId": "s7", "category": "content_error", "submitterRole": "teacher",
+                "text": "得数错", "adoptNote": "改为 12", "status": "adopted"}
+        out = ex.render_item(ex.unwrap({"items": [item]})[0])
+        for s in ("story1", "41 秒", "s7", "老师", "得数错", "改为 12"):
+            self.assertIn(s, out)
+
+
 if __name__ == "__main__":
     unittest.main()
