@@ -50,6 +50,7 @@ void main() {
     expect(done, 1);
     expect(miss, 0);
     expect(find.byKey(const Key('lc-done')), findsOneWidget);
+    expect(find.textContaining('3+2=5'), findsOneWidget); // 消行时说明为什么能消
   });
 
   testWidgets('块比空位大：提示多了几份并记一次未成功', (tester) async {
