@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/entry.dart';
+import 'package:lelexue_chemistry/slices/lab_bench/lab_bench_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -62,10 +63,36 @@ void main() {
       ('u04.l1', 'chem-lesson-u04.l1-spot-U4-X4-1-a'),
       ('u07.a4', 'chem-lesson-u07.a4-dial-U7-X7-1-a'),
       ('u05.l1', 'chem-lesson-u05.l1-particle-particle-u05-water'),
+      // C-IN-74：u04.l1 的粒子台（k002、k003）也已在课内。
+      ('u04.l1', 'chem-lesson-u04.l1-particle-particle-u04-formula'),
+      ('u04.l1', 'chem-lesson-u04.l1-particle-particle-u04-water-ratio'),
     ]) {
       await findInEntry(tester, find.byKey(Key('chem-lesson-$lesson')));
       await findInEntry(tester, find.byKey(Key(key)));
       expect(find.byKey(Key(key)), findsOneWidget, reason: key);
     }
+  });
+  // C-IN-74：u01.l2 现象选择已换成实验台与仪器配对，入口可点进去。
+  testWidgets('u01.l2 课内有实验台与仪器配对入口且实验台可进入', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: buildSubjectEntry(
+          userId: UserId('u-play-1'),
+          storage: _storage['u-play-1'],
+          subject: SubjectCode.chemistry,
+          onExit: () {},
+        ),
+      ),
+    );
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await findInEntry(tester, find.byKey(const Key('chem-lesson-u01.l2')));
+    await findInEntry(tester, find.textContaining('仪器配对'));
+    expect(find.textContaining('仪器配对'), findsWidgets);
+    await findInEntry(tester, find.textContaining('实验台 给试管里的液体加热'));
+    await tester.tap(find.textContaining('实验台 给试管里的液体加热').first);
+    await tester.pumpAndSettle();
+    expect(find.byType(LabBenchPage), findsOneWidget);
   });
 }

@@ -19,12 +19,36 @@ Future<void> _open(WidgetTester tester) async {
 }
 
 Future<void> _submit(WidgetTester tester, String text) async {
+  await tester.ensureVisible(find.byKey(const Key('p2-measure-dist')));
+  await tester.tap(find.byKey(const Key('p2-measure-dist')));
+  await tester.ensureVisible(find.byKey(const Key('p2-measure-time')));
+  await tester.tap(find.byKey(const Key('p2-measure-time')));
+  await tester.pump();
   await tester.enterText(find.byKey(const Key('p2-answer')), text);
   await tester.tap(find.text('确认'));
   await tester.pump();
 }
 
 void main() {
+  testWidgets('PH-IN-73：P2 先量路程、读秒表，数据齐了才能确认', (tester) async {
+    await _open(tester);
+    await tester.enterText(find.byKey(const Key('p2-answer')), '0.5 m/s');
+    await tester.tap(find.text('确认'), warnIfMissed: false);
+    await tester.pump();
+    expect(find.textContaining('回答正确'), findsNothing);
+    await tester.ensureVisible(find.byKey(const Key('p2-measure-dist')));
+    await tester.tap(find.byKey(const Key('p2-measure-dist')));
+    await tester.pump();
+    expect(find.textContaining('路程 s ='), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('p2-measure-time')));
+    await tester.tap(find.byKey(const Key('p2-measure-time')));
+    await tester.pump();
+    expect(find.textContaining('时间 t ='), findsOneWidget);
+    await tester.tap(find.text('确认'));
+    await tester.pump();
+    expect(find.textContaining('回答正确'), findsOneWidget);
+  });
+
   test('PH-IN-24：P2 页面文案全部来自题库数据，键齐全且无多余空值', () {
     const keys = [
       'title',
@@ -45,6 +69,12 @@ void main() {
       'passed',
       'failed',
       'back',
+      'measureHint',
+      'measureDone',
+      'measureDistBtn',
+      'measureTimeBtn',
+      'measureDist',
+      'measureTime',
     ];
     for (final k in keys) {
       expect(ch01.p2Texts[k] ?? '', isNotEmpty, reason: k);

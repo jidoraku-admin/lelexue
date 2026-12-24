@@ -110,7 +110,11 @@ class _LearnPageState extends State<LearnPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: widget.title,
-      report: ChemReportButton(targetId: widget.title),
+      report: ChemReportButton(
+        targetId: widget.title,
+        lesson: widget.lesson.lessonId,
+        sceneId: 'learn-${_index + 1}',
+      ),
       phase: 0,
       step: _index + 1,
       total: _screens.length,
