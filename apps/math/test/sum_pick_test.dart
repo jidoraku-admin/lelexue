@@ -12,6 +12,7 @@ const _files = [
   'assets/pep/g3a/data/math-g3-unit03-sum-pick-items.json',
   'assets/pep/g3a/data/math-g3-unit04-sum-pick-items.json',
   'assets/pep/g3a/data/math-g3-unit06-sum-pick-items.json',
+  'assets/pep/g3a/data/math-g3-unit07-sum-pick-items.json',
 ];
 
 List<SumPickItem> _load(String f) =>
@@ -50,6 +51,14 @@ void main() {
     final items = _load(_files[3]);
     expect(items.length, 5);
     expect(items.map((i) => i.target).toSet(), {5, 6, 8, 9, 10});
+  });
+
+  test('第 7 单元凑数框选数与运算复习，共 5 关，目标数都大于 0', () {
+    final items = _load(_files[4]);
+    expect(items.length, 5);
+    for (final i in items) {
+      expect(i.target, greaterThan(0));
+    }
   });
 
   test('判定：至少两个数、和等于目标；已消的格子不再计', () {
