@@ -942,6 +942,26 @@
         { "id": "water", "label": "用水浇灭木柴火", "bottle": "cool", "why": "水蒸发吸热，使温度降到木柴着火点以下。" },
         { "id": "blow", "label": "吹灭蜡烛", "bottle": "cool", "why": "气流带走热量，使温度降到蜡的着火点以下。" }
       ]
+    },
+    {
+      "id": "ps-u07-k003",
+      "knowledgePointId": "chemistry.g9.v1.u07.k003",
+      "level": 1,
+      "title": "倒水分类：燃气泄漏与易燃易爆场所",
+      "explain": "可燃性气体或粉尘与空气混合，遇明火可能爆炸。遇到燃气泄漏要先杜绝火花、再通风。",
+      "bottles": [
+        { "id": "place", "name": "严禁烟火的场所" },
+        { "id": "right", "name": "燃气泄漏时该做" },
+        { "id": "wrong", "name": "燃气泄漏时不能做" }
+      ],
+      "items": [
+        { "id": "gas", "label": "加油站", "bottle": "place", "why": "汽油挥发出的蒸气遇明火会燃烧甚至爆炸，必须严禁烟火。" },
+        { "id": "flour", "label": "面粉加工厂", "bottle": "place", "why": "空气中的面粉粉尘遇明火可能发生爆炸，必须严禁烟火。" },
+        { "id": "valve", "label": "关闭燃气阀门", "bottle": "right", "why": "先切断气源，泄漏才不会继续扩大。" },
+        { "id": "window", "label": "打开门窗通风", "bottle": "right", "why": "通风使燃气浓度降低，达不到爆炸极限。" },
+        { "id": "switch", "label": "打开电灯或抽油烟机", "bottle": "wrong", "why": "开关可能产生电火花，遇到泄漏的燃气会引起爆炸。" },
+        { "id": "lighter", "label": "点火查看泄漏处", "bottle": "wrong", "why": "明火会点燃混有空气的燃气，引起爆炸。" }
+      ]
     }
   ]
 }
