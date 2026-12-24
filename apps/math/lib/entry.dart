@@ -1,6 +1,7 @@
 // hub 调用的数学入口（#3、#191；契约见 #23 / #141 第 2 节）。
 // 进入后可选第 1 单元「观察物体」，含 k001–k006 全部关卡。
 // 独立运行的 main.dart 保留，不受影响；hub 注册表由共通负责登记。
+import 'feedback/math_feedback.dart';
 import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
@@ -380,7 +381,16 @@ class _MathEntryState extends State<MathEntry> {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => Scaffold(
-          appBar: AppBar(title: const Text('错题回收小关')),
+          appBar: AppBar(
+            title: const Text('错题回收小关'),
+            actions: [
+              MathFeedback.forGame(
+                gameId: 'recycle',
+                unit: lesson.unitNo,
+                lesson: lesson.lessonNo,
+              ),
+            ],
+          ),
           body: Unit01Page(
             items: items,
             spec: spec,
