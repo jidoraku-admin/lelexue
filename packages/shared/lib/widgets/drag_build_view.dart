@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../game_kit/engines.dart';
 import '../game_kit/game_kit.dart';
+import 'game_submit_button.dart';
 
 /// 拖拽搭建玩法的渲染组件（S-20，game-kit.md §10）。
 /// 只负责展示与交互，放置、判定、锁定、提示全部由 [DragBuildEngine] 完成；
@@ -111,9 +112,9 @@ class _DragBuildViewState extends State<DragBuildView> {
               child: Text(widget.clearLabel),
             ),
             const SizedBox(width: 12),
-            FilledButton(
+            GameSubmitButton(
               onPressed: done ? null : _submit,
-              child: Text(widget.submitLabel),
+              label: widget.submitLabel,
             ),
           ],
         ),
