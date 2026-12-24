@@ -1,10 +1,10 @@
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:flutter/services.dart' show AssetBundle;
 
 import 'chemistry_edition.dart';
 import 'lab_bench_model.dart';
+import 'option_shuffle.dart';
 import 'sort_loader.dart';
 
 /// C-R5 排序改步骤执行：把排序题适配成 C-R2 实验台题（复用 LabBenchPage / LabBenchMachine）。
@@ -98,10 +98,16 @@ LabBenchQuestion sortToLabBench(SortQuestion q, StepFlowSpec spec) {
         errorHint: spec.steps[i].consequence,
       ),
   ];
-  final apparatus = steps.map((s) => s.apparatus).toList()
-    ..shuffle(Random(q.shuffleSeed));
-  final actions = steps.map((s) => s.action).toList()
-    ..shuffle(Random(q.shuffleSeed + 1));
+  final apparatus = shuffleListStable(
+    q.id,
+    steps.map((s) => s.apparatus).toList(),
+    salt: q.shuffleSeed,
+  );
+  final actions = shuffleListStable(
+    q.id,
+    steps.map((s) => s.action).toList(),
+    salt: q.shuffleSeed + 1,
+  );
   return LabBenchQuestion(
     id: q.id,
     knowledgePointId: q.knowledgePointId,
