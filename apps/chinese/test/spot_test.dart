@@ -20,7 +20,7 @@ void main() {
   test('数据：1–8 单元都有短文，错字位置与选项自洽，每篇 1–2 个错字', () {
     final all = _load();
     expect({for (final p in all) p.unit}, {1, 2, 3, 4, 5, 6, 7, 8});
-    expect(all.length, 16);
+    expect(all.length, 40);
     for (final p in all) {
       expect(p.errors.length, inInclusiveRange(1, 2));
       for (final e in p.errors) {

@@ -9,6 +9,7 @@ import 'package:shared/widgets/widgets.dart'
 
 import '../domain/crossword_session.dart';
 import '../feedback_entry.dart';
+import 'tap_guide.dart';
 
 class CrosswordPage extends StatefulWidget {
   const CrosswordPage({
@@ -16,10 +17,14 @@ class CrosswordPage extends StatefulWidget {
     required this.words,
     required this.onAnswer,
     this.title = '交叉填字',
+    this.explanations = const {},
     this.onComplete,
   });
 
   final List<String> words;
+
+  /// 词 → 课本解析，结算页点词展开。
+  final Map<String, String> explanations;
   final AnswerReporter onAnswer;
   final String title;
   final VoidCallback? onComplete;
@@ -32,6 +37,8 @@ class _CrosswordPageState extends State<CrosswordPage> {
   int _round = 0;
   late CrosswordSession? _s = _make();
   bool _bounce = false;
+  bool _guide = true;
+  String? _open;
 
   CrosswordSession? _make() {
     final p = pickCrossPair(widget.words, _round);
@@ -41,6 +48,7 @@ class _CrosswordPageState extends State<CrosswordPage> {
   void _tap(int b) {
     final s = _s!;
     setState(() {
+      _guide = false;
       final o = s.tapBank(b);
       _bounce = o == CrossOutcome.bounced;
       if (o == CrossOutcome.filled && s.isDone) widget.onComplete?.call();
@@ -51,6 +59,7 @@ class _CrosswordPageState extends State<CrosswordPage> {
     _round++;
     _s = _make();
     _bounce = false;
+    _open = null;
   });
 
   Widget _box(String t, {bool on = false, bool dim = false}) => Container(
@@ -109,11 +118,36 @@ class _CrosswordPageState extends State<CrosswordPage> {
               style: TextStyle(fontSize: 22, color: LxColors.text),
             ),
             const SizedBox(height: 12),
-            Text(
-              '${s.pair.across}  ${s.pair.down}',
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 28, color: LxColors.text),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 24,
+              children: [
+                for (final w in [s.pair.across, s.pair.down])
+                  InkWell(
+                    key: ValueKey('cross-learned-$w'),
+                    onTap: () => setState(() => _open = _open == w ? null : w),
+                    child: Text(
+                      w,
+                      style: TextStyle(
+                        fontSize: 28,
+                        color: LxColors.text,
+                        decoration: _open == w
+                            ? TextDecoration.underline
+                            : null,
+                      ),
+                    ),
+                  ),
+              ],
             ),
+            if (_open != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                widget.explanations[_open] ?? '「$_open」是本单元课本里的词语。',
+                key: const ValueKey('cross-explain'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 18, color: LxColors.text),
+              ),
+            ],
             const SizedBox(height: 16),
             LxButton.primary(
               key: const ValueKey('cross-again'),
@@ -151,6 +185,7 @@ class _CrosswordPageState extends State<CrosswordPage> {
             textAlign: TextAlign.center,
             style: TextStyle(color: LxColors.textSecondary),
           ),
+          if (_guide) const TapGuide(label: '点一下下面的字'),
           const SizedBox(height: 12),
           Center(
             child: SizedBox(

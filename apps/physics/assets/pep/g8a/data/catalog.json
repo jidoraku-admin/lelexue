@@ -142,6 +142,13 @@
       "steps": [
         {
           "type": "page",
+          "page": "t1_pitch_console_vibration",
+          "lesson": 1,
+          "label": "声音调音台：振动越大声音越响（练）",
+          "key": "entry-ch02-pitch-console-l1"
+        },
+        {
+          "type": "page",
           "page": "t1_pitch_console",
           "lesson": 3,
           "label": "声音调音台：音调、响度与声的利用",
@@ -354,6 +361,20 @@
           "lesson": 5,
           "label": "光路台：光的色散与反射、平面镜应用",
           "key": "entry-ch04-light-path"
+        },
+        {
+          "type": "page",
+          "page": "t2_light_reflect",
+          "lesson": 2,
+          "label": "光路台：转镜子让反射光射中靶",
+          "key": "entry-ch04-light-reflect"
+        },
+        {
+          "type": "page",
+          "page": "t2_light_mirror",
+          "lesson": 3,
+          "label": "光路台：平面镜成像（摆蜡烛对准像）",
+          "key": "entry-ch04-light-mirror"
         }
       ],
       "review": {
@@ -409,6 +430,27 @@
           "lesson": 3,
           "label": "摄影棚：透镜与凸透镜成像、生活中的透镜",
           "key": "entry-ch05-camera-studio"
+        },
+        {
+          "type": "page",
+          "page": "t2_camera_photo",
+          "lesson": 2,
+          "label": "摄影棚：照相机拍远处的物体",
+          "key": "entry-ch05-camera-photo"
+        },
+        {
+          "type": "page",
+          "page": "t2_camera_projector",
+          "lesson": 2,
+          "label": "摄影棚：投影仪成放大的像",
+          "key": "entry-ch05-camera-projector"
+        },
+        {
+          "type": "page",
+          "page": "t2_camera_magnifier",
+          "lesson": 4,
+          "label": "摄影棚：放大镜看虚像",
+          "key": "entry-ch05-camera-magnifier"
         },
         {
           "type": "page",
@@ -504,6 +546,13 @@
           "lesson": 3,
           "label": "称量台：量体积、称质量、算密度",
           "key": "entry-ch06-weigh-density"
+        },
+        {
+          "type": "page",
+          "page": "t6_weigh_appraise",
+          "lesson": 4,
+          "label": "称量台：鉴宝判断真假",
+          "key": "entry-ch06-weigh-appraise-app"
         }
       ],
       "review": {

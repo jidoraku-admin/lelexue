@@ -926,7 +926,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
     final practiced = chineseLessonSteps.any(
       (s) => _lessonStepStars(data, l.no, s) >= 1,
     );
-    final challenged = lessonStepDone(done, l.no, chineseWorkshopStep);
+    // CH-136 ⑧：汉字工坊入口关闭时没有「闯」可玩，课卡只显示「学、练」两盏灯，学且练过即算完成。
+    final challenged =
+        _workshopEntryEnabled &&
+        lessonStepDone(done, l.no, chineseWorkshopStep);
     final stars = _lessonStarsOf(data, l.no);
     return UnitTile(
       key: ValueKey('lesson-${l.no}'),
@@ -937,13 +940,13 @@ class _ChineseEntryState extends State<ChineseEntry> {
         edition: widget.edition,
         volume: widget.volume,
       ),
-      status: challenged
+      status: (_workshopEntryEnabled ? challenged : (learned && practiced))
           ? UnitStatus.done
           : (learned || practiced
                 ? UnitStatus.inProgress
                 : UnitStatus.notStarted),
       stars: stars > 0 ? stars.clamp(0, 3) : null,
-      lights: [learned, practiced, challenged],
+      lights: [learned, practiced, if (_workshopEntryEnabled) challenged],
       onTap: () => setState(() => _lesson = l.no),
     );
   }
@@ -1044,6 +1047,50 @@ class _ChineseEntryState extends State<ChineseEntry> {
           ),
         ),
       ),
+    ];
+  }
+
+  /// CH-137：课内「练」里的文字找茬与教材点连线入口（本单元数据，换数据不增加练习总量）。
+  List<Widget> _lessonSpotAndLinkEntries() {
+    final spot = [
+      for (final p in _spotPassages)
+        if (p.unit == _unit) p,
+    ];
+    return [
+      if (spot.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: LxButton.secondary(
+            key: const ValueKey('lesson-spot-entry'),
+            label: '文字找茬：当小老师找错字',
+            onPressed: () => _push(
+              SpotPage(
+                passages: spot,
+                onAnswer: widget.onAnswer,
+                onExit: () => Navigator.of(context).maybePop(),
+              ),
+            ),
+          ),
+        ),
+      for (final g in pinyinGroups(_pointGroups, unit: _unit))
+        if (buildTextbookPointMatchConfig(g, widget.onAnswer) != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: LxButton.secondary(
+              key: ValueKey('lesson-point-match-${g.id}'),
+              label: '教材点连线：${g.point}（${g.page}）',
+              onPressed: () {
+                final cfg = buildTextbookPointMatchConfig(g, widget.onAnswer);
+                if (cfg == null) return;
+                _push(
+                  MatchPage(
+                    config: cfg,
+                    onExit: () => Navigator.of(context).maybePop(),
+                  ),
+                );
+              },
+            ),
+          ),
     ];
   }
 
@@ -1422,6 +1469,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
         lesson: lesson,
         stars: stars('transfer'),
       ),
+      // CH-137：文字找茬、字音连线也从课内「练」点得到。
+      ..._lessonSpotAndLinkEntries(),
     ];
   }
 
@@ -1483,6 +1532,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
             words: fragmentWordsFromRounds(
               lessonRounds.isNotEmpty ? lessonRounds : _rounds,
             ),
+            explanations: explanationsFromRounds(
+              lessonRounds.isNotEmpty ? lessonRounds : _rounds,
+            ),
             onAnswer: _reporter(unit, 'wordchain'),
           ),
         ),
@@ -1499,6 +1551,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
           '玩一玩：交叉填字',
           () => CrosswordPage(
             words: fragmentWordsFromRounds(
+              lessonRounds.isNotEmpty ? lessonRounds : _rounds,
+            ),
+            explanations: explanationsFromRounds(
               lessonRounds.isNotEmpty ? lessonRounds : _rounds,
             ),
             onAnswer: _reporter(unit, 'wordchain'),

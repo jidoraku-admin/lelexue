@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'math_settlement.dart';
 import 'net_judge.dart';
 
 String netFeedback(NetItem item, {required bool correct, List<String>? open}) {
@@ -128,6 +129,14 @@ class _NetPageState extends State<NetPracticePage>
     super.dispose();
   }
 
+  /// 面片已放到盒子的哪一面（没放返回 null）；展开图上据此标「→上面」，方向不用猜。
+  String? _faceOf(String pieceId) {
+    for (final e in _slots.entries) {
+      if (e.value == pieceId) return e.key;
+    }
+    return null;
+  }
+
   bool _isPlaced(String pieceId) => _slots.containsValue(pieceId);
 
   void _selectPiece(String id) {
@@ -204,21 +213,14 @@ class _NetPageState extends State<NetPracticePage>
   @override
   Widget build(BuildContext context) {
     if (_index >= _count) {
-      return Center(
-        child: LxCard(
-          key: const Key('net-rest'),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                '这一组做完啦！答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
-                key: const Key('net-summary'),
-              ),
-              const SizedBox(height: 8),
-              const Text('视视：站起来动一动，让眼睛休息一下吧。进度已经记好了，想继续随时回来。'),
-            ],
-          ),
-        ),
+      return mathSettlement(
+        prefix: 'net',
+        tracker: _tracker,
+        learned: mathLearnedItems([
+          for (var i = 0; i < _count; i++)
+            (title: widget.items[i].prompt, hint: widget.items[i].hint),
+        ]),
+        onBack: widget.onBackToLearn,
       );
     }
     final item = _item;
@@ -247,22 +249,15 @@ class _NetPageState extends State<NetPracticePage>
             animation: _anim,
             builder: (context, _) => _netBoard(item),
           ),
-          if (item.foldable) ...[const SizedBox(height: 16), _boxBoard(item)],
-          if (_result != null && _result!.correct)
+          if (item.foldable) ...[
+            const SizedBox(height: 16),
+            _boxBoard(item),
+            const SizedBox(height: 12),
             AnimatedBuilder(
               animation: _anim,
-              builder: (context, _) => Opacity(
-                opacity: _anim.value,
-                child: Transform.scale(
-                  scale: 0.6 + 0.4 * _anim.value,
-                  child: const Icon(
-                    Icons.view_in_ar,
-                    key: Key('net-folded-box'),
-                    size: 64,
-                  ),
-                ),
-              ),
+              builder: (context, _) => _box3d(),
             ),
+          ],
           if (_result != null && !_result!.correct) ..._problemMarks(),
           if (_feedback != null) ...[
             const SizedBox(height: 8),
@@ -371,7 +366,9 @@ class _NetPageState extends State<NetPracticePage>
                     child: Text(
                       e.key == item.fixedPiece
                           ? '底\n${shapeOf[e.key]}'
-                          : shapeOf[e.key]!,
+                          : (_faceOf(e.key) != null
+                                ? '${shapeOf[e.key]}\n→${netFaceLabel[_faceOf(e.key)]}'
+                                : shapeOf[e.key]!),
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontSize: 12),
                     ),
@@ -436,6 +433,53 @@ class _NetPageState extends State<NetPracticePage>
     );
   }
 
+  /// 立体盒子：上、前、右三面看得见，放上面片就涂色；折完后盒子「合起来」，
+  /// 没盖住的面标红；看不见的三个面用小标签列出同样的状态。
+  Widget _box3d() {
+    final t = _result == null ? 0.0 : Curves.easeOut.transform(_anim.value);
+    final done = _result != null && _result!.correct;
+    Color colorOf(String f) {
+      final bad =
+          _open.contains(f) || (_result?.missingFaces.contains(f) ?? false);
+      if (bad) return const Color(0xFFEF9A9A);
+      if (_slots[f] != null) return LxColors.brandAccent;
+      return const Color(0xFFE0E0E0);
+    }
+
+    const hidden = ['bottom', 'back', 'left'];
+    return Column(
+      key: const Key('net-box3d'),
+      children: [
+        SizedBox(
+          width: 140,
+          height: 130,
+          child: CustomPaint(
+            key: done ? const Key('net-folded-box') : null,
+            painter: _BoxPainter(
+              top: colorOf('top'),
+              front: colorOf('front'),
+              right: colorOf('right'),
+              open: 1 - t,
+            ),
+          ),
+        ),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final f in hidden)
+              Chip(
+                label: Text(
+                  '${netFaceLabel[f]}${_slots[f] != null ? "✓" : ""}',
+                  style: const TextStyle(fontSize: 12),
+                ),
+                backgroundColor: colorOf(f),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+
   /// 盒子的六个面。
   Widget _boxBoard(NetItem item) {
     final shapeOf = {for (final p in item.pieces) p.id: p.shape};
@@ -486,4 +530,58 @@ class _NetPageState extends State<NetPracticePage>
       ],
     );
   }
+}
+
+/// 斜视盒子：open=1 时三个面向外张开（展开状态），open=0 时合成立方体。
+class _BoxPainter extends CustomPainter {
+  _BoxPainter({
+    required this.top,
+    required this.front,
+    required this.right,
+    required this.open,
+  });
+  final Color top;
+  final Color front;
+  final Color right;
+  final double open;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const a = 50.0;
+    const dx = a * 0.6;
+    const dy = a * 0.35;
+    final gap = open * 14;
+    final o = Offset(size.width / 2 - dx / 2, size.height / 2 + a / 2);
+    Path quad(Offset p, Offset u, Offset v) => Path()
+      ..moveTo(p.dx, p.dy)
+      ..lineTo(p.dx + u.dx, p.dy + u.dy)
+      ..lineTo(p.dx + u.dx + v.dx, p.dy + u.dy + v.dy)
+      ..lineTo(p.dx + v.dx, p.dy + v.dy)
+      ..close();
+    final edge = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..color = const Color(0xFF5D4037);
+    void face(Path path, Color c) {
+      canvas.drawPath(path, Paint()..color = c);
+      canvas.drawPath(path, edge);
+    }
+
+    face(
+      quad(o + Offset(-gap, 0), const Offset(a, 0), const Offset(0, -a)),
+      front,
+    );
+    face(
+      quad(o + Offset(a + gap, 0), const Offset(dx, -dy), const Offset(0, -a)),
+      right,
+    );
+    face(
+      quad(o + Offset(0, -a - gap), const Offset(a, 0), const Offset(dx, -dy)),
+      top,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_BoxPainter o) =>
+      o.top != top || o.front != front || o.right != right || o.open != open;
 }

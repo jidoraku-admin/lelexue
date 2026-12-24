@@ -6,6 +6,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'math_settlement.dart';
 import 'ruler_judge.dart';
 
 String rulerFeedback(RulerItem item, int markedMm) {
@@ -134,21 +135,14 @@ class _RulerPracticePageState extends State<RulerPracticePage> {
   @override
   Widget build(BuildContext context) {
     if (_index >= _count) {
-      return Center(
-        child: LxCard(
-          key: const Key('ruler-rest'),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                '这一组做完啦！答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
-                key: const Key('ruler-summary'),
-              ),
-              const SizedBox(height: 8),
-              const Text('视视：站起来动一动，让眼睛休息一下吧。进度已经记好了，想继续随时回来。'),
-            ],
-          ),
-        ),
+      return mathSettlement(
+        prefix: 'ruler',
+        tracker: _tracker,
+        learned: mathLearnedItems([
+          for (var i = 0; i < _count; i++)
+            (title: widget.items[i].prompt, hint: widget.items[i].hint),
+        ]),
+        onBack: widget.onBackToLearn,
       );
     }
     final item = _item;
@@ -253,6 +247,8 @@ class _RulerPracticePageState extends State<RulerPracticePage> {
   /// 其余单位每个单位一条长线标数字。端点标记与刻度同一坐标。
   Widget _ruler(RulerItem item, int unitMm) {
     final labelMm = unitMm == 1 ? 10 : unitMm;
+    // 尺子较长时毫米尺只给每 50 毫米标数字，避免数字挤成一团；10 毫米处仍画长线。
+    final numStep = (unitMm == 1 && item.rulerMm > 150) ? 5 : 1;
     final ticks = item.rulerMm ~/ labelMm;
     final minor = item.rulerMm <= 300;
     return LayoutBuilder(
@@ -298,15 +294,16 @@ class _RulerPracticePageState extends State<RulerPracticePage> {
                   width: 1,
                   child: const ColoredBox(color: Colors.black87),
                 ),
-                Positioned(
-                  left: x(i * labelMm) - (i == 0 ? 0 : 6),
-                  top: 60,
-                  child: Text(
-                    '${i * labelMm ~/ unitMm}',
-                    key: Key('ruler-tick-$i'),
-                    style: const TextStyle(fontSize: 11),
+                if (i % numStep == 0)
+                  Positioned(
+                    left: x(i * labelMm) - (i == 0 ? 0 : 6),
+                    top: 60,
+                    child: Text(
+                      '${i * labelMm ~/ unitMm}',
+                      key: Key('ruler-tick-$i'),
+                      style: const TextStyle(fontSize: 11),
+                    ),
                   ),
-                ),
               ],
             ],
           ),

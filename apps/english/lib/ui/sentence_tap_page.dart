@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/sentence_tap_round.dart';
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
 /// 点词成句（EN-T-398）：听句子，按顺序点掉落的词卡拼成整句，下面配中文意思。
@@ -42,6 +43,7 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
   int? _shake;
   int? _glow;
   bool _finished = false;
+  int _firstTry = 0;
 
   @override
   void initState() {
@@ -65,6 +67,7 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
     _message = null;
     _shake = null;
     _glow = null;
+    _firstTry = 0;
     _finished = false;
     if (_round != null) _speech.speak(_round!.current.en);
   }
@@ -96,6 +99,7 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
 
   void _next() {
     final r = _round!;
+    if (r.wrongInItem == 0) _firstTry++;
     setState(() {
       if (r.isFinished) {
         _finished = true;
@@ -129,17 +133,16 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('sentence-tap-result'),
-              learnedNames: [
-                for (final s in r.learned)
-                  s.en.length > 16 ? '${s.en.substring(0, 15)}…' : s.en,
-              ],
-              primaryLabel: '再来一组',
-              onPrimary: () => setState(() => _start(_data!)),
-              onGrowth: close,
-            ),
+          return EnglishSettlement(
+            key: const ValueKey('sentence-tap-result'),
+            firstTryCorrect: _firstTry,
+            total: r.items.length,
+            learned: [
+              for (final s in r.learned)
+                SettlementLearnedItem(title: s.en, explanation: s.zh),
+            ],
+            onReplay: () => setState(() => _start(_data!)),
+            onBack: close,
           );
         }
         final item = r.current;
@@ -318,12 +321,18 @@ class _DropCard extends StatelessWidget {
             ],
           )
         : card;
+    // 从舞台上方真正掉下来：落差大、逐张错开、落地回弹。
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: 350 + 60 * delay),
+      duration: Duration(milliseconds: 900 + 180 * delay),
       curve: Curves.bounceOut,
-      builder: (context, t, child) =>
-          Transform.translate(offset: Offset(0, -40 * (1 - t)), child: child),
+      builder: (context, t, child) => Opacity(
+        opacity: t.clamp(0.0, 1.0),
+        child: Transform.translate(
+          offset: Offset(0, -220 * (1 - t)),
+          child: child,
+        ),
+      ),
       child: stacked,
     );
   }

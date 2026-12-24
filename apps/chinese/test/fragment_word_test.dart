@@ -1,12 +1,32 @@
 // CH-138 第一阶段：碎片拼词会话与页面测试。
 
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chinese/audio/frag_sfx.dart';
 import 'package:lelexue_chinese/domain/fragment_word_session.dart';
+import 'package:lelexue_chinese/domain/word_chain_rule.dart';
+import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:lelexue_chinese/ui/fragment_word_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 void main() {
+  FragSfxPlayer.enabled = false;
+
+  test('音效：结果对应、文件存在且短于 1 秒', () {
+    expect(fragSfxFor(FragmentOutcome.picked), FragSfx.pick);
+    expect(fragSfxFor(FragmentOutcome.struck), FragSfx.struck);
+    expect(fragSfxFor(FragmentOutcome.bounced), FragSfx.bounce);
+    expect(fragSfxFor(FragmentOutcome.ignored), isNull);
+    for (final f in kFragSfxAssets.values) {
+      final len = File(f).lengthSync();
+      expect(len, greaterThan(1000), reason: f);
+      // 22.05kHz 16 位单声道，1 秒约 44100 字节。
+      expect(len, lessThan(44100 + 44), reason: f);
+    }
+  });
+
   test('拼对划掉、拼错退回、全拼完结束', () {
     final got = <GameAnswer>[];
     // 碎片：春 天 花 开；展示顺序即原序。
@@ -31,6 +51,22 @@ void main() {
     expect(pickFragmentWords(['春天'], 3), ['春天']);
   });
 
+  testWidgets('页面：手指引导在第一次点击后撤掉', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FragmentWordPage(words: const ['春天', '花开'], onAnswer: (_) {}),
+      ),
+    );
+    expect(find.byKey(const ValueKey('tap-guide')), findsOneWidget);
+    final piece = find.ancestor(
+      of: find.text('春'),
+      matching: find.byType(GestureDetector),
+    );
+    await tester.tap(piece.first);
+    await tester.pump();
+    expect(find.byKey(const ValueKey('tap-guide')), findsNothing);
+  });
+
   testWidgets('页面：拼完到结算页列出词', (tester) async {
     final got = <GameAnswer>[];
     await tester.pumpWidget(
@@ -50,5 +86,45 @@ void main() {
     expect(find.byKey(const ValueKey('frag-result')), findsOneWidget);
     expect(find.byKey(const ValueKey('frag-again')), findsOneWidget);
     expect(got.where((a) => a.correct).length, 2);
+  });
+
+  testWidgets('结算页：点词展开课本解析', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FragmentWordPage(
+          words: const ['春天', '花开'],
+          onAnswer: (_) {},
+          explanations: const {'春天': '「春天」是四季之一。'},
+        ),
+      ),
+    );
+    for (final c in ['春', '天', '花', '开']) {
+      await tester.tap(
+        find
+            .ancestor(of: find.text(c), matching: find.byType(GestureDetector))
+            .first,
+      );
+      await tester.pump();
+    }
+    expect(find.byKey(const ValueKey('frag-explain')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('frag-learned-春天')));
+    await tester.pump();
+    expect(find.text('「春天」是四季之一。'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('frag-learned-花开')));
+    await tester.pump();
+    expect(find.text('「花开」是本单元课本里的词语。'), findsOneWidget);
+  });
+
+  test('explanationsFromRounds 取提到该词的第一条解析', () {
+    const w = WordCard(id: 'a', word: '炎热', key: '热');
+    final r = WordChainRound(
+      id: 'x',
+      start: const WordCard(id: 's', word: '热闹', key: '热'),
+      hand: const [w],
+      explanation: '「炎热」含有「热」字，可以接在「热闹」后面。',
+    );
+    final m = explanationsFromRounds([r]);
+    expect(m['炎热'], contains('含有'));
+    expect(m['热闹'], contains('后面'));
   });
 }

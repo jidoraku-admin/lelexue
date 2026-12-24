@@ -1,10 +1,13 @@
 // 复习卡界面（PH-113-b，物理-121）：逐张复习卡作答，答后立即给出原理解释。
 // 结束时把每个知识点的答对数与题数交给 [onFinished]，由调用方写回 [PhysicsReviewBook]。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/feedback.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/question_bank.dart';
+import '../feedback_entry.dart';
 import '../story/rest_reminder_banner.dart';
+import 'review_pairing.dart';
 import 'review_session.dart';
 import 'review_texts.dart';
 
@@ -46,6 +49,7 @@ class _ReviewPageState extends State<ReviewPage> {
   int _question = 0;
   int _right = 0;
   int? _chosen;
+  bool _pairing = false;
   bool _reported = false;
   ReviewTexts? _texts;
 
@@ -82,11 +86,19 @@ class _ReviewPageState extends State<ReviewPage> {
       if (_question + 1 < card.items.length) {
         _question++;
       } else {
+        // 一张卡的题答完，先做一轮配对巩固，再进下一张卡。
         _correct.add(_right);
-        _card++;
-        _question = 0;
-        _right = 0;
+        _pairing = true;
       }
+    });
+  }
+
+  void _pairDone() {
+    setState(() {
+      _pairing = false;
+      _card++;
+      _question = 0;
+      _right = 0;
     });
   }
 
@@ -122,6 +134,10 @@ class _ReviewPageState extends State<ReviewPage> {
       title: widget.title ?? tx['title'],
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'review',
+        kind: FeedbackTargetKind.game,
+      ),
       body: Column(
         children: [
           const RestReminderBanner(),
@@ -132,6 +148,13 @@ class _ReviewPageState extends State<ReviewPage> {
                   ? Text(tx['empty'])
                   : _finished
                   ? _summary(tx)
+                  : _pairing
+                  ? ReviewPairing(
+                      key: ValueKey('review-pairing-$_card'),
+                      card: widget.session.cards[_card],
+                      texts: tx,
+                      onDone: _pairDone,
+                    )
                   : _question_(context, tx),
             ),
           ),
@@ -245,6 +268,10 @@ class _ReviewRecyclePageState extends State<ReviewRecyclePage> {
       title: widget.texts['recycleTitle'],
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'review_recycle',
+        kind: FeedbackTargetKind.game,
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: done ? _done() : _question(context),

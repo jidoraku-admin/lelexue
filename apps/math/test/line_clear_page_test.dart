@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/build/line_clear_page.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   test('题目文件全部可解', () {
@@ -50,6 +51,64 @@ void main() {
     expect(done, 1);
     expect(miss, 0);
     expect(find.byKey(const Key('lc-done')), findsOneWidget);
+    expect(find.textContaining('3+2=5'), findsOneWidget); // 消行时说明为什么能消
+  });
+
+  testWidgets('消行时旧行淡出约 0.4 秒后移除', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: LineClearPage(
+            item: const LineClearItem(
+              id: 'z',
+              prompt: 'p',
+              capacities: [5],
+              pieces: [5],
+              knowledgePointId: 'math.g3.v1.u06.k006',
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('lc-piece-0')));
+    await tester.tap(find.byKey(const Key('lc-row-0')));
+    await tester.pump();
+    expect(find.byKey(const Key('lc-ghost')), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 450));
+    await tester.pump();
+    expect(find.byKey(const Key('lc-ghost')), findsNothing);
+  });
+
+  testWidgets('关掉特效开关后消行不出现淡出', (tester) async {
+    // 本机已存「关」：页面启动时 load() 读回，开关为关（持久化生效）。
+    SharedPreferences.setMockInitialValues(
+        {'lx_math_line_clear_effects': false});
+    LineClearEffects.enabled.value = true;
+    addTearDown(() => LineClearEffects.enabled.value = true);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: LineClearPage(
+              item: const LineClearItem(
+                id: 'z',
+                prompt: 'p',
+                capacities: [4],
+                pieces: [4],
+                knowledgePointId: 'math.g3.v1.u06.k006',
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(LineClearEffects.enabled.value, isFalse);
+    expect(find.byKey(const Key('lc-effects-switch')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('lc-piece-0')));
+    await tester.tap(find.byKey(const Key('lc-row-0')));
+    await tester.pump();
+    expect(find.byKey(const Key('lc-ghost')), findsNothing);
   });
 
   testWidgets('块比空位大：提示多了几份并记一次未成功', (tester) async {

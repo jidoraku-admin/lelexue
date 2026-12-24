@@ -6,6 +6,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'math_settlement.dart';
 import 'fraction_ops_judge.dart';
 
 String fractionOpsFeedback(
@@ -161,21 +162,14 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
   @override
   Widget build(BuildContext context) {
     if (_index >= _count) {
-      return Center(
-        child: LxCard(
-          key: const Key('fops-rest'),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                '这一组做完啦！答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
-                key: const Key('fops-summary'),
-              ),
-              const SizedBox(height: 8),
-              const Text('视视：站起来动一动，让眼睛休息一下吧。进度已经记好了，想继续随时回来。'),
-            ],
-          ),
-        ),
+      return mathSettlement(
+        prefix: 'fops',
+        tracker: _tracker,
+        learned: mathLearnedItems([
+          for (var i = 0; i < _count; i++)
+            (title: widget.items[i].prompt, hint: widget.items[i].hint),
+        ]),
+        onBack: widget.onBackToLearn,
       );
     }
     final item = _item;
@@ -254,6 +248,17 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
     );
   }
 
+  /// 带标注的分数条：条下写「名字：份数/分母」，让拼板和题干对得上。
+  Widget _labeled(String keyPrefix, int d, int n, String name) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _strip(keyPrefix, d, _firstN(n)),
+        Text('$name：$n/$d', key: Key('$keyPrefix-label')),
+      ],
+    );
+  }
+
   Set<int> _firstN(int n) => {for (var i = 0; i < n; i++) i};
 
   /// 加减：上面是参照条（只读），下面是自己涂的结果条。
@@ -266,9 +271,9 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
           runSpacing: 8,
           alignment: WrapAlignment.center,
           children: [
-            _strip('fops-a', d, _firstN(item.a)),
+            _labeled('fops-a', d, item.a, '第一条'),
             if (item.mode == FractionOpsMode.add)
-              _strip('fops-b', d, _firstN(item.b)),
+              _labeled('fops-b', d, item.b, '第二条'),
           ],
         ),
         const SizedBox(height: 12),

@@ -4,6 +4,9 @@
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import '../../feedback_entry.dart';
 
 import '../../core/physics_assets.dart';
 import '../template_common.dart';
@@ -187,6 +190,11 @@ class _FrameWindowPageState extends State<FrameWindowPage>
       title: d.text('pageTitle'),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 't1_frame_window',
+        kind: FeedbackTargetKind.game,
+        unit: 'u1',
+      ),
       body: _finished
           ? ListView(
               padding: const EdgeInsets.all(16),

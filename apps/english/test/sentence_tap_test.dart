@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/services.dart' show CachingAssetBundle, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/widgets/settlement_panel.dart';
+import 'package:shared/widgets/widgets.dart' show Mascot;
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/domain/sentence_tap_round.dart';
 import 'package:lelexue_english/ui/sentence_tap_page.dart';
@@ -89,7 +91,12 @@ void main() {
       ) as Map<String, dynamic>;
       for (var u = 1; u <= 6; u++) {
         final items = sentenceTapItemsFromJson(data, 'unit$u', count: 99);
-        expect(items.length, greaterThanOrEqualTo(4), reason: 'unit$u');
+        expect(items.length, greaterThanOrEqualTo(5), reason: 'unit$u');
+        expect(
+          items.map((e) => e.en.toLowerCase()).toSet().length,
+          items.length,
+          reason: 'unit$u 句子不重复',
+        );
         for (final it in items) {
           expect(audio.containsKey(it.en), isTrue, reason: it.en);
         }
@@ -152,6 +159,13 @@ void main() {
         }
       }
       expect(find.byKey(const ValueKey('sentence-tap-result')), findsOneWidget);
+      // 结算页（EN-T-400）：套共通结算面板，学到的 5 句收在「这一局学到了什么」里。
+      expect(find.byType(SettlementPanel), findsOneWidget);
+      expect(find.byType(Mascot), findsOneWidget, reason: '看到乐乐');
+      expect(find.byIcon(Icons.star_rounded), findsWidgets, reason: '看到星级');
+      expect(find.text('再来一组'), findsOneWidget, reason: '看到下一步');
+      expect(find.text('回到课'), findsOneWidget);
+      expect(find.text('这一局学到了什么'), findsOneWidget);
     });
   }
 }

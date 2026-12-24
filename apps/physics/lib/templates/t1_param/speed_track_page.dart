@@ -4,6 +4,9 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import '../../feedback_entry.dart';
 
 import '../../core/physics_assets.dart';
 import '../../core/speed_answer.dart';
@@ -224,6 +227,11 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
       title: d.text('pageTitle'),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 't1_speed_track',
+        kind: FeedbackTargetKind.game,
+        unit: 'u1',
+      ),
       body: _finished
           ? ListView(
               padding: const EdgeInsets.all(16),

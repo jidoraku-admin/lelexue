@@ -22,6 +22,20 @@ List<String> fragmentWordsFromRounds(List<WordChainRound> rounds) {
   return seen.toList();
 }
 
+/// 词 → 课本解析：取第一条提到「词」的题目解析，结算页点词时展示。
+Map<String, String> explanationsFromRounds(List<WordChainRound> rounds) {
+  final m = <String, String>{};
+  for (final w in fragmentWordsFromRounds(rounds)) {
+    for (final r in rounds) {
+      if (r.explanation.contains('「$w」')) {
+        m[w] = r.explanation;
+        break;
+      }
+    }
+  }
+  return m;
+}
+
 /// 一局取 [count] 个词：按轮次轮转，再玩一次换一组。
 List<String> pickFragmentWords(List<String> all, int round, {int count = 4}) {
   if (all.length <= count) return List.of(all);

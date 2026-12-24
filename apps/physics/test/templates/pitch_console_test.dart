@@ -45,6 +45,15 @@ void main() {
     expect(loudnessHit(1, 0.7, 1), isTrue);
   });
 
+  test('滑块显示 70% 时响度题判命中（PH-IN-81 边界放宽）', () {
+    final d = parsePitchConsoleData(src);
+    final l1 = d.scenes.firstWhere((s) => s.id == 'l1');
+    expect(pitchSceneHit(l1, l1.startFreq, 0.696), isTrue);
+    final b1 = d.scenes.firstWhere((s) => s.id == 'b1');
+    expect(pitchSceneHit(b1, b1.targetFreq, 0.696), isTrue);
+    expect(pitchSceneHit(l1, l1.startFreq, 0.3), isFalse);
+  });
+
   test('changedWhat 四类', () {
     expect(changedWhat(300, 0.5, 300, 0.5), 'none');
     expect(changedWhat(300, 0.5, 500, 0.5), 'pitch');

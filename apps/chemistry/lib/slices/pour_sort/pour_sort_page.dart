@@ -3,6 +3,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/pour_sort_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../chem_settlement.dart';
 import '../report_entry.dart';
 
 /// C-IN-82 倒水分类：先点一个物品，再点要倒入的瓶。
@@ -21,6 +22,7 @@ class PourSortPage extends StatefulWidget {
 class _PourSortPageState extends State<PourSortPage> {
   final Map<String, List<PourItem>> _in = {};
   final Set<String> _scored = {};
+  final Set<String> _firstTry = {};
   String? _selected;
   String? _cloudy;
   String? _note;
@@ -38,6 +40,7 @@ class _PourSortPageState extends State<PourSortPage> {
     final r = judgePour(widget.level, item, b.id);
     setState(() {
       if (_scored.add(item.id)) {
+        if (r.ok) _firstTry.add(item.id);
         widget.scoring.recordAnswer(
           knowledgePointId: widget.level.knowledgePointId,
           level: widget.level.level,
@@ -63,6 +66,24 @@ class _PourSortPageState extends State<PourSortPage> {
   @override
   Widget build(BuildContext context) {
     final lv = widget.level;
+    if (_done) {
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: lv.title,
+        report: ChemReportButton(targetId: lv.title),
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: ChemSettlement(
+          firstTryCorrect: _firstTry.length,
+          total: lv.items.length,
+          learned: [
+            SettlementLearnedItem(title: '这一关分类', explanation: lv.explain),
+            for (final i in lv.items)
+              SettlementLearnedItem(title: i.label, explanation: i.why),
+          ],
+        ),
+      );
+    }
     return LessonScaffold(
       subject: 'chemistry',
       title: lv.title,
@@ -115,12 +136,6 @@ class _PourSortPageState extends State<PourSortPage> {
                   style: const TextStyle(color: LxColors.text),
                 ),
               ),
-            if (_done) ...[
-              const SizedBox(height: 12),
-              FeedbackSheet.correct(message: '全部分好了。${lv.explain}'),
-              const SizedBox(height: 8),
-              const RestHintBar(message: '这一关完成了，休息一下再继续吧，进度已保存。'),
-            ],
           ],
         ),
       ),

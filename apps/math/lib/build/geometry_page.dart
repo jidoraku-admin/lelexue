@@ -6,6 +6,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'math_settlement.dart';
 import 'geometry_judge.dart';
 
 String geometryFeedback(
@@ -149,21 +150,14 @@ class _GeometryPracticePageState extends State<GeometryPracticePage> {
   @override
   Widget build(BuildContext context) {
     if (_index >= _count) {
-      return Center(
-        child: LxCard(
-          key: const Key('geometry-rest'),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                '这一组做完啦！答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
-                key: const Key('geometry-summary'),
-              ),
-              const SizedBox(height: 8),
-              const Text('视视：站起来动一动，让眼睛休息一下吧。进度已经记好了，想继续随时回来。'),
-            ],
-          ),
-        ),
+      return mathSettlement(
+        prefix: 'geometry',
+        tracker: _tracker,
+        learned: mathLearnedItems([
+          for (var i = 0; i < _count; i++)
+            (title: widget.items[i].prompt, hint: widget.items[i].hint),
+        ]),
+        onBack: widget.onBackToLearn,
       );
     }
     final item = _item;
@@ -187,19 +181,17 @@ class _GeometryPracticePageState extends State<GeometryPracticePage> {
           const SizedBox(height: 8),
           Text('现在摆出的是：${lineKindName[kind]}', key: const Key('geometry-kind')),
           const SizedBox(height: 8),
-          Wrap(
-            spacing: 12,
+          Column(
             children: [
               LxButton.secondary(
                 key: const Key('geometry-left'),
-                label: _left ? '左端：现在向外延伸（点一下收回）' : '左端：现在是端点（点一下延伸）',
-                expand: false,
+                label: _left ? '左端：延伸（点收回）' : '左端：端点（点延伸）',
                 onPressed: _solved ? null : () => _toggle(LineEnd.left),
               ),
+              const SizedBox(height: 8),
               LxButton.secondary(
                 key: const Key('geometry-right'),
-                label: _right ? '右端：现在向外延伸（点一下收回）' : '右端：现在是端点（点一下延伸）',
-                expand: false,
+                label: _right ? '右端：延伸（点收回）' : '右端：端点（点延伸）',
                 onPressed: _solved ? null : () => _toggle(LineEnd.right),
               ),
             ],

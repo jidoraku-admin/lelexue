@@ -1,8 +1,10 @@
 // 知识卡册（PH-IN-15）：每节学完得一张要点卡；集齐本章卡开放章 Boss。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/feedback.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../core/lessons.dart';
+import '../feedback_entry.dart';
 import 'learn_data.dart';
 import 'learn_texts.dart';
 
@@ -88,6 +90,10 @@ class KnowledgeAlbumPage extends StatelessWidget {
       title: tx['albumTitle'],
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'knowledge_album',
+        kind: FeedbackTargetKind.game,
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: cards.isEmpty ? [Text(tx['albumEmpty'])] : cards,

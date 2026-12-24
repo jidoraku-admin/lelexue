@@ -104,9 +104,10 @@ List<TileItem> parseTileItems(String source) {
     if (id is! String || kp is! String || prompt is! String) {
       throw const FormatException('id、knowledgePoint、prompt 必须是字符串');
     }
-    if (e['itemType'] != 'math.build' || e['variant'] != 'tile_fraction') {
+    if (e['itemType'] != 'math.build' ||
+        (e['variant'] != 'tile_fraction' && e['variant'] != 'tile_area')) {
       throw FormatException(
-        '$id：itemType 须为 math.build，variant 须为 tile_fraction',
+        '$id：itemType 须为 math.build，variant 须为 tile_fraction 或 tile_area',
       );
     }
     if (!seen.add(id)) throw FormatException('$id：id 重复');
