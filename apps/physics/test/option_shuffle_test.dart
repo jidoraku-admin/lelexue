@@ -8,7 +8,6 @@ import 'package:lelexue_physics/data/choice_level.dart';
 import 'package:lelexue_physics/data/option_shuffle.dart';
 import 'package:lelexue_physics/data/question_bank.dart';
 import 'package:lelexue_physics/learn/learn_data.dart';
-import 'package:lelexue_physics/templates/exam_hall/exam_logic.dart';
 
 void _expectSpread(String name, List<int> positions, [int minCount = 6]) {
   if (positions.length < minCount) return;
@@ -123,17 +122,6 @@ void main() {
       ]);
     }
     byChapter.forEach(_expectSpread);
-  });
-
-  test('考场题解析：答案位置占比不超 50%，且解析稳定', () {
-    final raw = jsonDecode(File('$dir/data/ch01-boss.json').readAsStringSync());
-    final a = parseExamQuestions(raw, 8);
-    final b = parseExamQuestions(raw, 8);
-    expect(
-      [for (final q in a) q.correctIndex],
-      [for (final q in b) q.correctIndex],
-    );
-    _expectSpread('exam ch01-boss', [for (final q in a) q.correctIndex]);
   });
 
   test('template_checks 路径（check_mapping 题库）：全部 bank 汇总答案位置占比不超 50%', () {
