@@ -1,0 +1,252 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import '../../content/fragment_words_model.dart';
+import '../../scoring/chemistry_scoring.dart';
+import '../report_entry.dart';
+
+/// C-IN-83 碎片拼词：上方列出目标，下方散着碎片，按顺序点碎片拼出，拼对划掉一个。
+/// 不限时、不会输；拼错碎片放回并提示，不扣分；再点拼框里的碎片可退回。
+/// 每个目标首次拼对或首次拼错各计一次作答（questionId 为目标 id）。
+/// 过关页列出这一局学到的内容，点开看解释。
+class FragmentWordsPage extends StatefulWidget {
+  const FragmentWordsPage({
+    super.key,
+    required this.scoring,
+    required this.level,
+  });
+
+  final ChemistryScoring scoring;
+  final FragmentLevel level;
+
+  @override
+  State<FragmentWordsPage> createState() => _FragmentWordsPageState();
+}
+
+class _FragmentWordsPageState extends State<FragmentWordsPage> {
+  late final List<String> _pool = widget.level.pool;
+  final List<int> _picked = []; // 碎片池下标
+  final Set<String> _done = {};
+  final Set<String> _scored = {};
+  String? _current;
+  String? _note;
+
+  FragmentTarget? get _target {
+    for (final t in widget.level.targets) {
+      if (_current == t.id && !_done.contains(t.id)) return t;
+    }
+    for (final t in widget.level.targets) {
+      if (!_done.contains(t.id)) return t;
+    }
+    return null;
+  }
+
+  bool get _finished => _done.length == widget.level.targets.length;
+
+  void _select(FragmentTarget t) => setState(() {
+    _current = t.id;
+    _picked.clear();
+    _note = null;
+  });
+
+  void _tapPool(int i) {
+    final t = _target;
+    if (t == null || _picked.contains(i)) return;
+    setState(() {
+      _picked.add(i);
+      final v = judgeFragments(t, [for (final k in _picked) _pool[k]]);
+      if (v == FragmentVerdict.incomplete) return;
+      if (v == FragmentVerdict.correct) {
+        if (_scored.add(t.id)) _record(true, t.id);
+        _done.add(t.id);
+        _note = null;
+        _current = null;
+      } else {
+        if (_scored.add(t.id)) _record(false, t.id);
+        _note = '顺序或碎片不对，碎片已放回，再试一次。';
+      }
+      _picked.clear();
+    });
+  }
+
+  void _undo(int slot) => setState(() => _picked.removeAt(slot));
+
+  void _record(bool ok, String qid) => widget.scoring.recordAnswer(
+    knowledgePointId: widget.level.knowledgePointId,
+    level: widget.level.level,
+    correct: ok,
+    answeredAt: DateTime.now().toUtc(),
+    questionId: qid,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final lv = widget.level;
+    final cur = _target;
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: lv.title,
+      report: ChemReportButton(targetId: lv.title),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text(
+              '点下面的碎片，按顺序拼出上面的化学式或名称，拼好一个划掉一个。',
+              style: TextStyle(color: LxColors.text),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '已拼好 ${_done.length}/${lv.targets.length} 个',
+              key: const Key('fw-progress'),
+              style: const TextStyle(
+                color: LxColors.text,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            for (final t in lv.targets) _targetRow(t, cur),
+            const SizedBox(height: 12),
+            if (_done.isEmpty && _picked.isEmpty && !_finished)
+              const Text(
+                '👆 先点一个碎片试试',
+                key: Key('fw-finger'),
+                style: TextStyle(color: LxColors.brandAccent),
+              ),
+            if (cur != null) _slots(cur),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (var i = 0; i < _pool.length; i++)
+                  if (!_picked.contains(i)) _fragment(i),
+              ],
+            ),
+            if (_note != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  _note!,
+                  key: const Key('fw-note'),
+                  style: const TextStyle(color: LxColors.text),
+                ),
+              ),
+            if (_finished) ...[
+              const SizedBox(height: 12),
+              FeedbackSheet.correct(message: '全部拼好。${lv.explain}'),
+              const SizedBox(height: 8),
+              _learned(lv),
+              const SizedBox(height: 8),
+              const RestHintBar(message: '这一关完成了，休息一下再继续吧，进度已保存。'),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _targetRow(FragmentTarget t, FragmentTarget? cur) {
+    final done = _done.contains(t.id);
+    return InkWell(
+      key: Key('fw-target-${t.id}'),
+      onTap: done ? null : () => _select(t),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Text(
+          done ? '${t.prompt}：${t.text}' : t.prompt,
+          style: TextStyle(
+            color: done ? LxColors.textSecondary : LxColors.text,
+            decoration: done ? TextDecoration.lineThrough : null,
+            fontWeight: cur?.id == t.id ? FontWeight.bold : FontWeight.normal,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _slots(FragmentTarget t) => Wrap(
+    spacing: 6,
+    runSpacing: 6,
+    children: [
+      for (var s = 0; s < t.answer.length; s++)
+        InkWell(
+          key: Key('fw-slot-$s'),
+          onTap: s < _picked.length ? () => _undo(s) : null,
+          child: Container(
+            constraints: const BoxConstraints(minWidth: 40, minHeight: 44),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            decoration: BoxDecoration(
+              border: Border.all(color: LxColors.textSecondary),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Text(
+              s < _picked.length ? _pool[_picked[s]] : '',
+              style: const TextStyle(
+                color: LxColors.text,
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ),
+    ],
+  );
+
+  Widget _fragment(int i) => Material(
+    color: LxColors.background,
+    borderRadius: BorderRadius.circular(8),
+    child: InkWell(
+      key: Key('fw-frag-$i'),
+      borderRadius: BorderRadius.circular(8),
+      onTap: () => _tapPool(i),
+      child: Container(
+        constraints: const BoxConstraints(minWidth: 52, minHeight: 52),
+        alignment: Alignment.center,
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          border: Border.all(color: LxColors.textSecondary),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Text(
+          _pool[i],
+          style: const TextStyle(
+            color: LxColors.text,
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+    ),
+  );
+
+  /// 过关页：这一局学到的内容，点开看解释。
+  Widget _learned(FragmentLevel lv) => Column(
+    key: const Key('fw-learned'),
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const Text(
+        '这一局学到：',
+        style: TextStyle(color: LxColors.text, fontWeight: FontWeight.bold),
+      ),
+      for (final t in lv.targets)
+        ExpansionTile(
+          key: Key('fw-learn-${t.id}'),
+          title: Text(t.text, style: const TextStyle(color: LxColors.text)),
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Text(
+                t.learn,
+                style: const TextStyle(color: LxColors.text),
+              ),
+            ),
+          ],
+        ),
+    ],
+  );
+}
