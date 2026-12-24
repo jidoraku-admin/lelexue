@@ -50,4 +50,21 @@ void main() {
     final svc = await createReadAlongService(consent: c.sourceFor(u));
     expect(await svc.availability(), ReadAlongAvailability.unsupported);
   });
+
+  test('Web 无通道时可注册本机引擎；云端引擎被忽略', () async {
+    final c = InMemoryReadAlongConsent();
+    c.grant(u, actor: ReadAlongActor.guardian);
+    final ok = await createReadAlongService(
+        consent: c.sourceFor(u), localEngine: _OnDevice());
+    expect(await ok.availability(), ReadAlongAvailability.available);
+    final cloud = await createReadAlongService(
+        consent: c.sourceFor(u), localEngine: _Cloud());
+    expect(await cloud.availability(), ReadAlongAvailability.unsupported);
+    expect(ReadAlongTexts.guardianTerms, contains('不上传'));
+  });
+}
+
+class _Cloud extends _OnDevice {
+  @override
+  bool get runsOnDevice => false;
 }
