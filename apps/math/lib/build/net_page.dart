@@ -1,6 +1,8 @@
 // 第 1 单元 R6「展开图折叠」练习页（MA-61）。
 // 左边是展开图的面片，右边是盒子的六个面：点一片、再点盒面把它放上去；点已放的面可取回。
 // 无倒计时、无排名、答错不扣分；反馈只说「这一面还没盖住」，不说该放哪一片。
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -80,7 +82,13 @@ class NetPracticePage extends StatefulWidget {
   State<NetPracticePage> createState() => _NetPageState();
 }
 
-class _NetPageState extends State<NetPracticePage> {
+class _NetPageState extends State<NetPracticePage>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _anim = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  );
+  NetResult? _result;
   late final MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
   int _index = 0;
   bool _recorded = false;
@@ -102,6 +110,8 @@ class _NetPageState extends State<NetPracticePage> {
     _slots.clear();
     _selected = null;
     _open = const [];
+    _result = null;
+    _anim.value = 0;
     final item = widget.items[_index];
     if (item.fixedPiece != null) _slots['bottom'] = item.fixedPiece!;
   }
@@ -112,6 +122,12 @@ class _NetPageState extends State<NetPracticePage> {
     if (widget.items.isNotEmpty) _resetBoard();
   }
 
+  @override
+  void dispose() {
+    _anim.dispose();
+    super.dispose();
+  }
+
   bool _isPlaced(String pieceId) => _slots.containsValue(pieceId);
 
   void _selectPiece(String id) {
@@ -120,6 +136,8 @@ class _NetPageState extends State<NetPracticePage> {
       _selected = _selected == id ? null : id;
       _checked = false;
       _feedback = null;
+      _result = null;
+      _anim.value = 0;
     });
   }
 
@@ -136,6 +154,8 @@ class _NetPageState extends State<NetPracticePage> {
       }
       _checked = false;
       _feedback = null;
+      _result = null;
+      _anim.value = 0;
     });
   }
 
@@ -164,6 +184,8 @@ class _NetPageState extends State<NetPracticePage> {
     final placement = {for (final e in _slots.entries) e.value: e.key};
     final r = judgeNet(item, placement);
     _finish(r.correct, r.uncoveredFaces);
+    setState(() => _result = r);
+    _anim.forward(from: 0);
   }
 
   void _cannotFold() => _finish(judgeCannotFold(_item), const []);
@@ -212,8 +234,36 @@ class _NetPageState extends State<NetPracticePage> {
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 16),
-          _netBoard(item),
+          if (item.foldable)
+            Text(
+              _selected == null
+                  ? '怎么放：先点左边的一片，再点右边亮起来的盒面；点已放好的盒面可取回。'
+                  : '已选中一片：现在点右边亮起来的盒面，把它放上去。',
+              key: const Key('net-howto'),
+              textAlign: TextAlign.center,
+            ),
+          const SizedBox(height: 8),
+          AnimatedBuilder(
+            animation: _anim,
+            builder: (context, _) => _netBoard(item),
+          ),
           if (item.foldable) ...[const SizedBox(height: 16), _boxBoard(item)],
+          if (_result != null && _result!.correct)
+            AnimatedBuilder(
+              animation: _anim,
+              builder: (context, _) => Opacity(
+                opacity: _anim.value,
+                child: Transform.scale(
+                  scale: 0.6 + 0.4 * _anim.value,
+                  child: const Icon(
+                    Icons.view_in_ar,
+                    key: Key('net-folded-box'),
+                    size: 64,
+                  ),
+                ),
+              ),
+            ),
+          if (_result != null && !_result!.correct) ..._problemMarks(),
           if (_feedback != null) ...[
             const SizedBox(height: 8),
             Text(_feedback!, key: const Key('net-feedback')),
@@ -258,6 +308,25 @@ class _NetPageState extends State<NetPracticePage> {
     );
   }
 
+  /// 放错后在图上点明：哪两个面重叠、哪个面缺了。
+  List<Widget> _problemMarks() {
+    final r = _result!;
+    return [
+      for (final pair in r.overlapPairs)
+        Text(
+          '${netFaceLabel[pair.$1]}和${netFaceLabel[pair.$2]}折起来会叠在一起',
+          key: Key('net-overlap-${pair.$1}-${pair.$2}'),
+          style: const TextStyle(color: Color(0xFFC62828)),
+        ),
+      for (final f in r.missingFaces)
+        Text(
+          '${netFaceLabel[f]}缺一片，盒子留了个洞',
+          key: Key('net-missing-$f'),
+          style: const TextStyle(color: Color(0xFFC62828)),
+        ),
+    ];
+  }
+
   /// 展开图：按 layout 摆在网格里；已放到盒子上的面片变淡。
   Widget _netBoard(NetItem item) {
     const cell = 64.0;
@@ -280,33 +349,90 @@ class _NetPageState extends State<NetPracticePage> {
               top: e.value.row * cell,
               width: cell,
               height: cell,
-              child: GestureDetector(
-                key: Key('net-piece-${e.key}'),
-                onTap: () => _selectPiece(e.key),
-                child: Container(
-                  margin: const EdgeInsets.all(1),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: _selected == e.key
-                        ? LxColors.brandAccent
-                        : (_isPlaced(e.key) ? null : LxColors.brandAccent),
-                    border: Border.all(
-                      color: LxColors.brandAccent,
-                      width: _selected == e.key ? 3 : 1,
+              child: _foldWrap(
+                item,
+                e.key,
+                e.value,
+                GestureDetector(
+                  key: Key('net-piece-${e.key}'),
+                  onTap: () => _selectPiece(e.key),
+                  child: Container(
+                    margin: const EdgeInsets.all(1),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: _selected == e.key
+                          ? LxColors.brandAccent
+                          : (_isPlaced(e.key) ? null : LxColors.brandAccent),
+                      border: Border.all(
+                        color: LxColors.brandAccent,
+                        width: _selected == e.key ? 3 : 1,
+                      ),
                     ),
-                  ),
-                  child: Text(
-                    e.key == item.fixedPiece
-                        ? '底\n${shapeOf[e.key]}'
-                        : shapeOf[e.key]!,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 12),
+                    child: Text(
+                      e.key == item.fixedPiece
+                          ? '底\n${shapeOf[e.key]}'
+                          : shapeOf[e.key]!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 12),
+                    ),
                   ),
                 ),
               ),
             ),
         ],
       ),
+    );
+  }
+
+  /// 折叠动画：非底面的面片绕靠近底面片的那条边翻起来；放错的面片标红。
+  Widget _foldWrap(NetItem item, String id, NetCell c, Widget child) {
+    final wrong = _result?.wrongPieces.contains(id) ?? false;
+    Widget out = child;
+    if (wrong) {
+      out = Stack(
+        children: [
+          Positioned.fill(child: out),
+          Positioned.fill(
+            child: IgnorePointer(
+              child: Container(
+                key: Key('net-wrong-$id'),
+                decoration: BoxDecoration(
+                  border: Border.all(color: const Color(0xFFC62828), width: 3),
+                ),
+                alignment: Alignment.topRight,
+                child: const Text(
+                  '✗',
+                  style: TextStyle(color: Color(0xFFC62828), fontSize: 14),
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+    final fixed = item.fixedPiece;
+    if (_result == null || fixed == null || id == fixed || _anim.value == 0) {
+      return out;
+    }
+    final root = item.layout[fixed]!;
+    final dr = root.row - c.row;
+    final dc = root.col - c.col;
+    final horizontal = dc.abs() >= dr.abs();
+    final t = Curves.easeInOut.transform(_anim.value);
+    final m = Matrix4.identity()..setEntry(3, 2, 0.002);
+    if (horizontal) {
+      m.rotateY((dc > 0 ? -1 : 1) * t * math.pi / 2.2);
+    } else {
+      m.rotateX((dr > 0 ? 1 : -1) * t * math.pi / 2.2);
+    }
+    final align = horizontal
+        ? (dc > 0 ? Alignment.centerRight : Alignment.centerLeft)
+        : (dr > 0 ? Alignment.bottomCenter : Alignment.topCenter);
+    return Transform(
+      key: Key('net-folding-$id'),
+      alignment: align,
+      transform: m,
+      child: out,
     );
   }
 
@@ -328,10 +454,24 @@ class _NetPageState extends State<NetPracticePage> {
               height: 64,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: _slots[face] != null ? LxColors.brandAccent : null,
+                color: _slots[face] != null
+                    ? LxColors.brandAccent
+                    : (_selected != null && face != 'bottom'
+                          ? const Color(0x33FFC107)
+                          : null),
                 border: Border.all(
-                  color: LxColors.brandAccent,
-                  width: _open.contains(face) ? 3 : 1,
+                  color:
+                      _open.contains(face) ||
+                          (_result?.missingFaces.contains(face) ?? false)
+                      ? const Color(0xFFC62828)
+                      : LxColors.brandAccent,
+                  width:
+                      (_open.contains(face) ||
+                          (_selected != null &&
+                              _slots[face] == null &&
+                              face != 'bottom'))
+                      ? 3
+                      : 1,
                 ),
               ),
               child: Text(
