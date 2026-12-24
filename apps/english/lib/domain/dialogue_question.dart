@@ -54,7 +54,12 @@ List<DialogueQuestion> parseDialogueBank(String source) {
         if (o is Map && o['text'] is String) o['text'] as String,
     ];
     if (texts.length != options.length) continue;
-    final sh = shuffleOptions(raw['id'] as String? ?? '', texts, index, salt: bankSalt);
+    final sh = shuffleOptions(
+      raw['id'] as String? ?? '',
+      texts,
+      index,
+      salt: bankSalt,
+    );
     result.add(
       DialogueQuestion(
         id: raw['id'] as String,

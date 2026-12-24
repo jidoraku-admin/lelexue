@@ -4,10 +4,8 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_chinese/domain/reading_session.dart';
 import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/ui/match_page.dart';
-import 'package:lelexue_chinese/ui/passage_circle_page.dart';
 import 'package:lelexue_chinese/ui/radical_grid_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -59,15 +57,6 @@ void main() {
     );
   });
   _smoke('配对', () => MatchPage(config: buildMatchConfig(_unit(), (_) {})));
-  _smoke(
-    '短文圈句',
-    () => PassageCirclePage(
-      data: ReadingData.fromJson(
-        _json('chinese-unit1.json')['stepD_reading'] as Map<String, dynamic>,
-      ),
-      onAnswer: (_) {},
-    ),
-  );
 
   for (final e in _sizes.entries) {
     testWidgets('找字 @${e.key} 全部选对后触发完成', (tester) async {

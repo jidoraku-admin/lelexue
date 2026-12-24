@@ -24,6 +24,13 @@ dev_dependencies:
   test: ^1.25.0
 
 flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.jidoraku.lelexue.shared
+        pluginClass: ReadAlongPlugin
+      ios:
+        pluginClass: ReadAlongPlugin
   assets:
     - assets/brand/
   fonts:

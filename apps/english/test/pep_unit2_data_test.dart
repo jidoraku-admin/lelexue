@@ -41,13 +41,15 @@ void main() {
       expect((w['zh'] as String).trim(), isNotEmpty);
       expect(w['page'], inInclusiveRange(16, 21));
     }
-    final lessonWords = (unit['lessons'] as List)
-        .expand((l) => ((l as Map)['words'] as List).cast<String>());
+    final lessonWords = (unit['lessons'] as List).expand(
+      (l) => ((l as Map)['words'] as List).cast<String>(),
+    );
     final all = words.map((w) => w['en']).toSet();
     for (final w in lessonWords) {
       expect(all, contains(w), reason: '课词不在词表：$w');
       // 口语别名与代词共用或不配图：grandma/grandpa 用 grandmother/grandfather 的图。
-      final key = const {'grandma': 'grandmother', 'grandpa': 'grandfather'}[w] ?? w;
+      final key =
+          const {'grandma': 'grandmother', 'grandpa': 'grandfather'}[w] ?? w;
       if (w == 'me') continue;
       expect(art, contains(key), reason: '缺词图：$w');
     }
@@ -58,8 +60,10 @@ void main() {
     final learnIds = (learn['lessons'] as List)
         .map((l) => (l as Map)['lessonId'])
         .toList();
-    expect(lessons.map((l) => l['lessonId']).toList(),
-        learnIds.take(lessons.length).toList());
+    expect(
+      lessons.map((l) => l['lessonId']).toList(),
+      learnIds.take(lessons.length).toList(),
+    );
     final used = <String>{};
     for (final l in lessons) {
       for (final k in (l['knowledgePoints'] as List).cast<String>()) {

@@ -32,9 +32,9 @@ void main() {
   );
 
   test('PEP 第 1 单元各课的知识点编码合法，且覆盖单元声明的全部知识点', () {
-    final raw =
-        jsonDecode(File('assets/data/pep/unit1.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final raw = jsonDecode(
+      File('assets/data/pep/unit1.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final ids = <String>{
       for (final l in raw['lessons'] as List)
         ...((l as Map)['knowledgePoints'] as List).cast<String>(),
@@ -43,7 +43,11 @@ void main() {
     for (final id in ids) {
       expect(_kpPattern.hasMatch(id), isTrue, reason: id);
     }
-    expect(ids.length, (raw['knowledgePoints'] as List).length, reason: '单元声明的知识点都应被某一课覆盖');
+    expect(
+      ids.length,
+      (raw['knowledgePoints'] as List).length,
+      reason: '单元声明的知识点都应被某一课覆盖',
+    );
   });
 
   test('认词题未标注知识点', () {

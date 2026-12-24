@@ -141,7 +141,10 @@ class _PepAppendixPageState extends State<PepAppendixPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(d.chants[i].title, style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                d.chants[i].title,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               Text(d.chants[i].goal),
               const SizedBox(height: 8),
               Wrap(
@@ -175,7 +178,9 @@ class _PepAppendixPageState extends State<PepAppendixPage> {
                           d.expressions[i].pattern,
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
-                        Text('${d.expressions[i].meaning}（${d.expressions[i].usage}）'),
+                        Text(
+                          '${d.expressions[i].meaning}（${d.expressions[i].usage}）',
+                        ),
                       ],
                     ),
                   ),
@@ -221,15 +226,29 @@ class _PepAppendixPageState extends State<PepAppendixPage> {
             return const LxEmptyState(message: '这部分暂时打不开，请稍后再试');
           }
           final d = snap.data;
-          if (d == null) return const Center(child: CircularProgressIndicator());
+          if (d == null) {
+            return const Center(child: CircularProgressIndicator());
+          }
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              _section('revision', 'Revision 复习（${d.revisions.length} 页）', _revision(d)),
+              _section(
+                'revision',
+                'Revision 复习（${d.revisions.length} 页）',
+                _revision(d),
+              ),
               _section('songs', '附录 1 歌曲（${d.songs.length} 首）', _songs(d)),
               _section('chants', '附录 2 语音歌谣（${d.chants.length} 首）', _chants(d)),
-              _section('expressions', '附录 5 常用表达法（${d.expressions.length} 句）', _expressions(d)),
-              _section('alphabet', '附录 6 字母表（${d.alphabet.length} 个字母）', _alphabet(d)),
+              _section(
+                'expressions',
+                '附录 5 常用表达法（${d.expressions.length} 句）',
+                _expressions(d),
+              ),
+              _section(
+                'alphabet',
+                '附录 6 字母表（${d.alphabet.length} 个字母）',
+                _alphabet(d),
+              ),
             ],
           );
         },

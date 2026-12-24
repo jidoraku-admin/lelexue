@@ -166,7 +166,9 @@ void main() {
         client: createProgressPullClient(
           sessionToken: () => 'tok',
           baseUrl: 'https://x.test',
-          client: MockClient((_) async => throw http.ClientException('offline')),
+          client: MockClient(
+            (_) async => throw http.ClientException('offline'),
+          ),
         ),
         unitCodes: ['Unit 1'],
       ),

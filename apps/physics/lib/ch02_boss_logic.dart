@@ -90,3 +90,40 @@ List<Ch02BossQuestion> ch02RemediationFor(
   Map<Ch02BossPoint, Ch02BossQuestion> reserve,
 ) =>
     [for (final point in weak) reserve[point]!];
+
+/// 题干引用「波形图」时配的示意图：每条曲线给出名称、振动次数与振幅比例。
+class Ch02WaveTrace {
+  const Ch02WaveTrace(this.label, {required this.cycles, required this.amp});
+
+  final String label;
+  final int cycles;
+  final double amp;
+}
+
+/// 按题干得到示意波形；题干没有引用波形图时返回 null。
+/// 约定：「甲的波形比乙更密」→ 甲 6 次、乙 3 次，振幅相同；
+/// 「丙与丁疏密相同，丙的波峰更高」→ 次数相同，丙振幅大。
+List<Ch02WaveTrace>? ch02WaveFigureFor(String prompt) {
+  if (!prompt.contains('波形图')) return null;
+  final names = RegExp('[甲乙丙丁]')
+      .allMatches(prompt)
+      .map((m) => m.group(0)!)
+      .toSet()
+      .toList();
+  if (names.length < 2) return null;
+  final a = names[0];
+  final b = names[1];
+  if (prompt.contains('更密')) {
+    return [
+      Ch02WaveTrace(a, cycles: 6, amp: 0.8),
+      Ch02WaveTrace(b, cycles: 3, amp: 0.8),
+    ];
+  }
+  if (prompt.contains('更高')) {
+    return [
+      Ch02WaveTrace(a, cycles: 4, amp: 1.0),
+      Ch02WaveTrace(b, cycles: 4, amp: 0.45),
+    ];
+  }
+  return null;
+}

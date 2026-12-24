@@ -20,15 +20,15 @@ const _unit = '$_base/unit1.json';
 ExamHallRound _mirror() {
   final src = File(_unit).readAsStringSync();
   return examHallFromData(
-    examJson:
-        jsonDecode(File('$_base/exam_hall.json').readAsStringSync())
-            as Map<String, dynamic>,
+    examJson: jsonDecode(
+      File('$_base/exam_hall.json').readAsStringSync(),
+    ) as Map<String, dynamic>,
     unitKey: 'unit1',
     unit: const UnitLoader().parse(src),
     unitJson: jsonDecode(src) as Map<String, dynamic>,
-    listenPlaceJson:
-        jsonDecode(File('$_base/listen_place.json').readAsStringSync())
-            as Map<String, dynamic>,
+    listenPlaceJson: jsonDecode(
+      File('$_base/listen_place.json').readAsStringSync(),
+    ) as Map<String, dynamic>,
   )!;
 }
 

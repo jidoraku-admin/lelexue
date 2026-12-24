@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../game_kit/engines.dart';
 import '../game_kit/game_kit.dart';
+import 'game_submit_button.dart';
 
 /// 排序玩法的渲染组件（S-21，game-kit.md §9）。
 /// 只负责展示与交互，判定、锁定、提示全部由 [SortEngine] 完成；
@@ -140,9 +141,9 @@ class _SortOrderViewState extends State<SortOrderView> {
                 child: Text(widget.resetLabel),
               ),
               const SizedBox(width: 12),
-              FilledButton(
+              GameSubmitButton(
                 onPressed: done ? null : _submit,
-                child: Text(widget.submitLabel),
+                label: widget.submitLabel,
               ),
             ],
           ),

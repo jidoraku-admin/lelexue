@@ -50,6 +50,7 @@ import 'ch02_workshop_soundproof_page.dart';
 import 'story/story_data.dart';
 import 'story/story_film_page.dart';
 import 'choice_level_page.dart';
+import 'p4_frame_drag_page.dart';
 import 'core/catalog.dart';
 import 'entry_texts.dart';
 import 'core/chapter_progress.dart';
@@ -62,7 +63,6 @@ import 'data/level_repository.dart';
 import 'main.dart' show FirstSlicePage;
 import 'p2_speed_page.dart';
 import 'p3_uniform_page.dart';
-import 'p4_frame_page.dart';
 import 'review/review_loader.dart';
 import 'growth/growth.dart';
 import 'data/server_sync.dart';
@@ -375,7 +375,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       case SliceLevel.p3:
         return Ch01Loader(builder: (_, q) => P3UniformPage(questions: q.p3));
       case SliceLevel.p4:
-        return Ch01Loader(builder: (_, q) => P4FramePage(questions: q.p4));
+        return const P4FrameDragPage();
     }
   }
 

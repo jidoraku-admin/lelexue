@@ -145,9 +145,9 @@ void main() {
   });
 
   test('数据驱动：六个单元数据各跑一遍都能分完', () {
-    final json =
-        jsonDecode(File('assets/data/pep/guess_sort.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final json = jsonDecode(
+      File('assets/data/pep/guess_sort.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     for (var u = 1; u <= 6; u++) {
       final sets = sortSetsFromJson(json, 'unit$u');
       if ([1, 2, 3, 5].contains(u)) {

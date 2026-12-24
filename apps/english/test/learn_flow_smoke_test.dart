@@ -19,9 +19,7 @@ void main() {
       t.view.physicalSize = size;
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
-      await t.pumpWidget(
-        MaterialApp(home: LearnFlowPage(script: scripts[1]!)),
-      );
+      await t.pumpWidget(MaterialApp(home: LearnFlowPage(script: scripts[1]!)));
       expect(find.byType(LessonScaffold), findsOneWidget);
       var guard = 0;
       while (find.byKey(const Key('learn-option-0')).evaluate().isEmpty &&

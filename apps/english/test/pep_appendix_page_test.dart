@@ -5,7 +5,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// EN-T-352：从单元列表的入口进入「复习与附录」，学到 Revision 4 页、6 首歌曲、6 首歌谣、6 句表达法、26 个字母。
 void main() {
-  testWidgets('入口 → 复习与附录：4 页 Revision、6 首歌曲、6 首歌谣、6 句表达法、26 个字母', (tester) async {
+  testWidgets('入口 → 复习与附录：4 页 Revision、6 首歌曲、6 首歌谣、6 句表达法、26 个字母', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     tester.view.physicalSize = const Size(900, 4000);
     tester.view.devicePixelRatio = 1;
@@ -41,7 +43,10 @@ void main() {
 
     await open('revision');
     for (var i = 1; i <= 4; i++) {
-      expect(find.byKey(Key('revision-r$i'), skipOffstage: false), findsOneWidget);
+      expect(
+        find.byKey(Key('revision-r$i'), skipOffstage: false),
+        findsOneWidget,
+      );
     }
     expect(find.text('This is for you.', skipOffstage: false), findsWidgets);
     expect(find.text("What's this?", skipOffstage: false), findsWidgets);
@@ -59,12 +64,18 @@ void main() {
     await close('chants');
     await open('expressions');
     for (var i = 1; i <= 6; i++) {
-      expect(find.byKey(Key('expression-$i'), skipOffstage: false), findsOneWidget);
+      expect(
+        find.byKey(Key('expression-$i'), skipOffstage: false),
+        findsOneWidget,
+      );
     }
     await close('expressions');
     await open('alphabet');
     for (final c in 'abcdefghijklmnopqrstuvwxyz'.split('')) {
-      expect(find.byKey(Key('alphabet-$c'), skipOffstage: false), findsOneWidget);
+      expect(
+        find.byKey(Key('alphabet-$c'), skipOffstage: false),
+        findsOneWidget,
+      );
     }
     // 附录 6 整表顺序题：答对后出现解释。
     // 选项已按题固定洗牌：依次点选直到答对。

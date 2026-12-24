@@ -7,11 +7,7 @@ import 'package:lelexue_english/domain/ruin_puzzle_round.dart';
 
 List<RuinPassage> _passages(int n) => [
   for (var i = 0; i < n; i++)
-    RuinPassage(
-      id: 'p$i',
-      title: '段$i',
-      chunks: ['a$i', 'b$i', 'c$i', 'd$i'],
-    ),
+    RuinPassage(id: 'p$i', title: '段$i', chunks: ['a$i', 'b$i', 'c$i', 'd$i']),
 ];
 
 /// 把引擎当前顺序整理成正确顺序（用 swap）。
@@ -86,7 +82,9 @@ void main() {
   test('碎片数不在 3–8 的段落被拒绝', () {
     expect(
       () => RuinPuzzleRound(
-        passages: [const RuinPassage(id: 'x', title: 't', chunks: ['a', 'b'])],
+        passages: [
+          const RuinPassage(id: 'x', title: 't', chunks: ['a', 'b']),
+        ],
       ),
       throwsArgumentError,
     );
@@ -124,9 +122,9 @@ void main() {
   });
 
   test('数据驱动：六个单元数据各跑一遍都能拼完', () {
-    final json =
-        jsonDecode(File('assets/data/pep/ruin_puzzle.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final json = jsonDecode(
+      File('assets/data/pep/ruin_puzzle.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     for (var u = 1; u <= 6; u++) {
       final ps = ruinPassagesFromJson(json, 'unit$u');
       expect(ps.length, greaterThanOrEqualTo(3), reason: 'unit$u');
