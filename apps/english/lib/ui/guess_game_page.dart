@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 import '../data/unit_repository.dart';
 import '../domain/kit_guess_round.dart';
@@ -82,6 +83,25 @@ class _GuessGamePageState extends State<GuessGamePage> {
           }
           final unit = snapshot.data!;
           final game = _game ??= _newRound(unit);
+          if (game.isOver) {
+            final answer = game.reveal();
+            return EnglishSettlement(
+              key: const ValueKey('guess-game-result'),
+              firstTryCorrect: game.isWon ? 1 : 0,
+              total: 1,
+              learned: [
+                SettlementLearnedItem(
+                  title: answer.text,
+                  explanation: answer.detail.isEmpty
+                      ? answer.text
+                      : '${answer.text}：${answer.detail}',
+                ),
+              ],
+              replayLabel: '再来一局',
+              onReplay: () => _restart(unit),
+              onBack: () => Navigator.of(context).maybePop(),
+            );
+          }
           final theme = Theme.of(context);
           final questions = game.availableQuestions().take(8).toList();
           final candidates = game.remainingCandidates;
@@ -128,30 +148,7 @@ class _GuessGamePageState extends State<GuessGamePage> {
                 ),
               ),
               const SizedBox(height: 12),
-              if (game.isOver)
-                LxCard(
-                  color: theme.colorScheme.primaryContainer,
-                  child: Padding(
-                    padding: EdgeInsets.zero,
-                    child: Column(
-                      children: [
-                        Text(
-                          game.isWon
-                              ? '猜对了！答案是 ${game.reveal().text}'
-                              : '时间到。答案是 ${game.reveal().text}（${game.reveal().detail}）',
-                          style: theme.textTheme.titleMedium,
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 8),
-                        LxButton.primary(
-                          label: '再来一局',
-                          onPressed: () => _restart(unit),
-                        ),
-                      ],
-                    ),
-                  ),
-                )
-              else ...[
+              if (!game.isOver) ...[
                 if (_pending != null)
                   LxCard(
                     padding: const EdgeInsets.all(12),
