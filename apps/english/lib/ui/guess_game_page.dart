@@ -1,3 +1,4 @@
+import '../feedback_entry.dart';
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
@@ -65,7 +66,7 @@ class _GuessGamePageState extends State<GuessGamePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('20 个问题')),
+      appBar: AppBar(title: const Text('20 个问题'), actions: [englishReportButton(gameId: 'guess_game')]),
       body: FutureBuilder<Unit>(
         future: _future,
         builder: (context, snapshot) {

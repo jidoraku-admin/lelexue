@@ -69,7 +69,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(home: MatchGamePage(assetPath: path)),
       );
-      await settleUntil(tester, find.byType(InkWell));
+      await settleUntil(tester, find.byType(GridView));
       expect(find.byType(GridView), findsOneWidget, reason: '$unit 翻卡');
       // 翻卡由共通配对引擎驱动：16 张牌，翻两张记一次，错配后自动翻回。
       expect(find.textContaining('已翻 0 次'), findsOneWidget, reason: unit);

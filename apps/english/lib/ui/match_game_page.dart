@@ -1,3 +1,4 @@
+import '../feedback_entry.dart';
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
@@ -87,7 +88,7 @@ class _MatchGamePageState extends State<MatchGamePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('翻卡挑战')),
+      appBar: AppBar(title: const Text('翻卡挑战'), actions: [englishReportButton(gameId: 'match_game')]),
       body: FutureBuilder<Unit>(
         future: _future,
         builder: (context, snapshot) {
