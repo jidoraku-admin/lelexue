@@ -1,6 +1,9 @@
 // 第五章 透镜及其应用 · 概念关「透镜」页面：学生选择选项，用 ChoiceQuestion.judge 判题。
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import 'feedback_entry.dart';
 
 import 'data/choice_level.dart';
 
@@ -44,6 +47,11 @@ class _Ch05LensConceptPageState extends State<Ch05LensConceptPage> {
       title: widget.level.title,
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch05_lens_concept',
+        kind: FeedbackTargetKind.game,
+        unit: 'u5',
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: _finished ? _buildSummary() : _buildQuestion(context),

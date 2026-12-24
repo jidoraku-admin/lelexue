@@ -255,7 +255,7 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
   }
 }
 
-/// 读取题目文件后进入一组消行关卡。
+/// 读题目文件后进入消行关卡；读不出时给友好提示。
 class LineClearPracticeLoader extends StatelessWidget {
   const LineClearPracticeLoader({
     super.key,
@@ -274,7 +274,7 @@ class LineClearPracticeLoader extends StatelessWidget {
           return mathLoadFrame(
             context,
             const Center(
-              key: Key('line-clear-load-error'),
+              key: Key('lc-load-error'),
               child: Text('这组题暂时打不开，先去做别的题吧。'),
             ),
           );

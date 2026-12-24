@@ -527,7 +527,7 @@
         "fraction": "assets/pep/g3a/data/math-g3-unit06-build-items.json",
         "fractionOps": "assets/pep/g3a/data/math-g3-unit06-fraction-ops-items.json",
         "tilePlace": "assets/pep/g3a/data/math-g3-unit06-tile-items.json",
-        "lineClear": "assets/pep/g3a/data/math-g3-unit06-line-clear-items.json",
+"lineClear": "assets/pep/g3a/data/math-g3-unit06-line-clear-items.json",
         "sumPick": "assets/pep/g3a/data/math-g3-unit06-sum-pick-items.json"
       },
       "learnFile": "assets/pep/g3a/learn/unit06.json"

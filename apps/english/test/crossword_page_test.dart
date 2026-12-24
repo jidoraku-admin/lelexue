@@ -1,0 +1,18 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/ui/crossword_page.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  testWidgets('交叉填字页：能打开、点字母不崩', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: CrosswordPage(assetPath: 'assets/data/pep/unit1.json'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('crossword-grid')), findsOneWidget);
+    await tester.tap(find.byType(OutlinedButton).first);
+    await tester.pump();
+    expect(find.byKey(const ValueKey('crossword-clues')), findsOneWidget);
+  });
+}
