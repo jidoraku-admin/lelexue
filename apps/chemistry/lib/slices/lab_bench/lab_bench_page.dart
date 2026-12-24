@@ -286,10 +286,7 @@ class LabBenchArtPainter extends CustomPainter {
       );
     }
     if (_has(['气泡', '气体', '收集'])) {
-      for (final o in [
-        Offset(tx - 7, base * 0.4),
-        Offset(tx + 6, base * 0.3),
-      ]) {
+      for (final o in [Offset(tx - 7, base * 0.4), Offset(tx + 6, base * 0.3)]) {
         canvas.drawCircle(o, 4, Paint()..color = const Color(0xFFFFFFFF));
         canvas.drawCircle(o, 4, line..strokeWidth = 1.5);
       }
