@@ -1,6 +1,9 @@
 // CH-138 第一阶段：碎片拼词会话与页面测试。
 
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chinese/audio/frag_sfx.dart';
 import 'package:lelexue_chinese/domain/fragment_word_session.dart';
 import 'package:lelexue_chinese/domain/word_chain_rule.dart';
 import 'package:lelexue_chinese/domain/word_chain_session.dart';
@@ -9,6 +12,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 void main() {
+  FragSfxPlayer.enabled = false;
+
+  test('音效：结果对应、文件存在且短于 1 秒', () {
+    expect(fragSfxFor(FragmentOutcome.picked), FragSfx.pick);
+    expect(fragSfxFor(FragmentOutcome.struck), FragSfx.struck);
+    expect(fragSfxFor(FragmentOutcome.bounced), FragSfx.bounce);
+    expect(fragSfxFor(FragmentOutcome.ignored), isNull);
+    for (final f in kFragSfxAssets.values) {
+      final len = File(f).lengthSync();
+      expect(len, greaterThan(1000), reason: f);
+      // 22.05kHz 16 位单声道，1 秒约 44100 字节。
+      expect(len, lessThan(44100 + 44), reason: f);
+    }
+  });
+
   test('拼对划掉、拼错退回、全拼完结束', () {
     final got = <GameAnswer>[];
     // 碎片：春 天 花 开；展示顺序即原序。

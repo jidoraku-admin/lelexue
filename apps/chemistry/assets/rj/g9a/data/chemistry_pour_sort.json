@@ -683,6 +683,46 @@
         { "id": "pipe", "label": "先移出导管再熄灭酒精灯", "bottle": "note", "why": "防止水倒吸入热的试管使试管炸裂。" },
         { "id": "plate", "label": "集满后盖好玻璃片正放", "bottle": "note", "why": "氧气密度比空气大，正放在桌上不易逸散。" }
       ]
+    },
+    {
+      "id": "ps-u02-k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 1,
+      "title": "倒水分类：过氧化氢制氧",
+      "explain": "过氧化氢在二氧化锰催化下分解，生成水和氧气。二氧化锰是催化剂，能改变反应速率，本身的质量和化学性质在反应前后不变。",
+      "bottles": [
+        { "id": "cat", "name": "催化剂" },
+        { "id": "prod", "name": "生成物" },
+        { "id": "set", "name": "装置与操作" }
+      ],
+      "items": [
+        { "id": "mno2", "label": "二氧化锰", "bottle": "cat", "why": "二氧化锰加快过氧化氢分解，是这个反应的催化剂。" },
+        { "id": "mass", "label": "反应前后质量不变", "bottle": "cat", "why": "催化剂本身的质量在反应前后不变。" },
+        { "id": "water", "label": "水", "bottle": "prod", "why": "过氧化氢分解生成水和氧气，水是生成物。" },
+        { "id": "oxygen", "label": "氧气", "bottle": "prod", "why": "氧气是过氧化氢分解的另一种生成物。" },
+        { "id": "cold", "label": "反应不需要加热", "bottle": "set", "why": "过氧化氢在二氧化锰作用下常温就能分解，用固体与液体不加热的装置。" },
+        { "id": "funnel", "label": "长颈漏斗下端伸到液面以下", "bottle": "set", "why": "形成液封，防止产生的氧气从漏斗口逸出。" }
+      ]
+    },
+    {
+      "id": "ps-u02-k003",
+      "knowledgePointId": "chemistry.g9.v1.u02.k003",
+      "level": 1,
+      "title": "倒水分类：氧气的检验与验满",
+      "explain": "检验氧气：把带火星的木条伸入瓶中，复燃就是氧气。验满氧气：把带火星的木条放在集气瓶口，复燃说明已集满。两者位置不同，不能混用。",
+      "bottles": [
+        { "id": "test", "name": "检验氧气" },
+        { "id": "full", "name": "验满氧气" },
+        { "id": "note", "name": "现象与结论" }
+      ],
+      "items": [
+        { "id": "tin", "label": "带火星木条伸入瓶中", "bottle": "test", "why": "检验是判断瓶里有没有氧气，木条要伸到瓶内。" },
+        { "id": "tyes", "label": "木条复燃说明是氧气", "bottle": "test", "why": "氧气有助燃性，能使带火星的木条复燃。" },
+        { "id": "fmouth", "label": "带火星木条放在瓶口", "bottle": "full", "why": "验满看瓶口有没有氧气溢出，木条放在瓶口即可。" },
+        { "id": "fyes", "label": "瓶口木条复燃说明已集满", "bottle": "full", "why": "瓶口都有氧气，说明瓶内已经集满。" },
+        { "id": "air", "label": "木条在空气中不复燃", "bottle": "note", "why": "空气中氧气含量较低，不足以使木条复燃。" },
+        { "id": "impure", "label": "复燃不等于纯净氧气", "bottle": "note", "why": "含较多氧气就能复燃，不一定是纯净的氧气。" }
+      ]
     }
   ]
 }
