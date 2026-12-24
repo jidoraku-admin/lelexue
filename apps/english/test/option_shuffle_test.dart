@@ -206,8 +206,11 @@ void main() {
           counts[a] = (counts[a] ?? 0) + 1;
         }
         for (final c in counts.values) {
-          expect(c / answers.length, lessThanOrEqualTo(0.5),
-              reason: '$name $counts');
+          expect(
+            c / answers.length,
+            lessThanOrEqualTo(0.5),
+            reason: '$name $counts',
+          );
         }
       }
     }

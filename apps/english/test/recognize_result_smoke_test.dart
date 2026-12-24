@@ -17,7 +17,9 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           key: ValueKey(width),
-          home: const RecognizeGamePage(assetPath: 'assets/data/pep/unit1.json'),
+          home: const RecognizeGamePage(
+            assetPath: 'assets/data/pep/unit1.json',
+          ),
         ),
       );
       final option = find.byKey(const Key('rec-option-0'));

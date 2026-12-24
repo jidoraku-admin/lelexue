@@ -11,16 +11,18 @@ import 'package:lelexue_english/ui/word_icon.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(resetLearnContentCache);
-  final audioGenerated = (jsonDecode(
-    File('../../docs/data/english-pep-g3a-audio-manifest.json')
-        .readAsStringSync(),
-  ) as Map<String, dynamic>)['generated'] == true;
+  final audioGenerated =
+      (jsonDecode(
+        File('../../docs/data/english-pep-g3a-audio-manifest.json')
+            .readAsStringSync(),
+      ) as Map<String, dynamic>)['generated'] ==
+      true;
 
   for (var u = 1; u <= 6; u++) {
     test('Unit $u：讲解卡数据与单元数据一致且完整', () {
-      final unit =
-          jsonDecode(File('assets/data/pep/unit$u.json').readAsStringSync())
-              as Map<String, dynamic>;
+      final unit = jsonDecode(
+        File('assets/data/pep/unit$u.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
       final content = parseLearnContent(
         File(learnCardsAsset('Unit $u')!).readAsStringSync(),
       );
@@ -34,8 +36,7 @@ void main() {
         expect(File(c.imageAsset).existsSync(), isTrue, reason: c.imageAsset);
         // 新词配音由音频工作流补生成；清单 generated=false 期间不查音频文件。
         if (audioGenerated) {
-          expect(File(c.audioAsset).existsSync(), isTrue,
-              reason: c.audioAsset);
+          expect(File(c.audioAsset).existsSync(), isTrue, reason: c.audioAsset);
           expect(
             File(c.slowAudioAsset).existsSync(),
             isTrue,

@@ -5,9 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// EN-T-335：PEP 三上 Letters and sounds 六页（26 个字母）数据校验（决定 0085）。
 void main() {
-  final d =
-      jsonDecode(File('assets/learn/pep/letters.json').readAsStringSync())
-          as Map<String, dynamic>;
+  final d = jsonDecode(
+    File('assets/learn/pep/letters.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final pages = (d['pages'] as List).cast<Map<String, dynamic>>();
 
   test('文件头与六页页码', () {

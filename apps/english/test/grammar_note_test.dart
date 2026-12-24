@@ -4,14 +4,11 @@ import 'package:lelexue_english/domain/sentence_card.dart';
 
 void main() {
   final notes = [
-    GrammarNote(
-      id: 'g1',
-      point: 'p',
-      explanation: 'e',
-      patterns: ['A ___.'],
-    ),
+    GrammarNote(id: 'g1', point: 'p', explanation: 'e', patterns: ['A ___.']),
   ];
-  final cards = [SentenceCard(pattern: 'A ___.', usage: 'u', examples: ['A b.'])];
+  final cards = [
+    SentenceCard(pattern: 'A ___.', usage: 'u', examples: ['A b.']),
+  ];
 
   test('语法讲解映射的句型都在句型讲解卡中', () {
     expect(unmappedPatterns(notes, cards), isEmpty);

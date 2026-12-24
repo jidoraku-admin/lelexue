@@ -44,8 +44,7 @@ class _PassageCardState extends State<PassageCard> {
               key: Key('ps-option-$i'),
               subject: 'english',
               label: widget.options[i],
-              state:
-                  _chosen == i ? ChoiceState.selected : ChoiceState.normal,
+              state: _chosen == i ? ChoiceState.selected : ChoiceState.normal,
               onTap: _chosen != null
                   ? null
                   : () {

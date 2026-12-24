@@ -16,9 +16,7 @@ void main() {
   ];
   final audio = (jsonDecode(
     File('assets/audio/audio_index.json').readAsStringSync(),
-  ) as Map<String, dynamic>)
-      .keys
-      .toSet();
+  ) as Map<String, dynamic>).keys.toSet();
   final manifest = jsonDecode(
     File('../../docs/data/english-pep-g3a-audio-manifest.json')
         .readAsStringSync(),
@@ -113,8 +111,11 @@ void main() {
                   (o as Map)['text'] as String,
               ];
               expect(opts.length, greaterThanOrEqualTo(2));
-              expect(opts.toSet().length, opts.length,
-                  reason: q['id'] as String);
+              expect(
+                opts.toSet().length,
+                opts.length,
+                reason: q['id'] as String,
+              );
               expect(a['index'], inInclusiveRange(0, opts.length - 1));
             }
           }
@@ -141,10 +142,16 @@ void main() {
               final mine = qs.where(
                 (q) => (q['knowledgePoints'] as List).contains(kp),
               );
-              expect(mine.where((q) => q['level'] == 1), isNotEmpty,
-                  reason: kp);
-              expect(mine.where((q) => q['level'] == 2), isNotEmpty,
-                  reason: kp);
+              expect(
+                mine.where((q) => q['level'] == 1),
+                isNotEmpty,
+                reason: kp,
+              );
+              expect(
+                mine.where((q) => q['level'] == 2),
+                isNotEmpty,
+                reason: kp,
+              );
             }
           });
         }

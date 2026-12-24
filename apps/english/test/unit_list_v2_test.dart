@@ -7,13 +7,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 // EN-T-286：学科页单元目录改用共通 v2 UnitTile（视觉 v2 §5.3）。
 UnitSummary _s(int e, int t, int w, bool c) => UnitSummary(
-      starsEarned: e,
-      starsTotal: t,
-      wordsLearned: w,
-      wordsTotal: 10,
-      missedLeft: 0,
-      complete: c,
-    );
+  starsEarned: e,
+  starsTotal: t,
+  wordsLearned: w,
+  wordsTotal: 10,
+  missedLeft: 0,
+  complete: c,
+);
 
 void main() {
   test('单元状态与星级折算', () {
@@ -33,9 +33,11 @@ void main() {
     expect(find.byType(UnitTile), findsWidgets);
     expect(find.byType(ListTile), findsNothing);
     // 学科页顶部是 v2 横幅与继续学习入口（进度读取走真实异步，轮询等待）。
-    for (var i = 0;
-        i < 100 && find.byType(SubjectBanner).evaluate().isEmpty;
-        i++) {
+    for (
+      var i = 0;
+      i < 100 && find.byType(SubjectBanner).evaluate().isEmpty;
+      i++
+    ) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 50)),
       );

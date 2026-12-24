@@ -5,11 +5,8 @@ import 'package:lelexue_english/domain/unit_loader.dart';
 import 'package:lelexue_english/domain/word_drag_adapter.dart';
 import 'package:lelexue_english/domain/word_drag_round.dart';
 
-WordDragItem _item(String w) => WordDragItem(
-  id: w,
-  word: w,
-  parts: splitForDrag(w),
-);
+WordDragItem _item(String w) =>
+    WordDragItem(id: w, word: w, parts: splitForDrag(w));
 
 /// 按正确字母把块放进槽位（块 id 为 p<下标>，相同字母任取一个）。
 void _fill(WordDragRound r, {int upTo = -1}) {

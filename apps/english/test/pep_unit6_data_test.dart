@@ -39,8 +39,9 @@ void main() {
     }
     final all = words.map((w) => w['en']).toSet();
     expect(all.length, words.length, reason: '词表有重复');
-    final lessonWords = (unit['lessons'] as List)
-        .expand((l) => ((l as Map)['words'] as List).cast<String>());
+    final lessonWords = (unit['lessons'] as List).expand(
+      (l) => ((l as Map)['words'] as List).cast<String>(),
+    );
     for (final w in lessonWords) {
       expect(all, contains(w), reason: '课词不在词表：$w');
     }
@@ -51,17 +52,21 @@ void main() {
 
   test('三课按课组织，课号约定为 u6-a/b/c；学习数据已有时课号一致；知识点都挂课', () {
     final lessons = (unit['lessons'] as List).cast<Map<String, dynamic>>();
-    expect(
-      lessons.map((l) => l['lessonId']).toList(),
-      ['u6-a', 'u6-b', 'u6-c'],
-    );
+    expect(lessons.map((l) => l['lessonId']).toList(), [
+      'u6-a',
+      'u6-b',
+      'u6-c',
+    ]);
     final learnFile = File('assets/learn/pep/unit6.json');
     if (learnFile.existsSync()) {
       final learn = jsonDecode(learnFile.readAsStringSync()) as Map;
-      final learnIds =
-          (learn['lessons'] as List).map((l) => (l as Map)['lessonId']);
-      expect(lessons.map((l) => l['lessonId']).toList(),
-          learnIds.take(lessons.length).toList());
+      final learnIds = (learn['lessons'] as List).map(
+        (l) => (l as Map)['lessonId'],
+      );
+      expect(
+        lessons.map((l) => l['lessonId']).toList(),
+        learnIds.take(lessons.length).toList(),
+      );
     }
     final used = <String>{};
     for (final l in lessons) {

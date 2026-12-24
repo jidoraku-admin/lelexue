@@ -5,8 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// EN-T-343：PEP 三上附录 2 语音歌谣与附录 5 常用表达法数据校验（决定 0085、0087）。
 void main() {
-  final d = jsonDecode(File('assets/learn/pep/appendix.json').readAsStringSync())
-      as Map<String, dynamic>;
+  final d = jsonDecode(
+    File('assets/learn/pep/appendix.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final chants = (d['appendix2'] as List).cast<Map<String, dynamic>>();
   final exps = (d['appendix5'] as List).cast<Map<String, dynamic>>();
 
@@ -30,8 +31,9 @@ void main() {
   test('附录 1：六首歌曲，页码 78–79，每首 ≥2 题，覆盖 Unit 1–6', () {
     final songs = (d['appendix1'] as List).cast<Map<String, dynamic>>();
     expect(songs.length, 6);
-    expect(songs.map((s) => s['unit']).toList(),
-        [for (var i = 1; i <= 6; i++) 'Unit $i']);
+    expect(songs.map((s) => s['unit']).toList(), [
+      for (var i = 1; i <= 6; i++) 'Unit $i',
+    ]);
     for (final s in songs) {
       expect(s['textbookPage'], inInclusiveRange(78, 79));
       expect((s['points'] as List), isNotEmpty);
@@ -99,7 +101,15 @@ void main() {
       checkPractice(r);
     }
     final pts = rev.expand((r) => (r['points'] as List).cast<String>());
-    for (final k in ['arm', 'ear', 'eye', 'hand', 'mouth', 'Thank you.', 'Goodbye!']) {
+    for (final k in [
+      'arm',
+      'ear',
+      'eye',
+      'hand',
+      'mouth',
+      'Thank you.',
+      'Goodbye!',
+    ]) {
       expect(pts, contains(k));
     }
   });

@@ -10,7 +10,7 @@ import 'package:shared/widgets/widgets.dart' show DragBuildView;
 void main() {
   SpeechPlayer.enabled = false;
   testWidgets('句子积木：390、1280 宽能玩到结算页', (tester) async {
-      addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     tester.view.devicePixelRatio = 1;
     for (final width in [390.0, 1280.0]) {
