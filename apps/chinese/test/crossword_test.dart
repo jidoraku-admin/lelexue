@@ -52,4 +52,27 @@ void main() {
     expect(find.byKey(const ValueKey('cross-result')), findsOneWidget);
     expect(got.where((a) => a.correct).length, 2);
   });
+
+  testWidgets('结算页：点词展开课本解析', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CrosswordPage(
+          words: const ['春天', '天空'],
+          onAnswer: (_) {},
+          explanations: const {'春天': '「春天」是四季之一。'},
+        ),
+      ),
+    );
+    for (final c in ['春', '空']) {
+      await tester.tap(
+        find
+            .ancestor(of: find.text(c), matching: find.byType(GestureDetector))
+            .last,
+      );
+      await tester.pump();
+    }
+    await tester.tap(find.byKey(const ValueKey('cross-learned-春天')));
+    await tester.pump();
+    expect(find.text('「春天」是四季之一。'), findsOneWidget);
+  });
 }
