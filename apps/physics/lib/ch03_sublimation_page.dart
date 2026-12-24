@@ -5,10 +5,12 @@ import 'package:shared/game_kit/engines.dart';
 import 'package:shared/widgets/sort_order_view.dart';
 import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
 import 'feedback_entry.dart';
 
 import 'ch03_sublimation_questions.dart';
 import 'mastery/mastery_settlement.dart';
+import 'mastery/physics_settlement.dart';
 
 class Ch03SublimationPage extends StatefulWidget {
   const Ch03SublimationPage({super.key, required this.level});
@@ -154,17 +156,16 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
   }
 
   Widget _summary() {
-    final correct = _results.where((r) => r).length;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(_level.text('summary', {'correct': correct, 'total': _total})),
-        const SizedBox(height: 8),
-        Text(
-          settlementText(kind: MasteryKind.application, results: _results),
-          key: const Key('ch3s5-settlement'),
-        ),
-      ],
+    return physicsSettlement(
+      key: const Key('ch3s5-settlement'),
+      results: _results,
+      rewardText: settlementText(
+        kind: MasteryKind.application,
+        results: _results,
+      ),
+      onBack: Navigator.canPop(context)
+          ? () => Navigator.of(context).pop()
+          : null,
     );
   }
 }

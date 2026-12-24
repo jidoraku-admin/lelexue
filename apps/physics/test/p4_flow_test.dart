@@ -75,8 +75,8 @@ void main() {
       await tester.tap(find.text('下一题'));
       await tester.pump();
     }
-    expect(find.textContaining('本关结束：答对 $total / $total'), findsOneWidget);
-    expect(find.textContaining('已通关'), findsOneWidget);
+    expect(find.textContaining('答对 $total / $total'), findsOneWidget);
+    expect(find.byKey(const Key('settlement')), findsOneWidget);
   });
 
   testWidgets('答错：给出引导反馈，选项锁定后不可改答', (tester) async {
@@ -97,7 +97,7 @@ void main() {
       await tester.tap(find.text('下一题'));
       await tester.pump();
     }
-    expect(find.textContaining('本关结束：答对 0 / $total'), findsOneWidget);
-    expect(find.textContaining('未通关'), findsOneWidget);
+    expect(find.textContaining('答对 0 / $total'), findsOneWidget);
+    expect(find.byKey(const Key('settlement')), findsOneWidget);
   });
 }

@@ -13,6 +13,7 @@ import 'learn/learn_sim.dart';
 import 'story/story_data.dart';
 import 'core/slice_progress.dart';
 import 'mastery/mastery_settlement.dart';
+import 'mastery/physics_settlement.dart';
 
 import 'core/speed_answer.dart';
 import 'p2_speed_questions.dart';
@@ -291,23 +292,20 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
   }
 
   Widget _buildSummary() {
-    final correct = _results.where((r) => r).length;
-    final passed = passesSliceLevel(correct: correct, total: _results.length);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(_t('summary', {'correct': correct, 'total': _results.length})),
-        const SizedBox(height: 8),
-        Text(_t(passed ? 'passed' : 'failed')),
-        const SizedBox(height: 8),
-        Text(settlementText(kind: MasteryKind.application, results: _results)),
-        const SizedBox(height: 16),
-        if (Navigator.canPop(context))
-          LxButton.primary(
-            onPressed: () => Navigator.of(context).pop(passed),
-            label: _t('back'),
-          ),
-      ],
+    final passed = passesSliceLevel(
+      correct: _results.where((r) => r).length,
+      total: _results.length,
+    );
+    return physicsSettlement(
+      key: const Key('settlement'),
+      results: _results,
+      rewardText: settlementText(
+        kind: MasteryKind.application,
+        results: _results,
+      ),
+      onBack: Navigator.canPop(context)
+          ? () => Navigator.of(context).pop(passed)
+          : null,
     );
   }
 }

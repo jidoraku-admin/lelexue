@@ -41,7 +41,7 @@ void main() {
       await tester.tap(find.byKey(const Key('p4d-next')));
       await tester.pump();
     }
-    expect(find.textContaining('已通关'), findsOneWidget);
+    expect(find.byKey(const Key('settlement')), findsOneWidget);
   });
 
   testWidgets('拖小旗到物体上同样生效', (tester) async {
@@ -68,6 +68,6 @@ void main() {
       await tester.tap(find.byKey(const Key('p4d-next')));
       await tester.pump();
     }
-    expect(find.textContaining('未通关'), findsOneWidget);
+    expect(find.byKey(const Key('settlement')), findsOneWidget);
   });
 }

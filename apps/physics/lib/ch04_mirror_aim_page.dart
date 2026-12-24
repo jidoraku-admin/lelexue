@@ -11,6 +11,7 @@ import 'feedback_entry.dart';
 import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
 import 'ch04_mirror_aim_logic.dart';
+import 'mastery/physics_settlement.dart';
 
 class Ch04MirrorAimPage extends StatefulWidget {
   const Ch04MirrorAimPage({super.key, this.levels = aimLevels, this.sfx});
@@ -72,6 +73,9 @@ class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage>
   late List<int> _surfaces = _initial();
   bool _fired = false;
   bool _hit = false;
+  // 每关第一次发射是否命中（PH-IN-83：结算页星级随首次正确率）。
+  final List<bool> _firstTry = [];
+  bool _firedThisLevel = false;
 
   AimLevel get _cur => widget.levels[_level];
 
@@ -89,11 +93,16 @@ class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage>
   void _fire() => setState(() {
     _fired = true;
     _hit = hitsTarget(_cur, _surfaces);
+    if (!_firedThisLevel) {
+      _firedThisLevel = true;
+      _firstTry.add(_hit);
+    }
     _sfx.play(_hit ? SfxCue.correct : SfxCue.wrong);
   });
 
   void _next() => setState(() {
     _level++;
+    _firedThisLevel = false;
     if (_level < widget.levels.length) {
       _surfaces = _initial();
     } else {
@@ -120,13 +129,16 @@ class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage>
     );
   }
 
-  Widget _summary() => ListView(
+  Widget _summary() => physicsSettlement(
     key: const Key('aim-summary'),
-    padding: const EdgeInsets.all(16),
-    children: [
-      const Text('过关！这一局你学到了：'),
-      for (final l in widget.levels) Text('· ${l.newRule}'),
+    results: _firstTry,
+    learned: [
+      for (final l in widget.levels)
+        SettlementLearnedItem(title: '转镜子引光', explanation: l.newRule),
     ],
+    onBack: Navigator.canPop(context)
+        ? () => Navigator.of(context).pop()
+        : null,
   );
 
   Widget _play() {
