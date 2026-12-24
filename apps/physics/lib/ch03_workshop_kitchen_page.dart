@@ -11,6 +11,8 @@ import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'build_button_theme.dart';
+
 import 'ch03_workshop_kitchen.dart';
 import 'hub_texts.dart';
 
@@ -129,10 +131,12 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
       case _Phase.build:
         c.addAll([
           Text(d.text('buildPrompt')),
-          DragBuildView(
-            key: const Key('w3-build'),
-            engine: _build!,
-            onSubmitted: (_) => setState(() {}),
+          BuildButtonTheme(
+            child: DragBuildView(
+              key: const Key('w3-build'),
+              engine: _build!,
+              onSubmitted: (_) => setState(() {}),
+            ),
           ),
         ]);
       case _Phase.predict:
