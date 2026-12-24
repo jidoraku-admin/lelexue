@@ -56,7 +56,7 @@
     {
       "en": "me",
       "zh": "我",
-      "example": "Look at me!",
+      "example": "Mike is with me.",
       "imageAsset": "assets/art/pep/words/me.svg",
       "audioAsset": "assets/audio/me.wav",
       "slowAudioAsset": "assets/audio/slow/me.wav"

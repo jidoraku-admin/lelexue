@@ -15,7 +15,7 @@ EX = {
     1: {'hello': 'Hello, Sarah!', 'hi': 'Hi, Mike!', 'bye': 'Bye, Mike!',
         'smile': 'I smile at you.', 'listen': 'I listen to my friend.', 'help': 'I help my friend.', 'share': 'I share my book.'},
     2: {'grandmother': 'This is my grandmother.', 'grandma': 'Hi, Grandma!', 'mother': 'My mother is nice.',
-        'mum': 'I love my mum.', 'father': 'This is my father.', 'dad': 'Dad, this is Sarah.', 'me': 'Look at me!',
+        'mum': 'I love my mum.', 'father': 'This is my father.', 'dad': 'Dad, this is Sarah.', 'me': 'Mike is with me.',
         'grandfather': 'This is my grandfather.', 'grandpa': 'Hello, Grandpa!', 'sister': 'This is my sister.',
         'uncle': 'This is my uncle.', 'aunt': 'My aunt is kind.', 'cousin': 'This is my cousin.',
         'baby': 'The baby is small.', 'brother': 'This is my brother.', 'friend': 'You are my friend.',
