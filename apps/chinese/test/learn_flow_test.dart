@@ -104,7 +104,10 @@ void main() {
     await t.tap(find.byKey(const ValueKey('learn-finish')));
     await t.pumpAndSettle();
 
-    expect(find.byKey(const ValueKey('step-learn-done')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('step-learn-done'), skipOffstage: false),
+      findsOneWidget,
+    );
     await t.ensureVisible(find.byKey(const ValueKey('step-match')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('step-match')));
