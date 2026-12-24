@@ -5,6 +5,7 @@ import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../unlock/island_unlock.dart' show mathUnlockAll;
+import '../feedback/math_feedback.dart';
 import '../layout/math_layout.dart';
 import '../learn/learn_data.dart';
 import '../learn/learn_page.dart';
@@ -455,7 +456,16 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
     final hasLearn = widget.learn != null;
     final practiceOpen = !hasLearn || _isLearned || widget.unlockAll;
     return Scaffold(
-      appBar: mathAppBar('第 ${lesson.lessonNo} 课 ${lesson.name}'),
+      appBar: mathAppBar(
+        '第 ${lesson.lessonNo} 课 ${lesson.name}',
+        actions: [
+          MathFeedback.forGame(
+            gameId: 'lesson-steps',
+            unit: lesson.unitNo,
+            lesson: lesson.lessonNo,
+          ),
+        ],
+      ),
       body: MathContentWidth(
         child: ListView(
           padding: const EdgeInsets.all(16),

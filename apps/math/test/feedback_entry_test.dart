@@ -5,6 +5,7 @@ import 'package:lelexue_math/learn/learn_data.dart';
 import 'package:lelexue_math/learn/learn_page.dart';
 import 'package:lelexue_math/learn/practice_shell.dart';
 import 'package:lelexue_math/tools/tool_pages.dart';
+import 'package:lelexue_math/units/final_map.dart';
 import 'package:lelexue_math/units/unit_manifest.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/feedback/feedback.dart';
@@ -82,6 +83,23 @@ void main() {
     expect(f.context.targetId, 'u2-story');
     expect(f.context.unit, '2');
     expect(f.client, same(fake));
+  });
+
+  testWidgets('期末闯关地图：入口在，带玩法 id', (t) async {
+    await t.pumpWidget(
+      MaterialApp(
+        home: FinalMapPage(
+          stages: const [],
+          stageBuilder: (c, s, d) => const SizedBox(),
+        ),
+      ),
+    );
+    await t.pump();
+    await t.tap(find.byKey(const Key('feedbackButton')));
+    await t.pumpAndSettle();
+    final sheet = t.widget<FeedbackSheet>(find.byType(FeedbackSheet));
+    expect(sheet.context.targetId, 'final-map');
+    expect(sheet.context.subject, 'math');
   });
 
   testWidgets('工具页：入口在，点开表单', (t) async {
