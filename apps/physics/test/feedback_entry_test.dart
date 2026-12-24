@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch01_boss_page.dart';
+import 'package:lelexue_physics/ch04_mirror_aim_page.dart';
 import 'package:lelexue_physics/ch04_reflection_observation.dart';
 import 'package:lelexue_physics/ch04_reflection_observation_page.dart';
 import 'package:lelexue_physics/ch05_lens_concept_page.dart';
@@ -212,6 +213,29 @@ void main() {
     await tester.pump();
     await submitReport(tester);
     expect(fake.submitted.single.context.targetId, 't6_weigh');
+    expect(fake.submitted.single.context.hasPosition, isTrue);
+  });
+
+  testWidgets('第四章转镜子引光页有入口，位置带玩法 id', (tester) async {
+    final fake = FakeFeedbackClient();
+    physicsFeedbackClient = fake;
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const MaterialApp(home: Ch04MirrorAimPage()));
+    expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('feedbackButton')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.byKey(const Key('target:单位')));
+    await tester.tap(find.byKey(const Key('kind:答案不对')));
+    await tester.tap(find.byKey(const Key('expected:我不确定')));
+    await tester.pump();
+    await tester.tap(find.text('提交'));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(fake.submitted.single.context.targetId, 'ch04_mirror_aim');
     expect(fake.submitted.single.context.hasPosition, isTrue);
   });
 }

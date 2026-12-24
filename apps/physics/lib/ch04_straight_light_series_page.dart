@@ -7,6 +7,9 @@ import 'core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import 'feedback_entry.dart';
 
 import 'ch04_straight_light_observation.dart';
 import 'ch04_straight_light_observation_page.dart';
@@ -82,6 +85,11 @@ class _Ch04StraightLightSeriesPageState
         title: _ttlName,
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
+        report: physicsReportButton(
+          targetId: 'ch04_straight_light_series',
+          kind: FeedbackTargetKind.game,
+          unit: 'u4',
+        ),
         body: Center(
           child: (_ui['loadFailed'] as String?) != null
               ? Text(_ui['loadFailed'] as String)
@@ -96,6 +104,11 @@ class _Ch04StraightLightSeriesPageState
         title: _ttlName,
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
+        report: physicsReportButton(
+          targetId: 'ch04_straight_light_series',
+          kind: FeedbackTargetKind.game,
+          unit: 'u4',
+        ),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -106,6 +119,11 @@ class _Ch04StraightLightSeriesPageState
         title: '$_ttlName$hubTitleJoiner${_t('settleTitle')}',
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
+        report: physicsReportButton(
+          targetId: 'ch04_straight_light_series',
+          kind: FeedbackTargetKind.game,
+          unit: 'u4',
+        ),
         body: Center(
           child: Text(
             _t('resultTemplate')
