@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show SystemSound, SystemSoundType;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -23,7 +24,12 @@ class FragmentWordsPage extends StatefulWidget {
   State<FragmentWordsPage> createState() => _FragmentWordsPageState();
 }
 
-class _FragmentWordsPageState extends State<FragmentWordsPage> {
+class _FragmentWordsPageState extends State<FragmentWordsPage>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
   late final List<String> _pool = widget.level.pool;
   final List<int> _picked = []; // 碎片池下标
   final Set<String> _done = {};
@@ -49,9 +55,27 @@ class _FragmentWordsPageState extends State<FragmentWordsPage> {
     _note = null;
   });
 
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  /// 手指引导：还没拼过任何碎片时，在第一个目标的首个碎片上亮发光圈。
+  int? get _guideIndex {
+    if (_done.isNotEmpty || _picked.isNotEmpty || _finished) return null;
+    final t = _target;
+    if (t == null) return null;
+    for (var k = 0; k < _pool.length; k++) {
+      if (_pool[k] == t.answer.first) return k;
+    }
+    return null;
+  }
+
   void _tapPool(int i) {
     final t = _target;
     if (t == null || _picked.contains(i)) return;
+    SystemSound.play(SystemSoundType.click);
     setState(() {
       _picked.add(i);
       final v = judgeFragments(t, [for (final k in _picked) _pool[k]]);
@@ -63,6 +87,7 @@ class _FragmentWordsPageState extends State<FragmentWordsPage> {
         _current = null;
       } else {
         if (_scored.add(t.id)) _record(false, t.id);
+        SystemSound.play(SystemSoundType.alert);
         _note = '顺序或碎片不对，碎片已放回，再试一次。';
       }
       _picked.clear();
@@ -83,6 +108,12 @@ class _FragmentWordsPageState extends State<FragmentWordsPage> {
   Widget build(BuildContext context) {
     final lv = widget.level;
     final cur = _target;
+    final guide = _guideIndex;
+    if (guide != null && !_pulse.isAnimating) {
+      _pulse.repeat(reverse: true);
+    } else if (guide == null && _pulse.isAnimating) {
+      _pulse.stop();
+    }
     return LessonScaffold(
       subject: 'chemistry',
       title: lv.title,
@@ -110,7 +141,7 @@ class _FragmentWordsPageState extends State<FragmentWordsPage> {
             const SizedBox(height: 8),
             for (final t in lv.targets) _targetRow(t, cur),
             const SizedBox(height: 12),
-            if (_done.isEmpty && _picked.isEmpty && !_finished)
+            if (guide != null)
               const Text(
                 '👆 先点一个碎片试试',
                 key: Key('fw-finger'),
@@ -123,7 +154,7 @@ class _FragmentWordsPageState extends State<FragmentWordsPage> {
               runSpacing: 8,
               children: [
                 for (var i = 0; i < _pool.length; i++)
-                  if (!_picked.contains(i)) _fragment(i),
+                  if (!_picked.contains(i)) _glow(i, i == guide, _fragment(i)),
               ],
             ),
             if (_note != null)
@@ -165,6 +196,31 @@ class _FragmentWordsPageState extends State<FragmentWordsPage> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _glow(int i, bool on, Widget child) {
+    if (!on) return child;
+    return AnimatedBuilder(
+      key: const Key('fw-glow'),
+      animation: _pulse,
+      builder: (_, c) => Container(
+        padding: const EdgeInsets.all(3),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: LxColors.brandAccent.withValues(
+                alpha: 0.35 + 0.4 * _pulse.value,
+              ),
+              blurRadius: 6 + 10 * _pulse.value,
+              spreadRadius: 2 + 3 * _pulse.value,
+            ),
+          ],
+        ),
+        child: c,
+      ),
+      child: child,
     );
   }
 
