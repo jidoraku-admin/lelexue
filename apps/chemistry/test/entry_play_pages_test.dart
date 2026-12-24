@@ -63,6 +63,9 @@ void main() {
       ('u04.l1', 'chem-lesson-u04.l1-spot-U4-X4-1-a'),
       ('u07.a4', 'chem-lesson-u07.a4-dial-U7-X7-1-a'),
       ('u05.l1', 'chem-lesson-u05.l1-particle-particle-u05-water'),
+      // C-IN-74：u04.l1 的粒子台（k002、k003）也已在课内。
+      ('u04.l1', 'chem-lesson-u04.l1-particle-particle-u04-formula'),
+      ('u04.l1', 'chem-lesson-u04.l1-particle-particle-u04-water-ratio'),
     ]) {
       await findInEntry(tester, find.byKey(Key('chem-lesson-$lesson')));
       await findInEntry(tester, find.byKey(Key(key)));
