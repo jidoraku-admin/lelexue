@@ -4,6 +4,7 @@ library widgets;
 
 export 'answer_feedback.dart';
 export 'badge_wall.dart';
+export 'balance_scale.dart';
 export 'coin_counter.dart';
 export 'drag_build_view.dart';
 export 'game_submit_button.dart';
