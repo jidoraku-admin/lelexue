@@ -1081,6 +1081,15 @@ final Map<String, Widget Function()> _pageRegistry = {
     't2_light',
     (c, f) => T2LightPathPage(check: c, onCheckPassed: f),
   ),
+  // PH-IN-73：第四章第 2、3 课的练直接落在光路台对应场景（反射→转镜引光，平面镜→摆蜡烛对准像）。
+  't2_light_reflect': () => _CheckedGame(
+    't2_light',
+    (c, f) => T2LightPathPage(check: c, onCheckPassed: f, sceneId: 'r1'),
+  ),
+  't2_light_mirror': () => _CheckedGame(
+    't2_light',
+    (c, f) => T2LightPathPage(check: c, onCheckPassed: f, sceneId: 'm1'),
+  ),
   't2_camera_studio': () => _CheckedGame(
     'camera_studio',
     (c, f) => CameraStudioPage(check: c, onCheckPassed: f),
