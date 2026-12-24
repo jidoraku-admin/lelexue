@@ -1,6 +1,6 @@
 // 学习关数据（MA-46-b，按 MA-RV-79 定稿第 2 节）：解析 assets/pep/g3a/learn/unitNN.json。
 import 'dart:convert';
-import 'dart:math';
+import 'package:shared/question/choice_shuffle.dart';
 
 class LearnCheck {
   const LearnCheck({
@@ -55,16 +55,14 @@ class LearnLesson {
   if (answer < 0 || answer >= options.length || options.length < 2) {
     return (options: options, answer: answer);
   }
-  var seed = 29;
-  for (final c in stem.codeUnits) {
-    seed = (seed * 31 + c) & 0x7fffffff;
-  }
-  final idx = List<int>.generate(options.length, (i) => i)
-    ..shuffle(Random(seed));
-  return (
-    options: [for (final i in idx) options[i]],
-    answer: idx.indexOf(answer),
+  if (options.length > 6) return (options: options, answer: answer);
+  // MA-93：改用共通 shuffleChoiceOptions（Web 与 VM 序列一致）。
+  final r = shuffleChoiceOptions(
+    questionId: stem,
+    options: options,
+    answerIndexes: [answer],
   );
+  return (options: r.options, answer: r.answerIndex);
 }
 
 /// 解析一个单元的学习数据，按 lessonId 索引；损坏时返回空表（该课隐藏「学」）。

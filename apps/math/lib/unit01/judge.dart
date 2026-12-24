@@ -1,6 +1,6 @@
 // 第 1 单元「观察物体」的判题（学科适配层，#3）。
 // 不依赖共通 game kit（0010 第 6 条：框架验证前其他学科不采用），不计分。
-import 'dart:math' show Random;
+import 'package:shared/question/choice_shuffle.dart';
 
 export '../catalog/kp_id.dart'
     show isValidKnowledgePointId, knowledgePointIdPattern;
@@ -71,9 +71,16 @@ bool judgeChoice(Unit01Item item, String choice) {
 /// 按数据顺序显示时「总点第一个」即可全对）。按题干做确定性打乱：
 /// 同一道题每次顺序相同，便于复现；不同题答案位置分散。
 List<String> displayOptions(Unit01Item item) {
-  var seed = 17;
-  for (final c in item.prompt.codeUnits) {
-    seed = (seed * 31 + c) & 0x7fffffff;
+  final answerIndex = item.options.indexOf(item.answer);
+  if (item.options.length < 2 ||
+      item.options.length > 6 ||
+      answerIndex < 0) {
+    return item.options.toList();
   }
-  return item.options.toList()..shuffle(Random(seed));
+  // MA-93：改用共通 shuffleChoiceOptions（Web 与 VM 序列一致）。
+  return shuffleChoiceOptions(
+    questionId: item.prompt,
+    options: item.options,
+    answerIndexes: [answerIndex],
+  ).options;
 }
