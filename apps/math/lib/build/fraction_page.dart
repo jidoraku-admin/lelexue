@@ -1,6 +1,8 @@
 // 第 6 单元 B5「分块拼分数」练习页（MA-13，#3）。
 // 放置、撤回、判定由共通 DragBuildView 完成；数学只负责题干、反馈文案与掌握度（只记第一次提交）。
 // 无倒计时、无扣分；答错只说多了或少了，不显示正确份数。
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
@@ -10,6 +12,51 @@ import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'build_button_theme.dart';
 import 'fraction_judge.dart';
+
+/// 把一个整体平均分成 [parts] 份的圆饼，已摆出的 [filled] 份涂色（格数与题目分母一致，不写分数）。
+class FractionPie extends StatelessWidget {
+  const FractionPie({super.key, required this.parts, required this.filled});
+  final int parts;
+  final int filled;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 140,
+    height: 140,
+    child: CustomPaint(
+      key: const Key('fraction-pie'),
+      painter: FractionPiePainter(parts, filled),
+    ),
+  );
+}
+
+class FractionPiePainter extends CustomPainter {
+  FractionPiePainter(this.parts, this.filled);
+  final int parts;
+  final int filled;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide / 2 - 4;
+    final rect = Rect.fromCircle(center: c, radius: r);
+    final sweep = 2 * math.pi / parts;
+    final fill = Paint()..color = const Color(0xFFFFB74D);
+    final line = Paint()
+      ..color = const Color(0xFF37474F)
+      ..strokeWidth = 2
+      ..style = PaintingStyle.stroke;
+    for (var i = 0; i < parts; i++) {
+      final a = -math.pi / 2 + i * sweep;
+      if (i < filled) canvas.drawArc(rect, a, sweep, true, fill);
+      canvas.drawArc(rect, a, sweep, true, line);
+    }
+  }
+
+  @override
+  bool shouldRepaint(FractionPiePainter old) =>
+      old.parts != parts || old.filled != filled;
+}
 
 // —— 适配共通 DragBuild：数据与判定规则在 fraction_judge.dart，此处只做拖拽配置与反馈文案 ——
 const String fractionKind = 'slice';
@@ -158,7 +205,7 @@ class _FractionPracticePageState extends State<FractionPracticePage> {
     if (_index >= widget.items.length) {
       return Center(
         child: Text(
-          '份块练习完成！本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
+          '分块练习完成！本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
           key: const Key('fraction-summary'),
         ),
       );
@@ -180,11 +227,20 @@ class _FractionPracticePageState extends State<FractionPracticePage> {
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 12),
-          BuildButtonTheme(
-            child: DragBuildView(
-              key: ValueKey(item.id),
-              engine: _engine,
-              submitLabel: '检查',
+          FractionPie(parts: item.parts, filled: _engine.placements.length),
+          const SizedBox(height: 8),
+          Listener(
+            // 放块、撤回、清空都以抬手结束，抬手后刷新上方圆饼。
+            onPointerUp: (_) =>
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) setState(() {});
+                }),
+            child: BuildButtonTheme(
+              child: DragBuildView(
+                key: ValueKey(item.id),
+                engine: _engine,
+                submitLabel: '检查',
+              ),
             ),
           ),
           if (_feedback != null) ...[

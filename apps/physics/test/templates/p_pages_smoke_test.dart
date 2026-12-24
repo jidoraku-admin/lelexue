@@ -17,30 +17,38 @@ void main() {
 
   void expectNotBlank(WidgetTester t) {
     expect(t.takeException(), isNull);
-    final texts = t.widgetList<Text>(find.byType(Text)).where(
-        (w) => (w.data ?? w.textSpan?.toPlainText() ?? '').trim().isNotEmpty);
+    final texts = t
+        .widgetList<Text>(find.byType(Text))
+        .where(
+          (w) => (w.data ?? w.textSpan?.toPlainText() ?? '').trim().isNotEmpty,
+        );
     expect(texts, isNotEmpty, reason: '整屏没有任何文字');
     expect(
-      find.byWidgetPredicate((w) =>
-          w is ButtonStyleButton ||
-          w is TextField ||
-          w is InkWell ||
-          w is GestureDetector),
+      find.byWidgetPredicate(
+        (w) =>
+            w is ButtonStyleButton ||
+            w is TextField ||
+            w is InkWell ||
+            w is GestureDetector,
+      ),
       findsWidgets,
       reason: '没有可操作控件',
     );
   }
 
-  final choiceAssets = Directory('assets/pep/g8a/data')
-      .listSync()
-      .whereType<File>()
-      .map((f) => f.path)
-      .where((p) => !p.contains('sublimation')) // 升华页类型不同，另有页面测试
-      .where((p) => RegExp(
-              r'(ch0\d-[a-z-]*(concept|application)|ch01_application)\.json$')
-          .hasMatch(p))
-      .toList()
-    ..sort();
+  final choiceAssets =
+      Directory('assets/pep/g8a/data')
+          .listSync()
+          .whereType<File>()
+          .map((f) => f.path)
+          .where((p) => !p.contains('sublimation')) // 升华页类型不同，另有页面测试
+          .where(
+            (p) => RegExp(
+              r'(ch0\d-[a-z-]*(concept|application)|ch01_application)\.json$',
+            ).hasMatch(p),
+          )
+          .toList()
+        ..sort();
 
   final pages = <String, Widget Function()>{
     'P2 速度页': () =>
@@ -51,10 +59,9 @@ void main() {
         P4FramePage(questions: p4FrameQuestions, source: p4PageSource),
     for (final path in choiceAssets)
       '选择关卡 $path': () => ChoiceLevelPage(
-            lampTexts: testLampTexts,
-            level:
-                ChoiceLevelLoader().parseLevel(File(path).readAsStringSync()),
-          ),
+        lampTexts: testLampTexts,
+        level: ChoiceLevelLoader().parseLevel(File(path).readAsStringSync()),
+      ),
   };
 
   for (final p in pages.entries) {
@@ -73,20 +80,28 @@ void main() {
     testWidgets('P2 速度页 @${s.key} 玩到结算页', (t) async {
       await t.binding.setSurfaceSize(s.value);
       addTearDown(() => t.binding.setSurfaceSize(null));
-      await t.pumpWidget(MaterialApp(
-        home: P2SpeedPage(questions: p2SpeedQuestions, texts: ch01.p2Texts),
-      ));
+      await t.pumpWidget(
+        MaterialApp(
+          home: P2SpeedPage(questions: p2SpeedQuestions, texts: ch01.p2Texts),
+        ),
+      );
       final total = p2SpeedQuestions.length;
       for (var i = 0; i < total; i++) {
-        await t.enterText(find.byKey(const Key('p2-answer')),
-            '${p2SpeedQuestions[i].trueSpeedMps.toStringAsPrecision(6)} m/s');
+        await t.ensureVisible(find.byKey(const Key('p2-measure-dist')));
+        await t.tap(find.byKey(const Key('p2-measure-dist')));
+        await t.ensureVisible(find.byKey(const Key('p2-measure-time')));
+        await t.tap(find.byKey(const Key('p2-measure-time')));
+        await t.pump();
+        await t.enterText(
+          find.byKey(const Key('p2-answer')),
+          '${p2SpeedQuestions[i].trueSpeedMps.toStringAsPrecision(6)} m/s',
+        );
         await t.tap(find.text('确认'));
         await t.pump();
         await t.tap(find.text('下一题'));
         await t.pump();
       }
-      expect(find.textContaining('本关结束：答对 $total / $total'),
-          findsOneWidget);
+      expect(find.textContaining('本关结束：答对 $total / $total'), findsOneWidget);
       expect(t.takeException(), isNull);
     });
   }

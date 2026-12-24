@@ -21,6 +21,29 @@ Widget _app(List<ChooseQuestion> qs, void Function(bool, int, int)? done) =>
     );
 
 void main() {
+  testWidgets('答对答错都有文字反馈，选中项有状态', (tester) async {
+    await tester.pumpWidget(_app([_q('1'), _q('2', answer: 2)], null));
+    await tester.tap(find.byKey(const Key('rec-option-0')));
+    await tester.pump();
+    expect(find.text('答对了！'), findsOneWidget);
+    expect(
+      tester.widget<ChoiceTile>(find.byKey(const Key('rec-option-0'))).state,
+      ChoiceState.correct,
+    );
+    await tester.pump(
+      const Duration(milliseconds: RecognizeRound.correctGlowMs + 10),
+    );
+    expect(find.byKey(const Key('rec-feedback')), findsNothing);
+    await tester.tap(find.byKey(const Key('rec-option-1')));
+    await tester.pump();
+    expect(find.text('答错了，正确答案是 pen'), findsOneWidget);
+    expect(
+      tester.widget<ChoiceTile>(find.byKey(const Key('rec-option-1'))).state,
+      ChoiceState.selected,
+    );
+    await tester.pump(const Duration(milliseconds: 2000));
+  });
+
   testWidgets('答对：锁定选项，渐亮后进入下一题', (tester) async {
     await tester.pumpWidget(_app([_q('1'), _q('2')], null));
     await tester.tap(find.byKey(const Key('rec-option-0')));
