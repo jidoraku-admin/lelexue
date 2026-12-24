@@ -9,6 +9,7 @@ import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import 'feedback_entry.dart';
 
+import 'physics_settlement.dart';
 import 'ch04_mirror_image_observation.dart';
 import 'ch04_mirror_image_observation_page.dart';
 
@@ -37,6 +38,7 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
   bool _inQuiz = false;
   int _q = 0;
   int _correct = 0;
+  final List<bool> _results = [];
   int? _picked;
 
   @override
@@ -130,15 +132,23 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
           kind: FeedbackTargetKind.game,
           unit: 'u4',
         ),
-        body: Center(
-          child: Text(
-            d.text('result', {
-              'correct': _correct,
-              'total': d.questions.length,
-              'stars': stars,
-            }),
-            key: const Key('mirror-series-result'),
-          ),
+        body: PhysicsSettlement(
+          key: const Key('mirror-series-result'),
+          results: _results,
+          summaryLine: d.text('result', {
+            'correct': _correct,
+            'total': d.questions.length,
+            'stars': stars,
+          }),
+          learned: [
+            for (final q in d.questions)
+              SettlementLearnedItem(
+                title: q.q,
+                explanation: q.options[q.answer],
+              ),
+          ],
+          onNext: () => Navigator.of(context).maybePop(),
+          onBackToLesson: () => Navigator.of(context).maybePop(),
         ),
       );
     }
@@ -169,6 +179,7 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
                   : () => setState(() {
                       _picked = i;
                       if (q.isCorrect(i)) _correct++;
+                      _results.add(q.isCorrect(i));
                     }),
               label: '${String.fromCharCode(65 + i)}：$o',
             ),

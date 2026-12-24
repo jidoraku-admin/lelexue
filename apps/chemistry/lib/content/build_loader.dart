@@ -36,6 +36,10 @@ class BuildQuestion {
   final String knowledgePointId;
   final int level;
   final String title;
+
+  /// 展示用标题：去掉开头的内部编号（如 B2-1）；title 本身仍作键与举报目标。
+  String get displayTitle =>
+      title.replaceFirst(RegExp(r'^[A-Z]+\d+(-\d+)*\s+'), '');
   final String safety;
   final List<DragSlot> slots;
   final List<DragPart> parts;

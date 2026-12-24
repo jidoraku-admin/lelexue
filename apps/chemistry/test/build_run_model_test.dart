@@ -33,6 +33,14 @@ void main() {
     expect(runs.keys.toSet(), builds.map(buildRunKey).toSet());
   });
 
+  test('展示标题不含内部编号，title 仍保留编号作键', () {
+    for (final b in builds) {
+      expect(b.displayTitle, isNot(matches(RegExp(r'^[A-Z]+\d+-\d+'))));
+      expect(b.title, startsWith(buildRunKey(b)));
+    }
+    expect(q('B2-1').displayTitle, '排水法收集氧气的装配');
+  });
+
   test('每条 failReason 的槽位、错误部件都真实存在且不是正解；场景都在库中', () {
     for (final b in builds) {
       final spec = runs[buildRunKey(b)]!;

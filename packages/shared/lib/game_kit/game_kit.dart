@@ -169,6 +169,7 @@ class DragSlot {
     this.h,
     this.row,
     this.col,
+    this.label,
   });
 
   final String id;
@@ -179,6 +180,9 @@ class DragSlot {
   final double? h;
   final int? row;
   final int? col;
+
+  /// 空槽时显示的槽名（可选）。
+  final String? label;
 }
 
 /// 可拖动的部件。框架不读取 [label] 的含义。

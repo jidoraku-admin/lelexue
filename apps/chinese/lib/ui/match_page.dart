@@ -54,11 +54,11 @@ class _MatchPageState extends State<MatchPage> {
   bool _wrongNow = false;
   final _streak = Streak();
 
-  /// 配错过的字，用于结算页「一次配对」题数。
-  final _missed = <Object>{};
-
   /// CH-66-b A2：刚配错的字，翻出讲解卡（字与正确拼音），点「继续」收起。
   (GameItem, GameItem)? _explain;
+
+  /// 配错过的字（按 id），用于结算页的「一次配对」数。
+  final _missed = <String>{};
 
   MatchSession _newSession() =>
       MatchSession(widget.config, rightOrder: widget.rightOrder);
@@ -138,7 +138,7 @@ class _MatchPageState extends State<MatchPage> {
           _feedback = _hintIdle;
         }),
       );
-    } else if (_feedback != _hintIdle && !_session.isComplete) {
+    } else if (_feedback != _hintIdle) {
       sheet = FeedbackSheet.correct(
         key: const ValueKey('match-feedback-sheet'),
         message: _feedback,
@@ -191,7 +191,6 @@ class _MatchPageState extends State<MatchPage> {
                     key: const ValueKey('session-result'),
                     firstTryCorrect: left.length - _missed.length,
                     total: left.length,
-                    rewardText: _streak.summary(left.length),
                     onReplay: _restart,
                     onBackToLesson:
                         widget.onExit ??

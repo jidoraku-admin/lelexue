@@ -297,6 +297,14 @@ class _U1MatchPageState extends State<U1MatchPage> {
       total: _totalAttempts,
       learnedCount: _newMasteryCount,
       guideLine: guideClearedLine,
+      learned: [
+        for (final r in _rounds)
+          for (var i = 0; i < r.instruments.length; i++)
+            SettlementLearnedItem(
+              title: r.instruments[i],
+              explanation: r.explanations[i],
+            ),
+      ],
     );
   }
 }

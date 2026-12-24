@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/ui/word_drag_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show DragBuildView;
+import 'package:shared/widgets/widgets.dart' show DragBuildView, Mascot;
 
 /// EN-T-325：词卡拖拼冒烟——390、1280 宽能打开、不空白，
 /// 按正确字母把块放进槽位，逐词拼对，玩到结算页并显示结果。
@@ -51,6 +51,10 @@ void main() {
       expect(tester.takeException(), isNull, reason: '$width');
       expect(result, findsOneWidget, reason: '$width 没有到结算页');
       expect(find.text('再来一组'), findsOneWidget, reason: '$width');
+      expect(find.byType(Mascot), findsOneWidget, reason: '$width 没有乐乐');
+      expect(find.byIcon(Icons.star_rounded), findsWidgets, reason: '$width');
+      expect(find.text('回到课'), findsOneWidget, reason: '$width');
+      expect(find.text('这一局学到了什么'), findsOneWidget, reason: '$width');
     }
   });
 }

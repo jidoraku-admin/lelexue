@@ -7,6 +7,7 @@ import 'package:lelexue_physics/ch04_straight_light_observation_page.dart';
 import 'package:lelexue_physics/ch04_straight_light_series_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'support/settlement_expect.dart';
 
 void main() {
   final scenarios = parseLightScenarios(
@@ -107,6 +108,7 @@ void main() {
       await tester.pump();
     }
     expect(find.text('答对 5 / 5 题，获得 1★'), findsOneWidget);
+    expectSettlementShown();
   });
 
   testWidgets('读取失败时显示非空失败提示', (tester) async {
