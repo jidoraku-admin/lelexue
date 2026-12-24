@@ -1,0 +1,43 @@
+{
+  "levels": [
+    {
+      "id": "tm-u03-1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k001",
+      "level": 1,
+      "title": "三合一消除：元素名、符号、图（第一关）",
+      "explain": "每种元素都有自己的名称和符号，符号用一个或两个字母表示。",
+      "groups": [
+        {"id": "h", "name": "氢", "symbol": "H", "picture": "🎈", "reason": "氢元素的符号是 H，氢气比空气轻，能把气球托起来。"},
+        {"id": "o", "name": "氧", "symbol": "O", "picture": "🫁", "reason": "氧元素的符号是 O，呼吸需要氧气。"},
+        {"id": "c", "name": "碳", "symbol": "C", "picture": "✏️", "reason": "碳元素的符号是 C，铅笔芯的石墨由碳组成。"}
+      ]
+    },
+    {
+      "id": "tm-u03-2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k001",
+      "level": 1,
+      "title": "三合一消除：元素名、符号、图（第二关）",
+      "explain": "符号第一个字母大写，第二个字母小写，如 Fe、Ca。",
+      "groups": [
+        {"id": "fe", "name": "铁", "symbol": "Fe", "picture": "🔩", "reason": "铁元素的符号是 Fe，螺丝、铁钉主要由铁组成。"},
+        {"id": "ca", "name": "钙", "symbol": "Ca", "picture": "🥛", "reason": "钙元素的符号是 Ca，牛奶、骨骼里都含钙。"},
+        {"id": "mg", "name": "镁", "symbol": "Mg", "picture": "🎆", "reason": "镁元素的符号是 Mg，镁条燃烧发出耀眼白光。"},
+        {"id": "cu", "name": "铜", "symbol": "Cu", "picture": "🪙", "reason": "铜元素的符号是 Cu，硬币和电线常用铜。"}
+      ]
+    },
+    {
+      "id": "tm-u03-3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k001",
+      "level": 1,
+      "title": "三合一消除：元素名、符号、图（第三关）",
+      "explain": "有的元素符号来自拉丁名，如钠 Na、钾 K，要多看几次记住。",
+      "groups": [
+        {"id": "n", "name": "氮", "symbol": "N", "picture": "🌬️", "reason": "氮元素的符号是 N，空气中约五分之四是氮气。"},
+        {"id": "s", "name": "硫", "symbol": "S", "picture": "🌋", "reason": "硫元素的符号是 S，火山口常见黄色的硫。"},
+        {"id": "na", "name": "钠", "symbol": "Na", "picture": "🧂", "reason": "钠元素的符号是 Na，食盐里含钠元素。"},
+        {"id": "al", "name": "铝", "symbol": "Al", "picture": "🥫", "reason": "铝元素的符号是 Al，易拉罐用铝制成。"},
+        {"id": "k", "name": "钾", "symbol": "K", "picture": "🍌", "reason": "钾元素的符号是 K，香蕉含较多钾。"}
+      ]
+    }
+  ]
+}
