@@ -304,6 +304,57 @@ void main() {
       expect(tracker.totalAttempts, 1);
       expect(find.byKey(const Key('net-hint')), findsOneWidget);
     });
+    testWidgets('放置说明写明点片再点盒面；选中后空盒面亮起', (t) async {
+      final it = _foldable();
+      await _pump(t, [it]);
+      expect(find.byKey(const Key('net-howto')), findsOneWidget);
+      final p = it.faces.keys.firstWhere((k) => k != it.fixedPiece);
+      await _tapKey(t, 'net-piece-$p');
+      expect(
+        t.widget<Text>(find.byKey(const Key('net-howto'))).data,
+        contains('已选中'),
+      );
+    });
+    testWidgets('折对时播折叠动画并出现折好的盒子', (t) async {
+      final it = _foldable();
+      await _pump(t, [it]);
+      await _place(t, it, it.faces);
+      await _tapKey(t, 'net-fold');
+      await t.pump(const Duration(milliseconds: 500));
+      expect(
+        find.byKey(
+          Key(
+            'net-folding-${it.faces.keys.firstWhere((k) => k != it.fixedPiece)}',
+          ),
+        ),
+        findsOneWidget,
+      );
+      await t.pump(const Duration(seconds: 2));
+      expect(find.byKey(const Key('net-folded-box')), findsOneWidget);
+    });
+    testWidgets('互换两片：图上标出放错的片、重叠的两个面', (t) async {
+      final it = _foldable();
+      await _pump(t, [it]);
+      final ids = it.faces.keys.where((k) => k != it.fixedPiece).toList();
+      final a = ids[0], b = ids[1];
+      final swapped = {...it.faces, a: it.faces[b]!, b: it.faces[a]!};
+      final r = judgeNet(it, {for (final k in ids) k: swapped[k]!});
+      if (r.correct) return; // 对称互换视为等价
+      await _place(t, it, swapped);
+      await _tapKey(t, 'net-fold');
+      expect(find.byKey(Key('net-wrong-$a')), findsOneWidget);
+      expect(find.textContaining('折起来会叠在一起'), findsWidgets);
+    });
+    testWidgets('漏放：标出缺的面', (t) async {
+      final it = _foldable();
+      await _pump(t, [it]);
+      final missing = it.faces.entries.firstWhere(
+        (e) => e.key != it.fixedPiece,
+      );
+      await _place(t, it, {...it.faces}..remove(missing.key));
+      await _tapKey(t, 'net-fold');
+      expect(find.byKey(Key('net-missing-${missing.value}')), findsOneWidget);
+    });
     testWidgets('点已放的盒面可取回；再放别处', (t) async {
       final it = _foldable();
       await _pump(t, [it]);
