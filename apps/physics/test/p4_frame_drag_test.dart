@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/p4_frame_drag_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'support/settlement_expect.dart';
 
 // PH-IN-73：P4 选择参照物换成拖小旗操作玩法。
 final String _src = File(
@@ -41,7 +42,8 @@ void main() {
       await tester.tap(find.byKey(const Key('p4d-next')));
       await tester.pump();
     }
-    expect(find.byKey(const Key('settlement')), findsOneWidget);
+    expect(find.textContaining('已通关'), findsOneWidget);
+    expectSettlementShown();
   });
 
   testWidgets('拖小旗到物体上同样生效', (tester) async {
@@ -68,6 +70,6 @@ void main() {
       await tester.tap(find.byKey(const Key('p4d-next')));
       await tester.pump();
     }
-    expect(find.byKey(const Key('settlement')), findsOneWidget);
+    expect(find.textContaining('未通关'), findsOneWidget);
   });
 }

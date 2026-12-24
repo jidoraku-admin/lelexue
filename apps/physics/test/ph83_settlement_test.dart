@@ -1,6 +1,6 @@
 // PH-IN-83：物理玩法过关页走到结算页，能看到乐乐、星级、回到课，学到的内容可点开。
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/mastery/physics_settlement.dart';
+import 'package:lelexue_physics/physics_settlement.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -10,12 +10,12 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: physicsSettlement(
+          body: PhysicsSettlement(
             results: const [true, false],
             learned: const [
               SettlementLearnedItem(title: '转镜子引光', explanation: '反射角等于入射角'),
             ],
-            onBack: () => back++,
+            onBackToLesson: () => back++,
           ),
         ),
       ),

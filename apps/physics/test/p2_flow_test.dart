@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/core/speed_answer.dart';
 import 'package:lelexue_physics/p2_speed_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'support/settlement_expect.dart';
 
 import 'support/ch01_fixture.dart';
 
@@ -120,8 +121,9 @@ void main() {
       await tester.tap(find.text('下一题'));
       await tester.pump();
     }
-    expect(find.textContaining('答对 $total / $total'), findsOneWidget);
-    expect(find.byKey(const Key('settlement')), findsOneWidget);
+    expect(find.textContaining('本关结束：答对 $total / $total'), findsOneWidget);
+    expectSettlementShown();
+    expect(find.textContaining('已通关'), findsOneWidget);
   });
 
   testWidgets('单位反馈：缺单位、非速度单位', (tester) async {
@@ -159,7 +161,7 @@ void main() {
       await tester.tap(find.text('下一题'));
       await tester.pump();
     }
-    expect(find.textContaining('答对 0 / $total'), findsOneWidget);
-    expect(find.byKey(const Key('settlement')), findsOneWidget);
+    expect(find.textContaining('本关结束：答对 0 / $total'), findsOneWidget);
+    expect(find.textContaining('未通关'), findsOneWidget);
   });
 }

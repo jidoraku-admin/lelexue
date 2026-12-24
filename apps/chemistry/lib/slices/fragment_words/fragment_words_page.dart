@@ -4,6 +4,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/fragment_words_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../chem_settlement.dart';
 import '../report_entry.dart';
 
 /// C-IN-83 碎片拼词：上方列出目标，下方散着碎片，按顺序点碎片拼出，拼对划掉一个。
@@ -34,6 +35,7 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
   final List<int> _picked = []; // 碎片池下标
   final Set<String> _done = {};
   final Set<String> _scored = {};
+  final Set<String> _firstTry = {};
   String? _current;
   String? _note;
 
@@ -81,7 +83,10 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
       final v = judgeFragments(t, [for (final k in _picked) _pool[k]]);
       if (v == FragmentVerdict.incomplete) return;
       if (v == FragmentVerdict.correct) {
-        if (_scored.add(t.id)) _record(true, t.id);
+        if (_scored.add(t.id)) {
+          _firstTry.add(t.id);
+          _record(true, t.id);
+        }
         _done.add(t.id);
         _note = null;
         _current = null;
@@ -113,6 +118,24 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
       _pulse.repeat(reverse: true);
     } else if (guide == null && _pulse.isAnimating) {
       _pulse.stop();
+    }
+    if (_finished) {
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: lv.title,
+        report: ChemReportButton(targetId: lv.title),
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: ChemSettlement(
+          firstTryCorrect: _firstTry.length,
+          total: lv.targets.length,
+          learned: [
+            SettlementLearnedItem(title: '这一关拼词', explanation: lv.explain),
+            for (final t in lv.targets)
+              SettlementLearnedItem(title: t.text, explanation: t.learn),
+          ],
+        ),
+      );
     }
     return LessonScaffold(
       subject: 'chemistry',
@@ -166,14 +189,6 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
                   style: const TextStyle(color: LxColors.text),
                 ),
               ),
-            if (_finished) ...[
-              const SizedBox(height: 12),
-              FeedbackSheet.correct(message: '全部拼好。${lv.explain}'),
-              const SizedBox(height: 8),
-              _learned(lv),
-              const SizedBox(height: 8),
-              const RestHintBar(message: '这一关完成了，休息一下再继续吧，进度已保存。'),
-            ],
           ],
         ),
       ),
@@ -278,31 +293,5 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
         ),
       ),
     ),
-  );
-
-  /// 过关页：这一局学到的内容，点开看解释。
-  Widget _learned(FragmentLevel lv) => Column(
-    key: const Key('fw-learned'),
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const Text(
-        '这一局学到：',
-        style: TextStyle(color: LxColors.text, fontWeight: FontWeight.bold),
-      ),
-      for (final t in lv.targets)
-        ExpansionTile(
-          key: Key('fw-learn-${t.id}'),
-          title: Text(t.text, style: const TextStyle(color: LxColors.text)),
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(8),
-              child: Text(
-                t.learn,
-                style: const TextStyle(color: LxColors.text),
-              ),
-            ),
-          ],
-        ),
-    ],
   );
 }

@@ -33,6 +33,7 @@ class BuildButtonTheme extends StatelessWidget {
             disabledForegroundColor: LxColors.text,
             minimumSize: const Size(48, 48),
             textStyle: const TextStyle(
+              fontFamily: LxTheme.fontFamily,
               fontSize: 20,
               fontWeight: FontWeight.w800,
               color: kBuildButtonFg,
@@ -44,6 +45,7 @@ class BuildButtonTheme extends StatelessWidget {
             foregroundColor: LxColors.text,
             disabledForegroundColor: const Color(0xFF6B7280),
             textStyle: const TextStyle(
+              fontFamily: LxTheme.fontFamily,
               fontSize: 18,
               fontWeight: FontWeight.w700,
             ),

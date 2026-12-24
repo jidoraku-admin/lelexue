@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/lesson_play_probe.dart';
 import '../data/progress_store.dart';
 import '../data/question_type_bank.dart';
 import '../data/speech_player.dart';
@@ -55,7 +56,9 @@ class _Loaded {
     this.banks, [
     this.scripts = const {},
     this.play = const {},
+    this.unavailable = const {},
   ]);
+  final Set<String> unavailable;
   final Map<int, LessonScript> scripts;
   final Map<int, List<String>> play;
   final Map<String, String> banks;
@@ -87,7 +90,18 @@ class _LessonListPageState extends State<LessonListPage> {
         await englishBundle.loadString('assets/data/lesson_play.json'),
       );
     } catch (_) {}
-    return _Loaded(unit, await store.load(), store, banks, scripts, play);
+    final unavailable = await unavailableLessonGames(widget.assetPath, [
+      for (final ids in play.values) ...ids,
+    ]);
+    return _Loaded(
+      unit,
+      await store.load(),
+      store,
+      banks,
+      scripts,
+      play,
+      unavailable,
+    );
   }
 
   void _reload() {
@@ -469,13 +483,17 @@ class _LessonListPageState extends State<LessonListPage> {
             LxButton.subject(
               'english',
               key: ValueKey<String>('play-${lesson.number}-${g.key}'),
-              label: '玩 · ${g.value.title}',
+              label: d.unavailable.contains(g.key)
+                  ? '${g.value.title} · 敬请期待'
+                  : '玩 · ${g.value.title}',
               expand: false,
-              onPressed: () => Navigator.of(context).push<void>(
-                MaterialPageRoute(
-                  builder: (_) => g.value.build(widget.assetPath),
-                ),
-              ),
+              onPressed: d.unavailable.contains(g.key)
+                  ? null
+                  : () => Navigator.of(context).push<void>(
+                      MaterialPageRoute(
+                        builder: (_) => g.value.build(widget.assetPath),
+                      ),
+                    ),
             ),
         ],
       ),

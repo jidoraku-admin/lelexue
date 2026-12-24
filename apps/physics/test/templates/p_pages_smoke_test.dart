@@ -101,7 +101,7 @@ void main() {
         await t.tap(find.text('下一题'));
         await t.pump();
       }
-      expect(find.textContaining('答对 $total / $total'), findsOneWidget);
+      expect(find.textContaining('本关结束：答对 $total / $total'), findsOneWidget);
       expect(t.takeException(), isNull);
     });
   }

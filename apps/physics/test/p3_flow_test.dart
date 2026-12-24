@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/core/uniform_motion.dart';
 import 'package:lelexue_physics/p3_uniform_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'support/settlement_expect.dart';
 
 import 'support/ch01_fixture.dart';
 
@@ -110,8 +111,9 @@ void main() {
       await tester.tap(find.byKey(const Key('p3-next')));
       await tester.pump();
     }
-    expect(find.textContaining('答对 $total / $total'), findsOneWidget);
-    expect(find.byKey(const Key('settlement')), findsOneWidget);
+    expect(find.textContaining('本关结束：答对 $total / $total'), findsOneWidget);
+    expectSettlementShown();
+    expect(find.textContaining('已通关'), findsOneWidget);
   });
 
   testWidgets('答错：给出引导反馈，选项锁定后才可进入下一题', (tester) async {
@@ -134,7 +136,7 @@ void main() {
       await tester.tap(find.byKey(const Key('p3-next')));
       await tester.pump();
     }
-    expect(find.textContaining('答对 0 / $total'), findsOneWidget);
-    expect(find.byKey(const Key('settlement')), findsOneWidget);
+    expect(find.textContaining('本关结束：答对 0 / $total'), findsOneWidget);
+    expect(find.textContaining('未通关'), findsOneWidget);
   });
 }

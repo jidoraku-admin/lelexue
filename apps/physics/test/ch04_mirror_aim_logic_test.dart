@@ -44,4 +44,17 @@ void main() {
     expect(hitsTarget(aimLevels[0], [45]), isTrue);
     expect(hitsTarget(aimLevels[1], [30]), isTrue);
   });
+  test('第 3 关光路几何：镜 1 转到 45° 反射向上正好射到镜 2，目标在末向上', () {
+    final l = aimLevels[2];
+    expect(traceRay(l, [45, 135]).length, 2);
+    expect(hitsTarget(l, [45, 135]), isTrue);
+    // 镜 1 初始 135° 反射向下，射不到镜 2。
+    expect(traceRay(l, [135, 135]).length, 1);
+    expect(hitsTarget(l, [135, 135]), isFalse);
+    // 镜 1 对了、镜 2 不对：到了镜 2 但方向不对。
+    expect(hitsTarget(l, [45, 45]), isFalse);
+    for (final x in aimLevels) {
+      expect(solve(x), isNotNull);
+    }
+  });
 }

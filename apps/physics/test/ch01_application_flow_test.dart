@@ -72,7 +72,7 @@ void main() {
       await tester.tap(find.text('下一题'));
       await tester.pump();
     }
-    expect(find.text('本关结束：答对 $total / $total'), findsOneWidget);
+    expect(find.text('一次答对 $total / $total 题'), findsOneWidget);
   });
 
   testWidgets('答错：给出追问反馈，选项锁定后不可改答', (tester) async {
@@ -95,6 +95,6 @@ void main() {
       await tester.tap(find.text('我知道了'));
       await tester.pump();
     }
-    expect(find.text('本关结束：答对 0 / $total'), findsOneWidget);
+    expect(find.text('一次答对 0 / $total 题'), findsOneWidget);
   });
 }

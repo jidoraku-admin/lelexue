@@ -1,6 +1,9 @@
 // 第三章 物态变化 · 概念关「升华和凝华」页面（PH-305）：4 道循环排序 + 1 道选择题。
 // 排序用 S-21 SortOrderView；该题全部在位即记答对，不论第几次提交。
 import 'package:material_ui/material_ui.dart';
+
+import 'physics_settlement.dart';
+
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/widgets/sort_order_view.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -10,7 +13,6 @@ import 'feedback_entry.dart';
 
 import 'ch03_sublimation_questions.dart';
 import 'mastery/mastery_settlement.dart';
-import 'mastery/physics_settlement.dart';
 
 class Ch03SublimationPage extends StatefulWidget {
   const Ch03SublimationPage({super.key, required this.level});
@@ -156,16 +158,21 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
   }
 
   Widget _summary() {
-    return physicsSettlement(
+    return PhysicsSettlement(
       key: const Key('ch3s5-settlement'),
       results: _results,
-      rewardText: settlementText(
+      summaryLine: settlementText(
         kind: MasteryKind.application,
         results: _results,
       ),
-      onBack: Navigator.canPop(context)
-          ? () => Navigator.of(context).pop()
-          : null,
+      learned: [
+        SettlementLearnedItem(
+          title: _level.title,
+          explanation: _level.choice.correctFeedback,
+        ),
+      ],
+      onNext: () => Navigator.of(context).maybePop(),
+      onBackToLesson: () => Navigator.of(context).maybePop(),
     );
   }
 }

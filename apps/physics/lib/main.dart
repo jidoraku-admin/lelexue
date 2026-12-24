@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
-    show LessonScaffold, LxButton, LxCard, LxColors;
+    show LessonScaffold, LxButton, LxCard, LxColors, SettlementLearnedItem;
 
 import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
@@ -15,7 +15,7 @@ import 'hub_texts.dart';
 import 'lamp/lamp_coach.dart';
 import 'lamp/lamp_state_machine.dart';
 import 'mastery/mastery_settlement.dart';
-import 'mastery/physics_settlement.dart';
+import 'physics_settlement.dart';
 import 'story/race_story.dart' show StorySegment;
 import 'story/story_chain.dart';
 import 'story/story_data.dart';
@@ -320,14 +320,24 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
         starsEarned(kind: MasteryKind.recognition, results: allResults) >= 1;
     return Stack(
       children: [
-        physicsSettlement(
+        PhysicsSettlement(
           key: const Key('settlement'),
           results: allResults,
-          rewardText: settlementText(
+          summaryLine: settlementText(
             kind: MasteryKind.recognition,
             results: allResults,
           ),
-          onBack: Navigator.canPop(context)
+          learned: [
+            SettlementLearnedItem(
+              title: '这一局练了什么',
+              explanation: settlementText(
+                kind: MasteryKind.recognition,
+                results: allResults,
+              ),
+            ),
+          ],
+          nextLabel: _t('backToObserve'),
+          onNext: Navigator.canPop(context)
               ? () => Navigator.of(context).pop(ok)
               : null,
         ),

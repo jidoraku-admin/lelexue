@@ -250,9 +250,9 @@ void main() {
     await t.pumpAndSettle();
     final items = wordTileFromUnitRecords(_unit(1).sentenceFills);
     var guard = 0;
-    while (find.byKey(const ValueKey('wt-again')).evaluate().isEmpty &&
+    while (find.text('再玩一组').evaluate().isEmpty &&
         guard++ < 200) {
-      final next = find.byKey(const ValueKey('wt-next'));
+      final next = find.text('下一组');
       if (next.evaluate().isNotEmpty) {
         await t.tap(next);
         await t.pumpAndSettle();
@@ -268,6 +268,6 @@ void main() {
       await t.tap(find.byKey(const ValueKey('wt-confirm')));
       await t.pumpAndSettle();
     }
-    expect(find.byKey(const ValueKey('wt-again')), findsOneWidget);
+    expect(find.text('再玩一组'), findsOneWidget);
   });
 }

@@ -7,6 +7,7 @@ import 'core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'physics_settlement.dart';
 import 'feedback_entry.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
@@ -17,7 +18,6 @@ import 'story/story_data.dart';
 import 'core/slice_progress.dart';
 
 import 'mastery/mastery_settlement.dart';
-import 'mastery/physics_settlement.dart';
 import 'p4_frame_questions.dart';
 
 /// P4 页面文案键。
@@ -215,20 +215,24 @@ class _P4FramePageState extends State<P4FramePage> {
   }
 
   Widget _buildSummary(P4PageData d) {
-    final passed = passesSliceLevel(
-      correct: _results.where((r) => r).length,
-      total: _results.length,
-    );
-    return physicsSettlement(
-      key: const Key('settlement'),
+    final correct = _results.where((r) => r).length;
+    final passed = passesSliceLevel(correct: correct, total: _results.length);
+    return PhysicsSettlement(
       results: _results,
-      rewardText: settlementText(
-        kind: MasteryKind.recognition,
-        results: _results,
-      ),
-      onBack: Navigator.canPop(context)
-          ? () => Navigator.of(context).pop(passed)
-          : null,
+      summaryLine:
+          '${d.text('summary', {'correct': correct, 'total': _results.length})} '
+          '${d.text(passed ? 'passed' : 'failed')}',
+      learned: [
+        SettlementLearnedItem(
+          title: '这一局练了什么',
+          explanation: settlementText(
+            kind: MasteryKind.recognition,
+            results: _results,
+          ),
+        ),
+      ],
+      nextLabel: d.text('back'),
+      onNext: () => Navigator.of(context).maybePop(passed),
     );
   }
 }

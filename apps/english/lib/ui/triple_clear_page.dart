@@ -10,6 +10,7 @@ import '../data/speech_player.dart';
 import '../domain/match_clear_round.dart' show MatchPair;
 import '../domain/triple_clear_adapter.dart';
 import '../domain/triple_clear_round.dart';
+import 'finger_hint.dart';
 import 'lx_loading_view.dart';
 import 'word_icon.dart';
 
@@ -185,15 +186,19 @@ class _TripleClearPageState extends State<TripleClearPage> {
     final pile = r.piles[p];
     if (pile.isEmpty) return const SizedBox(height: 88);
     final top = pile.last;
+    final first = r.tray.isEmpty && r.clearedGroups == 0 && p == 0;
     return Column(
       children: [
         SizedBox(
           height: 72,
-          child: _face(
-            r.cards[top],
-            key: ValueKey('triple-clear-card-$top'),
-            hinted: hint == top,
-            onTap: () => _pick(top),
+          child: FingerHint(
+            show: hint == top || first,
+            child: _face(
+              r.cards[top],
+              key: ValueKey('triple-clear-card-$top'),
+              hinted: hint == top,
+              onTap: () => _pick(top),
+            ),
           ),
         ),
         Text('${pile.length} 张', style: const TextStyle(fontSize: 12)),

@@ -262,14 +262,14 @@ void main() {
       await tester.pump();
       expect(find.text('第 1 / 2 组完成'), findsOneWidget);
       expect(done, isFalse);
-      await tester.tap(find.byKey(const ValueKey('wt-next')));
+      await tester.tap(find.text('下一组'));
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('wt-word-轻轻')));
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('wt-confirm')));
       await tester.pump();
       expect(find.text('第 2 / 2 组完成'), findsOneWidget);
-      expect(find.byKey(const ValueKey('wt-again')), findsOneWidget);
+      expect(find.text('再玩一组'), findsOneWidget);
       expect(done, isTrue);
     });
   });

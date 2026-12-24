@@ -795,6 +795,146 @@
         }
       ],
       "extraFragments": []
+    },
+    {
+      "id": "fw-u04-k007",
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "level": 1,
+      "title": "碎片拼词：化合价与化学式（化学式与物质名）",
+      "explain": "化合物中正负化合价的代数和为零，据此可写出化学式：Al 为 +3 价、O 为 −2 价时，2×(+3)+3×(−2)=0，所以是 Al₂O₃；Mg 为 +2 价、Cl 为 −1 价时，(+2)+2×(−1)=0，所以是 MgCl₂。",
+      "targets": [
+        {
+          "id": "al2o3",
+          "prompt": "氧化铝的化学式（Al 为 +3 价、O 为 −2 价）",
+          "answer": [
+            "Al",
+            "₂",
+            "O",
+            "₃"
+          ],
+          "learn": "氧化铝的化学式是 Al₂O₃：2×(+3)+3×(−2)=0。"
+        },
+        {
+          "id": "mgcl2",
+          "prompt": "氯化镁的化学式（Mg 为 +2 价、Cl 为 −1 价）",
+          "answer": [
+            "Mg",
+            "Cl",
+            "₂"
+          ],
+          "learn": "氯化镁的化学式是 MgCl₂：(+2)+2×(−1)=0。"
+        },
+        {
+          "id": "name-mgcl2",
+          "prompt": "MgCl₂ 的名称",
+          "answer": [
+            "氯",
+            "化",
+            "镁"
+          ],
+          "learn": "MgCl₂ 读作氯化镁。"
+        }
+      ],
+      "extraFragments": []
+    },
+    {
+      "id": "fw-u06-k002",
+      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "level": 1,
+      "title": "碎片拼词：木炭还原氧化铜（化学式与物质名）",
+      "explain": "木炭粉与氧化铜混合加强热，生成铜和二氧化碳，说明碳具有还原性（实验 6-2，P140）。",
+      "targets": [
+        {
+          "id": "cuo",
+          "prompt": "氧化铜的化学式",
+          "answer": [
+            "Cu",
+            "O"
+          ],
+          "learn": "氧化铜的化学式是 CuO，是实验 6-2 中的黑色粉末。"
+        },
+        {
+          "id": "name-cuo",
+          "prompt": "CuO 的名称",
+          "answer": [
+            "氧",
+            "化",
+            "铜"
+          ],
+          "learn": "CuO 读作氧化铜。"
+        },
+        {
+          "id": "cu",
+          "prompt": "铜的化学式",
+          "answer": [
+            "Cu"
+          ],
+          "learn": "铜的化学式是 Cu，实验中黑色粉末变红就是生成了铜。"
+        },
+        {
+          "id": "co2-u6k2",
+          "prompt": "二氧化碳的化学式",
+          "answer": [
+            "C",
+            "O",
+            "₂"
+          ],
+          "learn": "二氧化碳的化学式是 CO₂，使澄清石灰水变浑浊。"
+        }
+      ],
+      "extraFragments": [
+        "₃"
+      ]
+    },
+    {
+      "id": "fw-u06-k003",
+      "knowledgePointId": "chemistry.g9.v1.u06.k003",
+      "level": 1,
+      "title": "碎片拼词：碳的化学性质（化学式与物质名）",
+      "explain": "碳在氧气充足时燃烧生成二氧化碳，氧气不足时生成一氧化碳；高温下碳还能与二氧化碳反应生成一氧化碳。",
+      "targets": [
+        {
+          "id": "c-u6k3",
+          "prompt": "碳的化学式",
+          "answer": [
+            "C"
+          ],
+          "learn": "碳的化学式是 C，常温下化学性质不活泼，高温下能与氧气等反应。"
+        },
+        {
+          "id": "co2-u6k3",
+          "prompt": "碳充分燃烧生成物的化学式",
+          "answer": [
+            "C",
+            "O",
+            "₂"
+          ],
+          "learn": "氧气充足时碳燃烧生成二氧化碳，化学式是 CO₂。"
+        },
+        {
+          "id": "co-u6k3",
+          "prompt": "碳不充分燃烧生成物的化学式",
+          "answer": [
+            "C",
+            "O"
+          ],
+          "learn": "氧气不足时碳燃烧生成一氧化碳，化学式是 CO。"
+        },
+        {
+          "id": "name-co-u6k3",
+          "prompt": "CO 的名称",
+          "answer": [
+            "一",
+            "氧",
+            "化",
+            "碳"
+          ],
+          "learn": "CO 读作一氧化碳。"
+        }
+      ],
+      "extraFragments": [
+        "₃"
+      ]
     }
   ]
 }

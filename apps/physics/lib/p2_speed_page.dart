@@ -6,6 +6,9 @@ import 'package:shared/feedback/feedback.dart';
 import 'core/catalog.dart';
 
 import 'package:material_ui/material_ui.dart';
+
+import 'physics_settlement.dart';
+
 import 'package:shared/widgets/widgets.dart';
 
 import 'concept/concept_player.dart';
@@ -13,7 +16,6 @@ import 'learn/learn_sim.dart';
 import 'story/story_data.dart';
 import 'core/slice_progress.dart';
 import 'mastery/mastery_settlement.dart';
-import 'mastery/physics_settlement.dart';
 
 import 'core/speed_answer.dart';
 import 'p2_speed_questions.dart';
@@ -292,20 +294,24 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
   }
 
   Widget _buildSummary() {
-    final passed = passesSliceLevel(
-      correct: _results.where((r) => r).length,
-      total: _results.length,
-    );
-    return physicsSettlement(
-      key: const Key('settlement'),
+    final correct = _results.where((r) => r).length;
+    final passed = passesSliceLevel(correct: correct, total: _results.length);
+    return PhysicsSettlement(
       results: _results,
-      rewardText: settlementText(
-        kind: MasteryKind.application,
-        results: _results,
-      ),
-      onBack: Navigator.canPop(context)
-          ? () => Navigator.of(context).pop(passed)
-          : null,
+      summaryLine:
+          '${_t('summary', {'correct': correct, 'total': _results.length})} '
+          '${_t(passed ? 'passed' : 'failed')}',
+      learned: [
+        SettlementLearnedItem(
+          title: '这一局练了什么',
+          explanation: settlementText(
+            kind: MasteryKind.application,
+            results: _results,
+          ),
+        ),
+      ],
+      nextLabel: _t('back'),
+      onNext: () => Navigator.of(context).maybePop(passed),
     );
   }
 }
