@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/p4_frame_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'support/settlement_expect.dart';
 
 import 'support/ch01_fixture.dart';
 
@@ -76,6 +77,7 @@ void main() {
       await tester.pump();
     }
     expect(find.textContaining('本关结束：答对 $total / $total'), findsOneWidget);
+    expectSettlementShown();
     expect(find.textContaining('已通关'), findsOneWidget);
   });
 

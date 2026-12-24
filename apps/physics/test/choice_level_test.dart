@@ -140,7 +140,7 @@ void main() {
 
       await tester.tap(find.text('我知道了'));
       await tester.pump();
-      expect(find.text('本关结束：答对 0 / 1'), findsOneWidget);
+      expect(find.text('一次答对 0 / 1 题'), findsOneWidget);
     });
   });
 }

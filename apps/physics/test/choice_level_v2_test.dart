@@ -46,7 +46,7 @@ void main() {
       expect(find.text('我知道了'), findsOneWidget);
     });
 
-    testWidgets('结算页用 ResultScaffold（${size.width.toInt()} 宽）', (t) async {
+    testWidgets('结算页用统一结算页（${size.width.toInt()} 宽）', (t) async {
       t.view.physicalSize = size;
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
@@ -59,10 +59,9 @@ void main() {
       await t.pump();
       await t.tap(find.text('下一题'));
       await t.pump();
-      expect(find.byType(ResultScaffold), findsOneWidget);
-      expect(find.text('答对 1 / 1'), findsOneWidget);
-      expect(find.text('回到课列表'), findsOneWidget);
-      expect(find.text('看看成长'), findsOneWidget);
+      expect(find.byType(SettlementPanel), findsOneWidget);
+      expect(find.text('一次答对 1 / 1 题'), findsOneWidget);
+      expect(find.text('回到课'), findsOneWidget);
     });
   }
 }
