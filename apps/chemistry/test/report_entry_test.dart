@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/feedback/feedback.dart';
@@ -51,5 +53,16 @@ void main() {
     expect(c.unit, 'u2');
     expect(c.recentOps, ['pick:2']);
     expect(fake.submitted.single.wrongTarget, 'step');
+  });
+
+  test('每个带顶栏的片页与玩法页都挂了报告问题入口', () {
+    final missing = <String>[];
+    for (final f in Directory('lib/slices').listSync(recursive: true)) {
+      if (f is! File || !f.path.endsWith('.dart')) continue;
+      final src = f.readAsStringSync();
+      final hasBar = src.contains('AppBar') || src.contains('LessonScaffold');
+      if (hasBar && !src.contains('ChemReportButton')) missing.add(f.path);
+    }
+    expect(missing, isEmpty);
   });
 }

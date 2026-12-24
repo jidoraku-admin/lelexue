@@ -1,3 +1,5 @@
+import '../feedback_entry.dart';
+
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -53,7 +55,10 @@ class ExplainPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final wide = MediaQuery.of(context).size.width > 800;
     return Scaffold(
-      appBar: AppBar(title: const Text('先听讲解')),
+      appBar: AppBar(
+        title: const Text('先听讲解'),
+        actions: [englishReportButton(gameId: 'explain')],
+      ),
       body: LxContentFrame(
         maxWidth: 960,
         child: Padding(
