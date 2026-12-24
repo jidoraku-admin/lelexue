@@ -643,6 +643,26 @@
           "why": "三脚架用来在酒精灯上架放加热容器。"
         }
       ]
+    },
+    {
+      "id": "ps-u02-k004",
+      "knowledgePointId": "chemistry.g9.v1.u02.k004",
+      "level": 1,
+      "title": "倒水分类：木炭、铁丝在氧气中燃烧",
+      "explain": "木炭在氧气中燃烧发白光、放热，生成使澄清石灰水变浑浊的二氧化碳；铁丝在氧气中剧烈燃烧、火星四射，生成黑色固体，瓶底要预先放少量水或细沙。",
+      "bottles": [
+        { "id": "coal", "name": "木炭燃烧" },
+        { "id": "wire", "name": "铁丝燃烧" },
+        { "id": "note", "name": "实验注意" }
+      ],
+      "items": [
+        { "id": "white", "label": "发出白光", "bottle": "coal", "why": "木炭在氧气中燃烧发出白光并放热。" },
+        { "id": "lime", "label": "生成气体使石灰水变浑浊", "bottle": "coal", "why": "木炭燃烧生成二氧化碳，能使澄清石灰水变浑浊。" },
+        { "id": "spark", "label": "剧烈燃烧、火星四射", "bottle": "wire", "why": "铁丝在氧气中剧烈燃烧，火星四射。" },
+        { "id": "black", "label": "生成黑色固体", "bottle": "wire", "why": "铁丝燃烧生成黑色的四氧化三铁。" },
+        { "id": "sand", "label": "瓶底放少量水或细沙", "bottle": "note", "why": "防止高温熔融物溅落炸裂集气瓶。" },
+        { "id": "spiral", "label": "铁丝绕成螺旋并系火柴", "bottle": "note", "why": "增大受热面积，火柴用来引燃铁丝。" }
+      ]
     }
   ]
 }
