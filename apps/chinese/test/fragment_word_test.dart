@@ -31,6 +31,22 @@ void main() {
     expect(pickFragmentWords(['春天'], 3), ['春天']);
   });
 
+  testWidgets('页面：手指引导在第一次点击后撤掉', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FragmentWordPage(words: const ['春天', '花开'], onAnswer: (_) {}),
+      ),
+    );
+    expect(find.byKey(const ValueKey('tap-guide')), findsOneWidget);
+    final piece = find.ancestor(
+      of: find.text('春'),
+      matching: find.byType(GestureDetector),
+    );
+    await tester.tap(piece.first);
+    await tester.pump();
+    expect(find.byKey(const ValueKey('tap-guide')), findsNothing);
+  });
+
   testWidgets('页面：拼完到结算页列出词', (tester) async {
     final got = <GameAnswer>[];
     await tester.pumpWidget(
