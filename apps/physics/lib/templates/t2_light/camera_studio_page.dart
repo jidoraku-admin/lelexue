@@ -5,6 +5,9 @@ import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import '../../feedback_entry.dart';
 
 import '../../core/physics_assets.dart';
 import '../template_checks.dart';
@@ -455,6 +458,11 @@ class _CameraStudioPageState extends State<CameraStudioPage> {
       title: d.text('pageTitle'),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 't2_camera_studio',
+        kind: FeedbackTargetKind.game,
+        unit: 'u5',
+      ),
       body: _finished
           ? ListView(
               padding: const EdgeInsets.all(16),

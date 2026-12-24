@@ -5,6 +5,9 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import '../../feedback_entry.dart';
 
 import '../../core/physics_assets.dart';
 import '../template_checks.dart';
@@ -316,6 +319,11 @@ class _T4CurvePageState extends State<T4CurvePage> {
       title: d.text('pageTitle'),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 't4_curve',
+        kind: FeedbackTargetKind.game,
+        unit: 'u3',
+      ),
       body: _finished
           ? ListView(
               padding: const EdgeInsets.all(16),

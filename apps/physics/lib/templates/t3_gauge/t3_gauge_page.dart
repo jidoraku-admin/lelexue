@@ -5,6 +5,9 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import '../../feedback_entry.dart';
 
 import '../../core/physics_assets.dart';
 import '../template_common.dart';
@@ -194,6 +197,11 @@ class _T3GaugePageState extends State<T3GaugePage> {
       title: d.text('pageTitle'),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 't3_gauge',
+        kind: FeedbackTargetKind.game,
+        unit: 'u1',
+      ),
       body: _finished
           ? ListView(
               padding: const EdgeInsets.all(16),
