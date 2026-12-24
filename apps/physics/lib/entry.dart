@@ -25,6 +25,7 @@ import 'ch03_melting_series_page.dart';
 import 'ch03_sublimation_page.dart';
 import 'ch03_sublimation_questions.dart';
 import 'ch03_workshop_kitchen_page.dart';
+import 'ch04_mirror_aim_page.dart';
 import 'ch04_mirror_image_series_page.dart';
 import 'ch04_reflection_observation.dart';
 import 'ch04_reflection_observation_page.dart';
@@ -1119,6 +1120,7 @@ final Map<String, Widget Function()> _pageRegistry = {
   ),
   'ch04_mirror_image_series': () => const Ch04MirrorImageSeriesPage(),
   'ch04_refraction_series': () => const Ch04RefractionSeriesPage(),
+  'ch04_mirror_aim': () => const Ch04MirrorAimPage(),
   'ch05_lens_concept': () => _AssetLoader<ChoiceLevel>(
     asset: physicsData('ch05-lens-concept.json'),
     parse: _parseChoiceLevel,
