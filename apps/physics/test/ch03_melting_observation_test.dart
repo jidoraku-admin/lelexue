@@ -69,6 +69,9 @@ void main() {
   });
 
   testWidgets('整关 6 题全对得 2★', (tester) async {
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(home: Ch03MeltingSeriesPage(source: src)),
     );
@@ -94,6 +97,10 @@ void main() {
     }
     expect(find.text('答对 6 / 6 题，获得 2★'), findsOneWidget);
     expectSettlementShown();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ph_in_83_melting_settlement.png'),
+    );
   });
 
   testWidgets('读取失败或缺少 ui 块时显示兜底提示', (tester) async {

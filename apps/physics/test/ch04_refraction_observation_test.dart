@@ -98,6 +98,10 @@ void main() {
     }
     expect(find.textContaining('获得 2★'), findsOneWidget);
     expectSettlementShown();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ph_in_83_refraction_settlement.png'),
+    );
   });
 
   testWidgets('读取失败时显示非空失败提示', (tester) async {
