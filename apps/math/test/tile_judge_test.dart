@@ -1,4 +1,6 @@
 // MA-104 方块拼放判定与拖放原型。
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/build/tile_judge.dart';
 import 'package:lelexue_math/build/tile_page.dart';
@@ -18,6 +20,24 @@ final _item = TileItem(
 );
 
 void main() {
+  test('分数方块拼放数据可解析，块总格数等于目标格数', () {
+    final src = File('assets/pep/g3a/data/math-g3-unit06-tile-items.json')
+        .readAsStringSync();
+    final items = parseTileItems(src);
+    expect(items.length, inInclusiveRange(4, 5));
+    for (final it in items) {
+      expect(it.pieces.fold<int>(0, (s, p) => s + p.area), it.targetArea);
+    }
+  });
+
+  test('块总格数与目标不符时抛 FormatException', () {
+    const bad =
+        '{"items":[{"id":"x","itemType":"math.build","variant":"tile_fraction",'
+        '"knowledgePoint":"math.g3.v1.u06.k005","prompt":"p","target":["##"],'
+        '"pieces":[{"id":"a","shape":["#"]}]}]}';
+    expect(() => parseTileItems(bad), throwsFormatException);
+  });
+
   test('拼满：不多不少才对', () {
     expect(judgeTiles(_item, {'a': (0, 0), 'b': (0, 2)}).correct, isTrue);
   });

@@ -1,0 +1,45 @@
+{
+  "levels": [
+    {
+      "id": "ps-u03-1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k001",
+      "level": 1,
+      "title": "倒水分类：混合物、单质、化合物（第一关）",
+      "explain": "混合物由多种物质混在一起；单质只含一种元素；化合物含两种以上元素。",
+      "bottles": [
+        {"id": "mix", "name": "混合物"},
+        {"id": "ele", "name": "单质"},
+        {"id": "com", "name": "化合物"}
+      ],
+      "items": [
+        {"id": "air", "label": "空气", "bottle": "mix", "why": "空气由氮气、氧气等多种物质混合而成。"},
+        {"id": "sea", "label": "海水", "bottle": "mix", "why": "海水里有水、盐等多种物质。"},
+        {"id": "o2", "label": "氧气", "bottle": "ele", "why": "氧气只由氧元素一种元素组成。"},
+        {"id": "fe", "label": "铁", "bottle": "ele", "why": "铁只由铁元素一种元素组成。"},
+        {"id": "h2o", "label": "水", "bottle": "com", "why": "水由氢、氧两种元素组成，是化合物。"},
+        {"id": "co2", "label": "二氧化碳", "bottle": "com", "why": "二氧化碳由碳、氧两种元素组成。"}
+      ]
+    },
+    {
+      "id": "ps-u03-2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k001",
+      "level": 1,
+      "title": "倒水分类：混合物、单质、化合物（第二关）",
+      "explain": "看有几种物质、几种元素：多种物质是混合物；一种物质一种元素是单质；一种物质多种元素是化合物。",
+      "bottles": [
+        {"id": "mix", "name": "混合物"},
+        {"id": "ele", "name": "单质"},
+        {"id": "com", "name": "化合物"}
+      ],
+      "items": [
+        {"id": "milk", "label": "牛奶", "bottle": "mix", "why": "牛奶含水、蛋白质等多种物质。"},
+        {"id": "wine", "label": "白酒", "bottle": "mix", "why": "白酒是酒精和水等物质的混合物。"},
+        {"id": "sol", "label": "石灰水", "bottle": "mix", "why": "石灰水是氢氧化钙溶于水形成的混合物。"},
+        {"id": "cu", "label": "铜", "bottle": "ele", "why": "铜只由铜元素一种元素组成。"},
+        {"id": "n2", "label": "氮气", "bottle": "ele", "why": "氮气只由氮元素一种元素组成。"},
+        {"id": "nacl", "label": "氯化钠", "bottle": "com", "why": "氯化钠由钠、氯两种元素组成。"},
+        {"id": "cuo", "label": "氧化铜", "bottle": "com", "why": "氧化铜由铜、氧两种元素组成。"}
+      ]
+    }
+  ]
+}

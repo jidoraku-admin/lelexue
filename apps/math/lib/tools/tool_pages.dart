@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
     show LxButton, LxCard, LxColors, LxEmptyState, LxTheme;
 
+import '../feedback/math_feedback.dart';
 import '../layout/math_layout.dart' show mathAppBar;
 import '../units/unit_manifest.dart';
 
@@ -35,7 +36,10 @@ class ToolPage extends StatelessWidget {
       _ => const Center(child: Text('这件工具还在路上')),
     };
     return Scaffold(
-      appBar: mathAppBar(tool.name),
+      appBar: mathAppBar(
+        tool.name,
+        actions: [MathFeedback.forGame(gameId: tool.id)],
+      ),
       body: Padding(padding: const EdgeInsets.all(16), child: body),
     );
   }

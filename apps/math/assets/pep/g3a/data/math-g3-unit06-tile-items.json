@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build，variant=tile_fraction",
+    "subject": "math",
+    "unit": "第 6 单元 分数的初步认识",
+    "note": "MA-104 方块拼放（分数）；原创；status=draft；target 与 shape 用 # 表示格、. 表示空"
+  },
+  "groupSize": 5,
+  "items": [
+    {"id": "math.g3.v1.u06.t001", "itemType": "math.build", "variant": "tile_fraction", "knowledgePoint": "math.g3.v1.u06.k005", "prompt": "一条平均分成 8 格，要拼出 3/8：把涂色的 3 格用手上的块拼满。", "target": ["###"], "pieces": [{"id": "p1", "shape": ["#"]}, {"id": "p2", "shape": ["##"]}], "hint": "3/8 就是 8 份里取 3 份。"},
+    {"id": "math.g3.v1.u06.t002", "itemType": "math.build", "variant": "tile_fraction", "knowledgePoint": "math.g3.v1.u06.k005", "prompt": "一条平均分成 6 格，要拼出 4/6：把涂色的 4 格拼满。", "target": ["####"], "pieces": [{"id": "p1", "shape": ["##"]}, {"id": "p2", "shape": ["#"]}, {"id": "p3", "shape": ["#"]}], "hint": "4/6 就是 6 份里取 4 份。"},
+    {"id": "math.g3.v1.u06.t003", "itemType": "math.build", "variant": "tile_fraction", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "1/5 加 2/5：先拼 1 格，再拼 2 格，一共拼满涂色的 3 格。", "target": ["###"], "pieces": [{"id": "p1", "shape": ["#"]}, {"id": "p2", "shape": ["##"]}], "hint": "同样大的份，接起来数一数。"},
+    {"id": "math.g3.v1.u06.t004", "itemType": "math.build", "variant": "tile_fraction", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "2/7 加 3/7：把 2 格和 3 格的块接起来，拼满 5 格。", "target": ["#####"], "pieces": [{"id": "p1", "shape": ["##"]}, {"id": "p2", "shape": ["###"]}], "hint": "份数相加，每份大小不变。"},
+    {"id": "math.g3.v1.u06.t005", "itemType": "math.build", "variant": "tile_fraction", "knowledgePoint": "math.g3.v1.u06.k005", "prompt": "一块方板平均分成 4 格（2×2），要拼出 3/4：把涂色的 3 格拼满。", "target": ["##", "#."], "pieces": [{"id": "p1", "shape": ["##"]}, {"id": "p2", "shape": ["#"]}], "hint": "3/4 就是 4 份里取 3 份。"}
+  ]
+}

@@ -56,9 +56,12 @@ class _ChoosePageState extends State<ChoosePage> {
       return const Center(child: Text('暂无选择题'));
     }
     if (_current >= widget.questions.length) {
-      return Center(
+      return SettlementPanel(
         key: const Key('chp-done'),
-        child: Text('完成！得分 $_score / ${widget.questions.length}'),
+        firstTryCorrect: _score,
+        total: widget.questions.length,
+        nextLabel: '返回',
+        onNext: () => Navigator.of(context).maybePop(),
       );
     }
     final q = widget.questions[_current];
