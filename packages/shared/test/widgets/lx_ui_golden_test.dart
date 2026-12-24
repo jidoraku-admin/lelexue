@@ -18,7 +18,7 @@ Future<void> _golden(WidgetTester tester, String name, Widget child,
       ),
     ),
   ));
-  await tester.pump(const Duration(milliseconds: 300));
+  await tester.pump(const Duration(milliseconds: 600));
   await expectLater(
       find.byType(MaterialApp), matchesGoldenFile('goldens/$name.png'));
 }

@@ -2,8 +2,8 @@
 import '../core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/feedback/feedback.dart';
 import 'package:shared/explain/explain.dart';
+import 'package:shared/feedback/feedback.dart';
 import 'package:shared/explain/explain_player.dart';
 import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -125,9 +125,8 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: widget.lesson.lessonId,
-        kind: FeedbackTargetKind.game,
-        lesson: widget.lesson.lessonId,
-        sceneId: () => '${widget.lesson.lessonId}#screen${_i + 1}',
+        kind: FeedbackTargetKind.video,
+        sceneId: () => '${widget.lesson.lessonId}#${_i + 1}',
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),

@@ -60,11 +60,11 @@ void main() {
     }
 
     await pick(0);
-    expect(find.text('第 2 / 3 处'), findsOneWidget);
+    expect(find.text('点一格挖宝：第 2 格（共 3 格）'), findsOneWidget);
     await pick(1);
     expect(find.byKey(const Key('treasure-retry')), findsOneWidget);
     await pick(1);
-    expect(find.text('第 3 / 3 处'), findsOneWidget);
+    expect(find.text('点一格挖宝：第 3 格（共 3 格）'), findsOneWidget);
     await pick(0);
     expect(find.byKey(const Key('treasure-result')), findsOneWidget);
     expect(find.textContaining('寻宝成功'), findsOneWidget);

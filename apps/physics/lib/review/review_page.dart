@@ -5,8 +5,8 @@ import 'package:shared/feedback/feedback.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/question_bank.dart';
-import '../story/rest_reminder_banner.dart';
 import '../feedback_entry.dart';
+import '../story/rest_reminder_banner.dart';
 import 'review_pairing.dart';
 import 'review_session.dart';
 import 'review_texts.dart';
@@ -137,7 +137,6 @@ class _ReviewPageState extends State<ReviewPage> {
       report: physicsReportButton(
         targetId: 'review',
         kind: FeedbackTargetKind.game,
-        sceneId: () => 'review#card$_card.q$_question',
       ),
       body: Column(
         children: [

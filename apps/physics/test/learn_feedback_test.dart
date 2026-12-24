@@ -46,7 +46,7 @@ void main() {
     await tester.pumpAndSettle();
     final c = fake.submitted.single.context;
     expect(c.targetId, 'ch01-l1');
-    expect(c.sceneId, 'ch01-l1#screen2');
+    expect(c.sceneId, 'ch01-l1#2');
     expect(c.hasPosition, isTrue);
   });
 }
