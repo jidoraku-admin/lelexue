@@ -62,6 +62,7 @@ import 'data/after_class_items.dart';
 import 'ui/after_class_page.dart';
 import 'data/garden_cards.dart';
 import 'ui/garden_cards_page.dart';
+import 'domain/crossword_session.dart';
 import 'domain/fragment_word_session.dart';
 import 'domain/word_chain_session.dart';
 import 'ui/concept_animation_page.dart';
@@ -82,6 +83,7 @@ import 'package:shared/story_film/story_film_all.dart'
 
 import 'ui/word_chain_page.dart';
 import 'ui/pair_eliminate_page.dart';
+import 'ui/crossword_page.dart';
 import 'ui/fragment_word_page.dart';
 import 'ui/word_road_page.dart';
 import 'ui/word_tile_page.dart';
@@ -1478,6 +1480,24 @@ class _ChineseEntryState extends State<ChineseEntry> {
           'game-fragment-$lesson',
           '玩一玩：碎片拼词',
           () => FragmentWordPage(
+            words: fragmentWordsFromRounds(
+              lessonRounds.isNotEmpty ? lessonRounds : _rounds,
+            ),
+            onAnswer: _reporter(unit, 'wordchain'),
+          ),
+        ),
+      // CH-138 第二阶段：交叉填字，同一批课本词里两个有共同字的词十字相交。
+      if (pickCrossPair(
+            fragmentWordsFromRounds(
+              lessonRounds.isNotEmpty ? lessonRounds : _rounds,
+            ),
+            0,
+          ) !=
+          null)
+        entry(
+          'game-crossword-$lesson',
+          '玩一玩：交叉填字',
+          () => CrosswordPage(
             words: fragmentWordsFromRounds(
               lessonRounds.isNotEmpty ? lessonRounds : _rounds,
             ),
