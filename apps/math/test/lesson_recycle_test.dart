@@ -19,7 +19,7 @@ void main() {
       home: LessonStepsPage(
         lesson: lessonsOfUnit(1).first,
         catalog: catalog,
-        openStep: (a, b, c) {},
+        openStep: (a, b, c, d) {},
         wrongIds: () => wrong,
         onRecycle: (l, src) => opened.add(src),
       ),

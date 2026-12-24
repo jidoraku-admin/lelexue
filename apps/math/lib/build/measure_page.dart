@@ -292,14 +292,25 @@ class _MassPracticePageState extends State<MassPracticePage> {
         ),
       ),
     );
-    return Transform.rotate(
-      key: const Key('measure-beam'),
-      angle: angle * math.pi / 2,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [left, right],
-      ),
+    // 横梁旋转不占布局空间，两端会上下扩出去压住题干和砝码；
+    // 按最大倾角在上下各留余量（半宽 × sin 倾角），盘子不再盖住题干。
+    return LayoutBuilder(
+      builder: (context, c) {
+        final w = c.maxWidth.isFinite ? c.maxWidth : 320.0;
+        final pad = (w / 2) * math.sin(0.35 * math.pi / 2);
+        return Padding(
+          padding: EdgeInsets.symmetric(vertical: pad),
+          child: Transform.rotate(
+            key: const Key('measure-beam'),
+            angle: angle * math.pi / 2,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [left, right],
+            ),
+          ),
+        );
+      },
     );
   }
 
