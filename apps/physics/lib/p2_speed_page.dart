@@ -1,6 +1,8 @@
 // 第一章 P2「测量小车的平均速度」页面：输入「数值 + 单位」，用 speed_answer.dart 判题。
 import 'feedback_entry.dart';
+
 import 'package:shared/feedback/feedback.dart';
+
 import 'core/catalog.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -32,6 +34,9 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
   final List<bool> _results = [];
   int _index = 0;
   SpeedJudgement? _last;
+  bool _measuredDist = false;
+  bool _measuredTime = false;
+  bool get _measured => _measuredDist && _measuredTime;
 
   /// 取文案并代入占位符。
   String _t(String key, [Map<String, Object> args = const {}]) {
@@ -126,6 +131,8 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     setState(() {
       _index++;
       _last = null;
+      _measuredDist = false;
+      _measuredTime = false;
       _controller.clear();
     });
   }
@@ -197,33 +204,88 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          _t('progress', {'n': _index + 1, 'total': widget.questions.length}),
-          style: Theme.of(context).textTheme.labelLarge,
-        ),
-        const SizedBox(height: 8),
-        Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 16),
-        LxTextField(
-          key: const Key('p2-answer'),
-          controller: _controller,
-          hint: _t('answerHint'),
-        ),
-        const SizedBox(height: 12),
-        if (last != null)
-          Text(
-            feedbackFor(last),
-            style: TextStyle(
-              color: last == SpeedJudgement.correct
-                  ? LxColors.correct
-                  : LxColors.error,
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  _t('progress', {
+                    'n': _index + 1,
+                    'total': widget.questions.length,
+                  }),
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+                const SizedBox(height: 8),
+                Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 12),
+                Text(
+                  _t(_measured ? 'measureDone' : 'measureHint'),
+                  key: const Key('p2-measure-hint'),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _measuredDist
+                        ? Chip(
+                            key: const Key('p2-measure-dist'),
+                            label: Text(
+                              _t('measureDist', {'v': _fmtNum(q.distanceM)}),
+                            ),
+                          )
+                        : LxButton.secondary(
+                            key: const Key('p2-measure-dist'),
+                            expand: false,
+                            onPressed: () =>
+                                setState(() => _measuredDist = true),
+                            label: _t('measureDistBtn'),
+                          ),
+                    _measuredTime
+                        ? Chip(
+                            key: const Key('p2-measure-time'),
+                            label: Text(
+                              _t('measureTime', {'v': _fmtNum(q.timeS)}),
+                            ),
+                          )
+                        : LxButton.secondary(
+                            key: const Key('p2-measure-time'),
+                            expand: false,
+                            onPressed: () =>
+                                setState(() => _measuredTime = true),
+                            label: _t('measureTimeBtn'),
+                          ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                LxTextField(
+                  key: const Key('p2-answer'),
+                  controller: _controller,
+                  hint: _t('answerHint'),
+                ),
+                const SizedBox(height: 12),
+                if (last != null)
+                  Text(
+                    feedbackFor(last),
+                    style: TextStyle(
+                      color: last == SpeedJudgement.correct
+                          ? LxColors.correct
+                          : LxColors.error,
+                    ),
+                  ),
+              ],
             ),
           ),
-        const Spacer(),
+        ),
+        const SizedBox(height: 8),
         if (_answered)
           LxButton.primary(onPressed: _next, label: _t('next'))
         else
-          LxButton.primary(onPressed: _submit, label: _t('confirm')),
+          LxButton.primary(
+            onPressed: _measured ? _submit : null,
+            label: _t('confirm'),
+          ),
       ],
     );
   }
@@ -249,3 +311,6 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     );
   }
 }
+
+String _fmtNum(double v) =>
+    v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toString();
