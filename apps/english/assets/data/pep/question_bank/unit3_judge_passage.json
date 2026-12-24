@@ -182,7 +182,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Sarah: I like tigers.\nWu Binbin: I like lions.\nTom: I have a fox.\n谁养了狐狸？"
+    "text": "Sarah: I like tigers.\nWu Binbin: I like lions.\nMike: I have a fox.\n谁养了狐狸？"
    },
    "options": [
     {
@@ -224,7 +224,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Chen Jie: Good morning!\nTom: Good morning! Come in.\nTom 请 Chen Jie 做什么？"
+    "text": "Chen Jie: Good morning!\nMike: Good morning! Come in.\nMike 请 Chen Jie 做什么？"
    },
    "options": [
     {
@@ -266,7 +266,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Teacher: Hop! Swim! Sleep!\nTom 听到的第二个口令是什么意思？"
+    "text": "Teacher: Hop! Swim! Sleep!\nMike 听到的第二个口令是什么意思？"
    },
    "options": [
     {
