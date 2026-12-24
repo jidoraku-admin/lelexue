@@ -8,6 +8,8 @@ import 'lx_loading_view.dart';
 
 import 'package:shared/widgets/widgets.dart';
 
+import '../feedback_entry.dart';
+
 import '../data/english_assets.dart';
 
 import '../data/speech_player.dart';
@@ -139,6 +141,7 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
       appBar: AppBar(
         title: Text(widget.title ?? (p == null ? '故事' : p.segment.title)),
         actions: [
+          englishReportButton(gameId: 'story_player'),
           if (p != null && !p.isFinished)
             LxButton.secondary(
               key: const Key('story-skip-all'),
