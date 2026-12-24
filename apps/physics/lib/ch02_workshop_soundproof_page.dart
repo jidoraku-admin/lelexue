@@ -6,6 +6,8 @@ import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/catalog.dart';
+import 'feedback_entry.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
@@ -234,6 +236,11 @@ class _Ch02WorkshopSoundproofPageState
       title: _title,
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch02_workshop_soundproof',
+        kind: FeedbackTargetKind.game,
+        unit: 'u2',
+      ),
       body: ListView(padding: const EdgeInsets.all(16), children: c),
     );
   }
