@@ -245,7 +245,11 @@ class _AnglePainter extends CustomPainter {
     const len = 44.0;
     final rad = degrees * math.pi / 180;
     canvas.drawLine(v, v + const Offset(len, 0), paint);
-    canvas.drawLine(v, v + Offset(len * math.cos(rad), -len * math.sin(rad)), paint);
+    canvas.drawLine(
+      v,
+      v + Offset(len * math.cos(rad), -len * math.sin(rad)),
+      paint,
+    );
   }
 
   @override

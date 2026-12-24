@@ -122,7 +122,9 @@ List<PlaceValueItem> parsePlaceValueItems(String source) {
       throw const FormatException('id、knowledgePoint、prompt 必须是字符串');
     }
     if (e['itemType'] != 'math.build' || e['variant'] != 'place_value') {
-      throw FormatException('$id：itemType 须为 math.build，variant 须为 place_value');
+      throw FormatException(
+        '$id：itemType 须为 math.build，variant 须为 place_value',
+      );
     }
     if (!seen.add(id)) throw FormatException('$id：id 重复');
     if (!isValidKnowledgePointId(kp)) {

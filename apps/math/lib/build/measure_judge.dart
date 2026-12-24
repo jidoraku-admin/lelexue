@@ -105,9 +105,7 @@ List<MassItem> parseMassItems(String source) {
         kp is! String ||
         prompt is! String ||
         name is! String) {
-      throw const FormatException(
-        'id、knowledgePoint、prompt、objectName 必须是字符串',
-      );
+      throw const FormatException('id、knowledgePoint、prompt、objectName 必须是字符串');
     }
     if (e['itemType'] != 'math.build' || e['variant'] != 'measure_mass') {
       throw FormatException(

@@ -94,7 +94,8 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
   bool _checked = false;
   String? _feedback;
   final Set<(int, int)> _chosen = {};
-  int? _pickA; // 乘法搭配：先点上衣，再点裤子
+  int? _pickA; // 乘法搭配：先点上衣，再点裤子（有帽子再点帽子）
+  int? _pickB; // 三组搭配时已点的裤子
   int? _total; // 学生自己数出的总数
 
   int get _count => widget.items.length < widget.groupSize
@@ -115,15 +116,35 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
 
   void _pickTop(int i) {
     if (_solved) return;
-    setState(() => _pickA = _pickA == i ? null : i);
+    setState(() {
+      _pickA = _pickA == i ? null : i;
+      _pickB = null;
+    });
   }
 
   void _pickBottom(int j) {
     final i = _pickA;
     if (_solved || i == null) return;
+    if (_item.groupC.isNotEmpty) {
+      setState(() => _pickB = _pickB == j ? null : j);
+      return;
+    }
     setState(() {
       _chosen.add((i, j)); // 同一套再配一次不重复长枝
       _pickA = null;
+      _checked = false;
+      _feedback = null;
+    });
+  }
+
+  void _pickHat(int k) {
+    final i = _pickA;
+    final j = _pickB;
+    if (_solved || i == null || j == null) return;
+    setState(() {
+      _chosen.add((i, j * _item.groupC.length + k));
+      _pickA = null;
+      _pickB = null;
       _checked = false;
       _feedback = null;
     });
@@ -165,6 +186,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
       _feedback = null;
       _chosen.clear();
       _pickA = null;
+      _pickB = null;
       _total = null;
     });
   }
@@ -281,7 +303,13 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
       ..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
     return [
       Text(
-        _pickA == null ? '先点一件上衣，再点一条裤子，配成一套。' : '再点一条裤子，和它配成一套。',
+        item.groupC.isNotEmpty
+            ? (_pickA == null
+                  ? '先点一件上衣，再点一条裤子，最后点一顶帽子，配成一套。'
+                  : _pickB == null
+                  ? '再点一条裤子。'
+                  : '最后点一顶帽子，配成一套。')
+            : (_pickA == null ? '先点一件上衣，再点一条裤子，配成一套。' : '再点一条裤子，和它配成一套。'),
         key: const Key('pairing-guide'),
       ),
       const SizedBox(height: 8),
@@ -313,11 +341,31 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
               item.groupB[j],
               j,
               top: false,
-              selected: false,
+              selected: _pickB == j,
               onTap: () => _pickBottom(j),
             ),
         ],
       ),
+      if (item.groupC.isNotEmpty) ...[
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 12,
+          runSpacing: 8,
+          alignment: WrapAlignment.center,
+          children: [
+            for (var k = 0; k < item.groupC.length; k++)
+              _garment(
+                Key('pairing-hat-$k'),
+                item.groupC[k],
+                k,
+                top: true,
+                hat: true,
+                selected: false,
+                onTap: () => _pickHat(k),
+              ),
+          ],
+        ),
+      ],
       const SizedBox(height: 12),
       Text('树上长出 ${_chosen.length} 根枝', key: const Key('pairing-count')),
       const SizedBox(height: 4),
@@ -352,6 +400,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
     String name,
     int index, {
     required bool top,
+    bool hat = false,
     required bool selected,
     required VoidCallback onTap,
   }) {
@@ -374,6 +423,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
               size: const Size(56, 56),
               painter: _GarmentPainter(
                 top: top,
+                hat: hat,
                 color: _garmentColor(name, index),
               ),
             ),
@@ -386,7 +436,8 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
 
   Widget _branch(PairingItem item, (int, int) p, {required bool grown}) {
     final a = item.groupA[p.$1];
-    final b = item.groupB[p.$2];
+    final b = item.groupB[item.bottomOf(p.$2)];
+    final hatIdx = item.groupC.isEmpty ? null : item.hatOf(p.$2);
     return Container(
       key: Key('pairing-branch-${p.$1}-${p.$2}${grown ? '' : '-missing'}'),
       padding: const EdgeInsets.all(4),
@@ -407,8 +458,20 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
           ),
           CustomPaint(
             size: const Size(24, 24),
-            painter: _GarmentPainter(top: false, color: _garmentColor(b, p.$2)),
+            painter: _GarmentPainter(
+              top: false,
+              color: _garmentColor(b, item.bottomOf(p.$2)),
+            ),
           ),
+          if (hatIdx != null)
+            CustomPaint(
+              size: const Size(24, 24),
+              painter: _GarmentPainter(
+                top: true,
+                hat: true,
+                color: _garmentColor(item.groupC[hatIdx], hatIdx),
+              ),
+            ),
           if (!grown) const Text(' 这套还没配'),
         ],
       ),
@@ -440,8 +503,9 @@ Color _garmentColor(String name, int index) {
 
 /// 原创卡通上衣 / 裤子。
 class _GarmentPainter extends CustomPainter {
-  _GarmentPainter({required this.top, required this.color});
+  _GarmentPainter({required this.top, required this.color, this.hat = false});
   final bool top;
+  final bool hat;
   final Color color;
 
   @override
@@ -454,7 +518,14 @@ class _GarmentPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
     final path = Path();
-    if (top) {
+    if (hat) {
+      path
+        ..moveTo(w * .22, h * .62)
+        ..quadraticBezierTo(w * .22, h * .15, w * .5, h * .15)
+        ..quadraticBezierTo(w * .78, h * .15, w * .78, h * .62)
+        ..close()
+        ..addRect(Rect.fromLTRB(w * .08, h * .62, w * .92, h * .74));
+    } else if (top) {
       path
         ..moveTo(w * .30, h * .10)
         ..lineTo(w * .10, h * .30)
@@ -485,5 +556,5 @@ class _GarmentPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_GarmentPainter old) =>
-      old.top != top || old.color != color;
+      old.top != top || old.hat != hat || old.color != color;
 }

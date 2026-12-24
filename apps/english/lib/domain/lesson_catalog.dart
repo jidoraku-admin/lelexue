@@ -70,6 +70,16 @@ int bankStepStars(int score, int total) {
   return r >= 0.6 ? 1 : 0;
 }
 
+/// 本课小测只留少量巩固（EN-T-386）：题多时等距抽样，最多 [lessonQuizMax] 道，动手玩为主。
+const lessonQuizMax = 6;
+
+List<Question> lessonQuizPick(List<Question> all) {
+  if (all.length <= lessonQuizMax) return all;
+  return [
+    for (var i = 0; i < lessonQuizMax; i++) all[i * all.length ~/ lessonQuizMax],
+  ];
+}
+
 class Lesson {
   const Lesson({required this.number, required this.steps});
 
@@ -171,7 +181,7 @@ List<Lesson> lessonsOf(Unit unit, {Map<String, String> banks = const {}}) {
       );
     }
 
-    final quizQs = [...words, ...sentences, ...uses];
+    final quizQs = lessonQuizPick([...words, ...sentences, ...uses]);
     final steps = [
       step(LessonStepKind.word, words, 0.6),
       bankStep(LessonStepKind.listen),

@@ -1047,11 +1047,24 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       for (var i = 0; i < preds.length; i++) {
         final e = preds[i];
         final no = preds.length > 1 ? ' ${i + 1}' : '';
+        // C-IN-74：预测后播放真实现象（有场景时），不再只是选择题；缺场景才退回预测页。
         buttons.add(
-          _button(
-            experimentLabel('现象预测$no'),
-            () => PredictionPage(experiment: e),
-            key: Key('chem-lesson-${lesson.id}-play-${i + 1}'),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: _EntryCard(
+              cardKey: Key('chem-lesson-${lesson.id}-play-${i + 1}'),
+              label: displayName(experimentLabel('现象预测$no')),
+              onTap: () async {
+                final scenes = await loadPhenomenonScenes(chemistryBundle);
+                if (!mounted) return;
+                final scene = scenes[e.phenomenonKey];
+                await _open(
+                  () => scene == null
+                      ? PredictionPage(experiment: e)
+                      : PhenomenonPage(experiment: e, scene: scene),
+                );
+              },
+            ),
           ),
         );
       }
