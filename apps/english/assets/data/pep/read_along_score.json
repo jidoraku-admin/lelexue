@@ -1,0 +1,81 @@
+{
+ "edition": "pep",
+ "authored_by": "ai",
+ "validation": "passed",
+ "note": "整句跟读加反馈（R10，EN-T-374）数据：句子取自同单元 sentence_tap.json（教材例句与句型），zh 为中文意思；tiers 为三档鼓励文案，可按课覆盖；新课只改此文件（决定 0082）。字段：units.unitN.items[].{id,en,zh}",
+ "tiers": {
+  "great": "读得真棒！",
+  "good": "不错哦，再读一遍会更好！",
+  "keepTrying": "再试一次，你可以的！"
+ },
+ "units": {
+  "unit1": {
+   "items": [
+    {
+     "id": "u1-r1",
+     "en": "What's your name?",
+     "zh": "你叫什么名字？"
+    },
+    {
+     "id": "u1-r2",
+     "en": "Nice to meet you.",
+     "zh": "很高兴认识你。"
+    },
+    {
+     "id": "u1-r3",
+     "en": "Nice to meet you too.",
+     "zh": "我也很高兴认识你。"
+    },
+    {
+     "id": "u1-r4",
+     "en": "We can share.",
+     "zh": "我们可以分享。"
+    },
+    {
+     "id": "u1-r5",
+     "en": "How are you?",
+     "zh": "你好吗？"
+    },
+    {
+     "id": "u1-r6",
+     "en": "How do you do?",
+     "zh": "你好！（初次见面的问候）"
+    }
+   ]
+  },
+  "unit2": {
+   "items": [
+    {
+     "id": "u2-r1",
+     "en": "This is my brother.",
+     "zh": "这是我的哥哥。"
+    },
+    {
+     "id": "u2-r2",
+     "en": "This is my sister.",
+     "zh": "这是我的姐姐。"
+    },
+    {
+     "id": "u2-r3",
+     "en": "This is my uncle.",
+     "zh": "这是我的叔叔。"
+    },
+    {
+     "id": "u2-r4",
+     "en": "Nice to meet you.",
+     "zh": "很高兴认识你。"
+    },
+    {
+     "id": "u2-r5",
+     "en": "This is my grandma.",
+     "zh": "这是我的奶奶。"
+    },
+    {
+     "id": "u2-r6",
+     "en": "Is this your uncle?",
+     "zh": "这是你的叔叔吗？"
+    }
+   ]
+  }
+ }
+}
