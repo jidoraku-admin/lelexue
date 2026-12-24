@@ -17,6 +17,7 @@ void main() {
       expect(find.byKey(Key('$prefix-summary')), findsOneWidget);
       expect(find.byType(Mascot), findsOneWidget);
       expect(find.byType(LxStars), findsOneWidget);
+      expect(find.text('再玩一组'), findsOneWidget);
     });
   });
 }

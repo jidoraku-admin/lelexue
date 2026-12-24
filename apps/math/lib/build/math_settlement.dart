@@ -6,12 +6,16 @@ import 'package:shared/widgets/widgets.dart';
 import '../mastery/mastery_tracker.dart';
 
 /// 过关页。保持各玩法原有的 `<prefix>-rest` / `<prefix>-summary` Key；
-/// [learned] 取各题已有的讲解（提示）文字；[onBack] 有则显示「回到课」。
+/// [learned] 取各题已有的讲解（提示）文字；[onBack] 有则显示「回到课」；[onReplay] 有则显示「再玩一组」，
+/// 此时星级用本组的 [firstTryCorrect]/[total]（不含上一组）。
 Widget mathSettlement({
   required String prefix,
   required MasteryTracker tracker,
   List<SettlementLearnedItem> learned = const [],
   VoidCallback? onBack,
+  VoidCallback? onReplay,
+  int? firstTryCorrect,
+  int? total,
 }) {
   return KeyedSubtree(
     key: Key('$prefix-rest'),
@@ -21,9 +25,10 @@ Widget mathSettlement({
         children: [
           Expanded(
             child: SettlementPanel(
-              firstTryCorrect: tracker.totalCorrect,
-              total: tracker.totalAttempts,
+              firstTryCorrect: firstTryCorrect ?? tracker.totalCorrect,
+              total: total ?? tracker.totalAttempts,
               learned: learned,
+              onReplay: onReplay,
               onBackToLesson: onBack,
             ),
           ),
