@@ -4,7 +4,7 @@ import 'package:lelexue_math/units/lesson_manifest.dart';
 
 void main() {
   // 还没有玩法数据、也未写理由的课（MA-95 后续补数据）。
-  const pending = {'1-1', '1-2'};
+  const pending = <String>{};
 
   test('每课有 mainGame 或理由，待补名单不多不少', () {
     final missing = <String>{};
