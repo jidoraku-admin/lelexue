@@ -12,9 +12,9 @@ import 'package:shared/widgets/widgets.dart'
         ChoiceTile,
         FeedbackSheet,
         LessonScaffold,
-        ResultScaffold,
         LxCard,
-        LxColors;
+        LxColors,
+        SettlementPanel;
 
 import 'tap_guide.dart';
 import '../domain/match_session.dart';
@@ -57,6 +57,9 @@ class _MatchPageState extends State<MatchPage> {
   /// CH-66-b A2：刚配错的字，翻出讲解卡（字与正确拼音），点「继续」收起。
   (GameItem, GameItem)? _explain;
 
+  /// 配错过的字（按 id），用于结算页的「一次配对」数。
+  final _missed = <String>{};
+
   MatchSession _newSession() =>
       MatchSession(widget.config, rightOrder: widget.rightOrder);
 
@@ -78,6 +81,7 @@ class _MatchPageState extends State<MatchPage> {
           _streak.miss();
           _feedback = '再想想，读一读这个字';
           if (leftItem != null) {
+            _missed.add(leftItem.id);
             _explain = widget.config.pairs.firstWhere(
               (p) => p.$1.id == leftItem.id,
             );
@@ -95,6 +99,7 @@ class _MatchPageState extends State<MatchPage> {
       _wrongNow = false;
       _explain = null;
       _streak.reset();
+      _missed.clear();
     });
   }
 
@@ -182,13 +187,12 @@ class _MatchPageState extends State<MatchPage> {
           const SizedBox(height: 12),
           Expanded(
             child: _session.isComplete
-                ? ResultScaffold(
+                ? SettlementPanel(
                     key: const ValueKey('session-result'),
-                    learnedNames: const [],
-                    rewardLine: _streak.summary(left.length),
-                    primaryLabel: '再玩一次',
-                    onPrimary: _restart,
-                    onGrowth:
+                    firstTryCorrect: left.length - _missed.length,
+                    total: left.length,
+                    onReplay: _restart,
+                    onBackToLesson:
                         widget.onExit ??
                         () => Navigator.maybeOf(context)?.maybePop(),
                   )

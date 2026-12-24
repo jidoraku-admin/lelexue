@@ -155,7 +155,14 @@ void main() {
       await t.pump();
       await t.tap(find.text('下一题'));
       await t.pump();
-      await _check(t, 'physics', w, reward: '答对 1 / 1', primary: '回到课列表');
+      await _check(
+        t,
+        'physics',
+        w,
+        reward: '答对 1 / 1',
+        primary: '回到课',
+        unified: true,
+      );
     });
 
     testWidgets('英语结算页 $w', (t) async {
