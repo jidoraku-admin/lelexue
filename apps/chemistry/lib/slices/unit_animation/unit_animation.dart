@@ -89,6 +89,55 @@ AnimationService buildUnitAnimationService(UnitAnimationSpec spec) {
   return s;
 }
 
+/// 舞台区静态图兜底：试管，液面与气泡随分镜推进变化（动画资源缺失时也有画面）。
+class UnitStagePainter extends CustomPainter {
+  const UnitStagePainter(this.index, this.count);
+  final int index;
+  final int count;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final t = count <= 1 ? 1.0 : index / (count - 1);
+    final cx = size.width / 2;
+    const w = 44.0;
+    const top = 6.0;
+    final bottom = size.height - 6;
+    final h = bottom - top;
+    final glass = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3
+      ..color = const Color(0xFF5B6B7A);
+    final liquidTop = bottom - h * (0.25 + 0.5 * t);
+    canvas.drawRect(
+      Rect.fromLTRB(cx - w / 2 + 2, liquidTop, cx + w / 2 - 2, bottom - 2),
+      Paint()
+        ..color = Color.lerp(
+          const Color(0xFF9AD0F5),
+          const Color(0xFFF2B36B),
+          t,
+        )!,
+    );
+    for (var i = 0; i <= index && i < 5; i++) {
+      canvas.drawCircle(
+        Offset(cx - 10 + (i % 3) * 10, liquidTop + 14 + i * 4),
+        3,
+        Paint()..color = const Color(0xCCFFFFFF),
+      );
+    }
+    canvas.drawLine(Offset(cx - w / 2, top), Offset(cx - w / 2, bottom), glass);
+    canvas.drawLine(Offset(cx + w / 2, top), Offset(cx + w / 2, bottom), glass);
+    canvas.drawLine(
+      Offset(cx - w / 2, bottom),
+      Offset(cx + w / 2, bottom),
+      glass,
+    );
+  }
+
+  @override
+  bool shouldRepaint(UnitStagePainter old) =>
+      old.index != index || old.count != count;
+}
+
 /// 占位动画：分镜字幕加进度点，无闪烁；可跳过、可重看、可上一步/下一步。
 class UnitAnimation extends StatefulWidget {
   const UnitAnimation({
@@ -183,7 +232,16 @@ class _UnitAnimationState extends State<UnitAnimation> {
               color: LxColors.explainBg,
               child: Text(spec.safetyText, style: const TextStyle(color: ink)),
             ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
+          SizedBox(
+            key: const Key('unit-anim-stage'),
+            height: 120,
+            width: double.infinity,
+            child: CustomPaint(
+              painter: UnitStagePainter(_index, spec.scenes.length),
+            ),
+          ),
+          const SizedBox(height: 8),
           Text(
             scene.caption,
             key: const Key('unit-anim-caption'),
@@ -210,6 +268,13 @@ class _UnitAnimationState extends State<UnitAnimation> {
                 onPressed: last ? null : () => _goto(_index + 1),
                 label: '下一步',
               ),
+              if (last)
+                LxButton.primary(
+                  key: const Key('unit-anim-done'),
+                  expand: false,
+                  onPressed: () => widget.onFinished?.call(),
+                  label: '完成',
+                ),
             ],
           ),
         ],

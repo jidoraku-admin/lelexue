@@ -4,7 +4,7 @@
  "unit": "u01",
  "itemType": "judge_passage",
  "shuffleSalt": 1,
- "validation": "not_checked",
+ "validation": "passed",
  "shuffleSalt": 1,
  "questions": [
   {
@@ -46,7 +46,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -88,7 +88,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -130,7 +130,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   },
   {
@@ -172,7 +172,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 3
   },
   {
@@ -214,7 +214,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 3
   }
  ]

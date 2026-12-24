@@ -57,6 +57,27 @@ void main() {
     expect(c.animationByKey('u2_01'), isNull);
   });
 
+  testWidgets('舞台区有静态图，最后一步出现完成按钮并回调', (tester) async {
+    var done = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: UnitAnimation(spec: spec(2), onFinished: () => done++),
+          ),
+        ),
+      ),
+    );
+    expect(find.byKey(const Key('unit-anim-stage')), findsOneWidget);
+    expect(find.byKey(const Key('unit-anim-done')), findsNothing);
+    for (var i = 0; i < 6; i++) {
+      await tester.tap(find.byKey(const Key('unit-anim-next')));
+      await tester.pump();
+    }
+    await tester.tap(find.byKey(const Key('unit-anim-done')));
+    expect(done, 1);
+  });
+
   test('脚本缺失或格式不对时抛出 FormatException', () {
     expect(
       () => parseChemistryCatalog(

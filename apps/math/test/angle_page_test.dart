@@ -11,7 +11,8 @@ void main() {
   late List<AngleItem> items;
   setUpAll(() {
     items = parseAngleItems(
-      File('assets/pep/g3a/data/math-g3-unit05-build-items.json').readAsStringSync(),
+      File('assets/pep/g3a/data/math-g3-unit05-build-items.json')
+          .readAsStringSync(),
     );
   });
 
@@ -28,6 +29,15 @@ void main() {
     expect(c.judge!({'s0': 'r-0'}).correct, isTrue);
     expect(c.judge!({'s0': 'h-0', 's1': 'h-1'}).correct, isTrue);
     expect(c.judge!({'s0': 'h-0'}).correct, isFalse);
+  });
+
+  test('扇形角：直角卡 90°、半直角卡 45° 依次相接', () {
+    final p = AnglePreviewPainter(1, 2);
+    expect(
+      p.sweeps.fold<double>(0, (a, b) => a + b),
+      closeTo(3.14159265, 1e-6),
+    );
+    expect(AnglePreviewPainter(0, 0).sweeps, isEmpty);
   });
 
   testWidgets('练习页：渲染题干与进度', (t) async {

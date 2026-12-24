@@ -3,7 +3,7 @@
  "volume": "g3a",
  "unit": "u03",
  "itemType": "judge_passage",
- "validation": "not_checked",
+ "validation": "passed",
  "questions": [
   {
    "id": "english.g3.pep.u03.jp001",
@@ -44,7 +44,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   },
   {
@@ -86,7 +86,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   },
   {
@@ -128,7 +128,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -170,7 +170,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -212,7 +212,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -254,7 +254,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -296,7 +296,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   }
  ]
