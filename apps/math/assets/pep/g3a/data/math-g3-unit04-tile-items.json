@@ -1,0 +1,181 @@
+{
+ "_meta": {
+  "format": "question-model v1，itemType=math.build，variant=tile_area",
+  "subject": "math",
+  "unit": "第 4 单元 多位数乘一位数（用长方形点阵看乘法）",
+  "note": "MA-104 方块拼放（乘法的面积模型）；原创；status=draft；# 表示格、. 表示空"
+ },
+ "groupSize": 5,
+ "items": [
+  {
+   "id": "math.g3.v1.u04.t001",
+   "itemType": "math.build",
+   "variant": "tile_area",
+   "knowledgePoint": "math.g3.v1.u04.k001",
+   "prompt": "3 行、每行 4 个点，一共是 3×4。用两块 3×2 的块拼满，数数是几个。",
+   "target": [
+    "####",
+    "####",
+    "####"
+   ],
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": [
+      "##",
+      "##",
+      "##"
+     ]
+    },
+    {
+     "id": "p2",
+     "shape": [
+      "##",
+      "##",
+      "##"
+     ]
+    }
+   ],
+   "hint": "两块各 6 格，合起来 12 格，3×4=12。"
+  },
+  {
+   "id": "math.g3.v1.u04.t002",
+   "itemType": "math.build",
+   "variant": "tile_area",
+   "knowledgePoint": "math.g3.v1.u04.k001",
+   "prompt": "6 个一行，摆 3 行，是 3×6。用两块 3×3 的块拼满。",
+   "target": [
+    "######",
+    "######",
+    "######"
+   ],
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": [
+      "###",
+      "###",
+      "###"
+     ]
+    },
+    {
+     "id": "p2",
+     "shape": [
+      "###",
+      "###",
+      "###"
+     ]
+    }
+   ],
+   "hint": "3×3=9，两块 18，3×6=18。"
+  },
+  {
+   "id": "math.g3.v1.u04.t003",
+   "itemType": "math.build",
+   "variant": "tile_area",
+   "knowledgePoint": "math.g3.v1.u04.k002",
+   "prompt": "4×8 可以拆成 4×5 和 4×3。把这两块拼成 4 行 8 列。",
+   "target": [
+    "########",
+    "########",
+    "########",
+    "########"
+   ],
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": [
+      "#####",
+      "#####",
+      "#####",
+      "#####"
+     ]
+    },
+    {
+     "id": "p2",
+     "shape": [
+      "###",
+      "###",
+      "###",
+      "###"
+     ]
+    }
+   ],
+   "hint": "20+12=32，4×8=32。"
+  },
+  {
+   "id": "math.g3.v1.u04.t004",
+   "itemType": "math.build",
+   "variant": "tile_area",
+   "knowledgePoint": "math.g3.v1.u04.k003",
+   "prompt": "每行 7 个，摆 3 行，把 7 拆成 5 和 2，分别乘 3 再合起来。拼满 3×7。",
+   "target": [
+    "#######",
+    "#######",
+    "#######"
+   ],
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": [
+      "#####",
+      "#####",
+      "#####"
+     ]
+    },
+    {
+     "id": "p2",
+     "shape": [
+      "##",
+      "##",
+      "##"
+     ]
+    }
+   ],
+   "hint": "3×5=15，3×2=6，15+6=21。"
+  },
+  {
+   "id": "math.g3.v1.u04.t005",
+   "itemType": "math.build",
+   "variant": "tile_area",
+   "knowledgePoint": "math.g3.v1.u04.k003",
+   "prompt": "4 行 6 列，用三块 4×2 的块拼满，每块 8 格。",
+   "target": [
+    "######",
+    "######",
+    "######",
+    "######"
+   ],
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": [
+      "##",
+      "##",
+      "##",
+      "##"
+     ]
+    },
+    {
+     "id": "p2",
+     "shape": [
+      "##",
+      "##",
+      "##",
+      "##"
+     ]
+    },
+    {
+     "id": "p3",
+     "shape": [
+      "##",
+      "##",
+      "##",
+      "##"
+     ]
+    }
+   ],
+   "hint": "3 个 8 是 24，4×6=24。"
+  }
+ ]
+}
