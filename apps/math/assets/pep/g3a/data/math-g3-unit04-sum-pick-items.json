@@ -1,0 +1,318 @@
+{
+ "_meta": {
+  "format": "math.build variant=sum_pick（MA-105 凑数框选；设计依据 docs/planning/round2-gameplay-refs-batch2-2026-12-24.md）",
+  "note": "原创题面；rows 为数字方阵，solution 为一种可行的框法（r0,c0,r1,c1，含端点），needGroups＝过关需要框掉的组数；status=draft，发布需真人题库审核（0016）"
+ },
+ "groupSize": 5,
+ "items": [
+  {
+   "id": "math.g3.v1.u04.sp001",
+   "itemType": "math.build",
+   "variant": "sum_pick",
+   "knowledgePoint": "math.g3.v1.u04.k001",
+   "prompt": "框出加起来是 60 的相邻数：20+20+20，就是 20×3。",
+   "target": 60,
+   "rows": [
+    [
+     20,
+     20,
+     20,
+     10
+    ],
+    [
+     30,
+     30,
+     5,
+     5
+    ],
+    [
+     10,
+     50,
+     40,
+     20
+    ]
+   ],
+   "solution": [
+    [
+     0,
+     0,
+     0,
+     2
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     2,
+     1
+    ]
+   ],
+   "needGroups": 3,
+   "hint": "整十数相加，先数有几个十。",
+   "learned": {
+    "title": "整十数乘一位数",
+    "explain": "20+20+20=60，也就是 20×3：2 个十乘 3 是 6 个十，6 个十是 60。"
+   }
+  },
+  {
+   "id": "math.g3.v1.u04.sp002",
+   "itemType": "math.build",
+   "variant": "sum_pick",
+   "knowledgePoint": "math.g3.v1.u04.k001",
+   "prompt": "目标 80：40+40 就是 40×2。",
+   "target": 80,
+   "rows": [
+    [
+     40,
+     40,
+     20
+    ],
+    [
+     20,
+     20,
+     40
+    ],
+    [
+     30,
+     50,
+     10
+    ]
+   ],
+   "solution": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     2
+    ],
+    [
+     2,
+     0,
+     2,
+     1
+    ]
+   ],
+   "needGroups": 3,
+   "hint": "4 个十加 4 个十是几个十？",
+   "learned": {
+    "title": "整十数加一加",
+    "explain": "40+40=80，也就是 40×2：4 个十的 2 倍是 8 个十，8 个十是 80。"
+   }
+  },
+  {
+   "id": "math.g3.v1.u04.sp003",
+   "itemType": "math.build",
+   "variant": "sum_pick",
+   "knowledgePoint": "math.g3.v1.u04.k001",
+   "prompt": "目标 90：30+30+30 就是 30×3。",
+   "target": 90,
+   "rows": [
+    [
+     30,
+     30,
+     30
+    ],
+    [
+     10,
+     80,
+     70
+    ],
+    [
+     45,
+     45,
+     40
+    ]
+   ],
+   "solution": [
+    [
+     0,
+     0,
+     0,
+     2
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     2,
+     1
+    ]
+   ],
+   "needGroups": 3,
+   "hint": "3 个十乘 3 是几个十？",
+   "learned": {
+    "title": "口算 30×3",
+    "explain": "30×3 先算 3×3=9，9 个十就是 90。"
+   }
+  },
+  {
+   "id": "math.g3.v1.u04.sp004",
+   "itemType": "math.build",
+   "variant": "sum_pick",
+   "knowledgePoint": "math.g3.v1.u04.k002",
+   "prompt": "目标 36：12+12+12 就是 12×3。",
+   "target": 36,
+   "rows": [
+    [
+     12,
+     12,
+     12
+    ],
+    [
+     18,
+     18,
+     9
+    ],
+    [
+     6,
+     30,
+     20
+    ]
+   ],
+   "solution": [
+    [
+     0,
+     0,
+     0,
+     2
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     2,
+     1
+    ]
+   ],
+   "needGroups": 3,
+   "hint": "12 加 12 再加 12，一步一步加。",
+   "learned": {
+    "title": "12×3",
+    "explain": "12+12+12=36，也就是 12×3：10×3=30，2×3=6，30+6=36。"
+   }
+  },
+  {
+   "id": "math.g3.v1.u04.sp005",
+   "itemType": "math.build",
+   "variant": "sum_pick",
+   "knowledgePoint": "math.g3.v1.u04.k002",
+   "prompt": "目标 48：16+16+16 就是 16×3。",
+   "target": 48,
+   "rows": [
+    [
+     16,
+     16,
+     16
+    ],
+    [
+     24,
+     24,
+     7
+    ],
+    [
+     8,
+     40,
+     3
+    ]
+   ],
+   "solution": [
+    [
+     0,
+     0,
+     0,
+     2
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     2,
+     1
+    ]
+   ],
+   "needGroups": 3,
+   "hint": "把 16 拆成 10 和 6，分别乘 3。",
+   "learned": {
+    "title": "16×3",
+    "explain": "16×3：10×3=30，6×3=18，30+18=48，不进位的口算也能分开算。"
+   }
+  },
+  {
+   "id": "math.g3.v1.u04.sp006",
+   "itemType": "math.build",
+   "variant": "sum_pick",
+   "knowledgePoint": "math.g3.v1.u04.k002",
+   "prompt": "目标 69：23+23+23 就是 23×3。",
+   "target": 69,
+   "rows": [
+    [
+     23,
+     23,
+     23
+    ],
+    [
+     30,
+     39,
+     8
+    ],
+    [
+     60,
+     9,
+     5
+    ]
+   ],
+   "solution": [
+    [
+     0,
+     0,
+     0,
+     2
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     2,
+     1
+    ]
+   ],
+   "needGroups": 3,
+   "hint": "23 拆成 20 和 3，分别乘 3。",
+   "learned": {
+    "title": "23×3",
+    "explain": "23×3：20×3=60，3×3=9，60+9=69。"
+   }
+  }
+ ]
+}

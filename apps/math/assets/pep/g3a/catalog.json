@@ -154,7 +154,8 @@
         }
       ],
       "stepFiles": {
-        "expr": "assets/pep/g3a/data/math-g3-unit02-expr-items.json"
+        "expr": "assets/pep/g3a/data/math-g3-unit02-expr-items.json",
+        "sumPick": "assets/pep/g3a/data/math-g3-unit02-sum-pick-items.json"
       },
       "learnFile": "assets/pep/g3a/learn/unit02.json"
     },
@@ -352,7 +353,8 @@
         }
       ],
       "stepFiles": {
-        "placeValue": "assets/pep/g3a/data/math-g3-unit04-place-value-items.json"
+        "placeValue": "assets/pep/g3a/data/math-g3-unit04-place-value-items.json",
+        "sumPick": "assets/pep/g3a/data/math-g3-unit04-sum-pick-items.json"
       },
       "learnFile": "assets/pep/g3a/learn/unit04.json"
     },
