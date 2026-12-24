@@ -118,6 +118,70 @@
           "reason": "只是形状改变，铜仍是铜。"
         }
       ]
+    },
+    {
+      "id": "basket-u01-instrument",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "title": "归位：仪器按用途放好",
+      "groupSize": 6,
+      "baskets": [
+        {
+          "id": "react",
+          "label": "做反应的容器",
+          "hint": "能装着试剂发生反应"
+        },
+        {
+          "id": "measure",
+          "label": "量取与取用",
+          "hint": "量体积或取少量液体"
+        },
+        {
+          "id": "hold",
+          "label": "固定与收集",
+          "hint": "夹住仪器、收集或装气体"
+        }
+      ],
+      "retryHint": "再想想：这件仪器主要是用来做什么的？",
+      "explain": "先看用途再归位：能装试剂反应的是容器，要量或取的是量取类，要夹住或收集的是固定与收集类。",
+      "items": [
+        {
+          "id": "i1",
+          "label": "试管",
+          "basketId": "react",
+          "reason": "少量试剂的反应容器，常温或加热都能用。"
+        },
+        {
+          "id": "i2",
+          "label": "烧杯",
+          "basketId": "react",
+          "reason": "配制溶液和较大量试剂的反应容器。"
+        },
+        {
+          "id": "i3",
+          "label": "量筒",
+          "basketId": "measure",
+          "reason": "只用来量度液体体积，不能加热，也不能当反应容器。"
+        },
+        {
+          "id": "i4",
+          "label": "滴瓶",
+          "basketId": "measure",
+          "reason": "储存少量液体试剂，用配套滴管取用。"
+        },
+        {
+          "id": "i5",
+          "label": "铁架台",
+          "basketId": "hold",
+          "reason": "固定和支持各种仪器，用于过滤、加热等操作。"
+        },
+        {
+          "id": "i6",
+          "label": "集气瓶",
+          "basketId": "hold",
+          "reason": "收集或储存少量气体。"
+        }
+      ]
     }
   ]
 }
