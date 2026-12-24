@@ -756,6 +756,45 @@
         }
       ],
       "extraFragments": []
+    },
+    {
+      "id": "fw-u03-k003",
+      "knowledgePointId": "chemistry.g9.v1.u03.k003",
+      "level": 1,
+      "title": "碎片拼词：钠与氯气反应生成氯化钠（化学式与物质名）",
+      "explain": "钠原子失去一个电子成为钠离子，氯原子得到一个电子成为氯离子，钠离子和氯离子结合形成氯化钠。",
+      "targets": [
+        {
+          "id": "nacl",
+          "prompt": "氯化钠的化学式",
+          "answer": [
+            "Na",
+            "Cl"
+          ],
+          "learn": "氯化钠的化学式是 NaCl，由钠离子和氯离子构成。"
+        },
+        {
+          "id": "name-nacl",
+          "prompt": "NaCl 的名称",
+          "answer": [
+            "氯",
+            "化",
+            "钠"
+          ],
+          "learn": "NaCl 读作氯化钠。"
+        },
+        {
+          "id": "na-ion",
+          "prompt": "钠原子失去一个电子后形成的粒子",
+          "answer": [
+            "钠",
+            "离",
+            "子"
+          ],
+          "learn": "带电的原子称为离子，钠原子失去一个电子形成钠离子。"
+        }
+      ],
+      "extraFragments": []
     }
   ]
 }
