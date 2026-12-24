@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'concept/concept_player.dart';
+import 'learn/learn_sim.dart';
 import 'story/story_data.dart';
 import 'core/slice_progress.dart';
 import 'mastery/mastery_settlement.dart';
@@ -94,16 +95,28 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
 
   // K6 斜面测速概念动画（PH-102-j）：弹层可选观看，跳过或播完都不影响进度。
   Future<void> _openInclineConcept() async {
-    final segment = await loadConceptOrNull('K6');
-    if (segment == null || !mounted) return;
-    showDialog<void>(
+    // PH-IN-81 ⑨：换成真演示——可拖滑杆换档位，看小车沿斜面跑、读路程与时间（只读，不影响进度）。
+    await showDialog<void>(
       context: context,
       builder: (ctx) => Dialog(
-        child: ConceptPlayer(
-          segment: segment,
-          animationKey: k6AnimationKey,
-          service: k6ServiceFor(),
-          onFinished: (_) => Navigator.of(ctx).pop(),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                LearnSimView(simId: 'ch01_observation_slope'),
+                const SizedBox(height: 8),
+                LxButton.secondary(
+                  key: const Key('concept-skip'),
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  label: _t('conceptClose'),
+                  expand: false,
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
