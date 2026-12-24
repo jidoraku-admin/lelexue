@@ -4,6 +4,7 @@
 import 'dart:convert';
 
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:lelexue_physics/data/option_shuffle.dart';
 
 /// 部件及其隔声档：0 低、1 中、2 高。
 class SoundPart {
@@ -244,11 +245,19 @@ SoundproofData parseSoundproofData(String source) {
         for (final e in sortJ['expectedOrder'] as List) e as String,
       ],
     ),
-    summary: SoundSummary(
-      sm['q'] as String,
-      [for (final o in sm['options'] as List) o as String],
-      (sm['answer'] as num).toInt(),
-      sm['why'] as String,
-    ),
+    summary: _summary(sm),
+  );
+}
+
+/// 选项排布（PH-IN-67）：总结题按题干固定种子洗牌。
+SoundSummary _summary(Map sm) {
+  final sh = shuffleOptions(sm['q'] as String, [
+    for (final o in sm['options'] as List) o as String,
+  ], (sm['answer'] as num).toInt());
+  return SoundSummary(
+    sm['q'] as String,
+    sh.options,
+    sh.answer,
+    sm['why'] as String,
   );
 }

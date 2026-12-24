@@ -10,6 +10,8 @@ import 'package:shared/game_kit/game_kit.dart';
 
 import 'data/choice_level.dart' show LevelFormatException;
 
+import 'package:lelexue_physics/data/option_shuffle.dart';
+
 /// 一道循环排序题的数据（物理侧，与框架解耦）。
 class SublimationSortQuestion {
   const SublimationSortQuestion({
@@ -144,14 +146,18 @@ SublimationLevel parseSublimationLevel(String source) {
   }
   if (sorts.isEmpty) throw LevelFormatException('$id.sorts 不能为空');
   final c = _obj(root['choice'], '$id.choice');
-  final options = _strings(c['options'], '$id.choice.options');
-  final answer = c['answer'];
-  if (options.length < 2 ||
-      answer is! int ||
-      answer < 0 ||
-      answer >= options.length) {
+  final rawOptions = _strings(c['options'], '$id.choice.options');
+  final rawAnswer = c['answer'];
+  if (rawOptions.length < 2 ||
+      rawAnswer is! int ||
+      rawAnswer < 0 ||
+      rawAnswer >= rawOptions.length) {
     throw LevelFormatException('$id.choice 选项至少 2 项且 answer 须为合法下标');
   }
+  // 选项排布（PH-IN-67）：按关卡 id 固定种子洗牌。
+  final shuffled = shuffleOptions('$id|choice', rawOptions, rawAnswer);
+  final options = shuffled.options;
+  final answer = shuffled.answer;
   final texts = {
     for (final e in _obj(root['texts'], '$id.texts').entries)
       e.key: _str(e.value, '$id.texts.${e.key}'),

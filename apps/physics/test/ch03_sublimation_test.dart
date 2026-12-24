@@ -64,7 +64,8 @@ void main() {
   test('选择题只有凝华判对', () {
     final q = ch03SublimationChoice;
     expect(q.options[q.correctIndex], '凝华');
-    expect(q.judge(0), isFalse);
+    expect(q.judge(q.correctIndex), isTrue);
+    expect(q.judge((q.correctIndex + 1) % q.options.length), isFalse);
   });
 
   testWidgets('页面：第一题摆好后可进入下一题', (tester) async {

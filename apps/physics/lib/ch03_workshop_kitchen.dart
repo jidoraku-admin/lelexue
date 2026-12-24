@@ -4,6 +4,7 @@
 import 'dart:convert';
 
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:lelexue_physics/data/option_shuffle.dart';
 
 /// 部件及其档位：2 为合理做法，0 为不合理做法。
 class KitchenPart {
@@ -232,12 +233,7 @@ KitchenData parseKitchenData(String source) {
         for (final e in sortJ['expectedOrder'] as List) e as String,
       ],
     ),
-    summary: KitchenSummary(
-      sm['q'] as String,
-      [for (final o in sm['options'] as List) o as String],
-      (sm['answer'] as num).toInt(),
-      sm['why'] as String,
-    ),
+    summary: _summary(sm),
     texts: {
       for (final e in (j['texts'] as Map<String, dynamic>).entries)
         e.key: e.value as String,
@@ -247,4 +243,17 @@ KitchenData parseKitchenData(String source) {
     if (!d.texts.containsKey(k)) throw FormatException('texts 缺少 $k');
   }
   return d;
+}
+
+/// 选项排布（PH-IN-67）：总结题按题干固定种子洗牌。
+KitchenSummary _summary(Map sm) {
+  final sh = shuffleOptions(sm['q'] as String, [
+    for (final o in sm['options'] as List) o as String,
+  ], (sm['answer'] as num).toInt());
+  return KitchenSummary(
+    sm['q'] as String,
+    sh.options,
+    sh.answer,
+    sm['why'] as String,
+  );
 }

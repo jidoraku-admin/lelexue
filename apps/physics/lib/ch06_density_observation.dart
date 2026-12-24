@@ -3,6 +3,7 @@
 import 'dart:convert';
 
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:lelexue_physics/data/option_shuffle.dart';
 
 class DensityPrediction {
   const DensityPrediction(this.q, this.options, this.answer);
@@ -119,12 +120,7 @@ DensityData parseDensityData(String source) {
     if (!texts.containsKey(k)) throw FormatException('texts 缺少 $k');
   }
   return DensityData(
-    [
-      for (final p in j['predictions'] as List)
-        DensityPrediction((p as Map)['q'] as String, [
-          for (final o in p['options'] as List) o as String,
-        ], (p['answer'] as num).toInt()),
-    ],
+    [for (final p in j['predictions'] as List) _densityQ(p as Map)],
     [
       for (final s in j['sorts'] as List)
         DensitySort(
@@ -162,4 +158,12 @@ String densityConclusion(DensitySort s, DensityData d) {
     'volume': r.volume.toStringAsFixed(0),
     'density': r.density.toStringAsFixed(2),
   });
+}
+
+/// 选项排布（PH-IN-67）：按题干固定种子洗牌。
+DensityPrediction _densityQ(Map p) {
+  final sh = shuffleOptions(p['q'] as String, [
+    for (final o in p['options'] as List) o as String,
+  ], (p['answer'] as num).toInt());
+  return DensityPrediction(p['q'] as String, sh.options, sh.answer);
 }

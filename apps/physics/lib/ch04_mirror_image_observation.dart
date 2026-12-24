@@ -1,6 +1,8 @@
 // 第四章「平面镜成像」观测关纯逻辑（原创）：先预测像的位置，再对照读数；答案由数据推出。
 import 'dart:convert';
 
+import 'package:lelexue_physics/data/option_shuffle.dart';
+
 class MirrorReading {
   const MirrorReading(this.object, this.image, this.sameSize, this.virtual);
 
@@ -96,12 +98,7 @@ MirrorData parseMirrorData(String source) {
           r['virtual'] as bool,
         ),
     ],
-    [
-      for (final q in j['questions'] as List)
-        MirrorQuestion((q as Map)['q'] as String, [
-          for (final o in q['options'] as List) o as String,
-        ], (q['answer'] as num).toInt()),
-    ],
+    [for (final q in j['questions'] as List) _mirrorQ(q as Map)],
     texts,
   );
 }
@@ -123,3 +120,11 @@ String mirrorConclusion(bool predictionCorrect, MirrorData d) {
 int mirrorStars(bool predictionCorrect, int correct, int total) =>
     (predictionCorrect ? 1 : 0) +
     (total >= 5 && correct / total >= 0.8 ? 1 : 0);
+
+/// 选项排布（PH-IN-67）：按题干固定种子洗牌。
+MirrorQuestion _mirrorQ(Map q) {
+  final sh = shuffleOptions(q['q'] as String, [
+    for (final o in q['options'] as List) o as String,
+  ], (q['answer'] as num).toInt());
+  return MirrorQuestion(q['q'] as String, sh.options, sh.answer);
+}

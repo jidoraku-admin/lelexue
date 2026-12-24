@@ -1,6 +1,8 @@
 // 第三章「熔化和凝固」观测关纯逻辑（原创）：先预测，再对照曲线；答案由曲线数据推出。
 import 'dart:convert';
 
+import 'package:lelexue_physics/data/option_shuffle.dart';
+
 enum MeltTrend { rising, plateau, fallThenRise }
 
 extension MeltTrendLabel on MeltTrend {
@@ -111,13 +113,21 @@ class MeltQuestion {
     required this.curveIndex,
   });
 
-  factory MeltQuestion.fromJson(Map<String, dynamic> j) => MeltQuestion(
-    id: j['id'] as String,
-    prompt: j['prompt'] as String,
-    options: List<String>.from(j['options'] as List),
-    correctIndex: j['correctIndex'] as int,
-    curveIndex: j['curveIndex'] as int,
-  );
+  factory MeltQuestion.fromJson(Map<String, dynamic> j) {
+    // 选项排布（PH-IN-67）：按题 id 固定种子洗牌。
+    final sh = shuffleOptions(
+      j['id'] as String,
+      List<String>.from(j['options'] as List),
+      j['correctIndex'] as int,
+    );
+    return MeltQuestion(
+      id: j['id'] as String,
+      prompt: j['prompt'] as String,
+      options: sh.options,
+      correctIndex: sh.answer,
+      curveIndex: j['curveIndex'] as int,
+    );
+  }
 
   final String id;
   final String prompt;
