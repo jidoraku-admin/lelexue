@@ -46,7 +46,7 @@ void main() {
 
   test('目录里没有声明的步骤、挑战与开岛动画，单元就没有', () {
     final u7 = catalog.units.firstWhere((u) => u.unitNo == 7);
-    expect(u7.stepFiles.keys, ['pairing']); // MA-72：只接入搭配树
+    expect(u7.stepFiles.keys, ['pairing', 'sumPick']); // MA-72 搭配树、MA-105 凑数框选
     expect(u7.hasChallenge, isFalse);
     expect(u7.intro, isNull);
     expect(u7.viewpointConcepts, isFalse);
@@ -71,7 +71,7 @@ void main() {
     expect(having('fractionOps'), {6}); // MA-72：分数条拼板接入第 6 单元
     expect(having('pairing'), {7}); // MA-72：搭配树接入第 7 单元
     expect(having('placeValue'), {4});
-    expect(having('sumPick'), {2, 3, 4, 6}); // MA-105
+    expect(having('sumPick'), {2, 3, 4, 6, 7}); // MA-105
     expect(having('tilePlace'), {6}); // MA-104
     expect(having('lineClear'), {4, 6}); // MA-104：第 4 单元凑十、第 6 单元分数
   });

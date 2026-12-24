@@ -1,0 +1,264 @@
+{
+ "_meta": {
+  "format": "math.build variant=sum_pick（MA-105 凑数框选；设计依据 docs/planning/round2-gameplay-refs-batch2-2026-12-24.md）",
+  "note": "第 7 单元第 1 课 数与运算复习；只用本册前面学过的口算乘法、数位、加减凑整；原创题面；rows 为数字方阵，solution 为一种可行的框法（r0,c0,r1,c1，含端点），needGroups＝过关需要框掉的组数；status=draft，发布需真人题库审核（0016）"
+ },
+ "groupSize": 5,
+ "items": [
+  {
+   "id": "math.g3.v1.u07.sp001",
+   "itemType": "math.build",
+   "variant": "sum_pick",
+   "knowledgePoint": "math.g3.v1.u07.k001",
+   "prompt": "目标 36：12+12+12 就是 12×3，在行里框出加起来是 36 的相邻数。",
+   "target": 36,
+   "rows": [
+    [
+     12,
+     12,
+     12
+    ],
+    [
+     9,
+     27,
+     5
+    ],
+    [
+     30,
+     6,
+     4
+    ]
+   ],
+   "solution": [
+    [
+     0,
+     0,
+     0,
+     2
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     2,
+     1
+    ]
+   ],
+   "needGroups": 3,
+   "hint": "12×3，先算 10×3 再算 2×3。",
+   "learned": {
+    "title": "口算 12×3",
+    "explain": "10×3=30，2×3=6，30+6=36，所以 12×3=36。"
+   }
+  },
+  {
+   "id": "math.g3.v1.u07.sp002",
+   "itemType": "math.build",
+   "variant": "sum_pick",
+   "knowledgePoint": "math.g3.v1.u07.k001",
+   "prompt": "目标 120：40+40+40 就是 40×3。",
+   "target": 120,
+   "rows": [
+    [
+     40,
+     40,
+     40
+    ],
+    [
+     60,
+     60,
+     9
+    ],
+    [
+     100,
+     20,
+     7
+    ]
+   ],
+   "solution": [
+    [
+     0,
+     0,
+     0,
+     2
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     2,
+     1
+    ]
+   ],
+   "needGroups": 3,
+   "hint": "4 个十乘 3 是几个十？",
+   "learned": {
+    "title": "整十数乘一位数",
+    "explain": "40×3：4×3=12，12 个十就是 120。"
+   }
+  },
+  {
+   "id": "math.g3.v1.u07.sp003",
+   "itemType": "math.build",
+   "variant": "sum_pick",
+   "knowledgePoint": "math.g3.v1.u07.k002",
+   "prompt": "目标 1000：10 个一百是一千。框出加起来是 1000 的相邻数。",
+   "target": 1000,
+   "rows": [
+    [
+     400,
+     600,
+     50
+    ],
+    [
+     300,
+     700,
+     20
+    ],
+    [
+     500,
+     500,
+     80
+    ]
+   ],
+   "solution": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     2,
+     1
+    ]
+   ],
+   "needGroups": 3,
+   "hint": "几个百合起来是 10 个百？",
+   "learned": {
+    "title": "10 个一百是一千",
+    "explain": "400+600：4 个百加 6 个百是 10 个百，10 个百就是 1000。"
+   }
+  },
+  {
+   "id": "math.g3.v1.u07.sp004",
+   "itemType": "math.build",
+   "variant": "sum_pick",
+   "knowledgePoint": "math.g3.v1.u07.k003",
+   "prompt": "目标 100：先把能凑成整百的两个数加起来。",
+   "target": 100,
+   "rows": [
+    [
+     24,
+     76,
+     5
+    ],
+    [
+     58,
+     42,
+     9
+    ],
+    [
+     35,
+     65,
+     1
+    ]
+   ],
+   "solution": [
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     2,
+     1
+    ]
+   ],
+   "needGroups": 3,
+   "hint": "个位相加是 10 的两个数，往往能凑整。",
+   "learned": {
+    "title": "加法凑整",
+    "explain": "24+76：个位 4+6=10，向十位进 1，十位 2+7+1=10，合起来是 100。"
+   }
+  },
+  {
+   "id": "math.g3.v1.u07.sp005",
+   "itemType": "math.build",
+   "variant": "sum_pick",
+   "knowledgePoint": "math.g3.v1.u07.k003",
+   "prompt": "目标 100：三个数也能凑，先看哪些数加起来是整百。",
+   "target": 100,
+   "rows": [
+    [
+     30,
+     30,
+     40
+    ],
+    [
+     45,
+     55,
+     3
+    ],
+    [
+     18,
+     82,
+     6
+    ]
+   ],
+   "solution": [
+    [
+     0,
+     0,
+     0,
+     2
+    ],
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     2,
+     1
+    ]
+   ],
+   "needGroups": 3,
+   "hint": "先把整十数加起来看看。",
+   "learned": {
+    "title": "连加凑整",
+    "explain": "30+30+40=100：先算 30+30=60，再加 40 得 100；凑成整百后接着算更方便。"
+   }
+  }
+ ]
+}
