@@ -6,11 +6,7 @@ import 'dart:convert';
 import '../catalog/kp_id.dart';
 
 const Map<String, int> rulerUnitMm = {'mm': 1, 'cm': 10, 'dm': 100};
-const Map<String, String> rulerUnitName = {
-  'mm': '毫米',
-  'cm': '厘米',
-  'dm': '分米',
-};
+const Map<String, String> rulerUnitName = {'mm': '毫米', 'cm': '厘米', 'dm': '分米'};
 const int rulerDefaultGroupSize = 5;
 
 /// 标记点相对物体的位置：标记偏长、偏短、对准。
@@ -89,9 +85,7 @@ List<RulerItem> parseRulerItems(String source) {
         kp is! String ||
         prompt is! String ||
         name is! String) {
-      throw const FormatException(
-        'id、knowledgePoint、prompt、objectName 必须是字符串',
-      );
+      throw const FormatException('id、knowledgePoint、prompt、objectName 必须是字符串');
     }
     if (e['itemType'] != 'math.build' || e['variant'] != 'measure_length') {
       throw FormatException(

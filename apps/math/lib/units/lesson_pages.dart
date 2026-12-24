@@ -200,6 +200,7 @@ class _LessonListPageState extends State<LessonListPage> {
       MaterialPageRoute(
         builder: (_) => MathStoryFilmPage(
           film: film,
+          unitNo: widget.unitNo,
           backendFactory: widget.storyBackendFactory,
           onFinishedGoLesson: goLesson,
           onFallback: goLesson,

@@ -2,6 +2,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/story_film/story_film_all.dart';
 
+import '../feedback/math_feedback.dart';
+
 /// 带画面视图的后端：打开成功后通知页面重绘，让视频画面显示出来。
 class _ViewBackend extends VideoPlayerStoryFilmBackend {
   _ViewBackend(this.onOpened);
@@ -24,9 +26,11 @@ class MathStoryFilmPage extends StatefulWidget {
     required this.onFallback,
     required this.onSkip,
     this.backendFactory,
+    this.unitNo,
   });
 
   final StoryFilm film;
+  final int? unitNo;
   final StoryFilmBackendFactory? backendFactory;
   final VoidCallback onFinishedGoLesson;
   final VoidCallback onFallback;
@@ -74,6 +78,10 @@ class _MathStoryFilmPageState extends State<MathStoryFilmPage> {
               film: widget.film,
               backendFactory: _make,
               goLessonLabel: '去学第一课',
+              feedback: MathFeedback.forFilm(
+                filmId: widget.film.id,
+                unit: widget.unitNo,
+              ),
               onFinishedGoLesson: _once(widget.onFinishedGoLesson),
               onFallback: _once(widget.onFallback),
               onSkip: _once(widget.onSkip),

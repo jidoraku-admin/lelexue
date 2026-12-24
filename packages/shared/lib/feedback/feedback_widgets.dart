@@ -156,12 +156,34 @@ class _FeedbackSheetState extends State<FeedbackSheet> {
     );
   }
 
+  static const _icons = <String, IconData>{
+    '这里的＿＿错了': Icons.touch_app_outlined,
+    '错在哪': Icons.help_outline,
+    '应该是＿＿': Icons.check_circle_outline,
+    '我觉得这一段＿＿': Icons.thumbs_up_down_outlined,
+    '因为＿＿': Icons.lightbulb_outline,
+  };
+
+  /// 学生版短句前加图标（0092 第 15 条），老师版保持纯文字。
   Widget _section(String title, Widget body) => Padding(
     padding: const EdgeInsets.only(top: 8),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: const TextStyle(color: LxColors.textSecondary)),
+        Row(
+          children: [
+            if (!_teacher && _icons[title] != null) ...[
+              Icon(
+                _icons[title],
+                key: Key('icon:$title'),
+                size: 18,
+                color: LxColors.textSecondary,
+              ),
+              const SizedBox(width: 4),
+            ],
+            Text(title, style: const TextStyle(color: LxColors.textSecondary)),
+          ],
+        ),
         body,
       ],
     ),

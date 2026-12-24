@@ -43,7 +43,10 @@ class BuildButtonTheme extends StatelessWidget {
           style: TextButton.styleFrom(
             foregroundColor: LxColors.text,
             disabledForegroundColor: const Color(0xFF6B7280),
-            textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+            textStyle: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       ),

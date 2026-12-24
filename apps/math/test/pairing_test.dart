@@ -69,6 +69,7 @@ String _feedbackText(WidgetTester t) =>
     t.widget<Text>(find.byKey(const Key('pairing-feedback'))).data!;
 
 void main() {
+  hatTests();
   group('判定', () {
     final item = parsePairingItems(
       _one({
@@ -303,3 +304,40 @@ List<PairingItem> _otherPlusFirst() => parsePairingItems(
     'items': [_base()],
   }),
 );
+
+void hatTests() {
+  group('加帽子（三组搭配）', () {
+    List<PairingItem> hatItems() => parsePairingItems(
+      _one({
+        'groupC': ['c1', 'c2'],
+      }),
+    );
+
+    test('全集是 2×2×2=8 种', () {
+      expect(hatItems().first.allPairs.length, 8);
+    });
+
+    test('漏一种不算对，全配才对', () {
+      final item = hatItems().first;
+      final all = item.allPairs;
+      expect(judgePairing(item, all.skip(1).toSet()).correct, isFalse);
+      expect(judgePairing(item, all).correct, isTrue);
+    });
+
+    testWidgets('依次点上衣、裤子、帽子长出一根枝', (t) async {
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: PairingPracticePage(items: hatItems())),
+        ),
+      );
+      await t.tap(find.byKey(const Key('pairing-top-0')));
+      await t.pump();
+      await t.tap(find.byKey(const Key('pairing-bottom-1')));
+      await t.pump();
+      expect(find.text('树上长出 0 根枝'), findsOneWidget);
+      await t.tap(find.byKey(const Key('pairing-hat-1')));
+      await t.pump();
+      expect(find.text('树上长出 1 根枝'), findsOneWidget);
+    });
+  });
+}
