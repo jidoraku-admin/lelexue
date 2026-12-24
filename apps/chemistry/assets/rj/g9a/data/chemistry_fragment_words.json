@@ -795,6 +795,47 @@
         }
       ],
       "extraFragments": []
+    },
+    {
+      "id": "fw-u04-k007",
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "level": 1,
+      "title": "碎片拼词：化合价与化学式（化学式与物质名）",
+      "explain": "化合物中正负化合价的代数和为零，据此可写出化学式：Al 为 +3 价、O 为 −2 价时，2×(+3)+3×(−2)=0，所以是 Al₂O₃；Mg 为 +2 价、Cl 为 −1 价时，(+2)+2×(−1)=0，所以是 MgCl₂。",
+      "targets": [
+        {
+          "id": "al2o3",
+          "prompt": "氧化铝的化学式（Al 为 +3 价、O 为 −2 价）",
+          "answer": [
+            "Al",
+            "₂",
+            "O",
+            "₃"
+          ],
+          "learn": "氧化铝的化学式是 Al₂O₃：2×(+3)+3×(−2)=0。"
+        },
+        {
+          "id": "mgcl2",
+          "prompt": "氯化镁的化学式（Mg 为 +2 价、Cl 为 −1 价）",
+          "answer": [
+            "Mg",
+            "Cl",
+            "₂"
+          ],
+          "learn": "氯化镁的化学式是 MgCl₂：(+2)+2×(−1)=0。"
+        },
+        {
+          "id": "name-mgcl2",
+          "prompt": "MgCl₂ 的名称",
+          "answer": [
+            "氯",
+            "化",
+            "镁"
+          ],
+          "learn": "MgCl₂ 读作氯化镁。"
+        }
+      ],
+      "extraFragments": []
     }
   ]
 }
