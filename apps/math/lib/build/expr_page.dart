@@ -241,7 +241,10 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
               key: const Key('expr-trace'),
               children: [
                 for (var i = 0; i < trace.length; i++)
-                  Text('第 ${i + 1} 步：${trace[i].text}', key: Key('expr-trace-$i')),
+                  Text(
+                    '第 ${i + 1} 步：${trace[i].text}',
+                    key: Key('expr-trace-$i'),
+                  ),
               ],
             ),
           ],
@@ -291,11 +294,11 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
 
   Widget _parenChip(ExprItem item, ParenSpan? span) {
     final selected = _parens == span;
-    final label = span == null
-        ? '不加括号'
-        : _spanText(item, span);
+    final label = span == null ? '不加括号' : _spanText(item, span);
     return GestureDetector(
-      key: Key('expr-paren-${span == null ? 'none' : '${span.start}-${span.end}'}'),
+      key: Key(
+        'expr-paren-${span == null ? 'none' : '${span.start}-${span.end}'}',
+      ),
       onTap: _solved
           ? null
           : () => setState(() {
@@ -315,7 +318,8 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
     final b = StringBuffer('(');
     for (var i = s.start; i <= s.end; i++) {
       b.write(item.tokens[2 * i]);
-      if (i < s.end) b.write(' ${item.operatorAt(i) == '-' ? '−' : item.operatorAt(i)} ');
+      if (i < s.end)
+        b.write(' ${item.operatorAt(i) == '-' ? '−' : item.operatorAt(i)} ');
     }
     b.write(')');
     return b.toString();
@@ -357,7 +361,10 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
                 key: Key('expr-slot-$i'),
                 onTap: i < _order.length ? () => _removeAt(i) : null,
                 child: LxCard(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
                   child: Text(
                     i < _order.length
                         ? '先后 ${i + 1}：${item.cardLabel(_order[i])}'

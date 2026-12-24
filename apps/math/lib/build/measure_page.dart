@@ -176,7 +176,10 @@ class _MassPracticePageState extends State<MassPracticePage> {
       padding: const EdgeInsets.all(24),
       child: Column(
         children: [
-          Text('第 ${_index + 1} / $_count 题', key: const Key('measure-progress')),
+          Text(
+            '第 ${_index + 1} / $_count 题',
+            key: const Key('measure-progress'),
+          ),
           const SizedBox(height: 8),
           Text(
             item.prompt,
@@ -193,7 +196,8 @@ class _MassPracticePageState extends State<MassPracticePage> {
             runSpacing: 8,
             alignment: WrapAlignment.center,
             children: [
-              for (final g in item.weightSteps) _weightChip(g, enabled: !_solved),
+              for (final g in item.weightSteps)
+                _weightChip(g, enabled: !_solved),
             ],
           ),
           if (_feedback != null) ...[
@@ -261,7 +265,8 @@ class _MassPracticePageState extends State<MassPracticePage> {
       ],
     );
     final right = DragTarget<int>(
-      onWillAcceptWithDetails: (d) => !_solved && _pan.length < measureMaxPieces,
+      onWillAcceptWithDetails: (d) =>
+          !_solved && _pan.length < measureMaxPieces,
       onAcceptWithDetails: (d) => _add(d.data),
       builder: (context, candidate, rejected) => LxCard(
         key: const Key('measure-pan'),
@@ -308,7 +313,8 @@ class _MassPracticePageState extends State<MassPracticePage> {
       color: enabled ? LxColors.explainBg : LxColors.background,
       child: Text(massLabel(g), style: const TextStyle(fontSize: 18)),
     );
-    if (!enabled) return KeyedSubtree(key: Key('measure-weight-$g'), child: chip);
+    if (!enabled)
+      return KeyedSubtree(key: Key('measure-weight-$g'), child: chip);
     return Draggable<int>(
       key: Key('measure-weight-$g'),
       data: g,
