@@ -9,6 +9,7 @@ import '../../content/chemistry_guide.dart';
 import '../chemistry_result.dart';
 import '../../content/chemistry_unit1_match_content.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../report_entry.dart';
 
 /// 第一单元「仪器配对」：先点一件仪器，再点它的用途，完成配对。
 ///
@@ -157,6 +158,7 @@ class _U1MatchPageState extends State<U1MatchPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: widget.title,
+      report: ChemReportButton(targetId: widget.title),
       onClose: () => Navigator.of(context).maybePop(),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -317,6 +319,7 @@ class U1MatchLoader extends StatelessWidget {
           return LessonScaffold(
             subject: 'chemistry',
             title: 'U1 仪器配对',
+            report: ChemReportButton(targetId: 'U1 仪器配对'),
             onClose: () => Navigator.of(context).maybePop(),
             body: const Center(
               child: Text(
@@ -330,6 +333,7 @@ class U1MatchLoader extends StatelessWidget {
           return LessonScaffold(
             subject: 'chemistry',
             title: 'U1 仪器配对',
+            report: ChemReportButton(targetId: 'U1 仪器配对'),
             onClose: () => Navigator.of(context).maybePop(),
             body: const Padding(
               padding: EdgeInsets.all(16),

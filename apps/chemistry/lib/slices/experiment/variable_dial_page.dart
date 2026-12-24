@@ -3,6 +3,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/experiment_models.dart';
 import '../../content/variable_dial_judge.dart';
+import '../report_entry.dart';
 
 /// 观察记录表中的一行。
 class ObservationEntry {
@@ -98,6 +99,7 @@ class _VariableDialPageState extends State<VariableDialPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: '控制变量 ${e.id}',
+      report: ChemReportButton(targetId: '控制变量 ${e.id}'),
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

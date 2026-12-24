@@ -7,6 +7,7 @@ import '../../content/e3_question_loader.dart';
 import '../../content/question.dart';
 import '../../scoring/chemistry_scoring.dart';
 import '../quiz_page.dart';
+import '../report_entry.dart';
 
 /// E3：氧气的检验（学科内现象预测，k003）。玩法留在学科内，不使用共通框架。
 /// 题目从数据文件加载（C2-03）。
@@ -38,6 +39,7 @@ class _E3PageState extends State<E3Page> {
           return LessonScaffold(
             subject: 'chemistry',
             title: 'E3 氧气的检验',
+            report: ChemReportButton(targetId: 'E3 氧气的检验'),
             onClose: () => Navigator.of(context).maybePop(),
             body: Center(
               child: snap.hasError
