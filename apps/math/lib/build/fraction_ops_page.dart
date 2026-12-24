@@ -254,6 +254,17 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
     );
   }
 
+  /// 带标注的分数条：条下写「名字：份数/分母」，让拼板和题干对得上。
+  Widget _labeled(String keyPrefix, int d, int n, String name) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _strip(keyPrefix, d, _firstN(n)),
+        Text('$name：$n/$d', key: Key('$keyPrefix-label')),
+      ],
+    );
+  }
+
   Set<int> _firstN(int n) => {for (var i = 0; i < n; i++) i};
 
   /// 加减：上面是参照条（只读），下面是自己涂的结果条。
@@ -266,9 +277,9 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
           runSpacing: 8,
           alignment: WrapAlignment.center,
           children: [
-            _strip('fops-a', d, _firstN(item.a)),
+            _labeled('fops-a', d, item.a, '第一条'),
             if (item.mode == FractionOpsMode.add)
-              _strip('fops-b', d, _firstN(item.b)),
+              _labeled('fops-b', d, item.b, '第二条'),
           ],
         ),
         const SizedBox(height: 12),
