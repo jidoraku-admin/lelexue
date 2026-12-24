@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'build_button_theme.dart';
+import 'math_settlement.dart';
 import 'length_judge.dart';
 
 // —— 数据与判定规则在 length_judge.dart（#2758），此处只做按比例画条块与反馈文案 ——
@@ -178,11 +179,12 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
   @override
   Widget build(BuildContext context) {
     if (_index >= widget.items.length) {
-      return Center(
-        child: Text(
-          '条块练习完成！本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
-          key: const Key('length-summary'),
-        ),
+      return mathSettlement(
+        prefix: 'length',
+        tracker: _tracker,
+        learned: mathLearnedItems([
+          for (final it in widget.items) (title: it.prompt, hint: it.hint),
+        ]),
       );
     }
     final item = _item;
