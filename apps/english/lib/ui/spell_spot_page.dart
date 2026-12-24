@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../data/english_assets.dart';
 import '../domain/spell_spot_adapter.dart';
 import '../domain/spell_spot_round.dart';
+import 'english_settlement.dart';
 import 'finger_hint.dart';
 import 'lx_loading_view.dart';
 import 'word_icon.dart';
@@ -35,6 +36,8 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
   String? _notice;
   bool _finished = false;
   bool _fixed = false;
+  int _firstTry = 0;
+  bool _qMissed = false;
 
   @override
   void initState() {
@@ -49,6 +52,8 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
     _notice = null;
     _finished = false;
     _fixed = false;
+    _firstTry = 0;
+    _qMissed = false;
   }
 
   void _tap(int i) {
@@ -56,7 +61,12 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
     final res = r.tap(i);
     setState(() {
       _notice = res == SpotMove.wrong ? '这个字母没错，再看看别的。' : null;
-      if (res == SpotMove.right) _fixed = true;
+      if (res == SpotMove.wrong) _qMissed = true;
+      if (res == SpotMove.right) {
+        _fixed = true;
+        if (!_qMissed) _firstTry++;
+        _qMissed = false;
+      }
     });
   }
 
@@ -85,14 +95,16 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
           );
         }
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('spell-spot-result'),
-              learnedNames: r.learned,
-              primaryLabel: '再来一组',
-              onPrimary: () => setState(() => _start(_data!)),
-              onGrowth: close,
-            ),
+          return EnglishSettlement(
+            key: const ValueKey('spell-spot-result'),
+            firstTryCorrect: _firstTry,
+            total: r.total,
+            learned: [
+              for (final w in r.learned)
+                SettlementLearnedItem(title: w, explanation: '正确拼写是 $w'),
+            ],
+            onReplay: () => setState(() => _start(_data!)),
+            onBack: close,
           );
         }
         // 刚改正的那题：r 已前进，展示刚学的正确词。

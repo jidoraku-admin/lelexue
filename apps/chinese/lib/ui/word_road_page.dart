@@ -5,7 +5,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
-    show LessonScaffold, LxButton, LxCard, LxColors;
+    show LessonScaffold, LxButton, LxCard, LxColors, SettlementPanel;
 
 import '../domain/word_chain_session.dart';
 import 'word_road_board.dart';
@@ -76,6 +76,8 @@ class _WordRoadPageState extends State<WordRoadPage> {
   int _streakWrong = 0;
   bool _bounce = false;
   int _roads = 0;
+  int _firstTry = 0;
+  bool _roadWrong = false;
   bool _allDone = false;
 
   WordChainRound get _round => _queue[_index];
@@ -91,6 +93,7 @@ class _WordRoadPageState extends State<WordRoadPage> {
         _bounce = false;
       } else {
         _streakWrong++;
+        _roadWrong = true;
         _bounce = true;
       }
     });
@@ -101,11 +104,13 @@ class _WordRoadPageState extends State<WordRoadPage> {
     _laid.clear();
     _streakWrong = 0;
     _bounce = false;
+    _roadWrong = false;
   }
 
   void _next() {
     setState(() {
       _roads++;
+      if (!_roadWrong) _firstTry++;
       if (_index + 1 >= _queue.length) {
         _allDone = true;
         widget.onComplete?.call();
@@ -120,6 +125,7 @@ class _WordRoadPageState extends State<WordRoadPage> {
     _queue = orderRoadRounds(widget.rounds);
     _index = 0;
     _roads = 0;
+    _firstTry = 0;
     _allDone = false;
     _reset();
   });
@@ -155,18 +161,20 @@ class _WordRoadPageState extends State<WordRoadPage> {
         total: _queue.length,
         onClose: () => Navigator.of(context).maybePop(),
         body: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
               '你接对了 $_roads 条路',
               key: const ValueKey('road-result'),
               style: const TextStyle(fontSize: 22, color: LxColors.text),
             ),
-            const SizedBox(height: 12),
-            LxButton.primary(
-              key: const ValueKey('road-again'),
-              label: '再玩一次',
-              onPressed: _again,
+            Expanded(
+              child: SettlementPanel(
+                key: const ValueKey('road-settlement'),
+                firstTryCorrect: _firstTry,
+                total: _queue.length,
+                onReplay: _again,
+                onBackToLesson: () => Navigator.of(context).maybePop(),
+              ),
             ),
           ],
         ),

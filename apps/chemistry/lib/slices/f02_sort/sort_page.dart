@@ -5,7 +5,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/sort_loader.dart';
 import '../../scoring/chemistry_scoring.dart';
-import '../chemistry_result.dart';
+import '../chem_settlement.dart';
 import '../report_entry.dart';
 
 /// F-02 实验步骤排序页（化学适配层）。无倒计时；首次提交计一次作答（一次成功才算正确），
@@ -96,11 +96,14 @@ class _SortPageState extends State<SortPage> {
         report: ChemReportButton(targetId: q.title),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
-        body: ChemistryResult(
-          correct: _firstTry ? 1 : 0,
+        body: ChemSettlement(
+          firstTryCorrect: _firstTry ? 1 : 0,
           total: 1,
-          learnedCount: _firstTry ? 1 : 0,
-          guideLine: _result ?? q.explain,
+          learned: [
+            SettlementLearnedItem(title: '这一关排序', explanation: q.explain),
+            if (q.criticalTip.isNotEmpty)
+              SettlementLearnedItem(title: '安全提示', explanation: q.criticalTip),
+          ],
         ),
       );
     }

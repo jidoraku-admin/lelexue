@@ -305,8 +305,12 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
   int _index = 0;
   bool _missed = false;
   bool _solved = false;
+  int _roundCorrect = 0;
+  int _roundTotal = 0;
 
   void _record() {
+    _roundTotal++;
+    if (!_missed) _roundCorrect++;
     _tracker.record(widget.items[_index].knowledgePointId, !_missed);
     final drafts = _tracker.takeNewDrafts();
     if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
@@ -315,7 +319,19 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
   @override
   Widget build(BuildContext context) {
     if (_index >= widget.items.length) {
-      return mathSettlement(prefix: 'tile', tracker: _tracker);
+      return mathSettlement(
+        prefix: 'tile',
+        tracker: _tracker,
+        firstTryCorrect: _roundCorrect,
+        total: _roundTotal,
+        onReplay: () => setState(() {
+          _index = 0;
+          _missed = false;
+          _solved = false;
+          _roundCorrect = 0;
+          _roundTotal = 0;
+        }),
+      );
     }
     final item = widget.items[_index];
     return SingleChildScrollView(
