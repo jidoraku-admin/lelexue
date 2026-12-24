@@ -27,9 +27,11 @@ class TileItem {
     required this.prompt,
     required this.target,
     required this.pieces,
+    this.knowledgePointId = '',
   });
   final String id;
   final String prompt;
+  final String knowledgePointId;
 
   /// 要拼满的目标格子。
   final Set<Cell> target;
@@ -128,7 +130,15 @@ List<TileItem> parseTileItems(String source) {
     if (pieces.fold<int>(0, (s, p) => s + p.area) != target.length) {
       throw FormatException('$id：块的总格数须等于目标格数');
     }
-    items.add(TileItem(id: id, prompt: prompt, target: target, pieces: pieces));
+    items.add(
+      TileItem(
+        id: id,
+        prompt: prompt,
+        target: target,
+        pieces: pieces,
+        knowledgePointId: kp,
+      ),
+    );
   }
   return items;
 }
