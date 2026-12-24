@@ -40,6 +40,21 @@ Future<void> _answerAll(WidgetTester tester, int option) async {
 }
 
 void main() {
+  testWidgets('答错提示正确答案，答对点亮石板，结算写点亮数', (tester) async {
+    await tester.pumpWidget(_page(_bank()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('错'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('答错了，正确答案：对'), findsOneWidget);
+    await tester.tap(find.text('对'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('点亮一块石板'), findsOneWidget);
+    await tester.tap(find.text('对'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('ruin-lit')), findsOneWidget);
+    expect(find.text('点亮了 2 / 3 块石板'), findsOneWidget);
+  });
+
   testWidgets('游戏大厅可进入遗迹修复，真实题库出遗迹', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
