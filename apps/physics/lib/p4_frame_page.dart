@@ -6,6 +6,8 @@ import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'feedback_entry.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/widgets/widgets.dart';
 
 import 'concept/concept_player.dart';
@@ -150,6 +152,11 @@ class _P4FramePageState extends State<P4FramePage> {
       }),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'p4_frame',
+        kind: FeedbackTargetKind.game,
+        unit: 'u1',
+      ),
       trailing: LxButton.secondary(
         key: const Key('concept-k3-open'),
         onPressed: _openConcept,
