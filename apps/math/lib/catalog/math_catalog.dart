@@ -150,6 +150,9 @@ class MathCatalog {
             mainGame: lm['mainGame'] is String
                 ? lm['mainGame'] as String
                 : null,
+            noGameReason: lm['noGameReason'] is String
+                ? lm['noGameReason'] as String
+                : null,
             checkItemIds: [
               if (lm['checkItemIds'] is List)
                 for (final c in lm['checkItemIds'] as List) c as String,

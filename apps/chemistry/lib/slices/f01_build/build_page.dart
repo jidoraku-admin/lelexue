@@ -6,6 +6,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../../content/build_loader.dart';
 import '../../scoring/chemistry_scoring.dart';
 import 'build_button_theme.dart';
+import '../report_entry.dart';
 
 /// F-01 拖拽搭建页（化学适配层）。无倒计时；首次提交计一次作答（一次成功才算正确），
 /// 之后重试只给反馈，不再计入。关键槽位放错弹出原理安全提示，不渲染危险画面。
@@ -64,6 +65,7 @@ class _BuildPageState extends State<BuildPage> {
       return LessonScaffold(
         subject: 'chemistry',
         title: q.title,
+        report: ChemReportButton(targetId: q.title),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: Padding(
@@ -88,6 +90,7 @@ class _BuildPageState extends State<BuildPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: q.title,
+      report: ChemReportButton(targetId: q.title),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(

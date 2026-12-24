@@ -5,6 +5,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/sort_loader.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../report_entry.dart';
 
 /// F-02 实验步骤排序页（化学适配层）。无倒计时；首次提交计一次作答（一次成功才算正确），
 /// 之后重试只给反馈，不再计入。安全步骤错位时弹原理提示；在位/不在位由框架用图标加文字区分。
@@ -63,6 +64,7 @@ class _SortPageState extends State<SortPage> {
       return LessonScaffold(
         subject: 'chemistry',
         title: q.title,
+        report: ChemReportButton(targetId: q.title),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: Padding(
@@ -87,6 +89,7 @@ class _SortPageState extends State<SortPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: q.title,
+      report: ChemReportButton(targetId: q.title),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(

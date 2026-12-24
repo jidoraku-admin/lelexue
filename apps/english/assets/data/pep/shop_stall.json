@@ -1,7 +1,7 @@
 {
  "edition": "pep",
  "authored_by": "ai",
- "validation": "not_checked",
+ "validation": "passed",
  "note": "摆摊找零（R4）数据，新课只改此文件（决定 0082）；U1–U3 数据已按 EN-T-329 删除；U6 按教材 p67–68 购物情景重建（EN-T-331）：问 How many ___? 答数字，数量对了再说 That's ten yuan, please. / Here you are.",
  "units": {
   "unit6": {

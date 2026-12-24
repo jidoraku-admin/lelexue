@@ -7,6 +7,7 @@ import '../../content/question.dart';
 import '../../content/unit1_question_loader.dart';
 import '../../scoring/chemistry_scoring.dart';
 import '../quiz_page.dart';
+import '../report_entry.dart';
 
 /// E2 题组在第二单元题目数据中的标识（C2-02，0024：题目来自数据文件）。
 const String unit2SetE2 = 'U2-E2';
@@ -49,6 +50,7 @@ class _E2PageState extends State<E2Page> {
           return LessonScaffold(
             subject: 'chemistry',
             title: 'E2 过氧化氢制氧',
+            report: ChemReportButton(targetId: 'E2 过氧化氢制氧'),
             onClose: () => Navigator.of(context).maybePop(),
             body: Center(
               child: snap.hasError

@@ -8,6 +8,7 @@ import '../../content/build_run_model.dart';
 import '../../scoring/chemistry_scoring.dart';
 import 'build_button_theme.dart';
 import 'run_stage.dart';
+import '../report_entry.dart';
 
 /// C-R4 搭建加「试运行」：装好后点「试运行」，装置按装配结果出现现象。
 /// 判定仍用 [DragBuildEngine.submit]；首次提交计一次作答，重试只给反馈，不扣分、不计时。
@@ -71,6 +72,7 @@ class _BuildRunPageState extends State<BuildRunPage> {
       return LessonScaffold(
         subject: 'chemistry',
         title: q.title,
+        report: ChemReportButton(targetId: q.title),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: Padding(
@@ -96,6 +98,7 @@ class _BuildRunPageState extends State<BuildRunPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: q.title,
+      report: ChemReportButton(targetId: q.title),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(

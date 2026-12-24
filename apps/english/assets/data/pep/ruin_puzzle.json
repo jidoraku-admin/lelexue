@@ -1,7 +1,7 @@
 {
  "edition": "pep",
  "authored_by": "ai",
- "validation": "not_checked",
+ "validation": "passed",
  "note": "拼修复（R7）数据：遗迹里的短段落，碎片按正确顺序给出（页面负责打乱），句型取自同单元 unit<N>.json，新课只改此文件（决定 0082）。字段：passages[].{id,title,chunks(3-8块),zh}",
  "units": {
   "unit1": {

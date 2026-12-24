@@ -55,4 +55,39 @@ void main() {
     expect(find.byType(LxButton), findsNothing);
     expect(find.text('太棒了！'), findsOneWidget);
   });
+  testWidgets('窄屏小高度下三个按钮加奖励也不溢出', (tester) async {
+    tester.view.physicalSize = const Size(320, 480);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      _wrap(
+        SettlementPanel(
+          firstTryCorrect: 2,
+          total: 6,
+          rewardText: '经验 +20',
+          onNext: () {},
+          onReplay: () {},
+          onBackToLesson: () {},
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('各星级标题与乐乐表情对应，不出现内部字样', (tester) async {
+    const cases = {
+      (6, 6): ('太棒了！', MascotPose.happy),
+      (4, 6): ('做得不错！', MascotPose.cheer),
+      (2, 6): ('再练一练就更好了', MascotPose.think),
+      (0, 6): ('别灰心，再来一次', MascotPose.think),
+    };
+    for (final e in cases.entries) {
+      await tester.pumpWidget(
+        _wrap(SettlementPanel(firstTryCorrect: e.key.$1, total: e.key.$2)),
+      );
+      expect(find.text(e.value.$1), findsOneWidget);
+      expect(tester.widget<Mascot>(find.byType(Mascot)).pose, e.value.$2);
+      expect(find.textContaining(RegExp(r'S-\d|WBS|#\d')), findsNothing);
+    }
+  });
 }

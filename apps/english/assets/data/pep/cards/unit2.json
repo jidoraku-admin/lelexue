@@ -3,7 +3,7 @@
   "volume": "g3a",
   "unit": "Unit 2",
   "authored_by": "ai",
-  "validation": "not_checked",
+  "validation": "passed",
   "vocab": [
     {
       "en": "grandmother",

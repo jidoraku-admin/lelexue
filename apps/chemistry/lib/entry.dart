@@ -79,6 +79,7 @@ import 'slices/u1_match/instrument_use_animation.dart';
 import 'slices/u1_safety/u1_safety_page.dart';
 import 'slices/u1_match/u1_match_page.dart';
 import 'slices/unit_animation/unit_animation.dart';
+import 'slices/report_entry.dart';
 
 /// hub 调用的学科入口（契约 #141 第 2 节）。
 ///
@@ -813,6 +814,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             builder: (ctx) => LessonScaffold(
               subject: 'chemistry',
               title: spec.title,
+              report: ChemReportButton(targetId: spec.title),
               phase: 0,
               onClose: () => Navigator.of(ctx).maybePop(),
               body: UnitAnimation(

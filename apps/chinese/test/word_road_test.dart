@@ -121,6 +121,13 @@ void main() {
     expect(find.text('你接对了 ${rounds.length} 条路'), findsOneWidget);
   });
 
+  test('CH-136 ②：每次最多 5 条路，本课不足由单元补', () {
+    final unit = _unit(1);
+    final got = roadRoundsForPlay([unit.first], unit);
+    expect(got.first, unit.first);
+    expect(got.length, unit.length < 5 ? unit.length : 5);
+  });
+
   test('同接龙字连续不超 3 条', () {
     final base = _unit(1).first;
     final many = [

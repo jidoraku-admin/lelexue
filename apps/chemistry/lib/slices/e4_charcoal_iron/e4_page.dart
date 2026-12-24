@@ -8,6 +8,7 @@ import '../../content/question.dart';
 import '../../content/unit1_question_loader.dart';
 import '../../scoring/chemistry_scoring.dart';
 import '../quiz_page.dart';
+import '../report_entry.dart';
 
 /// E4 题组在第二单元题目数据中的标识（H-10，0024：题目来自数据文件）。
 const String unit2SetE4 = 'U2-E4';
@@ -49,6 +50,7 @@ class _E4PageState extends State<E4Page> {
           return LessonScaffold(
             subject: 'chemistry',
             title: 'E4 木炭、铁丝在氧气中燃烧',
+            report: ChemReportButton(targetId: 'E4 木炭、铁丝在氧气中燃烧'),
             onClose: () => Navigator.of(context).maybePop(),
             body: Center(
               child: snap.hasError
