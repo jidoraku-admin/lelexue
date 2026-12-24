@@ -187,11 +187,11 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
         kind: FeedbackTargetKind.game,
         unit: 'u1',
       ),
-      trailing: LxButton.secondary(
+      trailing: LxIconButton(
         key: const Key('concept-k3-open'),
         onPressed: _openConcept,
-        label: d.text('conceptOpen'),
-        expand: false,
+        icon: Icons.play_circle_rounded,
+        tooltip: d.text('conceptOpen'),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),

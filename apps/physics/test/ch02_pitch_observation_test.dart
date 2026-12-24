@@ -152,7 +152,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(home: Ch02PitchObservationPage(source: _source())),
       );
-      expect(find.text(ui['storyButton'] as String), findsOneWidget);
+      expect(find.byTooltip(ui['storyButton'] as String), findsOneWidget);
       expect(find.text('第 1 / 5 题'), findsOneWidget);
       final custom = _source().replaceAll('看回声故事', '换一句文案');
       await tester.pumpWidget(
@@ -163,7 +163,7 @@ void main() {
           ),
         ),
       );
-      expect(find.text('换一句文案'), findsOneWidget);
+      expect(find.byTooltip('换一句文案'), findsOneWidget);
     });
 
     testWidgets('数据读取失败或缺少 ui 块时显示兜底提示', (tester) async {
