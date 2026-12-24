@@ -3,6 +3,7 @@
  "volume": "g3a",
  "unit": "u01",
  "itemType": "complete_dialogue",
+ "shuffleSalt": 9,
  "validation": "not_checked",
  "questions": [
   {

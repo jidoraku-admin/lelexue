@@ -567,14 +567,14 @@
     "questions": [
       {
         "id": "sf1",
-        "lesson": 23,
-        "sentence": "小明遇到困难时从不轻易___，总是坚持到底。",
+        "lesson": 24,
+        "sentence": "小明学习很___，每天都读书到很晚。",
         "options": [
-          "放弃",
-          "放心",
-          "放学"
+          "成就",
+          "刻苦",
+          "平均"
         ],
-        "answerIndex": 0
+        "answerIndex": 1
       },
       {
         "id": "sf2",

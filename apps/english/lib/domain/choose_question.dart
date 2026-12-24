@@ -23,6 +23,8 @@ class ChooseQuestion {
 /// 结构不合格（缺题干、选项不是文字、答案类型不对）的题目直接跳过。
 List<ChooseQuestion> parseChooseBank(String source) {
   final root = jsonDecode(source) as Map<String, dynamic>;
+  // 单元小库可在文件顶层写 shuffleSalt，调整洗牌使最大位置占比 ≤50%（EN-T-380）。
+  final bankSalt = (root['shuffleSalt'] as int?) ?? 0;
   final result = <ChooseQuestion>[];
   for (final raw in (root['questions'] as List? ?? const [])) {
     if (raw is! Map<String, dynamic>) continue;
@@ -39,7 +41,7 @@ List<ChooseQuestion> parseChooseBank(String source) {
         if (o is Map && o['text'] is String) o['text'] as String,
     ];
     if (texts.length != options.length) continue;
-    final sh = shuffleOptions(raw['id'] as String? ?? '', texts, index);
+    final sh = shuffleOptions(raw['id'] as String? ?? '', texts, index, salt: bankSalt);
     result.add(
       ChooseQuestion(
         id: raw['id'] as String,

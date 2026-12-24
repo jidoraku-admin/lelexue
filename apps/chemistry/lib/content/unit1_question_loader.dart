@@ -85,6 +85,8 @@ UnitQuestionSet parseUnitQuestions(String raw) {
   }
 
   final sets = <String, List<Question>>{};
+  // C-IN-70：同一文件内按位置均衡放置正确项，避免题组小样本偏位。
+  final balancer = SlotBalancer();
   final seenIds = <String>{};
   for (final s in setsJson) {
     if (s is! Map<String, dynamic>) {
@@ -129,7 +131,12 @@ UnitQuestionSet parseUnitQuestions(String raw) {
       if (opts.length < 2 || answerIndex < 0 || answerIndex >= opts.length) {
         throw FormatException('选项或答案下标不合法：$id');
       }
-      final sh = shuffleOptions(id, opts, answerIndex);
+      final sh = placeOptions(
+        id,
+        opts,
+        answerIndex,
+        balancer.next(opts.length),
+      );
       list.add(
         Question(
           id: id,

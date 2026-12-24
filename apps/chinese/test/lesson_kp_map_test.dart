@@ -136,6 +136,8 @@ void main() {
             );
           } else if (gardenGroups.contains(id)) {
             // CH-122：习作、口语交际、园地各栏、读书吧引用 chinese-garden-unit<N>.json 的题组 id
+          } else if (RegExp(r'^after-class-l\d+#card\d+$').hasMatch(id)) {
+            // CH-128：园地六小练笔挂 CH-100 要点卡（卡的存在性由课后题测试逐条核对）
           } else if (RegExp(r'^a\d+-\d+$').hasMatch(id)) {
             expect(afterClassIds, contains(id), reason: id);
           } else {

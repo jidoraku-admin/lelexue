@@ -3,6 +3,7 @@
  "volume": "g3a",
  "unit": "u01",
  "itemType": "judge_passage",
+ "shuffleSalt": 1,
  "validation": "not_checked",
  "questions": [
   {

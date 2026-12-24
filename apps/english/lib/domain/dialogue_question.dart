@@ -33,6 +33,8 @@ const _blank = '____';
 /// 题干必须恰好含一处「____」；结构不合格的题目直接跳过。
 List<DialogueQuestion> parseDialogueBank(String source) {
   final root = jsonDecode(source) as Map<String, dynamic>;
+  // 单元小库可在文件顶层写 shuffleSalt，调整洗牌使最大位置占比 ≤50%（EN-T-380）。
+  final bankSalt = (root['shuffleSalt'] as int?) ?? 0;
   final result = <DialogueQuestion>[];
   for (final raw in (root['questions'] as List? ?? const [])) {
     if (raw is! Map<String, dynamic>) continue;
@@ -52,7 +54,7 @@ List<DialogueQuestion> parseDialogueBank(String source) {
         if (o is Map && o['text'] is String) o['text'] as String,
     ];
     if (texts.length != options.length) continue;
-    final sh = shuffleOptions(raw['id'] as String? ?? '', texts, index);
+    final sh = shuffleOptions(raw['id'] as String? ?? '', texts, index, salt: bankSalt);
     result.add(
       DialogueQuestion(
         id: raw['id'] as String,
