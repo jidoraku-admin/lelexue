@@ -5,6 +5,9 @@ import 'core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import 'feedback_entry.dart';
 
 import 'ch04_mirror_image_observation.dart';
 import 'ch04_mirror_image_observation_page.dart';
@@ -69,6 +72,11 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
         title: title,
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
+        report: physicsReportButton(
+          targetId: 'ch04_mirror_image_series',
+          kind: FeedbackTargetKind.game,
+          unit: 'u4',
+        ),
         body: const Center(child: LevelLoadFailedText()),
       );
     }
@@ -79,6 +87,11 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
         title: title,
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
+        report: physicsReportButton(
+          targetId: 'ch04_mirror_image_series',
+          kind: FeedbackTargetKind.game,
+          unit: 'u4',
+        ),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -112,6 +125,11 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
         title: d.text('settle', {'title': _ttlName}),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
+        report: physicsReportButton(
+          targetId: 'ch04_mirror_image_series',
+          kind: FeedbackTargetKind.game,
+          unit: 'u4',
+        ),
         body: Center(
           child: Text(
             d.text('result', {
@@ -134,6 +152,11 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
       }),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch04_mirror_image_series',
+        kind: FeedbackTargetKind.game,
+        unit: 'u4',
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
