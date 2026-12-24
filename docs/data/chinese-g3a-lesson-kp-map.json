@@ -2,7 +2,6 @@
  "version": 1,
  "source": "CH-92（0085）：统编版三年级上册，识字表 P109-111、写字表 P112-113、词语表 P114-116；只写页码与知识点名称，不含课文原文（0003、0012）",
  "storyFilmNote": "单元故事片知识点由 PR #4881 的 film_directions.json 维护，本表不重复",
- "charCardWordsNote": "CH-126（0085、0087）：字卡组词先用词语表词；词语表里没有含该字的词时才留 1 个常用词帮助认字，只作展示、不出题、不计入要掌握的内容（共 279 张卡，其余 157 张已换为词语表词）。听写提示取第一个含该字的词，词语表词排在前面。",
  "units": {
   "1": {
    "page": 1,
@@ -91,7 +90,7 @@
      "unit1.stepD_reading.r5",
      "unit1.stepD_reading.r6"
     ],
-    "status": "partial"
+    "status": "covered"
    },
    {
     "kind": "口语交际",
@@ -135,7 +134,7 @@
      "unit2.stepD_reading.r5",
      "unit2.stepD_reading.r6"
     ],
-    "status": "partial"
+    "status": "covered"
    },
    {
     "kind": "习作",
@@ -221,7 +220,7 @@
      "unit4.stepD_reading.r2",
      "unit4.stepD_reading.r3"
     ],
-    "status": "partial"
+    "status": "covered"
    },
    {
     "kind": "习作",
@@ -296,7 +295,7 @@
      "unit6.stepD_reading.r3",
      "unit6.stepD_reading.r4"
     ],
-    "status": "partial"
+    "status": "covered"
    },
    {
     "kind": "习作",
@@ -314,9 +313,11 @@
      "garden6-de",
      "garden6-abb",
      "garden6-opening",
-     "garden6-riji"
+     "garden6-riji",
+     "after-class-l16#card3",
+     "a16-6"
     ],
-    "status": "partial"
+    "status": "covered"
    }
   ],
   "7": [
@@ -333,7 +334,7 @@
      "unit7.stepD_reading.r6",
      "unit7.stepD_reading.r7"
     ],
-    "status": "partial"
+    "status": "covered"
    },
    {
     "kind": "口语交际",
@@ -390,7 +391,7 @@
      "unit8.stepD_reading.r5",
      "unit8.stepD_reading.r6"
     ],
-    "status": "partial"
+    "status": "covered"
    },
    {
     "kind": "口语交际",
@@ -816,10 +817,6 @@
      "sfx23",
      "sfx36"
     ],
-    "transferIds": [
-     "tr5",
-     "tr9"
-    ],
     "explainClipIds": [
      "ch.explain.u1-l3.A",
      "ch.explain.u1.C",
@@ -904,15 +901,7 @@
      "sfx7"
     ],
     "transferIds": [
-     "tr6",
-     "tr7",
-     "tr9",
-     "tr10",
      "tr11",
-     "tr12",
-     "tr13",
-     "tr14",
-     "tr15",
      "tr26",
      "tr32",
      "tr33",
@@ -1325,10 +1314,6 @@
      "sfx31",
      "sfx32"
     ],
-    "transferIds": [
-     "tr3",
-     "tr4"
-    ],
     "explainClipIds": [
      "ch.explain.u2-l7.A",
      "ch.explain.u2.C",
@@ -1619,8 +1604,7 @@
      "sfx37"
     ],
     "transferIds": [
-     "tr4",
-     "tr5"
+     "tr4"
     ],
     "explainClipIds": [
      "ch.explain.u3-l9.A",
@@ -1746,8 +1730,6 @@
      "sfx46"
     ],
     "transferIds": [
-     "tr1",
-     "tr2",
      "tr6"
     ],
     "explainClipIds": [
@@ -1806,6 +1788,20 @@
      "textbook": "说奶奶讲了哪些宝葫芦的故事（感受想象）",
      "productIds": [
       "after-class-l11#card2"
+     ],
+     "status": "covered"
+    },
+    {
+     "textbook": "说主人公为什么想要宝葫芦、自己会怎么用",
+     "productIds": [
+      "after-class-l11#card3"
+     ],
+     "status": "covered"
+    },
+    {
+     "textbook": "选做：读整本书《宝葫芦的秘密》",
+     "productIds": [
+      "after-class-l11#card4"
      ],
      "status": "covered"
     }
@@ -2206,10 +2202,6 @@
      "sfx48",
      "sfx49"
     ],
-    "transferIds": [
-     "tr1",
-     "tr2"
-    ],
     "explainClipIds": [
      "ch.explain.u4-l13.A",
      "ch.explain.u4.C",
@@ -2609,6 +2601,7 @@
      "sf2",
      "sf3",
      "sf4",
+     "sf11",
      "sfx1",
      "sfx2",
      "sfx3",
@@ -2684,6 +2677,20 @@
      "textbook": "朗读，说写了海滨小城哪些景象",
      "productIds": [
       "after-class-l17#card1"
+     ],
+     "status": "covered"
+    },
+    {
+     "textbook": "找出能帮助理解一段话的重要句子",
+     "productIds": [
+      "after-class-l17#card2"
+     ],
+     "status": "covered"
+    },
+    {
+     "textbook": "画出写得好的句子、抄写并交流",
+     "productIds": [
+      "after-class-l17#card3"
      ],
      "status": "covered"
     }
@@ -3036,7 +3043,6 @@
     ],
     "sentenceFillIds": [
      "sf10",
-     "sf11",
      "sfx32",
      "sfx33",
      "sfx34",
@@ -3050,10 +3056,6 @@
      "sfx42",
      "sfx44",
      "sfx45"
-    ],
-    "transferIds": [
-     "tr7",
-     "tr8"
     ],
     "explainClipIds": [
      "ch.explain.u6-l19.A",
@@ -3181,6 +3183,13 @@
      "textbook": "阅读链接",
      "productIds": [
       "after-class-l21#card4"
+     ],
+     "status": "covered"
+    },
+    {
+     "textbook": "选做：用积累的词句写几句话",
+     "productIds": [
+      "after-class-l21#card5"
      ],
      "status": "covered"
     }
@@ -3605,7 +3614,6 @@
      "g23-d-项"
     ],
     "sentenceFillIds": [
-     "sf1",
      "sf2",
      "sfx1",
      "sfx2",
@@ -3645,6 +3653,13 @@
      "textbook": "读加点词句体会品质",
      "productIds": [
       "after-class-l24#card2"
+     ],
+     "status": "covered"
+    },
+    {
+     "textbook": "联系生活谈对「一定要争气」的理解",
+     "productIds": [
+      "after-class-l24#card3"
      ],
      "status": "covered"
     }
@@ -3712,6 +3727,7 @@
      "g24-d-赵"
     ],
     "sentenceFillIds": [
+     "sf1",
      "sf3",
      "sf4",
      "sf5",
@@ -4052,8 +4068,7 @@
      "sfx39"
     ],
     "transferIds": [
-     "tr6",
-     "tr8"
+     "tr6"
     ],
     "explainClipIds": [
      "ch.explain.u8-l26.A",
