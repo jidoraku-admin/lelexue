@@ -137,7 +137,9 @@ class _WordDragPageState extends State<WordDragPage> {
                   key: const ValueKey('word-drag-icon'),
                   scale: 0.4 + 0.6 * grown,
                   duration: const Duration(milliseconds: 300),
-                  child: wordPicture(item.iconId, size: 96),
+                  child: wordDragHasPicture(item.iconId)
+                      ? wordPicture(item.iconId, size: 96)
+                      : const Icon(Icons.volume_up, size: 96),
                 ),
               ),
               const SizedBox(height: 8),
@@ -181,3 +183,8 @@ class _WordDragPageState extends State<WordDragPage> {
     );
   }
 }
+
+/// 词有插画或专门图标才配图；没有就不配错图（can 曾配成爱心），改用喇叭提示听音。
+@visibleForTesting
+bool wordDragHasPicture(String en) =>
+    wordIllustration(en) != null || hasDedicatedIcon(en);
