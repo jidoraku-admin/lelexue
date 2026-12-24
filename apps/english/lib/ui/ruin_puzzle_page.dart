@@ -10,6 +10,7 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/ruin_puzzle_adapter.dart';
 import '../domain/ruin_puzzle_round.dart';
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
 /// 拼修复（R7）：把碎片句拖回正确顺序，修好遗迹里的一段话；拼错可重拼、不扣分。
@@ -42,6 +43,7 @@ class _RuinPuzzlePageState extends State<RuinPuzzlePage> {
   int _seed = 0;
   String? _message;
   bool _finished = false;
+  int _firstTry = 0;
 
   @override
   void initState() {
@@ -65,6 +67,7 @@ class _RuinPuzzlePageState extends State<RuinPuzzlePage> {
         : RuinPuzzleRound(passages: passages, seed: _seed++);
     _message = null;
     _finished = false;
+    _firstTry = 0;
   }
 
   Future<void> _readAll(RuinPassage p) async {
@@ -75,7 +78,9 @@ class _RuinPuzzlePageState extends State<RuinPuzzlePage> {
 
   void _afterSubmit(SortResult result) {
     final r = _round!;
+    final clean = r.wrongInItem == 0;
     final ok = r.noteResult(result.completed);
+    if (ok && clean) _firstTry++;
     setState(() {
       _message = ok
           ? '修好了！听听整段。'
@@ -118,14 +123,19 @@ class _RuinPuzzlePageState extends State<RuinPuzzlePage> {
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('ruin-puzzle-result'),
-              learnedNames: [for (final p in r.learned) p.title],
-              primaryLabel: '再来一组',
-              onPrimary: () => setState(() => _start(_data!)),
-              onGrowth: close,
-            ),
+          return EnglishSettlement(
+            key: const ValueKey('ruin-puzzle-result'),
+            firstTryCorrect: _firstTry,
+            total: r.learned.length,
+            learned: [
+              for (final p in r.learned)
+                SettlementLearnedItem(
+                  title: p.title,
+                  explanation: p.zh.isNotEmpty ? '${p.text}\n${p.zh}' : p.text,
+                ),
+            ],
+            onReplay: () => setState(() => _start(_data!)),
+            onBack: close,
           );
         }
         final p = r.current;

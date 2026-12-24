@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'math_settlement.dart';
 import 'line_clear_judge.dart';
 import '../catalog/kp_id.dart';
 
@@ -295,11 +296,25 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
   int _index = 0;
   bool _missed = false;
   bool _solved = false;
+  int _roundCorrect = 0;
+  int _roundTotal = 0;
 
   @override
   Widget build(BuildContext context) {
     if (_index >= widget.items.length) {
-      return const Center(child: Text('全部消完啦！', key: Key('lc-summary')));
+      return mathSettlement(
+        prefix: 'lc',
+        tracker: _tracker,
+        firstTryCorrect: _roundCorrect,
+        total: _roundTotal,
+        onReplay: () => setState(() {
+          _index = 0;
+          _missed = false;
+          _solved = false;
+          _roundCorrect = 0;
+          _roundTotal = 0;
+        }),
+      );
     }
     final item = widget.items[_index];
     return SingleChildScrollView(
@@ -317,6 +332,8 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
             onDone: () {
               if (_solved) return;
               _solved = true;
+              _roundTotal++;
+              if (!_missed) _roundCorrect++;
               _tracker.record(item.knowledgePointId, !_missed);
               final drafts = _tracker.takeNewDrafts();
               if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);

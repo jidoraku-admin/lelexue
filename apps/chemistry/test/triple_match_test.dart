@@ -70,9 +70,13 @@ void main() {
         await _tap(t, '$g-$k');
       }
     }
-    expect(find.text('已消 3/3 组'), findsOneWidget);
+    // 走到结算页：乐乐、星级、下一步；凑错过 h、o 两组，首次正确 1/3。
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.byType(Mascot), findsOneWidget);
+    expect(find.byType(LxStars), findsOneWidget);
+    expect(find.text('下一步'), findsOneWidget);
+    expect(find.textContaining('一次答对 1 /'), findsOneWidget);
     expect(find.byKey(const Key('tm-card-h-name')), findsNothing);
-    expect(find.byType(FeedbackSheet), findsOneWidget);
   });
 
   testWidgets('页面：再点已选的卡可放回', (t) async {

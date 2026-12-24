@@ -3,7 +3,10 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+
 import 'feedback_entry.dart';
+import 'physics_settlement.dart';
+
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/widgets/widgets.dart';
 
@@ -272,7 +275,6 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
   }
 
   Widget _buildSummary() {
-    final correct = _results.where((r) => r).length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -304,18 +306,21 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
               ],
             ),
           ),
-        // 结算页改共通 v2 ResultScaffold（PH-IN-28）。
+        // 结算页接共通统一结算页（PH-IN-83）。
         Expanded(
-          child: ResultScaffold(
+          child: PhysicsSettlement(
             key: const Key('practice-result'),
-            learnedNames: const [],
-            rewardLine: widget.level.text('summary', {
-              'correct': correct,
-              'total': _results.length,
-            }),
-            primaryLabel: '回到课列表',
-            onPrimary: () => Navigator.of(context).maybePop(),
-            onGrowth: () => Navigator.of(context).maybePop(),
+            results: _results,
+            learned: [
+              SettlementLearnedItem(
+                title: widget.level.title,
+                explanation: widget.level.correctFeedback,
+              ),
+            ],
+            onReplay: widget.onGoLearn == null
+                ? null
+                : () => widget.onGoLearn!(0),
+            onBackToLesson: () => Navigator.of(context).maybePop(),
           ),
         ),
       ],

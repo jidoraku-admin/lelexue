@@ -9,6 +9,7 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/match_clear_adapter.dart';
 import '../domain/match_clear_round.dart';
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
 /// 消除配对（R6）：相邻的中英词相连即消除，消除时读音；清空棋盘完成一组。
@@ -40,6 +41,8 @@ class _MatchClearPageState extends State<MatchClearPage> {
   int _seed = 0;
   String? _notice;
   bool _finished = false;
+  int _firstTry = 0;
+  bool _missed = false;
 
   @override
   void initState() {
@@ -68,6 +71,8 @@ class _MatchClearPageState extends State<MatchClearPage> {
           );
     _notice = null;
     _finished = false;
+    _firstTry = 0;
+    _missed = false;
   }
 
   void _tap(int i) {
@@ -75,6 +80,11 @@ class _MatchClearPageState extends State<MatchClearPage> {
     final card = r.board[i];
     final res = r.tap(i);
     setState(() {
+      if (res == MatchTap.wrong) _missed = true;
+      if (res == MatchTap.cleared) {
+        if (!_missed) _firstTry++;
+        _missed = false;
+      }
       _notice = switch (res) {
         MatchTap.cleared => null,
         MatchTap.wrong =>
@@ -106,14 +116,16 @@ class _MatchClearPageState extends State<MatchClearPage> {
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('match-clear-result'),
-              learnedNames: r.learned,
-              primaryLabel: '再来一组',
-              onPrimary: () => setState(() => _start(_data!)),
-              onGrowth: close,
-            ),
+          return EnglishSettlement(
+            key: const ValueKey('match-clear-result'),
+            firstTryCorrect: _firstTry,
+            total: r.totalPairs,
+            learned: [
+              for (final w in r.learned)
+                SettlementLearnedItem(title: w, explanation: '配成一对：$w'),
+            ],
+            onReplay: () => setState(() => _start(_data!)),
+            onBack: close,
           );
         }
         final hint = r.hint;

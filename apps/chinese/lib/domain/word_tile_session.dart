@@ -22,6 +22,7 @@ class WordTileSession {
   int _index = 0;
   int _wrong = 0;
   int _usedRight = 0;
+  int _firstTry = 0;
   late List<String?> _slots;
 
   int get total => items.length;
@@ -34,6 +35,9 @@ class WordTileSession {
 
   /// 到目前为止一次就用对的词数（完成时说「你用对了N个词」）。
   int get usedRight => _usedRight;
+
+  /// 一次就答对的题数（结算页星级用）。
+  int get firstTryCorrect => _firstTry;
 
   List<String?> get slots => List.unmodifiable(_slots);
   bool get allFilled => _slots.every((s) => s != null);
@@ -116,7 +120,10 @@ class WordTileSession {
       _slots = List<String?>.filled(c.blanks, null);
       return WordTileOutcome.wrong;
     }
-    if (_wrong == 0) _usedRight += c.blanks;
+    if (_wrong == 0) {
+      _usedRight += c.blanks;
+      _firstTry++;
+    }
     _wrong = 0;
     _index++;
     _reset();

@@ -14,6 +14,9 @@ void main() {
     final ten = File('assets/pep/g3a/data/math-g3-unit04-line-clear-items.json')
         .readAsStringSync();
     expect(parseLineClearItems(ten), hasLength(4));
+    final rev = File('assets/pep/g3a/data/math-g3-unit07-line-clear-items.json')
+        .readAsStringSync();
+    expect(parseLineClearItems(rev), hasLength(4));
   });
 
   test('凑不满的题被拒绝', () {
