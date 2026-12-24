@@ -466,6 +466,65 @@
           "why": "有的反应化合价变，有的不变。"
         }
       ]
+    },
+    {
+      "id": "ps-u03-k004",
+      "knowledgePointId": "chemistry.g9.v1.u03.k004",
+      "level": 1,
+      "title": "倒水分类：谁带正电、谁带负电、谁不带电",
+      "explain": "原子由原子核和核外电子构成，原子核由质子和中子构成；质子带正电，电子带负电，中子不带电，整个原子不显电性。",
+      "bottles": [
+        {
+          "id": "pos",
+          "name": "带正电"
+        },
+        {
+          "id": "neg",
+          "name": "带负电"
+        },
+        {
+          "id": "zero",
+          "name": "不带电"
+        }
+      ],
+      "items": [
+        {
+          "id": "proton",
+          "label": "质子",
+          "bottle": "pos",
+          "why": "质子带一个单位正电荷。"
+        },
+        {
+          "id": "nucleus",
+          "label": "原子核",
+          "bottle": "pos",
+          "why": "原子核由质子和中子构成，只有质子带电，所以原子核带正电。"
+        },
+        {
+          "id": "electron",
+          "label": "电子",
+          "bottle": "neg",
+          "why": "电子带一个单位负电荷，在核外运动。"
+        },
+        {
+          "id": "neutron",
+          "label": "中子",
+          "bottle": "zero",
+          "why": "中子不带电。"
+        },
+        {
+          "id": "atom",
+          "label": "原子",
+          "bottle": "zero",
+          "why": "核内正电荷数等于核外电子数，整个原子不显电性。"
+        },
+        {
+          "id": "molecule",
+          "label": "分子",
+          "bottle": "zero",
+          "why": "分子由原子构成，原子不显电性，所以分子也不显电性。"
+        }
+      ]
     }
   ]
 }
