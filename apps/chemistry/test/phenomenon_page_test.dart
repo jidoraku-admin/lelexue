@@ -69,6 +69,19 @@ void main() {
     expect(find.textContaining('休息一下'), findsOneWidget);
   });
 
+  testWidgets('现象幕画出插图，不再显示方括号占位文字；选错也播放', (tester) async {
+    final e = _pred(2, 0);
+    await tester.pumpWidget(_app(e));
+    await _readSafety(tester);
+    final wrong = (e.answerIndex + 1) % e.options.length;
+    await tester.tap(find.text(e.options[wrong]));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('phenomenon-start')));
+    await tester.pump();
+    expect(find.byKey(const Key('phenomenon-art')), findsOneWidget);
+    expect(find.textContaining('［'), findsNothing);
+  });
+
   testWidgets('答错不扣分：只出对照与解释', (tester) async {
     final e = _pred(2, 0);
     bool? got;
