@@ -167,6 +167,42 @@ Map<int, String>? foldLayout(List<NetCell> cells, int root) {
   return result;
 }
 
+/// 左右互换、前后互换（含两者同时互换）的放法：学生从盒子另一侧看，朝向不同，
+/// 只要被互换的两个面片形状相同（正方体恒成立）就都算对（MA-102 重玩记录）。
+List<Map<String, String>> _mirrorPlacements(NetItem item) {
+  if (!item.foldable) return const [];
+  String? pieceAt(String face) {
+    for (final e in item.faces.entries) {
+      if (e.value == face) return e.key;
+    }
+    return null;
+  }
+
+  String? shapeAt(String face) {
+    final pid = pieceAt(face);
+    if (pid == null) return null;
+    for (final p in item.pieces) {
+      if (p.id == pid) return p.shape;
+    }
+    return null;
+  }
+
+  final swaps = <Map<String, String>>[];
+  final lr = shapeAt('left') == shapeAt('right');
+  final fb = shapeAt('front') == shapeAt('back');
+  Map<String, String> swap(bool a, bool b) => {
+    if (a) ...{'left': 'right', 'right': 'left'},
+    if (b) ...{'front': 'back', 'back': 'front'},
+  };
+  if (lr) swaps.add(swap(true, false));
+  if (fb) swaps.add(swap(false, true));
+  if (lr && fb) swaps.add(swap(true, true));
+  return [
+    for (final m in swaps)
+      {for (final e in item.faces.entries) e.key: m[e.value] ?? e.value},
+  ];
+}
+
 /// 判定：[placement] 为面片 id → 放到的面（未放的面片不出现）。
 /// 可接受 [NetItem.faces] 或任一等价放法；落空的面取最接近的那种放法来报。
 NetResult judgeNet(NetItem item, Map<String, String> placement) {
@@ -187,7 +223,7 @@ NetResult judgeNet(NetItem item, Map<String, String> placement) {
 
   var best = uncovered(item.faces);
   var bestTarget = item.faces;
-  for (final eq in item.equivalentPlacements) {
+  for (final eq in [...item.equivalentPlacements, ..._mirrorPlacements(item)]) {
     final u = uncovered(eq);
     if (u.length < best.length) {
       best = u;
