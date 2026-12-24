@@ -15,28 +15,52 @@ import 'fraction_judge.dart';
 
 /// 把一个整体平均分成 [parts] 份的圆饼，已摆出的 [filled] 份涂色（格数与题目分母一致，不写分数）。
 class FractionPie extends StatelessWidget {
-  const FractionPie({super.key, required this.parts, required this.filled});
+  const FractionPie({
+    super.key,
+    required this.parts,
+    required this.filled,
+    this.bar = false,
+  });
   final int parts;
   final int filled;
 
+  /// 题干写「长条/长方形」时画成长条，不再画圆。
+  final bool bar;
+
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: 140,
-    height: 140,
+    width: bar ? 240 : 140,
+    height: bar ? 70 : 140,
     child: CustomPaint(
       key: const Key('fraction-pie'),
-      painter: FractionPiePainter(parts, filled),
+      painter: FractionPiePainter(parts, filled, bar: bar),
     ),
   );
 }
 
 class FractionPiePainter extends CustomPainter {
-  FractionPiePainter(this.parts, this.filled);
+  FractionPiePainter(this.parts, this.filled, {this.bar = false});
   final int parts;
   final int filled;
+  final bool bar;
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (bar) {
+      final box = Rect.fromLTWH(2, 2, size.width - 4, size.height - 4);
+      final w = box.width / parts;
+      final fillP = Paint()..color = const Color(0xFFFFB74D);
+      final lineP = Paint()
+        ..color = const Color(0xFF37474F)
+        ..strokeWidth = 2
+        ..style = PaintingStyle.stroke;
+      for (var i = 0; i < parts; i++) {
+        final r = Rect.fromLTWH(box.left + i * w, box.top, w, box.height);
+        if (i < filled) canvas.drawRect(r, fillP);
+        canvas.drawRect(r, lineP);
+      }
+      return;
+    }
     final c = size.center(Offset.zero);
     final r = size.shortestSide / 2 - 4;
     final rect = Rect.fromCircle(center: c, radius: r);
@@ -55,7 +79,7 @@ class FractionPiePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(FractionPiePainter old) =>
-      old.parts != parts || old.filled != filled;
+      old.parts != parts || old.filled != filled || old.bar != bar;
 }
 
 // —— 适配共通 DragBuild：数据与判定规则在 fraction_judge.dart，此处只做拖拽配置与反馈文案 ——
@@ -227,7 +251,11 @@ class _FractionPracticePageState extends State<FractionPracticePage> {
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 12),
-          FractionPie(parts: item.parts, filled: _engine.placements.length),
+          FractionPie(
+            parts: item.parts,
+            filled: _engine.placements.length,
+            bar: item.prompt.contains('长条') || item.prompt.contains('长方形'),
+          ),
           const SizedBox(height: 8),
           Listener(
             // 放块、撤回、清空都以抬手结束，抬手后刷新上方圆饼。
