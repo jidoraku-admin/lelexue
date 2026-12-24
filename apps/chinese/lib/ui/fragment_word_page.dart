@@ -2,11 +2,13 @@
 // 拼完一组停在结算页，列出这一局学到的词（再玩一次换一组／退出）。无倒计时、体力、排行榜。
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
     show LessonScaffold, LxButton, LxCard, LxColors;
 
 import '../domain/fragment_word_session.dart';
+import '../feedback_entry.dart';
 
 class FragmentWordPage extends StatefulWidget {
   const FragmentWordPage({
@@ -71,6 +73,10 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
       return LessonScaffold(
         subject: 'chinese',
         title: widget.title,
+        report: chineseReportButton(
+          targetId: 'fragment_word',
+          kind: FeedbackTargetKind.game,
+        ),
         phase: 1,
         step: total,
         total: total,
@@ -110,6 +116,10 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
     return LessonScaffold(
       subject: 'chinese',
       title: widget.title,
+      report: chineseReportButton(
+        targetId: 'fragment_word',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: _s.struckCount,
       total: total,
