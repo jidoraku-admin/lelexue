@@ -145,10 +145,6 @@ class _WordRoadPageState extends State<WordRoadPage> {
     if (_allDone) {
       return LessonScaffold(
         subject: 'chinese',
-        report: chineseReportButton(
-          targetId: 'word_road',
-          kind: FeedbackTargetKind.game,
-        ),
         title: widget.title,
         report: chineseReportButton(
           targetId: 'word_road',
@@ -180,10 +176,6 @@ class _WordRoadPageState extends State<WordRoadPage> {
     final top = _s.top.attribute;
     return LessonScaffold(
       subject: 'chinese',
-      report: chineseReportButton(
-        targetId: 'word_road',
-        kind: FeedbackTargetKind.game,
-      ),
       title: widget.title,
       report: chineseReportButton(
         targetId: 'word_road',

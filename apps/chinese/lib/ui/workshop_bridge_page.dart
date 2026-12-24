@@ -44,10 +44,6 @@ class _WorkshopBridgePageState extends State<WorkshopBridgePage> {
     final b = widget.card.workshop!;
     return LessonScaffold(
       subject: 'chinese',
-      report: chineseReportButton(
-        targetId: 'workshop_bridge',
-        kind: FeedbackTargetKind.game,
-      ),
       title: '用部件拼一拼',
       report: chineseReportButton(
         targetId: 'workshop_bridge',

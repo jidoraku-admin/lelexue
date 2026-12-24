@@ -115,10 +115,6 @@ class _ReadingPageState extends State<ReadingPage> {
     }
     return LessonScaffold(
       subject: 'chinese',
-      report: chineseReportButton(
-        targetId: 'reading',
-        kind: FeedbackTargetKind.game,
-      ),
       title: '阅读选择',
       report: chineseReportButton(
         targetId: 'reading',

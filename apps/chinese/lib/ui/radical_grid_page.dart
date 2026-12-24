@@ -100,10 +100,6 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
   Widget build(BuildContext context) {
     return LessonScaffold(
       subject: 'chinese',
-      report: chineseReportButton(
-        targetId: 'radical_grid',
-        kind: FeedbackTargetKind.game,
-      ),
       title: '找字',
       report: chineseReportButton(
         targetId: 'radical_grid',

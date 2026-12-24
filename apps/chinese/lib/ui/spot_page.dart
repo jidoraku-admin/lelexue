@@ -117,10 +117,6 @@ class _SpotPageState extends State<SpotPage> {
     if (_allDone) {
       return LessonScaffold(
         subject: 'chinese',
-        report: chineseReportButton(
-          targetId: 'spot',
-          kind: FeedbackTargetKind.game,
-        ),
         title: '文字找茬',
         report: chineseReportButton(
           targetId: 'spot',
@@ -143,10 +139,6 @@ class _SpotPageState extends State<SpotPage> {
     final e = _s.pickingError;
     return LessonScaffold(
       subject: 'chinese',
-      report: chineseReportButton(
-        targetId: 'spot',
-        kind: FeedbackTargetKind.game,
-      ),
       title: '文字找茬 · 当小老师',
       report: chineseReportButton(
         targetId: 'spot',

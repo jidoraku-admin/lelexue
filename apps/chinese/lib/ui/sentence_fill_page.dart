@@ -116,10 +116,6 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
     }
     return LessonScaffold(
       subject: 'chinese',
-      report: chineseReportButton(
-        targetId: 'sentence_fill',
-        kind: FeedbackTargetKind.game,
-      ),
       title: widget.title,
       report: chineseReportButton(
         targetId: 'sentence_fill',

@@ -94,10 +94,6 @@ class _WorkshopPageState extends State<WorkshopPage> {
     final q = s?.current;
     return LessonScaffold(
       subject: 'chinese',
-      report: chineseReportButton(
-        targetId: 'workshop',
-        kind: FeedbackTargetKind.game,
-      ),
       title: '汉字工坊 · ${widget.lessonTitle}',
       report: chineseReportButton(
         targetId: 'workshop',

@@ -210,10 +210,6 @@ class _LearnPageState extends State<LearnPage> {
     // CH-88：宽屏版心（居中、放大）由共通 LessonScaffold 的 LxContentFrame（S-65-a）提供。
     return LessonScaffold(
       subject: 'chinese',
-      report: chineseReportButton(
-        targetId: 'learn',
-        kind: FeedbackTargetKind.game,
-      ),
       title: widget.lesson.title,
       report: chineseReportButton(
         targetId: 'learn',
@@ -309,10 +305,6 @@ class KnowledgeCardBookPage extends StatelessWidget {
     ];
     return LessonScaffold(
       subject: 'chinese',
-      report: chineseReportButton(
-        targetId: 'learn',
-        kind: FeedbackTargetKind.game,
-      ),
       title: '知识卡册',
       report: chineseReportButton(
         targetId: 'learn',

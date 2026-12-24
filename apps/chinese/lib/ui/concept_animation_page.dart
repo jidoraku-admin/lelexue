@@ -111,10 +111,6 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
     final finished = _c.isCompleted;
     return LessonScaffold(
       subject: 'chinese',
-      report: chineseReportButton(
-        targetId: 'concept_animation',
-        kind: FeedbackTargetKind.game,
-      ),
       title: '看动画：${widget.animation.title}',
       report: chineseReportButton(
         targetId: 'concept_animation',

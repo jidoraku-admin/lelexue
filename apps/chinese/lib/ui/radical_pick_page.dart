@@ -110,10 +110,6 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
     }
     return LessonScaffold(
       subject: 'chinese',
-      report: chineseReportButton(
-        targetId: 'radical_pick',
-        kind: FeedbackTargetKind.game,
-      ),
       title: '字义与词义 · 选字',
       report: chineseReportButton(
         targetId: 'radical_pick',

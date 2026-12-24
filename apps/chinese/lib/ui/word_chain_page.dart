@@ -131,10 +131,6 @@ class _WordChainPageState extends State<WordChainPage> {
     }
     return LessonScaffold(
       subject: 'chinese',
-      report: chineseReportButton(
-        targetId: 'word_chain',
-        kind: FeedbackTargetKind.game,
-      ),
       title: '词语接龙',
       report: chineseReportButton(
         targetId: 'word_chain',

@@ -320,10 +320,6 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
               .length;
     return LessonScaffold(
       subject: 'chinese',
-      report: chineseReportButton(
-        targetId: 'pair_eliminate',
-        kind: FeedbackTargetKind.game,
-      ),
       title: _isPinyin ? '配对消除 · 字音' : '配对消除 · 找字',
       report: chineseReportButton(
         targetId: 'pair_eliminate',

@@ -139,10 +139,6 @@ class _MatchPageState extends State<MatchPage> {
     }
     return LessonScaffold(
       subject: 'chinese',
-      report: chineseReportButton(
-        targetId: 'match',
-        kind: FeedbackTargetKind.game,
-      ),
       title: '字义与词义 · 字音配对',
       report: chineseReportButton(
         targetId: 'match',
