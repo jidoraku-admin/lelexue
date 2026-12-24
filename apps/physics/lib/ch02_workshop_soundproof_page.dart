@@ -161,6 +161,11 @@ class _Ch02WorkshopSoundproofPageState
             d.text('noise', {'level': d.text('noise${d.noiseLevel(pl)}')}),
             key: const Key('w2-noise'),
           ),
+          _NoiseAttenuation(
+            key: const Key('w2-attenuation'),
+            data: d,
+            placements: pl,
+          ),
           for (final line in d.explain(pl)) Text(line),
           Text(
             ok
@@ -237,4 +242,55 @@ class _Ch02WorkshopSoundproofPageState
       body: ListView(padding: const EdgeInsets.all(16), children: c),
     );
   }
+}
+
+/// 检验页的房间示意：室外噪声满格，逐个部位按所放部件的隔声档衰减。
+/// 档位从 SoundproofData 推出；颜色之外同时给出百分比文字。
+class _NoiseAttenuation extends StatelessWidget {
+  const _NoiseAttenuation({
+    super.key,
+    required this.data,
+    required this.placements,
+  });
+
+  final SoundproofData data;
+  final Placements placements;
+
+  @override
+  Widget build(BuildContext context) {
+    final tiers = {for (final p in data.parts) p.part.id: p.tier};
+    final labels = {for (final p in data.parts) p.part.id: p.part.label};
+    // 每个部位按档位保留的噪声比例：低档留 0.8，中档 0.5，高档 0。
+    const keep = [0.8, 0.5, 0.0];
+    var level = 1.0;
+    final rows = <Widget>[_bar('室外噪声', 1.0, const Color(0xFFB91C1C))];
+    for (final s in data.slots) {
+      final id = placements[s.id];
+      final t = tiers[id] ?? 0;
+      level *= 1 - (1 - keep[t]) / data.slots.length;
+      final name = data.slotLabels[s.id];
+      final part = labels[id] ?? '未放';
+      rows.add(_bar('$name：$part', level, const Color(0xFFC2410C)));
+    }
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: rows);
+  }
+
+  Widget _bar(String label, double v, Color color) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 4),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('$label，噪声 ${(v * 100).round()}%'),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(6),
+          child: LinearProgressIndicator(
+            value: v,
+            minHeight: 14,
+            color: color,
+            backgroundColor: const Color(0xFFE5E7EB),
+          ),
+        ),
+      ],
+    ),
+  );
 }
