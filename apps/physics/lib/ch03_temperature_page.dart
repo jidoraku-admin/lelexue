@@ -119,6 +119,7 @@ class _Ch03TemperaturePageState extends State<Ch03TemperaturePage> {
           explanation: widget.level.correctFeedback,
         ),
       ],
+      onNext: () => Navigator.of(context).maybePop(),
       onBackToLesson: () => Navigator.of(context).maybePop(),
     );
   }

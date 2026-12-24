@@ -171,6 +171,7 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
           explanation: _level.choice.correctFeedback,
         ),
       ],
+      onNext: () => Navigator.of(context).maybePop(),
       onBackToLesson: () => Navigator.of(context).maybePop(),
     );
   }

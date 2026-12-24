@@ -311,9 +311,7 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
         ),
       ],
       nextLabel: _t('back'),
-      onNext: Navigator.canPop(context)
-          ? () => Navigator.of(context).pop(passed)
-          : null,
+      onNext: () => Navigator.of(context).maybePop(passed),
     );
   }
 }

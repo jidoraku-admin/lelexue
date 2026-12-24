@@ -119,6 +119,7 @@ class _Ch05LensConceptPageState extends State<Ch05LensConceptPage> {
           explanation: widget.level.correctFeedback,
         ),
       ],
+      onNext: () => Navigator.of(context).maybePop(),
       onBackToLesson: () => Navigator.of(context).maybePop(),
     );
   }

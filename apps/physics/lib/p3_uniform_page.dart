@@ -310,9 +310,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
         ),
       ],
       nextLabel: d.text('back'),
-      onNext: Navigator.canPop(context)
-          ? () => Navigator.of(context).pop(passed)
-          : null,
+      onNext: () => Navigator.of(context).maybePop(passed),
     );
   }
 }
