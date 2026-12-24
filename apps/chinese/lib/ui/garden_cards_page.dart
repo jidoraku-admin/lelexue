@@ -33,7 +33,12 @@ class GardenCardsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('${garden.garden}（${garden.page}）'),
-        leading: BackButton(onPressed: onExit),
+        leading: IconButton(
+          key: const ValueKey('exit-button'),
+          tooltip: '退出',
+          icon: const Icon(Icons.arrow_back),
+          onPressed: onExit,
+        ),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
