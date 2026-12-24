@@ -11,6 +11,7 @@ class ChemistryResult extends StatelessWidget {
     required this.learnedCount,
     required this.guideLine,
     this.extraLine,
+    this.learned = const [],
   });
 
   final int correct;
@@ -23,6 +24,9 @@ class ChemistryResult extends StatelessWidget {
   /// 可选的补充一句（例如最高连击）。
   final String? extraLine;
 
+  /// 「这一局学到了什么」：本玩法已有的讲解，可点开看。
+  final List<SettlementLearnedItem> learned;
+
   @override
   Widget build(BuildContext context) {
     void back() => Navigator.of(context).maybePop();
@@ -33,6 +37,7 @@ class ChemistryResult extends StatelessWidget {
             firstTryCorrect: correct,
             total: total,
             rewardText: '本轮答对 $correct / $total',
+            learned: learned,
             nextLabel: '返回',
             onNext: back,
           ),
