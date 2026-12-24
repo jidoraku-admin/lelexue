@@ -16,9 +16,16 @@ import '../domain/unit.dart';
 
 /// 20 个问题：系统想好一个单词，玩家问是/否问题，缩小范围后猜出来。
 class GuessGamePage extends StatefulWidget {
-  const GuessGamePage({super.key, required this.assetPath});
+  const GuessGamePage({
+    super.key,
+    required this.assetPath,
+    this.fixedSecretIndex,
+  });
 
   final String assetPath;
+
+  /// 仅供测试：固定答案下标，让 golden 图每次一致；正式玩法留空即每局随机。
+  final int? fixedSecretIndex;
 
   @override
   State<GuessGamePage> createState() => _GuessGamePageState();
@@ -35,7 +42,7 @@ class _GuessGamePageState extends State<GuessGamePage> {
   /// 每局随机选答案，不使用固定种子，避免每次答案相同。
   KitGuessRound _newRound(Unit unit) => KitGuessRound(
     items: wordsToItems(unit.words),
-    secretIndex: Random().nextInt(unit.words.length),
+    secretIndex: widget.fixedSecretIndex ?? Random().nextInt(unit.words.length),
   );
 
   void _restart(Unit unit) {
