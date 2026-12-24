@@ -86,5 +86,10 @@ void main() {
     expect(find.byType(LxStars), findsOneWidget);
     expect(find.text('下一步'), findsOneWidget);
     expect(find.textContaining('一次答对 3 /'), findsOneWidget);
+    // 决定 0094 补充：结算页 golden 图，证明乐乐、星级、下一步已渲染。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/fragment_words_settlement.png'),
+    );
   });
 }
