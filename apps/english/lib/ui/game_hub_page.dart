@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/read_along/read_along.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/english_assets.dart';
@@ -26,6 +27,7 @@ import 'word_drag_page.dart';
 import 'word_uno_page.dart';
 import 'match_game_page.dart';
 import 'read_along_page.dart';
+import 'read_along_score_page.dart';
 import 'recognize_game_page.dart';
 import 'ruin_page.dart';
 import 'shop_page.dart';
@@ -219,6 +221,16 @@ class _GameHubPageState extends State<GameHubPage> {
         page: ReadAlongGamePage(assetPath: assetPath),
       ),
       _Game(
+        title: '整句跟读',
+        desc: '听示范、读一句，设备上听一听给你「像几成」的鼓励。录音不上传、不保存。',
+        icon: Icons.record_voice_over,
+        // 平台本机识别引擎尚未注册，页面自动退回「听示范、自己点读」；授权须家长在授权页完成。
+        page: ReadAlongScorePage(
+          assetPath: assetPath,
+          service: ReadAlongService(consent: const _NoConsentYet()),
+        ),
+      ),
+      _Game(
         title: '商店交易',
         desc: '在店里选对词，和店员做成买卖。',
         icon: Icons.storefront,
@@ -304,6 +316,7 @@ const _unitDataGames = {
   '听音摆放': 'listen_place.json',
   '摆摊找零': 'shop_stall.json',
   '分拣篮': 'guess_sort.json',
+  '整句跟读': 'read_along_score.json',
 };
 
 const _bankGames = {'机关门', '商店交易', '对话分支', '寻宝配对', '遗迹修复'};
@@ -320,4 +333,12 @@ class _Game {
   final String desc;
   final IconData icon;
   final Widget page;
+}
+
+/// 家长授权页接线前的占位：视为未授权，评分不启用（不录音）。
+class _NoConsentYet implements ReadAlongConsentSource {
+  const _NoConsentYet();
+
+  @override
+  Future<bool> hasGuardianConsent() async => false;
 }
