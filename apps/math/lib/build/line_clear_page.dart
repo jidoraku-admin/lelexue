@@ -3,6 +3,7 @@
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/feedback.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
@@ -98,7 +99,13 @@ class _LineClearPageState extends State<LineClearPage> {
   );
   late final List<int> _hand = List.of(widget.item.pieces);
   int? _selected; // 手上第几块
+  late final List<List<int>> _placed = [
+    for (final _ in widget.item.capacities) <int>[],
+  ]; // 每行已放的块，消行时拼出「为什么能消」
   String _msg = '先点一块，再点要放的那一行。';
+  // 刚消掉的行：淡出约 0.4 秒并带小星星，结束后移除（减少动画时不显示）。
+  final List<(int, int)> _ghosts = []; // (编号, 消掉那行的格数)
+  int _ghostSeq = 0;
 
   void _tapRow(int r) {
     final s = _selected;
@@ -106,7 +113,9 @@ class _LineClearPageState extends State<LineClearPage> {
       setState(() => _msg = '先点手上的一块。');
       return;
     }
-    final res = _board.place(r, _hand[s]);
+    final size = _hand[s];
+    final cap = _board.rows[r].capacity;
+    final res = _board.place(r, size);
     setState(() {
       switch (res.outcome) {
         case PlaceOutcome.overflow:
@@ -115,11 +124,18 @@ class _LineClearPageState extends State<LineClearPage> {
         case PlaceOutcome.placed:
           _hand.removeAt(s);
           _selected = null;
+          _placed[r].add(size);
           _msg = '放好了。';
         case PlaceOutcome.cleared:
           _hand.removeAt(s);
           _selected = null;
-          _msg = '凑满啦，这一行消掉！';
+          _msg = '凑满啦！${[..._placed[r], size].join('+')}=$cap，这一行消掉！';
+          _placed.removeAt(r); // 棋盘消行后行下标整体前移
+          if (!(MediaQuery.maybeOf(context)?.disableAnimations ?? false)) {
+            _ghosts.add((_ghostSeq++, cap));
+          }
+          // 音效走共通对错反馈；静音或无后端时静默，画面淡出与文字就是替代。
+          FeedbackSound.instance?.play(FeedbackTone.correct);
         case PlaceOutcome.invalid:
           break;
       }
@@ -133,6 +149,34 @@ class _LineClearPageState extends State<LineClearPage> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(widget.item.prompt, key: const Key('lc-prompt')),
+        for (final (gid, cap) in List.of(_ghosts))
+          TweenAnimationBuilder<double>(
+            key: ValueKey('ghost-$gid'),
+            tween: Tween(begin: 1, end: 0),
+            duration: const Duration(milliseconds: 400),
+            onEnd: () {
+              if (mounted && _ghosts.isNotEmpty) {
+                setState(() => _ghosts.removeWhere((g) => g.$1 == gid));
+              }
+            },
+            builder: (context, v, _) => Opacity(
+              opacity: v,
+              child: Row(
+                key: const Key('lc-ghost'),
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (var i = 0; i < cap; i++)
+                    Container(
+                      width: 28,
+                      height: 28,
+                      margin: const EdgeInsets.all(1),
+                      color: const Color(0xFF81C784),
+                    ),
+                  const Text('✦✧'),
+                ],
+              ),
+            ),
+          ),
         for (var r = 0; r < _board.rows.length; r++)
           GestureDetector(
             key: Key('lc-row-$r'),

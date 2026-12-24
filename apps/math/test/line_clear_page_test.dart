@@ -50,6 +50,32 @@ void main() {
     expect(done, 1);
     expect(miss, 0);
     expect(find.byKey(const Key('lc-done')), findsOneWidget);
+    expect(find.textContaining('3+2=5'), findsOneWidget); // 消行时说明为什么能消
+  });
+
+  testWidgets('消行时旧行淡出约 0.4 秒后移除', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: LineClearPage(
+            item: const LineClearItem(
+              id: 'z',
+              prompt: 'p',
+              capacities: [5],
+              pieces: [5],
+              knowledgePointId: 'math.g3.v1.u06.k006',
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('lc-piece-0')));
+    await tester.tap(find.byKey(const Key('lc-row-0')));
+    await tester.pump();
+    expect(find.byKey(const Key('lc-ghost')), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 450));
+    await tester.pump();
+    expect(find.byKey(const Key('lc-ghost')), findsNothing);
   });
 
   testWidgets('块比空位大：提示多了几份并记一次未成功', (tester) async {

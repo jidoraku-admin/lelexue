@@ -15,7 +15,7 @@ void main() {
     ) as Map<String, dynamic>,
   );
 
-  final base = [for (final g in groups) if (!g.id.startsWith('char-link-')) g];
+  final base = [for (final g in groups) if (!g.id.startsWith('char-link-') && !g.id.startsWith('word-link-')) g];
   final links = [for (final g in groups) if (g.id.startsWith('char-link-')) g];
 
   test('四类教材点齐全，加 CH-108 蓝字多音字 5 组，共 48 题', () {
@@ -39,6 +39,14 @@ void main() {
       expect(g.template, 'pinyin-match');
       final pairs = g.items.fold<int>(0, (n, i) => n + i.pairs.length);
       expect(pairs, inInclusiveRange(3, 6), reason: g.id);
+    }
+  });
+
+  test('CH-137 字与词连线：1–8 单元各一组，4 对', () {
+    final wl = groups.where((g) => g.id.startsWith('word-link-')).toList();
+    expect(wl.map((g) => g.unit).toSet(), {1, 2, 3, 4, 5, 6, 7, 8});
+    for (final g in wl) {
+      expect(g.items.single.pairs.length, 4, reason: g.id);
     }
   });
 

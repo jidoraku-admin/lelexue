@@ -29,6 +29,9 @@ void main() {
           findsNothing);
       final entry = find.byKey(const Key('entry-ch04-light-path'));
       await tester.scrollUntilVisible(entry, 200);
+      // PH-IN-73 在第四章又加了两张光路台卡片，页面变长，入口可能落在视口外，先滚到可点位置。
+      await tester.ensureVisible(entry);
+      await tester.pump();
       await tester.tap(entry);
       await tester.pump(const Duration(milliseconds: 600));
       await tester.pump(const Duration(milliseconds: 600));

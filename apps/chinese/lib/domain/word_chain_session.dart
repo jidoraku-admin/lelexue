@@ -16,6 +16,7 @@ class WordChainRound {
     required this.start,
     required this.hand,
     this.hint = '',
+    this.explanation = '',
     this.lesson,
   });
 
@@ -27,9 +28,15 @@ class WordChainRound {
   final List<WordCard> hand;
   final String hint;
 
+  /// 题目解析（explanation.text，缺失为空），结算页点词时展示。
+  final String explanation;
+
   /// 手牌中应当接上的牌数（与起始牌接龙字相同）。
   int get linkCount => hand.where((c) => c.key == start.key).length;
 }
+
+String _explanationText(Object? e) =>
+    e is Map<String, dynamic> && e['text'] is String ? e['text'] as String : '';
 
 /// 解析契约 v1 的接龙题文件。字段缺失或不合规时抛出 FormatException。
 List<WordChainRound> parseWordChainRounds(Map<String, dynamic> json) {
@@ -81,6 +88,7 @@ List<WordChainRound> parseWordChainRounds(Map<String, dynamic> json) {
       start: WordCard(id: '$id-start', word: startWord, key: startKey),
       hand: hand,
       hint: hint is String ? hint : '',
+      explanation: _explanationText(m['explanation']),
       lesson: params['lesson'] is int ? params['lesson'] as int : null,
     );
     // 出题合规检查（无解、重复、非法词语都会抛出 ArgumentError）。

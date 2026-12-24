@@ -33,7 +33,7 @@ class TreasureRound {
 
   List<TreasureState> get states => List.unmodifiable(_states);
   int get currentIndex => _current;
-  bool get finished => _current >= questions.length;
+  bool get finished => !_states.contains(TreasureState.hidden);
   ListenChooseQuestion? get currentQuestion =>
       finished ? null : questions[_current];
   int get foundCount => _states.where((s) => s == TreasureState.found).length;
@@ -74,9 +74,26 @@ class TreasureRound {
     return j.verdict;
   }
 
+  /// 挖宝格（EN-T-392⑥）：玩家自选要挖的格子；只能挖还没挖过的格，换格重置尝试与播放次数。
+  bool selectSpot(int index) {
+    if (index < 0 ||
+        index >= _states.length ||
+        _states[index] != TreasureState.hidden) {
+      return false;
+    }
+    if (index != _current) {
+      _current = index;
+      _attempts = 0;
+      player.resetForNextQuestion();
+    }
+    return true;
+  }
+
   void _advance() {
-    _current++;
     _attempts = 0;
     player.resetForNextQuestion();
+    final after = _states.indexOf(TreasureState.hidden, _current);
+    final any = _states.indexOf(TreasureState.hidden);
+    _current = after >= 0 ? after : (any >= 0 ? any : questions.length);
   }
 }

@@ -24,6 +24,20 @@ final _k4 = kpNames('ch01').keys.elementAt(4 - 1);
 DailyReviewPlan _plan(List<String> ids) =>
     DailyReviewPlan(knowledgePointIds: ids, overflow: 0);
 
+/// 配对巩固：按「题→它的答案」逐对点完，再点继续。
+Future<void> _doPairing(WidgetTester tester, ReviewCard card) async {
+  expect(find.byKey(const Key('pair-title')), findsOneWidget);
+  for (var i = 0; i < card.items.length; i++) {
+    await tester.tap(find.byKey(Key('pair-q-$i')));
+    await tester.pump();
+    await tester.tap(find.byKey(Key('pair-a-$i')));
+    await tester.pump();
+  }
+  expect(find.byKey(const Key('pair-done')), findsOneWidget);
+  await tester.tap(find.byKey(const Key('pair-continue')));
+  await tester.pump();
+}
+
 void main() {
   test('数据：4 个知识点各至少 2 道选择题（含拓展题），均有解释', () {
     final bank = _bank();
@@ -126,6 +140,7 @@ void main() {
         await tester.tap(find.byKey(const Key('review-next')));
         await tester.pump();
       }
+      await _doPairing(tester, card);
     }
     await tester.pump();
     expect(got, isNotNull);
@@ -169,7 +184,42 @@ void main() {
       await tester.tap(find.byKey(const Key('review-next')));
       await tester.pump();
     }
+    await _doPairing(tester, session.cards.first);
     expect(find.byKey(const Key('review-recycle')), findsNothing);
+  });
+
+  testWidgets('配对：配错只提示不算对，配对成功才出继续', (tester) async {
+    final session = ReviewSelector(
+      _bank(),
+      names: kpNames('ch01'),
+    ).build(_plan([_k2]));
+    final card = session.cards.first;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ReviewPage(
+          texts: testReviewTexts,
+          session: session,
+          onFinished: (_) {},
+        ),
+      ),
+    );
+    for (final it in card.items) {
+      await tester.tap(find.byKey(Key('review-option-${it.correctIndex!}')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('review-next')));
+      await tester.pump();
+    }
+    expect(find.byKey(const Key('pair-continue')), findsNothing);
+    final answers = [for (final it in card.items) it.options[it.correctIndex!]];
+    expect(answers[0] == answers[1], isFalse);
+    await tester.tap(find.byKey(const Key('pair-q-0')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('pair-a-1')));
+    await tester.pump();
+    expect(find.byKey(const Key('pair-wrong')), findsOneWidget);
+    expect(find.byKey(const Key('pair-continue')), findsNothing);
+    await _doPairing(tester, card);
+    expect(find.text('复习完成'), findsOneWidget);
   });
 
   testWidgets('界面：无到期知识点时给出提示', (tester) async {

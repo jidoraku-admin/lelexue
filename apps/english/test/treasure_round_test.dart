@@ -21,6 +21,21 @@ void main() {
     expect(r.treasuresNeeded, 2);
   });
 
+  test('挖宝格：可自选格子，挖过的格不能再选，全挖完才结束', () {
+    final r = TreasureRound([_q('1'), _q('2', answer: 2), _q('3')]);
+    expect(r.selectSpot(2), isTrue);
+    expect(r.currentQuestion!.id, '3');
+    expect(r.submit(0), JudgeVerdict.correct);
+    expect(r.states[2], TreasureState.found);
+    expect(r.selectSpot(2), isFalse);
+    expect(r.selectSpot(9), isFalse);
+    expect(r.finished, isFalse);
+    expect(r.submit(0), JudgeVerdict.correct); // 回到第一个未挖的格
+    expect(r.submit(2), JudgeVerdict.correct);
+    expect(r.finished, isTrue);
+    expect(r.currentQuestion, isNull);
+  });
+
   test('全部选对：寻宝成功', () {
     final r = TreasureRound([_q('1'), _q('2', answer: 2), _q('3')]);
     expect(r.submit(0), JudgeVerdict.correct);

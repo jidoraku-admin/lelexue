@@ -354,6 +354,20 @@
           "lesson": 5,
           "label": "光路台：光的色散与反射、平面镜应用",
           "key": "entry-ch04-light-path"
+        },
+        {
+          "type": "page",
+          "page": "t2_light_reflect",
+          "lesson": 2,
+          "label": "光路台：转镜子让反射光射中靶",
+          "key": "entry-ch04-light-reflect"
+        },
+        {
+          "type": "page",
+          "page": "t2_light_mirror",
+          "lesson": 3,
+          "label": "光路台：平面镜成像（摆蜡烛对准像）",
+          "key": "entry-ch04-light-mirror"
         }
       ],
       "review": {
