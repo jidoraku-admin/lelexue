@@ -12,10 +12,10 @@ def slug(s):
 
 
 EX = {
-    1: {'hello': 'Hello, Amy!', 'hi': 'Hi, Tom!', 'bye': 'Bye, Mike!',
+    1: {'hello': 'Hello, Sarah!', 'hi': 'Hi, Mike!', 'bye': 'Bye, Mike!',
         'smile': 'I smile at you.', 'listen': 'I listen to my friend.', 'help': 'I help my friend.', 'share': 'I share my book.'},
     2: {'grandmother': 'This is my grandmother.', 'grandma': 'Hi, Grandma!', 'mother': 'My mother is nice.',
-        'mum': 'I love my mum.', 'father': 'This is my father.', 'dad': 'Dad, this is Amy.', 'me': 'Look at me!',
+        'mum': 'I love my mum.', 'father': 'This is my father.', 'dad': 'Dad, this is Sarah.', 'me': 'Look at me!',
         'grandfather': 'This is my grandfather.', 'grandpa': 'Hello, Grandpa!', 'sister': 'This is my sister.',
         'uncle': 'This is my uncle.', 'aunt': 'My aunt is kind.', 'cousin': 'This is my cousin.',
         'baby': 'The baby is small.', 'brother': 'This is my brother.', 'friend': 'You are my friend.',
@@ -39,10 +39,10 @@ EX = {
 
 # 句型卡：pattern 与单元数据 knowledgePoints[].pattern 逐条一致。
 SENT = {
-    1: [('Hello! / Hi! / Bye!', '见面说 Hello 或 Hi，分别说 Bye；Hi 和 Bye 更口语。', ['Hello, Amy!', 'Bye, Tom!']),
-        ("What's your name? / I'm ___.", "问名字用 What's your name?，回答把名字放在 I'm 后面。", ["What's your name? — I'm Amy.", "I'm Tom."]),
-        ('Nice to meet you. / Nice to meet you too.', '第一次见面说 Nice to meet you，对方回答时加上 too。', ['Nice to meet you, Amy.', 'Nice to meet you too.']),
-        ('I smile. / I listen. / I help. / I share.', 'I 后面直接接动作词，说自己做的好事。', ['I smile at Tom.', 'I share my pen.'])],
+    1: [('Hello! / Hi! / Bye!', '见面说 Hello 或 Hi，分别说 Bye；Hi 和 Bye 更口语。', ['Hello, Sarah!', 'Bye, Mike!']),
+        ("What's your name? / I'm ___.", "问名字用 What's your name?，回答把名字放在 I'm 后面。", ["What's your name? — I'm Sarah.", "I'm Mike."]),
+        ('Nice to meet you. / Nice to meet you too.', '第一次见面说 Nice to meet you，对方回答时加上 too。', ['Nice to meet you, Sarah.', 'Nice to meet you too.']),
+        ('I smile. / I listen. / I help. / I share.', 'I 后面直接接动作词，说自己做的好事。', ['I smile at Mike.', 'I share my pen.'])],
     2: [('This is my ___.', '介绍身边的人：This is my 加家人的称呼。', ['This is my mum.', 'This is my brother.']),
         ('Nice to meet you.', '第一次见面的问候，回答也可以说 Nice to meet you too.', ['Nice to meet you, Uncle.', 'Nice to meet you too.']),
         ('Is this your ___? / Is that your ___?', '近处的人用 this，远处的用 that；Is 放在句首就是问句。', ['Is this your sister?', 'Is that your aunt?']),
@@ -98,9 +98,9 @@ GRAM = {
 
 # 错因：每单元三组 (规则, 正确用法)：拼写、选词、句子结构。
 ERR = {
-    1: (('Hello 是 H-e-l-l-o，中间两个 l。', "Hello, I'm Amy."),
-        ('问候要看场合：见面用 Hello 或 Hi，分别用 Bye。', 'Hi, Amy! … Bye, Amy!'),
-        ("问名字用 What's your name?，回答把名字放在 I'm 后面。", "What's your name? — I'm Amy.")),
+    1: (('Hello 是 H-e-l-l-o，中间两个 l。', "Hello, I'm Sarah."),
+        ('问候要看场合：见面用 Hello 或 Hi，分别用 Bye。', 'Hi, Sarah! … Bye, Sarah!'),
+        ("问名字用 What's your name?，回答把名字放在 I'm 后面。", "What's your name? — I'm Sarah.")),
     2: (('family 的字母顺序是 f-a-m-i-l-y，别漏了 i。', 'This is my family.'),
         ('称呼要对：妈妈 mum，爸爸 dad，近处用 this，远处用 that。', 'Is that your aunt?'),
         ("介绍家人用 This is my + 称呼；回答不是时说 No, it's my …。", 'This is my mum.')),
