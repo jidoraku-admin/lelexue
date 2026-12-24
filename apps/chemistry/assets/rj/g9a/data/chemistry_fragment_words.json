@@ -27,6 +27,34 @@
         {"id": "name-fe3o4", "prompt": "Fe₃O₄ 的名称", "answer": ["四", "氧", "化", "三", "铁"], "learn": "Fe₃O₄ 读作四氧化三铁。"}
       ],
       "extraFragments": ["Mn"]
+    },
+    {
+      "id": "fw-u04-k005",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "title": "碎片拼词：水的组成（化学式与物质名）",
+      "explain": "水通电分解生成氢气和氧气，说明水由氢元素和氧元素组成；每个水分子由 2 个氢原子和 1 个氧原子构成。",
+      "targets": [
+        {"id": "h2o", "prompt": "水的化学式", "answer": ["H", "₂", "O"], "learn": "水的化学式是 H₂O，每个水分子由 2 个氢原子和 1 个氧原子构成。"},
+        {"id": "h2", "prompt": "氢气的化学式", "answer": ["H", "₂"], "learn": "氢气的化学式是 H₂，电解水时在负极一侧产生。"},
+        {"id": "o2", "prompt": "氧气的化学式", "answer": ["O", "₂"], "learn": "氧气的化学式是 O₂，电解水时在正极一侧产生。"},
+        {"id": "name-h2", "prompt": "H₂ 的名称", "answer": ["氢", "气"], "learn": "H₂ 读作氢气。"}
+      ],
+      "extraFragments": ["₃"]
+    },
+    {
+      "id": "fw-u04-k006",
+      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "level": 1,
+      "title": "碎片拼词：化学式的书写（化学式与物质名）",
+      "explain": "化学式用元素符号和数字表示物质组成；氧化物一般把氧元素写在右边，原子个数用右下角数字表示，个数为 1 时省略。",
+      "targets": [
+        {"id": "co2", "prompt": "二氧化碳的化学式", "answer": ["C", "O", "₂"], "learn": "二氧化碳的化学式是 CO₂，氧元素写在右边，碳原子个数为 1 省略不写。"},
+        {"id": "p2o5", "prompt": "五氧化二磷的化学式", "answer": ["P", "₂", "O", "₅"], "learn": "磷为 +5 价、氧为 −2 价，化学式是 P₂O₅。"},
+        {"id": "ne", "prompt": "氖气的化学式", "answer": ["Ne"], "learn": "稀有气体用元素符号表示，氖气的化学式是 Ne。"},
+        {"id": "fe", "prompt": "铁的化学式", "answer": ["Fe"], "learn": "金属用元素符号表示，铁的化学式是 Fe。"}
+      ],
+      "extraFragments": ["₃", "H"]
     }
   ]
 }
