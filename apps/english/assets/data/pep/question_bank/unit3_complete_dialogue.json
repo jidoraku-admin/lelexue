@@ -5,6 +5,7 @@
  "itemType": "complete_dialogue",
  "shuffleSalt": 2,
  "validation": "not_checked",
+ "shuffleSalt": 2,
  "questions": [
   {
    "id": "english.g3.pep.u03.cd001",
