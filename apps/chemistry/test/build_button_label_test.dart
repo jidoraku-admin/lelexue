@@ -17,6 +17,9 @@ Future<void> _check(WidgetTester t, Widget page, String expectedLabel) async {
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
   await t.pumpWidget(MaterialApp(theme: LxTheme.theme(), home: page));
+  // C-IN-81：B2-1 现有安全提示页，先点「我读完了」。
+  await t.tap(find.text('我读完了'));
+  await t.pump();
   final button = find.byType(FilledButton);
   expect(button, findsOneWidget);
   final text = find.descendant(of: button, matching: find.byType(Text));

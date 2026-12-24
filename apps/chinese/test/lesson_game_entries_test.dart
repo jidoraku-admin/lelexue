@@ -10,6 +10,8 @@ import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:lelexue_chinese/domain/word_tile_adapter.dart';
 import 'package:lelexue_chinese/domain/mastery.dart';
 import 'package:lelexue_chinese/entry.dart';
+import 'package:lelexue_chinese/ui/crossword_page.dart';
+import 'package:lelexue_chinese/ui/fragment_word_page.dart';
 import 'package:lelexue_chinese/ui/pair_eliminate_page.dart';
 import 'package:lelexue_chinese/ui/word_road_page.dart';
 import 'package:lelexue_chinese/ui/word_tile_page.dart';
@@ -34,6 +36,8 @@ void main() {
     'game-pair-1': PairEliminatePage,
     'game-tile-1': WordTilePage,
     'game-road-1': WordRoadPage,
+    'game-fragment-1': FragmentWordPage,
+    'game-crossword-1': CrosswordPage,
   };
   for (final c in cases.entries) {
     testWidgets('第 1 课入口 ${c.key} 能打开游戏页', (t) async {
@@ -65,7 +69,14 @@ void main() {
       final f = find.byKey(ValueKey(c.key));
       await t.ensureVisible(f);
       await t.tap(f);
-      await t.pumpAndSettle();
+      // 碎片拼词、交叉填字的手指引导会一直循环动画，不能 pumpAndSettle。
+      if (c.key.startsWith('game-fragment') ||
+          c.key.startsWith('game-crossword')) {
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 600));
+      } else {
+        await t.pumpAndSettle();
+      }
       expect(find.byType(c.value), findsOneWidget);
     });
   }
