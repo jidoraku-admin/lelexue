@@ -5,6 +5,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../data/question_bank.dart';
 import '../story/rest_reminder_banner.dart';
+import 'review_pairing.dart';
 import 'review_session.dart';
 import 'review_texts.dart';
 
@@ -46,6 +47,7 @@ class _ReviewPageState extends State<ReviewPage> {
   int _question = 0;
   int _right = 0;
   int? _chosen;
+  bool _pairing = false;
   bool _reported = false;
   ReviewTexts? _texts;
 
@@ -82,11 +84,19 @@ class _ReviewPageState extends State<ReviewPage> {
       if (_question + 1 < card.items.length) {
         _question++;
       } else {
+        // 一张卡的题答完，先做一轮配对巩固，再进下一张卡。
         _correct.add(_right);
-        _card++;
-        _question = 0;
-        _right = 0;
+        _pairing = true;
       }
+    });
+  }
+
+  void _pairDone() {
+    setState(() {
+      _pairing = false;
+      _card++;
+      _question = 0;
+      _right = 0;
     });
   }
 
@@ -132,6 +142,13 @@ class _ReviewPageState extends State<ReviewPage> {
                   ? Text(tx['empty'])
                   : _finished
                   ? _summary(tx)
+                  : _pairing
+                  ? ReviewPairing(
+                      key: ValueKey('review-pairing-$_card'),
+                      card: widget.session.cards[_card],
+                      texts: tx,
+                      onDone: _pairDone,
+                    )
                   : _question_(context, tx),
             ),
           ),

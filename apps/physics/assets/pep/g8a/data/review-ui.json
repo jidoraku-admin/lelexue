@@ -13,6 +13,11 @@
     "recycleDone": "回收完成：{total} 题里答对 {right} 题。",
     "recycleHint": "答错的题，解释里的道理再看一遍，下次就稳了。",
     "recycleProgress": "第 {n} / {total} 题",
+    "pairTitle": "配对巩固：{title}",
+    "pairHint": "先点左边的一道题，再点右边它的答案。",
+    "pairWrong": "不是这一对，再试试。",
+    "pairDone": "全部配对成功！",
+    "pairContinue": "继续",
     "loadFailed": "复习题读取失败，请稍后再试。"
   }
 }
