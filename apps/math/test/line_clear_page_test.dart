@@ -10,6 +10,9 @@ void main() {
     final src = File('assets/pep/g3a/data/math-g3-unit06-line-clear-items.json')
         .readAsStringSync();
     expect(parseLineClearItems(src), hasLength(4));
+    final ten = File('assets/pep/g3a/data/math-g3-unit04-line-clear-items.json')
+        .readAsStringSync();
+    expect(parseLineClearItems(ten), hasLength(4));
   });
 
   test('凑不满的题被拒绝', () {
