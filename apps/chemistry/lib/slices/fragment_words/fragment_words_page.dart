@@ -294,6 +294,4 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
       ),
     ),
   );
-
-  /// 过关页：这一局学到的内容，点开看解释。
 }
