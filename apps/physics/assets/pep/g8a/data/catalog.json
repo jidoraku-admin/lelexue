@@ -142,6 +142,13 @@
       "steps": [
         {
           "type": "page",
+          "page": "t1_pitch_console_vibration",
+          "lesson": 1,
+          "label": "声音调音台：振动越大声音越响（练）",
+          "key": "entry-ch02-pitch-console-l1"
+        },
+        {
+          "type": "page",
           "page": "t1_pitch_console",
           "lesson": 3,
           "label": "声音调音台：音调、响度与声的利用",
@@ -423,6 +430,27 @@
           "lesson": 3,
           "label": "摄影棚：透镜与凸透镜成像、生活中的透镜",
           "key": "entry-ch05-camera-studio"
+        },
+        {
+          "type": "page",
+          "page": "t2_camera_photo",
+          "lesson": 2,
+          "label": "摄影棚：照相机拍远处的物体",
+          "key": "entry-ch05-camera-photo"
+        },
+        {
+          "type": "page",
+          "page": "t2_camera_projector",
+          "lesson": 2,
+          "label": "摄影棚：投影仪成放大的像",
+          "key": "entry-ch05-camera-projector"
+        },
+        {
+          "type": "page",
+          "page": "t2_camera_magnifier",
+          "lesson": 4,
+          "label": "摄影棚：放大镜看虚像",
+          "key": "entry-ch05-camera-magnifier"
         },
         {
           "type": "page",

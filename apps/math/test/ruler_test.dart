@@ -183,6 +183,7 @@ void main() {
     expect(find.text('端点读数：20 毫米'), findsOneWidget);
     expect(find.byKey(const Key('ruler-tick-20')), findsOneWidget);
     expect(find.byKey(const Key('ruler-object-bar')), findsOneWidget);
+    expect(find.byKey(const Key('ruler-tick-14')), findsNothing, reason: '尺长超过 150 毫米时只每 50 毫米标数字');
     expect(find.byKey(const Key('ruler-tick-200')), findsNothing, reason: '毫米尺只每 10 毫米标数字');
   });
 

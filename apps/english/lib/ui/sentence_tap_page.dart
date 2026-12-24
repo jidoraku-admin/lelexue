@@ -130,14 +130,10 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
           return Scaffold(
-            body: ResultScaffold(
+            body: _SentenceResult(
               key: const ValueKey('sentence-tap-result'),
-              learnedNames: [
-                for (final s in r.learned)
-                  s.en.length > 16 ? '${s.en.substring(0, 15)}…' : s.en,
-              ],
-              primaryLabel: '再来一组',
-              onPrimary: () => setState(() => _start(_data!)),
+              sentences: r.learned,
+              onAgain: () => setState(() => _start(_data!)),
               onGrowth: close,
             ),
           );
@@ -318,13 +314,104 @@ class _DropCard extends StatelessWidget {
             ],
           )
         : card;
+    // 从舞台上方真正掉下来：落差大、逐张错开、落地回弹。
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: 350 + 60 * delay),
+      duration: Duration(milliseconds: 900 + 180 * delay),
       curve: Curves.bounceOut,
-      builder: (context, t, child) =>
-          Transform.translate(offset: Offset(0, -40 * (1 - t)), child: child),
+      builder: (context, t, child) => Opacity(
+        opacity: t.clamp(0.0, 1.0),
+        child: Transform.translate(
+          offset: Offset(0, -220 * (1 - t)),
+          child: child,
+        ),
+      ),
       child: stacked,
+    );
+  }
+}
+
+/// 结算页：这一局拼出的句子竖排列出（英文整句 + 中文意思），不截断。
+class _SentenceResult extends StatelessWidget {
+  const _SentenceResult({
+    super.key,
+    required this.sentences,
+    required this.onAgain,
+    required this.onGrowth,
+  });
+
+  final List<SentenceTapItem> sentences;
+  final VoidCallback onAgain;
+  final VoidCallback onGrowth;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFFFE9D6), LxColors.background],
+        ),
+      ),
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 640),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 8),
+                Text(
+                  '这一局你拼对了 ${sentences.length} 句',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 26,
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const LxStars(count: 3, size: 40),
+                const SizedBox(height: 16),
+                for (final s in sentences)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: LxCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            s.en,
+                            key: ValueKey('sentence-tap-result-en-${s.id}'),
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: LxColors.text,
+                            ),
+                          ),
+                          Text(
+                            s.zh,
+                            style: const TextStyle(
+                              fontSize: 15,
+                              color: LxColors.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                const SizedBox(height: 16),
+                LxButton.primary(label: '再来一组', onPressed: onAgain),
+                const SizedBox(height: 12),
+                LxButton.secondary(label: '看看成长', onPressed: onGrowth),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

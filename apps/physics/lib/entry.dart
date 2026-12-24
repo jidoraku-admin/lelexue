@@ -1081,6 +1081,11 @@ final Map<String, Widget Function()> _pageRegistry = {
     't2_light',
     (c, f) => T2LightPathPage(check: c, onCheckPassed: f),
   ),
+  // PH-IN-81：第二章第 1 节（声音的产生与传播）的练落在调音台「调大振幅，声音变响」场景。
+  't1_pitch_console_vibration': () => _CheckedGame(
+    'pitch_console',
+    (c, f) => PitchConsolePage(check: c, onCheckPassed: f, sceneId: 'l1'),
+  ),
   // PH-IN-73：第四章第 2、3 课的练直接落在光路台对应场景（反射→转镜引光，平面镜→摆蜡烛对准像）。
   't2_light_reflect': () => _CheckedGame(
     't2_light',
@@ -1093,6 +1098,19 @@ final Map<String, Widget Function()> _pageRegistry = {
   't2_camera_studio': () => _CheckedGame(
     'camera_studio',
     (c, f) => CameraStudioPage(check: c, onCheckPassed: f),
+  ),
+  // PH-IN-73：第五章第 2、4 课的练直接落在摄影棚对应场景（照相机 c1、投影仪 p1、放大镜 m1）。
+  't2_camera_photo': () => _CheckedGame(
+    'camera_studio',
+    (c, f) => CameraStudioPage(check: c, onCheckPassed: f, sceneId: 'c1'),
+  ),
+  't2_camera_projector': () => _CheckedGame(
+    'camera_studio',
+    (c, f) => CameraStudioPage(check: c, onCheckPassed: f, sceneId: 'p1'),
+  ),
+  't2_camera_magnifier': () => _CheckedGame(
+    'camera_studio',
+    (c, f) => CameraStudioPage(check: c, onCheckPassed: f, sceneId: 'm1'),
   ),
   't3_gauge': () => const T3GaugePage(),
   't4_curve': () => _CheckedGame(
