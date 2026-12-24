@@ -14,7 +14,8 @@ import 'package:lelexue_physics/data/choice_level.dart';
 import 'package:lelexue_physics/lamp/lamp_texts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/ui_kit.dart' show UiTokens;
-import 'package:shared/widgets/widgets.dart' show LxStars, ResultScaffold;
+import 'package:shared/widgets/widgets.dart'
+    show LxStars, ResultScaffold, SettlementPanel;
 
 const _widths = [390.0, 1280.0];
 
@@ -25,12 +26,12 @@ void _size(WidgetTester t, double w) {
 }
 
 Future<void> _mount(WidgetTester t, Widget home) => t.pumpWidget(
-      MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: UiTokens.theme(),
-        home: Scaffold(body: home),
-      ),
-    );
+  MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: UiTokens.theme(),
+    home: Scaffold(body: home),
+  ),
+);
 
 Future<void> _check(
   WidgetTester t,
@@ -38,13 +39,21 @@ Future<void> _check(
   double w, {
   required String reward,
   required String primary,
+  bool settlementPanel = false,
 }) async {
   expect(t.takeException(), isNull);
-  expect(find.byType(ResultScaffold), findsOneWidget);
+  // 化学已换共通 SettlementPanel（PR #5988），不再带 ResultScaffold 与「看看成长」。
+  if (settlementPanel) {
+    expect(find.byType(SettlementPanel), findsOneWidget);
+  } else {
+    expect(find.byType(ResultScaffold), findsOneWidget);
+  }
   expect(find.byType(LxStars), findsOneWidget, reason: '星级');
   expect(find.textContaining(reward), findsWidgets, reason: '奖励标签');
   expect(find.text(primary), findsOneWidget, reason: '再来一次');
-  expect(find.text('看看成长'), findsOneWidget, reason: '回到学习/成长');
+  if (!settlementPanel) {
+    expect(find.text('看看成长'), findsOneWidget, reason: '回到学习/成长');
+  }
   await expectLater(
     find.byType(MaterialApp),
     matchesGoldenFile('goldens/result_${subject}_${w.toInt()}.png'),
@@ -103,7 +112,14 @@ void main() {
           guideLine: '做得好',
         ),
       );
-      await _check(t, 'chemistry', w, reward: '本轮答对 4 / 5', primary: '返回');
+      await _check(
+        t,
+        'chemistry',
+        w,
+        reward: '本轮答对 4 / 5',
+        primary: '返回',
+        settlementPanel: true,
+      );
     });
 
     testWidgets('物理结算页 $w', (t) async {
@@ -122,7 +138,9 @@ void main() {
           'backToLearn': '回到学习',
           'hint': '先想',
         },
-        questions: [ChoiceQuestion('甲', options: ['a', 'b'], correctIndex: 0)],
+        questions: [
+          ChoiceQuestion('甲', options: ['a', 'b'], correctIndex: 0),
+        ],
       );
       final lamp = parseLampTexts(
         File('../physics/assets/pep/g8a/data/lamp-ui.json').readAsStringSync(),
