@@ -38,6 +38,18 @@ Future<void> _check(WidgetTester t, Widget page) async {
   final dyn = DefaultTextStyle.of(t.element(text)).style;
   expect(dyn.color, isNotNull);
   expect(buildButtonContrast(dyn.color!, bg), greaterThanOrEqualTo(4.5));
+  // 重玩 12-25：按钮字体族丢失会渲染成豆腐块（空胶囊），清空/撤回/检查都必须带共通中文字体。
+  expect(dyn.fontFamily, LxTheme.fontFamily);
+  for (final tb in find.byType(TextButton).evaluate()) {
+    final tt = find.descendant(
+      of: find.byWidget(tb.widget),
+      matching: find.byType(Text),
+    );
+    expect(
+      DefaultTextStyle.of(t.element(tt.first)).style.fontFamily,
+      LxTheme.fontFamily,
+    );
+  }
 
   // 禁用态（答完后）也要看得清字：字色与禁用底色对比度足够。
   final dfg = style.foregroundColor!.resolve({WidgetState.disabled})!;
