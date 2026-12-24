@@ -28,6 +28,8 @@ void main() {
     await tester.pumpWidget(
       _app(ChemistryScoring(userId: UserId('u')), q, _run('B2-1')),
     );
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
     expect(find.text('试运行'), findsOneWidget);
     expect(find.text('仅作教材实验示意，不在家操作'), findsOneWidget);
     for (final w in ['倒计时', '排名', '快点', '剩余时间']) {
@@ -40,6 +42,8 @@ void main() {
     await tester.pumpWidget(
       _app(ChemistryScoring(userId: UserId('u')), q, _run('B2-1')),
     );
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
     Future<void> put(String slot, String part) async {
       await tester.ensureVisible(find.byKey(ValueKey('part-$part')));
       await tester.tap(find.byKey(ValueKey('part-$part')));
@@ -83,11 +87,26 @@ void main() {
     expect(find.text('试运行'), findsOneWidget);
   });
 
+  testWidgets('C-IN-81：B2-1 排水法先出安全提示页，读完才出现装配区', (tester) async {
+    final q = _q('chemistry_unit2_build.json', 'B2-1');
+    expect(q.safety, contains('导管移出水面'));
+    await tester.pumpWidget(
+      _app(ChemistryScoring(userId: UserId('u')), q, _run('B2-1')),
+    );
+    expect(find.textContaining('安全提示'), findsOneWidget);
+    expect(find.text('试运行'), findsNothing);
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
+    expect(find.text('试运行'), findsOneWidget);
+  });
+
   testWidgets('空装配点试运行：只给「再试试」，不泄露答案，可重试且不扣分', (tester) async {
     final q = _q('chemistry_unit2_build.json', 'B2-1');
     await tester.pumpWidget(
       _app(ChemistryScoring(userId: UserId('u')), q, _run('B2-1')),
     );
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
     await tester.tap(find.text('试运行'));
     await tester.pump();
     expect(find.byKey(const Key('run-stage-still')), findsOneWidget);

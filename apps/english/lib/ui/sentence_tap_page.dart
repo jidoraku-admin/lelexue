@@ -321,12 +321,18 @@ class _DropCard extends StatelessWidget {
             ],
           )
         : card;
+    // 从舞台上方真正掉下来：落差大、逐张错开、落地回弹。
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: 350 + 60 * delay),
+      duration: Duration(milliseconds: 900 + 180 * delay),
       curve: Curves.bounceOut,
-      builder: (context, t, child) =>
-          Transform.translate(offset: Offset(0, -40 * (1 - t)), child: child),
+      builder: (context, t, child) => Opacity(
+        opacity: t.clamp(0.0, 1.0),
+        child: Transform.translate(
+          offset: Offset(0, -220 * (1 - t)),
+          child: child,
+        ),
+      ),
       child: stacked,
     );
   }
