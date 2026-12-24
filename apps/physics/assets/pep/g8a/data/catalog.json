@@ -225,6 +225,13 @@
         },
         {
           "type": "page",
+          "page": "t4_state_conveyor",
+          "lesson": 4,
+          "label": "三态传送带：升华与凝华",
+          "key": "entry-ch03-state-conveyor"
+        },
+        {
+          "type": "page",
           "page": "ch03_sublimation",
           "lesson": 4,
           "label": "第三章 概念关：升华和凝华"
