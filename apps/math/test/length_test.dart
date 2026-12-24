@@ -24,19 +24,16 @@ const _cmOnly = LengthItem(
 
 void main() {
   test('反馈文案：长了、短了、空盘、用错条，不含数字答案', () {
-    expect(lengthFeedback(_any, {'s0': 'dm-0'}), contains('长了'));
-    expect(lengthFeedback(_any, {'s0': 'cm-0'}), contains('短了'));
-    expect(lengthFeedback(_any, {}), contains('先放'));
-    expect(lengthFeedback(_cmOnly, {'s0': 'dm-0'}), contains('不能'));
+    expect(lengthFeedback(_any, ['dm']), contains('长了'));
+    expect(lengthFeedback(_any, ['cm']), contains('短了'));
+    expect(lengthFeedback(_any, []), contains('先放'));
+    expect(lengthFeedback(_cmOnly, ['dm']), contains('不能'));
   });
 
-  test('拖拽配置：槽位 10 个，部件只含本题允许的条块', () {
-    final c = lengthConfigFor(_cmOnly, onAnswer: (_) {});
-    expect(c.slots.length, 10);
-    expect(c.parts.every((p) => p.id.startsWith('cm-')), isTrue);
-    final ten = {for (var i = 0; i < 10; i++) 's$i': 'cm-$i'};
-    expect(c.judge!(ten).correct, isTrue);
-    expect(c.judge!({'s0': 'cm-0'}).correct, isFalse);
+  test('比例尺：条块宽度按 1:10:100，目标长度能放进一屏宽', () {
+    final s = lengthScale(_any, 300);
+    expect(s * 35 * 1.3 <= 300 + 0.01, isTrue);
+    expect(lengthScale(_cmOnly, 300) * 100 <= 300 + 0.01, isTrue);
   });
 
   testWidgets('练习页：渲染题干，记录第一次作答', (t) async {
@@ -44,7 +41,8 @@ void main() {
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
     final items = parseLengthItems(
-      File('assets/pep/g3a/data/math-g3-unit03-build-items.json').readAsStringSync(),
+      File('assets/pep/g3a/data/math-g3-unit03-build-items.json')
+          .readAsStringSync(),
     );
     await t.pumpWidget(
       MaterialApp(
@@ -58,5 +56,40 @@ void main() {
     );
     expect(find.byKey(const Key('length-prompt')), findsOneWidget);
     expect(find.byKey(const Key('length-progress')), findsOneWidget);
+  });
+
+  testWidgets('练习页：点托盘加条块、点拼板撤回，拼对后出现下一题', (t) async {
+    t.view.physicalSize = const Size(390, 800);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: LengthPracticePage(
+            items: const [_cmOnly],
+            tracker: MasteryTracker(),
+          ),
+        ),
+      ),
+    );
+    Future<void> tap(String k) async {
+      await t.ensureVisible(find.byKey(Key(k)));
+      await t.tap(find.byKey(Key(k)));
+      await t.pump();
+    }
+
+    for (var i = 0; i < 11; i++) {
+      await tap('length-add-cm');
+    }
+    expect(find.byKey(const Key('length-placed-9')), findsOneWidget);
+    expect(find.byKey(const Key('length-placed-10')), findsNothing); // 最多 10 根
+    await tap('length-placed-9');
+    await tap('length-check');
+    expect(find.byKey(const Key('length-feedback')), findsOneWidget);
+    expect(find.byKey(const Key('length-next')), findsNothing);
+    await tap('length-add-cm');
+    await tap('length-check');
+    expect(find.byKey(const Key('length-next')), findsOneWidget);
+    expect(t.takeException(), isNull);
   });
 }
