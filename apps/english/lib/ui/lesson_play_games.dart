@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'dialogue_play_page.dart';
 import 'exam_hall_page.dart';
+import 'fragment_word_page.dart';
 import 'guess_sort_page.dart';
 import 'listen_place_page.dart';
 import 'match_clear_page.dart';
@@ -20,6 +21,10 @@ class LessonPlayGame {
 final Map<String, LessonPlayGame> lessonPlayGames = {
   'word_drag': LessonPlayGame('词卡拖拼', (p) => WordDragPage(assetPath: p)),
   'match_clear': LessonPlayGame('消除配对', (p) => MatchClearPage(assetPath: p)),
+  'fragment_word': LessonPlayGame(
+    '碎片拼词',
+    (p) => FragmentWordPage(assetPath: p),
+  ),
   'sort_basket': LessonPlayGame('分拣篮', (p) => GuessSortPage(assetPath: p)),
   'sentence_blocks': LessonPlayGame(
     '句子积木',
