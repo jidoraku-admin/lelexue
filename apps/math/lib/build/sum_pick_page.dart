@@ -7,6 +7,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'math_settlement.dart';
 import 'sum_pick_judge.dart';
 
 class SumPickPracticeLoader extends StatelessWidget {
@@ -326,39 +327,15 @@ class _SumPickPageState extends State<SumPickPracticePage> {
     );
   }
 
-  Widget _summary() {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: LxCard(
-        key: const Key('sum-pick-rest'),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              '这一组做完啦！过了 ${_done.length} 关',
-              key: const Key('sum-pick-summary'),
-            ),
-            const SizedBox(height: 8),
-            const Text('这一局学到的内容（点开看解释）：'),
-            for (var i = 0; i < _done.length; i++)
-              Material(
-                type: MaterialType.transparency,
-                child: ExpansionTile(
-                  key: Key('sum-pick-learned-$i'),
-                  title: Text(_done[i].learnedTitle),
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Text(_done[i].learnedExplain),
-                    ),
-                  ],
-                ),
-              ),
-            const SizedBox(height: 8),
-            const Text('视视：站起来动一动，让眼睛休息一下吧。进度已经记好了，想继续随时回来。'),
-          ],
+  Widget _summary() => mathSettlement(
+    prefix: 'sum-pick',
+    tracker: _tracker,
+    learned: [
+      for (final d in _done)
+        SettlementLearnedItem(
+          title: d.learnedTitle,
+          explanation: d.learnedExplain,
         ),
-      ),
-    );
-  }
+    ],
+  );
 }

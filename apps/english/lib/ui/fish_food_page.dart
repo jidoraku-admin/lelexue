@@ -9,6 +9,7 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/fish_food_adapter.dart';
 import '../domain/fish_food_round.dart';
+import 'finger_hint.dart';
 import 'lx_loading_view.dart';
 import 'word_icon.dart';
 
@@ -107,6 +108,8 @@ class _FishFoodPageState extends State<FishFoodPage> {
           );
         }
         final hint = _misses >= 2 ? r.hint : null;
+        final fingerAt =
+            hint ?? (r.caught == 0 && _misses == 0 ? r.hint : null);
         return LessonScaffold(
           subject: 'english',
           title: '捞食材',
@@ -134,18 +137,21 @@ class _FishFoodPageState extends State<FishFoodPage> {
                 children: [
                   for (var i = 0; i < r.pot.length; i++)
                     if (!r.caughtSet.contains(i))
-                      OutlinedButton(
-                        key: ValueKey('fish-food-item-$i'),
-                        style: OutlinedButton.styleFrom(
-                          side: BorderSide(
-                            width: hint == i ? 3 : 1,
-                            color: hint == i ? Colors.orange : Colors.blue,
+                      FingerHint(
+                        show: fingerAt == i,
+                        child: OutlinedButton(
+                          key: ValueKey('fish-food-item-$i'),
+                          style: OutlinedButton.styleFrom(
+                            side: BorderSide(
+                              width: hint == i ? 3 : 1,
+                              color: hint == i ? Colors.orange : Colors.blue,
+                            ),
                           ),
-                        ),
-                        onPressed: () => _fish(i),
-                        child: Padding(
-                          padding: const EdgeInsets.all(8),
-                          child: wordPicture(r.pot[i].label, size: 56),
+                          onPressed: () => _fish(i),
+                          child: Padding(
+                            padding: const EdgeInsets.all(8),
+                            child: wordPicture(r.pot[i].label, size: 56),
+                          ),
                         ),
                       ),
                 ],

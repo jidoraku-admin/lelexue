@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../data/english_assets.dart';
 import '../domain/spell_spot_adapter.dart';
 import '../domain/spell_spot_round.dart';
+import 'finger_hint.dart';
 import 'lx_loading_view.dart';
 import 'word_icon.dart';
 
@@ -98,6 +99,8 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
         final String shown = _fixed ? r.learned.last : r.current!.shown;
         final picture = _fixed ? r.learned.last : r.current!.word;
         final hinted = !_fixed && r.misses >= 2 ? r.hint : null;
+        final fingerAt =
+            hinted ?? (!_fixed && r.done == 0 && r.misses == 0 ? r.hint : null);
         return LessonScaffold(
           subject: 'english',
           title: '找拼写错',
@@ -121,23 +124,26 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
                     SizedBox(
                       width: 44,
                       height: 52,
-                      child: OutlinedButton(
-                        key: ValueKey('spell-spot-letter-$i'),
-                        style: OutlinedButton.styleFrom(
-                          padding: EdgeInsets.zero,
-                          side: BorderSide(
-                            width: hinted == i ? 3 : 1,
-                            color: _fixed
-                                ? Colors.green
-                                : hinted == i
-                                ? Colors.orange
-                                : Colors.blue,
+                      child: FingerHint(
+                        show: fingerAt == i,
+                        child: OutlinedButton(
+                          key: ValueKey('spell-spot-letter-$i'),
+                          style: OutlinedButton.styleFrom(
+                            padding: EdgeInsets.zero,
+                            side: BorderSide(
+                              width: hinted == i ? 3 : 1,
+                              color: _fixed
+                                  ? Colors.green
+                                  : hinted == i
+                                  ? Colors.orange
+                                  : Colors.blue,
+                            ),
                           ),
-                        ),
-                        onPressed: _fixed ? null : () => _tap(i),
-                        child: Text(
-                          shown[i],
-                          style: const TextStyle(fontSize: 22),
+                          onPressed: _fixed ? null : () => _tap(i),
+                          child: Text(
+                            shown[i],
+                            style: const TextStyle(fontSize: 22),
+                          ),
                         ),
                       ),
                     ),
