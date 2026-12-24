@@ -218,14 +218,11 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「偶」。起始词语「偶然」，哪些词语可以接上？"
+        "text": "接龙字是「心」。起始词语「安心」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "偶尔"
-        },
-        {
-          "text": "木偶"
+          "text": "恒心"
         },
         {
           "text": "母鸡"
@@ -240,32 +237,30 @@
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
-          1
+          0
         ]
       },
       "params": {
         "lesson": 8,
         "chain": {
           "rule": "same-key",
-          "startWord": "偶然",
-          "startKey": "偶",
+          "startWord": "安心",
+          "startKey": "心",
           "keys": [
-            "偶",
-            "偶",
+            "心",
             "母",
             "屋",
             "再"
           ]
         },
-        "hint": "看看哪些词语里也有「偶」字。"
+        "hint": "看看哪些词语里也有「心」字。"
       },
       "explanation": {
-        "text": "「偶尔」「木偶」都含有「偶」字，可以接在「偶然」后面。"
+        "text": "「恒心」含有「心」字，可以接在「安心」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 3 单元 第 8 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册第 3 单元 第 8 课词语表词语（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
