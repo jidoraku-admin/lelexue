@@ -25,7 +25,7 @@ void main() {
   });
 
   // EN-T-392①：本单元没有数据的听音摆放等在大厅灰掉并写「敬请期待」。
-  testWidgets('Unit 1 听音摆放没数据：灰掉并写敬请期待', (tester) async {
+  testWidgets('Unit 1 摆摊找零没数据：灰掉并写敬请期待（听音摆放已补 Unit 1 数据，不再灰）', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
         home: GameHubPage(assetPath: 'assets/data/pep/unit1.json'),
@@ -35,7 +35,10 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 300)),
     );
     await tester.pumpAndSettle();
-    expect(find.text('听音摆放'), findsOneWidget);
-    expect(find.text('敬请期待'), findsWidgets);
+    expect(find.text('摆摊找零', skipOffstage: false), findsOneWidget);
+    expect(find.text('敬请期待', skipOffstage: false), findsWidgets);
+    // EN-T-392①：听音摆放 Unit 1 有数据，大厅里是可点的。
+    expect(find.text('听音摆放', skipOffstage: false), findsOneWidget);
+    expect(find.text('敬请期待', skipOffstage: false), findsNWidgets(1));
   });
 }
