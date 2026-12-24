@@ -1090,6 +1090,15 @@ final Map<String, Widget Function()> _pageRegistry = {
     'heat_control',
     (c, f) => T4CurvePage(check: c, onCheckPassed: f),
   ),
+  // PH-IN-73：第三章第 2、3 课的练直接落在控温台对应场景（熔化→蜡/冰，沸腾→保持沸腾）。
+  't4_curve_melt': () => _CheckedGame(
+    'heat_control',
+    (c, f) => T4CurvePage(check: c, onCheckPassed: f, sceneId: 'wax'),
+  ),
+  't4_curve_boil': () => _CheckedGame(
+    'heat_control',
+    (c, f) => T4CurvePage(check: c, onCheckPassed: f, sceneId: 'keep'),
+  ),
   't4_state_conveyor': () => const StateConveyorPage(),
   't6_weigh': () => _CheckedGame(
     'weigh_appraise',
