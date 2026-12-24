@@ -177,11 +177,11 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
         kind: FeedbackTargetKind.game,
         unit: 'u2',
       ),
-      trailing: LxButton.secondary(
+      trailing: LxIconButton(
         key: const Key('echo-story-open'),
         onPressed: _openStory,
-        label: _ui['storyButton'] as String? ?? '',
-        expand: false,
+        icon: Icons.auto_stories_rounded,
+        tooltip: _ui['storyButton'] as String? ?? '',
       ),
       body: _error != null
           ? Center(

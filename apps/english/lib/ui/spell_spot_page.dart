@@ -1,0 +1,170 @@
+import '../feedback_entry.dart';
+
+import 'dart:convert';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import '../data/english_assets.dart';
+import '../domain/spell_spot_adapter.dart';
+import '../domain/spell_spot_round.dart';
+import 'lx_loading_view.dart';
+import 'word_icon.dart';
+
+/// 找拼写错（EN-T-394 ④）：一个词里有一个字母写错了，点出它，改正后下一题。
+/// 点错只提示，不扣分、不限时；页面只做展示，判定在 [SpellSpotRound]。
+class SpellSpotPage extends StatefulWidget {
+  const SpellSpotPage({super.key, required this.assetPath, this.seed = 0});
+
+  /// 单元数据，如 assets/data/pep/unit4.json。
+  final String assetPath;
+  final int seed;
+
+  @override
+  State<SpellSpotPage> createState() => _SpellSpotPageState();
+}
+
+class _SpellSpotPageState extends State<SpellSpotPage> {
+  late final Future<Map<String, dynamic>> _future = englishBundle
+      .loadString(widget.assetPath)
+      .then((s) => jsonDecode(s) as Map<String, dynamic>);
+  SpellSpotRound? _round;
+  Map<String, dynamic>? _data;
+  int _seed = 0;
+  String? _notice;
+  bool _finished = false;
+  bool _fixed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _seed = widget.seed;
+  }
+
+  void _start(Map<String, dynamic> data) {
+    final items = spellSpotItemsFromJson(data);
+    _round = items == null ? null : SpellSpotRound(items: items, seed: _seed);
+    _seed++;
+    _notice = null;
+    _finished = false;
+    _fixed = false;
+  }
+
+  void _tap(int i) {
+    final r = _round!;
+    final res = r.tap(i);
+    setState(() {
+      _notice = res == SpotMove.wrong ? '这个字母没错，再看看别的。' : null;
+      if (res == SpotMove.right) _fixed = true;
+    });
+  }
+
+  void _next() => setState(() {
+    _fixed = false;
+    if (_round!.isFinished) _finished = true;
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Map<String, dynamic>>(
+      future: _future,
+      builder: (context, snap) {
+        if (snap.hasError) return Center(child: Text('加载失败：${snap.error}'));
+        if (!snap.hasData) return const LxLoadingView();
+        if (_data == null) {
+          _data = snap.data;
+          _start(_data!);
+        }
+        final r = _round;
+        void close() => Navigator.of(context).maybePop();
+        if (r == null) {
+          return Scaffold(
+            appBar: AppBar(leading: const BackButton()),
+            body: const Center(child: Text('这个单元还没有可玩的找拼写错，敬请期待')),
+          );
+        }
+        if (_finished) {
+          return Scaffold(
+            body: ResultScaffold(
+              key: const ValueKey('spell-spot-result'),
+              learnedNames: r.learned,
+              primaryLabel: '再来一组',
+              onPrimary: () => setState(() => _start(_data!)),
+              onGrowth: close,
+            ),
+          );
+        }
+        // 刚改正的那题：r 已前进，展示刚学的正确词。
+        final String shown = _fixed ? r.learned.last : r.current!.shown;
+        final picture = _fixed ? r.learned.last : r.current!.word;
+        final hinted = !_fixed && r.misses >= 2 ? r.hint : null;
+        return LessonScaffold(
+          subject: 'english',
+          title: '找拼写错',
+          phase: 1,
+          step: r.done,
+          total: r.total,
+          onClose: close,
+          report: englishReportButton(gameId: 'spell_spot'),
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text('有一个字母写错了，点出它。', textAlign: TextAlign.center),
+              const SizedBox(height: 16),
+              Center(child: wordPicture(picture, size: 64)),
+              const SizedBox(height: 16),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 6,
+                children: [
+                  for (var i = 0; i < shown.length; i++)
+                    SizedBox(
+                      width: 44,
+                      height: 52,
+                      child: OutlinedButton(
+                        key: ValueKey('spell-spot-letter-$i'),
+                        style: OutlinedButton.styleFrom(
+                          padding: EdgeInsets.zero,
+                          side: BorderSide(
+                            width: hinted == i ? 3 : 1,
+                            color: _fixed
+                                ? Colors.green
+                                : hinted == i
+                                ? Colors.orange
+                                : Colors.blue,
+                          ),
+                        ),
+                        onPressed: _fixed ? null : () => _tap(i),
+                        child: Text(
+                          shown[i],
+                          style: const TextStyle(fontSize: 22),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              if (_notice != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Text(
+                    _notice!,
+                    key: const ValueKey('spell-spot-notice'),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              if (_fixed)
+                Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: FilledButton(
+                    key: const ValueKey('spell-spot-next'),
+                    onPressed: _next,
+                    child: Text(r.isFinished ? '改对了，看结果' : '改对了，下一题'),
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

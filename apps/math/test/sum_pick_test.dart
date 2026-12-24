@@ -11,6 +11,7 @@ const _files = [
   'assets/pep/g3a/data/math-g3-unit02-sum-pick-items.json',
   'assets/pep/g3a/data/math-g3-unit03-sum-pick-items.json',
   'assets/pep/g3a/data/math-g3-unit04-sum-pick-items.json',
+  'assets/pep/g3a/data/math-g3-unit06-sum-pick-items.json',
 ];
 
 List<SumPickItem> _load(String f) =>
@@ -43,6 +44,12 @@ void main() {
     final items = _load(_files[1]);
     expect(items.length, 7);
     expect(items.map((i) => i.target).toSet(), {10, 100, 1000});
+  });
+
+  test('第 6 单元凑数框选同分母凑 1，共 5 关，目标数是分母', () {
+    final items = _load(_files[3]);
+    expect(items.length, 5);
+    expect(items.map((i) => i.target).toSet(), {5, 6, 8, 9, 10});
   });
 
   test('判定：至少两个数、和等于目标；已消的格子不再计', () {
