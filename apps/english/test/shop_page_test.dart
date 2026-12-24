@@ -50,7 +50,7 @@ void main() {
     await tester.pumpWidget(_page(_bank()));
     await tester.pumpAndSettle();
     Future<void> pick(int i) async {
-      await tester.tap(find.byKey(Key('ch-option-$i')));
+      await tester.tap(find.text(i == 0 ? '对' : '错'));
       await tester.pumpAndSettle();
     }
 

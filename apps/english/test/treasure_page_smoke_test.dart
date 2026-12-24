@@ -46,9 +46,9 @@ void main() {
         findsOneWidget,
         reason: '整屏空白：没有进度',
       );
-      expect(find.byKey(const Key('lc-option-0')), findsOneWidget);
+      expect(find.text('对'), findsOneWidget);
       for (var i = 0; i < 3; i++) {
-        await tester.tap(find.byKey(const Key('lc-option-0')));
+        await tester.tap(find.text('对'));
         await tester.pumpAndSettle();
       }
       expect(tester.takeException(), isNull);
