@@ -7,6 +7,7 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
     show LessonScaffold, LxButton, LxCard, LxColors;
 
+import '../audio/frag_sfx.dart';
 import '../domain/fragment_word_session.dart';
 import '../feedback_entry.dart';
 import 'tap_guide.dart';
@@ -40,6 +41,13 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
   bool _bounce = false;
   bool _guide = true;
   String? _open;
+  final _sfx = FragSfxPlayer();
+
+  @override
+  void dispose() {
+    _sfx.dispose();
+    super.dispose();
+  }
 
   FragmentWordSession _make() => FragmentWordSession(
     pickFragmentWords(widget.words, _round),
@@ -51,6 +59,8 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
       _guide = false;
       final o = _s.tap(i);
       _bounce = o == FragmentOutcome.bounced;
+      final cue = fragSfxFor(o);
+      if (cue != null) _sfx.play(cue);
       if (o == FragmentOutcome.struck && _s.isDone) widget.onComplete?.call();
     });
   }

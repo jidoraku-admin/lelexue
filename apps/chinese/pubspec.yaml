@@ -28,6 +28,7 @@ flutter:
   assets:
     - mastery-rules/
     - assets/art/
+    - assets/audio/
     - assets/tongbian/g3a/
     - assets/tongbian/g3a/thumb/
     - assets/tongbian/g3a/growth/
