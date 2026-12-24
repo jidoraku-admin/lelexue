@@ -1,6 +1,8 @@
 // MA-100：纠错评价入口——入口在、不挡操作区、提交带正确位置。
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/feedback/math_feedback.dart';
+import 'package:lelexue_math/learn/learn_data.dart';
+import 'package:lelexue_math/learn/learn_page.dart';
 import 'package:lelexue_math/learn/practice_shell.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/feedback/feedback.dart';
@@ -44,6 +46,31 @@ void main() {
     expect(sheet.context.lesson, '3');
     expect(sheet.context.hasPosition, isTrue);
     expect(sheet.templates.commonErrors.map((e) => e.id), contains('result'));
+  });
+
+  testWidgets('学习页：入口在，带课 id 与单元课', (t) async {
+    await t.pumpWidget(
+      MaterialApp(
+        home: LearnPage(
+          title: '学',
+          lesson: const LearnLesson('u2l3', [
+            LearnScreen(type: 'keypoints', text: '要点', keyPoints: ['要点']),
+          ]),
+          unitNo: 2,
+          lessonNo: 3,
+          onLearned: () {},
+        ),
+      ),
+    );
+    await t.pump();
+    expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
+    await t.tap(find.byKey(const Key('feedbackButton')));
+    await t.pumpAndSettle();
+    final sheet = t.widget<FeedbackSheet>(find.byType(FeedbackSheet));
+    expect(sheet.context.targetId, 'learn:u2l3');
+    expect(sheet.context.unit, '2');
+    expect(sheet.context.lesson, '3');
+    expect(sheet.context.hasPosition, isTrue);
   });
 
   test('片页配置：科目、单元、片名', () {
