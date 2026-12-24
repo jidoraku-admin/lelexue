@@ -836,6 +836,55 @@
         }
       ],
       "extraFragments": []
+    },
+    {
+      "id": "fw-u06-k002",
+      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "level": 1,
+      "title": "碎片拼词：木炭还原氧化铜（化学式与物质名）",
+      "explain": "木炭粉与氧化铜混合加强热，生成铜和二氧化碳，说明碳具有还原性（实验 6-2，P140）。",
+      "targets": [
+        {
+          "id": "cuo",
+          "prompt": "氧化铜的化学式",
+          "answer": [
+            "Cu",
+            "O"
+          ],
+          "learn": "氧化铜的化学式是 CuO，是实验 6-2 中的黑色粉末。"
+        },
+        {
+          "id": "name-cuo",
+          "prompt": "CuO 的名称",
+          "answer": [
+            "氧",
+            "化",
+            "铜"
+          ],
+          "learn": "CuO 读作氧化铜。"
+        },
+        {
+          "id": "cu",
+          "prompt": "铜的化学式",
+          "answer": [
+            "Cu"
+          ],
+          "learn": "铜的化学式是 Cu，实验中黑色粉末变红就是生成了铜。"
+        },
+        {
+          "id": "co2-u6k2",
+          "prompt": "二氧化碳的化学式",
+          "answer": [
+            "C",
+            "O",
+            "₂"
+          ],
+          "learn": "二氧化碳的化学式是 CO₂，使澄清石灰水变浑浊。"
+        }
+      ],
+      "extraFragments": [
+        "₃"
+      ]
     }
   ]
 }
