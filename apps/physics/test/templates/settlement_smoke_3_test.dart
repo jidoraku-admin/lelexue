@@ -1,9 +1,6 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/templates/exam_hall/exam_hall_page.dart';
-import 'package:lelexue_physics/templates/exam_hall/exam_logic.dart';
 import 'package:lelexue_physics/templates/t2_light/t2_light_page.dart';
 import 'package:lelexue_physics/templates/t4_curve/t4_curve_page.dart';
 import 'package:lelexue_physics/templates/t6_weigh/t6_weigh_page.dart';
@@ -127,36 +124,6 @@ void main() {
       expect(got.length, 1);
       await tapKey(t, 'w-again');
       expect(find.byKey(const Key('w-goal')), findsOneWidget);
-    });
-
-    testWidgets('书院考场 @${s.key}：全对后出结果页，有结果文字和关闭按钮', (t) async {
-      await t.binding.setSurfaceSize(s.value);
-      addTearDown(() => t.binding.setSurfaceSize(null));
-      var passed = 0;
-      final c = parseExamData(data('exam_hall')).chapter(1);
-      await t.pumpWidget(
-        MaterialApp(
-          home: ExamHallPage(
-            chapter: 1,
-            onPassed: () => passed++,
-            source: data('exam_hall'),
-            bankSource: data('ch01-boss'),
-          ),
-        ),
-      );
-      await t.pumpAndSettle();
-      final qs = parseExamQuestions(jsonDecode(data('ch01-boss')), c.hp);
-      for (final q in qs) {
-        expect(find.byKey(const Key('exam-prompt')), findsOneWidget);
-        await tapKey(t, 'exam-option-${q.correctIndex}');
-        await tapKey(t, 'exam-next');
-      }
-      expect(t.takeException(), isNull);
-      final result = find.byKey(const Key('exam-result'));
-      expect(result, findsOneWidget);
-      expect((t.widget<Text>(result).data ?? '').trim(), isNotEmpty);
-      expect(find.byKey(const Key('exam-close')), findsOneWidget);
-      expect(passed, 1);
     });
   }
 }

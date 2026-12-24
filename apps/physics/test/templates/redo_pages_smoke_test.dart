@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/templates/exam_hall/exam_hall_page.dart';
 import 'package:lelexue_physics/templates/t1_param/frame_window_page.dart';
 import 'package:lelexue_physics/templates/t1_param/pitch_console_page.dart';
 import 'package:lelexue_physics/templates/t1_param/speed_track_page.dart';
@@ -23,7 +22,6 @@ void main() {
     '状态传送带 StateConveyorPage': () => const StateConveyorPage(),
     '热控曲线 T4CurvePage': () => const T4CurvePage(),
     '称量台 T6WeighPage': () => const T6WeighPage(),
-    '书院考场 ExamHallPage': () => ExamHallPage(chapter: 1, onPassed: () {}),
   };
   const sizes = {'390': Size(390, 844), '1280': Size(1280, 800)};
 

@@ -1048,6 +1048,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
               _push(
                 SentenceFillPage(
                   title: '教材点专练 · ${g.point}',
+                  hint: '读一读题目，选出正确的答案',
                   config: cfg,
                   onExit: () => Navigator.of(context).maybePop(),
                 ),
@@ -1068,6 +1069,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 _push(
                   SentenceFillPage(
                     title: '教材点专练 · ${g.point}',
+                    hint: '读一读题目，选出正确的答案',
                     config: cfg,
                     onExit: () => Navigator.of(context).maybePop(),
                   ),
@@ -1167,6 +1169,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   : () => _push(
                       SentenceFillPage(
                         title: '课后题要点 · 第 ${l.lesson} 课',
+                        hint: '读一读题目，选出正确的答案',
                         config: cfg,
                         onExit: () => Navigator.of(context).maybePop(),
                       ),
@@ -1261,7 +1264,27 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ];
     void done(String step) => _complete(unit, step, lesson: lesson);
     int stars(String step) => _lessonStepStars(data, lesson, step);
+    final games = _gameEntries(data, d, lesson, lessonRounds);
     return [
+      // CH-131：「练」以动手玩为主，游戏入口排最前；选择题类步骤只作巩固。
+      if (games.isNotEmpty)
+        const Padding(
+          padding: EdgeInsets.only(bottom: 8),
+          child: Text(
+            '练：动手玩一玩',
+            key: ValueKey('practice-play-title'),
+            style: TextStyle(color: LxColors.text, fontWeight: FontWeight.w800),
+          ),
+        ),
+      ...games,
+      const Padding(
+        padding: EdgeInsets.only(bottom: 8),
+        child: Text(
+          '巩固：选几道题',
+          key: ValueKey('practice-review-title'),
+          style: TextStyle(color: LxColors.text, fontWeight: FontWeight.w800),
+        ),
+      ),
       _stepButton(
         'match',
         '第一步 字义与词义：字音配对',
@@ -1362,7 +1385,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
         lesson: lesson,
         stars: stars('transfer'),
       ),
-      ..._gameEntries(data, d, lesson, lessonRounds),
     ];
   }
 

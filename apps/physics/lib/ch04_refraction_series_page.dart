@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'build_button_theme.dart';
+
 import 'ch04_refraction_observation.dart';
 
 class Ch04RefractionSeriesPage extends StatefulWidget {
@@ -183,18 +185,20 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
               'slots': b.slots.map((s) => s.label).join(d.text('slotSep')),
             }),
           ),
-          DragBuildView(
-            engine: _engine!,
-            onSubmitted: (r) {
-              if (r.completed && !_buildDone) {
-                setState(() {
-                  _buildDone = true;
-                  _built++;
-                });
-              } else {
-                setState(() {});
-              }
-            },
+          BuildButtonTheme(
+            child: DragBuildView(
+              engine: _engine!,
+              onSubmitted: (r) {
+                if (r.completed && !_buildDone) {
+                  setState(() {
+                    _buildDone = true;
+                    _built++;
+                  });
+                } else {
+                  setState(() {});
+                }
+              },
+            ),
           ),
           if (_buildDone)
             LxButton.primary(

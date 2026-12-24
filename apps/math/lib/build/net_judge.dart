@@ -91,8 +91,23 @@ class NetItem {
 }
 
 class NetResult {
-  const NetResult({required this.correct, required this.uncoveredFaces});
+  const NetResult({
+    required this.correct,
+    required this.uncoveredFaces,
+    this.wrongPieces = const [],
+    this.missingFaces = const [],
+    this.overlapPairs = const [],
+  });
   final bool correct;
+
+  /// 放在了错误盒面上的面片 id（在展开图上标红）。
+  final List<String> wrongPieces;
+
+  /// 一片都没放的盒面（缺面，不含已固定的下面）。
+  final List<String> missingFaces;
+
+  /// 重叠的两个面：放错的面片所在面，与它实际会折到的面（两面叠在一起）。
+  final List<(String, String)> overlapPairs;
 
   /// 没有被正确面片盖住的面（只告诉哪一面落空，不告诉该放哪片）。
   final List<String> uncoveredFaces;
@@ -171,11 +186,36 @@ NetResult judgeNet(NetItem item, Map<String, String> placement) {
   }
 
   var best = uncovered(item.faces);
+  var bestTarget = item.faces;
   for (final eq in item.equivalentPlacements) {
     final u = uncovered(eq);
-    if (u.length < best.length) best = u;
+    if (u.length < best.length) {
+      best = u;
+      bestTarget = eq;
+    }
   }
-  return NetResult(correct: best.isEmpty, uncoveredFaces: best);
+  final wrong = <String>[];
+  final pairs = <(String, String)>[];
+  final seenPairs = <String>{};
+  placement.forEach((pid, face) {
+    final truth = bestTarget[pid];
+    if (truth == null || truth == face) return;
+    wrong.add(pid);
+    // 这片实际折到 truth 面，却被放在 face 面：face 与 truth 两面叠在一起。
+    final key = ([face, truth]..sort()).join('|');
+    if (seenPairs.add(key)) pairs.add((face, truth));
+  });
+  final missing = [
+    for (final f in netFaceNames)
+      if (f != 'bottom' && !placement.values.contains(f)) f,
+  ];
+  return NetResult(
+    correct: best.isEmpty,
+    uncoveredFaces: best,
+    wrongPieces: wrong,
+    missingFaces: missing,
+    overlapPairs: pairs,
+  );
 }
 
 /// 「折不成盒」按钮的判定：只有数据标为不能折的图才判对。

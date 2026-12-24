@@ -1,0 +1,55 @@
+// PH-IN-73：搭建类四页（隔音房间、厨房物态、望远镜、折射光路）的「检查/确认」按钮显式配色。
+// 共通 DragBuildView 的 FilledButton 只靠主题推导字色，宿主主题不同时可能与底色相同，
+// 表现为只有空胶囊；这里在物理端显式指定底色与字色（白字 / 深橙底，对比度 ≥ 4.5），不改共通包。
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
+
+const Color kBuildButtonBg = LxColors.brandEdge;
+const Color kBuildButtonFg = Colors.white;
+
+/// 字色与底色的 WCAG 对比度。
+double buildButtonContrast(Color fg, Color bg) {
+  final a = fg.computeLuminance() + 0.05;
+  final b = bg.computeLuminance() + 0.05;
+  return a > b ? a / b : b / a;
+}
+
+class BuildButtonTheme extends StatelessWidget {
+  const BuildButtonTheme({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final base = Theme.of(context);
+    return Theme(
+      data: base.copyWith(
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            backgroundColor: kBuildButtonBg,
+            foregroundColor: kBuildButtonFg,
+            disabledBackgroundColor: const Color(0xFFD9DCE5),
+            disabledForegroundColor: LxColors.text,
+            minimumSize: const Size(48, 48),
+            textStyle: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+              color: kBuildButtonFg,
+            ),
+          ),
+        ),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            foregroundColor: LxColors.text,
+            disabledForegroundColor: const Color(0xFF6B7280),
+            textStyle: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ),
+      child: child,
+    );
+  }
+}
