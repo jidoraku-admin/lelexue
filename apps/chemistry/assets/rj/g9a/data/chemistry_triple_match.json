@@ -251,6 +251,80 @@
           "reason": "高锰酸钾 KMnO₄ 是紫黑色固体。"
         }
       ]
+    },
+    {
+      "id": "tm-u06-k004",
+      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "level": 1,
+      "title": "三合一消除：碳的氧化物与碳酸盐",
+      "explain": "碳的氧化物有一氧化碳和二氧化碳，含碳酸根的物质叫碳酸盐。",
+      "groups": [
+        {
+          "id": "co",
+          "name": "一氧化碳",
+          "symbol": "CO",
+          "picture": "☠️",
+          "reason": "一氧化碳 CO 有毒，能和血液里的血红蛋白结合。"
+        },
+        {
+          "id": "co2",
+          "name": "二氧化碳",
+          "symbol": "CO₂",
+          "picture": "🫧",
+          "reason": "二氧化碳 CO₂ 能使澄清石灰水变浑浊。"
+        },
+        {
+          "id": "h2co3",
+          "name": "碳酸",
+          "symbol": "H₂CO₃",
+          "picture": "🥤",
+          "reason": "二氧化碳溶于水生成碳酸 H₂CO₃，能使紫色石蕊变红。"
+        },
+        {
+          "id": "caco3",
+          "name": "碳酸钙",
+          "symbol": "CaCO₃",
+          "picture": "🪨",
+          "reason": "大理石、石灰石的主要成分是碳酸钙 CaCO₃。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u07-k001",
+      "knowledgePointId": "chemistry.g9.v1.u07.k001",
+      "level": 1,
+      "title": "三合一消除：常见燃料的化学式",
+      "explain": "常见燃料多数含碳、氢元素，氢气燃烧只生成水。",
+      "groups": [
+        {
+          "id": "ch4",
+          "name": "甲烷",
+          "symbol": "CH₄",
+          "picture": "🔥",
+          "reason": "天然气的主要成分是甲烷 CH₄。"
+        },
+        {
+          "id": "c2h5oh",
+          "name": "乙醇",
+          "symbol": "C₂H₅OH",
+          "picture": "🍶",
+          "reason": "乙醇 C₂H₅OH 俗称酒精，可作酒精灯的燃料。"
+        },
+        {
+          "id": "h2",
+          "name": "氢气",
+          "symbol": "H₂",
+          "picture": "🎈",
+          "reason": "氢气 H₂ 燃烧只生成水，是清洁燃料。"
+        },
+        {
+          "id": "c3h8",
+          "name": "丙烷",
+          "symbol": "C₃H₈",
+          "picture": "🛢️",
+          "reason": "液化石油气的主要成分之一是丙烷 C₃H₈。"
+        }
+      ]
     }
   ]
 }
