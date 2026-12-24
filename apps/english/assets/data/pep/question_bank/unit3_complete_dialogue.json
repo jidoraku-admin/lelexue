@@ -5,7 +5,6 @@
  "itemType": "complete_dialogue",
  "shuffleSalt": 2,
  "validation": "not_checked",
- "shuffleSalt": 2,
  "questions": [
   {
    "id": "english.g3.pep.u03.cd001",
@@ -279,6 +278,84 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.cd008",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "A: What's this?\nB: It's a ____."
+   },
+   "options": [
+    {
+     "text": "tiger"
+    },
+    {
+     "text": "Hi"
+    },
+    {
+     "text": "yes"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回答 It's a + 动物名。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（Lesson 3 复习课，EN-T-384）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u03.cd009",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: I like cats.\nB: ____"
+   },
+   "options": [
+    {
+     "text": "I like cats, too."
+    },
+    {
+     "text": "Come in."
+    },
+    {
+     "text": "It's a cat."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "表示我也喜欢，可以说 I like ..., too.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（Lesson 3 复习课，EN-T-384）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }

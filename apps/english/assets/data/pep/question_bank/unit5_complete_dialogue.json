@@ -238,6 +238,84 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.cd009",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "A: What colour is it?\nB: ____"
+   },
+   "options": [
+    {
+     "text": "It's black."
+    },
+    {
+     "text": "Yes, it is."
+    },
+    {
+     "text": "Bye."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问颜色要回答 It's + 颜色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型（Lesson 3 复习课，EN-T-384）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u05.cd010",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: I like pink.\nB: ____"
+   },
+   "options": [
+    {
+     "text": "I like pink, too."
+    },
+    {
+     "text": "It's pink, too."
+    },
+    {
+     "text": "Bye."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "我也喜欢可以说 I like ..., too.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型（Lesson 3 复习课，EN-T-384）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }

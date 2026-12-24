@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/data/question_type_bank.dart';
 import 'package:lelexue_english/domain/lesson_catalog.dart';
 import 'package:lelexue_english/domain/progress.dart';
 import 'package:lelexue_english/domain/unit.dart';
@@ -27,6 +28,25 @@ void main() {
               for (final q in s.level.questions) q.id,
       ];
       expect(ids.length, ids.toSet().length, reason: u.code);
+    }
+  });
+
+  test('EN-T-384：六个单元每一课都有步骤，不再出现「本课题目待补充」', () {
+    for (var n = 1; n <= 6; n++) {
+      final path = 'assets/data/pep/unit$n.json';
+      final u = load(n);
+      final banks = <String, String>{};
+      for (final e in questionTypeEntries) {
+        final f = File(
+          QuestionTypeBankRepository.bankPathFor(path, e.itemType),
+        );
+        if (f.existsSync()) banks[e.itemType] = f.readAsStringSync();
+      }
+      final lessons = lessonsOf(u, banks: banks);
+      expect(lessons.length, 3, reason: u.code);
+      for (final l in lessons) {
+        expect(l.steps, isNotEmpty, reason: '${u.code} ${l.title}');
+      }
     }
   });
 
