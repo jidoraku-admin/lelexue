@@ -1,0 +1,15 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build，variant=line_clear",
+    "subject": "math",
+    "unit": "第 7 单元 复习与关联（分数）",
+    "note": "MA-104 下落方块消行（复习：分数条每行凑满 1 即消）；rows 为各行分母，pieces 为手上各块的份数；原创；status=draft"
+  },
+  "groupSize": 4,
+  "items": [
+    {"id": "math.g3.v1.u07.l001", "itemType": "math.build", "variant": "line_clear", "knowledgePoint": "math.g3.v1.u07.k006", "prompt": "复习：一行平均分成 9 份，凑满 9/9 就是 1。把 4/9 和 5/9 放进同一行。", "rows": [9], "pieces": [4, 5]},
+    {"id": "math.g3.v1.u07.l002", "itemType": "math.build", "variant": "line_clear", "knowledgePoint": "math.g3.v1.u07.k007", "prompt": "两行都是 6 份，手上有 1/6、5/6、2/6、4/6，每行凑满 6/6 就消。", "rows": [6, 6], "pieces": [1, 5, 2, 4]},
+    {"id": "math.g3.v1.u07.l003", "itemType": "math.build", "variant": "line_clear", "knowledgePoint": "math.g3.v1.u07.k007", "prompt": "一行 8 份、一行 5 份，把块分别放进去凑满。", "rows": [8, 5], "pieces": [3, 5, 2, 3]},
+    {"id": "math.g3.v1.u07.l004", "itemType": "math.build", "variant": "line_clear", "knowledgePoint": "math.g3.v1.u07.k006", "prompt": "三行都是 4 份，想一想哪两块能凑成 4/4。", "rows": [4, 4, 4], "pieces": [1, 3, 2, 2, 3, 1]}
+  ]
+}
