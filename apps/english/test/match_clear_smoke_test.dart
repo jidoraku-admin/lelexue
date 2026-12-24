@@ -52,6 +52,16 @@ void main() {
       final t = tester.widget<Text>(first);
       expect(t.data, isNotEmpty);
       expect(t.style?.color, const Color(0xFF1A1A1A));
+      // 窄屏不能被截成「…」：不用 ellipsis，且整词在格内可见（缩放而非截断）。
+      expect(t.overflow, isNot(TextOverflow.ellipsis));
+      expect(
+        find.descendant(
+          of: find.byKey(ValueKey('$_prefix${_cards().first}')),
+          matching: find.byType(FittedBox),
+        ),
+        findsOneWidget,
+        reason: '牌面字必须随格宽缩放，不能被截成空圆',
+      );
 
       final result = find.byKey(const ValueKey('match-clear-result'));
       var guard = 0;

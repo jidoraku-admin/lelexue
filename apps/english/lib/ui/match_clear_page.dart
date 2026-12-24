@@ -141,7 +141,7 @@ class _MatchClearPageState extends State<MatchClearPage> {
                       for (var col = 0; col < r.cols; col++)
                         Expanded(
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            padding: const EdgeInsets.symmetric(horizontal: 2),
                             child: _cell(r, row * r.cols + col, hint),
                           ),
                         ),
@@ -174,7 +174,11 @@ class _MatchClearPageState extends State<MatchClearPage> {
       child: OutlinedButton(
         key: ValueKey('match-clear-card-$i'),
         style: OutlinedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 2),
+          padding: const EdgeInsets.symmetric(horizontal: 3),
+          minimumSize: const Size(0, 56),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
           backgroundColor: selected ? const Color(0xFFE3F2FD) : Colors.white,
           foregroundColor: const Color(0xFF1A1A1A),
           side: BorderSide(
@@ -183,15 +187,20 @@ class _MatchClearPageState extends State<MatchClearPage> {
           ),
         ),
         onPressed: () => _tap(i),
-        child: Text(
-          card.label,
-          textAlign: TextAlign.center,
-          overflow: TextOverflow.ellipsis,
-          maxLines: 2,
-          style: const TextStyle(
-            color: Color(0xFF1A1A1A),
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
+        // 窄屏 2×6 时每格只有约 50px，英文词不能折行；用 ellipsis 会被截成「…」像空圆，
+        // 所以整词按格宽缩小显示，不截断。
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            card.label,
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            softWrap: false,
+            style: const TextStyle(
+              color: Color(0xFF1A1A1A),
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ),
