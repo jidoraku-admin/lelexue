@@ -128,6 +128,14 @@ class _NetPageState extends State<NetPracticePage>
     super.dispose();
   }
 
+  /// 面片已放到盒子的哪一面（没放返回 null）；展开图上据此标「→上面」，方向不用猜。
+  String? _faceOf(String pieceId) {
+    for (final e in _slots.entries) {
+      if (e.value == pieceId) return e.key;
+    }
+    return null;
+  }
+
   bool _isPlaced(String pieceId) => _slots.containsValue(pieceId);
 
   void _selectPiece(String id) {
@@ -364,7 +372,9 @@ class _NetPageState extends State<NetPracticePage>
                     child: Text(
                       e.key == item.fixedPiece
                           ? '底\n${shapeOf[e.key]}'
-                          : shapeOf[e.key]!,
+                          : (_faceOf(e.key) != null
+                                ? '${shapeOf[e.key]}\n→${netFaceLabel[_faceOf(e.key)]}'
+                                : shapeOf[e.key]!),
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontSize: 12),
                     ),
