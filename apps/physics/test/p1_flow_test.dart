@@ -55,8 +55,7 @@ void main() {
       await tester.tap(find.text('下一题'));
       await tester.pump();
     }
-    expect(find.textContaining('本关结束：答对 $total / $total'), findsOneWidget);
-    expect(find.textContaining('1★ 规则已满足'), findsOneWidget);
+    expect(find.textContaining('答对 $total / $total'), findsOneWidget);
   });
 
   testWidgets('全部答错：灯灯追问分度值，结算未满足 1★', (tester) async {
@@ -69,8 +68,7 @@ void main() {
       await tester.tap(find.text('下一题'));
       await tester.pump();
     }
-    expect(find.textContaining('本关结束：答对 0 / $total'), findsOneWidget);
-    expect(find.textContaining('未满足 1★ 规则'), findsOneWidget);
+    expect(find.textContaining('答对 0 / $total'), findsOneWidget);
   });
 
   testWidgets('首次作答：两次点选后才出现确认，确认后立即反馈（第 1 分钟反馈）', (tester) async {

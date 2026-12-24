@@ -76,9 +76,28 @@ class ExprItem {
   int operand(int i) => int.parse(tokens[2 * i]);
   String operatorAt(int k) => tokens[2 * k + 1];
 
-  /// 运算牌上的文字：该运算符在原式中的左右邻居。
-  String cardLabel(int k) =>
-      '${tokens[2 * k]} ${operatorAt(k) == '-' ? '−' : operatorAt(k)} ${tokens[2 * k + 2]}';
+  /// 运算牌上的文字：该运算符在原式中的左右邻居；
+  /// 括号圈住的一段在牌上写成整体，例如 (8 + 2) × 3，不再只写 2 × 3。
+  String cardLabel(int k, {ParenSpan? parens}) {
+    String sym(int i) => operatorAt(i) == '-' ? '−' : operatorAt(i);
+    String group(ParenSpan p) {
+      final b = StringBuffer('(');
+      for (var i = p.start; i <= p.end; i++) {
+        b.write(tokens[2 * i]);
+        if (i < p.end) b.write(' ${sym(i)} ');
+      }
+      return (b..write(')')).toString();
+    }
+
+    var left = tokens[2 * k];
+    var right = tokens[2 * k + 2];
+    final p = parens;
+    if (p != null) {
+      if (k == p.end) left = group(p);
+      if (k + 1 == p.start) right = group(p);
+    }
+    return '$left ${sym(k)} $right';
+  }
 
   /// 带括号的算式文字（用于题面展示）。
   String formula({ParenSpan? withParens, bool useItemParens = false}) {

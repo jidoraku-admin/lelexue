@@ -40,6 +40,13 @@ void main() {
     }
   });
 
+  test('运算牌：括号圈住的一段在牌上写成整体', () {
+    final it = byTokens('8+2×3');
+    expect(it.cardLabel(1), '2 × 3');
+    expect(it.cardLabel(1, parens: const ParenSpan(0, 1)), '(8 + 2) × 3');
+    expect(it.cardLabel(0, parens: const ParenSpan(0, 1)), '8 + 2');
+  });
+
   test('8+2×3：先乘判对，先加判错且结果 30 与 14 不同', () {
     final it = byTokens('8+2×3');
     expect(judgeExpr(it, [1, 0], null).correct, isTrue);
@@ -85,7 +92,14 @@ void main() {
   });
 
   test('解析：steps 与 evaluateSteps 不一致抛 FormatException', () {
-    expect(() => parseExprItems(_one({'steps': [6, 15]})), throwsFormatException);
+    expect(
+      () => parseExprItems(
+        _one({
+          'steps': [6, 15],
+        }),
+      ),
+      throwsFormatException,
+    );
     expect(parseExprItems(_one({})).length, 1);
   });
 
@@ -113,16 +127,48 @@ void main() {
   });
 
   test('解析：次序违反先乘后加、括号范围越界、id 重复、空题库、坏格式', () {
-    expect(() => parseExprItems(_one({'order': [0, 1], 'steps': [10, 30]})), throwsFormatException);
-    expect(() => parseExprItems(_one({'parens': {'start': 0, 'end': 5}})), throwsFormatException);
-    expect(() => parseExprItems(_one({'itemType': 'math.apply_choice'})), throwsFormatException);
-    expect(() => parseExprItems(_one({'knowledgePoint': 'bad'})), throwsFormatException);
-    expect(() => parseExprItems(_one({'tokens': ['8', '+', '2']})), throwsFormatException);
+    expect(
+      () => parseExprItems(
+        _one({
+          'order': [0, 1],
+          'steps': [10, 30],
+        }),
+      ),
+      throwsFormatException,
+    );
+    expect(
+      () => parseExprItems(
+        _one({
+          'parens': {'start': 0, 'end': 5},
+        }),
+      ),
+      throwsFormatException,
+    );
+    expect(
+      () => parseExprItems(_one({'itemType': 'math.apply_choice'})),
+      throwsFormatException,
+    );
+    expect(
+      () => parseExprItems(_one({'knowledgePoint': 'bad'})),
+      throwsFormatException,
+    );
+    expect(
+      () => parseExprItems(
+        _one({
+          'tokens': ['8', '+', '2'],
+        }),
+      ),
+      throwsFormatException,
+    );
     expect(() => parseExprItems('{"items":[]}'), throwsFormatException);
     expect(() => parseExprItems('[]'), throwsFormatException);
     final dup = jsonDecode(_one({}))['items'][0];
     expect(
-      () => parseExprItems(jsonEncode({'items': [dup, dup]})),
+      () => parseExprItems(
+        jsonEncode({
+          'items': [dup, dup],
+        }),
+      ),
       throwsFormatException,
     );
   });
