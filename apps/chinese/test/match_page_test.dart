@@ -81,6 +81,9 @@ void main() {
     });
 
     testWidgets('全部配对后可以重玩', (tester) async {
+      tester.view.physicalSize = const Size(800, 1280);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       await pump(tester);
       for (final p in data.matchPairs) {
         await tester.ensureVisible(find.byKey(ValueKey('left-${p.id}')));
@@ -91,8 +94,9 @@ void main() {
       }
       expect(find.text('全部配对完成！'), findsOneWidget);
       final n = data.matchPairs.length;
-      expect(find.text('这组你学会了 $n 道题，最长连对 $n 题'), findsOneWidget);
-      await tester.tap(find.text('再玩一次'));
+      expect(find.byKey(const ValueKey('session-result')), findsOneWidget);
+      expect(find.text('一次答对 $n / $n 题'), findsOneWidget);
+      await tester.tap(find.text('再玩一组'));
       await tester.pump();
       expect(find.text('已配对 0 / ${data.matchPairs.length}'), findsOneWidget);
       expect(find.byKey(const ValueKey('session-result')), findsNothing);
