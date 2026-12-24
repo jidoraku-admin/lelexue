@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../feedback/feedback.dart';
 import '../widgets/lx_ui.dart';
 import '../widgets/ui_kit.dart';
 import 'story_film.dart';
@@ -83,6 +84,20 @@ class StoryFilmCard extends StatelessWidget {
   }
 }
 
+/// 故事片页的报告问题配置：基础位置（科目、单元、课、片名）由接入方给，秒数自动带。
+class StoryFilmFeedback {
+  const StoryFilmFeedback({
+    required this.role,
+    required this.client,
+    required this.context,
+    this.templates = const FeedbackTemplatePack(),
+  });
+  final FeedbackRole role;
+  final FeedbackClient client;
+  final FeedbackContext context;
+  final FeedbackTemplatePack templates;
+}
+
 /// 故事片播放组件：不自动播放，可暂停、跳过、重看；有字幕；看完引导进第一课；
 /// 地址无法解析、打开失败或播放中出错时调用 [onFallback]（退回原故事或直接进入学习）。
 /// 画面本身由接入方放在本组件上方（后端的视频视图），本组件负责字幕与控制。
@@ -95,7 +110,11 @@ class StoryFilmPlayer extends StatefulWidget {
     required this.onFallback,
     this.onSkip,
     this.goLessonLabel = '去学第一课',
+    this.feedback,
   });
+
+  /// 报告问题入口（决定 0092）；为空不显示。点开时暂停并取当前秒数。
+  final StoryFilmFeedback? feedback;
 
   final StoryFilm film;
   final StoryFilmBackendFactory backendFactory;
@@ -184,7 +203,21 @@ class _StoryFilmPlayerState extends State<StoryFilmPlayer> {
     final total =
         b.duration > Duration.zero ? b.duration : widget.film.duration;
     final sub = widget.film.subtitleAt(pos);
+    final fb = widget.feedback;
     return Column(mainAxisSize: MainAxisSize.min, children: [
+      if (fb != null)
+        Align(
+          alignment: Alignment.centerRight,
+          child: FeedbackButton(
+            role: fb.role,
+            client: fb.client,
+            templates: fb.templates,
+            onOpen: () => _guard(b.pause),
+            contextBuilder: () => fb.context.copyWith(
+                positionSec: b.position.inSeconds,
+                sceneId: fb.context.sceneId ?? 'film:${widget.film.id}'),
+          ),
+        ),
       Container(
         constraints: const BoxConstraints(minHeight: 48),
         padding: const EdgeInsets.all(12),

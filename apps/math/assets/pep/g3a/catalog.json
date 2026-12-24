@@ -43,6 +43,7 @@
         },
         {
           "no": 3,
+          "mainGame": "net",
           "title": "长方体纸盒的展开", "goal": "学完你能说出长方体纸盒展开后是什么样。",
           "kps": [
             "k006"
@@ -83,6 +84,7 @@
       "lessons": [
         {
           "no": 1,
+          "mainGame": "expr",
           "title": "只有加减或只有乘除",
           "kps": [
             "k001"
@@ -91,6 +93,7 @@
         },
         {
           "no": 2,
+          "mainGame": "expr",
           "title": "既有乘除又有加减",
           "kps": [
             "k002"
@@ -99,6 +102,7 @@
         },
         {
           "no": 3,
+          "mainGame": "expr",
           "title": "含小括号的混合运算",
           "kps": [
             "k003",
@@ -108,6 +112,7 @@
         },
         {
           "no": 4,
+          "mainGame": "expr",
           "title": "解决问题（两步计算）",
           "kps": [
             "k007"
@@ -116,6 +121,7 @@
         },
         {
           "no": 5,
+          "mainGame": "expr",
           "title": "解决问题（连续计算）",
           "kps": [
             "k008"
@@ -124,6 +130,7 @@
         },
         {
           "no": 6,
+          "mainGame": "expr",
           "title": "解决问题（两种思路）",
           "kps": [
             "k009",
@@ -133,6 +140,7 @@
         },
         {
           "no": 7,
+          "mainGame": "expr",
           "title": "整理和复习",
           "kps": [
             "k005",
@@ -172,6 +180,7 @@
       "lessons": [
         {
           "no": 1,
+          "mainGame": "length",
           "title": "毫米的认识",
           "kps": [
             "k001"
@@ -180,6 +189,7 @@
         },
         {
           "no": 2,
+          "mainGame": "length",
           "title": "分米的认识与单位换算",
           "kps": [
             "k002",
@@ -207,6 +217,7 @@
         },
         {
           "no": 5,
+          "mainGame": "measure",
           "title": "质量单位（克、千克、吨）",
           "kps": [
             "k008",
@@ -258,6 +269,7 @@
       "lessons": [
         {
           "no": 1,
+          "mainGame": "placeValue",
           "title": "口算乘法",
           "kps": [
             "k001",
@@ -267,6 +279,7 @@
         },
         {
           "no": 2,
+          "mainGame": "placeValue",
           "title": "笔算乘法（不进位）",
           "kps": [
             "k003"
@@ -275,6 +288,7 @@
         },
         {
           "no": 3,
+          "mainGame": "placeValue",
           "title": "笔算乘法（进位）",
           "kps": [
             "k004"
@@ -283,6 +297,7 @@
         },
         {
           "no": 4,
+          "mainGame": "placeValue",
           "title": "笔算乘法（连续进位）",
           "kps": [
             "k005"
@@ -291,6 +306,7 @@
         },
         {
           "no": 5,
+          "mainGame": "placeValue",
           "title": "笔算乘法（0 的乘法）",
           "kps": [
             "k006",
@@ -308,6 +324,7 @@
         },
         {
           "no": 7,
+          "mainGame": "placeValue",
           "title": "整理和复习",
           "kps": [
             "k009",
@@ -356,6 +373,7 @@
       "lessons": [
         {
           "no": 1,
+          "mainGame": "geometry",
           "title": "线段、射线、直线",
           "kps": [
             "k001",
@@ -374,6 +392,7 @@
         },
         {
           "no": 3,
+          "mainGame": "angle",
           "title": "角的认识",
           "kps": [
             "k005"
@@ -382,6 +401,7 @@
         },
         {
           "no": 4,
+          "mainGame": "angle",
           "title": "直角、锐角、钝角",
           "kps": [
             "k006",
@@ -431,6 +451,7 @@
       "lessons": [
         {
           "no": 1,
+          "mainGame": "fraction",
           "title": "认识几分之一",
           "kps": [
             "k001"
@@ -439,6 +460,7 @@
         },
         {
           "no": 2,
+          "mainGame": "fraction",
           "title": "认识几分之几",
           "kps": [
             "k002",
@@ -448,6 +470,7 @@
         },
         {
           "no": 3,
+          "mainGame": "fraction",
           "title": "简单的分数大小比较",
           "kps": [
             "k004",
@@ -457,6 +480,7 @@
         },
         {
           "no": 4,
+          "mainGame": "fraction",
           "title": "同分母分数的加减法",
           "kps": [
             "k006",
@@ -551,6 +575,7 @@
         },
         {
           "no": 5,
+          "mainGame": "pairing",
           "title": "数学广角（搭配、比赛场次）",
           "kps": [
             "k011",

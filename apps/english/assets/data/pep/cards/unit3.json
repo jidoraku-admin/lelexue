@@ -80,7 +80,7 @@
     {
       "en": "monkey",
       "zh": "猴子",
-      "example": "The monkey is funny.",
+      "example": "I have a monkey.",
       "imageAsset": "assets/art/pep/words/monkey.svg",
       "audioAsset": "assets/audio/monkey.wav",
       "slowAudioAsset": "assets/audio/slow/monkey.wav"
@@ -193,7 +193,7 @@
     },
     {
       "pattern": "It's an elephant.",
-      "usage": "整句记住：It's an elephant.，说大象时用 an。",
+      "usage": "整句记住：It's an elephant.，照着说就行。",
       "examples": [
         "It's an elephant.",
         "It's a lion."

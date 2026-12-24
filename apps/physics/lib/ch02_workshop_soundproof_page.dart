@@ -11,6 +11,8 @@ import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'build_button_theme.dart';
+
 import 'ch02_workshop_soundproof.dart';
 import 'hub_texts.dart';
 
@@ -124,10 +126,12 @@ class _Ch02WorkshopSoundproofPageState
       case _Phase.build:
         c.addAll([
           Text(d.text('buildHint', {'s': d.buildHint})),
-          DragBuildView(
-            key: const Key('w2-build'),
-            engine: _build!,
-            onSubmitted: (_) => setState(() {}),
+          BuildButtonTheme(
+            child: DragBuildView(
+              key: const Key('w2-build'),
+              engine: _build!,
+              onSubmitted: (_) => setState(() {}),
+            ),
           ),
         ]);
       case _Phase.predict:

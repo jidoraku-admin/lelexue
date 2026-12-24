@@ -42,4 +42,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('安全提示'), findsWidgets);
   });
+
+  // C-IN-72：查错、变量旋钮、粒子台三页须从课内入口进入。
+  testWidgets('查错、变量旋钮、粒子台有课内入口', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: buildSubjectEntry(
+          userId: UserId('u-play-1'),
+          storage: _storage['u-play-1'],
+          subject: SubjectCode.chemistry,
+          onExit: () {},
+        ),
+      ),
+    );
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    for (final (lesson, key) in [
+      ('u04.l1', 'chem-lesson-u04.l1-spot-U4-X4-1-a'),
+      ('u07.a4', 'chem-lesson-u07.a4-dial-U7-X7-1-a'),
+      ('u05.l1', 'chem-lesson-u05.l1-particle-particle-u05-water'),
+    ]) {
+      await findInEntry(tester, find.byKey(Key('chem-lesson-$lesson')));
+      await findInEntry(tester, find.byKey(Key(key)));
+      expect(find.byKey(Key(key)), findsOneWidget, reason: key);
+    }
+  });
 }

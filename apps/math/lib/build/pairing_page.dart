@@ -8,9 +8,16 @@ import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'pairing_judge.dart';
 
-String pairingFeedback(PairingItem item, Set<(int, int)> chosen) {
+String pairingFeedback(PairingItem item, Set<(int, int)> chosen, {int? total}) {
   final r = judgePairing(item, chosen);
-  if (r.correct) return '一种不漏，数全啦！';
+  if (r.correct) {
+    if (item.mode == PairingMode.product && total != item.allPairs.length) {
+      return total == null
+          ? '搭配都配全啦，数一数树上有几根枝，把总数填上。'
+          : '搭配配全啦，不过总数不对，再数一数树上的枝。';
+    }
+    return '一种不漏，数全啦！';
+  }
   if (chosen.isEmpty) return '先点一点，摆出一种搭配吧。';
   if (r.invalid > 0) return '有的搭配不太对，再看看。';
   return '还有没摆出来的搭配，按顺序再找找看。';
@@ -87,6 +94,8 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
   bool _checked = false;
   String? _feedback;
   final Set<(int, int)> _chosen = {};
+  int? _pickA; // 乘法搭配：先点上衣，再点裤子
+  int? _total; // 学生自己数出的总数
 
   int get _count => widget.items.length < widget.groupSize
       ? widget.items.length
@@ -104,19 +113,46 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
     });
   }
 
+  void _pickTop(int i) {
+    if (_solved) return;
+    setState(() => _pickA = _pickA == i ? null : i);
+  }
+
+  void _pickBottom(int j) {
+    final i = _pickA;
+    if (_solved || i == null) return;
+    setState(() {
+      _chosen.add((i, j)); // 同一套再配一次不重复长枝
+      _pickA = null;
+      _checked = false;
+      _feedback = null;
+    });
+  }
+
+  void _setTotal(int n) {
+    if (_solved) return;
+    setState(() {
+      _total = _total == n ? null : n;
+      _checked = false;
+      _feedback = null;
+    });
+  }
+
   void _check() {
     final item = _item;
     final r = judgePairing(item, _chosen);
+    final isProduct = item.mode == PairingMode.product;
+    final ok = r.correct && (!isProduct || _total == item.allPairs.length);
     if (!_recorded) {
       _recorded = true;
-      _tracker.record(item.knowledgePointId, r.correct);
+      _tracker.record(item.knowledgePointId, ok);
       final drafts = _tracker.takeNewDrafts();
       if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
     setState(() {
       _checked = true;
-      _solved = r.correct;
-      _feedback = pairingFeedback(item, _chosen);
+      _solved = ok;
+      _feedback = pairingFeedback(item, _chosen, total: _total);
     });
   }
 
@@ -128,6 +164,8 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
       _checked = false;
       _feedback = null;
       _chosen.clear();
+      _pickA = null;
+      _total = null;
     });
   }
 
@@ -167,22 +205,21 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 16),
-          Text('已摆出 ${_chosen.length} 种', key: const Key('pairing-count')),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              if (item.mode == PairingMode.product)
-                for (var i = 0; i < item.groupA.length; i++)
-                  for (var j = 0; j < item.groupB.length; j++)
-                    _cell(i, j, '${item.groupA[i]} + ${item.groupB[j]}')
-              else
+          if (item.mode == PairingMode.product)
+            ..._productBody(item)
+          else ...[
+            Text('已摆出 ${_chosen.length} 种', key: const Key('pairing-count')),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
                 for (var i = 0; i < item.groupA.length; i++)
                   for (var j = i + 1; j < item.groupA.length; j++)
                     _cell(i, j, '${item.groupA[i]} 对 ${item.groupA[j]}'),
-            ],
-          ),
+              ],
+            ),
+          ],
           if (_feedback != null) ...[
             const SizedBox(height: 8),
             Text(_feedback!, key: const Key('pairing-feedback')),
@@ -234,4 +271,219 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
       ),
     );
   }
+
+  List<Widget> _productBody(PairingItem item) {
+    final missing = _checked && !_solved
+        ? item.allPairs.difference(_chosen)
+        : <(int, int)>{};
+    final maxTotal = item.allPairs.length + 3;
+    final grown = _chosen.toList()
+      ..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
+    return [
+      Text(
+        _pickA == null ? '先点一件上衣，再点一条裤子，配成一套。' : '再点一条裤子，和它配成一套。',
+        key: const Key('pairing-guide'),
+      ),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 12,
+        runSpacing: 8,
+        alignment: WrapAlignment.center,
+        children: [
+          for (var i = 0; i < item.groupA.length; i++)
+            _garment(
+              Key('pairing-top-$i'),
+              item.groupA[i],
+              i,
+              top: true,
+              selected: _pickA == i,
+              onTap: () => _pickTop(i),
+            ),
+        ],
+      ),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 12,
+        runSpacing: 8,
+        alignment: WrapAlignment.center,
+        children: [
+          for (var j = 0; j < item.groupB.length; j++)
+            _garment(
+              Key('pairing-bottom-$j'),
+              item.groupB[j],
+              j,
+              top: false,
+              selected: false,
+              onTap: () => _pickBottom(j),
+            ),
+        ],
+      ),
+      const SizedBox(height: 12),
+      Text('树上长出 ${_chosen.length} 根枝', key: const Key('pairing-count')),
+      const SizedBox(height: 4),
+      Wrap(
+        key: const Key('pairing-tree'),
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final p in grown) _branch(item, p, grown: true),
+          for (final p in missing) _branch(item, p, grown: false),
+        ],
+      ),
+      const SizedBox(height: 12),
+      const Text('一共有几种搭配？数一数树上的枝：'),
+      Wrap(
+        spacing: 6,
+        children: [
+          for (var n = 1; n <= maxTotal; n++)
+            ChoiceChip(
+              key: Key('pairing-total-$n'),
+              label: Text('$n'),
+              selected: _total == n,
+              onSelected: _solved ? null : (_) => _setTotal(n),
+            ),
+        ],
+      ),
+    ];
+  }
+
+  Widget _garment(
+    Key key,
+    String name,
+    int index, {
+    required bool top,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      key: key,
+      onTap: _solved ? null : onTap,
+      child: Container(
+        padding: const EdgeInsets.all(6),
+        decoration: BoxDecoration(
+          border: Border.all(
+            width: selected ? 3 : 1,
+            color: selected ? const Color(0xFFE65100) : const Color(0xFFBDBDBD),
+          ),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CustomPaint(
+              size: const Size(56, 56),
+              painter: _GarmentPainter(
+                top: top,
+                color: _garmentColor(name, index),
+              ),
+            ),
+            Text(name),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _branch(PairingItem item, (int, int) p, {required bool grown}) {
+    final a = item.groupA[p.$1];
+    final b = item.groupB[p.$2];
+    return Container(
+      key: Key('pairing-branch-${p.$1}-${p.$2}${grown ? '' : '-missing'}'),
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: grown ? const Color(0xFF2E7D32) : const Color(0xFFE65100),
+          width: grown ? 2 : 1,
+        ),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(grown ? '🌿' : '❔'),
+          CustomPaint(
+            size: const Size(24, 24),
+            painter: _GarmentPainter(top: true, color: _garmentColor(a, p.$1)),
+          ),
+          CustomPaint(
+            size: const Size(24, 24),
+            painter: _GarmentPainter(top: false, color: _garmentColor(b, p.$2)),
+          ),
+          if (!grown) const Text(' 这套还没配'),
+        ],
+      ),
+    );
+  }
+}
+
+/// 按名字里的颜色字取色；取不到就按序号轮换。
+Color _garmentColor(String name, int index) {
+  const byWord = {
+    '红': Color(0xFFE53935),
+    '白': Color(0xFFEEEEEE),
+    '黄': Color(0xFFFDD835),
+    '黑': Color(0xFF424242),
+    '蓝': Color(0xFF1E88E5),
+    '绿': Color(0xFF43A047),
+  };
+  for (final e in byWord.entries) {
+    if (name.contains(e.key)) return e.value;
+  }
+  const fallback = [
+    Color(0xFFFB8C00),
+    Color(0xFF8E24AA),
+    Color(0xFF00ACC1),
+    Color(0xFF6D4C41),
+  ];
+  return fallback[index % fallback.length];
+}
+
+/// 原创卡通上衣 / 裤子。
+class _GarmentPainter extends CustomPainter {
+  _GarmentPainter({required this.top, required this.color});
+  final bool top;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final fill = Paint()..color = color;
+    final line = Paint()
+      ..color = const Color(0xFF616161)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5;
+    final path = Path();
+    if (top) {
+      path
+        ..moveTo(w * .30, h * .10)
+        ..lineTo(w * .10, h * .30)
+        ..lineTo(w * .20, h * .45)
+        ..lineTo(w * .28, h * .38)
+        ..lineTo(w * .28, h * .92)
+        ..lineTo(w * .72, h * .92)
+        ..lineTo(w * .72, h * .38)
+        ..lineTo(w * .80, h * .45)
+        ..lineTo(w * .90, h * .30)
+        ..lineTo(w * .70, h * .10)
+        ..quadraticBezierTo(w * .5, h * .25, w * .30, h * .10)
+        ..close();
+    } else {
+      path
+        ..moveTo(w * .22, h * .08)
+        ..lineTo(w * .78, h * .08)
+        ..lineTo(w * .84, h * .92)
+        ..lineTo(w * .56, h * .92)
+        ..lineTo(w * .50, h * .40)
+        ..lineTo(w * .44, h * .92)
+        ..lineTo(w * .16, h * .92)
+        ..close();
+    }
+    canvas.drawPath(path, fill);
+    canvas.drawPath(path, line);
+  }
+
+  @override
+  bool shouldRepaint(_GarmentPainter old) =>
+      old.top != top || old.color != color;
 }
