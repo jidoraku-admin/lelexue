@@ -5,9 +5,12 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/story_film/story_film_all.dart';
 
 import 'package:shared/widgets/widgets.dart' show LessonScaffold;
+
+import '../feedback_entry.dart';
 
 class UnitStoryFilmPage extends StatefulWidget {
   const UnitStoryFilmPage({
@@ -46,6 +49,10 @@ class _UnitStoryFilmPageState extends State<UnitStoryFilmPage> {
       title: widget.film.title,
       phase: 0,
       onClose: _leave,
+      report: chineseReportButton(
+        targetId: widget.film.id,
+        kind: FeedbackTargetKind.video,
+      ),
       body: Column(
         children: [
           if (b is VideoPlayerStoryFilmBackend)

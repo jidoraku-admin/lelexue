@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../feedback_entry.dart';
 import 'lx_loading_view.dart';
 import '../data/unit_repository.dart';
 import '../domain/unit.dart';
@@ -60,7 +61,10 @@ class _StoryIntroPageState extends State<StoryIntroPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('动画开场')),
+      appBar: AppBar(
+        title: const Text('动画开场'),
+        actions: [englishReportButton(gameId: 'story_intro')],
+      ),
       body: FutureBuilder<Unit>(
         future: _future,
         builder: (context, snapshot) {

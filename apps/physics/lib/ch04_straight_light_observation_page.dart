@@ -1,6 +1,9 @@
 // 第四章「光的直线传播」观测关页面：先预测（提交不可改），再调中间挡板孔位，至少 2 档后对照。
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import 'feedback_entry.dart';
 
 import 'core/catalog.dart';
 
@@ -119,6 +122,11 @@ class _Ch04StraightLightObservationPageState
           '${PhysicsCatalog.current.unit(4).lessons[0].title}${_t('observeSuffix')}',
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch04_straight_light_observation',
+        kind: FeedbackTargetKind.game,
+        unit: 'u4',
+      ),
       body: body,
     );
   }

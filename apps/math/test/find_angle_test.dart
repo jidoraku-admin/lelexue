@@ -28,10 +28,9 @@ Map<String, Object?> _base([Map<String, Object?> over = const {}]) =>
       ],
     }..addAll(over);
 
-String _one([Map<String, Object?> over = const {}]) =>
-    jsonEncode({
-      'items': [_base(over)],
-    });
+String _one([Map<String, Object?> over = const {}]) => jsonEncode({
+  'items': [_base(over)],
+});
 
 const _otherLesson = '''
 {"groupSize":2,"items":[
@@ -210,6 +209,21 @@ void main() {
     expect(find.byKey(const Key('find-angle-next')), findsOneWidget);
     expect(tr.totalAttempts, 1);
     expect(tr.totalCorrect, 0);
+  });
+
+  testWidgets('每个选项配生活物品小图；选错的角检查后圈出', (t) async {
+    await _pump(t, _all());
+    final item = _all().first;
+    for (final c in item.corners) {
+      expect(find.byKey(Key('find-angle-icon-${c.id}')), findsOneWidget);
+    }
+    final wrongId = item.corners
+        .firstWhere((c) => !item.answerIds.contains(c.id))
+        .id;
+    await _tapKey(t, 'find-angle-corner-$wrongId');
+    expect(find.byKey(Key('find-angle-wrong-$wrongId')), findsNothing);
+    await _tapKey(t, 'find-angle-check');
+    expect(find.byKey(Key('find-angle-wrong-$wrongId')), findsOneWidget);
   });
 
   testWidgets('再点一次可取消选择；答错有回去看讲解入口', (t) async {
