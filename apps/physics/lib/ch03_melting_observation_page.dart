@@ -1,6 +1,8 @@
 // 第三章「熔化和凝固」观测关页面：先预测，再逐分钟画曲线，看完后对照。
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+import 'feedback_entry.dart';
 
 import 'core/catalog.dart';
 
@@ -52,6 +54,11 @@ class _Ch03MeltingObservationPageState
           '${PhysicsCatalog.current.unit(3).lessons[1].title}${_t('observeSuffix')}',
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch03_melting_observation',
+        kind: FeedbackTargetKind.game,
+        unit: 'u3',
+      ),
       body: body,
     );
   }
