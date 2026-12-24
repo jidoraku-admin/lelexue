@@ -5,6 +5,7 @@ import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../unlock/island_unlock.dart' show mathUnlockAll;
+import '../feedback/math_feedback.dart';
 import '../layout/math_layout.dart';
 import '../learn/learn_data.dart';
 import '../learn/learn_page.dart';
@@ -28,7 +29,8 @@ enum LessonStepKind {
   fractionOps('分数条拼板'),
   pairing('搭配树'),
   placeValue('数位竖式十换一'),
-  sumPick('凑数框选');
+  sumPick('凑数框选'),
+  tilePlace('方块拼放');
 
   const LessonStepKind(this.label);
   final String label;
@@ -455,7 +457,16 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
     final hasLearn = widget.learn != null;
     final practiceOpen = !hasLearn || _isLearned || widget.unlockAll;
     return Scaffold(
-      appBar: mathAppBar('第 ${lesson.lessonNo} 课 ${lesson.name}'),
+      appBar: mathAppBar(
+        '第 ${lesson.lessonNo} 课 ${lesson.name}',
+        actions: [
+          MathFeedback.forGame(
+            gameId: 'lesson-steps',
+            unit: lesson.unitNo,
+            lesson: lesson.lessonNo,
+          ),
+        ],
+      ),
       body: MathContentWidth(
         child: ListView(
           padding: const EdgeInsets.all(16),

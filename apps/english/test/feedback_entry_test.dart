@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart' show CachingAssetBundle, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/feedback_entry.dart';
+import 'package:lelexue_english/ui/dialogue_branch_page.dart';
 import 'package:lelexue_english/ui/match_clear_page.dart';
 import 'package:lelexue_english/ui/recognize_game_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -74,5 +75,21 @@ void main() {
       'pronunciation',
       'spelling',
     ]);
+  });
+
+  testWidgets('对话分支页顶栏有入口', (tester) async {
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: DialogueBranchPage(assetPath: 'assets/data/pep/unit1.json'),
+      ),
+    );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
   });
 }

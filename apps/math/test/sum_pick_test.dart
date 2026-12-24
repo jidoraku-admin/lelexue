@@ -29,6 +29,15 @@ void main() {
     }
   });
 
+  test('第 2 单元凑数框选覆盖先乘后加与括号，共 10 关', () {
+    final items = _load(_files.first);
+    expect(items.length, 10);
+    final kps = items.map((i) => i.knowledgePointId).toSet();
+    for (final k in ['k001', 'k002', 'k003', 'k004']) {
+      expect(kps.any((x) => x.endsWith(k)), isTrue, reason: k);
+    }
+  });
+
   test('判定：至少两个数、和等于目标；已消的格子不再计', () {
     final item = parseSumPickItems(_small).first;
     expect(judgeSumPick(item, {}, const SumPickRect(0, 0, 0, 1)), isTrue);

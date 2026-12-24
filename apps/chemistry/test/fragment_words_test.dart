@@ -54,6 +54,7 @@ void main() {
       ),
     );
     expect(find.byKey(const Key('fw-finger')), findsOneWidget);
+    expect(find.byKey(const Key('fw-glow')), findsOneWidget);
 
     Future<void> spell(List<String> seq) async {
       final used = <int>{};
@@ -80,6 +81,7 @@ void main() {
     }
     expect(find.text('已拼好 4/4 个'), findsOneWidget);
     expect(find.byKey(const Key('fw-learned')), findsOneWidget);
+    expect(find.byKey(const Key('fw-glow')), findsNothing);
     await t.ensureVisible(find.byKey(const Key('fw-learn-o2')));
     await t.tap(find.byKey(const Key('fw-learn-o2')));
     await t.pumpAndSettle();

@@ -225,6 +225,13 @@
         },
         {
           "type": "page",
+          "page": "t4_state_conveyor",
+          "lesson": 4,
+          "label": "三态传送带：升华与凝华",
+          "key": "entry-ch03-state-conveyor"
+        },
+        {
+          "type": "page",
           "page": "ch03_sublimation",
           "lesson": 4,
           "label": "第三章 概念关：升华和凝华"
@@ -306,6 +313,12 @@
           "page": "ch04_refraction_series",
           "lesson": 4,
           "label": "第四章 观测：光的折射（先预测再拖拽光路）"
+        },
+        {
+          "type": "page",
+          "page": "ch04_mirror_aim",
+          "lesson": 2,
+          "label": "第四章 玩法：转镜子引光"
         },
         {
           "type": "page",

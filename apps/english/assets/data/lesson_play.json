@@ -1,8 +1,8 @@
 {
   "_note": "EN-T-386：每课「练」里的动手玩法，按课号列游戏编号；换课只改本文件。游戏编号见 lib/ui/lesson_play_games.dart。",
   "lessons": {
-    "1": ["word_drag", "match_clear", "sort_basket"],
-    "2": ["sentence_blocks", "listen_place", "shop_stall"],
+    "1": ["word_drag", "match_clear", "fragment_word"],
+    "2": ["sentence_tap", "listen_place", "shop_stall"],
     "3": ["dialogue_play", "ruin_puzzle", "exam_hall"]
   }
 }
