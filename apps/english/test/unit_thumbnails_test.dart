@@ -6,9 +6,9 @@ import 'package:lelexue_english/data/unit_index.dart';
 
 void main() {
   test('PEP 目录每个单元都有缩略图文件且为 SVG', () {
-    final index =
-        jsonDecode(File('assets/data/pep/index.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final index = jsonDecode(
+      File('assets/data/pep/index.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final units = index['units'] as List;
     expect(units, isNotEmpty);
     for (final u in units) {

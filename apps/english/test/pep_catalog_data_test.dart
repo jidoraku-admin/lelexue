@@ -20,8 +20,7 @@ void main() {
     for (var i = 1; i <= 6; i++) {
       final u = load('assets/data/pep/unit$i.json');
       final key = u['unit'] as String;
-      final words =
-          (u['words'] as List).map((e) => (e as Map)['en']).toList();
+      final words = (u['words'] as List).map((e) => (e as Map)['en']).toList();
       expect((vu[key] as List).map((e) => (e as Map)['en']).toList(), words);
       expect(su[key], u['sentences']);
       expect(words, isNotEmpty);
@@ -38,11 +37,12 @@ void main() {
   });
 
   test('来源记录与目录核对文件存在且声明页码偏移已核实（EN-T-278）', () {
-    expect(File('../../docs/data/english-pep-g3a-catalog-check.md')
-        .existsSync(), isTrue);
-    final rec =
-        File('../../docs/source-texts/english-pep-g3a-source-record.md')
-            .readAsStringSync();
+    expect(
+      File('../../docs/data/english-pep-g3a-catalog-check.md').existsSync(),
+      isTrue,
+    );
+    final rec = File('../../docs/source-texts/english-pep-g3a-source-record.md')
+        .readAsStringSync();
     expect(rec, contains('已核实（EN-T-278）'));
     expect(rec, contains('课本页 = PDF 页 − 5'));
   });

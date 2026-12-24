@@ -85,7 +85,10 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
         LxCard(
           child: ListTile(
             title: Text('${l.upper} ${l.lower}   ${l.sound}'),
-            subtitle: Wrap(spacing: 8, children: [for (final w in l.words) _word(w)]),
+            subtitle: Wrap(
+              spacing: 8,
+              children: [for (final w in l.words) _word(w)],
+            ),
           ),
         ),
       if (p.readWords.isNotEmpty) ...[
@@ -114,9 +117,17 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
           trailing: const Icon(Icons.volume_up),
           onTap: () => _speech.speak(s),
         ),
-      Wrap(spacing: 8, children: [for (final k in p.keyWords) Chip(label: Text(k))]),
+      Wrap(
+        spacing: 8,
+        children: [for (final k in p.keyWords) Chip(label: Text(k))],
+      ),
       for (var i = 0; i < p.questions.length; i++)
-        _quiz('read-q$i', p.questions[i].q, p.questions[i].options, p.questions[i].answer),
+        _quiz(
+          'read-q$i',
+          p.questions[i].q,
+          p.questions[i].options,
+          p.questions[i].answer,
+        ),
     ];
   }
 
@@ -131,7 +142,8 @@ class _PepExtrasPageState extends State<PepExtrasPage> {
             return const LxEmptyState(message: '这部分暂时打不开，请稍后再试');
           }
           final d = snap.data;
-          if (d == null) return const Center(child: CircularProgressIndicator());
+          if (d == null)
+            return const Center(child: CircularProgressIndicator());
           final letters = d.$1, reading = d.$2;
           if (letters == null && reading == null) {
             return const LxEmptyState(message: '这个单元没有字母与阅读内容');

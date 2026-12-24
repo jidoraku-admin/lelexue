@@ -5,9 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// EN-T-335：PEP 三上 Reading time 六篇自写短阅读数据校验（决定 0085）。
 void main() {
-  final d =
-      jsonDecode(File('assets/learn/pep/reading_time.json').readAsStringSync())
-          as Map<String, dynamic>;
+  final d = jsonDecode(
+    File('assets/learn/pep/reading_time.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final ps = (d['passages'] as List).cast<Map<String, dynamic>>();
 
   test('文件头与六篇页码', () {
@@ -22,8 +22,7 @@ void main() {
       final text = (p['sentences'] as List).join(' ').toLowerCase();
       expect((p['sentences'] as List).length, inInclusiveRange(4, 8));
       for (final k in (p['keyWords'] as List).cast<String>()) {
-        expect(text.contains(k.toLowerCase()), isTrue,
-            reason: 'passage $k');
+        expect(text.contains(k.toLowerCase()), isTrue, reason: 'passage $k');
       }
       for (final q in (p['questions'] as List).cast<Map<String, dynamic>>()) {
         final n = (q['options'] as List).length;

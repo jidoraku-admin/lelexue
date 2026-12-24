@@ -12,12 +12,14 @@ import '../data/english_assets.dart';
 import '../domain/learn_content.dart';
 import '../domain/learn_script.dart';
 import '../domain/lesson_catalog.dart';
+import '../domain/lesson_play.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
 import 'explain_page.dart';
 import 'learn_cards_page.dart';
 import 'learn_flow_page.dart';
 import 'knowledge_album_page.dart';
+import 'lesson_play_games.dart';
 import 'level_page.dart';
 import 'pep_appendix_page.dart';
 import 'pep_extras_page.dart';
@@ -52,8 +54,10 @@ class _Loaded {
     this.store,
     this.banks, [
     this.scripts = const {},
+    this.play = const {},
   ]);
   final Map<int, LessonScript> scripts;
+  final Map<int, List<String>> play;
   final Map<String, String> banks;
   final Unit unit;
   final Progress progress;
@@ -77,7 +81,13 @@ class _LessonListPageState extends State<LessonListPage> {
         scripts = parseLearnScripts(await englishBundle.loadString(asset));
       } catch (_) {}
     }
-    return _Loaded(unit, await store.load(), store, banks, scripts);
+    var play = const <int, List<String>>{};
+    try {
+      play = parseLessonPlay(
+        await englishBundle.loadString('assets/data/lesson_play.json'),
+      );
+    } catch (_) {}
+    return _Loaded(unit, await store.load(), store, banks, scripts, play);
   }
 
   void _reload() {
@@ -425,6 +435,7 @@ class _LessonListPageState extends State<LessonListPage> {
               ),
               const SizedBox(height: 8),
             ],
+            ..._playRow(d, lesson),
             if (lesson.steps.isEmpty)
               const Text('本课题目待补充')
             else
@@ -440,6 +451,36 @@ class _LessonListPageState extends State<LessonListPage> {
         ),
       ),
     );
+  }
+
+  /// 动手玩（EN-T-386）：本课「练」里的游戏玩法，数据来自 lesson_play.json。
+  List<Widget> _playRow(_Loaded d, Lesson lesson) {
+    final games = [
+      for (final id in d.play[lesson.number] ?? const <String>[])
+        if (lessonPlayGames[id] != null) MapEntry(id, lessonPlayGames[id]!),
+    ];
+    if (games.isEmpty) return const [];
+    return [
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final g in games)
+            LxButton.subject(
+              'english',
+              key: ValueKey<String>('play-${lesson.number}-${g.key}'),
+              label: '玩 · ${g.value.title}',
+              expand: false,
+              onPressed: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (_) => g.value.build(widget.assetPath),
+                ),
+              ),
+            ),
+        ],
+      ),
+      const SizedBox(height: 8),
+    ];
   }
 
   /// 三盏灯（学、练、闯）：亮灯用图标与文字区分，不只靠颜色，静态不闪烁（0043）。

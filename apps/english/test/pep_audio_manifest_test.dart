@@ -15,8 +15,7 @@ void main() {
   final sentences = (manifest['sentences'] as List).cast<String>();
   final index = (jsonDecode(
     File('assets/audio/audio_index.json').readAsStringSync(),
-  ) as Map<String, dynamic>)
-      .cast<String, String>();
+  ) as Map<String, dynamic>).cast<String, String>();
 
   test('清单覆盖 PEP 数据中的全部词', () {
     final units = Directory('assets/data/pep')
@@ -44,8 +43,11 @@ void main() {
       for (final key in [t, 'slow|$t']) {
         final file = index[key];
         expect(file, isNotNull, reason: '索引缺 $key');
-        expect(File('assets/audio/$file').existsSync(), isTrue,
-            reason: '缺文件 $file');
+        expect(
+          File('assets/audio/$file').existsSync(),
+          isTrue,
+          reason: '缺文件 $file',
+        );
       }
     }
   });

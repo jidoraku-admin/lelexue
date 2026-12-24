@@ -24,14 +24,20 @@ void main() {
   test('只统计已到期的调度', () async {
     SharedPreferences.setMockInitialValues({});
     final day = DateTime(2026, 12, 21);
-    final progress = Progress(reviews: [
-      ReviewSchedule(knowledgePointId: 'a', dueDay: day),
-      ReviewSchedule(
-          knowledgePointId: 'b', dueDay: day.add(const Duration(days: 1))),
-    ]);
+    final progress = Progress(
+      reviews: [
+        ReviewSchedule(knowledgePointId: 'a', dueDay: day),
+        ReviewSchedule(
+          knowledgePointId: 'b',
+          dueDay: day.add(const Duration(days: 1)),
+        ),
+      ],
+    );
     await const ProgressStore(unitCode: 'Unit 1').save(progress);
     expect(await englishDueCount('u1', now: day), 1);
     expect(
-        await englishDueCount('u1', now: day.add(const Duration(days: 1))), 2);
+      await englishDueCount('u1', now: day.add(const Duration(days: 1))),
+      2,
+    );
   });
 }
