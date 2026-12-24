@@ -48,6 +48,7 @@ typedef LessonStepOpener = void Function(
   LessonSpec lesson,
   LessonStepKind kind,
   String filteredSource,
+  VoidCallback? openNext,
 );
 
 /// 一个单元的题目数据目录：每种步骤的全文与覆盖的知识点。
@@ -450,6 +451,22 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
         });
   }
 
+  // 打开 [kind]，并把「下一步」接到本课列表里的下一个练习；最后一个为 null。
+  void _openStepFlow(
+    LessonSpec lesson,
+    List<LessonStepKind> steps,
+    LessonStepKind kind,
+  ) {
+    final i = steps.indexOf(kind);
+    final next = i >= 0 && i + 1 < steps.length ? steps[i + 1] : null;
+    widget.openStep(
+      lesson,
+      kind,
+      widget.catalog.filtered(lesson, kind),
+      next == null ? null : () => _openStepFlow(lesson, steps, next),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final lesson = widget.lesson;
@@ -520,11 +537,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                     );
                     return;
                   }
-                  widget.openStep(
-                    lesson,
-                    kind,
-                    widget.catalog.filtered(lesson, kind),
-                  );
+                  _openStepFlow(lesson, steps, kind);
                 },
               ),
           ],
