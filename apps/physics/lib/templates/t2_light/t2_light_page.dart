@@ -230,14 +230,11 @@ class _T2LightPathPageState extends State<T2LightPathPage> {
                   key: const Key('light-finished'),
                 ),
                 if (widget.check != null)
-                  SizedBox(
-                    height: 420,
-                    child: TemplateChecks(
-                      spec: widget.check!,
-                      onPassed: widget.onCheckPassed ?? () {},
-                      source: widget.checkSource,
-                      mappingSource: widget.checkMappingSource,
-                    ),
+                  TemplateChecks(
+                    spec: widget.check!,
+                    onPassed: widget.onCheckPassed ?? () {},
+                    source: widget.checkSource,
+                    mappingSource: widget.checkMappingSource,
                   ),
                 const SizedBox(height: 12),
                 LxButton.primary(

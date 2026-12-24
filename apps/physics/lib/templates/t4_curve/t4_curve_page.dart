@@ -325,14 +325,11 @@ class _T4CurvePageState extends State<T4CurvePage> {
                   key: const Key('heat-finished'),
                 ),
                 if (widget.check != null)
-                  SizedBox(
-                    height: 420,
-                    child: TemplateChecks(
-                      spec: widget.check!,
-                      onPassed: widget.onCheckPassed ?? () {},
-                      source: widget.checkSource,
-                      mappingSource: widget.checkMappingSource,
-                    ),
+                  TemplateChecks(
+                    spec: widget.check!,
+                    onPassed: widget.onCheckPassed ?? () {},
+                    source: widget.checkSource,
+                    mappingSource: widget.checkMappingSource,
                   ),
                 const SizedBox(height: 12),
                 LxButton.primary(

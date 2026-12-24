@@ -274,7 +274,10 @@ class _CameraStudioPageState extends State<CameraStudioPage> {
     _enter(
       id == null
           ? d.scenes.first
-          : d.scenes.firstWhere((s) => s.id == id, orElse: () => d.scenes.first),
+          : d.scenes.firstWhere(
+              (s) => s.id == id,
+              orElse: () => d.scenes.first,
+            ),
     );
   }
 
@@ -461,14 +464,11 @@ class _CameraStudioPageState extends State<CameraStudioPage> {
                   key: const Key('cam-finished'),
                 ),
                 if (widget.check != null)
-                  SizedBox(
-                    height: 420,
-                    child: TemplateChecks(
-                      spec: widget.check!,
-                      onPassed: widget.onCheckPassed ?? () {},
-                      source: widget.checkSource,
-                      mappingSource: widget.checkMappingSource,
-                    ),
+                  TemplateChecks(
+                    spec: widget.check!,
+                    onPassed: widget.onCheckPassed ?? () {},
+                    source: widget.checkSource,
+                    mappingSource: widget.checkMappingSource,
                   ),
                 const SizedBox(height: 12),
                 LxButton.primary(
@@ -494,7 +494,8 @@ class _CameraStudioPageState extends State<CameraStudioPage> {
                     behavior: HitTestBehavior.opaque,
                     onHorizontalDragStart: (e) =>
                         _dragStart(e.localPosition.dx, c.maxWidth),
-                    onHorizontalDragUpdate: (e) => _drag(e.delta.dx, c.maxWidth),
+                    onHorizontalDragUpdate: (e) =>
+                        _drag(e.delta.dx, c.maxWidth),
                     child: CustomPaint(
                       key: const Key('cam-canvas'),
                       size: Size(c.maxWidth, c.maxWidth * 0.5),
@@ -641,9 +642,13 @@ class CameraStudioPainter extends CustomPainter {
     );
     // 蜡烛（箭头）
     final tip = p(-u, objH);
-    canvas.drawLine(p(-u, 0), tip, Paint()
-      ..color = mark
-      ..strokeWidth = 4);
+    canvas.drawLine(
+      p(-u, 0),
+      tip,
+      Paint()
+        ..color = mark
+        ..strokeWidth = 4,
+    );
     // 光屏
     canvas.drawLine(p(screenX, -22), p(screenX, 22), line..strokeWidth = 4);
     // 两条光线：平行于主轴 → 过焦点；过光心 → 直行。
@@ -687,7 +692,11 @@ class CameraStudioPainter extends CustomPainter {
     if (len == 0) return;
     final dir = (b - a) / len;
     for (var t = 0.0; t < len; t += 10) {
-      canvas.drawLine(a + dir * t, a + dir * (t + 5 > len ? len : t + 5), paint);
+      canvas.drawLine(
+        a + dir * t,
+        a + dir * (t + 5 > len ? len : t + 5),
+        paint,
+      );
     }
   }
 
