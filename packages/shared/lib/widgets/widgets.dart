@@ -5,6 +5,7 @@ library widgets;
 export 'badge_wall.dart';
 export 'coin_counter.dart';
 export 'drag_build_view.dart';
+export 'game_submit_button.dart';
 export 'growth_avatar.dart';
 export 'level_badge.dart';
 export 'lunxue_shell.dart';
