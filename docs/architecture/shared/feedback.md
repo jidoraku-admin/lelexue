@@ -1,7 +1,7 @@
 # 纠错评价入口与后台审核（共通，依据决定 0092）
 
 ## 1. 数据
-表 feedback（identity 库迁移 V10__feedback.sql）：id、created_at、account_id（仅用于限频去重，审核接口不返回）、submitter_role（teacher/student/parent，服务端按会话账号类型判定：CLASS_OR_INSTITUTION=老师）、age_band（学生才有，小学/初中）、target_kind（video/game）、subject（english/math/chinese/physics/chemistry/shared）、unit、lesson、target_id（片名或玩法 id）、position_sec（视频，可空）、kind（correction 纠错/rating 评价）、wrong_target（错的地方：元素 id，点选得到）、wrong_kind（错在哪：枚举 wrong_answer、wrong_char_or_pinyin、wrong_picture_sound、unclear、other）、expected（应该是什么，可空，≤100）、textbook_page（可空，老师填）、reasons[]（评价理由枚举，评价至少 1 项）、rating（good/ok/bad，仅评价）、scene_id（视频当时画面标识或游戏状态标识）、recent_ops[]（游戏最近至多 5 步：类型与选项编号）、evidence_complete（服务端算：纠错有 wrong_target+wrong_kind+位置；评价有 reasons+位置）、category（枚举：content_error 内容错误、picture_sound 画面或声音问题、too_hard_easy 太难或太简单、not_fun 不好玩、bug 卡住或打不开、other 其他）、text（可选，≤200）、app_version、status（new/adopted/rejected/duplicate/done）、adopt_note、owner（科目或 shared）、reviewed_by、reviewed_at。
+表 feedback（identity 库迁移 V10__feedback.sql）：id、created_at、account_id（仅用于限频去重，审核接口不返回）、submitter_role（teacher/student/parent，服务端按会话账号类型判定：CLASS_OR_INSTITUTION=老师）、age_band（学生才有，小学/初中）、target_kind（video/game）、subject（english/math/chinese/physics/chemistry/shared）、unit、lesson、target_id（片名或玩法 id）、position_sec（视频，可空）、kind（correction 纠错/rating 评价）、wrong_target（错的地方：元素 id，点选得到）、wrong_kind（错在哪：枚举 wrong_answer、wrong_char_or_pinyin、wrong_picture_sound、unclear、other）、expected（应该是什么，必填：候选答案点选或短句≤100；学生可选 unsure=我不确定，后台标注「提交人不确定正确答案」；老师不可选 unsure）、textbook_page（可空，老师填）、reasons[]（评价理由枚举，评价至少 1 项）、rating（good/ok/bad，仅评价）、scene_id（视频当时画面标识或游戏状态标识）、recent_ops[]（游戏最近至多 5 步：类型与选项编号）、evidence_complete（服务端算：纠错有 wrong_target+wrong_kind+位置；评价有 reasons+位置）、category（枚举：content_error 内容错误、picture_sound 画面或声音问题、too_hard_easy 太难或太简单、not_fun 不好玩、bug 卡住或打不开、other 其他）、text（可选，≤200）、app_version、status（new/adopted/rejected/duplicate/done）、adopt_note、owner（科目或 shared）、reviewed_by、reviewed_at。
 最小化：不存姓名、电话、照片、录音；text 含 11 位手机号、18 位证件号形态时拒收（400 pii_suspected）。rejected/duplicate 90 天后清理。
 
 ## 2. 接口（/api/identity，仍须服务密钥）
@@ -25,6 +25,6 @@ scripts/feedback/export_adopted.py：读 GET /admin/feedback/adopted，按 owner
 
 ## 6. 依据与自动位置（决定 0092 第 10～14 条）
 - 自动带：视频=暂停秒数+画面标识；游戏=课、题或关卡 id、状态标识、最近至多 5 步操作（只记类型与选项编号）。不存截图、不存自由文字操作。
-- 纠错：必填 wrong_target（点选）与 wrong_kind；评价：必填至少 1 个 reasons 且有位置，不能只打星。缺则界面先提示，服务端仍缺则 400 evidence_missing。
+- 纠错：必填 wrong_target（点选）、wrong_kind 与 expected（或学生的 unsure）；评价：必填至少 1 个 reasons 且有位置，不能只打星。缺则界面先提示，服务端仍缺则 400 evidence_missing。
 - 低年级以点选完成，文字可选；老师可填 textbook_page。
 - 后台列表显示依据是否齐全；排序：老师内容错误 > 依据齐全 > 其他，同级按时间倒序。
