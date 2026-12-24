@@ -55,6 +55,48 @@
         {"id": "fe", "prompt": "铁的化学式", "answer": ["Fe"], "learn": "金属用元素符号表示，铁的化学式是 Fe。"}
       ],
       "extraFragments": ["₃", "H"]
+    },
+    {
+      "id": "fw-u06-k008",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 1,
+      "title": "碎片拼词：实验室制二氧化碳（化学式与物质名）",
+      "explain": "实验室用石灰石（主要成分碳酸钙）与稀盐酸反应制取二氧化碳。",
+      "targets": [
+        {"id": "caco3", "prompt": "碳酸钙的化学式", "answer": ["Ca", "C", "O", "₃"], "learn": "碳酸钙的化学式是 CaCO₃，它是石灰石、大理石的主要成分。"},
+        {"id": "hcl", "prompt": "氯化氢（溶于水成盐酸）的化学式", "answer": ["H", "Cl"], "learn": "氯化氢的化学式是 HCl，它的水溶液叫盐酸。"},
+        {"id": "name-caco3", "prompt": "CaCO₃ 的名称", "answer": ["碳", "酸", "钙"], "learn": "CaCO₃ 读作碳酸钙。"},
+        {"id": "name-co2", "prompt": "CO₂ 的名称", "answer": ["二", "氧", "化", "碳"], "learn": "CO₂ 读作二氧化碳，石灰石与稀盐酸反应生成它。"}
+      ],
+      "extraFragments": ["₂"]
+    },
+    {
+      "id": "fw-u07-k008",
+      "knowledgePointId": "chemistry.g9.v1.u07.k008",
+      "level": 1,
+      "title": "碎片拼词：天然气的主要成分（化学式与物质名）",
+      "explain": "天然气主要含甲烷，燃烧生成二氧化碳和水。",
+      "targets": [
+        {"id": "ch4", "prompt": "甲烷的化学式", "answer": ["C", "H", "₄"], "learn": "甲烷的化学式是 CH₄，是天然气的主要成分。"},
+        {"id": "name-ch4", "prompt": "CH₄ 的名称", "answer": ["甲", "烷"], "learn": "CH₄ 读作甲烷。"},
+        {"id": "h2o-u7", "prompt": "水的化学式", "answer": ["H", "₂", "O"], "learn": "甲烷燃烧生成水，水的化学式是 H₂O。"},
+        {"id": "name-co2-u7", "prompt": "CO₂ 的名称", "answer": ["二", "氧", "化", "碳"], "learn": "甲烷燃烧还生成二氧化碳 CO₂。"}
+      ],
+      "extraFragments": ["₃"]
+    },
+    {
+      "id": "fw-u05-k008",
+      "knowledgePointId": "chemistry.g9.v1.u05.k008",
+      "level": 1,
+      "title": "碎片拼词：碳酸钙高温分解（化学式与物质名）",
+      "explain": "高温煅烧碳酸钙，生成氧化钙和二氧化碳；据质量守恒，100 份碳酸钙生成 56 份氧化钙时，同时生成 44 份二氧化碳。",
+      "targets": [
+        {"id": "caco3-u5", "prompt": "碳酸钙的化学式", "answer": ["Ca", "C", "O", "₃"], "learn": "碳酸钙的化学式是 CaCO₃，高温下分解。"},
+        {"id": "cao", "prompt": "氧化钙的化学式", "answer": ["Ca", "O"], "learn": "氧化钙的化学式是 CaO，是碳酸钙高温分解的固体产物。"},
+        {"id": "name-cao", "prompt": "CaO 的名称", "answer": ["氧", "化", "钙"], "learn": "CaO 读作氧化钙。"},
+        {"id": "name-co2-u5", "prompt": "CO₂ 的名称", "answer": ["二", "氧", "化", "碳"], "learn": "碳酸钙高温分解还生成二氧化碳 CO₂。"}
+      ],
+      "extraFragments": ["₂"]
     }
   ]
 }

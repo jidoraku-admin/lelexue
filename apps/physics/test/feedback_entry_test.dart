@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch01_boss_page.dart';
+import 'package:lelexue_physics/ch04_reflection_observation.dart';
+import 'package:lelexue_physics/ch04_reflection_observation_page.dart';
 import 'package:lelexue_physics/choice_level_page.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
 import 'package:lelexue_physics/feedback_entry.dart';
@@ -107,5 +109,32 @@ void main() {
       'step',
       'unit',
     ]);
+  });
+
+  testWidgets('第四章反射观察页有入口，不挡操作区，位置带玩法 id', (tester) async {
+    final fake = FakeFeedbackClient();
+    physicsFeedbackClient = fake;
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final data = parseReflectionData(
+      File('assets/pep/g8a/data/ch04-observation-reflection.json')
+          .readAsStringSync(),
+    );
+    await tester.pumpWidget(
+      MaterialApp(home: Ch04ReflectionObservationPage(data: data)),
+    );
+    expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
+    expect(find.byKey(const Key('refl-rel-equal')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('feedbackButton')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('target:单位')));
+    await tester.tap(find.byKey(const Key('kind:答案不对')));
+    await tester.tap(find.byKey(const Key('expected:我不确定')));
+    await tester.pump();
+    await tester.tap(find.text('提交'));
+    await tester.pumpAndSettle();
+    expect(fake.submitted.single.context.targetId, 'ch04_reflection_observation');
+    expect(fake.submitted.single.context.hasPosition, isTrue);
   });
 }

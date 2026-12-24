@@ -4,6 +4,7 @@ import 'package:lelexue_english/feedback_entry.dart';
 import 'package:lelexue_english/ui/dialogue_branch_page.dart';
 import 'package:lelexue_english/ui/match_clear_page.dart';
 import 'package:lelexue_english/ui/recognize_game_page.dart';
+import 'package:lelexue_english/ui/story_intro_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/feedback/feedback.dart';
 
@@ -91,5 +92,18 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
+  });
+
+  testWidgets('动画开场页顶栏有入口', (tester) async {
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: StoryIntroPage(assetPath: 'assets/data/pep/unit1.json'),
+      ),
+    );
+    expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
   });
 }

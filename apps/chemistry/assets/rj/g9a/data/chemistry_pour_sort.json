@@ -7,17 +7,56 @@
       "title": "倒水分类：混合物、单质、化合物（第一关）",
       "explain": "混合物由多种物质混在一起；单质只含一种元素；化合物含两种以上元素。",
       "bottles": [
-        {"id": "mix", "name": "混合物"},
-        {"id": "ele", "name": "单质"},
-        {"id": "com", "name": "化合物"}
+        {
+          "id": "mix",
+          "name": "混合物"
+        },
+        {
+          "id": "ele",
+          "name": "单质"
+        },
+        {
+          "id": "com",
+          "name": "化合物"
+        }
       ],
       "items": [
-        {"id": "air", "label": "空气", "bottle": "mix", "why": "空气由氮气、氧气等多种物质混合而成。"},
-        {"id": "sea", "label": "海水", "bottle": "mix", "why": "海水里有水、盐等多种物质。"},
-        {"id": "o2", "label": "氧气", "bottle": "ele", "why": "氧气只由氧元素一种元素组成。"},
-        {"id": "fe", "label": "铁", "bottle": "ele", "why": "铁只由铁元素一种元素组成。"},
-        {"id": "h2o", "label": "水", "bottle": "com", "why": "水由氢、氧两种元素组成，是化合物。"},
-        {"id": "co2", "label": "二氧化碳", "bottle": "com", "why": "二氧化碳由碳、氧两种元素组成。"}
+        {
+          "id": "air",
+          "label": "空气",
+          "bottle": "mix",
+          "why": "空气由氮气、氧气等多种物质混合而成。"
+        },
+        {
+          "id": "sea",
+          "label": "海水",
+          "bottle": "mix",
+          "why": "海水里有水、盐等多种物质。"
+        },
+        {
+          "id": "o2",
+          "label": "氧气",
+          "bottle": "ele",
+          "why": "氧气只由氧元素一种元素组成。"
+        },
+        {
+          "id": "fe",
+          "label": "铁",
+          "bottle": "ele",
+          "why": "铁只由铁元素一种元素组成。"
+        },
+        {
+          "id": "h2o",
+          "label": "水",
+          "bottle": "com",
+          "why": "水由氢、氧两种元素组成，是化合物。"
+        },
+        {
+          "id": "co2",
+          "label": "二氧化碳",
+          "bottle": "com",
+          "why": "二氧化碳由碳、氧两种元素组成。"
+        }
       ]
     },
     {
@@ -27,18 +66,328 @@
       "title": "倒水分类：混合物、单质、化合物（第二关）",
       "explain": "看有几种物质、几种元素：多种物质是混合物；一种物质一种元素是单质；一种物质多种元素是化合物。",
       "bottles": [
-        {"id": "mix", "name": "混合物"},
-        {"id": "ele", "name": "单质"},
-        {"id": "com", "name": "化合物"}
+        {
+          "id": "mix",
+          "name": "混合物"
+        },
+        {
+          "id": "ele",
+          "name": "单质"
+        },
+        {
+          "id": "com",
+          "name": "化合物"
+        }
       ],
       "items": [
-        {"id": "milk", "label": "牛奶", "bottle": "mix", "why": "牛奶含水、蛋白质等多种物质。"},
-        {"id": "wine", "label": "白酒", "bottle": "mix", "why": "白酒是酒精和水等物质的混合物。"},
-        {"id": "sol", "label": "石灰水", "bottle": "mix", "why": "石灰水是氢氧化钙溶于水形成的混合物。"},
-        {"id": "cu", "label": "铜", "bottle": "ele", "why": "铜只由铜元素一种元素组成。"},
-        {"id": "n2", "label": "氮气", "bottle": "ele", "why": "氮气只由氮元素一种元素组成。"},
-        {"id": "nacl", "label": "氯化钠", "bottle": "com", "why": "氯化钠由钠、氯两种元素组成。"},
-        {"id": "cuo", "label": "氧化铜", "bottle": "com", "why": "氧化铜由铜、氧两种元素组成。"}
+        {
+          "id": "milk",
+          "label": "牛奶",
+          "bottle": "mix",
+          "why": "牛奶含水、蛋白质等多种物质。"
+        },
+        {
+          "id": "wine",
+          "label": "白酒",
+          "bottle": "mix",
+          "why": "白酒是酒精和水等物质的混合物。"
+        },
+        {
+          "id": "sol",
+          "label": "石灰水",
+          "bottle": "mix",
+          "why": "石灰水是氢氧化钙溶于水形成的混合物。"
+        },
+        {
+          "id": "cu",
+          "label": "铜",
+          "bottle": "ele",
+          "why": "铜只由铜元素一种元素组成。"
+        },
+        {
+          "id": "n2",
+          "label": "氮气",
+          "bottle": "ele",
+          "why": "氮气只由氮元素一种元素组成。"
+        },
+        {
+          "id": "nacl",
+          "label": "氯化钠",
+          "bottle": "com",
+          "why": "氯化钠由钠、氯两种元素组成。"
+        },
+        {
+          "id": "cuo",
+          "label": "氧化铜",
+          "bottle": "com",
+          "why": "氧化铜由铜、氧两种元素组成。"
+        }
+      ]
+    },
+    {
+      "id": "ps-u02-k005",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
+      "level": 1,
+      "title": "倒水分类：空气里的成分与污染物",
+      "explain": "空气中氮气约占 78%、氧气约占 21%；二氧化硫、二氧化氮、一氧化碳等是空气污染物。",
+      "bottles": [
+        {
+          "id": "maj",
+          "name": "主要成分"
+        },
+        {
+          "id": "rare",
+          "name": "稀有气体"
+        },
+        {
+          "id": "pol",
+          "name": "污染物"
+        }
+      ],
+      "items": [
+        {
+          "id": "n2",
+          "label": "氮气",
+          "bottle": "maj",
+          "why": "氮气约占空气体积的 78%，是空气的正常成分。"
+        },
+        {
+          "id": "o2",
+          "label": "氧气",
+          "bottle": "maj",
+          "why": "氧气约占空气体积的 21%，是空气的正常成分。"
+        },
+        {
+          "id": "he",
+          "label": "氦气",
+          "bottle": "rare",
+          "why": "氦气是稀有气体。"
+        },
+        {
+          "id": "ar",
+          "label": "氩气",
+          "bottle": "rare",
+          "why": "氩气是稀有气体，空气中含量比二氧化碳还多。"
+        },
+        {
+          "id": "so2",
+          "label": "二氧化硫",
+          "bottle": "pol",
+          "why": "二氧化硫会形成酸雨，是空气污染物。"
+        },
+        {
+          "id": "no2",
+          "label": "二氧化氮",
+          "bottle": "pol",
+          "why": "二氧化氮会造成污染，是空气污染物。"
+        },
+        {
+          "id": "co",
+          "label": "一氧化碳",
+          "bottle": "pol",
+          "why": "一氧化碳有毒，是空气污染物。"
+        }
+      ]
+    },
+    {
+      "id": "ps-u04-k006",
+      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "level": 1,
+      "title": "倒水分类：单质与化合物",
+      "explain": "单质只含一种元素；化合物含两种以上元素。",
+      "bottles": [
+        {
+          "id": "mix",
+          "name": "混合物"
+        },
+        {
+          "id": "ele",
+          "name": "单质"
+        },
+        {
+          "id": "com",
+          "name": "化合物"
+        }
+      ],
+      "items": [
+        {
+          "id": "air",
+          "label": "空气",
+          "bottle": "mix",
+          "why": "空气由氮气、氧气等多种物质混合而成。"
+        },
+        {
+          "id": "h2",
+          "label": "氢气",
+          "bottle": "ele",
+          "why": "氢气只由氢元素组成。"
+        },
+        {
+          "id": "o2",
+          "label": "氧气",
+          "bottle": "ele",
+          "why": "氧气只由氧元素组成。"
+        },
+        {
+          "id": "c",
+          "label": "金刚石",
+          "bottle": "ele",
+          "why": "金刚石只由碳元素组成。"
+        },
+        {
+          "id": "h2o",
+          "label": "水",
+          "bottle": "com",
+          "why": "水由氢、氧两种元素组成。"
+        },
+        {
+          "id": "h2o2",
+          "label": "过氧化氢",
+          "bottle": "com",
+          "why": "过氧化氢由氢、氧两种元素组成。"
+        },
+        {
+          "id": "mno2",
+          "label": "二氧化锰",
+          "bottle": "com",
+          "why": "二氧化锰由锰、氧两种元素组成。"
+        },
+        {
+          "id": "tap",
+          "label": "自来水",
+          "bottle": "mix",
+          "why": "自来水含水和多种可溶性物质，是混合物。"
+        }
+      ]
+    },
+    {
+      "id": "ps-u06-k001",
+      "knowledgePointId": "chemistry.g9.v1.u06.k001",
+      "level": 1,
+      "title": "倒水分类：碳单质与碳的氧化物",
+      "explain": "碳单质只含碳元素，如金刚石、石墨；碳的氧化物含碳、氧两种元素，如一氧化碳、二氧化碳。",
+      "bottles": [
+        {
+          "id": "ele",
+          "name": "碳单质"
+        },
+        {
+          "id": "oxi",
+          "name": "碳的氧化物"
+        },
+        {
+          "id": "oth",
+          "name": "其他含碳物质"
+        }
+      ],
+      "items": [
+        {
+          "id": "dia",
+          "label": "金刚石",
+          "bottle": "ele",
+          "why": "金刚石只由碳元素组成，是碳单质。"
+        },
+        {
+          "id": "gra",
+          "label": "石墨",
+          "bottle": "ele",
+          "why": "石墨只由碳元素组成，是碳单质。"
+        },
+        {
+          "id": "c60",
+          "label": "C₆₀",
+          "bottle": "ele",
+          "why": "C₆₀ 只由碳元素组成，是碳单质。"
+        },
+        {
+          "id": "co",
+          "label": "一氧化碳",
+          "bottle": "oxi",
+          "why": "一氧化碳由碳、氧两种元素组成。"
+        },
+        {
+          "id": "co2",
+          "label": "二氧化碳",
+          "bottle": "oxi",
+          "why": "二氧化碳由碳、氧两种元素组成。"
+        },
+        {
+          "id": "caco3",
+          "label": "碳酸钙",
+          "bottle": "oth",
+          "why": "碳酸钙含钙、碳、氧三种元素，不是氧化物。"
+        },
+        {
+          "id": "ch4",
+          "label": "甲烷",
+          "bottle": "oth",
+          "why": "甲烷含碳、氢两种元素，不是氧化物。"
+        }
+      ]
+    },
+    {
+      "id": "ps-u07-k006",
+      "knowledgePointId": "chemistry.g9.v1.u07.k006",
+      "level": 1,
+      "title": "倒水分类：化石燃料与新能源",
+      "explain": "煤、石油、天然气是化石燃料；太阳能、风能、氢能等是新能源。",
+      "bottles": [
+        {
+          "id": "fos",
+          "name": "化石燃料"
+        },
+        {
+          "id": "new",
+          "name": "新能源"
+        },
+        {
+          "id": "uns",
+          "name": "不是能源"
+        }
+      ],
+      "items": [
+        {
+          "id": "coal",
+          "label": "煤",
+          "bottle": "fos",
+          "why": "煤是化石燃料。"
+        },
+        {
+          "id": "oil",
+          "label": "石油",
+          "bottle": "fos",
+          "why": "石油是化石燃料。"
+        },
+        {
+          "id": "gas",
+          "label": "天然气",
+          "bottle": "fos",
+          "why": "天然气是化石燃料。"
+        },
+        {
+          "id": "sun",
+          "label": "太阳能",
+          "bottle": "new",
+          "why": "太阳能是可再生的新能源。"
+        },
+        {
+          "id": "wind",
+          "label": "风能",
+          "bottle": "new",
+          "why": "风能是可再生的新能源。"
+        },
+        {
+          "id": "h2",
+          "label": "氢能",
+          "bottle": "new",
+          "why": "氢能燃烧只生成水，是清洁的新能源。"
+        },
+        {
+          "id": "sand",
+          "label": "沙子",
+          "bottle": "uns",
+          "why": "沙子不能燃烧也不能提供能量，不是能源。"
+        }
       ]
     }
   ]

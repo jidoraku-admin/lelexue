@@ -3,6 +3,9 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
+import 'feedback_entry.dart';
 
 import 'core/catalog.dart';
 
@@ -145,6 +148,11 @@ class _Ch04ReflectionObservationPageState
       }),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch04_reflection_observation',
+        kind: FeedbackTargetKind.game,
+        unit: 'u4',
+      ),
       body: body,
     );
   }
