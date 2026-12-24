@@ -136,8 +136,9 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
   final Map<int, int> _groups = {};
   final List<int> _merged = [];
 
-  int get _count =>
-      widget.items.length < widget.groupSize ? widget.items.length : widget.groupSize;
+  int get _count => widget.items.length < widget.groupSize
+      ? widget.items.length
+      : widget.groupSize;
   PlaceValueItem get _item => widget.items[_index];
 
   void _reset() {
@@ -168,7 +169,8 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
   }
 
   Map<int, int> _snapshot() => {
-    for (var i = 0; i < placeValueConfigFor(_item).places; i++) i: _placed[i] ?? 0,
+    for (var i = 0; i < placeValueConfigFor(_item).places; i++)
+      i: _placed[i] ?? 0,
   };
 
   void _check() {
@@ -222,9 +224,16 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
       padding: const EdgeInsets.all(24),
       child: Column(
         children: [
-          Text('第 ${_index + 1} / $_count 题', key: const Key('place-value-progress')),
+          Text(
+            '第 ${_index + 1} / $_count 题',
+            key: const Key('place-value-progress'),
+          ),
           const SizedBox(height: 8),
-          Text(item.prompt, key: const Key('place-value-prompt'), style: const TextStyle(fontSize: 20)),
+          Text(
+            item.prompt,
+            key: const Key('place-value-prompt'),
+            style: const TextStyle(fontSize: 20),
+          ),
           const SizedBox(height: 8),
           Text(
             '${item.multiplicand} × ${item.multiplier}',
@@ -275,7 +284,11 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: LxButton.primary(key: const Key('pv-check'), label: '检查', onPressed: _check),
+                  child: LxButton.primary(
+                    key: const Key('pv-check'),
+                    label: '检查',
+                    onPressed: _check,
+                  ),
                 ),
               ],
             ),
@@ -286,7 +299,10 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
 
   Widget _column(PlaceValueItem item, PlaceValueConfig cfg, int p) {
     final count = _placed[p] ?? 0;
-    final canGroup = cfg.groupPlaces.contains(p) && (_groups[p] ?? 0) < item.multiplier && !_solved;
+    final canGroup =
+        cfg.groupPlaces.contains(p) &&
+        (_groups[p] ?? 0) < item.multiplier &&
+        !_solved;
     return DragTarget<int>(
       onWillAcceptWithDetails: (d) => d.data == p && canGroup,
       onAcceptWithDetails: (d) => _addGroup(p),
@@ -296,7 +312,10 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
           outlineColor: candidate.isNotEmpty ? LxColors.brandAccent : null,
           child: Column(
             children: [
-              Text(placeValueNames[p], style: const TextStyle(fontWeight: FontWeight.bold)),
+              Text(
+                placeValueNames[p],
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
               const SizedBox(height: 6),
               SizedBox(
                 height: 96,
@@ -315,7 +334,8 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
                   key: Key('pv-group-$p'),
                   data: p,
                   enabled: canGroup,
-                  label: '一组 ${item.blocksPerPlace[p]} 块（已摆 ${_groups[p] ?? 0} 组）',
+                  label:
+                      '一组 ${item.blocksPerPlace[p]} 块（已摆 ${_groups[p] ?? 0} 组）',
                   onTap: () => _addGroup(p),
                 ),
               if (count >= 10 && p + 1 < placeValueMaxPlaces && !_solved)
@@ -335,7 +355,8 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
 
   Widget _mergeZone() => DragTarget<String>(
     onWillAcceptWithDetails: (d) => d.data.startsWith(placeValueTenPrefix),
-    onAcceptWithDetails: (d) => _merge(int.parse(d.data.substring(placeValueTenPrefix.length))),
+    onAcceptWithDetails: (d) =>
+        _merge(int.parse(d.data.substring(placeValueTenPrefix.length))),
     builder: (context, candidate, rejected) => LxCard(
       key: const Key('pv-merge-zone'),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
@@ -351,7 +372,9 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
     width: p == 0 ? 12 : 16,
     height: p == 0 ? 12 : 16,
     decoration: BoxDecoration(
-      color: p == 0 ? LxColors.sun : (p == 1 ? LxColors.brandAccent : LxColors.correct),
+      color: p == 0
+          ? LxColors.sun
+          : (p == 1 ? LxColors.brandAccent : LxColors.correct),
       border: Border.all(color: LxColors.tileEdge),
     ),
   );

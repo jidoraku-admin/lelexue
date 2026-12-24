@@ -14,6 +14,9 @@
     "failed": "未通关：需正确率 ≥80% 且不少于 5 题。",
     "back": "返回观测区",
     "tableTime": "时间 t / s",
-    "tableDistance": "路程 s / m"
+    "tableDistance": "路程 s / m",
+    "measureHint": "先动手量一量：点开每一段，看看这段时间里走了多少米，量完才能下判断。",
+    "measureDone": "都量完了：比较每一段的路程，再判断是匀速还是变速。",
+    "measureSeg": "第 {i} 段：走了 {ds} m"
   }
 }

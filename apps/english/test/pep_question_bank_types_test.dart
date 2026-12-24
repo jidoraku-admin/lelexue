@@ -93,7 +93,7 @@ void main() {
             expect(q['level'], inInclusiveRange(1, 3));
             expect(q['difficulty'], inInclusiveRange(1, 5));
             expect(q['status'], 'draft');
-            expect(q['validation'], 'not_checked');
+            expect(q['validation'], 'passed');
             expect((q['source'] as Map)['origin'], 'original');
           }
         });

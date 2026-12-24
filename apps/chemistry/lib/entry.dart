@@ -934,10 +934,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         qs.where((q) => lesson.ownsPoint(q.knowledgePointId)).toList();
 
     // 专用玩法入口（H-4）：由课表数据 entries 声明，按 kind 派发。
+    // C-IN-74：E1–E4 是选择题实验页，改排到本课动手玩法之后，只作巩固。
+    final quizTail = <Widget>[];
     for (final def in lesson.entries) {
       if (def.kind == 'basket2') continue; // 2★ 入口在题组循环里按星级插入
       final w = _entryButton(def);
-      if (w != null) buttons.add(w);
+      if (w == null) continue;
+      (def.kind == 'experiment' ? quizTail : buttons).add(w);
     }
 
     // 清单驱动的选择题题组（0024）：只取本课知识点的题，按 1★ → 2★ → 3★ 排列并依序开放。
@@ -1047,11 +1050,24 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       for (var i = 0; i < preds.length; i++) {
         final e = preds[i];
         final no = preds.length > 1 ? ' ${i + 1}' : '';
+        // C-IN-74：预测后播放真实现象（有场景时），不再只是选择题；缺场景才退回预测页。
         buttons.add(
-          _button(
-            experimentLabel('现象预测$no'),
-            () => PredictionPage(experiment: e),
-            key: Key('chem-lesson-${lesson.id}-play-${i + 1}'),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: _EntryCard(
+              cardKey: Key('chem-lesson-${lesson.id}-play-${i + 1}'),
+              label: displayName(experimentLabel('现象预测$no')),
+              onTap: () async {
+                final scenes = await loadPhenomenonScenes(chemistryBundle);
+                if (!mounted) return;
+                final scene = scenes[e.phenomenonKey];
+                await _open(
+                  () => scene == null
+                      ? PredictionPage(experiment: e)
+                      : PhenomenonPage(experiment: e, scene: scene),
+                );
+              },
+            ),
           ),
         );
       }
@@ -1114,6 +1130,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         );
       }
     }
+
+    buttons.addAll(quizTail);
 
     Widget learnButton(String label, {int? startAt}) => Padding(
       padding: const EdgeInsets.only(bottom: 12),

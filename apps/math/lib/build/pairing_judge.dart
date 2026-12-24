@@ -17,6 +17,7 @@ class PairingItem {
     required this.groupA,
     required this.groupB,
     required this.mode,
+    this.groupC = const [],
     this.hint,
   });
   final String id;
@@ -29,11 +30,21 @@ class PairingItem {
   final PairingMode mode;
   final String? hint;
 
+  /// product 模式下可选的第三组（帽子）；为空就是两组搭配。
+  /// 三组时第二个下标编码为 j * groupC.length + k。
+  final List<String> groupC;
+
+  int get _cSize => groupC.isEmpty ? 1 : groupC.length;
+
+  /// 第二个下标里取出裤子序号、帽子序号。
+  int bottomOf(int code) => code ~/ _cSize;
+  int hatOf(int code) => code % _cSize;
+
   /// 全部合法搭配：product 为 (i, j)，roundRobin 为 i<j 的 (i, j)。
   Set<(int, int)> get allPairs => {
     if (mode == PairingMode.product)
       for (var i = 0; i < groupA.length; i++)
-        for (var j = 0; j < groupB.length; j++) (i, j)
+        for (var j = 0; j < groupB.length * _cSize; j++) (i, j)
     else
       for (var i = 0; i < groupA.length; i++)
         for (var j = i + 1; j < groupA.length; j++) (i, j),
@@ -43,7 +54,7 @@ class PairingItem {
   (int, int)? normalize((int, int) p) {
     if (mode == PairingMode.product) {
       if (p.$1 < 0 || p.$1 >= groupA.length) return null;
-      if (p.$2 < 0 || p.$2 >= groupB.length) return null;
+      if (p.$2 < 0 || p.$2 >= groupB.length * _cSize) return null;
       return p;
     }
     final a = p.$1 < p.$2 ? p.$1 : p.$2;
@@ -134,6 +145,9 @@ List<PairingItem> parsePairingItems(String source) {
     final b = mode == PairingMode.product
         ? _names(e['groupB'], id, 'groupB', 1)
         : const <String>[];
+    final c = mode == PairingMode.product && e['groupC'] != null
+        ? _names(e['groupC'], id, 'groupC', 2)
+        : const <String>[];
     items.add(
       PairingItem(
         id: id,
@@ -141,6 +155,7 @@ List<PairingItem> parsePairingItems(String source) {
         prompt: prompt,
         groupA: a,
         groupB: b,
+        groupC: c,
         mode: mode,
         hint: e['hint'] as String?,
       ),
