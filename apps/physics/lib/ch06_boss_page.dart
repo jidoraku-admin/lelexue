@@ -140,11 +140,11 @@ class _Ch06BossPageState extends State<Ch06BossPage> {
       title: t.text('title', {'unit': _unit.title}),
       phase: 2,
       onClose: () => Navigator.of(context).maybePop(),
-      trailing: LxButton.secondary(
+      trailing: LxIconButton(
         key: const Key('gem-story-open'),
         onPressed: _openStory,
-        label: t.text('story'),
-        expand: false,
+        icon: Icons.auto_stories_rounded,
+        tooltip: t.text('story'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),

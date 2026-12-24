@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 const _files = [
   'assets/pep/g3a/data/math-g3-unit02-sum-pick-items.json',
+  'assets/pep/g3a/data/math-g3-unit03-sum-pick-items.json',
   'assets/pep/g3a/data/math-g3-unit04-sum-pick-items.json',
 ];
 
@@ -27,6 +28,21 @@ void main() {
     for (final f in _files) {
       expect(_load(f), isNotEmpty);
     }
+  });
+
+  test('第 2 单元凑数框选覆盖先乘后加与括号，共 10 关', () {
+    final items = _load(_files.first);
+    expect(items.length, 10);
+    final kps = items.map((i) => i.knowledgePointId).toSet();
+    for (final k in ['k001', 'k002', 'k003', 'k004']) {
+      expect(kps.any((x) => x.endsWith(k)), isTrue, reason: k);
+    }
+  });
+
+  test('第 3 单元凑数框选用单位进率凑 10、100、1000，共 7 关', () {
+    final items = _load(_files[1]);
+    expect(items.length, 7);
+    expect(items.map((i) => i.target).toSet(), {10, 100, 1000});
   });
 
   test('判定：至少两个数、和等于目标；已消的格子不再计', () {
