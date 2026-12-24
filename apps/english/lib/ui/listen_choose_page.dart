@@ -68,9 +68,12 @@ class _ListenChoosePageState extends State<ListenChoosePage> {
       return const Center(child: Text('暂无听选题'));
     }
     if (_current >= widget.questions.length) {
-      return Center(
+      return SettlementPanel(
         key: const Key('lcp-done'),
-        child: Text('完成！得分 $_score / ${widget.questions.length}'),
+        firstTryCorrect: _score,
+        total: widget.questions.length,
+        nextLabel: '返回',
+        onNext: () => Navigator.of(context).maybePop(),
       );
     }
     final q = _q;
