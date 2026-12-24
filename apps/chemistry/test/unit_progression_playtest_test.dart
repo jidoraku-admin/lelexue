@@ -46,6 +46,8 @@ Future<int> _playAllCorrect(WidgetTester tester, String set) async {
   final answers = _answers(set);
   var n = 0;
   for (var i = 0; i < 20; i++) {
+    // 结算页「学到了什么」会列出题干，到结算页就收手。
+    if (find.byKey(const Key('guide-cleared')).evaluate().isNotEmpty) break;
     final prompt = answers.keys.firstWhere(
       (p) => find.text(p).evaluate().isNotEmpty,
       orElse: () => '',
@@ -68,6 +70,8 @@ Future<int> _playAllCorrect(WidgetTester tester, String set) async {
     }
     await tester.pump();
   }
+  await tester.ensureVisible(find.text('返回'));
+  await tester.pump();
   await tester.tap(find.text('返回'));
   await tester.pumpAndSettle();
   return n;
