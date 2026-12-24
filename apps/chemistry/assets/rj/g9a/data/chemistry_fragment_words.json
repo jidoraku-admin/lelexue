@@ -83,6 +83,20 @@
         {"id": "name-co2-u7", "prompt": "CO₂ 的名称", "answer": ["二", "氧", "化", "碳"], "learn": "甲烷燃烧还生成二氧化碳 CO₂。"}
       ],
       "extraFragments": ["₃"]
+    },
+    {
+      "id": "fw-u05-k008",
+      "knowledgePointId": "chemistry.g9.v1.u05.k008",
+      "level": 1,
+      "title": "碎片拼词：碳酸钙高温分解（化学式与物质名）",
+      "explain": "高温煅烧碳酸钙，生成氧化钙和二氧化碳；据质量守恒，100 份碳酸钙生成 56 份氧化钙时，同时生成 44 份二氧化碳。",
+      "targets": [
+        {"id": "caco3-u5", "prompt": "碳酸钙的化学式", "answer": ["Ca", "C", "O", "₃"], "learn": "碳酸钙的化学式是 CaCO₃，高温下分解。"},
+        {"id": "cao", "prompt": "氧化钙的化学式", "answer": ["Ca", "O"], "learn": "氧化钙的化学式是 CaO，是碳酸钙高温分解的固体产物。"},
+        {"id": "name-cao", "prompt": "CaO 的名称", "answer": ["氧", "化", "钙"], "learn": "CaO 读作氧化钙。"},
+        {"id": "name-co2-u5", "prompt": "CO₂ 的名称", "answer": ["二", "氧", "化", "碳"], "learn": "碳酸钙高温分解还生成二氧化碳 CO₂。"}
+      ],
+      "extraFragments": ["₂"]
     }
   ]
 }
