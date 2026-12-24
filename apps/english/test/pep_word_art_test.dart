@@ -30,7 +30,7 @@ const _words = [
   'pet', 'animal', 'nest', 'sing', 'play', 'dig', //
   'fruit', //
   'friend', 'dad', //
-  'stand_up', 'sit_down', 'mum', 'miss', 'mr', 'make', //
+  'sit_down', 'mum', 'miss', 'mr', 'make', //
   'cute', //
   'hello', 'good_morning', 'happy_birthday', //
   'thank_you', 'look', 'yes', 'no', //
