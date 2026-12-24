@@ -5,6 +5,7 @@
     "conceptK2": "看讲解动画",
     "conceptK4": "看速度",
     "conceptK6": "看斜面测速",
+    "conceptClose": "关闭",
     "progress": "第 {n} / {total} 题",
     "answerLabel": "答案（数值 + 单位）",
     "answerHint": "例如 0.30 m/s",
