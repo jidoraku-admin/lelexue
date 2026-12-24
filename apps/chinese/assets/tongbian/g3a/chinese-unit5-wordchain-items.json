@@ -20,11 +20,11 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「捕」。起始词语「捕鱼」，哪些词语可以接上？"
+        "text": "接龙字是「翠」。起始词语「翠鸟」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "捕捉"
+          "text": "翠绿"
         },
         {
           "text": "羽毛"
@@ -46,23 +46,23 @@
         "lesson": 14,
         "chain": {
           "rule": "same-key",
-          "startWord": "捕鱼",
-          "startKey": "捕",
+          "startWord": "翠鸟",
+          "startKey": "翠",
           "keys": [
-            "捕",
+            "翠",
             "羽",
             "静",
-            "亲"
+            "母"
           ]
         },
-        "hint": "看看哪些词语里也有「捕」字。"
+        "hint": "看看哪些词语里也有「翠」字。"
       },
       "explanation": {
-        "text": "「捕捉」含有「捕」字，可以接在「捕鱼」后面。"
+        "text": "「翠绿」含有「翠」字，可以接在「翠鸟」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 5 单元 第 14 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册第 5 单元 第 14 课词语表词语（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -208,14 +208,11 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「盛」。起始词语「盛开」，哪些词语可以接上？"
+        "text": "接龙字是「开」。起始词语「盛开」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "盛大"
-        },
-        {
-          "text": "茂盛"
+          "text": "张开"
         },
         {
           "text": "蒲公英"
@@ -230,8 +227,7 @@
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
-          1
+          0
         ]
       },
       "params": {
@@ -239,23 +235,22 @@
         "chain": {
           "rule": "same-key",
           "startWord": "盛开",
-          "startKey": "盛",
+          "startKey": "开",
           "keys": [
-            "盛",
-            "盛",
+            "开",
             "蒲",
             "草",
             "钓"
           ]
         },
-        "hint": "看看哪些词语里也有「盛」字。"
+        "hint": "看看哪些词语里也有「开」字。"
       },
       "explanation": {
-        "text": "「盛大」「茂盛」都含有「盛」字，可以接在「盛开」后面。"
+        "text": "「张开」含有「开」字，可以接在「盛开」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 5 单元 第 15 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册第 5 单元 第 15 课词语表词语（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
