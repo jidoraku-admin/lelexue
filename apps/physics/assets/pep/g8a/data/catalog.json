@@ -155,6 +155,13 @@
         },
         {
           "type": "page",
+          "page": "t1_pitch_console",
+          "lesson": 2,
+          "label": "声音调音台：音调与响度（练）",
+          "key": "entry-ch02-pitch-console-l2"
+        },
+        {
+          "type": "page",
           "page": "ch02_workshop_soundproof",
           "lesson": 5,
           "label": "第二章 工坊：隔音房间模型"
