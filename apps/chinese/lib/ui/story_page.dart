@@ -2,12 +2,14 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import 'package:shared/widgets/widgets.dart'
     show LessonScaffold, LxButton, LxColors;
 
 import '../data/asset_paths.dart';
 import '../data/story_loader.dart';
+import '../feedback_entry.dart';
 
 /// 剧情配音播放（CH-03-f）：播放失败（无插件、静音、文件缺失）一律静默。
 class StoryVoice {
@@ -121,6 +123,10 @@ class _StoryPageState extends State<StoryPage> {
     return LessonScaffold(
       subject: 'chinese',
       title: widget.title ?? '第 ${widget.chapter.chapter} 章 · 剧情',
+      report: chineseReportButton(
+        targetId: 'story',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: _index + 1,
       total: lines.length,
