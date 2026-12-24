@@ -130,7 +130,7 @@ void main() {
         home: LessonStepsPage(
           lesson: lesson,
           catalog: catalog!,
-          openStep: (a, b, c) {},
+          openStep: (a, b, c, d) {},
         ),
       ),
     );
