@@ -39,6 +39,8 @@ class _RecognizePageState extends State<RecognizePage> {
   Timer? _timer;
   bool _locked = false;
   int? _reveal;
+  int? _chosen;
+  bool? _lastOk;
   bool _glow = false;
 
   @override
@@ -55,6 +57,8 @@ class _RecognizePageState extends State<RecognizePage> {
     setState(() {
       _locked = true;
       _reveal = _round.lastRevealIndex;
+      _chosen = index;
+      _lastOk = ok;
       _glow = ok;
     });
     final ms = ok ? RecognizeRound.correctGlowMs : RecognizeRound.wrongRevealMs;
@@ -66,6 +70,8 @@ class _RecognizePageState extends State<RecognizePage> {
     setState(() {
       _locked = false;
       _reveal = null;
+      _chosen = null;
+      _lastOk = null;
       _glow = false;
     });
     if (_round.finished) {
@@ -120,7 +126,23 @@ class _RecognizePageState extends State<RecognizePage> {
         ),
         const SizedBox(height: 16),
         _picture(q),
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
+        Text(q.stem, key: const Key('rec-meaning')),
+        SizedBox(
+          height: 32,
+          child: _lastOk == null
+              ? null
+              : Text(
+                  _lastOk! ? '答对了！' : '答错了，正确答案是 ${q.options[q.answerIndex]}',
+                  key: const Key('rec-feedback'),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: _lastOk!
+                        ? const Color(0xFF2E7D32)
+                        : const Color(0xFFC62828),
+                  ),
+                ),
+        ),
         for (var i = 0; i < q.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(top: 8),
@@ -128,7 +150,9 @@ class _RecognizePageState extends State<RecognizePage> {
               key: Key('rec-option-$i'),
               subject: 'english',
               label: q.options[i],
-              state: i == _reveal ? ChoiceState.correct : ChoiceState.normal,
+              state: (i == _reveal || (_lastOk == true && i == _chosen))
+                  ? ChoiceState.correct
+                  : (i == _chosen ? ChoiceState.selected : ChoiceState.normal),
               onTap: _locked ? null : () => _choose(i),
             ),
           ),
