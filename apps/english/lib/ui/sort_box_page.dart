@@ -10,6 +10,7 @@ import '../data/speech_player.dart';
 import '../domain/sort_box_adapter.dart';
 import '../domain/sort_box_round.dart';
 import 'english_settlement.dart';
+import 'finger_hint.dart';
 import 'lx_loading_view.dart';
 import 'word_icon.dart';
 
@@ -205,29 +206,32 @@ class _SortBoxPageState extends State<SortBoxPage> {
       children: [
         SizedBox(
           height: 80,
-          child: OutlinedButton(
-            key: ValueKey('sort-box-item-$top'),
-            style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.all(2),
-              backgroundColor: Colors.white,
-              foregroundColor: const Color(0xFF1A1A1A),
-              side: BorderSide(
-                width: hinted ? 3 : 1,
-                color: hinted ? Colors.orange : Colors.blue,
-              ),
-            ),
-            onPressed: pickable.contains(top) ? () => _tap(top) : null,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                wordPicture(it.label, size: 32),
-                Text(
-                  it.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 13),
+          child: FingerHint(
+            show: hinted || (r.done.isEmpty && r.bounces == 0 && r.hint == top),
+            child: OutlinedButton(
+              key: ValueKey('sort-box-item-$top'),
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.all(2),
+                backgroundColor: Colors.white,
+                foregroundColor: const Color(0xFF1A1A1A),
+                side: BorderSide(
+                  width: hinted ? 3 : 1,
+                  color: hinted ? Colors.orange : Colors.blue,
                 ),
-              ],
+              ),
+              onPressed: pickable.contains(top) ? () => _tap(top) : null,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  wordPicture(it.label, size: 32),
+                  Text(
+                    it.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 13),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
