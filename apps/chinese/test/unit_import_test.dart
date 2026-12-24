@@ -180,12 +180,25 @@ void _checkUnit(String volumeDir, int n) {
       // 决定 0089：接龙字可取本课词语表内词（含课后读读记记词）的共字。
       final lesson = (q['params'] as Map)['lesson'];
       final table = wordListByLesson[lesson] ?? const <String>{};
+      // 决定 0090：来源层级依次为本课生字/本课词语表 → 同单元词语表 → 本册全部词语表。
+      final key = p['startKey'] as String;
+      final unitTable = {
+        for (final l in lessonChars.keys) ...?wordListByLesson[l],
+      };
+      final volTable = wordListByLesson.values.expand((s) => s).toSet();
+      int hit(Set<String> t) => t.where((w) => w.contains(key)).length;
       expect(
-        lessonChars[lesson]!.contains(p['startKey']) ||
-            table.where((w) => w.contains(p['startKey'] as String)).length >= 2,
+        lessonChars[lesson]!.contains(key) ||
+            hit(table) >= 2 ||
+            hit(unitTable) >= 2 ||
+            hit(volTable) >= 2,
         isTrue,
         reason: id,
       );
+      // 全部词语须在本册词语表内（决定 0090）。
+      for (final w in [p['startWord'] as String, ...words]) {
+        expect(volTable, contains(w), reason: '$id $w');
+      }
     }
   });
 }

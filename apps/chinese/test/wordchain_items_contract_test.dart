@@ -34,6 +34,17 @@ void main() {
       },
   };
 
+  final volWords =
+      ((jsonDecode(
+                File(
+                  '$testDocsDataDir/chinese-$defaultChineseVolume-word-list.json',
+                ).readAsStringSync(),
+              ) as Map<String, dynamic>)['lessons']
+              as Map<String, dynamic>)
+          .values
+          .expand((l) => (l as List).cast<String>())
+          .toSet();
+
   test('每道题通过契约 v1 校验（V1–V10），状态为 draft，id 与知识点唯一', () {
     expect(items, isNotEmpty);
     for (final q in items) {
@@ -84,12 +95,18 @@ void main() {
     }
   });
 
-  test('接龙字为所标课次的生字，解析非空且为原创（0003、0016）', () {
+  test('接龙字为本课生字或词语表共字，解析非空且为原创（0003、0016）', () {
     for (final q in items) {
       final id = q['id'] as String;
       final params = q['params'] as Map<String, dynamic>;
       final key = (params['chain'] as Map)['startKey'] as String;
-      expect(lessonChars[params['lesson']], contains(key), reason: id);
+      // 决定 0089、0090：接龙字是本课生字，或词语表内至少两个词的共字。
+      expect(
+        lessonChars[params['lesson']]!.contains(key) ||
+            volWords.where((w) => w.contains(key)).length >= 2,
+        isTrue,
+        reason: id,
+      );
       expect((q['stem'] as Map)['text'], contains(key), reason: id);
       expect((q['explanation'] as Map)['text'], isNotEmpty, reason: id);
       expect((q['source'] as Map)['origin'], 'original', reason: id);

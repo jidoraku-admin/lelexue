@@ -146,29 +146,25 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「药」。起始词语「药店」，哪些词语可以接上？"
+        "text": "接龙字是「景」。起始词语「风景」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "药水"
-        },
-        {
-          "text": "中药"
-        },
-        {
-          "text": "山谷"
+          "text": "东北"
         },
         {
           "text": "景色"
         },
         {
-          "text": "宝库"
+          "text": "密密层层"
+        },
+        {
+          "text": "严严实实"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -176,24 +172,23 @@
         "lesson": 18,
         "chain": {
           "rule": "same-key",
-          "startWord": "药店",
-          "startKey": "药",
+          "startWord": "风景",
+          "startKey": "景",
           "keys": [
-            "药",
-            "药",
-            "山",
+            "东",
             "景",
-            "宝"
+            "密",
+            "严"
           ]
         },
-        "hint": "看看哪些词语里也有「药」字。"
+        "hint": "看看哪些词语里也有「景」字。"
       },
       "explanation": {
-        "text": "「药水」「中药」都含有「药」字，可以接在「药店」后面。"
+        "text": "「景色」都含有「景」字，可以接在「风景」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 6 单元 第 18 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -212,29 +207,25 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「议」。起始词语「议论」，哪些词语可以接上？"
+        "text": "接龙字是「交」。起始词语「交错」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "会议"
+          "text": "风景"
         },
         {
-          "text": "建议"
+          "text": "交界"
         },
         {
-          "text": "政府"
+          "text": "优美"
         },
         {
-          "text": "澳门"
-        },
-        {
-          "text": "贸易"
+          "text": "物产"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -242,24 +233,23 @@
         "lesson": 19,
         "chain": {
           "rule": "same-key",
-          "startWord": "议论",
-          "startKey": "议",
+          "startWord": "交错",
+          "startKey": "交",
           "keys": [
-            "议",
-            "议",
-            "政",
-            "澳",
-            "贸"
+            "风",
+            "交",
+            "优",
+            "物"
           ]
         },
-        "hint": "看看哪些词语里也有「议」字。"
+        "hint": "看看哪些词语里也有「交」字。"
       },
       "explanation": {
-        "text": "「会议」「建议」都含有「议」字，可以接在「议论」后面。"
+        "text": "「交界」都含有「交」字，可以接在「交错」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 6 单元 第 19 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,

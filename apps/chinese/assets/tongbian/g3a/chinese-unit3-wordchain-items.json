@@ -20,29 +20,25 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「婚」。起始词语「婚礼」，哪些词语可以接上？"
+        "text": "接龙字是「心」。起始词语「安心」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "婚事"
+          "text": "门板"
         },
         {
-          "text": "结婚"
+          "text": "恒心"
         },
         {
-          "text": "途中"
+          "text": "准备"
         },
         {
-          "text": "倍数"
-        },
-        {
-          "text": "汪汪"
+          "text": "旁边"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -50,24 +46,23 @@
         "lesson": 9,
         "chain": {
           "rule": "same-key",
-          "startWord": "婚礼",
-          "startKey": "婚",
+          "startWord": "安心",
+          "startKey": "心",
           "keys": [
-            "婚",
-            "婚",
-            "途",
-            "倍",
-            "汪"
+            "门",
+            "心",
+            "准",
+            "旁"
           ]
         },
-        "hint": "看看哪些词语里也有「婚」字。"
+        "hint": "看看哪些词语里也有「心」字。"
       },
       "explanation": {
-        "text": "「婚事」「结婚」都含有「婚」字，可以接在「婚礼」后面。"
+        "text": "「恒心」都含有「心」字，可以接在「安心」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 3 单元 第 9 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -86,29 +81,25 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「途」。起始词语「旅途」，哪些词语可以接上？"
+        "text": "接龙字是「意」。起始词语「注意」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "途中"
+          "text": "门板"
         },
         {
-          "text": "用途"
+          "text": "意思"
         },
         {
-          "text": "婚礼"
+          "text": "准备"
         },
         {
-          "text": "历史"
-        },
-        {
-          "text": "坚持"
+          "text": "旁边"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -116,24 +107,23 @@
         "lesson": 9,
         "chain": {
           "rule": "same-key",
-          "startWord": "旅途",
-          "startKey": "途",
+          "startWord": "注意",
+          "startKey": "意",
           "keys": [
-            "途",
-            "途",
-            "婚",
-            "史",
-            "持"
+            "门",
+            "意",
+            "准",
+            "旁"
           ]
         },
-        "hint": "看看哪些词语里也有「途」字。"
+        "hint": "看看哪些词语里也有「意」字。"
       },
       "explanation": {
-        "text": "「途中」「用途」都含有「途」字，可以接在「旅途」后面。"
+        "text": "「意思」都含有「意」字，可以接在「注意」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 3 单元 第 9 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -152,29 +142,25 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「持」。起始词语「坚持」，哪些词语可以接上？"
+        "text": "接龙字是「海」。起始词语「海滨」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "持续"
+          "text": "门板"
         },
         {
-          "text": "支持"
+          "text": "出海"
         },
         {
-          "text": "讨厌"
+          "text": "准备"
         },
         {
-          "text": "委屈"
-        },
-        {
-          "text": "访问"
+          "text": "旁边"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -182,24 +168,23 @@
         "lesson": 9,
         "chain": {
           "rule": "same-key",
-          "startWord": "坚持",
-          "startKey": "持",
+          "startWord": "海滨",
+          "startKey": "海",
           "keys": [
-            "持",
-            "持",
-            "讨",
-            "屈",
-            "访"
+            "门",
+            "海",
+            "准",
+            "旁"
           ]
         },
-        "hint": "看看哪些词语里也有「持」字。"
+        "hint": "看看哪些词语里也有「海」字。"
       },
       "explanation": {
-        "text": "「持续」「支持」都含有「持」字，可以接在「坚持」后面。"
+        "text": "「出海」都含有「海」字，可以接在「海滨」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 3 单元 第 9 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -279,29 +264,25 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「讨」。起始词语「讨论」，哪些词语可以接上？"
+        "text": "接龙字是「意」。起始词语「意思」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "讨厌"
+          "text": "门板"
         },
         {
-          "text": "探讨"
+          "text": "注意"
         },
         {
-          "text": "访问"
+          "text": "准备"
         },
         {
-          "text": "委屈"
-        },
-        {
-          "text": "疯狂"
+          "text": "旁边"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -309,24 +290,23 @@
         "lesson": 10,
         "chain": {
           "rule": "same-key",
-          "startWord": "讨论",
-          "startKey": "讨",
+          "startWord": "意思",
+          "startKey": "意",
           "keys": [
-            "讨",
-            "讨",
-            "访",
-            "委",
-            "疯"
+            "门",
+            "意",
+            "准",
+            "旁"
           ]
         },
-        "hint": "看看哪些词语里也有「讨」字。"
+        "hint": "看看哪些词语里也有「意」字。"
       },
       "explanation": {
-        "text": "「讨厌」「探讨」都含有「讨」字，可以接在「讨论」后面。"
+        "text": "「注意」都含有「意」字，可以接在「意思」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 3 单元 第 10 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,

@@ -20,29 +20,25 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「持」。起始词语「坚持」，哪些词语可以接上？"
+        "text": "接龙字是「难」。起始词语「难得」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "支持"
+          "text": "生物"
         },
         {
-          "text": "持久"
+          "text": "难度"
         },
         {
-          "text": "登山"
+          "text": "从事"
         },
         {
-          "text": "跌倒"
-        },
-        {
-          "text": "弃权"
+          "text": "成就"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -50,24 +46,23 @@
         "lesson": 23,
         "chain": {
           "rule": "same-key",
-          "startWord": "坚持",
-          "startKey": "持",
+          "startWord": "难得",
+          "startKey": "难",
           "keys": [
-            "持",
-            "持",
-            "登",
-            "跌",
-            "弃"
+            "生",
+            "难",
+            "从",
+            "成"
           ]
         },
-        "hint": "看看哪些词语里也有「持」字。"
+        "hint": "看看哪些词语里也有「难」字。"
       },
       "explanation": {
-        "text": "「支持」「持久」都含有「持」字，可以接在「坚持」后面。"
+        "text": "「难度」都含有「难」字，可以接在「难得」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 8 单元 第 23 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -151,29 +146,25 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「抗」。起始词语「对抗」，哪些词语可以接上？"
+        "text": "接龙字是「生」。起始词语「生物」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "抵抗"
+          "text": "从事"
         },
         {
-          "text": "抗旱"
+          "text": "医生"
         },
         {
-          "text": "瓷器"
+          "text": "成就"
         },
         {
-          "text": "锅盖"
-        },
-        {
-          "text": "灶台"
+          "text": "学期"
         }
       ],
       "answer": {
         "kind": "multi",
         "indexes": [
-          0,
           1
         ]
       },
@@ -181,24 +172,23 @@
         "lesson": 26,
         "chain": {
           "rule": "same-key",
-          "startWord": "对抗",
-          "startKey": "抗",
+          "startWord": "生物",
+          "startKey": "生",
           "keys": [
-            "抗",
-            "抗",
-            "瓷",
-            "锅",
-            "灶"
+            "从",
+            "生",
+            "成",
+            "学"
           ]
         },
-        "hint": "看看哪些词语里也有「抗」字。"
+        "hint": "看看哪些词语里也有「生」字。"
       },
       "explanation": {
-        "text": "「抵抗」「抗旱」都含有「抗」字，可以接在「对抗」后面。"
+        "text": "「医生」都含有「生」字，可以接在「生物」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 8 单元 第 26 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,

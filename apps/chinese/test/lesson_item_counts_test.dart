@@ -240,15 +240,23 @@ void main() {
     });
   });
 
-  test('接龙题的接龙字是所标课次的生字，或本课词语表内词的共字（决定 0089）', () {
+  test('接龙题的接龙字是所标课次的生字，或词语表内词的共字（决定 0089、0090）', () {
     for (var u = 1; u <= 8; u++) {
       for (final q in _list(chains[u]!['items'])) {
         final p = q['params'] as Map<String, dynamic>;
         final key = (p['chain'] as Map)['startKey'] as String;
         final table = wordTable[p['lesson']] ?? const <String>{};
-        final sharedByTableWords = table.where((w) => w.contains(key)).length >= 2;
+        // 决定 0090：来源层级依次为本课 → 同单元 → 本册词语表（取到即止）。
+        final unitTable = {
+          for (final l in unitLessons[u]!) ...?wordTable[l],
+        };
+        final volTable = wordTable.values.expand((s) => s).toSet();
+        int hit(Set<String> t) => t.where((w) => w.contains(key)).length;
         expect(
-          lessonChars[p['lesson']]!.contains(key) || sharedByTableWords,
+          lessonChars[p['lesson']]!.contains(key) ||
+              hit(table) >= 2 ||
+              hit(unitTable) >= 2 ||
+              hit(volTable) >= 2,
           isTrue,
           reason: q['id'] as String,
         );
