@@ -191,6 +191,29 @@ void main() {
         expect(judgeNet(it, eq).correct, isTrue);
       }
     });
+    test('MA-102：左右互换、前后互换（形状相同）都判对', () {
+      final it = _foldable();
+      Map<String, String> swapped(Map<String, String> m) => {
+        for (final e in it.faces.entries) e.key: m[e.value] ?? e.value,
+      };
+      String shapeAt(String f) => it.pieces
+          .firstWhere(
+            (p) => p.id == it.faces.keys.firstWhere((k) => it.faces[k] == f),
+          )
+          .shape;
+      if (shapeAt('left') == shapeAt('right')) {
+        expect(
+          judgeNet(it, swapped({'left': 'right', 'right': 'left'})).correct,
+          isTrue,
+        );
+      }
+      if (shapeAt('front') == shapeAt('back')) {
+        expect(
+          judgeNet(it, swapped({'front': 'back', 'back': 'front'})).correct,
+          isTrue,
+        );
+      }
+    });
     test('互换相邻面的两片判错', () {
       final it = _foldable();
       final keys = it.faces.keys.where((k) => k != it.fixedPiece).toList();
