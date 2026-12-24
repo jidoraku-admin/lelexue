@@ -1995,28 +1995,28 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "灯灯：为了表示光的传播路径和方向，我们画一条带箭头的直线，它叫什么？"
+    "text": "灯灯：关于用「光线」表示光的传播，下列说法错误的是？"
    },
    "options": [
     {
-     "text": "光斑"
+     "text": "光线是带箭头的直线"
     },
     {
-     "text": "光线"
+     "text": "箭头表示光传播的方向"
     },
     {
-     "text": "光束"
+     "text": "光线是真实存在的一条细线"
     },
     {
-     "text": "光源"
+     "text": "光线表示光传播的路径"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 1
+    "index": 2
    },
    "explanation": {
-    "text": "用带箭头的直线表示光传播的路径和方向，这条线叫光线。"
+    "text": "光线是为了描述光的传播路径和方向而画出的理想模型，并不是真实存在的细线，所以「真实存在」的说法错误。"
    },
    "source": {
     "origin": "original",
@@ -2040,28 +2040,28 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "灯灯：用一个小孔让烛焰在光屏上成像，像的特点是什么？"
+    "text": "灯灯：小孔成像时，烛焰和小孔的位置不动，把光屏向远离小孔的方向移动，光屏上的像大小怎样变化？"
    },
    "options": [
     {
-     "text": "倒立的虚像"
+     "text": "变大"
     },
     {
-     "text": "正立的虚像"
+     "text": "变小"
     },
     {
-     "text": "倒立的实像"
+     "text": "不变"
     },
     {
-     "text": "正立的实像"
+     "text": "消失"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 2
+    "index": 0
    },
    "explanation": {
-    "text": "小孔成像是光沿直线传播形成的，像是倒立的，能在光屏上承接。"
+    "text": "光沿直线传播，光屏离小孔越远，光线在屏上扩得越开，像就越大。"
    },
    "source": {
     "origin": "original",
@@ -2085,20 +2085,20 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "灯灯：夜里没开灯，我们看不见屋里的书桌，是因为什么？"
+    "text": "灯灯：白天开着窗能看见书桌，夜里关灯就看不见了。对比两种情况，说明我们看见不发光的物体需要什么？"
    },
    "options": [
     {
-     "text": "桌子不反射光"
+     "text": "物体自己要发光"
     },
     {
-     "text": "桌子把光全部吸收了"
+     "text": "眼睛先向物体发出光"
     },
     {
-     "text": "眼睛不能发光"
+     "text": "物体要离眼睛更近"
     },
     {
-     "text": "没有光射到桌面再反射进入眼睛"
+     "text": "有光射到物体上，反射的光进入眼睛"
     }
    ],
    "answer": {
@@ -2106,7 +2106,7 @@
     "index": 3
    },
    "explanation": {
-    "text": "看见物体要有光进入眼睛；没有光，也就没有反射光。"
+    "text": "书桌自己不发光，白天有光射到桌面并反射进入眼睛才看得见；夜里没有光，也就看不见。"
    },
    "source": {
     "origin": "original",
@@ -2130,28 +2130,28 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "灯灯：一束光垂直射向玻璃表面进入玻璃，光的传播方向怎样？"
+    "text": "灯灯：光从水中垂直射向水面、进入空气，折射角是多少？"
    },
    "options": [
     {
-     "text": "不改变"
+     "text": "30°"
     },
     {
-     "text": "偏向法线"
+     "text": "0°"
     },
     {
-     "text": "偏离法线"
+     "text": "45°"
     },
     {
-     "text": "被反射回去"
+     "text": "90°"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 0
+    "index": 1
    },
    "explanation": {
-    "text": "光垂直射到界面上时，传播方向不变，折射角等于 0°。"
+    "text": "光垂直射到界面上时传播方向不变，入射角为 0°，折射角也是 0°。"
    },
    "source": {
     "origin": "original",
@@ -2246,6 +2246,51 @@
    "source": {
     "origin": "original",
     "reference": "人教版八年级上册第四章第 4 节 4.4.5（概括，不入库原文）。PH-IN-61 补题；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i927",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：一束光垂直射向水面，这时入射角是多少？"
+   },
+   "options": [
+    {
+     "text": "90°"
+    },
+    {
+     "text": "45°"
+    },
+    {
+     "text": "0°"
+    },
+    {
+     "text": "30°"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "入射角是入射光线与法线的夹角；光垂直射向界面时，光线与法线重合，入射角为 0°。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第 4 节 4.4.4（p.104）（概括，不入库原文）。PH-IN-70 补题；上线前须教研抽查。",
     "generator": "manual"
    },
    "version": 1,
