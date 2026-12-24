@@ -921,6 +921,27 @@
         { "id": "elem", "label": "都由碳、氧两种元素组成", "bottle": "same", "why": "一氧化碳（CO）和二氧化碳（CO₂）都只含碳、氧两种元素。" },
         { "id": "oxide", "label": "都属于氧化物", "bottle": "same", "why": "两者都由两种元素组成且其中一种是氧元素，所以都是氧化物。" }
       ]
+    },
+    {
+      "id": "ps-u07-k001",
+      "knowledgePointId": "chemistry.g9.v1.u07.k001",
+      "level": 1,
+      "title": "倒水分类：灭火方法对应的原理",
+      "explain": "燃烧要同时满足三个条件：有可燃物、与氧气接触、温度达到着火点。灭火只要破坏其中任何一个条件就行。",
+      "bottles": [
+        { "id": "rm", "name": "移走可燃物" },
+        { "id": "iso", "name": "隔绝氧气" },
+        { "id": "cool", "name": "降温到着火点以下" }
+      ],
+      "items": [
+        { "id": "gas", "label": "关闭燃气阀门", "bottle": "rm", "why": "切断燃气来源，可燃物没有了，火就灭了。" },
+        { "id": "belt", "label": "森林着火时开辟隔离带", "bottle": "rm", "why": "把可燃的树木移开，火势无法蔓延。" },
+        { "id": "lid", "label": "用锅盖盖灭锅中着火的油", "bottle": "iso", "why": "锅盖隔绝空气，油得不到氧气就熄灭。" },
+        { "id": "sand", "label": "用沙土盖灭火焰", "bottle": "iso", "why": "沙土覆盖可燃物，隔绝了氧气。" },
+        { "id": "cup", "label": "用烧杯罩住燃着的蜡烛", "bottle": "iso", "why": "罩住后氧气耗尽，蜡烛熄灭。" },
+        { "id": "water", "label": "用水浇灭木柴火", "bottle": "cool", "why": "水蒸发吸热，使温度降到木柴着火点以下。" },
+        { "id": "blow", "label": "吹灭蜡烛", "bottle": "cool", "why": "气流带走热量，使温度降到蜡的着火点以下。" }
+      ]
     }
   ]
 }
