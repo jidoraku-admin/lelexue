@@ -19,6 +19,9 @@ import 'package:shared/widgets/widgets.dart'
 import '../domain/match_session.dart';
 import '../domain/streak.dart';
 import 'learn_page.dart';
+import '../feedback_entry.dart';
+
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 class MatchPage extends StatefulWidget {
   const MatchPage({
@@ -137,6 +140,10 @@ class _MatchPageState extends State<MatchPage> {
     return LessonScaffold(
       subject: 'chinese',
       title: '字义与词义 · 字音配对',
+      report: chineseReportButton(
+        targetId: 'match',
+        kind: FeedbackTargetKind.game,
+      ),
       phase: 1,
       step: _session.matchedCount,
       total: left.length,

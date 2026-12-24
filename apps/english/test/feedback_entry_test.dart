@@ -2,6 +2,7 @@ import 'package:flutter/services.dart' show CachingAssetBundle, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/feedback_entry.dart';
 import 'package:lelexue_english/ui/dialogue_branch_page.dart';
+import 'package:lelexue_english/ui/knowledge_album_page.dart';
 import 'package:lelexue_english/ui/match_clear_page.dart';
 import 'package:lelexue_english/ui/recognize_game_page.dart';
 import 'package:lelexue_english/ui/story_intro_page.dart';
@@ -69,6 +70,25 @@ void main() {
     }
     expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
     expect(option, findsOneWidget);
+  });
+
+  testWidgets('知识卡册页顶栏有入口', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: KnowledgeAlbumPage(
+          unitTitle: 'Unit 1',
+          cards: [
+            KnowledgeCard(
+              lessonNumber: 1,
+              keyPoints: ['hello'],
+              learned: true,
+            ),
+          ],
+        ),
+      ),
+    );
+    expect(find.byKey(const Key('feedbackButton')), findsOneWidget);
+    expect(find.byKey(const Key('album-count')), findsOneWidget);
   });
 
   test('本科模板：发音与拼写', () {

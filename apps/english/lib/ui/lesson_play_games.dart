@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'crossword_page.dart';
 import 'dialogue_play_page.dart';
 import 'exam_hall_page.dart';
 import 'fish_food_page.dart';
@@ -30,6 +31,7 @@ final Map<String, LessonPlayGame> lessonPlayGames = {
     '碎片拼词',
     (p) => FragmentWordPage(assetPath: p),
   ),
+  'crossword': LessonPlayGame('交叉填字', (p) => CrosswordPage(assetPath: p)),
   'sort_basket': LessonPlayGame('分拣篮', (p) => GuessSortPage(assetPath: p)),
   'sentence_blocks': LessonPlayGame(
     '句子积木',

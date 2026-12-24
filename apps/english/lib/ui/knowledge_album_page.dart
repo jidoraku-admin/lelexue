@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../feedback_entry.dart';
+
 /// 知识卡册里的一张卡：一课一张，学完本课才点亮（设计 §3，EN-T-244）。
 class KnowledgeCard {
   const KnowledgeCard({
@@ -37,7 +39,10 @@ class KnowledgeAlbumPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text('$unitTitle 知识卡册')),
+      appBar: AppBar(
+        title: Text('$unitTitle 知识卡册'),
+        actions: [englishReportButton(gameId: 'knowledge_album')],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

@@ -81,7 +81,10 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey<String>('learn-1')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey<String>('step-1-word')));
+    final step = find.byKey(const ValueKey<String>('step-1-word'));
+    await tester.ensureVisible(step);
+    await tester.pump();
+    await tester.tap(step);
     await tester.pumpAndSettle();
     // EN-T-322：从头学先出讲解页，点「学会了」再进分屏学习。
     await tester.tap(find.text('学会了'));
