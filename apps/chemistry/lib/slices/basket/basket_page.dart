@@ -3,6 +3,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/basket_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../chem_settlement.dart';
 import '../report_entry.dart';
 
 /// C-R1 分类篮：把物品卡放进篮子（拖过去，或先点卡再点篮子）。
@@ -23,6 +24,7 @@ class _BasketPageState extends State<BasketPage> {
   late bool _ready;
   final Map<String, String> _placed = {}; // 已放对：物品 → 篮子
   final Set<String> _scored = {}; // 已计过作答的物品
+  final Set<String> _firstTry = {}; // 首次放置就放对的物品
   String? _selected;
   String? _hint;
   String? _lastReason;
@@ -43,6 +45,7 @@ class _BasketPageState extends State<BasketPage> {
     final item = q.items.firstWhere((i) => i.id == itemId);
     final ok = judgeBasket(q, {itemId: basketId}).allCorrect;
     if (_scored.add(itemId)) {
+      if (ok) _firstTry.add(itemId);
       widget.scoring.recordAnswer(
         knowledgePointId: q.knowledgePointId,
         level: q.level,
@@ -97,6 +100,24 @@ class _BasketPageState extends State<BasketPage> {
       for (final i in _group)
         if (!_placed.containsKey(i.id)) i,
     ];
+    if (_done) {
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: q.title,
+        report: ChemReportButton(targetId: q.title),
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: ChemSettlement(
+          firstTryCorrect: _firstTry.length,
+          total: _group.length,
+          learned: [
+            SettlementLearnedItem(title: '这一组分类', explanation: q.explain),
+            for (final i in _group)
+              SettlementLearnedItem(title: i.label, explanation: i.reason),
+          ],
+        ),
+      );
+    }
     return LessonScaffold(
       subject: 'chemistry',
       title: q.title,
@@ -148,12 +169,6 @@ class _BasketPageState extends State<BasketPage> {
                   style: const TextStyle(color: LxColors.text),
                 ),
               ),
-            if (_done) ...[
-              const SizedBox(height: 12),
-              FeedbackSheet.correct(message: '这一组分完了。${q.explain}'),
-              const SizedBox(height: 8),
-              const RestHintBar(message: '这一组完成了，休息一下再继续吧，进度已保存。'),
-            ],
             const SizedBox(height: 12),
             const Text(
               '仅作教材实验示意，不在家操作',

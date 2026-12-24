@@ -17,7 +17,7 @@ class _TapGuideState extends State<TapGuide>
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1200),
-  )..repeat(reverse: true);
+  )..repeat(reverse: true, count: 6);
 
   @override
   void dispose() {

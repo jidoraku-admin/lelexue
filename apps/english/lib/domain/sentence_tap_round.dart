@@ -121,6 +121,7 @@ List<SentenceTapItem> sentenceTapItemsFromJson(
   if (u == null) return const [];
   final out = <SentenceTapItem>[];
   final seen = <String>{};
+  final seenEn = <String>{};
   for (final raw in (u['items'] as List? ?? const [])) {
     if (raw is! Map) continue;
     final id = raw['id'] as String?;
@@ -133,6 +134,8 @@ List<SentenceTapItem> sentenceTapItemsFromJson(
     if (n < SentenceTapRound.minWords || n > SentenceTapRound.maxWords) {
       continue;
     }
+    // 同一单元里英文相同的句子只留一个（避免一局里出现同一句两次）。
+    if (!seenEn.add(en.toLowerCase())) continue;
     out.add(item);
   }
   out.shuffle(Random(seed));

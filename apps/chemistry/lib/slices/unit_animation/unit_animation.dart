@@ -247,8 +247,11 @@ class _UnitAnimationState extends State<UnitAnimation> {
             key: const Key('unit-anim-caption'),
             style: const TextStyle(color: ink, fontSize: 16),
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          // C-IN-81 重开：窄屏四个按钮一行放不下，「完成」超出右边，改成可换行。
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
             children: [
               LxButton.secondary(
                 key: const Key('unit-anim-prev'),

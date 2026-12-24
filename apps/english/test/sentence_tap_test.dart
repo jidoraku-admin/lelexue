@@ -89,7 +89,12 @@ void main() {
       ) as Map<String, dynamic>;
       for (var u = 1; u <= 6; u++) {
         final items = sentenceTapItemsFromJson(data, 'unit$u', count: 99);
-        expect(items.length, greaterThanOrEqualTo(4), reason: 'unit$u');
+        expect(items.length, greaterThanOrEqualTo(5), reason: 'unit$u');
+        expect(
+          items.map((e) => e.en.toLowerCase()).toSet().length,
+          items.length,
+          reason: 'unit$u 句子不重复',
+        );
         for (final it in items) {
           expect(audio.containsKey(it.en), isTrue, reason: it.en);
         }
@@ -152,6 +157,18 @@ void main() {
         }
       }
       expect(find.byKey(const ValueKey('sentence-tap-result')), findsOneWidget);
+      // 结算页：5 句整句竖排列出，不截断。
+      final ens = find.byWidgetPredicate(
+        (w) =>
+            w.key is ValueKey<String> &&
+            (w.key! as ValueKey<String>).value.startsWith(
+              'sentence-tap-result-en-',
+            ),
+      );
+      expect(ens, findsNWidgets(5));
+      for (final e in ens.evaluate()) {
+        expect((e.widget as Text).data!.contains('…'), isFalse);
+      }
     });
   }
 }

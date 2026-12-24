@@ -25,6 +25,16 @@
      "id": "u1-s4",
      "en": "We can share.",
      "zh": "我们可以分享。"
+    },
+    {
+     "id": "u1-s5",
+     "en": "How are you?",
+     "zh": "你好吗？"
+    },
+    {
+     "id": "u1-s6",
+     "en": "How do you do?",
+     "zh": "你好！（初次见面的问候）"
     }
    ]
   },
@@ -49,6 +59,16 @@
      "id": "u2-s4",
      "en": "Nice to meet you.",
      "zh": "很高兴认识你。"
+    },
+    {
+     "id": "u2-s5",
+     "en": "This is my grandma.",
+     "zh": "这是我的奶奶。"
+    },
+    {
+     "id": "u2-s6",
+     "en": "Is this your uncle?",
+     "zh": "这是你的叔叔吗？"
     }
    ]
   },

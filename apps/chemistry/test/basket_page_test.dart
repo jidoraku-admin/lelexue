@@ -6,6 +6,7 @@ import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/slices/basket/basket_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/widgets/widgets.dart';
 
 BasketQuestion _q() => parseBasketQuestions(
   File('assets/rj/g9a/data/chemistry_basket.json').readAsStringSync(),
@@ -64,15 +65,22 @@ void main() {
     expect(find.textContaining(ice.reason), findsOneWidget);
   });
 
-  testWidgets('一组做完出正向反馈与休息提示；放错不扣分（首次作答计一次）', (tester) async {
+  testWidgets('一组做完走到结算页（乐乐、星级、下一步）；放错不扣分（首次作答计一次）', (tester) async {
     final q = _q();
     final s = ChemistryScoring(userId: UserId('u'));
     await tester.pumpWidget(_app(s, q));
     for (final i in q.items) {
       await _put(tester, i.id, i.basketId);
     }
-    expect(find.textContaining('休息一下'), findsOneWidget);
-    expect(find.textContaining(q.explain), findsOneWidget);
+    // 走到结算页：乐乐、星级、下一步，学到了什么可点开看讲解。
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.byType(Mascot), findsOneWidget);
+    expect(find.byType(LxStars), findsOneWidget);
+    expect(find.text('下一步'), findsOneWidget);
+    expect(
+      find.textContaining('一次答对 ${q.items.take(q.groupSize).length} /'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('只换数据：u03 fixture 喂同一页面跑通', (tester) async {
@@ -81,7 +89,7 @@ void main() {
     for (final i in q.items) {
       await _put(tester, i.id, i.basketId);
     }
-    expect(find.textContaining('休息一下'), findsOneWidget);
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
   });
 
   testWidgets('safety 非空时先显示安全提示', (tester) async {
