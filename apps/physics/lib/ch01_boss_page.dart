@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'ch01_boss_logic.dart';
+import 'feedback_entry.dart';
+import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'core/catalog.dart';
 
 class Ch01BossPage extends StatefulWidget {
@@ -121,6 +123,11 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
       title: _t('title', {'unit': _unit.title}),
       phase: 2,
       onClose: () => Navigator.of(context).maybePop(),
+      report: physicsReportButton(
+        targetId: 'ch01_boss',
+        kind: FeedbackTargetKind.game,
+        unit: 'u1',
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
