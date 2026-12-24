@@ -39,7 +39,7 @@ class _WordUnoPageState extends State<WordUnoPage> {
 
   void _newGame(Unit unit) {
     setState(() {
-      _game = KitUnoRound.fromItems(wordsToItems(unit.words), seed: _seed++);
+      _game = KitUnoRound.fromItems(wordsToItems(unit.words), seed: _seed++, opponent: true);
       _message = null;
       _pickingWild = null;
     });
@@ -61,6 +61,7 @@ class _WordUnoPageState extends State<WordUnoPage> {
     setState(() {
       game.play(card);
       _message = game.isWon ? '全部出完！你真棒！' : '出得好！';
+      if (!game.isWon) _opponentMove('出得好！');
     });
     if (card.isEnglish) {
       _speech.speak(card.text);
@@ -73,7 +74,9 @@ class _WordUnoPageState extends State<WordUnoPage> {
     setState(() {
       game.play(card, chosenColor: color);
       _pickingWild = null;
-      _message = game.isWon ? '全部出完！你真棒！' : '万能牌换成了${_colorNames[color]}色。';
+      final msg = '万能牌换成了${_colorNames[color]}色。';
+      _message = game.isWon ? '全部出完！你真棒！' : msg;
+      if (!game.isWon) _opponentMove(msg);
     });
   }
 
@@ -84,8 +87,23 @@ class _WordUnoPageState extends State<WordUnoPage> {
         _message = '牌都摸完了。';
       } else {
         _message = '摸了一张牌。';
+        // 摸牌要付代价：这一轮不能出牌，轮到电脑。
+        _opponentMove('你摸了一张牌，这一轮没出牌。');
       }
     });
+  }
+
+  /// 电脑走一步，把结果接在 [prefix] 后面（须在 setState 内调用）。
+  void _opponentMove(String prefix) {
+    final game = _game!;
+    final act = game.opponentTurn();
+    final what = switch (act) {
+      'play' => '电脑出了一张牌。',
+      'wild' => '电脑出了万能牌。',
+      'draw' => '电脑摸了一张牌。',
+      _ => '电脑没牌可出。',
+    };
+    _message = game.opponentWon ? '电脑先出完了，再来一局吧！' : '$prefix $what';
   }
 
   @override
@@ -108,12 +126,19 @@ class _WordUnoPageState extends State<WordUnoPage> {
           final game = _game ??= KitUnoRound.fromItems(
             wordsToItems(unit.words),
             seed: _seed++,
+            opponent: true,
           );
           final theme = Theme.of(context);
           return Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
+                Text(
+                  '电脑还剩 ${game.opponentCards} 张，你还剩 ${game.hand.length} 张，先出完的赢',
+                  key: const ValueKey('uno-opponent-count'),
+                  style: theme.textTheme.titleSmall,
+                ),
+                const SizedBox(height: 8),
                 Text('顶牌', style: theme.textTheme.titleSmall),
                 const SizedBox(height: 8),
                 _CardTile(card: game.top, big: true),
@@ -169,7 +194,7 @@ class _WordUnoPageState extends State<WordUnoPage> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                if (game.isWon)
+                if (game.isWon || game.opponentWon)
                   LxButton.primary(
                     label: '再来一局',
                     onPressed: () => _newGame(unit),
@@ -187,7 +212,7 @@ class _WordUnoPageState extends State<WordUnoPage> {
                       ),
                     ],
                   ),
-                if (game.isStuck)
+                if (game.isStuck && !game.opponentWon)
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
                     child: LxButton.secondary(

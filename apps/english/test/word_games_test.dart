@@ -83,6 +83,27 @@ void main() {
       expect(g.top.color, 2);
     });
 
+    test('电脑对手：有对手时有手牌，每回合牌总数不变', () {
+      final none = WordUno.fromItems(items, pairs: 4, seed: 1);
+      expect(none.opponentHand, isEmpty);
+      expect(none.opponentWon, isFalse);
+      for (var seed = 0; seed < 30; seed++) {
+        final g = WordUno.fromItems(items, pairs: 4, seed: seed, opponent: true);
+        expect(g.opponentHand, isNotEmpty);
+        int total() =>
+            g.hand.length +
+            g.opponentHand.length +
+            g.drawPile.length +
+            g.discard.length +
+            1;
+        final before = total();
+        for (var i = 0; i < 40 && !g.opponentWon; i++) {
+          g.opponentTurn();
+          expect(total(), before);
+        }
+      }
+    });
+
     test('开局顶牌不是万能牌', () {
       for (var seed = 0; seed < 50; seed++) {
         final g = WordUno.fromItems(items, pairs: 4, seed: seed);

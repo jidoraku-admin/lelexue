@@ -90,4 +90,37 @@ void main() {
       expect(find.textContaining(RegExp(r'S-\d|WBS|#\d')), findsNothing);
     }
   });
+
+  testWidgets('这一局学到了什么：列出知识点，点开看讲解，再点收起', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        const SettlementPanel(
+          firstTryCorrect: 4,
+          total: 6,
+          learned: [
+            SettlementLearnedItem(title: '一般现在时', explanation: '经常做的事用动词原形。'),
+            SettlementLearnedItem(title: '第三人称单数', explanation: '动词后加 s。'),
+          ],
+        ),
+      ),
+    );
+    expect(find.text('这一局学到了什么'), findsOneWidget);
+    expect(find.text('一般现在时'), findsOneWidget);
+    expect(find.text('第三人称单数'), findsOneWidget);
+    expect(find.text('经常做的事用动词原形。'), findsNothing);
+    await tester.tap(find.text('一般现在时'));
+    await tester.pump();
+    expect(find.text('经常做的事用动词原形。'), findsOneWidget);
+    expect(find.text('动词后加 s。'), findsNothing);
+    await tester.tap(find.text('一般现在时'));
+    await tester.pump();
+    expect(find.text('经常做的事用动词原形。'), findsNothing);
+  });
+
+  testWidgets('没有知识点时不显示该区块', (tester) async {
+    await tester.pumpWidget(
+      _wrap(const SettlementPanel(firstTryCorrect: 6, total: 6)),
+    );
+    expect(find.text('这一局学到了什么'), findsNothing);
+  });
 }

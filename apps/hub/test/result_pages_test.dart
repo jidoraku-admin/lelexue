@@ -39,19 +39,18 @@ Future<void> _check(
   double w, {
   required String reward,
   required String primary,
-  bool settlementPanel = false,
+  bool unified = false,
 }) async {
   expect(t.takeException(), isNull);
-  // 化学已换共通 SettlementPanel（PR #5988），不再带 ResultScaffold 与「看看成长」。
-  if (settlementPanel) {
-    expect(find.byType(SettlementPanel), findsOneWidget);
-  } else {
-    expect(find.byType(ResultScaffold), findsOneWidget);
-  }
+  // 化学已换共通统一结算页（SettlementPanel），其余仍是 ResultScaffold。
+  expect(
+    find.byType(unified ? SettlementPanel : ResultScaffold),
+    findsOneWidget,
+  );
   expect(find.byType(LxStars), findsOneWidget, reason: '星级');
   expect(find.textContaining(reward), findsWidgets, reason: '奖励标签');
   expect(find.text(primary), findsOneWidget, reason: '再来一次');
-  if (!settlementPanel) {
+  if (!unified) {
     expect(find.text('看看成长'), findsOneWidget, reason: '回到学习/成长');
   }
   await expectLater(
@@ -118,7 +117,7 @@ void main() {
         w,
         reward: '本轮答对 4 / 5',
         primary: '返回',
-        settlementPanel: true,
+        unified: true,
       );
     });
 
