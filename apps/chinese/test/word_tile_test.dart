@@ -233,5 +233,44 @@ void main() {
       expect(find.text('你用对了 1 个词'), findsOneWidget);
       expect(done, isTrue);
     });
+
+    testWidgets('CH-136 ①：分组，每组一结算，下一组继续，末组才算完成', (tester) async {
+      var done = false;
+      final got = <GameAnswer>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          home: WordTilePage(
+            items:
+                _synthetic().take(1).toList() +
+                [
+                  WordTileItem(
+                    id: 'c',
+                    sentence: '风___地吹',
+                    candidates: ['轻轻', '大声'],
+                    answers: ['轻轻'],
+                  ),
+                ],
+            onAnswer: got.add,
+            groupSize: 1,
+            onComplete: () => done = true,
+          ),
+        ),
+      );
+      await tester.tap(find.byKey(const ValueKey('wt-word-飞快')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('wt-confirm')));
+      await tester.pump();
+      expect(find.text('第 1 / 2 组完成'), findsOneWidget);
+      expect(done, isFalse);
+      await tester.tap(find.byKey(const ValueKey('wt-next')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('wt-word-轻轻')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('wt-confirm')));
+      await tester.pump();
+      expect(find.text('第 2 / 2 组完成'), findsOneWidget);
+      expect(find.byKey(const ValueKey('wt-again')), findsOneWidget);
+      expect(done, isTrue);
+    });
   });
 }

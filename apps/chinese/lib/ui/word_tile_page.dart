@@ -19,7 +19,11 @@ class WordTilePage extends StatefulWidget {
     required this.onAnswer,
     this.title = '词卡拖拼',
     this.onComplete,
+    this.groupSize = 6,
   });
+
+  /// CH-136 ①：每组题数（5–8），一组一结算，避免单课 51 题一次做完。
+  final int groupSize;
 
   final List<WordTileItem> items;
   final AnswerReporter onAnswer;
@@ -31,7 +35,18 @@ class WordTilePage extends StatefulWidget {
 }
 
 class _WordTilePageState extends State<WordTilePage> {
-  late WordTileSession _s = WordTileSession(widget.items, widget.onAnswer);
+  int _group = 0;
+  late WordTileSession _s = _newSession();
+
+  int get _groupCount => (widget.items.length / widget.groupSize).ceil();
+  bool get _lastGroup => _group >= _groupCount - 1;
+
+  WordTileSession _newSession() {
+    final start = _group * widget.groupSize;
+    final end = (start + widget.groupSize).clamp(0, widget.items.length);
+    return WordTileSession(widget.items.sublist(start, end), widget.onAnswer);
+  }
+
   String? _hint;
   bool _wrongNow = false;
 
@@ -53,12 +68,20 @@ class _WordTilePageState extends State<WordTilePage> {
       final out = _s.confirm();
       _wrongNow = out == WordTileOutcome.wrong;
       _hint = null;
-      if (_s.isDone) widget.onComplete?.call();
+      if (_s.isDone && _lastGroup) widget.onComplete?.call();
     });
   }
 
+  void _next() => setState(() {
+    _group++;
+    _s = _newSession();
+    _hint = null;
+    _wrongNow = false;
+  });
+
   void _again() => setState(() {
-    _s = WordTileSession(widget.items, widget.onAnswer);
+    _group = 0;
+    _s = _newSession();
     _hint = null;
     _wrongNow = false;
   });
@@ -140,16 +163,35 @@ class _WordTilePageState extends State<WordTilePage> {
         body: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            if (_groupCount > 1)
+              Text(
+                '第 ${_group + 1} / $_groupCount 组完成',
+                key: const ValueKey('wt-group'),
+                style: const TextStyle(color: LxColors.textSecondary),
+              ),
             Text(
               '你用对了 ${_s.usedRight} 个词',
               key: const ValueKey('wt-result'),
               style: const TextStyle(fontSize: 22, color: LxColors.text),
             ),
             const SizedBox(height: 12),
-            LxButton.primary(
-              key: const ValueKey('wt-again'),
-              label: '再玩一次',
-              onPressed: _again,
+            if (!_lastGroup)
+              LxButton.primary(
+                key: const ValueKey('wt-next'),
+                label: '下一组',
+                onPressed: _next,
+              )
+            else
+              LxButton.primary(
+                key: const ValueKey('wt-again'),
+                label: '再玩一次',
+                onPressed: _again,
+              ),
+            const SizedBox(height: 8),
+            LxButton.secondary(
+              key: const ValueKey('wt-exit'),
+              label: '退出',
+              onPressed: () => Navigator.of(context).maybePop(),
             ),
           ],
         ),

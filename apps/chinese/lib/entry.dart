@@ -1456,11 +1456,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
         entry(
           'game-tile-$lesson',
           '玩一玩：词卡拖拼',
-          () => WordTilePage(
-            items: tiles,
-            onAnswer: _reporter(unit, 'sentence'),
-            onComplete: () => Navigator.of(context).maybePop(),
-          ),
+          () =>
+              WordTilePage(items: tiles, onAnswer: _reporter(unit, 'sentence')),
         ),
       if (lessonRounds.isNotEmpty)
         entry(
