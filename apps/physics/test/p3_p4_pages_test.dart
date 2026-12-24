@@ -79,6 +79,7 @@ void main() {
     await tester.pump();
     expect(find.textContaining('回答正确'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('下一题'));
     await tester.tap(find.text('下一题'));
     await tester.pump();
     expect(find.textContaining('第 2 / 5 题'), findsOneWidget);

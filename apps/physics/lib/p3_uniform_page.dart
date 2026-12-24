@@ -3,7 +3,9 @@
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+
 import 'feedback_entry.dart';
+
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/widgets/widgets.dart';
 
@@ -202,6 +204,20 @@ class _P3UniformPageState extends State<P3UniformPage> {
           const SizedBox(height: 16),
           _DataTable(question: q, data: d),
           const SizedBox(height: 12),
+          SizedBox(
+            height: 140,
+            child: CustomPaint(
+              key: const Key('p3-st-chart'),
+              painter: StChartPainter(
+                question: q,
+                plotted: {0, ..._measured},
+                axisColor: LxColors.outline,
+                lineColor: Theme.of(context).colorScheme.primary,
+              ),
+              size: Size.infinite,
+            ),
+          ),
+          const SizedBox(height: 12),
           Text(
             d.text(_allMeasured ? 'measureDone' : 'measureHint'),
             key: const Key('p3-measure-hint'),
@@ -345,4 +361,66 @@ class _DataTable extends StatelessWidget {
       ],
     );
   }
+}
+
+/// s-t 图：每测完一段，就在图上描出对应时间点并连线（PH-IN-81 ⑤：看图判断匀速或变速）。
+class StChartPainter extends CustomPainter {
+  StChartPainter({
+    required this.question,
+    required this.plotted,
+    required this.axisColor,
+    required this.lineColor,
+  });
+
+  final UniformQuestion question;
+
+  /// 已描出的数据点下标（0 为起点）。
+  final Set<int> plotted;
+  final Color axisColor;
+  final Color lineColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const pad = 12.0;
+    final q = question;
+    final n = q.cumulativeM.length;
+    final maxT = q.timeAt(n - 1);
+    final maxS = q.cumulativeM.last;
+    final axis = Paint()
+      ..color = axisColor
+      ..strokeWidth = 1.5;
+    canvas.drawLine(Offset(pad, pad), Offset(pad, size.height - pad), axis);
+    canvas.drawLine(
+      Offset(pad, size.height - pad),
+      Offset(size.width - pad, size.height - pad),
+      axis,
+    );
+    Offset at(int i) => Offset(
+      pad + (size.width - 2 * pad) * (maxT == 0 ? 0 : q.timeAt(i) / maxT),
+      size.height -
+          pad -
+          (size.height - 2 * pad) *
+              (maxS == 0
+                  ? 0
+                  : (q.cumulativeM[i] - q.cumulativeM.first) /
+                        (maxS - q.cumulativeM.first == 0
+                            ? 1
+                            : maxS - q.cumulativeM.first)),
+    );
+    final line = Paint()
+      ..color = lineColor
+      ..strokeWidth = 2;
+    final dot = Paint()..color = lineColor;
+    for (var i = 0; i < n; i++) {
+      if (!plotted.contains(i)) continue;
+      if (i > 0 && plotted.contains(i - 1)) {
+        canvas.drawLine(at(i - 1), at(i), line);
+      }
+      canvas.drawCircle(at(i), 4, dot);
+    }
+  }
+
+  @override
+  bool shouldRepaint(StChartPainter old) =>
+      old.plotted.length != plotted.length || old.question != question;
 }
