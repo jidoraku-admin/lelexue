@@ -418,9 +418,9 @@ class _NetPageState extends State<NetPracticePage>
     final t = Curves.easeInOut.transform(_anim.value);
     final m = Matrix4.identity()..setEntry(3, 2, 0.002);
     if (horizontal) {
-      m.rotateY((dc > 0 ? -1 : 1) * t * math.pi / 2.2);
+      m.rotateY((dc > 0 ? -1 : 1) * t * math.pi / 3.2);
     } else {
-      m.rotateX((dr > 0 ? 1 : -1) * t * math.pi / 2.2);
+      m.rotateX((dr > 0 ? 1 : -1) * t * math.pi / 3.2);
     }
     final align = horizontal
         ? (dc > 0 ? Alignment.centerRight : Alignment.centerLeft)
