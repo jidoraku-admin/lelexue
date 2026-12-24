@@ -71,7 +71,7 @@ class _BuildRunPageState extends State<BuildRunPage> {
     if (!_ready) {
       return LessonScaffold(
         subject: 'chemistry',
-        title: q.title,
+        title: q.displayTitle,
         report: ChemReportButton(targetId: q.title),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
@@ -97,7 +97,7 @@ class _BuildRunPageState extends State<BuildRunPage> {
     final o = _outcome;
     return LessonScaffold(
       subject: 'chemistry',
-      title: q.title,
+      title: q.displayTitle,
       report: ChemReportButton(targetId: q.title),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
