@@ -663,6 +663,26 @@
         { "id": "sand", "label": "瓶底放少量水或细沙", "bottle": "note", "why": "防止高温熔融物溅落炸裂集气瓶。" },
         { "id": "spiral", "label": "铁丝绕成螺旋并系火柴", "bottle": "note", "why": "增大受热面积，火柴用来引燃铁丝。" }
       ]
+    },
+    {
+      "id": "ps-u02-k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "level": 1,
+      "title": "倒水分类：氧气的收集方法",
+      "explain": "氧气不易溶于水，可用排水法收集；氧气密度比空气大，可用向上排空气法收集。收集结束要先移出导管再熄灭酒精灯，防止水倒吸。",
+      "bottles": [
+        { "id": "water", "name": "排水法" },
+        { "id": "air", "name": "向上排空气法" },
+        { "id": "note", "name": "实验注意" }
+      ],
+      "items": [
+        { "id": "insol", "label": "利用氧气不易溶于水", "bottle": "water", "why": "氧气不易溶于水，所以能用排水法收集。" },
+        { "id": "bubble", "label": "导管口气泡连续均匀冒出再收集", "bottle": "water", "why": "刚开始冒出的是装置里的空气，连续均匀时才是氧气。" },
+        { "id": "dense", "label": "利用氧气密度比空气大", "bottle": "air", "why": "氧气密度比空气大，所以能用向上排空气法收集。" },
+        { "id": "bottom", "label": "导管伸到集气瓶底部", "bottle": "air", "why": "伸到瓶底才能把空气排尽，收集到较纯的氧气。" },
+        { "id": "pipe", "label": "先移出导管再熄灭酒精灯", "bottle": "note", "why": "防止水倒吸入热的试管使试管炸裂。" },
+        { "id": "plate", "label": "集满后盖好玻璃片正放", "bottle": "note", "why": "氧气密度比空气大，正放在桌上不易逸散。" }
+      ]
     }
   ]
 }
