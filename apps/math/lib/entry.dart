@@ -32,6 +32,7 @@ import 'build/length_page.dart';
 import 'build/net_page.dart';
 import 'build/pairing_page.dart';
 import 'build/sum_pick_page.dart';
+import 'build/line_clear_page.dart';
 import 'build/tile_page.dart';
 import 'build/measure_page.dart';
 import 'build/ruler_page.dart';
@@ -464,6 +465,8 @@ class _MathEntryState extends State<MathEntry> {
         return step('sumPick');
       case LessonStepKind.tilePlace:
         return step('tilePlace');
+      case LessonStepKind.lineClear:
+        return step('lineClear');
     }
   }
 
@@ -579,6 +582,11 @@ class _MathEntryState extends State<MathEntry> {
         );
       case LessonStepKind.tilePlace:
         body = TilePracticeLoader(
+          loadSource: src,
+          onMasteryDrafts: _onMasteryDrafts,
+        );
+      case LessonStepKind.lineClear:
+        body = LineClearPracticeLoader(
           loadSource: src,
           onMasteryDrafts: _onMasteryDrafts,
         );
