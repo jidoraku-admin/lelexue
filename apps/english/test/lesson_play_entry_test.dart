@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -35,5 +36,20 @@ void main() {
     await tester.tap(btn);
     await tester.pumpAndSettle();
     expect(find.byType(LessonListPage), findsNothing);
+  });
+
+  test('六个单元的每一课都在 lesson_play.json 里有动手玩法', () {
+    final m = parseLessonPlay(
+      File('assets/data/lesson_play.json').readAsStringSync(),
+    );
+    for (var u = 1; u <= 6; u++) {
+      final unit = jsonDecode(
+        File('assets/data/pep/unit$u.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final n = (unit['lessons'] as List).length;
+      for (var l = 1; l <= n; l++) {
+        expect(m[l], isNotEmpty, reason: '单元$u 第$l课没有动手玩法');
+      }
+    }
   });
 }
