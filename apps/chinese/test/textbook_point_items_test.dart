@@ -15,8 +15,11 @@ void main() {
     ) as Map<String, dynamic>,
   );
 
+  final base = [for (final g in groups) if (!g.id.startsWith('char-link-')) g];
+  final links = [for (final g in groups) if (g.id.startsWith('char-link-')) g];
+
   test('四类教材点齐全，加 CH-108 蓝字多音字 5 组，共 48 题', () {
-    expect(groups.map((g) => g.id).toSet(), {
+    expect(base.map((g) => g.id).toSet(), {
       'dict-lookup-u3',
       'similar-chars-u4',
       'polyphone-u4',
@@ -27,7 +30,16 @@ void main() {
       'polyphone-blue-u7',
       'polyphone-blue-u8',
     });
-    expect(groups.fold<int>(0, (n, g) => n + g.items.length), 48);
+    expect(base.fold<int>(0, (n, g) => n + g.items.length), 48);
+  });
+
+  test('CH-137 字与拼音连线：1–8 单元都有，每局 6 对以内、不限时', () {
+    expect(links.map((g) => g.unit).toSet(), {1, 2, 3, 4, 5, 6, 7, 8});
+    for (final g in links) {
+      expect(g.template, 'pinyin-match');
+      final pairs = g.items.fold<int>(0, (n, i) => n + i.pairs.length);
+      expect(pairs, inInclusiveRange(3, 6), reason: g.id);
+    }
   });
 
   test('题号唯一，选择题答案在选项内，连线题成对', () {
