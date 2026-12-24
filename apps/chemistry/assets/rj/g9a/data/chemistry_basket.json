@@ -8,18 +8,115 @@
       "title": "分类篮：物理变化与化学变化",
       "groupSize": 6,
       "baskets": [
-        {"id": "physical", "label": "物理变化", "hint": "变完还是原来的物质"},
-        {"id": "chemical", "label": "化学变化", "hint": "变完有新物质生成"}
+        {
+          "id": "physical",
+          "label": "物理变化",
+          "hint": "变完还是原来的物质"
+        },
+        {
+          "id": "chemical",
+          "label": "化学变化",
+          "hint": "变完有新物质生成"
+        }
       ],
       "retryHint": "再想想：变完还是原来的物质吗？",
       "explain": "判断的依据只有一条：有没有新物质生成。",
       "items": [
-        {"id": "i1", "label": "铁锅在潮湿的空气中逐渐生锈", "basketId": "chemical", "reason": "铁与氧气、水反应生成了新物质铁锈。"},
-        {"id": "i2", "label": "冰块在室温下融化成水", "basketId": "physical", "reason": "冰和水是同一种物质，只是状态改变。"},
-        {"id": "i3", "label": "天然气在灶具上燃烧", "basketId": "chemical", "reason": "生成了二氧化碳和水等新物质。"},
-        {"id": "i4", "label": "酒精在敞口容器中逐渐挥发", "basketId": "physical", "reason": "酒精由液态变为气态，物质没有改变。"},
-        {"id": "i5", "label": "澄清石灰水久置后表面出现白膜", "basketId": "chemical", "reason": "与二氧化碳反应生成了新物质碳酸钙。"},
-        {"id": "i6", "label": "干冰放在空气中逐渐变小", "basketId": "physical", "reason": "固态二氧化碳升华为气态，没有新物质。"}
+        {
+          "id": "i1",
+          "label": "铁锅在潮湿的空气中逐渐生锈",
+          "basketId": "chemical",
+          "reason": "铁与氧气、水反应生成了新物质铁锈。"
+        },
+        {
+          "id": "i2",
+          "label": "冰块在室温下融化成水",
+          "basketId": "physical",
+          "reason": "冰和水是同一种物质，只是状态改变。"
+        },
+        {
+          "id": "i3",
+          "label": "天然气在灶具上燃烧",
+          "basketId": "chemical",
+          "reason": "生成了二氧化碳和水等新物质。"
+        },
+        {
+          "id": "i4",
+          "label": "酒精在敞口容器中逐渐挥发",
+          "basketId": "physical",
+          "reason": "酒精由液态变为气态，物质没有改变。"
+        },
+        {
+          "id": "i5",
+          "label": "澄清石灰水久置后表面出现白膜",
+          "basketId": "chemical",
+          "reason": "与二氧化碳反应生成了新物质碳酸钙。"
+        },
+        {
+          "id": "i6",
+          "label": "干冰放在空气中逐渐变小",
+          "basketId": "physical",
+          "reason": "固态二氧化碳升华为气态，没有新物质。"
+        }
+      ]
+    },
+    {
+      "id": "basket-u01-change-2",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 2,
+      "title": "分类篮 应用：物理变化与化学变化",
+      "groupSize": 6,
+      "baskets": [
+        {
+          "id": "physical",
+          "label": "物理变化",
+          "hint": "变完还是原来的物质"
+        },
+        {
+          "id": "chemical",
+          "label": "化学变化",
+          "hint": "变完有新物质生成"
+        }
+      ],
+      "retryHint": "再想想：变完还是原来的物质吗？",
+      "explain": "生活里的变化也只看一条：有没有新物质生成，体积、形状、状态变了不算数。",
+      "items": [
+        {
+          "id": "i1",
+          "label": "蜡烛燃烧时，干冷烧杯内壁出现水雾",
+          "basketId": "chemical",
+          "reason": "燃烧生成了新物质水。"
+        },
+        {
+          "id": "i2",
+          "label": "往水里加入食盐，搅拌后食盐消失",
+          "basketId": "physical",
+          "reason": "食盐只是分散在水中，没有新物质。"
+        },
+        {
+          "id": "i3",
+          "label": "牛奶放几天后变酸、有了新气味",
+          "basketId": "chemical",
+          "reason": "生成了新物质，所以是化学变化。"
+        },
+        {
+          "id": "i4",
+          "label": "铁水倒入模具冷却凝固成铁块",
+          "basketId": "physical",
+          "reason": "只是液态变固态，铁还是铁。"
+        },
+        {
+          "id": "i5",
+          "label": "面团放置后变大并产生酸味",
+          "basketId": "chemical",
+          "reason": "发酵产生了新物质；体积变大不是判断依据。"
+        },
+        {
+          "id": "i6",
+          "label": "用拉丝机把铜丝拉长变细",
+          "basketId": "physical",
+          "reason": "只是形状改变，铜仍是铜。"
+        }
       ]
     }
   ]

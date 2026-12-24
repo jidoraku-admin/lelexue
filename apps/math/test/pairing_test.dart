@@ -181,21 +181,39 @@ void main() {
     final it = parsePairingItems(_one()).first;
     expect(pairingFeedback(it, {(0, 0)}), contains('没摆出来'));
     expect(pairingFeedback(it, {(0, 0), (9, 9)}), contains('不太对'));
-    expect(pairingFeedback(it, it.allPairs), contains('数全'));
+    expect(pairingFeedback(it, it.allPairs), contains('填上'));
+    expect(
+      pairingFeedback(it, it.allPairs, total: it.allPairs.length),
+      contains('数全'),
+    );
     expect(pairingFeedback(it, {(0, 0)}), isNot(contains('3')));
   });
 
-  testWidgets('能进入；摆全后出现「下一题」，摆错只给方向，只记第一次作答', (t) async {
+  testWidgets('能进入；先点上衣再点裤子长枝，配全并数对总数才出现「下一题」', (t) async {
     final tr = MasteryTracker();
     await _pump(t, _otherPlusFirst(), tracker: tr);
     expect(find.byKey(const Key('pairing-next')), findsNothing);
-    await _tapKey(t, 'pairing-cell-0-0');
+    await _tapKey(t, 'pairing-top-0');
+    await _tapKey(t, 'pairing-bottom-0');
+    expect(find.byKey(const Key('pairing-branch-0-0')), findsOneWidget);
     await _tapKey(t, 'pairing-check');
     expect(_feedbackText(t), contains('没摆出来'));
+    // 漏掉的那一套在树上显出来
+    expect(find.byKey(const Key('pairing-branch-1-1-missing')), findsOneWidget);
+    await _tapKey(t, 'pairing-top-0');
+    await _tapKey(t, 'pairing-bottom-1');
+    await _tapKey(t, 'pairing-top-1');
+    await _tapKey(t, 'pairing-bottom-0');
+    await _tapKey(t, 'pairing-top-1');
+    await _tapKey(t, 'pairing-bottom-1');
+    await _tapKey(t, 'pairing-check');
+    expect(_feedbackText(t), contains('填上'));
     expect(find.byKey(const Key('pairing-next')), findsNothing);
-    await _tapKey(t, 'pairing-cell-0-1');
-    await _tapKey(t, 'pairing-cell-1-0');
-    await _tapKey(t, 'pairing-cell-1-1');
+    await _tapKey(t, 'pairing-total-3');
+    await _tapKey(t, 'pairing-check');
+    expect(_feedbackText(t), contains('总数不对'));
+    await _tapKey(t, 'pairing-total-3');
+    await _tapKey(t, 'pairing-total-4');
     await _tapKey(t, 'pairing-check');
     expect(_feedbackText(t), contains('数全'));
     expect(find.byKey(const Key('pairing-next')), findsOneWidget);
@@ -203,23 +221,35 @@ void main() {
     expect(tr.totalCorrect, 0);
   });
 
-  testWidgets('再点一次取消；重复点不算多；答错有回去看讲解入口', (t) async {
+  testWidgets('同一套再配不重复长枝；答错有回去看讲解入口', (t) async {
     var back = 0;
     await _pump(t, _otherPlusFirst(), onBackToLearn: () => back++);
-    await _tapKey(t, 'pairing-cell-0-0');
-    expect(find.text('已摆出 1 种'), findsOneWidget);
-    await _tapKey(t, 'pairing-cell-0-0');
-    expect(find.text('已摆出 0 种'), findsOneWidget);
-    await _tapKey(t, 'pairing-cell-0-0');
+    await _tapKey(t, 'pairing-top-0');
+    await _tapKey(t, 'pairing-bottom-0');
+    expect(find.text('树上长出 1 根枝'), findsOneWidget);
+    await _tapKey(t, 'pairing-top-0');
+    await _tapKey(t, 'pairing-bottom-0');
+    expect(find.text('树上长出 1 根枝'), findsOneWidget);
     await _tapKey(t, 'pairing-check');
     await _tapKey(t, 'pairing-learn');
     expect(back, 1);
   });
 
+  testWidgets('比赛场次（两两连线）仍按点格子作答', (t) async {
+    final rr = parsePairingItems(_otherLesson).sublist(1, 2);
+    await _pump(t, rr, groupSize: 1);
+    await _tapKey(t, 'pairing-cell-0-1');
+    await _tapKey(t, 'pairing-check');
+    expect(find.byKey(const Key('pairing-next')), findsOneWidget);
+  });
+
   testWidgets('只换数据：另一课 fixture 跑通，一组做完出休息提示', (t) async {
     await _pump(t, parsePairingItems(_otherLesson), groupSize: 2);
-    await _tapKey(t, 'pairing-cell-0-0');
-    await _tapKey(t, 'pairing-cell-1-0');
+    await _tapKey(t, 'pairing-top-0');
+    await _tapKey(t, 'pairing-bottom-0');
+    await _tapKey(t, 'pairing-top-1');
+    await _tapKey(t, 'pairing-bottom-0');
+    await _tapKey(t, 'pairing-total-2');
     await _tapKey(t, 'pairing-check');
     await _tapKey(t, 'pairing-next');
     expect(find.text('另一课第二题'), findsOneWidget);

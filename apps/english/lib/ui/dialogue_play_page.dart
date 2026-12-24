@@ -120,7 +120,10 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
         }
         final r = _round;
         if (r == null) {
-          return const Scaffold(body: Center(child: Text('这个单元还没有可演的场景')));
+          return Scaffold(
+            appBar: AppBar(leading: const BackButton()),
+            body: const Center(child: Text('这个单元还没有可演的场景，敬请期待')),
+          );
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {

@@ -136,13 +136,25 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Container(
+          key: const Key('phenomenon-art'),
+          height: 120,
+          alignment: Alignment.center,
+          child: CustomPaint(
+            size: const Size(100, 120),
+            painter: PhenomenonArtPainter(f.layers),
+          ),
+        ),
+        const SizedBox(height: 6),
         Wrap(
           spacing: 8,
+          runSpacing: 4,
           children: [
             for (final l in f.layers)
-              Text(
-                '［$l］',
-                style: const TextStyle(color: LxColors.textSecondary),
+              Chip(
+                label: Text(l, style: const TextStyle(color: LxColors.text)),
+                backgroundColor: LxColors.background,
+                visualDensity: VisualDensity.compact,
               ),
           ],
         ),
@@ -174,4 +186,82 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
       const RestHintBar(message: '这一组完成了，休息一下再继续吧，进度已保存。'),
     ];
   }
+}
+
+/// 现象幕插图：按图层文字画出试管与液体（颜色按关键词），静态无动画（0043）。
+class PhenomenonArtPainter extends CustomPainter {
+  PhenomenonArtPainter(this.layers);
+  final List<String> layers;
+
+  static Color? liquidColor(List<String> layers) {
+    final t = layers.join();
+    if (t.contains('红')) return const Color(0xFFE05A5A);
+    if (t.contains('蓝')) return const Color(0xFF4A7FD8);
+    if (t.contains('黄')) return const Color(0xFFE8C040);
+    if (t.contains('紫')) return const Color(0xFF8B5CC8);
+    if (t.contains('无色') || t.contains('水') || t.contains('溶液')) {
+      return const Color(0xFFBFE3F2);
+    }
+    return null;
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    final tube = RRect.fromRectAndCorners(
+      Rect.fromLTWH(cx - 22, 6, 44, size.height - 12),
+      bottomLeft: const Radius.circular(22),
+      bottomRight: const Radius.circular(22),
+    );
+    final c = liquidColor(layers);
+    if (c != null) {
+      canvas.save();
+      canvas.clipRRect(tube);
+      canvas.drawRect(
+        Rect.fromLTWH(cx - 22, size.height * 0.5, 44, size.height),
+        Paint()..color = c,
+      );
+      canvas.restore();
+    }
+    if (layers.any(
+      (l) => l.contains('固体') || l.contains('块') || l.contains('粉'),
+    )) {
+      canvas.drawCircle(
+        Offset(cx, size.height - 20),
+        8,
+        Paint()..color = LxColors.textSecondary,
+      );
+    }
+    if (layers.any((l) => l.contains('气泡'))) {
+      for (final o in [
+        Offset(cx - 8, size.height * 0.4),
+        Offset(cx + 6, size.height * 0.3),
+      ]) {
+        canvas.drawCircle(
+          o,
+          4,
+          Paint()
+            ..color = const Color(0xFFFFFFFF)
+            ..style = PaintingStyle.fill,
+        );
+        canvas.drawCircle(
+          o,
+          4,
+          Paint()
+            ..color = LxColors.outline
+            ..style = PaintingStyle.stroke,
+        );
+      }
+    }
+    canvas.drawRRect(
+      tube,
+      Paint()
+        ..color = LxColors.textSecondary
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3,
+    );
+  }
+
+  @override
+  bool shouldRepaint(PhenomenonArtPainter old) => old.layers != layers;
 }

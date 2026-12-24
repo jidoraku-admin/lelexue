@@ -220,7 +220,10 @@ class _RulerPracticePageState extends State<RulerPracticePage> {
             const SizedBox(height: 8),
             Text(_feedback!, key: const Key('ruler-feedback')),
             if (!_solved && _checked && item.hint != null)
-              Text('视视提示：${item.hint}', key: const Key('ruler-hint')),
+              Text(
+                '视视提示：${item.hint}（现在用${rulerUnitName[_curUnit]}量，一格是 ${rulerReading(rulerUnitMm[_curUnit]!, _curUnit)}）',
+                key: const Key('ruler-hint'),
+              ),
             if (!_solved && _checked && widget.onBackToLearn != null)
               LxButton.secondary(
                 key: const Key('ruler-learn'),
@@ -246,36 +249,65 @@ class _RulerPracticePageState extends State<RulerPracticePage> {
     );
   }
 
-  /// 刻度条：按当前单位每个单位一条大刻度标数字；端点标记与刻度同一坐标。
+  /// 刻度条：被量物体画在尺上方；毫米尺每毫米一条短线、每 10 毫米一条长线并标数字；
+  /// 其余单位每个单位一条长线标数字。端点标记与刻度同一坐标。
   Widget _ruler(RulerItem item, int unitMm) {
-    final ticks = item.rulerMm ~/ unitMm;
+    final labelMm = unitMm == 1 ? 10 : unitMm;
+    final ticks = item.rulerMm ~/ labelMm;
+    final minor = item.rulerMm <= 300;
     return LayoutBuilder(
       builder: (context, c) {
         final w = c.maxWidth;
         double x(int mm) => w * mm / item.rulerMm;
         return SizedBox(
           key: const Key('ruler-board'),
-          height: 70,
+          height: 96,
           width: w,
           child: Stack(
             children: [
               Positioned(
-                left: x(_marked) - 1,
-                top: 0,
-                height: 40,
-                width: 2,
+                key: const Key('ruler-object-bar'),
+                left: 0,
+                top: 4,
+                height: 16,
+                width: x(item.objectMm),
                 child: const ColoredBox(color: LxColors.brandAccent),
               ),
-              for (var i = 0; i <= ticks; i++)
+              Positioned(
+                left: x(_marked) - 1,
+                top: 0,
+                height: 56,
+                width: 2,
+                child: const ColoredBox(color: Colors.redAccent),
+              ),
+              if (minor && unitMm <= 10)
+                for (var mm = 0; mm <= item.rulerMm; mm++)
+                  if (mm % labelMm != 0)
+                    Positioned(
+                      left: x(mm),
+                      top: 40,
+                      height: 8,
+                      width: 1,
+                      child: const ColoredBox(color: Colors.black38),
+                    ),
+              for (var i = 0; i <= ticks; i++) ...[
                 Positioned(
-                  left: x(i * unitMm),
-                  top: 44,
+                  left: x(i * labelMm),
+                  top: 40,
+                  height: 16,
+                  width: 1,
+                  child: const ColoredBox(color: Colors.black87),
+                ),
+                Positioned(
+                  left: x(i * labelMm) - (i == 0 ? 0 : 6),
+                  top: 60,
                   child: Text(
-                    '$i',
+                    '${i * labelMm ~/ unitMm}',
                     key: Key('ruler-tick-$i'),
-                    style: const TextStyle(fontSize: 12),
+                    style: const TextStyle(fontSize: 11),
                   ),
                 ),
+              ],
             ],
           ),
         );

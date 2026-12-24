@@ -2,9 +2,11 @@
 /// 组件只接收数据，不调用接口，不计算经验、等级或积分。
 library widgets;
 
+export 'answer_feedback.dart';
 export 'badge_wall.dart';
 export 'coin_counter.dart';
 export 'drag_build_view.dart';
+export 'game_submit_button.dart';
 export 'growth_avatar.dart';
 export 'level_badge.dart';
 export 'lunxue_shell.dart';
@@ -13,6 +15,7 @@ export 'lx_ui.dart';
 export 'mascot.dart';
 export 'notification_list.dart';
 export 'reward_toast.dart';
+export 'settlement_panel.dart';
 export 'rest_hint.dart';
 export 'sort_order_view.dart';
 export 'ui_feedback.dart';

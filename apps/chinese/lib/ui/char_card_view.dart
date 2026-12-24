@@ -54,13 +54,18 @@ class _CharCardPagerState extends State<CharCardPager> {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: LxButton.primary(
-                key: const ValueKey('char-card-next'),
-                label: '下一字',
-                onPressed: _i >= widget.cards.length - 1
-                    ? null
-                    : () => setState(() => _i++),
-              ),
+              // 禁用的主按钮是半透明底白字、看不到字；最后一字改用深字次按钮。
+              child: _i >= widget.cards.length - 1
+                  ? const LxButton.secondary(
+                      key: ValueKey('char-card-next'),
+                      label: '下一字',
+                      onPressed: null,
+                    )
+                  : LxButton.primary(
+                      key: const ValueKey('char-card-next'),
+                      label: '下一字',
+                      onPressed: () => setState(() => _i++),
+                    ),
             ),
           ],
         ),

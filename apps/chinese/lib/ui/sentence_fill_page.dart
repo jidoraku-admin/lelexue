@@ -26,7 +26,13 @@ class SentenceFillPage extends StatefulWidget {
     this.onExit,
     this.title = '句中运用 · 选词填空',
     this.onComplete,
+    this.hint = _defaultHint,
   });
+
+  static const _defaultHint = '读一读，选出能填进空缺处的词';
+
+  /// 题干提示语；读音题、做法题等非填词题型由入口换成对应说法（CH-136 ③）。
+  final String hint;
 
   final SentenceFillConfig config;
 
@@ -44,11 +50,11 @@ class SentenceFillPage extends StatefulWidget {
 }
 
 class _SentenceFillPageState extends State<SentenceFillPage> {
-  static const _hintIdle = '读一读，选出能填进空缺处的词';
+  String get _hintIdle => widget.hint;
 
   late SentenceFillSession _session = _newSession();
   final _streak = Streak();
-  String _feedback = _hintIdle;
+  late String _feedback = widget.hint;
   bool _wrongNow = false;
 
   SentenceFillSession _newSession() => SentenceFillSession(widget.config);

@@ -38,6 +38,11 @@ Future<void> _check(WidgetTester t, Widget page) async {
   final dyn = DefaultTextStyle.of(t.element(text)).style;
   expect(dyn.color, isNotNull);
   expect(buildButtonContrast(dyn.color!, bg), greaterThanOrEqualTo(4.5));
+
+  // 禁用态（答完后）也要看得清字：字色与禁用底色对比度足够。
+  final dfg = style.foregroundColor!.resolve({WidgetState.disabled})!;
+  final dbg = style.backgroundColor!.resolve({WidgetState.disabled})!;
+  expect(buildButtonContrast(dfg, dbg), greaterThanOrEqualTo(4.5));
 }
 
 void main() {

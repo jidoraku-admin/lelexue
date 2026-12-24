@@ -23,7 +23,11 @@ Future<void> settle(WidgetTester tester, {int rounds = 30}) async {
 Future<void> openUnit1(WidgetTester tester) async {
   await tester.pumpWidget(const LelexueEnglishApp());
   await settle(tester);
-  expect(find.text('Unit 1 Making friends'), findsOneWidget, reason: '单元列表应已加载');
+  expect(
+    find.text('Unit 1 Making friends'),
+    findsOneWidget,
+    reason: '单元列表应已加载',
+  );
   await tester.tap(find.text('Unit 1 Making friends'));
   await tester.pumpAndSettle(const Duration(seconds: 1));
   await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));

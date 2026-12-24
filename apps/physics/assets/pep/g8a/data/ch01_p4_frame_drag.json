@@ -1,0 +1,64 @@
+{
+  "id": "ch01_p4_frame_drag",
+  "texts": {
+    "pageTitle": "{unit} · 参照物（P4）",
+    "conceptOpen": "看讲解动画",
+    "progress": "第 {n} / {total} 题",
+    "hint": "拖动小旗到一个物体上（也可以直接点物体），看看被研究的物体相对它怎么动。",
+    "goalStatic": "任务：让「{subject}」看起来是静止的",
+    "goalMoving": "任务：让「{subject}」看起来是运动的",
+    "relStatic": "以「{ref}」为参照物，「{subject}」位置不变：静止。",
+    "relMoving": "以「{ref}」为参照物，「{subject}」位置不断变化：运动。",
+    "feedbackCorrect": "达成任务。灯灯：「运动还是静止，要看选的参照物。」",
+    "feedbackWrong": "灯灯：「再看看画面：参照物不同，结论就不同。这次没达成任务，下一题继续。」",
+    "next": "下一题",
+    "summary": "本关结束：达成 {correct} / {total}",
+    "passed": "已通关。",
+    "failed": "未通关：需正确率 ≥80% 且不少于 5 题。",
+    "back": "返回观测区"
+  },
+  "scenes": [
+    {
+      "subject": "乘客", "subjectIcon": "🧍", "subjectV": 3, "goal": "static",
+      "objects": [
+        {"label": "路边的树", "icon": "🌳", "v": 0},
+        {"label": "所乘列车的车厢", "icon": "🚃", "v": 3},
+        {"label": "铁轨旁的电线杆", "icon": "🗼", "v": 0},
+        {"label": "对面驶来的列车", "icon": "🚆", "v": -3}
+      ]
+    },
+    {
+      "subject": "列车", "subjectIcon": "🚆", "subjectV": 3, "goal": "moving",
+      "objects": [
+        {"label": "站台", "icon": "🏟️", "v": 0},
+        {"label": "列车上的乘客", "icon": "🧍", "v": 3},
+        {"label": "列车的车厢", "icon": "🚃", "v": 3},
+        {"label": "列车的司机", "icon": "🧑‍✈️", "v": 3}
+      ]
+    },
+    {
+      "subject": "甲车", "subjectIcon": "🚗", "subjectV": 2, "goal": "static",
+      "objects": [
+        {"label": "同向同速的乙车", "icon": "🚙", "v": 2},
+        {"label": "路灯", "icon": "💡", "v": 0},
+        {"label": "对向驶来的货车", "icon": "🚚", "v": -2}
+      ]
+    },
+    {
+      "subject": "竹筏", "subjectIcon": "🛶", "subjectV": 1, "goal": "moving",
+      "objects": [
+        {"label": "岸边的柳树", "icon": "🌳", "v": 0},
+        {"label": "同河水一起漂的木块", "icon": "🪵", "v": 1},
+        {"label": "逆流而上的小船", "icon": "⛵", "v": -2}
+      ]
+    },
+    {
+      "subject": "战斗机", "subjectIcon": "🛩️", "subjectV": 5, "goal": "static",
+      "objects": [
+        {"label": "地面的山", "icon": "⛰️", "v": 0},
+        {"label": "同速飞行的加油机", "icon": "✈️", "v": 5},
+        {"label": "慢慢飘的云", "icon": "☁️", "v": 1}
+      ]
+    }
+  ]
+}

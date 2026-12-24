@@ -8,6 +8,8 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/drag_build_view.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'build_button_theme.dart';
+
 import 'ch05_workshop_telescope.dart';
 
 class Ch05WorkshopTelescopePage extends StatefulWidget {
@@ -67,7 +69,9 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
           if (_built)
             Text(_d.text('builtNote'))
           else
-            DragBuildView(engine: _engine, onSubmitted: _onBuilt),
+            BuildButtonTheme(
+              child: DragBuildView(engine: _engine, onSubmitted: _onBuilt),
+            ),
           if (!_built) Text(_d.text('buildHint')),
           if (_built) ..._predictSection(),
           if (_built && _predictSubmitted) ..._testSection(),

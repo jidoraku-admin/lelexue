@@ -107,9 +107,9 @@ void main() {
     expect(dialogueScenesFromJson(json, 'u').length, 1);
   });
 
-  final data =
-      jsonDecode(File('assets/data/pep/dialogue_play.json').readAsStringSync())
-          as Map<String, dynamic>;
+  final data = jsonDecode(
+    File('assets/data/pep/dialogue_play.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   for (final n in [1, 2, 3]) {
     test('数据驱动：Unit $n 不改代码即可玩', () {
       final scenes = dialogueScenesFromJson(data, 'unit$n', seed: 3);

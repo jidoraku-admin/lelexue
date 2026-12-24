@@ -41,8 +41,9 @@ void main() {
       expect((w['zh'] as String).trim(), isNotEmpty);
     }
     final all = words.map((w) => w['en']).toSet();
-    final lessonWords = (unit['lessons'] as List)
-        .expand((l) => ((l as Map)['words'] as List).cast<String>());
+    final lessonWords = (unit['lessons'] as List).expand(
+      (l) => ((l as Map)['words'] as List).cast<String>(),
+    );
     for (final w in lessonWords) {
       expect(all, contains(w), reason: '课词不在词表：$w');
       expect(art, contains(w), reason: '缺词图：$w');
@@ -57,8 +58,10 @@ void main() {
     final learnIds = (learn['lessons'] as List)
         .map((l) => (l as Map)['lessonId'])
         .toList();
-    expect(lessons.map((l) => l['lessonId']).toList(),
-        learnIds.take(lessons.length).toList());
+    expect(
+      lessons.map((l) => l['lessonId']).toList(),
+      learnIds.take(lessons.length).toList(),
+    );
     final used = <String>{};
     for (final l in lessons) {
       for (final k in (l['knowledgePoints'] as List).cast<String>()) {

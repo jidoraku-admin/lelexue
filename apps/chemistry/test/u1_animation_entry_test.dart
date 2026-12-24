@@ -1,7 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/chemistry.dart';
-import 'package:lelexue_chemistry/slices/u1_drop_select/change_animation.dart';
-import 'package:lelexue_chemistry/slices/u1_drop_select/property_animation.dart';
 import 'package:lelexue_chemistry/slices/u1_match/instrument_use_animation.dart';
 import 'package:lelexue_chemistry/slices/u1_safety/beaker_fix_animation.dart';
 import 'package:lelexue_chemistry/slices/u1_safety/guide_beaker_states.dart';
@@ -53,22 +51,6 @@ void main() {
     await tester.tap(find.text(label));
     await settleIo(tester);
   }
-
-  testWidgets('下落选择 1★ 先显示变化动画，开始后进入关卡', (tester) async {
-    await openEntry(tester);
-    await openLabel(tester, '认识 1★ · 下落选择 物理变化与化学变化');
-    expect(find.byType(ChangeAnimation), findsOneWidget);
-    expect(find.byKey(const Key('bin-chemical')), findsNothing);
-    await tester.tap(find.byKey(const Key('intro-start')));
-    await settleIo(tester);
-    expect(find.byKey(const Key('bin-chemical')), findsOneWidget);
-  });
-
-  testWidgets('下落选择 2★ 先显示性质动画', (tester) async {
-    await openEntry(tester);
-    await openLabel(tester, '应用 2★ · 下落选择 物理变化与化学变化');
-    expect(find.byType(PropertyAnimation), findsOneWidget);
-  });
 
   testWidgets('仪器配对先显示仪器用途动画，开始后进入配对页', (tester) async {
     await openEntry(tester);

@@ -6,7 +6,8 @@ import 'package:lelexue_english/ui/passage_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 List<PassageQuestion> _bank() => parsePassageBank(
-  File('assets/data/pep/question_bank/unit1_judge_passage.json').readAsStringSync(),
+  File('assets/data/pep/question_bank/unit1_judge_passage.json')
+      .readAsStringSync(),
 );
 
 void main() {

@@ -80,7 +80,7 @@
     {
       "en": "monkey",
       "zh": "猴子",
-      "example": "The monkey is funny.",
+      "example": "I have a monkey.",
       "imageAsset": "assets/art/pep/words/monkey.svg",
       "audioAsset": "assets/audio/monkey.wav",
       "slowAudioAsset": "assets/audio/slow/monkey.wav"
@@ -128,7 +128,7 @@
     {
       "en": "Miss",
       "zh": "小姐；女士",
-      "example": "Miss Li is at the zoo.",
+      "example": "Miss White is at the zoo.",
       "imageAsset": "assets/art/pep/words/miss.svg",
       "audioAsset": "assets/audio/miss.wav",
       "slowAudioAsset": "assets/audio/slow/miss.wav"
@@ -193,7 +193,7 @@
     },
     {
       "pattern": "It's an elephant.",
-      "usage": "整句记住：It's an elephant.，说大象时用 an。",
+      "usage": "整句记住：It's an elephant.，照着说就行。",
       "examples": [
         "It's an elephant.",
         "It's a lion."

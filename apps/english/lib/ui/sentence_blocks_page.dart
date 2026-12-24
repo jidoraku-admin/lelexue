@@ -92,7 +92,10 @@ class _SentenceBlocksPageState extends State<SentenceBlocksPage> {
         }
         final r = _round;
         if (r == null) {
-          return const Scaffold(body: Center(child: Text('这个单元还没有可拼的句子')));
+          return Scaffold(
+            appBar: AppBar(leading: const BackButton()),
+            body: const Center(child: Text('这个单元还没有可拼的句子，敬请期待')),
+          );
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {

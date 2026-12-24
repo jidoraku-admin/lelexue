@@ -6,7 +6,8 @@ import 'package:shared/explain/explain_all.dart';
 
 void main() {
   final raw = jsonDecode(
-      File('assets/data/pep/explain_manifest.json').readAsStringSync());
+    File('assets/data/pep/explain_manifest.json').readAsStringSync(),
+  );
   final m = ExplainManifest.tryFromJson(raw)!;
 
   test('18 课全部被共通解析器接受，三问齐全', () {
