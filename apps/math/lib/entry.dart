@@ -20,6 +20,7 @@ import 'unit01/unit01_page.dart';
 
 import 'package:shared/progress/progress_store.dart';
 
+import 'build/math_settlement.dart';
 import 'build/angle_page.dart';
 import 'build/place_value_page.dart';
 import 'catalog/math_catalog.dart';
@@ -475,6 +476,7 @@ class _MathEntryState extends State<MathEntry> {
     LessonSpec lesson,
     LessonStepKind kind,
     String source,
+    VoidCallback? openNext,
   ) async {
     LearnLesson? learn;
     if (kind == LessonStepKind.observe || kind == LessonStepKind.apply) {
@@ -598,7 +600,15 @@ class _MathEntryState extends State<MathEntry> {
           gameId: kind.name,
           unitNo: lesson.unitNo,
           lessonNo: lesson.lessonNo,
-          body: body,
+          body: MathStepFlow(
+            isLast: openNext == null,
+            onNext: () {
+              final nav = Navigator.of(context);
+              nav.pop();
+              if (openNext != null) openNext();
+            },
+            child: body,
+          ),
           learn: _readLearnLesson(lesson),
           onLearned: () => _markLearned(learnLessonId(lesson)),
         ),

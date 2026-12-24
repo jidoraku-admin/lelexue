@@ -38,6 +38,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('商店交易'), 200);
+    await tester.ensureVisible(find.text('商店交易'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('商店交易'));
     await tester.pump();
     await tester.runAsync(

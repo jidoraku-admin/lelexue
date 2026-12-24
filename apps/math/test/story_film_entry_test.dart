@@ -80,7 +80,7 @@ Widget _page(StoryFilm? film, _Fake fake) => MaterialApp(
         return File(unitSpecFor(unitNo)!.dataFile!).readAsStringSync();
       },
       awardedKeys: () => const {},
-      openStep: (a, b, c) {},
+      openStep: (a, b, c, d) {},
       unlockAll: true,
       storyFilm: film,
       storyBackendFactory: () => fake,
