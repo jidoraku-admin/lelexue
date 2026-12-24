@@ -33,6 +33,11 @@ void main() {
     expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
 
     // 第 1 题：5 m / 10 s = 0.5 m/s
+    await tester.ensureVisible(find.byKey(const Key('p2-measure-dist')));
+    await tester.tap(find.byKey(const Key('p2-measure-dist')));
+    await tester.ensureVisible(find.byKey(const Key('p2-measure-time')));
+    await tester.tap(find.byKey(const Key('p2-measure-time')));
+    await tester.pump();
     await tester.enterText(find.byKey(const Key('p2-answer')), '0.5 m/s');
     await tester.tap(find.text('确认'));
     await tester.pump();
@@ -50,6 +55,11 @@ void main() {
       ),
     );
 
+    await tester.ensureVisible(find.byKey(const Key('p2-measure-dist')));
+    await tester.tap(find.byKey(const Key('p2-measure-dist')));
+    await tester.ensureVisible(find.byKey(const Key('p2-measure-time')));
+    await tester.tap(find.byKey(const Key('p2-measure-time')));
+    await tester.pump();
     await tester.enterText(find.byKey(const Key('p2-answer')), '0.5');
     await tester.tap(find.text('确认'));
     await tester.pump();
