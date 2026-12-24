@@ -155,7 +155,7 @@ class _GameHubPageState extends State<GameHubPage> {
       ),
       _Game(
         title: '分拣篮',
-        desc: '把词拖进 a 篮或 an 篮（颜色、数字同理），边分边听读音。',
+        desc: '把词拖进对应的篮子，边分边听读音。',
         icon: Icons.shopping_basket,
         page: GuessSortPage(assetPath: assetPath),
       ),
