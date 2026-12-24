@@ -32,6 +32,7 @@ void main() {
       'pairing',
       'fraction',
       'placeValue',
+      'sumPick',
     };
     for (final u in catalog.units) {
       for (final e in u.stepFiles.entries) {
@@ -68,5 +69,6 @@ void main() {
     expect(having('fractionOps'), {6}); // MA-72：分数条拼板接入第 6 单元
     expect(having('pairing'), {7}); // MA-72：搭配树接入第 7 单元
     expect(having('placeValue'), {4});
+    expect(having('sumPick'), {2, 4});
   });
 }
