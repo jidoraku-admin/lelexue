@@ -97,6 +97,20 @@
         {"id": "name-co2-u5", "prompt": "CO₂ 的名称", "answer": ["二", "氧", "化", "碳"], "learn": "碳酸钙高温分解还生成二氧化碳 CO₂。"}
       ],
       "extraFragments": ["₂"]
+    },
+    {
+      "id": "fw-u03-k007",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 1,
+      "title": "碎片拼词：元素符号（化学式与物质名）",
+      "explain": "元素用符号表示；有的元素符号由两个字母组成，第一个字母大写，第二个字母小写。",
+      "targets": [
+        {"id": "na", "prompt": "钠元素的符号", "answer": ["Na"], "learn": "钠的元素符号是 Na，两个字母，第二个要小写。"},
+        {"id": "cl", "prompt": "氯元素的符号", "answer": ["Cl"], "learn": "氯的元素符号是 Cl，两个字母，第二个要小写。"},
+        {"id": "ca", "prompt": "钙元素的符号", "answer": ["Ca"], "learn": "钙的元素符号是 Ca，两个字母，第二个要小写。"},
+        {"id": "mg", "prompt": "镁元素的符号", "answer": ["Mg"], "learn": "镁的元素符号是 Mg，两个字母，第二个要小写。"}
+      ],
+      "extraFragments": ["K"]
     }
   ]
 }
