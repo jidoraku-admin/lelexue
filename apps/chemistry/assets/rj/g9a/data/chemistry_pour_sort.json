@@ -525,6 +525,124 @@
           "why": "分子由原子构成，原子不显电性，所以分子也不显电性。"
         }
       ]
+    },
+    {
+      "id": "ps-u01-k001",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 1,
+      "title": "倒水分类：物理变化、化学变化与化学性质",
+      "explain": "有没有生成新物质，是区分物理变化和化学变化的依据；化学性质是物质要通过化学变化才能表现出来的性质，是一种「能力」，不是变化本身。",
+      "bottles": [
+        {
+          "id": "phys",
+          "name": "物理变化"
+        },
+        {
+          "id": "chem",
+          "name": "化学变化"
+        },
+        {
+          "id": "prop",
+          "name": "化学性质"
+        }
+      ],
+      "items": [
+        {
+          "id": "melt",
+          "label": "冰雪融化",
+          "bottle": "phys",
+          "why": "只是水从固态变成液态，没有生成新物质。"
+        },
+        {
+          "id": "evap",
+          "label": "酒精挥发",
+          "bottle": "phys",
+          "why": "酒精由液态变成气态，还是酒精。"
+        },
+        {
+          "id": "burn",
+          "label": "纸张燃烧",
+          "bottle": "chem",
+          "why": "燃烧生成了二氧化碳和水等新物质。"
+        },
+        {
+          "id": "rust",
+          "label": "铁钉生锈",
+          "bottle": "chem",
+          "why": "铁变成了铁锈，生成了新物质。"
+        },
+        {
+          "id": "flam",
+          "label": "酒精能燃烧",
+          "bottle": "prop",
+          "why": "「能燃烧」要通过燃烧这一化学变化才表现出来，是化学性质。"
+        },
+        {
+          "id": "rustable",
+          "label": "铁易生锈",
+          "bottle": "prop",
+          "why": "「易生锈」描述铁发生化学变化的能力，是化学性质。"
+        }
+      ]
+    },
+    {
+      "id": "ps-u01-k002",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "title": "倒水分类：仪器按用途归位",
+      "explain": "不同仪器有不同用途：量取液体用量筒，取用固体粉末用药匙，加热用酒精灯，反应容器用试管。",
+      "bottles": [
+        {
+          "id": "measure",
+          "name": "量取液体"
+        },
+        {
+          "id": "heat",
+          "name": "加热"
+        },
+        {
+          "id": "take",
+          "name": "取用固体"
+        }
+      ],
+      "items": [
+        {
+          "id": "cyl",
+          "label": "量筒",
+          "bottle": "measure",
+          "why": "量筒用来量取一定体积的液体，不能加热。"
+        },
+        {
+          "id": "dropper",
+          "label": "胶头滴管",
+          "bottle": "measure",
+          "why": "胶头滴管吸取和滴加少量液体。"
+        },
+        {
+          "id": "lamp",
+          "label": "酒精灯",
+          "bottle": "heat",
+          "why": "酒精灯是实验室常用的热源。"
+        },
+        {
+          "id": "spoon",
+          "label": "药匙",
+          "bottle": "take",
+          "why": "药匙用来取用粉末状固体。"
+        },
+        {
+          "id": "tweezers",
+          "label": "镊子",
+          "bottle": "take",
+          "why": "镊子用来夹取块状固体。"
+        },
+        {
+          "id": "tripod",
+          "label": "三脚架",
+          "bottle": "heat",
+          "why": "三脚架用来在酒精灯上架放加热容器。"
+        }
+      ]
     }
   ]
 }
