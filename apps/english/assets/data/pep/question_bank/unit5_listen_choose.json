@@ -404,6 +404,126 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.lc011",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "What colours do you like?",
+    "text": "听一听，对方在问什么？"
+   },
+   "options": [
+    {
+     "text": "你喜欢什么颜色"
+    },
+    {
+     "text": "它是什么颜色"
+    },
+    {
+     "text": "你有什么"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "What colours do you like? 是问你喜欢什么颜色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型（Lesson 3 复习课，EN-T-384）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u05.lc012",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "It's white.",
+    "text": "听一听，这是什么颜色？"
+   },
+   "options": [
+    {
+     "text": "白色"
+    },
+    {
+     "text": "黑色"
+    },
+    {
+     "text": "蓝色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "white 是白色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型（Lesson 3 复习课，EN-T-384）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u05.lc013",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "I like blue.",
+    "text": "听一听，说话人喜欢什么颜色？"
+   },
+   "options": [
+    {
+     "text": "蓝色"
+    },
+    {
+     "text": "粉色"
+    },
+    {
+     "text": "黑色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "blue 是蓝色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型（Lesson 3 复习课，EN-T-384）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }
