@@ -3,14 +3,15 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/ch04_refraction_observation.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
 import 'package:lelexue_physics/data/option_shuffle.dart';
 import 'package:lelexue_physics/data/question_bank.dart';
 import 'package:lelexue_physics/learn/learn_data.dart';
 import 'package:lelexue_physics/templates/exam_hall/exam_logic.dart';
 
-void _expectSpread(String name, List<int> positions) {
-  if (positions.length < 6) return;
+void _expectSpread(String name, List<int> positions, [int minCount = 6]) {
+  if (positions.length < minCount) return;
   final counts = <int, int>{};
   for (final p in positions) {
     counts[p] = (counts[p] ?? 0) + 1;
@@ -160,5 +161,38 @@ void main() {
     }
     expect(all.length, greaterThanOrEqualTo(20));
     _expectSpread('template_checks 汇总', all);
+  });
+
+  test('按文件（PH-IN-69）：选择关/页面小题库每个文件答案位置占比不超 50%', () {
+    const loader = ChoiceLevelLoader();
+    var checked = 0;
+    for (final f in Directory('$dir/data').listSync().whereType<File>()) {
+      if (!f.path.endsWith('.json')) continue;
+      final raw = jsonDecode(f.readAsStringSync());
+      if (raw is! Map || raw['type'] != 'choice') continue;
+      final l = loader.parseLevel(f.readAsStringSync());
+      final pos = [
+        for (final q in l.questions)
+          if (q.options.length >= 3) q.correctIndex,
+      ];
+      if (pos.length < 5) continue;
+      checked++;
+      _expectSpread(f.path, pos, 5);
+    }
+    expect(checked, greaterThanOrEqualTo(7));
+  });
+
+  test('折射预测（PH-IN-69）：答案不全在第 1 项，判定仍按文字', () {
+    final d = parseRefractionData(
+      File('$dir/data/ch04-observation-refraction.json').readAsStringSync(),
+    );
+    final idx = [
+      for (final p in d.predictions)
+        p.options.indexOf(d.bendOption(d.bendFor(p.from, p.to))),
+    ];
+    expect(idx.toSet().length, greaterThan(1));
+    for (var i = 0; i < d.predictions.length; i++) {
+      expect(d.isPredictionCorrect(d.predictions[i], idx[i]), isTrue);
+    }
   });
 }
