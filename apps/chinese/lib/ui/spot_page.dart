@@ -6,6 +6,7 @@ import 'package:shared/widgets/widgets.dart'
     show
         ChoiceState,
         ChoiceTile,
+        GameSubmitButton,
         LessonScaffold,
         LxCard,
         LxColors,
@@ -195,12 +196,10 @@ class _SpotPageState extends State<SpotPage> {
             if (_s.isComplete)
               Padding(
                 padding: const EdgeInsets.only(top: 12),
-                child: FilledButton(
+                child: GameSubmitButton(
                   key: const ValueKey('spot-next'),
                   onPressed: _next,
-                  child: Text(
-                    _index + 1 >= widget.passages.length ? '完成' : '下一篇',
-                  ),
+                  label: _index + 1 >= widget.passages.length ? '完成' : '下一篇',
                 ),
               ),
           ],

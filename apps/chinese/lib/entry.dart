@@ -1078,7 +1078,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
             padding: const EdgeInsets.only(bottom: 12),
             child: LxButton.secondary(
               key: ValueKey('lesson-point-match-${g.id}'),
-              label: '教材点连线：${g.point}（${g.page}）',
+              label: '教材点连线：${g.point}',
               onPressed: () {
                 final cfg = buildTextbookPointMatchConfig(g, widget.onAnswer);
                 if (cfg == null) return;
@@ -1121,7 +1121,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
           padding: const EdgeInsets.only(bottom: 12),
           child: LxButton.secondary(
             key: ValueKey('point-${g.id}'),
-            label: '教材点专练：${g.point}（${g.page}）',
+            label: '教材点专练：${g.point}',
             onPressed: () {
               final cfg = buildTextbookPointFillConfig(g, widget.onAnswer);
               if (cfg == null) return;
@@ -1142,7 +1142,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
             padding: const EdgeInsets.only(bottom: 12),
             child: LxButton.secondary(
               key: ValueKey('point-${g.id}'),
-              label: '教材点专练：${g.point}（${g.page}）',
+              label: '教材点专练：${g.point}',
               onPressed: () {
                 final cfg = buildTextbookPointChoiceConfig(g, widget.onAnswer);
                 if (cfg == null) return;
@@ -1162,7 +1162,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
             padding: const EdgeInsets.only(bottom: 12),
             child: LxButton.secondary(
               key: ValueKey('point-match-${g.id}'),
-              label: '教材点连线：${g.point}（${g.page}）',
+              label: '教材点连线：${g.point}',
               onPressed: () {
                 final cfg = buildTextbookPointMatchConfig(g, widget.onAnswer);
                 if (cfg == null) return;
