@@ -819,6 +819,26 @@
         { "id": "air", "label": "空气被压缩进钢瓶", "bottle": "same", "why": "加压只让分子间隔变小，分子本身不变。" },
         { "id": "h2o", "label": "水电解前后氢原子、氧原子的种类和个数", "bottle": "atom", "why": "化学变化中分子分开，原子只是重新组合，种类和个数都不变。" }
       ]
+    },
+    {
+      "id": "ps-u04-k003",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
+      "level": 1,
+      "title": "倒水分类：净水方法各管什么",
+      "explain": "沉降、过滤能除去水中不溶性杂质；活性炭吸附色素和异味；蒸馏能得到几乎纯净的水。",
+      "bottles": [
+        { "id": "insol", "name": "除去不溶性杂质" },
+        { "id": "smell", "name": "除去色素和异味" },
+        { "id": "pure", "name": "得到较纯净的水" }
+      ],
+      "items": [
+        { "id": "settle", "label": "静置沉降", "bottle": "insol", "why": "大颗粒泥沙靠重力沉到底部，属于除去不溶性杂质。" },
+        { "id": "filter", "label": "过滤", "bottle": "insol", "why": "滤纸把不溶于水的固体和水分开，除去不溶性杂质。" },
+        { "id": "carbon", "label": "活性炭吸附", "bottle": "smell", "why": "活性炭疏松多孔，能吸附水中的色素和异味。" },
+        { "id": "odor", "label": "除去水中的异味", "bottle": "smell", "why": "异味物质被活性炭吸附，不靠过滤。" },
+        { "id": "distill", "label": "蒸馏", "bottle": "pure", "why": "水汽化后再冷凝，得到几乎不含杂质的蒸馏水。" },
+        { "id": "dwater", "label": "实验室用的蒸馏水", "bottle": "pure", "why": "蒸馏水是经蒸馏得到的较纯净的水。" }
+      ]
     }
   ]
 }
