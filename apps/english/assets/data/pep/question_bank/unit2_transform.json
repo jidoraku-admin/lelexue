@@ -3,7 +3,7 @@
  "volume": "g3a",
  "unit": "u02",
  "itemType": "transform",
- "validation": "not_checked",
+ "validation": "passed",
  "questions": [
   {
    "id": "english.g3.pep.u02.tr001",
@@ -32,7 +32,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -63,7 +63,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 1
   },
   {
@@ -93,7 +93,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   },
   {
@@ -123,7 +123,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   },
   {
@@ -153,7 +153,7 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked",
+   "validation": "passed",
    "lesson": 2
   }
  ]
