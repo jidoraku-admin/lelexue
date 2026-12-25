@@ -66,13 +66,27 @@ List<WordChainRound> roadRoundsForPlay(
   ];
   final out = <WordChainRound>[];
   final keys = <String>{};
+  // 互为反向的同一条路（秋天→秋风、秋风→秋天）只算一条：看起始词加接上的词是不是同一批。
+  final seen = <String>{};
+  String sig(WordChainRound r) => ([
+    r.start.word,
+    for (final c in r.hand)
+      if (c.key == r.start.key) c.word,
+  ]..sort()).join('|');
   for (final r in pool) {
     if (out.length >= count) break;
-    if (keys.add(r.start.key)) out.add(r);
+    if (!keys.contains(r.start.key) && !seen.contains(sig(r))) {
+      keys.add(r.start.key);
+      seen.add(sig(r));
+      out.add(r);
+    }
   }
   for (final r in pool) {
     if (out.length >= count) break;
-    if (!out.contains(r)) out.add(r);
+    if (!out.contains(r) && !seen.contains(sig(r))) {
+      seen.add(sig(r));
+      out.add(r);
+    }
   }
   return out;
 }

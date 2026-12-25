@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
-    show LessonScaffold, LxButton, LxCard, LxColors, SettlementLearnedItem;
+    show LessonScaffold, LxButton, LxCard, LxColors, LxTheme, SettlementLearnedItem;
 
 import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
@@ -373,7 +373,7 @@ class _RulerPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: '$cm',
-          style: const TextStyle(color: LxColors.text, fontSize: 12),
+          style: TextStyle(fontFamily: LxTheme.fontFamily, color: LxColors.text, fontSize: 12),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
