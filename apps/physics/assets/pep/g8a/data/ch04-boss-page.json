@@ -19,6 +19,6 @@
   "remWrong": "未答对。{explanation}",
   "retry": "再试一次",
   "cleared": "击败 Boss！造成 {damage} 点伤害，通过{chapter}章 Boss。",
-  "back": "返回"
+  "back": "下一步"
  }
 }
