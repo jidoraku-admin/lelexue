@@ -10,6 +10,9 @@ import '../domain/judge_listen_choose.dart' show JudgeVerdict;
 import '../domain/ruin_round.dart';
 import '../domain/spaced_review.dart';
 import 'choose_card.dart';
+import 'english_settlement.dart';
+
+import 'package:shared/widgets/settlement_panel.dart';
 
 /// 遗迹修复页面（WBS 8.7，英语-30）：把 RuinRound 接到选择题库与 ChooseCard。
 /// 每处遗迹对应一组复习题（每题只答一次），正确率 ≥ 80% 即修复成功。
@@ -50,6 +53,7 @@ class _RuinPageState extends State<RuinPage> {
   int _cardSeed = 0;
   int _answered = 0;
   int _lit = 0;
+  List<ChooseQuestion> _bank = const [];
   String? _hint;
   bool? _lastOk;
   final Map<String, ChooseQuestion> _byId = {};
@@ -74,6 +78,16 @@ class _RuinPageState extends State<RuinPage> {
     } catch (_) {
       // 该单元没有选择题库：显示「暂无」。
     }
+    _bank = bank;
+    _byId.addAll({for (final q in bank) q.id: q});
+    if (!mounted) return;
+    setState(() {
+      _round = _buildRound(bank);
+      _loaded = true;
+    });
+  }
+
+  RuinRound _buildRound(List<ChooseQuestion> bank) {
     final n = widget.questionsPerRuin;
     final ruins = <Ruin>[];
     for (var i = 0; i + n <= bank.length; i += n) {
@@ -95,12 +109,7 @@ class _RuinPageState extends State<RuinPage> {
         ),
       );
     }
-    _byId.addAll({for (final q in bank) q.id: q});
-    if (!mounted) return;
-    setState(() {
-      _round = RuinRound(ruins);
-      _loaded = true;
-    });
+    return RuinRound(ruins);
   }
 
   void _choose(int index) {
@@ -124,6 +133,32 @@ class _RuinPageState extends State<RuinPage> {
   @override
   Widget build(BuildContext context) {
     final r = _round;
+    if (_loaded && r!.ruins.isNotEmpty && r.finished) {
+      return EnglishSettlement(
+        key: const Key('ruin-result'),
+        // 每题只答一次，答对即首次答对。
+        firstTryCorrect: _lit,
+        total: r.totalQuestions,
+        learned: [
+          for (final q in _bank.take(r.totalQuestions))
+            SettlementLearnedItem(
+              title: q.options[q.answerIndex],
+              explanation: q.explanation.isEmpty
+                  ? '${q.stem} → ${q.options[q.answerIndex]}'
+                  : q.explanation,
+            ),
+        ],
+        replayLabel: '再修一轮',
+        onReplay: () => setState(() {
+          _round = _buildRound(_bank);
+          _answered = 0;
+          _lit = 0;
+          _hint = null;
+          _cardSeed++;
+        }),
+        onBack: () => Navigator.of(context).maybePop(),
+      );
+    }
     return Scaffold(
       appBar: AppBar(
         title: const Text('遗迹修复'),
@@ -133,8 +168,6 @@ class _RuinPageState extends State<RuinPage> {
           ? const LxLoadingView()
           : r!.ruins.isEmpty
           ? const Center(key: Key('ruin-empty'), child: Text('这个单元暂时没有遗迹'))
-          : r.finished
-          ? _result(r)
           : _repair(r),
     );
   }
@@ -184,28 +217,4 @@ class _RuinPageState extends State<RuinPage> {
         ),
     ],
   );
-
-  Widget _result(RuinRound r) {
-    final results = r.results(_today);
-    final repaired = results.where((e) => e.repaired).length;
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            repaired == results.length ? Icons.account_balance : Icons.build,
-          ),
-          Text(
-            '点亮了 $_lit / ${r.totalQuestions} 块石板',
-            key: const Key('ruin-lit'),
-          ),
-          Text(
-            '修复了 $repaired / ${results.length} 处遗迹',
-            key: const Key('ruin-result'),
-          ),
-          if (r.overflow > 0) Text('另有 ${r.overflow} 处遗迹明天再修'),
-        ],
-      ),
-    );
-  }
 }

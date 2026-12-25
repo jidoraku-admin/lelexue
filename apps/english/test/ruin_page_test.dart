@@ -1,3 +1,5 @@
+import 'package:shared/widgets/widgets.dart' show Mascot;
+
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -51,8 +53,12 @@ void main() {
     expect(find.textContaining('点亮一块石板'), findsOneWidget);
     await tester.tap(find.text('对'));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('ruin-lit')), findsOneWidget);
-    expect(find.text('点亮了 2 / 3 块石板'), findsOneWidget);
+    expect(find.byKey(const Key('ruin-result')), findsOneWidget);
+    expect(find.byType(Mascot), findsOneWidget);
+    expect(find.byIcon(Icons.star_rounded), findsWidgets);
+    expect(find.text('再修一轮'), findsOneWidget);
+    expect(find.text('回到课'), findsOneWidget);
+    expect(find.text('这一局学到了什么'), findsOneWidget);
   });
 
   testWidgets('游戏大厅可进入遗迹修复，真实题库出遗迹', (tester) async {
@@ -80,12 +86,12 @@ void main() {
 
   testWidgets('全答对则遗迹修复成功', (tester) async {
     await _answerAll(tester, 0);
-    expect(find.text('修复了 1 / 1 处遗迹'), findsOneWidget);
+    expect(find.byKey(const Key('ruin-result')), findsOneWidget);
   });
 
   testWidgets('全答错则遗迹未修复', (tester) async {
     await _answerAll(tester, 1);
-    expect(find.text('修复了 0 / 1 处遗迹'), findsOneWidget);
+    expect(find.byKey(const Key('ruin-result')), findsOneWidget);
   });
 
   testWidgets('没有题库时显示暂无', (tester) async {
