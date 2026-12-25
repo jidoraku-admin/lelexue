@@ -149,9 +149,9 @@
         },
         {
           "type": "page",
-          "page": "t1_pitch_console",
+          "page": "t1_pitch_studio",
           "lesson": 3,
-          "label": "声音调音台：音调、响度与声的利用",
+          "label": "声音调音台：自己调频率，听音辨高低、响度、音色",
           "key": "entry-ch02-pitch-console"
         },
         {
