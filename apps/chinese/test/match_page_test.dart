@@ -101,6 +101,25 @@ void main() {
       expect(find.text('已配对 0 / ${data.matchPairs.length}'), findsOneWidget);
       expect(find.byKey(const ValueKey('session-result')), findsNothing);
     });
+
+    testWidgets('连线全部配对后结算页附 golden（CH-137）', (tester) async {
+      tester.view.physicalSize = const Size(480, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pump(tester);
+      for (final p in data.matchPairs) {
+        await tester.ensureVisible(find.byKey(ValueKey('left-${p.id}')));
+        await tester.tap(find.byKey(ValueKey('left-${p.id}')));
+        await tester.ensureVisible(find.byKey(ValueKey('right-${p.id}')));
+        await tester.tap(find.byKey(ValueKey('right-${p.id}')));
+        await tester.pump();
+      }
+      expect(find.byKey(const ValueKey('session-result')), findsOneWidget);
+      await expectLater(
+        find.byKey(const ValueKey('session-result')),
+        matchesGoldenFile('goldens/ch137_match_settlement.png'),
+      );
+    });
   });
 
   group('hub 入口', () {
