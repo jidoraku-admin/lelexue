@@ -18,33 +18,6 @@ import 'story/story_data.dart';
 import 'core/slice_progress.dart';
 import 'mastery/mastery_settlement.dart';
 
-/// 参照物图标：用 Material 图标绘制，不依赖系统 emoji 字体（Web 无字体时会显示空白）。
-Widget frameIconWidget(String emoji, double size) {
-  const map = <String, IconData>{
-    '☁️': Icons.cloud_rounded,
-    '⛰️': Icons.landscape_rounded,
-    '⛵': Icons.sailing_rounded,
-    '✈️': Icons.flight_rounded,
-    '🛩️': Icons.flight_rounded,
-    '🌳': Icons.park_rounded,
-    '🏟️': Icons.stadium_rounded,
-    '💡': Icons.lightbulb_rounded,
-    '🗼': Icons.cell_tower_rounded,
-    '🚃': Icons.directions_railway_rounded,
-    '🚆': Icons.train_rounded,
-    '🚙': Icons.directions_car_rounded,
-    '🚗': Icons.directions_car_rounded,
-    '🚚': Icons.local_shipping_rounded,
-    '🧍': Icons.person_rounded,
-    '🧑‍✈️': Icons.person_pin_rounded,
-    '🪵': Icons.forest_rounded,
-    '🛶': Icons.kayaking_rounded,
-  };
-  final data = map[emoji];
-  if (data == null) return Text(emoji, style: TextStyle(fontSize: size));
-  return Icon(data, size: size, color: const Color(0xFF37474F));
-}
-
 class FrameObject {
   const FrameObject(this.label, this.icon, this.v);
   final String label;
@@ -99,6 +72,7 @@ const p4DragTextKeys = [
   'feedbackCorrect',
   'feedbackWrong',
   'next',
+  'finish',
   'summary',
   'passed',
   'failed',
@@ -289,7 +263,7 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
                     top: 14,
                     child: Column(
                       children: [
-                        frameIconWidget(s.icon, 36),
+                        _NameBadge(key: const Key('p4d-subject-badge'), name: s.subject, size: 40),
                         Text(s.subject, style: const TextStyle(fontSize: 12)),
                       ],
                     ),
@@ -326,13 +300,13 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        frameIconWidget(s.objects[i].icon, 28),
+                        _NameBadge(name: s.objects[i].label, size: 32),
                         Text(
                           s.objects[i].label,
                           style: const TextStyle(fontSize: 13),
                         ),
                         if (chosen == i)
-                          const Icon(Icons.flag_rounded, size: 18, color: Colors.red),
+                          Icon(Icons.flag_rounded, size: 18, color: LxColors.error),
                       ],
                     ),
                   ),
@@ -348,13 +322,13 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
               data: 0,
               feedback: Material(
                 color: Colors.transparent,
-                child: Icon(Icons.flag_rounded, size: 40, color: Colors.red),
+                child: Icon(Icons.flag_rounded, size: 40, color: LxColors.error),
               ),
               childWhenDragging: Opacity(
                 opacity: 0.3,
-                child: Icon(Icons.flag_rounded, size: 40, color: Colors.red),
+                child: Icon(Icons.flag_rounded, size: 40, color: LxColors.error),
               ),
-              child: Icon(Icons.flag_rounded, size: 40, color: Colors.red),
+              child: Icon(Icons.flag_rounded, size: 40, color: LxColors.error),
             ),
           )
         else ...[
@@ -379,7 +353,7 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
               _index++;
               _chosen = null;
             }),
-            label: d.text('next'),
+            label: d.text(_index + 1 >= d.scenes.length ? 'finish' : 'next'),
           ),
         ],
       ],
@@ -395,6 +369,10 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
           '${d.text('summary', {'correct': correct, 'total': _results.length})} '
           '${d.text(passed ? 'passed' : 'failed')}',
       learned: [
+        const SettlementLearnedItem(
+          title: '参照物',
+          explanation: '判断运动还是静止要先选参照物：位置相对参照物不变就是静止，变化就是运动，参照物不同结论可以不同。',
+        ),
         SettlementLearnedItem(
           title: '这一局练了什么',
           explanation: settlementText(
@@ -405,6 +383,33 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
       ],
       nextLabel: d.text('back'),
       onNext: () => Navigator.of(context).maybePop(passed),
+    );
+  }
+}
+
+/// 用名称首字做成的圆形标记，代替 emoji（网页版字体可能不渲染 emoji）。
+class _NameBadge extends StatelessWidget {
+  const _NameBadge({super.key, required this.name, required this.size});
+
+  final String name;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = LxColors.subjectColor('physics');
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: c.withValues(alpha: 0.15),
+        shape: BoxShape.circle,
+        border: Border.all(color: c, width: 2),
+      ),
+      child: Text(
+        name.characters.first,
+        style: TextStyle(fontSize: size * 0.5, fontWeight: FontWeight.bold),
+      ),
     );
   }
 }

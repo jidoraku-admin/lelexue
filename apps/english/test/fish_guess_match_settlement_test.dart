@@ -94,6 +94,6 @@ void main() {
         if (cards.evaluate().length < n) break;
       }
     }
-    _expectSettlement(result);
+    _expectSettlement(result, again: '下一步');
   });
 }

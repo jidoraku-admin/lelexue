@@ -31,6 +31,7 @@ const p3PageTextKeys = [
   'feedbackCorrect',
   'feedbackWrong',
   'next',
+  'finish',
   'summary',
   'passed',
   'failed',
@@ -285,9 +286,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
             LxButton.primary(
               key: const Key('p3-next'),
               onPressed: _next,
-              label: _index >= widget.questions.length - 1
-                  ? (d.texts['finish'] ?? d.text('next'))
-                  : d.text('next'),
+              label: d.text(_index + 1 >= widget.questions.length ? 'finish' : 'next'),
             ),
         ],
       ),
@@ -303,6 +302,10 @@ class _P3UniformPageState extends State<P3UniformPage> {
           '${d.text('summary', {'correct': correct, 'total': _results.length})} '
           '${d.text(passed ? 'passed' : 'failed')}',
       learned: [
+        const SettlementLearnedItem(
+          title: '匀速运动',
+          explanation: '相同时间内走过的路程相等，速度不变，就是匀速运动；路程和时间的比值就是速度。',
+        ),
         SettlementLearnedItem(
           title: '这一局练了什么',
           explanation: settlementText(
@@ -317,10 +320,10 @@ class _P3UniformPageState extends State<P3UniformPage> {
   }
 }
 
+/// 取位显示：最多两位小数，去掉多余的 0（0.7999999999999999 → 0.8）。
 String _fmt(double v) {
-  if (v == v.roundToDouble()) return v.toStringAsFixed(0);
   final t = v.toStringAsFixed(2);
-  return t.replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
+  return t.contains('.') ? t.replaceFirst(RegExp(r'\.?0+$'), '') : t;
 }
 
 /// 路程-时间数据表：第一行时间，第二行累计路程。
@@ -334,7 +337,7 @@ class _DataTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final q = question;
     final n = q.cumulativeM.length;
-    String fmt(double v) => _fmt(v);
+    final fmt = _fmt;
     return Table(
       border: TableBorder.all(color: LxColors.outline),
       defaultColumnWidth: const IntrinsicColumnWidth(),

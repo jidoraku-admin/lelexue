@@ -134,6 +134,7 @@ class _WorkshopBridgePageState extends State<WorkshopBridgePage> {
                           : '偏旁「${b.radical}」和这个字的意思有关。',
                     ),
                   ],
+                  onNext: () => Navigator.of(context).pop(),
                   onBackToLesson: () => Navigator.of(context).pop(),
                 ),
               ),

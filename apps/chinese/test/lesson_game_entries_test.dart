@@ -160,6 +160,7 @@ void main() {
       }
       final next = find.byKey(const ValueKey('road-next-btn'));
       if (next.evaluate().isNotEmpty) {
+        await t.ensureVisible(next);
         await t.tap(next);
         await t.pump();
         continue;

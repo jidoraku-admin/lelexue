@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch01_boss_page.dart';
 
 import 'support/ch01_fixture.dart';
+import 'support/settlement_expect.dart';
 
 import 'package:lelexue_physics/entry.dart';
 import 'package:material_ui/material_ui.dart';
@@ -139,6 +140,7 @@ void main() {
         );
       }
       expect(find.textContaining('击败 Boss'), findsOneWidget);
+      expectSettlementShown();
     });
 
     testWidgets('失败后显示薄弱知识点，补救全部答对后可再次挑战', (tester) async {

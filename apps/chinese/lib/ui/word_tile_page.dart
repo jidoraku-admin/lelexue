@@ -12,6 +12,7 @@ import 'package:shared/widgets/widgets.dart'
         LxButton,
         LxCard,
         LxColors,
+        SettlementLearnedItem,
         SettlementPanel;
 
 import '../domain/word_tile_data.dart';
@@ -91,6 +92,27 @@ class _WordTilePageState extends State<WordTilePage> {
     _hint = null;
     _wrongNow = false;
   });
+
+  /// 结算页「这一局学到了什么」：本组每句填好后的整句，加上题目数据里的句意提示。
+  List<SettlementLearnedItem> _learnedItems() => [
+    for (final it in _s.items)
+      SettlementLearnedItem(
+        title: it.answers.join('、'),
+        explanation: [
+          _filled(it),
+          for (final a in it.answers)
+            if (it.hints[a] != null) it.hints[a]!,
+        ].join('\n'),
+      ),
+  ];
+
+  String _filled(WordTileItem it) {
+    var i = 0;
+    return it.sentence.replaceAllMapped(
+      wordTileBlank,
+      (_) => it.answers[i++],
+    );
+  }
 
   Widget _chip(String word, {Key? key, VoidCallback? onTap}) => GestureDetector(
     key: key,
@@ -187,8 +209,11 @@ class _WordTilePageState extends State<WordTilePage> {
                 key: const ValueKey('wt-settlement'),
                 firstTryCorrect: _s.firstTryCorrect,
                 total: _s.total,
-                nextLabel: '下一组',
-                onNext: _lastGroup ? null : _next,
+                learned: _learnedItems(),
+                nextLabel: _lastGroup ? '下一步' : '下一组',
+                onNext: _lastGroup
+                    ? () => Navigator.of(context).maybePop()
+                    : _next,
                 onReplay: _lastGroup ? _again : null,
                 onBackToLesson: () => Navigator.of(context).maybePop(),
               ),

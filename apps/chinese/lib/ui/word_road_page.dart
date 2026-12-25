@@ -5,7 +5,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
-    show LessonScaffold, LxButton, LxCard, LxColors, SettlementPanel;
+    show
+        LessonScaffold,
+        LxButton,
+        LxCard,
+        LxColors,
+        SettlementLearnedItem,
+        SettlementPanel;
 
 import '../domain/word_chain_session.dart';
 import 'word_road_board.dart';
@@ -172,6 +178,16 @@ class _WordRoadPageState extends State<WordRoadPage> {
                 key: const ValueKey('road-settlement'),
                 firstTryCorrect: _firstTry,
                 total: _queue.length,
+                learned: [
+                  for (final r in widget.rounds)
+                    SettlementLearnedItem(
+                      title: '「${r.start.key}」的词语接龙',
+                      explanation: r.hint.isNotEmpty
+                          ? r.hint
+                          : '含有「${r.start.key}」的词语都能接在它后面。',
+                    ),
+                ],
+                onNext: () => Navigator.of(context).maybePop(),
                 onReplay: _again,
                 onBackToLesson: () => Navigator.of(context).maybePop(),
               ),

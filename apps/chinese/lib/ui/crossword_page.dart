@@ -175,12 +175,13 @@ class _CrosswordPageState extends State<CrosswordPage> {
           learned: [
             for (final p in _pairs)
               for (final w in [p.across, p.down])
-              SettlementLearnedItem(
-                title: w,
-                explanation: widget.explanations[w] ?? '「$w」是本单元课本里的词语。',
-              ),
+                SettlementLearnedItem(
+                  title: w,
+                  explanation: widget.explanations[w] ?? '「$w」是本单元课本里的词语。',
+                ),
           ],
           onReplay: _again,
+          onNext: () => Navigator.of(context).maybePop(),
           onBackToLesson: () => Navigator.of(context).maybePop(),
         ),
       );

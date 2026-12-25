@@ -198,9 +198,12 @@ class _ReadingPageState extends State<ReadingPage> {
                   for (final q in widget.data.questions)
                     SettlementLearnedItem(
                       title: q.question,
-                      explanation: '答案是「${q.options[q.answerIndex]}」。',
+                      explanation: '答案：${q.options[q.answerIndex]}。',
                     ),
                 ],
+                onNext:
+                    widget.onExit ??
+                    () => Navigator.maybeOf(context)?.maybePop(),
                 onReplay: _restart,
                 onBackToLesson:
                     widget.onExit ??
