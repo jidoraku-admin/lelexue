@@ -44,7 +44,6 @@ class QuizPage extends StatefulWidget {
 class _QuizPageState extends State<QuizPage> {
   int _index = 0;
   int? _selected;
-  int _correctCount = 0;
   int _newMasteryCount = 0;
   bool _finished = false;
   int _streak = 0;
@@ -52,6 +51,7 @@ class _QuizPageState extends State<QuizPage> {
   int _bestStreak = 0;
   late final List<Question> _queue = [...widget.questions];
   final Set<String> _retried = {};
+  final Set<String> _missedFirst = {};
   final Set<String> _learnedPoints = {};
 
   bool get _linked => widget.onBackToLearn != null;
@@ -72,7 +72,6 @@ class _QuizPageState extends State<QuizPage> {
     setState(() {
       _selected = option;
       if (correct) {
-        _correctCount++;
         _streak++;
         if (_streak > _bestStreak) _bestStreak = _streak;
         _learnedPoints.add(q.knowledgePointId);
@@ -80,6 +79,7 @@ class _QuizPageState extends State<QuizPage> {
       } else {
         _streak = 0;
         _wrongRun++;
+        _missedFirst.add(q.id);
         if (_linked && _retried.add(q.id)) _queue.add(q);
       }
       if (reached) _newMasteryCount++;
@@ -329,9 +329,11 @@ class _QuizPageState extends State<QuizPage> {
   }
 
   Widget _buildSummary() {
+    // 星级随首次正确率：错题回收再答对不算首次答对，总数按原题数。
+    final total = widget.questions.length;
     return ChemistryResult(
-      correct: _correctCount,
-      total: _queue.length,
+      correct: total - _missedFirst.length,
+      total: total,
       learnedCount: _linked ? _learnedPoints.length : _newMasteryCount,
       extraLine: _linked
           ? '本次学会了：${_learnedPoints.length} 个知识点，最高连击 $_bestStreak'

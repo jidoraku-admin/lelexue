@@ -6,6 +6,7 @@ import 'unit1_fixture.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/slices/e1_collect_method/e1_page.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/widgets/widgets.dart';
 
 void main() {
   testWidgets('E1 全部答对：显示结果并记录 1★ 掌握草稿', (tester) async {
@@ -53,5 +54,27 @@ void main() {
       findsOneWidget,
     );
     expect(find.text(first.explanation), findsOneWidget);
+  });
+
+  testWidgets('E1 错一题：结算页显示乐乐、星级、下一步，且首次正确率少 1', (tester) async {
+    final scoring = ChemistryScoring(userId: UserId('test-user'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: E1Page(scoring: scoring, questions: e1Questions),
+      ),
+    );
+    for (final q in e1Questions) {
+      final wrong = q == e1Questions.first;
+      final pick = wrong ? (q.answerIndex + 1) % q.options.length : q.answerIndex;
+      await tester.tap(find.text(q.options[pick]));
+      await tester.pump();
+      await tester.tap(find.text(q == e1Questions.last ? '查看结果' : '下一题'));
+      await tester.pump();
+    }
+    final n = e1Questions.length;
+    expect(find.textContaining('本轮答对 ${n - 1} / $n'), findsOneWidget);
+    expect(find.byType(Mascot), findsWidgets);
+    expect(find.byIcon(Icons.star_rounded), findsWidgets);
+    expect(find.text('回到课程'), findsOneWidget);
   });
 }
