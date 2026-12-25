@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/catalog.dart';
 import 'feedback_entry.dart';
+
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import 'package:shared/game_kit/engines.dart';
@@ -16,6 +17,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'build_button_theme.dart';
 
 import 'ch02_workshop_soundproof.dart';
+import 'physics_settlement.dart';
 import 'hub_texts.dart';
 
 class Ch02WorkshopSoundproofPage extends StatefulWidget {
@@ -219,22 +221,13 @@ class _Ch02WorkshopSoundproofPageState
         ]);
       case _Phase.done:
         final predOk = _predicted == d.weakest(_build!.placements);
-        final stars = SoundproofData.stars(
-          attempt: _attempt,
-          predictionOk: predOk,
-        );
-        c.addAll([
-          Text(d.text('doneTitle')),
-          Text(
-            d.text('stars', {
-              'stars': stars,
-              'attempt': _attempt,
-              'pred': d.text(predOk ? 'predOk' : 'predOff'),
-            }),
-            key: const Key('w2-stars'),
+        c.add(
+          Ch02WorkshopDoneView(
+            data: d,
+            predictionOk: predOk,
+            attempt: _attempt,
           ),
-          Text(d.text('takeaway', {'s': d.takeaway})),
-        ]);
+        );
     }
     return LessonScaffold(
       subject: 'physics',
@@ -247,6 +240,45 @@ class _Ch02WorkshopSoundproofPageState
         unit: 'u2',
       ),
       body: ListView(padding: const EdgeInsets.all(16), children: c),
+    );
+  }
+}
+
+/// 工坊结算：换成统一结算页（PH-IN-83）。
+class Ch02WorkshopDoneView extends StatelessWidget {
+  const Ch02WorkshopDoneView({
+    super.key,
+    required this.data,
+    required this.predictionOk,
+    required this.attempt,
+  });
+
+  final SoundproofData data;
+  final bool predictionOk;
+  final int attempt;
+
+  @override
+  Widget build(BuildContext context) {
+    final d = data;
+    final stars = SoundproofData.stars(
+      attempt: attempt,
+      predictionOk: predictionOk,
+    );
+    return PhysicsSettlement(
+      key: const Key('w2-settlement'),
+      results: [predictionOk, attempt <= 2],
+      summaryLine: d.text('stars', {
+        'stars': stars,
+        'attempt': attempt,
+        'pred': d.text(predictionOk ? 'predOk' : 'predOff'),
+      }),
+      learned: [
+        SettlementLearnedItem(
+          title: d.text('doneTitle'),
+          explanation: d.text('takeaway', {'s': d.takeaway}),
+        ),
+      ],
+      onBackToLesson: () => Navigator.of(context).maybePop(),
     );
   }
 }
