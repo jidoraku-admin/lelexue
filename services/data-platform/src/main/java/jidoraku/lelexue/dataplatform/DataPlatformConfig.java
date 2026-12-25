@@ -10,7 +10,8 @@ public record DataPlatformConfig(
         String identityDbUrl,
         String bindHost,
         int port,
-        boolean referralEnabled) {
+        boolean referralEnabled,
+        String opsToken) {
 
     public static DataPlatformConfig fromEnv(Map<String, String> env) {
         String portText = opt(env, "DATA_PLATFORM_PORT", "8082");
@@ -30,7 +31,8 @@ public record DataPlatformConfig(
                 opt(env, "DATA_PLATFORM_IDENTITY_DB_URL", ""),
                 opt(env, "DATA_PLATFORM_BIND_HOST", "127.0.0.1"),
                 port,
-                Boolean.parseBoolean(opt(env, "DATA_PLATFORM_REFERRAL_ENABLED", "false")));
+                Boolean.parseBoolean(opt(env, "DATA_PLATFORM_REFERRAL_ENABLED", "false")),
+                opt(env, "DATA_PLATFORM_OPS_TOKEN", ""));
     }
 
     private static String opt(Map<String, String> env, String k, String d) {
@@ -49,6 +51,6 @@ public record DataPlatformConfig(
     @Override
     public String toString() {
         return "DataPlatformConfig[bind=" + bindHost + ":" + port + ", referral=" + referralEnabled
-                + ", identityDb=" + (identityDbUrl.isEmpty() ? "off" : "on") + "]";
+                + ", opsDelete=" + (opsToken.isEmpty() ? "off" : "on") + ", identityDb=" + (identityDbUrl.isEmpty() ? "off" : "on") + "]";
     }
 }

@@ -2696,6 +2696,61 @@
           "彩"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr40",
+        "lesson": 19,
+        "sentence": "他做错了事，心里感到很___。",
+        "options": [
+          "惭愧",
+          "会议",
+          "火焰"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr41",
+        "lesson": 19,
+        "sentence": "两个国家之间做买卖，叫作___。",
+        "options": [
+          "贸易",
+          "幻想",
+          "政府"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr42",
+        "lesson": 19,
+        "sentence": "同学们正在开班级___，商量春游的事。",
+        "options": [
+          "会议",
+          "惭愧",
+          "贸易"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr43",
+        "lesson": 19,
+        "sentence": "妈妈把生日礼物___给了我。",
+        "options": [
+          "赠送",
+          "火焰",
+          "政府"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr44",
+        "lesson": 19,
+        "sentence": "他___爱读书，而且爱写字。",
+        "options": [
+          "不仅",
+          "火焰",
+          "幻想"
+        ],
+        "answerIndex": 0
       }
     ]
   },
