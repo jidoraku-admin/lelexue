@@ -5,6 +5,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
 import '../domain/crossword_round.dart';
+import '../domain/lesson_scope.dart';
 import '../domain/unit.dart';
 import '../feedback_entry.dart';
 import 'english_settlement.dart';
@@ -15,9 +16,12 @@ import 'lx_loading_view.dart';
 /// 交叉填字（EN-T-396 第二阶段）：看中文意思，点字母盘把单词填进格子，横竖词共用字母。
 /// 不限时、不扣分、不会输。第一局用发光圈教会点哪个字母。判定在 [CrosswordRound]。
 class CrosswordPage extends StatefulWidget {
-  const CrosswordPage({super.key, required this.assetPath});
+  const CrosswordPage({super.key, required this.assetPath, this.lesson});
 
   final String assetPath;
+
+  /// 课号（从 1 起）：只用本课和已学过各课的词；空则取整个单元（EN-T-473）。
+  final int? lesson;
 
   @override
   State<CrosswordPage> createState() => _CrosswordPageState();
@@ -45,7 +49,7 @@ class _CrosswordPageState extends State<CrosswordPage> {
 
   void _start(Unit unit) {
     final placed = crosswordFrom([
-      for (final w in unit.words) (en: w.en, zh: w.zh),
+      ...unitWordsForLesson(unit, widget.lesson),
     ], offset: _turn * 3);
     _turn++;
     _round = placed == null ? null : CrosswordRound(placed);
