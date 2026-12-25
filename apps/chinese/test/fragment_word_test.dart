@@ -46,8 +46,8 @@ void main() {
 
   test('换组与不足时取全部', () {
     final all = ['春天', '花开', '山水', '大地', '白云'];
-    expect(pickFragmentWords(all, 0), ['春天', '花开', '山水', '大地']);
-    expect(pickFragmentWords(all, 1).length, 4);
+    expect(pickFragmentWords(all, 0), ['春天', '花开', '山水', '大地', '白云']);
+    expect(pickFragmentWords(all, 1).length, 5);
     expect(pickFragmentWords(['春天'], 3), ['春天']);
   });
 
