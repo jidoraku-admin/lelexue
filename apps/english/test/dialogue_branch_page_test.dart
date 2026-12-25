@@ -67,11 +67,13 @@ void main() {
     expect(find.text('第 2 / 3 句'), findsOneWidget);
     await pick(1);
     expect(find.byKey(const Key('branch-retry')), findsOneWidget);
+    expect(find.byKey(const Key('branch-smooth-d1')), findsOneWidget);
     await pick(1);
+    expect(find.byKey(const Key('branch-detour-d2')), findsOneWidget);
     expect(find.text('第 3 / 3 句'), findsOneWidget);
     await pick(0);
     expect(find.byKey(const Key('branch-result')), findsOneWidget);
-    expect(find.textContaining('聊得很顺利'), findsOneWidget);
+    expect(find.text('再聊一次'), findsOneWidget);
   });
 
   testWidgets('没有题库时显示暂无', (tester) async {
