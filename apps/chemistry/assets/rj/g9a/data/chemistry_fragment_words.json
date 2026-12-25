@@ -1300,6 +1300,19 @@
       "extraFragments": []
     },
     {
+      "id": "fw-u05-k001-l2",
+      "knowledgePointId": "chemistry.g9.v1.u05.k001",
+      "level": 2,
+      "title": "碎片拼词：质量守恒定律（再来一关）",
+      "explain": "化学反应前后，原子的种类、数目和质量都不变，所以反应前后物质的总质量不变。",
+      "targets": [
+        {"id": "fe-u5k1b", "prompt": "铁钉的元素符号", "answer": ["Fe"], "learn": "铁的元素符号是 Fe，铁钉与硫酸铜溶液反应是验证质量守恒的实验。"},
+        {"id": "cuso4-u5k1b", "prompt": "硫酸铜的化学式", "answer": ["Cu", "S", "O", "₄"], "learn": "硫酸铜的化学式是 CuSO₄，它的溶液与铁钉反应，反应前后总质量不变。"},
+        {"id": "p2o5-u5k1b", "prompt": "红磷燃烧生成的五氧化二磷的化学式", "answer": ["P", "₂", "O", "₅"], "learn": "五氧化二磷的化学式是 P₂O₅，红磷在密闭容器中燃烧，反应前后总质量不变。"}
+      ],
+      "extraFragments": []
+    },
+    {
       "id": "fw-u05-k006",
       "knowledgePointId": "chemistry.g9.v1.u05.k006",
       "level": 1,
