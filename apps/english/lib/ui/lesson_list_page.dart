@@ -743,7 +743,9 @@ class _LessonListPageState extends State<LessonListPage> {
   List<Widget> _playRow(_Loaded d, Lesson lesson) {
     final games = [
       for (final id in d.play[lesson.number] ?? const <String>[])
-        if (lessonPlayGames[id] != null) MapEntry(id, lessonPlayGames[id]!),
+        // EN-T-505：本单元没有数据的游戏不显示（灰按钮像内部备注，点不动）。
+        if (lessonPlayGames[id] != null && !d.unavailable.contains(id))
+          MapEntry(id, lessonPlayGames[id]!),
     ];
     if (games.isEmpty) return const [];
     return [
@@ -755,18 +757,14 @@ class _LessonListPageState extends State<LessonListPage> {
             LxButton.subject(
               'english',
               key: ValueKey<String>('play-${lesson.number}-${g.key}'),
-              label: d.unavailable.contains(g.key)
-                  ? '${g.value.title} · ${_unavailableReason(g.key)}'
-                  : '玩 · ${g.value.title}',
+              label: '玩 · ${g.value.title}',
               expand: false,
-              onPressed: d.unavailable.contains(g.key)
-                  ? null
-                  : () => Navigator.of(context).push<void>(
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            g.value.build(widget.assetPath, lesson.number),
-                      ),
-                    ),
+              onPressed: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (_) =>
+                      g.value.build(widget.assetPath, lesson.number),
+                ),
+              ),
             ),
         ],
       ),
