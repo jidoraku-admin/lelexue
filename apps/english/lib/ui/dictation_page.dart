@@ -12,6 +12,8 @@ import '../data/dictation_store.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/dictation.dart';
+import 'english_settlement.dart';
+import 'package:shared/widgets/settlement_panel.dart';
 
 /// 听写页（EN-T-292）：听音、写在纸上、翻卡自己对照。不计时、不打分、不收集书写。
 class DictationPage extends StatefulWidget {
@@ -98,6 +100,24 @@ class _DictationPageState extends State<DictationPage> {
     _speak();
   }
 
+  Future<void> _replay() async {
+    final unit = jsonDecode(
+      await englishBundle.loadString(widget.unitAsset),
+    ) as Map<String, dynamic>;
+    final audio = jsonDecode(
+      await englishBundle.loadString('assets/audio/audio_index.json'),
+    ) as Map<String, dynamic>;
+    final pool = buildDictationPool(unit, audio.keys.toSet());
+    if (pool.isEmpty || !mounted) return;
+    setState(() {
+      _session = DictationSession(
+        pickDictationSet(pool, preferred: widget.wrongWords),
+      );
+      _flipped = false;
+    });
+    _speak();
+  }
+
   @override
   void dispose() {
     _speech.dispose();
@@ -113,23 +133,16 @@ class _DictationPageState extends State<DictationPage> {
     } else if (s == null) {
       body = const Center(child: Text('这个单元暂时没有可听写的内容。'));
     } else if (s.done) {
-      body = Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              '今天写了 ${s.writtenCount} 个',
-              key: const Key('dictation-done'),
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 16),
-            LxButton.primary(
-              key: const Key('dictation-back'),
-              label: '返回',
-              onPressed: () => Navigator.of(context).pop(),
-            ),
-          ],
-        ),
+      return EnglishSettlement(
+        key: const Key('dictation-done'),
+        firstTryCorrect: s.firstTryCorrect,
+        total: s.items.length,
+        learned: [
+          for (final e in s.items)
+            SettlementLearnedItem(title: e.text, explanation: e.zh),
+        ],
+        onReplay: _replay,
+        onBack: () => Navigator.of(context).pop(),
       );
     } else {
       final c = s.current!;

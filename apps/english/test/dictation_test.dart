@@ -1,3 +1,5 @@
+import 'package:shared/widgets/widgets.dart' show Mascot;
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -124,7 +126,21 @@ void main() {
       );
       await t.pump();
     }
-    expect(find.text('今天写了 5 个'), findsOneWidget);
+    expect(find.byKey(const Key('dictation-done')), findsOneWidget);
+    expect(find.byType(Mascot), findsOneWidget, reason: '没有乐乐');
+    expect(find.byIcon(Icons.star_rounded), findsWidgets);
+    expect(find.text('回到课'), findsOneWidget);
+    expect(find.text('这一局学到了什么'), findsOneWidget);
+    expect(find.text('再来一组'), findsOneWidget);
     expect(prefs.getString('english.unit1.dictation'), isNull);
+  });
+
+  test('首次写对个数：再练一次的不算', () {
+    final pool = buildDictationPool(_unit(), _audio());
+    final s = DictationSession(pickDictationSet(pool, random: Random(3)));
+    expect(s.firstTryCorrect, 5);
+    s.next(retry: true);
+    s.next(retry: false);
+    expect(s.firstTryCorrect, 4);
   });
 }
