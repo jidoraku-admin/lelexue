@@ -19,10 +19,11 @@
     },
     {
      "id": "u1-p2",
-     "title": "再见",
-     "zh": "嗨！很高兴认识你。我也是。再见！",
+     "title": "打招呼和再见",
+     "zh": "嗨！你好！很高兴认识你。我也很高兴认识你。再见！",
      "chunks": [
       "Hi!",
+      "Hello!",
       "Nice to meet you.",
       "Nice to meet you too.",
       "Bye!"
