@@ -48,12 +48,24 @@ List<WordChainRound> roadRoundsForPlay(
   List<WordChainRound> unit, {
   int count = 5,
 }) {
-  final out = List.of(lesson);
-  for (final r in unit) {
+  // 先按接龙字各取一条（本课优先，不足用单元内的补），再用同字的补满，
+  // 避免一局五条路里同一个字占三条、前后两条几乎一样。
+  final pool = [
+    ...lesson,
+    for (final r in unit)
+      if (!lesson.contains(r)) r,
+  ];
+  final out = <WordChainRound>[];
+  final keys = <String>{};
+  for (final r in pool) {
+    if (out.length >= count) break;
+    if (keys.add(r.start.key)) out.add(r);
+  }
+  for (final r in pool) {
     if (out.length >= count) break;
     if (!out.contains(r)) out.add(r);
   }
-  return out.take(count).toList();
+  return out;
 }
 
 class WordRoadPage extends StatefulWidget {

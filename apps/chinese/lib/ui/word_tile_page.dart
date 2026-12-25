@@ -81,7 +81,8 @@ class _WordTilePageState extends State<WordTilePage> {
       if (_wrongNow) {
         for (var i = 0; i < cur.blanks; i++) {
           if (before[i] != cur.answers[i]) {
-            _wrongMsg = '「${before[i]}」放在这里读不通，换个词再读一读';
+            final w = before[i]!.runes.length == 1 ? '字' : '词';
+            _wrongMsg = '「${before[i]}」放在这里读不通，换个$w再读一读';
             break;
           }
         }
