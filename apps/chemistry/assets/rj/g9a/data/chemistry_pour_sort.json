@@ -527,6 +527,26 @@
       ]
     },
     {
+      "id": "ps-u03-k004-b",
+      "knowledgePointId": "chemistry.g9.v1.u03.k004",
+      "level": 2,
+      "title": "倒水分类：原子的构成（再来一关）",
+      "explain": "原子由居于中心的原子核和核外电子构成；原子核由质子和中子构成，原子的质量主要集中在原子核上；原子里质子数等于电子数。",
+      "bottles": [
+        {"id": "core", "name": "在原子核里"},
+        {"id": "out", "name": "在原子核外"},
+        {"id": "none", "name": "不是原子的构成粒子"}
+      ],
+      "items": [
+        {"id": "a1", "label": "质子", "bottle": "core", "why": "质子和中子一起构成原子核，位于原子中心。"},
+        {"id": "a2", "label": "中子", "bottle": "core", "why": "中子在原子核里，不带电。"},
+        {"id": "b1", "label": "电子", "bottle": "out", "why": "电子在核外空间运动，质量很小。"},
+        {"id": "b2", "label": "氢原子的 1 个电子", "bottle": "out", "why": "氢原子核外只有 1 个电子，在核外运动。"},
+        {"id": "c1", "label": "水分子", "bottle": "none", "why": "水分子是由原子构成的粒子，不是原子的构成粒子。"},
+        {"id": "c2", "label": "钠离子", "bottle": "none", "why": "离子是原子得失电子后形成的粒子，不是原子的组成部分。"}
+      ]
+    },
+    {
       "id": "ps-u01-k001",
       "knowledgePointId": "chemistry.g9.v1.u01.k001",
       "level": 1,
