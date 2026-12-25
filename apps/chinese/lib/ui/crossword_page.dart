@@ -234,16 +234,20 @@ class _CrosswordPageState extends State<CrosswordPage> {
               ),
             ),
           ),
-          if (_bounce)
-            const Padding(
-              padding: EdgeInsets.only(top: 8),
-              child: Text(
-                '这格不是这个字，再试试',
-                key: ValueKey('cross-bounce'),
-                textAlign: TextAlign.center,
-                style: TextStyle(color: LxColors.textSecondary),
-              ),
+          // CH-144：提示放固定高度区域，出现与否都不挤动下面的字块。
+          SizedBox(
+            height: 32,
+            child: Center(
+              child: _bounce
+                  ? const Text(
+                      '这格不是这个字，再试试',
+                      key: ValueKey('cross-bounce'),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: LxColors.textSecondary),
+                    )
+                  : null,
             ),
+          ),
           const SizedBox(height: 16),
           Wrap(
             alignment: WrapAlignment.center,
