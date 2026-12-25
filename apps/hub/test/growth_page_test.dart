@@ -113,8 +113,10 @@ class _Learned implements LearnedOverviewProvider {
   final bool fail;
   @override
   SubjectCode get subject => data.subject;
+  String? lastStudent;
   @override
-  Future<SubjectLearned> load() async {
+  Future<SubjectLearned> load({String? studentId}) async {
+    lastStudent = studentId;
     if (fail) throw StateError('boom');
     return data;
   }

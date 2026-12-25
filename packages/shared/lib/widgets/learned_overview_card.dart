@@ -17,10 +17,11 @@ const _subjectNames = {
 /// 每科一张卡：学会了 N 个、再玩一次更牢 M 个；点某一项通过 [onOpen] 直达那一课。
 /// 不排名、不画雷达、不显示个人信息。
 class LearnedOverviewCard extends StatelessWidget {
-  const LearnedOverviewCard({super.key, required this.subjects, required this.onOpen});
+  const LearnedOverviewCard({super.key, required this.subjects, this.onOpen});
 
   final List<SubjectLearned> subjects;
-  final void Function(SubjectCode subject, ReplayItem item) onOpen;
+  /// 为空时只读（家长视图）：知识点只显示，不跳转。
+  final void Function(SubjectCode subject, ReplayItem item)? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +31,7 @@ class LearnedOverviewCard extends StatelessWidget {
         for (final s in subjects)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: _SubjectTile(data: s, onOpen: (i) => onOpen(s.subject, i)),
+            child: _SubjectTile(data: s, onOpen: onOpen == null ? null : (i) => onOpen!(s.subject, i)),
           ),
       ],
     );
@@ -40,7 +41,7 @@ class LearnedOverviewCard extends StatelessWidget {
 class _SubjectTile extends StatefulWidget {
   const _SubjectTile({required this.data, required this.onOpen});
   final SubjectLearned data;
-  final void Function(ReplayItem) onOpen;
+  final void Function(ReplayItem)? onOpen;
 
   @override
   State<_SubjectTile> createState() => _SubjectTileState();
@@ -87,12 +88,20 @@ class _SubjectTileState extends State<_SubjectTile> {
                   style: TextStyle(fontSize: UiTokens.bodyFont, color: color)),
           ],
           for (final item in items)
-            TextButton(
+            if (widget.onOpen == null)
+              Padding(
+                key: Key('replay-${item.id}'),
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Text(item.title,
+                    style: TextStyle(fontSize: UiTokens.bodyFont, color: color)),
+              )
+            else
+              TextButton(
               key: Key('replay-${item.id}'),
               style: TextButton.styleFrom(
                   alignment: Alignment.centerLeft,
                   minimumSize: const Size(UiTokens.minTouch, UiTokens.minTouch)),
-              onPressed: () => widget.onOpen(item),
+              onPressed: () => widget.onOpen!(item),
               child: Text('${item.title} ›',
                   style: TextStyle(fontSize: UiTokens.bodyFont, color: color)),
             ),
