@@ -75,7 +75,7 @@ void main() {
       }
       expect(tester.takeException(), isNull);
       expect(result, findsOneWidget);
-      expect(find.text('再来一组'), findsOneWidget);
+      expect(find.text('下一步'), findsOneWidget);
       // EN-T-400：统一结算页有乐乐、星级、下一步。
       expect(find.byType(Mascot), findsOneWidget);
       expect(find.byIcon(Icons.star_rounded), findsWidgets);

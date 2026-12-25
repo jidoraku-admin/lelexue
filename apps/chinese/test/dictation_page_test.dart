@@ -56,6 +56,10 @@ void main() {
     expect(reported, {'清'});
     // CH-139：走到共通统一结算页。
     expect(find.byType(SettlementPanel), findsOneWidget);
+    await expectLater(
+      find.byType(SettlementPanel),
+      matchesGoldenFile('goldens/ch139_dictation_settlement.png'),
+    );
   });
 
   testWidgets('CH-136 ④：没有录音时改看拼音写字，仍可走完', (t) async {

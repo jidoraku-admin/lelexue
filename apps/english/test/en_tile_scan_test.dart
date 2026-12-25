@@ -6,6 +6,24 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/widgets/widgets.dart';
 
 void main() {
+  test('扫描：英语 lib/ui 所有 TextStyle 都带共通字体族（EN-T-402）', () {
+    for (final e in Directory('lib/ui').listSync().whereType<File>()) {
+      final src = e.readAsStringSync();
+      for (final m in RegExp(r'TextStyle\(').allMatches(src)) {
+        final tail = src.substring(
+          m.start,
+          (m.start + 200).clamp(0, src.length),
+        );
+        if (tail.startsWith('TextStyle()')) continue;
+        expect(
+          tail.contains('fontFamily'),
+          isTrue,
+          reason: '${e.path} 有未带字体族的 TextStyle',
+        );
+      }
+    }
+  });
+
   test('牌面文字样式带共通字体族', () {
     expect(enTileStyle().fontFamily, LxTheme.fontFamily);
   });
@@ -16,14 +34,6 @@ void main() {
       'crossword_page.dart',
       'match_clear_page.dart',
       'sentence_tap_page.dart',
-      'choose_card.dart',
-      'exam_hall_page.dart',
-      'guess_sort_page.dart',
-      'ruin_puzzle_page.dart',
-      'sort_box_page.dart',
-      'spell_spot_page.dart',
-      'triple_clear_page.dart',
-      'word_drag_page.dart',
     ];
     for (final f in pages) {
       final src = File('lib/ui/$f').readAsStringSync();
@@ -37,17 +47,11 @@ void main() {
         isFalse,
         reason: '$f 仍有未带字体族的 const TextStyle',
       );
-      if (!const {
-        'sort_box_page.dart',
-        'spell_spot_page.dart',
-        'triple_clear_page.dart',
-      }.contains(f)) {
-        expect(
-          src.contains('OutlinedButton('),
-          isFalse,
-          reason: '$f 仍用 OutlinedButton 画牌面',
-        );
-      }
+      expect(
+        src.contains('OutlinedButton('),
+        isFalse,
+        reason: '$f 仍用 OutlinedButton 画牌面',
+      );
     }
   });
 

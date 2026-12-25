@@ -112,7 +112,7 @@ class _DailySessionPageState extends State<DailySessionPage> {
     Text(
       s.headlineZh,
       key: const ValueKey('session-complete-headline'),
-      style: const TextStyle(fontSize: 18),
+      style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 18),
     ),
     const SizedBox(height: 8),
     Text(
@@ -276,7 +276,7 @@ class _DailySessionPageState extends State<DailySessionPage> {
           const Text(
             '今天的学习完成啦！',
             key: ValueKey('session-done'),
-            style: TextStyle(fontSize: 22),
+            style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 22),
           ),
           const SizedBox(height: 12),
           if (_summary != null) ..._summaryBody(_summary!),
@@ -355,6 +355,7 @@ class _PhasePill extends StatelessWidget {
     child: Text(
       text,
       style: TextStyle(
+        fontFamily: LxTheme.fontFamily,
         fontSize: 14,
         fontWeight: FontWeight.w600,
         color: active ? Colors.white : LxColors.text,

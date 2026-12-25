@@ -1,4 +1,7 @@
 import '../feedback_entry.dart';
+
+import 'package:shared/widgets/widgets.dart';
+
 import '../data/english_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -11,8 +14,6 @@ import '../domain/ruin_round.dart';
 import '../domain/spaced_review.dart';
 import 'choose_card.dart';
 import 'english_settlement.dart';
-
-import 'package:shared/widgets/settlement_panel.dart';
 
 /// 遗迹修复页面（WBS 8.7，英语-30）：把 RuinRound 接到选择题库与 ChooseCard。
 /// 每处遗迹对应一组复习题（每题只答一次），正确率 ≥ 80% 即修复成功。
@@ -150,7 +151,6 @@ class _RuinPageState extends State<RuinPage> {
                   : q.explanation,
             ),
         ],
-        replayLabel: '再修一轮',
         onReplay: () => setState(() {
           _round = _buildRound(_bank);
           _answered = 0;
@@ -192,6 +192,7 @@ class _RuinPageState extends State<RuinPage> {
               _hint!,
               key: const Key('ruin-hint'),
               style: TextStyle(
+                fontFamily: LxTheme.fontFamily,
                 fontWeight: FontWeight.w700,
                 color: _lastOk!
                     ? const Color(0xFF2E7D32)
@@ -229,6 +230,7 @@ class _RuinPageState extends State<RuinPage> {
         child = const Text(
           '?',
           style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
             fontWeight: FontWeight.w900,
             color: Color(0xFFB26A00),
           ),
@@ -274,7 +276,10 @@ class _RuinPageState extends State<RuinPage> {
                   child: Text(
                     allOk ? '已修复' : '还有裂缝',
                     key: Key('ruin-row-${start ~/ per}'),
-                    style: const TextStyle(fontWeight: FontWeight.w700),
+                    style: TextStyle(
+                      fontFamily: LxTheme.fontFamily,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
             ],

@@ -160,6 +160,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
                     Text(
                       w.zh,
                       style: TextStyle(
+                        fontFamily: LxTheme.fontFamily,
                         fontSize: 18,
                         decoration: r.learned.contains(w)
                             ? TextDecoration.lineThrough

@@ -477,7 +477,8 @@ class _UnitMapPageState extends State<UnitMapPage> {
                               const SizedBox(height: 8),
                               Text(
                                 unit.scenario,
-                                style: const TextStyle(
+                                style: TextStyle(
+                                  fontFamily: LxTheme.fontFamily,
                                   fontSize: 16,
                                   height: 1.5,
                                 ),
@@ -621,7 +622,11 @@ Widget _decorationStrip(List<String> ids) {
                 const SizedBox(width: 6),
                 Text(
                   decorationNames[id] ?? id,
-                  style: const TextStyle(fontSize: 14, color: LxColors.text),
+                  style: TextStyle(
+                    fontFamily: LxTheme.fontFamily,
+                    fontSize: 14,
+                    color: LxColors.text,
+                  ),
                 ),
               ],
             ),

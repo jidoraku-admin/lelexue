@@ -50,6 +50,11 @@ void main() {
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     expect(find.byType(SettlementPanel), findsOneWidget);
     expect(find.text('回到课'), findsWidgets);
+    // 决定 0094：复查题结算页 golden 图。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/review_settlement.png'),
+    );
   });
 
   testWidgets('答错：显示正确答案与原理解释，不通过、不扣分', (tester) async {

@@ -131,7 +131,7 @@ void main() {
     expect(find.byIcon(Icons.star_rounded), findsWidgets);
     expect(find.text('回到课'), findsOneWidget);
     expect(find.text('这一局学到了什么'), findsOneWidget);
-    expect(find.text('再来一组'), findsOneWidget);
+    expect(find.text('下一步'), findsOneWidget);
     expect(prefs.getString('english.unit1.dictation'), isNull);
   });
 

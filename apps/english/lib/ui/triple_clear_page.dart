@@ -1,5 +1,3 @@
-import 'package:lelexue_english/ui/en_tile.dart';
-
 import '../feedback_entry.dart';
 
 import 'dart:convert';
@@ -123,7 +121,6 @@ class _TripleClearPageState extends State<TripleClearPage> {
                   explanation: '$w：单词、图片、读音三张凑成一组',
                 ),
             ],
-            replayLabel: '再来一组',
             onReplay: () => setState(() => _start(_data!)),
             onBack: close,
           );
@@ -211,7 +208,10 @@ class _TripleClearPageState extends State<TripleClearPage> {
             ),
           ),
         ),
-        Text('${pile.length} 张', style: enTileStyle(fontSize: 12)),
+        Text(
+          '${pile.length} 张',
+          style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 12),
+        ),
       ],
     );
   }
@@ -228,7 +228,12 @@ class _TripleClearPageState extends State<TripleClearPage> {
         textAlign: TextAlign.center,
         overflow: TextOverflow.ellipsis,
         maxLines: 2,
-        style: enTileStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        style: TextStyle(
+          fontFamily: LxTheme.fontFamily,
+          color: Color(0xFF1A1A1A),
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       TripleKind.picture => wordPicture(c.label, size: 36),
       TripleKind.sound => const Icon(Icons.volume_up, size: 32),

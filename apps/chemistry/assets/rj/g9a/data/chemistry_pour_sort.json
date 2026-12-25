@@ -1407,6 +1407,46 @@
         { "id": "c2", "label": "长时间开着空调不关", "bottle": "more", "why": "浪费电能意味着多烧化石燃料，排放增加。" }
       ]
     },
+    {
+      "id": "ps-u07-k007",
+      "knowledgePointId": "chemistry.g9.v1.u07.k007",
+      "level": 1,
+      "title": "倒水分类：能源与燃烧的污染",
+      "explain": "煤、石油、天然气是化石燃料，不可再生；燃烧会产生二氧化碳和污染气体。太阳能、风能、氢能等新能源更清洁。",
+      "bottles": [
+        { "id": "fossil", "name": "化石燃料" },
+        { "id": "pollute", "name": "燃烧产生的危害气体" },
+        { "id": "newe", "name": "清洁新能源" }
+      ],
+      "items": [
+        { "id": "a1", "label": "煤", "bottle": "fossil", "why": "煤由古代植物经漫长变化形成，是化石燃料。" },
+        { "id": "a2", "label": "石油", "bottle": "fossil", "why": "石油是化石燃料，不可再生。" },
+        { "id": "b1", "label": "二氧化硫", "bottle": "pollute", "why": "煤燃烧产生，溶于雨水形成酸雨。" },
+        { "id": "b2", "label": "二氧化碳增多", "bottle": "pollute", "why": "大量排放会使温室效应增强。" },
+        { "id": "c1", "label": "太阳能", "bottle": "newe", "why": "取之不尽，使用时不产生污染气体。" },
+        { "id": "c2", "label": "氢能", "bottle": "newe", "why": "氢气燃烧产物只有水，最清洁。" }
+      ]
+    },
+    {
+      "id": "ps-u07-k008",
+      "knowledgePointId": "chemistry.g9.v1.u07.k008",
+      "level": 1,
+      "title": "倒水分类：新能源与天然气燃烧",
+      "explain": "天然气主要成分是甲烷，完全燃烧生成二氧化碳和水；氢能、太阳能、风能、潮汐能等是正在开发利用的新能源。",
+      "bottles": [
+        { "id": "fossil", "name": "化石燃料" },
+        { "id": "newe", "name": "新能源" },
+        { "id": "prod", "name": "甲烷完全燃烧的产物" }
+      ],
+      "items": [
+        { "id": "a1", "label": "天然气", "bottle": "fossil", "why": "天然气是化石燃料，主要成分是甲烷。" },
+        { "id": "a2", "label": "煤", "bottle": "fossil", "why": "煤是化石燃料，不属于新能源。" },
+        { "id": "b1", "label": "风能", "bottle": "newe", "why": "风能取之不尽，属于清洁的新能源。" },
+        { "id": "b2", "label": "潮汐能", "bottle": "newe", "why": "潮汐能是正在开发利用的新能源。" },
+        { "id": "c1", "label": "二氧化碳", "bottle": "prod", "why": "甲烷中的碳完全燃烧生成二氧化碳。" },
+        { "id": "c2", "label": "水", "bottle": "prod", "why": "甲烷中的氢燃烧生成水。" }
+      ]
+    },
     {"id": "ps-u01-k001-b", "knowledgePointId": "chemistry.g9.v1.u01.k001", "level": 1, "title": "倒水分类：物理性质、化学性质与化学变化", "explain": "物理性质不需要发生化学变化就能表现出来（颜色、状态、沸点等）；化学性质要通过化学变化才能表现；变化本身是正在发生的过程。", "bottles": [{"id": "pp", "name": "物理性质"}, {"id": "cp", "name": "化学性质"}, {"id": "cc", "name": "化学变化"}], "items": [{"id": "c1", "label": "铁是银白色固体", "bottle": "pp", "why": "颜色和状态不用发生化学变化就能观察到，是物理性质。"}, {"id": "c2", "label": "水的沸点是 100 ℃", "bottle": "pp", "why": "沸点是物质的物理性质，不涉及新物质生成。"}, {"id": "c3", "label": "氧气能支持燃烧", "bottle": "cp", "why": "支持燃烧要通过燃烧这一化学变化才表现出来，是化学性质。"}, {"id": "c4", "label": "碳酸易分解", "bottle": "cp", "why": "「易分解」描述物质发生化学变化的能力，是化学性质。"}, {"id": "c5", "label": "铁钉生锈", "bottle": "cc", "why": "铁变成铁锈，生成了新物质，是正在发生的化学变化。"}, {"id": "c6", "label": "木炭燃烧", "bottle": "cc", "why": "木炭燃烧生成二氧化碳，生成了新物质。"}]},
     {"id": "ps-u01-k002-b", "knowledgePointId": "chemistry.g9.v1.u01.k002", "level": 1, "title": "倒水分类：药品取用的规则", "explain": "取用块状固体用镊子，粉末用药匙或纸槽；倾倒液体时瓶塞倒放、标签向手心；没有说明用量时，液体取 1~2 mL，固体盖满试管底部。", "bottles": [{"id": "sol", "name": "取固体"}, {"id": "liq", "name": "取液体"}, {"id": "amt", "name": "用量"}], "items": [{"id": "d1", "label": "块状大理石用镊子夹取", "bottle": "sol", "why": "块状固体用镊子夹取，不能用手直接拿。"}, {"id": "d2", "label": "粉末药品用药匙或纸槽送入试管", "bottle": "sol", "why": "药匙或纸槽能把粉末送到试管底部，避免沾在管壁。"}, {"id": "d3", "label": "倾倒时标签向着手心", "bottle": "liq", "why": "防止残留药液流下腐蚀标签。"}, {"id": "d4", "label": "瓶塞倒放在桌上", "bottle": "liq", "why": "防止瓶塞沾上桌面杂质而污染药品。"}, {"id": "d5", "label": "没有说明用量，液体取 1~2 mL", "bottle": "amt", "why": "节约药品，取最少量即可。"}, {"id": "d6", "label": "没有说明用量，固体只需盖满试管底部", "bottle": "amt", "why": "固体同样取最少量，节约药品。"}]}
   ]

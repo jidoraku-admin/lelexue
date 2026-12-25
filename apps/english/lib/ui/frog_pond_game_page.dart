@@ -152,7 +152,6 @@ class _FrogPondGamePageState extends State<FrogPondGamePage> {
                     explanation: '${w.text}：${w.label}',
                   ),
               ],
-              replayLabel: '再玩一局',
               onReplay: () => _start(unit),
               onBack: () => Navigator.of(context).maybePop(),
             );
@@ -296,6 +295,7 @@ class _LilyPad extends StatelessWidget {
                 child: Text(
                   text,
                   style: TextStyle(
+                    fontFamily: LxTheme.fontFamily,
                     fontWeight: FontWeight.bold,
                     fontSize: 18,
                     color: wrong ? LxColors.textSecondary : LxColors.text,

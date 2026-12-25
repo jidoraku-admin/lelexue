@@ -1,5 +1,3 @@
-import 'package:lelexue_english/ui/en_tile.dart';
-
 import '../feedback_entry.dart';
 
 import 'dart:convert';
@@ -155,7 +153,7 @@ class _RuinPuzzlePageState extends State<RuinPuzzlePage> {
               Text(
                 '遗迹石板「${p.title}」碎了，把碎片拖回正确的顺序',
                 textAlign: TextAlign.center,
-                style: enTileStyle(fontSize: 18),
+                style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 18),
               ),
               SortOrderView(
                 key: ValueKey('ruin-puzzle-${r.index}-${r.engine.hashCode}'),
