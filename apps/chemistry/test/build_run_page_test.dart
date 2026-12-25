@@ -192,6 +192,41 @@ void main() {
       );
     }
   });
+  testWidgets('C-IN-84：装对后点「看本局结算」进统一结算页，有乐乐、星级、下一步', (tester) async {
+    final q = _q('chemistry_unit2_build.json', 'B2-1');
+    await tester.pumpWidget(
+      _app(ChemistryScoring(userId: UserId('u')), q, _run('B2-1')),
+    );
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
+    for (final (slot, part) in [
+      ('sl1', 'p1'),
+      ('sl2', 'p3'),
+      ('sl3', 'p5'),
+      ('sl4', 'p6'),
+    ]) {
+      await tester.ensureVisible(find.byKey(ValueKey('part-$part')));
+      await tester.tap(find.byKey(ValueKey('part-$part')));
+      await tester.pump();
+      await tester.ensureVisible(find.byKey(ValueKey('slot-$slot')));
+      await tester.pump();
+      await tester.tap(find.byKey(ValueKey('slot-$slot')));
+      await tester.pump();
+    }
+    await tester.ensureVisible(find.text('试运行'));
+    await tester.tap(find.text('试运行'));
+    await tester.pump();
+    await tester.ensureVisible(find.byKey(const Key('run-to-settlement')));
+    await tester.tap(find.byKey(const Key('run-to-settlement')));
+    await tester.pump();
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.textContaining('回到课'), findsWidgets);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/build_run_settlement.png'),
+    );
+  });
+
   testWidgets('safety 非空的题先读安全提示，读完才出现装配区', (tester) async {
     final q = _q('chemistry_unit2_build.json', 'B2-2');
     expect(q.safety, isNotEmpty);

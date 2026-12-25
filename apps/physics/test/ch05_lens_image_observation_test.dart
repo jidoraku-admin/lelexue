@@ -120,6 +120,9 @@ void main() {
     await tester.tap(find.byKey(const Key('lens-compare')));
     await tester.pump();
     expect(find.textContaining('预测正确'), findsOneWidget);
+    // PH-IN-83：走到结算页能看到乐乐、星级、下一步
+    expect(find.byKey(const Key('ch5l-settlement')), findsOneWidget);
+    expect(find.text('下一步'), findsOneWidget);
   });
 
   test('封装接入：无后端时键可用并回退 widget', () {
