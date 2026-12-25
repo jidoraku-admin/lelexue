@@ -162,7 +162,7 @@
         },
         {
           "type": "pattern",
-          "text": "chant 里反复问答水果：Do you like grapes? Yes, I do. 水果多个时词尾加 s，如 apples。",
+          "text": "Let's learn 里反复问答水果：Do you like apples? Yes, I do. / No, I don't. I like bananas。",
           "words": [
             "apple",
             "grape"
