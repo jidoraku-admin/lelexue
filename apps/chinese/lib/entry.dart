@@ -53,7 +53,6 @@ import 'domain/minor_mode.dart';
 import 'domain/radical_pick_adapter.dart';
 import 'domain/review_book.dart';
 import 'domain/textbook_toc.dart';
-import 'domain/sentence_fill_adapter.dart';
 import 'domain/textbook_point_adapter.dart';
 import 'data/textbook_point_items.dart';
 import 'data/spot_items.dart';
@@ -81,7 +80,6 @@ import 'ui/unit_story_film_page.dart';
 import 'package:shared/story_film/story_film_all.dart'
     show StoryFilmBackendFactory, StoryFilmCard, VideoPlayerStoryFilmBackend;
 
-import 'ui/word_chain_page.dart';
 import 'ui/pair_eliminate_page.dart';
 import 'ui/crossword_page.dart';
 import 'ui/fragment_word_page.dart';
@@ -934,7 +932,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
               label: '看动画',
               expand: false,
               // 首次进入不强制播放，学生主动点「看动画」（脚本：交互与接入约束）。
-              onPressed: () => _push(ConceptAnimationPage(animation: anim)),
+              onPressed: () => _push(
+                ConceptAnimationPage(
+                  animation: anim,
+                  // 动画最后一屏的「去试试」直接进入本步练习。
+                  onTryIt: lesson == null || onPressed == null
+                      ? onPressed
+                      : _gated(lesson, onPressed),
+                ),
+              ),
             ),
         ],
       ),
@@ -1107,6 +1113,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 _push(
                   MatchPage(
                     config: cfg,
+                    kind: isWordLinkGroup(g)
+                        ? MatchKind.word
+                        : MatchKind.pinyin,
                     onExit: () => Navigator.of(context).maybePop(),
                   ),
                 );
@@ -1191,6 +1200,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 _push(
                   MatchPage(
                     config: cfg,
+                    kind: isWordLinkGroup(g)
+                        ? MatchKind.word
+                        : MatchKind.pinyin,
                     onExit: () => Navigator.of(context).maybePop(),
                   ),
                 );
@@ -1428,13 +1440,13 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'wordchain',
-        '词语接龙（第一步 字义与词义）',
+        '词牌搭路：用本课词语搭一搭（第一步 字义与词义）',
         lessonRounds.isEmpty
             ? null
             : () => _pushPractice(
                 lesson,
-                WordChainPage(
-                  rounds: lessonRounds,
+                WordRoadPage(
+                  rounds: roadRoundsForPlay(lessonRounds, _rounds),
                   onAnswer: _reporter(unit, 'wordchain'),
                   onComplete: () => done('wordchain'),
                 ),
@@ -1444,16 +1456,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'sentence',
-        '选词填空（第二步 句中运用）',
-        d.sentenceFills.isEmpty
+        '词卡拖拼：把词放进句子（第二步 句中运用）',
+        wordTileFromUnitRecords(d.sentenceFills).isEmpty
             ? null
             : () => _pushPractice(
                 lesson,
-                SentenceFillPage(
-                  config: buildSentenceFillConfig(
-                    d,
-                    _reporter(unit, 'sentence'),
-                  ),
+                WordTilePage(
+                  items: wordTileFromUnitRecords(d.sentenceFills).take(12).toList(),
+                  groupSize: 6,
+                  onAnswer: _reporter(unit, 'sentence'),
                   onComplete: () => done('sentence'),
                 ),
               ),
@@ -1478,14 +1489,16 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'transfer',
-        '选词迁移（第三步 举一反三）',
-        d.transferFills.isEmpty
+        '词卡拖拼：换个句子再用一用（第三步 举一反三）',
+        wordTileFromUnitRecords(d.transferFills).isEmpty
             ? null
             : () => _pushPractice(
                 lesson,
-                SentenceFillPage(
-                  title: '举一反三 · 选词',
-                  config: buildTransferConfig(d, _reporter(unit, 'transfer')),
+                WordTilePage(
+                  title: '举一反三 · 词卡拖拼',
+                  items: wordTileFromUnitRecords(d.transferFills).take(12).toList(),
+                  groupSize: 6,
+                  onAnswer: _reporter(unit, 'transfer'),
                   onComplete: () => done('transfer'),
                 ),
               ),
