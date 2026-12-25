@@ -175,9 +175,8 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
       );
     }
     final item = _item;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
+    return MathPinnedActions(
+      content: Column(
         children: [
           Text(
             '第 ${_index + 1} / $_count 题',
@@ -207,21 +206,19 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
                 onPressed: widget.onBackToLearn,
               ),
           ],
-          const SizedBox(height: 12),
-          if (_solved)
-            LxButton.primary(
+        ],
+      ),
+      actions: _solved
+          ? LxButton.primary(
               key: const Key('find-angle-next'),
               onPressed: _next,
               label: _index + 1 < _count ? '下一题' : '完成',
             )
-          else
-            LxButton.primary(
+          : LxButton.primary(
               key: const Key('find-angle-check'),
               label: '找好了',
               onPressed: _check,
             ),
-        ],
-      ),
     );
   }
 
