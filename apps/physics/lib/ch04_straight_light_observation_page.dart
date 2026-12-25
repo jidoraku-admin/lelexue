@@ -4,6 +4,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import 'feedback_entry.dart';
+import 'physics_settlement.dart';
 
 import 'core/catalog.dart';
 
@@ -112,6 +113,25 @@ class _Ch04StraightLightObservationPageState
               label: _t('compare'),
             ),
             if (_compared) Text(lightConclusion(_prediction!, s, widget.ui)),
+            if (_compared && !widget.embedded)
+              PhysicsSettlement(
+                key: const Key('light-settlement'),
+                results: [isSpotPredictionCorrect(_prediction!, s)],
+                learned: [
+                  SettlementLearnedItem(
+                    title: PhysicsCatalog.current.unit(4).lessons[0].title,
+                    explanation: lightConclusion(_prediction!, s, widget.ui),
+                  ),
+                ],
+                onNext: () => Navigator.of(context).maybePop(),
+                onReplay: () => setState(() {
+                  _prediction = null;
+                  _level = null;
+                  _tried.clear();
+                  _compared = false;
+                }),
+                onBackToLesson: () => Navigator.of(context).maybePop(),
+              ),
           ],
         ],
       );
