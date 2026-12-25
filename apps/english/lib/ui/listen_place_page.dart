@@ -48,6 +48,11 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
   String? _message;
   bool _finished = false;
 
+  /// 听力辅助：本题已听的遍数；听满 [_listensToShowText] 遍后才出现「看文字」，点开后才显示指令文字。
+  static const int _listensToShowText = 2;
+  int _listens = 0;
+  bool _showText = false;
+
   @override
   void initState() {
     super.initState();
@@ -69,11 +74,21 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
     _round = items.isEmpty ? null : ListenPlaceRound(items: items, seed: _seed);
     _message = null;
     _finished = false;
+    _listens = 0;
+    _showText = false;
     if (_round != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _round != null) _speech.speak(_round!.current.audioId);
+        if (mounted && _round != null) _listen();
       });
     }
+  }
+
+  /// 播放本题指令并记一遍。
+  void _listen() {
+    final r = _round;
+    if (r == null) return;
+    _speech.speak(r.current.audioId);
+    setState(() => _listens++);
   }
 
   void _afterSubmit(BuildResult result) {
@@ -97,9 +112,11 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
       } else {
         r.next();
         _message = null;
+        _listens = 0;
+        _showText = false;
       }
     });
-    if (!_finished) _speech.speak(r.current.audioId);
+    if (!_finished) _listen();
   }
 
   @override
@@ -124,7 +141,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
         if (_finished) {
           return EnglishSettlement(
             key: const ValueKey('listen-place-result'),
-            firstTryCorrect: (r.total - r.totalWrong).clamp(0, r.total),
+            firstTryCorrect: r.firstTryCorrect.clamp(0, r.total),
             total: r.total,
             learned: [
               for (final s in r.learned)
@@ -153,10 +170,33 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
               ),
               TextButton.icon(
                 key: const ValueKey('listen-place-listen'),
-                onPressed: () => _speech.speak(item.audioId),
+                onPressed: _listen,
                 icon: const Icon(Icons.volume_up),
                 label: const Text('再听一遍'),
               ),
+              if (_showText || r.itemDone)
+                Text(
+                  item.prompt,
+                  key: const ValueKey('listen-place-caption'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: LxTheme.fontFamily,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                  ),
+                )
+              else if (_listens >= _listensToShowText)
+                TextButton(
+                  key: const ValueKey('listen-place-show-text'),
+                  onPressed: () => setState(() => _showText = true),
+                  child: const Text('看文字'),
+                )
+              else
+                Text(
+                  '先听，听两遍后可以看文字',
+                  key: const ValueKey('listen-place-caption-hint'),
+                  textAlign: TextAlign.center,
+                ),
               Text(
                 '位置：${item.slots.map((s) => '${s.label}（${s.zh}）').join('　')}',
                 textAlign: TextAlign.center,
