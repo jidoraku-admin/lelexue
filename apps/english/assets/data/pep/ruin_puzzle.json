@@ -92,12 +92,11 @@
     {
      "id": "u3-p2",
      "title": "我的宠物",
-     "zh": "你有宠物吗？不，我没有。我喜欢兔子。我有一条鱼。",
+     "zh": "你有宠物吗？不，我没有。我喜欢兔子。",
      "chunks": [
       "Do you have a pet?",
       "No, I don't.",
-      "I like rabbits.",
-      "I have a fish."
+      "I like rabbits."
      ]
     },
     {
