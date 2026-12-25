@@ -91,7 +91,8 @@ class _PourSortPageState extends State<PourSortPage> {
       report: ChemReportButton(targetId: lv.title),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
-      body: SingleChildScrollView(
+      // 说明与瓶子固定在上方，物品在下面滚动：答错后的讲解和瓶子始终完整可见。
+      body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -102,7 +103,7 @@ class _PourSortPageState extends State<PourSortPage> {
             ),
             if (_note != null)
               Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.only(top: 8),
                 child: Text(
                   _note!,
                   key: const Key('ps-note'),
@@ -111,7 +112,7 @@ class _PourSortPageState extends State<PourSortPage> {
               ),
             if (_reason != null)
               Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.only(top: 8),
                 child: Text(
                   _reason!,
                   key: const Key('ps-reason'),
@@ -119,23 +120,30 @@ class _PourSortPageState extends State<PourSortPage> {
                 ),
               ),
             const SizedBox(height: 12),
-            if (_selected == null && _in.isEmpty && _scored.isEmpty)
-              const Text(
-                '先点一个物品试试',
-                key: Key('ps-finger'),
-                style: TextStyle(color: LxColors.brandAccent),
-              ),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [for (final i in _left) _item(i)],
-            ),
-            const SizedBox(height: 16),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (final b in lv.bottles) Expanded(child: _bottle(b)),
               ],
+            ),
+            const SizedBox(height: 12),
+            if (_selected == null && _in.isEmpty && _scored.isEmpty)
+              const Padding(
+                padding: EdgeInsets.only(bottom: 8),
+                child: Text(
+                  '👆 先点一个物品试试',
+                  key: Key('ps-finger'),
+                  style: TextStyle(color: LxColors.brandAccent),
+                ),
+              ),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [for (final i in _left) _item(i)],
+                ),
+              ),
             ),
           ],
         ),
@@ -189,7 +197,7 @@ class _PourSortPageState extends State<PourSortPage> {
               width: 36,
               height: 12,
               decoration: BoxDecoration(
-                color: cloudy ? LxColors.textSecondary : LxColors.background,
+                color: cloudy ? const Color(0xFFCFD8DC) : LxColors.background,
                 border: Border.all(color: LxColors.textSecondary),
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(6),
@@ -200,7 +208,7 @@ class _PourSortPageState extends State<PourSortPage> {
               constraints: const BoxConstraints(minHeight: 120),
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: cloudy ? LxColors.textSecondary : LxColors.background,
+                color: cloudy ? const Color(0xFFCFD8DC) : LxColors.background,
                 border: Border.all(color: LxColors.textSecondary),
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(10),
@@ -223,7 +231,7 @@ class _PourSortPageState extends State<PourSortPage> {
                     key: Key('ps-count-${b.id}'),
                     style: const TextStyle(color: LxColors.text),
                   ),
-                  if (cloudy) const Text('放错了，变浑了', key: Key('ps-cloudy')),
+                  if (cloudy) const Text('放错了', key: Key('ps-cloudy')),
                   for (final i in got)
                     Text(i.label, style: const TextStyle(color: LxColors.text)),
                 ],
