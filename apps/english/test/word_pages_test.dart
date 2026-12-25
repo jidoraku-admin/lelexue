@@ -54,7 +54,7 @@ void main() {
     expect(find.textContaining('已问 0/20'), findsOneWidget);
 
     for (var k = 0; k < 25; k++) {
-      if (find.text('下一步').evaluate().isNotEmpty) break;
+      if (find.text('再来一组').evaluate().isNotEmpty) break;
       // 先确认待问的问题；候选词不多时直接猜（列表里的第一个），否则选第一个问题。
       final confirm = find.text('确定提问');
       final guesses = find.byType(LxButton);
@@ -69,7 +69,7 @@ void main() {
     }
     // 结束后进统一结算页（EN-T-400）：有「这一局学到了什么」，不再有「答案是」文案。
     expect(find.text('这一局学到了什么'), findsOneWidget, reason: '应当以猜对或时间到结束');
-    expect(find.text('下一步'), findsOneWidget);
+    expect(find.text('再来一组'), findsOneWidget);
 
     // —— 单词 UNO ——
     await tester.pumpWidget(const SizedBox());
