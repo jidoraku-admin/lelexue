@@ -16,7 +16,19 @@ import 'lx_loading_view.dart';
 /// 消除配对（R6）：相邻的中英词相连即消除，消除时读音；清空棋盘完成一组。
 /// 页面只做展示；进度与判定在 [MatchClearRound]。数据在单元数据同目录 match_clear.json。
 class MatchClearPage extends StatefulWidget {
-  const MatchClearPage({super.key, required this.assetPath, this.seed = 0});
+  const MatchClearPage({
+    super.key,
+    required this.assetPath,
+    this.seed = 0,
+    this.onResult,
+    this.lesson,
+  });
+
+  /// 作为课内练步骤打开时，结算页出现后回传（首次答对数，总数）。
+  final void Function(int firstTryCorrect, int total)? onResult;
+
+  /// 课号（从 1 起）：只出本课和已学过各课的内容；空则取整个单元。
+  final int? lesson;
 
   final String assetPath;
   final int seed;
@@ -61,6 +73,8 @@ class _MatchClearPageState extends State<MatchClearPage> {
     final cfg = matchClearFromJson(
       data,
       MatchClearPage.unitKeyFor(widget.assetPath),
+      lesson: widget.lesson,
+      seed: _seed,
     );
     _round = cfg == null
         ? null
@@ -118,6 +132,7 @@ class _MatchClearPageState extends State<MatchClearPage> {
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
           return EnglishSettlement(
+            onResult: widget.onResult,
             key: const ValueKey('match-clear-result'),
             firstTryCorrect: _firstTry,
             total: r.totalPairs,
