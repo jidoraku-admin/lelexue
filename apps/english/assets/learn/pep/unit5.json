@@ -11,8 +11,9 @@
         {"type": "scene", "text": "下雨后天边出现了彩虹，Mike和阿圆想知道每种颜色叫什么。"},
         {"type": "vocab", "text": "先认三种颜色：blue 是蓝色，black 是黑色，white 是白色。", "words": ["blue", "black", "white"]},
         {"type": "vocab", "text": "再认 orange 是橙色。", "words": ["orange"]},
-        {"type": "pattern", "text": "想问颜色，用 What colour is it? 回答用 It's ___. 比如 It's blue. 草地是 It's green.", "words": ["blue"]},
+        {"type": "pattern", "text": "想问颜色，用 What colour is it? 回答用 It's ___. 比如 It's blue. 草地是 It's green. 香蕉是 It's yellow.（yellow 是黄色）", "words": ["blue"]},
         {"type": "pattern", "text": "两种颜色放在一起会变出新颜色：Red and blue make purple.（红和蓝变成紫）", "words": ["red", "blue", "make"]},
+        {"type": "pattern", "text": "chant 里还有小动物和大海：duck 是鸭子，bear 是熊，sea 是大海。", "words": ["duck", "bear", "sea"]},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "有人问 What colour is it?，天空是蓝色，应该说？", "options": ["It's blue.", "I like pink.", "What colour is it?"], "answer": 0, "replayScreen": 3}}
       ],
       "keyPoints": ["blue 蓝，black 黑，white 白。", "orange 是橙色。", "What colour is it? 它是什么颜色？", "回答用 It's ___.", "Red and blue make purple."]
