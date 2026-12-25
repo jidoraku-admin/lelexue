@@ -10,6 +10,7 @@ import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:lelexue_chinese/ui/fragment_word_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart' show SettlementPanel;
 
 void main() {
   FragSfxPlayer.enabled = false;
@@ -84,7 +85,9 @@ void main() {
       await tester.pump();
     }
     expect(find.byKey(const ValueKey('frag-result')), findsOneWidget);
-    expect(find.byKey(const ValueKey('frag-again')), findsOneWidget);
+    expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.text('再玩一组'), findsOneWidget);
+    expect(find.text('回到课'), findsOneWidget);
     expect(got.where((a) => a.correct).length, 2);
   });
 
@@ -106,11 +109,12 @@ void main() {
       );
       await tester.pump();
     }
-    expect(find.byKey(const ValueKey('frag-explain')), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('frag-learned-春天')));
+    expect(find.text('「春天」是四季之一。'), findsNothing);
+    await tester.tap(find.text('春天'));
     await tester.pump();
     expect(find.text('「春天」是四季之一。'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('frag-learned-花开')));
+    await tester.ensureVisible(find.text('花开'));
+    await tester.tap(find.text('花开'));
     await tester.pump();
     expect(find.text('「花开」是本单元课本里的词语。'), findsOneWidget);
   });
