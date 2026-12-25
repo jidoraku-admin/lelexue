@@ -85,7 +85,7 @@ void main() {
     await tester.tap(more);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey<String>('learn-1')), findsOneWidget);
-    final step = find.byKey(const ValueKey<String>('step-1-word'));
+    final step = find.byKey(const ValueKey<String>('practice-1'));
     await tester.ensureVisible(step);
     await tester.pump();
     await tester.tap(step);
