@@ -480,6 +480,17 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               final qs = await loadBasketQuestions(chemistryBundle);
               final q = qs.where((x) => x.id == def.page).firstOrNull;
               if (!mounted || q == null) return;
+              if (def.introTitle.isNotEmpty) {
+                // 仪器归位：先看仪器用途动画，再动手把仪器按用途放好（取代原仪器配对）。
+                await _open(
+                  () => IntroGate(
+                    title: def.introTitle,
+                    intro: const InstrumentUseAnimation(),
+                    next: BasketPage(scoring: _scoring, question: q),
+                  ),
+                );
+                return;
+              }
               await _open(() => BasketPage(scoring: _scoring, question: q));
             },
           ),
