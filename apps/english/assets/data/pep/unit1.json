@@ -136,7 +136,8 @@
     "hand",
     "eye",
     "mouth",
-    "arm"
+    "arm",
+    "nice"
    ]
   },
   {
@@ -147,7 +148,6 @@
     "english.g3.pep.u01.k003"
    ],
    "words": [
-    "nice",
     "can",
     "say",
     "friend",

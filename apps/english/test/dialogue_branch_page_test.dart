@@ -73,7 +73,7 @@ void main() {
     expect(find.text('第 3 / 3 句'), findsOneWidget);
     await pick(0);
     expect(find.byKey(const Key('branch-result')), findsOneWidget);
-    expect(find.text('下一步'), findsOneWidget);
+    expect(find.text('再来一组'), findsOneWidget);
   });
 
   testWidgets('没有题库时显示暂无', (tester) async {
