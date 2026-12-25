@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../../content/chemistry_assets.dart';
+import '../../content/chemistry_edition.dart';
 import '../../content/triple_match_model.dart';
 import '../../scoring/chemistry_scoring.dart';
 import '../chem_settlement.dart';
+import '../chem_svg.dart';
 import '../report_entry.dart';
 
 /// C-IN-82 三合一消除：点三张卡，名称、符号、图同组才消。
@@ -144,7 +147,7 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
             const SizedBox(height: 12),
             if (_cleared.isEmpty && _picked.isEmpty)
               const Text(
-                '👆 先点一张卡试试',
+                '先点一张卡试试',
                 key: Key('tm-finger'),
                 style: TextStyle(color: LxColors.brandAccent),
               ),
@@ -198,14 +201,26 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
             border: Border.all(color: LxColors.textSecondary),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Text(
-            c.label,
-            style: TextStyle(
-              color: LxColors.text,
-              fontSize: big ? 28 : 20,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
+          child: c.kind == TripleKind.picture
+              ? Semantics(
+                  label: '图：${c.label}',
+                  // hub 里资源在包路径下，须用化学资源包读取。
+                  child: DefaultAssetBundle(
+                    bundle: chemistryBundle,
+                    child: ChemSvg(
+                      chemistryAssetPath('images/triple/${c.groupId}.svg'),
+                      size: 44,
+                    ),
+                  ),
+                )
+              : Text(
+                  c.label,
+                  style: TextStyle(
+                    color: LxColors.text,
+                    fontSize: big ? 28 : 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
         ),
       ),
     );

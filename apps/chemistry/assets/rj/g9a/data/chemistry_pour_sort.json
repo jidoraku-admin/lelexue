@@ -5,7 +5,7 @@
       "knowledgePointId": "chemistry.g9.v1.u03.k001",
       "level": 1,
       "title": "倒水分类：混合物、单质、化合物（第一关）",
-      "explain": "混合物由多种物质混在一起；单质只含一种元素；化合物含两种以上元素。",
+      "explain": "混合物由多种物质混在一起；单质只含一种元素；化合物含两种或两种以上元素。",
       "bottles": [
         {
           "id": "mix",
@@ -194,7 +194,7 @@
       "knowledgePointId": "chemistry.g9.v1.u04.k006",
       "level": 1,
       "title": "倒水分类：单质与化合物",
-      "explain": "单质只含一种元素；化合物含两种以上元素。",
+      "explain": "单质只含一种元素；化合物含两种或两种以上元素。",
       "bottles": [
         {
           "id": "mix",
@@ -1783,7 +1783,7 @@
       "knowledgePointId": "chemistry.g9.v1.u04.k006",
       "level": 2,
       "title": "倒水分类：混合物、单质、化合物（再来一关）",
-      "explain": "混合物由多种物质组成；单质只含一种元素；化合物含两种以上元素。",
+      "explain": "混合物由多种物质组成；单质只含一种元素；化合物含两种或两种以上元素。",
       "bottles": [
         {"id": "mix", "name": "混合物"},
         {"id": "ele", "name": "单质"},

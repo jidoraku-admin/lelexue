@@ -121,7 +121,7 @@ class _PourSortPageState extends State<PourSortPage> {
             const SizedBox(height: 12),
             if (_selected == null && _in.isEmpty && _scored.isEmpty)
               const Text(
-                '👆 先点一个物品试试',
+                '先点一个物品试试',
                 key: Key('ps-finger'),
                 style: TextStyle(color: LxColors.brandAccent),
               ),
