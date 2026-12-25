@@ -1168,12 +1168,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
               onPressed: () {
                 final cfg = buildTextbookPointMatchConfig(g, widget.onAnswer);
                 if (cfg == null) return;
+                // 字音连线趣味 3 分、不合格：同一批字音数据改用已合格的配对消除。
                 _push(
-                  MatchPage(
-                    config: cfg,
-                    kind: isWordLinkGroup(g)
-                        ? MatchKind.word
-                        : MatchKind.pinyin,
+                  PairEliminatePage(
+                    mode: PairMode.pinyin,
+                    matchConfig: cfg,
                     onExit: () => Navigator.of(context).maybePop(),
                   ),
                 );
@@ -1284,12 +1283,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
               onPressed: () {
                 final cfg = buildTextbookPointMatchConfig(g, widget.onAnswer);
                 if (cfg == null) return;
+                // 字音连线趣味 3 分、不合格：同一批字音数据改用已合格的配对消除。
                 _push(
-                  MatchPage(
-                    config: cfg,
-                    kind: isWordLinkGroup(g)
-                        ? MatchKind.word
-                        : MatchKind.pinyin,
+                  PairEliminatePage(
+                    mode: PairMode.pinyin,
+                    matchConfig: cfg,
                     onExit: () => Navigator.of(context).maybePop(),
                   ),
                 );
@@ -1545,7 +1543,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
             : () => _pushPractice(
                 lesson,
                 WordRoadPage(
-                  rounds: roadRoundsForPlay(lessonRounds, _rounds),
+                  rounds: roadRoundsForPlay(
+                    lessonRounds,
+                    _rounds,
+                    rng: Random(),
+                  ),
                   onAnswer: _reporter(unit, 'wordchain'),
                   onComplete: () => done('wordchain'),
                 ),
@@ -1664,7 +1666,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
           '玩一玩：词牌搭路',
           () => WordRoadPage(
             // CH-136 ②：每次出 5 条路，做完停在结算页（再玩一次／退出）。
-            rounds: roadRoundsForPlay(lessonRounds, _rounds),
+            rounds: roadRoundsForPlay(lessonRounds, _rounds, rng: Random()),
             onAnswer: _reporter(unit, 'wordchain'),
           ),
         ),
