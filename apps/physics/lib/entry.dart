@@ -1149,7 +1149,7 @@ final Map<String, Widget Function()> _pageRegistry = {
   't4_curve_melt': () => _CheckedGame(
     'heat_control',
     (c, f) =>
-        T4CurvePage(check: c, onCheckPassed: f, sceneIds: const ['ice', 'wax']),
+        T4CurvePage(check: c, onCheckPassed: f, sceneIds: const ['ice', 'wax', 'freeze']),
   ),
   't4_curve_boil': () => _CheckedGame(
     'heat_control',

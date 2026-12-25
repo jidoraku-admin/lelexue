@@ -160,7 +160,7 @@ void main() {
     for (final k in heatControlTextKeys) {
       expect(d.text(k), isNotEmpty);
     }
-    expect(d.scenes.length, 4);
+    expect(d.scenes.length, 5);
     final noKey = jsonDecode(src) as Map<String, dynamic>;
     (noKey['texts'] as Map).remove('ask');
     expect(
@@ -347,5 +347,41 @@ void main() {
     // 第一个场景是列表里的第一个（蜡），不是数据里的第一个（冰）。
     expect(find.textContaining('蜡'), findsWidgets);
     expect(find.textContaining('冰'), findsNothing);
+  });
+
+  test('降温凝固：液态水降到 0 ℃ 出现凝固平台，之后变固态继续降温', () {
+    const water = Substance(
+      name: '水',
+      meltPoint: 0,
+      boilPoint: 100,
+      crystalline: true,
+      startTemp: 20,
+    );
+    final c = simulateCooling(water, List.filled(40, 2.0), 1);
+    expect(c.first.phase, 'liquid');
+    expect(c.first.temp, 20);
+    expect(c.any((p) => p.phase == 'freezing'), isTrue);
+    for (final p in c.where((p) => p.phase == 'freezing')) {
+      expect(p.temp, closeTo(0, 1e-9));
+    }
+    expect(c.last.phase, 'solid');
+    expect(c.last.temp, lessThan(0));
+    expect(plateauFound(c), isTrue);
+  });
+
+  testWidgets('凝固场景：按钮写「冷」、走平后问「还在放热吗」', (t) async {
+    tall(t);
+    await t.pumpWidget(host(sceneId: 'freeze'));
+    await t.pump();
+    expect(find.text('大冷'), findsOneWidget);
+    expect(find.text('大火'), findsNothing);
+    await t.tap(find.byKey(const Key('heat-big')));
+    for (var i = 0; i < 60 && find.byKey(const Key('heat-ask')).evaluate().isEmpty; i++) {
+      await t.pump(const Duration(milliseconds: 800));
+    }
+    expect(find.textContaining('还在放热吗'), findsOneWidget);
+    await t.tap(find.byKey(const Key('heat-yes')));
+    await t.pump();
+    expect(find.byKey(const Key('heat-solved')), findsOneWidget);
   });
 }
