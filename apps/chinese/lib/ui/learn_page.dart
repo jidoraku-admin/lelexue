@@ -10,7 +10,8 @@ import 'package:shared/widgets/widgets.dart'
         LxButton,
         LxCard,
         LxColors,
-        LxEmptyState;
+        LxEmptyState,
+        LxTheme;
 
 import '../domain/lesson_learn.dart';
 import 'char_card_view.dart';
@@ -252,7 +253,7 @@ class _LearnPageState extends State<LearnPage> {
             Row(
               children: [
                 Expanded(
-                  child: GameSubmitButton(
+                  child: _LearnNavButton(
                     key: const ValueKey('learn-prev'),
                     label: '上一屏',
                     onPressed: _i == 0 ? null : () => _go(_i - 1),
@@ -260,7 +261,7 @@ class _LearnPageState extends State<LearnPage> {
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: GameSubmitButton(
+                  child: _LearnNavButton(
                     key: const ValueKey('learn-skip'),
                     label: '跳到要点',
                     onPressed: () => _go(_count - 1),
@@ -269,12 +270,12 @@ class _LearnPageState extends State<LearnPage> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: _isSummary
-                      ? GameSubmitButton(
+                      ? _LearnNavButton(
                           key: const ValueKey('learn-finish'),
                           label: '完成',
                           onPressed: _finish,
                         )
-                      : GameSubmitButton(
+                      : _LearnNavButton(
                           key: const ValueKey('learn-next'),
                           label: '下一屏',
                           onPressed: () => _go(_i + 1),
@@ -287,6 +288,40 @@ class _LearnPageState extends State<LearnPage> {
       ),
     );
   }
+}
+
+/// CH-143：底部三按钮窄屏也一行（压小内边距、字过宽时整体缩小）。
+class _LearnNavButton extends StatelessWidget {
+  const _LearnNavButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => FilledButton(
+    onPressed: onPressed,
+    style: FilledButton.styleFrom(
+      backgroundColor: GameSubmitButton.background,
+      foregroundColor: GameSubmitButton.foreground,
+      disabledBackgroundColor: const Color(0xFFD9DCE5),
+      disabledForegroundColor: LxColors.text,
+      minimumSize: const Size(48, 48),
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      textStyle: const TextStyle(
+        fontFamily: LxTheme.fontFamily,
+        fontSize: 20,
+        fontWeight: FontWeight.w800,
+      ),
+    ),
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(label, maxLines: 1, softWrap: false),
+    ),
+  );
 }
 
 StoryFilmBackend _noBackend() => throw UnsupportedError('no backend');

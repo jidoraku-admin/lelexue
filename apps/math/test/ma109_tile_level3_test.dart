@@ -60,7 +60,15 @@ void main() {
       final r = t.getRect(find.byKey(Key(k)));
       expect(screen.contains(r.center), isTrue, reason: k);
     }
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ma109_tile_level3.png'),
+    );
     await play(8);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ma109_tile_level3_done.png'),
+    );
     await t.tap(find.byKey(const Key('tile-next')));
     await t.pump();
     expect(find.byKey(const Key('tile-rest')), findsOneWidget);
