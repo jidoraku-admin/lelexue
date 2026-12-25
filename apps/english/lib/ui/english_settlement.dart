@@ -13,7 +13,11 @@ class EnglishSettlement extends StatelessWidget {
     required this.onReplay,
     required this.onBack,
     this.replayLabel = '下一步',
+    this.onResult,
   });
+
+  /// 结算页出现时只调用一次（课内练把玩法当「练」步骤时，用来回写步骤星级）。
+  final void Function(int firstTryCorrect, int total)? onResult;
 
   final int firstTryCorrect;
   final int total;
@@ -23,14 +27,38 @@ class EnglishSettlement extends StatelessWidget {
   final String replayLabel;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SettlementPanel(
-      firstTryCorrect: firstTryCorrect,
-      total: total,
-      learned: learned,
-      nextLabel: replayLabel,
-      onNext: onReplay,
-      onBackToLesson: onBack,
+  Widget build(BuildContext context) => _ResultOnce(
+    onResult: onResult == null ? null : () => onResult!(firstTryCorrect, total),
+    child: Scaffold(
+      body: SettlementPanel(
+        firstTryCorrect: firstTryCorrect,
+        total: total,
+        learned: learned,
+        nextLabel: replayLabel,
+        onNext: onReplay,
+        onBackToLesson: onBack,
+      ),
     ),
   );
+}
+
+class _ResultOnce extends StatefulWidget {
+  const _ResultOnce({required this.child, this.onResult});
+  final Widget child;
+  final VoidCallback? onResult;
+
+  @override
+  State<_ResultOnce> createState() => _ResultOnceState();
+}
+
+class _ResultOnceState extends State<_ResultOnce> {
+  @override
+  void initState() {
+    super.initState();
+    final cb = widget.onResult;
+    if (cb != null) WidgetsBinding.instance.addPostFrameCallback((_) => cb());
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
