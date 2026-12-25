@@ -151,6 +151,7 @@ class _SpotPageState extends State<SpotPage> {
                 ),
           ],
           onReplay: _restart,
+          onNext: exit,
           onBackToLesson: exit,
         ),
       );

@@ -13,6 +13,7 @@ import 'package:shared/widgets/widgets.dart'
         LessonScaffold,
         LxCard,
         LxColors,
+        SettlementLearnedItem,
         SettlementPanel;
 
 import '../domain/streak.dart';
@@ -190,6 +191,18 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
                 key: const ValueKey('sf-settlement'),
                 firstTryCorrect: _session.total - _missed.length,
                 total: _session.total,
+                learned: [
+                  for (final q in widget.config.questions)
+                    SettlementLearnedItem(
+                      title: q.sentence.replaceFirst('___', q.answer.prompt),
+                      explanation: q.answer.hint?.isNotEmpty == true
+                          ? q.answer.hint!
+                          : '这里要填「${q.answer.prompt}」。',
+                    ),
+                ],
+                onNext:
+                    widget.onExit ??
+                    () => Navigator.maybeOf(context)?.maybePop(),
                 onReplay: _restart,
                 onBackToLesson:
                     widget.onExit ??

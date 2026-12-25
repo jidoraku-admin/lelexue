@@ -225,6 +225,9 @@ class _WorkshopPageState extends State<WorkshopPage> {
                             _used.clear();
                             _wrong.clear();
                           }),
+                          onNext:
+                              widget.onExit ??
+                              () => Navigator.maybeOf(context)?.maybePop(),
                           onBackToLesson:
                               widget.onExit ??
                               () => Navigator.maybeOf(context)?.maybePop(),
