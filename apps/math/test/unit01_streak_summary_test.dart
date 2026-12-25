@@ -78,6 +78,35 @@ void main() {
     expect(find.text('本次学会了 1 个知识点'), findsOneWidget);
   });
 
+  // MA-106 C6：一题没答点「先到这里」不出 0 题结算，回到上一页。
+  testWidgets('一题没答点先到这里：不出 0 题结算，直接返回', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => Scaffold(
+                  body: Unit01Page(
+                    items: [_item('math.g3.v1.u01.k001')],
+                    showConcepts: false,
+                  ),
+                ),
+              ),
+            ),
+            child: const Text('进入'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('进入'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('practice-pause')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('summary')), findsNothing);
+    expect(find.text('进入'), findsOneWidget);
+  });
+
   // MA-46-b：答对自动进下一题。
   testWidgets('答对自动进下一题，答错不自动跳', (tester) async {
     await tester.pumpWidget(

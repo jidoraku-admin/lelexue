@@ -99,6 +99,19 @@ void main() {
     await t.pump();
   }
 
+  testWidgets('慢慢拖旗（每次只动几个像素）也能一路拖动，不会原地不动', (t) async {
+    await open(t);
+    final g = await t.startGesture(t.getCenter(find.byKey(const Key('st-track'))));
+    for (var i = 0; i < 40; i++) {
+      await g.moveBy(const Offset(3, 0));
+      await t.pump();
+    }
+    await g.up();
+    await t.pump();
+    final text = t.widget<Text>(find.byKey(const Key('st-measured'))).data!;
+    expect(text, isNot(contains('旗子在 0 m')));
+  });
+
   testWidgets('流程：旗在起点先提示→拖旗读 s、t→答错有原因→答对上报一次', (t) async {
     final results = <TemplateResult>[];
     await open(t, onDone: results.add);

@@ -15,9 +15,9 @@ void main() {
     );
   });
 
-  test('2★ 判定：21 题，每题 4 个互不相同选项，判题只认正确项', () {
+  test('2★ 判定：20 题，每题 4 个互不相同选项，判题只认正确项', () {
     expect(level.id, 'ch04-application');
-    expect(level.questions.length, 21);
+    expect(level.questions.length, 20);
     for (final q in level.questions) {
       expect(q.options.length, 4, reason: q.prompt);
       expect(q.options.toSet().length, q.options.length, reason: q.prompt);

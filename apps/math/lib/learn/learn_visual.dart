@@ -1,6 +1,6 @@
 // 「学」页每屏配图与可拖演示（MA-130，决定 0094）：只用本科已有的通用画法，按 visual 字段填数据。
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LxColors;
+import 'package:shared/widgets/widgets.dart' show LxColors, LxTheme;
 
 /// 静态配图编号；新增单元只需往数据里填这些编号或在此补充。
 const learnVisualIds = {
@@ -53,7 +53,11 @@ void _text(Canvas c, String s, Offset center, {double size = 16}) {
   final tp = TextPainter(
     text: TextSpan(
       text: s,
-      style: TextStyle(color: LxColors.text, fontSize: size),
+      style: TextStyle(
+        fontFamily: LxTheme.fontFamily,
+        color: LxColors.text,
+        fontSize: size,
+      ),
     ),
     textDirection: TextDirection.ltr,
   )..layout();

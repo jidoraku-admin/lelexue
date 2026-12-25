@@ -1,6 +1,6 @@
 // §6B 第 4 步「分析内容主要意思」：阅读选择题界面。
 //
-// 上方是短文，下方是当前题目的选项。选错先翻讲解，点「继续」后本题队尾再出；全部答完后显示完成与重玩。
+// 上方是短文，下方是当前题目的选项。选错先翻讲解，点「我知道了」后本题队尾再出；全部答完后显示完成与重玩。
 // CH-72：外框改共通 v2 的 LessonScaffold，选项改 ChoiceTile，答对答错改 FeedbackSheet。
 
 import 'package:shared/game_kit/game_kit.dart';
@@ -81,12 +81,12 @@ class _ReadingPageState extends State<ReadingPage> {
         case ReadingOutcome.wrong:
           _streak.miss();
           _missed.add(q.id);
-          _feedback = '再读一读短文，点「继续」，这题稍后再来一次';
+          _feedback = '再读一读短文，点「我知道了」，这题稍后再来一次';
       }
     });
   }
 
-  /// 答错讲解点「继续」：该题放到本组队尾再出一次（CH-RV-92 A2）。
+  /// 答错讲解点「我知道了」：该题放到本组队尾再出一次（CH-RV-92 A2）。
   void _continue() {
     setState(() {
       _session.continueAfterWrong();
