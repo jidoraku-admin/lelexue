@@ -24,6 +24,7 @@ const hubTextKeys = [
   'lampPractice',
   'lampDare',
   'lessonSteps',
+  'unitLearned',
   'statusDone',
   'statusLocked',
   'settleRecogPass',

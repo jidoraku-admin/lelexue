@@ -52,6 +52,7 @@ void main() {
       find.text(label),
       find.byType(ListView),
       const Offset(0, -100),
+      maxIteration: 200,
     );
     await tester.ensureVisible(find.text(label));
     await tester.pump();
