@@ -133,9 +133,14 @@ def main(n, tries=10):
         time.sleep(30)
     print(f"PR #{n}: {'合并' if ok else '不合并'}（{why}）")
     if ok:
+        # 合并前再取一次最新 head：判定用的审核与检查必须对应分支最新提交，不一致就不合并
+        latest = json.loads(gh(f"repos/{repo}/pulls/{n}"))["head"]["sha"]
+        if latest != pr["head"]["sha"]:
+            print(f"PR #{n}: 不合并（判定后分支又有新提交 {latest[:7]}，须对它重新审核）")
+            return
         gh("-X", "PUT", f"repos/{repo}/pulls/{n}/merge",
-           "-f", "merge_method=squash", "-f", f"sha={pr['head']['sha']}")
-        print("已 squash 合并。")
+           "-f", "merge_method=squash", "-f", f"sha={latest}")
+        print(f"已 squash 合并（head {latest[:7]}）。")
 
 
 def sweep():
