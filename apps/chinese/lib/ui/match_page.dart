@@ -64,6 +64,9 @@ class _MatchPageState extends State<MatchPage> {
   late MatchSession _session = _newSession();
   late String _feedback = _hintIdle;
   bool _wrongNow = false;
+
+  /// 刚才配错时点的右侧项，讲解里说明它为什么不对。
+  String? _wrongRight;
   final _streak = Streak();
 
   /// CH-66-b A2：刚配错的字，翻出讲解卡（字与正确拼音），点「继续」收起。
@@ -80,6 +83,8 @@ class _MatchPageState extends State<MatchPage> {
   void _tap(MatchSide side, int index) {
     final leftIdx = side == MatchSide.left ? index : _session.selectedLeft;
     final leftItem = leftIdx == null ? null : _session.leftItems[leftIdx];
+    final rightIdx = side == MatchSide.right ? index : _session.selectedRight;
+    final rightItem = rightIdx == null ? null : _session.rightItems[rightIdx];
     setState(() {
       _guide = false;
       switch (_session.tap(side, index)) {
@@ -92,6 +97,7 @@ class _MatchPageState extends State<MatchPage> {
           _wrongNow = true;
           _streak.miss();
           _feedback = _isWord ? '再想想，这个字补进哪个词最合适' : '再想想，读一读这个字';
+          _wrongRight = rightItem?.prompt;
           if (leftItem != null) {
             _missed.add(leftItem.id);
             _explain = widget.config.pairs.firstWhere(
@@ -200,19 +206,30 @@ class _MatchPageState extends State<MatchPage> {
                 child: Column(
                   children: [
                     if (sheet == null) ...[
-                      if (_guide) TapGuide(label: _isWord ? '先点左边的字，再点右边它能补进的词语' : '先点左边的字，再点右边配的'),
+                      if (_guide)
+                        TapGuide(
+                          label: _isWord
+                              ? '先点左边的字，再点右边它能补进的词语'
+                              : '先点左边的字，再点右边配的',
+                        ),
                       const SizedBox(height: 4),
-                      Text(
-                        _feedback,
-                        key: const ValueKey('feedback'),
-                        style: const TextStyle(color: LxColors.text),
-                      ),
+                      if (!(_guide && _feedback == _hintIdle))
+                        Text(
+                          _feedback,
+                          key: const ValueKey('feedback'),
+                          style: const TextStyle(color: LxColors.text),
+                        ),
                     ],
                     if (_wrongNow) const BackToLearnButton(kind: 'char'),
                     if (_explain != null)
                       LxCard(
                         key: const ValueKey('explain-card'),
                         child: Text(
+                          '${_wrongRight == null
+                              ? ''
+                              : _isWord
+                              ? '「${_explain!.$1.prompt}」放进「$_wrongRight」读不通。'
+                              : '「${_explain!.$1.prompt}」不读「$_wrongRight」。'}'
                           '${_learnedTitle(_explain!)}'
                           '${_isWord ? '，合起来是「${fillWordBlank(_explain!.$2.prompt, _explain!.$1.prompt)}」' : ''}。'
                           '再试一次，把它配对好。',

@@ -53,9 +53,12 @@ String pointMatchLabel(TextbookPointGroup g) {
     for (final i in g.items.take(1))
       for (final p in i.pairs.take(3)) p.$1,
   ].join('');
-  final tail = chars.isEmpty ? '' : ' $chars';
-  // 区分信息放最前，按钮被截断时各项仍不同。
-  return '${g.page}$tail 连线：${g.point}';
+  // 字与拼音、字与词连线：前面放字，按钮被截断时各项仍不同，也不会被「第N课生字」挤掉。
+  if (chars.isNotEmpty) {
+    final kind = isWordLinkGroup(g) ? '字与词连线' : '字与拼音连线';
+    return '连线 $chars · $kind';
+  }
+  return '${g.page} 连线：${g.point}';
 }
 
 /// 字音类的组（template 为 pinyin-match），可按单元筛选。
