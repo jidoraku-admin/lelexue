@@ -11,11 +11,13 @@ import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
 import 'feedback_entry.dart';
 
 import 'build_button_theme.dart';
 
 import 'ch03_workshop_kitchen.dart';
+import 'physics_settlement.dart';
 import 'hub_texts.dart';
 
 class Ch03WorkshopKitchenPage extends StatefulWidget {
@@ -31,6 +33,45 @@ class Ch03WorkshopKitchenPage extends StatefulWidget {
 }
 
 enum _Phase { intro, sort, build, predict, test, summary, done }
+
+/// 工坊结算：换成统一结算页（PH-IN-83）。
+class Ch03WorkshopDoneView extends StatelessWidget {
+  const Ch03WorkshopDoneView({
+    super.key,
+    required this.data,
+    required this.predictionOk,
+    required this.attempt,
+  });
+
+  final KitchenData data;
+  final bool predictionOk;
+  final int attempt;
+
+  @override
+  Widget build(BuildContext context) {
+    final d = data;
+    final stars = KitchenData.stars(
+      attempt: attempt,
+      predictionOk: predictionOk,
+    );
+    return PhysicsSettlement(
+      key: const Key('w3-settlement'),
+      results: [predictionOk, attempt <= 2],
+      summaryLine: d.text('doneStars', {
+        'stars': stars,
+        'attempt': attempt,
+        'result': d.text(predictionOk ? 'doneOk' : 'doneOff'),
+      }),
+      learned: [
+        SettlementLearnedItem(
+          title: d.text('doneTitle'),
+          explanation: d.text('takeaway'),
+        ),
+      ],
+      onBackToLesson: () => Navigator.of(context).maybePop(),
+    );
+  }
+}
 
 class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
   String get _title => _data == null
@@ -211,22 +252,13 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
         ]);
       case _Phase.done:
         final predOk = _predicted == d.timeChange(_build!.placements);
-        final stars = KitchenData.stars(
-          attempt: _attempt,
-          predictionOk: predOk,
-        );
-        c.addAll([
-          Text(d.text('doneTitle')),
-          Text(
-            d.text('doneStars', {
-              'stars': stars,
-              'attempt': _attempt,
-              'result': d.text(predOk ? 'doneOk' : 'doneOff'),
-            }),
-            key: const Key('w3-stars'),
+        c.add(
+          Ch03WorkshopDoneView(
+            data: d,
+            predictionOk: predOk,
+            attempt: _attempt,
           ),
-          Text(d.text('takeaway')),
-        ]);
+        );
     }
     return LessonScaffold(
       subject: 'physics',

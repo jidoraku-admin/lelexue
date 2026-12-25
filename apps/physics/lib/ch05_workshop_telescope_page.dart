@@ -1,6 +1,7 @@
 // 第五章工坊「制作望远镜」页面：搭建（DragBuildView）→ 预测物镜成像 → 调间距检验 → 归纳。
 // 无计时、答错不扣经验；情境为界面模拟，不做真实器件操作指导。
 import 'core/catalog.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'package:shared/game_kit/engines.dart';
@@ -14,6 +15,7 @@ import 'feedback_entry.dart';
 import 'build_button_theme.dart';
 
 import 'ch05_workshop_telescope.dart';
+import 'physics_settlement.dart';
 
 class Ch05WorkshopTelescopePage extends StatefulWidget {
   const Ch05WorkshopTelescopePage({super.key, required this.data});
@@ -145,7 +147,9 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
               child: ChoiceTile(
                 key: ValueKey('gap-$o'),
                 subject: 'physics',
-                label: _d.text('gapChip', {'gap': gapCm(_objFocal, _eyeFocal, o)}),
+                label: _d.text('gapChip', {
+                  'gap': gapCm(_objFocal, _eyeFocal, o),
+                }),
                 state: _gap == o ? ChoiceState.selected : ChoiceState.normal,
                 onTap: () => setState(() => _gap = o),
               ),
@@ -188,14 +192,42 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
   Widget _starsText() {
     final r = objectiveImage(_d, _objFocal);
     final ok = _predict != null && predictionMatches(_predict!, r);
-    final stars = telescopeStars(attempt: _attempt, predictionOk: ok);
-    return Text(
-      _d.text('doneStars', {
+    return Ch05WorkshopDoneView(data: _d, predictionOk: ok, attempt: _attempt);
+  }
+}
+
+/// 工坊结算：换成统一结算页（PH-IN-83）。
+class Ch05WorkshopDoneView extends StatelessWidget {
+  const Ch05WorkshopDoneView({
+    super.key,
+    required this.data,
+    required this.predictionOk,
+    required this.attempt,
+  });
+
+  final TelescopeData data;
+  final bool predictionOk;
+  final int attempt;
+
+  @override
+  Widget build(BuildContext context) {
+    final d = data;
+    final stars = telescopeStars(attempt: attempt, predictionOk: predictionOk);
+    return PhysicsSettlement(
+      key: const Key('w5-settlement'),
+      results: [predictionOk, attempt <= 2],
+      summaryLine: d.text('doneStars', {
         'stars': stars,
-        'attempt': _attempt,
-        'predict': _d.text(ok ? 'predictOk' : 'predictOff'),
+        'attempt': attempt,
+        'predict': d.text(predictionOk ? 'predictOk' : 'predictOff'),
       }),
-      key: const Key('w5-stars'),
+      learned: [
+        SettlementLearnedItem(
+          title: d.summaryQuestion,
+          explanation: d.text('summaryRight'),
+        ),
+      ],
+      onBackToLesson: () => Navigator.of(context).maybePop(),
     );
   }
 }
