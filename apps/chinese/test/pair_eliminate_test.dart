@@ -183,4 +183,39 @@ void main() {
       matchesGoldenFile('goldens/ch137_pair_eliminate_settlement.png'),
     );
   });
+
+  testWidgets('CH-144：12 对 groupSize 5 均分为 4/4/4', (tester) async {
+    _big(tester);
+    final pairs = [
+      for (var i = 1; i <= 12; i++)
+        (
+          GameItem(id: 'p$i', prompt: '字$i'),
+          GameItem(id: 'p$i', prompt: 'pin$i'),
+        ),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PairEliminatePage(
+          mode: PairMode.pinyin,
+          matchConfig: MatchConfig(onAnswer: (_) {}, pairs: pairs),
+          groupSize: 5,
+        ),
+      ),
+    );
+    var n = 1;
+    for (var g = 0; g < 3; g++) {
+      expect(find.byType(Draggable<int>), findsNWidgets(4));
+      for (var k = 0; k < 4; k++, n++) {
+        await tester.tap(find.byKey(ValueKey('pair-pick-p$n')));
+        await tester.pump();
+        await tester.tap(find.byKey(ValueKey('pair-tap-p$n')));
+        await tester.pumpAndSettle();
+      }
+      if (g < 2) {
+        await tester.tap(find.byKey(const ValueKey('pair-next-group')));
+        await tester.pumpAndSettle();
+      }
+    }
+    expect(find.byKey(const ValueKey('session-result')), findsOneWidget);
+  });
 }
