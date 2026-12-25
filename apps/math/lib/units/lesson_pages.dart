@@ -273,6 +273,7 @@ class _LessonListPageState extends State<LessonListPage> {
             key: Key('lesson-list-${widget.unitNo}'),
             padding: const EdgeInsets.all(16),
             children: [
+              _progressLine(catalog, starsOf),
               if (widget.storyFilm != null)
                 Padding(
                   key: const Key('story-film-card'),
@@ -297,6 +298,33 @@ class _LessonListPageState extends State<LessonListPage> {
           ),
         );
       },
+    );
+  }
+
+  // MA-133：单元页顶部「这个单元学了 N / M 课」。学完＝学、练、闯三盏灯都亮；只说已学。
+  Widget _progressLine(
+    LessonCatalog catalog,
+    int Function(LessonSpec) starsOf,
+  ) {
+    final done = widget.learned?.call() ?? const <String>{};
+    final shown = [
+      for (final l in lessonsOfUnit(widget.unitNo))
+        if (catalog.stepsOf(l).isNotEmpty) l,
+    ];
+    final n = shown
+        .where((l) => done.contains(learnLessonId(l)) && starsOf(l) >= 2)
+        .length;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Text(
+        '这个单元学了 $n / ${shown.length} 课',
+        key: const Key('unit-learned-progress'),
+        style: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          color: LxColors.textSecondary,
+        ),
+      ),
     );
   }
 

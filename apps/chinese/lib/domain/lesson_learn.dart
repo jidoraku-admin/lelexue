@@ -8,6 +8,40 @@ import 'option_shuffle.dart';
 /// 学习关步骤名（不进入 [chineseLessonSteps]）。
 const String chineseLearnStep = 'learn';
 
+/// CH-160：一屏的配图或小演示。kind 为 art（本课配图）| cards（生字卡，可点可听）| tap（点词语看提示并朗读）。
+class LearnVisual {
+  const LearnVisual({
+    required this.kind,
+    this.prompt = '',
+    this.items = const [],
+  });
+
+  final String kind;
+  final String prompt;
+  final List<LearnVisualItem> items;
+
+  factory LearnVisual.fromJson(Map<String, dynamic> j) => LearnVisual(
+    kind: j['kind'] as String,
+    prompt: (j['prompt'] as String?) ?? '',
+    items: [
+      for (final i
+          in ((j['items'] as List?) ?? const []).cast<Map<String, dynamic>>())
+        LearnVisualItem(
+          label: i['label'] as String,
+          note: (i['note'] as String?) ?? '',
+          say: (i['say'] as String?) ?? '',
+        ),
+    ],
+  );
+}
+
+class LearnVisualItem {
+  const LearnVisualItem({required this.label, this.note = '', this.say = ''});
+  final String label;
+  final String note;
+  final String say;
+}
+
 /// 一屏学习内容：type 为 intro|char|word|skill|check。
 class LearnScreen {
   const LearnScreen({
@@ -18,6 +52,8 @@ class LearnScreen {
     this.options = const [],
     this.answerIndex,
     this.replayScreen,
+    this.visual,
+    this.speak = const [],
   });
 
   final String type;
@@ -29,6 +65,12 @@ class LearnScreen {
 
   /// 小检查答错时重放的屏序（0 起）。
   final int? replayScreen;
+
+  /// CH-160：配图或演示；为空表示纯文字屏（数据测试要求第一单元为 0）。
+  final LearnVisual? visual;
+
+  /// CH-160：喇叭要读的字（逐字播放私有库读音）；为空则喇叭置灰。
+  final List<String> speak;
 
   bool get isCheck => type == 'check' && options.isNotEmpty;
 
@@ -50,6 +92,10 @@ class LearnScreen {
       options: options,
       answerIndex: answerIndex,
       replayScreen: j['replayScreen'] as int?,
+      visual: j['visual'] is Map
+          ? LearnVisual.fromJson((j['visual'] as Map).cast<String, dynamic>())
+          : null,
+      speak: ((j['speak'] as List?) ?? const []).cast<String>(),
     );
   }
 }

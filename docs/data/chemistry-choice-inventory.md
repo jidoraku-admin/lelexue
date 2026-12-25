@@ -1,11 +1,11 @@
 # 化学三选一题清点（C-IN-90 ①）
 
 生成：`python3 scripts/chemistry/build_choice_inventory.py`；明细见 chemistry-choice-inventory.json。
-总题数 690，需换 517，已有操作式覆盖 173。
+总题数 690，需换 512，已有操作式覆盖 178。
 
 | 课/题组 | 知识点 | 题数 | 需换 | 已覆盖 |
 | --- | --- | --- | --- | --- |
-| u01.l1 | chemistry.g9.v1.u01.k001 | 18 | 17 | 1 |
+| u01.l1 | chemistry.g9.v1.u01.k001 | 18 | 12 | 6 |
 | u01.l2 | chemistry.g9.v1.u01.k002 | 27 | 20 | 7 |
 | u02.a1 | chemistry.g9.v1.u02.k001 | 2 | 0 | 2 |
 | u02.a1 | chemistry.g9.v1.u02.k018 | 3 | 3 | 0 |
