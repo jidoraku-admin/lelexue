@@ -170,7 +170,7 @@ void main() {
     expect(matchAnimationForLesson(conceptAnimations, const []), isNull);
   });
 
-  test('CH-190：每一镜都只讲本课的字，不留第 1 课「坡」的痕迹，入场不出现「某字上」的病句', () {
+  test('CH-191：每一镜都只讲本课的字，不留第 1 课「坡」的痕迹，入场不出现「某字上」的病句', () {
     for (final pair in const [
       ('轰', 'hōng', '湿', 'shī'),
       ('假', 'jià', '臂', 'bì'),
