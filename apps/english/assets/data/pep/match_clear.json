@@ -15,14 +15,16 @@
      "zh": "你好",
      "img": "hello",
      "audio": "hello",
-     "lesson": 1
+     "lesson": 1,
+     "group": "greet"
     },
     {
      "en": "hi",
      "zh": "嗨",
      "img": "hi",
      "audio": "hi",
-     "lesson": 1
+     "lesson": 1,
+     "group": "greet"
     },
     {
      "en": "bye",
@@ -128,42 +130,48 @@
      "zh": "祖母",
      "img": "grandmother",
      "audio": "grandmother",
-     "lesson": 1
+     "lesson": 1,
+     "group": "gm"
     },
     {
      "en": "grandma",
      "zh": "奶奶",
      "img": "grandma",
      "audio": "grandma",
-     "lesson": 1
+     "lesson": 1,
+     "group": "gm"
     },
     {
      "en": "mother",
      "zh": "母亲",
      "img": "mother",
      "audio": "mother",
-     "lesson": 1
+     "lesson": 1,
+     "group": "mom"
     },
     {
      "en": "mum",
      "zh": "妈妈",
      "img": "mum",
      "audio": "mum",
-     "lesson": 1
+     "lesson": 1,
+     "group": "mom"
     },
     {
      "en": "father",
      "zh": "父亲",
      "img": "father",
      "audio": "father",
-     "lesson": 1
+     "lesson": 1,
+     "group": "dad"
     },
     {
      "en": "dad",
      "zh": "爸爸",
      "img": "dad",
      "audio": "dad",
-     "lesson": 1
+     "lesson": 1,
+     "group": "dad"
     },
     {
      "en": "me",

@@ -11,6 +11,7 @@
 | 数据库连接加密（传输） | **已补部署示例**。`deploy/aliyun/env.example` 三个连接串加 `sslMode=REQUIRED`（不启 TLS 则连接失败）；RDS 端是否已开 SSL 仍须真机核 | `deploy/aliyun/env.example`；`application.yml` |
 | 数据库静态加密 | **无法从仓库核实**。是 RDS 控制台设置（磁盘加密、TDE），须真人在控制台确认并截图留档 | `docs/architecture/production-aliyun-mainland.md` 未写明 |
 | 备份加密 | **已补文件级加密**。`backup_db.sh` 真跑默认用 openssl AES-256-CBC+PBKDF2 加密（口令走环境变量，未设则报错），再上传；桶服务端加密是否开启仍须真人确认 | `scripts/ops/backup_db.sh`；`db-backup-restore.md` |
+| 库里只有清单第 1 节的数据 | **代码侧通过并加了防回归**。迁移里没有真实姓名、证件、手机号、地址、学校、人脸、位置、明文口令或明文令牌列；线上库实际列仍须真人抽查 | `NoSensitiveColumnsTest` |
 
 ## 待真人在阿里云控制台核实（不属代码，不进上线开关）
 

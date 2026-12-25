@@ -29,14 +29,16 @@ public class IdentityController {
 
     private final IdentityService service;
     private final SessionService sessions;
+    private final AccountExportService exports;
     /** 学生登录上线开关（S-17-d，0028 第 2 条：2027-01-02 开放；上线前须 S-28 法务复核）。生产默认关闭。 */
     private final boolean studentLoginEnabled;
 
-    public IdentityController(IdentityService service, SessionService sessions,
+    public IdentityController(IdentityService service, SessionService sessions, AccountExportService exports,
                               @org.springframework.beans.factory.annotation.Value("${identity.student-login-enabled:false}")
                               boolean studentLoginEnabled) {
         this.service = service;
         this.sessions = sessions;
+        this.exports = exports;
         this.studentLoginEnabled = studentLoginEnabled;
     }
 
@@ -263,6 +265,39 @@ public class IdentityController {
                                             @org.springframework.web.bind.annotation.RequestParam String purpose) {
         service.requireNotWithdrawn(studentId, purpose);
         return Map.of("studentId", studentId, "purpose", purpose, "withdrawn", false);
+    }
+
+    /**
+     * 账号数据导出（S-74-c）：返回该学生 identity 侧全部个人数据 JSON。
+     * 调用方为运营令牌（X-Lelexue-Operator-Token）、该学生的母账号会话或学生本人会话；他人 403，无令牌 401。
+     * 不含口令摘要、会话令牌、他人账号编号。
+     */
+    @GetMapping("/students/{studentId}/export")
+    public Map<String, Object> exportStudent(
+            @PathVariable String studentId,
+            @RequestHeader(value = SESSION_HEADER, required = false) String token,
+            @RequestHeader(value = "X-Lelexue-Operator-Token", required = false) String operatorToken) {
+        String parentId = exports.parentOfStudent(studentId);
+        if (operatorToken != null && !operatorToken.isBlank()) {
+            SessionService.Session operator;
+            try {
+                operator = sessions.validate(operatorToken);
+            } catch (CredentialException e) {
+                throw new IdentityException(IdentityException.FORBIDDEN, "operator role required");
+            }
+            if (operator.kind() != AccountKind.OPERATOR) {
+                throw new IdentityException(IdentityException.FORBIDDEN, "operator role required");
+            }
+        } else {
+            SessionService.Session session = sessions.validate(token);
+            boolean self = session.kind() == AccountKind.STUDENT && session.userId().equals(studentId);
+            boolean guardian = session.kind() == AccountKind.PARENT && parentId != null
+                    && session.userId().equals(parentId);
+            if (!self && !guardian) {
+                throw new IdentityException(IdentityException.FORBIDDEN, "session does not own this student");
+            }
+        }
+        return exports.export(studentId);
     }
 
     @ExceptionHandler(CredentialException.class)
