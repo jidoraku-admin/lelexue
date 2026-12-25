@@ -982,6 +982,26 @@
         { "id": "air", "label": "增大进风口", "bottle": "fix", "why": "提供足量空气，燃料才能充分燃烧。" },
         { "id": "area", "label": "把煤做成蜂窝状", "bottle": "fix", "why": "增大与空气的接触面积，使燃烧更充分。" }
       ]
+    },
+    {
+      "id": "ps-u07-k005",
+      "knowledgePointId": "chemistry.g9.v1.u07.k005",
+      "level": 1,
+      "title": "倒水分类：化学反应中的能量变化",
+      "explain": "有的反应放出热量（如燃烧、生石灰遇水），有的反应要吸收热量（如高温煅烧石灰石）；化学能还能转化为电能供我们使用。",
+      "bottles": [
+        { "id": "heat", "name": "放出热量" },
+        { "id": "absorb", "name": "吸收热量" },
+        { "id": "elec", "name": "化学能变电能" }
+      ],
+      "items": [
+        { "id": "cao", "label": "生石灰与水反应", "bottle": "heat", "why": "氧化钙与水反应放出大量热。" },
+        { "id": "burn", "label": "木炭在氧气中燃烧", "bottle": "heat", "why": "燃烧都是放热反应。" },
+        { "id": "lime", "label": "高温煅烧石灰石", "bottle": "absorb", "why": "碳酸钙分解需要持续高温加热，说明要吸收热量。" },
+        { "id": "c-co2", "label": "高温下碳还原二氧化碳", "bottle": "absorb", "why": "该反应需要高温条件，吸收热量。" },
+        { "id": "dry", "label": "干电池给手电筒供电", "bottle": "elec", "why": "电池内的化学反应把化学能转化为电能。" },
+        { "id": "lead", "label": "铅酸蓄电池放电", "bottle": "elec", "why": "放电时化学能转化为电能。" }
+      ]
     }
   ]
 }
