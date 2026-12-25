@@ -26,6 +26,17 @@ void main() {
     expect(n, 21);
   });
 
+  test('第二单元纯文字屏数为 0', () {
+    final ch02 = parseLearnChapter(
+      File('assets/pep/g8a/learn/ch02.json').readAsStringSync(),
+    );
+    for (final l in ch02) {
+      for (var i = 0; i < l.screens.length; i++) {
+        expect(l.screens[i].hasVisual, isTrue, reason: '${l.lessonId}#${i + 1}');
+      }
+    }
+  });
+
   testWidgets('每屏有喇叭；演示屏能拖/点到底', (t) async {
     t.view.physicalSize = const Size(390, 844);
     t.view.devicePixelRatio = 1;

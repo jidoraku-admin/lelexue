@@ -302,6 +302,17 @@ class _T4CurvePageState extends State<T4CurvePage> {
     }[phase]!,
   );
 
+  /// 非晶体（蜡）没有固定熔点：过了软化参考温度后，按升温过程写「变软 → 变稀 → 全部熔化」，
+  /// 不在某个温度突然跳成「液态」。文案键缺失时退回通用说法。
+  String _phaseTextFor(HeatControlData d, HeatScene s, CurvePoint p) {
+    if (s.substance.crystalline || p.phase != 'liquid') {
+      return _phaseText(d, p.phase);
+    }
+    final rise = p.temp - s.substance.meltPoint;
+    final key = rise < 12 ? 'waxSoft' : (rise < 30 ? 'waxThin' : 'waxMelted');
+    return d.texts[key] ?? _phaseText(d, p.phase);
+  }
+
   String _goalText(HeatControlData d, HeatScene s) {
     switch (s.kind) {
       case 'noPlateau':
@@ -391,7 +402,7 @@ class _T4CurvePageState extends State<T4CurvePage> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Text(d.text('goal')),
+                Text(_tx(d, s, 'goal')),
                 Text(d.text(tierKey), key: const Key('heat-tier')),
                 if (!_readOnly)
                   Text(_goalText(d, s), key: const Key('heat-target')),
@@ -413,7 +424,7 @@ class _T4CurvePageState extends State<T4CurvePage> {
                   d.text('tempNow', {
                     'name': s.substance.name,
                     'v': last.temp.toStringAsFixed(0),
-                    'phase': _phaseText(d, last.phase),
+                    'phase': _phaseTextFor(d, s, last),
                   }),
                   key: const Key('heat-temp'),
                 ),

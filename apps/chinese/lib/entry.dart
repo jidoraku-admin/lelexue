@@ -921,11 +921,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
     VoidCallback? onPressed, {
     int? lesson,
     int stars = 0,
+    ConceptAnimation? lessonAnim,
   }) {
     final done = lesson == null
         ? (_done[_unit]?.contains(step) ?? false)
         : lessonStepDone(_done[_unit] ?? const {}, lesson, step);
-    final anim = conceptAnimationFor(_anims, step);
+    // CH-181：课内只显示本课对应的动画，没有对应的隐藏，不显示别课的字词。
+    final anim = lesson == null
+        ? conceptAnimationFor(_anims, step)
+        : lessonAnim;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
@@ -1514,6 +1518,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
               ),
         lesson: lesson,
         stars: stars('match'),
+        lessonAnim: matchAnimationForLesson(_anims, d.matchPairs),
       ),
       _stepButton(
         'radical',
@@ -1537,12 +1542,13 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'wordchain',
-        '词牌搭路：搭词语',
+        '词语接龙练习',
         lessonRounds.isEmpty
             ? null
             : () => _pushPractice(
                 lesson,
                 WordRoadPage(
+                  title: '词语接龙练习',
                   rounds: roadRoundsForPlay(
                     lessonRounds,
                     _rounds,
@@ -1623,7 +1629,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
     );
   }
 
-  /// CH-103：CH-86 重做的三个游戏页（配对消除、词卡拖拼、词牌搭路）的课页入口。
+  /// CH-103：CH-86 重做的游戏页（配对消除、词卡拖拼、配对消除·字词）的课页入口。
   /// 独立入口，不计单元通关与星级；答题照常上报，计入游戏触及点。
   List<Widget> _gameEntries(
     ChineseUnitData data,
@@ -1660,16 +1666,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
           () =>
               WordTilePage(items: tiles, onAnswer: _reporter(unit, 'sentence')),
         ),
-      if (lessonRounds.isNotEmpty)
-        entry(
-          'game-road-$lesson',
-          '玩一玩：词牌搭路',
-          () => WordRoadPage(
-            // CH-136 ②：每次出 5 条路，做完停在结算页（再玩一次／退出）。
-            rounds: roadRoundsForPlay(lessonRounds, _rounds, rng: Random()),
-            onAnswer: _reporter(unit, 'wordchain'),
-          ),
-        ),
+      // 词牌搭路不再放进「玩一玩」：每课接龙题只有 1～6 条，各单元用生字卡和词语表
+      // 也凑不满 8 条不同的路（1～5 条），重复多、趣味不够。字词改由配对消除·字词覆盖；
+      // 「巩固」里的「词语接龙练习」步骤保留，只当练习，不算游戏。
       // 配对消除·字词：每课只用本课生字卡上的字和词语（不再整单元共用一组）。
       if (_lessonWordLinkConfig(unit, lesson) case final cfg?)
         entry(

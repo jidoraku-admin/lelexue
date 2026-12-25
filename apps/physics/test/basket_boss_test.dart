@@ -60,8 +60,8 @@ Future<void> playAll(
 
 void main() {
   storyTests();
-  test('六章数据都能读，卡片不少于 15 张、每章 3 轮（第一章加一轮速度计算共 4 轮）', () {
-    for (var n = 1; n <= 6; n++) {
+  test('归类 Boss 数据（一、四、五、六章）都能读，卡片不少于 15 张（第一章 4 轮，其余 3 轮；二三章 Boss 改用操作游戏）', () {
+    for (final n in [1, 4, 5, 6]) {
       final d = load(n);
       expect(d.rounds.length, n == 1 ? 4 : 3, reason: 'ch$n');
       expect(d.total, greaterThanOrEqualTo(15), reason: 'ch$n');
@@ -69,7 +69,7 @@ void main() {
   });
 
   testWidgets('全答对：Boss 被击败，通过回调一次，出现统一结算页', (t) async {
-    final d = load(3);
+    final d = load(5);
     var passed = 0;
     await t.binding.setSurfaceSize(const Size(390, 1400));
     await t.pumpWidget(host(d, onPassed: () => passed++));
@@ -79,14 +79,14 @@ void main() {
   });
 
   testWidgets('全答错：未通过，列出薄弱点；再挑战回到第 1 轮且不回调通过', (t) async {
-    final d = load(2);
+    final d = load(4);
     var passed = 0;
     await t.binding.setSurfaceSize(const Size(390, 1400));
     await t.pumpWidget(host(d, onPassed: () => passed++));
     await playAll(t, d, correct: false);
     expect(passed, 0);
     expect(find.byKey(const Key('basket-failed')), findsOneWidget);
-    expect(find.textContaining('声音的传播'), findsWidgets);
+    expect(find.textContaining('光的直线传播、反射与折射'), findsWidgets);
     await t.tap(find.byKey(const Key('basket-retry')));
     await t.pump();
     expect(find.textContaining('第 1 / 3 轮'), findsOneWidget);
@@ -119,12 +119,12 @@ void main() {
 
 void storyTests() {
   testWidgets('带故事的章 Boss 有「看故事」入口，不带故事的没有', (t) async {
-    final d = load(3);
+    final d = load(6);
     await t.binding.setSurfaceSize(const Size(390, 1400));
     await t.pumpWidget(MaterialApp(
       home: BasketBossPage(
         data: d,
-        chapter: 3,
+        chapter: 6,
         story: (
           load: () async => throw StateError('不读'),
           pick: (a) => a,
