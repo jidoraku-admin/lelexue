@@ -281,7 +281,7 @@ class _TripleClearPageState extends State<TripleClearPage> {
           ),
         ),
       ),
-      TripleKind.picture => wordPicture(c.label, size: 36),
+      TripleKind.picture => wordArtPicture(c.label, size: 40),
       TripleKind.sound => _soundFace(c, index),
     };
     return OutlinedButton(
