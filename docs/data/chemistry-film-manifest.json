@@ -2,26 +2,26 @@
  "schema": "film-manifest/v1",
  "subject": "chemistry",
  "edition": "rj-g9a",
- "note": "C-IN-89 逐课成片清单。仓库只登记清单，成片在对象存储。status 取值：已定稿/待片。已定稿条目必须填 workId、version、fileName（文件名带版本或哈希）、subtitleFile；待片条目这些字段为 null，不得假装已有。换版本只改本文件。本版依据：仓库内 explain_scripts.json 的 clip 均为 placeholder，各单元尚无 storyFilm 数据项；「私有库接入」线程成片清单与 film-lessons 定稿版本未提供，故全部待片。",
+ "note": "C-IN-89 逐课成片清单。仓库只登记清单，成片在对象存储。status 取值：已定稿/待片。已定稿条目必须填 workId、version、fileName（文件名带版本或哈希）、subtitleFile；待片条目这些字段为 null，不得假装已有。换版本只改本文件。2026-12-26：单元故事片第一、二单元接入定稿成片（films/cd/，文件名带哈希与版本，旁边是同名 WebVTT 字幕，播放器默认不显示）。讲解片仍为待片：化学讲解片要在 explain_scripts.json 填真人审核人与审核时间才会播放，不能代填（总监 2026-12-26），定稿片已备好，待真人审核后再接。绪论整部片登记在 unitFilms（决定 0095），同样待片。",
  "storyFilms": [
   {
    "unit": "u01",
    "storyFilm": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "fileName": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "chemistry.rj.g9a.u01.story",
+    "version": 2,
+    "fileName": "cd/cd-u1-story-01-ebb1d394-v2.mp4",
+    "subtitleFile": "cd/cd-u1-story-01-ebb1d394-v2.vtt"
    }
   },
   {
    "unit": "u02",
    "storyFilm": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "fileName": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "chemistry.rj.g9a.u02.story",
+    "version": 2,
+    "fileName": "cd/cd-u2-story-01-c1ea88f6-v2.mp4",
+    "subtitleFile": "cd/cd-u2-story-01-c1ea88f6-v2.vtt"
    }
   },
   {
@@ -398,6 +398,20 @@
     "subtitleFile": null,
     "placeholderFileName": "chemistry_u07_x6_explain.mp4",
     "placeholderSubtitleFile": "chemistry_u07_x6_explain.srt"
+   }
+  }
+ ],
+ "unitFilms": [
+  {
+   "unit": "u00",
+   "title": "绪论：化学使世界变得更加绚丽多彩",
+   "kind": "绪论",
+   "film": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
    }
   }
  ]
