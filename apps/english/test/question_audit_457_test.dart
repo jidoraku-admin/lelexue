@@ -84,4 +84,21 @@ void main() {
     final letters = _load('assets/learn/pep/letters.json');
     expect(jsonEncode(letters['pages'][0]), contains('"Bob"'));
   });
+
+  test('EN-T-457 第三批：E12/E14/E15/E20/S2/S5', () {
+    String all(String p) => File(p).readAsStringSync();
+    final rp = all('assets/data/pep/ruin_puzzle.json');
+    expect(rp, contains('Is that your brother?'));
+    expect(rp, isNot(contains('I have a big family.')));
+    final c1 = all('${b}unit1_choose.json');
+    expect(c1, contains('按课本 Listen and do，做 Wave your arm.'));
+    expect(c1, isNot(contains('bus 公共汽车')));
+    expect(c1, isNot(contains('red 红色')));
+    expect(
+      all('${b}unit1_complete_dialogue.json'),
+      isNot(contains('Here is a cake')),
+    );
+    expect(all('${b}unit2_listen_choose.json'), isNot(contains('婴儿妹妹')));
+    expect(all('assets/data/pep/dialogue_play.json'), contains('堂（表）亲笑着挥了挥手'));
+  });
 }
