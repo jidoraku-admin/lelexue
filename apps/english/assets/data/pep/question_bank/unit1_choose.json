@@ -482,7 +482,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "有人问 Am I a good friend? 你觉得他是好朋友，应该答："
+    "text": "chant 里自己问自己：Am I a good friend? 觉得自己是好朋友，应该答："
    },
    "options": [
     {
@@ -500,7 +500,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "问句里是 Am I，肯定回答用 Yes, I am."
+    "text": "问句是 Am I，自己回答用 Yes, I am."
    },
    "source": {
     "origin": "original",
