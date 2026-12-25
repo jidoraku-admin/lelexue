@@ -8,6 +8,7 @@ import '../domain/crossword_round.dart';
 import '../domain/unit.dart';
 import '../feedback_entry.dart';
 import 'english_settlement.dart';
+import 'en_tile.dart';
 import 'finger_hint.dart';
 import 'lx_loading_view.dart';
 
@@ -153,7 +154,7 @@ class _CrosswordPageState extends State<CrosswordPage> {
                         onPressed: () => setState(() => r.select(i)),
                         child: Text(
                           '${r.placed[i].across ? "横" : "竖"} ${r.placed[i].word.zh}',
-                          style: TextStyle(
+                          style: enTileStyle(
                             fontSize: 18,
                             fontWeight: i == r.active ? FontWeight.bold : null,
                             decoration: r.isWordDone(i)
@@ -181,10 +182,10 @@ class _CrosswordPageState extends State<CrosswordPage> {
                     for (final ch in r.tray)
                       FingerHint(
                         show: glowLetter == ch,
-                        child: OutlinedButton(
+                        child: EnTile(
                           key: ValueKey('crossword-letter-$ch'),
-                          onPressed: () => _put(ch),
-                          child: Text(ch, style: const TextStyle(fontSize: 22)),
+                          label: ch,
+                          onTap: () => _put(ch),
                         ),
                       ),
                   ],
@@ -235,7 +236,7 @@ class _CrosswordPageState extends State<CrosswordPage> {
                 ),
                 child: Text(
                   r.filled.contains(e.key) ? e.value : '',
-                  style: const TextStyle(fontSize: 20),
+                  style: enTileStyle(fontSize: 20),
                 ),
               ),
             ),

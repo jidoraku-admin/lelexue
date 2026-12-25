@@ -8,6 +8,7 @@ import '../domain/fragment_word_round.dart';
 import '../domain/unit.dart';
 import '../feedback_entry.dart';
 import 'english_settlement.dart';
+import 'en_tile.dart';
 import 'finger_hint.dart';
 import 'lx_loading_view.dart';
 
@@ -172,7 +173,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
                 child: Text(
                   r.built.isEmpty ? '＿ ＿ ＿' : r.built,
                   key: const ValueKey('fragment-word-built'),
-                  style: const TextStyle(fontSize: 32, letterSpacing: 2),
+                  style: enTileStyle(fontSize: 32, letterSpacing: 2),
                 ),
               ),
               TextButton.icon(
@@ -207,11 +208,11 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
     final used = r.isUsed(i);
     return FingerHint(
       show: glowing,
-      child: OutlinedButton(
+      child: EnTile(
         key: ValueKey('fragment-chip-$i'),
-        onPressed: used ? null : () => _pick(i),
-        style: OutlinedButton.styleFrom(enableFeedback: false),
-        child: Text(r.pool[i], style: const TextStyle(fontSize: 26)),
+        label: r.pool[i],
+        fontSize: 26,
+        onTap: used ? null : () => _pick(i),
       ),
     );
   }

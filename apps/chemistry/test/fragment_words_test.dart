@@ -75,6 +75,15 @@ void main() {
     // 碎片是小块，不是整宽竖条（重玩 12-25 第二批）。
     expect(t.getSize(find.byKey(const Key('fw-frag-0'))).width, lessThan(150));
     expect(find.byKey(const Key('fw-glow')), findsOneWidget);
+    // C-IN-86：碎片池每行 3 列，前 3 块同一行、第 4 块在下一行。
+    final ys = [
+      for (var k = 0; k < 4; k++)
+        t.getTopLeft(find.byKey(Key('fw-frag-$k'))).dy,
+    ];
+    // 发光圈的 3px 内边距允许有小偏差。
+    expect(ys[0], closeTo(ys[1], 4));
+    expect(ys[1], closeTo(ys[2], 4));
+    expect(ys[3], greaterThan(ys[2] + 20));
 
     Future<void> spell(List<String> seq) async {
       final used = <int>{};

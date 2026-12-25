@@ -14,6 +14,7 @@ import 'package:shared/widgets/widgets.dart'
         LessonScaffold,
         LxCard,
         LxColors,
+        SettlementLearnedItem,
         SettlementPanel;
 
 import 'tap_guide.dart';
@@ -103,6 +104,8 @@ class _MatchPageState extends State<MatchPage> {
     });
   }
 
+  static const _feedbackSlotHeight = 220.0;
+
   static const _hintIdle = '先点一个字，再点它的拼音';
 
   Widget _tile(MatchSide side, int index, GameItem item, bool selected) {
@@ -157,7 +160,8 @@ class _MatchPageState extends State<MatchPage> {
       step: _session.matchedCount,
       total: left.length,
       onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
-      feedback: sheet,
+      // 通关后结算页沿用底部反馈条；进行中反馈条放在固定高度的区域里（CH-141）。
+      feedback: _session.isComplete ? sheet : null,
       body: Column(
         children: [
           Text(
@@ -165,23 +169,39 @@ class _MatchPageState extends State<MatchPage> {
             key: const ValueKey('progress'),
             style: const TextStyle(color: LxColors.textSecondary),
           ),
-          if (sheet == null) ...[
-            if (_guide) const TapGuide(label: '先点左边的字，再点右边配的'),
-            const SizedBox(height: 4),
-            Text(
-              _feedback,
-              key: const ValueKey('feedback'),
-              style: const TextStyle(color: LxColors.text),
-            ),
-          ],
-          if (_wrongNow) const BackToLearnButton(kind: 'char'),
-          if (_explain != null)
-            LxCard(
-              key: const ValueKey('explain-card'),
-              child: Text(
-                '「${_explain!.$1.prompt}」读「${_explain!.$2.prompt}」。'
-                '再试一次，把它配对好。',
-                style: const TextStyle(fontSize: 18, color: LxColors.text),
+          // CH-141：反馈区高度固定，反馈条/讲解卡出现与消失都不挤动下面的列表。
+          if (!_session.isComplete)
+            SizedBox(
+              key: const ValueKey('match-feedback-slot'),
+              height: _feedbackSlotHeight,
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    if (sheet == null) ...[
+                      if (_guide) const TapGuide(label: '先点左边的字，再点右边配的'),
+                      const SizedBox(height: 4),
+                      Text(
+                        _feedback,
+                        key: const ValueKey('feedback'),
+                        style: const TextStyle(color: LxColors.text),
+                      ),
+                    ],
+                    if (_wrongNow) const BackToLearnButton(kind: 'char'),
+                    if (_explain != null)
+                      LxCard(
+                        key: const ValueKey('explain-card'),
+                        child: Text(
+                          '「${_explain!.$1.prompt}」读「${_explain!.$2.prompt}」。'
+                          '再试一次，把它配对好。',
+                          style: const TextStyle(
+                            fontSize: 18,
+                            color: LxColors.text,
+                          ),
+                        ),
+                      ),
+                    ?sheet,
+                  ],
+                ),
               ),
             ),
           const SizedBox(height: 12),
@@ -191,6 +211,15 @@ class _MatchPageState extends State<MatchPage> {
                     key: const ValueKey('session-result'),
                     firstTryCorrect: left.length - _missed.length,
                     total: left.length,
+                    learned: [
+                      for (final p in widget.config.pairs)
+                        if (_missed.contains(p.$1.id))
+                          SettlementLearnedItem(
+                            title: '「${p.$1.prompt}」读「${p.$2.prompt}」',
+                            explanation:
+                                '字「${p.$1.prompt}」的读音是「${p.$2.prompt}」。',
+                          ),
+                    ],
                     onReplay: _restart,
                     onBackToLesson:
                         widget.onExit ??

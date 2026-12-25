@@ -148,5 +148,10 @@ void main() {
     expect(find.byType(Mascot), findsOneWidget);
     expect(find.byType(LxStars), findsOneWidget);
     expect(find.text('下一步'), findsOneWidget);
+    // 决定 0094 补充：步骤排序结算页 golden 图。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/sort_settlement.png'),
+    );
   });
 }
