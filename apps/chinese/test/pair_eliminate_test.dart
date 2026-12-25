@@ -202,6 +202,10 @@ void main() {
         ),
       ),
     );
+    await expectLater(
+      find.byType(PairEliminatePage),
+      matchesGoldenFile('goldens/ch144_pair_eliminate_group1.png'),
+    );
     var n = 1;
     for (var g = 0; g < 3; g++) {
       expect(find.byType(Draggable<int>), findsNWidgets(4));
