@@ -267,6 +267,39 @@ class _TemplateChecksState extends State<TemplateChecks> {
     }
   }
 
+  /// 选项：答完后正确项标绿、选错的标红（红绿之外再加 ✓/✗ 文字，不只靠颜色）。
+  Widget _option(int i, String o, Map<String, dynamic> q) {
+    final right = _chosen != null && i == q['answer'];
+    final bad = _chosen == i && i != q['answer'];
+    final btn = LxButton.secondary(
+      key: Key('checks-option-$i'),
+      label: right ? '✓ $o' : (bad ? '✗ $o' : o),
+      onPressed: _chosen == null ? () => _choose(i) : null,
+      expand: true,
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: (right || bad)
+          ? Container(
+              key: Key(right ? 'checks-right-$i' : 'checks-bad-$i'),
+              decoration: BoxDecoration(
+                color: right
+                    ? const Color(0xFFD7F2DC)
+                    : const Color(0xFFFADADA),
+                border: Border.all(
+                  color: right
+                      ? const Color(0xFF2E9E4F)
+                      : const Color(0xFFD64545),
+                  width: 2,
+                ),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: btn,
+            )
+          : btn,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_error != null) {
@@ -296,18 +329,18 @@ class _TemplateChecksState extends State<TemplateChecks> {
           const SizedBox(height: 12),
           Text(q['prompt'] as String, key: const Key('checks-prompt')),
           const SizedBox(height: 12),
-          for (final (i, o) in options.indexed)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: LxButton.secondary(
-                key: Key('checks-option-$i'),
-                label: o,
-                onPressed: _chosen == null ? () => _choose(i) : null,
-                expand: true,
-              ),
-            ),
+          for (final (i, o) in options.indexed) _option(i, o, q),
           if (_chosen != null) ...[
             Text(ok ? _t('correct') : _t('wrong'), key: const Key('checks-fb')),
+            if (!ok) ...[
+              const SizedBox(height: 8),
+              Text(
+                '正确答案：${options[q['answer'] as int]}。'
+                '${q['explain'] is String ? q['explain'] : ''}',
+                key: const Key('checks-answer'),
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ],
             const SizedBox(height: 8),
             LxButton.primary(
               key: const Key('checks-next'),
