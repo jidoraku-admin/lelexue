@@ -11,9 +11,9 @@ const List<(String, int)> kNoiseSources = [
 /// 减弱途径：名称与大致降低的分贝数。
 const List<(String, int)> kNoiseWays = [
   ('不处理', 0),
-  ('在声源处：关机/调小', 20),
-  ('在传播中：隔音墙', 15),
-  ('在人耳处：戴耳罩', 25),
+  ('防止噪声产生：关机/调小', 20),
+  ('阻断噪声传播：隔音墙', 15),
+  ('防止噪声进入耳朵：戴耳罩', 25),
 ];
 
 int noiseLevelDb(int sourceDb, int reduceDb) =>
