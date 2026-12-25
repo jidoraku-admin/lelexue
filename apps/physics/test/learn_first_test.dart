@@ -7,7 +7,7 @@ import 'package:lelexue_physics/learn/learn_page.dart';
 import 'package:lelexue_physics/learn/learn_texts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
-import 'package:shared/widgets/widgets.dart' show LxButton;
+import 'package:shared/widgets/widgets.dart' show LxButton, UnitTile;
 import 'package:shared/progress/progress_store.dart';
 
 // PH-IN-15：先学后练框架（学习关播放、门槛、知识卡册、答错重放）。
@@ -36,6 +36,9 @@ Widget _app({required bool unlockAll}) => MaterialApp(
   ),
 );
 
+List<bool>? _lights(WidgetTester t) =>
+    t.widget<UnitTile>(find.byKey(const Key('lesson-1-1'))).lights;
+
 void main() {
   testWidgets('单元地图课站点「学、练、闯」三盏灯随进度点亮（PH-IN-18）', (t) async {
     t.view.physicalSize = const Size(800, 6000);
@@ -43,9 +46,7 @@ void main() {
     addTearDown(t.view.reset);
     await t.pumpWidget(_app(unlockAll: false));
     await t.pumpAndSettle();
-    expect(find.byKey(const Key('light-learn-1-1-off')), findsOneWidget);
-    expect(find.byKey(const Key('light-practice-1-1-off')), findsOneWidget);
-    expect(find.byKey(const Key('light-dare-1-1-off')), findsOneWidget);
+    expect(_lights(t), [false, false, false]);
     await t.tap(find.byKey(const Key('entry-learn-1-1')));
     t.view.physicalSize = const Size(800, 900);
     await t.pumpAndSettle();
@@ -60,8 +61,33 @@ void main() {
     await t.tap(find.byKey(const Key('lesson-close')));
     t.view.physicalSize = const Size(800, 6000);
     await t.pumpAndSettle();
-    expect(find.byKey(const Key('light-learn-1-1-on')), findsOneWidget);
-    expect(find.byKey(const Key('light-practice-1-1-off')), findsOneWidget);
+    expect(_lights(t), [true, false, false]);
+  });
+
+  testWidgets('「继续学习」无进度先进「学」，学完再到「练」（PH-IN-101）', (t) async {
+    t.view.physicalSize = const Size(800, 6000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(_app(unlockAll: false));
+    await t.pumpAndSettle();
+    await t.tap(find.text('继续学习'));
+    t.view.physicalSize = const Size(800, 900);
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('learn-next')), findsOneWidget);
+    for (var i = 0; i < 2; i++) {
+      await t.tap(find.byKey(const Key('learn-next')));
+      await t.pumpAndSettle();
+    }
+    await t.tap(find.text('对'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('learn-next')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('lesson-close')));
+    t.view.physicalSize = const Size(800, 6000);
+    await t.pumpAndSettle();
+    await t.tap(find.text('继续学习'));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('learn-next')), findsNothing);
   });
 
   testWidgets('sim 屏有「动手试一试」并打开模拟页', (t) async {
