@@ -299,7 +299,7 @@ class PrismPainter extends CustomPainter {
 
   void _text(Canvas c, String s, Offset at) {
     final tp = TextPainter(
-      text: TextSpan(text: s, style: const TextStyle(color: Colors.white70, fontSize: 11)),
+      text: TextSpan(text: s, style: TextStyle(fontFamily: LxTheme.fontFamily, color: Colors.white70, fontSize: 11)),
       textDirection: TextDirection.ltr,
     )..layout();
     tp.paint(c, at - Offset(tp.width / 2, 0));
