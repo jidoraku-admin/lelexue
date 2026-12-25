@@ -66,12 +66,13 @@
     },
     {
      "id": "u2-p3",
-     "title": "我的大家庭",
-     "zh": "我有一个大家庭。我有一个哥哥。我有一个妹妹。",
+     "title": "这是你的亲人吗",
+     "zh": "这是你的姐姐（妹妹）吗？不，是我的堂（表）亲。那是你的哥哥（弟弟）吗？是的。",
      "chunks": [
-      "I have a big family.",
-      "I have a brother.",
-      "I have a sister."
+      "Is this your sister?",
+      "No, it's my cousin.",
+      "Is that your brother?",
+      "Yes, it is."
      ]
     }
    ]

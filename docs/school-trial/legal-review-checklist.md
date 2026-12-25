@@ -108,7 +108,7 @@
 
 **总监要补的事实（不用律师，但试用前要核）**
 
-- 口令是否哈希加盐存放（第 1 节「口令」行）：**已核，是**（PBKDF2-SHA256、随机盐，见 `docs/architecture/shared/credential-storage-check.md`）；库与备份加密须真人在控制台核。线上库是否真的只有第 1 节列的那些列。
+- 口令是否哈希加盐存放（第 1 节「口令」行）：**已核，是**（PBKDF2-SHA256、随机盐，见 `docs/architecture/shared/credential-storage-check.md`）；库与备份加密：代码侧已补（连接串强制 TLS、备份文件 AES-256 加密，见同文第 5 节待办），RDS 磁盘加密与桶服务端加密**仍须真人在控制台核并留截图**（`credential-storage-check.md` 末节三条，S-74-f 剩余项）。线上库是否真的只有第 1 节列的那些列。
 - `apps/*` 的传递依赖里有没有带统计的包（第 1 节「明确没有的」）。
 - 老师、学生账号怎么建、怎么停用，谁能看后台反馈列表（运营令牌的保管）。
 - 试用环境的数据库备份与恢复（`docs/architecture/shared/db-backup-restore.md`）是否做过演练。

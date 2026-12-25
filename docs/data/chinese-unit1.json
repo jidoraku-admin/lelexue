@@ -1408,7 +1408,7 @@
       {
         "id": "sfw34",
         "lesson": 1,
-        "sentence": "他轻轻敲了敲___，听听里面有没有声音。",
+        "sentence": "盖房子要先砌___，再装门窗。",
         "options": [
           "窗户",
           "墙壁",
@@ -1463,7 +1463,7 @@
       {
         "id": "sfw39",
         "lesson": 1,
-        "sentence": "小船在水面上轻轻___。",
+        "sentence": "小船在水面上轻轻___，像摇篮一样。",
         "options": [
           "摇晃",
           "安静",
@@ -1488,7 +1488,7 @@
         "sentence": "树叶在微风中轻轻___。",
         "options": [
           "安静",
-          "落下",
+          "沉没",
           "晃动"
         ],
         "answerIndex": 2
@@ -1620,17 +1620,6 @@
         "answerIndex": 0
       },
       {
-        "id": "tr11",
-        "lesson": 1,
-        "sentence": "春天，花香把小蝴蝶___了过来。",
-        "options": [
-          "招引",
-          "赶走",
-          "吓跑"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr12",
         "lesson": 1,
         "sentence": "清晨，我背着书包走进___。",
@@ -1664,28 +1653,6 @@
         "answerIndex": 0
       },
       {
-        "id": "tr15",
-        "lesson": 1,
-        "sentence": "这座___的石桥已经有几百年历史了。",
-        "options": [
-          "古老",
-          "崭新",
-          "年轻"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr16",
-        "lesson": 1,
-        "sentence": "花香___着小蜜蜂飞过来。",
-        "options": [
-          "招引",
-          "赶走",
-          "吓跑"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr17",
         "lesson": 1,
         "sentence": "三伏天，太阳火辣辣的，天气十分___。",
@@ -1708,17 +1675,6 @@
         "answerIndex": 1
       },
       {
-        "id": "tr19",
-        "lesson": 1,
-        "sentence": "冬天，树上的叶子掉光了，只剩下光秃秃的___。",
-        "options": [
-          "枝干",
-          "果实",
-          "花朵"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr20",
         "lesson": 1,
         "sentence": "小树苗长了几年，树干变得又___又结实。",
@@ -1726,17 +1682,6 @@
           "粗壮",
           "瘦弱",
           "疲倦"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr21",
-        "lesson": 1,
-        "sentence": "新买的衬衫像雪一样___。",
-        "options": [
-          "洁白",
-          "漆黑",
-          "鲜红"
         ],
         "answerIndex": 0
       },
@@ -1763,17 +1708,6 @@
         "answerIndex": 1
       },
       {
-        "id": "tr24",
-        "lesson": 2,
-        "sentence": "下过雨，泥土变得又黑又___。",
-        "options": [
-          "湿润",
-          "干燥",
-          "坚硬"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr25",
         "lesson": 2,
         "sentence": "远处传来悠扬的___，牧人正在吹奏。",
@@ -1792,28 +1726,6 @@
           "阵雨",
           "大雪",
           "冰雹"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr27",
-        "lesson": 2,
-        "sentence": "回到家，我先认真完成今天的___。",
-        "options": [
-          "功课",
-          "玩具",
-          "电视"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr28",
-        "lesson": 2,
-        "sentence": "晚上，我先认真完成___，再去玩。",
-        "options": [
-          "功课",
-          "雨伞",
-          "皮球"
         ],
         "answerIndex": 0
       },
