@@ -211,11 +211,12 @@ void main() {
     final rate = tester
         .widgetList<Text>(find.byType(Text))
         .map((t) => t.data ?? '')
-        .firstWhere((s) => s.startsWith('首次作答正确率'), orElse: () => '');
+        .firstWhere((s) => s.startsWith('一次答对'), orElse: () => '');
+    await tester.ensureVisible(find.text('返回地图'));
     await tester.tap(find.text('返回地图'));
     await tester.pumpAndSettle();
     await waitFor(tester, find.text('认词关 1'));
-    return '${passed ? '通过' : '未通过'}（${rate.replaceAll('首次作答正确率 ', '')}）';
+    return '${passed ? '通过' : '未通过'}（${rate.replaceAll('一次答对 ', '')}）';
   }
 
   String acceptanceLabel(WidgetTester tester) {
@@ -386,6 +387,7 @@ void main() {
     }
     await waitFor(tester, find.text('通过验收！'));
     expect(find.text('通过验收！'), findsOneWidget);
+    await tester.ensureVisible(find.text('返回地图'));
     await tester.tap(find.text('返回地图'));
     await tester.pumpAndSettle();
 

@@ -68,7 +68,7 @@ void main() {
     expect(find.textContaining('再来一次'), findsOneWidget);
     await choose(t, 0);
     await next(t);
-    expect(find.text('本次学会了：打招呼'), findsOneWidget);
+    expect(find.text('这一局学到了什么'), findsOneWidget);
     await t.pump(const Duration(seconds: 1));
   });
 }
