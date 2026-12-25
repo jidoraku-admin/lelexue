@@ -12,7 +12,8 @@ String explainAssetPath() => chemistryAssetPath('learn/explain_scripts.json');
 typedef ExplainLibrary = Map<String, ExplainLesson>;
 
 /// 成片清单（C-IN-89）：lessonId → explainFilm。成片版本以清单为准，换版本只改清单数据。
-String filmManifestAssetPath() => chemistryAssetPath('learn/film_manifest.json');
+String filmManifestAssetPath() =>
+    chemistryAssetPath('learn/film_manifest.json');
 
 Map<String, Map> parseFilmManifest(String? raw) {
   final out = <String, Map>{};
