@@ -110,5 +110,10 @@ void main() {
     expect((paint().painter! as LabBenchArtPainter).states, isEmpty);
     await _do(tester, '导管', '连接');
     expect((paint().painter! as LabBenchArtPainter).states.length, 1);
+    // C-IN-81 ⑤：决定 0094，做对一步后台面示意图（器材与选中高亮）golden。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/lab_bench_after_step.png'),
+    );
   });
 }
