@@ -6,10 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/widgets/widgets.dart' hide XpBar;
 
+import '../build/math_settlement.dart';
 import '../learn/learn_data.dart';
 import '../mastery/mastery_rules.dart';
 import '../mastery/mastery_tracker.dart';
-import '../build/math_settlement.dart';
 import '../layout/math_layout.dart';
 import 'concept_animation.dart';
 import '../unlock/island1_intro.dart';
@@ -364,16 +364,26 @@ class _Unit01PageState extends State<Unit01Page> {
       return Column(
         children: [
           Expanded(
-            child: ResultScaffold(
-              mascot: const Mascot(MascotPose.cheer),
-              learnedNames: [
-                for (var i = 1; i <= _learned.length; i++) '知识点 $i',
-              ],
-              rewardLine:
-                  spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！',
-              primaryLabel: '再来一次',
-              onPrimary: _restartGroup,
-              onGrowth: () => Navigator.of(context).maybePop(),
+            child: Builder(
+              builder: (context) {
+                final flow = MathStepFlow.maybeOf(context);
+                return SettlementPanel(
+                  firstTryCorrect: _tracker.totalCorrect,
+                  total: _tracker.totalAttempts,
+                  rewardText: spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！',
+                  learned: mathLearnedItems([
+                    for (final it in widget.items)
+                      if (_learned.contains(it.id))
+                        (title: it.prompt, hint: it.hint),
+                  ]),
+                  onNext: flow?.onNext,
+                  nextLabel: (flow?.isLast ?? false) ? '完成，回到课' : '下一步',
+                  onReplay: _restartGroup,
+                  onBackToLesson: flow == null
+                      ? () => Navigator.of(context).maybePop()
+                      : null,
+                );
+              },
             ),
           ),
           Text(
@@ -400,15 +410,6 @@ class _Unit01PageState extends State<Unit01Page> {
               key: const Key('math-apply-start'),
               onPressed: _startApply,
               label: '应用挑战（2★，${widget.applyItems.length} 题）',
-              expand: false,
-            ),
-          ],
-          if (MathStepFlow.maybeOf(context) case final flow?) ...[
-            const SizedBox(height: 8),
-            LxButton.primary(
-              key: const Key('math-step-next'),
-              onPressed: flow.onNext,
-              label: flow.isLast ? '完成，回到课' : '下一步',
               expand: false,
             ),
           ],
@@ -584,10 +585,7 @@ class _FillInputState extends State<_FillInput> {
     children: [
       for (var i = 0; i < _controllers.length; i++) ...[
         if (widget.locked)
-          Text(
-            '第 ${i + 1} 空：${_controllers[i].text}',
-            key: Key('fill-done-$i'),
-          )
+          Text('第 ${i + 1} 空：${_controllers[i].text}', key: Key('fill-done-$i'))
         else
           LxTextField(
             key: Key('fill-$i'),
