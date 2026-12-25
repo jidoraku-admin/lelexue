@@ -242,7 +242,15 @@ void main() {
         await tester.tap(find.byKey(const Key('pitch-next')));
         await tester.pump();
       }
-      expect(find.textContaining('5 / 5'), findsOneWidget);
+      expect(find.textContaining('5 / 5'), findsWidgets);
+      // PH-IN-83：走到结算页能看到乐乐、星级、下一步
+      expect(find.byKey(const Key('ch2p-settlement')), findsOneWidget);
+      expect(find.byType(SettlementPanel), findsOneWidget);
+      expect(find.text('下一步'), findsOneWidget);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/ph_in_83_pitch_settlement.png'),
+      );
     });
   });
 }

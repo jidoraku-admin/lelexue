@@ -84,6 +84,37 @@ void main() {
     expect(find.byKey(const Key('ruin-progress')), findsOneWidget);
   });
 
+  testWidgets('石墙：当前缺口带问号，答对变金色，答错留裂缝', (tester) async {
+    await tester.pumpWidget(_page(_bank()));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('ruin-stone-0')),
+        matching: find.text('?'),
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('对'));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('ruin-stone-0')),
+        matching: find.byIcon(Icons.check_rounded),
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('错'));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('ruin-stone-1')),
+        matching: find.byIcon(Icons.close_rounded),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('ruin-row-0')), findsNothing);
+  });
+
   testWidgets('全答对则遗迹修复成功', (tester) async {
     await _answerAll(tester, 0);
     expect(find.byKey(const Key('ruin-result')), findsOneWidget);
