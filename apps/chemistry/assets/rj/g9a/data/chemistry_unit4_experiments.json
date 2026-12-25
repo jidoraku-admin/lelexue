@@ -240,7 +240,7 @@
           "hideParts": [
             "level"
           ],
-          "pourRate": 0.9,
+          "pourRate": 0.55,
           "drainRate": 0.25,
           "partialNote": "过滤完成，不过有几次倒太快，一部分滤液是浑的。下次沿玻璃棒慢一点倒，滤液就是清的。"
         }

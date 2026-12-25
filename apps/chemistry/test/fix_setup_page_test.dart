@@ -114,7 +114,7 @@ void main() {
     final g = await t.startGesture(
       t.getCenter(find.byKey(const Key('fix-pour-btn'))),
     );
-    for (var i = 0; i < 40; i++) {
+    for (var i = 0; i < 100; i++) {
       await t.pump(const Duration(milliseconds: 50));
     }
     await g.up();
