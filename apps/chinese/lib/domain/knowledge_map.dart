@@ -44,6 +44,13 @@ class ChineseKnowledgeMap {
     return m?[itemId] ?? m?['*'] ?? _fallback(unit, step);
   }
 
+  /// CH-182 ⑤：该步骤的知识点是单元级共用的（只有 `*` 通配）。
+  /// 共用时星级不分课，课卡须另按本课完成记录判断，否则一课练完全单元的课都变「进行中」。
+  bool isUnitWide(int unit, String step) {
+    final m = _units['$unit']?[step];
+    return m != null && m.length == 1 && m.containsKey('*');
+  }
+
   /// 某步骤涉及的全部知识点（用于步骤星级 = 其下知识点最低星）。
   Set<String> kpsOf(int unit, String step) {
     final m = _units['$unit']?[step];

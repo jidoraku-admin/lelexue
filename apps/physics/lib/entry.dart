@@ -18,7 +18,7 @@ import 'learn/learn_explain.dart';
 import 'physics_toast.dart';
 import 'boss/basket_boss.dart';
 import 'story/story_chain.dart'
-    show echoAnimationKey, echoServiceFor, frostAnimationKey, frostServiceFor;
+    show echoAnimationKey, echoServiceFor;
 import 'concept_ops/color_bench_page.dart';
 import 'concept_ops/density_lab_page.dart';
 import 'concept_ops/lens_bench_page.dart';
@@ -62,6 +62,7 @@ import 'p2_slope_lab_page.dart';
 import 'p2_speed_page.dart';
 import 'p3_uniform_page.dart';
 import 'review/review_loader.dart';
+import 'templates/template_common.dart' show TemplateDone, TemplateResult;
 import 'growth/growth.dart';
 import 'data/server_sync.dart';
 import 'templates/t1_param/frame_window_page.dart';
@@ -1088,6 +1089,102 @@ class _CheckedGame extends StatelessWidget {
   }
 }
 
+/// 用已合格的操作游戏当章 Boss：每个场景做成（命中）计一关；
+/// 若配了 [recapAsset]，还要做完一组「练一练」选择题（补上游戏里没练到的知识点）才算过 Boss。
+class GameBoss extends StatefulWidget {
+  const GameBoss({
+    super.key,
+    required this.needed,
+    required this.onPassed,
+    required this.pageOf,
+    this.recapAsset,
+  });
+
+  final int needed;
+  final VoidCallback onPassed;
+  final Widget Function(TemplateDone done) pageOf;
+
+  /// 练一练题库文件名（ChoiceLevel 格式）；为空则只看游戏场景。
+  final String? recapAsset;
+
+  @override
+  State<GameBoss> createState() => GameBossState();
+}
+
+class GameBossState extends State<GameBoss> {
+  final Set<String> _hits = {};
+  bool _passed = false;
+  late bool _recapDone = widget.recapAsset == null;
+
+  void _check() {
+    if (!_passed && _recapDone && _hits.length >= widget.needed) {
+      _passed = true;
+      widget.onPassed();
+    }
+  }
+
+  void _done(TemplateResult r) {
+    if (!r.hit) return;
+    _hits.add(r.sceneId);
+    _check();
+  }
+
+  Future<void> _openRecap() async {
+    final asset = widget.recapAsset!;
+    try {
+      final level = const ChoiceLevelLoader().parseLevel(
+        await loadPhysicsString(physicsData(asset)),
+      );
+      final lamp = await loadLampTexts();
+      if (!mounted) return;
+      await Navigator.of(context).push(
+        physicsRoute(
+          ChoiceLevelPage(
+            lampTexts: lamp,
+            level: level,
+            onFinished: () {
+              if (!mounted) return;
+              setState(() => _recapDone = true);
+              _check();
+            },
+          ),
+        ),
+      );
+    } on Object {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(physicsToast('练一练暂时没有加载出来，请稍后再试。'));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final game = widget.pageOf(_done);
+    if (_recapDone) return game;
+    return Column(
+      children: [
+        Material(
+          color: Theme.of(context).colorScheme.secondaryContainer,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            child: Row(
+              children: [
+                const Expanded(child: Text('过 Boss 还要做完一组「练一练」选择题。')),
+                LxButton.secondary(
+                  key: const Key('boss-recap-open'),
+                  label: '去练一练',
+                  expand: false,
+                  onPressed: _openRecap,
+                ),
+              ],
+            ),
+          ),
+        ),
+        Expanded(child: game),
+      ],
+    );
+  }
+}
+
 /// 页面注册表（PH-IN-21）：目录 steps 里的 `page` 编码 → 页面构造器。
 /// 目录只写编码与标题，页面类型在这里登记；新增册不改此处，只有新增页面类型才登记。
 final Map<String, Widget Function()> _pageRegistry = {
@@ -1209,18 +1306,6 @@ final Map<String, Widget Function()> _pageRegistry = {
 
 /// 章 Boss 页面注册表：目录 `boss.page` 编码 → 页面。
 // 章 Boss 前的可选故事（沿用旧 Boss 页的做法：回声山谷第 4 段、雾凇工坊全部、宝石称重第 4 段）。
-final BossStory _echoBossStory = (
-  load: loadEchoStory,
-  pick: (all) => [all[3]],
-  service: echoServiceFor,
-  animationKey: echoAnimationKey,
-);
-final BossStory _frostBossStory = (
-  load: loadFrostStory,
-  pick: (all) => all,
-  service: frostServiceFor,
-  animationKey: frostAnimationKey,
-);
 final BossStory _gemBossStory = (
   load: loadGemStory,
   pick: (all) => [all[3]],
@@ -1235,17 +1320,30 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
     chapter: 1,
     onPassed: onPassed,
   ),
-  'ch02_boss' => BasketBossLoader(
-    assetName: 'bossbasket-ch02.json',
-    chapter: 2,
-    story: _echoBossStory,
+  // 第二、三章 Boss 换成已合格的操作玩法（只换数据/场景，不另写引擎）：
+  // 第二章连闯调音台全部 5 个场景，第三章连闯控温台熔化、沸腾、凝固与保持沸腾。
+  'ch02_boss' => GameBoss(
+    needed: 5,
+    recapAsset: 'boss-recap-ch02.json',
     onPassed: onPassed,
+    pageOf: (done) => _CheckedGame(
+      'pitch_console',
+      (c, f) => PitchConsolePage(check: c, onCheckPassed: f, onDone: done),
+    ),
   ),
-  'ch03_boss' => BasketBossLoader(
-    assetName: 'bossbasket-ch03.json',
-    chapter: 3,
-    story: _frostBossStory,
+  'ch03_boss' => GameBoss(
+    needed: 4,
+    recapAsset: 'boss-recap-ch03.json',
     onPassed: onPassed,
+    pageOf: (done) => _CheckedGame(
+      'heat_control',
+      (c, f) => T4CurvePage(
+        check: c,
+        onCheckPassed: f,
+        onDone: done,
+        sceneIds: const ['water', 'freeze', 'wax', 'keep'],
+      ),
+    ),
   ),
   'ch04_boss' => BasketBossLoader(
     assetName: 'bossbasket-ch04.json',

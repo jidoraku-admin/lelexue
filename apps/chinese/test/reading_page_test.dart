@@ -31,7 +31,7 @@ void main() {
     final wrong = (q.answerIndex + 1) % q.options.length;
     await tester.tap(find.byKey(ValueKey('reading-option-$wrong')));
     await tester.pump();
-    expect(find.textContaining('点「继续」'), findsOneWidget);
+    expect(find.textContaining('点「我知道了」'), findsOneWidget);
     expect(answers.single.correct, isFalse);
     expect(answers.single.itemId, q.id);
 

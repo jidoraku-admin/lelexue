@@ -60,7 +60,7 @@ final Map<String, LessonPlayGame> lessonPlayGames = {
   'exam_hall': LessonPlayGame('考场切磋', (p, n) => ExamHallPage(assetPath: p)),
   'triple_clear': LessonPlayGame(
     '三合一消除',
-    (p, n) => TripleClearPage(assetPath: p),
+    (p, n) => TripleClearPage(assetPath: p, lesson: n),
   ),
   'sort_box': LessonPlayGame('听词收盒', (p, n) => SortBoxPage(assetPath: p)),
   'fish_food': LessonPlayGame('捞食材', (p, n) => FishFoodPage(assetPath: p)),
