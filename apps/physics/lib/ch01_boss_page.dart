@@ -10,6 +10,7 @@ import 'feedback_entry.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'boss_figure.dart';
 import 'core/catalog.dart';
+import 'physics_settlement.dart';
 
 class Ch01BossPage extends StatefulWidget {
   const Ch01BossPage({
@@ -305,9 +306,19 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
             key: Key('boss-principle-${p.name}'),
           ),
         const SizedBox(height: 16),
-        LxButton.primary(
-          onPressed: () => Navigator.of(context).maybePop(),
-          label: _t('back'),
+        PhysicsSettlement(
+          key: const Key('boss-settlement'),
+          results: _attempt.results,
+          learned: [
+            for (final p in _attempt.usedPoints)
+              SettlementLearnedItem(
+                title: _t('point.${p.name}.title'),
+                explanation: _t('point.${p.name}.principle'),
+              ),
+          ],
+          onNext: () => Navigator.of(context).maybePop(),
+          nextLabel: _t('back'),
+          onBackToLesson: () => Navigator.of(context).maybePop(),
         ),
       ],
     );
