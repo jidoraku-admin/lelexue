@@ -1611,6 +1611,16 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ];
   }
 
+  MatchConfig? _lessonWordLinkConfig(int unit, int lesson) {
+    final cards = _learn[unit]?.forLesson(lesson)?.charCards;
+    if (cards == null || cards.isEmpty) return null;
+    return buildLessonWordLinkConfig(
+      cards,
+      _reporter(unit, 'match'),
+      idPrefix: 'wl-$unit-$lesson',
+    );
+  }
+
   /// CH-103：CH-86 重做的三个游戏页（配对消除、词卡拖拼、词牌搭路）的课页入口。
   /// 独立入口，不计单元通关与星级；答题照常上报，计入游戏触及点。
   List<Widget> _gameEntries(
@@ -1658,21 +1668,18 @@ class _ChineseEntryState extends State<ChineseEntry> {
             onAnswer: _reporter(unit, 'wordchain'),
           ),
         ),
-      // 第四批：碎片拼词、交叉填字重玩分低于 3，换成已合格的配对消除，只用本单元字词连线数据。
-      for (final g in _pointGroups)
-        if (g.unit == unit && isWordLinkGroup(g))
-          if (buildTextbookPointMatchConfig(g, _reporter(unit, 'match'))
-              case final cfg?)
-            entry(
-              'game-pair-word-$lesson-${g.id}',
-              '玩一玩：配对消除 · 字词',
-              () => PairEliminatePage(
-                mode: PairMode.pinyin,
-                wordLink: true,
-                matchConfig: cfg,
-                onExit: () => Navigator.of(context).maybePop(),
-              ),
-            ),
+      // 配对消除·字词：每课只用本课生字卡上的字和词语（不再整单元共用一组）。
+      if (_lessonWordLinkConfig(unit, lesson) case final cfg?)
+        entry(
+          'game-pair-word-$lesson',
+          '玩一玩：配对消除 · 字词',
+          () => PairEliminatePage(
+            mode: PairMode.pinyin,
+            wordLink: true,
+            matchConfig: cfg,
+            onExit: () => Navigator.of(context).maybePop(),
+          ),
+        ),
     ];
   }
 
