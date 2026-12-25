@@ -255,7 +255,6 @@ class DensityBenchPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2;
     // —— 天平 ——
-<<<<<<< HEAD
     // 左盘放被测物，右盘放砝码；还没称出质量时横梁偏向左盘，称出后砝码配平、指针居中。
     final bx = size.width * 0.28;
     final tilt = show ? 0.0 : 0.13; // 弧度，左低右高
@@ -287,23 +286,12 @@ class DensityBenchPainter extends CustomPainter {
       canvas.drawLine(Offset(dx, 0), Offset(dx, 22), line);
       canvas.drawArc(
         Rect.fromCenter(center: Offset(dx, 22), width: 44, height: 18),
-=======
-    final bx = size.width * 0.28;
-    canvas.drawLine(Offset(bx, 40), Offset(bx, 118), line);
-    canvas.drawLine(Offset(bx - 40, 118), Offset(bx + 40, 118), line);
-    canvas.drawLine(Offset(bx - 55, 40), Offset(bx + 55, 40), line);
-    for (final dx in [-55.0, 55.0]) {
-      canvas.drawLine(Offset(bx + dx, 40), Offset(bx + dx, 62), line);
-      canvas.drawArc(
-        Rect.fromCenter(center: Offset(bx + dx, 62), width: 44, height: 18),
->>>>>>> origin/main
         0,
         math.pi,
         false,
         line,
       );
     }
-<<<<<<< HEAD
     // 左盘：被测物（石块用圆，液体用杯）。
     if (reading.m != null) {
       canvas.drawCircle(const Offset(-55, 12), 8, Paint()..color = ink.withValues(alpha: 0.7));
@@ -324,18 +312,12 @@ class DensityBenchPainter extends CustomPainter {
       }
     }
     canvas.restore();
-=======
->>>>>>> origin/main
     _text(canvas, '天平', Offset(bx, 134));
     final mass = reading.mass;
     _text(
       canvas,
       show ? 'm = ${mass.toStringAsFixed(0)} g' : 'm = ?',
-<<<<<<< HEAD
       Offset(bx, 14),
-=======
-      Offset(bx, 20),
->>>>>>> origin/main
       size: 13,
     );
     // —— 量筒 ——
