@@ -177,6 +177,10 @@ void main() {
     await t.tap(find.byKey(const Key('measure-weight-200')));
     await t.pump();
     expect(find.text('右盘合计：300 克'), findsOneWidget);
+    // 平衡了也不在按「称好了」之前写出物体质量。
+    expect(find.byKey(const Key('measure-balanced-mass')), findsNothing);
+    await t.tap(find.byKey(const Key('measure-check')));
+    await t.pump();
     expect(find.text('平衡了：一盒饼干 = 300 克'), findsOneWidget);
   });
 
