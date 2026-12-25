@@ -1,0 +1,404 @@
+{
+ "schema": "film-manifest/v1",
+ "subject": "chemistry",
+ "edition": "rj-g9a",
+ "note": "C-IN-89 逐课成片清单。仓库只登记清单，成片在对象存储。status 取值：已定稿/待片。已定稿条目必须填 workId、version、fileName（文件名带版本或哈希）、subtitleFile；待片条目这些字段为 null，不得假装已有。换版本只改本文件。本版依据：仓库内 explain_scripts.json 的 clip 均为 placeholder，各单元尚无 storyFilm 数据项；「私有库接入」线程成片清单与 film-lessons 定稿版本未提供，故全部待片。",
+ "storyFilms": [
+  {
+   "unit": "u01",
+   "storyFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "unit": "u02",
+   "storyFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "unit": "u03",
+   "storyFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "unit": "u04",
+   "storyFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "unit": "u05",
+   "storyFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "unit": "u06",
+   "storyFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "unit": "u07",
+   "storyFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  }
+ ],
+ "lessons": [
+  {
+   "lessonId": "chemistry.g9.v1.u01.l1",
+   "explainMode": "existing",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u01.l2",
+   "explainMode": "existing",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u02.l1",
+   "explainMode": "clip",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null,
+    "placeholderFileName": "chemistry_u02_l1_explain.mp4",
+    "placeholderSubtitleFile": "chemistry_u02_l1_explain.srt"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u02.l2",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u02.l3",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u02.a1",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u02.x1",
+   "explainMode": "clip",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null,
+    "placeholderFileName": "chemistry_u02_x1_explain.mp4",
+    "placeholderSubtitleFile": "chemistry_u02_x1_explain.srt"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u03.l1",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u03.l2",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u03.l3",
+   "explainMode": "clip",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null,
+    "placeholderFileName": "chemistry_u03_l3_explain.mp4",
+    "placeholderSubtitleFile": "chemistry_u03_l3_explain.srt"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u03.x2",
+   "explainMode": "clip",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null,
+    "placeholderFileName": "chemistry_u03_x2_explain.mp4",
+    "placeholderSubtitleFile": "chemistry_u03_x2_explain.srt"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u04.l1",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u04.l2",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u04.l3",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u04.a2",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u04.x3",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u05.l1",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u05.l2",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u05.x4",
+   "explainMode": "existing",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u06.l1",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u06.l2",
+   "explainMode": "clip",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null,
+    "placeholderFileName": "chemistry_u06_l2_explain.mp4",
+    "placeholderSubtitleFile": "chemistry_u06_l2_explain.srt"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u06.l3",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u06.a3",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u06.x5",
+   "explainMode": "clip",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null,
+    "placeholderFileName": "chemistry_u06_x5_explain.mp4",
+    "placeholderSubtitleFile": "chemistry_u06_x5_explain.srt"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u07.l1",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u07.l2",
+   "explainMode": "clip",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null,
+    "placeholderFileName": "chemistry_u07_l2_explain.mp4",
+    "placeholderSubtitleFile": "chemistry_u07_l2_explain.srt"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u07.a4",
+   "explainMode": "demo",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u07.x6",
+   "explainMode": "clip",
+   "explainFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null,
+    "placeholderFileName": "chemistry_u07_x6_explain.mp4",
+    "placeholderSubtitleFile": "chemistry_u07_x6_explain.srt"
+   }
+  }
+ ]
+}
