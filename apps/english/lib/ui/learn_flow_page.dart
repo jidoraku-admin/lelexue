@@ -197,6 +197,7 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
                   parts: parts,
                 ),
               ),
+          const SizedBox(height: 12),
           Align(
             alignment: Alignment.centerLeft,
             child: LxButton.secondary(

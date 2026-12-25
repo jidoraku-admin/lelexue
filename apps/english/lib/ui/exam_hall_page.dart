@@ -160,7 +160,7 @@ class _ExamHallPageState extends State<ExamHallPage> {
         learned: [
           if (r.scrollTitle.isNotEmpty)
             SettlementLearnedItem(
-              title: '古籍：${r.scrollTitle}',
+              title: r.scrollTitle,
               explanation: r.scrollText.isNotEmpty
                   ? r.scrollText
                   : r.scrollTitle,

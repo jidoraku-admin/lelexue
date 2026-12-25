@@ -15,7 +15,13 @@ import 'package:flutter_test/flutter_test.dart';
 ///    新增超纲词会立即报错。
 void main() {
   // 待补缺口（单元.板块.知识点）。补齐后从这里删除。
-  const knownGaps = <String>{};
+  // EN-T-503：这三项是教材页面上的拓展栏目（口令动作词、身体部位 chant、单双数），
+  // 词超出本单元词表，按「只教本单元与已学词、不超纲」暂不进学页，登记为缺口。
+  const knownGaps = <String>{
+    'en.g3a.u03.a.listen-do',
+    'en.g3a.u06.b.chant-body',
+    'en.g3a.u06.b.odd-even',
+  };
   // 已知超纲词（单元序号 -> 词）。EN-T-329/331 删除后从这里删除。
   const knownOutOfScope = <int, Set<String>>{};
 
