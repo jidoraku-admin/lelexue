@@ -1139,7 +1139,34 @@ class _ChineseEntryState extends State<ChineseEntry> {
   }
 
   /// 教材点专练（CH-96）：本单元的句中选词类教材点题，独立入口，不计入单元进度与成长。
-  List<Widget> _textbookPointEntries() {
+  List<Widget> _textbookPointEntries() =>
+      _pointEntriesAll().where((w) => !_isPlayEntry(w)).toList();
+
+  /// 单元页的「玩一玩」：文字找茬、字音连线是动手玩的游戏，和读题做题的专练分栏。
+  List<Widget> _unitPlayEntries() {
+    final play = _pointEntriesAll().where(_isPlayEntry).toList();
+    if (play.isEmpty) return const [];
+    return [
+      const Padding(
+        padding: EdgeInsets.only(top: 8, bottom: 8),
+        child: Text(
+          '玩一玩：找茬与连线',
+          key: ValueKey('unit-play-title'),
+          style: TextStyle(color: LxColors.text, fontWeight: FontWeight.w800),
+        ),
+      ),
+      ...play,
+    ];
+  }
+
+  bool _isPlayEntry(Widget w) {
+    final child = w is Padding ? w.child : null;
+    final k = child?.key;
+    if (k is! ValueKey<String>) return false;
+    return k.value == 'spot-entry' || k.value.startsWith('point-match-');
+  }
+
+  List<Widget> _pointEntriesAll() {
     final spot = [
       for (final p in _spotPassages)
         if (p.unit == _unit) p,
@@ -1464,7 +1491,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'wordchain',
-        '词牌搭路：用本课词语搭一搭（第一步 字义与词义）',
+        '词牌搭路：搭词语',
         lessonRounds.isEmpty
             ? null
             : () => _pushPractice(
@@ -1480,13 +1507,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'sentence',
-        '词卡拖拼：把词放进句子（第二步 句中运用）',
+        '词卡拖拼：句中用词',
         wordTileFromUnitRecords(d.sentenceFills).isEmpty
             ? null
             : () => _pushPractice(
                 lesson,
                 WordTilePage(
-                  items: wordTileFromUnitRecords(d.sentenceFills).take(12).toList(),
+                  items: wordTileFromUnitRecords(d.sentenceFills)
+                      .take(12)
+                      .toList(),
                   groupSize: 6,
                   onAnswer: _reporter(unit, 'sentence'),
                   onComplete: () => done('sentence'),
@@ -1513,14 +1542,16 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'transfer',
-        '词卡拖拼：换个句子再用一用（第三步 举一反三）',
+        '词卡拖拼：举一反三',
         wordTileFromUnitRecords(d.transferFills).isEmpty
             ? null
             : () => _pushPractice(
                 lesson,
                 WordTilePage(
                   title: '举一反三 · 词卡拖拼',
-                  items: wordTileFromUnitRecords(d.transferFills).take(12).toList(),
+                  items: wordTileFromUnitRecords(d.transferFills)
+                      .take(12)
+                      .toList(),
                   groupSize: 6,
                   onAnswer: _reporter(unit, 'transfer'),
                   onComplete: () => done('transfer'),
@@ -1793,6 +1824,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                             ),
                           ),
                         ),
+                        ..._unitPlayEntries(),
                       ] else ...[
                         LxButton.secondary(
                           key: const ValueKey('lesson-back'),
