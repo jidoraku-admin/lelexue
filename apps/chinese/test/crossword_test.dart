@@ -118,4 +118,24 @@ void main() {
     await tester.pump();
     expect(find.text('「春天」是四季之一。'), findsOneWidget);
   });
+
+  testWidgets('CH-144：点错后提示出现，字块 y 不变', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CrosswordPage(words: const ['春天里', '天空中'], onAnswer: (_) {}),
+      ),
+    );
+    Finder bank(String c) => find
+        .ancestor(of: find.text(c), matching: find.byType(GestureDetector))
+        .last;
+    // 先填对一个（引导消失、无提示），记下剩余字块 y；再点错，提示出现后 y 不变。
+    await tester.tap(bank('春'));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('cross-bounce')), findsNothing);
+    final y1 = tester.getTopLeft(bank('空')).dy;
+    await tester.tap(bank('空'));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('cross-bounce')), findsOneWidget);
+    expect(tester.getTopLeft(bank('里')).dy, y1);
+  });
 }

@@ -75,8 +75,8 @@ class BuildQuestion {
 /// 大于 1 的值视为已是像素，原样使用。
 const double kBuildBoardW = 360;
 const double kBuildBoardH = 380;
-const double kSlotMinW = 72;
-const double kSlotMinH = 56;
+const double kSlotMinW = 120;
+const double kSlotMinH = 84;
 
 double slotPx(double v, double board) => v <= 1 ? v * board : v;
 
@@ -84,6 +84,39 @@ double _slotSize(double? v, double board, double min) {
   if (v == null) return min;
   final px = slotPx(v, board);
   return px < min ? min : px;
+}
+
+/// C-IN-88：槽放大后（文字横排完整）若互相重叠或超出装配板，改按 3 列网格摆放。
+List<DragSlot> _fitSlots(List<DragSlot> raw) {
+  var bad = false;
+  for (var i = 0; i < raw.length && !bad; i++) {
+    final a = raw[i];
+    if (a.x! + a.w! > kBuildBoardW + 1 || a.y! + a.h! > kBuildBoardH + 1) {
+      bad = true;
+    }
+    for (var j = i + 1; j < raw.length && !bad; j++) {
+      final b = raw[j];
+      bad =
+          a.x! < b.x! + b.w! &&
+          b.x! < a.x! + a.w! &&
+          a.y! < b.y! + b.h! &&
+          b.y! < a.y! + a.h!;
+    }
+  }
+  if (!bad) return raw;
+  const cols = 3;
+  return [
+    for (final (i, s) in raw.indexed)
+      DragSlot(
+        id: s.id,
+        label: s.label,
+        acceptsKind: s.acceptsKind,
+        x: (i % cols) * kSlotMinW,
+        y: (i ~/ cols) * (kSlotMinH + 8),
+        w: kSlotMinW,
+        h: kSlotMinH,
+      ),
+  ];
 }
 
 final RegExp _dosage = RegExp(r'\d\s*(mL|ml|g|克|毫升)');
@@ -98,7 +131,7 @@ List<BuildQuestion> parseBuildQuestions(String raw) {
     final id = m['id'] as String;
     final opt = m['options'] as Map<String, dynamic>;
     final extra = m['extra'] as Map<String, dynamic>;
-    final slots = [
+    final slots = _fitSlots([
       for (final (i, s) in (opt['slots'] as List<dynamic>).indexed)
         DragSlot(
           id: s['id'] as String,
@@ -112,7 +145,7 @@ List<BuildQuestion> parseBuildQuestions(String raw) {
           w: _slotSize((s['w'] as num?)?.toDouble(), kBuildBoardW, kSlotMinW),
           h: _slotSize((s['h'] as num?)?.toDouble(), kBuildBoardH, kSlotMinH),
         ),
-    ];
+    ]);
     final parts = [
       for (final p in opt['parts'] as List<dynamic>)
         DragPart(

@@ -317,6 +317,70 @@ void main() {
     );
   });
 
+  testWidgets('C-IN-88：槽内文字横排完整、失败提示不挡拖拽、失败后成功不低于 2 星', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final q = _q('chemistry_unit2_build.json', 'B2-1');
+    await tester.pumpWidget(
+      _app(ChemistryScoring(userId: UserId('u')), q, _run('B2-1')),
+    );
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
+    Future<void> drag(String slot, String part) async {
+      // 失败后页面变长：先让槽可见，再取两者坐标，避免部件被滚出屏幕。
+      await tester.ensureVisible(find.byKey(ValueKey('slot-$slot')));
+      await tester.pump();
+      final from = tester.getCenter(find.byKey(ValueKey('part-$part')));
+      final to = tester.getCenter(find.byKey(ValueKey('slot-$slot')));
+      final g = await tester.startGesture(from);
+      await tester.pump(const Duration(milliseconds: 50));
+      await g.moveTo(to);
+      await tester.pump(const Duration(milliseconds: 50));
+      await g.up();
+      await tester.pump();
+    }
+
+    // 拖入后槽内文字：放得下整句（槽宽 ≥ 120），不竖排。
+    await drag('sl1', 'p2');
+    final slotBox = tester.getSize(find.byKey(const ValueKey('slot-sl1')));
+    expect(slotBox.width, greaterThanOrEqualTo(kSlotMinW));
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('slot-sl1')),
+        matching: find.text('空水槽（没有水）'),
+      ),
+      findsOneWidget,
+    );
+    // 试运行失败：出提示条，没有「我知道了」卡。
+    await tester.ensureVisible(find.text('试运行'));
+    await tester.tap(find.text('试运行'));
+    await tester.pump();
+    expect(find.byKey(const Key('build-fail-tip')), findsOneWidget);
+    expect(find.text('我知道了'), findsNothing);
+    // 不关提示（也不点任何按钮），直接拖：先把错的拖到别处无效，这里用清空后重拖。
+    await tester.ensureVisible(find.text('清空'));
+    await tester.tap(find.text('清空'));
+    await tester.pump();
+    expect(find.byKey(const Key('build-fail-tip')), findsOneWidget);
+    for (final (slot, part) in [
+      ('sl1', 'p1'),
+      ('sl2', 'p3'),
+      ('sl3', 'p5'),
+      ('sl4', 'p6'),
+    ]) {
+      await drag(slot, part);
+    }
+    await tester.ensureVisible(find.text('试运行'));
+    await tester.tap(find.text('试运行'));
+    await tester.pump();
+    await tester.ensureVisible(find.byKey(const Key('run-to-settlement')));
+    await tester.tap(find.byKey(const Key('run-to-settlement')));
+    await tester.pump();
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.text('再练一练就更好了'), findsNothing);
+    expect(find.text('做得不错！'), findsOneWidget);
+  });
+
   testWidgets('safety 非空的题先读安全提示，读完才出现装配区', (tester) async {
     final q = _q('chemistry_unit2_build.json', 'B2-2');
     expect(q.safety, isNotEmpty);

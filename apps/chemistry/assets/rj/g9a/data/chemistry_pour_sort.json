@@ -1448,6 +1448,26 @@
       ]
     },
     {
+      "id": "ps-u06-k002-b",
+      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "level": 2,
+      "title": "倒水分类：碳单质的性质决定用途（再来一关）",
+      "explain": "金刚石最硬，可切割玻璃；石墨软且能导电，可做铅笔芯和电极；活性炭疏松多孔，有吸附性，可除味、净水。",
+      "bottles": [
+        {"id": "dia", "name": "金刚石"},
+        {"id": "gra", "name": "石墨"},
+        {"id": "act", "name": "活性炭"}
+      ],
+      "items": [
+        {"id": "a1", "label": "装饰用的钻石", "bottle": "dia", "why": "金刚石经打磨后晶莹璀璨，可做装饰品。"},
+        {"id": "a2", "label": "划玻璃的玻璃刀", "bottle": "dia", "why": "金刚石硬度极大，可用来划玻璃。"},
+        {"id": "b1", "label": "润滑剂", "bottle": "gra", "why": "石墨质软、有滑腻感，可做润滑剂。"},
+        {"id": "b2", "label": "电车的电刷", "bottle": "gra", "why": "石墨能导电且耐磨，可做电刷。"},
+        {"id": "c1", "label": "净水器的滤芯", "bottle": "act", "why": "活性炭疏松多孔，能吸附水中的色素和异味。"},
+        {"id": "c2", "label": "糖厂脱色", "bottle": "act", "why": "活性炭有吸附性，可吸附色素，用于脱色。"}
+      ]
+    },
+    {
       "id": "ps-u06-k003",
       "knowledgePointId": "chemistry.g9.v1.u06.k003",
       "level": 1,
@@ -1736,6 +1756,66 @@
         {"id": "b2", "label": "K⁺（质子数 19，电子数 18）", "bottle": "cat", "why": "电子比质子少 1 个，带正电，是阳离子。"},
         {"id": "c1", "label": "S²⁻（质子数 16，电子数 18）", "bottle": "an", "why": "电子比质子多 2 个，带 2 个单位负电荷，是阴离子。"},
         {"id": "c2", "label": "F⁻（质子数 9，电子数 10）", "bottle": "an", "why": "电子比质子多 1 个，带负电，是阴离子。"}
+      ]
+    },
+    {
+      "id": "ps-u03-k007-b",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 2,
+      "title": "倒水分类：金属、非金属、稀有气体元素（再来一关）",
+      "explain": "名称带「钅」旁（汞除外）的是金属元素；带「石」「氵」「气」旁的是非金属元素；氦、氖、氩、氪等是稀有气体元素。",
+      "bottles": [
+        {"id": "met", "name": "金属元素"},
+        {"id": "non", "name": "非金属元素"},
+        {"id": "rare", "name": "稀有气体元素"}
+      ],
+      "items": [
+        {"id": "a1", "label": "铜 Cu", "bottle": "met", "why": "铜是金属元素，名称带「钅」旁。"},
+        {"id": "a2", "label": "汞 Hg", "bottle": "met", "why": "汞俗称水银，常温是液体，但仍是金属元素。"},
+        {"id": "b1", "label": "硫 S", "bottle": "non", "why": "硫是非金属元素，名称带「石」旁。"},
+        {"id": "b2", "label": "溴 Br", "bottle": "non", "why": "溴是非金属元素，单质常温是液体，名称带「氵」旁。"},
+        {"id": "c1", "label": "氖 Ne", "bottle": "rare", "why": "氖是稀有气体元素，通电会发出红光，化学性质很不活泼。"},
+        {"id": "c2", "label": "氪 Kr", "bottle": "rare", "why": "氪是稀有气体元素，属于第 18 族。"}
+      ]
+    },
+    {
+      "id": "ps-u04-k006-b",
+      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "level": 2,
+      "title": "倒水分类：混合物、单质、化合物（再来一关）",
+      "explain": "混合物由多种物质组成；单质只含一种元素；化合物含两种以上元素。",
+      "bottles": [
+        {"id": "mix", "name": "混合物"},
+        {"id": "ele", "name": "单质"},
+        {"id": "com", "name": "化合物"}
+      ],
+      "items": [
+        {"id": "a1", "label": "氮气", "bottle": "ele", "why": "氮气只由氮元素组成，是单质。"},
+        {"id": "a2", "label": "铁", "bottle": "ele", "why": "铁只由铁元素组成，是单质。"},
+        {"id": "b1", "label": "二氧化碳", "bottle": "com", "why": "二氧化碳由碳、氧两种元素组成，是化合物。"},
+        {"id": "b2", "label": "氯化钠", "bottle": "com", "why": "氯化钠由钠、氯两种元素组成，是化合物。"},
+        {"id": "c1", "label": "澄清石灰水", "bottle": "mix", "why": "澄清石灰水是氢氧化钙溶于水形成的，含多种物质，是混合物。"},
+        {"id": "c2", "label": "海水", "bottle": "mix", "why": "海水含水和多种盐类，是混合物。"}
+      ]
+    },
+    {
+      "id": "ps-u06-k001-b",
+      "knowledgePointId": "chemistry.g9.v1.u06.k001",
+      "level": 2,
+      "title": "倒水分类：碳单质与碳的氧化物（再来一关）",
+      "explain": "碳单质只含碳元素；碳的氧化物由碳、氧两种元素组成；其他含碳物质含有碳但不属于这两类。",
+      "bottles": [
+        {"id": "ele", "name": "碳单质"},
+        {"id": "oxi", "name": "碳的氧化物"},
+        {"id": "oth", "name": "其他含碳物质"}
+      ],
+      "items": [
+        {"id": "a1", "label": "木炭的主要成分（碳）", "bottle": "ele", "why": "木炭的主要成分只含碳元素，是碳单质。"},
+        {"id": "a2", "label": "碳纳米管", "bottle": "ele", "why": "碳纳米管只由碳元素组成，是碳单质。"},
+        {"id": "b1", "label": "干冰（固态二氧化碳）", "bottle": "oxi", "why": "干冰是固态二氧化碳，由碳、氧两种元素组成。"},
+        {"id": "b2", "label": "煤气中毒的一氧化碳", "bottle": "oxi", "why": "一氧化碳由碳、氧两种元素组成，是碳的氧化物。"},
+        {"id": "c1", "label": "碳酸钠", "bottle": "oth", "why": "碳酸钠含钠、碳、氧三种元素，不是氧化物。"},
+        {"id": "c2", "label": "乙醇", "bottle": "oth", "why": "乙醇含碳、氢、氧三种元素，不是氧化物。"}
       ]
     }
   ]
