@@ -1,4 +1,7 @@
 import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/p4_frame_drag_page.dart';
@@ -15,6 +18,7 @@ Future<void> _open(WidgetTester tester) => tester.pumpWidget(
 );
 
 void main() {
+  frameIconGolden();
   test('场景数据：至少 5 题，每题都有可达成任务的参照物，也有不能达成的', () {
     final d = parseP4DragData(_src);
     expect(d.scenes.length, greaterThanOrEqualTo(5));
@@ -71,5 +75,44 @@ void main() {
       await tester.pump();
     }
     expect(find.textContaining('未通关'), findsOneWidget);
+  });
+}
+
+// PH-IN-81⑤ 决定 0094：选择参照物页的参照物、主体、小旗都有图标（golden 截图）。
+void frameIconGolden() {
+  testWidgets('PH-IN-81⑤ 选择参照物页参照物、主体、小旗都有 Material 图标（golden）',
+      (tester) async {
+    await tester.binding.setSurfaceSize(const Size(420, 760));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.runAsync(() async {
+      for (final fam in ['MaterialIcons', 'GoldenCjk']) {
+        final loader = FontLoader(fam);
+        final files = fam == 'MaterialIcons'
+            ? ['build/unit_test_assets/fonts/MaterialIcons-Regular.otf']
+            : [
+                '../../packages/shared/assets/fonts/NotoSansSC-Regular-subset.ttf',
+                '../../packages/shared/assets/fonts/NotoSansSC-Bold-subset.ttf',
+              ];
+        for (final f in files) {
+          loader.addFont(
+            Future.value(ByteData.sublistView(File(f).readAsBytesSync())),
+          );
+        }
+        await loader.load();
+      }
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(fontFamily: 'GoldenCjk'),
+        home: P4FrameDragPage(source: _src),
+      ),
+    );
+    await tester.pump();
+    expect(find.byIcon(Icons.flag_rounded), findsWidgets);
+    expect(find.byType(Icon), findsWidgets);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ph_in_81_frame_icons.png'),
+    );
   });
 }
