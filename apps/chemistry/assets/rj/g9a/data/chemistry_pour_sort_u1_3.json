@@ -57,49 +57,6 @@
    ]
   },
   {
-   "id": "ps-u02-react-type-2",
-   "knowledgePointId": "chemistry.g9.v1.u02.k008",
-   "level": 2,
-   "title": "倒水分类：反应类型的判断（再来一关）",
-   "explain": "看反应物和生成物各有几种：多变一是化合反应，一变多是分解反应。",
-   "bottles": [
-    {
-     "id": "h",
-     "name": "化合反应"
-    },
-    {
-     "id": "f",
-     "name": "分解反应"
-    }
-   ],
-   "items": [
-    {
-     "id": "i1",
-     "label": "镁 + 氧气 → 氧化镁",
-     "bottle": "h",
-     "why": "两种反应物，一种生成物。"
-    },
-    {
-     "id": "i2",
-     "label": "红磷 + 氧气 → 五氧化二磷",
-     "bottle": "h",
-     "why": "两种反应物，一种生成物。"
-    },
-    {
-     "id": "i3",
-     "label": "氯酸钾 → 氯化钾 + 氧气",
-     "bottle": "f",
-     "why": "一种反应物，两种生成物。"
-    },
-    {
-     "id": "i4",
-     "label": "过氧化氢 → 水 + 氧气",
-     "bottle": "f",
-     "why": "一种反应物，两种生成物。"
-    }
-   ]
-  },
-  {
    "id": "ps-u02-react-text",
    "knowledgePointId": "chemistry.g9.v1.u02.k016",
    "level": 2,
@@ -136,7 +93,7 @@
     },
     {
      "id": "i4",
-     "label": "过氧化氢 → 水 + 氧气",
+     "label": "氯酸钾 → 氯化钾 + 氧气",
      "bottle": "f",
      "why": "一变多。"
     }
