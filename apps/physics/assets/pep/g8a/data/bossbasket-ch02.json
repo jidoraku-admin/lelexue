@@ -18,7 +18,8 @@
     "cleared": "击败 Boss！造成 {damage} 点伤害。",
     "back": "下一步",
     "learnedSuffix": "",
-    "story": "看故事"
+    "story": "看故事",
+    "failedStars": "乐乐星级：☆☆☆（击败 Boss 得 3★，还差 {need} 点）"
   },
   "rounds": [
     {

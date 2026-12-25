@@ -18,6 +18,7 @@ import 'physics_toast.dart';
 import 'boss/basket_boss.dart';
 import 'story/story_chain.dart' show echoAnimationKey, echoServiceFor, frostAnimationKey, frostServiceFor;
 import 'concept_ops/color_bench_page.dart';
+import 'concept_ops/density_lab_page.dart';
 import 'concept_ops/lens_bench_page.dart';
 import 'concept_ops/thermo_bench_page.dart';
 import 'ch01_lab_puzzle.dart';
@@ -1177,11 +1178,7 @@ final Map<String, Widget Function()> _pageRegistry = {
   'ch05_lens_concept': () => const LensBenchLoader(),
   // PH-IN-111：第四章第 5 课换成色散与色光调色台，第六章第 2 课换成密度归类练习，去掉重复入口。
   'ch04_color_bench': () => const ColorBenchLoader(),
-  'ch06_density_basket': () => const BasketBossLoader(
-    assetName: 'basketpractice-ch06-density.json',
-    chapter: 6,
-    practice: true,
-  ),
+  'ch06_density_basket': () => const DensityLabLoader(),
   'ch05_lens_image_observation': () => _AssetLoader<LensData>(
     asset: physicsData('ch05-observation-lens-image.json'),
     parse: parseLensData,
