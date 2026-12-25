@@ -138,5 +138,34 @@ void main() {
       await tester.pump();
       expect(find.text('答对了。'), findsOneWidget);
     });
+
+    testWidgets('PH-IN-83：答完小题走到结算页能看到乐乐、星级、下一步', (tester) async {
+      tall(tester);
+      await tester.pumpWidget(
+        MaterialApp(home: Ch03BoilingObservationPage(observation: obs)),
+      );
+      await tester.tap(find.byKey(const Key('boil-predict-constant')));
+      await tester.pump();
+      await reachBoiling(tester);
+      final compare = find.byKey(const Key('boil-compare'));
+      await tester.ensureVisible(compare);
+      await tester.tap(compare);
+      await tester.pump();
+      expect(find.byKey(const Key('boil-settlement')), findsNothing);
+      final bp = obs.boilingPointQuestion();
+      final all = [
+        bp.correctIndex,
+        ...obs.questions.map((q) => q.correctIndex),
+      ];
+      for (var qi = 0; qi < all.length; qi++) {
+        final f = find.byKey(Key('boil-q$qi-o${all[qi]}'));
+        await tester.ensureVisible(f);
+        await tester.tap(f);
+        await tester.pump();
+      }
+      expect(find.byKey(const Key('boil-settlement')), findsOneWidget);
+      expect(find.byType(SettlementPanel), findsOneWidget);
+      expect(find.text('下一步'), findsOneWidget);
+    });
   });
 }

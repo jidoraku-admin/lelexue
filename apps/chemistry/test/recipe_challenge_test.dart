@@ -107,8 +107,13 @@ void main() {
     for (final s in r.steps) {
       await pickCorrect(tester, s);
     }
-    expect(find.byKey(const Key('recipe-done')), findsOneWidget);
-    expect(find.byKey(const Key('recipe-takeaway-title')), findsOneWidget);
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.text('下一步'), findsWidgets);
+    await tester.tap(find.text('这一局学到了什么'));
+    await tester.pump();
+    await tester.tap(find.text('你刚才用到的道理'));
+    await tester.pump();
     expect(find.textContaining(r.takeaway.first), findsOneWidget);
     expect(p.isCleared('u01.l2'), isTrue);
     expect(p.tierOf('u01.l2'), 'basic');
@@ -173,7 +178,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('第 1 / 1 步'), findsOneWidget);
     await pickCorrect(tester, r.steps[1]);
-    expect(find.byKey(const Key('recipe-done')), findsOneWidget);
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     expect(p.wrongCount, 0);
     expect(p.isCleared('u01.l2'), isFalse);
   });
@@ -212,8 +217,8 @@ void main() {
     for (final s in recipeIn(recipes, 'u01.l2')!.steps) {
       await pickCorrect(tester, s);
     }
-    expect(find.byKey(const Key('recipe-done')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('recipe-back')));
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    await tester.tap(find.text('回到课'));
     await tester.pumpAndSettle();
     await findInEntry(
       tester,
