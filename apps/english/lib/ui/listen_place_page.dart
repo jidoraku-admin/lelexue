@@ -149,7 +149,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
               const Text(
                 '听指令，把物品拖到对应的位置',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 18),
+                style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 18),
               ),
               TextButton.icon(
                 key: const ValueKey('listen-place-listen'),

@@ -147,6 +147,7 @@ class _RecognizePageState extends State<RecognizePage> {
                   _lastOk! ? '答对了！' : '答错了，正确答案是 ${q.options[q.answerIndex]}',
                   key: const Key('rec-feedback'),
                   style: TextStyle(
+                    fontFamily: LxTheme.fontFamily,
                     fontWeight: FontWeight.w700,
                     color: _lastOk!
                         ? const Color(0xFF2E7D32)

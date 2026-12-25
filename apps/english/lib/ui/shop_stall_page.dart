@@ -155,7 +155,7 @@ class _ShopStallPageState extends State<ShopStallPage> {
               const Text(
                 '听顾客的话，把货拖到柜台格子里',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 18),
+                style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 18),
               ),
               TextButton.icon(
                 key: const ValueKey('shop-stall-listen'),

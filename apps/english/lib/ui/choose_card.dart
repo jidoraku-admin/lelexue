@@ -37,7 +37,7 @@ class _ChooseCardState extends State<ChooseCard> {
           Text(
             widget.stemText!,
             key: const Key('ch-stem'),
-            style: const TextStyle(fontSize: 20),
+            style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 20),
           ),
         for (var i = 0; i < widget.options.length; i++)
           Padding(

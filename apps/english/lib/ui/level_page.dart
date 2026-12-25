@@ -410,13 +410,20 @@ class _LevelPageState extends State<LevelPage> {
                           knowledgePoint: _pointOf(q),
                         ).headline,
                         key: const ValueKey('feedback-knowledge-point'),
-                        style: const TextStyle(
+                        style: TextStyle(
+                          fontFamily: LxTheme.fontFamily,
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),
-                  Text(run.feedback!, style: const TextStyle(fontSize: 16)),
+                  Text(
+                    run.feedback!,
+                    style: TextStyle(
+                      fontFamily: LxTheme.fontFamily,
+                      fontSize: 16,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -427,7 +434,11 @@ class _LevelPageState extends State<LevelPage> {
               child: Text(
                 '这个知识点连续错了两题，先把讲解再看一遍，后面的题会简单一些。',
                 key: ValueKey('difficulty-explain'),
-                style: TextStyle(fontSize: 14, color: LxColors.brandEdge),
+                style: TextStyle(
+                  fontFamily: LxTheme.fontFamily,
+                  fontSize: 14,
+                  color: LxColors.brandEdge,
+                ),
               ),
             ),
           if (run.feedback != null && !run.lastCorrect) _wrongCards(q),
@@ -443,7 +454,11 @@ class _LevelPageState extends State<LevelPage> {
               child: Text(
                 '没关系，慢慢来，这一题给你一个小提示。',
                 key: ValueKey('assist-encourage'),
-                style: TextStyle(fontSize: 14, color: LxColors.correct),
+                style: TextStyle(
+                  fontFamily: LxTheme.fontFamily,
+                  fontSize: 14,
+                  color: LxColors.correct,
+                ),
               ),
             ),
           if (run.hintUsedOnCurrent || run.assistedHint)
@@ -499,7 +514,11 @@ class _LevelPageState extends State<LevelPage> {
         parts.join(' '),
         key: const ValueKey('combo-banner'),
         textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        style: TextStyle(
+          fontFamily: LxTheme.fontFamily,
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }

@@ -46,7 +46,8 @@ class VocabCardView extends StatelessWidget {
                   child: Text(
                     card.en,
                     key: const Key('vc-en'),
-                    style: const TextStyle(
+                    style: TextStyle(
+                      fontFamily: LxTheme.fontFamily,
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
                     ),
