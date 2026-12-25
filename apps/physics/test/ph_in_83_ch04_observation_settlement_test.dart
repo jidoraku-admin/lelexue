@@ -33,6 +33,10 @@ void main() {
     await tester.tap(find.byKey(const Key('light-compare')));
     await tester.pump();
     expectSettlementShown();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ph_in_83_light_settlement.png'),
+    );
   });
 
   testWidgets('平面镜成像观测关：对照后能看到乐乐、星级、下一步', (tester) async {
@@ -55,5 +59,9 @@ void main() {
     await tester.tap(find.byKey(const Key('mirror-compare')));
     await tester.pump();
     expectSettlementShown();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ph_in_83_mirror_settlement.png'),
+    );
   });
 }
