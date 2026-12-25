@@ -356,9 +356,11 @@ class _MassPracticePageState extends State<MassPracticePage> {
               padding: EdgeInsets.only(top: leftDrop),
               child: left,
             ),
-            Padding(
-              padding: EdgeInsets.only(top: rightDrop),
-              child: right,
+            Flexible(
+              child: Padding(
+                padding: EdgeInsets.only(top: rightDrop),
+                child: right,
+              ),
             ),
           ],
         ),
