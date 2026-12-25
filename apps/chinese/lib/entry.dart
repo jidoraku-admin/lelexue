@@ -86,6 +86,7 @@ import 'ui/fragment_word_page.dart';
 import 'ui/word_road_page.dart';
 import 'ui/word_tile_page.dart';
 import 'domain/word_tile_adapter.dart';
+import 'domain/word_tile_data.dart' show WordTileItem;
 
 /// 读取逐题知识点映射（CH-60-c）；读不到时退回空映射（作答走兜底编号）。
 Future<ChineseKnowledgeMap> loadChineseKnowledgeMap({
@@ -738,7 +739,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ];
   }
 
-  Widget _storyButton(BuildContext context, int chapter) {
+  Widget _storyButton(
+    BuildContext context,
+    int chapter, {
+    List<WordTileItem> tiles = const [],
+  }) {
     return _entryCard(
       key: ValueKey('story-ch$chapter'),
       title: _toc!.storyLabel(chapter),
@@ -753,6 +758,14 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 title: _toc!.storyLabel(chapter),
                 edition: widget.edition,
                 volume: widget.volume,
+                // 读完故事接一局词卡拖拼：用本课的词把句子补完整。
+                then: tiles.length < 2
+                    ? null
+                    : () => WordTilePage(
+                        title: '故事里的词 · 词卡拖拼',
+                        items: tiles,
+                        onAnswer: _reporter(_unit, 'sentence'),
+                      ),
               );
             }
             return LessonScaffold(
@@ -1392,6 +1405,17 @@ class _ChineseEntryState extends State<ChineseEntry> {
           ),
         ),
       ...games,
+      // 文字找茬、字音连线是动手玩的游戏，和上面的玩法放在一起。
+      ..._lessonSpotAndLinkEntries(),
+      // 读题做题的几类（课后题要点、语文园地、教材点专练、单元阅读、单元听写）不算游戏，单独成栏。
+      const Padding(
+        padding: EdgeInsets.only(bottom: 8),
+        child: Text(
+          '练一练：读题做题',
+          key: ValueKey('practice-quiz-title'),
+          style: TextStyle(color: LxColors.text, fontWeight: FontWeight.w800),
+        ),
+      ),
       // CH-131：课后题要点（读一读+练一练）并入「练」的动手部分，不再排在选择题之后。
       ..._afterClassEntry(lesson),
       // CH-131：语文园地字卡（读一读，练一练）也从课内「练」点得到，不只在单元页。
@@ -1505,8 +1529,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
         lesson: lesson,
         stars: stars('transfer'),
       ),
-      // CH-137：文字找茬、字音连线也从课内「练」点得到。
-      ..._lessonSpotAndLinkEntries(),
     ];
   }
 
@@ -1746,6 +1768,17 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         ),
                       if (_lesson == null) ...[
                         _lessonList(data),
+                        const Padding(
+                          padding: EdgeInsets.only(bottom: 8),
+                          child: Text(
+                            '练一练：读题做题',
+                            key: ValueKey('unit-quiz-title'),
+                            style: TextStyle(
+                              color: LxColors.text,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
                         ..._unitDictationEntry(),
                         ..._textbookPointEntries(),
                         ..._gardenEntry(),
@@ -1774,7 +1807,13 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         ),
                         const SizedBox(height: 12),
                         for (final c in _storiesOfLesson(unit, _lesson!))
-                          _storyButton(context, c),
+                          _storyButton(
+                            context,
+                            c,
+                            tiles: wordTileFromUnitRecords(
+                              data.forLesson(_lesson!).sentenceFills,
+                            ).take(6).toList(),
+                          ),
                         ..._learnEntries(_lesson!),
                         ..._lessonSteps(data, _lesson!),
                         ..._dictationEntry(_lesson!),
