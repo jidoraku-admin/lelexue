@@ -36,7 +36,7 @@ void main() {
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/listen_choose_result.png'),
     );
-    await tester.tap(find.text('再听一组'));
+    await tester.tap(find.text('下一步'));
     await tester.pump();
     expect(find.text('第 1 / 3 题'), findsOneWidget);
   });

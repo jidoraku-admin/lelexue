@@ -176,7 +176,6 @@ class _DialogueBranchPageState extends State<DialogueBranchPage> {
               : q.explanation,
         ),
     ],
-    replayLabel: '再聊一次',
     onReplay: () => setState(() {
       _round = DialogueRound(_round!.questions);
       _log.clear();

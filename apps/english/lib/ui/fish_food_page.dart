@@ -111,7 +111,6 @@ class _FishFoodPageState extends State<FishFoodPage> {
               for (final w in r.learned)
                 SettlementLearnedItem(title: w, explanation: '捞出的食材：$w'),
             ],
-            replayLabel: '再来一锅',
             onReplay: () => setState(() => _start(_data!)),
             onBack: close,
           );

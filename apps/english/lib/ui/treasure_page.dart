@@ -104,7 +104,6 @@ class _TreasurePageState extends State<TreasurePage> {
                   : q.explanation,
             ),
         ],
-        replayLabel: '再挖一轮',
         onReplay: () => setState(() {
           _round = TreasureRound(_bank);
           _firstTry = 0;

@@ -141,7 +141,6 @@ class _WordUnoPageState extends State<WordUnoPage> {
                     explanation: '${w.en}：${w.zh}',
                   ),
               ],
-              replayLabel: '再来一局',
               onReplay: () => _newGame(unit),
               onBack: () => Navigator.of(context).maybePop(),
             );

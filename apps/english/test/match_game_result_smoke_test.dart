@@ -37,7 +37,7 @@ void main() {
 
       final n = _cards.evaluate().length;
       for (var a = 0; a < n; a++) {
-        if (find.text('再来一局').evaluate().isNotEmpty) break;
+        if (find.text('下一步').evaluate().isNotEmpty) break;
         if (!_live(tester, a)) continue;
         for (var b = a + 1; b < n; b++) {
           if (!_live(tester, a)) break;
@@ -48,11 +48,11 @@ void main() {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 800));
           await tester.pump(const Duration(milliseconds: 400));
-          if (find.text('再来一局').evaluate().isNotEmpty) break;
+          if (find.text('下一步').evaluate().isNotEmpty) break;
         }
       }
       expect(tester.takeException(), isNull);
-      expect(find.text('再来一局'), findsOneWidget);
+      expect(find.text('下一步'), findsOneWidget);
       // 统一结算页（EN-T-400）：乐乐、星级、下一步。
       expect(find.byKey(const ValueKey('match-game-result')), findsOneWidget);
       expect(find.byType(Mascot), findsOneWidget, reason: '没有乐乐');

@@ -150,7 +150,6 @@ class _RuinPageState extends State<RuinPage> {
                   : q.explanation,
             ),
         ],
-        replayLabel: '再修一轮',
         onReplay: () => setState(() {
           _round = _buildRound(_bank);
           _answered = 0;
