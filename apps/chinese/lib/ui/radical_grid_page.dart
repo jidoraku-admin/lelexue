@@ -13,7 +13,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
-    show ChoiceState, ChoiceTile, LessonScaffold, LxButton, LxColors;
+    show
+        ChoiceState,
+        ChoiceTile,
+        LessonScaffold,
+        LxColors,
+        SettlementLearnedItem,
+        SettlementPanel;
 
 import '../domain/streak.dart';
 import 'learn_page.dart';
@@ -183,30 +189,32 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          _engine.won ? '全部找到，太棒了！' : '没关系，先看一看讲解，再来一次',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-            color: _engine.won ? LxColors.correct : LxColors.text,
+        SizedBox(
+          height: 480,
+          child: SettlementPanel(
+            key: const ValueKey('pick-settlement'),
+            firstTryCorrect: _engine.won
+                ? (widget.config.targets.length - _wrong.length).clamp(
+                    0,
+                    widget.config.targets.length,
+                  )
+                : 0,
+            total: widget.config.targets.length,
+            learned: [
+              for (final t in widget.config.targets)
+                SettlementLearnedItem(
+                  title: '「${t.prompt}」',
+                  explanation: (t.hint != null && t.hint!.isNotEmpty)
+                      ? t.hint!
+                      : '「${t.prompt}」符合题目「${widget.question}」。',
+                ),
+            ],
+            onReplay: () => setState(_begin),
+            onBackToLesson:
+                widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
           ),
         ),
-        if (_engine.won)
-          Text(
-            _streak.summary(widget.config.targets.length),
-            key: const ValueKey('session-summary'),
-            style: const TextStyle(color: LxColors.textSecondary),
-          ),
-        const SizedBox(height: 12),
-        if (!_engine.won) ...[
-          const BackToLearnButton(kind: 'char'),
-          const SizedBox(height: 8),
-        ],
-        LxButton.primary(
-          key: const ValueKey('pick-restart'),
-          label: _engine.won ? '再玩一次' : '继续，再来一次',
-          onPressed: () => setState(_begin),
-        ),
+        if (!_engine.won) const BackToLearnButton(kind: 'char'),
       ],
     );
   }

@@ -72,12 +72,8 @@ void main() {
       await tester.tap(card(t.id));
       await tester.pump();
     }
-    expect(find.text('全部找到，太棒了！'), findsOneWidget);
-    expect(find.byKey(const ValueKey('session-summary')), findsOneWidget);
-    expect(
-      find.textContaining('这组你学会了 ${cfg.targets.length} 道题'),
-      findsOneWidget,
-    );
+    expect(find.byKey(const ValueKey('pick-settlement')), findsOneWidget);
+    expect(find.text('太棒了！'), findsOneWidget);
     expect(answers.where((a) => a.correct).length, cfg.targets.length);
     expect(answers.where((a) => !a.correct), isEmpty);
     expect(completed, 1);
@@ -102,14 +98,14 @@ void main() {
     await tester.ensureVisible(card(d.id));
     await tester.tap(card(d.id));
     await tester.pump();
-    expect(find.text('没关系，先看一看讲解，再来一次'), findsOneWidget);
+    expect(find.byKey(const ValueKey('pick-settlement')), findsOneWidget);
     expect(find.textContaining('失败'), findsNothing);
     expect(find.textContaining('生命'), findsNothing);
     expect(find.byType(BackToLearnButton), findsOneWidget);
-    await tester.ensureVisible(find.byKey(const ValueKey('pick-restart')));
-    await tester.tap(find.byKey(const ValueKey('pick-restart')));
+    await tester.ensureVisible(find.text('再玩一组'));
+    await tester.tap(find.text('再玩一组'));
     await tester.pump();
-    expect(find.byKey(const ValueKey('pick-restart')), findsNothing);
+    expect(find.byKey(const ValueKey('pick-settlement')), findsNothing);
     expect(find.textContaining('还可以试 1 次'), findsOneWidget);
     expect(find.textContaining('已找到 0/'), findsOneWidget);
   });
