@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch04_refraction_observation.dart';
 import 'package:lelexue_physics/ch04_refraction_series_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'support/settlement_expect.dart';
 import 'package:shared/game_kit/engines.dart';
 
 void main() {
@@ -96,6 +97,11 @@ void main() {
       await tester.pump();
     }
     expect(find.textContaining('获得 2★'), findsOneWidget);
+    expectSettlementShown();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ph_in_83_refraction_settlement.png'),
+    );
   });
 
   testWidgets('读取失败时显示非空失败提示', (tester) async {
