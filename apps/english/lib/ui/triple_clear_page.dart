@@ -231,7 +231,6 @@ class _TripleClearPageState extends State<TripleClearPage> {
     final first = r.tray.isEmpty && r.clearedGroups == 0 && p == 0;
     return Column(
       children: [
-<<<<<<< HEAD
         // 牌固定成不大于 72 的正方形，窄格里也不会被压成细长条。
         LayoutBuilder(
           builder: (context, c) {
@@ -244,26 +243,13 @@ class _TripleClearPageState extends State<TripleClearPage> {
                 child: _face(
                   r.cards[top],
                   key: ValueKey('triple-clear-card-$top'),
+                  index: top,
                   hinted: hint == top,
                   onTap: () => _pick(top),
                 ),
               ),
             );
           },
-=======
-        SizedBox(
-          height: 72,
-          child: FingerHint(
-            show: hint == top || first,
-            child: _face(
-              r.cards[top],
-              key: ValueKey('triple-clear-card-$top'),
-              index: top,
-              hinted: hint == top,
-              onTap: () => _pick(top),
-            ),
-          ),
->>>>>>> origin/claude/en-t-485-fix
         ),
         Text(
           '${pile.length} 张',
