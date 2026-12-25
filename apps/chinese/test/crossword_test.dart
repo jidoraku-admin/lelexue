@@ -35,6 +35,24 @@ void main() {
     expect(got.map((a) => a.correct), [false, true, true]);
   });
 
+  testWidgets('页面：横竖各有线索，解析里的词被遮住（CH-137）', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CrosswordPage(
+          words: const ['春天', '天空'],
+          onAnswer: (_) {},
+          explanations: const {'春天': '春天是四季之首。'},
+        ),
+      ),
+    );
+    final a = tester
+        .widget<Text>(find.byKey(const ValueKey('cross-clue-across')))
+        .data!;
+    expect(a.startsWith('横：'), isTrue);
+    expect(a.contains('春天'), isFalse);
+    expect(find.byKey(const ValueKey('cross-clue-down')), findsOneWidget);
+  });
+
   testWidgets('页面：填完到结算页', (tester) async {
     final got = <GameAnswer>[];
     await tester.pumpWidget(

@@ -81,5 +81,9 @@ void main() {
     }
     expect(find.byType(SettlementPanel), findsOneWidget);
     expect(find.byKey(const ValueKey('restart')), findsNothing);
+    await expectLater(
+      find.byType(SettlementPanel),
+      matchesGoldenFile('goldens/ch139_radical_pick_settlement.png'),
+    );
   });
 }

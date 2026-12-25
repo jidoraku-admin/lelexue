@@ -4,6 +4,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../domain/judge_listen_choose.dart';
 import '../domain/listen_choose_question.dart';
 import '../domain/listening_player.dart';
+import 'english_settlement.dart';
 import 'feedback_button.dart';
 import 'listen_choose_card.dart';
 
@@ -68,12 +69,28 @@ class _ListenChoosePageState extends State<ListenChoosePage> {
       return const Center(child: Text('暂无听选题'));
     }
     if (_current >= widget.questions.length) {
-      return SettlementPanel(
+      return EnglishSettlement(
         key: const Key('lcp-done'),
         firstTryCorrect: _score,
         total: widget.questions.length,
-        nextLabel: '返回',
-        onNext: () => Navigator.of(context).maybePop(),
+        learned: [
+          for (final q in widget.questions)
+            if (q.explanation.isNotEmpty)
+              SettlementLearnedItem(
+                title: q.prompt,
+                explanation: q.explanation,
+              ),
+        ],
+        replayLabel: '再听一组',
+        onReplay: () {
+          _player.resetForNextQuestion();
+          setState(() {
+            _current = 0;
+            _score = 0;
+            _verdict = null;
+          });
+        },
+        onBack: () => Navigator.of(context).maybePop(),
       );
     }
     final q = _q;
