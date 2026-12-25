@@ -3,6 +3,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/experiment_models.dart';
 import '../../content/phenomenon_model.dart';
+import '../chem_settlement.dart';
 import '../report_entry.dart';
 
 /// C-R3 现象播放：先选预测 → 点「开始」逐幕看现象 → 对照预测。
@@ -54,26 +55,37 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
       title: '现象播放 ${e.id}',
       report: ChemReportButton(targetId: '现象播放 ${e.id}'),
       onClose: () => Navigator.of(context).maybePop(),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: !_safetyRead
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    '安全提示：${e.safety}',
-                    key: const Key('safety-gate'),
-                    style: const TextStyle(color: LxColors.text),
-                  ),
-                  const SizedBox(height: 16),
-                  LxButton.primary(
-                    onPressed: () => setState(() => _safetyRead = true),
-                    label: '我读完了',
-                  ),
-                ],
-              )
-            : _content(e),
-      ),
+      body: _phase == _Phase.compare
+          ? ChemSettlement(
+              firstTryCorrect: e.isCorrect(_selected!) ? 1 : 0,
+              total: 1,
+              learned: [
+                SettlementLearnedItem(
+                  title: '这次预测',
+                  explanation: '结果是：${e.options[e.answerIndex]}。${e.explain}',
+                ),
+              ],
+            )
+          : SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: !_safetyRead
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          '安全提示：${e.safety}',
+                          key: const Key('safety-gate'),
+                          style: const TextStyle(color: LxColors.text),
+                        ),
+                        const SizedBox(height: 16),
+                        LxButton.primary(
+                          onPressed: () => setState(() => _safetyRead = true),
+                          label: '我读完了',
+                        ),
+                      ],
+                    )
+                  : _content(e),
+            ),
     );
   }
 
@@ -120,7 +132,6 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
             label: _frame < frames.length - 1 ? '下一幕' : '对照预测',
           ),
         ],
-        if (_phase == _Phase.compare) ..._compare(e),
         const SizedBox(height: 12),
         const Text('仅作教材实验示意，不在家操作', style: TextStyle(color: LxColors.text)),
       ],
@@ -169,25 +180,6 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
       ],
     ),
   );
-
-  List<Widget> _compare(PredictionExperiment e) {
-    final ok = e.isCorrect(_selected!);
-    return [
-      const SizedBox(height: 8),
-      Text(
-        ok ? '你的预测和现象一致。' : '和你的预测不太一样，再对照看看：${e.options[e.answerIndex]}',
-        key: const Key('prediction-result'),
-        style: const TextStyle(
-          fontWeight: FontWeight.bold,
-          color: LxColors.text,
-        ),
-      ),
-      const SizedBox(height: 4),
-      Text(e.explain, style: const TextStyle(color: LxColors.text)),
-      const SizedBox(height: 8),
-      const RestHintBar(message: '这一组完成了，休息一下再继续吧，进度已保存。'),
-    ];
-  }
 }
 
 /// 现象幕插图：按图层文字画出试管与液体（颜色按关键词），静态无动画（0043）。

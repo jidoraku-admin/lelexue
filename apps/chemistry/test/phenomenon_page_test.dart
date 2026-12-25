@@ -5,6 +5,7 @@ import 'package:lelexue_chemistry/content/experiment_models.dart';
 import 'package:lelexue_chemistry/content/phenomenon_model.dart';
 import 'package:lelexue_chemistry/slices/phenomenon/phenomenon_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 PredictionExperiment _pred(int unit, int i) => parseExperimentSet(
   File('assets/rj/g9a/data/chemistry_unit${unit}_experiments.json')
@@ -65,8 +66,9 @@ void main() {
     expect(got, isNull);
     await _playAll(tester);
     expect(got, isTrue);
-    expect(find.textContaining('预测和现象一致'), findsOneWidget);
-    expect(find.textContaining('休息一下'), findsOneWidget);
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.text('下一步'), findsWidgets);
   });
 
   testWidgets('现象幕画出插图，不再显示方括号占位文字；选错也播放', (tester) async {
@@ -94,7 +96,11 @@ void main() {
     await tester.pump();
     await _playAll(tester);
     expect(got, isFalse);
-    expect(find.textContaining('不太一样'), findsOneWidget);
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    await tester.tap(find.text('这一局学到了什么'));
+    await tester.pump();
+    await tester.tap(find.text('这次预测'));
+    await tester.pump();
     expect(find.textContaining(e.explain), findsOneWidget);
   });
 
@@ -107,6 +113,6 @@ void main() {
     await tester.tap(find.byKey(const Key('phenomenon-start')));
     await tester.pump();
     await _playAll(tester);
-    expect(find.textContaining('休息一下'), findsOneWidget);
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
   });
 }
