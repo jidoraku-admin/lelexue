@@ -34,6 +34,7 @@ import 'word_drag_page.dart';
 import 'word_uno_page.dart';
 import 'match_game_page.dart';
 import 'read_along_page.dart';
+import 'package:shared/core/user_id.dart';
 import 'read_along_score_page.dart';
 import 'recognize_game_page.dart';
 import 'ruin_page.dart';
@@ -291,6 +292,7 @@ class _GameHubPageState extends State<GameHubPage> {
         page: ReadAlongScorePage(
           assetPath: assetPath,
           service: _readAlong,
+          userId: _studentId == null ? null : UserId(_studentId!),
           onGuardianAuthorize: _studentId == null ? null : _authorizeByGuardian,
         ),
       ),
