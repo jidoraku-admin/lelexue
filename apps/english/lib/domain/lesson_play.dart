@@ -18,3 +18,15 @@ Map<int, List<String>> parseLessonPlay(String source) {
     return const {};
   }
 }
+
+/// 课内练步骤改用动手玩法（EN-T-469）：步骤种类（word/listen/dialogue/quiz）→ 游戏编号。
+/// 来自 lesson_play.json 的 stepGames；没写的步骤仍用原来的题目页。
+Map<String, String> parseLessonStepGames(String source) {
+  try {
+    final root = jsonDecode(source) as Map<String, dynamic>;
+    final m = root['stepGames'] as Map<String, dynamic>? ?? const {};
+    return {for (final e in m.entries) e.key: e.value as String};
+  } catch (_) {
+    return const {};
+  }
+}

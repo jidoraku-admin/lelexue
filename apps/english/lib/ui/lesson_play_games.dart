@@ -51,3 +51,15 @@ final Map<String, LessonPlayGame> lessonPlayGames = {
   'fish_food': LessonPlayGame('捞食材', (p) => FishFoodPage(assetPath: p)),
   'spell_spot': LessonPlayGame('找拼写错', (p) => SpellSpotPage(assetPath: p)),
 };
+
+/// 可当课内练步骤的玩法：结算页出现时回传（首次答对数，总数），由课页回写步骤星级。
+final Map<
+  String,
+  Widget Function(String assetPath, int lesson, void Function(int, int))
+>
+lessonStepGameBuilders = {
+  'word_drag': (p, n, f) => WordDragPage(assetPath: p, lesson: n, onResult: f),
+  'sentence_tap': (p, n, f) => SentenceTapPage(assetPath: p, onResult: f),
+  'dialogue_play': (p, n, f) => DialoguePlayPage(assetPath: p, onResult: f),
+  'match_clear': (p, n, f) => MatchClearPage(assetPath: p, onResult: f),
+};

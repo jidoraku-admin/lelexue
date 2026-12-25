@@ -19,7 +19,19 @@ import 'word_icon.dart';
 /// 词卡拖拼（R1）：听到词、拖块拼出来，拼对的块越多图标越「长」越大。
 /// 页面只做展示；进度与判定在 [WordDragRound]，引擎与界面用共通 DragBuildEngine / DragBuildView。
 class WordDragPage extends StatefulWidget {
-  const WordDragPage({super.key, required this.assetPath, this.seed = 0});
+  const WordDragPage({
+    super.key,
+    required this.assetPath,
+    this.seed = 0,
+    this.onResult,
+    this.lesson,
+  });
+
+  /// 课号（从 1 起）：只拼本课的词；空则取整个单元。
+  final int? lesson;
+
+  /// 作为课内练步骤打开时，结算页出现后回传（首次答对数，总数）。
+  final void Function(int firstTryCorrect, int total)? onResult;
 
   final String assetPath;
   final int seed;
@@ -52,7 +64,11 @@ class _WordDragPageState extends State<WordDragPage> {
   }
 
   void _start(Unit unit) {
-    final items = wordDragItemsFromUnit(unit, seed: _seed++);
+    final items = wordDragItemsFromUnit(
+      unit,
+      seed: _seed++,
+      lesson: widget.lesson,
+    );
     _round = items.isEmpty ? null : WordDragRound(items: items, seed: _seed);
     _message = null;
     _finished = false;
@@ -106,6 +122,7 @@ class _WordDragPageState extends State<WordDragPage> {
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
           return EnglishSettlement(
+            onResult: widget.onResult,
             key: const ValueKey('word-drag-result'),
             firstTryCorrect: r.firstTryCorrect,
             total: r.learned.length,

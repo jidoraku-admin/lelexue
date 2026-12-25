@@ -11,9 +11,15 @@ List<WordDragItem> wordDragItemsFromUnit(
   Unit unit, {
   int seed = 0,
   int count = 8,
+  int? lesson,
 }) {
+  // [lesson] 为课号（从 1 起）时只取本课词，课内练的「认读」用它做到按课全覆盖。
+  final only = lesson != null && lesson >= 1 && lesson <= unit.lessons.length
+      ? unit.lessons[lesson - 1].words
+      : null;
   final items = <WordDragItem>[];
   for (final w in unit.words) {
+    if (only != null && only.isNotEmpty && !only.contains(w.en)) continue;
     final parts = splitForDrag(w.en);
     if (parts.isEmpty || parts.length > WordDragRound.maxSlots) continue;
     items.add(

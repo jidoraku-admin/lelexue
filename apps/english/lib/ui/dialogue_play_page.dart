@@ -15,7 +15,15 @@ import 'lx_loading_view.dart';
 /// 对话摆演（R5）：扮演场景里的角色，选回应演完一段；选错场景给出另一种结果，可重选不扣分。
 /// 页面只做展示；进度与判定在 [DialoguePlayRound]。数据在单元数据同目录 dialogue_play.json。
 class DialoguePlayPage extends StatefulWidget {
-  const DialoguePlayPage({super.key, required this.assetPath, this.seed = 0});
+  const DialoguePlayPage({
+    super.key,
+    required this.assetPath,
+    this.seed = 0,
+    this.onResult,
+  });
+
+  /// 作为课内练步骤打开时，结算页出现后回传（首次答对数，总数）。
+  final void Function(int firstTryCorrect, int total)? onResult;
 
   final String assetPath;
   final int seed;
@@ -131,6 +139,7 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
           return EnglishSettlement(
+            onResult: widget.onResult,
             key: const ValueKey('dialogue-play-result'),
             firstTryCorrect: r.firstTryCorrect,
             total: r.total,

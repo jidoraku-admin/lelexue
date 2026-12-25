@@ -16,7 +16,15 @@ import 'lx_loading_view.dart';
 /// 有重听和提示，不计时、不扣分、没有排行榜和广告；第一句用一只手指加发光圈教会玩法。
 /// 页面只做展示；判定在 [SentenceTapRound]。数据在单元数据同目录 sentence_tap.json。
 class SentenceTapPage extends StatefulWidget {
-  const SentenceTapPage({super.key, required this.assetPath, this.seed = 0});
+  const SentenceTapPage({
+    super.key,
+    required this.assetPath,
+    this.seed = 0,
+    this.onResult,
+  });
+
+  /// 作为课内练步骤打开时，结算页出现后回传（首次答对数，总数）。
+  final void Function(int firstTryCorrect, int total)? onResult;
 
   final String assetPath;
   final int seed;
@@ -135,6 +143,7 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
           return EnglishSettlement(
+            onResult: widget.onResult,
             key: const ValueKey('sentence-tap-result'),
             firstTryCorrect: _firstTry,
             total: r.items.length,
