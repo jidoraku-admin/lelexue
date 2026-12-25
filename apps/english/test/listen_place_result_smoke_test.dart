@@ -23,6 +23,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(view, findsOneWidget);
+    // 先点喇叭听指令才能摆（EN-T-479）。
+    await tester.tap(find.byKey(const ValueKey('listen-place-listen')));
+    await tester.pump();
 
     final result = find.byKey(const ValueKey('listen-place-result'));
     var guard = 0;

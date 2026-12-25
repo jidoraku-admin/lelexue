@@ -56,6 +56,9 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
   int _listens = 0;
   bool _showText = false;
 
+  /// 答错后才给图提示：没听就不能靠看图配对。
+  bool _hintPictures = false;
+
   @override
   void initState() {
     super.initState();
@@ -79,9 +82,11 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
     _finished = false;
     _listens = 0;
     _showText = false;
+    _hintPictures = false;
     if (_round != null) {
+      // 第一题自动放一遍，但不记数：网页要点一下才允许播放，学生点喇叭听过后才能摆。
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _round != null) _listen();
+        if (mounted && _round != null) _speech.speak(_round!.current.audioId);
       });
     }
   }
@@ -98,6 +103,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
     final r = _round!;
     final ok = r.noteResult(result.completed);
     setState(() {
+      if (!ok) _hintPictures = true;
       _message = ok
           ? '摆对了！${r.current.prompt}'
           : r.justSimplified
@@ -117,6 +123,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
         _message = null;
         _listens = 0;
         _showText = false;
+        _hintPictures = false;
       }
     });
     if (!_finished) _listen();
@@ -204,19 +211,34 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
                     key: const ValueKey('listen-place-caption-hint'),
                     textAlign: TextAlign.center,
                   ),
-                EnDragScope(
-                  child: EnBuildView(
-                    key: ValueKey(
-                      'listen-place-${r.index}-${r.engine.hashCode}',
+                if (_listens == 0 && !r.itemDone)
+                  const Text(
+                    '先点喇叭听指令，听完再摆',
+                    key: ValueKey('listen-place-listen-first'),
+                    textAlign: TextAlign.center,
+                  ),
+                IgnorePointer(
+                  key: const ValueKey('listen-place-gate'),
+                  ignoring: _listens == 0 && !r.itemDone,
+                  child: Opacity(
+                    opacity: _listens == 0 && !r.itemDone ? 0.45 : 1,
+                    child: EnDragScope(
+                      child: EnBuildView(
+                        key: ValueKey(
+                          'listen-place-${r.index}-${r.engine.hashCode}',
+                        ),
+                        engine: r.engine,
+                        submitLabel: '检查',
+                        undoLabel: '撤回',
+                        clearLabel: '清空',
+                        tapSelects: true,
+                        partPicture: (id) => wordArtPicture(id, size: 34),
+                        slotPicture: (slot) => _hintPictures || r.itemDone
+                            ? wordArtPicture(slot.id, size: 38)
+                            : const SizedBox(height: 38),
+                        onSubmitted: _afterSubmit,
+                      ),
                     ),
-                    engine: r.engine,
-                    submitLabel: '检查',
-                    undoLabel: '撤回',
-                    clearLabel: '清空',
-                    tapSelects: true,
-                    partPicture: (id) => wordArtPicture(id, size: 34),
-                    slotPicture: (slot) => wordArtPicture(slot.id, size: 38),
-                    onSubmitted: _afterSubmit,
                   ),
                 ),
                 if (_message != null)
