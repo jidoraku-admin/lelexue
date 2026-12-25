@@ -120,7 +120,7 @@ void main() {
         await tester.pump();
       }
       expect(tester.takeException(), isNull);
-      expect(find.textContaining('本轮答对'), findsOneWidget);
+      expect(find.textContaining('一次答对'), findsOneWidget);
     });
   }
 }
