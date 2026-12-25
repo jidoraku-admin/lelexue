@@ -638,17 +638,6 @@
         "answerIndex": 0
       },
       {
-        "id": "sfx2",
-        "lesson": 20,
-        "sentence": "选出正确的字：石头上长满了青___。",
-        "options": [
-          "台",
-          "苔",
-          "抬"
-        ],
-        "answerIndex": 1
-      },
-      {
         "id": "sfx3",
         "lesson": 20,
         "sentence": "选出正确的字：她用毛巾___去桌上的水。",
@@ -2333,17 +2322,6 @@
           "池塘",
           "池搪",
           "地塘"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr44",
-        "lesson": 22,
-        "sentence": "冬天到了，路边的草都变成了___黄色。",
-        "options": [
-          "枯",
-          "姑",
-          "苦"
         ],
         "answerIndex": 0
       },
