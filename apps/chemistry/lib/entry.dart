@@ -52,6 +52,7 @@ import 'content/step_flow_adapter.dart';
 import 'content/question.dart';
 import 'content/unit1_question_loader.dart';
 import 'content/unit_gate.dart';
+import 'content/unit_lessons_done.dart';
 import 'content/unit_manifest.dart';
 import 'content/chemistry_unit1_drop_content.dart';
 import 'content/chemistry_unit1_drop_level2_content.dart';
@@ -816,6 +817,30 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     }
     final questions = data.questions[n]!;
     final children = <Widget>[header];
+
+    // 单元页顶部「这个单元学了 N / M 课」（C-IN-103）：学、练、闯都过才算一课。
+    final unitLessons = lessonsOfUnit(n);
+    children.add(
+      UnitLessonsDone(
+        key: Key('chem-unit-$n-lessons-done'),
+        done: lessonsDoneCount([
+          for (final l in unitLessons)
+            LessonDoneFlags(
+              hasLearn: _learnLib[l.id] != null,
+              learned: _learn.isLearned(l.id),
+              practiced: lessonStars(
+                    l,
+                    questions.sets.values.expand((x) => x),
+                    _scoring,
+                  ) >=
+                  1,
+              hasChallenge: recipeIn(_recipes, l.id) != null,
+              challenged: _challenge.isCleared(l.id),
+            ),
+        ]),
+        total: unitLessons.length,
+      ),
+    );
 
     // 单元故事片（C-IN-28）：最上方「看故事」卡片，没有片子不显示；点开才播放。
     final film = unit.storyFilm;
