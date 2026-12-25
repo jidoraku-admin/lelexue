@@ -200,6 +200,10 @@ void main() {
     await tapKey(t, 'w-next');
     expect(find.byKey(const Key('w-finished')), findsOneWidget);
     expect(find.byKey(const Key('w-settlement')), findsOneWidget);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('../goldens/ph_in_83_weigh_settlement.png'),
+    );
     await t.ensureVisible(find.text('再玩一组'));
     await t.tap(find.text('再玩一组'));
     await t.pump();
