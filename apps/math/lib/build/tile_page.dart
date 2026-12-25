@@ -37,6 +37,9 @@ class _TilePracticePageState extends State<TilePracticePage> {
   /// 点选备用：先点手上的块，再点格子，块的左上角放到那一格（拖不动时也能玩）。
   String? _selected;
 
+  /// 点选放不下时的提示（不扣分、不收回别的块）。
+  String? _placeHint;
+
   /// 点已放下的块：整块回到手上，不算失败。
   String? _pieceAt(Cell cell) {
     for (final p in widget.item.pieces) {
@@ -46,19 +49,48 @@ class _TilePracticePageState extends State<TilePracticePage> {
     return null;
   }
 
+  /// MA-141：手上有块时，只检查这块放不放得下；放不下就提示，不收回已放的别的块。
   void _tapCell(Cell cell) {
+    final sel = _selected;
+    if (sel != null) {
+      final piece = widget.item.pieces.firstWhere((p) => p.id == sel);
+      final (rows, cols) = _dims;
+      final occupied = <Cell>{
+        for (final p in widget.item.pieces)
+          if (p.id != sel && _placed[p.id] != null) ...p.at(_placed[p.id]!),
+      };
+      final bad = piece
+          .at(cell)
+          .any(
+            (c) =>
+                occupied.contains(c) ||
+                c.$1 < 0 ||
+                c.$2 < 0 ||
+                c.$1 >= rows ||
+                c.$2 >= cols,
+          );
+      setState(() {
+        _checked = false;
+        _count = null;
+        _countWrong = false;
+        if (bad) {
+          _placeHint = '这里放不下：已有方块或超出格子了，换个位置试试。';
+        } else {
+          _placeHint = null;
+          _placed[sel] = cell;
+          _selected = null;
+        }
+      });
+      return;
+    }
     final hit = _pieceAt(cell);
+    if (hit == null) return;
     setState(() {
       _checked = false;
       _count = null;
       _countWrong = false;
-      if (hit != null) {
-        _placed.remove(hit);
-        _selected = null;
-      } else if (_selected != null) {
-        _placed[_selected!] = cell;
-        _selected = null;
-      }
+      _placeHint = null;
+      _placed.remove(hit);
     });
   }
 
@@ -114,6 +146,7 @@ class _TilePracticePageState extends State<TilePracticePage> {
             );
             setState(() {
               _placed[d.data.id] = anchor;
+              _placeHint = null;
               _selected = null;
               _checked = false;
               _count = null;
@@ -179,9 +212,10 @@ class _TilePracticePageState extends State<TilePracticePage> {
                       childWhenDragging: const SizedBox.shrink(),
                       child: GestureDetector(
                         key: Key('tile-pick-${p.id}'),
-                        onTap: () => setState(
-                          () => _selected = _selected == p.id ? null : p.id,
-                        ),
+                        onTap: () => setState(() {
+                          _selected = _selected == p.id ? null : p.id;
+                          _placeHint = null;
+                        }),
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             border: _selected == p.id
@@ -203,10 +237,13 @@ class _TilePracticePageState extends State<TilePracticePage> {
         const SizedBox(height: 4),
         const Text('先数一数：摆上去的方块一共几格？', key: Key('tile-count-ask')),
         Wrap(
-          spacing: 6,
+          spacing: 4,
+          runSpacing: 0,
           children: [
             for (var n = 0; n <= totalCells; n++)
               ChoiceChip(
+                showCheckmark: false,
+                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 visualDensity: VisualDensity.compact,
                 key: Key('tile-count-$n'),
                 label: Text('$n'),
@@ -222,7 +259,15 @@ class _TilePracticePageState extends State<TilePracticePage> {
         SizedBox(
           height: 48,
           child: Center(
-            child: _countWrong
+            child: _placeHint != null
+                ? Text(
+                    _placeHint!,
+                    key: const Key('tile-place-hint'),
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  )
+                : _countWrong
                 ? const Text('再数一数，一格一格点着数。', key: Key('tile-count-wrong'))
                 : _checked
                 ? Text(
@@ -242,6 +287,7 @@ class _TilePracticePageState extends State<TilePracticePage> {
               key: const Key('tile-reset'),
               onPressed: () => setState(() {
                 _placed.clear();
+                _placeHint = null;
                 _checked = false;
                 _count = null;
                 _countWrong = false;
@@ -252,6 +298,8 @@ class _TilePracticePageState extends State<TilePracticePage> {
               key: const Key('tile-check'),
               onPressed: () {
                 if (_count != covered.length) {
+                  // 数错也算这关没有一次答对（只记录，不扣分）。
+                  widget.onMiss?.call();
                   setState(() => _countWrong = true);
                   return;
                 }

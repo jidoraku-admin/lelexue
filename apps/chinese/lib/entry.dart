@@ -903,6 +903,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
   int _lessonStepStars(ChineseUnitData data, int lesson, String step) {
     final ids = _stepItemIds(data, lesson, step);
     if (ids.isEmpty) return 0;
+    // CH-182 ⑤：单元级共用知识点的步骤，只在本课完成过该步骤时才计星，不串到别的课。
+    if (_kp.isUnitWide(_unit, step) &&
+        !lessonStepDone(_done[_unit] ?? const <String>{}, lesson, step)) {
+      return 0;
+    }
     var min = 99;
     for (final id in ids) {
       final s = _growth.states[_kp.kpFor(_unit, step, id)]?.stars ?? 0;
@@ -1093,7 +1098,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
         padding: const EdgeInsets.only(bottom: 12),
         child: LxButton.secondary(
           key: const ValueKey('step-dictation'),
-          label: '听写：听一听，写在你的纸上',
+          label: '听写：看拼音，写在你的纸上',
           onPressed: () => _push(
             DictationPage(
               cards: [

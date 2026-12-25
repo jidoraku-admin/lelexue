@@ -1089,18 +1089,23 @@ class _CheckedGame extends StatelessWidget {
   }
 }
 
-/// 用已合格的操作游戏当章 Boss：每个场景做成（命中）计一关，够数就过 Boss。
+/// 用已合格的操作游戏当章 Boss：每个场景做成（命中）计一关；
+/// 若配了 [recapAsset]，还要做完一组「练一练」选择题（补上游戏里没练到的知识点）才算过 Boss。
 class GameBoss extends StatefulWidget {
   const GameBoss({
     super.key,
     required this.needed,
     required this.onPassed,
     required this.pageOf,
+    this.recapAsset,
   });
 
   final int needed;
   final VoidCallback onPassed;
   final Widget Function(TemplateDone done) pageOf;
+
+  /// 练一练题库文件名（ChoiceLevel 格式）；为空则只看游戏场景。
+  final String? recapAsset;
 
   @override
   State<GameBoss> createState() => GameBossState();
@@ -1109,18 +1114,75 @@ class GameBoss extends StatefulWidget {
 class GameBossState extends State<GameBoss> {
   final Set<String> _hits = {};
   bool _passed = false;
+  late bool _recapDone = widget.recapAsset == null;
 
-  void _done(TemplateResult r) {
-    if (!r.hit) return;
-    _hits.add(r.sceneId);
-    if (!_passed && _hits.length >= widget.needed) {
+  void _check() {
+    if (!_passed && _recapDone && _hits.length >= widget.needed) {
       _passed = true;
       widget.onPassed();
     }
   }
 
+  void _done(TemplateResult r) {
+    if (!r.hit) return;
+    _hits.add(r.sceneId);
+    _check();
+  }
+
+  Future<void> _openRecap() async {
+    final asset = widget.recapAsset!;
+    try {
+      final level = const ChoiceLevelLoader().parseLevel(
+        await loadPhysicsString(physicsData(asset)),
+      );
+      final lamp = await loadLampTexts();
+      if (!mounted) return;
+      await Navigator.of(context).push(
+        physicsRoute(
+          ChoiceLevelPage(
+            lampTexts: lamp,
+            level: level,
+            onFinished: () {
+              if (!mounted) return;
+              setState(() => _recapDone = true);
+              _check();
+            },
+          ),
+        ),
+      );
+    } on Object {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(physicsToast('练一练暂时没有加载出来，请稍后再试。'));
+    }
+  }
+
   @override
-  Widget build(BuildContext context) => widget.pageOf(_done);
+  Widget build(BuildContext context) {
+    final game = widget.pageOf(_done);
+    if (_recapDone) return game;
+    return Column(
+      children: [
+        Material(
+          color: Theme.of(context).colorScheme.secondaryContainer,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            child: Row(
+              children: [
+                const Expanded(child: Text('过 Boss 还要做完一组「练一练」选择题。')),
+                LxButton.secondary(
+                  key: const Key('boss-recap-open'),
+                  label: '去练一练',
+                  expand: false,
+                  onPressed: _openRecap,
+                ),
+              ],
+            ),
+          ),
+        ),
+        Expanded(child: game),
+      ],
+    );
+  }
 }
 
 /// 页面注册表（PH-IN-21）：目录 steps 里的 `page` 编码 → 页面构造器。
@@ -1262,6 +1324,7 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
   // 第二章连闯调音台全部 5 个场景，第三章连闯控温台熔化、沸腾、凝固与保持沸腾。
   'ch02_boss' => GameBoss(
     needed: 5,
+    recapAsset: 'boss-recap-ch02.json',
     onPassed: onPassed,
     pageOf: (done) => _CheckedGame(
       'pitch_console',
@@ -1270,6 +1333,7 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
   ),
   'ch03_boss' => GameBoss(
     needed: 4,
+    recapAsset: 'boss-recap-ch03.json',
     onPassed: onPassed,
     pageOf: (done) => _CheckedGame(
       'heat_control',
