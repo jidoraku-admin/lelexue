@@ -57,6 +57,8 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
   final Set<String> _played = {};
   SpeedTrackScene? _scene;
   double _flag = 0;
+  // 拖动时累计的未取整位置：每次移动只有几个像素，直接取整会一直原地不动。
+  double _flagRaw = 0;
   SpeedUnit _unit = SpeedUnit.metersPerSecond;
   final _input = TextEditingController();
   int _misses = 0;
@@ -110,6 +112,7 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
     _run.stop();
     _run.value = 0;
     _flag = 0;
+    _flagRaw = 0;
     _unit = SpeedUnit.metersPerSecond;
     _input.clear();
     _misses = 0;
@@ -121,7 +124,8 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
 
   void _drag(double dx, double width) {
     final len = _scene!.trackLength;
-    final raw = _flag + dx / width * len;
+    final raw = (_flagRaw + dx / width * len).clamp(0.0, len);
+    _flagRaw = raw;
     _run.stop();
     _run.value = 0;
     setState(() => _flag = raw.round().clamp(0, len.floor()).toDouble());
