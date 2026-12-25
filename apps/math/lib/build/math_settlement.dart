@@ -56,6 +56,73 @@ Widget mathSettlement({
   );
 }
 
+/// 结算主体。一题都没答（点「先到这里」）时不显示「别灰心…0 题 这一轮完成啦」，换成对应文案；
+/// 「下一步」不放进主体（主体会滚动），由调用方固定在底部。
+Widget mathSettlementBody({
+  required int firstTryCorrect,
+  required int total,
+  String? rewardText,
+  List<SettlementLearnedItem> learned = const [],
+  VoidCallback? onReplay,
+  VoidCallback? onBackToLesson,
+}) {
+  if (total <= 0) {
+    return Center(
+      key: const Key('math-settlement-empty'),
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Mascot(MascotPose.think, size: 140),
+            const SizedBox(height: 12),
+            const Text(
+              '这一轮还没有答题',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                color: LxColors.text,
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              '进度已经记好了，想继续随时回来。',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16, color: LxColors.textSecondary),
+            ),
+            if (onBackToLesson != null) ...[
+              const SizedBox(height: 24),
+              LxButton.secondary(label: '回到课', onPressed: onBackToLesson),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+  return SettlementPanel(
+    firstTryCorrect: firstTryCorrect,
+    total: total,
+    rewardText: rewardText,
+    learned: learned,
+    onReplay: onReplay,
+    onBackToLesson: onBackToLesson,
+  );
+}
+
+/// 固定在结算页底部的「下一步 / 完成，回到课」。
+Widget mathSettlementNextButton(MathStepFlow? flow) {
+  if (flow?.onNext == null) return const SizedBox.shrink();
+  return Padding(
+    padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+    child: LxButton.primary(
+      key: const Key('math-settlement-next'),
+      label: flow!.isLast ? '完成，回到课' : '下一步',
+      onPressed: flow.onNext,
+    ),
+  );
+}
+
 Widget _settlement({
   required String prefix,
   required MasteryTracker tracker,

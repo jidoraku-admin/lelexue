@@ -88,6 +88,7 @@ class ListenPlaceRound {
               acceptsKind: const {'item'},
               row: 0,
               col: i,
+              label: slotList[i].zh.isEmpty ? null : slotList[i].zh,
             ),
         ],
         parts: [
