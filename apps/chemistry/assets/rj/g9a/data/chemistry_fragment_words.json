@@ -1214,6 +1214,20 @@
       "extraFragments": [
         "分"
       ]
+    },
+    {
+      "id": "fw-u06-k001",
+      "knowledgePointId": "chemistry.g9.v1.u06.k001",
+      "level": 1,
+      "title": "碎片拼词：碳单质（化学式与物质名）",
+      "explain": "金刚石、石墨、C₆₀ 都是碳元素组成的单质，但碳原子排列方式不同，所以物理性质差异很大；金刚石是天然存在最硬的物质。",
+      "targets": [
+        {"id": "name-diamond-u6k1", "prompt": "天然存在最硬的碳单质（三字）", "answer": ["金", "刚", "石"], "learn": "金刚石是天然存在最硬的物质，由碳元素组成。"},
+        {"id": "name-graphite-u6k1", "prompt": "质软、能导电的碳单质（二字）", "answer": ["石", "墨"], "learn": "石墨很软、有滑腻感、能导电，也由碳元素组成。"},
+        {"id": "c60-u6k1", "prompt": "足球状碳单质分子的化学式", "answer": ["C", "₆", "₀"], "learn": "C₆₀ 分子的构型像足球，属于碳单质。"},
+        {"id": "c-u6k1", "prompt": "碳元素的元素符号", "answer": ["C"], "learn": "金刚石、石墨、C₆₀ 都由碳元素组成，元素符号为 C。"}
+      ],
+      "extraFragments": ["炭"]
     }
   ]
 }
