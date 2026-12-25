@@ -148,6 +148,50 @@ void main() {
     );
   });
 
+  testWidgets('C-IN-81：加热固体五槽窄屏装对后槽全绿、第 5 槽可点，无红槽与答对了并存', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(360, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final q = _q('chemistry_unit2_build.json', 'B2-2');
+    await tester.pumpWidget(
+      _app(ChemistryScoring(userId: UserId('u')), q, _run('B2-2')),
+    );
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
+    for (final (slot, part) in [
+      ('sl1', 'p1'),
+      ('sl2', 'p2'),
+      ('sl3', 'p4'),
+      ('sl4', 'p5'),
+      ('sl5', 'p6'),
+    ]) {
+      await tester.ensureVisible(find.byKey(ValueKey('part-$part')));
+      await tester.tap(find.byKey(ValueKey('part-$part')));
+      await tester.pump();
+      await tester.ensureVisible(find.byKey(ValueKey('slot-$slot')));
+      await tester.pump();
+      await tester.tap(find.byKey(ValueKey('slot-$slot')));
+      await tester.pump();
+    }
+    await tester.ensureVisible(find.text('试运行'));
+    await tester.tap(find.text('试运行'));
+    await tester.pump();
+    expect(find.textContaining('装置运行正常'), findsOneWidget);
+    for (final id in ['sl1', 'sl2', 'sl3', 'sl4', 'sl5']) {
+      final box = tester.widget<Container>(
+        find
+            .descendant(
+              of: find.byKey(ValueKey('slot-$id')),
+              matching: find.byType(Container),
+            )
+            .first,
+      );
+      expect(
+        (box.decoration! as BoxDecoration).color,
+        const Color(0xFFDFF5E1),
+        reason: '$id 槽全对应为绿',
+      );
+    }
+  });
   testWidgets('safety 非空的题先读安全提示，读完才出现装配区', (tester) async {
     final q = _q('chemistry_unit2_build.json', 'B2-2');
     expect(q.safety, isNotEmpty);
