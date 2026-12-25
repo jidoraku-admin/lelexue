@@ -47,7 +47,7 @@ void main() {
         ),
       ),
     );
-    expect(find.text('先点一个字，再点它能补进的词语'), findsOneWidget);
+    expect(find.text('先点左边的字，再点右边它能补进的词语'), findsOneWidget);
     // 故意配错：凤 ↔ 山（ ）
     await tester.tap(find.byKey(const ValueKey('left-a')));
     await tester.pump();
@@ -55,6 +55,9 @@ void main() {
     await tester.pump();
     expect(find.text('再想想，这个字补进哪个词最合适'), findsWidgets);
     expect(find.textContaining('读「'), findsNothing);
-    expect(find.textContaining('「凤」补进「（ ）凰」，合起来是「凤凰」'), findsOneWidget);
+    expect(
+      find.textContaining('「凤」放进「山（ ）」读不通。「凤」补进「（ ）凰」，合起来是「凤凰」'),
+      findsOneWidget,
+    );
   });
 }
