@@ -85,6 +85,11 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     expect(find.byType(SettlementPanel), findsOneWidget);
+    // 决定 0094：找错结算页 golden 图。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/spot_error_settlement.png'),
+    );
   });
 
   testWidgets('旧数据以列表形式作答', (tester) async {
