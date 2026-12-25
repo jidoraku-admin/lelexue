@@ -7,6 +7,7 @@
     "titleSuffix": "音调（观测）",
     "storyButton": "看回声故事",
     "correctFeedback": "回答正确。灯灯：「先想一想，再看结果，这样记得更牢。」",
+    "predictionNoted": "预测已记下。先调一调，再看对照结果，才知道对不对。",
     "wrongFeedback": "灯灯：「别急，调一调档位，看看波形有什么变化。」{followUp}",
     "summaryTemplate": "观测完成：{correct} / {total} 题预测正确。{tail}",
     "summaryGood": "灯灯：「预测很准，继续保持。」",

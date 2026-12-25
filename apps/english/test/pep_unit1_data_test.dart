@@ -55,10 +55,9 @@ void main() {
     final learnIds = (learn['lessons'] as List)
         .map((l) => (l as Map)['lessonId'])
         .toList();
-    // u1-d（EN-T-335）只有学页，题库与知识点待 EN-T-337 补，先比前三课。
     expect(
       lessons.map((l) => l['lessonId']).toList(),
-      learnIds.take(lessons.length).toList(),
+      learnIds,
     );
     final used = <String>{};
     for (final l in lessons) {

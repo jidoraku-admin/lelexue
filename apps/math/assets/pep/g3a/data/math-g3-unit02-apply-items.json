@@ -2450,7 +2450,7 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "在 ○ 里填 >、<、=：24 ÷ 4 + 2 ○ 24 ÷ (4 + 2)"
+    "text": "在 ○ 里填 >、<、=：36 ÷ 6 + 3 ○ 36 ÷ (6 + 3)"
    },
    "options": [
     {
@@ -2471,7 +2471,7 @@
     "hint": "视视：两边分别算出结果，再比大小。"
    },
    "explanation": {
-    "text": "8 与 4，8 > 4。"
+    "text": "36 ÷ 6 + 3 = 9；36 ÷ (6 + 3) = 4；9 > 4。"
    },
    "source": {
     "origin": "original",

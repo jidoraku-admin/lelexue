@@ -46,7 +46,7 @@
     {
      "id": "u2-p1",
      "title": "介绍家人",
-     "zh": "这是我的妈妈。很高兴认识你。很高兴认识你。",
+     "zh": "这是我的妈妈。很高兴认识你。我也很高兴认识你。",
      "chunks": [
       "This is my mum.",
       "Nice to meet you.",
@@ -56,7 +56,7 @@
     {
      "id": "u2-p2",
      "title": "这是你的吗",
-     "zh": "这是你的爸爸吗？是的。那是你的姐姐吗？不，她是我的表姐。",
+     "zh": "这是你的爸爸吗？是的。那是你的姐姐吗？不，是我的堂（表）亲。",
      "chunks": [
       "Is this your dad?",
       "Yes, it is.",
@@ -66,12 +66,13 @@
     },
     {
      "id": "u2-p3",
-     "title": "我的大家庭",
-     "zh": "我有一个大家庭。我有一个哥哥。我有一个妹妹。",
+     "title": "这是你的亲人吗",
+     "zh": "这是你的姐姐（妹妹）吗？不，是我的堂（表）亲。那是你的哥哥（弟弟）吗？是的。",
      "chunks": [
-      "I have a big family.",
-      "I have a brother.",
-      "I have a sister."
+      "Is this your sister?",
+      "No, it's my cousin.",
+      "Is that your brother?",
+      "Yes, it is."
      ]
     }
    ]

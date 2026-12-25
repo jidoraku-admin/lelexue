@@ -116,7 +116,7 @@ void main() {
       await tester.pumpAndSettle();
       // PH-IN-110：入口的章 Boss 已换成归类闯关。
       expect(find.byType(BasketBossPage), findsOneWidget);
-      expect(find.textContaining('第 1 / 3 轮'), findsOneWidget);
+      expect(find.textContaining('第 1 / 4 轮'), findsOneWidget);
     });
 
     testWidgets('全部答对即击败 Boss', (tester) async {
