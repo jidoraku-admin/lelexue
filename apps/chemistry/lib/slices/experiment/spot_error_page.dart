@@ -48,7 +48,7 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
     final e = widget.experiment;
     return LessonScaffold(
       subject: 'chemistry',
-      title: '查错 ${e.id}',
+      title: '查错：找出装置里的错误',
       report: ChemReportButton(targetId: '查错 ${e.id}'),
       onClose: () => Navigator.of(context).maybePop(),
       body: _showResult
