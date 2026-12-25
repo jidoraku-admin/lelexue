@@ -9,13 +9,14 @@ import 'package:shared/widgets/widgets.dart';
 const _src = '{"items": []}';
 
 void main() {
-  testWidgets('拼放题目加载后外框标题是「方块拼放」，不留「加载题目」', (t) async {
+  testWidgets('拼放题目加载后不留「加载题目」，也不再套第二层标题（MA-108）', (t) async {
     await t.pumpWidget(
       MaterialApp(home: TilePracticeLoader(loadSource: () async => _src)),
     );
     await t.pumpAndSettle();
     expect(find.textContaining('加载题目'), findsNothing);
-    expect(find.textContaining('方块拼放'), findsWidgets);
+    expect(find.textContaining('方块拼放'), findsNothing);
+    expect(find.byKey(const Key('tile-rest')), findsOneWidget);
   });
 
   final cases = <String, Widget>{
@@ -118,6 +119,8 @@ void main() {
     await t.tap(find.byKey(const Key('tile-pick-a')));
     await t.pump();
     await t.tap(find.byKey(const Key('tile-cell-0-0')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('tile-count-1')));
     await t.pump();
     await t.tap(find.byKey(const Key('tile-check')));
     await t.pump();

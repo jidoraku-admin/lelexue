@@ -1,3 +1,5 @@
+import 'package:lelexue_english/ui/en_tile.dart';
+
 import '../feedback_entry.dart';
 
 import 'dart:convert';
@@ -159,13 +161,15 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
                 '位置：${item.slots.map((s) => '${s.label}（${s.zh}）').join('　')}',
                 textAlign: TextAlign.center,
               ),
-              DragBuildView(
-                key: ValueKey('listen-place-${r.index}-${r.engine.hashCode}'),
-                engine: r.engine,
-                submitLabel: '检查',
-                undoLabel: '撤回',
-                clearLabel: '清空',
-                onSubmitted: _afterSubmit,
+              EnDragScope(
+                child: DragBuildView(
+                  key: ValueKey('listen-place-${r.index}-${r.engine.hashCode}'),
+                  engine: r.engine,
+                  submitLabel: '检查',
+                  undoLabel: '撤回',
+                  clearLabel: '清空',
+                  onSubmitted: _afterSubmit,
+                ),
               ),
               if (_message != null)
                 Padding(

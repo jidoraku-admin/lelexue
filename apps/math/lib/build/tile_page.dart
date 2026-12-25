@@ -30,6 +30,10 @@ class _TilePracticePageState extends State<TilePracticePage> {
   final GlobalKey _boardKey = GlobalKey();
   bool _checked = false;
 
+  /// MA-108：确认前先数出已摆的格数（只用课本内的数量关系：一块几格、合起来几格）。
+  int? _count;
+  bool _countWrong = false;
+
   /// 点选备用：先点手上的块，再点格子，块的左上角放到那一格（拖不动时也能玩）。
   String? _selected;
 
@@ -46,6 +50,8 @@ class _TilePracticePageState extends State<TilePracticePage> {
     final hit = _pieceAt(cell);
     setState(() {
       _checked = false;
+      _count = null;
+      _countWrong = false;
       if (hit != null) {
         _placed.remove(hit);
         _selected = null;
@@ -80,6 +86,8 @@ class _TilePracticePageState extends State<TilePracticePage> {
       for (final p in item.pieces)
         if (_placed[p.id] != null) ...p.at(_placed[p.id]!),
     };
+    final totalCells = [for (final p in item.pieces) p.cells.length]
+        .fold(0, (a, b) => a + b);
     final unplaced = [
       for (final p in item.pieces)
         if (!_placed.containsKey(p.id)) p,
@@ -101,35 +109,43 @@ class _TilePracticePageState extends State<TilePracticePage> {
               _placed[d.data.id] = anchor;
               _selected = null;
               _checked = false;
+              _count = null;
+              _countWrong = false;
             });
           },
-          builder: (context, _, _) => SizedBox(
-            key: _boardKey,
-            width: cols * cellSize,
-            height: rows * cellSize,
-            child: Stack(
-              key: const Key('tile-board'),
-              children: [
-                for (var r = 0; r < rows; r++)
-                  for (var c = 0; c < cols; c++)
-                    Positioned(
-                      left: c * cellSize,
-                      top: r * cellSize,
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: () => _tapCell((r, c)),
-                        child: Container(
-                          key: Key('tile-cell-$r-$c'),
-                          width: cellSize,
-                          height: cellSize,
-                          decoration: BoxDecoration(
-                            color: _cellColor((r, c), item, covered, result),
-                            border: Border.all(color: const Color(0xFFB0BEC5)),
+          // MA-108：棋盘过宽时整体缩小，保证所有列都在屏幕内。
+          builder: (context, _, _) => FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SizedBox(
+              key: _boardKey,
+              width: cols * cellSize,
+              height: rows * cellSize,
+              child: Stack(
+                key: const Key('tile-board'),
+                children: [
+                  for (var r = 0; r < rows; r++)
+                    for (var c = 0; c < cols; c++)
+                      Positioned(
+                        left: c * cellSize,
+                        top: r * cellSize,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () => _tapCell((r, c)),
+                          child: Container(
+                            key: Key('tile-cell-$r-$c'),
+                            width: cellSize,
+                            height: cellSize,
+                            decoration: BoxDecoration(
+                              color: _cellColor((r, c), item, covered, result),
+                              border: Border.all(
+                                color: const Color(0xFFB0BEC5),
+                              ),
+                            ),
                           ),
                         ),
                       ),
-                    ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -159,6 +175,25 @@ class _TilePracticePageState extends State<TilePracticePage> {
               ),
           ],
         ),
+        const SizedBox(height: 8),
+        const Text('先数一数：摆上去的方块一共几格？', key: Key('tile-count-ask')),
+        Wrap(
+          spacing: 6,
+          children: [
+            for (var n = 0; n <= totalCells; n++)
+              ChoiceChip(
+                key: Key('tile-count-$n'),
+                label: Text('$n'),
+                selected: _count == n,
+                onSelected: (_) => setState(() {
+                  _count = n;
+                  _countWrong = false;
+                }),
+              ),
+          ],
+        ),
+        if (_countWrong)
+          const Text('再数一数，一格一格点着数。', key: Key('tile-count-wrong')),
         if (_checked)
           Text(tileFeedback(result), key: const Key('tile-feedback')),
         Row(
@@ -169,12 +204,18 @@ class _TilePracticePageState extends State<TilePracticePage> {
               onPressed: () => setState(() {
                 _placed.clear();
                 _checked = false;
+                _count = null;
+                _countWrong = false;
               }),
               child: const Text('重新摆'),
             ),
             TextButton(
               key: const Key('tile-check'),
               onPressed: () {
+                if (_count != covered.length) {
+                  setState(() => _countWrong = true);
+                  return;
+                }
                 setState(() => _checked = true);
                 if (result.correct) {
                   widget.onDone?.call();
@@ -278,13 +319,10 @@ class TilePracticeLoader extends StatelessWidget {
             const Center(child: CircularProgressIndicator()),
           );
         }
-        return mathLoadFrame(
-          context,
-          TileSeriesPage(
-            items: parseTileItems(snap.data!),
-            onMasteryDrafts: onMasteryDrafts,
-          ),
-          title: '方块拼放',
+        // MA-108：外层练习外壳已有标题栏，这里不再套第二层。
+        return TileSeriesPage(
+          items: parseTileItems(snap.data!),
+          onMasteryDrafts: onMasteryDrafts,
         );
       },
     );

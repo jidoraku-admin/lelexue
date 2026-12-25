@@ -1,3 +1,5 @@
+import 'package:lelexue_english/ui/en_tile.dart';
+
 import '../feedback_entry.dart';
 
 import 'dart:convert';
@@ -165,13 +167,15 @@ class _ShopStallPageState extends State<ShopStallPage> {
                 '货架：${order.shelf.map((g) => '${g.label}（${g.zh}）').join('，')}',
                 textAlign: TextAlign.center,
               ),
-              DragBuildView(
-                key: ValueKey('shop-stall-${r.index}-${r.engine.hashCode}'),
-                engine: r.engine,
-                submitLabel: '检查',
-                undoLabel: '撤回',
-                clearLabel: '清空',
-                onSubmitted: _afterSubmit,
+              EnDragScope(
+                child: DragBuildView(
+                  key: ValueKey('shop-stall-${r.index}-${r.engine.hashCode}'),
+                  engine: r.engine,
+                  submitLabel: '检查',
+                  undoLabel: '撤回',
+                  clearLabel: '清空',
+                  onSubmitted: _afterSubmit,
+                ),
               ),
               if (_message != null)
                 Padding(
