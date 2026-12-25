@@ -1,0 +1,90 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/ui/explain_page.dart';
+import 'package:material_ui/material_ui.dart';
+
+// EN-T-412：成片清单（docs/data/english-film-manifest.json）数据测试与待片兜底组件测试。
+void main() {
+  final m =
+      jsonDecode(
+            File('../../docs/data/english-film-manifest.json').readAsStringSync(),
+          )
+          as Map<String, dynamic>;
+  final lessons = (m['lessons'] as List).cast<Map<String, dynamic>>();
+  final units = (m['storyFilms'] as List).cast<Map<String, dynamic>>();
+  final explain = jsonDecode(
+    File('assets/data/pep/explain_manifest.json').readAsStringSync(),
+  );
+  final explainIds = [
+    for (final l in explain['lessons'] as List) l['lessonId'] as String,
+  ];
+
+  void checkEntry(String where, Map<String, dynamic> e) {
+    final status = e['status'];
+    expect(['已定稿', '待片'], contains(status), reason: where);
+    if (status == '已定稿') {
+      final v = e['version'];
+      expect(v, isA<int>(), reason: '$where 版本号');
+      expect(e['workId'], isA<String>(), reason: '$where 作品号');
+      final file = e['fileName'] as String? ?? '';
+      expect(
+        file.contains('_v$v') || RegExp(r'[0-9a-f]{8,}').hasMatch(file),
+        isTrue,
+        reason: '$where 文件名须带版本或哈希',
+      );
+      expect(
+        (e['subtitleFile'] as String? ?? '').isNotEmpty,
+        isTrue,
+        reason: '$where 字幕',
+      );
+    } else {
+      for (final k in ['workId', 'version', 'fileName', 'subtitleFile']) {
+        expect(e[k], isNull, reason: '$where 待片不得填 $k');
+      }
+    }
+  }
+
+  test('清单逐课覆盖 18 课与 6 个单元，课号与讲解清单一致', () {
+    expect(lessons.map((e) => e['lessonId']).toList(), explainIds);
+    expect(lessons.length, 18);
+    expect(units.map((e) => e['unit']).toList(), [
+      for (var i = 1; i <= 6; i++) 'u$i',
+    ]);
+  });
+
+  test('每条清单项合规；输出已接入/待片课次', () {
+    final done = <String>[];
+    final pending = <String>[];
+    for (final l in lessons) {
+      final e = l['explain'] as Map<String, dynamic>;
+      checkEntry('${l['lessonId']} 讲解片', e);
+      (e['status'] == '已定稿' ? done : pending).add(l['lessonId'] as String);
+    }
+    for (final u in units) {
+      checkEntry('${u['unit']} 故事片', u['storyFilm'] as Map<String, dynamic>);
+    }
+    // ignore: avoid_print
+    print('已接入 ${done.length} 课：$done；待片 ${pending.length} 课：$pending');
+    expect(done.length + pending.length, 18);
+  });
+
+  // 待片课：讲解页出文字兜底，不出播放入口。
+  for (final key in [('Unit 1', 2), ('Unit 3', 1), ('Unit 6', 3)]) {
+    testWidgets('${key.$1} 第 ${key.$2} 课待片显示文字兜底', (t) async {
+      final id = explainLessonId(key.$1, key.$2)!;
+      final entry = lessons.firstWhere((e) => e['lessonId'] == id);
+      expect((entry['explain'] as Map)['status'], '待片');
+      final lesson = (await t.runAsync(
+        () => loadExplainLesson(key.$1, key.$2),
+      ))!;
+      t.view.physicalSize = const Size(390, 844);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(MaterialApp(home: ExplainPage(lesson: lesson)));
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('explainTextFallback')), findsOneWidget);
+    });
+  }
+}
