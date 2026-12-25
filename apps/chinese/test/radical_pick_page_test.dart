@@ -44,6 +44,38 @@ void main() {
     expect(find.text('已完成 0 / ${config.questions.length}'), findsOneWidget);
   });
 
+  testWidgets('字音字形辨认：题上给字义和词语提示，答错说明点的字读什么', (tester) async {
+    tester.view.physicalSize = const Size(900, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final data = loadData();
+    final first = data.cardStart;
+    final config = buildRadicalPickConfig(
+      data,
+      (_) {},
+      random: Random(3),
+      clues: {
+        for (final c in [data.cardStart, ...data.cardHand])
+          c.char: (meaning: '字义${c.char}', words: ['组${c.char}词']),
+      },
+    );
+    await tester.pumpWidget(MaterialApp(home: RadicalPickPage(config: config)));
+    final q = config.questions.first;
+    expect(find.byKey(const ValueKey('rp-clue')), findsOneWidget);
+    expect(find.textContaining('组（ ）词'), findsOneWidget);
+    expect(find.textContaining('意思：字义${q.answer.prompt}'), findsOneWidget);
+    final wrong = q.options.firstWhere((o) => o.id != q.answer.id);
+    await tester.tap(find.byKey(ValueKey('option-${wrong.id}')));
+    await tester.pump();
+    final text = tester.widget<Text>(
+      find.byKey(const ValueKey('explain-text')),
+    );
+    expect(text.data, contains('你点的「${wrong.prompt}」读'));
+    expect(text.data, contains('不读「${q.radical}」'));
+    expect(text.data, contains('读「${q.radical}」的字是「${q.answer.prompt}」'));
+    expect(first.char, isNotEmpty);
+  });
+
   test('偏旁选字：答错的题排到队尾，答对才算过', () {
     final config = buildRadicalPickConfig(
       loadData(),
