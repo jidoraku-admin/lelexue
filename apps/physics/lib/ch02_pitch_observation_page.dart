@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'ch02_pitch_observation.dart';
+import 'physics_settlement.dart';
 import 'feedback_entry.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'story/race_story.dart' show StorySegment;
@@ -45,6 +46,8 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
   Object? _error;
   int _index = 0;
   int _correct = 0;
+  final List<bool> _results = [];
+  final List<SettlementLearnedItem> _learned = [];
   PitchPrediction? _prediction;
   int _level = 0;
   final Set<int> _touchedLevels = {};
@@ -112,7 +115,15 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
     if (!_canCompare) return;
     setState(() {
       _compared = true;
-      if (s.isPredictionCorrect(_prediction!)) _correct++;
+      final ok = s.isPredictionCorrect(_prediction!);
+      if (ok) _correct++;
+      _results.add(ok);
+      _learned.add(
+        SettlementLearnedItem(
+          title: s.prompt,
+          explanation: s.conclusion(_prediction!, _ui),
+        ),
+      );
     });
   }
 
@@ -200,16 +211,35 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
   Widget _summary(List<PitchScenario> all) {
     final good = _correct * 5 >= all.length * 4;
     final tail = _t(good ? 'summaryGood' : 'summaryRetry');
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Text(
-          _t('summaryTemplate', {
-            'correct': _correct,
-            'total': all.length,
-            'tail': tail,
-          }),
-        ),
+    final line = _t('summaryTemplate', {
+      'correct': _correct,
+      'total': all.length,
+      'tail': tail,
+    });
+    if (widget.embedded) {
+      return Center(
+        child: Padding(padding: const EdgeInsets.all(16), child: Text(line)),
+      );
+    }
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: PhysicsSettlement(
+        key: const Key('ch2p-settlement'),
+        results: _results,
+        learned: _learned,
+        summaryLine: line,
+        onNext: () => Navigator.of(context).maybePop(),
+        onReplay: () => setState(() {
+          _index = 0;
+          _correct = 0;
+          _results.clear();
+          _learned.clear();
+          _prediction = null;
+          _compared = false;
+          _touchedLevels.clear();
+          _level = all.first.minLevel;
+        }),
+        onBackToLesson: () => Navigator.of(context).maybePop(),
       ),
     );
   }
