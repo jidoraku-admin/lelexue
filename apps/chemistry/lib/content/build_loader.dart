@@ -98,9 +98,11 @@ List<BuildQuestion> parseBuildQuestions(String raw) {
     final opt = m['options'] as Map<String, dynamic>;
     final extra = m['extra'] as Map<String, dynamic>;
     final slots = [
-      for (final s in opt['slots'] as List<dynamic>)
+      for (final (i, s) in (opt['slots'] as List<dynamic>).indexed)
         DragSlot(
           id: s['id'] as String,
+          // 空槽显示「第 N 处」，与试运行反馈里的槽名一致。
+          label: '第 ${i + 1} 处',
           acceptsKind: {
             for (final k in s['acceptsKind'] as List<dynamic>) k as String,
           },
