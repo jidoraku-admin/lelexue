@@ -165,21 +165,38 @@ class _MatchClearPageState extends State<MatchClearPage> {
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
-              for (var row = 0; row < r.rows; row++)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Row(
+              // 整盘棋用同一个字号：按最长的词算出一个都放得下的字号，长词不单独缩小（EN-T-477）。
+              LayoutBuilder(
+                builder: (context, c) {
+                  final font = _boardFont(r, c.maxWidth);
+                  return Column(
                     children: [
-                      for (var col = 0; col < r.cols; col++)
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 2),
-                            child: _cell(r, row * r.cols + col, hint),
+                      for (var row = 0; row < r.rows; row++)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Row(
+                            children: [
+                              for (var col = 0; col < r.cols; col++)
+                                Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 2,
+                                    ),
+                                    child: _cell(
+                                      r,
+                                      row * r.cols + col,
+                                      hint,
+                                      font,
+                                    ),
+                                  ),
+                                ),
+                            ],
                           ),
                         ),
                     ],
-                  ),
-                ),
+                  );
+                },
+              ),
               if (_notice != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
@@ -196,7 +213,28 @@ class _MatchClearPageState extends State<MatchClearPage> {
     );
   }
 
-  Widget _cell(MatchClearRound r, int i, int? hint) {
+  /// 棋盘统一字号：每格宽度扣去内外边距后，按最宽的牌面算缩放，最大 16、最小 10。
+  double _boardFont(MatchClearRound r, double width) {
+    final cellW = width / r.cols - 4 - 6;
+    var scale = 1.0;
+    for (final card in r.board) {
+      final tp = TextPainter(
+        text: TextSpan(
+          text: card.label,
+          style: enTileStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        ),
+        textDirection: TextDirection.ltr,
+        maxLines: 1,
+      )..layout();
+      if (tp.width > cellW) {
+        scale = scale < cellW / tp.width ? scale : cellW / tp.width;
+      }
+      tp.dispose();
+    }
+    return (16 * scale).clamp(10.0, 16.0);
+  }
+
+  Widget _cell(MatchClearRound r, int i, int? hint, double font) {
     if (r.cleared.contains(i)) return const SizedBox(height: 56);
     final card = r.board[i];
     final selected = r.selected == i;
@@ -231,7 +269,10 @@ class _MatchClearPageState extends State<MatchClearPage> {
                   textAlign: TextAlign.center,
                   maxLines: 1,
                   softWrap: false,
-                  style: enTileStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                  style: enTileStyle(
+                    fontSize: font,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),

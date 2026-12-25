@@ -196,17 +196,24 @@ class _TripleClearPageState extends State<TripleClearPage> {
     final first = r.tray.isEmpty && r.clearedGroups == 0 && p == 0;
     return Column(
       children: [
-        SizedBox(
-          height: 72,
-          child: FingerHint(
-            show: hint == top || first,
-            child: _face(
-              r.cards[top],
-              key: ValueKey('triple-clear-card-$top'),
-              hinted: hint == top,
-              onTap: () => _pick(top),
-            ),
-          ),
+        // 牌固定成不大于 72 的正方形，窄格里也不会被压成细长条。
+        LayoutBuilder(
+          builder: (context, c) {
+            final side = c.maxWidth < 72 ? c.maxWidth : 72.0;
+            return SizedBox(
+              width: side,
+              height: side,
+              child: FingerHint(
+                show: hint == top || first,
+                child: _face(
+                  r.cards[top],
+                  key: ValueKey('triple-clear-card-$top'),
+                  hinted: hint == top,
+                  onTap: () => _pick(top),
+                ),
+              ),
+            );
+          },
         ),
         Text(
           '${pile.length} 张',
@@ -223,16 +230,18 @@ class _TripleClearPageState extends State<TripleClearPage> {
     bool hinted = false,
   }) {
     final Widget content = switch (c.kind) {
-      TripleKind.word => Text(
-        c.label,
-        textAlign: TextAlign.center,
-        overflow: TextOverflow.ellipsis,
-        maxLines: 2,
-        style: TextStyle(
-          fontFamily: LxTheme.fontFamily,
-          color: Color(0xFF1A1A1A),
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
+      TripleKind.word => FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          c.label,
+          textAlign: TextAlign.center,
+          maxLines: 1,
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            color: Color(0xFF1A1A1A),
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
       TripleKind.picture => wordPicture(c.label, size: 36),
@@ -241,6 +250,10 @@ class _TripleClearPageState extends State<TripleClearPage> {
     return OutlinedButton(
       key: key,
       style: OutlinedButton.styleFrom(
+        // 方形圆角卡片：窄格里默认的胶囊形会把牌面压成细长椭圆、裁掉图和字（EN-T-477）。
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        minimumSize: Size.zero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         padding: const EdgeInsets.all(2),
         backgroundColor: Colors.white,
         foregroundColor: const Color(0xFF1A1A1A),
@@ -250,7 +263,8 @@ class _TripleClearPageState extends State<TripleClearPage> {
         ),
       ),
       onPressed: onTap,
-      child: content,
+      // 撑满外面给的方块：提示高亮时外层是宽松约束，不撑满牌会缩成小块。
+      child: SizedBox.expand(child: Center(child: content)),
     );
   }
 }

@@ -46,7 +46,7 @@ class WordShadowView extends StatefulWidget {
 }
 
 class _WordShadowViewState extends State<WordShadowView> {
-  static const int _perRow = 6;
+  static const int _maxOneRow = 12;
   static const double _slotH = 56;
   static const double _tileSize = 52;
 
@@ -176,7 +176,7 @@ class _WordShadowViewState extends State<WordShadowView> {
             key: const ValueKey('word-drag-icon'),
             width: 96,
             height: 96,
-            child: _solved ? _picture(item) : _placeholder(),
+            child: _picture(item),
           ),
         ),
         const SizedBox(height: 8),
@@ -247,16 +247,6 @@ class _WordShadowViewState extends State<WordShadowView> {
     ),
   );
 
-  Widget _placeholder() => DecoratedBox(
-    decoration: BoxDecoration(
-      color: const Color(0xFFF3F3F3),
-      borderRadius: BorderRadius.circular(16),
-    ),
-    child: const Center(
-      child: Icon(Icons.help_outline, size: 48, color: Color(0xFF9E9E9E)),
-    ),
-  );
-
   Widget _picture(WordDragItem item) {
     final asset = widget.card?.imageAsset ?? '';
     if (asset.isNotEmpty) {
@@ -291,8 +281,11 @@ class _WordShadowViewState extends State<WordShadowView> {
     final n = _parts.length;
     return LayoutBuilder(
       builder: (context, c) {
-        final w = ((c.maxWidth / _perRow) - 8).clamp(30.0, 56.0);
-        final rows = (n + _perRow - 1) ~/ _perRow;
+        // 长词不折行：十二个字母以内一行排完，字槽按宽度收窄、字号跟着缩（EN-T-477）。
+        final perRow = n <= _maxOneRow ? n : (n + 1) ~/ 2;
+        final w = ((c.maxWidth / perRow) - 4).clamp(22.0, 56.0);
+        final rows = (n + perRow - 1) ~/ perRow;
+        final font = w < 34 ? 18.0 : 22.0;
         return DragTarget<int>(
           key: const ValueKey('word-drag-target'),
           onWillAcceptWithDetails: (_) => !_solved,
@@ -310,15 +303,15 @@ class _WordShadowViewState extends State<WordShadowView> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           for (
-                            var i = r * _perRow;
-                            i < n && i < (r + 1) * _perRow;
+                            var i = r * perRow;
+                            i < n && i < (r + 1) * perRow;
                             i++
                           )
                             Padding(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 4,
+                                horizontal: 2,
                               ),
-                              child: _slot(i, w),
+                              child: _slot(i, w, font),
                             ),
                         ],
                       ),
@@ -352,7 +345,7 @@ class _WordShadowViewState extends State<WordShadowView> {
     _tryPlace(best, d.data);
   }
 
-  Widget _slot(int i, double w) {
+  Widget _slot(int i, double w, double font) {
     final placed = _slotPart[i];
     final flash = _flashSlot == i;
     Color bg = const Color(0xFFF3F3F3);
@@ -377,7 +370,7 @@ class _WordShadowViewState extends State<WordShadowView> {
               _parts[placed],
               key: ValueKey('slot-s$i'),
               style: enTileStyle(
-                fontSize: 22,
+                fontSize: font,
                 color: _solved
                     ? const Color(0xFF2E7D32)
                     : const Color(0xFF1A1A1A),
@@ -388,7 +381,10 @@ class _WordShadowViewState extends State<WordShadowView> {
               // 影子：半透明的目标字母。
               _parts[i],
               key: ValueKey('shadow-s$i'),
-              style: enTileStyle(fontSize: 22, color: const Color(0x33000000)),
+              style: enTileStyle(
+                fontSize: font,
+                color: const Color(0x33000000),
+              ),
             ),
     );
   }
@@ -399,12 +395,15 @@ class _WordShadowViewState extends State<WordShadowView> {
       elevation: face ? 4 : 0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          minWidth: _tileSize,
+        constraints: BoxConstraints(
+          minWidth: _parts.length > 8 ? 38 : _tileSize,
           minHeight: _tileSize,
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          padding: EdgeInsets.symmetric(
+            horizontal: _parts.length > 8 ? 8 : 14,
+            vertical: 8,
+          ),
           child: Center(
             widthFactor: 1,
             heightFactor: 1,
@@ -433,7 +432,7 @@ class _WordShadowViewState extends State<WordShadowView> {
           const Offset(_tileSize / 2, _tileSize / 2),
       onDragStarted: () => widget.speech.speak(_parts[k]),
       feedback: SizedBox(
-        width: _tileSize + 12,
+        width: (_parts.length > 8 ? 38 : _tileSize) + 12,
         height: _tileSize,
         child: _chip(k, face: true),
       ),
