@@ -102,7 +102,7 @@ class _VariableDialPageState extends State<VariableDialPage> {
     final e = widget.experiment;
     return LessonScaffold(
       subject: 'chemistry',
-      title: '控制变量 ${e.id}',
+      title: '控制变量：只改一个因素',
       report: ChemReportButton(targetId: '控制变量 ${e.id}'),
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(

@@ -30,13 +30,13 @@
     },
     {
      "id": "u1-p3",
-     "title": "好朋友的小事",
-     "zh": "我微笑。我倾听。我帮忙。我分享。",
+     "title": "分享",
+     "zh": "糟糕！没关系。我们可以分享。谢谢你。",
      "chunks": [
-      "I smile.",
-      "I listen.",
-      "I help.",
-      "I share."
+      "Oh no!",
+      "It's OK.",
+      "We can share.",
+      "Thank you."
      ]
     }
    ]

@@ -111,8 +111,13 @@ void _checkUnit(String volumeDir, int n) {
       (raw['stepC_falling'] as Map)['targets'] as List,
       (raw['stepC_falling'] as Map)['distractors'] as List,
     ];
+    // 课本识字加油站、园地教到的字（P56 口字旁的叼、啃、含），不在识字表和写字表里。
+    const taughtOutsideTables = {
+      '叼', '啃', '含', '螺', '螃', '蟹', '鲤', '鲫', '鲨', '睁', '眨', '瞪', '瞅', //
+    };
     for (final g in groups) {
       for (final m in g.cast<Map<String, dynamic>>()) {
+        if (taughtOutsideTables.contains(m['char'])) continue;
         expect(
           lessonChars[m['lesson']],
           contains(m['char']),

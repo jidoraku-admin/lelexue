@@ -203,7 +203,15 @@ DragBuildConfig buildRefractionConfig(
     layout: BuildLayout.free,
     slots: [
       for (final s in b.slots)
-        DragSlot(id: s.id, acceptsKind: {s.id}, x: s.x, y: s.y, w: 110, h: 56),
+        DragSlot(
+          id: s.id,
+          acceptsKind: {s.id},
+          x: s.x,
+          y: s.y,
+          w: 140,
+          h: 64,
+          label: s.label,
+        ),
     ],
     parts: [
       for (final p in b.parts)
