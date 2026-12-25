@@ -30,7 +30,7 @@ void main() {
   final items = parsePairingItems(File(_path).readAsStringSync());
 
   testWidgets('主食×饮料：点三下长三根枝（碗和杯，树干分枝）', (t) async {
-    final item = items.firstWhere((e) => e.theme == PairingTheme.meal);
+    final item = items.firstWhere((e) => e.id == 'math.g3.v1.u07.p003');
     await _pump(t, item);
     await _tap(t, 'pairing-top-0');
     await _tap(t, 'pairing-bottom-0');

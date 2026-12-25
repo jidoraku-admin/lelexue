@@ -215,6 +215,7 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
     final item = _item;
     final cfg = placeValueConfigFor(item);
     return MathPinnedActions(
+      horizontal: cfg.places >= 4 ? 12 : 24,
       content: Column(
         children: [
           Text(
@@ -297,8 +298,9 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
       onWillAcceptWithDetails: (d) => d.data == p && canGroup,
       onAcceptWithDetails: (d) => _addGroup(p),
       builder: (context, candidate, rejected) => Padding(
-        padding: const EdgeInsets.all(4),
+        padding: const EdgeInsets.all(2),
         child: LxCard(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
           outlineColor: candidate.isNotEmpty ? LxColors.brandAccent : null,
           child: Column(
             children: [
