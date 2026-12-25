@@ -143,9 +143,11 @@ class _Ch03BoilingObservationPageState
           ),
           const SizedBox(height: 4),
           Text(
-            obs.isPredictionCorrect(_prediction!)
-                ? obs.text('feedbackRight')
-                : obs.text('feedbackWrong'),
+            !_compared
+                ? obs.text('predictionNoted')
+                : (obs.isPredictionCorrect(_prediction!)
+                      ? obs.text('feedbackRight')
+                      : obs.text('feedbackWrong')),
           ),
           const SizedBox(height: 24),
           Text(

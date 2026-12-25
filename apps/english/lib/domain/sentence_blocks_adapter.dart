@@ -34,3 +34,23 @@ List<SentenceBlocksItem> sentenceBlocksItemsFromUnitJson(
 /// 按空白切词块（标点跟在词后）。
 List<String> splitSentence(String sentence) =>
     sentence.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+
+/// 重点句型（EN-T-453）逐条深链：取单元数据里与句型相符的句子做积木。
+/// 句型里的「___」可换成任意词；忽略大小写；没有相符句子返回空表。
+List<SentenceBlocksItem> sentenceBlocksItemsForPattern(
+  Map<String, dynamic> unitJson,
+  String pattern, {
+  int seed = 0,
+}) {
+  final body = pattern.trim().split('___').map(RegExp.escape).join('.+');
+  final re = RegExp('^$body\$', caseSensitive: false);
+  final all = sentenceBlocksItemsFromUnitJson(
+    unitJson,
+    seed: seed,
+    count: 1000,
+  );
+  return [
+    for (final i in all)
+      if (re.hasMatch(i.sentence.trim())) i,
+  ];
+}

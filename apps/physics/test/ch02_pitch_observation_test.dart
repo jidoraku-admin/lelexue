@@ -194,8 +194,7 @@ void main() {
       );
       await tester.tap(find.byKey(const Key('pitch-predict-lower')));
       await tester.pump();
-      expect(find.textContaining('别急'), findsOneWidget);
-      expect(find.textContaining('想一想'), findsOneWidget);
+      expect(find.textContaining('预测已记下'), findsOneWidget);
       expect(find.byKey(const Key('pitch-slider')), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('pitch-predict-higher')));

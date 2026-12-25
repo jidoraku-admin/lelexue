@@ -528,10 +528,10 @@
      "text": "help 帮忙"
     },
     {
-     "text": "bus 公共汽车"
+     "text": "arm 手臂"
     },
     {
-     "text": "red 红色"
+     "text": "mouth 嘴"
     }
    ],
    "answer": {
@@ -1184,7 +1184,7 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "text": "做 Point to your ear.（指耳朵）这个动作时，要说哪个词？"
+    "text": "按课本 Listen and do，做 Point to your ear.（指耳朵）这个动作时，要说哪个词？"
    },
    "options": [
     {
@@ -1223,7 +1223,7 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "text": "做 Point to your mouth.（指嘴巴）这个动作时，要说哪个词？"
+    "text": "按课本 Listen and do，做 Point to your mouth.（指嘴巴）这个动作时，要说哪个词？"
    },
    "options": [
     {
@@ -1262,7 +1262,7 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "text": "做 Look into my eyes.（看着我的眼睛）这个动作时，要说哪个词？"
+    "text": "按课本 Listen and do，做 Look into my eyes.（看着我的眼睛）这个动作时，要说哪个词？"
    },
    "options": [
     {
@@ -1301,14 +1301,14 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "text": "做 Wave your arm.（挥挥手臂）这个动作时，要说哪个词？"
+    "text": "按课本 Listen and do，做 Wave your arm.（挥挥手臂）这个动作时，要说哪个词？"
    },
    "options": [
     {
      "text": "Bye!"
     },
     {
-     "text": "Hello!"
+     "text": "Listen!"
     },
     {
      "text": "Smile!"
