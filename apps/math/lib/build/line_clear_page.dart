@@ -321,41 +321,55 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
       );
     }
     final item = widget.items[_index];
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        children: [
-          Text(
+    // MA-112：「下一关」固定在底部（占位不变），出现时页面不位移。
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: Text(
             '第 ${_index + 1} / ${widget.items.length} 关',
             key: const Key('lc-progress'),
           ),
-          if (_solved)
-            ElevatedButton(
-              key: const Key('lc-next'),
-              onPressed: () => setState(() {
-                _index++;
-                _missed = false;
-                _solved = false;
-              }),
-              child: Text(_index + 1 >= widget.items.length ? '完成' : '下一关'),
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+            child: LineClearPage(
+              key: ValueKey(item.id),
+              item: item,
+              onMiss: () => _missed = true,
+              onDone: () {
+                if (_solved) return;
+                _solved = true;
+                _roundTotal++;
+                if (!_missed) _roundCorrect++;
+                _tracker.record(item.knowledgePointId, !_missed);
+                final drafts = _tracker.takeNewDrafts();
+                if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
+                setState(() {});
+              },
             ),
-          LineClearPage(
-            key: ValueKey(item.id),
-            item: item,
-            onMiss: () => _missed = true,
-            onDone: () {
-              if (_solved) return;
-              _solved = true;
-              _roundTotal++;
-              if (!_missed) _roundCorrect++;
-              _tracker.record(item.knowledgePointId, !_missed);
-              final drafts = _tracker.takeNewDrafts();
-              if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
-              setState(() {});
-            },
           ),
-        ],
-      ),
+        ),
+        SizedBox(
+          height: 64,
+          child: _solved
+              ? Center(
+                  child: ElevatedButton(
+                    key: const Key('lc-next'),
+                    onPressed: () => setState(() {
+                      _index++;
+                      _missed = false;
+                      _solved = false;
+                    }),
+                    child: Text(
+                      _index + 1 >= widget.items.length ? '完成' : '下一关',
+                    ),
+                  ),
+                )
+              : null,
+        ),
+      ],
     );
   }
 }
