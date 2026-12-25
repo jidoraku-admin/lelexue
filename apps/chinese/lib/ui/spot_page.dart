@@ -190,7 +190,7 @@ class _SpotPageState extends State<SpotPage> {
               Wrap(
                 spacing: 12,
                 children: [
-                  for (final o in e.options)
+                  for (final o in _s.shuffledOptions(e))
                     SizedBox(
                       width: 96,
                       child: ChoiceTile(

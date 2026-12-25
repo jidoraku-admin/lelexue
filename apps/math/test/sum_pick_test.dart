@@ -32,11 +32,11 @@ void main() {
     }
   });
 
-  test('第 2 单元凑数框选覆盖先乘后加与括号，共 10 关', () {
+  test('第 2 单元凑数框选覆盖先乘后加与括号，共 5 关（X4：删去凑十类 sp001–005）', () {
     final items = _load(_files.first);
-    expect(items.length, 10);
+    expect(items.length, 5);
     final kps = items.map((i) => i.knowledgePointId).toSet();
-    for (final k in ['k001', 'k002', 'k003', 'k004']) {
+    for (final k in ['k002', 'k003', 'k004']) {
       expect(kps.any((x) => x.endsWith(k)), isTrue, reason: k);
     }
   });
