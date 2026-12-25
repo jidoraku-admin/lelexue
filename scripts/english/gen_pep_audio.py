@@ -37,7 +37,7 @@ def is_english(text: str) -> bool:
 
 def collect() -> dict:
     words, sentences = set(), set()
-    for path in sorted((ASSETS / "data" / "pep").glob("unit*.json")):
+    for path in sorted((ASSETS / "data" / "pep").glob("unit[0-9].json")):
         unit = json.loads(path.read_text(encoding="utf-8"))
         words.update(w["en"].strip() for w in unit["words"] if is_english(w["en"].strip()))
         for s in unit["sentences"]:
@@ -50,6 +50,11 @@ def collect() -> dict:
                 t = o.get("text", "").strip() if isinstance(o, dict) else str(o).strip()
                 if is_english(t):
                     sentences.add(t)
+    extra = ASSETS / "data" / "pep" / "audio_extra.json"
+    if extra.exists():
+        for t in json.loads(extra.read_text(encoding="utf-8")).get("sentences", []):
+            if is_english(t.strip()):
+                sentences.add(t.strip())
     return {"words": sorted(words), "sentences": sorted(sentences - words)}
 
 
@@ -79,8 +84,12 @@ def main():
     (audio / "slow").mkdir(parents=True, exist_ok=True)
     idx_path = audio / "audio_index.json"
     index = json.loads(idx_path.read_text(encoding="utf-8"))
+    made = 0
     for text in texts:
         name = slug(text) + ".wav"
+        if text in index and (audio / name).exists() and ("slow|" + text) in index:
+            continue  # 已有正常与慢速音频的不重录，新增句子才生成
+        made += 1
         with wave.open(str(audio / name), "wb") as w:
             voice.synthesize_wav(text, w)
         sr, x = read(str(audio / name))
@@ -94,7 +103,7 @@ def main():
         index["slow|" + text] = "slow/" + name
     idx_path.write_text(json.dumps(dict(sorted(index.items())), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     save(True)
-    print(f"生成 {len(texts)} 条（正常与慢速）")
+    print(f"生成 {made} 条（正常与慢速），清单共 {len(texts)} 条")
 
 
 if __name__ == "__main__":
