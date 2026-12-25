@@ -27,6 +27,7 @@
 | analytics_event | data-platform | V3 | 事件类型、单元、白名单属性、用户编号（目前仅英语） | 学习分析 | 是 | LELEXUE_RETENTION_ANALYTICS_EVENT_DAYS |
 | progress_snapshot | data-platform | V6 | 学习进度快照（换设备恢复） | 进度取回 | 是 | LELEXUE_RETENTION_PROGRESS_SNAPSHOT_DAYS |
 | referral_reward | data-platform | V5 | 推荐奖励记录 | 推荐奖励 | 是 | LELEXUE_RETENTION_REFERRAL_REWARD_DAYS |
+| account_deletion_audit | data-platform | V7 | 删除时间、操作者、目标用户编号、删除行数（D-32，不记内容） | 删除留痕 | 是 | LELEXUE_RETENTION_ACCOUNT_DELETION_AUDIT_DAYS（删除后是否保留【待律师定】） |
 <!-- /inventory:tables -->
 
 ## 2. 本地存储键（设备上，`shared_preferences` 或系统安全存储）
