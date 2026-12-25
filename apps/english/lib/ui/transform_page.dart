@@ -5,6 +5,7 @@ import '../domain/judge_choose.dart' show ChooseJudgement;
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
 import '../domain/judge_transform.dart';
 import '../domain/transform_question.dart';
+import 'english_settlement.dart';
 import 'feedback_button.dart';
 import 'transform_card.dart';
 
@@ -67,12 +68,21 @@ class _TransformPageState extends State<TransformPage> {
       return const Center(child: Text('暂无句型转换题'));
     }
     if (_current >= widget.questions.length) {
-      return SettlementPanel(
+      return EnglishSettlement(
         key: const Key('tfp-done'),
         firstTryCorrect: _score,
         total: widget.questions.length,
-        nextLabel: '返回',
-        onNext: () => Navigator.of(context).maybePop(),
+        learned: [
+          for (final q in widget.questions)
+            if (q.explanation.isNotEmpty)
+              SettlementLearnedItem(title: q.stem, explanation: q.explanation),
+        ],
+        onReplay: () => setState(() {
+          _current = 0;
+          _score = 0;
+          _verdict = null;
+        }),
+        onBack: () => Navigator.of(context).maybePop(),
       );
     }
     final q = widget.questions[_current];

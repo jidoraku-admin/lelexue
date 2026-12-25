@@ -5,6 +5,7 @@ import '../domain/dialogue_question.dart';
 import '../domain/judge_complete_dialogue.dart';
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
 import 'dialogue_card.dart';
+import 'english_settlement.dart';
 import 'feedback_button.dart';
 
 /// 补全对话页面（WBS 9.5，英语-39）：把题目数据、界面组件与判题连起来。
@@ -57,12 +58,24 @@ class _DialoguePageState extends State<DialoguePage> {
       return const Center(child: Text('暂无补全对话题'));
     }
     if (_current >= widget.questions.length) {
-      return SettlementPanel(
+      return EnglishSettlement(
         key: const Key('dlp-done'),
         firstTryCorrect: _score,
         total: widget.questions.length,
-        nextLabel: '返回',
-        onNext: () => Navigator.of(context).maybePop(),
+        learned: [
+          for (final q in widget.questions)
+            if (q.explanation.isNotEmpty)
+              SettlementLearnedItem(
+                title: q.lineBefore,
+                explanation: q.explanation,
+              ),
+        ],
+        onReplay: () => setState(() {
+          _current = 0;
+          _score = 0;
+          _verdict = null;
+        }),
+        onBack: () => Navigator.of(context).maybePop(),
       );
     }
     final q = widget.questions[_current];
