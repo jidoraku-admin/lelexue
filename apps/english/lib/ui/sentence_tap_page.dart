@@ -218,7 +218,23 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
                   runSpacing: 10,
                   children: [
                     for (var i = 0; i < r.cards.length; i++)
-                      if (!r.used[i])
+                      if (r.used[i])
+                        // 已点掉的词卡原位留空：其余词卡不挪位，不会点错成别的词。
+                        Opacity(
+                          opacity: 0,
+                          child: IgnorePointer(
+                            child: _DropCard(
+                              key: ValueKey('sentence-tap-gap-${r.index}-$i'),
+                              word: r.cards[i],
+                              delay: 0,
+                              glow: false,
+                              finger: false,
+                              shake: false,
+                              onTap: () {},
+                            ),
+                          ),
+                        )
+                      else
                         _DropCard(
                           key: ValueKey('sentence-tap-card-${r.index}-$i'),
                           word: r.cards[i],

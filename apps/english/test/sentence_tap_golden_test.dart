@@ -46,6 +46,7 @@ void main() {
         await tester.pump(const Duration(seconds: 2));
         await tester.tap(find
             .descendant(of: find.byType(Wrap), matching: find.text(w))
+            .hitTestable()
             .first);
         await tester.pump();
       }

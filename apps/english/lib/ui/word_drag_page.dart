@@ -1,4 +1,4 @@
-import 'package:lelexue_english/ui/en_tile.dart';
+import 'en_word_drag_view.dart';
 
 import '../feedback_entry.dart';
 
@@ -164,17 +164,13 @@ class _WordDragPageState extends State<WordDragPage> {
                   height: 340,
                   child: SingleChildScrollView(
                     reverse: true,
-                    child: EnDragScope(
-                      child: DragBuildView(
-                        key: ValueKey(
-                          'word-drag-${r.index}-${r.engine.hashCode}',
-                        ),
-                        engine: r.engine,
-                        submitLabel: '检查',
-                        undoLabel: '撤回',
-                        clearLabel: '清空',
-                        onSubmitted: _afterSubmit,
-                      ),
+                    child: EnWordDragView(
+                      key: ValueKey('word-drag-${r.index}-${r.engine.hashCode}'),
+                      engine: r.engine,
+                      submitLabel: '检查',
+                      undoLabel: '撤回',
+                      clearLabel: '清空',
+                      onSubmitted: _afterSubmit,
                     ),
                   ),
                 ),
