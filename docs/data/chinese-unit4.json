@@ -961,17 +961,6 @@
         "answerIndex": 2
       },
       {
-        "id": "sfx30",
-        "lesson": 11,
-        "sentence": "选出正确的字：盘子里的苹果只剩下很___了。",
-        "options": [
-          "少",
-          "小",
-          "沙"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "sfx31",
         "lesson": 11,
         "sentence": "选出正确的字：这个月的零花钱只剩下很___了。",
@@ -1423,17 +1412,6 @@
         "answerIndex": 0
       },
       {
-        "id": "sfw23",
-        "lesson": 11,
-        "sentence": "地上的小鸟受了伤，样子很___。",
-        "options": [
-          "条件",
-          "可怜",
-          "最好"
-        ],
-        "answerIndex": 1
-      },
-      {
         "id": "sfw24",
         "lesson": 11,
         "sentence": "我们要相信___，不要迷信。",
@@ -1476,17 +1454,6 @@
           "知觉"
         ],
         "answerIndex": 0
-      },
-      {
-        "id": "sfw28",
-        "lesson": 12,
-        "sentence": "妈妈在门外喊我，我连忙___了一声。",
-        "options": [
-          "旅行",
-          "答应",
-          "消化"
-        ],
-        "answerIndex": 1
       },
       {
         "id": "sfw29",
@@ -1848,17 +1815,6 @@
           "乏力",
           "主旨",
           "介绍"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "sfw70",
-        "lesson": 12,
-        "sentence": "小明被急流卷走了，岸上的同学着急地大喊：“___！”",
-        "options": [
-          "救命",
-          "食物",
-          "做梦"
         ],
         "answerIndex": 0
       },
