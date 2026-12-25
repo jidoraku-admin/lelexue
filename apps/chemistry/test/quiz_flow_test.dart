@@ -27,7 +27,7 @@ void main() {
     }
 
     expect(
-      find.textContaining('本轮答对 ${e1Questions.length} / ${e1Questions.length}'),
+      find.textContaining('一次答对 ${e1Questions.length} / ${e1Questions.length}'),
       findsOneWidget,
     );
     final drafts = scoring.drainPendingMastery();
@@ -74,7 +74,7 @@ void main() {
       await tester.pump();
     }
     final n = e1Questions.length;
-    expect(find.textContaining('本轮答对 ${n - 1} / $n'), findsOneWidget);
+    expect(find.textContaining('一次答对 ${n - 1} / $n'), findsOneWidget);
     expect(find.byType(Mascot), findsWidgets);
     expect(find.byIcon(Icons.star_rounded), findsWidgets);
     expect(find.text('回到课程'), findsOneWidget);
