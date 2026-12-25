@@ -95,7 +95,7 @@ void main() {
       expect(find.byKey(const Key('boil-next')), findsNothing);
       await tester.tap(find.byKey(const Key('boil-predict-rising')));
       await tester.pump();
-      expect(find.textContaining('别急'), findsOneWidget);
+      expect(find.textContaining('预测已记下'), findsOneWidget);
       await tester.tap(find.byKey(const Key('boil-predict-constant')));
       await tester.pump();
       expect(find.text('你的预测：继续升高。'), findsOneWidget);

@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'dart:convert';
+
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
+import '../domain/sentence_blocks_adapter.dart';
 import '../domain/unit_sentences.dart';
 import 'sentence_blocks_page.dart';
 
@@ -27,6 +30,21 @@ class _UnitSentencesPageState extends State<UnitSentencesPage> {
   late final Future<List<String>> _future = englishBundle
       .loadString('assets/data/pep/unit_sentences.json')
       .then((raw) => parseUnitSentences(raw, widget.unitCode));
+
+  Map<String, dynamic>? _unit;
+
+  @override
+  void initState() {
+    super.initState();
+    englishBundle.loadString(widget.assetPath).then((raw) {
+      if (!mounted) return;
+      setState(() => _unit = jsonDecode(raw) as Map<String, dynamic>);
+    }, onError: (_) {});
+  }
+
+  bool _canPractice(String pattern) =>
+      _unit != null &&
+      sentenceBlocksItemsForPattern(_unit!, pattern).isNotEmpty;
 
   @override
   void dispose() {
@@ -98,6 +116,23 @@ class _UnitSentencesPageState extends State<UnitSentencesPage> {
                                 ),
                               ),
                             ),
+                            if (_canPractice(items[i])) ...[
+                              LxButton.secondary(
+                                key: ValueKey<String>('sentence-blocks-$i'),
+                                label: '拼一拼',
+                                expand: false,
+                                onPressed: () =>
+                                    Navigator.of(context).push<void>(
+                                      MaterialPageRoute(
+                                        builder: (_) => SentenceBlocksPage(
+                                          assetPath: widget.assetPath,
+                                          pattern: items[i],
+                                        ),
+                                      ),
+                                    ),
+                              ),
+                              const SizedBox(width: 8),
+                            ],
                             LxButton.secondary(
                               key: ValueKey<String>('sentence-slow-$i'),
                               label: '慢读',

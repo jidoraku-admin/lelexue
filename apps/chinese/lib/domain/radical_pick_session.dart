@@ -14,6 +14,7 @@ class RadicalQuestion {
     required this.options,
     required this.answer,
     this.sound = false,
+    this.clue,
   });
 
   /// 题干：偏旁（例如「扌」）；[sound] 为 true 时是拼音（例如「zhāo」）。
@@ -27,6 +28,9 @@ class RadicalQuestion {
 
   /// 正确答案，必须是 [options] 之一。
   final GameItem answer;
+
+  /// 答案字的字义或本课词语提示（例如「吞（ ）：把东西咽下去」）；没有数据时为空。
+  final String? clue;
 }
 
 /// 一次偏旁选字的配置。

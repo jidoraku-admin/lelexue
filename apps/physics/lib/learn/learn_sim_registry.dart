@@ -14,6 +14,7 @@ import '../ch04_mirror_image_observation.dart';
 import '../ch04_mirror_image_observation_page.dart';
 import '../ch04_reflection_observation.dart';
 import '../ch04_refraction_observation.dart';
+import 'learn_sim_ch01.dart';
 import 'learn_sim_refraction.dart';
 import 'learn_sim_lens.dart';
 import 'learn_sim_density.dart';
@@ -39,6 +40,9 @@ import '../core/physics_assets.dart';
 
 const Set<String> kLearnSimPageKinds = {
   'ch01_observation',
+  'ch01_ruler',
+  'ch01_frame',
+  'ch01_speed_compare',
   'ch02_pitch',
   'ch02_vibration',
   'ch02_workshop',
@@ -72,6 +76,9 @@ const Set<String> kLearnSimPageKinds = {
 /// 已有只读嵌入实现的 pageKind；其余登记项必须标 placeholder，随实现递减。
 const Set<String> kLearnSimImplemented = {
   'ch01_observation',
+  'ch01_ruler',
+  'ch01_frame',
+  'ch01_speed_compare',
   'ch02_pitch',
   'ch02_vibration',
   'ch02_echo',
@@ -225,7 +232,13 @@ class _LearnSimLoader extends StatelessWidget {
         }
         return KeyedSubtree(
           key: Key('learn-sim-$simId'),
-          child: e.pageKind == 'ch02_pitch'
+          child: e.pageKind == 'ch01_ruler'
+              ? LearnRulerSim(hint: reg.texts[e.hintKey] ?? '')
+              : e.pageKind == 'ch01_frame'
+              ? LearnFrameSim(hint: reg.texts[e.hintKey] ?? '')
+              : e.pageKind == 'ch01_speed_compare'
+              ? LearnSpeedCompareSim(hint: reg.texts[e.hintKey] ?? '')
+              : e.pageKind == 'ch02_pitch'
               ? const Ch02PitchObservationPage(embedded: true)
               : e.pageKind == 'ch03_boiling'
               ? const Ch03BoilingObservationPage(embedded: true)

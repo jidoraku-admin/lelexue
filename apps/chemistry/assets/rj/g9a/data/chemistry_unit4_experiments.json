@@ -122,7 +122,7 @@
         "startLabel": "开始过滤",
         "success": {
           "layer": "images/fix/filter/fx_clear.svg",
-          "note": "滤液是清的！三处都改对了，过滤才能把不溶性杂质留在滤纸上。"
+          "note": "滤液是清的！三处都改对、液体沿玻璃棒慢慢倒，过滤才能把不溶性杂质留在滤纸上。"
         },
         "parts": [
           {
@@ -138,7 +138,12 @@
                 "layer": "images/fix/filter/level_wrong.svg",
                 "correct": false,
                 "why": "液面高过滤纸边缘，液体会从滤纸和漏斗的缝隙流下去，滤液仍然浑浊。",
-                "effect": "images/fix/filter/fx_turbid.svg"
+                "effect": "images/fix/filter/fx_turbid.svg",
+                "effectAnim": "rise",
+                "effectOrigin": {
+                  "x": 0.5,
+                  "y": 0.9
+                }
               },
               {
                 "label": "液面低于滤纸边缘",
@@ -161,7 +166,12 @@
                 "layer": "images/fix/filter/rod_wrong.svg",
                 "correct": false,
                 "why": "玻璃棒没有靠在三层滤纸一边：倒液体时没有引流，冲力大会戳破滤纸，滤液就浑了。",
-                "effect": "images/fix/filter/fx_torn.svg"
+                "effect": "images/fix/filter/fx_torn.svg",
+                "effectAnim": "burst",
+                "effectOrigin": {
+                  "x": 0.38,
+                  "y": 0.52
+                }
               },
               {
                 "label": "玻璃棒靠在三层滤纸一边",
@@ -184,7 +194,12 @@
                 "layer": "images/fix/filter/stem_wrong.svg",
                 "correct": false,
                 "why": "漏斗下端管口没有靠烧杯内壁，滤液会溅出来。",
-                "effect": "images/fix/filter/fx_splash.svg"
+                "effect": "images/fix/filter/fx_splash.svg",
+                "effectAnim": "burst",
+                "effectOrigin": {
+                  "x": 0.37,
+                  "y": 0.7
+                }
               },
               {
                 "label": "管口紧靠烧杯内壁",
@@ -194,7 +209,41 @@
               }
             ]
           }
-        ]
+        ],
+        "pour": {
+          "intro": "装置改对了。按住「倒液体」，沿玻璃棒往漏斗里倒；倒得太快，液面会超过滤纸边缘。松手让液体慢慢滤下去，攒够滤液就完成。",
+          "button": "按住倒液体",
+          "streamFrom": {
+            "x": 72,
+            "y": 6
+          },
+          "streamTo": {
+            "x": 49,
+            "y": 37
+          },
+          "rimY": 30,
+          "edgeY": 38,
+          "bottomY": 55,
+          "coneTop": {
+            "x1": 10,
+            "x2": 56
+          },
+          "coneBottom": {
+            "x1": 34,
+            "x2": 39.6
+          },
+          "beakerX1": 25,
+          "beakerX2": 61,
+          "beakerBottom": 91,
+          "beakerTop": 76,
+          "overflowNote": "倒太快了，液面超过了滤纸边缘，一部分液体从滤纸和漏斗的缝隙流下去，滤液浑了。松手等液面降下来再倒。",
+          "hideParts": [
+            "level"
+          ],
+          "pourRate": 0.55,
+          "drainRate": 0.25,
+          "partialNote": "过滤完成，不过有几次倒太快，一部分滤液是浑的。下次沿玻璃棒慢一点倒，滤液就是清的。"
+        }
       }
     }
   ],

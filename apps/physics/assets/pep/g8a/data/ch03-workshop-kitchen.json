@@ -17,7 +17,7 @@
     "summaryRetry": "再想想，不扣经验。",
     "finish": "完成",
     "doneTitle": "工坊完成！",
-    "doneStars": "本关 {stars}★（设计第 {attempt} 次通过，预测{result}）。",
+    "doneStars": "设计第 {attempt} 次通过，预测{result}。",
     "doneOk": "正确",
     "doneOff": "有偏差",
     "takeaway": "本关收获：熔化、汽化吸热，液化、凝固放热；水沸腾后温度不再升高，盖上锅盖能减少热量散失。",
