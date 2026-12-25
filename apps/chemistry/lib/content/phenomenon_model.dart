@@ -14,8 +14,12 @@ class PhenomenonFrame {
     required this.at,
     required this.caption,
     required this.layers,
+    this.look,
   });
   final int at;
+
+  /// 实验台画面参数（C-IN-108 统一模板）：器材、液体、火焰等；缺省时退回旧的图层示意。
+  final Map<String, Object?>? look;
 
   /// 字幕（必填，颜色之外靠文字传达）。
   final String caption;
@@ -66,6 +70,9 @@ Map<String, PhenomenonScene> parsePhenomenonScenes(String raw) {
           at: (f['at'] as num?)?.toInt() ?? frames.length,
           caption: cap,
           layers: layers.cast<String>(),
+          look: f['look'] is Map
+              ? Map<String, Object?>.from(f['look'] as Map)
+              : null,
         ),
       );
     }

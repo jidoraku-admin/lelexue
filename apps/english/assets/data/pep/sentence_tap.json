@@ -2,39 +2,33 @@
  "edition": "pep",
  "authored_by": "ai",
  "validation": "passed",
- "note": "点词成句（EN-T-398）数据：句子取自同单元 cards/unit<N>.json 的例句与 unit<N>.json 的句型，zh 为中文意思；新课只改此文件。字段：units.unitN.items[].{id,en,zh}",
+ "note": "点词成句（EN-T-398）数据：句子取自同单元 cards/unit<N>.json 的例句与 unit<N>.json 的句型，zh 为中文意思；新课只改此文件。字段：units.unitN.items[].{id,en,zh} EN-T-469：每项可带 lesson（课号），课内玩法只出本课和已学过各课的句子，不够一局用前面课补。",
  "units": {
   "unit1": {
    "items": [
     {
      "id": "u1-s1",
      "en": "What's your name?",
-     "zh": "你叫什么名字？"
+     "zh": "你叫什么名字？",
+     "lesson": 1
     },
     {
      "id": "u1-s2",
      "en": "Nice to meet you.",
-     "zh": "很高兴认识你。"
+     "zh": "很高兴认识你。",
+     "lesson": 2
     },
     {
      "id": "u1-s3",
      "en": "Nice to meet you too.",
-     "zh": "我也很高兴认识你。"
+     "zh": "我也很高兴认识你。",
+     "lesson": 2
     },
     {
      "id": "u1-s4",
      "en": "We can share.",
-     "zh": "我们可以分享。"
-    },
-    {
-     "id": "u1-s5",
-     "en": "How are you?",
-     "zh": "你好吗？"
-    },
-    {
-     "id": "u1-s6",
-     "en": "How do you do?",
-     "zh": "你好！（初次见面的问候）"
+     "zh": "我们可以分享。",
+     "lesson": 3
     }
    ]
   },
@@ -43,32 +37,38 @@
     {
      "id": "u2-s1",
      "en": "This is my brother.",
-     "zh": "这是我的哥哥。"
+     "zh": "这是我的哥哥。",
+     "lesson": 2
     },
     {
      "id": "u2-s2",
      "en": "This is my sister.",
-     "zh": "这是我的姐姐。"
+     "zh": "这是我的姐姐。",
+     "lesson": 1
     },
     {
      "id": "u2-s3",
      "en": "This is my uncle.",
-     "zh": "这是我的叔叔。"
+     "zh": "这是我的叔叔。",
+     "lesson": 2
     },
     {
      "id": "u2-s4",
      "en": "Nice to meet you.",
-     "zh": "很高兴认识你。"
+     "zh": "很高兴认识你。",
+     "lesson": 1
     },
     {
      "id": "u2-s5",
      "en": "This is my grandma.",
-     "zh": "这是我的奶奶。"
+     "zh": "这是我的奶奶。",
+     "lesson": 1
     },
     {
      "id": "u2-s6",
      "en": "Is this your uncle?",
-     "zh": "这是你的叔叔吗？"
+     "zh": "这是你的叔叔吗？",
+     "lesson": 2
     }
    ]
   },
@@ -77,27 +77,32 @@
     {
      "id": "u3-s1",
      "en": "Do you have a pet?",
-     "zh": "你有宠物吗？"
+     "zh": "你有宠物吗？",
+     "lesson": 1
     },
     {
      "id": "u3-s2",
      "en": "I have a fish.",
-     "zh": "我有一条鱼。"
+     "zh": "我有一条鱼。",
+     "lesson": 1
     },
     {
      "id": "u3-s3",
      "en": "I like your dog.",
-     "zh": "我喜欢你的狗。"
+     "zh": "我喜欢你的狗。",
+     "lesson": 1
     },
     {
      "id": "u3-s4",
      "en": "It's a tiger.",
-     "zh": "它是一只老虎。"
+     "zh": "它是一只老虎。",
+     "lesson": 2
     },
     {
      "id": "u3-s5",
      "en": "It's an elephant.",
-     "zh": "它是一头大象。"
+     "zh": "它是一头大象。",
+     "lesson": 2
     }
    ]
   },

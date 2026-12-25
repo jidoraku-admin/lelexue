@@ -59,8 +59,16 @@ class _Loaded {
     this.scripts = const {},
     this.play = const {},
     this.unavailable = const {},
+    this.stepGames = const {},
+    this.stepGamesByLesson = const {},
   ]);
   final Set<String> unavailable;
+
+  /// 步骤种类 → 代替题目页的玩法编号（lesson_play.json 的 stepGames）。
+  final Map<String, String> stepGames;
+
+  /// 某课单独指定的步骤玩法（stepGamesByLesson）。
+  final Map<int, Map<String, String>> stepGamesByLesson;
   final Map<int, LessonScript> scripts;
   final Map<int, List<String>> play;
   final Map<String, String> banks;
@@ -71,6 +79,9 @@ class _Loaded {
 
 class _LessonListPageState extends State<LessonListPage> {
   late Future<_Loaded> _future = _load();
+
+  /// 展开了「更多玩法」的课号（EN-T-455）。
+  final Set<int> _moreOpen = {};
 
   Future<_Loaded> _load() async {
     final unit = await const UnitRepository().load(widget.assetPath);
@@ -87,13 +98,20 @@ class _LessonListPageState extends State<LessonListPage> {
       } catch (_) {}
     }
     var play = const <int, List<String>>{};
+    var stepGames = const <String, String>{};
+    var byLesson = const <int, Map<String, String>>{};
     try {
-      play = parseLessonPlay(
-        await englishBundle.loadString('assets/data/lesson_play.json'),
+      final src = await englishBundle.loadString(
+        'assets/data/lesson_play.json',
       );
+      play = parseLessonPlay(src);
+      stepGames = parseLessonStepGames(src);
+      byLesson = parseLessonStepGamesByLesson(src);
     } catch (_) {}
     final unavailable = await unavailableLessonGames(widget.assetPath, [
       for (final ids in play.values) ...ids,
+      ...stepGames.values,
+      for (final m in byLesson.values) ...m.values,
     ]);
     return _Loaded(
       unit,
@@ -103,6 +121,8 @@ class _LessonListPageState extends State<LessonListPage> {
       scripts,
       play,
       unavailable,
+      stepGames,
+      byLesson,
     );
   }
 
@@ -231,6 +251,28 @@ class _LessonListPageState extends State<LessonListPage> {
     )) {
       // 首次进课先学（设计 §3）：先开学习关，学完再点练习。
       await _openLearn(d, lesson);
+      return;
+    }
+    final gameId =
+        d.stepGamesByLesson[lesson.number]?[step.kind.name] ??
+        d.stepGames[step.kind.name];
+    final build = gameId == null ? null : lessonStepGameBuilders[gameId];
+    if (build != null && !d.unavailable.contains(gameId)) {
+      // 练步骤改成动手玩法（EN-T-469）：玩到结算页，按首次答对率回写本步骤星级。
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) =>
+              build(widget.assetPath, lesson.number, (score, total) async {
+                // 玩到结算页就算练过：至少 1★，答得好再加星。
+                final stars = bankStepStars(score, total).clamp(1, 3);
+                if (stars > lessonStepStars(d.progress, step, d.unit)) {
+                  d.progress.record(step.level.id, stars);
+                  await d.store.save(d.progress);
+                }
+              }),
+        ),
+      );
+      if (mounted) _reload();
       return;
     }
     if (step.isBank) {
@@ -459,8 +501,6 @@ class _LessonListPageState extends State<LessonListPage> {
                   style: Theme.of(context).textTheme.titleMedium
                       ?.copyWith(fontSize: 18),
                 ),
-                const SizedBox(width: 12),
-                _lights(lesson, lessonLights(d.progress, lesson, unit: d.unit)),
                 const Spacer(),
                 for (var s = 1; s <= 3; s++)
                   Icon(
@@ -470,34 +510,117 @@ class _LessonListPageState extends State<LessonListPage> {
                   ),
               ],
             ),
+            const SizedBox(height: 4),
+            _lights(d, lesson),
             const SizedBox(height: 8),
-            if (learnContentForUnit(d.unit.code) != null) ...[
-              LxButton.subject(
-                'english',
-                key: ValueKey<String>('learn-${lesson.number}'),
-                label: lessonLearned(d.progress, lesson, unit: d.unit)
-                    ? '✓ 学'
-                    : '学',
+            _primaryButton(d, lessons, i),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: LxButton.secondary(
+                key: ValueKey<String>('more-${lesson.number}'),
+                label: _moreOpen.contains(lesson.number) ? '收起更多玩法' : '更多玩法',
                 expand: false,
-                onPressed: () => _openLearn(d, lesson),
+                onPressed: () => setState(() {
+                  if (!_moreOpen.remove(lesson.number)) {
+                    _moreOpen.add(lesson.number);
+                  }
+                }),
               ),
+            ),
+            if (_moreOpen.contains(lesson.number)) ...[
               const SizedBox(height: 8),
+              if (learnContentForUnit(d.unit.code) != null) ...[
+                LxButton.subject(
+                  'english',
+                  key: ValueKey<String>('learn-${lesson.number}'),
+                  label: lessonLearned(d.progress, lesson, unit: d.unit)
+                      ? '✓ 学'
+                      : '学',
+                  expand: false,
+                  onPressed: () => _openLearn(d, lesson),
+                ),
+                const SizedBox(height: 8),
+              ],
+              ..._playRow(d, lesson),
+              if (lesson.steps.isEmpty)
+                const Text('本课题目待补充')
+              else
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (var j = 0; j < lesson.steps.length; j++)
+                      _stepButton(d, lessons, i, j),
+                  ],
+                ),
             ],
-            ..._playRow(d, lesson),
-            if (lesson.steps.isEmpty)
-              const Text('本课题目待补充')
-            else
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (var j = 0; j < lesson.steps.length; j++)
-                    _stepButton(d, lessons, i, j),
-                ],
-              ),
           ],
         ),
       ),
+    );
+  }
+
+  /// 主按钮（EN-T-455）：学 → 玩一个 → 本课小测，给出第一个未完成的；不弹窗。
+  Widget _primaryButton(_Loaded d, List<Lesson> lessons, int i) {
+    final lesson = lessons[i];
+    final hasLearn = learnContentForUnit(d.unit.code) != null;
+    final next = lessonNext(
+      d.progress,
+      lesson,
+      unit: d.unit,
+      hasLearnContent: hasLearn,
+    );
+    // 找第一个可进入的步骤：玩取首个未完成的非小测步骤，小测取小测步骤。
+    int stepIndex(bool Function(LessonStep) pick) {
+      for (var j = 0; j < lesson.steps.length; j++) {
+        final s = lesson.steps[j];
+        if (!pick(s)) continue;
+        if (lessonStepUnlocked(
+          d.progress,
+          lessons,
+          i,
+          j,
+          unit: d.unit,
+          firstLessonLocked: widget.firstLevelLocked,
+        )) {
+          return j;
+        }
+      }
+      return -1;
+    }
+
+    final (String label, VoidCallback? go) = switch (next) {
+      LessonNext.learn => ('下一步：学', () => _openLearn(d, lesson)),
+      LessonNext.play => () {
+        final j = stepIndex(
+          (s) =>
+              s.kind != LessonStepKind.quiz &&
+              lessonStepStars(d.progress, s, d.unit) == 0,
+        );
+        return (
+          '下一步：玩一个 · ${j < 0 ? '' : lessonStepLabel(lesson.steps[j].kind)}',
+          j < 0 ? null : () => _openStep(d, lesson, lesson.steps[j]),
+        );
+      }(),
+      LessonNext.quiz => () {
+        final j = stepIndex((s) => s.kind == LessonStepKind.quiz);
+        return (
+          '下一步：本课小测',
+          j < 0 ? null : () => _openStep(d, lesson, lesson.steps[j]),
+        );
+      }(),
+      LessonNext.done => (
+        '本课完成 · 复习一下',
+        hasLearn ? () => _openLearn(d, lesson) : null,
+      ),
+    };
+    return LxButton.subject(
+      'english',
+      key: ValueKey<String>('next-${lesson.number}'),
+      label: label,
+      expand: false,
+      onPressed: go,
     );
   }
 
@@ -525,7 +648,8 @@ class _LessonListPageState extends State<LessonListPage> {
                   ? null
                   : () => Navigator.of(context).push<void>(
                       MaterialPageRoute(
-                        builder: (_) => g.value.build(widget.assetPath),
+                        builder: (_) =>
+                            g.value.build(widget.assetPath, lesson.number),
                       ),
                     ),
             ),
@@ -535,8 +659,8 @@ class _LessonListPageState extends State<LessonListPage> {
     ];
   }
 
-  /// 三盏灯（学、练、闯）：亮灯用图标与文字区分，不只靠颜色，静态不闪烁（0043）。
-  Widget _lights(Lesson lesson, LessonLights l) {
+  /// 三盏灯（学、玩、小测）：亮灯用图标与文字区分，不只靠颜色，静态不闪烁（0043）。
+  Widget _lights(_Loaded d, Lesson lesson) {
     Widget lamp(String name, bool on) => Padding(
       padding: const EdgeInsets.only(right: 8),
       child: Row(
@@ -546,6 +670,7 @@ class _LessonListPageState extends State<LessonListPage> {
             on ? Icons.lightbulb : Icons.lightbulb_outline,
             size: 18,
             color: on ? LxColors.brandEdge : LxColors.textSecondary,
+            semanticLabel: on ? '$name 已完成' : '$name 未完成',
           ),
           const SizedBox(width: 2),
           Text(
@@ -557,7 +682,11 @@ class _LessonListPageState extends State<LessonListPage> {
     );
     return Row(
       key: ValueKey<String>('lights-${lesson.number}'),
-      children: [lamp('学', l.learn), lamp('练', l.practice)],
+      children: [
+        lamp('学', lessonLearned(d.progress, lesson, unit: d.unit)),
+        lamp('玩', lessonPlayDone(d.progress, lesson, unit: d.unit)),
+        lamp('小测', lessonQuizDone(d.progress, lesson, unit: d.unit)),
+      ],
     );
   }
 

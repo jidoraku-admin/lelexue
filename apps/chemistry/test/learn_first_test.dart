@@ -327,6 +327,6 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('learn-open-labdemo')));
     await tester.pumpAndSettle();
-    expect(find.text('U1 实验安全讲解 · 学'), findsOneWidget);
+    expect(find.text('实验安全讲解 · 学'), findsOneWidget);
   });
 }

@@ -21,6 +21,7 @@
     "lampPractice": "练",
     "lampDare": "闯",
     "lessonSteps": "{title}（已通过 {n} 步）",
+    "unitLearned": "这个单元学了 {n} / {m} 课",
     "statusDone": "✓ 已通过",
     "statusLocked": "未开放",
     "settleRecogPass": "本关达到 1★（识别）。",
