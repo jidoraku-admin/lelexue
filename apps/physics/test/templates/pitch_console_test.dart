@@ -297,6 +297,9 @@ void main() {
     // ③ 结算页：「学到了什么」不重复
     expect(find.byKey(const Key('pitch-settlement')), findsOneWidget);
     expect(find.text('音调由频率决定'), findsOneWidget);
+    // 考验题首次答错要计入结算：5 个音 + 2 道考验题共 7 题，答错的不算一次答对。
+    expect(find.textContaining('/ 7 题'), findsOneWidget);
+    expect(find.textContaining('一次答对 7 / 7 题'), findsNothing);
     // ④ 回到课：回到这一课页面，不是别处
     final back = find.descendant(
       of: find.byKey(const Key('pitch-settlement')),

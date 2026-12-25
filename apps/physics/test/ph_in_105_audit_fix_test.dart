@@ -36,4 +36,29 @@ void main() {
       expect(s.contains('一般应不超过哪个等级'), isFalse, reason: f);
     }
   });
+
+  test('第二轮：秒表只教用法不教读盘；不出现「瞬间速度」；题号引用有效', () {
+    final app = File('$dir/ch01_application.json').readAsStringSync();
+    expect(app.contains('小表盘'), isFalse);
+    expect(app.contains('归零'), isFalse);
+    expect(app.contains('瞬间速度'), isFalse);
+    expect(File('$dir/ch01-review.json').readAsStringSync().contains('瞬间速度'),
+        isFalse);
+    expect(File('$dir/concept-ch01-k.json')
+        .readAsStringSync()
+        .contains('同时开始、同时停止'), isFalse);
+    final kp =
+        jsonDecode(File('tool/kp_questions.json').readAsStringSync()) as Map;
+    final pts = (kp['points'] as Map).cast<String, List>();
+    expect(pts['1.1.6']!.length, greaterThanOrEqualTo(3));
+    final ref = RegExp(r'^ch01-application#(\d+)$');
+    for (final v in pts.values) {
+      for (final id in v) {
+        final m = ref.firstMatch('$id');
+        if (m != null) {
+          expect(int.parse(m.group(1)!), inInclusiveRange(1, 45));
+        }
+      }
+    }
+  });
 }
