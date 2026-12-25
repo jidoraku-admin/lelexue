@@ -4,7 +4,13 @@ import 'package:shared/story_film/story_film_all.dart'
     show StoryFilmBackend, StoryFilmBackendFactory;
 
 import 'package:shared/widgets/widgets.dart'
-    show LessonScaffold, LxButton, LxCard, LxColors, LxEmptyState;
+    show
+        LessonScaffold,
+        GameSubmitButton,
+        LxButton,
+        LxCard,
+        LxColors,
+        LxEmptyState;
 
 import '../domain/lesson_learn.dart';
 import 'char_card_view.dart';
@@ -195,10 +201,9 @@ class _LearnPageState extends State<LearnPage> {
           style: const TextStyle(color: LxColors.text),
         ),
         if (_wrong < 2)
-          LxButton.secondary(
+          GameSubmitButton(
             key: const ValueKey('learn-replay'),
             label: '回去再看一看',
-            expand: false,
             onPressed: () => _go(back),
           ),
       ],
@@ -244,35 +249,31 @@ class _LearnPageState extends State<LearnPage> {
             Row(
               children: [
                 Flexible(
-                  child: LxButton.secondary(
+                  child: GameSubmitButton(
                     key: const ValueKey('learn-prev'),
                     label: '上一屏',
-                    expand: false,
                     onPressed: _i == 0 ? null : () => _go(_i - 1),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Flexible(
-                  child: LxButton.secondary(
+                  child: GameSubmitButton(
                     key: const ValueKey('learn-skip'),
                     label: '跳到要点',
-                    expand: false,
                     onPressed: () => _go(_count - 1),
                   ),
                 ),
                 const Spacer(),
                 if (_isSummary)
-                  LxButton.primary(
+                  GameSubmitButton(
                     key: const ValueKey('learn-finish'),
                     label: '完成',
-                    expand: false,
                     onPressed: _finish,
                   )
                 else
-                  LxButton.primary(
+                  GameSubmitButton(
                     key: const ValueKey('learn-next'),
                     label: '下一屏',
-                    expand: false,
                     onPressed: () => _go(_i + 1),
                   ),
               ],
@@ -393,10 +394,9 @@ class PracticeLearnShell extends StatelessWidget {
           right: 4,
           height: kToolbarHeight,
           child: Center(
-            child: LxButton.secondary(
+            child: GameSubmitButton(
               key: const ValueKey('practice-go-learn'),
               label: '先去学',
-              expand: false,
               onPressed: onLearn,
             ),
           ),
@@ -436,10 +436,9 @@ class BackToLearnButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final go = PracticeLearnScope.maybeOf(context);
     if (go == null) return const SizedBox.shrink();
-    return LxButton.secondary(
+    return GameSubmitButton(
       key: const ValueKey('back-to-learn'),
       label: '回到学习',
-      expand: false,
       onPressed: () => go(kind),
     );
   }
