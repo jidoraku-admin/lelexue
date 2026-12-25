@@ -47,6 +47,16 @@ SentenceFillConfig? buildTextbookPointFillConfig(
   return SentenceFillConfig(questions: questions, onAnswer: onAnswer);
 }
 
+/// CH-141：教材点连线按钮标题。同一个点下有多组时，补上页码与首题的字，保证各项能区分。
+String pointMatchLabel(TextbookPointGroup g) {
+  final chars = [
+    for (final i in g.items.take(1))
+      for (final p in i.pairs.take(3)) p.$1,
+  ].join('');
+  final tail = chars.isEmpty ? '' : ' $chars';
+  return '教材点连线：${g.point}（${g.page}$tail）';
+}
+
 /// 字音类的组（template 为 pinyin-match），可按单元筛选。
 List<TextbookPointGroup> pinyinGroups(
   List<TextbookPointGroup> groups, {
