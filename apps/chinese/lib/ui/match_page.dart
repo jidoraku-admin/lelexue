@@ -160,8 +160,9 @@ class _MatchPageState extends State<MatchPage> {
       step: _session.matchedCount,
       total: left.length,
       onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
-      // 通关后结算页沿用底部反馈条；进行中反馈条放在固定高度的区域里（CH-141）。
-      feedback: _session.isComplete ? sheet : null,
+      // 进行中反馈条放在固定高度的区域里（CH-141）。
+      // CH-143：反馈条都放进版面里，不用底部浮层（会盖住结算按钮）。
+      feedback: null,
       body: Column(
         children: [
           Text(
@@ -204,6 +205,8 @@ class _MatchPageState extends State<MatchPage> {
                 ),
               ),
             ),
+          // CH-143：通关后的反馈条放进版面里（不再叠在底部盖住结算按钮）。
+          if (_session.isComplete && sheet != null) sheet,
           const SizedBox(height: 12),
           Expanded(
             child: _session.isComplete
