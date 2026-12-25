@@ -113,6 +113,7 @@ class _WordDragPageState extends State<WordDragPage> {
                   explanation: w.zh.isEmpty ? w.word : '${w.word}：${w.zh}',
                 ),
             ],
+            replayLabel: '下一步',
             onReplay: () => setState(() => _start(_unit!)),
             onBack: close,
           );
@@ -154,13 +155,21 @@ class _WordDragPageState extends State<WordDragPage> {
                 icon: const Icon(Icons.volume_up),
                 label: const Text('再听一遍'),
               ),
-              DragBuildView(
-                key: ValueKey('word-drag-${r.index}-${r.engine.hashCode}'),
-                engine: r.engine,
-                submitLabel: '检查',
-                undoLabel: '撤回',
-                clearLabel: '清空',
-                onSubmitted: _afterSubmit,
+              // 固定高度、内容贴底：块多块少、出现提示或「搭建完成」，检查钮都在同一位置。
+              SizedBox(
+                key: const ValueKey('word-drag-build-area'),
+                height: 340,
+                child: SingleChildScrollView(
+                  reverse: true,
+                  child: DragBuildView(
+                    key: ValueKey('word-drag-${r.index}-${r.engine.hashCode}'),
+                    engine: r.engine,
+                    submitLabel: '检查',
+                    undoLabel: '撤回',
+                    clearLabel: '清空',
+                    onSubmitted: _afterSubmit,
+                  ),
+                ),
               ),
               if (_message != null)
                 Padding(

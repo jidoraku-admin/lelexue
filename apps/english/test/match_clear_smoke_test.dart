@@ -79,7 +79,8 @@ void main() {
       }
       expect(tester.takeException(), isNull);
       expect(result, findsOneWidget);
-      expect(find.text('再来一组'), findsOneWidget);
+      expect(find.text('下一步'), findsOneWidget);
+      expect(find.textContaining('配成一对'), findsNothing);
     });
   }
 }

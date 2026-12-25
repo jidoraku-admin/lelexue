@@ -121,9 +121,13 @@ class _MatchClearPageState extends State<MatchClearPage> {
             firstTryCorrect: _firstTry,
             total: r.totalPairs,
             learned: [
-              for (final w in r.learned)
-                SettlementLearnedItem(title: w, explanation: '配成一对：$w'),
+              for (var i = 0; i < r.learned.length; i++)
+                SettlementLearnedItem(
+                  title: r.learned[i],
+                  explanation: '${r.learned[i]}：${r.learnedZh[i]}',
+                ),
             ],
+            replayLabel: '下一步',
             onReplay: () => setState(() => _start(_data!)),
             onBack: close,
           );

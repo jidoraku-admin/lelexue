@@ -31,6 +31,7 @@ void main() {
       expect(view, findsOneWidget, reason: '$width 整屏空白：没有拖拼区');
 
       final result = find.byKey(const ValueKey('word-drag-result'));
+      final checkYs = <double>{};
       var guard = 0;
       while (result.evaluate().isEmpty && guard++ < 30) {
         final engine = tester.widget<DragBuildView>(view).engine;
@@ -40,6 +41,7 @@ void main() {
           engine.place('s$k', 'p$k');
         }
         await tester.pump();
+        checkYs.add(tester.getTopLeft(find.text('检查')).dy);
         await tester.tap(find.text('检查'));
         await tester.pump(const Duration(milliseconds: 400));
         expect(tester.takeException(), isNull, reason: '$width');
@@ -49,8 +51,9 @@ void main() {
         await tester.pump(const Duration(milliseconds: 400));
       }
       expect(tester.takeException(), isNull, reason: '$width');
+      expect(checkYs.length, 1, reason: '$width 检查按钮位置在跳：$checkYs');
       expect(result, findsOneWidget, reason: '$width 没有到结算页');
-      expect(find.text('再来一组'), findsOneWidget, reason: '$width');
+      expect(find.text('下一步'), findsOneWidget, reason: '$width');
       expect(find.byType(Mascot), findsOneWidget, reason: '$width 没有乐乐');
       expect(find.byIcon(Icons.star_rounded), findsWidgets, reason: '$width');
       expect(find.text('回到课'), findsOneWidget, reason: '$width');

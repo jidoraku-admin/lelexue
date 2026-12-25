@@ -104,6 +104,9 @@ class MatchClearRound {
   final Set<int> cleared = {};
   final List<String> learned = [];
 
+  /// 与 [learned] 一一对应的中文释义（结算「学到了」用）。
+  final List<String> learnedZh = [];
+
   int? selected;
   int wrongStreak = 0;
   int totalWrong = 0;
@@ -159,6 +162,7 @@ class MatchClearRound {
         ..add(s)
         ..add(i);
       learned.add(a.isEnglish ? a.label : b.label);
+      learnedZh.add(a.isEnglish ? b.label : a.label);
       wrongStreak = 0;
       return MatchTap.cleared;
     }
