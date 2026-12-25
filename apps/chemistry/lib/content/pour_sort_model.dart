@@ -149,6 +149,9 @@ Future<List<PourLevel>> loadPourLevels(AssetBundle bundle) async {
   // 各单元追加文件，缺失或损坏时忽略；按 id 去重。
   for (final path in [
     chemistryAssetPath('data/chemistry_pour_sort_u1_3.json'),
+    chemistryAssetPath('data/chemistry_pour_sort_u1_3_u01.json'),
+    chemistryAssetPath('data/chemistry_pour_sort_u1_3_u02.json'),
+    chemistryAssetPath('data/chemistry_pour_sort_u1_3_u03.json'),
     pourSortExtraAssetPath,
   ]) {
     try {

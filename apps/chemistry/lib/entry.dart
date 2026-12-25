@@ -923,7 +923,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   /// 第四～七单元（C-IN-111～113）：某一星级的三选一，其知识点在该星级都已有操作式玩法
   /// （倒水分类、碎片拼词、三合一）时不再出三选一入口，题目仍留在题库里。
   bool _coveredByPlay(int unit, List<Question> qs, int level) {
-    if (unit < 4 || qs.isEmpty) return false;
+    if (qs.isEmpty) return false;
     return qs.every((q) {
       final kp = q.knowledgePointId;
       return _pours.any((p) => p.knowledgePointId == kp && p.level == level) ||
