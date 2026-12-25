@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "subject": "math",
+  "task": "MA-113",
+  "source": "docs/data/math-film-manifest.json 的应用内副本（Flutter 资源须在包内）。换版本时两处同改，film_manifest_test 校验两处讲解片条目一致。",
+  "units": [
+    {"unitNo": 1, "lessons": [
+      {"lessonId": "math.g3.v1.u01.l01", "explainFilm": {"workId": "math.g3.v1.u01.l01.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u01.l02", "explainFilm": {"workId": "math.g3.v1.u01.l02.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u01.l03", "explainFilm": {"workId": "math.g3.v1.u01.l03.c1", "status": "待片", "version": null, "file": null, "subtitle": null}}
+    ]},
+    {"unitNo": 2, "lessons": [
+      {"lessonId": "math.g3.v1.u02.l01", "explainFilm": {"workId": "math.g3.v1.u02.l01.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u02.l02", "explainFilm": {"workId": "math.g3.v1.u02.l02.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u02.l03", "explainFilm": {"workId": "math.g3.v1.u02.l03.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u02.l04", "explainFilm": {"workId": "math.g3.v1.u02.l04.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u02.l05", "explainFilm": {"workId": "math.g3.v1.u02.l05.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u02.l06", "explainFilm": {"workId": "math.g3.v1.u02.l06.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u02.l07", "explainFilm": {"workId": "math.g3.v1.u02.l07.c1", "status": "待片", "version": null, "file": null, "subtitle": null}}
+    ]},
+    {"unitNo": 3, "lessons": [
+      {"lessonId": "math.g3.v1.u03.l01", "explainFilm": {"workId": "math.g3.v1.u03.l01.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u03.l02", "explainFilm": {"workId": "math.g3.v1.u03.l02.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u03.l03", "explainFilm": {"workId": "math.g3.v1.u03.l03.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u03.l04", "explainFilm": {"workId": "math.g3.v1.u03.l04.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u03.l05", "explainFilm": {"workId": "math.g3.v1.u03.l05.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u03.l06", "explainFilm": {"workId": "math.g3.v1.u03.l06.c1", "status": "待片", "version": null, "file": null, "subtitle": null}}
+    ]},
+    {"unitNo": 4, "lessons": [
+      {"lessonId": "math.g3.v1.u04.l01", "explainFilm": {"workId": "math.g3.v1.u04.l01.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u04.l02", "explainFilm": {"workId": "math.g3.v1.u04.l02.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u04.l03", "explainFilm": {"workId": "math.g3.v1.u04.l03.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u04.l04", "explainFilm": {"workId": "math.g3.v1.u04.l04.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u04.l05", "explainFilm": {"workId": "math.g3.v1.u04.l05.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u04.l06", "explainFilm": {"workId": "math.g3.v1.u04.l06.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u04.l07", "explainFilm": {"workId": "math.g3.v1.u04.l07.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u04.l08", "explainFilm": {"workId": "math.g3.v1.u04.l08.c1", "status": "待片", "version": null, "file": null, "subtitle": null}}
+    ]},
+    {"unitNo": 5, "lessons": [
+      {"lessonId": "math.g3.v1.u05.l01", "explainFilm": {"workId": "math.g3.v1.u05.l01.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u05.l02", "explainFilm": {"workId": "math.g3.v1.u05.l02.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u05.l03", "explainFilm": {"workId": "math.g3.v1.u05.l03.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u05.l04", "explainFilm": {"workId": "math.g3.v1.u05.l04.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u05.l05", "explainFilm": {"workId": "math.g3.v1.u05.l05.c1", "status": "待片", "version": null, "file": null, "subtitle": null}}
+    ]},
+    {"unitNo": 6, "lessons": [
+      {"lessonId": "math.g3.v1.u06.l01", "explainFilm": {"workId": "math.g3.v1.u06.l01.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u06.l02", "explainFilm": {"workId": "math.g3.v1.u06.l02.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u06.l03", "explainFilm": {"workId": "math.g3.v1.u06.l03.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u06.l04", "explainFilm": {"workId": "math.g3.v1.u06.l04.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u06.l05", "explainFilm": {"workId": "math.g3.v1.u06.l05.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u06.l06", "explainFilm": {"workId": "math.g3.v1.u06.l06.c1", "status": "待片", "version": null, "file": null, "subtitle": null}}
+    ]},
+    {"unitNo": 7, "lessons": [
+      {"lessonId": "math.g3.v1.u07.l01", "explainFilm": {"workId": "math.g3.v1.u07.l01.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u07.l02", "explainFilm": {"workId": "math.g3.v1.u07.l02.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u07.l03", "explainFilm": {"workId": "math.g3.v1.u07.l03.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u07.l04", "explainFilm": {"workId": "math.g3.v1.u07.l04.c1", "status": "待片", "version": null, "file": null, "subtitle": null}},
+      {"lessonId": "math.g3.v1.u07.l05", "explainFilm": {"workId": "math.g3.v1.u07.l05.c1", "status": "待片", "version": null, "file": null, "subtitle": null}}
+    ]}
+  ]
+}

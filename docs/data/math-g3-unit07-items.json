@@ -335,7 +335,7 @@
       "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "4072 里有几个百？"
+        "text": "4072 的百位上是几？"
       },
       "options": [
         {
@@ -356,7 +356,7 @@
         "hint": "视视：看百位上的数字是几。"
       },
       "explanation": {
-        "text": "百位上是 0，所以有 0 个百。"
+        "text": "4072 的百位上是 0。"
       },
       "source": {
         "origin": "original",

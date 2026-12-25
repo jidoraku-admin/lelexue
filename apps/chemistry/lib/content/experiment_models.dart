@@ -206,6 +206,8 @@ class SpotErrorExperiment {
     required this.id,
     required this.safety,
     required this.hotspots,
+    this.figure,
+    this.title,
   });
 
   factory SpotErrorExperiment.fromJson(Map<String, dynamic> m) {
@@ -223,12 +225,20 @@ class SpotErrorExperiment {
       id: _str(m, 'id'),
       safety: (m['safety'] as String?) ?? '',
       hotspots: spots,
+      figure: m['figure'] as String?,
+      title: m['title'] as String?,
     );
   }
 
   final String id;
   final String safety;
   final List<Hotspot> hotspots;
+
+  /// 装置图（相对本册资源根的 SVG 路径，如 images/spot/u4_filter.svg）；热点按它的比例叠放。
+  final String? figure;
+
+  /// 入口上的名称（如「过滤装置」）；缺省时用「找出装置里的错误」，不露内部编号。
+  final String? title;
 
   int get errorCount => hotspots.where((h) => h.isError).length;
 

@@ -33,8 +33,8 @@ public final class DataPlatformMain {
     static HttpServer build(DataPlatformConfig cfg, DataSource ds, Clock clock) throws IOException {
         HttpServer server = HttpServer.create(
                 new InetSocketAddress(InetAddress.getByName(cfg.bindHost()), cfg.port()), 0);
-        server.createContext(AnalyticsReceiver.INGEST_PATH,
-                new AnalyticsReceiver(new JdbcAnalyticsIngest(ds, clock)).httpHandler());
+        AnalyticsReceiver analytics = new AnalyticsReceiver(new JdbcAnalyticsIngest(ds, clock));
+        server.createContext(AnalyticsReceiver.INGEST_PATH, analytics.httpHandler());
         server.createContext(ReferralRewardReceiver.INGEST_PATH,
                 new ReferralRewardReceiver(new JdbcReferralRewardIngest(ds, clock), cfg.referralEnabled()).httpHandler());
         if (cfg.identityDbUrl().isEmpty()) {
@@ -42,10 +42,13 @@ public final class DataPlatformMain {
         } else {
             DataSource identityDs = dataSource(cfg.identityDbUrl(), cfg);
             JdbcSessionVerifier sessions = new JdbcSessionVerifier(identityDs, clock);
+            ConsentGate consent = new JdbcConsentGate(identityDs);
+            analytics.withConsent(consent);
             server.createContext(MasteryEventReceiver.PATH,
-                    new MasteryEventReceiver(sessions, new JdbcOutboxStore(ds), clock).httpHandler());
+                    new MasteryEventReceiver(sessions, new JdbcOutboxStore(ds), clock)
+                            .withConsent(consent).httpHandler());
             server.createContext(ProgressSyncReceiver.PATH,
-                    new ProgressSyncReceiver(sessions, ds, clock).httpHandler());
+                    new ProgressSyncReceiver(sessions, ds, clock).withConsent(consent).httpHandler());
             server.createContext(ProgressSnapshotsQuery.PATH,
                     new ProgressSnapshotsQuery(sessions, ds).httpHandler());
             server.createContext(MasterySummaryQuery.PATH,

@@ -99,7 +99,7 @@
       "id": "c-start-da",
       "char": "搭",
       "pinyin": "dā",
-      "radical": "扌",
+      "radical": "生字",
       "lesson": 14
     },
     "hand": [
@@ -107,42 +107,56 @@
         "id": "c-pi",
         "char": "披",
         "pinyin": "pī",
-        "radical": "扌",
+        "radical": "生字",
         "lesson": 14
       },
       {
         "id": "c-yao",
         "char": "摇",
         "pinyin": "yáo",
-        "radical": "扌",
+        "radical": "生字",
         "lesson": 14
       },
       {
         "id": "c-bu",
         "char": "捕",
         "pinyin": "bǔ",
-        "radical": "扌",
+        "radical": "生字",
+        "lesson": 14
+      },
+      {
+        "id": "c-cang",
+        "char": "舱",
+        "pinyin": "cāng",
+        "radical": "生字",
         "lesson": 14
       },
       {
         "id": "c-diao",
         "char": "钓",
         "pinyin": "diào",
-        "radical": "钅",
+        "radical": "生字",
         "lesson": 15
-      },
-      {
-        "id": "c-cang",
-        "char": "舱",
-        "pinyin": "cāng",
-        "radical": "舟",
-        "lesson": 14
       },
       {
         "id": "c-pu",
         "char": "蒲",
         "pinyin": "pú",
-        "radical": "艹",
+        "radical": "生字",
+        "lesson": 15
+      },
+      {
+        "id": "c-u5-82f1",
+        "char": "英",
+        "pinyin": "yīng",
+        "radical": "生字",
+        "lesson": 15
+      },
+      {
+        "id": "c-u5-800d",
+        "char": "耍",
+        "pinyin": "shuǎ",
+        "radical": "生字",
         "lesson": 15
       }
     ]
@@ -150,61 +164,61 @@
   "stepC_falling": {
     "targets": [
       {
-        "id": "t-da",
-        "char": "搭",
-        "radical": "扌",
+        "id": "t-0",
+        "char": "舱",
+        "radical": "生字",
         "lesson": 14
       },
       {
-        "id": "t-pi",
-        "char": "披",
-        "radical": "扌",
+        "id": "t-1",
+        "char": "啦",
+        "radical": "生字",
         "lesson": 14
       },
       {
-        "id": "t-yao",
-        "char": "摇",
-        "radical": "扌",
+        "id": "t-2",
+        "char": "鹦",
+        "radical": "生字",
         "lesson": 14
       },
       {
-        "id": "t-long",
-        "char": "拢",
-        "radical": "扌",
-        "lesson": 15
+        "id": "t-3",
+        "char": "鹉",
+        "radical": "生字",
+        "lesson": 14
       }
     ],
     "distractors": [
       {
-        "id": "d-diao",
-        "char": "钓",
-        "radical": "钅",
-        "lesson": 15
-      },
-      {
-        "id": "d-cang",
-        "char": "舱",
-        "radical": "舟",
-        "lesson": 14
-      },
-      {
-        "id": "d-pu",
+        "id": "d-0",
         "char": "蒲",
-        "radical": "艹",
+        "radical": "他课字",
         "lesson": 15
       },
       {
-        "id": "d-lian",
-        "char": "脸",
-        "radical": "月",
+        "id": "d-1",
+        "char": "英",
+        "radical": "他课字",
+        "lesson": 15
+      },
+      {
+        "id": "d-2",
+        "char": "耍",
+        "radical": "他课字",
+        "lesson": 15
+      },
+      {
+        "id": "d-3",
+        "char": "茸",
+        "radical": "他课字",
         "lesson": 15
       }
     ],
-    "question": "选出偏旁为「扌」的字",
+    "question": "选出本课要认的字（生字表里的字）",
     "lessonGroups": [
       {
         "lesson": 14,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 14 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g14-t-0",
@@ -260,7 +274,7 @@
       },
       {
         "lesson": 15,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 15 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g15-t-0",
@@ -410,7 +424,7 @@
       {
         "id": "sf9",
         "lesson": 15,
-        "sentence": "爸爸坐在河边___，半天也没动。",
+        "sentence": "爸爸拿着鱼竿坐在河边___，半天也没动。",
         "options": [
           "盛开",
           "观察",
@@ -520,7 +534,7 @@
       {
         "id": "sfx9",
         "lesson": 15,
-        "sentence": "选出正确的字：小猫在院子里玩___一个毛线团。",
+        "sentence": "选出正确的字：小猫在院子里玩___，一会儿追蝴蝶，一会儿扑毛线团。",
         "options": [
           "要",
           "妥",
@@ -623,7 +637,7 @@
         "options": [
           "外祖父",
           "羽毛",
-          "船夫"
+          "翠鸟"
         ],
         "answerIndex": 0
       },
@@ -896,11 +910,11 @@
         "lesson": 15,
         "sentence": "周末，爸爸带我到湖边___，我钓到了两条小鱼。",
         "options": [
-          "玩耍",
           "钓鱼",
+          "盛开",
           "草地"
         ],
-        "answerIndex": 1
+        "answerIndex": 0
       },
       {
         "id": "sfw129",
@@ -1218,7 +1232,7 @@
       {
         "id": "tr20",
         "lesson": 15,
-        "sentence": "小弟弟在沙滩上___玩，一点儿也不累。",
+        "sentence": "小弟弟在沙滩上玩___，一点儿也不累。",
         "options": [
           "要",
           "耍",
@@ -1240,7 +1254,7 @@
       {
         "id": "tr22",
         "lesson": 15,
-        "sentence": "我们一起___着学习，每个人都很用功。",
+        "sentence": "大家齐心协力，一起使___，终于把大石头推开了。",
         "options": [
           "动",
           "勤",
@@ -1251,7 +1265,7 @@
       {
         "id": "tr23",
         "lesson": 15,
-        "sentence": "这道题我弄错了，心里有点儿___疚。",
+        "sentence": "他向同学借了钱，到现在还___着没还。",
         "options": [
           "久",
           "次",

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -19,7 +21,69 @@ class PourSortPage extends StatefulWidget {
   State<PourSortPage> createState() => _PourSortPageState();
 }
 
-class _PourSortPageState extends State<PourSortPage> {
+/// 一次倾倒动画的起止位置（相对动画层）。
+class _Flight {
+  _Flight({
+    required this.label,
+    required this.from,
+    required this.mouth,
+    required this.bottleBody,
+    required this.ok,
+    required this.bottleId,
+  });
+  final String label;
+  final Offset from; // 物品中心
+  final Offset mouth; // 瓶口中心
+  final Rect bottleBody;
+  final bool ok;
+  final String bottleId;
+}
+
+class _PourSortPageState extends State<PourSortPage>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _anim = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 700),
+  );
+  final GlobalKey _stackKey = GlobalKey();
+  final Map<String, GlobalKey> _itemKeys = {};
+  final Map<String, GlobalKey> _bottleKeys = {};
+  _Flight? _flight;
+
+  GlobalKey _ik(String id) => _itemKeys.putIfAbsent(id, GlobalKey.new);
+  GlobalKey _bk(String id) => _bottleKeys.putIfAbsent(id, GlobalKey.new);
+
+  @override
+  void dispose() {
+    _anim.dispose();
+    super.dispose();
+  }
+
+  Rect? _localRect(GlobalKey k) {
+    final stack = _stackKey.currentContext?.findRenderObject();
+    final box = k.currentContext?.findRenderObject();
+    if (stack is! RenderBox || box is! RenderBox) return null;
+    if (!stack.attached || !box.attached || !box.hasSize) return null;
+    final tl = stack.globalToLocal(box.localToGlobal(Offset.zero));
+    return tl & box.size;
+  }
+
+  /// 在状态更新前记下物品和瓶口位置，并启动（可随时重启的）倾倒动画。
+  void _startFlight(PourItem item, PourBottle b, bool ok) {
+    final from = _localRect(_ik(item.id));
+    final bottle = _localRect(_bk(b.id));
+    if (from == null || bottle == null) return;
+    _flight = _Flight(
+      label: item.label,
+      from: from.center,
+      mouth: Offset(bottle.center.dx, bottle.top + 6),
+      bottleBody: bottle,
+      ok: ok,
+      bottleId: b.id,
+    );
+    _anim.forward(from: 0);
+  }
+
   final Map<String, List<PourItem>> _in = {};
   final Set<String> _scored = {};
   final Set<String> _firstTry = {};
@@ -38,6 +102,7 @@ class _PourSortPageState extends State<PourSortPage> {
     if (sel == null) return;
     final item = widget.level.items.firstWhere((i) => i.id == sel);
     final r = judgePour(widget.level, item, b.id);
+    _startFlight(item, b, r.ok);
     setState(() {
       if (_scored.add(item.id)) {
         if (r.ok) _firstTry.add(item.id);
@@ -47,6 +112,7 @@ class _PourSortPageState extends State<PourSortPage> {
           correct: r.ok,
           answeredAt: DateTime.now().toUtc(),
           questionId: item.id,
+          newContext: widget.level.level == 3,
         );
       }
       _selected = null;
@@ -90,80 +156,194 @@ class _PourSortPageState extends State<PourSortPage> {
       report: ChemReportButton(targetId: lv.title),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text(
-              '先点一个物品，再点它该倒进的瓶。',
-              style: TextStyle(color: LxColors.text),
-            ),
-            const SizedBox(height: 12),
-            if (_selected == null && _in.isEmpty && _scored.isEmpty)
-              const Text(
-                '👆 先点一个物品试试',
-                key: Key('ps-finger'),
-                style: TextStyle(color: LxColors.brandAccent),
-              ),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [for (final i in _left) _item(i)],
-            ),
-            const SizedBox(height: 16),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      // 说明与瓶子固定在上方，物品在下面滚动：答错后的讲解和瓶子始终完整可见。
+      body: Stack(
+        key: _stackKey,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (final b in lv.bottles) Expanded(child: _bottle(b)),
+                const Text(
+                  '先点一个物品，再点它该倒进的瓶。',
+                  style: TextStyle(color: LxColors.text),
+                ),
+                if (_note != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      _note!,
+                      key: const Key('ps-note'),
+                      style: const TextStyle(color: LxColors.text),
+                    ),
+                  ),
+                if (_reason != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      _reason!,
+                      key: const Key('ps-reason'),
+                      style: const TextStyle(color: LxColors.text),
+                    ),
+                  ),
+                const SizedBox(height: 12),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final b in lv.bottles) Expanded(child: _bottle(b)),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                if (_selected == null && _in.isEmpty && _scored.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.only(bottom: 8),
+                    child: Text(
+                      '👆 先点一个物品试试',
+                      key: Key('ps-finger'),
+                      style: TextStyle(color: LxColors.brandAccent),
+                    ),
+                  ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [for (final i in _left) _item(i)],
+                    ),
+                  ),
+                ),
               ],
             ),
-            if (_note != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text(
-                  _note!,
-                  key: const Key('ps-note'),
-                  style: const TextStyle(color: LxColors.text),
-                ),
+          ),
+          Positioned.fill(
+            child: IgnorePointer(
+              child: AnimatedBuilder(
+                animation: _anim,
+                builder: (_, _) => _flightLayer(),
               ),
-            if (_reason != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text(
-                  _reason!,
-                  key: const Key('ps-reason'),
-                  style: const TextStyle(color: LxColors.text),
-                ),
-              ),
-          ],
-        ),
+            ),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _item(PourItem i) {
-    return Material(
-      color: _selected == i.id ? LxColors.brandAccent : LxColors.background,
-      borderRadius: BorderRadius.circular(8),
-      child: InkWell(
-        key: Key('ps-item-${i.id}'),
-        borderRadius: BorderRadius.circular(8),
-        onTap: () => setState(() => _selected = i.id),
-        child: Container(
-          constraints: const BoxConstraints(minWidth: 72, minHeight: 48),
-          alignment: Alignment.center,
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            border: Border.all(color: LxColors.textSecondary),
-            borderRadius: BorderRadius.circular(8),
+  /// 倾倒动画层：物品飞到瓶口上方并倾斜，水流落入瓶中；
+  /// 放错时物品弹回原处并淡出，瓶子左右晃动。不接收点击，不拖慢连续操作。
+  Widget _flightLayer() {
+    final f = _flight;
+    if (f == null || !_anim.isAnimating) return const SizedBox.shrink();
+    final t = _anim.value;
+    final above = Offset(f.mouth.dx, f.mouth.dy - 24);
+    final dir = f.mouth.dx >= f.from.dx ? 1.0 : -1.0;
+    Offset pos;
+    double angle = 0;
+    double opacity = 1;
+    if (t < 0.4) {
+      final k = Curves.easeOut.transform(t / 0.4);
+      pos = Offset.lerp(f.from, above, k)!;
+    } else if (t < 0.75) {
+      final k = Curves.easeInOut.transform((t - 0.4) / 0.35);
+      pos = above;
+      angle = dir * 1.1 * k;
+    } else {
+      final k = (t - 0.75) / 0.25;
+      angle = dir * 1.1 * (1 - k);
+      if (f.ok) {
+        pos = above;
+        opacity = 1 - k;
+      } else {
+        pos = Offset.lerp(above, f.from, Curves.easeIn.transform(k))!;
+        opacity = 1 - k;
+      }
+    }
+    final stream = <Widget>[];
+    if (t >= 0.5 && t < 0.85) {
+      final k = (t - 0.5) / 0.35;
+      final color = f.ok ? const Color(0xFF4FC3F7) : const Color(0xFF90A4AE);
+      for (var n = 0; n < 5; n++) {
+        final p = (k * 1.4 - n * 0.12).clamp(0.0, 1.0);
+        if (p <= 0 || p >= 1) continue;
+        final y = f.mouth.dy - 6 + p * 40;
+        stream.add(
+          Positioned(
+            left: f.mouth.dx - 3 + (n.isEven ? 2 : -2),
+            top: y,
+            child: Container(
+              width: 6,
+              height: 8,
+              decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.circular(3),
+              ),
+            ),
           ),
-          child: Text(
-            i.label,
-            style: const TextStyle(
-              color: LxColors.text,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
+        );
+      }
+    }
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        ...stream,
+        Positioned(
+          left: pos.dx - 36,
+          top: pos.dy - 16,
+          width: 72,
+          height: 32,
+          child: Opacity(
+            opacity: opacity.clamp(0.0, 1.0),
+            child: Transform.rotate(
+              angle: angle,
+              child: Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: LxColors.brandAccent,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  f.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: LxColors.text,
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _item(PourItem i) {
+    return KeyedSubtree(
+      key: _ik(i.id),
+      child: Material(
+        color: _selected == i.id ? LxColors.brandAccent : LxColors.background,
+        borderRadius: BorderRadius.circular(8),
+        child: InkWell(
+          key: Key('ps-item-${i.id}'),
+          borderRadius: BorderRadius.circular(8),
+          onTap: () => setState(() => _selected = i.id),
+          child: Container(
+            constraints: const BoxConstraints(minWidth: 72, minHeight: 48),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              border: Border.all(color: LxColors.textSecondary),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Text(
+              i.label,
+              style: const TextStyle(
+                color: LxColors.text,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ),
@@ -176,37 +356,105 @@ class _PourSortPageState extends State<PourSortPage> {
     final total = widget.level.countIn(b.id);
     final full = got.length == total;
     final cloudy = _cloudy == b.id;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: InkWell(
-        key: Key('ps-bottle-${b.id}'),
-        onTap: () => _pour(b),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 120),
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: cloudy ? LxColors.textSecondary : LxColors.background,
-            border: Border.all(color: LxColors.textSecondary),
-            borderRadius: BorderRadius.circular(12),
+    final fill = total == 0 ? 0.0 : got.length / total;
+    return KeyedSubtree(
+      key: _bk(b.id),
+      child: AnimatedBuilder(
+        animation: _anim,
+        builder: (_, child) => Transform.translate(
+          offset: Offset(
+            _flight != null &&
+                    !_flight!.ok &&
+                    _flight!.bottleId == b.id &&
+                    _anim.isAnimating &&
+                    _anim.value > 0.5
+                ? math.sin(_anim.value * 60) * 6 * (1 - _anim.value)
+                : 0,
+            0,
           ),
-          child: Column(
-            children: [
-              Text(
-                full ? '🌸 ${b.name}' : b.name,
-                style: const TextStyle(
-                  color: LxColors.text,
-                  fontWeight: FontWeight.bold,
+          child: child,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: InkWell(
+            key: Key('ps-bottle-${b.id}'),
+            onTap: () => _pour(b),
+            child: Column(
+              children: [
+                // 瓶口：窄一点，看起来像瓶子。
+                Container(
+                  width: 36,
+                  height: 12,
+                  decoration: BoxDecoration(
+                    color: cloudy
+                        ? const Color(0xFFCFD8DC)
+                        : LxColors.background,
+                    border: Border.all(color: LxColors.textSecondary),
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(6),
+                    ),
+                  ),
                 ),
-              ),
-              Text(
-                '${got.length}/$total',
-                key: Key('ps-count-${b.id}'),
-                style: const TextStyle(color: LxColors.text),
-              ),
-              if (cloudy) const Text('变浑了', key: Key('ps-cloudy')),
-              for (final i in got)
-                Text(i.label, style: const TextStyle(color: LxColors.text)),
-            ],
+                Container(
+                  constraints: const BoxConstraints(minHeight: 120),
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
+                    color: cloudy
+                        ? const Color(0xFFCFD8DC)
+                        : LxColors.background,
+                    border: Border.all(color: LxColors.textSecondary),
+                    borderRadius: const BorderRadius.only(
+                      topLeft: Radius.circular(10),
+                      topRight: Radius.circular(10),
+                      bottomLeft: Radius.circular(24),
+                      bottomRight: Radius.circular(24),
+                    ),
+                  ),
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: Align(
+                          alignment: Alignment.bottomCenter,
+                          child: AnimatedFractionallySizedBox(
+                            duration: const Duration(milliseconds: 500),
+                            curve: Curves.easeOut,
+                            heightFactor: fill,
+                            widthFactor: 1,
+                            child: const ColoredBox(color: Color(0xFFBFE3F2)),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(8),
+                        child: Column(
+                          children: [
+                            Text(
+                              full ? '🌸 ${b.name}' : b.name,
+                              style: const TextStyle(
+                                color: LxColors.text,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              '${got.length}/$total',
+                              key: Key('ps-count-${b.id}'),
+                              style: const TextStyle(color: LxColors.text),
+                            ),
+                            if (cloudy)
+                              const Text('放错了', key: Key('ps-cloudy')),
+                            for (final i in got)
+                              Text(
+                                i.label,
+                                style: const TextStyle(color: LxColors.text),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
