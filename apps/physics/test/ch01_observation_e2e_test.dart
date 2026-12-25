@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'support/settlement_expect.dart';
 import 'package:lelexue_physics/ch01_observation.dart';
 import 'package:lelexue_physics/ch01_observation_page.dart';
 import 'package:lelexue_physics/ch01_observation_sim.dart';
@@ -81,6 +82,9 @@ void main() {
         .data!;
     expect(conclusion, s.conclusion(prediction, ui));
     expect(conclusion.startsWith('预测正确'), s.isPredictionCorrect(prediction));
+    // PH-IN-83：对照后能看到乐乐、星级、下一步。
+    await tester.ensureVisible(find.byKey(const Key('ch1o-settlement')));
+    expectSettlementShown();
   }
 
   group('端到端（默认封装：键已登记、无引擎）', () {
