@@ -64,7 +64,8 @@ void main() {
     await tester.tap(find.byKey(const Key('mirror-compare')));
     await tester.pump();
     expect(find.textContaining('预测正确'), findsOneWidget);
-    expect(find.textContaining('虚像'), findsOneWidget);
+    expect(find.textContaining('虚像'), findsWidgets);
+    expect(find.byKey(const Key('mirror-summary')), findsOneWidget);
   });
 
   test('观测页文案来自数据，缺键解析即报错', () {

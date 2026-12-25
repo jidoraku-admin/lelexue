@@ -8,6 +8,7 @@ import 'feedback_entry.dart';
 import 'core/catalog.dart';
 
 import 'ch04_mirror_image_observation.dart';
+import 'physics_settlement.dart';
 
 class Ch04MirrorImageObservationPage extends StatefulWidget {
   const Ch04MirrorImageObservationPage({
@@ -142,6 +143,14 @@ class _Ch04MirrorImageObservationPageState
       ],
       if (_compared)
         Text(mirrorConclusion(isImagePredictionCorrect(_guess!, first), d)),
+      if (_compared && !widget.embedded)
+        PhysicsSettlement(
+          key: const Key('mirror-summary'),
+          results: [isImagePredictionCorrect(_guess!, first)],
+          summaryLine: '平面镜成的像是虚像，像距等于物距。',
+          onNext: () => Navigator.of(context).maybePop(),
+          onBackToLesson: () => Navigator.of(context).maybePop(),
+        ),
     ];
   }
 }
