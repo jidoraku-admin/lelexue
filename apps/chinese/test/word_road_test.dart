@@ -9,6 +9,7 @@ import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:lelexue_chinese/ui/word_road_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart' show SettlementPanel;
 
 import 'volume_paths.dart';
 
@@ -119,6 +120,12 @@ void main() {
     }
     expect(completed, isTrue);
     expect(find.text('你接对了 ${rounds.length} 条路'), findsOneWidget);
+    // CH-139：统一结算页 golden。
+    expect(find.byType(SettlementPanel), findsOneWidget);
+    await expectLater(
+      find.byType(SettlementPanel),
+      matchesGoldenFile('goldens/ch139_word_road_settlement.png'),
+    );
   });
 
   test('CH-136 ②：每次最多 5 条路，本课不足由单元补', () {
