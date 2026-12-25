@@ -19,3 +19,13 @@
 - templates/t6_weigh/t6_weigh_page.dart
 
 尚待：按决定 0094，由审核泳道实际玩到结算页并附截图；本清单不改功能，不含学生数据。
+
+## 结算页截图索引（供 0094 审核实玩核对，12-25）
+
+`apps/physics/test/goldens/` 下已有的结算页截图：
+
+- ph_in_83_：boiling、ch01_observation、density、framewindow、gauge、lens、light、melting、mirror_aim、mirror、pitch、refraction、speedtrack、state_conveyor、weigh（均为 `_settlement.png`）
+- ph_in_85_：boss、p3_uniform、pitch（`_settlement.png`）
+- ph_in_81_ruler_settlement.png（刻度尺读数）
+
+清单中其余玩法（如各章 Boss、工坊、复习页）靠「走到结算页能看到乐乐、星级、下一步」的组件测试覆盖，暂无 golden 截图；审核泳道实玩时若发现缺图再提出，本行补。
