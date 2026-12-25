@@ -120,42 +120,52 @@ class _LearnPageState extends State<LearnPage> {
       total: _screens.length,
       onClose: () => Navigator.of(context).maybePop(),
       // 版心由 LessonScaffold 提供（S-65-a）。
-      body: ListView(
+      body: Column(
         children: [
-          if (_index == 0 && explain != null) _explainCard(explain),
-          Text(
-            '第 ${_index + 1} / ${_screens.length} 屏',
-            key: const Key('learn-progress'),
-            style: const TextStyle(color: LxColors.textSecondary),
+          Expanded(
+            child: ListView(
+              children: [
+                if (_index == 0 && explain != null) _explainCard(explain),
+                Text(
+                  '第 ${_index + 1} / ${_screens.length} 屏',
+                  key: const Key('learn-progress'),
+                  style: const TextStyle(color: LxColors.textSecondary),
+                ),
+                const SizedBox(height: 12),
+                if (_index == 0 && widget.lesson.goal != null) ...[
+                  LxCard(
+                    key: const Key('learn-goal'),
+                    color: LxColors.correctBg,
+                    padding: const EdgeInsets.all(12),
+                    child: Text(
+                      widget.lesson.goal!,
+                      style: const TextStyle(color: LxColors.text),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                if (_screen.safety != null) ...[
+                  LxCard(
+                    key: const Key('learn-safety'),
+                    color: LxColors.explainBg,
+                    padding: const EdgeInsets.all(12),
+                    child: Text(
+                      '安全提示：${_screen.safety}',
+                      style: const TextStyle(color: LxColors.text),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                ..._body(),
+                const SizedBox(height: 16),
+              ],
+            ),
           ),
-          const SizedBox(height: 12),
-          if (_index == 0 && widget.lesson.goal != null) ...[
-            LxCard(
-              key: const Key('learn-goal'),
-              color: LxColors.correctBg,
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                widget.lesson.goal!,
-                style: const TextStyle(color: LxColors.text),
-              ),
-            ),
-            const SizedBox(height: 12),
-          ],
-          if (_screen.safety != null) ...[
-            LxCard(
-              key: const Key('learn-safety'),
-              color: LxColors.explainBg,
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                '安全提示：${_screen.safety}',
-                style: const TextStyle(color: LxColors.text),
-              ),
-            ),
-            const SizedBox(height: 12),
-          ],
-          ..._body(),
-          const SizedBox(height: 16),
-          _nav(),
+          // 导航固定在底部，不随讲解内容滚出屏幕（C-IN-100）。
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: _nav(),
+          ),
         ],
       ),
     );
