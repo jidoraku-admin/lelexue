@@ -376,7 +376,7 @@ class CylinderPairPainter extends CustomPainter {
 
   void _text(Canvas c, String s, Offset at, {double size = 12, bool center = true}) {
     final tp = TextPainter(
-      text: TextSpan(text: s, style: TextStyle(color: const Color(0xFF263238), fontSize: size, fontWeight: FontWeight.w600)),
+      text: TextSpan(text: s, style: TextStyle(fontFamily: LxTheme.fontFamily, color: const Color(0xFF263238), fontSize: size, fontWeight: FontWeight.w600)),
       textDirection: TextDirection.ltr,
     )..layout();
     tp.paint(c, center ? at - Offset(tp.width / 2, 0) : at);

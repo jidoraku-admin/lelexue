@@ -141,7 +141,7 @@ U = {
              ["No!", "Go!", "Be careful"]),
         ]),
         ("C", "Project 与 Self-check", [
-            ("project-self", "Project 颜色翻翻书与 Self-check", "p58-59", "project", ["翻翻书", "Self-check"]),
+            ("project-self", "Project 颜色书与 Self-check", "p58-59", "project", ["颜色书", "Self-check"]),
         ]),
         ("R", "Reading time", [
             ("reading", "Reading time", "p60-61", "reading", ["Reading time"]),
