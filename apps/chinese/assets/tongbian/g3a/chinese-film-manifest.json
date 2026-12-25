@@ -492,5 +492,33 @@
         "status": "待片"
       }
     }
-  ]
+  ],
+  "unit1Clips": {
+    "note": "第一单元用按课分的片：导读、第1～3课（见 lessons）、园地篇；《会说话的种子坡》讲解片停用，不登记、不播放。",
+    "retired": [
+      "会说话的种子坡"
+    ],
+    "clips": [
+      {
+        "clipId": "ch.explain.u1-guide",
+        "title": "导读",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      },
+      {
+        "clipId": "ch.explain.u1-garden",
+        "title": "园地篇",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    ]
+  }
 }
