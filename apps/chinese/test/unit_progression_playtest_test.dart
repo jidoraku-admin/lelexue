@@ -87,7 +87,7 @@ class _Student {
       await tapKey('option-${q.answer.id}');
       answers++;
     }
-    expect(find.text('全部答完！'), findsOneWidget);
+    expect(find.byType(FeedbackSheet), findsNothing); // CH-182③：结算页不叠绿条
     expect(find.byKey(const ValueKey('session-summary')), findsOneWidget);
     await back();
   }
@@ -98,7 +98,7 @@ class _Student {
       await tapKey('sf-option-${q.answer.id}');
       answers++;
     }
-    expect(find.text('全部答完！'), findsOneWidget);
+    expect(find.byType(FeedbackSheet), findsNothing); // CH-182③：结算页不叠绿条
     expect(find.byKey(const ValueKey('session-summary')), findsOneWidget);
     await back();
   }
@@ -109,7 +109,7 @@ class _Student {
       await tapKey('reading-option-${q.answerIndex}');
       answers++;
     }
-    expect(find.text('全部答完！'), findsOneWidget);
+    expect(find.byType(FeedbackSheet), findsNothing); // CH-182③：结算页不叠绿条
     expect(find.byKey(const ValueKey('session-summary')), findsOneWidget);
     await back();
   }
