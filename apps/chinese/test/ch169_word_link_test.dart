@@ -1,6 +1,5 @@
 // CH-169：字与词连线的提示、讲解、结算文案要和题型一致（不再写「读」「拼音」）。
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_chinese/domain/match_session.dart';
 import 'package:lelexue_chinese/domain/textbook_point_adapter.dart';
 import 'package:lelexue_chinese/data/textbook_point_items.dart';
 import 'package:lelexue_chinese/ui/match_page.dart';

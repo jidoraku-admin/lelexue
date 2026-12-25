@@ -58,10 +58,21 @@ class LessonArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox(
     height: height,
+    // 单独运行时资源在本包根下；被 hub 引用时在 packages/lelexue_chinese 下，
+    // 先试原路径，读不到再试包路径，最后回退主插画，避免 hub 里顶部留白。
     child: SvgPicture.asset(
       lessonArtAsset(lesson),
       fit: BoxFit.contain,
-      errorBuilder: (_, _, _) => SvgPicture.asset(unitThumbFallback),
+      errorBuilder: (_, _, _) => SvgPicture.asset(
+        lessonArtAsset(lesson),
+        package: 'lelexue_chinese',
+        fit: BoxFit.contain,
+        errorBuilder: (_, _, _) => SvgPicture.asset(
+          unitThumbFallback,
+          package: 'lelexue_chinese',
+          errorBuilder: (_, _, _) => SvgPicture.asset(unitThumbFallback),
+        ),
+      ),
     ),
   );
 }
