@@ -31,9 +31,12 @@
     "gapClear": "清晰",
     "gapSlightlyBlurred": "稍模糊",
     "gapBlurred": "模糊",
-    "doneStars": "工坊完成！本关 {stars}★（搭建第 {attempt} 次通过，预测{predict}）。",
+    "doneStars": "工坊完成！搭建第 {attempt} 次通过，预测{predict}。",
     "predictOk": "正确",
-    "predictOff": "有偏差"
+    "predictOff": "有偏差",
+    "buildNeedBoth": "还没搭好：物镜和目镜两个位置都要放上镜片。",
+    "buildNeedConvex": "还没搭对：望远镜的物镜和目镜都要用凸透镜，换掉标成粉红色的那块。",
+    "buildNeedBigger": "还没搭对：物镜的焦距要比目镜大，试着把两块镜片对调，或换一块焦距更小的当目镜。"
   },
   "slots": [
     {

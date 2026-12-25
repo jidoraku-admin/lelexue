@@ -1815,7 +1815,7 @@
         {"id": "b1", "label": "硫 S", "bottle": "non", "why": "硫是非金属元素，名称带「石」旁。"},
         {"id": "b2", "label": "溴 Br", "bottle": "non", "why": "溴是非金属元素，单质常温是液体，名称带「氵」旁。"},
         {"id": "c1", "label": "氖 Ne", "bottle": "rare", "why": "氖是稀有气体元素，通电会发出红光，化学性质很不活泼。"},
-        {"id": "c2", "label": "氪 Kr", "bottle": "rare", "why": "氪是稀有气体元素，属于第 18 族。"}
+        {"id": "c2", "label": "氪 Kr", "bottle": "rare", "why": "氪是稀有气体元素。"}
       ]
     },
     {
