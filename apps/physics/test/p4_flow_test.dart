@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/p4_frame_page.dart';
 import 'package:material_ui/material_ui.dart';
+
 import 'support/settlement_expect.dart';
 
 import 'support/ch01_fixture.dart';
@@ -73,7 +74,11 @@ void main() {
       expect(find.textContaining('第 ${i + 1} / $total 题'), findsOneWidget);
       await _pick(tester, p4FrameQuestions[i].correctIndex);
       expect(find.textContaining('回答正确'), findsOneWidget);
-      await tester.tap(find.text('下一题'));
+      await tester.tap(
+        find.text('下一题').evaluate().isNotEmpty
+            ? find.text('下一题')
+            : find.text('完成'),
+      );
       await tester.pump();
     }
     expect(find.textContaining('本关结束：答对 $total / $total'), findsOneWidget);
@@ -96,7 +101,11 @@ void main() {
     final total = p4FrameQuestions.length;
     for (var i = 0; i < total; i++) {
       await _pick(tester, _wrongIndex(p4FrameQuestions[i]));
-      await tester.tap(find.text('下一题'));
+      await tester.tap(
+        find.text('下一题').evaluate().isNotEmpty
+            ? find.text('下一题')
+            : find.text('完成'),
+      );
       await tester.pump();
     }
     expect(find.textContaining('本关结束：答对 0 / $total'), findsOneWidget);

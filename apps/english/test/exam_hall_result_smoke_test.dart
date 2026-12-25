@@ -9,7 +9,7 @@ import 'package:lelexue_english/domain/exam_hall_round.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 import 'package:lelexue_english/ui/exam_hall_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show DragBuildView;
+import 'package:shared/widgets/widgets.dart' show DragBuildView, Mascot;
 
 /// EN-T-325：考场切磋冒烟——390、1280 宽能打开、不空白，
 /// 按同一 seed 在旁边建一局「标准答案」，逐式逐题摆对，玩到结算页并显示古籍与结果。
@@ -105,6 +105,9 @@ void main() {
       expect(tester.takeException(), isNull, reason: '$width');
       expect(result, findsOneWidget, reason: '$width 没有到结算页');
       expect(find.text('再考一次'), findsOneWidget, reason: '$width');
+      expect(find.byType(Mascot), findsOneWidget, reason: '$width 没有乐乐');
+      expect(find.byIcon(Icons.star_rounded), findsWidgets, reason: '$width');
+      expect(find.text('这一局学到了什么'), findsOneWidget, reason: '$width');
     }
   });
 }
