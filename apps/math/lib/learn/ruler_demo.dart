@@ -1,7 +1,7 @@
 // 学页「动一动」真操作：尺子放大（MA-72，教材 p20 毫米、p22 分米与厘米）。
 // 未放大：1 分米的尺，只看到 10 个 1 厘米的大格；放大：把第 1 厘米拉开，看到 10 个 1 毫米的小格。
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LxColors;
+import 'package:shared/widgets/widgets.dart' show LxColors, LxTheme;
 
 class RulerDemo extends StatelessWidget {
   const RulerDemo({super.key, required this.zoomed});
@@ -83,7 +83,11 @@ class _RulerPainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: t,
-        style: const TextStyle(color: LxColors.textSecondary, fontSize: 12),
+        style: const TextStyle(
+          fontFamily: LxTheme.fontFamily,
+          color: LxColors.textSecondary,
+          fontSize: 12,
+        ),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
