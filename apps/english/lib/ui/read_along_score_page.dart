@@ -23,10 +23,14 @@ class ReadAlongScorePage extends StatefulWidget {
     required this.assetPath,
     this.service,
     this.seed = 0,
+    this.onGuardianAuthorize,
   });
 
   final String assetPath;
   final ReadAlongService? service;
+
+  /// 未授权时给家长的入口：返回 true 表示家长已授权，页面重新检查是否能打分。
+  final Future<bool> Function()? onGuardianAuthorize;
   final int seed;
 
   static String dataPathFor(String assetPath) =>
@@ -78,6 +82,14 @@ class _ReadAlongScorePageState extends State<ReadAlongScorePage> {
     _avail = ReadAlongAvailability.unsupported;
     if (s == null) return;
     final a = await s.availability();
+    if (!mounted) return;
+    setState(() => _avail = a);
+  }
+
+  Future<void> _authorize() async {
+    final ok = await widget.onGuardianAuthorize!();
+    if (!ok || !mounted) return;
+    final a = await widget.service!.availability();
     if (!mounted) return;
     setState(() => _avail = a);
   }
@@ -217,6 +229,16 @@ class _ReadAlongScorePageState extends State<ReadAlongScorePage> {
                 Padding(
                   padding: const EdgeInsets.only(top: 12),
                   child: Text(_hint!, key: const Key('ras-hint')),
+                ),
+              if (_avail == ReadAlongAvailability.notAuthorized &&
+                  widget.onGuardianAuthorize != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: LxButton.secondary(
+                    key: const Key('ras-authorize'),
+                    label: '请家长授权',
+                    onPressed: _authorize,
+                  ),
                 ),
               const SizedBox(height: 12),
               const Text('声音只在这台设备上处理，不上传、不保存。'),
