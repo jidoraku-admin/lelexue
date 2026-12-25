@@ -1,0 +1,80 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'volume_paths.dart';
+
+/// CH-164：语文 unit1–4 题目核对「确认错误」修复的数据回归
+/// （依据 docs/planning/question-audit-2026-12-25/，第二轮结论为准）。
+dynamic _json(String name) =>
+    jsonDecode(File('$testVolumeDir/$name').readAsStringSync());
+
+Map<String, dynamic> _byId(dynamic root, String id) {
+  Map<String, dynamic>? found;
+  void walk(dynamic o) {
+    if (o is Map<String, dynamic>) {
+      if (o['id'] == id) found = o;
+      o.values.forEach(walk);
+    } else if (o is List) {
+      o.forEach(walk);
+    }
+  }
+
+  walk(root);
+  expect(found, isNotNull, reason: '找不到题 $id');
+  return found!;
+}
+
+String _answer(Map<String, dynamic> q) =>
+    (q['options'] as List)[q['answerIndex'] as int] as String;
+
+void main() {
+  test('sfx21：空位在「官员」的官字上，答案官', () {
+    final q = _byId(_json('chinese-unit3.json'), 'sfx21');
+    expect(q['sentence'], contains('政府___员'));
+    expect(_answer(q), '官');
+  });
+
+  test('tr14：「可怜」成词，答案怜', () {
+    final q = _byId(_json('chinese-unit4.json'), 'tr14');
+    expect(q['sentence'], contains('可___'));
+    expect(_answer(q), '怜');
+  });
+
+  test('假（第 2 课）读 jià：c-jia 与 cl2a1', () {
+    expect(_byId(_json('chinese-unit1.json'), 'c-jia')['pinyin'], 'jià');
+    final pairs = _byId(_json('chinese-g3a-textbook-point-items.json'), 'cl2a1')['pairs'] as List;
+    expect(pairs.firstWhere((p) => p[0] == '假')[1], 'jià');
+  });
+
+  test('第二个正确的选项已换掉：sfx10、sfw41、sfw34、sfw39、tr25', () {
+    final u1 = _json('chinese-unit1.json');
+    final u2 = _json('chinese-unit2.json');
+    expect((_byId(u2, 'sfx10')['options'] as List), isNot(contains('沾')));
+    expect((_byId(u2, 'tr25')['options'] as List), isNot(contains('悄悄')));
+    expect((_byId(u2, 'tr25')['options'] as List), isNot(contains('默默')));
+    final s41 = _byId(u1, 'sfw41');
+    expect(s41['options'], isNot(contains('落下')));
+    expect(_answer(s41), '晃动');
+    expect(_byId(u1, 'sfw34')['sentence'], contains('砌'));
+    expect(_byId(u1, 'sfw39')['sentence'], contains('摇篮'));
+  });
+
+  test('找茬 spot-u1-4 / spot-u4-2：正确字在选项里，错字下标对得上，单错点', () {
+    final root = _json('chinese-g3a-spot-items.json') as Map<String, dynamic>;
+    for (final id in ['spot-u1-4', 'spot-u4-2']) {
+      final p = _byId(root, id);
+      final text = p['text'] as String;
+      final errors = p['errors'] as List;
+      expect(errors.length, 1, reason: id);
+      final e = errors.single as Map<String, dynamic>;
+      expect(text[e['at'] as int], e['wrong'], reason: id);
+      expect(e['options'], contains(e['right']), reason: id);
+      expect(e['options'], contains(e['wrong']), reason: id);
+      expect((e['options'] as List).first, isNot(e['right']), reason: '$id 正确字不放第 1 位');
+    }
+    expect(jsonEncode(root), isNot(contains('涌跃')));
+    expect(jsonEncode(root), isNot(contains('勇跃')));
+  });
+}

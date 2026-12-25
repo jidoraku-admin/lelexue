@@ -108,7 +108,7 @@ void main() {
       await tester.tap(find.byKey(const Key('mirror-series-next')));
       await tester.pump();
     }
-    expect(find.text('小题答对 5 / 5，获得 2★'), findsOneWidget);
+    expect(find.text('小题答对 5 / 5'), findsOneWidget);
     expectSettlementShown();
   });
 }

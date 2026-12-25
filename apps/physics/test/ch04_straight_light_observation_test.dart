@@ -111,7 +111,7 @@ void main() {
       await tester.tap(find.byKey(const Key('light-series-next')));
       await tester.pump();
     }
-    expect(find.text('答对 5 / 5 题，获得 1★'), findsOneWidget);
+    expect(find.text('答对 5 / 5 题'), findsOneWidget);
     expectSettlementShown();
   });
 
