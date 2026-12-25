@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'support/p2_measure.dart';
 
 import 'support/unlocked_storage.dart';
 
@@ -33,10 +34,7 @@ void main() {
     expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
 
     // 第 1 题：5 m / 10 s = 0.5 m/s
-    await tester.ensureVisible(find.byKey(const Key('p2-measure-dist')));
-    await tester.tap(find.byKey(const Key('p2-measure-dist')));
-    await tester.ensureVisible(find.byKey(const Key('p2-measure-time')));
-    await tester.tap(find.byKey(const Key('p2-measure-time')));
+    await measureP2(tester);
     await tester.pump();
     await tester.enterText(find.byKey(const Key('p2-answer')), '0.5 m/s');
     await tester.tap(find.text('确认'));
@@ -55,10 +53,7 @@ void main() {
       ),
     );
 
-    await tester.ensureVisible(find.byKey(const Key('p2-measure-dist')));
-    await tester.tap(find.byKey(const Key('p2-measure-dist')));
-    await tester.ensureVisible(find.byKey(const Key('p2-measure-time')));
-    await tester.tap(find.byKey(const Key('p2-measure-time')));
+    await measureP2(tester);
     await tester.pump();
     await tester.enterText(find.byKey(const Key('p2-answer')), '0.5');
     await tester.tap(find.text('确认'));
