@@ -61,4 +61,51 @@ void main() {
     expect(opts.contains('Sarah'), isFalse);
     expect(jsonEncode(q['explanation']).contains('Sarah'), isFalse);
   });
+
+  // 第二批：jp006 / jp002 / ch023 / tr002 / lc016
+  Map qq(String f, String id) {
+    final d = jsonDecode(
+      File('assets/data/pep/question_bank/$f.json').readAsStringSync(),
+    ) as Map;
+    return (d['questions'] as List).cast<Map>().firstWhere(
+      (q) => q['id'] == id,
+    );
+  }
+
+  String txt(Object? m) => (m as Map)['text'] as String;
+
+  test('U6 jp006 题干问 Sarah（对话里没有 Chen Jie）', () {
+    final t = txt(qq('unit6_judge_passage', 'english.g3.pep.u06.jp006')['stem']);
+    expect(t.contains('Chen Jie'), isFalse);
+    expect(t.contains('Sarah 数到了几'), isTrue);
+  });
+
+  test('U5 jp002 解析说话人是 Chen Jie 且无双标点', () {
+    final e = txt(
+      qq('unit5_judge_passage', 'english.g3.pep.u05.jp002')['explanation'],
+    );
+    expect(e.contains('Chen Jie'), isTrue);
+    expect(e.contains('.。'), isFalse);
+  });
+
+  test('U4 ch023 解析不再引用不存在的句子', () {
+    final e = txt(
+      qq('unit4_choose', 'english.g3.pep.u04.ch023')['explanation'],
+    );
+    expect(e.contains('Plants can give us many things'), isFalse);
+  });
+
+  test("U6 tr002 接受 I'm eight.", () {
+    final a = (qq('unit6_transform', 'english.g3.pep.u06.tr002')['answer']
+        as Map)['accepted'] as List;
+    expect(a, containsAll(["I'm eight.", 'I am eight.']));
+  });
+
+  test('U6 lc016 干扰项与「谁在说」同类', () {
+    final o = (qq('unit6_listen_choose', 'english.g3.pep.u06.lc016')['options']
+            as List)
+        .map(txt)
+        .toList();
+    expect(o, ['店员', '老师', '同学']);
+  });
 }
