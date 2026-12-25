@@ -159,7 +159,7 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
           subject: 'english',
           title: _titles[widget.activity] ?? '课本小活动',
           phase: 1,
-          step: r.index,
+          step: r.index + 1,
           total: r.total,
           onClose: close,
           report: englishReportButton(gameId: widget.activity),
