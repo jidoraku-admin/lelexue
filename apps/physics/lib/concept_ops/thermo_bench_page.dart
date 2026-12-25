@@ -354,7 +354,7 @@ class ThermometerPainter extends CustomPainter {
       canvas.drawLine(Offset(cx - 7 - (major ? 12 : 7), y), Offset(cx - 9, y), tick);
       if (t % 20 == 0) {
         final tp = TextPainter(
-          text: TextSpan(text: '$t', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF000000))),
+          text: TextSpan(text: '$t', style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF000000))),
           textDirection: TextDirection.ltr,
         )..layout();
         tp.paint(canvas, Offset(cx - 22 - tp.width, y - tp.height / 2));

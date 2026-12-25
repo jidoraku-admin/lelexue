@@ -155,6 +155,20 @@ void main() {
     expect(got.length, 5);
   });
 
+  test('互为反向的同一条路（秋天→秋风、秋风→秋天）一局只出一条', () {
+    WordChainRound r(String id, String start, String link) => WordChainRound(
+      id: id,
+      start: WordCard(id: 's$id', word: start, key: '秋'),
+      hand: [
+        WordCard(id: 'h$id', word: link, key: '秋'),
+        WordCard(id: 'x$id', word: '雨水', key: '雨'),
+      ],
+    );
+    final rounds = [r('1', '秋天', '秋风'), r('2', '秋风', '秋天')];
+    final got = roadRoundsForPlay(rounds, rounds);
+    expect(got.length, 1);
+  });
+
   test('同接龙字连续不超 3 条', () {
     final base = _unit(1).first;
     final many = [
