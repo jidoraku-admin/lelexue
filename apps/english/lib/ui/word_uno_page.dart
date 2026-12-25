@@ -40,7 +40,11 @@ class _WordUnoPageState extends State<WordUnoPage> {
 
   void _newGame(Unit unit) {
     setState(() {
-      _game = KitUnoRound.fromItems(wordsToItems(unit.words), seed: _seed++, opponent: true);
+      _game = KitUnoRound.fromItems(
+        wordsToItems(unit.words),
+        seed: _seed++,
+        opponent: true,
+      );
       _message = null;
       _pickingWild = null;
     });
@@ -212,17 +216,17 @@ class _WordUnoPageState extends State<WordUnoPage> {
                 ),
                 const SizedBox(height: 8),
                 Row(
-                    children: [
-                      Expanded(
-                        child: LxButton.secondary(
-                          label: game.drawPile.isEmpty
-                              ? '摸牌（洗回弃牌）'
-                              : '摸牌（剩 ${game.drawPile.length}）',
-                          onPressed: game.canDraw ? _draw : null,
-                        ),
+                  children: [
+                    Expanded(
+                      child: LxButton.secondary(
+                        label: game.drawPile.isEmpty
+                            ? '摸牌（洗回弃牌）'
+                            : '摸牌（剩 ${game.drawPile.length}）',
+                        onPressed: game.canDraw ? _draw : null,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
+                ),
                 if (game.isStuck && !game.opponentWon)
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
@@ -280,6 +284,7 @@ class _CardTile extends StatelessWidget {
             card.text,
             textAlign: TextAlign.center,
             style: TextStyle(
+              fontFamily: LxTheme.fontFamily,
               color: Colors.white,
               fontWeight: FontWeight.bold,
               fontSize: big ? 22 : 15,

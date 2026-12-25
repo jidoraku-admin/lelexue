@@ -216,10 +216,7 @@ class _MatchClearPageState extends State<MatchClearPage> {
                   textAlign: TextAlign.center,
                   maxLines: 1,
                   softWrap: false,
-                  style: enTileStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: enTileStyle(fontSize: 16, fontWeight: FontWeight.w600),
                 ),
               ),
             ),

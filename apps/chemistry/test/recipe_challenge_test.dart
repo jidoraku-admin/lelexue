@@ -110,6 +110,11 @@ void main() {
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     expect(find.byType(SettlementPanel), findsOneWidget);
     expect(find.text('下一步'), findsWidgets);
+    // 决定 0094：配方挑战结算页 golden 图。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/recipe_settlement.png'),
+    );
     await tester.tap(find.text('这一局学到了什么'));
     await tester.pump();
     await tester.tap(find.text('你刚才用到的道理'));

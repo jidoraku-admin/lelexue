@@ -87,7 +87,8 @@ class _QuestionTypePageState extends State<QuestionTypePage> {
                         Expanded(
                           child: Text(
                             e.title,
-                            style: const TextStyle(
+                            style: TextStyle(
+                              fontFamily: LxTheme.fontFamily,
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
                               color: LxColors.text,

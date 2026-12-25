@@ -150,7 +150,7 @@ class _WordDragPageState extends State<WordDragPage> {
                 Text(
                   item.zh,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 20),
+                  style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 20),
                 ),
                 TextButton.icon(
                   key: const ValueKey('word-drag-listen'),

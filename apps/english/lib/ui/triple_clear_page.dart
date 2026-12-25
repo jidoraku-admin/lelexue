@@ -208,7 +208,10 @@ class _TripleClearPageState extends State<TripleClearPage> {
             ),
           ),
         ),
-        Text('${pile.length} 张', style: const TextStyle(fontSize: 12)),
+        Text(
+          '${pile.length} 张',
+          style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 12),
+        ),
       ],
     );
   }
@@ -225,7 +228,8 @@ class _TripleClearPageState extends State<TripleClearPage> {
         textAlign: TextAlign.center,
         overflow: TextOverflow.ellipsis,
         maxLines: 2,
-        style: const TextStyle(
+        style: TextStyle(
+          fontFamily: LxTheme.fontFamily,
           color: Color(0xFF1A1A1A),
           fontSize: 16,
           fontWeight: FontWeight.w600,

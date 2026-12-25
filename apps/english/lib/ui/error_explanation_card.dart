@@ -21,7 +21,13 @@ class ErrorExplanationCard extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+        Text(
+          title,
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         Text(body, key: key),
       ],
     ),

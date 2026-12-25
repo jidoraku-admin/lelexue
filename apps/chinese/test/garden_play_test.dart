@@ -83,6 +83,9 @@ void main() {
       await t.ensureVisible(go);
       await t.tap(go);
       await t.pumpAndSettle();
+      // CH-136 ③：园地练习是读音/做法题，提示语不再写「填进空缺处的词」。
+      expect(find.text('读一读题目，选出正确的答案'), findsWidgets);
+      expect(find.textContaining('填进空缺处'), findsNothing);
       var attempt = 0;
       while (find.byKey(const ValueKey('session-summary')).evaluate().isEmpty &&
           attempt < 400) {

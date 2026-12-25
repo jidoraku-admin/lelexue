@@ -295,6 +295,7 @@ class _LilyPad extends StatelessWidget {
                 child: Text(
                   text,
                   style: TextStyle(
+                    fontFamily: LxTheme.fontFamily,
                     fontWeight: FontWeight.bold,
                     fontSize: 18,
                     color: wrong ? LxColors.textSecondary : LxColors.text,

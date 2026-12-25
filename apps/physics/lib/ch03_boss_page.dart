@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'feedback_entry.dart';
 
+import 'boss_figure.dart';
 import 'ch03_boss_logic.dart';
 import 'core/catalog.dart';
 import 'physics_settlement.dart';
@@ -180,6 +181,8 @@ class _Ch03BossPageState extends State<Ch03BossPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        BossFigure(hp: hp, maxHp: ch03BossMaxHp),
+        const SizedBox(height: 8),
         Text(
           _t('hp', {
             'hp': hp,
