@@ -132,11 +132,14 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
         if (_finished) {
           return EnglishSettlement(
             key: const ValueKey('dialogue-play-result'),
-            firstTryCorrect: (r.total - r.totalWrong).clamp(0, r.total),
+            firstTryCorrect: r.firstTryCorrect,
             total: r.total,
             learned: [
-              for (final t in r.learned)
-                SettlementLearnedItem(title: t, explanation: t),
+              for (var i = 0; i < r.learned.length; i++)
+                SettlementLearnedItem(
+                  title: r.learned[i],
+                  explanation: r.learnedResults[i],
+                ),
             ],
             replayLabel: '再演一组',
             onReplay: () => setState(() => _start(_data!)),
