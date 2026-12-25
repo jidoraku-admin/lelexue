@@ -15,6 +15,7 @@ import 'package:shared/explain/explain.dart';
 import 'learn/learn_explain.dart';
 import 'physics_toast.dart';
 import 'boss/basket_boss.dart';
+import 'story/story_chain.dart' show echoAnimationKey, echoServiceFor, frostAnimationKey, frostServiceFor;
 import 'concept_ops/color_bench_page.dart';
 import 'concept_ops/lens_bench_page.dart';
 import 'concept_ops/thermo_bench_page.dart';
@@ -1169,6 +1170,26 @@ final Map<String, Widget Function()> _pageRegistry = {
 };
 
 /// 章 Boss 页面注册表：目录 `boss.page` 编码 → 页面。
+// 章 Boss 前的可选故事（沿用旧 Boss 页的做法：回声山谷第 4 段、雾凇工坊全部、宝石称重第 4 段）。
+final BossStory _echoBossStory = (
+  load: loadEchoStory,
+  pick: (all) => [all[3]],
+  service: echoServiceFor,
+  animationKey: echoAnimationKey,
+);
+final BossStory _frostBossStory = (
+  load: loadFrostStory,
+  pick: (all) => all,
+  service: frostServiceFor,
+  animationKey: frostAnimationKey,
+);
+final BossStory _gemBossStory = (
+  load: loadGemStory,
+  pick: (all) => [all[3]],
+  service: echoServiceFor,
+  animationKey: echoAnimationKey,
+);
+
 Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
   // PH-IN-110：各章 Boss 改为「归类闯关」（拖卡片进筐），只换章数据。
   'ch01_boss' => BasketBossLoader(
@@ -1179,11 +1200,13 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
   'ch02_boss' => BasketBossLoader(
     assetName: 'bossbasket-ch02.json',
     chapter: 2,
+    story: _echoBossStory,
     onPassed: onPassed,
   ),
   'ch03_boss' => BasketBossLoader(
     assetName: 'bossbasket-ch03.json',
     chapter: 3,
+    story: _frostBossStory,
     onPassed: onPassed,
   ),
   'ch04_boss' => BasketBossLoader(
@@ -1199,6 +1222,7 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
   'ch06_boss' => BasketBossLoader(
     assetName: 'bossbasket-ch06.json',
     chapter: 6,
+    story: _gemBossStory,
     onPassed: onPassed,
   ),
   _ => Builder(

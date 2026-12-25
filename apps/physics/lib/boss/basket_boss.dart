@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/animation/animation.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/widgets/widgets.dart';
 
@@ -12,6 +13,16 @@ import '../boss_figure.dart';
 import '../core/physics_assets.dart';
 import '../feedback_entry.dart';
 import '../physics_settlement.dart';
+import '../story/story_chain.dart';
+import '../story/race_story.dart' show StorySegment;
+
+/// 章 Boss 前的可选故事（0043：弹层观看，跳过或播完都不影响进度）。
+typedef BossStory = ({
+  Future<List<StorySegment>> Function() load,
+  List<StorySegment> Function(List<StorySegment> all) pick,
+  AnimationService Function() service,
+  AnimationKey animationKey,
+});
 
 class BasketCard {
   const BasketCard(this.text, this.basket, this.why);
@@ -141,7 +152,10 @@ class BasketBossLoader extends StatefulWidget {
     required this.chapter,
     this.onPassed,
     this.practice = false,
+    this.story,
   });
+
+  final BossStory? story;
 
   /// 如 `bossbasket-ch03.json`。
   final String assetName;
@@ -177,6 +191,7 @@ class _BasketBossLoaderState extends State<BasketBossLoader> {
             chapter: widget.chapter,
             onPassed: widget.onPassed,
             practice: widget.practice,
+            story: widget.story,
           );
         }
         return LessonScaffold(
@@ -204,8 +219,10 @@ class BasketBossPage extends StatefulWidget {
     required this.chapter,
     this.onPassed,
     this.practice = false,
+    this.story,
   });
 
+  final BossStory? story;
   final BasketBossData data;
   final int chapter;
   final VoidCallback? onPassed;
@@ -238,6 +255,30 @@ class _BasketBossPageState extends State<BasketBossPage> {
           (List.generate(_d.rounds[i].cards.length, (k) => k)
             ..shuffle(math.Random(_d.id.hashCode + i * 31 + _attempt * 7))),
       ];
+
+  Future<void> _openStory() async {
+    final st = widget.story!;
+    final List<StorySegment> segs;
+    try {
+      segs = st.pick(await st.load());
+    } catch (_) {
+      return;
+    }
+    if (!mounted) return;
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: SingleChildScrollView(
+          child: StoryChain(
+            segments: segs,
+            service: st.service(),
+            animationKey: st.animationKey,
+            onFinished: (_) => Navigator.of(ctx).pop(),
+          ),
+        ),
+      ),
+    );
+  }
 
   void _pick(String basket) {
     if (_picked != null) return;
@@ -290,6 +331,14 @@ class _BasketBossPageState extends State<BasketBossPage> {
         kind: FeedbackTargetKind.game,
         unit: 'u${widget.chapter}',
       ),
+      trailing: widget.story == null
+          ? null
+          : LxIconButton(
+              key: const Key('boss-story-open'),
+              onPressed: _openStory,
+              icon: Icons.auto_stories_rounded,
+              tooltip: _d.texts['story'] ?? '',
+            ),
       body: switch (_phase) {
         _Phase.play => _play(),
         _Phase.failed => _failed(),

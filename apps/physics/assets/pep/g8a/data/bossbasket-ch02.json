@@ -17,7 +17,8 @@
     "retry": "再挑战",
     "cleared": "击败 Boss！造成 {damage} 点伤害。",
     "back": "下一步",
-    "learnedSuffix": ""
+    "learnedSuffix": "",
+    "story": "看故事"
   },
   "rounds": [
     {

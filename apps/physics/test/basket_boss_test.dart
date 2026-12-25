@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/boss/basket_boss.dart';
+import 'package:shared/animation/animation.dart';
 
 BasketBossData load(int n) => parseBasketBoss(
   File('assets/pep/g8a/data/bossbasket-ch0$n.json').readAsStringSync(),
@@ -58,6 +59,7 @@ Future<void> playAll(
 }
 
 void main() {
+  storyTests();
   test('六章数据都能读，卡片不少于 15 张、每章 3 轮', () {
     for (var n = 1; n <= 6; n++) {
       final d = load(n);
@@ -112,5 +114,27 @@ void main() {
       ),
       throwsFormatException,
     );
+  });
+}
+
+void storyTests() {
+  testWidgets('带故事的章 Boss 有「看故事」入口，不带故事的没有', (t) async {
+    final d = load(3);
+    await t.binding.setSurfaceSize(const Size(390, 1400));
+    await t.pumpWidget(MaterialApp(
+      home: BasketBossPage(
+        data: d,
+        chapter: 3,
+        story: (
+          load: () async => throw StateError('不读'),
+          pick: (a) => a,
+          service: () => throw StateError('不用'),
+          animationKey: AnimationKey('t'),
+        ),
+      ),
+    ));
+    expect(find.byKey(const Key('boss-story-open')), findsOneWidget);
+    await t.pumpWidget(host(d));
+    expect(find.byKey(const Key('boss-story-open')), findsNothing);
   });
 }
