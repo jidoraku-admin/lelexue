@@ -8,6 +8,10 @@ import 'chemistry_edition.dart';
 String get pourSortAssetPath =>
     chemistryAssetPath('data/chemistry_pour_sort.json');
 
+/// 第四～七单元补充关卡（C-IN-111～113）：与主文件同格式，缺失时忽略。
+String get pourSortExtraAssetPath =>
+    chemistryAssetPath('data/chemistry_pour_sort_u4_7.json');
+
 class PourBottle {
   const PourBottle({required this.id, required this.name});
   final String id;
@@ -138,5 +142,15 @@ String _str(Map m, String k) {
   return v;
 }
 
-Future<List<PourLevel>> loadPourLevels(AssetBundle bundle) async =>
-    parsePourLevels(await bundle.loadString(pourSortAssetPath));
+Future<List<PourLevel>> loadPourLevels(AssetBundle bundle) async {
+  final main = parsePourLevels(await bundle.loadString(pourSortAssetPath));
+  try {
+    final extra = parsePourLevels(
+      await bundle.loadString(pourSortExtraAssetPath),
+    );
+    final ids = {for (final l in main) l.id};
+    return [...main, ...extra.where((l) => !ids.contains(l.id))];
+  } catch (_) {
+    return main;
+  }
+}

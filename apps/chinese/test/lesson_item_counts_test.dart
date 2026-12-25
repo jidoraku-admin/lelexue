@@ -151,6 +151,8 @@ void main() {
       final fallingIds = <String>[];
       for (final g in groups) {
         for (final m in g) {
+          // 课本园地、识字加油站（P56 口字旁、P93 虫字旁鱼字旁、P107 目字旁）教到、不归本课字表的字。
+          if ('叼啃含螺螃蟹鲤鲫鲨睁眨瞪瞅'.contains(m['char'] as String)) continue;
           expect(
             lessonChars[m['lesson']],
             contains(m['char']),

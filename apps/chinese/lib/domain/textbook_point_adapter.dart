@@ -132,3 +132,8 @@ MatchConfig? buildTextbookPointMatchConfig(
   if (pairs.isEmpty) return null;
   return MatchConfig(pairs: pairs, onAnswer: onAnswer);
 }
+
+/// 连线组的类型：右列带空缺标记「（ ）」的是字与词语连线，否则是字与拼音。
+bool isWordLinkGroup(TextbookPointGroup g) => g.items.any(
+  (i) => i.pairs.any((p) => RegExp(r'[（(]\s*[）)]').hasMatch(p.$2)),
+);

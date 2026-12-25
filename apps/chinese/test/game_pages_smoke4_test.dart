@@ -11,11 +11,9 @@ import 'package:lelexue_chinese/ui/workshop_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'volume_paths.dart';
+import 'workshop_fixture.dart';
 
-ChineseUnitData _unit() => ChineseUnitData.fromJson(
-  jsonDecode(File('$testVolumeDir/chinese-unit1.json').readAsStringSync())
-      as Map<String, dynamic>,
-);
+ChineseUnitData _unit() => workshopUnit1();
 
 UnitLearn _learn() => UnitLearn.fromJson(
   jsonDecode(File('$testVolumeDir/chinese-learn-unit1.json').readAsStringSync())

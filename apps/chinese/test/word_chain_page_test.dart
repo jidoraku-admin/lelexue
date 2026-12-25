@@ -15,6 +15,7 @@ import 'package:lelexue_chinese/entry.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:lelexue_chinese/ui/word_chain_page.dart';
+import 'package:lelexue_chinese/ui/word_road_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
@@ -110,8 +111,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('step-wordchain')));
     await tester.pumpAndSettle();
-    expect(find.byType(WordChainPage), findsOneWidget);
-    expect(find.textContaining('第 1/1 题'), findsOneWidget);
+    expect(find.byType(WordRoadPage), findsOneWidget);
   });
 
   testWidgets('界面：接对、接错反馈，完成后进入下一题', (tester) async {
