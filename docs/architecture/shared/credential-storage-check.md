@@ -8,12 +8,12 @@
 | 库里是否存明文口令 | 通过。口令列只有 `password_hash`，无明文列 | `V2__parent_credentials.sql` |
 | 会话令牌 | 通过。库里只存 `token_hash`（64 位十六进制），不存令牌原文 | `V5__session.sql` |
 | 日志不含口令 | **通过并加了防回归**。主代码仅两处日志：`ServiceKeyFilter`（只记拒绝次数）、`LocalLogSmsSender`（手机号只留后四位，写验证码，仅本地与内部预览）。新增测试扫描所有日志与标准输出语句，出现口令、哈希、令牌字样即失败 | `NoSecretsInLogsTest` |
-| 数据库连接加密（传输） | **未核到**。连接串由环境变量 `IDENTITY_DB_URL` 给定，代码未强制 TLS | `application.yml`；部署时须在连接串里要求 TLS（阿里云 RDS 开 SSL），待真机核 |
+| 数据库连接加密（传输） | **已补部署示例**。`deploy/aliyun/env.example` 三个连接串加 `sslMode=REQUIRED`（不启 TLS 则连接失败）；RDS 端是否已开 SSL 仍须真机核 | `deploy/aliyun/env.example`；`application.yml` |
 | 数据库静态加密 | **无法从仓库核实**。是 RDS 控制台设置（磁盘加密、TDE），须真人在控制台确认并截图留档 | `docs/architecture/production-aliyun-mainland.md` 未写明 |
-| 备份加密 | **部分**。备份写入 OSS 私有桶，文档要求在控制台开启桶的服务端加密；未写 mysqldump 文件本身加密。是否已开启须真人确认 | `db-backup-restore.md` 第 11 行 |
+| 备份加密 | **已补文件级加密**。`backup_db.sh` 真跑默认用 openssl AES-256-CBC+PBKDF2 加密（口令走环境变量，未设则报错），再上传；桶服务端加密是否开启仍须真人确认 | `scripts/ops/backup_db.sh`；`db-backup-restore.md` |
 
 ## 待真人在阿里云控制台核实（不属代码，不进上线开关）
 
-1. RDS 是否开启 SSL 与磁盘加密；2. 备份桶是否开启服务端加密；3. 做一次备份恢复演练并记录（`legal-review-checklist.md` 第 5 节第四条）。
+1. RDS 是否开启 SSL 与磁盘加密；2. 备份桶是否开启服务端加密，并在服务器设 `BACKUP_ENC_PASSPHRASE`；3. 做一次备份恢复演练并记录（`legal-review-checklist.md` 第 5 节第四条）。
 
 核实后在本文补日期与截图位置。
