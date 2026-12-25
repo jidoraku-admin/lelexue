@@ -39,6 +39,7 @@ void main() {
       tester.getSize(find.byKey(const Key('english-explain'))).width,
       lessThanOrEqualTo(960),
     );
+    await tester.ensureVisible(find.text('学会了'));
     await tester.tap(find.text('学会了'));
     await tester.pumpAndSettle();
     expect(result, isTrue);

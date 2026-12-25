@@ -1,0 +1,44 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/ui/explain_page.dart';
+import 'package:lelexue_english/ui/explain_screens.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  testWidgets('第一单元每屏有配图，无纯文字屏', (tester) async {
+    for (var n = 1; n <= 3; n++) {
+      final lesson = (await tester.runAsync(
+        () => loadExplainLesson('Unit 1', n),
+      ))!;
+      for (final s in lesson.script.sections) {
+        final v = explainScreenVisual(s.value, Icons.menu_book);
+        expect(v.icons, isNotEmpty, reason: '${lesson.lessonId} ${s.key}');
+      }
+    }
+  });
+
+  testWidgets('点喇叭朗读本屏英文，演示屏是操作提示', (tester) async {
+    final lesson = (await tester.runAsync(
+      () => loadExplainLesson('Unit 1', 1),
+    ))!;
+    final spoken = <String>[];
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: SingleChildScrollView(
+          child: EnglishExplainScreens(
+            lesson: lesson,
+            speak: (t) async => spoken.add(t),
+          ),
+        ),
+      ),
+    ));
+    expect(find.byKey(const Key('explainVisual-演示')), findsOneWidget);
+    expect(find.textContaining('动手试一试：'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('explainSpeaker-是什么')));
+    await tester.pump(const Duration(seconds: 10));
+    expect(spoken, contains('Hello'));
+    expect(tester.takeException(), isNull);
+  });
+}
