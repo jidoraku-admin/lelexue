@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/explain/explain_all.dart';
+import '../units/film_manifest.dart';
 import 'package:shared/story_film/story_film_all.dart'
     show StoryFilmBackendFactory, VideoPlayerStoryFilmBackend;
 import 'package:shared/widgets/widgets.dart' hide XpBar;
@@ -93,7 +94,17 @@ class _LearnPageState extends State<LearnPage> {
     try {
       final raw = await rootBundle.loadString(mathExplainManifestPath);
       final m = ExplainManifest.tryFromJson(jsonDecode(raw));
-      final l = m?.lesson(widget.lesson.lessonId);
+      var l = m?.lesson(widget.lesson.lessonId);
+      if (l != null) {
+        try {
+          final film = parseFilmExplainEntries(
+            jsonDecode(await rootBundle.loadString(mathFilmManifestPath)),
+          );
+          l = applyFilmEntry(l, film[l.lessonId]);
+        } catch (_) {
+          // 成片清单读不到：保持文字兜底。
+        }
+      }
       if (l != null && mounted) setState(() => _explain = l);
     } catch (_) {
       // 读不到清单：保持原有文字屏。

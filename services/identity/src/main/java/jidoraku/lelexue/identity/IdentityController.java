@@ -235,20 +235,34 @@ public class IdentityController {
         return Map.of("temporaryPassword", temp);
     }
 
-    public record ConsentRequest(String purpose, boolean granted, String password) {}
+    public record ConsentRequest(String purpose, boolean granted, String password, String textVersion) {}
 
     /** 监护人同意（S-15-g）：二次确认须带家长口令。 */
     @PostMapping("/parents/{parentId}/students/{studentId}/consent")
     @ResponseStatus(HttpStatus.CREATED)
     public Map<String, Object> recordConsent(@PathVariable String parentId, @PathVariable String studentId,
                                              @RequestBody ConsentRequest body) {
-        service.recordConsent(parentId, studentId, body.purpose(), body.granted(), body.password());
-        return Map.of("studentId", studentId, "purpose", body.purpose(), "granted", body.granted());
+        service.recordConsent(parentId, studentId, body.purpose(), body.granted(), body.password(),
+                body.textVersion());
+        return Map.of("studentId", studentId, "purpose", body.purpose(), "granted", body.granted(),
+                "textVersion", body.textVersion() == null || body.textVersion().isBlank()
+                        ? IdentityService.DEFAULT_TEXT_VERSION : body.textVersion());
     }
 
     @GetMapping("/parents/{parentId}/students/{studentId}/consent")
     public Map<String, Object> listConsents(@PathVariable String parentId, @PathVariable String studentId) {
         return Map.of("records", service.listConsents(parentId, studentId));
+    }
+
+    /**
+     * 服务间查询：该学生某事项当前是否被监护人撤回（S-74-d）。数据平台与各学科在写答题、埋点前调用；
+     * 已撤回返回 403 consent_withdrawn。无任何记录视为未撤回（缺省不拦，保持现有流程）。
+     */
+    @GetMapping("/students/{studentId}/consent-check")
+    public Map<String, Object> checkConsent(@PathVariable String studentId,
+                                            @org.springframework.web.bind.annotation.RequestParam String purpose) {
+        service.requireNotWithdrawn(studentId, purpose);
+        return Map.of("studentId", studentId, "purpose", purpose, "withdrawn", false);
     }
 
     @ExceptionHandler(CredentialException.class)
@@ -263,7 +277,8 @@ public class IdentityController {
     public ResponseEntity<Map<String, String>> onError(IdentityException e) {
         HttpStatus status = switch (e.getCode()) {
             case IdentityException.LOGIN_NAME_TAKEN, IdentityException.NO_SEAT -> HttpStatus.CONFLICT;
-            case IdentityException.FORBIDDEN, IdentityException.PASSWORD_CHANGE_REQUIRED -> HttpStatus.FORBIDDEN;
+            case IdentityException.FORBIDDEN, IdentityException.PASSWORD_CHANGE_REQUIRED,
+                 IdentityException.CONSENT_WITHDRAWN -> HttpStatus.FORBIDDEN;
             case IdentityException.RESET_RATE_LIMITED -> HttpStatus.TOO_MANY_REQUESTS;
             case IdentityException.NOT_FOUND -> HttpStatus.NOT_FOUND;
             default -> HttpStatus.BAD_REQUEST;
