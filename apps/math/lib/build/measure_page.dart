@@ -165,9 +165,8 @@ class _MassPracticePageState extends State<MassPracticePage> {
     }
     final item = _item;
     final tilt = judgeMass(item, _pan).tilt;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
+    return MathPinnedActions(
+      content: Column(
         children: [
           Text(
             '第 ${_index + 1} / $_count 题',
@@ -223,15 +222,15 @@ class _MassPracticePageState extends State<MassPracticePage> {
               ],
             ),
           ),
-          const SizedBox(height: 12),
-          if (_solved)
-            LxButton.primary(
+        ],
+      ),
+      actions: _solved
+          ? LxButton.primary(
               key: const Key('measure-next'),
               onPressed: _next,
               label: _index + 1 < _count ? '下一题' : '完成',
             )
-          else
-            Row(
+          : Row(
               children: [
                 Expanded(
                   child: LxButton.secondary(
@@ -254,8 +253,6 @@ class _MassPracticePageState extends State<MassPracticePage> {
                 ),
               ],
             ),
-        ],
-      ),
     );
   }
 
@@ -317,10 +314,11 @@ class _MassPracticePageState extends State<MassPracticePage> {
                     runSpacing: 6,
                     alignment: WrapAlignment.center,
                     children: [
-                      for (var i = 0; i < _pan.length; i++)
+                      // 同样的砝码合并成「100 克 ×8」，砝码再多也放得下、不被裁。
+                      for (final g in _panGroups())
                         GestureDetector(
-                          key: Key('measure-pan-$i'),
-                          onTap: () => _removeAt(i),
+                          key: Key('measure-pan-${g.firstIndex}'),
+                          onTap: () => _removeAt(g.lastIndex),
                           child: Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 4,
@@ -331,7 +329,9 @@ class _MassPracticePageState extends State<MassPracticePage> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
-                              massLabel(_pan[i]),
+                              g.count == 1
+                                  ? massLabel(g.g)
+                                  : '${massLabel(g.g)} ×${g.count}',
                               style: const TextStyle(fontSize: 12),
                             ),
                           ),
@@ -376,7 +376,8 @@ class _MassPracticePageState extends State<MassPracticePage> {
               final w = c.maxWidth;
               return TweenAnimationBuilder<double>(
                 tween: Tween<double>(end: shift),
-                duration: const Duration(milliseconds: 250),
+                duration: const Duration(milliseconds: 700),
+                curve: Curves.easeInOut,
                 builder: (context, v, _) {
                   final leftTop = _maxDrop + (v < 0 ? -v : 0.0);
                   final rightTop = _maxDrop + (v > 0 ? v : 0.0);
@@ -412,6 +413,26 @@ class _MassPracticePageState extends State<MassPracticePage> {
         ),
       ],
     );
+  }
+
+  /// 右盘按克数合并：克数、个数、第一个和最后一个的下标。
+  List<({int g, int count, int firstIndex, int lastIndex})> _panGroups() {
+    final out = <({int g, int count, int firstIndex, int lastIndex})>[];
+    final seen = <int>{};
+    for (final g in _pan) {
+      if (!seen.add(g)) continue;
+      final idx = [
+        for (var i = 0; i < _pan.length; i++)
+          if (_pan[i] == g) i,
+      ];
+      out.add((
+        g: g,
+        count: idx.length,
+        firstIndex: idx.first,
+        lastIndex: idx.last,
+      ));
+    }
+    return out;
   }
 
   static const double _maxDrop = 36;

@@ -327,7 +327,8 @@ void main() {
     await tapOp(tester, s.decoys[1].label, 'beaker');
     expect(find.byKey(const Key('recipe-downgraded')), findsOneWidget);
     expect(find.byKey(const Key('recipe-hint')), findsOneWidget);
-    expect(cardCount(tester), s.ops.length + 2);
+    // 标准档摆 2 张干扰卡，前面两次已经用掉（划掉后不能再拖）。
+    expect(cardCount(tester), s.ops.length);
     // 辨别变化台面：冰块放进烧杯后冰变成水（状态更新，画面留 golden）。
     await tapOp(tester, s.ops[0].card, s.ops[0].zone);
     await expectLater(
