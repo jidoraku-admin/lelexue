@@ -391,7 +391,7 @@ class _T4CurvePageState extends State<T4CurvePage> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Text(d.text('goal')),
+                Text(_tx(d, s, 'goal')),
                 Text(d.text(tierKey), key: const Key('heat-tier')),
                 if (!_readOnly)
                   Text(_goalText(d, s), key: const Key('heat-target')),

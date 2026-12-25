@@ -70,4 +70,20 @@ void main() {
       expect(bank, contains('小怪物表情'));
     }
   });
+
+  test('U5 颜色书 Project/Self-check（A2 第5条）按课本 p58–59 改', () {
+    final m = q('unit5', 'english.g3.pep.u05.ch022');
+    expect(((m['options'] as List).first as Map)['text'], contains('颜色标签'));
+    final k = q('unit5', 'english.g3.pep.u05.ch024');
+    expect(((k['options'] as List).first as Map)['text'], contains('喜欢的颜色'));
+    final learn = File('assets/learn/pep/unit5.json').readAsStringSync();
+    final bank = File('assets/data/pep/question_bank/unit5_choose.json')
+        .readAsStringSync();
+    for (final s in [learn, bank]) {
+      expect(s, isNot(contains('画星')));
+      expect(s, isNot(contains('画颗星')));
+      expect(s, isNot(contains('翻翻书')));
+    }
+    expect(learn, contains('This is my book. I like yellow, red and blue.'));
+  });
 }
