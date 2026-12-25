@@ -75,6 +75,13 @@ class PitchScene {
   final String id;
   final int tier;
 
+  /// 结算页「学到了」的小标题。
+  String get goalTitle => switch (goal) {
+    'pitch' => '音调由频率决定',
+    'loudness' => '响度由振幅决定',
+    _ => '频率管音调、振幅管响度',
+  };
+
   /// pitch / loudness / both
   final String goal;
   final double freqMin;

@@ -12,6 +12,7 @@ import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'ch02_wave_figure.dart';
 import 'boss_figure.dart';
 import 'core/catalog.dart';
+import 'physics_settlement.dart';
 import 'hub_texts.dart';
 import 'story/race_story.dart' show StorySegment;
 import 'story/story_data.dart';
@@ -330,22 +331,27 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
   }
 
   Widget _buildCleared(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          _t('cleared', {
-            'damage': _attempt.damage,
-            'chapter': _unit.chapterLabel,
-          }),
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        const SizedBox(height: 16),
-        LxButton.primary(
-          onPressed: () => Navigator.of(context).maybePop(),
-          label: _t('back'),
-        ),
+    return PhysicsSettlement(
+      results: _attempt.results,
+      summaryLine: _t('cleared', {
+        'damage': _attempt.damage,
+        'chapter': _unit.chapterLabel,
+      }),
+      learned: [
+        for (final p in {
+          for (var i = 0; i < _attempt.results.length; i++)
+            widget.questions[i].point,
+        })
+          SettlementLearnedItem(
+            title: p.title,
+            explanation: widget.questions
+                .firstWhere((q) => q.point == p)
+                .explanation,
+          ),
       ],
+      nextLabel: _t('back'),
+      onNext: () => Navigator.of(context).maybePop(),
+      onBackToLesson: () => Navigator.of(context).maybePop(),
     );
   }
 }

@@ -10,6 +10,7 @@ import 'feedback_entry.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'boss_figure.dart';
 import 'core/catalog.dart';
+import 'physics_settlement.dart';
 
 class Ch01BossPage extends StatefulWidget {
   const Ch01BossPage({
@@ -287,29 +288,22 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
   }
 
   Widget _buildCleared(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          _t('cleared', {
-            'damage': _attempt.damage,
-            'chapter': _unit.chapterLabel,
-          }),
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        const SizedBox(height: 12),
-        Text(_t('principles'), style: Theme.of(context).textTheme.labelLarge),
+    return PhysicsSettlement(
+      results: _attempt.results,
+      summaryLine: _t('cleared', {
+        'damage': _attempt.damage,
+        'chapter': _unit.chapterLabel,
+      }),
+      learned: [
         for (final p in _attempt.usedPoints)
-          Text(
-            _t('principleLine', {'principle': _t('point.${p.name}.principle')}),
-            key: Key('boss-principle-${p.name}'),
+          SettlementLearnedItem(
+            title: _t('point.${p.name}.title'),
+            explanation: _t('point.${p.name}.principle'),
           ),
-        const SizedBox(height: 16),
-        LxButton.primary(
-          onPressed: () => Navigator.of(context).maybePop(),
-          label: _t('back'),
-        ),
       ],
+      nextLabel: _t('back'),
+      onNext: () => Navigator.of(context).maybePop(),
+      onBackToLesson: () => Navigator.of(context).maybePop(),
     );
   }
 }

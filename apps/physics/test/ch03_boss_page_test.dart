@@ -2,6 +2,7 @@ import 'support/knowledge_fixture.dart';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/physics_settlement.dart';
 import 'package:lelexue_physics/ch03_boss_page.dart';
 import 'package:lelexue_physics/data/ch03_boss_questions.dart';
 import 'package:lelexue_physics/data/question_bank.dart';
@@ -35,7 +36,8 @@ void main() {
       await tester.tap(find.byKey(const Key('boss-next')));
       await tester.pump();
     }
-    expect(find.textContaining('击败 Boss'), findsOneWidget);
+    expect(find.byType(PhysicsSettlement), findsOneWidget);
+    expect(find.textContaining('击败 Boss', skipOffstage: false), findsOneWidget);
   });
 
   testWidgets('全部答错：标出薄弱点，补救后可再次挑战', (tester) async {

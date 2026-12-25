@@ -72,6 +72,7 @@ const p4DragTextKeys = [
   'feedbackCorrect',
   'feedbackWrong',
   'next',
+  'finish',
   'summary',
   'passed',
   'failed',
@@ -262,7 +263,7 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
                     top: 14,
                     child: Column(
                       children: [
-                        Text(s.icon, style: const TextStyle(fontSize: 36)),
+                        _NameBadge(key: const Key('p4d-subject-badge'), name: s.subject, size: 40),
                         Text(s.subject, style: const TextStyle(fontSize: 12)),
                       ],
                     ),
@@ -299,16 +300,13 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          s.objects[i].icon,
-                          style: const TextStyle(fontSize: 28),
-                        ),
+                        _NameBadge(name: s.objects[i].label, size: 32),
                         Text(
                           s.objects[i].label,
                           style: const TextStyle(fontSize: 13),
                         ),
                         if (chosen == i)
-                          const Text('🚩', style: TextStyle(fontSize: 18)),
+                          Icon(Icons.flag_rounded, size: 18, color: LxColors.error),
                       ],
                     ),
                   ),
@@ -355,7 +353,7 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
               _index++;
               _chosen = null;
             }),
-            label: d.text('next'),
+            label: d.text(_index + 1 >= d.scenes.length ? 'finish' : 'next'),
           ),
         ],
       ],
@@ -371,6 +369,10 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
           '${d.text('summary', {'correct': correct, 'total': _results.length})} '
           '${d.text(passed ? 'passed' : 'failed')}',
       learned: [
+        const SettlementLearnedItem(
+          title: '参照物',
+          explanation: '判断运动还是静止要先选参照物：位置相对参照物不变就是静止，变化就是运动，参照物不同结论可以不同。',
+        ),
         SettlementLearnedItem(
           title: '这一局练了什么',
           explanation: settlementText(
@@ -381,6 +383,33 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
       ],
       nextLabel: d.text('back'),
       onNext: () => Navigator.of(context).maybePop(passed),
+    );
+  }
+}
+
+/// 用名称首字做成的圆形标记，代替 emoji（网页版字体可能不渲染 emoji）。
+class _NameBadge extends StatelessWidget {
+  const _NameBadge({super.key, required this.name, required this.size});
+
+  final String name;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = LxColors.subjectColor('physics');
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: c.withValues(alpha: 0.15),
+        shape: BoxShape.circle,
+        border: Border.all(color: c, width: 2),
+      ),
+      child: Text(
+        name.characters.first,
+        style: TextStyle(fontSize: size * 0.5, fontWeight: FontWeight.bold),
+      ),
     );
   }
 }
