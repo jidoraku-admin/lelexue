@@ -1064,6 +1064,26 @@
       ]
     },
     {
+      "id": "ps-u05-k002-b",
+      "knowledgePointId": "chemistry.g9.v1.u05.k002",
+      "level": 2,
+      "title": "倒水分类：化学反应前后什么变、什么不变（再来一关）",
+      "explain": "化学反应前后，原子的种类、数目、质量和元素种类、物质总质量一定不变；分子种类、物质种类一定改变；分子数目、化合价可能改变。",
+      "bottles": [
+        { "id": "same", "name": "一定不变" },
+        { "id": "diff", "name": "一定改变" },
+        { "id": "maybe", "name": "可能改变" }
+      ],
+      "items": [
+        { "id": "a1", "label": "各元素的质量", "bottle": "same", "why": "元素种类和原子数目都不变，各元素质量也不变。" },
+        { "id": "a2", "label": "反应物与生成物的总质量", "bottle": "same", "why": "参加反应的物质总质量等于生成物总质量。" },
+        { "id": "b1", "label": "构成物质的粒子组合方式", "bottle": "diff", "why": "原子重新组合成新分子，组合方式一定变。" },
+        { "id": "b2", "label": "物质的化学性质", "bottle": "diff", "why": "生成了新物质，化学性质随之改变。" },
+        { "id": "c1", "label": "物质的状态", "bottle": "maybe", "why": "有的反应固体变气体，有的状态不变。" },
+        { "id": "c2", "label": "单个物质的质量", "bottle": "maybe", "why": "各物质质量按比例增减，只有总质量不变。" }
+      ]
+    },
+    {
       "id": "ps-u05-k003",
       "knowledgePointId": "chemistry.g9.v1.u05.k003",
       "level": 1,
