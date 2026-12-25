@@ -1102,6 +1102,26 @@
         { "id": "c1", "label": "反应进行得快还是慢", "bottle": "not", "why": "方程式不表示反应速率。" },
         { "id": "c2", "label": "反应时的颜色变化", "bottle": "not", "why": "现象需要观察实验，方程式不记录。" }
       ]
+    },
+    {
+      "id": "ps-u05-k005",
+      "knowledgePointId": "chemistry.g9.v1.u05.k005",
+      "level": 1,
+      "title": "倒水分类：书写方程式的两个原则",
+      "explain": "书写化学方程式有两个原则：一是以客观事实为依据，不能写出不存在的物质或错误的化学式；二是遵守质量守恒定律，等号两边各种原子的种类和数目必须相等。",
+      "bottles": [
+        { "id": "fact", "name": "违背客观事实" },
+        { "id": "mass", "name": "没有配平" },
+        { "id": "ok", "name": "书写正确" }
+      ],
+      "items": [
+        { "id": "a1", "label": "H₂ + O₂ 点燃 H₂O₂", "bottle": "fact", "why": "氢气在氧气中燃烧生成的是 H₂O，H₂O₂ 不是这个反应的产物。" },
+        { "id": "a2", "label": "Mg + O₂ 点燃 MgO₂", "bottle": "fact", "why": "氧化镁的化学式是 MgO，MgO₂ 是凭空写出的错误化学式。" },
+        { "id": "b1", "label": "H₂ + O₂ 点燃 H₂O", "bottle": "mass", "why": "左边有 2 个氧原子，右边只有 1 个，没有配平，违背质量守恒定律。" },
+        { "id": "b2", "label": "Fe + O₂ 点燃 Fe₃O₄", "bottle": "mass", "why": "铁、氧原子数两边都不相等，应配平为 3Fe + 2O₂ 点燃 Fe₃O₄。" },
+        { "id": "c1", "label": "C + O₂ 点燃 CO₂", "bottle": "ok", "why": "产物符合事实，碳、氧原子数两边都相等。" },
+        { "id": "c2", "label": "2H₂O 通电 2H₂↑ + O₂↑", "bottle": "ok", "why": "产物符合事实，氢、氧原子数两边都相等，条件也写全了。" }
+      ]
     }
   ]
 }
