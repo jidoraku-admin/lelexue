@@ -3,6 +3,9 @@ import '../feedback_entry.dart';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/core.dart';
+import 'package:shared/progress/persistent_progress_storage.dart';
+import 'package:shared/progress/progress_store.dart';
 import 'package:shared/read_along/read_along.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -24,7 +27,15 @@ class ReadAlongScorePage extends StatefulWidget {
     this.service,
     this.seed = 0,
     this.onGuardianAuthorize,
+    this.userId,
+    this.storage,
   });
+
+  /// 有学生 UserId 时，一局结束把已学句子写入共通进度（scope `english.read_along_score`）。
+  final UserId? userId;
+
+  /// 进度存储；为空用 [ProgressStorageHolder.current]。
+  final ProgressStorage? storage;
 
   final String assetPath;
   final ReadAlongService? service;
@@ -56,6 +67,7 @@ class _ReadAlongScorePageState extends State<ReadAlongScorePage> {
   bool _listening = false;
   String? _message;
   int _seed = 0;
+  bool _saved = false;
 
   @override
   void initState() {
@@ -77,6 +89,7 @@ class _ReadAlongScorePageState extends State<ReadAlongScorePage> {
     );
     _tierTexts = readAlongTierTextsFromJson(data);
     _round = items.isEmpty ? null : ReadAlongScoreRound(items);
+    _saved = false;
     _message = null;
     final s = widget.service;
     _avail = ReadAlongAvailability.unsupported;
@@ -84,6 +97,35 @@ class _ReadAlongScorePageState extends State<ReadAlongScorePage> {
     final a = await s.availability();
     if (!mounted) return;
     setState(() => _avail = a);
+  }
+
+  /// 一局结束写一次进度：只存已学句子 id 与首次读像的数量，不含录音与成绩排名。
+  Future<void> _saveProgress(ReadAlongScoreRound r) async {
+    final uid = widget.userId;
+    if (_saved || uid == null) return;
+    _saved = true;
+    final storage = widget.storage ?? ProgressStorageHolder.current;
+    final key = ProgressKey(
+      subject: SubjectCode.english,
+      userId: uid,
+      scope: 'english.read_along_score',
+    );
+    try {
+      final old = await storage.read(key);
+      final prev = old == null
+          ? <String, dynamic>{}
+          : jsonDecode(old) as Map<String, dynamic>;
+      final unit = ReadAlongScorePage.unitKeyFor(widget.assetPath);
+      final done = <String>{
+        ...((prev[unit] as List?)?.cast<String>() ?? const <String>[]),
+        for (final s in r.learned) s.id,
+      };
+      prev[unit] = done.toList()..sort();
+      await storage.write(key, jsonEncode(prev));
+    } catch (_) {
+      // 存不下不影响结算页，下一局再写。
+      _saved = false;
+    }
   }
 
   Future<void> _authorize() async {
@@ -149,6 +191,7 @@ class _ReadAlongScorePageState extends State<ReadAlongScorePage> {
         }
         void close() => Navigator.of(context).maybePop();
         if (r.finished) {
+          _saveProgress(r);
           return EnglishSettlement(
             key: const ValueKey('read-along-score-result'),
             firstTryCorrect: r.firstTryCorrect,
