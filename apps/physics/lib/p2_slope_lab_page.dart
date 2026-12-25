@@ -163,7 +163,9 @@ class _P2SlopeLabPageState extends State<P2SlopeLabPage> {
             key: ValueKey(_step1Done ? 'slope-2' : 'slope-1'),
             distanceM: _step1Done ? slopeHalfM : slopeFullM,
             timeS: _step1Done ? slopeHalfS : slopeFullS,
-            toleranceS: 0.25,
+            toleranceS: 0.3,
+            trackM: slopeFullM,
+            slope: true,
             text: _t,
             onMeasured: (s, t) => setState(() {
               if (_step1Done) {

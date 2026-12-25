@@ -36,30 +36,128 @@
   "phaseMelting": "正在熔化",
   "phaseLiquid": "液态",
   "phaseBoiling": "正在沸腾",
-  "phaseGas": "气态"
+  "phaseGas": "气态",
+  "phaseFreezing": "正在凝固",
+  "powerBigCool": "大冷",
+  "powerSmallCool": "小冷",
+  "powerOffCool": "停止",
+  "hintStartCool": "点一个降温档开始给液体降温（放进冷水或冰箱）。这里的时间是实验时间，不限时，可随时暂停。",
+  "goalPlateauCool": "目标：把液态的水一直降温，看曲线「走平」，然后回答它在不在放热。",
+  "askCool": "曲线走平了，温度不再降低。这时它还在放热吗？",
+  "askYesCool": "还在放热",
+  "askNoCool": "不放热了",
+  "askWrongCool": "再想想：水一直在被冷却，热量去哪了？再选一次。",
+  "askRightCool": "对：继续放热，但温度不变——热量放出，水凝固成冰。",
+  "goalCool": "给液态的水降温，看温度曲线怎么走：放了热，温度一定降低吗？"
  },
  "scenes": [
   {
-   "id": "ice", "tier": 0, "kind": "plateau", "tempMin": -20, "tempMax": 40, "autoSteps": 26,
-   "substance": {"name": "冰", "meltPoint": 0, "boilPoint": 100, "crystalline": true, "heatRate": 5, "startTemp": -10, "latentSteps": {"melt": 12, "boil": 40}},
+   "id": "ice",
+   "tier": 0,
+   "kind": "plateau",
+   "tempMin": -20,
+   "tempMax": 40,
+   "autoSteps": 26,
+   "substance": {
+    "name": "冰",
+    "meltPoint": 0,
+    "boilPoint": 100,
+    "crystalline": true,
+    "heatRate": 5,
+    "startTemp": -10,
+    "latentSteps": {
+     "melt": 12,
+     "boil": 40
+    }
+   },
    "explain": "冰是晶体，有固定的熔点 0 ℃：熔化时继续吸热，温度保持 0 ℃ 不变。"
   },
   {
-   "id": "wax", "tier": 0, "kind": "noPlateau", "tempMin": 20, "tempMax": 100, "autoSteps": 14,
-   "substance": {"name": "蜡", "meltPoint": 60, "boilPoint": 300, "crystalline": false, "heatRate": 3, "startTemp": 30},
-   "goal": {"reachTemp": 90},
+   "id": "wax",
+   "tier": 0,
+   "kind": "noPlateau",
+   "tempMin": 20,
+   "tempMax": 100,
+   "autoSteps": 14,
+   "substance": {
+    "name": "蜡",
+    "meltPoint": 60,
+    "boilPoint": 300,
+    "crystalline": false,
+    "heatRate": 3,
+    "startTemp": 30
+   },
+   "goal": {
+    "reachTemp": 90
+   },
    "explain": "蜡是非晶体，没有固定的熔点：边吸热边变软，温度一直升高，曲线没有平台。"
   },
   {
-   "id": "water", "tier": 1, "kind": "plateau", "tempMin": 60, "tempMax": 120, "autoSteps": 24,
-   "substance": {"name": "水", "meltPoint": 0, "boilPoint": 100, "crystalline": true, "heatRate": 5, "startTemp": 80, "latentSteps": {"melt": 12, "boil": 40}},
+   "id": "water",
+   "tier": 1,
+   "kind": "plateau",
+   "tempMin": 60,
+   "tempMax": 120,
+   "autoSteps": 24,
+   "substance": {
+    "name": "水",
+    "meltPoint": 0,
+    "boilPoint": 100,
+    "crystalline": true,
+    "heatRate": 5,
+    "startTemp": 80,
+    "latentSteps": {
+     "melt": 12,
+     "boil": 40
+    }
+   },
    "explain": "水沸腾时继续吸热，温度保持在沸点 100 ℃ 不变。"
   },
   {
-   "id": "keep", "tier": 2, "kind": "keepBoiling", "tempMin": 60, "tempMax": 120, "autoSteps": 24,
-   "substance": {"name": "水", "meltPoint": 0, "boilPoint": 100, "crystalline": true, "heatRate": 5, "startTemp": 90, "latentSteps": {"melt": 12, "boil": 40}},
-   "goal": {"holdSteps": 6},
+   "id": "keep",
+   "tier": 2,
+   "kind": "keepBoiling",
+   "tempMin": 60,
+   "tempMax": 120,
+   "autoSteps": 24,
+   "substance": {
+    "name": "水",
+    "meltPoint": 0,
+    "boilPoint": 100,
+    "crystalline": true,
+    "heatRate": 5,
+    "startTemp": 90,
+    "latentSteps": {
+     "melt": 12,
+     "boil": 40
+    }
+   },
+   "goal": {
+    "holdSteps": 6
+   },
    "explain": "要让水一直沸腾，就得一直加热；关火后沸腾立即停止。"
+  },
+  {
+   "id": "freeze",
+   "tier": 1,
+   "kind": "plateau",
+   "cooling": true,
+   "tempMin": -20,
+   "tempMax": 40,
+   "autoSteps": 26,
+   "substance": {
+    "name": "水",
+    "meltPoint": 0,
+    "boilPoint": 100,
+    "crystalline": true,
+    "heatRate": 5,
+    "startTemp": 20,
+    "latentSteps": {
+     "melt": 12,
+     "boil": 40
+    }
+   },
+   "explain": "水凝固成冰时继续放热，温度保持在凝固点 0 ℃ 不变：晶体的凝固点就是它的熔点。"
   }
  ]
 }

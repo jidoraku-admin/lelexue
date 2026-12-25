@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 // 第一章观测关模拟部分（PH-111-b）：调节条件后，小车按该档位的平均速度跑完固定路程。
 // 依据：决定 0023 第 1、4、5 条——学科只经 S-12 封装（AnimationService）按资源键调用，
 // 不直接依赖 flame；Flame 场景由共通登记，未登记或加载失败时自动回退到本文件的 widget 实现。
@@ -135,27 +136,43 @@ class _ObservationSimViewState extends State<ObservationSimView>
       children: [
         LayoutBuilder(
           builder: (context, c) {
-            const carW = 28.0;
-            final left = (c.maxWidth - carW) * _model.progress;
+            // PH-IN-81 ⑨：画斜面，小车贴着斜面下滑；档位越高斜面越陡（只为直观，不影响数据）。
+            const carW = 28.0, carH = 14.0, trackH = 84.0, base = 6.0;
+            final w = c.maxWidth;
+            final deg = (8.0 + 5.0 * (t.level - 1)).clamp(8.0, 30.0).toDouble();
+            final rise = (w * math.tan(deg * math.pi / 180)).clamp(10.0, trackH - base - carH - 4);
+            final yEnd = trackH - base;
+            final yStart = yEnd - rise;
+            final ang = math.atan2(rise, w);
+            final p = _model.progress;
+            final cx = carW / 2 + (w - carW) * p;
+            final cy = yStart + (yEnd - yStart) * (cx / w) - carH / 2 - 1;
             return SizedBox(
               key: const Key('obs-sim-track'),
-              height: 36,
+              height: trackH,
               child: Stack(
                 children: [
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom: 6,
-                    child: Container(height: 2, color: LxColors.outline),
+                  Positioned.fill(
+                    child: CustomPaint(
+                      key: const Key('obs-sim-incline'),
+                      painter: _InclinePainter(yStart: yStart, yEnd: yEnd),
+                    ),
                   ),
                   Positioned(
-                    left: left,
-                    bottom: 8,
-                    child: Container(
-                      key: const Key('obs-sim-car'),
-                      width: carW,
-                      height: 16,
-                      color: LxColors.sun,
+                    left: cx - carW / 2,
+                    top: cy - carH / 2,
+                    child: Transform.rotate(
+                      angle: ang,
+                      child: Container(
+                        key: const Key('obs-sim-car'),
+                        width: carW,
+                        height: carH,
+                        decoration: BoxDecoration(
+                          color: LxColors.sun,
+                          border: Border.all(color: LxColors.outline, width: 1.5),
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                      ),
                     ),
                   ),
                 ],
@@ -179,4 +196,37 @@ class _ObservationSimViewState extends State<ObservationSimView>
       ],
     );
   }
+}
+
+/// 斜面：三角形坡体 + 斜线 + 起点旗杆，终点在右下。
+class _InclinePainter extends CustomPainter {
+  _InclinePainter({required this.yStart, required this.yEnd});
+  final double yStart, yEnd;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final body = Path()
+      ..moveTo(0, yStart)
+      ..lineTo(size.width, yEnd)
+      ..lineTo(0, yEnd)
+      ..close();
+    canvas.drawPath(body, Paint()..color = LxColors.outline.withValues(alpha: 0.25));
+    canvas.drawLine(
+      Offset(0, yStart),
+      Offset(size.width, yEnd),
+      Paint()
+        ..color = LxColors.outline
+        ..strokeWidth = 3,
+    );
+    canvas.drawLine(
+      Offset(0, yEnd),
+      Offset(size.width, yEnd),
+      Paint()
+        ..color = LxColors.outline
+        ..strokeWidth = 2,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_InclinePainter o) => o.yStart != yStart || o.yEnd != yEnd;
 }

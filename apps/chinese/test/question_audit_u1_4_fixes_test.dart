@@ -77,4 +77,78 @@ void main() {
     expect(jsonEncode(root), isNot(contains('涌跃')));
     expect(jsonEncode(root), isNot(contains('勇跃')));
   });
+
+  test('咽（第 12 课）读 yàn：match、连线、字卡一致，组词不再用咽喉', () {
+    expect(_byId(_json('chinese-unit4.json'), 'cz12-咽')['pinyin'], 'yàn');
+    final pairs = _byId(_json('chinese-g3a-textbook-point-items.json'), 'cl12a1')['pairs'] as List;
+    expect(pairs.firstWhere((p) => p[0] == '咽')[1], 'yàn');
+    final learn = jsonEncode(_json('chinese-learn-unit4.json'));
+    expect(learn, isNot(contains('咽喉')));
+    expect(learn, contains('"咽":{"pinyin":"yàn"'));
+  });
+
+  test('吗（第 10 课）组词用「干吗」，不再用「好吗」', () {
+    final learn = jsonEncode(_json('chinese-learn-unit3.json'));
+    expect(learn, isNot(contains('好吗')));
+    expect(learn, contains('干吗'));
+  });
+
+  test('措辞类：受罚/晴朗/圣洁/回答/答应/咽下/诱惑/来不及/追及/吨', () {
+    expect(_byId(_json('chinese-unit1.json'), 'sfx9')['sentence'], contains('受___'));
+    expect(_byId(_json('chinese-unit2.json'), 'tr37')['sentence'], contains('晴___'));
+    expect(_byId(_json('chinese-unit3.json'), 'tr27')['sentence'], isNot(contains('洁白___洁')));
+    final u4 = _json('chinese-unit4.json');
+    expect(_byId(u4, 'sfx34')['sentence'], contains('回___'));
+    expect(_byId(u4, 'sfx36')['sentence'], contains('答___'));
+    expect(_byId(u4, 'sfx18')['sentence'], contains('慢慢___下去'));
+    expect(_byId(u4, 'sfx22')['sentence'], contains('___惑'));
+    expect(_byId(u4, 'sfx14')['sentence'], contains('来不___'));
+    expect(_byId(u4, 'tr18')['sentence'], contains('追___'));
+    expect(_byId(u4, 'sfx12')['options'], isNot(contains('呑')));
+    expect(_byId(u4, 'sfw40')['sentence'], startsWith('鸟妈妈'));
+    final tp = _json('chinese-g3a-textbook-point-items.json');
+    expect(_byId(tp, 'sc5')['q'], startsWith('先到的同学'));
+    expect(_byId(tp, 'sc6')['q'], contains('疲____'));
+  });
+
+  test('第三批：sfx31/sfx4/sfx5 改句、sc1–sc6 形近干扰项、接龙解析与学页措辞', () {
+    final u4 = _json('chinese-unit4.json');
+    expect(_byId(u4, 'sfx31')['sentence'], contains('只剩下很___'));
+    expect(_byId(u4, 'sfx4')['sentence'], contains('讲规___'));
+    expect(_answer(_byId(u4, 'sfx4')), '矩');
+    expect(_byId(u4, 'sfx5')['sentence'], contains('小___头'));
+    expect(_answer(_byId(u4, 'sfx5')), '丫');
+    final tp = _json('chinese-g3a-textbook-point-items.json');
+    const wrong = {
+      'sc1': '伸', 'sc2': '界', 'sc3': '棕', 'sc4': '指', 'sc5': '站', 'sc6': '泛',
+    };
+    wrong.forEach((id, w) {
+      final q = _byId(tp, id);
+      expect((q['options'] as List)[1], w, reason: id);
+      expect(q['answer'], (q['options'] as List)[0], reason: id);
+    });
+    for (final n in [1, 2, 3, 4]) {
+      final raw = File('assets/tongbian/g3a/chinese-unit$n-wordchain-items.json')
+          .readAsStringSync();
+      expect(raw.contains('」都含有「'), isFalse, reason: 'unit$n 接龙解析');
+    }
+    for (final n in [1, 2]) {
+      final raw = File('assets/tongbian/g3a/chinese-learn-unit$n.json').readAsStringSync();
+      for (final bad in ['雨天的字常和水有关', '说说哪些字的样子很像', '和天气有什么关系', '亮闪闪的东西有关']) {
+        expect(raw.contains(bad), isFalse, reason: bad);
+      }
+    }
+  });
+
+  test('第四批：糊/葫/凌释义、L6 文案、spot-u1-1 干扰项不含清', () {
+    String raw(String f) => File('assets/tongbian/g3a/$f').readAsStringSync();
+    expect(raw('chinese-learn-unit1.json'), contains('不清楚、不明白（糊涂、模糊）'));
+    expect(raw('chinese-learn-unit4.json'), isNot(contains('葫芦的第一个字')));
+    expect(raw('chinese-learn-unit2.json'), contains('冰；也指杂乱（凌乱）'));
+    expect(raw('chinese-learn-unit2.json'), contains('水果、植物、天气'));
+    final spot = _json('chinese-g3a-spot-items.json');
+    final u1 = (spot['units'] as List).first['items'] as List;
+    final it = u1.firstWhere((e) => e['id'] == 'spot-u1-1');
+    expect((it['errors'] as List).first['options'], ['晴', '情', '请']);
+  });
 }

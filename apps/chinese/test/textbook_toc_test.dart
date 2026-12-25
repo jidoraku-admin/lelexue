@@ -135,11 +135,12 @@ void main() {
     expect(chineseUnitLabel(8), '第八单元');
     expect(_toc.storyLabel(1), '${_toc.lessonLabel(1, 1)} · 剧情');
     expect(_toc.storyLabel(3), '${_toc.lessonLabel(1, 3)} · 剧情');
-    expect(_toc.storyLabel(4), '${chineseUnitLabel(2)} · 剧情');
-    expect(
-      _toc.storyLabel(10),
-      '${chineseUnitLabel(_toc.unitNumbers.last)} · 剧情',
-    );
+    // 单元只有一章剧情时，也写章所在那一课的课名。
+    final l4 = _toc.lessonsOf(2).firstWhere((l) => l.stories.contains(4));
+    expect(_toc.storyLabel(4), '${_toc.lessonLabel(2, l4.no)} · 剧情');
+    final last = _toc.unitNumbers.last;
+    final l10 = _toc.lessonsOf(last).firstWhere((l) => l.stories.contains(10));
+    expect(_toc.storyLabel(10), '${_toc.lessonLabel(last, l10.no)} · 剧情');
   });
 
   testWidgets('只换数据：第二册假目录（2 个单元、册名不同）不改代码即可进入学习', (t) async {

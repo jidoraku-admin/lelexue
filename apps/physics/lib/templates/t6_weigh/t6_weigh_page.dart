@@ -1129,7 +1129,7 @@ class CylinderPainter extends CustomPainter {
         final tp = TextPainter(
           text: TextSpan(
             text: v.round().toString(),
-            style: TextStyle(color: ink, fontSize: 11),
+            style: TextStyle(fontFamily: LxTheme.fontFamily, color: ink, fontSize: 11),
           ),
           textDirection: TextDirection.ltr,
         )..layout();

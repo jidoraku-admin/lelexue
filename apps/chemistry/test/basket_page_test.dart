@@ -88,6 +88,8 @@ void main() {
     await _put(tester, ice.id, 'chemical');
     expect(find.byKey(const Key('basket-hint')), findsOneWidget);
     expect(find.textContaining(ice.reason), findsNothing);
+    // 提示点名这件东西和放错的篮子，不只是通用一句。
+    expect(find.textContaining('「${ice.label}」不属于「'), findsOneWidget);
     expect(find.byKey(Key('basket-card-${ice.id}')), findsOneWidget);
     await _put(tester, ice.id, 'physical');
     expect(find.byKey(Key('basket-in-${ice.id}')), findsOneWidget);

@@ -16,31 +16,36 @@ void main() {
     }
   });
 
-  testWidgets('点喇叭朗读本屏英文，演示屏是操作提示', (tester) async {
-    final lesson = (await tester.runAsync(
-      () => loadExplainLesson('Unit 1', 1),
-    ))!;
-    final spoken = <String>[];
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: EnglishExplainScreens(
-              lesson: lesson,
-              speak: (t) async => spoken.add(t),
+  for (final (name, size) in [
+    ('手机 390×844', const Size(390, 844)),
+    ('网页 1280×800', const Size(1280, 800)),
+  ]) {
+    testWidgets('点喇叭朗读本屏英文，演示屏是操作提示（$name）', (tester) async {
+      final lesson = (await tester.runAsync(
+        () => loadExplainLesson('Unit 1', 1),
+      ))!;
+      final spoken = <String>[];
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: EnglishExplainScreens(
+                lesson: lesson,
+                speak: (t) async => spoken.add(t),
+              ),
             ),
           ),
         ),
-      ),
-    );
-    expect(find.byKey(const Key('explainVisual-演示')), findsOneWidget);
-    expect(find.textContaining('动手试一试：'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('explainSpeaker-是什么')));
-    await tester.pump(const Duration(seconds: 10));
-    expect(spoken, contains('Hello'));
-    expect(tester.takeException(), isNull);
-  });
+      );
+      expect(find.byKey(const Key('explainVisual-演示')), findsOneWidget);
+      expect(find.textContaining('动手试一试：'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('explainSpeaker-是什么')));
+      await tester.pump(const Duration(seconds: 10));
+      expect(spoken, contains('Hello'));
+      expect(tester.takeException(), isNull);
+    });
+  }
 }

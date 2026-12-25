@@ -62,6 +62,8 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
   final Set<String> _played = {};
   SpeedTrackScene? _scene;
   double _flag = 0;
+  // 拖动时累计的未取整位置：每次移动只有几个像素，直接取整会一直原地不动。
+  double _flagRaw = 0;
   SpeedUnit _unit = SpeedUnit.metersPerSecond;
   final _input = TextEditingController();
   int _misses = 0;
@@ -118,6 +120,7 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
     _run.value = 0;
     _ran = false;
     _flag = 0;
+    _flagRaw = 0;
     _unit = SpeedUnit.metersPerSecond;
     _input.clear();
     _misses = 0;
@@ -129,7 +132,8 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
 
   void _drag(double dx, double width) {
     final len = _scene!.trackLength;
-    final raw = _flag + dx / width * len;
+    final raw = (_flagRaw + dx / width * len).clamp(0.0, len);
+    _flagRaw = raw;
     _run.stop();
     _run.value = 0;
     _ran = false;
@@ -435,12 +439,28 @@ class _TrackPainter extends CustomPainter {
       ..color = ink
       ..strokeWidth = 1;
     canvas.drawLine(const Offset(0, y), Offset(size.width, y), line);
-    for (var m = 0; m <= length.floor(); m += 5) {
-      canvas.drawLine(
-        Offset(x(m.toDouble()), y),
-        Offset(x(m.toDouble()), y + 8),
-        line,
-      );
+    // 刻度每隔 step 米一格并标数字（至少 4 格、至多 8 格），旗位置才读得出来。
+    var step = 1;
+    for (final c in const [1, 2, 5, 10, 20, 25, 50]) {
+      step = c;
+      if (length / c <= 8) break;
+    }
+    for (var m = 0; m <= length.floor(); m += step) {
+      final tx = x(m.toDouble());
+      canvas.drawLine(Offset(tx, y), Offset(tx, y + 8), line);
+      final tp = TextPainter(
+        text: TextSpan(
+          text: '$m',
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            color: ink,
+            fontSize: 11,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final dx = (tx - tp.width / 2).clamp(0.0, size.width - tp.width);
+      tp.paint(canvas, Offset(dx, y + 10));
     }
     // 小车（起点处的小方块）与终点旗。
     canvas.drawRRect(

@@ -15,10 +15,19 @@ class ParticleBenchPage extends StatefulWidget {
     super.key,
     required this.scoring,
     required this.task,
+    this.runLabel,
+    this.onTaskDone,
   });
 
   final ChemistryScoring scoring;
   final ParticleTask task;
+
+  /// 连续出题时的进度文字（如「第 2 / 4 题」）；单题入口为空。
+  final String? runLabel;
+
+  /// 连续出题时：本题做对后点「下一题」回调（参数为是否第一次检查就对）；
+  /// 为空则本页自己走结算页（单题入口）。
+  final void Function(bool firstTryCorrect)? onTaskDone;
 
   @override
   State<ParticleBenchPage> createState() => _ParticleBenchPageState();
@@ -65,6 +74,40 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
   @override
   Widget build(BuildContext context) {
     final t = widget.task;
+    if (_done && widget.onTaskDone != null) {
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: t.title,
+        report: ChemReportButton(targetId: t.title),
+        onClose: () => Navigator.of(context).maybePop(),
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (widget.runLabel != null) Text(widget.runLabel!),
+              const SizedBox(height: 12),
+              Text(
+                _firstOk ? '搭对了！' : '调整后搭对了。',
+                key: const Key('particle-run-ok'),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: LxColors.text,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(t.explain, style: const TextStyle(color: LxColors.text)),
+              const SizedBox(height: 16),
+              LxButton.primary(
+                key: const Key('particle-run-next'),
+                onPressed: () => widget.onTaskDone!(_firstOk),
+                label: '下一题',
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     if (_done) {
       return LessonScaffold(
         subject: 'chemistry',
@@ -82,9 +125,11 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
                 color: LxColors.brandAccent,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Text(
-                '✓ 搭对了！台面上的粒子正好符合这一课的结论。',
-                style: TextStyle(
+              child: Text(
+                _firstOk
+                    ? '✓ 搭对了！${t.explain}'
+                    : '✓ 调整之后搭对了，这一局不记一次答对。${t.explain}',
+                style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   color: LxColors.text,
                 ),
@@ -133,6 +178,7 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
 
   /// 比例类规则按台面情况区分错在哪（缺一种、某一种偏少、偏多）；其余规则用数据里的提示。
   String _hintFor(ParticleTask t, ParticleRule r) {
+    if (r.type == 'balanced') return _balancedHint(t, r);
     if (r.type != 'ratio') return r.hint;
     final a = t.particles.firstWhere((p) => p.id == r.args['a']);
     final b = t.particles.firstWhere((p) => p.id == r.args['b']);
@@ -150,10 +196,41 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
     return '「${short(a.label)}」相对「${short(b.label)}」放多了，再调一调。';
   }
 
+  /// 配平类规则：指出具体哪种原子左右不相等（只说个数，不说答案）。
+  String _balancedHint(ParticleTask t, ParticleRule r) {
+    final left = (r.args['left']! as List).cast<String>();
+    final right = (r.args['right']! as List).cast<String>();
+    final byId = {for (final p in t.particles) p.id: p};
+    int n(String id) => _state[id] ?? 0;
+    if ([...left, ...right].any((id) => n(id) <= 0)) {
+      return '每种物质至少要放 1 个，再数一数。';
+    }
+    Map<String, int> total(List<String> side) {
+      final m = <String, int>{};
+      for (final id in side) {
+        byId[id]!.atoms.forEach((e, c) => m[e] = (m[e] ?? 0) + c * n(id));
+      }
+      return m;
+    }
+
+    final l = total(left);
+    final rr = total(right);
+    for (final e in l.keys) {
+      if (l[e] != rr[e]) {
+        return '$e 原子：左边 ${l[e]} 个，右边 ${rr[e] ?? 0} 个，还不相等，调一调系数。';
+      }
+    }
+    return '左右两边原子数已经相等了，但系数还能约成更简单的整数比。';
+  }
+
   Widget _content(ParticleTask t) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (widget.runLabel != null) ...[
+          Text(widget.runLabel!, key: const Key('particle-run-label')),
+          const SizedBox(height: 8),
+        ],
         const Text(
           '点＋／－往台面放粒子，数一数，搭好后点「检查」；第一次检查就对才算一次答对，错了可以调整后再检查。',
           style: TextStyle(fontSize: 18, color: LxColors.text),
