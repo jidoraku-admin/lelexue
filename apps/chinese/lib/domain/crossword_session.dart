@@ -34,6 +34,27 @@ CrossPair? pickCrossPair(List<String> words, int round) {
   return pairs[round % pairs.length];
 }
 
+/// 一局取至多 [maxPairs] 组互不重复用词的交叉词对（每个词一条线索，三组即 6 题），
+/// 起点按 [round] 轮转；词不够时少于 [maxPairs] 组。
+List<CrossPair> pickCrossPairs(
+  List<String> words,
+  int round, {
+  int maxPairs = 3,
+}) {
+  final out = <CrossPair>[];
+  var pool = List<String>.of(words);
+  for (var k = 0; k < maxPairs; k++) {
+    final p = pickCrossPair(pool, round);
+    if (p == null) break;
+    out.add(p);
+    pool = [
+      for (final w in pool)
+        if (w != p.across && w != p.down) w,
+    ];
+  }
+  return out;
+}
+
 class CrossCell {
   const CrossCell(this.row, this.col, this.char, {this.given = false});
   final int row;

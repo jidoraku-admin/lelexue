@@ -35,14 +35,28 @@ class CrosswordPage extends StatefulWidget {
 
 class _CrosswordPageState extends State<CrosswordPage> {
   int _round = 0;
+  late List<CrossPair> _pairs = pickCrossPairs(widget.words, _round);
+  int _stage = 0;
+  int _doneFirstTry = 0;
+  int _doneTotal = 0;
   late CrosswordSession? _s = _make();
   bool _bounce = false;
   bool _guide = true;
 
-  CrosswordSession? _make() {
-    final p = pickCrossPair(widget.words, _round);
-    return p == null ? null : CrosswordSession(p, widget.onAnswer);
-  }
+  CrosswordSession? _make() => _stage < _pairs.length
+      ? CrosswordSession(_pairs[_stage], widget.onAnswer)
+      : null;
+
+  bool get _lastStage => _stage >= _pairs.length - 1;
+
+  void _nextStage() => setState(() {
+    final s = _s!;
+    _doneFirstTry += s.firstTryCorrect;
+    _doneTotal += s.blankCount;
+    _stage++;
+    _s = _make();
+    _bounce = false;
+  });
 
   void _tap(int b) {
     final s = _s!;
@@ -50,12 +64,18 @@ class _CrosswordPageState extends State<CrosswordPage> {
       _guide = false;
       final o = s.tapBank(b);
       _bounce = o == CrossOutcome.bounced;
-      if (o == CrossOutcome.filled && s.isDone) widget.onComplete?.call();
+      if (o == CrossOutcome.filled && s.isDone && _lastStage) {
+        widget.onComplete?.call();
+      }
     });
   }
 
   void _again() => setState(() {
     _round++;
+    _pairs = pickCrossPairs(widget.words, _round);
+    _stage = 0;
+    _doneFirstTry = 0;
+    _doneTotal = 0;
     _s = _make();
     _bounce = false;
   });
@@ -107,6 +127,34 @@ class _CrosswordPageState extends State<CrosswordPage> {
       );
     }
     final total = s.blankCount;
+    if (s.isDone && !_lastStage) {
+      return LessonScaffold(
+        subject: 'chinese',
+        title: widget.title,
+        report: chineseReportButton(
+          targetId: 'crossword',
+          kind: FeedbackTargetKind.game,
+        ),
+        phase: 1,
+        step: total,
+        total: total,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('填出了「${s.pair.across}」和「${s.pair.down}」'),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                key: const ValueKey('cross-next-stage'),
+                onPressed: _nextStage,
+                child: Text('下一组（${_stage + 2}/${_pairs.length}）'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     if (s.isDone) {
       return LessonScaffold(
         subject: 'chinese',
@@ -121,11 +169,12 @@ class _CrosswordPageState extends State<CrosswordPage> {
         onClose: () => Navigator.of(context).maybePop(),
         body: SettlementPanel(
           key: const ValueKey('cross-result'),
-          firstTryCorrect: s.firstTryCorrect,
-          total: total,
-          rewardText: '这一局你填出了「${s.pair.across}」和「${s.pair.down}」',
+          firstTryCorrect: _doneFirstTry + s.firstTryCorrect,
+          total: _doneTotal + total,
+          rewardText: '这一局你填出了 ${_pairs.length * 2} 个词',
           learned: [
-            for (final w in [s.pair.across, s.pair.down])
+            for (final p in _pairs)
+              for (final w in [p.across, p.down])
               SettlementLearnedItem(
                 title: w,
                 explanation: widget.explanations[w] ?? '「$w」是本单元课本里的词语。',
