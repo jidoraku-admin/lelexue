@@ -5,6 +5,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/build_loader.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../chem_settlement.dart';
 import 'build_button_theme.dart';
 import '../report_entry.dart';
 
@@ -26,6 +27,8 @@ class _BuildPageState extends State<BuildPage> {
   String? _tip;
   String? _result;
   bool _passed = false;
+  bool _firstTry = false;
+  bool _showSettlement = false;
 
   @override
   void initState() {
@@ -37,6 +40,7 @@ class _BuildPageState extends State<BuildPage> {
 
   void _onResult(BuildResult r) {
     if (r.attempt == 1) {
+      _firstTry = r.completed;
       widget.scoring.recordAnswer(
         knowledgePointId: widget.question.knowledgePointId,
         level: widget.question.level,
@@ -87,6 +91,33 @@ class _BuildPageState extends State<BuildPage> {
         ),
       );
     }
+    if (_showSettlement) {
+      // C-IN-85：装对后进统一结算页。
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: q.displayTitle,
+        report: ChemReportButton(targetId: q.title),
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: ChemSettlement(
+          firstTryCorrect: _firstTry ? 1 : 0,
+          total: 1,
+          learned: [
+            SettlementLearnedItem(
+              title: q.displayTitle,
+              explanation: q.explain,
+            ),
+          ],
+          onReplay: () => setState(() {
+            _showSettlement = false;
+            _engine.clear();
+            _result = null;
+            _tip = null;
+            _passed = false;
+          }),
+        ),
+      );
+    }
     return LessonScaffold(
       subject: 'chemistry',
       title: q.displayTitle,
@@ -94,7 +125,8 @@ class _BuildPageState extends State<BuildPage> {
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        // 底部留白，按钮不贴底。
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -108,7 +140,19 @@ class _BuildPageState extends State<BuildPage> {
               Text('安全提示：$_tip', style: const TextStyle(color: LxColors.text)),
             if (_result != null)
               _passed
-                  ? FeedbackSheet.correct(message: _result!)
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        FeedbackSheet.correct(message: _result!),
+                        const SizedBox(height: 8),
+                        LxButton.primary(
+                          key: const Key('build-to-settlement'),
+                          onPressed: () =>
+                              setState(() => _showSettlement = true),
+                          label: '看本局结算',
+                        ),
+                      ],
+                    )
                   : FeedbackSheet.explain(
                       message: _result!,
                       onContinue: () => setState(() => _result = null),

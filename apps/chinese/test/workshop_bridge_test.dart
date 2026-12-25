@@ -7,7 +7,7 @@ import 'package:lelexue_chinese/domain/workshop_bridge_session.dart';
 import 'package:lelexue_chinese/ui/char_card_view.dart';
 import 'package:lelexue_chinese/ui/workshop_bridge_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show ChoiceState, ChoiceTile;
+import 'package:shared/widgets/widgets.dart' show ChoiceState, ChoiceTile, SettlementPanel;
 
 import 'volume_paths.dart';
 
@@ -97,7 +97,13 @@ void main() {
     await t.tap(find.byKey(const ValueKey('bridge-option-扬')));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('bridge-reason')), findsOneWidget);
-    await t.tap(find.byKey(const ValueKey('bridge-back')));
+    expect(find.byKey(const ValueKey('bridge-settlement')), findsOneWidget);
+    await expectLater(
+      find.byType(SettlementPanel),
+      matchesGoldenFile('goldens/ch139_workshop_bridge_settlement.png'),
+    );
+    await t.ensureVisible(find.text('回到课'));
+    await t.tap(find.text('回到课'));
     await t.pumpAndSettle();
     expect(find.byType(WorkshopBridgePage), findsNothing);
   });
