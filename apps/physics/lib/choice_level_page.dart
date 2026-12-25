@@ -51,6 +51,12 @@ class ChoiceLevelPage extends StatefulWidget {
   State<ChoiceLevelPage> createState() => _ChoiceLevelPageState();
 }
 
+/// 「学到了」只写本关知识点：取反馈里「」中的一句，去掉「回答正确。灯灯：」这类客套话（PH-IN-111）。
+String _learnedText(String feedback) {
+  final m = RegExp('「(.+)」').firstMatch(feedback);
+  return m == null ? feedback : m.group(1)!;
+}
+
 class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
   final List<bool> _results = [];
   // 先学后练（PH-IN-15）：有学习入口时，答错的题排到本组末尾再来一次，
@@ -314,7 +320,7 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
             learned: [
               SettlementLearnedItem(
                 title: widget.level.title,
-                explanation: widget.level.correctFeedback,
+                explanation: _learnedText(widget.level.correctFeedback),
               ),
             ],
             onReplay: widget.onGoLearn == null

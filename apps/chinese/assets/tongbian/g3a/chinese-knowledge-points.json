@@ -39,27 +39,27 @@
    "radical": {
     "c-start-zhao": "chinese.g3.v1.u01.k101",
     "c-yang": "chinese.g3.v1.u01.k101",
-    "c-ai": "chinese.g3.v1.u01.k103",
     "c-du": "chinese.g3.v1.u01.k101",
-    "c-song": "chinese.g3.v1.u01.k103",
     "c-qiu": "chinese.g3.v1.u01.k101",
     "c-hu": "chinese.g3.v1.u01.k101",
     "c-shi": "chinese.g3.v1.u01.k102",
-    "c-jia": "chinese.g3.v1.u01.k102"
+    "c-jia": "chinese.g3.v1.u01.k102",
+    "c-u1-8f70": "chinese.g3.v1.u01.k102",
+    "c-u1-8352": "chinese.g3.v1.u01.k102",
+    "c-ai": "chinese.g3.v1.u01.k103",
+    "c-song": "chinese.g3.v1.u01.k103",
+    "c-u1-4f8b": "chinese.g3.v1.u01.k103",
+    "c-u1-7cca": "chinese.g3.v1.u01.k103"
    },
    "falling": {
-    "t-zhao": "chinese.g3.v1.u01.k101",
-    "t-yang": "chinese.g3.v1.u01.k101",
-    "t-ai": "chinese.g3.v1.u01.k103",
-    "d-hu": "chinese.g3.v1.u01.k101",
-    "d-du": "chinese.g3.v1.u01.k101",
-    "d-re": "chinese.g3.v1.u01.k101",
-    "d-shi": "chinese.g3.v1.u01.k102",
-    "g2-t-shi": "chinese.g3.v1.u01.k102",
-    "g2-t-run": "chinese.g3.v1.u01.k102",
-    "g2-d-jia": "chinese.g3.v1.u01.k102",
-    "g2-d-kuang": "chinese.g3.v1.u01.k102",
-    "g2-d-huang": "chinese.g3.v1.u01.k102"
+    "t-0": "chinese.g3.v1.u01.k101",
+    "t-1": "chinese.g3.v1.u01.k101",
+    "t-2": "chinese.g3.v1.u01.k101",
+    "t-3": "chinese.g3.v1.u01.k101",
+    "d-0": "chinese.g3.v1.u01.k103",
+    "d-1": "chinese.g3.v1.u01.k102",
+    "d-2": "chinese.g3.v1.u01.k103",
+    "d-3": "chinese.g3.v1.u01.k102"
    },
    "wordchain": {
     "*": "chinese.g3.v1.u01.k150"
@@ -111,30 +111,31 @@
    },
    "radical": {
     "c-start-tiao": "chinese.g3.v1.u02.k104",
-    "c-dou": "chinese.g3.v1.u02.k107",
-    "c-zhen": "chinese.g3.v1.u02.k107",
-    "c-yin": "chinese.g3.v1.u02.k107",
+    "c-feng": "chinese.g3.v1.u02.k104",
+    "c-u2-5ead": "chinese.g3.v1.u02.k104",
+    "c-u2-672a": "chinese.g3.v1.u02.k104",
+    "c-zong": "chinese.g3.v1.u02.k105",
+    "c-zhu": "chinese.g3.v1.u02.k105",
+    "c-u2-7c98": "chinese.g3.v1.u02.k105",
+    "c-u2-5370": "chinese.g3.v1.u02.k105",
     "c-mei": "chinese.g3.v1.u02.k106",
     "c-yue": "chinese.g3.v1.u02.k106",
     "c-you": "chinese.g3.v1.u02.k106",
-    "c-feng": "chinese.g3.v1.u02.k104",
-    "c-zong": "chinese.g3.v1.u02.k105",
-    "c-zhu": "chinese.g3.v1.u02.k105"
+    "c-u2-5319": "chinese.g3.v1.u02.k106",
+    "c-dou": "chinese.g3.v1.u02.k107",
+    "c-zhen": "chinese.g3.v1.u02.k107",
+    "c-yin": "chinese.g3.v1.u02.k107",
+    "c-u2-97f5": "chinese.g3.v1.u02.k107"
    },
    "falling": {
-    "t-tiao": "chinese.g3.v1.u02.k104",
-    "t-dou": "chinese.g3.v1.u02.k107",
-    "t-zhen": "chinese.g3.v1.u02.k107",
-    "t-ji": "chinese.g3.v1.u02.k106",
-    "d-yin": "chinese.g3.v1.u02.k107",
-    "d-mei": "chinese.g3.v1.u02.k106",
-    "d-yue": "chinese.g3.v1.u02.k106",
-    "d-you": "chinese.g3.v1.u02.k106",
-    "g5-t-lie": "chinese.g3.v1.u02.k105",
-    "g5-t-ze": "chinese.g3.v1.u02.k105",
-    "g5-d-zeng": "chinese.g3.v1.u02.k105",
-    "g5-d-zhu": "chinese.g3.v1.u02.k105",
-    "g5-d-nian": "chinese.g3.v1.u02.k105"
+    "t-0": "chinese.g3.v1.u02.k104",
+    "t-1": "chinese.g3.v1.u02.k104",
+    "t-2": "chinese.g3.v1.u02.k104",
+    "t-3": "chinese.g3.v1.u02.k104",
+    "d-0": "chinese.g3.v1.u02.k105",
+    "d-1": "chinese.g3.v1.u02.k105",
+    "d-2": "chinese.g3.v1.u02.k105",
+    "d-3": "chinese.g3.v1.u02.k105"
    },
    "wordchain": {
     "*": "chinese.g3.v1.u02.k150"
@@ -202,30 +203,28 @@
     "cz10-厘": "chinese.g3.v1.u03.k110"
    },
    "radical": {
+    "c-miao": "chinese.g3.v1.u03.k108",
+    "c-feng": "chinese.g3.v1.u03.k108",
+    "c-u3-772f": "chinese.g3.v1.u03.k108",
+    "c-u3-54e6": "chinese.g3.v1.u03.k108",
     "c-start-chi": "chinese.g3.v1.u03.k109",
     "c-kuo": "chinese.g3.v1.u03.k109",
+    "c-tao2": "chinese.g3.v1.u03.k109",
+    "c-u3-9002": "chinese.g3.v1.u03.k109",
     "c-gao": "chinese.g3.v1.u03.k110",
     "c-tao": "chinese.g3.v1.u03.k110",
     "c-fang": "chinese.g3.v1.u03.k110",
-    "c-tao2": "chinese.g3.v1.u03.k109",
-    "c-mo": "chinese.g3.v1.u03.k110",
-    "c-miao": "chinese.g3.v1.u03.k108",
-    "c-feng": "chinese.g3.v1.u03.k108"
+    "c-mo": "chinese.g3.v1.u03.k110"
    },
    "falling": {
-    "t-tao": "chinese.g3.v1.u03.k110",
-    "t-fang": "chinese.g3.v1.u03.k110",
-    "t-ji": "chinese.g3.v1.u03.k110",
-    "t-tan": "chinese.g3.v1.u03.k109",
-    "d-kuo": "chinese.g3.v1.u03.k109",
-    "d-tao": "chinese.g3.v1.u03.k109",
-    "d-wang": "chinese.g3.v1.u03.k110",
-    "d-mo": "chinese.g3.v1.u03.k110",
-    "g8-t-e": "chinese.g3.v1.u03.k108",
-    "g8-t-miao": "chinese.g3.v1.u03.k108",
-    "g8-d-mi": "chinese.g3.v1.u03.k108",
-    "g8-d-feng": "chinese.g3.v1.u03.k108",
-    "g8-d-ou": "chinese.g3.v1.u03.k108"
+    "t-0": "chinese.g3.v1.u03.k108",
+    "t-1": "chinese.g3.v1.u03.k108",
+    "t-2": "chinese.g3.v1.u03.k108",
+    "t-3": "chinese.g3.v1.u03.k108",
+    "d-0": "chinese.g3.v1.u03.k109",
+    "d-1": "chinese.g3.v1.u03.k109",
+    "d-2": "chinese.g3.v1.u03.k109",
+    "d-3": "chinese.g3.v1.u03.k109"
    },
    "wordchain": {
     "*": "chinese.g3.v1.u03.k150"
@@ -285,13 +284,21 @@
     "cz13-乏": "chinese.g3.v1.u04.k113"
    },
    "radical": {
-    "c-start-yan": "chinese.g3.v1.u04.k112",
-    "c-ge": "chinese.g3.v1.u04.k112",
-    "c-yao": "chinese.g3.v1.u04.k112",
-    "c-jue": "chinese.g3.v1.u04.k111",
-    "c-you": "chinese.g3.v1.u04.k113",
-    "c-zha": "chinese.g3.v1.u04.k113",
-    "c-shou": "chinese.g3.v1.u04.k111"
+    "c-u4-666e": "chinese.g3.v1.u04.k111",
+    "c-u4-77e9": "chinese.g3.v1.u04.k111",
+    "c-u4-4e2b": "chinese.g3.v1.u04.k111",
+    "c-u4-5bab": "chinese.g3.v1.u04.k111",
+    "c-u4-54bd": "chinese.g3.v1.u04.k112",
+    "c-u4-56bc": "chinese.g3.v1.u04.k112",
+    "c-u4-54ac": "chinese.g3.v1.u04.k112",
+    "c-u4-541e": "chinese.g3.v1.u04.k112",
+    "c-u4-53fc": "chinese.g3.v1.u04.k112",
+    "c-u4-5543": "chinese.g3.v1.u04.k112",
+    "c-u4-542b": "chinese.g3.v1.u04.k112",
+    "c-u4-5ba3": "chinese.g3.v1.u04.k113",
+    "c-u4-6050": "chinese.g3.v1.u04.k113",
+    "c-u4-8bf1": "chinese.g3.v1.u04.k113",
+    "c-u4-6bc5": "chinese.g3.v1.u04.k113"
    },
    "falling": {
     "t-ge": "chinese.g3.v1.u04.k112",
@@ -300,16 +307,7 @@
     "d-jue": "chinese.g3.v1.u04.k111",
     "d-you": "chinese.g3.v1.u04.k113",
     "d-zha": "chinese.g3.v1.u04.k113",
-    "d-shou": "chinese.g3.v1.u04.k111",
-    "g11-t-hu": "chinese.g3.v1.u04.k111",
-    "g11-t-kui": "chinese.g3.v1.u04.k111",
-    "g11-d-jue": "chinese.g3.v1.u04.k111",
-    "g11-d-shou": "chinese.g3.v1.u04.k111",
-    "g11-d-lian": "chinese.g3.v1.u04.k111",
-    "g13-t-fan": "chinese.g3.v1.u04.k113",
-    "g13-d-zha": "chinese.g3.v1.u04.k113",
-    "g13-d-you": "chinese.g3.v1.u04.k113",
-    "g13-d-ji": "chinese.g3.v1.u04.k113"
+    "d-shou": "chinese.g3.v1.u04.k111"
    },
    "wordchain": {
     "*": "chinese.g3.v1.u04.k150"
@@ -346,19 +344,21 @@
     "c-pi": "chinese.g3.v1.u05.k114",
     "c-yao": "chinese.g3.v1.u05.k114",
     "c-bu": "chinese.g3.v1.u05.k114",
-    "c-diao": "chinese.g3.v1.u05.k115",
     "c-cang": "chinese.g3.v1.u05.k114",
-    "c-pu": "chinese.g3.v1.u05.k115"
+    "c-diao": "chinese.g3.v1.u05.k115",
+    "c-pu": "chinese.g3.v1.u05.k115",
+    "c-u5-82f1": "chinese.g3.v1.u05.k115",
+    "c-u5-800d": "chinese.g3.v1.u05.k115"
    },
    "falling": {
-    "t-da": "chinese.g3.v1.u05.k114",
-    "t-pi": "chinese.g3.v1.u05.k114",
-    "t-yao": "chinese.g3.v1.u05.k114",
-    "t-long": "chinese.g3.v1.u05.k115",
-    "d-diao": "chinese.g3.v1.u05.k115",
-    "d-cang": "chinese.g3.v1.u05.k114",
-    "d-pu": "chinese.g3.v1.u05.k115",
-    "d-lian": "chinese.g3.v1.u05.k115"
+    "t-0": "chinese.g3.v1.u05.k114",
+    "t-1": "chinese.g3.v1.u05.k114",
+    "t-2": "chinese.g3.v1.u05.k114",
+    "t-3": "chinese.g3.v1.u05.k114",
+    "d-0": "chinese.g3.v1.u05.k115",
+    "d-1": "chinese.g3.v1.u05.k115",
+    "d-2": "chinese.g3.v1.u05.k115",
+    "d-3": "chinese.g3.v1.u05.k115"
    },
    "wordchain": {
     "*": "chinese.g3.v1.u05.k150"
@@ -420,28 +420,32 @@
     "cz16-划": "chinese.g3.v1.u06.k116"
    },
    "radical": {
+    "c-qi": "chinese.g3.v1.u06.k116",
+    "c-lan": "chinese.g3.v1.u06.k116",
+    "c-u6-9976": "chinese.g3.v1.u06.k116",
+    "c-u6-4f18": "chinese.g3.v1.u06.k116",
     "c-start-tan": "chinese.g3.v1.u06.k117",
     "c-bin": "chinese.g3.v1.u06.k117",
     "c-yu": "chinese.g3.v1.u06.k117",
-    "c-jin": "chinese.g3.v1.u06.k118",
-    "c-qi": "chinese.g3.v1.u06.k116",
-    "c-mian": "chinese.g3.v1.u06.k118",
     "c-cai": "chinese.g3.v1.u06.k117",
-    "c-lan": "chinese.g3.v1.u06.k116",
+    "c-jin": "chinese.g3.v1.u06.k118",
+    "c-mian": "chinese.g3.v1.u06.k118",
+    "c-u6-5174": "chinese.g3.v1.u06.k118",
+    "c-u6-878d": "chinese.g3.v1.u06.k118",
     "c-ao": "chinese.g3.v1.u06.k119",
-    "c-ban": "chinese.g3.v1.u06.k119"
+    "c-ban": "chinese.g3.v1.u06.k119",
+    "c-u6-8d38": "chinese.g3.v1.u06.k119",
+    "c-u6-6127": "chinese.g3.v1.u06.k119"
    },
    "falling": {
-    "t-bin": "chinese.g3.v1.u06.k117",
-    "t-tan": "chinese.g3.v1.u06.k117",
-    "t-yu": "chinese.g3.v1.u06.k117",
-    "t-dan": "chinese.g3.v1.u06.k116",
-    "t-jin": "chinese.g3.v1.u06.k118",
-    "t-ao": "chinese.g3.v1.u06.k119",
-    "d-fan": "chinese.g3.v1.u06.k117",
-    "d-qi": "chinese.g3.v1.u06.k116",
-    "d-mian": "chinese.g3.v1.u06.k118",
-    "d-shao": "chinese.g3.v1.u06.k118"
+    "t-0": "chinese.g3.v1.u06.k116",
+    "t-1": "chinese.g3.v1.u06.k116",
+    "t-2": "chinese.g3.v1.u06.k116",
+    "t-3": "chinese.g3.v1.u06.k116",
+    "d-0": "chinese.g3.v1.u06.k117",
+    "d-1": "chinese.g3.v1.u06.k117",
+    "d-2": "chinese.g3.v1.u06.k117",
+    "d-3": "chinese.g3.v1.u06.k117"
    },
    "wordchain": {
     "*": "chinese.g3.v1.u06.k150"
@@ -487,32 +491,32 @@
     "cz21-击": "chinese.g3.v1.u07.k121"
    },
    "radical": {
+    "c-tai": "chinese.g3.v1.u07.k120",
+    "c-mo": "chinese.g3.v1.u07.k120",
+    "c-u7-8fd4": "chinese.g3.v1.u07.k120",
+    "c-u7-4ea6": "chinese.g3.v1.u07.k120",
     "c-start-ne": "chinese.g3.v1.u07.k121",
     "c-nan": "chinese.g3.v1.u07.k121",
     "c-ming": "chinese.g3.v1.u07.k121",
-    "c-tai": "chinese.g3.v1.u07.k120",
-    "c-luo": "chinese.g3.v1.u07.k122",
-    "c-mo": "chinese.g3.v1.u07.k120",
     "c-tang": "chinese.g3.v1.u07.k121",
-    "c-xia": "chinese.g3.v1.u07.k122"
+    "c-u7-867e": "chinese.g3.v1.u07.k122",
+    "c-u7-87ba": "chinese.g3.v1.u07.k122",
+    "c-u7-8783": "chinese.g3.v1.u07.k122",
+    "c-u7-87f9": "chinese.g3.v1.u07.k122",
+    "c-u7-9ca4": "chinese.g3.v1.u07.k122",
+    "c-u7-9cab": "chinese.g3.v1.u07.k122",
+    "c-u7-9ca8": "chinese.g3.v1.u07.k122",
+    "c-luo": "chinese.g3.v1.u07.k122"
    },
    "falling": {
-    "t-ne": "chinese.g3.v1.u07.k121",
-    "t-nan": "chinese.g3.v1.u07.k121",
-    "t-ming": "chinese.g3.v1.u07.k121",
-    "d-tai": "chinese.g3.v1.u07.k120",
-    "d-mo": "chinese.g3.v1.u07.k120",
-    "d-tang": "chinese.g3.v1.u07.k121",
-    "d-luo": "chinese.g3.v1.u07.k122",
-    "g20-t-fan": "chinese.g3.v1.u07.k120",
-    "g20-d-tai": "chinese.g3.v1.u07.k120",
-    "g20-d-mo": "chinese.g3.v1.u07.k120",
-    "g20-d-gu": "chinese.g3.v1.u07.k120",
-    "g22-t-ku": "chinese.g3.v1.u07.k122",
-    "g22-t-li": "chinese.g3.v1.u07.k122",
-    "g22-d-xia": "chinese.g3.v1.u07.k122",
-    "g22-d-su": "chinese.g3.v1.u07.k122",
-    "g22-d-bu": "chinese.g3.v1.u07.k122"
+    "t-0": "chinese.g3.v1.u07.k120",
+    "t-1": "chinese.g3.v1.u07.k120",
+    "t-2": "chinese.g3.v1.u07.k120",
+    "t-3": "chinese.g3.v1.u07.k120",
+    "d-0": "chinese.g3.v1.u07.k121",
+    "d-1": "chinese.g3.v1.u07.k121",
+    "d-2": "chinese.g3.v1.u07.k121",
+    "d-3": "chinese.g3.v1.u07.k122"
    },
    "wordchain": {
     "*": "chinese.g3.v1.u07.k150"
@@ -568,28 +572,32 @@
    },
    "radical": {
     "c-start-chi": "chinese.g3.v1.u08.k123",
+    "c-jie": "chinese.g3.v1.u08.k123",
+    "c-u8-53f8": "chinese.g3.v1.u08.k123",
+    "c-u8-5f03": "chinese.g3.v1.u08.k123",
     "c-shou": "chinese.g3.v1.u08.k124",
-    "c-kang": "chinese.g3.v1.u08.k126",
     "c-zhou": "chinese.g3.v1.u08.k124",
+    "c-u8-88d5": "chinese.g3.v1.u08.k124",
+    "c-u8-5dee": "chinese.g3.v1.u08.k124",
+    "c-u8-7741": "chinese.g3.v1.u08.k125",
+    "c-u8-7728": "chinese.g3.v1.u08.k125",
+    "c-u8-77aa": "chinese.g3.v1.u08.k125",
+    "c-u8-7785": "chinese.g3.v1.u08.k125",
+    "c-shang": "chinese.g3.v1.u08.k125",
+    "c-pan": "chinese.g3.v1.u08.k125",
+    "c-kang": "chinese.g3.v1.u08.k126",
     "c-zhan": "chinese.g3.v1.u08.k126",
     "c-zao": "chinese.g3.v1.u08.k126",
-    "c-shang": "chinese.g3.v1.u08.k125",
-    "c-jie": "chinese.g3.v1.u08.k123",
-    "c-pan": "chinese.g3.v1.u08.k125"
+    "c-u8-74f7": "chinese.g3.v1.u08.k126"
    },
    "falling": {
-    "t-chi": "chinese.g3.v1.u08.k123",
-    "t-shou": "chinese.g3.v1.u08.k124",
-    "t-kang": "chinese.g3.v1.u08.k126",
-    "d-zhou": "chinese.g3.v1.u08.k124",
-    "d-zhan": "chinese.g3.v1.u08.k126",
-    "d-zao": "chinese.g3.v1.u08.k126",
-    "d-guo": "chinese.g3.v1.u08.k126",
-    "g25-t-xun": "chinese.g3.v1.u08.k125",
-    "g25-t-su": "chinese.g3.v1.u08.k125",
-    "g25-d-bang": "chinese.g3.v1.u08.k125",
-    "g25-d-shang": "chinese.g3.v1.u08.k125",
-    "g25-d-miao": "chinese.g3.v1.u08.k125"
+    "t-0": "chinese.g3.v1.u08.k123",
+    "t-1": "chinese.g3.v1.u08.k123",
+    "t-2": "chinese.g3.v1.u08.k123",
+    "d-0": "chinese.g3.v1.u08.k124",
+    "d-1": "chinese.g3.v1.u08.k126",
+    "d-2": "chinese.g3.v1.u08.k126",
+    "d-3": "chinese.g3.v1.u08.k124"
    },
    "wordchain": {
     "*": "chinese.g3.v1.u08.k150"

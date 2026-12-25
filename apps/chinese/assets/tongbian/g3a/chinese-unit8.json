@@ -231,120 +231,183 @@
       "id": "c-start-chi",
       "char": "持",
       "pinyin": "chí",
-      "radical": "扌",
+      "radical": "生字",
       "lesson": 23
     },
     "hand": [
       {
+        "id": "c-jie",
+        "char": "皆",
+        "pinyin": "jiē",
+        "radical": "生字",
+        "lesson": 23
+      },
+      {
+        "id": "c-u8-53f8",
+        "char": "司",
+        "pinyin": "sī",
+        "radical": "生字",
+        "lesson": 23
+      },
+      {
+        "id": "c-u8-5f03",
+        "char": "弃",
+        "pinyin": "qì",
+        "radical": "生字",
+        "lesson": 23
+      },
+      {
         "id": "c-shou",
         "char": "授",
         "pinyin": "shòu",
-        "radical": "扌",
+        "radical": "生字",
         "lesson": 24
-      },
-      {
-        "id": "c-kang",
-        "char": "抗",
-        "pinyin": "kàng",
-        "radical": "扌",
-        "lesson": 26
       },
       {
         "id": "c-zhou",
         "char": "洲",
         "pinyin": "zhōu",
-        "radical": "氵",
+        "radical": "生字",
         "lesson": 24
+      },
+      {
+        "id": "c-u8-88d5",
+        "char": "裕",
+        "pinyin": "yù",
+        "radical": "生字",
+        "lesson": 24
+      },
+      {
+        "id": "c-u8-5dee",
+        "char": "差",
+        "pinyin": "chà",
+        "radical": "生字",
+        "lesson": 24
+      },
+      {
+        "id": "c-u8-7741",
+        "char": "睁",
+        "pinyin": "zhēng",
+        "radical": "目",
+        "lesson": 25
+      },
+      {
+        "id": "c-u8-7728",
+        "char": "眨",
+        "pinyin": "zhǎ",
+        "radical": "目",
+        "lesson": 25
+      },
+      {
+        "id": "c-u8-77aa",
+        "char": "瞪",
+        "pinyin": "dèng",
+        "radical": "目",
+        "lesson": 25
+      },
+      {
+        "id": "c-u8-7785",
+        "char": "瞅",
+        "pinyin": "chǒu",
+        "radical": "目",
+        "lesson": 25
+      },
+      {
+        "id": "c-shang",
+        "char": "伤",
+        "pinyin": "shāng",
+        "radical": "生字",
+        "lesson": 25
+      },
+      {
+        "id": "c-pan",
+        "char": "盘",
+        "pinyin": "pán",
+        "radical": "生字",
+        "lesson": 25
+      },
+      {
+        "id": "c-kang",
+        "char": "抗",
+        "pinyin": "kàng",
+        "radical": "生字",
+        "lesson": 26
       },
       {
         "id": "c-zhan",
         "char": "沾",
         "pinyin": "zhān",
-        "radical": "氵",
+        "radical": "生字",
         "lesson": 26
       },
       {
         "id": "c-zao",
         "char": "灶",
         "pinyin": "zào",
-        "radical": "火",
+        "radical": "生字",
         "lesson": 26
       },
       {
-        "id": "c-shang",
-        "char": "伤",
-        "pinyin": "shāng",
-        "radical": "亻",
-        "lesson": 25
-      },
-      {
-        "id": "c-jie",
-        "char": "皆",
-        "pinyin": "jiē",
-        "radical": "白",
-        "lesson": 23
-      },
-      {
-        "id": "c-pan",
-        "char": "盘",
-        "pinyin": "pán",
-        "radical": "皿",
-        "lesson": 25
+        "id": "c-u8-74f7",
+        "char": "瓷",
+        "pinyin": "cí",
+        "radical": "生字",
+        "lesson": 26
       }
     ]
   },
   "stepC_falling": {
     "targets": [
       {
-        "id": "t-chi",
-        "char": "持",
-        "radical": "扌",
+        "id": "t-0",
+        "char": "司",
+        "radical": "生字",
         "lesson": 23
       },
       {
-        "id": "t-shou",
-        "char": "授",
-        "radical": "扌",
-        "lesson": 24
+        "id": "t-1",
+        "char": "皆",
+        "radical": "生字",
+        "lesson": 23
       },
       {
-        "id": "t-kang",
-        "char": "抗",
-        "radical": "扌",
-        "lesson": 26
+        "id": "t-2",
+        "char": "弃",
+        "radical": "生字",
+        "lesson": 23
       }
     ],
     "distractors": [
       {
-        "id": "d-zhou",
-        "char": "洲",
-        "radical": "氵",
+        "id": "d-0",
+        "char": "耐",
+        "radical": "他课字",
         "lesson": 24
       },
       {
-        "id": "d-zhan",
+        "id": "d-1",
+        "char": "瓷",
+        "radical": "他课字",
+        "lesson": 26
+      },
+      {
+        "id": "d-2",
         "char": "沾",
-        "radical": "氵",
+        "radical": "他课字",
         "lesson": 26
       },
       {
-        "id": "d-zao",
-        "char": "灶",
-        "radical": "火",
-        "lesson": 26
-      },
-      {
-        "id": "d-guo",
-        "char": "锅",
-        "radical": "钅",
-        "lesson": 26
+        "id": "d-3",
+        "char": "项",
+        "radical": "他课字",
+        "lesson": 24
       }
     ],
-    "question": "选出偏旁为「扌」的字",
+    "question": "选出本课要认的字（生字表里的字）",
     "lessonGroups": [
       {
         "lesson": 23,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 23 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g23-t-0",
@@ -394,7 +457,7 @@
       },
       {
         "lesson": 24,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 24 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g24-t-0",
@@ -450,7 +513,7 @@
       },
       {
         "lesson": 25,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 25 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g25-t-0",
@@ -506,7 +569,7 @@
       },
       {
         "lesson": 26,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 26 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g26-t-0",
@@ -1981,7 +2044,7 @@
       {
         "id": "tr1",
         "lesson": 23,
-        "sentence": "他不小心摔了一___，膝盖破了皮。",
+        "sentence": "他不小心___倒了，膝盖破了皮。",
         "options": [
           "跌",
           "铁",
@@ -2245,7 +2308,7 @@
       {
         "id": "tr26",
         "lesson": 25,
-        "sentence": "这条路从山脚直通___地，非常平坦。",
+        "sentence": "坐了一夜的船，我们终于回到了___地上。",
         "options": [
           "陆",
           "陕",

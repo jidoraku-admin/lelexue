@@ -48,4 +48,21 @@ void main() {
       }
     });
   }
+
+  // EN-T-459：验收卷读题库时要带题库的 shuffleSalt，正确答案各位置占比 18%～62% 内
+  // （U4 验收卷修前 60% 在第 1 项，修后 40%）；此处防回归，上限取 50%。
+  for (var n = 1; n <= 6; n++) {
+    test('PEP Unit $n：验收卷题库正确答案位置分布不偏', () {
+      final bank = loadAcceptanceBank('pep/unit$n.json');
+      final counts = <int, int>{};
+      for (final q in bank) {
+        counts[q.answer] = (counts[q.answer] ?? 0) + 1;
+      }
+      expect(bank, isNotEmpty);
+      for (final c in counts.values) {
+        expect(c / bank.length, lessThanOrEqualTo(0.5),
+            reason: 'U$n 位置分布 $counts');
+      }
+    });
+  }
 }
