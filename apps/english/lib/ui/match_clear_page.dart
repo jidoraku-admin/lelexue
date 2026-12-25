@@ -54,6 +54,11 @@ class _MatchClearPageState extends State<MatchClearPage> {
       .then((s) => jsonDecode(s) as Map<String, dynamic>);
   final SpeechPlayer _speech = SpeechPlayer();
   MatchClearRound? _round;
+  List<({int rows, int cols, List<MatchPair> pairs})> _levels = const [];
+  int _level = 0;
+  int _doneBefore = 0;
+  final List<String> _learnedEn = [];
+  final List<String> _learnedZh = [];
   Map<String, dynamic>? _data;
   int _seed = 0;
   String? _notice;
@@ -74,25 +79,37 @@ class _MatchClearPageState extends State<MatchClearPage> {
   }
 
   void _start(Map<String, dynamic> data) {
-    final cfg = matchClearFromJson(
+    final levels = matchClearLevelsFromJson(
       data,
       MatchClearPage.unitKeyFor(widget.assetPath),
       lesson: widget.lesson,
       seed: _seed,
     );
-    _round = cfg == null
-        ? null
-        : MatchClearRound(
-            pairs: cfg.pairs,
-            rows: cfg.rows,
-            cols: cfg.cols,
-            seed: _seed++,
-          );
+    _levels = levels ?? const [];
+    _level = 0;
+    _doneBefore = 0;
+    _learnedEn.clear();
+    _learnedZh.clear();
+    _round = null;
+    if (_levels.isNotEmpty) _buildLevel();
+    _seed++;
     _notice = null;
     _finished = false;
     _firstTry = 0;
     _missed = false;
   }
+
+  void _buildLevel() {
+    final l = _levels[_level];
+    _round = MatchClearRound(
+      pairs: l.pairs,
+      rows: l.rows,
+      cols: l.cols,
+      seed: _seed * 7 + _level,
+    );
+  }
+
+  int get _totalPairs => _levels.fold(0, (a, l) => a + l.pairs.length);
 
   void _tap(int i) {
     final r = _round!;
@@ -107,10 +124,25 @@ class _MatchClearPageState extends State<MatchClearPage> {
       _notice = switch (res) {
         MatchTap.cleared => null,
         MatchTap.wrong =>
-          r.justSimplified ? '给你一点提示：选一张牌，它的搭档会亮起来。' : '不是一对，再试试，不扣分。',
+          r.justSimplified ? '给你一点提示：选一张牌，它的搭档会亮起来。' : '不是一对，再试试。',
         _ => null,
       };
-      if (r.isFinished) _finished = true;
+      if (r.isFinished) {
+        // 后面的关会复习前面出过的词：学到的列表里同一个词只记一次。
+        for (var i = 0; i < r.learned.length; i++) {
+          if (_learnedEn.contains(r.learned[i])) continue;
+          _learnedEn.add(r.learned[i]);
+          _learnedZh.add(r.learnedZh[i]);
+        }
+        _doneBefore += r.totalPairs;
+        if (_level + 1 >= _levels.length) {
+          _finished = true;
+        } else {
+          _level++;
+          _buildLevel();
+          _notice = '第 ${_level + 1} 关：这一盘有 ${_levels[_level].pairs.length} 对。';
+        }
+      }
     });
     if (res == MatchTap.cleared) _speech.speak(card.audioId);
   }
@@ -140,12 +172,12 @@ class _MatchClearPageState extends State<MatchClearPage> {
             onEmbeddedFinish: widget.onFinished,
             key: const ValueKey('match-clear-result'),
             firstTryCorrect: _firstTry,
-            total: r.totalPairs,
+            total: _totalPairs,
             learned: [
-              for (var i = 0; i < r.learned.length; i++)
+              for (var i = 0; i < _learnedEn.length; i++)
                 SettlementLearnedItem(
-                  title: r.learned[i],
-                  explanation: '${r.learned[i]}：${r.learnedZh[i]}',
+                  title: _learnedEn[i],
+                  explanation: '${_learnedEn[i]}：${_learnedZh[i]}',
                 ),
             ],
             replayLabel: '再来一组',
@@ -158,15 +190,16 @@ class _MatchClearPageState extends State<MatchClearPage> {
           subject: 'english',
           title: '消除配对',
           phase: 1,
-          step: (r.clearedPairs + 1).clamp(1, r.totalPairs),
-          total: r.totalPairs,
+          step: (_doneBefore + r.clearedPairs + 1).clamp(1, _totalPairs),
+          total: _totalPairs,
           onClose: close,
           report: englishReportButton(gameId: 'match_clear'),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
-                '点一张牌，再点它旁边的搭档，中英配成一对就消除。',
+              Text(
+                '第 ${_level + 1}/${_levels.length} 关 · 点一张牌，再点它的搭档，中英配成一对就消除。',
+                key: const ValueKey('match-clear-level'),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
