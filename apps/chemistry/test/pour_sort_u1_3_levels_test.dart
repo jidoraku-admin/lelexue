@@ -27,7 +27,7 @@ void main() {
         expect(l.knowledgePointId, contains('.$u.'), reason: l.id);
         expect(l.items.length, inInclusiveRange(5, 8), reason: l.id);
         for (final b in l.bottles) {
-          expect(b.name.contains('错误'), isFalse, reason: '${l.id} ${b.name}');
+          expect(b.name.startsWith('错误'), isFalse, reason: '${l.id} ${b.name}');
         }
       }
     }

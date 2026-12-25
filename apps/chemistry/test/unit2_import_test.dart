@@ -61,8 +61,8 @@ void main() {
       expect(find.text('应用 2★ · $name'), findsNothing, reason: name);
       expect(find.text('迁移 3★ · $name'), findsNothing, reason: name);
     }
-    await findInEntry(tester, find.textContaining('倒水分类：选哪种方法收集氧气（迁移关）'));
-    await tester.tap(find.textContaining('倒水分类：选哪种方法收集氧气（迁移关）'));
+    await findInEntry(tester, find.textContaining('倒水分类：排水法收集氧气的做法（迁移关）'));
+    await tester.tap(find.textContaining('倒水分类：排水法收集氧气的做法（迁移关）'));
     await tester.pumpAndSettle();
     expect(find.text('先点一个物品，再点它该倒进的瓶。'), findsOneWidget);
   });
