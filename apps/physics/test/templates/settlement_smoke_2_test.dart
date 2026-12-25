@@ -126,6 +126,12 @@ void main() {
       expect(find.byKey(const Key('t3-settlement')), findsOneWidget);
       expectSettlementShown();
       expect(got.length, 1);
+      if (s.key == '390') {
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('../goldens/ph_in_83_gauge_settlement.png'),
+        );
+      }
       await t.ensureVisible(find.text('再玩一组'));
       await t.tap(find.text('再玩一组'));
       await t.pump();
