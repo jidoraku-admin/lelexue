@@ -54,7 +54,8 @@ String pointMatchLabel(TextbookPointGroup g) {
       for (final p in i.pairs.take(3)) p.$1,
   ].join('');
   final tail = chars.isEmpty ? '' : ' $chars';
-  return '教材点连线：${g.point}（${g.page}$tail）';
+  // 区分信息放最前，按钮被截断时各项仍不同。
+  return '${g.page}$tail 连线：${g.point}';
 }
 
 /// 字音类的组（template 为 pinyin-match），可按单元筛选。
