@@ -310,6 +310,18 @@ class _ChineseEntryState extends State<ChineseEntry> {
   /// 未成年人模式提示是否已被关闭（一次性提示，CH-64-b）。
   bool _noticeDismissed = false;
 
+  ProgressKey get _noticeKey => ProgressKey(
+    subject: SubjectCode.chinese,
+    userId: widget.userId,
+    scope: 'minor-notice-dismissed',
+  );
+
+  void _dismissNotice() {
+    setState(() => _noticeDismissed = true);
+    final st = widget.storage;
+    if (st != null) st.write(_noticeKey, '1').catchError((_) {});
+  }
+
   /// 课本目录（异步读入，读入前页面显示加载中）。
   TextbookToc? _toc;
   Object? _tocError;
@@ -534,6 +546,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
     _loadRounds(_unit);
     final storage = widget.storage;
     if (storage == null) return;
+    // CH-162：「知道了」按设备持久化，之后不再占首屏。
+    storage.read(_noticeKey).then((v) {
+      if (v == '1' && mounted) setState(() => _noticeDismissed = true);
+    }, onError: (_) {});
     final pr = ChineseProgressRepository(
       storage,
       userId: widget.userId,
@@ -1679,8 +1695,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                                   key: const ValueKey('minor-notice-dismiss'),
                                   label: '知道了',
                                   expand: false,
-                                  onPressed: () =>
-                                      setState(() => _noticeDismissed = true),
+                                  onPressed: _dismissNotice,
                                 ),
                               ],
                             ),
@@ -1752,6 +1767,19 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         ..._dictationEntry(_lesson!),
                         ..._workshopEntry(data, _lesson!),
                       ],
+                      if (_noticeDismissed &&
+                          MinorModeScope.of(context).noticeText != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 16),
+                          child: Text(
+                            MinorModeScope.of(context).noticeText!,
+                            key: const ValueKey('minor-notice-line'),
+                            style: const TextStyle(
+                              color: LxColors.text,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 ),

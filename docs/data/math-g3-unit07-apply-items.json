@@ -695,7 +695,7 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "72 个苹果平均分给 8 人，每人再买 3 个，每人共有几个？算式 72 ÷ 8 × 3"
+        "text": "72 个苹果平均分给 8 人，3 个人一共分到多少个？算式 72 ÷ 8 × 3"
       },
       "options": [
         {
