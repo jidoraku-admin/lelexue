@@ -1,9 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/chemistry.dart';
 import 'package:lelexue_chemistry/slices/u1_match/instrument_use_animation.dart';
-import 'package:lelexue_chemistry/slices/u1_safety/beaker_fix_animation.dart';
-import 'package:lelexue_chemistry/slices/u1_safety/guide_beaker_states.dart';
-import 'package:lelexue_chemistry/slices/u1_safety/heat_tube_animation.dart';
+import 'package:lelexue_chemistry/slices/u1_safety/u1_safety_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -61,11 +59,13 @@ void main() {
     expect(find.byKey(const Key('instrument-0')), findsOneWidget);
   });
 
-  testWidgets('实验安全讲解页含烧杯固定、试管加热动画与向导烧杯', (tester) async {
+  testWidgets('实验安全讲解页逐张讲解：先显示第一张，带示意画与进度点', (tester) async {
     await openEntry(tester);
     await openLabel(tester, '实验 · 安全讲解');
-    expect(find.byType(BeakerFixAnimation), findsOneWidget);
-    expect(find.byType(HeatTubeAnimation), findsOneWidget);
-    expect(find.byType(GuideBeaker), findsOneWidget);
+    expect(find.byType(U1SafetyPage), findsOneWidget);
+    expect(find.byKey(const Key('safety-slide-0')), findsOneWidget);
+    expect(find.byKey(const Key('safety-art-teacher')), findsOneWidget);
+    expect(find.byKey(const Key('safety-dots')), findsOneWidget);
+    expect(find.byKey(const Key('safety-next')), findsOneWidget);
   });
 }

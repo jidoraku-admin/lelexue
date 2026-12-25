@@ -84,6 +84,7 @@ class _WordRoadPageState extends State<WordRoadPage> {
   int _roads = 0;
   int _firstTry = 0;
   bool _roadWrong = false;
+  String _lastWrong = '';
   bool _allDone = false;
 
   WordChainRound get _round => _queue[_index];
@@ -99,6 +100,7 @@ class _WordRoadPageState extends State<WordRoadPage> {
         _bounce = false;
       } else {
         _streakWrong++;
+        _lastWrong = word;
         _roadWrong = true;
         _bounce = true;
       }
@@ -236,11 +238,11 @@ class _WordRoadPageState extends State<WordRoadPage> {
           ),
           const SizedBox(height: 8),
           if (_bounce && !done)
-            const Text(
-              '这个词接不上，弹回来了，换一张试试',
-              key: ValueKey('road-bounce'),
+            Text(
+              '「$_lastWrong」里没有「${_round.start.key}」，接不上，弹回来了，换一张试试',
+              key: const ValueKey('road-bounce'),
               textAlign: TextAlign.center,
-              style: TextStyle(color: LxColors.textSecondary),
+              style: const TextStyle(color: LxColors.textSecondary),
             ),
           const SizedBox(height: 16),
           Wrap(

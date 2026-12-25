@@ -7,6 +7,7 @@ import '../../content/recipe_data.dart';
 import '../../learn/challenge_progress.dart';
 import '../chem_settlement.dart';
 import '../report_entry.dart';
+import 'recipe_bench.dart';
 
 /// 「实验配方」闯关页（C-IN-15）：按正确步骤完成虚拟实验。
 /// 无倒计时、无扣血、无排名；选错只给温和文字再回到该步；游戏结束给「你刚才用到的道理」。
@@ -39,12 +40,35 @@ class _RecipePageState extends State<RecipePage> {
   final Set<String> _missed = {};
   bool _downgraded = false;
 
+  // 真操作步骤的台面状态、本步已做完的操作数、点选中的卡。
+  Map<String, String> _bench = {};
+  int _opIdx = 0;
+  String? _selected;
+
   late final List<RecipeStep> _steps = [
     for (final s in widget.recipe.steps)
       if (widget.onlySteps == null || widget.onlySteps!.contains(s.id)) s,
   ];
 
   bool get _recycle => widget.onlySteps != null;
+
+  /// 台面状态 ＝ 初始 ＋ 配方里排在该步之前的所有操作的效果（错题回收时前面的步骤视为已做完）。
+  Map<String, String> _benchBefore(RecipeStep s) {
+    final out = {...widget.recipe.benchInit};
+    for (final x in widget.recipe.steps) {
+      if (x.id == s.id) break;
+      for (final o in x.ops) {
+        out.addAll(o.effect);
+      }
+    }
+    return out;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (_steps.isNotEmpty) _bench = _benchBefore(_steps[0]);
+  }
 
   List<String> _options(RecipeStep s, int index) {
     final all = [...s.wrongs, if (_tier == RecipeTier.advanced) s.distractor];
@@ -58,36 +82,49 @@ class _RecipePageState extends State<RecipePage> {
 
   Future<void> _pick(RecipeStep s, String option) async {
     if (option == s.correct) {
-      setState(() {
-        _lastWhy = s.why;
-        _message = null;
-        _hintShown = _tier == RecipeTier.basic;
-        _streakWrong = 0;
-        _downgraded = false;
-        _index++;
-      });
-      if (_index >= _steps.length) {
-        if (_recycle) {
-          await widget.progress.clearWrong(
-            widget.recipe.lessonShortId,
-            _steps.map((e) => e.id),
-          );
-        } else {
-          await widget.progress.markCleared(
-            widget.recipe.lessonShortId,
-            _tier!.name,
-          );
-        }
-        if (mounted) setState(() => _done = true);
-      }
+      await _stepDone(s);
       return;
     }
+    await _wrong(s, s.nudge);
+  }
+
+  Future<void> _stepDone(RecipeStep s) async {
+    setState(() {
+      _lastWhy = s.why;
+      _message = null;
+      _hintShown = _tier == RecipeTier.basic;
+      _streakWrong = 0;
+      _downgraded = false;
+      _selected = null;
+      _opIdx = 0;
+      _index++;
+      if (_index < _steps.length) _bench = _benchBefore(_steps[_index]);
+    });
+    if (_index >= _steps.length) {
+      if (_recycle) {
+        await widget.progress.clearWrong(
+          widget.recipe.lessonShortId,
+          _steps.map((e) => e.id),
+        );
+      } else {
+        await widget.progress.markCleared(
+          widget.recipe.lessonShortId,
+          _tier!.name,
+        );
+      }
+      if (mounted) setState(() => _done = true);
+    }
+  }
+
+  /// 做错：只给温和方向提示，记入错题，不扣分，原地可重试。
+  Future<void> _wrong(RecipeStep s, String msg) async {
     await widget.progress.addWrong(widget.recipe.lessonShortId, s.id);
     if (!mounted) return;
     setState(() {
       _missed.add(s.id);
       _streakWrong++;
-      _message = s.nudge;
+      _message = msg;
+      _selected = null;
       if (_tier == RecipeTier.advanced && _streakWrong >= 2) {
         _tier = RecipeTier.standard;
         _hintShown = true;
@@ -95,6 +132,44 @@ class _RecipePageState extends State<RecipePage> {
         _streakWrong = 0;
       }
     });
+  }
+
+  /// 把 [card] 放到台面位置 [zone]（拖放或点选后点位置都走这里）。
+  Future<void> _drop(RecipeStep s, String card, String zone) async {
+    final op = s.ops[_opIdx];
+    if (card == op.card && zone == op.zone) {
+      setState(() {
+        _bench = {..._bench, ...op.effect};
+        _opIdx++;
+        _message = null;
+        _selected = null;
+      });
+      if (_opIdx >= s.ops.length) await _stepDone(s);
+      return;
+    }
+    final later = s.ops.indexWhere((o) => o.card == card);
+    for (final d in s.decoys) {
+      if (d.label == card) return _wrong(s, d.nudge ?? s.nudge);
+    }
+    if (later > _opIdx) {
+      return _wrong(s, '这张卡要等前面的步骤做完再用，先想想现在该做什么。');
+    }
+    if (later >= 0 && later < _opIdx) {
+      return _wrong(s, '这一步已经做过了，看看接下来该做什么。');
+    }
+    return _wrong(s, '这张卡该放在别的位置，看看台面上哪里需要它。');
+  }
+
+  /// 本步要摆出来的卡：操作卡＋干扰卡（基础/标准 2 张，提高 3 张），位置按步骤序号轮转。
+  List<String> _cards(RecipeStep s) {
+    final decoys = [
+      for (final d in s.decoys.take(_tier == RecipeTier.advanced ? 3 : 2))
+        d.label,
+    ];
+    final all = [for (final o in s.ops) o.card, ...decoys];
+    final slot = widget.recipe.steps.indexOf(s);
+    final k = (slot < 0 ? 0 : slot) % all.length;
+    return [...all.sublist(k), ...all.sublist(0, k)];
   }
 
   @override
@@ -178,15 +253,18 @@ class _RecipePageState extends State<RecipePage> {
           ),
         ),
         const SizedBox(height: 12),
-        for (final o in _options(s, _index))
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: ChoiceTile(
-              subject: 'chemistry',
-              label: o,
-              onTap: () => _pick(s, o),
+        if (s.handsOn)
+          ..._handsOn(s)
+        else
+          for (final o in _options(s, _index))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: ChoiceTile(
+                subject: 'chemistry',
+                label: o,
+                onTap: () => _pick(s, o),
+              ),
             ),
-          ),
         if (_downgraded)
           const Text(
             '已为你换成标准档，提示已打开，慢慢来。',
@@ -220,6 +298,133 @@ class _RecipePageState extends State<RecipePage> {
             onPressed: () => setState(() => _hintShown = true),
           ),
       ],
+    );
+  }
+
+  /// 真操作：台面＋卡片。拖卡到台面位置，或先点卡再点位置。
+  List<Widget> _handsOn(RecipeStep s) {
+    final zones = {for (final o in s.ops) o.zone};
+    final done = {for (var i = 0; i < _opIdx; i++) s.ops[i].card};
+    return [
+      Text(
+        '做法：把卡片拖到台面的虚线框里（也可以先点卡片，再点虚线框）。'
+        '${s.ops.length > 1 ? '这一步要做 ${s.ops.length} 个动作，已做 $_opIdx 个。' : ''}',
+        key: const Key('recipe-how'),
+        style: const TextStyle(color: LxColors.text, fontSize: 13),
+      ),
+      const SizedBox(height: 8),
+      LayoutBuilder(
+        builder: (context, box) {
+          final k = box.maxWidth / recipeBenchSize.width;
+          return Stack(
+            children: [
+              RecipeBench(
+                key: const Key('recipe-bench'),
+                scene: widget.recipe.benchScene ?? 'heat',
+                state: _bench,
+              ),
+              for (final z in zones)
+                Builder(
+                  builder: (_) {
+                    final r = recipeZoneRect(z, _bench);
+                    return Positioned(
+                      left: r.left * k,
+                      top: r.top * k,
+                      width: r.width * k,
+                      height: r.height * k,
+                      child: DragTarget<String>(
+                        onAcceptWithDetails: (d) => _drop(s, d.data, z),
+                        builder: (context, cand, _) => GestureDetector(
+                          key: Key('recipe-zone-$z'),
+                          behavior: HitTestBehavior.opaque,
+                          onTap: _selected == null
+                              ? null
+                              : () => _drop(s, _selected!, z),
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: cand.isNotEmpty
+                                  ? const Color(0x3326A69A)
+                                  : (_selected != null
+                                        ? const Color(0x1A26A69A)
+                                        : null),
+                              border: Border.all(
+                                color: const Color(0xFF26A69A),
+                                width: 1.4,
+                              ),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Align(
+                              alignment: Alignment.bottomRight,
+                              child: Padding(
+                                padding: const EdgeInsets.all(2),
+                                child: Text(
+                                  recipeZoneLabels[z] ?? z,
+                                  style: const TextStyle(
+                                    fontSize: 10,
+                                    color: Color(0xFF26A69A),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+            ],
+          );
+        },
+      ),
+      const SizedBox(height: 12),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [for (final c in _cards(s)) _card(c, used: done.contains(c))],
+      ),
+      const SizedBox(height: 12),
+    ];
+  }
+
+  Widget _card(String label, {required bool used}) {
+    final chosen = _selected == label;
+    Widget chip(bool dragging) => Container(
+      constraints: const BoxConstraints(minHeight: 44),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: used
+            ? const Color(0xFFE8ECEF)
+            : (chosen ? const Color(0xFFD7F3EF) : Colors.white),
+        border: Border.all(
+          color: chosen ? const Color(0xFF26A69A) : const Color(0xFFB7C4CC),
+          width: chosen ? 2 : 1.2,
+        ),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Text(
+        used ? '✓ $label' : label,
+        style: TextStyle(
+          color: used ? const Color(0xFF8A969E) : LxColors.text,
+          fontSize: 15,
+          decoration: TextDecoration.none,
+        ),
+      ),
+    );
+    if (used) {
+      return KeyedSubtree(key: Key('recipe-card-$label'), child: chip(false));
+    }
+    return Draggable<String>(
+      key: Key('recipe-card-$label'),
+      data: label,
+      feedback: Material(
+        color: Colors.transparent,
+        child: Opacity(opacity: 0.9, child: chip(true)),
+      ),
+      childWhenDragging: Opacity(opacity: 0.35, child: chip(false)),
+      child: GestureDetector(
+        onTap: () => setState(() => _selected = chosen ? null : label),
+        child: chip(false),
+      ),
     );
   }
 

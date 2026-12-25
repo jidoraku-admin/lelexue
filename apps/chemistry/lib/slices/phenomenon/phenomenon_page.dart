@@ -5,6 +5,7 @@ import '../../content/experiment_models.dart';
 import '../../content/phenomenon_model.dart';
 import '../chem_settlement.dart';
 import '../report_entry.dart';
+import 'phenomenon_bench.dart';
 
 /// C-R3 现象播放：先选预测 → 点「开始」逐幕看现象 → 对照预测。
 /// 不计时：每一幕由学生点「下一幕」，无自动倒计时；答错不扣分，只高亮差异并解释。
@@ -52,7 +53,7 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
     final e = widget.experiment;
     return LessonScaffold(
       subject: 'chemistry',
-      title: '现象播放 ${e.id}',
+      title: '现象预测',
       report: ChemReportButton(targetId: '现象播放 ${e.id}'),
       onClose: () => Navigator.of(context).maybePop(),
       body: _phase == _Phase.compare
@@ -123,13 +124,14 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
                 : () => setState(() => _phase = _Phase.play),
             label: '开始看现象',
           ),
-        if (_phase != _Phase.predict) _stage(frames[_frame]),
+        if (_phase != _Phase.predict)
+          _stage(frames[_frame], _frame > 0 ? frames[_frame - 1] : null),
         if (_phase == _Phase.play) ...[
           const SizedBox(height: 8),
           LxButton.primary(
             key: const Key('phenomenon-next'),
             onPressed: _next,
-            label: _frame < frames.length - 1 ? '下一幕' : '对照预测',
+            label: _frame < frames.length - 1 ? '动手做下一步' : '对照预测',
           ),
         ],
         const SizedBox(height: 12),
@@ -138,7 +140,7 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
     );
   }
 
-  Widget _stage(PhenomenonFrame f) => Container(
+  Widget _stage(PhenomenonFrame f, PhenomenonFrame? prev) => Container(
     key: const Key('phenomenon-stage'),
     margin: const EdgeInsets.only(top: 8),
     padding: const EdgeInsets.all(12),
@@ -151,12 +153,14 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
       children: [
         Container(
           key: const Key('phenomenon-art'),
-          height: 120,
+          height: 196,
           alignment: Alignment.center,
-          child: CustomPaint(
-            size: const Size(100, 120),
-            painter: PhenomenonArtPainter(f.layers),
-          ),
+          child: f.look == null
+              ? CustomPaint(
+                  size: const Size(100, 120),
+                  painter: PhenomenonArtPainter(f.layers),
+                )
+              : PhenomenonBench(from: prev?.look, to: f.look!),
         ),
         const SizedBox(height: 6),
         Wrap(

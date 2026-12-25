@@ -79,7 +79,12 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
           final cur = _session.current;
           if (cur != null) _missed.add(cur.sentence);
           _wrongNow = true;
-          _feedback = '再把整句读一读，看哪个词放进去最合适。先看讲解，点「继续」稍后再来一次';
+          final picked = (cur != null && index < cur.options.length)
+              ? cur.options[index].prompt
+              : null;
+          _feedback = picked == null
+              ? '再把整句读一读，看哪个词放进去最合适。先看讲解，点「继续」稍后再来一次'
+              : '「$picked」放在这里不合适，再把整句读一读。先看讲解，点「继续」稍后再来一次';
       }
     });
   }
