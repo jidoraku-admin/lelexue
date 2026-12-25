@@ -11,6 +11,7 @@ import 'feedback_entry.dart';
 
 import 'ch04_boss_logic.dart';
 import 'core/catalog.dart';
+import 'physics_settlement.dart';
 import 'data/ch04_boss_questions.dart' show Ch04BossTexts;
 
 class Ch04BossPage extends StatefulWidget {
@@ -269,19 +270,27 @@ class _Ch04BossPageState extends State<Ch04BossPage> {
   }
 
   Widget _buildCleared(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          t.text('cleared', {'damage': _attempt.damage, 'chapter': _unit.chapterLabel}),
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        const SizedBox(height: 16),
-        LxButton.primary(
-          onPressed: () => Navigator.of(context).maybePop(),
-          label: t.text('back'),
-        ),
+    return PhysicsSettlement(
+      results: _attempt.results,
+      summaryLine: t.text('cleared', {
+        'damage': _attempt.damage,
+        'chapter': _unit.chapterLabel,
+      }),
+      learned: [
+        for (final p in {
+          for (var i = 0; i < _attempt.results.length; i++)
+            widget.questions[i].point,
+        })
+          SettlementLearnedItem(
+            title: p.title,
+            explanation: widget.questions
+                .firstWhere((q) => q.point == p)
+                .explanation,
+          ),
       ],
+      nextLabel: t.text('back'),
+      onNext: () => Navigator.of(context).maybePop(),
+      onBackToLesson: () => Navigator.of(context).maybePop(),
     );
   }
 }

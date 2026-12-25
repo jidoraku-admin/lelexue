@@ -67,6 +67,7 @@ void main() {
       await tester.pump();
     }
     expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.text('这一局学到了什么'), findsOneWidget);
     expect(find.byKey(const ValueKey('restart')), findsNothing);
     // CH-140：统一结算页有「下一步」，学到内容可点开。
     expect(find.text('下一步'), findsOneWidget);

@@ -122,11 +122,14 @@ void main() {
   });
 
   group('数据', () {
-    test('asset 能解析，id 不重复，每题可解，三种玩法都有', () {
+    test('asset 能解析，id 不重复，每题可解，全是点涂题（MA-107③ 不再 3 选 1）', () {
       final items = _all();
       expect(items.length, greaterThanOrEqualTo(5));
       expect(items.map((i) => i.id).toSet().length, items.length);
-      expect(items.map((i) => i.mode).toSet().length, 3);
+      expect(
+        items.where((i) => i.mode == FractionOpsMode.compare),
+        isEmpty,
+      );
       for (final i in items) {
         if (i.mode == FractionOpsMode.compare) {
           expect(
@@ -233,7 +236,7 @@ void main() {
     expect(tr.totalCorrect, 0);
   });
 
-  testWidgets('减法：点已涂格子拿走；比较：选符号', (t) async {
+  testWidgets('减法：点已涂格子拿走；加法：点格子涂', (t) async {
     final items = _all();
     await _pump(t, items);
     // 跳过第 1 题。
@@ -249,11 +252,13 @@ void main() {
     await _tapKey(t, 'fops-check');
     expect(_feedbackText(t), contains('对'));
     await _tapKey(t, 'fops-next');
-    // 第 3 题：比较，先选错。
-    await _tapKey(t, 'fops-choice-less');
+    // 第 3 题：2/5 + 3/5，先涂错再改对，全程点格子。
+    await _tapKey(t, 'fops-result-cell-0');
     await _tapKey(t, 'fops-check');
-    expect(_feedbackText(t), contains('再看看'));
-    await _tapKey(t, 'fops-choice-greater');
+    expect(_feedbackText(t), contains('少'));
+    for (var i = 1; i < 5; i++) {
+      await _tapKey(t, 'fops-result-cell-$i');
+    }
     await _tapKey(t, 'fops-check');
     expect(find.byKey(const Key('fops-next')), findsOneWidget);
   });

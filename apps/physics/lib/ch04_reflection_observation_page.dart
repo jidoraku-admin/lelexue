@@ -8,6 +8,7 @@ import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'feedback_entry.dart';
 
 import 'core/catalog.dart';
+import 'physics_settlement.dart';
 
 import 'ch04_reflection_observation.dart';
 
@@ -137,6 +138,29 @@ class _Ch04ReflectionObservationPageState
                   ? d.text('degCorrect')
                   : d.text('degWrong'),
             ),
+            if (!widget.embedded)
+              PhysicsSettlement(
+                key: const Key('refl-settlement'),
+                results: [
+                  isRelationCorrect(_relation!, d),
+                  isDegreeCorrect(_degree!, d.readingFor(firstAngle)),
+                ],
+                learned: [
+                  SettlementLearnedItem(
+                    title: PhysicsCatalog.current.unit(4).lessons[1].title,
+                    explanation: reflectionConclusion(_relation!, d),
+                  ),
+                ],
+                onNext: () => Navigator.of(context).maybePop(),
+                onReplay: () => setState(() {
+                  _relation = null;
+                  _degree = null;
+                  _angle = null;
+                  _tried.clear();
+                  _compared = false;
+                }),
+                onBackToLesson: () => Navigator.of(context).maybePop(),
+              ),
           ],
         ],
       );

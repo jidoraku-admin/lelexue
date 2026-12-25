@@ -28,6 +28,7 @@ const p4PageTextKeys = [
   'feedbackCorrect',
   'feedbackWrong',
   'next',
+  'finish',
   'summary',
   'passed',
   'failed',
@@ -209,7 +210,12 @@ class _P4FramePageState extends State<P4FramePage> {
           ),
         const Spacer(),
         if (_answered)
-          LxButton.primary(onPressed: _next, label: d.text('next')),
+          LxButton.primary(
+            onPressed: _next,
+            label: d.text(
+              _index + 1 >= widget.questions.length ? 'finish' : 'next',
+            ),
+          ),
       ],
     );
   }
@@ -223,6 +229,10 @@ class _P4FramePageState extends State<P4FramePage> {
           '${d.text('summary', {'correct': correct, 'total': _results.length})} '
           '${d.text(passed ? 'passed' : 'failed')}',
       learned: [
+        const SettlementLearnedItem(
+          title: '参照物',
+          explanation: '判断运动还是静止要先选参照物：位置相对参照物不变就是静止，变化就是运动，参照物不同结论可以不同。',
+        ),
         SettlementLearnedItem(
           title: '这一局练了什么',
           explanation: settlementText(
