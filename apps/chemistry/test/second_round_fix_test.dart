@@ -59,7 +59,8 @@ void main() {
         reason: id,
       );
     }
-    expect(find.byKey(const Key('chem-lesson-u02.l1-extra-1')), findsOneWidget);
+    // C-IN-109：u02.l1 的 1★ 三选一已被倒水分类、碎片拼词覆盖，不再单列。
+    expect(find.byKey(const Key('chem-lesson-u02.l1-extra-1')), findsNothing);
     expect(find.byKey(const Key('chem-lesson-u02.l1-extra-2')), findsOneWidget);
     expect(find.byKey(const Key('chem-lesson-u03.l1-extra-2')), findsOneWidget);
     expect(find.textContaining('先让本组'), findsNothing);

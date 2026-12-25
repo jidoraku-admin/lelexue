@@ -17,6 +17,45 @@ extension RecipeTierLabel on RecipeTier {
   };
 }
 
+/// 实验台上可以放东西的位置（id → 给孩子看的名字）。
+/// 位置的画面坐标在 lib/slices/recipe/recipe_bench.dart。
+const Map<String, String> recipeZoneLabels = {
+  'tube': '试管',
+  'rack': '试管架',
+  'lamp': '酒精灯',
+  'flame': '火焰上方',
+  'beaker': '烧杯',
+  'candle': '蜡烛',
+  'damp': '潮湿处',
+  'verdict': '判定牌',
+};
+
+/// 台面画法：heat＝加热试管，change＝辨别变化。
+const Set<String> recipeBenchScenes = {'heat', 'change'};
+
+/// 一步里要完成的一次真操作：把「卡」放到台面的「位置」，成功后台面状态按 [effect] 更新。
+class RecipeOp {
+  const RecipeOp({
+    required this.card,
+    required this.zone,
+    required this.effect,
+  });
+
+  /// 仪器/药品/动作卡上的字（一步之内不重复）。
+  final String card;
+  final String zone;
+
+  /// 台面状态变化（键、值都是字符串，由 RecipeBenchPainter 读取）。
+  final Map<String, String> effect;
+}
+
+/// 放错了也不扣分的干扰卡；[nudge] 为空时用该步的 nudge。
+class RecipeDecoy {
+  const RecipeDecoy({required this.label, this.nudge});
+  final String label;
+  final String? nudge;
+}
+
 class RecipeStep {
   const RecipeStep({
     required this.id,
@@ -27,7 +66,18 @@ class RecipeStep {
     required this.hint,
     required this.nudge,
     required this.why,
+    this.ops = const [],
+    this.decoys = const [],
   });
+
+  /// 真操作：非空时本步改为「拖/点卡到台面位置」，按顺序做完才算过；
+  /// 为空则保持三选一（第二到七单元的老数据不用改）。
+  final List<RecipeOp> ops;
+
+  /// 配合 [ops] 的干扰卡，3 张：基础/标准档出现前 2 张，提高档 3 张全出。
+  final List<RecipeDecoy> decoys;
+
+  bool get handsOn => ops.isNotEmpty;
 
   final String id;
   final String prompt;
@@ -54,7 +104,15 @@ class Recipe {
     required this.intro,
     required this.steps,
     required this.takeaway,
+    this.benchScene,
+    this.benchInit = const {},
   });
+
+  /// 实验台画法；null 表示全部步骤都是三选一，不画台面。
+  final String? benchScene;
+
+  /// 台面开始时的状态（见 [RecipeOp.effect]）。
+  final Map<String, String> benchInit;
 
   final String lessonShortId;
   final String title;
@@ -83,6 +141,51 @@ List<String> _strs(Map m, String k, String where) {
   return v.cast<String>();
 }
 
+Map<String, String> _strMap(Object? v, String where) {
+  if (v == null) return const {};
+  if (v is! Map) _bad('$where 应为对象');
+  final out = <String, String>{};
+  for (final e in v.entries) {
+    if (e.key is! String || e.value is! String) _bad('$where 的键值应为字符串');
+    out[e.key as String] = e.value as String;
+  }
+  return out;
+}
+
+List<RecipeOp> _parseOps(Object? raw, String sid) {
+  if (raw == null) return const [];
+  if (raw is! List) _bad('$sid 的 ops 应为列表');
+  final ops = <RecipeOp>[];
+  for (final o in raw) {
+    if (o is! Map) _bad('$sid 的 ops 应为对象列表');
+    final card = _str(o, 'card', sid);
+    final zone = _str(o, 'zone', sid);
+    if (!recipeZoneLabels.containsKey(zone)) _bad('$sid 的位置 $zone 不存在');
+    if (ops.any((x) => x.card == card)) _bad('$sid 的操作卡重复（$card）');
+    ops.add(
+      RecipeOp(card: card, zone: zone, effect: _strMap(o['effect'], sid)),
+    );
+  }
+  return ops;
+}
+
+List<RecipeDecoy> _parseDecoys(Object? raw, String sid, List<RecipeOp> ops) {
+  if (ops.isEmpty) return const [];
+  if (raw is! List || raw.length != 3) _bad('$sid 应有 3 张干扰卡');
+  final out = <RecipeDecoy>[];
+  for (final d in raw) {
+    if (d is! Map) _bad('$sid 的干扰卡应为对象');
+    final label = _str(d, 'label', sid);
+    if (ops.any((o) => o.card == label) || out.any((x) => x.label == label)) {
+      _bad('$sid 的卡重复（$label）');
+    }
+    final n = d['nudge'];
+    if (n != null && (n is! String || n.isEmpty)) _bad('$sid 的 nudge 应为文字');
+    out.add(RecipeDecoy(label: label, nudge: n as String?));
+  }
+  return out;
+}
+
 /// 解析并校验配方数据；格式不对抛 [FormatException]。
 List<Recipe> parseRecipes(String json) {
   final root = jsonDecode(json);
@@ -100,8 +203,11 @@ List<Recipe> parseRecipes(String json) {
       final sid = _str(s, 'id', id);
       final wrongs = _strs(s, 'wrongs', sid);
       if (wrongs.length != 2) _bad('$sid 应有两个错误选项');
+      final ops = _parseOps(s['ops'], sid);
       steps.add(
         RecipeStep(
+          ops: ops,
+          decoys: _parseDecoys(s['decoys'], sid, ops),
           id: sid,
           prompt: _str(s, 'prompt', sid),
           correct: _str(s, 'correct', sid),
@@ -113,8 +219,17 @@ List<Recipe> parseRecipes(String json) {
         ),
       );
     }
+    final scene = r['benchScene'];
+    if (scene != null && !recipeBenchScenes.contains(scene)) {
+      _bad('$id 的 benchScene 不认识（$scene）');
+    }
+    if (steps.any((x) => x.handsOn) && scene == null) {
+      _bad('$id 有真操作步骤，需要 benchScene');
+    }
     out.add(
       Recipe(
+        benchScene: scene as String?,
+        benchInit: _strMap(r['benchInit'], id),
         lessonShortId: id,
         title: _str(r, 'title', id),
         intro: _str(r, 'intro', id),

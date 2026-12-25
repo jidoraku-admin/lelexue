@@ -20,6 +20,7 @@ const hubTextKeys = [
   'lockedPrevSuffix',
   'learnFirstSuffix',
   'reviewLabel',
+  'reviewSection',
   'lampLearn',
   'lampPractice',
   'lampDare',

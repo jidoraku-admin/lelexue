@@ -1099,6 +1099,19 @@
       ]
     },
     {
+      "id": "fw-u07-k005-l2",
+      "knowledgePointId": "chemistry.g9.v1.u07.k005",
+      "level": 2,
+      "title": "碎片拼词：生石灰与水反应（再来一关）",
+      "explain": "生石灰（氧化钙）与水反应生成氢氧化钙，同时放出大量的热；氧化钙俗称生石灰。",
+      "targets": [
+        {"id": "name-caoh2-u7k5b", "prompt": "Ca(OH)₂ 的名称", "answer": ["氢", "氧", "化", "钙"], "learn": "Ca(OH)₂ 读作氢氧化钙，是氧化钙与水反应的生成物。"},
+        {"id": "name-h2o-u7k5b", "prompt": "H₂O 的名称（一个字）", "answer": ["水"], "learn": "H₂O 是水，生石灰与水反应时它是反应物。"},
+        {"id": "cao-u7k5b", "prompt": "生石灰的化学式", "answer": ["Ca", "O"], "learn": "生石灰是氧化钙，化学式是 CaO。"}
+      ],
+      "extraFragments": ["热"]
+    },
+    {
       "id": "fw-u07-k006",
       "knowledgePointId": "chemistry.g9.v1.u07.k006",
       "level": 1,
@@ -1458,6 +1471,19 @@
         {"id": "o2-u7k1", "prompt": "氧气的化学式", "answer": ["O", "₂"], "learn": "燃烧需要与氧气（或空气）接触，氧气的化学式是 O₂。"}
       ],
       "extraFragments": ["红"]
+    },
+    {
+      "id": "fw-u07-k001-l2",
+      "knowledgePointId": "chemistry.g9.v1.u07.k001",
+      "level": 2,
+      "title": "碎片拼词：燃烧的条件（再来一关）",
+      "explain": "燃烧需要可燃物、与氧气接触、温度达到着火点三个条件同时满足；红磷、木炭在氧气中燃烧都是可燃物与氧气的反应。",
+      "targets": [
+        {"id": "name-o2-u7k1b", "prompt": "空气中能支持燃烧的气体（二字）", "answer": ["氧", "气"], "learn": "燃烧需要与氧气（或空气）接触。"},
+        {"id": "p2o5-u7k1b", "prompt": "红磷燃烧生成的五氧化二磷的化学式", "answer": ["P", "₂", "O", "₅"], "learn": "红磷在氧气中燃烧生成白色固体五氧化二磷，化学式是 P₂O₅。"},
+        {"id": "co2-u7k1b", "prompt": "木炭在氧气中充分燃烧生成的气体的化学式", "answer": ["C", "O", "₂"], "learn": "木炭充分燃烧生成二氧化碳，化学式是 CO₂。"}
+      ],
+      "extraFragments": ["₃"]
     },
     {
       "id": "fw-u07-k002",
@@ -1848,6 +1874,19 @@
         {"id": "h2o-u5k4b", "prompt": "氢气在氧气中燃烧生成的水的化学式", "answer": ["H", "₂", "O"], "learn": "氢气燃烧生成水，化学式是 H₂O，方程式为 2H₂ + O₂ 点燃 2H₂O。"}
       ],
       "extraFragments": []
+    },
+    {
+      "id": "fw-u05-k005-l2",
+      "knowledgePointId": "chemistry.g9.v1.u05.k005",
+      "level": 2,
+      "title": "碎片拼词：书写化学方程式（再来一关）",
+      "explain": "书写化学方程式要写对化学式、配平、注明反应条件；氢气在氧气中燃烧是 2H₂ + O₂ 点燃 2H₂O。",
+      "targets": [
+        {"id": "h2-u5k5b", "prompt": "氢气的化学式", "answer": ["H", "₂"], "learn": "氢气的化学式是 H₂，配平时前面配系数 2。"},
+        {"id": "h2o-u5k5b", "prompt": "氢气燃烧生成的水的化学式", "answer": ["H", "₂", "O"], "learn": "氢气燃烧生成水，化学式是 H₂O，方程式为 2H₂ + O₂ 点燃 2H₂O。"},
+        {"id": "name-cond-u5k5b", "prompt": "写方程式时要在等号上注明反应的什么（二字）", "answer": ["条", "件"], "learn": "化学方程式要注明反应条件，氢气燃烧的条件是点燃。"}
+      ],
+      "extraFragments": ["₃"]
     },
     {
       "id": "fw-u01-k001-l2",

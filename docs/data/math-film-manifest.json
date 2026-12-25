@@ -1,0 +1,589 @@
+{
+  "schema": 1,
+  "subject": "math",
+  "edition": "pep",
+  "volume": "g3a",
+  "task": "MA-113",
+  "source": "成片存在对象存储（决定 0086），仓库只登记清单。截至 2026-12-25，仓库内 explain_manifest 的 clips 与 catalog 的 storyFilm 均无成片，且未收到「私有库接入」线程的定稿成片清单，因此全部登记为待片，不得写成已有。收到成片后只改本文件（status、version、file、subtitle），不改代码。",
+  "rules": {
+    "status": [
+      "已定稿",
+      "待片"
+    ],
+    "finalRequires": "status 为已定稿时：version 为正整数，file 以 -v<version>.mp4 或 -<8位哈希>.mp4 结尾，subtitle 以 .vtt 或 .srt 结尾且非空",
+    "pendingRequires": "status 为待片时：version、file、subtitle 为 null，学习页退回文字讲解兜底"
+  },
+  "units": [
+    {
+      "unitNo": 1,
+      "title": "观察物体",
+      "storyFilm": {
+        "workId": "math.g3.v1.u01.story",
+        "status": "待片",
+        "version": null,
+        "file": null,
+        "subtitle": null
+      },
+      "lessons": [
+        {
+          "lessonId": "math.g3.v1.u01.l01",
+          "lessonNo": 1,
+          "title": "观察简单的立体图形",
+          "explainFilm": {
+            "workId": "math.g3.v1.u01.l01.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u01.l02",
+          "lessonNo": 2,
+          "title": "根据看到的面猜物体",
+          "explainFilm": {
+            "workId": "math.g3.v1.u01.l02.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u01.l03",
+          "lessonNo": 3,
+          "title": "长方体纸盒的展开",
+          "explainFilm": {
+            "workId": "math.g3.v1.u01.l03.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        }
+      ]
+    },
+    {
+      "unitNo": 2,
+      "title": "混合运算",
+      "storyFilm": {
+        "workId": "math.g3.v1.u02.story",
+        "status": "待片",
+        "version": null,
+        "file": null,
+        "subtitle": null
+      },
+      "lessons": [
+        {
+          "lessonId": "math.g3.v1.u02.l01",
+          "lessonNo": 1,
+          "title": "只有加减或只有乘除",
+          "explainFilm": {
+            "workId": "math.g3.v1.u02.l01.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u02.l02",
+          "lessonNo": 2,
+          "title": "既有乘除又有加减",
+          "explainFilm": {
+            "workId": "math.g3.v1.u02.l02.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u02.l03",
+          "lessonNo": 3,
+          "title": "含小括号的混合运算",
+          "explainFilm": {
+            "workId": "math.g3.v1.u02.l03.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u02.l04",
+          "lessonNo": 4,
+          "title": "解决问题（两步计算）",
+          "explainFilm": {
+            "workId": "math.g3.v1.u02.l04.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u02.l05",
+          "lessonNo": 5,
+          "title": "解决问题（连续计算）",
+          "explainFilm": {
+            "workId": "math.g3.v1.u02.l05.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u02.l06",
+          "lessonNo": 6,
+          "title": "解决问题（两种思路）",
+          "explainFilm": {
+            "workId": "math.g3.v1.u02.l06.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u02.l07",
+          "lessonNo": 7,
+          "title": "整理和复习",
+          "explainFilm": {
+            "workId": "math.g3.v1.u02.l07.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        }
+      ]
+    },
+    {
+      "unitNo": 3,
+      "title": "毫米、分米和千米",
+      "storyFilm": {
+        "workId": "math.g3.v1.u03.story",
+        "status": "待片",
+        "version": null,
+        "file": null,
+        "subtitle": null
+      },
+      "lessons": [
+        {
+          "lessonId": "math.g3.v1.u03.l01",
+          "lessonNo": 1,
+          "title": "毫米的认识",
+          "explainFilm": {
+            "workId": "math.g3.v1.u03.l01.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u03.l02",
+          "lessonNo": 2,
+          "title": "分米的认识与单位换算",
+          "explainFilm": {
+            "workId": "math.g3.v1.u03.l02.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u03.l03",
+          "lessonNo": 3,
+          "title": "千米的认识与单位换算",
+          "explainFilm": {
+            "workId": "math.g3.v1.u03.l03.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u03.l04",
+          "lessonNo": 4,
+          "title": "问题解决（估测距离）",
+          "explainFilm": {
+            "workId": "math.g3.v1.u03.l04.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u03.l05",
+          "lessonNo": 5,
+          "title": "质量单位（克、千克、吨）",
+          "explainFilm": {
+            "workId": "math.g3.v1.u03.l05.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u03.l06",
+          "lessonNo": 6,
+          "title": "综合与实践 曹冲称象的故事",
+          "explainFilm": {
+            "workId": "math.g3.v1.u03.l06.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        }
+      ]
+    },
+    {
+      "unitNo": 4,
+      "title": "多位数乘一位数",
+      "storyFilm": {
+        "workId": "math.g3.v1.u04.story",
+        "status": "待片",
+        "version": null,
+        "file": null,
+        "subtitle": null
+      },
+      "lessons": [
+        {
+          "lessonId": "math.g3.v1.u04.l01",
+          "lessonNo": 1,
+          "title": "口算乘法",
+          "explainFilm": {
+            "workId": "math.g3.v1.u04.l01.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u04.l02",
+          "lessonNo": 2,
+          "title": "笔算乘法（不进位）",
+          "explainFilm": {
+            "workId": "math.g3.v1.u04.l02.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u04.l03",
+          "lessonNo": 3,
+          "title": "笔算乘法（进位）",
+          "explainFilm": {
+            "workId": "math.g3.v1.u04.l03.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u04.l04",
+          "lessonNo": 4,
+          "title": "笔算乘法（连续进位）",
+          "explainFilm": {
+            "workId": "math.g3.v1.u04.l04.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u04.l05",
+          "lessonNo": 5,
+          "title": "笔算乘法（0 的乘法）",
+          "explainFilm": {
+            "workId": "math.g3.v1.u04.l05.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u04.l06",
+          "lessonNo": 6,
+          "title": "乘法估算",
+          "explainFilm": {
+            "workId": "math.g3.v1.u04.l06.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u04.l07",
+          "lessonNo": 7,
+          "title": "整理和复习",
+          "explainFilm": {
+            "workId": "math.g3.v1.u04.l07.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u04.l08",
+          "lessonNo": 8,
+          "title": "综合与实践 数字编码",
+          "explainFilm": {
+            "workId": "math.g3.v1.u04.l08.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        }
+      ]
+    },
+    {
+      "unitNo": 5,
+      "title": "线和角",
+      "storyFilm": {
+        "workId": "math.g3.v1.u05.story",
+        "status": "待片",
+        "version": null,
+        "file": null,
+        "subtitle": null
+      },
+      "lessons": [
+        {
+          "lessonId": "math.g3.v1.u05.l01",
+          "lessonNo": 1,
+          "title": "线段、射线、直线",
+          "explainFilm": {
+            "workId": "math.g3.v1.u05.l01.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u05.l02",
+          "lessonNo": 2,
+          "title": "用圆规比较线段长短",
+          "explainFilm": {
+            "workId": "math.g3.v1.u05.l02.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u05.l03",
+          "lessonNo": 3,
+          "title": "角的认识",
+          "explainFilm": {
+            "workId": "math.g3.v1.u05.l03.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u05.l04",
+          "lessonNo": 4,
+          "title": "直角、锐角、钝角",
+          "explainFilm": {
+            "workId": "math.g3.v1.u05.l04.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u05.l05",
+          "lessonNo": 5,
+          "title": "整理和复习",
+          "explainFilm": {
+            "workId": "math.g3.v1.u05.l05.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        }
+      ]
+    },
+    {
+      "unitNo": 6,
+      "title": "分数的初步认识",
+      "storyFilm": {
+        "workId": "math.g3.v1.u06.story",
+        "status": "待片",
+        "version": null,
+        "file": null,
+        "subtitle": null
+      },
+      "lessons": [
+        {
+          "lessonId": "math.g3.v1.u06.l01",
+          "lessonNo": 1,
+          "title": "认识几分之一",
+          "explainFilm": {
+            "workId": "math.g3.v1.u06.l01.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u06.l02",
+          "lessonNo": 2,
+          "title": "认识几分之几",
+          "explainFilm": {
+            "workId": "math.g3.v1.u06.l02.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u06.l03",
+          "lessonNo": 3,
+          "title": "简单的分数大小比较",
+          "explainFilm": {
+            "workId": "math.g3.v1.u06.l03.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u06.l04",
+          "lessonNo": 4,
+          "title": "同分母分数的加减法",
+          "explainFilm": {
+            "workId": "math.g3.v1.u06.l04.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u06.l05",
+          "lessonNo": 5,
+          "title": "问题解决",
+          "explainFilm": {
+            "workId": "math.g3.v1.u06.l05.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u06.l06",
+          "lessonNo": 6,
+          "title": "进一步认识分数",
+          "explainFilm": {
+            "workId": "math.g3.v1.u06.l06.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        }
+      ]
+    },
+    {
+      "unitNo": 7,
+      "title": "复习与关联",
+      "storyFilm": {
+        "workId": "math.g3.v1.u07.story",
+        "status": "待片",
+        "version": null,
+        "file": null,
+        "subtitle": null
+      },
+      "lessons": [
+        {
+          "lessonId": "math.g3.v1.u07.l01",
+          "lessonNo": 1,
+          "title": "数与运算",
+          "explainFilm": {
+            "workId": "math.g3.v1.u07.l01.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u07.l02",
+          "lessonNo": 2,
+          "title": "分数",
+          "explainFilm": {
+            "workId": "math.g3.v1.u07.l02.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u07.l03",
+          "lessonNo": 3,
+          "title": "量与计量",
+          "explainFilm": {
+            "workId": "math.g3.v1.u07.l03.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u07.l04",
+          "lessonNo": 4,
+          "title": "图形与几何",
+          "explainFilm": {
+            "workId": "math.g3.v1.u07.l04.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        },
+        {
+          "lessonId": "math.g3.v1.u07.l05",
+          "lessonNo": 5,
+          "title": "数学广角（搭配、比赛场次）",
+          "explainFilm": {
+            "workId": "math.g3.v1.u07.l05.c1",
+            "status": "待片",
+            "version": null,
+            "file": null,
+            "subtitle": null
+          }
+        }
+      ]
+    }
+  ]
+}

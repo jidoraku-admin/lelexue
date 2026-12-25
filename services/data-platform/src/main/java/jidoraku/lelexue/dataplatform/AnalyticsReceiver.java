@@ -17,7 +17,9 @@ import java.util.Map;
 public final class AnalyticsReceiver {
 
     public enum Outcome {
-        ACCEPTED(200, "accepted"), DUPLICATE(200, "duplicate"), REJECTED(400, "rejected"), RETRY(503, "retry");
+        ACCEPTED(200, "accepted"), DUPLICATE(200, "duplicate"), REJECTED(400, "rejected"),
+        /** D-34：该学生已撤回 personal-info 同意，埋点不入库；客户端应清空队列、不重试。 */
+        CONSENT_WITHDRAWN(403, "consent_withdrawn"), RETRY(503, "retry");
 
         public final int status;
         public final String label;
@@ -35,9 +37,16 @@ public final class AnalyticsReceiver {
     private static final int MAX_BODY_BYTES = 8192;
 
     private final JdbcAnalyticsIngest ingest;
+    private ConsentGate consent = ConsentGate.ALLOW_ALL;
 
     public AnalyticsReceiver(JdbcAnalyticsIngest ingest) {
         this.ingest = ingest;
+    }
+
+    /** 装配撤回同意检查（D-34）；未装配时不检查。 */
+    public AnalyticsReceiver withConsent(ConsentGate gate) {
+        this.consent = gate;
+        return this;
     }
 
     public Outcome receive(String json) {
@@ -48,6 +57,7 @@ public final class AnalyticsReceiver {
             return Outcome.REJECTED;
         }
         try {
+            if (consent.isPersonalInfoWithdrawn(event.userId())) return Outcome.CONSENT_WITHDRAWN;
             return ingest.ingest(event) ? Outcome.ACCEPTED : Outcome.DUPLICATE;
         } catch (RuntimeException ex) {
             return Outcome.RETRY;

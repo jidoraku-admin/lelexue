@@ -154,6 +154,7 @@ TelescopeData parseTelescopeData(String source) {
           y: (s['y'] as num).toDouble(),
           w: (s['w'] as num).toDouble(),
           h: (s['h'] as num).toDouble(),
+          label: s['label'] as String?,
         ),
     ],
     parts: [

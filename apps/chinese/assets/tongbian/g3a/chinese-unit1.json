@@ -207,7 +207,7 @@
       "id": "c-start-zhao",
       "char": "招",
       "pinyin": "zhāo",
-      "radical": "扌",
+      "radical": "生字",
       "lesson": 1
     },
     "hand": [
@@ -215,112 +215,146 @@
         "id": "c-yang",
         "char": "扬",
         "pinyin": "yáng",
-        "radical": "扌",
+        "radical": "生字",
         "lesson": 1
-      },
-      {
-        "id": "c-ai",
-        "char": "挨",
-        "pinyin": "āi",
-        "radical": "扌",
-        "lesson": 3
       },
       {
         "id": "c-du",
         "char": "读",
         "pinyin": "dú",
-        "radical": "讠",
+        "radical": "生字",
         "lesson": 1
-      },
-      {
-        "id": "c-song",
-        "char": "诵",
-        "pinyin": "sòng",
-        "radical": "讠",
-        "lesson": 3
       },
       {
         "id": "c-qiu",
         "char": "球",
         "pinyin": "qiú",
-        "radical": "王",
+        "radical": "生字",
         "lesson": 1
       },
       {
         "id": "c-hu",
         "char": "呼",
         "pinyin": "hū",
-        "radical": "口",
+        "radical": "生字",
         "lesson": 1
       },
       {
         "id": "c-shi",
         "char": "湿",
         "pinyin": "shī",
-        "radical": "氵",
+        "radical": "生字",
         "lesson": 2
       },
       {
         "id": "c-jia",
         "char": "假",
         "pinyin": "jiǎ",
-        "radical": "亻",
+        "radical": "生字",
         "lesson": 2
+      },
+      {
+        "id": "c-u1-8f70",
+        "char": "轰",
+        "pinyin": "hōng",
+        "radical": "生字",
+        "lesson": 2
+      },
+      {
+        "id": "c-u1-8352",
+        "char": "荒",
+        "pinyin": "huāng",
+        "radical": "生字",
+        "lesson": 2
+      },
+      {
+        "id": "c-ai",
+        "char": "挨",
+        "pinyin": "āi",
+        "radical": "生字",
+        "lesson": 3
+      },
+      {
+        "id": "c-song",
+        "char": "诵",
+        "pinyin": "sòng",
+        "radical": "生字",
+        "lesson": 3
+      },
+      {
+        "id": "c-u1-4f8b",
+        "char": "例",
+        "pinyin": "lì",
+        "radical": "生字",
+        "lesson": 3
+      },
+      {
+        "id": "c-u1-7cca",
+        "char": "糊",
+        "pinyin": "hú",
+        "radical": "生字",
+        "lesson": 3
       }
     ]
   },
   "stepC_falling": {
     "targets": [
       {
-        "id": "t-zhao",
-        "char": "招",
-        "radical": "扌",
+        "id": "t-0",
+        "char": "绒",
+        "radical": "生字",
         "lesson": 1
       },
       {
-        "id": "t-yang",
+        "id": "t-1",
+        "char": "昂",
+        "radical": "生字",
+        "lesson": 1
+      },
+      {
+        "id": "t-2",
         "char": "扬",
-        "radical": "扌",
+        "radical": "生字",
         "lesson": 1
       },
       {
-        "id": "t-ai",
-        "char": "挨",
-        "radical": "扌",
-        "lesson": 3
+        "id": "t-3",
+        "char": "凤",
+        "radical": "生字",
+        "lesson": 1
       }
     ],
     "distractors": [
       {
-        "id": "d-hu",
-        "char": "呼",
-        "radical": "口",
-        "lesson": 1
+        "id": "d-0",
+        "char": "糊",
+        "radical": "他课字",
+        "lesson": 3
       },
       {
-        "id": "d-du",
-        "char": "读",
-        "radical": "讠",
-        "lesson": 1
+        "id": "d-1",
+        "char": "笛",
+        "radical": "他课字",
+        "lesson": 2
       },
       {
-        "id": "d-re",
-        "char": "热",
-        "radical": "灬",
-        "lesson": 1
+        "id": "d-2",
+        "char": "例",
+        "radical": "他课字",
+        "lesson": 3
       },
       {
-        "id": "d-shi",
-        "char": "湿",
-        "radical": "氵",
+        "id": "d-3",
+        "char": "假",
+        "radical": "他课字",
         "lesson": 2
       }
     ],
-    "question": "选出偏旁为「扌」的字",
+    "question": "选出本课要认的字（生字表里的字）",
     "lessonGroups": [
       {
         "lesson": 1,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 1 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g1-t-0",
@@ -376,7 +410,7 @@
       },
       {
         "lesson": 2,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 2 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g2-t-0",
@@ -432,7 +466,7 @@
       },
       {
         "lesson": 3,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 3 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g3-t-0",

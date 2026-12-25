@@ -1010,7 +1010,7 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一张银行卡厚约 1（　），括号里填什么单位？"
+    "text": "一张身份证厚约 1（　），括号里填什么单位？"
    },
    "options": [
     {
@@ -1031,7 +1031,7 @@
     "hint": "视视：先想想这个东西大概有多长，再选单位。"
    },
    "explanation": {
-    "text": "银行卡很薄，约 1 毫米。"
+    "text": "身份证很薄，约 1 毫米。"
    },
    "source": {
     "origin": "original",

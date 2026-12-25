@@ -19,7 +19,11 @@ List<String> explainAssetKeys({
 
 /// 解析为「课号 → 讲解」。每课取 lessons[].clips 引用的第一条可用片（A 片：读句想画面）的三问与片段；
 /// 坏条目跳过，不抛错。课号取 lessonId 里 `-l<N>`（如 u2-l7 → 7）。
-Map<int, ExplainLesson> parseChineseExplain(Map<String, dynamic> data) {
+Map<int, ExplainLesson> parseChineseExplain(
+  Map<String, dynamic> data, {
+  Map<String, dynamic>? manifest,
+}) {
+  final film = parseFilmManifest(manifest);
   final byId = <String, Map<String, dynamic>>{
     for (final c in (data['clips'] as List? ?? const []))
       if (c is Map && c['id'] is String)
@@ -47,9 +51,12 @@ Map<int, ExplainLesson> parseChineseExplain(Map<String, dynamic> data) {
             'lessonId': lessonId,
             'scriptPath': '',
             // 占位成片不播放：videoPath 留空，文字讲解兜底。
-            'videoPath': clip['filePlaceholder'] == true
-                ? ''
-                : (clip['file'] ?? ''),
+            // CH-145：有成片清单时以清单为准（只有「已定稿」才播，换版本只改清单）。
+            'videoPath': manifest != null
+                ? (film[no]?['file'] ?? '')
+                : (clip['filePlaceholder'] == true ? '' : (clip['file'] ?? '')),
+            'reviewedBy': film[no]?['reviewedBy'],
+            'reviewedAt': film[no]?['reviewedAt'],
             'durationSec': clip['maxSeconds'] ?? 0,
             'captions': c['voiceover'] ?? const [],
           },
@@ -64,6 +71,42 @@ Map<int, ExplainLesson> parseChineseExplain(Map<String, dynamic> data) {
   return out;
 }
 
+/// 成片清单（chinese-film-manifest.json，CH-145）→「课号 → 已定稿成片条目」。
+/// 只收状态「已定稿」且带版本、文件名、字幕文件、人看签名与时间的条目；其余一律视为待片，不进表。
+Map<int, Map<String, dynamic>> parseFilmManifest(
+  Map<String, dynamic>? manifest,
+) {
+  final out = <int, Map<String, dynamic>>{};
+  for (final l in (manifest?['lessons'] as List? ?? const [])) {
+    if (l is! Map || l['lessonNo'] is! int) continue;
+    final e = l['explain'];
+    if (e is! Map || e['status'] != '已定稿') continue;
+    final file = e['file'];
+    final caps = e['captions'];
+    if (e['version'] == null ||
+        file is! String ||
+        file.isEmpty ||
+        caps is! String ||
+        caps.isEmpty ||
+        e['reviewedBy'] is! String ||
+        e['reviewedAt'] is! String) {
+      continue;
+    }
+    out[l['lessonNo'] as int] = Map<String, dynamic>.from(e);
+  }
+  return out;
+}
+
+/// 成片清单的资源键。
+List<String> filmManifestAssetKeys({
+  String edition = defaultChineseEdition,
+  String volume = defaultChineseVolume,
+}) => chineseAssetKeys(
+  'chinese-film-manifest.json',
+  edition: edition,
+  volume: volume,
+);
+
 /// 读取并解析；没有数据或读取失败时返回空表（页面只是没有讲解块，不拦学习）。
 Future<Map<int, ExplainLesson>> loadChineseExplain([
   AssetBundle? bundle,
@@ -71,10 +114,18 @@ Future<Map<int, ExplainLesson>> loadChineseExplain([
   String volume = defaultChineseVolume,
 ]) async {
   final b = bundle ?? rootBundle;
+  Map<String, dynamic>? manifest;
+  for (final key in filmManifestAssetKeys(edition: edition, volume: volume)) {
+    try {
+      manifest = jsonDecode(await b.loadString(key)) as Map<String, dynamic>;
+      break;
+    } catch (_) {}
+  }
   for (final key in explainAssetKeys(edition: edition, volume: volume)) {
     try {
       return parseChineseExplain(
         jsonDecode(await b.loadString(key)) as Map<String, dynamic>,
+        manifest: manifest,
       );
     } catch (_) {}
   }

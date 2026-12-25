@@ -1,0 +1,16 @@
+{
+ "schema": "story-film-status/v1",
+ "subject": "chinese",
+ "edition": "tongbian-g3a",
+ "note": "CH-79 单元故事片接入状态。仓库内无语文已定稿成片（scripts/assets/film_directions.json 只有方向，成片在私有库），按协调者 12-25 口径：没定稿的写待片，不接旧片，toc.json 不填 storyFilm。status 取值：已定稿/待片。收到定稿成片后：把 status 改为已定稿并填 workId（与 storyFilm.id 一致）、version，同时在 apps/chinese/assets/tongbian/g3a/toc.json 对应单元填 storyFilm；换片只改数据。",
+ "storyFilms": [
+  {"unit": 1, "directionId": "ch-u1-story-01", "title": "会说话的种子坡", "status": "待片", "workId": null, "version": null},
+  {"unit": 2, "directionId": "ch-u2-story-01", "title": "秋天寄来的信", "status": "待片", "workId": null, "version": null},
+  {"unit": 3, "directionId": "ch-u3-story-01", "title": "猜猜后来怎么样", "status": "待片", "workId": null, "version": null},
+  {"unit": 4, "directionId": "ch-u4-story-01", "title": "许愿瓶的小脾气", "status": "待片", "workId": null, "version": null},
+  {"unit": 5, "directionId": "ch-u5-story-01", "title": "草地换衣服了", "status": "待片", "workId": null, "version": null},
+  {"unit": 6, "directionId": "ch-u6-story-01", "title": "小芽当导游", "status": "待片", "workId": null, "version": null},
+  {"unit": 7, "directionId": "ch-u7-story-01", "title": "森林音乐会", "status": "待片", "workId": null, "version": null},
+  {"unit": 8, "directionId": "ch-u8-story-01", "title": "大雨来的那天", "status": "待片", "workId": null, "version": null}
+ ]
+}

@@ -126,7 +126,7 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
             children: [
               const Text('有一个字母写错了，点出它。', textAlign: TextAlign.center),
               const SizedBox(height: 16),
-              Center(child: wordPicture(picture, size: 64)),
+              Center(child: wordArtPicture(picture, size: 64)),
               const SizedBox(height: 16),
               Wrap(
                 alignment: WrapAlignment.center,
@@ -176,10 +176,10 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
               if (_fixed)
                 Padding(
                   padding: const EdgeInsets.only(top: 16),
-                  child: FilledButton(
+                  child: LxButton.primary(
                     key: const ValueKey('spell-spot-next'),
+                    label: r.isFinished ? '改对了，看结果' : '改对了，下一题',
                     onPressed: _next,
-                    child: Text(r.isFinished ? '改对了，看结果' : '改对了，下一题'),
                   ),
                 ),
             ],

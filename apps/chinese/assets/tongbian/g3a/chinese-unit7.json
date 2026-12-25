@@ -174,59 +174,116 @@
   },
   "stepB_cardplay": {
     "start": {
-      "id": "c-start-ne",
-      "char": "呢",
-      "pinyin": "ne",
-      "radical": "口",
-      "lesson": 21
+      "id": "c-tai",
+      "char": "苔",
+      "pinyin": "tái",
+      "radical": "生字",
+      "lesson": 20
     },
     "hand": [
+      {
+        "id": "c-mo",
+        "char": "抹",
+        "pinyin": "mǒ",
+        "radical": "生字",
+        "lesson": 20
+      },
+      {
+        "id": "c-u7-8fd4",
+        "char": "返",
+        "pinyin": "fǎn",
+        "radical": "生字",
+        "lesson": 20
+      },
+      {
+        "id": "c-u7-4ea6",
+        "char": "亦",
+        "pinyin": "yì",
+        "radical": "生字",
+        "lesson": 20
+      },
+      {
+        "id": "c-start-ne",
+        "char": "呢",
+        "pinyin": "ne",
+        "radical": "生字",
+        "lesson": 21
+      },
       {
         "id": "c-nan",
         "char": "喃",
         "pinyin": "nán",
-        "radical": "口",
+        "radical": "生字",
         "lesson": 21
       },
       {
         "id": "c-ming",
         "char": "鸣",
         "pinyin": "míng",
-        "radical": "口",
+        "radical": "生字",
         "lesson": 21
-      },
-      {
-        "id": "c-tai",
-        "char": "苔",
-        "pinyin": "tái",
-        "radical": "艹",
-        "lesson": 20
-      },
-      {
-        "id": "c-luo",
-        "char": "笋",
-        "pinyin": "sǔn",
-        "radical": "⺮",
-        "lesson": 22
-      },
-      {
-        "id": "c-mo",
-        "char": "抹",
-        "pinyin": "mǒ",
-        "radical": "扌",
-        "lesson": 20
       },
       {
         "id": "c-tang",
         "char": "塘",
         "pinyin": "táng",
-        "radical": "土",
+        "radical": "生字",
         "lesson": 21
       },
       {
-        "id": "c-xia",
+        "id": "c-u7-867e",
         "char": "虾",
+        "pinyin": "xiā",
         "radical": "虫",
+        "lesson": 22
+      },
+      {
+        "id": "c-u7-87ba",
+        "char": "螺",
+        "pinyin": "luó",
+        "radical": "虫",
+        "lesson": 22
+      },
+      {
+        "id": "c-u7-8783",
+        "char": "螃",
+        "pinyin": "páng",
+        "radical": "虫",
+        "lesson": 22
+      },
+      {
+        "id": "c-u7-87f9",
+        "char": "蟹",
+        "pinyin": "xiè",
+        "radical": "虫",
+        "lesson": 22
+      },
+      {
+        "id": "c-u7-9ca4",
+        "char": "鲤",
+        "pinyin": "lǐ",
+        "radical": "鱼",
+        "lesson": 22
+      },
+      {
+        "id": "c-u7-9cab",
+        "char": "鲫",
+        "pinyin": "jì",
+        "radical": "鱼",
+        "lesson": 22
+      },
+      {
+        "id": "c-u7-9ca8",
+        "char": "鲨",
+        "pinyin": "shā",
+        "radical": "鱼",
+        "lesson": 22
+      },
+      {
+        "id": "c-luo",
+        "char": "笋",
+        "pinyin": "sǔn",
+        "radical": "生字",
         "lesson": 22
       }
     ]
@@ -234,46 +291,52 @@
   "stepC_falling": {
     "targets": [
       {
-        "id": "t-ne",
-        "char": "呢",
+        "id": "t-0",
+        "char": "返",
         "radical": "生字",
-        "lesson": 21
+        "lesson": 20
       },
       {
-        "id": "t-nan",
-        "char": "喃",
+        "id": "t-1",
+        "char": "苔",
         "radical": "生字",
-        "lesson": 21
+        "lesson": 20
       },
       {
-        "id": "t-ming",
-        "char": "鸣",
+        "id": "t-2",
+        "char": "亦",
         "radical": "生字",
-        "lesson": 21
+        "lesson": 20
+      },
+      {
+        "id": "t-3",
+        "char": "抹",
+        "radical": "生字",
+        "lesson": 20
       }
     ],
     "distractors": [
       {
-        "id": "d-tai",
-        "char": "苔",
-        "radical": "他课字",
-        "lesson": 20
-      },
-      {
-        "id": "d-mo",
-        "char": "抹",
-        "radical": "他课字",
-        "lesson": 20
-      },
-      {
-        "id": "d-tang",
-        "char": "塘",
+        "id": "d-0",
+        "char": "激",
         "radical": "他课字",
         "lesson": 21
       },
       {
-        "id": "d-luo",
-        "char": "笋",
+        "id": "d-1",
+        "char": "妙",
+        "radical": "他课字",
+        "lesson": 21
+      },
+      {
+        "id": "d-2",
+        "char": "充",
+        "radical": "他课字",
+        "lesson": 21
+      },
+      {
+        "id": "d-3",
+        "char": "贞",
         "radical": "他课字",
         "lesson": 22
       }
@@ -282,7 +345,7 @@
     "lessonGroups": [
       {
         "lesson": 20,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 20 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g20-t-0",
@@ -337,8 +400,64 @@
         ]
       },
       {
+        "lesson": 21,
+        "question": "选出第 21 课要认的字（别课的字不要选）",
+        "targets": [
+          {
+            "id": "g21-t-0",
+            "char": "妙",
+            "radical": "生字",
+            "lesson": 21
+          },
+          {
+            "id": "g21-t-1",
+            "char": "奏",
+            "radical": "生字",
+            "lesson": 21
+          },
+          {
+            "id": "g21-t-2",
+            "char": "呢",
+            "radical": "生字",
+            "lesson": 21
+          },
+          {
+            "id": "g21-t-3",
+            "char": "喃",
+            "radical": "生字",
+            "lesson": 21
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g21-d-0",
+            "char": "返",
+            "radical": "生字",
+            "lesson": 20
+          },
+          {
+            "id": "g21-d-1",
+            "char": "苔",
+            "radical": "生字",
+            "lesson": 20
+          },
+          {
+            "id": "g21-d-2",
+            "char": "亦",
+            "radical": "生字",
+            "lesson": 20
+          },
+          {
+            "id": "g21-d-3",
+            "char": "抹",
+            "radical": "生字",
+            "lesson": 20
+          }
+        ]
+      },
+      {
         "lesson": 22,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 22 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g22-t-0",
@@ -631,7 +750,7 @@
       {
         "id": "sfx12",
         "lesson": 21,
-        "sentence": "选出正确的字：水杯里___满了热水。",
+        "sentence": "选出正确的字：手机没电了，快去___电。",
         "options": [
           "冲",
           "允",
@@ -1835,7 +1954,7 @@
       {
         "id": "tr9",
         "lesson": 20,
-        "sentence": "我们坐了一整天的车，终于到___了外婆家。",
+        "sentence": "他太专心了，甚___连饭也忘了吃。",
         "options": [
           "致",
           "到",
@@ -1868,7 +1987,7 @@
       {
         "id": "tr12",
         "lesson": 20,
-        "sentence": "我读了这个故事，___觉得很有意思。",
+        "sentence": "这个故事好看，那个故事___好看。",
         "options": [
           "弈",
           "变",
@@ -1934,7 +2053,7 @@
       {
         "id": "tr18",
         "lesson": 21,
-        "sentence": "这个书包很大，可以___分装下所有的书。",
+        "sentence": "我们要___分利用课余时间读书。",
         "options": [
           "充",
           "允",
