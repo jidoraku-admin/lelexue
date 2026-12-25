@@ -1,3 +1,5 @@
+import 'package:lelexue_english/ui/en_tile.dart';
+
 import '../feedback_entry.dart';
 
 import 'dart:convert';
@@ -144,15 +146,17 @@ class _SentenceBlocksPageState extends State<SentenceBlocksPage> {
                 icon: const Icon(Icons.volume_up),
                 label: const Text('听整句'),
               ),
-              DragBuildView(
-                key: ValueKey(
-                  'sentence-blocks-${r.index}-${r.engine.hashCode}',
+              EnDragScope(
+                child: DragBuildView(
+                  key: ValueKey(
+                    'sentence-blocks-${r.index}-${r.engine.hashCode}',
+                  ),
+                  engine: r.engine,
+                  submitLabel: '检查',
+                  undoLabel: '撤回',
+                  clearLabel: '清空',
+                  onSubmitted: _afterSubmit,
                 ),
-                engine: r.engine,
-                submitLabel: '检查',
-                undoLabel: '撤回',
-                clearLabel: '清空',
-                onSubmitted: _afterSubmit,
               ),
               if (_message != null)
                 Padding(

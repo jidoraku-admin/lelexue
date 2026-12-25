@@ -43,10 +43,10 @@ class BossAttempt {
   final List<BossQuestion> questions;
   final List<bool> _results = [];
 
-  int get answered => _results.length;
-
   /// 每题作答是否答对（统一结算页用）。
   List<bool> get results => List.unmodifiable(_results);
+
+  int get answered => _results.length;
 
   /// 已造成的伤害（答对的题数）。
   int get damage => _results.where((r) => r).length;
