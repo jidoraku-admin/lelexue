@@ -1772,6 +1772,50 @@
           "安安静静"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr33",
+        "lesson": 3,
+        "sentence": "老师请同学们大声___这首诗。",
+        "options": [
+          "朗诵",
+          "糊涂",
+          "粗壮"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr34",
+        "lesson": 3,
+        "sentence": "他一时___，把两个字写反了。",
+        "options": [
+          "糊涂",
+          "热闹",
+          "详细"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr35",
+        "lesson": 3,
+        "sentence": "这道题老师讲得很___，我一下子就听懂了。",
+        "options": [
+          "详细",
+          "糊涂",
+          "粗壮"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr36",
+        "lesson": 3,
+        "sentence": "请你再举一个___，让大家更明白。",
+        "options": [
+          "例子",
+          "热闹",
+          "糊涂"
+        ],
+        "answerIndex": 0
       }
     ]
   },

@@ -78,6 +78,13 @@ List<LineClearItem> parseLineClearItems(String source) {
   return items;
 }
 
+class _Snap {
+  _Snap(this.rows, this.hand, this.placed);
+  final List<(int, List<int>)> rows;
+  final List<int> hand;
+  final List<List<int>> placed;
+}
+
 class LineClearPage extends StatefulWidget {
   const LineClearPage({
     super.key,
@@ -117,14 +124,61 @@ class LineClearEffects {
 }
 
 class _LineClearPageState extends State<LineClearPage> {
-  late final LineClearBoard _board = LineClearBoard(
+  late LineClearBoard _board = _newBoard();
+  late List<int> _hand = List.of(widget.item.pieces);
+  int? _selected; // 手上第几块
+  late List<List<int>> _placed = _newPlaced(); // 每行已放的块，消行时拼出「为什么能消」
+
+  LineClearBoard _newBoard() => LineClearBoard(
     rows: [for (final c in widget.item.capacities) ClearRow(capacity: c)],
   );
-  late final List<int> _hand = List.of(widget.item.pieces);
-  int? _selected; // 手上第几块
-  late final List<List<int>> _placed = [
+  List<List<int>> _newPlaced() => [
     for (final _ in widget.item.capacities) <int>[],
-  ]; // 每行已放的块，消行时拼出「为什么能消」
+  ];
+
+  static const _stuckMsg = '这样摆，剩下的块凑不满剩下的行了。点「撤一步」或「重摆这关」再试，不扣星。';
+
+  // 每放一块前存一份快照，「撤一步」回到上一份；撤销和重摆都不扣星、不算答错。
+  final List<_Snap> _history = [];
+
+  void _save() => _history.add(
+    _Snap(
+      [for (final r in _board.rows) (r.capacity, List.of(r.filled))],
+      List.of(_hand),
+      [for (final p in _placed) List.of(p)],
+    ),
+  );
+
+  void _undo() {
+    if (_history.isEmpty) return;
+    final h = _history.removeLast();
+    setState(() {
+      _board = LineClearBoard(
+        rows: [for (final (c, f) in h.rows) ClearRow(capacity: c, filled: f)],
+      );
+      _hand = h.hand;
+      _placed = h.placed;
+      _selected = null;
+      _ghosts.clear();
+      _msg = '撤回一步了。';
+    });
+  }
+
+  /// 重摆这关：棋盘和手上的块回到本关开头；不扣分、不算答错。
+  void _reset() => setState(() {
+    _history.clear();
+    _board = _newBoard();
+    _hand = List.of(widget.item.pieces);
+    _placed = _newPlaced();
+    _selected = null;
+    _ghosts.clear();
+    _msg = '重摆好了，先点一块，再点要放的那一行。';
+  });
+
+  /// 剩下的块已经凑不满剩下的行（摆进死局）。
+  bool get _stuck =>
+      !_board.isDone &&
+      !LineClearBoard.solvable([for (final r in _board.rows) r.left], _hand);
   String _msg = '先点一块，再点要放的那一行。';
   // 刚消掉的行：淡出约 0.4 秒并带小星星，结束后移除（减少动画时不显示）。
   final List<(int, int)> _ghosts = []; // (编号, 消掉那行的格数)
@@ -144,7 +198,12 @@ class _LineClearPageState extends State<LineClearPage> {
     }
     final size = _hand[s];
     final cap = _board.rows[r].capacity;
+    _save();
     final res = _board.place(r, size);
+    if (res.outcome == PlaceOutcome.overflow ||
+        res.outcome == PlaceOutcome.invalid) {
+      _history.removeLast(); // 没放成，不留快照
+    }
     setState(() {
       switch (res.outcome) {
         case PlaceOutcome.overflow:
@@ -155,11 +214,13 @@ class _LineClearPageState extends State<LineClearPage> {
           _selected = null;
           _placed[r].add(size);
           _msg = '放好了。';
+          if (_stuck) _msg = _stuckMsg;
         case PlaceOutcome.cleared:
           _hand.removeAt(s);
           _selected = null;
           _msg = '凑满啦！${[..._placed[r], size].join('+')}=$cap，这一行消掉！';
           _placed.removeAt(r); // 棋盘消行后行下标整体前移
+          if (_stuck) _msg = _stuckMsg;
           if (LineClearEffects.enabled.value) {
             if (!(MediaQuery.maybeOf(context)?.disableAnimations ?? false)) {
               _ghosts.add((_ghostSeq++, cap));
@@ -270,6 +331,22 @@ class _LineClearPageState extends State<LineClearPage> {
             ],
           ),
         Text(_msg, key: const Key('lc-msg')),
+        if (!_board.isDone)
+          Wrap(
+            spacing: 8,
+            children: [
+              TextButton(
+                key: const Key('lc-undo'),
+                onPressed: _history.isEmpty ? null : _undo,
+                child: const Text('撤一步'),
+              ),
+              TextButton(
+                key: const Key('lc-reset'),
+                onPressed: _reset,
+                child: const Text('重摆这关'),
+              ),
+            ],
+          ),
       ],
     );
   }

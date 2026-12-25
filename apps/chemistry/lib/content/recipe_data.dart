@@ -28,10 +28,23 @@ const Map<String, String> recipeZoneLabels = {
   'candle': '蜡烛',
   'damp': '潮湿处',
   'verdict': '判定牌',
+  // 气体制取台面（gas）
+  'gstand': '铁架台',
+  'gtube': '试管',
+  'glamp': '酒精灯',
+  'gtrough': '水槽',
+  'gjar': '集气瓶口',
+  'gtable': '桌面',
+  // 二氧化碳制取台面（co2）
+  'cflask': '锥形瓶',
+  'cfunnel': '长颈漏斗',
+  'cjar': '集气瓶',
+  'cmouth': '集气瓶口',
+  'clime': '澄清石灰水',
 };
 
-/// 台面画法：heat＝加热试管，change＝辨别变化。
-const Set<String> recipeBenchScenes = {'heat', 'change'};
+/// 台面画法：heat＝加热试管，change＝辨别变化，gas＝气体制取装置。
+const Set<String> recipeBenchScenes = {'heat', 'change', 'gas', 'co2'};
 
 /// 一步里要完成的一次真操作：把「卡」放到台面的「位置」，成功后台面状态按 [effect] 更新。
 class RecipeOp {
