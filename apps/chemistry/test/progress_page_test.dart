@@ -30,13 +30,13 @@ void main() {
     expect(s.isMastered('chemistry.g9.v1.u02.k002', 1), isFalse);
   });
 
-  test('进度页知识点覆盖第一、二单元全部 6 个知识点，ID 格式正确', () {
-    expect(chemistryKnowledgePoints.length, 6);
+  test('进度页知识点覆盖第一至七单元全部 64 个知识点，ID 格式正确', () {
+    expect(chemistryKnowledgePoints.length, 64);
     final ids = chemistryKnowledgePoints.map((k) => k.id).toSet();
-    expect(ids.length, 6);
+    expect(ids.length, 64);
     for (final id in ids) {
       expect(
-        RegExp(r'^chemistry\.g9\.v1\.u0[12]\.k00\d$').hasMatch(id),
+        RegExp(r'^chemistry\.g9\.v1\.u0[1-7]\.k0\d\d$').hasMatch(id),
         isTrue,
         reason: id,
       );
@@ -49,10 +49,13 @@ void main() {
     await tester.pumpWidget(MaterialApp(home: ProgressPage(scoring: s)));
 
     expect(find.textContaining('学习进度'), findsOneWidget);
-    expect(find.text('第二单元 空气和氧气'), findsOneWidget);
+    // 七个单元的标题都列出（走查：原来只列前两个单元）。
+    for (final u in ['第一单元', '第二单元', '第三单元', '第四单元', '第五单元', '第六单元', '第七单元']) {
+      expect(find.textContaining(u), findsOneWidget, reason: u);
+    }
     expect(find.text('1★ 识别：已掌握'), findsOneWidget);
-    expect(find.text('1★ 识别：未掌握'), findsNWidgets(5));
-    expect(find.text('3★ 迁移：未掌握'), findsNWidgets(6));
+    expect(find.text('1★ 识别：未掌握'), findsNWidgets(63));
+    expect(find.text('3★ 迁移：未掌握'), findsNWidgets(64));
     expect(find.textContaining('不依据学习时长'), findsOneWidget);
     expect(find.text('这是虚拟实验，不替代课堂与实验室操作。'), findsOneWidget);
   });

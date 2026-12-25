@@ -287,6 +287,7 @@ class LensBeamPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
+    canvas.clipRect(Offset.zero & size);
     final cy = h / 2;
     final lx = w * 0.4;
     final f = w * 0.3; // 焦距（画面长度）

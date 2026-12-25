@@ -120,12 +120,6 @@
           "label": "折射光线（玻璃中）",
           "x": 10,
           "y": 84
-        },
-        {
-          "id": "apparent",
-          "label": "眼睛看到的方向",
-          "x": 160,
-          "y": 84
         }
       ],
       "parts": [
@@ -157,11 +151,6 @@
           "kind": "refracted",
           "bend": "straight",
           "label": "光线沿直线穿过"
-        },
-        {
-          "id": "p-apparent",
-          "kind": "apparent",
-          "label": "折射光线的反向延长线"
         }
       ]
     }
@@ -181,6 +170,8 @@
     "toSettle": "结算",
     "bendToward": "向法线偏折",
     "bendAway": "远离法线偏折",
-    "bendStraight": "不偏折"
+    "bendStraight": "不偏折",
+    "buildWrong": "这几处还没拼对：{slots}。换一换再检查，不扣分。",
+    "buildWrongGeneric": "还没拼对，换一换再检查，不扣分。"
   }
 }
