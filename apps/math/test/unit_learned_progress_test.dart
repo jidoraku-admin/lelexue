@@ -57,4 +57,21 @@ void main() {
     expect(m.group(1), m.group(2));
     expect(int.parse(m.group(2)!) > 0, isTrue);
   });
+
+  for (final (name, size) in [
+    ('390x844', const Size(390, 844)),
+    ('1280x800', const Size(1280, 800)),
+  ]) {
+    testWidgets('golden：部分学完 $name', (t) async {
+      t.view.physicalSize = size;
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(_page(_keys([lessons.first]), {ids[0], ids[1]}));
+      await t.pumpAndSettle();
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/ma133_unit_progress_$name.png'),
+      );
+    });
+  }
 }
