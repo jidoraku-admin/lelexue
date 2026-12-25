@@ -13,6 +13,10 @@ void main() {
       expect(judgeSpeedAnswer('0.306 m/s', 0.30), SpeedJudgement.correct);
       expect(judgeSpeedAnswer('0.294 m/s', 0.30), SpeedJudgement.correct);
       expect(judgeSpeedAnswer('0.307 m/s', 0.30), SpeedJudgement.wrongValue);
+      // 按自己写的小数位数四舍五入也算对：0.45÷2.2=0.2045，写 0.20 m/s。
+      expect(judgeSpeedAnswer('0.20 m/s', 0.45 / 2.2), SpeedJudgement.correct);
+      expect(judgeSpeedAnswer('0.2 m/s', 0.45 / 2.2), SpeedJudgement.correct);
+      expect(judgeSpeedAnswer('0.25 m/s', 0.45 / 2.2), SpeedJudgement.wrongValue);
       expect(judgeSpeedAnswer('0.293 m/s', 0.30), SpeedJudgement.wrongValue);
     });
     test('把 s 与 t 颠倒（t / s）判错', () {

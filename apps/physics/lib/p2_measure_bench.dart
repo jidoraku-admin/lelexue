@@ -10,9 +10,26 @@ import 'package:shared/widgets/widgets.dart';
 /// 按停秒表时允许的误差（模拟秒）：真值的 20%，且不小于 0.3 s。
 double timingTolerance(double trueTimeS) => math.max(0.3, trueTimeS * 0.2);
 
-/// 刻度尺总长（米）：比路程长 25%，一小格 = 路程 / 20，标记刚好能对准终点线。
-double rulerMax(double distanceM) => distanceM * 1.25;
-double rulerStep(double distanceM) => distanceM / 20;
+/// 刻度尺一小格（米）：取整齐的数，全程约 12～25 格，标记刚好能对准终点线。
+double rulerStep(double distanceM) {
+  const steps = [0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0];
+  var pick = steps.first;
+  for (final s in steps) {
+    if (distanceM / s >= 12) pick = s;
+  }
+  return pick;
+}
+
+/// 刻度尺总长（米）：比路程多 5 小格。
+double rulerMax(double distanceM) => distanceM + rulerStep(distanceM) * 5;
+
+/// 每隔几小格标一个数字：数字取 0.1、0.2、0.5、1、2、5…（米）这类整齐的值。
+int rulerLabelEvery(double distanceM) {
+  const nice = [0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0];
+  final step = rulerStep(distanceM);
+  final target = nice.firstWhere((n) => n >= step * 3, orElse: () => 20.0);
+  return (target / step).round();
+}
 
 class P2MeasureBench extends StatefulWidget {
   const P2MeasureBench({
@@ -22,6 +39,8 @@ class P2MeasureBench extends StatefulWidget {
     required this.text,
     required this.onMeasured,
     this.toleranceS,
+    this.trackM,
+    this.slope = false,
   });
 
   final double distanceM;
@@ -29,6 +48,13 @@ class P2MeasureBench extends StatefulWidget {
 
   /// 按停秒表允许的误差（秒）；为空时按 [timingTolerance]。
   final double? toleranceS;
+
+  /// 整条轨道（斜面）的长度，刻度尺按它画；为空时等于 [distanceM]。
+  /// 中点测量时轨道仍是全长，金属片画在中点。
+  final double? trackM;
+
+  /// 画成斜面（刻度尺沿斜面放）。
+  final bool slope;
 
   /// 文案（来自 ch01-p2-speed.json 的 texts）。
   final String Function(String key, [Map<String, Object> args]) text;
@@ -71,7 +97,7 @@ class _P2MeasureBenchState extends State<P2MeasureBench>
 
   void _recordDistance() {
     final d = widget.distanceM;
-    final step = rulerStep(d);
+    final step = rulerStep(widget.trackM ?? d);
     if ((_marker - d).abs() < step / 2) {
       setState(() {
         _s = d;
@@ -124,6 +150,7 @@ class _P2MeasureBenchState extends State<P2MeasureBench>
   @override
   Widget build(BuildContext context) {
     final d = widget.distanceM;
+    final tm = widget.trackM ?? d;
     final distDone = _s != null;
     final timeDone = _t != null;
     final carFrac = (_ctl.value * 1.5).clamp(0.0, 1.0);
@@ -132,7 +159,7 @@ class _P2MeasureBenchState extends State<P2MeasureBench>
       children: [
         Container(
           key: const Key('p2-bench-track'),
-          height: 120,
+          height: widget.slope ? 170 : 120,
           decoration: BoxDecoration(
             color: const Color(0xFFF1F6FA),
             borderRadius: BorderRadius.circular(12),
@@ -140,7 +167,9 @@ class _P2MeasureBenchState extends State<P2MeasureBench>
           child: CustomPaint(
             painter: _TrackPainter(
               distanceM: d,
-              rulerMax: rulerMax(d),
+              trackM: tm,
+              slope: widget.slope,
+              rulerMax: rulerMax(tm),
               marker: _marker,
               carFrac: carFrac,
               markerLocked: distDone,
@@ -155,9 +184,9 @@ class _P2MeasureBenchState extends State<P2MeasureBench>
           Slider(
             key: const Key('p2-marker'),
             min: 0,
-            max: rulerMax(d),
-            divisions: 25,
-            value: _marker.clamp(0.0, rulerMax(d)),
+            max: rulerMax(tm),
+            divisions: (rulerMax(tm) / rulerStep(tm)).round(),
+            value: _marker.clamp(0.0, rulerMax(tm)),
             label: '${_fmt(_marker)} m',
             onChanged: (v) => setState(() {
               _marker = v;
@@ -231,6 +260,8 @@ class _P2MeasureBenchState extends State<P2MeasureBench>
 class _TrackPainter extends CustomPainter {
   _TrackPainter({
     required this.distanceM,
+    required this.trackM,
+    required this.slope,
     required this.rulerMax,
     required this.marker,
     required this.carFrac,
@@ -239,7 +270,8 @@ class _TrackPainter extends CustomPainter {
     required this.finishLabel,
   });
 
-  final double distanceM, rulerMax, marker, carFrac;
+  final double distanceM, trackM, rulerMax, marker, carFrac;
+  final bool slope;
   final bool markerLocked;
   final String startLabel, finishLabel;
 
@@ -247,7 +279,7 @@ class _TrackPainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: s,
-        style: TextStyle(color: color ?? const Color(0xFF263238), fontSize: size),
+        style: TextStyle(fontFamily: LxTheme.fontFamily, color: color ?? const Color(0xFF263238), fontSize: size),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
@@ -260,10 +292,17 @@ class _TrackPainter extends CustomPainter {
     final w = size.width - pad * 2;
     double xOf(double m) => pad + w * m / rulerMax;
     final trackY = 34.0;
+    if (slope) {
+      // 斜面：整幅画顺时针转一个小角度，刻度尺沿斜面放。
+      canvas.save();
+      canvas.translate(pad, 6);
+      canvas.rotate(0.14);
+      canvas.translate(-pad, 0);
+    }
     // 跑道：起点到终点线。
     canvas.drawLine(
       Offset(xOf(0), trackY),
-      Offset(xOf(distanceM), trackY),
+      Offset(xOf(trackM), trackY),
       Paint()
         ..color = const Color(0xFF90A4AE)
         ..strokeWidth = 6,
@@ -297,10 +336,12 @@ class _TrackPainter extends CustomPainter {
     final tick = Paint()
       ..color = const Color(0xFF455A64)
       ..strokeWidth = 1;
-    final step = distanceM / 20;
-    for (var i = 0; i <= 25; i++) {
+    final step = rulerStep(trackM);
+    final every = rulerLabelEvery(trackM);
+    final count = (rulerMax / step).round();
+    for (var i = 0; i <= count; i++) {
       final x = xOf(i * step);
-      final major = i % 5 == 0;
+      final major = i % every == 0;
       canvas.drawLine(
         Offset(x, rulerY),
         Offset(x, rulerY + (major ? 14 : 8)),
@@ -310,7 +351,7 @@ class _TrackPainter extends CustomPainter {
         final v = i * step;
         _text(
           canvas,
-          v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(2),
+          _trim(v),
           Offset(x, rulerY + 24),
         );
       }
@@ -322,6 +363,15 @@ class _TrackPainter extends CustomPainter {
       ..strokeWidth = 2.5;
     canvas.drawLine(Offset(mx, trackY + 8), Offset(mx, rulerY + 22), mpaint);
     canvas.drawCircle(Offset(mx, trackY + 8), 4, mpaint);
+    if (slope) canvas.restore();
+  }
+
+  static String _trim(double v) {
+    var t = v.toStringAsFixed(3);
+    while (t.contains('.') && (t.endsWith('0') || t.endsWith('.'))) {
+      t = t.substring(0, t.length - 1);
+    }
+    return t;
   }
 
   @override
@@ -329,5 +379,6 @@ class _TrackPainter extends CustomPainter {
       old.marker != marker ||
       old.carFrac != carFrac ||
       old.markerLocked != markerLocked ||
-      old.distanceM != distanceM;
+      old.distanceM != distanceM ||
+      old.trackM != trackM;
 }

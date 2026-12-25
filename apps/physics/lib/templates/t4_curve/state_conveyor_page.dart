@@ -270,6 +270,26 @@ class _StateConveyorPageState extends State<StateConveyorPage> {
                   ),
                 ],
                 const SizedBox(height: 8),
+                // 三态图：当前状态实心，目标状态打星；加热往右走、冷却往左走。
+                SizedBox(
+                  height: 120,
+                  width: double.infinity,
+                  child: CustomPaint(
+                    key: const Key('state-figure'),
+                    painter: StateBeltPainter(
+                      names: [
+                        _stateName(d, Matter.solid),
+                        _stateName(d, Matter.liquid),
+                        _stateName(d, Matter.gas),
+                      ],
+                      current: _matter.index,
+                      target: _readOnly ? null : s.target.index,
+                      heat: d.text('heat'),
+                      cool: d.text('cool'),
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                ),
                 Text(_stateName(d, _matter), key: const Key('state-current')),
                 const SizedBox(height: 8),
                 if (!_solved) ...[
@@ -312,4 +332,100 @@ class _StateConveyorPageState extends State<StateConveyorPage> {
             ),
     );
   }
+}
+
+/// 三态示意图：固、液、气三个格子；上方箭头标「加热」往右，下方箭头标「冷却」往左；
+/// 固态与气态之间另有一条直达的弧线。当前状态实心，目标状态打星。
+class StateBeltPainter extends CustomPainter {
+  StateBeltPainter({
+    required this.names,
+    required this.current,
+    required this.target,
+    required this.heat,
+    required this.cool,
+    required this.color,
+  });
+
+  final List<String> names;
+  final int current;
+  final int? target;
+  final String heat;
+  final String cool;
+  final Color color;
+
+  void _text(Canvas c, String s, Offset center, Color col, double size,
+      {bool bold = false}) {
+    final tp = TextPainter(
+      text: TextSpan(
+        text: s,
+        style: TextStyle(
+          fontFamily: LxTheme.fontFamily,
+          color: col,
+          fontSize: size,
+          fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(c, center - Offset(tp.width / 2, tp.height / 2));
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cw = size.width / 3;
+    final boxY = size.height / 2 - 4;
+    for (var i = 0; i < 3; i++) {
+      final center = Offset(cw * (i + 0.5), boxY + 8);
+      final r = RRect.fromRectAndRadius(
+        Rect.fromCenter(center: center, width: cw - 28, height: 40),
+        const Radius.circular(10),
+      );
+      final on = i == current;
+      canvas.drawRRect(r, Paint()..color = on ? color : const Color(0xFFEEF3F8));
+      canvas.drawRRect(
+        r,
+        Paint()
+          ..color = target == i ? const Color(0xFFF9A825) : const Color(0xFF90A4AE)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = target == i ? 3 : 1.5,
+      );
+      _text(canvas, names[i], center, on ? Colors.white : const Color(0xFF263238), 15,
+          bold: true);
+      if (target == i) {
+        _text(canvas, '★', center + const Offset(0, -30), const Color(0xFFF9A825), 16);
+      }
+    }
+    final arrow = Paint()
+      ..color = const Color(0xFF607D8B)
+      ..strokeWidth = 2;
+    for (var i = 0; i < 2; i++) {
+      final x0 = cw * (i + 0.5) + (cw - 28) / 2;
+      final x1 = cw * (i + 1.5) - (cw - 28) / 2;
+      // 加热：往右（上方）
+      canvas.drawLine(Offset(x0 + 2, boxY - 2), Offset(x1 - 2, boxY - 2), arrow);
+      canvas.drawLine(Offset(x1 - 2, boxY - 2), Offset(x1 - 8, boxY - 6), arrow);
+      canvas.drawLine(Offset(x1 - 2, boxY - 2), Offset(x1 - 8, boxY + 2), arrow);
+      _text(canvas, heat, Offset((x0 + x1) / 2, boxY - 12), const Color(0xFFD84315), 11);
+      // 冷却：往左（下方）
+      canvas.drawLine(Offset(x1 - 2, boxY + 18), Offset(x0 + 2, boxY + 18), arrow);
+      canvas.drawLine(Offset(x0 + 2, boxY + 18), Offset(x0 + 8, boxY + 14), arrow);
+      canvas.drawLine(Offset(x0 + 2, boxY + 18), Offset(x0 + 8, boxY + 22), arrow);
+      _text(canvas, cool, Offset((x0 + x1) / 2, boxY + 30), const Color(0xFF1565C0), 11);
+    }
+    // 固态与气态之间的直达弧线（升华、凝华）。
+    final path = Path()
+      ..moveTo(cw * 0.5, boxY + 30)
+      ..quadraticBezierTo(size.width / 2, size.height + 18, cw * 2.5, boxY + 30);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = const Color(0xFF90A4AE)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5,
+    );
+  }
+
+  @override
+  bool shouldRepaint(StateBeltPainter old) =>
+      old.current != current || old.target != target;
 }
