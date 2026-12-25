@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/sentence_tap_round.dart';
+import 'en_tile.dart';
 import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
@@ -187,7 +188,7 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
                   item.zh,
                   key: const ValueKey('sentence-tap-zh'),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 16),
+                  style: enTileStyle(fontSize: 16),
                 ),
                 Container(
                   key: const ValueKey('sentence-tap-built'),
@@ -202,7 +203,7 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
                   child: Text(
                     r.built.join(' '),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: enTileStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
                     ),
@@ -303,7 +304,7 @@ class _DropCard extends StatelessWidget {
           child: Text(
             word,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 20),
+            style: enTileStyle(fontSize: 20),
           ),
         ),
       ),
