@@ -1298,6 +1298,19 @@
         {"id": "co2-u5k7", "prompt": "甲烷燃烧 CH₄ + 2O₂ 点燃 CO₂ + 2H₂O 中，生成的二氧化碳的化学式", "answer": ["C", "O", "₂"], "learn": "甲烷燃烧的方程式 CH₄ + 2O₂ 点燃 CO₂ + 2H₂O 中，反应前后原子个数相等。"}
       ],
       "extraFragments": ["量"]
+    },
+    {
+      "id": "fw-u04-k003",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
+      "level": 1,
+      "title": "碎片拼词：过滤与硬水（词语）",
+      "explain": "过滤可以除去水中不溶性固体，过滤时用玻璃棒引流；含较多可溶性钙、镁化合物的水叫硬水。",
+      "targets": [
+        {"id": "name-filter-u4k3", "prompt": "除去水中不溶性固体的操作（二字）", "answer": ["过", "滤"], "learn": "过滤能除去水中不溶性固体，溶解在水中的物质过滤不掉。"},
+        {"id": "name-guide-u4k3", "prompt": "过滤时玻璃棒的作用（二字）", "answer": ["引", "流"], "learn": "过滤时用玻璃棒引流，避免液体洒出或冲破滤纸。"},
+        {"id": "name-hard-u4k3", "prompt": "含较多可溶性钙、镁化合物的水（二字）", "answer": ["硬", "水"], "learn": "含较多可溶性钙、镁化合物的水叫硬水，烧水易结水垢。"}
+      ],
+      "extraFragments": ["软"]
     }
   ]
 }
