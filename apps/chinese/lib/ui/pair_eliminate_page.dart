@@ -114,11 +114,26 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
     final n = widget.groupSize;
     final pairs = n == null
         ? c.pairs
-        : c.pairs.skip(_group * n).take(n).toList();
+        : c.pairs.skip(_groupStart(_group)).take(_groupLen(_group)).toList();
     _match = MatchSession(
       MatchConfig(onAnswer: c.onAnswer, pairs: pairs),
       rightOrder: n == null ? widget.rightOrder : null,
     );
+  }
+
+  /// CH-144：均分各组（12 题 → 4/4/4，不再 5/5/2）；余数从前面的组各补一个。
+  int _groupLen(int g) {
+    final total = widget.matchConfig!.pairs.length;
+    final k = _groupCount;
+    return total ~/ k + (g < total % k ? 1 : 0);
+  }
+
+  int _groupStart(int g) {
+    var s = 0;
+    for (var i = 0; i < g; i++) {
+      s += _groupLen(i);
+    }
+    return s;
   }
 
   int get _groupCount {
