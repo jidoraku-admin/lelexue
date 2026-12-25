@@ -35,7 +35,7 @@
     {"id": "math.g3.v1.u05.f005", "itemType": "math.build", "variant": "find_angle", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "找出所有的锐角。", "target": "acute", "corners": [
       {"id": "a", "label": "铅笔尖", "degrees": 25},
       {"id": "b", "label": "平放的折叠椅", "degrees": 150},
-      {"id": "c", "label": "三角尺的一角", "degrees": 60},
+      {"id": "c", "label": "三角尺上较小的一角", "degrees": 60},
       {"id": "d", "label": "镜框的一角", "degrees": 90}
     ], "hint": "锐角比直角小。"}
   ]

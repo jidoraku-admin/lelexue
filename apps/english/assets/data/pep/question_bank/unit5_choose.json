@@ -833,11 +833,11 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "做颜色翻翻书 Project 时，翻开的一页下面写什么？"
+    "text": "做颜色书 Project 时，把东西和颜色配对后要加什么？"
    },
    "options": [
     {
-     "text": "这个颜色的名字"
+     "text": "颜色标签，如 green"
     },
     {
      "text": "一个数字"
@@ -851,7 +851,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "翻翻书翻开后，下面写这个颜色，如 red、blue。"
+    "text": "p58：给配好颜色的东西加上颜色标签。"
    },
    "source": {
     "origin": "original",
@@ -872,7 +872,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "翻翻书翻开是黄色，同学问 What colour is it?，你可以答？"
+    "text": "同学指着一只黄色的东西问 What colour is it?，你可以答？"
    },
    "options": [
     {
@@ -911,17 +911,17 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "Self-check 里，下面哪一句是要检查自己会不会说的？"
+    "text": "Self-check 里，下面哪一条是要检查的？"
    },
    "options": [
     {
-     "text": "I like green."
+     "text": "我会说自己看到和喜欢的颜色"
     },
     {
-     "text": "How old are you?"
+     "text": "我会数到一百"
     },
     {
-     "text": "Come in."
+     "text": "我会唱英文歌"
     }
    ],
    "answer": {
@@ -929,7 +929,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "Self-check 要检查：我会说 I like ___. 吗？"
+    "text": "p59 第 1 条：说出看到的、喜欢的颜色。"
    },
    "source": {
     "origin": "original",
@@ -950,14 +950,14 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "Self-check 是做什么的？"
+    "text": "Self-check 里，对着四条 I can…，要怎么给自己评一评？"
    },
    "options": [
     {
-     "text": "比谁画得快"
+     "text": "选一个小怪物表情：还要帮忙 / 基本会了 / 我会了"
     },
     {
-     "text": "检查自己有没有学会本单元"
+     "text": "比谁画得快"
     },
     {
      "text": "给别人打分"
@@ -965,10 +965,10 @@
    ],
    "answer": {
     "kind": "choice",
-    "index": 1
+    "index": 0
    },
    "explanation": {
-    "text": "Self-check 是自己检查学会了没有，会的就画星。"
+    "text": "p59 的 Self-check：对着四条 I can…，选一个小怪物表情自评。"
    },
    "source": {
     "origin": "original",

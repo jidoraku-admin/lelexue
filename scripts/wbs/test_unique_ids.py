@@ -25,5 +25,27 @@ class UniqueRowIds(unittest.TestCase):
         self.assertEqual({}, dup, '行号重复（后来的规划 PR 请改号）：%s' % dup)
 
 
+class NoOrphanRows(unittest.TestCase):
+    """WBS 行必须在带「编号」表头的表里。把新行追加到文件末尾（落在正文章节之后）时，
+    scripts/wbs/claimable.py 按表头解析认不到，这些行永远没人认领（2026-12-25 一晚上批量行因此被漏掉）。
+    新行要插在主表最后一行之后，不要放在文件末尾。"""
+
+    def test_no_wbs_rows_outside_tables_with_header(self):
+        bad = []
+        for path in sorted(glob.glob(os.path.join(ROOT, 'docs/planning/wbs-*.md'))):
+            hdr = None
+            for no, line in enumerate(open(path, encoding='utf-8'), 1):
+                if not line.startswith('|'):
+                    hdr = None
+                    continue
+                cells = [c.strip() for c in line.strip().strip('|').split('|')]
+                if cells and cells[0] == '编号':
+                    hdr = cells
+                    continue
+                if hdr is None and re.fullmatch(r'[A-Z][A-Za-z0-9]*(-[A-Za-z0-9]+)+', cells[0] or '') and len(cells) >= 10:
+                    bad.append('%s:%d %s' % (os.path.basename(path), no, cells[0]))
+        self.assertEqual([], bad, '这些 WBS 行不在带「编号」表头的表里，循环认领不到。请把它们移到主表最后一行之后（不要追加到文件末尾）：%s' % bad[:20])
+
+
 if __name__ == '__main__':
     unittest.main()

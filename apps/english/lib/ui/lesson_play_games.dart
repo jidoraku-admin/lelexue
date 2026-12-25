@@ -35,9 +35,9 @@ final Map<String, LessonPlayGame> lessonPlayGames = {
   ),
   'fragment_word': LessonPlayGame(
     '碎片拼词',
-    (p, n) => FragmentWordPage(assetPath: p),
+    (p, n) => FragmentWordPage(assetPath: p, lesson: n),
   ),
-  'crossword': LessonPlayGame('交叉填字', (p, n) => CrosswordPage(assetPath: p)),
+  'crossword': LessonPlayGame('交叉填字', (p, n) => CrosswordPage(assetPath: p, lesson: n)),
   'sort_basket': LessonPlayGame('分拣篮', (p, n) => GuessSortPage(assetPath: p)),
   'sentence_blocks': LessonPlayGame(
     '句子积木',

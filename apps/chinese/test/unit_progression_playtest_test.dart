@@ -119,13 +119,15 @@ class _Student {
     List<WordChainRound> unitRounds,
   ) async {
     // 词牌搭路：本课的路不足 5 条时用单元内其他课补（与入口一致）。
+    // 入口每次随机取路与顺序：按屏幕上出现的牌找到当前这条路。
     final play = roadRoundsForPlay(rounds, unitRounds);
     await tapKey('step-wordchain');
-    final order = orderRoadRounds(play);
-    for (var r = 0; r < order.length; r++) {
-      for (final c in order[r].hand.where(
-        (c) => c.key == order[r].start.key,
-      )) {
+    for (var r = 0; r < play.length; r++) {
+      final cur = play.firstWhere(
+        (x) =>
+            x.hand.any((c) => c.key == x.start.key && has('road-tap-${c.id}')),
+      );
+      for (final c in cur.hand.where((c) => c.key == cur.start.key)) {
         await tapKey('road-tap-${c.id}');
         answers++;
       }
