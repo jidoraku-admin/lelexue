@@ -4,6 +4,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../../content/chemistry_guide.dart';
 import '../../content/question.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../chem_settlement.dart';
 import '../report_entry.dart';
 
 /// 3★ 间隔复习页：一道回访题（学科内）。
@@ -22,6 +23,7 @@ class ReviewPage extends StatefulWidget {
 class _ReviewPageState extends State<ReviewPage> {
   int? _selected;
   bool _passed = false;
+  bool _settled = false;
 
   void _choose(int option) {
     if (_selected != null) return;
@@ -43,6 +45,22 @@ class _ReviewPageState extends State<ReviewPage> {
     final q = widget.question;
     final selected = _selected;
     final answered = selected != null;
+    if (_settled && answered) {
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: '复查（3★）',
+        report: ChemReportButton(targetId: '复查（3★）'),
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: ChemSettlement(
+          firstTryCorrect: selected == q.answerIndex ? 1 : 0,
+          total: 1,
+          learned: [
+            SettlementLearnedItem(title: '这道复查题', explanation: q.explanation),
+          ],
+        ),
+      );
+    }
     return LessonScaffold(
       subject: 'chemistry',
       title: '复查（3★）',
@@ -115,8 +133,9 @@ class _ReviewPageState extends State<ReviewPage> {
               ],
               const SizedBox(height: 16),
               LxButton.primary(
-                label: '返回',
-                onPressed: () => Navigator.of(context).maybePop(),
+                key: const Key('review-to-settlement'),
+                label: '看结算',
+                onPressed: () => setState(() => _settled = true),
               ),
             ],
           ],
