@@ -15,6 +15,7 @@ import '../domain/english_game_adapter.dart';
 import '../domain/game_item.dart';
 import '../domain/kit_falling_round.dart';
 import '../domain/unit.dart';
+import 'english_settlement.dart';
 
 /// 青蛙吃虫（荷塘版，EN-T-226）：单词虫子静止停在荷叶上，看中文提示点中对的那一只。
 ///
@@ -47,6 +48,8 @@ class _FrogPondGamePageState extends State<FrogPondGamePage> {
   Timer? _toastTimer;
   String? _toast;
   int _praiseCount = 0;
+  int _firstTry = 0;
+  final List<GameItem> _caught = [];
 
   static const int _goal = 10;
 
@@ -69,6 +72,8 @@ class _FrogPondGamePageState extends State<FrogPondGamePage> {
       seed: _seed++,
     );
     _toast = null;
+    _firstTry = 0;
+    _caught.clear();
     _layout();
     setState(() {});
   }
@@ -88,8 +93,11 @@ class _FrogPondGamePageState extends State<FrogPondGamePage> {
     if (round == null || round.isOver || _wrong.contains(word.id)) return;
     late bool ok;
     setState(() {
+      final clean = _wrong.isEmpty;
       ok = round.hit(word);
       if (ok) {
+        if (clean) _firstTry++;
+        _caught.add(word);
         _showToast(
           '${praiseFor(_praiseCount++)}  ${comboText(round.streak) ?? ''}'
               .trim(),
@@ -131,6 +139,23 @@ class _FrogPondGamePageState extends State<FrogPondGamePage> {
           final round = _round;
           if (round == null) {
             return _IntroPanel(onStart: () => _start(unit));
+          }
+          if (round.isOver) {
+            return EnglishSettlement(
+              key: const ValueKey('frog-pond-result'),
+              firstTryCorrect: _firstTry,
+              total: round.goal,
+              learned: [
+                for (final w in _caught)
+                  SettlementLearnedItem(
+                    title: w.text,
+                    explanation: '${w.text}：${w.label}',
+                  ),
+              ],
+              replayLabel: '再玩一局',
+              onReplay: () => _start(unit),
+              onBack: () => Navigator.of(context).maybePop(),
+            );
           }
           return _pond(context, unit, round);
         },
@@ -195,36 +220,6 @@ class _FrogPondGamePageState extends State<FrogPondGamePage> {
               ),
             ],
           ),
-          if (round.isOver)
-            Center(
-              child: LxCard(
-                padding: const EdgeInsets.all(24),
-                child: Padding(
-                  padding: EdgeInsets.zero,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        round.isWon ? '太棒了！' : '再试一次',
-                        style: theme.textTheme.headlineMedium,
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        endingMessage(won: round.isWon, points: round.points),
-                        textAlign: TextAlign.center,
-                      ),
-                      if (round.bestStreak >= 2)
-                        Text('最高连击 ${round.bestStreak} 次'),
-                      const SizedBox(height: 12),
-                      LxButton.primary(
-                        label: '再玩一局',
-                        onPressed: () => _start(unit),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
         ],
       ),
     );

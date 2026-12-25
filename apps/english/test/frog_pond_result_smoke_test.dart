@@ -4,6 +4,7 @@ import 'package:lelexue_english/data/unit_repository.dart';
 import 'package:lelexue_english/domain/english_game_adapter.dart';
 import 'package:lelexue_english/ui/frog_pond_game_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show Mascot;
 
 /// EN-T-325：青蛙吃虫冒烟——390、1280 宽能打开、不空白，
 /// 点开始后按中文提示逐个点中正确荷叶，凑够目标数玩到结算页。
@@ -71,14 +72,10 @@ void main() {
         }
       }
       expect(again, findsOneWidget, reason: '$width 没有到结算页');
-      expect(find.text('太棒了！'), findsOneWidget, reason: '$width');
-      // 目标数 = min(10, 词数 − 1)，随单元词表变化。
-      final goal = items.length - 1 < 10 ? items.length - 1 : 10;
-      expect(
-        find.textContaining('进度 $goal/$goal'),
-        findsOneWidget,
-        reason: '$width',
-      );
+      expect(find.byType(Mascot), findsOneWidget, reason: '$width 没有乐乐');
+      expect(find.byIcon(Icons.star_rounded), findsWidgets);
+      expect(find.text('回到课'), findsOneWidget);
+      expect(find.text('这一局学到了什么'), findsOneWidget);
       // 收掉 toast 定时器。
       await tester.pump(const Duration(seconds: 1));
     }
