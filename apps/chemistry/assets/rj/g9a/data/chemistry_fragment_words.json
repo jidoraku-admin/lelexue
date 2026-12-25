@@ -1324,6 +1324,19 @@
         {"id": "name-boil-u4k4", "prompt": "蒸馏时烧瓶里加碎瓷片，是为了防止液体（二字）", "answer": ["暴", "沸"], "learn": "碎瓷片可以防止液体暴沸。"}
       ],
       "extraFragments": ["漂"]
+    },
+    {
+      "id": "fw-u04-k001",
+      "knowledgePointId": "chemistry.g9.v1.u04.k001",
+      "level": 1,
+      "title": "碎片拼词：爱护水资源（词语）",
+      "explain": "爱护水资源，一方面要节约用水，另一方面要防治水体污染。",
+      "targets": [
+        {"id": "name-save-u4k1", "prompt": "爱护水资源的一方面：（二字）用水", "answer": ["节", "约"], "learn": "爱护水资源，一方面要节约用水，如洗菜水浇花。"},
+        {"id": "name-pollute-u4k1", "prompt": "工业废水未经处理直接排放，会造成水体（二字）", "answer": ["污", "染"], "learn": "废水直接排放会造成水体污染，要防治水体污染。"},
+        {"id": "name-drain-u4k1", "prompt": "生活污水应集中处理达标后再（二字）", "answer": ["排", "放"], "learn": "生活污水集中处理达标后再排放，能减少水体污染。"}
+      ],
+      "extraFragments": ["浪"]
     }
   ]
 }

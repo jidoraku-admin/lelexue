@@ -60,6 +60,19 @@ class _CrosswordPageState extends State<CrosswordPage> {
     _bounce = false;
   });
 
+  /// 线索：取课本解析第一句，把词本身遮成「□」，没有解析时只写字数。
+  String _clue(String w) {
+    final e = widget.explanations[w];
+    final n = w.runes.length;
+    if (e == null || e.trim().isEmpty) return '$n 个字的词';
+    var first = e.split(RegExp('[。！？]')).first.trim();
+    if (first.isEmpty) return '$n 个字的词';
+    first = first.replaceAll(w, '□' * n);
+    return first.runes.length > 28
+        ? '${String.fromCharCodes(first.runes.take(28))}…'
+        : first;
+  }
+
   Widget _box(String t, {bool on = false, bool dim = false}) => Container(
     width: 52,
     height: 52,
@@ -143,6 +156,17 @@ class _CrosswordPageState extends State<CrosswordPage> {
             '点一格，再从下面选字填进去',
             textAlign: TextAlign.center,
             style: TextStyle(color: LxColors.textSecondary),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '横：${_clue(s.pair.across)}',
+            key: const ValueKey('cross-clue-across'),
+            textAlign: TextAlign.center,
+          ),
+          Text(
+            '竖：${_clue(s.pair.down)}',
+            key: const ValueKey('cross-clue-down'),
+            textAlign: TextAlign.center,
           ),
           if (_guide) const TapGuide(label: '点一下下面的字'),
           const SizedBox(height: 12),
