@@ -124,8 +124,12 @@ class _MatchClearPageState extends State<MatchClearPage> {
         _ => null,
       };
       if (r.isFinished) {
-        _learnedEn.addAll(r.learned);
-        _learnedZh.addAll(r.learnedZh);
+        // 后面的关会复习前面出过的词：学到的列表里同一个词只记一次。
+        for (var i = 0; i < r.learned.length; i++) {
+          if (_learnedEn.contains(r.learned[i])) continue;
+          _learnedEn.add(r.learned[i]);
+          _learnedZh.add(r.learnedZh[i]);
+        }
         _doneBefore += r.totalPairs;
         if (_level + 1 >= _levels.length) {
           _finished = true;
