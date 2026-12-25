@@ -11,6 +11,7 @@ import '../domain/unit_acceptance.dart';
 import '../domain/weakness_round.dart';
 import '../domain/wrong_retest.dart';
 import 'dictation_page.dart';
+import 'english_settlement.dart';
 
 /// 复习入口页（WBS 11.2、11.3、13.2，EN-T-212）：复习卡、错题强化补测、弱点关新题。
 ///
@@ -193,26 +194,21 @@ class _PracticeSetPageState extends State<PracticeSetPage> {
   @override
   Widget build(BuildContext context) {
     if (_done) {
-      return Scaffold(
-        appBar: AppBar(
-          title: Text(widget.title),
-          actions: [englishReportButton(gameId: 'review_practice')],
-        ),
-        body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('完成！答对 ${_right.length} / ${widget.questions.length}'),
-              const SizedBox(height: 12),
-              LxButton.primary(
-                key: const Key('practice-done'),
-                label: '返回',
-                expand: false,
-                onPressed: () => Navigator.of(context).pop(true),
-              ),
-            ],
-          ),
-        ),
+      return EnglishSettlement(
+        key: const Key('practice-done'),
+        firstTryCorrect: _right.length,
+        total: widget.questions.length,
+        learned: [
+          for (final q in widget.questions)
+            SettlementLearnedItem(title: q.prompt, explanation: q.explanation),
+        ],
+        onReplay: () => setState(() {
+          _i = 0;
+          _right.clear();
+          _wrong.clear();
+          _done = false;
+        }),
+        onBack: () => Navigator.of(context).pop(true),
       );
     }
     final q = widget.questions[_i];
