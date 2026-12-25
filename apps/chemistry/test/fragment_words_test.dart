@@ -55,6 +55,8 @@ void main() {
       ),
     );
     expect(find.byKey(const Key('fw-finger')), findsOneWidget);
+    // 碎片是小块，不是整宽竖条（重玩 12-25 第二批）。
+    expect(t.getSize(find.byKey(const Key('fw-frag-0'))).width, lessThan(150));
     expect(find.byKey(const Key('fw-glow')), findsOneWidget);
 
     Future<void> spell(List<String> seq) async {
