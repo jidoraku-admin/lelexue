@@ -61,4 +61,18 @@ void main() {
       }
     }
   });
+
+  test('第四轮：教材未讲的偏折大小、沙漠海市蜃楼、太空望远镜波段不再出现', () {
+    const g = 'assets/pep/g8a';
+    final script = File('$g/explain/explain_scripts.json').readAsStringSync();
+    expect(script.contains('红光偏得最少'), isFalse);
+    expect(script.contains('红偏折最小'), isFalse);
+    expect(File('$g/learn/ch04.json').readAsStringSync().contains('沙漠'),
+        isFalse);
+    expect(
+        File('$dir/ch05-review.json')
+            .readAsStringSync()
+            .contains('被大气挡住的波段'),
+        isFalse);
+  });
 }

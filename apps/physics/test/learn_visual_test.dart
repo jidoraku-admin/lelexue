@@ -20,22 +20,32 @@ void main() {
     for (final l in ch01) {
       for (var i = 0; i < l.screens.length; i++) {
         n++;
-        expect(l.screens[i].hasVisual, isTrue, reason: '${l.lessonId}#${i + 1}');
+        expect(
+          l.screens[i].hasVisual,
+          isTrue,
+          reason: '${l.lessonId}#${i + 1}',
+        );
       }
     }
     expect(n, 21);
   });
 
-  test('第二单元纯文字屏数为 0', () {
-    final ch02 = parseLearnChapter(
-      File('assets/pep/g8a/learn/ch02.json').readAsStringSync(),
-    );
-    for (final l in ch02) {
-      for (var i = 0; i < l.screens.length; i++) {
-        expect(l.screens[i].hasVisual, isTrue, reason: '${l.lessonId}#${i + 1}');
+  for (final ch in ['ch02', 'ch03']) {
+    test('$ch 纯文字屏数为 0', () {
+      final ch02 = parseLearnChapter(
+        File('assets/pep/g8a/learn/$ch.json').readAsStringSync(),
+      );
+      for (final l in ch02) {
+        for (var i = 0; i < l.screens.length; i++) {
+          expect(
+            l.screens[i].hasVisual,
+            isTrue,
+            reason: '${l.lessonId}#${i + 1}',
+          );
+        }
       }
-    }
-  });
+    });
+  }
 
   testWidgets('每屏有喇叭；演示屏能拖/点到底', (t) async {
     t.view.physicalSize = const Size(390, 844);
@@ -43,30 +53,41 @@ void main() {
     addTearDown(t.view.reset);
     var demos = 0;
     for (final lesson in ch01) {
-      await t.pumpWidget(MaterialApp(
-        home: LearnLessonPage(
-          key: ValueKey(lesson.lessonId),
-          title: 't',
-          lesson: lesson,
-          texts: texts,
-          simBuilder: (_) => const SizedBox(),
+      await t.pumpWidget(
+        MaterialApp(
+          home: LearnLessonPage(
+            key: ValueKey(lesson.lessonId),
+            title: 't',
+            lesson: lesson,
+            texts: texts,
+            simBuilder: (_) => const SizedBox(),
+          ),
         ),
-      ));
+      );
       await t.pumpAndSettle();
       for (var i = 0; i < lesson.screens.length; i++) {
         final tag = '${lesson.lessonId}#${i + 1}';
-        expect(find.byKey(const Key('learn-speaker')), findsOneWidget,
-            reason: tag);
+        expect(
+          find.byKey(const Key('learn-speaker')),
+          findsOneWidget,
+          reason: tag,
+        );
         if (lesson.screens[i].visual != null) {
           demos++;
-          expect(find.byKey(ValueKey('learn-visual-$i')), findsOneWidget,
-              reason: tag);
+          expect(
+            find.byKey(ValueKey('learn-visual-$i')),
+            findsOneWidget,
+            reason: tag,
+          );
         }
         await t.tap(find.byKey(const Key('learn-speaker')));
         await t.pump();
         // 测试机无朗读能力：提示出现，不假装在读。
-        expect(find.byKey(const Key('learn-speaker-hint')), findsOneWidget,
-            reason: tag);
+        expect(
+          find.byKey(const Key('learn-speaker-hint')),
+          findsOneWidget,
+          reason: tag,
+        );
         final c = lesson.screens[i].check;
         if (c != null) {
           await t.tap(find.byKey(Key('learn-option-${c.answer}')));
