@@ -169,25 +169,36 @@ class _PourSortPageState extends State<PourSortPage>
                   '先点一个物品，再点它该倒进的瓶。',
                   style: TextStyle(color: LxColors.text),
                 ),
-                if (_note != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Text(
-                      _note!,
-                      key: const Key('ps-note'),
-                      style: const TextStyle(color: LxColors.text),
+                // 讲解区高度固定：有没有讲解，瓶子和物品的位置都不动。
+                SizedBox(
+                  height: 108,
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (_note != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: Text(
+                              _note!,
+                              key: const Key('ps-note'),
+                              style: const TextStyle(color: LxColors.text),
+                            ),
+                          ),
+                        if (_reason != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: Text(
+                              _reason!,
+                              key: const Key('ps-reason'),
+                              style: const TextStyle(color: LxColors.text),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-                if (_reason != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Text(
-                      _reason!,
-                      key: const Key('ps-reason'),
-                      style: const TextStyle(color: LxColors.text),
-                    ),
-                  ),
-                const SizedBox(height: 12),
+                ),
+                const SizedBox(height: 4),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -195,15 +206,16 @@ class _PourSortPageState extends State<PourSortPage>
                   ],
                 ),
                 const SizedBox(height: 12),
-                if (_selected == null && _in.isEmpty && _scored.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.only(bottom: 8),
-                    child: Text(
-                      '👆 先点一个物品试试',
-                      key: Key('ps-finger'),
-                      style: TextStyle(color: LxColors.brandAccent),
-                    ),
-                  ),
+                SizedBox(
+                  height: 28,
+                  child: _selected == null && _in.isEmpty && _scored.isEmpty
+                      ? const Text(
+                          '👆 先点一个物品试试',
+                          key: Key('ps-finger'),
+                          style: TextStyle(color: LxColors.brandAccent),
+                        )
+                      : null,
+                ),
                 Expanded(
                   child: SingleChildScrollView(
                     child: Wrap(
@@ -396,7 +408,7 @@ class _PourSortPageState extends State<PourSortPage>
                   ),
                 ),
                 Container(
-                  constraints: const BoxConstraints(minHeight: 120),
+                  height: 168,
                   clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
                     color: cloudy
@@ -442,11 +454,24 @@ class _PourSortPageState extends State<PourSortPage>
                             ),
                             if (cloudy)
                               const Text('放错了', key: Key('ps-cloudy')),
-                            for (final i in got)
-                              Text(
-                                i.label,
-                                style: const TextStyle(color: LxColors.text),
+                            // 瓶子高度固定：放进的物品在瓶里滚动看，瓶子不再变高。
+                            Expanded(
+                              child: SingleChildScrollView(
+                                child: Column(
+                                  children: [
+                                    for (final i in got)
+                                      Text(
+                                        i.label,
+                                        textAlign: TextAlign.center,
+                                        style: const TextStyle(
+                                          color: LxColors.text,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                  ],
+                                ),
                               ),
+                            ),
                           ],
                         ),
                       ),
