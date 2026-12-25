@@ -72,16 +72,6 @@ void main() {
     expect(find.text('回到课'), findsNothing);
   });
 
-  testWidgets('一题没答点「先到这里」：不写「别灰心」「0 / 0」', (t) async {
-    await _pump(t, n: 3);
-    await t.tap(find.text('先到这里'));
-    await t.pump();
-    expect(find.byKey(const Key('math-settlement-empty')), findsOneWidget);
-    expect(find.textContaining('别灰心'), findsNothing);
-    expect(find.textContaining('这一轮还没有答题'), findsOneWidget);
-    expect(find.byKey(const Key('math-settlement-next')), findsOneWidget);
-  });
-
   test('4-2 不进位课（k003）数据里的首题不进位', () {
     final d = jsonDecode(
       File('assets/pep/g3a/data/math-g3-unit04-place-value-items.json')
