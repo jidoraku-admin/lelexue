@@ -290,17 +290,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一根绳子长 3 分米，合多少厘米？"
+    "text": "一根围巾长 6 分米，合多少厘米？"
    },
    "options": [
     {
-     "text": "30 厘米"
+     "text": "60 厘米"
     },
     {
-     "text": "3 厘米"
+     "text": "6 厘米"
     },
     {
-     "text": "300 厘米"
+     "text": "600 厘米"
     }
    ],
    "answer": {
@@ -311,7 +311,7 @@
     "hint": "视视：1 分米 = 10 厘米，1 米 = 10 分米，先统一单位再算。"
    },
    "explanation": {
-    "text": "1 分米 = 10 厘米，3 × 10 = 30（厘米）。"
+    "text": "1 分米 = 10 厘米，6 × 10 = 60（厘米）。"
    },
    "source": {
     "origin": "original",
@@ -425,17 +425,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "教室门宽 1 米，合多少分米？"
+    "text": "跳绳长 2 米，合多少分米？"
    },
    "options": [
     {
-     "text": "10 分米"
+     "text": "20 分米"
     },
     {
-     "text": "1 分米"
+     "text": "2 分米"
     },
     {
-     "text": "100 分米"
+     "text": "200 分米"
     }
    ],
    "answer": {
@@ -446,7 +446,7 @@
     "hint": "视视：1 分米 = 10 厘米，1 米 = 10 分米，先统一单位再算。"
    },
    "explanation": {
-    "text": "1 米 = 10 分米。"
+    "text": "1 米 = 10 分米，2 × 10 = 20（分米）。"
    },
    "source": {
     "origin": "original",
@@ -920,7 +920,7 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "小丽的课桌高约 7（　），括号里填什么单位？"
+    "text": "教室的门高约 2（　），括号里填什么单位？"
    },
    "options": [
     {
@@ -930,7 +930,7 @@
      "text": "千米"
     },
     {
-     "text": "分米"
+     "text": "米"
     }
    ],
    "answer": {
@@ -941,7 +941,7 @@
     "hint": "视视：先想想这个东西大概有多长，再选单位。"
    },
    "explanation": {
-    "text": "课桌高约 70 厘米，也就是 7 分米。"
+    "text": "教室的门比成年人还高，约 2 米。"
    },
    "source": {
     "origin": "original",
@@ -1460,17 +1460,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "校园跑道一圈 400 米，跑 5 圈一共多少千米？"
+    "text": "校园跑道一圈 200 米，跑 5 圈一共多少千米？"
    },
    "options": [
     {
-     "text": "20 千米"
+     "text": "10 千米"
     },
     {
      "text": "9 千米"
     },
     {
-     "text": "2 千米"
+     "text": "1 千米"
     }
    ],
    "answer": {
@@ -1481,7 +1481,7 @@
     "hint": "视视：1 千米 = 1000 米，先看单位一样不一样。"
    },
    "explanation": {
-    "text": "400 × 5 = 2000（米），2000 米 = 2 千米。"
+    "text": "200 × 5 = 1000（米），1000 米 = 1 千米。"
    },
    "source": {
     "origin": "original",
@@ -1910,7 +1910,7 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一袋盐重 500 克，2 袋盐合起来重多少千克？"
+    "text": "一袋盐重 250 克，4 袋盐合起来重多少千克？"
    },
    "options": [
     {
@@ -1931,7 +1931,7 @@
     "hint": "视视：1 千克 = 1000 克，先统一单位再算。"
    },
    "explanation": {
-    "text": "500 × 2 = 1000（克），1000 克 = 1 千克。"
+    "text": "250 × 4 = 1000（克），1000 克 = 1 千克。"
    },
    "source": {
     "origin": "original",

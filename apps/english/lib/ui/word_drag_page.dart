@@ -24,7 +24,15 @@ class WordDragPage extends StatefulWidget {
     this.seed = 0,
     this.revealDuration = const Duration(milliseconds: 2500),
     this.autoNextDelay = const Duration(milliseconds: 3500),
+    this.onResult,
+    this.lesson,
   });
+
+  /// 课号（从 1 起）：只拼本课的词；空则取整个单元。
+  final int? lesson;
+
+  /// 作为课内练步骤打开时，结算页出现后回传（首次答对数，总数）。
+  final void Function(int firstTryCorrect, int total)? onResult;
 
   final String assetPath;
   final int seed;
@@ -65,7 +73,11 @@ class _WordDragPageState extends State<WordDragPage> {
   }
 
   void _start(Unit unit) {
-    final items = wordDragItemsFromUnit(unit, seed: _seed++);
+    final items = wordDragItemsFromUnit(
+      unit,
+      seed: _seed++,
+      lesson: widget.lesson,
+    );
     _round = items.isEmpty ? null : WordDragRound(items: items, seed: _seed);
     _finished = false;
     if (_round != null) _speech.speak(_round!.current.audioId);
@@ -116,6 +128,7 @@ class _WordDragPageState extends State<WordDragPage> {
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
           return EnglishSettlement(
+            onResult: widget.onResult,
             key: const ValueKey('word-drag-result'),
             firstTryCorrect: r.firstTryCorrect,
             total: r.learned.length,
