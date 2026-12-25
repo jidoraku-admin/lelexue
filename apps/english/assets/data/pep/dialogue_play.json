@@ -706,12 +706,13 @@
          "anim": "smile"
         },
         {
-         "text": "Bye!",
+         "text": "I like blue.",
          "correct": false,
-         "result": "老师笑着指了指颜料盒。",
+         "result": "老师说：我问的是这个颜色，不是你喜欢什么。",
          "anim": "confused"
         }
-       ]
+       ],
+       "hintColor": "blue"
       },
       {
        "speaker": "Teacher",
@@ -724,18 +725,19 @@
          "anim": "clap"
         },
         {
-         "text": "Yes, I do.",
+         "text": "I like yellow.",
          "correct": false,
-         "result": "老师说：我在问这是什么颜色。",
+         "result": "老师说：我问的是这个颜色，不是你喜欢什么。",
          "anim": "confused"
         },
         {
-         "text": "Hello!",
+         "text": "It's red.",
          "correct": false,
-         "result": "对方愣了一下，请换个回应再试试。",
+         "result": "老师说：再看看，画笔不是红色的。",
          "anim": "confused"
         }
-       ]
+       ],
+       "hintColor": "yellow"
       }
      ]
     },
@@ -773,15 +775,15 @@
          "anim": "smile"
         },
         {
-         "text": "Bye!",
+         "text": "It's red.",
          "correct": false,
-         "result": "店员说：再看看颜料吧。",
+         "result": "店员说：我是在讲怎么调出紫色。",
          "anim": "confused"
         },
         {
-         "text": "Hello!",
+         "text": "I like pink.",
          "correct": false,
-         "result": "对方愣了一下，请换个回应再试试。",
+         "result": "店员说：我是在讲怎么调出紫色。",
          "anim": "confused"
         }
        ]
@@ -809,7 +811,8 @@
          "result": "老师说：我先问的是这个颜色。",
          "anim": "confused"
         }
-       ]
+       ],
+       "hintColor": "green"
       },
       {
        "speaker": "Teacher",
@@ -828,9 +831,9 @@
          "anim": "confused"
         },
         {
-         "text": "Hello!",
+         "text": "It's pink.",
          "correct": false,
-         "result": "对方愣了一下，请换个回应再试试。",
+         "result": "老师说：我在问你喜欢什么颜色，不是在问这个颜色。",
          "anim": "confused"
         }
        ]

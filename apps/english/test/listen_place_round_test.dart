@@ -95,9 +95,22 @@ void main() {
   final data = jsonDecode(
     File('assets/data/pep/listen_place.json').readAsStringSync(),
   ) as Map<String, dynamic>;
-  for (final n in [2, 3]) {
-    test('EN-T-329：Unit $n 无教材外的听音摆放数据', () {
-      expect(listenPlaceItemsFromJson(data, 'unit$n', seed: 3), isEmpty);
+  final audio = (jsonDecode(
+    File('assets/audio/audio_index.json').readAsStringSync(),
+  ) as Map<String, dynamic>);
+  for (final n in [2, 3, 4, 5, 6]) {
+    test('EN-T-500：Unit $n 听音摆放有数据，句子都有语音，词图都有', () {
+      final items = listenPlaceItemsFromJson(data, 'unit$n', seed: 3, count: 8);
+      expect(items.length, greaterThanOrEqualTo(4));
+      for (final it in items) {
+        expect(audio.containsKey(it.audioId), isTrue, reason: it.audioId);
+        expect(it.options, contains(it.item));
+        expect(
+          File('assets/art/pep/words/${it.item}.svg').existsSync(),
+          isTrue,
+          reason: it.item,
+        );
+      }
     });
   }
 

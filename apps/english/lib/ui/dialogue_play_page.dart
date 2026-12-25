@@ -183,6 +183,22 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
                 textAlign: TextAlign.center,
                 style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 22),
               ),
+              if (dialogueHintSwatch(step.hintColor) != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Center(
+                    child: Container(
+                      key: const ValueKey('dialogue-play-swatch'),
+                      width: 56,
+                      height: 56,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: dialogueHintSwatch(step.hintColor),
+                        border: Border.all(color: Colors.black54, width: 2),
+                      ),
+                    ),
+                  ),
+                ),
               TextButton.icon(
                 key: const ValueKey('dialogue-play-listen'),
                 onPressed: () => _speech.speak(step.audioId),
@@ -237,3 +253,18 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
     );
   }
 }
+
+/// 颜色图提示用的色块（EN-T-500）；名字不认识返回 null，不画。
+Color? dialogueHintSwatch(String name) => switch (name) {
+  'red' => const Color(0xFFE53935),
+  'blue' => const Color(0xFF1E88E5),
+  'green' => const Color(0xFF43A047),
+  'yellow' => const Color(0xFFFDD835),
+  'orange' => const Color(0xFFFB8C00),
+  'pink' => const Color(0xFFF48FB1),
+  'purple' => const Color(0xFF8E24AA),
+  'brown' => const Color(0xFF795548),
+  'black' => const Color(0xFF212121),
+  'white' => const Color(0xFFFFFFFF),
+  _ => null,
+};
