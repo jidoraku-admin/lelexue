@@ -197,9 +197,7 @@ List<Lesson> lessonsOf(Unit unit, {Map<String, String> banks = const {}}) {
       );
     }
 
-    final quizQs = lessonQuizPick(
-      lessonQuizCandidates(words, sentences, uses),
-    );
+    final quizQs = lessonQuizPick(lessonQuizCandidates(words, sentences, uses));
     final steps = [
       step(LessonStepKind.word, words, 0.6),
       bankStep(LessonStepKind.listen),
@@ -328,3 +326,35 @@ LessonLights lessonLights(Progress p, Lesson lesson, {Unit? unit}) =>
       practice: lessonStars(p, lesson, unit: unit) > 0,
       challenge: p.hasChallenged(lesson.number),
     );
+
+/// 课页「下一步」（EN-T-455）：学 → 玩一个 → 本课小测，取第一个未完成的。
+enum LessonNext { learn, play, quiz, done }
+
+/// 「玩一个」的完成口径：本课任一非小测步骤已有星级。
+bool lessonPlayDone(Progress p, Lesson lesson, {Unit? unit}) =>
+    lesson.steps.any(
+      (s) => s.kind != LessonStepKind.quiz && lessonStepStars(p, s, unit) > 0,
+    );
+
+/// 小测完成：小测步骤已有星级。
+bool lessonQuizDone(Progress p, Lesson lesson, {Unit? unit}) =>
+    lesson.steps.any(
+      (s) => s.kind == LessonStepKind.quiz && lessonStepStars(p, s, unit) > 0,
+    );
+
+/// 下一步：无学习内容的单元跳过「学」；无小测的课玩完即 [LessonNext.done]。
+LessonNext lessonNext(
+  Progress p,
+  Lesson lesson, {
+  Unit? unit,
+  required bool hasLearnContent,
+}) {
+  if (hasLearnContent && !lessonLearned(p, lesson, unit: unit)) {
+    return LessonNext.learn;
+  }
+  final hasPlay = lesson.steps.any((s) => s.kind != LessonStepKind.quiz);
+  if (hasPlay && !lessonPlayDone(p, lesson, unit: unit)) return LessonNext.play;
+  final hasQuiz = lesson.steps.any((s) => s.kind == LessonStepKind.quiz);
+  if (hasQuiz && !lessonQuizDone(p, lesson, unit: unit)) return LessonNext.quiz;
+  return LessonNext.done;
+}
