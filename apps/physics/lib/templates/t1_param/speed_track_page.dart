@@ -10,6 +10,7 @@ import '../../feedback_entry.dart';
 
 import '../../core/physics_assets.dart';
 import '../../core/speed_answer.dart';
+import '../../physics_settlement.dart';
 import '../template_checks.dart';
 import '../template_common.dart';
 import 'speed_track_data.dart';
@@ -60,6 +61,8 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
   final _input = TextEditingController();
   int _misses = 0;
   int _hits = 0;
+  final List<bool> _results = [];
+  final List<SettlementLearnedItem> _learned = [];
   bool _solved = false;
   bool _finished = false;
   String? _tip;
@@ -156,6 +159,17 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
         _hits++;
         _tip = null;
         _played.add(s.id);
+        _results.add(_misses == 0);
+        _learned.add(
+          SettlementLearnedItem(
+            title: s.id,
+            explanation: d.text('explain', {
+              's': _fmt(_flag),
+              't': _fmt(_time),
+              'v': _fmt(s.speed),
+            }),
+          ),
+        );
       });
       widget.onDone?.call(
         TemplateResult(
@@ -195,6 +209,8 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
     final d = _data!;
     setState(() {
       _played.clear();
+      _results.clear();
+      _learned.clear();
       _hits = 0;
       _finished = false;
       _enter(d.scenes.first);
@@ -248,10 +264,14 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
                     mappingSource: widget.checkMappingSource,
                   ),
                 const SizedBox(height: 12),
-                LxButton.primary(
-                  key: const Key('st-again'),
-                  label: d.text('again'),
-                  onPressed: _again,
+                PhysicsSettlement(
+                  key: const Key('st-settlement'),
+                  results: _results,
+                  learned: _learned,
+                  nextLabel: '返回',
+                  onNext: () => Navigator.of(context).maybePop(),
+                  onReplay: _again,
+                  onBackToLesson: () => Navigator.of(context).maybePop(),
                 ),
               ],
             )

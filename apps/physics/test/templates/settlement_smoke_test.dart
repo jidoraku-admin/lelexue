@@ -29,8 +29,8 @@ void main() {
     expect(text.trim(), isNotEmpty, reason: '结算页没有结果文字');
     expect(text, contains('$hits'), reason: '结算页没有显示答对数');
     expect(
-      prefix == 'pitch'
-          ? find.byKey(const Key('pitch-settlement'))
+      prefix == 'pitch' || prefix == 'st'
+          ? find.byKey(Key('$prefix-settlement'))
           : find.byKey(Key('$prefix-again')),
       findsOneWidget,
     );
@@ -58,7 +58,10 @@ void main() {
       await tapKey(t, 'st-next');
       expectSettlement(t, 'st', 1);
       expect(got.length, 1);
-      await tapKey(t, 'st-again');
+      expect(find.byKey(const Key('st-settlement')), findsOneWidget);
+      await t.ensureVisible(find.text('再玩一组'));
+      await t.tap(find.text('再玩一组'));
+      await t.pump();
       expect(find.byKey(const Key('st-submit')), findsOneWidget);
     });
 
