@@ -34,4 +34,27 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('rest-reminder')), findsNothing);
   });
+
+  testWidgets('PH-IN-81⑧ 音调观测页右上角回声故事按钮有图标（golden 截图）', (tester) async {
+    final data = File('assets/pep/g8a/data/ch02-pitch-observation.json')
+        .readAsStringSync();
+    await tester.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: Ch02PitchObservationPage(source: data),
+      ),
+    );
+    await tester.pump();
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('echo-story-open')),
+        matching: find.byIcon(Icons.auto_stories_rounded),
+      ),
+      findsOneWidget,
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ph_in_81_pitch_story_icon.png'),
+    );
+  });
 }

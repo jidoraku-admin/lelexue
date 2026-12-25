@@ -80,7 +80,6 @@ class _QuizPageState extends State<QuizPage> {
       } else {
         _streak = 0;
         _wrongRun++;
-        if (_linked && _retried.add(q.id)) _queue.add(q);
       }
       if (reached) _newMasteryCount++;
     });
@@ -102,6 +101,12 @@ class _QuizPageState extends State<QuizPage> {
   }
 
   void _next() {
+    // 答错的题在离开该题时才排到队尾：当前题的「第 N / M 题」不在讲解页里跳变，
+    // 之后总题数按真实题数（原题数 + 重做题数）显示（C-IN-86）。
+    final cur = _current;
+    if (_linked && _selected != null && !cur.isCorrect(_selected!)) {
+      if (_retried.add(cur.id)) _queue.add(cur);
+    }
     if (_index + 1 >= _queue.length) {
       setState(() => _finished = true);
     } else {
