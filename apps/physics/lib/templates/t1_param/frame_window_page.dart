@@ -9,6 +9,7 @@ import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import '../../feedback_entry.dart';
 
 import '../../core/physics_assets.dart';
+import '../../physics_settlement.dart';
 import '../template_common.dart';
 import 't1_frame.dart';
 
@@ -41,6 +42,8 @@ class _FrameWindowPageState extends State<FrameWindowPage>
   String? _refId;
   int _misses = 0;
   int _hits = 0;
+  final List<bool> _results = [];
+  final List<SettlementLearnedItem> _learned = [];
   bool _solved = false;
   bool _finished = false;
   String? _tip;
@@ -110,6 +113,13 @@ class _FrameWindowPageState extends State<FrameWindowPage>
         _hits++;
         _tip = null;
         _played.add(s.id);
+        _results.add(_misses == 0);
+        _learned.add(
+          SettlementLearnedItem(
+            title: '参照物：${s.target.label}',
+            explanation: s.explain,
+          ),
+        );
       });
       widget.onDone?.call(
         TemplateResult(
@@ -160,6 +170,8 @@ class _FrameWindowPageState extends State<FrameWindowPage>
     final d = _data!;
     setState(() {
       _played.clear();
+      _results.clear();
+      _learned.clear();
       _hits = 0;
       _finished = false;
       _enter(d.scenes.first);
@@ -204,10 +216,12 @@ class _FrameWindowPageState extends State<FrameWindowPage>
                   key: const Key('fw-finished'),
                 ),
                 const SizedBox(height: 12),
-                LxButton.primary(
-                  key: const Key('fw-again'),
-                  label: d.text('again'),
-                  onPressed: _again,
+                PhysicsSettlement(
+                  key: const Key('fw-settlement'),
+                  results: _results,
+                  learned: _learned,
+                  onReplay: _again,
+                  onBackToLesson: () => Navigator.of(context).maybePop(),
                 ),
               ],
             )
