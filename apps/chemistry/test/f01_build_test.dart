@@ -159,5 +159,10 @@ void main() {
     await tester.tap(find.byKey(const Key('build-to-settlement')));
     await tester.pump();
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    // 决定 0094：拖拽搭建（BuildPage）结算页 golden 图。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/build_page_settlement.png'),
+    );
   });
 }
