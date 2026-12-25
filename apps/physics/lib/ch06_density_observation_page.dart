@@ -14,6 +14,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import 'feedback_entry.dart';
+import 'physics_settlement.dart';
 
 import 'ch06_density_observation.dart';
 
@@ -40,7 +41,7 @@ class _Ch06DensityObservationPageState
   Object? _error;
   int _step = 0; // 0..predictions-1 预测；其后每题一个排序步骤；最后结算
   int? _picked;
-  int _predOk = 0;
+  final List<bool> _predResults = [];
   SortEngine? _engine;
   bool _sortDone = false;
 
@@ -130,7 +131,7 @@ class _Ch06DensityObservationPageState
           LxButton.primary(
             key: const Key('dens-pred-next'),
             onPressed: () {
-              if (p.isCorrect(_picked!)) _predOk++;
+              _predResults.add(p.isCorrect(_picked!));
               _next(d);
             },
             label: d.text('next'),
@@ -171,17 +172,25 @@ class _Ch06DensityObservationPageState
         ],
       ]);
     } else {
-      children.addAll([
-        Text(d.text('doneTitle')),
-        Text(
-          d.text('doneScore', {
-            'ok': _predOk,
+      children.add(
+        PhysicsSettlement(
+          key: const Key('ch6d-settlement'),
+          results: _predResults,
+          summaryLine: d.text('doneScore', {
+            'ok': _predResults.where((r) => r).length,
             'total': np,
             'sorts': d.sorts.length,
           }),
+          learned: [
+            SettlementLearnedItem(
+              title: d.text('doneTitle'),
+              explanation: d.text('takeaway'),
+            ),
+          ],
+          onNext: () => Navigator.of(context).maybePop(),
+          onBackToLesson: () => Navigator.of(context).maybePop(),
         ),
-        Text(d.text('takeaway')),
-      ]);
+      );
     }
     return LessonScaffold(
       subject: 'physics',
