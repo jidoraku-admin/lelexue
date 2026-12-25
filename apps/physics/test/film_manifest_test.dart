@@ -68,6 +68,29 @@ void main() {
     expect(done.length + pending.length, 22);
   });
 
+  test('app 内清单副本与 docs 清单一致', () {
+    final app = jsonDecode(
+      File('assets/pep/g8a/explain/film_manifest.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    Map<String, Object?> pick(Map l) => {'id': l['lessonId'], 'e': l['explain']};
+    expect([for (final l in app['lessons'] as List) pick(l)],
+        [for (final l in lessons) pick(l)]);
+    expect(app['units'], m['units']);
+    expect(app['updated'], m['updated']);
+  });
+
+  test('applyFilmManifest：已定稿课得到成片路径，待片课保持无片', () {
+    const mf = '''
+{"updated":"2026-12-25","lessons":[
+{"lessonId":"ch01-l1","explain":{"status":"已定稿","workId":"w","version":2,"file":"x_v2.mp4","subtitleFile":"x_v2.vtt"}},
+{"lessonId":"ch01-l2","explain":{"status":"待片"}}]}''';
+    final r = applyFilmManifest(scripts, mf);
+    expect(r['ch01-l1']!.clips.single.videoPath, 'x_v2.mp4');
+    expect(r['ch01-l1']!.clips.single.isPlayable, isTrue);
+    expect(r['ch01-l2']!.clips.where((c) => c.isPlayable), isEmpty);
+    expect(applyFilmManifest(scripts, 'bad'), same(scripts));
+  });
+
   // 待片课：学页第一屏出文字讲解兜底，不出播放入口。
   final texts = parseLearnTexts(
     File('assets/pep/g8a/learn/ui.json').readAsStringSync(),
