@@ -7,7 +7,13 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/widgets/widgets.dart'
-    show LessonScaffold, LxButton, LxColors, LxIconButton;
+    show
+        LessonScaffold,
+        LxButton,
+        LxColors,
+        LxIconButton,
+        SettlementLearnedItem,
+        SettlementPanel;
 
 import '../domain/dictation_session.dart';
 import '../feedback_entry.dart';
@@ -45,9 +51,11 @@ class DictationPage extends StatefulWidget {
 }
 
 class _DictationPageState extends State<DictationPage> {
-  late final DictationSession _s = DictationSession(
-    pickDictationChars(widget.cards.keys.toList(), rng: widget.rng),
+  late final List<String> _chars = pickDictationChars(
+    widget.cards.keys.toList(),
+    rng: widget.rng,
   );
+  late DictationSession _s = DictationSession(_chars);
   _Phase _phase = _Phase.listen;
   bool _reported = false;
 
@@ -82,22 +90,34 @@ class _DictationPageState extends State<DictationPage> {
     );
   }
 
-  Widget _finished() => Column(
-    mainAxisAlignment: MainAxisAlignment.center,
-    children: [
-      const Text(
-        '这几个字你都认真对照过了',
-        key: ValueKey('dictation-done'),
-        style: TextStyle(fontSize: 20, color: LxColors.text),
-      ),
-      const SizedBox(height: 16),
-      LxButton.primary(
-        key: const ValueKey('dictation-back'),
-        label: '回到练习',
-        onPressed: widget.onExit,
-      ),
-    ],
-  );
+  void _restart() => setState(() {
+    _s = DictationSession(_chars);
+    _phase = _Phase.listen;
+    _reported = false;
+  });
+
+  /// CH-139：共通统一结算页；首次就写对 = 本组字数 - 选过「再看看」的字数。
+  Widget _finished() {
+    final total = _s.total;
+    final first = (total - _s.lookAgainChars.length).clamp(0, total);
+    return SettlementPanel(
+      key: const ValueKey('dictation-done'),
+      firstTryCorrect: first,
+      total: total,
+      learned: [for (final ch in _chars) _learned(ch)],
+      onReplay: _restart,
+      onBackToLesson: widget.onExit,
+    );
+  }
+
+  SettlementLearnedItem _learned(String ch) {
+    final c = widget.cards[ch]!;
+    final w = c.words.take(2).join('、');
+    return SettlementLearnedItem(
+      title: ch,
+      explanation: '${c.pinyin}：${c.meaning}${w.isEmpty ? '' : '；组词：$w'}',
+    );
+  }
 
   Widget _step(String ch) {
     final n = _s.index + 1;

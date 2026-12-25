@@ -2,6 +2,7 @@ import 'package:lelexue_chinese/domain/lesson_learn.dart';
 import 'package:lelexue_chinese/ui/dictation_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show SettlementPanel;
 
 CharCard _c(String ch, String word) => CharCard(
   char: ch,
@@ -53,8 +54,8 @@ void main() {
 
     expect(find.byKey(const ValueKey('dictation-done')), findsOneWidget);
     expect(reported, {'清'});
-    expect(find.textContaining('分'), findsNothing);
-    expect(find.textContaining('%'), findsNothing);
+    // CH-139：走到共通统一结算页。
+    expect(find.byType(SettlementPanel), findsOneWidget);
   });
 
   testWidgets('CH-136 ④：没有录音时改看拼音写字，仍可走完', (t) async {
@@ -66,5 +67,6 @@ void main() {
     expect(find.text('□水'), findsOneWidget);
     await _round(t, correct: true);
     expect(find.byKey(const ValueKey('dictation-done')), findsOneWidget);
+    expect(find.byType(SettlementPanel), findsOneWidget);
   });
 }
