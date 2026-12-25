@@ -17,7 +17,7 @@ void main() {
   test('解析：Unit 1 三课，要点与小检查都在', () {
     expect(learnScriptAsset('Unit 1'), 'assets/learn/pep/unit1.json');
     expect(learnScriptAsset('abc'), isNull);
-    expect(scripts.keys, [1, 2, 3, 4, 5]);
+    expect(scripts.keys, [1, 2, 3]);
     for (final s in scripts.values) {
       expect(s.keyPoints, isNotEmpty);
       expect(s.screens.last.type, LearnScreenType.check);
@@ -63,11 +63,14 @@ void main() {
       t.widget<LxButton>(find.byKey(const Key('learn-next'))).onPressed,
       isNull,
     );
-    final c = scripts[1]!.screens.last.check!;
-    await t.tap(find.byKey(Key('learn-option-${c.answer}')));
-    await t.pump();
-    await t.tap(find.byKey(const Key('learn-next')));
-    await t.pump();
+    // 第 1 课有两个小检查：逐个答对，之后进本课要点。
+    for (final sc in scripts[1]!.screens.where((x) => x.check != null)) {
+      await toCheck(t);
+      await t.tap(find.byKey(Key('learn-option-${sc.check!.answer}')));
+      await t.pump();
+      await t.tap(find.byKey(const Key('learn-next')));
+      await t.pump();
+    }
     expect(find.byKey(const Key('learn-points')), findsOneWidget);
     await t.ensureVisible(find.byKey(const Key('learn-complete')));
     await t.pump();
@@ -79,7 +82,7 @@ void main() {
   testWidgets('小检查答错先回放对应屏，第二次答错也放行', (t) async {
     await pump(t);
     await toCheck(t);
-    final c = scripts[1]!.screens.last.check!;
+    final c = scripts[1]!.screens.firstWhere((x) => x.check != null).check!;
     final wrong = c.answer == 0 ? 1 : 0;
     await t.tap(find.byKey(Key('learn-option-$wrong')));
     await t.pump();
