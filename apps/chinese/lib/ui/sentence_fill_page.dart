@@ -82,9 +82,19 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
           final picked = (cur != null && index < cur.options.length)
               ? cur.options[index].prompt
               : null;
+          final isBlank =
+              cur == null ||
+              cur.sentence.contains('（') ||
+              cur.sentence.contains('___') ||
+              cur.sentence.contains('＿');
+          final tail = '先看讲解，点「继续」稍后再来一次';
           _feedback = picked == null
-              ? '再把整句读一读，看哪个词放进去最合适。先看讲解，点「继续」稍后再来一次'
-              : '「$picked」放在这里不合适，再把整句读一读。先看讲解，点「继续」稍后再来一次';
+              ? (isBlank
+                    ? '再把整句读一读，看哪个词放进去最合适。$tail'
+                    : '再把题目读一读，想想课文里是怎么说的。$tail')
+              : (isBlank
+                    ? '「$picked」放在这里不合适，再把整句读一读。$tail'
+                    : '「$picked」不是这题要的答案，再把题目读一读。$tail');
       }
     });
   }

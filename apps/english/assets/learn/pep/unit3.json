@@ -40,7 +40,7 @@
         },
         {
           "type": "pattern",
-          "text": "去朋友家，先说 Good morning. 朋友请你进门说 Come in. 夸小狗说 I like your dog. 听口令做动作：Run! 跑，Sleep! 睡，Sing! 唱，Hop! 单脚跳，Swim! 游。"
+          "text": "去朋友家，先说 Good morning. 朋友请你进门说 Come in. 夸小狗说 I like your dog. 听口令做动作：Run! 跑，Sleep! 睡，Sing! 唱，Hop! 蹦跳，Swim! 游。儿歌里还有 Run, run, run like a tiger!（跑啊跑，像老虎一样跑！）"
         },
         {
           "type": "check",
@@ -166,6 +166,18 @@
           ]
         },
         {
+          "type": "pattern",
+          "text": "Project 动物图画书：一页画一只动物，下面写一句话，比如 It's a tiger. 大的动物可以写 big，小的写 small。最后把几页订在一起，就是图画书。"
+        },
+        {
+          "type": "pattern",
+          "text": "做完介绍给大家：This is my picture book. What's this? 同学猜，你答 It's a ___. 最后说 I like the panda.（我喜欢熊猫。）"
+        },
+        {
+          "type": "pattern",
+          "text": "Self-check 自我检查：我会问 What's this? 吗？我会说 It's a ___. 吗？我会说 Do you have a pet? 吗？然后对着四条 I can…，选一个小怪物表情评一评：还要帮忙 / 基本会了 / 我会了。"
+        },
+        {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
@@ -183,46 +195,8 @@
       "keyPoints": [
         "动物有大有小，有宠物，也有野生的。",
         "问 What's this? 答 It's a ___.",
-        "I like ___. 喜欢；I have ___. 拥有。"
-      ]
-    },
-    {
-      "lessonId": "u3-d",
-      "screens": [
-        {
-          "type": "scene",
-          "text": "动物园之行结束了。Mike想把见到的动物做成一本小小的动物图画书，送给同学。"
-        },
-        {
-          "type": "pattern",
-          "text": "Project 动物图画书：一页画一只动物，下面写一句话，比如 It's a tiger. 大的动物可以写 big，小的写 small。最后把几页订在一起，就是图画书。"
-        },
-        {
-          "type": "pattern",
-          "text": "做完介绍给大家：This is my picture book. What's this? 同学猜，你答 It's a ___. 最后说 I like the panda.（我喜欢熊猫。）"
-        },
-        {
-          "type": "pattern",
-          "text": "Self-check 自我检查：我会问 What's this? 吗？我会说 It's a ___. 吗？我会说 Do you have a pet? 吗？然后对着四条 I can…，选一个小怪物表情评一评：还要帮忙 / 基本会了 / 我会了。"
-        },
-        {
-          "type": "check",
-          "text": "小检查：选一选。",
-          "check": {
-            "prompt": "动物图画书里，一页画着老虎，下面可以写哪一句？",
-            "options": [
-              "It's a tiger.",
-              "Yes, I do.",
-              "Come in."
-            ],
-            "answer": 0,
-            "replayScreen": 1
-          }
-        }
-      ],
-      "keyPoints": [
+        "I like ___. 喜欢；I have ___. 拥有。",
         "图画书：一页一只动物，写一句话。",
-        "问 What's this? 答 It's a ___.",
         "Self-check：选小怪物表情评一评自己。"
       ]
     }

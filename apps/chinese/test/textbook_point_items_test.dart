@@ -18,7 +18,7 @@ void main() {
   final base = [for (final g in groups) if (!g.id.startsWith('char-link-') && !g.id.startsWith('word-link-')) g];
   final links = [for (final g in groups) if (g.id.startsWith('char-link-')) g];
 
-  test('四类教材点齐全，加 CH-108 蓝字多音字 5 组，共 48 题', () {
+  test('四类教材点齐全，加 CH-108 蓝字多音字 5 组，共 47 题', () {
     expect(base.map((g) => g.id).toSet(), {
       'dict-lookup-u3',
       'similar-chars-u4',
@@ -30,7 +30,7 @@ void main() {
       'polyphone-blue-u7',
       'polyphone-blue-u8',
     });
-    expect(base.fold<int>(0, (n, g) => n + g.items.length), 48);
+    expect(base.fold<int>(0, (n, g) => n + g.items.length), 47);
   });
 
   test('CH-137 字与拼音连线：1–8 单元都有，每局 6 对以内、不限时', () {

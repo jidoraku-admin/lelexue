@@ -480,6 +480,17 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               final qs = await loadBasketQuestions(chemistryBundle);
               final q = qs.where((x) => x.id == def.page).firstOrNull;
               if (!mounted || q == null) return;
+              if (def.introTitle.isNotEmpty) {
+                // 仪器归位：先看仪器用途动画，再动手把仪器按用途放好（取代原仪器配对）。
+                await _open(
+                  () => IntroGate(
+                    title: def.introTitle,
+                    intro: const InstrumentUseAnimation(),
+                    next: BasketPage(scoring: _scoring, question: q),
+                  ),
+                );
+                return;
+              }
               await _open(() => BasketPage(scoring: _scoring, question: q));
             },
           ),
@@ -1417,6 +1428,10 @@ class _PlayEntries {
 
 /// 各单元的实验与玩法页（C-IN-1 第 2 单元；全面自评 2026-12-13 补第 3、4、6、7 单元已有数据）。
 /// 某个单元读不到时只跳过该单元，不影响其他单元。
+/// 题 id 形如 chemistry.g9.v1.u04.sort.002：多个单元共用的数据文件按单元号取题。
+bool _belongsToUnit(String id, int unit) =>
+    id.contains('.u${unit.toString().padLeft(2, '0')}.');
+
 Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
   Future<T> safe<T>(Future<T> Function() f, T empty) async {
     try {
@@ -1473,18 +1488,24 @@ Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
                   parseExperimentSet(await bundle.loadString(exp)).predictions,
               const <PredictionExperiment>[],
             ),
-      builds == null
-          ? const <BuildQuestion>[]
-          : await safe(
-              () async => parseBuildQuestions(await bundle.loadString(builds)),
-              const <BuildQuestion>[],
-            ),
-      sorts == null
-          ? const <SortQuestion>[]
-          : await safe(
-              () async => parseSortQuestions(await bundle.loadString(sorts)),
-              const <SortQuestion>[],
-            ),
+      [
+        for (final path in builds)
+          ...await safe(
+            () async => parseBuildQuestions(
+              await bundle.loadString(path),
+            ).where((q) => _belongsToUnit(q.id, e.key)).toList(),
+            const <BuildQuestion>[],
+          ),
+      ],
+      [
+        for (final path in sorts)
+          ...await safe(
+            () async => parseSortQuestions(
+              await bundle.loadString(path),
+            ).where((q) => _belongsToUnit(q.id, e.key)).toList(),
+            const <SortQuestion>[],
+          ),
+      ],
       runs,
       flows,
       set?.spotErrors ?? const <SpotErrorExperiment>[],
