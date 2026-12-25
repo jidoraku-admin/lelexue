@@ -19,7 +19,7 @@
     "summary": "本关结束：答对 {correct} / {total}",
     "passed": "已通关。",
     "failed": "未通关：需正确率 ≥80% 且不少于 5 题。",
-    "back": "返回观测区",
+    "back": "下一步",
     "measureHint": "先动手测：点「量路程」用刻度尺量，点「读秒表」读时间，两个数都拿到再算速度。",
     "measureDone": "数据齐了：v = s ÷ t，写出数值和单位。",
     "measureDistBtn": "量路程",

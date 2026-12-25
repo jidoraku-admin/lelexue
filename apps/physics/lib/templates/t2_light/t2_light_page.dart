@@ -10,6 +10,7 @@ import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import '../../feedback_entry.dart';
 
 import '../../core/physics_assets.dart';
+import '../../physics_settlement.dart';
 import '../template_checks.dart';
 import '../template_common.dart';
 import 't2_optics.dart';
@@ -54,6 +55,7 @@ class _T2LightPathPageState extends State<T2LightPathPage> {
   double _v = 0;
   int _misses = 0;
   int _hits = 0;
+  final List<bool> _results = [];
   bool _solved = false;
   bool _finished = false;
   String? _tip;
@@ -121,6 +123,7 @@ class _T2LightPathPageState extends State<T2LightPathPage> {
         _solved = true;
         _tip = null;
         _hits++;
+        _results.add(_misses == 0);
         _played.add(s.id);
       });
       widget.onDone?.call(
@@ -165,6 +168,7 @@ class _T2LightPathPageState extends State<T2LightPathPage> {
     final d = _data!;
     setState(() {
       _played.clear();
+      _results.clear();
       _hits = 0;
       _finished = false;
       _enter(d.scenes.first);
@@ -233,9 +237,19 @@ class _T2LightPathPageState extends State<T2LightPathPage> {
           ? ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Text(
-                  d.text('finished', {'n': _hits}),
+                PhysicsSettlement(
                   key: const Key('light-finished'),
+                  results: _results.isEmpty ? [true] : _results,
+                  summaryLine: d.text('finished', {'n': _hits}),
+                  onBackToLesson: () => Navigator.of(context).maybePop(),
+                  learned: [
+                    for (final sc in d.scenes)
+                      if (_played.contains(sc.id))
+                        SettlementLearnedItem(
+                          title: d.text('pageTitle'),
+                          explanation: sc.explain,
+                        ),
+                  ],
                 ),
                 if (widget.check != null)
                   TemplateChecks(

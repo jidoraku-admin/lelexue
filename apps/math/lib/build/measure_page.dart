@@ -1,7 +1,6 @@
 // 第 3 单元 R3b「天平称重」练习页（MA-61）。
 // 物体放左盘，学生把砝码拖到右盘（点一下也行），天平随砝码增减当场倾斜；平衡后点「称好了」。
 // 无倒计时、无排名、答错不扣分；反馈只说「重了／轻了」，不给物体质量与换算结果。
-import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -302,25 +301,32 @@ class _MassPracticePageState extends State<MassPracticePage> {
         ),
       ),
     );
-    // 横梁旋转不占布局空间，两端会上下扩出去压住题干和砝码；
-    // 按最大倾角在上下各留余量（半宽 × sin 倾角），盘子不再盖住题干。
-    return LayoutBuilder(
-      builder: (context, c) {
-        final w = c.maxWidth.isFinite ? c.maxWidth : 320.0;
-        final pad = (w / 2) * math.sin(0.35 * math.pi / 2);
-        return Padding(
-          padding: EdgeInsets.symmetric(vertical: pad),
-          child: Transform.rotate(
-            key: const Key('measure-beam'),
-            angle: angle * math.pi / 2,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [left, right],
-            ),
+    // 盘子只做上下错位表示倾斜，盘上文字始终水平（MA-110）；
+    // 盘面写明「平衡时 左盘 = 右盘合计」，学生靠右盘已知砝码总和推出答案，不靠猜。
+    final shift = angle / 0.35 * 36;
+    final leftDrop = shift < 0 ? -shift : 0.0;
+    final rightDrop = shift > 0 ? shift : 0.0;
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Text(
+            '天平平衡时：左盘质量 = 右盘砝码合计',
+            key: const Key('measure-rule'),
+            style: const TextStyle(fontSize: 14),
           ),
-        );
-      },
+        ),
+        Row(
+          key: const Key('measure-beam'),
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(padding: EdgeInsets.only(top: leftDrop), child: left),
+            Padding(padding: EdgeInsets.only(top: rightDrop), child: right),
+          ],
+        ),
+        const SizedBox(height: 36),
+      ],
     );
   }
 

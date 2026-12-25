@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/physics_settlement.dart';
 import 'package:lelexue_physics/templates/t2_light/t2_light_page.dart';
 import 'package:lelexue_physics/templates/t4_curve/t4_curve_page.dart';
 import 'package:lelexue_physics/templates/t6_weigh/t6_weigh_page.dart';
@@ -27,6 +28,12 @@ void main() {
     expect(t.takeException(), isNull);
     final finished = find.byKey(Key('$prefix-finished'));
     expect(finished, findsOneWidget);
+    if (t.widget(finished) is PhysicsSettlement) {
+      // PH-IN-83：已换统一结算页，结果文字在小结行里。
+      expect(find.textContaining('$hits'), findsWidgets);
+      expect(find.byKey(Key('$prefix-again')), findsOneWidget);
+      return;
+    }
     final text = t.widget<Text>(finished).data ?? '';
     expect(text.trim(), isNotEmpty, reason: '结算页没有结果文字');
     expect(text, contains('$hits'), reason: '结算页没有显示答对数');
@@ -126,9 +133,13 @@ void main() {
       await tapKey(t, 'w-real');
       expect(find.byKey(const Key('w-solved')), findsOneWidget);
       await tapKey(t, 'w-next');
-      expectSettlement(t, 'w', 1);
+      expect(t.takeException(), isNull);
+      expect(find.byKey(const Key('w-settlement')), findsOneWidget);
+      expectSettlementShown();
       expect(got.length, 1);
-      await tapKey(t, 'w-again');
+      await t.ensureVisible(find.text('再玩一组'));
+      await t.tap(find.text('再玩一组'));
+      await t.pump();
       expect(find.byKey(const Key('w-goal')), findsOneWidget);
     });
   }

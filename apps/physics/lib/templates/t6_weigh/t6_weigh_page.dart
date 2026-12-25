@@ -9,6 +9,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import '../../feedback_entry.dart';
+import '../../physics_settlement.dart';
 
 import '../../core/physics_assets.dart';
 import '../t3_gauge/t3_gauge.dart';
@@ -308,6 +309,8 @@ class _T6WeighPageState extends State<T6WeighPage> {
   int _misses = 0;
   int _totalMisses = 0;
   int _hits = 0;
+  final List<bool> _results = [];
+  final List<SettlementLearnedItem> _learned = [];
   bool _solved = false;
   bool _finished = false;
   String? _tip;
@@ -544,6 +547,8 @@ class _T6WeighPageState extends State<T6WeighPage> {
     _solved = true;
     _hits++;
     _played.add(s.id);
+    _results.add(_totalMisses == 0);
+    _learned.add(SettlementLearnedItem(title: s.name, explanation: s.explain));
     widget.onDone?.call(
       TemplateResult(
         templateId: 't6',
@@ -572,6 +577,8 @@ class _T6WeighPageState extends State<T6WeighPage> {
     final d = _data!;
     setState(() {
       _played.clear();
+      _results.clear();
+      _learned.clear();
       _hits = 0;
       _finished = false;
       _enter(d.scenes.first);
@@ -903,10 +910,12 @@ class _T6WeighPageState extends State<T6WeighPage> {
               mappingSource: widget.checkMappingSource,
             ),
           const SizedBox(height: 12),
-          LxButton.primary(
-            key: const Key('w-again'),
-            label: d.text('again'),
-            onPressed: _again,
+          PhysicsSettlement(
+            key: const Key('w-settlement'),
+            results: _results,
+            learned: _learned,
+            onReplay: _again,
+            onBackToLesson: () => Navigator.of(context).maybePop(),
           ),
         ],
       );

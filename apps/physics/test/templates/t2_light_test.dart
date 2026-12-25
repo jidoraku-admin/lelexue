@@ -8,6 +8,8 @@ import 'package:lelexue_physics/templates/template_checks.dart';
 import 'package:lelexue_physics/templates/template_common.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../support/settlement_expect.dart';
+
 // PH-IN-39：R8 光路台（平面镜成像、反射、直线传播）。
 void main() {
   final src = File('assets/pep/g8a/data/t2_scenes_ch04.json')
@@ -223,6 +225,7 @@ void main() {
     await tapKey(t, 'light-check');
     await tapKey(t, 'light-next');
     expect(find.byKey(const Key('light-finished')), findsOneWidget);
+    expectSettlementShown(); // PH-IN-83：光路台结算能看到乐乐、星级、按钮
     await tapKey(t, 'light-again');
     expect(find.byKey(const Key('light-check')), findsOneWidget);
   });

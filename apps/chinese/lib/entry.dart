@@ -1378,7 +1378,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'match',
-        '第一步 字义与词义：字音配对',
+        '字音配对（第一步 字义与词义）',
         d.matchPairs.isEmpty
             ? null
             : () => _pushPractice(
@@ -1393,7 +1393,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'radical',
-        '第一步 字义与词义：字音字形辨认',
+        '字音字形辨认（第一步 字义与词义）',
         data.cardsOfLesson(lesson).isEmpty
             ? null
             : () => _pushPractice(
@@ -1412,7 +1412,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'wordchain',
-        '第一步 字义与词义：词语接龙',
+        '词语接龙（第一步 字义与词义）',
         lessonRounds.isEmpty
             ? null
             : () => _pushPractice(
@@ -1428,7 +1428,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'sentence',
-        '第二步 句中运用：选词填空',
+        '选词填空（第二步 句中运用）',
         d.sentenceFills.isEmpty
             ? null
             : () => _pushPractice(
@@ -1446,7 +1446,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'falling',
-        '第三步 举一反三：找字（按题干点出要找的字）',
+        '找字：按题干点出要找的字（第三步 举一反三）',
         d.fallingTargets.isEmpty
             ? null
             : () => _pushPractice(
@@ -1462,7 +1462,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'transfer',
-        '第三步 举一反三：选词迁移',
+        '选词迁移（第三步 举一反三）',
         d.transferFills.isEmpty
             ? null
             : () => _pushPractice(
@@ -1507,7 +1507,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
           () => PairEliminatePage(
             mode: PairMode.pinyin,
             matchConfig: buildMatchConfig(d, _reporter(unit, 'match')),
-            groupSize: 6,
+            groupSize: 5,
             onExit: () => Navigator.of(context).maybePop(),
           ),
         ),

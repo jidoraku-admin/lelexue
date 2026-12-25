@@ -89,6 +89,9 @@ void main() {
         for (final g in pinyinGroups(groups, unit: u)) pointMatchLabel(g),
       ];
       expect(labels.toSet().length, labels.length, reason: '第 $u 单元标题重复');
+      // CH-143：按钮窄时会截断，前 8 个字就要能区分。
+      final heads = [for (final l in labels) l.characters.take(8).toString()];
+      expect(heads.toSet().length, heads.length, reason: '第 $u 单元标题前 8 字重复');
     }
   });
 
@@ -98,7 +101,7 @@ void main() {
         File('$testVolumeDir/chinese-learn-unit1.json').readAsStringSync(),
       ) as Map<String, dynamic>,
     );
-    await t.binding.setSurfaceSize(const Size(360, 780));
+    await t.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(
       MaterialApp(
@@ -111,8 +114,43 @@ void main() {
     expect(prev.top, skip.top);
     expect(skip.top, next.top);
     expect(skip.width, greaterThan(90), reason: '按钮太窄会让文字竖排');
+    // CH-143：「跳到要点」一行（高度不超过单行按钮）。
+    expect(skip.height, lessThan(60), reason: '跳到要点折成两行');
     final progress = t.getRect(find.byKey(const ValueKey('learn-progress')));
     final content = t.getTopLeft(find.byKey(const ValueKey('learn-screen-0')));
     expect(content.dy - progress.bottom, lessThan(80));
+  });
+
+  testWidgets('⑤字音连线：配到结算页，不再叠反馈条盖住底部', (t) async {
+    final data = ChineseUnitData.fromJson(
+      jsonDecode(File('$testVolumeDir/chinese-unit1.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+    final n = data.matchPairs.length;
+    await t.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      MaterialApp(
+        home: MatchPage(
+          config: buildMatchConfig(data, (_) {}),
+          rightOrder: List<int>.generate(n, (i) => n - 1 - i),
+        ),
+      ),
+    );
+    for (final p in data.matchPairs) {
+      final l = find.byKey(ValueKey('left-${p.id}'));
+      await t.ensureVisible(l);
+      await t.tap(l);
+      final r = find.byKey(ValueKey('right-${p.id}'));
+      await t.ensureVisible(r);
+      await t.tap(r);
+      await t.pump();
+    }
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('session-result')), findsOneWidget);
+    // 反馈条在版面里，且在结算内容之上，不盖住底部按钮。
+    final sheet = t.getRect(find.byKey(const ValueKey('match-feedback-sheet')));
+    final result = t.getRect(find.byKey(const ValueKey('session-result')));
+    expect(sheet.bottom, lessThanOrEqualTo(result.top + 0.5));
   });
 }

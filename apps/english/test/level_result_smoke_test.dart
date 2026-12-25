@@ -5,6 +5,7 @@ import 'package:lelexue_english/domain/progress.dart';
 import 'package:lelexue_english/domain/unit.dart';
 import 'package:lelexue_english/ui/level_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 /// EN-T-325：关卡页冒烟——390、1280 宽能打开、不空白，答完能到结算页。
 Level _level() => Level(
@@ -53,6 +54,10 @@ void main() {
       }
       expect(tester.takeException(), isNull);
       expect(find.text('过关！'), findsOneWidget);
+      // EN-T-400：统一结算页有乐乐、星级、下一步。
+      expect(find.byType(Mascot), findsOneWidget);
+      expect(find.byType(LxStars), findsOneWidget);
+      expect(find.text('返回地图'), findsOneWidget);
     });
   }
 }

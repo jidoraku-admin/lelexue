@@ -19,7 +19,7 @@
       "wrong": "未答对。{explanation}",
       "retryOne": "再试一次",
       "cleared": "击败 Boss！造成 {damage} 点伤害，通过{chapter}章 Boss。",
-      "back": "返回"
+      "back": "下一步"
   },
   "items": [
     {"id": "physics.g8.v1.u05.i501", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u05", "knowledgePoints": ["physics.g8.v1.u05.k001"], "itemType": "physics.choice", "level": 1, "difficulty": 2, "stem": {"text": "一束平行于主光轴的光射向凸透镜，折射后光线会怎样？"}, "options": [{"text": "向外发散"}, {"text": "会聚到一点"}, {"text": "方向不变"}, {"text": "全部被吸收"}], "answer": {"kind": "choice", "index": 1}, "explanation": {"text": "凸透镜对光线有会聚作用，平行光折射后会聚到焦点。"}, "source": {"origin": "original", "reference": "人教版八年级上册第五章第 1–4 节（概括，不入库原文）", "generator": "manual"}, "version": 1, "status": "draft"},

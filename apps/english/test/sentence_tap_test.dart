@@ -104,6 +104,48 @@ void main() {
     });
   });
 
+  testWidgets('点词成句：点掉一张后其余词卡位置不变（EN-T-406）', (tester) async {
+    tester.view.physicalSize = const Size(390, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      const MaterialApp(home: SentenceTapPage(assetPath: _unit)),
+    );
+    for (var i = 0; i < 25; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 200)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      if (find.byKey(const ValueKey('sentence-tap-zh')).evaluate().isNotEmpty) {
+        break;
+      }
+    }
+    await tester.pump(const Duration(seconds: 5));
+    final data = jsonDecode(
+      File('assets/data/pep/sentence_tap.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final byZh = {
+      for (final i in sentenceTapItemsFromJson(data, 'unit1', count: 99))
+        i.zh: i,
+    };
+    final zh = (tester.widget(
+      find.byKey(const ValueKey('sentence-tap-zh')),
+    ) as Text).data!;
+    final words = byZh[zh]!.words;
+    Finder card(String w) =>
+        find.descendant(of: find.byType(Wrap), matching: find.text(w));
+    final before = {
+      for (final w in words.skip(1).toSet())
+        w: tester.getTopLeft(card(w).first),
+    };
+    await tester.tap(card(words.first).first);
+    await tester.pump(const Duration(seconds: 1));
+    for (final w in words.skip(1).toSet()) {
+      if (w == words.first) continue;
+      expect(tester.getTopLeft(card(w).first), before[w], reason: '$w 位置不变');
+    }
+  });
+
   for (final width in [390.0, 1280.0]) {
     testWidgets('点词成句：${width.toInt()} 宽能打开、玩到结算页', (tester) async {
       tester.view.physicalSize = Size(width, 900);
@@ -138,14 +180,39 @@ void main() {
           find.byKey(const ValueKey('sentence-tap-zh')),
         ) as Text).data!;
         final words = byZh[zh]!.words;
-        for (final w in words) {
-          await tester.pump(const Duration(seconds: 2));
+        for (var wi = 0; wi < words.length; wi++) {
+          final w = words[wi];
+          await tester.pump(const Duration(seconds: 4));
+          // EN-T-406：点掉一张后其余词卡位置不变（点词不会点成相邻的词）。
+          final before = {
+            for (final t in words.sublist(wi).toSet())
+              t: tester
+                  .widgetList(find.text(t).hitTestable())
+                  .map((x) => tester.getTopLeft(find.byWidget(x)))
+                  .toList(),
+          };
           final card = find.descendant(
             of: find.byType(Wrap),
             matching: find.text(w),
           );
-          await tester.tap(card.first);
-          await tester.pump();
+          await tester.tap(card.hitTestable().first);
+          await tester.pump(const Duration(seconds: 1));
+          // 词卡之间的相对位置不变（整体可因上方已拼句子的高度变化平移）。
+          Offset? shift;
+          // 第一句有发光教学圈（描边加粗会让单张卡变大），不比对位置。
+          for (final t in words.sublist(wi + 1).toSet()) {
+            if (t == w || n == 0) continue;
+            final after = tester
+                .widgetList(find.text(t).hitTestable())
+                .map((x) => tester.getTopLeft(find.byWidget(x)))
+                .toList();
+            expect(after.length, before[t]!.length, reason: '$t 数量变了');
+            for (var j = 0; j < after.length; j++) {
+              final d = after[j] - before[t]![j];
+              shift ??= d;
+              expect(d, shift, reason: '点 $w 后 $t 相对位置变了');
+            }
+          }
         }
         await tester.pump(const Duration(seconds: 1));
         await tester.tap(find.byKey(const ValueKey('sentence-tap-next')));

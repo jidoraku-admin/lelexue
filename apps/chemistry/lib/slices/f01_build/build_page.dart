@@ -7,6 +7,7 @@ import '../../content/build_loader.dart';
 import '../../scoring/chemistry_scoring.dart';
 import '../chem_settlement.dart';
 import 'build_button_theme.dart';
+import 'kind_hint.dart';
 import '../report_entry.dart';
 
 /// F-01 拖拽搭建页（化学适配层）。无倒计时；首次提交计一次作答（一次成功才算正确），
@@ -29,6 +30,7 @@ class _BuildPageState extends State<BuildPage> {
   bool _passed = false;
   bool _firstTry = false;
   bool _showSettlement = false;
+  String? _kindHint;
 
   @override
   void initState() {
@@ -100,8 +102,8 @@ class _BuildPageState extends State<BuildPage> {
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
-          firstTryCorrect: _firstTry ? 1 : 0,
-          total: 1,
+          firstTryCorrect: 1, // 先错后对按 1/2 计一星，不写「别灰心」
+          total: _firstTry ? 1 : 2,
           learned: [
             SettlementLearnedItem(
               title: q.displayTitle,
@@ -131,9 +133,13 @@ class _BuildPageState extends State<BuildPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             BuildButtonTheme(
-              child: DragBuildView(
+              child: WrongKindHintListener(
                 engine: _engine,
-                onSubmitted: (_) => setState(() {}),
+                onWrongKind: (t) => setState(() => _kindHint = t),
+                child: DragBuildView(
+                  engine: _engine,
+                  onSubmitted: (_) => setState(() => _kindHint = null),
+                ),
               ),
             ),
             if (_tip != null)
@@ -157,6 +163,15 @@ class _BuildPageState extends State<BuildPage> {
                       message: _result!,
                       onContinue: () => setState(() => _result = null),
                     ),
+            if (_kindHint != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  _kindHint!,
+                  key: const Key('build-kind-hint'),
+                  style: const TextStyle(color: LxColors.text),
+                ),
+              ),
             const SizedBox(height: 8),
             const Text(
               '仅作教材实验示意，不在家操作',

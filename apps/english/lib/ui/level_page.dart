@@ -586,83 +586,72 @@ class _LevelPageState extends State<LevelPage> {
     return _wrongFlash ? ChoiceState.selected : ChoiceState.normal;
   }
 
+  /// 统一结算页（EN-T-400）：乐乐、星级随首次正确率、返回地图、「这一局学到了什么」。
+  /// 过关状态用提示条显示；Boss 说明、题型加练与立即再挑战放在结算面板下方。
   Widget _result(BuildContext context) {
-    final theme = Theme.of(context);
     final passed = run.passed;
     final isBoss = widget.level.isBoss;
-    final learned = learnedPointNames(run.firstAnswers, widget.knowledgePoints);
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                for (var s = 1; s <= 3; s++)
-                  _StarPop(
-                    delay: Duration(milliseconds: 250 * (s - 1)),
-                    lit: s <= run.stars,
-                  ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Text(
-              passed ? '过关！' : '差一点，再挑战一次',
-              style: theme.textTheme.headlineMedium,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '首次作答正确率 ${run.percent}%（通过线 ${(widget.level.passRate * 100).round()}%）',
-            ),
-            if (_combo.showKnowledgeUsed) ...[
-              const SizedBox(height: 8),
-              const Text('你用上了新的知识', key: ValueKey('knowledge-used')),
-            ],
-            if (learned.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              Text(
-                '本次学会了：${learned.join('、')}',
-                key: const ValueKey('learned-summary'),
-                textAlign: TextAlign.center,
-              ),
-            ],
-            if (passed && isBoss) ...[
-              const SizedBox(height: 12),
-              const Text('单元 Boss 通过！回到地图查看单元总结。', textAlign: TextAlign.center),
-            ],
-            if (!passed && isBoss) ...[
-              const SizedBox(height: 12),
-              Text(
-                '需要补救 ${run.missed.length} 个薄弱题，补救通过后再挑战 Boss。',
-                textAlign: TextAlign.center,
-              ),
-            ],
-            const SizedBox(height: 24),
-            LxButton.primary(
-              label: '返回地图',
-              onPressed: () => Navigator.of(context).pop(true),
-            ),
-            const SizedBox(height: 8),
-            if (passed && widget.unitAssetPath != null) ...[
-              LxButton.secondary(
-                key: const Key('level-question-types'),
-                label: '题型加练',
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) =>
-                        QuestionTypePage(assetPath: widget.unitAssetPath!),
+    final learnedNames =
+        learnedPointNames(run.firstAnswers, widget.knowledgePoints);
+    final learned = <SettlementLearnedItem>[
+      for (final k in widget.knowledgePoints)
+        if (learnedNames.contains(k.name))
+          SettlementLearnedItem(title: k.name, explanation: k.pattern),
+    ];
+    final notes = <String>[
+      if (_combo.showKnowledgeUsed) '你用上了新的知识',
+      if (learnedNames.isNotEmpty) '本次学会了：${learnedNames.join('、')}',
+      if (passed && isBoss) '单元 Boss 通过！回到地图查看单元总结。',
+      if (!passed && isBoss) '需要补救 ${run.missed.length} 个薄弱题，补救通过后再挑战 Boss。',
+    ];
+    return Column(
+      children: [
+        Expanded(
+          child: SettlementPanel(
+            key: const ValueKey('level-settlement'),
+            firstTryCorrect: run.firstTryCorrect,
+            total: widget.level.questions.length,
+            rewardText: passed ? '过关！' : '差一点，再挑战一次',
+            learned: learned,
+            nextLabel: '返回地图',
+            onNext: () => Navigator.of(context).pop(true),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final n in notes)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    n,
+                    key: n == '你用上了新的知识'
+                        ? const ValueKey('knowledge-used')
+                        : n.startsWith('本次学会了')
+                            ? const ValueKey('learned-summary')
+                            : null,
+                    textAlign: TextAlign.center,
                   ),
                 ),
-              ),
-              const SizedBox(height: 8),
+              if (passed && widget.unitAssetPath != null)
+                LxButton.secondary(
+                  key: const Key('level-question-types'),
+                  label: '题型加练',
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) =>
+                          QuestionTypePage(assetPath: widget.unitAssetPath!),
+                    ),
+                  ),
+                ),
+              if (!passed && !(isBoss && run.missed.isNotEmpty))
+                LxButton.secondary(label: '立即再挑战', onPressed: _restart),
             ],
-            if (!passed && !(isBoss && run.missed.isNotEmpty))
-              LxButton.secondary(label: '立即再挑战', onPressed: _restart),
-          ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }
@@ -718,54 +707,6 @@ class _Dialogue extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// 结算星星：依次弹出，点亮的星星金色、带弹性放大。
-class _StarPop extends StatefulWidget {
-  const _StarPop({required this.delay, required this.lit});
-
-  final Duration delay;
-  final bool lit;
-
-  @override
-  State<_StarPop> createState() => _StarPopState();
-}
-
-class _StarPopState extends State<_StarPop>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 500),
-  );
-
-  Timer? _timer;
-
-  @override
-  void initState() {
-    super.initState();
-    _timer = Timer(widget.delay, () {
-      if (mounted) _c.forward();
-    });
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return ScaleTransition(
-      scale: CurvedAnimation(parent: _c, curve: Curves.elasticOut),
-      child: Icon(
-        Icons.star,
-        size: 48,
-        color: widget.lit ? LxColors.sun : LxColors.starOff,
-      ),
     );
   }
 }
