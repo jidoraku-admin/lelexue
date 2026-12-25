@@ -77,7 +77,9 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
         if (_done) widget.onFinished?.call(true);
       } else {
         _misses++;
-        _lastNote = '这里没问题，再找找。（点错 $_misses 次）';
+        _lastNote =
+            '这里没问题，再找找。（点错 $_misses 次）'
+            '${h.explain.isEmpty ? '' : '\n${h.explain}'}';
       }
     });
   }
@@ -87,7 +89,7 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
     final e = widget.experiment;
     return LessonScaffold(
       subject: 'chemistry',
-      title: '查错：找出装置里的错误',
+      title: '查错：找装置错误',
       report: ChemReportButton(targetId: '查错 ${e.id}'),
       onClose: () => Navigator.of(context).maybePop(),
       body: _showResult

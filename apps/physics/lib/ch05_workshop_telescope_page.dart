@@ -55,8 +55,28 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
 
   void _onBuilt(BuildResult r) {
     _attempt++;
-    if (r.completed) setState(() => _built = true);
+    if (r.completed) {
+      setState(() {
+        _built = true;
+        _buildMsg = null;
+      });
+      return;
+    }
+    final pl = _engine.placements;
+    final o = pl['objective'] == null ? null : _d.part(pl['objective']!);
+    final e = pl['eyepiece'] == null ? null : _d.part(pl['eyepiece']!);
+    String msg;
+    if (o == null || e == null) {
+      msg = _d.text('buildNeedBoth');
+    } else if (o.kind != 'convex' || e.kind != 'convex') {
+      msg = _d.text('buildNeedConvex');
+    } else {
+      msg = _d.text('buildNeedBigger');
+    }
+    setState(() => _buildMsg = msg);
   }
+
+  String? _buildMsg;
 
   @override
   Widget build(BuildContext context) {
@@ -81,6 +101,12 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
           else
             BuildButtonTheme(
               child: DragBuildView(engine: _engine, onSubmitted: _onBuilt),
+            ),
+          if (!_built && _buildMsg != null)
+            Text(
+              _buildMsg!,
+              key: const Key('w5-build-msg'),
+              style: const TextStyle(color: Color(0xFFC62828)),
             ),
           if (!_built) Text(_d.text('buildHint')),
           if (_built) ..._predictSection(),

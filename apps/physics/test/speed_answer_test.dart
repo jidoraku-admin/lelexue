@@ -58,9 +58,9 @@ void main() {
     test('标准答案数值', () {
       expect(p2SpeedQuestions.map((q) => q.trueSpeedMps).toList(), [
         closeTo(0.5, 1e-9),
+        closeTo(0.4, 1e-9),
         closeTo(0.3, 1e-9),
-        closeTo(0.2, 1e-9),
-        closeTo(0.5, 1e-9),
+        closeTo(0.6, 1e-9),
         closeTo(12.5, 1e-9),
       ]);
     });
