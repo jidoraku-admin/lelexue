@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import '../../feedback_entry.dart';
+import '../../physics_settlement.dart';
 
 import '../../core/physics_assets.dart';
 import '../template_checks.dart';
@@ -237,6 +238,9 @@ class _CameraStudioPageState extends State<CameraStudioPage> {
   bool _eye = false;
   int _misses = 0;
   int _hits = 0;
+
+  /// 每关首次是否一次调准（统一结算页的星级依据）。
+  final List<bool> _results = [];
   bool _solved = false;
   bool _finished = false;
   String? _tip;
@@ -358,6 +362,7 @@ class _CameraStudioPageState extends State<CameraStudioPage> {
         _solved = true;
         _tip = null;
         _hits++;
+        _results.add(_misses == 0);
         _played.add(s.id);
       });
       widget.onDone?.call(
@@ -375,6 +380,13 @@ class _CameraStudioPageState extends State<CameraStudioPage> {
       _misses = misses;
       _tip = d.text('miss') + (misses >= 2 ? d.text('lowered') : '');
     });
+  }
+
+  CameraScene? _sceneById(CameraStudioData d, String id) {
+    for (final sc in d.scenes) {
+      if (sc.id == id) return sc;
+    }
+    return null;
   }
 
   void _next() {
@@ -396,6 +408,7 @@ class _CameraStudioPageState extends State<CameraStudioPage> {
     setState(() {
       _played.clear();
       _hits = 0;
+      _results.clear();
       _finished = false;
       _enter(d.scenes.first);
     });
@@ -467,9 +480,19 @@ class _CameraStudioPageState extends State<CameraStudioPage> {
           ? ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Text(
-                  d.text('finished', {'n': _hits}),
+                PhysicsSettlement(
                   key: const Key('cam-finished'),
+                  results: _results.isEmpty ? [true] : _results,
+                  summaryLine: d.text('finished', {'n': _hits}),
+                  onBackToLesson: () => Navigator.of(context).maybePop(),
+                  learned: [
+                    for (final id in _played)
+                      if (_sceneById(d, id) case final sc?)
+                        SettlementLearnedItem(
+                          title: d.text('pageTitle'),
+                          explanation: sc.explain,
+                        ),
+                  ],
                 ),
                 if (widget.check != null)
                   TemplateChecks(
