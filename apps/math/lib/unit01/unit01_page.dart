@@ -350,14 +350,16 @@ class _Unit01PageState extends State<Unit01Page> {
         return Column(
           children: [
             Expanded(
-              child: SettlementPanel(
+              child: mathSettlementBody(
                 firstTryCorrect: _applyTracker.totalCorrect,
                 total: _applyTracker.totalAttempts,
-                onNext: flow?.onNext,
-                nextLabel: (flow?.isLast ?? false) ? '完成，回到课' : '下一步',
-                onBackToLesson: () => Navigator.of(context).maybePop(),
+                // 在步骤流里「完成，回到课」就是回课，不再另放一个「回到课」。
+                onBackToLesson: flow?.onNext == null
+                    ? () => Navigator.of(context).maybePop()
+                    : null,
               ),
             ),
+            mathSettlementNextButton(flow),
             Text(
               '应用题答对 ${_applyTracker.totalCorrect} / ${_applyTracker.totalAttempts} 题',
               key: const Key('apply-summary'),
@@ -373,7 +375,7 @@ class _Unit01PageState extends State<Unit01Page> {
             child: Builder(
               builder: (context) {
                 final flow = MathStepFlow.maybeOf(context);
-                return SettlementPanel(
+                return mathSettlementBody(
                   firstTryCorrect: _tracker.totalCorrect,
                   total: _tracker.totalAttempts,
                   rewardText: spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！',
@@ -382,8 +384,6 @@ class _Unit01PageState extends State<Unit01Page> {
                       if (_learned.contains(it.id))
                         (title: it.prompt, hint: it.hint),
                   ]),
-                  onNext: flow?.onNext,
-                  nextLabel: (flow?.isLast ?? false) ? '完成，回到课' : '下一步',
                   onReplay: _restartGroup,
                   onBackToLesson: flow == null
                       ? () => Navigator.of(context).maybePop()
@@ -392,6 +392,8 @@ class _Unit01PageState extends State<Unit01Page> {
               },
             ),
           ),
+          // 「下一步」固定在底部，和「再来一组」一样首屏可见，不埋在长列表末尾。
+          mathSettlementNextButton(MathStepFlow.maybeOf(context)),
           Text(
             '本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
             key: const Key('summary'),
