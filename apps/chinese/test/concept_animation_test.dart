@@ -190,4 +190,31 @@ void main() {
       expect(shots[1], contains(pair.$1));
     }
   });
+
+  testWidgets('CH-193：配对动画每一镜的字牌都是本课的字，不再是占位的「字」', (tester) async {
+    final a = matchAnimationForLesson(conceptAnimations, const [
+      (id: 'a', char: '湿', pinyin: 'shī'),
+      (id: 'b', char: '笛', pinyin: 'dí'),
+    ])!;
+    await tester.pumpWidget(
+      MaterialApp(home: ConceptAnimationPage(animation: a, reduceMotion: true)),
+    );
+    await tester.pump();
+    for (var i = 0; i < a.shots.length; i++) {
+      await tester.tap(find.byKey(ValueKey('anim-jump-${a.shots[i].name}')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      final art = find.byKey(ValueKey('anim-art-${a.shots[i].name}'));
+      expect(
+        find.descendant(of: art, matching: find.text('湿')),
+        findsOneWidget,
+        reason: a.shots[i].name,
+      );
+      expect(
+        find.descendant(of: art, matching: find.text('字')),
+        findsNothing,
+        reason: a.shots[i].name,
+      );
+    }
+  });
 }
