@@ -464,10 +464,35 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
                   )
                 : _hasNextGroup
                 ? Center(
-                    child: GameSubmitButton(
-                      key: const ValueKey('pair-next-group'),
-                      onPressed: _nextGroup,
-                      label: '下一组（${_group + 1}/$_groupCount）',
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            '这一组 ${_match.config.pairs.length} 对都消除了！',
+                            key: const ValueKey('pair-group-done'),
+                            style: const TextStyle(
+                              fontSize: 20,
+                              color: LxColors.text,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          for (final p in _match.config.pairs)
+                            Text(
+                              '${p.$1.prompt}  ${p.$2.prompt}',
+                              style: const TextStyle(
+                                fontSize: 18,
+                                color: LxColors.text,
+                              ),
+                            ),
+                          const SizedBox(height: 16),
+                          GameSubmitButton(
+                            key: const ValueKey('pair-next-group'),
+                            onPressed: _nextGroup,
+                            label: '下一组（${_group + 1}/$_groupCount）',
+                          ),
+                        ],
+                      ),
                     ),
                   )
                 : SingleChildScrollView(
