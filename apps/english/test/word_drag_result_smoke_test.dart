@@ -36,12 +36,12 @@ void main() {
       var guard = 0;
       while (result.evaluate().isEmpty && guard++ < 30) {
         final engine = tester.widget<EnBuildView>(view).engine;
-        // 块 id 为 p<下标>，槽位 id 为 s<下标>；按下标一一放入即为正确顺序。
+        // EN-T-406：真点击——块 id 为 p<下标>，按下标依次点，每点一块自动入下一个空槽。
         final n = engine.config.slots.length;
         for (var k = 0; k < n; k++) {
-          engine.place('s$k', 'p$k');
+          await tester.tap(find.byKey(ValueKey('part-p$k')).first);
+          await tester.pump();
         }
-        await tester.pump();
         checkYs.add(tester.getTopLeft(find.text('检查')).dy);
         await tester.tap(find.text('检查'));
         await tester.pump(const Duration(milliseconds: 400));
