@@ -35,6 +35,7 @@ class AcceptanceBankRepository {
 List<Question> parseAcceptanceBank(String source) {
   final root = jsonDecode(source);
   if (root is! Map<String, dynamic>) return const [];
+  final bankSalt = (root['shuffleSalt'] as int?) ?? 0;
   final result = <Question>[];
   for (final raw in (root['questions'] as List? ?? const [])) {
     if (raw is! Map<String, dynamic>) continue;
@@ -57,7 +58,7 @@ List<Question> parseAcceptanceBank(String source) {
     if (texts.length != options.length || index < 0 || index >= texts.length) {
       continue;
     }
-    final sh = shuffleOptions(id, texts, index);
+    final sh = shuffleOptions(id, texts, index, salt: bankSalt);
     result.add(
       Question(
         id: id,
