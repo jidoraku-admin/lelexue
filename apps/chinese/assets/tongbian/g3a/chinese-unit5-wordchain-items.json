@@ -69,67 +69,6 @@
       "status": "pending_review"
     },
     {
-      "id": "chinese.g3a.u05.i502",
-      "subject": "chinese",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u05",
-      "knowledgePoints": [
-        "chinese.g3.v1.u05.k052"
-      ],
-      "itemType": "chinese.word_chain",
-      "difficulty": 2,
-      "stem": {
-        "text": "接龙字是「翠」。起始词语「翠鸟」，哪些词语可以接上？"
-      },
-      "options": [
-        {
-          "text": "翠绿"
-        },
-        {
-          "text": "静悄悄"
-        },
-        {
-          "text": "外祖父"
-        },
-        {
-          "text": "羽毛"
-        }
-      ],
-      "answer": {
-        "kind": "multi",
-        "indexes": [
-          0
-        ]
-      },
-      "params": {
-        "lesson": 14,
-        "chain": {
-          "rule": "same-key",
-          "startWord": "翠鸟",
-          "startKey": "翠",
-          "keys": [
-            "翠",
-            "静",
-            "外",
-            "羽"
-          ]
-        },
-        "hint": "看看哪些词语里也有「翠」字。"
-      },
-      "explanation": {
-        "text": "「翠绿」含有「翠」字，可以接在「翠鸟」后面。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "统编版三年级上册第 5 单元 第 14 课词语表（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "pending_review"
-    },
-    {
       "id": "chinese.g3a.u05.i503",
       "subject": "chinese",
       "stage": "primary",
@@ -185,67 +124,6 @@
       "source": {
         "origin": "original",
         "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "pending_review"
-    },
-    {
-      "id": "chinese.g3a.u05.i504",
-      "subject": "chinese",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u05",
-      "knowledgePoints": [
-        "chinese.g3.v1.u05.k054"
-      ],
-      "itemType": "chinese.word_chain",
-      "difficulty": 2,
-      "stem": {
-        "text": "接龙字是「开」。起始词语「盛开」，哪些词语可以接上？"
-      },
-      "options": [
-        {
-          "text": "张开"
-        },
-        {
-          "text": "蒲公英"
-        },
-        {
-          "text": "草地"
-        },
-        {
-          "text": "钓鱼"
-        }
-      ],
-      "answer": {
-        "kind": "multi",
-        "indexes": [
-          0
-        ]
-      },
-      "params": {
-        "lesson": 15,
-        "chain": {
-          "rule": "same-key",
-          "startWord": "盛开",
-          "startKey": "开",
-          "keys": [
-            "开",
-            "蒲",
-            "草",
-            "钓"
-          ]
-        },
-        "hint": "看看哪些词语里也有「开」字。"
-      },
-      "explanation": {
-        "text": "「张开」含有「开」字，可以接在「盛开」后面。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "统编版三年级上册第 5 单元 第 15 课词语表词语（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
