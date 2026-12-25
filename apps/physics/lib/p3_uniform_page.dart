@@ -187,6 +187,13 @@ class _P3UniformPageState extends State<P3UniformPage> {
     );
   }
 
+  /// 反馈按本题讲解给出，避免变速题答对却显示「相同时间内路程相等」。
+  String _feedbackText(P3PageData d, UniformQuestion q, bool correct) {
+    final e = q.explanation;
+    if (e.isEmpty) return d.text(correct ? 'feedbackCorrect' : 'feedbackWrong');
+    return correct ? '回答正确。灯灯：「$e」' : '灯灯：「你觉得是哪里不一样？比较相同时间内走的路程，每段是否一样。$e」';
+  }
+
   Widget _buildQuestion(BuildContext context, P3PageData d) {
     final q = widget.questions[_index];
     final chosen = _chosen;
@@ -276,7 +283,8 @@ class _P3UniformPageState extends State<P3UniformPage> {
           const SizedBox(height: 12),
           if (chosen != null)
             Text(
-              d.text(correct ? 'feedbackCorrect' : 'feedbackWrong'),
+              _feedbackText(d, q, correct),
+              key: const Key('p3-feedback'),
               style: TextStyle(
                 color: correct ? LxColors.correct : LxColors.error,
               ),
