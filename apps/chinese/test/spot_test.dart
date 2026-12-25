@@ -94,6 +94,7 @@ void main() {
     await t.tap(find.byKey(const ValueKey('spot-next')));
     await t.pump();
     expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.text('这一局学到了什么'), findsOneWidget);
     expect(find.text('再玩一组'), findsOneWidget);
     expect(find.text('回到课'), findsOneWidget);
     await expectLater(

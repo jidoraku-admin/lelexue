@@ -69,10 +69,7 @@ void main() {
     expect(find.byType(Mascot), findsOneWidget);
     expect(find.byType(LxStars), findsOneWidget);
     expect(find.text('下一步'), findsOneWidget);
-    expect(
-      find.textContaining('一次答对 ${l.items.length - 1} /'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('一次答对 ${l.items.length - 1} /'), findsOneWidget);
     // 决定 0094 补充：结算页 golden 图。
     await expectLater(
       find.byType(MaterialApp),

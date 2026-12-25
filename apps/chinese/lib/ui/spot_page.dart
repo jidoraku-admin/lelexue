@@ -10,6 +10,7 @@ import 'package:shared/widgets/widgets.dart'
         LessonScaffold,
         LxCard,
         LxColors,
+        SettlementLearnedItem,
         SettlementPanel;
 
 import '../data/spot_items.dart';
@@ -141,6 +142,14 @@ class _SpotPageState extends State<SpotPage> {
           firstTryCorrect: widget.passages.length - _missed.length,
           total: widget.passages.length,
           rewardText: '${widget.passages.length} 篇短文的错别字都找全了',
+          learned: [
+            for (final p in widget.passages)
+              for (final e in p.errors)
+                SettlementLearnedItem(
+                  title: '「${e.wrong}」应改为「${e.right}」',
+                  explanation: '短文里的「${e.wrong}」写错了，正确的字是「${e.right}」。',
+                ),
+          ],
           onReplay: _restart,
           onBackToLesson: exit,
         ),

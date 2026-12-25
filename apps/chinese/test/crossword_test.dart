@@ -8,6 +8,18 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart' show SettlementPanel;
 
 void main() {
+  test('一局三组词对互不重复，共 6 个词各有线索（CH-140）', () {
+    final ps = pickCrossPairs(['春天', '天空', '花开', '开心', '心情', '情人'], 0);
+    expect(ps.length, 3);
+    final ws = <String>{};
+    for (final p in ps) {
+      ws
+        ..add(p.across)
+        ..add(p.down);
+    }
+    expect(ws.length, 6);
+  });
+
   test('找十字相交的词对', () {
     final p = pickCrossPair(['春天', '天空', '花开'], 0)!;
     expect(p.across, '春天');

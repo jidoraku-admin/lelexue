@@ -14,6 +14,7 @@ import 'package:shared/widgets/widgets.dart'
         LessonScaffold,
         LxCard,
         LxColors,
+        SettlementLearnedItem,
         SettlementPanel;
 
 import 'tap_guide.dart';
@@ -210,6 +211,15 @@ class _MatchPageState extends State<MatchPage> {
                     key: const ValueKey('session-result'),
                     firstTryCorrect: left.length - _missed.length,
                     total: left.length,
+                    learned: [
+                      for (final p in widget.config.pairs)
+                        if (_missed.contains(p.$1.id))
+                          SettlementLearnedItem(
+                            title: '「${p.$1.prompt}」读「${p.$2.prompt}」',
+                            explanation:
+                                '字「${p.$1.prompt}」的读音是「${p.$2.prompt}」。',
+                          ),
+                    ],
                     onReplay: _restart,
                     onBackToLesson:
                         widget.onExit ??
