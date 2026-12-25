@@ -1,3 +1,4 @@
+import '../support/settlement_expect.dart';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -201,6 +202,7 @@ void main() {
     expect(find.textContaining('放大镜'), findsWidgets);
     await tapKey(t, 'cam-next');
     expect(find.byKey(const Key('cam-finished')), findsOneWidget);
+    expectSettlementShown();
     await tapKey(t, 'cam-again');
     expect(find.byKey(const Key('cam-goal')), findsOneWidget);
   });
