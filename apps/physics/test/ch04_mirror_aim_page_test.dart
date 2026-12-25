@@ -44,6 +44,9 @@ void main() {
     expect(rule.data, contains('第 2/3 关'));
   });
   testWidgets('走到结算页能看到乐乐、星级、下一步', (t) async {
+    t.view.physicalSize = const Size(900, 1800);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
     await t.pumpWidget(MaterialApp(home: Ch04MirrorAimPage(sfx: _Rec())));
     for (final l in aimLevels) {
       final sol = solve(l)!;
@@ -74,5 +77,9 @@ void main() {
     expect(find.byType(LxStars), findsOneWidget);
     expect(find.text('下一步'), findsOneWidget);
     expect(find.text('回到课'), findsOneWidget);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ph_in_83_mirror_aim_settlement.png'),
+    );
   });
 }
