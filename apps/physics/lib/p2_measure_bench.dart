@@ -21,10 +21,14 @@ class P2MeasureBench extends StatefulWidget {
     required this.timeS,
     required this.text,
     required this.onMeasured,
+    this.toleranceS,
   });
 
   final double distanceM;
   final double timeS;
+
+  /// 按停秒表允许的误差（秒）；为空时按 [timingTolerance]。
+  final double? toleranceS;
 
   /// 文案（来自 ch01-p2-speed.json 的 texts）。
   final String Function(String key, [Map<String, Object> args]) text;
@@ -98,7 +102,7 @@ class _P2MeasureBenchState extends State<P2MeasureBench>
     final t = double.parse(_simElapsed.toStringAsFixed(1));
     _ctl.stop();
     final err = t - widget.timeS;
-    if (err.abs() <= timingTolerance(widget.timeS)) {
+    if (err.abs() <= (widget.toleranceS ?? timingTolerance(widget.timeS))) {
       setState(() {
         _running = false;
         _t = t;

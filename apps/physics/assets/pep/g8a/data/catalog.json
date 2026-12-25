@@ -51,6 +51,13 @@
           "lesson": 3
         },
         {
+          "type": "page",
+          "page": "p2_slope_lab",
+          "lesson": 3,
+          "label": "斜面测速台：全程、上半程、下半程",
+          "key": "entry-ch01-slope-lab"
+        },
+        {
           "type": "slice",
           "level": "p3",
           "label": "判断匀速与变速",

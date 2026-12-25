@@ -51,7 +51,12 @@ class SpeedTrackPage extends StatefulWidget {
 
 class _SpeedTrackPageState extends State<SpeedTrackPage>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _run = AnimationController(vsync: this);
+  late final AnimationController _run = AnimationController(vsync: this)
+    ..addStatusListener((st) {
+      if (st == AnimationStatus.completed && mounted) {
+        setState(() => _ran = true);
+      }
+    });
   SpeedTrackData? _data;
   Object? _error;
   final Set<String> _played = {};
@@ -65,6 +70,8 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
   final List<SettlementLearnedItem> _learned = [];
   bool _solved = false;
   bool _finished = false;
+  // 小车跑到旗子处、秒表停住后，才显示秒表读数（学生要自己放车、自己读表）。
+  bool _ran = false;
   String? _tip;
 
   bool get _readOnly => widget.mode == TemplateMode.readOnly;
@@ -109,6 +116,7 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
     _scene = s;
     _run.stop();
     _run.value = 0;
+    _ran = false;
     _flag = 0;
     _unit = SpeedUnit.metersPerSecond;
     _input.clear();
@@ -124,6 +132,7 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
     final raw = _flag + dx / width * len;
     _run.stop();
     _run.value = 0;
+    _ran = false;
     setState(() => _flag = raw.round().clamp(0, len.floor()).toDouble());
   }
 
@@ -314,7 +323,9 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
                   key: const Key('st-progress'),
                 ),
                 Text(
-                  d.text('measured', {'s': _fmt(_flag), 't': _fmt(_time)}),
+                  _ran || _solved
+                      ? d.text('measured', {'s': _fmt(_flag), 't': _fmt(_time)})
+                      : d.text('measuredWait', {'s': _fmt(_flag)}),
                   key: const Key('st-measured'),
                 ),
                 const SizedBox(height: 8),

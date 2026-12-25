@@ -56,6 +56,7 @@ import 'data/ch01_questions.dart';
 import 'data/choice_level.dart';
 import 'data/level_repository.dart';
 import 'main.dart' show FirstSlicePage;
+import 'p2_slope_lab_page.dart';
 import 'p2_speed_page.dart';
 import 'p3_uniform_page.dart';
 import 'review/review_loader.dart';
@@ -1081,6 +1082,8 @@ final Map<String, Widget Function()> _pageRegistry = {
     'speed_track',
     (c, f) => SpeedTrackPage(check: c, onCheckPassed: f),
   ),
+  // 课本「测量小车的平均速度」完整步骤：全程→挡板移到中点→算下半程。
+  'p2_slope_lab': () => const P2SlopeLabLoader(),
   't1_frame_window': () => const FrameWindowPage(),
   // PH-IN-108：第二章第 3 课调音台改成「先自己调，再听着判断」，不再与第 2 课练重复。
   't1_pitch_studio': () => const PitchStudioLoader(),
