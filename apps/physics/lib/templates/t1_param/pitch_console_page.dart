@@ -300,6 +300,9 @@ class _PitchConsolePageState extends State<PitchConsolePage>
                     phase: _phase,
                     ink: Theme.of(context).colorScheme.onSurface,
                     accent: Theme.of(context).colorScheme.primary,
+                    targetFreq: (_readOnly || s.goal == 'loudness')
+                        ? null
+                        : s.targetFreq,
                   ),
                 ),
                 LxButton.secondary(
@@ -368,8 +371,11 @@ class PitchWavePainter extends CustomPainter {
     required this.phase,
     required this.ink,
     required this.accent,
+    this.targetFreq,
   });
 
+  /// 目标音的频率：给出则画一条淡色参照波，让学生看着「对齐」。
+  final double? targetFreq;
   final double freq;
   final double amp;
   final double phase;
@@ -388,6 +394,26 @@ class PitchWavePainter extends CustomPainter {
     canvas.clipRect(Offset.zero & size);
     final mid = size.height / 2;
     final cycles = freq / 100; // 示意：每 100 Hz 画面里一个完整波
+    final tf = targetFreq;
+    if (tf != null) {
+      final ghost = Path();
+      for (var x = 0.0; x <= size.width; x += 2) {
+        final t = x / size.width;
+        final y =
+            mid -
+            math.sin(2 * math.pi * ((tf / 100) * t - phase * 0.5)) *
+                0.5 *
+                (size.height / 2 - 6);
+        x == 0 ? ghost.moveTo(x, y) : ghost.lineTo(x, y);
+      }
+      canvas.drawPath(
+        ghost,
+        Paint()
+          ..color = ink.withValues(alpha: 0.25)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2,
+      );
+    }
     final path = Path();
     for (var x = 0.0; x <= size.width; x += 2) {
       final t = x / size.width;
@@ -409,5 +435,8 @@ class PitchWavePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(PitchWavePainter old) =>
-      old.freq != freq || old.amp != amp || old.phase != phase;
+      old.freq != freq ||
+      old.amp != amp ||
+      old.phase != phase ||
+      old.targetFreq != targetFreq;
 }
