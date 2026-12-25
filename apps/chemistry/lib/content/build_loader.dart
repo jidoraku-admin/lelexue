@@ -62,7 +62,8 @@ class BuildQuestion {
     slots: slots,
     parts: parts,
     solution: solution,
-    ordered: ordered,
+    // C-IN-87：红绿只按「该槽的正确答案」判，与放置先后无关。
+    ordered: false,
     critical: critical,
     lockCorrect: lockCorrect,
     shuffleSeed: shuffleSeed,
