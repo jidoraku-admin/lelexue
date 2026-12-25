@@ -1,6 +1,7 @@
 // MA-106：方块拼放、消行两个玩法走到结算页，能看到乐乐、星级。
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/build/line_clear_page.dart';
+import 'package:lelexue_math/build/tile_judge.dart';
 import 'package:lelexue_math/build/tile_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -51,5 +52,44 @@ void main() {
     expect(find.byKey(const Key('lc-summary')), findsOneWidget);
     expect(find.byType(Mascot), findsOneWidget);
     expect(find.byType(LxStars), findsOneWidget);
+    // 「学到了」标题是「消行第 1 关」，不含题目 id
+    expect(find.text('消行第 1 关'), findsOneWidget);
+    expect(find.text('x'), findsNothing);
+  });
+
+  testWidgets('tile 进结算页「学到了」标题是「拼放第 1 关」，不含题目 id', (t) async {
+    await t.pumpWidget(
+      const MaterialApp(
+        home: Material(
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: TileSeriesPage(
+              items: [
+                TileItem(
+                  id: 'tile-secret-id',
+                  prompt: '拼满一格',
+                  target: {(0, 0)},
+                  pieces: [
+                    TilePiece(id: 'a', cells: [(0, 0)]),
+                  ],
+                  knowledgePointId: 'math.g3.v1.u06.k005',
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await t.tap(find.byKey(const Key('tile-pick-a')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('tile-cell-0-0')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('tile-check')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('tile-next')));
+    await t.pump();
+    expect(find.byKey(const Key('tile-summary')), findsOneWidget);
+    expect(find.text('拼放第 1 关'), findsOneWidget);
+    expect(find.text('tile-secret-id'), findsNothing);
   });
 }
