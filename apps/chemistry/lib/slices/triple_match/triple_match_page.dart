@@ -131,8 +131,10 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              '点三张：元素名称、符号、图是同一种元素，就能消掉。',
+            Text(
+              lv.title.contains('元素')
+                  ? '点三张：元素名称、符号、图是同一种元素，就能消掉。'
+                  : '点三张：物质名称、化学式、图是同一种物质，就能消掉。',
               style: TextStyle(color: LxColors.text),
             ),
             const SizedBox(height: 8),
@@ -203,7 +205,7 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
           ),
           child: c.kind == TripleKind.picture
               ? Semantics(
-                  label: '图：${c.label}',
+                  label: '图：${c.alt.isEmpty ? c.label : c.alt}',
                   // hub 里资源在包路径下，须用化学资源包读取。
                   child: DefaultAssetBundle(
                     bundle: chemistryBundle,
