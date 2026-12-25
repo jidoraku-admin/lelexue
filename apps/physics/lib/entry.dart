@@ -688,8 +688,27 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               : i,
         ),
     ],
-    for (final i in items.where((i) => i.lesson == 0)) _button(i),
+    // 章末：复习属于「练」，单列一个「章末练习」小标题；Boss 是闯关，放在它后面。
+    for (final i in items.where((i) => i.lesson == 0 && _isReview(i))) ...[
+      Padding(
+        padding: const EdgeInsets.only(top: 16),
+        child: Text(
+          _h('reviewSection'),
+          key: Key('review-section-$ch'),
+          style: const TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w800,
+            color: LxColors.text,
+          ),
+        ),
+      ),
+      _button(i),
+    ],
+    for (final i in items.where((i) => i.lesson == 0 && !_isReview(i)))
+      _button(i),
   ];
+
+  bool _isReview(_Item i) => '${i.key}'.contains('entry-review-');
 
   // 课站点「学、练、闯」三盏灯（PH-IN-18）：学＝学习关已通过；
   // 练＝已通过至少一个练习步骤；闯＝本章 Boss 已通过。不计时、不扣血、不排名。
