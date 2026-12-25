@@ -180,7 +180,11 @@ class _MassPracticePageState extends State<MassPracticePage> {
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 12),
-          _balance(item, tilt, _pan.fold<int>(0, (a, b) => a + b) - item.objectG),
+          _balance(
+            item,
+            tilt,
+            _pan.fold<int>(0, (a, b) => a + b) - item.objectG,
+          ),
           if (tilt == BalanceTilt.level && _pan.isNotEmpty)
             Text(
               '平衡了：${item.objectName} = ${massLabel(item.objectG)}',
@@ -198,18 +202,27 @@ class _MassPracticePageState extends State<MassPracticePage> {
                 _weightChip(g, enabled: !_solved),
             ],
           ),
-          if (_feedback != null) ...[
-            const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('measure-feedback')),
-            if (!_solved && _checked && item.hint != null)
-              Text('视视提示：${item.hint}', key: const Key('measure-hint')),
-            if (!_solved && _checked && widget.onBackToLearn != null)
-              LxButton.secondary(
-                key: const Key('measure-learn'),
-                label: '回去看讲解',
-                onPressed: widget.onBackToLearn,
-              ),
-          ],
+          const SizedBox(height: 8),
+          // 提示区固定高度：出现提示时下面的按钮不动（MA-111）。
+          SizedBox(
+            key: const Key('measure-feedback-area'),
+            height: 150,
+            child: Column(
+              children: [
+                if (_feedback != null) ...[
+                  Text(_feedback!, key: const Key('measure-feedback')),
+                  if (!_solved && _checked && item.hint != null)
+                    Text('视视提示：${item.hint}', key: const Key('measure-hint')),
+                  if (!_solved && _checked && widget.onBackToLearn != null)
+                    LxButton.secondary(
+                      key: const Key('measure-learn'),
+                      label: '回去看讲解',
+                      onPressed: widget.onBackToLearn,
+                    ),
+                ],
+              ],
+            ),
+          ),
           const SizedBox(height: 12),
           if (_solved)
             LxButton.primary(
@@ -259,7 +272,17 @@ class _MassPracticePageState extends State<MassPracticePage> {
         LxCard(
           key: const Key('measure-object'),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          child: Text(item.objectName),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(item.objectName),
+              const Text(
+                '质量未知',
+                key: Key('measure-unknown'),
+                style: TextStyle(fontSize: 13),
+              ),
+            ],
+          ),
         ),
         const Text('左盘'),
       ],
@@ -316,13 +339,27 @@ class _MassPracticePageState extends State<MassPracticePage> {
             style: const TextStyle(fontSize: 14),
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Text(
+            '问：左盘的${item.objectName}是多少？',
+            key: const Key('measure-question'),
+            style: const TextStyle(fontSize: 14),
+          ),
+        ),
         Row(
           key: const Key('measure-beam'),
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(padding: EdgeInsets.only(top: leftDrop), child: left),
-            Padding(padding: EdgeInsets.only(top: rightDrop), child: right),
+            Padding(
+              padding: EdgeInsets.only(top: leftDrop),
+              child: left,
+            ),
+            Padding(
+              padding: EdgeInsets.only(top: rightDrop),
+              child: right,
+            ),
           ],
         ),
         const SizedBox(height: 36),
