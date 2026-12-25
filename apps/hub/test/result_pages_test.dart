@@ -90,10 +90,11 @@ void main() {
         await t.tap(find.text('下一题'));
         await t.pump();
       }
-      expect(find.text('再来一次'), findsOneWidget);
-      expect(find.text('看看成长'), findsOneWidget);
+      // 数学已换共通统一结算页（SettlementPanel）：按钮为「再玩一组」「回到课」。
+      expect(find.text('再玩一组'), findsOneWidget);
+      expect(find.text('回到课'), findsOneWidget);
       expect(find.byType(LxStars), findsOneWidget);
-      expect(find.byType(ResultScaffold), findsOneWidget);
+      expect(find.byType(SettlementPanel), findsOneWidget);
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('goldens/result_math_${w.toInt()}.png'),
@@ -116,7 +117,7 @@ void main() {
         'chemistry',
         w,
         reward: '本轮答对 4 / 5',
-        primary: '返回',
+        primary: '回到课程',
         unified: true,
       );
     });

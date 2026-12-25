@@ -6,3 +6,4 @@
 - 用途：S-56-a。网页版不再从 Google CDN 取回退字体（中国大陆访问不到，汉字显示为方框）。
 - 已接入：pubspec.yaml 的 flutter.fonts 登记为 NotoSansSC，LxTheme.theme() 默认 fontFamily 为 packages/shared/NotoSansSC。
 - 以后新增的生僻字如果不在子集里，需要重新生成子集。
+- S-56-b 补字：音标（U+0252 等 5 个）、上标 U+2070–207F、下标 U+2080–208E 取自 DejaVu Sans（Bitstream Vera 许可，可再分发），缩放到 1000 upem 并入两个子集；脚本 `packages/shared/tool/add_fallback_glyphs.py`。包体增量：Regular +3.3KB、Bold +3.3KB。仍缺的偏旁与生僻字（如 U+2E88、U+4E37）需 Noto Sans SC 完整字体，见 `test/widgets/lx_font_coverage_test.dart` 的 `_knownGaps`。

@@ -217,11 +217,17 @@ class _EnBuildViewState extends State<EnBuildView> {
     final chip = Material(
       color: const Color(0xFFF3F3F3),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      child: Container(
+      // 不用 Container(alignment)：它在 Wrap 里会撑满整行宽，块竖着叠成一列、5 字母时被挤出可视区。
+      child: ConstrainedBox(
         constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-        alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        child: Text(_labelOf(id), style: enTileStyle(fontSize: 22)),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          child: Center(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Text(_labelOf(id), style: enTileStyle(fontSize: 22)),
+          ),
+        ),
       ),
     );
     if (done) return KeyedSubtree(key: ValueKey('part-$id'), child: chip);

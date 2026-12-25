@@ -1644,6 +1644,19 @@
         {"id": "suanyu-u2k6b", "prompt": "二氧化硫、二氧化氮溶于雨水会形成什么（两字）", "answer": ["酸", "雨"], "learn": "二氧化硫、二氧化氮等排到空气中，会形成酸雨。"}
       ],
       "extraFragments": ["S"]
+    },
+    {
+      "id": "fw-u06-k004-l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "level": 2,
+      "title": "碎片拼词：二氧化碳的性质（再来一关）",
+      "explain": "二氧化碳与水反应生成碳酸；通入澄清石灰水会生成碳酸钙，使石灰水变浑浊，可用来检验二氧化碳。",
+      "targets": [
+        {"id": "h2o-u6k4b", "prompt": "二氧化碳溶于水要与什么反应（化学式）", "answer": ["H", "₂", "O"], "learn": "二氧化碳与水反应生成碳酸：CO₂ + H₂O = H₂CO₃。"},
+        {"id": "name-caco3-u6k4b", "prompt": "CaCO₃ 的名称", "answer": ["碳", "酸", "钙"], "learn": "二氧化碳使澄清石灰水变浑浊，是因为生成了难溶于水的碳酸钙 CaCO₃。"},
+        {"id": "hunzhuo-u6k4b", "prompt": "二氧化碳通入澄清石灰水，石灰水会变得怎样（两字）", "answer": ["浑", "浊"], "learn": "石灰水变浑浊是检验二氧化碳的方法。"}
+      ],
+      "extraFragments": []
     }
   ]
 }
