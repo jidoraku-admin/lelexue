@@ -126,9 +126,13 @@ void main() {
       await tapKey(t, 'w-real');
       expect(find.byKey(const Key('w-solved')), findsOneWidget);
       await tapKey(t, 'w-next');
-      expectSettlement(t, 'w', 1);
+      expect(t.takeException(), isNull);
+      expect(find.byKey(const Key('w-settlement')), findsOneWidget);
+      expectSettlementShown();
       expect(got.length, 1);
-      await tapKey(t, 'w-again');
+      await t.ensureVisible(find.text('再玩一组'));
+      await t.tap(find.text('再玩一组'));
+      await t.pump();
       expect(find.byKey(const Key('w-goal')), findsOneWidget);
     });
   }

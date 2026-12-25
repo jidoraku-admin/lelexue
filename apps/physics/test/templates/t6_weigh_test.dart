@@ -199,7 +199,10 @@ void main() {
     expect(done.single.misses, 1);
     await tapKey(t, 'w-next');
     expect(find.byKey(const Key('w-finished')), findsOneWidget);
-    await tapKey(t, 'w-again');
+    expect(find.byKey(const Key('w-settlement')), findsOneWidget);
+    await t.ensureVisible(find.text('再玩一组'));
+    await t.tap(find.text('再玩一组'));
+    await t.pump();
     expect(find.byKey(const Key('w-goal')), findsOneWidget);
     expect(done.length, 1);
   });
