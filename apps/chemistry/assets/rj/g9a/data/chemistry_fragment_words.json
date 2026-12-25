@@ -1657,6 +1657,19 @@
         {"id": "hunzhuo-u6k4b", "prompt": "二氧化碳通入澄清石灰水，石灰水会变得怎样（两字）", "answer": ["浑", "浊"], "learn": "石灰水变浑浊是检验二氧化碳的方法。"}
       ],
       "extraFragments": []
+    },
+    {
+      "id": "fw-u06-k005-l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k005",
+      "level": 2,
+      "title": "碎片拼词：碳的氧化物（再来一关）",
+      "explain": "一氧化碳有毒，会与血红蛋白结合使人缺氧；二氧化碳过多排放会加剧温室效应。",
+      "targets": [
+        {"id": "youdu-u6k5b", "prompt": "一氧化碳对人体的特点（两字）", "answer": ["有", "毒"], "learn": "一氧化碳有毒，使用煤炉要注意通风。"},
+        {"id": "xhdb-u6k5b", "prompt": "一氧化碳与什么结合使人缺氧（四字）", "answer": ["血", "红", "蛋", "白"], "learn": "一氧化碳与血红蛋白结合，使人缺氧中毒。"},
+        {"id": "wsxy-u6k5b", "prompt": "二氧化碳过多排放会加剧什么（四字）", "answer": ["温", "室", "效", "应"], "learn": "二氧化碳过多排放会加剧温室效应。"}
+      ],
+      "extraFragments": []
     }
   ]
 }
