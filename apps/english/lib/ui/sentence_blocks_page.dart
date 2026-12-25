@@ -138,7 +138,7 @@ class _SentenceBlocksPageState extends State<SentenceBlocksPage> {
               const Text(
                 '把词块拖进空格，拼成一句话',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 18),
+                style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 18),
               ),
               TextButton.icon(
                 key: const ValueKey('sentence-blocks-listen'),

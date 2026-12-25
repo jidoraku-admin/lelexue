@@ -154,7 +154,10 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
                           onPressed: _fixed ? null : () => _tap(i),
                           child: Text(
                             shown[i],
-                            style: const TextStyle(fontSize: 22),
+                            style: TextStyle(
+                              fontFamily: LxTheme.fontFamily,
+                              fontSize: 22,
+                            ),
                           ),
                         ),
                       ),

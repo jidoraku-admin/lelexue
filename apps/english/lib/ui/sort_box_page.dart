@@ -228,14 +228,20 @@ class _SortBoxPageState extends State<SortBoxPage> {
                     it.label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 13),
+                    style: TextStyle(
+                      fontFamily: LxTheme.fontFamily,
+                      fontSize: 13,
+                    ),
                   ),
                 ],
               ),
             ),
           ),
         ),
-        Text('${pile.length} 件', style: const TextStyle(fontSize: 12)),
+        Text(
+          '${pile.length} 件',
+          style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 12),
+        ),
       ],
     );
   }
