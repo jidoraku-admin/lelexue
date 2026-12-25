@@ -204,6 +204,19 @@ void main() {
       ),
     );
     await reachFinished(t);
+    // 结算页：按钮写「下一步」，小测不在同页
+    expect(find.text('返回观测区'), findsNothing);
+    expect(find.byKey(const Key('checks-prompt')), findsNothing);
+    final next = find.descendant(
+      of: find.byKey(const Key('pitch-settlement')),
+      matching: find.text('下一步'),
+    );
+    expect(next, findsOneWidget);
+    await t.ensureVisible(next);
+    await t.tap(next);
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('pitch-settlement')), findsNothing);
+    expect(find.byKey(const Key('checks-prompt')), findsOneWidget);
     var guard = 0;
     while (find.byKey(const Key('checks-passed')).evaluate().isEmpty &&
         guard++ < 8) {
@@ -224,5 +237,6 @@ void main() {
     await t.pumpWidget(host(sceneId: 'p1'));
     await reachFinished(t);
     expect(find.byKey(const Key('checks-prompt')), findsNothing);
+    expect(find.text('下一步'), findsWidgets);
   });
 }

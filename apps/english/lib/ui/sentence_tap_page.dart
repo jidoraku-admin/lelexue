@@ -217,9 +217,15 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
                   spacing: 10,
                   runSpacing: 10,
                   children: [
+                    // 已点掉的牌原位留空（占位不显示），其余牌位置不变，点哪个就是哪个（EN-T-406）。
                     for (var i = 0; i < r.cards.length; i++)
-                      if (!r.used[i])
-                        _DropCard(
+                      Visibility(
+                        key: ValueKey('sentence-tap-slot-${r.index}-$i'),
+                        visible: !r.used[i],
+                        maintainSize: true,
+                        maintainState: true,
+                        maintainAnimation: true,
+                        child: _DropCard(
                           key: ValueKey('sentence-tap-card-${r.index}-$i'),
                           word: r.cards[i],
                           delay: i,
@@ -228,6 +234,7 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
                           shake: _shake == i,
                           onTap: () => _tap(i),
                         ),
+                      ),
                   ],
                 ),
                 if (_message != null)
@@ -291,8 +298,9 @@ class _DropCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
+              // 描边宽度固定，发光与否不改牌的大小，其余牌不会跟着挪位（EN-T-406）。
               color: glow ? Colors.amber : Colors.transparent,
-              width: glow ? 4 : 0,
+              width: 4,
             ),
             boxShadow: glow
                 ? [
