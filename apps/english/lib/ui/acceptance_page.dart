@@ -364,6 +364,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
     final theme = Theme.of(context);
     final percent = (result.rate * 100).round();
     final failed = result.failedKnowledgePointIds;
+    final stars = settlementStars(result.correct, result.total);
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -376,6 +377,18 @@ class _AcceptancePageState extends State<AcceptancePage> {
               padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
+                  Mascot(
+                    settlementPose(stars),
+                    size: 120,
+                    key: const ValueKey<String>('acceptance-mascot'),
+                  ),
+                  const SizedBox(height: 8),
+                  LxStars(
+                    count: stars,
+                    size: 36,
+                    key: const ValueKey<String>('acceptance-stars'),
+                  ),
+                  const SizedBox(height: 8),
                   Text(
                     result.passed ? '通过验收！' : '未通过，需要补救',
                     key: const ValueKey<String>('acceptance-verdict'),
