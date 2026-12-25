@@ -132,7 +132,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
       step: _session.solvedCount,
       total: _session.total,
       onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
-      feedback: sheet,
+      feedback: _session.isComplete ? null : sheet,
       body: ListView(
         children: [
           Text(
