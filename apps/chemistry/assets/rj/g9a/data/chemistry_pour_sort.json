@@ -1757,7 +1757,26 @@
         {"id": "c1", "label": "氖 Ne", "bottle": "rare", "why": "氖是稀有气体元素，通电会发出红光，化学性质很不活泼。"},
         {"id": "c2", "label": "氪 Kr", "bottle": "rare", "why": "氪是稀有气体元素，属于第 18 族。"}
       ]
+    },
+    {
+      "id": "ps-u04-k006-b",
+      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "level": 2,
+      "title": "倒水分类：混合物、单质、化合物（再来一关）",
+      "explain": "混合物由多种物质组成；单质只含一种元素；化合物含两种以上元素。",
+      "bottles": [
+        {"id": "mix", "name": "混合物"},
+        {"id": "ele", "name": "单质"},
+        {"id": "com", "name": "化合物"}
+      ],
+      "items": [
+        {"id": "a1", "label": "氮气", "bottle": "ele", "why": "氮气只由氮元素组成，是单质。"},
+        {"id": "a2", "label": "铁", "bottle": "ele", "why": "铁只由铁元素组成，是单质。"},
+        {"id": "b1", "label": "二氧化碳", "bottle": "com", "why": "二氧化碳由碳、氧两种元素组成，是化合物。"},
+        {"id": "b2", "label": "氯化钠", "bottle": "com", "why": "氯化钠由钠、氯两种元素组成，是化合物。"},
+        {"id": "c1", "label": "澄清石灰水", "bottle": "mix", "why": "澄清石灰水是氢氧化钙溶于水形成的，含多种物质，是混合物。"},
+        {"id": "c2", "label": "海水", "bottle": "mix", "why": "海水含水和多种盐类，是混合物。"}
+      ]
     }
-
   ]
 }
