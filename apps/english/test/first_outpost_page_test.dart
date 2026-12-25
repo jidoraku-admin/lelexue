@@ -3,6 +3,7 @@ import 'package:lelexue_english/domain/choose_question.dart';
 import 'package:lelexue_english/domain/first_outpost.dart';
 import 'package:lelexue_english/ui/first_outpost_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show Mascot;
 
 void main() {
   const q = ChooseQuestion(
@@ -30,6 +31,17 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('fo-lit')), findsOneWidget);
     expect(lit?.attempts, 3);
+  });
+
+  testWidgets('EN-T-400：点亮后是统一结算页，有乐乐、星级、下一步', (tester) async {
+    await tester.pumpWidget(host(const FirstOutpostPage(questions: [q])));
+    await tester.tap(find.byKey(const Key('fo-option-0')));
+    await tester.pump();
+    expect(find.byKey(const Key('fo-lit')), findsOneWidget);
+    expect(find.byType(Mascot), findsOneWidget);
+    expect(find.byIcon(Icons.star_rounded), findsWidgets);
+    expect(find.text('下一步'), findsOneWidget);
+    expect(find.text('这一局学到了什么'), findsOneWidget);
   });
 
   testWidgets('没有题目时显示空态', (tester) async {
