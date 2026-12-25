@@ -1,0 +1,36 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/content/pour_sort_model.dart';
+
+void main() {
+  test('第一至三单元应用与迁移倒水分类：可解析、id 不与已有关卡重复、瓶名无「错误：」', () {
+    const dir = 'assets/rj/g9a/data/';
+    final seen = <String>{};
+    for (final f in [
+      'chemistry_pour_sort.json',
+      'chemistry_pour_sort_u1_3.json',
+      'chemistry_pour_sort_u4_7.json',
+    ]) {
+      for (final l in parsePourLevels(File('$dir$f').readAsStringSync())) {
+        seen.add(l.id);
+      }
+    }
+    var total = 0;
+    for (final u in ['u01', 'u02', 'u03']) {
+      final levels = parsePourLevels(
+        File('${dir}chemistry_pour_sort_u1_3_$u.json').readAsStringSync(),
+      );
+      for (final l in levels) {
+        total++;
+        expect(seen.add(l.id), isTrue, reason: '${l.id} 重复');
+        expect(l.knowledgePointId, contains('.$u.'), reason: l.id);
+        expect(l.items.length, inInclusiveRange(5, 8), reason: l.id);
+        for (final b in l.bottles) {
+          expect(b.name.contains('错误'), isFalse, reason: '${l.id} ${b.name}');
+        }
+      }
+    }
+    expect(total, 33);
+  });
+}
