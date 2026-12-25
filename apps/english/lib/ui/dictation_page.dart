@@ -13,7 +13,6 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/dictation.dart';
 import 'english_settlement.dart';
-import 'package:shared/widgets/settlement_panel.dart';
 
 /// 听写页（EN-T-292）：听音、写在纸上、翻卡自己对照。不计时、不打分、不收集书写。
 class DictationPage extends StatefulWidget {
