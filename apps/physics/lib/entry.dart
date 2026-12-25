@@ -14,13 +14,14 @@ import 'package:shared/explain/explain.dart';
 
 import 'learn/learn_explain.dart';
 import 'physics_toast.dart';
-import 'ch01_boss_page.dart';
+import 'boss/basket_boss.dart';
+import 'concept_ops/color_bench_page.dart';
+import 'concept_ops/lens_bench_page.dart';
+import 'concept_ops/thermo_bench_page.dart';
 import 'ch01_lab_puzzle.dart';
 import 'ch01_observation.dart';
 import 'ch01_observation_page.dart';
-import 'ch03_temperature_page.dart';
 import 'ch03_boiling_observation_page.dart';
-import 'ch03_boss_page.dart';
 import 'ch03_melting_series_page.dart';
 import 'ch03_sublimation_page.dart';
 import 'ch03_sublimation_questions.dart';
@@ -34,16 +35,6 @@ import 'ch05_lens_image_observation_page.dart';
 import 'ch06_density_observation_page.dart';
 import 'ch04_refraction_series_page.dart';
 import 'ch04_straight_light_series_page.dart';
-import 'ch02_boss_page.dart';
-import 'ch04_boss_page.dart';
-import 'ch05_boss_page.dart';
-import 'ch06_boss_page.dart';
-import 'ch05_lens_concept_page.dart';
-import 'data/ch02_boss_questions.dart';
-import 'data/ch03_boss_questions.dart';
-import 'data/ch04_boss_questions.dart';
-import 'data/ch05_boss_questions.dart';
-import 'data/ch06_boss_questions.dart';
 import 'ch02_pitch_observation_page.dart';
 import 'ch05_workshop_telescope.dart';
 import 'ch05_workshop_telescope_page.dart';
@@ -962,10 +953,6 @@ class _TelescopeLoader extends StatelessWidget {
 
 Widget _buildReflection(ReflectionData d) =>
     Ch04ReflectionObservationPage(data: d);
-ChoiceLevel _parseChoiceLevel(String s) =>
-    const ChoiceLevelLoader().parseLevel(s);
-Widget _buildTemperature(ChoiceLevel l) => Ch03TemperaturePage(level: l);
-Widget _buildLensConcept(ChoiceLevel l) => Ch05LensConceptPage(level: l);
 Widget _buildSublimation(SublimationLevel l) => Ch03SublimationPage(level: l);
 Widget _buildLens(LensData d) => Ch05LensImageObservationPage(data: d);
 
@@ -1145,11 +1132,8 @@ final Map<String, Widget Function()> _pageRegistry = {
   'ch01_observation': () => const _Ch01ObservationLoader(),
   'ch02_pitch_observation': () => const Ch02PitchObservationPage(),
   'ch02_workshop_soundproof': () => const Ch02WorkshopSoundproofPage(),
-  'ch03_temperature': () => _AssetLoader<ChoiceLevel>(
-    asset: physicsData('ch03-temperature-concept.json'),
-    parse: _parseChoiceLevel,
-    pageOf: _buildTemperature,
-  ),
+  // PH-IN-110：概念关温度计、透镜改成操作式（拖滑块看液柱、把透镜放进光路看光线）。
+  'ch03_temperature': () => const ThermoBenchLoader(),
   'ch03_melting_series': () => const Ch03MeltingSeriesPage(),
   'ch03_boiling_observation': () => const Ch03BoilingObservationPage(),
   'ch03_sublimation': () => _AssetLoader<SublimationLevel>(
@@ -1167,10 +1151,13 @@ final Map<String, Widget Function()> _pageRegistry = {
   'ch04_mirror_image_series': () => const Ch04MirrorImageSeriesPage(),
   'ch04_refraction_series': () => const Ch04RefractionSeriesPage(),
   'ch04_mirror_aim': () => const Ch04MirrorAimPage(),
-  'ch05_lens_concept': () => _AssetLoader<ChoiceLevel>(
-    asset: physicsData('ch05-lens-concept.json'),
-    parse: _parseChoiceLevel,
-    pageOf: _buildLensConcept,
+  'ch05_lens_concept': () => const LensBenchLoader(),
+  // PH-IN-111：第四章第 5 课换成色散与色光调色台，第六章第 2 课换成密度归类练习，去掉重复入口。
+  'ch04_color_bench': () => const ColorBenchLoader(),
+  'ch06_density_basket': () => const BasketBossLoader(
+    assetName: 'basketpractice-ch06-density.json',
+    chapter: 6,
+    practice: true,
   ),
   'ch05_lens_image_observation': () => _AssetLoader<LensData>(
     asset: physicsData('ch05-observation-lens-image.json'),
@@ -1183,53 +1170,36 @@ final Map<String, Widget Function()> _pageRegistry = {
 
 /// 章 Boss 页面注册表：目录 `boss.page` 编码 → 页面。
 Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
-  'ch01_boss' => Ch01Loader(
-    builder: (_, q) => Ch01BossPage(
-      questions: q.boss,
-      reserve: q.bossReserve,
-      texts: q.bossTexts,
-      onPassed: onPassed,
-    ),
+  // PH-IN-110：各章 Boss 改为「归类闯关」（拖卡片进筐），只换章数据。
+  'ch01_boss' => BasketBossLoader(
+    assetName: 'bossbasket-ch01.json',
+    chapter: 1,
+    onPassed: onPassed,
   ),
-  'ch02_boss' => Ch02BossLoader(
-    builder: (_, q) => Ch02BossPage(
-      questions: q.formal,
-      reserve: q.reserve,
-      texts: q.texts,
-      onPassed: onPassed,
-    ),
+  'ch02_boss' => BasketBossLoader(
+    assetName: 'bossbasket-ch02.json',
+    chapter: 2,
+    onPassed: onPassed,
   ),
-  'ch03_boss' => Ch03BossLoader(
-    builder: (_, q) => Ch03BossPage(
-      questions: q.formal,
-      reserve: q.reserve,
-      texts: q.texts,
-      onPassed: onPassed,
-    ),
+  'ch03_boss' => BasketBossLoader(
+    assetName: 'bossbasket-ch03.json',
+    chapter: 3,
+    onPassed: onPassed,
   ),
-  'ch04_boss' => Ch04BossLoader(
-    builder: (_, q) => Ch04BossPage(
-      questions: q.formal,
-      reserve: q.reserve,
-      texts: q.texts!,
-      onPassed: onPassed,
-    ),
+  'ch04_boss' => BasketBossLoader(
+    assetName: 'bossbasket-ch04.json',
+    chapter: 4,
+    onPassed: onPassed,
   ),
-  'ch05_boss' => Ch05BossLoader(
-    builder: (_, q) => Ch05BossPage(
-      questions: q.formal,
-      reserve: q.reserve,
-      texts: q.texts,
-      onPassed: onPassed,
-    ),
+  'ch05_boss' => BasketBossLoader(
+    assetName: 'bossbasket-ch05.json',
+    chapter: 5,
+    onPassed: onPassed,
   ),
-  'ch06_boss' => Ch06BossLoader(
-    builder: (_, q) => Ch06BossPage(
-      questions: q.formal,
-      reserve: q.reserve,
-      texts: q.texts!,
-      onPassed: onPassed,
-    ),
+  'ch06_boss' => BasketBossLoader(
+    assetName: 'bossbasket-ch06.json',
+    chapter: 6,
+    onPassed: onPassed,
   ),
   _ => Builder(
     builder: (context) => LessonScaffold(
