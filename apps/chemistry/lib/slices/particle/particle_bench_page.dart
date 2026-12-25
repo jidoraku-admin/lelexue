@@ -110,6 +110,7 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
 
   /// 比例类规则按台面情况区分错在哪（缺一种、某一种偏少、偏多）；其余规则用数据里的提示。
   String _hintFor(ParticleTask t, ParticleRule r) {
+    if (r.type == 'balanced') return _balancedHint(t, r);
     if (r.type != 'ratio') return r.hint;
     final a = t.particles.firstWhere((p) => p.id == r.args['a']);
     final b = t.particles.firstWhere((p) => p.id == r.args['b']);
@@ -125,6 +126,33 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
       return '「${short(a.label)}」相对「${short(b.label)}」放少了，再调一调。';
     }
     return '「${short(a.label)}」相对「${short(b.label)}」放多了，再调一调。';
+  }
+
+  /// 配平类规则：指出具体哪种原子左右不相等（只说个数，不说答案）。
+  String _balancedHint(ParticleTask t, ParticleRule r) {
+    final left = (r.args['left']! as List).cast<String>();
+    final right = (r.args['right']! as List).cast<String>();
+    final byId = {for (final p in t.particles) p.id: p};
+    int n(String id) => _state[id] ?? 0;
+    if ([...left, ...right].any((id) => n(id) <= 0)) {
+      return '每种物质至少要放 1 个，再数一数。';
+    }
+    Map<String, int> total(List<String> side) {
+      final m = <String, int>{};
+      for (final id in side) {
+        byId[id]!.atoms.forEach((e, c) => m[e] = (m[e] ?? 0) + c * n(id));
+      }
+      return m;
+    }
+
+    final l = total(left);
+    final rr = total(right);
+    for (final e in l.keys) {
+      if (l[e] != rr[e]) {
+        return '$e 原子：左边 ${l[e]} 个，右边 ${rr[e] ?? 0} 个，还不相等，调一调系数。';
+      }
+    }
+    return '左右两边原子数已经相等了，但系数还能约成更简单的整数比。';
   }
 
   Widget _content(ParticleTask t) {
