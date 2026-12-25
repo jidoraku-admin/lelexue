@@ -7,6 +7,8 @@ import 'package:shared/animation/animation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'support/settlement_expect.dart';
+
 void main() {
   final data = parseLensData(
     File('assets/pep/g8a/data/ch05-observation-lens-image.json').readAsStringSync(),
@@ -120,6 +122,12 @@ void main() {
     await tester.tap(find.byKey(const Key('lens-compare')));
     await tester.pump();
     expect(find.textContaining('预测正确'), findsOneWidget);
+    // PH-IN-83：走到结算页能看到乐乐、星级、下一步。
+    expectSettlementShown();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ph_in_83_lens_settlement.png'),
+    );
   });
 
   test('封装接入：无后端时键可用并回退 widget', () {

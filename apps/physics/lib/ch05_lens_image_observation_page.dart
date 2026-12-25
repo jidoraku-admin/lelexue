@@ -6,6 +6,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import 'feedback_entry.dart';
+import 'physics_settlement.dart';
 
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
@@ -219,6 +220,21 @@ class _Ch05LensImageObservationPageState
             ].join(d.text('itemSep')),
           })),
         Text(d.conclusion(all, r)),
+        PhysicsSettlement(
+          key: const Key('ch5-lens-settlement'),
+          results: [j.size, j.upright, j.virtual],
+          learned: [
+            SettlementLearnedItem(
+              title: d.text('title', {
+                'unit': PhysicsCatalog.current.unit(5).title,
+                'lesson': PhysicsCatalog.current.unit(5).lessons[2].title,
+              }),
+              explanation: d.conclusion(all, r),
+            ),
+          ],
+          onNext: () => Navigator.of(context).maybePop(),
+          onBackToLesson: () => Navigator.of(context).maybePop(),
+        ),
       ],
     );
   }
