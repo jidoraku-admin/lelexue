@@ -3,6 +3,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../domain/choose_question.dart';
 import '../domain/first_outpost.dart';
+import 'english_settlement.dart';
 
 /// 首个据点界面（WBS 4.3，英语-16）：把 [FirstOutpostSession] 接到界面。
 ///
@@ -58,15 +59,22 @@ class _FirstOutpostPageState extends State<FirstOutpostPage> {
       return const Center(child: Text('暂无可用题目', key: Key('fo-empty')));
     }
     if (s.lit) {
-      return const Center(
-        key: Key('fo-lit'),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.flare, size: 64),
-            Text('据点亮了！小乐：你太棒了！', key: Key('fo-cheer')),
-          ],
-        ),
+      // 统一结算页：只有一题，首次答对记满星依据。
+      final lq = s.question;
+      return EnglishSettlement(
+        key: const Key('fo-lit'),
+        firstTryCorrect: s.attempts == 1 ? 1 : 0,
+        total: 1,
+        learned: [
+          SettlementLearnedItem(
+            title: lq.options[lq.answerIndex],
+            explanation: lq.explanation.isEmpty
+                ? '${lq.options[lq.answerIndex]}：${lq.stem}'
+                : lq.explanation,
+          ),
+        ],
+        onReplay: () => Navigator.of(context).maybePop(),
+        onBack: () => Navigator.of(context).maybePop(),
       );
     }
     final q = s.question;
