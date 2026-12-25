@@ -4,6 +4,7 @@
 import 'package:shared/game_kit/game_kit.dart';
 
 import '../data/spot_items.dart';
+import 'option_shuffle.dart';
 
 enum SpotTap { notError, alreadyFixed, pick }
 
@@ -69,6 +70,12 @@ class SpotSession {
     if (_fixed.contains(i)) return SpotTap.alreadyFixed;
     _picking = i;
     return SpotTap.pick;
+  }
+
+  /// CH-166：改错选项按「篇号-错字位置」固定洗牌，正确字不再总在第一位；按内容判分，不依赖位置。
+  List<String> shuffledOptions(SpotError e) {
+    final i = e.options.indexOf(e.right);
+    return shuffleOptions('${passage.id}-${e.at}', e.options, i).options;
   }
 
   void cancelPick() => _picking = null;

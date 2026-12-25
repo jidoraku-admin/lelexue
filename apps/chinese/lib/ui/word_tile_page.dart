@@ -108,10 +108,7 @@ class _WordTilePageState extends State<WordTilePage> {
 
   String _filled(WordTileItem it) {
     var i = 0;
-    return it.sentence.replaceAllMapped(
-      wordTileBlank,
-      (_) => it.answers[i++],
-    );
+    return it.sentence.replaceAllMapped(wordTileBlank, (_) => it.answers[i++]);
   }
 
   Widget _chip(String word, {Key? key, VoidCallback? onTap}) => GestureDetector(
@@ -200,7 +197,7 @@ class _WordTilePageState extends State<WordTilePage> {
                 ),
               ),
             Text(
-              '你用对了 ${_s.usedRight} 个词',
+              '你用对了 ${_s.items.fold<int>(0, (n, i) => n + i.blanks)} 个词',
               key: const ValueKey('wt-result'),
               style: const TextStyle(fontSize: 22, color: LxColors.text),
             ),
