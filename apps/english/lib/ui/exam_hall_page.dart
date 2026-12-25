@@ -1,3 +1,5 @@
+import 'package:lelexue_english/ui/en_tile.dart';
+
 import '../feedback_entry.dart';
 
 import 'dart:convert';
@@ -248,15 +250,17 @@ class _ExamHallPageState extends State<ExamHallPage> {
                 icon: const Icon(Icons.volume_up),
                 label: const Text('再听一遍'),
               ),
-              DragBuildView(
-                key: ValueKey(
-                  'exam-hall-${r.stageIndex}-${s.index}-${s.engine.hashCode}',
+              EnDragScope(
+                child: DragBuildView(
+                  key: ValueKey(
+                    'exam-hall-${r.stageIndex}-${s.index}-${s.engine.hashCode}',
+                  ),
+                  engine: s.engine,
+                  submitLabel: '检查',
+                  undoLabel: '撤回',
+                  clearLabel: '清空',
+                  onSubmitted: _afterSubmit,
                 ),
-                engine: s.engine,
-                submitLabel: '检查',
-                undoLabel: '撤回',
-                clearLabel: '清空',
-                onSubmitted: _afterSubmit,
               ),
               if (_message != null)
                 Padding(
