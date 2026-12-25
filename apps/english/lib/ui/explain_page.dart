@@ -9,6 +9,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../data/english_assets.dart';
 import '../data/english_edition.dart';
+import 'explain_screens.dart';
 
 /// 英语讲解清单位置（EN-T-322）。
 String explainManifestAsset() =>
@@ -63,13 +64,45 @@ class ExplainPage extends StatelessWidget {
         maxWidth: 960,
         child: Padding(
           padding: EdgeInsets.all(wide ? 32 : 16),
-          child: ExplainPlayer(
-            key: const Key('english-explain'),
-            lesson: lesson,
-            backendFactory: backendFactory ?? _defaultBackend,
-            onDone: () => Navigator.of(context).pop(true),
-          ),
+          child: lesson.playableClip == null
+              ? _screens(context)
+              : ExplainPlayer(
+                  key: const Key('english-explain'),
+                  lesson: lesson,
+                  backendFactory: backendFactory ?? _defaultBackend,
+                  onDone: () => Navigator.of(context).pop(true),
+                ),
         ),
+      ),
+    );
+  }
+
+  /// 缺片时的分屏讲解（EN-T-451）：每屏配图＋喇叭，演示可点，最后「学会了」。
+  Widget _screens(BuildContext context) {
+    final demo = lesson.demo;
+    return SingleChildScrollView(
+      key: const Key('english-explain'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            lesson.title,
+            style: TextStyle(
+              fontFamily: LxTheme.fontFamily,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: LxColors.text,
+            ),
+          ),
+          const SizedBox(height: 8),
+          EnglishExplainScreens(lesson: lesson),
+          if (demo != null) ExplainDemoView(spec: demo),
+          const SizedBox(height: 12),
+          LxButton.primary(
+            label: '学会了',
+            onPressed: () => Navigator.of(context).pop(true),
+          ),
+        ],
       ),
     );
   }

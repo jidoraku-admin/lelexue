@@ -5,6 +5,7 @@ import 'core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
+import 'package:shared/game_kit/game_kit.dart' show BuildResult;
 import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
@@ -199,6 +200,24 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
     );
   }
 
+  String? _buildMsg;
+
+  String _wrongText(RefractionData d, RefractionBuild b, BuildResult r) {
+    final wrong = [
+      for (final sl in b.slots)
+        if (r.perSlot?[sl.id] != true) sl,
+    ];
+    if (wrong.isEmpty) return d.text('buildWrongGeneric');
+    final labels = wrong.map((x) => x.label).join(d.text('slotSep'));
+    var msg = d.text('buildWrong', {'slots': labels});
+    final placed = _engine?.placements['refracted'];
+    if (wrong.any((x) => x.id == 'refracted') && placed != null) {
+      final hint = b.parts.firstWhere((p) => p.id == placed).hint;
+      if (hint != null) msg = '$msg$hint';
+    }
+    return msg;
+  }
+
   Widget _buildView(RefractionData d, RefractionBuild b) {
     final idx = _step - d.predictions.length;
     return LessonScaffold(
@@ -235,17 +254,27 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
                     _results.add(true);
                   });
                 } else {
-                  setState(() {});
+                  setState(() => _buildMsg = _wrongText(d, b, r));
                 }
               },
             ),
           ),
+          if (_buildMsg != null && !_buildDone)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                _buildMsg!,
+                key: const Key('refr-build-msg'),
+                style: const TextStyle(color: Color(0xFFC62828)),
+              ),
+            ),
           if (_buildDone)
             LxButton.primary(
               key: const Key('refr-build-next'),
               onPressed: () => setState(() {
                 _step++;
                 _engine = null;
+                _buildMsg = null;
               }),
               label: idx == d.builds.length - 1
                   ? d.text('toSettle')

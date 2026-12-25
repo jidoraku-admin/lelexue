@@ -33,6 +33,10 @@ const _skipKeys = <String>{
 // 逐项核对：已知词的复数/变形、U4 水果词（lesson-kp-map u04.a.fruit-words）、
 // 拼写对比里的美式写法 color。
 const _allowed = <String>{
+  // EN-T-459：pen（p42 U4 Letters）、book（p34–35 U3 Project 图画书）教材里有，
+  // 原先靠 U4 ch018 旧选项被动带入，ch018 改写后在此显式登记。
+  'pen',
+  'book',
   'ears',
   'hands',
   'arms',
