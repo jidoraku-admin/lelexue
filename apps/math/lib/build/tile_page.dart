@@ -62,6 +62,12 @@ class _TilePracticePageState extends State<TilePracticePage> {
       if (t.$1 + 1 > r) r = t.$1 + 1;
       if (t.$2 + 1 > c) c = t.$2 + 1;
     }
+    // 「一条平均分成 N 格」的分数题：板子就是 1×N 的整条，不多画行列。
+    final whole = RegExp(r'平均分成\s*(\d+)\s*格').firstMatch(widget.item.prompt);
+    if (whole != null && r == 1) {
+      final n = int.parse(whole.group(1)!);
+      if (n >= c) return (1, n);
+    }
     return (r + 1, c + 1);
   }
 

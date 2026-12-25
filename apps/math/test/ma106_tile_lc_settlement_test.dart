@@ -22,6 +22,30 @@ void main() {
     });
   });
 
+  testWidgets('拼放「平均分成 6 格」的整条画成 1×6，不多画行列', (t) async {
+    await t.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: TilePracticePage(
+            item: TileItem(
+              id: 'w',
+              prompt: '一条平均分成 6 格，要拼出 4/6：把涂色的 4 格拼满。',
+              target: {(0, 0), (0, 1), (0, 2), (0, 3)},
+              pieces: [
+                TilePiece(id: 'p1', cells: [(0, 0), (0, 1)]),
+                TilePiece(id: 'p2', cells: [(0, 0)]),
+                TilePiece(id: 'p3', cells: [(0, 0)]),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    final box = t.getSize(find.byKey(const Key('tile-board')));
+    expect(box.width, 6 * 40.0);
+    expect(box.height, 40.0);
+  });
+
   testWidgets('lc 放完后「完成」在题目上方，进结算页「学到了」有本题讲解', (t) async {
     await t.pumpWidget(
       const MaterialApp(
