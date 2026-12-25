@@ -107,4 +107,13 @@ class DictationSession {
 
   /// 「今天写了 N 个」：本组词数。
   int get writtenCount => items.length;
+
+  /// 一次就写对的个数：没被放进「再练一次」的词（队列里只出现一次）。
+  int get firstTryCorrect {
+    var n = 0;
+    for (var i = 0; i < items.length; i++) {
+      if (_queue.where((q) => q == i).length == 1) n++;
+    }
+    return n;
+  }
 }

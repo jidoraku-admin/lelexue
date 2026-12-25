@@ -65,7 +65,7 @@ void main() {
     expect(find.byKey(const Key('lab-log-0')), findsNothing);
   });
 
-  testWidgets('一组做完出正向反馈与休息提示', (tester) async {
+  testWidgets('一组做完进统一结算页', (tester) async {
     final q = _q();
     await tester.pumpWidget(_app(ChemistryScoring(userId: UserId('u')), q));
     await tester.tap(find.text('我读完了'));
@@ -73,8 +73,12 @@ void main() {
     for (final s in q.steps) {
       await _do(tester, s.apparatus, s.action);
     }
-    expect(find.textContaining('休息一下'), findsOneWidget);
-    expect(find.textContaining(q.explain), findsOneWidget);
+    // C-IN-81 ②：做完进统一结算页；决定 0094：golden 图。
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/lab_bench_settlement.png'),
+    );
   });
 
   testWidgets('只换数据：u04 fixture 喂同一页面跑通', (tester) async {
@@ -83,7 +87,7 @@ void main() {
     for (final s in q.steps) {
       await _do(tester, s.apparatus, s.action);
     }
-    expect(find.textContaining('休息一下'), findsOneWidget);
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
   });
 
   testWidgets('台面有示意图，做对一步后图随状态重绘', (tester) async {
