@@ -32,6 +32,7 @@ class _LabBenchPageState extends State<LabBenchPage> {
   String? _action;
   String? _hint;
   bool _slipped = false;
+  final Set<int> _missedSteps = {};
   bool _scored = false;
 
   void _run() {
@@ -44,6 +45,7 @@ class _LabBenchPageState extends State<LabBenchPage> {
         _hint = null;
       } else {
         _slipped = true;
+        _missedSteps.add(_m.current);
         _hint = o.hint;
       }
       _apparatus = null;
@@ -97,23 +99,23 @@ class _LabBenchPageState extends State<LabBenchPage> {
         ),
       );
     }
-    final step = _m.finished ? _m.total : _m.current + 1;
     if (_m.finished) {
+      // C-IN-81 ②：实验台做完进统一结算页，不再停在台面上。
       return LessonScaffold(
         subject: 'chemistry',
         title: q.title,
         report: ChemReportButton(targetId: q.title),
-        phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
-          firstTryCorrect: _slipped ? 0 : 1,
-          total: 1,
+          firstTryCorrect: _m.total - _missedSteps.length,
+          total: _m.total,
           learned: [
-            SettlementLearnedItem(title: '这一组实验台', explanation: q.explain),
+            SettlementLearnedItem(title: q.title, explanation: q.explain),
           ],
         ),
       );
     }
+    final step = _m.current + 1;
     return LessonScaffold(
       subject: 'chemistry',
       title: q.title,
@@ -297,7 +299,10 @@ class LabBenchArtPainter extends CustomPainter {
       );
     }
     if (_has(['气泡', '气体', '收集'])) {
-      for (final o in [Offset(tx - 7, base * 0.4), Offset(tx + 6, base * 0.3)]) {
+      for (final o in [
+        Offset(tx - 7, base * 0.4),
+        Offset(tx + 6, base * 0.3),
+      ]) {
         canvas.drawCircle(o, 4, Paint()..color = const Color(0xFFFFFFFF));
         canvas.drawCircle(o, 4, line..strokeWidth = 1.5);
       }

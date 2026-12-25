@@ -2,11 +2,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
 import 'feedback_entry.dart';
 
 import 'core/catalog.dart';
 
 import 'ch03_melting_observation.dart';
+import 'physics_settlement.dart';
 
 class Ch03MeltingObservationPage extends StatefulWidget {
   const Ch03MeltingObservationPage({
@@ -132,11 +134,38 @@ class _Ch03MeltingObservationPageState
             if (_compared) ...[
               if (c.plateau != null) Text(_t('plateau')),
               Text(meltConclusion(_prediction!, c, widget.ui)),
+              // 单独打开本观测关（不在系列关里）时，对照后给统一结算页。
+              if (!widget.embedded && widget.onCompared == null) _settlement(c),
             ],
           ],
         ],
       );
     }
+  }
+
+  Widget _settlement(MeltCurve c) {
+    final ok = isMeltPredictionCorrect(_prediction!, c);
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: PhysicsSettlement(
+        key: const Key('melt-settlement'),
+        results: [ok],
+        summaryLine: ok ? '1 / 1' : '0 / 1',
+        learned: [
+          SettlementLearnedItem(
+            title: _t('promptTemplate').replaceAll('{substance}', c.substance),
+            explanation: meltConclusion(_prediction!, c, widget.ui),
+          ),
+        ],
+        onNext: () => Navigator.of(context).maybePop(),
+        onReplay: () => setState(() {
+          _prediction = null;
+          _minute = 0;
+          _compared = false;
+        }),
+        onBackToLesson: () => Navigator.of(context).maybePop(),
+      ),
+    );
   }
 }
 
