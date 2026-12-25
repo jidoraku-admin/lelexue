@@ -61,8 +61,6 @@ import 'data/after_class_items.dart';
 import 'ui/after_class_page.dart';
 import 'data/garden_cards.dart';
 import 'ui/garden_cards_page.dart';
-import 'domain/crossword_session.dart';
-import 'domain/fragment_word_session.dart';
 import 'domain/word_chain_session.dart';
 import 'ui/concept_animation_page.dart';
 import 'ui/dictation_page.dart';
@@ -81,8 +79,6 @@ import 'package:shared/story_film/story_film_all.dart'
     show StoryFilmBackendFactory, StoryFilmCard, VideoPlayerStoryFilmBackend;
 
 import 'ui/pair_eliminate_page.dart';
-import 'ui/crossword_page.dart';
-import 'ui/fragment_word_page.dart';
 import 'ui/word_road_page.dart';
 import 'ui/word_tile_page.dart';
 import 'domain/word_tile_adapter.dart';
@@ -334,10 +330,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
   List<WordChainRound> _rounds = const [];
 
   /// 碎片拼词/交叉填字的题源：本课课本词不足 6 个时改用整单元的词，保证每局有 5–6 题可玩。
-  List<WordChainRound> _gameRounds(List<WordChainRound> lessonRounds) =>
-      fragmentWordsFromRounds(lessonRounds).length >= 6 || _rounds.isEmpty
-      ? lessonRounds
-      : _rounds;
 
   /// 教材点题型（CH-96：形近字对比、近义词替换），读入后在对应单元出现专练入口。
   List<TextbookPointGroup> _pointGroups = const [];
@@ -1610,32 +1602,21 @@ class _ChineseEntryState extends State<ChineseEntry> {
             onAnswer: _reporter(unit, 'wordchain'),
           ),
         ),
-      // CH-138 第一阶段：碎片拼词，词语取本课（不足用本单元）接龙题里的课本词。
-      if (fragmentWordsFromRounds(_gameRounds(lessonRounds)).length >= 2)
-        entry(
-          'game-fragment-$lesson',
-          '玩一玩：碎片拼词',
-          () => FragmentWordPage(
-            words: fragmentWordsFromRounds(_gameRounds(lessonRounds)),
-            explanations: explanationsFromRounds(_gameRounds(lessonRounds)),
-            onAnswer: _reporter(unit, 'wordchain'),
-          ),
-        ),
-      // CH-138 第二阶段：交叉填字，同一批课本词里两个有共同字的词十字相交。
-      if (pickCrossPair(
-            fragmentWordsFromRounds(_gameRounds(lessonRounds)),
-            0,
-          ) !=
-          null)
-        entry(
-          'game-crossword-$lesson',
-          '玩一玩：交叉填字',
-          () => CrosswordPage(
-            words: fragmentWordsFromRounds(_gameRounds(lessonRounds)),
-            explanations: explanationsFromRounds(_gameRounds(lessonRounds)),
-            onAnswer: _reporter(unit, 'wordchain'),
-          ),
-        ),
+      // 第四批：碎片拼词、交叉填字重玩分低于 3，换成已合格的配对消除，只用本单元字词连线数据。
+      for (final g in _pointGroups)
+        if (g.unit == unit && isWordLinkGroup(g))
+          if (buildTextbookPointMatchConfig(g, _reporter(unit, 'match'))
+              case final cfg?)
+            entry(
+              'game-pair-word-$lesson-${g.id}',
+              '玩一玩：配对消除 · 字词',
+              () => PairEliminatePage(
+                mode: PairMode.pinyin,
+                wordLink: true,
+                matchConfig: cfg,
+                onExit: () => Navigator.of(context).maybePop(),
+              ),
+            ),
     ];
   }
 

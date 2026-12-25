@@ -17,6 +17,7 @@ import 'package:shared/widgets/widgets.dart'
         SettlementPanel;
 
 import '../domain/match_session.dart';
+import 'match_page.dart' show fillWordBlank;
 import '../domain/streak.dart';
 import '../feedback_entry.dart';
 
@@ -36,12 +37,16 @@ class PairEliminatePage extends StatefulWidget {
     this.onSpeak,
     this.onExit,
     this.onComplete,
+    this.wordLink = false,
   }) : assert(
          mode == PairMode.pinyin ? matchConfig != null : fallingConfig != null,
          '字音模式需要 matchConfig，找字模式需要 fallingConfig',
        );
 
   final PairMode mode;
+
+  /// 字词连线：左列是字，右列是带「（ ）」的词语；配对=这个字补进空里。
+  final bool wordLink;
   final MatchConfig? matchConfig;
   final FallingChoiceConfig? fallingConfig;
 
@@ -101,7 +106,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
       _group = 0;
       _doneBefore = 0;
       _startGroup();
-      _feedback = '把字卡拖到它的拼音上';
+      _feedback = widget.wordLink ? '把字卡拖到它能补进的词语上' : '把字卡拖到它的拼音上';
     } else {
       final c = widget.fallingConfig!;
       _cards = [...c.targets, ...c.distractors];
@@ -150,7 +155,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
       _doneBefore += _match.matchedCount;
       _group++;
       _bounce = false;
-      _feedback = '把字卡拖到它的拼音上';
+      _feedback = widget.wordLink ? '把字卡拖到它能补进的词语上' : '把字卡拖到它的拼音上';
       _startGroup();
     });
   }
@@ -179,14 +184,19 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
         case MatchOutcome.correct:
           _streak.hit();
           _bounce = false;
-          _feedback = _streak.decorate('配对成功：${left.prompt}');
+          _feedback = _streak.decorate(
+            widget.wordLink
+                ? '配对成功：「${fillWordBlank(_match.rightItems[r].prompt, left.prompt)}」'
+                : '配对成功：${left.prompt}',
+          );
           widget.onSpeak?.call(left.prompt);
         case MatchOutcome.wrong:
           _streak.miss();
           _misses++;
           _bounce = true;
-          _feedback =
-              '弹开了：「${left.prompt}」不读「${_match.rightItems[r].prompt}」，再读一读';
+          _feedback = widget.wordLink
+              ? '弹开了：「${left.prompt}」放进「${_match.rightItems[r].prompt}」读不通，再想想'
+              : '弹开了：「${left.prompt}」不读「${_match.rightItems[r].prompt}」，再读一读';
         case MatchOutcome.selected:
           break;
       }
@@ -384,7 +394,9 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
         for (final p in m.pairs)
           SettlementLearnedItem(
             title: '「${p.$1.prompt}」配「${p.$2.prompt}」',
-            explanation: '「${p.$1.prompt}」和「${p.$2.prompt}」是一对。',
+            explanation: widget.wordLink
+                ? '「${p.$1.prompt}」补进「${p.$2.prompt}」，合起来是「${fillWordBlank(p.$2.prompt, p.$1.prompt)}」。'
+                : '「${p.$1.prompt}」和「${p.$2.prompt}」是一对。',
           ),
       ];
     }
@@ -413,7 +425,9 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
               .length;
     return LessonScaffold(
       subject: 'chinese',
-      title: _isPinyin ? '配对消除 · 字音' : '配对消除 · 找字',
+      title: _isPinyin
+          ? (widget.wordLink ? '配对消除 · 字词' : '配对消除 · 字音')
+          : '配对消除 · 找字',
       report: chineseReportButton(
         targetId: 'pair_eliminate',
         kind: FeedbackTargetKind.game,
