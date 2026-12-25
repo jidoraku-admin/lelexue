@@ -1911,6 +1911,50 @@
           "理"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr34",
+        "lesson": 10,
+        "sentence": "他刚转学来，对这里还很___，不认识几个人。",
+        "options": [
+          "陌生",
+          "委屈",
+          "访问"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr35",
+        "lesson": 10,
+        "sentence": "弟弟被冤枉了，心里觉得很___。",
+        "options": [
+          "委屈",
+          "陌生",
+          "访问"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr36",
+        "lesson": 10,
+        "sentence": "同学们去敬老院___老人，还送上了小礼物。",
+        "options": [
+          "访问",
+          "讨厌",
+          "陌生"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr37",
+        "lesson": 10,
+        "sentence": "蚊子整夜嗡嗡叫，真让人___。",
+        "options": [
+          "讨厌",
+          "委屈",
+          "访问"
+        ],
+        "answerIndex": 0
       }
     ]
   },
