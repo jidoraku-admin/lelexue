@@ -1,3 +1,4 @@
+import 'package:lelexue_physics/physics_settlement.dart';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -27,6 +28,12 @@ void main() {
     expect(t.takeException(), isNull);
     final finished = find.byKey(Key('$prefix-finished'));
     expect(finished, findsOneWidget);
+    if (t.widget(finished) is PhysicsSettlement) {
+      // PH-IN-83：已换统一结算页，结果文字在小结行里。
+      expect(find.textContaining('$hits'), findsWidgets);
+      expect(find.byKey(Key('$prefix-again')), findsOneWidget);
+      return;
+    }
     final text = t.widget<Text>(finished).data ?? '';
     expect(text.trim(), isNotEmpty, reason: '结算页没有结果文字');
     expect(text, contains('$hits'), reason: '结算页没有显示答对数');
@@ -58,7 +65,9 @@ void main() {
       if (s.key == '390') {
         await expectLater(
           find.byType(MaterialApp),
-          matchesGoldenFile('../goldens/ph_in_83_state_conveyor_settlement.png'),
+          matchesGoldenFile(
+            '../goldens/ph_in_83_state_conveyor_settlement.png',
+          ),
         );
       }
       await t.ensureVisible(find.text('再玩一组'));
@@ -120,9 +129,19 @@ void main() {
       await tapKey(t, 't3-submit');
       expect(find.byKey(const Key('t3-solved')), findsOneWidget);
       await tapKey(t, 't3-next');
-      expectSettlement(t, 't3', 1);
+      expect(t.takeException(), isNull);
+      expect(find.byKey(const Key('t3-settlement')), findsOneWidget);
+      expectSettlementShown();
       expect(got.length, 1);
-      await tapKey(t, 't3-again');
+      if (s.key == '390') {
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('../goldens/ph_in_83_gauge_settlement.png'),
+        );
+      }
+      await t.ensureVisible(find.text('再玩一组'));
+      await t.tap(find.text('再玩一组'));
+      await t.pump();
       expect(find.byKey(const Key('t3-submit')), findsOneWidget);
     });
   }

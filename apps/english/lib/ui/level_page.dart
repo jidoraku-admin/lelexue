@@ -19,6 +19,7 @@ import '../domain/unit.dart';
 import '../domain/grammar_note.dart';
 import '../domain/knowledge_points.dart';
 import '../domain/learn_content.dart';
+import '../domain/learned_summary.dart';
 import '../domain/immediate_feedback.dart';
 import 'error_explanation_card.dart';
 import '../data/speech_player.dart';
@@ -590,16 +591,16 @@ class _LevelPageState extends State<LevelPage> {
   Widget _result(BuildContext context) {
     final passed = run.passed;
     final isBoss = widget.level.isBoss;
+    final learnedNames =
+        learnedPointNames(run.firstAnswers, widget.knowledgePoints);
     final learned = <SettlementLearnedItem>[
-      for (final a in run.firstAnswers)
-        if (a.correct && a.question.explanation.isNotEmpty)
-          SettlementLearnedItem(
-            title: a.question.prompt,
-            explanation: a.question.explanation,
-          ),
+      for (final k in widget.knowledgePoints)
+        if (learnedNames.contains(k.name))
+          SettlementLearnedItem(title: k.name, explanation: k.pattern),
     ];
     final notes = <String>[
       if (_combo.showKnowledgeUsed) '你用上了新的知识',
+      if (learnedNames.isNotEmpty) '本次学会了：${learnedNames.join('、')}',
       if (passed && isBoss) '单元 Boss 通过！回到地图查看单元总结。',
       if (!passed && isBoss) '需要补救 ${run.missed.length} 个薄弱题，补救通过后再挑战 Boss。',
     ];
@@ -628,7 +629,9 @@ class _LevelPageState extends State<LevelPage> {
                     n,
                     key: n == '你用上了新的知识'
                         ? const ValueKey('knowledge-used')
-                        : null,
+                        : n.startsWith('本次学会了')
+                            ? const ValueKey('learned-summary')
+                            : null,
                     textAlign: TextAlign.center,
                   ),
                 ),

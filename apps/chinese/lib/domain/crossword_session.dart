@@ -65,6 +65,35 @@ class CrossCell {
 
 enum CrossOutcome { filled, bounced, ignored }
 
+/// 交叉填字线索（CH-142）：线索必须只对应 [words] 里的一个词。
+/// 课本解析只在「只提到本词、没提到词表里别的词」时才用（本词遮成「□」）；
+/// 否则（解析同时提到另一个词，如「汽笛」「风笛」共用一句）改用字数＋首字（＋末字）提示。
+String crosswordClue(
+  String w,
+  Map<String, String> explanations,
+  List<String> words,
+) {
+  final n = w.runes.length;
+  final e = explanations[w];
+  if (e != null && e.trim().isNotEmpty) {
+    var first = e.split(RegExp('[。！？]')).first.trim();
+    final mentionsOther = words.where((o) => o != w).any(first.contains);
+    if (first.isNotEmpty && first.contains(w) && !mentionsOther) {
+      first = first.replaceAll(w, '□' * n);
+      return first.runes.length > 28
+          ? '${String.fromCharCodes(first.runes.take(28))}…'
+          : first;
+    }
+  }
+  final cs = w.runes.map(String.fromCharCode).toList();
+  final sameHead = words.where((o) {
+    final oc = o.runes.map(String.fromCharCode).toList();
+    return o != w && oc.length == n && oc.first == cs.first;
+  });
+  final head = '$n 个字的词，第一个字是「${cs.first}」';
+  return sameHead.isEmpty ? head : '$head，最后一个字是「${cs.last}」';
+}
+
 class CrosswordSession {
   CrosswordSession(this.pair, this.onAnswer, {List<int>? order}) {
     final a = pair.across.runes.map(String.fromCharCode).toList();

@@ -5,6 +5,7 @@ import 'package:lelexue_english/domain/knowledge_points.dart';
 import 'package:lelexue_english/domain/progress.dart';
 import 'package:lelexue_english/domain/unit.dart';
 import 'package:lelexue_english/ui/level_page.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -68,7 +69,10 @@ void main() {
     expect(find.textContaining('再来一次'), findsOneWidget);
     await choose(t, 0);
     await next(t);
-    expect(find.text('这一局学到了什么'), findsOneWidget);
+    expect(find.text('本次学会了：打招呼'), findsOneWidget);
+    // EN-T-400：结算页有乐乐，并可点开看知识点讲解（用已有 pattern）。
+    expect(find.byType(Mascot), findsOneWidget);
+    expect(find.byType(SettlementLearnedList), findsOneWidget);
     await t.pump(const Duration(seconds: 1));
   });
 }

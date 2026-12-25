@@ -1507,7 +1507,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
           () => PairEliminatePage(
             mode: PairMode.pinyin,
             matchConfig: buildMatchConfig(d, _reporter(unit, 'match')),
-            groupSize: 6,
+            groupSize: 5,
             onExit: () => Navigator.of(context).maybePop(),
           ),
         ),
