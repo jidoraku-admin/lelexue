@@ -2,7 +2,9 @@ import '../feedback_entry.dart';
 import '../data/english_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/settlement_panel.dart';
 
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
 import '../domain/gate_round.dart';
@@ -125,18 +127,24 @@ class _GatePageState extends State<GatePage> {
     );
   }
 
-  Widget _result(GateRound r) => Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(r.gateOpen ? Icons.lock_open : Icons.lock, size: 64),
-        Text(
-          r.gateOpen
-              ? '门开了！通过 ${r.passedCount} / ${r.questions.length} 位守卫'
-              : '门还关着：通过 ${r.passedCount} / ${r.questions.length}，需要 ${r.passNeeded}',
-          key: const Key('gate-result'),
+  /// 统一结算页：乐乐、星级随通过守卫数、学到内容点开看句型讲解。
+  Widget _result(GateRound r) => EnglishSettlement(
+    key: const Key('gate-result'),
+    firstTryCorrect: r.passedCount,
+    total: r.questions.length,
+    learned: [
+      for (final q in r.questions)
+        SettlementLearnedItem(
+          title: q.stem,
+          explanation: q.explanation.isEmpty ? q.stem : q.explanation,
         ),
-      ],
-    ),
+    ],
+    replayLabel: '再闯一次',
+    onReplay: () => setState(() {
+      _round = GateRound(r.questions);
+      _verdict = null;
+      _cardSeed++;
+    }),
+    onBack: () => Navigator.of(context).maybePop(),
   );
 }

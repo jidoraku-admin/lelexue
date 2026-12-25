@@ -100,11 +100,11 @@ class _LabBenchPageState extends State<LabBenchPage> {
       );
     }
     if (_m.finished) {
+      // C-IN-81 ②：实验台做完进统一结算页，不再停在台面上。
       return LessonScaffold(
         subject: 'chemistry',
         title: q.title,
         report: ChemReportButton(targetId: q.title),
-        phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
           firstTryCorrect: _m.total - _missedSteps.length,
@@ -299,7 +299,10 @@ class LabBenchArtPainter extends CustomPainter {
       );
     }
     if (_has(['气泡', '气体', '收集'])) {
-      for (final o in [Offset(tx - 7, base * 0.4), Offset(tx + 6, base * 0.3)]) {
+      for (final o in [
+        Offset(tx - 7, base * 0.4),
+        Offset(tx + 6, base * 0.3),
+      ]) {
         canvas.drawCircle(o, 4, Paint()..color = const Color(0xFFFFFFFF));
         canvas.drawCircle(o, 4, line..strokeWidth = 1.5);
       }

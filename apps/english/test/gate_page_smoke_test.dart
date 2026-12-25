@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/ui/gate_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/settlement_panel.dart';
 
 /// EN-T-325：机关门冒烟——390、1280 宽能打开、不空白，
 /// 用测试题库答完能玩到结算页并显示结果。
@@ -47,7 +48,7 @@ void main() {
         await tester.pumpAndSettle();
       }
       expect(tester.takeException(), isNull);
-      expect(find.text('门开了！通过 3 / 3 位守卫'), findsOneWidget);
+      expect(find.byType(SettlementPanel), findsOneWidget);
     });
   }
 }
