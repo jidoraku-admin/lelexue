@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/ui/explain_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/explain/explain_all.dart';
 
 // EN-T-412：成片清单（docs/data/english-film-manifest.json）数据测试与待片兜底组件测试。
 void main() {
@@ -68,6 +69,52 @@ void main() {
     // ignore: avoid_print
     print('已接入 ${done.length} 课：$done；待片 ${pending.length} 课：$pending');
     expect(done.length + pending.length, 18);
+  });
+
+  test('应用内清单 film_manifest.json 与 docs/data 清单内容一致', () {
+    final asset = jsonDecode(
+      File('assets/data/pep/film_manifest.json').readAsStringSync(),
+    );
+    expect(asset, m);
+  });
+
+  test('换版本只改清单数据：已定稿出可播片（文件名带版本），待片无片', () {
+    final raw = (explain['lessons'] as List).first;
+    final base = ExplainLesson.tryFromJson(raw)!;
+    Map<String, dynamic> film(Map<String, dynamic> e) => {
+      'updated': '2026-12-25',
+      'lessons': [
+        {'lessonId': base.lessonId, 'explain': e},
+      ],
+    };
+    final done = applyFilmManifest(
+      base,
+      film({
+        'status': '已定稿',
+        'workId': 'w1',
+        'version': 2,
+        'fileName': 'u1a_v2.mp4',
+        'subtitleFile': 'u1a_v2.vtt',
+      }),
+    );
+    expect(done.playableClip?.videoPath, 'u1a_v2.mp4');
+    final v3 = applyFilmManifest(
+      base,
+      film({
+        'status': '已定稿',
+        'workId': 'w1',
+        'version': 3,
+        'fileName': 'u1a_v3.mp4',
+        'subtitleFile': 'u1a_v3.vtt',
+      }),
+    );
+    expect(v3.playableClip?.videoPath, 'u1a_v3.mp4');
+    final pending = applyFilmManifest(
+      base,
+      film({'status': '待片', 'fileName': null}),
+    );
+    expect(pending.playableClip, isNull);
+    expect(applyFilmManifest(base, null).lessonId, base.lessonId);
   });
 
   // 待片课：讲解页出文字兜底，不出播放入口。
