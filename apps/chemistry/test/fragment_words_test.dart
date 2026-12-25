@@ -31,6 +31,23 @@ void main() {
     }
   });
 
+  test('数据：元素符号不被拆成单个字母（Mg、Na、Cl、Al 为整块）', () {
+    for (final l in _levels()) {
+      for (final t in l.targets) {
+        expect(
+          t.answer.any((a) => RegExp(r'^[a-z]$').hasMatch(a)),
+          isFalse,
+          reason: '${l.id}/${t.id} 含被拆开的小写字母碎片',
+        );
+      }
+    }
+    final u = _levels().firstWhere((l) => l.id == 'fw-u04-k008');
+    final m = {for (final t in u.targets) t.id: t.text};
+    expect(m['mgo-u4k8'], 'MgO');
+    expect(m['nacl-u4k8'], 'NaCl');
+    expect(m['al2o3-u4k8'], 'Al₂O₃');
+  });
+
   test('判定：顺序须一致，未凑够不判', () {
     final t = _levels().first.targets.first; // H₂O₂
     expect(judgeFragments(t, ['H', '₂']), FragmentVerdict.incomplete);
@@ -55,6 +72,8 @@ void main() {
       ),
     );
     expect(find.byKey(const Key('fw-finger')), findsOneWidget);
+    // 碎片是小块，不是整宽竖条（重玩 12-25 第二批）。
+    expect(t.getSize(find.byKey(const Key('fw-frag-0'))).width, lessThan(150));
     expect(find.byKey(const Key('fw-glow')), findsOneWidget);
 
     Future<void> spell(List<String> seq) async {

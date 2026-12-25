@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_chemistry/content/experiment_models.dart';
 import 'package:lelexue_chemistry/slices/experiment/prediction_page.dart';
+import 'package:shared/widgets/widgets.dart';
 
 Map<String, dynamic> _pred({String safety = '先读提示', int answer = 1}) => {
   'id': 'p1',
@@ -96,6 +97,18 @@ void main() {
     expect(result, isFalse);
     expect(find.textContaining('再想想'), findsOneWidget);
     expect(find.text('原因'), findsOneWidget);
+    // 走到结算页：乐乐、星级、下一步。
+    await tester.tap(find.byKey(const Key('prediction-finish')));
+    await tester.pump();
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.byType(Mascot), findsOneWidget);
+    expect(find.byType(LxStars), findsOneWidget);
+    expect(find.text('下一步'), findsOneWidget);
+    // 决定 0094 补充：结算页 golden 图，证明乐乐、星级、下一步已渲染。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/prediction_settlement.png'),
+    );
   });
 
   testWidgets('无安全提示的实验直接进入预测', (tester) async {
