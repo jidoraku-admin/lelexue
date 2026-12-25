@@ -68,7 +68,7 @@ class PhenomenonBench extends StatelessWidget {
       duration: const Duration(milliseconds: 700),
       curve: Curves.easeInOut,
       builder: (_, t, _) => CustomPaint(
-        size: const Size(240, 160),
+        size: const Size(288, 192),
         painter: BenchPainter(a, b, t),
       ),
     );

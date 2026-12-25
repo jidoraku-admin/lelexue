@@ -62,7 +62,7 @@ class _U1SafetyPageState extends State<U1SafetyPage> {
     final result = _stage == _Stage.result;
     return LessonScaffold(
       subject: 'chemistry',
-      title: 'U1 实验安全讲解',
+      title: '实验安全讲解',
       report: ChemReportButton(targetId: 'U1 实验安全讲解'),
       phase: _stage == _Stage.slides ? 0 : 1,
       onClose: () => Navigator.of(context).maybePop(),

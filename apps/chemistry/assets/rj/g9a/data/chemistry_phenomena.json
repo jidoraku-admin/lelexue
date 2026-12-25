@@ -24,7 +24,7 @@
     "u2_x2_2_charcoal": [
       {"at": 0, "caption": "烧得发红的木炭放进盛满氧气的集气瓶。", "layers": ["集气瓶", "红热木炭"], "look": {"v": "bottle", "sol": "ember"}},
       {"at": 1, "caption": "木炭燃烧得更旺，发出白光。", "layers": ["集气瓶", "白光"], "look": {"v": "bottle", "sol": "ember", "glow": 1}},
-      {"at": 2, "caption": "倒入澄清石灰水并振荡，石灰水变浑浊。", "layers": ["集气瓶", "浑浊的石灰水"], "look": {"v": "bottle", "sol": "ember", "liq": "milky", "lv": 0.3}}
+      {"at": 2, "caption": "倒入澄清石灰水并振荡，石灰水变浑浊。", "layers": ["集气瓶", "浑浊的石灰水"], "look": {"v": "bottle", "sol": "ember", "liq": "milky", "lv": 0.45}}
     ],
     "u2_x2_2_iron": [
       {"at": 0, "caption": "系着火柴的细铁丝点燃后伸入氧气瓶（瓶底有少量水）。", "layers": ["集气瓶", "细铁丝", "瓶底的水"], "look": {"v": "bottle", "liq": "water", "lv": 0.12, "it": ["wire"]}},

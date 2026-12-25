@@ -153,7 +153,7 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
       children: [
         Container(
           key: const Key('phenomenon-art'),
-          height: 160,
+          height: 196,
           alignment: Alignment.center,
           child: f.look == null
               ? CustomPaint(
