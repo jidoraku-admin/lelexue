@@ -511,11 +511,10 @@
      "c-hu"
     ],
     "fallingIds": [
-     "t-zhao",
-     "t-yang",
-     "d-hu",
-     "d-du",
-     "d-re",
+     "t-0",
+     "t-1",
+     "t-2",
+     "t-3",
      "g1-t-0",
      "g1-t-1",
      "g1-t-2",
@@ -585,17 +584,12 @@
      "tr4",
      "tr6",
      "tr10",
-     "tr11",
      "tr12",
      "tr13",
      "tr14",
-     "tr15",
-     "tr16",
      "tr17",
      "tr18",
-     "tr19",
-     "tr20",
-     "tr21"
+     "tr20"
     ],
     "explainClipIds": [
      "ch.explain.u1-l1.A",
@@ -680,10 +674,13 @@
     ],
     "radicalIds": [
      "c-shi",
-     "c-jia"
+     "c-jia",
+     "c-u1-8f70",
+     "c-u1-8352"
     ],
     "fallingIds": [
-     "d-shi",
+     "d-1",
+     "d-3",
      "g2-t-0",
      "g2-t-1",
      "g2-t-2",
@@ -731,11 +728,8 @@
      "tr8",
      "tr22",
      "tr23",
-     "tr24",
      "tr25",
      "tr26",
-     "tr27",
-     "tr28",
      "tr29",
      "tr30",
      "tr31",
@@ -793,10 +787,13 @@
     ],
     "radicalIds": [
      "c-ai",
-     "c-song"
+     "c-song",
+     "c-u1-4f8b",
+     "c-u1-7cca"
     ],
     "fallingIds": [
-     "t-ai",
+     "d-0",
+     "d-2",
      "g3-t-0",
      "g3-t-1",
      "g3-t-2",
@@ -877,10 +874,15 @@
     ],
     "radicalIds": [
      "c-start-tiao",
-     "c-feng"
+     "c-feng",
+     "c-u2-5ead",
+     "c-u2-672a"
     ],
     "fallingIds": [
-     "t-tiao",
+     "t-0",
+     "t-1",
+     "t-2",
+     "t-3",
      "g4-t-0",
      "g4-t-1",
      "g4-t-2",
@@ -997,9 +999,15 @@
     ],
     "radicalIds": [
      "c-zong",
-     "c-zhu"
+     "c-zhu",
+     "c-u2-7c98",
+     "c-u2-5370"
     ],
     "fallingIds": [
+     "d-0",
+     "d-1",
+     "d-2",
+     "d-3",
      "g5-t-0",
      "g5-t-1",
      "g5-t-2",
@@ -1070,10 +1078,8 @@
     "transferIds": [
      "tr5",
      "tr8",
-     "tr16",
      "tr17",
      "tr18",
-     "tr19",
      "tr27",
      "tr28",
      "tr37",
@@ -1171,13 +1177,10 @@
     "radicalIds": [
      "c-mei",
      "c-yue",
-     "c-you"
+     "c-you",
+     "c-u2-5319"
     ],
     "fallingIds": [
-     "t-ji",
-     "d-mei",
-     "d-yue",
-     "d-you",
      "g6-t-0",
      "g6-t-1",
      "g6-t-2",
@@ -1228,10 +1231,7 @@
     "transferIds": [
      "tr1",
      "tr2",
-     "tr20",
-     "tr21",
      "tr22",
-     "tr23",
      "tr24",
      "tr25",
      "tr29",
@@ -1290,12 +1290,10 @@
     "radicalIds": [
      "c-dou",
      "c-zhen",
-     "c-yin"
+     "c-yin",
+     "c-u2-97f5"
     ],
     "fallingIds": [
-     "t-dou",
-     "t-zhen",
-     "d-yin",
      "g7-t-0",
      "g7-t-1",
      "g7-t-2",
@@ -1403,9 +1401,15 @@
     ],
     "radicalIds": [
      "c-miao",
-     "c-feng"
+     "c-feng",
+     "c-u3-772f",
+     "c-u3-54e6"
     ],
     "fallingIds": [
+     "t-0",
+     "t-1",
+     "t-2",
+     "t-3",
      "g8-t-0",
      "g8-t-1",
      "g8-t-2",
@@ -1474,7 +1478,6 @@
      "tr3",
      "tr7",
      "tr8",
-     "tr9",
      "tr10",
      "tr11",
      "tr12",
@@ -1491,10 +1494,8 @@
      "tr23",
      "tr24",
      "tr25",
-     "tr26",
      "tr27",
      "tr28",
-     "tr29",
      "tr30",
      "tr31",
      "tr32",
@@ -1572,12 +1573,14 @@
     "radicalIds": [
      "c-start-chi",
      "c-kuo",
-     "c-tao2"
+     "c-tao2",
+     "c-u3-9002"
     ],
     "fallingIds": [
-     "t-tan",
-     "d-kuo",
-     "d-tao",
+     "d-0",
+     "d-1",
+     "d-2",
+     "d-3",
      "g9-t-0",
      "g9-t-1",
      "g9-t-2",
@@ -1689,11 +1692,6 @@
      "c-mo"
     ],
     "fallingIds": [
-     "t-tao",
-     "t-fang",
-     "t-ji",
-     "d-wang",
-     "d-mo",
      "g10-t-0",
      "g10-t-1",
      "g10-t-2",
@@ -1728,9 +1726,6 @@
      "sfx44",
      "sfx45",
      "sfx46"
-    ],
-    "transferIds": [
-     "tr6"
     ],
     "explainClipIds": [
      "ch.explain.u3-l10.A",
@@ -1851,8 +1846,10 @@
      "cz11-葫"
     ],
     "radicalIds": [
-     "c-jue",
-     "c-shou"
+     "c-u4-666e",
+     "c-u4-77e9",
+     "c-u4-4e2b",
+     "c-u4-5bab"
     ],
     "fallingIds": [
      "d-jue",
@@ -1915,7 +1912,6 @@
     "transferIds": [
      "tr4",
      "tr6",
-     "tr7",
      "tr8",
      "tr9",
      "tr10",
@@ -1988,7 +1984,7 @@
    },
    "product": {
     "learnLessonId": "u4-l12",
-    "charCards": "睛咬咽嚼旅胃齿骨尾另及卷救命管刚申介绍宗旨占乏碌答应",
+    "charCards": "睛咬咽吞嚼旅胃齿骨尾另及卷救命管刚申介绍宗旨占乏碌答应",
     "dictationWriteChars": "旅另睛及卷救命尾齿胃管刚咬申介绍宗旨占乏",
     "matchIds": [
      "gu",
@@ -2001,9 +1997,13 @@
      "cz12-咽"
     ],
     "radicalIds": [
-     "c-start-yan",
-     "c-ge",
-     "c-yao"
+     "c-u4-54bd",
+     "c-u4-56bc",
+     "c-u4-54ac",
+     "c-u4-541e",
+     "c-u4-53fc",
+     "c-u4-5543",
+     "c-u4-542b"
     ],
     "fallingIds": [
      "t-ge",
@@ -2072,16 +2072,13 @@
     ],
     "transferIds": [
      "tr3",
-     "tr5",
      "tr15",
      "tr16",
      "tr17",
      "tr18",
-     "tr19",
      "tr20",
      "tr21",
      "tr22",
-     "tr23",
      "tr24",
      "tr25",
      "tr26",
@@ -2164,8 +2161,10 @@
      "cz13-乏"
     ],
     "radicalIds": [
-     "c-you",
-     "c-zha"
+     "c-u4-5ba3",
+     "c-u4-6050",
+     "c-u4-8bf1",
+     "c-u4-6bc5"
     ],
     "fallingIds": [
      "d-you",
@@ -2302,10 +2301,10 @@
      "c-cang"
     ],
     "fallingIds": [
-     "t-da",
-     "t-pi",
-     "t-yao",
-     "d-cang",
+     "t-0",
+     "t-1",
+     "t-2",
+     "t-3",
      "g14-t-0",
      "g14-t-1",
      "g14-t-2",
@@ -2431,13 +2430,15 @@
     ],
     "radicalIds": [
      "c-diao",
-     "c-pu"
+     "c-pu",
+     "c-u5-82f1",
+     "c-u5-800d"
     ],
     "fallingIds": [
-     "t-long",
-     "d-diao",
-     "d-pu",
-     "d-lian",
+     "d-0",
+     "d-1",
+     "d-2",
+     "d-3",
      "g15-t-0",
      "g15-t-1",
      "g15-t-2",
@@ -2582,11 +2583,15 @@
     ],
     "radicalIds": [
      "c-qi",
-     "c-lan"
+     "c-lan",
+     "c-u6-9976",
+     "c-u6-4f18"
     ],
     "fallingIds": [
-     "t-dan",
-     "d-qi",
+     "t-0",
+     "t-1",
+     "t-2",
+     "t-3",
      "g16-t-0",
      "g16-t-1",
      "g16-t-2",
@@ -2742,10 +2747,10 @@
      "c-cai"
     ],
     "fallingIds": [
-     "t-bin",
-     "t-tan",
-     "t-yu",
-     "d-fan",
+     "d-0",
+     "d-1",
+     "d-2",
+     "d-3",
      "g17-t-0",
      "g17-t-1",
      "g17-t-2",
@@ -2900,12 +2905,11 @@
     ],
     "radicalIds": [
      "c-jin",
-     "c-mian"
+     "c-mian",
+     "c-u6-5174",
+     "c-u6-878d"
     ],
     "fallingIds": [
-     "t-jin",
-     "d-mian",
-     "d-shao",
      "g18-t-0",
      "g18-t-1",
      "g18-t-2",
@@ -3028,10 +3032,11 @@
     ],
     "radicalIds": [
      "c-ao",
-     "c-ban"
+     "c-ban",
+     "c-u6-8d38",
+     "c-u6-6127"
     ],
     "fallingIds": [
-     "t-ao",
      "g19-t-0",
      "g19-t-1",
      "g19-t-2",
@@ -3108,11 +3113,15 @@
     ],
     "radicalIds": [
      "c-tai",
-     "c-mo"
+     "c-mo",
+     "c-u7-8fd4",
+     "c-u7-4ea6"
     ],
     "fallingIds": [
-     "d-tai",
-     "d-mo",
+     "t-0",
+     "t-1",
+     "t-2",
+     "t-3",
      "g20-t-0",
      "g20-t-1",
      "g20-t-2",
@@ -3128,7 +3137,6 @@
      "sf3",
      "sf4",
      "sfx1",
-     "sfx2",
      "sfx3",
      "sfx4",
      "sfx5"
@@ -3244,10 +3252,17 @@
      "c-tang"
     ],
     "fallingIds": [
-     "t-ne",
-     "t-nan",
-     "t-ming",
-     "d-tang"
+     "d-0",
+     "d-1",
+     "d-2",
+     "g21-t-0",
+     "g21-t-1",
+     "g21-t-2",
+     "g21-t-3",
+     "g21-d-0",
+     "g21-d-1",
+     "g21-d-2",
+     "g21-d-3"
     ],
     "sentenceFillIds": [
      "sf5",
@@ -3407,11 +3422,17 @@
      "cz22-秘"
     ],
     "radicalIds": [
-     "c-luo",
-     "c-xia"
+     "c-u7-867e",
+     "c-u7-87ba",
+     "c-u7-8783",
+     "c-u7-87f9",
+     "c-u7-9ca4",
+     "c-u7-9cab",
+     "c-u7-9ca8",
+     "c-luo"
     ],
     "fallingIds": [
-     "d-luo",
+     "d-3",
      "g22-t-0",
      "g22-t-1",
      "g22-t-2",
@@ -3505,7 +3526,6 @@
      "tr41",
      "tr42",
      "tr43",
-     "tr44",
      "tr45",
      "tr46",
      "tr47"
@@ -3601,10 +3621,14 @@
     ],
     "radicalIds": [
      "c-start-chi",
-     "c-jie"
+     "c-jie",
+     "c-u8-53f8",
+     "c-u8-5f03"
     ],
     "fallingIds": [
-     "t-chi",
+     "t-0",
+     "t-1",
+     "t-2",
      "g23-t-0",
      "g23-t-1",
      "g23-t-2",
@@ -3712,11 +3736,13 @@
     ],
     "radicalIds": [
      "c-shou",
-     "c-zhou"
+     "c-zhou",
+     "c-u8-88d5",
+     "c-u8-5dee"
     ],
     "fallingIds": [
-     "t-shou",
-     "d-zhou",
+     "d-0",
+     "d-3",
      "g24-t-0",
      "g24-t-1",
      "g24-t-2",
@@ -3878,6 +3904,10 @@
      "cz25-夺"
     ],
     "radicalIds": [
+     "c-u8-7741",
+     "c-u8-7728",
+     "c-u8-77aa",
+     "c-u8-7785",
      "c-shang",
      "c-pan"
     ],
@@ -3903,7 +3933,6 @@
      "sfx22",
      "sfx23",
      "sfx24",
-     "sfx25",
      "sfx40",
      "sfx41",
      "sfx42",
@@ -4032,13 +4061,12 @@
     "radicalIds": [
      "c-kang",
      "c-zhan",
-     "c-zao"
+     "c-zao",
+     "c-u8-74f7"
     ],
     "fallingIds": [
-     "t-kang",
-     "d-zhan",
-     "d-zao",
-     "d-guo",
+     "d-1",
+     "d-2",
      "g26-t-0",
      "g26-t-1",
      "g26-t-2",
