@@ -30,6 +30,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    final more = find.byKey(const ValueKey<String>('more-1'));
+    await tester.ensureVisible(more);
+    await tester.tap(more);
+    await tester.pumpAndSettle();
     final btn = find.byKey(const ValueKey<String>('play-1-word_drag'));
     await tester.scrollUntilVisible(btn, 200);
     expect(btn, findsOneWidget);

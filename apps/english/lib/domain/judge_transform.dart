@@ -16,6 +16,8 @@ const _wrong = ChooseJudgement(JudgeVerdict.wrong, 0);
 String _norm(String s) => s
     .trim()
     .toLowerCase()
+    .replaceAll(RegExp(r'[\u2018\u2019\u02BC]'), "'")
+    .replaceAll(RegExp(r'[,，]'), ' ')
     .replaceAll(RegExp(r'\s+'), ' ')
     .replaceAll(RegExp(r'\s*[.!?。！？]+$'), '');
 

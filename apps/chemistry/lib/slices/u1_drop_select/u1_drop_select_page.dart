@@ -18,7 +18,7 @@ class U1DropSelectPage extends StatefulWidget {
     super.key,
     required this.scoring,
     required this.questions,
-    this.title = 'U1 下落选择 物理变化与化学变化',
+    this.title = '下落选择：物理变化与化学变化',
     this.fallSeconds = 12,
     this.maxLives = 3,
   });

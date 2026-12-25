@@ -98,7 +98,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Mike: Is that your aunt?\nChen Jie: No, it's my mum.\n那个人是 Sarah 的什么人？"
+    "text": "Mike: Is that your aunt?\nSarah: No, it's my mum.\n那个人是 Sarah 的什么人？"
    },
    "options": [
     {
@@ -182,7 +182,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Sarah: I have a big family.\nChen Jie: I have a grandpa and a grandma.\n这段话在说什么？"
+    "text": "Sarah: I have a big family.\nSarah: I have a grandpa and a grandma.\n这段话在说什么？"
    },
    "options": [
     {
