@@ -7,6 +7,8 @@ import 'package:lelexue_physics/templates/t4_curve/state_conveyor_page.dart';
 import 'package:lelexue_physics/templates/template_common.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../support/settlement_expect.dart';
+
 // PH-IN-41：重做游戏页结算页冒烟（第二批：状态传送带、摄影棚、读数台）。
 // 390 与 1280 宽下玩到「一组结束」，结算页要有结果文字和再来一组按钮。
 void main() {
@@ -49,9 +51,19 @@ void main() {
       await tapKey(t, 'state-heat');
       expect(find.byKey(const Key('state-solved')), findsOneWidget);
       await tapKey(t, 'state-next');
-      expectSettlement(t, 'state', 1);
+      expect(t.takeException(), isNull);
+      expect(find.byKey(const Key('state-settlement')), findsOneWidget);
+      expectSettlementShown();
       expect(got.length, 1);
-      await tapKey(t, 'state-again');
+      if (s.key == '390') {
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('../goldens/ph_in_83_state_conveyor_settlement.png'),
+        );
+      }
+      await t.ensureVisible(find.text('再玩一组'));
+      await t.tap(find.text('再玩一组'));
+      await t.pump();
       expect(find.byKey(const Key('state-heat')), findsOneWidget);
     });
 
