@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/ui/game_hub_page.dart';
 import 'package:lelexue_english/ui/gate_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/settlement_panel.dart';
 
 String _bank() => jsonEncode({
   'questions': [
@@ -70,7 +71,7 @@ void main() {
     expect(find.text('守卫 3 / 3'), findsOneWidget);
     await answer('ok3');
     expect(find.byKey(const Key('gate-result')), findsOneWidget);
-    expect(find.textContaining('门开了'), findsOneWidget); // 2/3 达标
+    expect(find.byType(SettlementPanel), findsOneWidget); // 2/3 达标，统一结算页
   });
 
   testWidgets('没有句型题库的单元显示暂无', (tester) async {
