@@ -60,10 +60,10 @@ String pointMatchLabel(TextbookPointGroup g) {
   ].join('');
   // 字与拼音、字与词连线：前面放字，按钮被截断时各项仍不同，也不会被「第N课生字」挤掉。
   if (chars.isNotEmpty) {
-    final kind = isWordLinkGroup(g) ? '字与词连线' : '字与拼音连线';
-    return '连线 $chars · $kind';
+    final kind = isWordLinkGroup(g) ? '字与词' : '字与拼音';
+    return '配对消除 $chars · $kind';
   }
-  return '${g.page} 连线：${g.point}';
+  return '${g.page} 配对消除：${g.point}';
 }
 
 /// 字音类的组（template 为 pinyin-match），可按单元筛选。
