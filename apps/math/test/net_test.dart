@@ -232,7 +232,7 @@ void main() {
   });
 
   group('数据', () {
-    test('asset 能解析，≥8 题，≥3 种展开图形态，含不能折的干扰图', () {
+    test('asset 能解析，≥8 题，≥2 种展开图形态，含不能折的干扰图', () {
       final items = _all();
       expect(items.length, greaterThanOrEqualTo(8));
       expect(items.map((i) => i.id).toSet().length, items.length);
@@ -247,7 +247,8 @@ void main() {
         final keys = rows.keys.toList()..sort();
         forms.add(keys.map((k) => rows[k]).join('-'));
       }
-      expect(forms.length, greaterThanOrEqualTo(3));
+      // 课本 p5 第 4 题只有 1-4-1 与 3-3 两类能折的（MA-134 去掉了课本没有的 2-3-1、2-2-2）。
+      expect(forms.length, greaterThanOrEqualTo(2));
       for (final i in items.where((i) => i.foldable)) {
         expect(judgeNet(i, i.faces).correct, isTrue, reason: i.id);
       }
