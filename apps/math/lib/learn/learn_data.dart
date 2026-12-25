@@ -1,5 +1,6 @@
 // 学习关数据（MA-46-b，按 MA-RV-79 定稿第 2 节）：解析 assets/pep/g3a/learn/unitNN.json。
 import 'dart:convert';
+
 import 'package:shared/question/choice_shuffle.dart';
 
 class LearnCheck {
@@ -23,6 +24,7 @@ class LearnScreen {
     this.demoSteps = const [],
     this.check,
     this.keyPoints = const [],
+    this.visual,
   });
   final String type; // scene|demo|method|check|keypoints
   final String text;
@@ -32,6 +34,9 @@ class LearnScreen {
   final List<String> demoSteps;
   final LearnCheck? check;
   final List<String> keyPoints;
+
+  /// 本屏配图或可拖演示编号（MA-130）；见 learn_visual.dart。
+  final String? visual;
 }
 
 class LearnLesson {
@@ -97,6 +102,7 @@ Map<String, LearnLesson> parseLearnUnit(String raw) {
             type: s['type'] as String,
             text: s['text'] as String,
             demoKind: s['demoKind'] as String?,
+            visual: s['visual'] as String?,
             demoSteps: [
               for (final k in (s['demoSteps'] as List? ?? const [])) '$k',
             ],
