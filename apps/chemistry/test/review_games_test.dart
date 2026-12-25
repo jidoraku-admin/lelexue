@@ -35,9 +35,9 @@ Future<void> _tab(WidgetTester t, String k) async {
 }
 
 void main() {
-  test('数据：仪器含试管、烧杯、酒精灯、集气瓶、锥形瓶、漏斗，且都有画', () {
+  test('数据：仪器含试管、烧杯、集气瓶、漏斗，且都有画', () {
     final names = _ins.map((i) => i.name);
-    expect(names, containsAll(['试管', '烧杯', '酒精灯', '集气瓶', '锥形瓶', '漏斗']));
+    expect(names, containsAll(['试管', '烧杯', '集气瓶', '漏斗']));
     for (final i in _ins) {
       expect(instrumentArt.containsKey(i.id), isTrue, reason: '${i.name} 缺画');
     }

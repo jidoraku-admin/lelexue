@@ -895,6 +895,18 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       d.spots.any((e) => lessonOfPlay(n, e.id) == null) ||
       d.dials.any((e) => lessonOfPlay(n, e.id) == null);
 
+  /// 第四～七单元（C-IN-111～113）：某一星级的三选一，其知识点在该星级都已有操作式玩法
+  /// （倒水分类、碎片拼词、三合一）时不再出三选一入口，题目仍留在题库里。
+  bool _coveredByPlay(int unit, List<Question> qs, int level) {
+    if (unit < 4 || qs.isEmpty) return false;
+    return qs.every((q) {
+      final kp = q.knowledgePointId;
+      return _pours.any((p) => p.knowledgePointId == kp && p.level == level) ||
+          _fragments.any((f) => f.knowledgePointId == kp && f.level == level) ||
+          _triples.any((t) => t.knowledgePointId == kp && t.level == level);
+    });
+  }
+
   /// 一节课：标题与星级，下面列出该课的掌握步骤按钮（题组按课筛选）。
   List<Widget> _lessonSection(
     BuildContext context,
@@ -980,7 +992,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       for (final entry in unit.questionSets) {
         final qs = mine(questions.of(entry.set));
         if (qs.isEmpty || ChemistryUnitGate.levelOf(qs) != level) continue;
-        if (level == 1 && level1Covered(qs)) continue;
+        if ((n < 4 && level == 1 && level1Covered(qs)) ||
+            _coveredByPlay(n, qs, level)) {
+          continue;
+        }
         if (gate.blockers(n, qs).isNotEmpty) {
           buttons.add(
             _lockedButton(
@@ -1024,6 +1039,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               .expand((l) => l)
               .where((q) => q.level == 2 && q.knowledgePointId == pointId)
               .toList();
+          if (_coveredByPlay(n, qs, 2)) continue;
           if (gate.blockers(n, qs).isNotEmpty) {
             buttons.add(_lockedButton(stepLabel(2, item.title), 1, level: 2));
             continue;
@@ -1051,7 +1067,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     for (final level in [1, 2, 3]) {
       final step = extra.where((q) => q.level == level).toList();
       if (step.isEmpty) continue;
-      if (level == 1 && level1Covered(step)) continue;
+      if ((n < 4 && level == 1 && level1Covered(step)) ||
+          _coveredByPlay(n, step, level)) {
+        continue;
+      }
       final label = stepLabel(level, lessonShortName(lesson));
       if (!gate.unlockAll &&
           lessonStepLocked(level, step, lessonPool, _scoring)) {
@@ -1108,7 +1127,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       for (final e in play.spots.where((e) => inLesson(e.id))) {
         buttons.add(
           _button(
-            experimentLabel('查错：${e.id}'),
+            experimentLabel('查错：${e.title ?? '找出装置里的错误'}'),
             () => SpotErrorPage(experiment: e),
             key: Key('chem-lesson-${lesson.id}-spot-${e.id}'),
           ),

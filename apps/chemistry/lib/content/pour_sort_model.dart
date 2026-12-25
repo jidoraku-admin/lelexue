@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart' show AssetBundle;
 
 import 'chemistry_edition.dart';
@@ -8,6 +7,10 @@ import 'chemistry_edition.dart';
 /// C-IN-82 倒水分类的数据与判定（纯 Dart）。一类一瓶，倒错瓶时瓶里变浑并说明原因。
 String get pourSortAssetPath =>
     chemistryAssetPath('data/chemistry_pour_sort.json');
+
+/// 第四～七单元补充关卡（C-IN-111～113）：与主文件同格式，缺失时忽略。
+String get pourSortExtraAssetPath =>
+    chemistryAssetPath('data/chemistry_pour_sort_u4_7.json');
 
 class PourBottle {
   const PourBottle({required this.id, required this.name});
@@ -139,22 +142,20 @@ String _str(Map m, String k) {
   return v;
 }
 
-/// 各单元追加的倒水分类数据（文件缺失时忽略），避免多人同改一个文件。
-const _pourSortExtraFiles = [
-  'data/chemistry_pour_sort_u1_3.json',
-  'data/chemistry_pour_sort_u4_7.json',
-];
-
 Future<List<PourLevel>> loadPourLevels(AssetBundle bundle) async {
-  final out = parsePourLevels(await bundle.loadString(pourSortAssetPath));
-  for (final f in _pourSortExtraFiles) {
+  final main = parsePourLevels(await bundle.loadString(pourSortAssetPath));
+  final ids = {for (final l in main) l.id};
+  final out = [...main];
+  // 各单元追加文件，缺失或损坏时忽略；按 id 去重。
+  for (final path in [
+    chemistryAssetPath('data/chemistry_pour_sort_u1_3.json'),
+    pourSortExtraAssetPath,
+  ]) {
     try {
-      out.addAll(
-        parsePourLevels(await bundle.loadString(chemistryAssetPath(f))),
-      );
-    } on FlutterError {
-      // 该文件还没有，跳过。
-    }
+      for (final l in parsePourLevels(await bundle.loadString(path))) {
+        if (ids.add(l.id)) out.add(l);
+      }
+    } catch (_) {}
   }
   return out;
 }

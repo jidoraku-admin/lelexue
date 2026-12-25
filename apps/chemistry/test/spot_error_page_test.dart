@@ -32,6 +32,7 @@ Future<void> _tapSpot(WidgetTester t, String id) async {
 }
 
 void main() {
+  spotFigureTests();
   test('数据：至少一个错误处、id 唯一、带 rect', () {
     final e = _real();
     expect(e.errorCount, greaterThan(0));
@@ -97,8 +98,13 @@ void main() {
     await tester.pumpWidget(_app(e));
     await tester.tap(find.text('我读完了'));
     await tester.pump();
-    expect(find.byKey(const Key('spot-figure')), findsOneWidget);
-    expect(SpotFigurePainter.dedicated, contains(e.id));
+    // 有 SVG 装置图的题走 SVG（e.figure），没有的按热点画示意图。
+    expect(
+      e.figure != null
+          ? find.bySemanticsLabel('装置图')
+          : find.byKey(const Key('spot-figure')),
+      findsOneWidget,
+    );
     final stage = tester.getRect(find.byKey(const Key('spot-stage')));
     expect(stage.width, closeTo(stage.height, 0.5));
     for (final h in e.hotspots) {
@@ -193,5 +199,33 @@ void main() {
     expect(find.byKey(const Key('spot-list')), findsOneWidget);
     await _tapSpot(tester, 'a');
     expect(fin, isTrue);
+  });
+}
+
+void spotFigureTests() {
+  test('第四单元查错有装置图和入口名称，不露内部编号', () {
+    final e = _real();
+    expect(e.figure, isNotNull);
+    expect(File('assets/rj/g9a/${e.figure}').existsSync(), isTrue);
+    expect(e.title, '过滤装置');
+  });
+
+  testWidgets('有装置图：点错一次结算少算一处，说明与星级一致', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    await tester.pumpWidget(_app(_real()));
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
+    expect(find.textContaining('点错一次，结算时少算一处'), findsOneWidget);
+    expect(find.bySemanticsLabel('装置图'), findsOneWidget);
+    await _tapSpot(tester, 'paper'); // 没错处：算一次点错
+    for (final id in ['level', 'rod', 'beaker']) {
+      await _tapSpot(tester, id);
+    }
+    expect(find.byKey(const Key('spot-done')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('spot-finish')));
+    await tester.tap(find.byKey(const Key('spot-finish')));
+    await tester.pump();
+    expect(find.textContaining('一次答对 2 /'), findsOneWidget);
+    await tester.binding.setSurfaceSize(null);
   });
 }

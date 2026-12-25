@@ -47,6 +47,7 @@ class _PourSortPageState extends State<PourSortPage> {
           correct: r.ok,
           answeredAt: DateTime.now().toUtc(),
           questionId: item.id,
+          newContext: widget.level.level == 3,
         );
       }
       _selected = null;
