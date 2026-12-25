@@ -89,6 +89,9 @@ void main() {
         for (final g in pinyinGroups(groups, unit: u)) pointMatchLabel(g),
       ];
       expect(labels.toSet().length, labels.length, reason: '第 $u 单元标题重复');
+      // CH-143：按钮窄时会截断，前 8 个字就要能区分。
+      final heads = [for (final l in labels) l.characters.take(8).toString()];
+      expect(heads.toSet().length, heads.length, reason: '第 $u 单元标题前 8 字重复');
     }
   });
 
