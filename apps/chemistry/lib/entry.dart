@@ -68,6 +68,7 @@ import 'slices/experiment/fix_setup_page.dart';
 import 'slices/experiment/spot_error_page.dart';
 import 'slices/experiment/variable_dial_page.dart';
 import 'slices/particle/particle_bench_page.dart';
+import 'slices/particle/particle_run_page.dart';
 import 'content/particle_bench_model.dart';
 import 'slices/basket/basket_page.dart';
 import 'slices/f01_build/build_page.dart';
@@ -1185,20 +1186,43 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           ),
         );
       }
-      for (final t in play.particles.where(
-        (t) => isStray
-            ? !chemistryLessons.any(
-                (l) => l.unit == n && l.ownsPoint(t.knowledgePointId),
-              )
-            : lesson.ownsPoint(t.knowledgePointId),
-      )) {
-        buttons.add(
-          _button(
-            experimentLabel(t.title),
-            () => ParticleBenchPage(scoring: _scoring, task: t),
-            key: Key('chem-lesson-${lesson.id}-particle-${t.id}'),
-          ),
-        );
+      final lessonParticles = [
+        for (final t in play.particles)
+          if (isStray
+              ? !chemistryLessons.any(
+                  (l) => l.unit == n && l.ownsPoint(t.knowledgePointId),
+                )
+              : lesson.ownsPoint(t.knowledgePointId))
+            t,
+      ];
+      // 同一类规则（搭化学式、配平、比例）有两道以上时合成一个入口连续出题。
+      final byKind = <String, List<ParticleTask>>{};
+      for (final t in lessonParticles) {
+        (byKind[t.rules.first.type] ??= []).add(t);
+      }
+      for (final group in byKind.values) {
+        if (group.length == 1) {
+          final t = group.first;
+          buttons.add(
+            _button(
+              experimentLabel(t.title),
+              () => ParticleBenchPage(scoring: _scoring, task: t),
+              key: Key('chem-lesson-${lesson.id}-particle-${t.id}'),
+            ),
+          );
+        } else {
+          buttons.add(
+            _button(
+              experimentLabel(
+                '${group.first.title.split('：').first}（连做 ${group.length} 题）',
+              ),
+              () => ParticleRunPage(scoring: _scoring, tasks: group),
+              key: Key(
+                'chem-lesson-${lesson.id}-particle-run-${group.first.id}',
+              ),
+            ),
+          );
+        }
       }
       for (final q in play.builds.where((q) => inLesson(_playKey(q.title)))) {
         final run = play.runs[buildRunKey(q)];

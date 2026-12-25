@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 // 第四章「光的折射」观测关整关流程（PH-405）：先预测偏折方向，再拖拽拼光路，结算 2★。
 import 'core/common_texts.dart';
 import 'core/catalog.dart';
@@ -168,6 +169,20 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
         padding: const EdgeInsets.all(16),
         children: [
           Text(p.q),
+          // 示意图：分界面、法线、入射光线先画好；选了答案后才画折射光线，不替学生答出预测。
+          SizedBox(
+            height: 150,
+            width: double.infinity,
+            child: CustomPaint(
+              key: const Key('refr-figure'),
+              painter: RefractionFigurePainter(
+                from: p.from,
+                to: p.to,
+                bend: _picked == null ? null : d.bendFor(p.from, p.to),
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ),
+          ),
           for (final (i, o) in p.options.indexed)
             LxButton.secondary(
               key: Key('refr-opt-$i'),
@@ -284,4 +299,85 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
       ),
     );
   }
+}
+
+/// 折射示意图：上面是光射出的介质，下面是光射入的介质；虚线是法线。
+/// [bend] 为空时只画入射光线；给出后画折射光线（向法线偏折角小，远离法线偏折角大）。
+class RefractionFigurePainter extends CustomPainter {
+  RefractionFigurePainter({
+    required this.from,
+    required this.to,
+    required this.bend,
+    required this.color,
+  });
+
+  final String from;
+  final String to;
+  final String? bend;
+  final Color color;
+
+  void _label(Canvas c, String s, Offset at) {
+    final tp = TextPainter(
+      text: TextSpan(
+        text: s,
+        style: TextStyle(
+          fontFamily: LxTheme.fontFamily,
+          color: const Color(0xFF455A64),
+          fontSize: 13,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(c, at);
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final o = Offset(size.width / 2, size.height / 2);
+    canvas.drawRect(
+      Rect.fromLTRB(0, o.dy, size.width, size.height),
+      Paint()..color = const Color(0xFFD6ECFA),
+    );
+    canvas.drawLine(
+      Offset(0, o.dy),
+      Offset(size.width, o.dy),
+      Paint()
+        ..color = const Color(0xFF607D8B)
+        ..strokeWidth = 2,
+    );
+    final dash = Paint()
+      ..color = const Color(0xFF666666)
+      ..strokeWidth = 1;
+    for (var y = 6.0; y < size.height - 6; y += 10) {
+      canvas.drawLine(Offset(o.dx, y), Offset(o.dx, y + 5), dash);
+    }
+    _label(canvas, from, const Offset(8, 6));
+    _label(canvas, to, Offset(8, o.dy + 6));
+    _label(canvas, '法线', Offset(o.dx + 4, 2));
+    final len = size.height / 2 - 10;
+    Offset ray(double deg, int sign, int vert) {
+      final r = deg * math.pi / 180;
+      return Offset(
+        o.dx + sign * len * math.sin(r),
+        o.dy + vert * len * math.cos(r),
+      );
+    }
+
+    final p = Paint()
+      ..color = color
+      ..strokeWidth = 3;
+    canvas.drawLine(ray(50, -1, -1), o, p);
+    if (bend != null) {
+      final deg = switch (bend) {
+        'toward' => 32.0,
+        'away' => 70.0,
+        _ => 50.0,
+      };
+      canvas.drawLine(o, ray(deg, 1, 1), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(RefractionFigurePainter old) =>
+      old.from != from || old.to != to || old.bend != bend;
 }

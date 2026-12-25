@@ -147,36 +147,42 @@
       "items": [
         {
           "id": "i1",
+          "illustration": "lab:tube",
           "label": "试管",
           "basketId": "react",
           "reason": "少量试剂的反应容器，常温或加热都能用。"
         },
         {
           "id": "i2",
+          "illustration": "lab:beaker",
           "label": "烧杯",
           "basketId": "react",
           "reason": "配制溶液和较大量试剂的反应容器。"
         },
         {
           "id": "i3",
+          "illustration": "lab:cylinder",
           "label": "量筒",
           "basketId": "measure",
           "reason": "只用来量度液体体积，不能加热，也不能当反应容器。"
         },
         {
           "id": "i4",
+          "illustration": "lab:dropperBottle",
           "label": "滴瓶",
           "basketId": "measure",
           "reason": "储存少量液体试剂，用配套滴管取用。"
         },
         {
           "id": "i5",
+          "illustration": "lab:stand",
           "label": "铁架台",
           "basketId": "hold",
           "reason": "固定和支持各种仪器，用于过滤、加热等操作。"
         },
         {
           "id": "i6",
+          "illustration": "lab:gasJar",
           "label": "集气瓶",
           "basketId": "hold",
           "reason": "收集或储存少量气体。"

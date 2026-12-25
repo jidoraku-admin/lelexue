@@ -379,7 +379,7 @@ class LensBeamPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: paperLabel,
-          style: const TextStyle(color: Colors.white70, fontSize: 11),
+          style: TextStyle(fontFamily: LxTheme.fontFamily, color: Colors.white70, fontSize: 11),
         ),
         textDirection: TextDirection.ltr,
       )..layout();

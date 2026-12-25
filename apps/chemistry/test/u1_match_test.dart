@@ -181,7 +181,7 @@ void main() {
     }
 
     final total = unit.rounds.fold<int>(0, (s, r) => s + r.instruments.length);
-    expect(find.text('本轮答对 $total / $total'), findsOneWidget);
+    expect(find.text('一次答对 $total / $total 题'), findsOneWidget);
     final drafts = scoring.drainPendingMastery();
     expect(drafts, isNotEmpty);
     expect(drafts.every((d) => d.level == 1), isTrue);
