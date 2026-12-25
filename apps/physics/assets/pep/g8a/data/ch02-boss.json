@@ -20,7 +20,7 @@
       "wrong": "未答对。{explanation}",
       "retryOne": "再试一次",
       "cleared": "击败 Boss！造成 {damage} 点伤害，通过{chapter}章 Boss。",
-      "back": "返回"
+      "back": "下一步"
   },
   "items": [
     {"id": "physics.g8.v1.u02.b701", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u02", "knowledgePoints": ["physics.g8.v1.u02.k002"], "itemType": "physics.choice", "level": 1, "difficulty": 2, "stem": {"text": "把正在响的闹钟放进玻璃罩，逐渐抽出罩内空气，听到的声音会怎样？"}, "options": [{"text": "越来越响"}, {"text": "越来越轻，几乎听不到"}, {"text": "音调变高"}, {"text": "没有变化"}], "answer": {"kind": "choice", "index": 1}, "explanation": {"text": "声音靠介质传播，真空不能传声。"}, "source": {"origin": "original", "reference": "人教版八年级上册第二章第 1–4 节（概括，不入库原文）。上线前题目须真人审核", "generator": "manual"}, "version": 1, "status": "draft"},
