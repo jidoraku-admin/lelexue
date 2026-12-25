@@ -4,6 +4,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import 'feedback_entry.dart';
+import 'physics_settlement.dart';
 
 import 'core/catalog.dart';
 
@@ -142,6 +143,28 @@ class _Ch04MirrorImageObservationPageState
       ],
       if (_compared)
         Text(mirrorConclusion(isImagePredictionCorrect(_guess!, first), d)),
+      if (_compared && !widget.embedded)
+        PhysicsSettlement(
+          key: const Key('mirror-settlement'),
+          results: [isImagePredictionCorrect(_guess!, first)],
+          learned: [
+            SettlementLearnedItem(
+              title: PhysicsCatalog.current.unit(4).lessons[2].title,
+              explanation: mirrorConclusion(
+                isImagePredictionCorrect(_guess!, first),
+                d,
+              ),
+            ),
+          ],
+          onNext: () => Navigator.of(context).maybePop(),
+          onReplay: () => setState(() {
+            _guess = null;
+            _distance = null;
+            _tried.clear();
+            _compared = false;
+          }),
+          onBackToLesson: () => Navigator.of(context).maybePop(),
+        ),
     ];
   }
 }
