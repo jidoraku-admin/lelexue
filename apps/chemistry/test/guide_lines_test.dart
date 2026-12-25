@@ -87,6 +87,8 @@ void main() {
   });
 
   testWidgets('通关结算页能看到乐乐、星级、「返回」（即结算页的下一步按钮，无后续时 nextLabel 为返回），点开「学到了什么」看讲解', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(500, 1600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(
       MaterialApp(
@@ -106,6 +108,11 @@ void main() {
     expect(find.byType(LxStars), findsOneWidget);
     expect(find.text('返回'), findsOneWidget);
     expect(find.text('原理一'), findsNothing);
+    // 决定 0094 补充：结算页 golden 图，证明乐乐、星级、学到了什么、返回已渲染。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/quiz_settlement.png'),
+    );
     await tester.tap(find.text('测试题干一'));
     await tester.pump();
     expect(find.text('原理一'), findsOneWidget);
