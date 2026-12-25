@@ -1,0 +1,8047 @@
+{
+ "note": "C-IN-90 清点；由 scripts/chemistry/build_choice_inventory.py 生成，勿手改",
+ "total": 690,
+ "needReplace": 517,
+ "rows": [
+  {
+   "id": "lq-u01-l1-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-001",
+    "KP-010"
+   ],
+   "optionCount": 3,
+   "prompt": "化学主要研究什么？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l1-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-001"
+   ],
+   "optionCount": 3,
+   "prompt": "下列生活现象中，与化学关系最密切的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l1-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-002"
+   ],
+   "optionCount": 3,
+   "prompt": "提出原子学说的科学家是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l1-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-002"
+   ],
+   "optionCount": 3,
+   "prompt": "排出元素周期表的科学家是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l1-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-002",
+    "KP-003"
+   ],
+   "optionCount": 3,
+   "prompt": "下列哪一项是我国古代在化学方面的成就？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l1-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-003",
+    "KP-006"
+   ],
+   "optionCount": 3,
+   "prompt": "学好化学的做法中，哪一项最合适？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l1-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-004",
+    "KP-006",
+    "KP-008"
+   ],
+   "optionCount": 3,
+   "prompt": "实验 1-1 中，氢氧化钠溶液和硫酸铜溶液混合后看到的现象是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l1-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-004",
+    "KP-007",
+    "KP-008",
+    "KP-009"
+   ],
+   "optionCount": 3,
+   "prompt": "实验 1-1 中，下列哪一个变化是物理变化？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l1-09",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-005"
+   ],
+   "optionCount": 3,
+   "prompt": "实验图标中，提示「做完实验要洗手」的是哪个图标？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l1-10",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-005"
+   ],
+   "optionCount": 3,
+   "prompt": "看到「热烫」图标，正确的做法是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l1-11",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-006"
+   ],
+   "optionCount": 3,
+   "prompt": "描述实验现象时，应当写？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l1-12",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-003",
+    "KP-006",
+    "KP-007",
+    "KP-008",
+    "KP-009"
+   ],
+   "optionCount": 3,
+   "prompt": "下面哪句话是实验「现象」而不是「结论」？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l1-13",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-001",
+    "KP-007",
+    "KP-009"
+   ],
+   "optionCount": 3,
+   "prompt": "蜡烛先熔化、后燃烧，这个过程中？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l1-14",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-001",
+    "KP-004",
+    "KP-007",
+    "KP-008",
+    "KP-009",
+    "KP-012"
+   ],
+   "optionCount": 3,
+   "prompt": "点燃蜡烛，蜡烛变短、烧杯壁出现水雾，这是因为？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l1-15",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-004",
+    "KP-012",
+    "KP-044"
+   ],
+   "optionCount": 3,
+   "prompt": "实验 1-2 中，带火星的木条伸进氧气瓶里会？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l1-16",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-012"
+   ],
+   "optionCount": 3,
+   "prompt": "把燃着的木条伸入二氧化碳气体中，现象是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u01-l1-17",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-011",
+    "KP-013"
+   ],
+   "optionCount": 3,
+   "prompt": "用氦气充气球，是利用氦气的哪个性质？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l1-18",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l1",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-001",
+    "KP-012",
+    "KP-013"
+   ],
+   "optionCount": 3,
+   "prompt": "氧气可供呼吸、二氧化碳可用来灭火，这说明？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-014",
+    "KP-030"
+   ],
+   "optionCount": 3,
+   "prompt": "化学实验室最主要的作用是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u01-l2-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-014"
+   ],
+   "optionCount": 3,
+   "prompt": "现代化学实验室的前身，最早多是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u01-l2-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-015",
+    "KP-018"
+   ],
+   "optionCount": 3,
+   "prompt": "进入实验室，下列做法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-015"
+   ],
+   "optionCount": 3,
+   "prompt": "进实验室后，应当熟悉哪些位置？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-017"
+   ],
+   "optionCount": 3,
+   "prompt": "试剂瓶上贴着「腐蚀品」标志，说明？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-017"
+   ],
+   "optionCount": 3,
+   "prompt": "遇到不认识的危险化学品标志，应该？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-018",
+    "KP-019"
+   ],
+   "optionCount": 3,
+   "prompt": "取用块状固体药品，一般使用？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-019"
+   ],
+   "optionCount": 3,
+   "prompt": "向试管里送入粉末状药品，正确的做法是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-09",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-020"
+   ],
+   "optionCount": 3,
+   "prompt": "倾倒液体时，试剂瓶塞应？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u01-l2-10",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-020"
+   ],
+   "optionCount": 3,
+   "prompt": "倾倒液体时，标签应朝向？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u01-l2-11",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-021"
+   ],
+   "optionCount": 3,
+   "prompt": "读取量筒内液体体积时，视线应与？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-12",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-021"
+   ],
+   "optionCount": 3,
+   "prompt": "仰视量筒读数，读出的体积比实际？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-13",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-020",
+    "KP-022"
+   ],
+   "optionCount": 3,
+   "prompt": "胶头滴管取液后，下列做法正确的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u01-l2-14",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-022"
+   ],
+   "optionCount": 3,
+   "prompt": "用胶头滴管向试管中滴加液体时，滴管应？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u01-l2-15",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-023"
+   ],
+   "optionCount": 3,
+   "prompt": "实验 1-4 中，向石灰水滴入酚酞，溶液会变成？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-16",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-023"
+   ],
+   "optionCount": 3,
+   "prompt": "实验 1-4 中，向变红的溶液加入足量稀盐酸，红色？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-17",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-026"
+   ],
+   "optionCount": 3,
+   "prompt": "把玻璃管插入橡胶塞之前，应先？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-18",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-026"
+   ],
+   "optionCount": 3,
+   "prompt": "连接玻璃管和橡胶塞时，正确的做法是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-19",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-026",
+    "KP-027"
+   ],
+   "optionCount": 3,
+   "prompt": "检查装置气密性，导管一端放入水中后，用手？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-20",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-026",
+    "KP-027"
+   ],
+   "optionCount": 3,
+   "prompt": "松开手后，导管内形成一段水柱，说明？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-21",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-028"
+   ],
+   "optionCount": 3,
+   "prompt": "玻璃仪器洗干净的标志是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u01-l2-22",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-029"
+   ],
+   "optionCount": 3,
+   "prompt": "探究蜡烛燃烧时，火焰最亮的部分是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-23",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-029"
+   ],
+   "optionCount": 3,
+   "prompt": "用干冷烧杯罩在蜡烛火焰上方，烧杯内壁出现水雾，说明燃烧生成了？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-24",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-014",
+    "KP-030",
+    "KP-031"
+   ],
+   "optionCount": 3,
+   "prompt": "科学探究中，得到结论之前，需要？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-25",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-014",
+    "KP-030",
+    "KP-031"
+   ],
+   "optionCount": 3,
+   "prompt": "写探究报告时，除了目的、用品、过程、结论，还要写什么？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-26",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-030",
+    "KP-031"
+   ],
+   "optionCount": 3,
+   "prompt": "实验报告中，「现象」和「结论」的关系是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u01-l2-27",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u01.l2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-031"
+   ],
+   "optionCount": 3,
+   "prompt": "实验报告一般需要包括？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [
+    "KP-070"
+   ],
+   "optionCount": 3,
+   "prompt": "将 50 mL 水和 50 mL 酒精混合，总体积小于 100 mL。这一现象说",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [
+    "KP-068"
+   ],
+   "optionCount": 3,
+   "prompt": "在热水和冷水中各滴入一滴红墨水，热水中颜色扩散得更快，原因是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l1-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "夏天自行车胎在烈日下容易爆裂，从微观角度看是因为？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k002",
+   "kpMap": [
+    "KP-067"
+   ],
+   "optionCount": 3,
+   "prompt": "一滴水里约有 1.67×10²¹ 个水分子，这说明？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k003",
+   "kpMap": [
+    "KP-071",
+    "KP-073",
+    "KP-074"
+   ],
+   "optionCount": 3,
+   "prompt": "氢气在氧气中燃烧生成水，这个变化中保持不变的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k003",
+   "kpMap": [
+    "KP-071",
+    "KP-073"
+   ],
+   "optionCount": 3,
+   "prompt": "用分子的观点解释“水蒸发”和“水电解”的区别，正确的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l1-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "小明认为花香分子“静止不动”，你怎样反驳最有力？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "湿衣服晾在通风处干得更快，下列解释更合理的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-09",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k002",
+   "kpMap": [
+    "KP-067",
+    "KP-070"
+   ],
+   "optionCount": 3,
+   "prompt": "同质量的水变成水蒸气后体积大大增加，微观原因是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-10",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "装有空气的注射器用力推压活塞，体积变小，说明？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-11",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k003",
+   "kpMap": [
+    "KP-073",
+    "KP-074"
+   ],
+   "optionCount": 3,
+   "prompt": "从微观角度看，下列关于化学变化的说法最准确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-12",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "氧化汞受热分解生成汞和氧气。该反应中，下列说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l2-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k004",
+   "kpMap": [
+    "KP-076"
+   ],
+   "optionCount": 3,
+   "prompt": "原子核由哪两种粒子构成？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l2-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k004",
+   "kpMap": [
+    "KP-076",
+    "KP-077"
+   ],
+   "optionCount": 3,
+   "prompt": "某原子核内有 6 个质子，则该原子核外电子数为？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l2-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "镁原子最外层有 2 个电子，它在化学反应中容易？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l2-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "氯原子最外层有 7 个电子，它在反应中容易？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l2-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k006",
+   "kpMap": [
+    "KP-081"
+   ],
+   "optionCount": 3,
+   "prompt": "氯原子得到 1 个电子后形成的粒子，带什么电？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l2-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列粒子中，质子数与电子数不相等的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l2-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k004",
+   "kpMap": [
+    "KP-082"
+   ],
+   "optionCount": 3,
+   "prompt": "原子的质量主要集中在哪里？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l2-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k004",
+   "kpMap": [
+    "KP-076"
+   ],
+   "optionCount": 3,
+   "prompt": "某原子的原子核内质子数为 8，中子数为 8，则它的核外电子数是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l2-09",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k005",
+   "kpMap": [
+    "KP-080"
+   ],
+   "optionCount": 3,
+   "prompt": "最外层电子数相同的原子化学性质通常相似。下列哪组原子化学性质相似？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l2-10",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k005",
+   "kpMap": [
+    "KP-080"
+   ],
+   "optionCount": 3,
+   "prompt": "某原子结构示意图中，最外层电子为 8 个，则它？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l2-11",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k006",
+   "kpMap": [
+    "KP-076"
+   ],
+   "optionCount": 3,
+   "prompt": "钠原子（11 个电子）失去 1 个电子后，下列说法正确的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l2-12",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k006",
+   "kpMap": [
+    "KP-081"
+   ],
+   "optionCount": 3,
+   "prompt": "氧原子得到 2 个电子形成氧离子，其符号应写为？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l3-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k007",
+   "kpMap": [
+    "KP-084"
+   ],
+   "optionCount": 3,
+   "prompt": "元素种类由什么决定？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l3-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k007",
+   "kpMap": [
+    "KP-085"
+   ],
+   "optionCount": 3,
+   "prompt": "地壳中含量居前两位的元素依次是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l3-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "碳原子的相对原子质量为 12，它表示？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l3-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "相对原子质量约等于下列哪两种粒子数之和？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l3-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k009",
+   "kpMap": [
+    "KP-084",
+    "KP-089"
+   ],
+   "optionCount": 3,
+   "prompt": "元素周期表中，原子序数等于？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l3-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k009",
+   "kpMap": [
+    "KP-087"
+   ],
+   "optionCount": 3,
+   "prompt": "元素符号“Ca”表示的意义是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l3-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k007",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "“加碘盐”“高钙牛奶”中的碘、钙指的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l3-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k007",
+   "kpMap": [
+    "KP-084",
+    "KP-085",
+    "KP-086"
+   ],
+   "optionCount": 3,
+   "prompt": "下列关于元素的说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l3-09",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "某原子的质子数为 11，中子数为 12，它的相对原子质量约为？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l3-10",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "氧的相对原子质量约为 16，氢约为 1，则 1 个水分子的相对分子质量为？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l3-11",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k009",
+   "kpMap": [
+    "KP-084",
+    "KP-089"
+   ],
+   "optionCount": 3,
+   "prompt": "元素周期表同一周期（横行）的元素，其原子具有相同的？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l3-12",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k009",
+   "kpMap": [
+    "KP-089"
+   ],
+   "optionCount": 3,
+   "prompt": "周期表某方格显示“26 Fe 55.85”，下列信息正确的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-x2-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.x2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k004",
+   "kpMap": [
+    "KP-083",
+    "KP-090"
+   ],
+   "optionCount": 3,
+   "prompt": "科学家不断修正原子模型，这说明？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-x2-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.x2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k004",
+   "kpMap": [
+    "KP-083"
+   ],
+   "optionCount": 3,
+   "prompt": "用不同颜色的小球制作原子模型时，球代表的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-x2-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.x2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k004",
+   "kpMap": [
+    "KP-083"
+   ],
+   "optionCount": 3,
+   "prompt": "用 α 粒子轰击金箔，发现极少数粒子被弹回，可推断原子中有？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-x2-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.x2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k007",
+   "kpMap": [
+    "KP-090"
+   ],
+   "optionCount": 3,
+   "prompt": "制作模型时，为体现“不同元素的原子质子数不同”，应该？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k001",
+   "kpMap": [
+    "KP-093"
+   ],
+   "optionCount": 3,
+   "prompt": "下列做法中，不利于保护水资源的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k002",
+   "kpMap": [
+    "KP-095"
+   ],
+   "optionCount": 3,
+   "prompt": "自来水净化过程中，沉降、过滤、吸附、消毒四步，其中发生化学变化的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k003",
+   "kpMap": [
+    "KP-097"
+   ],
+   "optionCount": 3,
+   "prompt": "过滤后滤液仍浑浊，可能的原因是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l1-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k003",
+   "kpMap": [
+    "KP-097"
+   ],
+   "optionCount": 3,
+   "prompt": "过滤时玻璃棒的作用是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l1-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列净水方法中，得到水纯度最高的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k004",
+   "kpMap": [
+    "KP-100"
+   ],
+   "optionCount": 3,
+   "prompt": "蒸馏时在烧瓶里加碎瓷片，目的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k001",
+   "kpMap": [
+    "KP-091",
+    "KP-093"
+   ],
+   "optionCount": 3,
+   "prompt": "某地推行“阶梯水价”，其主要目的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k002",
+   "kpMap": [
+    "KP-095"
+   ],
+   "optionCount": 3,
+   "prompt": "净水时，下列操作顺序合理的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-09",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k003",
+   "kpMap": [
+    "KP-097"
+   ],
+   "optionCount": 3,
+   "prompt": "过滤操作中，滤纸边缘和液面的高度应满足？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l1-10",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "过滤不能除去水中的哪种物质？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-11",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k004",
+   "kpMap": [
+    "KP-095"
+   ],
+   "optionCount": 3,
+   "prompt": "要得到纯度最高的水，应采取的净化方法是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-12",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "硬水长期煮水会在壶内形成水垢，说明硬水中含有较多？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l2-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-104"
+   ],
+   "optionCount": 3,
+   "prompt": "电解水时，与电源正极相连的玻璃管中收集到的气体是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l2-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "电解水的实验证明水不是单质，因为？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l2-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-105"
+   ],
+   "optionCount": 3,
+   "prompt": "电解水时常加入少量硫酸钠或氢氧化钠，目的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l2-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "电解水的实验说明水由什么元素组成？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l2-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-104"
+   ],
+   "optionCount": 3,
+   "prompt": "检验电解水产生的氧气，可用？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l2-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-101",
+    "KP-104"
+   ],
+   "optionCount": 3,
+   "prompt": "检验电解水负极产生的气体是氢气，现象是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l2-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-106"
+   ],
+   "optionCount": 3,
+   "prompt": "从微观看，电解水的过程中发生变化的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l2-11",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-106"
+   ],
+   "optionCount": 3,
+   "prompt": "下列关于电解水实验的说法，正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l2-17",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "电解水的实验说明水由哪两种元素组成？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l2-18",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-102"
+   ],
+   "optionCount": 3,
+   "prompt": "点燃氢气之前为什么必须先验纯？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l2-19",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-101",
+    "KP-104"
+   ],
+   "optionCount": 3,
+   "prompt": "检验电解水得到的两种气体：一种能使燃着的木条燃烧得更旺，另一种能被点燃并发出淡蓝",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l2-16",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-103"
+   ],
+   "optionCount": 3,
+   "prompt": "在氢气燃烧的火焰上方罩一个干燥的冷烧杯，杯壁出现水雾。这个现象说明？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l2-13",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-103"
+   ],
+   "optionCount": 3,
+   "prompt": "纯净的氢气在空气中燃烧，在火焰上方罩一个干燥的冷烧杯，杯壁出现水雾，说明？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l2-14",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-102"
+   ],
+   "optionCount": 3,
+   "prompt": "点燃氢气前要验纯，原因是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l2-15",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列实验能证明水由氢、氧元素组成的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列物质中，属于单质的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列物质中，属于氧化物的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k007",
+   "kpMap": [
+    "KP-110"
+   ],
+   "optionCount": 3,
+   "prompt": "化学式 2H₂O 中，前面的 2 表示？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k007",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "CO₂ 的读法是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-114"
+   ],
+   "optionCount": 3,
+   "prompt": "氧元素在化合物中通常显示的化合价是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l3-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-113",
+    "KP-114"
+   ],
+   "optionCount": 3,
+   "prompt": "H₂O 中氢元素的化合价是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l3-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列关于混合物与纯净物的说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列各组物质中，全部属于化合物的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-09",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k007",
+   "kpMap": [
+    "KP-110"
+   ],
+   "optionCount": 3,
+   "prompt": "下列符号中，只表示微观意义的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-10",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k007",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "化学式 CaCO₃ 中，各元素原子个数比 Ca : C : O 为？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-11",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-112",
+    "KP-113",
+    "KP-115"
+   ],
+   "optionCount": 3,
+   "prompt": "根据化合价规则，+4 价的碳与 -2 价的氧形成的化合物化学式为？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-12",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-113",
+    "KP-114"
+   ],
+   "optionCount": 3,
+   "prompt": "NaCl 中钠元素显 +1 价，则氯元素的化合价为？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l3-13",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列物质中，氮元素化合价最高的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-14",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "水（H₂O，相对分子质量 18）中氧元素的质量分数约为？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-15",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-118"
+   ],
+   "optionCount": 3,
+   "prompt": "二氧化碳（CO₂，相对分子质量 44）中碳元素的质量分数约为？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-a2-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.a2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "探究水的组成及变化的实验中，收集产物后检验气体，必须先？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-a2-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.a2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "观察电解水现象时，正确的记录是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-a2-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.a2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "该实验中，水在电解前加入少量电解质，是为了？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-a2-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.a2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "该实验的结论是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-a2-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.a2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "氢气在空气中燃烧时，在火焰上方罩一个干燥的冷烧杯，会看到？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-a2-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.a2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "点燃氢气之前，必须先做的一步是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-a2-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.a2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-119"
+   ],
+   "optionCount": 3,
+   "prompt": "氢气燃烧和电解水两个实验，共同说明水是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-a2-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.a2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-119"
+   ],
+   "optionCount": 3,
+   "prompt": "氢气燃烧生成水，电解水生成氢气和氧气，这两个变化的关系是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-a2-09",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.a2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-119"
+   ],
+   "optionCount": 3,
+   "prompt": "用燃着的木条检验两极气体：一极木条燃得更旺，另一极气体能燃烧。这两种气体依次是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-a2-10",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.a2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "要得出「水由氢元素和氧元素组成」，最关键的依据是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-x3-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.x3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k002",
+   "kpMap": [
+    "KP-120"
+   ],
+   "optionCount": 3,
+   "prompt": "自制净水器中，放入活性炭层的主要作用是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-x3-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.x3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k003",
+   "kpMap": [
+    "KP-098",
+    "KP-120"
+   ],
+   "optionCount": 3,
+   "prompt": "自制净水器中，小卵石、石英砂、活性炭的摆放顺序（水流方向）应当是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-x3-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.x3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k004",
+   "kpMap": [
+    "KP-120"
+   ],
+   "optionCount": 3,
+   "prompt": "自制净水器得到的水，可以直接饮用吗？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-x3-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.x3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "检测水质时，下列做法有助于保护水资源的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l1-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "镁条在空气中燃烧后，生成的白色固体质量比原镁条大。这一现象？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l1-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k001",
+   "kpMap": [
+    "KP-126"
+   ],
+   "optionCount": 3,
+   "prompt": "化学反应前后一定不变的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-l1-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "蜡烛燃烧后质量变小，原因是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l1-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k002",
+   "kpMap": [
+    "KP-124"
+   ],
+   "optionCount": 3,
+   "prompt": "验证质量守恒定律时，凡有气体参加或生成的反应，应在什么条件下进行？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-l1-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列变化能用质量守恒定律解释的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l1-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k003",
+   "kpMap": [
+    "KP-126"
+   ],
+   "optionCount": 3,
+   "prompt": "化学反应前后，下列各项一定改变的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-l1-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "某物质在氧气中完全燃烧只生成二氧化碳和水，则该物质中一定含有的元素是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l1-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "A 与 B 反应生成 C。10 g A 与 5 g B 恰好完全反应，生成 C ",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l1-09",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "加热高锰酸钾制氧气，反应后试管内固体质量减少，减少的质量等于？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l1-10",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "在密闭容器内，甲、乙反应生成丙，反应前后容器和内部物质总质量？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l1-11",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "红磷在密闭容器中燃烧，下列描述正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l1-12",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k003",
+   "kpMap": [
+    "KP-126"
+   ],
+   "optionCount": 3,
+   "prompt": "从微观上解释质量守恒定律，关键是反应前后？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-l2-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k004",
+   "kpMap": [
+    "KP-128"
+   ],
+   "optionCount": 3,
+   "prompt": "化学方程式能提供的信息不包括？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-l2-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k005",
+   "kpMap": [
+    "KP-129",
+    "KP-130",
+    "KP-131",
+    "KP-133"
+   ],
+   "optionCount": 3,
+   "prompt": "书写化学方程式必须遵守的两个原则是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l2-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "配平化学方程式时，可以改变的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l2-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k007",
+   "kpMap": [
+    "KP-131",
+    "KP-132"
+   ],
+   "optionCount": 3,
+   "prompt": "方程式 2H₂O 通电 2H₂↑ + O₂↑ 中，“通电”表示？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l2-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k008",
+   "kpMap": [
+    "KP-129"
+   ],
+   "optionCount": 3,
+   "prompt": "化学方程式 C + O₂ 点燃 CO₂ 中，碳、氧气、二氧化碳的质量比是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l2-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k009",
+   "kpMap": [
+    "KP-132"
+   ],
+   "optionCount": 3,
+   "prompt": "反应物中没有气体而生成物中有气体时，应在气体化学式右边标？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l2-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "配平 H₂ + O₂ → H₂O，正确的系数是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l2-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k005",
+   "kpMap": [
+    "KP-131"
+   ],
+   "optionCount": 3,
+   "prompt": "下列化学方程式书写正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l2-09",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "配平 Fe + O₂ → Fe₃O₄，系数依次为？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l2-11",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "已知 2H₂ + O₂ 点燃 2H₂O，参加反应的氢气与氧气质量比是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l2-12",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k009",
+   "kpMap": [
+    "KP-130"
+   ],
+   "optionCount": 3,
+   "prompt": "4 g 氢气与 32 g 氧气恰好完全反应，生成水的质量是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-x4-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.x4",
+   "knowledgePointId": "chemistry.g9.v1.u05.k001",
+   "kpMap": [
+    "KP-135"
+   ],
+   "optionCount": 3,
+   "prompt": "制作简易供氧器时，产生氧气的反应通常需要用到？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-x4-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.x4",
+   "knowledgePointId": "chemistry.g9.v1.u05.k002",
+   "kpMap": [
+    "KP-135"
+   ],
+   "optionCount": 3,
+   "prompt": "简易供氧器中设置“过滤仓”（加水）的作用之一是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-x4-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.x4",
+   "knowledgePointId": "chemistry.g9.v1.u05.k003",
+   "kpMap": [
+    "KP-135"
+   ],
+   "optionCount": 3,
+   "prompt": "评价自制供氧器是否合适，最合理的标准是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-x4-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.x4",
+   "knowledgePointId": "chemistry.g9.v1.u05.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "氧气能供给呼吸，说明氧气具有的性质是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k001",
+   "kpMap": [
+    "KP-136",
+    "KP-144"
+   ],
+   "optionCount": 3,
+   "prompt": "金刚石和石墨物理性质差异很大的原因是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k001",
+   "kpMap": [
+    "KP-136",
+    "KP-137"
+   ],
+   "optionCount": 3,
+   "prompt": "下列物质中硬度最大的天然物质是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k002",
+   "kpMap": [
+    "KP-144"
+   ],
+   "optionCount": 3,
+   "prompt": "石墨可用作电极，是因为它具有？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k002",
+   "kpMap": [
+    "KP-137",
+    "KP-138",
+    "KP-144"
+   ],
+   "optionCount": 3,
+   "prompt": "活性炭可用于净水，利用的是它的？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k003",
+   "kpMap": [
+    "KP-140",
+    "KP-141"
+   ],
+   "optionCount": 3,
+   "prompt": "常温下碳的化学性质？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k003",
+   "kpMap": [
+    "KP-140"
+   ],
+   "optionCount": 3,
+   "prompt": "古代书画能长久保存，是因为墨中的碳？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k001",
+   "kpMap": [
+    "KP-136",
+    "KP-139"
+   ],
+   "optionCount": 3,
+   "prompt": "C₆₀ 分子的构型像足球，它属于？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k001",
+   "kpMap": [
+    "KP-136",
+    "KP-139",
+    "KP-140"
+   ],
+   "optionCount": 3,
+   "prompt": "下列关于金刚石、石墨、C₆₀ 的说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-09",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k002",
+   "kpMap": [
+    "KP-138",
+    "KP-142"
+   ],
+   "optionCount": 3,
+   "prompt": "木炭还原氧化铜的实验中，木炭体现的性质是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-10",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k002",
+   "kpMap": [
+    "KP-138",
+    "KP-142"
+   ],
+   "optionCount": 3,
+   "prompt": "木炭还原氧化铜实验结束时，应先做什么再停止加热？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-11",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k003",
+   "kpMap": [
+    "KP-141"
+   ],
+   "optionCount": 3,
+   "prompt": "碳在氧气不足时燃烧，主要生成？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-12",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k003",
+   "kpMap": [
+    "KP-141"
+   ],
+   "optionCount": 3,
+   "prompt": "碳与二氧化碳在高温下反应，生成？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k004",
+   "kpMap": [
+    "KP-147"
+   ],
+   "optionCount": 3,
+   "prompt": "下列关于二氧化碳的说法正确的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-l2-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k004",
+   "kpMap": [
+    "KP-150"
+   ],
+   "optionCount": 3,
+   "prompt": "检验二氧化碳最常用的试剂是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k005",
+   "kpMap": [
+    "KP-158"
+   ],
+   "optionCount": 3,
+   "prompt": "一氧化碳有毒的原因是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k005",
+   "kpMap": [
+    "KP-010",
+    "KP-157",
+    "KP-158"
+   ],
+   "optionCount": 3,
+   "prompt": "一氧化碳具有的化学性质是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k007",
+   "kpMap": [
+    "KP-151"
+   ],
+   "optionCount": 3,
+   "prompt": "干冰可用于人工降雨，原因是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k007",
+   "kpMap": [
+    "KP-148",
+    "KP-149",
+    "KP-150"
+   ],
+   "optionCount": 3,
+   "prompt": "二氧化碳通入紫色石蕊溶液，溶液变红，是因为？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k004",
+   "kpMap": [
+    "KP-157",
+    "KP-158"
+   ],
+   "optionCount": 3,
+   "prompt": "下列关于一氧化碳和二氧化碳的比较，正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k004",
+   "kpMap": [
+    "KP-145",
+    "KP-147"
+   ],
+   "optionCount": 3,
+   "prompt": "向烧杯中倾倒二氧化碳，下层蜡烛先熄灭，说明二氧化碳？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-l2-11",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k007",
+   "kpMap": [
+    "KP-146",
+    "KP-147",
+    "KP-148",
+    "KP-150"
+   ],
+   "optionCount": 3,
+   "prompt": "二氧化碳通入澄清石灰水，反应的现象是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-12",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k007",
+   "kpMap": [
+    "KP-154"
+   ],
+   "optionCount": 3,
+   "prompt": "温室效应加剧的主要原因之一是大气中增加了？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-159"
+   ],
+   "optionCount": 3,
+   "prompt": "实验室制取二氧化碳常用的药品是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-l3-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "实验室制取二氧化碳的发生装置属于？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-161",
+    "KP-165"
+   ],
+   "optionCount": 3,
+   "prompt": "收集二氧化碳应采用？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-l3-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-163"
+   ],
+   "optionCount": 3,
+   "prompt": "检验二氧化碳是否收集满的方法是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-165"
+   ],
+   "optionCount": 3,
+   "prompt": "石灰石与稀盐酸反应制取二氧化碳，产生的气体是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-l3-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "检查二氧化碳发生装置气密性，正确的做法是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-150",
+    "KP-159"
+   ],
+   "optionCount": 3,
+   "prompt": "制取二氧化碳的反应方程式是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "实验室制取二氧化碳时，长颈漏斗下端应？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-09",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "收集好二氧化碳后，集气瓶应？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-11",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-150",
+    "KP-163"
+   ],
+   "optionCount": 3,
+   "prompt": "检验收集到的气体是二氧化碳，应使用？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-12",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-164"
+   ],
+   "optionCount": 3,
+   "prompt": "实验室制取二氧化碳时，若气体始终收集不满，可能的原因是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-l3-13",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "某同学用燃着木条放在集气瓶瓶口检验，木条没熄灭，应？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-14",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-163"
+   ],
+   "optionCount": 3,
+   "prompt": "制取并收集一瓶二氧化碳，正确的操作顺序是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-15",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-161",
+    "KP-165"
+   ],
+   "optionCount": 3,
+   "prompt": "实验室制取二氧化碳，为什么不用排水法收集？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-l3-16",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "制取二氧化碳时，为什么长颈漏斗下端要伸入液面以下？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-17",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "关于大理石和稀盐酸反应制取 CO₂ 的说法，正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-a3-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.a3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-166"
+   ],
+   "optionCount": 3,
+   "prompt": "二氧化碳性质实验中，把二氧化碳倒入有燃着蜡烛的烧杯，现象是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-a3-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.a3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-146"
+   ],
+   "optionCount": 3,
+   "prompt": "二氧化碳溶于水的实验可以在什么容器中观察？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-a3-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.a3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-166"
+   ],
+   "optionCount": 3,
+   "prompt": "用紫色石蕊验证二氧化碳与水反应，必须设置的对照是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-a3-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.a3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "实验结束后，对废液应怎样处理？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-x5-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.x5",
+   "knowledgePointId": "chemistry.g9.v1.u06.k006",
+   "kpMap": [
+    "KP-155",
+    "KP-168"
+   ],
+   "optionCount": 3,
+   "prompt": "下列做法有利于实现“低碳”的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-x5-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.x5",
+   "knowledgePointId": "chemistry.g9.v1.u06.k006",
+   "kpMap": [
+    "KP-155",
+    "KP-168"
+   ],
+   "optionCount": 3,
+   "prompt": "植树造林有利于缓解温室效应，是因为植物能？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l1-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k001",
+   "kpMap": [
+    "KP-170"
+   ],
+   "optionCount": 3,
+   "prompt": "可燃物燃烧需要同时满足的条件是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k001",
+   "kpMap": [
+    "KP-172"
+   ],
+   "optionCount": 3,
+   "prompt": "下列灭火方法中，原理是“隔绝氧气”的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k002",
+   "kpMap": [
+    "KP-172"
+   ],
+   "optionCount": 3,
+   "prompt": "森林火灾时开辟隔离带，灭火原理是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k002",
+   "kpMap": [
+    "KP-172"
+   ],
+   "optionCount": 3,
+   "prompt": "用水灭火的主要原理是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "可燃物与氧气接触面积越大，燃烧通常？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l1-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k003",
+   "kpMap": [
+    "KP-177"
+   ],
+   "optionCount": 3,
+   "prompt": "煤块粉碎后燃烧得更旺，是因为？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l1-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k001",
+   "kpMap": [
+    "KP-169"
+   ],
+   "optionCount": 3,
+   "prompt": "白磷放在热水中不燃烧，通入氧气后燃烧，说明燃烧需要？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k002",
+   "kpMap": [
+    "KP-169",
+    "KP-170"
+   ],
+   "optionCount": 3,
+   "prompt": "铜片上的白磷燃烧而红磷不燃烧，说明？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-09",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k003",
+   "kpMap": [
+    "KP-170"
+   ],
+   "optionCount": 3,
+   "prompt": "下列关于燃烧与灭火的说法正确的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-10",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k004",
+   "kpMap": [
+    "KP-174"
+   ],
+   "optionCount": 3,
+   "prompt": "可燃物燃烧不充分时，可能产生的有毒气体是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-11",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "燃气灶火焰呈黄色并出现黑烟，应怎样调节？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l1-12",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k005",
+   "kpMap": [
+    "KP-177"
+   ],
+   "optionCount": 3,
+   "prompt": "使燃料充分燃烧的措施是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k006",
+   "kpMap": [
+    "KP-183"
+   ],
+   "optionCount": 3,
+   "prompt": "下列属于化石燃料的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "石油是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k007",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "煤的燃烧会造成酸雨，原因是产生了？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k007",
+   "kpMap": [
+    "KP-182"
+   ],
+   "optionCount": 3,
+   "prompt": "石油分馏是利用各成分的什么性质不同？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k008",
+   "kpMap": [
+    "KP-189"
+   ],
+   "optionCount": 3,
+   "prompt": "下列能源属于新能源的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "氢气作为燃料的优点是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k006",
+   "kpMap": [
+    "KP-180"
+   ],
+   "optionCount": 3,
+   "prompt": "化石燃料属于？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k006",
+   "kpMap": [
+    "KP-186",
+    "KP-187"
+   ],
+   "optionCount": 3,
+   "prompt": "下列做法不利于节约化石能源的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-09",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k007",
+   "kpMap": [
+    "KP-191"
+   ],
+   "optionCount": 3,
+   "prompt": "为减少汽车尾气污染，可采取的措施是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-10",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k007",
+   "kpMap": [
+    "KP-181"
+   ],
+   "optionCount": 3,
+   "prompt": "煤隔绝空气加强热得到焦炭、煤焦油等，该变化属于？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-11",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k008",
+   "kpMap": [
+    "KP-184"
+   ],
+   "optionCount": 3,
+   "prompt": "天然气的主要成分甲烷完全燃烧生成？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l2-12",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k008",
+   "kpMap": [
+    "KP-180",
+    "KP-186",
+    "KP-188",
+    "KP-189"
+   ],
+   "optionCount": 3,
+   "prompt": "下列关于能源的说法错误的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-a4-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.a4",
+   "knowledgePointId": "chemistry.g9.v1.u07.k001",
+   "kpMap": [
+    "KP-190"
+   ],
+   "optionCount": 3,
+   "prompt": "实验活动4中，在铜片上同样加热小木块和小煤块，小木块先燃烧，说明？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-a4-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.a4",
+   "knowledgePointId": "chemistry.g9.v1.u07.k001",
+   "kpMap": [
+    "KP-190"
+   ],
+   "optionCount": 3,
+   "prompt": "把燃着的蜡烛用烧杯罩住，过一会儿蜡烛熄灭，说明燃烧需要？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-a4-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.a4",
+   "knowledgePointId": "chemistry.g9.v1.u07.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "实验活动4中加热铜片时，下列做法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-x6-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.x6",
+   "knowledgePointId": "chemistry.g9.v1.u07.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "家用燃料从木柴、煤到天然气的变迁，趋势是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-x6-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.x6",
+   "knowledgePointId": "chemistry.g9.v1.u07.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "管道天然气相比煤的优点是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-x6-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.x6",
+   "knowledgePointId": "chemistry.g9.v1.u07.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "调查家用燃料变迁时，较好的做法是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-x6-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.x6",
+   "knowledgePointId": "chemistry.g9.v1.u07.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "使用燃气时，闻到异味应首先？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k005",
+   "kpMap": [
+    "KP-034"
+   ],
+   "optionCount": 3,
+   "prompt": "空气中体积分数最大的气体是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l1-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k005",
+   "kpMap": [
+    "KP-034"
+   ],
+   "optionCount": 3,
+   "prompt": "空气中氧气的体积分数约为？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l1-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k005",
+   "kpMap": [
+    "KP-036"
+   ],
+   "optionCount": 3,
+   "prompt": "下列物质属于混合物的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k005",
+   "kpMap": [
+    "KP-039",
+    "KP-041"
+   ],
+   "optionCount": 3,
+   "prompt": "下列气体常用作焊接金属时保护气的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k005",
+   "kpMap": [
+    "KP-040"
+   ],
+   "optionCount": 3,
+   "prompt": "通电时会发出不同颜色光的气体是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l1-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k006",
+   "kpMap": [
+    "KP-042"
+   ],
+   "optionCount": 3,
+   "prompt": "空气质量指数越大，表示？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k005",
+   "kpMap": [
+    "KP-035"
+   ],
+   "optionCount": 3,
+   "prompt": "测定空气中氧气含量时，红磷需要过量，目的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k005",
+   "kpMap": [
+    "KP-035",
+    "KP-037"
+   ],
+   "optionCount": 3,
+   "prompt": "红磷测氧气含量实验中，进入集气瓶的水约占瓶内空气体积的？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-09",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k005",
+   "kpMap": [
+    "KP-037"
+   ],
+   "optionCount": 3,
+   "prompt": "测氧气含量时若装置漏气，测得的结果会？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-10",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k006",
+   "kpMap": [
+    "KP-041"
+   ],
+   "optionCount": 3,
+   "prompt": "下列做法有利于改善空气质量的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-11",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k005",
+   "kpMap": [
+    "KP-039"
+   ],
+   "optionCount": 3,
+   "prompt": "食品包装袋中充入氮气的主要作用是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-12",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k006",
+   "kpMap": [
+    "KP-032"
+   ],
+   "optionCount": 3,
+   "prompt": "下列不属于空气污染物的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l1-14",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "某同学测得氧气含量约为四分之一，可能的原因是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-15",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k005",
+   "kpMap": [
+    "KP-038"
+   ],
+   "optionCount": 3,
+   "prompt": "空气中含量仅次于氮气的气体是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-16",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k005",
+   "kpMap": [
+    "KP-033",
+    "KP-040"
+   ],
+   "optionCount": 3,
+   "prompt": "下列关于稀有气体的说法正确的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l1-17",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列措施中，不能减少空气中可吸入颗粒物的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-18",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k005",
+   "kpMap": [
+    "KP-036"
+   ],
+   "optionCount": 3,
+   "prompt": "关于混合物与纯净物，下列说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l2-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k007",
+   "kpMap": [
+    "KP-043"
+   ],
+   "optionCount": 3,
+   "prompt": "氧气的物理性质是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l2-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k007",
+   "kpMap": [
+    "KP-010",
+    "KP-044",
+    "KP-048"
+   ],
+   "optionCount": 3,
+   "prompt": "氧气具有的化学性质是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l2-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k007",
+   "kpMap": [
+    "KP-043",
+    "KP-045"
+   ],
+   "optionCount": 3,
+   "prompt": "木炭在氧气中燃烧的现象是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l2-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k007",
+   "kpMap": [
+    "KP-043"
+   ],
+   "optionCount": 3,
+   "prompt": "硫在氧气中燃烧产生的火焰颜色是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l2-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k007",
+   "kpMap": [
+    "KP-047",
+    "KP-048"
+   ],
+   "optionCount": 3,
+   "prompt": "铁丝在氧气中燃烧的现象是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l2-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k011",
+   "kpMap": [
+    "KP-049"
+   ],
+   "optionCount": 3,
+   "prompt": "由两种或两种以上物质生成一种物质的反应是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-x1-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.x1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k012",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "微型空气质量检测站主要用来检测？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-x1-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.x1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k012",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列属于常见空气污染物的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-x1-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.x1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k012",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "使用自制检测装置时，记录数据应当？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-x1-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.x1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k012",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "发现某区域空气质量差，合理的做法是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l2-13",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k007",
+   "kpMap": [
+    "KP-129",
+    "KP-133"
+   ],
+   "optionCount": 3,
+   "prompt": "利用化学方程式计算时，代入的量必须是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l2-15",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k007",
+   "kpMap": [
+    "KP-128"
+   ],
+   "optionCount": 3,
+   "prompt": "下列关于化学方程式 CH₄ + 2O₂ 点燃 CO₂ + 2H₂O 的说法正确的",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-l2-16",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k007",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "计算完毕后，规范的做法是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l2-17",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k007",
+   "kpMap": [
+    "KP-130"
+   ],
+   "optionCount": 3,
+   "prompt": "某反应 A + 2B = C，若 3 g A 与 10 g B 恰好完全反应，生",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-l2-18",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k007",
+   "kpMap": [
+    "KP-128",
+    "KP-131",
+    "KP-133"
+   ],
+   "optionCount": 3,
+   "prompt": "根据化学方程式不能获得的信息是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-13",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k003",
+   "kpMap": [
+    "KP-142",
+    "KP-143"
+   ],
+   "optionCount": 3,
+   "prompt": "碳还原氧化铜的化学方程式是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-l1-14",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k003",
+   "kpMap": [
+    "KP-142",
+    "KP-143"
+   ],
+   "optionCount": 3,
+   "prompt": "碳还原氧化铜实验结束时应先？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-l1-15",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k003",
+   "kpMap": [
+    "KP-140"
+   ],
+   "optionCount": 3,
+   "prompt": "用墨书写的字画长久不变色，因为？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-13",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k005",
+   "kpMap": [
+    "KP-154"
+   ],
+   "optionCount": 3,
+   "prompt": "下列措施有助于缓解温室效应的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-14",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k005",
+   "kpMap": [
+    "KP-163"
+   ],
+   "optionCount": 3,
+   "prompt": "CO 与 CO₂ 的鉴别方法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-15",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k005",
+   "kpMap": [
+    "KP-151",
+    "KP-152",
+    "KP-156",
+    "KP-157"
+   ],
+   "optionCount": 3,
+   "prompt": "下列用途主要利用二氧化碳不燃烧也不支持燃烧的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l1-13",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列图标中表示禁止烟火的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l1-14",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k004",
+   "kpMap": [
+    "KP-176"
+   ],
+   "optionCount": 3,
+   "prompt": "面粉厂车间内严禁明火，因为？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-15",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "家用燃气泄漏时首先应？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l1-16",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "酒精灯不慎打翻着火，应？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l1-17",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k005",
+   "kpMap": [
+    "KP-177"
+   ],
+   "optionCount": 3,
+   "prompt": "氧气充足时，燃料充分燃烧的好处是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l1-18",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k005",
+   "kpMap": [
+    "KP-177"
+   ],
+   "optionCount": 3,
+   "prompt": "想让燃料燃烧得更充分，下列做法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l1-19",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k005",
+   "kpMap": [
+    "KP-178",
+    "KP-179"
+   ],
+   "optionCount": 3,
+   "prompt": "生石灰与水反应过程中？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-20",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k005",
+   "kpMap": [
+    "KP-178"
+   ],
+   "optionCount": 3,
+   "prompt": "化学反应中的能量变化可能表现为？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-21",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列燃料燃烧最清洁的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-13",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k007",
+   "kpMap": [
+    "KP-184"
+   ],
+   "optionCount": 3,
+   "prompt": "甲烷燃烧的化学方程式是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l2-14",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k007",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "点燃甲烷前必须？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-16",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k008",
+   "kpMap": [
+    "KP-187",
+    "KP-189"
+   ],
+   "optionCount": 3,
+   "prompt": "下列关于新能源的说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-17",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k008",
+   "kpMap": [
+    "KP-188"
+   ],
+   "optionCount": 3,
+   "prompt": "开发氢能的难点之一是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l2-18",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列措施有利于节约能源的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l2-s2-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k007",
+   "kpMap": [
+    "KP-044",
+    "KP-045",
+    "KP-046",
+    "KP-047"
+   ],
+   "optionCount": 3,
+   "prompt": "做铁丝在氧气中燃烧的实验时，集气瓶底要预先放少量水或细沙，目的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l2-s2-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k007",
+   "kpMap": [
+    "KP-044",
+    "KP-046",
+    "KP-047"
+   ],
+   "optionCount": 3,
+   "prompt": "红磷在氧气中燃烧的主要现象是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l2-s2-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k011",
+   "kpMap": [
+    "KP-049",
+    "KP-050"
+   ],
+   "optionCount": 3,
+   "prompt": "下列反应属于化合反应的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l2-s2-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k007",
+   "kpMap": [
+    "KP-043",
+    "KP-044",
+    "KP-045",
+    "KP-046",
+    "KP-047",
+    "KP-048"
+   ],
+   "optionCount": 3,
+   "prompt": "硫在氧气中燃烧的实验，集气瓶底放少量水的主要目的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l2-s2-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k007",
+   "kpMap": [
+    "KP-045",
+    "KP-046",
+    "KP-048"
+   ],
+   "optionCount": 3,
+   "prompt": "下列物质在氧气中燃烧，生成物是气体的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l2-s2-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k011",
+   "kpMap": [
+    "KP-054"
+   ],
+   "optionCount": 3,
+   "prompt": "下列反应属于分解反应的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l1-19",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k006",
+   "kpMap": [
+    "KP-042"
+   ],
+   "optionCount": 3,
+   "prompt": "空气质量指数（AQI）的数值从 50 升到 150，说明空气质量？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-20",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k005",
+   "kpMap": [
+    "KP-038",
+    "KP-040"
+   ],
+   "optionCount": 3,
+   "prompt": "下列属于氧气用途的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l3-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k010",
+   "kpMap": [
+    "KP-051",
+    "KP-052"
+   ],
+   "optionCount": 3,
+   "prompt": "工业上大量制取氧气的方法是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l3-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k010",
+   "kpMap": [
+    "KP-051"
+   ],
+   "optionCount": 3,
+   "prompt": "工业制氧的过程属于？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l3-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k010",
+   "kpMap": [
+    "KP-051"
+   ],
+   "optionCount": 3,
+   "prompt": "盛装工业制得的氧气的钢瓶通常漆成？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l3-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k008",
+   "kpMap": [
+    "KP-052",
+    "KP-053"
+   ],
+   "optionCount": 3,
+   "prompt": "下列变化中，属于分解反应的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l3-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k008",
+   "kpMap": [
+    "KP-052",
+    "KP-053",
+    "KP-054"
+   ],
+   "optionCount": 3,
+   "prompt": "下列变化中，属于化合反应的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l3-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k009",
+   "kpMap": [
+    "KP-055",
+    "KP-059"
+   ],
+   "optionCount": 3,
+   "prompt": "关于催化剂，下列说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l3-07",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k008",
+   "kpMap": [
+    "KP-056"
+   ],
+   "optionCount": 3,
+   "prompt": "硫、磷、铁丝在氧气中燃烧的反应，从反应类型看都属于？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l3-08",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k009",
+   "kpMap": [
+    "KP-054",
+    "KP-055",
+    "KP-059"
+   ],
+   "optionCount": 3,
+   "prompt": "过氧化氢溶液中加入二氧化锰后迅速冒气泡，要证明二氧化锰是催化剂，还需验证？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l3-09",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k008",
+   "kpMap": [
+    "KP-056",
+    "KP-057"
+   ],
+   "optionCount": 3,
+   "prompt": "下列关于分解反应与化合反应的说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l2-13",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k004",
+   "kpMap": [
+    "KP-077",
+    "KP-078",
+    "KP-079"
+   ],
+   "optionCount": 3,
+   "prompt": "某原子结构示意图中，圆圈内的数字表示？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l2-14",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k005",
+   "kpMap": [
+    "KP-078",
+    "KP-079"
+   ],
+   "optionCount": 3,
+   "prompt": "某原子结构示意图的弧线上依次标有 2、8、3，则该原子的核外电子层数和最外层电子",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l3-13",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k009",
+   "kpMap": [
+    "KP-087"
+   ],
+   "optionCount": 3,
+   "prompt": "下列元素符号书写正确的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l3-14",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k009",
+   "kpMap": [
+    "KP-086",
+    "KP-087"
+   ],
+   "optionCount": 3,
+   "prompt": "元素符号“Cu”除了表示铜元素，还可以表示？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l3-16",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k007",
+   "kpMap": [
+    "KP-111"
+   ],
+   "optionCount": 3,
+   "prompt": "氦气的化学式应该写成？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l3-17",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k007",
+   "kpMap": [
+    "KP-111",
+    "KP-112"
+   ],
+   "optionCount": 3,
+   "prompt": "下列单质的化学式书写正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-18",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "已知镁显 +2 价、氧显 -2 价，氧化镁的化学式是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-19",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-115"
+   ],
+   "optionCount": 3,
+   "prompt": "已知铝显 +3 价、氧显 -2 价，氧化铝的化学式是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-20",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-117"
+   ],
+   "optionCount": 3,
+   "prompt": "二氧化碳（CO₂）中碳、氧两种元素的质量比为？（C-12，O-16）",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-21",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-117"
+   ],
+   "optionCount": 3,
+   "prompt": "水（H₂O）中氢、氧两种元素的质量比为？（H-1，O-16）",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-22",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "氧化镁（MgO）的相对分子质量为？（Mg-24，O-16）",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-23",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-116"
+   ],
+   "optionCount": 3,
+   "prompt": "碳酸钙（CaCO₃）的相对分子质量为？（Ca-40，C-12，O-16）",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-13",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [
+    "KP-065"
+   ],
+   "optionCount": 3,
+   "prompt": "向一杯清水中滴入一滴品红溶液，静置后整杯水慢慢变红。这个现象说明？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-14",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [
+    "KP-065",
+    "KP-068",
+    "KP-069"
+   ],
+   "optionCount": 3,
+   "prompt": "做品红扩散实验时，把同样的品红溶液分别滴入等量冷水和热水，热水先变红。想要得出“",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-13",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k002",
+   "kpMap": [
+    "KP-096",
+    "KP-099"
+   ],
+   "optionCount": 3,
+   "prompt": "浑浊的河水中加入明矾搅拌后静置，水中悬浮的小颗粒逐渐沉到底部。明矾的作用是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-14",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k002",
+   "kpMap": [
+    "KP-095",
+    "KP-096"
+   ],
+   "optionCount": 3,
+   "prompt": "加入明矾静置沉降后，水仍不是纯水。下列说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l2-20",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-103"
+   ],
+   "optionCount": 3,
+   "prompt": "点燃纯净的氢气，在火焰上方罩一个干燥的小烧杯，除了杯壁出现水雾，还能观察到的现象",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l1-21",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "红磷在集气瓶中燃烧，观察到的现象是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-18",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-159",
+    "KP-165"
+   ],
+   "optionCount": 3,
+   "prompt": "实验室制取二氧化碳，装入药品时应？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-a4-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.a4",
+   "knowledgePointId": "chemistry.g9.v1.u07.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "探究燃烧条件的实验中，物质燃烧必须同时具备？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l1-c50-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k001",
+   "kpMap": [
+    "KP-121"
+   ],
+   "optionCount": 3,
+   "prompt": "拉瓦锡把氧化汞加热分解，分别称量反应前后的质量，发现？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l1-c50-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k001",
+   "kpMap": [
+    "KP-121",
+    "KP-123",
+    "KP-127"
+   ],
+   "optionCount": 3,
+   "prompt": "质量守恒定律的发现过程说明了什么？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l1-c55-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k001",
+   "kpMap": [
+    "KP-121",
+    "KP-123",
+    "KP-124",
+    "KP-127"
+   ],
+   "optionCount": 3,
+   "prompt": "波义耳、罗蒙诺索夫、拉瓦锡都做过加热金属的定量实验，这些实验的意义是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l1-c55-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k001",
+   "kpMap": [
+    "KP-121",
+    "KP-123",
+    "KP-124",
+    "KP-127"
+   ],
+   "optionCount": 3,
+   "prompt": "质量守恒定律的发现过程，主要说明科学结论是怎样得来的？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-c50-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k002",
+   "kpMap": [
+    "KP-137",
+    "KP-138"
+   ],
+   "optionCount": 3,
+   "prompt": "下列物质中，常用于吸附色素和异味的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-c50-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k002",
+   "kpMap": [
+    "KP-143"
+   ],
+   "optionCount": 3,
+   "prompt": "焦炭在工业上的主要用途是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-l2-c50-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k007",
+   "kpMap": [
+    "KP-148",
+    "KP-149"
+   ],
+   "optionCount": 3,
+   "prompt": "二氧化碳与水反应生成的碳酸，受热时会？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-c50-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k007",
+   "kpMap": [
+    "KP-148",
+    "KP-149"
+   ],
+   "optionCount": 3,
+   "prompt": "加热通入二氧化碳后变红的紫色石蕊溶液，现象是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-c50-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k004",
+   "kpMap": [
+    "KP-153"
+   ],
+   "optionCount": 3,
+   "prompt": "二氧化碳浓度过高会使人窒息，主要原因是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-c50-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k004",
+   "kpMap": [
+    "KP-145"
+   ],
+   "optionCount": 3,
+   "prompt": "进入久未开启的菜窖前，应先做灯火实验，目的是检验？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-l2-c50-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k006",
+   "kpMap": [
+    "KP-154",
+    "KP-156"
+   ],
+   "optionCount": 3,
+   "prompt": "二氧化碳捕集、利用与封存的主要目的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-c50-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k006",
+   "kpMap": [
+    "KP-152",
+    "KP-156"
+   ],
+   "optionCount": 3,
+   "prompt": "下列属于二氧化碳“利用”的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-c50-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-160",
+    "KP-162"
+   ],
+   "optionCount": 3,
+   "prompt": "设计制取气体的装置时，选择发生装置的依据是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-c50-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-162"
+   ],
+   "optionCount": 3,
+   "prompt": "设计制取二氧化碳的方案后，还应做的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-a3-c50-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.a3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-166",
+    "KP-167"
+   ],
+   "optionCount": 3,
+   "prompt": "要证明汽水中含有二氧化碳，应将产生的气体通入？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-a3-c50-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.a3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-167"
+   ],
+   "optionCount": 3,
+   "prompt": "汽水打开瓶盖冒出大量气泡，说明气体溶解度？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l1-c48-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k005",
+   "kpMap": [
+    "KP-038",
+    "KP-039",
+    "KP-062"
+   ],
+   "optionCount": 3,
+   "prompt": "医疗急救和航天员呼吸主要利用氧气的哪个性质？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-c48-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k006",
+   "kpMap": [
+    "KP-042"
+   ],
+   "optionCount": 3,
+   "prompt": "某地空气质量指数为 30，说明空气质量？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l2-c48-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k007",
+   "kpMap": [
+    "KP-050"
+   ],
+   "optionCount": 3,
+   "prompt": "食物腐烂、酿醋这类进行得很慢、不易察觉的氧化反应叫？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l2-c48-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k007",
+   "kpMap": [
+    "KP-050"
+   ],
+   "optionCount": 3,
+   "prompt": "下列变化中，属于缓慢氧化的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l3-c48-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k010",
+   "kpMap": [
+    "KP-051"
+   ],
+   "optionCount": 3,
+   "prompt": "工业制氧时，把液态空气升温，利用的是氮气与氧气的什么不同？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l3-c48-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k016",
+   "kpMap": [
+    "KP-053",
+    "KP-054",
+    "KP-056",
+    "KP-057"
+   ],
+   "optionCount": 3,
+   "prompt": "下列哪个文字表达式表示的反应是分解反应？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l3-c48-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k008",
+   "kpMap": [
+    "KP-057",
+    "KP-058"
+   ],
+   "optionCount": 3,
+   "prompt": "把物质分为纯净物和混合物，这种思路属于？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l3-c48-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k008",
+   "kpMap": [
+    "KP-056",
+    "KP-057"
+   ],
+   "optionCount": 3,
+   "prompt": "把化学反应分为化合反应和分解反应，分类的依据是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-a1-c48-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.a1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [
+    "KP-060",
+    "KP-063"
+   ],
+   "optionCount": 3,
+   "prompt": "检查制氧装置气密性时，导管一端放入水中，双手紧握试管，应看到？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-a1-c48-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.a1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k018",
+   "kpMap": [
+    "KP-058"
+   ],
+   "optionCount": 3,
+   "prompt": "探究实验的一般思路里，形成结论之前要先做？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-a1-c48-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.a1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [
+    "KP-060",
+    "KP-061",
+    "KP-063"
+   ],
+   "optionCount": 3,
+   "prompt": "收集的氧气不纯，可能的原因是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-22",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k002",
+   "kpMap": [
+    "KP-173",
+    "KP-174"
+   ],
+   "optionCount": 3,
+   "prompt": "简易灭火器中，碳酸钠与盐酸混合能灭火，主要是因为生成了？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-23",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k002",
+   "kpMap": [
+    "KP-173",
+    "KP-176"
+   ],
+   "optionCount": 3,
+   "prompt": "设计简易灭火器时，下列做法不合适的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-24",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k002",
+   "kpMap": [
+    "KP-173",
+    "KP-174"
+   ],
+   "optionCount": 3,
+   "prompt": "档案室、精密仪器起火，适合选用哪种灭火器？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-25",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k002",
+   "kpMap": [
+    "KP-172",
+    "KP-173",
+    "KP-174"
+   ],
+   "optionCount": 3,
+   "prompt": "二氧化碳灭火器主要通过什么方式灭火？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-26",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k002",
+   "kpMap": [
+    "KP-175"
+   ],
+   "optionCount": 3,
+   "prompt": "发现火险后，首先应该？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-27",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k002",
+   "kpMap": [
+    "KP-175"
+   ],
+   "optionCount": 3,
+   "prompt": "楼内起火、浓烟弥漫时，自救的正确做法是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-28",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k003",
+   "kpMap": [
+    "KP-176"
+   ],
+   "optionCount": 3,
+   "prompt": "可燃气体与空气混合，遇明火会爆炸的前提是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-29",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k005",
+   "kpMap": [
+    "KP-178"
+   ],
+   "optionCount": 3,
+   "prompt": "下列变化中，属于放出热量的化学反应是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-30",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k005",
+   "kpMap": [
+    "KP-179"
+   ],
+   "optionCount": 3,
+   "prompt": "生石灰与水反应放热，实验时可观察到？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-31",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k005",
+   "kpMap": [
+    "KP-178"
+   ],
+   "optionCount": 3,
+   "prompt": "化学反应中的能量变化，通常表现为？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-32",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k001",
+   "kpMap": [
+    "KP-169",
+    "KP-170",
+    "KP-171"
+   ],
+   "optionCount": 3,
+   "prompt": "用控制变量法探究燃烧条件时，应当？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l1-33",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l1",
+   "knowledgePointId": "chemistry.g9.v1.u07.k001",
+   "kpMap": [
+    "KP-169",
+    "KP-171"
+   ],
+   "optionCount": 3,
+   "prompt": "要探究“燃烧是否需要氧气”，应控制不变的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l2-19",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k006",
+   "kpMap": [
+    "KP-181"
+   ],
+   "optionCount": 3,
+   "prompt": "煤隔绝空气加强热，可以得到？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-20",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k006",
+   "kpMap": [
+    "KP-180"
+   ],
+   "optionCount": 3,
+   "prompt": "下列关于煤的说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-21",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k006",
+   "kpMap": [
+    "KP-181",
+    "KP-182"
+   ],
+   "optionCount": 3,
+   "prompt": "石油分馏得到汽油、煤油、柴油，利用的是各成分的？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-22",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k006",
+   "kpMap": [
+    "KP-183"
+   ],
+   "optionCount": 3,
+   "prompt": "液化石油气使用时应特别注意？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-23",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k008",
+   "kpMap": [
+    "KP-184"
+   ],
+   "optionCount": 3,
+   "prompt": "点燃天然气前应先？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l2-24",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k008",
+   "kpMap": [
+    "KP-184",
+    "KP-190"
+   ],
+   "optionCount": 3,
+   "prompt": "实验 7-2 中，在天然气火焰上方罩干燥烧杯，内壁出现水雾，说明产物有？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l2-25",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k008",
+   "kpMap": [
+    "KP-185"
+   ],
+   "optionCount": 3,
+   "prompt": "沼气的主要成分是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-26",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k008",
+   "kpMap": [
+    "KP-185"
+   ],
+   "optionCount": 3,
+   "prompt": "可燃冰的主要成分是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-27",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k006",
+   "kpMap": [
+    "KP-180",
+    "KP-186",
+    "KP-187"
+   ],
+   "optionCount": 3,
+   "prompt": "化石能源按目前开采速度，可开采年限有限，说明它们？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-28",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k006",
+   "kpMap": [
+    "KP-186",
+    "KP-187",
+    "KP-189",
+    "KP-191"
+   ],
+   "optionCount": 3,
+   "prompt": "面对化石能源储量有限，下列做法合理的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-29",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k006",
+   "kpMap": [
+    "KP-182",
+    "KP-183"
+   ],
+   "optionCount": 3,
+   "prompt": "液化石油气来自哪里？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l3-15",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k009",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "元素周期表一共有多少个周期（横行）和多少个族（纵列）？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l3-16",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k009",
+   "kpMap": [
+    "KP-089"
+   ],
+   "optionCount": 3,
+   "prompt": "在周期表中，同一周期从左到右，原子序数怎样变化？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l3-17",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k007",
+   "kpMap": [
+    "KP-088"
+   ],
+   "optionCount": 3,
+   "prompt": "元素名称带“钅”字旁的，通常是什么元素？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l3-18",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k007",
+   "kpMap": [
+    "KP-088"
+   ],
+   "optionCount": 3,
+   "prompt": "“氧”“氢”“氮”等元素名称都带“气”字头，说明它们的单质常温下是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l2-15",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k006",
+   "kpMap": [
+    "KP-081"
+   ],
+   "optionCount": 3,
+   "prompt": "镁原子失去 2 个电子形成镁离子，其符号应写为？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l2-16",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k006",
+   "kpMap": [
+    "KP-077",
+    "KP-078",
+    "KP-079",
+    "KP-081"
+   ],
+   "optionCount": 3,
+   "prompt": "某粒子结构示意图中，圆圈内为 17，核外电子共 18 个，这个粒子是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-24",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-112",
+    "KP-115"
+   ],
+   "optionCount": 3,
+   "prompt": "已知钙显 +2 价、氯显 -1 价，氯化钙的化学式是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-25",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-116",
+    "KP-118"
+   ],
+   "optionCount": 3,
+   "prompt": "硝酸铵（NH₄NO₃）中，氮元素的质量分数约为？（N-14，H-1，O-16）",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l1-c50r-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k002",
+   "kpMap": [
+    "KP-122",
+    "KP-123",
+    "KP-126",
+    "KP-127"
+   ],
+   "optionCount": 3,
+   "prompt": "在敞口烧杯中，铁钉与硫酸铜溶液反应前后总质量基本不变，原因是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-l1-c50r-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k002",
+   "kpMap": [
+    "KP-122"
+   ],
+   "optionCount": 3,
+   "prompt": "探究铜与氧气反应前后总质量时，应把铜粉放在？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-l1-c50r-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k002",
+   "kpMap": [
+    "KP-125"
+   ],
+   "optionCount": 3,
+   "prompt": "镁条在空气中燃烧，若收集所有生成物称量，其质量比原镁条？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-l1-c50r-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k002",
+   "kpMap": [
+    "KP-124",
+    "KP-125"
+   ],
+   "optionCount": 3,
+   "prompt": "镁条燃烧的实验中，部分白烟逸散，会使称得的生成物质量？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-l2-c50r-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k007",
+   "kpMap": [
+    "KP-128",
+    "KP-129",
+    "KP-133",
+    "KP-134"
+   ],
+   "optionCount": 3,
+   "prompt": "利用化学方程式计算时，代入的反应物质量应是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l2-c50r-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l2",
+   "knowledgePointId": "chemistry.g9.v1.u05.k007",
+   "kpMap": [
+    "KP-134"
+   ],
+   "optionCount": 3,
+   "prompt": "含杂质的石灰石样品，直接用样品质量代入方程式计算，会？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-c50r-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k003",
+   "kpMap": [
+    "KP-143"
+   ],
+   "optionCount": 3,
+   "prompt": "碳在高温下能把金属氧化物中的金属还原出来，体现碳的？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-l1-c50r-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k003",
+   "kpMap": [
+    "KP-141"
+   ],
+   "optionCount": 3,
+   "prompt": "二氧化碳通过灼热的炭层，发生的反应是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-c50r-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k007",
+   "kpMap": [
+    "KP-151"
+   ],
+   "optionCount": 3,
+   "prompt": "固体二氧化碳俗称干冰，可用于？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-c50r-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k007",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "干冰升华的过程属于？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-c50r-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k004",
+   "kpMap": [
+    "KP-145",
+    "KP-152",
+    "KP-153"
+   ],
+   "optionCount": 3,
+   "prompt": "下列属于二氧化碳用途的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-c50r-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k004",
+   "kpMap": [
+    "KP-145",
+    "KP-147",
+    "KP-156",
+    "KP-157",
+    "KP-158"
+   ],
+   "optionCount": 3,
+   "prompt": "二氧化碳可用于灭火，利用了它的？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-c50r-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-160"
+   ],
+   "optionCount": 3,
+   "prompt": "固体与液体常温反应制取气体，发生装置应选？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-c50r-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "加热固体制取气体，试管口应略向下倾斜，目的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-c50r-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-159",
+    "KP-160",
+    "KP-164"
+   ],
+   "optionCount": 3,
+   "prompt": "实验室制取气体的一般思路，先确定的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-c50r-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-161"
+   ],
+   "optionCount": 3,
+   "prompt": "选择气体收集方法，主要依据气体的？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l1-15",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [
+    "KP-069"
+   ],
+   "optionCount": 3,
+   "prompt": "做“探究分子运动”实验时，装浓氨水的小杯与装酚酞溶液的小杯没有接触，酚酞溶液却变",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l1-16",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [
+    "KP-065",
+    "KP-068",
+    "KP-069"
+   ],
+   "optionCount": 3,
+   "prompt": "品红滴入静止的水中，整杯水慢慢变红。这一现象说明什么？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-17",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [
+    "KP-066",
+    "KP-072"
+   ],
+   "optionCount": 3,
+   "prompt": "下列物质中，由原子直接构成的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-18",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [
+    "KP-066",
+    "KP-068",
+    "KP-070",
+    "KP-072"
+   ],
+   "optionCount": 3,
+   "prompt": "关于物质的构成，下列说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-19",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [
+    "KP-067",
+    "KP-070"
+   ],
+   "optionCount": 3,
+   "prompt": "一滴水里有数不清的水分子，这说明什么？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-20",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [
+    "KP-065",
+    "KP-067"
+   ],
+   "optionCount": 3,
+   "prompt": "把一杯糖水喝一口，都是甜的。这说明分子的哪个特点？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-21",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k003",
+   "kpMap": [
+    "KP-071",
+    "KP-073",
+    "KP-074"
+   ],
+   "optionCount": 3,
+   "prompt": "“氢分子分成氢原子，氯分子分成氯原子，氢原子和氯原子重新结合成氯化氢分子”，这个",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-22",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k003",
+   "kpMap": [
+    "KP-071",
+    "KP-074",
+    "KP-075"
+   ],
+   "optionCount": 3,
+   "prompt": "氢气在氯气中燃烧前后，不变的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-23",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k003",
+   "kpMap": [
+    "KP-075"
+   ],
+   "optionCount": 3,
+   "prompt": "最早提出“物质由不可再分的微小粒子组成”这一猜想的是古希腊的？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-24",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k003",
+   "kpMap": [
+    "KP-075"
+   ],
+   "optionCount": 3,
+   "prompt": "十九世纪初提出原子论的科学家是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l2-22",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k004",
+   "kpMap": [
+    "KP-078"
+   ],
+   "optionCount": 3,
+   "prompt": "氯原子核外电子分三层排布，最外层有 7 个电子。它容易？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l2-23",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k004",
+   "kpMap": [
+    "KP-077",
+    "KP-079"
+   ],
+   "optionCount": 3,
+   "prompt": "原子结构示意图中，圆圈内的数字表示？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l2-17",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k005",
+   "kpMap": [
+    "KP-080"
+   ],
+   "optionCount": 3,
+   "prompt": "下列原子中，最外层电子数为 8 的稳定结构是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l2-18",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "钠原子最外层只有 1 个电子，它在化学反应中容易？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l2-19",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k005",
+   "kpMap": [
+    "KP-080",
+    "KP-082"
+   ],
+   "optionCount": 3,
+   "prompt": "决定原子化学性质的主要因素是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l2-20",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k006",
+   "kpMap": [
+    "KP-082"
+   ],
+   "optionCount": 3,
+   "prompt": "相对原子质量是以什么为标准得出的比值？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l2-21",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l2",
+   "knowledgePointId": "chemistry.g9.v1.u03.k006",
+   "kpMap": [
+    "KP-082"
+   ],
+   "optionCount": 3,
+   "prompt": "关于相对原子质量，下列说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l3-21",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k007",
+   "kpMap": [
+    "KP-086"
+   ],
+   "optionCount": 3,
+   "prompt": "化学变化前后，一定不变的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l3-22",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k007",
+   "kpMap": [
+    "KP-087"
+   ],
+   "optionCount": 3,
+   "prompt": "氯的元素符号应写成？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l3-23",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k008",
+   "kpMap": [
+    "KP-086"
+   ],
+   "optionCount": 3,
+   "prompt": "“Fe”可以表示的意义不包括？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l3-24",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列名称中，“汞”常温下是液态金属，其元素符号是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l3-19",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k008",
+   "kpMap": [
+    "KP-088"
+   ],
+   "optionCount": 3,
+   "prompt": "“硫”的元素名称带“石”字旁，说明它属于？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l3-20",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l3",
+   "knowledgePointId": "chemistry.g9.v1.u03.k008",
+   "kpMap": [
+    "KP-088"
+   ],
+   "optionCount": 3,
+   "prompt": "为许多元素确定中文名称的清末化学家是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l1-15",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "地球上的水大部分是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-16",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k001",
+   "kpMap": [
+    "KP-091"
+   ],
+   "optionCount": 3,
+   "prompt": "我国水资源的特点是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-17",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k002",
+   "kpMap": [
+    "KP-096"
+   ],
+   "optionCount": 3,
+   "prompt": "向浑浊的水中加入明矾搅拌后静置，主要作用是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-18",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k002",
+   "kpMap": [
+    "KP-092"
+   ],
+   "optionCount": 3,
+   "prompt": "下列方法中，可以实现海水淡化的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-19",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k003",
+   "kpMap": [
+    "KP-099"
+   ],
+   "optionCount": 3,
+   "prompt": "含较多可溶性钙、镁化合物的水叫？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-20",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k003",
+   "kpMap": [
+    "KP-099"
+   ],
+   "optionCount": 3,
+   "prompt": "长期使用硬水可能带来的危害是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-21",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k003",
+   "kpMap": [
+    "KP-091",
+    "KP-093",
+    "KP-094"
+   ],
+   "optionCount": 3,
+   "prompt": "南水北调这类工程的主要目的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l2-21",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k004",
+   "kpMap": [
+    "KP-101"
+   ],
+   "optionCount": 3,
+   "prompt": "关于氢气的物理性质，下列说法正确的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l2-22",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-102"
+   ],
+   "optionCount": 3,
+   "prompt": "点燃氢气前必须先做的一步是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l2-23",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-101"
+   ],
+   "optionCount": 3,
+   "prompt": "纯净的氢气在空气中燃烧，火焰的颜色是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l2-24",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-103"
+   ],
+   "optionCount": 3,
+   "prompt": "氢气燃烧时，在火焰上方罩一个干燥的冷烧杯，杯壁会？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l2-25",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-105",
+    "KP-108"
+   ],
+   "optionCount": 3,
+   "prompt": "最先指出“水不是一种元素，而是由氢、氧两种元素组成”的科学家是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l2-26",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-105",
+    "KP-107",
+    "KP-108"
+   ],
+   "optionCount": 3,
+   "prompt": "把物质按组成分为单质、化合物，这种做法属于？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l2-27",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-107",
+    "KP-108"
+   ],
+   "optionCount": 3,
+   "prompt": "按组成分类，氢气和水分别属于？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-33",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k006",
+   "kpMap": [
+    "KP-109",
+    "KP-111"
+   ],
+   "optionCount": 3,
+   "prompt": "下列物质的化学式，用元素符号直接表示的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-34",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k006",
+   "kpMap": [
+    "KP-109",
+    "KP-111"
+   ],
+   "optionCount": 3,
+   "prompt": "氖气的化学式是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-26",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "“2H₂”表示？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-27",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k007",
+   "kpMap": [
+    "KP-109",
+    "KP-112",
+    "KP-113",
+    "KP-115"
+   ],
+   "optionCount": 3,
+   "prompt": "已知 Al 为 +3 价、O 为 −2 价，氧化铝的化学式是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-28",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k007",
+   "kpMap": [
+    "KP-109"
+   ],
+   "optionCount": 3,
+   "prompt": "已知 Mg 为 +2 价、Cl 为 −1 价，氯化镁的化学式是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-29",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-116"
+   ],
+   "optionCount": 3,
+   "prompt": "二氧化碳（CO₂）的相对分子质量是？（C-12，O-16）",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-30",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-117"
+   ],
+   "optionCount": 3,
+   "prompt": "水（H₂O）中氢、氧元素的质量比是？（H-1，O-16）",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-31",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-118"
+   ],
+   "optionCount": 3,
+   "prompt": "二氧化碳中碳元素的质量分数约为？（C-12，O-16）",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-32",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-116",
+    "KP-117",
+    "KP-118"
+   ],
+   "optionCount": 3,
+   "prompt": "计算氧化镁（MgO）中镁元素的质量分数，正确的算式是？（Mg-24，O-16）",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-40",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-193"
+   ],
+   "optionCount": 3,
+   "prompt": "看产品说明书标签时，想比较不同产品里某种元素含得多不多，可以先根据化学式计算什么",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-41",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-193"
+   ],
+   "optionCount": 3,
+   "prompt": "标签上写着成分是水（H₂O）。要算其中氢元素的质量分数，算式是？（H-1，O-1",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-25",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k002",
+   "kpMap": [
+    "KP-066"
+   ],
+   "optionCount": 3,
+   "prompt": "下列物质中，由分子构成的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-26",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k002",
+   "kpMap": [
+    "KP-066"
+   ],
+   "optionCount": 3,
+   "prompt": "构成物质的微观粒子有哪几类？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-27",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k002",
+   "kpMap": [
+    "KP-072"
+   ],
+   "optionCount": 3,
+   "prompt": "一个水分子由什么构成？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l1-28",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k002",
+   "kpMap": [
+    "KP-072",
+    "KP-075"
+   ],
+   "optionCount": 3,
+   "prompt": "关于分子和原子的关系，正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u05-l1-c46-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k001",
+   "kpMap": [
+    "KP-122"
+   ],
+   "optionCount": 3,
+   "prompt": "教材探究：在密闭容器里加热铜丝，反应前后称量整个装置的总质量，天平的情况是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-l1-c46-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k001",
+   "kpMap": [
+    "KP-122"
+   ],
+   "optionCount": 3,
+   "prompt": "把铁钉放入硫酸铜溶液中，反应前后称量烧杯及其中物质的总质量，结果是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-l1-c46-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k001",
+   "kpMap": [
+    "KP-125"
+   ],
+   "optionCount": 3,
+   "prompt": "实验 5-2：镁条在空气中燃烧后，收集到的白色固体质量比原来的镁条大，原因是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u05-l1-c46-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u05.l1",
+   "knowledgePointId": "chemistry.g9.v1.u05.k001",
+   "kpMap": [
+    "KP-125"
+   ],
+   "optionCount": 3,
+   "prompt": "镁条燃烧时若有一部分白烟逸散到空气中，用白色固体质量与镁条质量比较，可能出现的结",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-l3-c46-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-160",
+    "KP-162",
+    "KP-164"
+   ],
+   "optionCount": 3,
+   "prompt": "实验室制取气体的一般思路中，确定气体发生装置时，主要依据是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l3-c46-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l3",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-146",
+    "KP-161",
+    "KP-162",
+    "KP-164"
+   ],
+   "optionCount": 3,
+   "prompt": "实验室制取气体的一般思路中，确定收集装置时，应考虑气体的哪些性质？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-29",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [
+    "KP-069"
+   ],
+   "optionCount": 3,
+   "prompt": "“探究分子运动”中，把装浓氨水的小杯和装酚酞溶液的小杯一起罩在大烧杯下，酚酞溶液",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l1-22",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k002",
+   "kpMap": [
+    "KP-092"
+   ],
+   "optionCount": 3,
+   "prompt": "用蒸馏法淡化海水，收集到的淡水与剩余的海水相比，哪项正确？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-23",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k003",
+   "kpMap": [
+    "KP-091",
+    "KP-093",
+    "KP-094"
+   ],
+   "optionCount": 3,
+   "prompt": "修建都江堰、南水北调等调水工程，体现了人们对水资源的什么做法？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l2-28",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-105",
+    "KP-108"
+   ],
+   "optionCount": 3,
+   "prompt": "关于“水的组成”的认识过程，下列说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l2-29",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [
+    "KP-106"
+   ],
+   "optionCount": 3,
+   "prompt": "用微观示意图表示水分子分解：水分子分解、原子重新组合后，下列哪项不变？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-c53-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k013",
+   "kpMap": [
+    "KP-032",
+    "KP-034"
+   ],
+   "optionCount": 3,
+   "prompt": "拉瓦锡用汞在密闭容器中加热研究空气成分，得出的结论是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l1-c53-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k013",
+   "kpMap": [
+    "KP-032",
+    "KP-033",
+    "KP-034",
+    "KP-036"
+   ],
+   "optionCount": 3,
+   "prompt": "关于拉瓦锡的实验，下列说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-c53-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k014",
+   "kpMap": [
+    "KP-033"
+   ],
+   "optionCount": 3,
+   "prompt": "下列哪一组气体属于空气中的稀有气体？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l1-c53-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k014",
+   "kpMap": [
+    "KP-032",
+    "KP-033",
+    "KP-039",
+    "KP-040"
+   ],
+   "optionCount": 3,
+   "prompt": "关于稀有气体的发现，下列说法符合教材的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-c53-05",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k015",
+   "kpMap": [
+    "KP-035",
+    "KP-037",
+    "KP-038"
+   ],
+   "optionCount": 3,
+   "prompt": "用数字化传感器测定红磷燃烧过程中瓶内氧气的含量，其优点是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-c53-06",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k015",
+   "kpMap": [
+    "KP-035",
+    "KP-037"
+   ],
+   "optionCount": 3,
+   "prompt": "数字化实验测得氧气含量曲线先下降后趋于平稳，说明？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l3-c53-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k016",
+   "kpMap": [
+    "KP-052",
+    "KP-053"
+   ],
+   "optionCount": 3,
+   "prompt": "下列哪个文字表达式正确表示加热高锰酸钾制氧气？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l3-c53-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k017",
+   "kpMap": [
+    "KP-055",
+    "KP-059"
+   ],
+   "optionCount": 3,
+   "prompt": "工业上合成氨、炼制石油时常使用催化剂，主要作用是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l3-c53-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k017",
+   "kpMap": [
+    "KP-055",
+    "KP-059"
+   ],
+   "optionCount": 3,
+   "prompt": "关于催化剂在化工生产中的应用，下列说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-a1-c53-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.a1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k018",
+   "kpMap": [
+    "KP-058",
+    "KP-064"
+   ],
+   "optionCount": 3,
+   "prompt": "实验探究的一般思路中，“明确探究目的”之后紧接着的一步是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-a1-c53-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.a1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k018",
+   "kpMap": [
+    "KP-058",
+    "KP-064"
+   ],
+   "optionCount": 3,
+   "prompt": "实验探究的最后一步是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-c56-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k003",
+   "kpMap": [
+    "KP-097"
+   ],
+   "optionCount": 3,
+   "prompt": "过滤操作中，漏斗下端的管口应该？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u03-l1-30",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [
+    "KP-192"
+   ],
+   "optionCount": 3,
+   "prompt": "分子探针能与特定的分子结合并把它标记出来。它主要可以帮助人们做什么？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u03-l1-31",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u03.l1",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [
+    "KP-192"
+   ],
+   "optionCount": 3,
+   "prompt": "关于分子探针，下列说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-c61-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k009",
+   "kpMap": [
+    "KP-154"
+   ],
+   "optionCount": 3,
+   "prompt": "自然界碳循环中，能把大气中的二氧化碳转化为有机物的过程是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-c61-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k009",
+   "kpMap": [
+    "KP-154"
+   ],
+   "optionCount": 3,
+   "prompt": "下列过程中，会向大气释放二氧化碳的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-c61-03",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k010",
+   "kpMap": [
+    "KP-155"
+   ],
+   "optionCount": 3,
+   "prompt": "“碳中和”的含义是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l2-c61-04",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l2",
+   "knowledgePointId": "chemistry.g9.v1.u06.k010",
+   "kpMap": [
+    "KP-155"
+   ],
+   "optionCount": 3,
+   "prompt": "“碳达峰”是指？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-x5-c61-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.x5",
+   "knowledgePointId": "chemistry.g9.v1.u06.k011",
+   "kpMap": [
+    "KP-168"
+   ],
+   "optionCount": 3,
+   "prompt": "设计碳中和方案时，下列思路合理的是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-x5-c61-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.x5",
+   "knowledgePointId": "chemistry.g9.v1.u06.k011",
+   "kpMap": [
+    "KP-168"
+   ],
+   "optionCount": 3,
+   "prompt": "借助碳循环分析，下列属于“增加吸收”的做法是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l3-42",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-114"
+   ],
+   "optionCount": 3,
+   "prompt": "氢氧根（OH）、硫酸根（SO₄）这类由几个原子结合成的集体，常叫什么？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u04-l3-43",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l3",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [
+    "KP-114"
+   ],
+   "optionCount": 3,
+   "prompt": "氢氧根 OH 的化合价是 −1。写氢氧化钠（钠为 +1）的化学式，正确的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u06-l1-c66-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k001",
+   "kpMap": [
+    "KP-139"
+   ],
+   "optionCount": 3,
+   "prompt": "碳纳米管和石墨烯与金刚石、石墨、C₆₀ 相比，组成上有什么共同点？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u06-l1-c66-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u06.l1",
+   "knowledgePointId": "chemistry.g9.v1.u06.k001",
+   "kpMap": [
+    "KP-139"
+   ],
+   "optionCount": 3,
+   "prompt": "碳纳米管、石墨烯、C₆₀ 的性质各有特色，主要是因为它们的什么不同？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u07-l2-c66-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k008",
+   "kpMap": [
+    "KP-188"
+   ],
+   "optionCount": 3,
+   "prompt": "实验室里制取氢气，常用的药品是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u07-l2-c66-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u07.l2",
+   "knowledgePointId": "chemistry.g9.v1.u07.k008",
+   "kpMap": [
+    "KP-188"
+   ],
+   "optionCount": 3,
+   "prompt": "氢气难溶于水、密度比空气小，实验室收集氢气可以用？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "lq-u02-l1-c65-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k006",
+   "kpMap": [
+    "KP-042"
+   ],
+   "optionCount": 3,
+   "prompt": "下列哪一项属于计入空气质量指数（AQI）的污染物？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u02-l1-c65-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u02.l1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k006",
+   "kpMap": [
+    "KP-041"
+   ],
+   "optionCount": 3,
+   "prompt": "下列哪种现象与空气污染有关？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-c65-01",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k002",
+   "kpMap": [
+    "KP-095"
+   ],
+   "optionCount": 3,
+   "prompt": "自来水厂净水的过程中，用来杀灭水中细菌的一步是？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l1-c65-02",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l1",
+   "knowledgePointId": "chemistry.g9.v1.u04.k004",
+   "kpMap": [
+    "KP-100"
+   ],
+   "optionCount": 3,
+   "prompt": "做蒸馏实验时，下列做法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-q1",
+   "source": "chemistry_unit1_questions.json#U1A",
+   "lesson": "单元题组 U1A",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列变化中，属于化学变化的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-q2",
+   "source": "chemistry_unit1_questions.json#U1A",
+   "lesson": "单元题组 U1A",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列描述中，属于化学性质的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-q3",
+   "source": "chemistry_unit1_questions.json#U1A",
+   "lesson": "单元题组 U1A",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [
+    "KP-011"
+   ],
+   "optionCount": 3,
+   "prompt": "下列描述中，属于物理性质的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-q4",
+   "source": "chemistry_unit1_questions.json#U1A",
+   "lesson": "单元题组 U1A",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列现象中，能说明发生了化学变化的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-q5",
+   "source": "chemistry_unit1_questions.json#U1A",
+   "lesson": "单元题组 U1A",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列过程中，没有新物质生成的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-q6",
+   "source": "chemistry_unit1_questions.json#U1A",
+   "lesson": "单元题组 U1A",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "判断一个变化是不是化学变化，最根本的依据是？",
+   "status": "需换"
+  },
+  {
+   "id": "u1b-q1",
+   "source": "chemistry_unit1_questions.json#U1B",
+   "lesson": "单元题组 U1B",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-016"
+   ],
+   "optionCount": 3,
+   "prompt": "可用作少量试剂的反应容器，常温或加热时都可使用的仪器是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u1b-q2",
+   "source": "chemistry_unit1_questions.json#U1B",
+   "lesson": "单元题组 U1B",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-016"
+   ],
+   "optionCount": 3,
+   "prompt": "要量取一定体积的液体，应选用哪种仪器？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u1b-q3",
+   "source": "chemistry_unit1_questions.json#U1B",
+   "lesson": "单元题组 U1B",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-016"
+   ],
+   "optionCount": 3,
+   "prompt": "用来固定和支持各种仪器的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u1b-q4",
+   "source": "chemistry_unit1_questions.json#U1B",
+   "lesson": "单元题组 U1B",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-025"
+   ],
+   "optionCount": 3,
+   "prompt": "给试管里的液体加热时，液体体积一般不超过试管容积的多少？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u1b-q5",
+   "source": "chemistry_unit1_questions.json#U1B",
+   "lesson": "单元题组 U1B",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-024"
+   ],
+   "optionCount": 3,
+   "prompt": "用酒精灯给物质加热时，应该使用火焰的哪一部分？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u1b-q6",
+   "source": "chemistry_unit1_questions.json#U1B",
+   "lesson": "单元题组 U1B",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-024"
+   ],
+   "optionCount": 3,
+   "prompt": "熄灭酒精灯的正确方法是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u1a-l2-q1",
+   "source": "chemistry_unit1_questions.json#U1A-L2",
+   "lesson": "单元题组 U1A-L2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "铁钉放在潮湿空气中一段时间后，表面出现红褐色的锈迹。这一变化属于？",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-l2-q2",
+   "source": "chemistry_unit1_questions.json#U1A-L2",
+   "lesson": "单元题组 U1A-L2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "干冰放在桌面上会逐渐消失变成气体，没有新物质生成。这一变化属于？",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-l2-q3",
+   "source": "chemistry_unit1_questions.json#U1A-L2",
+   "lesson": "单元题组 U1A-L2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "蜡烛点燃后，石蜡先熔化，再燃烧。其中属于化学变化的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-l2-q4",
+   "source": "chemistry_unit1_questions.json#U1A-L2",
+   "lesson": "单元题组 U1A-L2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "小明看到水沸腾时冒出大量气泡，便判断这是化学变化。他的判断？",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-l2-q5",
+   "source": "chemistry_unit1_questions.json#U1A-L2",
+   "lesson": "单元题组 U1A-L2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列用途主要利用了化学性质的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-l2-q6",
+   "source": "chemistry_unit1_questions.json#U1A-L2",
+   "lesson": "单元题组 U1A-L2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列变化中，既有新物质生成，又伴有能量变化的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u1b-l2-q1",
+   "source": "chemistry_unit1_questions.json#U1B-L2",
+   "lesson": "单元题组 U1B-L2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "要直接加热约 5mL 液体，最适合选用哪种仪器？",
+   "status": "需换"
+  },
+  {
+   "id": "u1b-l2-q2",
+   "source": "chemistry_unit1_questions.json#U1B-L2",
+   "lesson": "单元题组 U1B-L2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-025"
+   ],
+   "optionCount": 3,
+   "prompt": "用酒精灯加热试管里的液体，正确的做法是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u1b-l2-q3",
+   "source": "chemistry_unit1_questions.json#U1B-L2",
+   "lesson": "单元题组 U1B-L2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "要量取 8mL 水，最适合使用哪种量筒？",
+   "status": "需换"
+  },
+  {
+   "id": "u1b-l2-q4",
+   "source": "chemistry_unit1_questions.json#U1B-L2",
+   "lesson": "单元题组 U1B-L2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-024"
+   ],
+   "optionCount": 3,
+   "prompt": "实验结束后，熄灭酒精灯的正确做法是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u1b-l2-q5",
+   "source": "chemistry_unit1_questions.json#U1B-L2",
+   "lesson": "单元题组 U1B-L2",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列操作中，正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-l3-q1",
+   "source": "chemistry_unit1_questions.json#U1A-L3",
+   "lesson": "单元题组 U1A-L3",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "家中水壶内壁结了一层水垢（主要成分是碳酸钙），用食醋浸泡后会产生气泡。这一变化属",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-l3-q2",
+   "source": "chemistry_unit1_questions.json#U1A-L3",
+   "lesson": "单元题组 U1A-L3",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "冬天，玻璃窗内侧出现一层水珠，是室内的水蒸气遇冷变成了液态水。这一变化属于？",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-l3-q3",
+   "source": "chemistry_unit1_questions.json#U1A-L3",
+   "lesson": "单元题组 U1A-L3",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "把一小段铜丝放在酒精灯火焰上灼烧，表面变成黑色。这一变化属于？",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-l3-q4",
+   "source": "chemistry_unit1_questions.json#U1A-L3",
+   "lesson": "单元题组 U1A-L3",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列哪一项现象最能说明发生了化学变化？",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-l3-q5",
+   "source": "chemistry_unit1_questions.json#U1A-L3",
+   "lesson": "单元题组 U1A-L3",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "果汁放入冰箱冷冻室制成冰块，果汁中的糖分子没有改变。这一变化属于？",
+   "status": "需换"
+  },
+  {
+   "id": "u1a-l3-q6",
+   "source": "chemistry_unit1_questions.json#U1A-L3",
+   "lesson": "单元题组 U1A-L3",
+   "knowledgePointId": "chemistry.g9.v1.u01.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "用稀盐酸除去铁制品表面的铁锈（氧化铁），溶液逐渐变黄。这一变化属于？",
+   "status": "需换"
+  },
+  {
+   "id": "u1b-l3-q1",
+   "source": "chemistry_unit1_questions.json#U1B-L3",
+   "lesson": "单元题组 U1B-L3",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-025"
+   ],
+   "optionCount": 3,
+   "prompt": "实验室用试管夹夹持试管加热，试管夹应夹在试管的哪个位置？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u1b-l3-q2",
+   "source": "chemistry_unit1_questions.json#U1B-L3",
+   "lesson": "单元题组 U1B-L3",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "用胶头滴管向试管中滴加少量液体，正确的操作是？",
+   "status": "需换"
+  },
+  {
+   "id": "u1b-l3-q3",
+   "source": "chemistry_unit1_questions.json#U1B-L3",
+   "lesson": "单元题组 U1B-L3",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "在实验室量取 50mL 水，最适合选用哪种量筒？",
+   "status": "需换"
+  },
+  {
+   "id": "u1b-l3-q4",
+   "source": "chemistry_unit1_questions.json#U1B-L3",
+   "lesson": "单元题组 U1B-L3",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "实验中取用剩余的药品，应该怎样处理？",
+   "status": "需换"
+  },
+  {
+   "id": "u1b-l3-q5",
+   "source": "chemistry_unit1_questions.json#U1B-L3",
+   "lesson": "单元题组 U1B-L3",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-025"
+   ],
+   "optionCount": 3,
+   "prompt": "用试管加热液体时，试管口应朝向哪个方向？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u1b-l3-q6",
+   "source": "chemistry_unit1_questions.json#U1B-L3",
+   "lesson": "单元题组 U1B-L3",
+   "knowledgePointId": "chemistry.g9.v1.u01.k002",
+   "kpMap": [
+    "KP-028"
+   ],
+   "optionCount": 3,
+   "prompt": "洗涤后的仪器，判断是否已洗干净的标准是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "e1-q1",
+   "source": "chemistry_unit2_e1_questions.json#U2-E1",
+   "lesson": "单元题组 U2-E1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "收集较纯净的氧气，最好选择哪种方法？",
+   "status": "需换"
+  },
+  {
+   "id": "e1-q2",
+   "source": "chemistry_unit2_e1_questions.json#U2-E1",
+   "lesson": "单元题组 U2-E1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "用排水法收集氧气，什么时候开始收集？",
+   "status": "需换"
+  },
+  {
+   "id": "e1-q5",
+   "source": "chemistry_unit2_e1_questions.json#U2-E1",
+   "lesson": "单元题组 U2-E1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "实验室收集氧气常用排水法，主要理由是什么？",
+   "status": "需换"
+  },
+  {
+   "id": "e1-q6",
+   "source": "chemistry_unit2_e1_questions.json#U2-E1",
+   "lesson": "单元题组 U2-E1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "用排水法收集氧气，实验结束时应先做什么？",
+   "status": "需换"
+  },
+  {
+   "id": "e1-q7",
+   "source": "chemistry_unit2_e1_questions.json#U2-E1",
+   "lesson": "单元题组 U2-E1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "用排水法收集氧气前，集气瓶要先怎样准备？",
+   "status": "需换"
+  },
+  {
+   "id": "e1-q8",
+   "source": "chemistry_unit2_e1_questions.json#U2-E1",
+   "lesson": "单元题组 U2-E1",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "用排水法收集氧气时，怎样判断集气瓶已经集满？",
+   "status": "需换"
+  },
+  {
+   "id": "e3-q1",
+   "source": "chemistry_unit2_e3_questions.json#U2-E3",
+   "lesson": "单元题组 U2-E3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [
+    "KP-044"
+   ],
+   "optionCount": 3,
+   "prompt": "预测：把带火星的木条伸入一瓶无色气体，木条复燃。该气体最可能是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "e3-q2",
+   "source": "chemistry_unit2_e3_questions.json#U2-E3",
+   "lesson": "单元题组 U2-E3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "预测：把燃着的木条伸入一瓶氮气中，木条的现象是？",
+   "status": "需换"
+  },
+  {
+   "id": "e3-q3",
+   "source": "chemistry_unit2_e3_questions.json#U2-E3",
+   "lesson": "单元题组 U2-E3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "预测：把燃着的木条伸入一瓶空气中，木条的现象是？",
+   "status": "需换"
+  },
+  {
+   "id": "e3-q4",
+   "source": "chemistry_unit2_e3_questions.json#U2-E3",
+   "lesson": "单元题组 U2-E3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "预测：把燃着的木条伸入一瓶氧气中，木条的现象是？",
+   "status": "需换"
+  },
+  {
+   "id": "e3-q5",
+   "source": "chemistry_unit2_e3_questions.json#U2-E3",
+   "lesson": "单元题组 U2-E3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "检验一瓶无色气体是否为氧气，最合适的操作是？",
+   "status": "需换"
+  },
+  {
+   "id": "e3-q6",
+   "source": "chemistry_unit2_e3_questions.json#U2-E3",
+   "lesson": "单元题组 U2-E3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "预测：向一瓶无色气体中伸入带火星的木条，木条没有复燃。这说明什么？",
+   "status": "需换"
+  },
+  {
+   "id": "e4-q1",
+   "source": "chemistry_unit2_e4_questions.json#U2-E4",
+   "lesson": "单元题组 U2-E4",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "预测：把红热的木炭伸入盛有氧气的集气瓶中，会看到什么现象？",
+   "status": "需换"
+  },
+  {
+   "id": "e4-q2",
+   "source": "chemistry_unit2_e4_questions.json#U2-E4",
+   "lesson": "单元题组 U2-E4",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "预测：细铁丝在氧气中剧烈燃烧，火星四射，生成的是什么颜色的固体？",
+   "status": "需换"
+  },
+  {
+   "id": "e4-q3",
+   "source": "chemistry_unit2_e4_questions.json#U2-E4",
+   "lesson": "单元题组 U2-E4",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "预测：做铁丝在氧气中燃烧的实验时，集气瓶底为什么要放少量水或细沙？",
+   "status": "需换"
+  },
+  {
+   "id": "e4-q4",
+   "source": "chemistry_unit2_e4_questions.json#U2-E4",
+   "lesson": "单元题组 U2-E4",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "预测：把细铁丝放在空气中加热，会出现什么现象？",
+   "status": "需换"
+  },
+  {
+   "id": "e4-q5",
+   "source": "chemistry_unit2_e4_questions.json#U2-E4",
+   "lesson": "单元题组 U2-E4",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [
+    "KP-062"
+   ],
+   "optionCount": 3,
+   "prompt": "预测：木炭在氧气中燃烧后，向集气瓶中加入澄清石灰水并振荡，会看到什么现象？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "e4-q6",
+   "source": "chemistry_unit2_e4_questions.json#U2-E4",
+   "lesson": "单元题组 U2-E4",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "预测：木炭在氧气中燃烧与在空气中燃烧相比，现象有什么不同？",
+   "status": "需换"
+  },
+  {
+   "id": "e2-q1",
+   "source": "chemistry_unit2_questions.json#U2-E2",
+   "lesson": "单元题组 U2-E2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "条件：向盛有少量二氧化锰的试管中滴加过氧化氢溶液。预测会看到什么现象？",
+   "status": "需换"
+  },
+  {
+   "id": "e2-q2",
+   "source": "chemistry_unit2_questions.json#U2-E2",
+   "lesson": "单元题组 U2-E2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "条件：常温下，试管中只有过氧化氢溶液，不加二氧化锰。预测现象是？",
+   "status": "需换"
+  },
+  {
+   "id": "e2-q3",
+   "source": "chemistry_unit2_questions.json#U2-E2",
+   "lesson": "单元题组 U2-E2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "kpMap": [],
+   "optionCount": 4,
+   "prompt": "过氧化氢溶液制氧时，二氧化锰的作用是什么？",
+   "status": "需换"
+  },
+  {
+   "id": "e2-q4",
+   "source": "chemistry_unit2_questions.json#U2-E2",
+   "lesson": "单元题组 U2-E2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "预测：反应结束后，把二氧化锰过滤、洗涤、干燥再称量，它的质量和化学性质会怎样？",
+   "status": "需换"
+  },
+  {
+   "id": "e2-q5",
+   "source": "chemistry_unit2_questions.json#U2-E2",
+   "lesson": "单元题组 U2-E2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "条件：向盛有过氧化氢溶液的试管中加入少量二氧化锰，把带火星的木条放在试管口。预测",
+   "status": "需换"
+  },
+  {
+   "id": "e2-q7",
+   "source": "chemistry_unit2_questions.json#U2-E2",
+   "lesson": "单元题组 U2-E2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "过氧化氢溶液在二氧化锰催化下分解，除了氧气，还生成什么？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q1",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "用排水法可以收集氧气，主要依据是氧气具有的性质是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q3",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [
+    "KP-061"
+   ],
+   "optionCount": 3,
+   "prompt": "用排水法收集满氧气后，正确的停止操作顺序是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u2-l2-q5",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "小明要收集一瓶较纯净的氧气，用于铁丝燃烧实验，最合适的方法是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q6",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列关于氧气收集的说法，正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q7",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "用过氧化氢制氧时，如果忘记加入二氧化锰，最可能出现的现象是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q8",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "反应结束后，回收的二氧化锰可以再次用于制氧，依据是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q9",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "加入二氧化锰后，过氧化氢溶液分解加快，那么生成氧气的质量会怎样？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q11",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "用过氧化氢制氧不需要加热，主要原因是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q13",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "用带火星的木条检验一瓶气体，木条复燃。这说明该气体？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q14",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "把带火星的木条伸入装有空气的集气瓶中，木条不复燃，说明？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q15",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "用排水法收集的氧气，带火星木条放在瓶口却没有复燃，最可能的原因是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q16",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "检验氧气时，带火星的木条应该怎样放置？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q17",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [
+    "KP-163"
+   ],
+   "optionCount": 3,
+   "prompt": "氧气和空气都是无色无味的气体，区分它们最合适的方法是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q18",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "木条能在氧气中复燃，原因是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q19",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "铁丝在氧气中燃烧前，集气瓶底部要放少量水或细沙，原因是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q20",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "木炭在氧气中比在空气中燃烧得更剧烈，主要原因是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q21",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [
+    "KP-062"
+   ],
+   "optionCount": 3,
+   "prompt": "木炭燃烧后，向集气瓶中加入澄清石灰水并振荡，石灰水变浑浊。这说明？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u2-l2-q22",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "做铁丝燃烧实验时，把铁丝绕成螺旋状并系上火柴梗，目的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q23",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列关于氧气中燃烧现象的描述，正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q24",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "铁丝在氧气中燃烧，生成的黑色固体是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q25",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "排水法收集满氧气后，在水下盖好玻璃片，移出水面后应怎样放置？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l2-q26",
+   "source": "chemistry_unit2_questions.json#U2-L2",
+   "lesson": "单元题组 U2-L2",
+   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列关于过氧化氢制氧的说法，正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q2",
+   "source": "chemistry_unit2_questions.json#U2-K1-L3",
+   "lesson": "单元题组 U2-K1-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "用排水法收集的氧气不纯，下列原因中最可能的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q4",
+   "source": "chemistry_unit2_questions.json#U2-K1-L3",
+   "lesson": "单元题组 U2-K1-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [
+    "KP-010",
+    "KP-011"
+   ],
+   "optionCount": 3,
+   "prompt": "「氧气密度比空气略大」这一说法，属于氧气的哪类性质？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q5",
+   "source": "chemistry_unit2_questions.json#U2-K1-L3",
+   "lesson": "单元题组 U2-K1-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "用排水法收集满一瓶氧气后，在水下盖好玻璃片再移出水面，这样做的目的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q6",
+   "source": "chemistry_unit2_questions.json#U2-K1-L3",
+   "lesson": "单元题组 U2-K1-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [
+    "KP-061"
+   ],
+   "optionCount": 3,
+   "prompt": "收集氧气的装置在实验结束时，应先做什么，再熄灭酒精灯？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u2-l3-q25",
+   "source": "chemistry_unit2_questions.json#U2-K1-L3",
+   "lesson": "单元题组 U2-K1-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k001",
+   "kpMap": [
+    "KP-061"
+   ],
+   "optionCount": 3,
+   "prompt": "用排水法收集氧气，下列做法正确的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u2-l3-q8",
+   "source": "chemistry_unit2_questions.json#U2-K2-L3",
+   "lesson": "单元题组 U2-K2-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "过氧化氢溶液分解制氧，若反应太慢，下列调整最合理的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q9",
+   "source": "chemistry_unit2_questions.json#U2-K2-L3",
+   "lesson": "单元题组 U2-K2-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "若把二氧化锰的用量增加到原来的十倍，过氧化氢完全分解后生成氧气的总量会怎样？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q10",
+   "source": "chemistry_unit2_questions.json#U2-K2-L3",
+   "lesson": "单元题组 U2-K2-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "过氧化氢在二氧化锰催化下分解，其文字表达式正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q11",
+   "source": "chemistry_unit2_questions.json#U2-K2-L3",
+   "lesson": "单元题组 U2-K2-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列关于催化剂的说法，正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q26",
+   "source": "chemistry_unit2_questions.json#U2-K2-L3",
+   "lesson": "单元题组 U2-K2-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k002",
+   "kpMap": [
+    "KP-163"
+   ],
+   "optionCount": 3,
+   "prompt": "用过氧化氢溶液和二氧化锰制氧时，检验产生的气体是氧气，正确的做法是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q13",
+   "source": "chemistry_unit2_questions.json#U2-K3-L3",
+   "lesson": "单元题组 U2-K3-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "区分两瓶无色气体：氧气和二氧化碳，最简便的方法是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q14",
+   "source": "chemistry_unit2_questions.json#U2-K3-L3",
+   "lesson": "单元题组 U2-K3-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "能否用带火星的木条区分空气和氧气？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q15",
+   "source": "chemistry_unit2_questions.json#U2-K3-L3",
+   "lesson": "单元题组 U2-K3-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "区分氧气和氮气，用燃着的木条检验，会看到什么现象？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q16",
+   "source": "chemistry_unit2_questions.json#U2-K3-L3",
+   "lesson": "单元题组 U2-K3-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "一瓶无色气体使燃着的木条熄灭，该气体不可能是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q17",
+   "source": "chemistry_unit2_questions.json#U2-K3-L3",
+   "lesson": "单元题组 U2-K3-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "带火星的木条在氧气中复燃，原因是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q18",
+   "source": "chemistry_unit2_questions.json#U2-K3-L3",
+   "lesson": "单元题组 U2-K3-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "用带火星的木条检验氧气后，木条应如何处理最安全？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q19",
+   "source": "chemistry_unit2_questions.json#U2-K4-L3",
+   "lesson": "单元题组 U2-K4-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "硫在空气中燃烧发出淡蓝色火焰，在氧气中燃烧发出明亮的蓝紫色火焰，这说明？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q20",
+   "source": "chemistry_unit2_questions.json#U2-K4-L3",
+   "lesson": "单元题组 U2-K4-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "做铁丝在氧气中燃烧的实验时，把铁丝绕成螺旋状，主要目的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q21",
+   "source": "chemistry_unit2_questions.json#U2-K4-L3",
+   "lesson": "单元题组 U2-K4-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "铁丝在氧气中燃烧前，常在铁丝末端系一根火柴棒，其作用是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q22",
+   "source": "chemistry_unit2_questions.json#U2-K4-L3",
+   "lesson": "单元题组 U2-K4-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列物质在氧气中燃烧，生成物为固体的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u2-l3-q23",
+   "source": "chemistry_unit2_questions.json#U2-K4-L3",
+   "lesson": "单元题组 U2-K4-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [
+    "KP-062"
+   ],
+   "optionCount": 3,
+   "prompt": "木炭在氧气中燃烧后，向集气瓶中加入澄清石灰水，石灰水变浑浊。这说明木炭燃烧的产物",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u2-l3-q24",
+   "source": "chemistry_unit2_questions.json#U2-K4-L3",
+   "lesson": "单元题组 U2-K4-L3",
+   "knowledgePointId": "chemistry.g9.v1.u02.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列描述中，属于「现象」而不是「结论」的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u3a-q1",
+   "source": "chemistry_unit3_questions.json#U3A",
+   "lesson": "单元题组 U3A",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "闻到远处的花香，说明分子具有什么性质？",
+   "status": "需换"
+  },
+  {
+   "id": "u3a-q2",
+   "source": "chemistry_unit3_questions.json#U3A",
+   "lesson": "单元题组 U3A",
+   "knowledgePointId": "chemistry.g9.v1.u03.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "湿衣服在太阳下比在阴凉处干得快，主要是因为？",
+   "status": "需换"
+  },
+  {
+   "id": "u3a-q3",
+   "source": "chemistry_unit3_questions.json#U3A",
+   "lesson": "单元题组 U3A",
+   "knowledgePointId": "chemistry.g9.v1.u03.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "气体容易被压缩，说明？",
+   "status": "需换"
+  },
+  {
+   "id": "u3a-q4",
+   "source": "chemistry_unit3_questions.json#U3A",
+   "lesson": "单元题组 U3A",
+   "knowledgePointId": "chemistry.g9.v1.u03.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "在化学变化中，分子与原子的变化是？",
+   "status": "需换"
+  },
+  {
+   "id": "u3a-q5",
+   "source": "chemistry_unit3_questions.json#U3A",
+   "lesson": "单元题组 U3A",
+   "knowledgePointId": "chemistry.g9.v1.u03.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列粒子中，是化学变化中的最小粒子的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u3a-q6",
+   "source": "chemistry_unit3_questions.json#U3A",
+   "lesson": "单元题组 U3A",
+   "knowledgePointId": "chemistry.g9.v1.u03.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "水蒸发变成水蒸气时，发生改变的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u3b-q1",
+   "source": "chemistry_unit3_questions.json#U3B",
+   "lesson": "单元题组 U3B",
+   "knowledgePointId": "chemistry.g9.v1.u03.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "原子由什么构成？",
+   "status": "需换"
+  },
+  {
+   "id": "u3b-q2",
+   "source": "chemistry_unit3_questions.json#U3B",
+   "lesson": "单元题组 U3B",
+   "knowledgePointId": "chemistry.g9.v1.u03.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "原子核中不带电的粒子是？",
+   "status": "需换"
+  },
+  {
+   "id": "u3b-q3",
+   "source": "chemistry_unit3_questions.json#U3B",
+   "lesson": "单元题组 U3B",
+   "knowledgePointId": "chemistry.g9.v1.u03.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "原子整体不显电性，是因为？",
+   "status": "需换"
+  },
+  {
+   "id": "u3b-q4",
+   "source": "chemistry_unit3_questions.json#U3B",
+   "lesson": "单元题组 U3B",
+   "knowledgePointId": "chemistry.g9.v1.u03.k005",
+   "kpMap": [
+    "KP-010"
+   ],
+   "optionCount": 3,
+   "prompt": "一个原子的最外层有 8 个电子（氦为 2 个），它的化学性质？",
+   "status": "需换"
+  },
+  {
+   "id": "u3b-q5",
+   "source": "chemistry_unit3_questions.json#U3B",
+   "lesson": "单元题组 U3B",
+   "knowledgePointId": "chemistry.g9.v1.u03.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "金属原子的最外层电子数一般少于 4 个，在反应中容易？",
+   "status": "需换"
+  },
+  {
+   "id": "u3b-q6",
+   "source": "chemistry_unit3_questions.json#U3B",
+   "lesson": "单元题组 U3B",
+   "knowledgePointId": "chemistry.g9.v1.u03.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "钠原子失去 1 个电子后变成？",
+   "status": "需换"
+  },
+  {
+   "id": "u3c-q1",
+   "source": "chemistry_unit3_questions.json#U3C",
+   "lesson": "单元题组 U3C",
+   "knowledgePointId": "chemistry.g9.v1.u03.k007",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "元素是具有相同什么的一类原子的总称？",
+   "status": "需换"
+  },
+  {
+   "id": "u3c-q2",
+   "source": "chemistry_unit3_questions.json#U3C",
+   "lesson": "单元题组 U3C",
+   "knowledgePointId": "chemistry.g9.v1.u03.k007",
+   "kpMap": [
+    "KP-085"
+   ],
+   "optionCount": 3,
+   "prompt": "地壳中含量最多的元素是？",
+   "status": "需换"
+  },
+  {
+   "id": "u3c-q3",
+   "source": "chemistry_unit3_questions.json#U3C",
+   "lesson": "单元题组 U3C",
+   "knowledgePointId": "chemistry.g9.v1.u03.k007",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "一百多种元素能组成数量巨大的物质，说明？",
+   "status": "需换"
+  },
+  {
+   "id": "u3c-q4",
+   "source": "chemistry_unit3_questions.json#U3C",
+   "lesson": "单元题组 U3C",
+   "knowledgePointId": "chemistry.g9.v1.u03.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "相对原子质量是以什么原子质量的 1/12 为标准？",
+   "status": "需换"
+  },
+  {
+   "id": "u3c-q5",
+   "source": "chemistry_unit3_questions.json#U3C",
+   "lesson": "单元题组 U3C",
+   "knowledgePointId": "chemistry.g9.v1.u03.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "相对原子质量的单位通常是？",
+   "status": "需换"
+  },
+  {
+   "id": "u3c-q6",
+   "source": "chemistry_unit3_questions.json#U3C",
+   "lesson": "单元题组 U3C",
+   "knowledgePointId": "chemistry.g9.v1.u03.k009",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "元素周期表中同一个方格通常不包含？",
+   "status": "需换"
+  },
+  {
+   "id": "u4a-q1",
+   "source": "chemistry_unit4_questions.json#U4A",
+   "lesson": "单元题组 U4A",
+   "knowledgePointId": "chemistry.g9.v1.u04.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "地球上的水很多，但人类容易利用的水为什么仍然紧张？",
+   "status": "需换"
+  },
+  {
+   "id": "u4a-q2",
+   "source": "chemistry_unit4_questions.json#U4A",
+   "lesson": "单元题组 U4A",
+   "knowledgePointId": "chemistry.g9.v1.u04.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下面哪种做法有利于保护水资源？",
+   "status": "需换"
+  },
+  {
+   "id": "u4a-q3",
+   "source": "chemistry_unit4_questions.json#U4A",
+   "lesson": "单元题组 U4A",
+   "knowledgePointId": "chemistry.g9.v1.u04.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "自来水厂净水时，加入絮凝剂的目的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u4a-q4",
+   "source": "chemistry_unit4_questions.json#U4A",
+   "lesson": "单元题组 U4A",
+   "knowledgePointId": "chemistry.g9.v1.u04.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "活性炭在净水中主要起什么作用？",
+   "status": "需换"
+  },
+  {
+   "id": "u4a-q5",
+   "source": "chemistry_unit4_questions.json#U4A",
+   "lesson": "单元题组 U4A",
+   "knowledgePointId": "chemistry.g9.v1.u04.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "过滤操作中，漏斗里液面应该？",
+   "status": "需换"
+  },
+  {
+   "id": "u4a-q6",
+   "source": "chemistry_unit4_questions.json#U4A",
+   "lesson": "单元题组 U4A",
+   "knowledgePointId": "chemistry.g9.v1.u04.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "过滤能除去水中的哪类杂质？",
+   "status": "需换"
+  },
+  {
+   "id": "u4b-q1",
+   "source": "chemistry_unit4_questions.json#U4B",
+   "lesson": "单元题组 U4B",
+   "knowledgePointId": "chemistry.g9.v1.u04.k004",
+   "kpMap": [
+    "KP-098"
+   ],
+   "optionCount": 3,
+   "prompt": "能除去水中色素和异味的净水方法是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u4b-q2",
+   "source": "chemistry_unit4_questions.json#U4B",
+   "lesson": "单元题组 U4B",
+   "knowledgePointId": "chemistry.g9.v1.u04.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列净水方法中，得到水的纯度最高的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u4b-q3",
+   "source": "chemistry_unit4_questions.json#U4B",
+   "lesson": "单元题组 U4B",
+   "knowledgePointId": "chemistry.g9.v1.u04.k004",
+   "kpMap": [
+    "KP-100"
+   ],
+   "optionCount": 3,
+   "prompt": "蒸馏时在烧瓶里加碎瓷片，目的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u4b-q4",
+   "source": "chemistry_unit4_questions.json#U4B",
+   "lesson": "单元题组 U4B",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "电解水时，水通电后生成了什么？",
+   "status": "需换"
+  },
+  {
+   "id": "u4b-q5",
+   "source": "chemistry_unit4_questions.json#U4B",
+   "lesson": "单元题组 U4B",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "电解水的实验说明水是由什么组成的？",
+   "status": "需换"
+  },
+  {
+   "id": "u4b-q6",
+   "source": "chemistry_unit4_questions.json#U4B",
+   "lesson": "单元题组 U4B",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "点燃氢气前必须先做什么？",
+   "status": "需换"
+  },
+  {
+   "id": "u4c-q1",
+   "source": "chemistry_unit4_questions.json#U4C",
+   "lesson": "单元题组 U4C",
+   "knowledgePointId": "chemistry.g9.v1.u04.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "只由一种元素组成的纯净物叫？",
+   "status": "需换"
+  },
+  {
+   "id": "u4c-q2",
+   "source": "chemistry_unit4_questions.json#U4C",
+   "lesson": "单元题组 U4C",
+   "knowledgePointId": "chemistry.g9.v1.u04.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "二氧化碳属于下面哪一类？",
+   "status": "需换"
+  },
+  {
+   "id": "u4c-q3",
+   "source": "chemistry_unit4_questions.json#U4C",
+   "lesson": "单元题组 U4C",
+   "knowledgePointId": "chemistry.g9.v1.u04.k007",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "化学式 H₂O 中右下角的 2 表示？",
+   "status": "需换"
+  },
+  {
+   "id": "u4c-q4",
+   "source": "chemistry_unit4_questions.json#U4C",
+   "lesson": "单元题组 U4C",
+   "knowledgePointId": "chemistry.g9.v1.u04.k007",
+   "kpMap": [
+    "KP-112"
+   ],
+   "optionCount": 3,
+   "prompt": "NaCl 一般读作？",
+   "status": "需换"
+  },
+  {
+   "id": "u4c-q5",
+   "source": "chemistry_unit4_questions.json#U4C",
+   "lesson": "单元题组 U4C",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "单质中元素的化合价是多少？",
+   "status": "需换"
+  },
+  {
+   "id": "u4c-q6",
+   "source": "chemistry_unit4_questions.json#U4C",
+   "lesson": "单元题组 U4C",
+   "knowledgePointId": "chemistry.g9.v1.u04.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "化合物中，正价总数与负价总数的代数和应等于？",
+   "status": "需换"
+  },
+  {
+   "id": "u5a-q1",
+   "source": "chemistry_unit5_questions.json#U5A",
+   "lesson": "单元题组 U5A",
+   "knowledgePointId": "chemistry.g9.v1.u05.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "参加化学反应的各物质质量总和与生成物质量总和的关系是？",
+   "status": "需换"
+  },
+  {
+   "id": "u5a-q2",
+   "source": "chemistry_unit5_questions.json#U5A",
+   "lesson": "单元题组 U5A",
+   "knowledgePointId": "chemistry.g9.v1.u05.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "10 g 物质 A 与 5 g 物质 B 恰好完全反应，只生成一种产物 C，C ",
+   "status": "需换"
+  },
+  {
+   "id": "u5a-q3",
+   "source": "chemistry_unit5_questions.json#U5A",
+   "lesson": "单元题组 U5A",
+   "knowledgePointId": "chemistry.g9.v1.u05.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "化学反应前后，一定不变的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u5a-q4",
+   "source": "chemistry_unit5_questions.json#U5A",
+   "lesson": "单元题组 U5A",
+   "knowledgePointId": "chemistry.g9.v1.u05.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "为什么化学反应遵守质量守恒定律？",
+   "status": "需换"
+  },
+  {
+   "id": "u5a-q5",
+   "source": "chemistry_unit5_questions.json#U5A",
+   "lesson": "单元题组 U5A",
+   "knowledgePointId": "chemistry.g9.v1.u05.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "用敞口容器验证“碳酸钙与稀盐酸反应”的质量关系，天平读数变小，原因是？",
+   "status": "需换"
+  },
+  {
+   "id": "u5a-q6",
+   "source": "chemistry_unit5_questions.json#U5A",
+   "lesson": "单元题组 U5A",
+   "knowledgePointId": "chemistry.g9.v1.u05.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "验证有气体参加或生成的反应，较合理的做法是？",
+   "status": "需换"
+  },
+  {
+   "id": "u5b-q1",
+   "source": "chemistry_unit5_questions.json#U5B",
+   "lesson": "单元题组 U5B",
+   "knowledgePointId": "chemistry.g9.v1.u05.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "化学方程式不能表示的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u5b-q2",
+   "source": "chemistry_unit5_questions.json#U5B",
+   "lesson": "单元题组 U5B",
+   "knowledgePointId": "chemistry.g9.v1.u05.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "化学方程式中各物质的质量比由什么决定？",
+   "status": "需换"
+  },
+  {
+   "id": "u5b-q3",
+   "source": "chemistry_unit5_questions.json#U5B",
+   "lesson": "单元题组 U5B",
+   "knowledgePointId": "chemistry.g9.v1.u05.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "书写化学方程式的三步依次是？",
+   "status": "需换"
+  },
+  {
+   "id": "u5b-q4",
+   "source": "chemistry_unit5_questions.json#U5B",
+   "lesson": "单元题组 U5B",
+   "knowledgePointId": "chemistry.g9.v1.u05.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "配平的目的是使式子两边？",
+   "status": "需换"
+  },
+  {
+   "id": "u5b-q5",
+   "source": "chemistry_unit5_questions.json#U5B",
+   "lesson": "单元题组 U5B",
+   "knowledgePointId": "chemistry.g9.v1.u05.k006",
+   "kpMap": [
+    "KP-132"
+   ],
+   "optionCount": 3,
+   "prompt": "生成物中有气体、反应物中没有气体时，在气体化学式右边标？",
+   "status": "需换"
+  },
+  {
+   "id": "u5b-q6",
+   "source": "chemistry_unit5_questions.json#U5B",
+   "lesson": "单元题组 U5B",
+   "knowledgePointId": "chemistry.g9.v1.u05.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "“△”写在等号上方，表示？",
+   "status": "需换"
+  },
+  {
+   "id": "u5c-q1",
+   "source": "chemistry_unit5_questions.json#U5C",
+   "lesson": "单元题组 U5C",
+   "knowledgePointId": "chemistry.g9.v1.u05.k007",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "根据化学方程式计算的第一步是？",
+   "status": "需换"
+  },
+  {
+   "id": "u5c-q2",
+   "source": "chemistry_unit5_questions.json#U5C",
+   "lesson": "单元题组 U5C",
+   "knowledgePointId": "chemistry.g9.v1.u05.k007",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "“找出已知量与未知量的质量关系”这一步要写出？",
+   "status": "需换"
+  },
+  {
+   "id": "u5c-q3",
+   "source": "chemistry_unit5_questions.json#U5C",
+   "lesson": "单元题组 U5C",
+   "knowledgePointId": "chemistry.g9.v1.u05.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "2H₂ + O₂ 点燃 2H₂O 中，H₂、O₂、H₂O 的质量比是？",
+   "status": "需换"
+  },
+  {
+   "id": "u5c-q4",
+   "source": "chemistry_unit5_questions.json#U5C",
+   "lesson": "单元题组 U5C",
+   "knowledgePointId": "chemistry.g9.v1.u05.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "高温煅烧 100 份质量的碳酸钙，生成 56 份氧化钙，则同时生成二氧化碳的质量",
+   "status": "需换"
+  },
+  {
+   "id": "u5c-q6",
+   "source": "chemistry_unit5_questions.json#U5C",
+   "lesson": "单元题组 U5C",
+   "knowledgePointId": "chemistry.g9.v1.u05.k009",
+   "kpMap": [
+    "KP-130"
+   ],
+   "optionCount": 3,
+   "prompt": "根据化学方程式计算时，下列做法错误的是？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u6a-q1",
+   "source": "chemistry_unit6_questions.json#U6A",
+   "lesson": "单元题组 U6A",
+   "knowledgePointId": "chemistry.g9.v1.u06.k001",
+   "kpMap": [
+    "KP-011"
+   ],
+   "optionCount": 3,
+   "prompt": "金刚石和石墨都由碳元素组成，物理性质却差别很大，原因是？",
+   "status": "需换"
+  },
+  {
+   "id": "u6a-q2",
+   "source": "chemistry_unit6_questions.json#U6A",
+   "lesson": "单元题组 U6A",
+   "knowledgePointId": "chemistry.g9.v1.u06.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下面哪种碳单质质地软、能导电，可做电极？",
+   "status": "需换"
+  },
+  {
+   "id": "u6a-q3",
+   "source": "chemistry_unit6_questions.json#U6A",
+   "lesson": "单元题组 U6A",
+   "knowledgePointId": "chemistry.g9.v1.u06.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "C60 分子由多少个碳原子构成？",
+   "status": "需换"
+  },
+  {
+   "id": "u6a-q4",
+   "source": "chemistry_unit6_questions.json#U6A",
+   "lesson": "单元题组 U6A",
+   "knowledgePointId": "chemistry.g9.v1.u06.k002",
+   "kpMap": [
+    "KP-098"
+   ],
+   "optionCount": 3,
+   "prompt": "活性炭能除去水中的异味和色素，利用的是它的？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u6a-q5",
+   "source": "chemistry_unit6_questions.json#U6A",
+   "lesson": "单元题组 U6A",
+   "knowledgePointId": "chemistry.g9.v1.u06.k002",
+   "kpMap": [
+    "KP-098"
+   ],
+   "optionCount": 3,
+   "prompt": "防毒面具的滤毒罐里常用什么物质吸附有毒气体？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u6a-q6",
+   "source": "chemistry_unit6_questions.json#U6A",
+   "lesson": "单元题组 U6A",
+   "knowledgePointId": "chemistry.g9.v1.u06.k003",
+   "kpMap": [
+    "KP-010"
+   ],
+   "optionCount": 3,
+   "prompt": "古代字画能长期保存，是因为常温下碳的化学性质？",
+   "status": "需换"
+  },
+  {
+   "id": "u6b-q1",
+   "source": "chemistry_unit6_questions.json#U6B",
+   "lesson": "单元题组 U6B",
+   "knowledgePointId": "chemistry.g9.v1.u06.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "碳在氧气充足时燃烧，主要生成？",
+   "status": "需换"
+  },
+  {
+   "id": "u6b-q2",
+   "source": "chemistry_unit6_questions.json#U6B",
+   "lesson": "单元题组 U6B",
+   "knowledgePointId": "chemistry.g9.v1.u06.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "木炭与氧化铜在高温下反应，体现了碳的什么性质？",
+   "status": "需换"
+  },
+  {
+   "id": "u6b-q3",
+   "source": "chemistry_unit6_questions.json#U6B",
+   "lesson": "单元题组 U6B",
+   "knowledgePointId": "chemistry.g9.v1.u06.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "氧气不足时碳燃烧，可能生成？",
+   "status": "需换"
+  },
+  {
+   "id": "u6b-q4",
+   "source": "chemistry_unit6_questions.json#U6B",
+   "lesson": "单元题组 U6B",
+   "knowledgePointId": "chemistry.g9.v1.u06.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "把二氧化碳倒入有燃着蜡烛的烧杯，蜡烛会？",
+   "status": "需换"
+  },
+  {
+   "id": "u6b-q5",
+   "source": "chemistry_unit6_questions.json#U6B",
+   "lesson": "单元题组 U6B",
+   "knowledgePointId": "chemistry.g9.v1.u06.k004",
+   "kpMap": [
+    "KP-146"
+   ],
+   "optionCount": 3,
+   "prompt": "向装满二氧化碳的塑料瓶加水振荡，瓶子变瘪，说明？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u6b-q6",
+   "source": "chemistry_unit6_questions.json#U6B",
+   "lesson": "单元题组 U6B",
+   "knowledgePointId": "chemistry.g9.v1.u06.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "检验二氧化碳常用什么试剂？",
+   "status": "需换"
+  },
+  {
+   "id": "u6c-q1",
+   "source": "chemistry_unit6_questions.json#U6C",
+   "lesson": "单元题组 U6C",
+   "knowledgePointId": "chemistry.g9.v1.u06.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "二氧化碳与水反应生成的物质能使紫色石蕊变成？",
+   "status": "需换"
+  },
+  {
+   "id": "u6c-q2",
+   "source": "chemistry_unit6_questions.json#U6C",
+   "lesson": "单元题组 U6C",
+   "knowledgePointId": "chemistry.g9.v1.u06.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下列哪种做法有助于低碳生活？",
+   "status": "需换"
+  },
+  {
+   "id": "u6c-q3",
+   "source": "chemistry_unit6_questions.json#U6C",
+   "lesson": "单元题组 U6C",
+   "knowledgePointId": "chemistry.g9.v1.u06.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "大气中二氧化碳过多会引起？",
+   "status": "需换"
+  },
+  {
+   "id": "u6c-q4",
+   "source": "chemistry_unit6_questions.json#U6C",
+   "lesson": "单元题组 U6C",
+   "knowledgePointId": "chemistry.g9.v1.u06.k007",
+   "kpMap": [
+    "KP-158"
+   ],
+   "optionCount": 3,
+   "prompt": "冬天用煤炉取暖要注意通风，是为了防止哪种气体中毒？",
+   "status": "需换"
+  },
+  {
+   "id": "u6c-q5",
+   "source": "chemistry_unit6_questions.json#U6C",
+   "lesson": "单元题组 U6C",
+   "knowledgePointId": "chemistry.g9.v1.u06.k007",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "关于一氧化碳，下列说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u6c-q6",
+   "source": "chemistry_unit6_questions.json#U6C",
+   "lesson": "单元题组 U6C",
+   "knowledgePointId": "chemistry.g9.v1.u06.k008",
+   "kpMap": [
+    "KP-165"
+   ],
+   "optionCount": 3,
+   "prompt": "实验室制取二氧化碳常用什么原料？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u7a-q1",
+   "source": "chemistry_unit7_questions.json#U7A",
+   "lesson": "单元题组 U7A",
+   "knowledgePointId": "chemistry.g9.v1.u07.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "燃烧必须同时满足的条件不包括下面哪一项？",
+   "status": "需换"
+  },
+  {
+   "id": "u7a-q2",
+   "source": "chemistry_unit7_questions.json#U7A",
+   "lesson": "单元题组 U7A",
+   "knowledgePointId": "chemistry.g9.v1.u07.k001",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "铜片上的红磷不燃烧而白磷燃烧，说明燃烧需要？",
+   "status": "需换"
+  },
+  {
+   "id": "u7a-q3",
+   "source": "chemistry_unit7_questions.json#U7A",
+   "lesson": "单元题组 U7A",
+   "knowledgePointId": "chemistry.g9.v1.u07.k001",
+   "kpMap": [
+    "KP-190"
+   ],
+   "optionCount": 3,
+   "prompt": "热水中的白磷温度够高却不燃烧，通入氧气后燃烧，说明燃烧需要？",
+   "status": "已有操作式覆盖"
+  },
+  {
+   "id": "u7a-q4",
+   "source": "chemistry_unit7_questions.json#U7A",
+   "lesson": "单元题组 U7A",
+   "knowledgePointId": "chemistry.g9.v1.u07.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "炒菜时油锅着火，盖上锅盖灭火，利用的原理是？",
+   "status": "需换"
+  },
+  {
+   "id": "u7a-q5",
+   "source": "chemistry_unit7_questions.json#U7A",
+   "lesson": "单元题组 U7A",
+   "knowledgePointId": "chemistry.g9.v1.u07.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "森林着火时开辟隔离带，灭火的原理是？",
+   "status": "需换"
+  },
+  {
+   "id": "u7a-q6",
+   "source": "chemistry_unit7_questions.json#U7A",
+   "lesson": "单元题组 U7A",
+   "knowledgePointId": "chemistry.g9.v1.u07.k002",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "用水浇灭木柴火堆，主要利用的原理是？",
+   "status": "需换"
+  },
+  {
+   "id": "u7b-q1",
+   "source": "chemistry_unit7_questions.json#U7B",
+   "lesson": "单元题组 U7B",
+   "knowledgePointId": "chemistry.g9.v1.u07.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "在加油站、面粉厂等场所要严禁烟火，是因为？",
+   "status": "需换"
+  },
+  {
+   "id": "u7b-q2",
+   "source": "chemistry_unit7_questions.json#U7B",
+   "lesson": "单元题组 U7B",
+   "knowledgePointId": "chemistry.g9.v1.u07.k003",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "家中发现燃气泄漏，正确的做法是？",
+   "status": "需换"
+  },
+  {
+   "id": "u7b-q3",
+   "source": "chemistry_unit7_questions.json#U7B",
+   "lesson": "单元题组 U7B",
+   "knowledgePointId": "chemistry.g9.v1.u07.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "燃气灶火焰发黄并冒黑烟，应该怎么办？",
+   "status": "需换"
+  },
+  {
+   "id": "u7b-q4",
+   "source": "chemistry_unit7_questions.json#U7B",
+   "lesson": "单元题组 U7B",
+   "knowledgePointId": "chemistry.g9.v1.u07.k004",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "燃料不充分燃烧会带来的问题是？",
+   "status": "需换"
+  },
+  {
+   "id": "u7b-q5",
+   "source": "chemistry_unit7_questions.json#U7B",
+   "lesson": "单元题组 U7B",
+   "knowledgePointId": "chemistry.g9.v1.u07.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "生石灰与水反应，用手摸试管外壁会感觉？",
+   "status": "需换"
+  },
+  {
+   "id": "u7b-q6",
+   "source": "chemistry_unit7_questions.json#U7B",
+   "lesson": "单元题组 U7B",
+   "knowledgePointId": "chemistry.g9.v1.u07.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "关于化学反应中的能量变化，下列说法正确的是？",
+   "status": "需换"
+  },
+  {
+   "id": "u7c-q1",
+   "source": "chemistry_unit7_questions.json#U7C",
+   "lesson": "单元题组 U7C",
+   "knowledgePointId": "chemistry.g9.v1.u07.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "下面哪一组都属于化石能源？",
+   "status": "需换"
+  },
+  {
+   "id": "u7c-q2",
+   "source": "chemistry_unit7_questions.json#U7C",
+   "lesson": "单元题组 U7C",
+   "knowledgePointId": "chemistry.g9.v1.u07.k006",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "天然气的主要成分是？",
+   "status": "需换"
+  },
+  {
+   "id": "u7c-q3",
+   "source": "chemistry_unit7_questions.json#U7C",
+   "lesson": "单元题组 U7C",
+   "knowledgePointId": "chemistry.g9.v1.u07.k007",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "煤燃烧产生的二氧化硫、氮氧化物溶于雨水，可能造成？",
+   "status": "需换"
+  },
+  {
+   "id": "u7c-q4",
+   "source": "chemistry_unit7_questions.json#U7C",
+   "lesson": "单元题组 U7C",
+   "knowledgePointId": "chemistry.g9.v1.u07.k007",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "大量燃烧化石能源释放的什么气体，会使温室效应增强？",
+   "status": "需换"
+  },
+  {
+   "id": "u7c-q5",
+   "source": "chemistry_unit7_questions.json#U7C",
+   "lesson": "单元题组 U7C",
+   "knowledgePointId": "chemistry.g9.v1.u07.k008",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "氢气被称为清洁能源，主要因为？",
+   "status": "需换"
+  }
+ ]
+}
