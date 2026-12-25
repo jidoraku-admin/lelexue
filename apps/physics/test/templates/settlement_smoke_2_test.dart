@@ -58,7 +58,9 @@ void main() {
       if (s.key == '390') {
         await expectLater(
           find.byType(MaterialApp),
-          matchesGoldenFile('../goldens/ph_in_83_state_conveyor_settlement.png'),
+          matchesGoldenFile(
+            '../goldens/ph_in_83_state_conveyor_settlement.png',
+          ),
         );
       }
       await t.ensureVisible(find.text('再玩一组'));
@@ -120,9 +122,19 @@ void main() {
       await tapKey(t, 't3-submit');
       expect(find.byKey(const Key('t3-solved')), findsOneWidget);
       await tapKey(t, 't3-next');
-      expectSettlement(t, 't3', 1);
+      expect(t.takeException(), isNull);
+      expect(find.byKey(const Key('t3-settlement')), findsOneWidget);
+      expectSettlementShown();
       expect(got.length, 1);
-      await tapKey(t, 't3-again');
+      if (s.key == '390') {
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('../goldens/ph_in_83_gauge_settlement.png'),
+        );
+      }
+      await t.ensureVisible(find.text('再玩一组'));
+      await t.tap(find.text('再玩一组'));
+      await t.pump();
       expect(find.byKey(const Key('t3-submit')), findsOneWidget);
     });
   }
