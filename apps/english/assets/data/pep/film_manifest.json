@@ -1,0 +1,35 @@
+{
+ "schema": "film-manifest/v1",
+ "subject": "english",
+ "edition": "pep-g3a",
+ "note": "EN-T-412 逐课成片清单。仓库只登记清单，成片在对象存储。status 取值：已定稿/待片。已定稿条目必须填 workId、version（整数）、fileName（文件名带 _v<version> 或哈希）、subtitleFile；待片条目这些字段为 null，不得假装已有。换版本只改本文件，不改代码。依据：仓库内 explain_manifest.json 的 3 条短片 videoPath 均为空（未出片），各单元数据无 storyFilm 项；「私有库接入」线程成片清单与 film-lessons 定稿版本未提供，故截至 2026-12-25 全部待片。出片后由接入线程回填本文件。",
+ "updated": "2026-12-25",
+ "storyFilms": [
+  {"unit": "u1", "storyFilm": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"unit": "u2", "storyFilm": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"unit": "u3", "storyFilm": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"unit": "u4", "storyFilm": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"unit": "u5", "storyFilm": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"unit": "u6", "storyFilm": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}}
+ ],
+ "lessons": [
+  {"lessonId": "u1-a", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u1-b", "plannedClipIds": ["en-u1-b-greeting-scene"], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u1-c", "plannedClipIds": ["en-u1-c-four-things"], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u2-a", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u2-b", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u2-c", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u3-a", "plannedClipIds": ["en-u3-a-pet-question"], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u3-b", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u3-c", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u4-a", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u4-b", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u4-c", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u5-a", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u5-b", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u5-c", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u6-a", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u6-b", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
+  {"lessonId": "u6-c", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}}
+ ]
+}
