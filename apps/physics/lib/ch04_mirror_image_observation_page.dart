@@ -4,11 +4,11 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import 'feedback_entry.dart';
+import 'physics_settlement.dart';
 
 import 'core/catalog.dart';
 
 import 'ch04_mirror_image_observation.dart';
-import 'physics_settlement.dart';
 
 class Ch04MirrorImageObservationPage extends StatefulWidget {
   const Ch04MirrorImageObservationPage({
@@ -145,10 +145,24 @@ class _Ch04MirrorImageObservationPageState
         Text(mirrorConclusion(isImagePredictionCorrect(_guess!, first), d)),
       if (_compared && !widget.embedded)
         PhysicsSettlement(
-          key: const Key('mirror-summary'),
+          key: const Key('mirror-settlement'),
           results: [isImagePredictionCorrect(_guess!, first)],
-          summaryLine: '平面镜成的像是虚像，像距等于物距。',
+          learned: [
+            SettlementLearnedItem(
+              title: PhysicsCatalog.current.unit(4).lessons[2].title,
+              explanation: mirrorConclusion(
+                isImagePredictionCorrect(_guess!, first),
+                d,
+              ),
+            ),
+          ],
           onNext: () => Navigator.of(context).maybePop(),
+          onReplay: () => setState(() {
+            _guess = null;
+            _distance = null;
+            _tried.clear();
+            _compared = false;
+          }),
           onBackToLesson: () => Navigator.of(context).maybePop(),
         ),
     ];

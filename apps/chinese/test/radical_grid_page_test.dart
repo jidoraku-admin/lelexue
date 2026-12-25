@@ -11,6 +11,7 @@ import 'package:lelexue_chinese/ui/radical_grid_page.dart';
 import 'package:lelexue_chinese/ui/learn_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart' show SettlementPanel;
 
 ChineseUnitData loadData() => ChineseUnitData.fromJson(
   jsonDecode(File('$testVolumeDir/chinese-unit1.json').readAsStringSync())
@@ -77,6 +78,12 @@ void main() {
     expect(answers.where((a) => a.correct).length, cfg.targets.length);
     expect(answers.where((a) => !a.correct), isEmpty);
     expect(completed, 1);
+    // CH-139：统一结算页 golden。
+    expect(find.byType(SettlementPanel), findsOneWidget);
+    await expectLater(
+      find.byType(SettlementPanel),
+      matchesGoldenFile('goldens/ch139_radical_grid_settlement.png'),
+    );
   });
 
   testWidgets('点错干扰字扣生命并上报错误，同一字不能重复点', (tester) async {

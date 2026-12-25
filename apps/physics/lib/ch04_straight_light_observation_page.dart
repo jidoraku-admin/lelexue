@@ -4,11 +4,11 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import 'feedback_entry.dart';
+import 'physics_settlement.dart';
 
 import 'core/catalog.dart';
 
 import 'ch04_straight_light_observation.dart';
-import 'physics_settlement.dart';
 
 class Ch04StraightLightObservationPage extends StatefulWidget {
   const Ch04StraightLightObservationPage({
@@ -115,10 +115,21 @@ class _Ch04StraightLightObservationPageState
             if (_compared) Text(lightConclusion(_prediction!, s, widget.ui)),
             if (_compared && !widget.embedded)
               PhysicsSettlement(
-                key: const Key('light-summary'),
+                key: const Key('light-settlement'),
                 results: [isSpotPredictionCorrect(_prediction!, s)],
-                summaryLine: '光在同一种均匀介质中沿直线传播。',
+                learned: [
+                  SettlementLearnedItem(
+                    title: PhysicsCatalog.current.unit(4).lessons[0].title,
+                    explanation: lightConclusion(_prediction!, s, widget.ui),
+                  ),
+                ],
                 onNext: () => Navigator.of(context).maybePop(),
+                onReplay: () => setState(() {
+                  _prediction = null;
+                  _level = null;
+                  _tried.clear();
+                  _compared = false;
+                }),
                 onBackToLesson: () => Navigator.of(context).maybePop(),
               ),
           ],
