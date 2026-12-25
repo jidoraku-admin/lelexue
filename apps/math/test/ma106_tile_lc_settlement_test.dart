@@ -108,6 +108,8 @@ void main() {
     await t.pump();
     await t.tap(find.byKey(const Key('tile-cell-0-0')));
     await t.pump();
+    await t.tap(find.byKey(const Key('tile-count-1')));
+    await t.pump();
     await t.tap(find.byKey(const Key('tile-check')));
     await t.pump();
     await t.tap(find.byKey(const Key('tile-next')));

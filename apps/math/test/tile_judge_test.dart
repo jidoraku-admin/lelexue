@@ -112,6 +112,8 @@ void main() {
 
     await drag('a', Offset.zero);
     await drag('b', const Offset(80, 0));
+    await tester.tap(find.byKey(const Key('tile-count-6')));
+    await tester.pump();
     await tester.tap(find.byKey(const Key('tile-check')));
     await tester.pump();
     expect(find.text('正好拼满，一格不多一格不少！'), findsOneWidget);
@@ -148,6 +150,8 @@ void main() {
     await g.moveTo(board + const Offset(5, 5));
     await g.up();
     await tester.pump();
+    await tester.tap(find.byKey(const Key('tile-count-1')));
+    await tester.pump();
     await tester.tap(find.byKey(const Key('tile-check')));
     await tester.pump();
     await tester.tap(find.byKey(const Key('tile-next')));
@@ -180,8 +184,43 @@ void main() {
     expect(find.byKey(const Key('tile-piece-a')), findsOneWidget);
     await put('a', 0, 0);
     await put('b', 0, 2);
+    await tester.tap(find.byKey(const Key('tile-count-6')));
+    await tester.pump();
     await tester.tap(find.byKey(const Key('tile-check')));
     await tester.pump();
     expect(done, isTrue);
+  });
+
+  testWidgets('MA-108：没数对格数点「摆好了」不判，提示再数一数', (tester) async {
+    var done = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Material(
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: TilePracticePage(item: _item, onDone: () => done = true),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('tile-pick-a')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('tile-cell-0-0')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('tile-check')));
+    await tester.pump();
+    expect(find.byKey(const Key('tile-count-wrong')), findsOneWidget);
+    expect(done, isFalse);
+    await tester.tap(find.byKey(const Key('tile-count-3')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('tile-check')));
+    await tester.pump();
+    expect(find.byKey(const Key('tile-count-wrong')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('tile-count-4')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('tile-check')));
+    await tester.pump();
+    expect(find.byKey(const Key('tile-count-wrong')), findsNothing);
+    expect(find.byKey(const Key('tile-feedback')), findsOneWidget);
   });
 }
