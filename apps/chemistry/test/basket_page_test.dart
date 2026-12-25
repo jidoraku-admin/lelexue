@@ -52,6 +52,16 @@ void main() {
     expect(find.byType(LinearProgressIndicator), findsNothing);
   });
 
+  testWidgets('放走一张卡后篮子位置不变（C-IN-81 ⑩）', (tester) async {
+    final q = _q();
+    await tester.pumpWidget(_app(ChemistryScoring(userId: UserId('u')), q));
+    final ice = q.items.firstWhere((i) => i.label.contains('冰块'));
+    final before = tester.getTopLeft(find.byKey(const Key('basket-physical')));
+    await _put(tester, ice.id, 'physical');
+    expect(find.byKey(Key('basket-in-${ice.id}')), findsOneWidget);
+    expect(tester.getTopLeft(find.byKey(const Key('basket-physical'))), before);
+  });
+
   testWidgets('放错只提示判据、不泄露答案、卡仍可再放；放对显示依据', (tester) async {
     final q = _q();
     await tester.pumpWidget(_app(ChemistryScoring(userId: UserId('u')), q));
