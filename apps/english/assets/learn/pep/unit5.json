@@ -37,12 +37,12 @@
         {"type": "pattern", "text": "先问 What colour is it? 再答 It's ___. 最后说 I like ___.", "words": []},
         {"type": "pattern", "text": "Let's talk 里一边指颜色一边问答：What colour is it? It's green. 换成 orange 也一样。", "words": ["green", "orange"]},
         {"type": "pattern", "text": "chant 里还有小动物和大海：duck 是鸭子，bear 是熊，sea 是大海。", "words": []},
-        {"type": "pattern", "text": "Project 颜色翻翻书：每一页盖一块颜色的小翻页，翻开后下面写这个颜色，比如 red、blue。两种颜色叠在一起，还能混出新颜色：Red and blue make purple.", "words": ["red", "blue"]},
-        {"type": "pattern", "text": "做完介绍给大家：What colour is it? 翻开看，It's yellow. 最后说 I like yellow.（我喜欢黄色。）", "words": []},
-        {"type": "pattern", "text": "Self-check 自我检查：我会问 What colour is it? 吗？我会答 It's ___. 吗？我会说 I like ___. 吗？都会了就给自己画颗星。"},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "下面哪一个是颜色的名字？", "options": ["orange", "dog", "cat"], "answer": 0, "replayScreen": 1}}
+        {"type": "pattern", "text": "Project 颜色书：把东西和颜色配对，再给它加上颜色标签，比如 green；然后选自己喜欢的颜色做一本书。两种颜色叠在一起，还能混出新颜色：Red and blue make purple.", "words": ["red", "blue"]},
+        {"type": "pattern", "text": "做完介绍给大家：This is my book. I like yellow, red and blue.（这是我的书，我喜欢黄色、红色和蓝色。）", "words": []},
+        {"type": "pattern", "text": "Self-check 自我检查：能说出看到和喜欢的颜色、说出东西的颜色、说出颜色的含义、读写 Qq–Uu。对着四条 I can…，选一个小怪物表情给自己评一评：还要帮忙 / 基本会了 / 我会了。"},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "同学指着一只绿色的东西问 What colour is it?，你可以答？", "options": ["It's green.", "Yes, I do.", "Come in."], "answer": 0, "replayScreen": 1}}
       ],
-      "keyPoints": ["先问 What colour is it?", "再答 It's ___.", "最后说喜欢 I like ___.", "duck 鸭，bear 熊，sea 海。", "翻翻书：翻开页写颜色名。"]
+      "keyPoints": ["先问 What colour is it?", "再答 It's ___.", "最后说喜欢 I like ___.", "duck 鸭，bear 熊，sea 海。", "颜色书：给东西加颜色标签。"]
     }
   ]
 }

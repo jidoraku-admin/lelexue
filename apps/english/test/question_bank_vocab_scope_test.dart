@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 // EN-T-380：题库 stem/options/answer 里的英文词必须落在教材词表、教材句型、
 // 学页数据，或下面逐项核对过的白名单内（课本人物名、复数/变形、课本页面词）。
 const _allowed = <String>{
+  'thanks', // U6 p71 Happy birthday! — Thanks!
   'sarah',
   'mike',
   'chen',
