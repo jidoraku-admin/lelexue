@@ -121,4 +121,14 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('basket-card-a')), findsOneWidget);
   });
+  test('2★ 应用：物理性质与化学性质一组，两个篮子都有物品（C-IN-81 ⑦）', () {
+    final qs = parseBasketQuestions(
+      File('assets/rj/g9a/data/chemistry_basket.json').readAsStringSync(),
+    );
+    final q = qs.firstWhere((e) => e.id == 'basket-u01-property');
+    expect(q.items.length, q.groupSize);
+    for (final b in q.baskets) {
+      expect(q.items.where((i) => i.basketId == b.id), isNotEmpty);
+    }
+  });
 }
