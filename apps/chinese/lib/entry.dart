@@ -322,6 +322,12 @@ class _ChineseEntryState extends State<ChineseEntry> {
   /// 当前单元的词语接龙题（异步读入；按课筛选后进入接龙）。
   List<WordChainRound> _rounds = const [];
 
+  /// 碎片拼词/交叉填字的题源：本课课本词不足 6 个时改用整单元的词，保证每局有 5–6 题可玩。
+  List<WordChainRound> _gameRounds(List<WordChainRound> lessonRounds) =>
+      fragmentWordsFromRounds(lessonRounds).length >= 6 || _rounds.isEmpty
+      ? lessonRounds
+      : _rounds;
+
   /// 教材点题型（CH-96：形近字对比、近义词替换），读入后在对应单元出现专练入口。
   List<TextbookPointGroup> _pointGroups = const [];
   List<SpotPassage> _spotPassages = const [];
@@ -1521,28 +1527,19 @@ class _ChineseEntryState extends State<ChineseEntry> {
           ),
         ),
       // CH-138 第一阶段：碎片拼词，词语取本课（不足用本单元）接龙题里的课本词。
-      if (fragmentWordsFromRounds(
-            lessonRounds.isNotEmpty ? lessonRounds : _rounds,
-          ).length >=
-          2)
+      if (fragmentWordsFromRounds(_gameRounds(lessonRounds)).length >= 2)
         entry(
           'game-fragment-$lesson',
           '玩一玩：碎片拼词',
           () => FragmentWordPage(
-            words: fragmentWordsFromRounds(
-              lessonRounds.isNotEmpty ? lessonRounds : _rounds,
-            ),
-            explanations: explanationsFromRounds(
-              lessonRounds.isNotEmpty ? lessonRounds : _rounds,
-            ),
+            words: fragmentWordsFromRounds(_gameRounds(lessonRounds)),
+            explanations: explanationsFromRounds(_gameRounds(lessonRounds)),
             onAnswer: _reporter(unit, 'wordchain'),
           ),
         ),
       // CH-138 第二阶段：交叉填字，同一批课本词里两个有共同字的词十字相交。
       if (pickCrossPair(
-            fragmentWordsFromRounds(
-              lessonRounds.isNotEmpty ? lessonRounds : _rounds,
-            ),
+            fragmentWordsFromRounds(_gameRounds(lessonRounds)),
             0,
           ) !=
           null)
@@ -1550,12 +1547,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
           'game-crossword-$lesson',
           '玩一玩：交叉填字',
           () => CrosswordPage(
-            words: fragmentWordsFromRounds(
-              lessonRounds.isNotEmpty ? lessonRounds : _rounds,
-            ),
-            explanations: explanationsFromRounds(
-              lessonRounds.isNotEmpty ? lessonRounds : _rounds,
-            ),
+            words: fragmentWordsFromRounds(_gameRounds(lessonRounds)),
+            explanations: explanationsFromRounds(_gameRounds(lessonRounds)),
             onAnswer: _reporter(unit, 'wordchain'),
           ),
         ),

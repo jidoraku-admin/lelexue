@@ -37,7 +37,7 @@ Map<String, String> explanationsFromRounds(List<WordChainRound> rounds) {
 }
 
 /// 一局取 [count] 个词：按轮次轮转，再玩一次换一组。
-List<String> pickFragmentWords(List<String> all, int round, {int count = 4}) {
+List<String> pickFragmentWords(List<String> all, int round, {int count = 5}) {
   if (all.length <= count) return List.of(all);
   final start = (round * count) % all.length;
   return [for (var i = 0; i < count; i++) all[(start + i) % all.length]];
