@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../../content/chemistry_assets.dart';
+import '../../content/chemistry_edition.dart';
 import '../../content/experiment_models.dart';
+import '../chem_svg.dart';
 import '../chem_settlement.dart';
 import '../report_entry.dart';
 
@@ -94,7 +97,7 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '这套装置有 ${e.errorCount} 处不规范，点出来吧（点错不扣分）。',
+          '这套装置有 ${e.errorCount} 处不规范，点出来吧（点错一次，结算时少算一处）。',
           style: const TextStyle(fontSize: 18, color: LxColors.text),
         ),
         const SizedBox(height: 12),
@@ -148,6 +151,7 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
           alignment: Alignment.center,
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
+            color: found ? const Color(0x3326A65B) : const Color(0x00FFFFFF),
             border: Border.all(
               color: found ? LxColors.text : LxColors.textSecondary,
               width: found ? 3 : 1,
@@ -170,6 +174,19 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
       builder: (context, c) => Stack(
         key: const Key('spot-stage'),
         children: [
+          if (e.figure != null)
+            Positioned.fill(
+              child: Semantics(
+                label: '装置图',
+                child: DefaultAssetBundle(
+                  bundle: chemistryBundle,
+                  child: ChemSvg(
+                    chemistryAssetPath(e.figure!),
+                    size: c.maxWidth,
+                  ),
+                ),
+              ),
+            ),
           for (final h in e.hotspots)
             Positioned(
               left: h.rect!.x * c.maxWidth,

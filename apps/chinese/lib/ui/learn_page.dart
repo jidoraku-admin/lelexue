@@ -57,6 +57,7 @@ class LearnPage extends StatefulWidget {
 class _LearnPageState extends State<LearnPage> {
   late int _i = widget.startScreen.clamp(0, widget.lesson.screens.length);
   int? _chosen;
+  int? _tapped;
   int _wrong = 0;
   bool _done = false;
 
@@ -66,6 +67,7 @@ class _LearnPageState extends State<LearnPage> {
   void _go(int i) => setState(() {
     _i = i.clamp(0, _count - 1);
     _chosen = null;
+    _tapped = null;
     _wrong = 0;
   });
 
@@ -139,10 +141,26 @@ class _LearnPageState extends State<LearnPage> {
             ),
           ),
         ],
-        Text(
-          s.text,
-          style: const TextStyle(fontSize: 18, color: LxColors.text),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Text(
+                s.text,
+                style: const TextStyle(fontSize: 18, color: LxColors.text),
+              ),
+            ),
+            IconButton(
+              key: const ValueKey('learn-speaker'),
+              tooltip: '朗读',
+              icon: const Icon(Icons.volume_up),
+              onPressed: widget.onSpeak == null || s.speak.isEmpty
+                  ? null
+                  : () => _speakAll(s.speak),
+            ),
+          ],
         ),
+        ..._visual(s),
         if (widget.lesson.cardsFor(s).isNotEmpty) ...[
           const SizedBox(height: 12),
           CharCardPager(
@@ -174,6 +192,80 @@ class _LearnPageState extends State<LearnPage> {
         if (s.isCheck) ..._checkBody(s),
       ],
     );
+  }
+
+  /// 逐字播放读音（间隔稍长，避免后一个打断前一个）。
+  Future<void> _speakAll(List<String> chars) async {
+    final f = widget.onSpeak;
+    if (f == null) return;
+    for (final c in chars) {
+      if (!mounted) return;
+      f(c);
+      await Future<void>.delayed(const Duration(milliseconds: 900));
+    }
+  }
+
+  /// CH-160：非首屏的配图；tap 演示为点词语看提示并朗读。
+  List<Widget> _visual(LearnScreen s) {
+    final v = s.visual;
+    if (v == null) return const [];
+    if (v.kind == 'art' && _i != 0) {
+      return [
+        const SizedBox(height: 12),
+        Center(
+          child: LessonArt(
+            key: ValueKey('learn-visual-art-$_i'),
+            lesson: widget.lesson.lesson,
+            height: 96,
+          ),
+        ),
+      ];
+    }
+    if (v.kind == 'tap' && v.items.isNotEmpty) {
+      final sel = _tapped != null && _tapped! < v.items.length
+          ? v.items[_tapped!]
+          : null;
+      return [
+        const SizedBox(height: 12),
+        if (v.prompt.isNotEmpty)
+          Text(
+            v.prompt,
+            key: const ValueKey('learn-demo-prompt'),
+            style: const TextStyle(fontSize: 15, color: LxColors.textSecondary),
+          ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (var k = 0; k < v.items.length; k++)
+              ChoiceChip(
+                key: ValueKey('learn-demo-$k'),
+                label: Text(
+                  v.items[k].label,
+                  style: const TextStyle(fontSize: 22),
+                ),
+                selected: _tapped == k,
+                onSelected: (_) {
+                  setState(() => _tapped = k);
+                  _speakAll(
+                    v.items[k].say.runes.map(String.fromCharCode).toList(),
+                  );
+                },
+              ),
+          ],
+        ),
+        if (sel != null) ...[
+          const SizedBox(height: 8),
+          Text(
+            sel.note,
+            key: const ValueKey('learn-demo-note'),
+            style: const TextStyle(fontSize: 16, color: LxColors.text),
+          ),
+        ],
+      ];
+    }
+    return const [];
   }
 
   List<Widget> _checkBody(LearnScreen s) {
@@ -353,9 +445,35 @@ class KnowledgeCardBookPage extends StatelessWidget {
       phase: 0,
       onClose: () => Navigator.maybeOf(context)?.maybePop(),
       body: cards.isEmpty
-          ? const LxEmptyState(
-              key: ValueKey('cards-empty'),
-              message: '学完一课就能收到一张要点卡',
+          ? ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                const LxEmptyState(
+                  key: ValueKey('cards-empty'),
+                  message: '学完一课就能收到一张要点卡',
+                ),
+                // 还没收到的卡先摆出空位，告诉孩子每一张在哪一课拿。
+                for (final l in lessons)
+                  LxCard(
+                    key: ValueKey('card-locked-${l.lesson}'),
+                    padding: const EdgeInsets.all(12),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.lock_outline,
+                          color: LxColors.textSecondary,
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            '${l.title}：学完这一课来领',
+                            style: const TextStyle(color: LxColors.textSecondary),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
             )
           : ListView(
               padding: const EdgeInsets.all(16),

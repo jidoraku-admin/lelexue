@@ -25,6 +25,13 @@ import '../feedback_entry.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
+/// 配对的类型：字与拼音，或字与词语（把字补进词语的空缺）。
+enum MatchKind { pinyin, word }
+
+/// 把字补进词语空缺后的完整词；没有空缺标记时原样返回词语。
+String fillWordBlank(String word, String char) =>
+    word.replaceFirst(RegExp(r'[（(]\s*[）)]'), char);
+
 class MatchPage extends StatefulWidget {
   const MatchPage({
     super.key,
@@ -32,9 +39,13 @@ class MatchPage extends StatefulWidget {
     this.rightOrder,
     this.onExit,
     this.onComplete,
+    this.kind = MatchKind.pinyin,
   });
 
   final MatchConfig config;
+
+  /// 配对类型；决定标题、提示与结算文案。
+  final MatchKind kind;
 
   /// 测试时固定右列顺序；为空时随机打乱。
   final List<int>? rightOrder;
@@ -51,7 +62,7 @@ class MatchPage extends StatefulWidget {
 
 class _MatchPageState extends State<MatchPage> {
   late MatchSession _session = _newSession();
-  String _feedback = _hintIdle;
+  late String _feedback = _hintIdle;
   bool _wrongNow = false;
   final _streak = Streak();
 
@@ -80,7 +91,7 @@ class _MatchPageState extends State<MatchPage> {
         case MatchOutcome.wrong:
           _wrongNow = true;
           _streak.miss();
-          _feedback = '再想想，读一读这个字';
+          _feedback = _isWord ? '再想想，这个字补进哪个词最合适' : '再想想，读一读这个字';
           if (leftItem != null) {
             _missed.add(leftItem.id);
             _explain = widget.config.pairs.firstWhere(
@@ -106,7 +117,17 @@ class _MatchPageState extends State<MatchPage> {
 
   static const _feedbackSlotHeight = 220.0;
 
-  static const _hintIdle = '先点一个字，再点它的拼音';
+  bool get _isWord => widget.kind == MatchKind.word;
+
+  String get _hintIdle => _isWord ? '先点一个字，再点它能补进的词语' : '先点一个字，再点它的拼音';
+
+  String _learnedTitle((GameItem, GameItem) p) => _isWord
+      ? '「${p.$1.prompt}」补进「${p.$2.prompt}」'
+      : '「${p.$1.prompt}」读「${p.$2.prompt}」';
+
+  String _learnedText((GameItem, GameItem) p) => _isWord
+      ? '把「${p.$1.prompt}」放进空缺，合起来是「${fillWordBlank(p.$2.prompt, p.$1.prompt)}」。'
+      : '字「${p.$1.prompt}」的读音是「${p.$2.prompt}」。';
 
   Widget _tile(MatchSide side, int index, GameItem item, bool selected) {
     final matched = _session.isMatched(item.id);
@@ -151,7 +172,7 @@ class _MatchPageState extends State<MatchPage> {
     }
     return LessonScaffold(
       subject: 'chinese',
-      title: '字义与词义 · 字音配对',
+      title: _isWord ? '字词连线' : '字音连线',
       report: chineseReportButton(
         targetId: 'match',
         kind: FeedbackTargetKind.game,
@@ -179,7 +200,7 @@ class _MatchPageState extends State<MatchPage> {
                 child: Column(
                   children: [
                     if (sheet == null) ...[
-                      if (_guide) const TapGuide(label: '先点左边的字，再点右边配的'),
+                      if (_guide) TapGuide(label: _isWord ? '先点左边的字，再点右边它能补进的词语' : '先点左边的字，再点右边配的'),
                       const SizedBox(height: 4),
                       Text(
                         _feedback,
@@ -192,7 +213,8 @@ class _MatchPageState extends State<MatchPage> {
                       LxCard(
                         key: const ValueKey('explain-card'),
                         child: Text(
-                          '「${_explain!.$1.prompt}」读「${_explain!.$2.prompt}」。'
+                          '${_learnedTitle(_explain!)}'
+                          '${_isWord ? '，合起来是「${fillWordBlank(_explain!.$2.prompt, _explain!.$1.prompt)}」' : ''}。'
                           '再试一次，把它配对好。',
                           style: const TextStyle(
                             fontSize: 18,
@@ -217,8 +239,8 @@ class _MatchPageState extends State<MatchPage> {
                     learned: [
                       for (final p in widget.config.pairs)
                         SettlementLearnedItem(
-                          title: '「${p.$1.prompt}」读「${p.$2.prompt}」',
-                          explanation: '字「${p.$1.prompt}」的读音是「${p.$2.prompt}」。',
+                          title: _learnedTitle(p),
+                          explanation: _learnedText(p),
                         ),
                     ],
                     onReplay: _restart,
