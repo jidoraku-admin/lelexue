@@ -9,6 +9,7 @@
 | [trial-plan.md](trial-plan.md) | 试用安排：规模、时长、每周用法、怎么收集对错反馈、什么结果算可以继续 |
 | [teacher-one-pager.md](teacher-one-pager.md) | 给老师的一页说明：怎么用进一节课，五科各举一课 |
 | [self-trial-checklist.md](self-trial-checklist.md) | 真人自己先用一轮的清单：每科看什么，约半小时一科 |
+| [privacy-policy-draft.md](privacy-policy-draft.md)、[guardian-consent-draft-v0.2.md](guardian-consent-draft-v0.2.md)、[account-data-lifecycle-rows.md](account-data-lifecycle-rows.md) | 隐私政策草稿、监护人同意文书草稿 v0.2、账号数据删除/导出/保留期的现状核实与建议 WBS 行 |
 | [legal-review-checklist.md](legal-review-checklist.md) | 法务复核清单：现状核实、依据文件、现行法规官方链接、需律师判断的问题 |
 
 ## 需要真人决定的事（集中在这里，其余都按草稿默认走）
