@@ -5,6 +5,7 @@ import 'package:lelexue_chinese/domain/crossword_session.dart';
 import 'package:lelexue_chinese/ui/crossword_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart' show SettlementPanel;
 
 void main() {
   test('找十字相交的词对', () {
@@ -53,7 +54,9 @@ void main() {
     expect(got.where((a) => a.correct).length, 2);
   });
 
-  testWidgets('结算页：点词展开课本解析', (tester) async {
+  testWidgets('结算页：填错一次用共通结算页，点词看解析，再玩/回到课，附 golden（CH-139）', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(480, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(
       MaterialApp(
         home: CrosswordPage(
@@ -63,15 +66,25 @@ void main() {
         ),
       ),
     );
+    Finder bank(String c) => find
+        .ancestor(of: find.text(c), matching: find.byType(GestureDetector))
+        .last;
+    // 先点错一次（空格是「春」，点「空」）。
+    await tester.tap(bank('空'));
+    await tester.pump();
     for (final c in ['春', '空']) {
-      await tester.tap(
-        find
-            .ancestor(of: find.text(c), matching: find.byType(GestureDetector))
-            .last,
-      );
+      await tester.tap(bank(c));
       await tester.pump();
     }
-    await tester.tap(find.byKey(const ValueKey('cross-learned-春天')));
+    expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.text('一次答对 1 / 2 题'), findsOneWidget);
+    await expectLater(
+      find.byType(SettlementPanel),
+      matchesGoldenFile('goldens/ch139_crossword_settlement.png'),
+    );
+    expect(find.text('再玩一组'), findsOneWidget);
+    expect(find.text('回到课'), findsOneWidget);
+    await tester.tap(find.text('春天'));
     await tester.pump();
     expect(find.text('「春天」是四季之一。'), findsOneWidget);
   });

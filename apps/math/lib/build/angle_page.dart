@@ -12,6 +12,7 @@ import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'angle_judge.dart';
 import 'build_button_theme.dart';
+import 'math_settlement.dart';
 
 /// 摆出的卡拼成的角：直角卡 90°、半直角卡 45°，依次接在同一个顶点上（只画图，不写度数）。
 class AnglePreview extends StatelessWidget {
@@ -203,8 +204,10 @@ class AnglePracticePage extends StatefulWidget {
 }
 
 class _AnglePracticePageState extends State<AnglePracticePage> {
-  late final MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
+  late MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
   int _index = 0;
+  // 再玩一组：只为本局星级计分，不再重复记入掌握度。
+  bool _replay = false;
   bool _recorded = false;
   String? _feedback;
   late DragBuildEngine _engine = _newEngine();
@@ -229,7 +232,7 @@ class _AnglePracticePageState extends State<AnglePracticePage> {
       _recorded = true;
       _tracker.record(item.knowledgePointId, r.completed);
       final drafts = _tracker.takeNewDrafts();
-      if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
+      if (!_replay && drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
     setState(() {
       _feedback = r.completed
@@ -247,14 +250,27 @@ class _AnglePracticePageState extends State<AnglePracticePage> {
     });
   }
 
+  void _again() {
+    setState(() {
+      _replay = true;
+      _tracker = MasteryTracker();
+      _index = 0;
+      _recorded = false;
+      _feedback = null;
+      _engine = _newEngine();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_index >= widget.items.length) {
-      return Center(
-        child: Text(
-          '角卡练习完成！本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
-          key: const Key('angle-summary'),
-        ),
+      return mathSettlement(
+        prefix: 'angle',
+        tracker: _tracker,
+        onReplay: _again,
+        learned: mathLearnedItems([
+          for (final it in widget.items) (title: it.prompt, hint: it.hint),
+        ]),
       );
     }
     final item = _item;

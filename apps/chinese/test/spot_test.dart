@@ -7,6 +7,7 @@ import 'package:lelexue_chinese/domain/spot_session.dart';
 import 'package:lelexue_chinese/ui/spot_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart' show SettlementPanel;
 
 import 'volume_paths.dart';
 
@@ -70,5 +71,39 @@ void main() {
     await t.tap(find.byKey(const ValueKey('spot-next')));
     await t.pump();
     expect(find.byKey(const ValueKey('spot-result')), findsOneWidget);
+  });
+
+  testWidgets('结算页：改错一次后用共通结算页（零星、乐乐想一想）、按钮有字，附 golden（CH-139）', (t) async {
+    final p = _load().firstWhere((e) => e.errors.length == 1);
+    var back = 0;
+    await t.binding.setSurfaceSize(const Size(480, 900));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      MaterialApp(
+        home: SpotPage(passages: [p], onAnswer: (_) {}, onExit: () => back++),
+      ),
+    );
+    final e = p.errors.first;
+    await t.tap(find.byKey(ValueKey('spot-char-${e.at}')));
+    await t.pump();
+    final wrong = e.options.firstWhere((o) => o != e.right);
+    await t.tap(find.byKey(ValueKey('spot-opt-$wrong')));
+    await t.pump();
+    await t.tap(find.byKey(ValueKey('spot-opt-${e.right}')));
+    await t.pump();
+    await t.tap(find.byKey(const ValueKey('spot-next')));
+    await t.pump();
+    expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.text('再玩一组'), findsOneWidget);
+    expect(find.text('回到课'), findsOneWidget);
+    await expectLater(
+      find.byType(SettlementPanel),
+      matchesGoldenFile('goldens/ch139_spot_settlement.png'),
+    );
+    await t.tap(find.text('回到课'));
+    expect(back, 1);
+    await t.tap(find.text('再玩一组'));
+    await t.pump();
+    expect(find.byKey(const ValueKey('spot-result')), findsNothing);
   });
 }

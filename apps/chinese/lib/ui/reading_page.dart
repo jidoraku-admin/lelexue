@@ -6,7 +6,13 @@
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
-    show ChoiceTile, FeedbackSheet, LessonScaffold, LxButton, LxCard, LxColors;
+    show
+        ChoiceTile,
+        FeedbackSheet,
+        LessonScaffold,
+        LxCard,
+        LxColors,
+        SettlementPanel;
 
 import '../domain/streak.dart';
 import 'learn_page.dart';
@@ -45,6 +51,9 @@ class _ReadingPageState extends State<ReadingPage> {
   late ReadingSession _session = ReadingSession(widget.data);
   final _streak = Streak();
   String _feedback = _hintIdle;
+
+  /// 本局答错过的题（共通结算页星级按首次就答对的题数算）。
+  final Set<String> _missed = {};
   final Stopwatch _watch = Stopwatch()..start();
 
   void _pick(int index) {
@@ -70,6 +79,7 @@ class _ReadingPageState extends State<ReadingPage> {
             ..start();
         case ReadingOutcome.wrong:
           _streak.miss();
+          _missed.add(q.id);
           _feedback = '再读一读短文，点「继续」，这题稍后再来一次';
       }
     });
@@ -86,6 +96,7 @@ class _ReadingPageState extends State<ReadingPage> {
   void _restart() {
     setState(() {
       _session = ReadingSession(widget.data);
+      _missed.clear();
       _streak.reset();
       _feedback = _hintIdle;
       _watch
@@ -173,11 +184,20 @@ class _ReadingPageState extends State<ReadingPage> {
               key: const ValueKey('session-summary'),
               style: const TextStyle(color: LxColors.text),
             ),
-            const SizedBox(height: 12),
-            LxButton.primary(
-              key: const ValueKey('restart'),
-              label: '再玩一次',
-              onPressed: _restart,
+            SizedBox(
+              height: 480,
+              child: SettlementPanel(
+                key: const ValueKey('reading-settlement'),
+                firstTryCorrect: (_session.total - _missed.length).clamp(
+                  0,
+                  _session.total,
+                ),
+                total: _session.total,
+                onReplay: _restart,
+                onBackToLesson:
+                    widget.onExit ??
+                    () => Navigator.maybeOf(context)?.maybePop(),
+              ),
             ),
           ],
         ],

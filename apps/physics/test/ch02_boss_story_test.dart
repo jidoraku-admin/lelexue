@@ -14,6 +14,14 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       home: Ch02BossPage(questions: data.formal, reserve: data.reserve, texts: data.texts),
     ));
+    // PH-IN-81 ⑧：右上角按钮必须有图标，不能是空白圆。
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('echo-story-open')),
+        matching: find.byIcon(Icons.auto_stories_rounded),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const Key('echo-story-open')));
     await tester.pump();
     expect(find.textContaining('安静下来'), findsOneWidget);

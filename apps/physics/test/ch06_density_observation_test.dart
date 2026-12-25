@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
+import 'support/settlement_expect.dart';
+
 void main() {
   final src = File('assets/pep/g8a/data/ch06-observation-density.json')
       .readAsStringSync();
@@ -107,7 +109,11 @@ void main() {
       await tester.tap(find.byKey(const Key('dens-sort-next')));
       await tester.pump();
     }
-    expect(find.text('观测关完成！'), findsOneWidget);
+    expectSettlementShown();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ph_in_83_density_settlement.png'),
+    );
     expect(find.textContaining('预测答对 4/5'), findsOneWidget);
     expect(answers.where((a) => a.correct).length, 3);
   });

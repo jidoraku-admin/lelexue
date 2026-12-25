@@ -41,6 +41,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('寻宝配对'), 200);
+    await tester.ensureVisible(find.text('寻宝配对'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('寻宝配对'));
     await tester.pump();
     await tester.runAsync(

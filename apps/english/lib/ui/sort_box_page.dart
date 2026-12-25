@@ -9,6 +9,8 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/sort_box_adapter.dart';
 import '../domain/sort_box_round.dart';
+import 'english_settlement.dart';
+import 'finger_hint.dart';
 import 'lx_loading_view.dart';
 import 'word_icon.dart';
 
@@ -108,14 +110,21 @@ class _SortBoxPageState extends State<SortBoxPage> {
           );
         }
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('sort-box-result'),
-              learnedNames: r.learned,
-              primaryLabel: '再来一组',
-              onPrimary: () => setState(() => _start(_data!)),
-              onGrowth: close,
-            ),
+          final total = r.items.length;
+          return EnglishSettlement(
+            key: const ValueKey('sort-box-result'),
+            firstTryCorrect: (total - r.bounces).clamp(0, total),
+            total: total,
+            learned: [
+              for (final i in r.done)
+                SettlementLearnedItem(
+                  title: r.items[i].label,
+                  explanation:
+                      '${r.items[i].label} 放进「${r.items[i].category}」盒',
+                ),
+            ],
+            onReplay: () => setState(() => _start(_data!)),
+            onBack: close,
           );
         }
         final pickable = r.pickable.toSet();
@@ -197,29 +206,32 @@ class _SortBoxPageState extends State<SortBoxPage> {
       children: [
         SizedBox(
           height: 80,
-          child: OutlinedButton(
-            key: ValueKey('sort-box-item-$top'),
-            style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.all(2),
-              backgroundColor: Colors.white,
-              foregroundColor: const Color(0xFF1A1A1A),
-              side: BorderSide(
-                width: hinted ? 3 : 1,
-                color: hinted ? Colors.orange : Colors.blue,
-              ),
-            ),
-            onPressed: pickable.contains(top) ? () => _tap(top) : null,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                wordPicture(it.label, size: 32),
-                Text(
-                  it.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 13),
+          child: FingerHint(
+            show: hinted || (r.done.isEmpty && r.bounces == 0 && r.hint == top),
+            child: OutlinedButton(
+              key: ValueKey('sort-box-item-$top'),
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.all(2),
+                backgroundColor: Colors.white,
+                foregroundColor: const Color(0xFF1A1A1A),
+                side: BorderSide(
+                  width: hinted ? 3 : 1,
+                  color: hinted ? Colors.orange : Colors.blue,
                 ),
-              ],
+              ),
+              onPressed: pickable.contains(top) ? () => _tap(top) : null,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  wordPicture(it.label, size: 32),
+                  Text(
+                    it.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 13),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

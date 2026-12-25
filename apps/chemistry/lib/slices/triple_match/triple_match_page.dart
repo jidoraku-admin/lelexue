@@ -3,6 +3,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/triple_match_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../chem_settlement.dart';
 import '../report_entry.dart';
 
 /// C-IN-82 三合一消除：点三张卡，名称、符号、图同组才消。
@@ -26,6 +27,7 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
   final List<String> _picked = [];
   final Set<String> _cleared = {}; // 已消的组
   final Set<String> _scored = {};
+  final Set<String> _missed = {}; // 凑错过的组（不算首次正确）
   String? _note;
   String? _reason;
   late final List<TripleCard> _cards;
@@ -72,6 +74,9 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
               'w-${cards.map((x) => x.groupId).toSet().toList()..sort()}';
           if (_scored.add(key)) _record(false, cards.first.groupId);
         }
+        for (final x in cards) {
+          _missed.add(x.groupId);
+        }
         _note = r.wrongNote;
         _reason = null;
       }
@@ -91,6 +96,27 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
   Widget build(BuildContext context) {
     final lv = widget.level;
     final total = lv.groups.length;
+    if (_done) {
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: lv.title,
+        report: ChemReportButton(targetId: lv.title),
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: ChemSettlement(
+          firstTryCorrect: total - _missed.length,
+          total: total,
+          learned: [
+            SettlementLearnedItem(title: '这一关消除', explanation: lv.explain),
+            for (final g in lv.groups)
+              SettlementLearnedItem(
+                title: '${g.name} ${g.symbol}',
+                explanation: g.reason,
+              ),
+          ],
+        ),
+      );
+    }
     return LessonScaffold(
       subject: 'chemistry',
       title: lv.title,
@@ -148,12 +174,6 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
                   style: const TextStyle(color: LxColors.text),
                 ),
               ),
-            if (_done) ...[
-              const SizedBox(height: 12),
-              FeedbackSheet.correct(message: '全部消完。${lv.explain}'),
-              const SizedBox(height: 8),
-              const RestHintBar(message: '这一关完成了，休息一下再继续吧，进度已保存。'),
-            ],
           ],
         ),
       ),

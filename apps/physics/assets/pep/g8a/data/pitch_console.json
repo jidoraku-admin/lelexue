@@ -29,9 +29,9 @@
  },
  "scenes": [
   {"id": "p1", "tier": 0, "goal": "pitch", "freqMin": 100, "freqMax": 1000, "startFreq": 300, "startAmp": 0.5, "targetFreq": 600, "ampLo": 0, "ampHi": 1, "tolHz": 60, "explain": "目标音频率更高，所以把频率调大，波变密。"},
-  {"id": "l1", "tier": 0, "goal": "loudness", "freqMin": 100, "freqMax": 1000, "startFreq": 400, "startAmp": 0.3, "targetFreq": 400, "ampLo": 0.65, "ampHi": 1, "tolHz": 40, "explain": "只把振幅调大，声音变响，音调不变。"},
+  {"id": "l1", "tier": 0, "goal": "loudness", "freqMin": 100, "freqMax": 1000, "startFreq": 400, "startAmp": 0.3, "targetFreq": 400, "ampLo": 0.6, "ampHi": 1, "tolHz": 40, "explain": "只把振幅调大，声音变响，音调不变。"},
   {"id": "p2", "tier": 1, "goal": "pitch", "freqMin": 100, "freqMax": 1000, "startFreq": 800, "startAmp": 0.6, "targetFreq": 350, "ampLo": 0, "ampHi": 1, "tolHz": 40, "explain": "目标音更低，所以把频率调小，波变疏。"},
-  {"id": "b1", "tier": 1, "goal": "both", "freqMin": 100, "freqMax": 1000, "startFreq": 300, "startAmp": 0.3, "targetFreq": 700, "ampLo": 0.65, "ampHi": 1, "tolHz": 40, "explain": "频率管音调、振幅管响度，两个滑杆各调各的。"},
-  {"id": "l2", "tier": 2, "goal": "loudness", "freqMin": 100, "freqMax": 1000, "startFreq": 650, "startAmp": 0.8, "targetFreq": 650, "ampLo": 0.05, "ampHi": 0.35, "tolHz": 30, "explain": "把振幅调小，声音变轻，音调保持不变。"}
+  {"id": "b1", "tier": 1, "goal": "both", "freqMin": 100, "freqMax": 1000, "startFreq": 300, "startAmp": 0.3, "targetFreq": 700, "ampLo": 0.6, "ampHi": 1, "tolHz": 40, "explain": "频率管音调、振幅管响度，两个滑杆各调各的。"},
+  {"id": "l2", "tier": 2, "goal": "loudness", "freqMin": 100, "freqMax": 1000, "startFreq": 650, "startAmp": 0.8, "targetFreq": 650, "ampLo": 0.05, "ampHi": 0.4, "tolHz": 30, "explain": "把振幅调小，声音变轻，音调保持不变。"}
  ]
 }

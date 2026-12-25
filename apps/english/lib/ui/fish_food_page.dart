@@ -9,6 +9,8 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/fish_food_adapter.dart';
 import '../domain/fish_food_round.dart';
+import 'english_settlement.dart';
+import 'finger_hint.dart';
 import 'lx_loading_view.dart';
 import 'word_icon.dart';
 
@@ -35,6 +37,7 @@ class _FishFoodPageState extends State<FishFoodPage> {
   String? _notice;
   bool _finished = false;
   int _misses = 0;
+  int _firstTry = 0;
 
   @override
   void initState() {
@@ -55,6 +58,7 @@ class _FishFoodPageState extends State<FishFoodPage> {
     _notice = null;
     _finished = false;
     _misses = 0;
+    _firstTry = 0;
     _sayTarget();
   }
 
@@ -69,7 +73,10 @@ class _FishFoodPageState extends State<FishFoodPage> {
     final res = r.fish(i);
     setState(() {
       if (res == FishMove.released) _misses++;
-      if (res == FishMove.caught) _misses = 0;
+      if (res == FishMove.caught) {
+        if (_misses == 0) _firstTry++;
+        _misses = 0;
+      }
       _notice = res == FishMove.released ? '捞错了，放回锅里，再听一遍。' : null;
       if (res == FishMove.caught && r.isFinished) _finished = true;
     });
@@ -96,17 +103,22 @@ class _FishFoodPageState extends State<FishFoodPage> {
           );
         }
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('fish-food-result'),
-              learnedNames: r.learned,
-              primaryLabel: '再来一锅',
-              onPrimary: () => setState(() => _start(_data!)),
-              onGrowth: close,
-            ),
+          return EnglishSettlement(
+            key: const ValueKey('fish-food-result'),
+            firstTryCorrect: _firstTry,
+            total: r.total,
+            learned: [
+              for (final w in r.learned)
+                SettlementLearnedItem(title: w, explanation: '捞出的食材：$w'),
+            ],
+            replayLabel: '再来一锅',
+            onReplay: () => setState(() => _start(_data!)),
+            onBack: close,
           );
         }
         final hint = _misses >= 2 ? r.hint : null;
+        final fingerAt =
+            hint ?? (r.caught == 0 && _misses == 0 ? r.hint : null);
         return LessonScaffold(
           subject: 'english',
           title: '捞食材',
@@ -134,18 +146,21 @@ class _FishFoodPageState extends State<FishFoodPage> {
                 children: [
                   for (var i = 0; i < r.pot.length; i++)
                     if (!r.caughtSet.contains(i))
-                      OutlinedButton(
-                        key: ValueKey('fish-food-item-$i'),
-                        style: OutlinedButton.styleFrom(
-                          side: BorderSide(
-                            width: hint == i ? 3 : 1,
-                            color: hint == i ? Colors.orange : Colors.blue,
+                      FingerHint(
+                        show: fingerAt == i,
+                        child: OutlinedButton(
+                          key: ValueKey('fish-food-item-$i'),
+                          style: OutlinedButton.styleFrom(
+                            side: BorderSide(
+                              width: hint == i ? 3 : 1,
+                              color: hint == i ? Colors.orange : Colors.blue,
+                            ),
                           ),
-                        ),
-                        onPressed: () => _fish(i),
-                        child: Padding(
-                          padding: const EdgeInsets.all(8),
-                          child: wordPicture(r.pot[i].label, size: 56),
+                          onPressed: () => _fish(i),
+                          child: Padding(
+                            padding: const EdgeInsets.all(8),
+                            child: wordPicture(r.pot[i].label, size: 56),
+                          ),
                         ),
                       ),
                 ],

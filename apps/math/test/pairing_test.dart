@@ -239,9 +239,38 @@ void main() {
   testWidgets('比赛场次（两两连线）仍按点格子作答', (t) async {
     final rr = parsePairingItems(_otherLesson).sublist(1, 2);
     await _pump(t, rr, groupSize: 1);
-    await _tapKey(t, 'pairing-cell-0-1');
+    await _tapKey(t, 'pairing-team-0');
+    await _tapKey(t, 'pairing-team-1');
     await _tapKey(t, 'pairing-check');
     expect(find.byKey(const Key('pairing-next')), findsOneWidget);
+  });
+
+  testWidgets('主食×饮料题：提示写主食与饮料、不再出现上衣裤子；点一下长一根枝', (t) async {
+    final items = _all();
+    final idx = items.indexWhere((e) => e.theme == PairingTheme.meal);
+    expect(idx, greaterThanOrEqualTo(0));
+    await _pump(t, [items[idx]], groupSize: 1);
+    final guide = t.widget<Text>(find.byKey(const Key('pairing-guide'))).data!;
+    expect(guide, contains('主食'));
+    expect(guide, contains('饮料'));
+    expect(guide, isNot(contains('上衣')));
+    expect(guide, isNot(contains('裤子')));
+    await _tapKey(t, 'pairing-top-1');
+    await _tapKey(t, 'pairing-bottom-2');
+    expect(find.byKey(const Key('pairing-branch-1-2')), findsOneWidget);
+    expect(find.byKey(const Key('pairing-tree')), findsOneWidget);
+  });
+
+  testWidgets('比赛场次：点两队连线，再点同一对擦掉；最多 6 次连线', (t) async {
+    final items = _all();
+    final rr = items.firstWhere((e) => e.mode == PairingMode.roundRobin);
+    await _pump(t, [rr], groupSize: 1);
+    await _tapKey(t, 'pairing-team-0');
+    await _tapKey(t, 'pairing-team-1');
+    expect(find.text('已连出 1 场'), findsOneWidget);
+    await _tapKey(t, 'pairing-team-1');
+    await _tapKey(t, 'pairing-team-0');
+    expect(find.text('已连出 0 场'), findsOneWidget);
   });
 
   testWidgets('只换数据：另一课 fixture 跑通，一组做完出休息提示', (t) async {
@@ -254,7 +283,8 @@ void main() {
     await _tapKey(t, 'pairing-check');
     await _tapKey(t, 'pairing-next');
     expect(find.text('另一课第二题'), findsOneWidget);
-    await _tapKey(t, 'pairing-cell-0-1');
+    await _tapKey(t, 'pairing-team-0');
+    await _tapKey(t, 'pairing-team-1');
     await _tapKey(t, 'pairing-check');
     await _tapKey(t, 'pairing-next');
     expect(find.byKey(const Key('pairing-rest')), findsOneWidget);

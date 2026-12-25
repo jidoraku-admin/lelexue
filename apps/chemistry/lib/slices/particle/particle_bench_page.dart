@@ -3,6 +3,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/particle_bench_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../chem_settlement.dart';
 import '../report_entry.dart';
 
 /// C-R8 粒子/配平台：往台面加减粒子，搭出目标或配平，点「检查」看哪条规则没满足。
@@ -29,6 +30,7 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
   };
   bool _scored = false;
   bool _done = false;
+  bool _firstOk = false;
   List<ParticleRule> _failed = const [];
 
   void _add(String id, int d) {
@@ -44,6 +46,7 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
     final r = judgeParticle(t, _state);
     if (!_scored) {
       _scored = true;
+      _firstOk = r.ok;
       widget.scoring.recordAnswer(
         knowledgePointId: t.knowledgePointId,
         level: 1,
@@ -61,6 +64,21 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
   @override
   Widget build(BuildContext context) {
     final t = widget.task;
+    if (_done) {
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: t.title,
+        report: ChemReportButton(targetId: t.title),
+        onClose: () => Navigator.of(context).maybePop(),
+        body: ChemSettlement(
+          firstTryCorrect: _firstOk ? 1 : 0,
+          total: 1,
+          learned: [
+            SettlementLearnedItem(title: t.title, explanation: t.explain),
+          ],
+        ),
+      );
+    }
     return LessonScaffold(
       subject: 'chemistry',
       title: t.title,

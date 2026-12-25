@@ -9,6 +9,7 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/match_clear_adapter.dart';
 import '../domain/match_clear_round.dart';
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
 /// 消除配对（R6）：相邻的中英词相连即消除，消除时读音；清空棋盘完成一组。
@@ -40,6 +41,8 @@ class _MatchClearPageState extends State<MatchClearPage> {
   int _seed = 0;
   String? _notice;
   bool _finished = false;
+  int _firstTry = 0;
+  bool _missed = false;
 
   @override
   void initState() {
@@ -68,6 +71,8 @@ class _MatchClearPageState extends State<MatchClearPage> {
           );
     _notice = null;
     _finished = false;
+    _firstTry = 0;
+    _missed = false;
   }
 
   void _tap(int i) {
@@ -75,6 +80,11 @@ class _MatchClearPageState extends State<MatchClearPage> {
     final card = r.board[i];
     final res = r.tap(i);
     setState(() {
+      if (res == MatchTap.wrong) _missed = true;
+      if (res == MatchTap.cleared) {
+        if (!_missed) _firstTry++;
+        _missed = false;
+      }
       _notice = switch (res) {
         MatchTap.cleared => null,
         MatchTap.wrong =>
@@ -106,14 +116,16 @@ class _MatchClearPageState extends State<MatchClearPage> {
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('match-clear-result'),
-              learnedNames: r.learned,
-              primaryLabel: '再来一组',
-              onPrimary: () => setState(() => _start(_data!)),
-              onGrowth: close,
-            ),
+          return EnglishSettlement(
+            key: const ValueKey('match-clear-result'),
+            firstTryCorrect: _firstTry,
+            total: r.totalPairs,
+            learned: [
+              for (final w in r.learned)
+                SettlementLearnedItem(title: w, explanation: '配成一对：$w'),
+            ],
+            onReplay: () => setState(() => _start(_data!)),
+            onBack: close,
           );
         }
         final hint = r.hint;
@@ -141,7 +153,7 @@ class _MatchClearPageState extends State<MatchClearPage> {
                       for (var col = 0; col < r.cols; col++)
                         Expanded(
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            padding: const EdgeInsets.symmetric(horizontal: 2),
                             child: _cell(r, row * r.cols + col, hint),
                           ),
                         ),
@@ -171,27 +183,42 @@ class _MatchClearPageState extends State<MatchClearPage> {
     final hinted = hint == i;
     return SizedBox(
       height: 56,
-      child: OutlinedButton(
-        key: ValueKey('match-clear-card-$i'),
-        style: OutlinedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 2),
-          backgroundColor: selected ? const Color(0xFFE3F2FD) : Colors.white,
-          foregroundColor: const Color(0xFF1A1A1A),
+      // 不用 OutlinedButton：宿主主题会改它的前景色/形状，线上牌面曾显示成空圆。
+      // 自绘 Material+InkWell+Container，底色、边框、字色全部写死，不受主题影响。
+      child: Material(
+        color: selected ? const Color(0xFFE3F2FD) : Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
           side: BorderSide(
             width: selected || hinted ? 3 : 1,
             color: hinted ? Colors.orange : Colors.blue,
           ),
         ),
-        onPressed: () => _tap(i),
-        child: Text(
-          card.label,
-          textAlign: TextAlign.center,
-          overflow: TextOverflow.ellipsis,
-          maxLines: 2,
-          style: const TextStyle(
-            color: Color(0xFF1A1A1A),
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
+        child: InkWell(
+          key: ValueKey('match-clear-card-$i'),
+          customBorder: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          onTap: () => _tap(i),
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 3),
+              // 窄屏 2×6 时每格约 50px，整词按格宽缩小，不折行不截断。
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  card.label,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: const TextStyle(
+                    color: Color(0xFF1A1A1A),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:lelexue_physics/audio/sfx_cues.dart';
+import 'package:lelexue_physics/ch04_mirror_aim_logic.dart';
 import 'package:lelexue_physics/ch04_mirror_aim_page.dart';
 
 class _Rec implements SfxPlayer {
@@ -25,5 +27,59 @@ void main() {
     expect(find.byKey(const Key('aim-next')), findsOneWidget);
     expect(find.byKey(const Key('aim-guide-rotate')), findsNothing);
     expect(rec.cues, [SfxCue.wrong, SfxCue.correct]);
+  });
+  testWidgets('点舞台上的镜子也能转，过关页有光路图', (t) async {
+    await t.pumpWidget(MaterialApp(home: Ch04MirrorAimPage(sfx: _Rec())));
+    final canvas = t.getCenter(find.byKey(const Key('aim-canvas')));
+    await t.tapAt(canvas);
+    await t.pump();
+    expect(find.text('转镜子1（现在 45°）'), findsOneWidget);
+    await t.tap(find.byKey(const Key('aim-fire')));
+    await t.pump();
+    t.widget<LxButton>(find.byKey(const Key('aim-next'))).onPressed!();
+    await t.pump();
+    final rule = t.widget<Text>(
+      find.byKey(const Key('aim-rule'), skipOffstage: false),
+    );
+    expect(rule.data, contains('第 2/3 关'));
+  });
+  testWidgets('走到结算页能看到乐乐、星级、下一步', (t) async {
+    t.view.physicalSize = const Size(900, 1800);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(MaterialApp(home: Ch04MirrorAimPage(sfx: _Rec())));
+    for (final l in aimLevels) {
+      final sol = solve(l)!;
+      for (var i = 0; i < l.mirrors.length; i++) {
+        for (var k = 0; k < 12; k++) {
+          final f = find.byKey(Key('aim-mirror-$i'), skipOffstage: false);
+          final b = t.widget<LxButton>(f);
+          if (b.label == '转镜子${i + 1}（现在 ${sol[i]}°）') break;
+          b.onPressed!();
+          await t.pump();
+        }
+      }
+      t
+          .widget<LxButton>(
+            find.byKey(const Key('aim-fire'), skipOffstage: false),
+          )
+          .onPressed!();
+      await t.pump();
+      t
+          .widget<LxButton>(
+            find.byKey(const Key('aim-next'), skipOffstage: false),
+          )
+          .onPressed!();
+      await t.pump();
+    }
+    expect(find.byKey(const Key('aim-summary')), findsOneWidget);
+    expect(find.byType(Mascot), findsOneWidget);
+    expect(find.byType(LxStars), findsOneWidget);
+    expect(find.text('下一步'), findsOneWidget);
+    expect(find.text('回到课'), findsOneWidget);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ph_in_83_mirror_aim_settlement.png'),
+    );
   });
 }

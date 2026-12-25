@@ -324,7 +324,10 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
     final chip = LxCard(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       color: enabled ? LxColors.explainBg : LxColors.background,
-      child: Text(item.cardLabel(k), style: const TextStyle(fontSize: 18)),
+      child: Text(
+        item.cardLabel(k, parens: _parens),
+        style: const TextStyle(fontSize: 18),
+      ),
     );
     if (!enabled) return KeyedSubtree(key: Key('expr-card-$k'), child: chip);
     // 只认上下拖：默认的 Draggable 一按下就开始拖，点一下就不会触发 onTap。
@@ -362,7 +365,7 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
                   ),
                   child: Text(
                     i < _order.length
-                        ? '先后 ${i + 1}：${item.cardLabel(_order[i])}'
+                        ? '先后 ${i + 1}：${item.cardLabel(_order[i], parens: _parens)}'
                         : '先后 ${i + 1}：空',
                   ),
                 ),

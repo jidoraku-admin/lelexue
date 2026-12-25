@@ -265,6 +265,7 @@ class _U1DropSelectPageState extends State<U1DropSelectPage>
       total: widget.questions.length,
       learnedCount: _newMasteryCount,
       guideLine: guideClearedLine,
+      learned: learnedFromQuestions(widget.questions),
     );
   }
 }

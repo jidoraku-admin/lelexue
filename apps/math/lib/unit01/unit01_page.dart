@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/widgets/widgets.dart' hide XpBar;
 
+import '../build/math_settlement.dart';
 import '../learn/learn_data.dart';
 import '../mastery/mastery_rules.dart';
 import '../mastery/mastery_tracker.dart';
@@ -338,34 +339,51 @@ class _Unit01PageState extends State<Unit01Page> {
     if (_index >= _items.length) {
       final spec = widget.spec ?? mathUnitManifest.first;
       if (_applyPhase) {
-        return Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text('应用挑战完成！'),
-              const SizedBox(height: 8),
-              Text(
-                '应用题答对 ${_applyTracker.totalCorrect} / ${_applyTracker.totalAttempts} 题',
-                key: const Key('apply-summary'),
+        // MA-106：应用挑战结算也用共通结算页（乐乐、星级随首次正确率、下一步）。
+        final flow = MathStepFlow.maybeOf(context);
+        return Column(
+          children: [
+            Expanded(
+              child: SettlementPanel(
+                firstTryCorrect: _applyTracker.totalCorrect,
+                total: _applyTracker.totalAttempts,
+                onNext: flow?.onNext,
+                nextLabel: (flow?.isLast ?? false) ? '完成，回到课' : '下一步',
+                onBackToLesson: () => Navigator.of(context).maybePop(),
               ),
-            ],
-          ),
+            ),
+            Text(
+              '应用题答对 ${_applyTracker.totalCorrect} / ${_applyTracker.totalAttempts} 题',
+              key: const Key('apply-summary'),
+            ),
+            const SizedBox(height: 12),
+          ],
         );
       }
       // MA-67：结算统一用共通 ResultScaffold（吉祥物、星级、奖励、再来一次）。
       return Column(
         children: [
           Expanded(
-            child: ResultScaffold(
-              mascot: const Mascot(MascotPose.cheer),
-              learnedNames: [
-                for (var i = 1; i <= _learned.length; i++) '知识点 $i',
-              ],
-              rewardLine:
-                  spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！',
-              primaryLabel: '再来一次',
-              onPrimary: _restartGroup,
-              onGrowth: () => Navigator.of(context).maybePop(),
+            child: Builder(
+              builder: (context) {
+                final flow = MathStepFlow.maybeOf(context);
+                return SettlementPanel(
+                  firstTryCorrect: _tracker.totalCorrect,
+                  total: _tracker.totalAttempts,
+                  rewardText: spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！',
+                  learned: mathLearnedItems([
+                    for (final it in widget.items)
+                      if (_learned.contains(it.id))
+                        (title: it.prompt, hint: it.hint),
+                  ]),
+                  onNext: flow?.onNext,
+                  nextLabel: (flow?.isLast ?? false) ? '完成，回到课' : '下一步',
+                  onReplay: _restartGroup,
+                  onBackToLesson: flow == null
+                      ? () => Navigator.of(context).maybePop()
+                      : null,
+                );
+              },
             ),
           ),
           Text(
@@ -567,10 +585,7 @@ class _FillInputState extends State<_FillInput> {
     children: [
       for (var i = 0; i < _controllers.length; i++) ...[
         if (widget.locked)
-          Text(
-            '第 ${i + 1} 空：${_controllers[i].text}',
-            key: Key('fill-done-$i'),
-          )
+          Text('第 ${i + 1} 空：${_controllers[i].text}', key: Key('fill-done-$i'))
         else
           LxTextField(
             key: Key('fill-$i'),

@@ -7,6 +7,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import 'feedback_entry.dart';
+import 'physics_settlement.dart';
 
 import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
@@ -72,6 +73,8 @@ class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage>
   late List<int> _surfaces = _initial();
   bool _fired = false;
   bool _hit = false;
+  bool _firedThisLevel = false;
+  final List<bool> _results = [];
 
   AimLevel get _cur => widget.levels[_level];
 
@@ -89,11 +92,16 @@ class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage>
   void _fire() => setState(() {
     _fired = true;
     _hit = hitsTarget(_cur, _surfaces);
+    if (!_firedThisLevel) {
+      _firedThisLevel = true;
+      _results.add(_hit); // 每关第一次发射是否命中，用于星级
+    }
     _sfx.play(_hit ? SfxCue.correct : SfxCue.wrong);
   });
 
   void _next() => setState(() {
     _level++;
+    _firedThisLevel = false;
     if (_level < widget.levels.length) {
       _surfaces = _initial();
     } else {
@@ -120,13 +128,30 @@ class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage>
     );
   }
 
-  Widget _summary() => ListView(
+  void _replay() => setState(() {
+    _level = 0;
+    _surfaces = _initial();
+    _fired = false;
+    _hit = false;
+    _firedThisLevel = false;
+    _rotatedOnce = false;
+    _results.clear();
+  });
+
+  Widget _summary() => PhysicsSettlement(
     key: const Key('aim-summary'),
-    padding: const EdgeInsets.all(16),
-    children: [
-      const Text('过关！这一局你学到了：'),
-      for (final l in widget.levels) Text('· ${l.newRule}'),
+    results: _results,
+    summaryLine: '光路按反射定律走：入射角等于反射角。',
+    learned: [
+      for (final l in widget.levels)
+        SettlementLearnedItem(
+          title: l.newRule,
+          explanation: '反射时，反射角等于入射角；转动镜子，法线跟着转，反射光线的方向就变了。',
+        ),
     ],
+    onNext: () => Navigator.of(context).maybePop(),
+    onReplay: _replay,
+    onBackToLesson: () => Navigator.of(context).maybePop(),
   );
 
   Widget _play() {
@@ -141,14 +166,55 @@ class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage>
         const SizedBox(height: 8),
         SizedBox(
           height: 240,
-          child: CustomPaint(
-            key: const Key('aim-canvas'),
-            painter: _AimPainter(_cur, _surfaces, _fired ? steps : const []),
-            size: Size.infinite,
+          child: LayoutBuilder(
+            builder: (_, c) {
+              final size = Size(c.maxWidth, 240);
+              final lay = _AimLayout(size);
+              final ring = _level == 0 && !_rotatedOnce;
+              final m0 = lay.px(_cur.mirrorPos.first);
+              return GestureDetector(
+                key: const Key('aim-stage'),
+                behavior: HitTestBehavior.opaque,
+                onTapUp: (d) {
+                  for (final (i, p) in _cur.mirrorPos.indexed) {
+                    if ((lay.px(p) - d.localPosition).distance <
+                        lay.unit * 0.6) {
+                      _rotate(i);
+                      return;
+                    }
+                  }
+                },
+                child: Stack(
+                  children: [
+                    CustomPaint(
+                      key: const Key('aim-canvas'),
+                      painter: _AimPainter(
+                        _cur,
+                        _surfaces,
+                        _fired ? steps : const [],
+                        hit: _hit,
+                        glow: ring ? _glow : null,
+                      ),
+                      size: size,
+                    ),
+                    if (ring)
+                      Positioned(
+                        left: m0.dx + 6,
+                        top: m0.dy + 10,
+                        child: const IgnorePointer(
+                          child: Icon(Icons.touch_app, size: 36),
+                        ),
+                      ),
+                  ],
+                ),
+              );
+            },
           ),
         ),
+        const SizedBox(height: 12),
         Wrap(
-          spacing: 8,
+          spacing: 20,
+          runSpacing: 20,
           children: [
             for (final (i, _) in _cur.mirrors.indexed)
               _guide(
@@ -188,47 +254,128 @@ class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage>
   }
 }
 
+/// 逻辑坐标（4×3）到画布像素。
+class _AimLayout {
+  _AimLayout(Size size)
+    : unit = math.min(size.width / 4, size.height / 3),
+      _origin = Offset(
+        (size.width - 4 * math.min(size.width / 4, size.height / 3)) / 2,
+        (size.height - 3 * math.min(size.width / 4, size.height / 3)) / 2,
+      );
+
+  final double unit;
+  final Offset _origin;
+
+  Offset px(AimPt p) => _origin + Offset(p.x * unit, p.y * unit);
+}
+
 class _AimPainter extends CustomPainter {
-  _AimPainter(this.level, this.surfaces, this.steps);
+  _AimPainter(
+    this.level,
+    this.surfaces,
+    this.steps, {
+    this.hit = false,
+    this.glow,
+  }) : super(repaint: glow);
 
   final AimLevel level;
   final List<int> surfaces;
   final List<ReflectionStep> steps;
+  final bool hit;
+  final Animation<double>? glow;
 
   Offset _dir(int deg) {
-    final r = deg * math.pi / 180;
-    return Offset(math.cos(r), -math.sin(r));
+    final v = aimVec(deg);
+    return Offset(v.x, v.y);
+  }
+
+  void _label(Canvas canvas, String t, Offset at, Color c) {
+    final tp = TextPainter(
+      text: TextSpan(
+        text: t,
+        style: TextStyle(color: c, fontSize: 11),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas, at);
   }
 
   @override
   void paint(Canvas canvas, Size size) {
+    final lay = _AimLayout(size);
+    final u = lay.unit;
     final ray = Paint()
       ..color = const Color(0xFFFFB300)
       ..strokeWidth = 3;
     final mir = Paint()
       ..color = const Color(0xFF1976D2)
-      ..strokeWidth = 5;
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round;
     final nor = Paint()
       ..color = const Color(0xFF888888)
       ..strokeWidth = 1.5;
     final n = level.mirrors.length;
-    final len = size.shortestSide * 0.3;
-    final y = size.height * 0.5;
-    var pos = Offset(size.width * 0.1, y);
+    final src = lay.px(sourcePos(level));
+    canvas.save();
+    canvas.clipRect(Offset.zero & size);
+    var pos = src;
+    canvas.drawCircle(src, 7, Paint()..color = const Color(0xFFFFB300));
+    // 光线先走到第一面镜子；发射后才按反射定律往后画。
     for (var i = 0; i < n; i++) {
-      final hit = Offset(size.width * (n == 1 ? 0.5 : 0.35 + 0.3 * i), y);
-      canvas.drawLine(pos, hit, ray);
-      final m = _dir(surfaces[i]) * 30;
-      canvas.drawLine(hit - m, hit + m, mir);
+      final at = lay.px(level.mirrorPos[i]);
+      if (i == 0 || i <= steps.length) canvas.drawLine(pos, at, ray);
+      final m = _dir(surfaces[i]) * (u * 0.4);
+      canvas.drawLine(at - m, at + m, mir);
       if (i < steps.length) {
         final s = steps[i];
-        canvas.drawLine(hit, hit + _dir(s.normalDir) * 40, nor);
-        canvas.drawLine(hit, hit + _dir(s.outgoingDir) * len, ray);
+        canvas.drawLine(at, at + _dir(s.normalDir) * (u * 0.6), nor);
+        _label(
+          canvas,
+          '入射角 ${s.incidentAngle}° = 反射角 ${s.reflectedAngle}°',
+          at + Offset(u * 0.12, u * 0.12 + i * 14),
+          const Color(0xFF555555),
+        );
       }
-      pos = hit;
+      pos = at;
     }
-    final t = pos + _dir(level.targetDir) * len;
-    canvas.drawCircle(t, 8, Paint()..color = const Color(0xFF43A047));
+    if (steps.isNotEmpty) {
+      final last = steps.last;
+      final from = lay.px(level.mirrorPos[steps.length - 1]);
+      final reachedAll = steps.length == n;
+      canvas.drawLine(
+        from,
+        from + _dir(last.outgoingDir) * (reachedAll ? u * 1.3 : u * 4),
+        ray,
+      );
+    }
+    // 目标：在最后一面镜子的目标方向上。
+    final lastAt = lay.px(level.mirrorPos.last);
+    final t = lastAt + _dir(level.targetDir) * (u * 1.3);
+    if (glow != null) {
+      canvas.drawCircle(
+        lay.px(level.mirrorPos.first),
+        u * 0.5,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3
+          ..color = const Color(0xFFFFB300)
+              .withValues(alpha: 0.4 + 0.6 * glow!.value),
+      );
+    }
+    canvas.drawCircle(
+      t,
+      9,
+      Paint()..color = hit ? const Color(0xFF2E7D32) : const Color(0xFF43A047),
+    );
+    canvas.drawCircle(
+      t,
+      14,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = const Color(0xFF43A047),
+    );
+    canvas.restore();
   }
 
   @override

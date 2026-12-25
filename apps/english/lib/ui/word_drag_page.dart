@@ -9,6 +9,7 @@ import '../data/unit_repository.dart';
 import '../domain/unit.dart';
 import '../domain/word_drag_adapter.dart';
 import '../domain/word_drag_round.dart';
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 import 'word_icon.dart';
 
@@ -101,14 +102,19 @@ class _WordDragPageState extends State<WordDragPage> {
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('word-drag-result'),
-              learnedNames: [for (final w in r.learned) w.word],
-              primaryLabel: '再来一组',
-              onPrimary: () => setState(() => _start(_unit!)),
-              onGrowth: close,
-            ),
+          return EnglishSettlement(
+            key: const ValueKey('word-drag-result'),
+            firstTryCorrect: r.firstTryCorrect,
+            total: r.learned.length,
+            learned: [
+              for (final w in r.learned)
+                SettlementLearnedItem(
+                  title: w.word,
+                  explanation: w.zh.isEmpty ? w.word : '${w.word}：${w.zh}',
+                ),
+            ],
+            onReplay: () => setState(() => _start(_unit!)),
+            onBack: close,
           );
         }
         final item = r.current;
@@ -131,7 +137,9 @@ class _WordDragPageState extends State<WordDragPage> {
                   key: const ValueKey('word-drag-icon'),
                   scale: 0.4 + 0.6 * grown,
                   duration: const Duration(milliseconds: 300),
-                  child: wordPicture(item.iconId, size: 96),
+                  child: wordDragHasPicture(item.iconId)
+                      ? wordPicture(item.iconId, size: 96)
+                      : const Icon(Icons.volume_up, size: 96),
                 ),
               ),
               const SizedBox(height: 8),
@@ -175,3 +183,8 @@ class _WordDragPageState extends State<WordDragPage> {
     );
   }
 }
+
+/// 词有插画或专门图标才配图；没有就不配错图（can 曾配成爱心），改用喇叭提示听音。
+@visibleForTesting
+bool wordDragHasPicture(String en) =>
+    wordIllustration(en) != null || hasDedicatedIcon(en);

@@ -132,6 +132,6 @@ void main() {
       }
     }
     expect(find.text('再玩一局'), findsOneWidget, reason: '通关后应出现结束卡片');
-    expect(find.textContaining('进度 $goal/$goal'), findsOneWidget);
+    expect(find.text('这一局学到了什么'), findsOneWidget);
   });
 }

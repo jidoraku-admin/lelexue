@@ -1,5 +1,8 @@
 // 第五章 透镜及其应用 · 概念关「透镜」页面：学生选择选项，用 ChoiceQuestion.judge 判题。
 import 'package:material_ui/material_ui.dart';
+
+import 'physics_settlement.dart';
+
 import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
@@ -90,31 +93,34 @@ class _Ch05LensConceptPageState extends State<Ch05LensConceptPage> {
         const SizedBox(height: 4),
         if (chosen != null)
           Text(
-            correct
-                ? widget.level.correctFeedback
-                : widget.level.wrongFeedback,
+            correct ? widget.level.correctFeedback : widget.level.wrongFeedback,
             style: TextStyle(
               color: correct ? LxColors.correct : LxColors.error,
             ),
           ),
         const Spacer(),
-        if (_answered) LxButton.primary(onPressed: _next, label: widget.level.text('next')),
+        if (_answered)
+          LxButton.primary(onPressed: _next, label: widget.level.text('next')),
       ],
     );
   }
 
   Widget _buildSummary() {
     final correct = _results.where((r) => r).length;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          widget.level.text('summary', {
-            'correct': correct,
-            'total': _results.length,
-          }),
+    return PhysicsSettlement(
+      results: _results,
+      summaryLine: widget.level.text('summary', {
+        'correct': correct,
+        'total': _results.length,
+      }),
+      learned: [
+        SettlementLearnedItem(
+          title: widget.level.title,
+          explanation: widget.level.correctFeedback,
         ),
       ],
+      onNext: () => Navigator.of(context).maybePop(),
+      onBackToLesson: () => Navigator.of(context).maybePop(),
     );
   }
 }

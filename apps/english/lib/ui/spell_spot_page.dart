@@ -8,6 +8,8 @@ import 'package:shared/widgets/widgets.dart';
 import '../data/english_assets.dart';
 import '../domain/spell_spot_adapter.dart';
 import '../domain/spell_spot_round.dart';
+import 'english_settlement.dart';
+import 'finger_hint.dart';
 import 'lx_loading_view.dart';
 import 'word_icon.dart';
 
@@ -34,6 +36,8 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
   String? _notice;
   bool _finished = false;
   bool _fixed = false;
+  int _firstTry = 0;
+  bool _qMissed = false;
 
   @override
   void initState() {
@@ -48,6 +52,8 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
     _notice = null;
     _finished = false;
     _fixed = false;
+    _firstTry = 0;
+    _qMissed = false;
   }
 
   void _tap(int i) {
@@ -55,7 +61,12 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
     final res = r.tap(i);
     setState(() {
       _notice = res == SpotMove.wrong ? '这个字母没错，再看看别的。' : null;
-      if (res == SpotMove.right) _fixed = true;
+      if (res == SpotMove.wrong) _qMissed = true;
+      if (res == SpotMove.right) {
+        _fixed = true;
+        if (!_qMissed) _firstTry++;
+        _qMissed = false;
+      }
     });
   }
 
@@ -84,20 +95,24 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
           );
         }
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('spell-spot-result'),
-              learnedNames: r.learned,
-              primaryLabel: '再来一组',
-              onPrimary: () => setState(() => _start(_data!)),
-              onGrowth: close,
-            ),
+          return EnglishSettlement(
+            key: const ValueKey('spell-spot-result'),
+            firstTryCorrect: _firstTry,
+            total: r.total,
+            learned: [
+              for (final w in r.learned)
+                SettlementLearnedItem(title: w, explanation: '正确拼写是 $w'),
+            ],
+            onReplay: () => setState(() => _start(_data!)),
+            onBack: close,
           );
         }
         // 刚改正的那题：r 已前进，展示刚学的正确词。
         final String shown = _fixed ? r.learned.last : r.current!.shown;
         final picture = _fixed ? r.learned.last : r.current!.word;
         final hinted = !_fixed && r.misses >= 2 ? r.hint : null;
+        final fingerAt =
+            hinted ?? (!_fixed && r.done == 0 && r.misses == 0 ? r.hint : null);
         return LessonScaffold(
           subject: 'english',
           title: '找拼写错',
@@ -121,23 +136,26 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
                     SizedBox(
                       width: 44,
                       height: 52,
-                      child: OutlinedButton(
-                        key: ValueKey('spell-spot-letter-$i'),
-                        style: OutlinedButton.styleFrom(
-                          padding: EdgeInsets.zero,
-                          side: BorderSide(
-                            width: hinted == i ? 3 : 1,
-                            color: _fixed
-                                ? Colors.green
-                                : hinted == i
-                                ? Colors.orange
-                                : Colors.blue,
+                      child: FingerHint(
+                        show: fingerAt == i,
+                        child: OutlinedButton(
+                          key: ValueKey('spell-spot-letter-$i'),
+                          style: OutlinedButton.styleFrom(
+                            padding: EdgeInsets.zero,
+                            side: BorderSide(
+                              width: hinted == i ? 3 : 1,
+                              color: _fixed
+                                  ? Colors.green
+                                  : hinted == i
+                                  ? Colors.orange
+                                  : Colors.blue,
+                            ),
                           ),
-                        ),
-                        onPressed: _fixed ? null : () => _tap(i),
-                        child: Text(
-                          shown[i],
-                          style: const TextStyle(fontSize: 22),
+                          onPressed: _fixed ? null : () => _tap(i),
+                          child: Text(
+                            shown[i],
+                            style: const TextStyle(fontSize: 22),
+                          ),
                         ),
                       ),
                     ),

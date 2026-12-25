@@ -40,6 +40,16 @@ void main() {
     }
   });
 
+  test('第 4 单元乘法面积方块数据可解析，块总格数等于目标格数', () {
+    final src = File('assets/pep/g3a/data/math-g3-unit04-tile-items.json')
+        .readAsStringSync();
+    final items = parseTileItems(src);
+    expect(items, hasLength(5));
+    for (final it in items) {
+      expect(it.pieces.fold<int>(0, (s, p) => s + p.area), it.targetArea);
+    }
+  });
+
   test('块总格数与目标不符时抛 FormatException', () {
     const bad =
         '{"items":[{"id":"x","itemType":"math.build","variant":"tile_fraction",'
@@ -143,5 +153,35 @@ void main() {
     await tester.tap(find.byKey(const Key('tile-next')));
     await tester.pump();
     expect(find.text('第 2 / 2 关'), findsOneWidget);
+  });
+
+  testWidgets('点选备用：点块再点格子放下，点已放的块拿回', (tester) async {
+    var done = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Material(
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: TilePracticePage(item: _item, onDone: () => done = true),
+          ),
+        ),
+      ),
+    );
+    Future<void> put(String id, int r, int c) async {
+      await tester.tap(find.byKey(Key('tile-pick-$id')));
+      await tester.pump();
+      await tester.tap(find.byKey(Key('tile-cell-$r-$c')));
+      await tester.pump();
+    }
+
+    await put('a', 0, 0);
+    await tester.tap(find.byKey(const Key('tile-cell-0-0'))); // 点已放的块：拿回
+    await tester.pump();
+    expect(find.byKey(const Key('tile-piece-a')), findsOneWidget);
+    await put('a', 0, 0);
+    await put('b', 0, 2);
+    await tester.tap(find.byKey(const Key('tile-check')));
+    await tester.pump();
+    expect(done, isTrue);
   });
 }

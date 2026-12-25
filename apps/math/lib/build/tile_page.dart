@@ -1,9 +1,10 @@
 // MA-104 方块拼放拖放原型：把形状块拖进格子；放不下时标出多出与缺了的格子。
-// 无计时、无扣分、不设失败；「重新摆」可清空。原型通过后再做完整关卡。
+// 无计时、无扣分、不设失败；「重新摆」可清空，点已放的块可拿回，点选块再点格子也能放。原型通过后再做完整关卡。
 import 'package:material_ui/material_ui.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'math_settlement.dart';
 import 'tile_judge.dart';
 
 class TilePracticePage extends StatefulWidget {
@@ -28,6 +29,32 @@ class _TilePracticePageState extends State<TilePracticePage> {
   final Map<String, Cell> _placed = {};
   final GlobalKey _boardKey = GlobalKey();
   bool _checked = false;
+
+  /// 点选备用：先点手上的块，再点格子，块的左上角放到那一格（拖不动时也能玩）。
+  String? _selected;
+
+  /// 点已放下的块：整块回到手上，不算失败。
+  String? _pieceAt(Cell cell) {
+    for (final p in widget.item.pieces) {
+      final a = _placed[p.id];
+      if (a != null && p.at(a).contains(cell)) return p.id;
+    }
+    return null;
+  }
+
+  void _tapCell(Cell cell) {
+    final hit = _pieceAt(cell);
+    setState(() {
+      _checked = false;
+      if (hit != null) {
+        _placed.remove(hit);
+        _selected = null;
+      } else if (_selected != null) {
+        _placed[_selected!] = cell;
+        _selected = null;
+      }
+    });
+  }
 
   (int, int) get _dims {
     var r = 0, c = 0;
@@ -66,6 +93,7 @@ class _TilePracticePageState extends State<TilePracticePage> {
             );
             setState(() {
               _placed[d.data.id] = anchor;
+              _selected = null;
               _checked = false;
             });
           },
@@ -81,13 +109,17 @@ class _TilePracticePageState extends State<TilePracticePage> {
                     Positioned(
                       left: c * cellSize,
                       top: r * cellSize,
-                      child: Container(
-                        key: Key('tile-cell-$r-$c'),
-                        width: cellSize,
-                        height: cellSize,
-                        decoration: BoxDecoration(
-                          color: _cellColor((r, c), item, covered, result),
-                          border: Border.all(color: const Color(0xFFB0BEC5)),
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => _tapCell((r, c)),
+                        child: Container(
+                          key: Key('tile-cell-$r-$c'),
+                          width: cellSize,
+                          height: cellSize,
+                          decoration: BoxDecoration(
+                            color: _cellColor((r, c), item, covered, result),
+                            border: Border.all(color: const Color(0xFFB0BEC5)),
+                          ),
                         ),
                       ),
                     ),
@@ -104,7 +136,20 @@ class _TilePracticePageState extends State<TilePracticePage> {
                 data: p,
                 feedback: _PieceShape(piece: p, size: cellSize, opacity: .7),
                 childWhenDragging: const SizedBox.shrink(),
-                child: _PieceShape(piece: p, size: cellSize),
+                child: GestureDetector(
+                  key: Key('tile-pick-${p.id}'),
+                  onTap: () => setState(
+                    () => _selected = _selected == p.id ? null : p.id,
+                  ),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      border: _selected == p.id
+                          ? Border.all(color: const Color(0xFFFFB300), width: 3)
+                          : null,
+                    ),
+                    child: _PieceShape(piece: p, size: cellSize),
+                  ),
+                ),
               ),
           ],
         ),
@@ -260,8 +305,12 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
   int _index = 0;
   bool _missed = false;
   bool _solved = false;
+  int _roundCorrect = 0;
+  int _roundTotal = 0;
 
   void _record() {
+    _roundTotal++;
+    if (!_missed) _roundCorrect++;
     _tracker.record(widget.items[_index].knowledgePointId, !_missed);
     final drafts = _tracker.takeNewDrafts();
     if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
@@ -270,7 +319,22 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
   @override
   Widget build(BuildContext context) {
     if (_index >= widget.items.length) {
-      return const Center(child: Text('全部拼好啦！', key: Key('tile-summary')));
+      return mathSettlement(
+        prefix: 'tile',
+        tracker: _tracker,
+        learned: mathLearnedItems([
+          for (final i in widget.items) (title: '拼放：${i.id}', hint: i.prompt),
+        ]),
+        firstTryCorrect: _roundCorrect,
+        total: _roundTotal,
+        onReplay: () => setState(() {
+          _index = 0;
+          _missed = false;
+          _solved = false;
+          _roundCorrect = 0;
+          _roundTotal = 0;
+        }),
+      );
     }
     final item = widget.items[_index];
     return SingleChildScrollView(
@@ -280,17 +344,6 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
           Text(
             '第 ${_index + 1} / ${widget.items.length} 关',
             key: const Key('tile-progress'),
-          ),
-          TilePracticePage(
-            key: ValueKey(item.id),
-            item: item,
-            onMiss: () => _missed = true,
-            onDone: () {
-              if (_solved) return;
-              _solved = true;
-              _record();
-              setState(() {});
-            },
           ),
           if (_solved)
             ElevatedButton(
@@ -302,6 +355,17 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
               }),
               child: Text(_index + 1 >= widget.items.length ? '完成' : '下一关'),
             ),
+          TilePracticePage(
+            key: ValueKey(item.id),
+            item: item,
+            onMiss: () => _missed = true,
+            onDone: () {
+              if (_solved) return;
+              _solved = true;
+              _record();
+              setState(() {});
+            },
+          ),
         ],
       ),
     );

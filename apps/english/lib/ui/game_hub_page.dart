@@ -1,12 +1,18 @@
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/read_along/read_along.dart';
+import 'package:shared/read_along/read_along_consent.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/english_assets.dart';
 import '../domain/choose_question.dart';
 import '../domain/dialogue_question.dart';
+import '../domain/identity_service_config.dart';
+import '../domain/learn_content.dart';
 import '../domain/listen_choose_question.dart';
+import '../domain/read_along_consent_store.dart';
+import 'word_icon.dart';
 import '../domain/transform_question.dart';
 
 import 'cover_word_page.dart';
@@ -19,13 +25,16 @@ import 'exam_hall_page.dart';
 import 'guess_sort_page.dart';
 import 'gate_page.dart';
 import 'guess_game_page.dart';
+import 'english_session.dart';
 import 'listen_place_page.dart';
+import 'parent_login_page.dart';
 import 'sentence_blocks_page.dart';
 import 'shop_stall_page.dart';
 import 'word_drag_page.dart';
 import 'word_uno_page.dart';
 import 'match_game_page.dart';
 import 'read_along_page.dart';
+import 'read_along_score_page.dart';
 import 'recognize_game_page.dart';
 import 'ruin_page.dart';
 import 'shop_page.dart';
@@ -50,10 +59,63 @@ class _GameHubPageState extends State<GameHubPage> {
 
   String get assetPath => widget.assetPath;
 
+  /// 整句跟读的评分服务：探测本平台本机识别通道（Web 或无原生实现则为「不支持」，页面退回自己点读）。
+  /// 授权来源是本机的监护人授权记录：只有家长账号登录后才能开启，未授权不录音（EN-T-374）。
+  ReadAlongService? _readAlong;
+  final ReadAlongConsentStore _consent = ReadAlongConsentStore();
+  String? _studentId;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _studentId = EnglishSession.identityOf(context).userId;
+  }
+
+  /// 打开家长登录；家长账号登录成功才写入授权。返回是否已授权。
+  Future<bool> _authorizeByGuardian() async {
+    final id = _studentId;
+    if (id == null) return false;
+    final c = createParentLoginController();
+    if (c == null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('家长登录暂未开放')));
+      return false;
+    }
+    var granted = false;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (routeContext) => ParentLoginPage(
+          controller: c,
+          onSuccess: (ok) async {
+            granted = await _consent.grantByGuardian(
+              id,
+              guardianLoggedIn: ok.kind == 'PARENT',
+            );
+            if (routeContext.mounted) Navigator.of(routeContext).pop();
+          },
+        ),
+      ),
+    );
+    return granted;
+  }
+
   @override
   void initState() {
     super.initState();
     _probe();
+    _initReadAlong();
+  }
+
+  Future<void> _initReadAlong() async {
+    try {
+      final s = await createReadAlongService(
+        consent: _consent.sourceFor(() => _studentId),
+      );
+      if (!mounted) return;
+      setState(() => _readAlong = s);
+    } catch (_) {
+      // 探测失败：保持 null，页面走「听示范、自己点读」。
+    }
   }
 
   Future<bool> _hasQuestions(String path, int Function(String) count) async {
@@ -64,16 +126,19 @@ class _GameHubPageState extends State<GameHubPage> {
     }
   }
 
+  Future<bool> _hasShopGoods() async {
+    final c = await loadLearnContent(ShopPage.unitKeyFor(assetPath));
+    return (c?.vocab ?? const []).where((v) => hasDedicatedIcon(v.en)).length >=
+        3;
+  }
+
   Future<void> _probe() async {
     final checks = <String, Future<bool>>{
       '机关门': _hasQuestions(
         GatePage.bankPathFor(assetPath),
         (s) => parseTransformBank(s).length,
       ),
-      '商店交易': _hasQuestions(
-        ShopPage.bankPathFor(assetPath),
-        (s) => parseChooseBank(s).length,
-      ),
+      '商店交易': _hasShopGoods(),
       '对话分支': _hasQuestions(
         DialogueBranchPage.bankPathFor(assetPath),
         (s) => parseDialogueBank(s).length,
@@ -219,6 +284,17 @@ class _GameHubPageState extends State<GameHubPage> {
         page: ReadAlongGamePage(assetPath: assetPath),
       ),
       _Game(
+        title: '整句跟读',
+        desc: '听示范、读一句，设备上听一听给你「像几成」的鼓励。录音不上传、不保存。',
+        icon: Icons.record_voice_over,
+        // 本机识别引擎由 createReadAlongService 探测；未授权或无引擎时页面退回「听示范、自己点读」。
+        page: ReadAlongScorePage(
+          assetPath: assetPath,
+          service: _readAlong,
+          onGuardianAuthorize: _studentId == null ? null : _authorizeByGuardian,
+        ),
+      ),
+      _Game(
         title: '商店交易',
         desc: '在店里选对词，和店员做成买卖。',
         icon: Icons.storefront,
@@ -304,6 +380,7 @@ const _unitDataGames = {
   '听音摆放': 'listen_place.json',
   '摆摊找零': 'shop_stall.json',
   '分拣篮': 'guess_sort.json',
+  '整句跟读': 'read_along_score.json',
 };
 
 const _bankGames = {'机关门', '商店交易', '对话分支', '寻宝配对', '遗迹修复'};

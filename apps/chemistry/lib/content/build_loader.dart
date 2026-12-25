@@ -36,6 +36,10 @@ class BuildQuestion {
   final String knowledgePointId;
   final int level;
   final String title;
+
+  /// 展示用标题：去掉开头的内部编号（如 B2-1）；title 本身仍作键与举报目标。
+  String get displayTitle =>
+      title.replaceFirst(RegExp(r'^[A-Z]+\d+(-\d+)*\s+'), '');
   final String safety;
   final List<DragSlot> slots;
   final List<DragPart> parts;
@@ -94,9 +98,11 @@ List<BuildQuestion> parseBuildQuestions(String raw) {
     final opt = m['options'] as Map<String, dynamic>;
     final extra = m['extra'] as Map<String, dynamic>;
     final slots = [
-      for (final s in opt['slots'] as List<dynamic>)
+      for (final (i, s) in (opt['slots'] as List<dynamic>).indexed)
         DragSlot(
           id: s['id'] as String,
+          // 空槽显示「第 N 处」，与试运行反馈里的槽名一致。
+          label: '第 ${i + 1} 处',
           acceptsKind: {
             for (final k in s['acceptsKind'] as List<dynamic>) k as String,
           },

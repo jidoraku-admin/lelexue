@@ -27,7 +27,11 @@ class GameSubmitButton extends StatelessWidget {
           disabledBackgroundColor: const Color(0xFFD9DCE5),
           disabledForegroundColor: LxColors.text,
           minimumSize: const Size(48, 48),
-          textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+          textStyle: const TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+          ),
         ),
         child: Text(label),
       );

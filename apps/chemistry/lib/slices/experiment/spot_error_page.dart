@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../../content/experiment_models.dart';
+import '../chem_settlement.dart';
 import '../report_entry.dart';
 
 /// C-R6 查错热点：点自认为错误的地方；点对圈出并显示纠正说明，点没错处只提示，不扣分。
@@ -23,6 +24,8 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
   late bool _safetyRead = widget.experiment.safety.trim().isEmpty;
   final Set<String> _found = {};
   String? _lastNote;
+  int _misses = 0;
+  bool _showResult = false;
 
   bool get _done => _found.length >= widget.experiment.errorCount;
 
@@ -34,6 +37,7 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
         _lastNote = '找到了：${h.label}。${h.explain}';
         if (_done) widget.onFinished?.call(true);
       } else {
+        _misses++;
         _lastNote = '这里没问题，再找找。';
       }
     });
@@ -47,26 +51,41 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
       title: '查错 ${e.id}',
       report: ChemReportButton(targetId: '查错 ${e.id}'),
       onClose: () => Navigator.of(context).maybePop(),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: !_safetyRead
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    '安全提示：${e.safety}',
-                    key: const Key('safety-gate'),
-                    style: const TextStyle(color: LxColors.text),
-                  ),
-                  const SizedBox(height: 16),
-                  LxButton.primary(
-                    onPressed: () => setState(() => _safetyRead = true),
-                    label: '我读完了',
-                  ),
-                ],
-              )
-            : _content(e),
-      ),
+      body: _showResult
+          ? _settlement(e)
+          : SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: !_safetyRead
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          '安全提示：${e.safety}',
+                          key: const Key('safety-gate'),
+                          style: const TextStyle(color: LxColors.text),
+                        ),
+                        const SizedBox(height: 16),
+                        LxButton.primary(
+                          onPressed: () => setState(() => _safetyRead = true),
+                          label: '我读完了',
+                        ),
+                      ],
+                    )
+                  : _content(e),
+            ),
+    );
+  }
+
+  Widget _settlement(SpotErrorExperiment e) {
+    final errs = e.hotspots.where((h) => h.isError).toList();
+    final right = (errs.length - _misses).clamp(0, errs.length);
+    return ChemSettlement(
+      firstTryCorrect: right,
+      total: errs.length,
+      learned: [
+        for (final h in errs)
+          SettlementLearnedItem(title: h.label, explanation: h.explain),
+      ],
     );
   }
 
@@ -103,6 +122,12 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
             style: TextStyle(fontWeight: FontWeight.bold, color: LxColors.text),
           ),
           const RestHintBar(message: '这一组完成了，休息一下再继续吧，进度已保存。'),
+          const SizedBox(height: 8),
+          LxButton.primary(
+            key: const Key('spot-finish'),
+            onPressed: () => setState(() => _showResult = true),
+            label: '看结果',
+          ),
         ],
         const SizedBox(height: 12),
         const Text('仅作教材实验示意，不在家操作', style: TextStyle(color: LxColors.text)),

@@ -9,6 +9,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import 'feedback_entry.dart';
+import 'physics_settlement.dart';
 
 import 'build_button_theme.dart';
 
@@ -39,6 +40,7 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
   int? _picked;
   int _predOk = 0;
   int _built = 0;
+  final List<bool> _results = [];
   DragBuildEngine? _engine;
   bool _buildDone = false;
 
@@ -123,17 +125,25 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
         kind: FeedbackTargetKind.game,
         unit: 'u4',
       ),
-      body: Center(
-        child: Text(
-          d.text('result', {
-            'predOk': _predOk,
-            'predTotal': np,
-            'built': _built,
-            'buildTotal': nb,
-            'stars': stars,
-          }),
-          key: const Key('refr-series-result'),
-        ),
+      body: PhysicsSettlement(
+        key: const Key('refr-series-result'),
+        results: _results,
+        summaryLine: d.text('result', {
+          'predOk': _predOk,
+          'predTotal': np,
+          'built': _built,
+          'buildTotal': nb,
+          'stars': stars,
+        }),
+        learned: [
+          for (final p in d.predictions)
+            SettlementLearnedItem(
+              title: p.q,
+              explanation: d.bendOption(d.bendFor(p.from, p.to)),
+            ),
+        ],
+        onNext: () => Navigator.of(context).maybePop(),
+        onBackToLesson: () => Navigator.of(context).maybePop(),
       ),
     );
   }
@@ -165,6 +175,7 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
                   : () => setState(() {
                       _picked = i;
                       if (d.isPredictionCorrect(p, i)) _predOk++;
+                      _results.add(d.isPredictionCorrect(p, i));
                     }),
               label: o,
             ),
@@ -221,6 +232,7 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
                   setState(() {
                     _buildDone = true;
                     _built++;
+                    _results.add(true);
                   });
                 } else {
                   setState(() {});

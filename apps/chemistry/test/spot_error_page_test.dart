@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/experiment_models.dart';
 import 'package:lelexue_chemistry/slices/experiment/spot_error_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 SpotErrorExperiment _real() => parseExperimentSet(
   File('assets/rj/g9a/data/chemistry_unit4_experiments.json')
@@ -79,6 +80,11 @@ void main() {
     }
     expect(fin, isTrue);
     expect(find.byKey(const Key('spot-done')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('spot-finish')));
+    await tester.tap(find.byKey(const Key('spot-finish')));
+    await tester.pump();
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.byType(SettlementPanel), findsOneWidget);
   });
 
   testWidgets('旧数据以列表形式作答', (tester) async {

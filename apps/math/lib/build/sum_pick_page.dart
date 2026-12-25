@@ -7,6 +7,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'math_settlement.dart';
 import 'sum_pick_judge.dart';
 
 class SumPickPracticeLoader extends StatelessWidget {
@@ -72,8 +73,10 @@ class SumPickPracticePage extends StatefulWidget {
 }
 
 class _SumPickPageState extends State<SumPickPracticePage> {
-  late final MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
+  late MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
   int _index = 0;
+  // 再玩一组：只为本局星级计分，不再重复记入掌握度。
+  bool _replay = false;
   bool _recorded = false;
   int _groups = 0;
   bool _missed = false; // 本题框错过：不影响过关，只影响记录
@@ -115,7 +118,7 @@ class _SumPickPageState extends State<SumPickPracticePage> {
       _recorded = true;
       _tracker.record(item.knowledgePointId, !_missed);
       final drafts = _tracker.takeNewDrafts();
-      if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
+      if (!_replay && drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
   }
 
@@ -131,6 +134,23 @@ class _SumPickPageState extends State<SumPickPracticePage> {
       _anchor = null;
       _dragFrom = null;
       _preview = null;
+    });
+  }
+
+  void _again() {
+    setState(() {
+      _replay = true;
+      _tracker = MasteryTracker();
+      _done.clear();
+      _index = 0;
+      _recorded = false;
+      _missed = false;
+      _groups = 0;
+      _feedback = null;
+      _anchor = null;
+      _dragFrom = null;
+      _preview = null;
+      _cleared.clear();
     });
   }
 
@@ -326,39 +346,16 @@ class _SumPickPageState extends State<SumPickPracticePage> {
     );
   }
 
-  Widget _summary() {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: LxCard(
-        key: const Key('sum-pick-rest'),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              '这一组做完啦！过了 ${_done.length} 关',
-              key: const Key('sum-pick-summary'),
-            ),
-            const SizedBox(height: 8),
-            const Text('这一局学到的内容（点开看解释）：'),
-            for (var i = 0; i < _done.length; i++)
-              Material(
-                type: MaterialType.transparency,
-                child: ExpansionTile(
-                  key: Key('sum-pick-learned-$i'),
-                  title: Text(_done[i].learnedTitle),
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Text(_done[i].learnedExplain),
-                    ),
-                  ],
-                ),
-              ),
-            const SizedBox(height: 8),
-            const Text('视视：站起来动一动，让眼睛休息一下吧。进度已经记好了，想继续随时回来。'),
-          ],
+  Widget _summary() => mathSettlement(
+    prefix: 'sum-pick',
+    tracker: _tracker,
+    onReplay: _again,
+    learned: [
+      for (final d in _done)
+        SettlementLearnedItem(
+          title: d.learnedTitle,
+          explanation: d.learnedExplain,
         ),
-      ),
-    );
-  }
+    ],
+  );
 }

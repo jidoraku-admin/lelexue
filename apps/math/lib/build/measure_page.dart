@@ -181,7 +181,7 @@ class _MassPracticePageState extends State<MassPracticePage> {
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 12),
-          _balance(item, tilt),
+          _balance(item, tilt, _pan.fold<int>(0, (a, b) => a + b) - item.objectG),
           const SizedBox(height: 12),
           const Text('砝码：拖进右盘，或点一下放进去'),
           const SizedBox(height: 6),
@@ -242,11 +242,13 @@ class _MassPracticePageState extends State<MassPracticePage> {
     );
   }
 
-  Widget _balance(MassItem item, BalanceTilt tilt) {
+  Widget _balance(MassItem item, BalanceTilt tilt, int diffG) {
+    // 倾斜随差距变化：差得越多歪得越明显，差一点也看得出（最小 0.1，最大 0.35 弧度）。
+    final mag = (0.1 + 0.5 * diffG.abs() / item.objectG).clamp(0.1, 0.35);
     final angle = switch (tilt) {
       BalanceTilt.level => 0.0,
-      BalanceTilt.objectHeavier => -0.12,
-      BalanceTilt.weightsHeavier => 0.12,
+      BalanceTilt.objectHeavier => -mag,
+      BalanceTilt.weightsHeavier => mag,
     };
     final left = Column(
       children: [
@@ -290,14 +292,25 @@ class _MassPracticePageState extends State<MassPracticePage> {
         ),
       ),
     );
-    return Transform.rotate(
-      key: const Key('measure-beam'),
-      angle: angle * math.pi / 2,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [left, right],
-      ),
+    // 横梁旋转不占布局空间，两端会上下扩出去压住题干和砝码；
+    // 按最大倾角在上下各留余量（半宽 × sin 倾角），盘子不再盖住题干。
+    return LayoutBuilder(
+      builder: (context, c) {
+        final w = c.maxWidth.isFinite ? c.maxWidth : 320.0;
+        final pad = (w / 2) * math.sin(0.35 * math.pi / 2);
+        return Padding(
+          padding: EdgeInsets.symmetric(vertical: pad),
+          child: Transform.rotate(
+            key: const Key('measure-beam'),
+            angle: angle * math.pi / 2,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [left, right],
+            ),
+          ),
+        );
+      },
     );
   }
 

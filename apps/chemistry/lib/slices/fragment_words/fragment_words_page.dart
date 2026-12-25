@@ -4,6 +4,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/fragment_words_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../chem_settlement.dart';
 import '../report_entry.dart';
 
 /// C-IN-83 碎片拼词：上方列出目标，下方散着碎片，按顺序点碎片拼出，拼对划掉一个。
@@ -34,6 +35,7 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
   final List<int> _picked = []; // 碎片池下标
   final Set<String> _done = {};
   final Set<String> _scored = {};
+  final Set<String> _firstTry = {};
   String? _current;
   String? _note;
 
@@ -81,7 +83,10 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
       final v = judgeFragments(t, [for (final k in _picked) _pool[k]]);
       if (v == FragmentVerdict.incomplete) return;
       if (v == FragmentVerdict.correct) {
-        if (_scored.add(t.id)) _record(true, t.id);
+        if (_scored.add(t.id)) {
+          _firstTry.add(t.id);
+          _record(true, t.id);
+        }
         _done.add(t.id);
         _note = null;
         _current = null;
@@ -113,6 +118,24 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
       _pulse.repeat(reverse: true);
     } else if (guide == null && _pulse.isAnimating) {
       _pulse.stop();
+    }
+    if (_finished) {
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: lv.title,
+        report: ChemReportButton(targetId: lv.title),
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: ChemSettlement(
+          firstTryCorrect: _firstTry.length,
+          total: lv.targets.length,
+          learned: [
+            SettlementLearnedItem(title: '这一关拼词', explanation: lv.explain),
+            for (final t in lv.targets)
+              SettlementLearnedItem(title: t.text, explanation: t.learn),
+          ],
+        ),
+      );
     }
     return LessonScaffold(
       subject: 'chemistry',
@@ -166,14 +189,6 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
                   style: const TextStyle(color: LxColors.text),
                 ),
               ),
-            if (_finished) ...[
-              const SizedBox(height: 12),
-              FeedbackSheet.correct(message: '全部拼好。${lv.explain}'),
-              const SizedBox(height: 8),
-              _learned(lv),
-              const SizedBox(height: 8),
-              const RestHintBar(message: '这一关完成了，休息一下再继续吧，进度已保存。'),
-            ],
           ],
         ),
       ),
@@ -240,13 +255,9 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
               border: Border.all(color: LxColors.textSecondary),
               borderRadius: BorderRadius.circular(6),
             ),
-            child: Text(
+            child: _chemText(
               s < _picked.length ? _pool[_picked[s]] : '',
-              style: const TextStyle(
-                color: LxColors.text,
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
+              22,
             ),
           ),
         ),
@@ -261,48 +272,51 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
       borderRadius: BorderRadius.circular(8),
       onTap: () => _tapPool(i),
       child: Container(
+        // 不设 alignment：Container 带 alignment 会在 Wrap 里撑满整行，
+        // 碎片变成整宽竖条（重玩 12-25 第二批）。
         constraints: const BoxConstraints(minWidth: 52, minHeight: 52),
-        alignment: Alignment.center,
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           border: Border.all(color: LxColors.textSecondary),
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Text(
-          _pool[i],
-          style: const TextStyle(
-            color: LxColors.text,
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        child: _chemText(_pool[i], 24),
       ),
     ),
   );
 
-  /// 过关页：这一局学到的内容，点开看解释。
-  Widget _learned(FragmentLevel lv) => Column(
-    key: const Key('fw-learned'),
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const Text(
-        '这一局学到：',
-        style: TextStyle(color: LxColors.text, fontWeight: FontWeight.bold),
-      ),
-      for (final t in lv.targets)
-        ExpansionTile(
-          key: Key('fw-learn-${t.id}'),
-          title: Text(t.text, style: const TextStyle(color: LxColors.text)),
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(8),
-              child: Text(
-                t.learn,
-                style: const TextStyle(color: LxColors.text),
-              ),
+  /// 下标数字 ₀-₉ 在网页版 CJK 字体里可能缺字显示空白（重玩 12-25），
+  /// 改成小号数字下移，不依赖字体里的 Unicode 下标字符。
+  static const _subs = '₀₁₂₃₄₅₆₇₈₉';
+
+  Widget _chemText(String t, double size) {
+    final base = TextStyle(
+      color: LxColors.text,
+      fontSize: size,
+      fontWeight: FontWeight.bold,
+    );
+    final spans = <InlineSpan>[];
+    for (final r in t.runes) {
+      final ch = String.fromCharCode(r);
+      final k = _subs.indexOf(ch);
+      if (k < 0) {
+        spans.add(TextSpan(text: ch));
+      } else {
+        spans.add(
+          WidgetSpan(
+            alignment: PlaceholderAlignment.baseline,
+            baseline: TextBaseline.alphabetic,
+            child: Transform.translate(
+              offset: Offset(0, size * 0.18),
+              child: Text('$k', style: base.copyWith(fontSize: size * 0.65)),
             ),
-          ],
-        ),
-    ],
-  );
+          ),
+        );
+      }
+    }
+    return Text.rich(
+      TextSpan(style: base, children: spans),
+      textAlign: TextAlign.center,
+    );
+  }
 }

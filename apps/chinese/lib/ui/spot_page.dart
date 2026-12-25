@@ -1,15 +1,16 @@
 // CH-137：文字找茬界面。一段原创短文里藏着错别字，点出错字、选对的字改正；找全才算完成。
-// 不限时、不扣分；点错只提示。外框用共通 LessonScaffold，结算用 ResultScaffold。
+// 不限时、不扣分；点错只提示。外框用共通 LessonScaffold，结算用共通 SettlementPanel。
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
     show
         ChoiceState,
         ChoiceTile,
+        GameSubmitButton,
         LessonScaffold,
         LxCard,
         LxColors,
-        ResultScaffold;
+        SettlementPanel;
 
 import '../data/spot_items.dart';
 import '../domain/spot_session.dart';
@@ -43,6 +44,9 @@ class _SpotPageState extends State<SpotPage> {
   String _msg = _idle;
   bool _guide = true;
 
+  /// 点错或改错过的短文序号，结算页「一次全对」篇数。
+  final _missed = <int>{};
+
   bool get _allDone => _index >= widget.passages.length;
 
   void _next() {
@@ -60,6 +64,7 @@ class _SpotPageState extends State<SpotPage> {
   void _restart() {
     setState(() {
       _index = 0;
+      _missed.clear();
       _s = SpotSession(widget.passages[0], widget.onAnswer);
       _msg = _idle;
     });
@@ -70,6 +75,7 @@ class _SpotPageState extends State<SpotPage> {
       _guide = false;
       switch (_s.tap(i)) {
         case SpotTap.notError:
+          _missed.add(_index);
           _msg = '这个字没有错，再读一读';
         case SpotTap.alreadyFixed:
           break;
@@ -85,6 +91,7 @@ class _SpotPageState extends State<SpotPage> {
         case SpotFix.fixed:
           _msg = _s.isComplete ? '错字全找到了！' : '改对了，还有错字哦';
         case SpotFix.wrongFix:
+          _missed.add(_index);
           _msg = '再想想，换一个字试试';
       }
     });
@@ -129,13 +136,13 @@ class _SpotPageState extends State<SpotPage> {
         step: widget.passages.length,
         total: widget.passages.length,
         onClose: exit,
-        body: ResultScaffold(
+        body: SettlementPanel(
           key: const ValueKey('spot-result'),
-          learnedNames: const [],
-          rewardLine: '${widget.passages.length} 篇短文的错别字都找全了',
-          primaryLabel: '再玩一次',
-          onPrimary: _restart,
-          onGrowth: exit,
+          firstTryCorrect: widget.passages.length - _missed.length,
+          total: widget.passages.length,
+          rewardText: '${widget.passages.length} 篇短文的错别字都找全了',
+          onReplay: _restart,
+          onBackToLesson: exit,
         ),
       );
     }
@@ -189,12 +196,10 @@ class _SpotPageState extends State<SpotPage> {
             if (_s.isComplete)
               Padding(
                 padding: const EdgeInsets.only(top: 12),
-                child: FilledButton(
+                child: GameSubmitButton(
                   key: const ValueKey('spot-next'),
                   onPressed: _next,
-                  child: Text(
-                    _index + 1 >= widget.passages.length ? '完成' : '下一篇',
-                  ),
+                  label: _index + 1 >= widget.passages.length ? '完成' : '下一篇',
                 ),
               ),
           ],

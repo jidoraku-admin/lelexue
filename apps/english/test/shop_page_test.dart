@@ -1,76 +1,71 @@
-import 'dart:convert';
-
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_english/ui/game_hub_page.dart';
+import 'package:lelexue_english/domain/shop_order_round.dart';
 import 'package:lelexue_english/ui/shop_page.dart';
 import 'package:material_ui/material_ui.dart';
 
-String _bank() => jsonEncode({
-  'questions': [
-    for (var i = 1; i <= 3; i++)
-      {
-        'id': 's$i',
-        'itemType': 'choose',
-        'stem': {'text': '题$i'},
-        'options': [
-          {'text': '对'},
-          {'text': '错'},
-        ],
-        'answer': {'kind': 'choice', 'index': 0},
-        'explanation': {'text': '解释$i'},
-      },
-  ],
-});
+const _goods = [
+  ShopGood('pencil', '铅笔'),
+  ShopGood('ruler', '尺子'),
+  ShopGood('ball', '球'),
+  ShopGood('cake', '蛋糕'),
+  ShopGood('milk', '牛奶'),
+  ShopGood('bread', '面包'),
+];
 
-Widget _page(String src) => MaterialApp(
-  home: ShopPage(assetPath: 'assets/data/pep/unit1.json', bankSource: src),
+Widget _page({List<ShopGood> goods = _goods}) => MaterialApp(
+  home: ShopPage(assetPath: 'assets/data/pep/unit1.json', goods: goods),
 );
 
 void main() {
-  testWidgets('游戏大厅可进入商店交易，真实题库出交易', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: GameHubPage(assetPath: 'assets/data/pep/unit1.json'),
-      ),
-    );
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 300)),
-    );
-    await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('商店交易'), 200);
-    await tester.tap(find.text('商店交易'));
-    await tester.pump();
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 300)),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byType(ShopPage), findsOneWidget);
-    expect(find.byKey(const Key('shop-progress')), findsOneWidget);
-  });
-
-  testWidgets('选对成交，错两次告吹，成交数达标买卖成功', (tester) async {
-    await tester.pumpWidget(_page(_bank()));
-    await tester.pumpAndSettle();
-    Future<void> pick(int i) async {
-      await tester.tap(find.text(i == 0 ? '对' : '错'));
+  for (final width in [390.0, 1280.0]) {
+    testWidgets('商店交易：${width.toInt()} 宽摆商品成交，玩到结算页', (tester) async {
+      tester.view.physicalSize = Size(width, 1200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_page());
       await tester.pumpAndSettle();
-    }
+      for (var i = 0; i < 4; i++) {
+        final order = tester.widget<Text>(find.byKey(const Key('shop-order')));
+        final wanted = [
+          for (final g in _goods)
+            if (order.data!.contains('${g.en}（')) g,
+        ];
+        expect(wanted.length, 2);
+        // 先故意放错一件：指出哪件错，不成交。
+        final wrong = _goods.firstWhere((g) => !wanted.contains(g));
+        await tester.tap(find.byKey(Key('shop-good-${wrong.en}')));
+        await tester.pump();
+        await tester.tap(find.byKey(const Key('shop-submit')));
+        await tester.pump();
+        expect(find.textContaining('顾客没要'), findsOneWidget);
+        await tester.tap(find.byKey(Key('shop-good-${wrong.en}')));
+        for (final g in wanted) {
+          await tester.tap(find.byKey(Key('shop-good-${g.en}')));
+        }
+        await tester.pump();
+        await tester.tap(find.byKey(const Key('shop-submit')));
+        await tester.pumpAndSettle();
+      }
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const Key('shop-result')), findsOneWidget);
+      expect(find.text('再来一组'), findsOneWidget);
+    });
+  }
 
-    await pick(0); // 第 1 笔成交
-    expect(find.text('第 2 / 3 笔交易'), findsOneWidget);
-    await pick(1); // 第 2 笔第一次错
-    expect(find.byKey(const Key('shop-retry')), findsOneWidget);
-    expect(find.text('第 2 / 3 笔交易'), findsOneWidget);
-    await pick(1); // 第 2 笔告吹
-    expect(find.text('第 3 / 3 笔交易'), findsOneWidget);
-    await pick(0); // 第 3 笔成交，共 2 笔达标
-    expect(find.byKey(const Key('shop-result')), findsOneWidget);
-    expect(find.textContaining('买卖成功'), findsOneWidget);
-  });
-
-  testWidgets('没有题库时显示暂无', (tester) async {
-    await tester.pumpWidget(_page(jsonEncode({'questions': []})));
+  testWidgets('商品不够：敬请期待并有返回键', (tester) async {
+    await tester.pumpWidget(_page(goods: const [ShopGood("pen", "钢笔")]));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('shop-empty')), findsOneWidget);
+    expect(find.byType(BackButton), findsOneWidget);
+  });
+
+  test('首次就对才算一次做对，空篮子不算尝试', () {
+    final r = ShopOrderRound(_goods, seed: 1);
+    expect(r.submit(), isFalse);
+    for (final g in r.current.wanted) {
+      r.toggle(g);
+    }
+    expect(r.submit(), isTrue);
+    expect(r.firstTryCorrect, 1);
   });
 }

@@ -8,6 +8,7 @@ import '../domain/fragment_word_round.dart';
 import '../domain/unit.dart';
 import '../feedback_entry.dart';
 import 'english_settlement.dart';
+import 'finger_hint.dart';
 import 'lx_loading_view.dart';
 
 /// 碎片拼词（EN-T-396 第一阶段）：上方词表，下面散着碎片，点碎片按顺序拼词，
@@ -204,16 +205,12 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
 
   Widget _chip(FragmentWordRound r, int i, {required bool glowing}) {
     final used = r.isUsed(i);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: glowing
-            ? const [BoxShadow(color: Color(0xFFFFC107), blurRadius: 14)]
-            : null,
-      ),
+    return FingerHint(
+      show: glowing,
       child: OutlinedButton(
         key: ValueKey('fragment-chip-$i'),
         onPressed: used ? null : () => _pick(i),
+        style: OutlinedButton.styleFrom(enableFeedback: false),
         child: Text(r.pool[i], style: const TextStyle(fontSize: 26)),
       ),
     );

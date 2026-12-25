@@ -104,10 +104,13 @@ void main() {
     await t.tap(find.byKey(const ValueKey('learn-finish')));
     await t.pumpAndSettle();
 
-    expect(
-      find.byKey(const ValueKey('step-learn-done'), skipOffstage: false),
-      findsOneWidget,
+    // 列表是懒加载的：先滚回顶部再核对「学」已完成（课内「练」末尾新增了找茬、连线入口）。
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('step-learn-done')),
+      -200,
+      scrollable: find.byType(Scrollable).last,
     );
+    expect(find.byKey(const ValueKey('step-learn-done')), findsOneWidget);
     await t.ensureVisible(find.byKey(const ValueKey('step-match')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('step-match')));

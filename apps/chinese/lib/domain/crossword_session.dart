@@ -78,6 +78,7 @@ class CrosswordSession {
   late final List<int> shownOrder;
   final Set<int> _filled = {};
   final Set<int> _usedBank = {};
+  final Set<int> _missed = {};
   int? _selected;
 
   int? get selected => _selected;
@@ -86,6 +87,9 @@ class CrosswordSession {
   bool get isDone => _filled.length == cells.length;
   int get filledCount => _filled.length - 1;
   int get blankCount => cells.length - 1;
+
+  /// 首次就填对的空格数（结算页星级用）。
+  int get firstTryCorrect => blankCount - _missed.length;
 
   int? _nextEmpty() {
     for (var i = 0; i < cells.length; i++) {
@@ -117,7 +121,10 @@ class CrosswordSession {
         durationMs: 0,
       ),
     );
-    if (!ok) return CrossOutcome.bounced;
+    if (!ok) {
+      _missed.add(s);
+      return CrossOutcome.bounced;
+    }
     _filled.add(s);
     _usedBank.add(b);
     _selected = _nextEmpty();

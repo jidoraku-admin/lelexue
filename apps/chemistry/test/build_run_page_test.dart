@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/build_loader.dart';
@@ -16,13 +18,27 @@ BuildRunSpec _run(String key) => parseBuildRunSpecs(
   File('assets/rj/g9a/data/chemistry_build_run.json').readAsStringSync(),
 )[key]!;
 
+/// golden 用：加载共通包的思源黑体子集，让中文可读（否则 flutter_test 把汉字画成方块）。
+Future<void> _loadCjkFont() async {
+  final loader = FontLoader('GoldenCjk');
+  for (final f in ['Regular', 'Bold']) {
+    final bytes = File(
+      '../../packages/shared/assets/fonts/NotoSansSC-$f-subset.ttf',
+    ).readAsBytesSync();
+    loader.addFont(Future.value(ByteData.sublistView(bytes)));
+  }
+  await loader.load();
+}
+
 Widget _app(ChemistryScoring s, BuildQuestion q, BuildRunSpec r) => MaterialApp(
+  theme: ThemeData(fontFamily: 'GoldenCjk'),
   home: BuildRunPage(scoring: s, question: q, run: r),
 );
 
 /// 用点选方式装配：先点部件，再点槽位（引擎支持）。这里直接走引擎难以取到，
 /// 所以页面测试只验证：进入、安全提示、试运行按钮、不累。
 void main() {
+  setUpAll(_loadCjkFont);
   testWidgets('B2-1：能进入，按钮叫「试运行」，保留不在家操作，无计时与排名', (tester) async {
     final q = _q('chemistry_unit2_build.json', 'B2-1');
     await tester.pumpWidget(
@@ -32,6 +48,13 @@ void main() {
     await tester.pump();
     expect(find.text('试运行'), findsOneWidget);
     expect(find.text('仅作教材实验示意，不在家操作'), findsOneWidget);
+    // 决定 0094 补充：golden 图证明标题显示「排水法收集氧气的装配」，无 B2-1 编号。
+    expect(find.textContaining('排水法收集氧气的装配'), findsOneWidget);
+    expect(find.textContaining('B2-1'), findsNothing);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/build_run_title.png'),
+    );
     for (final w in ['倒计时', '排名', '快点', '剩余时间']) {
       expect(find.textContaining(w), findsNothing);
     }
@@ -72,6 +95,57 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('run-stage-bubbles')), findsOneWidget);
     expect(find.textContaining('装置运行正常'), findsOneWidget);
+  });
+
+  testWidgets('C-IN-81：窄屏装对四槽后槽色为绿、运行成功，无红槽与答对了并存', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(360, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final q = _q('chemistry_unit2_build.json', 'B2-1');
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: const ValueKey('golden'),
+        child: _app(ChemistryScoring(userId: UserId('u')), q, _run('B2-1')),
+      ),
+    );
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
+    for (final (slot, part) in [
+      ('sl1', 'p1'),
+      ('sl2', 'p3'),
+      ('sl3', 'p5'),
+      ('sl4', 'p6'),
+    ]) {
+      await tester.ensureVisible(find.byKey(ValueKey('part-$part')));
+      await tester.tap(find.byKey(ValueKey('part-$part')));
+      await tester.pump();
+      await tester.ensureVisible(find.byKey(ValueKey('slot-$slot')));
+      await tester.pump();
+      await tester.tap(find.byKey(ValueKey('slot-$slot')));
+      await tester.pump();
+    }
+    await tester.ensureVisible(find.text('试运行'));
+    await tester.tap(find.text('试运行'));
+    await tester.pump();
+    expect(find.textContaining('装置运行正常'), findsOneWidget);
+    for (final id in ['sl1', 'sl2', 'sl3', 'sl4']) {
+      final box = tester.widget<Container>(
+        find
+            .descendant(
+              of: find.byKey(ValueKey('slot-$id')),
+              matching: find.byType(Container),
+            )
+            .first,
+      );
+      expect(
+        (box.decoration! as BoxDecoration).color,
+        const Color(0xFFDFF5E1),
+        reason: '$id 槽全对应为绿',
+      );
+    }
+    await expectLater(
+      find.byKey(const ValueKey('golden')),
+      matchesGoldenFile('goldens/build_run_done_green.png'),
+    );
   });
 
   testWidgets('safety 非空的题先读安全提示，读完才出现装配区', (tester) async {

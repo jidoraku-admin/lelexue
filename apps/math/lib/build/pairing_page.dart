@@ -1,6 +1,8 @@
 // 第 7 单元 R7「搭配树」练习页（MA-61，T11）。
 // 学生逐个点出每一种搭配（两组对象的格子；比赛场次是两队连线），再按「摆好了」。
 // 无倒计时、无排名、答错不扣分；反馈只说「还差」或「有不对的」，不说差几种、不说哪种。
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -19,7 +21,7 @@ String pairingFeedback(PairingItem item, Set<(int, int)> chosen, {int? total}) {
     }
     return '一种不漏，数全啦！';
   }
-  if (chosen.isEmpty) return '先点一点，摆出一种搭配吧。';
+  if (chosen.isEmpty) return '先点一点，配出一种搭配（或连一条线）吧。';
   if (r.invalid > 0) return '有的搭配不太对，再看看。';
   return '还有没摆出来的搭配，按顺序再找找看。';
 }
@@ -224,17 +226,13 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
           if (item.mode == PairingMode.product)
             ..._productBody(item)
           else ...[
-            Text('已摆出 ${_chosen.length} 种', key: const Key('pairing-count')),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (var i = 0; i < item.groupA.length; i++)
-                  for (var j = i + 1; j < item.groupA.length; j++)
-                    _cell(i, j, '${item.groupA[i]} 对 ${item.groupA[j]}'),
-              ],
+            Text(
+              _pickA == null ? '点一队，再点另一队，连一条线＝比一场。' : '再点另一队，和它连线。',
+              key: const Key('pairing-guide'),
             ),
+            Text('已连出 ${_chosen.length} 场', key: const Key('pairing-count')),
+            const SizedBox(height: 8),
+            _teamGraph(item),
           ],
           if (_feedback != null) ...[
             const SizedBox(height: 8),
@@ -266,24 +264,71 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
     );
   }
 
-  Widget _cell(int i, int j, String label) {
-    final on = _chosen.contains((i, j));
-    return InkWell(
-      key: Key('pairing-cell-$i-$j'),
-      onTap: _solved ? null : () => _toggle(i, j),
-      child: Padding(
-        padding: const EdgeInsets.all(8),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(label),
-            Text(
-              on ? '已摆' : '点一点',
-              key: Key('pairing-mark-$i-$j'),
-              style: const TextStyle(fontSize: 12),
+  void _tapTeam(int i) {
+    if (_solved) return;
+    final first = _pickA;
+    if (first == null) {
+      setState(() => _pickA = i);
+    } else if (first == i) {
+      setState(() => _pickA = null);
+    } else {
+      _toggle(first, i);
+      setState(() => _pickA = null);
+    }
+  }
+
+  /// 各队站成一圈，点两队连一条线；再点同一条线就擦掉。
+  Widget _teamGraph(PairingItem item) {
+    const side = 260.0;
+    const node = 64.0;
+    final n = item.groupA.length;
+    Offset at(int i) {
+      final ang = -math.pi / 2 + 2 * math.pi * i / n;
+      const r = (side - node) / 2;
+      return Offset(side / 2 + r * math.cos(ang), side / 2 + r * math.sin(ang));
+    }
+
+    final lines = <(Offset, Offset)>[
+      for (final p in _chosen.map((p) => item.normalize(p)).nonNulls)
+        (at(p.$1), at(p.$2)),
+    ];
+    return SizedBox(
+      key: const Key('pairing-graph'),
+      width: side,
+      height: side,
+      child: Stack(
+        children: [
+          Positioned.fill(child: CustomPaint(painter: _LinesPainter(lines))),
+          for (var i = 0; i < n; i++)
+            Positioned(
+              left: at(i).dx - node / 2,
+              top: at(i).dy - node / 2,
+              width: node,
+              height: node,
+              child: InkWell(
+                key: Key('pairing-team-$i'),
+                onTap: () => _tapTeam(i),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: _garmentColor(item.groupA[i], i),
+                    border: Border.all(
+                      width: _pickA == i ? 4 : 1,
+                      color: _pickA == i
+                          ? const Color(0xFFE65100)
+                          : const Color(0xFF616161),
+                    ),
+                  ),
+                  child: Center(
+                    child: Text(
+                      item.groupA[i],
+                      style: const TextStyle(fontSize: 13),
+                    ),
+                  ),
+                ),
+              ),
             ),
-          ],
-        ),
+        ],
       ),
     );
   }
@@ -296,16 +341,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
     final grown = _chosen.toList()
       ..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
     return [
-      Text(
-        item.groupC.isNotEmpty
-            ? (_pickA == null
-                  ? '先点一件上衣，再点一条裤子，最后点一顶帽子，配成一套。'
-                  : _pickB == null
-                  ? '再点一条裤子。'
-                  : '最后点一顶帽子，配成一套。')
-            : (_pickA == null ? '先点一件上衣，再点一条裤子，配成一套。' : '再点一条裤子，和它配成一套。'),
-        key: const Key('pairing-guide'),
-      ),
+      Text(_guide(item), key: const Key('pairing-guide')),
       const SizedBox(height: 8),
       Wrap(
         spacing: 12,
@@ -363,13 +399,12 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
       const SizedBox(height: 12),
       Text('树上长出 ${_chosen.length} 根枝', key: const Key('pairing-count')),
       const SizedBox(height: 4),
-      Wrap(
+      Column(
         key: const Key('pairing-tree'),
-        spacing: 8,
-        runSpacing: 8,
         children: [
-          for (final p in grown) _branch(item, p, grown: true),
-          for (final p in missing) _branch(item, p, grown: false),
+          const Text('🌳', style: TextStyle(fontSize: 32)),
+          for (var i = 0; i < item.groupA.length; i++)
+            _treeRow(item, i, grown, missing),
         ],
       ),
       const SizedBox(height: 12),
@@ -387,6 +422,20 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
         ],
       ),
     ];
+  }
+
+  String _guide(PairingItem item) {
+    final n = item.theme == PairingTheme.meal
+        ? ('一样主食', '一种饮料')
+        : ('一件上衣', '一条裤子');
+    if (item.groupC.isNotEmpty) {
+      return _pickA == null
+          ? '先点${n.$1}，再点${n.$2}，最后点一顶帽子，配成一套。'
+          : _pickB == null
+          ? '再点${n.$2}。'
+          : '最后点一顶帽子，配成一套。';
+    }
+    return _pickA == null ? '先点${n.$1}，再点${n.$2}，配成一套。' : '再点${n.$2}，和它配成一套。';
   }
 
   Widget _garment(
@@ -418,6 +467,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
               painter: _GarmentPainter(
                 top: top,
                 hat: hat,
+                meal: _item.theme == PairingTheme.meal,
                 color: _garmentColor(name, index),
               ),
             ),
@@ -428,10 +478,51 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
     );
   }
 
+  /// 树的一层：树干连到第 i 个第一组对象，再分出它的枝（一枝一套）。
+  Widget _treeRow(
+    PairingItem item,
+    int i,
+    List<(int, int)> grown,
+    Set<(int, int)> missing,
+  ) {
+    final meal = item.theme == PairingTheme.meal;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('├─'),
+          CustomPaint(
+            size: const Size(28, 28),
+            painter: _GarmentPainter(
+              top: true,
+              meal: meal,
+              color: _garmentColor(item.groupA[i], i),
+            ),
+          ),
+          const Text('─┬'),
+          Expanded(
+            child: Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final p in grown.where((p) => p.$1 == i))
+                  _branch(item, p, grown: true),
+                for (final p in missing.where((p) => p.$1 == i))
+                  _branch(item, p, grown: false),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _branch(PairingItem item, (int, int) p, {required bool grown}) {
     final a = item.groupA[p.$1];
     final b = item.groupB[item.bottomOf(p.$2)];
     final hatIdx = item.groupC.isEmpty ? null : item.hatOf(p.$2);
+    final meal = item.theme == PairingTheme.meal;
     return Container(
       key: Key('pairing-branch-${p.$1}-${p.$2}${grown ? '' : '-missing'}'),
       padding: const EdgeInsets.all(4),
@@ -448,12 +539,17 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
           Text(grown ? '🌿' : '❔'),
           CustomPaint(
             size: const Size(24, 24),
-            painter: _GarmentPainter(top: true, color: _garmentColor(a, p.$1)),
+            painter: _GarmentPainter(
+              top: true,
+              meal: meal,
+              color: _garmentColor(a, p.$1),
+            ),
           ),
           CustomPaint(
             size: const Size(24, 24),
             painter: _GarmentPainter(
               top: false,
+              meal: meal,
               color: _garmentColor(b, item.bottomOf(p.$2)),
             ),
           ),
@@ -471,6 +567,24 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
       ),
     );
   }
+}
+
+class _LinesPainter extends CustomPainter {
+  _LinesPainter(this.lines);
+  final List<(Offset, Offset)> lines;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = const Color(0xFF2E7D32)
+      ..strokeWidth = 3;
+    for (final l in lines) {
+      canvas.drawLine(l.$1, l.$2, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_LinesPainter old) => true;
 }
 
 /// 按名字里的颜色字取色；取不到就按序号轮换。
@@ -497,7 +611,13 @@ Color _garmentColor(String name, int index) {
 
 /// 原创卡通上衣 / 裤子。
 class _GarmentPainter extends CustomPainter {
-  _GarmentPainter({required this.top, required this.color, this.hat = false});
+  _GarmentPainter({
+    required this.top,
+    required this.color,
+    this.hat = false,
+    this.meal = false,
+  });
+  final bool meal;
   final bool top;
   final bool hat;
   final Color color;
@@ -512,7 +632,24 @@ class _GarmentPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
     final path = Path();
-    if (hat) {
+    if (meal && top) {
+      // 碗：半圆加碗沿
+      path
+        ..moveTo(w * .08, h * .40)
+        ..lineTo(w * .92, h * .40)
+        ..quadraticBezierTo(w * .90, h * .90, w * .50, h * .90)
+        ..quadraticBezierTo(w * .10, h * .90, w * .08, h * .40)
+        ..close();
+    } else if (meal) {
+      // 杯：上宽下窄加杯把
+      path
+        ..moveTo(w * .22, h * .15)
+        ..lineTo(w * .74, h * .15)
+        ..lineTo(w * .66, h * .90)
+        ..lineTo(w * .30, h * .90)
+        ..close()
+        ..addOval(Rect.fromLTRB(w * .70, h * .28, w * .92, h * .55));
+    } else if (hat) {
       path
         ..moveTo(w * .22, h * .62)
         ..quadraticBezierTo(w * .22, h * .15, w * .5, h * .15)
@@ -550,5 +687,8 @@ class _GarmentPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_GarmentPainter old) =>
-      old.top != top || old.hat != hat || old.color != color;
+      old.top != top ||
+      old.hat != hat ||
+      old.meal != meal ||
+      old.color != color;
 }
