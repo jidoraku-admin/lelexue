@@ -56,16 +56,14 @@ void main() {
       ),
     );
     await _waitLoaded(tester);
+    // C-IN-109：第 2 单元应用、迁移选择题已换成倒水分类，不再单列选择题入口。
     for (final name in ['氧气的收集', '过氧化氢制氧', '氧气的检验', '木炭、铁丝在氧气中燃烧']) {
-      await findInEntry(tester, find.text('应用 2★ · $name'));
-      expect(find.text('应用 2★ · $name'), findsOneWidget, reason: name);
-      await findInEntry(tester, find.text('迁移 3★ · $name'));
-      expect(find.text('迁移 3★ · $name'), findsOneWidget, reason: name);
+      expect(find.text('应用 2★ · $name'), findsNothing, reason: name);
+      expect(find.text('迁移 3★ · $name'), findsNothing, reason: name);
     }
-    await findInEntry(tester, find.text('迁移 3★ · 氧气的收集'));
-    await tester.tap(find.text('迁移 3★ · 氧气的收集'));
+    await findInEntry(tester, find.textContaining('倒水分类：排水法收集氧气的做法（迁移关）'));
+    await tester.tap(find.textContaining('倒水分类：排水法收集氧气的做法（迁移关）'));
     await tester.pumpAndSettle();
-    expect(find.text('U2 迁移 氧气的收集 · 练'), findsOneWidget);
-    expect(find.byKey(const Key('guide-opening')), findsOneWidget);
+    expect(find.text('先点一个物品，再点它该倒进的瓶。'), findsOneWidget);
   });
 }
