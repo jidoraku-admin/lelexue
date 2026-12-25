@@ -11,7 +11,7 @@
         {"type": "scene", "text": "Mike到朋友家做客，门一开，一家人都在笑。先认认谁住在这个家里吧。"},
         {"type": "vocab", "text": "先认长辈：爸爸 father，也叫 dad；妈妈 mother，也叫 mum。", "words": ["father", "dad", "mother", "mum"]},
         {"type": "vocab", "text": "再认爷爷奶奶（外公外婆也一样）：grandfather 叫 grandpa，grandmother 叫 grandma。还有 sister，就是姐姐或妹妹。", "words": ["grandfather", "grandmother", "sister"]},
-        {"type": "pattern", "text": "介绍家人用 This is my ___. 把家人的词放进空里，比如 This is my mum. 再向新朋友问好说 Nice to meet you.", "words": ["mum", "dad"]},
+        {"type": "pattern", "text": "介绍家人用 This is my ___. 把家人的词放进空里，比如 This is my mum. 再向新朋友问好说 Nice to meet you. 指着自己说“我”用 me，比如 me and my family（我和我的家人）。", "words": ["mum", "dad", "me"]},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "指着奶奶向朋友介绍，应该说？", "options": ["This is my grandma.", "This is my uncle.", "Is this your brother?"], "answer": 0, "replayScreen": 2}}
       ],
       "keyPoints": [
