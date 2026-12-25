@@ -379,7 +379,7 @@ class _GaugePainter extends CustomPainter {
         final tp = TextPainter(
           text: TextSpan(
             text: zoom ? v.toStringAsFixed(1) : v.toStringAsFixed(0),
-            style: TextStyle(color: ink, fontSize: zoom ? 10 : 11),
+            style: TextStyle(fontFamily: LxTheme.fontFamily, color: ink, fontSize: zoom ? 10 : 11),
           ),
           textDirection: TextDirection.ltr,
         )..layout();
