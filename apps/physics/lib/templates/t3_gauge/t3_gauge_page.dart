@@ -10,6 +10,7 @@ import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import '../../feedback_entry.dart';
 
 import '../../core/physics_assets.dart';
+import '../../physics_settlement.dart';
 import '../template_common.dart';
 import 't3_gauge.dart';
 import 't3_gauge_data.dart';
@@ -43,6 +44,7 @@ class _T3GaugePageState extends State<T3GaugePage> {
   double _pos = 0;
   bool _zoom = false;
   double _base = 0;
+  final List<bool> _results = [];
   int _misses = 0;
   int _hits = 0;
   bool _solved = false;
@@ -107,12 +109,14 @@ class _T3GaugePageState extends State<T3GaugePage> {
     final g = s.gauge;
     final end = _base;
     final len = reduceByOffset(end, _pos);
+    final misses0 = _misses;
     if (gaugeCorrect(g, len, s.objLength)) {
       setState(() {
         _solved = true;
         _hits++;
         _tip = null;
         _played.add(s.id);
+        _results.add(misses0 == 0);
       });
       widget.onDone?.call(
         TemplateResult(
@@ -165,6 +169,7 @@ class _T3GaugePageState extends State<T3GaugePage> {
     final d = _data!;
     setState(() {
       _played.clear();
+      _results.clear();
       _hits = 0;
       _finished = false;
       _enter(d.scenes.first);
@@ -211,10 +216,17 @@ class _T3GaugePageState extends State<T3GaugePage> {
                   key: const Key('t3-finished'),
                 ),
                 const SizedBox(height: 12),
-                LxButton.primary(
-                  key: const Key('t3-again'),
-                  label: d.text('again'),
-                  onPressed: _again,
+                PhysicsSettlement(
+                  key: const Key('t3-settlement'),
+                  results: _results,
+                  learned: [
+                    SettlementLearnedItem(
+                      title: d.text('pageTitle'),
+                      explanation: d.text('lesson'),
+                    ),
+                  ],
+                  onReplay: _again,
+                  onBackToLesson: () => Navigator.of(context).maybePop(),
                 ),
               ],
             )
