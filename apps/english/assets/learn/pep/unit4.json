@@ -169,6 +169,18 @@
           ]
         },
         {
+          "type": "pattern",
+          "text": "Project 纸花园：先做一些卡片，写上 sun、water、apple tree，再摆成一座纸花园。"
+        },
+        {
+          "type": "pattern",
+          "text": "做完后分享给大家：This is my garden. The apple trees need air, water and sun. We can help them."
+        },
+        {
+          "type": "pattern",
+          "text": "Self-check 自我检查：对着几条 I can…（问水果并说自己喜欢的、说植物怎么长、说我们怎样帮植物），选一个小怪物表情给自己评一评：还要帮忙 / 基本会了 / 我会了。"
+        },
+        {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
@@ -188,47 +200,7 @@
         "再答 Yes, I do. / No, I don't.",
         "帮忙说 We can water the flowers.",
         "Plants can give us things.",
-        "chant：Do you like grapes?"
-      ]
-    },
-    {
-      "lessonId": "u4-d",
-      "screens": [
-        {
-          "type": "scene",
-          "text": "学校的小花园要变漂亮，Mike和同学们决定动手做一座纸花园。"
-        },
-        {
-          "type": "pattern",
-          "text": "Project 纸花园：先做一些卡片，写上 sun、water、apple tree，再摆成一座纸花园。"
-        },
-        {
-          "type": "pattern",
-          "text": "做完后分享给大家：This is my garden. The apple trees need air, water and sun. We can help them."
-        },
-        {
-          "type": "pattern",
-          "text": "Self-check 自我检查：对着几条 I can…（问水果并说自己喜欢的、说植物怎么长、说我们怎样帮植物），选一个小怪物表情给自己评一评：还要帮忙 / 基本会了 / 我会了。"
-        },
-        {
-          "type": "check",
-          "text": "小检查：选一选。",
-          "check": {
-            "prompt": "做纸花园的卡片上可以写哪个词？",
-            "options": [
-              "sun",
-              "dog",
-              "cat"
-            ],
-            "answer": 0,
-            "replayScreen": 1
-          }
-        }
-      ],
-      "keyPoints": [
-        "纸花园：先做 sun、water 卡片再摆花园。",
-        "分享：This is my garden.",
-        "Self-check：选小怪物表情评一评。"
+        "纸花园：先做 sun、water 卡片再摆花园。"
       ]
     }
   ]
