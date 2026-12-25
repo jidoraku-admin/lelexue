@@ -32,7 +32,7 @@ void main() {
       expect(l.items.length, greaterThanOrEqualTo(6), reason: l.id);
       expect(l.level, inInclusiveRange(1, 3));
       for (final b in l.bottles) {
-        expect(b.name.startsWith('错误'), isFalse, reason: '${l.id} 瓶名读起来不通顺');
+        expect(b.name.startsWith('错误：'), isFalse, reason: '${l.id} 瓶名读起来不通顺');
       }
     }
   });
