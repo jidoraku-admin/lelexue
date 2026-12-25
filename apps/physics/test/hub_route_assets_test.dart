@@ -23,29 +23,34 @@ class _HubOuterBundle extends AssetBundle {
 
   @override
   Future<T> loadStructuredData<T>(
-          String key, Future<T> Function(String value) parser) async =>
-      parser(await loadString(key));
+    String key,
+    Future<T> Function(String value) parser,
+  ) async => parser(await loadString(key));
 }
 
 Widget _hub() => DefaultAssetBundle(
-      bundle: _HubOuterBundle(),
-      child: MaterialApp(
-        home: buildSubjectEntry(
-          userId: UserId('hub-route-test'),
-          storage: unlockedPhysicsStorage(UserId('hub-route-test')),
-          subject: SubjectCode.physics,
-          onExit: () {},
-          learnData: Future.value(const {}),
-        ),
-      ),
-    );
+  bundle: _HubOuterBundle(),
+  child: MaterialApp(
+    home: buildSubjectEntry(
+      userId: UserId('hub-route-test'),
+      storage: unlockedPhysicsStorage(UserId('hub-route-test')),
+      subject: SubjectCode.physics,
+      onExit: () {},
+      learnData: Future.value(const {}),
+    ),
+  ),
+);
 
 void main() {
   testWidgets('hub 中进入第一章 P1 关卡能读到题目', (tester) async {
+    // 课卡变高（UnitTile，PH-IN-101），用高视口让练习入口都建出来。
+    tester.view.physicalSize = const Size(800, 6000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(_hub());
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('赛道测速：刻度尺读数'));
-    await tester.pump();
+    await tester.pumpAndSettle();
     await tester.tap(find.text('赛道测速：刻度尺读数'));
     await tester.pumpAndSettle();
     expect(find.byType(QuestionLoadFailedText), findsNothing);
@@ -56,8 +61,11 @@ void main() {
     await tester.pumpWidget(_hub());
     await tester.pumpAndSettle();
     final btn = find.text('第一章 复习：间隔复习');
-    await tester.scrollUntilVisible(btn, 200,
-        scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(
+      btn,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.ensureVisible(btn);
     await tester.pumpAndSettle();
     await tester.tap(btn);

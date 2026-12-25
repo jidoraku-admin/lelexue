@@ -68,6 +68,10 @@ void main() {
   });
 
   testWidgets('从入口进入 P1 首关', (tester) async {
+    // 课卡变高（UnitTile，PH-IN-101），用高视口让练习入口都建出来。
+    tester.view.physicalSize = const Size(800, 6000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(_app(onExit: () {}));
     await tester.tap(find.text('赛道测速：刻度尺读数'));
     await tester.pumpAndSettle();

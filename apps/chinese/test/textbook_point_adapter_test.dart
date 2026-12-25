@@ -35,9 +35,11 @@ void main() {
     }
   });
 
-  test('近义词组是无空缺的判断题，本适配不转，返回 null', () {
+  test('近义词组是无空缺的判断题，末尾补答案位后能转成练习（走查 B2）', () {
     final g = groups.firstWhere((g) => g.id == 'synonym-u8');
-    expect(buildTextbookPointFillConfig(g, (_) {}), isNull);
+    final cfg = buildTextbookPointFillConfig(g, (_) {});
+    expect(cfg, isNotNull);
+    expect(cfg!.questions.every((q) => q.sentence.endsWith('___')), isTrue);
   });
 
   test('连线组没有句中选词题，返回 null', () {

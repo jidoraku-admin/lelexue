@@ -35,8 +35,9 @@ void main() {
   test('每题 4 槽位、6 部件（2 个干扰项），引擎可启动', () {
     expect(data.builds.length, 2);
     for (final b in data.builds) {
-      expect(b.slots.length, 4);
-      expect(b.parts.length, 6);
+      // 水到空气那题多一个「反向延长线」槽；玻璃砖那题只拼入射、法线、折射 3 个槽。
+      expect(b.slots.length, b.id == 'refr-pool' ? 4 : 3);
+      expect(b.parts.length, b.id == 'refr-pool' ? 6 : 5);
       expect(b.parts.every((p) => p.label.isNotEmpty), isTrue);
       DragBuildEngine().start(buildRefractionConfig(data, b, onAnswer: (_) {}));
     }
@@ -97,7 +98,7 @@ void main() {
         ('p-incident', 'incident'),
         ('p-normal', 'normal'),
         (i == 0 ? 'p-away' : 'p-toward', 'refracted'),
-        ('p-apparent', 'apparent'),
+        if (i == 0) ('p-apparent', 'apparent'),
       ]) {
         await tester.tap(find.byKey(ValueKey('part-$part')));
         await tester.pump();
