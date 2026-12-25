@@ -121,6 +121,7 @@ class Ch01Questions {
       it.stem,
       intervalS: _num(it, 'intervalS'),
       cumulativeM: [for (final e in data) (e as num).toDouble()],
+      explanation: it.explanation,
     );
   }
 
