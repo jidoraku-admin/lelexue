@@ -241,9 +241,11 @@ void main() {
     expect(find.byKey(const Key('quiz-back-to-learn')), findsOneWidget);
     await tester.tap(find.byKey(const Key('quiz-back-to-learn')));
     expect(back, 1);
-    expect(find.text('第 2 / 4 题'), findsOneWidget);
+    // C-IN-86：答错只在离开该题时加一道重做题，讲解页里进度不跳变。
+    expect(find.text('第 2 / 3 题'), findsOneWidget);
     await tester.tap(find.text('下一题'));
     await tester.pump();
+    expect(find.text('第 3 / 4 题'), findsOneWidget);
     await tester.tap(find.text('甲'));
     await tester.pump();
     expect(find.text('第 4 / 4 题'), findsOneWidget);
