@@ -91,7 +91,7 @@ void main() {
         await t.pump();
         await t.tap(find.byKey(const Key('thermo-check')));
         await t.pump();
-        expect(find.textContaining('这个位置不对'), findsOneWidget);
+        expect(find.textContaining('测到的是空气的温度'), findsOneWidget);
         await t.tap(find.byKey(Key('thermo-pos-${task.answer}')));
         await t.pump();
       }
