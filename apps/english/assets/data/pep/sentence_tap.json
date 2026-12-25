@@ -111,32 +111,38 @@
     {
      "id": "u4-s1",
      "en": "Do you like apples?",
-     "zh": "你喜欢苹果吗？"
+     "zh": "你喜欢苹果吗？",
+     "lesson": 1
     },
     {
      "id": "u4-s2",
      "en": "Do you like bananas?",
-     "zh": "你喜欢香蕉吗？"
+     "zh": "你喜欢香蕉吗？",
+     "lesson": 1
     },
     {
      "id": "u4-s3",
      "en": "I like bananas.",
-     "zh": "我喜欢香蕉。"
+     "zh": "我喜欢香蕉。",
+     "lesson": 1
     },
     {
      "id": "u4-s4",
      "en": "How can we help?",
-     "zh": "我们怎么帮忙？"
+     "zh": "我们怎么帮忙？",
+     "lesson": 2
     },
     {
      "id": "u4-s5",
      "en": "We can water the flowers.",
-     "zh": "我们可以给花浇水。"
+     "zh": "我们可以给花浇水。",
+     "lesson": 2
     },
     {
      "id": "u4-s6",
      "en": "Plants need air, water and sun.",
-     "zh": "植物需要空气、水和阳光。"
+     "zh": "植物需要空气、水和阳光。",
+     "lesson": 2
     }
    ]
   },
@@ -145,27 +151,44 @@
     {
      "id": "u5-s1",
      "en": "What colour is it?",
-     "zh": "它是什么颜色？"
+     "zh": "它是什么颜色？",
+     "lesson": 1
     },
     {
      "id": "u5-s2",
      "en": "What colours do you like?",
-     "zh": "你喜欢什么颜色？"
+     "zh": "你喜欢什么颜色？",
+     "lesson": 2
     },
     {
      "id": "u5-s3",
      "en": "I like purple.",
-     "zh": "我喜欢紫色。"
+     "zh": "我喜欢紫色。",
+     "lesson": 2
     },
     {
      "id": "u5-s4",
      "en": "I like red and pink.",
-     "zh": "我喜欢红色和粉色。"
+     "zh": "我喜欢红色和粉色。",
+     "lesson": 2
     },
     {
      "id": "u5-s5",
      "en": "Red and blue make purple.",
-     "zh": "红色和蓝色混合成紫色。"
+     "zh": "红色和蓝色混合成紫色。",
+     "lesson": 2
+    },
+    {
+     "id": "u5-s6",
+     "en": "It's yellow.",
+     "zh": "它是黄色的。",
+     "lesson": 1
+    },
+    {
+     "id": "u5-s7",
+     "en": "It's green.",
+     "zh": "它是绿色的。",
+     "lesson": 1
     }
    ]
   },
@@ -174,32 +197,38 @@
     {
      "id": "u6-s1",
      "en": "How old are you?",
-     "zh": "你几岁了？"
+     "zh": "你几岁了？",
+     "lesson": 1
     },
     {
      "id": "u6-s2",
      "en": "I'm five years old.",
-     "zh": "我五岁了。"
+     "zh": "我五岁了。",
+     "lesson": 1
     },
     {
      "id": "u6-s3",
      "en": "It's seven o'clock.",
-     "zh": "现在七点钟。"
+     "zh": "现在七点钟。",
+     "lesson": 3
     },
     {
      "id": "u6-s4",
      "en": "I have eight yuan.",
-     "zh": "我有八元钱。"
+     "zh": "我有八元钱。",
+     "lesson": 2
     },
     {
      "id": "u6-s5",
      "en": "That's ten yuan, please.",
-     "zh": "请付十元。"
+     "zh": "请付十元。",
+     "lesson": 2
     },
     {
      "id": "u6-s6",
      "en": "How many apples?",
-     "zh": "有多少个苹果？"
+     "zh": "有多少个苹果？",
+     "lesson": 2
     }
    ]
   }
