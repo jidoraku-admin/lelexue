@@ -11,9 +11,9 @@ import 'package:shared/widgets/widgets.dart'
         ChoiceTile,
         FeedbackSheet,
         LessonScaffold,
-        LxButton,
         LxCard,
-        LxColors;
+        LxColors,
+        SettlementPanel;
 
 import '../domain/streak.dart';
 import '../domain/radical_pick_session.dart';
@@ -53,6 +53,9 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
   /// CH-66-b A2：刚答错的题，翻出讲解卡；点「继续」后本组队尾再出一次。
   RadicalQuestion? _explain;
 
+  /// 本局出过错的题（共通结算页星级按首次就选对的题数算）。
+  final Set<String> _missed = {};
+
   RadicalPickSession _newSession() =>
       RadicalPickSession(widget.config, requeueOnWrong: true);
 
@@ -69,6 +72,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
           _streak.miss();
           _wrongNow = true;
           _explain = asked;
+          if (asked != null) _missed.add(asked.answer.id);
           _feedback = '再看看，这个字不对';
       }
     });
@@ -83,6 +87,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
   void _restart() {
     setState(() {
       _session = _newSession();
+      _missed.clear();
       _streak.reset();
       _feedback = _hintIdle;
       _wrongNow = false;
@@ -181,11 +186,20 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
               key: const ValueKey('session-summary'),
               style: const TextStyle(color: LxColors.text),
             ),
-            const SizedBox(height: 12),
-            LxButton.primary(
-              key: const ValueKey('restart'),
-              label: '再玩一次',
-              onPressed: _restart,
+            SizedBox(
+              height: 480,
+              child: SettlementPanel(
+                key: const ValueKey('rp-settlement'),
+                firstTryCorrect: (_session.total - _missed.length).clamp(
+                  0,
+                  _session.total,
+                ),
+                total: _session.total,
+                onReplay: _restart,
+                onBackToLesson:
+                    widget.onExit ??
+                    () => Navigator.maybeOf(context)?.maybePop(),
+              ),
             ),
           ],
         ],
