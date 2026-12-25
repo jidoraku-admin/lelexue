@@ -8,6 +8,7 @@ import 'package:shared/animation/animation.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'ch01_observation.dart';
+import 'physics_settlement.dart';
 import 'feedback_entry.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'ch01_observation_sim.dart';
@@ -120,6 +121,29 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
         if (_compared) ...[
           const SizedBox(height: 12),
           Text(key: const Key('obs-conclusion'), _s.conclusion(_prediction!, widget.ui)),
+          if (!widget.embedded) ...[
+            const SizedBox(height: 12),
+            PhysicsSettlement(
+              key: const Key('ch1o-settlement'),
+              results: [_s.isPredictionCorrect(_prediction!)],
+              learned: [
+                SettlementLearnedItem(
+                  title: _s.prompt,
+                  explanation: _s.conclusion(_prediction!, widget.ui),
+                ),
+              ],
+              onNext: () => Navigator.of(context).maybePop(),
+              onReplay: () => setState(() {
+                _prediction = null;
+                _index = 0;
+                _seen
+                  ..clear()
+                  ..add(0);
+                _compared = false;
+              }),
+              onBackToLesson: () => Navigator.of(context).maybePop(),
+            ),
+          ],
         ],
       ],
     ];

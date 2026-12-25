@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'support/settlement_expect.dart';
 import 'package:lelexue_physics/ch01_observation.dart';
 import 'package:lelexue_physics/ch01_observation_page.dart';
 import 'package:lelexue_physics/ch01_observation_sim.dart';
@@ -28,8 +29,9 @@ void main() {
     WidgetTester tester,
     ObservationScenario s,
     SpeedTrend prediction,
-    AnimationService service,
-  ) async {
+    AnimationService service, {
+    String? golden,
+  }) async {
     tester.view.physicalSize = const Size(800, 4000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -81,6 +83,15 @@ void main() {
         .data!;
     expect(conclusion, s.conclusion(prediction, ui));
     expect(conclusion.startsWith('预测正确'), s.isPredictionCorrect(prediction));
+    // PH-IN-83：对照后能看到乐乐、星级、下一步。
+    await tester.ensureVisible(find.byKey(const Key('ch1o-settlement')));
+    expectSettlementShown();
+    if (golden != null) {
+      await expectLater(
+        find.byKey(const Key('ch1o-settlement')),
+        matchesGoldenFile(golden),
+      );
+    }
   }
 
   group('端到端（默认封装：键已登记、无引擎）', () {
@@ -91,6 +102,17 @@ void main() {
         });
       }
     }
+  });
+
+  testWidgets('PH-IN-83 golden：第一章观测关对照后的结算页', (tester) async {
+    final s = scenarios.first;
+    await run(
+      tester,
+      s,
+      s.correctTrend,
+      buildPhysicsAnimationService(),
+      golden: 'goldens/ph_in_83_ch01_observation_settlement.png',
+    );
   });
 
   group('PoC 不通过：widget 回退', () {
