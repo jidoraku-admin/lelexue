@@ -1138,9 +1138,10 @@ final Map<String, Widget Function()> _pageRegistry = {
     (c, f) => T4CurvePage(check: c, onCheckPassed: f, sceneId: 'keep'),
   ),
   't4_state_conveyor': () => const StateConveyorPage(),
+  // 第六章第 1 课（质量）的练：只称质量（天平读数，砝码加游码），不再与测密度同一场景。
   't6_weigh': () => _CheckedGame(
     'weigh_appraise',
-    (c, f) => T6WeighPage(check: c, onCheckPassed: f),
+    (c, f) => T6WeighPage(check: c, onCheckPassed: f, sceneId: 'm1'),
   ),
   // PH-IN-73：第六章第 3 课（测密度）的练落在称量台「量体积、称质量、算密度」场景。
   't6_weigh_density': () => _CheckedGame(
