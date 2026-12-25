@@ -12,6 +12,7 @@ import 'package:shared/widgets/widgets.dart'
         LessonScaffold,
         LxCard,
         LxColors,
+        SettlementLearnedItem,
         SettlementPanel;
 
 import '../domain/streak.dart';
@@ -193,6 +194,13 @@ class _ReadingPageState extends State<ReadingPage> {
                   _session.total,
                 ),
                 total: _session.total,
+                learned: [
+                  for (final q in widget.data.questions)
+                    SettlementLearnedItem(
+                      title: q.question,
+                      explanation: '答案是「${q.options[q.answerIndex]}」。',
+                    ),
+                ],
                 onReplay: _restart,
                 onBackToLesson:
                     widget.onExit ??

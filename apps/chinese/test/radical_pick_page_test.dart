@@ -80,6 +80,7 @@ void main() {
       await tester.pump();
     }
     expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.text('这一局学到了什么'), findsOneWidget);
     expect(find.byKey(const ValueKey('restart')), findsNothing);
     await expectLater(
       find.byType(SettlementPanel),
