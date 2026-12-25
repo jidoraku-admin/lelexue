@@ -1,5 +1,8 @@
 import 'package:lelexue_english/ui/en_tile.dart';
 
+import 'en_drag_build_view.dart';
+import 'word_icon.dart';
+
 import '../feedback_entry.dart';
 
 import 'dart:convert';
@@ -160,72 +163,78 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
           total: r.total,
           onClose: close,
           report: englishReportButton(gameId: 'listen_place'),
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Text(
-                '听指令，把物品拖到对应的位置',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 18),
-              ),
-              TextButton.icon(
-                key: const ValueKey('listen-place-listen'),
-                onPressed: _listen,
-                icon: const Icon(Icons.volume_up),
-                label: const Text('再听一遍'),
-              ),
-              if (_showText || r.itemDone)
-                Text(
-                  item.prompt,
-                  key: const ValueKey('listen-place-caption'),
+          body: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  '听指令：先点物品，再点位置（也可以拖）',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: LxTheme.fontFamily,
                     fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                  ),
-                )
-              else if (_listens >= _listensToShowText)
-                TextButton(
-                  key: const ValueKey('listen-place-show-text'),
-                  onPressed: () => setState(() => _showText = true),
-                  child: const Text('看文字'),
-                )
-              else
-                Text(
-                  '先听，听两遍后可以看文字',
-                  key: const ValueKey('listen-place-caption-hint'),
-                  textAlign: TextAlign.center,
-                ),
-              Text(
-                '位置：${item.slots.map((s) => '${s.label}（${s.zh}）').join('　')}',
-                textAlign: TextAlign.center,
-              ),
-              EnDragScope(
-                child: DragBuildView(
-                  key: ValueKey('listen-place-${r.index}-${r.engine.hashCode}'),
-                  engine: r.engine,
-                  submitLabel: '检查',
-                  undoLabel: '撤回',
-                  clearLabel: '清空',
-                  onSubmitted: _afterSubmit,
-                ),
-              ),
-              if (_message != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(_message!, textAlign: TextAlign.center),
-                ),
-              if (r.itemDone)
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: LxButton.primary(
-                    key: const ValueKey('listen-place-next'),
-                    label: r.isFinished ? '看结果' : '下一题',
-                    onPressed: _next,
                   ),
                 ),
-            ],
+                TextButton.icon(
+                  key: const ValueKey('listen-place-listen'),
+                  onPressed: _listen,
+                  icon: const Icon(Icons.volume_up),
+                  label: const Text('再听一遍'),
+                ),
+                if (_showText || r.itemDone)
+                  Text(
+                    item.prompt,
+                    key: const ValueKey('listen-place-caption'),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: LxTheme.fontFamily,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  )
+                else if (_listens >= _listensToShowText)
+                  TextButton(
+                    key: const ValueKey('listen-place-show-text'),
+                    onPressed: () => setState(() => _showText = true),
+                    child: const Text('看文字'),
+                  )
+                else
+                  Text(
+                    '先听，听两遍后可以看文字',
+                    key: const ValueKey('listen-place-caption-hint'),
+                    textAlign: TextAlign.center,
+                  ),
+                EnDragScope(
+                  child: EnBuildView(
+                    key: ValueKey(
+                      'listen-place-${r.index}-${r.engine.hashCode}',
+                    ),
+                    engine: r.engine,
+                    submitLabel: '检查',
+                    undoLabel: '撤回',
+                    clearLabel: '清空',
+                    tapSelects: true,
+                    partPicture: (id) => wordArtPicture(id, size: 34),
+                    slotPicture: (slot) => wordArtPicture(slot.id, size: 38),
+                    onSubmitted: _afterSubmit,
+                  ),
+                ),
+                if (_message != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(_message!, textAlign: TextAlign.center),
+                  ),
+                if (r.itemDone)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: LxButton.primary(
+                      key: const ValueKey('listen-place-next'),
+                      label: r.isFinished ? '看结果' : '下一题',
+                      onPressed: _next,
+                    ),
+                  ),
+              ],
+            ),
           ),
         );
       },

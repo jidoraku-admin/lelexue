@@ -27,6 +27,7 @@ List<SpellSpotItem>? spellSpotItemsFromJson(
         id: en,
         word: en,
         shown: en.substring(0, idx) + next + en.substring(idx + 1),
+        zh: (w['zh'] as String?) ?? '',
       ),
     );
   }
