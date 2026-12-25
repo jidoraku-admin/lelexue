@@ -38,7 +38,6 @@ class ChemistryResult extends StatelessWidget {
           child: SettlementPanel(
             firstTryCorrect: correct,
             total: total,
-            rewardText: '本轮答对 $correct / $total',
             learned: learned,
             nextLabel: '回到课程',
             onNext: back,

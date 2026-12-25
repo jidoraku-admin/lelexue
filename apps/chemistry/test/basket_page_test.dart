@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/basket_model.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/slices/basket/basket_page.dart';
+import 'package:lelexue_chemistry/slices/lab_art/lab_art.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -43,6 +44,24 @@ Future<void> _put(WidgetTester t, String item, String basket) async {
 }
 
 void main() {
+  testWidgets('仪器归位：每件仪器卡带外形示意图，拖的是图；放对后篮内仍带小图', (tester) async {
+    final q = parseBasketQuestions(
+      File('assets/rj/g9a/data/chemistry_basket.json').readAsStringSync(),
+    ).firstWhere((x) => x.id == 'basket-u01-instrument');
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(_app(ChemistryScoring(userId: UserId('u')), q));
+    expect(find.byType(InstrumentArt), findsNWidgets(6));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/basket_instrument_art.png'),
+    );
+    final tube = q.items.firstWhere((i) => i.label == '试管');
+    await _put(tester, tube.id, tube.basketId);
+    expect(find.byKey(Key('basket-in-${tube.id}')), findsOneWidget);
+    expect(find.byType(InstrumentArt), findsNWidgets(6));
+  });
+
   testWidgets('能进入；无计时、排名、下落；保留不在家操作', (tester) async {
     await tester.pumpWidget(_app(ChemistryScoring(userId: UserId('u')), _q()));
     expect(find.text('仅作教材实验示意，不在家操作'), findsOneWidget);
@@ -69,6 +88,8 @@ void main() {
     await _put(tester, ice.id, 'chemical');
     expect(find.byKey(const Key('basket-hint')), findsOneWidget);
     expect(find.textContaining(ice.reason), findsNothing);
+    // 提示点名这件东西和放错的篮子，不只是通用一句。
+    expect(find.textContaining('「${ice.label}」不属于「'), findsOneWidget);
     expect(find.byKey(Key('basket-card-${ice.id}')), findsOneWidget);
     await _put(tester, ice.id, 'physical');
     expect(find.byKey(Key('basket-in-${ice.id}')), findsOneWidget);

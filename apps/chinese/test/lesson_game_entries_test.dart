@@ -31,7 +31,7 @@ List<WordChainRound> _chain(int n) => parseWordChainRounds(
 
 void main() {
   final cases = <String, Type>{
-    'game-pair-word-1-word-link-u1': PairEliminatePage,
+    'game-pair-word-1': PairEliminatePage,
     'game-pair-1': PairEliminatePage,
     'game-tile-1': WordTilePage,
     'game-road-1': WordRoadPage,

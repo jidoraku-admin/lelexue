@@ -297,7 +297,7 @@ class _AimPainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: t,
-        style: TextStyle(color: c, fontSize: 11),
+        style: TextStyle(fontFamily: LxTheme.fontFamily, color: c, fontSize: 11),
       ),
       textDirection: TextDirection.ltr,
     )..layout();

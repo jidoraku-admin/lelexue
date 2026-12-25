@@ -11,4 +11,29 @@ void main() {
           reason: f);
     }
   });
+
+  test('不得出现脱字符上标、睫状肌、去皮、凹液面、中学生质量、沙漠蜃景', () {
+    final files = [
+      'data/ch04-review.json',
+      'data/ch05-review.json',
+      'data/ch06-review.json',
+      'data/bossbasket-ch06.json',
+      'learn/ch04.json',
+      'learn/ch06.json',
+    ];
+    for (final f in files) {
+      final t = File('assets/pep/g8a/$f').readAsStringSync();
+      for (final bad in ['×10^', '睫状肌', '去皮', '凹液面', '中学生', '沙漠里有时']) {
+        expect(t.contains(bad), isFalse, reason: '$f 含 $bad');
+      }
+    }
+  });
+
+  test('ch04-application 不再问反射光线与入射光线夹角', () {
+    expect(
+        File('$dir/ch04-application.json')
+            .readAsStringSync()
+            .contains('反射光线与入射光线的夹角'),
+        isFalse);
+  });
 }

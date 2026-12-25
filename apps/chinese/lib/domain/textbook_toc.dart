@@ -151,14 +151,12 @@ class TextbookToc {
     return ls.isEmpty ? null : ls.first;
   }
 
-  /// 剧情章的界面标题：单元内有多章时对应到课，单元只有一章时用单元叫法。
+  /// 剧情章的界面标题：章挂在哪一课就写哪一课的课名（单元只有一章时也是，不再只写单元）。
   String storyLabel(int chapter) {
     for (final u in units) {
       for (final l in u.lessons) {
         if (l.stories.contains(chapter)) {
-          return u.stories.length > 1
-              ? '${l.label} · 剧情'
-              : '${chineseUnitLabel(u.no)} · 剧情';
+          return '${l.label} · 剧情';
         }
       }
     }
