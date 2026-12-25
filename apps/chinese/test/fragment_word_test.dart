@@ -13,6 +13,7 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart' show SettlementPanel;
 
 void main() {
+  batch3Tests();
   FragSfxPlayer.enabled = false;
 
   test('音效：结果对应、文件存在且短于 1 秒', () {
@@ -136,5 +137,23 @@ void main() {
     final m = explanationsFromRounds([r]);
     expect(m['炎热'], contains('含有'));
     expect(m['热闹'], contains('后面'));
+  });
+}
+
+void batch3Tests() {
+  test('CH-170：挑出的词之间没有相同的字（词够多时）', () {
+    final all = ['热闹', '炎热', '风笛', '汽笛', '学校', '课文', '读书', '朗读'];
+    for (var r = 0; r < 4; r++) {
+      final picked = pickFragmentWords(all, r);
+      final chars = picked.expand((w) => w.runes).toList();
+      expect(chars.toSet().length, chars.length, reason: '第 $r 轮 $picked');
+    }
+  });
+
+  test('CH-170：词不多时去掉与别的词重复字的那个词，仍留 3 个以上', () {
+    final picked = pickFragmentWords(['热闹', '炎热', '风笛', '学校', '课文'], 0);
+    final chars = picked.expand((w) => w.runes).toList();
+    expect(chars.toSet().length, chars.length);
+    expect(picked.length, greaterThanOrEqualTo(3));
   });
 }

@@ -110,7 +110,7 @@ void main() {
       await tester.tap(find.byKey(const Key('refr-build-next')));
       await tester.pump();
     }
-    expect(find.textContaining('获得 2★'), findsOneWidget);
+    expect(find.textContaining('光路完成 2 / 2'), findsOneWidget);
     expectSettlementShown();
     await expectLater(
       find.byType(MaterialApp),

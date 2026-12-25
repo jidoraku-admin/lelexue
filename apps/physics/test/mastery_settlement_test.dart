@@ -60,7 +60,7 @@ void main() {
         kind: MasteryKind.application,
         results: List.filled(5, true),
       );
-      expect(text, contains('2★'));
+      expect(text, contains('应用关已通过'));
       expect(text, contains('获得经验 $physicsLevel2Experience'));
       expect(text, contains('仅首次发放'));
     });
@@ -69,7 +69,7 @@ void main() {
         kind: MasteryKind.recognition,
         results: [true, false],
       );
-      expect(text, contains('未达到 1★'));
+      expect(text, contains('识别关还没通过'));
     });
     test('识别类达标与应用类未达标文案读自数据', () {
       expect(

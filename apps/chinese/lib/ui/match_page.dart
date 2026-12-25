@@ -121,7 +121,7 @@ class _MatchPageState extends State<MatchPage> {
     });
   }
 
-  static const _feedbackSlotHeight = 220.0;
+  static const _feedbackSlotHeight = 260.0;
 
   bool get _isWord => widget.kind == MatchKind.word;
 
