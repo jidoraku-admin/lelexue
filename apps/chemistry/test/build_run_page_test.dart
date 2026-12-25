@@ -192,6 +192,96 @@ void main() {
       );
     }
   });
+  testWidgets('C-IN-85：真拖拽——拖错一个零件出提示、不进结算', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(360, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final q = _q('chemistry_unit2_build.json', 'B2-1');
+    await tester.pumpWidget(
+      _app(ChemistryScoring(userId: UserId('u')), q, _run('B2-1')),
+    );
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
+    expect(find.text('撤回'), findsOneWidget);
+    expect(find.text('清空'), findsOneWidget);
+    Future<void> drag(String slot, String part) async {
+      await tester.ensureVisible(find.byKey(ValueKey('part-$part')));
+      await tester.pump();
+      final from = tester.getCenter(find.byKey(ValueKey('part-$part')));
+      await tester.ensureVisible(find.byKey(ValueKey('slot-$slot')));
+      await tester.pump();
+      final to = tester.getCenter(find.byKey(ValueKey('slot-$slot')));
+      final g = await tester.startGesture(from);
+      await tester.pump(const Duration(milliseconds: 50));
+      await g.moveTo(to);
+      await tester.pump(const Duration(milliseconds: 50));
+      await g.up();
+      await tester.pump();
+    }
+
+    // 拖错：第 1 槽放 p3，试运行后应出现原因提示且不进结算。
+    await drag('sl1', 'p3');
+    await tester.ensureVisible(find.text('试运行'));
+    await tester.tap(find.text('试运行'));
+    await tester.pump();
+    expect(find.byKey(const Key('run-to-settlement')), findsNothing);
+    expect(find.textContaining('装置还没运行成功'), findsOneWidget);
+  });
+
+  testWidgets('C-IN-85：真拖拽——拖对全部零件槽全绿并进结算页', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(360, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final q = _q('chemistry_unit2_build.json', 'B2-1');
+    await tester.pumpWidget(
+      _app(ChemistryScoring(userId: UserId('u')), q, _run('B2-1')),
+    );
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
+    expect(find.text('撤回'), findsOneWidget);
+    expect(find.text('清空'), findsOneWidget);
+    Future<void> drag(String slot, String part) async {
+      await tester.ensureVisible(find.byKey(ValueKey('part-$part')));
+      await tester.pump();
+      final from = tester.getCenter(find.byKey(ValueKey('part-$part')));
+      await tester.ensureVisible(find.byKey(ValueKey('slot-$slot')));
+      await tester.pump();
+      final to = tester.getCenter(find.byKey(ValueKey('slot-$slot')));
+      final g = await tester.startGesture(from);
+      await tester.pump(const Duration(milliseconds: 50));
+      await g.moveTo(to);
+      await tester.pump(const Duration(milliseconds: 50));
+      await g.up();
+      await tester.pump();
+    }
+
+    for (final (slot, part) in [
+      ('sl1', 'p1'),
+      ('sl2', 'p3'),
+      ('sl3', 'p5'),
+      ('sl4', 'p6'),
+    ]) {
+      await drag(slot, part);
+    }
+    await tester.ensureVisible(find.text('试运行'));
+    await tester.tap(find.text('试运行'));
+    await tester.pump();
+    expect(find.textContaining('装置运行正常'), findsOneWidget);
+    for (final id in ['sl1', 'sl2', 'sl3', 'sl4']) {
+      final box = tester.widget<Container>(
+        find
+            .descendant(
+              of: find.byKey(ValueKey('slot-$id')),
+              matching: find.byType(Container),
+            )
+            .first,
+      );
+      expect((box.decoration! as BoxDecoration).color, const Color(0xFFDFF5E1));
+    }
+    await tester.ensureVisible(find.byKey(const Key('run-to-settlement')));
+    await tester.tap(find.byKey(const Key('run-to-settlement')));
+    await tester.pump();
+    expect(find.byKey(const Key('run-to-settlement')), findsNothing);
+  });
+
   testWidgets('C-IN-84：装对后点「看本局结算」进统一结算页，有乐乐、星级、下一步', (tester) async {
     final q = _q('chemistry_unit2_build.json', 'B2-1');
     await tester.pumpWidget(
