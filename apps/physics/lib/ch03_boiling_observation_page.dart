@@ -6,11 +6,13 @@ import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
+
 import 'feedback_entry.dart';
 
 import 'core/catalog.dart';
 
 import 'ch03_boiling_observation.dart';
+import 'physics_settlement.dart';
 
 class Ch03BoilingObservationPage extends StatefulWidget {
   const Ch03BoilingObservationPage({
@@ -38,6 +40,8 @@ class _Ch03BoilingObservationPageState
   int _minute = 0;
   bool _compared = false;
   final Map<int, int> _answers = {};
+  // 每道小题首次作答是否答对（统一结算页的星级依据）。
+  final Map<int, bool> _firstTry = {};
 
   @override
   void initState() {
@@ -78,8 +82,9 @@ class _Ch03BoilingObservationPageState
     }
     return LessonScaffold(
       subject: 'physics',
-      title: obs?.text('title', {'unit': PhysicsCatalog.current.unit(3).title}) ??
-              PhysicsCatalog.current.unit(3).title,
+      title:
+          obs?.text('title', {'unit': PhysicsCatalog.current.unit(3).title}) ??
+          PhysicsCatalog.current.unit(3).title,
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
@@ -191,8 +196,44 @@ class _Ch03BoilingObservationPageState
           const SizedBox(height: 16),
           Text(obs.text('quizIntro')),
           for (var qi = 0; qi < quiz.length; qi++) _quiz(obs, qi, quiz[qi]),
+          if (!widget.embedded &&
+              List.generate(quiz.length, (i) => i).every(
+                (i) => _answers[i] != null && quiz[i].judge(_answers[i]!),
+              ))
+            _settlement(obs, quiz),
         ],
       ],
+    );
+  }
+
+  Widget _settlement(BoilingObservation obs, List<BoilingQuestion> quiz) {
+    final results = <bool>[
+      obs.isPredictionCorrect(_prediction!),
+      for (var i = 0; i < quiz.length; i++) _firstTry[i] ?? true,
+    ];
+    final good = results.where((r) => r).length;
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: PhysicsSettlement(
+        key: const Key('boil-settlement'),
+        results: results,
+        summaryLine: '$good / ${results.length}',
+        learned: [
+          SettlementLearnedItem(
+            title: obs.prompt,
+            explanation: '${obs.conclusion(_prediction!)}${obs.pressureHint}',
+          ),
+        ],
+        onNext: () => Navigator.of(context).maybePop(),
+        onReplay: () => setState(() {
+          _prediction = null;
+          _minute = 0;
+          _compared = false;
+          _answers.clear();
+          _firstTry.clear();
+        }),
+        onBackToLesson: () => Navigator.of(context).maybePop(),
+      ),
     );
   }
 
@@ -214,7 +255,10 @@ class _Ch03BoilingObservationPageState
                 state: oi == chosen ? ChoiceState.selected : ChoiceState.normal,
                 onTap: chosen != null && q.judge(chosen)
                     ? null
-                    : () => setState(() => _answers[qi] = oi),
+                    : () => setState(() {
+                        _firstTry.putIfAbsent(qi, () => q.judge(oi));
+                        _answers[qi] = oi;
+                      }),
               ),
             ),
           if (chosen != null)
