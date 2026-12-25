@@ -83,7 +83,7 @@
    "itemType": "math.build",
    "variant": "expr_order",
    "knowledgePoint": "math.g3.v1.u02.k005",
-   "prompt": "60 个苹果平均分给 5 人，每人再放回 7 个。",
+   "prompt": "60 个苹果平均分给 5 人，每人吃掉 7 个，每人还剩几个？先算哪一步？",
    "tokens": [
     "60",
     "÷",
@@ -384,7 +384,7 @@
    "itemType": "math.build",
    "variant": "expr_order",
    "knowledgePoint": "math.g3.v1.u02.k002",
-   "prompt": "5 个球再加上 36 个球平均分给 4 人的份数，排一排：先算哪一步？",
+   "prompt": "小明有 5 个球，再把 36 个球平均分成 4 份，拿其中 1 份，现在有几个球？排一排：先算哪一步？",
    "tokens": [
     "5",
     "+",

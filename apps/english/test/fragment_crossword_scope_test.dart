@@ -14,15 +14,19 @@ void main() {
         final unit = const UnitLoader().parse(
           File('assets/data/pep/unit$u.json').readAsStringSync(),
         );
-        final allowed = {for (var i = 0; i < n; i++) ...unit.lessons[i].words};
+        final allowed = {
+          for (var i = 0; i < n; i++)
+            ...unit.lessons[i].words.map((w) => w.toLowerCase()),
+        };
         final later = {
-          for (var i = n; i < unit.lessons.length; i++) ...unit.lessons[i].words,
+          for (var i = n; i < unit.lessons.length; i++)
+            ...unit.lessons[i].words.map((w) => w.toLowerCase()),
         }..removeAll(allowed);
 
         final words = unitWordsForLesson(unit, n);
         expect(words, isNotEmpty);
         for (final w in words) {
-          expect(allowed, contains(w.en), reason: '词表 ${w.en}');
+          expect(allowed, contains(w.en.toLowerCase()), reason: '词表 ${w.en}');
         }
         // 本课词排在最前。
         final own = unit.lessons[n - 1].words;

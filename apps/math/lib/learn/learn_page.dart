@@ -2,7 +2,8 @@
 // 一屏一件事；无倒计时、无失败画面；答错只回到对应屏重看（0043）。
 import 'dart:convert';
 
-import 'package:flutter/services.dart' show rootBundle;
+import '../unit01/unit01_loader.dart' show loadMathAsset;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/explain/explain_all.dart';
 
@@ -17,6 +18,8 @@ import '../feedback/math_feedback.dart';
 import '../layout/math_layout.dart';
 import 'learn_data.dart';
 import 'learn_speaker.dart';
+import 'demo_frames.dart';
+import 'demo_frames_data.dart';
 import 'learn_visual.dart';
 import 'angle_demo.dart';
 import 'fraction_demo.dart';
@@ -48,7 +51,11 @@ class LearnPage extends StatefulWidget {
     this.lessonNo,
     this.explain,
     this.explainBackendFactory = VideoPlayerStoryFilmBackend.new,
+    this.bundle,
   });
+
+  /// 资源来源（先试 hub 包路径、再试本包路径）；测试可注入，默认 rootBundle。
+  final AssetBundle? bundle;
 
   /// 本课讲解（MA-63，共通 S-63-c）；为空时从 assets 清单按 lessonId 读取，读不到则不显示讲解区。
   final ExplainLesson? explain;
@@ -85,6 +92,7 @@ class _LearnPageState extends State<LearnPage> {
     [0, 0, 1],
   ];
 
+  int _framesStep = 0;
   ExplainLesson? _explain;
   final LearnSpeaker _speaker = createDeviceSpeaker();
   bool _speakerHint = false;
@@ -112,13 +120,14 @@ class _LearnPageState extends State<LearnPage> {
 
   Future<void> _loadExplain() async {
     try {
-      final raw = await rootBundle.loadString(mathExplainManifestPath);
+      Future<String> read(String p) => loadMathAsset(p, bundle: widget.bundle);
+      final raw = await read(mathExplainManifestPath);
       final m = ExplainManifest.tryFromJson(jsonDecode(raw));
       var l = m?.lesson(widget.lesson.lessonId);
       if (l != null) {
         try {
           final film = parseFilmExplainEntries(
-            jsonDecode(await rootBundle.loadString(mathFilmManifestPath)),
+            jsonDecode(await read(mathFilmManifestPath)),
           );
           l = applyFilmEntry(l, film[l.lessonId]);
         } catch (_) {
@@ -139,6 +148,7 @@ class _LearnPageState extends State<LearnPage> {
     _picked = null;
     _demoDone = false;
     _stepsShown = 0;
+    _framesStep = 0;
     _speakerHint = false;
     _speaker.stop();
   });
@@ -314,7 +324,19 @@ class _LearnPageState extends State<LearnPage> {
           style: const TextStyle(fontSize: 18),
         ),
         const SizedBox(height: 8),
-        if (_s.demoKind == 'blocks') ...[
+        if (demoFramesFor(widget.lesson.lessonId) case final frames?) ...[
+          DemoFramesDemo(frames: frames, step: _framesStep),
+          const SizedBox(height: 8),
+          LxButton.secondary(
+            key: const Key('learn-demo-act'),
+            label: '动一动',
+            expand: false,
+            onPressed: () => setState(() {
+              _framesStep++;
+              _demoDone = true;
+            }),
+          ),
+        ] else if (_s.demoKind == 'blocks') ...[
           Center(child: BlockScene(heights: _heights, side: 36)),
           const SizedBox(height: 8),
           const Text('点下面的格子，给那一格加一块（满 3 块后清空）。'),
