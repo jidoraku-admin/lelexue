@@ -168,7 +168,6 @@ class _ExamHallPageState extends State<ExamHallPage> {
           for (final n in r.learned)
             SettlementLearnedItem(title: n, explanation: '$n：这场考场里学会的内容'),
         ],
-        replayLabel: '再考一次',
         onReplay: () => setState(() => _start(_data!)),
         onBack: close,
       );

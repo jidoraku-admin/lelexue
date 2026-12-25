@@ -141,7 +141,6 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
                   explanation: r.learnedResults[i],
                 ),
             ],
-            replayLabel: '再演一组',
             onReplay: () => setState(() => _start(_data!)),
             onBack: close,
           );

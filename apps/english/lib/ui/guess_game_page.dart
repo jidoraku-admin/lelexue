@@ -104,7 +104,6 @@ class _GuessGamePageState extends State<GuessGamePage> {
                       : '${answer.text}：${answer.detail}',
                 ),
               ],
-              replayLabel: '再来一局',
               onReplay: () => _restart(unit),
               onBack: () => Navigator.of(context).maybePop(),
             );

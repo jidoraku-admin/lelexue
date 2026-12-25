@@ -152,7 +152,6 @@ class _FrogPondGamePageState extends State<FrogPondGamePage> {
                     explanation: '${w.text}：${w.label}',
                   ),
               ],
-              replayLabel: '再玩一局',
               onReplay: () => _start(unit),
               onBack: () => Navigator.of(context).maybePop(),
             );
