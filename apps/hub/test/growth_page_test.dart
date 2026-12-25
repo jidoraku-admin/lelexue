@@ -113,8 +113,10 @@ class _Learned implements LearnedOverviewProvider {
   final bool fail;
   @override
   SubjectCode get subject => data.subject;
+  String? lastStudent;
   @override
-  Future<SubjectLearned> load() async {
+  Future<SubjectLearned> load({String? studentId}) async {
+    lastStudent = studentId;
     if (fail) throw StateError('boom');
     return data;
   }
@@ -206,6 +208,51 @@ void main() {
     await tester.tap(find.text('小红'));
     await tester.pumpAndSettle();
     expect(src.asked, ['kid-1', 'kid-2']);
+  });
+
+  testWidgets('家长视图：学会了读所选学生，切换后重读；卡片只读，点知识点不跳转（S-75-a）',
+      (tester) async {
+    await tester.binding.setSurfaceSize(const Size(800, 1600));
+    final auth = await _login(AuthKind.parent);
+    final opened = <String>[];
+    final math = _Learned(SubjectLearned(
+      subject: SubjectCode.math,
+      learnedCount: 5,
+      replay: [
+        ReplayItem(id: 'm1', title: '分数加法', lessonRoute: '/math/lesson/m1')
+      ],
+    ));
+    await tester.pumpWidget(MaterialApp(
+      onGenerateRoute: (s) {
+        opened.add(s.name!);
+        return MaterialPageRoute(builder: (_) => const Scaffold());
+      },
+      home: GrowthPage(
+        auth: auth,
+        source: _RecSource(),
+        catalog: _catalog,
+        students: _Students([
+          _kid,
+          const LinkedStudent(userId: 'kid-2', nickname: '小红'),
+        ]),
+        parentEnabled: true,
+        now: _now,
+        learnedProviders: [math],
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(math.lastStudent, 'kid-1');
+    expect(find.text('学会了 5 个'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('replay-m1')), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(opened, isEmpty);
+    expect(find.descendant(
+        of: find.byKey(const Key('replay-m1')), matching: find.byType(TextButton)),
+        findsNothing);
+
+    await tester.tap(find.text('小红'));
+    await tester.pumpAndSettle();
+    expect(math.lastStudent, 'kid-2');
   });
 
   testWidgets('家长未接入名单：不回落到家长自己的数据', (tester) async {
