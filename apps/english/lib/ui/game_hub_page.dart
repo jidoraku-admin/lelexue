@@ -8,7 +8,9 @@ import 'package:shared/widgets/widgets.dart';
 import '../data/english_assets.dart';
 import '../domain/choose_question.dart';
 import '../domain/dialogue_question.dart';
+import '../domain/learn_content.dart';
 import '../domain/listen_choose_question.dart';
+import 'word_icon.dart';
 import '../domain/transform_question.dart';
 
 import 'cover_word_page.dart';
@@ -82,16 +84,19 @@ class _GameHubPageState extends State<GameHubPage> {
     }
   }
 
+  Future<bool> _hasShopGoods() async {
+    final c = await loadLearnContent(ShopPage.unitKeyFor(assetPath));
+    return (c?.vocab ?? const []).where((v) => hasDedicatedIcon(v.en)).length >=
+        3;
+  }
+
   Future<void> _probe() async {
     final checks = <String, Future<bool>>{
       '机关门': _hasQuestions(
         GatePage.bankPathFor(assetPath),
         (s) => parseTransformBank(s).length,
       ),
-      '商店交易': _hasQuestions(
-        ShopPage.bankPathFor(assetPath),
-        (s) => parseChooseBank(s).length,
-      ),
+      '商店交易': _hasShopGoods(),
       '对话分支': _hasQuestions(
         DialogueBranchPage.bankPathFor(assetPath),
         (s) => parseDialogueBank(s).length,

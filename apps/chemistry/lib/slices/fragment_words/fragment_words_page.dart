@@ -276,8 +276,9 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
       borderRadius: BorderRadius.circular(8),
       onTap: () => _tapPool(i),
       child: Container(
+        // 不设 alignment：Container 带 alignment 会在 Wrap 里撑满整行，
+        // 碎片变成整宽竖条（重玩 12-25 第二批）。
         constraints: const BoxConstraints(minWidth: 52, minHeight: 52),
-        alignment: Alignment.center,
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           border: Border.all(color: LxColors.textSecondary),
@@ -285,6 +286,7 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
         ),
         child: Text(
           _pool[i],
+          textAlign: TextAlign.center,
           style: const TextStyle(
             color: LxColors.text,
             fontSize: 24,
