@@ -200,35 +200,35 @@
         },
         {
           "type": "pattern",
-          "text": "Project 纸花园：用彩纸剪出 flower、tree、grass，贴在一张大纸上，再画上 sun 和 water。"
+          "text": "Project 纸花园：先做一些卡片，写上 sun、water、apple tree，再摆成一座纸花园。"
         },
         {
           "type": "pattern",
-          "text": "做完后介绍给大家：This is my paper garden. I plant flowers. We can water the flowers."
+          "text": "做完后分享给大家：This is my garden. The apple trees need air, water and sun. We can help them."
         },
         {
           "type": "pattern",
-          "text": "Self-check 自我检查：我会说 Plants need air, water and sun. 吗？我会问 Do you like ___? 吗？我会说 We can water the flowers. 吗？都会了就给自己画颗星。"
+          "text": "Self-check 自我检查：对着几条 I can…（问水果并说自己喜欢的、说植物怎么长、说我们怎样帮植物），选一个小怪物表情给自己评一评：还要帮忙 / 基本会了 / 我会了。"
         },
         {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
-            "prompt": "做纸花园时，哪个词不是图上要贴的植物？",
+            "prompt": "做纸花园的卡片上可以写哪个词？",
             "options": [
-              "flower",
-              "tree",
-              "water"
+              "sun",
+              "dog",
+              "cat"
             ],
-            "answer": 2,
+            "answer": 0,
             "replayScreen": 1
           }
         }
       ],
       "keyPoints": [
-        "纸花园：剪花、树、草贴一贴。",
-        "介绍：This is my paper garden.",
-        "Self-check：会的就画星。"
+        "纸花园：先做 sun、water 卡片再摆花园。",
+        "分享：This is my garden.",
+        "Self-check：选小怪物表情评一评。"
       ]
     }
   ]

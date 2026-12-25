@@ -207,14 +207,14 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「难」。起始词语「难得」，哪些词语可以接上？"
+        "text": "接龙字是「难」。起始词语「难度」，哪些词语可以接上？"
       },
       "options": [
         {
           "text": "学期"
         },
         {
-          "text": "难度"
+          "text": "难得"
         },
         {
           "text": "努力"
@@ -236,7 +236,7 @@
         "lesson": 24,
         "chain": {
           "rule": "same-key",
-          "startWord": "难得",
+          "startWord": "难度",
           "startKey": "难",
           "keys": [
             "学",
@@ -249,7 +249,7 @@
         "hint": "看看哪些词语里也有「难」字。"
       },
       "explanation": {
-        "text": "「难度」都含有「难」字，可以接在「难得」后面。"
+        "text": "「难得」都含有「难」字，可以接在「难度」后面。"
       },
       "source": {
         "origin": "original",

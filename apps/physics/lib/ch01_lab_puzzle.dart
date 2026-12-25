@@ -164,6 +164,10 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
       final next = tierAfterMisses(_tier, misses);
       final lowered = next != _tier;
       _tier = next;
+      if (lowered) {
+        _slope = 0;
+        _start = 0;
+      }
       _tip =
           d.text(low ? 'tipLow' : 'tipHigh') +
           (lowered ? d.text('tipLowered') : '');
@@ -219,6 +223,8 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
                     _solved = false;
                     _misses = 0;
                     _tip = null;
+                    _slope = 0;
+                    _start = 0;
                   }),
                 ),
             ],

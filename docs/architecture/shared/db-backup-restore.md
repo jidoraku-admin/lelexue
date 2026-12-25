@@ -12,13 +12,14 @@
 
 ## 每日备份（ECS 上 cron，由上线日人工配置）
 ```
-BACKUP_DBS=identity,data_platform scripts/ops/backup_db.sh backup --run
+BACKUP_ENC_PASSPHRASE=<口令，只放服务器环境变量> BACKUP_DBS=identity,data_platform scripts/ops/backup_db.sh backup --run
 ```
+备份文件上传前用 openssl AES-256（PBKDF2）加密，文件名以 `.sql.gz.enc` 结尾；未设 `BACKUP_ENC_PASSPHRASE` 时真跑直接报错。`--no-encrypt` 仅供本地演练，同时强制不上传。加密口令与备份分开保管，丢失则备份无法恢复。
 首次加 `--set-lifecycle`，写入「前缀 `db-backup/` 下 30 天过期」规则；保留期由 OSS 执行，脚本不删对象。
 
 ## 恢复步骤
 1. 在 RDS 新建空库（utf8mb4）。
-2. `BACKUP_DBS=identity scripts/ops/backup_db.sh restore --from-oss db-backup/identity-<时间>.sql.gz`（先看干跑输出），确认后加 `--run`。
+2. `BACKUP_DBS=identity scripts/ops/backup_db.sh restore --from-oss db-backup/identity-<时间>.sql.gz`（先看干跑输出），确认后加 `--run`。`.enc` 文件需同一 `BACKUP_ENC_PASSPHRASE`，脚本自动解密。
 3. 目标库非空时脚本拒绝恢复，避免覆盖线上数据。
 4. 恢复后核对各表行数（`SELECT COUNT(*)`）与服务健康检查。
 

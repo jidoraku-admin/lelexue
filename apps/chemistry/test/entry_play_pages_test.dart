@@ -73,7 +73,7 @@ void main() {
     }
   });
   // C-IN-74：u01.l2 现象选择已换成实验台与仪器配对，入口可点进去。
-  testWidgets('u01.l2 课内有实验台与仪器配对入口且实验台可进入', (tester) async {
+  testWidgets('u01.l2 课内有实验台与仪器归位入口且实验台可进入', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: buildSubjectEntry(
@@ -88,8 +88,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     await findInEntry(tester, find.byKey(const Key('chem-lesson-u01.l2')));
-    await findInEntry(tester, find.textContaining('仪器配对'));
-    expect(find.textContaining('仪器配对'), findsWidgets);
+    await findInEntry(tester, find.textContaining('仪器归位'));
+    expect(find.textContaining('仪器归位'), findsWidgets);
     await findInEntry(tester, find.textContaining('实验台 给试管里的液体加热'));
     await tester.tap(find.textContaining('实验台 给试管里的液体加热').first);
     await tester.pumpAndSettle();

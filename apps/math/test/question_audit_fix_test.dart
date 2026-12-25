@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_math/tools/tool_pages.dart';
 
 const _dir = 'assets/pep/g3a/';
 
@@ -154,6 +155,35 @@ void main() {
     );
   });
 
+  test('N1/N2 展开图不再有课本没有的 2-3-1、2-2-2', () {
+    final json = jsonDecode(
+      File('$_dir/data/math-g3-unit01-net-items.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final items = (json['items'] as List).cast<Map<String, dynamic>>();
+    expect(items.length, 9);
+    expect(items.any((i) => (i['id'] as String).endsWith('.n005')), isFalse);
+    final n4 = _item('math-g3-unit01-net-items.json', 'n004');
+    expect(n4['foldable'], false);
+    expect(n4['prompt'], isNot(contains('2-3-1')));
+    expect(
+      _all('data/math-g3-unit01-net-items.json'),
+      isNot(contains('2-2-2')),
+    );
+  });
+
+  test('X2 刻度尺工具不出现小数，只写「a 厘米 b 毫米」', () {
+    expect(rulerCmText(35), '3 厘米 5 毫米');
+    expect(rulerCmText(40), '4 厘米');
+    expect(rulerCmText(7), '7 毫米');
+    expect(rulerDmText(35), '3 厘米');
+    expect(rulerDmText(135), '1 分米 3 厘米');
+    expect(rulerDmText(100), '1 分米');
+    for (var mm = 0; mm <= 100; mm++) {
+      expect(rulerCmText(mm), isNot(contains('.')));
+      expect(rulerDmText(mm), isNot(contains('.')));
+    }
+  });
+
   test('X4 unit02 凑数框选不再有一二年级的凑十/凑一百/凑一千', () {
     final j = jsonDecode(
       File('$_dir/data/math-g3-unit02-sum-pick-items.json').readAsStringSync(),
@@ -163,5 +193,12 @@ void main() {
     for (var n = 1; n <= 5; n++) {
       expect(ids, isNot(contains('math.g3.v1.u02.sp00$n')));
     }
+  });
+
+  test('R5 近重复题已换情境：u01.a034、u02.a055', () {
+    final a34 = _item('math-g3-unit01-apply-items.json', 'a034');
+    expect(a34['stem']['text'], isNot(contains('面全是正方形')));
+    final a55 = _item('math-g3-unit02-apply-items.json', 'a055');
+    expect(a55['stem']['text'], isNot(contains('24 ÷ 4 + 2')));
   });
 }

@@ -9,6 +9,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../data/english_assets.dart';
 import '../data/english_edition.dart';
+import 'explain_screens.dart';
 
 /// 英语讲解清单位置（EN-T-322）。
 String explainManifestAsset() =>
@@ -24,7 +25,49 @@ String? explainLessonId(String unitCode, int lessonNumber) {
   return 'u${m.group(1)}-${String.fromCharCode(0x60 + lessonNumber)}';
 }
 
-/// 读讲解清单取一课；读不到、解析失败或没有这一课都返回 null（直接进分屏学习）。
+/// 成片清单位置（EN-T-412）；内容与 docs/data/english-film-manifest.json 一致（测试核对）。
+String filmManifestAsset() =>
+    '${englishEditionBase('assets/data')}/film_manifest.json';
+
+/// 按成片清单改写一课的讲解片（EN-T-412）：
+/// 「已定稿」→ 用清单里的文件名（带版本）生成可播片；「待片」→ 不带片，走文字兜底。
+/// 换版本只改清单数据，不改代码。清单没有这一课时原样返回。
+ExplainLesson applyFilmManifest(ExplainLesson lesson, Object? filmManifest) {
+  if (filmManifest is! Map) return lesson;
+  for (final e in (filmManifest['lessons'] as List? ?? const [])) {
+    if (e is! Map || e['lessonId'] != lesson.lessonId) continue;
+    final f = e['explain'];
+    final file = f is Map ? f['fileName'] as String? : null;
+    final ok =
+        f is Map && f['status'] == '已定稿' && file != null && file.isNotEmpty;
+    final base = lesson.clips.isNotEmpty ? lesson.clips.first : null;
+    return ExplainLesson(
+      lessonId: lesson.lessonId,
+      title: lesson.title,
+      script: lesson.script,
+      demo: lesson.demo,
+      clips: !ok
+          ? const []
+          : [
+              ExplainClip(
+                id: '${lesson.lessonId}-v${f['version']}',
+                lessonId: lesson.lessonId,
+                scriptPath: base?.scriptPath ?? '',
+                videoPath: file,
+                duration: base?.duration ?? Duration.zero,
+                reviewedBy: '成片清单（已定稿）',
+                reviewedAt: DateTime.tryParse(
+                  (filmManifest['updated'] as String?) ?? '',
+                ),
+                captions: base?.captions ?? const [],
+              ),
+            ],
+    );
+  }
+  return lesson;
+}
+
+/// 读讲解清单取一课，再按成片清单改写；读不到、解析失败或没有这一课都返回 null（直接进分屏学习）。
 Future<ExplainLesson?> loadExplainLesson(
   String unitCode,
   int lessonNumber,
@@ -35,7 +78,16 @@ Future<ExplainLesson?> loadExplainLesson(
     final raw = jsonDecode(
       await englishBundle.loadString(explainManifestAsset()),
     );
-    return ExplainManifest.tryFromJson(raw)?.lesson(id);
+    final lesson = ExplainManifest.tryFromJson(raw)?.lesson(id);
+    if (lesson == null) return null;
+    try {
+      return applyFilmManifest(
+        lesson,
+        jsonDecode(await englishBundle.loadString(filmManifestAsset())),
+      );
+    } catch (_) {
+      return lesson;
+    }
   } catch (_) {
     return null;
   }
@@ -63,13 +115,45 @@ class ExplainPage extends StatelessWidget {
         maxWidth: 960,
         child: Padding(
           padding: EdgeInsets.all(wide ? 32 : 16),
-          child: ExplainPlayer(
-            key: const Key('english-explain'),
-            lesson: lesson,
-            backendFactory: backendFactory ?? _defaultBackend,
-            onDone: () => Navigator.of(context).pop(true),
-          ),
+          child: lesson.playableClip == null
+              ? _screens(context)
+              : ExplainPlayer(
+                  key: const Key('english-explain'),
+                  lesson: lesson,
+                  backendFactory: backendFactory ?? _defaultBackend,
+                  onDone: () => Navigator.of(context).pop(true),
+                ),
         ),
+      ),
+    );
+  }
+
+  /// 缺片时的分屏讲解（EN-T-451）：每屏配图＋喇叭，演示可点，最后「学会了」。
+  Widget _screens(BuildContext context) {
+    final demo = lesson.demo;
+    return SingleChildScrollView(
+      key: const Key('english-explain'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            lesson.title,
+            style: TextStyle(
+              fontFamily: LxTheme.fontFamily,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: LxColors.text,
+            ),
+          ),
+          const SizedBox(height: 8),
+          EnglishExplainScreens(lesson: lesson),
+          if (demo != null) ExplainDemoView(spec: demo),
+          const SizedBox(height: 12),
+          LxButton.primary(
+            label: '学会了',
+            onPressed: () => Navigator.of(context).pop(true),
+          ),
+        ],
       ),
     );
   }

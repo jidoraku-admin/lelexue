@@ -32,10 +32,42 @@ void main() {
     expect(opts[(m['answer'] as Map)['index'] as int], "It's green.");
   });
 
+  test('U4 纸花园 Project / Self-check（ch018–ch021）按 p47 改写，不再画星', () {
+    final bank = File('assets/data/pep/question_bank/unit4_choose.json')
+        .readAsStringSync();
+    final learn = File('assets/learn/pep/unit4.json').readAsStringSync();
+    for (final s in [bank, learn]) {
+      expect(s, isNot(contains('paper garden')));
+      expect(s, isNot(contains('画星')));
+      expect(s, isNot(contains('画颗星')));
+    }
+    final m = q('unit4', 'english.g3.pep.u04.ch018');
+    final opts = (m['options'] as List).map((o) => (o as Map)['text']).toList();
+    expect(opts[(m['answer'] as Map)['index'] as int], contains('sun'));
+    final k = q('unit4', 'english.g3.pep.u04.ch021');
+    final ko = (k['options'] as List).map((o) => (o as Map)['text']).toList();
+    expect(ko[(k['answer'] as Map)['index'] as int], contains('植物'));
+  });
+
   test('学页 u4-c、u5-c 不再把问答说成 chant', () {
     final u4 = File('assets/learn/pep/unit4.json').readAsStringSync();
     final u5 = File('assets/learn/pep/unit5.json').readAsStringSync();
     expect(u4, isNot(contains('chant 里反复问答水果')));
     expect(u5, isNot(contains('chant 里一边指颜色')));
+  });
+
+  test('U1–U3 Self-check（T2）不再画星，改小怪物表情自评', () {
+    for (final u in ['1', '2', '3']) {
+      final learn = File('assets/learn/pep/unit$u.json').readAsStringSync();
+      expect(learn, isNot(contains('画星')));
+      expect(learn, isNot(contains('画颗星')));
+      expect(learn, contains('小怪物表情'));
+    }
+    for (final u in ['unit1', 'unit3']) {
+      final bank = File('assets/data/pep/question_bank/${u}_choose.json')
+          .readAsStringSync();
+      expect(bank, isNot(contains('画星')));
+      expect(bank, contains('小怪物表情'));
+    }
   });
 }

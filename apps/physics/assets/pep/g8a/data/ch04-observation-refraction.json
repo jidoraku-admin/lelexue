@@ -120,12 +120,6 @@
           "label": "折射光线（玻璃中）",
           "x": 10,
           "y": 84
-        },
-        {
-          "id": "apparent",
-          "label": "眼睛看到的方向",
-          "x": 160,
-          "y": 84
         }
       ],
       "parts": [
@@ -157,11 +151,6 @@
           "kind": "refracted",
           "bend": "straight",
           "label": "光线沿直线穿过"
-        },
-        {
-          "id": "p-apparent",
-          "kind": "apparent",
-          "label": "折射光线的反向延长线"
         }
       ]
     }
@@ -169,7 +158,7 @@
   "texts": {
     "loadFailed": "关卡数据读取失败，请稍后再试。",
     "settle": "{title} · 结算",
-    "result": "预测答对 {predOk} / {predTotal}，光路完成 {built} / {buildTotal}，获得 {stars}★",
+    "result": "预测答对 {predOk} / {predTotal}，光路完成 {built} / {buildTotal}",
     "predictTitle": "{title} · 先预测 {n}/{total}",
     "predictRight": "预测正确。光从空气斜射入水或玻璃中，折射角小于入射角，向法线偏折。",
     "predictWrong": "预测与规律不一致。光从{from}进入{to}，向法线偏折。",
@@ -181,6 +170,8 @@
     "toSettle": "结算",
     "bendToward": "向法线偏折",
     "bendAway": "远离法线偏折",
-    "bendStraight": "不偏折"
+    "bendStraight": "不偏折",
+    "buildWrong": "这几处还没拼对：{slots}。换一换再检查，不扣分。",
+    "buildWrongGeneric": "还没拼对，换一换再检查，不扣分。"
   }
 }
