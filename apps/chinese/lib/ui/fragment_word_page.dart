@@ -118,6 +118,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
               ),
           ],
           onReplay: _again,
+          onNext: () => Navigator.of(context).maybePop(),
           onBackToLesson: () => Navigator.of(context).maybePop(),
         ),
       );

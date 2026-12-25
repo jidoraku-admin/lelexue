@@ -210,8 +210,10 @@ class _WordTilePageState extends State<WordTilePage> {
                 firstTryCorrect: _s.firstTryCorrect,
                 total: _s.total,
                 learned: _learnedItems(),
-                nextLabel: '下一组',
-                onNext: _lastGroup ? null : _next,
+                nextLabel: _lastGroup ? '下一步' : '下一组',
+                onNext: _lastGroup
+                    ? () => Navigator.of(context).maybePop()
+                    : _next,
                 onReplay: _lastGroup ? _again : null,
                 onBackToLesson: () => Navigator.of(context).maybePop(),
               ),
