@@ -40,7 +40,7 @@
         },
         {
           "type": "pattern",
-          "text": "去朋友家，先说 Good morning. 朋友请你进门说 Come in. 夸小狗说 I like your dog. 听口令做动作：Run! 跑，Sleep! 睡，Sing! 唱，Hop! 单脚跳，Swim! 游。"
+          "text": "去朋友家，先说 Good morning. 朋友请你进门说 Come in. 夸小狗说 I like your dog. 听口令做动作：Run! 跑，Sleep! 睡，Sing! 唱，Hop! 蹦跳，Swim! 游。"
         },
         {
           "type": "check",
@@ -203,7 +203,7 @@
         },
         {
           "type": "pattern",
-          "text": "Self-check 自我检查：我会问 What's this? 吗？我会说 It's a ___. 吗？我会说 Do you have a pet? 吗？都会了就给自己画颗星。"
+          "text": "Self-check 自我检查：我会问 What's this? 吗？我会说 It's a ___. 吗？我会说 Do you have a pet? 吗？然后对着四条 I can…，选一个小怪物表情评一评：还要帮忙 / 基本会了 / 我会了。"
         },
         {
           "type": "check",
@@ -223,7 +223,7 @@
       "keyPoints": [
         "图画书：一页一只动物，写一句话。",
         "问 What's this? 答 It's a ___.",
-        "Self-check：会的就画星。"
+        "Self-check：选小怪物表情评一评自己。"
       ]
     }
   ]

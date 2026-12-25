@@ -214,6 +214,8 @@ void main() {
       await tester.pump();
       expect(got.single.correct, isFalse);
       expect(find.byKey(const ValueKey('wt-wrong')), findsOneWidget);
+      // 批次4：答错点出所选的词。
+      expect(find.textContaining('「高兴」放在这里读不通'), findsOneWidget);
     });
 
     testWidgets('全部完成后说「你用对了 N 个词」', (tester) async {

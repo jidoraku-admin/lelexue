@@ -56,5 +56,7 @@ class SubjectLearned {
 /// 各科实现本接口注入；读取失败的科由调用方略过，不影响其他科。
 abstract class LearnedOverviewProvider {
   SubjectCode get subject;
-  Future<SubjectLearned> load();
+
+  /// [studentId] 为空读当前登录孩子本机进度；家长查看名下学生时传学生编号（只读，不含个人信息）。
+  Future<SubjectLearned> load({String? studentId});
 }

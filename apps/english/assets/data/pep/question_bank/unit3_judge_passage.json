@@ -266,14 +266,14 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Teacher: Hop! Swim! Sleep!\nMike 听到的第二个口令是什么意思？"
+    "text": "Miss White: Hop! Swim! Sleep!\nMike 听到的第二个口令是什么意思？"
    },
    "options": [
     {
      "text": "游"
     },
     {
-     "text": "单脚跳"
+     "text": "蹦跳"
     },
     {
      "text": "睡"
@@ -287,7 +287,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "口令依次是 Hop（单脚跳）、Swim（游）、Sleep（睡）。"
+    "text": "口令依次是 Hop（蹦跳）、Swim（游）、Sleep（睡）。"
    },
    "source": {
     "origin": "original",

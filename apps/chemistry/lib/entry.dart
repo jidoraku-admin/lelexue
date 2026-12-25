@@ -64,6 +64,7 @@ import 'slices/e2_h2o2_oxygen/e2_page.dart';
 import 'slices/e3_oxygen_test/e3_page.dart';
 import 'slices/e4_charcoal_iron/e4_page.dart';
 import 'slices/experiment/prediction_page.dart';
+import 'slices/experiment/fix_setup_page.dart';
 import 'slices/experiment/spot_error_page.dart';
 import 'slices/experiment/variable_dial_page.dart';
 import 'slices/particle/particle_bench_page.dart';
@@ -479,6 +480,17 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               final qs = await loadBasketQuestions(chemistryBundle);
               final q = qs.where((x) => x.id == def.page).firstOrNull;
               if (!mounted || q == null) return;
+              if (def.introTitle.isNotEmpty) {
+                // 仪器归位：先看仪器用途动画，再动手把仪器按用途放好（取代原仪器配对）。
+                await _open(
+                  () => IntroGate(
+                    title: def.introTitle,
+                    intro: const InstrumentUseAnimation(),
+                    next: BasketPage(scoring: _scoring, question: q),
+                  ),
+                );
+                return;
+              }
               await _open(() => BasketPage(scoring: _scoring, question: q));
             },
           ),
@@ -828,7 +840,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             LessonDoneFlags(
               hasLearn: _learnLib[l.id] != null,
               learned: _learn.isLearned(l.id),
-              practiced: lessonStars(
+              practiced:
+                  lessonStars(
                     l,
                     questions.sets.values.expand((x) => x),
                     _scoring,
@@ -923,7 +936,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   /// 第四～七单元（C-IN-111～113）：某一星级的三选一，其知识点在该星级都已有操作式玩法
   /// （倒水分类、碎片拼词、三合一）时不再出三选一入口，题目仍留在题库里。
   bool _coveredByPlay(int unit, List<Question> qs, int level) {
-    if (unit < 4 || qs.isEmpty) return false;
+    if (qs.isEmpty) return false;
     return qs.every((q) {
       final kp = q.knowledgePointId;
       return _pours.any((p) => p.knowledgePointId == kp && p.level == level) ||
@@ -1010,7 +1023,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         for (final p in lesson.points) chemistryCatalog.fullId(p),
     };
     bool level1Covered(List<Question> qs) =>
-        qs.isNotEmpty && qs.every((q) => opsCovered.contains(q.knowledgePointId));
+        qs.isNotEmpty &&
+        qs.every((q) => opsCovered.contains(q.knowledgePointId));
 
     // 清单驱动的选择题题组（0024）：只取本课知识点的题，按 1★ → 2★ → 3★ 排列并依序开放。
     for (final level in [1, 2, 3]) {
@@ -1152,8 +1166,12 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       for (final e in play.spots.where((e) => inLesson(e.id))) {
         buttons.add(
           _button(
-            experimentLabel('查错：${e.title ?? '找出装置里的错误'}'),
-            () => SpotErrorPage(experiment: e),
+            experimentLabel(
+              '${e.fix != null ? '动手改' : '查错'}：${e.title ?? '找出装置里的错误'}',
+            ),
+            () => e.fix != null
+                ? FixSetupPage(experiment: e)
+                : SpotErrorPage(experiment: e),
             key: Key('chem-lesson-${lesson.id}-spot-${e.id}'),
           ),
         );

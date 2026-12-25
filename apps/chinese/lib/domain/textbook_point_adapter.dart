@@ -23,13 +23,17 @@ SentenceFillConfig? buildTextbookPointFillConfig(
   TextbookPointGroup group,
   AnswerReporter onAnswer,
 ) {
+  if (group.template != 'sentence-fill') return null;
   final questions = <SentenceFillQuestion>[];
   for (final i in group.items) {
     final answer = i.answer;
-    if (answer == null || i.options.length < 2 || !i.question.contains('___')) {
+    if (answer == null || i.options.length < 2 || !i.options.contains(answer)) {
       continue;
     }
-    final sentence = i.question.replaceAll(RegExp('_{3,}'), '___');
+    // 题干里有空缺标记的是句中选词；没有的（如判断近义词能否互换）末尾补一个答案位，同样复用本页面。
+    final sentence = i.question.contains('___')
+        ? i.question.replaceAll(RegExp('_{3,}'), '___')
+        : '${i.question}  ___';
     final options = shuffledById(i.id, [
       for (var k = 0; k < i.options.length; k++)
         GameItem(id: '${i.id}-$k', prompt: i.options[k]),
@@ -53,9 +57,12 @@ String pointMatchLabel(TextbookPointGroup g) {
     for (final i in g.items.take(1))
       for (final p in i.pairs.take(3)) p.$1,
   ].join('');
-  final tail = chars.isEmpty ? '' : ' $chars';
-  // 区分信息放最前，按钮被截断时各项仍不同。
-  return '${g.page}$tail 连线：${g.point}';
+  // 字与拼音、字与词连线：前面放字，按钮被截断时各项仍不同，也不会被「第N课生字」挤掉。
+  if (chars.isNotEmpty) {
+    final kind = isWordLinkGroup(g) ? '字与词连线' : '字与拼音连线';
+    return '连线 $chars · $kind';
+  }
+  return '${g.page} 连线：${g.point}';
 }
 
 /// 字音类的组（template 为 pinyin-match），可按单元筛选。

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'support/p2_measure.dart';
 import 'package:lelexue_physics/core/speed_answer.dart';
 import 'package:lelexue_physics/p2_speed_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,10 +21,7 @@ Future<void> _open(WidgetTester tester) async {
 }
 
 Future<void> _submit(WidgetTester tester, String text) async {
-  await tester.ensureVisible(find.byKey(const Key('p2-measure-dist')));
-  await tester.tap(find.byKey(const Key('p2-measure-dist')));
-  await tester.ensureVisible(find.byKey(const Key('p2-measure-time')));
-  await tester.tap(find.byKey(const Key('p2-measure-time')));
+  await measureP2(tester);
   await tester.pump();
   await tester.enterText(find.byKey(const Key('p2-answer')), text);
   await tester.tap(find.text('确认'));
@@ -37,14 +35,15 @@ void main() {
     await tester.tap(find.text('确认'), warnIfMissed: false);
     await tester.pump();
     expect(find.textContaining('回答正确'), findsNothing);
+    // 标记没对准终点线：不给记下路程。
     await tester.ensureVisible(find.byKey(const Key('p2-measure-dist')));
     await tester.tap(find.byKey(const Key('p2-measure-dist')));
     await tester.pump();
+    expect(find.textContaining('还没到终点线'), findsOneWidget);
+    expect(find.textContaining('路程 s ='), findsNothing);
+    await measureP2(tester);
     expect(find.textContaining('路程 s ='), findsOneWidget);
-    await tester.ensureVisible(find.byKey(const Key('p2-measure-time')));
-    await tester.tap(find.byKey(const Key('p2-measure-time')));
-    await tester.pump();
-    expect(find.textContaining('时间 t ='), findsOneWidget);
+    expect(find.byKey(const Key('p2-time-chip')), findsOneWidget);
     await tester.tap(find.text('确认'));
     await tester.pump();
     expect(find.textContaining('回答正确'), findsOneWidget);
