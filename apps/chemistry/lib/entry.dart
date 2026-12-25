@@ -1104,7 +1104,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       for (final e in play.spots.where((e) => inLesson(e.id))) {
         buttons.add(
           _button(
-            experimentLabel('查错：${e.id}'),
+            experimentLabel('查错：${e.title ?? '找出装置里的错误'}'),
             () => SpotErrorPage(experiment: e),
             key: Key('chem-lesson-${lesson.id}-spot-${e.id}'),
           ),
