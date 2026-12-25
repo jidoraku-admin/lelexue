@@ -154,18 +154,16 @@ void main() {
     expect(applyFilmManifest(scripts, 'bad'), same(scripts));
   });
 
-  // 待片课：学页第一屏出文字讲解兜底，不出播放入口。
-  // 12-26 起第三章四课仍待片（物态变化讲解片压到 8 MB 会糊，未接），其余已定稿。
+  // 没有片的课（讲解稿不套清单，即待片时的样子）：学页第一屏出文字讲解兜底，不出播放入口。
+  // 12-26 起清单 22 课都已定稿，这里直接用不套清单的讲解数据。
   final texts = parseLearnTexts(
     File('assets/pep/g8a/learn/ui.json').readAsStringSync(),
   );
   for (final key in ['ch03-l1', 'ch03-l3', 'ch03-l4']) {
-    testWidgets('$key 待片显示文字兜底', (t) async {
+    testWidgets('$key 无片显示文字兜底', (t) async {
       t.view.physicalSize = const Size(390, 900);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
-      final entry = lessons.firstWhere((e) => e['lessonId'] == key);
-      expect((entry['explain'] as Map)['status'], '待片');
       await t.pumpWidget(
         MaterialApp(
           home: LearnLessonPage(

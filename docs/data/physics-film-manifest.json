@@ -1,7 +1,7 @@
 {
  "subject": "physics",
  "grade": "g8a",
- "note": "PH-IN-89 成片清单：逐课登记讲解片与单元故事片。status 只有「已定稿」「待片」；待片不得写成已有。已定稿条目必须填 workId、version（整数）、file（文件名带 _v<version> 或哈希）、subtitleFile。换版本只改本文件，不改代码。2026-12-26 接入定稿成片（定稿总表 2026-12-26）：讲解片按单元一部，挂到该单元各课，startSec/endSec 为本课对应的那几段（决定 0095，按分段数据算出）；不属于某一课的整部片登记在 unitFilms。文件放在 films/<学科缩写>/，文件名带哈希与版本，旁边是同名 WebVTT 字幕（与画面字幕逐句一致，播放器默认不显示）。第三章「物态变化」讲解片（640 秒）压到 8 MB 上限会糊，未接，ch03 四课仍为待片，待总监定上限或拆片。",
+ "note": "PH-IN-89 成片清单：逐课登记讲解片与单元故事片。status 只有「已定稿」「待片」；待片不得写成已有。已定稿条目必须填 workId、version（整数）、file（文件名带 _v<version> 或哈希）、subtitleFile。换版本只改本文件，不改代码。2026-12-26 接入定稿成片（定稿总表 2026-12-26）：讲解片按单元一部，挂到该单元各课，startSec/endSec 为本课对应的那几段（决定 0095，按分段数据算出）；不属于某一课的整部片登记在 unitFilms。文件放在 films/<学科缩写>/，文件名带哈希与版本，旁边是同名 WebVTT 字幕（与画面字幕逐句一致，播放器默认不显示）。第三章「物态变化」讲解片（640 秒）按通常做法压到 8 MB 会糊，改为每秒 12 帧重压后小字清楚，已接。",
  "updated": "2026-12-26",
  "units": [
   {
@@ -154,44 +154,52 @@
    "lessonId": "ch03-l1",
    "topic": "温度计原理与摄氏温度",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch03-l1.clip",
+    "version": 7,
+    "file": "ph/ph-ch3-clip-01-381f900e-v7.mp4",
+    "subtitleFile": "ph/ph-ch3-clip-01-381f900e-v7.vtt",
+    "startSec": 0,
+    "endSec": 184.12
    }
   },
   {
    "lessonId": "ch03-l2",
    "topic": "晶体与非晶体、熔点",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch03-l2.clip",
+    "version": 7,
+    "file": "ph/ph-ch3-clip-01-381f900e-v7.mp4",
+    "subtitleFile": "ph/ph-ch3-clip-01-381f900e-v7.vtt",
+    "startSec": 184.12,
+    "endSec": 317.27
    }
   },
   {
    "lessonId": "ch03-l3",
    "topic": "沸腾与液化",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch03-l3.clip",
+    "version": 7,
+    "file": "ph/ph-ch3-clip-01-381f900e-v7.mp4",
+    "subtitleFile": "ph/ph-ch3-clip-01-381f900e-v7.vtt",
+    "startSec": 317.27,
+    "endSec": 516.77
    }
   },
   {
    "lessonId": "ch03-l4",
    "topic": "升华凝华与三态循环",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch03-l4.clip",
+    "version": 7,
+    "file": "ph/ph-ch3-clip-01-381f900e-v7.mp4",
+    "subtitleFile": "ph/ph-ch3-clip-01-381f900e-v7.vtt",
+    "startSec": 516.77,
+    "endSec": 640.5
    }
   },
   {
