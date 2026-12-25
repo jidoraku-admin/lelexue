@@ -128,7 +128,6 @@ class _MatchGamePageState extends State<MatchGamePage> {
                     explanation: '$en = ${_zhById[en] ?? ''}',
                   ),
               ],
-              replayLabel: '再来一局',
               onReplay: () => _restart(unit),
               onBack: () => Navigator.of(context).maybePop(),
             );

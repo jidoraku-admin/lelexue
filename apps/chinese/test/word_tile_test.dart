@@ -11,6 +11,7 @@ import 'package:lelexue_chinese/domain/word_tile_session.dart';
 import 'package:lelexue_chinese/ui/word_tile_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart' show SettlementPanel;
 
 import 'volume_paths.dart';
 
@@ -232,6 +233,30 @@ void main() {
       await tester.pump();
       expect(find.text('你用对了 1 个词'), findsOneWidget);
       expect(done, isTrue);
+    });
+
+    testWidgets('CH-139：词卡拖拼共通结算页 golden，按钮可点', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(480, 900));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: WordTilePage(
+            items: _synthetic().take(1).toList(),
+            onAnswer: (_) {},
+            onComplete: () {},
+          ),
+        ),
+      );
+      await tester.tap(find.byKey(const ValueKey('wt-word-飞快')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('wt-confirm')));
+      await tester.pump();
+      expect(find.byType(SettlementPanel), findsOneWidget);
+      expect(find.text('这一局学到了什么'), findsOneWidget);
+      await expectLater(
+        find.byType(SettlementPanel),
+        matchesGoldenFile('goldens/ch139_word_tile_settlement.png'),
+      );
     });
 
     testWidgets('CH-136 ①：分组，每组一结算，下一组继续，末组才算完成', (tester) async {

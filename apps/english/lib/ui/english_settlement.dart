@@ -12,7 +12,7 @@ class EnglishSettlement extends StatelessWidget {
     required this.learned,
     required this.onReplay,
     required this.onBack,
-    this.replayLabel = '再来一组',
+    this.replayLabel = '下一步',
   });
 
   final int firstTryCorrect;

@@ -81,7 +81,6 @@ class _ListenChoosePageState extends State<ListenChoosePage> {
                 explanation: q.explanation,
               ),
         ],
-        replayLabel: '再听一组',
         onReplay: () {
           _player.resetForNextQuestion();
           setState(() {
