@@ -77,6 +77,11 @@ void main() {
     expect(find.text('下一步'), findsOneWidget);
     expect(find.textContaining('一次答对 1 /'), findsOneWidget);
     expect(find.byKey(const Key('tm-card-h-name')), findsNothing);
+    // 决定 0094：三连消结算页 golden 图。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/triple_match_settlement.png'),
+    );
   });
 
   testWidgets('页面：再点已选的卡可放回', (t) async {
