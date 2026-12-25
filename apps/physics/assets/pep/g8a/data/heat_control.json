@@ -40,14 +40,15 @@
   "phaseFreezing": "正在凝固",
   "powerBigCool": "大冷",
   "powerSmallCool": "小冷",
-  "powerOffCool": "停止降温",
+  "powerOffCool": "停止",
   "hintStartCool": "点一个降温档开始给液体降温（放进冷水或冰箱）。这里的时间是实验时间，不限时，可随时暂停。",
   "goalPlateauCool": "目标：把液态的水一直降温，看曲线「走平」，然后回答它在不在放热。",
   "askCool": "曲线走平了，温度不再降低。这时它还在放热吗？",
   "askYesCool": "还在放热",
   "askNoCool": "不放热了",
   "askWrongCool": "再想想：水一直在被冷却，热量去哪了？再选一次。",
-  "askRightCool": "对：继续放热，但温度不变——热量放出，水凝固成冰。"
+  "askRightCool": "对：继续放热，但温度不变——热量放出，水凝固成冰。",
+  "goalCool": "给液态的水降温，看温度曲线怎么走：放了热，温度一定降低吗？"
  },
  "scenes": [
   {

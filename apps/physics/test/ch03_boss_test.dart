@@ -61,7 +61,7 @@ void main() {
   test('计算题答案与算式一致', () {
     final ice = data.formal.firstWhere((q) => q.prompt.contains('冰水混合物'));
     expect(ice.options[ice.correctIndex], '0 ℃');
-    final rise = data.formal.firstWhere((q) => q.prompt.contains('共升高'));
-    expect(rise.options[rise.correctIndex], '${98 - 20} ℃');
+    final boil = data.formal.firstWhere((q) => q.prompt.contains('一直是 98 ℃'));
+    expect(boil.options[boil.correctIndex], '温度保持不变，仍需吸热');
   });
 }

@@ -872,7 +872,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "同学指着一个黄色的东西问 What colour is it?，你可以答？"
+    "text": "同学指着一只黄色的东西问 What colour is it?，你可以答？"
    },
    "options": [
     {
@@ -950,14 +950,14 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "Self-check 是做什么的？"
+    "text": "Self-check 里，对着四条 I can…，要怎么给自己评一评？"
    },
    "options": [
     {
-     "text": "比谁画得快"
+     "text": "选一个小怪物表情：还要帮忙 / 基本会了 / 我会了"
     },
     {
-     "text": "检查自己有没有学会本单元"
+     "text": "比谁画得快"
     },
     {
      "text": "给别人打分"
@@ -965,10 +965,10 @@
    ],
    "answer": {
     "kind": "choice",
-    "index": 1
+    "index": 0
    },
    "explanation": {
-    "text": "Self-check 是自己检查学会了没有：对着四条 I can…，选一个小怪物表情给自己评一评（还要帮忙 / 基本会了 / 我会了）。"
+    "text": "p59 的 Self-check：对着四条 I can…，选一个小怪物表情自评。"
    },
    "source": {
     "origin": "original",
