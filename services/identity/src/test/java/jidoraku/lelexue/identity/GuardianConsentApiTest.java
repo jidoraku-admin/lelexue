@@ -106,6 +106,26 @@ class GuardianConsentApiTest {
                 .andExpect(status().isNotFound());
     }
 
+    /** S-74-d：撤回后 consent-check 返回 403 consent_withdrawn；重新同意后恢复；无记录不拦；两事项互不影响。 */
+    @Test
+    void consentCheckRejectsAfterWithdrawal() throws Exception {
+        String check = "/api/identity/students/g-s1/consent-check";
+        mvc.perform(get(check).with(svc()).param("purpose", "personal-info")).andExpect(status().isOk());
+        mvc.perform(post(BASE).with(svc()).contentType(MediaType.APPLICATION_JSON)
+                .content(body("personal-info", true, PASSWORD))).andExpect(status().isCreated());
+        mvc.perform(get(check).with(svc()).param("purpose", "personal-info")).andExpect(status().isOk());
+        mvc.perform(post(BASE).with(svc()).contentType(MediaType.APPLICATION_JSON)
+                .content(body("personal-info", false, PASSWORD))).andExpect(status().isCreated());
+        mvc.perform(get(check).with(svc()).param("purpose", "personal-info"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.error").value("consent_withdrawn"));
+        mvc.perform(get(check).with(svc()).param("purpose", "push")).andExpect(status().isOk());
+        mvc.perform(post(BASE).with(svc()).contentType(MediaType.APPLICATION_JSON)
+                .content(body("personal-info", true, PASSWORD))).andExpect(status().isCreated());
+        mvc.perform(get(check).with(svc()).param("purpose", "personal-info")).andExpect(status().isOk());
+        mvc.perform(get(check).with(svc()).param("purpose", "bogus")).andExpect(status().isBadRequest());
+    }
+
     @Test
     void missingServiceKeyIsRejected() throws Exception {
         mvc.perform(get(BASE)).andExpect(status().is4xxClientError());

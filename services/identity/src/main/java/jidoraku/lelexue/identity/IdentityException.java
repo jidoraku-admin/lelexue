@@ -11,6 +11,8 @@ public class IdentityException extends RuntimeException {
     public static final String VERIFICATION_INSUFFICIENT = "verification_insufficient";
     public static final String RESET_RATE_LIMITED = "reset_rate_limited";
     public static final String PASSWORD_CHANGE_REQUIRED = "password_change_required";
+    /** 监护人已撤回该事项的同意（S-74-d）。 */
+    public static final String CONSENT_WITHDRAWN = "consent_withdrawn";
 
     private final String code;
 
