@@ -57,6 +57,8 @@ void main() {
   });
 
   testWidgets('E1 错一题：结算页显示乐乐、星级、下一步，且首次正确率少 1', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(500, 1600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(
       MaterialApp(
@@ -76,5 +78,10 @@ void main() {
     expect(find.byType(Mascot), findsWidgets);
     expect(find.byIcon(Icons.star_rounded), findsWidgets);
     expect(find.text('回到课程'), findsOneWidget);
+    // 决定 0094 补充：E1 错一题的结算页 golden 图（乐乐、星级随首次正确率、回到课程）。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/e1_first_try_settlement.png'),
+    );
   });
 }
