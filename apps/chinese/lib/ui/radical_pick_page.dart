@@ -44,7 +44,7 @@ class RadicalPickPage extends StatefulWidget {
 }
 
 class _RadicalPickPageState extends State<RadicalPickPage> {
-  static const _hintIdle = '看上面的偏旁或拼音，点选对的字';
+  static const _hintIdle = '看上面的提示，点选对的字';
 
   late RadicalPickSession _session = _newSession();
   final _streak = Streak();
@@ -116,7 +116,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
     }
     return LessonScaffold(
       subject: 'chinese',
-      title: '字义与词义 · 选字',
+      title: '字音字形辨认',
       report: chineseReportButton(
         targetId: 'radical_pick',
         kind: FeedbackTargetKind.game,
