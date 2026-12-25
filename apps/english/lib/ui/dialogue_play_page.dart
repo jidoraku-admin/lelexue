@@ -9,6 +9,8 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/dialogue_play_adapter.dart';
 import '../domain/dialogue_play_round.dart';
+
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
 /// 对话摆演（R5）：扮演场景里的角色，选回应演完一段；选错场景给出另一种结果，可重选不扣分。
@@ -129,18 +131,17 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('dialogue-play-result'),
-              // 结算页成就条不换行，长句截短，390 宽不溢出。
-              learnedNames: [
-                for (final t in r.learned)
-                  t.length > 16 ? '${t.substring(0, 15)}…' : t,
-              ],
-              primaryLabel: '再演一组',
-              onPrimary: () => setState(() => _start(_data!)),
-              onGrowth: close,
-            ),
+          return EnglishSettlement(
+            key: const ValueKey('dialogue-play-result'),
+            firstTryCorrect: (r.total - r.totalWrong).clamp(0, r.total),
+            total: r.total,
+            learned: [
+              for (final t in r.learned)
+                SettlementLearnedItem(title: t, explanation: t),
+            ],
+            replayLabel: '再演一组',
+            onReplay: () => setState(() => _start(_data!)),
+            onBack: close,
           );
         }
         final step = r.step;
