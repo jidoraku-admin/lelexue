@@ -51,7 +51,8 @@
     "kind": "text",
     "accepted": [
      "I'm Wu Binbin.",
-     "I'm Wu Binbin"
+     "I'm Wu Binbin",
+     "I am Wu Binbin"
     ]
    },
    "explanation": {
@@ -81,11 +82,12 @@
    "answer": {
     "kind": "text",
     "accepted": [
-     "Nice to meet you too."
+     "Nice to meet you too.",
+     "Nice to meet you, too."
     ]
    },
    "explanation": {
-    "text": "回应用 Nice to meet you too.，too 放在最后，前面不加逗号。"
+    "text": "回应用 Nice to meet you too.，too 放在最后（逗号可有可无）。"
    },
    "source": {
     "origin": "original",
@@ -145,7 +147,8 @@
      "It's OK.",
      "It's OK",
      "It's ok.",
-     "It's ok"
+     "It's ok",
+     "It is OK"
     ]
    },
    "explanation": {
