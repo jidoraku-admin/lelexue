@@ -59,6 +59,13 @@ void main() {
       expectSettlement(t, 'st', 1);
       expect(got.length, 1);
       expect(find.byKey(const Key('st-settlement')), findsOneWidget);
+      expect(find.textContaining('track-b1'), findsNothing);
+      if (s.key == '390') {
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('../goldens/ph_in_83_speedtrack_settlement.png'),
+        );
+      }
       await t.ensureVisible(find.text('再玩一组'));
       await t.tap(find.text('再玩一组'));
       await t.pump();

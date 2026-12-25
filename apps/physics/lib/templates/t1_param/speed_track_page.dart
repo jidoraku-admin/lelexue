@@ -162,7 +162,7 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
         _results.add(_misses == 0);
         _learned.add(
           SettlementLearnedItem(
-            title: s.id,
+            title: '测速：小车速度 ${_fmt(s.speed)} m/s',
             explanation: d.text('explain', {
               's': _fmt(_flag),
               't': _fmt(_time),
@@ -268,8 +268,6 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
                   key: const Key('st-settlement'),
                   results: _results,
                   learned: _learned,
-                  nextLabel: '返回',
-                  onNext: () => Navigator.of(context).maybePop(),
                   onReplay: _again,
                   onBackToLesson: () => Navigator.of(context).maybePop(),
                 ),
