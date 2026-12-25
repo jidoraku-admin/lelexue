@@ -47,6 +47,11 @@ void main() {
     await _check(t);
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     expect(find.byType(SettlementPanel), findsOneWidget);
+    // 决定 0094：结算页 golden 图，证明乐乐、星级、下一步已渲染。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/particle_bench_settlement.png'),
+    );
   });
 
   testWidgets('减到 0 为止，不出现负数', (t) async {
