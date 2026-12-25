@@ -1801,11 +1801,11 @@
       "knowledgePointId": "chemistry.g9.v1.u04.k008",
       "level": 2,
       "title": "碎片拼词：化合物的化学式（再来一关）",
-      "explain": "化合物的化学式要让正负化合价代数和为 0；氧通常显 -2 价，氢通常显 +1 价。",
+      "explain": "化合物的化学式要让正负化合价代数和为 0；先写出元素符号，再用右下角数字配平。",
       "targets": [
         {"id": "cao-u4k8b", "prompt": "氧化钙的化学式", "answer": ["Ca", "O"], "learn": "钙显 +2 价、氧显 -2 价，代数和为 0，化学式 CaO。"},
-        {"id": "hcl-u4k8b", "prompt": "氯化氢的化学式", "answer": ["H", "Cl"], "learn": "氢显 +1 价、氯显 -1 价，代数和为 0，化学式 HCl。"},
-        {"id": "mgcl2-u4k8b", "prompt": "氯化镁的化学式", "answer": ["Mg", "Cl", "₂"], "learn": "镁显 +2 价、氯显 -1 价，(+2)+2×(-1)=0，化学式 MgCl₂。"},
+        {"id": "mgcl2-u4k8b", "prompt": "氯化镁的化学式", "answer": ["Mg", "Cl", "₂"], "learn": "镁显 +2 价、氯显 -1 价，+2+2×(-1)=0，化学式 MgCl₂。"},
+        {"id": "kcl-u4k8b", "prompt": "氯化钾的化学式", "answer": ["K", "Cl"], "learn": "钾显 +1 价、氯显 -1 价，代数和为 0，化学式 KCl。"},
         {"id": "name-so2-u4k8b", "prompt": "SO₂ 的名称（四字）", "answer": ["二", "氧", "化", "硫"], "learn": "SO₂ 读作二氧化硫，由硫、氧两种元素组成。"}
       ],
       "extraFragments": []
