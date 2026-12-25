@@ -185,6 +185,14 @@ void main() {
     final drafts = scoring.drainPendingMastery();
     expect(drafts, isNotEmpty);
     expect(drafts.every((d) => d.level == 1), isTrue);
+    // 决定 0094：结算页 golden 图，乐乐、星级、回到课程已渲染。
+    expect(find.byType(Mascot), findsOneWidget);
+    expect(find.byType(LxStars), findsOneWidget);
+    expect(find.text('回到课程'), findsOneWidget);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/u1_match_settlement.png'),
+    );
   });
 
   testWidgets('仪器配对：资源读取失败时显示错误提示，不崩溃', (tester) async {
