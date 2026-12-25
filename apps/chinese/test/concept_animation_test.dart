@@ -138,6 +138,11 @@ void main() {
         await tester.pumpAndSettle();
       }
       final b = find.byKey(ValueKey('anim-${a.step}'));
+      // CH-181：课内只有按本课字生成的配对动画；其余步骤的动画例子是别课的字，课内隐藏。
+      if (a.step != 'match' && a.step != 'reading') {
+        expect(b, findsNothing, reason: a.step);
+        continue;
+      }
       expect(b, findsOneWidget, reason: a.step);
       await tester.tap(b);
       await tester.pump();
@@ -148,5 +153,20 @@ void main() {
       ); // CH-72：v2 外框顶栏为 ✕
       await tester.pumpAndSettle();
     }
+  });
+
+  test('CH-181：配对动画换成本课的字，不够两个字则没有', () {
+    final a = matchAnimationForLesson(conceptAnimations, const [
+      (id: 'x1', char: '花', pinyin: 'huā'),
+      (id: 'x2', char: '草', pinyin: 'cǎo'),
+    ])!;
+    final all = [for (final s in a.shots) '${s.scene}${s.overlay}${s.caption}']
+        .join();
+    expect(all, contains('花'));
+    expect(all, contains('草'));
+    expect(all, isNot(contains('坡')));
+    expect(all, isNot(contains('球')));
+    expect(all, isNot(contains('湿')));
+    expect(matchAnimationForLesson(conceptAnimations, const []), isNull);
   });
 }
