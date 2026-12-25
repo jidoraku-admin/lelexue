@@ -915,7 +915,10 @@ class _T6WeighPageState extends State<T6WeighPage> {
           Text(d.text('finished', {'n': _hits}), key: const Key('w-finished')),
           if (widget.check != null)
             TemplateChecks(
-              spec: widget.check!,
+              onFirstTry: (r) {
+                    if (mounted) setState(() => _results.addAll(r));
+                  },
+                  spec: widget.check!,
               onPassed: widget.onCheckPassed ?? () {},
               source: widget.checkSource,
               mappingSource: widget.checkMappingSource,
