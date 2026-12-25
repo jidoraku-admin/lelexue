@@ -5,7 +5,9 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/explain/explain_all.dart';
+
 import '../units/film_manifest.dart';
+
 import 'package:shared/story_film/story_film_all.dart'
     show StoryFilmBackendFactory, VideoPlayerStoryFilmBackend;
 import 'package:shared/widgets/widgets.dart' hide XpBar;
@@ -14,6 +16,8 @@ import '../build/block_scene.dart';
 import '../feedback/math_feedback.dart';
 import '../layout/math_layout.dart';
 import 'learn_data.dart';
+import 'learn_speaker.dart';
+import 'learn_visual.dart';
 import 'angle_demo.dart';
 import 'fraction_demo.dart';
 import 'steps_demo.dart';
@@ -82,6 +86,22 @@ class _LearnPageState extends State<LearnPage> {
   ];
 
   ExplainLesson? _explain;
+  final LearnSpeaker _speaker = createDeviceSpeaker();
+  bool _speakerHint = false;
+
+  @override
+  void dispose() {
+    _speaker.stop();
+    super.dispose();
+  }
+
+  void _readAloud() {
+    if (!_speaker.supported) {
+      setState(() => _speakerHint = true);
+      return;
+    }
+    _speaker.speak(_s.text);
+  }
 
   @override
   void initState() {
@@ -119,6 +139,8 @@ class _LearnPageState extends State<LearnPage> {
     _picked = null;
     _demoDone = false;
     _stepsShown = 0;
+    _speakerHint = false;
+    _speaker.stop();
   });
 
   void _next() {
@@ -206,7 +228,25 @@ class _LearnPageState extends State<LearnPage> {
                           s.text,
                           style: const TextStyle(fontSize: 22, height: 1.6),
                         ),
-                        const SizedBox(height: 16),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: IconButton(
+                            key: const Key('learn-speaker'),
+                            tooltip: '朗读这一屏',
+                            icon: const Icon(Icons.volume_up),
+                            onPressed: _readAloud,
+                          ),
+                        ),
+                        if (_speakerHint)
+                          const Text(
+                            '这台设备暂时不能朗读，请自己读一读。',
+                            key: Key('learn-speaker-hint'),
+                          ),
+                        const SizedBox(height: 8),
+                        if (learnVisualKnown(s.visual)) ...[
+                          LearnVisual(id: s.visual!),
+                          const SizedBox(height: 16),
+                        ],
                         if (_i == 0 && _explain != null)
                           SizedBox(
                             key: const Key('learn-explain'),
@@ -216,7 +256,9 @@ class _LearnPageState extends State<LearnPage> {
                               backendFactory: widget.explainBackendFactory,
                             ),
                           ),
-                        if (s.type == 'demo') _demo(),
+                        if (s.type == 'demo' &&
+                            !learnDraggableIds.contains(s.visual))
+                          _demo(),
                         if (s.type == 'check' && s.check != null)
                           _check(s.check!),
                         if (s.type == 'keypoints')
