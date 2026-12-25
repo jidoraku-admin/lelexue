@@ -133,7 +133,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "A: My friend needs help.\nB: I ____."
+    "text": "A: Oh no!\nB: It's OK. We can ____."
    },
    "options": [
     {
@@ -151,7 +151,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "朋友没有铅笔，可以 share 分享给他。"
+    "text": "We can share. 是我们可以分享。"
    },
    "source": {
     "origin": "original",

@@ -40,7 +40,7 @@
         },
         {
           "type": "pattern",
-          "text": "去朋友家，先说 Good morning. 朋友请你进门说 Come in. 夸小狗说 I like your dog. 听口令做动作：Run! 跑，Sleep! 睡，Sing! 唱，Hop! 单脚跳，Swim! 游。"
+          "text": "去朋友家，先说 Good morning. 朋友请你进门说 Come in. 夸小狗说 I like your dog. 听口令做动作：Run! 跑，Sleep! 睡，Sing! 唱，Hop! 蹦跳，Swim! 游。"
         },
         {
           "type": "check",
