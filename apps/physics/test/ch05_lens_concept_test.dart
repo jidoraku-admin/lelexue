@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/concept_ops/lens_bench_page.dart';
 
 import 'support/unlocked_storage.dart';
 import 'package:lelexue_physics/ch05_lens_concept_page.dart';
@@ -52,20 +53,19 @@ void main() {
       find.text(label),
       find.byType(ListView),
       const Offset(0, -100),
+      maxIteration: 400,
     );
     await tester.ensureVisible(find.text(label));
     await tester.pump();
     await tester.tap(find.text(label));
     await tester.pumpAndSettle();
-    expect(find.byType(Ch05LensConceptPage), findsOneWidget);
-
-    await tester.tap(
-      find.byKey(
-        Key('ch5s1-option-${ch05LensConceptQuestions.first.correctIndex}'),
-      ),
-    );
+    // PH-IN-110：概念关改成光线实验台（把透镜放进光路）。
+    expect(find.byType(LensBenchPage), findsOneWidget);
+    await tester.tap(find.byKey(const Key('lensbench-card-convex')));
     await tester.pump();
-    expect(find.textContaining('回答正确'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('lensbench-check')));
+    await tester.pump();
+    expect(find.byKey(const Key('lensbench-next')), findsOneWidget);
   });
 
   testWidgets('选错给出追问，且只能作答一次', (tester) async {

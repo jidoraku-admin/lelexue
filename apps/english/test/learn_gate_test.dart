@@ -80,6 +80,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    final more = find.byKey(const ValueKey<String>('more-1'));
+    await tester.ensureVisible(more);
+    await tester.tap(more);
+    await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey<String>('learn-1')), findsOneWidget);
     final step = find.byKey(const ValueKey<String>('step-1-word'));
     await tester.ensureVisible(step);

@@ -46,7 +46,7 @@ void main() {
     }
   });
 
-  testWidgets('复习与提高页：显示单元复盘与仪器图鉴卡', (tester) async {
+  testWidgets('复习与提高页：「查阅」页显示单元复盘与仪器图鉴卡', (tester) async {
     final reviews = parseUnitReviews(
       File('assets/rj/g9a/data/chemistry_unit_reviews.json').readAsStringSync(),
     );
@@ -59,13 +59,17 @@ void main() {
         home: ReviewAppendixPage(reviews: reviews, instruments: ins),
       ),
     );
+    expect(find.byKey(const Key('review-game-inst')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('review-tab-ref')));
+    await tester.pump();
     expect(find.byKey(const Key('review-unit-1')), findsOneWidget);
     await tester.scrollUntilVisible(
       find.byKey(const Key('review-unit-7')),
       200,
     );
     expect(find.byKey(const Key('review-unit-7')), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('仪器图鉴'), 200);
+    await tester.drag(find.byType(Scrollable), const Offset(0, -120));
+    await tester.pump();
     expect(find.text('仪器图鉴'), findsOneWidget);
   });
 }

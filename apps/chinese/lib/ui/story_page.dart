@@ -52,6 +52,7 @@ class StoryPage extends StatefulWidget {
     this.title,
     this.playerName = '小朋友',
     this.onFinished,
+    this.then,
     this.edition = defaultChineseEdition,
     this.volume = defaultChineseVolume,
   });
@@ -69,6 +70,9 @@ class StoryPage extends StatefulWidget {
   /// 资源包名：hub 引用时为 lelexue_chinese；测试中可设为 null 读本包资源。
   static String? artPackage = 'lelexue_chinese';
   final VoidCallback? onFinished;
+
+  /// 读完最后一句后接着进入的练习页（如词卡拖拼）；为空则直接关闭本页。
+  final Widget Function()? then;
 
   @override
   State<StoryPage> createState() => _StoryPageState();
@@ -103,7 +107,14 @@ class _StoryPageState extends State<StoryPage> {
   void _next() {
     if (_last) {
       widget.onFinished?.call();
-      Navigator.of(context).maybePop();
+      final next = widget.then;
+      if (next != null) {
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute<void>(builder: (_) => next()),
+        );
+      } else {
+        Navigator.of(context).maybePop();
+      }
     } else {
       setState(() => _index++);
       _voice.play(
@@ -172,7 +183,7 @@ class _StoryPageState extends State<StoryPage> {
             ),
             LxButton.primary(
               key: const ValueKey('story-next'),
-              label: _last ? '完成' : '继续',
+              label: _last ? (widget.then != null ? '去用一用：词卡拖拼' : '完成') : '继续',
               onPressed: _next,
             ),
           ],

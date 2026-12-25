@@ -166,7 +166,7 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
             const SizedBox(height: 12),
             if (guide != null)
               const Text(
-                '👆 先点一个碎片试试',
+                '先点一个碎片试试',
                 key: Key('fw-finger'),
                 style: TextStyle(color: LxColors.brandAccent),
               ),

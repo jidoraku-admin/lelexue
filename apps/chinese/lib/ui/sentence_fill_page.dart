@@ -79,7 +79,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
           final cur = _session.current;
           if (cur != null) _missed.add(cur.sentence);
           _wrongNow = true;
-          _feedback = '这个词放进去意思不通，先看讲解，点「继续」稍后再来一次';
+          _feedback = '再把整句读一读，看哪个词放进去最合适。先看讲解，点「继续」稍后再来一次';
       }
     });
   }
