@@ -1460,6 +1460,19 @@
       "extraFragments": ["红"]
     },
     {
+      "id": "fw-u07-k001-l2",
+      "knowledgePointId": "chemistry.g9.v1.u07.k001",
+      "level": 2,
+      "title": "碎片拼词：燃烧的条件（再来一关）",
+      "explain": "燃烧需要可燃物、与氧气接触、温度达到着火点三个条件同时满足；红磷、木炭在氧气中燃烧都是可燃物与氧气的反应。",
+      "targets": [
+        {"id": "name-o2-u7k1b", "prompt": "空气中能支持燃烧的气体（二字）", "answer": ["氧", "气"], "learn": "燃烧需要与氧气（或空气）接触。"},
+        {"id": "p2o5-u7k1b", "prompt": "红磷燃烧生成的五氧化二磷的化学式", "answer": ["P", "₂", "O", "₅"], "learn": "红磷在氧气中燃烧生成白色固体五氧化二磷，化学式是 P₂O₅。"},
+        {"id": "co2-u7k1b", "prompt": "木炭在氧气中充分燃烧生成的气体的化学式", "answer": ["C", "O", "₂"], "learn": "木炭充分燃烧生成二氧化碳，化学式是 CO₂。"}
+      ],
+      "extraFragments": ["₃"]
+    },
+    {
       "id": "fw-u07-k002",
       "knowledgePointId": "chemistry.g9.v1.u07.k002",
       "level": 1,
