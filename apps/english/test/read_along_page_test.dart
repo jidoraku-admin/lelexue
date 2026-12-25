@@ -43,7 +43,7 @@ void main() {
     }
     expect(find.byKey(const Key('read-along-done')), findsOneWidget);
     expect(find.byType(SettlementPanel), findsOneWidget);
-    expect(find.text('下一步'), findsOneWidget);
+    expect(find.text('再来一组'), findsOneWidget);
     expect(find.text('这一局学到了什么'), findsOneWidget);
   });
 

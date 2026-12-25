@@ -148,7 +148,7 @@ class _MatchClearPageState extends State<MatchClearPage> {
                   explanation: '${r.learned[i]}：${r.learnedZh[i]}',
                 ),
             ],
-            replayLabel: '下一步',
+            replayLabel: '再来一组',
             onReplay: () => setState(() => _start(_data!)),
             onBack: close,
           );
