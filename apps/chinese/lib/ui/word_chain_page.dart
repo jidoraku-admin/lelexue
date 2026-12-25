@@ -8,7 +8,15 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
-    show ChoiceTile, FeedbackSheet, LessonScaffold, LxButton, LxCard, LxColors;
+    show
+        ChoiceTile,
+        FeedbackSheet,
+        LessonScaffold,
+        LxButton,
+        LxCard,
+        LxColors,
+        SettlementLearnedItem,
+        SettlementPanel;
 import 'package:shared/game_kit/game_kit.dart';
 
 import '../domain/word_chain_session.dart';
@@ -55,6 +63,9 @@ class _WordChainPageState extends State<WordChainPage> {
   /// 本次已接完的接龙字（CH-66-b：通关小结「本次学会了」）。
   final Set<String> _learned = {};
 
+  /// 本局出过错的题（共通结算页的星级按首次就接对的题数算）。
+  final Set<String> _missedRounds = {};
+
   WordChainSession _open() =>
       WordChainSession(_queue[_roundIndex], widget.onAnswer);
 
@@ -76,6 +87,7 @@ class _WordChainPageState extends State<WordChainPage> {
       final ok = _session.play(index);
       _feedback = ok ? '接上了！' : '这个词不含接龙字，先看讲解，点「继续」稍后再来一次';
       _wrongNow = !ok;
+      if (!ok) _missedRounds.add(_queue[_roundIndex].id);
     });
     if (_session.finished) {
       _learned.add(_queue[_roundIndex].start.key);
@@ -110,10 +122,51 @@ class _WordChainPageState extends State<WordChainPage> {
     });
   }
 
+  /// 共通统一结算页（CH-139）：按首次接对题数给星，列出本局接过的接龙字，点开看提示。
+  Widget _settlement() {
+    final total = widget.rounds.length;
+    return LessonScaffold(
+      subject: 'chinese',
+      title: '词语接龙',
+      report: chineseReportButton(
+        targetId: 'word_chain',
+        kind: FeedbackTargetKind.game,
+      ),
+      phase: 1,
+      step: total,
+      total: total,
+      onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
+      body: SettlementPanel(
+        key: const ValueKey('chain-result'),
+        firstTryCorrect: (total - _missedRounds.length).clamp(0, total),
+        total: total,
+        rewardText: '这一局你接完了 ${_learned.length} 个接龙字',
+        learned: [
+          for (final r in widget.rounds)
+            if (_learned.contains(r.start.key))
+              SettlementLearnedItem(
+                title: '「${r.start.key}」的词语接龙',
+                explanation: r.hint.isNotEmpty
+                    ? r.hint
+                    : '含有「${r.start.key}」的词语都能接在它后面。',
+              ),
+        ],
+        onReplay: () {
+          _learned.clear();
+          _missedRounds.clear();
+          _goto(0);
+        },
+        onBackToLesson:
+            widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final round = _queue[_roundIndex];
     final done = _session.finished;
+    if (done && _last) return _settlement();
     final Widget? sheet;
     if (_wrongNow) {
       sheet = FeedbackSheet.explain(
@@ -197,28 +250,12 @@ class _WordChainPageState extends State<WordChainPage> {
                 key: ValueKey('chain-done'),
                 style: TextStyle(color: LxColors.text),
               ),
-              if (_last)
-                Text(
-                  '本次学会了：${_learned.map((k) => '「$k」').join()}的词语接龙',
-                  key: const ValueKey('chain-learned'),
-                  style: const TextStyle(color: LxColors.text),
-                ),
               const SizedBox(height: 8),
-              if (_last)
-                LxButton.primary(
-                  key: const ValueKey('chain-restart'),
-                  label: '全部完成，再玩一次',
-                  onPressed: () {
-                    _learned.clear();
-                    _goto(0);
-                  },
-                )
-              else
-                LxButton.primary(
-                  key: const ValueKey('chain-next'),
-                  label: '下一题',
-                  onPressed: () => _goto(_roundIndex + 1),
-                ),
+              LxButton.primary(
+                key: const ValueKey('chain-next'),
+                label: '下一题',
+                onPressed: () => _goto(_roundIndex + 1),
+              ),
             ],
           ],
         ),

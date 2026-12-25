@@ -121,8 +121,12 @@ class _Student {
         await tapKey('chain-card-${c.id}');
         answers++;
       }
-      expect(has('chain-done'), isTrue);
-      if (r + 1 < rounds.length) await tapKey('chain-next');
+      if (r + 1 < rounds.length) {
+        expect(has('chain-done'), isTrue);
+        await tapKey('chain-next');
+      } else {
+        expect(has('chain-result'), isTrue);
+      }
     }
     await back();
   }

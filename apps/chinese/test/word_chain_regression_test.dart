@@ -4,11 +4,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/widgets/widgets.dart' show ChoiceTile, SettlementPanel;
 import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:lelexue_chinese/ui/word_chain_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
-import 'package:shared/widgets/widgets.dart' show ChoiceTile;
 
 // CH-07-c：词语接龙测试（链判定、回退与界面回归）。
 List<WordChainRound> load() => parseWordChainRounds(
@@ -91,6 +91,7 @@ void main() {
         await tester.tap(card(c.id));
         await tester.pump();
       }
+      if (i + 1 == rounds.length) break;
       expect(find.byKey(const ValueKey('chain-done')), findsOneWidget);
       final rest = r.hand.firstWhere((c) => c.key != r.start.key);
       final button = tester.widget<ChoiceTile>(card(rest.id));
@@ -101,9 +102,10 @@ void main() {
       }
     }
     expect(find.byKey(const ValueKey('chain-next')), findsNothing);
-    expect(find.byKey(const ValueKey('chain-learned')), findsOneWidget);
-    expect(find.textContaining('本次学会了：'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('chain-restart')));
+    // CH-139：最后一题接完直接进共通结算页。
+    expect(find.byKey(const ValueKey('chain-result')), findsOneWidget);
+    expect(find.byType(SettlementPanel), findsOneWidget);
+    await tester.tap(find.text('再玩一组'));
     await tester.pump();
     expect(find.textContaining('第 1/${rounds.length} 题'), findsOneWidget);
     expect(find.text('接错 0 次'), findsOneWidget);

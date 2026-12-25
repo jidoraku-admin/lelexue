@@ -20,4 +20,36 @@ void main() {
       expect(find.text('再玩一组'), findsOneWidget);
     });
   });
+
+  testWidgets('lc 放完后「完成」在题目上方，进结算页「学到了」有本题讲解', (t) async {
+    await t.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: LineClearSeriesPage(
+            items: [
+              LineClearItem(
+                id: 'x',
+                prompt: '同分母相加',
+                capacities: [5],
+                pieces: [3, 2],
+                knowledgePointId: 'math.g3.v1.u06.k006',
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    for (var i = 0; i < 2; i++) {
+      await t.tap(find.byKey(const Key('lc-piece-0')));
+      await t.tap(find.byKey(const Key('lc-row-0')));
+      await t.pump();
+    }
+    // 「完成」放在题目上方，不用滚到底
+    expect(find.byKey(const Key('lc-next')), findsOneWidget);
+    await t.tap(find.byKey(const Key('lc-next')));
+    await t.pump();
+    expect(find.byKey(const Key('lc-summary')), findsOneWidget);
+    expect(find.byType(Mascot), findsOneWidget);
+    expect(find.byType(LxStars), findsOneWidget);
+  });
 }

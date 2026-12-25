@@ -337,6 +337,7 @@ class _QuizPageState extends State<QuizPage> {
           ? '本次学会了：${_learnedPoints.length} 个知识点，最高连击 $_bestStreak'
           : null,
       guideLine: widget.guideCleared ?? guideClearedLine,
+      learned: learnedFromQuestions(_queue),
     );
   }
 }

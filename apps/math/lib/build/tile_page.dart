@@ -322,6 +322,9 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
       return mathSettlement(
         prefix: 'tile',
         tracker: _tracker,
+        learned: mathLearnedItems([
+          for (final i in widget.items) (title: '拼放：${i.id}', hint: i.prompt),
+        ]),
         firstTryCorrect: _roundCorrect,
         total: _roundTotal,
         onReplay: () => setState(() {
@@ -342,6 +345,16 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
             '第 ${_index + 1} / ${widget.items.length} 关',
             key: const Key('tile-progress'),
           ),
+          if (_solved)
+            ElevatedButton(
+              key: const Key('tile-next'),
+              onPressed: () => setState(() {
+                _index++;
+                _missed = false;
+                _solved = false;
+              }),
+              child: Text(_index + 1 >= widget.items.length ? '完成' : '下一关'),
+            ),
           TilePracticePage(
             key: ValueKey(item.id),
             item: item,
@@ -353,16 +366,6 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
               setState(() {});
             },
           ),
-          if (_solved)
-            ElevatedButton(
-              key: const Key('tile-next'),
-              onPressed: () => setState(() {
-                _index++;
-                _missed = false;
-                _solved = false;
-              }),
-              child: Text(_index + 1 >= widget.items.length ? '完成' : '下一关'),
-            ),
         ],
       ),
     );
