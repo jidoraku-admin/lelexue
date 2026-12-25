@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart' as kit;
 import 'package:shared/widgets/widgets.dart';
 
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 import '../data/speech_player.dart';
 import 'word_icon.dart';
@@ -43,12 +44,16 @@ class _MatchGamePageState extends State<MatchGamePage> {
   List<int> _mismatch = const [];
   int _moves = 0;
   int _seed = 0;
+  Set<String> _missedPairs = {};
+  Map<String, String> _zhById = {};
 
   /// 用共通 game kit 的配对引擎开一局；计分仍由英语层的 [EnglishKitScorer] 负责。
   void _start(Unit unit) {
     final items = wordsToItems(unit.words).take(8).toList();
     _scorer = EnglishKitScorer();
     _englishById = {for (final i in items) i.id: i.text};
+    _zhById = {for (final w in unit.words) w.en: w.zh};
+    _missedPairs = {};
     _mismatch = const [];
     _moves = 0;
     _engine = kit.MatchEngine(random: Random(_seed))
@@ -75,7 +80,12 @@ class _MatchGamePageState extends State<MatchGamePage> {
     setState(() {
       result = engine.select(index);
       if (first != null) _moves++;
-      if (result == false) _mismatch = [first!, index];
+      if (result == false) {
+        _mismatch = [first!, index];
+        _missedPairs
+          ..add(engine.cards[first].pairId)
+          ..add(card.pairId);
+      }
     });
     if (_isEnglish(card)) _speech.speak(card.item.prompt);
     if (result == false) {
@@ -106,6 +116,23 @@ class _MatchGamePageState extends State<MatchGamePage> {
           if (_engine == null) _start(unit);
           final engine = _engine!;
           final complete = engine.finished;
+          if (complete) {
+            return EnglishSettlement(
+              key: const ValueKey('match-game-result'),
+              firstTryCorrect: _englishById.length - _missedPairs.length,
+              total: _englishById.length,
+              learned: [
+                for (final en in _englishById.values)
+                  SettlementLearnedItem(
+                    title: en,
+                    explanation: '$en = ${_zhById[en] ?? ''}',
+                  ),
+              ],
+              replayLabel: '再来一局',
+              onReplay: () => _restart(unit),
+              onBack: () => Navigator.of(context).maybePop(),
+            );
+          }
           final theme = Theme.of(context);
           return Column(
             children: [

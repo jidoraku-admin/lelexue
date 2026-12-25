@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/ui/match_game_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show Mascot;
 
 /// EN-T-325：翻卡挑战冒烟——390、1280 宽能打开、不空白，
 /// 逐张试配对能玩到结算页（出现「再来一局」与结算文案）。
@@ -36,6 +37,7 @@ void main() {
 
       final n = _cards.evaluate().length;
       for (var a = 0; a < n; a++) {
+        if (find.text('再来一局').evaluate().isNotEmpty) break;
         if (!_live(tester, a)) continue;
         for (var b = a + 1; b < n; b++) {
           if (!_live(tester, a)) break;
@@ -51,7 +53,11 @@ void main() {
       }
       expect(tester.takeException(), isNull);
       expect(find.text('再来一局'), findsOneWidget);
-      expect(find.textContaining('最高连对'), findsOneWidget);
+      // 统一结算页（EN-T-400）：乐乐、星级、下一步。
+      expect(find.byKey(const ValueKey('match-game-result')), findsOneWidget);
+      expect(find.byType(Mascot), findsOneWidget, reason: '没有乐乐');
+      expect(find.byIcon(Icons.star_rounded), findsWidgets);
+      expect(find.text('回到课'), findsOneWidget);
     });
   }
 }
