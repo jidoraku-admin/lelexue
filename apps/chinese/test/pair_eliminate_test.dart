@@ -126,4 +126,56 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
   });
+
+  testWidgets('CH-137：14 对每组 6 对，组间点「下一组」，最后一组做完才出结算', (tester) async {
+    _big(tester);
+    final pairs = [
+      for (var i = 1; i <= 14; i++)
+        (
+          GameItem(id: 'p$i', prompt: '字$i'),
+          GameItem(id: 'p$i', prompt: 'pin$i'),
+        ),
+    ];
+    var completed = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PairEliminatePage(
+          mode: PairMode.pinyin,
+          matchConfig: MatchConfig(onAnswer: (_) {}, pairs: pairs),
+          groupSize: 6,
+          onComplete: () => completed++,
+        ),
+      ),
+    );
+    final next = find.byKey(const ValueKey('pair-next-group'));
+    Future<void> playGroup(List<int> ns) async {
+      for (final n in ns) {
+        final id = 'p$n';
+        await tester.tap(find.byKey(ValueKey('pair-pick-$id')));
+        await tester.pump();
+        await tester.tap(find.byKey(ValueKey('pair-tap-$id')));
+        await tester.pumpAndSettle();
+      }
+    }
+
+    expect(find.byType(Draggable<int>), findsNWidgets(6));
+    await playGroup([1, 2, 3, 4, 5, 6]);
+    expect(next, findsOneWidget);
+    expect(find.text('下一组（1/3）'), findsOneWidget);
+    expect(find.byKey(const ValueKey('session-result')), findsNothing);
+    expect(find.text('已消除 6 / 14'), findsOneWidget);
+    await tester.tap(next);
+    await tester.pumpAndSettle();
+    expect(find.byType(Draggable<int>), findsNWidgets(6));
+    await playGroup([7, 8, 9, 10, 11, 12]);
+    expect(find.text('下一组（2/3）'), findsOneWidget);
+    expect(find.text('已消除 12 / 14'), findsOneWidget);
+    await tester.tap(next);
+    await tester.pumpAndSettle();
+    expect(find.byType(Draggable<int>), findsNWidgets(2));
+    await playGroup([13, 14]);
+    expect(next, findsNothing);
+    expect(find.byKey(const ValueKey('session-result')), findsOneWidget);
+    expect(completed, 1);
+  });
 }
