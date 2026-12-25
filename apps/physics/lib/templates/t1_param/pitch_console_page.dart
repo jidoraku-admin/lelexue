@@ -64,6 +64,7 @@ class _PitchConsolePageState extends State<PitchConsolePage>
   int _hits = 0;
   bool _solved = false;
   bool _finished = false;
+  bool _quizStep = false;
   bool _playing = true;
   String? _tip;
   late final Ticker _ticker;
@@ -192,6 +193,7 @@ class _PitchConsolePageState extends State<PitchConsolePage>
       _learned.clear();
       _hits = 0;
       _finished = false;
+      _quizStep = false;
       _enter(d.scenes.first);
     });
   }
@@ -240,7 +242,25 @@ class _PitchConsolePageState extends State<PitchConsolePage>
         kind: FeedbackTargetKind.game,
         unit: 'u2',
       ),
-      body: _finished
+      body: _finished && _quizStep
+          ? ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                TemplateChecks(
+                  spec: widget.check!,
+                  onPassed: widget.onCheckPassed ?? () {},
+                  source: widget.checkSource,
+                  mappingSource: widget.checkMappingSource,
+                ),
+                const SizedBox(height: 12),
+                LxButton.primary(
+                  key: const Key('pitch-quiz-next'),
+                  label: '下一步',
+                  onPressed: () => Navigator.of(context).maybePop(),
+                ),
+              ],
+            )
+          : _finished
           ? ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -248,21 +268,16 @@ class _PitchConsolePageState extends State<PitchConsolePage>
                   d.text('finished', {'n': _hits}),
                   key: const Key('pitch-finished'),
                 ),
-                if (widget.check != null)
-                  TemplateChecks(
-                    spec: widget.check!,
-                    onPassed: widget.onCheckPassed ?? () {},
-                    source: widget.checkSource,
-                    mappingSource: widget.checkMappingSource,
-                  ),
                 const SizedBox(height: 12),
                 PhysicsSettlement(
                   key: const Key('pitch-settlement'),
                   results: _results,
                   learned: _learned,
                   summaryLine: d.text('lesson'),
-                  nextLabel: '返回观测区',
-                  onNext: () => Navigator.of(context).maybePop(),
+                  nextLabel: '下一步',
+                  onNext: widget.check != null
+                      ? () => setState(() => _quizStep = true)
+                      : () => Navigator.of(context).maybePop(),
                   onReplay: _again,
                   onBackToLesson: () => Navigator.of(context).maybePop(),
                 ),

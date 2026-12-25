@@ -204,7 +204,7 @@ class _ShopPageState extends State<ShopPage> {
         ),
         child: Column(
           children: [
-            Icon(wordIcon(g.en), size: 32),
+            wordPicture(g.en, size: 32),
             Text(g.en, textAlign: TextAlign.center),
           ],
         ),

@@ -41,6 +41,30 @@ Future<void> _pick(WidgetTester tester, MotionKind k) async {
 }
 
 void main() {
+  testWidgets('PH-IN-86：逐题答对、答错的反馈都按本题讲解，变速题不出现匀速结论', (tester) async {
+    for (var i = 0; i < p3UniformQuestions.length; i++) {
+      final q = p3UniformQuestions[i];
+      expect(q.explanation, isNotEmpty);
+      for (final right in [true, false]) {
+        await tester.pumpWidget(const SizedBox());
+        await _open(tester);
+        for (var j = 0; j < i; j++) {
+          await _pick(tester, p3UniformQuestions[j].answer);
+          await tester.ensureVisible(find.byKey(const Key('p3-next')));
+          await tester.tap(find.byKey(const Key('p3-next')));
+          await tester.pump();
+        }
+        await _pick(tester, right ? q.answer : _other(q.answer));
+        final t = tester.widget<Text>(find.byKey(const Key('p3-feedback'))).data!;
+        expect(t, contains(q.explanation), reason: '第 ${i + 1} 题 ${right ? "答对" : "答错"}');
+        expect(t.startsWith('回答正确'), right);
+        if (q.answer == MotionKind.variable) {
+          expect(t, isNot(contains('就是匀速')));
+        }
+      }
+    }
+  });
+
   testWidgets('没量完每一段时，匀速/变速按钮不可点（PH-IN-73）', (tester) async {
     await _open(tester);
     await tester.tap(find.byKey(const Key('p3-uniform')), warnIfMissed: false);

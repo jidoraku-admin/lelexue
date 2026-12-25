@@ -32,6 +32,8 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+# golden 失败时生成的临时产物
+/test/failures/
 
 # Symbolication related
 app.*.symbols

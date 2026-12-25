@@ -24,7 +24,7 @@
     "starPass": "1★ 规则已满足，读数很准！",
     "starFail": "未满足 1★ 规则（需正确率 ≥80% 且不少于 5 题）。",
     "masteryLine": "掌握度（本地判定，不含 eventId）：{kp} · {star}★ · {ok}/{total}",
-    "backToObserve": "返回观测区"
+    "backToObserve": "下一步"
   },
   "items": [
     {
