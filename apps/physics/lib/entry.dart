@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'pitch_studio/pitch_studio_page.dart';
 import 'learn/learn_sim_registry.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
@@ -1073,6 +1074,8 @@ final Map<String, Widget Function()> _pageRegistry = {
     (c, f) => SpeedTrackPage(check: c, onCheckPassed: f),
   ),
   't1_frame_window': () => const FrameWindowPage(),
+  // PH-IN-108：第二章第 3 课调音台改成「先自己调，再听着判断」，不再与第 2 课练重复。
+  't1_pitch_studio': () => const PitchStudioLoader(),
   't1_pitch_console': () => _CheckedGame(
     'pitch_console',
     (c, f) => PitchConsolePage(check: c, onCheckPassed: f),
