@@ -7,6 +7,8 @@ import 'package:lelexue_physics/templates/t6_weigh/t6_weigh_page.dart';
 import 'package:lelexue_physics/templates/template_common.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../support/settlement_expect.dart';
+
 // PH-IN-41：重做游戏页结算页冒烟（第三批：光路台、热控曲线、称量台、书院考场）。
 // 390 与 1280 宽下玩到结束，结算页要有结果文字和再来一组（或关闭）按钮。
 void main() {
@@ -81,9 +83,13 @@ void main() {
       }
       expect(find.byKey(const Key('heat-solved')), findsOneWidget);
       await tapKey(t, 'heat-next');
-      expectSettlement(t, 'heat', 1);
+      expect(t.takeException(), isNull);
+      expect(find.byKey(const Key('heat-settlement')), findsOneWidget);
+      expectSettlementShown();
       expect(got.length, 1);
-      await tapKey(t, 'heat-again');
+      await t.ensureVisible(find.text('再玩一组'));
+      await t.tap(find.text('再玩一组'));
+      await t.pump();
       expect(find.byKey(const Key('heat-big')), findsOneWidget);
       await t.pumpWidget(const SizedBox());
     });
