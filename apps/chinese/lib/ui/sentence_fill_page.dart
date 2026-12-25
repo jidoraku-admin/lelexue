@@ -93,7 +93,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
                     ? '再把整句读一读，看哪个词放进去最合适。$tail'
                     : '再把题目读一读，想想课文里是怎么说的。$tail')
               : (isBlank
-                    ? '「$picked」放在这里不合适，再把整句读一读。$tail'
+                    ? '「$picked」放在这里不合适。正确的是「${cur!.answer.prompt}」，整句读成：${_filled(cur)}。$tail'
                     : '「$picked」不是这题要的答案。这题要选的是「${cur.answer.prompt}」，想一想它为什么对。$tail');
       }
     });
@@ -116,6 +116,15 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
       _feedback = _hintIdle;
       _wrongNow = false;
     });
+  }
+
+  /// 把正确答案放进空位后的整句（讲解用）。没有空位标记时原样返回。
+  static String _filled(SentenceFillQuestion q) {
+    final a = q.answer.prompt;
+    final blank = RegExp(r'（\s*）|\(\s*\)|_{3}|＿+');
+    return blank.hasMatch(q.sentence)
+        ? q.sentence.replaceFirst(blank, '「$a」')
+        : q.sentence;
   }
 
   /// 填空题（句中有空位）才给「带框的词」提示；选择题不框出答案。
