@@ -58,6 +58,7 @@ import 'data/ch01_questions.dart';
 import 'data/choice_level.dart';
 import 'data/level_repository.dart';
 import 'main.dart' show FirstSlicePage;
+import 'p2_slope_lab_page.dart';
 import 'p2_speed_page.dart';
 import 'p3_uniform_page.dart';
 import 'review/review_loader.dart';
@@ -1095,6 +1096,8 @@ final Map<String, Widget Function()> _pageRegistry = {
     'speed_track',
     (c, f) => SpeedTrackPage(check: c, onCheckPassed: f),
   ),
+  // 课本「测量小车的平均速度」完整步骤：全程→挡板移到中点→算下半程。
+  'p2_slope_lab': () => const P2SlopeLabLoader(),
   't1_frame_window': () => const FrameWindowPage(),
   // PH-IN-108：第二章第 3 课调音台改成「先自己调，再听着判断」，不再与第 2 课练重复。
   't1_pitch_studio': () => const PitchStudioLoader(),
@@ -1152,9 +1155,10 @@ final Map<String, Widget Function()> _pageRegistry = {
     (c, f) => T4CurvePage(check: c, onCheckPassed: f, sceneId: 'keep'),
   ),
   't4_state_conveyor': () => const StateConveyorPage(),
+  // 第六章第 1 课（质量）的练：只称质量（天平读数，砝码加游码），不再与测密度同一场景。
   't6_weigh': () => _CheckedGame(
     'weigh_appraise',
-    (c, f) => T6WeighPage(check: c, onCheckPassed: f),
+    (c, f) => T6WeighPage(check: c, onCheckPassed: f, sceneId: 'm1'),
   ),
   // PH-IN-73：第六章第 3 课（测密度）的练落在称量台「量体积、称质量、算密度」场景。
   't6_weigh_density': () => _CheckedGame(
