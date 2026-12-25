@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/ui/dialogue_play_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show Mascot;
 
 /// EN-T-325：对话摆演冒烟——390、1280 宽能打开、不空白，
 /// 逐步选择（选错不扣分可重选）玩到结算页并显示结果。
@@ -49,6 +50,11 @@ void main() {
         expect(tester.takeException(), isNull, reason: '$width');
       }
       expect(done, findsOneWidget, reason: '$width 没有到结算页');
+      expect(find.byType(Mascot), findsOneWidget);
+      expect(find.byIcon(Icons.star_rounded), findsWidgets);
+      expect(find.text('再演一组'), findsOneWidget);
+      expect(find.text('回到课'), findsOneWidget);
+      expect(find.text('这一局学到了什么'), findsOneWidget);
     }
   });
 }
