@@ -1,3 +1,5 @@
+import 'package:shared/widgets/widgets.dart' show Mascot;
+
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -69,7 +71,11 @@ void main() {
     expect(find.text('点一格挖宝：第 3 格（共 3 格）'), findsOneWidget);
     await pick(0);
     expect(find.byKey(const Key('treasure-result')), findsOneWidget);
-    expect(find.textContaining('寻宝成功'), findsOneWidget);
+    expect(find.byType(Mascot), findsOneWidget, reason: '没有乐乐');
+    expect(find.byIcon(Icons.star_rounded), findsWidgets);
+    expect(find.text('回到课'), findsOneWidget);
+    expect(find.text('这一局学到了什么'), findsOneWidget);
+    expect(find.text('再挖一轮'), findsOneWidget);
   });
 
   testWidgets('没有题库时显示暂无', (tester) async {
