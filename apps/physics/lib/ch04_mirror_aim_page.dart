@@ -7,6 +7,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import 'feedback_entry.dart';
+import 'physics_settlement.dart';
 
 import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
@@ -72,6 +73,8 @@ class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage>
   late List<int> _surfaces = _initial();
   bool _fired = false;
   bool _hit = false;
+  bool _firedThisLevel = false;
+  final List<bool> _results = [];
 
   AimLevel get _cur => widget.levels[_level];
 
@@ -89,11 +92,16 @@ class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage>
   void _fire() => setState(() {
     _fired = true;
     _hit = hitsTarget(_cur, _surfaces);
+    if (!_firedThisLevel) {
+      _firedThisLevel = true;
+      _results.add(_hit); // 每关第一次发射是否命中，用于星级
+    }
     _sfx.play(_hit ? SfxCue.correct : SfxCue.wrong);
   });
 
   void _next() => setState(() {
     _level++;
+    _firedThisLevel = false;
     if (_level < widget.levels.length) {
       _surfaces = _initial();
     } else {
@@ -120,29 +128,30 @@ class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage>
     );
   }
 
-  Widget _summary() => ListView(
+  void _replay() => setState(() {
+    _level = 0;
+    _surfaces = _initial();
+    _fired = false;
+    _hit = false;
+    _firedThisLevel = false;
+    _rotatedOnce = false;
+    _results.clear();
+  });
+
+  Widget _summary() => PhysicsSettlement(
     key: const Key('aim-summary'),
-    padding: const EdgeInsets.all(16),
-    children: [
-      const Text('过关！这一局你学到了：'),
-      for (final l in widget.levels) ...[
-        const SizedBox(height: 12),
-        Text('· ${l.newRule}'),
-        SizedBox(
-          height: 120,
-          child: LayoutBuilder(
-            builder: (_, c) {
-              final sol = solve(l) ?? [for (final m in l.mirrors) m.initial];
-              return CustomPaint(
-                key: Key('aim-summary-${l.id}'),
-                painter: _AimPainter(l, sol, traceRay(l, sol), hit: true),
-                size: Size(c.maxWidth, 120),
-              );
-            },
-          ),
+    results: _results,
+    summaryLine: '光路按反射定律走：入射角等于反射角。',
+    learned: [
+      for (final l in widget.levels)
+        SettlementLearnedItem(
+          title: l.newRule,
+          explanation: '反射时，反射角等于入射角；转动镜子，法线跟着转，反射光线的方向就变了。',
         ),
-      ],
     ],
+    onNext: () => Navigator.of(context).maybePop(),
+    onReplay: _replay,
+    onBackToLesson: () => Navigator.of(context).maybePop(),
   );
 
   Widget _play() {
