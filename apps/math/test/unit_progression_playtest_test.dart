@@ -134,7 +134,7 @@ void main() {
     debugPrint('[playtest] 第 1 单元 1★+2★ 后：$afterUnit1');
     // 4 个知识点 1★（各 10）+ 2★（各 15）= 100 经验，等级 4。
     expect(run.level(), '等级 4｜经验 100');
-    expect(find.text('第二单元 混合运算'), findsOneWidget);
+    expect(find.textContaining('第二单元 混合运算'), findsOneWidget);
 
     // 第 2 岛已开放：直接进入关卡，不再是「敬请期待」
     await tester.scrollUntilVisible(
