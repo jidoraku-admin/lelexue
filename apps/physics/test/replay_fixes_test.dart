@@ -1,4 +1,5 @@
 // 复验打回后的修正：调色台灯会亮、望远镜搭错有文字且结算不矛盾、测小石块密度走完一遍。
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -94,5 +95,18 @@ void main() {
     for (final q in d.questions) {
       expect(q.options.toSet().length, q.options.length);
     }
+  });
+
+  test('称量台：天平读数是只称质量的场景，三个入口标题各不相同', () {
+    final j = jsonDecode(
+      File('assets/pep/g8a/data/weigh_appraise.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final scenes = (j['scenes'] as List).cast<Map<String, dynamic>>();
+    expect(scenes.firstWhere((s) => s['id'] == 'm1')['goal'], 'mass');
+    final t = (j['texts'] as Map<String, dynamic>);
+    expect(
+      {t['pageTitleMass'], t['pageTitleDensity'], t['pageTitleAppraise']}.length,
+      3,
+    );
   });
 }

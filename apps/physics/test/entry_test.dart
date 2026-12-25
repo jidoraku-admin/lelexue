@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'support/p2_measure.dart';
 
 import 'support/unlocked_storage.dart';
 
@@ -33,10 +34,7 @@ void main() {
     expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
 
     // 第 1 题：5 m / 10 s = 0.5 m/s
-    await tester.ensureVisible(find.byKey(const Key('p2-measure-dist')));
-    await tester.tap(find.byKey(const Key('p2-measure-dist')));
-    await tester.ensureVisible(find.byKey(const Key('p2-measure-time')));
-    await tester.tap(find.byKey(const Key('p2-measure-time')));
+    await measureP2(tester);
     await tester.pump();
     await tester.enterText(find.byKey(const Key('p2-answer')), '0.5 m/s');
     await tester.tap(find.text('确认'));
@@ -55,10 +53,7 @@ void main() {
       ),
     );
 
-    await tester.ensureVisible(find.byKey(const Key('p2-measure-dist')));
-    await tester.tap(find.byKey(const Key('p2-measure-dist')));
-    await tester.ensureVisible(find.byKey(const Key('p2-measure-time')));
-    await tester.tap(find.byKey(const Key('p2-measure-time')));
+    await measureP2(tester);
     await tester.pump();
     await tester.enterText(find.byKey(const Key('p2-answer')), '0.5');
     await tester.tap(find.text('确认'));
@@ -68,6 +63,10 @@ void main() {
   });
 
   testWidgets('从入口进入 P1 首关', (tester) async {
+    // 课卡变高（UnitTile，PH-IN-101），用高视口让练习入口都建出来。
+    tester.view.physicalSize = const Size(800, 6000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(_app(onExit: () {}));
     await tester.tap(find.text('赛道测速：刻度尺读数'));
     await tester.pumpAndSettle();

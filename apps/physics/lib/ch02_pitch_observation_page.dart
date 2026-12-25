@@ -271,7 +271,7 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
           const SizedBox(height: 12),
           Text(_t('yourPrediction', {'label': _t(_prediction!.textKey)})),
           const SizedBox(height: 4),
-          Text(_feedback(s, _prediction!)),
+          Text(_compared ? _feedback(s, _prediction!) : _t('predictionNoted')),
         ],
         if (_predicted) ...[
           const SizedBox(height: 24),

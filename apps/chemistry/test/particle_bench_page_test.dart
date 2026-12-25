@@ -54,6 +54,48 @@ void main() {
     );
   });
 
+  testWidgets('水通电比例：提示区分缺一种、氢气偏少、偏多，完成页写出方程式', (t) async {
+    await t.pumpWidget(_app(_task('particle-u04-water-ratio')));
+    String hint() =>
+        (t.widget(find.byKey(const Key('particle-hint'))) as Text).data!;
+    await _plus(t, 'h2', 1);
+    await _check(t);
+    expect(hint(), contains('还缺一种'));
+    await _plus(t, 'o2', 1);
+    await _plus(t, 'o2', 1);
+    await _check(t);
+    expect(hint(), contains('放少了'));
+    await _plus(t, 'h2', 4);
+    await _check(t);
+    expect(hint(), contains('放多了'));
+  });
+
+  testWidgets('水通电比例：一次搭对写明负极氢气；先错后对不再写「搭对了」与别灰心矛盾', (t) async {
+    String banner() =>
+        ((t.widget(
+                  find.byKey(const Key('particle-correct')),
+                ) as Container).child!
+                as Text)
+            .data!;
+    await t.pumpWidget(_app(_task('particle-u04-water-ratio')));
+    await _plus(t, 'h2', 2);
+    await _plus(t, 'o2', 1);
+    await _check(t);
+    expect(banner(), startsWith('✓ 搭对了！'));
+    expect(banner(), contains('负极'));
+    expect(banner(), contains('氢气'));
+
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(_app(_task('particle-u04-water-ratio')));
+    await _plus(t, 'h2', 1);
+    await _plus(t, 'o2', 1);
+    await _check(t);
+    await _plus(t, 'h2', 1);
+    await _check(t);
+    expect(banner(), startsWith('✓ 调整之后搭对了'));
+    expect(banner(), isNot(contains('✓ 搭对了！')));
+  });
+
   testWidgets('减到 0 为止，不出现负数', (t) async {
     await t.pumpWidget(_app(_task('particle-u04-formula')));
     await t.tap(find.byKey(const Key('particle-minus-c')));

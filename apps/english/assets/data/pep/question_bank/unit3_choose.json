@@ -219,7 +219,7 @@
      "text": "It's an elephant."
     },
     {
-     "text": "It's the elephant."
+     "text": "It's elephant."
     }
    ],
    "answer": {
@@ -603,7 +603,7 @@
    },
    "options": [
     {
-     "text": "单脚跳"
+     "text": "蹦跳"
     },
     {
      "text": "唱歌"
@@ -617,7 +617,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "hop 是单脚跳。"
+    "text": "hop 是蹦跳，像兔子一样。"
    },
    "source": {
     "origin": "original",
@@ -1085,7 +1085,7 @@
     "index": 1
    },
    "explanation": {
-    "text": "Self-check 是自己检查学会了没有，会的就画星。"
+    "text": "Self-check 是自己检查学会了没有：p35 有四条 I can…，选一个小怪物表情给自己评一评（还要帮忙 / 基本会了 / 我会了）。"
    },
    "source": {
     "origin": "original",

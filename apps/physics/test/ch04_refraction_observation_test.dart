@@ -86,6 +86,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(home: Ch04RefractionSeriesPage(source: src)),
     );
+    // 走查：预测前就要有折射示意图（分界面、法线、入射光线）。
+    expect(find.byKey(const Key('refr-figure')), findsOneWidget);
     for (var i = 0; i < 2; i++) {
       await tester.tap(find.text('向法线偏折').first);
       await tester.pump();
@@ -110,7 +112,7 @@ void main() {
       await tester.tap(find.byKey(const Key('refr-build-next')));
       await tester.pump();
     }
-    expect(find.textContaining('获得 2★'), findsOneWidget);
+    expect(find.textContaining('光路完成 2 / 2'), findsOneWidget);
     expectSettlementShown();
     await expectLater(
       find.byType(MaterialApp),

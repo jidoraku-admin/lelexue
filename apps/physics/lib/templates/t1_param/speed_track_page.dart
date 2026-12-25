@@ -51,7 +51,12 @@ class SpeedTrackPage extends StatefulWidget {
 
 class _SpeedTrackPageState extends State<SpeedTrackPage>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _run = AnimationController(vsync: this);
+  late final AnimationController _run = AnimationController(vsync: this)
+    ..addStatusListener((st) {
+      if (st == AnimationStatus.completed && mounted) {
+        setState(() => _ran = true);
+      }
+    });
   SpeedTrackData? _data;
   Object? _error;
   final Set<String> _played = {};
@@ -67,6 +72,8 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
   final List<SettlementLearnedItem> _learned = [];
   bool _solved = false;
   bool _finished = false;
+  // 小车跑到旗子处、秒表停住后，才显示秒表读数（学生要自己放车、自己读表）。
+  bool _ran = false;
   String? _tip;
 
   bool get _readOnly => widget.mode == TemplateMode.readOnly;
@@ -111,6 +118,7 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
     _scene = s;
     _run.stop();
     _run.value = 0;
+    _ran = false;
     _flag = 0;
     _flagRaw = 0;
     _unit = SpeedUnit.metersPerSecond;
@@ -128,6 +136,7 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
     _flagRaw = raw;
     _run.stop();
     _run.value = 0;
+    _ran = false;
     setState(() => _flag = raw.round().clamp(0, len.floor()).toDouble());
   }
 
@@ -262,7 +271,10 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
                 ),
                 if (widget.check != null)
                   TemplateChecks(
-                    spec: widget.check!,
+                    onFirstTry: (r) {
+                    if (mounted) setState(() => _results.addAll(r));
+                  },
+                  spec: widget.check!,
                     onPassed: widget.onCheckPassed ?? () {},
                     source: widget.checkSource,
                     mappingSource: widget.checkMappingSource,
@@ -318,7 +330,9 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
                   key: const Key('st-progress'),
                 ),
                 Text(
-                  d.text('measured', {'s': _fmt(_flag), 't': _fmt(_time)}),
+                  _ran || _solved
+                      ? d.text('measured', {'s': _fmt(_flag), 't': _fmt(_time)})
+                      : d.text('measuredWait', {'s': _fmt(_flag)}),
                   key: const Key('st-measured'),
                 ),
                 const SizedBox(height: 8),
@@ -425,12 +439,28 @@ class _TrackPainter extends CustomPainter {
       ..color = ink
       ..strokeWidth = 1;
     canvas.drawLine(const Offset(0, y), Offset(size.width, y), line);
-    for (var m = 0; m <= length.floor(); m += 5) {
-      canvas.drawLine(
-        Offset(x(m.toDouble()), y),
-        Offset(x(m.toDouble()), y + 8),
-        line,
-      );
+    // 刻度每隔 step 米一格并标数字（至少 4 格、至多 8 格），旗位置才读得出来。
+    var step = 1;
+    for (final c in const [1, 2, 5, 10, 20, 25, 50]) {
+      step = c;
+      if (length / c <= 8) break;
+    }
+    for (var m = 0; m <= length.floor(); m += step) {
+      final tx = x(m.toDouble());
+      canvas.drawLine(Offset(tx, y), Offset(tx, y + 8), line);
+      final tp = TextPainter(
+        text: TextSpan(
+          text: '$m',
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            color: ink,
+            fontSize: 11,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final dx = (tx - tp.width / 2).clamp(0.0, size.width - tp.width);
+      tp.paint(canvas, Offset(dx, y + 10));
     }
     // 小车（起点处的小方块）与终点旗。
     canvas.drawRRect(

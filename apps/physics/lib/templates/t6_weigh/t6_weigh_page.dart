@@ -319,6 +319,17 @@ class _T6WeighPageState extends State<T6WeighPage> {
   bool get _readOnly => widget.mode == TemplateMode.readOnly;
   WeighStep get _step => _scene!.steps[_stepIdx];
 
+  /// 三个入口用同一个引擎，标题按场景目标区分：天平读数、测密度、鉴宝。
+  String _pageTitle(WeighData d) {
+    final key = switch (_scene?.goal) {
+      'mass' => 'pageTitleMass',
+      'density' => 'pageTitleDensity',
+      'appraise' => 'pageTitleAppraise',
+      _ => 'pageTitle',
+    };
+    return d.texts.containsKey(key) ? d.text(key) : d.text('pageTitle');
+  }
+
   double get _rightG =>
       balanceMass([for (final i in _weights) _scene!.weightSet[i]], _rider);
 
@@ -904,7 +915,10 @@ class _T6WeighPageState extends State<T6WeighPage> {
           Text(d.text('finished', {'n': _hits}), key: const Key('w-finished')),
           if (widget.check != null)
             TemplateChecks(
-              spec: widget.check!,
+              onFirstTry: (r) {
+                    if (mounted) setState(() => _results.addAll(r));
+                  },
+                  spec: widget.check!,
               onPassed: widget.onCheckPassed ?? () {},
               source: widget.checkSource,
               mappingSource: widget.checkMappingSource,
@@ -981,7 +995,7 @@ class _T6WeighPageState extends State<T6WeighPage> {
     }
     return LessonScaffold(
       subject: 'physics',
-      title: d.text('pageTitle'),
+      title: _pageTitle(d),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
@@ -1111,6 +1125,16 @@ class CylinderPainter extends CustomPainter {
         Offset(cx + w / 2 - (long ? 14 : 7), y(v)),
         tick,
       );
+      if (long) {
+        final tp = TextPainter(
+          text: TextSpan(
+            text: v.round().toString(),
+            style: TextStyle(fontFamily: LxTheme.fontFamily, color: ink, fontSize: 11),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        tp.paint(canvas, Offset(cx + w / 2 + 4, y(v) - tp.height / 2));
+      }
     }
     canvas.drawLine(
       Offset(cx - w / 2, y(waterMl)),
