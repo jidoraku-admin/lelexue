@@ -56,6 +56,7 @@ class _RuinPageState extends State<RuinPage> {
   List<ChooseQuestion> _bank = const [];
   String? _hint;
   bool? _lastOk;
+  final List<bool> _results = [];
   final Map<String, ChooseQuestion> _byId = {};
 
   DateTime get _today => widget.today ?? DateTime.now();
@@ -125,6 +126,7 @@ class _RuinPageState extends State<RuinPage> {
       } else {
         _hint = q == null ? '答错了' : '答错了，正确答案：${q.options[q.answerIndex]}';
       }
+      _results.add(_lastOk!);
       _answered++;
       _cardSeed++;
     });
@@ -153,6 +155,7 @@ class _RuinPageState extends State<RuinPage> {
           _round = _buildRound(_bank);
           _answered = 0;
           _lit = 0;
+          _results.clear();
           _hint = null;
           _cardSeed++;
         }),
@@ -206,15 +209,83 @@ class _RuinPageState extends State<RuinPage> {
     );
   }
 
-  Widget _stones(int total) => Wrap(
-    key: const Key('ruin-stones'),
-    spacing: 4,
-    children: [
-      for (var i = 0; i < total; i++)
-        Icon(
-          Icons.square_rounded,
-          color: i < _lit ? const Color(0xFFF2B01E) : const Color(0xFFD9DCE5),
+  /// 遗迹石墙：每处遗迹一行石板；已答对的亮金，答错的留裂缝，
+  /// 当前要修的是一个带「?」的缺口，一行全对时标「已修复」。
+  Widget _stones(int total) {
+    final per = widget.questionsPerRuin;
+    Widget stone(int i) {
+      final Color bg;
+      final Widget child;
+      if (i < _results.length) {
+        final ok = _results[i];
+        bg = ok ? const Color(0xFFF2B01E) : const Color(0xFFB8BCC8);
+        child = Icon(
+          ok ? Icons.check_rounded : Icons.close_rounded,
+          size: 18,
+          color: Colors.white,
+        );
+      } else if (i == _results.length) {
+        bg = const Color(0xFFFFF3D6);
+        child = const Text(
+          '?',
+          style: TextStyle(
+            fontWeight: FontWeight.w900,
+            color: Color(0xFFB26A00),
+          ),
+        );
+      } else {
+        bg = const Color(0xFFE9EBF2);
+        child = const SizedBox.shrink();
+      }
+      return Container(
+        key: Key('ruin-stone-$i'),
+        width: 40,
+        height: 28,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(6),
+          border: i == _results.length
+              ? Border.all(color: const Color(0xFFF2B01E), width: 2)
+              : null,
         ),
-    ],
-  );
+        child: child,
+      );
+    }
+
+    final rows = <Widget>[];
+    for (var start = 0; start < total; start += per) {
+      final end = start + per < total ? start + per : total;
+      final done = end <= _results.length;
+      final allOk = done && _results.sublist(start, end).every((e) => e);
+      rows.add(
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 3),
+          child: Row(
+            children: [
+              for (var i = start; i < end; i++)
+                Padding(
+                  padding: const EdgeInsets.only(right: 4),
+                  child: stone(i),
+                ),
+              if (done)
+                Padding(
+                  padding: const EdgeInsets.only(left: 6),
+                  child: Text(
+                    allOk ? '已修复' : '还有裂缝',
+                    key: Key('ruin-row-${start ~/ per}'),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      );
+    }
+    return Column(
+      key: const Key('ruin-stones'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: rows,
+    );
+  }
 }
