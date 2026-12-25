@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../../content/chemistry_assets.dart';
 import '../../content/chemistry_edition.dart';
 import '../../content/triple_match_model.dart';
 import '../../scoring/chemistry_scoring.dart';
@@ -203,9 +204,13 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
           child: c.kind == TripleKind.picture
               ? Semantics(
                   label: '图：${c.label}',
-                  child: ChemSvg(
-                    chemistryAssetPath('images/triple/${c.groupId}.svg'),
-                    size: 44,
+                  // hub 里资源在包路径下，须用化学资源包读取。
+                  child: DefaultAssetBundle(
+                    bundle: chemistryBundle,
+                    child: ChemSvg(
+                      chemistryAssetPath('images/triple/${c.groupId}.svg'),
+                      size: 44,
+                    ),
                   ),
                 )
               : Text(

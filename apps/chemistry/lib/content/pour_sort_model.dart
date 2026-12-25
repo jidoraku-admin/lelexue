@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart' show AssetBundle;
 
 import 'chemistry_edition.dart';
@@ -138,5 +139,22 @@ String _str(Map m, String k) {
   return v;
 }
 
-Future<List<PourLevel>> loadPourLevels(AssetBundle bundle) async =>
-    parsePourLevels(await bundle.loadString(pourSortAssetPath));
+/// 各单元追加的倒水分类数据（文件缺失时忽略），避免多人同改一个文件。
+const _pourSortExtraFiles = [
+  'data/chemistry_pour_sort_u1_3.json',
+  'data/chemistry_pour_sort_u4_7.json',
+];
+
+Future<List<PourLevel>> loadPourLevels(AssetBundle bundle) async {
+  final out = parsePourLevels(await bundle.loadString(pourSortAssetPath));
+  for (final f in _pourSortExtraFiles) {
+    try {
+      out.addAll(
+        parsePourLevels(await bundle.loadString(chemistryAssetPath(f))),
+      );
+    } on FlutterError {
+      // 该文件还没有，跳过。
+    }
+  }
+  return out;
+}

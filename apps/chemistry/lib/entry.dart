@@ -958,11 +958,29 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       (def.kind == 'experiment' ? quizTail : buttons).add(w);
     }
 
+    // C-IN-109：1★「认识」三选一已被本课动手玩法覆盖的知识点不再单列入口，
+    // 题库仍留在数据里（掌握度由动手玩法按同一知识点记录）。
+    final opsCovered = <String>{
+      for (final f in _fragments)
+        if (f.level == 1) f.knowledgePointId,
+      for (final p in _pours)
+        if (p.level == 1) p.knowledgePointId,
+      for (final t in _triples)
+        if (t.level == 1) t.knowledgePointId,
+      if (lesson.entries.any(
+        (e) => const {'basket', 'labbench', 'match', 'drop'}.contains(e.kind),
+      ))
+        for (final p in lesson.points) chemistryCatalog.fullId(p),
+    };
+    bool level1Covered(List<Question> qs) =>
+        qs.isNotEmpty && qs.every((q) => opsCovered.contains(q.knowledgePointId));
+
     // 清单驱动的选择题题组（0024）：只取本课知识点的题，按 1★ → 2★ → 3★ 排列并依序开放。
     for (final level in [1, 2, 3]) {
       for (final entry in unit.questionSets) {
         final qs = mine(questions.of(entry.set));
         if (qs.isEmpty || ChemistryUnitGate.levelOf(qs) != level) continue;
+        if (level == 1 && level1Covered(qs)) continue;
         if (gate.blockers(n, qs).isNotEmpty) {
           buttons.add(
             _lockedButton(
@@ -1033,6 +1051,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     for (final level in [1, 2, 3]) {
       final step = extra.where((q) => q.level == level).toList();
       if (step.isEmpty) continue;
+      if (level == 1 && level1Covered(step)) continue;
       final label = stepLabel(level, lessonShortName(lesson));
       if (!gate.unlockAll &&
           lessonStepLocked(level, step, lessonPool, _scoring)) {
