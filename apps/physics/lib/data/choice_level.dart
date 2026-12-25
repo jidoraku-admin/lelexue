@@ -24,9 +24,13 @@ class ChoiceQuestion {
     required this.options,
     required this.correctIndex,
     this.lesson,
+    this.explain,
   });
 
   final String prompt;
+
+  /// 答错时针对本题的讲解（可选）；没有就用关卡统一的答错提示。
+  final String? explain;
 
   /// 所属课键（形如 `chNN-lM`，PH-IN-10 按课筛选）；未标注为空。
   final String? lesson;
@@ -175,6 +179,10 @@ class ChoiceLevelLoader {
           null => null,
           final String l when l.trim().isNotEmpty => l,
           _ => throw LevelFormatException('$where.lesson 须为非空字符串'),
+        },
+        explain: switch (q['explain']) {
+          final String e when e.trim().isNotEmpty => e,
+          _ => null,
         },
       ));
     }
