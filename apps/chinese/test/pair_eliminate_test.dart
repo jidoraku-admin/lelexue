@@ -8,6 +8,7 @@ import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/ui/pair_eliminate_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart' show SettlementPanel;
 
 import 'volume_paths.dart';
 
@@ -177,5 +178,9 @@ void main() {
     expect(next, findsNothing);
     expect(find.byKey(const ValueKey('session-result')), findsOneWidget);
     expect(completed, 1);
+    await expectLater(
+      find.byType(SettlementPanel),
+      matchesGoldenFile('goldens/ch137_pair_eliminate_settlement.png'),
+    );
   });
 }
