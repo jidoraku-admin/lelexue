@@ -16,16 +16,16 @@
               "line": "Hello!",
               "choices": [
                 {
-                  "text": "Hi!",
-                  "correct": true,
-                  "result": "老师笑着点头。",
-                  "anim": "smile"
-                },
-                {
                   "text": "Bye!",
                   "correct": false,
                   "result": "老师歪着头：我只是想打个招呼。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Hi!",
+                  "correct": true,
+                  "result": "老师笑着点头。",
+                  "anim": "smile"
                 }
               ]
             },
@@ -59,12 +59,6 @@
               "line": "Bye!",
               "choices": [
                 {
-                  "text": "Bye!",
-                  "correct": true,
-                  "result": "Sarah 挥挥手走远了。",
-                  "anim": "smile"
-                },
-                {
                   "text": "Hello!",
                   "correct": false,
                   "result": "Sarah 愣了一下：我是要走啦。",
@@ -75,6 +69,12 @@
                   "correct": false,
                   "result": "Sarah 笑了：现在是说再见的时候。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Bye!",
+                  "correct": true,
+                  "result": "Sarah 挥挥手走远了。",
+                  "anim": "smile"
                 }
               ]
             },
@@ -83,16 +83,16 @@
               "line": "What's your name?",
               "choices": [
                 {
-                  "text": "I'm Mike.",
-                  "correct": true,
-                  "result": "Sarah 记住了你的名字。",
-                  "anim": "smile"
-                },
-                {
                   "text": "Bye!",
                   "correct": false,
                   "result": "Sarah 说：我是问你的名字。",
                   "anim": "confused"
+                },
+                {
+                  "text": "I'm Mike.",
+                  "correct": true,
+                  "result": "Sarah 记住了你的名字。",
+                  "anim": "smile"
                 }
               ]
             }
@@ -126,16 +126,16 @@
               "line": "What's your name?",
               "choices": [
                 {
-                  "text": "I'm Sarah.",
-                  "correct": true,
-                  "result": "Mike 说：好听的名字！",
-                  "anim": "clap"
-                },
-                {
                   "text": "Hi!",
                   "correct": false,
                   "result": "Mike 说：我们已经打过招呼啦。",
                   "anim": "confused"
+                },
+                {
+                  "text": "I'm Sarah.",
+                  "correct": true,
+                  "result": "Mike 说：好听的名字！",
+                  "anim": "clap"
                 },
                 {
                   "text": "Bye!",
@@ -156,16 +156,16 @@
               "line": "Hello!",
               "choices": [
                 {
-                  "text": "Hi!",
-                  "correct": true,
-                  "result": "老师笑着点头，请你进教室。",
-                  "anim": "smile"
-                },
-                {
                   "text": "Bye!",
                   "correct": false,
                   "result": "老师歪着头：我只是想打个招呼。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Hi!",
+                  "correct": true,
+                  "result": "老师笑着点头，请你进教室。",
+                  "anim": "smile"
                 }
               ]
             },
@@ -223,16 +223,16 @@
               "line": "Hi! What's your name?",
               "choices": [
                 {
-                  "text": "I'm Mike.",
-                  "correct": true,
-                  "result": "Sarah 说：好听的名字！",
-                  "anim": "smile"
-                },
-                {
                   "text": "Hello, hello!",
                   "correct": false,
                   "result": "Sarah 笑着等你说出名字。",
                   "anim": "confused"
+                },
+                {
+                  "text": "I'm Mike.",
+                  "correct": true,
+                  "result": "Sarah 说：好听的名字！",
+                  "anim": "smile"
                 }
               ]
             },
@@ -271,16 +271,16 @@
               "line": "This is my mum.",
               "choices": [
                 {
-                  "text": "Nice to meet you.",
-                  "correct": true,
-                  "result": "妈妈笑着说：我也很高兴认识你。",
-                  "anim": "smile"
-                },
-                {
                   "text": "Yes, it is.",
                   "correct": false,
                   "result": "Mike 说：我不是在问问题呀。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Nice to meet you.",
+                  "correct": true,
+                  "result": "妈妈笑着说：我也很高兴认识你。",
+                  "anim": "smile"
                 }
               ]
             },
@@ -289,16 +289,16 @@
               "line": "This is my grandma.",
               "choices": [
                 {
-                  "text": "Nice to meet you.",
-                  "correct": true,
-                  "result": "奶奶笑眯眯地点点头。",
-                  "anim": "smile"
-                },
-                {
                   "text": "I'm Sarah.",
                   "correct": false,
                   "result": "奶奶说：我知道你是 Sarah。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Nice to meet you.",
+                  "correct": true,
+                  "result": "奶奶笑眯眯地点点头。",
+                  "anim": "smile"
                 }
               ]
             }
@@ -357,16 +357,16 @@
               "line": "Is this your sister?",
               "choices": [
                 {
-                  "text": "Yes, it is.",
-                  "correct": true,
-                  "result": "Mike 点头：她是我姐姐。",
-                  "anim": "smile"
-                },
-                {
                   "text": "Nice to meet you.",
                   "correct": false,
                   "result": "Mike 歪头：我在问你问题。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Yes, it is.",
+                  "correct": true,
+                  "result": "Mike 点头：她是我姐姐。",
+                  "anim": "smile"
                 }
               ]
             },
@@ -377,7 +377,7 @@
                 {
                   "text": "No, it's my cousin.",
                   "correct": true,
-                  "result": "Mike 笑着说：他是表弟。",
+                  "result": "堂（表）亲笑着挥了挥手。",
                   "anim": "smile"
                 },
                 {
@@ -406,16 +406,16 @@
               "line": "Is this your uncle?",
               "choices": [
                 {
-                  "text": "No, it's my dad.",
-                  "correct": true,
-                  "result": "Mike 笑了：对，他是爸爸。",
-                  "anim": "smile"
-                },
-                {
                   "text": "Yes, it is.",
                   "correct": false,
                   "result": "Mike 说：不对哦，再看看。",
                   "anim": "confused"
+                },
+                {
+                  "text": "No, it's my dad.",
+                  "correct": true,
+                  "result": "Mike 笑了：对，他是爸爸。",
+                  "anim": "smile"
                 }
               ]
             },
@@ -424,16 +424,16 @@
               "line": "Is this your aunt?",
               "choices": [
                 {
-                  "text": "Yes, it is.",
-                  "correct": true,
-                  "result": "Mike 点头：这是我阿姨。",
-                  "anim": "smile"
-                },
-                {
                   "text": "No, it's my cousin.",
                   "correct": false,
                   "result": "Mike 说：她比表弟大很多呢。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Yes, it is.",
+                  "correct": true,
+                  "result": "Mike 点头：这是我阿姨。",
+                  "anim": "smile"
                 }
               ]
             }
@@ -471,12 +471,6 @@
               "line": "What's that?",
               "choices": [
                 {
-                  "text": "It's a monkey.",
-                  "correct": true,
-                  "result": "小猴子在树上翻了个跟头。",
-                  "anim": "smile"
-                },
-                {
                   "text": "It's a panda.",
                   "correct": false,
                   "result": "导游说：那边是猴子。",
@@ -487,6 +481,12 @@
                   "correct": false,
                   "result": "导游说：我在问那是什么。",
                   "anim": "confused"
+                },
+                {
+                  "text": "It's a monkey.",
+                  "correct": true,
+                  "result": "小猴子在树上翻了个跟头。",
+                  "anim": "smile"
                 }
               ]
             }
@@ -502,16 +502,16 @@
               "line": "Good morning.",
               "choices": [
                 {
-                  "text": "Good morning.",
-                  "correct": true,
-                  "result": "导游向你点点头。",
-                  "anim": "smile"
-                },
-                {
                   "text": "What's this?",
                   "correct": false,
                   "result": "导游说：我是在跟你问好。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Good morning.",
+                  "correct": true,
+                  "result": "导游向你点点头。",
+                  "anim": "smile"
                 }
               ]
             },
@@ -551,16 +551,16 @@
               "line": "Do you have a pet?",
               "choices": [
                 {
-                  "text": "Yes, I do.",
-                  "correct": true,
-                  "result": "店员说：那给它买点好吃的吧。",
-                  "anim": "smile"
-                },
-                {
                   "text": "It's a rabbit.",
                   "correct": false,
                   "result": "店员眨了眨眼睛：我问的是你有没有宠物。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Yes, I do.",
+                  "correct": true,
+                  "result": "店员说：那给它买点好吃的吧。",
+                  "anim": "smile"
                 }
               ]
             },
@@ -569,16 +569,16 @@
               "line": "Do you have a rabbit?",
               "choices": [
                 {
-                  "text": "No, I don't.",
-                  "correct": true,
-                  "result": "店员说：那你看看我们的小兔子吧。",
-                  "anim": "smile"
-                },
-                {
                   "text": "It's a rabbit.",
                   "correct": false,
                   "result": "店员说：我在问你有没有。",
                   "anim": "confused"
+                },
+                {
+                  "text": "No, I don't.",
+                  "correct": true,
+                  "result": "店员说：那你看看我们的小兔子吧。",
+                  "anim": "smile"
                 }
               ]
             }
@@ -641,16 +641,16 @@
               "line": "Do you like apples?",
               "choices": [
                 {
-                  "text": "Yes, I do.",
-                  "correct": true,
-                  "result": "摊主笑着递来一个苹果。",
-                  "anim": "smile"
-                },
-                {
                   "text": "We can water the flowers.",
                   "correct": false,
                   "result": "摊主说：我在问你喜不喜欢苹果。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Yes, I do.",
+                  "correct": true,
+                  "result": "摊主笑着递来一个苹果。",
+                  "anim": "smile"
                 }
               ]
             },
@@ -690,16 +690,16 @@
               "line": "I like bananas.",
               "choices": [
                 {
-                  "text": "Me too.",
-                  "correct": true,
-                  "result": "农夫摘了一把香蕉给你。",
-                  "anim": "smile"
-                },
-                {
                   "text": "No, I don't.",
                   "correct": false,
                   "result": "农夫说：你也喜欢吗？",
                   "anim": "confused"
+                },
+                {
+                  "text": "Me too.",
+                  "correct": true,
+                  "result": "农夫摘了一把香蕉给你。",
+                  "anim": "smile"
                 }
               ]
             },
@@ -708,16 +708,16 @@
               "line": "I like apples.",
               "choices": [
                 {
-                  "text": "Me too.",
-                  "correct": true,
-                  "result": "农夫笑着递来一个苹果。",
-                  "anim": "smile"
-                },
-                {
                   "text": "No, I don't.",
                   "correct": false,
                   "result": "农夫说：你也喜欢吗？",
                   "anim": "confused"
+                },
+                {
+                  "text": "Me too.",
+                  "correct": true,
+                  "result": "农夫笑着递来一个苹果。",
+                  "anim": "smile"
                 }
               ]
             }
@@ -776,16 +776,16 @@
               "line": "Plants need air, water and sun.",
               "choices": [
                 {
-                  "text": "Thank you.",
-                  "correct": true,
-                  "result": "老师笑着让你坐下。",
-                  "anim": "smile"
-                },
-                {
                   "text": "Do you like apples?",
                   "correct": false,
                   "result": "老师说：这不是老师的问题。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Thank you.",
+                  "correct": true,
+                  "result": "老师笑着让你坐下。",
+                  "anim": "smile"
                 }
               ]
             },
@@ -823,16 +823,16 @@
               "line": "What colour is it?",
               "choices": [
                 {
-                  "text": "It's blue.",
-                  "correct": true,
-                  "result": "老师在黑板上画上了蓝色。",
-                  "anim": "smile"
-                },
-                {
                   "text": "I like red.",
                   "correct": false,
                   "result": "老师说：我问的是它的颜色。",
                   "anim": "confused"
+                },
+                {
+                  "text": "It's blue.",
+                  "correct": true,
+                  "result": "老师在黑板上画上了蓝色。",
+                  "anim": "smile"
                 }
               ]
             },
@@ -841,16 +841,16 @@
               "line": "Do you like white?",
               "choices": [
                 {
-                  "text": "Yes, I do.",
-                  "correct": true,
-                  "result": "老师递给你一支白色的笔。",
-                  "anim": "smile"
-                },
-                {
                   "text": "It's white.",
                   "correct": false,
                   "result": "老师说：我在问你喜不喜欢。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Yes, I do.",
+                  "correct": true,
+                  "result": "老师递给你一支白色的笔。",
+                  "anim": "smile"
                 }
               ]
             }
@@ -909,16 +909,16 @@
               "line": "What colours do you like?",
               "choices": [
                 {
-                  "text": "I like red and pink.",
-                  "correct": true,
-                  "result": "店员给你拿来红色和粉色的笔。",
-                  "anim": "smile"
-                },
-                {
                   "text": "It's blue.",
                   "correct": false,
                   "result": "店员说：我问的是你喜欢什么颜色。",
                   "anim": "confused"
+                },
+                {
+                  "text": "I like red and pink.",
+                  "correct": true,
+                  "result": "店员给你拿来红色和粉色的笔。",
+                  "anim": "smile"
                 }
               ]
             },
@@ -952,16 +952,16 @@
               "line": "Red and blue make purple.",
               "choices": [
                 {
-                  "text": "Thank you.",
-                  "correct": true,
-                  "result": "老师笑着点点头。",
-                  "anim": "smile"
-                },
-                {
                   "text": "It's green.",
                   "correct": false,
                   "result": "老师说：这不是回答。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Thank you.",
+                  "correct": true,
+                  "result": "老师笑着点点头。",
+                  "anim": "smile"
                 }
               ]
             },
@@ -970,16 +970,16 @@
               "line": "I like black.",
               "choices": [
                 {
-                  "text": "Me too.",
-                  "correct": true,
-                  "result": "老师说：黑色也很酷。",
-                  "anim": "smile"
-                },
-                {
                   "text": "It's black.",
                   "correct": false,
                   "result": "老师说：我是在说我喜欢黑色。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Me too.",
+                  "correct": true,
+                  "result": "老师说：黑色也很酷。",
+                  "anim": "smile"
                 }
               ]
             }
@@ -1017,12 +1017,6 @@
               "line": "I'm six years old.",
               "choices": [
                 {
-                  "text": "Me too.",
-                  "correct": true,
-                  "result": "朋友说：我们一样大！",
-                  "anim": "smile"
-                },
-                {
                   "text": "Two.",
                   "correct": false,
                   "result": "朋友说：我在说我的年龄。",
@@ -1033,6 +1027,12 @@
                   "correct": false,
                   "result": "朋友说：这不是回答。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Me too.",
+                  "correct": true,
+                  "result": "朋友说：我们一样大！",
+                  "anim": "smile"
                 }
               ]
             }
@@ -1048,16 +1048,16 @@
               "line": "How many?",
               "choices": [
                 {
-                  "text": "Three.",
-                  "correct": true,
-                  "result": "老师竖起三根手指。",
-                  "anim": "smile"
-                },
-                {
                   "text": "I'm five years old.",
                   "correct": false,
                   "result": "老师说：我问的是几个。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Three.",
+                  "correct": true,
+                  "result": "老师竖起三根手指。",
+                  "anim": "smile"
                 }
               ]
             },
@@ -1097,16 +1097,16 @@
               "line": "It's ten yuan.",
               "choices": [
                 {
-                  "text": "Here you are.",
-                  "correct": true,
-                  "result": "店主笑着收下钱。",
-                  "anim": "smile"
-                },
-                {
                   "text": "Two.",
                   "correct": false,
                   "result": "店主说：我在说价钱。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Here you are.",
+                  "correct": true,
+                  "result": "店主笑着收下钱。",
+                  "anim": "smile"
                 }
               ]
             },
@@ -1115,16 +1115,16 @@
               "line": "That's ten yuan, please.",
               "choices": [
                 {
-                  "text": "Here you are.",
-                  "correct": true,
-                  "result": "店主说：谢谢！",
-                  "anim": "smile"
-                },
-                {
                   "text": "Two.",
                   "correct": false,
                   "result": "店主说：先付钱哦。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Here you are.",
+                  "correct": true,
+                  "result": "店主说：谢谢！",
+                  "anim": "smile"
                 }
               ]
             }
@@ -1158,12 +1158,6 @@
               "line": "Cut the cake.",
               "choices": [
                 {
-                  "text": "Happy birthday!",
-                  "correct": true,
-                  "result": "大家一起唱起了生日歌。",
-                  "anim": "smile"
-                },
-                {
                   "text": "Two.",
                   "correct": false,
                   "result": "朋友说：这不是回答。",
@@ -1174,6 +1168,12 @@
                   "correct": false,
                   "result": "朋友说：蛋糕还没吃呢。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Happy birthday!",
+                  "correct": true,
+                  "result": "大家一起唱起了生日歌。",
+                  "anim": "smile"
                 }
               ]
             }
