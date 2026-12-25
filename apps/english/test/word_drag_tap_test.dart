@@ -1,50 +1,81 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_english/data/speech_player.dart';
-import 'package:lelexue_english/ui/en_word_drag_view.dart';
-import 'package:lelexue_english/ui/word_drag_page.dart';
+import 'package:lelexue_english/domain/word_drag_round.dart';
+import 'package:lelexue_english/ui/en_drag_build_view.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// EN-T-406：词卡拖拼点选入格——点块自动进下一个空槽、点已放的块退回，真点击拼完一词。
+/// EN-T-406：词卡拖拼点选入格。点块进下一个空槽、点已放的块退回；5 字母槽与检查钮留足间距。
 void main() {
-  SpeechPlayer.enabled = false;
-  testWidgets('词卡拖拼：点块入格、点已放块退回、点完检查拼对', (tester) async {
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(390, 900);
+  testWidgets('点字母块依次入格，点已放的块退回，点检查拼对', (tester) async {
+    final round = WordDragRound(
+      items: const [
+        WordDragItem(
+          id: 'apple',
+          word: 'apple',
+          parts: ['a', 'p', 'p', 'l', 'e'],
+          zh: '苹果',
+        ),
+      ],
+    );
+    var submitted = 0;
     await tester.pumpWidget(
-      const MaterialApp(
-        home: WordDragPage(assetPath: 'assets/data/pep/unit1.json'),
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: EnBuildView(
+              engine: round.engine,
+              onSubmitted: (r) {
+                submitted++;
+                round.noteResult(r.completed);
+              },
+            ),
+          ),
+        ),
       ),
     );
-    final view = find.byType(EnWordDragView);
-    for (var i = 0; i < 40 && view.evaluate().isEmpty; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 200)),
-      );
-      await tester.pump(const Duration(milliseconds: 100));
-    }
-    expect(view, findsOneWidget);
-    final engine = tester.widget<EnWordDragView>(view).engine;
-    final n = engine.config.slots.length;
 
-    // 点第一个块：进 s0；再点已放的 s0：退回。
-    await tester.tap(find.byKey(const ValueKey('part-p0')));
+    Finder tray(String l) => find.descendant(
+      of: find.byKey(const ValueKey('en-drag-tray')),
+      matching: find.text(l),
+    );
+    Finder slotText(int i, String l) => find.descendant(
+      of: find.byKey(ValueKey('slot-s$i')),
+      matching: find.text(l),
+    );
+
+    // 点 a → 进第 1 槽。
+    await tester.tap(tray('a'));
     await tester.pump();
-    expect(engine.placements.keys, ['s0']);
+    expect(slotText(0, 'a'), findsOneWidget);
+    // 点已放的 a 退回。
     await tester.tap(find.byKey(const ValueKey('slot-s0')));
     await tester.pump();
-    expect(engine.placements, isEmpty);
+    expect(slotText(0, 'a'), findsNothing);
+    expect(tray('a'), findsOneWidget);
 
-    // 按下标逐个点块：每点一个进下一个空槽，最终全对。
-    for (var k = 0; k < n; k++) {
-      await tester.tap(find.byKey(ValueKey('part-p$k')));
+    // 按 a p p l e 逐个点，全部点选入格。
+    for (final l in ['a', 'p', 'p', 'l', 'e']) {
+      await tester.tap(tray(l).first);
       await tester.pump();
-      expect(engine.placements['s$k'], 'p$k');
     }
+    for (var i = 0; i < 5; i++) {
+      expect(
+        find.descendant(
+          of: find.byKey(ValueKey('slot-s$i')),
+          matching: find.byType(Text),
+        ),
+        findsOneWidget,
+        reason: '槽 $i 已有块',
+      );
+    }
+
+    // 5 个字母分两行：第二行槽与检查钮至少隔 30。
+    final lastSlot = tester.getRect(find.byKey(const ValueKey('slot-s4')));
+    final check = tester.getRect(find.text('检查'));
+    expect(check.top - lastSlot.bottom, greaterThanOrEqualTo(30));
+
     await tester.tap(find.text('检查'));
-    await tester.pump(const Duration(milliseconds: 400));
-    expect(engine.completed, isTrue);
-    expect(find.byKey(const ValueKey('word-drag-next')), findsOneWidget);
+    await tester.pump();
+    expect(submitted, 1);
+    expect(round.wordDone, isTrue);
   });
 }

@@ -1,4 +1,4 @@
-import 'en_word_drag_view.dart';
+import 'package:lelexue_english/ui/en_tile.dart';
 
 import '../feedback_entry.dart';
 
@@ -11,6 +11,7 @@ import '../data/unit_repository.dart';
 import '../domain/unit.dart';
 import '../domain/word_drag_adapter.dart';
 import '../domain/word_drag_round.dart';
+import 'en_drag_build_view.dart';
 import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 import 'word_icon.dart';
@@ -150,7 +151,10 @@ class _WordDragPageState extends State<WordDragPage> {
                 Text(
                   item.zh,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 20),
+                  style: TextStyle(
+                    fontFamily: LxTheme.fontFamily,
+                    fontSize: 20,
+                  ),
                 ),
                 TextButton.icon(
                   key: const ValueKey('word-drag-listen'),
@@ -164,13 +168,17 @@ class _WordDragPageState extends State<WordDragPage> {
                   height: 340,
                   child: SingleChildScrollView(
                     reverse: true,
-                    child: EnWordDragView(
-                      key: ValueKey('word-drag-${r.index}-${r.engine.hashCode}'),
-                      engine: r.engine,
-                      submitLabel: '检查',
-                      undoLabel: '撤回',
-                      clearLabel: '清空',
-                      onSubmitted: _afterSubmit,
+                    child: EnDragScope(
+                      child: EnBuildView(
+                        key: ValueKey(
+                          'word-drag-${r.index}-${r.engine.hashCode}',
+                        ),
+                        engine: r.engine,
+                        submitLabel: '检查',
+                        undoLabel: '撤回',
+                        clearLabel: '清空',
+                        onSubmitted: _afterSubmit,
+                      ),
                     ),
                   ),
                 ),

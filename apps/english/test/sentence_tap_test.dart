@@ -104,6 +104,48 @@ void main() {
     });
   });
 
+  testWidgets('点词成句：点掉一张后其余词卡位置不变（EN-T-406）', (tester) async {
+    tester.view.physicalSize = const Size(390, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      const MaterialApp(home: SentenceTapPage(assetPath: _unit)),
+    );
+    for (var i = 0; i < 25; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 200)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      if (find.byKey(const ValueKey('sentence-tap-zh')).evaluate().isNotEmpty) {
+        break;
+      }
+    }
+    await tester.pump(const Duration(seconds: 5));
+    final data = jsonDecode(
+      File('assets/data/pep/sentence_tap.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final byZh = {
+      for (final i in sentenceTapItemsFromJson(data, 'unit1', count: 99))
+        i.zh: i,
+    };
+    final zh = (tester.widget(
+      find.byKey(const ValueKey('sentence-tap-zh')),
+    ) as Text).data!;
+    final words = byZh[zh]!.words;
+    Finder card(String w) =>
+        find.descendant(of: find.byType(Wrap), matching: find.text(w));
+    final before = {
+      for (final w in words.skip(1).toSet())
+        w: tester.getTopLeft(card(w).first),
+    };
+    await tester.tap(card(words.first).first);
+    await tester.pump(const Duration(seconds: 1));
+    for (final w in words.skip(1).toSet()) {
+      if (w == words.first) continue;
+      expect(tester.getTopLeft(card(w).first), before[w], reason: '$w 位置不变');
+    }
+  });
+
   for (final width in [390.0, 1280.0]) {
     testWidgets('点词成句：${width.toInt()} 宽能打开、玩到结算页', (tester) async {
       tester.view.physicalSize = Size(width, 900);

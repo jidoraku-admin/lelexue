@@ -1,0 +1,236 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/game_kit/engines.dart';
+import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import 'en_tile.dart';
+
+/// 词卡拖拼用的拖拼视图（EN-T-406）：共通 DragBuildView 的英语版。
+/// 与共通版的区别：①点托盘里的块直接放进下一个空槽，点已放的块退回，拖也可；
+/// ②槽区与托盘、托盘与按钮之间留足间距，5 个字母换行后第二行槽不贴近检查钮；
+/// ③块上的字走 [enTileStyle]，不依赖宿主主题。放置、判定、锁定、提示仍全由 [DragBuildEngine] 完成。
+class EnBuildView extends StatefulWidget {
+  const EnBuildView({
+    super.key,
+    required this.engine,
+    this.submitLabel = '检查',
+    this.undoLabel = '撤回',
+    this.clearLabel = '清空',
+    this.onSubmitted,
+  });
+
+  final DragBuildEngine engine;
+  final String submitLabel;
+  final String undoLabel;
+  final String clearLabel;
+  final ValueChanged<BuildResult>? onSubmitted;
+
+  @override
+  State<EnBuildView> createState() => _EnBuildViewState();
+}
+
+class _EnBuildViewState extends State<EnBuildView> {
+  BuildResult? _last;
+
+  DragBuildEngine get _e => widget.engine;
+
+  DragPart _part(String id) => _e.config.parts.firstWhere((p) => p.id == id);
+  String _labelOf(String id) => _part(id).label ?? id;
+
+  void _place(String slotId, String partId) => setState(() {
+    _e.place(slotId, partId);
+    _last = null;
+  });
+
+  /// 点托盘里的块：放进第一个没有块、没锁的槽（按行列顺序）。
+  void _tapPart(String partId) {
+    if (_e.completed) return;
+    final slots = [..._e.config.slots]
+      ..sort((a, b) {
+        final r = (a.row ?? 0).compareTo(b.row ?? 0);
+        return r != 0 ? r : (a.col ?? 0).compareTo(b.col ?? 0);
+      });
+    for (final s in slots) {
+      if (!_e.placements.containsKey(s.id) && !_e.isLocked(s.id)) {
+        _place(s.id, partId);
+        return;
+      }
+    }
+  }
+
+  /// 点槽：有块就退回托盘；没块而选中了块则放进来。
+  void _tapSlot(DragSlot slot) => setState(() {
+    if (_e.placements.containsKey(slot.id)) {
+      _e.remove(slot.id);
+    } else if (_e.selectedPart != null) {
+      _e.tapSlot(slot.id);
+    }
+    _last = null;
+  });
+
+  void _submit() {
+    setState(() => _last = _e.submit());
+    widget.onSubmitted?.call(_last!);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final done = _e.completed;
+    final hints = <String>[
+      if (_last != null && !done && _e.hintsAvailable)
+        for (final id in _e.placements.values.toSet())
+          if (_e.hintFor(id) != null) _e.hintFor(id)!,
+    ];
+    final placed = _e.placements.values.toSet();
+    final trayIds = [
+      for (final id in _e.tray)
+        if (_part(id).reusable || !placed.contains(id)) id,
+    ];
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _board(),
+        const SizedBox(height: 16),
+        Wrap(
+          key: const ValueKey('en-drag-tray'),
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
+          children: [for (final id in trayIds) _trayPart(id, done)],
+        ),
+        if (done)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              '搭建完成！',
+              textAlign: TextAlign.center,
+              style: enTileStyle(fontSize: 16),
+            ),
+          ),
+        for (final h in hints) Text('提示：$h', style: enTileStyle(fontSize: 14)),
+        // 与槽区、托盘留出固定间距，5 个字母换行后检查钮也不贴近第二行槽。
+        const SizedBox(height: 20),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            TextButton(
+              onPressed: done || !_e.canUndo
+                  ? null
+                  : () => setState(() {
+                      _e.undo();
+                      _last = null;
+                    }),
+              child: Text(widget.undoLabel),
+            ),
+            TextButton(
+              onPressed: done
+                  ? null
+                  : () => setState(() {
+                      _e.clear();
+                      _last = null;
+                    }),
+              child: Text(widget.clearLabel),
+            ),
+            const SizedBox(width: 12),
+            GameSubmitButton(
+              onPressed: done ? null : _submit,
+              label: widget.submitLabel,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _board() {
+    final rows = <int, List<DragSlot>>{};
+    for (final s in _e.config.slots) {
+      rows.putIfAbsent(s.row ?? 0, () => []).add(s);
+    }
+    final keys = rows.keys.toList()..sort();
+    return Column(
+      children: [
+        for (final r in keys)
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (final s
+                  in (rows[r]!
+                    ..sort((a, b) => (a.col ?? 0).compareTo(b.col ?? 0))))
+                Padding(padding: const EdgeInsets.all(3), child: _slot(s)),
+            ],
+          ),
+      ],
+    );
+  }
+
+  Widget _slot(DragSlot slot) {
+    final partId = _e.placements[slot.id];
+    final ok = _last?.perSlot?[slot.id];
+    final locked = _e.isLocked(slot.id);
+    var color = const Color(0xFFF3F3F3);
+    if (ok == true && partId != null) color = const Color(0xFFDFF5E1);
+    if (ok == false) color = const Color(0xFFFFE3E0);
+    if (_e.completed && partId != null) color = const Color(0xFFDFF5E1);
+    return DragTarget<String>(
+      key: ValueKey('slot-${slot.id}'),
+      onWillAcceptWithDetails: (d) =>
+          slot.acceptsKind.contains(_part(d.data).kind) && !locked,
+      onAcceptWithDetails: (d) => _place(slot.id, d.data),
+      builder: (context, candidate, _) => GestureDetector(
+        onTap: () => _tapSlot(slot),
+        child: Container(
+          width: 64,
+          height: 56,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              width: candidate.isNotEmpty ? 2 : 1,
+              color: candidate.isNotEmpty
+                  ? const Color(0xFF2962FF)
+                  : const Color(0xFFBDBDBD),
+            ),
+          ),
+          child: partId == null
+              ? null
+              : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (locked) const Icon(Icons.lock, size: 14),
+                    Flexible(
+                      child: Text(
+                        _labelOf(partId),
+                        style: enTileStyle(fontSize: 22),
+                      ),
+                    ),
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+
+  Widget _trayPart(String id, bool done) {
+    final chip = Material(
+      color: const Color(0xFFF3F3F3),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      child: Container(
+        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+        alignment: Alignment.center,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        child: Text(_labelOf(id), style: enTileStyle(fontSize: 22)),
+      ),
+    );
+    if (done) return KeyedSubtree(key: ValueKey('part-$id'), child: chip);
+    return Draggable<String>(
+      key: ValueKey('part-$id'),
+      data: id,
+      feedback: Opacity(opacity: 0.8, child: chip),
+      childWhenDragging: Opacity(opacity: 0.3, child: chip),
+      child: GestureDetector(onTap: () => _tapPart(id), child: chip),
+    );
+  }
+}

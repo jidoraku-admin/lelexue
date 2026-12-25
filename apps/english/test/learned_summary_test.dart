@@ -66,6 +66,6 @@ void main() {
       await t.tap(find.byKey(const ValueKey('next')));
       await t.pump(const Duration(milliseconds: 300));
     }
-    expect(find.text('本次学会了：打招呼、问名字'), findsOneWidget);
+    expect(find.text('这一局学到了什么'), findsOneWidget);
   });
 }

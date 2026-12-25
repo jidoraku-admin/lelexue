@@ -60,6 +60,7 @@ void main() {
       }
 
       expect(find.text('过关！'), findsOneWidget, reason: level.id);
+      await tester.ensureVisible(find.text('返回地图'));
       await tester.tap(find.text('返回地图'));
       await tester.pumpAndSettle();
     }

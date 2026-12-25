@@ -149,39 +149,54 @@ class _TilePracticePageState extends State<TilePracticePage> {
             ),
           ),
         ),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final p in unplaced)
-              Draggable<TilePiece>(
-                key: Key('tile-piece-${p.id}'),
-                data: p,
-                feedback: _PieceShape(piece: p, size: cellSize, opacity: .7),
-                childWhenDragging: const SizedBox.shrink(),
-                child: GestureDetector(
-                  key: Key('tile-pick-${p.id}'),
-                  onTap: () => setState(
-                    () => _selected = _selected == p.id ? null : p.id,
-                  ),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      border: _selected == p.id
-                          ? Border.all(color: const Color(0xFFFFB300), width: 3)
-                          : null,
+        // MA-109：拼块排成一行，太宽时整体缩小，不再上下堆成 L 形。
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final p in unplaced)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Draggable<TilePiece>(
+                    key: Key('tile-piece-${p.id}'),
+                    data: p,
+                    feedback: _PieceShape(
+                      piece: p,
+                      size: cellSize,
+                      opacity: .7,
                     ),
-                    child: _PieceShape(piece: p, size: cellSize),
+                    childWhenDragging: const SizedBox.shrink(),
+                    child: GestureDetector(
+                      key: Key('tile-pick-${p.id}'),
+                      onTap: () => setState(
+                        () => _selected = _selected == p.id ? null : p.id,
+                      ),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          border: _selected == p.id
+                              ? Border.all(
+                                  color: const Color(0xFFFFB300),
+                                  width: 3,
+                                )
+                              : null,
+                        ),
+                        child: _PieceShape(piece: p, size: cellSize),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 4),
         const Text('先数一数：摆上去的方块一共几格？', key: Key('tile-count-ask')),
         Wrap(
           spacing: 6,
           children: [
             for (var n = 0; n <= totalCells; n++)
               ChoiceChip(
+                visualDensity: VisualDensity.compact,
                 key: Key('tile-count-$n'),
                 label: Text('$n'),
                 selected: _count == n,
@@ -383,37 +398,51 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
       );
     }
     final item = widget.items[_index];
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        children: [
-          Text(
+    // MA-109：「下一关」固定在底部（占位不变），出现时页面不位移。
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: Text(
             '第 ${_index + 1} / ${widget.items.length} 关',
             key: const Key('tile-progress'),
           ),
-          if (_solved)
-            ElevatedButton(
-              key: const Key('tile-next'),
-              onPressed: () => setState(() {
-                _index++;
-                _missed = false;
-                _solved = false;
-              }),
-              child: Text(_index + 1 >= widget.items.length ? '完成' : '下一关'),
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: TilePracticePage(
+              key: ValueKey(item.id),
+              item: item,
+              onMiss: () => _missed = true,
+              onDone: () {
+                if (_solved) return;
+                _solved = true;
+                _record();
+                setState(() {});
+              },
             ),
-          TilePracticePage(
-            key: ValueKey(item.id),
-            item: item,
-            onMiss: () => _missed = true,
-            onDone: () {
-              if (_solved) return;
-              _solved = true;
-              _record();
-              setState(() {});
-            },
           ),
-        ],
-      ),
+        ),
+        SizedBox(
+          height: 64,
+          child: _solved
+              ? Center(
+                  child: ElevatedButton(
+                    key: const Key('tile-next'),
+                    onPressed: () => setState(() {
+                      _index++;
+                      _missed = false;
+                      _solved = false;
+                    }),
+                    child: Text(
+                      _index + 1 >= widget.items.length ? '完成' : '下一关',
+                    ),
+                  ),
+                )
+              : null,
+        ),
+      ],
     );
   }
 }

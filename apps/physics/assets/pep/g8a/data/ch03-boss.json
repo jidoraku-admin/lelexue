@@ -20,7 +20,7 @@
       "wrong": "未答对。{explanation}",
       "retryOne": "再试一次",
       "cleared": "击败 Boss！造成 {damage} 点伤害，通过{chapter}章 Boss。",
-      "back": "返回"
+      "back": "下一步"
   },
   "items": [
     {"id": "physics.g8.v1.u03.i701", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u03", "knowledgePoints": ["physics.g8.v1.u03.k001"], "itemType": "physics.choice", "level": 1, "difficulty": 2, "stem": {"text": "常用液体温度计是根据什么原理制成的？"}, "options": [{"text": "液体的热胀冷缩"}, {"text": "液体的蒸发"}, {"text": "液体的凝固"}, {"text": "液体的沸腾"}], "answer": {"kind": "choice", "index": 0}, "explanation": {"text": "液体受热体积膨胀、受冷体积收缩，液柱高度随之变化，据此读出温度。"}, "source": {"origin": "original", "reference": "人教版八年级上册第三章第 1–4 节（概括，不入库原文）。上线前题目须真人审核", "generator": "manual"}, "version": 1, "status": "draft"},

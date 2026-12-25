@@ -11,6 +11,6 @@
     "summary": "本关结束：答对 {correct} / {total}",
     "passed": "已通关。",
     "failed": "未通关：需正确率 ≥80% 且不少于 5 题。",
-    "back": "返回观测区"
+    "back": "下一步"
   }
 }

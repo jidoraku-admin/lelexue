@@ -1,6 +1,23 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart'
-    show Center, Color, Icon, IconData, Icons, SizedBox, Widget;
+    show
+        Alignment,
+        Border,
+        BoxDecoration,
+        BoxShape,
+        Center,
+        Color,
+        Container,
+        FontWeight,
+        Icon,
+        IconData,
+        Icons,
+        SizedBox,
+        Text,
+        TextStyle,
+        Widget;
+
+import 'package:shared/widgets/widgets.dart' show LxTheme;
 
 import '../domain/learn_content.dart';
 
@@ -110,23 +127,49 @@ const Map<String, IconData> _byWord = {
   'tomatoes with eggs': Icons.dinner_dining,
 };
 
-const List<IconData> _fallback = [
-  Icons.star,
-  Icons.auto_awesome,
-  Icons.favorite,
-  Icons.emoji_objects,
-];
-
 /// 该单词是否有专门图标（占位的随机图标不算）。看图选词只用有专门图标的词。
 bool hasDedicatedIcon(String en) {
   final key = en.toLowerCase().replaceAll(RegExp(r'[!?.,]'), '').trim();
   return _byWord.containsKey(key);
 }
 
-/// 找不到专门图标时，按单词稳定地挑一个，保证同一个词每次都一样。
-IconData wordIcon(String en) {
+/// 专门图标；没有则返回 null（EN-T-408：不再配通用图标，改用首字圆标）。
+IconData? wordIcon(String en) {
   final key = en.toLowerCase().replaceAll(RegExp(r'[!?.,]'), '').trim();
-  return _byWord[key] ?? _fallback[key.hashCode.abs() % _fallback.length];
+  return _byWord[key];
+}
+
+/// 没有合适图时的首字圆标。
+Widget wordInitialBadge(String en, {required double size, Color? color}) {
+  final t = en.trim();
+  final letter = t.isEmpty ? '?' : t.substring(0, 1).toUpperCase();
+  final c = color ?? const Color(0xFF6750A4);
+  return Container(
+    width: size,
+    height: size,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: c.withValues(alpha: 0.15),
+      border: Border.all(color: c, width: size / 24 + 1),
+    ),
+    child: Text(
+      letter,
+      style: TextStyle(
+        fontFamily: LxTheme.fontFamily,
+        fontSize: size * 0.5,
+        fontWeight: FontWeight.bold,
+        color: c,
+      ),
+    ),
+  );
+}
+
+Widget _plain(String en, double size, Color? color) {
+  final i = wordIcon(en);
+  return i == null
+      ? wordInitialBadge(en, size: size, color: color)
+      : Icon(i, size: size, color: color);
 }
 
 String _norm(String en) =>
@@ -141,9 +184,9 @@ String? wordIllustration(String en) {
 /// 单词配图：有插画用插画，没有则退回通用图标。
 Widget wordPicture(String en, {required double size, Color? color}) {
   final asset = wordIllustration(en);
-  if (asset == null) return Icon(wordIcon(en), size: size, color: color);
+  if (asset == null) return _plain(en, size, color);
   // 插画加载失败时退回通用图标，题干卡片不留空白（EN-T-324）。
-  Widget icon() => Icon(wordIcon(en), size: size, color: color);
+  Widget icon() => _plain(en, size, color);
   return SvgPicture.asset(
     asset,
     width: size,
