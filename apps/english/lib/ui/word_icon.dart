@@ -112,6 +112,9 @@ const Map<String, IconData> _byWord = {
   'sure': Icons.done_all,
   'miss': Icons.school,
   'mr': Icons.school,
+  'arm': Icons.front_hand,
+  'help': Icons.support,
+  'can': Icons.fitness_center,
   'tomatoes with eggs': Icons.dinner_dining,
 };
 

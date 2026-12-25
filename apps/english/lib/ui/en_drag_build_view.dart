@@ -92,12 +92,19 @@ class _EnBuildViewState extends State<EnBuildView> {
       children: [
         _board(),
         const SizedBox(height: 16),
-        Wrap(
-          key: const ValueKey('en-drag-tray'),
-          alignment: WrapAlignment.center,
-          spacing: 8,
-          runSpacing: 8,
-          children: [for (final id in trayIds) _trayPart(id, done)],
+        // 托盘区最少留两行高，拖走块时托盘变矮也不让槽区和按钮跳（EN-T-410）。
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 112),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: Wrap(
+              key: const ValueKey('en-drag-tray'),
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
+              children: [for (final id in trayIds) _trayPart(id, done)],
+            ),
+          ),
         ),
         if (done)
           Padding(
