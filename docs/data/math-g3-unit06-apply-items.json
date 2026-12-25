@@ -515,17 +515,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "分数 7/10 里，分母比分子大几？"
+        "text": "分数 7/10 里，分母 10 表示什么？"
       },
       "options": [
         {
-          "text": "7"
+          "text": "取了 10 份"
         },
         {
-          "text": "3"
+          "text": "把整体平均分成 10 份"
         },
         {
-          "text": "10"
+          "text": "取了 7 份"
         }
       ],
       "answer": {
@@ -533,10 +533,10 @@
         "index": 1
       },
       "params": {
-        "hint": "视视：用分母减去分子。"
+        "hint": "视视：分数线下面的数是分母。"
       },
       "explanation": {
-        "text": "10 − 7 = 3，分母比分子大 3。"
+        "text": "分母表示把整体平均分成几份，7/10 的分母 10 表示平均分成 10 份。"
       },
       "source": {
         "origin": "original",
