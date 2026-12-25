@@ -2,6 +2,7 @@
 //  1.1 长度和时间的测量：量一量，零刻线、分度值、带单位读数；
 //  1.2 运动的描述：换参照物，看同一个人是动还是静；
 //  1.3 运动的快慢：时间相同比路程、路程相同比时间、都不同就算 v = s ÷ t。
+import 'package:shared/widgets/lx_ui.dart' show LxTheme;
 import 'package:material_ui/material_ui.dart';
 
 /// 木块左端对准的刻线（cm）：零刻线，或故意错开的 1 cm 刻线。
@@ -103,7 +104,7 @@ class _RulerPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: '$cm',
-          style: const TextStyle(color: Color(0xFF263238), fontSize: 12),
+          style: TextStyle(fontFamily: LxTheme.fontFamily, color: Color(0xFF263238), fontSize: 12),
         ),
         textDirection: TextDirection.ltr,
       )..layout();

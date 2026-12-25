@@ -82,9 +82,11 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
                 color: LxColors.brandAccent,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Text(
-                '✓ 搭对了！台面上的粒子正好符合这一课的结论。',
-                style: TextStyle(
+              child: Text(
+                _firstOk
+                    ? '✓ 搭对了！${t.explain}'
+                    : '✓ 调整之后搭对了，这一局不记一次答对。${t.explain}',
+                style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   color: LxColors.text,
                 ),
