@@ -80,18 +80,8 @@ class _CrosswordPageState extends State<CrosswordPage> {
     _bounce = false;
   });
 
-  /// 线索：取课本解析第一句，把词本身遮成「□」，没有解析时只写字数。
-  String _clue(String w) {
-    final e = widget.explanations[w];
-    final n = w.runes.length;
-    if (e == null || e.trim().isEmpty) return '$n 个字的词';
-    var first = e.split(RegExp('[。！？]')).first.trim();
-    if (first.isEmpty) return '$n 个字的词';
-    first = first.replaceAll(w, '□' * n);
-    return first.runes.length > 28
-        ? '${String.fromCharCodes(first.runes.take(28))}…'
-        : first;
-  }
+  /// 线索：见 [crosswordClue]（只对应本词，不露出词表里的其他词）。
+  String _clue(String w) => crosswordClue(w, widget.explanations, widget.words);
 
   Widget _box(String t, {bool on = false, bool dim = false}) => Container(
     width: 52,
