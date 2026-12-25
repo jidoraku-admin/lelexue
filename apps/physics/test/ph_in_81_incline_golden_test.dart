@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/p2_speed_page.dart';
+import 'package:lelexue_physics/learn/learn_sim.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/ch01_fixture.dart';
@@ -17,10 +18,13 @@ void main() {
       ),
     );
     await tester.tap(find.byKey(const Key('concept-k6-open')));
-    await tester.pump(const Duration(milliseconds: 600));
-    expect(find.byKey(const Key('concept-skip')), findsOneWidget);
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(find.byType(LearnSimView), findsOneWidget);
     await expectLater(
-      find.byType(MaterialApp),
+      find.byType(Dialog),
       matchesGoldenFile('goldens/ph_in_81_incline_demo.png'),
     );
   });
