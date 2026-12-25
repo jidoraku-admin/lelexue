@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'pitch_studio/pitch_studio_page.dart';
 import 'learn/learn_sim_registry.dart';
+
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
@@ -16,8 +17,10 @@ import 'package:shared/explain/explain.dart';
 import 'learn/learn_explain.dart';
 import 'physics_toast.dart';
 import 'boss/basket_boss.dart';
-import 'story/story_chain.dart' show echoAnimationKey, echoServiceFor, frostAnimationKey, frostServiceFor;
+import 'story/story_chain.dart'
+    show echoAnimationKey, echoServiceFor, frostAnimationKey, frostServiceFor;
 import 'concept_ops/color_bench_page.dart';
+import 'concept_ops/density_lab_page.dart';
 import 'concept_ops/lens_bench_page.dart';
 import 'concept_ops/thermo_bench_page.dart';
 import 'ch01_lab_puzzle.dart';
@@ -80,7 +83,14 @@ import 'hub_texts.dart';
 import 'package:shared/story_film/story_film_all.dart' show StoryFilmCard;
 
 import 'package:shared/widgets/widgets.dart'
-    show LxButton, LxCard, LxColors, LxEmptyState, SubjectBanner, XpBar;
+    show
+        LxButton,
+        LxColors,
+        LxEmptyState,
+        SubjectBanner,
+        UnitStatus,
+        UnitTile,
+        XpBar;
 
 /// 测试环境全部解锁（S-45-z 真人反馈 2026-12-14：测试阶段先不上锁）。
 /// 构建时传 `--dart-define=LELEXUE_UNLOCK_ALL=true` 打开；正式版不传，仍按章顺序开放。
@@ -655,26 +665,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     for (var l = 1; l <= physicsLessons[ch]!.length; l++) ...[
       Padding(
         padding: const EdgeInsets.only(top: 16),
-        child: LxCard(
-          padding: const EdgeInsets.all(12),
-          outlineColor: LxColors.subjectColor('physics')
-              .withValues(alpha: 0.25),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                _lessonHeading(ch, l),
-                key: Key('lesson-$ch-$l'),
-                style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                  color: LxColors.text,
-                ),
-              ),
-              _lessonLights(ch, l),
-            ],
-          ),
-        ),
+        child: _lessonTile(ch, l),
       ),
       if (_learn.containsKey(lessonKey(ch, l))) _button(_learnItem(ch, l)),
       for (final i in items.where((i) => i.lesson == l))
@@ -737,35 +728,26 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     );
   }
 
-  // 课站点「学、练、闯」三盏灯（PH-IN-18）：学＝学习关已通过；
-  // 练＝已通过至少一个练习步骤；闯＝本章 Boss 已通过。不计时、不扣血、不排名。
-  Widget _lessonLights(int ch, int l) {
+  // 课卡（PH-IN-101）：共通 UnitTile——缩略图、状态、学练闯三盏灯；点开先到「学」。
+  Widget _lessonTile(int ch, int l) {
+    final k = lessonKey(ch, l);
     final (learned, practiced, dares) = _lampsOf(ch, l);
-    Widget lamp(String id, String name, bool on) => Padding(
-      padding: const EdgeInsets.only(right: 16),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            on ? Icons.circle : Icons.circle_outlined,
-            key: Key('light-$id-$ch-$l-${on ? 'on' : 'off'}'),
-            size: 16,
-            color: on ? LxColors.sun : LxColors.starOff,
-          ),
-          const SizedBox(width: 4),
-          Text(name),
-        ],
+    return UnitTile(
+      key: Key('lesson-$ch-$l'),
+      subject: 'physics',
+      title: _lessonHeading(ch, l),
+      thumbnail: SvgPicture.asset(
+        PhysicsCatalog.current.thumbAsset(ch),
+        fit: BoxFit.cover,
+        placeholderBuilder: (_) => const SizedBox.shrink(),
       ),
-    );
-    return Padding(
-      padding: const EdgeInsets.only(top: 4),
-      child: Row(
-        children: [
-          lamp('learn', _h('lampLearn'), learned),
-          lamp('practice', _h('lampPractice'), practiced),
-          lamp('dare', _h('lampDare'), dares),
-        ],
-      ),
+      status: learned && practiced
+          ? UnitStatus.done
+          : (learned || practiced
+                ? UnitStatus.inProgress
+                : UnitStatus.notStarted),
+      lights: [learned, practiced, dares],
+      onTap: _learn.containsKey(k) ? () => _openLearn(ch, l) : null,
     );
   }
 
@@ -807,7 +789,18 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     for (var ch = 1; ch <= physicsChapterCount && target == null; ch++) {
       if (!_chapterOpen(ch)) continue;
       chapter ??= ch;
-      for (final i in _itemsOf(ch, data)) {
+      final items = _itemsOf(ch, data);
+      // 先学后练（PH-IN-101）：每课先看「学」，未学完的课「继续学习」先进「学」。
+      final candidates = <_Item>[
+        for (var l = 1; l <= physicsLessons[ch]!.length; l++) ...[
+          if (_learn.containsKey(lessonKey(ch, l)) &&
+              !_learned(lessonKey(ch, l)))
+            _learnItem(ch, l),
+          ...items.where((i) => i.lesson == l),
+        ],
+        ...items.where((i) => i.lesson == 0),
+      ];
+      for (final i in candidates) {
         if (i.onTap != null && _statusOf(i) == null) {
           chapter = ch;
           target = i;
@@ -1199,11 +1192,7 @@ final Map<String, Widget Function()> _pageRegistry = {
   'ch05_lens_concept': () => const LensBenchLoader(),
   // PH-IN-111：第四章第 5 课换成色散与色光调色台，第六章第 2 课换成密度归类练习，去掉重复入口。
   'ch04_color_bench': () => const ColorBenchLoader(),
-  'ch06_density_basket': () => const BasketBossLoader(
-    assetName: 'basketpractice-ch06-density.json',
-    chapter: 6,
-    practice: true,
-  ),
+  'ch06_density_basket': () => const DensityLabLoader(),
   'ch05_lens_image_observation': () => _AssetLoader<LensData>(
     asset: physicsData('ch05-observation-lens-image.json'),
     parse: parseLensData,
