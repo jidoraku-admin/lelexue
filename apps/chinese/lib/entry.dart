@@ -391,6 +391,18 @@ class _ChineseEntryState extends State<ChineseEntry> {
   }
 
   /// 本课练习入口：未学过且有学习数据时先进学习关，学完再点练习（全部解锁时不拦）。
+  /// 字音字形辨认的提示：本课生字卡里的字义和词语（学页同一份数据）。
+  Map<String, ({String meaning, List<String> words})> _radicalClues(
+    int lesson,
+  ) {
+    final l = _learn[_unit]?.forLesson(lesson);
+    if (l == null) return const {};
+    return {
+      for (final e in l.charCards.entries)
+        e.key: (meaning: e.value.meaning, words: e.value.words),
+    };
+  }
+
   VoidCallback? _gated(int lesson, VoidCallback? go) {
     if (go == null) return null;
     final l = _learn[_unit]?.forLesson(lesson);
@@ -1495,6 +1507,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                     data,
                     _reporter(unit, 'radical'),
                     lesson: lesson,
+                    clues: _radicalClues(lesson),
                   ),
                   onComplete: () => done('radical'),
                 ),
