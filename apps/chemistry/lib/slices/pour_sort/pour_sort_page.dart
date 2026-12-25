@@ -100,6 +100,24 @@ class _PourSortPageState extends State<PourSortPage> {
               '先点一个物品，再点它该倒进的瓶。',
               style: TextStyle(color: LxColors.text),
             ),
+            if (_note != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  _note!,
+                  key: const Key('ps-note'),
+                  style: const TextStyle(color: LxColors.text),
+                ),
+              ),
+            if (_reason != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  _reason!,
+                  key: const Key('ps-reason'),
+                  style: const TextStyle(color: LxColors.text),
+                ),
+              ),
             const SizedBox(height: 12),
             if (_selected == null && _in.isEmpty && _scored.isEmpty)
               const Text(
@@ -119,24 +137,6 @@ class _PourSortPageState extends State<PourSortPage> {
                 for (final b in lv.bottles) Expanded(child: _bottle(b)),
               ],
             ),
-            if (_note != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text(
-                  _note!,
-                  key: const Key('ps-note'),
-                  style: const TextStyle(color: LxColors.text),
-                ),
-              ),
-            if (_reason != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text(
-                  _reason!,
-                  key: const Key('ps-reason'),
-                  style: const TextStyle(color: LxColors.text),
-                ),
-              ),
           ],
         ),
       ),
@@ -182,33 +182,54 @@ class _PourSortPageState extends State<PourSortPage> {
       child: InkWell(
         key: Key('ps-bottle-${b.id}'),
         onTap: () => _pour(b),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 120),
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: cloudy ? LxColors.textSecondary : LxColors.background,
-            border: Border.all(color: LxColors.textSecondary),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Column(
-            children: [
-              Text(
-                full ? '🌸 ${b.name}' : b.name,
-                style: const TextStyle(
-                  color: LxColors.text,
-                  fontWeight: FontWeight.bold,
+        child: Column(
+          children: [
+            // 瓶口：窄一点，看起来像瓶子。
+            Container(
+              width: 36,
+              height: 12,
+              decoration: BoxDecoration(
+                color: cloudy ? LxColors.textSecondary : LxColors.background,
+                border: Border.all(color: LxColors.textSecondary),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(6),
                 ),
               ),
-              Text(
-                '${got.length}/$total',
-                key: Key('ps-count-${b.id}'),
-                style: const TextStyle(color: LxColors.text),
+            ),
+            Container(
+              constraints: const BoxConstraints(minHeight: 120),
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: cloudy ? LxColors.textSecondary : LxColors.background,
+                border: Border.all(color: LxColors.textSecondary),
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(10),
+                  topRight: Radius.circular(10),
+                  bottomLeft: Radius.circular(24),
+                  bottomRight: Radius.circular(24),
+                ),
               ),
-              if (cloudy) const Text('变浑了', key: Key('ps-cloudy')),
-              for (final i in got)
-                Text(i.label, style: const TextStyle(color: LxColors.text)),
-            ],
-          ),
+              child: Column(
+                children: [
+                  Text(
+                    full ? '🌸 ${b.name}' : b.name,
+                    style: const TextStyle(
+                      color: LxColors.text,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text(
+                    '${got.length}/$total',
+                    key: Key('ps-count-${b.id}'),
+                    style: const TextStyle(color: LxColors.text),
+                  ),
+                  if (cloudy) const Text('放错了，变浑了', key: Key('ps-cloudy')),
+                  for (final i in got)
+                    Text(i.label, style: const TextStyle(color: LxColors.text)),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

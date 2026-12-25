@@ -31,6 +31,9 @@ void main() {
       expect(ids.add(l.id), isTrue, reason: '${l.id} 重复');
       expect(l.items.length, greaterThanOrEqualTo(6), reason: l.id);
       expect(l.level, inInclusiveRange(1, 3));
+      for (final b in l.bottles) {
+        expect(b.name.startsWith('错误：'), isFalse, reason: '${l.id} 瓶名读起来不通顺');
+      }
     }
   });
 
