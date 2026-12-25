@@ -143,7 +143,7 @@ void main() {
         home: PairEliminatePage(
           mode: PairMode.pinyin,
           matchConfig: MatchConfig(onAnswer: (_) {}, pairs: pairs),
-          groupSize: 6,
+          groupSize: 5,
           onComplete: () => completed++,
         ),
       ),
@@ -159,22 +159,22 @@ void main() {
       }
     }
 
-    expect(find.byType(Draggable<int>), findsNWidgets(6));
-    await playGroup([1, 2, 3, 4, 5, 6]);
+    expect(find.byType(Draggable<int>), findsNWidgets(5));
+    await playGroup([1, 2, 3, 4, 5]);
     expect(next, findsOneWidget);
     expect(find.text('下一组（1/3）'), findsOneWidget);
     expect(find.byKey(const ValueKey('session-result')), findsNothing);
-    expect(find.text('已消除 6 / 14'), findsOneWidget);
+    expect(find.text('已消除 5 / 14'), findsOneWidget);
     await tester.tap(next);
     await tester.pumpAndSettle();
-    expect(find.byType(Draggable<int>), findsNWidgets(6));
-    await playGroup([7, 8, 9, 10, 11, 12]);
+    expect(find.byType(Draggable<int>), findsNWidgets(5));
+    await playGroup([6, 7, 8, 9, 10]);
     expect(find.text('下一组（2/3）'), findsOneWidget);
-    expect(find.text('已消除 12 / 14'), findsOneWidget);
+    expect(find.text('已消除 10 / 14'), findsOneWidget);
     await tester.tap(next);
     await tester.pumpAndSettle();
-    expect(find.byType(Draggable<int>), findsNWidgets(2));
-    await playGroup([13, 14]);
+    expect(find.byType(Draggable<int>), findsNWidgets(4));
+    await playGroup([11, 12, 13, 14]);
     expect(next, findsNothing);
     expect(find.byKey(const ValueKey('session-result')), findsOneWidget);
     expect(completed, 1);
