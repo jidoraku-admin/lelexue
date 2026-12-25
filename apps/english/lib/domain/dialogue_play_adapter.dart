@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'dialogue_play_round.dart';
+import 'lesson_scope.dart';
 import 'option_shuffle.dart';
 
 /// 对话摆演（R5，决定 0082）：从 dialogue_play.json 的 `units[<unitKey>]` 转为场景，
@@ -11,10 +12,12 @@ List<DialogueScene> dialogueScenesFromJson(
   String unitKey, {
   int seed = 0,
   int count = 3,
+  int? lesson,
 }) {
   final u = (json['units'] as Map?)?[unitKey] as Map?;
   if (u == null) return const [];
   final out = <DialogueScene>[];
+  final tags = <DialogueScene, int?>{};
   for (final s in (u['scenes'] as List? ?? const [])) {
     final m = s as Map;
     final steps = <DialogueStep>[];
@@ -63,13 +66,22 @@ List<DialogueScene> dialogueScenesFromJson(
       );
     }
     if (!valid || steps.isEmpty) continue;
-    out.add(
-      DialogueScene(
-        title: m['title'] as String? ?? '',
-        role: m['role'] as String? ?? '',
-        steps: steps,
-      ),
+    final scene = DialogueScene(
+      title: m['title'] as String? ?? '',
+      role: m['role'] as String? ?? '',
+      steps: steps,
     );
+    out.add(scene);
+    tags[scene] = lessonTagOf(m);
+  }
+  // 给了课号：整场只含本课和已学过各课的内容（场景的 lesson 取其中最晚的一课）。
+  if (lesson != null) {
+    return scopeByLesson<DialogueScene>(
+      out,
+      lesson,
+      (s) => tags[s],
+      seed: seed,
+    ).take(count).toList();
   }
   out.shuffle(Random(seed));
   return out.take(count).toList();

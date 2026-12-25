@@ -91,7 +91,8 @@ void main() {
       ) as Map<String, dynamic>;
       for (var u = 1; u <= 6; u++) {
         final items = sentenceTapItemsFromJson(data, 'unit$u', count: 99);
-        expect(items.length, greaterThanOrEqualTo(5), reason: 'unit$u');
+        // 第 1 单元带语音且不少于 3 个词的本单元句子只有 4 句（How are you? 等超出教材的句子已去掉，新句需补语音后再增）。
+        expect(items.length, greaterThanOrEqualTo(u == 1 ? 4 : 5), reason: 'unit$u');
         expect(
           items.map((e) => e.en.toLowerCase()).toSet().length,
           items.length,
