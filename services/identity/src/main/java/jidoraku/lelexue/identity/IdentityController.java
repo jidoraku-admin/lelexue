@@ -235,15 +235,18 @@ public class IdentityController {
         return Map.of("temporaryPassword", temp);
     }
 
-    public record ConsentRequest(String purpose, boolean granted, String password) {}
+    public record ConsentRequest(String purpose, boolean granted, String password, String textVersion) {}
 
     /** 监护人同意（S-15-g）：二次确认须带家长口令。 */
     @PostMapping("/parents/{parentId}/students/{studentId}/consent")
     @ResponseStatus(HttpStatus.CREATED)
     public Map<String, Object> recordConsent(@PathVariable String parentId, @PathVariable String studentId,
                                              @RequestBody ConsentRequest body) {
-        service.recordConsent(parentId, studentId, body.purpose(), body.granted(), body.password());
-        return Map.of("studentId", studentId, "purpose", body.purpose(), "granted", body.granted());
+        service.recordConsent(parentId, studentId, body.purpose(), body.granted(), body.password(),
+                body.textVersion());
+        return Map.of("studentId", studentId, "purpose", body.purpose(), "granted", body.granted(),
+                "textVersion", body.textVersion() == null || body.textVersion().isBlank()
+                        ? IdentityService.DEFAULT_TEXT_VERSION : body.textVersion());
     }
 
     @GetMapping("/parents/{parentId}/students/{studentId}/consent")
