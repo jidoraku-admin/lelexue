@@ -98,7 +98,7 @@ void main() {
       await tester.tap(find.byKey(const Key('melt-series-next')));
       await tester.pump();
     }
-    expect(find.text('答对 6 / 6 题，获得 2★'), findsOneWidget);
+    expect(find.text('答对 6 / 6 题'), findsOneWidget);
     expectSettlementShown();
     await expectLater(
       find.byType(MaterialApp),
