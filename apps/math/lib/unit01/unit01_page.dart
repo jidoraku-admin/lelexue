@@ -9,6 +9,7 @@ import 'package:shared/widgets/widgets.dart' hide XpBar;
 import '../learn/learn_data.dart';
 import '../mastery/mastery_rules.dart';
 import '../mastery/mastery_tracker.dart';
+import '../build/math_settlement.dart';
 import '../layout/math_layout.dart';
 import 'concept_animation.dart';
 import '../unlock/island1_intro.dart';
@@ -338,18 +339,25 @@ class _Unit01PageState extends State<Unit01Page> {
     if (_index >= _items.length) {
       final spec = widget.spec ?? mathUnitManifest.first;
       if (_applyPhase) {
-        return Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text('应用挑战完成！'),
-              const SizedBox(height: 8),
-              Text(
-                '应用题答对 ${_applyTracker.totalCorrect} / ${_applyTracker.totalAttempts} 题',
-                key: const Key('apply-summary'),
+        // MA-106：应用挑战结算也用共通结算页（乐乐、星级随首次正确率、下一步）。
+        final flow = MathStepFlow.maybeOf(context);
+        return Column(
+          children: [
+            Expanded(
+              child: SettlementPanel(
+                firstTryCorrect: _applyTracker.totalCorrect,
+                total: _applyTracker.totalAttempts,
+                onNext: flow?.onNext,
+                nextLabel: (flow?.isLast ?? false) ? '完成，回到课' : '下一步',
+                onBackToLesson: () => Navigator.of(context).maybePop(),
               ),
-            ],
-          ),
+            ),
+            Text(
+              '应用题答对 ${_applyTracker.totalCorrect} / ${_applyTracker.totalAttempts} 题',
+              key: const Key('apply-summary'),
+            ),
+            const SizedBox(height: 12),
+          ],
         );
       }
       // MA-67：结算统一用共通 ResultScaffold（吉祥物、星级、奖励、再来一次）。
@@ -392,6 +400,15 @@ class _Unit01PageState extends State<Unit01Page> {
               key: const Key('math-apply-start'),
               onPressed: _startApply,
               label: '应用挑战（2★，${widget.applyItems.length} 题）',
+              expand: false,
+            ),
+          ],
+          if (MathStepFlow.maybeOf(context) case final flow?) ...[
+            const SizedBox(height: 8),
+            LxButton.primary(
+              key: const Key('math-step-next'),
+              onPressed: flow.onNext,
+              label: flow.isLast ? '完成，回到课' : '下一步',
               expand: false,
             ),
           ],

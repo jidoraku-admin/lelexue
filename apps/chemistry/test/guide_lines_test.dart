@@ -58,7 +58,7 @@ void main() {
     await tester.tap(find.text('查看结果'));
     await tester.pump();
 
-    expect(find.text('向导：$guideClearedLine'), findsOneWidget);
+    expect(find.textContaining('还有 1 处没一次答对'), findsOneWidget);
   });
 
   testWidgets('可以替换为氧博士的开场与通关台词', (tester) async {
@@ -106,7 +106,7 @@ void main() {
 
     expect(find.byType(Mascot), findsOneWidget);
     expect(find.byType(LxStars), findsOneWidget);
-    expect(find.text('返回'), findsOneWidget);
+    expect(find.text('回到课程'), findsOneWidget);
     expect(find.text('原理一'), findsNothing);
     // 决定 0094 补充：结算页 golden 图，证明乐乐、星级、学到了什么、返回已渲染。
     await expectLater(

@@ -40,7 +40,7 @@ class ChemistryResult extends StatelessWidget {
             total: total,
             rewardText: '本轮答对 $correct / $total',
             learned: learned,
-            nextLabel: '返回',
+            nextLabel: '回到课程',
             onNext: back,
           ),
         ),
@@ -56,7 +56,9 @@ class ChemistryResult extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
           child: Text(
-            '向导：$guideLine',
+            correct >= total
+                ? '向导：$guideLine'
+                : '向导：这次还有 ${total - correct} 处没一次答对，点开「学到了什么」看讲解，再玩一次会更稳。',
             key: const Key('guide-cleared'),
             textAlign: TextAlign.center,
             style: const TextStyle(color: LxColors.text),

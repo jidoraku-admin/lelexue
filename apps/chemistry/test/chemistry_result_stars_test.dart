@@ -27,4 +27,13 @@ void main() {
     await t.pumpWidget(_app(0, 6));
     expect(_filled(t), 0);
   });
+
+  testWidgets('向导语与成绩一致，按钮不再只写返回', (t) async {
+    await t.pumpWidget(_app(6, 6));
+    expect(find.textContaining('向导：加油'), findsOneWidget);
+    await t.pumpWidget(_app(4, 6));
+    expect(find.textContaining('向导：加油'), findsNothing);
+    expect(find.textContaining('还有 2 处'), findsOneWidget);
+    expect(find.text('回到课程'), findsOneWidget);
+  });
 }

@@ -146,7 +146,7 @@ void main() {
     // 决定 0094 补充：结算页 golden 图，证明乐乐、星级、学到了什么、返回已渲染。
     expect(find.byType(Mascot), findsOneWidget);
     expect(find.byType(LxStars), findsOneWidget);
-    expect(find.text('返回'), findsOneWidget);
+    expect(find.text('回到课程'), findsOneWidget);
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/u1_drop_select_settlement.png'),

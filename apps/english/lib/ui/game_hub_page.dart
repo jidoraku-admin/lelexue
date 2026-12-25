@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/read_along/read_along.dart';
+import 'package:shared/read_along/read_along_consent.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/english_assets.dart';
@@ -52,10 +53,25 @@ class _GameHubPageState extends State<GameHubPage> {
 
   String get assetPath => widget.assetPath;
 
+  /// 整句跟读的评分服务：探测本平台本机识别通道（Web 或无原生实现则为「不支持」，页面退回自己点读）。
+  /// 监护人授权来源尚未接线前一律视为未授权，不录音（EN-T-374）。
+  ReadAlongService? _readAlong;
+
   @override
   void initState() {
     super.initState();
     _probe();
+    _initReadAlong();
+  }
+
+  Future<void> _initReadAlong() async {
+    try {
+      final s = await createReadAlongService(consent: const _NoConsentYet());
+      if (!mounted) return;
+      setState(() => _readAlong = s);
+    } catch (_) {
+      // 探测失败：保持 null，页面走「听示范、自己点读」。
+    }
   }
 
   Future<bool> _hasQuestions(String path, int Function(String) count) async {
@@ -224,11 +240,8 @@ class _GameHubPageState extends State<GameHubPage> {
         title: '整句跟读',
         desc: '听示范、读一句，设备上听一听给你「像几成」的鼓励。录音不上传、不保存。',
         icon: Icons.record_voice_over,
-        // 平台本机识别引擎尚未注册，页面自动退回「听示范、自己点读」；授权须家长在授权页完成。
-        page: ReadAlongScorePage(
-          assetPath: assetPath,
-          service: ReadAlongService(consent: const _NoConsentYet()),
-        ),
+        // 本机识别引擎由 createReadAlongService 探测；未授权或无引擎时页面退回「听示范、自己点读」。
+        page: ReadAlongScorePage(assetPath: assetPath, service: _readAlong),
       ),
       _Game(
         title: '商店交易',

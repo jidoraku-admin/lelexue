@@ -70,9 +70,9 @@ Future<int> _playAllCorrect(WidgetTester tester, String set) async {
     }
     await tester.pump();
   }
-  await tester.ensureVisible(find.text('返回'));
+  await tester.ensureVisible(find.text('回到课程'));
   await tester.pump();
-  await tester.tap(find.text('返回'));
+  await tester.tap(find.text('回到课程'));
   await tester.pumpAndSettle();
   return n;
 }
