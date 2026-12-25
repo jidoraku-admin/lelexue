@@ -323,7 +323,8 @@ class _AimPainter extends CustomPainter {
     // 光线先走到第一面镜子；发射后才按反射定律往后画。
     for (var i = 0; i < n; i++) {
       final at = lay.px(level.mirrorPos[i]);
-      if (i == 0 || i <= steps.length) canvas.drawLine(pos, at, ray);
+      // 只画光真正到达并被反射的镜子之前的线段；没射到的镜子不画连线。
+      if (i == 0 || i < steps.length) canvas.drawLine(pos, at, ray);
       final m = _dir(surfaces[i]) * (u * 0.4);
       canvas.drawLine(at - m, at + m, mir);
       if (i < steps.length) {
