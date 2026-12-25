@@ -68,7 +68,9 @@ void main() {
     expect(find.byKey(const ValueKey('tap-guide')), findsNothing);
   });
 
-  testWidgets('页面：拼完到结算页列出词', (tester) async {
+  testWidgets('页面：拼完到结算页列出词，附 golden（CH-139）', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(480, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     final got = <GameAnswer>[];
     await tester.pumpWidget(
       MaterialApp(
@@ -86,6 +88,10 @@ void main() {
     }
     expect(find.byKey(const ValueKey('frag-result')), findsOneWidget);
     expect(find.byType(SettlementPanel), findsOneWidget);
+    await expectLater(
+      find.byType(SettlementPanel),
+      matchesGoldenFile('goldens/ch139_fragment_settlement.png'),
+    );
     expect(find.text('再玩一组'), findsOneWidget);
     expect(find.text('回到课'), findsOneWidget);
     expect(got.where((a) => a.correct).length, 2);

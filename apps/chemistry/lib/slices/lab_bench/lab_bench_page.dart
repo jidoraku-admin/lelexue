@@ -32,6 +32,7 @@ class _LabBenchPageState extends State<LabBenchPage> {
   String? _action;
   String? _hint;
   bool _slipped = false;
+  final Set<int> _missedSteps = {};
   bool _scored = false;
 
   void _run() {
@@ -44,6 +45,7 @@ class _LabBenchPageState extends State<LabBenchPage> {
         _hint = null;
       } else {
         _slipped = true;
+        _missedSteps.add(_m.current);
         _hint = o.hint;
       }
       _apparatus = null;
@@ -105,8 +107,8 @@ class _LabBenchPageState extends State<LabBenchPage> {
         report: ChemReportButton(targetId: q.title),
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
-          firstTryCorrect: _slipped ? 0 : 1,
-          total: 1,
+          firstTryCorrect: _m.total - _missedSteps.length,
+          total: _m.total,
           learned: [
             SettlementLearnedItem(title: q.title, explanation: q.explain),
           ],

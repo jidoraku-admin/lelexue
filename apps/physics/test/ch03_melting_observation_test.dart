@@ -6,6 +6,7 @@ import 'package:lelexue_physics/ch03_melting_observation.dart';
 import 'package:lelexue_physics/ch03_melting_observation_page.dart';
 import 'package:lelexue_physics/ch03_melting_series_page.dart';
 import 'package:material_ui/material_ui.dart';
+
 import 'support/settlement_expect.dart';
 
 void main() {
@@ -14,10 +15,12 @@ void main() {
         .readAsStringSync(),
   );
 
-  final ui = (jsonDecode(
-    File('assets/pep/g8a/data/ch03-melting-observation.json')
-        .readAsStringSync(),
-  ) as Map<String, dynamic>)['ui'] as Map<String, dynamic>;
+  final ui =
+      (jsonDecode(
+            File('assets/pep/g8a/data/ch03-melting-observation.json')
+                .readAsStringSync(),
+          ) as Map<String, dynamic>)['ui']
+          as Map<String, dynamic>;
 
   test('趋势与熔点由数据推出', () {
     expect(curves[0].trend, MeltTrend.plateau);
@@ -127,7 +130,9 @@ void main() {
 
   testWidgets('先预测、看完曲线才能对照', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(home: Ch03MeltingObservationPage(curve: curves[0], ui: ui)),
+      MaterialApp(
+        home: Ch03MeltingObservationPage(curve: curves[0], ui: ui),
+      ),
     );
     expect(find.byKey(const Key('melt-step')), findsNothing);
     await tester.tap(find.byKey(const Key('melt-predict-plateau')));
@@ -140,9 +145,34 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('melt-compare')));
     await tester.pump();
-    await tester.drag(find.byType(ListView), const Offset(0, -600));
+    await tester.drag(find.byType(ListView), const Offset(0, -250));
     await tester.pumpAndSettle();
     expect(find.textContaining('预测正确'), findsOneWidget);
     expect(find.text('平台段：温度不变'), findsOneWidget);
+  });
+
+  testWidgets('PH-IN-83：单独观测关对照后能看到乐乐、星级、下一步', (tester) async {
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Ch03MeltingObservationPage(curve: curves[0], ui: ui),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('melt-predict-plateau')));
+    await tester.pump();
+    for (var i = 0; i < 10; i++) {
+      await tester.tap(find.byKey(const Key('melt-step')));
+      await tester.pump();
+    }
+    expect(find.byKey(const Key('melt-settlement')), findsNothing);
+    await tester.ensureVisible(find.byKey(const Key('melt-compare')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('melt-compare')));
+    await tester.pump();
+    expect(find.byKey(const Key('melt-settlement')), findsOneWidget);
+    expectSettlementShown();
+    expect(find.text('下一步'), findsOneWidget);
   });
 }
