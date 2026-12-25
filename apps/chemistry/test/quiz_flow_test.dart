@@ -67,9 +67,7 @@ void main() {
     );
     for (final q in e1Questions) {
       final wrong = q == e1Questions.first;
-      final pick = wrong
-          ? (q.answerIndex + 1) % q.options.length
-          : q.answerIndex;
+      final pick = wrong ? (q.answerIndex + 1) % q.options.length : q.answerIndex;
       await tester.tap(find.text(q.options[pick]));
       await tester.pump();
       await tester.tap(find.text(q == e1Questions.last ? '查看结果' : '下一题'));

@@ -58,9 +58,9 @@ void main() {
     File('assets/rj/g9a/learn/explain_scripts.json').readAsStringSync(),
     chemistryCatalog.shortId,
   );
-  final picks = (List<Map<String, dynamic>>.of(
-    entries,
-  )..shuffle(Random(89))).take(3).toList();
+  final picks = (List<Map<String, dynamic>>.of(entries)..shuffle(Random(89)))
+      .take(3)
+      .toList();
 
   tearDown(() => chemistryStoryFilmBackendOverride = null);
 

@@ -57,10 +57,7 @@ void main() {
 
   test('每个条目状态合规', () {
     for (final e in entries) {
-      checkFilm(
-        e['lessonId'] as String,
-        e['explainFilm'] as Map<String, dynamic>,
-      );
+      checkFilm(e['lessonId'] as String, e['explainFilm'] as Map<String, dynamic>);
     }
     for (final s in stories) {
       checkFilm(s['unit'] as String, s['storyFilm'] as Map<String, dynamic>);
@@ -70,9 +67,8 @@ void main() {
   test('输出已接入/待片课次清单', () {
     final done = <String>[], wait = <String>[];
     for (final e in entries) {
-      ((e['explainFilm'] as Map)['status'] == '已定稿' ? done : wait).add(
-        e['lessonId'] as String,
-      );
+      ((e['explainFilm'] as Map)['status'] == '已定稿' ? done : wait)
+          .add(e['lessonId'] as String);
     }
     // ignore: avoid_print
     print('已接入 ${done.length}：$done\n待片 ${wait.length}：$wait');
@@ -80,13 +76,11 @@ void main() {
   });
 
   Map<String, dynamic> appCopy() => {
-    for (final e
-        in (jsonDecode(
-              File('assets/rj/g9a/learn/film_manifest.json').readAsStringSync(),
-            )['lessons']
-            as List))
-      (e as Map)['lessonId'] as String: e['explainFilm'],
-  };
+        for (final e in (jsonDecode(
+          File('assets/rj/g9a/learn/film_manifest.json').readAsStringSync(),
+        )['lessons'] as List))
+          (e as Map)['lessonId'] as String: e['explainFilm'],
+      };
 
   test('应用内清单副本与 docs/data 清单逐课状态、版本、文件名一致', () {
     final app = appCopy();
@@ -101,14 +95,14 @@ void main() {
   });
 
   test('学习页讲解库读清单：待片不给片，已定稿才给片并用清单文件名', () {
-    final scripts = File('assets/rj/g9a/learn/explain_scripts.json')
-        .readAsStringSync();
+    final scripts =
+        File('assets/rj/g9a/learn/explain_scripts.json').readAsStringSync();
     String short(String id) => id.split('.').skip(3).join('.');
     final lib = parseExplainScripts(
       scripts,
       short,
-      manifestRaw: File('assets/rj/g9a/learn/film_manifest.json')
-          .readAsStringSync(),
+      manifestRaw:
+          File('assets/rj/g9a/learn/film_manifest.json').readAsStringSync(),
     );
     expect(lib.values.every((l) => l.clips.isEmpty), isTrue);
     // 假清单：把脚本里带 ready 片的课改成已定稿，应出片且路径取清单文件名。
