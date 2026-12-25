@@ -27,6 +27,16 @@ double lengthScale(LengthItem item, double width) {
   return width / (span > longest ? span : longest);
 }
 
+/// 全部题共用的比例尺：取各题所需比例尺的最小值，保证每题都放得下，且同单位条块在各题同宽（MA-107②）。
+double lengthScaleForAll(List<LengthItem> items, double width) {
+  var best = double.infinity;
+  for (final it in items) {
+    final s = lengthScale(it, width);
+    if (s < best) best = s;
+  }
+  return best;
+}
+
 const Map<String, Color> _barColor = {
   'mm': Color(0xFFE4572E),
   'cm': Color(0xFF2E86DE),
@@ -194,7 +204,7 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
       child: BuildButtonTheme(
         child: LayoutBuilder(
           builder: (context, box) {
-            final scale = lengthScale(item, box.maxWidth);
+            final scale = lengthScaleForAll(widget.items, box.maxWidth);
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
