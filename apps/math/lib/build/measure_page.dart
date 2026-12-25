@@ -165,9 +165,8 @@ class _MassPracticePageState extends State<MassPracticePage> {
     }
     final item = _item;
     final tilt = judgeMass(item, _pan).tilt;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
+    return MathPinnedActions(
+      content: Column(
         children: [
           Text(
             '第 ${_index + 1} / $_count 题',
@@ -185,7 +184,7 @@ class _MassPracticePageState extends State<MassPracticePage> {
             tilt,
             _pan.fold<int>(0, (a, b) => a + b) - item.objectG,
           ),
-          if (tilt == BalanceTilt.level && _pan.isNotEmpty)
+          if (_solved)
             Text(
               '平衡了：${item.objectName} = ${massLabel(item.objectG)}',
               key: const Key('measure-balanced-mass'),
@@ -223,15 +222,15 @@ class _MassPracticePageState extends State<MassPracticePage> {
               ],
             ),
           ),
-          const SizedBox(height: 12),
-          if (_solved)
-            LxButton.primary(
+        ],
+      ),
+      actions: _solved
+          ? LxButton.primary(
               key: const Key('measure-next'),
               onPressed: _next,
               label: _index + 1 < _count ? '下一题' : '完成',
             )
-          else
-            Row(
+          : Row(
               children: [
                 Expanded(
                   child: LxButton.secondary(
@@ -254,8 +253,6 @@ class _MassPracticePageState extends State<MassPracticePage> {
                 ),
               ],
             ),
-        ],
-      ),
     );
   }
 
@@ -294,41 +291,63 @@ class _MassPracticePageState extends State<MassPracticePage> {
       builder: (context, candidate, rejected) => LxCard(
         key: const Key('measure-pan'),
         outlineColor: candidate.isNotEmpty ? LxColors.brandAccent : null,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 140, minHeight: 56),
-          child: Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            alignment: WrapAlignment.center,
-            children: [
-              if (_pan.isEmpty) const Text('右盘：空'),
-              if (_pan.isNotEmpty)
-                Text(
-                  '右盘合计：${massLabel(_pan.fold<int>(0, (a, b) => a + b))}',
-                  key: const Key('measure-pan-total'),
-                ),
-              for (var i = 0; i < _pan.length; i++)
-                GestureDetector(
-                  key: Key('measure-pan-$i'),
-                  onTap: () => _removeAt(i),
-                  child: LxCard(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 6,
+        child: SizedBox(
+          height: _panH,
+          child: ClipRect(
+            // 砝码再多也只被裁掉，不撑高盘子（按钮位置不动）。
+            child: OverflowBox(
+              alignment: Alignment.topCenter,
+              minHeight: 0,
+              maxHeight: double.infinity,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (_pan.isEmpty) const Text('右盘：空'),
+                  if (_pan.isNotEmpty)
+                    Text(
+                      '右盘合计：${massLabel(_pan.fold<int>(0, (a, b) => a + b))}',
+                      key: const Key('measure-pan-total'),
                     ),
-                    child: Text(massLabel(_pan[i])),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    alignment: WrapAlignment.center,
+                    children: [
+                      // 同样的砝码合并成「100 克 ×8」，砝码再多也放得下、不被裁。
+                      for (final g in _panGroups())
+                        GestureDetector(
+                          key: Key('measure-pan-${g.firstIndex}'),
+                          onTap: () => _removeAt(g.lastIndex),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 4,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: LxColors.explainBg,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              g.count == 1
+                                  ? massLabel(g.g)
+                                  : '${massLabel(g.g)} ×${g.count}',
+                              style: const TextStyle(fontSize: 12),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
-                ),
-            ],
+                ],
+              ),
+            ),
           ),
         ),
       ),
     );
     // 盘子只做上下错位表示倾斜，盘上文字始终水平（MA-110）；
     // 盘面写明「平衡时 左盘 = 右盘合计」，学生靠右盘已知砝码总和推出答案，不靠猜。
-    final shift = angle / 0.35 * 36;
-    final leftDrop = shift < 0 ? -shift : 0.0;
-    final rightDrop = shift > 0 ? shift : 0.0;
+    final shift = angle / 0.35 * _maxDrop;
     return Column(
       children: [
         Padding(
@@ -347,27 +366,78 @@ class _MassPracticePageState extends State<MassPracticePage> {
             style: const TextStyle(fontSize: 14),
           ),
         ),
-        Row(
+        // 横梁区高度固定：砝码增减、倾斜变化都不挪动下面的按钮（MA-111）。
+        // 左右盘随横梁上下错位，横梁用线画出，盘上文字始终水平（MA-110）。
+        SizedBox(
           key: const Key('measure-beam'),
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsets.only(top: leftDrop),
-              child: left,
-            ),
-            Flexible(
-              child: Padding(
-                padding: EdgeInsets.only(top: rightDrop),
-                child: right,
-              ),
-            ),
-          ],
+          height: _beamAreaH,
+          child: LayoutBuilder(
+            builder: (context, c) {
+              final w = c.maxWidth;
+              return TweenAnimationBuilder<double>(
+                tween: Tween<double>(end: shift),
+                duration: const Duration(milliseconds: 700),
+                curve: Curves.easeInOut,
+                builder: (context, v, _) {
+                  final leftTop = _maxDrop + (v < 0 ? -v : 0.0);
+                  final rightTop = _maxDrop + (v > 0 ? v : 0.0);
+                  return Stack(
+                    children: [
+                      Positioned.fill(
+                        child: CustomPaint(
+                          painter: _BeamPainter(
+                            leftY: leftTop,
+                            rightY: rightTop,
+                            color: LxColors.textSecondary,
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        left: 4,
+                        width: w * 0.5 - 14,
+                        top: leftTop,
+                        child: Center(child: left),
+                      ),
+                      Positioned(
+                        left: w * 0.5 + 10,
+                        width: w * 0.5 - 14,
+                        top: rightTop,
+                        child: Center(child: right),
+                      ),
+                    ],
+                  );
+                },
+              );
+            },
+          ),
         ),
-        const SizedBox(height: 36),
       ],
     );
   }
+
+  /// 右盘按克数合并：克数、个数、第一个和最后一个的下标。
+  List<({int g, int count, int firstIndex, int lastIndex})> _panGroups() {
+    final out = <({int g, int count, int firstIndex, int lastIndex})>[];
+    final seen = <int>{};
+    for (final g in _pan) {
+      if (!seen.add(g)) continue;
+      final idx = [
+        for (var i = 0; i < _pan.length; i++)
+          if (_pan[i] == g) i,
+      ];
+      out.add((
+        g: g,
+        count: idx.length,
+        firstIndex: idx.first,
+        lastIndex: idx.last,
+      ));
+    }
+    return out;
+  }
+
+  static const double _maxDrop = 36;
+  static const double _panH = 150;
+  static const double _beamAreaH = _maxDrop * 2 + _panH + 48;
 
   Widget _weightChip(int g, {required bool enabled}) {
     final chip = LxCard(
@@ -387,4 +457,39 @@ class _MassPracticePageState extends State<MassPracticePage> {
       child: GestureDetector(onTap: () => _add(g), child: chip),
     );
   }
+}
+
+/// 横梁：连接左右盘顶部中心，中间一根立柱和底座。
+class _BeamPainter extends CustomPainter {
+  const _BeamPainter({
+    required this.leftY,
+    required this.rightY,
+    required this.color,
+  });
+
+  final double leftY;
+  final double rightY;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = color
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.round;
+    final l = Offset(size.width * 0.25, leftY);
+    final r = Offset(size.width * 0.75, rightY);
+    canvas.drawLine(l, r, p);
+    final mid = Offset(size.width * 0.5, (leftY + rightY) / 2);
+    canvas.drawLine(mid, Offset(mid.dx, size.height - 4), p);
+    canvas.drawLine(
+      Offset(mid.dx - 30, size.height - 4),
+      Offset(mid.dx + 30, size.height - 4),
+      p,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_BeamPainter o) =>
+      o.leftY != leftY || o.rightY != rightY || o.color != color;
 }

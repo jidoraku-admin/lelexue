@@ -1912,17 +1912,6 @@
         "answerIndex": 2
       },
       {
-        "id": "tr5",
-        "lesson": 12,
-        "sentence": "刷牙要把每一颗牙___都刷干净。",
-        "options": [
-          "尺",
-          "赤",
-          "齿"
-        ],
-        "answerIndex": 2
-      },
-      {
         "id": "tr6",
         "lesson": 11,
         "sentence": "他生气地说：“算了，就此作___！”",
@@ -1932,17 +1921,6 @@
           "罗"
         ],
         "answerIndex": 1
-      },
-      {
-        "id": "tr7",
-        "lesson": 11,
-        "sentence": "爷爷腰间挂着一个红色的酒___。",
-        "options": [
-          "葫芦",
-          "糊涂",
-          "胡同"
-        ],
-        "answerIndex": 0
       },
       {
         "id": "tr8",
@@ -2066,17 +2044,6 @@
         "answerIndex": 2
       },
       {
-        "id": "tr19",
-        "lesson": 12,
-        "sentence": "风很大，把地上的落叶___了起来。",
-        "options": [
-          "卷",
-          "眷",
-          "拳"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr20",
         "lesson": 12,
         "sentence": "落水的孩子被路过的叔叔___了上来。",
@@ -2108,17 +2075,6 @@
           "居"
         ],
         "answerIndex": 0
-      },
-      {
-        "id": "tr23",
-        "lesson": 12,
-        "sentence": "吃得太急，他的___有些不舒服。",
-        "options": [
-          "谓",
-          "胃",
-          "渭"
-        ],
-        "answerIndex": 1
       },
       {
         "id": "tr24",
@@ -2304,6 +2260,61 @@
           "主旨",
           "主意",
           "注意"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr41",
+        "lesson": 13,
+        "sentence": "校长在大会上___了比赛结果。",
+        "options": [
+          "宣布",
+          "旧书",
+          "渣子"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr42",
+        "lesson": 13,
+        "sentence": "老师说，知错就改，人人都会___。",
+        "options": [
+          "犯错",
+          "聚会",
+          "强壮"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr43",
+        "lesson": 13,
+        "sentence": "这里___吸烟，请大家遵守规定。",
+        "options": [
+          "禁止",
+          "犯错",
+          "渣子"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr44",
+        "lesson": 13,
+        "sentence": "饼干的___掉了一桌子。",
+        "options": [
+          "渣子",
+          "毅力",
+          "聚会"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr45",
+        "lesson": 13,
+        "sentence": "他___开朗，大家都愿意和他一起玩。",
+        "options": [
+          "性格",
+          "旧书",
+          "渣子"
         ],
         "answerIndex": 0
       }

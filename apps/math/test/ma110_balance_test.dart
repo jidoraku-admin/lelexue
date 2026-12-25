@@ -52,9 +52,11 @@ void main() {
       }
       expect(sum, item.objectG);
       expect(find.text('右盘合计：${massLabel(sum)}'), findsOneWidget);
-      expect(find.byKey(const Key('measure-balanced-mass')), findsOneWidget);
+      // 按「称好了」之前不提前写出物体质量。
+      expect(find.byKey(const Key('measure-balanced-mass')), findsNothing);
       await t.tap(find.byKey(const Key('measure-check')));
       await t.pump();
+      expect(find.byKey(const Key('measure-balanced-mass')), findsOneWidget);
       await t.tap(find.byKey(const Key('measure-next')));
       await t.pump();
     }

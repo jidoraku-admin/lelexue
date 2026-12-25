@@ -49,6 +49,65 @@ class MathContentWidth extends StatelessWidget {
   );
 }
 
+/// 数学包内的 SVG 资源：hub 引用时在 packages/lelexue_math/ 下，独立运行时在本包路径下，两处都试。
+class MathSvg extends StatelessWidget {
+  const MathSvg(
+    this.path, {
+    super.key,
+    this.width,
+    this.height,
+    this.errorBuilder,
+  });
+
+  final String path;
+  final double? width;
+  final double? height;
+  final Widget Function(BuildContext, Object, StackTrace)? errorBuilder;
+
+  @override
+  Widget build(BuildContext context) => SvgPicture.asset(
+    path,
+    package: 'lelexue_math',
+    width: width,
+    height: height,
+    errorBuilder: (c, e, st) => SvgPicture.asset(
+      path,
+      width: width,
+      height: height,
+      errorBuilder: errorBuilder,
+    ),
+  );
+}
+
+/// 练习页骨架：题面可滚动，操作按钮（检查/下一题等）固定在底部，
+/// 任何屏高（含 360×640 小屏）下按钮都在屏内，孩子不会以为卡住。
+class MathPinnedActions extends StatelessWidget {
+  const MathPinnedActions({
+    super.key,
+    required this.content,
+    required this.actions,
+  });
+
+  final Widget content;
+  final Widget actions;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      Expanded(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+          child: content,
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(24, 4, 24, 16),
+        child: actions,
+      ),
+    ],
+  );
+}
+
 /// 左对齐入口卡片（视觉 v2，MA-50-b）：白卡柔阴影、左侧数学浅底图标块、
 /// 标题≥16、副标题≥13、行高≥56，右侧显示星级或进度；不再用 Material 默认描边卡片。
 class MathEntryCard extends StatelessWidget {
@@ -102,14 +161,14 @@ class MathEntryCard extends StatelessWidget {
                     key: const Key('entry-thumb'),
                     width: 48,
                     height: 48,
-                    child: SvgPicture.asset(
+                    child: MathSvg(
                       thumb!,
                       width: 48,
                       height: 48,
                       errorBuilder: (context, error, stack) =>
                           thumbFallback == null
                           ? Icon(leading ?? Icons.menu_book, color: color)
-                          : SvgPicture.asset(thumbFallback!),
+                          : MathSvg(thumbFallback!),
                     ),
                   ),
                 ),

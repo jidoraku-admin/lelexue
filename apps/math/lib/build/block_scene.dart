@@ -5,7 +5,7 @@
 // - 合在一起（[BlockScene.rows] 为空）：整堆积木的立体图，后排往右上退；
 // - 只画一排（[BlockScene.rows] 给一行）：用于「把每排拉开」后逐块点选，所有块的正面都露出来。
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LxColors;
+import 'package:shared/widgets/widgets.dart' show LxColors, LxTheme;
 
 import 'build_judge.dart';
 
@@ -259,6 +259,7 @@ class _BlockPainter extends CustomPainter {
           text: TextSpan(
             text: label,
             style: TextStyle(
+              fontFamily: LxTheme.fontFamily,
               fontSize: s * 0.42,
               color: const Color(0xFF3A2A00),
             ),
