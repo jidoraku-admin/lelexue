@@ -185,7 +185,8 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
           _streak.miss();
           _misses++;
           _bounce = true;
-          _feedback = '弹开了，再读一读「${left.prompt}」';
+          _feedback =
+              '弹开了：「${left.prompt}」不读「${_match.rightItems[r].prompt}」，再读一读';
         case MatchOutcome.selected:
           break;
       }

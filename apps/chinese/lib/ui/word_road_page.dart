@@ -19,11 +19,11 @@ import '../feedback_entry.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
-/// 重排题序，使同一接龙字连续不超过 [maxRun] 条路（不累七条）。
+/// 重排题序，使相邻两条路不用同一个接龙字（maxRun 默认 1）。
 /// 贪心：每次取第一条不会造成超限的；取不到时按原序（数据本身无法满足）。
 List<WordChainRound> orderRoadRounds(
   List<WordChainRound> rounds, {
-  int maxRun = 3,
+  int maxRun = 1,
 }) {
   final left = List.of(rounds);
   final out = <WordChainRound>[];
