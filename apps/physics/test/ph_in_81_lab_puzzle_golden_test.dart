@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch01_lab_puzzle.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 // PH-IN-81 ②（决定 0094）：实验室解谜命中后切档位，状态重置、滑杆可拖；提高档按 0.9–1.1 判定。
 void main() {
@@ -23,7 +24,7 @@ void main() {
     await t.pump();
     await t.tap(find.byKey(const Key('puzzle-run')));
     await t.pump();
-    expect(find.byKey(const Key('puzzle-lesson')), findsOneWidget);
+    expect(find.byType(SettlementPanel), findsOneWidget);
     await t.pump(const Duration(milliseconds: 500));
     await expectLater(
       find.byType(MaterialApp),
@@ -32,7 +33,7 @@ void main() {
 
     await t.tap(find.byKey(const Key('puzzle-tier-advanced')));
     await t.pump();
-    expect(find.byKey(const Key('puzzle-lesson')), findsNothing);
+    expect(find.byType(SettlementPanel), findsNothing);
     expect(
       t.widget<Slider>(find.byKey(const Key('puzzle-slope'))).onChanged,
       isNotNull,
