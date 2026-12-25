@@ -10,12 +10,16 @@ class RuinPassage {
     required this.title,
     required this.chunks,
     this.zh = '',
+    this.groups = const [],
   });
 
   final String id;
   final String title;
   final List<String> chunks;
   final String zh;
+
+  /// 可互换的碎片序号组（组内顺序都算对）。
+  final List<List<int>> groups;
 
   String get text => chunks.join(' ');
 }
@@ -71,6 +75,9 @@ class RuinPuzzleRound {
         ],
         expectedOrder: [for (var i = 0; i < n; i++) 'c$i'],
         shuffleSeed: seed + index,
+        groups: [
+          for (final g in p.groups) [for (final i in g) 'c$i'],
+        ],
         lockCorrect: true,
         allowHints: false,
       ),

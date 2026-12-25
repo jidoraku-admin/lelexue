@@ -144,7 +144,7 @@ class _RecognizePageState extends State<RecognizePage> {
           child: _lastOk == null
               ? null
               : Text(
-                  _lastOk! ? '答对了！' : '答错了，正确答案是 ${q.options[q.answerIndex]}',
+                  _lastOk! ? '答对了！' : '✗ 答错了，正确答案是 ${q.options[q.answerIndex]}',
                   key: const Key('rec-feedback'),
                   style: TextStyle(
                     fontFamily: LxTheme.fontFamily,
@@ -158,14 +158,28 @@ class _RecognizePageState extends State<RecognizePage> {
         for (var i = 0; i < q.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: ChoiceTile(
-              key: Key('rec-option-$i'),
-              subject: 'english',
-              label: q.options[i],
-              state: (i == _reveal || (_lastOk == true && i == _chosen))
-                  ? ChoiceState.correct
-                  : (i == _chosen ? ChoiceState.selected : ChoiceState.normal),
-              onTap: _locked ? null : () => _choose(i),
+            child: DecoratedBox(
+              key: i == _chosen && _lastOk == false
+                  ? Key('rec-wrong-$i')
+                  : null,
+              position: DecorationPosition.foreground,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                border: i == _chosen && _lastOk == false
+                    ? Border.all(color: const Color(0xFFC62828), width: 3)
+                    : null,
+              ),
+              child: ChoiceTile(
+                key: Key('rec-option-$i'),
+                subject: 'english',
+                label: q.options[i],
+                state: (i == _reveal || (_lastOk == true && i == _chosen))
+                    ? ChoiceState.correct
+                    : (i == _chosen
+                          ? ChoiceState.selected
+                          : ChoiceState.normal),
+                onTap: _locked ? null : () => _choose(i),
+              ),
             ),
           ),
       ],
