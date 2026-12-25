@@ -59,8 +59,16 @@ class _Loaded {
     this.scripts = const {},
     this.play = const {},
     this.unavailable = const {},
+    this.stepGames = const {},
+    this.stepGamesByLesson = const {},
   ]);
   final Set<String> unavailable;
+
+  /// 步骤种类 → 代替题目页的玩法编号（lesson_play.json 的 stepGames）。
+  final Map<String, String> stepGames;
+
+  /// 某课单独指定的步骤玩法（stepGamesByLesson）。
+  final Map<int, Map<String, String>> stepGamesByLesson;
   final Map<int, LessonScript> scripts;
   final Map<int, List<String>> play;
   final Map<String, String> banks;
@@ -90,13 +98,20 @@ class _LessonListPageState extends State<LessonListPage> {
       } catch (_) {}
     }
     var play = const <int, List<String>>{};
+    var stepGames = const <String, String>{};
+    var byLesson = const <int, Map<String, String>>{};
     try {
-      play = parseLessonPlay(
-        await englishBundle.loadString('assets/data/lesson_play.json'),
+      final src = await englishBundle.loadString(
+        'assets/data/lesson_play.json',
       );
+      play = parseLessonPlay(src);
+      stepGames = parseLessonStepGames(src);
+      byLesson = parseLessonStepGamesByLesson(src);
     } catch (_) {}
     final unavailable = await unavailableLessonGames(widget.assetPath, [
       for (final ids in play.values) ...ids,
+      ...stepGames.values,
+      for (final m in byLesson.values) ...m.values,
     ]);
     return _Loaded(
       unit,
@@ -106,6 +121,8 @@ class _LessonListPageState extends State<LessonListPage> {
       scripts,
       play,
       unavailable,
+      stepGames,
+      byLesson,
     );
   }
 
@@ -234,6 +251,28 @@ class _LessonListPageState extends State<LessonListPage> {
     )) {
       // 首次进课先学（设计 §3）：先开学习关，学完再点练习。
       await _openLearn(d, lesson);
+      return;
+    }
+    final gameId =
+        d.stepGamesByLesson[lesson.number]?[step.kind.name] ??
+        d.stepGames[step.kind.name];
+    final build = gameId == null ? null : lessonStepGameBuilders[gameId];
+    if (build != null && !d.unavailable.contains(gameId)) {
+      // 练步骤改成动手玩法（EN-T-469）：玩到结算页，按首次答对率回写本步骤星级。
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) =>
+              build(widget.assetPath, lesson.number, (score, total) async {
+                // 玩到结算页就算练过：至少 1★，答得好再加星。
+                final stars = bankStepStars(score, total).clamp(1, 3);
+                if (stars > lessonStepStars(d.progress, step, d.unit)) {
+                  d.progress.record(step.level.id, stars);
+                  await d.store.save(d.progress);
+                }
+              }),
+        ),
+      );
+      if (mounted) _reload();
       return;
     }
     if (step.isBank) {
@@ -609,7 +648,8 @@ class _LessonListPageState extends State<LessonListPage> {
                   ? null
                   : () => Navigator.of(context).push<void>(
                       MaterialPageRoute(
-                        builder: (_) => g.value.build(widget.assetPath),
+                        builder: (_) =>
+                            g.value.build(widget.assetPath, lesson.number),
                       ),
                     ),
             ),
