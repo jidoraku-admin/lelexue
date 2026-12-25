@@ -103,7 +103,7 @@
     },
     {
       "en": "say",
-      "zh": "说",
+      "zh": "说；说话",
       "example": "I say Hello.",
       "imageAsset": "assets/art/pep/words/say.svg",
       "audioAsset": "assets/audio/say.wav",
