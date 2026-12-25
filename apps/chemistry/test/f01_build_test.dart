@@ -142,6 +142,20 @@ void main() {
     await tester.tap(find.text('检查'));
     await tester.pump();
     expect(find.textContaining('装配正确'), findsOneWidget);
+    // 槽全对时每个槽都是绿底，与「装配正确」一致，无红槽。
+    for (final id in ['sl1', 'sl2', 'sl3', 'sl4']) {
+      final box = tester.widget<Container>(
+        find.descendant(
+          of: find.byKey(ValueKey('slot-$id')),
+          matching: find.byType(Container),
+        ),
+      );
+      expect(
+        (box.decoration as BoxDecoration).color,
+        const Color(0xFFDFF5E1),
+        reason: '槽 $id 应为绿底',
+      );
+    }
     await tester.tap(find.byKey(const Key('build-to-settlement')));
     await tester.pump();
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
