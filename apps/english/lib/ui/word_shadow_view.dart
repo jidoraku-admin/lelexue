@@ -142,8 +142,9 @@ class _WordShadowViewState extends State<WordShadowView> {
   void _complete() {
     final eng = _r.engine;
     for (var i = 0; i < _slotPart.length; i++) {
-      if (!eng.placements.containsKey('s$i'))
+      if (!eng.placements.containsKey('s$i')) {
         eng.place('s$i', 'p${_slotPart[i]}');
+      }
     }
     _r.noteResult(eng.submit().completed);
     _solved = true;
