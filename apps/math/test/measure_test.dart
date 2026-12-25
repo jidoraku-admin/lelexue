@@ -179,4 +179,36 @@ void main() {
     expect(find.text('右盘合计：300 克'), findsOneWidget);
     expect(find.text('平衡了：一盒饼干 = 300 克'), findsOneWidget);
   });
+
+  testWidgets('MA-111 左盘质量未知、问句与砝码克数齐全；提示出现时按钮不动', (t) async {
+    final items = _all();
+    await _pump(t, items, groupSize: items.length);
+    for (var n = 0; n < items.length; n++) {
+      final it = items[n];
+      expect(find.byKey(const Key('measure-unknown')), findsOneWidget);
+      expect(find.text('问：左盘的${it.objectName}是多少？'), findsOneWidget);
+      for (final g in it.weightSteps) {
+        expect(find.text(massLabel(g)), findsWidgets);
+      }
+      await _tapKey(
+        t,
+        'measure-weight-${it.weightSteps.firstWhere((g) => (g - it.objectG).abs() > it.tolerance)}',
+      );
+      final before = t.getTopLeft(find.byKey(const Key('measure-check')));
+      await _tapKey(t, 'measure-check');
+      expect(find.byKey(const Key('measure-feedback')), findsOneWidget);
+      expect(t.getTopLeft(find.byKey(const Key('measure-check'))), before);
+      // 答案 = 右盘合计：拆成砝码放对。
+      await _tapKey(t, 'measure-clear');
+      var left = it.objectG;
+      for (final g in [...it.weightSteps]..sort((a, b) => b.compareTo(a))) {
+        while (left >= g) {
+          await _tapKey(t, 'measure-weight-$g');
+          left -= g;
+        }
+      }
+      await _tapKey(t, 'measure-check');
+      if (n + 1 < items.length) await _tapKey(t, 'measure-next');
+    }
+  });
 }
