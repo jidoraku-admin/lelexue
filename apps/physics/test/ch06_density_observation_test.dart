@@ -110,6 +110,10 @@ void main() {
       await tester.pump();
     }
     expectSettlementShown();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ph_in_83_density_settlement.png'),
+    );
     expect(find.textContaining('预测答对 4/5'), findsOneWidget);
     expect(answers.where((a) => a.correct).length, 3);
   });
