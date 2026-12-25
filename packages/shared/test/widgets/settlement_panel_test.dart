@@ -78,8 +78,8 @@ void main() {
     const cases = {
       (6, 6): ('太棒了！', MascotPose.happy),
       (4, 6): ('做得不错！', MascotPose.cheer),
-      (2, 6): ('再练一练就更好了', MascotPose.think),
-      (0, 6): ('别灰心，再来一次', MascotPose.think),
+      (2, 6): ('做成了，再练一练更好', MascotPose.think),
+      (0, 6): ('调整之后做成了', MascotPose.think),
     };
     for (final e in cases.entries) {
       await tester.pumpWidget(
@@ -89,6 +89,33 @@ void main() {
       expect(tester.widget<Mascot>(find.byType(Mascot)).pose, e.value.$2);
       expect(find.textContaining(RegExp(r'S-\d|WBS|#\d')), findsNothing);
     }
+  });
+
+  testWidgets('S-76-g：做成了（先错后对 0 星）不写「别灰心」，没做成才写', (tester) async {
+    await tester.pumpWidget(
+      _wrap(const SettlementPanel(firstTryCorrect: 0, total: 6)),
+    );
+    expect(find.text('调整之后做成了'), findsOneWidget);
+    expect(find.textContaining('别灰心'), findsNothing);
+    await tester.pumpWidget(
+      _wrap(const SettlementPanel(
+          firstTryCorrect: 0, total: 6, completed: false)),
+    );
+    expect(find.text('别灰心，再来一次'), findsOneWidget);
+    expect(settlementHeadline(1), '做成了，再练一练更好');
+    expect(settlementHeadline(1, completed: false), '再练一练就更好了');
+  });
+
+  testWidgets('S-76-g golden：完成但 0 星', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(420, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      _wrap(const SettlementPanel(firstTryCorrect: 0, total: 6)),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/settlement_completed_zero_star.png'),
+    );
   });
 
   testWidgets('这一局学到了什么：列出知识点，点开看讲解，再点收起', (tester) async {
