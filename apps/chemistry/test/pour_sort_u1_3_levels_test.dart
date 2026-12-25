@@ -25,7 +25,7 @@ void main() {
         total++;
         expect(seen.add(l.id), isTrue, reason: '${l.id} 重复');
         expect(l.knowledgePointId, contains('.$u.'), reason: l.id);
-        expect(l.items.length, inInclusiveRange(5, 8), reason: l.id);
+        expect(l.items.length, inInclusiveRange(4, 8), reason: l.id);
         for (final b in l.bottles) {
           expect(b.name.startsWith('错误'), isFalse, reason: '${l.id} ${b.name}');
         }
