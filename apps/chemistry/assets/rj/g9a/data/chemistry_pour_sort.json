@@ -1448,6 +1448,26 @@
       ]
     },
     {
+      "id": "ps-u06-k002-b",
+      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "level": 2,
+      "title": "倒水分类：碳单质的性质决定用途（再来一关）",
+      "explain": "金刚石最硬，可切割玻璃；石墨软且能导电，可做铅笔芯和电极；活性炭疏松多孔，有吸附性，可除味、净水。",
+      "bottles": [
+        {"id": "dia", "name": "金刚石"},
+        {"id": "gra", "name": "石墨"},
+        {"id": "act", "name": "活性炭"}
+      ],
+      "items": [
+        {"id": "a1", "label": "装饰用的钻石", "bottle": "dia", "why": "金刚石经打磨后晶莹璀璨，可做装饰品。"},
+        {"id": "a2", "label": "划玻璃的玻璃刀", "bottle": "dia", "why": "金刚石硬度极大，可用来划玻璃。"},
+        {"id": "b1", "label": "润滑剂", "bottle": "gra", "why": "石墨质软、有滑腻感，可做润滑剂。"},
+        {"id": "b2", "label": "电车的电刷", "bottle": "gra", "why": "石墨能导电且耐磨，可做电刷。"},
+        {"id": "c1", "label": "净水器的滤芯", "bottle": "act", "why": "活性炭疏松多孔，能吸附水中的色素和异味。"},
+        {"id": "c2", "label": "糖厂脱色", "bottle": "act", "why": "活性炭有吸附性，可吸附色素，用于脱色。"}
+      ]
+    },
+    {
       "id": "ps-u06-k003",
       "knowledgePointId": "chemistry.g9.v1.u06.k003",
       "level": 1,
