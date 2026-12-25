@@ -1089,21 +1089,29 @@ class _CheckedGame extends StatelessWidget {
   }
 }
 
+<<<<<<< HEAD
 /// 用已合格的操作游戏当章 Boss：每个场景做成（命中）计一关；
 /// 若配了 [recapAsset]，还要做完一组「练一练」选择题（补上游戏里没练到的知识点）才算过 Boss。
+=======
+/// 用已合格的操作游戏当章 Boss：每个场景做成（命中）计一关，够数就过 Boss。
+>>>>>>> origin/main
 class GameBoss extends StatefulWidget {
   const GameBoss({
     super.key,
     required this.needed,
     required this.onPassed,
     required this.pageOf,
+<<<<<<< HEAD
     this.recapAsset,
+=======
+>>>>>>> origin/main
   });
 
   final int needed;
   final VoidCallback onPassed;
   final Widget Function(TemplateDone done) pageOf;
 
+<<<<<<< HEAD
   /// 练一练题库文件名（ChoiceLevel 格式）；为空则只看游戏场景。
   final String? recapAsset;
 
@@ -1118,11 +1126,26 @@ class _GameBossState extends State<GameBoss> {
 
   void _check() {
     if (!_passed && _recapDone && _hits.length >= widget.needed) {
+=======
+  @override
+  State<GameBoss> createState() => GameBossState();
+}
+
+class GameBossState extends State<GameBoss> {
+  final Set<String> _hits = {};
+  bool _passed = false;
+
+  void _done(TemplateResult r) {
+    if (!r.hit) return;
+    _hits.add(r.sceneId);
+    if (!_passed && _hits.length >= widget.needed) {
+>>>>>>> origin/main
       _passed = true;
       widget.onPassed();
     }
   }
 
+<<<<<<< HEAD
   void _done(TemplateResult r) {
     if (!r.hit) return;
     _hits.add(r.sceneId);
@@ -1183,6 +1206,10 @@ class _GameBossState extends State<GameBoss> {
       ],
     );
   }
+=======
+  @override
+  Widget build(BuildContext context) => widget.pageOf(_done);
+>>>>>>> origin/main
 }
 
 /// 页面注册表（PH-IN-21）：目录 steps 里的 `page` 编码 → 页面构造器。
@@ -1324,7 +1351,10 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
   // 第二章连闯调音台全部 5 个场景，第三章连闯控温台熔化、沸腾、凝固与保持沸腾。
   'ch02_boss' => GameBoss(
     needed: 5,
+<<<<<<< HEAD
     recapAsset: 'boss-recap-ch02.json',
+=======
+>>>>>>> origin/main
     onPassed: onPassed,
     pageOf: (done) => _CheckedGame(
       'pitch_console',
@@ -1333,7 +1363,10 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
   ),
   'ch03_boss' => GameBoss(
     needed: 4,
+<<<<<<< HEAD
     recapAsset: 'boss-recap-ch03.json',
+=======
+>>>>>>> origin/main
     onPassed: onPassed,
     pageOf: (done) => _CheckedGame(
       'heat_control',
