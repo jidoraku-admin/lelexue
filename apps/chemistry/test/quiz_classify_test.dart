@@ -49,6 +49,15 @@ void main() {
     expect(find.textContaining('再想想'), findsNothing);
   });
 
+  testWidgets('2★ 应用档分类玩法画面 golden（C-IN-81 ⑦）', (tester) async {
+    await _open(tester, _q);
+    await tester.pump();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/quiz_classify_tier.png'),
+    );
+  });
+
   testWidgets('2★ 分类放错：给出正确答案', (tester) async {
     await _open(tester, _q);
     await _place(tester, [true, true, false]);
@@ -77,6 +86,16 @@ void main() {
     await tester.pump();
     expect(find.text('查看结果'), findsOneWidget);
     expect(find.textContaining('再想想'), findsNothing);
+  });
+
+  testWidgets('3★ 迁移档排除法玩法画面 golden（C-IN-81 ⑦）', (tester) async {
+    await _open(tester, q3);
+    await tester.tap(find.byKey(const Key('eliminate-card-0')));
+    await tester.pump();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/quiz_eliminate_tier.png'),
+    );
   });
 
   testWidgets('3★ 排除错了：给出正确答案', (tester) async {
