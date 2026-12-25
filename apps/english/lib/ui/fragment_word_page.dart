@@ -210,6 +210,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
       child: OutlinedButton(
         key: ValueKey('fragment-chip-$i'),
         onPressed: used ? null : () => _pick(i),
+        style: OutlinedButton.styleFrom(enableFeedback: false),
         child: Text(r.pool[i], style: const TextStyle(fontSize: 26)),
       ),
     );
