@@ -252,4 +252,19 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byKey(const Key('ruler-load-error')), findsOneWidget);
   });
+
+  testWidgets('MA-107④ 刻度数字不超出尺子两端（右端数字不被截）', (t) async {
+    await _pump(t, _all());
+    final board = t.getRect(find.byKey(const Key('ruler-board')));
+    for (final u in ['ruler-unit-mm', 'ruler-unit-cm']) {
+      await _tapKey(t, u);
+      for (final f in find.byWidgetPredicate(
+        (w) => w.key is Key && '${w.key}'.contains('ruler-tick-'),
+      ).evaluate()) {
+        final r = t.getRect(find.byWidget(f.widget));
+        expect(r.left, greaterThanOrEqualTo(board.left - 0.5));
+        expect(r.right, lessThanOrEqualTo(board.right + 0.5));
+      }
+    }
+  });
 }

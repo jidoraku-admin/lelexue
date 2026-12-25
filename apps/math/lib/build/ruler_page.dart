@@ -248,13 +248,18 @@ class _RulerPracticePageState extends State<RulerPracticePage> {
   Widget _ruler(RulerItem item, int unitMm) {
     final labelMm = unitMm == 1 ? 10 : unitMm;
     // 尺子较长时毫米尺只给每 50 毫米标数字，避免数字挤成一团；10 毫米处仍画长线。
-    final numStep = (unitMm == 1 && item.rulerMm > 150) ? 5 : 1;
+    var numStep = (unitMm == 1 && item.rulerMm > 150) ? 5 : 1;
     final ticks = item.rulerMm ~/ labelMm;
     final minor = item.rulerMm <= 300;
     return LayoutBuilder(
       builder: (context, c) {
         final w = c.maxWidth;
         double x(int mm) => w * mm / item.rulerMm;
+        // 数字牌宽 30；相邻数字间距不足 30 像素时隔一个标一个（MA-107④），避免数字挤在一起。
+        const labelW = 30.0;
+        while (numStep < ticks && x(labelMm) * numStep < labelW) {
+          numStep *= 2;
+        }
         return SizedBox(
           key: const Key('ruler-board'),
           height: 96,
@@ -296,11 +301,16 @@ class _RulerPracticePageState extends State<RulerPracticePage> {
                 ),
                 if (i % numStep == 0)
                   Positioned(
-                    left: x(i * labelMm) - (i == 0 ? 0 : 6),
+                    // 数字牌居中对准刻度线，两端夹在尺内，右端数字不被截。
+                    left: (x(i * labelMm) - labelW / 2).clamp(0.0, w - labelW),
                     top: 60,
+                    width: labelW,
                     child: Text(
                       '${i * labelMm ~/ unitMm}',
                       key: Key('ruler-tick-$i'),
+                      textAlign: i == 0
+                          ? TextAlign.left
+                          : (i == ticks ? TextAlign.right : TextAlign.center),
                       style: const TextStyle(fontSize: 11),
                     ),
                   ),
