@@ -157,7 +157,7 @@ class BasketBossLoader extends StatefulWidget {
 
   final BossStory? story;
 
-  /// 如 `bossbasket-ch03.json`。
+  /// 如 `bossbasket-ch06.json`。
   final String assetName;
   final int chapter;
   final VoidCallback? onPassed;
