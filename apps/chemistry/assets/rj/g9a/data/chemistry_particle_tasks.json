@@ -2,34 +2,161 @@
   "source": "原创；C-R8 粒子/配平台数据：配平、水的组成比例、化学式搭建；方程式只来自本文件，不引用教材原文",
   "tasks": [
     {
-      "id": "particle-u05-water",
-      "knowledgePointId": "chemistry.g9.v1.u05.k002",
-      "title": "配平台：氢气与氧气生成水",
-      "groupSize": 1,
-      "explain": "化学反应前后原子的种类和个数不变：左右两边的氢、氧原子数都要相等。",
-      "particles": [
-        {"id": "h2", "label": "氢分子 H₂", "atoms": {"H": 2}},
-        {"id": "o2", "label": "氧分子 O₂", "atoms": {"O": 2}},
-        {"id": "h2o", "label": "水分子 H₂O", "atoms": {"H": 2, "O": 1}}
-      ],
-      "rules": [
-        {"type": "balanced", "args": {"left": ["h2", "o2"], "right": ["h2o"]},
-         "hint": "数一数：左右两边的氢原子、氧原子个数相等了吗？系数要取最简整数。"}
-      ]
-    },
-    {
       "id": "particle-u04-water-ratio",
       "knowledgePointId": "chemistry.g9.v1.u04.k002",
       "title": "粒子台：水通电后两种气体的体积比",
       "groupSize": 1,
-      "explain": "水通电分解生成氢气和氧气，两极收集到的气体体积比约为 2∶1（氢气约是氧气的 2 倍）。",
+      "explain": "水通电分解生成氢气和氧气：负极收集到氢气，正极收集到氧气，体积比约为 2∶1（氢气约是氧气的 2 倍）。反应的文字表达式：水 →（通电）氢气 + 氧气。",
       "particles": [
-        {"id": "h2", "label": "氢气（连负极，体积格）", "atoms": {"H": 2}},
-        {"id": "o2", "label": "氧气（连正极，体积格）", "atoms": {"O": 2}}
+        {
+          "id": "h2",
+          "label": "氢气（连负极，体积格）",
+          "atoms": {
+            "H": 2
+          }
+        },
+        {
+          "id": "o2",
+          "label": "氧气（连正极，体积格）",
+          "atoms": {
+            "O": 2
+          }
+        }
       ],
       "rules": [
-        {"type": "ratio", "args": {"a": "h2", "b": "o2", "ra": 2, "rb": 1},
-         "hint": "两种气体都要有，而且体积不一样多：氢气约是氧气的 2 倍，按这个比例放格子。"}
+        {
+          "type": "ratio",
+          "args": {
+            "a": "h2",
+            "b": "o2",
+            "ra": 2,
+            "rb": 1
+          },
+          "hint": "两种气体都要有（负极是氢气，正极是氧气），而且体积不一样多：氢气约是氧气的 2 倍，按这个比例放格子。"
+        }
+      ]
+    },
+    {
+      "id": "particle-u04-formula-h2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
+      "title": "积木搭化学式：搭出一个氢分子",
+      "groupSize": 1,
+      "explain": "一个氢分子由 2 个氢原子构成，化学式 H₂。",
+      "particles": [
+        {
+          "id": "h",
+          "label": "氢原子 H",
+          "atoms": {
+            "H": 1
+          }
+        },
+        {
+          "id": "o",
+          "label": "氧原子 O",
+          "atoms": {
+            "O": 1
+          }
+        }
+      ],
+      "rules": [
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "h",
+            "count": 2
+          },
+          "hint": "氢原子的个数再想想。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "o",
+            "count": 0
+          },
+          "hint": "氧原子的个数再想想。"
+        }
+      ]
+    },
+    {
+      "id": "particle-u04-formula-o2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
+      "title": "积木搭化学式：搭出一个氧分子",
+      "groupSize": 1,
+      "explain": "一个氧分子由 2 个氧原子构成，化学式 O₂。",
+      "particles": [
+        {
+          "id": "o",
+          "label": "氧原子 O",
+          "atoms": {
+            "O": 1
+          }
+        },
+        {
+          "id": "h",
+          "label": "氢原子 H",
+          "atoms": {
+            "H": 1
+          }
+        }
+      ],
+      "rules": [
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "o",
+            "count": 2
+          },
+          "hint": "氧原子的个数再想想。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "h",
+            "count": 0
+          },
+          "hint": "氢原子的个数再想想。"
+        }
+      ]
+    },
+    {
+      "id": "particle-u04-formula-water",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
+      "title": "积木搭化学式：搭出一个水分子",
+      "groupSize": 1,
+      "explain": "一个水分子由 2 个氢原子和 1 个氧原子构成，化学式 H₂O。",
+      "particles": [
+        {
+          "id": "h",
+          "label": "氢原子 H",
+          "atoms": {
+            "H": 1
+          }
+        },
+        {
+          "id": "o",
+          "label": "氧原子 O",
+          "atoms": {
+            "O": 1
+          }
+        }
+      ],
+      "rules": [
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "h",
+            "count": 2
+          },
+          "hint": "氢原子的个数再想想。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "o",
+            "count": 1
+          },
+          "hint": "氧原子的个数再想想。"
+        }
       ]
     },
     {
@@ -39,14 +166,268 @@
       "groupSize": 1,
       "explain": "一个二氧化碳分子由 1 个碳原子和 2 个氧原子构成，化学式 CO₂。",
       "particles": [
-        {"id": "c", "label": "碳原子 C", "atoms": {"C": 1}},
-        {"id": "o", "label": "氧原子 O", "atoms": {"O": 1}}
+        {
+          "id": "c",
+          "label": "碳原子 C",
+          "atoms": {
+            "C": 1
+          }
+        },
+        {
+          "id": "o",
+          "label": "氧原子 O",
+          "atoms": {
+            "O": 1
+          }
+        }
       ],
       "rules": [
-        {"type": "count_equals", "args": {"particle": "c", "count": 1},
-         "hint": "碳原子的个数再想想。"},
-        {"type": "count_equals", "args": {"particle": "o", "count": 2},
-         "hint": "氧原子的个数再想想。"}
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "c",
+            "count": 1
+          },
+          "hint": "碳原子的个数再想想。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "o",
+            "count": 2
+          },
+          "hint": "氧原子的个数再想想。"
+        }
+      ]
+    },
+    {
+      "id": "particle-u05-mg",
+      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "title": "配平台：镁与氧气生成氧化镁",
+      "groupSize": 1,
+      "explain": "化学反应前后原子的种类和个数不变：镁、氧原子数两边都要相等。",
+      "particles": [
+        {
+          "id": "mg",
+          "label": "镁原子 Mg",
+          "atoms": {
+            "Mg": 1
+          }
+        },
+        {
+          "id": "o2",
+          "label": "氧分子 O₂",
+          "atoms": {
+            "O": 2
+          }
+        },
+        {
+          "id": "mgo",
+          "label": "氧化镁 MgO",
+          "atoms": {
+            "Mg": 1,
+            "O": 1
+          }
+        }
+      ],
+      "rules": [
+        {
+          "type": "balanced",
+          "args": {
+            "left": [
+              "mg",
+              "o2"
+            ],
+            "right": [
+              "mgo"
+            ]
+          },
+          "hint": "数一数：左右两边每种原子的个数相等了吗？系数要取最简整数。"
+        }
+      ]
+    },
+    {
+      "id": "particle-u05-water",
+      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "title": "配平台：氢气与氧气生成水",
+      "groupSize": 1,
+      "explain": "化学反应前后原子的种类和个数不变：左右两边的氢、氧原子数都要相等。",
+      "particles": [
+        {
+          "id": "h2",
+          "label": "氢分子 H₂",
+          "atoms": {
+            "H": 2
+          }
+        },
+        {
+          "id": "o2",
+          "label": "氧分子 O₂",
+          "atoms": {
+            "O": 2
+          }
+        },
+        {
+          "id": "h2o",
+          "label": "水分子 H₂O",
+          "atoms": {
+            "H": 2,
+            "O": 1
+          }
+        }
+      ],
+      "rules": [
+        {
+          "type": "balanced",
+          "args": {
+            "left": [
+              "h2",
+              "o2"
+            ],
+            "right": [
+              "h2o"
+            ]
+          },
+          "hint": "数一数：左右两边的氢原子、氧原子个数相等了吗？系数要取最简整数。"
+        }
+      ]
+    },
+    {
+      "id": "particle-u05-electrolysis",
+      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "title": "配平台：水通电分解为氢气和氧气",
+      "groupSize": 1,
+      "explain": "化学反应前后原子的种类和个数不变：氢、氧原子数两边都要相等。",
+      "particles": [
+        {
+          "id": "h2o",
+          "label": "水分子 H₂O",
+          "atoms": {
+            "H": 2,
+            "O": 1
+          }
+        },
+        {
+          "id": "h2",
+          "label": "氢分子 H₂",
+          "atoms": {
+            "H": 2
+          }
+        },
+        {
+          "id": "o2",
+          "label": "氧分子 O₂",
+          "atoms": {
+            "O": 2
+          }
+        }
+      ],
+      "rules": [
+        {
+          "type": "balanced",
+          "args": {
+            "left": [
+              "h2o"
+            ],
+            "right": [
+              "h2",
+              "o2"
+            ]
+          },
+          "hint": "数一数：左右两边每种原子的个数相等了吗？系数要取最简整数。"
+        }
+      ]
+    },
+    {
+      "id": "particle-u05-fe",
+      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "title": "配平台：铁丝在氧气中燃烧生成四氧化三铁",
+      "groupSize": 1,
+      "explain": "化学反应前后原子的种类和个数不变：铁、氧原子数两边都要相等。",
+      "particles": [
+        {
+          "id": "fe",
+          "label": "铁原子 Fe",
+          "atoms": {
+            "Fe": 1
+          }
+        },
+        {
+          "id": "o2",
+          "label": "氧分子 O₂",
+          "atoms": {
+            "O": 2
+          }
+        },
+        {
+          "id": "fe3o4",
+          "label": "四氧化三铁 Fe₃O₄",
+          "atoms": {
+            "Fe": 3,
+            "O": 4
+          }
+        }
+      ],
+      "rules": [
+        {
+          "type": "balanced",
+          "args": {
+            "left": [
+              "fe",
+              "o2"
+            ],
+            "right": [
+              "fe3o4"
+            ]
+          },
+          "hint": "数一数：左右两边每种原子的个数相等了吗？系数要取最简整数。"
+        }
+      ]
+    },
+    {
+      "id": "particle-u05-p",
+      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "title": "配平台：红磷与氧气生成五氧化二磷",
+      "groupSize": 1,
+      "explain": "化学反应前后原子的种类和个数不变：磷、氧原子数两边都要相等。",
+      "particles": [
+        {
+          "id": "p",
+          "label": "磷原子 P",
+          "atoms": {
+            "P": 1
+          }
+        },
+        {
+          "id": "o2",
+          "label": "氧分子 O₂",
+          "atoms": {
+            "O": 2
+          }
+        },
+        {
+          "id": "p2o5",
+          "label": "五氧化二磷 P₂O₅",
+          "atoms": {
+            "P": 2,
+            "O": 5
+          }
+        }
+      ],
+      "rules": [
+        {
+          "type": "balanced",
+          "args": {
+            "left": [
+              "p",
+              "o2"
+            ],
+            "right": [
+              "p2o5"
+            ]
+          },
+          "hint": "数一数：左右两边每种原子的个数相等了吗？系数要取最简整数。"
+        }
       ]
     }
   ]

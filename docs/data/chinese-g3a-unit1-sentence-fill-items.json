@@ -875,7 +875,7 @@
       "itemType": "chinese.fill_word",
       "difficulty": 2,
       "stem": {
-        "text": "选出正确的字：做错了事要认___，下次改正。"
+        "text": "选出正确的字：做错了事要受___，下次改正。"
       },
       "options": [
         {
@@ -3620,7 +3620,7 @@
       "itemType": "chinese.fill_word",
       "difficulty": 2,
       "stem": {
-        "text": "他轻轻敲了敲___，听听里面有没有声音。"
+        "text": "盖房子要先砌___，再装门窗。"
       },
       "options": [
         {
@@ -3845,7 +3845,7 @@
       "itemType": "chinese.fill_word",
       "difficulty": 2,
       "stem": {
-        "text": "小船在水面上轻轻___。"
+        "text": "小船在水面上轻轻___，像摇篮一样。"
       },
       "options": [
         {
@@ -3942,7 +3942,7 @@
           "text": "安静"
         },
         {
-          "text": "落下"
+          "text": "沉没"
         },
         {
           "text": "晃动"

@@ -194,4 +194,11 @@ void main() {
       expect(ids, isNot(contains('math.g3.v1.u02.sp00$n')));
     }
   });
+
+  test('R5 近重复题已换情境：u01.a034、u02.a055', () {
+    final a34 = _item('math-g3-unit01-apply-items.json', 'a034');
+    expect(a34['stem']['text'], isNot(contains('面全是正方形')));
+    final a55 = _item('math-g3-unit02-apply-items.json', 'a055');
+    expect(a55['stem']['text'], isNot(contains('24 ÷ 4 + 2')));
+  });
 }

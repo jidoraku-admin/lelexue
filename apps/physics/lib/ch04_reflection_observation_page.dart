@@ -47,6 +47,28 @@ class _Ch04ReflectionObservationPageState
         physics: widget.embedded ? const NeverScrollableScrollPhysics() : null,
         children: [
           Text(d.text('obsIntro')),
+          // 示意图放在最上面：下面点选角度时，图一直在屏幕里。
+          // 先画镜面、法线和入射光线；选了角度、调到角度后才画反射光线，不替学生答出预测。
+          SizedBox(
+            height: 140,
+            width: double.infinity,
+            child: CustomPaint(
+              key: const Key('refl-diagram'),
+              painter: _MirrorPainter(
+                _angle ?? firstAngle,
+                _angle == null ? null : d.readingFor(_angle!).reflected,
+                Theme.of(context).colorScheme.primary,
+              ),
+            ),
+          ),
+          if (_angle != null) ...[
+            Text(
+              d.text('protractor', {
+                'incident': d.readingFor(_angle!).incident,
+                'reflected': d.readingFor(_angle!).reflected,
+              }),
+            ),
+          ],
           Wrap(
             spacing: 8,
             children: [
@@ -103,26 +125,6 @@ class _Ch04ReflectionObservationPageState
                   ),
               ],
             ),
-            if (_angle != null) ...[
-              SizedBox(
-                height: 140,
-                width: double.infinity,
-                child: CustomPaint(
-                  key: const Key('refl-diagram'),
-                  painter: _MirrorPainter(
-                    _angle!,
-                    d.readingFor(_angle!).reflected,
-                    Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-              ),
-              Text(
-                d.text('protractor', {
-                  'incident': d.readingFor(_angle!).incident,
-                  'reflected': d.readingFor(_angle!).reflected,
-                }),
-              ),
-            ],
             LxButton.primary(
               key: const Key('refl-compare'),
               onPressed: canCompare(_tried) && !_compared
@@ -186,7 +188,7 @@ class _MirrorPainter extends CustomPainter {
   _MirrorPainter(this.incident, this.reflected, this.color);
 
   final int incident;
-  final int reflected;
+  final int? reflected;
   final Color color;
 
   @override
@@ -210,7 +212,7 @@ class _MirrorPainter extends CustomPainter {
         ..strokeWidth = 1,
     );
     canvas.drawLine(o, ray(incident, -1), p);
-    canvas.drawLine(o, ray(reflected, 1), p);
+    if (reflected != null) canvas.drawLine(o, ray(reflected!, 1), p);
   }
 
   @override

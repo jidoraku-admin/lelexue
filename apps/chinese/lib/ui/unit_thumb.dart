@@ -43,12 +43,24 @@ class UnitThumb extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     width: size,
     height: size,
+    // 单独运行时资源在本包根下；被 hub 引用时在 packages/lelexue_chinese 下。
+    // 没传 package 时先试原路径，读不到再试包路径，最后才用主插画，避免 hub 里是一块空色。
     child: SvgPicture.asset(
       unitThumbAsset(unit, edition: edition, volume: volume),
       package: package,
       fit: BoxFit.contain,
-      errorBuilder: (_, _, _) =>
-          SvgPicture.asset(unitThumbFallback, package: package),
+      errorBuilder: (_, _, _) => package != null
+          ? SvgPicture.asset(unitThumbFallback, package: package)
+          : SvgPicture.asset(
+              unitThumbAsset(unit, edition: edition, volume: volume),
+              package: 'lelexue_chinese',
+              fit: BoxFit.contain,
+              errorBuilder: (_, _, _) => SvgPicture.asset(
+                unitThumbFallback,
+                package: 'lelexue_chinese',
+                errorBuilder: (_, _, _) => SvgPicture.asset(unitThumbFallback),
+              ),
+            ),
     ),
   );
 }

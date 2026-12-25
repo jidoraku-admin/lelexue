@@ -52,4 +52,53 @@ void main() {
     expect(u1, contains('Nice to meet you, too.'));
     expect(u1, contains('I am Wu Binbin'));
   });
+
+  test('EN-T-457：第二批确认错（E2/S3、E5、E6、E16、E17、T5、T6）', () {
+    String all(String f) => jsonEncode(_load(f));
+    final cd1 = all('${b}unit1_complete_dialogue.json');
+    expect(cd1, isNot(contains('needs help')));
+    expect(all('${b}unit1_judge_passage.json'), isNot(contains('I need help')));
+    expect(
+      all('assets/data/pep/cards/unit1.json'),
+      isNot(contains('I need help')),
+    );
+    expect(all('${b}unit2_choose.json'), contains('同学旁边站着一个男孩'));
+    expect(
+      all('${b}unit2_complete_dialogue.json'),
+      contains("No, it's my sister."),
+    );
+    final ruin = all('assets/data/pep/ruin_puzzle.json');
+    expect(ruin, contains('我也很高兴认识你'));
+    expect(ruin, isNot(contains('她是我的表姐')));
+    final u3 = all('${b}unit3_choose.json');
+    expect(u3, isNot(contains("It's the elephant.")));
+    for (final f in [
+      'unit3_choose',
+      'unit3_judge_passage',
+      'unit3_transform',
+    ]) {
+      expect(all('$b$f.json'), isNot(contains('单脚跳')));
+    }
+    expect(all('${b}unit3_judge_passage.json'), isNot(contains('Teacher:')));
+    expect(all('assets/learn/pep/unit3.json'), isNot(contains('单脚跳')));
+    final letters = _load('assets/learn/pep/letters.json');
+    expect(jsonEncode(letters['pages'][0]), contains('"Bob"'));
+  });
+
+  test('EN-T-457 第三批：E12/E14/E15/E20/S2/S5', () {
+    String all(String p) => File(p).readAsStringSync();
+    final rp = all('assets/data/pep/ruin_puzzle.json');
+    expect(rp, contains('Is that your brother?'));
+    expect(rp, isNot(contains('I have a big family.')));
+    final c1 = all('${b}unit1_choose.json');
+    expect(c1, contains('按课本 Listen and do，做 Wave your arm.'));
+    expect(c1, isNot(contains('bus 公共汽车')));
+    expect(c1, isNot(contains('red 红色')));
+    expect(
+      all('${b}unit1_complete_dialogue.json'),
+      isNot(contains('Here is a cake')),
+    );
+    expect(all('${b}unit2_listen_choose.json'), isNot(contains('婴儿妹妹')));
+    expect(all('assets/data/pep/dialogue_play.json'), contains('堂（表）亲笑着挥了挥手'));
+  });
 }

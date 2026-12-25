@@ -31,7 +31,15 @@ void main() {
     expect(scopeByLesson<int>([1, 2], null, (_) => 3), [1, 2]);
   });
 
-  test('第 1～3 课、前三个单元：数据每一项都标了课号', () {
+  test('第 1～3 课、六个单元：点词成句、消除配对每一项都标了课号', () {
+    for (var u = 4; u <= 6; u++) {
+      for (final i in items(tap, u, 'items')) {
+        expect(lessonTagOf(i), isNotNull, reason: '点词成句 $i');
+      }
+      for (final i in items(clear, u, 'pairs')) {
+        expect(lessonTagOf(i), isNotNull, reason: '消除配对 $i');
+      }
+    }
     for (var u = 1; u <= 3; u++) {
       for (final i in items(tap, u, 'items')) {
         expect(lessonTagOf(i), isNotNull, reason: '点词成句 $i');
@@ -109,6 +117,50 @@ void main() {
           expect(mc, isNotNull, reason: '消除配对 unit$u 第$n课能铺满棋盘');
           expect(mc!.pairs.length, mc.rows * mc.cols ~/ 2);
           for (final p in mc.pairs) {
+            expect(tagOfPair[p.id] as int, lessThanOrEqualTo(n), reason: p.en);
+          }
+        }
+      });
+    }
+  }
+
+  for (var u = 4; u <= 6; u++) {
+    for (var n = 1; n <= 3; n++) {
+      test('Unit $u 第 $n 课：词卡拖拼、点词成句、消除配对不出现后面课的内容', () {
+        final unit = const UnitLoader().parse(
+          File('assets/data/pep/unit$u.json').readAsStringSync(),
+        );
+        final allowed = {for (var i = 0; i < n; i++) ...unit.lessons[i].words};
+        for (var seed = 0; seed < 6; seed++) {
+          final words = wordDragItemsFromUnit(
+            unit,
+            seed: seed,
+            count: 99,
+            lesson: n,
+          );
+          expect(words, isNotEmpty);
+          for (final w in words) {
+            expect(allowed, contains(w.word), reason: '词卡拖拼 ${w.word}');
+          }
+          final tagOfSentence = {
+            for (final i in items(tap, u, 'items')) i['id']: i['lesson'],
+          };
+          for (final s in sentenceTapItemsFromJson(
+            tap,
+            'unit$u',
+            seed: seed,
+            count: 99,
+            lesson: n,
+          )) {
+            expect(tagOfSentence[s.id] as int, lessThanOrEqualTo(n),
+                reason: s.en);
+          }
+          final tagOfPair = {
+            for (final i in items(clear, u, 'pairs')) i['en']: i['lesson'],
+          };
+          final mc = matchClearFromJson(clear, 'unit$u', lesson: n, seed: seed);
+          expect(mc, isNotNull, reason: '消除配对 unit$u 第$n课能铺满棋盘');
+          for (final p in mc!.pairs) {
             expect(tagOfPair[p.id] as int, lessThanOrEqualTo(n), reason: p.en);
           }
         }

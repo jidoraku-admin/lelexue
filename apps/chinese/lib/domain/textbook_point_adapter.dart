@@ -6,6 +6,7 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/question/choice_shuffle.dart';
 
 import '../data/textbook_point_items.dart';
+import 'lesson_learn.dart';
 import 'sentence_fill_session.dart';
 
 /// 句中选词类的组（template 为 sentence-fill），可按单元筛选。
@@ -57,9 +58,12 @@ String pointMatchLabel(TextbookPointGroup g) {
     for (final i in g.items.take(1))
       for (final p in i.pairs.take(3)) p.$1,
   ].join('');
-  final tail = chars.isEmpty ? '' : ' $chars';
-  // 区分信息放最前，按钮被截断时各项仍不同。
-  return '${g.page}$tail 连线：${g.point}';
+  // 字与拼音、字与词连线：前面放字，按钮被截断时各项仍不同，也不会被「第N课生字」挤掉。
+  if (chars.isNotEmpty) {
+    final kind = isWordLinkGroup(g) ? '字与词' : '字与拼音';
+    return '配对消除 $chars · $kind';
+  }
+  return '${g.page} 配对消除：${g.point}';
 }
 
 /// 字音类的组（template 为 pinyin-match），可按单元筛选。
@@ -141,3 +145,37 @@ MatchConfig? buildTextbookPointMatchConfig(
 bool isWordLinkGroup(TextbookPointGroup g) => g.items.any(
   (i) => i.pairs.any((p) => RegExp(r'[（(]\s*[）)]').hasMatch(p.$2)),
 );
+
+/// 本课「字与词」配对：只用本课生字卡里已有的字和词语（卡上 words），不另编。
+/// 每个字取第一个「字只出现一次」的词语，把该字挖空；同一空缺样式在本课出现两次的
+/// （如两个字都能补进「（ ）子」）整体丢弃，避免一个空对应多个字。
+/// 可用的对子不足 [minPairs] 时返回 null（入口不显示，由调用方报告缺数据的课）。
+MatchConfig? buildLessonWordLinkConfig(
+  Map<String, CharCard> cards,
+  AnswerReporter onAnswer, {
+  required String idPrefix,
+  int maxPairs = 8,
+  int minPairs = 3,
+}) {
+  final cand = <(String, String)>[];
+  for (final e in cards.entries) {
+    for (final w in e.value.words) {
+      if (w.runes.length >= 2 && w.split(e.key).length == 2) {
+        cand.add((e.key, w.replaceFirst(e.key, '（ ）')));
+        break;
+      }
+    }
+  }
+  final count = <String, int>{};
+  for (final c in cand) {
+    count[c.$2] = (count[c.$2] ?? 0) + 1;
+  }
+  final pairs = <(GameItem, GameItem)>[];
+  for (final c in cand) {
+    if (count[c.$2]! > 1 || pairs.length >= maxPairs) continue;
+    final id = '$idPrefix-${c.$1}';
+    pairs.add((GameItem(id: id, prompt: c.$1), GameItem(id: id, prompt: c.$2)));
+  }
+  if (pairs.length < minPairs) return null;
+  return MatchConfig(pairs: pairs, onAnswer: onAnswer);
+}

@@ -60,10 +60,10 @@ Future<void> playAll(
 
 void main() {
   storyTests();
-  test('六章数据都能读，卡片不少于 15 张、每章 3 轮', () {
+  test('六章数据都能读，卡片不少于 15 张、每章 3 轮（第一章加一轮速度计算共 4 轮）', () {
     for (var n = 1; n <= 6; n++) {
       final d = load(n);
-      expect(d.rounds.length, 3, reason: 'ch$n');
+      expect(d.rounds.length, n == 1 ? 4 : 3, reason: 'ch$n');
       expect(d.total, greaterThanOrEqualTo(15), reason: 'ch$n');
     }
   });

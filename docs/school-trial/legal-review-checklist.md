@@ -12,7 +12,7 @@
 | 数据 | 内容 | 存在哪里 | 依据 |
 | --- | --- | --- | --- |
 | 账号 | 用户编号、账号类型（家长、学生、班级或机构）、学生登录名（4–16 位字母数字，不含姓名生日学校名）、所属家长编号、席位数 | 身份服务数据库（MySQL，表 `identity_account`） | `services/identity/.../V1__identity.sql`；`docs/architecture/shared/identity.md` 第 1、2 节 |
-| 口令 | 家长账号口令、学生口令（由家长设置，6–32 位） | 身份服务数据库；存放形式（是否哈希加盐）**本清单没有核对到**，须读 `CredentialRules` 与认证代码确认 | `identity.md` 第 8.1 节；V2__parent_credentials.sql |
+| 口令 | 家长账号口令、学生口令（由家长设置，6–32 位） | 身份服务数据库；存放形式已核：PBKDF2-SHA256 加随机盐哈希，日志不含口令（`docs/architecture/shared/credential-storage-check.md`） | `identity.md` 第 8.1 节；V2__parent_credentials.sql |
 | 出生年份 | 学生的出生年份（只年份），用于判定 16 周岁以下的未成年人模式；变更写审计 | 身份服务数据库（`identity_account.birth_year`，`identity_birth_year_audit`） | `V6__minor_mode.sql`；`identity.md` 第 296–317 行；决定 0079 |
 | 登录审计 | 每次登录成功与失败的时间、用户编号、**来源 IP** | 身份服务数据库（`identity_login_audit`） | `V4__login_audit.sql`；`IdentityService.java:124` |
 | 会话 | 会话令牌与到期时间 | 服务端 `identity_session`；客户端 Web 用浏览器本地存储，Android、iOS 用系统安全存储；退出登录清除 | `V5__session.sql`；决定 0084；`apps/hub/pubspec.yaml` 含 `flutter_secure_storage` |
@@ -108,7 +108,7 @@
 
 **总监要补的事实（不用律师，但试用前要核）**
 
-- 口令是否哈希加盐存放（第 1 节「口令」行）：**已核，是**（PBKDF2-SHA256、随机盐，见 `docs/architecture/shared/credential-storage-check.md`）；库与备份加密须真人在控制台核。线上库是否真的只有第 1 节列的那些列。
+- 口令是否哈希加盐存放（第 1 节「口令」行）：**已核，是**（PBKDF2-SHA256、随机盐，见 `docs/architecture/shared/credential-storage-check.md`）；库与备份加密：代码侧已补（连接串强制 TLS、备份文件 AES-256 加密，见同文第 5 节待办），RDS 磁盘加密与桶服务端加密**仍须真人在控制台核并留截图**（`credential-storage-check.md` 末节三条，S-74-f 剩余项）。线上库是否真的只有第 1 节列的那些列。
 - `apps/*` 的传递依赖里有没有带统计的包（第 1 节「明确没有的」）。
 - 老师、学生账号怎么建、怎么停用，谁能看后台反馈列表（运营令牌的保管）。
 - 试用环境的数据库备份与恢复（`docs/architecture/shared/db-backup-restore.md`）是否做过演练。
