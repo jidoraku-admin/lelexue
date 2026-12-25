@@ -211,7 +211,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "A: Here is a cake for you.\nB: ____"
+    "text": "A: We can share.\nB: ____"
    },
    "options": [
     {
@@ -229,7 +229,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "别人帮了你，要说 Thank you.（谢谢）。"
+    "text": "别人说 We can share.，你说 Thank you.（谢谢）。"
    },
    "source": {
     "origin": "original",

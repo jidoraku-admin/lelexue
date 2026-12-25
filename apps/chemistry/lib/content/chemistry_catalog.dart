@@ -39,11 +39,23 @@ class CatalogLevel2Entry {
 }
 
 /// 某单元的实验与玩法数据文件（资源路径；没有的项为 null）。
+/// 目录里的文件项可写成一个路径，也可写成路径数组（一个单元可有多个数据文件）。
+List<String> _stringList(Object? v) => switch (v) {
+  null => const [],
+  String s => [s],
+  List l => [for (final x in l) x as String],
+  _ => throw FormatException('playFiles 的文件项必须是路径或路径数组：$v'),
+};
+
 class CatalogPlayFiles {
-  const CatalogPlayFiles({this.experiments, this.builds, this.sorts});
+  const CatalogPlayFiles({
+    this.experiments,
+    this.builds = const [],
+    this.sorts = const [],
+  });
   final String? experiments;
-  final String? builds;
-  final String? sorts;
+  final List<String> builds;
+  final List<String> sorts;
 }
 
 class ChemistryCatalog {
@@ -219,8 +231,8 @@ ChemistryCatalog parseChemistryCatalog(
     }
     play[unit] = CatalogPlayFiles(
       experiments: v['experiments'] as String?,
-      builds: v['builds'] as String?,
-      sorts: v['sorts'] as String?,
+      builds: _stringList(v['builds']),
+      sorts: _stringList(v['sorts']),
     );
   }
   final anims = <int, UnitAnimationSpec>{};

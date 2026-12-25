@@ -46,14 +46,7 @@ void main() {
       final scripts = parseLearnScripts(
         File('assets/learn/pep/unit$n.json').readAsStringSync(),
       );
-      expect(
-        scripts.keys.toList()..sort(),
-        n == 1
-            ? [1, 2, 3]
-            : n == 2 || n == 3 || n == 4 || n == 5 || n == 6
-            ? [1, 2, 3, 4]
-            : [1, 2, 3],
-      );
+      expect(scripts.keys.toList()..sort(), [1, 2, 3]);
       for (final s in scripts.values) {
         expect(s.screens, isNotEmpty);
       }

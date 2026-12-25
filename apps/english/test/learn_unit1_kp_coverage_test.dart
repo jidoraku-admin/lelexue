@@ -22,11 +22,11 @@ void main() {
   });
 
   test('第 1 单元每个知识点的每个句型都在三课学页里教到', () {
-    final all = jsonEncode(learnLessons);
     String clean(String t) => t
         .replaceAll('___', '')
         .replaceAll(RegExp(r'[.!?]+$'), '')
         .trim();
+    final all = jsonEncode(learnLessons);
     for (final k in (unit['knowledgePoints'] as List).cast<Map<String, dynamic>>()) {
       for (final t in (k['pattern'] as String).split(' / ')) {
         final term = clean(t);
@@ -43,20 +43,37 @@ void main() {
     }
   });
 
-  test('其他单元学页前三课与课页一一对应；第 2～6 单元各多一课 u?-d（只记录，不改）', () {
+  test('第 2～6 单元：学页与课页一一对应（3 课），每个知识点的每个句型都在三课学页里教到（EN-T-487）', () {
     for (var u = 2; u <= 6; u++) {
       final un = _read('assets/data/pep/unit$u.json');
       final ln = _read('assets/learn/pep/unit$u.json');
-      final lessonIds = (un['lessons'] as List)
-          .map((l) => (l as Map)['lessonId'])
-          .toList();
-      final learnIds = (ln['lessons'] as List)
-          .map((l) => (l as Map)['lessonId'])
-          .toList();
-      expect(learnIds.take(lessonIds.length).toList(), lessonIds,
-          reason: 'Unit $u');
-      expect(learnIds.skip(lessonIds.length).toList(), ['u$u-d'],
-          reason: 'Unit $u 多出的学页课（待产品决定并入前三课）');
+      final ids = (un['lessons'] as List).map((l) => (l as Map)['lessonId']).toList();
+      final learnLessons = (ln['lessons'] as List).cast<Map<String, dynamic>>();
+      expect(learnLessons.map((l) => l['lessonId']).toList(), ids,
+          reason: 'Unit $u 学页课数应与课页一致');
+      expect(ids.length, 3, reason: 'Unit $u');
+      final all = jsonEncode(learnLessons);
+      for (final k in (un['knowledgePoints'] as List).cast<Map<String, dynamic>>()) {
+        final pattern = k['pattern'] as String?;
+        if (pattern == null) continue;
+        for (final t in pattern.split(' / ')) {
+          // 范围「one–ten」要求两端都教到；含 ___ 的句型按片段逐段核对
+          final frags = t
+              .split(RegExp(r'___|–|(?<=[.?!]) '))
+              .map((f) => f.replaceAll(RegExp(r'[.!?,\s]+$'), '').trim())
+              .where((f) => f.isNotEmpty);
+          for (final f in frags) {
+            final needle = f.startsWith('I ') && f.split(' ').length == 2
+                ? f.substring(2)
+                : f;
+            expect(
+              RegExp(RegExp.escape(needle), caseSensitive: false).hasMatch(all),
+              isTrue,
+              reason: 'Unit $u ${k['id']} 的「$t」（片段「$f」）没有在三课学页里教到',
+            );
+          }
+        }
+      }
     }
   });
 }
