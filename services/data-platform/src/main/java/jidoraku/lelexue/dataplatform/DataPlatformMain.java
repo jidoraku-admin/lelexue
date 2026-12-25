@@ -37,6 +37,8 @@ public final class DataPlatformMain {
         server.createContext(AnalyticsReceiver.INGEST_PATH, analytics.httpHandler());
         server.createContext(ReferralRewardReceiver.INGEST_PATH,
                 new ReferralRewardReceiver(new JdbcReferralRewardIngest(ds, clock), cfg.referralEnabled()).httpHandler());
+        server.createContext(AccountDataDeletion.PATH,
+                new AccountDataDeletion(ds, clock, cfg.opsToken()).httpHandler());
         if (cfg.identityDbUrl().isEmpty()) {
             System.out.println("mastery/progress receivers disabled: DATA_PLATFORM_IDENTITY_DB_URL not set");
         } else {
