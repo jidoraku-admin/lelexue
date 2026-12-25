@@ -6,7 +6,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
-import 'package:shared/widgets/widgets.dart' show LxButton, LxColors;
+import 'package:shared/widgets/widgets.dart' show LxButton, LxColors, LxTheme;
 
 import '../unlock/island1_intro.dart';
 
@@ -15,7 +15,6 @@ final AnimationKey levelUpKey = AnimationKey('math.xp.levelup');
 
 const Duration xpGainDuration = Duration(milliseconds: 1500);
 const Duration levelUpDuration = Duration(seconds: 4);
-
 
 String xpGainText(int n) => '+$n 经验';
 String levelUpTitle(int level) => '升到 $level 级';
@@ -296,6 +295,7 @@ class LevelUpPainter extends CustomPainter {
         text: TextSpan(
           text: '$level',
           style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
             color: LxColors.text,
             fontSize: 48 * k,
             fontWeight: FontWeight.bold,

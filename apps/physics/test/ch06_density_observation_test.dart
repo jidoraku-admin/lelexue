@@ -88,6 +88,8 @@ void main() {
     }
     for (final s in data.sorts) {
       expect(find.byKey(Key('sort-${s.items.first.id}')), findsOneWidget);
+      // 排序时就能看到实验台示意图（天平、量筒）。
+      expect(find.byKey(const Key('dens-bench')), findsOneWidget);
       // 选择排序：逐位点选两项互换。
       for (var pos = 0; pos < s.expectedOrder.length; pos++) {
         final ids = [for (final i in s.items) i.id]

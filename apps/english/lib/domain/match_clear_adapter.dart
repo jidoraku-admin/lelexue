@@ -31,6 +31,7 @@ import 'match_clear_round.dart';
         zh: zh,
         img: m['img'] as String? ?? '',
         audioId: m['audio'] as String? ?? en,
+        group: m['group'] as String? ?? '',
       ),
     );
     tags[en] = lessonTagOf(m);
@@ -45,6 +46,8 @@ import 'match_clear_round.dart';
       (p) => tags[p.id],
       seed: seed,
     );
+    // 近义词不同盘：先去掉同组重复，再看够不够铺满。
+    usePairs = pickDistinctGroups(usePairs, usePairs.length, strict: true);
     if (usePairs.length < rows * cols ~/ 2) {
       final n = usePairs.length - usePairs.length % 2;
       if (n < 2) return null;

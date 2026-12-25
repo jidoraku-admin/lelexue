@@ -384,11 +384,15 @@ class _RulerPainter extends CustomPainter {
       ..strokeWidth = 3;
     if (startCm != null) {
       final x = startCm! * pxPerCm;
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), mark);
+      // 标记线分两段画，中间留出刻度数字（y 30～50），不盖住数字。
+      canvas.drawLine(Offset(x, 0), Offset(x, 30), mark);
+      canvas.drawLine(Offset(x, 50), Offset(x, size.height), mark);
     }
     if (endCm != null) {
       final x = endCm! * pxPerCm;
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), mark);
+      // 标记线分两段画，中间留出刻度数字（y 30～50），不盖住数字。
+      canvas.drawLine(Offset(x, 0), Offset(x, 30), mark);
+      canvas.drawLine(Offset(x, 50), Offset(x, size.height), mark);
     }
   }
 

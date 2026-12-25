@@ -921,11 +921,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
     VoidCallback? onPressed, {
     int? lesson,
     int stars = 0,
+    ConceptAnimation? lessonAnim,
   }) {
     final done = lesson == null
         ? (_done[_unit]?.contains(step) ?? false)
         : lessonStepDone(_done[_unit] ?? const {}, lesson, step);
-    final anim = conceptAnimationFor(_anims, step);
+    // CH-181：课内只显示本课对应的动画，没有对应的隐藏，不显示别课的字词。
+    final anim = lesson == null
+        ? conceptAnimationFor(_anims, step)
+        : lessonAnim;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
@@ -1514,6 +1518,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
               ),
         lesson: lesson,
         stars: stars('match'),
+        lessonAnim: matchAnimationForLesson(_anims, d.matchPairs),
       ),
       _stepButton(
         'radical',
