@@ -40,7 +40,7 @@
   "phaseFreezing": "正在凝固",
   "powerBigCool": "大冷",
   "powerSmallCool": "小冷",
-  "powerOffCool": "停止降温",
+  "powerOffCool": "停止",
   "hintStartCool": "点一个降温档开始给液体降温（放进冷水或冰箱）。这里的时间是实验时间，不限时，可随时暂停。",
   "goalPlateauCool": "目标：把液态的水一直降温，看曲线「走平」，然后回答它在不在放热。",
   "askCool": "曲线走平了，温度不再降低。这时它还在放热吗？",
