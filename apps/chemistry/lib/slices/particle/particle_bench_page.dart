@@ -108,6 +108,25 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
     );
   }
 
+  /// 比例类规则按台面情况区分错在哪（缺一种、某一种偏少、偏多）；其余规则用数据里的提示。
+  String _hintFor(ParticleTask t, ParticleRule r) {
+    if (r.type != 'ratio') return r.hint;
+    final a = t.particles.firstWhere((p) => p.id == r.args['a']);
+    final b = t.particles.firstWhere((p) => p.id == r.args['b']);
+    String short(String l) => l.split(RegExp(r'[（(]')).first.trim();
+    final na = _state[a.id] ?? 0;
+    final nb = _state[b.id] ?? 0;
+    if (na == 0 || nb == 0) {
+      return '还缺一种：台面上要同时有「${short(a.label)}」和「${short(b.label)}」。';
+    }
+    final ra = r.args['ra']! as int;
+    final rb = r.args['rb']! as int;
+    if (na * rb < nb * ra) {
+      return '「${short(a.label)}」相对「${short(b.label)}」放少了，再调一调。';
+    }
+    return '「${short(a.label)}」相对「${short(b.label)}」放多了，再调一调。';
+  }
+
   Widget _content(ParticleTask t) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -153,7 +172,7 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
-              r.hint,
+              _hintFor(t, r),
               key: const Key('particle-hint'),
               style: const TextStyle(color: LxColors.text),
             ),

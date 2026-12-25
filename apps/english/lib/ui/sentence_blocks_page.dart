@@ -18,7 +18,15 @@ import 'lx_loading_view.dart';
 /// 句子积木（R2）：拖词块拼成整句，拼对听整句朗读，顺序错句子读不通。
 /// 页面只做展示；进度与判定在 [SentenceBlocksRound]，引擎与界面用共通 DragBuildEngine / DragBuildView。
 class SentenceBlocksPage extends StatefulWidget {
-  const SentenceBlocksPage({super.key, required this.assetPath, this.seed = 0});
+  const SentenceBlocksPage({
+    super.key,
+    required this.assetPath,
+    this.seed = 0,
+    this.pattern,
+  });
+
+  /// 重点句型逐条深链：只练与该句型相符的句子（可含「___」）。
+  final String? pattern;
 
   final String assetPath;
   final int seed;
@@ -52,7 +60,10 @@ class _SentenceBlocksPageState extends State<SentenceBlocksPage> {
   }
 
   void _start(Map<String, dynamic> unit) {
-    final items = sentenceBlocksItemsFromUnitJson(unit, seed: _seed++);
+    final p = widget.pattern;
+    final items = p == null
+        ? sentenceBlocksItemsFromUnitJson(unit, seed: _seed++)
+        : sentenceBlocksItemsForPattern(unit, p, seed: _seed++);
     _round = items.isEmpty
         ? null
         : SentenceBlocksRound(items: items, seed: _seed);

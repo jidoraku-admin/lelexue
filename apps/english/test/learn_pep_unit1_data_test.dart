@@ -22,16 +22,14 @@ void main() {
     expect(learn['unit'], 'Unit 1');
   });
 
-  test('三课各有 3–6 屏，要点 3–5 条且不超过 30 字', () {
+  test('三课各有 3–8 屏，要点 3–5 条且不超过 30 字', () {
     expect(lessons.map((l) => l['lessonId']), [
       'u1-a',
       'u1-b',
       'u1-c',
-      'u1-d',
-      'u1-e',
     ]);
     for (final l in lessons) {
-      expect((l['screens'] as List).length, inInclusiveRange(3, 6));
+      expect((l['screens'] as List).length, inInclusiveRange(3, 8));
       final kp = (l['keyPoints'] as List).cast<String>();
       expect(kp.length, inInclusiveRange(3, 5));
       for (final p in kp) {

@@ -343,7 +343,10 @@ class _T4CurvePageState extends State<T4CurvePage> {
                 ),
                 if (widget.check != null)
                   TemplateChecks(
-                    spec: widget.check!,
+                    onFirstTry: (r) {
+                    if (mounted) setState(() => _results.addAll(r));
+                  },
+                  spec: widget.check!,
                     onPassed: widget.onCheckPassed ?? () {},
                     source: widget.checkSource,
                     mappingSource: widget.checkMappingSource,

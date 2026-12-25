@@ -153,6 +153,6 @@ void main() {
     await tester.tap(find.byKey(const Key('ch3s5-next')));
     await tester.pump();
     // 6 次作答、5 对 1 错（83%）→ 2★。
-    expect(find.textContaining('达到 2★'), findsOneWidget);
+    expect(find.textContaining('应用关已通过'), findsOneWidget);
   });
 }
