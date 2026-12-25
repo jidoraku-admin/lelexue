@@ -12,6 +12,7 @@ import '../data/unit_repository.dart';
 import '../domain/phonics_split.dart';
 import '../domain/read_along.dart';
 import '../domain/unit.dart';
+import 'english_settlement.dart';
 import 'phonics_split_view.dart';
 
 /// 平台还没有接入录音插件时的默认录音器：权限视为被拒，不影响其他学习。
@@ -36,8 +37,11 @@ class ReadAlongPage extends StatefulWidget {
     super.key,
     required this.words,
     this.recorder = const UnavailableRecorder(),
+    this.meanings = const {},
   });
 
+  /// 单词 → 课本里的中文释义，结算页「学到了什么」用。
+  final Map<String, String> meanings;
   final List<String> words;
   final Recorder recorder;
 
@@ -47,7 +51,7 @@ class ReadAlongPage extends StatefulWidget {
 
 class _ReadAlongPageState extends State<ReadAlongPage> {
   final SpeechPlayer _speech = SpeechPlayer();
-  late final ReadAlongSession _s = ReadAlongSession(
+  late ReadAlongSession _s = ReadAlongSession(
     words: widget.words,
     recorder: widget.recorder,
   );
@@ -74,6 +78,24 @@ class _ReadAlongPageState extends State<ReadAlongPage> {
   @override
   Widget build(BuildContext context) {
     final word = _s.currentWord;
+    if (_s.finished && widget.words.isNotEmpty) {
+      return EnglishSettlement(
+        key: const Key('read-along-done'),
+        firstTryCorrect: _s.firstTryOk,
+        total: widget.words.length,
+        learned: [
+          for (final w in widget.words)
+            SettlementLearnedItem(
+              title: w,
+              explanation: widget.meanings[w] ?? '本课单词，已跟读',
+            ),
+        ],
+        onReplay: () => setState(() {
+          _s = ReadAlongSession(words: widget.words, recorder: widget.recorder);
+        }),
+        onBack: () => Navigator.of(context).maybePop(),
+      );
+    }
     return Scaffold(
       appBar: AppBar(
         title: const Text('跟读练习'),
@@ -84,7 +106,7 @@ class _ReadAlongPageState extends State<ReadAlongPage> {
         child: word == null
             ? Center(
                 key: const Key('read-along-done'),
-                child: Text(widget.words.isEmpty ? '没有可跟读的单词' : '跟读完成，真棒！'),
+                child: const Text('没有可跟读的单词'),
               )
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -210,6 +232,7 @@ class _ReadAlongGamePageState extends State<ReadAlongGamePage> {
                 .take(widget.maxWords)
                 .toList(),
             recorder: _recorder,
+            meanings: {for (final w in snapshot.data!.words) w.en: w.zh},
           );
         }
         return Scaffold(
