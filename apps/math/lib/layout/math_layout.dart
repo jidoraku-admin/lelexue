@@ -199,9 +199,13 @@ class MathOptionGrid extends StatelessWidget {
 }
 
 /// 题目数据加载中/失败时的 v2 外框（MA-50-b）：共通 LessonScaffold，不再裸 Center。
-Widget mathLoadFrame(BuildContext context, Widget body) => LessonScaffold(
+Widget mathLoadFrame(
+  BuildContext context,
+  Widget body, {
+  String title = '加载题目',
+}) => LessonScaffold(
   subject: 'math',
-  title: '加载题目',
+  title: title,
   onClose: () => Navigator.of(context).maybePop(),
   body: body,
 );
