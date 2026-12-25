@@ -236,19 +236,22 @@ class _LearnPageState extends State<LearnPage> {
             ),
             const SizedBox(height: 12),
             Expanded(
-              // CH-91：内容不足一屏时垂直居中，下半屏不留整块空白。
+              // CH-141：内容靠上排，顶部不留大块空白（原 CH-91 垂直居中会把内容推到屏中）。
               child: LayoutBuilder(
                 builder: (context, c) => SingleChildScrollView(
                   child: ConstrainedBox(
                     constraints: BoxConstraints(minHeight: c.maxHeight),
-                    child: Center(child: _body()),
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      child: _body(),
+                    ),
                   ),
                 ),
               ),
             ),
             Row(
               children: [
-                Flexible(
+                Expanded(
                   child: GameSubmitButton(
                     key: const ValueKey('learn-prev'),
                     label: '上一屏',
@@ -256,26 +259,27 @@ class _LearnPageState extends State<LearnPage> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Flexible(
+                Expanded(
                   child: GameSubmitButton(
                     key: const ValueKey('learn-skip'),
                     label: '跳到要点',
                     onPressed: () => _go(_count - 1),
                   ),
                 ),
-                const Spacer(),
-                if (_isSummary)
-                  GameSubmitButton(
-                    key: const ValueKey('learn-finish'),
-                    label: '完成',
-                    onPressed: _finish,
-                  )
-                else
-                  GameSubmitButton(
-                    key: const ValueKey('learn-next'),
-                    label: '下一屏',
-                    onPressed: () => _go(_i + 1),
-                  ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _isSummary
+                      ? GameSubmitButton(
+                          key: const ValueKey('learn-finish'),
+                          label: '完成',
+                          onPressed: _finish,
+                        )
+                      : GameSubmitButton(
+                          key: const ValueKey('learn-next'),
+                          label: '下一屏',
+                          onPressed: () => _go(_i + 1),
+                        ),
+                ),
               ],
             ),
           ],

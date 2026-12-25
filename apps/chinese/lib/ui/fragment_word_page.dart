@@ -82,7 +82,8 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
       color: LxColors.background,
       border: Border.all(
         color: on ? LxColors.text : LxColors.outline,
-        width: on ? 3 : 1,
+        // 宽度固定，选中只换颜色，碎片尺寸不变（CH-141）。
+        width: 3,
       ),
       borderRadius: BorderRadius.circular(10),
     ),
@@ -140,7 +141,11 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
             textAlign: TextAlign.center,
             style: TextStyle(color: LxColors.textSecondary),
           ),
-          if (_guide) const TapGuide(label: '点一下碎片'),
+          // CH-141：引导手势占位固定 48px，点第一块后消失也不推动版面。
+          SizedBox(
+            height: 48,
+            child: _guide ? const TapGuide(label: '点一下碎片') : null,
+          ),
           const SizedBox(height: 12),
           LxCard(
             child: Wrap(
@@ -172,13 +177,20 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 28, color: LxColors.text),
           ),
-          if (_bounce)
-            const Text(
-              '拼不成，碎片退回去了，再试试',
-              key: ValueKey('frag-bounce'),
-              textAlign: TextAlign.center,
-              style: TextStyle(color: LxColors.textSecondary),
+          // CH-141：退回提示占位固定，出现与否都不推动下面的碎片。
+          SizedBox(
+            height: 28,
+            child: Center(
+              child: _bounce
+                  ? const Text(
+                      '拼不成，碎片退回去了，再试试',
+                      key: ValueKey('frag-bounce'),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: LxColors.textSecondary),
+                    )
+                  : null,
             ),
+          ),
           const SizedBox(height: 16),
           Wrap(
             alignment: WrapAlignment.center,
@@ -195,12 +207,17 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
             ],
           ),
           const SizedBox(height: 12),
-          if (_s.picked.isNotEmpty)
-            LxButton.secondary(
+          Visibility(
+            visible: _s.picked.isNotEmpty,
+            maintainSize: true,
+            maintainAnimation: true,
+            maintainState: true,
+            child: LxButton.secondary(
               key: const ValueKey('frag-undo'),
               label: '撤回一个',
               onPressed: () => setState(_s.undo),
             ),
+          ),
         ],
       ),
     );
