@@ -18,10 +18,18 @@ import 'word_icon.dart';
 /// 三合一消除（EN-T-394 ①）：词、图、读音三张同组才消。
 /// 页面只做展示；取牌、放回、判定在 [TripleClearRound]。数据沿用单元 match_clear.json。
 class TripleClearPage extends StatefulWidget {
-  const TripleClearPage({super.key, required this.assetPath, this.seed = 0});
+  const TripleClearPage({
+    super.key,
+    required this.assetPath,
+    this.seed = 0,
+    this.lesson,
+  });
 
   final String assetPath;
   final int seed;
+
+  /// 课号（从 1 起）：只出本课和已学过各课的词；空则整个单元。
+  final int? lesson;
 
   static String dataPathFor(String assetPath) =>
       '${assetPath.substring(0, assetPath.lastIndexOf('/') + 1)}match_clear.json';
@@ -45,6 +53,9 @@ class _TripleClearPageState extends State<TripleClearPage> {
   String? _notice;
   bool _finished = false;
 
+  /// 每张读音牌听过几次（EN-T-485：听满两遍后牌面显示单词，静音也能玩）。
+  final Map<int, int> _listens = {};
+
   @override
   void initState() {
     super.initState();
@@ -61,10 +72,17 @@ class _TripleClearPageState extends State<TripleClearPage> {
     final List<MatchPair>? pairs = tripleClearFromJson(
       data,
       TripleClearPage.unitKeyFor(widget.assetPath),
+      lesson: widget.lesson,
+      seed: _seed,
     );
     _round = pairs == null
         ? null
-        : TripleClearRound(pairs: pairs, seed: _seed++);
+        : TripleClearRound(
+            pairs: pairs,
+            seed: _seed++,
+            keepOrder: widget.lesson != null,
+          );
+    _listens.clear();
     _notice = null;
     _finished = false;
   }
@@ -74,12 +92,23 @@ class _TripleClearPageState extends State<TripleClearPage> {
     final card = r.cards[i];
     final res = r.pick(i);
     setState(() {
-      _notice = res == TripleMove.full ? '托盘满了，点托盘里的牌可以放回去，不算失败。' : null;
+      _notice = res == TripleMove.full ? _fullNotice : null;
+      if (res == TripleMove.picked && card.kind == TripleKind.sound) {
+        _listens[i] = (_listens[i] ?? 0) + 1;
+      }
       if (r.isFinished) _finished = true;
     });
     if (res == TripleMove.picked || res == TripleMove.cleared) {
       _speech.speak(card.audioId);
     }
+  }
+
+  static const _fullNotice = '托盘满了：点托盘里的一张牌放回去，再取别的牌。不算失败。';
+
+  /// 只听一遍读音牌，不取牌（牌面右上角的小喇叭）。
+  void _listen(int i) {
+    setState(() => _listens[i] = (_listens[i] ?? 0) + 1);
+    _speech.speak(_round!.cards[i].audioId);
   }
 
   void _putBack(int i) {
@@ -112,7 +141,7 @@ class _TripleClearPageState extends State<TripleClearPage> {
           final total = r.totalGroups;
           return EnglishSettlement(
             key: const ValueKey('triple-clear-result'),
-            firstTryCorrect: (total - r.putBacks).clamp(0, total),
+            firstTryCorrect: (total - r.misses).clamp(0, total),
             total: total,
             learned: [
               for (final w in r.learned)
@@ -126,6 +155,10 @@ class _TripleClearPageState extends State<TripleClearPage> {
           );
         }
         final hint = r.hint;
+        // 没有同组牌可取（或托盘满了）时，指一张不走弯路的牌：取哪张、或放回哪张。
+        final sug = hint == null ? r.suggestion : null;
+        final sugPick = (sug != null && !sug.$2) ? sug.$1 : null;
+        final sugBack = (sug != null && sug.$2) ? sug.$1 : null;
         return LessonScaffold(
           subject: 'english',
           title: '三合一消除',
@@ -148,7 +181,7 @@ class _TripleClearPageState extends State<TripleClearPage> {
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 4),
-                        child: _pile(r, p, hint),
+                        child: _pile(r, p, hint ?? sugPick),
                       ),
                     ),
                 ],
@@ -168,16 +201,18 @@ class _TripleClearPageState extends State<TripleClearPage> {
                       child: _face(
                         r.cards[t],
                         key: ValueKey('triple-clear-tray-$t'),
+                        index: t,
+                        hinted: sugBack == t,
                         onTap: () => _putBack(t),
                       ),
                     ),
                 ],
               ),
-              if (_notice != null)
+              if (_notice != null || r.tray.length >= r.trayCapacity)
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
-                    _notice!,
+                    _notice ?? _fullNotice,
                     key: const ValueKey('triple-clear-notice'),
                     textAlign: TextAlign.center,
                   ),
@@ -208,6 +243,7 @@ class _TripleClearPageState extends State<TripleClearPage> {
                 child: _face(
                   r.cards[top],
                   key: ValueKey('triple-clear-card-$top'),
+                  index: top,
                   hinted: hint == top,
                   onTap: () => _pick(top),
                 ),
@@ -226,6 +262,7 @@ class _TripleClearPageState extends State<TripleClearPage> {
   Widget _face(
     TripleCard c, {
     required Key key,
+    required int index,
     required VoidCallback onTap,
     bool hinted = false,
   }) {
@@ -245,7 +282,7 @@ class _TripleClearPageState extends State<TripleClearPage> {
         ),
       ),
       TripleKind.picture => wordPicture(c.label, size: 36),
-      TripleKind.sound => const Icon(Icons.volume_up, size: 32),
+      TripleKind.sound => _soundFace(c, index),
     };
     return OutlinedButton(
       key: key,
@@ -265,6 +302,50 @@ class _TripleClearPageState extends State<TripleClearPage> {
       onPressed: onTap,
       // 撑满外面给的方块：提示高亮时外层是宽松约束，不撑满牌会缩成小块。
       child: SizedBox.expand(child: Center(child: content)),
+    );
+  }
+
+  /// 读音牌（EN-T-485）：喇叭图标；听满两遍后牌面写出单词，静音也能凑组。
+  /// 右上角小喇叭只听不取牌；整张牌点一下是取牌（同时读一遍，算听过一遍）。
+  Widget _soundFace(TripleCard c, int index) {
+    final n = _listens[index] ?? 0;
+    final shown = n >= 2;
+    return SizedBox.expand(
+      child: Stack(
+      alignment: Alignment.center,
+      children: [
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.volume_up, size: 26),
+            Text(
+              shown ? c.label : '听 $n/2',
+              key: ValueKey('triple-clear-sound-label-$index'),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontFamily: LxTheme.fontFamily,
+                fontSize: shown ? 13 : 11,
+                fontWeight: shown ? FontWeight.w600 : FontWeight.w400,
+              ),
+            ),
+          ],
+        ),
+        Positioned(
+          top: 0,
+          right: 0,
+          child: InkResponse(
+            key: ValueKey('triple-clear-listen-$index'),
+            onTap: () => _listen(index),
+            radius: 14,
+            child: const Padding(
+              padding: EdgeInsets.all(3),
+              child: Icon(Icons.replay, size: 14, semanticLabel: '再听一遍'),
+            ),
+          ),
+        ),
+      ],
+      ),
     );
   }
 }
