@@ -87,6 +87,11 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('phenomenon-art')), findsOneWidget);
     expect(find.textContaining('［'), findsNothing);
+    // 决定 0094：现象幕画面 golden（预测选错也播放真实现象插图）。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/phenomenon_play_frame.png'),
+    );
   });
 
   testWidgets('答错不扣分：只出对照与解释', (tester) async {
