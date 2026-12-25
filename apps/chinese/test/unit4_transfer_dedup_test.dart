@@ -5,6 +5,17 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// CH-166：unit4 举一反三不得再有审计报告 2.3 列出的与句中选词重复的题。
 void main() {
+  test('unit4 句中选词：报告 2.3 近重复 4 题已删', () {
+    final src = jsonDecode(
+            File('assets/tongbian/g3a/chinese-unit4.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final ids = ((src['stepSentenceFill'] as Map)['questions'] as List)
+        .map((q) => (q as Map)['id'])
+        .toSet();
+    for (final id in ['sfw28', 'sfw70', 'sfw23', 'sfx30']) {
+      expect(ids.contains(id), isFalse, reason: id);
+    }
+  });
   test('unit4 举一反三：报告 2.3 近重复题已删，且无相同句子', () {
     final src = jsonDecode(
             File('assets/tongbian/g3a/chinese-unit4.json').readAsStringSync())
