@@ -323,7 +323,8 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
         prefix: 'tile',
         tracker: _tracker,
         learned: mathLearnedItems([
-          for (final i in widget.items) (title: '拼放：${i.id}', hint: i.prompt),
+          for (var i = 0; i < widget.items.length; i++)
+            (title: '拼放第 ${i + 1} 关', hint: widget.items[i].prompt),
         ]),
         firstTryCorrect: _roundCorrect,
         total: _roundTotal,
