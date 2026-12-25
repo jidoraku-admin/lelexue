@@ -57,7 +57,7 @@ void main() {
         expect(tester.takeException(), isNull, reason: '$width');
       }
       expect(done, findsOneWidget, reason: '$width 没有到结算');
-      expect(find.textContaining('答案是'), findsOneWidget);
+      expect(find.text('这一局学到了什么'), findsOneWidget);
     }
   });
 }

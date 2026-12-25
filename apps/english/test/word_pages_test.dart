@@ -67,10 +67,8 @@ void main() {
       }
       await settle(tester, rounds: 2);
     }
-    final ended =
-        find.textContaining('答案是').evaluate().isNotEmpty ||
-        find.textContaining('猜对了').evaluate().isNotEmpty;
-    expect(ended, isTrue, reason: '应当以猜对或时间到结束');
+    // 结束后进统一结算页（EN-T-400）：有「这一局学到了什么」，不再有「答案是」文案。
+    expect(find.text('这一局学到了什么'), findsOneWidget, reason: '应当以猜对或时间到结束');
     expect(find.text('再来一局'), findsOneWidget);
 
     // —— 单词 UNO ——
