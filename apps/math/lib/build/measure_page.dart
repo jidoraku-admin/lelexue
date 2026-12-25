@@ -182,6 +182,11 @@ class _MassPracticePageState extends State<MassPracticePage> {
           ),
           const SizedBox(height: 12),
           _balance(item, tilt, _pan.fold<int>(0, (a, b) => a + b) - item.objectG),
+          if (tilt == BalanceTilt.level && _pan.isNotEmpty)
+            Text(
+              '平衡了：${item.objectName} = ${massLabel(item.objectG)}',
+              key: const Key('measure-balanced-mass'),
+            ),
           const SizedBox(height: 12),
           const Text('砝码：拖进右盘，或点一下放进去'),
           const SizedBox(height: 6),
@@ -275,6 +280,11 @@ class _MassPracticePageState extends State<MassPracticePage> {
             alignment: WrapAlignment.center,
             children: [
               if (_pan.isEmpty) const Text('右盘：空'),
+              if (_pan.isNotEmpty)
+                Text(
+                  '右盘合计：${massLabel(_pan.fold<int>(0, (a, b) => a + b))}',
+                  key: const Key('measure-pan-total'),
+                ),
               for (var i = 0; i < _pan.length; i++)
                 GestureDetector(
                   key: Key('measure-pan-$i'),
