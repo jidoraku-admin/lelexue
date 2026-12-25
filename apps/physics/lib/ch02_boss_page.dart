@@ -349,7 +349,7 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
                 .explanation,
           ),
       ],
-      nextLabel: _t('back'),
+      nextLabel: '下一步',
       onNext: () => Navigator.of(context).maybePop(),
       onBackToLesson: () => Navigator.of(context).maybePop(),
     );

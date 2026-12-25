@@ -3,6 +3,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch01_lab_puzzle.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import 'support/settlement_expect.dart';
 
 // PH-IN-18：第一章「实验室解谜」样板。
 void main() {
@@ -40,14 +43,14 @@ void main() {
     await t.tap(find.byKey(const Key('puzzle-run')));
     await t.pump();
     expect(find.byKey(const Key('puzzle-tip')), findsOneWidget);
-    expect(find.byKey(const Key('puzzle-lesson')), findsNothing);
+    expect(find.byType(SettlementPanel), findsNothing);
     t.widget<Slider>(find.byKey(const Key('puzzle-slope'))).onChanged!(1);
     await t.pump();
     t.widget<Slider>(find.byKey(const Key('puzzle-start'))).onChanged!(1);
     await t.pump();
     await t.tap(find.byKey(const Key('puzzle-run')));
     await t.pump();
-    expect(find.byKey(const Key('puzzle-lesson')), findsOneWidget);
+    expectSettlementShown();
     expect(solved, 1);
   });
 }

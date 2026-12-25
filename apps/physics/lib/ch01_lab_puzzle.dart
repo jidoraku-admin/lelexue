@@ -9,6 +9,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import 'feedback_entry.dart';
+import 'physics_settlement.dart';
 
 import 'core/physics_assets.dart';
 
@@ -276,8 +277,18 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
           if (_tip != null) Text(_tip!, key: const Key('puzzle-tip')),
           if (_solved) ...[
             const SizedBox(height: 12),
-            Text(d.text('solved'), key: const Key('puzzle-solved')),
-            Text(d.text('lesson'), key: const Key('puzzle-lesson')),
+            PhysicsSettlement(
+              key: const Key('puzzle-solved'),
+              results: [_misses == 0],
+              summaryLine: d.text('solved'),
+              learned: [
+                SettlementLearnedItem(
+                  title: d.text('pageTitle'),
+                  explanation: d.text('lesson'),
+                ),
+              ],
+              onNext: () => Navigator.of(context).maybePop(),
+            ),
           ],
         ],
       ),

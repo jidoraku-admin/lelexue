@@ -322,7 +322,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
           ),
         ),
       ],
-      nextLabel: d.text('back'),
+      nextLabel: '下一步',
       onNext: () => Navigator.of(context).maybePop(passed),
     );
   }
