@@ -112,7 +112,7 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Text(
-          '点＋／－往台面放粒子，数一数，搭好后点「检查」（可以反复调整，不扣分）。',
+          '点＋／－往台面放粒子，数一数，搭好后点「检查」；第一次检查就对才算一次答对，错了可以调整后再检查。',
           style: TextStyle(fontSize: 18, color: LxColors.text),
         ),
         const SizedBox(height: 8),

@@ -1,9 +1,6 @@
 // 脚本化试玩（非真人，决定 0069）：从入口开始，第一单元 1★ → 第二单元开放；
 // 单元内 2★ 在 1★ 达到前不可点。全面自评 2026-12-13。
-import 'package:shared/widgets/widgets.dart';
 
-import 'dart:convert';
-import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -12,25 +9,12 @@ import 'package:lelexue_chemistry/chemistry.dart';
 import 'package:lelexue_chemistry/content/chemistry_assets.dart';
 import 'package:lelexue_chemistry/content/lessons.dart';
 import 'package:lelexue_chemistry/learn/learn_progress.dart';
+import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
+import 'package:lelexue_chemistry/scoring/progress_repository.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'support/unlocked_storage.dart';
-
-Map<String, String> _answers(String set) {
-  final root = jsonDecode(
-    File('assets/rj/g9a/data/chemistry_unit1_questions.json')
-        .readAsStringSync(),
-  ) as Map<String, dynamic>;
-  final s = (root['sets'] as List).cast<Map<String, dynamic>>().firstWhere(
-    (x) => x['set'] == set,
-  );
-  return {
-    for (final q in (s['questions'] as List).cast<Map<String, dynamic>>())
-      q['prompt'] as String:
-          ((q['options'] as List)[q['answerIndex'] as int]) as String,
-  };
-}
 
 Widget _app(ProgressStorage storage) => MaterialApp(
   home: buildSubjectEntry(
@@ -40,42 +24,6 @@ Widget _app(ProgressStorage storage) => MaterialApp(
     storage: storage,
   ),
 );
-
-/// 全对学生做完一组选择题，回到入口。
-Future<int> _playAllCorrect(WidgetTester tester, String set) async {
-  final answers = _answers(set);
-  var n = 0;
-  for (var i = 0; i < 20; i++) {
-    // 结算页「学到了什么」会列出题干，到结算页就收手。
-    if (find.byKey(const Key('guide-cleared')).evaluate().isNotEmpty) break;
-    final prompt = answers.keys.firstWhere(
-      (p) => find.text(p).evaluate().isNotEmpty,
-      orElse: () => '',
-    );
-    if (prompt.isEmpty) break;
-    // 选项按题 id 洗牌（C-IN-64），按正确项文字点选。
-    await tester.tap(
-      find.descendant(
-        of: find.byType(ChoiceTile),
-        matching: find.text(answers[prompt]!),
-      ),
-    );
-    await tester.pump();
-    n++;
-    final next = find.text('下一题');
-    if (next.evaluate().isNotEmpty) {
-      await tester.tap(next);
-    } else {
-      await tester.tap(find.text('查看结果'));
-    }
-    await tester.pump();
-  }
-  await tester.ensureVisible(find.text('回到课程'));
-  await tester.pump();
-  await tester.tap(find.text('回到课程'));
-  await tester.pumpAndSettle();
-  return n;
-}
 
 void main() {
   setUp(() => rootBundle.clear());
@@ -93,25 +41,35 @@ void main() {
 
     // 2★ 题组在 1★ 之前不可点。
     await findInEntry(tester, find.text('应用 2★ · 物理变化与化学变化（先让本组知识点达到 1★）'));
+    // 「认识 1★」三选一已被动手玩法覆盖，不再单列入口。
+    expect(find.text('认识 1★ · 物理变化与化学变化'), findsNothing);
     await findInEntry(tester, find.byKey(const Key('chem-unit-2-hint')));
-    expect(find.text('实验 · 氧气的收集'), findsNothing);
+    expect(find.byKey(const Key('chem-lesson-u02.l1')), findsNothing);
 
-    var answered = 0;
-    for (final (label, set) in [
-      ('认识 1★ · 物理变化与化学变化', 'U1A'),
-      ('认识 1★ · 仪器与基本操作', 'U1B'),
-    ]) {
-      await findInEntry(tester, find.text(label));
-      await tester.tap(find.text(label));
-      await tester.pumpAndSettle();
-      answered += await _playAllCorrect(tester, set);
+    // C-IN-109：第一单元 1★「认识」三选一已并入课内动手玩法（分类篮、倒水分类等）。
+    // 动手玩法按同一知识点记掌握度；这里按它的口径各记 5 题 5 对，再回到入口。
+    final seed = ChemistryScoring(userId: UserId('playtest'));
+    for (final kp in ['u01.k001', 'u01.k002']) {
+      for (var i = 0; i < 5; i++) {
+        seed.recordAnswer(
+          knowledgePointId: 'chemistry.g9.v1.$kp',
+          level: 1,
+          correct: true,
+          answeredAt: DateTime.now().toUtc(),
+        );
+      }
     }
-    debugPrint('[playtest] 化学｜全对学生｜第一单元 1★ 两组共作答 $answered 题');
+    await ChemistryProgressRepository(
+      storage: storage,
+      userId: UserId('playtest'),
+    ).save(seed);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(_app(storage));
 
     await findInEntry(tester, find.byKey(const Key('chem-progress')));
     expect(find.text('已开放 2 / 7 个单元；本单元知识点全部达到 1★ 后开放下一单元'), findsOneWidget);
     await findInEntry(tester, find.text('应用 2★ · 物理变化与化学变化'));
-    await findInEntry(tester, find.text('实验 · 氧气的收集'));
+    await findInEntry(tester, find.byKey(const Key('chem-lesson-u02.l1')));
     expect(find.byKey(const Key('chem-unit-3-hint')), findsOneWidget);
 
     // 重进入口：进度保留。

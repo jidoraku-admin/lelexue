@@ -1,20 +1,19 @@
-import 'package:lelexue_english/ui/en_tile.dart';
-
 import '../feedback_entry.dart';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/game_kit/game_kit.dart' show BuildResult;
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
+import '../domain/learn_content.dart';
 import '../domain/unit.dart';
+import '../domain/vocab_card.dart';
 import '../domain/word_drag_adapter.dart';
 import '../domain/word_drag_round.dart';
-import 'en_drag_build_view.dart';
 import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 import 'word_icon.dart';
+import 'word_shadow_view.dart';
 
 /// 词卡拖拼（R1）：听到词、拖块拼出来，拼对的块越多图标越「长」越大。
 /// 页面只做展示；进度与判定在 [WordDragRound]，引擎与界面用共通 DragBuildEngine / DragBuildView。
@@ -23,6 +22,8 @@ class WordDragPage extends StatefulWidget {
     super.key,
     required this.assetPath,
     this.seed = 0,
+    this.revealDuration = const Duration(milliseconds: 2500),
+    this.autoNextDelay = const Duration(milliseconds: 3500),
     this.onResult,
     this.lesson,
   });
@@ -36,19 +37,27 @@ class WordDragPage extends StatefulWidget {
   final String assetPath;
   final int seed;
 
+  /// 整词亮相时长（EN-T-463）；测试里可设为 0 跳过。
+  final Duration revealDuration;
+
+  /// 拼完展示图与例句后自动进入下一个词的等待时长。
+  final Duration autoNextDelay;
+
   @override
   State<WordDragPage> createState() => _WordDragPageState();
 }
 
 class _WordDragPageState extends State<WordDragPage> {
-  late final Future<Unit> _future = const UnitRepository().load(
-    widget.assetPath,
-  );
+  late final Future<Unit> _future = const UnitRepository()
+      .load(widget.assetPath)
+      .then((u) async {
+        await loadLearnContent(u.code);
+        return u;
+      });
   final SpeechPlayer _speech = SpeechPlayer();
   WordDragRound? _round;
   Unit? _unit;
   int _seed = 0;
-  String? _message;
   bool _finished = false;
 
   @override
@@ -70,32 +79,29 @@ class _WordDragPageState extends State<WordDragPage> {
       lesson: widget.lesson,
     );
     _round = items.isEmpty ? null : WordDragRound(items: items, seed: _seed);
-    _message = null;
     _finished = false;
     if (_round != null) _speech.speak(_round!.current.audioId);
   }
 
-  void _afterSubmit(BuildResult result) {
-    final r = _round!;
-    final ok = r.noteResult(result.completed);
-    setState(() {
-      _message = ok
-          ? '拼对了！'
-          : r.justSimplified
-          ? '换个简单点的：第一块已经帮你摆好。'
-          : '再试一次，对的块已经留着。';
-    });
-    if (ok) _speech.speak(r.current.audioId);
+  void _afterSolved() => setState(() {});
+
+  VocabCard? _cardFor(String word) {
+    final c = learnContentForUnit(_unit!.code);
+    if (c == null) return null;
+    for (final v in c.vocab) {
+      if (v.en == word) return v;
+    }
+    return null;
   }
 
   void _next() {
     final r = _round!;
+    if (!r.wordDone) return;
     setState(() {
       if (r.isFinished) {
         _finished = true;
       } else {
         r.next();
-        _message = null;
         _speech.speak(r.current.audioId);
       }
     });
@@ -151,56 +157,16 @@ class _WordDragPageState extends State<WordDragPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Center(
-                  child: AnimatedScale(
-                    key: const ValueKey('word-drag-icon'),
-                    scale: 1.0,
-                    duration: const Duration(milliseconds: 300),
-                    child: wordDragHasPicture(item.iconId)
-                        ? wordPicture(item.iconId, size: 96)
-                        : const Icon(Icons.volume_up, size: 96),
-                  ),
+                WordShadowView(
+                  key: ValueKey('word-drag-${r.index}-${r.engine.hashCode}'),
+                  round: r,
+                  speech: _speech,
+                  card: _cardFor(item.word),
+                  revealDuration: widget.revealDuration,
+                  autoNextDelay: widget.autoNextDelay,
+                  onSolved: _afterSolved,
+                  onAutoNext: _next,
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  item.zh,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: LxTheme.fontFamily,
-                    fontSize: 20,
-                  ),
-                ),
-                TextButton.icon(
-                  key: const ValueKey('word-drag-listen'),
-                  onPressed: () => _speech.speak(item.audioId),
-                  icon: const Icon(Icons.volume_up),
-                  label: const Text('再听一遍'),
-                ),
-                // 固定高度、内容贴底：块多块少、出现提示或「搭建完成」，检查钮都在同一位置。
-                SizedBox(
-                  key: const ValueKey('word-drag-build-area'),
-                  height: 340,
-                  child: SingleChildScrollView(
-                    reverse: true,
-                    child: EnDragScope(
-                      child: EnBuildView(
-                        key: ValueKey(
-                          'word-drag-${r.index}-${r.engine.hashCode}',
-                        ),
-                        engine: r.engine,
-                        submitLabel: '检查',
-                        undoLabel: '撤回',
-                        clearLabel: '清空',
-                        onSubmitted: _afterSubmit,
-                      ),
-                    ),
-                  ),
-                ),
-                if (_message != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Text(_message!, textAlign: TextAlign.center),
-                  ),
                 if (r.wordDone)
                   Padding(
                     padding: const EdgeInsets.only(top: 12),

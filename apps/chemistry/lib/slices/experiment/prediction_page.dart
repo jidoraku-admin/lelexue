@@ -29,7 +29,7 @@ class _PredictionPageState extends State<PredictionPage> {
     final e = widget.experiment;
     return LessonScaffold(
       subject: 'chemistry',
-      title: '现象预测 ${e.id}',
+      title: '现象预测',
       report: ChemReportButton(targetId: '现象预测 ${e.id}'),
       onClose: () => Navigator.of(context).maybePop(),
       body: _done

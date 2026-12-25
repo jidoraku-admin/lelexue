@@ -7,10 +7,46 @@ import '../../content/experiment_models.dart';
 import '../chem_svg.dart';
 import '../chem_settlement.dart';
 import '../report_entry.dart';
+import 'spot_figures.dart';
 
-/// C-R6 查错热点：点自认为错误的地方；点对圈出并显示纠正说明，点没错处只提示，不扣分。
-/// 找出全部 isError 热点即完成。无 rect 的旧数据回退为列表式热点。
+/// C-R6 查错热点：在装置图上点自认为错误的地方；点对圈出并显示纠正说明。
+/// 找出全部 isError 热点即完成。无 rect 的旧数据回退为列表式热点（无装置图）。
+///
+/// 星级规则（说明与代码同源，见 [spotStars]）：点没错的地方算「点错」一次，
+/// 按「一次找对数 = 错误处数 − 点错次数」套用共通星级（≥90% 三星、≥60% 两星、≥30% 一星）。
+/// 点错不会让你无法过关，找全都能看讲解；但星级会少。
 /// 专用理由：共通暂无热点模板，本页为化学适配层，可上移。
+/// 找全后的星级：[errors] 处错误、点错 [misses] 次。结算页与说明文字都用它。
+int spotStars(int errors, int misses) =>
+    settlementStars((errors - misses).clamp(0, errors), errors);
+
+/// 把星级规则写成一句话，例如「一次没点错 3 星；点错 1 次 2 星；点错 2 次 1 星；点错 3 次及以上 0 星」。
+String spotStarRule(int errors) {
+  final parts = <String>[];
+  var lastStars = -1;
+  var from = 0;
+  for (var m = 0; m <= errors; m++) {
+    final st = spotStars(errors, m);
+    final end = m == errors || spotStars(errors, m + 1) != st;
+    if (st != lastStars) {
+      from = m;
+      lastStars = st;
+    }
+    if (end) {
+      final range = from == 0 && m == 0
+          ? '一次都没点错'
+          : m == errors
+          ? '点错 $from 次及以上'
+          : from == m
+          ? '点错 $m 次'
+          : '点错 $from～$m 次';
+      parts.add('$range $st 星');
+      lastStars = -1;
+    }
+  }
+  return parts.join('；');
+}
+
 class SpotErrorPage extends StatefulWidget {
   const SpotErrorPage({super.key, required this.experiment, this.onFinished});
 
@@ -41,7 +77,7 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
         if (_done) widget.onFinished?.call(true);
       } else {
         _misses++;
-        _lastNote = '这里没问题，再找找。';
+        _lastNote = '这里没问题，再找找。（点错 $_misses 次）';
       }
     });
   }
@@ -51,7 +87,7 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
     final e = widget.experiment;
     return LessonScaffold(
       subject: 'chemistry',
-      title: '查错 ${e.id}',
+      title: '查错：找出装置里的错误',
       report: ChemReportButton(targetId: '查错 ${e.id}'),
       onClose: () => Navigator.of(context).maybePop(),
       body: _showResult
@@ -82,6 +118,9 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
   Widget _settlement(SpotErrorExperiment e) {
     final errs = e.hotspots.where((h) => h.isError).toList();
     final right = (errs.length - _misses).clamp(0, errs.length);
+    assert(
+      spotStars(errs.length, _misses) == settlementStars(right, errs.length),
+    );
     return ChemSettlement(
       firstTryCorrect: right,
       total: errs.length,
@@ -100,11 +139,17 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
           '这套装置有 ${e.errorCount} 处不规范，点出来吧（点错一次，结算时少算一处）。',
           style: const TextStyle(fontSize: 18, color: LxColors.text),
         ),
+        const SizedBox(height: 4),
+        Text(
+          '星级：${spotStarRule(e.errorCount)}。点错不影响过关，找全都能看讲解。',
+          key: const Key('spot-star-rule'),
+          style: const TextStyle(fontSize: 14, color: LxColors.textSecondary),
+        ),
         const SizedBox(height: 12),
         if (e.hasStage) _stage(e) else _list(e),
         const SizedBox(height: 8),
         Text(
-          '已找出 ${_found.length}/${e.errorCount}',
+          '已找出 ${_found.length}/${e.errorCount} · 点错 $_misses 次',
           key: const Key('spot-progress'),
           style: const TextStyle(color: LxColors.textSecondary),
         ),
@@ -138,7 +183,7 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
     );
   }
 
-  Widget _mark(Hotspot h) {
+  Widget _mark(Hotspot h, {bool onFigure = false}) {
     final found = _found.contains(h.id);
     return Semantics(
       button: true,
@@ -151,18 +196,25 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
           alignment: Alignment.center,
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            color: found ? const Color(0x3326A65B) : const Color(0x00FFFFFF),
+            color: found && onFigure ? const Color(0x3323A055) : null,
             border: Border.all(
-              color: found ? LxColors.text : LxColors.textSecondary,
+              color: found
+                  ? (onFigure ? LxColors.correct : LxColors.text)
+                  : (onFigure
+                        ? LxColors.textSecondary.withValues(alpha: .45)
+                        : LxColors.textSecondary),
               width: found ? 3 : 1,
             ),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Text(
-            found ? '✓ ${h.label}' : h.label,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12, color: LxColors.text),
-          ),
+          // 图上的热点平时不写名字（不然等于告诉答案），找到后才标出。
+          child: onFigure && !found
+              ? null
+              : Text(
+                  found ? (onFigure ? '✓' : '✓ ${h.label}') : h.label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 12, color: LxColors.text),
+                ),
         ),
       ),
     );
@@ -186,6 +238,13 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
                   ),
                 ),
               ),
+            )
+          else
+            Positioned.fill(
+              child: CustomPaint(
+                key: const Key('spot-figure'),
+                painter: SpotFigurePainter(e),
+              ),
             ),
           for (final h in e.hotspots)
             Positioned(
@@ -193,7 +252,7 @@ class _SpotErrorPageState extends State<SpotErrorPage> {
               top: h.rect!.y * c.maxHeight,
               width: h.rect!.w * c.maxWidth,
               height: h.rect!.h * c.maxHeight,
-              child: _mark(h),
+              child: _mark(h, onFigure: true),
             ),
         ],
       ),

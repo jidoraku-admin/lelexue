@@ -88,6 +88,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    final more = find.byKey(const ValueKey<String>('more-1'));
+    await tester.ensureVisible(more);
+    await tester.tap(more);
+    await tester.pumpAndSettle();
     final step = find.byKey(const ValueKey<String>('step-1-word'));
     await tester.ensureVisible(step);
     await tester.pump();
