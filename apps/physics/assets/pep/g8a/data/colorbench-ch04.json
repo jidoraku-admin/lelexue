@@ -14,7 +14,7 @@
     "screen": "白屏",
     "need": "还没有看到现象：{hint}",
     "hintPrism": "先把三棱镜放进阳光。",
-    "wrongMix": "现在屏幕上的光不是要求的颜色。",
+    "wrongMix": "这个颜色不是题目要求的。",
     "summary": "调色台完成：一次做对 {correct} / {total}",
     "lampNames": {
       "r": "红灯",

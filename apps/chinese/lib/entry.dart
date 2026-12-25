@@ -961,16 +961,39 @@ class _ChineseEntryState extends State<ChineseEntry> {
   }
 
   /// 课卡（视觉 v2 §5.3 第 4 条）：共通 UnitTile，右侧状态标签，学、练、闯三盏灯，星级。
-  Widget _lessonTile(ChineseUnitData data, TextbookLesson l) {
+  /// 课的三盏灯状态（学、练、闯）。CH-136 ⑧：汉字工坊入口关闭时没有「闯」可玩。
+  ({bool learned, bool practiced, bool challenged}) _lessonLamps(
+    ChineseUnitData data,
+    int lesson,
+  ) {
     final done = _done[_unit] ?? const <String>{};
-    final learned = lessonLearned(done, l.no);
-    final practiced = chineseLessonSteps.any(
-      (s) => _lessonStepStars(data, l.no, s) >= 1,
+    return (
+      learned: lessonLearned(done, lesson),
+      practiced: chineseLessonSteps.any(
+        (s) => _lessonStepStars(data, lesson, s) >= 1,
+      ),
+      challenged:
+          _workshopEntryEnabled &&
+          lessonStepDone(done, lesson, chineseWorkshopStep),
     );
-    // CH-136 ⑧：汉字工坊入口关闭时没有「闯」可玩，课卡只显示「学、练」两盏灯，学且练过即算完成。
-    final challenged =
-        _workshopEntryEnabled &&
-        lessonStepDone(done, l.no, chineseWorkshopStep);
+  }
+
+  /// CH-163：课学完＝学、练、闯都过（闯关入口关闭时，学且练过即算）。
+  bool _lessonFinished(ChineseUnitData data, int lesson) {
+    final k = _lessonLamps(data, lesson);
+    return lessonFinished(
+      learned: k.learned,
+      practiced: k.practiced,
+      challenged: k.challenged,
+      workshopEnabled: _workshopEntryEnabled,
+    );
+  }
+
+  Widget _lessonTile(ChineseUnitData data, TextbookLesson l) {
+    final lamps = _lessonLamps(data, l.no);
+    final learned = lamps.learned;
+    final practiced = lamps.practiced;
+    final challenged = lamps.challenged;
     final stars = _lessonStarsOf(data, l.no);
     return UnitTile(
       key: ValueKey('lesson-${l.no}'),
@@ -981,7 +1004,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
         edition: widget.edition,
         volume: widget.volume,
       ),
-      status: (_workshopEntryEnabled ? challenged : (learned && practiced))
+      status: _lessonFinished(data, l.no)
           ? UnitStatus.done
           : (learned || practiced
                 ? UnitStatus.inProgress
@@ -1016,6 +1039,22 @@ class _ChineseEntryState extends State<ChineseEntry> {
       onContinue: () {
         if (target != null) setState(() => _lesson = target.no);
       },
+    );
+  }
+
+  /// CH-163：单元页顶部「这个单元学了 N / M 课」。
+  Widget _unitLearnedLine(ChineseUnitData data) {
+    final lessons = _toc!.lessonsOf(data.unit);
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Text(
+        unitLearnedLabel(
+          lessons.where((l) => _lessonFinished(data, l.no)).length,
+          lessons.length,
+        ),
+        key: const ValueKey('unit-learned-count'),
+        style: const TextStyle(fontSize: 16, color: LxColors.text),
+      ),
     );
   }
 
@@ -1188,25 +1227,26 @@ class _ChineseEntryState extends State<ChineseEntry> {
           ),
         ),
       for (final g in sentenceFillGroups(_pointGroups, unit: _unit))
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: LxButton.secondary(
-            key: ValueKey('point-${g.id}'),
-            label: '教材点专练：${g.point}',
-            onPressed: () {
-              final cfg = buildTextbookPointFillConfig(g, widget.onAnswer);
-              if (cfg == null) return;
-              _push(
-                SentenceFillPage(
-                  title: '教材点专练 · ${g.point}',
-                  hint: '读一读题目，选出正确的答案',
-                  config: cfg,
-                  onExit: () => Navigator.of(context).maybePop(),
-                ),
-              );
-            },
+        if (buildTextbookPointFillConfig(g, widget.onAnswer) != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: LxButton.secondary(
+              key: ValueKey('point-${g.id}'),
+              label: '教材点专练：${g.point}',
+              onPressed: () {
+                final cfg = buildTextbookPointFillConfig(g, widget.onAnswer);
+                if (cfg == null) return;
+                _push(
+                  SentenceFillPage(
+                    title: '教材点专练 · ${g.point}',
+                    hint: '读一读题目，选出正确的答案',
+                    config: cfg,
+                    onExit: () => Navigator.of(context).maybePop(),
+                  ),
+                );
+              },
+            ),
           ),
-        ),
       for (final g in pinyinGroups(_pointGroups, unit: _unit)) ...[
         if (buildTextbookPointChoiceConfig(g, widget.onAnswer) != null)
           Padding(
@@ -1780,6 +1820,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                           ),
                         ),
                       if (_lesson == null) _subjectBanner(data),
+                      if (_lesson == null) _unitLearnedLine(data),
                       const SizedBox(height: 8),
                       Text(
                         _progressText(unit),

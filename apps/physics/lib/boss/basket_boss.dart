@@ -425,16 +425,20 @@ class _BasketBossPageState extends State<BasketBossPage> {
         ),
         if (done) ...[
           const SizedBox(height: 12),
-          Text(
-            ok!
-                ? _d.text('hit', {'why': _c.why})
-                : _d.text('miss', {
-                    'basket': _r.baskets[_c.basket]!,
-                    'why': _c.why,
-                  }),
-            key: const Key('basket-feedback'),
-            style: TextStyle(
-              color: ok ? const Color(0xFF2E7D32) : const Color(0xFFC62828),
+          // 对、错两种反馈留同样的高度，下一步按钮的位置不跳。
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 72),
+            child: Text(
+              ok!
+                  ? _d.text('hit', {'why': _c.why})
+                  : _d.text('miss', {
+                      'basket': _r.baskets[_c.basket]!,
+                      'why': _c.why,
+                    }),
+              key: const Key('basket-feedback'),
+              style: TextStyle(
+                color: ok ? const Color(0xFF2E7D32) : const Color(0xFFC62828),
+              ),
             ),
           ),
           const SizedBox(height: 8),
@@ -523,6 +527,12 @@ class _BasketBossPageState extends State<BasketBossPage> {
         Text(
           _d.text('failed', {'damage': _damage, 'pass': _d.passDamage}),
           key: const Key('basket-failed'),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          _d.text('failedStars', {'need': math.max(1, _d.passDamage - _damage)}),
+          key: const Key('basket-failed-stars'),
+          style: const TextStyle(fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 8),
         Text(_d.text('weak', {'names': _weak.join('、')})),

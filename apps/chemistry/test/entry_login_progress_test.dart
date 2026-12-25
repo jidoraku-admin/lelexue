@@ -63,13 +63,13 @@ void main() {
     await _seedMastered(storage, alice);
     await _openEntry(tester, bob, storage);
     expect(find.text('1★ 识别：已掌握'), findsNothing);
-    expect(find.text('1★ 识别：未掌握'), findsNWidgets(6));
+    expect(find.text('1★ 识别：未掌握'), findsNWidgets(64));
   });
 
   testWidgets('未登录过的用户读不到任何记录时按空进度进入', (tester) async {
     final storage = InMemoryProgressStorage();
     expect(await storage.read(_key(bob)), isNull);
     await _openEntry(tester, bob, storage);
-    expect(find.text('1★ 识别：未掌握'), findsNWidgets(6));
+    expect(find.text('1★ 识别：未掌握'), findsNWidgets(64));
   });
 }

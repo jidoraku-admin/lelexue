@@ -51,6 +51,7 @@ class InMemoryNotificationService implements NotificationService {
     required String body,
     required DateTime now,
     Duration utcOffset = const Duration(hours: 8),
+    bool pushWithdrawn = false,
   }) async {
     if (!now.isUtc) throw ArgumentError.value(now, 'now', 'must be UTC');
     final local = _local(now, utcOffset);
@@ -65,6 +66,7 @@ class InMemoryNotificationService implements NotificationService {
       settings: await getSettings(userId),
       localTime: local,
       deliveredToday: deliveredToday,
+      pushWithdrawn: pushWithdrawn,
     );
     if (decision == DeliveryDecision.deliver) {
       _seq++;

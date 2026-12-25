@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/ui/lesson_list_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -11,6 +12,11 @@ void main() {
         home: LessonListPage(assetPath: 'assets/data/pep/unit1.json'),
       ),
     );
+    await tester.pumpAndSettle();
+    // 步骤按钮收进「更多玩法」（EN-T-455），先展开第 1 课。
+    tester
+        .widget<LxButton>(find.byKey(const ValueKey<String>('more-1')))
+        .onPressed!();
     await tester.pumpAndSettle();
     final steps = find.byWidgetPredicate(
       (w) =>

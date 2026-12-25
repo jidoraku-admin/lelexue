@@ -152,32 +152,36 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
               ),
             if (_replayHint)
               Text(tx['replayHint'], key: const Key('learn-replay-hint')),
-            if (_i == 0 && widget.explain != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: SizedBox(
-                  height: 300,
-                  child: ExplainPlayer(
-                    key: const Key('learn-explain'),
-                    lesson: widget.explain!,
-                    backendFactory:
-                        widget.explainBackendFactory ??
-                        VideoPlayerStoryFilmBackend.new,
-                  ),
-                ),
-              ),
             Expanded(
               child: LayoutBuilder(
                 builder: (context, c) => SingleChildScrollView(
                   child: ConstrainedBox(
                     constraints: BoxConstraints(minHeight: c.maxHeight),
                     // 纯文字屏内容居中放大，下半屏不留整块空白（PH-IN-42）。
-                    child: _centered(s)
-                        ? Center(child: _body(s, tx))
-                        : Align(
-                            alignment: Alignment.topCenter,
-                            child: _body(s, tx),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (_i == 0 && widget.explain != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 16),
+                            // 讲解片段随整屏一起滚动，不再固定 300 高自己内部滚（PH-IN-100）。
+                            child: ExplainPlayer(
+                              key: const Key('learn-explain'),
+                              lesson: widget.explain!,
+                              backendFactory:
+                                  widget.explainBackendFactory ??
+                                  VideoPlayerStoryFilmBackend.new,
+                            ),
                           ),
+                        _centered(s)
+                            ? Center(child: _body(s, tx))
+                            : Align(
+                                alignment: Alignment.topCenter,
+                                child: _body(s, tx),
+                              ),
+                      ],
+                    ),
                   ),
                 ),
               ),

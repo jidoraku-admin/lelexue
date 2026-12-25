@@ -144,13 +144,21 @@ String _str(Map m, String k) {
 
 Future<List<PourLevel>> loadPourLevels(AssetBundle bundle) async {
   final main = parsePourLevels(await bundle.loadString(pourSortAssetPath));
-  try {
-    final extra = parsePourLevels(
-      await bundle.loadString(pourSortExtraAssetPath),
-    );
-    final ids = {for (final l in main) l.id};
-    return [...main, ...extra.where((l) => !ids.contains(l.id))];
-  } catch (_) {
-    return main;
+  final ids = {for (final l in main) l.id};
+  final out = [...main];
+  // 各单元追加文件，缺失或损坏时忽略；按 id 去重。
+  for (final path in [
+    chemistryAssetPath('data/chemistry_pour_sort_u1_3.json'),
+    chemistryAssetPath('data/chemistry_pour_sort_u1_3_u01.json'),
+    chemistryAssetPath('data/chemistry_pour_sort_u1_3_u02.json'),
+    chemistryAssetPath('data/chemistry_pour_sort_u1_3_u03.json'),
+    pourSortExtraAssetPath,
+  ]) {
+    try {
+      for (final l in parsePourLevels(await bundle.loadString(path))) {
+        if (ids.add(l.id)) out.add(l);
+      }
+    } catch (_) {}
   }
+  return out;
 }

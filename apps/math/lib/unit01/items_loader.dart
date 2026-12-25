@@ -111,6 +111,8 @@ List<Unit01Item> parseUnit01Items(String source, {Set<String>? allowedGames}) {
             if (i != index) options[i],
         ],
         blanks: blanks,
+        sourceId: entry['id'] is String ? entry['id'] as String : null,
+        seq: isFill ? null : items.length,
         hint: hint,
         imageAsset: imageAsset,
       ),
