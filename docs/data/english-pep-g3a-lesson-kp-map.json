@@ -318,17 +318,17 @@
         "Oh no": [
          "english.g3.pep.u01.ch015",
          "english.g3.pep.u01.cd001",
-         "english.g3.pep.u01.cd005"
+         "english.g3.pep.u01.cd004"
         ],
         "It's OK": [
          "english.g3.pep.u01.ch015",
-         "english.g3.pep.u01.cd005",
-         "english.g3.pep.u01.jp005"
+         "english.g3.pep.u01.cd004",
+         "english.g3.pep.u01.cd005"
         ],
         "We can share": [
          "english.g3.pep.u01.ch016",
-         "english.g3.pep.u01.cd005",
-         "english.g3.pep.u01.jp005"
+         "english.g3.pep.u01.cd004",
+         "english.g3.pep.u01.cd005"
         ],
         "Thank": [
          "english.g3.pep.u01.ch022",
@@ -1397,7 +1397,8 @@
         ],
         "Miss White": [
          "english.g3.pep.u03.ch033",
-         "english.g3.pep.u03.ch034"
+         "english.g3.pep.u03.ch034",
+         "english.g3.pep.u03.jp007"
         ]
        },
        "status": "covered"
