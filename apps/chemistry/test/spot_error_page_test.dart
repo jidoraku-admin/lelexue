@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/experiment_models.dart';
 import 'package:lelexue_chemistry/slices/experiment/spot_error_page.dart';
+import 'package:lelexue_chemistry/slices/experiment/spot_figures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -64,7 +65,106 @@ void main() {
     expect(find.textContaining('不在家操作'), findsOneWidget);
   });
 
-  testWidgets('点非错误热点不完成也不扣分；找全后完成', (tester) async {
+  test('星级规则：说明文字与出星函数一致', () {
+    expect(spotStars(3, 0), 3);
+    expect(spotStars(3, 1), 2);
+    expect(spotStars(3, 2), 1);
+    expect(spotStars(3, 3), 0);
+    expect(spotStars(3, 9), 0);
+    expect(spotStarRule(3), '一次都没点错 3 星；点错 1 次 2 星；点错 2 次 1 星；点错 3 次及以上 0 星');
+    // 说明里的每一段都能由 spotStars 对上
+    for (var n = 1; n <= 6; n++) {
+      for (var m = 0; m <= n + 2; m++) {
+        expect(spotStars(n, m), settlementStars((n - m).clamp(0, n), n));
+      }
+    }
+  });
+
+  testWidgets('说明写清怎样得几星，不再写「点错不扣分」', (tester) async {
+    await tester.pumpWidget(_app(_real()));
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
+    expect(find.textContaining('点错不扣分'), findsNothing);
+    final rule = tester.widget<Text>(find.byKey(const Key('spot-star-rule')));
+    expect(rule.data, contains(spotStarRule(_real().errorCount)));
+    expect(rule.data, contains('3 星'));
+  });
+
+  testWidgets('每题有装置图，热点点击区与图对齐', (tester) async {
+    final e = _real();
+    tester.view.physicalSize = const Size(500, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_app(e));
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
+    // 有 SVG 装置图的题走 SVG（e.figure），没有的按热点画示意图。
+    expect(
+      e.figure != null
+          ? find.bySemanticsLabel('装置图')
+          : find.byKey(const Key('spot-figure')),
+      findsOneWidget,
+    );
+    final stage = tester.getRect(find.byKey(const Key('spot-stage')));
+    expect(stage.width, closeTo(stage.height, 0.5));
+    for (final h in e.hotspots) {
+      final r = tester.getRect(find.byKey(Key('spot-${h.id}')));
+      expect(r.left, closeTo(stage.left + h.rect!.x * stage.width, 0.5));
+      expect(r.top, closeTo(stage.top + h.rect!.y * stage.height, 0.5));
+      expect(r.width, closeTo(h.rect!.w * stage.width, 0.5));
+    }
+    await expectLater(
+      find.byKey(const Key('spot-stage')),
+      matchesGoldenFile('goldens/spot_error_figure.png'),
+    );
+  });
+
+  testWidgets('点错计次并按规则出星：错 1 次得 2 星', (tester) async {
+    final e = _real();
+    await tester.pumpWidget(_app(e));
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
+    final ok = e.hotspots.firstWhere((h) => !h.isError);
+    await _tapSpot(tester, ok.id);
+    expect(find.textContaining('点错 1 次'), findsWidgets);
+    for (final h in e.hotspots.where((h) => h.isError)) {
+      await _tapSpot(tester, h.id);
+    }
+    await tester.ensureVisible(find.byKey(const Key('spot-finish')));
+    await tester.tap(find.byKey(const Key('spot-finish')));
+    await tester.pump();
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.textContaining('一次答对 2 / 3 题'), findsOneWidget);
+    expect(find.byType(LxStars), findsOneWidget);
+    expect(tester.widget<LxStars>(find.byType(LxStars)).count, 2);
+  });
+
+  testWidgets('没有专图的题也画出图（按热点 rect），且点击区对齐', (tester) async {
+    final e = SpotErrorExperiment.fromJson({
+      'id': 'X-generic',
+      'hotspots': [
+        {
+          'id': 'a',
+          'label': '甲处',
+          'isError': true,
+          'explain': '甲错',
+          'rect': {'x': .1, 'y': .1, 'w': .3, 'h': .2},
+        },
+        {
+          'id': 'b',
+          'label': '乙处',
+          'isError': false,
+          'explain': '乙对',
+          'rect': {'x': .5, 'y': .5, 'w': .3, 'h': .2},
+        },
+      ],
+    });
+    await tester.pumpWidget(_app(e));
+    expect(find.byKey(const Key('spot-figure')), findsOneWidget);
+    expect(SpotFigurePainter.dedicated, isNot(contains(e.id)));
+  });
+
+  testWidgets('点没错处不完成；找全后完成', (tester) async {
     final e = _real();
     bool? fin;
     await tester.pumpWidget(_app(e, onFinished: (v) => fin = v));
@@ -72,7 +172,7 @@ void main() {
     await tester.pump();
     final ok = e.hotspots.firstWhere((h) => !h.isError);
     await _tapSpot(tester, ok.id);
-    expect(find.text('这里没问题，再找找。'), findsOneWidget);
+    expect(find.textContaining('这里没问题，再找找。'), findsOneWidget);
     expect(fin, isNull);
     expect(find.byKey(const Key('spot-done')), findsNothing);
     for (final h in e.hotspots.where((h) => h.isError)) {

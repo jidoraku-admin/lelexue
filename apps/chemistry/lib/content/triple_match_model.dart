@@ -35,11 +35,15 @@ class TripleCard {
     required this.groupId,
     required this.kind,
     required this.label,
+    this.alt = '',
   });
   final String id;
   final String groupId;
   final TripleKind kind;
   final String label;
+
+  /// 图卡的无障碍读法（物质名），不读 emoji。
+  final String alt;
 }
 
 class TripleLevel {
@@ -78,6 +82,7 @@ class TripleLevel {
         groupId: g.id,
         kind: TripleKind.picture,
         label: g.picture,
+        alt: g.name,
       ),
     ],
   ];

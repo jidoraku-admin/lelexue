@@ -23,6 +23,17 @@ void main() {
     expect(await s.list(uid), isEmpty);
   });
 
+  test('撤回 push 同意后不送达（S-74-d），即使已开启', () async {
+    final s = await enabled();
+    expect(
+        await s.submit(uid,
+            title: 't', body: 'b', now: noon, pushWithdrawn: true),
+        DeliveryDecision.rejectedWithdrawn);
+    expect(await s.list(uid), isEmpty);
+    expect(await s.submit(uid, title: 't', body: 'b', now: noon),
+        DeliveryDecision.deliver);
+  });
+
   test('学生不可开启，家长可开启并记录同意，任何人可关闭', () async {
     final s = InMemoryNotificationService();
     expect(() => s.setEnabled(uid, true, actor: NotificationActor.student),

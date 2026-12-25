@@ -137,7 +137,11 @@
           "visual": {
             "kind": "art"
           },
-          "speak": []
+          "speak": [
+            "绒",
+            "昂",
+            "扬"
+          ]
         },
         {
           "type": "check",
@@ -2852,7 +2856,11 @@
           "visual": {
             "kind": "art"
           },
-          "speak": []
+          "speak": [
+            "轰",
+            "湿",
+            "荒"
+          ]
         },
         {
           "type": "check",
@@ -2867,7 +2875,11 @@
           "visual": {
             "kind": "art"
           },
-          "speak": []
+          "speak": [
+            "轰",
+            "湿",
+            "荒"
+          ]
         }
       ],
       "keyPoints": [
@@ -5826,7 +5838,11 @@
           "visual": {
             "kind": "art"
           },
-          "speak": []
+          "speak": [
+            "诵",
+            "例",
+            "糊"
+          ]
         },
         {
           "type": "check",
@@ -5841,7 +5857,11 @@
           "visual": {
             "kind": "art"
           },
-          "speak": []
+          "speak": [
+            "诵",
+            "例",
+            "糊"
+          ]
         }
       ],
       "keyPoints": [
