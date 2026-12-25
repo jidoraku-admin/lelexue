@@ -60,11 +60,15 @@ class _Loaded {
     this.play = const {},
     this.unavailable = const {},
     this.stepGames = const {},
+    this.stepGamesByLesson = const {},
   ]);
   final Set<String> unavailable;
 
   /// 步骤种类 → 代替题目页的玩法编号（lesson_play.json 的 stepGames）。
   final Map<String, String> stepGames;
+
+  /// 某课单独指定的步骤玩法（stepGamesByLesson）。
+  final Map<int, Map<String, String>> stepGamesByLesson;
   final Map<int, LessonScript> scripts;
   final Map<int, List<String>> play;
   final Map<String, String> banks;
@@ -95,16 +99,19 @@ class _LessonListPageState extends State<LessonListPage> {
     }
     var play = const <int, List<String>>{};
     var stepGames = const <String, String>{};
+    var byLesson = const <int, Map<String, String>>{};
     try {
       final src = await englishBundle.loadString(
         'assets/data/lesson_play.json',
       );
       play = parseLessonPlay(src);
       stepGames = parseLessonStepGames(src);
+      byLesson = parseLessonStepGamesByLesson(src);
     } catch (_) {}
     final unavailable = await unavailableLessonGames(widget.assetPath, [
       for (final ids in play.values) ...ids,
       ...stepGames.values,
+      for (final m in byLesson.values) ...m.values,
     ]);
     return _Loaded(
       unit,
@@ -115,6 +122,7 @@ class _LessonListPageState extends State<LessonListPage> {
       play,
       unavailable,
       stepGames,
+      byLesson,
     );
   }
 
@@ -245,7 +253,9 @@ class _LessonListPageState extends State<LessonListPage> {
       await _openLearn(d, lesson);
       return;
     }
-    final gameId = d.stepGames[step.kind.name];
+    final gameId =
+        d.stepGamesByLesson[lesson.number]?[step.kind.name] ??
+        d.stepGames[step.kind.name];
     final build = gameId == null ? null : lessonStepGameBuilders[gameId];
     if (build != null && !d.unavailable.contains(gameId)) {
       // 练步骤改成动手玩法（EN-T-469）：玩到结算页，按首次答对率回写本步骤星级。

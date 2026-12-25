@@ -30,3 +30,22 @@ Map<String, String> parseLessonStepGames(String source) {
     return const {};
   }
 }
+
+/// 某课单独指定的步骤玩法（EN-T-469）：课号 → 步骤种类 → 游戏编号，来自 lesson_play.json 的 stepGamesByLesson。
+/// 用于某课本课内容不够一局时改用别的玩法，不拿后面课的内容凑数。
+Map<int, Map<String, String>> parseLessonStepGamesByLesson(String source) {
+  try {
+    final root = jsonDecode(source) as Map<String, dynamic>;
+    final m = root['stepGamesByLesson'] as Map<String, dynamic>? ?? const {};
+    return {
+      for (final e in m.entries)
+        if (int.tryParse(e.key) != null)
+          int.parse(e.key): {
+            for (final g in (e.value as Map<String, dynamic>).entries)
+              g.key: g.value as String,
+          },
+    };
+  } catch (_) {
+    return const {};
+  }
+}

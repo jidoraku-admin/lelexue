@@ -100,6 +100,14 @@ void main() {
     expect(find.byType(WordDragPage), findsOneWidget);
   });
 
+  test('第 1 课本课点词成句不够一局：听选改用词卡拖拼（stepGamesByLesson），不拿后面课的句子凑数', () {
+    final src = File('assets/data/lesson_play.json').readAsStringSync();
+    final by = parseLessonStepGamesByLesson(src);
+    expect(by[1]?['listen'], 'word_drag');
+    expect(lessonStepGameBuilders.containsKey('word_drag'), isTrue);
+    expect(parseLessonStepGamesByLesson('bad'), isEmpty);
+  });
+
   test('认读按课取词：第 N 课含本课全部词、只补前面课的词，三课合起来覆盖单元全部词', () {
     final unit = const UnitLoader().parse(
       File('assets/data/pep/unit1.json').readAsStringSync(),
