@@ -1337,6 +1337,19 @@
         {"id": "name-drain-u4k1", "prompt": "生活污水应集中处理达标后再（二字）", "answer": ["排", "放"], "learn": "生活污水集中处理达标后再排放，能减少水体污染。"}
       ],
       "extraFragments": ["浪"]
+    },
+    {
+      "id": "fw-u04-k002",
+      "knowledgePointId": "chemistry.g9.v1.u04.k002",
+      "level": 1,
+      "title": "碎片拼词：自来水的净化（词语）",
+      "explain": "自来水厂净水要经过沉降、过滤、吸附、消毒等步骤；其中消毒会杀死细菌，是化学变化。",
+      "targets": [
+        {"id": "name-alum-u4k2", "prompt": "能使水中悬浮杂质聚集沉降的净水剂（二字）", "answer": ["明", "矾"], "learn": "明矾溶于水形成胶状物，吸附悬浮杂质使其沉降。"},
+        {"id": "name-settle-u4k2", "prompt": "加明矾后静置，悬浮的小颗粒逐渐沉到底部，这一步叫（二字）", "answer": ["沉", "降"], "learn": "沉降只除去较大的悬浮杂质，水仍不是纯水。"},
+        {"id": "name-sterilize-u4k2", "prompt": "自来水厂杀灭水中细菌的一步（二字）", "answer": ["消", "毒"], "learn": "消毒会杀死微生物，生成新物质，属于化学变化。"}
+      ],
+      "extraFragments": ["蒸"]
     }
   ]
 }
