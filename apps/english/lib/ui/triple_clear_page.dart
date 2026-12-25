@@ -10,6 +10,7 @@ import '../data/speech_player.dart';
 import '../domain/match_clear_round.dart' show MatchPair;
 import '../domain/triple_clear_adapter.dart';
 import '../domain/triple_clear_round.dart';
+import 'english_settlement.dart';
 import 'finger_hint.dart';
 import 'lx_loading_view.dart';
 import 'word_icon.dart';
@@ -108,14 +109,21 @@ class _TripleClearPageState extends State<TripleClearPage> {
         }
         void close() => Navigator.of(context).maybePop();
         if (_finished) {
-          return Scaffold(
-            body: ResultScaffold(
-              key: const ValueKey('triple-clear-result'),
-              learnedNames: r.learned,
-              primaryLabel: '再来一组',
-              onPrimary: () => setState(() => _start(_data!)),
-              onGrowth: close,
-            ),
+          final total = r.totalGroups;
+          return EnglishSettlement(
+            key: const ValueKey('triple-clear-result'),
+            firstTryCorrect: (total - r.putBacks).clamp(0, total),
+            total: total,
+            learned: [
+              for (final w in r.learned)
+                SettlementLearnedItem(
+                  title: w,
+                  explanation: '$w：单词、图片、读音三张凑成一组',
+                ),
+            ],
+            replayLabel: '再来一组',
+            onReplay: () => setState(() => _start(_data!)),
+            onBack: close,
           );
         }
         final hint = r.hint;
