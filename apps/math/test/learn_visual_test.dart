@@ -89,4 +89,19 @@ void main() {
     await t.pump();
     expect(find.textContaining('一共 6 个面'), findsOneWidget);
   });
+
+  // 待补清单（docs/ma-130-learn-visual-todo.md）：其余单元尚无 visual，如实锁定，不假装已有。
+  test('待补单元：第 2～7 单元尚未配 visual，补完一个单元就从这里移除', () {
+    for (final u in const [2, 3, 4, 5, 6, 7]) {
+      final ls = parseLearnUnit(
+        File('assets/pep/g3a/learn/unit0$u.json').readAsStringSync(),
+      );
+      final textOnly = [
+        for (final l in ls.values)
+          for (final s in l.screens)
+            if (!learnVisualKnown(s.visual)) s,
+      ];
+      expect(textOnly, isNotEmpty, reason: '第 $u 单元若已补齐，请从待补清单移除');
+    }
+  });
 }
