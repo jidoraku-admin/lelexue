@@ -10,9 +10,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// 尚未修的旧写法（他科负责范围）：文件相对仓库根 → 允许的违规数。
 const Map<String, int> _pendingFix = {
-  'apps/math/lib/xp/xp_effects.dart': 1,
-  'apps/math/lib/learn/ruler_demo.dart': 1,
-  'apps/math/lib/learn/learn_visual.dart': 1,
   'apps/chemistry/lib/slices/recipe/recipe_bench.dart': 1,
   'apps/chemistry/lib/slices/phenomenon/phenomenon_bench.dart': 1,
   'apps/chemistry/lib/slices/experiment/spot_figures.dart': 1,
