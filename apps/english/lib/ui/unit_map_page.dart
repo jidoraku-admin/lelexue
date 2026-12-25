@@ -250,7 +250,11 @@ class _UnitMapPageState extends State<UnitMapPage> {
 
   /// 首关受上一单元验收门槛约束；其余关卡沿用星级解锁规则。
   bool _unlockedAt(List<Level> path, int i, Progress progress) {
-    if (englishUnlockAll) return true;
+    // 全开构建也不绕过 Boss 前的补救门槛（EN-T-498）。
+    if (englishUnlockAll) {
+      final level = path[i];
+      return !(level.isBoss && progress.remediation.isNotEmpty);
+    }
     if (i == 0 && widget.firstLevelLocked) return false;
     return progress.isUnlocked(path, i);
   }
@@ -366,10 +370,19 @@ class _UnitMapPageState extends State<UnitMapPage> {
           ),
         );
       case 'review-hub':
+        final bank = await const AcceptanceBankRepository().load(
+          widget.assetPath,
+        );
+        if (!context.mounted) return;
         final changed = await Navigator.of(context).push<bool>(
           MaterialPageRoute(
-            builder: (_) =>
-                ReviewHubPage(unit: unit, progress: progress, store: store),
+            builder: (_) => ReviewHubPage(
+              unit: unit,
+              progress: progress,
+              store: store,
+              bank: bank,
+              unitAsset: widget.assetPath,
+            ),
           ),
         );
         if (changed == true) _reload();
