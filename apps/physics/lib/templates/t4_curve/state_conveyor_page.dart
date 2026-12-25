@@ -241,7 +241,6 @@ class _StateConveyorPageState extends State<StateConveyorPage> {
                   key: const Key('state-finished'),
                 ),
                 const SizedBox(height: 12),
-                const SizedBox(height: 12),
                 PhysicsSettlement(
                   key: const Key('state-settlement'),
                   results: _results,
