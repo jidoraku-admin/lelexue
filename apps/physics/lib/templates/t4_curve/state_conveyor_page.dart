@@ -8,6 +8,7 @@ import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import '../../feedback_entry.dart';
 
 import '../../core/physics_assets.dart';
+import '../../physics_settlement.dart';
 import '../template_common.dart';
 import 't4_state.dart';
 
@@ -38,6 +39,8 @@ class _StateConveyorPageState extends State<StateConveyorPage> {
   StateScene? _scene;
   Matter _matter = Matter.solid;
   final List<Matter> _history = [];
+  final List<bool> _results = [];
+  final List<SettlementLearnedItem> _learned = [];
   int _misses = 0;
   int _hits = 0;
   bool _solved = false;
@@ -132,6 +135,10 @@ class _StateConveyorPageState extends State<StateConveyorPage> {
         _solved = true;
         _hits++;
         _played.add(s.id);
+        _results.add(_misses == 0);
+        _learned.add(
+          SettlementLearnedItem(title: s.material, explanation: s.explain),
+        );
       });
       widget.onDone?.call(
         TemplateResult(
@@ -189,6 +196,8 @@ class _StateConveyorPageState extends State<StateConveyorPage> {
     final d = _data!;
     setState(() {
       _played.clear();
+      _results.clear();
+      _learned.clear();
       _hits = 0;
       _finished = false;
       _enter(d.scenes.first);
@@ -232,10 +241,12 @@ class _StateConveyorPageState extends State<StateConveyorPage> {
                   key: const Key('state-finished'),
                 ),
                 const SizedBox(height: 12),
-                LxButton.primary(
-                  key: const Key('state-again'),
-                  label: d.text('again'),
-                  onPressed: _again,
+                PhysicsSettlement(
+                  key: const Key('state-settlement'),
+                  results: _results,
+                  learned: _learned,
+                  onReplay: _again,
+                  onBackToLesson: () => Navigator.of(context).maybePop(),
                 ),
               ],
             )
