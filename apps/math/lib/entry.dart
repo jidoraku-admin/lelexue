@@ -824,8 +824,9 @@ class _MathEntryState extends State<MathEntry> {
                 thumb: _unitThumb(u),
                 thumbFallback: MathCatalogRegistry.current.subjectArt,
                 locked: !_unlocks.isUnlocked(u.unitNo, _ledger.level),
+                // 已开放的单元和第 1 单元一样带「（N 个知识点，M 题）」；未开放的写升级条件。
                 title: _unlocks.isUnlocked(u.unitNo, _ledger.level)
-                    ? '${mathUnitLabel(u.unitNo)} ${u.title}'
+                    ? u.entryText
                     : '${mathUnitLabel(u.unitNo)} ${u.title}（升到 ${_unlocks.levelFor(u.unitNo)} 级开放）',
                 onTap: () => _openIsland(u),
               ),

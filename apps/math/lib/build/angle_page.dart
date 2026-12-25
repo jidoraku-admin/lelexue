@@ -122,14 +122,18 @@ DragBuildConfig angleConfigFor(
     onAnswer: onAnswer,
     onResult: onResult,
     id: item.id,
-    layout: BuildLayout.grid,
+    // 自由布局：共通网格槽固定 64 宽，「半直角卡」会折成「半直角/卡」；这里槽宽 96。
+    // 每行最多 3 格（3×96+间距 ≈ 312），窄屏（390）不溢出。
+    layout: BuildLayout.free,
     slots: [
       for (var i = 0; i < slotCount; i++)
         DragSlot(
           id: 's$i',
           acceptsKind: const {angleRightKind, angleHalfKind},
-          row: i ~/ 3, // 每行最多 3 格，窄屏（390）不溢出
-          col: i % 3,
+          x: (i % 3) * 104.0,
+          y: (i ~/ 3) * 64.0,
+          w: 96,
+          h: 56,
         ),
     ],
     parts: [
