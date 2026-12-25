@@ -733,6 +733,12 @@ class _LessonListPageState extends State<LessonListPage> {
     return b == null ? const [] : [b, const SizedBox(height: 8)];
   }
 
+  /// 灰按钮写明原因（EN-T-500）：教材没有这个情景的写教材原因，其他写「数据待补」。
+  String _unavailableReason(String gameId) => switch (gameId) {
+    'shop_stall' => '教材无此情景',
+    _ => '敬请期待',
+  };
+
   /// 动手玩（EN-T-386）：本课「练」里的游戏玩法，数据来自 lesson_play.json。
   List<Widget> _playRow(_Loaded d, Lesson lesson) {
     final games = [
@@ -750,7 +756,7 @@ class _LessonListPageState extends State<LessonListPage> {
               'english',
               key: ValueKey<String>('play-${lesson.number}-${g.key}'),
               label: d.unavailable.contains(g.key)
-                  ? '${g.value.title} · 敬请期待'
+                  ? '${g.value.title} · ${_unavailableReason(g.key)}'
                   : '玩 · ${g.value.title}',
               expand: false,
               onPressed: d.unavailable.contains(g.key)
