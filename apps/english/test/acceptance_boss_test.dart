@@ -76,5 +76,13 @@ void main() {
     }
     expect(steps, greaterThan(0));
     expect(find.text('通过验收！'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('acceptance-mascot')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey<String>('acceptance-stars')),
+      findsOneWidget,
+    );
   });
 }
