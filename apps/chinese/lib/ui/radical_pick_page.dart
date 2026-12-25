@@ -5,6 +5,7 @@
 // 选对则进入下一题；选错提示后可立即重选。全部答完后显示完成与重玩。
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/game_kit/game_kit.dart' show GameItem;
 import 'package:shared/widgets/widgets.dart'
     show
         ChoiceState,
@@ -54,6 +55,9 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
   /// CH-66-b A2：刚答错的题，翻出讲解卡；点「继续」后本组队尾再出一次。
   RadicalQuestion? _explain;
 
+  /// 刚点错的那个字（讲解卡说明它错在哪）。
+  GameItem? _pickedWrong;
+
   /// 本局出过错的题（共通结算页星级按首次就选对的题数算）。
   final Set<String> _missed = {};
 
@@ -73,6 +77,9 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
           _streak.miss();
           _wrongNow = true;
           _explain = asked;
+          _pickedWrong = (asked != null && index < asked.options.length)
+              ? asked.options[index]
+              : null;
           if (asked != null) _missed.add(asked.answer.id);
           _feedback = '再看看，这个字不对';
       }
@@ -153,8 +160,8 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
             LxCard(
               key: const ValueKey('explain-card'),
               child: Text(
-                '${_explain!.sound ? '读「${_explain!.radical}」' : '偏旁「${_explain!.radical}」'}的字是「${_explain!.answer.prompt}」。'
-                '这一题本组末尾再来一次。',
+                _explainText(_explain!, _pickedWrong),
+                key: const ValueKey('explain-text'),
                 style: const TextStyle(fontSize: 20, color: LxColors.text),
               ),
             )
@@ -167,6 +174,15 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
                 style: const TextStyle(fontSize: 48, color: LxColors.text),
               ),
             ),
+            if (q.clue != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                '提示：${q.clue}',
+                key: const ValueKey('rp-clue'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: LxColors.textSecondary),
+              ),
+            ],
             const SizedBox(height: 16),
             for (var i = 0; i < q.options.length; i++) ...[
               ChoiceTile(
@@ -223,4 +239,20 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
       ),
     );
   }
+}
+
+/// 答错讲解：字音题说明点的字读什么，偏旁题说明点的字偏旁是什么，并给出正确字和提示。
+String _explainText(RadicalQuestion q, GameItem? picked) {
+  final answer = q.answer.prompt;
+  final why = picked == null
+      ? ''
+      : q.sound
+      ? '你点的「${picked.prompt}」读${picked.hint?.isNotEmpty == true ? '「${picked.hint}」' : '别的音'}，'
+            '不读「${q.radical}」。'
+      : '你点的「${picked.prompt}」偏旁是「${picked.hint ?? ''}」，不是「${q.radical}」。';
+  final right = q.sound
+      ? '读「${q.radical}」的字是「$answer」。'
+      : '偏旁「${q.radical}」的字是「$answer」。';
+  final clue = q.clue == null ? '' : '${q.clue}。';
+  return '$why$right$clue这一题本组末尾再来一次。';
 }
