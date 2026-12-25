@@ -5,14 +5,47 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/ui/explain_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/explain/explain_all.dart';
+import 'package:shared/story_film/story_film.dart';
+
+class _FakeBackend implements StoryFilmBackend {
+  final _ls = <void Function()>[];
+  Uri? opened;
+  bool playing = false;
+  @override
+  Future<void> open(Uri uri) async => opened = uri;
+  @override
+  Future<void> play() async {
+    playing = true;
+    for (final l in List.of(_ls)) {
+      l();
+    }
+  }
+
+  @override
+  Future<void> pause() async => playing = false;
+  @override
+  Future<void> seekTo(Duration position) async {}
+  @override
+  Duration get position => Duration.zero;
+  @override
+  Duration get duration => const Duration(seconds: 40);
+  @override
+  bool get isPlaying => playing;
+  @override
+  bool get isFinished => false;
+  @override
+  void addListener(void Function() l) => _ls.add(l);
+  @override
+  void removeListener(void Function() l) => _ls.remove(l);
+  @override
+  Future<void> dispose() async {}
+}
 
 // EN-T-412：成片清单（docs/data/english-film-manifest.json）数据测试与待片兜底组件测试。
 void main() {
-  final m =
-      jsonDecode(
-            File('../../docs/data/english-film-manifest.json').readAsStringSync(),
-          )
-          as Map<String, dynamic>;
+  final m = jsonDecode(
+    File('../../docs/data/english-film-manifest.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final lessons = (m['lessons'] as List).cast<Map<String, dynamic>>();
   final units = (m['storyFilms'] as List).cast<Map<String, dynamic>>();
   final explain = jsonDecode(
@@ -132,6 +165,48 @@ void main() {
       await t.pumpWidget(MaterialApp(home: ExplainPage(lesson: lesson)));
       await t.pumpAndSettle();
       expect(find.byKey(const Key('explainTextFallback')), findsOneWidget);
+    });
+  }
+
+  // 已定稿课：清单填了版本就出播放入口（点击才播），不出文字兜底；换版本只改清单数据。
+  for (final key in [('Unit 2', 1), ('Unit 4', 2), ('Unit 5', 3)]) {
+    testWidgets('${key.$1} 第 ${key.$2} 课已定稿：出播放入口，点击才播放', (t) async {
+      StoryFilmConfig.baseUrl = 'https://cdn.test/';
+      addTearDown(() => StoryFilmConfig.baseUrl = '');
+      final id = explainLessonId(key.$1, key.$2)!;
+      final base = (await t.runAsync(() => loadExplainLesson(key.$1, key.$2)))!;
+      final lesson = applyFilmManifest(base, {
+        'updated': '2026-12-25',
+        'lessons': [
+          {
+            'lessonId': id,
+            'explain': {
+              'status': '已定稿',
+              'workId': 'w-$id',
+              'version': 2,
+              'fileName': '${id}_v2.mp4',
+              'subtitleFile': '${id}_v2.vtt',
+            },
+          },
+        ],
+      });
+      final backend = _FakeBackend();
+      t.view.physicalSize = const Size(390, 844);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(
+        MaterialApp(
+          home: ExplainPage(lesson: lesson, backendFactory: () => backend),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('explainTextFallback')), findsNothing);
+      expect(backend.opened.toString(), endsWith('${id}_v2.mp4'));
+      expect(backend.playing, isFalse, reason: '不自动播放');
+      await t.tap(find.text('播放'));
+      await t.pumpAndSettle();
+      expect(backend.playing, isTrue);
+      expect(find.text('暂停'), findsOneWidget);
     });
   }
 }

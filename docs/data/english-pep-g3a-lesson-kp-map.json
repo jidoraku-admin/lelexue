@@ -28,17 +28,15 @@
        "study": {
         "Hello": [
          "u1-a",
+         "u1-b",
          "u1-c",
-         "u1-d",
-         "u1-e",
          "cards",
          "explain:u1-a"
         ],
         "Hi": [
          "u1-a",
          "u1-b",
-         "u1-d",
-         "u1-e",
+         "u1-c",
          "cards",
          "explain:u1-a"
         ]
@@ -70,12 +68,11 @@
         "I'm": [
          "u1-a",
          "u1-b",
-         "u1-e",
          "cards",
          "explain:u1-a"
         ],
         "My name is": [
-         "u1-e"
+         "u1-b"
         ]
        },
        "practice": {
@@ -103,7 +100,6 @@
         "Nice to meet you": [
          "u1-a",
          "u1-b",
-         "u1-e",
          "cards",
          "explain:u1-b"
         ]
@@ -131,24 +127,24 @@
        ],
        "study": {
         "ear": [
-         "u1-d",
+         "u1-a",
          "cards"
         ],
         "eye": [
-         "u1-d",
+         "u1-a",
          "cards"
         ],
         "mouth": [
-         "u1-d",
+         "u1-a",
          "cards"
         ],
         "hand": [
-         "u1-d",
+         "u1-a",
          "cards"
         ],
         "arm": [
-         "u1-d",
-         "u1-e",
+         "u1-a",
+         "u1-c",
          "cards"
         ]
        },
@@ -190,16 +186,15 @@
        ],
        "study": {
         "Listen!": [
-         "u1-d"
+         "u1-a"
         ],
         "Smile!": [
-         "u1-d"
+         "u1-a"
         ],
         "Bye": [
          "u1-a",
          "u1-b",
-         "u1-d",
-         "u1-e",
+         "u1-c",
          "cards",
          "explain:u1-a"
         ]
@@ -235,16 +230,16 @@
        ],
        "study": {
         "Look into my eyes": [
-         "u1-d"
+         "u1-a"
         ],
         "Point to your ear": [
-         "u1-d"
+         "u1-a"
         ],
         "Point to your mouth": [
-         "u1-d"
+         "u1-a"
         ],
         "Wave your arm": [
-         "u1-d"
+         "u1-a"
         ]
        },
        "practice": {
@@ -310,6 +305,7 @@
          "cards"
         ],
         "We can share": [
+         "u1-b",
          "u1-c",
          "cards"
         ],
@@ -322,17 +318,17 @@
         "Oh no": [
          "english.g3.pep.u01.ch015",
          "english.g3.pep.u01.cd001",
-         "english.g3.pep.u01.cd005"
+         "english.g3.pep.u01.cd004"
         ],
         "It's OK": [
          "english.g3.pep.u01.ch015",
-         "english.g3.pep.u01.cd005",
-         "english.g3.pep.u01.jp005"
+         "english.g3.pep.u01.cd004",
+         "english.g3.pep.u01.cd005"
         ],
         "We can share": [
          "english.g3.pep.u01.ch016",
-         "english.g3.pep.u01.cd005",
-         "english.g3.pep.u01.jp005"
+         "english.g3.pep.u01.cd004",
+         "english.g3.pep.u01.cd005"
         ],
         "Thank": [
          "english.g3.pep.u01.ch022",
@@ -354,28 +350,25 @@
        ],
        "study": {
         "smile": [
+         "u1-a",
          "u1-c",
-         "u1-d",
-         "u1-e",
          "cards",
          "explain:u1-c"
         ],
         "listen": [
+         "u1-a",
          "u1-c",
-         "u1-d",
-         "u1-e",
          "cards",
          "explain:u1-c"
         ],
         "help": [
          "u1-c",
-         "u1-e",
          "cards",
          "explain:u1-c"
         ],
         "share": [
+         "u1-b",
          "u1-c",
-         "u1-e",
          "cards",
          "explain:u1-c"
         ]
@@ -416,15 +409,17 @@
        ],
        "study": {
         "say": [
+         "u1-b",
          "u1-c",
          "cards"
         ],
         "friend": [
+         "u1-b",
          "u1-c",
-         "u1-e",
          "cards"
         ],
         "good": [
+         "u1-b",
          "u1-c",
          "cards"
         ]
@@ -465,10 +460,10 @@
        ],
        "study": {
         "思维导图": [
-         "u1-e"
+         "u1-c"
         ],
         "Self-check": [
-         "u1-e"
+         "u1-c"
         ]
        },
        "practice": {
@@ -626,6 +621,7 @@
          "cards"
         ],
         "me": [
+         "u2-a",
          "cards"
         ]
        },
@@ -664,7 +660,8 @@
          "english.g3.pep.u02.tr001"
         ],
         "father": [
-         "english.g3.pep.u02.ch004"
+         "english.g3.pep.u02.ch004",
+         "english.g3.pep.u02.lc011"
         ],
         "grandfather": [
          "english.g3.pep.u02.ch021",
@@ -697,9 +694,6 @@
         "How do you do": [
          "english.g3.pep.u02.ch014",
          "english.g3.pep.u02.ch019"
-        ],
-        "How are you": [
-         "english.g3.pep.u02.ch013"
         ]
        },
        "status": "covered"
@@ -901,6 +895,7 @@
          "cards"
         ],
         "family": [
+         "u2-a",
          "u2-c",
          "u2-d",
          "cards"
@@ -1402,7 +1397,8 @@
         ],
         "Miss White": [
          "english.g3.pep.u03.ch033",
-         "english.g3.pep.u03.ch034"
+         "english.g3.pep.u03.ch034",
+         "english.g3.pep.u03.jp007"
         ]
        },
        "status": "covered"
@@ -1600,7 +1596,6 @@
          "u4-a",
          "u4-b",
          "u4-c",
-         "u4-d",
          "cards",
          "explain:u4-a",
          "explain:u4-c"
@@ -1665,6 +1660,7 @@
         "apple": [
          "u4-a",
          "u4-c",
+         "u4-d",
          "cards",
          "explain:u4-c"
         ],
@@ -1772,7 +1768,6 @@
         "We can water": [
          "u4-b",
          "u4-c",
-         "u4-d",
          "cards",
          "explain:u4-b",
          "explain:u4-c"
@@ -1865,14 +1860,12 @@
         "flower": [
          "u4-b",
          "u4-c",
-         "u4-d",
          "cards",
          "explain:u4-b",
          "explain:u4-c"
         ],
         "grass": [
          "u4-b",
-         "u4-d",
          "cards"
         ],
         "garden": [
@@ -1884,7 +1877,6 @@
         "plant": [
          "u4-b",
          "u4-c",
-         "u4-d",
          "cards",
          "explain:u4-b",
          "explain:u4-c"
@@ -1902,6 +1894,7 @@
         "them": [
          "u4-b",
          "u4-c",
+         "u4-d",
          "cards"
         ]
        },
@@ -1917,17 +1910,16 @@
          "english.g3.pep.u04.ch012"
         ],
         "tree": [
-         "english.g3.pep.u04.ch018",
          "english.g3.pep.u04.ch032",
-         "english.g3.pep.u04.ch033"
+         "english.g3.pep.u04.ch033",
+         "english.g3.pep.u04.ch035"
         ],
         "flower": [
          "english.g3.pep.u04.ch008",
          "english.g3.pep.u04.ch014",
-         "english.g3.pep.u04.ch018"
+         "english.g3.pep.u04.ch022"
         ],
         "grass": [
-         "english.g3.pep.u04.ch018",
          "english.g3.pep.u04.tr003"
         ],
         "garden": [
@@ -1968,7 +1960,6 @@
         "Plants need": [
          "u4-b",
          "u4-c",
-         "u4-d",
          "cards",
          "explain:u4-b",
          "explain:u4-c"
@@ -1978,7 +1969,7 @@
         "Plants need": [
          "english.g3.pep.u04.ch008",
          "english.g3.pep.u04.ch009",
-         "english.g3.pep.u04.ch021"
+         "english.g3.pep.u04.ch022"
         ]
        },
        "status": "covered"
@@ -2105,6 +2096,7 @@
         ],
         "It's green": [
          "u5-a",
+         "u5-c",
          "cards"
         ],
         "It's orange": [
@@ -2118,6 +2110,7 @@
          "english.g3.pep.u05.ch005"
         ],
         "It's green": [
+         "english.g3.pep.u05.ch013",
          "english.g3.pep.u05.ch035"
         ],
         "It's orange": [
@@ -2171,6 +2164,7 @@
         "green": [
          "u5-a",
          "u5-b",
+         "u5-c",
          "cards",
          "explain:u5-a",
          "explain:u5-b"
@@ -2218,9 +2212,9 @@
        },
        "practice": {
         "green": [
+         "english.g3.pep.u05.ch013",
          "english.g3.pep.u05.ch024",
-         "english.g3.pep.u05.ch026",
-         "english.g3.pep.u05.ch027"
+         "english.g3.pep.u05.ch026"
         ],
         "blue": [
          "english.g3.pep.u05.ch003",
@@ -2306,7 +2300,8 @@
        "practice": {
         "What colours do you like": [
          "english.g3.pep.u05.ch030",
-         "english.g3.pep.u05.ch031"
+         "english.g3.pep.u05.ch031",
+         "english.g3.pep.u05.lc011"
         ],
         "I like red and pink": [
          "english.g3.pep.u05.ch031"
