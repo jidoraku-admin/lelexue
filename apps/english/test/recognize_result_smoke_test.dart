@@ -1,3 +1,4 @@
+import 'package:shared/widgets/settlement_panel.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/ui/recognize_game_page.dart';
@@ -41,7 +42,7 @@ void main() {
         expect(tester.takeException(), isNull, reason: '$width');
       }
       expect(done, findsOneWidget, reason: '$width 没有到结算页');
-      expect(find.textContaining('答对'), findsOneWidget, reason: '$width');
+      expect(find.byType(SettlementPanel), findsOneWidget, reason: '$width');
     }
   });
 }

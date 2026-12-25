@@ -6,6 +6,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../domain/choose_question.dart';
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
 import '../domain/recognize_round.dart';
+import 'english_settlement.dart';
 import 'word_icon.dart';
 
 /// 1★ 认词·看图选词界面（WBS 8.2，英语-25）：把 [RecognizeRound] 的回合规则接到界面。
@@ -35,7 +36,7 @@ class RecognizePage extends StatefulWidget {
 }
 
 class _RecognizePageState extends State<RecognizePage> {
-  late final RecognizeRound _round = RecognizeRound(widget.questions);
+  late RecognizeRound _round = RecognizeRound(widget.questions);
   Timer? _timer;
   bool _locked = false;
   int? _reveal;
@@ -106,13 +107,23 @@ class _RecognizePageState extends State<RecognizePage> {
       return const Center(child: Text('暂无看图选词题'));
     }
     if (_round.finished && !_locked) {
-      return Center(
+      // 统一结算页：每题只答一次，答对数即首次正确数。
+      return EnglishSettlement(
         key: const Key('rec-done'),
-        child: Text(
-          _round.passed
-              ? '过关！答对 ${_round.correctCount} / ${_round.questions.length}'
-              : '再来一次：答对 ${_round.correctCount} / ${_round.questions.length}',
-        ),
+        firstTryCorrect: _round.correctCount,
+        total: _round.questions.length,
+        learned: [
+          for (final q in _round.questions)
+            SettlementLearnedItem(
+              title: q.options[q.answerIndex],
+              explanation: q.explanation.isEmpty
+                  ? '${q.options[q.answerIndex]}：${q.stem}'
+                  : q.explanation,
+            ),
+        ],
+        onReplay: () =>
+            setState(() => _round = RecognizeRound(widget.questions)),
+        onBack: () => Navigator.of(context).maybePop(),
       );
     }
     // 作答后 _round 已推进，展示刚答的那一题直到提示结束。
