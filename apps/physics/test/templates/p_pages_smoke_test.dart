@@ -1,3 +1,4 @@
+import '../support/p2_measure.dart';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -87,10 +88,7 @@ void main() {
       );
       final total = p2SpeedQuestions.length;
       for (var i = 0; i < total; i++) {
-        await t.ensureVisible(find.byKey(const Key('p2-measure-dist')));
-        await t.tap(find.byKey(const Key('p2-measure-dist')));
-        await t.ensureVisible(find.byKey(const Key('p2-measure-time')));
-        await t.tap(find.byKey(const Key('p2-measure-time')));
+        await measureP2(t);
         await t.pump();
         await t.enterText(
           find.byKey(const Key('p2-answer')),

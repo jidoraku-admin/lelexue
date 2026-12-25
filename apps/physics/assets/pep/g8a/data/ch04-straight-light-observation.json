@@ -3,7 +3,7 @@
   "ui": {
     "loadFailed": "关卡数据读取失败，请稍后再试。",
     "settleTitle": "结算",
-    "resultTemplate": "答对 {correct} / {total} 题，获得 {stars}★",
+    "resultTemplate": "答对 {correct} / {total} 题",
     "next": "下一题",
     "finish": "结算",
     "figureBaffle": "挡板", "figureScreen": "光屏", "figureLamp": "光源", "observeSuffix": "（观测）",
