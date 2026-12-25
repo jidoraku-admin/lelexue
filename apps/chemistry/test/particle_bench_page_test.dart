@@ -45,9 +45,8 @@ void main() {
     await _plus(t, 'h2', 1);
     await _plus(t, 'h2o', 1);
     await _check(t);
-    expect(find.byKey(const Key('particle-done')), findsOneWidget);
-    expect(find.byType(RestHintBar), findsOneWidget);
-    expect(find.text('仅作教材实验示意，不在家操作'), findsOneWidget);
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.byType(SettlementPanel), findsOneWidget);
   });
 
   testWidgets('减到 0 为止，不出现负数', (t) async {
@@ -63,7 +62,8 @@ void main() {
     await _plus(t, 'c', 1);
     await _plus(t, 'o', 2);
     await _check(t);
-    expect(find.byKey(const Key('particle-done')), findsOneWidget);
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.byType(SettlementPanel), findsOneWidget);
   });
 
   testWidgets('不累：无倒计时、无排名', (t) async {
