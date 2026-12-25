@@ -80,8 +80,7 @@ void main() {
     await tester.tap(find.text('检查'));
     await tester.pump();
     expect(find.textContaining('还有槽位不对'), findsOneWidget);
-    await tester.tap(find.text('我知道了'));
-    await tester.pump();
+    expect(find.text('我知道了'), findsNothing); // C-IN-88：失败是提示条，不是要关的卡
     await _put(tester, 'sl1', 'p1');
     await tester.ensureVisible(find.text('检查'));
     await tester.tap(find.text('检查'));
@@ -91,5 +90,6 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     expect(find.textContaining('别灰心'), findsNothing);
+    expect(find.text('做得不错！'), findsOneWidget); // 失败一次后成功 2 星
   });
 }
