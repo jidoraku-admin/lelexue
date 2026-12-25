@@ -52,4 +52,36 @@ void main() {
     expect(u1, contains('Nice to meet you, too.'));
     expect(u1, contains('I am Wu Binbin'));
   });
+
+  test('EN-T-457：第二批确认错（E2/S3、E5、E6、E16、E17、T5、T6）', () {
+    String all(String f) => jsonEncode(_load(f));
+    final cd1 = all('${b}unit1_complete_dialogue.json');
+    expect(cd1, isNot(contains('needs help')));
+    expect(all('${b}unit1_judge_passage.json'), isNot(contains('I need help')));
+    expect(
+      all('assets/data/pep/cards/unit1.json'),
+      isNot(contains('I need help')),
+    );
+    expect(all('${b}unit2_choose.json'), contains('同学旁边站着一个男孩'));
+    expect(
+      all('${b}unit2_complete_dialogue.json'),
+      contains("No, it's my sister."),
+    );
+    final ruin = all('assets/data/pep/ruin_puzzle.json');
+    expect(ruin, contains('我也很高兴认识你'));
+    expect(ruin, isNot(contains('她是我的表姐')));
+    final u3 = all('${b}unit3_choose.json');
+    expect(u3, isNot(contains("It's the elephant.")));
+    for (final f in [
+      'unit3_choose',
+      'unit3_judge_passage',
+      'unit3_transform',
+    ]) {
+      expect(all('$b$f.json'), isNot(contains('单脚跳')));
+    }
+    expect(all('${b}unit3_judge_passage.json'), isNot(contains('Teacher:')));
+    expect(all('assets/learn/pep/unit3.json'), isNot(contains('单脚跳')));
+    final letters = _load('assets/learn/pep/letters.json');
+    expect(jsonEncode(letters['pages'][0]), contains('"Bob"'));
+  });
 }
