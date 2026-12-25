@@ -8,6 +8,7 @@ import 'physics_settlement.dart';
 
 import 'core/catalog.dart';
 
+import 'ch04_straight_light_figure.dart';
 import 'ch04_straight_light_observation.dart';
 
 class Ch04StraightLightObservationPage extends StatefulWidget {
@@ -54,6 +55,13 @@ class _Ch04StraightLightObservationPageState
         physics: widget.embedded ? const NeverScrollableScrollPhysics() : null,
         children: [
           Text(_t('promptTemplate').replaceAll('{name}', s.name)),
+          const SizedBox(height: 8),
+          // 光路图：随中间挡板孔位实时重画（PH-IN-111）。
+          StraightLightFigure(
+            holes: [s.holes[0], level ?? s.holes[1], s.holes[2]],
+            ui: widget.ui,
+          ),
+          const SizedBox(height: 8),
           Wrap(
             spacing: 8,
             children: [
