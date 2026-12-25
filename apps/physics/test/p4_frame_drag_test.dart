@@ -46,6 +46,16 @@ void main() {
     expectSettlementShown();
   });
 
+  testWidgets('PH-IN-85④：画面不含 emoji，改用名称首字标记', (tester) async {
+    await _open(tester);
+    final emoji = RegExp(r'[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]', unicode: true);
+    final texts = tester.widgetList<Text>(find.byType(Text));
+    for (final t in texts) {
+      expect(emoji.hasMatch(t.data ?? ''), isFalse, reason: '${t.data}');
+    }
+    expect(find.byKey(const Key('p4d-subject-badge')), findsOneWidget);
+  });
+
   testWidgets('拖小旗到物体上同样生效', (tester) async {
     await _open(tester);
     await tester.drag(

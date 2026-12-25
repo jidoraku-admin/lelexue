@@ -115,6 +115,7 @@ class _WordDragPageState extends State<WordDragPage> {
                   explanation: w.zh.isEmpty ? w.word : '${w.word}：${w.zh}',
                 ),
             ],
+            replayLabel: '下一步',
             onReplay: () => setState(() => _start(_unit!)),
             onBack: close,
           );
@@ -131,56 +132,68 @@ class _WordDragPageState extends State<WordDragPage> {
           total: r.total,
           onClose: close,
           report: englishReportButton(gameId: 'word_drag'),
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Center(
-                child: AnimatedScale(
-                  key: const ValueKey('word-drag-icon'),
-                  scale: 0.4 + 0.6 * grown,
-                  duration: const Duration(milliseconds: 300),
-                  child: wordDragHasPicture(item.iconId)
-                      ? wordPicture(item.iconId, size: 96)
-                      : const Icon(Icons.volume_up, size: 96),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                item.zh,
-                textAlign: TextAlign.center,
-                style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 20),
-              ),
-              TextButton.icon(
-                key: const ValueKey('word-drag-listen'),
-                onPressed: () => _speech.speak(item.audioId),
-                icon: const Icon(Icons.volume_up),
-                label: const Text('再听一遍'),
-              ),
-              EnDragScope(
-                child: DragBuildView(
-                  key: ValueKey('word-drag-${r.index}-${r.engine.hashCode}'),
-                  engine: r.engine,
-                  submitLabel: '检查',
-                  undoLabel: '撤回',
-                  clearLabel: '清空',
-                  onSubmitted: _afterSubmit,
-                ),
-              ),
-              if (_message != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(_message!, textAlign: TextAlign.center),
-                ),
-              if (r.wordDone)
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: LxButton.primary(
-                    key: const ValueKey('word-drag-next'),
-                    label: r.isFinished ? '看结果' : '下一个',
-                    onPressed: _next,
+          body: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Center(
+                  child: AnimatedScale(
+                    key: const ValueKey('word-drag-icon'),
+                    scale: 0.4 + 0.6 * grown,
+                    duration: const Duration(milliseconds: 300),
+                    child: wordDragHasPicture(item.iconId)
+                        ? wordPicture(item.iconId, size: 96)
+                        : const Icon(Icons.volume_up, size: 96),
                   ),
                 ),
-            ],
+                const SizedBox(height: 8),
+                Text(
+                  item.zh,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 20),
+                ),
+                TextButton.icon(
+                  key: const ValueKey('word-drag-listen'),
+                  onPressed: () => _speech.speak(item.audioId),
+                  icon: const Icon(Icons.volume_up),
+                  label: const Text('再听一遍'),
+                ),
+                // 固定高度、内容贴底：块多块少、出现提示或「搭建完成」，检查钮都在同一位置。
+                SizedBox(
+                  key: const ValueKey('word-drag-build-area'),
+                  height: 340,
+                  child: SingleChildScrollView(
+                    reverse: true,
+                    child: EnDragScope(
+                      child: DragBuildView(
+                        key: ValueKey(
+                          'word-drag-${r.index}-${r.engine.hashCode}',
+                        ),
+                        engine: r.engine,
+                        submitLabel: '检查',
+                        undoLabel: '撤回',
+                        clearLabel: '清空',
+                        onSubmitted: _afterSubmit,
+                      ),
+                    ),
+                  ),
+                ),
+                if (_message != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(_message!, textAlign: TextAlign.center),
+                  ),
+                if (r.wordDone)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: LxButton.primary(
+                      key: const ValueKey('word-drag-next'),
+                      label: r.isFinished ? '看结果' : '下一个',
+                      onPressed: _next,
+                    ),
+                  ),
+              ],
+            ),
           ),
         );
       },
