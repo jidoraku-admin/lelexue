@@ -48,6 +48,9 @@ class Ch02BossAttempt {
   final List<Ch02BossQuestion> questions;
   final List<bool> _results = [];
 
+  /// 每题作答是否答对（统一结算页用）。
+  List<bool> get results => List.unmodifiable(_results);
+
   int get answered => _results.length;
 
   int get damage => _results.where((r) => r).length;

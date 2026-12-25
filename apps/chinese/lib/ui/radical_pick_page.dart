@@ -13,6 +13,7 @@ import 'package:shared/widgets/widgets.dart'
         LessonScaffold,
         LxCard,
         LxColors,
+        SettlementLearnedItem,
         SettlementPanel;
 
 import '../domain/streak.dart';
@@ -195,6 +196,22 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
                   _session.total,
                 ),
                 total: _session.total,
+                learned: [
+                  for (final q in widget.config.questions)
+                    SettlementLearnedItem(
+                      title: q.sound
+                          ? '读「${q.radical}」的字是「${q.answer.prompt}」'
+                          : '偏旁「${q.radical}」配「${q.answer.prompt}」',
+                      explanation: q.answer.hint?.isNotEmpty == true
+                          ? q.answer.hint!
+                          : (q.sound
+                                ? '「${q.answer.prompt}」读作「${q.radical}」。'
+                                : '「${q.answer.prompt}」是带「${q.radical}」偏旁的字。'),
+                    ),
+                ],
+                onNext:
+                    widget.onExit ??
+                    () => Navigator.maybeOf(context)?.maybePop(),
                 onReplay: _restart,
                 onBackToLesson:
                     widget.onExit ??

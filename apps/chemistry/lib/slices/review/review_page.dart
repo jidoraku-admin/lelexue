@@ -23,8 +23,7 @@ class ReviewPage extends StatefulWidget {
 class _ReviewPageState extends State<ReviewPage> {
   int? _selected;
   bool _passed = false;
-  bool _done = false;
-  bool _firstCorrect = false;
+  bool _settled = false;
 
   void _choose(int option) {
     if (_selected != null) return;
@@ -37,7 +36,6 @@ class _ReviewPageState extends State<ReviewPage> {
     );
     setState(() {
       _selected = option;
-      _firstCorrect = correct;
       _passed = widget.scoring.isReviewPassed(q.knowledgePointId);
     });
   }
@@ -47,25 +45,19 @@ class _ReviewPageState extends State<ReviewPage> {
     final q = widget.question;
     final selected = _selected;
     final answered = selected != null;
-    if (_done) {
+    if (_settled && answered) {
       return LessonScaffold(
         subject: 'chemistry',
         title: '复查（3★）',
         report: ChemReportButton(targetId: '复查（3★）'),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: ChemSettlement(
-            firstTryCorrect: _firstCorrect ? 1 : 0,
-            total: 1,
-            learned: [
-              SettlementLearnedItem(
-                title: q.prompt,
-                explanation: q.explanation,
-              ),
-            ],
-          ),
+        body: ChemSettlement(
+          firstTryCorrect: selected == q.answerIndex ? 1 : 0,
+          total: 1,
+          learned: [
+            SettlementLearnedItem(title: '这道复查题', explanation: q.explanation),
+          ],
         ),
       );
     }
@@ -141,8 +133,9 @@ class _ReviewPageState extends State<ReviewPage> {
               ],
               const SizedBox(height: 16),
               LxButton.primary(
-                label: '完成',
-                onPressed: () => setState(() => _done = true),
+                key: const Key('review-to-settlement'),
+                label: '看结算',
+                onPressed: () => setState(() => _settled = true),
               ),
             ],
           ],

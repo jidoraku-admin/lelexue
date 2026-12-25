@@ -156,6 +156,7 @@ class _WordChainPageState extends State<WordChainPage> {
           _missedRounds.clear();
           _goto(0);
         },
+        onNext: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
         onBackToLesson:
             widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
       ),

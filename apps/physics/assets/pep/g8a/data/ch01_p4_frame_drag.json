@@ -12,6 +12,7 @@
     "feedbackCorrect": "达成任务。灯灯：「运动还是静止，要看选的参照物。」",
     "feedbackWrong": "灯灯：「再看看画面：参照物不同，结论就不同。这次没达成任务，下一题继续。」",
     "next": "下一题",
+    "finish": "完成",
     "summary": "本关结束：达成 {correct} / {total}",
     "passed": "已通关。",
     "failed": "未通关：需正确率 ≥80% 且不少于 5 题。",

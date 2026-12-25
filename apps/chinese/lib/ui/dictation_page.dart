@@ -106,6 +106,7 @@ class _DictationPageState extends State<DictationPage> {
       total: total,
       learned: [for (final ch in _chars) _learned(ch)],
       onReplay: _restart,
+      onNext: widget.onExit,
       onBackToLesson: widget.onExit,
     );
   }

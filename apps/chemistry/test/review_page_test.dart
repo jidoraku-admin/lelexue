@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/question.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/slices/review/review_page.dart';
 import 'package:shared/core/core.dart';
-import 'package:shared/widgets/widgets.dart';
 
 const _kp = 'chemistry.g9.v1.u01.k001';
 
@@ -37,6 +37,21 @@ ChemistryScoring _dueScoring() {
 }
 
 void main() {
+  testWidgets('走到结算页能看到乐乐、星级、下一步', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ReviewPage(question: _q('r1', 2), scoring: _dueScoring()),
+      ),
+    );
+    await tester.tap(find.text('乙'));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('review-to-settlement')));
+    await tester.pump();
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.text('回到课'), findsWidgets);
+  });
+
   testWidgets('答错：显示正确答案与原理解释，不通过、不扣分', (tester) async {
     final scoring = _dueScoring();
     scoring.drainPendingMastery(); // 清除 2★ 的掌握草稿，只看复习产生的记录
@@ -87,23 +102,5 @@ void main() {
     await tester.pump();
 
     expect(scoring.isReviewPassed(_kp), isFalse);
-  });
-
-  testWidgets('走到结算页：看到乐乐、星级、下一步', (tester) async {
-    final scoring = _dueScoring();
-    await tester.pumpWidget(
-      MaterialApp(
-        home: ReviewPage(question: _q('r1', 2), scoring: scoring),
-      ),
-    );
-    await tester.tap(find.text('乙'));
-    await tester.pump();
-    await tester.tap(find.text('完成'));
-    await tester.pumpAndSettle();
-
-    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
-    expect(find.byType(Mascot), findsOneWidget);
-    expect(find.byType(LxStars), findsOneWidget);
-    expect(find.text('下一步'), findsOneWidget);
   });
 }

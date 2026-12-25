@@ -78,17 +78,30 @@ Widget _settlement({
               firstTryCorrect: firstTryCorrect ?? tracker.totalCorrect,
               total: total ?? tracker.totalAttempts,
               learned: learned,
-              onNext: onNext,
-              nextLabel: nextLabel,
               onReplay: onReplay,
               onBackToLesson: onBack,
             ),
           ),
-          const Padding(
-            padding: EdgeInsets.fromLTRB(24, 0, 24, 16),
-            child: Text(
-              '视视：站起来动一动，让眼睛休息一下吧。进度已经记好了，想继续随时回来。',
-              textAlign: TextAlign.center,
+          // MA-108：休息提示放在「下一步」上方，「下一步」固定在底部，不随内容滚走、不被遮。
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  '视视：站起来动一动，让眼睛休息一下吧。进度已经记好了，想继续随时回来。',
+                  key: Key('math-rest-tip'),
+                  textAlign: TextAlign.center,
+                ),
+                if (onNext != null) ...[
+                  const SizedBox(height: 12),
+                  LxButton.primary(
+                    key: const Key('math-settlement-next'),
+                    label: nextLabel,
+                    onPressed: onNext,
+                  ),
+                ],
+              ],
             ),
           ),
         ],

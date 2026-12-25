@@ -13,6 +13,7 @@ import 'package:shared/widgets/widgets.dart'
         GameSubmitButton,
         LessonScaffold,
         LxColors,
+        SettlementLearnedItem,
         SettlementPanel;
 
 import '../domain/match_session.dart';
@@ -360,6 +361,30 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
     );
   }
 
+  List<SettlementLearnedItem> _learnedItems() {
+    final m = widget.matchConfig;
+    if (m != null) {
+      return [
+        for (final p in m.pairs)
+          SettlementLearnedItem(
+            title: '「${p.$1.prompt}」配「${p.$2.prompt}」',
+            explanation: '「${p.$1.prompt}」和「${p.$2.prompt}」是一对。',
+          ),
+      ];
+    }
+    final f = widget.fallingConfig;
+    if (f == null) return const [];
+    return [
+      for (final t in f.targets)
+        SettlementLearnedItem(
+          title: '「${t.prompt}」',
+          explanation: t.hint?.isNotEmpty == true
+              ? t.hint!
+              : '「${t.prompt}」是本局要找的答案。',
+        ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final total = _isPinyin
@@ -413,6 +438,10 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
                     firstTryCorrect: total - _misses,
                     total: total,
                     rewardText: _streak.summary(total),
+                    learned: _learnedItems(),
+                    onNext:
+                        widget.onExit ??
+                        () => Navigator.maybeOf(context)?.maybePop(),
                     onReplay: () => setState(_begin),
                     onBackToLesson:
                         widget.onExit ??

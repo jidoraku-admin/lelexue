@@ -1,3 +1,5 @@
+import 'package:lelexue_english/ui/en_tile.dart';
+
 import '../feedback_entry.dart';
 
 import 'dart:convert';
@@ -11,6 +13,7 @@ import '../data/speech_player.dart';
 import '../domain/exam_hall_adapter.dart';
 import '../domain/exam_hall_round.dart';
 import '../domain/unit_loader.dart';
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
 class _ExamData {
@@ -149,17 +152,25 @@ class _ExamHallPageState extends State<ExamHallPage> {
 
   Widget _result(ExamHallRound r, VoidCallback close) {
     if (r.passed) {
-      return Scaffold(
-        body: ResultScaffold(
-          key: const ValueKey('exam-hall-result'),
-          learnedNames: [
-            if (r.scrollTitle.isNotEmpty) '古籍：${r.scrollTitle}',
-            ...r.learned,
-          ],
-          primaryLabel: '再考一次',
-          onPrimary: () => setState(() => _start(_data!)),
-          onGrowth: close,
-        ),
+      final total = r.stages.length;
+      return EnglishSettlement(
+        key: const ValueKey('exam-hall-result'),
+        firstTryCorrect: r.stages.where((s) => s.totalWrong == 0).length,
+        total: total,
+        learned: [
+          if (r.scrollTitle.isNotEmpty)
+            SettlementLearnedItem(
+              title: '古籍：${r.scrollTitle}',
+              explanation: r.scrollText.isNotEmpty
+                  ? r.scrollText
+                  : r.scrollTitle,
+            ),
+          for (final n in r.learned)
+            SettlementLearnedItem(title: n, explanation: '$n：这场考场里学会的内容'),
+        ],
+        replayLabel: '再考一次',
+        onReplay: () => setState(() => _start(_data!)),
+        onBack: close,
       );
     }
     return Scaffold(
@@ -248,15 +259,17 @@ class _ExamHallPageState extends State<ExamHallPage> {
                 icon: const Icon(Icons.volume_up),
                 label: const Text('再听一遍'),
               ),
-              DragBuildView(
-                key: ValueKey(
-                  'exam-hall-${r.stageIndex}-${s.index}-${s.engine.hashCode}',
+              EnDragScope(
+                child: DragBuildView(
+                  key: ValueKey(
+                    'exam-hall-${r.stageIndex}-${s.index}-${s.engine.hashCode}',
+                  ),
+                  engine: s.engine,
+                  submitLabel: '检查',
+                  undoLabel: '撤回',
+                  clearLabel: '清空',
+                  onSubmitted: _afterSubmit,
                 ),
-                engine: s.engine,
-                submitLabel: '检查',
-                undoLabel: '撤回',
-                clearLabel: '清空',
-                onSubmitted: _afterSubmit,
               ),
               if (_message != null)
                 Padding(
