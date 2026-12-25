@@ -1,7 +1,6 @@
 // 脚本化试玩（非真人，决定 0069）：从入口开始，第一单元 1★ → 第二单元开放；
 // 单元内 2★ 在 1★ 达到前不可点。全面自评 2026-12-13。
 
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -39,8 +38,9 @@ void main() {
     await findInEntry(tester, find.byKey(const Key('chem-progress')));
     expect(find.text('已开放 1 / 7 个单元；本单元知识点全部达到 1★ 后开放下一单元'), findsOneWidget);
 
-    // 2★ 题组在 1★ 之前不可点。
-    await findInEntry(tester, find.text('应用 2★ · 物理变化与化学变化（先让本组知识点达到 1★）'));
+    // 应用、迁移选择题已换成倒水分类（C-IN-109）：第一单元不再有 2★/3★ 选择题入口。
+    await findInEntry(tester, find.textContaining('倒水分类：生活中的变化（迁移关）'));
+    expect(find.textContaining('应用 2★ · 物理变化与化学变化'), findsNothing);
     // 「认识 1★」三选一已被动手玩法覆盖，不再单列入口。
     expect(find.text('认识 1★ · 物理变化与化学变化'), findsNothing);
     await findInEntry(tester, find.byKey(const Key('chem-unit-2-hint')));
@@ -68,7 +68,7 @@ void main() {
 
     await findInEntry(tester, find.byKey(const Key('chem-progress')));
     expect(find.text('已开放 2 / 7 个单元；本单元知识点全部达到 1★ 后开放下一单元'), findsOneWidget);
-    await findInEntry(tester, find.text('应用 2★ · 物理变化与化学变化'));
+    await findInEntry(tester, find.textContaining('倒水分类：生活中的变化（迁移关）'));
     await findInEntry(tester, find.byKey(const Key('chem-lesson-u02.l1')));
     expect(find.byKey(const Key('chem-unit-3-hint')), findsOneWidget);
 

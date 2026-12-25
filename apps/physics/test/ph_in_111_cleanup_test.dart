@@ -31,7 +31,7 @@ void main() {
         await t.pump();
         await t.tap(find.byKey(const Key('colorbench-check')));
         await t.pump();
-        expect(find.textContaining('不是要求的颜色'), findsOneWidget);
+        expect(find.textContaining('屏幕上现在是红光'), findsOneWidget);
         await t.tap(find.byKey(const Key('colorbench-lamp-g')));
         await t.tap(find.byKey(const Key('colorbench-lamp-b')));
         await t.pump();
