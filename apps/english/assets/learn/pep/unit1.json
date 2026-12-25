@@ -7,7 +7,7 @@
   "lessons": [
     {
       "lessonId": "u1-a",
-      "goal": "学完你能用 Hello、Hi 打招呼，并说出自己的名字。",
+      "goal": "学完你能用 Hello、Hi 打招呼，说出自己的名字，并说出 ear、eye、mouth、hand、arm。",
       "screens": [
         {
           "type": "scene",
@@ -20,6 +20,23 @@
         {
           "type": "pattern",
           "text": "想知道对方的名字，就问 What's your name? 回答时说 I'm ___. 把自己的名字放进空里。"
+        },
+        {
+          "type": "pattern",
+          "text": "ear 是耳朵，eye 是眼睛，mouth 是嘴巴。听用 ear，看用 eye，说话用 mouth。",
+          "words": [
+            "ear",
+            "eye",
+            "mouth"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "hand 是手，arm 是手臂。动作游戏里常常要用到它们。",
+          "words": [
+            "hand",
+            "arm"
+          ]
         },
         {
           "type": "check",
@@ -37,10 +54,11 @@
         }
       ],
       "keyPoints": [
-        "Hello 和 Hi 都是打招呼。",
-        "Bye 是再见。",
+        "Hello 和 Hi 打招呼，Bye 是再见。",
         "问名字用 What's your name?",
-        "回答名字说 I'm ___."
+        "回答名字说 I'm ___.",
+        "ear 耳朵，eye 眼睛，mouth 嘴。",
+        "hand 手，arm 手臂。"
       ]
     },
     {
@@ -60,6 +78,16 @@
           "text": "认识新朋友很高兴，就说 Nice to meet you. 对方回答 Nice to meet you too. 意思是“我也很高兴认识你”。"
         },
         {
+          "type": "pattern",
+          "text": "好朋友之间常常说：I say Hello.（我说你好。）say 是“说”，good 是“好的”，a good friend 是好朋友，friend 是朋友。can 是“能、可以”：We can share.（我们可以分享。）",
+          "words": [
+            "say",
+            "good",
+            "friend",
+            "can"
+          ]
+        },
+        {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
@@ -77,7 +105,8 @@
       "keyPoints": [
         "介绍自己：Hi, I'm ___.",
         "认识新朋友说 Nice to meet you.",
-        "回答说 Nice to meet you too."
+        "回答说 Nice to meet you too.",
+        "say 说，good 好，friend 朋友，can 可以。"
       ]
     },
     {

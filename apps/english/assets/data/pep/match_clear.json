@@ -290,49 +290,57 @@
      "en": "apple",
      "zh": "苹果",
      "img": "apple",
-     "audio": "apple"
+     "audio": "apple",
+     "lesson": 1
     },
     {
      "en": "banana",
      "zh": "香蕉",
      "img": "banana",
-     "audio": "banana"
+     "audio": "banana",
+     "lesson": 1
     },
     {
      "en": "grape",
      "zh": "葡萄",
      "img": "grape",
-     "audio": "grape"
+     "audio": "grape",
+     "lesson": 1
     },
     {
      "en": "orange",
      "zh": "橙子",
      "img": "orange",
-     "audio": "orange"
+     "audio": "orange",
+     "lesson": 1
     },
     {
      "en": "farm",
      "zh": "农场",
      "img": "farm",
-     "audio": "farm"
+     "audio": "farm",
+     "lesson": 1
     },
     {
      "en": "air",
      "zh": "空气",
      "img": "air",
-     "audio": "air"
+     "audio": "air",
+     "lesson": 1
     },
     {
      "en": "sun",
      "zh": "太阳",
      "img": "sun",
-     "audio": "sun"
+     "audio": "sun",
+     "lesson": 2
     },
     {
      "en": "water",
      "zh": "水",
      "img": "water",
-     "audio": "water"
+     "audio": "water",
+     "lesson": 2
     }
    ]
   },
@@ -346,49 +354,57 @@
      "en": "blue",
      "zh": "蓝色",
      "img": "blue",
-     "audio": "blue"
+     "audio": "blue",
+     "lesson": 1
     },
     {
      "en": "black",
      "zh": "黑色",
      "img": "black",
-     "audio": "black"
+     "audio": "black",
+     "lesson": 1
     },
     {
      "en": "white",
      "zh": "白色",
      "img": "white",
-     "audio": "white"
+     "audio": "white",
+     "lesson": 1
     },
     {
      "en": "orange",
      "zh": "橙红色",
      "img": "orange",
-     "audio": "orange"
+     "audio": "orange",
+     "lesson": 1
     },
     {
      "en": "pink",
      "zh": "粉色",
      "img": "pink",
-     "audio": "pink"
+     "audio": "pink",
+     "lesson": 2
     },
     {
      "en": "purple",
      "zh": "紫色",
      "img": "purple",
-     "audio": "purple"
+     "audio": "purple",
+     "lesson": 2
     },
     {
      "en": "brown",
      "zh": "棕色",
      "img": "brown",
-     "audio": "brown"
+     "audio": "brown",
+     "lesson": 2
     },
     {
      "en": "green",
      "zh": "绿色",
      "img": "green",
-     "audio": "green"
+     "audio": "green",
+     "lesson": 1
     }
    ]
   },
@@ -402,49 +418,85 @@
      "en": "old",
      "zh": "…岁；老的",
      "img": "old",
-     "audio": "old"
+     "audio": "old",
+     "lesson": 1
     },
     {
      "en": "year",
      "zh": "年；岁",
      "img": "year",
-     "audio": "year"
+     "audio": "year",
+     "lesson": 1
     },
     {
      "en": "five",
      "zh": "五",
      "img": "five",
-     "audio": "five"
+     "audio": "five",
+     "lesson": 1
     },
     {
      "en": "ten",
      "zh": "十",
      "img": "ten",
-     "audio": "ten"
+     "audio": "ten",
+     "lesson": 2
     },
     {
      "en": "o'clock",
      "zh": "……点钟",
      "img": "oclock",
-     "audio": "o'clock"
+     "audio": "o'clock",
+     "lesson": 3
     },
     {
      "en": "cut",
      "zh": "切；剪",
      "img": "cut",
-     "audio": "cut"
+     "audio": "cut",
+     "lesson": 3
     },
     {
      "en": "eat",
      "zh": "吃",
      "img": "eat",
-     "audio": "eat"
+     "audio": "eat",
+     "lesson": 3
     },
     {
      "en": "cake",
      "zh": "蛋糕",
      "img": "cake",
-     "audio": "cake"
+     "audio": "cake",
+     "lesson": 3
+    },
+    {
+     "en": "one",
+     "zh": "一",
+     "img": "one",
+     "audio": "one",
+     "lesson": 1
+    },
+    {
+     "en": "two",
+     "zh": "二",
+     "img": "two",
+     "audio": "two",
+     "lesson": 1
+    },
+    {
+     "en": "three",
+     "zh": "三",
+     "img": "three",
+     "audio": "three",
+     "lesson": 1
+    },
+    {
+     "en": "four",
+     "zh": "四",
+     "img": "four",
+     "audio": "four",
+     "lesson": 1
     }
    ]
   }
