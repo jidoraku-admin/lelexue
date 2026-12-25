@@ -55,4 +55,19 @@ void main() {
     expect(u4, isNot(contains('chant 里反复问答水果')));
     expect(u5, isNot(contains('chant 里一边指颜色')));
   });
+
+  test('U1–U3 Self-check（T2）不再画星，改小怪物表情自评', () {
+    for (final u in ['1', '2', '3']) {
+      final learn = File('assets/learn/pep/unit$u.json').readAsStringSync();
+      expect(learn, isNot(contains('画星')));
+      expect(learn, isNot(contains('画颗星')));
+      expect(learn, contains('小怪物表情'));
+    }
+    for (final u in ['unit1', 'unit3']) {
+      final bank = File('assets/data/pep/question_bank/${u}_choose.json')
+          .readAsStringSync();
+      expect(bank, isNot(contains('画星')));
+      expect(bank, contains('小怪物表情'));
+    }
+  });
 }
