@@ -828,7 +828,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             LessonDoneFlags(
               hasLearn: _learnLib[l.id] != null,
               learned: _learn.isLearned(l.id),
-              practiced: lessonStars(
+              practiced:
+                  lessonStars(
                     l,
                     questions.sets.values.expand((x) => x),
                     _scoring,
@@ -1010,7 +1011,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         for (final p in lesson.points) chemistryCatalog.fullId(p),
     };
     bool level1Covered(List<Question> qs) =>
-        qs.isNotEmpty && qs.every((q) => opsCovered.contains(q.knowledgePointId));
+        qs.isNotEmpty &&
+        qs.every((q) => opsCovered.contains(q.knowledgePointId));
 
     // 清单驱动的选择题题组（0024）：只取本课知识点的题，按 1★ → 2★ → 3★ 排列并依序开放。
     for (final level in [1, 2, 3]) {
