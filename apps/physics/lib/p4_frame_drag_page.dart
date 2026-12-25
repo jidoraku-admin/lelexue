@@ -322,13 +322,13 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
               data: 0,
               feedback: Material(
                 color: Colors.transparent,
-                child: Text('🚩', style: TextStyle(fontSize: 40)),
+                child: Icon(Icons.flag_rounded, size: 40, color: LxColors.error),
               ),
               childWhenDragging: Opacity(
                 opacity: 0.3,
-                child: Text('🚩', style: TextStyle(fontSize: 40)),
+                child: Icon(Icons.flag_rounded, size: 40, color: LxColors.error),
               ),
-              child: Text('🚩', style: TextStyle(fontSize: 40)),
+              child: Icon(Icons.flag_rounded, size: 40, color: LxColors.error),
             ),
           )
         else ...[
