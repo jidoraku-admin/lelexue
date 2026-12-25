@@ -1848,6 +1848,19 @@
         {"id": "h2o-u5k4b", "prompt": "氢气在氧气中燃烧生成的水的化学式", "answer": ["H", "₂", "O"], "learn": "氢气燃烧生成水，化学式是 H₂O，方程式为 2H₂ + O₂ 点燃 2H₂O。"}
       ],
       "extraFragments": []
+    },
+    {
+      "id": "fw-u05-k005-l2",
+      "knowledgePointId": "chemistry.g9.v1.u05.k005",
+      "level": 2,
+      "title": "碎片拼词：书写化学方程式（再来一关）",
+      "explain": "书写化学方程式要写对化学式、配平、注明反应条件；氢气在氧气中燃烧是 2H₂ + O₂ 点燃 2H₂O。",
+      "targets": [
+        {"id": "h2-u5k5b", "prompt": "氢气的化学式", "answer": ["H", "₂"], "learn": "氢气的化学式是 H₂，配平时前面配系数 2。"},
+        {"id": "h2o-u5k5b", "prompt": "氢气燃烧生成的水的化学式", "answer": ["H", "₂", "O"], "learn": "氢气燃烧生成水，化学式是 H₂O，方程式为 2H₂ + O₂ 点燃 2H₂O。"},
+        {"id": "name-cond-u5k5b", "prompt": "写方程式时要在等号上注明反应的什么（二字）", "answer": ["条", "件"], "learn": "化学方程式要注明反应条件，氢气燃烧的条件是点燃。"}
+      ],
+      "extraFragments": ["₃"]
     }
   ]
 }
