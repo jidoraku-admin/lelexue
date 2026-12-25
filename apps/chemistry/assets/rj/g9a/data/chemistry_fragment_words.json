@@ -951,6 +951,20 @@
       "extraFragments": []
     },
     {
+      "id": "fw-u04-k007-l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "level": 2,
+      "title": "碎片拼词：化合价与化学式（再来一关）",
+      "explain": "书写化合物的化学式时，正价元素在前、负价元素在后，并使正负化合价的代数和为零。",
+      "targets": [
+        {"id": "cao-u4k7b", "prompt": "氧化钙的化学式", "answer": ["Ca", "O"], "learn": "钙为 +2 价、氧为 −2 价，化学式是 CaO。"},
+        {"id": "kcl-u4k7b", "prompt": "氯化钾的化学式", "answer": ["K", "Cl"], "learn": "钾为 +1 价、氯为 −1 价，化学式是 KCl。"},
+        {"id": "hcl-u4k7b", "prompt": "氯化氢的化学式", "answer": ["H", "Cl"], "learn": "氢为 +1 价、氯为 −1 价，化学式是 HCl。"},
+        {"id": "name-cao-u4k7b", "prompt": "CaO 的名称", "answer": ["氧", "化", "钙"], "learn": "CaO 读作氧化钙。"}
+      ],
+      "extraFragments": []
+    },
+    {
       "id": "fw-u05-k005",
       "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "level": 1,
