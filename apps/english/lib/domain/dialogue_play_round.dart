@@ -72,6 +72,12 @@ class DialoguePlayRound {
   int totalWrong = 0;
   bool stepDone = false;
   final List<String> learned = [];
+
+  /// 每步选对的回应对应的「发生了什么」，与 [learned] 一一对应，供结算页解释用。
+  final List<String> learnedResults = [];
+
+  /// 一次就选对的步数（结算页星级依据）。
+  int firstTryCorrect = 0;
   final Set<int> _hidden = {};
 
   DialogueScene get scene => scenes[sceneIndex];
@@ -121,6 +127,8 @@ class DialoguePlayRound {
     if (c.correct) {
       stepDone = true;
       learned.add(c.text);
+      learnedResults.add(c.result);
+      if (wrongInStep == 0) firstTryCorrect++;
       return true;
     }
     wrongInStep++;
