@@ -213,14 +213,15 @@ class _MatchPageState extends State<MatchPage> {
                     total: left.length,
                     learned: [
                       for (final p in widget.config.pairs)
-                        if (_missed.contains(p.$1.id))
-                          SettlementLearnedItem(
-                            title: '「${p.$1.prompt}」读「${p.$2.prompt}」',
-                            explanation:
-                                '字「${p.$1.prompt}」的读音是「${p.$2.prompt}」。',
-                          ),
+                        SettlementLearnedItem(
+                          title: '「${p.$1.prompt}」读「${p.$2.prompt}」',
+                          explanation: '字「${p.$1.prompt}」的读音是「${p.$2.prompt}」。',
+                        ),
                     ],
                     onReplay: _restart,
+                    onNext:
+                        widget.onExit ??
+                        () => Navigator.maybeOf(context)?.maybePop(),
                     onBackToLesson:
                         widget.onExit ??
                         () => Navigator.maybeOf(context)?.maybePop(),

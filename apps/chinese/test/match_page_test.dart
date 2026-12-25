@@ -96,8 +96,10 @@ void main() {
       final n = data.matchPairs.length;
       expect(find.byKey(const ValueKey('session-result')), findsOneWidget);
       expect(find.text('一次答对 $n / $n 题'), findsOneWidget);
-      // 全部一次配对：没有配错的字，不列「学到」。
-      expect(find.text('这一局学到了什么'), findsNothing);
+      // CH-140：全部一次配对也列出「学到了什么」，并有「下一步」。
+      expect(find.text('这一局学到了什么'), findsOneWidget);
+      expect(find.text('下一步'), findsOneWidget);
+      await tester.ensureVisible(find.text('再玩一组'));
       await tester.tap(find.text('再玩一组'));
       await tester.pump();
       expect(find.text('已配对 0 / ${data.matchPairs.length}'), findsOneWidget);

@@ -210,6 +210,8 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
                 ),
             ],
             onReplay: () => setState(_begin),
+            onNext:
+                widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
             onBackToLesson:
                 widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
           ),

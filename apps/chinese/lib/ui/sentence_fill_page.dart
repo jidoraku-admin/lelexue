@@ -194,11 +194,15 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
                 learned: [
                   for (final q in widget.config.questions)
                     SettlementLearnedItem(
-                      title: '「${q.answer.prompt}」',
-                      explanation:
-                          q.sentence.replaceAll('___', q.answer.prompt),
+                      title: q.sentence.replaceFirst('___', q.answer.prompt),
+                      explanation: q.answer.hint?.isNotEmpty == true
+                          ? q.answer.hint!
+                          : '这里要填「${q.answer.prompt}」。',
                     ),
                 ],
+                onNext:
+                    widget.onExit ??
+                    () => Navigator.maybeOf(context)?.maybePop(),
                 onReplay: _restart,
                 onBackToLesson:
                     widget.onExit ??

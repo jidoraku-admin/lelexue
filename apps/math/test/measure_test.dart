@@ -167,4 +167,16 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byKey(const Key('measure-load-error')), findsOneWidget);
   });
+
+  testWidgets('MA-107⑤ 右盘合计随砝码数出来；平衡后写出物体质量', (t) async {
+    await _pump(t, parseMassItems(_otherLesson), groupSize: 1);
+    await t.tap(find.byKey(const Key('measure-weight-100')));
+    await t.pump();
+    expect(find.text('右盘合计：100 克'), findsOneWidget);
+    expect(find.byKey(const Key('measure-balanced-mass')), findsNothing);
+    await t.tap(find.byKey(const Key('measure-weight-200')));
+    await t.pump();
+    expect(find.text('右盘合计：300 克'), findsOneWidget);
+    expect(find.text('平衡了：一盒饼干 = 300 克'), findsOneWidget);
+  });
 }
