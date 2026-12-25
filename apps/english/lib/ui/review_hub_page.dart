@@ -3,6 +3,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../data/progress_store.dart';
 import '../feedback_entry.dart';
+import '../domain/acceptance_blueprint.dart';
 import '../domain/progress.dart';
 import '../domain/review_card.dart';
 import '../domain/spaced_review.dart';
@@ -23,6 +24,8 @@ class ReviewHubPage extends StatelessWidget {
     required this.progress,
     required this.store,
     this.now,
+    this.bank = const [],
+    this.unitAsset = 'assets/data/pep/unit1.json',
   });
 
   final Unit unit;
@@ -30,10 +33,17 @@ class ReviewHubPage extends StatelessWidget {
   final ProgressStore store;
   final DateTime Function()? now;
 
+  /// 验收题库：验收补救清单里的题在这里，弱点关要用它找题。
+  final List<Question> bank;
+
+  /// 当前单元数据文件，听写按它出词。
+  final String unitAsset;
+
   @override
   Widget build(BuildContext context) {
     final names = {for (final k in unit.knowledgePoints) k.id: k.name};
-    final index = unit.questionIndex;
+    final full = unitWithBank(unit, bank);
+    final index = full.questionIndex;
     final card = buildReviewCard(
       schedules: progress.reviews,
       today: (now ?? DateTime.now)(),
@@ -59,7 +69,7 @@ class ReviewHubPage extends StatelessWidget {
     final weak = failedQs.isEmpty
         ? const <Question>[]
         : generateWeaknessRound(
-            unit: unit,
+            unit: full,
             paper: AcceptancePaper(unit: unit.code, questions: failedQs),
             result: AcceptanceResult(
               correct: 0,
@@ -119,7 +129,7 @@ class ReviewHubPage extends StatelessWidget {
             label: '听写',
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
-                builder: (_) => DictationPage(unitCode: unit.code),
+                builder: (_) => DictationPage(unitCode: unit.code, unitAsset: unitAsset),
               ),
             ),
           ),
