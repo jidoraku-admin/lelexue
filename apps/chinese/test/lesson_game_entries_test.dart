@@ -207,6 +207,7 @@ void main() {
     await t.ensureVisible(f);
     await t.tap(f);
     await t.pumpAndSettle();
+    var groupsSeen = 0;
     for (final p in _unit(1).matchPairs) {
       final pick = find.byKey(ValueKey('pair-pick-${p.id}'));
       if (pick.evaluate().isEmpty) continue;
@@ -217,10 +218,12 @@ void main() {
       // CH-137：每组 6 对，组间点「下一组」。
       final next = find.byKey(const ValueKey('pair-next-group'));
       if (next.evaluate().isNotEmpty) {
+        groupsSeen++;
         await t.tap(next);
         await t.pumpAndSettle();
       }
     }
+    if (_unit(1).matchPairs.length > 6) expect(groupsSeen, greaterThan(0));
     expect(find.byKey(const ValueKey('session-result')), findsOneWidget);
   });
 
@@ -256,8 +259,7 @@ void main() {
     await t.pumpAndSettle();
     final items = wordTileFromUnitRecords(_unit(1).sentenceFills);
     var guard = 0;
-    while (find.text('再玩一组').evaluate().isEmpty &&
-        guard++ < 200) {
+    while (find.text('再玩一组').evaluate().isEmpty && guard++ < 200) {
       final next = find.text('下一组');
       if (next.evaluate().isNotEmpty) {
         await t.tap(next);
