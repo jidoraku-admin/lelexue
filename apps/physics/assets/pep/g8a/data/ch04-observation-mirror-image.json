@@ -17,7 +17,7 @@
     "startQuiz": "开始小题",
     "settle": "{title} · 结算",
     "quizTitle": "{title} · 小题 {n}/{total}",
-    "result": "小题答对 {correct} / {total}，获得 {stars}★",
+    "result": "小题答对 {correct} / {total}",
     "correct": "答对了。",
     "wrong": "再想想：正确答案是 {answer}。",
     "next": "下一题",

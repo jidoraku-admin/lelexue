@@ -47,6 +47,10 @@ void main() {
     (8, 'tr10', '爷爷每天早晨手持拐杖去公园散步。'),
     (8, 'sfw25_2', '病人被抬上了手术台，无影灯一下子亮了。'),
     (7, 'tr12', '这个故事好看，那个故事亦好看。'),
+    (7, 'sfx15', '草丛里传来唧哩哩的虫鸣声。'),
+    (7, 'sfx20', '蚂蚁打仗时，那勇敢忠贞的精神真叫人敬佩。'),
+    (8, 'sfx8', '这次考试我只差一分就满分了。'),
+    (8, 'tr17', '他的基础还差一点，要加倍努力。'),
   ];
 
   for (final (u, id, full) in fixed) {
@@ -76,5 +80,34 @@ void main() {
     expect(opts(8, 'sfw24_9').toSet(), {'考试', '平均', '国家'});
     expect(opts(8, 'sfw25_37').toSet(), {'目瞪口呆', '眼眶', '连续'});
     expect(opts(8, 'sfw25_36').toSet(), {'眼眶', '额头', '膝盖'});
+  });
+
+  test('学页字卡读音与组词一致（2.4）', () {
+    Map<String, dynamic> card(int u, String ch) {
+      final d = jsonDecode(
+        File('assets/tongbian/g3a/chinese-learn-unit$u.json')
+            .readAsStringSync(),
+      );
+      Map<String, dynamic>? hit;
+      void walk(Object? o) {
+        if (o is Map<String, dynamic>) {
+          final v = o[ch];
+          if (v is Map<String, dynamic> && v.containsKey('pinyin')) hit = v;
+          o.values.forEach(walk);
+        } else if (o is List) {
+          o.forEach(walk);
+        }
+      }
+
+      walk(d);
+      return hit!;
+    }
+
+    expect(card(6, '壳')['pinyin'], 'ké');
+    expect(card(6, '角')['pinyin'], 'jué');
+    expect(card(6, '角')['words'], ['角色']);
+    expect(card(8, '大')['pinyin'], 'dài');
+    expect(card(8, '大')['words'], ['大夫']);
+    expect(card(5, '茸')['words'], ['毛茸茸']);
   });
 }

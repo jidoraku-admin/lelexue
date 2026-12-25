@@ -14,6 +14,7 @@ const boilingTextKeys = [
   'predictConstant',
   'predictFalling',
   'yourPrediction',
+  'predictionNoted',
   'feedbackRight',
   'feedbackWrong',
   'minuteLine',

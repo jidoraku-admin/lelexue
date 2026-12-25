@@ -258,6 +258,9 @@ class _PitchConsolePageState extends State<PitchConsolePage>
               padding: const EdgeInsets.all(16),
               children: [
                 TemplateChecks(
+                  onFirstTry: (r) {
+                    if (mounted) setState(() => _results.addAll(r));
+                  },
                   spec: widget.check!,
                   onPassed: () {
                     widget.onCheckPassed?.call();

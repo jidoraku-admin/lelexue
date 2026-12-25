@@ -68,6 +68,28 @@ class _Ch04MirrorImageObservationPageState
   List<Widget> _children(MirrorData d, MirrorReading first) {
     return [
       Text(d.text('obsIntro', {'object': first.object})),
+      // 示意图放在最上面：下面点选距离时，图一直在屏幕里。
+      if (_distance != null) ...[
+        SizedBox(
+          height: 80,
+          width: double.infinity,
+          child: CustomPaint(
+            key: const Key('mirror-diagram'),
+            painter: _MirrorImagePainter(
+              d.readingFor(_distance!).object,
+              d.readingFor(_distance!).image,
+              d.distances.last,
+              Theme.of(context).colorScheme.primary,
+            ),
+          ),
+        ),
+        Text(
+          d.text('readingTemplate', {
+            'object': d.readingFor(_distance!).object,
+            'image': d.readingFor(_distance!).image,
+          }),
+        ),
+      ],
       Wrap(
         spacing: 8,
         children: [
@@ -105,27 +127,6 @@ class _Ch04MirrorImageObservationPageState
               ),
           ],
         ),
-        if (_distance != null) ...[
-          SizedBox(
-            height: 80,
-            width: double.infinity,
-            child: CustomPaint(
-              key: const Key('mirror-diagram'),
-              painter: _MirrorImagePainter(
-                d.readingFor(_distance!).object,
-                d.readingFor(_distance!).image,
-                d.distances.last,
-                Theme.of(context).colorScheme.primary,
-              ),
-            ),
-          ),
-          Text(
-            d.text('readingTemplate', {
-              'object': d.readingFor(_distance!).object,
-              'image': d.readingFor(_distance!).image,
-            }),
-          ),
-        ],
         LxButton.primary(
           key: const Key('mirror-compare'),
           onPressed: canCompare(_tried) && !_compared

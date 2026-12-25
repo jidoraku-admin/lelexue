@@ -12,6 +12,7 @@ const speedTrackTextKeys = [
   'tierAdvanced',
   'dragHint',
   'measured',
+  'measuredWait',
   'answerLabel',
   'unitMps',
   'unitKmh',
