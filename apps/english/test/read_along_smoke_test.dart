@@ -68,7 +68,7 @@ void main() {
         expect(tester.takeException(), isNull);
       }
       expect(done, findsOneWidget, reason: '没有玩到完成页');
-      expect(find.text('下一步'), findsOneWidget);
+      expect(find.text('再来一组'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

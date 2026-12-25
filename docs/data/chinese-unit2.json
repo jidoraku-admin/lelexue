@@ -2135,6 +2135,61 @@
           "袖"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr48",
+        "lesson": 7,
+        "sentence": "天气太冷，小猫冻得直___。",
+        "options": [
+          "发抖",
+          "凉爽",
+          "邮票"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr49",
+        "lesson": 7,
+        "sentence": "一只小鸟___，飞向蓝天。",
+        "options": [
+          "振翅",
+          "邮票",
+          "菊花"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr50",
+        "lesson": 7,
+        "sentence": "草原___无边，一眼望不到头。",
+        "options": [
+          "辽阔",
+          "发抖",
+          "吟诵"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr51",
+        "lesson": 7,
+        "sentence": "燕子从水面上___，留下一圈圈波纹。",
+        "options": [
+          "掠过",
+          "发抖",
+          "菊花"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr52",
+        "lesson": 7,
+        "sentence": "他轻声___着古诗，十分好听。",
+        "options": [
+          "吟诵",
+          "辽阔",
+          "掠过"
+        ],
+        "answerIndex": 0
       }
     ]
   },

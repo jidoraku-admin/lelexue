@@ -74,7 +74,7 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('tfp-done')), findsOneWidget);
     // 统一结算页（EN-T-400）：下一步、回到课
-    expect(find.text('下一步'), findsOneWidget);
+    expect(find.text('再来一组'), findsOneWidget);
     expect(find.text('回到课'), findsOneWidget);
     expect(finished, 1);
   });

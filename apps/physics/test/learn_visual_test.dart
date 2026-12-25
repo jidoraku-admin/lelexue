@@ -30,7 +30,7 @@ void main() {
     expect(n, 21);
   });
 
-  for (final ch in ['ch02', 'ch03']) {
+  for (final ch in ['ch02', 'ch03', 'ch04']) {
     test('$ch 纯文字屏数为 0', () {
       final ch02 = parseLearnChapter(
         File('assets/pep/g8a/learn/$ch.json').readAsStringSync(),
