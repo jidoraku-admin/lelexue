@@ -438,6 +438,459 @@
      "lesson": 2
     }
    ]
+  },
+  "unit4": {
+   "scenes": [
+    {
+     "title": "水果摊",
+     "role": "你是顾客",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Seller",
+       "line": "Do you like apples?",
+       "choices": [
+        {
+         "text": "Yes, I do.",
+         "correct": true,
+         "result": "摊主笑着递来一个苹果。",
+         "anim": "smile"
+        },
+        {
+         "text": "Bye!",
+         "correct": false,
+         "result": "摊主愣了一下：我在问你喜不喜欢苹果。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Seller",
+       "line": "Do you like bananas?",
+       "choices": [
+        {
+         "text": "No, I don't.",
+         "correct": true,
+         "result": "摊主说：那我们看看别的水果。",
+         "anim": "smile"
+        },
+        {
+         "text": "Hello!",
+         "correct": false,
+         "result": "摊主笑着重问了一遍。",
+         "anim": "confused"
+        },
+        {
+         "text": "Bye!",
+         "correct": false,
+         "result": "对方愣了一下，请换个回应再试试。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "学校花园",
+     "role": "你是小园丁",
+     "lesson": 2,
+     "steps": [
+      {
+       "speaker": "Teacher",
+       "line": "How can we help?",
+       "choices": [
+        {
+         "text": "We can water the flowers.",
+         "correct": true,
+         "result": "老师点头：好主意！",
+         "anim": "clap"
+        },
+        {
+         "text": "Bye!",
+         "correct": false,
+         "result": "老师说：花儿还等着我们帮忙呢。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Teacher",
+       "line": "Plants need air, water and sun.",
+       "choices": [
+        {
+         "text": "Thank you.",
+         "correct": true,
+         "result": "老师笑着说：不客气。",
+         "anim": "smile"
+        },
+        {
+         "text": "Do you like apples?",
+         "correct": false,
+         "result": "老师说：我们在讲植物需要什么。",
+         "anim": "confused"
+        },
+        {
+         "text": "Hello!",
+         "correct": false,
+         "result": "对方愣了一下，请换个回应再试试。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "水果园的一天",
+     "role": "你是小帮手",
+     "lesson": 3,
+     "steps": [
+      {
+       "speaker": "Farmer",
+       "line": "Do you like apples?",
+       "choices": [
+        {
+         "text": "Yes, I do.",
+         "correct": true,
+         "result": "农夫摘了一个苹果给你。",
+         "anim": "clap"
+        },
+        {
+         "text": "Bye!",
+         "correct": false,
+         "result": "农夫歪着头看你。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Farmer",
+       "line": "How can we help?",
+       "choices": [
+        {
+         "text": "We can water the flowers.",
+         "correct": true,
+         "result": "农夫说：太好了，一起浇花吧。",
+         "anim": "smile"
+        },
+        {
+         "text": "No, I don't.",
+         "correct": false,
+         "result": "农夫说：我是在问怎么帮忙。",
+         "anim": "confused"
+        },
+        {
+         "text": "Hello!",
+         "correct": false,
+         "result": "对方愣了一下，请换个回应再试试。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "unit5": {
+   "scenes": [
+    {
+     "title": "画画课",
+     "role": "你是学生",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Teacher",
+       "line": "What colour is it?",
+       "choices": [
+        {
+         "text": "It's blue.",
+         "correct": true,
+         "result": "老师在黑板上画上了蓝色。",
+         "anim": "smile"
+        },
+        {
+         "text": "Bye!",
+         "correct": false,
+         "result": "老师笑着指了指颜料盒。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Teacher",
+       "line": "What colour is it?",
+       "choices": [
+        {
+         "text": "It's yellow.",
+         "correct": true,
+         "result": "老师举起了黄色的画笔。",
+         "anim": "clap"
+        },
+        {
+         "text": "Yes, I do.",
+         "correct": false,
+         "result": "老师说：我在问这是什么颜色。",
+         "anim": "confused"
+        },
+        {
+         "text": "Hello!",
+         "correct": false,
+         "result": "对方愣了一下，请换个回应再试试。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "颜色小店",
+     "role": "你是顾客",
+     "lesson": 2,
+     "steps": [
+      {
+       "speaker": "Shopkeeper",
+       "line": "What colours do you like?",
+       "choices": [
+        {
+         "text": "I like red and pink.",
+         "correct": true,
+         "result": "店员把红色和粉色的本子拿给你。",
+         "anim": "smile"
+        },
+        {
+         "text": "It's blue.",
+         "correct": false,
+         "result": "店员说：我是在问你喜欢什么颜色。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Shopkeeper",
+       "line": "Red and blue make purple.",
+       "choices": [
+        {
+         "text": "Thank you.",
+         "correct": true,
+         "result": "店员笑着说：不客气。",
+         "anim": "smile"
+        },
+        {
+         "text": "Bye!",
+         "correct": false,
+         "result": "店员说：再看看颜料吧。",
+         "anim": "confused"
+        },
+        {
+         "text": "Hello!",
+         "correct": false,
+         "result": "对方愣了一下，请换个回应再试试。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "调色盘",
+     "role": "你是小画家",
+     "lesson": 3,
+     "steps": [
+      {
+       "speaker": "Teacher",
+       "line": "What colour is it?",
+       "choices": [
+        {
+         "text": "It's green.",
+         "correct": true,
+         "result": "老师夸你认得准。",
+         "anim": "clap"
+        },
+        {
+         "text": "I like purple.",
+         "correct": false,
+         "result": "老师说：我先问的是这个颜色。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Teacher",
+       "line": "What colours do you like?",
+       "choices": [
+        {
+         "text": "I like purple.",
+         "correct": true,
+         "result": "老师说：紫色真好看。",
+         "anim": "smile"
+        },
+        {
+         "text": "It's yellow.",
+         "correct": false,
+         "result": "老师说：我在问你喜欢什么。",
+         "anim": "confused"
+        },
+        {
+         "text": "Hello!",
+         "correct": false,
+         "result": "对方愣了一下，请换个回应再试试。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "unit6": {
+   "scenes": [
+    {
+     "title": "生日会门口",
+     "role": "你是小客人",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Friend",
+       "line": "How old are you?",
+       "choices": [
+        {
+         "text": "I'm five years old.",
+         "correct": true,
+         "result": "朋友笑着说：和我一样大！",
+         "anim": "smile"
+        },
+        {
+         "text": "Hello!",
+         "correct": false,
+         "result": "朋友说：我在问你几岁。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Friend",
+       "line": "How old are you?",
+       "choices": [
+        {
+         "text": "I'm six years old.",
+         "correct": true,
+         "result": "朋友拍手：你比我大一岁。",
+         "anim": "clap"
+        },
+        {
+         "text": "Yes, I do.",
+         "correct": false,
+         "result": "朋友歪着头：不是这样回答哦。",
+         "anim": "confused"
+        },
+        {
+         "text": "Hello!",
+         "correct": false,
+         "result": "对方愣了一下，请换个回应再试试。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "文具店",
+     "role": "你是顾客",
+     "lesson": 2,
+     "steps": [
+      {
+       "speaker": "Shopkeeper",
+       "line": "How many apples?",
+       "choices": [
+        {
+         "text": "Two.",
+         "correct": true,
+         "result": "店员把两个苹果放进袋子。",
+         "anim": "smile"
+        },
+        {
+         "text": "I'm five years old.",
+         "correct": false,
+         "result": "店员说：我在问有几个苹果。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Shopkeeper",
+       "line": "That's ten yuan, please.",
+       "choices": [
+        {
+         "text": "Here you are.",
+         "correct": true,
+         "result": "店员说：谢谢你！",
+         "anim": "clap"
+        },
+        {
+         "text": "Hello!",
+         "correct": false,
+         "result": "店员笑着再说了一遍价钱。",
+         "anim": "confused"
+        },
+        {
+         "text": "Bye!",
+         "correct": false,
+         "result": "对方愣了一下，请换个回应再试试。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "生日派对",
+     "role": "你是小寿星",
+     "lesson": 3,
+     "steps": [
+      {
+       "speaker": "Friend",
+       "line": "Happy birthday!",
+       "choices": [
+        {
+         "text": "Thank you.",
+         "correct": true,
+         "result": "朋友把蛋糕推到你面前。",
+         "anim": "clap"
+        },
+        {
+         "text": "Bye!",
+         "correct": false,
+         "result": "朋友说：派对才刚开始呢。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Friend",
+       "line": "How old are you?",
+       "choices": [
+        {
+         "text": "I'm five years old.",
+         "correct": true,
+         "result": "朋友数了数蜡烛：五根！",
+         "anim": "smile"
+        },
+        {
+         "text": "Two.",
+         "correct": false,
+         "result": "朋友说：我在问你几岁。",
+         "anim": "confused"
+        },
+        {
+         "text": "Hello!",
+         "correct": false,
+         "result": "对方愣了一下，请换个回应再试试。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

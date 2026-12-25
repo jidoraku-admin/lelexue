@@ -1168,12 +1168,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
               onPressed: () {
                 final cfg = buildTextbookPointMatchConfig(g, widget.onAnswer);
                 if (cfg == null) return;
+                // 字音连线趣味 3 分、不合格：同一批字音数据改用已合格的配对消除。
                 _push(
-                  MatchPage(
-                    config: cfg,
-                    kind: isWordLinkGroup(g)
-                        ? MatchKind.word
-                        : MatchKind.pinyin,
+                  PairEliminatePage(
+                    mode: PairMode.pinyin,
+                    matchConfig: cfg,
                     onExit: () => Navigator.of(context).maybePop(),
                   ),
                 );
@@ -1284,12 +1283,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
               onPressed: () {
                 final cfg = buildTextbookPointMatchConfig(g, widget.onAnswer);
                 if (cfg == null) return;
+                // 字音连线趣味 3 分、不合格：同一批字音数据改用已合格的配对消除。
                 _push(
-                  MatchPage(
-                    config: cfg,
-                    kind: isWordLinkGroup(g)
-                        ? MatchKind.word
-                        : MatchKind.pinyin,
+                  PairEliminatePage(
+                    mode: PairMode.pinyin,
+                    matchConfig: cfg,
                     onExit: () => Navigator.of(context).maybePop(),
                   ),
                 );
@@ -1539,13 +1537,18 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'wordchain',
-        '词牌搭路：搭词语',
+        '词语接龙练习',
         lessonRounds.isEmpty
             ? null
             : () => _pushPractice(
                 lesson,
                 WordRoadPage(
-                  rounds: roadRoundsForPlay(lessonRounds, _rounds),
+                  title: '词语接龙练习',
+                  rounds: roadRoundsForPlay(
+                    lessonRounds,
+                    _rounds,
+                    rng: Random(),
+                  ),
                   onAnswer: _reporter(unit, 'wordchain'),
                   onComplete: () => done('wordchain'),
                 ),
@@ -1611,7 +1614,17 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ];
   }
 
-  /// CH-103：CH-86 重做的三个游戏页（配对消除、词卡拖拼、词牌搭路）的课页入口。
+  MatchConfig? _lessonWordLinkConfig(int unit, int lesson) {
+    final cards = _learn[unit]?.forLesson(lesson)?.charCards;
+    if (cards == null || cards.isEmpty) return null;
+    return buildLessonWordLinkConfig(
+      cards,
+      _reporter(unit, 'match'),
+      idPrefix: 'wl-$unit-$lesson',
+    );
+  }
+
+  /// CH-103：CH-86 重做的游戏页（配对消除、词卡拖拼、配对消除·字词）的课页入口。
   /// 独立入口，不计单元通关与星级；答题照常上报，计入游戏触及点。
   List<Widget> _gameEntries(
     ChineseUnitData data,
@@ -1648,31 +1661,21 @@ class _ChineseEntryState extends State<ChineseEntry> {
           () =>
               WordTilePage(items: tiles, onAnswer: _reporter(unit, 'sentence')),
         ),
-      if (lessonRounds.isNotEmpty)
+      // 词牌搭路不再放进「玩一玩」：每课接龙题只有 1～6 条，各单元用生字卡和词语表
+      // 也凑不满 8 条不同的路（1～5 条），重复多、趣味不够。字词改由配对消除·字词覆盖；
+      // 「巩固」里的「词语接龙练习」步骤保留，只当练习，不算游戏。
+      // 配对消除·字词：每课只用本课生字卡上的字和词语（不再整单元共用一组）。
+      if (_lessonWordLinkConfig(unit, lesson) case final cfg?)
         entry(
-          'game-road-$lesson',
-          '玩一玩：词牌搭路',
-          () => WordRoadPage(
-            // CH-136 ②：每次出 5 条路，做完停在结算页（再玩一次／退出）。
-            rounds: roadRoundsForPlay(lessonRounds, _rounds),
-            onAnswer: _reporter(unit, 'wordchain'),
+          'game-pair-word-$lesson',
+          '玩一玩：配对消除 · 字词',
+          () => PairEliminatePage(
+            mode: PairMode.pinyin,
+            wordLink: true,
+            matchConfig: cfg,
+            onExit: () => Navigator.of(context).maybePop(),
           ),
         ),
-      // 第四批：碎片拼词、交叉填字重玩分低于 3，换成已合格的配对消除，只用本单元字词连线数据。
-      for (final g in _pointGroups)
-        if (g.unit == unit && isWordLinkGroup(g))
-          if (buildTextbookPointMatchConfig(g, _reporter(unit, 'match'))
-              case final cfg?)
-            entry(
-              'game-pair-word-$lesson-${g.id}',
-              '玩一玩：配对消除 · 字词',
-              () => PairEliminatePage(
-                mode: PairMode.pinyin,
-                wordLink: true,
-                matchConfig: cfg,
-                onExit: () => Navigator.of(context).maybePop(),
-              ),
-            ),
     ];
   }
 

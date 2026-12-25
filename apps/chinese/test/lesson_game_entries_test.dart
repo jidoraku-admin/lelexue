@@ -11,13 +11,12 @@ import 'package:lelexue_chinese/domain/word_tile_adapter.dart';
 import 'package:lelexue_chinese/domain/mastery.dart';
 import 'package:lelexue_chinese/entry.dart';
 import 'package:lelexue_chinese/ui/pair_eliminate_page.dart';
-import 'package:lelexue_chinese/ui/word_road_page.dart';
 import 'package:lelexue_chinese/ui/word_tile_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
 
-// CH-103：三个重做游戏页（配对消除、词卡拖拼、词牌搭路）接进课页的冒烟测试。
+// CH-103：重做游戏页（配对消除、词卡拖拼、配对消除·字词）接进课页的冒烟测试。
 
 Map<String, dynamic> _json(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
@@ -31,10 +30,9 @@ List<WordChainRound> _chain(int n) => parseWordChainRounds(
 
 void main() {
   final cases = <String, Type>{
-    'game-pair-word-1-word-link-u1': PairEliminatePage,
+    'game-pair-word-1': PairEliminatePage,
     'game-pair-1': PairEliminatePage,
     'game-tile-1': WordTilePage,
-    'game-road-1': WordRoadPage,
   };
   for (final c in cases.entries) {
     testWidgets('第 1 课入口 ${c.key} 能打开游戏页', (t) async {
@@ -125,7 +123,39 @@ void main() {
     }
   });
 
-  testWidgets('CH-131：从课内「练」进词牌搭路，能玩到结算', (t) async {
+  testWidgets('词牌搭路不在「玩一玩」里，只留巩固里的「词语接龙练习」步骤', (t) async {
+    await t.binding.setSurfaceSize(const Size(900, 2400));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      MaterialApp(
+        home: ChineseEntry(
+          userId: UserId('game-road-gone-u'),
+          tocLoader: () async => _toc,
+          onExit: () {},
+          loader: () async => _unit(1),
+          onAnswer: (_) {},
+          storyLoader: (_) async => throw UnimplementedError(),
+          wordChainLoader: () async => _chain(1),
+          masteryLoader: () async => ChineseMastery.fromJson(
+            _json('mastery-rules/chinese.json'),
+            _json('mastery-rules/chinese-xp.json'),
+          ),
+          unitLoader: (n) async => _unit(n),
+          unitWordChainLoader: (n) async => _chain(n),
+          storage: InMemoryProgressStorage(),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('lesson-1')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('game-road-1')), findsNothing);
+    expect(find.text('玩一玩：词牌搭路'), findsNothing);
+    expect(find.byKey(const ValueKey('step-wordchain')), findsOneWidget);
+    expect(find.text('词语接龙练习'), findsOneWidget);
+  });
+
+  testWidgets('CH-131：从课内「练」的「词语接龙练习」步骤进去，能玩到结算', (t) async {
     await t.binding.setSurfaceSize(const Size(900, 2400));
     addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(
@@ -151,7 +181,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lesson-1')));
     await t.pumpAndSettle();
-    final f = find.byKey(const ValueKey('game-road-1'));
+    final f = find.byKey(const ValueKey('step-wordchain'));
     await t.ensureVisible(f);
     await t.tap(f);
     await t.pumpAndSettle();

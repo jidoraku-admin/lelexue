@@ -435,12 +435,28 @@ class _TrackPainter extends CustomPainter {
       ..color = ink
       ..strokeWidth = 1;
     canvas.drawLine(const Offset(0, y), Offset(size.width, y), line);
-    for (var m = 0; m <= length.floor(); m += 5) {
-      canvas.drawLine(
-        Offset(x(m.toDouble()), y),
-        Offset(x(m.toDouble()), y + 8),
-        line,
-      );
+    // 刻度每隔 step 米一格并标数字（至少 4 格、至多 8 格），旗位置才读得出来。
+    var step = 1;
+    for (final c in const [1, 2, 5, 10, 20, 25, 50]) {
+      step = c;
+      if (length / c <= 8) break;
+    }
+    for (var m = 0; m <= length.floor(); m += step) {
+      final tx = x(m.toDouble());
+      canvas.drawLine(Offset(tx, y), Offset(tx, y + 8), line);
+      final tp = TextPainter(
+        text: TextSpan(
+          text: '$m',
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            color: ink,
+            fontSize: 11,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final dx = (tx - tp.width / 2).clamp(0.0, size.width - tp.width);
+      tp.paint(canvas, Offset(dx, y + 10));
     }
     // 小车（起点处的小方块）与终点旗。
     canvas.drawRRect(
