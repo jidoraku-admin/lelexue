@@ -4,6 +4,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../../content/chemistry_guide.dart';
 import '../../content/question.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../chem_settlement.dart';
 import '../report_entry.dart';
 
 /// 3★ 间隔复习页：一道回访题（学科内）。
@@ -22,6 +23,8 @@ class ReviewPage extends StatefulWidget {
 class _ReviewPageState extends State<ReviewPage> {
   int? _selected;
   bool _passed = false;
+  bool _done = false;
+  bool _firstCorrect = false;
 
   void _choose(int option) {
     if (_selected != null) return;
@@ -34,6 +37,7 @@ class _ReviewPageState extends State<ReviewPage> {
     );
     setState(() {
       _selected = option;
+      _firstCorrect = correct;
       _passed = widget.scoring.isReviewPassed(q.knowledgePointId);
     });
   }
@@ -43,6 +47,28 @@ class _ReviewPageState extends State<ReviewPage> {
     final q = widget.question;
     final selected = _selected;
     final answered = selected != null;
+    if (_done) {
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: '复查（3★）',
+        report: ChemReportButton(targetId: '复查（3★）'),
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: ChemSettlement(
+            firstTryCorrect: _firstCorrect ? 1 : 0,
+            total: 1,
+            learned: [
+              SettlementLearnedItem(
+                title: q.prompt,
+                explanation: q.explanation,
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     return LessonScaffold(
       subject: 'chemistry',
       title: '复查（3★）',
@@ -115,8 +141,8 @@ class _ReviewPageState extends State<ReviewPage> {
               ],
               const SizedBox(height: 16),
               LxButton.primary(
-                label: '返回',
-                onPressed: () => Navigator.of(context).maybePop(),
+                label: '完成',
+                onPressed: () => setState(() => _done = true),
               ),
             ],
           ],
