@@ -8,6 +8,7 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/feedback/feedback.dart';
 import 'package:shared/growth/growth_summary.dart';
+import 'package:shared/growth/learned_overview.dart';
 
 class _Auth implements AuthClient {
   @override
@@ -106,7 +107,70 @@ Widget _app(AuthController auth, MasterySummarySource src,
       ),
     );
 
+class _Learned implements LearnedOverviewProvider {
+  _Learned(this.data, {this.fail = false});
+  final SubjectLearned data;
+  final bool fail;
+  @override
+  SubjectCode get subject => data.subject;
+  @override
+  Future<SubjectLearned> load() async {
+    if (fail) throw StateError('boom');
+    return data;
+  }
+}
+
 void main() {
+  testWidgets('孩子成长页显示学会了/再玩一次更牢，点到底直达课；某科读取失败只缺席（S-75-a）',
+      (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final auth = await _login(AuthKind.student);
+    final opened = <String>[];
+    await tester.pumpWidget(MaterialApp(
+      onGenerateRoute: (s) {
+        opened.add(s.name!);
+        return MaterialPageRoute(
+            builder: (_) => const Scaffold(body: Text('到课了')));
+      },
+      home: GrowthPage(
+        auth: auth,
+        source: _Source(_records),
+        catalog: _catalog,
+        now: _now,
+        learnedProviders: [
+          _Learned(SubjectLearned(
+            subject: SubjectCode.math,
+            learnedCount: 5,
+            replay: [
+              ReplayItem(id: 'm1', title: '分数加法', lessonRoute: '/math/lesson/m1')
+            ],
+          )),
+          _Learned(
+              SubjectLearned(subject: SubjectCode.physics, learnedCount: 1),
+              fail: true),
+        ],
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('学会了 5 个'), findsOneWidget);
+    expect(find.text('再玩一次更牢 1 个'), findsOneWidget);
+    expect(find.byKey(const Key('learned-physics')), findsNothing);
+    await tester.tap(find.byKey(const Key('replay-m1')));
+    await tester.pumpAndSettle();
+    expect(opened.last, '/math/lesson/m1');
+    expect(find.text('到课了'), findsOneWidget);
+  });
+
+  testWidgets('没有接入任何科时不显示学会了一块', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final auth = await _login(AuthKind.student);
+    await tester.pumpWidget(_app(auth, _Source(_records)));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('再玩一次更牢'), findsNothing);
+  });
+
   testWidgets('答题音效设置入口：安装默认实例才显示，可静音（S-73-b）', (tester) async {
     await tester.binding.setSurfaceSize(const Size(800, 1600));
     final auth = await _login(AuthKind.student);
