@@ -10,6 +10,9 @@ import '../domain/judge_listen_choose.dart' show JudgeVerdict;
 import '../domain/listen_choose_question.dart';
 import '../domain/treasure_round.dart';
 import 'listen_choose_card.dart';
+import 'english_settlement.dart';
+
+import 'package:shared/widgets/settlement_panel.dart';
 
 /// 寻宝配对页面（WBS 8.6，英语-29）：把 TreasureRound 接到听选题库与 ListenChooseCard。
 /// 每处宝藏听一段音频，选出对应的选项；选错可再选，次数用完则宝藏错过。
@@ -39,6 +42,9 @@ class _TreasurePageState extends State<TreasurePage> {
   bool _loaded = false;
   JudgeVerdict? _verdict;
   int _cardSeed = 0;
+  List<ListenChooseQuestion> _bank = const [];
+  int _firstTry = 0;
+  final Set<int> _wrongSpots = {};
 
   @override
   void initState() {
@@ -60,14 +66,21 @@ class _TreasurePageState extends State<TreasurePage> {
     }
     if (!mounted) return;
     setState(() {
+      _bank = bank;
       _round = TreasureRound(bank);
       _loaded = true;
     });
   }
 
   void _choose(int index) {
+    final spot = _round!.currentIndex;
     final v = _round!.submit(index);
     if (v == JudgeVerdict.invalid) return;
+    if (v == JudgeVerdict.correct) {
+      if (!_wrongSpots.contains(spot)) _firstTry++;
+    } else {
+      _wrongSpots.add(spot);
+    }
     setState(() {
       _verdict = v;
       _cardSeed++; // 换新卡片，选项重新可选。
@@ -77,6 +90,31 @@ class _TreasurePageState extends State<TreasurePage> {
   @override
   Widget build(BuildContext context) {
     final r = _round;
+    if (_loaded && r!.questions.isNotEmpty && r.finished) {
+      return EnglishSettlement(
+        key: const Key('treasure-result'),
+        firstTryCorrect: _firstTry,
+        total: r.questions.length,
+        learned: [
+          for (final q in r.questions)
+            SettlementLearnedItem(
+              title: q.options[q.answerIndex],
+              explanation: q.explanation.isEmpty
+                  ? '听到的是：${q.options[q.answerIndex]}'
+                  : q.explanation,
+            ),
+        ],
+        replayLabel: '再挖一轮',
+        onReplay: () => setState(() {
+          _round = TreasureRound(_bank);
+          _firstTry = 0;
+          _wrongSpots.clear();
+          _verdict = null;
+          _cardSeed++;
+        }),
+        onBack: () => Navigator.of(context).maybePop(),
+      );
+    }
     return Scaffold(
       appBar: AppBar(
         title: const Text('寻宝配对'),
@@ -86,8 +124,6 @@ class _TreasurePageState extends State<TreasurePage> {
           ? const LxLoadingView()
           : r!.questions.isEmpty
           ? const Center(key: Key('treasure-empty'), child: Text('这个单元暂时没有宝藏'))
-          : r.finished
-          ? _result(r)
           : _spot(r),
     );
   }
@@ -150,19 +186,4 @@ class _TreasurePageState extends State<TreasurePage> {
       ],
     );
   }
-
-  Widget _result(TreasureRound r) => Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(r.succeeded ? Icons.diamond : Icons.explore_off, size: 64),
-        Text(
-          r.succeeded
-              ? '寻宝成功！找到 ${r.foundCount} / ${r.questions.length} 处'
-              : '宝藏没找够：找到 ${r.foundCount} / ${r.questions.length}，需要 ${r.treasuresNeeded}',
-          key: const Key('treasure-result'),
-        ),
-      ],
-    ),
-  );
 }
