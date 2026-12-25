@@ -15,10 +15,19 @@ class ParticleBenchPage extends StatefulWidget {
     super.key,
     required this.scoring,
     required this.task,
+    this.runLabel,
+    this.onTaskDone,
   });
 
   final ChemistryScoring scoring;
   final ParticleTask task;
+
+  /// 连续出题时的进度文字（如「第 2 / 4 题」）；单题入口为空。
+  final String? runLabel;
+
+  /// 连续出题时：本题做对后点「下一题」回调（参数为是否第一次检查就对）；
+  /// 为空则本页自己走结算页（单题入口）。
+  final void Function(bool firstTryCorrect)? onTaskDone;
 
   @override
   State<ParticleBenchPage> createState() => _ParticleBenchPageState();
@@ -65,6 +74,40 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
   @override
   Widget build(BuildContext context) {
     final t = widget.task;
+    if (_done && widget.onTaskDone != null) {
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: t.title,
+        report: ChemReportButton(targetId: t.title),
+        onClose: () => Navigator.of(context).maybePop(),
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (widget.runLabel != null) Text(widget.runLabel!),
+              const SizedBox(height: 12),
+              Text(
+                _firstOk ? '搭对了！' : '调整后搭对了。',
+                key: const Key('particle-run-ok'),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: LxColors.text,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(t.explain, style: const TextStyle(color: LxColors.text)),
+              const SizedBox(height: 16),
+              LxButton.primary(
+                key: const Key('particle-run-next'),
+                onPressed: () => widget.onTaskDone!(_firstOk),
+                label: '下一题',
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     if (_done) {
       return LessonScaffold(
         subject: 'chemistry',
@@ -159,6 +202,10 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (widget.runLabel != null) ...[
+          Text(widget.runLabel!, key: const Key('particle-run-label')),
+          const SizedBox(height: 8),
+        ],
         const Text(
           '点＋／－往台面放粒子，数一数，搭好后点「检查」；第一次检查就对才算一次答对，错了可以调整后再检查。',
           style: TextStyle(fontSize: 18, color: LxColors.text),
