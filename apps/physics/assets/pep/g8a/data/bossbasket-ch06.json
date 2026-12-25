@@ -18,7 +18,8 @@
     "cleared": "击败 Boss！造成 {damage} 点伤害。",
     "back": "下一步",
     "learnedSuffix": "",
-    "story": "看故事"
+    "story": "看故事",
+    "failedStars": "乐乐星级：☆☆☆（击败 Boss 得 3★，还差 {need} 点）"
   },
   "rounds": [
     {
@@ -45,9 +46,9 @@
           "why": "一元硬币约 6 克。"
         },
         {
-          "text": "一名中学生",
-          "basket": "kg",
-          "why": "中学生约 50 千克。"
+          "text": "一个排球",
+          "basket": "g",
+          "why": "排球约 260 克（0.26 千克）。"
         },
         {
           "text": "一头成年大象",

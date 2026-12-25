@@ -60,10 +60,10 @@ Future<void> playAll(
 
 void main() {
   storyTests();
-  test('六章数据都能读，卡片不少于 15 张、每章 3 轮', () {
+  test('六章数据都能读，卡片不少于 15 张、每章 3 轮（一至三章各加一轮计算或操作共 4 轮）', () {
     for (var n = 1; n <= 6; n++) {
       final d = load(n);
-      expect(d.rounds.length, 3, reason: 'ch$n');
+      expect(d.rounds.length, n <= 3 ? 4 : 3, reason: 'ch$n');
       expect(d.total, greaterThanOrEqualTo(15), reason: 'ch$n');
     }
   });
@@ -89,7 +89,7 @@ void main() {
     expect(find.textContaining('声音的传播'), findsWidgets);
     await t.tap(find.byKey(const Key('basket-retry')));
     await t.pump();
-    expect(find.textContaining('第 1 / 3 轮'), findsOneWidget);
+    expect(find.textContaining('第 1 / 4 轮'), findsOneWidget);
     expect(find.byKey(const Key('basket-card')), findsOneWidget);
   });
 

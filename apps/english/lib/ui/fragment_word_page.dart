@@ -5,6 +5,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
 import '../domain/fragment_word_round.dart';
+import '../domain/lesson_scope.dart';
 import '../domain/unit.dart';
 import '../feedback_entry.dart';
 import 'english_settlement.dart';
@@ -16,9 +17,12 @@ import 'lx_loading_view.dart';
 /// 拼好一个划掉一个。不限时、不扣分、不会输。第一次开局用发光圈教会点哪一片。
 /// 判定在 [FragmentWordRound]，词来自课本单元词表。
 class FragmentWordPage extends StatefulWidget {
-  const FragmentWordPage({super.key, required this.assetPath});
+  const FragmentWordPage({super.key, required this.assetPath, this.lesson});
 
   final String assetPath;
+
+  /// 课号（从 1 起）：只用本课和已学过各课的词；空则取整个单元（EN-T-473）。
+  final int? lesson;
 
   @override
   State<FragmentWordPage> createState() => _FragmentWordPageState();
@@ -46,7 +50,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
 
   void _start(Unit unit) {
     final words = fragmentWordsFrom([
-      for (final w in unit.words) (en: w.en, zh: w.zh),
+      ...unitWordsForLesson(unit, widget.lesson),
     ]);
     if (words == null) {
       _round = null;

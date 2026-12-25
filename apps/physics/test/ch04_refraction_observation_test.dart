@@ -35,8 +35,9 @@ void main() {
   test('每题 4 槽位、6 部件（2 个干扰项），引擎可启动', () {
     expect(data.builds.length, 2);
     for (final b in data.builds) {
-      expect(b.slots.length, 4);
-      expect(b.parts.length, 6);
+      // 水到空气那题多一个「反向延长线」槽；玻璃砖那题只拼入射、法线、折射 3 个槽。
+      expect(b.slots.length, b.id == 'refr-pool' ? 4 : 3);
+      expect(b.parts.length, b.id == 'refr-pool' ? 6 : 5);
       expect(b.parts.every((p) => p.label.isNotEmpty), isTrue);
       DragBuildEngine().start(buildRefractionConfig(data, b, onAnswer: (_) {}));
     }
@@ -85,6 +86,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(home: Ch04RefractionSeriesPage(source: src)),
     );
+    // 走查：预测前就要有折射示意图（分界面、法线、入射光线）。
+    expect(find.byKey(const Key('refr-figure')), findsOneWidget);
     for (var i = 0; i < 2; i++) {
       await tester.tap(find.text('向法线偏折').first);
       await tester.pump();
@@ -97,7 +100,7 @@ void main() {
         ('p-incident', 'incident'),
         ('p-normal', 'normal'),
         (i == 0 ? 'p-away' : 'p-toward', 'refracted'),
-        ('p-apparent', 'apparent'),
+        if (i == 0) ('p-apparent', 'apparent'),
       ]) {
         await tester.tap(find.byKey(ValueKey('part-$part')));
         await tester.pump();
@@ -109,7 +112,7 @@ void main() {
       await tester.tap(find.byKey(const Key('refr-build-next')));
       await tester.pump();
     }
-    expect(find.textContaining('获得 2★'), findsOneWidget);
+    expect(find.textContaining('光路完成 2 / 2'), findsOneWidget);
     expectSettlementShown();
     await expectLater(
       find.byType(MaterialApp),

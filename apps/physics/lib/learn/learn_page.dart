@@ -3,6 +3,7 @@ import '../core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/explain/explain.dart';
+import 'package:shared/explain/explain_demo.dart';
 import 'package:shared/feedback/feedback.dart';
 import 'package:shared/explain/explain_player.dart';
 import 'package:shared/story_film/story_film_all.dart';
@@ -13,6 +14,7 @@ import '../ch01_observation_page.dart';
 import '../feedback_entry.dart';
 import 'learn_data.dart';
 import 'learn_sim.dart';
+import 'learn_speaker.dart';
 import 'learn_texts.dart';
 
 class LearnLessonPage extends StatefulWidget {
@@ -61,6 +63,35 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
   LearnTexts? _tx;
   Object? _txError;
 
+  final LearnSpeaker _speaker = createDeviceSpeaker();
+  bool _speakerHint = false;
+
+  @override
+  void dispose() {
+    _speaker.stop();
+    super.dispose();
+  }
+
+  /// 本屏朗读内容：设备朗读兜底，文字只交给本机，不上传（PH-IN-102）。
+  String _spoken(LearnScreen s) {
+    switch (s.type) {
+      case LearnScreenType.check:
+        return '${s.check!.stem}。${s.check!.options.join('；')}';
+      case LearnScreenType.keypoints:
+        return '本节要点。${s.keyPoints.join('；')}';
+      default:
+        return s.text;
+    }
+  }
+
+  void _readAloud() {
+    if (!_speaker.supported) {
+      setState(() => _speakerHint = true);
+      return;
+    }
+    _speaker.speak(_spoken(_s));
+  }
+
   LearnScreen get _s => widget.lesson.screens[_i];
 
   void _go(int i, {bool replay = false}) {
@@ -68,7 +99,9 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
       _replayHint = replay;
       _i = i.clamp(0, widget.lesson.screens.length - 1);
       _picked = null;
+      _speakerHint = false;
     });
+    _speaker.stop();
     _maybeFinish();
   }
 
@@ -152,32 +185,57 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
               ),
             if (_replayHint)
               Text(tx['replayHint'], key: const Key('learn-replay-hint')),
-            if (_i == 0 && widget.explain != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: SizedBox(
-                  height: 300,
-                  child: ExplainPlayer(
-                    key: const Key('learn-explain'),
-                    lesson: widget.explain!,
-                    backendFactory:
-                        widget.explainBackendFactory ??
-                        VideoPlayerStoryFilmBackend.new,
-                  ),
-                ),
-              ),
             Expanded(
               child: LayoutBuilder(
                 builder: (context, c) => SingleChildScrollView(
                   child: ConstrainedBox(
                     constraints: BoxConstraints(minHeight: c.maxHeight),
                     // 纯文字屏内容居中放大，下半屏不留整块空白（PH-IN-42）。
-                    child: _centered(s)
-                        ? Center(child: _body(s, tx))
-                        : Align(
-                            alignment: Alignment.topCenter,
-                            child: _body(s, tx),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (_i == 0 && widget.explain != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 16),
+                            // 讲解片段随整屏一起滚动，不再固定 300 高自己内部滚（PH-IN-100）。
+                            child: ExplainPlayer(
+                              key: const Key('learn-explain'),
+                              lesson: widget.explain!,
+                              backendFactory:
+                                  widget.explainBackendFactory ??
+                                  VideoPlayerStoryFilmBackend.new,
+                            ),
                           ),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: IconButton(
+                            key: const Key('learn-speaker'),
+                            tooltip: '朗读这一屏',
+                            icon: const Icon(Icons.volume_up),
+                            onPressed: _readAloud,
+                          ),
+                        ),
+                        if (_speakerHint)
+                          const Text(
+                            '这台设备暂时不能朗读，请自己读一读。',
+                            key: Key('learn-speaker-hint'),
+                          ),
+                        _centered(s)
+                            ? Center(child: _body(s, tx))
+                            : Align(
+                                alignment: Alignment.topCenter,
+                                child: _body(s, tx),
+                              ),
+                        if (s.visual != null) ...[
+                          const SizedBox(height: 16),
+                          ExplainDemoView(
+                            key: ValueKey('learn-visual-$_i'),
+                            spec: s.visual!,
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
                 ),
               ),

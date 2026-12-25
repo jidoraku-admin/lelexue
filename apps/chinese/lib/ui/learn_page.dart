@@ -450,27 +450,32 @@ class KnowledgeCardBookPage extends StatelessWidget {
               children: [
                 const LxEmptyState(
                   key: ValueKey('cards-empty'),
-                  message: '学完一课就能收到一张要点卡',
+                  message: '把一课的「学」翻到最后一屏，就能领到这一课的要点卡',
                 ),
                 // 还没收到的卡先摆出空位，告诉孩子每一张在哪一课拿。
                 for (final l in lessons)
-                  LxCard(
-                    key: ValueKey('card-locked-${l.lesson}'),
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      children: [
-                        const Icon(
-                          Icons.lock_outline,
-                          color: LxColors.textSecondary,
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            '${l.title}：学完这一课来领',
-                            style: const TextStyle(color: LxColors.textSecondary),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: LxCard(
+                      key: ValueKey('card-locked-${l.lesson}'),
+                      padding: const EdgeInsets.all(12),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.lock_outline,
+                            color: LxColors.textSecondary,
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              '${l.title}：把这一课的「学」翻到最后一屏领卡',
+                              style: const TextStyle(
+                                color: LxColors.textSecondary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
               ],

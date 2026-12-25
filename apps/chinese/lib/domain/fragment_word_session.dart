@@ -38,9 +38,38 @@ Map<String, String> explanationsFromRounds(List<WordChainRound> rounds) {
 
 /// 一局取 [count] 个词：按轮次轮转，再玩一次换一组。
 List<String> pickFragmentWords(List<String> all, int round, {int count = 5}) {
-  if (all.length <= count) return List.of(all);
+  if (all.length <= count) {
+    // 词不多时也尽量去掉与前面重复字的词（只少一个词、至少留 3 个），碎片里不出现两个一样的字。
+    final kept = _noSharedChars(all, all.length);
+    return kept.length >= 3 && kept.length >= all.length - 1
+        ? kept
+        : List.of(all);
+  }
   final start = (round * count) % all.length;
-  return [for (var i = 0; i < count; i++) all[(start + i) % all.length]];
+  final rotated = [
+    for (var i = 0; i < all.length; i++) all[(start + i) % all.length],
+  ];
+  // 先挑互相没有重复字的词，碎片里不出现两个一模一样的字，免得分不清；不够再按顺序补。
+  final out = _noSharedChars(rotated, count);
+  for (final w in rotated) {
+    if (out.length >= count) break;
+    if (!out.contains(w)) out.add(w);
+  }
+  return out;
+}
+
+/// 依次挑词，跳过与已挑的词有相同字的词，最多 [count] 个。
+List<String> _noSharedChars(List<String> words, int count) {
+  final out = <String>[];
+  final chars = <int>{};
+  for (final w in words) {
+    if (out.length >= count) break;
+    if (w.runes.every((r) => !chars.contains(r))) {
+      out.add(w);
+      chars.addAll(w.runes);
+    }
+  }
+  return out;
 }
 
 enum FragmentOutcome { picked, struck, bounced, ignored }

@@ -135,6 +135,40 @@ void main() {
     expect(got.length, unit.length < 5 ? unit.length : 5);
   });
 
+  test('一局五条路：不同接龙字优先，同一个字不占多条（复验 凉 占 3/5）', () {
+    WordChainRound r(String id, String key) => WordChainRound(
+      id: id,
+      start: WordCard(id: 's$id', word: '词$key', key: key),
+      hand: const [],
+    );
+    final lesson = [
+      r('1', '凉'),
+      r('2', '凉'),
+      r('3', '秋'),
+      r('4', '凉'),
+      r('5', '树'),
+      r('6', '雨'),
+      r('7', '叶'),
+    ];
+    final got = roadRoundsForPlay(lesson, lesson);
+    expect(got.map((e) => e.start.key).toSet().length, 5);
+    expect(got.length, 5);
+  });
+
+  test('互为反向的同一条路（秋天→秋风、秋风→秋天）一局只出一条', () {
+    WordChainRound r(String id, String start, String link) => WordChainRound(
+      id: id,
+      start: WordCard(id: 's$id', word: start, key: '秋'),
+      hand: [
+        WordCard(id: 'h$id', word: link, key: '秋'),
+        WordCard(id: 'x$id', word: '雨水', key: '雨'),
+      ],
+    );
+    final rounds = [r('1', '秋天', '秋风'), r('2', '秋风', '秋天')];
+    final got = roadRoundsForPlay(rounds, rounds);
+    expect(got.length, 1);
+  });
+
   test('同接龙字连续不超 3 条', () {
     final base = _unit(1).first;
     final many = [

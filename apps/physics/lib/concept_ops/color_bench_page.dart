@@ -125,9 +125,23 @@ class _ColorBenchPageState extends State<ColorBenchPage> {
         _wrongOnce = true;
         _msg = t.kind == 'prism'
             ? _d.text('need', {'hint': _d.text('hintPrism')})
-            : '${_d.text('wrongMix')}${_d.text('retry')}';
+            : '${_d.text('wrongMix')}屏幕上现在是${_mixName()}。${_d.text('retry')}';
       }
     });
+  }
+
+  String _mixName() {
+    final k = (['r', 'g', 'b'].where(_on.contains)).join();
+    return switch (k) {
+      'r' => '红光',
+      'g' => '绿光',
+      'b' => '蓝光',
+      'rg' => '黄色光',
+      'rb' => '品红色光',
+      'gb' => '青色光',
+      'rgb' => '白光',
+      _ => '黑的（没有开灯）',
+    };
   }
 
   void _next() => setState(() {
@@ -198,7 +212,12 @@ class _ColorBenchPageState extends State<ColorBenchPage> {
         if (prismTask)
           GestureDetector(
             key: const Key('colorbench-prism'),
-            onTap: _solved ? null : () => setState(() => _prism = !_prism),
+            onTap: _solved
+                ? null
+                : () => setState(() {
+                    _prism = !_prism;
+                    _msg = null;
+                  }),
             child: _chip(_prism ? _d.text('prismOn') : _d.text('prismOff'), _prism),
           )
         else ...[
@@ -214,6 +233,7 @@ class _ColorBenchPageState extends State<ColorBenchPage> {
                       ? null
                       : () => setState(() {
                           _on.contains(id) ? _on.remove(id) : _on.add(id);
+                          _msg = null;
                         }),
                   child: _chip(_d.lampName(id), _on.contains(id)),
                 ),
@@ -279,7 +299,7 @@ class PrismPainter extends CustomPainter {
 
   void _text(Canvas c, String s, Offset at) {
     final tp = TextPainter(
-      text: TextSpan(text: s, style: const TextStyle(color: Colors.white70, fontSize: 11)),
+      text: TextSpan(text: s, style: TextStyle(fontFamily: LxTheme.fontFamily, color: Colors.white70, fontSize: 11)),
       textDirection: TextDirection.ltr,
     )..layout();
     tp.paint(c, at - Offset(tp.width / 2, 0));
@@ -329,7 +349,7 @@ class PrismPainter extends CustomPainter {
 
 /// 三个色光圆斑叠加（加色混合）：红 + 绿 = 黄，红 + 蓝 = 品红，红 + 绿 + 蓝 = 白。
 class MixPainter extends CustomPainter {
-  MixPainter(this.on);
+  MixPainter(Set<String> on) : on = Set.of(on);
   final Set<String> on;
 
   @override
@@ -358,5 +378,5 @@ class MixPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(MixPainter old) => old.on.join() != on.join();
+  bool shouldRepaint(MixPainter old) => old.on.length != on.length || !old.on.containsAll(on);
 }

@@ -162,6 +162,7 @@ class TemplateChecks extends StatefulWidget {
     super.key,
     required this.spec,
     required this.onPassed,
+    this.onFirstTry,
     this.source,
     this.mappingSource,
     this.bankFile,
@@ -170,6 +171,9 @@ class TemplateChecks extends StatefulWidget {
 
   final CheckSpec spec;
   final VoidCallback onPassed;
+
+  /// 过关时报告每道考验题「第一次作答是否答对」，由所在页面并入结算（星级随首次正确率）。
+  final void Function(List<bool> firstTry)? onFirstTry;
 
   /// 测试注入：题库 JSON。
   final String? source;
@@ -189,6 +193,7 @@ class _TemplateChecksState extends State<TemplateChecks> {
   CheckMapping? _mapping;
   List<Map<String, dynamic>> _queue = [];
   final List<Map<String, dynamic>> _wrong = [];
+  final List<bool> _firstTry = [];
   var _index = 0;
   var _replay = false;
   var _passed = false;
@@ -242,6 +247,7 @@ class _TemplateChecksState extends State<TemplateChecks> {
     final ok = i == q['answer'];
     setState(() {
       _chosen = i;
+      if (!_replay) _firstTry.add(ok);
       if (!ok && !_replay) _wrong.add(q);
     });
   }
@@ -263,6 +269,7 @@ class _TemplateChecksState extends State<TemplateChecks> {
     });
     if (_passed && !_reported) {
       _reported = true;
+      widget.onFirstTry?.call(List.of(_firstTry));
       widget.onPassed();
     }
   }

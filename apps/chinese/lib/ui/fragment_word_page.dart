@@ -45,6 +45,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
   int _round = 0;
   late FragmentWordSession _s = _make();
   bool _bounce = false;
+  String _bounceText = '';
   bool _guide = true;
   final _sfx = FragSfxPlayer();
 
@@ -62,8 +63,10 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
   void _tap(int i) {
     setState(() {
       _guide = false;
+      final tried = _s.pickedText + _s.fragments[i];
       final o = _s.tap(i);
       _bounce = o == FragmentOutcome.bounced;
+      if (_bounce) _bounceText = tried;
       final cue = fragSfxFor(o);
       if (cue != null) _sfx.play(cue);
       if (o == FragmentOutcome.struck && _s.isDone) widget.onComplete?.call();
@@ -183,8 +186,8 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
             height: 28,
             child: Center(
               child: _bounce
-                  ? const Text(
-                      '拼不成，碎片退回去了，再试试',
+                  ? Text(
+                      '「$_bounceText」不是上面的词，碎片退回去了，再试试',
                       key: ValueKey('frag-bounce'),
                       textAlign: TextAlign.center,
                       style: TextStyle(color: LxColors.textSecondary),

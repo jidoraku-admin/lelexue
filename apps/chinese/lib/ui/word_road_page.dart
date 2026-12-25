@@ -2,6 +2,8 @@
 // 接不上弹回（不扣分、无倒计时）；铺到终点小芽过桥。规则与会话沿用 WordChainSession。
 // 连错 2 次高亮可接的牌；完成说「你接对了 N 条路」。
 
+import 'dart:math' show Random;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
@@ -19,11 +21,11 @@ import '../feedback_entry.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
-/// 重排题序，使同一接龙字连续不超过 [maxRun] 条路（不累七条）。
+/// 重排题序，使相邻两条路不用同一个接龙字（maxRun 默认 1）。
 /// 贪心：每次取第一条不会造成超限的；取不到时按原序（数据本身无法满足）。
 List<WordChainRound> orderRoadRounds(
   List<WordChainRound> rounds, {
-  int maxRun = 3,
+  int maxRun = 1,
 }) {
   final left = List.of(rounds);
   final out = <WordChainRound>[];
@@ -47,13 +49,46 @@ List<WordChainRound> roadRoundsForPlay(
   List<WordChainRound> lesson,
   List<WordChainRound> unit, {
   int count = 5,
+  Random? rng,
 }) {
-  final out = List.of(lesson);
-  for (final r in unit) {
+  // 先按接龙字各取一条（本课优先，不足用单元内的补），再用同字的补满，
+  // 避免一局五条路里同一个字占三条、前后两条几乎一样。
+  // 每次打开随机取：同一课再玩一局，路和顺序不再一模一样。
+  // [rng] 为 null 时保持原序（测试可复现），入口传 Random() 才随机。
+  List<WordChainRound> mix(List<WordChainRound> l) =>
+      rng == null ? l : (List.of(l)..shuffle(rng));
+  final pool = [
+    ...mix(lesson),
+    ...mix([
+      for (final r in unit)
+        if (!lesson.contains(r)) r,
+    ]),
+  ];
+  final out = <WordChainRound>[];
+  final keys = <String>{};
+  // 互为反向的同一条路（秋天→秋风、秋风→秋天）只算一条：看起始词加接上的词是不是同一批。
+  final seen = <String>{};
+  String sig(WordChainRound r) => ([
+    r.start.word,
+    for (final c in r.hand)
+      if (c.key == r.start.key) c.word,
+  ]..sort()).join('|');
+  for (final r in pool) {
     if (out.length >= count) break;
-    if (!out.contains(r)) out.add(r);
+    if (!keys.contains(r.start.key) && !seen.contains(sig(r))) {
+      keys.add(r.start.key);
+      seen.add(sig(r));
+      out.add(r);
+    }
   }
-  return out.take(count).toList();
+  for (final r in pool) {
+    if (out.length >= count) break;
+    if (!out.contains(r) && !seen.contains(sig(r))) {
+      seen.add(sig(r));
+      out.add(r);
+    }
+  }
+  return out;
 }
 
 class WordRoadPage extends StatefulWidget {
@@ -130,7 +165,7 @@ class _WordRoadPageState extends State<WordRoadPage> {
   }
 
   void _again() => setState(() {
-    _queue = orderRoadRounds(widget.rounds);
+    _queue = orderRoadRounds(List.of(widget.rounds)..shuffle());
     _index = 0;
     _roads = 0;
     _firstTry = 0;

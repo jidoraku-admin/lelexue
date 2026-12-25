@@ -818,7 +818,7 @@
         "options": [
           "粘",
           "枯",
-          "沾"
+          "姑"
         ],
         "answerIndex": 0
       },
@@ -1840,17 +1840,6 @@
         "answerIndex": 2
       },
       {
-        "id": "tr16",
-        "lesson": 5,
-        "sentence": "小鸟站在枝头快乐地___。",
-        "options": [
-          "歌唱",
-          "哭泣",
-          "沉睡"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr17",
         "lesson": 5,
         "sentence": "这条围巾上有漂亮的花朵___。",
@@ -1873,39 +1862,6 @@
         "answerIndex": 0
       },
       {
-        "id": "tr19",
-        "lesson": 5,
-        "sentence": "沿着这条小路走到___，就能看见小河。",
-        "options": [
-          "尽头",
-          "开头",
-          "正中"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr20",
-        "lesson": 6,
-        "sentence": "夏天的夜晚，微风吹来，觉得很___。",
-        "options": [
-          "闷热",
-          "寒冷",
-          "凉爽"
-        ],
-        "answerIndex": 2
-      },
-      {
-        "id": "tr21",
-        "lesson": 6,
-        "sentence": "秋天到了，院子里的___开得正艳。",
-        "options": [
-          "菊花",
-          "大雪",
-          "雷声"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr22",
         "lesson": 6,
         "sentence": "今年风调雨顺，田里喜获___。",
@@ -1913,17 +1869,6 @@
           "丰收",
           "歉收",
           "荒废"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr23",
-        "lesson": 6,
-        "sentence": "重阳节，爷爷在院子里摆了几盆___。",
-        "options": [
-          "菊花",
-          "荷花",
-          "梅花"
         ],
         "answerIndex": 0
       },
@@ -1944,8 +1889,8 @@
         "sentence": "听到好消息，大家___点头微笑。",
         "options": [
           "频频",
-          "悄悄",
-          "默默"
+          "清凉",
+          "松果"
         ],
         "answerIndex": 0
       },
@@ -2073,7 +2018,7 @@
       {
         "id": "tr37",
         "lesson": 5,
-        "sentence": "他读课文的声音清晰而___。",
+        "sentence": "天气晴___，万里无云。",
         "options": [
           "朗",
           "郎",

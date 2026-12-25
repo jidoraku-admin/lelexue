@@ -60,6 +60,8 @@ void main() {
       MaterialApp(home: Ch04ReflectionObservationPage(data: data)),
     );
     expect(find.byKey(const Key('refl-compare')), findsNothing);
+    // 走查：预测前就要有图（镜面、法线、入射光线），题面说「图中灰线是法线」。
+    expect(find.byKey(const Key('refl-diagram')), findsOneWidget);
     await tester.tap(find.byKey(const Key('refl-rel-equal')));
     await tester.pump();
     await tester.tap(find.byKey(const Key('refl-deg-20')));

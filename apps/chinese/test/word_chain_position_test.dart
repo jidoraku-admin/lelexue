@@ -8,7 +8,7 @@ import 'volume_paths.dart';
 
 // CH-124：接龙手牌按「单元号＋题 id」固定洗牌，第 1 张牌可接的占比 ≤50%，key 与词一一对应。
 void main() {
-  test('33 题手牌：第 1 张为可接牌的占比 ≤50%，洗牌稳定，词与 key 对应不变', () {
+  test('31 题手牌：第 1 张为可接牌的占比 ≤50%，洗牌稳定，词与 key 对应不变', () {
     var total = 0;
     var firstLinkable = 0;
     for (var u = 1; u <= 8; u++) {
@@ -37,7 +37,7 @@ void main() {
         }
       }
     }
-    expect(total, 33);
+    expect(total, 31);
     expect(firstLinkable / total, lessThanOrEqualTo(0.5));
   });
 }

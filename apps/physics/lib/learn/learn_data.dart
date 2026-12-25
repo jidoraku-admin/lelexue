@@ -2,6 +2,9 @@
 // <册根>/learn/chNN.json（路径经 physicsLearn 由目录给出），一章一个文件、一节一条；数据由 PH-IN-16/17 提供。
 import 'dart:convert';
 
+import 'package:shared/explain/explain.dart' show ExplainDemoSpec;
+import 'package:shared/explain/explain_demo.dart' show validateExplainDemo;
+
 import '../core/catalog.dart';
 import '../core/physics_assets.dart';
 import '../data/option_shuffle.dart';
@@ -33,6 +36,7 @@ class LearnScreen {
     this.formula,
     this.check,
     this.keyPoints = const [],
+    this.visual,
   });
 
   final LearnScreenType type;
@@ -42,6 +46,12 @@ class LearnScreen {
   final String? formula;
   final LearnCheck? check;
   final List<String> keyPoints;
+
+  /// 本屏配的小演示（PH-IN-102）：共通演示模板名＋数据，校验通过才有；sim 屏用 simId，不需要。
+  final ExplainDemoSpec? visual;
+
+  /// 本屏有图或可拖/点的演示：有合法 visual，或本身是 sim 屏。
+  bool get hasVisual => visual != null || (simId != null && simId!.isNotEmpty);
 }
 
 class LearnLesson {
@@ -88,6 +98,11 @@ List<LearnLesson> parseLearnChapter(String raw) {
   }
 }
 
+ExplainDemoSpec? _visual(Object? raw) {
+  final v = ExplainDemoSpec.tryFromJson(raw);
+  return v != null && validateExplainDemo(v).isEmpty ? v : null;
+}
+
 LearnScreen _parseScreen(Map<String, dynamic> s, int Function() nextCheck) {
   final c = s['check'] as Map<String, dynamic>?;
   final sh = c == null
@@ -113,6 +128,7 @@ LearnScreen _parseScreen(Map<String, dynamic> s, int Function() nextCheck) {
             replayScreen: (c['replayScreen'] as int?) ?? 0,
           ),
     keyPoints: ((s['keyPoints'] as List?) ?? const []).cast<String>(),
+    visual: _visual(s['visual']),
   );
 }
 
