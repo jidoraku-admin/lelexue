@@ -1144,8 +1144,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
             ),
           ),
         ),
+      // 字词连线（趣味 3 分、不合格）由课内「配对消除 · 字词」取代，同一批本单元字词数据。
       for (final g in pinyinGroups(_pointGroups, unit: _unit))
-        if (buildTextbookPointMatchConfig(g, widget.onAnswer) != null)
+        if (!isWordLinkGroup(g) &&
+            buildTextbookPointMatchConfig(g, widget.onAnswer) != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: LxButton.secondary(
@@ -1260,7 +1262,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
               },
             ),
           ),
-        if (buildTextbookPointMatchConfig(g, widget.onAnswer) != null)
+        if (!isWordLinkGroup(g) &&
+            buildTextbookPointMatchConfig(g, widget.onAnswer) != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: LxButton.secondary(
