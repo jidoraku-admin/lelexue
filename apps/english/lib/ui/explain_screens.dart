@@ -157,41 +157,59 @@ class _ScreenCardState extends State<_ScreenCard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(children: [
-                Expanded(
-                  child: Text(widget.title,
-                      style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: LxColors.text)),
-                ),
-                IconButton(
-                  key: Key('explainSpeaker-${widget.title}'),
-                  tooltip: '朗读',
-                  icon: const Icon(Icons.volume_up),
-                  onPressed: _play,
-                ),
-              ]),
               Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      widget.title,
+                      style: TextStyle(
+                        fontFamily: LxTheme.fontFamily,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: LxColors.text,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    key: Key('explainSpeaker-${widget.title}'),
+                    tooltip: '朗读',
+                    icon: const Icon(Icons.volume_up),
+                    onPressed: _play,
+                  ),
+                ],
+              ),
+              Wrap(
                 key: Key('explainVisual-${widget.title}'),
-                mainAxisAlignment: MainAxisAlignment.center,
+                alignment: WrapAlignment.center,
                 children: [
                   for (var i = 0; i < v.icons.length; i++)
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: Column(children: [
-                        Icon(v.icons[i], size: 40, color: LxColors.text),
-                        if (i < v.words.length)
-                          Text(v.words[i],
-                              style: const TextStyle(fontSize: 12)),
-                      ]),
+                      child: Column(
+                        children: [
+                          Icon(v.icons[i], size: 40, color: LxColors.text),
+                          if (i < v.words.length)
+                            Text(
+                              v.words[i],
+                              style: TextStyle(
+                                fontFamily: LxTheme.fontFamily,
+                                fontSize: 12,
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
                 ],
               ),
               const SizedBox(height: 8),
-              Text(widget.text,
-                  style: const TextStyle(
-                      fontSize: UiTokens.bodyFont, color: LxColors.text)),
+              Text(
+                widget.text,
+                style: TextStyle(
+                  fontFamily: LxTheme.fontFamily,
+                  fontSize: UiTokens.bodyFont,
+                  color: LxColors.text,
+                ),
+              ),
             ],
           ),
         ),

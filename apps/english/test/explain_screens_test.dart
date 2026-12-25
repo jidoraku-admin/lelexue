@@ -24,16 +24,18 @@ void main() {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: SingleChildScrollView(
-          child: EnglishExplainScreens(
-            lesson: lesson,
-            speak: (t) async => spoken.add(t),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: EnglishExplainScreens(
+              lesson: lesson,
+              speak: (t) async => spoken.add(t),
+            ),
           ),
         ),
       ),
-    ));
+    );
     expect(find.byKey(const Key('explainVisual-演示')), findsOneWidget);
     expect(find.textContaining('动手试一试：'), findsOneWidget);
     await tester.tap(find.byKey(const Key('explainSpeaker-是什么')));

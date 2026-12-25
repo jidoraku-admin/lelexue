@@ -40,6 +40,8 @@ void main() {
       lessThanOrEqualTo(960),
     );
     await tester.ensureVisible(find.text('学会了'));
+    await tester.ensureVisible(find.text('学会了'));
+    await tester.pump();
     await tester.tap(find.text('学会了'));
     await tester.pumpAndSettle();
     expect(result, isTrue);

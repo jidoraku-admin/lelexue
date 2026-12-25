@@ -82,19 +82,28 @@ class ExplainPage extends StatelessWidget {
     final demo = lesson.demo;
     return SingleChildScrollView(
       key: const Key('english-explain'),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(lesson.title,
-            style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: LxColors.text)),
-        const SizedBox(height: 8),
-        EnglishExplainScreens(lesson: lesson),
-        if (demo != null) ExplainDemoView(spec: demo),
-        const SizedBox(height: 12),
-        LxButton.primary(
-            label: '学会了', onPressed: () => Navigator.of(context).pop(true)),
-      ]),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            lesson.title,
+            style: TextStyle(
+              fontFamily: LxTheme.fontFamily,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: LxColors.text,
+            ),
+          ),
+          const SizedBox(height: 8),
+          EnglishExplainScreens(lesson: lesson),
+          if (demo != null) ExplainDemoView(spec: demo),
+          const SizedBox(height: 12),
+          LxButton.primary(
+            label: '学会了',
+            onPressed: () => Navigator.of(context).pop(true),
+          ),
+        ],
+      ),
     );
   }
 }
