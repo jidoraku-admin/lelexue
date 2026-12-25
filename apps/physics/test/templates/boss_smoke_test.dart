@@ -16,6 +16,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../support/knowledge_fixture.dart';
+import '../support/settlement_expect.dart';
 
 // PH-IN-41：第二至六章 Boss 页 390/1280 冒烟（第一章 Boss 见 ch01_boss_test）。
 // 打开后有题面和选项；全部答对后显示「击败 Boss」。
@@ -48,6 +49,8 @@ void main() {
     }
     expect(t.takeException(), isNull);
     expect(find.textContaining('击败 Boss'), findsOneWidget);
+    // PH-IN-83：走到结算页能看到乐乐、星级、下一步。
+    expectSettlementShown();
   }
 
   for (final s in sizes.entries) {
