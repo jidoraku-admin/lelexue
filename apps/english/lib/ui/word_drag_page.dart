@@ -11,6 +11,7 @@ import '../data/unit_repository.dart';
 import '../domain/unit.dart';
 import '../domain/word_drag_adapter.dart';
 import '../domain/word_drag_round.dart';
+import 'en_drag_build_view.dart';
 import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 import 'word_icon.dart';
@@ -150,7 +151,10 @@ class _WordDragPageState extends State<WordDragPage> {
                 Text(
                   item.zh,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 20),
+                  style: TextStyle(
+                    fontFamily: LxTheme.fontFamily,
+                    fontSize: 20,
+                  ),
                 ),
                 TextButton.icon(
                   key: const ValueKey('word-drag-listen'),
@@ -165,7 +169,7 @@ class _WordDragPageState extends State<WordDragPage> {
                   child: SingleChildScrollView(
                     reverse: true,
                     child: EnDragScope(
-                      child: DragBuildView(
+                      child: EnBuildView(
                         key: ValueKey(
                           'word-drag-${r.index}-${r.engine.hashCode}',
                         ),
