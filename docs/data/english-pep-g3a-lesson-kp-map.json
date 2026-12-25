@@ -664,7 +664,8 @@
          "english.g3.pep.u02.tr001"
         ],
         "father": [
-         "english.g3.pep.u02.ch004"
+         "english.g3.pep.u02.ch004",
+         "english.g3.pep.u02.lc011"
         ],
         "grandfather": [
          "english.g3.pep.u02.ch021",
@@ -697,9 +698,6 @@
         "How do you do": [
          "english.g3.pep.u02.ch014",
          "english.g3.pep.u02.ch019"
-        ],
-        "How are you": [
-         "english.g3.pep.u02.ch013"
         ]
        },
        "status": "covered"
@@ -1600,7 +1598,6 @@
          "u4-a",
          "u4-b",
          "u4-c",
-         "u4-d",
          "cards",
          "explain:u4-a",
          "explain:u4-c"
@@ -1665,6 +1662,7 @@
         "apple": [
          "u4-a",
          "u4-c",
+         "u4-d",
          "cards",
          "explain:u4-c"
         ],
@@ -1772,7 +1770,6 @@
         "We can water": [
          "u4-b",
          "u4-c",
-         "u4-d",
          "cards",
          "explain:u4-b",
          "explain:u4-c"
@@ -1865,14 +1862,12 @@
         "flower": [
          "u4-b",
          "u4-c",
-         "u4-d",
          "cards",
          "explain:u4-b",
          "explain:u4-c"
         ],
         "grass": [
          "u4-b",
-         "u4-d",
          "cards"
         ],
         "garden": [
@@ -1884,7 +1879,6 @@
         "plant": [
          "u4-b",
          "u4-c",
-         "u4-d",
          "cards",
          "explain:u4-b",
          "explain:u4-c"
@@ -1902,6 +1896,7 @@
         "them": [
          "u4-b",
          "u4-c",
+         "u4-d",
          "cards"
         ]
        },
@@ -1917,17 +1912,16 @@
          "english.g3.pep.u04.ch012"
         ],
         "tree": [
-         "english.g3.pep.u04.ch018",
          "english.g3.pep.u04.ch032",
-         "english.g3.pep.u04.ch033"
+         "english.g3.pep.u04.ch033",
+         "english.g3.pep.u04.ch035"
         ],
         "flower": [
          "english.g3.pep.u04.ch008",
          "english.g3.pep.u04.ch014",
-         "english.g3.pep.u04.ch018"
+         "english.g3.pep.u04.ch022"
         ],
         "grass": [
-         "english.g3.pep.u04.ch018",
          "english.g3.pep.u04.tr003"
         ],
         "garden": [
@@ -1968,7 +1962,6 @@
         "Plants need": [
          "u4-b",
          "u4-c",
-         "u4-d",
          "cards",
          "explain:u4-b",
          "explain:u4-c"
@@ -1978,7 +1971,7 @@
         "Plants need": [
          "english.g3.pep.u04.ch008",
          "english.g3.pep.u04.ch009",
-         "english.g3.pep.u04.ch021"
+         "english.g3.pep.u04.ch022"
         ]
        },
        "status": "covered"
@@ -2105,6 +2098,8 @@
         ],
         "It's green": [
          "u5-a",
+         "u5-c",
+         "u5-d",
          "cards"
         ],
         "It's orange": [
@@ -2118,6 +2113,7 @@
          "english.g3.pep.u05.ch005"
         ],
         "It's green": [
+         "english.g3.pep.u05.ch013",
          "english.g3.pep.u05.ch035"
         ],
         "It's orange": [
@@ -2171,6 +2167,8 @@
         "green": [
          "u5-a",
          "u5-b",
+         "u5-c",
+         "u5-d",
          "cards",
          "explain:u5-a",
          "explain:u5-b"
@@ -2218,9 +2216,9 @@
        },
        "practice": {
         "green": [
-         "english.g3.pep.u05.ch024",
-         "english.g3.pep.u05.ch026",
-         "english.g3.pep.u05.ch027"
+         "english.g3.pep.u05.ch013",
+         "english.g3.pep.u05.ch022",
+         "english.g3.pep.u05.ch026"
         ],
         "blue": [
          "english.g3.pep.u05.ch003",
@@ -2272,7 +2270,14 @@
         "Tt",
         "Uu"
        ],
-       "study": {},
+       "study": {
+        "Qq": [
+         "u5-d"
+        ],
+        "Uu": [
+         "u5-d"
+        ]
+       },
        "practice": {},
        "status": "covered"
       }
@@ -2306,7 +2311,8 @@
        "practice": {
         "What colours do you like": [
          "english.g3.pep.u05.ch030",
-         "english.g3.pep.u05.ch031"
+         "english.g3.pep.u05.ch031",
+         "english.g3.pep.u05.lc011"
         ],
         "I like red and pink": [
          "english.g3.pep.u05.ch031"
@@ -2400,7 +2406,7 @@
         "red": [
          "english.g3.pep.u05.ch017",
          "english.g3.pep.u05.ch018",
-         "english.g3.pep.u05.ch022"
+         "english.g3.pep.u05.ch027"
         ],
         "white": [
          "english.g3.pep.u05.ch002",
@@ -2499,15 +2505,15 @@
      "points": [
       {
        "id": "en.g3a.u05.c.project-self",
-       "name": "Project 颜色翻翻书与 Self-check",
+       "name": "Project 颜色书与 Self-check",
        "pages": "p58-59",
        "kind": "project",
        "terms": [
-        "翻翻书",
+        "颜色书",
         "Self-check"
        ],
        "study": {
-        "翻翻书": [
+        "颜色书": [
          "u5-d"
         ],
         "Self-check": [
@@ -2515,9 +2521,8 @@
         ]
        },
        "practice": {
-        "翻翻书": [
-         "english.g3.pep.u05.ch022",
-         "english.g3.pep.u05.ch023"
+        "颜色书": [
+         "english.g3.pep.u05.ch022"
         ],
         "Self-check": [
          "english.g3.pep.u05.ch024",

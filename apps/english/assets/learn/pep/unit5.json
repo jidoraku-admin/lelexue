@@ -62,16 +62,16 @@
     {
       "lessonId": "u5-d",
       "screens": [
-        {"type": "scene", "text": "彩虹画好了，Mike想把学到的颜色做成一本颜色翻翻书，送给同学。"},
-        {"type": "pattern", "text": "Project 颜色翻翻书：每一页盖一块颜色的小翻页，翻开后下面写这个颜色，比如 red、blue。两种颜色叠在一起，还能混出新颜色：Red and blue make purple.", "words": ["red", "blue"]},
-        {"type": "pattern", "text": "做完介绍给大家：What colour is it? 翻开看，It's yellow. 最后说 I like yellow.（我喜欢黄色。）", "words": []},
-        {"type": "pattern", "text": "Self-check 自我检查：我会问 What colour is it? 吗？我会答 It's ___. 吗？我会说 I like ___. 吗？都会了就给自己画颗星。"},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "翻翻书翻开一页是蓝色，同学问 What colour is it?，你可以答？", "options": ["It's blue.", "Yes, I do.", "Come in."], "answer": 0, "replayScreen": 2}}
+        {"type": "scene", "text": "彩虹画好了，Mike想把学到的颜色做成一本颜色书，送给同学。"},
+        {"type": "pattern", "text": "Project 颜色书：先把东西和颜色配对，再加上颜色标签（比如 green）；然后选自己喜欢的颜色，做成一本书。两种颜色叠在一起，还能混出新颜色：Red and blue make purple.", "words": ["red", "blue"]},
+        {"type": "pattern", "text": "做完介绍给大家：This is my book. I like yellow, red and blue.（我喜欢黄色、红色和蓝色。）", "words": []},
+        {"type": "pattern", "text": "Self-check 自我检查：我会说自己看到和喜欢的颜色吗？我会说东西的颜色吗？我会说颜色的含义吗？我会读写 Qq–Uu 吗？对着四条，选一个小怪物表情评一评自己：还要帮忙 / 基本会了 / 我会了。"},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "同学指着一只绿色的东西问 What colour is it?，你可以答？", "options": ["It's green.", "Yes, I do.", "Come in."], "answer": 0, "replayScreen": 2}}
       ],
       "keyPoints": [
-        "翻翻书：翻开页写颜色名。",
+        "颜色书：东西和颜色配对，加颜色标签。",
         "问颜色用 What colour is it?",
-        "Self-check：会的就画星。"
+        "Self-check：选小怪物表情评一评自己。"
       ]
     }
   ]
