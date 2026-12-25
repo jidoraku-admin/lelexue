@@ -7,7 +7,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
-    show ChoiceState, ChoiceTile, LessonScaffold, LxColors, SettlementPanel;
+    show
+        ChoiceState,
+        ChoiceTile,
+        GameSubmitButton,
+        LessonScaffold,
+        LxColors,
+        SettlementPanel;
 
 import '../domain/match_session.dart';
 import '../domain/streak.dart';
@@ -24,6 +30,7 @@ class PairEliminatePage extends StatefulWidget {
     this.matchConfig,
     this.fallingConfig,
     this.question = '',
+    this.groupSize,
     this.rightOrder,
     this.onSpeak,
     this.onExit,
@@ -40,6 +47,10 @@ class PairEliminatePage extends StatefulWidget {
   /// 找字题干，例如「选出偏旁为扌的字」。
   final String question;
 
+  /// 字音模式每组最多几对；为空则一页全出。分组时每组做完点「下一组」，
+  /// 最后一组做完才出结算（CH-137：14 对挤一页，改每组 6 对）。
+  final int? groupSize;
+
   /// 测试时固定拼音列顺序。
   final List<int>? rightOrder;
 
@@ -54,6 +65,8 @@ class PairEliminatePage extends StatefulWidget {
 
 class _PairEliminatePageState extends State<PairEliminatePage> {
   late MatchSession _match;
+  int _group = 0;
+  int _doneBefore = 0;
   final _streak = Streak();
 
   /// 配错或点错的次数，结算页据此算「一次答对」题数。
@@ -84,7 +97,9 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
     _gone.clear();
     _glow = {};
     if (_isPinyin) {
-      _match = MatchSession(widget.matchConfig!, rightOrder: widget.rightOrder);
+      _group = 0;
+      _doneBefore = 0;
+      _startGroup();
       _feedback = '把字卡拖到它的拼音上';
     } else {
       final c = widget.fallingConfig!;
@@ -93,8 +108,39 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
     }
   }
 
+  void _startGroup() {
+    final c = widget.matchConfig!;
+    final n = widget.groupSize;
+    final pairs = n == null
+        ? c.pairs
+        : c.pairs.skip(_group * n).take(n).toList();
+    _match = MatchSession(
+      MatchConfig(onAnswer: c.onAnswer, pairs: pairs),
+      rightOrder: n == null ? widget.rightOrder : null,
+    );
+  }
+
+  int get _groupCount {
+    final n = widget.groupSize;
+    if (!_isPinyin || n == null) return 1;
+    return (widget.matchConfig!.pairs.length + n - 1) ~/ n;
+  }
+
+  bool get _groupDone => _isPinyin && _match.isComplete;
+  bool get _hasNextGroup => _groupDone && _group + 1 < _groupCount;
+
+  void _nextGroup() {
+    setState(() {
+      _doneBefore += _match.matchedCount;
+      _group++;
+      _bounce = false;
+      _feedback = '把字卡拖到它的拼音上';
+      _startGroup();
+    });
+  }
+
   bool get _done => _isPinyin
-      ? _match.isComplete
+      ? _match.isComplete && !_hasNextGroup
       : widget.fallingConfig!.targets.every((t) => _gone.contains(t.id));
 
   void _finishIfDone() {
@@ -320,7 +366,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
         ? widget.matchConfig!.pairs.length
         : widget.fallingConfig!.targets.length;
     final step = _isPinyin
-        ? _match.matchedCount
+        ? _doneBefore + _match.matchedCount
         : widget.fallingConfig!.targets
               .where((t) => _gone.contains(t.id))
               .length;
@@ -371,6 +417,14 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
                     onBackToLesson:
                         widget.onExit ??
                         () => Navigator.maybeOf(context)?.maybePop(),
+                  )
+                : _hasNextGroup
+                ? Center(
+                    child: GameSubmitButton(
+                      key: const ValueKey('pair-next-group'),
+                      onPressed: _nextGroup,
+                      label: '下一组（${_group + 1}/$_groupCount）',
+                    ),
                   )
                 : SingleChildScrollView(
                     child: _isPinyin ? _pinyinBoard() : _radicalBoard(),
