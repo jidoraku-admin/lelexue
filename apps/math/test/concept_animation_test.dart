@@ -42,9 +42,7 @@ void main() {
     expect(find.byKey(const Key('prompt')), findsOneWidget);
   });
 
-  testWidgets('MA-04-i：k006 答题前播一次六个面动画，k003 无动画（MA-69：并排计数、遮挡已移出本册）', (
-    tester,
-  ) async {
+  testWidgets('MA-04-i：k006 答题前播一次六个面动画，k003 无动画（MA-69：并排计数、遮挡已移出本册）', (tester) async {
     const k003 = Unit01Item(
       id: 'math.g3.v1.u01.k003',
       game: 'observe_choice',
@@ -83,7 +81,9 @@ void main() {
   });
 
   testWidgets('MA-04-i：六个面动画逐镜字幕且减少动态效果时仍可播完', (tester) async {
-    for (final kind in [ConceptKind.cubeFaces]) {
+    for (final kind in [
+      ConceptKind.cubeFaces,
+    ]) {
       var done = 0;
       await tester.pumpWidget(
         MaterialApp(

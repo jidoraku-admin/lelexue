@@ -21,10 +21,7 @@ Future<void> _check(WidgetTester t, Widget page) async {
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
   await t.pumpWidget(
-    MaterialApp(
-      theme: LxTheme.theme(),
-      home: Scaffold(body: page),
-    ),
+    MaterialApp(theme: LxTheme.theme(), home: Scaffold(body: page)),
   );
   final button = find.byType(FilledButton);
   expect(button, findsOneWidget);

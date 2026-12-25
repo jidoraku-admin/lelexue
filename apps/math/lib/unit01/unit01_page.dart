@@ -6,10 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/widgets/widgets.dart' hide XpBar;
 
+import '../build/math_settlement.dart';
 import '../learn/learn_data.dart';
 import '../mastery/mastery_rules.dart';
 import '../mastery/mastery_tracker.dart';
-import '../build/math_settlement.dart';
 import '../layout/math_layout.dart';
 import 'concept_animation.dart';
 import '../unlock/island1_intro.dart';
@@ -578,7 +578,10 @@ class _FillInputState extends State<_FillInput> {
     children: [
       for (var i = 0; i < _controllers.length; i++) ...[
         if (widget.locked)
-          Text('第 ${i + 1} 空：${_controllers[i].text}', key: Key('fill-done-$i'))
+          Text(
+            '第 ${i + 1} 空：${_controllers[i].text}',
+            key: Key('fill-done-$i'),
+          )
         else
           LxTextField(
             key: Key('fill-$i'),

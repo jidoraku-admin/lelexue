@@ -72,7 +72,9 @@ bool judgeChoice(Unit01Item item, String choice) {
 /// 同一道题每次顺序相同，便于复现；不同题答案位置分散。
 List<String> displayOptions(Unit01Item item) {
   final answerIndex = item.options.indexOf(item.answer);
-  if (item.options.length < 2 || item.options.length > 6 || answerIndex < 0) {
+  if (item.options.length < 2 ||
+      item.options.length > 6 ||
+      answerIndex < 0) {
     return item.options.toList();
   }
   // MA-93：改用共通 shuffleChoiceOptions（Web 与 VM 序列一致）。

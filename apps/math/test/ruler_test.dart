@@ -87,10 +87,7 @@ void main() {
       final est = _all().firstWhere((i) => i.tolerance > 0);
       expect(judgeRuler(est, est.objectMm + est.tolerance).correct, isTrue);
       expect(judgeRuler(est, est.objectMm - est.tolerance).correct, isTrue);
-      expect(
-        judgeRuler(est, est.objectMm + est.tolerance + 1).correct,
-        isFalse,
-      );
+      expect(judgeRuler(est, est.objectMm + est.tolerance + 1).correct, isFalse);
     });
     test('读数随单位换算：85 毫米＝8.5 厘米，换算靠常量表', () {
       expect(rulerReading(85, 'mm'), '85 毫米');
@@ -113,35 +110,22 @@ void main() {
     test('非法数据抛 FormatException', () {
       expect(() => parseRulerItems('{}'), throwsFormatException);
       expect(() => parseRulerItems('{"items":[]}'), throwsFormatException);
-      expect(
-        () => parseRulerItems(_one({'variant': 'x'})),
-        throwsFormatException,
-      );
-      expect(
-        () => parseRulerItems(_one({'objectMm': 0})),
-        throwsFormatException,
-      );
+      expect(() => parseRulerItems(_one({'variant': 'x'})), throwsFormatException);
+      expect(() => parseRulerItems(_one({'objectMm': 0})), throwsFormatException);
       expect(
         () => parseRulerItems(_one({'objectMm': 150})),
         throwsFormatException,
         reason: '尺子比物体短，不可达',
       );
       expect(
-        () => parseRulerItems(
-          _one({
-            'allowedUnits': ['km'],
-          }),
-        ),
+        () => parseRulerItems(_one({'allowedUnits': ['km']})),
         throwsFormatException,
       );
       expect(
         () => parseRulerItems(_one({'knowledgePoint': 'bad'})),
         throwsFormatException,
       );
-      expect(
-        () => parseRulerItems(_one({'tolerance': -1})),
-        throwsFormatException,
-      );
+      expect(() => parseRulerItems(_one({'tolerance': -1})), throwsFormatException);
       final dup = jsonEncode({
         'items': [
           jsonDecode(_one({}))['items'][0],
@@ -199,16 +183,8 @@ void main() {
     expect(find.text('端点读数：20 毫米'), findsOneWidget);
     expect(find.byKey(const Key('ruler-tick-20')), findsOneWidget);
     expect(find.byKey(const Key('ruler-object-bar')), findsOneWidget);
-    expect(
-      find.byKey(const Key('ruler-tick-14')),
-      findsNothing,
-      reason: '尺长超过 150 毫米时只每 50 毫米标数字',
-    );
-    expect(
-      find.byKey(const Key('ruler-tick-200')),
-      findsNothing,
-      reason: '毫米尺只每 10 毫米标数字',
-    );
+    expect(find.byKey(const Key('ruler-tick-14')), findsNothing, reason: '尺长超过 150 毫米时只每 50 毫米标数字');
+    expect(find.byKey(const Key('ruler-tick-200')), findsNothing, reason: '毫米尺只每 10 毫米标数字');
   });
 
   testWidgets('空尺点检查不记作答；答错有回去看讲解的入口', (t) async {

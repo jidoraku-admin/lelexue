@@ -70,71 +70,36 @@ String _feedbackText(WidgetTester t) =>
 void main() {
   group('判定', () {
     final items = _all();
-    GeometryItem kind(LineKind k, [LineEnd? d]) =>
-        items.firstWhere((i) => i.targetKind == k && i.rayDirection == d);
+    GeometryItem kind(LineKind k, [LineEnd? d]) => items.firstWhere(
+      (i) => i.targetKind == k && i.rayDirection == d,
+    );
     test('线段：两端都停住才对，任一端延伸判错', () {
       final it = kind(LineKind.segment);
-      expect(
-        judgeGeometry(it, leftExtended: false, rightExtended: false).correct,
-        isTrue,
-      );
-      expect(
-        judgeGeometry(it, leftExtended: true, rightExtended: false).correct,
-        isFalse,
-      );
-      expect(
-        judgeGeometry(it, leftExtended: true, rightExtended: true).correct,
-        isFalse,
-      );
+      expect(judgeGeometry(it, leftExtended: false, rightExtended: false).correct, isTrue);
+      expect(judgeGeometry(it, leftExtended: true, rightExtended: false).correct, isFalse);
+      expect(judgeGeometry(it, leftExtended: true, rightExtended: true).correct, isFalse);
     });
     test('射线：仅指定一端延伸；方向反了、两端都延伸、都不延伸判错', () {
       final it = kind(LineKind.ray, LineEnd.right);
-      expect(
-        judgeGeometry(it, leftExtended: false, rightExtended: true).correct,
-        isTrue,
-      );
-      expect(
-        judgeGeometry(it, leftExtended: true, rightExtended: false).correct,
-        isFalse,
-      );
-      expect(
-        judgeGeometry(it, leftExtended: true, rightExtended: true).correct,
-        isFalse,
-      );
-      expect(
-        judgeGeometry(it, leftExtended: false, rightExtended: false).correct,
-        isFalse,
-      );
+      expect(judgeGeometry(it, leftExtended: false, rightExtended: true).correct, isTrue);
+      expect(judgeGeometry(it, leftExtended: true, rightExtended: false).correct, isFalse);
+      expect(judgeGeometry(it, leftExtended: true, rightExtended: true).correct, isFalse);
+      expect(judgeGeometry(it, leftExtended: false, rightExtended: false).correct, isFalse);
       final l = kind(LineKind.ray, LineEnd.left);
-      expect(
-        judgeGeometry(l, leftExtended: true, rightExtended: false).correct,
-        isTrue,
-      );
+      expect(judgeGeometry(l, leftExtended: true, rightExtended: false).correct, isTrue);
     });
     test('直线：两端都延伸；操作顺序无关', () {
       final it = kind(LineKind.line);
-      expect(
-        judgeGeometry(it, leftExtended: true, rightExtended: true).correct,
-        isTrue,
-      );
+      expect(judgeGeometry(it, leftExtended: true, rightExtended: true).correct, isTrue);
       final r = judgeGeometry(it, leftExtended: true, rightExtended: false);
       expect(r.correct, isFalse);
       expect(r.rightWrong, isTrue);
       expect(r.leftWrong, isFalse);
     });
     test('当前线型名称随两端变化', () {
-      expect(
-        currentLineKind(leftExtended: false, rightExtended: false),
-        LineKind.segment,
-      );
-      expect(
-        currentLineKind(leftExtended: true, rightExtended: false),
-        LineKind.ray,
-      );
-      expect(
-        currentLineKind(leftExtended: true, rightExtended: true),
-        LineKind.line,
-      );
+      expect(currentLineKind(leftExtended: false, rightExtended: false), LineKind.segment);
+      expect(currentLineKind(leftExtended: true, rightExtended: false), LineKind.ray);
+      expect(currentLineKind(leftExtended: true, rightExtended: true), LineKind.line);
     });
   });
 
@@ -156,22 +121,11 @@ void main() {
     test('非法数据抛 FormatException', () {
       expect(() => parseGeometryItems('{}'), throwsFormatException);
       expect(() => parseGeometryItems('{"items":[]}'), throwsFormatException);
+      expect(() => parseGeometryItems(_one({'variant': 'x'})), throwsFormatException);
+      expect(() => parseGeometryItems(_one({'targetKind': 'curve'})), throwsFormatException);
+      expect(() => parseGeometryItems(_one({'targetKind': 'ray'})), throwsFormatException);
       expect(
-        () => parseGeometryItems(_one({'variant': 'x'})),
-        throwsFormatException,
-      );
-      expect(
-        () => parseGeometryItems(_one({'targetKind': 'curve'})),
-        throwsFormatException,
-      );
-      expect(
-        () => parseGeometryItems(_one({'targetKind': 'ray'})),
-        throwsFormatException,
-      );
-      expect(
-        () => parseGeometryItems(
-          _one({'targetKind': 'ray', 'rayDirection': 'up'}),
-        ),
+        () => parseGeometryItems(_one({'targetKind': 'ray', 'rayDirection': 'up'})),
         throwsFormatException,
       );
       expect(
@@ -179,10 +133,7 @@ void main() {
         throwsFormatException,
         reason: '线段不该写射线方向',
       );
-      expect(
-        () => parseGeometryItems(_one({'knowledgePoint': 'bad'})),
-        throwsFormatException,
-      );
+      expect(() => parseGeometryItems(_one({'knowledgePoint': 'bad'})), throwsFormatException);
       final dup = jsonEncode({
         'items': [
           jsonDecode(_one({}))['items'][0],
@@ -212,10 +163,7 @@ void main() {
       geometryFeedback(it, leftExtended: false, rightExtended: false),
       contains('两端'),
     );
-    expect(
-      geometryFeedback(it, leftExtended: true, rightExtended: true),
-      contains('对'),
-    );
+    expect(geometryFeedback(it, leftExtended: true, rightExtended: true), contains('对'));
   });
 
   testWidgets('能进入；摆对后出现「下一题」，摆错只给方向', (t) async {

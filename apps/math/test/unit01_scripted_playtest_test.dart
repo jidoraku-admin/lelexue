@@ -163,12 +163,9 @@ class Player {
       first = false;
       r.hintsShown++;
       final fb = tester
-          .widget<Text>(
-            find.descendant(
+          .widget<Text>(find.descendant(
               of: find.byKey(const Key('feedback')),
-              matching: find.text(item.hint ?? '别着急，换个角度再看一次。'),
-            ),
-          )
+              matching: find.text(item.hint ?? '别着急，换个角度再看一次。')))
           .data!;
       expect(fb, item.hint ?? '别着急，换个角度再看一次。');
       await wait(_readHint);

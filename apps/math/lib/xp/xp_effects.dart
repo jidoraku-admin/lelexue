@@ -16,6 +16,7 @@ final AnimationKey levelUpKey = AnimationKey('math.xp.levelup');
 const Duration xpGainDuration = Duration(milliseconds: 1500);
 const Duration levelUpDuration = Duration(seconds: 4);
 
+
 String xpGainText(int n) => '+$n 经验';
 String levelUpTitle(int level) => '升到 $level 级';
 const String levelUpCaption = '继续加油';

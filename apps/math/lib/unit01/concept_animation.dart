@@ -371,7 +371,8 @@ class ConceptPainter extends CustomPainter {
       canvas.drawPath(rightFace, _fill(hi == 2 ? _lamp : _teal, a * 0.8));
       if (_shot == 2) {
         final dash = Paint()
-          ..color = LxColors.starOff.withValues(alpha: (k * 2).clamp(0.0, 1.0))
+          ..color = LxColors.starOff
+              .withValues(alpha: (k * 2).clamp(0.0, 1.0))
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2;
         canvas.drawRect(front.shift(Offset(d, -d)), dash);

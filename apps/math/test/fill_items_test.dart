@@ -67,8 +67,9 @@ void main() {
   test('第 4 单元 a075、a077 已是真填空，其余题不变', () {
     final spec = unitSpecFor(4)!;
     expect(spec.allowedGames, contains('apply_fill'));
-    final asset = File('assets/pep/g3a/data/math-g3-unit04-apply-items.json')
-        .readAsStringSync();
+    final asset = File(
+      'assets/pep/g3a/data/math-g3-unit04-apply-items.json',
+    ).readAsStringSync();
     final json = jsonDecode(asset) as Map<String, dynamic>;
     final fills = [
       for (final i in json['items'] as List)

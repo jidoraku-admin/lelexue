@@ -8,10 +8,10 @@ import 'package:shared/widgets/widgets.dart' show LxColors;
 const angleDemoDegrees = [45, 90, 135];
 
 String angleDemoCaption(int step) => switch (step % 3) {
-  0 => '这个角比直角小，是锐角。',
-  1 => '这个角和直角一样大，是直角。',
-  _ => '这个角比直角大，是钝角。',
-};
+      0 => '这个角比直角小，是锐角。',
+      1 => '这个角和直角一样大，是直角。',
+      _ => '这个角比直角大，是钝角。',
+    };
 
 class AngleDemo extends StatelessWidget {
   const AngleDemo({super.key, required this.step});
