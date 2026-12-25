@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'recipe_co2_bench.dart';
 import 'recipe_gas_bench.dart';
 
 /// 「闯·实验配方」的实验台画面：状态是一组字符串键值（见 recipes.json 的 benchInit 与 ops.effect），
@@ -35,6 +36,8 @@ const _rackBottom = Offset(58, 168);
 
 /// 各位置在台面上的热区（随试管位置变化）。
 Rect recipeZoneRect(String id, Map<String, String> st) {
+  final co2 = co2ZoneRect(id);
+  if (co2 != null) return co2;
   final gas = gasZoneRect(id);
   if (gas != null) return gas;
   switch (id) {
@@ -104,7 +107,9 @@ class RecipeBenchPainter extends CustomPainter {
       const Rect.fromLTWH(0, 176, 320, 14),
       Paint()..color = const Color(0xFFE9DFC9),
     );
-    if (scene == 'gas') {
+    if (scene == 'co2') {
+      paintCo2Scene(canvas, st);
+    } else if (scene == 'gas') {
       paintGasScene(canvas, st);
     } else if (scene == 'heat') {
       _heatScene(canvas);
