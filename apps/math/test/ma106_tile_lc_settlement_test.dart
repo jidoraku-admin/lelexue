@@ -6,7 +6,18 @@ import 'package:lelexue_math/build/tile_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+const _src = '{"items": []}';
+
 void main() {
+  testWidgets('拼放题目加载后外框标题是「方块拼放」，不留「加载题目」', (t) async {
+    await t.pumpWidget(
+      MaterialApp(home: TilePracticeLoader(loadSource: () async => _src)),
+    );
+    await t.pumpAndSettle();
+    expect(find.textContaining('加载题目'), findsNothing);
+    expect(find.textContaining('方块拼放'), findsWidgets);
+  });
+
   final cases = <String, Widget>{
     'tile': const TileSeriesPage(items: []),
     'lc': const LineClearSeriesPage(items: []),
