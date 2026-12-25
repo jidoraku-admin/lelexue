@@ -12,17 +12,20 @@
 #   BACKUP_PREFIX     OSS 键前缀，默认 db-backup/
 #   BACKUP_KEEP_DAYS  保留天数，默认 30（由 OSS 生命周期规则执行，--set-lifecycle 时写入桶）
 #   OSS_ACCESS_KEY_ID OSS_ACCESS_KEY_SECRET OSS_BUCKET OSS_ENDPOINT   私有桶凭据（上传/下载时必填）
+#   BACKUP_ENC_PASSPHRASE  备份文件加密口令（AES-256，openssl，只经环境变量传入）；backup --run 必填，
+#                          除非显式加 --no-encrypt（仅限本地演练，同时强制不上传）。restore 遇 .enc 文件用同口令解密。
 # 备份桶必须是私有桶，与公开媒体桶分开；桶的服务端加密在控制台开启。
 # restore 只允许恢复到空库，避免覆盖线上数据。
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MODE="${1:-}"
 [ $# -gt 0 ] && shift
-RUN=0; UPLOAD=1; LIFECYCLE=0; FROM_FILE=""; FROM_OSS=""; TARGET_DB=""
+RUN=0; ENCRYPT=1; UPLOAD=1; LIFECYCLE=0; FROM_FILE=""; FROM_OSS=""; TARGET_DB=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --run) RUN=1 ;;
     --no-upload) UPLOAD=0 ;;
+    --no-encrypt) ENCRYPT=0; UPLOAD=0 ;;
     --set-lifecycle) LIFECYCLE=1 ;;
     --from-file) FROM_FILE="${2:?}"; shift ;;
     --from-oss) FROM_OSS="${2:?}"; shift ;;
@@ -44,7 +47,7 @@ MODE_TXT="干跑"; [ "$RUN" = 1 ] && MODE_TXT="真跑"
 if [ "$MODE" = backup ]; then
   echo "== 备份计划（$MODE_TXT）=="
   for db in "${DBS[@]}"; do
-    f="$DIR/${db}-${STAMP}.sql.gz"
+    f="$DIR/${db}-${STAMP}.sql.gz"; [ "$ENCRYPT" = 1 ] && f="$f.enc"
     line="  mysqldump $db -> $f"
     [ "$UPLOAD" = 1 ] && line="$line -> oss://\${OSS_BUCKET}/${PREFIX}$(basename "$f")"
     echo "$line"
@@ -55,10 +58,21 @@ if [ "$MODE" = backup ]; then
     echo "干跑结束，未连库、未联网；带 --run 才执行。"
     exit 0
   fi
+  if [ "$ENCRYPT" = 1 ]; then
+    : "${BACKUP_ENC_PASSPHRASE:?需要 BACKUP_ENC_PASSPHRASE（备份文件加密口令）；仅本地演练可加 --no-encrypt}"
+  else
+    echo "警告：--no-encrypt，备份未加密，已强制不上传" >&2
+  fi
   mkdir -p "$DIR"
   for db in "${DBS[@]}"; do
     f="$DIR/${db}-${STAMP}.sql.gz"
-    mysqldump "${CONN[@]}" --single-transaction --routines --triggers --default-character-set=utf8mb4 "$db" | gzip -9 > "$f"
+    if [ "$ENCRYPT" = 1 ]; then
+      f="$f.enc"
+      mysqldump "${CONN[@]}" --single-transaction --routines --triggers --default-character-set=utf8mb4 "$db" | gzip -9 \
+        | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:BACKUP_ENC_PASSPHRASE > "$f"
+    else
+      mysqldump "${CONN[@]}" --single-transaction --routines --triggers --default-character-set=utf8mb4 "$db" | gzip -9 > "$f"
+    fi
     [ -s "$f" ] || { echo "备份文件为空：$f" >&2; exit 1; }
     echo "已导出 $f（$(wc -c < "$f") 字节）"
     if [ "$UPLOAD" = 1 ]; then python3 "$HERE/backup_oss.py" put "$f" "${PREFIX}$(basename "$f")"; fi
@@ -80,5 +94,10 @@ if [ -n "$FROM_OSS" ]; then
 fi
 n="$(mysql "${CONN[@]}" -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='$DB'")"
 [ "$n" = 0 ] || { echo "目标库 $DB 非空（$n 张表），拒绝恢复" >&2; exit 1; }
-gzip -dc "$FROM_FILE" | mysql "${CONN[@]}" --default-character-set=utf8mb4 "$DB"
+if [[ "$FROM_FILE" == *.enc ]]; then
+  : "${BACKUP_ENC_PASSPHRASE:?恢复 .enc 文件需要 BACKUP_ENC_PASSPHRASE}"
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:BACKUP_ENC_PASSPHRASE -in "$FROM_FILE" | gzip -dc | mysql "${CONN[@]}" --default-character-set=utf8mb4 "$DB"
+else
+  gzip -dc "$FROM_FILE" | mysql "${CONN[@]}" --default-character-set=utf8mb4 "$DB"
+fi
 echo "已恢复到 $DB"
