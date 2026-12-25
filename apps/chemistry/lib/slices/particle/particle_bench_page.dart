@@ -114,11 +114,36 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
         title: t.title,
         report: ChemReportButton(targetId: t.title),
         onClose: () => Navigator.of(context).maybePop(),
-        body: ChemSettlement(
-          firstTryCorrect: _firstOk ? 1 : 0,
-          total: 1,
-          learned: [
-            SettlementLearnedItem(title: t.title, explanation: t.explain),
+        body: Column(
+          children: [
+            Container(
+              key: const Key('particle-correct'),
+              width: double.infinity,
+              margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: LxColors.brandAccent,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                _firstOk
+                    ? '✓ 搭对了！${t.explain}'
+                    : '✓ 调整之后搭对了，这一局不记一次答对。${t.explain}',
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: LxColors.text,
+                ),
+              ),
+            ),
+            Expanded(
+              child: ChemSettlement(
+                firstTryCorrect: _firstOk ? 1 : 0,
+                total: 1,
+                learned: [
+                  SettlementLearnedItem(title: t.title, explanation: t.explain),
+                ],
+              ),
+            ),
           ],
         ),
       );

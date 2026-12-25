@@ -171,7 +171,7 @@ void main() {
     // 量体积：V0=30，V1=35。
     expect(find.byKey(const Key('w-cylinder')), findsOneWidget);
     await tapKey(t, 'w-vcheck');
-    expect(find.textContaining('先把宝石放进量筒'), findsOneWidget);
+    expect(find.textContaining('先把小金属块放进量筒'), findsOneWidget);
     await tapKey(t, 'w-put');
     // 默认读数 50：V0 减 20、V1 减 15。
     await tapKey(t, 'w-v0-m10');

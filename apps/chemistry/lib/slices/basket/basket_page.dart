@@ -4,6 +4,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../../content/basket_model.dart';
 import '../../scoring/chemistry_scoring.dart';
 import '../chem_settlement.dart';
+import '../lab_art/lab_art.dart';
 import '../report_entry.dart';
 
 /// C-R1 分类篮：把物品卡放进篮子（拖过去，或先点卡再点篮子）。
@@ -180,6 +181,19 @@ class _BasketPageState extends State<BasketPage> {
     );
   }
 
+  /// 物品的仪器示意图：illustration 写成「lab:仪器名」（LabInstrument 的枚举名）时画出外形，否则不画。
+  Widget? _art(BasketItem i, double size) {
+    const prefix = 'lab:';
+    if (!i.illustration.startsWith(prefix)) return null;
+    final name = i.illustration.substring(prefix.length);
+    final kind = LabInstrument.values.where((k) => k.name == name).firstOrNull;
+    if (kind == null) return null;
+    return Semantics(
+      label: '${i.label}的示意图',
+      child: InstrumentArt(kind, size: size),
+    );
+  }
+
   Widget _card(BasketItem i) {
     final selected = _selected == i.id;
     final chip = Material(
@@ -193,9 +207,16 @@ class _BasketPageState extends State<BasketPage> {
           constraints: const BoxConstraints(minHeight: 48, maxWidth: 220),
           child: Padding(
             padding: const EdgeInsets.all(10),
-            child: Text(
-              i.label,
-              style: TextStyle(color: selected ? LxColors.text : LxColors.text),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ?_art(i, 72),
+                Text(
+                  i.label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: LxColors.text),
+                ),
+              ],
             ),
           ),
         ),
@@ -249,10 +270,17 @@ class _BasketPageState extends State<BasketPage> {
                 for (final i in inside)
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
-                    child: Text(
-                      '✓ ${i.label}',
+                    child: Row(
                       key: Key('basket-in-${i.id}'),
-                      style: const TextStyle(color: LxColors.text),
+                      children: [
+                        ?_art(i, 28),
+                        Expanded(
+                          child: Text(
+                            '✓ ${i.label}',
+                            style: const TextStyle(color: LxColors.text),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
               ],
