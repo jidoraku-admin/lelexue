@@ -41,7 +41,7 @@ void main() {
       await tester.tap(start);
       await tester.pump();
 
-      final again = find.text('下一步');
+      final again = find.text('再来一组');
       var guard = 0;
       while (again.evaluate().isEmpty && guard++ < 30) {
         final title = tester
