@@ -554,7 +554,8 @@ class _LessonListPageState extends State<LessonListPage> {
                   ? null
                   : () => Navigator.of(context).push<void>(
                       MaterialPageRoute(
-                        builder: (_) => g.value.build(widget.assetPath),
+                        builder: (_) =>
+                            g.value.build(widget.assetPath, lesson.number),
                       ),
                     ),
             ),

@@ -96,7 +96,7 @@ void main() {
     expect(find.byType(WordDragPage), findsOneWidget);
   });
 
-  test('认读按课取词：第 1～3 课各只含本课的词，三课合起来覆盖单元全部词', () {
+  test('认读按课取词：第 N 课含本课全部词、只补前面课的词，三课合起来覆盖单元全部词', () {
     final unit = const UnitLoader().parse(
       File('assets/data/pep/unit1.json').readAsStringSync(),
     );
@@ -105,7 +105,14 @@ void main() {
       final items = wordDragItemsFromUnit(unit, lesson: n, count: 100);
       final words = {for (final i in items) i.word};
       expect(words, isNotEmpty, reason: '第$n课');
-      expect(unit.lessons[n - 1].words.containsAll(words), isTrue);
+      final own = unit.lessons[n - 1].words;
+      expect(
+        words.containsAll(own.where((w) => unit.words.any((x) => x.en == w))),
+        isTrue,
+        reason: '第$n课含本课词',
+      );
+      final earlier = {for (var i = 0; i < n; i++) ...unit.lessons[i].words};
+      expect(earlier.containsAll(words), isTrue, reason: '第$n课不出后面课的词');
       all.addAll(words);
     }
     expect(all, containsAll([for (final w in unit.words) w.en]));

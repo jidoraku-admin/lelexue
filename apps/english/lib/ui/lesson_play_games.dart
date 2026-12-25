@@ -21,35 +21,50 @@ import 'word_drag_page.dart';
 class LessonPlayGame {
   const LessonPlayGame(this.title, this.build);
   final String title;
-  final Widget Function(String assetPath) build;
+  final Widget Function(String assetPath, int lesson) build;
 }
 
 final Map<String, LessonPlayGame> lessonPlayGames = {
-  'word_drag': LessonPlayGame('词卡拖拼', (p) => WordDragPage(assetPath: p)),
-  'match_clear': LessonPlayGame('消除配对', (p) => MatchClearPage(assetPath: p)),
+  'word_drag': LessonPlayGame(
+    '词卡拖拼',
+    (p, n) => WordDragPage(assetPath: p, lesson: n),
+  ),
+  'match_clear': LessonPlayGame(
+    '消除配对',
+    (p, n) => MatchClearPage(assetPath: p, lesson: n),
+  ),
   'fragment_word': LessonPlayGame(
     '碎片拼词',
-    (p) => FragmentWordPage(assetPath: p),
+    (p, n) => FragmentWordPage(assetPath: p),
   ),
-  'crossword': LessonPlayGame('交叉填字', (p) => CrosswordPage(assetPath: p)),
-  'sort_basket': LessonPlayGame('分拣篮', (p) => GuessSortPage(assetPath: p)),
+  'crossword': LessonPlayGame('交叉填字', (p, n) => CrosswordPage(assetPath: p)),
+  'sort_basket': LessonPlayGame('分拣篮', (p, n) => GuessSortPage(assetPath: p)),
   'sentence_blocks': LessonPlayGame(
     '句子积木',
-    (p) => SentenceBlocksPage(assetPath: p),
+    (p, n) => SentenceBlocksPage(assetPath: p),
   ),
-  'sentence_tap': LessonPlayGame('点词成句', (p) => SentenceTapPage(assetPath: p)),
-  'listen_place': LessonPlayGame('听音摆放', (p) => ListenPlacePage(assetPath: p)),
-  'shop_stall': LessonPlayGame('摆摊找零', (p) => ShopStallPage(assetPath: p)),
+  'sentence_tap': LessonPlayGame(
+    '点词成句',
+    (p, n) => SentenceTapPage(assetPath: p, lesson: n),
+  ),
+  'listen_place': LessonPlayGame(
+    '听音摆放',
+    (p, n) => ListenPlacePage(assetPath: p),
+  ),
+  'shop_stall': LessonPlayGame('摆摊找零', (p, n) => ShopStallPage(assetPath: p)),
   'dialogue_play': LessonPlayGame(
     '对话摆演',
-    (p) => DialoguePlayPage(assetPath: p),
+    (p, n) => DialoguePlayPage(assetPath: p, lesson: n),
   ),
-  'ruin_puzzle': LessonPlayGame('拼修复', (p) => RuinPuzzlePage(assetPath: p)),
-  'exam_hall': LessonPlayGame('考场切磋', (p) => ExamHallPage(assetPath: p)),
-  'triple_clear': LessonPlayGame('三合一消除', (p) => TripleClearPage(assetPath: p)),
-  'sort_box': LessonPlayGame('听词收盒', (p) => SortBoxPage(assetPath: p)),
-  'fish_food': LessonPlayGame('捞食材', (p) => FishFoodPage(assetPath: p)),
-  'spell_spot': LessonPlayGame('找拼写错', (p) => SpellSpotPage(assetPath: p)),
+  'ruin_puzzle': LessonPlayGame('拼修复', (p, n) => RuinPuzzlePage(assetPath: p)),
+  'exam_hall': LessonPlayGame('考场切磋', (p, n) => ExamHallPage(assetPath: p)),
+  'triple_clear': LessonPlayGame(
+    '三合一消除',
+    (p, n) => TripleClearPage(assetPath: p),
+  ),
+  'sort_box': LessonPlayGame('听词收盒', (p, n) => SortBoxPage(assetPath: p)),
+  'fish_food': LessonPlayGame('捞食材', (p, n) => FishFoodPage(assetPath: p)),
+  'spell_spot': LessonPlayGame('找拼写错', (p, n) => SpellSpotPage(assetPath: p)),
 };
 
 /// 可当课内练步骤的玩法：结算页出现时回传（首次答对数，总数），由课页回写步骤星级。
@@ -59,7 +74,10 @@ final Map<
 >
 lessonStepGameBuilders = {
   'word_drag': (p, n, f) => WordDragPage(assetPath: p, lesson: n, onResult: f),
-  'sentence_tap': (p, n, f) => SentenceTapPage(assetPath: p, onResult: f),
-  'dialogue_play': (p, n, f) => DialoguePlayPage(assetPath: p, onResult: f),
-  'match_clear': (p, n, f) => MatchClearPage(assetPath: p, onResult: f),
+  'sentence_tap': (p, n, f) =>
+      SentenceTapPage(assetPath: p, lesson: n, onResult: f),
+  'dialogue_play': (p, n, f) =>
+      DialoguePlayPage(assetPath: p, lesson: n, onResult: f),
+  'match_clear': (p, n, f) =>
+      MatchClearPage(assetPath: p, lesson: n, onResult: f),
 };
