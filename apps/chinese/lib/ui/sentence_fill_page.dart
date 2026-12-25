@@ -13,6 +13,7 @@ import 'package:shared/widgets/widgets.dart'
         LessonScaffold,
         LxCard,
         LxColors,
+        SettlementLearnedItem,
         SettlementPanel;
 
 import '../domain/streak.dart';
@@ -190,6 +191,14 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
                 key: const ValueKey('sf-settlement'),
                 firstTryCorrect: _session.total - _missed.length,
                 total: _session.total,
+                learned: [
+                  for (final q in widget.config.questions)
+                    SettlementLearnedItem(
+                      title: '「${q.answer.prompt}」',
+                      explanation:
+                          q.sentence.replaceAll('___', q.answer.prompt),
+                    ),
+                ],
                 onReplay: _restart,
                 onBackToLesson:
                     widget.onExit ??
