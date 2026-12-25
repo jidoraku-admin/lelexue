@@ -1,0 +1,29 @@
+name: 个人数据清单校验
+
+# S-74-a：迁移文件新增表而 docs/architecture/shared/data-inventory.md 没有登记时报错。
+on:
+  pull_request:
+    paths:
+      - "services/*/src/main/resources/db/migration/**"
+      - "docs/architecture/shared/data-inventory.md"
+      - "scripts/ops/check_data_inventory.py"
+      - "scripts/ops/test_check_data_inventory.py"
+      - ".github/workflows/data-inventory.yml"
+  push:
+    branches: [main]
+    paths:
+      - "services/*/src/main/resources/db/migration/**"
+      - "docs/architecture/shared/data-inventory.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I scripts/ops/check_data_inventory.py
+      - run: cd scripts/ops && python3 -m unittest test_check_data_inventory -v

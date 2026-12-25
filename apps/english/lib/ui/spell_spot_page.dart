@@ -1,5 +1,6 @@
 import '../feedback_entry.dart';
 
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -39,10 +40,33 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
   int _firstTry = 0;
   bool _qMissed = false;
 
+  /// 本题已点错的次数；手指提示只在点错后或停顿后出现（EN-T-479），不再一开始就指着答案。
+  int _qMisses = 0;
+  bool _idle = false;
+  String _fixedZh = '';
+  Timer? _idleTimer;
+
+  /// 停顿多久后出手指提示。
+  static const Duration idleHintAfter = SpellSpotPageIdle.after;
+
   @override
   void initState() {
     super.initState();
     _seed = widget.seed;
+  }
+
+  @override
+  void dispose() {
+    _idleTimer?.cancel();
+    super.dispose();
+  }
+
+  void _armIdle() {
+    _idleTimer?.cancel();
+    _idle = false;
+    _idleTimer = Timer(idleHintAfter, () {
+      if (mounted) setState(() => _idle = true);
+    });
   }
 
   void _start(Map<String, dynamic> data) {
@@ -54,16 +78,26 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
     _fixed = false;
     _firstTry = 0;
     _qMissed = false;
+    _qMisses = 0;
+    _armIdle();
   }
 
   void _tap(int i) {
     final r = _round!;
+    final zhNow = r.current?.zh ?? '';
     final res = r.tap(i);
     setState(() {
       _notice = res == SpotMove.wrong ? '这个字母没错，再看看别的。' : null;
-      if (res == SpotMove.wrong) _qMissed = true;
+      if (res == SpotMove.wrong) {
+        _qMissed = true;
+        _qMisses++;
+        _armIdle();
+      }
       if (res == SpotMove.right) {
+        _idleTimer?.cancel();
+        _fixedZh = zhNow;
         _fixed = true;
+        _qMisses = 0;
         if (!_qMissed) _firstTry++;
         _qMissed = false;
       }
@@ -72,7 +106,11 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
 
   void _next() => setState(() {
     _fixed = false;
-    if (_round!.isFinished) _finished = true;
+    if (_round!.isFinished) {
+      _finished = true;
+    } else {
+      _armIdle();
+    }
   });
 
   @override
@@ -110,9 +148,10 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
         // 刚改正的那题：r 已前进，展示刚学的正确词。
         final String shown = _fixed ? r.learned.last : r.current!.shown;
         final picture = _fixed ? r.learned.last : r.current!.word;
-        final hinted = !_fixed && r.misses >= 2 ? r.hint : null;
-        final fingerAt =
-            hinted ?? (!_fixed && r.done == 0 && r.misses == 0 ? r.hint : null);
+        // 手指提示：本题点错过，或停了一会儿没动，才指出错字母。
+        final hinted = !_fixed && (_qMisses >= 1 || _idle) ? r.hint : null;
+        final fingerAt = hinted;
+        final zh = _fixed ? _fixedZh : (r.current?.zh ?? '');
         return LessonScaffold(
           subject: 'english',
           title: '找拼写错',
@@ -127,6 +166,19 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
               const Text('有一个字母写错了，点出它。', textAlign: TextAlign.center),
               const SizedBox(height: 16),
               Center(child: wordArtPicture(picture, size: 64)),
+              if (zh.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    zh,
+                    key: const ValueKey('spell-spot-zh'),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: LxTheme.fontFamily,
+                      fontSize: 18,
+                    ),
+                  ),
+                ),
               const SizedBox(height: 16),
               Wrap(
                 alignment: WrapAlignment.center,
@@ -188,4 +240,10 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
       },
     );
   }
+}
+
+/// 找拼写错停顿多久后出手指提示（测试里引用）。
+class SpellSpotPageIdle {
+  const SpellSpotPageIdle._();
+  static const Duration after = Duration(seconds: 10);
 }

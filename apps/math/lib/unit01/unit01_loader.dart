@@ -1,6 +1,6 @@
 // 第 1 单元题目加载（#3）：读取资源文件后交给作答界面。
 // main.dart 与 hub 入口（entry.dart）共用。
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxSkeleton;
 
@@ -75,11 +75,12 @@ class Unit01Loader extends StatefulWidget {
 }
 
 /// 默认读取：hub 引用时资源在包路径下，独立运行时在本包路径下（两者都试）。
-Future<String> loadMathAsset(String dataFile) async {
+Future<String> loadMathAsset(String dataFile, {AssetBundle? bundle}) async {
+  final b = bundle ?? rootBundle;
   try {
-    return await rootBundle.loadString(packageAssetPath(dataFile));
+    return await b.loadString(packageAssetPath(dataFile));
   } catch (_) {
-    return rootBundle.loadString(dataFile);
+    return b.loadString(dataFile);
   }
 }
 

@@ -29,13 +29,38 @@ class MatchPair {
     required this.zh,
     this.img = '',
     this.audioId = '',
+    this.group = '',
   });
+
+  /// 近义组（如 mum/mother）：同一组的词对不放进同一盘棋，中文太像孩子会混（EN-T-477）。空表示不分组。
+  final String group;
 
   final String id;
   final String en;
   final String zh;
   final String img;
   final String audioId;
+}
+
+/// 按顺序取 [n] 对，同一近义组（[MatchPair.group] 非空）只取第一个；
+/// 不同组的词对不够 [n] 时，宁可少于 [n]（[strict] 为 true），否则才用被跳过的补足。
+List<MatchPair> pickDistinctGroups(
+  List<MatchPair> ordered,
+  int n, {
+  bool strict = false,
+}) {
+  final groups = <String>{};
+  final picked = <MatchPair>[], skipped = <MatchPair>[];
+  for (final p in ordered) {
+    if (p.group.isNotEmpty && !groups.add(p.group)) {
+      skipped.add(p);
+    } else {
+      picked.add(p);
+    }
+  }
+  final out = picked.take(n).toList();
+  if (!strict) out.addAll(skipped.take(n - out.length));
+  return out;
 }
 
 /// 点牌的结果。
@@ -56,7 +81,7 @@ class MatchClearRound {
     }
     final rng = Random(seed);
     final chosen = [...pairs]..shuffle(rng);
-    final use = chosen.take(rows * cols ~/ 2).toList();
+    final use = pickDistinctGroups(chosen, rows * cols ~/ 2);
     final cells = List<MatchCard?>.filled(rows * cols, null);
     var k = 0;
     // 以 2×2 为一块，每块随机放成两个横对或两个竖对，保证每对相邻且棋盘不单调。
