@@ -54,6 +54,22 @@ void main() {
     );
   });
 
+  testWidgets('水通电比例：提示区分缺一种、氢气偏少、偏多，完成页写出方程式', (t) async {
+    await t.pumpWidget(_app(_task('particle-u04-water-ratio')));
+    String hint() =>
+        (t.widget(find.byKey(const Key('particle-hint'))) as Text).data!;
+    await _plus(t, 'h2', 1);
+    await _check(t);
+    expect(hint(), contains('还缺一种'));
+    await _plus(t, 'o2', 1);
+    await _plus(t, 'o2', 1);
+    await _check(t);
+    expect(hint(), contains('放少了'));
+    await _plus(t, 'h2', 4);
+    await _check(t);
+    expect(hint(), contains('放多了'));
+  });
+
   testWidgets('减到 0 为止，不出现负数', (t) async {
     await t.pumpWidget(_app(_task('particle-u04-formula')));
     await t.tap(find.byKey(const Key('particle-minus-c')));
