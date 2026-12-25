@@ -122,7 +122,7 @@ void main() {
     expect(find.textContaining('进度 1/$goal'), findsOneWidget);
 
     // 4. 一直点对，直到通关：应出现结束卡片，题量不写死。
-    for (var k = 0; k < 14 && find.text('再玩一局').evaluate().isEmpty; k++) {
+    for (var k = 0; k < 14 && find.text('下一步').evaluate().isEmpty; k++) {
       // 释义重复时，候选逐个试，直到进度前进。
       final before = find.textContaining('进度 ').evaluate().first.widget as Text;
       for (final c in currentTargetCandidates(unit)) {
@@ -131,7 +131,7 @@ void main() {
         if (now == null || (now.widget as Text).data != before.data) break;
       }
     }
-    expect(find.text('再玩一局'), findsOneWidget, reason: '通关后应出现结束卡片');
+    expect(find.text('下一步'), findsOneWidget, reason: '通关后应出现结束卡片');
     expect(find.text('这一局学到了什么'), findsOneWidget);
   });
 }

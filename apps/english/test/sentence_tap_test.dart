@@ -163,7 +163,7 @@ void main() {
       expect(find.byType(SettlementPanel), findsOneWidget);
       expect(find.byType(Mascot), findsOneWidget, reason: '看到乐乐');
       expect(find.byIcon(Icons.star_rounded), findsWidgets, reason: '看到星级');
-      expect(find.text('再来一组'), findsOneWidget, reason: '看到下一步');
+      expect(find.text('下一步'), findsOneWidget, reason: '看到下一步');
       expect(find.text('回到课'), findsOneWidget);
       expect(find.text('这一局学到了什么'), findsOneWidget);
     });

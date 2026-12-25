@@ -10,6 +10,7 @@ import 'package:lelexue_chinese/domain/sentence_fill_adapter.dart';
 import 'package:lelexue_chinese/domain/sentence_fill_session.dart';
 import 'package:lelexue_chinese/ui/sentence_fill_page.dart';
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart' show SettlementPanel;
 
 Map<String, dynamic> loadRaw() =>
     jsonDecode(File('$testVolumeDir/chinese-unit1.json').readAsStringSync())
@@ -199,5 +200,28 @@ void main() {
     await tester.tap(find.byKey(ValueKey('sf-option-${q3.answer.id}')));
     await tester.pump();
     expect(find.byKey(const ValueKey('hint-note')), findsNothing);
+  });
+
+  testWidgets('句中选词填空：全部答对走到统一结算页（CH-139 golden）', (tester) async {
+    final config = buildSentenceFillConfig(loadData(), (_) {});
+    await tester.pumpWidget(
+      MaterialApp(home: SentenceFillPage(config: config)),
+    );
+    for (final q in config.questions) {
+      await tester.tap(find.byKey(ValueKey('sf-option-${q.answer.id}')));
+      await tester.pump();
+      final next = find.byKey(const ValueKey('feedback-continue'));
+      if (next.evaluate().isNotEmpty) {
+        await tester.tap(next);
+        await tester.pump();
+      }
+    }
+    await tester.pumpAndSettle();
+    expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.text('这一局学到了什么'), findsOneWidget);
+    await expectLater(
+      find.byType(SettlementPanel),
+      matchesGoldenFile('goldens/ch139_sentence_fill_settlement.png'),
+    );
   });
 }

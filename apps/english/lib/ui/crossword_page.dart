@@ -122,7 +122,6 @@ class _CrosswordPageState extends State<CrosswordPage> {
               for (final w in r.learned)
                 SettlementLearnedItem(title: w.word, explanation: w.zh),
             ],
-            replayLabel: '再来一局',
             onReplay: () => setState(() => _start(_unit!)),
             onBack: close,
           );

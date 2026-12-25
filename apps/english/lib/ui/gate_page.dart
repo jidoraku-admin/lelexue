@@ -139,7 +139,6 @@ class _GatePageState extends State<GatePage> {
           explanation: q.explanation.isEmpty ? q.stem : q.explanation,
         ),
     ],
-    replayLabel: '再闯一次',
     onReplay: () => setState(() {
       _round = GateRound(r.questions);
       _verdict = null;

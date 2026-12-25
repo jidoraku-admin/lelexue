@@ -121,7 +121,6 @@ class _TripleClearPageState extends State<TripleClearPage> {
                   explanation: '$w：单词、图片、读音三张凑成一组',
                 ),
             ],
-            replayLabel: '再来一组',
             onReplay: () => setState(() => _start(_data!)),
             onBack: close,
           );

@@ -104,7 +104,7 @@ void main() {
       }
       expect(tester.takeException(), isNull, reason: '$width');
       expect(result, findsOneWidget, reason: '$width 没有到结算页');
-      expect(find.text('再考一次'), findsOneWidget, reason: '$width');
+      expect(find.text('下一步'), findsOneWidget, reason: '$width');
       expect(find.byType(Mascot), findsOneWidget, reason: '$width 没有乐乐');
       expect(find.byIcon(Icons.star_rounded), findsWidgets, reason: '$width');
       expect(find.text('这一局学到了什么'), findsOneWidget, reason: '$width');
