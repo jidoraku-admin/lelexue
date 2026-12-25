@@ -8,7 +8,9 @@ import 'package:shared/widgets/widgets.dart';
 import '../data/english_assets.dart';
 import '../domain/choose_question.dart';
 import '../domain/dialogue_question.dart';
+import '../domain/identity_service_config.dart';
 import '../domain/listen_choose_question.dart';
+import '../domain/read_along_consent_store.dart';
 import '../domain/transform_question.dart';
 
 import 'cover_word_page.dart';
@@ -21,7 +23,9 @@ import 'exam_hall_page.dart';
 import 'guess_sort_page.dart';
 import 'gate_page.dart';
 import 'guess_game_page.dart';
+import 'english_session.dart';
 import 'listen_place_page.dart';
+import 'parent_login_page.dart';
 import 'sentence_blocks_page.dart';
 import 'shop_stall_page.dart';
 import 'word_drag_page.dart';
@@ -54,8 +58,44 @@ class _GameHubPageState extends State<GameHubPage> {
   String get assetPath => widget.assetPath;
 
   /// 整句跟读的评分服务：探测本平台本机识别通道（Web 或无原生实现则为「不支持」，页面退回自己点读）。
-  /// 监护人授权来源尚未接线前一律视为未授权，不录音（EN-T-374）。
+  /// 授权来源是本机的监护人授权记录：只有家长账号登录后才能开启，未授权不录音（EN-T-374）。
   ReadAlongService? _readAlong;
+  final ReadAlongConsentStore _consent = ReadAlongConsentStore();
+  String? _studentId;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _studentId = EnglishSession.identityOf(context).userId;
+  }
+
+  /// 打开家长登录；家长账号登录成功才写入授权。返回是否已授权。
+  Future<bool> _authorizeByGuardian() async {
+    final id = _studentId;
+    if (id == null) return false;
+    final c = createParentLoginController();
+    if (c == null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('家长登录暂未开放')));
+      return false;
+    }
+    var granted = false;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (routeContext) => ParentLoginPage(
+          controller: c,
+          onSuccess: (ok) async {
+            granted = await _consent.grantByGuardian(
+              id,
+              guardianLoggedIn: ok.kind == 'PARENT',
+            );
+            if (routeContext.mounted) Navigator.of(routeContext).pop();
+          },
+        ),
+      ),
+    );
+    return granted;
+  }
 
   @override
   void initState() {
@@ -66,7 +106,9 @@ class _GameHubPageState extends State<GameHubPage> {
 
   Future<void> _initReadAlong() async {
     try {
-      final s = await createReadAlongService(consent: const _NoConsentYet());
+      final s = await createReadAlongService(
+        consent: _consent.sourceFor(() => _studentId),
+      );
       if (!mounted) return;
       setState(() => _readAlong = s);
     } catch (_) {
@@ -241,7 +283,11 @@ class _GameHubPageState extends State<GameHubPage> {
         desc: '听示范、读一句，设备上听一听给你「像几成」的鼓励。录音不上传、不保存。',
         icon: Icons.record_voice_over,
         // 本机识别引擎由 createReadAlongService 探测；未授权或无引擎时页面退回「听示范、自己点读」。
-        page: ReadAlongScorePage(assetPath: assetPath, service: _readAlong),
+        page: ReadAlongScorePage(
+          assetPath: assetPath,
+          service: _readAlong,
+          onGuardianAuthorize: _studentId == null ? null : _authorizeByGuardian,
+        ),
       ),
       _Game(
         title: '商店交易',
@@ -346,12 +392,4 @@ class _Game {
   final String desc;
   final IconData icon;
   final Widget page;
-}
-
-/// 家长授权页接线前的占位：视为未授权，评分不启用（不录音）。
-class _NoConsentYet implements ReadAlongConsentSource {
-  const _NoConsentYet();
-
-  @override
-  Future<bool> hasGuardianConsent() async => false;
 }
