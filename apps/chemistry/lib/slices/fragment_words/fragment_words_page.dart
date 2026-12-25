@@ -172,14 +172,7 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
               ),
             if (cur != null) _slots(cur),
             const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (var i = 0; i < _pool.length; i++)
-                  if (!_picked.contains(i)) _glow(i, i == guide, _fragment(i)),
-              ],
-            ),
+            _poolGrid(guide),
             if (_note != null)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
@@ -211,6 +204,43 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
           ),
         ),
       ),
+    );
+  }
+
+  /// 碎片池固定 3 列小块，不再一行 5 块或整宽竖条（C-IN-86）。
+  Widget _poolGrid(int? guide) {
+    const cols = 3;
+    final items = [
+      for (var i = 0; i < _pool.length; i++)
+        if (!_picked.contains(i)) i,
+    ];
+    return Column(
+      key: const Key('fw-pool'),
+      children: [
+        for (var r = 0; r < items.length; r += cols)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var c = 0; c < cols; c++) ...[
+                    if (c > 0) const SizedBox(width: 8),
+                    Expanded(
+                      child: r + c < items.length
+                          ? _glow(
+                              items[r + c],
+                              items[r + c] == guide,
+                              _fragment(items[r + c]),
+                            )
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+      ],
     );
   }
 
@@ -255,10 +285,7 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
               border: Border.all(color: LxColors.textSecondary),
               borderRadius: BorderRadius.circular(6),
             ),
-            child: _chemText(
-              s < _picked.length ? _pool[_picked[s]] : '',
-              22,
-            ),
+            child: _chemText(s < _picked.length ? _pool[_picked[s]] : '', 22),
           ),
         ),
     ],
@@ -274,7 +301,8 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
       child: Container(
         // 不设 alignment：Container 带 alignment 会在 Wrap 里撑满整行，
         // 碎片变成整宽竖条（重玩 12-25 第二批）。
-        constraints: const BoxConstraints(minWidth: 52, minHeight: 52),
+        constraints: const BoxConstraints(minHeight: 52),
+        alignment: Alignment.center,
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           border: Border.all(color: LxColors.textSecondary),
