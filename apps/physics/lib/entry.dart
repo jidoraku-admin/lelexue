@@ -711,15 +711,36 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
 
   bool _isReview(_Item i) => '${i.key}'.contains('entry-review-');
 
-  // 课站点「学、练、闯」三盏灯（PH-IN-18）：学＝学习关已通过；
-  // 练＝已通过至少一个练习步骤；闯＝本章 Boss 已通过。不计时、不扣血、不排名。
-  Widget _lessonLights(int ch, int l) {
+  (bool, bool, bool) _lampsOf(int ch, int l) {
     final k = lessonKey(ch, l);
-    final learned = _learned(k);
     final practiced = _progress.lessonSteps
         .where((s) => s.startsWith('$k:') && s != '$k:learn')
         .isNotEmpty;
-    final dares = _progress.bosses.contains(ch);
+    return (_learned(k), practiced, _progress.bosses.contains(ch));
+  }
+
+  // 单元页顶部「这个单元学了 N / M 课」（PH-IN-104）：课学完＝学、练、闯三盏灯都亮。
+  Widget _unitLearned(int ch) {
+    final total = physicsLessons[ch]!.length;
+    var n = 0;
+    for (var l = 1; l <= total; l++) {
+      final (a, b, c) = _lampsOf(ch, l);
+      if (a && b && c) n++;
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Text(
+        _hub!.fill('unitLearned', {'n': n, 'm': total}),
+        key: Key('unit-learned-$ch'),
+        style: const TextStyle(fontSize: 14, color: LxColors.text),
+      ),
+    );
+  }
+
+  // 课站点「学、练、闯」三盏灯（PH-IN-18）：学＝学习关已通过；
+  // 练＝已通过至少一个练习步骤；闯＝本章 Boss 已通过。不计时、不扣血、不排名。
+  Widget _lessonLights(int ch, int l) {
+    final (learned, practiced, dares) = _lampsOf(ch, l);
     Widget lamp(String id, String name, bool on) => Padding(
       padding: const EdgeInsets.only(right: 16),
       child: Row(
@@ -929,6 +950,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                             ),
                           ),
                         ),
+                      _unitLearned(ch),
                       ..._lessonSections(ch, _itemsOf(ch, data)),
                     ],
                   ],
