@@ -62,7 +62,10 @@ class _BasketPageState extends State<BasketPage> {
         _hint = null;
         _lastReason = '${item.label}：${item.reason}';
       } else {
-        _hint = q.retryHint;
+        final b = q.baskets.where((b) => b.id == basketId).firstOrNull;
+        _hint = b == null
+            ? q.retryHint
+            : '「${item.label}」不属于「${b.label}」（${b.hint}）。${q.retryHint}';
         _lastReason = null;
       }
     });
