@@ -214,6 +214,12 @@ void main() {
       await t.pump();
       await t.tap(find.byKey(ValueKey('pair-tap-${p.id}')));
       await t.pumpAndSettle();
+      // CH-137：每组 6 对，组间点「下一组」。
+      final next = find.byKey(const ValueKey('pair-next-group'));
+      if (next.evaluate().isNotEmpty) {
+        await t.tap(next);
+        await t.pumpAndSettle();
+      }
     }
     expect(find.byKey(const ValueKey('session-result')), findsOneWidget);
   });
