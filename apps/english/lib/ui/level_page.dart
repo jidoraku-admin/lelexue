@@ -591,12 +591,19 @@ class _LevelPageState extends State<LevelPage> {
     final passed = run.passed;
     final isBoss = widget.level.isBoss;
     final learned = learnedPointNames(run.firstAnswers, widget.knowledgePoints);
+    final learnedItems = <SettlementLearnedItem>[
+      for (final k in widget.knowledgePoints)
+        if (learned.contains(k.name))
+          SettlementLearnedItem(title: k.name, explanation: k.pattern),
+    ];
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            Mascot(settlementPose(run.stars), size: 120),
+            const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -627,6 +634,10 @@ class _LevelPageState extends State<LevelPage> {
                 key: const ValueKey('learned-summary'),
                 textAlign: TextAlign.center,
               ),
+              if (learnedItems.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                SettlementLearnedList(items: learnedItems),
+              ],
             ],
             if (passed && isBoss) ...[
               const SizedBox(height: 12),
