@@ -27,7 +27,11 @@ void main() {
 
   tearDown(() => chemistryStoryFilmBackendOverride = null);
 
-  Future<void> open(WidgetTester tester, String id, ExplainLesson explain) async {
+  Future<void> open(
+    WidgetTester tester,
+    String id,
+    ExplainLesson explain,
+  ) async {
     tester.view.physicalSize = const Size(900, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
