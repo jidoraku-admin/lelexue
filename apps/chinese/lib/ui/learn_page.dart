@@ -445,9 +445,35 @@ class KnowledgeCardBookPage extends StatelessWidget {
       phase: 0,
       onClose: () => Navigator.maybeOf(context)?.maybePop(),
       body: cards.isEmpty
-          ? const LxEmptyState(
-              key: ValueKey('cards-empty'),
-              message: '学完一课就能收到一张要点卡',
+          ? ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                const LxEmptyState(
+                  key: ValueKey('cards-empty'),
+                  message: '学完一课就能收到一张要点卡',
+                ),
+                // 还没收到的卡先摆出空位，告诉孩子每一张在哪一课拿。
+                for (final l in lessons)
+                  LxCard(
+                    key: ValueKey('card-locked-${l.lesson}'),
+                    padding: const EdgeInsets.all(12),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.lock_outline,
+                          color: LxColors.textSecondary,
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            '${l.title}：学完这一课来领',
+                            style: const TextStyle(color: LxColors.textSecondary),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
             )
           : ListView(
               padding: const EdgeInsets.all(16),

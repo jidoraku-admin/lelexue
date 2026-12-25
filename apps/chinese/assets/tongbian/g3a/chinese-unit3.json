@@ -306,129 +306,150 @@
   },
   "stepB_cardplay": {
     "start": {
-      "id": "c-start-chi",
-      "char": "持",
-      "pinyin": "chí",
-      "radical": "扌",
-      "lesson": 9
+      "id": "c-miao",
+      "char": "喵",
+      "pinyin": "miāo",
+      "radical": "生字",
+      "lesson": 8
     },
     "hand": [
+      {
+        "id": "c-feng",
+        "char": "缝",
+        "pinyin": "féng",
+        "radical": "生字",
+        "lesson": 8
+      },
+      {
+        "id": "c-u3-772f",
+        "char": "眯",
+        "pinyin": "mī",
+        "radical": "生字",
+        "lesson": 8
+      },
+      {
+        "id": "c-u3-54e6",
+        "char": "哦",
+        "pinyin": "ò",
+        "radical": "生字",
+        "lesson": 8
+      },
+      {
+        "id": "c-start-chi",
+        "char": "持",
+        "pinyin": "chí",
+        "radical": "生字",
+        "lesson": 9
+      },
       {
         "id": "c-kuo",
         "char": "括",
         "pinyin": "kuò",
-        "radical": "扌",
+        "radical": "生字",
+        "lesson": 9
+      },
+      {
+        "id": "c-tao2",
+        "char": "陶",
+        "pinyin": "táo",
+        "radical": "生字",
+        "lesson": 9
+      },
+      {
+        "id": "c-u3-9002",
+        "char": "适",
+        "pinyin": "shì",
+        "radical": "生字",
         "lesson": 9
       },
       {
         "id": "c-gao",
         "char": "搞",
         "pinyin": "gǎo",
-        "radical": "扌",
+        "radical": "生字",
         "lesson": 10
       },
       {
         "id": "c-tao",
         "char": "讨",
         "pinyin": "tǎo",
-        "radical": "讠",
+        "radical": "生字",
         "lesson": 10
       },
       {
         "id": "c-fang",
         "char": "访",
         "pinyin": "fǎng",
-        "radical": "讠",
+        "radical": "生字",
         "lesson": 10
-      },
-      {
-        "id": "c-tao2",
-        "char": "陶",
-        "pinyin": "táo",
-        "radical": "阝",
-        "lesson": 9
       },
       {
         "id": "c-mo",
         "char": "陌",
         "pinyin": "mò",
-        "radical": "阝",
+        "radical": "生字",
         "lesson": 10
-      },
-      {
-        "id": "c-miao",
-        "char": "喵",
-        "pinyin": "miāo",
-        "radical": "口",
-        "lesson": 8
-      },
-      {
-        "id": "c-feng",
-        "char": "缝",
-        "pinyin": "féng",
-        "radical": "纟",
-        "lesson": 8
       }
     ]
   },
   "stepC_falling": {
     "targets": [
       {
-        "id": "t-tao",
-        "char": "讨",
-        "radical": "讠",
-        "lesson": 10
+        "id": "t-0",
+        "char": "眯",
+        "radical": "生字",
+        "lesson": 8
       },
       {
-        "id": "t-fang",
-        "char": "访",
-        "radical": "讠",
-        "lesson": 10
+        "id": "t-1",
+        "char": "哦",
+        "radical": "生字",
+        "lesson": 8
       },
       {
-        "id": "t-ji",
-        "char": "记",
-        "radical": "讠",
-        "lesson": 10
+        "id": "t-2",
+        "char": "喵",
+        "radical": "生字",
+        "lesson": 8
       },
       {
-        "id": "t-tan",
-        "char": "谈",
-        "radical": "讠",
-        "lesson": 9
+        "id": "t-3",
+        "char": "孵",
+        "radical": "生字",
+        "lesson": 8
       }
     ],
     "distractors": [
       {
-        "id": "d-kuo",
-        "char": "括",
-        "radical": "扌",
-        "lesson": 9
-      },
-      {
-        "id": "d-tao",
+        "id": "d-0",
         "char": "陶",
-        "radical": "阝",
+        "radical": "他课字",
         "lesson": 9
       },
       {
-        "id": "d-wang",
-        "char": "汪",
-        "radical": "氵",
-        "lesson": 10
+        "id": "d-1",
+        "char": "适",
+        "radical": "他课字",
+        "lesson": 9
       },
       {
-        "id": "d-mo",
-        "char": "陌",
-        "radical": "阝",
-        "lesson": 10
+        "id": "d-2",
+        "char": "谈",
+        "radical": "他课字",
+        "lesson": 9
+      },
+      {
+        "id": "d-3",
+        "char": "婚",
+        "radical": "他课字",
+        "lesson": 9
       }
     ],
-    "question": "选出偏旁为「讠」的字",
+    "question": "选出本课要认的字（生字表里的字）",
     "lessonGroups": [
       {
         "lesson": 8,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 8 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g8-t-0",
@@ -484,7 +505,7 @@
       },
       {
         "lesson": 9,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 9 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g9-t-0",
@@ -540,7 +561,7 @@
       },
       {
         "lesson": 10,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 10 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g10-t-0",
