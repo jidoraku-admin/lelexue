@@ -8,6 +8,9 @@ import 'english_assets.dart';
 const _unitDataFiles = {
   'listen_place': 'listen_place.json',
   'shop_stall': 'shop_stall.json',
+  'dialogue_play': 'dialogue_play.json',
+  'sentence_tap': 'sentence_tap.json',
+  'match_clear': 'match_clear.json',
 };
 
 Future<Set<String>> unavailableLessonGames(

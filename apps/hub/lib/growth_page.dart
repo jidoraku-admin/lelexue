@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/feedback/feedback_sound.dart';
 import 'package:shared/growth/growth_summary.dart';
+import 'package:shared/growth/learned_overview.dart';
 import 'package:shared/widgets/feedback_settings_panel.dart';
+import 'package:shared/widgets/learned_overview_card.dart';
 import 'package:shared/widgets/lx_ui.dart';
 import 'package:shared/widgets/mascot.dart';
 
@@ -119,6 +121,7 @@ class GrowthPage extends StatefulWidget {
     this.catalog = const GrowthCatalog(),
     this.reviewDue,
     this.students,
+    this.learnedProviders = const [],
     this.parentEnabled = parentViewEnabled,
     this.now,
   });
@@ -128,6 +131,10 @@ class GrowthPage extends StatefulWidget {
   final GrowthCatalog catalog;
   final ReviewDueSource? reviewDue;
   final LinkedStudentsSource? students;
+
+  /// 各科「学会了／待加强」数据来源（S-75-a）。读的是当前登录孩子本机的进度，
+  /// 家长视图按所选学生编号读取，只读不跳转。为空则整块不显示。
+  final List<LearnedOverviewProvider> learnedProviders;
   final bool parentEnabled;
 
   /// 测试注入当前时间（UTC）。
@@ -141,8 +148,25 @@ class _GrowthPageState extends State<GrowthPage> {
   late Future<GrowthSummary> _future = _load();
   List<LinkedStudent> _linked = const [];
   LinkedStudent? _selected;
+  late Future<List<SubjectLearned>> _learned = _loadLearned();
 
   bool get _isParent => widget.auth.session?.kind == AuthKind.parent;
+
+  /// 某科读取失败或超时只让该科缺席，不影响成长页其他部分。
+  Future<List<SubjectLearned>> _loadLearned({String? studentId}) async {
+    final out = <SubjectLearned>[];
+    await Future.wait([
+      for (final p in widget.learnedProviders)
+        () async {
+          try {
+            out.add(await p.load(studentId: studentId).timeout(const Duration(seconds: 5)));
+          } catch (_) {}
+        }(),
+    ]);
+    const order = SubjectCode.values;
+    out.sort((a, b) => order.indexOf(a.subject).compareTo(order.indexOf(b.subject)));
+    return out;
+  }
 
   Future<GrowthSummary> _load() async {
     final userId = widget.auth.userId;
@@ -156,6 +180,7 @@ class _GrowthPageState extends State<GrowthPage> {
       if (_linked.isEmpty) throw const GrowthAccessException(403);
       _selected ??= _linked.first;
       targetId = _selected!.userId;
+      _learned = _loadLearned(studentId: targetId);
     }
     final records = await widget.source.fetch(targetId);
     var due = const <SubjectCode, int>{};
@@ -222,7 +247,13 @@ class _GrowthPageState extends State<GrowthPage> {
                       );
                     }
                     final summary = snap.data!;
-                    if (!isParent) return ChildGrowthView(summary: summary);
+                    if (!isParent) {
+                      return FutureBuilder<List<SubjectLearned>>(
+                        future: _learned,
+                        builder: (_, l) => ChildGrowthView(
+                            summary: summary, learned: l.data ?? const []),
+                      );
+                    }
                     return Column(
                       children: [
                         if (_linked.length > 1)
@@ -243,7 +274,13 @@ class _GrowthPageState extends State<GrowthPage> {
                               ],
                             ),
                           ),
-                        Expanded(child: ParentGrowthView(summary: summary)),
+                        Expanded(
+                          child: FutureBuilder<List<SubjectLearned>>(
+                            future: _learned,
+                            builder: (_, l) => ParentGrowthView(
+                                summary: summary, learned: l.data ?? const []),
+                          ),
+                        ),
                       ],
                     );
                   },
@@ -269,9 +306,13 @@ String _stars(int level) => '★' * level.clamp(1, 3);
 
 /// 孩子视图：肯定话 + 五科收集册；不列未学会的，不排名，无连续天数。
 class ChildGrowthView extends StatelessWidget {
-  const ChildGrowthView({super.key, required this.summary});
+  const ChildGrowthView(
+      {super.key, required this.summary, this.learned = const []});
 
   final GrowthSummary summary;
+
+  /// 五科「学会了／待加强」；为空不显示。
+  final List<SubjectLearned> learned;
 
   @override
   Widget build(BuildContext context) {
@@ -312,6 +353,13 @@ class ChildGrowthView extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
+        if (learned.isNotEmpty) ...[
+          LearnedOverviewCard(
+            subjects: learned,
+            onOpen: (_, item) => Navigator.of(context).pushNamed(item.lessonRoute),
+          ),
+          const SizedBox(height: 4),
+        ],
         for (final s in summary.subjects) _ChildSubjectBlock(growth: s),
       ],
     );
@@ -404,9 +452,13 @@ class _ChildSubjectBlockState extends State<_ChildSubjectBlock> {
 /// 家长视图：五科各一行（总进度、本周新学会、待复习）；点开看已学会列表。
 /// 不展示作答明细、错题、耗时、排名；无导出与分享。
 class ParentGrowthView extends StatelessWidget {
-  const ParentGrowthView({super.key, required this.summary});
+  const ParentGrowthView(
+      {super.key, required this.summary, this.learned = const []});
 
   final GrowthSummary summary;
+
+  /// 名下学生的「学会了／再玩一次更牢」，只读不跳转；为空不显示。
+  final List<SubjectLearned> learned;
 
   @override
   Widget build(BuildContext context) {
@@ -414,6 +466,10 @@ class ParentGrowthView extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        if (learned.isNotEmpty) ...[
+          LearnedOverviewCard(subjects: learned),
+          const SizedBox(height: 4),
+        ],
         for (final s in summary.subjects)
           Card(
             margin: const EdgeInsets.only(bottom: 12),

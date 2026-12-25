@@ -25,6 +25,13 @@ import '../feedback_entry.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
+/// 配对的类型：字与拼音，或字与词语（把字补进词语的空缺）。
+enum MatchKind { pinyin, word }
+
+/// 把字补进词语空缺后的完整词；没有空缺标记时原样返回词语。
+String fillWordBlank(String word, String char) =>
+    word.replaceFirst(RegExp(r'[（(]\s*[）)]'), char);
+
 class MatchPage extends StatefulWidget {
   const MatchPage({
     super.key,
@@ -32,9 +39,13 @@ class MatchPage extends StatefulWidget {
     this.rightOrder,
     this.onExit,
     this.onComplete,
+    this.kind = MatchKind.pinyin,
   });
 
   final MatchConfig config;
+
+  /// 配对类型；决定标题、提示与结算文案。
+  final MatchKind kind;
 
   /// 测试时固定右列顺序；为空时随机打乱。
   final List<int>? rightOrder;
@@ -51,8 +62,11 @@ class MatchPage extends StatefulWidget {
 
 class _MatchPageState extends State<MatchPage> {
   late MatchSession _session = _newSession();
-  String _feedback = _hintIdle;
+  late String _feedback = _hintIdle;
   bool _wrongNow = false;
+
+  /// 刚才配错时点的右侧项，讲解里说明它为什么不对。
+  String? _wrongRight;
   final _streak = Streak();
 
   /// CH-66-b A2：刚配错的字，翻出讲解卡（字与正确拼音），点「继续」收起。
@@ -69,6 +83,8 @@ class _MatchPageState extends State<MatchPage> {
   void _tap(MatchSide side, int index) {
     final leftIdx = side == MatchSide.left ? index : _session.selectedLeft;
     final leftItem = leftIdx == null ? null : _session.leftItems[leftIdx];
+    final rightIdx = side == MatchSide.right ? index : _session.selectedRight;
+    final rightItem = rightIdx == null ? null : _session.rightItems[rightIdx];
     setState(() {
       _guide = false;
       switch (_session.tap(side, index)) {
@@ -80,7 +96,8 @@ class _MatchPageState extends State<MatchPage> {
         case MatchOutcome.wrong:
           _wrongNow = true;
           _streak.miss();
-          _feedback = '再想想，读一读这个字';
+          _feedback = _isWord ? '再想想，这个字补进哪个词最合适' : '再想想，读一读这个字';
+          _wrongRight = rightItem?.prompt;
           if (leftItem != null) {
             _missed.add(leftItem.id);
             _explain = widget.config.pairs.firstWhere(
@@ -106,7 +123,17 @@ class _MatchPageState extends State<MatchPage> {
 
   static const _feedbackSlotHeight = 220.0;
 
-  static const _hintIdle = '先点一个字，再点它的拼音';
+  bool get _isWord => widget.kind == MatchKind.word;
+
+  String get _hintIdle => _isWord ? '先点一个字，再点它能补进的词语' : '先点一个字，再点它的拼音';
+
+  String _learnedTitle((GameItem, GameItem) p) => _isWord
+      ? '「${p.$1.prompt}」补进「${p.$2.prompt}」'
+      : '「${p.$1.prompt}」读「${p.$2.prompt}」';
+
+  String _learnedText((GameItem, GameItem) p) => _isWord
+      ? '把「${p.$1.prompt}」放进空缺，合起来是「${fillWordBlank(p.$2.prompt, p.$1.prompt)}」。'
+      : '字「${p.$1.prompt}」的读音是「${p.$2.prompt}」。';
 
   Widget _tile(MatchSide side, int index, GameItem item, bool selected) {
     final matched = _session.isMatched(item.id);
@@ -151,7 +178,7 @@ class _MatchPageState extends State<MatchPage> {
     }
     return LessonScaffold(
       subject: 'chinese',
-      title: '字义与词义 · 字音配对',
+      title: _isWord ? '字词连线' : '字音连线',
       report: chineseReportButton(
         targetId: 'match',
         kind: FeedbackTargetKind.game,
@@ -179,20 +206,32 @@ class _MatchPageState extends State<MatchPage> {
                 child: Column(
                   children: [
                     if (sheet == null) ...[
-                      if (_guide) const TapGuide(label: '先点左边的字，再点右边配的'),
+                      if (_guide)
+                        TapGuide(
+                          label: _isWord
+                              ? '先点左边的字，再点右边它能补进的词语'
+                              : '先点左边的字，再点右边配的',
+                        ),
                       const SizedBox(height: 4),
-                      Text(
-                        _feedback,
-                        key: const ValueKey('feedback'),
-                        style: const TextStyle(color: LxColors.text),
-                      ),
+                      if (!(_guide && _feedback == _hintIdle))
+                        Text(
+                          _feedback,
+                          key: const ValueKey('feedback'),
+                          style: const TextStyle(color: LxColors.text),
+                        ),
                     ],
                     if (_wrongNow) const BackToLearnButton(kind: 'char'),
                     if (_explain != null)
                       LxCard(
                         key: const ValueKey('explain-card'),
                         child: Text(
-                          '「${_explain!.$1.prompt}」读「${_explain!.$2.prompt}」。'
+                          '${_wrongRight == null
+                              ? ''
+                              : _isWord
+                              ? '「${_explain!.$1.prompt}」放进「$_wrongRight」读不通。'
+                              : '「${_explain!.$1.prompt}」不读「$_wrongRight」。'}'
+                          '${_learnedTitle(_explain!)}'
+                          '${_isWord ? '，合起来是「${fillWordBlank(_explain!.$2.prompt, _explain!.$1.prompt)}」' : ''}。'
                           '再试一次，把它配对好。',
                           style: const TextStyle(
                             fontSize: 18,
@@ -217,8 +256,8 @@ class _MatchPageState extends State<MatchPage> {
                     learned: [
                       for (final p in widget.config.pairs)
                         SettlementLearnedItem(
-                          title: '「${p.$1.prompt}」读「${p.$2.prompt}」',
-                          explanation: '字「${p.$1.prompt}」的读音是「${p.$2.prompt}」。',
+                          title: _learnedTitle(p),
+                          explanation: _learnedText(p),
                         ),
                     ],
                     onReplay: _restart,

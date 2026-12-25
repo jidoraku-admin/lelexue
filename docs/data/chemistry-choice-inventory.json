@@ -1,7 +1,7 @@
 {
  "note": "C-IN-90 清点；由 scripts/chemistry/build_choice_inventory.py 生成，勿手改",
  "total": 690,
- "needReplace": 517,
+ "needReplace": 512,
  "rows": [
   {
    "id": "lq-u01-l1-01",
@@ -38,7 +38,7 @@
    ],
    "optionCount": 3,
    "prompt": "提出原子学说的科学家是？",
-   "status": "需换"
+   "status": "已有操作式覆盖"
   },
   {
    "id": "lq-u01-l1-04",
@@ -50,7 +50,7 @@
    ],
    "optionCount": 3,
    "prompt": "排出元素周期表的科学家是？",
-   "status": "需换"
+   "status": "已有操作式覆盖"
   },
   {
    "id": "lq-u01-l1-05",
@@ -117,7 +117,7 @@
    ],
    "optionCount": 3,
    "prompt": "实验图标中，提示「做完实验要洗手」的是哪个图标？",
-   "status": "需换"
+   "status": "已有操作式覆盖"
   },
   {
    "id": "lq-u01-l1-10",
@@ -129,7 +129,7 @@
    ],
    "optionCount": 3,
    "prompt": "看到「热烫」图标，正确的做法是？",
-   "status": "需换"
+   "status": "已有操作式覆盖"
   },
   {
    "id": "lq-u01-l1-11",
@@ -141,7 +141,7 @@
    ],
    "optionCount": 3,
    "prompt": "描述实验现象时，应当写？",
-   "status": "需换"
+   "status": "已有操作式覆盖"
   },
   {
    "id": "lq-u01-l1-12",

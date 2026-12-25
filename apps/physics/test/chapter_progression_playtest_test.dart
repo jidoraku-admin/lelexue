@@ -1,14 +1,15 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/boss/basket_boss.dart';
 import 'package:lelexue_physics/core/physics_assets.dart';
 import 'package:lelexue_physics/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 
-import 'support/ch01_fixture.dart';
 
 // 全面自评（0053 第 2 条）脚本化试玩（非真人，0069）：
 // 从物理入口开始，第二章起锁定；全对学生击败第一章 Boss 后第二章开放，重进入口保留。
@@ -52,18 +53,27 @@ void main() {
     await t.scrollUntilVisible(boss, -200);
     await t.tap(boss);
     await t.pumpAndSettle();
-    final qs = ch01BossQuestions;
-    for (var i = 0; i < qs.length; i++) {
-      await t.tap(find.byKey(Key('boss-option-${qs[i].correctIndex}')));
+    // PH-IN-110：章 Boss 是归类闯关，按数据里的正确筐逐张答对。
+    final bank = parseBasketBoss(
+      File('assets/pep/g8a/data/bossbasket-ch01.json').readAsStringSync(),
+    );
+    final cards = {for (final r in bank.rounds) for (final c in r.cards) c.text: c.basket};
+    for (var i = 0; i < bank.total; i++) {
+      final text = (t.widget(find.descendant(
+        of: find.byKey(const Key('basket-card')),
+        matching: find.byType(Text),
+      )) as Text).data!;
+      await t.tap(find.byKey(Key('basket-${cards[text]}')));
       await t.pump();
-      await t.tap(find.text(i == qs.length - 1 ? '查看结果' : '下一题'));
+      await t.ensureVisible(find.byKey(const Key('basket-next')));
+      await t.tap(find.byKey(const Key('basket-next')));
       await t.pump();
     }
     await t.pumpAndSettle();
     expect(find.textContaining('击败 Boss'), findsOneWidget);
     await t.tap(find.byKey(const Key('lesson-close')));
     await t.pumpAndSettle();
-    debugPrint('[playtest] 第一章 Boss ${qs.length} 题全对后返回入口');
+    debugPrint('[playtest] 第一章 Boss ${bank.total} 张卡全对后返回入口');
 
     await t.scrollUntilVisible(find.byKey(const Key('chapter-2')), 200);
     expect(find.text('第二章 声现象'), findsOneWidget);

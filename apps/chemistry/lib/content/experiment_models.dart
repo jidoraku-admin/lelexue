@@ -206,6 +206,9 @@ class SpotErrorExperiment {
     required this.id,
     required this.safety,
     required this.hotspots,
+    this.figure,
+    this.title,
+    this.fix,
   });
 
   factory SpotErrorExperiment.fromJson(Map<String, dynamic> m) {
@@ -223,6 +226,9 @@ class SpotErrorExperiment {
       id: _str(m, 'id'),
       safety: (m['safety'] as String?) ?? '',
       hotspots: spots,
+      figure: m['figure'] as String?,
+      title: m['title'] as String?,
+      fix: m['fix'] == null ? null : FixSetup.fromJson(_obj(m['fix'])),
     );
   }
 
@@ -230,10 +236,135 @@ class SpotErrorExperiment {
   final String safety;
   final List<Hotspot> hotspots;
 
+  /// 有此项时入口走「动手改装置」页（[FixSetup]），没有时走点热点的查错页。
+  final FixSetup? fix;
+
+  /// 装置图（相对本册资源根的 SVG 路径，如 images/spot/u4_filter.svg）；热点按它的比例叠放。
+  final String? figure;
+
+  /// 入口上的名称（如「过滤装置」）；缺省时用「找出装置里的错误」，不露内部编号。
+  final String? title;
+
   int get errorCount => hotspots.where((h) => h.isError).length;
 
   /// 所有热点都带 rect 时用示意图式作答，否则回退列表式。
   bool get hasStage => hotspots.every((h) => h.rect != null);
+}
+
+/// 动手改装置：给一套装错的装置，每个部件有几种摆法，学生自己改，再「开始」看结果。
+/// 全部是数据：图层是同一比例的 SVG（base 打底，部件按所选摆法叠一层），换装置只换数据。
+class FixSetup {
+  const FixSetup({
+    required this.base,
+    required this.parts,
+    required this.successLayer,
+    required this.successNote,
+    required this.startLabel,
+  });
+
+  factory FixSetup.fromJson(Map<String, dynamic> m) {
+    final parts = _list(
+      m,
+      'parts',
+    ).map((e) => FixPart.fromJson(_obj(e))).toList();
+    if (parts.map((p) => p.id).toSet().length != parts.length) {
+      throw const FormatException('parts 的 id 必须唯一');
+    }
+    if (!parts.any((p) => !p.states[p.start].correct)) {
+      throw const FormatException('至少有一个部件起始摆法是错的');
+    }
+    final ok = _obj(m['success']);
+    return FixSetup(
+      base: _str(m, 'base'),
+      parts: parts,
+      successLayer: _str(ok, 'layer'),
+      successNote: _str(ok, 'note'),
+      startLabel: (m['startLabel'] as String?) ?? '开始',
+    );
+  }
+
+  /// 打底图层（相对本册资源根的 SVG）。
+  final String base;
+  final List<FixPart> parts;
+
+  /// 全部改对后叠加的图层与说明。
+  final String successLayer;
+  final String successNote;
+  final String startLabel;
+}
+
+class FixPart {
+  const FixPart({
+    required this.id,
+    required this.label,
+    required this.x,
+    required this.y,
+    required this.states,
+    required this.start,
+  });
+
+  factory FixPart.fromJson(Map<String, dynamic> m) {
+    final states = _list(
+      m,
+      'states',
+    ).map((e) => FixState.fromJson(_obj(e))).toList();
+    if (states.length < 2) throw const FormatException('每个部件至少两种摆法');
+    if (states.where((s) => s.correct).length != 1) {
+      throw const FormatException('每个部件必须恰有一种正确摆法');
+    }
+    final at = _obj(m['at']);
+    final start = (m['start'] as int?) ?? states.indexWhere((s) => !s.correct);
+    if (start < 0 || start >= states.length) {
+      throw const FormatException('start 越界');
+    }
+    return FixPart(
+      id: _str(m, 'id'),
+      label: _str(m, 'label'),
+      x: (at['x'] as num).toDouble(),
+      y: (at['y'] as num).toDouble(),
+      states: states,
+      start: start,
+    );
+  }
+
+  final String id;
+  final String label;
+
+  /// 标记圆点在图上的位置（0–1 比例）。
+  final double x;
+  final double y;
+  final List<FixState> states;
+  final int start;
+
+  FixState get right => states.firstWhere((s) => s.correct);
+}
+
+class FixState {
+  const FixState({
+    required this.label,
+    required this.layer,
+    required this.correct,
+    required this.why,
+    this.effect,
+  });
+
+  factory FixState.fromJson(Map<String, dynamic> m) => FixState(
+    label: _str(m, 'label'),
+    layer: _str(m, 'layer'),
+    correct: m['correct'] == true,
+    why: _str(m, 'why'),
+    effect: m['effect'] as String?,
+  );
+
+  final String label;
+  final String layer;
+  final bool correct;
+
+  /// 错的摆法：开始后会出什么问题；对的摆法：为什么要这样放（课本要点）。
+  final String why;
+
+  /// 开始后错误摆法叠加的后果图层（如滤纸破、液体溅出、滤液浑浊）。
+  final String? effect;
 }
 
 /// 选择检验方法（X6-2）：单选题，答案为 options 的下标。

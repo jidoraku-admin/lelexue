@@ -31,14 +31,14 @@ void main() {
       ]) {
         expect(find.byKey(Key('entry-level-$id')), findsNothing);
       }
-      final entry = find.byKey(const Key('entry-ch06-weigh-appraise'));
+      final entry = find.byKey(const Key('entry-ch06-density-basket'));
       await tester.scrollUntilVisible(entry, 200);
       await tester.ensureVisible(entry);
       await tester.pumpAndSettle();
       await tester.tap(entry);
       await tester.pump(const Duration(milliseconds: 600));
       await tester.pump(const Duration(milliseconds: 600));
-      expect(find.byKey(const Key('entry-ch06-weigh-appraise')), findsNothing);
+      expect(find.byKey(const Key('entry-ch06-density-basket')), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }

@@ -23,13 +23,17 @@ SentenceFillConfig? buildTextbookPointFillConfig(
   TextbookPointGroup group,
   AnswerReporter onAnswer,
 ) {
+  if (group.template != 'sentence-fill') return null;
   final questions = <SentenceFillQuestion>[];
   for (final i in group.items) {
     final answer = i.answer;
-    if (answer == null || i.options.length < 2 || !i.question.contains('___')) {
+    if (answer == null || i.options.length < 2 || !i.options.contains(answer)) {
       continue;
     }
-    final sentence = i.question.replaceAll(RegExp('_{3,}'), '___');
+    // 题干里有空缺标记的是句中选词；没有的（如判断近义词能否互换）末尾补一个答案位，同样复用本页面。
+    final sentence = i.question.contains('___')
+        ? i.question.replaceAll(RegExp('_{3,}'), '___')
+        : '${i.question}  ___';
     final options = shuffledById(i.id, [
       for (var k = 0; k < i.options.length; k++)
         GameItem(id: '${i.id}-$k', prompt: i.options[k]),
@@ -132,3 +136,8 @@ MatchConfig? buildTextbookPointMatchConfig(
   if (pairs.isEmpty) return null;
   return MatchConfig(pairs: pairs, onAnswer: onAnswer);
 }
+
+/// 连线组的类型：右列带空缺标记「（ ）」的是字与词语连线，否则是字与拼音。
+bool isWordLinkGroup(TextbookPointGroup g) => g.items.any(
+  (i) => i.pairs.any((p) => RegExp(r'[（(]\s*[）)]').hasMatch(p.$2)),
+);

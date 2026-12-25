@@ -19,12 +19,13 @@ for l in kp["lessons"]:
             if c.startswith("quiz:"):
                 q2kp.setdefault(c[5:], []).append(k["id"])
 
+extra = json.loads((root / "docs/data/chemistry-choice-coverage.json").read_text(encoding="utf-8"))["kpCoverage"]
 rows = []
 
 
 def add(qid, src, lesson, kpid, prompt, n):
     ids = q2kp.get(qid, [])
-    covered = bool(ids) and all(kpinfo[i]["product"]["game"] for i in ids)
+    covered = bool(ids) and all(kpinfo[i]["product"]["game"] or i in extra for i in ids)
     rows.append({"id": qid, "source": src, "lesson": lesson, "knowledgePointId": kpid,
                  "kpMap": ids, "optionCount": n, "prompt": prompt[:40],
                  "status": "已有操作式覆盖" if covered else "需换"})

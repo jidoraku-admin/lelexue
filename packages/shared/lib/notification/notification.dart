@@ -90,6 +90,9 @@ enum DeliveryDecision {
 
   /// 当日已达上限。
   rejectedDailyLimit,
+
+  /// 监护人已撤回 push 同意（S-74-d），一律不送达。
+  rejectedWithdrawn,
 }
 
 /// 纯判定：按设置、本地时间与当日已送达条数决定是否送达。
@@ -97,7 +100,9 @@ DeliveryDecision decideDelivery({
   required NotificationSettings settings,
   required DateTime localTime,
   required int deliveredToday,
+  bool pushWithdrawn = false,
 }) {
+  if (pushWithdrawn) return DeliveryDecision.rejectedWithdrawn;
   if (!settings.enabled) return DeliveryDecision.rejectedDisabled;
   if (isQuietHours(localTime)) return DeliveryDecision.rejectedQuietHours;
   if (deliveredToday >= maxNotificationsPerDay) {
@@ -135,6 +140,7 @@ abstract class NotificationService {
     required String body,
     required DateTime now,
     Duration utcOffset = const Duration(hours: 8),
+    bool pushWithdrawn = false,
   });
 
   /// 列出已送达的通知，新的在前。
