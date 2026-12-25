@@ -105,6 +105,10 @@ void main() {
     // CH-139：最后一题接完直接进共通结算页。
     expect(find.byKey(const ValueKey('chain-result')), findsOneWidget);
     expect(find.byType(SettlementPanel), findsOneWidget);
+    await expectLater(
+      find.byType(SettlementPanel),
+      matchesGoldenFile('goldens/ch139_word_chain_settlement.png'),
+    );
     await tester.tap(find.text('再玩一组'));
     await tester.pump();
     expect(find.textContaining('第 1/${rounds.length} 题'), findsOneWidget);

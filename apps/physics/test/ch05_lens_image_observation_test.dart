@@ -123,6 +123,7 @@ void main() {
     await tester.pump();
     expect(find.textContaining('预测正确'), findsOneWidget);
     // PH-IN-83：走到结算页能看到乐乐、星级、下一步。
+    expect(find.byKey(const Key('ch5l-settlement')), findsOneWidget);
     expectSettlementShown();
     await expectLater(
       find.byType(MaterialApp),

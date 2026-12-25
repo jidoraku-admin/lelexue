@@ -221,7 +221,7 @@ class _Ch05LensImageObservationPageState
           })),
         Text(d.conclusion(all, r)),
         PhysicsSettlement(
-          key: const Key('ch5-lens-settlement'),
+          key: const Key('ch5l-settlement'),
           results: [j.size, j.upright, j.virtual],
           learned: [
             SettlementLearnedItem(
