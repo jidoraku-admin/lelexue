@@ -52,6 +52,7 @@ import 'content/step_flow_adapter.dart';
 import 'content/question.dart';
 import 'content/unit1_question_loader.dart';
 import 'content/unit_gate.dart';
+import 'content/unit_lessons_done.dart';
 import 'content/unit_manifest.dart';
 import 'content/chemistry_unit1_drop_content.dart';
 import 'content/chemistry_unit1_drop_level2_content.dart';
@@ -817,6 +818,30 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final questions = data.questions[n]!;
     final children = <Widget>[header];
 
+    // 单元页顶部「这个单元学了 N / M 课」（C-IN-103）：学、练、闯都过才算一课。
+    final unitLessons = lessonsOfUnit(n);
+    children.add(
+      UnitLessonsDone(
+        key: Key('chem-unit-$n-lessons-done'),
+        done: lessonsDoneCount([
+          for (final l in unitLessons)
+            LessonDoneFlags(
+              hasLearn: _learnLib[l.id] != null,
+              learned: _learn.isLearned(l.id),
+              practiced: lessonStars(
+                    l,
+                    questions.sets.values.expand((x) => x),
+                    _scoring,
+                  ) >=
+                  1,
+              hasChallenge: recipeIn(_recipes, l.id) != null,
+              challenged: _challenge.isCleared(l.id),
+            ),
+        ]),
+        total: unitLessons.length,
+      ),
+    );
+
     // 单元故事片（C-IN-28）：最上方「看故事」卡片，没有片子不显示；点开才播放。
     final film = unit.storyFilm;
     if (film != null) {
@@ -898,7 +923,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   /// 第四～七单元（C-IN-111～113）：某一星级的三选一，其知识点在该星级都已有操作式玩法
   /// （倒水分类、碎片拼词、三合一）时不再出三选一入口，题目仍留在题库里。
   bool _coveredByPlay(int unit, List<Question> qs, int level) {
-    if (unit < 4 || qs.isEmpty) return false;
+    if (qs.isEmpty) return false;
     return qs.every((q) {
       final kp = q.knowledgePointId;
       return _pours.any((p) => p.knowledgePointId == kp && p.level == level) ||
@@ -970,12 +995,32 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       (def.kind == 'experiment' ? quizTail : buttons).add(w);
     }
 
+    // C-IN-109：1★「认识」三选一已被本课动手玩法覆盖的知识点不再单列入口，
+    // 题库仍留在数据里（掌握度由动手玩法按同一知识点记录）。
+    final opsCovered = <String>{
+      for (final f in _fragments)
+        if (f.level == 1) f.knowledgePointId,
+      for (final p in _pours)
+        if (p.level == 1) p.knowledgePointId,
+      for (final t in _triples)
+        if (t.level == 1) t.knowledgePointId,
+      if (lesson.entries.any(
+        (e) => const {'basket', 'labbench', 'match', 'drop'}.contains(e.kind),
+      ))
+        for (final p in lesson.points) chemistryCatalog.fullId(p),
+    };
+    bool level1Covered(List<Question> qs) =>
+        qs.isNotEmpty && qs.every((q) => opsCovered.contains(q.knowledgePointId));
+
     // 清单驱动的选择题题组（0024）：只取本课知识点的题，按 1★ → 2★ → 3★ 排列并依序开放。
     for (final level in [1, 2, 3]) {
       for (final entry in unit.questionSets) {
         final qs = mine(questions.of(entry.set));
         if (qs.isEmpty || ChemistryUnitGate.levelOf(qs) != level) continue;
-        if (_coveredByPlay(n, qs, level)) continue;
+        if ((n < 4 && level == 1 && level1Covered(qs)) ||
+            _coveredByPlay(n, qs, level)) {
+          continue;
+        }
         if (gate.blockers(n, qs).isNotEmpty) {
           buttons.add(
             _lockedButton(
@@ -1047,7 +1092,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     for (final level in [1, 2, 3]) {
       final step = extra.where((q) => q.level == level).toList();
       if (step.isEmpty) continue;
-      if (_coveredByPlay(n, step, level)) continue;
+      if ((n < 4 && level == 1 && level1Covered(step)) ||
+          _coveredByPlay(n, step, level)) {
+        continue;
+      }
       final label = stepLabel(level, lessonShortName(lesson));
       if (!gate.unlockAll &&
           lessonStepLocked(level, step, lessonPool, _scoring)) {

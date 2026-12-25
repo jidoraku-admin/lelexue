@@ -15,6 +15,23 @@ UnitLearn _learn() => UnitLearn.fromJson(
 );
 
 void main() {
+  test('2~8 单元每屏也有 visual 与喇叭内容（CH-160 第⑤条）', () {
+    for (var u = 2; u <= 8; u++) {
+      final unit = UnitLearn.fromJson(
+        jsonDecode(
+          File('$testVolumeDir/chinese-learn-unit$u.json').readAsStringSync(),
+        ) as Map<String, dynamic>,
+      );
+      for (final l in unit.lessons) {
+        for (final s in l.screens) {
+          expect(s.visual, isNotNull, reason: 'unit$u');
+          expect(s.speak, isNotEmpty, reason: 'unit$u');
+          if (s.visual!.kind == 'tap') expect(s.visual!.items, isNotEmpty);
+        }
+      }
+    }
+  });
+
   test('第一单元每屏 visual 非空，纯文字屏数为 0', () {
     var plain = 0;
     for (final l in _learn().lessons) {

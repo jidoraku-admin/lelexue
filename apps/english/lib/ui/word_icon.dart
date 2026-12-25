@@ -19,7 +19,9 @@ import 'package:material_ui/material_ui.dart'
 
 import 'package:shared/widgets/widgets.dart' show LxTheme;
 
+import '../data/english_assets.dart';
 import '../domain/learn_content.dart';
+import '../domain/word_art_index.dart';
 
 /// 单词的装饰图标。Unit 1 的词有自制插画（见 [wordIllustration]），其余词暂用图标。
 const Map<String, IconData> _byWord = {
@@ -112,7 +114,7 @@ const Map<String, IconData> _byWord = {
   'sure': Icons.done_all,
   'miss': Icons.school,
   'mr': Icons.school,
-  'arm': Icons.front_hand,
+  'arm': Icons.sports_gymnastics,
   'help': Icons.support,
   'can': Icons.fitness_center,
   'tomatoes with eggs': Icons.dinner_dining,
@@ -142,13 +144,62 @@ const Map<String, IconData> _byWord = {
 
 /// 确无合适图、允许使用首字圆标的词（EN-T-410 清单）：动物/水果/家人称谓/颜色/代词/抽象词。
 const Set<String> initialBadgeWords = {
-  'air', 'animal', 'aunt', 'banana', 'bear', 'black', 'blue', 'brother',
-  'brown', 'colour', 'cousin', 'duck', 'eight', 'elephant', 'family', 'farm',
-  'fast', 'father', 'fox', 'garden', 'giraffe', 'give', 'go', 'grandfather',
-  'grandma', 'grandmother', 'grandpa', 'grape', 'green', 'lion', 'me',
-  'monkey', 'mother', 'mouth', 'nine', 'old', 'orange', 'panda', 'pet',
-  'pink', 'plant', 'purple', 'rabbit', 'red', 'seven', 'sister', 'some',
-  'ten', 'them', 'tiger', 'uncle', 'us', 'white', 'year', 'yellow', 'zoo',
+  'air',
+  'animal',
+  'aunt',
+  'banana',
+  'bear',
+  'black',
+  'blue',
+  'brother',
+  'brown',
+  'colour',
+  'cousin',
+  'duck',
+  'eight',
+  'elephant',
+  'family',
+  'farm',
+  'fast',
+  'father',
+  'fox',
+  'garden',
+  'giraffe',
+  'give',
+  'go',
+  'grandfather',
+  'grandma',
+  'grandmother',
+  'grandpa',
+  'grape',
+  'green',
+  'lion',
+  'me',
+  'monkey',
+  'mother',
+  'mouth',
+  'nine',
+  'old',
+  'orange',
+  'panda',
+  'pet',
+  'pink',
+  'plant',
+  'purple',
+  'rabbit',
+  'red',
+  'seven',
+  'sister',
+  'some',
+  'ten',
+  'them',
+  'tiger',
+  'uncle',
+  'us',
+  'white',
+  'year',
+  'yellow',
+  'zoo',
 };
 
 /// 该单词是否有专门图标（占位的随机图标不算）。看图选词只用有专门图标的词。
@@ -203,6 +254,25 @@ String _norm(String en) =>
 String? wordIllustration(String en) {
   final key = _norm(en);
   return learnIllustrationWhere((w) => _norm(w) == key);
+}
+
+/// 游戏页用的配图路径：先取已读入讲解卡里的插画，没读入时按插画索引找 assets/art/pep/words。
+String? wordArtOrIllustration(String en) =>
+    wordIllustration(en) ?? wordArtAssetFor(en);
+
+/// 游戏里需要把易混词（如 arm 与 hand）分清的配图：优先用 assets/art/pep/words 的插画，
+/// 没有插画再退回 [wordPicture]。插画由英语资源包读取（游戏页由 Navigator 压入，拿不到入口外的资源包）。
+Widget wordArtPicture(String en, {required double size, Color? color}) {
+  final asset = wordArtOrIllustration(en);
+  if (asset == null) return wordPicture(en, size: size, color: color);
+  return SvgPicture.asset(
+    asset,
+    bundle: englishBundle,
+    width: size,
+    height: size,
+    placeholderBuilder: (_) => SizedBox(width: size, height: size),
+    errorBuilder: (_, _, _) => wordPicture(en, size: size, color: color),
+  );
 }
 
 /// 单词配图：有插画用插画，没有则退回通用图标。

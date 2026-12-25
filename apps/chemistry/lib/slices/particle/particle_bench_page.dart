@@ -5,6 +5,7 @@ import '../../content/particle_bench_model.dart';
 import '../../scoring/chemistry_scoring.dart';
 import '../chem_settlement.dart';
 import '../report_entry.dart';
+import 'particle_table.dart';
 
 /// C-R8 粒子/配平台：往台面加减粒子，搭出目标或配平，点「检查」看哪条规则没满足。
 /// 首次检查计一次作答；之后重试只给提示，不扣分。
@@ -112,9 +113,11 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Text(
-          '点＋／－往台面放粒子，数一数，搭好后点「检查」（可以反复调整，不扣分）。',
+          '点＋／－往台面放粒子，数一数，搭好后点「检查」；第一次检查就对才算一次答对，错了可以调整后再检查。',
           style: TextStyle(fontSize: 18, color: LxColors.text),
         ),
+        const SizedBox(height: 8),
+        ParticleTable(particles: t.particles, state: _state),
         const SizedBox(height: 8),
         for (final p in t.particles)
           Row(
