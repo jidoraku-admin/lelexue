@@ -70,7 +70,7 @@ void main() {
               'label': '部件',
               'at': {'x': 0.5, 'y': 0.5},
               'states': states,
-              if (start != null) 'start': start,
+              'start': ?start,
             },
           ],
         };
