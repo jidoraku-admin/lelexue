@@ -50,6 +50,104 @@
      ]
     },
     {
+     "title": "放学道别",
+     "role": "你是 Mike",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Sarah",
+       "line": "Bye!",
+       "choices": [
+        {
+         "text": "Bye!",
+         "correct": true,
+         "result": "Sarah 挥挥手走远了。",
+         "anim": "smile"
+        },
+        {
+         "text": "Hello!",
+         "correct": false,
+         "result": "Sarah 愣了一下：我是要走啦。",
+         "anim": "confused"
+        },
+        {
+         "text": "Hi!",
+         "correct": false,
+         "result": "Sarah 笑了：现在是说再见的时候。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Sarah",
+       "line": "What's your name?",
+       "choices": [
+        {
+         "text": "I'm Mike.",
+         "correct": true,
+         "result": "Sarah 记住了你的名字。",
+         "anim": "smile"
+        },
+        {
+         "text": "Bye!",
+         "correct": false,
+         "result": "Sarah 说：我是问你的名字。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "走廊遇见新同学",
+     "role": "你是 Sarah",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Mike",
+       "line": "Hi!",
+       "choices": [
+        {
+         "text": "Hello!",
+         "correct": true,
+         "result": "Mike 笑着点头。",
+         "anim": "smile"
+        },
+        {
+         "text": "Bye!",
+         "correct": false,
+         "result": "Mike 说：我才刚到呢。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Mike",
+       "line": "What's your name?",
+       "choices": [
+        {
+         "text": "I'm Sarah.",
+         "correct": true,
+         "result": "Mike 说：好听的名字！",
+         "anim": "clap"
+        },
+        {
+         "text": "Hi!",
+         "correct": false,
+         "result": "Mike 说：我们已经打过招呼啦。",
+         "anim": "confused"
+        },
+        {
+         "text": "Bye!",
+         "correct": false,
+         "result": "Mike 歪着头：我们才刚见面。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
      "title": "第一天上学",
      "role": "你是新同学",
      "steps": [
