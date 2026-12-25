@@ -19,6 +19,7 @@ class ThermoTask {
     this.lo = 0,
     this.hi = 0,
     this.answer,
+    this.tip = '',
     this.positions = const {},
     this.hints = const {},
   });
@@ -27,6 +28,9 @@ class ThermoTask {
   final String kind;
   final String prompt;
   final String why;
+
+  /// 调不到目标时补一句原因（比如冰水混合物是 0 ℃）。
+  final String tip;
   final int lo;
   final int hi;
   final String? answer;
@@ -62,7 +66,7 @@ class ThermoBenchData {
         if (lo > hi || lo < min || hi > max) {
           throw FormatException('温度范围超出量程：${t['prompt']}');
         }
-        tasks.add(ThermoTask(kind: kind, prompt: t['prompt'] as String, why: t['why'] as String, lo: lo, hi: hi));
+        tasks.add(ThermoTask(kind: kind, prompt: t['prompt'] as String, why: t['why'] as String, lo: lo, hi: hi, tip: (t['tip'] as String?) ?? ''));
       } else {
         final pos = {
           for (final p in (t['positions'] as List).cast<Map<String, dynamic>>())
@@ -144,11 +148,13 @@ class _ThermoBenchPageState extends State<ThermoBenchPage> {
     String? hint;
     if (t.kind == 'temp') {
       ok = _temp >= t.lo && _temp <= t.hi;
-      if (!ok) hint = _temp < t.lo ? _d.text('high') : _d.text('low');
+      if (!ok) {
+        hint = '${_d.text('now', {'t': _temp})}${_temp < t.lo ? _d.text('high') : _d.text('low')}${t.tip}';
+      }
     } else {
       if (_pos == null) return;
       ok = _pos == t.answer;
-      if (!ok) hint = '${t.hints[_pos] ?? _d.text('wrongPos')}${_d.text('retry')}';
+      if (!ok) hint = t.hints[_pos] ?? _d.text('wrongPos');
     }
     setState(() {
       if (ok) {
@@ -348,7 +354,7 @@ class ThermometerPainter extends CustomPainter {
       canvas.drawLine(Offset(cx - 7 - (major ? 12 : 7), y), Offset(cx - 9, y), tick);
       if (t % 20 == 0) {
         final tp = TextPainter(
-          text: TextSpan(text: '$t', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF263238))),
+          text: TextSpan(text: '$t', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF000000))),
           textDirection: TextDirection.ltr,
         )..layout();
         tp.paint(canvas, Offset(cx - 22 - tp.width, y - tp.height / 2));
