@@ -34,6 +34,19 @@ void main() {
     (7, 'tr18', '我们要充分利用课余时间读书。'),
     (8, 'tr1', '他不小心跌倒了，膝盖破了皮。'),
     (8, 'tr26', '坐了一夜的船，我们终于回到了陆地上。'),
+    (6, 'tr33', '窗外刮起了大风，树枝乱晃。'),
+    (5, 'sf9', '爸爸拿着鱼竿坐在河边钓鱼，半天也没动。'),
+    (8, 'sfw25_12', '战斗结束后，卫生员忙着给伤员包扎伤口。'),
+    (8, 'sfw25_13', '第一位客人已经到了，过了一会儿又来了几位，客人们陆续到达。'),
+    (6, 'sfx7', '他站在悬崖边，不敢往下看。'),
+    (7, 'sfx12', '手机没电了，快去充电。'),
+    (8, 'sfx32', '奶奶在灶台边烧火做饭，台上放着一口大锅。'),
+    (5, 'tr23', '他向同学借了钱，到现在还欠着没还。'),
+    (5, 'tr20', '小弟弟在沙滩上玩耍，一点儿也不累。'),
+    (5, 'sfx9', '小猫在院子里玩耍，一会儿追蝴蝶，一会儿扑毛线团。'),
+    (8, 'tr10', '爷爷每天早晨手持拐杖去公园散步。'),
+    (8, 'sfw25_2', '病人被抬上了手术台，无影灯一下子亮了。'),
+    (7, 'tr12', '这个故事好看，那个故事亦好看。'),
   ];
 
   for (final (u, id, full) in fixed) {
@@ -42,7 +55,26 @@ void main() {
       final opts = (q['options'] as List).cast<String>();
       expect(opts.toSet().length, opts.length);
       final ans = opts[q['answerIndex'] as int];
-      expect((q['sentence'] as String).replaceFirst('___', ans), full);
+      expect(
+        (q['sentence'] as String)
+            .replaceFirst('___', ans)
+            .replaceFirst('选出正确的字：', ''),
+        full,
+      );
     });
   }
+
+  test('歧义题的选项已替换', () {
+    List<String> opts(int u, String id) =>
+        (find(u, id)['options'] as List).cast<String>();
+    expect(opts(6, 'tr19').toSet(), {'灰', '恢', '挥'});
+    expect(opts(6, 'sfw161').toSet(), {'严严实实', '各种各样', '苍翠'});
+    expect(opts(6, 'sfw160').toSet(), {'显得', '各种各样', '密密层层'});
+    expect(opts(6, 'sfw162').toSet(), {'起来', '视线', '花坛'});
+    expect(opts(5, 'sfw103').toSet(), {'外祖父', '羽毛', '翠鸟'});
+    expect(opts(5, 'sfw128').toSet(), {'钓鱼', '盛开', '草地'});
+    expect(opts(8, 'sfw24_9').toSet(), {'考试', '平均', '国家'});
+    expect(opts(8, 'sfw25_37').toSet(), {'目瞪口呆', '眼眶', '连续'});
+    expect(opts(8, 'sfw25_36').toSet(), {'眼眶', '额头', '膝盖'});
+  });
 }

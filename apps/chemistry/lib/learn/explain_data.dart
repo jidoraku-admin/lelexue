@@ -11,10 +11,31 @@ String explainAssetPath() => chemistryAssetPath('learn/explain_scripts.json');
 
 typedef ExplainLibrary = Map<String, ExplainLesson>;
 
+/// 成片清单（C-IN-89）：lessonId → explainFilm。成片版本以清单为准，换版本只改清单数据。
+String filmManifestAssetPath() => chemistryAssetPath('learn/film_manifest.json');
+
+Map<String, Map> parseFilmManifest(String? raw) {
+  final out = <String, Map>{};
+  if (raw == null) return out;
+  try {
+    final root = jsonDecode(raw);
+    if (root is! Map) return out;
+    for (final e in (root['lessons'] as List? ?? const [])) {
+      if (e is Map && e['lessonId'] is String && e['explainFilm'] is Map) {
+        out[e['lessonId'] as String] = e['explainFilm'] as Map;
+      }
+    }
+  } catch (_) {}
+  return out;
+}
+
 ExplainLibrary parseExplainScripts(
   String raw,
-  String Function(String) shortIdOf,
-) {
+  String Function(String) shortIdOf, {
+  String? manifestRaw,
+}) {
+  final film = parseFilmManifest(manifestRaw);
+  final hasManifest = film.isNotEmpty;
   final out = <String, ExplainLesson>{};
   final root = jsonDecode(raw);
   if (root is! Map) return out;
@@ -25,12 +46,15 @@ ExplainLibrary parseExplainScripts(
     if (script == null || id is! String) continue;
     final clips = <ExplainClip>[];
     final c = l['clip'];
-    if (c is Map && c['status'] == 'ready') {
+    final f = film[id];
+    // 有清单时以清单为准：待片/缺条目不给片（走文字兜底）；已定稿用清单里带版本的文件名。
+    final listed = !hasManifest || (f != null && f['status'] == '已定稿');
+    if (c is Map && c['status'] == 'ready' && listed) {
       final clip = ExplainClip.tryFromJson({
         'id': id,
         'lessonId': id,
         'scriptPath': '',
-        'videoPath': c['videoPath'] ?? '',
+        'videoPath': (f == null ? null : f['fileName']) ?? c['videoPath'] ?? '',
         'durationSec': c['durationSec'],
         'reviewedBy': c['reviewedBy'],
         'reviewedAt': c['reviewedAt'],
@@ -55,9 +79,14 @@ Future<ExplainLibrary> loadExplainLibrary(
   String Function(String) shortIdOf,
 ) async {
   try {
+    String? manifest;
+    try {
+      manifest = await bundle.loadString(filmManifestAssetPath());
+    } catch (_) {}
     return parseExplainScripts(
       await bundle.loadString(explainAssetPath()),
       shortIdOf,
+      manifestRaw: manifest,
     );
   } catch (_) {
     return const {};

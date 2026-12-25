@@ -77,4 +77,14 @@ void main() {
     );
     await tester.binding.setSurfaceSize(null);
   });
+
+  testWidgets('390×844 首屏 golden（落第一单元）', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    await _pump(tester, {});
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ma132_entry_390x844.png'),
+    );
+    await tester.binding.setSurfaceSize(null);
+  });
 }
