@@ -56,7 +56,7 @@ class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage>
         key: Key('aim-guide-$which'),
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          shape: BoxShape.circle,
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: const Color(0xFFFFB300)
                 .withValues(alpha: 0.4 + 0.6 * _glow.value),
@@ -176,13 +176,17 @@ class _Ch04MirrorAimPageState extends State<Ch04MirrorAimPage>
                 key: const Key('aim-stage'),
                 behavior: HitTestBehavior.opaque,
                 onTapUp: (d) {
+                  // 取离点击位置最近的镜子（半径 0.8 格），两面镜子靠近时也点得中。
+                  int? best;
+                  var bestDist = lay.unit * 0.8;
                   for (final (i, p) in _cur.mirrorPos.indexed) {
-                    if ((lay.px(p) - d.localPosition).distance <
-                        lay.unit * 0.6) {
-                      _rotate(i);
-                      return;
+                    final dist = (lay.px(p) - d.localPosition).distance;
+                    if (dist < bestDist) {
+                      bestDist = dist;
+                      best = i;
                     }
                   }
+                  if (best != null) _rotate(best);
                 },
                 child: Stack(
                   children: [
