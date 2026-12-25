@@ -2,6 +2,9 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'recipe_co2_bench.dart';
+import 'recipe_gas_bench.dart';
+
 /// 「闯·实验配方」的实验台画面：状态是一组字符串键值（见 recipes.json 的 benchInit 与 ops.effect），
 /// 每次操作成功后换状态，台面跟着变（试管位置、液体、酒精灯、火焰、冰块、蜡烛、烧杯、铁钉……）。
 /// 只用 CustomPaint 画，没有循环动画；颜色只用柔和色，不出吓人画面（0043）。
@@ -33,6 +36,10 @@ const _rackBottom = Offset(58, 168);
 
 /// 各位置在台面上的热区（随试管位置变化）。
 Rect recipeZoneRect(String id, Map<String, String> st) {
+  final co2 = co2ZoneRect(id);
+  if (co2 != null) return co2;
+  final gas = gasZoneRect(id);
+  if (gas != null) return gas;
   switch (id) {
     case 'tube':
       final (b, m) = tubeEnds(st);
@@ -100,7 +107,11 @@ class RecipeBenchPainter extends CustomPainter {
       const Rect.fromLTWH(0, 176, 320, 14),
       Paint()..color = const Color(0xFFE9DFC9),
     );
-    if (scene == 'heat') {
+    if (scene == 'co2') {
+      paintCo2Scene(canvas, st);
+    } else if (scene == 'gas') {
+      paintGasScene(canvas, st);
+    } else if (scene == 'heat') {
       _heatScene(canvas);
     } else {
       _changeScene(canvas);

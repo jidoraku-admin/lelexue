@@ -911,17 +911,17 @@
       "level": 2,
       "difficulty": 2,
       "stem": {
-        "text": "做生日卡 Project 时，卡上蜡烛的数量表示什么？"
+        "text": "读生日卡（Project 第 2 步）时，要圈出什么？"
       },
       "options": [
         {
-          "text": "他几岁"
+          "text": "卡上的数字"
         },
         {
-          "text": "他几点起床"
+          "text": "卡上的颜色"
         },
         {
-          "text": "他喜欢什么颜色"
+          "text": "卡上的动物"
         }
       ],
       "answer": {
@@ -929,7 +929,7 @@
         "index": 0
       },
       "explanation": {
-        "text": "蜡烛数就是年龄，如 I'm six years old."
+        "text": "p70：Read the card and circle the numbers."
       },
       "source": {
         "origin": "original",
@@ -950,17 +950,17 @@
       "level": 2,
       "difficulty": 2,
       "stem": {
-        "text": "生日卡上蜡烛画了七支，同学问 How old are you?，他可以答？"
+        "text": "朋友把生日卡送给你，你对他说 Happy birthday!，他会回答："
       },
       "options": [
         {
-          "text": "I'm seven years old."
-        },
-        {
-          "text": "It's seven o'clock."
+          "text": "Thanks!"
         },
         {
           "text": "Here you are."
+        },
+        {
+          "text": "It's seven o'clock."
         }
       ],
       "answer": {
@@ -968,7 +968,7 @@
         "index": 0
       },
       "explanation": {
-        "text": "问年龄答 I'm ___ years old."
+        "text": "p71：Happy birthday! — Thanks!"
       },
       "source": {
         "origin": "original",
@@ -989,17 +989,17 @@
       "level": 2,
       "difficulty": 2,
       "stem": {
-        "text": "Self-check 里，下面哪一句是要检查自己会不会说的？"
+        "text": "Self-check 里，下面哪一条是要检查的？"
       },
       "options": [
         {
-          "text": "Happy birthday!"
+          "text": "我会问年龄和数量"
         },
         {
-          "text": "Come in."
+          "text": "我会唱英文歌"
         },
         {
-          "text": "What colour is it?"
+          "text": "我会画画"
         }
       ],
       "answer": {
@@ -1007,7 +1007,7 @@
         "index": 0
       },
       "explanation": {
-        "text": "Self-check 要检查：我会说 Happy birthday! 吗？"
+        "text": "p71 第 1 条：问年龄和数量。"
       },
       "source": {
         "origin": "original",
@@ -1046,7 +1046,7 @@
         "index": 1
       },
       "explanation": {
-        "text": "Self-check 是自己检查学会了没有，会的就画星。"
+        "text": "Self-check 是自己检查学会了没有：对着四条 I can…，选一个小怪物表情给自己评一评（还要帮忙 / 基本会了 / 我会了）。"
       },
       "source": {
         "origin": "original",

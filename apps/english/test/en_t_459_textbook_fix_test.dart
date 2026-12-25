@@ -86,4 +86,20 @@ void main() {
     }
     expect(learn, contains('This is my book. I like yellow, red and blue.'));
   });
+
+  test('U6 生日卡 Project/Self-check（A2 第6条）按课本 p70–71 改', () {
+    final a = q('unit6', 'english.g3.pep.u06.ch024');
+    expect(((a['options'] as List).first as Map)['text'], '卡上的数字');
+    final b = q('unit6', 'english.g3.pep.u06.ch025');
+    expect(((b['options'] as List).first as Map)['text'], 'Thanks!');
+    final learn = File('assets/learn/pep/unit6.json').readAsStringSync();
+    final bank = File('assets/data/pep/question_bank/unit6_choose.json')
+        .readAsStringSync();
+    for (final s in [learn, bank]) {
+      expect(s, isNot(contains('画星')));
+      expect(s, isNot(contains('画颗星')));
+      expect(s, isNot(contains('蜡烛')));
+    }
+    expect(learn, contains('小怪物表情'));
+  });
 }

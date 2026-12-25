@@ -196,7 +196,7 @@
      "radicalName": "草字头",
      "strokeCount": 12,
      "structure": "上下",
-     "meaning": "葫芦的第一个字",
+     "meaning": "葫芦这种植物名字里的用字",
      "words": [
       "葫芦"
      ],
@@ -3689,6 +3689,18 @@
         129
        ]
       ]
+     ]
+    },
+    "吞": {
+     "pinyin": "tūn",
+     "radical": "口",
+     "radicalName": "口字底",
+     "strokeCount": 7,
+     "structure": "上下",
+     "meaning": "整个咽下去",
+     "words": [
+      "吞咽",
+      "吞下"
      ]
     },
     "嚼": {

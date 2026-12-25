@@ -205,7 +205,9 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
           : correct
           ? FeedbackSheet.correct(message: widget.level.correctFeedback)
           : FeedbackSheet.explain(
-              message: widget.level.wrongFeedback,
+              message: _questions[_index].explain == null
+                  ? widget.level.wrongFeedback
+                  : '这道题的关键：${_questions[_index].explain}',
               onContinue: _next,
             ),
     );

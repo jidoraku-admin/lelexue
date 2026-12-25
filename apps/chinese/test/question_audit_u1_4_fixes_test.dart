@@ -139,4 +139,25 @@ void main() {
       }
     }
   });
+
+  test('第四批：糊/葫/凌释义、L6 文案、spot-u1-1 干扰项不含清', () {
+    String raw(String f) => File('assets/tongbian/g3a/$f').readAsStringSync();
+    expect(raw('chinese-learn-unit1.json'), contains('不清楚、不明白（糊涂、模糊）'));
+    expect(raw('chinese-learn-unit4.json'), isNot(contains('葫芦的第一个字')));
+    expect(raw('chinese-learn-unit2.json'), contains('冰；也指杂乱（凌乱）'));
+    expect(raw('chinese-learn-unit2.json'), contains('水果、植物、天气'));
+    final spot = _json('chinese-g3a-spot-items.json');
+    final u1 = (spot['units'] as List).first['items'] as List;
+    final it = u1.firstWhere((e) => e['id'] == 'spot-u1-1');
+    expect((it['errors'] as List).first['options'], ['晴', '情', '请']);
+  });
+
+  test('第五批：第 12 课识字表「吞」有字卡，读 tūn', () {
+    final l12 = (_json('chinese-learn-unit4.json')['lessons'] as List)
+        .firstWhere((l) => l['lesson'] == 12);
+    final c = (l12['charCards'] as Map<String, dynamic>)['吞'];
+    expect(c, isNotNull);
+    expect(c['pinyin'], 'tūn');
+    expect(c['words'], contains('吞咽'));
+  });
 }
