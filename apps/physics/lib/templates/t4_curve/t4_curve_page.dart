@@ -8,6 +8,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
 import '../../feedback_entry.dart';
+import '../../physics_settlement.dart';
 
 import '../../core/physics_assets.dart';
 import '../template_checks.dart';
@@ -63,6 +64,8 @@ class _T4CurvePageState extends State<T4CurvePage> {
   int _misses = 0;
   int _hits = 0;
   int _prevBoil = 0;
+  final List<bool> _results = [];
+  final List<SettlementLearnedItem> _learned = [];
   String? _tip;
   String? _reason;
 
@@ -205,6 +208,10 @@ class _T4CurvePageState extends State<T4CurvePage> {
     _solved = true;
     _hits++;
     _played.add(s.id);
+    _results.add(_misses == 0);
+    _learned.add(
+      SettlementLearnedItem(title: s.substance.name, explanation: s.explain),
+    );
     _tip = null;
     _reason = msg;
     widget.onDone?.call(
@@ -252,6 +259,8 @@ class _T4CurvePageState extends State<T4CurvePage> {
     final d = _data!;
     setState(() {
       _played.clear();
+      _results.clear();
+      _learned.clear();
       _hits = 0;
       _finished = false;
       _enter(d.scenes.first);
@@ -340,10 +349,12 @@ class _T4CurvePageState extends State<T4CurvePage> {
                     mappingSource: widget.checkMappingSource,
                   ),
                 const SizedBox(height: 12),
-                LxButton.primary(
-                  key: const Key('heat-again'),
-                  label: d.text('again'),
-                  onPressed: _again,
+                PhysicsSettlement(
+                  key: const Key('heat-settlement'),
+                  results: _results,
+                  learned: _learned,
+                  onReplay: _again,
+                  onBackToLesson: () => Navigator.of(context).maybePop(),
                 ),
               ],
             )
