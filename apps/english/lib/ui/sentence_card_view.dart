@@ -22,7 +22,11 @@ class SentenceCardView extends StatelessWidget {
             Text(
               card.pattern,
               key: const Key('sc-pattern'),
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontFamily: LxTheme.fontFamily,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 8),
             Text(card.usage, key: const Key('sc-usage')),

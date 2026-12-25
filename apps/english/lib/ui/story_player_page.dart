@@ -186,7 +186,8 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
                   Text(
                     cue.en,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
+                      fontFamily: LxTheme.fontFamily,
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
                     ),
@@ -195,7 +196,10 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
                   Text(
                     cue.zh,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 16),
+                    style: TextStyle(
+                      fontFamily: LxTheme.fontFamily,
+                      fontSize: 16,
+                    ),
                   ),
               ],
             ),
@@ -223,7 +227,11 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
           Text(
             hs.prompt ?? '',
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontFamily: LxTheme.fontFamily,
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 12),
           LxButton.primary(
@@ -241,7 +249,10 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('故事看完啦！', style: TextStyle(fontSize: 22)),
+          const Text(
+            '故事看完啦！',
+            style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 22),
+          ),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,

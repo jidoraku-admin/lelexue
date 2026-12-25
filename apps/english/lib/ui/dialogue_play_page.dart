@@ -161,14 +161,14 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
               Text(
                 '${r.scene.title}（${r.scene.role}）',
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 16),
+                style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 16),
               ),
               const SizedBox(height: 8),
               Text(
                 '${step.speaker}：${step.line}',
                 key: const ValueKey('dialogue-play-line'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 22),
+                style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 22),
               ),
               TextButton.icon(
                 key: const ValueKey('dialogue-play-listen'),

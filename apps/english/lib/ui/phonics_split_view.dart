@@ -30,7 +30,11 @@ class PhonicsSplitView extends StatelessWidget {
             if (p.isSeparator)
               Text(
                 p.letters,
-                style: const TextStyle(fontSize: 22, color: LxColors.text),
+                style: TextStyle(
+                  fontFamily: LxTheme.fontFamily,
+                  fontSize: 22,
+                  color: LxColors.text,
+                ),
               )
             else
               _cell(p, _colors[i++ % _colors.length]),
@@ -46,6 +50,7 @@ class PhonicsSplitView extends StatelessWidget {
         p.letters,
         key: const Key('phonics-letters'),
         style: TextStyle(
+          fontFamily: LxTheme.fontFamily,
           fontSize: 24,
           fontWeight: FontWeight.bold,
           color: color,
@@ -54,7 +59,11 @@ class PhonicsSplitView extends StatelessWidget {
       Text(
         p.sound,
         key: const Key('phonics-sound'),
-        style: TextStyle(fontSize: 14, color: color),
+        style: TextStyle(
+          fontFamily: LxTheme.fontFamily,
+          fontSize: 14,
+          color: color,
+        ),
       ),
     ],
   );

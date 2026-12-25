@@ -371,7 +371,7 @@ class _LessonListPageState extends State<LessonListPage> {
             Text(
               '单元进度 $pct%',
               key: const ValueKey<String>('unit-progress'),
-              style: const TextStyle(fontSize: 16),
+              style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 16),
             ),
             const SizedBox(height: 8),
             Align(
@@ -514,7 +514,10 @@ class _LessonListPageState extends State<LessonListPage> {
             color: on ? LxColors.brandEdge : LxColors.textSecondary,
           ),
           const SizedBox(width: 2),
-          Text(name, style: const TextStyle(fontSize: 13)),
+          Text(
+            name,
+            style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 13),
+          ),
         ],
       ),
     );

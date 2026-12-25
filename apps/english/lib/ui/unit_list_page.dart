@@ -309,7 +309,10 @@ class _UnitListPageState extends State<UnitListPage> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         icon,
-        Text(label, style: const TextStyle(fontSize: 11)),
+        Text(
+          label,
+          style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 11),
+        ),
       ],
     );
   }

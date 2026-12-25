@@ -140,7 +140,7 @@ class _ShopPageState extends State<ShopPage> {
             '顾客点单：${o.wanted.map((g) => '${g.en}（${g.zh}）').join(' + ')}',
             key: const Key('shop-order'),
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 18),
+            style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 18),
           ),
           const SizedBox(height: 12),
           const Text('货架（点一下放进篮子，再点拿出来）', textAlign: TextAlign.center),

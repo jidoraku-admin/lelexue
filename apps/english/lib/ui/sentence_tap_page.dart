@@ -165,7 +165,10 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
                 const Text(
                   '听句子，按顺序点词卡',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 18),
+                  style: TextStyle(
+                    fontFamily: LxTheme.fontFamily,
+                    fontSize: 18,
+                  ),
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
