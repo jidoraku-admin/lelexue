@@ -305,6 +305,9 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
       return mathSettlement(
         prefix: 'lc',
         tracker: _tracker,
+        learned: mathLearnedItems([
+          for (final i in widget.items) (title: '消行：${i.id}', hint: i.prompt),
+        ]),
         firstTryCorrect: _roundCorrect,
         total: _roundTotal,
         onReplay: () => setState(() {
@@ -325,6 +328,16 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
             '第 ${_index + 1} / ${widget.items.length} 关',
             key: const Key('lc-progress'),
           ),
+          if (_solved)
+            ElevatedButton(
+              key: const Key('lc-next'),
+              onPressed: () => setState(() {
+                _index++;
+                _missed = false;
+                _solved = false;
+              }),
+              child: Text(_index + 1 >= widget.items.length ? '完成' : '下一关'),
+            ),
           LineClearPage(
             key: ValueKey(item.id),
             item: item,
@@ -340,16 +353,6 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
               setState(() {});
             },
           ),
-          if (_solved)
-            ElevatedButton(
-              key: const Key('lc-next'),
-              onPressed: () => setState(() {
-                _index++;
-                _missed = false;
-                _solved = false;
-              }),
-              child: Text(_index + 1 >= widget.items.length ? '完成' : '下一关'),
-            ),
         ],
       ),
     );
@@ -392,6 +395,7 @@ class LineClearPracticeLoader extends StatelessWidget {
             items: parseLineClearItems(snap.data!),
             onMasteryDrafts: onMasteryDrafts,
           ),
+          title: '方块消行',
         );
       },
     );

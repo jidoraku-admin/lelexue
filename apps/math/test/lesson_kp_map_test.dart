@@ -67,11 +67,13 @@ void main() {
           for (final o in ml[j]['outOfScope'] as List) o['kp'] as String,
         ];
         final expected = [
-          for (final k in (cl[j]['kps'] as List))
-            'math.g3.v1.u${_p(u)}.$k',
+          for (final k in (cl[j]['kps'] as List)) 'math.g3.v1.u${_p(u)}.$k',
         ];
-        expect(listed.toSet(), expected.toSet(),
-            reason: '第 $u 单元第 ${j + 1} 课：产品知识点与清单不一致（超纲或漏列）');
+        expect(
+          listed.toSet(),
+          expected.toSet(),
+          reason: '第 $u 单元第 ${j + 1} 课：产品知识点与清单不一致（超纲或漏列）',
+        );
         expect(listed.length, expected.length, reason: '知识点重复列入');
       }
     }
@@ -81,7 +83,9 @@ void main() {
     final mu = map['units'] as List;
     for (final u in mu) {
       final n = u['unit'] as int;
-      final doc = _json('../../docs/data/math-g3-unit${_p(n)}-knowledge-points.json');
+      final doc = _json(
+        '../../docs/data/math-g3-unit${_p(n)}-knowledge-points.json',
+      );
       final pages = <String, String>{};
       for (final kp in (doc['units'] as Map).values.first as List) {
         final pg = kp['pages'] ?? '';
@@ -90,7 +94,9 @@ void main() {
       final learn = _json('$_base/learn/unit${_p(n)}.json');
       final cu = (catalog['units'] as List).firstWhere((c) => c['no'] == n);
       final kps = <String>{
-        ..._itemKps(cu['dataFile'].toString().replaceFirst('assets/', 'assets/')),
+        ..._itemKps(
+          cu['dataFile'].toString().replaceFirst('assets/', 'assets/'),
+        ),
         ..._itemKps(cu['applyDataFile'] as String),
       };
       for (final les in u['lessons'] as List) {
@@ -101,10 +107,12 @@ void main() {
           expect(p['pages'], pages[id], reason: '$where 页码与知识点清单不一致');
           expect(kps.contains(id), true, reason: '$where 练习没有题');
           final ref = p['learn'] as Map;
-          final lesson = (learn['lessons'] as List)
-              .firstWhere((l) => l['lessonId'] == ref['lessonId']);
-          final screen = (lesson['screens'] as List)
-              .firstWhere((s) => s['type'] == 'keypoints');
+          final lesson = (learn['lessons'] as List).firstWhere(
+            (l) => l['lessonId'] == ref['lessonId'],
+          );
+          final screen = (lesson['screens'] as List).firstWhere(
+            (s) => s['type'] == 'keypoints',
+          );
           final kpts = screen['keyPoints'] as List;
           final idx = (ref['keyPoints'] as List).cast<int>();
           expect(idx.isNotEmpty, true, reason: '$where 学页没有对应要点');
@@ -122,12 +130,20 @@ void main() {
     for (final u in map['units'] as List) {
       for (final les in u['lessons'] as List) {
         for (final g in les['gaps'] as List) {
-          expect(rowRe.hasMatch(g['fixRow'] as String), true, reason: '${g['ref']} 缺补行');
+          expect(
+            rowRe.hasMatch(g['fixRow'] as String),
+            true,
+            reason: '${g['ref']} 缺补行',
+          );
           expect((g['pages'] as String).isNotEmpty, true);
           gaps++;
         }
         for (final o in les['outOfScope'] as List) {
-          expect(rowRe.hasMatch(o['removeRow'] as String), true, reason: '${o['kp']} 缺移出行');
+          expect(
+            rowRe.hasMatch(o['removeRow'] as String),
+            true,
+            reason: '${o['kp']} 缺移出行',
+          );
           oos++;
         }
       }

@@ -5,12 +5,14 @@ import 'package:shared/widgets/widgets.dart' show LessonScaffold;
 
 void main() {
   testWidgets('题目加载失败态外框用共通 LessonScaffold', (t) async {
-    await t.pumpWidget(MaterialApp(
-      home: Unit01Loader(
-        unitNo: 3,
-        loadSource: () async => throw StateError('x'),
+    await t.pumpWidget(
+      MaterialApp(
+        home: Unit01Loader(
+          unitNo: 3,
+          loadSource: () async => throw StateError('x'),
+        ),
       ),
-    ));
+    );
     await t.pump();
     await t.pump();
     expect(find.byType(LessonScaffold), findsOneWidget);

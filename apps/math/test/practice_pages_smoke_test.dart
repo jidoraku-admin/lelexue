@@ -37,26 +37,33 @@ void main() {
   final pages = <String, Widget Function()>{
     '表达式': () =>
         ExprPracticePage(items: parseExprItems(_data('unit02-expr-items'))),
-    '长度': () =>
-        LengthPracticePage(items: parseLengthItems(_data('unit03-build-items'))),
+    '长度': () => LengthPracticePage(
+      items: parseLengthItems(_data('unit03-build-items')),
+    ),
     '质量': () =>
         MassPracticePage(items: parseMassItems(_data('unit03-measure-items'))),
     '尺子': () =>
         RulerPracticePage(items: parseRulerItems(_data('unit03-ruler-items'))),
     '数位': () => PlaceValuePracticePage(
-        items: parsePlaceValueItems(_data('unit04-place-value-items'))),
+      items: parsePlaceValueItems(_data('unit04-place-value-items')),
+    ),
     '角': () =>
         AnglePracticePage(items: parseAngleItems(_data('unit05-build-items'))),
     '找角': () => FindAnglePracticePage(
-        items: parseFindAngleItems(_data('unit05-find-angle-items'))),
+      items: parseFindAngleItems(_data('unit05-find-angle-items')),
+    ),
     '几何': () => GeometryPracticePage(
-        items: parseGeometryItems(_data('unit05-geometry-items'))),
+      items: parseGeometryItems(_data('unit05-geometry-items')),
+    ),
     '分数': () => FractionPracticePage(
-        items: parseFractionItems(_data('unit06-build-items'))),
+      items: parseFractionItems(_data('unit06-build-items')),
+    ),
     '分数运算': () => FractionOpsPracticePage(
-        items: parseFractionOpsItems(_data('unit06-fraction-ops-items'))),
+      items: parseFractionOpsItems(_data('unit06-fraction-ops-items')),
+    ),
     '配对': () => PairingPracticePage(
-        items: parsePairingItems(_data('unit07-pairing-items'))),
+      items: parsePairingItems(_data('unit07-pairing-items')),
+    ),
     '展开图': () =>
         NetPracticePage(items: parseNetItems(_data('unit01-net-items'))),
   };
@@ -74,11 +81,13 @@ void main() {
           fail("${e.key}@${width.toInt()}: $ex");
         }
         expect(find.byType(Text), findsWidgets, reason: '至少有题面文字');
-        final controls = find.byWidgetPredicate((w) =>
-            w is GestureDetector ||
-            w is InkWell ||
-            w is ButtonStyleButton ||
-            w is Draggable);
+        final controls = find.byWidgetPredicate(
+          (w) =>
+              w is GestureDetector ||
+              w is InkWell ||
+              w is ButtonStyleButton ||
+              w is Draggable,
+        );
         expect(controls, findsWidgets, reason: '至少有可操作控件');
       });
     }

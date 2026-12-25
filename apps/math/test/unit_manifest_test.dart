@@ -238,9 +238,12 @@ void main() {
     expect(perKp['math.g3.v1.u06.k007'], 10);
     expect(
       perKp.entries
-          .where((e) => !e.key.endsWith('k003') &&
-              !e.key.endsWith('k007') &&
-              !e.key.endsWith('k008'))
+          .where(
+            (e) =>
+                !e.key.endsWith('k003') &&
+                !e.key.endsWith('k007') &&
+                !e.key.endsWith('k008'),
+          )
           .every((e) => e.value == 6),
       isTrue,
     );
@@ -272,9 +275,12 @@ void main() {
     expect(perKp['math.g3.v1.u07.k013'], 12);
     expect(
       perKp.entries
-          .where((e) => !e.key.endsWith('k010') &&
-              !e.key.endsWith('k011') &&
-              !e.key.endsWith('k013'))
+          .where(
+            (e) =>
+                !e.key.endsWith('k010') &&
+                !e.key.endsWith('k011') &&
+                !e.key.endsWith('k013'),
+          )
           .every((e) => e.value == 6),
       isTrue,
     );
