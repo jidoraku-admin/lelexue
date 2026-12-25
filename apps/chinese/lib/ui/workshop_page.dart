@@ -4,7 +4,15 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
-    show ChoiceState, ChoiceTile, LessonScaffold, LxButton, LxCard, LxColors;
+    show
+        ChoiceState,
+        ChoiceTile,
+        LessonScaffold,
+        LxButton,
+        LxCard,
+        LxColors,
+        SettlementLearnedItem,
+        SettlementPanel;
 
 import '../domain/radical_pick_session.dart';
 import '../domain/workshop.dart';
@@ -193,6 +201,35 @@ class _WorkshopPageState extends State<WorkshopPage> {
                           onPressed: _startRecycle,
                         ),
                       ],
+                      const SizedBox(height: 16),
+                      SizedBox(
+                        height: 480,
+                        child: SettlementPanel(
+                          key: const ValueKey('workshop-settlement'),
+                          firstTryCorrect: (s.total - _wrong.length).clamp(
+                            0,
+                            s.total,
+                          ),
+                          total: s.total,
+                          learned: [
+                            for (final r in _used.toSet())
+                              SettlementLearnedItem(
+                                title: '偏旁「$r」',
+                                explanation: '带有偏旁「$r」的字，意思常和它有关。',
+                              ),
+                          ],
+                          onReplay: () => setState(() {
+                            _session = null;
+                            _tier = null;
+                            _recycle = false;
+                            _used.clear();
+                            _wrong.clear();
+                          }),
+                          onBackToLesson:
+                              widget.onExit ??
+                              () => Navigator.maybeOf(context)?.maybePop(),
+                        ),
+                      ),
                     ],
                   ],
                 ),
