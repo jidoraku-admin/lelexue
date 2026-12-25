@@ -306,7 +306,8 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
         prefix: 'lc',
         tracker: _tracker,
         learned: mathLearnedItems([
-          for (final i in widget.items) (title: '消行：${i.id}', hint: i.prompt),
+          for (var i = 0; i < widget.items.length; i++)
+            (title: '消行第 ${i + 1} 关', hint: widget.items[i].prompt),
         ]),
         firstTryCorrect: _roundCorrect,
         total: _roundTotal,
