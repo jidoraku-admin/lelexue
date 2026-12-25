@@ -18,6 +18,33 @@ import 'story/story_data.dart';
 import 'core/slice_progress.dart';
 import 'mastery/mastery_settlement.dart';
 
+/// 参照物图标：用 Material 图标绘制，不依赖系统 emoji 字体（Web 无字体时会显示空白）。
+Widget frameIconWidget(String emoji, double size) {
+  const map = <String, IconData>{
+    '☁️': Icons.cloud_rounded,
+    '⛰️': Icons.landscape_rounded,
+    '⛵': Icons.sailing_rounded,
+    '✈️': Icons.flight_rounded,
+    '🛩️': Icons.flight_rounded,
+    '🌳': Icons.park_rounded,
+    '🏟️': Icons.stadium_rounded,
+    '💡': Icons.lightbulb_rounded,
+    '🗼': Icons.cell_tower_rounded,
+    '🚃': Icons.directions_railway_rounded,
+    '🚆': Icons.train_rounded,
+    '🚙': Icons.directions_car_rounded,
+    '🚗': Icons.directions_car_rounded,
+    '🚚': Icons.local_shipping_rounded,
+    '🧍': Icons.person_rounded,
+    '🧑‍✈️': Icons.person_pin_rounded,
+    '🪵': Icons.forest_rounded,
+    '🛶': Icons.kayaking_rounded,
+  };
+  final data = map[emoji];
+  if (data == null) return Text(emoji, style: TextStyle(fontSize: size));
+  return Icon(data, size: size, color: const Color(0xFF37474F));
+}
+
 class FrameObject {
   const FrameObject(this.label, this.icon, this.v);
   final String label;
@@ -262,7 +289,7 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
                     top: 14,
                     child: Column(
                       children: [
-                        Text(s.icon, style: const TextStyle(fontSize: 36)),
+                        frameIconWidget(s.icon, 36),
                         Text(s.subject, style: const TextStyle(fontSize: 12)),
                       ],
                     ),
@@ -299,16 +326,13 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          s.objects[i].icon,
-                          style: const TextStyle(fontSize: 28),
-                        ),
+                        frameIconWidget(s.objects[i].icon, 28),
                         Text(
                           s.objects[i].label,
                           style: const TextStyle(fontSize: 13),
                         ),
                         if (chosen == i)
-                          const Text('🚩', style: TextStyle(fontSize: 18)),
+                          const Icon(Icons.flag_rounded, size: 18, color: Colors.red),
                       ],
                     ),
                   ),
@@ -324,13 +348,13 @@ class _P4FrameDragPageState extends State<P4FrameDragPage> {
               data: 0,
               feedback: Material(
                 color: Colors.transparent,
-                child: Text('🚩', style: TextStyle(fontSize: 40)),
+                child: Icon(Icons.flag_rounded, size: 40, color: Colors.red),
               ),
               childWhenDragging: Opacity(
                 opacity: 0.3,
-                child: Text('🚩', style: TextStyle(fontSize: 40)),
+                child: Icon(Icons.flag_rounded, size: 40, color: Colors.red),
               ),
-              child: Text('🚩', style: TextStyle(fontSize: 40)),
+              child: Icon(Icons.flag_rounded, size: 40, color: Colors.red),
             ),
           )
         else ...[
