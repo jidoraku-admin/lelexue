@@ -1,8 +1,10 @@
+import 'support/lamp_texts_fixture.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/entry.dart' show GameBoss;
+import 'package:lelexue_physics/choice_level_page.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
 import 'package:lelexue_physics/templates/template_common.dart';
 
@@ -82,5 +84,22 @@ void main() {
       await t.pump();
     }
     expect(passed, 1);
+  });
+
+  testWidgets('练一练答错：给出针对本题的讲解，而不是通用提示', (t) async {
+    final level = const ChoiceLevelLoader().parseLevel(
+      File('assets/pep/g8a/data/boss-recap-ch02.json').readAsStringSync(),
+    );
+    final q = level.questions.first;
+    expect(q.explain, isNotNull);
+    await t.pumpWidget(
+      MaterialApp(home: ChoiceLevelPage(lampTexts: testLampTexts, level: level)),
+    );
+    final wrong = List.generate(q.options.length, (i) => i)
+        .firstWhere((i) => i != q.correctIndex);
+    await t.tap(find.byKey(Key('choice-option-$wrong')));
+    await t.pump();
+    expect(find.textContaining('这道题的关键：${q.explain}'), findsOneWidget);
+    expect(find.text(level.wrongFeedback), findsNothing);
   });
 }
