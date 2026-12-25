@@ -43,6 +43,26 @@ void main() {
     );
     expect(rule.data, contains('第 2/3 关'));
   });
+  testWidgets('第 3 关点舞台上的镜子 2 也能转', (t) async {
+    t.view.physicalSize = const Size(900, 1800);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      MaterialApp(
+        home: Ch04MirrorAimPage(sfx: _Rec(), levels: [aimLevels[2]]),
+      ),
+    );
+    final box = t.getTopLeft(find.byKey(const Key('aim-canvas')));
+    final size = t.getSize(find.byKey(const Key('aim-canvas')));
+    final u = size.height / 3 < size.width / 4
+        ? size.height / 3
+        : size.width / 4;
+    final o = box + Offset((size.width - 4 * u) / 2, 0);
+    await t.tapAt(o + Offset(2.4 * u, 0.8 * u));
+    await t.pump();
+    expect(find.text('转镜子2（现在 45°）'), findsOneWidget);
+    expect(find.text('转镜子1（现在 135°）'), findsOneWidget);
+  });
   testWidgets('走到结算页能看到乐乐、星级、下一步', (t) async {
     t.view.physicalSize = const Size(900, 1800);
     t.view.devicePixelRatio = 1;
