@@ -37,6 +37,13 @@
           "text": "听指令做动作，每条指令配一个要说的词：Wave your hand.（挥挥手）——Hello!；Look into my eyes.（看着我的眼睛）——Hi!；Point to your ear.（指耳朵）——Listen!（听！）；Point to your mouth.（指嘴巴）——Smile!（笑一笑！）；Wave your arm.（挥挥手臂）——Bye!。"
         },
         {
+          "type": "pattern",
+          "text": "认识新朋友，心里很高兴，就说 Nice to meet you.（nice 是“好、令人愉快”）对方也回答 Nice to meet you too.（我也很高兴认识你。）",
+          "words": [
+            "nice"
+          ]
+        },
+        {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
@@ -69,8 +76,8 @@
         "Hello 和 Hi 打招呼，Bye 是再见。",
         "问名字用 What's your name?",
         "回答名字说 I'm ___.",
-        "ear、eye、mouth、hand、arm。",
-        "Wave your hand. 等指令做动作。"
+        "认识新朋友说 Nice to meet you.",
+        "ear、eye、mouth、hand、arm。"
       ]
     },
     {
