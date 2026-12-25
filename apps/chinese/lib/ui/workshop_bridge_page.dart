@@ -4,7 +4,13 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
-    show ChoiceState, ChoiceTile, LessonScaffold, LxButton, LxColors;
+    show
+        ChoiceState,
+        ChoiceTile,
+        LessonScaffold,
+        LxColors,
+        SettlementLearnedItem,
+        SettlementPanel;
 
 import '../domain/lesson_learn.dart';
 import '../domain/workshop_bridge_session.dart';
@@ -53,7 +59,7 @@ class _WorkshopBridgePageState extends State<WorkshopBridgePage> {
       step: _s.isDone ? 1 : 0,
       total: 1,
       onClose: () => Navigator.of(context).maybePop(),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -114,10 +120,22 @@ class _WorkshopBridgePageState extends State<WorkshopBridgePage> {
                   style: const TextStyle(fontSize: 16, color: LxColors.text),
                 ),
               const SizedBox(height: 16),
-              LxButton.primary(
-                key: const ValueKey('bridge-back'),
-                label: '回到生字卡',
-                onPressed: () => Navigator.of(context).pop(),
+              SizedBox(
+                height: 480,
+                child: SettlementPanel(
+                  key: const ValueKey('bridge-settlement'),
+                  firstTryCorrect: _s.wrongCount == 0 ? 1 : 0,
+                  total: 1,
+                  learned: [
+                    SettlementLearnedItem(
+                      title: '「${_s.char}」的部件',
+                      explanation: b.reason.isNotEmpty
+                          ? b.reason
+                          : '偏旁「${b.radical}」和这个字的意思有关。',
+                    ),
+                  ],
+                  onBackToLesson: () => Navigator.of(context).pop(),
+                ),
               ),
             ],
           ],
