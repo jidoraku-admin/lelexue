@@ -482,14 +482,14 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "chant 里有人指着黑板问 What colour is it? 应该答："
+    "text": "Let's talk 里有人指着颜色问 What colour is it? 应该答："
    },
    "options": [
     {
-     "text": "It's black."
+     "text": "It's green."
     },
     {
-     "text": "I'm black."
+     "text": "I'm green."
     },
     {
      "text": "Yes, I do."

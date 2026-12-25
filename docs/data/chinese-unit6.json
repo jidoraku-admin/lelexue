@@ -270,74 +270,116 @@
   },
   "stepB_cardplay": {
     "start": {
-      "id": "c-start-tan",
-      "char": "滩",
-      "pinyin": "tān",
-      "radical": "氵",
-      "lesson": 17
+      "id": "c-qi",
+      "char": "栖",
+      "pinyin": "qī",
+      "radical": "生字",
+      "lesson": 16
     },
     "hand": [
+      {
+        "id": "c-lan",
+        "char": "懒",
+        "pinyin": "lǎn",
+        "radical": "生字",
+        "lesson": 16
+      },
+      {
+        "id": "c-u6-9976",
+        "char": "饶",
+        "pinyin": "ráo",
+        "radical": "生字",
+        "lesson": 16
+      },
+      {
+        "id": "c-u6-4f18",
+        "char": "优",
+        "pinyin": "yōu",
+        "radical": "生字",
+        "lesson": 16
+      },
+      {
+        "id": "c-start-tan",
+        "char": "滩",
+        "pinyin": "tān",
+        "radical": "生字",
+        "lesson": 17
+      },
       {
         "id": "c-bin",
         "char": "滨",
         "pinyin": "bīn",
-        "radical": "氵",
+        "radical": "生字",
         "lesson": 17
       },
       {
         "id": "c-yu",
         "char": "渔",
         "pinyin": "yú",
-        "radical": "氵",
+        "radical": "生字",
+        "lesson": 17
+      },
+      {
+        "id": "c-cai",
+        "char": "睬",
+        "pinyin": "cǎi",
+        "radical": "生字",
         "lesson": 17
       },
       {
         "id": "c-jin",
         "char": "浸",
         "pinyin": "jìn",
-        "radical": "氵",
+        "radical": "生字",
         "lesson": 18
-      },
-      {
-        "id": "c-qi",
-        "char": "栖",
-        "pinyin": "qī",
-        "radical": "木",
-        "lesson": 16
       },
       {
         "id": "c-mian",
         "char": "眠",
         "pinyin": "mián",
-        "radical": "目",
+        "radical": "生字",
         "lesson": 18
       },
       {
-        "id": "c-cai",
-        "char": "睬",
-        "pinyin": "cǎi",
-        "radical": "目",
-        "lesson": 17
+        "id": "c-u6-5174",
+        "char": "兴",
+        "pinyin": "xīng",
+        "radical": "生字",
+        "lesson": 18
       },
       {
-        "id": "c-lan",
-        "char": "懒",
-        "pinyin": "lǎn",
-        "radical": "忄",
-        "lesson": 16
+        "id": "c-u6-878d",
+        "char": "融",
+        "pinyin": "róng",
+        "radical": "生字",
+        "lesson": 18
       },
       {
         "id": "c-ao",
         "char": "澳",
         "pinyin": "ào",
-        "radical": "氵",
+        "radical": "生字",
         "lesson": 19
       },
       {
         "id": "c-ban",
         "char": "扮",
         "pinyin": "bàn",
-        "radical": "扌",
+        "radical": "生字",
+        "lesson": 19
+      },
+      {
+        "id": "c-u6-8d38",
+        "char": "贸",
+        "pinyin": "mào",
+        "radical": "生字",
+        "lesson": 19
+      },
+      {
+        "id": "c-u6-6127",
+        "char": "愧",
+        "pinyin": "kuì",
+        "radical": "生字",
         "lesson": 19
       }
     ]
@@ -345,73 +387,61 @@
   "stepC_falling": {
     "targets": [
       {
-        "id": "t-bin",
-        "char": "滨",
-        "radical": "氵",
-        "lesson": 17
-      },
-      {
-        "id": "t-tan",
-        "char": "滩",
-        "radical": "氵",
-        "lesson": 17
-      },
-      {
-        "id": "t-yu",
-        "char": "渔",
-        "radical": "氵",
-        "lesson": 17
-      },
-      {
-        "id": "t-dan",
-        "char": "淡",
-        "radical": "氵",
+        "id": "t-0",
+        "char": "饶",
+        "radical": "生字",
         "lesson": 16
       },
       {
-        "id": "t-jin",
-        "char": "浸",
-        "radical": "氵",
-        "lesson": 18
+        "id": "t-1",
+        "char": "优",
+        "radical": "生字",
+        "lesson": 16
       },
       {
-        "id": "t-ao",
-        "char": "澳",
-        "radical": "氵",
-        "lesson": 19
+        "id": "t-2",
+        "char": "崖",
+        "radical": "生字",
+        "lesson": 16
+      },
+      {
+        "id": "t-3",
+        "char": "参",
+        "radical": "生字",
+        "lesson": 16
       }
     ],
     "distractors": [
       {
-        "id": "d-fan",
-        "char": "帆",
-        "radical": "巾",
+        "id": "d-0",
+        "char": "滨",
+        "radical": "他课字",
         "lesson": 17
       },
       {
-        "id": "d-qi",
-        "char": "栖",
-        "radical": "木",
-        "lesson": 16
+        "id": "d-1",
+        "char": "胳",
+        "radical": "他课字",
+        "lesson": 17
       },
       {
-        "id": "d-mian",
-        "char": "眠",
-        "radical": "目",
-        "lesson": 18
+        "id": "d-2",
+        "char": "臂",
+        "radical": "他课字",
+        "lesson": 17
       },
       {
-        "id": "d-shao",
-        "char": "梢",
-        "radical": "木",
-        "lesson": 18
+        "id": "d-3",
+        "char": "滩",
+        "radical": "他课字",
+        "lesson": 17
       }
     ],
-    "question": "选出偏旁为「氵」的字",
+    "question": "选出本课要认的字（生字表里的字）",
     "lessonGroups": [
       {
         "lesson": 16,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 16 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g16-t-0",
@@ -467,7 +497,7 @@
       },
       {
         "lesson": 17,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 17 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g17-t-0",
@@ -523,7 +553,7 @@
       },
       {
         "lesson": 18,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 18 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g18-t-0",
@@ -579,7 +609,7 @@
       },
       {
         "lesson": 19,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 19 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g19-t-0",
@@ -2550,7 +2580,11 @@
         "id": "tr29",
         "lesson": 18,
         "sentence": "这种药的效果很明___，病人好得很快。",
-        "options": ["显", "县", "险"],
+        "options": [
+          "显",
+          "县",
+          "险"
+        ],
         "answerIndex": 0
       },
       {

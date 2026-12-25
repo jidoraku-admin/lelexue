@@ -27,6 +27,8 @@ import 'pep_extras_page.dart';
 import 'question_router.dart';
 import 'story_film_page.dart';
 import 'unit_map_page.dart';
+import 'unit_sentences_page.dart';
+import '../domain/unit_sentences.dart';
 
 /// 单元 → 课：列出 Lesson 1～3，每课下是该课的掌握步骤按钮（EN-T-233）。
 /// 单元 Boss、验收、小游戏等沿用「单元总览」（[UnitMapPage]）。
@@ -373,6 +375,32 @@ class _LessonListPageState extends State<LessonListPage> {
               key: const ValueKey<String>('unit-progress'),
               style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 16),
             ),
+            const SizedBox(height: 4),
+            Text(
+              unitLearnedLabel(
+                lessons.where((l) => _lessonDone(d, l)).length,
+                lessons.length,
+              ),
+              key: const ValueKey<String>('unit-learned-count'),
+              style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 16),
+            ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: LxButton.secondary(
+                key: const ValueKey<String>('open-unit-sentences'),
+                label: '本单元重点句型',
+                expand: false,
+                onPressed: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) => UnitSentencesPage(
+                      unitCode: d.unit.code,
+                      assetPath: widget.assetPath,
+                    ),
+                  ),
+                ),
+              ),
+            ),
             const SizedBox(height: 8),
             Align(
               alignment: Alignment.centerLeft,
@@ -405,6 +433,12 @@ class _LessonListPageState extends State<LessonListPage> {
         ),
       ),
     );
+  }
+
+  /// 一课算「学了」：学、练两盏灯都亮（与课卡上的灯一致）。
+  bool _lessonDone(_Loaded d, Lesson l) {
+    final x = lessonLights(d.progress, l, unit: d.unit);
+    return x.learn && x.practice;
   }
 
   Widget _lessonCard(_Loaded d, List<Lesson> lessons, int i) {
