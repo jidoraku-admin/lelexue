@@ -19,11 +19,11 @@ import '../feedback_entry.dart';
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
-/// 重排题序，使同一接龙字连续不超过 [maxRun] 条路（不累七条）。
+/// 重排题序，使相邻两条路不用同一个接龙字（maxRun 默认 1）。
 /// 贪心：每次取第一条不会造成超限的；取不到时按原序（数据本身无法满足）。
 List<WordChainRound> orderRoadRounds(
   List<WordChainRound> rounds, {
-  int maxRun = 3,
+  int maxRun = 1,
 }) {
   final left = List.of(rounds);
   final out = <WordChainRound>[];
@@ -48,12 +48,24 @@ List<WordChainRound> roadRoundsForPlay(
   List<WordChainRound> unit, {
   int count = 5,
 }) {
-  final out = List.of(lesson);
-  for (final r in unit) {
+  // 先按接龙字各取一条（本课优先，不足用单元内的补），再用同字的补满，
+  // 避免一局五条路里同一个字占三条、前后两条几乎一样。
+  final pool = [
+    ...lesson,
+    for (final r in unit)
+      if (!lesson.contains(r)) r,
+  ];
+  final out = <WordChainRound>[];
+  final keys = <String>{};
+  for (final r in pool) {
+    if (out.length >= count) break;
+    if (keys.add(r.start.key)) out.add(r);
+  }
+  for (final r in pool) {
     if (out.length >= count) break;
     if (!out.contains(r)) out.add(r);
   }
-  return out.take(count).toList();
+  return out;
 }
 
 class WordRoadPage extends StatefulWidget {
