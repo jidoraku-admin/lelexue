@@ -52,7 +52,7 @@ void main() {
       }
       expect(tester.takeException(), isNull);
       expect(find.byKey(const Key('branch-result')), findsOneWidget);
-      expect(find.textContaining('聊得很顺利'), findsOneWidget);
+      expect(find.text('再聊一次'), findsOneWidget);
     });
   }
 }

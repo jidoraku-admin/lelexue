@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../../content/experiment_models.dart';
+import '../chem_settlement.dart';
 import '../report_entry.dart';
 
 /// 现象预测页（设计稿 §2.1）：安全提示读完才进入 → 选预测 → 看结果与解释。
@@ -21,6 +22,7 @@ class PredictionPage extends StatefulWidget {
 class _PredictionPageState extends State<PredictionPage> {
   late bool _safetyRead = !widget.experiment.needsSafetyGate;
   int? _selected;
+  bool _done = false;
 
   @override
   Widget build(BuildContext context) {
@@ -30,26 +32,37 @@ class _PredictionPageState extends State<PredictionPage> {
       title: '现象预测 ${e.id}',
       report: ChemReportButton(targetId: '现象预测 ${e.id}'),
       onClose: () => Navigator.of(context).maybePop(),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: !_safetyRead
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    '安全提示：${e.safety}',
-                    key: const Key('safety-gate'),
-                    style: const TextStyle(color: LxColors.text),
-                  ),
-                  const Spacer(),
-                  LxButton.primary(
-                    onPressed: () => setState(() => _safetyRead = true),
-                    label: '我读完了',
-                  ),
-                ],
-              )
-            : _body(e),
-      ),
+      body: _done
+          ? ChemSettlement(
+              firstTryCorrect: e.isCorrect(_selected!) ? 1 : 0,
+              total: 1,
+              learned: [
+                SettlementLearnedItem(
+                  title: '这次预测',
+                  explanation: '结果是：${e.options[e.answerIndex]}。${e.explain}',
+                ),
+              ],
+            )
+          : Padding(
+              padding: const EdgeInsets.all(16),
+              child: !_safetyRead
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          '安全提示：${e.safety}',
+                          key: const Key('safety-gate'),
+                          style: const TextStyle(color: LxColors.text),
+                        ),
+                        const Spacer(),
+                        LxButton.primary(
+                          onPressed: () => setState(() => _safetyRead = true),
+                          label: '我读完了',
+                        ),
+                      ],
+                    )
+                  : _body(e),
+            ),
     );
   }
 
@@ -103,6 +116,12 @@ class _PredictionPageState extends State<PredictionPage> {
           ),
           const SizedBox(height: 4),
           Text(e.explain, style: const TextStyle(color: LxColors.text)),
+          const SizedBox(height: 12),
+          LxButton.primary(
+            key: const Key('prediction-finish'),
+            onPressed: () => setState(() => _done = true),
+            label: '看结果',
+          ),
         ],
       ],
     );

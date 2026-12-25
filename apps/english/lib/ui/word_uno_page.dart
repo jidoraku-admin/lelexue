@@ -3,6 +3,7 @@ import '../feedback_entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
@@ -128,6 +129,23 @@ class _WordUnoPageState extends State<WordUnoPage> {
             seed: _seed++,
             opponent: true,
           );
+          if (game.isWon || game.opponentWon) {
+            return EnglishSettlement(
+              key: const ValueKey('uno-result'),
+              firstTryCorrect: game.isWon ? 1 : 0,
+              total: 1,
+              learned: [
+                for (final w in unit.words.take(6))
+                  SettlementLearnedItem(
+                    title: w.en,
+                    explanation: '${w.en}：${w.zh}',
+                  ),
+              ],
+              replayLabel: '再来一局',
+              onReplay: () => _newGame(unit),
+              onBack: () => Navigator.of(context).maybePop(),
+            );
+          }
           final theme = Theme.of(context);
           return Padding(
             padding: const EdgeInsets.all(16),
@@ -194,13 +212,7 @@ class _WordUnoPageState extends State<WordUnoPage> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                if (game.isWon || game.opponentWon)
-                  LxButton.primary(
-                    label: '再来一局',
-                    onPressed: () => _newGame(unit),
-                  )
-                else
-                  Row(
+                Row(
                     children: [
                       Expanded(
                         child: LxButton.secondary(

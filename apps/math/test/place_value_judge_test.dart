@@ -42,6 +42,23 @@ void main() {
     }
   });
 
+  test('数据：第 4 单元每个用到数位竖式的课（1、2、3、4、5、7）至少 3 题（MA-103 重玩）', () {
+    const lessons = {
+      1: ['k001', 'k002'],
+      2: ['k003'],
+      3: ['k004'],
+      4: ['k005'],
+      5: ['k006', 'k007'],
+      7: ['k009', 'k010'],
+    };
+    lessons.forEach((no, kps) {
+      final n = items
+          .where((i) => kps.any((k) => i.knowledgePointId.endsWith('.$k')))
+          .length;
+      expect(n, greaterThanOrEqualTo(3), reason: '第 $no 课只有 $n 题');
+    });
+  });
+
   test('6×3：个位 18 块不合成判错，并提示该合成的位', () {
     final r = judgePlaceValue(sixByThree, {0: 18}, []);
     expect(r.correct, isFalse);

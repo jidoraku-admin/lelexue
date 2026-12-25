@@ -33,7 +33,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('下一题'));
     await tester.pump();
-    await tester.tap(find.byKey(const Key('math-step-next')));
+    await tester.tap(find.text('下一步'));
     expect(next, 1);
   });
 }

@@ -3,7 +3,11 @@ import '../data/english_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
+
+import 'package:shared/widgets/settlement_panel.dart'
+    show SettlementLearnedItem;
 
 import '../domain/dialogue_question.dart';
 import '../domain/dialogue_round.dart';
@@ -42,6 +46,9 @@ class _DialogueBranchPageState extends State<DialogueBranchPage> {
   JudgeVerdict? _verdict;
   int _cardSeed = 0;
 
+  /// 已聊过的句子：对方说的、我回的、对方接的；岔路句标出对方没听懂。
+  final List<_Said> _log = [];
+
   @override
   void initState() {
     super.initState();
@@ -68,9 +75,17 @@ class _DialogueBranchPageState extends State<DialogueBranchPage> {
   }
 
   void _choose(int index) {
+    final idx = _round!.currentIndex;
+    final q = _round!.currentQuestion!;
     final v = _round!.submit(index);
     if (v == JudgeVerdict.invalid) return;
     setState(() {
+      if (v == JudgeVerdict.correct) {
+        _log.add(_Said(q, q.options[index], smooth: true));
+      } else if (_round!.states[idx] == DialogueTurnState.detour) {
+        // 次数用完：这一句走入岔路，对话继续，直接给出该说的话。
+        _log.add(_Said(q, q.options[q.answerIndex], smooth: false));
+      }
       _verdict = v;
       _cardSeed++; // 换新卡片，选项重新可选。
     });
@@ -99,6 +114,7 @@ class _DialogueBranchPageState extends State<DialogueBranchPage> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        for (final l in _log) _bubbles(l),
         Text(
           '第 ${r.currentIndex + 1} / ${r.questions.length} 句',
           key: const Key('branch-progress'),
@@ -128,18 +144,51 @@ class _DialogueBranchPageState extends State<DialogueBranchPage> {
     );
   }
 
-  Widget _result(DialogueRound r) => Center(
+  /// 聊天记录：对方先说，我回一句；顺利则对方接话，走岔路则对方一脸疑惑。
+  Widget _bubbles(_Said l) => Padding(
+    key: Key('branch-log-${l.q.id}'),
+    padding: const EdgeInsets.only(bottom: 8),
     child: Column(
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(r.succeeded ? Icons.forum : Icons.alt_route, size: 64),
+        Text('对方：${l.q.lineBefore}'),
+        Align(alignment: Alignment.centerRight, child: Text('我：${l.said}')),
         Text(
-          r.succeeded
-              ? '聊得很顺利！顺利 ${r.smoothCount} / ${r.questions.length} 句'
-              : '聊岔了：顺利 ${r.smoothCount} / ${r.questions.length}，需要 ${r.turnsNeeded}',
-          key: const Key('branch-result'),
+          l.smooth ? '对方：${l.q.lineAfter}' : '对方没听懂，换个话题（该说：${l.said}）',
+          key: Key(
+            l.smooth ? 'branch-smooth-${l.q.id}' : 'branch-detour-${l.q.id}',
+          ),
         ),
       ],
     ),
   );
+
+  Widget _result(DialogueRound r) => EnglishSettlement(
+    key: const Key('branch-result'),
+    firstTryCorrect: r.smoothCount,
+    total: r.questions.length,
+    learned: [
+      for (final q in r.questions)
+        SettlementLearnedItem(
+          title: q.options[q.answerIndex],
+          explanation: q.explanation.isEmpty
+              ? q.options[q.answerIndex]
+              : q.explanation,
+        ),
+    ],
+    replayLabel: '再聊一次',
+    onReplay: () => setState(() {
+      _round = DialogueRound(_round!.questions);
+      _log.clear();
+      _verdict = null;
+    }),
+    onBack: () => Navigator.of(context).maybePop(),
+  );
+}
+
+class _Said {
+  const _Said(this.q, this.said, {required this.smooth});
+  final DialogueQuestion q;
+  final String said;
+  final bool smooth;
 }

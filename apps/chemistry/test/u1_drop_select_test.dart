@@ -116,6 +116,8 @@ void main() {
   });
 
   testWidgets('下落选择：全部答对后显示结果并记录 1★ 掌握草稿', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(500, 1600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(
       MaterialApp(
@@ -141,6 +143,14 @@ void main() {
     final drafts = scoring.drainPendingMastery();
     expect(drafts, isNotEmpty);
     expect(drafts.every((d) => d.level == 1), isTrue);
+    // 决定 0094 补充：结算页 golden 图，证明乐乐、星级、学到了什么、返回已渲染。
+    expect(find.byType(Mascot), findsOneWidget);
+    expect(find.byType(LxStars), findsOneWidget);
+    expect(find.text('回到课程'), findsOneWidget);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/u1_drop_select_settlement.png'),
+    );
   });
 
   testWidgets('下落选择：卡片随时间真的下落，落地没投算答错并扣一格', (tester) async {

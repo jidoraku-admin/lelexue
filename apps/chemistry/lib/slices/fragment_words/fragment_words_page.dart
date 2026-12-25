@@ -255,13 +255,9 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
               border: Border.all(color: LxColors.textSecondary),
               borderRadius: BorderRadius.circular(6),
             ),
-            child: Text(
+            child: _chemText(
               s < _picked.length ? _pool[_picked[s]] : '',
-              style: const TextStyle(
-                color: LxColors.text,
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
+              22,
             ),
           ),
         ),
@@ -276,22 +272,51 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
       borderRadius: BorderRadius.circular(8),
       onTap: () => _tapPool(i),
       child: Container(
+        // 不设 alignment：Container 带 alignment 会在 Wrap 里撑满整行，
+        // 碎片变成整宽竖条（重玩 12-25 第二批）。
         constraints: const BoxConstraints(minWidth: 52, minHeight: 52),
-        alignment: Alignment.center,
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           border: Border.all(color: LxColors.textSecondary),
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Text(
-          _pool[i],
-          style: const TextStyle(
-            color: LxColors.text,
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        child: _chemText(_pool[i], 24),
       ),
     ),
   );
+
+  /// 下标数字 ₀-₉ 在网页版 CJK 字体里可能缺字显示空白（重玩 12-25），
+  /// 改成小号数字下移，不依赖字体里的 Unicode 下标字符。
+  static const _subs = '₀₁₂₃₄₅₆₇₈₉';
+
+  Widget _chemText(String t, double size) {
+    final base = TextStyle(
+      color: LxColors.text,
+      fontSize: size,
+      fontWeight: FontWeight.bold,
+    );
+    final spans = <InlineSpan>[];
+    for (final r in t.runes) {
+      final ch = String.fromCharCode(r);
+      final k = _subs.indexOf(ch);
+      if (k < 0) {
+        spans.add(TextSpan(text: ch));
+      } else {
+        spans.add(
+          WidgetSpan(
+            alignment: PlaceholderAlignment.baseline,
+            baseline: TextBaseline.alphabetic,
+            child: Transform.translate(
+              offset: Offset(0, size * 0.18),
+              child: Text('$k', style: base.copyWith(fontSize: size * 0.65)),
+            ),
+          ),
+        );
+      }
+    }
+    return Text.rich(
+      TextSpan(style: base, children: spans),
+      textAlign: TextAlign.center,
+    );
+  }
 }

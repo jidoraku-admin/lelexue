@@ -8,6 +8,7 @@ import '../domain/crossword_round.dart';
 import '../domain/unit.dart';
 import '../feedback_entry.dart';
 import 'english_settlement.dart';
+import 'finger_hint.dart';
 import 'lx_loading_view.dart';
 
 /// 交叉填字（EN-T-396 第二阶段）：看中文意思，点字母盘把单词填进格子，横竖词共用字母。
@@ -178,18 +179,8 @@ class _CrosswordPageState extends State<CrosswordPage> {
                   runSpacing: 8,
                   children: [
                     for (final ch in r.tray)
-                      DecoratedBox(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          boxShadow: glowLetter == ch
-                              ? const [
-                                  BoxShadow(
-                                    color: Color(0xFFFFC107),
-                                    blurRadius: 14,
-                                  ),
-                                ]
-                              : null,
-                        ),
+                      FingerHint(
+                        show: glowLetter == ch,
                         child: OutlinedButton(
                           key: ValueKey('crossword-letter-$ch'),
                           onPressed: () => _put(ch),

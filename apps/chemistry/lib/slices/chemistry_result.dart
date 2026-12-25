@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../content/question.dart';
+
 /// 化学结算页：共通 [SettlementPanel]（星级随正确率、乐乐表情）＋向导一句话。
 /// 面向学生只写看得懂的话，内部用语（掌握草稿、数据平台）不外露。
 class ChemistryResult extends StatelessWidget {
@@ -65,4 +67,14 @@ class ChemistryResult extends StatelessWidget {
       ],
     );
   }
+}
+
+/// 把本局题目已有的讲解转成「这一局学到了什么」条目（同一题只列一次，不另写文字）。
+List<SettlementLearnedItem> learnedFromQuestions(Iterable<Question> questions) {
+  final seen = <String>{};
+  return [
+    for (final q in questions)
+      if (q.explanation.isNotEmpty && seen.add(q.id))
+        SettlementLearnedItem(title: q.prompt, explanation: q.explanation),
+  ];
 }
