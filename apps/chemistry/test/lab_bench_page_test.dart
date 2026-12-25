@@ -6,6 +6,7 @@ import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/slices/lab_bench/lab_bench_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/widgets/widgets.dart';
 
 LabBenchQuestion _q() => parseLabBenchQuestions(
   File('assets/rj/g9a/data/chemistry_lab_bench.json').readAsStringSync(),
@@ -73,7 +74,14 @@ void main() {
     for (final s in q.steps) {
       await _do(tester, s.apparatus, s.action);
     }
-    expect(find.textContaining('休息一下'), findsOneWidget);
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.byType(Mascot), findsWidgets);
+    expect(find.text('下一步'), findsWidgets);
+    await tester.tap(find.text('这一局学到了什么'));
+    await tester.pump();
+    await tester.tap(find.text(q.title));
+    await tester.pump();
     expect(find.textContaining(q.explain), findsOneWidget);
   });
 
@@ -83,7 +91,7 @@ void main() {
     for (final s in q.steps) {
       await _do(tester, s.apparatus, s.action);
     }
-    expect(find.textContaining('休息一下'), findsOneWidget);
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
   });
 
   testWidgets('台面有示意图，做对一步后图随状态重绘', (tester) async {
