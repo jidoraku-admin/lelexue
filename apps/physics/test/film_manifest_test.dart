@@ -155,10 +155,11 @@ void main() {
   });
 
   // 待片课：学页第一屏出文字讲解兜底，不出播放入口。
+  // 12-26 起第三章四课仍待片（物态变化讲解片压到 8 MB 会糊，未接），其余已定稿。
   final texts = parseLearnTexts(
     File('assets/pep/g8a/learn/ui.json').readAsStringSync(),
   );
-  for (final key in ['ch01-l2', 'ch03-l3', 'ch06-l2']) {
+  for (final key in ['ch03-l1', 'ch03-l3', 'ch03-l4']) {
     testWidgets('$key 待片显示文字兜底', (t) async {
       t.view.physicalSize = const Size(390, 900);
       t.view.devicePixelRatio = 1;
