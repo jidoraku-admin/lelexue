@@ -2,7 +2,8 @@
 // 一屏一件事；无倒计时、无失败画面；答错只回到对应屏重看（0043）。
 import 'dart:convert';
 
-import 'package:flutter/services.dart' show rootBundle;
+import '../unit01/unit01_loader.dart' show loadMathAsset;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/explain/explain_all.dart';
 
@@ -48,7 +49,11 @@ class LearnPage extends StatefulWidget {
     this.lessonNo,
     this.explain,
     this.explainBackendFactory = VideoPlayerStoryFilmBackend.new,
+    this.bundle,
   });
+
+  /// 资源来源（先试 hub 包路径、再试本包路径）；测试可注入，默认 rootBundle。
+  final AssetBundle? bundle;
 
   /// 本课讲解（MA-63，共通 S-63-c）；为空时从 assets 清单按 lessonId 读取，读不到则不显示讲解区。
   final ExplainLesson? explain;
@@ -112,13 +117,14 @@ class _LearnPageState extends State<LearnPage> {
 
   Future<void> _loadExplain() async {
     try {
-      final raw = await rootBundle.loadString(mathExplainManifestPath);
+      Future<String> read(String p) => loadMathAsset(p, bundle: widget.bundle);
+      final raw = await read(mathExplainManifestPath);
       final m = ExplainManifest.tryFromJson(jsonDecode(raw));
       var l = m?.lesson(widget.lesson.lessonId);
       if (l != null) {
         try {
           final film = parseFilmExplainEntries(
-            jsonDecode(await rootBundle.loadString(mathFilmManifestPath)),
+            jsonDecode(await read(mathFilmManifestPath)),
           );
           l = applyFilmEntry(l, film[l.lessonId]);
         } catch (_) {
