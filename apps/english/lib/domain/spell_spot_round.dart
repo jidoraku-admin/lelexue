@@ -6,8 +6,15 @@ import 'game_kit_bridge.dart' show EnglishKitScorer;
 
 /// 一道找拼写错题：一个词被换掉一个字母，点出错的那个字母位置。
 class SpellSpotItem {
-  SpellSpotItem({required this.id, required this.word, required this.shown})
-    : wrongIndex = _diff(word, shown);
+  SpellSpotItem({
+    required this.id,
+    required this.word,
+    required this.shown,
+    this.zh = '',
+  }) : wrongIndex = _diff(word, shown);
+
+  /// 中文释义（EN-T-479：题干图下面写出来，帮孩子认词）。
+  final String zh;
 
   final String id;
 

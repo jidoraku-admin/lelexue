@@ -51,6 +51,8 @@ public final class DataPlatformMain {
                     new ProgressSyncReceiver(sessions, ds, clock).withConsent(consent).httpHandler());
             server.createContext(ProgressSnapshotsQuery.PATH,
                     new ProgressSnapshotsQuery(sessions, ds).httpHandler());
+            server.createContext(AccountDataExport.PATH,
+                    new AccountDataExport(sessions, ds).httpHandler());
             server.createContext(MasterySummaryQuery.PATH,
                     new MasterySummaryQuery(sessions, new JdbcGuardianLinks(identityDs), ds).httpHandler());
         }
