@@ -1,143 +1,214 @@
 import '../feedback_entry.dart';
-import '../data/english_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
+import '../domain/learn_content.dart';
+import '../domain/shop_order_round.dart';
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
+import 'word_icon.dart';
 
-import '../domain/choose_question.dart';
-import '../domain/judge_listen_choose.dart' show JudgeVerdict;
-import '../domain/shop_round.dart';
-import 'choose_card.dart';
-
-/// 商店交易页面（WBS 8.4，英语-27）：把 ShopRound 接到选择题库与 ChooseCard。
-/// 每笔交易一道语境选词题，选对成交，用完次数交易告吹；成交数达标则买卖成功。
+/// 商店交易（EN-T-392 ⑥）：顾客点单，从货架挑出对应商品放进篮子，点「成交」。
+/// 商品取自本单元词汇卡里有专门图标的词；商品不够时显示「敬请期待」并带返回键。
 class ShopPage extends StatefulWidget {
-  const ShopPage({super.key, required this.assetPath, this.bankSource});
+  const ShopPage({
+    super.key,
+    required this.assetPath,
+    this.goods,
+    this.seed = 0,
+  });
 
   final String assetPath;
 
-  /// 测试可直接传入题库原文；为空时按 assetPath 读取。
-  final String? bankSource;
+  /// 测试可直接传入商品；为空时读本单元讲解卡。
+  final List<ShopGood>? goods;
+  final int seed;
 
-  /// unit1.json → question_bank/unit1_choose.json。
-  static String bankPathFor(String unitAssetPath) {
-    final slash = unitAssetPath.lastIndexOf('/');
-    final dir = slash < 0 ? '' : unitAssetPath.substring(0, slash + 1);
-    final name = unitAssetPath.substring(slash + 1).replaceAll('.json', '');
-    return '${dir}question_bank/${name}_choose.json';
-  }
+  /// assets/data/pep/unit1.json → unit1。
+  static String unitKeyFor(String assetPath) => assetPath
+      .substring(assetPath.lastIndexOf('/') + 1)
+      .replaceAll('.json', '');
 
   @override
   State<ShopPage> createState() => _ShopPageState();
 }
 
 class _ShopPageState extends State<ShopPage> {
-  ShopRound? _round;
+  ShopOrderRound? _round;
+  List<ShopGood> _all = const [];
   bool _loaded = false;
-  JudgeVerdict? _verdict;
-  int _cardSeed = 0;
+  String? _message;
+  int _seed = 0;
 
   @override
   void initState() {
     super.initState();
+    _seed = widget.seed;
     _load();
   }
 
   Future<void> _load() async {
-    var bank = <ChooseQuestion>[];
-    try {
-      final src =
-          widget.bankSource ??
-          await englishBundle.loadString(
-            ShopPage.bankPathFor(widget.assetPath),
-          );
-      bank = parseChooseBank(src);
-    } catch (_) {
-      // 该单元没有选择题库：显示「暂无」。
+    var goods = widget.goods;
+    if (goods == null) {
+      final c = await loadLearnContent(ShopPage.unitKeyFor(widget.assetPath));
+      goods = [
+        for (final v in c?.vocab ?? const [])
+          if (hasDedicatedIcon(v.en)) ShopGood(v.en, v.zh),
+      ];
     }
     if (!mounted) return;
     setState(() {
-      _round = ShopRound(bank);
+      _all = goods!;
+      _start();
       _loaded = true;
     });
   }
 
-  void _choose(int index) {
-    final v = _round!.submit(index);
-    if (v == JudgeVerdict.invalid) return;
+  void _start() {
+    final r = ShopOrderRound(_all, seed: _seed++);
+    _round = r.orders.isEmpty ? null : r;
+    _message = null;
+  }
+
+  void _submit() {
+    final r = _round!;
+    if (r.basket.isEmpty) {
+      setState(() => _message = '先从货架上挑商品放进篮子。');
+      return;
+    }
+    final wrong = r.wrongItems;
+    final miss = r.missing;
+    final ok = r.submit();
     setState(() {
-      _verdict = v;
-      _cardSeed++; // 换新卡片，选项重新可选。
+      _message = ok
+          ? '成交！'
+          : wrong.isNotEmpty
+          ? '篮子里的 ${wrong.map((g) => g.en).join('、')} 顾客没要，拿出来再看看。'
+          : '还少 ${miss.length} 件，再看看订单。';
     });
   }
 
   @override
   Widget build(BuildContext context) {
     final r = _round;
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('商店交易'),
-        actions: [englishReportButton(gameId: 'shop')],
+    void close() => Navigator.of(context).maybePop();
+    if (!_loaded) {
+      return Scaffold(
+        appBar: AppBar(leading: const BackButton()),
+        body: const LxLoadingView(),
+      );
+    }
+    if (r == null) {
+      return Scaffold(
+        appBar: AppBar(
+          title: const Text('商店交易'),
+          leading: const BackButton(),
+          actions: [englishReportButton(gameId: 'shop')],
+        ),
+        body: const Center(
+          key: Key('shop-empty'),
+          child: Text('这个单元的商店还在备货，敬请期待'),
+        ),
+      );
+    }
+    if (r.finished) {
+      return EnglishSettlement(
+        key: const Key('shop-result'),
+        firstTryCorrect: r.firstTryCorrect,
+        total: r.total,
+        learned: [
+          for (final g in r.learned)
+            SettlementLearnedItem(title: g.en, explanation: g.zh),
+        ],
+        onReplay: () => setState(_start),
+        onBack: close,
+      );
+    }
+    final o = r.current;
+    return LessonScaffold(
+      subject: 'english',
+      title: '商店交易',
+      phase: 1,
+      step: r.index,
+      total: r.total,
+      onClose: close,
+      report: englishReportButton(gameId: 'shop'),
+      body: ListView(
+        children: [
+          Text(
+            '顾客点单：${o.wanted.map((g) => '${g.en}（${g.zh}）').join(' + ')}',
+            key: const Key('shop-order'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 18),
+          ),
+          const SizedBox(height: 12),
+          const Text('货架（点一下放进篮子，再点拿出来）', textAlign: TextAlign.center),
+          const SizedBox(height: 8),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final g in o.shelf)
+                _tile(
+                  g,
+                  picked: r.basket.contains(g),
+                  onTap: () => setState(() {
+                    r.toggle(g);
+                    _message = null;
+                  }),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            '篮子：${r.basket.isEmpty ? '（空）' : r.basket.map((g) => g.en).join('、')}',
+            key: const Key('shop-basket'),
+            textAlign: TextAlign.center,
+          ),
+          if (_message != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                _message!,
+                key: const Key('shop-message'),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          const SizedBox(height: 12),
+          LxButton.primary(
+            key: const Key('shop-submit'),
+            label: '成交',
+            onPressed: _submit,
+          ),
+        ],
       ),
-      body: !_loaded
-          ? const LxLoadingView()
-          : r!.questions.isEmpty
-          ? const Center(key: Key('shop-empty'), child: Text('这个单元暂时没有商店交易'))
-          : r.finished
-          ? _result(r)
-          : _deal(r),
     );
   }
 
-  Widget _deal(ShopRound r) {
-    final q = r.currentQuestion!;
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Text(
-          '第 ${r.currentIndex + 1} / ${r.questions.length} 笔交易',
-          key: const Key('shop-progress'),
+  Widget _tile(
+    ShopGood g, {
+    required bool picked,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      key: Key('shop-good-${g.en}'),
+      onTap: onTap,
+      child: Container(
+        width: 88,
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          border: Border.all(width: picked ? 3 : 1),
+          borderRadius: BorderRadius.circular(12),
         ),
-        Row(
+        child: Column(
           children: [
-            for (final s in r.states)
-              Icon(
-                s == ShopDealState.done
-                    ? Icons.check_circle
-                    : s == ShopDealState.failed
-                    ? Icons.cancel
-                    : Icons.storefront,
-              ),
+            Icon(wordIcon(g.en), size: 32),
+            Text(g.en, textAlign: TextAlign.center),
           ],
         ),
-        if (_verdict == JudgeVerdict.wrong)
-          Text('再试一次：${q.explanation}', key: const Key('shop-retry')),
-        ChooseCard(
-          key: ValueKey('${q.id}-$_cardSeed'),
-          stemText: q.stem,
-          options: q.options,
-          onChoose: _choose,
-        ),
-      ],
+      ),
     );
   }
-
-  Widget _result(ShopRound r) => Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          r.succeeded ? Icons.shopping_bag : Icons.remove_shopping_cart,
-          size: 64,
-        ),
-        Text(
-          r.succeeded
-              ? '买卖成功！成交 ${r.doneCount} / ${r.questions.length} 笔'
-              : '买卖没谈成：成交 ${r.doneCount} / ${r.questions.length}，需要 ${r.dealsNeeded}',
-          key: const Key('shop-result'),
-        ),
-      ],
-    ),
-  );
 }
