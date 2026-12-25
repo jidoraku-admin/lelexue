@@ -2262,6 +2262,61 @@
           "注意"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr41",
+        "lesson": 13,
+        "sentence": "校长在大会上___了比赛结果。",
+        "options": [
+          "宣布",
+          "旧书",
+          "渣子"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr42",
+        "lesson": 13,
+        "sentence": "老师说，知错就改，人人都会___。",
+        "options": [
+          "犯错",
+          "聚会",
+          "强壮"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr43",
+        "lesson": 13,
+        "sentence": "这里___吸烟，请大家遵守规定。",
+        "options": [
+          "禁止",
+          "犯错",
+          "渣子"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr44",
+        "lesson": 13,
+        "sentence": "饼干的___掉了一桌子。",
+        "options": [
+          "渣子",
+          "毅力",
+          "聚会"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr45",
+        "lesson": 13,
+        "sentence": "他___开朗，大家都愿意和他一起玩。",
+        "options": [
+          "性格",
+          "旧书",
+          "渣子"
+        ],
+        "answerIndex": 0
       }
     ]
   },

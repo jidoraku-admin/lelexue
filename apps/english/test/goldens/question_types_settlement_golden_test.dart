@@ -27,7 +27,7 @@ Future<void> _open(WidgetTester tester, Widget page) async {
 void _expectSettlement() {
   expect(find.byType(Mascot), findsOneWidget);
   expect(find.byIcon(Icons.star_rounded), findsWidgets);
-  expect(find.text('下一步'), findsOneWidget);
+  expect(find.text('再来一组'), findsOneWidget);
   expect(find.text('回到课'), findsOneWidget);
 }
 

@@ -79,6 +79,35 @@ class MathSvg extends StatelessWidget {
   );
 }
 
+/// 练习页骨架：题面可滚动，操作按钮（检查/下一题等）固定在底部，
+/// 任何屏高（含 360×640 小屏）下按钮都在屏内，孩子不会以为卡住。
+class MathPinnedActions extends StatelessWidget {
+  const MathPinnedActions({
+    super.key,
+    required this.content,
+    required this.actions,
+  });
+
+  final Widget content;
+  final Widget actions;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      Expanded(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+          child: content,
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(24, 4, 24, 16),
+        child: actions,
+      ),
+    ],
+  );
+}
+
 /// 左对齐入口卡片（视觉 v2，MA-50-b）：白卡柔阴影、左侧数学浅底图标块、
 /// 标题≥16、副标题≥13、行高≥56，右侧显示星级或进度；不再用 Material 默认描边卡片。
 class MathEntryCard extends StatelessWidget {
