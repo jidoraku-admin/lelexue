@@ -37,6 +37,8 @@ class _RecipePageState extends State<RecipePage> {
   String? _message;
   String? _lastWhy;
   bool _done = false;
+  // 最后一步是真操作时，先停在做完的台面上看结果，再点「看总结」进结算。
+  bool _pendingFinish = false;
   final Set<String> _missed = {};
   bool _downgraded = false;
 
@@ -123,7 +125,16 @@ class _RecipePageState extends State<RecipePage> {
           _tier!.name,
         );
       }
-      if (mounted) setState(() => _done = true);
+      if (mounted) {
+        final lastHandsOn = _steps.isNotEmpty && _steps.last.handsOn;
+        setState(() {
+          if (lastHandsOn) {
+            _pendingFinish = true;
+          } else {
+            _done = true;
+          }
+        });
+      }
     }
   }
 
@@ -237,6 +248,8 @@ class _RecipePageState extends State<RecipePage> {
           ? _buildTierChoice(r)
           : _done
           ? _buildDone(r)
+          : _pendingFinish
+          ? _buildFinish(r)
           : _buildStep(),
     );
   }
@@ -490,6 +503,44 @@ class _RecipePageState extends State<RecipePage> {
         onTap: () => setState(() => _selected = chosen ? null : label),
         child: chip(false),
       ),
+    );
+  }
+
+  /// 做完最后一步：停在做完的台面上看结果，再进结算。
+  Widget _buildFinish(Recipe r) {
+    return ListView(
+      children: [
+        const Text(
+          '实验做完了，看看台面上的结果：',
+          key: Key('recipe-finish-title'),
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: LxColors.text,
+          ),
+        ),
+        const SizedBox(height: 8),
+        RecipeBench(
+          key: const Key('recipe-bench'),
+          scene: r.benchScene ?? 'heat',
+          state: _bench,
+        ),
+        if (_lastWhy != null) ...[
+          const SizedBox(height: 8),
+          Text(
+            '做对了 ✓ $_lastWhy',
+            key: const Key('recipe-last-why'),
+            style: const TextStyle(color: LxColors.text),
+          ),
+        ],
+        const SizedBox(height: 12),
+        LxButton.subject(
+          'chemistry',
+          key: const Key('recipe-finish'),
+          label: '看总结',
+          onPressed: () => setState(() => _done = true),
+        ),
+      ],
     );
   }
 
