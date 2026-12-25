@@ -1,0 +1,39 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+// PH-IN-105：题目核对修复防回归（第 1–3 章，先修项）。
+void main() {
+  const dir = 'assets/pep/g8a/data';
+
+  test('P2 上半段、下半段路程相等，且与全程自洽', () {
+    final doc =
+        jsonDecode(File('$dir/ch01-p2-speed.json').readAsStringSync()) as Map;
+    final items = doc['items'] as List;
+    Map p(String n) => items
+        .firstWhere((e) => (e as Map)['id'].toString().endsWith(n))['params']
+        as Map;
+    final total = p('i202'), up = p('i203'), down = p('i204');
+    expect(up['distanceM'], down['distanceM']);
+    expect((up['distanceM'] as num) * 2,
+        closeTo(total['distanceM'] as num, 1e-9));
+    expect((up['timeS'] as num) + (down['timeS'] as num), total['timeS']);
+  });
+
+  test('K6-S3 上下半段等长', () {
+    final s = File('$dir/concept-ch01-k.json').readAsStringSync();
+    expect(
+        s.contains('上半段 0.80 m、3.2 s → 0.25 m/s；下半段 0.80 m、0.8 s'), isTrue);
+    expect(s.contains('上半段 0.60 m、3.0 s'), isFalse);
+  });
+
+  test('分贝上限题不再用「不要超过」（避免第二个也对）', () {
+    for (final f in ['ch02-review.json', 'ch02-sound-application.json']) {
+      final s = File('$dir/$f').readAsStringSync();
+      expect(s.contains('一般不要超过多少分贝'), isFalse, reason: f);
+      expect(s.contains('最好不要超过多少分贝'), isFalse, reason: f);
+      expect(s.contains('一般应不超过哪个等级'), isFalse, reason: f);
+    }
+  });
+}
