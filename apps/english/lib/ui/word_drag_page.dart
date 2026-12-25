@@ -122,9 +122,6 @@ class _WordDragPageState extends State<WordDragPage> {
           );
         }
         final item = r.current;
-        final grown = r.wordDone
-            ? 1.0
-            : (r.filledCorrect / item.parts.length).clamp(0.0, 1.0);
         return LessonScaffold(
           subject: 'english',
           title: '词卡拖拼',
@@ -140,7 +137,7 @@ class _WordDragPageState extends State<WordDragPage> {
                 Center(
                   child: AnimatedScale(
                     key: const ValueKey('word-drag-icon'),
-                    scale: 0.4 + 0.6 * grown,
+                    scale: 1.0,
                     duration: const Duration(milliseconds: 300),
                     child: wordDragHasPicture(item.iconId)
                         ? wordPicture(item.iconId, size: 96)

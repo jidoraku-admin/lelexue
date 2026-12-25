@@ -13,12 +13,14 @@ void main() {
     expect(find.byType(Icon), findsNothing);
   });
 
-  testWidgets('arm 经 wordPicture（找拼写错、考场切磋共用）显示首字圆标 A，无图标（EN-T-392）', (t) async {
-    await t.pumpWidget(
-      MaterialApp(home: Scaffold(body: wordPicture('arm', size: 64))),
-    );
-    expect(find.text('A'), findsOneWidget);
-    expect(find.byType(Icon), findsNothing);
+  testWidgets('arm、help、can 有对应图标，不是首字圆标（EN-T-410）', (t) async {
+    for (final w in ['arm', 'help', 'can']) {
+      expect(hasDedicatedIcon(w), isTrue, reason: w);
+      await t.pumpWidget(
+        MaterialApp(home: Scaffold(body: wordPicture(w, size: 64))),
+      );
+      expect(find.byType(Icon), findsOneWidget, reason: w);
+    }
   });
 
   test('扫描：所有词卡 en 的配图字段不取通用图标（EN-T-408）', () {
