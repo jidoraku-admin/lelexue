@@ -13,7 +13,16 @@ void main() {
     expect(parseLineClearItems(src), hasLength(4));
     final ten = File('assets/pep/g3a/data/math-g3-unit04-line-clear-items.json')
         .readAsStringSync();
-    expect(parseLineClearItems(ten), hasLength(4));
+    final tenItems = parseLineClearItems(ten);
+    expect(tenItems, hasLength(16));
+    // 4-3（k004）、4-4（k005）各 8 关，约 5 分钟一组。
+    for (final kp in ['k004', 'k005']) {
+      expect(
+        tenItems.where((i) => i.knowledgePointId.endsWith(kp)),
+        hasLength(8),
+        reason: kp,
+      );
+    }
     final rev = File('assets/pep/g3a/data/math-g3-unit07-line-clear-items.json')
         .readAsStringSync();
     expect(parseLineClearItems(rev), hasLength(4));
@@ -84,8 +93,9 @@ void main() {
 
   testWidgets('关掉特效开关后消行不出现淡出', (tester) async {
     // 本机已存「关」：页面启动时 load() 读回，开关为关（持久化生效）。
-    SharedPreferences.setMockInitialValues(
-        {'lx_math_line_clear_effects': false});
+    SharedPreferences.setMockInitialValues({
+      'lx_math_line_clear_effects': false,
+    });
     LineClearEffects.enabled.value = true;
     addTearDown(() => LineClearEffects.enabled.value = true);
     await tester.pumpWidget(
