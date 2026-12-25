@@ -143,7 +143,7 @@ class _Student {
       answers++;
       await t.pump(const Duration(milliseconds: 300));
     }
-    expect(find.text('全部找到，太棒了！'), findsOneWidget);
+    expect(find.byKey(const ValueKey('pick-settlement')), findsOneWidget);
     await back();
   }
 
