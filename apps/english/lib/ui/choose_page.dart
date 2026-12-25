@@ -5,6 +5,7 @@ import '../domain/choose_question.dart';
 import '../domain/judge_choose.dart';
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
 import 'choose_card.dart';
+import 'english_settlement.dart';
 import 'feedback_button.dart';
 
 /// 选择页面（WBS 9.5，英语-38）：把题目数据、界面组件与判题连起来。
@@ -56,12 +57,21 @@ class _ChoosePageState extends State<ChoosePage> {
       return const Center(child: Text('暂无选择题'));
     }
     if (_current >= widget.questions.length) {
-      return SettlementPanel(
+      return EnglishSettlement(
         key: const Key('chp-done'),
         firstTryCorrect: _score,
         total: widget.questions.length,
-        nextLabel: '返回',
-        onNext: () => Navigator.of(context).maybePop(),
+        learned: [
+          for (final q in widget.questions)
+            if (q.explanation.isNotEmpty)
+              SettlementLearnedItem(title: q.stem, explanation: q.explanation),
+        ],
+        onReplay: () => setState(() {
+          _current = 0;
+          _score = 0;
+          _verdict = null;
+        }),
+        onBack: () => Navigator.of(context).maybePop(),
       );
     }
     final q = widget.questions[_current];

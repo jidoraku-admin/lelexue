@@ -4,6 +4,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
 import '../domain/judge_passage.dart';
 import '../domain/passage_question.dart';
+import 'english_settlement.dart';
 import 'feedback_button.dart';
 import 'passage_card.dart';
 
@@ -57,12 +58,26 @@ class _PassagePageState extends State<PassagePage> {
       return const Center(child: Text('暂无短文判断题'));
     }
     if (_current >= widget.questions.length) {
-      return SettlementPanel(
+      return EnglishSettlement(
         key: const Key('psp-done'),
         firstTryCorrect: _score,
         total: widget.questions.length,
-        nextLabel: '返回',
-        onNext: () => Navigator.of(context).maybePop(),
+        learned: [
+          for (final q in widget.questions)
+            if (q.explanation.isNotEmpty)
+              SettlementLearnedItem(
+                title: (q.passage.length > 24
+                    ? '${q.passage.substring(0, 24)}…'
+                    : q.passage),
+                explanation: q.explanation,
+              ),
+        ],
+        onReplay: () => setState(() {
+          _current = 0;
+          _score = 0;
+          _verdict = null;
+        }),
+        onBack: () => Navigator.of(context).maybePop(),
       );
     }
     final q = widget.questions[_current];
