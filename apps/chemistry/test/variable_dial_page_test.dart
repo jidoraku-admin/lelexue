@@ -79,4 +79,21 @@ void main() {
     expect(find.textContaining('排名'), findsNothing);
     expect(find.textContaining('快点'), findsNothing);
   });
+
+  testWidgets('走到结算页能看到乐乐、星级、下一步', (t) async {
+    await t.pumpWidget(_app(_other()));
+    await _toggle(t, '乙');
+    await _try(t);
+    await t.ensureVisible(find.byKey(const Key('dial-result')));
+    await t.tap(find.byKey(const Key('dial-result')));
+    await t.pump();
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.textContaining('下一步'), findsWidgets);
+    // 决定 0094：结算页 golden 图，证明乐乐、星级、下一步已渲染。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/variable_dial_settlement.png'),
+    );
+  });
 }

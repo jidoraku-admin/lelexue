@@ -3,6 +3,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/experiment_models.dart';
 import '../../content/variable_dial_judge.dart';
+import '../chem_settlement.dart';
 import '../report_entry.dart';
 
 /// 观察记录表中的一行。
@@ -69,11 +70,14 @@ class _VariableDialPageState extends State<VariableDialPage> {
   final List<ObservationEntry> _log = [];
   String? _note;
   bool _done = false;
+  bool _showResult = false;
+  int _tries = 0;
 
   void _try() {
     final e = widget.experiment;
     final o = evaluate(e, _state);
     setState(() {
+      if (!_done && !o.isTarget) _tries++;
       _note = o.result;
       if (o.isControlled) {
         _log.add(
@@ -103,7 +107,18 @@ class _VariableDialPageState extends State<VariableDialPage> {
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
-        child: !_safetyRead
+        child: _showResult
+            ? ChemSettlement(
+                firstTryCorrect: _tries == 0 ? 1 : 0,
+                total: 1,
+                learned: [
+                  SettlementLearnedItem(
+                    title: '只改一个因素，看${e.varied}',
+                    explanation: e.explain,
+                  ),
+                ],
+              )
+            : !_safetyRead
             ? Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -167,6 +182,12 @@ class _VariableDialPageState extends State<VariableDialPage> {
             ),
           ),
           const RestHintBar(message: '这一组完成了，休息一下再继续吧，进度已保存。'),
+          const SizedBox(height: 8),
+          LxButton.primary(
+            key: const Key('dial-result'),
+            onPressed: () => setState(() => _showResult = true),
+            label: '看结果',
+          ),
         ],
         const SizedBox(height: 12),
         const Text('仅作教材实验示意，不在家操作', style: TextStyle(color: LxColors.text)),
