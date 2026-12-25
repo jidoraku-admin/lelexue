@@ -9,7 +9,6 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/dialogue_play_adapter.dart';
 import '../domain/dialogue_play_round.dart';
-
 import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
