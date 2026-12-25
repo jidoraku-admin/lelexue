@@ -335,4 +335,17 @@ void main() {
     expect(find.byKey(const Key('checks-prompt')), findsNothing);
     await t.pumpWidget(const SizedBox());
   });
+
+  testWidgets('sceneIds：只玩指定的场景，按给出的顺序（熔化课：先冰再蜡）', (t) async {
+    tall(t);
+    await t.pumpWidget(
+      MaterialApp(
+        home: T4CurvePage(source: src, sceneIds: const ['wax', 'ice']),
+      ),
+    );
+    await t.pump();
+    // 第一个场景是列表里的第一个（蜡），不是数据里的第一个（冰）。
+    expect(find.textContaining('蜡'), findsWidgets);
+    expect(find.textContaining('冰'), findsNothing);
+  });
 }

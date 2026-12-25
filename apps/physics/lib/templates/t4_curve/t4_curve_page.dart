@@ -19,6 +19,7 @@ class T4CurvePage extends StatefulWidget {
   const T4CurvePage({
     super.key,
     this.sceneId,
+    this.sceneIds,
     this.mode = TemplateMode.practice,
     this.onDone,
     this.source,
@@ -37,6 +38,9 @@ class T4CurvePage extends StatefulWidget {
   final String? checkMappingSource;
 
   final String? sceneId;
+
+  /// 只玩这几个场景，按给出的顺序（如熔化课：先冰、再蜡，对比晶体与非晶体）；为空按数据顺序出一组。
+  final List<String>? sceneIds;
   final TemplateMode mode;
   final TemplateDone? onDone;
 
@@ -95,7 +99,7 @@ class _T4CurvePageState extends State<T4CurvePage> {
 
   void _init(HeatControlData d) {
     _data = d;
-    final id = widget.sceneId;
+    final id = widget.sceneId ?? widget.sceneIds?.first;
     _enter(
       id == null
           ? d.scenes.first
@@ -245,7 +249,13 @@ class _T4CurvePageState extends State<T4CurvePage> {
       setState(() => _finished = true);
       return;
     }
-    final left = d.scenes.where((s) => !_played.contains(s.id)).toList();
+    final pool = widget.sceneIds == null
+        ? d.scenes
+        : [
+            for (final id in widget.sceneIds!)
+              d.scenes.firstWhere((s) => s.id == id),
+          ];
+    final left = pool.where((s) => !_played.contains(s.id)).toList();
     setState(() {
       if (left.isEmpty) {
         _finished = true;
@@ -263,7 +273,11 @@ class _T4CurvePageState extends State<T4CurvePage> {
       _learned.clear();
       _hits = 0;
       _finished = false;
-      _enter(d.scenes.first);
+      _enter(
+        widget.sceneIds == null
+            ? d.scenes.first
+            : d.scenes.firstWhere((s) => s.id == widget.sceneIds!.first),
+      );
     });
   }
 
