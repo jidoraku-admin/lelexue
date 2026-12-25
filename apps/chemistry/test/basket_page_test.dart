@@ -81,6 +81,11 @@ void main() {
       find.textContaining('一次答对 ${q.items.take(q.groupSize).length} /'),
       findsOneWidget,
     );
+    // 决定 0094：结算页 golden 图（分类篮判断篮两处同页）。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/basket_settlement.png'),
+    );
   });
 
   testWidgets('只换数据：u03 fixture 喂同一页面跑通', (tester) async {
