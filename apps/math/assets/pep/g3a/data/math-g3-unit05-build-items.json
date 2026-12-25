@@ -10,7 +10,7 @@
     {"id": "math.g3.v1.u05.b002", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "用卡片搭出一个直角。", "hint": "一张直角卡就是直角，两张半直角卡也能拼成。", "target": "right"},
     {"id": "math.g3.v1.u05.b003", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "用卡片搭出一个钝角。", "hint": "钝角比直角大。", "target": "obtuse"},
     {"id": "math.g3.v1.u05.b004", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "请帮视视拼一个比直角小的角。", "hint": "只用小一点的卡试试。", "target": "acute"},
-    {"id": "math.g3.v1.u05.b005", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "请帮视视拼一个比直角大的角。", "hint": "直角卡再加一张卡看看。", "target": "obtuse"},
+    {"id": "math.g3.v1.u05.b005", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "请帮视视拼一个比直角大的角。", "hint": "直角卡再加一张半直角卡看看。", "target": "obtuse"},
     {"id": "math.g3.v1.u05.b006", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "用两张半直角卡拼出一个直角。", "hint": "两个半直角合起来是一个直角。", "target": "right"},
     {"id": "math.g3.v1.u05.b007", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "搭出一个锐角，再比一比它和直角谁大。", "hint": "锐角比直角小。", "target": "acute"},
     {"id": "math.g3.v1.u05.b008", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "搭出一个钝角，再比一比它和直角谁大。", "hint": "钝角比直角大。", "target": "obtuse"},
