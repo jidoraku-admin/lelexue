@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/core/chapter_progress.dart';
 import 'package:lelexue_physics/core/lessons.dart';
 import 'package:lelexue_physics/entry.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,6 +16,28 @@ Widget _app() => MaterialApp(
     unlockAll: true,
   ),
 );
+
+// PH-IN-104：单元页顶部「这个单元学了 N / M 课」；课学完＝学、练、闯三盏灯都亮。
+Future<void> _pumpUnit(WidgetTester t, ChapterProgress? p, String name) async {
+  t.view.physicalSize = const Size(800, 30000);
+  t.view.devicePixelRatio = 1;
+  addTearDown(t.view.reset);
+  final s = InMemoryProgressStorage();
+  final u = UserId(name);
+  if (p != null) await ChapterProgressRepository(s, userId: u).save(p);
+  await t.pumpWidget(
+    MaterialApp(
+      home: buildSubjectEntry(
+        userId: u,
+        subject: SubjectCode.physics,
+        onExit: () {},
+        storage: s,
+        unlockAll: true,
+      ),
+    ),
+  );
+  await t.pumpAndSettle();
+}
 
 void main() {
   test('课表与设计一致：各章课数', () {
@@ -46,5 +69,31 @@ void main() {
         expect(find.text(lessonTitle(e.key, l)), findsOneWidget);
       }
     }
+  });
+
+  testWidgets('0 课：这个单元学了 0 / 4 课', (t) async {
+    await _pumpUnit(t, null, 'u104-zero');
+    expect(
+      t.widget<Text>(find.byKey(const Key('unit-learned-1'))).data,
+      '这个单元学了 0 / 4 课',
+    );
+  });
+
+  testWidgets('部分：第 1 课三灯齐亮，学了 1 / 4 课', (t) async {
+    final p = const ChapterProgress()
+        .withLessonStep(1, 1, 'learn')
+        .withLessonStep(1, 1, 'p1')
+        .withBoss(1);
+    await _pumpUnit(t, p, 'u104-part');
+    expect(find.text('这个单元学了 1 / 4 课'), findsOneWidget);
+  });
+
+  testWidgets('全部学完：学了 4 / 4 课', (t) async {
+    var p = const ChapterProgress().withBoss(1);
+    for (var l = 1; l <= 4; l++) {
+      p = p.withLessonStep(1, l, 'learn').withLessonStep(1, l, 'p1');
+    }
+    await _pumpUnit(t, p, 'u104-all');
+    expect(find.text('这个单元学了 4 / 4 课'), findsOneWidget);
   });
 }

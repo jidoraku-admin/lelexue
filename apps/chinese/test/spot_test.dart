@@ -31,6 +31,22 @@ void main() {
     }
   });
 
+  test('CH-166：改错选项洗牌，集合不变、固定种子可复现、正确字不再全在第 1 位', () {
+    final pos = <int>[];
+    for (final p in _load()) {
+      final s = SpotSession(p, (_) {});
+      for (final e in p.errors) {
+        final sh = s.shuffledOptions(e);
+        expect(sh.toSet(), e.options.toSet());
+        expect(sh.length, e.options.length);
+        expect(s.shuffledOptions(e), sh);
+        pos.add(sh.indexOf(e.right));
+      }
+    }
+    expect(pos.where((i) => i == 0).length, lessThan(pos.length * 0.6));
+    expect(pos.toSet().length, greaterThan(1));
+  });
+
   test('会话：点对错字→选对改正完成；点非错字或选错只上报不推进', () {
     final p = _load().first;
     final log = <GameAnswer>[];
