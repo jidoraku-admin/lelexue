@@ -5,6 +5,7 @@ import 'package:lelexue_chemistry/content/question.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/slices/quiz_page.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'unit1_fixture.dart';
 
@@ -83,5 +84,37 @@ void main() {
     await tester.tap(find.text('查看结果'));
     await tester.pump();
     expect(find.text('向导：$unit2ClearedLine'), findsOneWidget);
+  });
+
+  testWidgets('通关结算页能看到乐乐、星级、「返回」（即结算页的下一步按钮，无后续时 nextLabel 为返回），点开「学到了什么」看讲解', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(500, 1600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final scoring = ChemistryScoring(userId: UserId('test-user'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizPage(title: '测试', questions: _questions, scoring: scoring),
+      ),
+    );
+    await tester.tap(find.text('甲'));
+    await tester.pump();
+    await tester.tap(find.text('下一题'));
+    await tester.pump();
+    await tester.tap(find.text('丙'));
+    await tester.pump();
+    await tester.tap(find.text('查看结果'));
+    await tester.pump();
+
+    expect(find.byType(Mascot), findsOneWidget);
+    expect(find.byType(LxStars), findsOneWidget);
+    expect(find.text('回到课程'), findsOneWidget);
+    expect(find.text('原理一'), findsNothing);
+    // 决定 0094 补充：结算页 golden 图，证明乐乐、星级、学到了什么、返回已渲染。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/quiz_settlement.png'),
+    );
+    await tester.tap(find.text('测试题干一'));
+    await tester.pump();
+    expect(find.text('原理一'), findsOneWidget);
   });
 }

@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 import '../data/unit_repository.dart';
 import '../domain/kit_guess_round.dart';
@@ -15,9 +16,16 @@ import '../domain/unit.dart';
 
 /// 20 个问题：系统想好一个单词，玩家问是/否问题，缩小范围后猜出来。
 class GuessGamePage extends StatefulWidget {
-  const GuessGamePage({super.key, required this.assetPath});
+  const GuessGamePage({
+    super.key,
+    required this.assetPath,
+    this.fixedSecretIndex,
+  });
 
   final String assetPath;
+
+  /// 仅供测试：固定答案下标，让 golden 图每次一致；正式玩法留空即每局随机。
+  final int? fixedSecretIndex;
 
   @override
   State<GuessGamePage> createState() => _GuessGamePageState();
@@ -34,7 +42,7 @@ class _GuessGamePageState extends State<GuessGamePage> {
   /// 每局随机选答案，不使用固定种子，避免每次答案相同。
   KitGuessRound _newRound(Unit unit) => KitGuessRound(
     items: wordsToItems(unit.words),
-    secretIndex: Random().nextInt(unit.words.length),
+    secretIndex: widget.fixedSecretIndex ?? Random().nextInt(unit.words.length),
   );
 
   void _restart(Unit unit) {
@@ -82,6 +90,25 @@ class _GuessGamePageState extends State<GuessGamePage> {
           }
           final unit = snapshot.data!;
           final game = _game ??= _newRound(unit);
+          if (game.isOver) {
+            final answer = game.reveal();
+            return EnglishSettlement(
+              key: const ValueKey('guess-game-result'),
+              firstTryCorrect: game.isWon ? 1 : 0,
+              total: 1,
+              learned: [
+                SettlementLearnedItem(
+                  title: answer.text,
+                  explanation: answer.detail.isEmpty
+                      ? answer.text
+                      : '${answer.text}：${answer.detail}',
+                ),
+              ],
+              replayLabel: '再来一局',
+              onReplay: () => _restart(unit),
+              onBack: () => Navigator.of(context).maybePop(),
+            );
+          }
           final theme = Theme.of(context);
           final questions = game.availableQuestions().take(8).toList();
           final candidates = game.remainingCandidates;
@@ -128,30 +155,7 @@ class _GuessGamePageState extends State<GuessGamePage> {
                 ),
               ),
               const SizedBox(height: 12),
-              if (game.isOver)
-                LxCard(
-                  color: theme.colorScheme.primaryContainer,
-                  child: Padding(
-                    padding: EdgeInsets.zero,
-                    child: Column(
-                      children: [
-                        Text(
-                          game.isWon
-                              ? '猜对了！答案是 ${game.reveal().text}'
-                              : '时间到。答案是 ${game.reveal().text}（${game.reveal().detail}）',
-                          style: theme.textTheme.titleMedium,
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 8),
-                        LxButton.primary(
-                          label: '再来一局',
-                          onPressed: () => _restart(unit),
-                        ),
-                      ],
-                    ),
-                  ),
-                )
-              else ...[
+              if (!game.isOver) ...[
                 if (_pending != null)
                   LxCard(
                     padding: const EdgeInsets.all(12),
