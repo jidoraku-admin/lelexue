@@ -1223,6 +1223,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   : () => _push(
                       SentenceFillPage(
                         title: '${garden.garden} · 练习',
+                        hint: '读一读题目，选出正确的答案',
                         config: cfg,
                         onExit: () => Navigator.of(context).maybePop(),
                       ),
