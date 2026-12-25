@@ -1284,6 +1284,26 @@
       ]
     },
     {
+      "id": "ps-u06-k002",
+      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "level": 1,
+      "title": "倒水分类：碳单质的性质决定用途",
+      "explain": "金刚石最硬，可切割玻璃；石墨软且能导电，可做铅笔芯和电极；活性炭疏松多孔，有吸附性，可除味、净水。",
+      "bottles": [
+        { "id": "dia", "name": "金刚石" },
+        { "id": "gra", "name": "石墨" },
+        { "id": "act", "name": "活性炭" }
+      ],
+      "items": [
+        { "id": "a1", "label": "裁玻璃的刀头", "bottle": "dia", "why": "金刚石是天然存在最硬的物质，可用来切割玻璃。" },
+        { "id": "a2", "label": "钻探用的钻头", "bottle": "dia", "why": "金刚石硬度大，适合做钻头。" },
+        { "id": "b1", "label": "铅笔芯", "bottle": "gra", "why": "石墨质软，在纸上划过会留下痕迹。" },
+        { "id": "b2", "label": "干电池的电极", "bottle": "gra", "why": "石墨能导电，可做电极。" },
+        { "id": "c1", "label": "冰箱里除异味", "bottle": "act", "why": "活性炭疏松多孔，吸附性强，能吸附异味。" },
+        { "id": "c2", "label": "防毒面具滤毒罐", "bottle": "act", "why": "活性炭能吸附有毒气体。" }
+      ]
+    },
+    {
       "id": "ps-u06-k006",
       "knowledgePointId": "chemistry.g9.v1.u06.k006",
       "level": 1,
