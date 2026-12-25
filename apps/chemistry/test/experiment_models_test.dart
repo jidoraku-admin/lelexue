@@ -104,6 +104,11 @@ void main() {
     expect(find.byType(Mascot), findsOneWidget);
     expect(find.byType(LxStars), findsOneWidget);
     expect(find.text('下一步'), findsOneWidget);
+    // 决定 0094 补充：结算页 golden 图，证明乐乐、星级、下一步已渲染。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/prediction_settlement.png'),
+    );
   });
 
   testWidgets('无安全提示的实验直接进入预测', (tester) async {
