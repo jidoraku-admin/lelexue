@@ -166,6 +166,10 @@ void main() {
       expect(find.byKey(const Key('boil-settlement')), findsOneWidget);
       expect(find.byType(SettlementPanel), findsOneWidget);
       expect(find.text('下一步'), findsOneWidget);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/ph_in_83_boiling_settlement.png'),
+      );
     });
   });
 }
