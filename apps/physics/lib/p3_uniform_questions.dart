@@ -9,6 +9,7 @@ class UniformQuestion {
     this.prompt, {
     required this.intervalS,
     required this.cumulativeM,
+    this.explanation = '',
   });
 
   final String prompt;
@@ -18,6 +19,9 @@ class UniformQuestion {
 
   /// 每个时间点的累计路程（m），第一个数据点为起点。
   final List<double> cumulativeM;
+
+  /// 本题讲解（题库 explanation）：答对、答错后都按本题数据说明，不用通用句。
+  final String explanation;
 
   /// 第 i 个时间点对应的时间（s）。
   double timeAt(int i) => intervalS * i;
