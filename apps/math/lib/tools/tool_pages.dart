@@ -90,6 +90,21 @@ class _OrderPenState extends State<OrderPen> {
   }
 }
 
+/// 毫米换成「a 厘米 b 毫米」，课本只用这种写法，不出现小数（b 为 0 时只写 a 厘米）。
+String rulerCmText(int mm) {
+  final a = mm ~/ 10, b = mm % 10;
+  if (a == 0) return '$b 毫米';
+  return b == 0 ? '$a 厘米' : '$a 厘米 $b 毫米';
+}
+
+/// 毫米换成「a 分米 b 厘米」，不出现小数点。
+String rulerDmText(int mm) {
+  final cm = mm ~/ 10;
+  final a = cm ~/ 10, b = cm % 10;
+  if (a == 0) return b == 0 ? '不到 1 厘米' : '$b 厘米';
+  return b == 0 ? '$a 分米' : '$a 分米 $b 厘米';
+}
+
 /// 刻度尺：拖动滑块，对照毫米、厘米、分米的刻度；只显示对照，不给换算题答案。
 class RulerTool extends StatefulWidget {
   const RulerTool({super.key});
@@ -113,8 +128,8 @@ class _RulerToolState extends State<RulerTool> {
           onChanged: (v) => setState(() => _mm = v),
         ),
         Text('${_mm.round()} 毫米', key: const Key('ruler-mm')),
-        Text('${(_mm / 10).toStringAsFixed(1)} 厘米'),
-        Text('${(_mm / 100).toStringAsFixed(2)} 分米'),
+        Text(rulerCmText(_mm.round()), key: const Key('ruler-cm')),
+        Text(rulerDmText(_mm.round()), key: const Key('ruler-dm')),
       ],
     );
   }

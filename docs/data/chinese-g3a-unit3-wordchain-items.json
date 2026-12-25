@@ -203,11 +203,11 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「心」。起始词语「安心」，哪些词语可以接上？"
+        "text": "接龙字是「心」。起始词语「恒心」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "恒心"
+          "text": "安心"
         },
         {
           "text": "母鸡"
@@ -229,7 +229,7 @@
         "lesson": 8,
         "chain": {
           "rule": "same-key",
-          "startWord": "安心",
+          "startWord": "恒心",
           "startKey": "心",
           "keys": [
             "心",
@@ -241,7 +241,7 @@
         "hint": "看看哪些词语里也有「心」字。"
       },
       "explanation": {
-        "text": "「恒心」含有「心」字，可以接在「安心」后面。"
+        "text": "「安心」含有「心」字，可以接在「恒心」后面。"
       },
       "source": {
         "origin": "original",
