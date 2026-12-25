@@ -181,11 +181,7 @@ class _MassPracticePageState extends State<MassPracticePage> {
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 12),
-          _balance(
-            item,
-            tilt,
-            _pan.fold<int>(0, (a, b) => a + b) - item.objectG,
-          ),
+          _balance(item, tilt, _pan.fold<int>(0, (a, b) => a + b) - item.objectG),
           const SizedBox(height: 12),
           const Text('砝码：拖进右盘，或点一下放进去'),
           const SizedBox(height: 6),

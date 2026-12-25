@@ -26,9 +26,7 @@ void main() {
     await t.tap(find.byKey(const Key('measure-weight-1000')));
     await t.pump();
 
-    final box = t.renderObject<RenderBox>(
-      find.byKey(const Key('measure-beam')),
-    );
+    final box = t.renderObject<RenderBox>(find.byKey(const Key('measure-beam')));
     final ys = [
       box.localToGlobal(Offset.zero).dy,
       box.localToGlobal(Offset(box.size.width, 0)).dy,

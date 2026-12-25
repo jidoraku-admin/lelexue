@@ -14,7 +14,9 @@ Future<void> _pump(WidgetTester t, PairingItem item) async {
   addTearDown(t.view.reset);
   await t.pumpWidget(
     MaterialApp(
-      home: Scaffold(body: PairingPracticePage(items: [item], groupSize: 1)),
+      home: Scaffold(
+        body: PairingPracticePage(items: [item], groupSize: 1),
+      ),
     ),
   );
 }

@@ -12,10 +12,8 @@ void main() {
     final v = (_load('rank-ladder.json')['volumes'] as List).single as Map;
     final gains = (v['unitGains'] as Map).values.cast<int>();
     expect(gains.every((g) => g >= 0), isTrue);
-    expect(
-      gains.reduce((a, b) => a + b) + (v['finishBonus'] as int),
-      (v['finishSegments'] as int) * 100,
-    );
+    expect(gains.reduce((a, b) => a + b) + (v['finishBonus'] as int),
+        (v['finishSegments'] as int) * 100);
   });
 
   test('古籍页每单元一页、知识点前缀正确、考场只允许无限重考', () {

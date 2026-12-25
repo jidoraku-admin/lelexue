@@ -43,7 +43,9 @@ void main() {
     expect(ratio, greaterThanOrEqualTo(4.5));
   });
 
-  for (final entry in {'k006': '这是一个正方体'}.entries) {
+  for (final entry in {
+    'k006': '这是一个正方体',
+  }.entries) {
     testWidgets('${entry.key}：动画期间不显示题干与选项，播完后判定正确', (tester) async {
       final item = byK(entry.key);
       await tester.pumpWidget(_app([item]));
