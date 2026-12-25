@@ -272,7 +272,27 @@ class _DailySessionPageState extends State<DailySessionPage> {
           _summaryRequested = true;
           Future<void>.microtask(_loadSummary);
         }
+        final sum = _summary;
+        final stars = sum != null && sum.totalCount > 0
+            ? settlementStars(sum.doneCount, sum.totalCount)
+            : 3;
         return [
+          Center(
+            child: Mascot(
+              settlementPose(stars),
+              size: 120,
+              key: const ValueKey('session-lele'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Center(
+            child: LxStars(
+              key: const ValueKey('session-stars'),
+              count: stars,
+              size: 40,
+            ),
+          ),
+          const SizedBox(height: 12),
           const Text(
             '今天的学习完成啦！',
             key: ValueKey('session-done'),
