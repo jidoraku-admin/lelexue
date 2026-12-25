@@ -75,7 +75,14 @@ SpeedJudgement judgeSpeedAnswer(String input, double trueMetersPerSecond) {
   if (unit == null) return SpeedJudgement.wrongUnit;
   final answerMps = value * unit.toMetersPerSecond;
   final allowed = trueMetersPerSecond.abs() * speedRelativeTolerance + 1e-9;
-  return (answerMps - trueMetersPerSecond).abs() <= allowed
+  // 学生按自己写的小数位数四舍五入也算对（0.2045 写成 0.20 m/s）。
+  final text = match.group(1)!;
+  final dot = text.indexOf('.');
+  final decimals = dot < 0 ? 0 : text.length - dot - 1;
+  final trueInUnit = trueMetersPerSecond / unit.toMetersPerSecond;
+  final roundedOk =
+      double.parse(trueInUnit.toStringAsFixed(decimals)) == value;
+  return roundedOk || (answerMps - trueMetersPerSecond).abs() <= allowed
       ? SpeedJudgement.correct
       : SpeedJudgement.wrongValue;
 }
