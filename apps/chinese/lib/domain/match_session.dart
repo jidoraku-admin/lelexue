@@ -14,9 +14,10 @@ enum MatchOutcome { selected, correct, wrong }
 class MatchSession {
   MatchSession(this.config, {DateTime Function()? clock, List<int>? rightOrder})
     : _clock = clock ?? DateTime.now,
-      rightOrder =
-          rightOrder ??
-          (List<int>.generate(config.pairs.length, (i) => i)..shuffle()) {
+      rightOrder = List<int>.of(
+        rightOrder ??
+            (List<int>.generate(config.pairs.length, (i) => i)..shuffle()),
+      ) {
     if (this.rightOrder.length != config.pairs.length ||
         this.rightOrder.toSet().length != config.pairs.length) {
       throw ArgumentError('rightOrder 必须是 0..${config.pairs.length - 1} 的一个排列');
@@ -64,7 +65,22 @@ class MatchSession {
     }
 
     final left = leftItems[_selectedLeft!];
-    final right = rightItems[_selectedRight!];
+    var right = rightItems[_selectedRight!];
+    // 同音字（如激、击都读 jī）：点到另一块一样的拼音牌也算对。
+    // 把点中的位置和该字自己的拼音牌换个位置，配上的就是点中的那一块。
+    if (left.id != right.id && !_matched.contains(left.id)) {
+      final own = [
+        for (var i = 0; i < rightOrder.length; i++)
+          if (config.pairs[rightOrder[i]].$1.id == left.id) i,
+      ];
+      if (own.isNotEmpty &&
+          config.pairs[rightOrder[own.first]].$2.prompt == right.prompt) {
+        final t = rightOrder[_selectedRight!];
+        rightOrder[_selectedRight!] = rightOrder[own.first];
+        rightOrder[own.first] = t;
+        right = rightItems[_selectedRight!];
+      }
+    }
     final now = _clock();
     final correct = left.id == right.id;
     config.onAnswer(
