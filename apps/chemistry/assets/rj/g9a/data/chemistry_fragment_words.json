@@ -1350,6 +1350,19 @@
         {"id": "name-sterilize-u4k2", "prompt": "自来水厂杀灭水中细菌的一步（二字）", "answer": ["消", "毒"], "learn": "消毒会杀死微生物，生成新物质，属于化学变化。"}
       ],
       "extraFragments": ["蒸"]
+    },
+    {
+      "id": "fw-u06-k006",
+      "knowledgePointId": "chemistry.g9.v1.u06.k006",
+      "level": 1,
+      "title": "碎片拼词：低碳行动（词语）",
+      "explain": "大气中二氧化碳过多会增强温室效应；减少二氧化碳排放、增加吸收（如植树），是低碳行动的方向。",
+      "targets": [
+        {"id": "name-greenhouse-u6k6", "prompt": "大气中二氧化碳过多引起的现象（四字）", "answer": ["温", "室", "效", "应"], "learn": "二氧化碳过多会使地球表面热量不易散失，使温室效应增强。"},
+        {"id": "name-lowcarbon-u6k6", "prompt": "尽量减少二氧化碳排放的生活方式（二字）", "answer": ["低", "碳"], "learn": "乘公共交通、节约用电等做法都能减少二氧化碳排放，属于低碳生活。"},
+        {"id": "name-plant-u6k6", "prompt": "绿色植物光合作用能吸收二氧化碳，所以要多（二字）", "answer": ["植", "树"], "learn": "植物光合作用吸收二氧化碳，植树造林有助于减缓温室效应。"}
+      ],
+      "extraFragments": ["热"]
     }
   ]
 }
