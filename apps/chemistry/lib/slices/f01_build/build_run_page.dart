@@ -6,6 +6,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../../content/build_loader.dart';
 import '../../content/build_run_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../chem_settlement.dart';
 import 'build_button_theme.dart';
 import 'run_stage.dart';
 import '../report_entry.dart';
@@ -32,6 +33,8 @@ class _BuildRunPageState extends State<BuildRunPage> {
   late final DragBuildEngine _engine;
   late bool _ready;
   RunOutcome? _outcome;
+  bool _firstTry = false;
+  bool _showSettlement = false;
 
   @override
   void initState() {
@@ -43,6 +46,7 @@ class _BuildRunPageState extends State<BuildRunPage> {
 
   void _onResult(BuildResult r) {
     if (r.attempt == 1) {
+      _firstTry = r.completed;
       widget.scoring.recordAnswer(
         knowledgePointId: widget.question.knowledgePointId,
         level: widget.question.level,
@@ -94,6 +98,30 @@ class _BuildRunPageState extends State<BuildRunPage> {
         ),
       );
     }
+    if (_showSettlement) {
+      // C-IN-84：装对后进统一结算页（乐乐、星级随首次正确率、下一步）。
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: q.displayTitle,
+        report: ChemReportButton(targetId: q.title),
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: ChemSettlement(
+          firstTryCorrect: _firstTry ? 1 : 0,
+          total: 1,
+          learned: [
+            SettlementLearnedItem(
+              title: q.displayTitle,
+              explanation: q.explain,
+            ),
+          ],
+          onReplay: () => setState(() {
+            _showSettlement = false;
+            _outcome = null;
+          }),
+        ),
+      );
+    }
     final o = _outcome;
     return LessonScaffold(
       subject: 'chemistry',
@@ -122,9 +150,15 @@ class _BuildRunPageState extends State<BuildRunPage> {
                 sceneKey: o.scene.sceneKey,
                 caption: o.scene.caption,
               ),
-              if (o.ok)
-                FeedbackSheet.correct(message: '装置运行正常。${q.explain}')
-              else ...[
+              if (o.ok) ...[
+                FeedbackSheet.correct(message: '装置运行正常。${q.explain}'),
+                const SizedBox(height: 8),
+                LxButton.primary(
+                  key: const Key('run-to-settlement'),
+                  onPressed: () => setState(() => _showSettlement = true),
+                  label: '看本局结算',
+                ),
+              ] else ...[
                 for (final r in o.reasons)
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
