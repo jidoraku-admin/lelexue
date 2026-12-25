@@ -1,3 +1,5 @@
+import 'package:lelexue_english/ui/en_tile.dart';
+
 import '../feedback_entry.dart';
 
 import 'dart:convert';
@@ -124,7 +126,7 @@ class _GuessSortPageState extends State<GuessSortPage> {
             alignment: Alignment.center,
             child: Text(
               g.label,
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              style: enTileStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
           ),
         ),
@@ -139,7 +141,7 @@ class _GuessSortPageState extends State<GuessSortPage> {
       border: Border.all(color: Colors.blueGrey, width: 1.5),
       borderRadius: BorderRadius.circular(14),
     ),
-    child: Text(word, style: const TextStyle(fontSize: 26)),
+    child: Text(word, style: enTileStyle(fontSize: 26)),
   );
 
   @override
@@ -194,7 +196,7 @@ class _GuessSortPageState extends State<GuessSortPage> {
               Text(
                 s.title,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 18),
+                style: enTileStyle(fontSize: 18),
               ),
               const SizedBox(height: 12),
               if (!r.setDone)

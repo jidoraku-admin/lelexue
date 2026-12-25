@@ -16,6 +16,14 @@ void main() {
       'crossword_page.dart',
       'match_clear_page.dart',
       'sentence_tap_page.dart',
+      'choose_card.dart',
+      'exam_hall_page.dart',
+      'guess_sort_page.dart',
+      'ruin_puzzle_page.dart',
+      'sort_box_page.dart',
+      'spell_spot_page.dart',
+      'triple_clear_page.dart',
+      'word_drag_page.dart',
     ];
     for (final f in pages) {
       final src = File('lib/ui/$f').readAsStringSync();
@@ -29,11 +37,17 @@ void main() {
         isFalse,
         reason: '$f 仍有未带字体族的 const TextStyle',
       );
-      expect(
-        src.contains('OutlinedButton('),
-        isFalse,
-        reason: '$f 仍用 OutlinedButton 画牌面',
-      );
+      if (!const {
+        'sort_box_page.dart',
+        'spell_spot_page.dart',
+        'triple_clear_page.dart',
+      }.contains(f)) {
+        expect(
+          src.contains('OutlinedButton('),
+          isFalse,
+          reason: '$f 仍用 OutlinedButton 画牌面',
+        );
+      }
     }
   });
 

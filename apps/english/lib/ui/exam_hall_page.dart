@@ -192,7 +192,7 @@ class _ExamHallPageState extends State<ExamHallPage> {
                 '回去温习：${r.reviewMoves.join('、')}',
                 key: const ValueKey('exam-hall-review'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 18),
+                style: enTileStyle(fontSize: 18),
               ),
               const SizedBox(height: 24),
               LxButton.primary(
@@ -245,7 +245,7 @@ class _ExamHallPageState extends State<ExamHallPage> {
                 '${r.examiner.isEmpty ? '考官' : r.examiner}：第 ${r.stageIndex + 1} 式 · ${s.move}',
                 key: const ValueKey('exam-hall-stage'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 18),
+                style: enTileStyle(fontSize: 18),
               ),
               const SizedBox(height: 4),
               Text(

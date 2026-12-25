@@ -1,3 +1,4 @@
+import 'package:lelexue_english/ui/en_tile.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -37,7 +38,7 @@ class _ChooseCardState extends State<ChooseCard> {
           Text(
             widget.stemText!,
             key: const Key('ch-stem'),
-            style: const TextStyle(fontSize: 20),
+            style: enTileStyle(fontSize: 20),
           ),
         for (var i = 0; i < widget.options.length; i++)
           Padding(
