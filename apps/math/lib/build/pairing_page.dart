@@ -208,7 +208,9 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
       );
     }
     final item = _item;
+    // MA-141：换题时滚动位置复位（key 随题号变），语义树与画面不错位。
     return SingleChildScrollView(
+      key: ValueKey('pairing-scroll-$_index'),
       padding: const EdgeInsets.all(24),
       child: Column(
         children: [
