@@ -29,7 +29,7 @@ void main() {
     expect(text.trim(), isNotEmpty, reason: '结算页没有结果文字');
     expect(text, contains('$hits'), reason: '结算页没有显示答对数');
     expect(
-      prefix == 'pitch' || prefix == 'st'
+      prefix == 'pitch' || prefix == 'st' || prefix == 'fw'
           ? find.byKey(Key('$prefix-settlement'))
           : find.byKey(Key('$prefix-again')),
       findsOneWidget,
@@ -91,7 +91,16 @@ void main() {
       await tapKey(t, 'fw-next');
       expectSettlement(t, 'fw', 1);
       expect(got.length, 1);
-      await tapKey(t, 'fw-again');
+      expect(find.byKey(const Key('fw-settlement')), findsOneWidget);
+      if (s.key == '390') {
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('../goldens/ph_in_83_framewindow_settlement.png'),
+        );
+      }
+      await t.ensureVisible(find.text('再玩一组'));
+      await t.tap(find.text('再玩一组'));
+      await t.pump();
       expect(find.byKey(const Key('fw-submit')), findsOneWidget);
     });
 
