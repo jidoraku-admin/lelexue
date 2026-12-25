@@ -11,6 +11,7 @@ import 'package:lelexue_chinese/domain/radical_pick_adapter.dart';
 import 'package:lelexue_chinese/domain/radical_pick_session.dart';
 import 'package:lelexue_chinese/ui/radical_pick_page.dart';
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart' show SettlementPanel;
 
 ChineseUnitData loadData() => ChineseUnitData.fromJson(
   jsonDecode(File('$testVolumeDir/chinese-unit1.json').readAsStringSync())
@@ -62,5 +63,23 @@ void main() {
     expect(session.current, same(first));
     session.pick(first.options.indexWhere((o) => o.id == first.answer.id));
     expect(session.isComplete, isTrue);
+  });
+
+  testWidgets('偏旁选字：答完走到共通结算页（CH-139）', (tester) async {
+    tester.view.physicalSize = const Size(900, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final config = buildRadicalPickConfig(
+      loadData(),
+      (_) {},
+      random: Random(3),
+    );
+    await tester.pumpWidget(MaterialApp(home: RadicalPickPage(config: config)));
+    for (final q in config.questions) {
+      await tester.tap(find.byKey(ValueKey('option-${q.answer.id}')));
+      await tester.pump();
+    }
+    expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.byKey(const ValueKey('restart')), findsNothing);
   });
 }

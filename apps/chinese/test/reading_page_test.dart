@@ -9,7 +9,7 @@ import 'package:lelexue_chinese/domain/reading_session.dart';
 import 'package:lelexue_chinese/ui/reading_page.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
-    show ChoiceTile, FeedbackSheet, LessonScaffold;
+    show ChoiceTile, FeedbackSheet, LessonScaffold, SettlementPanel;
 
 ReadingData loadReading() => ReadingData.fromJson(
   (jsonDecode(File('$testVolumeDir/chinese-unit1.json').readAsStringSync())
@@ -48,5 +48,25 @@ void main() {
     expect(find.byType(LessonScaffold), findsOneWidget);
     expect(find.byType(ChoiceTile), findsWidgets);
     expect(find.byType(FeedbackSheet), findsOneWidget);
+  });
+
+  testWidgets('阅读选择：答完走到共通结算页（CH-139）', (tester) async {
+    tester.view.physicalSize = const Size(900, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final data = loadReading();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ReadingPage(data: data, onAnswer: (_) {}),
+      ),
+    );
+    for (final q in data.questions) {
+      final f = find.byKey(ValueKey('reading-option-${q.answerIndex}'));
+      await tester.ensureVisible(f);
+      await tester.tap(f);
+      await tester.pump();
+    }
+    expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.byKey(const ValueKey('restart')), findsNothing);
   });
 }
