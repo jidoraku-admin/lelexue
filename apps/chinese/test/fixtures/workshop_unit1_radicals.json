@@ -1,0 +1,288 @@
+{
+ "stepB_cardplay": {
+  "start": {
+   "id": "c-start-zhao",
+   "char": "招",
+   "pinyin": "zhāo",
+   "radical": "扌",
+   "lesson": 1
+  },
+  "hand": [
+   {
+    "id": "c-yang",
+    "char": "扬",
+    "pinyin": "yáng",
+    "radical": "扌",
+    "lesson": 1
+   },
+   {
+    "id": "c-ai",
+    "char": "挨",
+    "pinyin": "āi",
+    "radical": "扌",
+    "lesson": 3
+   },
+   {
+    "id": "c-du",
+    "char": "读",
+    "pinyin": "dú",
+    "radical": "讠",
+    "lesson": 1
+   },
+   {
+    "id": "c-song",
+    "char": "诵",
+    "pinyin": "sòng",
+    "radical": "讠",
+    "lesson": 3
+   },
+   {
+    "id": "c-qiu",
+    "char": "球",
+    "pinyin": "qiú",
+    "radical": "王",
+    "lesson": 1
+   },
+   {
+    "id": "c-hu",
+    "char": "呼",
+    "pinyin": "hū",
+    "radical": "口",
+    "lesson": 1
+   },
+   {
+    "id": "c-shi",
+    "char": "湿",
+    "pinyin": "shī",
+    "radical": "氵",
+    "lesson": 2
+   },
+   {
+    "id": "c-jia",
+    "char": "假",
+    "pinyin": "jiǎ",
+    "radical": "亻",
+    "lesson": 2
+   }
+  ]
+ },
+ "stepC_falling": {
+  "targets": [
+   {
+    "id": "t-zhao",
+    "char": "招",
+    "radical": "扌",
+    "lesson": 1
+   },
+   {
+    "id": "t-yang",
+    "char": "扬",
+    "radical": "扌",
+    "lesson": 1
+   },
+   {
+    "id": "t-ai",
+    "char": "挨",
+    "radical": "扌",
+    "lesson": 3
+   }
+  ],
+  "distractors": [
+   {
+    "id": "d-hu",
+    "char": "呼",
+    "radical": "口",
+    "lesson": 1
+   },
+   {
+    "id": "d-du",
+    "char": "读",
+    "radical": "讠",
+    "lesson": 1
+   },
+   {
+    "id": "d-re",
+    "char": "热",
+    "radical": "灬",
+    "lesson": 1
+   },
+   {
+    "id": "d-shi",
+    "char": "湿",
+    "radical": "氵",
+    "lesson": 2
+   }
+  ],
+  "question": "选出偏旁为「扌」的字",
+  "lessonGroups": [
+   {
+    "lesson": 1,
+    "question": "选出本课要认的字（生字表里的字）",
+    "targets": [
+     {
+      "id": "g1-t-0",
+      "char": "绒",
+      "radical": "生字",
+      "lesson": 1
+     },
+     {
+      "id": "g1-t-1",
+      "char": "昂",
+      "radical": "生字",
+      "lesson": 1
+     },
+     {
+      "id": "g1-t-2",
+      "char": "扬",
+      "radical": "生字",
+      "lesson": 1
+     },
+     {
+      "id": "g1-t-3",
+      "char": "凤",
+      "radical": "生字",
+      "lesson": 1
+     }
+    ],
+    "distractors": [
+     {
+      "id": "g1-d-糊",
+      "char": "糊",
+      "radical": "他课字",
+      "lesson": 3
+     },
+     {
+      "id": "g1-d-笛",
+      "char": "笛",
+      "radical": "他课字",
+      "lesson": 2
+     },
+     {
+      "id": "g1-d-例",
+      "char": "例",
+      "radical": "他课字",
+      "lesson": 3
+     },
+     {
+      "id": "g1-d-假",
+      "char": "假",
+      "radical": "他课字",
+      "lesson": 2
+     }
+    ]
+   },
+   {
+    "lesson": 2,
+    "question": "选出本课要认的字（生字表里的字）",
+    "targets": [
+     {
+      "id": "g2-t-0",
+      "char": "轰",
+      "radical": "生字",
+      "lesson": 2
+     },
+     {
+      "id": "g2-t-1",
+      "char": "湿",
+      "radical": "生字",
+      "lesson": 2
+     },
+     {
+      "id": "g2-t-2",
+      "char": "荒",
+      "radical": "生字",
+      "lesson": 2
+     },
+     {
+      "id": "g2-t-3",
+      "char": "笛",
+      "radical": "生字",
+      "lesson": 2
+     }
+    ],
+    "distractors": [
+     {
+      "id": "g2-d-扬",
+      "char": "扬",
+      "radical": "他课字",
+      "lesson": 1
+     },
+     {
+      "id": "g2-d-厉",
+      "char": "厉",
+      "radical": "他课字",
+      "lesson": 3
+     },
+     {
+      "id": "g2-d-戒",
+      "char": "戒",
+      "radical": "他课字",
+      "lesson": 3
+     },
+     {
+      "id": "g2-d-晃",
+      "char": "晃",
+      "radical": "他课字",
+      "lesson": 1
+     }
+    ]
+   },
+   {
+    "lesson": 3,
+    "question": "选出本课要认的字（生字表里的字）",
+    "targets": [
+     {
+      "id": "g3-t-0",
+      "char": "诵",
+      "radical": "生字",
+      "lesson": 3
+     },
+     {
+      "id": "g3-t-1",
+      "char": "例",
+      "radical": "生字",
+      "lesson": 3
+     },
+     {
+      "id": "g3-t-2",
+      "char": "糊",
+      "radical": "生字",
+      "lesson": 3
+     },
+     {
+      "id": "g3-t-3",
+      "char": "戒",
+      "radical": "生字",
+      "lesson": 3
+     }
+    ],
+    "distractors": [
+     {
+      "id": "g3-d-假",
+      "char": "假",
+      "radical": "他课字",
+      "lesson": 2
+     },
+     {
+      "id": "g3-d-湿",
+      "char": "湿",
+      "radical": "他课字",
+      "lesson": 2
+     },
+     {
+      "id": "g3-d-凤",
+      "char": "凤",
+      "radical": "他课字",
+      "lesson": 1
+     },
+     {
+      "id": "g3-d-昂",
+      "char": "昂",
+      "radical": "他课字",
+      "lesson": 1
+     }
+    ]
+   }
+  ]
+ }
+}

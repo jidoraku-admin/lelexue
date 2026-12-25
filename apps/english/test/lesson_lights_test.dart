@@ -30,7 +30,7 @@ void main() {
     expect(l.litCount, 2);
   });
 
-  testWidgets('课站点显示学、练两盏灯', (tester) async {
+  testWidgets('课站点显示学、玩、小测三盏灯', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(
       const MaterialApp(
@@ -42,7 +42,7 @@ void main() {
       final lights = find.byKey(ValueKey<String>('lights-$n'));
       await tester.scrollUntilVisible(lights, 200);
       expect(lights, findsOneWidget);
-      for (final t in ['学', '练']) {
+      for (final t in ['学', '玩', '小测']) {
         expect(
           find.descendant(of: lights, matching: find.text(t)),
           findsOneWidget,

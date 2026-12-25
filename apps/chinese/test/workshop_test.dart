@@ -16,12 +16,10 @@ import 'package:shared/progress/progress_store.dart';
 
 import 'toc_fixture.dart';
 import 'volume_paths.dart';
+import 'workshop_fixture.dart';
 
 /// CH-66-e：汉字工坊（U1 样板）——三档、道理一句话、入口可达与进度键。
-ChineseUnitData _data() => ChineseUnitData.fromJson(
-  jsonDecode(File('$testVolumeDir/chinese-unit1.json').readAsStringSync())
-      as Map<String, dynamic>,
-);
+ChineseUnitData _data() => workshopUnit1();
 
 UnitLearn _learn() => UnitLearn.fromJson(
   jsonDecode(File('$testVolumeDir/chinese-learn-unit1.json').readAsStringSync())

@@ -19,7 +19,8 @@
    "answer": {
     "kind": "text",
     "accepted": [
-     "It's a cat."
+     "It's a cat.",
+     "It is a cat."
     ]
    },
    "explanation": {
@@ -49,7 +50,8 @@
    "answer": {
     "kind": "text",
     "accepted": [
-     "It's an elephant."
+     "It's an elephant.",
+     "It is an elephant."
     ]
    },
    "explanation": {

@@ -47,6 +47,7 @@ class _PourSortPageState extends State<PourSortPage> {
           correct: r.ok,
           answeredAt: DateTime.now().toUtc(),
           questionId: item.id,
+          newContext: widget.level.level == 3,
         );
       }
       _selected = null;
@@ -90,7 +91,8 @@ class _PourSortPageState extends State<PourSortPage> {
       report: ChemReportButton(targetId: lv.title),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
-      body: SingleChildScrollView(
+      // 说明与瓶子固定在上方，物品在下面滚动：答错后的讲解和瓶子始终完整可见。
+      body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -98,25 +100,6 @@ class _PourSortPageState extends State<PourSortPage> {
             const Text(
               '先点一个物品，再点它该倒进的瓶。',
               style: TextStyle(color: LxColors.text),
-            ),
-            const SizedBox(height: 12),
-            if (_selected == null && _in.isEmpty && _scored.isEmpty)
-              const Text(
-                '👆 先点一个物品试试',
-                key: Key('ps-finger'),
-                style: TextStyle(color: LxColors.brandAccent),
-              ),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [for (final i in _left) _item(i)],
-            ),
-            const SizedBox(height: 16),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (final b in lv.bottles) Expanded(child: _bottle(b)),
-              ],
             ),
             if (_note != null)
               Padding(
@@ -136,6 +119,32 @@ class _PourSortPageState extends State<PourSortPage> {
                   style: const TextStyle(color: LxColors.text),
                 ),
               ),
+            const SizedBox(height: 12),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final b in lv.bottles) Expanded(child: _bottle(b)),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (_selected == null && _in.isEmpty && _scored.isEmpty)
+              const Padding(
+                padding: EdgeInsets.only(bottom: 8),
+                child: Text(
+                  '👆 先点一个物品试试',
+                  key: Key('ps-finger'),
+                  style: TextStyle(color: LxColors.brandAccent),
+                ),
+              ),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [for (final i in _left) _item(i)],
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -181,33 +190,54 @@ class _PourSortPageState extends State<PourSortPage> {
       child: InkWell(
         key: Key('ps-bottle-${b.id}'),
         onTap: () => _pour(b),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 120),
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: cloudy ? LxColors.textSecondary : LxColors.background,
-            border: Border.all(color: LxColors.textSecondary),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Column(
-            children: [
-              Text(
-                full ? '🌸 ${b.name}' : b.name,
-                style: const TextStyle(
-                  color: LxColors.text,
-                  fontWeight: FontWeight.bold,
+        child: Column(
+          children: [
+            // 瓶口：窄一点，看起来像瓶子。
+            Container(
+              width: 36,
+              height: 12,
+              decoration: BoxDecoration(
+                color: cloudy ? const Color(0xFFCFD8DC) : LxColors.background,
+                border: Border.all(color: LxColors.textSecondary),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(6),
                 ),
               ),
-              Text(
-                '${got.length}/$total',
-                key: Key('ps-count-${b.id}'),
-                style: const TextStyle(color: LxColors.text),
+            ),
+            Container(
+              constraints: const BoxConstraints(minHeight: 120),
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: cloudy ? const Color(0xFFCFD8DC) : LxColors.background,
+                border: Border.all(color: LxColors.textSecondary),
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(10),
+                  topRight: Radius.circular(10),
+                  bottomLeft: Radius.circular(24),
+                  bottomRight: Radius.circular(24),
+                ),
               ),
-              if (cloudy) const Text('变浑了', key: Key('ps-cloudy')),
-              for (final i in got)
-                Text(i.label, style: const TextStyle(color: LxColors.text)),
-            ],
-          ),
+              child: Column(
+                children: [
+                  Text(
+                    full ? '🌸 ${b.name}' : b.name,
+                    style: const TextStyle(
+                      color: LxColors.text,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text(
+                    '${got.length}/$total',
+                    key: Key('ps-count-${b.id}'),
+                    style: const TextStyle(color: LxColors.text),
+                  ),
+                  if (cloudy) const Text('放错了', key: Key('ps-cloudy')),
+                  for (final i in got)
+                    Text(i.label, style: const TextStyle(color: LxColors.text)),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

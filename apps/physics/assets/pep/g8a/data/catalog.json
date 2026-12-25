@@ -149,9 +149,9 @@
         },
         {
           "type": "page",
-          "page": "t1_pitch_console",
+          "page": "t1_pitch_studio",
           "lesson": 3,
-          "label": "声音调音台：音调、响度与声的利用",
+          "label": "声音调音台：自己调频率，听音辨高低、响度、音色",
           "key": "entry-ch02-pitch-console"
         },
         {
@@ -357,9 +357,9 @@
         },
         {
           "type": "page",
-          "page": "t2_light_path",
+          "page": "ch04_color_bench",
           "lesson": 5,
-          "label": "光路台：光的色散与反射、平面镜应用",
+          "label": "色散与色光调色台：三棱镜、红绿蓝三色灯",
           "key": "entry-ch04-light-path"
         },
         {
@@ -529,10 +529,10 @@
         },
         {
           "type": "page",
-          "page": "t6_weigh",
+          "page": "ch06_density_basket",
           "lesson": 2,
-          "label": "称量与鉴宝：质量、密度与密度的应用",
-          "key": "entry-ch06-weigh-appraise"
+          "label": "密度归类练习：密度概念与单位",
+          "key": "entry-ch06-density-basket"
         },
         {
           "type": "page",
