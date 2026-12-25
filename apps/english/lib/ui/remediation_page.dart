@@ -73,7 +73,12 @@ class _RemediationPageState extends State<RemediationPage> {
         ),
         actions: [englishReportButton(gameId: 'remediation')],
       ),
-      body: _body(context),
+      body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 900),
+            child: _body(context),
+          ),
+        ),
     );
   }
 
