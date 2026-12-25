@@ -1171,6 +1171,9 @@
       },
       {
        "id": "en.g3a.u03.a.listen-do",
+       "requirement": "activity",
+       "activityGame": "listen_do",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 listen_do（EN-T-511），内容自编",
        "name": "Listen and do：run、sleep、sing、hop、swim",
        "pages": "p29",
        "kind": "word",
@@ -2836,6 +2839,9 @@
       },
       {
        "id": "en.g3a.u06.b.chant-body",
+       "requirement": "activity",
+       "activityGame": "count_parts",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 count_parts（EN-T-511），内容自编",
        "name": "Listen and chant：数身体部位与动物腿数",
        "pages": "p68",
        "kind": "sentence",
@@ -2896,6 +2902,9 @@
       },
       {
        "id": "en.g3a.u06.b.odd-even",
+       "requirement": "activity",
+       "activityGame": "odd_even",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 odd_even（EN-T-511），内容自编",
        "name": "odd / even 单双数分组",
        "pages": "p69",
        "kind": "word",

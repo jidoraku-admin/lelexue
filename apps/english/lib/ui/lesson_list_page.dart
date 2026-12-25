@@ -105,6 +105,16 @@ class _LessonListPageState extends State<LessonListPage> {
         'assets/data/lesson_play.json',
       );
       play = parseLessonPlay(src);
+      // 只在本单元出现的活动（EN-T-511）：并进本课的玩法清单。
+      final unitKey = widget.assetPath
+          .substring(widget.assetPath.lastIndexOf('/') + 1)
+          .replaceAll('.json', '');
+      parseLessonPlayForUnit(src, unitKey).forEach((n, ids) {
+        play = {
+          ...play,
+          n: [...?play[n], ...ids.where((i) => !(play[n] ?? const []).contains(i))],
+        };
+      });
       stepGames = parseLessonStepGames(src);
       byLesson = parseLessonStepGamesByLesson(src);
     } catch (_) {}

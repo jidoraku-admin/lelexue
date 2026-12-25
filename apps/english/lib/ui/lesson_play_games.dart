@@ -14,6 +14,7 @@ import 'sentence_tap_page.dart';
 import 'shop_stall_page.dart';
 import 'sort_box_page.dart';
 import 'spell_spot_page.dart';
+import 'textbook_activity_page.dart';
 import 'triple_clear_page.dart';
 import 'word_drag_page.dart';
 
@@ -65,6 +66,19 @@ final Map<String, LessonPlayGame> lessonPlayGames = {
   'sort_box': LessonPlayGame('听词收盒', (p, n) => SortBoxPage(assetPath: p)),
   'fish_food': LessonPlayGame('捞食材', (p, n) => FishFoodPage(assetPath: p)),
   'spell_spot': LessonPlayGame('找拼写错', (p, n) => SpellSpotPage(assetPath: p)),
+  // 课本小活动（EN-T-511）：不要求掌握，不考拼写。
+  'listen_do': LessonPlayGame(
+    '听做小活动',
+    (p, n) => TextbookActivityPage(assetPath: p, activity: 'listen_do'),
+  ),
+  'count_parts': LessonPlayGame(
+    '数一数',
+    (p, n) => TextbookActivityPage(assetPath: p, activity: 'count_parts'),
+  ),
+  'odd_even': LessonPlayGame(
+    '单数与双数',
+    (p, n) => TextbookActivityPage(assetPath: p, activity: 'odd_even'),
+  ),
 };
 
 /// 可当课内练步骤的玩法：结算页出现时回传（首次答对数，总数），由课页回写步骤星级。

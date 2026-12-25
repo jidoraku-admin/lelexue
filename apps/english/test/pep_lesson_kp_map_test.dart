@@ -247,4 +247,36 @@ void main() {
       expect(b['pages'], matches(RegExp(r'^p\d+(-\d+)?$')));
     }
   });
+
+  test('课本三个活动（听做、数身体部位、单双数）标为「活动，不要求掌握」并有对应小游戏（EN-T-511）', () {
+    const expected = {
+      'en.g3a.u03.a.listen-do': 'listen_do',
+      'en.g3a.u06.b.chant-body': 'count_parts',
+      'en.g3a.u06.b.odd-even': 'odd_even',
+    };
+    final activities = readJson('assets/data/pep/textbook_activities.json');
+    final byUnit = activities['units'] as Map<String, dynamic>;
+    final games = {
+      for (final u in byUnit.values) ...(u as Map<String, dynamic>).keys,
+    };
+    final found = <String, String>{};
+    void walk(Object? o) {
+      if (o is Map<String, dynamic>) {
+        final id = o['id'];
+        if (id is String && expected.containsKey(id)) {
+          expect(o['requirement'], 'activity', reason: id);
+          found[id] = o['activityGame'] as String;
+        }
+        o.values.forEach(walk);
+      } else if (o is List) {
+        o.forEach(walk);
+      }
+    }
+
+    walk(map);
+    expect(found, expected);
+    for (final g in found.values) {
+      expect(games, contains(g), reason: '小游戏 $g 要有数据');
+    }
+  });
 }
