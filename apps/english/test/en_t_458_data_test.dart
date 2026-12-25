@@ -6,9 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 // EN-T-458：U4–6 题目核对修复的数据防回归。
 void main() {
   test('match_clear 每单元词对数不少于格数的一半（U5 曾只有 7 对打不开）', () {
-    final d =
-        jsonDecode(File('assets/data/pep/match_clear.json').readAsStringSync())
-            as Map;
+    final d = jsonDecode(
+      File('assets/data/pep/match_clear.json').readAsStringSync(),
+    ) as Map;
     for (final e in (d['units'] as Map).entries) {
       final u = e.value as Map;
       final g = u['grid'] as List;
@@ -17,14 +17,41 @@ void main() {
     }
   });
 
+  test(
+    'U4–6 chant 误标：ch016/ch013/ch022 题干不再写 chant（问答在 Let\'s talk/learn）',
+    () {
+      Map q(String f, String id) {
+        final d = jsonDecode(
+          File('assets/data/pep/question_bank/$f.json').readAsStringSync(),
+        ) as Map;
+        return (d['questions'] as List).cast<Map>().firstWhere(
+          (q) => q['id'] == id,
+        );
+      }
+
+      for (final e in {
+        'unit4_choose': 'english.g3.pep.u04.ch016',
+        'unit5_choose': 'english.g3.pep.u05.ch013',
+        'unit6_choose': 'english.g3.pep.u06.ch022',
+      }.entries) {
+        expect(
+          (q(e.key, e.value)['stem'] as Map)['text'],
+          isNot(contains('chant')),
+        );
+      }
+      final o5 =
+          (q('unit5_choose', 'english.g3.pep.u05.ch013')['options'] as List)
+              .map((o) => (o as Map)['text'])
+              .toList();
+      expect(o5, ["It's green.", "I'm green.", 'Yes, I do.']);
+    },
+  );
+
   test('U6 jp007 答案是 Chen Jie，对话里没有 Sarah', () {
-    final d =
-        jsonDecode(
-              File(
-                'assets/data/pep/question_bank/unit6_judge_passage.json',
-              ).readAsStringSync(),
-            )
-            as Map;
+    final d = jsonDecode(
+      File('assets/data/pep/question_bank/unit6_judge_passage.json')
+          .readAsStringSync(),
+    ) as Map;
     final q = (d['questions'] as List).cast<Map>().firstWhere(
       (q) => q['id'] == 'english.g3.pep.u06.jp007',
     );
