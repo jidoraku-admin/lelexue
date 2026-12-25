@@ -11,6 +11,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('crossword-grid')), findsOneWidget);
+    expect(find.byKey(const ValueKey('finger-hint')), findsOneWidget);
     await tester.tap(find.byType(OutlinedButton).first);
     await tester.pump();
     expect(find.byKey(const ValueKey('crossword-clues')), findsOneWidget);
