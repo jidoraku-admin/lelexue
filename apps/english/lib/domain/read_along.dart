@@ -36,11 +36,17 @@ class ReadAlongSession {
   String? _path;
   MicPermission permission = MicPermission.unknown;
   final Map<String, SelfCheck> _checks = {};
+  final Set<String> _retried = {};
 
   int get index => _index;
   ReadAlongStage get stage => _stage;
   bool get finished => _stage == ReadAlongStage.done;
   String? get currentWord => finished || words.isEmpty ? null : words[_index];
+
+  /// 一次就自检通过（没点过「再试一次」）的词数，结算页星级用。
+  int get firstTryOk => words
+      .where((w) => _checks.containsKey(w) && !_retried.contains(w))
+      .length;
   Map<String, SelfCheck> get checks => Map.unmodifiable(_checks);
 
   /// 示范音听完后开始录音；权限被拒时留在示范阶段，返回 false，不影响其他学习。
@@ -80,6 +86,7 @@ class ReadAlongSession {
     if (p != null) await recorder.discard(p);
     _path = null;
     if (result == SelfCheck.tryAgain) {
+      _retried.add(words[_index]);
       _stage = ReadAlongStage.listenModel;
       return;
     }

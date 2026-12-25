@@ -107,6 +107,9 @@ void main() {
       expect(find.textContaining('第 ${i + 1} / $total 题'), findsOneWidget);
       await _pick(tester, p3UniformQuestions[i].answer);
       expect(find.textContaining('回答正确'), findsOneWidget);
+      // PH-IN-81⑤：最后一题按钮写「完成」，其余写「下一题」；数字无浮点尾巴。
+      expect(find.text(i == total - 1 ? '完成' : '下一题'), findsOneWidget);
+      expect(find.textContaining(RegExp(r'\d\.\d{4,}')), findsNothing);
       await tester.ensureVisible(find.byKey(const Key('p3-next')));
       await tester.tap(find.byKey(const Key('p3-next')));
       await tester.pump();

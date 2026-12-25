@@ -390,13 +390,10 @@ class LineClearPracticeLoader extends StatelessWidget {
             const Center(child: CircularProgressIndicator()),
           );
         }
-        return mathLoadFrame(
-          context,
-          LineClearSeriesPage(
-            items: parseLineClearItems(snap.data!),
-            onMasteryDrafts: onMasteryDrafts,
-          ),
-          title: '方块消行',
+        // MA-108：外层练习外壳已有标题栏，这里不再套第二层。
+        return LineClearSeriesPage(
+          items: parseLineClearItems(snap.data!),
+          onMasteryDrafts: onMasteryDrafts,
         );
       },
     );

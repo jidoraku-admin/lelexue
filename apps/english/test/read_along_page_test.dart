@@ -4,6 +4,7 @@ import 'package:lelexue_english/domain/read_along.dart';
 import 'package:lelexue_english/ui/game_hub_page.dart';
 import 'package:lelexue_english/ui/read_along_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/settlement_panel.dart';
 
 class _FakeRecorder implements Recorder {
   final discarded = <String>[];
@@ -25,6 +26,26 @@ Widget _host(List<String> words, Recorder r) => MaterialApp(
 
 void main() {
   setUp(() => SpeechPlayer.enabled = false);
+
+  testWidgets('跟读走到结算页：乐乐、星级、下一步，释义来自课本', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ReadAlongPage(
+          words: const ['cat'],
+          recorder: _FakeRecorder(),
+          meanings: const {'cat': '猫'},
+        ),
+      ),
+    );
+    for (final k in ['record', 'stop', 'playback', 'ok']) {
+      await tester.tap(find.byKey(Key('read-along-$k')));
+      await tester.pump();
+    }
+    expect(find.byKey(const Key('read-along-done')), findsOneWidget);
+    expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.text('再来一组'), findsOneWidget);
+    expect(find.text('这一局学到了什么'), findsOneWidget);
+  });
 
   testWidgets('跟读：录音、回放、自检后进入下一词并丢弃录音', (tester) async {
     final rec = _FakeRecorder();

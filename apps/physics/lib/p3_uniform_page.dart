@@ -285,7 +285,9 @@ class _P3UniformPageState extends State<P3UniformPage> {
             LxButton.primary(
               key: const Key('p3-next'),
               onPressed: _next,
-              label: d.text('next'),
+              label: _index >= widget.questions.length - 1
+                  ? (d.texts['finish'] ?? d.text('next'))
+                  : d.text('next'),
             ),
         ],
       ),
@@ -315,8 +317,11 @@ class _P3UniformPageState extends State<P3UniformPage> {
   }
 }
 
-String _fmt(double v) =>
-    v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toString();
+String _fmt(double v) {
+  if (v == v.roundToDouble()) return v.toStringAsFixed(0);
+  final t = v.toStringAsFixed(2);
+  return t.replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
+}
 
 /// 路程-时间数据表：第一行时间，第二行累计路程。
 class _DataTable extends StatelessWidget {
@@ -329,8 +334,7 @@ class _DataTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final q = question;
     final n = q.cumulativeM.length;
-    String fmt(double v) =>
-        v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toString();
+    String fmt(double v) => _fmt(v);
     return Table(
       border: TableBorder.all(color: LxColors.outline),
       defaultColumnWidth: const IntrinsicColumnWidth(),
