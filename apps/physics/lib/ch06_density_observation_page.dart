@@ -294,10 +294,10 @@ class DensityBenchPainter extends CustomPainter {
     }
     // 左盘：被测物（石块用圆，液体用杯）。
     if (reading.m != null) {
-      canvas.drawCircle(const Offset(-55, 12), 8, Paint()..color = ink.withValues(alpha: 0.7));
+      canvas.drawCircle(const Offset(-55, 14), 8, Paint()..color = ink.withValues(alpha: 0.7));
     } else {
       canvas.drawRect(
-        Rect.fromCenter(center: const Offset(-55, 8), width: 16, height: 20),
+        Rect.fromCenter(center: const Offset(-55, 12), width: 16, height: 20),
         Paint()
           ..color = accent.withValues(alpha: 0.5),
       );
@@ -306,7 +306,7 @@ class DensityBenchPainter extends CustomPainter {
     if (show) {
       for (var i = 0; i < 3; i++) {
         canvas.drawRect(
-          Rect.fromLTWH(46.0 + i * 7, 8, 6, 12),
+          Rect.fromLTWH(46.0 + i * 7, 10, 6, 12),
           Paint()..color = ink.withValues(alpha: 0.75),
         );
       }
