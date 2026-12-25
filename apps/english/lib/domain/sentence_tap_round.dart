@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'lesson_scope.dart';
+
 /// 点词成句的一个句子：英文整句、中文意思；音频 id 即整句文本。
 class SentenceTapItem {
   const SentenceTapItem({required this.id, required this.en, required this.zh});
@@ -116,10 +118,12 @@ List<SentenceTapItem> sentenceTapItemsFromJson(
   String unitKey, {
   int seed = 0,
   int count = 5,
+  int? lesson,
 }) {
   final u = (json['units'] as Map?)?[unitKey] as Map?;
   if (u == null) return const [];
   final out = <SentenceTapItem>[];
+  final tags = <String, int?>{};
   final seen = <String>{};
   final seenEn = <String>{};
   for (final raw in (u['items'] as List? ?? const [])) {
@@ -137,6 +141,16 @@ List<SentenceTapItem> sentenceTapItemsFromJson(
     // 同一单元里英文相同的句子只留一个（避免一局里出现同一句两次）。
     if (!seenEn.add(en.toLowerCase())) continue;
     out.add(item);
+    tags[id] = lessonTagOf(raw);
+  }
+  // 给了课号：只出本课和已学过各课的句子，本课在前，不够用前面课补（EN-T-469）。
+  if (lesson != null) {
+    return scopeByLesson<SentenceTapItem>(
+      out,
+      lesson,
+      (i) => tags[i.id],
+      seed: seed,
+    ).take(count).toList();
   }
   out.shuffle(Random(seed));
   return out.take(count).toList();
