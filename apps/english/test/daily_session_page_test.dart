@@ -232,4 +232,21 @@ void main() {
     await tester.pump();
     expect(find.byKey(const ValueKey('session-done')), findsOneWidget);
   });
+
+  testWidgets('走到完成页能看到乐乐、星级、返回（EN-T-400）', (tester) async {
+    await tester.pumpWidget(
+      _app(
+        const SessionPlan(hasStory: false, hasLearn: true, hasReview: false),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('session-next')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('session-next')));
+    await tester.pump();
+    await tester.pump();
+    expect(find.byKey(const ValueKey('session-done')), findsOneWidget);
+    expect(find.byKey(const ValueKey('session-lele')), findsOneWidget);
+    expect(find.byKey(const ValueKey('session-stars')), findsOneWidget);
+    expect(find.byKey(const ValueKey('session-exit')), findsOneWidget);
+  });
 }
