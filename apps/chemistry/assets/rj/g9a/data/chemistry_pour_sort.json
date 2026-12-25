@@ -1124,6 +1124,26 @@
       ]
     },
     {
+      "id": "ps-u05-k004-b",
+      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "level": 2,
+      "title": "倒水分类：化学方程式能告诉我们什么（再来一关）",
+      "explain": "化学方程式表示反应物、生成物和反应条件，还表示各物质之间的质量比和粒子个数比；但它不表示反应的快慢，也不表示颜色、气味等现象。",
+      "bottles": [
+        { "id": "what", "name": "表示物质与条件" },
+        { "id": "ratio", "name": "表示量的关系" },
+        { "id": "not", "name": "不能表示" }
+      ],
+      "items": [
+        { "id": "a1", "label": "哪些物质参加了反应", "bottle": "what", "why": "等号左边写出的是反应物。" },
+        { "id": "a2", "label": "反应后生成了什么物质", "bottle": "what", "why": "等号右边写出的是生成物。" },
+        { "id": "b1", "label": "反应物与生成物的质量比", "bottle": "ratio", "why": "质量比由相对分子质量与化学计量数相乘得到。" },
+        { "id": "b2", "label": "分子之间的个数比", "bottle": "ratio", "why": "化学计量数之比就是粒子个数之比。" },
+        { "id": "c1", "label": "反应放热多少的程度", "bottle": "not", "why": "普通化学方程式不记录热量的多少。" },
+        { "id": "c2", "label": "生成气体的气味", "bottle": "not", "why": "气味属于现象，方程式不记录。" }
+      ]
+    },
+    {
       "id": "ps-u05-k005",
       "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "level": 1,
