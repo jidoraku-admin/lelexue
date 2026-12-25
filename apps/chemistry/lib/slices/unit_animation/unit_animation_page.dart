@@ -5,8 +5,8 @@ import '../chem_settlement.dart';
 import '../report_entry.dart';
 import 'unit_animation.dart';
 
-/// 看动画整页（C-IN-81 ②）：播完点「完成」进统一结算页，而不是直接退出。
-/// 讲解只用分镜台词，不另写。
+/// 看动画页：播完（或点「完成」）后进统一结算页，而不是直接退回（C-IN-86）。
+/// 看动画不计作答，按「看完 1/1」给星；「这一局学到了什么」列出各分镜台词。
 class UnitAnimationPage extends StatefulWidget {
   const UnitAnimationPage({super.key, required this.spec});
   final UnitAnimationSpec spec;
@@ -16,7 +16,7 @@ class UnitAnimationPage extends StatefulWidget {
 }
 
 class _UnitAnimationPageState extends State<UnitAnimationPage> {
-  bool _finished = false;
+  bool _done = false;
 
   @override
   Widget build(BuildContext context) {
@@ -27,21 +27,23 @@ class _UnitAnimationPageState extends State<UnitAnimationPage> {
       report: ChemReportButton(targetId: spec.title),
       phase: 0,
       onClose: () => Navigator.of(context).maybePop(),
-      body: _finished
+      body: _done
           ? ChemSettlement(
               firstTryCorrect: 1,
               total: 1,
               learned: [
                 SettlementLearnedItem(
                   title: spec.title,
-                  explanation: spec.scenes.map((s) => s.caption).join(' '),
+                  explanation: [
+                    for (final s in spec.scenes)
+                      if (s.caption.isNotEmpty) s.caption,
+                  ].join('\n'),
                 ),
               ],
-              onReplay: () => setState(() => _finished = false),
             )
           : UnitAnimation(
               spec: spec,
-              onFinished: () => setState(() => _finished = true),
+              onFinished: () => setState(() => _done = true),
             ),
     );
   }

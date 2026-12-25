@@ -36,6 +36,20 @@ void main() {
     expect(lengthScale(_cmOnly, 300) * 100 <= 300 + 0.01, isTrue);
   });
 
+  test('MA-107②：全部题共用比例尺，同单位条块各题同宽，且每题放得下', () {
+    final items = parseLengthItems(
+      File('assets/pep/g3a/data/math-g3-unit03-build-items.json')
+          .readAsStringSync(),
+    );
+    final s = lengthScaleForAll(items, 300);
+    for (final it in items) {
+      expect(s <= lengthScale(it, 300) + 1e-9, isTrue, reason: it.id);
+    }
+    expect(lengthScaleForAll([_any, _cmOnly], 300),
+        lengthScaleForAll([_cmOnly, _any], 300));
+    expect(lengthScaleForAll([_any], 300), lengthScale(_any, 300));
+  });
+
   testWidgets('练习页：渲染题干，记录第一次作答', (t) async {
     t.view.physicalSize = const Size(900, 2400);
     t.view.devicePixelRatio = 1;

@@ -63,6 +63,7 @@ class _LearnCardsPageState extends State<LearnCardsPage> {
                   builder: (_) => ReadAlongPage(
                     words: [for (final v in c.vocab) v.en],
                     recorder: widget.recorder,
+                    meanings: {for (final v in c.vocab) v.en: v.zh},
                   ),
                 ),
               ),

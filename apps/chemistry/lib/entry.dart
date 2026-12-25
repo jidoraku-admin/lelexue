@@ -836,10 +836,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final spec = chemistryCatalog.animations[n];
     if (spec != null) {
       children.add(
-        _button(
-          '看动画 · ${spec.title}',
-          () => UnitAnimationPage(spec: spec),
-        ),
+        _button('看动画 · ${spec.title}', () => UnitAnimationPage(spec: spec)),
       );
     }
 
