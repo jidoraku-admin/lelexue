@@ -86,6 +86,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(home: Ch04RefractionSeriesPage(source: src)),
     );
+    // 走查：预测前就要有折射示意图（分界面、法线、入射光线）。
+    expect(find.byKey(const Key('refr-figure')), findsOneWidget);
     for (var i = 0; i < 2; i++) {
       await tester.tap(find.text('向法线偏折').first);
       await tester.pump();

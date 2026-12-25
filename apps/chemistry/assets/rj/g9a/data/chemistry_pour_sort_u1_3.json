@@ -5,7 +5,7 @@
    "id": "ps-u02-react-type",
    "knowledgePointId": "chemistry.g9.v1.u02.k011",
    "level": 1,
-   "title": "倒水分类：化合反应与分解反应",
+   "title": "倒水分类：化合反应与分解反应（判断反应类型）",
    "explain": "化合反应是多变一（A+B→C），分解反应是一变多（A→B+C）。",
    "bottles": [
     {
@@ -50,7 +50,7 @@
     },
     {
      "id": "i6",
-     "label": "碳酸 → 水 + 二氧化碳",
+     "label": "氧化汞 → 汞 + 氧气",
      "bottle": "f",
      "why": "一种物质生成两种物质，一变多。"
     }
