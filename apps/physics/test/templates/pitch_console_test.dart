@@ -179,7 +179,7 @@ void main() {
     expect(find.byKey(const Key('pitch-finished')), findsOneWidget);
   }
 
-  testWidgets('过关考验：结算处接 TemplateChecks，答完只上报一次', (t) async {
+  testWidgets('PH-IN-88：5 个音→小测→结算；答错标红绿并给解释；回到这一课', (t) async {
     final bank = File('assets/pep/g8a/data/ch02-sound-application.json')
         .readAsStringSync();
     final mapping = File('assets/pep/g8a/data/check_mapping.json')
@@ -189,46 +189,126 @@ void main() {
     addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(
       MaterialApp(
-        home: PitchConsolePage(
-          source: src,
-          sceneId: 'p1',
-          check: const CheckSpec(
-            bankId: 'ch02-sound-application',
-            count: 2,
-            knowledgeIds: ['ch02-l3', 'ch02-l4'],
+        home: Navigator(
+          onGenerateRoute: (_) => MaterialPageRoute<void>(
+            builder: (c) => Scaffold(
+              body: TextButton(
+                key: const Key('lesson-page'),
+                onPressed: () => Navigator.of(c).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => PitchConsolePage(
+                      source: src,
+                      check: const CheckSpec(
+                        bankId: 'ch02-sound-application',
+                        count: 2,
+                        knowledgeIds: ['ch02-l3', 'ch02-l4'],
+                      ),
+                      checkSource: bank,
+                      checkMappingSource: mapping,
+                      onCheckPassed: () => passed++,
+                    ),
+                  ),
+                ),
+                child: const Text('这一课'),
+              ),
+            ),
           ),
-          checkSource: bank,
-          checkMappingSource: mapping,
-          onCheckPassed: () => passed++,
         ),
       ),
     );
-    await reachFinished(t);
-    // 结算页：按钮写「下一步」，小测不在同页
-    expect(find.text('返回观测区'), findsNothing);
-    expect(find.byKey(const Key('checks-prompt')), findsNothing);
-    final next = find.descendant(
-      of: find.byKey(const Key('pitch-settlement')),
-      matching: find.text('下一步'),
-    );
-    expect(next, findsOneWidget);
-    await t.ensureVisible(next);
-    await t.tap(next);
-    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(find.byKey(const Key('lesson-page')));
+    await t.pump(const Duration(milliseconds: 600));
+    // 玩完全部 5 个音（每个都先调到目标再提交）
+    final d = parsePitchConsoleData(src);
+    for (var i = 0; i < d.groupSize; i++) {
+      expect(find.byKey(const Key('pitch-submit')), findsOneWidget);
+      final sc = d.scenes[i];
+      final r = t.getRect(find.byKey(const Key('pitch-freq')));
+      final f = sc.goal == 'loudness' ? sc.startFreq : sc.targetFreq;
+      await t.tapAt(
+        Offset(
+          r.left +
+              24 +
+              (r.width - 48) * (f - sc.freqMin) / (sc.freqMax - sc.freqMin),
+          r.center.dy,
+        ),
+      );
+      if (sc.goal != 'pitch') {
+        final ra = t.getRect(find.byKey(const Key('pitch-amp')));
+        final a = (sc.ampLo + sc.ampHi) / 2;
+        await t.tapAt(Offset(ra.left + 24 + (ra.width - 48) * a, ra.center.dy));
+      }
+      await t.pump();
+      await submit(t);
+      expect(find.byKey(const Key('pitch-solved')), findsOneWidget);
+      await t.ensureVisible(find.byKey(const Key('pitch-next')));
+      await t.tap(find.byKey(const Key('pitch-next')));
+      await t.pump(const Duration(milliseconds: 300));
+    }
+    // ① 5 个音之后先是小测，不是结算
     expect(find.byKey(const Key('pitch-settlement')), findsNothing);
     expect(find.byKey(const Key('checks-prompt')), findsOneWidget);
+    // ② 故意答错：选一个错项，红绿标记 + 正确答案 + 解释
+    final bankQs = (jsonDecode(bank) as Map)['questions'] as List;
+    final prompt = t.widget<Text>(find.byKey(const Key('checks-prompt'))).data!;
+    final q = bankQs.cast<Map>().firstWhere((e) => e['prompt'] == prompt);
+    // 选项被洗牌：用显示文字找正确项
+    final rightText = (q['options'] as List)[q['answer'] as int] as String;
+    var wrongIdx = -1;
+    for (var i = 0; i < 4; i++) {
+      final txt = find.byKey(Key('checks-option-$i'));
+      if (find
+          .descendant(of: txt, matching: find.text(rightText))
+          .evaluate()
+          .isEmpty) {
+        wrongIdx = i;
+        break;
+      }
+    }
+    await t.ensureVisible(find.byKey(Key('checks-option-$wrongIdx')));
+    await t.tap(find.byKey(Key('checks-option-$wrongIdx')));
+    await t.pump();
+    expect(find.byKey(Key('checks-bad-$wrongIdx')), findsOneWidget);
+    expect(
+      find.byWidgetPredicate((w) => w.key.toString().contains('checks-right-')),
+      findsOneWidget,
+    );
+    final ans = t.widget<Text>(find.byKey(const Key('checks-answer'))).data!;
+    expect(ans, contains('正确答案：$rightText'));
+    expect(ans, contains(q['explain'] as String));
+    // 走完小测（答错的题回放）
     var guard = 0;
     while (find.byKey(const Key('checks-passed')).evaluate().isEmpty &&
         guard++ < 8) {
-      await t.ensureVisible(find.byKey(const Key('checks-option-0')));
-      await t.tap(find.byKey(const Key('checks-option-0')));
-      await t.pump();
+      if (find.byKey(const Key('checks-next')).evaluate().isEmpty) {
+        await t.ensureVisible(find.byKey(const Key('checks-option-0')));
+        await t.tap(find.byKey(const Key('checks-option-0')));
+        await t.pump();
+      }
       await t.ensureVisible(find.byKey(const Key('checks-next')));
       await t.tap(find.byKey(const Key('checks-next')));
       await t.pump(const Duration(milliseconds: 300));
     }
-    expect(find.byKey(const Key('checks-passed')), findsOneWidget);
     expect(passed, 1);
+    expect(find.byKey(const Key('pitch-settlement')), findsNothing);
+    await t.ensureVisible(find.byKey(const Key('pitch-quiz-next')));
+    await t.tap(find.byKey(const Key('pitch-quiz-next')));
+    await t.pump(const Duration(milliseconds: 300));
+    // ③ 结算页：「学到了什么」不重复
+    expect(find.byKey(const Key('pitch-settlement')), findsOneWidget);
+    expect(find.text('音调由频率决定'), findsOneWidget);
+    // ④ 回到课：回到这一课页面，不是别处
+    final back = find.descendant(
+      of: find.byKey(const Key('pitch-settlement')),
+      matching: find.text('回到课'),
+    );
+    await t.ensureVisible(back);
+    await t.tap(back);
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 100));
+    await t.pump(const Duration(milliseconds: 1500));
+    expect(find.byKey(const Key('lesson-page')), findsOneWidget);
+    expect(find.byKey(const Key('pitch-settlement')), findsNothing);
   });
 
   testWidgets('不传 check：结算页没有过关考验', (t) async {

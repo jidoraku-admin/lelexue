@@ -65,6 +65,7 @@ class _PitchConsolePageState extends State<PitchConsolePage>
   bool _solved = false;
   bool _finished = false;
   bool _quizStep = false;
+  bool _quizDone = false;
   bool _playing = true;
   String? _tip;
   late final Ticker _ticker;
@@ -139,9 +140,12 @@ class _PitchConsolePageState extends State<PitchConsolePage>
         _tip = null;
         _played.add(s.id);
         _results.add(_misses == 0);
-        _learned.add(
-          SettlementLearnedItem(title: s.goalTitle, explanation: s.explain),
-        );
+        // 同一知识点（如两个「音调」场景）只列一次。
+        if (!_learned.any((l) => l.title == s.goalTitle)) {
+          _learned.add(
+            SettlementLearnedItem(title: s.goalTitle, explanation: s.explain),
+          );
+        }
       });
       widget.onDone?.call(
         TemplateResult(
@@ -174,12 +178,18 @@ class _PitchConsolePageState extends State<PitchConsolePage>
   void _next() {
     final d = _data!;
     if (widget.sceneId != null || _hits >= d.groupSize) {
-      setState(() => _finished = true);
+      setState(() {
+        _finished = true;
+        _quizStep = widget.check != null && !_quizDone;
+      });
       return;
     }
     final left = d.scenes.where((s) => !_played.contains(s.id)).toList();
     if (left.isEmpty) {
-      setState(() => _finished = true);
+      setState(() {
+        _finished = true;
+        _quizStep = widget.check != null && !_quizDone;
+      });
       return;
     }
     setState(() => _enter(left.first));
@@ -194,6 +204,7 @@ class _PitchConsolePageState extends State<PitchConsolePage>
       _hits = 0;
       _finished = false;
       _quizStep = false;
+      _quizDone = false;
       _enter(d.scenes.first);
     });
   }
@@ -248,16 +259,21 @@ class _PitchConsolePageState extends State<PitchConsolePage>
               children: [
                 TemplateChecks(
                   spec: widget.check!,
-                  onPassed: widget.onCheckPassed ?? () {},
+                  onPassed: () {
+                    widget.onCheckPassed?.call();
+                    if (mounted) setState(() => _quizDone = true);
+                  },
                   source: widget.checkSource,
                   mappingSource: widget.checkMappingSource,
                 ),
-                const SizedBox(height: 12),
-                LxButton.primary(
-                  key: const Key('pitch-quiz-next'),
-                  label: '下一步',
-                  onPressed: () => Navigator.of(context).maybePop(),
-                ),
+                if (_quizDone) ...[
+                  const SizedBox(height: 12),
+                  LxButton.primary(
+                    key: const Key('pitch-quiz-next'),
+                    label: '看结算',
+                    onPressed: () => setState(() => _quizStep = false),
+                  ),
+                ],
               ],
             )
           : _finished
@@ -275,9 +291,7 @@ class _PitchConsolePageState extends State<PitchConsolePage>
                   learned: _learned,
                   summaryLine: d.text('lesson'),
                   nextLabel: '下一步',
-                  onNext: widget.check != null
-                      ? () => setState(() => _quizStep = true)
-                      : () => Navigator.of(context).maybePop(),
+                  onNext: () => Navigator.of(context).maybePop(),
                   onReplay: _again,
                   onBackToLesson: () => Navigator.of(context).maybePop(),
                 ),

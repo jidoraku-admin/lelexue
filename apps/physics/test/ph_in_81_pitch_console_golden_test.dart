@@ -51,16 +51,8 @@ void main() {
     await t.ensureVisible(find.byKey(const Key('pitch-next')));
     await t.tap(find.byKey(const Key('pitch-next')));
     await t.pump(const Duration(milliseconds: 300));
-    // 结算页按钮「下一步」，小测在下一步单独一页
-    expect(find.text('返回观测区'), findsNothing);
-    expect(find.byKey(const Key('checks-option-0')), findsNothing);
-    final next = find.descendant(
-      of: find.byKey(const Key('pitch-settlement')),
-      matching: find.text('下一步'),
-    );
-    await t.ensureVisible(next);
-    await t.tap(next);
-    await t.pump(const Duration(milliseconds: 300));
+    // PH-IN-88：玩完先进小测，不先进结算
+    expect(find.byKey(const Key('pitch-settlement')), findsNothing);
     await t.ensureVisible(find.byKey(const Key('checks-option-0')));
     await t.tap(find.byKey(const Key('checks-option-0')));
     await t.pump();
