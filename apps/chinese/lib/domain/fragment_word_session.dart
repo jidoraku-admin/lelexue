@@ -77,6 +77,10 @@ class FragmentWordSession {
   bool get isDone => _struck.length == targets.length;
   int get struckCount => _struck.length;
 
+  /// 拼不成退回碎片的次数（结算页算「一次拼对」用）。
+  int get bounceCount => _bounces;
+  int _bounces = 0;
+
   /// 点第 [i] 个碎片。已用掉或已选中的碎片不再响应。
   FragmentOutcome tap(int i) {
     if (i < 0 || i >= fragments.length) {
@@ -104,6 +108,7 @@ class FragmentWordSession {
     if (_picked.length >= longest) {
       onAnswer(GameAnswer(itemId: 'frag:$text', correct: false, durationMs: 0));
       _picked.clear();
+      _bounces++;
       return FragmentOutcome.bounced;
     }
     return FragmentOutcome.picked;

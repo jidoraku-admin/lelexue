@@ -5,7 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
-    show LessonScaffold, LxButton, LxCard, LxColors;
+    show
+        LessonScaffold,
+        LxButton,
+        LxCard,
+        LxColors,
+        SettlementLearnedItem,
+        SettlementPanel;
 
 import '../audio/frag_sfx.dart';
 import '../domain/fragment_word_session.dart';
@@ -40,7 +46,6 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
   late FragmentWordSession _s = _make();
   bool _bounce = false;
   bool _guide = true;
-  String? _open;
   final _sfx = FragSfxPlayer();
 
   @override
@@ -69,7 +74,6 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
     _round++;
     _s = _make();
     _bounce = false;
-    _open = null;
   });
 
   Widget _chip(String t, {bool on = false}) => Container(
@@ -100,51 +104,20 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
         step: total,
         total: total,
         onClose: () => Navigator.of(context).maybePop(),
-        body: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            const Text(
-              '这一局你拼出了这些词',
-              key: ValueKey('frag-result'),
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 22, color: LxColors.text),
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 10,
-              runSpacing: 10,
-              children: [
-                for (final w in _s.targets)
-                  InkWell(
-                    key: ValueKey('frag-learned-$w'),
-                    onTap: () => setState(() => _open = _open == w ? null : w),
-                    child: _chip(w, on: _open == w),
-                  ),
-              ],
-            ),
-            if (_open != null) ...[
-              const SizedBox(height: 12),
-              Text(
-                widget.explanations[_open] ?? '「$_open」是本单元课本里的词语。',
-                key: const ValueKey('frag-explain'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 18, color: LxColors.text),
+        body: SettlementPanel(
+          key: const ValueKey('frag-result'),
+          firstTryCorrect: (total - _s.bounceCount).clamp(0, total),
+          total: total,
+          rewardText: '这一局你拼出了 $total 个词',
+          learned: [
+            for (final w in _s.targets)
+              SettlementLearnedItem(
+                title: w,
+                explanation: widget.explanations[w] ?? '「$w」是本单元课本里的词语。',
               ),
-            ],
-            const SizedBox(height: 16),
-            LxButton.primary(
-              key: const ValueKey('frag-again'),
-              label: '再玩一次',
-              onPressed: _again,
-            ),
-            const SizedBox(height: 8),
-            LxButton.secondary(
-              key: const ValueKey('frag-exit'),
-              label: '退出',
-              onPressed: () => Navigator.of(context).maybePop(),
-            ),
           ],
+          onReplay: _again,
+          onBackToLesson: () => Navigator.of(context).maybePop(),
         ),
       );
     }
