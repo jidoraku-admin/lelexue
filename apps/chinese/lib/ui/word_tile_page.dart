@@ -93,6 +93,27 @@ class _WordTilePageState extends State<WordTilePage> {
     _wrongNow = false;
   });
 
+  /// 结算页「这一局学到了什么」：本组每句填好后的整句，加上题目数据里的句意提示。
+  List<SettlementLearnedItem> _learnedItems() => [
+    for (final it in _s.items)
+      SettlementLearnedItem(
+        title: it.answers.join('、'),
+        explanation: [
+          _filled(it),
+          for (final a in it.answers)
+            if (it.hints[a] != null) it.hints[a]!,
+        ].join('\n'),
+      ),
+  ];
+
+  String _filled(WordTileItem it) {
+    var i = 0;
+    return it.sentence.replaceAllMapped(
+      wordTileBlank,
+      (_) => it.answers[i++],
+    );
+  }
+
   Widget _chip(String word, {Key? key, VoidCallback? onTap}) => GestureDetector(
     key: key,
     onTap: onTap,
@@ -152,14 +173,6 @@ class _WordTilePageState extends State<WordTilePage> {
     );
   }
 
-  String _filled(WordTileItem it) {
-    var out = it.sentence;
-    for (final a in it.answers) {
-      out = out.replaceFirst(wordTileBlank, a);
-    }
-    return out;
-  }
-
   @override
   Widget build(BuildContext context) {
     final item = _s.current;
@@ -196,23 +209,11 @@ class _WordTilePageState extends State<WordTilePage> {
                 key: const ValueKey('wt-settlement'),
                 firstTryCorrect: _s.firstTryCorrect,
                 total: _s.total,
+                learned: _learnedItems(),
                 nextLabel: _lastGroup ? '下一步' : '下一组',
                 onNext: _lastGroup
                     ? () => Navigator.of(context).maybePop()
                     : _next,
-                learned: [
-                  for (final it in widget.items.sublist(
-                    _group * widget.groupSize,
-                    ((_group + 1) * widget.groupSize).clamp(
-                      0,
-                      widget.items.length,
-                    ),
-                  ))
-                    SettlementLearnedItem(
-                      title: _filled(it),
-                      explanation: '这句话要填：${it.answers.join('、')}。',
-                    ),
-                ],
                 onReplay: _lastGroup ? _again : null,
                 onBackToLesson: () => Navigator.of(context).maybePop(),
               ),
