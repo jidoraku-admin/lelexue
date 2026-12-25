@@ -937,6 +937,20 @@
       ]
     },
     {
+      "id": "fw-u06-k003-l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k003",
+      "level": 2,
+      "title": "碎片拼词：碳的化学性质（再来一关）",
+      "explain": "常温下碳的化学性质不活泼；高温下碳能燃烧，氧气充足时生成二氧化碳，碳与二氧化碳在高温下还能反应生成一氧化碳。",
+      "targets": [
+        {"id": "bhp-u6k3b", "prompt": "常温下碳的化学性质（三字）", "answer": ["不", "活", "泼"], "learn": "常温下碳的化学性质不活泼，所以用墨书写的字画能长久保存。"},
+        {"id": "co-u6k3b", "prompt": "碳与二氧化碳在高温下反应，生成物的化学式", "answer": ["C", "O"], "learn": "高温下 C 与 CO₂ 反应生成 CO。"},
+        {"id": "co2-u6k3b", "prompt": "二氧化碳的化学式", "answer": ["C", "O", "₂"], "learn": "二氧化碳的化学式是 CO₂。"},
+        {"id": "name-co2-u6k3b", "prompt": "CO₂ 的名称", "answer": ["二", "氧", "化", "碳"], "learn": "CO₂ 读作二氧化碳。"}
+      ],
+      "extraFragments": []
+    },
+    {
       "id": "fw-u05-k005",
       "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "level": 1,
