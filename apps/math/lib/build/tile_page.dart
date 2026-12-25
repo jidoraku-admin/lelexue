@@ -92,6 +92,13 @@ class _TilePracticePageState extends State<TilePracticePage> {
       for (final p in item.pieces)
         if (!_placed.containsKey(p.id)) p,
     ];
+    var maxH = 0;
+    for (final p in item.pieces) {
+      for (final c in p.cells) {
+        if (c.$1 + 1 > maxH) maxH = c.$1 + 1;
+      }
+    }
+    final trayHeight = maxH * cellSize;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -150,43 +157,47 @@ class _TilePracticePageState extends State<TilePracticePage> {
           ),
         ),
         // MA-109：拼块排成一行，太宽时整体缩小，不再上下堆成 L 形。
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final p in unplaced)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Draggable<TilePiece>(
-                    key: Key('tile-piece-${p.id}'),
-                    data: p,
-                    feedback: _PieceShape(
-                      piece: p,
-                      size: cellSize,
-                      opacity: .7,
-                    ),
-                    childWhenDragging: const SizedBox.shrink(),
-                    child: GestureDetector(
-                      key: Key('tile-pick-${p.id}'),
-                      onTap: () => setState(
-                        () => _selected = _selected == p.id ? null : p.id,
+        // MA-138：块全放下后这一行也占着原高度，下面的按钮不位移。
+        SizedBox(
+          height: trayHeight,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final p in unplaced)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Draggable<TilePiece>(
+                      key: Key('tile-piece-${p.id}'),
+                      data: p,
+                      feedback: _PieceShape(
+                        piece: p,
+                        size: cellSize,
+                        opacity: .7,
                       ),
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          border: _selected == p.id
-                              ? Border.all(
-                                  color: const Color(0xFFFFB300),
-                                  width: 3,
-                                )
-                              : null,
+                      childWhenDragging: const SizedBox.shrink(),
+                      child: GestureDetector(
+                        key: Key('tile-pick-${p.id}'),
+                        onTap: () => setState(
+                          () => _selected = _selected == p.id ? null : p.id,
                         ),
-                        child: _PieceShape(piece: p, size: cellSize),
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            border: _selected == p.id
+                                ? Border.all(
+                                    color: const Color(0xFFFFB300),
+                                    width: 3,
+                                  )
+                                : null,
+                          ),
+                          child: _PieceShape(piece: p, size: cellSize),
+                        ),
                       ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 4),
@@ -207,10 +218,23 @@ class _TilePracticePageState extends State<TilePracticePage> {
               ),
           ],
         ),
-        if (_countWrong)
-          const Text('再数一数，一格一格点着数。', key: Key('tile-count-wrong')),
-        if (_checked)
-          Text(tileFeedback(result), key: const Key('tile-feedback')),
+        // MA-138：提示位固定高度，出现提示时下面的按钮不位移。
+        SizedBox(
+          height: 48,
+          child: Center(
+            child: _countWrong
+                ? const Text('再数一数，一格一格点着数。', key: Key('tile-count-wrong'))
+                : _checked
+                ? Text(
+                    tileFeedback(result),
+                    key: const Key('tile-feedback'),
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  )
+                : null,
+          ),
+        ),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -294,7 +318,10 @@ class _PieceShape extends StatelessWidget {
                 child: Container(
                   width: size,
                   height: size,
-                  color: const Color(0xFF4DB6AC),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF4DB6AC),
+                    border: Border.all(color: const Color(0xFF00695C)),
+                  ),
                 ),
               ),
             ),
