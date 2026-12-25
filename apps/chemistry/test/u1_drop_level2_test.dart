@@ -94,6 +94,8 @@ void main() {
   });
 
   testWidgets('2★ 验收：全部答对，达到 2★ 掌握门槛且只记一次', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(500, 1600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(
       MaterialApp(
@@ -116,6 +118,11 @@ void main() {
     expect(find.textContaining('掌握草稿'), findsNothing);
     expect(find.byType(SettlementPanel), findsOneWidget);
     expect(find.byIcon(Icons.star_rounded), findsWidgets);
+    // 决定 0094 补充：2★ 结算页 golden 图。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/u1_drop_level2_settlement.png'),
+    );
   });
 
   test('解析拒绝非法答案字段', () {
