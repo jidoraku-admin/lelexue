@@ -47,6 +47,27 @@ class _Ch04ReflectionObservationPageState
         physics: widget.embedded ? const NeverScrollableScrollPhysics() : null,
         children: [
           Text(d.text('obsIntro')),
+          // 示意图放在最上面：下面点选角度时，图一直在屏幕里。
+          if (_angle != null) ...[
+            SizedBox(
+              height: 140,
+              width: double.infinity,
+              child: CustomPaint(
+                key: const Key('refl-diagram'),
+                painter: _MirrorPainter(
+                  _angle!,
+                  d.readingFor(_angle!).reflected,
+                  Theme.of(context).colorScheme.primary,
+                ),
+              ),
+            ),
+            Text(
+              d.text('protractor', {
+                'incident': d.readingFor(_angle!).incident,
+                'reflected': d.readingFor(_angle!).reflected,
+              }),
+            ),
+          ],
           Wrap(
             spacing: 8,
             children: [
@@ -103,26 +124,6 @@ class _Ch04ReflectionObservationPageState
                   ),
               ],
             ),
-            if (_angle != null) ...[
-              SizedBox(
-                height: 140,
-                width: double.infinity,
-                child: CustomPaint(
-                  key: const Key('refl-diagram'),
-                  painter: _MirrorPainter(
-                    _angle!,
-                    d.readingFor(_angle!).reflected,
-                    Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-              ),
-              Text(
-                d.text('protractor', {
-                  'incident': d.readingFor(_angle!).incident,
-                  'reflected': d.readingFor(_angle!).reflected,
-                }),
-              ),
-            ],
             LxButton.primary(
               key: const Key('refl-compare'),
               onPressed: canCompare(_tried) && !_compared

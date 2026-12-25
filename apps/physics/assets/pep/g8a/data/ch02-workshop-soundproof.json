@@ -21,7 +21,7 @@
     "retry": "再想想，不扣经验。",
     "finish": "完成",
     "doneTitle": "工坊完成！",
-    "stars": "本关 {stars}★（设计第 {attempt} 次通过，预测{pred}）。",
+    "stars": "设计第 {attempt} 次通过，预测{pred}。",
     "predOk": "正确",
     "predOff": "有偏差",
     "takeaway": "本关收获：{s}",

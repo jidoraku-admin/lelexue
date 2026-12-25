@@ -24,6 +24,7 @@ List<RadicalQuestion> buildRadicalPickQuestions(
   Random? random,
   int? lesson,
   bool sound = true,
+  Map<String, ({String meaning, List<String> words})> clues = const {},
 }) {
   final rnd = random ?? Random();
   final pool = <({String id, String char, String radical})>[];
@@ -74,6 +75,7 @@ List<RadicalQuestion> buildRadicalPickQuestions(
         options: options,
         answer: answer,
         sound: py != null,
+        clue: _clueFor(c.char, clues[c.char]),
       ),
     );
   }
@@ -87,6 +89,7 @@ RadicalPickConfig buildRadicalPickConfig(
   Random? random,
   int? lesson,
   bool sound = true,
+  Map<String, ({String meaning, List<String> words})> clues = const {},
 }) {
   return RadicalPickConfig(
     questions: buildRadicalPickQuestions(
@@ -94,7 +97,19 @@ RadicalPickConfig buildRadicalPickConfig(
       random: random,
       lesson: lesson,
       sound: sound,
+      clues: clues,
     ),
     onAnswer: onAnswer,
   );
+}
+
+/// 答案字的提示：本课词语里把这个字挖空（不直接给出字），再带字义。没有数据返回 null。
+String? _clueFor(String char, ({String meaning, List<String> words})? c) {
+  if (c == null) return null;
+  final word = c.words.where((w) => w.contains(char) && w.length > 1);
+  final parts = <String>[
+    if (word.isNotEmpty) '「${word.first.replaceFirst(char, '（ ）')}」',
+    if (c.meaning.trim().isNotEmpty) '意思：${c.meaning.trim()}',
+  ];
+  return parts.isEmpty ? null : parts.join('，');
 }

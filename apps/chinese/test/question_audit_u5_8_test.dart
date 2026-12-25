@@ -77,4 +77,33 @@ void main() {
     expect(opts(8, 'sfw25_37').toSet(), {'目瞪口呆', '眼眶', '连续'});
     expect(opts(8, 'sfw25_36').toSet(), {'眼眶', '额头', '膝盖'});
   });
+
+  test('学页字卡读音与组词一致（2.4）', () {
+    Map<String, dynamic> card(int u, String ch) {
+      final d = jsonDecode(
+        File('assets/tongbian/g3a/chinese-learn-unit$u.json')
+            .readAsStringSync(),
+      );
+      Map<String, dynamic>? hit;
+      void walk(Object? o) {
+        if (o is Map<String, dynamic>) {
+          final v = o[ch];
+          if (v is Map<String, dynamic> && v.containsKey('pinyin')) hit = v;
+          o.values.forEach(walk);
+        } else if (o is List) {
+          o.forEach(walk);
+        }
+      }
+
+      walk(d);
+      return hit!;
+    }
+
+    expect(card(6, '壳')['pinyin'], 'ké');
+    expect(card(6, '角')['pinyin'], 'jué');
+    expect(card(6, '角')['words'], ['角色']);
+    expect(card(8, '大')['pinyin'], 'dài');
+    expect(card(8, '大')['words'], ['大夫']);
+    expect(card(5, '茸')['words'], ['毛茸茸']);
+  });
 }
