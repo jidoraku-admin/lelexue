@@ -12,6 +12,7 @@ import 'package:shared/widgets/widgets.dart'
         LxButton,
         LxCard,
         LxColors,
+        SettlementLearnedItem,
         SettlementPanel;
 
 import '../domain/word_tile_data.dart';
@@ -151,6 +152,14 @@ class _WordTilePageState extends State<WordTilePage> {
     );
   }
 
+  String _filled(WordTileItem it) {
+    var out = it.sentence;
+    for (final a in it.answers) {
+      out = out.replaceFirst(wordTileBlank, a);
+    }
+    return out;
+  }
+
   @override
   Widget build(BuildContext context) {
     final item = _s.current;
@@ -187,8 +196,23 @@ class _WordTilePageState extends State<WordTilePage> {
                 key: const ValueKey('wt-settlement'),
                 firstTryCorrect: _s.firstTryCorrect,
                 total: _s.total,
-                nextLabel: '下一组',
-                onNext: _lastGroup ? null : _next,
+                nextLabel: _lastGroup ? '下一步' : '下一组',
+                onNext: _lastGroup
+                    ? () => Navigator.of(context).maybePop()
+                    : _next,
+                learned: [
+                  for (final it in widget.items.sublist(
+                    _group * widget.groupSize,
+                    ((_group + 1) * widget.groupSize).clamp(
+                      0,
+                      widget.items.length,
+                    ),
+                  ))
+                    SettlementLearnedItem(
+                      title: _filled(it),
+                      explanation: '这句话要填：${it.answers.join('、')}。',
+                    ),
+                ],
                 onReplay: _lastGroup ? _again : null,
                 onBackToLesson: () => Navigator.of(context).maybePop(),
               ),
