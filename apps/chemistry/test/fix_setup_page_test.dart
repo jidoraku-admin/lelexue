@@ -86,7 +86,7 @@ void main() {
     expect(FixSetup.fromJson(fix([st(true), st(false)])).parts.single.start, 1);
   });
 
-  testWidgets('没改就开始：演示每个错处的后果，改完再开始看到成功，进结算页', (t) async {
+  testWidgets('没改就开始：演示每个错处的后果；改完开始进入倒液体，倒太快溢出，慢慢倒完成', (t) async {
     final e = _real();
     var finished = false;
     await _open(t, e, onFinished: (_) => finished = true);
@@ -96,6 +96,8 @@ void main() {
     for (final p in e.fix!.parts) {
       expect(find.textContaining(p.states[p.start].why), findsOneWidget);
     }
+    // 后果有出现过程：刚开始还没画满，过一会儿才完整。
+    await t.pump(const Duration(milliseconds: 2000));
     expect(find.byKey(const Key('fix-success')), findsNothing);
     expect(finished, isFalse);
     for (final p in e.fix!.parts) {
@@ -103,16 +105,45 @@ void main() {
       final right = p.states.indexWhere((s) => s.correct);
       await _tap(t, 'fix-opt-${p.id}-$right');
     }
-    // 改动后要重新开始；之前的后果提示消失。
     expect(find.byKey(const Key('fix-problems')), findsNothing);
     await _tap(t, 'fix-start');
-    expect(find.byKey(const Key('fix-success')), findsOneWidget);
+    // 进入倒液体环节，还没完成。
+    expect(find.byKey(const Key('fix-pour-btn')), findsOneWidget);
+    expect(finished, isFalse);
+    // 一直按着不放：液面很快超过滤纸边缘，溢出。
+    final g = await t.startGesture(
+      t.getCenter(find.byKey(const Key('fix-pour-btn'))),
+    );
+    for (var i = 0; i < 40; i++) {
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    await g.up();
+    await t.pump();
+    expect(find.byKey(const Key('fix-overflow')), findsOneWidget);
+    // 之后一小下一小下地倒，隔一会儿再倒，直到完成。
+    for (var i = 0; i < 40 && !finished; i++) {
+      await t.tap(find.byKey(const Key('fix-pour-btn')));
+      await t.pump(const Duration(milliseconds: 900));
+    }
     expect(finished, isTrue);
+    expect(find.byKey(const Key('fix-success')), findsOneWidget);
+    // 溢出过：完成说明用「有一部分浑」的那句，不说滤液是清的。
+    expect(find.text(e.fix!.pour!.partialNote!), findsOneWidget);
     await _tap(t, 'fix-finish');
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
   });
 
-  testWidgets('第一次就全改对：直接成功', (t) async {
+  testWidgets('星级说明和实际规则一致：写在页面上，总数含倒液体', (t) async {
+    final e = _real();
+    await _open(t, e);
+    final total = e.fix!.parts.length + 1;
+    final rule = t.widget<Text>(find.byKey(const Key('fix-star-rule'))).data!;
+    expect(rule, contains(fixStarRule(total)));
+    expect(rule, isNot(contains('不扣分')));
+    expect(fixStarRule(4), contains('全对 3 星'));
+  });
+
+  testWidgets('第一次就全改对：直接进入倒液体，没有错误提示', (t) async {
     final e = _real();
     await _open(t, e);
     for (final p in e.fix!.parts) {
@@ -120,7 +151,7 @@ void main() {
       await _tap(t, 'fix-opt-${p.id}-${p.states.indexWhere((s) => s.correct)}');
     }
     await _tap(t, 'fix-start');
-    expect(find.byKey(const Key('fix-success')), findsOneWidget);
     expect(find.byKey(const Key('fix-problems')), findsNothing);
+    expect(find.byKey(const Key('fix-pour-btn')), findsOneWidget);
   });
 }
