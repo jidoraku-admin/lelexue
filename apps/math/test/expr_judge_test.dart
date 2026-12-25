@@ -40,6 +40,30 @@ void main() {
     }
   });
 
+  test('MA-107：不选括号的题，每张牌文字 = 正确次序下该步的左右数', () {
+    var checked = 0;
+    for (final it in items.where((i) => !i.askParens)) {
+      for (final l in traceSteps(it, it.order)!) {
+        final sym = l.op == '-' ? '−' : l.op;
+        expect(
+          it.cardLabel(l.opIndex),
+          '${l.left} $sym ${l.right}',
+          reason: it.id,
+        );
+        checked++;
+      }
+    }
+    expect(checked, greaterThan(20));
+    expect(
+      items.firstWhere((i) => i.id.endsWith('e001')).cardLabel(0),
+      '8 + 6',
+    );
+    expect(
+      items.firstWhere((i) => i.id.endsWith('e006')).cardLabel(1),
+      '18 + 2',
+    );
+  });
+
   test('运算牌：括号圈住的一段在牌上写成整体', () {
     final it = byTokens('8+2×3');
     expect(it.cardLabel(1), '2 × 3');

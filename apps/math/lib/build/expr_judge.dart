@@ -91,6 +91,13 @@ class ExprItem {
 
     var left = tokens[2 * k];
     var right = tokens[2 * k + 2];
+    // MA-107：不让学生选括号的题，牌面写按正确次序执行到这一步时两边真正的数
+    // （8 + 2 × 3 里 + 牌写 8 + 6，6 × 3 + 2 里 + 牌写 18 + 2），与计算步骤一致。
+    if (!askParens && parens == null) {
+      final lines = traceSteps(this, order);
+      final line = lines?.where((l) => l.opIndex == k).firstOrNull;
+      if (line != null) return '${line.left} ${sym(k)} ${line.right}';
+    }
     final p = parens;
     if (p != null) {
       if (k == p.end) left = group(p);
