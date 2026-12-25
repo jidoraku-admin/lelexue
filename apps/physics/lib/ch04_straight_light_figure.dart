@@ -1,5 +1,6 @@
 // 第四章「光的直线传播」光路图（PH-IN-111）：光源、三块带孔挡板、光屏；
 // 光沿直线前进，遇到孔不在同一直线上的挡板就被挡住，只有三孔共线时屏上才出现光斑。
+import 'package:shared/widgets/lx_ui.dart' show LxTheme;
 import 'package:material_ui/material_ui.dart';
 
 import 'ch04_straight_light_observation.dart';
@@ -49,7 +50,7 @@ class _FigurePainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: s,
-        style: const TextStyle(color: Colors.white70, fontSize: 11),
+        style: TextStyle(fontFamily: LxTheme.fontFamily, color: Colors.white70, fontSize: 11),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
