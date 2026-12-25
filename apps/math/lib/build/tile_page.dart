@@ -284,6 +284,7 @@ class TilePracticeLoader extends StatelessWidget {
             items: parseTileItems(snap.data!),
             onMasteryDrafts: onMasteryDrafts,
           ),
+          title: '方块拼放',
         );
       },
     );

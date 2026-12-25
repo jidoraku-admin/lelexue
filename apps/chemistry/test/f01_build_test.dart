@@ -96,4 +96,54 @@ void main() {
     await tester.pump();
     expect(find.text('仅作教材实验示意，不在家操作'), findsOneWidget);
   });
+
+  testWidgets('C-IN-85：拖错出提示，全放对槽变绿并进结算页', (tester) async {
+    tester.view.physicalSize = const Size(900, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final q = _load()[0];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: BuildPage(
+          scoring: ChemistryScoring(userId: UserId('u')),
+          question: q,
+        ),
+      ),
+    );
+    await tester.pump();
+    if (q.safety.isNotEmpty) {
+      await tester.tap(find.text('我读完了'));
+      await tester.pump();
+    }
+    Future<void> put(String slot, String part) async {
+      await tester.tap(find.byKey(ValueKey('part-$part')));
+      await tester.pump();
+      await tester.tap(find.byKey(ValueKey('slot-$slot')));
+      await tester.pump();
+    }
+
+    // 先放错一个关键槽，检查后出提示。
+    await put('sl1', 'p1');
+    await put('sl2', 'p4');
+    await put('sl3', 'p5');
+    await put('sl4', 'p6');
+    await tester.tap(find.text('检查'));
+    await tester.pump();
+    expect(find.textContaining('还有槽位不对'), findsOneWidget);
+    expect(find.text('撤回'), findsOneWidget);
+    expect(find.text('清空'), findsOneWidget);
+    // 改正后全对：出「答对」与结算入口，点进统一结算页。
+    await tester.tap(find.text('清空'));
+    await tester.pump();
+    await put('sl1', 'p1');
+    await put('sl2', 'p3');
+    await put('sl3', 'p5');
+    await put('sl4', 'p6');
+    await tester.tap(find.text('检查'));
+    await tester.pump();
+    expect(find.textContaining('装配正确'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('build-to-settlement')));
+    await tester.pump();
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+  });
 }

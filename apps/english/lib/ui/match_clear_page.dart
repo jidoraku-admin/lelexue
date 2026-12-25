@@ -9,6 +9,7 @@ import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/match_clear_adapter.dart';
 import '../domain/match_clear_round.dart';
+import 'en_tile.dart';
 import 'english_settlement.dart';
 import 'lx_loading_view.dart';
 
@@ -215,8 +216,7 @@ class _MatchClearPageState extends State<MatchClearPage> {
                   textAlign: TextAlign.center,
                   maxLines: 1,
                   softWrap: false,
-                  style: const TextStyle(
-                    color: Color(0xFF1A1A1A),
+                  style: enTileStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),

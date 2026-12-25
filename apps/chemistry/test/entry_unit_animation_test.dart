@@ -37,5 +37,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('氧气的助燃性与制取'), findsWidgets);
     expect(find.textContaining('氧博士'), findsWidgets);
+    // C-IN-86：跳过/完成后进统一结算页。
+    await tester.tap(find.byKey(const Key('unit-anim-skip')));
+    await tester.pump();
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
   });
 }
