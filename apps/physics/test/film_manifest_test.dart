@@ -7,12 +7,47 @@ import 'package:lelexue_physics/learn/learn_explain.dart';
 import 'package:lelexue_physics/learn/learn_page.dart';
 import 'package:lelexue_physics/learn/learn_texts.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/story_film/story_film.dart';
 
 // PH-IN-89：成片清单（docs/data/physics-film-manifest.json）数据测试与待片兜底组件测试。
 const _raw = '''
 {"source":"测试","authored_by":"human","lessons":[
 {"lessonId":"a","screens":[{"type":"phenomenon","text":"现象一"}]}]}
 ''';
+
+class _FakeBackend implements StoryFilmBackend {
+  final _ls = <void Function()>[];
+  Uri? opened;
+  bool playing = false;
+  @override
+  Future<void> open(Uri uri) async => opened = uri;
+  @override
+  Future<void> play() async {
+    playing = true;
+    for (final l in List.of(_ls)) {
+      l();
+    }
+  }
+
+  @override
+  Future<void> pause() async => playing = false;
+  @override
+  Future<void> seekTo(Duration position) async {}
+  @override
+  Duration get position => Duration.zero;
+  @override
+  Duration get duration => const Duration(seconds: 40);
+  @override
+  bool get isPlaying => playing;
+  @override
+  bool get isFinished => false;
+  @override
+  void addListener(void Function() l) => _ls.add(l);
+  @override
+  void removeListener(void Function() l) => _ls.remove(l);
+  @override
+  Future<void> dispose() async {}
+}
 
 Map<String, dynamic> _manifest() => jsonDecode(
   File('../../docs/data/physics-film-manifest.json').readAsStringSync(),
@@ -115,6 +150,50 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byKey(const Key('learn-explain')), findsOneWidget);
       expect(find.byKey(const Key('explainTextFallback')), findsOneWidget);
+    });
+  }
+
+  // 已定稿课（用测试清单夹具，换版本只改清单）：学页出播放入口，点击才播。
+  for (final key in ['ch01-l1', 'ch02-l1', 'ch05-l1']) {
+    testWidgets('$key 已定稿显示播放入口，点击才播', (t) async {
+      t.view.physicalSize = const Size(390, 900);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      final url = 'https://cdn.test/${key}_v3.mp4';
+      final mf = jsonEncode({
+        'updated': '2026-12-25',
+        'lessons': [
+          {
+            'lessonId': key,
+            'explain': {
+              'status': '已定稿',
+              'workId': 'w',
+              'version': 3,
+              'file': url,
+              'subtitleFile': '${key}_v3.vtt',
+            },
+          },
+        ],
+      });
+      final b = _FakeBackend();
+      await t.pumpWidget(
+        MaterialApp(
+          home: LearnLessonPage(
+            title: 't',
+            lesson: parseLearnChapter(_raw).first,
+            texts: texts,
+            explain: applyFilmManifest(scripts, mf)[key],
+            explainBackendFactory: () => b,
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('explainTextFallback')), findsNothing);
+      expect(b.opened.toString(), url);
+      expect(b.playing, isFalse);
+      await t.tap(find.text('播放'));
+      await t.pump();
+      expect(b.playing, isTrue);
     });
   }
 }
