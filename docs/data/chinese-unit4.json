@@ -258,51 +258,110 @@
   },
   "stepB_cardplay": {
     "start": {
-      "id": "c-start-yan",
-      "char": "咽",
-      "radical": "口",
-      "lesson": 12
+      "id": "c-u4-666e",
+      "char": "普",
+      "pinyin": "pǔ",
+      "radical": "生字",
+      "lesson": 11
     },
     "hand": [
       {
-        "id": "c-ge",
-        "char": "嚼",
-        "radical": "口",
-        "lesson": 12
-      },
-      {
-        "id": "c-yao",
-        "char": "咬",
-        "radical": "口",
-        "lesson": 12
-      },
-      {
-        "id": "c-jue",
-        "char": "掘",
-        "pinyin": "jué",
-        "radical": "扌",
+        "id": "c-u4-77e9",
+        "char": "矩",
+        "pinyin": "jǔ",
+        "radical": "生字",
         "lesson": 11
       },
       {
-        "id": "c-you",
+        "id": "c-u4-4e2b",
+        "char": "丫",
+        "pinyin": "yā",
+        "radical": "生字",
+        "lesson": 11
+      },
+      {
+        "id": "c-u4-5bab",
+        "char": "宫",
+        "pinyin": "gōng",
+        "radical": "生字",
+        "lesson": 11
+      },
+      {
+        "id": "c-u4-54bd",
+        "char": "咽",
+        "pinyin": "yàn",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "c-u4-56bc",
+        "char": "嚼",
+        "pinyin": "jiáo",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "c-u4-54ac",
+        "char": "咬",
+        "pinyin": "yǎo",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "c-u4-541e",
+        "char": "吞",
+        "pinyin": "tūn",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "c-u4-53fc",
+        "char": "叼",
+        "pinyin": "diāo",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "c-u4-5543",
+        "char": "啃",
+        "pinyin": "kěn",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "c-u4-542b",
+        "char": "含",
+        "pinyin": "hán",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "c-u4-5ba3",
+        "char": "宣",
+        "pinyin": "xuān",
+        "radical": "生字",
+        "lesson": 13
+      },
+      {
+        "id": "c-u4-6050",
+        "char": "恐",
+        "pinyin": "kǒng",
+        "radical": "生字",
+        "lesson": 13
+      },
+      {
+        "id": "c-u4-8bf1",
         "char": "诱",
         "pinyin": "yòu",
-        "radical": "讠",
+        "radical": "生字",
         "lesson": 13
       },
       {
-        "id": "c-zha",
-        "char": "渣",
-        "pinyin": "zhā",
-        "radical": "氵",
+        "id": "c-u4-6bc5",
+        "char": "毅",
+        "pinyin": "yì",
+        "radical": "生字",
         "lesson": 13
-      },
-      {
-        "id": "c-shou",
-        "char": "瘦",
-        "pinyin": "shòu",
-        "radical": "疒",
-        "lesson": 11
       }
     ]
   },
@@ -357,7 +416,7 @@
     "lessonGroups": [
       {
         "lesson": 11,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 11 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g11-t-0",
@@ -413,7 +472,7 @@
       },
       {
         "lesson": 13,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 13 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g13-t-0",
@@ -1954,7 +2013,7 @@
       {
         "id": "tr14",
         "lesson": 11,
-        "sentence": "看到小猫受伤了，大家都很同___它。",
+        "sentence": "看到小猫受伤了，大家都觉得它很可___。",
         "options": [
           "邻",
           "怜",

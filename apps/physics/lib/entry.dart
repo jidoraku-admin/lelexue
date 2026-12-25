@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'pitch_studio/pitch_studio_page.dart';
 import 'learn/learn_sim_registry.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
@@ -14,13 +15,15 @@ import 'package:shared/explain/explain.dart';
 
 import 'learn/learn_explain.dart';
 import 'physics_toast.dart';
-import 'ch01_boss_page.dart';
+import 'boss/basket_boss.dart';
+import 'story/story_chain.dart' show echoAnimationKey, echoServiceFor, frostAnimationKey, frostServiceFor;
+import 'concept_ops/color_bench_page.dart';
+import 'concept_ops/lens_bench_page.dart';
+import 'concept_ops/thermo_bench_page.dart';
 import 'ch01_lab_puzzle.dart';
 import 'ch01_observation.dart';
 import 'ch01_observation_page.dart';
-import 'ch03_temperature_page.dart';
 import 'ch03_boiling_observation_page.dart';
-import 'ch03_boss_page.dart';
 import 'ch03_melting_series_page.dart';
 import 'ch03_sublimation_page.dart';
 import 'ch03_sublimation_questions.dart';
@@ -34,16 +37,6 @@ import 'ch05_lens_image_observation_page.dart';
 import 'ch06_density_observation_page.dart';
 import 'ch04_refraction_series_page.dart';
 import 'ch04_straight_light_series_page.dart';
-import 'ch02_boss_page.dart';
-import 'ch04_boss_page.dart';
-import 'ch05_boss_page.dart';
-import 'ch06_boss_page.dart';
-import 'ch05_lens_concept_page.dart';
-import 'data/ch02_boss_questions.dart';
-import 'data/ch03_boss_questions.dart';
-import 'data/ch04_boss_questions.dart';
-import 'data/ch05_boss_questions.dart';
-import 'data/ch06_boss_questions.dart';
 import 'ch02_pitch_observation_page.dart';
 import 'ch05_workshop_telescope.dart';
 import 'ch05_workshop_telescope_page.dart';
@@ -696,8 +689,27 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               : i,
         ),
     ],
-    for (final i in items.where((i) => i.lesson == 0)) _button(i),
+    // 章末：复习属于「练」，单列一个「章末练习」小标题；Boss 是闯关，放在它后面。
+    for (final i in items.where((i) => i.lesson == 0 && _isReview(i))) ...[
+      Padding(
+        padding: const EdgeInsets.only(top: 16),
+        child: Text(
+          _h('reviewSection'),
+          key: Key('review-section-$ch'),
+          style: const TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w800,
+            color: LxColors.text,
+          ),
+        ),
+      ),
+      _button(i),
+    ],
+    for (final i in items.where((i) => i.lesson == 0 && !_isReview(i)))
+      _button(i),
   ];
+
+  bool _isReview(_Item i) => '${i.key}'.contains('entry-review-');
 
   // 课站点「学、练、闯」三盏灯（PH-IN-18）：学＝学习关已通过；
   // 练＝已通过至少一个练习步骤；闯＝本章 Boss 已通过。不计时、不扣血、不排名。
@@ -962,10 +974,6 @@ class _TelescopeLoader extends StatelessWidget {
 
 Widget _buildReflection(ReflectionData d) =>
     Ch04ReflectionObservationPage(data: d);
-ChoiceLevel _parseChoiceLevel(String s) =>
-    const ChoiceLevelLoader().parseLevel(s);
-Widget _buildTemperature(ChoiceLevel l) => Ch03TemperaturePage(level: l);
-Widget _buildLensConcept(ChoiceLevel l) => Ch05LensConceptPage(level: l);
 Widget _buildSublimation(SublimationLevel l) => Ch03SublimationPage(level: l);
 Widget _buildLens(LensData d) => Ch05LensImageObservationPage(data: d);
 
@@ -1073,6 +1081,8 @@ final Map<String, Widget Function()> _pageRegistry = {
     (c, f) => SpeedTrackPage(check: c, onCheckPassed: f),
   ),
   't1_frame_window': () => const FrameWindowPage(),
+  // PH-IN-108：第二章第 3 课调音台改成「先自己调，再听着判断」，不再与第 2 课练重复。
+  't1_pitch_studio': () => const PitchStudioLoader(),
   't1_pitch_console': () => _CheckedGame(
     'pitch_console',
     (c, f) => PitchConsolePage(check: c, onCheckPassed: f),
@@ -1145,11 +1155,8 @@ final Map<String, Widget Function()> _pageRegistry = {
   'ch01_observation': () => const _Ch01ObservationLoader(),
   'ch02_pitch_observation': () => const Ch02PitchObservationPage(),
   'ch02_workshop_soundproof': () => const Ch02WorkshopSoundproofPage(),
-  'ch03_temperature': () => _AssetLoader<ChoiceLevel>(
-    asset: physicsData('ch03-temperature-concept.json'),
-    parse: _parseChoiceLevel,
-    pageOf: _buildTemperature,
-  ),
+  // PH-IN-110：概念关温度计、透镜改成操作式（拖滑块看液柱、把透镜放进光路看光线）。
+  'ch03_temperature': () => const ThermoBenchLoader(),
   'ch03_melting_series': () => const Ch03MeltingSeriesPage(),
   'ch03_boiling_observation': () => const Ch03BoilingObservationPage(),
   'ch03_sublimation': () => _AssetLoader<SublimationLevel>(
@@ -1167,10 +1174,13 @@ final Map<String, Widget Function()> _pageRegistry = {
   'ch04_mirror_image_series': () => const Ch04MirrorImageSeriesPage(),
   'ch04_refraction_series': () => const Ch04RefractionSeriesPage(),
   'ch04_mirror_aim': () => const Ch04MirrorAimPage(),
-  'ch05_lens_concept': () => _AssetLoader<ChoiceLevel>(
-    asset: physicsData('ch05-lens-concept.json'),
-    parse: _parseChoiceLevel,
-    pageOf: _buildLensConcept,
+  'ch05_lens_concept': () => const LensBenchLoader(),
+  // PH-IN-111：第四章第 5 课换成色散与色光调色台，第六章第 2 课换成密度归类练习，去掉重复入口。
+  'ch04_color_bench': () => const ColorBenchLoader(),
+  'ch06_density_basket': () => const BasketBossLoader(
+    assetName: 'basketpractice-ch06-density.json',
+    chapter: 6,
+    practice: true,
   ),
   'ch05_lens_image_observation': () => _AssetLoader<LensData>(
     asset: physicsData('ch05-observation-lens-image.json'),
@@ -1182,54 +1192,60 @@ final Map<String, Widget Function()> _pageRegistry = {
 };
 
 /// 章 Boss 页面注册表：目录 `boss.page` 编码 → 页面。
+// 章 Boss 前的可选故事（沿用旧 Boss 页的做法：回声山谷第 4 段、雾凇工坊全部、宝石称重第 4 段）。
+final BossStory _echoBossStory = (
+  load: loadEchoStory,
+  pick: (all) => [all[3]],
+  service: echoServiceFor,
+  animationKey: echoAnimationKey,
+);
+final BossStory _frostBossStory = (
+  load: loadFrostStory,
+  pick: (all) => all,
+  service: frostServiceFor,
+  animationKey: frostAnimationKey,
+);
+final BossStory _gemBossStory = (
+  load: loadGemStory,
+  pick: (all) => [all[3]],
+  service: echoServiceFor,
+  animationKey: echoAnimationKey,
+);
+
 Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
-  'ch01_boss' => Ch01Loader(
-    builder: (_, q) => Ch01BossPage(
-      questions: q.boss,
-      reserve: q.bossReserve,
-      texts: q.bossTexts,
-      onPassed: onPassed,
-    ),
+  // PH-IN-110：各章 Boss 改为「归类闯关」（拖卡片进筐），只换章数据。
+  'ch01_boss' => BasketBossLoader(
+    assetName: 'bossbasket-ch01.json',
+    chapter: 1,
+    onPassed: onPassed,
   ),
-  'ch02_boss' => Ch02BossLoader(
-    builder: (_, q) => Ch02BossPage(
-      questions: q.formal,
-      reserve: q.reserve,
-      texts: q.texts,
-      onPassed: onPassed,
-    ),
+  'ch02_boss' => BasketBossLoader(
+    assetName: 'bossbasket-ch02.json',
+    chapter: 2,
+    story: _echoBossStory,
+    onPassed: onPassed,
   ),
-  'ch03_boss' => Ch03BossLoader(
-    builder: (_, q) => Ch03BossPage(
-      questions: q.formal,
-      reserve: q.reserve,
-      texts: q.texts,
-      onPassed: onPassed,
-    ),
+  'ch03_boss' => BasketBossLoader(
+    assetName: 'bossbasket-ch03.json',
+    chapter: 3,
+    story: _frostBossStory,
+    onPassed: onPassed,
   ),
-  'ch04_boss' => Ch04BossLoader(
-    builder: (_, q) => Ch04BossPage(
-      questions: q.formal,
-      reserve: q.reserve,
-      texts: q.texts!,
-      onPassed: onPassed,
-    ),
+  'ch04_boss' => BasketBossLoader(
+    assetName: 'bossbasket-ch04.json',
+    chapter: 4,
+    onPassed: onPassed,
   ),
-  'ch05_boss' => Ch05BossLoader(
-    builder: (_, q) => Ch05BossPage(
-      questions: q.formal,
-      reserve: q.reserve,
-      texts: q.texts,
-      onPassed: onPassed,
-    ),
+  'ch05_boss' => BasketBossLoader(
+    assetName: 'bossbasket-ch05.json',
+    chapter: 5,
+    onPassed: onPassed,
   ),
-  'ch06_boss' => Ch06BossLoader(
-    builder: (_, q) => Ch06BossPage(
-      questions: q.formal,
-      reserve: q.reserve,
-      texts: q.texts!,
-      onPassed: onPassed,
-    ),
+  'ch06_boss' => BasketBossLoader(
+    assetName: 'bossbasket-ch06.json',
+    chapter: 6,
+    story: _gemBossStory,
+    onPassed: onPassed,
   ),
   _ => Builder(
     builder: (context) => LessonScaffold(

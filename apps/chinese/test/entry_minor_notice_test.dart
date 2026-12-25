@@ -11,7 +11,11 @@ import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
 
 // CH-60-d：未成年人模式从入口（buildSubjectEntry）可达，读 minor-state 后显示或隐藏提示。
-Future<void> pumpEntry(WidgetTester tester, MinorStateTransport? t) async {
+Future<void> pumpEntry(
+  WidgetTester tester,
+  MinorStateTransport? t, {
+  ProgressStorage? storage,
+}) async {
   await tester.binding.setSurfaceSize(const Size(900, 2400));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
@@ -23,11 +27,17 @@ Future<void> pumpEntry(WidgetTester tester, MinorStateTransport? t) async {
         onExit: () {},
         loader: () => loadUnitData(1),
         minorStateTransport: t,
-        storage: InMemoryProgressStorage(),
+        storage: storage ?? InMemoryProgressStorage(),
       ),
     ),
   );
-  for (var i = 0; i < 20; i++) {
+  for (
+    var i = 0;
+    i < 80 &&
+        (i < 20 ||
+            find.byKey(const ValueKey('unit-progress')).evaluate().isEmpty);
+    i++
+  ) {
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 20)),
     );

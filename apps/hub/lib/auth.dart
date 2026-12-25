@@ -50,6 +50,7 @@ class AuthException implements Exception {
     'invalid_credentials' => '登录名或口令不对',
     'locked' => '失败次数太多，请 15 分钟后再试',
     'bad_request' => '请填写登录名和口令',
+    'consent_withdrawn' => '已撤回同意，进度只保存在本机，不会上传',
     _ => '网络不通，请稍后再试',
   };
 

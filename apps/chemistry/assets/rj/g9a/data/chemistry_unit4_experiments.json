@@ -64,6 +64,8 @@
   "spotErrors": [
     {
       "id": "U4-X4-1-a",
+      "title": "过滤装置",
+      "figure": "images/spot/u4_filter.svg",
       "safety": "玻璃仪器轻拿轻放，不用手直接碰碎玻璃。",
       "hotspots": [
         {

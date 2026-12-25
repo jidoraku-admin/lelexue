@@ -53,7 +53,6 @@ import 'domain/minor_mode.dart';
 import 'domain/radical_pick_adapter.dart';
 import 'domain/review_book.dart';
 import 'domain/textbook_toc.dart';
-import 'domain/sentence_fill_adapter.dart';
 import 'domain/textbook_point_adapter.dart';
 import 'data/textbook_point_items.dart';
 import 'data/spot_items.dart';
@@ -81,13 +80,13 @@ import 'ui/unit_story_film_page.dart';
 import 'package:shared/story_film/story_film_all.dart'
     show StoryFilmBackendFactory, StoryFilmCard, VideoPlayerStoryFilmBackend;
 
-import 'ui/word_chain_page.dart';
 import 'ui/pair_eliminate_page.dart';
 import 'ui/crossword_page.dart';
 import 'ui/fragment_word_page.dart';
 import 'ui/word_road_page.dart';
 import 'ui/word_tile_page.dart';
 import 'domain/word_tile_adapter.dart';
+import 'domain/word_tile_data.dart' show WordTileItem;
 
 /// 读取逐题知识点映射（CH-60-c）；读不到时退回空映射（作答走兜底编号）。
 Future<ChineseKnowledgeMap> loadChineseKnowledgeMap({
@@ -309,6 +308,18 @@ class _ChineseEntryState extends State<ChineseEntry> {
 
   /// 未成年人模式提示是否已被关闭（一次性提示，CH-64-b）。
   bool _noticeDismissed = false;
+
+  ProgressKey get _noticeKey => ProgressKey(
+    subject: SubjectCode.chinese,
+    userId: widget.userId,
+    scope: 'minor-notice-dismissed',
+  );
+
+  void _dismissNotice() {
+    setState(() => _noticeDismissed = true);
+    final st = widget.storage;
+    if (st != null) st.write(_noticeKey, '1').catchError((_) {});
+  }
 
   /// 课本目录（异步读入，读入前页面显示加载中）。
   TextbookToc? _toc;
@@ -534,6 +545,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
     _loadRounds(_unit);
     final storage = widget.storage;
     if (storage == null) return;
+    // CH-162：「知道了」按设备持久化，之后不再占首屏。
+    storage.read(_noticeKey).then((v) {
+      if (v == '1' && mounted) setState(() => _noticeDismissed = true);
+    }, onError: (_) {});
     final pr = ChineseProgressRepository(
       storage,
       userId: widget.userId,
@@ -724,7 +739,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ];
   }
 
-  Widget _storyButton(BuildContext context, int chapter) {
+  Widget _storyButton(
+    BuildContext context,
+    int chapter, {
+    List<WordTileItem> tiles = const [],
+  }) {
     return _entryCard(
       key: ValueKey('story-ch$chapter'),
       title: _toc!.storyLabel(chapter),
@@ -739,6 +758,14 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 title: _toc!.storyLabel(chapter),
                 edition: widget.edition,
                 volume: widget.volume,
+                // 读完故事接一局词卡拖拼：用本课的词把句子补完整。
+                then: tiles.length < 2
+                    ? null
+                    : () => WordTilePage(
+                        title: '故事里的词 · 词卡拖拼',
+                        items: tiles,
+                        onAnswer: _reporter(_unit, 'sentence'),
+                      ),
               );
             }
             return LessonScaffold(
@@ -918,7 +945,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
               label: '看动画',
               expand: false,
               // 首次进入不强制播放，学生主动点「看动画」（脚本：交互与接入约束）。
-              onPressed: () => _push(ConceptAnimationPage(animation: anim)),
+              onPressed: () => _push(
+                ConceptAnimationPage(
+                  animation: anim,
+                  // 动画最后一屏的「去试试」直接进入本步练习。
+                  onTryIt: lesson == null || onPressed == null
+                      ? onPressed
+                      : _gated(lesson, onPressed),
+                ),
+              ),
             ),
         ],
       ),
@@ -1091,6 +1126,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 _push(
                   MatchPage(
                     config: cfg,
+                    kind: isWordLinkGroup(g)
+                        ? MatchKind.word
+                        : MatchKind.pinyin,
                     onExit: () => Navigator.of(context).maybePop(),
                   ),
                 );
@@ -1175,6 +1213,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 _push(
                   MatchPage(
                     config: cfg,
+                    kind: isWordLinkGroup(g)
+                        ? MatchKind.word
+                        : MatchKind.pinyin,
                     onExit: () => Navigator.of(context).maybePop(),
                   ),
                 );
@@ -1364,6 +1405,17 @@ class _ChineseEntryState extends State<ChineseEntry> {
           ),
         ),
       ...games,
+      // 文字找茬、字音连线是动手玩的游戏，和上面的玩法放在一起。
+      ..._lessonSpotAndLinkEntries(),
+      // 读题做题的几类（课后题要点、语文园地、教材点专练、单元阅读、单元听写）不算游戏，单独成栏。
+      const Padding(
+        padding: EdgeInsets.only(bottom: 8),
+        child: Text(
+          '练一练：读题做题',
+          key: ValueKey('practice-quiz-title'),
+          style: TextStyle(color: LxColors.text, fontWeight: FontWeight.w800),
+        ),
+      ),
       // CH-131：课后题要点（读一读+练一练）并入「练」的动手部分，不再排在选择题之后。
       ..._afterClassEntry(lesson),
       // CH-131：语文园地字卡（读一读，练一练）也从课内「练」点得到，不只在单元页。
@@ -1412,13 +1464,13 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'wordchain',
-        '词语接龙（第一步 字义与词义）',
+        '词牌搭路：用本课词语搭一搭（第一步 字义与词义）',
         lessonRounds.isEmpty
             ? null
             : () => _pushPractice(
                 lesson,
-                WordChainPage(
-                  rounds: lessonRounds,
+                WordRoadPage(
+                  rounds: roadRoundsForPlay(lessonRounds, _rounds),
                   onAnswer: _reporter(unit, 'wordchain'),
                   onComplete: () => done('wordchain'),
                 ),
@@ -1428,16 +1480,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'sentence',
-        '选词填空（第二步 句中运用）',
-        d.sentenceFills.isEmpty
+        '词卡拖拼：把词放进句子（第二步 句中运用）',
+        wordTileFromUnitRecords(d.sentenceFills).isEmpty
             ? null
             : () => _pushPractice(
                 lesson,
-                SentenceFillPage(
-                  config: buildSentenceFillConfig(
-                    d,
-                    _reporter(unit, 'sentence'),
-                  ),
+                WordTilePage(
+                  items: wordTileFromUnitRecords(d.sentenceFills).take(12).toList(),
+                  groupSize: 6,
+                  onAnswer: _reporter(unit, 'sentence'),
                   onComplete: () => done('sentence'),
                 ),
               ),
@@ -1462,22 +1513,22 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'transfer',
-        '选词迁移（第三步 举一反三）',
-        d.transferFills.isEmpty
+        '词卡拖拼：换个句子再用一用（第三步 举一反三）',
+        wordTileFromUnitRecords(d.transferFills).isEmpty
             ? null
             : () => _pushPractice(
                 lesson,
-                SentenceFillPage(
-                  title: '举一反三 · 选词',
-                  config: buildTransferConfig(d, _reporter(unit, 'transfer')),
+                WordTilePage(
+                  title: '举一反三 · 词卡拖拼',
+                  items: wordTileFromUnitRecords(d.transferFills).take(12).toList(),
+                  groupSize: 6,
+                  onAnswer: _reporter(unit, 'transfer'),
                   onComplete: () => done('transfer'),
                 ),
               ),
         lesson: lesson,
         stars: stars('transfer'),
       ),
-      // CH-137：文字找茬、字音连线也从课内「练」点得到。
-      ..._lessonSpotAndLinkEntries(),
     ];
   }
 
@@ -1679,8 +1730,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                                   key: const ValueKey('minor-notice-dismiss'),
                                   label: '知道了',
                                   expand: false,
-                                  onPressed: () =>
-                                      setState(() => _noticeDismissed = true),
+                                  onPressed: _dismissNotice,
                                 ),
                               ],
                             ),
@@ -1718,6 +1768,17 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         ),
                       if (_lesson == null) ...[
                         _lessonList(data),
+                        const Padding(
+                          padding: EdgeInsets.only(bottom: 8),
+                          child: Text(
+                            '练一练：读题做题',
+                            key: ValueKey('unit-quiz-title'),
+                            style: TextStyle(
+                              color: LxColors.text,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
                         ..._unitDictationEntry(),
                         ..._textbookPointEntries(),
                         ..._gardenEntry(),
@@ -1746,12 +1807,31 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         ),
                         const SizedBox(height: 12),
                         for (final c in _storiesOfLesson(unit, _lesson!))
-                          _storyButton(context, c),
+                          _storyButton(
+                            context,
+                            c,
+                            tiles: wordTileFromUnitRecords(
+                              data.forLesson(_lesson!).sentenceFills,
+                            ).take(6).toList(),
+                          ),
                         ..._learnEntries(_lesson!),
                         ..._lessonSteps(data, _lesson!),
                         ..._dictationEntry(_lesson!),
                         ..._workshopEntry(data, _lesson!),
                       ],
+                      if (_noticeDismissed &&
+                          MinorModeScope.of(context).noticeText != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 16),
+                          child: Text(
+                            MinorModeScope.of(context).noticeText!,
+                            key: const ValueKey('minor-notice-line'),
+                            style: const TextStyle(
+                              color: LxColors.text,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 ),

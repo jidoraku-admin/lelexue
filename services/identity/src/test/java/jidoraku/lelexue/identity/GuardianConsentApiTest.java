@@ -70,6 +70,27 @@ class GuardianConsentApiTest {
     }
 
     @Test
+    void recordsCarryTextVersionDefaultingToV0() throws Exception {
+        mvc.perform(post(BASE).with(svc()).contentType(MediaType.APPLICATION_JSON)
+                .content(body("personal-info", true, PASSWORD))).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.textVersion").value("v0"));
+        mvc.perform(post(BASE).with(svc()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"purpose\":\"personal-info\",\"granted\":false,\"password\":\"" + PASSWORD
+                        + "\",\"textVersion\":\"v0.2\"}")).andExpect(status().isCreated());
+        mvc.perform(get(BASE).with(svc()))
+                .andExpect(jsonPath("$.records[0].textVersion").value("v0.2"))
+                .andExpect(jsonPath("$.records[1].textVersion").value("v0"));
+    }
+
+    @Test
+    void malformedTextVersionIs400() throws Exception {
+        mvc.perform(post(BASE).with(svc()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"purpose\":\"push\",\"granted\":true,\"password\":\"" + PASSWORD
+                        + "\",\"textVersion\":\"<script>\"}")).andExpect(status().isBadRequest());
+        mvc.perform(get(BASE).with(svc())).andExpect(jsonPath("$.records.length()").value(0));
+    }
+
+    @Test
     void wrongPasswordIs401AndRecordsNothing() throws Exception {
         mvc.perform(post(BASE).with(svc()).contentType(MediaType.APPLICATION_JSON)
                 .content(body("push", true, "wrong-password-9")))

@@ -4,7 +4,7 @@
 String displayName(String raw, {int? level}) {
   var s = raw.trim();
   s = s.replaceFirstMapped(RegExp(r'^E\d+\s+'), (_) => '实验 ');
-  s = s.replaceFirst(RegExp(r'^[UX]\d+(-\d+)?\s+'), '');
+  s = s.replaceFirst(RegExp(r'^[UXS]\d+(-\d+)?\s+'), '');
   s = s.replaceAll(RegExp(r'\s+[UXE]\d+(-\d+)?(?=\s|$)'), '');
   s = s.replaceAllMapped(RegExp(r'（(\d)★）'), (m) => ' ${m[1]}★');
   if (level != null && !s.contains('★')) s = '$s $level★';
