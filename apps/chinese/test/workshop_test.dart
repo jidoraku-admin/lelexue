@@ -84,6 +84,8 @@ void main() {
     expect(find.byKey(const ValueKey('workshop-principle')), findsOneWidget);
     expect(find.textContaining('你刚才用到的道理'), findsOneWidget);
     expect(done, 1);
+    // CH-139：通关页含共通统一结算页。
+    expect(find.byKey(const ValueKey('workshop-settlement')), findsOneWidget);
   });
 
   test('错题回收只留答错过的题，无错题为空', () {
