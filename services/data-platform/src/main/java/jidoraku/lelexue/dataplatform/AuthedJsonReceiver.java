@@ -16,9 +16,16 @@ abstract class AuthedJsonReceiver {
     static final int MAX_BODY_BYTES = 16384;
 
     private final SessionVerifier sessions;
+    private ConsentGate consent = ConsentGate.ALLOW_ALL;
 
     AuthedJsonReceiver(SessionVerifier sessions) {
         this.sessions = sessions;
+    }
+
+    /** 装配撤回同意检查（D-34）；未装配时不检查。 */
+    public final AuthedJsonReceiver withConsent(ConsentGate gate) {
+        this.consent = gate;
+        return this;
     }
 
     /** 解析并写入；格式错误抛 IllegalArgumentException，写入失败抛其他运行时异常。 */
@@ -43,6 +50,7 @@ abstract class AuthedJsonReceiver {
         }
         if (!owner.equals(claimed)) return ReceiveResult.FORBIDDEN;
         try {
+            if (consent.isPersonalInfoWithdrawn(owner)) return ReceiveResult.CONSENT_WITHDRAWN;
             return store(owner, n);
         } catch (IllegalArgumentException bad) {
             return ReceiveResult.REJECTED;
