@@ -5,6 +5,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/recipe_data.dart';
 import '../../learn/challenge_progress.dart';
+import '../chem_settlement.dart';
 import '../report_entry.dart';
 
 /// 「实验配方」闯关页（C-IN-15）：按正确步骤完成虚拟实验。
@@ -35,6 +36,7 @@ class _RecipePageState extends State<RecipePage> {
   String? _message;
   String? _lastWhy;
   bool _done = false;
+  final Set<String> _missed = {};
   bool _downgraded = false;
 
   late final List<RecipeStep> _steps = [
@@ -83,6 +85,7 @@ class _RecipePageState extends State<RecipePage> {
     await widget.progress.addWrong(widget.recipe.lessonShortId, s.id);
     if (!mounted) return;
     setState(() {
+      _missed.add(s.id);
       _streakWrong++;
       _message = s.nudge;
       if (_tier == RecipeTier.advanced && _streakWrong >= 2) {
@@ -222,34 +225,13 @@ class _RecipePageState extends State<RecipePage> {
 
   Widget _buildDone(Recipe r) {
     final points = _recycle ? [for (final s in _steps) s.why] : r.takeaway;
-    return ListView(
-      children: [
-        const Center(child: Mascot(MascotPose.happy, size: 120)),
-        Text(
-          _recycle ? '这些步骤都回收好了' : '实验完成！',
-          key: const Key('recipe-done'),
-          style: const TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: LxColors.text,
-          ),
-        ),
-        const SizedBox(height: 12),
-        const Text(
-          '你刚才用到的道理：',
-          key: Key('recipe-takeaway-title'),
-          style: TextStyle(color: LxColors.text),
-        ),
-        for (final p in points)
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text('· $p', style: const TextStyle(color: LxColors.text)),
-          ),
-        const SizedBox(height: 16),
-        LxButton.primary(
-          key: const Key('recipe-back'),
-          label: '返回',
-          onPressed: () => Navigator.of(context).maybePop(),
+    return ChemSettlement(
+      firstTryCorrect: _steps.where((s) => !_missed.contains(s.id)).length,
+      total: _steps.length,
+      learned: [
+        SettlementLearnedItem(
+          title: _recycle ? '这些步骤的道理' : '你刚才用到的道理',
+          explanation: points.join('\n'),
         ),
       ],
     );
