@@ -3,6 +3,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../content/lab_bench_model.dart';
 import '../../scoring/chemistry_scoring.dart';
+import '../chem_settlement.dart';
 import '../report_entry.dart';
 
 /// C-R2 实验台：先在仪器架取一件仪器，再选一个操作，台面出现对应状态。
@@ -97,6 +98,22 @@ class _LabBenchPageState extends State<LabBenchPage> {
       );
     }
     final step = _m.finished ? _m.total : _m.current + 1;
+    if (_m.finished) {
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: q.title,
+        report: ChemReportButton(targetId: q.title),
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: ChemSettlement(
+          firstTryCorrect: _slipped ? 0 : 1,
+          total: 1,
+          learned: [
+            SettlementLearnedItem(title: '这一组实验台', explanation: q.explain),
+          ],
+        ),
+      );
+    }
     return LessonScaffold(
       subject: 'chemistry',
       title: q.title,
@@ -203,12 +220,6 @@ class _LabBenchPageState extends State<LabBenchPage> {
                   style: const TextStyle(color: LxColors.text),
                 ),
               ),
-            if (_m.finished) ...[
-              const SizedBox(height: 12),
-              FeedbackSheet.correct(message: '这一组做完了。${q.explain}'),
-              const SizedBox(height: 8),
-              const RestHintBar(message: '这一组完成了，休息一下再继续吧，进度已保存。'),
-            ],
             const SizedBox(height: 12),
             const Text(
               '仅作教材实验示意，不在家操作',

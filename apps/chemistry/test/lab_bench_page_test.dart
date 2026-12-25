@@ -6,6 +6,7 @@ import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/slices/lab_bench/lab_bench_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/widgets/widgets.dart';
 
 LabBenchQuestion _q() => parseLabBenchQuestions(
   File('assets/rj/g9a/data/chemistry_lab_bench.json').readAsStringSync(),
@@ -65,7 +66,7 @@ void main() {
     expect(find.byKey(const Key('lab-log-0')), findsNothing);
   });
 
-  testWidgets('一组做完出正向反馈与休息提示', (tester) async {
+  testWidgets('一组做完走到统一结算页：乐乐、星级、下一步、学到了什么', (tester) async {
     final q = _q();
     await tester.pumpWidget(_app(ChemistryScoring(userId: UserId('u')), q));
     await tester.tap(find.text('我读完了'));
@@ -73,7 +74,13 @@ void main() {
     for (final s in q.steps) {
       await _do(tester, s.apparatus, s.action);
     }
-    expect(find.textContaining('休息一下'), findsOneWidget);
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.text('下一步'), findsWidgets);
+    await tester.tap(find.text('这一局学到了什么'));
+    await tester.pump();
+    await tester.tap(find.text('这一组实验台'));
+    await tester.pump();
     expect(find.textContaining(q.explain), findsOneWidget);
   });
 
@@ -83,7 +90,7 @@ void main() {
     for (final s in q.steps) {
       await _do(tester, s.apparatus, s.action);
     }
-    expect(find.textContaining('休息一下'), findsOneWidget);
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
   });
 
   testWidgets('台面有示意图，做对一步后图随状态重绘', (tester) async {
