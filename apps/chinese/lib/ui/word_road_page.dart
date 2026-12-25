@@ -2,6 +2,8 @@
 // 接不上弹回（不扣分、无倒计时）；铺到终点小芽过桥。规则与会话沿用 WordChainSession。
 // 连错 2 次高亮可接的牌；完成说「你接对了 N 条路」。
 
+import 'dart:math' show Random;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart'
@@ -47,13 +49,20 @@ List<WordChainRound> roadRoundsForPlay(
   List<WordChainRound> lesson,
   List<WordChainRound> unit, {
   int count = 5,
+  Random? rng,
 }) {
   // 先按接龙字各取一条（本课优先，不足用单元内的补），再用同字的补满，
   // 避免一局五条路里同一个字占三条、前后两条几乎一样。
+  // 每次打开随机取：同一课再玩一局，路和顺序不再一模一样。
+  // [rng] 为 null 时保持原序（测试可复现），入口传 Random() 才随机。
+  List<WordChainRound> mix(List<WordChainRound> l) =>
+      rng == null ? l : (List.of(l)..shuffle(rng));
   final pool = [
-    ...lesson,
-    for (final r in unit)
-      if (!lesson.contains(r)) r,
+    ...mix(lesson),
+    ...mix([
+      for (final r in unit)
+        if (!lesson.contains(r)) r,
+    ]),
   ];
   final out = <WordChainRound>[];
   final keys = <String>{};
@@ -142,7 +151,7 @@ class _WordRoadPageState extends State<WordRoadPage> {
   }
 
   void _again() => setState(() {
-    _queue = orderRoadRounds(widget.rounds);
+    _queue = orderRoadRounds(List.of(widget.rounds)..shuffle());
     _index = 0;
     _roads = 0;
     _firstTry = 0;
