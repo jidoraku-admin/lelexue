@@ -255,26 +255,69 @@ class DensityBenchPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2;
     // —— 天平 ——
+    // 左盘放被测物，右盘放砝码；还没称出质量时横梁偏向左盘，称出后砝码配平、指针居中。
     final bx = size.width * 0.28;
+    final tilt = show ? 0.0 : 0.13; // 弧度，左低右高
     canvas.drawLine(Offset(bx, 40), Offset(bx, 118), line);
     canvas.drawLine(Offset(bx - 40, 118), Offset(bx + 40, 118), line);
-    canvas.drawLine(Offset(bx - 55, 40), Offset(bx + 55, 40), line);
+    // 指针与刻度盘：指针随横梁偏转，居中表示平衡。
+    canvas.drawArc(
+      Rect.fromCenter(center: Offset(bx, 96), width: 60, height: 40),
+      math.pi * 1.15,
+      math.pi * 0.7,
+      false,
+      Paint()
+        ..color = ink.withValues(alpha: 0.5)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1,
+    );
+    canvas.drawLine(
+      Offset(bx, 96),
+      Offset(bx + math.sin(-tilt * 2.2) * 26, 96 - math.cos(tilt * 2.2) * 26),
+      Paint()
+        ..color = show ? accent : const Color(0xFFD84315)
+        ..strokeWidth = 2.5,
+    );
+    canvas.save();
+    canvas.translate(bx, 40);
+    canvas.rotate(-tilt);
+    canvas.drawLine(const Offset(-55, 0), const Offset(55, 0), line);
     for (final dx in [-55.0, 55.0]) {
-      canvas.drawLine(Offset(bx + dx, 40), Offset(bx + dx, 62), line);
+      canvas.drawLine(Offset(dx, 0), Offset(dx, 22), line);
       canvas.drawArc(
-        Rect.fromCenter(center: Offset(bx + dx, 62), width: 44, height: 18),
+        Rect.fromCenter(center: Offset(dx, 22), width: 44, height: 18),
         0,
         math.pi,
         false,
         line,
       );
     }
+    // 左盘：被测物（石块用圆，液体用杯）。
+    if (reading.m != null) {
+      canvas.drawCircle(const Offset(-55, 14), 8, Paint()..color = ink.withValues(alpha: 0.7));
+    } else {
+      canvas.drawRect(
+        Rect.fromCenter(center: const Offset(-55, 12), width: 16, height: 20),
+        Paint()
+          ..color = accent.withValues(alpha: 0.5),
+      );
+    }
+    // 右盘：砝码（称出之后才放上去）。
+    if (show) {
+      for (var i = 0; i < 3; i++) {
+        canvas.drawRect(
+          Rect.fromLTWH(46.0 + i * 7, 10, 6, 12),
+          Paint()..color = ink.withValues(alpha: 0.75),
+        );
+      }
+    }
+    canvas.restore();
     _text(canvas, '天平', Offset(bx, 134));
     final mass = reading.mass;
     _text(
       canvas,
       show ? 'm = ${mass.toStringAsFixed(0)} g' : 'm = ?',
-      Offset(bx, 20),
+      Offset(bx, 14),
       size: 13,
     );
     // —— 量筒 ——

@@ -307,6 +307,12 @@ class _Unit01PageState extends State<Unit01Page> {
   /// 随时停：跳到本阶段小结；已作答的题早已记入掌握度。
   void _pause() {
     _autoTimer?.cancel();
+    // 一题没答就停：不出「别灰心」之类的 0 题结算，直接回到课（MA-106，C6）。
+    final answered = (_applyPhase ? _applyTracker : _tracker).totalAttempts;
+    if (answered == 0) {
+      Navigator.of(context).maybePop();
+      return;
+    }
     setState(() {
       _index = _items.length;
       _feedback = null;

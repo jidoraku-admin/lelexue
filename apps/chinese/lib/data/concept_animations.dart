@@ -94,3 +94,37 @@ ConceptAnimation? conceptAnimationFor(
   }
   return null;
 }
+
+/// CH-181：按课取「字与拼音配对」动画。用通用模板，只把字种子和拼音换成本课的字；
+/// 本课配对不足两个字时返回空，入口隐藏，不显示别的课的字。
+ConceptAnimation? matchAnimationForLesson(
+  List<ConceptAnimation> animations,
+  List<({String id, String char, String pinyin})> pairs,
+) {
+  final base = conceptAnimationFor(animations, 'match');
+  if (base == null || pairs.length < 2) return null;
+  final a = pairs[0], b = pairs[1];
+  String sub(String s) => s
+      .replaceAll('pō', a.pinyin)
+      .replaceAll('坡', a.char)
+      .replaceAll('球', b.char);
+  return ConceptAnimation(base.step, base.title, [
+    for (final s in base.shots)
+      if (s.name.startsWith('S3'))
+        AnimShot(
+          s.name,
+          s.seconds,
+          '左边「${a.char} ${a.pinyin}」，右边「${b.char} ${b.pinyin}」，两个字各配自己的拼音牌',
+          '两张拼音牌先后亮起，间隔不小于 1 秒',
+          '看清声调：${a.char}读 ${a.pinyin}，${b.char}读 ${b.pinyin}。',
+        )
+      else
+        AnimShot(
+          s.name,
+          s.seconds,
+          sub(s.scene),
+          sub(s.overlay),
+          sub(s.caption),
+        ),
+  ]);
+}
