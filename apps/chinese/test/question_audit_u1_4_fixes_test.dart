@@ -151,4 +151,13 @@ void main() {
     final it = u1.firstWhere((e) => e['id'] == 'spot-u1-1');
     expect((it['errors'] as List).first['options'], ['晴', '情', '请']);
   });
+
+  test('第五批：第 12 课识字表「吞」有字卡，读 tūn', () {
+    final l12 = (_json('chinese-learn-unit4.json')['lessons'] as List)
+        .firstWhere((l) => l['lesson'] == 12);
+    final c = (l12['charCards'] as Map<String, dynamic>)['吞'];
+    expect(c, isNotNull);
+    expect(c['pinyin'], 'tūn');
+    expect(c['words'], contains('吞咽'));
+  });
 }
