@@ -1161,25 +1161,26 @@ class _ChineseEntryState extends State<ChineseEntry> {
           ),
         ),
       for (final g in sentenceFillGroups(_pointGroups, unit: _unit))
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: LxButton.secondary(
-            key: ValueKey('point-${g.id}'),
-            label: '教材点专练：${g.point}',
-            onPressed: () {
-              final cfg = buildTextbookPointFillConfig(g, widget.onAnswer);
-              if (cfg == null) return;
-              _push(
-                SentenceFillPage(
-                  title: '教材点专练 · ${g.point}',
-                  hint: '读一读题目，选出正确的答案',
-                  config: cfg,
-                  onExit: () => Navigator.of(context).maybePop(),
-                ),
-              );
-            },
+        if (buildTextbookPointFillConfig(g, widget.onAnswer) != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: LxButton.secondary(
+              key: ValueKey('point-${g.id}'),
+              label: '教材点专练：${g.point}',
+              onPressed: () {
+                final cfg = buildTextbookPointFillConfig(g, widget.onAnswer);
+                if (cfg == null) return;
+                _push(
+                  SentenceFillPage(
+                    title: '教材点专练 · ${g.point}',
+                    hint: '读一读题目，选出正确的答案',
+                    config: cfg,
+                    onExit: () => Navigator.of(context).maybePop(),
+                  ),
+                );
+              },
+            ),
           ),
-        ),
       for (final g in pinyinGroups(_pointGroups, unit: _unit)) ...[
         if (buildTextbookPointChoiceConfig(g, widget.onAnswer) != null)
           Padding(
@@ -1486,7 +1487,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
             : () => _pushPractice(
                 lesson,
                 WordTilePage(
-                  items: wordTileFromUnitRecords(d.sentenceFills).take(12).toList(),
+                  items: wordTileFromUnitRecords(d.sentenceFills)
+                      .take(12)
+                      .toList(),
                   groupSize: 6,
                   onAnswer: _reporter(unit, 'sentence'),
                   onComplete: () => done('sentence'),
@@ -1520,7 +1523,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 lesson,
                 WordTilePage(
                   title: '举一反三 · 词卡拖拼',
-                  items: wordTileFromUnitRecords(d.transferFills).take(12).toList(),
+                  items: wordTileFromUnitRecords(d.transferFills)
+                      .take(12)
+                      .toList(),
                   groupSize: 6,
                   onAnswer: _reporter(unit, 'transfer'),
                   onComplete: () => done('transfer'),
