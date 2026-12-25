@@ -218,6 +218,27 @@ public final class IdentityService {
         }
     }
 
+    /** 最新一条记录为 granted=false 即视为已撤回；无记录视为未撤回（S-74-d）。 */
+    public void requireNotWithdrawn(String studentId, String purpose) {
+        if (purpose == null || !CONSENT_PURPOSES.contains(purpose)) {
+            throw new IdentityException("purpose must be personal-info or push");
+        }
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT granted FROM identity_guardian_consent WHERE student_id = ? AND purpose = ? "
+                             + "ORDER BY id DESC LIMIT 1")) {
+            ps.setString(1, studentId);
+            ps.setString(2, purpose);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next() && !rs.getBoolean(1)) {
+                    throw new IdentityException(IdentityException.CONSENT_WITHDRAWN, "guardian withdrew consent: " + purpose);
+                }
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("consent check failed: " + e.getMessage());
+        }
+    }
+
     /** 查询同意历史（新到旧）。 */
     public java.util.List<ConsentRecord> listConsents(String parentId, String studentId) {
         studentLoginNameOf(parentId, studentId);

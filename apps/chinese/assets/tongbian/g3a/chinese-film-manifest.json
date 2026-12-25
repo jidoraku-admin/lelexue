@@ -1,0 +1,496 @@
+{
+  "version": 1,
+  "edition": "tongbian",
+  "volume": "g3a",
+  "note": "CH-145 成片清单（0086：成片存对象存储，仓库只登记清单）。状态只有「已定稿」「待片」；已定稿必须带 version、带版本号或哈希的 file、captions 字幕文件、reviewedBy/reviewedAt（成片须人看，播放器要求）；待片这些字段为 null，页面走文字讲解兜底。截至 2026-12-25 私有库尚未交付任何语文成片，仓库内也无定稿版本记录，故全部待片，不得写成已有。换版本只改本文件。",
+  "lessons": [
+    {
+      "lessonNo": 1,
+      "lessonId": "u1-l1",
+      "unit": 1,
+      "title": "大青树下的小学",
+      "explain": {
+        "clipId": "ch.explain.u1-l1.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 2,
+      "lessonId": "u1-l2",
+      "unit": 1,
+      "title": "花的学校",
+      "explain": {
+        "clipId": "ch.explain.u1-l2.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 3,
+      "lessonId": "u1-l3",
+      "unit": 1,
+      "title": "不懂就要问",
+      "explain": {
+        "clipId": "ch.explain.u1-l3.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 4,
+      "lessonId": "u2-l4",
+      "unit": 2,
+      "title": "古诗三首",
+      "explain": {
+        "clipId": "ch.explain.u2-l4.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 5,
+      "lessonId": "u2-l5",
+      "unit": 2,
+      "title": "铺满金色巴掌的水泥道",
+      "explain": {
+        "clipId": "ch.explain.u2-l5.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 6,
+      "lessonId": "u2-l6",
+      "unit": 2,
+      "title": "秋天的雨",
+      "explain": {
+        "clipId": "ch.explain.u2-l6.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 7,
+      "lessonId": "u2-l7",
+      "unit": 2,
+      "title": "听听，秋的声音",
+      "explain": {
+        "clipId": "ch.explain.u2-l7.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 8,
+      "lessonId": "u3-l8",
+      "unit": 3,
+      "title": "总也倒不了的老屋",
+      "explain": {
+        "clipId": "ch.explain.u3-l8.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 9,
+      "lessonId": "u3-l9",
+      "unit": 3,
+      "title": "犟龟",
+      "explain": {
+        "clipId": "ch.explain.u3-l9.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 10,
+      "lessonId": "u3-l10",
+      "unit": 3,
+      "title": "小狗学叫",
+      "explain": {
+        "clipId": "ch.explain.u3-l10.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 11,
+      "lessonId": "u4-l11",
+      "unit": 4,
+      "title": "宝葫芦的秘密",
+      "explain": {
+        "clipId": "ch.explain.u4-l11.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 12,
+      "lessonId": "u4-l12",
+      "unit": 4,
+      "title": "在牛肚子里旅行",
+      "explain": {
+        "clipId": "ch.explain.u4-l12.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 13,
+      "lessonId": "u4-l13",
+      "unit": 4,
+      "title": "一块奶酪",
+      "explain": {
+        "clipId": "ch.explain.u4-l13.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 14,
+      "lessonId": "u5-l14",
+      "unit": 5,
+      "title": "搭船的鸟",
+      "explain": {
+        "clipId": "ch.explain.u5-l14.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 15,
+      "lessonId": "u5-l15",
+      "unit": 5,
+      "title": "金色的草地",
+      "explain": {
+        "clipId": "ch.explain.u5-l15.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 16,
+      "lessonId": "u6-l16",
+      "unit": 6,
+      "title": "富饶的西沙群岛",
+      "explain": {
+        "clipId": "ch.explain.u6-l16.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 17,
+      "lessonId": "u6-l17",
+      "unit": 6,
+      "title": "海滨小城",
+      "explain": {
+        "clipId": "ch.explain.u6-l17.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 18,
+      "lessonId": "u6-l18",
+      "unit": 6,
+      "title": "美丽的小兴安岭",
+      "explain": {
+        "clipId": "ch.explain.u6-l18.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 19,
+      "lessonId": "u6-l19",
+      "unit": 6,
+      "title": "香港，璀璨的明珠",
+      "explain": {
+        "clipId": "ch.explain.u6-l19.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 20,
+      "lessonId": "u7-l20",
+      "unit": 7,
+      "title": "古诗三首",
+      "explain": {
+        "clipId": "ch.explain.u7-l20.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 21,
+      "lessonId": "u7-l21",
+      "unit": 7,
+      "title": "大自然的声音",
+      "explain": {
+        "clipId": "ch.explain.u7-l21.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 22,
+      "lessonId": "u7-l22",
+      "unit": 7,
+      "title": "读不完的大书",
+      "explain": {
+        "clipId": "ch.explain.u7-l22.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 23,
+      "lessonId": "u8-l23",
+      "unit": 8,
+      "title": "司马光",
+      "explain": {
+        "clipId": "ch.explain.u8-l23.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 24,
+      "lessonId": "u8-l24",
+      "unit": 8,
+      "title": "一定要争气",
+      "explain": {
+        "clipId": "ch.explain.u8-l24.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 25,
+      "lessonId": "u8-l25",
+      "unit": 8,
+      "title": "手术台就是阵地",
+      "explain": {
+        "clipId": "ch.explain.u8-l25.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "lessonNo": 26,
+      "lessonId": "u8-l26",
+      "unit": 8,
+      "title": "一个粗瓷大碗",
+      "explain": {
+        "clipId": "ch.explain.u8-l26.A",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    }
+  ],
+  "units": [
+    {
+      "unit": 1,
+      "storyFilm": {
+        "id": null,
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "unit": 2,
+      "storyFilm": {
+        "id": null,
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "unit": 3,
+      "storyFilm": {
+        "id": null,
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "unit": 4,
+      "storyFilm": {
+        "id": null,
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "unit": 5,
+      "storyFilm": {
+        "id": null,
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "unit": 6,
+      "storyFilm": {
+        "id": null,
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "unit": 7,
+      "storyFilm": {
+        "id": null,
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "unit": 8,
+      "storyFilm": {
+        "id": null,
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    }
+  ]
+}
