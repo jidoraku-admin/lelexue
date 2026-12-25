@@ -1809,6 +1809,19 @@
         {"id": "name-so2-u4k8b", "prompt": "SO₂ 的名称（四字）", "answer": ["二", "氧", "化", "硫"], "learn": "SO₂ 读作二氧化硫，由硫、氧两种元素组成。"}
       ],
       "extraFragments": []
+    },
+    {
+      "id": "fw-u04-k004-l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k004",
+      "level": 2,
+      "title": "碎片拼词：净化水的方法（再来一关）",
+      "explain": "净水的常用方法有沉降、过滤、吸附、蒸馏；其中蒸馏得到的水纯度最高。",
+      "targets": [
+        {"id": "name-settle-u4k4b", "prompt": "让水中较大的悬浮颗粒自己沉到底部（二字）", "answer": ["沉", "降"], "learn": "静置沉降能让较大的固体颗粒沉到底部，是净水的第一步。"},
+        {"id": "name-filter-u4k4b", "prompt": "把水中不溶性固体与水分开的操作（二字）", "answer": ["过", "滤"], "learn": "过滤能除去水中不溶性固体。"},
+        {"id": "name-carbon-u4k4b", "prompt": "能吸附水中色素和异味的炭（三字）", "answer": ["活", "性", "炭"], "learn": "活性炭疏松多孔，能吸附色素和异味。"}
+      ],
+      "extraFragments": []
     }
   ]
 }
