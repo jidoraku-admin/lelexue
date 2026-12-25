@@ -1781,6 +1781,20 @@
         {"id": "ele-u4k5b", "prompt": "水由氢、氧两种什么组成（二字）", "answer": ["元", "素"], "learn": "水由氢元素和氧元素组成。"}
       ],
       "extraFragments": []
+    },
+    {
+      "id": "fw-u04-k006-l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "level": 2,
+      "title": "碎片拼词：化学式的书写（再来一关）",
+      "explain": "化学式用元素符号和数字表示物质组成；氧化物一般把氧元素写在右边，原子个数用右下角数字表示，个数为 1 时省略。",
+      "targets": [
+        {"id": "so2-u4k6b", "prompt": "二氧化硫的化学式", "answer": ["S", "O", "₂"], "learn": "二氧化硫的化学式是 SO₂，硫原子个数为 1 省略不写。"},
+        {"id": "fe2o3-u4k6b", "prompt": "氧化铁的化学式", "answer": ["Fe", "₂", "O", "₃"], "learn": "氧化铁的化学式是 Fe₂O₃，氧元素写在右边，原子个数写在右下角。"},
+        {"id": "cuo-u4k6b", "prompt": "氧化铜的化学式", "answer": ["Cu", "O"], "learn": "氧化铜的化学式是 CuO，氧原子个数为 1 省略不写。"},
+        {"id": "he-u4k6b", "prompt": "氦气的化学式", "answer": ["He"], "learn": "稀有气体用元素符号表示，氦气的化学式是 He。"}
+      ],
+      "extraFragments": []
     }
   ]
 }
