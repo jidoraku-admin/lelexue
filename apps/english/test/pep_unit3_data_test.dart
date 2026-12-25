@@ -46,7 +46,7 @@ void main() {
     );
     for (final w in lessonWords) {
       expect(all, contains(w), reason: '课词不在词表：$w');
-      expect(art, contains(w), reason: '缺词图：$w');
+      expect(art, contains(w.toLowerCase()), reason: '缺词图：$w');
     }
     for (final w in all) {
       expect(art, contains((w as String).toLowerCase()), reason: '缺词图：$w');
