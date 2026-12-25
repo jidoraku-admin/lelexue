@@ -701,14 +701,36 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
 
   bool _isReview(_Item i) => '${i.key}'.contains('entry-review-');
 
-  // 课卡（PH-IN-101）：共通 UnitTile——缩略图、状态、学练闯三盏灯；点开先到「学」。
-  Widget _lessonTile(int ch, int l) {
+  (bool, bool, bool) _lampsOf(int ch, int l) {
     final k = lessonKey(ch, l);
-    final learned = _learned(k);
     final practiced = _progress.lessonSteps
         .where((s) => s.startsWith('$k:') && s != '$k:learn')
         .isNotEmpty;
-    final dares = _progress.bosses.contains(ch);
+    return (_learned(k), practiced, _progress.bosses.contains(ch));
+  }
+
+  // 单元页顶部「这个单元学了 N / M 课」（PH-IN-104）：课学完＝学、练、闯三盏灯都亮。
+  Widget _unitLearned(int ch) {
+    final total = physicsLessons[ch]!.length;
+    var n = 0;
+    for (var l = 1; l <= total; l++) {
+      final (a, b, c) = _lampsOf(ch, l);
+      if (a && b && c) n++;
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Text(
+        _hub!.fill('unitLearned', {'n': n, 'm': total}),
+        key: Key('unit-learned-$ch'),
+        style: const TextStyle(fontSize: 14, color: LxColors.text),
+      ),
+    );
+  }
+
+  // 课卡（PH-IN-101）：共通 UnitTile——缩略图、状态、学练闯三盏灯；点开先到「学」。
+  Widget _lessonTile(int ch, int l) {
+    final k = lessonKey(ch, l);
+    final (learned, practiced, dares) = _lampsOf(ch, l);
     return UnitTile(
       key: Key('lesson-$ch-$l'),
       subject: 'physics',
@@ -920,6 +942,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                             ),
                           ),
                         ),
+                      _unitLearned(ch),
                       ..._lessonSections(ch, _itemsOf(ch, data)),
                     ],
                   ],
