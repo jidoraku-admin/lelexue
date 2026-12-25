@@ -84,6 +84,12 @@ class RuinPuzzleRound {
     if (at > 0) engine.move(at, 0);
   }
 
+  /// 当前被锁住的位置（从 1 起数），按从上到下排列；界面提示据此写，不猜。
+  List<int> get lockedPositions => [
+    for (var i = 0; i < engine.order.length; i++)
+      if (engine.isLocked(engine.order[i])) i + 1,
+  ];
+
   /// 点「检查」（纯逻辑入口，测试用）。返回本次是否拼对。
   bool submit() => noteResult(engine.submit().completed);
 
