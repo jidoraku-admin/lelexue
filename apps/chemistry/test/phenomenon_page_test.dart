@@ -69,6 +69,11 @@ void main() {
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     expect(find.byType(SettlementPanel), findsOneWidget);
     expect(find.text('下一步'), findsWidgets);
+    // 决定 0094 补充：结算页 golden 图。
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/phenomenon_settlement.png'),
+    );
   });
 
   testWidgets('现象幕画出插图，不再显示方括号占位文字；选错也播放', (tester) async {
