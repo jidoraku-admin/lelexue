@@ -192,12 +192,7 @@ class _LearnPageState extends State<LearnPage> {
             child: ListView(
               children: [
                 if (_index == 0 && explain != null) _explainCard(explain),
-                Text(
-                  '第 ${_index + 1} / ${_screens.length} 屏',
-                  key: const Key('learn-progress'),
-                  style: const TextStyle(color: LxColors.textSecondary),
-                ),
-                const SizedBox(height: 12),
+                // 进度只在头部显示一处（C-IN-120 ④），正文不再重复写「第 N / M 屏」。
                 if (_index == 0 && widget.lesson.goal != null) ...[
                   LxCard(
                     key: const Key('learn-goal'),

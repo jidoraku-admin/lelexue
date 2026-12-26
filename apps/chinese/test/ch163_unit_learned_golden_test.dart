@@ -28,6 +28,8 @@ ChineseUnitData _unit(int n) =>
 
 Widget _app(ProgressStorage storage) => MaterialApp(
   home: ChineseEntry(
+    // 本用例不测单元讲解片栏：用空表，避免影响单元页布局。
+    unitFilmLoader: () async => const {},
     userId: UserId('ch163-u'),
     tocLoader: () async => _toc,
     onExit: () {},
