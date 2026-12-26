@@ -4,7 +4,7 @@ import 'package:shared/explain/explain_all.dart';
 
 const mathFilmManifestPath = 'assets/pep/g3a/learn/film_manifest.json';
 
-/// 按课读取讲解片条目：lessonId → 条目（status/version/file/subtitle）。
+/// 按课读取讲解片条目：lessonId → 条目（status/version/file/subtitle，可选 startSec/endSec）。
 Map<String, Map<String, dynamic>> parseFilmExplainEntries(Object? raw) {
   final out = <String, Map<String, dynamic>>{};
   if (raw is! Map) return out;
@@ -40,6 +40,9 @@ ExplainLesson applyFilmEntry(ExplainLesson lesson, Map<String, dynamic>? e) {
         // 清单里的「已定稿」即人看通过；清单暂不记签名与时间，用占位值满足播放门槛。
         reviewedBy: '成片清单（已定稿）',
         reviewedAt: DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+        // 决定 0095：单元片挂到多课时只放本课这一段；没填就从头放。
+        start: ExplainClip.secToDuration(e['startSec']),
+        end: ExplainClip.secToDuration(e['endSec']),
       ),
     ],
   );

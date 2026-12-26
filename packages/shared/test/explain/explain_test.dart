@@ -46,11 +46,68 @@ class _Fake implements StoryFilmBackend {
   Future<void> dispose() async {}
 }
 
+/// 能控制位置的假后端：测本课这一段的起止（决定 0095）。
+class _PosFake implements StoryFilmBackend {
+  final _ls = <void Function()>[];
+  Duration pos = Duration.zero;
+  bool playing = false;
+  final seeks = <Duration>[];
+  void _n() {
+    for (final l in List.of(_ls)) {
+      l();
+    }
+  }
+
+  /// 模拟播放走到某一时刻。
+  void advance(Duration p) {
+    pos = p;
+    _n();
+  }
+
+  @override
+  Future<void> open(Uri uri) async {}
+  @override
+  Future<void> play() async {
+    playing = true;
+    _n();
+  }
+
+  @override
+  Future<void> pause() async {
+    playing = false;
+    _n();
+  }
+
+  @override
+  Future<void> seekTo(Duration position) async {
+    pos = position;
+    seeks.add(position);
+    _n();
+  }
+
+  @override
+  Duration get position => pos;
+  @override
+  Duration get duration => const Duration(seconds: 300);
+  @override
+  bool get isPlaying => playing;
+  @override
+  bool get isFinished => false;
+  @override
+  void addListener(void Function() l) => _ls.add(l);
+  @override
+  void removeListener(void Function() l) => _ls.remove(l);
+  @override
+  Future<void> dispose() async {}
+}
+
 Map<String, dynamic> _lesson({
   String video = 'v/a.mp4',
   String? by = '数学对话',
   String? at = '2026-12-22T00:00:00Z',
   Map<String, dynamic>? demo,
+  num? startSec,
+  num? endSec,
 }) =>
     {
       'lessonId': 'x.l1',
@@ -63,6 +120,8 @@ Map<String, dynamic> _lesson({
           'durationSec': 40,
           'reviewedBy': by,
           'reviewedAt': at,
+          if (startSec != null) 'startSec': startSec,
+          if (endSec != null) 'endSec': endSec,
         }
       ],
       if (demo != null) 'demo': demo,
@@ -87,6 +146,21 @@ void main() {
       expect(ExplainLesson.tryFromJson(_lesson(by: null))!.playableClip, isNull);
       expect(ExplainLesson.tryFromJson(_lesson(at: null))!.playableClip, isNull);
       expect(ExplainLesson.tryFromJson(_lesson())!.playableClip, isNotNull);
+    });
+
+    test('起止秒数可选：没填从头放；填了解析成时长；负数或非数字当没填', () {
+      final none = ExplainLesson.tryFromJson(_lesson())!.clips.single;
+      expect(none.hasRange, isFalse);
+      expect(none.start, isNull);
+      final r = ExplainLesson.tryFromJson(_lesson(startSec: 61.5, endSec: 120))!
+          .clips
+          .single;
+      expect(r.hasRange, isTrue);
+      expect(r.start, const Duration(milliseconds: 61500));
+      expect(r.end, const Duration(seconds: 120));
+      final bad = ExplainLesson.tryFromJson(_lesson(startSec: -3))!.clips.single;
+      expect(bad.start, isNull);
+      expect(ExplainClip.secToDuration('12'), isNull);
     });
 
     test('坏条目与重复课被跳过，不抛错', () {
@@ -170,6 +244,60 @@ void main() {
       await t.tap(find.text('播放'));
       await t.pump();
       expect(b.playing, isTrue);
+    });
+
+    testWidgets('本课一段：打开定位到起点不自动播，播到止点自动暂停，重看回起点', (t) async {
+      final b = _PosFake();
+      await t.pumpWidget(_wrap(ExplainPlayer(
+          lesson:
+              ExplainLesson.tryFromJson(_lesson(startSec: 60, endSec: 90))!,
+          backendFactory: () => b)));
+      await t.pump();
+      expect(b.pos, const Duration(seconds: 60));
+      expect(b.playing, isFalse);
+      await t.tap(find.text('播放'));
+      await t.pump();
+      expect(b.playing, isTrue);
+      b.advance(const Duration(seconds: 89));
+      await t.pump();
+      expect(b.playing, isTrue);
+      b.advance(const Duration(seconds: 90));
+      await t.pump();
+      expect(b.playing, isFalse, reason: '到本课止点自动暂停');
+      await t.tap(find.text('重看'));
+      await t.pump();
+      expect(b.pos, const Duration(seconds: 60));
+      expect(b.playing, isTrue);
+    });
+
+    testWidgets('本课一段：「看整部」从头放整部，「只看本课」回到本段', (t) async {
+      final b = _PosFake();
+      await t.pumpWidget(_wrap(ExplainPlayer(
+          lesson:
+              ExplainLesson.tryFromJson(_lesson(startSec: 60, endSec: 90))!,
+          backendFactory: () => b)));
+      await t.pump();
+      await t.tap(find.byKey(const Key('explainWholeFilm')));
+      await t.pump();
+      expect(b.pos, Duration.zero);
+      expect(b.playing, isTrue);
+      b.advance(const Duration(seconds: 95));
+      await t.pump();
+      expect(b.playing, isTrue, reason: '看整部时过了本课止点也不停');
+      await t.tap(find.byKey(const Key('explainLessonPart')));
+      await t.pump();
+      expect(b.playing, isFalse);
+      expect(b.pos, const Duration(seconds: 60));
+    });
+
+    testWidgets('没填起止：不出「看整部」，从头放', (t) async {
+      final b = _PosFake();
+      await t.pumpWidget(_wrap(ExplainPlayer(
+          lesson: ExplainLesson.tryFromJson(_lesson())!,
+          backendFactory: () => b)));
+      await t.pump();
+      expect(b.seeks, isEmpty);
+      expect(find.byKey(const Key('explainWholeFilm')), findsNothing);
     });
 
     testWidgets('打开失败：退回文字讲解', (t) async {

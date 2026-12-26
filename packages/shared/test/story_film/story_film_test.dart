@@ -158,7 +158,7 @@ void main() {
     expect(c.submitted.single.toJson()['target_id'], 'math-g7-u1');
   });
 
-  testWidgets('播放器：不自动播放，可播放、暂停、拖动、重看，有字幕', (t) async {
+  testWidgets('播放器：不自动播放，可播放、暂停、拖动、重看；外挂字幕默认不显示，可打开', (t) async {
     final b = FakeBackend();
     await t.pumpWidget(_wrap(StoryFilmPlayer(
       film: _film,
@@ -170,7 +170,14 @@ void main() {
     expect(b.opened.toString(),
         'https://films.example.com/v1/math/math-g7-u1.mp4');
     expect(b.played, isFalse);
+    // 决定 0095：画面里已有字幕，外挂字幕默认不显示，点「显示字幕」才出现
+    expect(find.text('从前有一盏灯'), findsNothing);
+    await t.tap(find.text('显示字幕'));
+    await t.pump();
     expect(find.text('从前有一盏灯'), findsOneWidget);
+    await t.tap(find.text('隐藏字幕'));
+    await t.pump();
+    expect(find.text('从前有一盏灯'), findsNothing);
     await t.tap(find.text('播放'));
     await t.pump();
     expect(b.isPlaying, isTrue);
@@ -184,6 +191,28 @@ void main() {
     await t.pump();
     expect(b.position, Duration.zero);
     expect(b.isPlaying, isTrue);
+  });
+
+  testWidgets('播放器：showSubtitles 为 true 时一打开就显示字幕；无字幕数据不出开关', (t) async {
+    await t.pumpWidget(_wrap(StoryFilmPlayer(
+      film: _film,
+      backendFactory: FakeBackend.new,
+      onFinishedGoLesson: () {},
+      onFallback: () {},
+      showSubtitles: true,
+    )));
+    await t.pump();
+    expect(find.text('从前有一盏灯'), findsOneWidget);
+    await t.pumpWidget(_wrap(StoryFilmPlayer(
+      key: const ValueKey('noCues'),
+      film: const StoryFilm(
+          id: 'x', title: 'x', url: 'x.mp4', duration: Duration(seconds: 9)),
+      backendFactory: FakeBackend.new,
+      onFinishedGoLesson: () {},
+      onFallback: () {},
+    )));
+    await t.pump();
+    expect(find.byKey(const Key('storyFilmSubtitleToggle')), findsNothing);
   });
 
   testWidgets('播放器：可跳过；看完出现「去学第一课」且可重看', (t) async {

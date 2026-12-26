@@ -67,6 +67,15 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
     for (final m in RegExp('「(.+?)」').allMatches(overlay)) m.group(1)!,
   ];
 
+  /// 本镜叠加里没写字时，沿用前面最近一镜里的字，画面上不再出现占位的「字」。
+  List<String> _charsFor(int i) {
+    for (var k = i; k >= 0; k--) {
+      final c = _charsOf(_shots[k].overlay);
+      if (c.isNotEmpty) return c;
+    }
+    return const [];
+  }
+
   int _shotAt(double seconds) {
     var t = 0;
     for (var i = 0; i < _shots.length; i++) {
@@ -151,7 +160,7 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
                     key: ValueKey('anim-art-${s.name}'),
                     index: _shot,
                     count: _shots.length,
-                    chars: _charsOf(s.overlay),
+                    chars: _charsFor(_shot),
                   ),
                 ),
               ),

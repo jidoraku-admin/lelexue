@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'recipe_test_helpers.dart';
 import 'package:lelexue_chemistry/content/recipe_data.dart';
 import 'package:lelexue_chemistry/learn/challenge_progress.dart';
 import 'package:lelexue_chemistry/slices/recipe/recipe_page.dart';
@@ -58,6 +59,12 @@ void main() {
         );
       }
     }
+    // 做完先停在台面上看结果：导管已撤走，瓶里的石灰水变浑浊。
+    await expectLater(
+      find.byKey(const Key('recipe-bench')),
+      matchesGoldenFile('goldens/recipe_co2_turbid.png'),
+    );
+    await finishIfPending(tester);
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     expect(p.isCleared('u06.a3'), isTrue);
   });
