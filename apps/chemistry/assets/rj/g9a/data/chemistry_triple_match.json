@@ -362,6 +362,110 @@
           "reason": "氧原子最外层 6 个电子，得到 2 个电子成为氧离子 O²⁻，带 2 个单位负电荷。"
         }
       ]
+    },
+    {
+      "id": "tm-u02-k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 1,
+      "title": "三合一消除：制氧的药品名、化学式、图",
+      "explain": "实验室制氧气的药品：过氧化氢加二氧化锰、氯酸钾加二氧化锰、高锰酸钾；二氧化锰在前两个反应中是催化剂。",
+      "groups": [
+        {
+          "id": "h2o2",
+          "name": "过氧化氢",
+          "symbol": "H₂O₂",
+          "picture": "🧪",
+          "reason": "过氧化氢 H₂O₂ 的水溶液常称双氧水，加二氧化锰可在常温下分解制氧。"
+        },
+        {
+          "id": "mno2",
+          "name": "二氧化锰",
+          "symbol": "MnO₂",
+          "picture": "⚫",
+          "reason": "二氧化锰 MnO₂ 是黑色粉末，在制氧反应中作催化剂，自身质量和化学性质不变。"
+        },
+        {
+          "id": "kclo3",
+          "name": "氯酸钾",
+          "symbol": "KClO₃",
+          "picture": "⚪",
+          "reason": "氯酸钾 KClO₃ 是白色固体，与二氧化锰混合加热制氧。"
+        },
+        {
+          "id": "kmno4",
+          "name": "高锰酸钾",
+          "symbol": "KMnO₄",
+          "picture": "🟣",
+          "reason": "高锰酸钾 KMnO₄ 是紫黑色固体，加热分解制氧，试管口要放一团棉花。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u02-k007",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
+      "level": 1,
+      "title": "三合一消除：物质在氧气中燃烧的产物",
+      "explain": "镁、红磷、铁丝、木炭在氧气中燃烧，分别生成氧化镁、五氧化二磷、四氧化三铁和二氧化碳，都属于氧化反应。",
+      "groups": [
+        {
+          "id": "mgo",
+          "name": "氧化镁",
+          "symbol": "MgO",
+          "picture": "⚪",
+          "reason": "镁条在氧气中燃烧，发出耀眼白光，生成白色固体氧化镁 MgO。"
+        },
+        {
+          "id": "p2o5",
+          "name": "五氧化二磷",
+          "symbol": "P₂O₅",
+          "picture": "☁️",
+          "reason": "红磷燃烧产生大量白烟，白烟是五氧化二磷 P₂O₅ 的固体小颗粒。"
+        },
+        {
+          "id": "fe3o4",
+          "name": "四氧化三铁",
+          "symbol": "Fe₃O₄",
+          "picture": "⚫",
+          "reason": "铁丝在氧气中剧烈燃烧、火星四射，生成黑色固体四氧化三铁 Fe₃O₄。"
+        },
+        {
+          "id": "co2",
+          "name": "二氧化碳",
+          "symbol": "CO₂",
+          "picture": "🫧",
+          "reason": "木炭在氧气中燃烧发白光，生成能使澄清石灰水变浑浊的二氧化碳 CO₂。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u04-k005",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "title": "三合一消除：电解水的反应物与生成物",
+      "explain": "水通电分解生成氢气和氧气，说明水由氢元素和氧元素组成。",
+      "groups": [
+        {
+          "id": "h2o",
+          "name": "水",
+          "symbol": "H₂O",
+          "picture": "💧",
+          "reason": "电解的是水 H₂O，它通电后分解成氢气和氧气。"
+        },
+        {
+          "id": "h2",
+          "name": "氢气",
+          "symbol": "H₂",
+          "picture": "🎈",
+          "reason": "电解水时负极产生氢气 H₂，体积是氧气的 2 倍，能燃烧。"
+        },
+        {
+          "id": "o2",
+          "name": "氧气",
+          "symbol": "O₂",
+          "picture": "🫁",
+          "reason": "电解水时正极产生氧气 O₂，能使带火星的木条复燃。"
+        }
+      ]
     }
   ]
 }

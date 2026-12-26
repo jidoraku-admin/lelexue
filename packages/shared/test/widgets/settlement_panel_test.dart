@@ -91,6 +91,38 @@ void main() {
     }
   });
 
+  testWidgets('S-76-g：做成了（先错后对 0 星）不写「别灰心」，没做成才写', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        const SettlementPanel(firstTryCorrect: 0, total: 6, completed: true),
+      ),
+    );
+    expect(find.text('调整之后做成了'), findsOneWidget);
+    expect(find.textContaining('别灰心'), findsNothing);
+    await tester.pumpWidget(
+      _wrap(
+        const SettlementPanel(firstTryCorrect: 0, total: 6, completed: false),
+      ),
+    );
+    expect(find.text('别灰心，再来一次'), findsOneWidget);
+    expect(settlementHeadline(1, completed: true), '做成了，再练一练更好');
+    expect(settlementHeadline(1), '再练一练就更好了');
+  });
+
+  testWidgets('S-76-g golden：完成但 0 星', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(420, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      _wrap(
+        const SettlementPanel(firstTryCorrect: 0, total: 6, completed: true),
+      ),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/settlement_completed_zero_star.png'),
+    );
+  });
+
   testWidgets('这一局学到了什么：列出知识点，点开看讲解，再点收起', (tester) async {
     await tester.pumpWidget(
       _wrap(
@@ -123,4 +155,40 @@ void main() {
     );
     expect(find.text('这一局学到了什么'), findsNothing);
   });
+
+  for (final size in const [Size(390, 844), Size(360, 640)]) {
+    testWidgets(
+      'pinActions：${size.width.toInt()}×${size.height.toInt()} 按钮在首屏内、内容区单独滚动',
+      (tester) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          _wrap(
+            SettlementPanel(
+              firstTryCorrect: 3,
+              total: 6,
+              completed: true,
+              pinActions: true,
+              rewardText: '获得古籍《论语》',
+              learned: [
+                for (var i = 0; i < 6; i++)
+                  SettlementLearnedItem(title: '知识点$i', explanation: '讲解$i'),
+              ],
+              onNext: () {},
+              onReplay: () {},
+              onBackToLesson: () {},
+            ),
+          ),
+        );
+        expect(tester.takeException(), isNull);
+        for (final t in ['下一步', '再玩一组', '回到课']) {
+          final r = tester.getRect(find.text(t));
+          expect(r.bottom, lessThanOrEqualTo(size.height), reason: t);
+          expect(r.top, greaterThanOrEqualTo(0), reason: t);
+        }
+        expect(find.byType(SingleChildScrollView), findsOneWidget);
+      },
+    );
+  }
 }

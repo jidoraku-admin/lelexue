@@ -9,22 +9,26 @@
     {
      "id": "apple",
      "label": "apple",
-     "zh": "苹果"
+     "zh": "苹果",
+     "price": 2
     },
     {
      "id": "banana",
      "label": "banana",
-     "zh": "香蕉"
+     "zh": "香蕉",
+     "price": 3
     },
     {
      "id": "orange",
      "label": "orange",
-     "zh": "橙子"
+     "zh": "橙子",
+     "price": 4
     },
     {
      "id": "grape",
      "label": "grape",
-     "zh": "葡萄"
+     "zh": "葡萄",
+     "price": 5
     }
    ],
    "orders": [

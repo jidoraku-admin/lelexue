@@ -221,4 +221,18 @@ void main() {
     expect(raw(4), contains(w('宣布、恐怕、纪律、聚会')));
     expect(raw(2), isNot(contains('庭院')));
   });
+
+  test('B8：U3 园地字统一标第 8 课，U4 园地字与 sfx43–49 标第 12 课', () {
+    final u3 = _json('chinese-unit3.json');
+    for (final c in '恒圣萌妥轴阁培厘'.split('')) {
+      expect(_byId(u3, 'cz10-$c')['lesson'], 8, reason: c);
+    }
+    final u4 = _json('chinese-unit4.json');
+    for (final c in '申介绍宗旨占乏'.split('')) {
+      expect(_byId(u4, 'cz13-$c')['lesson'], 12, reason: c);
+    }
+    for (final id in ['sfx43', 'sfx44', 'sfx46', 'sfx47', 'sfx48', 'sfx49']) {
+      expect(_byId(u4, id)['lesson'], 12, reason: id);
+    }
+  });
 }
