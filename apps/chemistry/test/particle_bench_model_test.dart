@@ -9,6 +9,14 @@ List<ParticleTask> _real() => parseParticleTasks(
 
 ParticleTask _byId(String id) => _real().firstWhere((t) => t.id == id);
 
+
+/// 搭化学式的个数规则（已改走拖拽搭建，数据里不再有）：仅作粒子台判定与页面的测试夹具。
+const _co2Raw =
+    '{"tasks":[{"id":"particle-u04-formula","knowledgePointId":"chemistry.g9.v1.u04.k007","title":"积木搭化学式：搭出一个二氧化碳分子","explain":"一个二氧化碳分子由 1 个碳原子和 2 个氧原子构成。",'
+    '"particles":[{"id":"c","label":"碳原子 C","atoms":{"C":1}},{"id":"o","label":"氧原子 O","atoms":{"O":1}}],'
+    '"rules":[{"type":"count_equals","hint":"碳原子的个数再想想。","args":{"particle":"c","count":1}},'
+    '{"type":"count_equals","hint":"氧原子的个数再想想。","args":{"particle":"o","count":2}}]}]}';
+
 void main() {
   test('配平：2H2+O2→2H2O 通过；未配平、非最简、缺项不通过', () {
     final t = _byId('particle-u05-water');
@@ -28,7 +36,7 @@ void main() {
   });
 
   test('个数：CO2 需要 1 个 C、2 个 O，失败规则只列出未满足的', () {
-    final t = _byId('particle-u04-formula');
+    final t = parseParticleTasks(_co2Raw).single;
     expect(judgeParticle(t, {'c': 1, 'o': 2}).ok, isTrue);
     final r = judgeParticle(t, {'c': 1, 'o': 1});
     expect(r.failedRules, hasLength(1));

@@ -26,9 +26,10 @@ void main() {
   BuildQuestion q(String key) =>
       builds.firstWhere((b) => buildRunKey(b) == key);
 
-  test('8 道搭建题全部有运行数据，buildKey 与题目一一对应', () {
+  test('15 道搭建题（含课题3搭化学式 7 题）全部有运行数据，buildKey 与题目一一对应', () {
     expect(builds.map(buildRunKey).toSet(), {
       'B2-1', 'B2-2', 'B2-3', 'B4-4', 'B6-1', 'X4-4', 'X4-1', 'X5-1', //
+      'F4-1', 'F4-2', 'F4-3', 'F4-4', 'F4-5', 'F4-6', 'F4-7', //
     });
     expect(runs.keys.toSet(), builds.map(buildRunKey).toSet());
   });
