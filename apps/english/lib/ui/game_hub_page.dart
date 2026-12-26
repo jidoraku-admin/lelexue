@@ -5,6 +5,7 @@ import 'package:shared/read_along/read_along.dart';
 import 'package:shared/read_along/read_along_consent.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/caption_store.dart';
 import '../data/english_assets.dart';
 import '../domain/choose_question.dart';
 import '../domain/dialogue_question.dart';
@@ -351,7 +352,29 @@ class _GameHubPageState extends State<GameHubPage> {
           g,
     ];
     return Scaffold(
-      appBar: AppBar(title: const Text('游戏大厅')),
+      appBar: AppBar(
+        title: const Text('游戏大厅'),
+        actions: [
+          IconButton(
+            key: const Key('hub-caption-settings'),
+            tooltip: '听力字幕设置',
+            icon: const Icon(Icons.closed_caption_outlined),
+            onPressed: () => showDialog<void>(
+              context: context,
+              builder: (ctx) => AlertDialog(
+                title: const Text('听力设置'),
+                content: CaptionSwitchTile(settings: englishCaptions),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(ctx).pop(),
+                    child: const Text('好了'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
