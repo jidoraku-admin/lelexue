@@ -72,7 +72,14 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
       ? widget.initialIndex
       : 0;
   int? _chosen;
-  late final LampController _lamp = LampController(texts: widget.lampTexts);
+  // 灯灯的待机提示和答错追问用本关自己的文案，不套别章（如第一章参照物）的话。
+  late final LampController _lamp = LampController(
+    texts: widget.lampTexts.withOverrides({
+      'idleHint': widget.level.text('hint'),
+      if (widget.level.texts['lampAsk'] != null)
+        'askWrong': widget.level.texts['lampAsk']!,
+    }),
+  );
 
   @override
   void dispose() {

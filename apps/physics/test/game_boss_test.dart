@@ -161,4 +161,24 @@ void main() {
     expect(find.textContaining('这道题的关键：${q.explain}'), findsOneWidget);
     expect(find.text(level.wrongFeedback), findsNothing);
   });
+
+  test('练一练灯灯用本关自己的待机提示和答错追问，不套第一章的话', () {
+    for (final n in [2, 3]) {
+      final level = const ChoiceLevelParserForTest().load(n);
+      final lamp = testLampTexts.withOverrides({
+        'idleHint': level.text('hint'),
+        'askWrong': level.texts['lampAsk']!,
+      });
+      expect(lamp['idleHint'], isNot(contains('以谁为标准')));
+      expect(lamp['askWrong'], isNot(contains('哪里不一样')));
+      expect(lamp['correct'], testLampTexts['correct']);
+    }
+  });
+}
+
+class ChoiceLevelParserForTest {
+  const ChoiceLevelParserForTest();
+  ChoiceLevel load(int n) => const ChoiceLevelLoader().parseLevel(
+        File('assets/pep/g8a/data/boss-recap-ch0$n.json').readAsStringSync(),
+      );
 }

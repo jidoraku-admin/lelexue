@@ -1066,9 +1066,12 @@ class _Ch01ObservationLoader extends StatelessWidget {
 /// 第二轮游戏页接过关考验（R10）：按 check_mapping.json 取该游戏的第一条题库；
 /// 映射读不到时照常进入游戏、不挂考验。同一游戏的其余题库待页面支持多考验后再接。
 class _CheckedGame extends StatelessWidget {
-  const _CheckedGame(this.gameId, this.pageOf);
+  const _CheckedGame(this.gameId, this.pageOf, {this.knowledgeIds});
 
   final String gameId;
+
+  /// 只出这几个知识点的题（如光路台在第 2 课场景只考反射）；为空用映射表里配的。
+  final List<String>? knowledgeIds;
   final Widget Function(CheckSpec? check, VoidCallback onPassed) pageOf;
 
   @override
@@ -1078,7 +1081,15 @@ class _CheckedGame extends StatelessWidget {
           .then<CheckSpec?>((s) {
             final m = parseCheckMapping(jsonDecode(s));
             final l = m.forGame(gameId);
-            return l.isEmpty ? null : l.first.spec;
+            if (l.isEmpty) return null;
+            final spec = l.first.spec;
+            final only = knowledgeIds;
+            if (only == null) return spec;
+            return CheckSpec(
+              bankId: spec.bankId,
+              count: spec.count,
+              knowledgeIds: only,
+            );
           })
           .catchError((Object _) => null),
       builder: (context, snapshot) {
@@ -1260,10 +1271,12 @@ final Map<String, Widget Function()> _pageRegistry = {
   't2_light_reflect': () => _CheckedGame(
     't2_light',
     (c, f) => T2LightPathPage(check: c, onCheckPassed: f, sceneId: 'r1'),
+    knowledgeIds: const ['ch04-l2'],
   ),
   't2_light_mirror': () => _CheckedGame(
     't2_light',
     (c, f) => T2LightPathPage(check: c, onCheckPassed: f, sceneId: 'm1'),
+    knowledgeIds: const ['ch04-l3'],
   ),
   't2_camera_studio': () => _CheckedGame(
     'camera_studio',
