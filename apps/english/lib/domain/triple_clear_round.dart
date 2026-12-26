@@ -278,3 +278,7 @@ class TripleClearRound {
     return TripleMove.putBack;
   }
 }
+
+/// 结算用的「一次就对」组数（EN-T-505）：走弯路越多星越少，但全清了至少 1 星（不再「全做完却 0 星」）。
+int tripleClearFirstTry({required int total, required int misses}) =>
+    (total - misses).clamp((total * 0.3).ceil(), total);

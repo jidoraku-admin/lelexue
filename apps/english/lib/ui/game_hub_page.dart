@@ -58,7 +58,7 @@ class _GameHubPageState extends State<GameHubPage> {
   Set<String>? _empty;
 
   /// 按单元存数据的游戏：本单元没有数据时灰掉并写「敬请期待」（EN-T-392①）。
-  Set<String> _comingSoon = {};
+  Set<String> _comingSoon = {..._unitDataGames.keys};
 
   String get assetPath => widget.assetPath;
 
@@ -337,17 +337,16 @@ class _GameHubPageState extends State<GameHubPage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          for (final g in games)
+          // EN-T-505：本单元没有数据的游戏不显示。
+          for (final g in games.where((g) => !_comingSoon.contains(g.title)))
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: LxCard(
-                onTap: _comingSoon.contains(g.title)
-                    ? null
-                    : () =>
-                          Navigator.of(context)
-                              .push(MaterialPageRoute(builder: (_) => g.page)),
+                onTap: () =>
+                    Navigator.of(context)
+                        .push(MaterialPageRoute(builder: (_) => g.page)),
                 child: Opacity(
-                  opacity: _comingSoon.contains(g.title) ? 0.5 : 1,
+                  opacity: 1,
                   child: Row(
                     children: [
                       CircleAvatar(child: Icon(g.icon)),
@@ -365,10 +364,7 @@ class _GameHubPageState extends State<GameHubPage> {
                           ],
                         ),
                       ),
-                      if (_comingSoon.contains(g.title))
-                        const Text('敬请期待')
-                      else
-                        const Icon(Icons.chevron_right),
+                      const Icon(Icons.chevron_right),
                     ],
                   ),
                 ),

@@ -174,6 +174,24 @@ class UnitLoader {
   }
 
   /// 释义按分隔符切成词段，用于判断两个释义是否含义重叠。
-  static Set<String> _tokens(String zh) =>
-      zh.split(RegExp(r'[；;，,（）()\s]+')).where((t) => t.isNotEmpty).toSet();
+  static Set<String> _tokens(String zh) => {
+    for (final t in zh.split(RegExp(r'[；;，,（）()\s]+')))
+      if (t.isNotEmpty) ...[t, synonymGroupOf(t) ?? t],
+  };
+}
+
+/// 同义释义组（EN-T-505）：同组里的中文说的是同一个人，不能同时出现在选项里。
+const List<Set<String>> synonymGroups = [
+  {'妈妈', '母亲', '妈'},
+  {'爸爸', '父亲', '爸'},
+  {'奶奶', '姥姥', '祖母', '外祖母', '外婆'},
+  {'爷爷', '外公', '祖父', '外祖父'},
+];
+
+/// 释义所在的义组编号（形如「#0」），不在任何义组返回 null。
+String? synonymGroupOf(String token) {
+  for (var i = 0; i < synonymGroups.length; i++) {
+    if (synonymGroups[i].contains(token)) return '#$i';
+  }
+  return null;
 }

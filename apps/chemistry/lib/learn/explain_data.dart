@@ -59,6 +59,9 @@ ExplainLibrary parseExplainScripts(
         'reviewedBy': c['reviewedBy'],
         'reviewedAt': c['reviewedAt'],
         'captions': c['narration'] ?? const [],
+        // 决定 0095：单元片挂到多课时只放本课这一段；没填就从头放。
+        'startSec': f == null ? null : f['startSec'],
+        'endSec': f == null ? null : f['endSec'],
       });
       if (clip != null) clips.add(clip);
     }

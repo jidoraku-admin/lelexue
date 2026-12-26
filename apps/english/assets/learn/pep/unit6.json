@@ -179,7 +179,7 @@
         },
         {
           "type": "pattern",
-          "text": "Project 生日卡：先读生日邀请卡，圈出卡上的数字（日期、时间、岁数）；再自己做一张生日卡送给朋友。",
+          "text": "Project 生日卡：先读生日卡，圈出卡上的数字（日期、时间、岁数）；再自己做一张生日卡送给朋友，说 Happy birthday!，对方答 Thanks!",
           "words": [
             "cake",
             "old"
@@ -187,22 +187,22 @@
         },
         {
           "type": "pattern",
-          "text": "送卡时说 Happy birthday!，对方答 Thanks!。想知道年龄可以问 How old are you?，回答 I'm ___ years old.",
+          "text": "送卡时一起说：Happy birthday! 对方答 Thanks! 还可以问 How old are you? 再回答 I'm ___ years old.",
           "words": [
             "old"
           ]
         },
         {
           "type": "pattern",
-          "text": "Self-check 自我检查：对着四条 I can…（问年龄和数量、数 1–10、在不同场合用 1–10、读写 Vv–Zz），选一个小怪物表情给自己评一评：还要帮忙 / 基本会了 / 我会了。"
+          "text": "Self-check 自我检查：能问年龄和数量、数 1–10、在不同场合用 1–10、读写 Vv–Zz。对着四条 I can…，选一个小怪物表情给自己评一评：还要帮忙 / 基本会了 / 我会了。"
         },
         {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
-            "prompt": "朋友过生日，你应该说？",
+            "prompt": "朋友收到你的生日卡，你说 Happy birthday!，他会答？",
             "options": [
-              "Happy birthday!",
+              "Thanks!",
               "How many?",
               "Here you are."
             ],

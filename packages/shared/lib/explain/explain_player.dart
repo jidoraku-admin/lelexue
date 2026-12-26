@@ -2,11 +2,17 @@
 /// 读每课脚本＋片段清单：有已人看通过的成片就播放（复用 [StoryFilmBackend]，视频视图由接入方放在上方），
 /// 缺片、未人看、地址无法解析或打开失败时显示文字讲解（是什么/为什么/演示）兜底；
 /// 课有互动演示数据时，在下方显示对应模板。不含任何一科内容。
+///
+/// 决定 0095：
+/// - 片子画面里已有字幕，外挂字幕文件（清单里的 subtitle/subtitleFile）只作登记与无障碍备用，本播放器不叠加显示。
+/// - 片段带起止秒数（[ExplainClip.start]/[ExplainClip.end]）时，进课只放本课这一段：打开后定位到起点，
+///   播到止点自动暂停，「重看」回到起点；另有「看整部」入口从头放整部片，可再点「只看本课」回到本段。
 library explain_player;
 
 import 'package:material_ui/material_ui.dart';
 
 import '../story_film/story_film.dart';
+import '../widgets/lx_frame.dart';
 import '../widgets/lx_ui.dart';
 import '../widgets/ui_kit.dart';
 import 'explain.dart';
@@ -35,7 +41,21 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
   bool _ready = false;
   bool _failed = false;
 
+  /// 点了「看整部」：不再限制在本课这一段。
+  bool _whole = false;
+
   ExplainClip? get _clip => widget.lesson.playableClip;
+
+  /// 本课这段的起点（没填或看整部时为 0）。
+  Duration get _start =>
+      _whole ? Duration.zero : (_clip?.start ?? Duration.zero);
+
+  /// 本课这段的止点（没填、不合理或看整部时为 null，放到结尾）。
+  Duration? get _end {
+    final e = _whole ? null : _clip?.end;
+    if (e == null || e <= _start) return null;
+    return e;
+  }
 
   @override
   void initState() {
@@ -54,6 +74,7 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
       final b = widget.backendFactory();
       _backend = b;
       await b.open(uri); // 只打开，不自动播放
+      if (_start > Duration.zero) await b.seekTo(_start); // 本课这段的起点
       if (!mounted) return;
       b.addListener(_tick);
       setState(() => _ready = true);
@@ -69,7 +90,35 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
   }
 
   void _tick() {
+    final b = _backend, e = _end;
+    // 播到本课这段的止点：自动暂停（不往下放别的课）
+    if (b != null && e != null && b.isPlaying && b.position >= e) {
+      _guard(b.pause);
+    }
     if (mounted) setState(() {});
+  }
+
+  /// 本课这段已放完（停在止点或之后）。
+  bool _atEnd(StoryFilmBackend b) {
+    final e = _end;
+    return e != null && b.position >= e;
+  }
+
+  Future<void> _playFromStart(StoryFilmBackend b) => _guard(() async {
+        await b.seekTo(_start);
+        await b.play();
+      });
+
+  void _setWhole(StoryFilmBackend b, bool whole) {
+    setState(() => _whole = whole);
+    if (whole) {
+      _playFromStart(b); // 用户点了「看整部」才放，从头开始
+    } else {
+      _guard(() async {
+        await b.pause();
+        await b.seekTo(_start);
+      });
+    }
   }
 
   @override
@@ -94,30 +143,47 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
     final clip = _clip!;
     final total = b.duration > Duration.zero ? b.duration : clip.duration;
     final pos = b.position;
+    // 进度条只覆盖本课这一段（看整部时是整部）
+    final lo = _start.inMilliseconds.toDouble();
+    final hiMs = (_end ?? total).inMilliseconds.toDouble();
+    final hi = hiMs > lo ? hiMs : lo + 1;
     return Column(children: [
       Slider(
         key: const Key('explainSeek'),
-        value: pos.inMilliseconds.clamp(0, total.inMilliseconds).toDouble(),
-        max: total.inMilliseconds <= 0 ? 1 : total.inMilliseconds.toDouble(),
+        value: pos.inMilliseconds.toDouble().clamp(lo, hi).toDouble(),
+        min: lo,
+        max: hi,
         onChanged: (v) =>
             _guard(() => b.seekTo(Duration(milliseconds: v.round()))),
       ),
       Row(children: [
         Expanded(
           child: LxButton.primary(
-              label: b.isPlaying ? '暂停' : (pos > Duration.zero ? '继续' : '播放'),
-              onPressed: () => _guard(b.isPlaying ? b.pause : b.play)),
+              label: b.isPlaying ? '暂停' : (pos > _start ? '继续' : '播放'),
+              onPressed: () {
+                if (b.isPlaying) {
+                  _guard(b.pause);
+                } else if (_atEnd(b)) {
+                  _playFromStart(b); // 本段放完再点：从本段起点重放
+                } else {
+                  _guard(b.play);
+                }
+              }),
         ),
         const SizedBox(width: 8),
         Expanded(
           child: LxButton.secondary(
-              label: '重看',
-              onPressed: () => _guard(() async {
-                    await b.seekTo(Duration.zero);
-                    await b.play();
-                  })),
+              label: '重看', onPressed: () => _playFromStart(b)),
         ),
       ]),
+      if (clip.hasRange) ...[
+        const SizedBox(height: 8),
+        LxButton.secondary(
+          key: Key(_whole ? 'explainLessonPart' : 'explainWholeFilm'),
+          label: _whole ? '只看本课' : '看整部',
+          onPressed: () => _setWhole(b, !_whole),
+        ),
+      ],
     ]);
   }
 
@@ -147,7 +213,7 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
     final showVideo = !_failed && _ready && b != null;
     final waiting = !_failed && !_ready;
     final demo = widget.lesson.demo;
-    return SingleChildScrollView(
+    return LxCenteredScroll(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(widget.lesson.title,
             style: const TextStyle(

@@ -3,6 +3,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'recipe_test_helpers.dart';
 import 'package:lelexue_chemistry/content/lessons.dart';
 import 'package:lelexue_chemistry/content/recipe_data.dart';
 import 'package:lelexue_chemistry/entry.dart';
@@ -246,6 +247,7 @@ void main() {
     for (final s in r.steps.skip(5)) {
       await pickCorrect(tester, s);
     }
+    await finishIfPending(tester);
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     expect(find.byType(SettlementPanel), findsOneWidget);
     expect(find.text('下一步'), findsWidgets);
@@ -288,6 +290,7 @@ void main() {
     expect(find.text('✓ ${s.ops[0].card}'), findsOneWidget);
     expect(find.byKey(const Key('recipe-nudge')), findsNothing);
     await tapOp(tester, s.ops[1].card, 'lamp');
+    await finishIfPending(tester);
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
   });
 
@@ -327,7 +330,8 @@ void main() {
     await tapOp(tester, s.decoys[1].label, 'beaker');
     expect(find.byKey(const Key('recipe-downgraded')), findsOneWidget);
     expect(find.byKey(const Key('recipe-hint')), findsOneWidget);
-    expect(cardCount(tester), s.ops.length + 2);
+    // 标准档摆 2 张干扰卡，前面两次已经用掉（划掉后不能再拖）。
+    expect(cardCount(tester), s.ops.length);
     // 辨别变化台面：冰块放进烧杯后冰变成水（状态更新，画面留 golden）。
     await tapOp(tester, s.ops[0].card, s.ops[0].zone);
     await expectLater(
@@ -361,6 +365,7 @@ void main() {
     expect(find.byKey(const Key('recipe-nudge')), findsOneWidget);
     await tester.tap(find.text('C'));
     await tester.pumpAndSettle();
+    await finishIfPending(tester);
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
   });
 
@@ -425,6 +430,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('第 1 / 1 步'), findsOneWidget);
     await pickCorrect(tester, r.steps.firstWhere((e) => e.id == 'r2-s2'));
+    await finishIfPending(tester);
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     expect(p.wrongCount, 0);
     expect(p.isCleared('u01.l2'), isFalse);
@@ -464,6 +470,7 @@ void main() {
     for (final s in recipeIn(recipes, 'u01.l2')!.steps) {
       await pickCorrect(tester, s);
     }
+    await finishIfPending(tester);
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     await tester.tap(find.text('回到课'));
     await tester.pumpAndSettle();
