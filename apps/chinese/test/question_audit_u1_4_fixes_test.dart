@@ -160,4 +160,11 @@ void main() {
     expect(c['pinyin'], 'tūn');
     expect(c['words'], contains('吞咽'));
   });
+
+  test('B4：U1 tr17 换为第 1 课词语表词（山坡），不再用第 6 课的炎热', () {
+    final q = _byId(_json('chinese-unit1.json'), 'tr17');
+    expect(q['sentence'], contains('山顶'));
+    expect(_answer(q), '山坡');
+    expect(q['options'], isNot(contains('炎热')));
+  });
 }

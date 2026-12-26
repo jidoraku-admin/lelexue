@@ -515,17 +515,17 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "三伏天，太阳火辣辣的，天气十分___。"
+        "text": "放学后，我们沿着___爬到山顶。"
       },
       "options": [
         {
-          "text": "炎热"
+          "text": "山坡"
         },
         {
-          "text": "凉爽"
+          "text": "课文"
         },
         {
-          "text": "寒冷"
+          "text": "声音"
         }
       ],
       "answer": {
@@ -537,7 +537,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「炎热」，放进句子里意思才通顺。"
+        "text": "这里应选「山坡」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
