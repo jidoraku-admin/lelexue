@@ -216,6 +216,18 @@
       ]
     },
     {
+      "id": "tm-u05-k006",
+      "knowledgePointId": "chemistry.g9.v1.u05.k006",
+      "level": 1,
+      "title": "三合一消除：配平与条件、气体符号",
+      "explain": "配平是在化学式前面加系数，使两边原子个数相等；条件写在等号上方；生成物中的气体在化学式后标↑。",
+      "groups": [
+        {"id": "eq-balance", "name": "配平", "symbol": "化学式前加系数", "picture": "⚖️", "reason": "配平是在化学式前面添上适当的系数，使等号两边每种原子的个数相等，只能改系数，不能改化学式里的小数字。"},
+        {"id": "eq-cond", "name": "反应条件", "symbol": "点燃、加热、通电", "picture": "🔥", "reason": "反应条件写在等号上方，如点燃、加热（△）、通电、催化剂等，不是反应物也不是生成物。"},
+        {"id": "eq-gas", "name": "气体符号", "symbol": "↑", "picture": "🫧", "reason": "反应物中没有气体而生成物中有气体时，在气体的化学式后标「↑」，如 2KMnO₄ 加热 K₂MnO₄ + MnO₂ + O₂↑。"}
+      ]
+    },
+    {
       "id": "tm-u05-k005",
       "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "level": 1,
