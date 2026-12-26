@@ -196,4 +196,22 @@ void main() {
       );
     }
   });
+
+  testWidgets('找角活动角：要求锐角时起始是钝角，必须拖过才算拼出来', (t) async {
+    await t.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: MovableAngleTool(goal: AngleTarget.acute)),
+      ),
+    );
+    expect(find.textContaining('拼出来了'), findsNothing);
+    final pad = t.getTopLeft(find.byKey(const Key('find-angle-tool-pad')));
+    // 在钝角位置按一下（左上方）不算拼出。
+    final g = await t.startGesture(pad + const Offset(10, 46));
+    await t.pump();
+    expect(find.textContaining('拼出来了'), findsNothing);
+    await g.moveTo(pad + const Offset(130, 80));
+    await t.pump();
+    await g.up();
+    expect(find.textContaining('拼出来了'), findsOneWidget);
+  });
 }

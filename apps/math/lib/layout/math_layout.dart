@@ -139,9 +139,13 @@ class MathPinnedActions extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     children: [
       if (header != null)
-        Padding(
-          padding: EdgeInsets.fromLTRB(horizontal, 16, horizontal, 0),
-          child: header,
+        // 不透明底：内容滚到题干下面时不和题干文字叠在一起。
+        ColoredBox(
+          color: Theme.of(context).scaffoldBackgroundColor,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(horizontal, 16, horizontal, 8),
+            child: header,
+          ),
         ),
       Expanded(
         child: SingleChildScrollView(
