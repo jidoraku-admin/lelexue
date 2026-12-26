@@ -2,18 +2,24 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/explain/explain_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
+import '../data/english_assets.dart';
 import '../data/speech_player.dart';
+import '../domain/word_art_index.dart';
 import 'word_icon.dart';
 
 /// 英语「学」页讲明白分屏（EN-T-451）：是什么、为什么、演示每屏都有配图和朗读喇叭，
 /// 不再是纯文字。配图用本屏文字里出现的英文词的专门图标（沿用 EN-T-410 映射，不用首字圆标），
 /// 没有可配的词时用本屏的主题图标。喇叭播本屏（缺则本课）里有私有库配音的英文词句。
 class ExplainScreenVisual {
-  const ExplainScreenVisual(this.icons, this.words);
+  const ExplainScreenVisual(this.icons, this.words, [this.arts = const []]);
   final List<IconData> icons;
   final List<String> words;
+
+  /// 与 [icons] 同序：该词没有专门图标但有自制插画时的资源路径，否则为 null。
+  final List<String?> arts;
 }
 
 final RegExp _enChunk = RegExp(r"[A-Za-z][A-Za-z' ,.!?]*[A-Za-z!?.]|[A-Za-z]");
@@ -32,12 +38,30 @@ List<String> explainEnglishChunks(String text) {
 ExplainScreenVisual explainScreenVisual(String text, IconData fallback) {
   final icons = <IconData>[];
   final words = <String>[];
+  final arts = <String?>[];
   for (final chunk in explainEnglishChunks(text)) {
-    final cands = [chunk, ...chunk.split(RegExp(r'\s+'))];
+    final parts = chunk.split(RegExp(r'\s+'));
+    // 复数词（apples、flowers）退回单数找图标。
+    final cands = [
+      chunk,
+      ...parts,
+      ...parts
+          .where((w) => w.length > 3 && w.toLowerCase().endsWith('s'))
+          .map((w) => w.substring(0, w.length - 1)),
+    ];
     for (final w in cands) {
       final i = wordIcon(w);
       if (i != null && !icons.contains(i)) {
         icons.add(i);
+        arts.add(null);
+        words.add(w.replaceAll(RegExp(r'[!?.,]'), ''));
+        break;
+      }
+      // 没有专门图标但有自制插画的词（如 elephant）用插画。
+      final a = i == null ? wordArtAssetFor(w) : null;
+      if (a != null && !arts.contains(a)) {
+        icons.add(Icons.image_outlined);
+        arts.add(a);
         words.add(w.replaceAll(RegExp(r'[!?.,]'), ''));
         break;
       }
@@ -45,7 +69,7 @@ ExplainScreenVisual explainScreenVisual(String text, IconData fallback) {
     if (icons.length >= 4) break;
   }
   if (icons.isEmpty) return ExplainScreenVisual([fallback], const []);
-  return ExplainScreenVisual(icons, words);
+  return ExplainScreenVisual(icons, words, arts);
 }
 
 /// 本屏文字里没有可配图的词时，改用本课其他屏出现的英文词配图（仍是专门图标，不是主题图标）。
@@ -56,9 +80,26 @@ ExplainScreenVisual explainLessonVisual(
 ) {
   final own = explainScreenVisual(text, fallback);
   if (own.words.isNotEmpty) return own;
-  final all = lesson.script.sections.map((s) => s.value).join(' ');
+  final all = [
+    ...lesson.script.sections.map((s) => s.value),
+    ..._demoStrings(lesson.demo?.data),
+  ].join(' ');
   final shared = explainScreenVisual(all, fallback);
   return shared.words.isNotEmpty ? shared : own;
+}
+
+Iterable<String> _demoStrings(Object? v) sync* {
+  if (v is String) {
+    yield v;
+  } else if (v is Map) {
+    for (final e in v.values) {
+      yield* _demoStrings(e);
+    }
+  } else if (v is Iterable) {
+    for (final e in v) {
+      yield* _demoStrings(e);
+    }
+  }
 }
 
 const _sectionIcon = {
@@ -241,7 +282,17 @@ class _ScreenCardState extends State<_ScreenCard> {
                         padding: const EdgeInsets.symmetric(horizontal: 8),
                         child: Column(
                           children: [
-                            Icon(v.icons[i], size: 40, color: LxColors.text),
+                            if (i < v.arts.length && v.arts[i] != null)
+                              SvgPicture.asset(
+                                v.arts[i]!,
+                                bundle: englishBundle,
+                                width: 40,
+                                height: 40,
+                                errorBuilder: (_, _, _) =>
+                                    Icon(v.icons[i], size: 40),
+                              )
+                            else
+                              Icon(v.icons[i], size: 40, color: LxColors.text),
                             if (i < v.words.length)
                               Text(
                                 v.words[i],

@@ -86,6 +86,8 @@ class _ShopStallPageState extends State<ShopStallPage> {
     final ok = r.noteResult(result.completed);
     if (ok && clean) _firstTry++;
     setState(() {
+      // 摆错一次，字幕就放开（算多听了一遍）：看文字不算错。
+      if (!ok) _listens++;
       _message = ok
           ? '顾客满意了！${r.current.sentence}${r.current.total > 0 ? ' 收钱：${r.current.total} 元' : ''}'
           : r.justSimplified

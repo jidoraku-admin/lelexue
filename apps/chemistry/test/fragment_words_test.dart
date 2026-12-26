@@ -20,8 +20,11 @@ void main() {
       for (final l in lv)
         for (final t in l.targets) t.id: t.text,
     };
-    expect(texts['h2o2'], 'H₂O₂');
-    expect(texts['mno2'], 'MnO₂');
+    expect(texts['name-h2o2'], '过氧化氢');
+    expect(texts['name-mno2'], '二氧化锰');
+    for (final id in ['h2o2', 'kmno4', 'k2mno4', 'no2-u2k6b', 'o3-u2k6b', 'co-u2k6']) {
+      expect(texts.containsKey(id), isFalse, reason: '$id 第二单元超纲化学式已换成名称');
+    }
     expect(texts['co2'], 'CO₂');
     expect(texts['fe3o4'], 'Fe₃O₄');
     expect(texts['name-fe3o4'], '四氧化三铁');
@@ -49,10 +52,10 @@ void main() {
   });
 
   test('判定：顺序须一致，未凑够不判', () {
-    final t = _levels().first.targets.first; // H₂O₂
-    expect(judgeFragments(t, ['H', '₂']), FragmentVerdict.incomplete);
-    expect(judgeFragments(t, ['H', '₂', 'O', '₂']), FragmentVerdict.correct);
-    expect(judgeFragments(t, ['₂', 'H', 'O', '₂']), FragmentVerdict.wrong);
+    final t = _levels().first.targets.first; // 过氧化氢
+    expect(judgeFragments(t, ['过', '氧']), FragmentVerdict.incomplete);
+    expect(judgeFragments(t, ['过', '氧', '化', '氢']), FragmentVerdict.correct);
+    expect(judgeFragments(t, ['氧', '过', '化', '氢']), FragmentVerdict.wrong);
   });
 
   test('数据校验：缺字段报错', () {
@@ -98,8 +101,8 @@ void main() {
       }
     }
 
-    // 目标 1 H₂O₂：先拼错。
-    await spell(['O', 'O', '₂', 'H']);
+    // 目标 1 过氧化氢：先拼错。
+    await spell(['氧', '过', '化', '氢']);
     expect(find.byKey(const Key('fw-note')), findsOneWidget);
     expect(find.text('已拼好 0/4 个'), findsOneWidget);
 

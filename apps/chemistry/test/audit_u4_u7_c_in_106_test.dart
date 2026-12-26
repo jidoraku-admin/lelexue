@@ -52,4 +52,34 @@ void main() {
       expect(File(f).readAsStringSync().contains('电解质'), isFalse, reason: f);
     }
   });
+
+  test('T9b/O8/O9：能量变化倒水分类只留教材例子，k005-b 整关删除', () {
+    final s =
+        File('assets/rj/g9a/data/chemistry_pour_sort.json').readAsStringSync();
+    expect(s.contains('ps-u07-k005-b'), isFalse);
+    for (final w in [
+      '干电池给手电筒',
+      '铅酸蓄电池',
+      '煅烧石灰石',
+      '化学能变电能',
+      '氢氧燃料电池',
+      '纽扣电池',
+    ]) {
+      expect(s.contains(w), isFalse, reason: w);
+    }
+    expect(s.contains('"id": "ps-u07-k005"'), isTrue);
+  });
+
+  test('T6：学页、讲解、倒水分类不再出现教材没有的小卵石/石英砂/蓬松棉', () {
+    for (final f in [
+      'assets/rj/g9a/learn/unit04.json',
+      'assets/rj/g9a/learn/explain_scripts.json',
+      'assets/rj/g9a/data/chemistry_pour_sort_u4_7.json',
+    ]) {
+      final s = File(f).readAsStringSync();
+      for (final w in ['小卵石', '石英砂', '蓬松棉']) {
+        expect(s.contains(w), isFalse, reason: '$f $w');
+      }
+    }
+  });
 }

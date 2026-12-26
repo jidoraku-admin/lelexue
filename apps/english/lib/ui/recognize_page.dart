@@ -129,60 +129,77 @@ class _RecognizePageState extends State<RecognizePage> {
     // 作答后 _round 已推进，展示刚答的那一题直到提示结束。
     final shown = _locked ? _round.currentIndex - 1 : _round.currentIndex;
     final q = _round.questions[shown];
-    return Column(
-      children: [
-        Text(
-          '第 ${shown + 1} / ${_round.questions.length} 题',
-          key: const Key('rec-progress'),
-        ),
-        const SizedBox(height: 16),
-        _picture(q),
-        const SizedBox(height: 8),
-        Text(q.stem, key: const Key('rec-meaning')),
-        SizedBox(
-          height: 32,
-          child: _lastOk == null
-              ? null
-              : Text(
-                  _lastOk! ? '答对了！' : '✗ 答错了，正确答案是 ${q.options[q.answerIndex]}',
-                  key: const Key('rec-feedback'),
-                  style: TextStyle(
-                    fontFamily: LxTheme.fontFamily,
-                    fontWeight: FontWeight.w700,
-                    color: _lastOk!
-                        ? const Color(0xFF2E7D32)
-                        : const Color(0xFFC62828),
+    // 居中、限宽（EN-T-515）：手机上不再偏左，宽屏也不拉得过长。
+    return Center(
+      child: SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: Column(
+            children: [
+              Text(
+                '第 ${shown + 1} / ${_round.questions.length} 题',
+                key: const Key('rec-progress'),
+              ),
+              const SizedBox(height: 16),
+              _picture(q),
+              const SizedBox(height: 8),
+              // 中文意思答完题才出现：先看图选词，不把答案摆在图下面（EN-T-515）。
+              SizedBox(
+                height: 24,
+                child: _lastOk == null
+                    ? null
+                    : Text(q.stem, key: const Key('rec-meaning')),
+              ),
+              SizedBox(
+                height: 48,
+                child: _lastOk == null
+                    ? null
+                    : Text(
+                        _lastOk!
+                            ? '答对了！'
+                            : '✗ 答错了，正确答案是 ${q.options[q.answerIndex]}',
+                        key: const Key('rec-feedback'),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: LxTheme.fontFamily,
+                          fontWeight: FontWeight.w700,
+                          color: _lastOk!
+                              ? const Color(0xFF2E7D32)
+                              : const Color(0xFFC62828),
+                        ),
+                      ),
+              ),
+              for (var i = 0; i < q.options.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: DecoratedBox(
+                    key: i == _chosen && _lastOk == false
+                        ? Key('rec-wrong-$i')
+                        : null,
+                    position: DecorationPosition.foreground,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      border: i == _chosen && _lastOk == false
+                          ? Border.all(color: const Color(0xFFC62828), width: 3)
+                          : null,
+                    ),
+                    child: ChoiceTile(
+                      key: Key('rec-option-$i'),
+                      subject: 'english',
+                      label: q.options[i],
+                      state: (i == _reveal || (_lastOk == true && i == _chosen))
+                          ? ChoiceState.correct
+                          : (i == _chosen
+                                ? ChoiceState.selected
+                                : ChoiceState.normal),
+                      onTap: _locked ? null : () => _choose(i),
+                    ),
                   ),
                 ),
-        ),
-        for (var i = 0; i < q.options.length; i++)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: DecoratedBox(
-              key: i == _chosen && _lastOk == false
-                  ? Key('rec-wrong-$i')
-                  : null,
-              position: DecorationPosition.foreground,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                border: i == _chosen && _lastOk == false
-                    ? Border.all(color: const Color(0xFFC62828), width: 3)
-                    : null,
-              ),
-              child: ChoiceTile(
-                key: Key('rec-option-$i'),
-                subject: 'english',
-                label: q.options[i],
-                state: (i == _reveal || (_lastOk == true && i == _chosen))
-                    ? ChoiceState.correct
-                    : (i == _chosen
-                          ? ChoiceState.selected
-                          : ChoiceState.normal),
-                onTap: _locked ? null : () => _choose(i),
-              ),
-            ),
+            ],
           ),
-      ],
+        ),
+      ),
     );
   }
 }

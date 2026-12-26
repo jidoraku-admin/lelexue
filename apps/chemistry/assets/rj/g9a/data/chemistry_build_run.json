@@ -155,7 +155,7 @@
       "buildKey": "X5-1",
       "ok": {
         "sceneKey": "bubbles",
-        "caption": "试运行成功：氧气经加湿过滤仓冒出气泡，湿润后输出。"
+        "caption": "试运行成功：反应仓里产生氧气，从出气口输出。"
       },
       "failReasons": [
         {
@@ -168,7 +168,7 @@
           "slotId": "sl2",
           "wrongPartId": "p4",
           "sceneKey": "still",
-          "message": "导管不入水，气体直接出来，看不到气泡，也起不到湿润作用。"
+          "message": "出气口被封死，氧气输不出来，供氧器没法使用。"
         },
         {
           "slotId": "sl3",
