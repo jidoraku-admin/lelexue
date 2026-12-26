@@ -466,6 +466,66 @@
           "reason": "电解水时正极产生氧气 O₂，能使带火星的木条复燃。"
         }
       ]
+    },
+    {
+      "id": "tm-u06-k008",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 1,
+      "title": "三合一消除：实验室制二氧化碳的物质",
+      "explain": "实验室用大理石（碳酸钙）与稀盐酸反应制二氧化碳，同时生成氯化钙和水。",
+      "groups": [
+        {
+          "id": "caco3",
+          "name": "碳酸钙",
+          "symbol": "CaCO₃",
+          "picture": "🪨",
+          "reason": "大理石的主要成分是碳酸钙 CaCO₃，是制二氧化碳的固体药品。"
+        },
+        {
+          "id": "hcl",
+          "name": "盐酸",
+          "symbol": "HCl",
+          "picture": "🧪",
+          "reason": "稀盐酸中的氯化氢 HCl 与碳酸钙反应，反应速率适中。"
+        },
+        {
+          "id": "cacl2",
+          "name": "氯化钙",
+          "symbol": "CaCl₂",
+          "picture": "🧂",
+          "reason": "碳酸钙与盐酸反应除生成二氧化碳和水外，还生成易溶的氯化钙 CaCl₂。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u07-k007",
+      "knowledgePointId": "chemistry.g9.v1.u07.k007",
+      "level": 1,
+      "title": "三合一消除：化石燃料燃烧带来的气体",
+      "explain": "化石燃料燃烧会排出二氧化硫、二氧化氮等气体，溶于雨水形成酸雨；燃烧还产生二氧化碳，增强温室效应。",
+      "groups": [
+        {
+          "id": "so2",
+          "name": "二氧化硫",
+          "symbol": "SO₂",
+          "picture": "☁️",
+          "reason": "含硫煤燃烧生成二氧化硫 SO₂，是形成酸雨的主要气体之一。"
+        },
+        {
+          "id": "no2",
+          "name": "二氧化氮",
+          "symbol": "NO₂",
+          "picture": "🚗",
+          "reason": "汽车尾气等高温燃烧会产生氮氧化物如 NO₂，也会造成酸雨。"
+        },
+        {
+          "id": "co2",
+          "name": "二氧化碳",
+          "symbol": "CO₂",
+          "picture": "🌡️",
+          "reason": "化石燃料燃烧产生二氧化碳 CO₂，排放过多会加剧温室效应。"
+        }
+      ]
     }
   ]
 }
