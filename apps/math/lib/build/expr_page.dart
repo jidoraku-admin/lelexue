@@ -185,6 +185,7 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
     final item = _item;
     final trace = _executed ? traceSteps(item, _order) : null;
     return SingleChildScrollView(
+      key: ValueKey('expr-scroll-$_index'),
       padding: const EdgeInsets.all(24),
       child: Column(
         children: [

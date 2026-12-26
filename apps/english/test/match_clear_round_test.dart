@@ -32,15 +32,17 @@ int _other(MatchClearRound r, int i) =>
     );
 
 void main() {
-  test('每对初始都相邻，且中英各一张', () {
+  test('每对中英各一张，位置随机散放，不再每对都相邻（EN-T-507）', () {
+    var notAdjacent = 0;
     for (var seed = 0; seed < 20; seed++) {
       final r = MatchClearRound(pairs: _pairs(8), rows: 4, cols: 4, seed: seed);
       for (var i = 0; i < 16; i++) {
         final p = _partner(r, i);
-        expect(r.adjacent(i, p), isTrue, reason: 'seed $seed cell $i');
         expect(r.board[i].isEnglish, isNot(r.board[p].isEnglish));
+        if (!r.adjacent(i, p)) notAdjacent++;
       }
     }
+    expect(notAdjacent, greaterThan(20 * 16 ~/ 2), reason: '大多数搭档应不挨着');
   });
 
   test('相邻配对即消除，清空棋盘完成并产出已学内容', () {

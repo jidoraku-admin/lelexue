@@ -78,7 +78,8 @@ class _RuinPuzzlePageState extends State<RuinPuzzlePage> {
 
   void _afterSubmit(SortResult result) {
     final r = _round!;
-    final clean = r.wrongInItem == 0;
+    // EN-T-505：错一次再按提示拼对仍算对（原来错一次整段就 0 分，一课只有一段时整局 0 星）。
+    final clean = r.wrongInItem <= 1;
     final ok = r.noteResult(result.completed);
     if (ok && clean) _firstTry++;
     setState(() {

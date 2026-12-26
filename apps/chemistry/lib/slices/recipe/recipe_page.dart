@@ -30,6 +30,8 @@ class RecipePage extends StatefulWidget {
 }
 
 class _RecipePageState extends State<RecipePage> {
+  final ScrollController _scroll = ScrollController();
+  final GlobalKey _tailKey = GlobalKey();
   RecipeTier? _tier;
   int _index = 0;
   bool _hintShown = false;
@@ -234,6 +236,12 @@ class _RecipePageState extends State<RecipePage> {
   }
 
   @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final r = widget.recipe;
     return LessonScaffold(
@@ -284,71 +292,91 @@ class _RecipePageState extends State<RecipePage> {
     );
   }
 
+  /// 矮屏手机上放不下时，自动滚到提示和卡片处（只在它们不在屏幕里时才滚，滚得最少）。
+  void _revealTail() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final c = _tailKey.currentContext;
+      if (!mounted || c == null) return;
+      Scrollable.ensureVisible(
+        c,
+        duration: const Duration(milliseconds: 150),
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      );
+    });
+  }
+
   Widget _buildStep() {
     final s = _steps[_index];
     final tier = _tier!;
-    return ListView(
-      children: [
-        Text(
-          '第 ${_index + 1} / ${_steps.length} 步',
-          key: const Key('recipe-progress'),
-          style: const TextStyle(color: LxColors.text),
-        ),
-        if (_lastWhy != null) ...[
-          const SizedBox(height: 4),
+    if (s.handsOn) _revealTail();
+    return SingleChildScrollView(
+      controller: _scroll,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
           Text(
-            '做对了 ✓ $_lastWhy',
-            key: const Key('recipe-last-why'),
+            '第 ${_index + 1} / ${_steps.length} 步',
+            key: const Key('recipe-progress'),
             style: const TextStyle(color: LxColors.text),
           ),
-        ],
-        const SizedBox(height: 12),
-        LxCard(
-          large: true,
-          child: Text(
-            s.prompt,
-            key: const Key('recipe-prompt'),
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: LxColors.text,
+          if (_lastWhy != null) ...[
+            const SizedBox(height: 4),
+            Text(
+              '做对了 ✓ $_lastWhy',
+              key: const Key('recipe-last-why'),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: LxColors.text, fontSize: 13),
             ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        if (s.handsOn)
-          ..._handsOn(s)
-        else
-          for (final o in _options(s, _index))
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: ChoiceTile(
-                subject: 'chemistry',
-                label: o,
-                onTap: () => _pick(s, o),
+          ],
+          const SizedBox(height: 12),
+          LxCard(
+            large: true,
+            child: Text(
+              s.prompt,
+              key: const Key('recipe-prompt'),
+              style: TextStyle(
+                fontSize: s.handsOn ? 16 : 18,
+                fontWeight: FontWeight.bold,
+                color: LxColors.text,
               ),
             ),
-        if (_downgraded)
-          const Text(
-            '已为你换成标准档，提示已打开，慢慢来。',
-            key: Key('recipe-downgraded'),
-            style: TextStyle(color: LxColors.text),
           ),
-        if (!s.handsOn) ..._messageCard(),
-        if (_hintShown)
-          Text(
-            '想一想：${s.hint}',
-            key: const Key('recipe-hint'),
-            style: const TextStyle(color: LxColors.text),
-          )
-        else if (tier == RecipeTier.standard)
-          LxButton.secondary(
-            key: const Key('recipe-hint-button'),
-            label: '看提示',
-            expand: false,
-            onPressed: () => setState(() => _hintShown = true),
-          ),
-      ],
+          SizedBox(height: s.handsOn ? 6 : 12),
+          if (s.handsOn)
+            ..._handsOn(s)
+          else
+            for (final o in _options(s, _index))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: ChoiceTile(
+                  subject: 'chemistry',
+                  label: o,
+                  onTap: () => _pick(s, o),
+                ),
+              ),
+          if (_downgraded)
+            const Text(
+              '已为你换成标准档，提示已打开，慢慢来。',
+              key: Key('recipe-downgraded'),
+              style: TextStyle(color: LxColors.text),
+            ),
+          if (!s.handsOn) ..._messageCard(),
+          if (_hintShown)
+            Text(
+              '想一想：${s.hint}',
+              key: const Key('recipe-hint'),
+              style: const TextStyle(color: LxColors.text),
+            )
+          else if (tier == RecipeTier.standard)
+            LxButton.secondary(
+              key: const Key('recipe-hint-button'),
+              label: '看提示',
+              expand: false,
+              onPressed: () => setState(() => _hintShown = true),
+            ),
+        ],
+      ),
     );
   }
 
@@ -356,10 +384,10 @@ class _RecipePageState extends State<RecipePage> {
     if (_message == null) return const [];
     return [
       Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
+        padding: const EdgeInsets.symmetric(vertical: 4),
         child: LxCard(
           color: _isMishapMsg ? const Color(0xFFFFEBEE) : LxColors.explainBg,
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(8),
           child: Text(
             _isMishapMsg ? '出事了：$_message' : '提示：$_message',
             key: const Key('recipe-nudge'),
@@ -379,85 +407,104 @@ class _RecipePageState extends State<RecipePage> {
         '做法：把卡片拖到台面的虚线框里（也可以先点卡片，再点虚线框）。'
         '${s.ops.length > 1 ? '这一步要做 ${s.ops.length} 个动作，已做 $_opIdx 个。' : ''}',
         key: const Key('recipe-how'),
-        style: const TextStyle(color: LxColors.text, fontSize: 13),
+        style: const TextStyle(color: LxColors.text, fontSize: 12),
       ),
-      const SizedBox(height: 8),
+      const SizedBox(height: 4),
       LayoutBuilder(
         builder: (context, box) {
-          final k = box.maxWidth / recipeBenchSize.width;
-          return Stack(
-            children: [
-              RecipeBench(
-                key: const Key('recipe-bench'),
-                scene: widget.recipe.benchScene ?? 'heat',
-                state: _bench,
-                mishap: _mishap,
-              ),
-              for (final z in zones)
-                Builder(
-                  builder: (_) {
-                    final r = recipeZoneRect(z, _bench);
-                    return Positioned(
-                      left: r.left * k,
-                      top: r.top * k,
-                      width: r.width * k,
-                      height: r.height * k,
-                      child: DragTarget<String>(
-                        onAcceptWithDetails: (d) => _drop(s, d.data, z),
-                        builder: (context, cand, _) => GestureDetector(
-                          key: Key('recipe-zone-$z'),
-                          behavior: HitTestBehavior.opaque,
-                          onTap: _selected == null
-                              ? null
-                              : () => _drop(s, _selected!, z),
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: _flashZone == z
-                                  ? const Color(0x44FF9800)
-                                  : cand.isNotEmpty
-                                  ? const Color(0x3326A69A)
-                                  : (_selected != null
-                                        ? const Color(0x1A26A69A)
-                                        : null),
-                              border: Border.all(
-                                color: _flashZone == z
-                                    ? const Color(0xFFFF9800)
-                                    : const Color(0xFF26A69A),
-                                width: _flashZone == z ? 3.5 : 1.4,
-                              ),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Align(
-                              alignment: Alignment.bottomRight,
-                              child: Padding(
-                                padding: const EdgeInsets.all(2),
-                                child: Text(
-                                  recipeZoneLabels[z] ?? z,
-                                  style: const TextStyle(
-                                    fontSize: 10,
-                                    color: Color(0xFF26A69A),
+          // 台面高度不超过屏幕高度的约 28%，矮屏手机上卡片和提示才不用滚动。
+          final screenH = MediaQuery.sizeOf(context).height;
+          final maxH = screenH < 1000 ? screenH * 0.28 : double.infinity;
+          final w = box.maxWidth
+              .clamp(0.0, maxH * recipeBenchSize.width / recipeBenchSize.height)
+              .toDouble();
+          final k = w / recipeBenchSize.width;
+          return RepaintBoundary(
+            child: Center(
+              child: SizedBox(
+                width: w,
+                child: Stack(
+                  children: [
+                    RecipeBench(
+                      key: const Key('recipe-bench'),
+                      scene: widget.recipe.benchScene ?? 'heat',
+                      state: _bench,
+                      mishap: _mishap,
+                    ),
+                    for (final z in zones)
+                      Builder(
+                        builder: (_) {
+                          final r = recipeZoneRect(z, _bench);
+                          return Positioned(
+                            left: r.left * k,
+                            top: r.top * k,
+                            width: r.width * k,
+                            height: r.height * k,
+                            child: DragTarget<String>(
+                              onAcceptWithDetails: (d) => _drop(s, d.data, z),
+                              builder: (context, cand, _) => GestureDetector(
+                                key: Key('recipe-zone-$z'),
+                                behavior: HitTestBehavior.opaque,
+                                onTap: _selected == null
+                                    ? null
+                                    : () => _drop(s, _selected!, z),
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    color: _flashZone == z
+                                        ? const Color(0x44FF9800)
+                                        : cand.isNotEmpty
+                                        ? const Color(0x3326A69A)
+                                        : (_selected != null
+                                              ? const Color(0x1A26A69A)
+                                              : null),
+                                    border: Border.all(
+                                      color: _flashZone == z
+                                          ? const Color(0xFFFF9800)
+                                          : const Color(0xFF26A69A),
+                                      width: _flashZone == z ? 3.5 : 1.4,
+                                    ),
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Align(
+                                    alignment: Alignment.bottomRight,
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(2),
+                                      child: Text(
+                                        recipeZoneLabels[z] ?? z,
+                                        style: const TextStyle(
+                                          fontSize: 10,
+                                          color: Color(0xFF26A69A),
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-                        ),
+                          );
+                        },
                       ),
-                    );
-                  },
+                  ],
                 ),
-            ],
+              ),
+            ),
           );
         },
       ),
-      ..._messageCard(),
-      const SizedBox(height: 12),
-      Wrap(
-        spacing: 8,
-        runSpacing: 8,
+      Column(
+        key: _tailKey,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final c in _cards(s))
-            _card(c, used: done.contains(c), burned: _burned.contains(c)),
+          ..._messageCard(),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final c in _cards(s))
+                _card(c, used: done.contains(c), burned: _burned.contains(c)),
+            ],
+          ),
         ],
       ),
       const SizedBox(height: 12),
@@ -467,8 +514,8 @@ class _RecipePageState extends State<RecipePage> {
   Widget _card(String label, {required bool used, bool burned = false}) {
     final chosen = _selected == label;
     Widget chip(bool dragging) => Container(
-      constraints: const BoxConstraints(minHeight: 44),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      constraints: const BoxConstraints(minHeight: 40),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: (used || burned)
             ? const Color(0xFFE8ECEF)

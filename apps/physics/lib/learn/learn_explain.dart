@@ -76,6 +76,9 @@ Map<String, ExplainLesson> applyFilmManifest(
             duration: Duration.zero,
             reviewedBy: '成片清单·已定稿',
             reviewedAt: at ?? DateTime.fromMillisecondsSinceEpoch(0),
+            // 决定 0095：单元片挂到多课时只放本课这一段；没填就从头放。
+            start: ExplainClip.secToDuration(e['startSec']),
+            end: ExplainClip.secToDuration(e['endSec']),
           ),
         ],
         demo: base.demo,

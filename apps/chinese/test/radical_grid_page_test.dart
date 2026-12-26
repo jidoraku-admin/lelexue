@@ -94,6 +94,8 @@ void main() {
     await tester.pump();
     expect(answers.where((a) => !a.correct).length, 1);
     expect(find.textContaining('还可以试 2 次'), findsOneWidget);
+    // CH-192：点错提示带出一个要找的字，不只说「不是」。
+    expect(find.textContaining('要找的字里有「'), findsOneWidget);
     await tester.tap(card(d.id));
     await tester.pump();
     expect(answers.length, 1);

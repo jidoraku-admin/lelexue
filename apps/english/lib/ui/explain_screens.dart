@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/explain/explain_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'package:flutter_tts/flutter_tts.dart';
+
 import '../data/speech_player.dart';
 import 'word_icon.dart';
 
@@ -46,6 +48,19 @@ ExplainScreenVisual explainScreenVisual(String text, IconData fallback) {
   return ExplainScreenVisual(icons, words);
 }
 
+/// 本屏文字里没有可配图的词时，改用本课其他屏出现的英文词配图（仍是专门图标，不是主题图标）。
+ExplainScreenVisual explainLessonVisual(
+  ExplainLesson lesson,
+  String text,
+  IconData fallback,
+) {
+  final own = explainScreenVisual(text, fallback);
+  if (own.words.isNotEmpty) return own;
+  final all = lesson.script.sections.map((s) => s.value).join(' ');
+  final shared = explainScreenVisual(all, fallback);
+  return shared.words.isNotEmpty ? shared : own;
+}
+
 const _sectionIcon = {
   '是什么': Icons.lightbulb_outline,
   '为什么': Icons.help_outline,
@@ -57,18 +72,34 @@ String explainDemoHint(String demoText) => '动手试一试：${demoText.trim()}
 
 typedef ExplainSpeak = Future<void> Function(String text);
 
+/// 设备朗读兜底（不上传、不依赖私有库）：本屏没有配音的英文词句时，用设备中文朗读本屏文字。
+Future<void> deviceSpeakZh(String text) async {
+  if (!SpeechPlayer.enabled) return;
+  try {
+    final tts = FlutterTts();
+    await tts.setLanguage('zh-CN');
+    await tts.speak(text);
+  } catch (_) {
+    // 设备没有朗读引擎时静默跳过。
+  }
+}
+
 class EnglishExplainScreens extends StatelessWidget {
   const EnglishExplainScreens({
     super.key,
     required this.lesson,
     this.speak,
     this.audioKeys,
+    this.deviceSpeak,
   });
 
   final ExplainLesson lesson;
 
   /// 朗读回调；默认用 [SpeechPlayer]。
   final ExplainSpeak? speak;
+
+  /// 设备朗读兜底回调；默认 [deviceSpeakZh]。
+  final ExplainSpeak? deviceSpeak;
 
   /// 有配音的文本集合；为 null 时不过滤（测试用）。
   final Set<String>? audioKeys;
@@ -86,12 +117,14 @@ class EnglishExplainScreens extends StatelessWidget {
           _ScreenCard(
             title: s.key,
             text: s.key == '演示' ? explainDemoHint(s.value) : s.value,
-            visual: explainScreenVisual(
+            visual: explainLessonVisual(
+              lesson,
               s.value,
               _sectionIcon[s.key] ?? Icons.menu_book,
             ),
             speakTexts: _speakTexts(explainEnglishChunks(s.value), all),
             speak: speak,
+            deviceSpeak: deviceSpeak,
           ),
       ],
     );
@@ -112,12 +145,14 @@ class _ScreenCard extends StatefulWidget {
     required this.visual,
     required this.speakTexts,
     required this.speak,
+    required this.deviceSpeak,
   });
   final String title;
   final String text;
   final ExplainScreenVisual visual;
   final List<String> speakTexts;
   final ExplainSpeak? speak;
+  final ExplainSpeak? deviceSpeak;
 
   @override
   State<_ScreenCard> createState() => _ScreenCardState();
@@ -126,8 +161,22 @@ class _ScreenCard extends StatefulWidget {
 class _ScreenCardState extends State<_ScreenCard> {
   SpeechPlayer? _player;
 
+  Future<void> _playOne(String t) async {
+    final f = widget.speak;
+    if (f != null) {
+      await f(t);
+    } else {
+      _player ??= SpeechPlayer();
+      await _player!.speak(t);
+    }
+  }
+
   Future<void> _play() async {
     final f = widget.speak;
+    if (widget.speakTexts.isEmpty) {
+      await (widget.deviceSpeak ?? deviceSpeakZh)(widget.text);
+      return;
+    }
     for (final t in widget.speakTexts) {
       if (f != null) {
         await f(t);
@@ -183,20 +232,26 @@ class _ScreenCardState extends State<_ScreenCard> {
                 alignment: WrapAlignment.center,
                 children: [
                   for (var i = 0; i < v.icons.length; i++)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: Column(
-                        children: [
-                          Icon(v.icons[i], size: 40, color: LxColors.text),
-                          if (i < v.words.length)
-                            Text(
-                              v.words[i],
-                              style: TextStyle(
-                                fontFamily: LxTheme.fontFamily,
-                                fontSize: 12,
+                    InkWell(
+                      key: Key('explainTap-${widget.title}-$i'),
+                      onTap: i < v.words.length
+                          ? () => _playOne(v.words[i])
+                          : null,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: Column(
+                          children: [
+                            Icon(v.icons[i], size: 40, color: LxColors.text),
+                            if (i < v.words.length)
+                              Text(
+                                v.words[i],
+                                style: TextStyle(
+                                  fontFamily: LxTheme.fontFamily,
+                                  fontSize: 12,
+                                ),
                               ),
-                            ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                 ],

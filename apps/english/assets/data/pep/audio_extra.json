@@ -51,6 +51,25 @@
     "Point to your ear.",
     "Point to your eye.",
     "Point to your mouth.",
-    "Wave your arm."
+    "Wave your arm.",
+    "Run like a dog.",
+    "Sleep like a cat.",
+    "Sing like a bird.",
+    "Hop like a rabbit.",
+    "Swim like a fish.",
+    "How many legs?",
+    "How many eyes?",
+    "How many toes?",
+    "How many wings?",
+    "How many heads?",
+    "How many children?",
+    "head",
+    "toes",
+    "wings",
+    "eyes",
+    "spider",
+    "bee",
+    "child",
+    "children"
   ]
 }

@@ -28,7 +28,7 @@ void main() {
     expect(right(0), '26 ℃'); // 20 + 6 × 1
     expect(right(1), '36 ℃'); // 30 + 3 × 2
     expect(right(2), '1 ℃'); // 10 ÷ 10
-    expect(right(3), '-4 ℃'); // 零下 4 格
+    expect(right(3), '−4 ℃'); // 零下 4 格
     expect(right(4), '37.5 ℃'); // 37 + 5 × 0.1
   });
 

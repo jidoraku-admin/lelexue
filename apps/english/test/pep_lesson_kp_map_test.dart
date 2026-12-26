@@ -15,7 +15,15 @@ import 'package:flutter_test/flutter_test.dart';
 ///    新增超纲词会立即报错。
 void main() {
   // 待补缺口（单元.板块.知识点）。补齐后从这里删除。
-  const knownGaps = <String>{};
+  // EN-T-503：这三项是教材页面上的拓展栏目（口令动作词、身体部位 chant、单双数），
+  // 词超出本单元词表，按「只教本单元与已学词、不超纲」暂不进学页，登记为缺口。
+  // U4 Start to read：ch023 解析去掉不存在的句子（EN-T-458）后，give us 练习只剩 ch022，待补一题。
+  const knownGaps = <String>{
+    'en.g3a.u03.a.listen-do',
+    'en.g3a.u06.b.chant-body',
+    'en.g3a.u06.b.odd-even',
+    'en.g3a.u04.b.start-to-read',
+  };
   // 已知超纲词（单元序号 -> 词）。EN-T-329/331 删除后从这里删除。
   const knownOutOfScope = <int, Set<String>>{};
 
@@ -245,6 +253,38 @@ void main() {
     expect(back.last['pages'], 'p91');
     for (final b in back) {
       expect(b['pages'], matches(RegExp(r'^p\d+(-\d+)?$')));
+    }
+  });
+
+  test('课本三个活动（听做、数身体部位、单双数）标为「活动，不要求掌握」并有对应小游戏（EN-T-511）', () {
+    const expected = {
+      'en.g3a.u03.a.listen-do': 'listen_do',
+      'en.g3a.u06.b.chant-body': 'count_parts',
+      'en.g3a.u06.b.odd-even': 'odd_even',
+    };
+    final activities = readJson('assets/data/pep/textbook_activities.json');
+    final byUnit = activities['units'] as Map<String, dynamic>;
+    final games = {
+      for (final u in byUnit.values) ...(u as Map<String, dynamic>).keys,
+    };
+    final found = <String, String>{};
+    void walk(Object? o) {
+      if (o is Map<String, dynamic>) {
+        final id = o['id'];
+        if (id is String && expected.containsKey(id)) {
+          expect(o['requirement'], 'activity', reason: id);
+          found[id] = o['activityGame'] as String;
+        }
+        o.values.forEach(walk);
+      } else if (o is List) {
+        o.forEach(walk);
+      }
+    }
+
+    walk(map);
+    expect(found, expected);
+    for (final g in found.values) {
+      expect(games, contains(g), reason: '小游戏 $g 要有数据');
     }
   });
 }

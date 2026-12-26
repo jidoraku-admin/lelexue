@@ -24,7 +24,7 @@ void main() {
       expect(ExplainTemplates.all, contains(d.template), reason: l.lessonId);
       expect(validateExplainDemo(d), isEmpty, reason: l.lessonId);
     }
-    expect(n, 14);
+    expect(n, 18);
   });
 
   test('短片未出片时走文字兜底，片段清单字段齐全', () {

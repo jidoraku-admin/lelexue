@@ -20,11 +20,11 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「热」。起始词语「热闹」，哪些词语可以接上？"
+        "text": "接龙字是「老」。起始词语「古老」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "炎热"
+          "text": "老师"
         },
         {
           "text": "飘扬"
@@ -46,84 +46,23 @@
         "lesson": 1,
         "chain": {
           "rule": "same-key",
-          "startWord": "热闹",
-          "startKey": "热",
+          "startWord": "古老",
+          "startKey": "老",
           "keys": [
-            "热",
+            "老",
             "扬",
             "粗",
             "洁"
           ]
         },
-        "hint": "看看哪些词语里也有「热」字。"
+        "hint": "看看哪些词语里也有「老」字。"
       },
       "explanation": {
-        "text": "「炎热」含有「热」字，可以接在「热闹」后面。"
+        "text": "「老师」含有「老」字，可以接在「古老」后面。"
       },
       "source": {
         "origin": "original",
-        "reference": "统编版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "pending_review"
-    },
-    {
-      "id": "chinese.g3a.u01.i203",
-      "subject": "chinese",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chinese.g3.v1.u01.k023"
-      ],
-      "itemType": "chinese.word_chain",
-      "difficulty": 2,
-      "stem": {
-        "text": "接龙字是「笛」。起始词语「风笛」，哪些词语可以接上？"
-      },
-      "options": [
-        {
-          "text": "汽笛"
-        },
-        {
-          "text": "狂欢"
-        },
-        {
-          "text": "放学"
-        },
-        {
-          "text": "阵雨"
-        }
-      ],
-      "answer": {
-        "kind": "multi",
-        "indexes": [
-          0
-        ]
-      },
-      "params": {
-        "lesson": 2,
-        "chain": {
-          "rule": "same-key",
-          "startWord": "风笛",
-          "startKey": "笛",
-          "keys": [
-            "笛",
-            "狂",
-            "学",
-            "阵"
-          ]
-        },
-        "hint": "看看哪些词语里也有「笛」字。"
-      },
-      "explanation": {
-        "text": "「汽笛」含有「笛」字，可以接在「风笛」后面。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "统编版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册词语表词语（第 1、2 课，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -165,7 +104,7 @@
         ]
       },
       "params": {
-        "lesson": 3,
+        "lesson": 2,
         "chain": {
           "rule": "same-key",
           "startWord": "学校",
