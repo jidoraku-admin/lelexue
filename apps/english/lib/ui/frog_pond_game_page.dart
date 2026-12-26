@@ -1,3 +1,4 @@
+import '../data/english_assets.dart';
 import '../feedback_entry.dart';
 
 import 'dart:async';
@@ -211,7 +212,7 @@ class _FrogPondGamePageState extends State<FrogPondGamePage> {
                 ),
               const SizedBox(height: 16),
               Center(
-                child: SvgPicture.asset(
+                child: SvgPicture.asset(bundle: englishBundle, 
                   'assets/art/frog.svg',
                   width: 84,
                   height: 84,

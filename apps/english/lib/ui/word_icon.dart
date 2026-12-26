@@ -293,7 +293,7 @@ Widget wordPicture(String en, {required double size, Color? color}) {
   }
   // 插画加载失败时退回通用图标，题干卡片不留空白（EN-T-324）。
   Widget icon() => _plain(en, size, color);
-  return SvgPicture.asset(
+  return SvgPicture.asset(bundle: englishBundle, 
     asset,
     width: size,
     height: size,

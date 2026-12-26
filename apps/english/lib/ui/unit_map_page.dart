@@ -1,3 +1,4 @@
+import '../data/english_assets.dart';
 import 'dart:async';
 
 import 'package:flutter_svg/flutter_svg.dart';
@@ -468,7 +469,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        SvgPicture.asset(
+                        SvgPicture.asset(bundle: englishBundle, 
                           'assets/art/gate_bg.svg',
                           height: 140,
                           fit: BoxFit.cover,
@@ -485,7 +486,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
                                   for (final c in unit.characters)
                                     Tooltip(
                                       message: '${c.name}：${c.line}',
-                                      child: SvgPicture.asset(
+                                      child: SvgPicture.asset(bundle: englishBundle, 
                                         c.asset,
                                         width: 56,
                                         height: 56,
