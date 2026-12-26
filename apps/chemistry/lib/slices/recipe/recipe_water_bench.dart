@@ -5,7 +5,7 @@ import 'package:shared/widgets/lx_ui.dart';
 /// 台面状态（字符串键值，坐标系同 [recipeBenchSize]）：
 /// - water：empty / full（水注满）；additive：0 / 1（加了少量氢氧化钠，增强导电性）
 /// - wire：0 / 1（电极接到直流电源上）；power：off / on
-/// - gas：none / grow（两极都有气泡）/ ratio（两管气体体积 2∶1）
+/// - gas：none / grow（两极都有气泡）/ ratio（负极管气体比正极管多）
 /// - testPos：none / relight（带火星木条复燃）；testNeg：none / burn（点燃，淡蓝色火焰）
 /// - note：0 / 1（记录好现象和结论）
 /// 左边的管接负极，右边的管接正极。只用 CustomPaint 静态画（0043）。
@@ -176,7 +176,7 @@ void paintWaterScene(Canvas canvas, Map<String, String> st) {
   if (gas == 'ratio') {
     text('氢气', const Offset(_negX + 1, _waterTop + 8), 9);
     text('氧气', const Offset(_posX + 1, _waterTop - 1), 9);
-    text('体积约 2∶1', const Offset(8, 56), 9);
+    text('负极气体更多', const Offset(8, 56), 9);
     // 刻度：负极管 4 格，正极管 2 格
     for (var i = 1; i <= 4; i++) {
       final y = _waterTop + i * 14.0;
