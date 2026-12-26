@@ -118,4 +118,22 @@ void main() {
     expect(find.byType(ConceptAnimationPage), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
+
+  for (final c in [
+    ('无地址', '', false),
+    ('有地址但加载失败', 'https://films.example.com/v1', true),
+  ]) {
+    testWidgets('CH-199 360 宽 ${c.$1}：退回概念动画，不空白', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(360, 740));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      StoryFilmConfig.baseUrl = c.$2;
+      await tester.pumpWidget(app(_Fake(failOpen: c.$3)));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.byType(ConceptAnimationPage), findsOneWidget);
+      expect(find.text(anim.shots[0].caption), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
 }

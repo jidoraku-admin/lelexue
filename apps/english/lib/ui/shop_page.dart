@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../data/english_assets.dart';
+import '../domain/word_art_index.dart' show wordArtAssetFor;
 import '../feedback_entry.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -55,10 +56,13 @@ class _ShopPageState extends State<ShopPage> {
     var goods = widget.goods;
     if (goods == null) {
       final c = await loadLearnContent(ShopPage.unitKeyFor(widget.assetPath));
-      final sellable = await sellableGoods(ShopPage.unitKeyFor(widget.assetPath));
+      final sellable = await sellableGoods(
+        ShopPage.unitKeyFor(widget.assetPath),
+      );
       goods = [
         for (final v in c?.vocab ?? const [])
-          if (hasDedicatedIcon(v.en) && sellable.contains(v.en.toLowerCase()))
+          if ((hasDedicatedIcon(v.en) || wordArtAssetFor(v.en) != null) &&
+              sellable.contains(v.en.toLowerCase()))
             ShopGood(v.en, v.zh),
       ];
     }
@@ -233,4 +237,3 @@ Future<Set<String>> sellableGoods(String unitKey) async {
     return const {};
   }
 }
-

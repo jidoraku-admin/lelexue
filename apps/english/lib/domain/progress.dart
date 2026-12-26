@@ -310,7 +310,9 @@ class Progress {
       for (final id in missed)
         if (index[id] != null) index[id]!,
     ];
-    if (fromMissed.isNotEmpty) return fromMissed;
+    // 错题不足 6 题时用单元词汇补满（只有 1 个错题就答 1 题给 3 星，复习成了摆设）。
+    const reviewSize = 6;
+    if (fromMissed.length >= reviewSize) return fromMissed;
     final words = unit.levels
         .where((l) => l.stage == Stage.word)
         .expand((l) => l.questions)
@@ -330,7 +332,12 @@ class Progress {
     ) {
       picked = pick(s);
     }
-    return picked;
+    if (fromMissed.isEmpty) return picked;
+    final have = {for (final q in fromMissed) q.id};
+    return [
+      ...fromMissed,
+      ...picked.where((q) => have.add(q.id)).take(reviewSize - fromMissed.length),
+    ];
   }
 
   /// 记录一次单元验收开始。

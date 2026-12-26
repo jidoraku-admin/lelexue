@@ -1067,17 +1067,17 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "text": "Point to your mouth. 要指向哪里？"
+    "text": "Point to your arm. 要指向哪里？"
    },
    "options": [
+    {
+     "text": "手臂"
+    },
     {
      "text": "嘴巴"
     },
     {
      "text": "耳朵"
-    },
-    {
-     "text": "手臂"
     }
    ],
    "answer": {
@@ -1085,7 +1085,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "mouth 是“嘴巴”，Point to 是“指向”。"
+    "text": "arm 是“手臂”，Point to 是“指向”。"
    },
    "source": {
     "origin": "original",

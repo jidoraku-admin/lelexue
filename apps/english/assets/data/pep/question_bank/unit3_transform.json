@@ -20,7 +20,9 @@
     "kind": "text",
     "accepted": [
      "It's a cat.",
-     "It is a cat."
+     "It is a cat.",
+     "It’s a cat",
+     "It is a cat"
     ]
    },
    "explanation": {
@@ -51,7 +53,9 @@
     "kind": "text",
     "accepted": [
      "It's an elephant.",
-     "It is an elephant."
+     "It is an elephant.",
+     "It’s an elephant",
+     "It is an elephant"
     ]
    },
    "explanation": {

@@ -55,6 +55,9 @@ class ListenPlaceRound {
   /// 一次就摆对（本题没有摆错过）的题数；结算的「首次答对」按它算，
   /// 不再用 总题数 − 摆错次数（同一题摆错多次会被重复扣，全对也可能显示 0）。
   int firstTryCorrect = 0;
+
+  /// 看过整句文字才摆对的题数（不算一次答对）。
+  int textAssists = 0;
   final List<ListenPlaceItem> learned = [];
   late kit.DragBuildEngine engine;
 
@@ -115,11 +118,13 @@ class ListenPlaceRound {
   bool submit() => noteResult(engine.submit().completed);
 
   /// 记录一次已提交的结果。返回本次是否摆对。
-  bool noteResult(bool completed) {
+  /// [usedText]：本题看过整句文字，照着摆不算「一次答对」（不用真听也能过）。
+  bool noteResult(bool completed, {bool usedText = false}) {
     justSimplified = false;
     if (completed) {
       learned.add(current);
-      if (wrongInItem == 0) firstTryCorrect++;
+      if (wrongInItem == 0 && !usedText) firstTryCorrect++;
+      if (usedText) textAssists++;
       return true;
     }
     wrongInItem++;

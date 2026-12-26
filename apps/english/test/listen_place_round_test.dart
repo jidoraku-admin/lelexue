@@ -19,6 +19,7 @@ ListenPlaceItem _item(String item, String slot) => ListenPlaceItem(
 );
 
 void main() {
+  _usedTextTests();
   test('摆对进下一题，一组结束给出已学物品', () {
     final r = ListenPlaceRound(
       items: [_item('cat', 'desk'), _item('dog', 'bag')],
@@ -121,5 +122,14 @@ void main() {
       expect(it.options, contains(it.item));
       expect(it.slot, it.item);
     }
+  });
+}
+
+void _usedTextTests() {
+  test('EN-T-552：看过整句文字再摆对，不算一次答对', () {
+    final r = ListenPlaceRound(items: [_item('cat', 'desk')]);
+    r.engine.place('desk', 'cat');
+    expect(r.noteResult(r.engine.submit().completed, usedText: true), isTrue);
+    expect(r.firstTryCorrect, 0);
   });
 }

@@ -113,7 +113,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
 
   void _afterSubmit(BuildResult result) {
     final r = _round!;
-    final ok = r.noteResult(result.completed);
+    final ok = r.noteResult(result.completed, usedText: _listens >= 2);
     setState(() {
       if (!ok) _hintPictures = true;
       _message = ok

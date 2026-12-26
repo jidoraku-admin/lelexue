@@ -123,7 +123,10 @@ class _ExamHallPageState extends State<ExamHallPage> {
   void _afterSubmit(BuildResult result) {
     final r = _round!;
     final s = r.stage;
-    final ok = s.noteResult(result.completed);
+    // 听音摆放：点过「再听一遍」就能看整句文字，照着摆不算一次答对（EN-T-556）。
+    final ok = s is ListenPlaceStage
+        ? s.round.noteResult(result.completed, usedText: _listenClicks >= 1)
+        : s.noteResult(result.completed);
     setState(() {
       _message = ok
           ? '对了！'
@@ -152,7 +155,7 @@ class _ExamHallPageState extends State<ExamHallPage> {
   }
 
   String _hint(ExamStage s) {
-    if (s is WordDragStage) return '听词，把拼块拖进空格拼出来：${s.round.current.zh}';
+    if (s is WordDragStage) return '听词，把拼块拖进空格拼出来：${s.round.current.zh.split(RegExp(r'[（(]')).first}';
     if (s is SentenceBlocksStage) return '把词块拖进空格，拼成一句话';
     if (s is ListenPlaceStage) {
       // 不再把位置名一个个列在题面上（列出来就能对着中文答，不用听）；位置名只在场景里的格子上。
@@ -166,7 +169,7 @@ class _ExamHallPageState extends State<ExamHallPage> {
       final total = r.stages.length;
       return EnglishSettlement(
         key: const ValueKey('exam-hall-result'),
-        firstTryCorrect: r.stages.where((s) => s.totalWrong == 0).length,
+        firstTryCorrect: r.stages.where((s) => s.cleanFirstTry).length,
         total: total,
         learned: [
           if (r.learned.isEmpty && r.scrollTitle.isNotEmpty)

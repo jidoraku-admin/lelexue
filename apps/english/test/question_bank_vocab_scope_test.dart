@@ -73,7 +73,7 @@ const _allowed = <String>{
 };
 
 Iterable<String> _words(String s) =>
-    RegExp(r"[A-Za-z']+").allMatches(s).map((m) => m.group(0)!.toLowerCase());
+    RegExp(r"[A-Za-z'’]+").allMatches(s).map((m) => m.group(0)!.toLowerCase().replaceAll('’', "'"));
 
 Iterable<String> _strs(Object? o) sync* {
   if (o is String) {

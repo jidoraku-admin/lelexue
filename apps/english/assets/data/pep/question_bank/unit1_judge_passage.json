@@ -141,7 +141,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Sarah: I smile.\nWu Binbin: I listen.\nSam: I help.\n谁在认真听别人说话？"
+    "text": "Sarah: I smile.\nWu Binbin: I listen.\nMike: I help.\n谁在认真听别人说话？"
    },
    "options": [
     {
@@ -151,7 +151,7 @@
      "text": "Sarah"
     },
     {
-     "text": "Sam"
+     "text": "Mike"
     },
     {
      "text": "都不是"

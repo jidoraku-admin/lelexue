@@ -90,7 +90,7 @@ class _PepAppendixPageState extends State<PepAppendixPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'p${d.revisions[i].page} ${d.revisions[i].title}',
+                '课本第 ${d.revisions[i].page} 页 · ${d.revisions[i].title}',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               Text(d.revisions[i].goal),
@@ -117,7 +117,7 @@ class _PepAppendixPageState extends State<PepAppendixPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'p${d.songs[i].page} ${d.songs[i].title}',
+                '课本第 ${d.songs[i].page} 页 · ${d.songs[i].title}',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               Text(d.songs[i].goal),
