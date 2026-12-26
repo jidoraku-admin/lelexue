@@ -759,7 +759,12 @@ jobs:
             ST=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?per_page=100" --jq '[.check_runs[]|select(.name=="flutter")][0].status // "none"' 2>/dev/null || echo none)
             ELAPSED=$(( $(date +%s) - START ))
             if [ "$ST" = completed ]; then echo "flutter 检查已完成，开始审核。"; exit 0; fi
-            if [ "$ST" = none ] && [ "$ELAPSED" -ge 180 ]; then echo "3 分钟内没有 flutter 检查，按无检查审核。"; exit 0; fi
+            if [ "$ST" = none ] && [ "$ELAPSED" -ge 180 ]; then
+              # 检查还在并发队列里时 check-run 尚未创建（status=none），不能当成「没有检查」；
+              # 此时「PR Flutter 检查」工作流运行存在且未结束，就继续等（#7186 因此被早审后无人重审）。
+              RUNS=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$SHA&per_page=50" --jq '[.workflow_runs[]|select(.name=="PR Flutter 检查" and .status!="completed")]|length' 2>/dev/null || echo 0)
+              if [ "${RUNS:-0}" -eq 0 ]; then echo "3 分钟内没有 flutter 检查，按无检查审核。"; exit 0; fi
+            fi
             if [ "$ELAPSED" -ge 2700 ]; then echo "等了 45 分钟 flutter 检查仍未完成，照常审核。"; exit 0; fi
             sleep 60
           done
