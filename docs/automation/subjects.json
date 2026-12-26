@@ -39,7 +39,7 @@
       "enabled": true,
       "parallel": true,
       "review_slots": 1,
-      "slots": 2
+      "slots": 3
     },
     {
       "key": "chinese",
@@ -59,7 +59,7 @@
       "enabled": true,
       "parallel": true,
       "review_slots": 2,
-      "slots": 2
+      "slots": 3
     },
     {
       "key": "chemistry",
