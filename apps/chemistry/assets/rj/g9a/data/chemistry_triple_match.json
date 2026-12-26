@@ -946,6 +946,18 @@
         {"id": "gas-mg-open", "name": "敞口镁条燃烧", "symbol": "质量变大", "picture": "⬆️", "reason": "镁与空气中的氧气结合生成氧化镁，参加反应的氧气质量被计入产物，所以固体变重。"},
         {"id": "gas-closed", "name": "密闭容器中反应", "symbol": "读数不变", "picture": "⚖️", "reason": "密闭容器里气体不会进出，反应前后总质量相等，能验证质量守恒定律。"}
       ]
+    },
+    {
+      "id": "tm-u05-k002",
+      "knowledgePointId": "chemistry.g9.v1.u05.k002",
+      "level": 1,
+      "title": "三合一消除：质量守恒的微观原因",
+      "explain": "化学反应的实质是分子分成原子、原子重新组合。反应前后原子的种类、数目、质量都不变，所以物质的总质量不变；分子的种类一定改变。",
+      "groups": [
+        {"id": "micro-atom-kind", "name": "原子种类", "symbol": "反应前后不变", "picture": "⚛️", "reason": "反应只是原子重新组合，没有变成别的原子，所以原子种类不变。"},
+        {"id": "micro-atom-num", "name": "原子数目", "symbol": "个数没有增减", "picture": "🔢", "reason": "原子只是换了搭档，没有增加也没有减少，所以原子数目不变，总质量也不变。"},
+        {"id": "micro-molecule-kind", "name": "分子种类", "symbol": "反应后一定改变", "picture": "🔀", "reason": "反应物的分子分开后重新组成新分子，生成了新物质，所以分子种类一定改变。"}
+      ]
     }
   ]
 }
