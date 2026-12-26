@@ -26,12 +26,24 @@ MascotPose settlementPose(int stars) => switch (stars) {
   _ => MascotPose.think,
 };
 
-String settlementHeadline(int stars) => switch (stars) {
-  3 => '太棒了！',
-  2 => '做得不错！',
-  1 => '再练一练就更好了',
-  _ => '别灰心，再来一次',
-};
+/// 标题按「是否做成」取（S-76-g）：做成了（学科传 completed: true）一律肯定语，0 星也写「调整之后做成了」；
+/// 只有真的没做成（先到这里、中途退出）才用鼓励语「别灰心，再来一次」。
+String settlementHeadline(int stars, {bool completed = false}) {
+  if (!completed) {
+    return switch (stars) {
+      3 => '太棒了！',
+      2 => '做得不错！',
+      1 => '再练一练就更好了',
+      _ => '别灰心，再来一次',
+    };
+  }
+  return switch (stars) {
+    3 => '太棒了！',
+    2 => '做得不错！',
+    1 => '做成了，再练一练更好',
+    _ => '调整之后做成了',
+  };
+}
 
 /// 本局学到的一个知识点：标题 + 各科已有的讲解文字（不另写）。
 class SettlementLearnedItem {
@@ -51,6 +63,8 @@ class SettlementPanel extends StatelessWidget {
     this.onReplay,
     this.onBackToLesson,
     this.nextLabel = '下一步',
+    this.completed = false,
+    this.pinActions = false,
   });
 
   /// 首次作答就答对的题数。
@@ -62,120 +76,121 @@ class SettlementPanel extends StatelessWidget {
 
   /// 可选：「这一局学到了什么」，列出本局涉及的知识点，点开看讲解（S-73-d）。
   final List<SettlementLearnedItem> learned;
-
-  /// 下一步：有后继关时传入并进入后继关；没有后继关时传 null，用 [onBackToLesson] 回课。
-  /// 按钮固定在面板底部，上方内容滚动。
   final VoidCallback? onNext;
   final VoidCallback? onReplay;
   final VoidCallback? onBackToLesson;
   final String nextLabel;
 
+  /// 本局是否做成。默认 false（保持各科现有标题与 golden 不变）；学科确认本局做成时传 true。
+  final bool completed;
+
+  /// 按钮固定在底部、内容区单独滚动（S-76-g）。默认 false 保持各科现有布局与 golden；各科接入时传 true。
+  final bool pinActions;
+
   @override
   Widget build(BuildContext context) {
     final stars = settlementStars(firstTryCorrect, total);
     final shown = total <= 0 ? 0 : firstTryCorrect.clamp(0, total);
-    final body = Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Mascot(settlementPose(stars), size: 140),
-        const SizedBox(height: 12),
-        Text(
-          settlementHeadline(stars),
+    if (pinActions) return _buildPinned(stars, shown);
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ..._content(stars, shown),
+              const SizedBox(height: 24),
+              ..._actions(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _content(int stars, int shown) => [
+    Mascot(settlementPose(stars), size: 140),
+    const SizedBox(height: 12),
+    Text(
+      settlementHeadline(stars, completed: completed),
+      textAlign: TextAlign.center,
+      style: const TextStyle(
+        fontSize: 24,
+        fontWeight: FontWeight.w800,
+        color: LxColors.text,
+      ),
+    ),
+    const SizedBox(height: 12),
+    LxStars(count: stars, size: 44),
+    const SizedBox(height: 8),
+    Text(
+      '一次答对 $shown / $total 题',
+      style: const TextStyle(fontSize: 16, color: LxColors.textSecondary),
+    ),
+    if (rewardText != null && rewardText!.isNotEmpty) ...[
+      const SizedBox(height: 16),
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        decoration: BoxDecoration(
+          color: LxColors.explainBg,
+          borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+        ),
+        child: Text(
+          rewardText!,
           textAlign: TextAlign.center,
           style: const TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.w800,
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
             color: LxColors.text,
           ),
         ),
-        const SizedBox(height: 12),
-        LxStars(count: stars, size: 44),
-        const SizedBox(height: 8),
-        Text(
-          '一次答对 $shown / $total 题',
-          style: const TextStyle(fontSize: 16, color: LxColors.textSecondary),
-        ),
-        if (rewardText != null && rewardText!.isNotEmpty) ...[
-          const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            decoration: BoxDecoration(
-              color: LxColors.explainBg,
-              borderRadius: BorderRadius.circular(LxTheme.cardRadius),
-            ),
-            child: Text(
-              rewardText!,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                color: LxColors.text,
+      ),
+    ],
+    if (learned.isNotEmpty) ...[
+      const SizedBox(height: 16),
+      SettlementLearnedList(items: learned),
+    ],
+  ];
+
+  List<Widget> _actions() => [
+    if (onNext != null) LxButton.primary(label: nextLabel, onPressed: onNext),
+    if (onReplay != null) ...[
+      const SizedBox(height: 12),
+      LxButton.secondary(label: '再玩一组', onPressed: onReplay),
+    ],
+    if (onBackToLesson != null) ...[
+      const SizedBox(height: 12),
+      LxButton.secondary(label: '回到课', onPressed: onBackToLesson),
+    ],
+  ];
+
+  Widget _buildPinned(int stars, int shown) {
+    return Column(
+      children: [
+        Expanded(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: _content(stars, shown),
+                ),
               ),
             ),
           ),
-        ],
-        if (learned.isNotEmpty) ...[
-          const SizedBox(height: 16),
-          SettlementLearnedList(items: learned),
-        ],
-      ],
-    );
-    final buttons = Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (onNext != null)
-          LxButton.primary(label: nextLabel, onPressed: onNext),
-        if (onReplay != null) ...[
-          const SizedBox(height: 12),
-          LxButton.secondary(label: '再玩一组', onPressed: onReplay),
-        ],
-        if (onBackToLesson != null) ...[
-          const SizedBox(height: 12),
-          LxButton.secondary(label: '回到课', onPressed: onBackToLesson),
-        ],
-      ],
-    );
-    final hasButtons =
-        onNext != null || onReplay != null || onBackToLesson != null;
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
-        child: LayoutBuilder(
-          builder: (context, c) {
-            // 高度有限：按钮固定在底部，上方内容滚动（S-76-b）。
-            if (c.hasBoundedHeight) {
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Flexible(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
-                      child: body,
-                    ),
-                  ),
-                  if (hasButtons)
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-                      child: buttons,
-                    ),
-                ],
-              );
-            }
-            return Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  body,
-                  if (hasButtons) ...[const SizedBox(height: 24), buttons],
-                ],
-              ),
-            );
-          },
         ),
-      ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Column(mainAxisSize: MainAxisSize.min, children: _actions()),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -207,52 +222,57 @@ class _SettlementLearnedListState extends State<SettlementLearnedList> {
         ),
         for (var i = 0; i < widget.items.length; i++) ...[
           const SizedBox(height: 8),
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => setState(
-              () => _open.contains(i) ? _open.remove(i) : _open.add(i),
-            ),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: BoxDecoration(
-                color: LxColors.explainBg,
-                borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+          Semantics(
+            button: true,
+            expanded: _open.contains(i),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => setState(
+                () => _open.contains(i) ? _open.remove(i) : _open.add(i),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          widget.items[i].title,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: LxColors.text,
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                decoration: BoxDecoration(
+                  color: LxColors.explainBg,
+                  borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            widget.items[i].title,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: LxColors.text,
+                            ),
                           ),
                         ),
-                      ),
+                        Text(
+                          _open.contains(i) ? '收起' : '点开看',
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: LxColors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (_open.contains(i)) ...[
+                      const SizedBox(height: 6),
                       Text(
-                        _open.contains(i) ? '收起' : '点开看',
+                        widget.items[i].explanation,
                         style: const TextStyle(
-                          fontSize: 14,
+                          fontSize: 15,
                           color: LxColors.textSecondary,
                         ),
                       ),
                     ],
-                  ),
-                  if (_open.contains(i)) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      widget.items[i].explanation,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        color: LxColors.textSecondary,
-                      ),
-                    ),
                   ],
-                ],
+                ),
               ),
             ),
           ),

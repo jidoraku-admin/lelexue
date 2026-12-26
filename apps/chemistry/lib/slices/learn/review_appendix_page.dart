@@ -36,75 +36,111 @@ class _ReviewAppendixPageState extends State<ReviewAppendixPage> {
 
   @override
   Widget build(BuildContext context) {
-    return LessonScaffold(
-      subject: 'chemistry',
-      title: '复习与提高',
-      report: ChemReportButton(targetId: '复习与提高'),
-      phase: _tab == 3 ? 0 : 1,
-      onClose: () => Navigator.of(context).maybePop(),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-            child: Row(
-              children: [
-                for (var i = 0; i < _tabs.length; i++)
-                  Expanded(
-                    child: Padding(
-                      padding: EdgeInsets.only(left: i == 0 ? 0 : 6),
-                      child: GestureDetector(
-                        key: Key('review-tab-${_tabKeys[i]}'),
-                        behavior: HitTestBehavior.opaque,
-                        onTap: () => setState(() => _tab = i),
-                        child: Container(
-                          height: 38,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
+    // C-IN-120 ⑦：复习页不是学/练/闯课，不用带分段条的课内外框，只留顶栏与内容。
+    return Scaffold(
+      backgroundColor: LxColors.background,
+      body: SafeArea(
+        child: LxContentFrame(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
+                child: Row(
+                  children: [
+                    LxIconButton(
+                      key: const Key('lesson-close'),
+                      icon: Icons.close_rounded,
+                      tooltip: '退出',
+                      onPressed: () => Navigator.of(context).maybePop(),
+                    ),
+                    const Expanded(
+                      child: Text(
+                        '复习与提高',
+                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                          color: LxColors.text,
+                        ),
+                      ),
+                    ),
+                    ChemReportButton(targetId: '复习与提高'),
+                    const SizedBox(width: 48),
+                  ],
+                ),
+              ),
+              Expanded(child: _content()),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _content() {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+          child: Row(
+            children: [
+              for (var i = 0; i < _tabs.length; i++)
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(left: i == 0 ? 0 : 6),
+                    child: GestureDetector(
+                      key: Key('review-tab-${_tabKeys[i]}'),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => setState(() => _tab = i),
+                      child: Container(
+                        height: 38,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: i == _tab
+                              ? LxColors.subjectColor('chemistry')
+                              : Colors.white,
+                          border: Border.all(
                             color: i == _tab
                                 ? LxColors.subjectColor('chemistry')
-                                : Colors.white,
-                            border: Border.all(
-                              color: i == _tab
-                                  ? LxColors.subjectColor('chemistry')
-                                  : LxColors.tileEdge,
-                              width: 2,
-                            ),
-                            borderRadius: BorderRadius.circular(19),
+                                : LxColors.tileEdge,
+                            width: 2,
                           ),
-                          child: Text(
-                            _tabs[i],
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                              color: LxColors.text,
-                            ),
+                          borderRadius: BorderRadius.circular(19),
+                        ),
+                        child: Text(
+                          _tabs[i],
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: LxColors.text,
                           ),
                         ),
                       ),
                     ),
                   ),
-              ],
+                ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: switch (_tab) {
+            0 => InstrumentGame(
+              key: const Key('review-game-inst'),
+              instruments: widget.instruments,
             ),
-          ),
-          Expanded(
-            child: switch (_tab) {
-              0 => InstrumentGame(
-                key: const Key('review-game-inst'),
-                instruments: widget.instruments,
-              ),
-              1 => UnitPairGame(
-                key: const Key('review-game-pair'),
-                reviews: widget.reviews,
-              ),
-              2 => UnitSortGame(
-                key: const Key('review-game-sort'),
-                reviews: widget.reviews,
-              ),
-              _ => _reference(),
-            },
-          ),
-        ],
-      ),
+            1 => UnitPairGame(
+              key: const Key('review-game-pair'),
+              reviews: widget.reviews,
+            ),
+            2 => UnitSortGame(
+              key: const Key('review-game-sort'),
+              reviews: widget.reviews,
+            ),
+            _ => _reference(),
+          },
+        ),
+      ],
     );
   }
 

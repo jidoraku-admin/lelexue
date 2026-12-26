@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart' show BuildResult;
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/caption_store.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/shop_stall_adapter.dart';
@@ -86,7 +87,7 @@ class _ShopStallPageState extends State<ShopStallPage> {
     if (ok && clean) _firstTry++;
     setState(() {
       _message = ok
-          ? '顾客满意了！${r.current.sentence}'
+          ? '顾客满意了！${r.current.sentence}${r.current.total > 0 ? ' 收钱：${r.current.total} 元' : ''}'
           : r.justSimplified
           ? '换个简单点的：用不上的货已经收走了。'
           : '数量或货物不对，再听一遍顾客的话，重新摆一摆。';
@@ -169,19 +170,16 @@ class _ShopStallPageState extends State<ShopStallPage> {
                 icon: const Icon(Icons.volume_up),
                 label: const Text('再听一遍'),
               ),
-              // EN-T-500：听了两遍（含开局自动读的一遍）就出文字提示，语音读不出的数量也看得到。
-              if (_listens >= 2)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 4),
-                  child: Text(
-                    '顾客说：${order.sentence}',
-                    key: const ValueKey('shop-stall-text-hint'),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 16),
-                  ),
-                ),
+              // EN-T-467：共通字幕组件，听满两遍（含开局自动读的一遍）后可看字。
+              AudioCaption(
+                key: const ValueKey('shop-stall-caption'),
+                text: order.sentence,
+                playedCount: _listens,
+                settings: englishCaptions,
+                resetKey: r.index,
+              ),
               Text(
-                '货架：${order.shelf.map((g) => '${g.label}（${g.zh}）').join('，')}',
+                '货架：${order.shelf.map((g) => '${g.label}（${g.zh}）${g.price > 0 ? ' ${g.price}元' : ''}').join('，')}',
                 textAlign: TextAlign.center,
               ),
               EnDragScope(
