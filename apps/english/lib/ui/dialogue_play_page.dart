@@ -108,7 +108,7 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
           ? null
           : r.justSimplified
           ? '换个简单点的：只留两个回应。'
-          : '换个回应再试试，不扣分。';
+          : '换个回应再试试（这一步不算一次选对）。';
     });
     if (ok) _speech.speak(c.text);
   }
