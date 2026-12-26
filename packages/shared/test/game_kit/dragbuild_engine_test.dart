@@ -218,7 +218,8 @@ void main() {
     // 锁定之后再放的零件可以撤回，锁定格不受影响。
     e.place('s2', 'p2');
     expect(e.undo(), isTrue);
-    expect(e.placements, {'s1': 'p1'});
+    // 撤回回到「锁定后」的状态：锁定格仍在，放错的 s2 仍是 p3。
+    expect(e.placements, {'s1': 'p1', 's2': 'p3'});
     expect(e.place('s2', 'p2'), isTrue);
     expect(e.place('s3', 'p3'), isTrue);
     expect(e.submit().completed, isTrue);
