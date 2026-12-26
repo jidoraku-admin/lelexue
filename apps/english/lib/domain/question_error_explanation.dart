@@ -11,6 +11,7 @@ ErrorExplanation? explanationForQuestion(
   int? chosen, {
   required ErrorKind kind,
   List<VocabCard> vocab = const [],
+  bool spelled = false,
 }) {
   final text = q.explanation.trim();
   if (text.isEmpty ||
@@ -37,6 +38,9 @@ ErrorExplanation? explanationForQuestion(
     // 题目自带的解释已在答错提示条里显示，这里不重复，改写成本题的「题面 → 答案」。
     rule: '本题考的是：「${q.prompt}」对应「$right」。',
     correctUsage: example == null ? '正确答案：$right' : '正确答案：$right。例：$example',
-    whyWrong: '题目是「${q.prompt}」，你选了「$picked」，应该选「$right」。',
+    // 拼字题没有「选了哪一项」，不能把别的选项说成孩子选的（重玩发现串题）。
+    whyWrong: spelled
+        ? '题目是「${q.prompt}」，字母拼得不对，正确的词是「$right」。'
+        : '题目是「${q.prompt}」，你选了「$picked」，应该选「$right」。',
   );
 }

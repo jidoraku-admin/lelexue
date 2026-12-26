@@ -134,6 +134,18 @@ void main() {
       expect('${e.rule}${e.correctUsage}${e.whyWrong}', isNot(contains('Hi')));
     });
 
+    test('拼字题答错：不把别的选项说成孩子选的（EN-T-568）', () {
+      final e = explanationForQuestion(
+        q,
+        0,
+        kind: ErrorKind.wordChoice,
+        spelled: true,
+      )!;
+      expect(e.whyWrong, isNot(contains('你选了')));
+      expect(e.whyWrong, isNot(contains('ear')));
+      expect(e.whyWrong, allOf(contains('手'), contains('hand')));
+    });
+
     test('没选项或题目没有解释时返回 null（退回预写库）', () {
       expect(
         explanationForQuestion(q, null, kind: ErrorKind.wordChoice),
