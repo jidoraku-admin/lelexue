@@ -15,7 +15,7 @@ void main() {
     final pending = <String>[];
     for (final l in m.lessons) {
       for (final s in l.script.sections) {
-        final v = explainScreenVisual(s.value, Icons.menu_book);
+        final v = explainLessonVisual(l, s.value, Icons.menu_book);
         expect(v.icons, isNotEmpty, reason: '${l.lessonId} ${s.key}');
         if (v.words.isEmpty) pending.add('${l.lessonId}/${s.key}');
       }
