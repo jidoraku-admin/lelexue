@@ -167,12 +167,26 @@ void paintCo2Scene(Canvas canvas, Map<String, String> st) {
   if (jar == 'capped' && lime != 'none') {
     final turbid = lime == 'turbid';
     canvas.drawRect(
-      Rect.fromLTRB(194, 148, 226, 172),
+      Rect.fromLTRB(194, 140, 226, 172),
       Paint()
-        ..color = turbid ? const Color(0xFFE3DED0) : const Color(0x55CFE8F4),
+        ..color = turbid ? const Color(0xF2F6F2EA) : const Color(0xAA9AD3EE),
     );
     canvas.drawRect(jarRect, line);
-    text(turbid ? '石灰水变浑浊' : '倒入石灰水', const Offset(186, 108), 9);
+    if (turbid) {
+      // 振荡的弧线
+      for (final dx in [-1.0, 1.0]) {
+        final x = dx < 0 ? 188.0 : 232.0;
+        canvas.drawArc(
+          Rect.fromCenter(center: Offset(x, 148), width: 8, height: 24),
+          dx < 0 ? 1.57 : -1.57,
+          3.14,
+          false,
+          line..strokeWidth = 1.2,
+        );
+      }
+      line.strokeWidth = 2.2;
+    }
+    text(turbid ? '石灰水变浑浊（乳白色）' : '倒入石灰水（澄清）', const Offset(168, 108), 9);
   }
   if (test == 'out' && jar == 'full') {
     canvas.drawLine(

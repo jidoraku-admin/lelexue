@@ -6,12 +6,13 @@ import 'package:lelexue_math/build/find_angle_judge.dart';
 import 'package:lelexue_math/build/find_angle_page.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/find_angle_tool.dart';
+
 void main() {
   testWidgets('生活里找角：选错的角圈出并配物品小图', (t) async {
     final items = parseFindAngleItems(
-      File(
-        'assets/pep/g3a/data/math-g3-unit05-find-angle-items.json',
-      ).readAsStringSync(),
+      File('assets/pep/g3a/data/math-g3-unit05-find-angle-items.json')
+          .readAsStringSync(),
     );
     t.view.physicalSize = const Size(900, 900);
     t.view.devicePixelRatio = 1;
@@ -24,6 +25,7 @@ void main() {
     // 第 1 题答案为 a、d；选 b 再检查，b 应被圈出。
     await t.tap(find.byKey(const Key('find-angle-corner-b')));
     await t.pump();
+    await doFindAngleTool(t);
     await t.tap(find.byKey(const Key('find-angle-check')));
     await t.pump();
     expect(find.byKey(const Key('find-angle-wrong-b')), findsOneWidget);
