@@ -379,7 +379,8 @@ class MovableAngleTool extends StatefulWidget {
 }
 
 class _MovableAngleToolState extends State<MovableAngleTool> {
-  double _deg = 60;
+  // 起始角不能直接满足任务：要求锐角时从钝角起，其余从锐角起，必须拖过才算。
+  late double _deg = widget.goal == AngleTarget.acute ? 120 : 60;
   static const double _w = 180, _h = 110;
   Offset get _v => const Offset(40, _h - 12);
 
