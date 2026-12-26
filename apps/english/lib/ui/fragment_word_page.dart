@@ -106,6 +106,15 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
     });
   }
 
+  /// 已拼出的字母 + 剩下字母数的空格（一个字母一个空，blue 是 4 格，不再固定 3 格）。
+  static String _blanks(FragmentWordRound r) {
+    final total = r.current.word.trim().length;
+    final left = total - r.built.length;
+    if (left <= 0) return r.built;
+    final blanks = List.filled(left, '＿').join(' ');
+    return r.built.isEmpty ? blanks : '${r.built} $blanks';
+  }
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<Unit>(
@@ -176,7 +185,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
               const SizedBox(height: 16),
               Center(
                 child: Text(
-                  r.built.isEmpty ? '＿ ＿ ＿' : r.built,
+                  _blanks(r),
                   key: const ValueKey('fragment-word-built'),
                   style: enTileStyle(fontSize: 32, letterSpacing: 2),
                 ),
