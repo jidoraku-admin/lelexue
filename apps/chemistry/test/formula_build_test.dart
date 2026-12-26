@@ -32,10 +32,38 @@ void main() {
         for (final p in q.parts)
           if (!q.solution.values.contains(p.id)) p.id,
       ];
-      final covered = run.failReasons.map((f) => f.wrongPartId).toSet();
+      final covered = {
+        for (final f in run.failReasons)
+          if (f.wrongPartId != null) f.wrongPartId,
+      };
       expect(covered, wrong.toSet(), reason: q.title);
+      // 每个槽都有「空着」的通用提示。
+      for (final s in q.slots) {
+        expect(
+          run.failReasons.any((f) => f.slotId == s.id && f.wrongPartId == null),
+          isTrue,
+          reason: '${q.title} ${s.id}',
+        );
+      }
       final msgs = run.failReasons.map((f) => f.message).toList();
       expect(msgs.toSet().length, msgs.length, reason: q.title);
+    }
+  });
+
+  test('每题有目标分子，零件带原子数，正确摆法恰好拼出目标', () {
+    for (final q in qs) {
+      final t = q.target!;
+      final built = <String, int>{};
+      for (final partId in q.solution.values) {
+        q.partAtoms[partId]!.forEach(
+          (el, n) => built[el] = (built[el] ?? 0) + n,
+        );
+      }
+      expect(built, t.atoms, reason: q.title);
+      expect(q.displayTitle, contains(t.formula), reason: q.title);
+      for (final s in q.slots) {
+        expect(s.label, isNot(startsWith('第')), reason: '${q.title} 槽位要有名称');
+      }
     }
   });
 }
