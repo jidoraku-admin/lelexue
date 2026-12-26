@@ -398,7 +398,11 @@ class _AcceptancePageState extends State<AcceptancePage> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    result.passed ? '通过验收！' : '未通过，需要补救',
+                    result.passed
+                        ? '通过验收！'
+                        : widget.progress.remediationPending
+                        ? '未通过，需要补救'
+                        : '这次没通过，休息一会儿再来',
                     key: const ValueKey<String>('acceptance-verdict'),
                     style: theme.textTheme.headlineSmall,
                   ),

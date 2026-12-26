@@ -33,7 +33,15 @@ ExplainScreenVisual explainScreenVisual(String text, IconData fallback) {
   final icons = <IconData>[];
   final words = <String>[];
   for (final chunk in explainEnglishChunks(text)) {
-    final cands = [chunk, ...chunk.split(RegExp(r'\s+'))];
+    final parts = chunk.split(RegExp(r'\s+'));
+    // 复数词（apples、flowers）退回单数找图标。
+    final cands = [
+      chunk,
+      ...parts,
+      ...parts
+          .where((w) => w.length > 3 && w.toLowerCase().endsWith('s'))
+          .map((w) => w.substring(0, w.length - 1)),
+    ];
     for (final w in cands) {
       final i = wordIcon(w);
       if (i != null && !icons.contains(i)) {
@@ -56,9 +64,26 @@ ExplainScreenVisual explainLessonVisual(
 ) {
   final own = explainScreenVisual(text, fallback);
   if (own.words.isNotEmpty) return own;
-  final all = lesson.script.sections.map((s) => s.value).join(' ');
+  final all = [
+    ...lesson.script.sections.map((s) => s.value),
+    ..._demoStrings(lesson.demo?.data),
+  ].join(' ');
   final shared = explainScreenVisual(all, fallback);
   return shared.words.isNotEmpty ? shared : own;
+}
+
+Iterable<String> _demoStrings(Object? v) sync* {
+  if (v is String) {
+    yield v;
+  } else if (v is Map) {
+    for (final e in v.values) {
+      yield* _demoStrings(e);
+    }
+  } else if (v is Iterable) {
+    for (final e in v) {
+      yield* _demoStrings(e);
+    }
+  }
 }
 
 const _sectionIcon = {
