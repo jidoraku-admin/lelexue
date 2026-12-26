@@ -26,9 +26,9 @@ MascotPose settlementPose(int stars) => switch (stars) {
       _ => MascotPose.think,
     };
 
-/// 标题按「是否做成」取（S-76-g）：做成了（默认）一律肯定语，0 星也写「调整之后做成了」；
+/// 标题按「是否做成」取（S-76-g）：做成了（学科传 completed: true）一律肯定语，0 星也写「调整之后做成了」；
 /// 只有真的没做成（先到这里、中途退出）才用鼓励语「别灰心，再来一次」。
-String settlementHeadline(int stars, {bool completed = true}) {
+String settlementHeadline(int stars, {bool completed = false}) {
   if (!completed) {
     return switch (stars) {
       3 => '太棒了！',
@@ -63,7 +63,7 @@ class SettlementPanel extends StatelessWidget {
     this.onReplay,
     this.onBackToLesson,
     this.nextLabel = '下一步',
-    this.completed = true,
+    this.completed = false,
   });
 
   /// 首次作答就答对的题数。
@@ -80,7 +80,7 @@ class SettlementPanel extends StatelessWidget {
   final VoidCallback? onBackToLesson;
   final String nextLabel;
 
-  /// 本局是否做成。默认 true；先到这里、中途退出时由学科传 false。
+  /// 本局是否做成。默认 false（保持各科现有标题与 golden 不变）；学科确认本局做成时传 true。
   final bool completed;
 
   @override
