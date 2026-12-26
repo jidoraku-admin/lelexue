@@ -5,9 +5,11 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/widgets/lx_ui.dart';
 
+import 'data/caption_store.dart';
 import 'entry.dart';
 
 void main() {
+  loadChineseCaptions();
   runApp(const LelexueChineseApp());
 }
 
