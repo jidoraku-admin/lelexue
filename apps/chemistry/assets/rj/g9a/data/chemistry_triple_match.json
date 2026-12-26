@@ -958,6 +958,18 @@
         {"id": "micro-atom-num", "name": "原子数目", "symbol": "个数没有增减", "picture": "🔢", "reason": "原子只是换了搭档，没有增加也没有减少，所以原子数目不变，总质量也不变。"},
         {"id": "micro-molecule-kind", "name": "分子种类", "symbol": "反应后一定改变", "picture": "🔀", "reason": "反应物的分子分开后重新组成新分子，生成了新物质，所以分子种类一定改变。"}
       ]
+    },
+    {
+      "id": "tm-u03-k002",
+      "knowledgePointId": "chemistry.g9.v1.u03.k002",
+      "level": 1,
+      "title": "三合一消除：分子间隔与物态变化",
+      "explain": "分子之间有间隔。气体分子间隔大，容易被压缩；温度升高，分子间隔变大；水蒸气变成液态水，分子间隔变小。分子本身的大小不变。",
+      "groups": [
+        {"id": "gap-gas-press", "name": "气体容易被压缩", "symbol": "气体分子间隔大", "picture": "💨", "reason": "气体分子之间的间隔很大，加压时间隔变小，所以体积容易缩小。"},
+        {"id": "gap-heat-expand", "name": "温度计受热液柱上升", "symbol": "分子间隔变大", "picture": "🌡️", "reason": "温度升高时分子间的间隔变大，物质体积变大；分子本身的大小并没有变。"},
+        {"id": "gap-vapor-liquid", "name": "水蒸气冷凝成水", "symbol": "分子间隔变小", "picture": "💧", "reason": "水蒸气变成液态水时，水分子之间的间隔变小，体积也随之变小，水分子本身没有改变。"}
+      ]
     }
   ]
 }
