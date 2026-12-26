@@ -17,13 +17,28 @@ class PhysicsAssetBundle extends AssetBundle {
 
   final AssetBundle _parent;
 
+  /// 在 hub 中资源只在包路径下：首次包路径成功后记住，之后包路径优先，避免每个文件先 404 一次（S-76-e）。
+  static bool _packagedFirst = false;
+
+  /// 测试用：恢复默认顺序。
+  static void resetOrder() => _packagedFirst = false;
+
   @override
   Future<ByteData> load(String key) async {
+    if (key.startsWith('packages/')) return _parent.load(key);
+    if (_packagedFirst) {
+      try {
+        return await _parent.load(physicsPackagedKey(key));
+      } catch (_) {
+        return _parent.load(key);
+      }
+    }
     try {
       return await _parent.load(key);
     } catch (_) {
-      if (key.startsWith('packages/')) rethrow;
-      return _parent.load(physicsPackagedKey(key));
+      final r = await _parent.load(physicsPackagedKey(key));
+      _packagedFirst = true;
+      return r;
     }
   }
 
