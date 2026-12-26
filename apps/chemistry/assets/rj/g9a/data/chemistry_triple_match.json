@@ -240,6 +240,18 @@
       ]
     },
     {
+      "id": "tm-u05-k009",
+      "knowledgePointId": "chemistry.g9.v1.u05.k009",
+      "level": 1,
+      "title": "三合一消除：方程式计算的应用",
+      "explain": "应用方程式计算时，质量守恒可求未知质量，代入的必须是纯净物质量，单位也要统一。",
+      "groups": [
+        {"id": "app-conserve", "name": "质量守恒求质量", "symbol": "生成物 = 反应物总质量 − 其余生成物", "picture": "⚖️", "reason": "反应前后总质量不变，已知反应物总质量和部分生成物质量，就能算出另一种生成物的质量。"},
+        {"id": "app-pure", "name": "代入纯净物质量", "symbol": "纯净物质量 = 样品 × 纯度", "picture": "🧪", "reason": "方程式中的质量比只对纯净物成立，含杂质的样品要先乘纯度再代入。"},
+        {"id": "app-unit", "name": "单位要统一", "symbol": "g 与 g、kg 与 kg", "picture": "📏", "reason": "质量比和已知量单位必须一致，否则比例式列不对，答案会差 1000 倍。"}
+      ]
+    },
+    {
       "id": "tm-u05-k006",
       "knowledgePointId": "chemistry.g9.v1.u05.k006",
       "level": 1,
