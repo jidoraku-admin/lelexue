@@ -10,4 +10,12 @@ void main() {
     expect(raw.contains('哩哩啦啦'), isFalse);
     expect(raw.contains('唧哩哩'), isTrue);
   });
+
+  // 第二轮结论：六个描写声音的词组在教材 P88，不是 P87。
+  test('unit7 learn 读读描写声音的词语页码为第 88 页', () {
+    final raw = File('assets/tongbian/g3a/chinese-learn-unit7.json')
+        .readAsStringSync();
+    expect(raw.contains('读读描写声音的词语（教材第 88 页）'), isTrue);
+    expect(raw.contains('读读描写声音的词语（教材第 87 页）'), isFalse);
+  });
 }
