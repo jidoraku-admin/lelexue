@@ -263,4 +263,18 @@ void main() {
       expect(t.contains('"zh": "橙红色"'), isTrue, reason: f);
     }
   });
+
+  test('U5 题库与学页里 orange 的释义不再写「橙色」（教材 p52：橙红色）', () {
+    for (final f in [
+      'assets/data/pep/question_bank/unit5_choose.json',
+      'assets/data/pep/question_bank/unit5_listen_choose.json',
+      'assets/data/pep/question_bank/unit5_judge_passage.json',
+      'assets/learn/pep/unit5.json',
+    ]) {
+      final t = File(f).readAsStringSync();
+      expect(t.contains('orange 是橙色'), isFalse, reason: f);
+      expect(t.contains('orange（橙色）'), isFalse, reason: f);
+      expect(t.contains('"text": "橙色"'), isFalse, reason: f);
+    }
+  });
 }

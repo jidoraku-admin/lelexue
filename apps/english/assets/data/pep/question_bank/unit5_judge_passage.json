@@ -29,7 +29,7 @@
      "text": "蓝色"
     },
     {
-     "text": "橙色"
+     "text": "橙红色"
     }
    ],
    "answer": {
@@ -62,7 +62,7 @@
    },
    "options": [
     {
-     "text": "橙色"
+     "text": "橙红色"
     },
     {
      "text": "蓝色"
@@ -146,7 +146,7 @@
    },
    "options": [
     {
-     "text": "橙色"
+     "text": "橙红色"
     },
     {
      "text": "蓝色"
@@ -163,7 +163,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "Wu Binbin 回答 It's orange.，orange 是橙色。"
+    "text": "Wu Binbin 回答 It's orange.，orange 是橙红色。"
    },
    "source": {
     "origin": "original",
