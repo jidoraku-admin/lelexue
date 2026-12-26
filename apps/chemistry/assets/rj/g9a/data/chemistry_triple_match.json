@@ -826,6 +826,18 @@
         {"id": "gas-jar", "name": "集气瓶", "symbol": "收集储存气体", "picture": "🫙", "reason": "集气瓶用来收集和短时间储存气体，瓶口是磨砂的，用玻璃片盖住。"},
         {"id": "test-tube-holder", "name": "试管夹", "symbol": "夹持试管", "picture": "🧷", "reason": "试管夹从试管底部套上，夹在离管口约三分之一处，用来夹持加热中的试管。"}
       ]
+    },
+    {
+      "id": "tm-u02-k005-b",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
+      "level": 1,
+      "title": "三合一消除：空气成分、体积分数、图",
+      "explain": "空气是混合物，按体积分数计，氮气约占 78%，氧气约占 21%，稀有气体等约占 1%。",
+      "groups": [
+        {"id": "air-n2", "name": "氮气", "symbol": "约占 78%", "picture": "🫧", "reason": "氮气约占空气体积的 78%，是空气中含量最多的气体。"},
+        {"id": "air-o2", "name": "氧气", "symbol": "约占 21%", "picture": "💨", "reason": "氧气约占空气体积的 21%，能支持燃烧和供给呼吸。"},
+        {"id": "air-rare", "name": "稀有气体", "symbol": "约占 0.94%", "picture": "💡", "reason": "稀有气体约占空气体积的 0.94%，化学性质很不活泼。"}
+      ]
     }
   ]
 }
