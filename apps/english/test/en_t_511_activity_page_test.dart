@@ -161,4 +161,15 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.byKey(const ValueKey('go')), findsOneWidget);
   });
+
+  testWidgets('EN-T-538 听做小活动有「听不清？看文字」，点一下显示指令原文', (tester) async {
+    SpeechPlayer.enabled = false;
+    await _open(tester, 'unit3', 'listen_do', 390);
+    final btn = find.byKey(const ValueKey('activity-show-text'));
+    expect(btn, findsOneWidget);
+    expect(find.text('听不清？看文字'), findsOneWidget);
+    await tester.tap(btn);
+    await tester.pump();
+    expect(find.text('听不清？看文字'), findsNothing);
+  });
 }

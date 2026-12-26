@@ -706,6 +706,36 @@
           "reason": "C60 分子由 60 个碳原子构成，形似足球，也叫足球烯。"
         }
       ]
+    },
+    {
+      "id": "tm-u01-k002",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "title": "三合一消除：仪器名、用途、图",
+      "explain": "试管、量筒、铁架台是最常用的三种仪器：试管当少量试剂的反应容器，量筒量取液体体积，铁架台固定和支持其他仪器。",
+      "groups": [
+        {
+          "id": "test-tube",
+          "name": "试管",
+          "symbol": "反应容器",
+          "picture": "🧪",
+          "reason": "试管可作少量试剂的反应容器，常温或加热时都能用。"
+        },
+        {
+          "id": "measuring-cylinder",
+          "name": "量筒",
+          "symbol": "量取液体",
+          "picture": "📏",
+          "reason": "量筒用来量取一定体积的液体，不能当反应容器，也不能加热。"
+        },
+        {
+          "id": "iron-stand",
+          "name": "铁架台",
+          "symbol": "固定支持",
+          "picture": "🏗️",
+          "reason": "铁架台用来固定和支持试管、烧瓶等各种仪器。"
+        }
+      ]
     }
   ]
 }
