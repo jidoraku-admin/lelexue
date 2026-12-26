@@ -50,7 +50,9 @@
         "kind": "text",
         "accepted": [
           "I'm eight years old.",
-          "I am eight years old."
+          "I am eight years old.",
+          "I'm eight.",
+          "I am eight."
         ]
       },
       "explanation": {
@@ -222,7 +224,7 @@
       "knowledgePoints": [
         "english.g3.pep.u06.k004"
       ],
-      "level": 1,
+      "level": 2,
       "difficulty": 1,
       "stem": {
         "text": "数字 7 的英文是："

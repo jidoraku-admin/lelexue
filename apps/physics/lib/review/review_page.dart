@@ -6,6 +6,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../data/question_bank.dart';
 import '../feedback_entry.dart';
+import '../physics_settlement.dart';
 import '../story/rest_reminder_banner.dart';
 import 'review_pairing.dart';
 import 'review_session.dart';
@@ -211,10 +212,22 @@ class _ReviewPageState extends State<ReviewPage> {
 
   Widget _summary(ReviewTexts tx) {
     final cards = widget.session.cards;
+    // PH-IN-83：复习完成页换成统一结算页（乐乐、星级随首次正确率、回到课、学到的内容可点开）。
+    final results = <bool>[
+      for (var i = 0; i < cards.length; i++)
+        for (var j = 0; j < cards[i].items.length; j++) j < _correct[i],
+    ];
+    final learned = [
+      for (final c in cards)
+        if (c.items.isNotEmpty)
+          SettlementLearnedItem(
+            title: c.title,
+            explanation: c.items.first.explanation,
+          ),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(tx['done']),
         for (var i = 0; i < cards.length; i++)
           Text(
             tx.fill('cardResult', {
@@ -234,6 +247,14 @@ class _ReviewPageState extends State<ReviewPage> {
             ),
             label: tx.fill('recycleEntry', {'n': _wrong.length}),
           ),
+        Expanded(
+          child: PhysicsSettlement(
+            results: results,
+            learned: learned,
+            summaryLine: tx['done'],
+            onBackToLesson: () => Navigator.of(context).maybePop(),
+          ),
+        ),
       ],
     );
   }

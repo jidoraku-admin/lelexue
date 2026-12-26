@@ -43,6 +43,8 @@ void main() {
       MaterialApp(home: Ch04MirrorImageObservationPage(data: data)),
     );
     expect(find.byKey(const Key('mirror-set-10')), findsNothing);
+    // 走查：预测前就要有图（平面镜和物体）。
+    expect(find.byKey(const Key('mirror-diagram')), findsOneWidget);
     await tester.tap(find.byKey(const Key('mirror-guess-10')));
     await tester.pump();
     expect(
@@ -108,7 +110,7 @@ void main() {
       await tester.tap(find.byKey(const Key('mirror-series-next')));
       await tester.pump();
     }
-    expect(find.text('小题答对 5 / 5，获得 2★'), findsOneWidget);
+    expect(find.text('小题答对 5 / 5'), findsOneWidget);
     expectSettlementShown();
   });
 }

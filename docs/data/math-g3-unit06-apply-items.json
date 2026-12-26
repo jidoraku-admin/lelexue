@@ -515,28 +515,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "分数 7/10 里，分母比分子大几？"
+        "text": "分数 7/10 里，分母 10 表示什么？"
       },
       "options": [
         {
-          "text": "7"
+          "text": "把整体平均分成 10 份"
         },
         {
-          "text": "3"
+          "text": "取了 10 份"
         },
         {
-          "text": "10"
+          "text": "取了 7 份"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：用分母减去分子。"
+        "hint": "视视：分数线下面的数是分母。"
       },
       "explanation": {
-        "text": "10 − 7 = 3，分母比分子大 3。"
+        "text": "分母表示把整体平均分成几份，7/10 的分母 10 表示平均分成 10 份。"
       },
       "source": {
         "origin": "original",
@@ -969,13 +969,13 @@
       },
       "options": [
         {
-          "text": "3/10"
+          "text": "2/9"
         },
         {
-          "text": "7/10"
+          "text": "7/9"
         },
         {
-          "text": "5/10"
+          "text": "5/9"
         }
       ],
       "answer": {
@@ -986,7 +986,7 @@
         "hint": "视视：分母相同，看分子。"
       },
       "explanation": {
-        "text": "分母都是 10，分子 7 最大，所以 7/10 最大。"
+        "text": "分母都是 9，分子 7 最大，所以 7/9 最大。"
       },
       "source": {
         "origin": "original",
@@ -1737,7 +1737,7 @@
           "text": "5/9"
         },
         {
-          "text": "5/0"
+          "text": "5/18"
         },
         {
           "text": "9/9"
@@ -1872,7 +1872,7 @@
           "text": "5/10"
         },
         {
-          "text": "5/0"
+          "text": "5/20"
         },
         {
           "text": "13/10"

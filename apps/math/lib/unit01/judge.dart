@@ -16,6 +16,8 @@ class Unit01Item {
     this.hint,
     this.imageAsset,
     this.blanks,
+    this.sourceId,
+    this.seq,
   });
 
   final String id;
@@ -33,6 +35,13 @@ class Unit01Item {
   /// 填空题（math.apply_fill，MA-94）的标准答案，每个空一项；选择题为 null。
   /// 此时 [answer] 是各空用「、」连起来的展示文字，[distractors] 为空。
   final List<String>? blanks;
+
+  /// 数据文件里这道题自己的 id（如 `math.g3.v1.u02.i017`）；[id] 是知识点 id，同点多题重复。
+  /// MA-136：显示位置按它均衡分布。
+  final String? sourceId;
+
+  /// 这道题在数据文件里的先后序号（从 0 起，MA-136 按它分块均衡答案位置）。
+  final int? seq;
 
   bool get isFill => blanks != null;
 
@@ -78,9 +87,34 @@ List<String> displayOptions(Unit01Item item) {
     return item.options.toList();
   }
   // MA-93：改用共通 shuffleChoiceOptions（Web 与 VM 序列一致）。
-  return shuffleChoiceOptions(
+  final shuffled = shuffleChoiceOptions(
     questionId: item.prompt,
     options: item.options,
     answerIndexes: [answerIndex],
-  ).options;
+  );
+  // MA-136：纯随机在 500 题量级上位置占比会偏出 18%～32%。
+  // 按题号尾数分块，每块 n 题内答案位置各出现一次（块内顺序由共通洗牌决定），
+  // 答案与目标位置上的选项对调，其余顺序保持洗牌结果。
+  final target = _balancedAnswerSlot(item.sourceId, item.seq, item.options.length);
+  final shown = shuffled.options.toList();
+  if (target != null) {
+    final at = shuffled.answerIndex;
+    final tmp = shown[target];
+    shown[target] = shown[at];
+    shown[at] = tmp;
+  }
+  return shown;
+}
+
+/// 同一数据文件内按先后序号分块，每块 n 题内答案位置各出现一次。
+/// 块内次序由共通洗牌按 题号前缀+块号 决定。缺题号或序号时返回 null。
+int? _balancedAnswerSlot(String? id, int? seq, int n) {
+  if (id == null || seq == null) return null;
+  final prefix = id.replaceFirst(RegExp(r'\d+$'), '');
+  final slots = shuffleChoiceOptions(
+    questionId: '$prefix#${seq ~/ n}',
+    options: [for (var i = 0; i < n; i++) '$i'],
+    answerIndexes: const [0],
+  ).order;
+  return slots[seq % n];
 }

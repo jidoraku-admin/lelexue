@@ -162,6 +162,7 @@ class TemplateChecks extends StatefulWidget {
     super.key,
     required this.spec,
     required this.onPassed,
+    this.onFirstTry,
     this.source,
     this.mappingSource,
     this.bankFile,
@@ -170,6 +171,9 @@ class TemplateChecks extends StatefulWidget {
 
   final CheckSpec spec;
   final VoidCallback onPassed;
+
+  /// 过关时报告每道考验题「第一次作答是否答对」，由所在页面并入结算（星级随首次正确率）。
+  final void Function(List<bool> firstTry)? onFirstTry;
 
   /// 测试注入：题库 JSON。
   final String? source;
@@ -189,6 +193,7 @@ class _TemplateChecksState extends State<TemplateChecks> {
   CheckMapping? _mapping;
   List<Map<String, dynamic>> _queue = [];
   final List<Map<String, dynamic>> _wrong = [];
+  final List<bool> _firstTry = [];
   var _index = 0;
   var _replay = false;
   var _passed = false;
@@ -242,6 +247,7 @@ class _TemplateChecksState extends State<TemplateChecks> {
     final ok = i == q['answer'];
     setState(() {
       _chosen = i;
+      if (!_replay) _firstTry.add(ok);
       if (!ok && !_replay) _wrong.add(q);
     });
   }
@@ -263,8 +269,42 @@ class _TemplateChecksState extends State<TemplateChecks> {
     });
     if (_passed && !_reported) {
       _reported = true;
+      widget.onFirstTry?.call(List.of(_firstTry));
       widget.onPassed();
     }
+  }
+
+  /// 选项：答完后正确项标绿、选错的标红（红绿之外再加 ✓/✗ 文字，不只靠颜色）。
+  Widget _option(int i, String o, Map<String, dynamic> q) {
+    final right = _chosen != null && i == q['answer'];
+    final bad = _chosen == i && i != q['answer'];
+    final btn = LxButton.secondary(
+      key: Key('checks-option-$i'),
+      label: right ? '✓ $o' : (bad ? '✗ $o' : o),
+      onPressed: _chosen == null ? () => _choose(i) : null,
+      expand: true,
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: (right || bad)
+          ? Container(
+              key: Key(right ? 'checks-right-$i' : 'checks-bad-$i'),
+              decoration: BoxDecoration(
+                color: right
+                    ? const Color(0xFFD7F2DC)
+                    : const Color(0xFFFADADA),
+                border: Border.all(
+                  color: right
+                      ? const Color(0xFF2E9E4F)
+                      : const Color(0xFFD64545),
+                  width: 2,
+                ),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: btn,
+            )
+          : btn,
+    );
   }
 
   @override
@@ -296,18 +336,18 @@ class _TemplateChecksState extends State<TemplateChecks> {
           const SizedBox(height: 12),
           Text(q['prompt'] as String, key: const Key('checks-prompt')),
           const SizedBox(height: 12),
-          for (final (i, o) in options.indexed)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: LxButton.secondary(
-                key: Key('checks-option-$i'),
-                label: o,
-                onPressed: _chosen == null ? () => _choose(i) : null,
-                expand: true,
-              ),
-            ),
+          for (final (i, o) in options.indexed) _option(i, o, q),
           if (_chosen != null) ...[
             Text(ok ? _t('correct') : _t('wrong'), key: const Key('checks-fb')),
+            if (!ok) ...[
+              const SizedBox(height: 8),
+              Text(
+                '正确答案：${options[q['answer'] as int]}。'
+                '${q['explain'] is String ? q['explain'] : ''}',
+                key: const Key('checks-answer'),
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ],
             const SizedBox(height: 8),
             LxButton.primary(
               key: const Key('checks-next'),

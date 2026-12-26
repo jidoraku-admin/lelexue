@@ -334,18 +334,18 @@
       "level": 2,
       "difficulty": 2,
       "stem": {
-        "audio": "How many apples?",
+        "audio": "How many bananas?",
         "text": "听一听，对方想知道什么？"
       },
       "options": [
         {
-          "text": "苹果的数量"
+          "text": "香蕉的数量"
         },
         {
-          "text": "苹果的价钱"
+          "text": "香蕉的价钱"
         },
         {
-          "text": "苹果的颜色"
+          "text": "香蕉的颜色"
         }
       ],
       "answer": {
@@ -454,15 +454,15 @@
       "level": 2,
       "difficulty": 2,
       "stem": {
-        "audio": "One, two, three.",
+        "audio": "one, two, three, four, five, six",
         "text": "听一听，数到了几？"
       },
       "options": [
         {
-          "text": "3"
+          "text": "6"
         },
         {
-          "text": "2"
+          "text": "4"
         },
         {
           "text": "5"
@@ -473,7 +473,7 @@
         "index": 0
       },
       "explanation": {
-        "text": "数到 three，也就是 3。"
+        "text": "数到 six，也就是 6。"
       },
       "source": {
         "origin": "original",
@@ -622,10 +622,10 @@
           "text": "店员"
         },
         {
-          "text": "小朋友在问年龄"
+          "text": "老师"
         },
         {
-          "text": "客人在祝福"
+          "text": "同学"
         }
       ],
       "answer": {

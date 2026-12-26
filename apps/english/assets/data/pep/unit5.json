@@ -144,8 +144,11 @@
         "orange",
         "colour",
         "red",
+        "green",
         "yellow",
-        "green"
+        "bear",
+        "duck",
+        "sea"
       ]
     },
     {
@@ -159,7 +162,8 @@
         "pink",
         "purple",
         "brown",
-        "make"
+        "make",
+        "draw"
       ]
     },
     {

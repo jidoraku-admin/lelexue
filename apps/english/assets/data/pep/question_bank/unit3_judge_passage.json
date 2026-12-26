@@ -140,7 +140,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Mike: Do you have a dog?\nSam: No, I don't. I have a cat.\nSam 有狗吗？"
+    "text": "Mike: Do you have a dog?\nWu Binbin: No, I don't. I have a cat.\nWu Binbin 有狗吗？"
    },
    "options": [
     {
@@ -161,7 +161,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "Sam 说 No, I don't.，没有狗。"
+    "text": "Wu Binbin 说 No, I don't.，没有狗。"
    },
    "source": {
     "origin": "original",
@@ -266,14 +266,14 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Teacher: Hop! Swim! Sleep!\nMike 听到的第二个口令是什么意思？"
+    "text": "Miss White: Hop! Swim! Sleep!\nMike 听到的第二个口令是什么意思？"
    },
    "options": [
     {
      "text": "游"
     },
     {
-     "text": "单脚跳"
+     "text": "蹦跳"
     },
     {
      "text": "睡"
@@ -287,7 +287,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "口令依次是 Hop（单脚跳）、Swim（游）、Sleep（睡）。"
+    "text": "口令依次是 Hop（蹦跳）、Swim（游）、Sleep（睡）。"
    },
    "source": {
     "origin": "original",

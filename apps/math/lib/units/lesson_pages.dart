@@ -10,6 +10,7 @@ import '../layout/math_layout.dart';
 import '../learn/learn_data.dart';
 import '../learn/learn_page.dart';
 import 'lesson_manifest.dart';
+import 'final_map.dart';
 import 'lesson_progress.dart';
 import 'story_film_page.dart';
 
@@ -273,6 +274,7 @@ class _LessonListPageState extends State<LessonListPage> {
             key: Key('lesson-list-${widget.unitNo}'),
             padding: const EdgeInsets.all(16),
             children: [
+              _progressLine(catalog, starsOf),
               if (widget.storyFilm != null)
                 Padding(
                   key: const Key('story-film-card'),
@@ -297,6 +299,33 @@ class _LessonListPageState extends State<LessonListPage> {
           ),
         );
       },
+    );
+  }
+
+  // MA-133：单元页顶部「这个单元学了 N / M 课」。学完＝学、练、闯三盏灯都亮；只说已学。
+  Widget _progressLine(
+    LessonCatalog catalog,
+    int Function(LessonSpec) starsOf,
+  ) {
+    final done = widget.learned?.call() ?? const <String>{};
+    final shown = [
+      for (final l in lessonsOfUnit(widget.unitNo))
+        if (catalog.stepsOf(l).isNotEmpty) l,
+    ];
+    final n = shown
+        .where((l) => done.contains(learnLessonId(l)) && starsOf(l) >= 2)
+        .length;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Text(
+        '这个单元学了 $n / ${shown.length} 课',
+        key: const Key('unit-learned-progress'),
+        style: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          color: LxColors.textSecondary,
+        ),
+      ),
     );
   }
 
@@ -467,6 +496,49 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
     );
   }
 
+  // 「闯」：本课操作玩法串成一张地图（没有操作玩法时用全部步骤），做完一关回到地图。
+  void _openChallenge(LessonSpec lesson, List<LessonStepKind> steps) {
+    final ops = steps.where((k) => !_isChoiceStep(k)).toList();
+    final kinds = (ops.isEmpty ? steps : ops).take(4).toList();
+    final stages = [
+      for (final k in kinds)
+        MapStage(
+          id: k.name,
+          sourcePage: PlayKind.choice,
+          knowledgePointId: lesson.kpIds.isEmpty ? '' : lesson.kpIds.first,
+          itemFrom: 0,
+          itemTo: 0,
+        ),
+    ];
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => FinalMapPage(
+          title: '第 ${lesson.lessonNo} 课 闯一闯',
+          stages: stages,
+          stageBuilder: (ctx, stage, onDone) {
+            final kind = kinds.firstWhere((k) => k.name == stage.id);
+            return Scaffold(
+              appBar: mathAppBar(kind.label),
+              body: Center(
+                child: LxButton.primary(
+                  key: Key('challenge-start-${kind.name}'),
+                  label: '开始这一关',
+                  expand: false,
+                  onPressed: () => widget.openStep(
+                    lesson,
+                    kind,
+                    widget.catalog.filtered(lesson, kind),
+                    () => onDone(true),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final lesson = widget.lesson;
@@ -538,6 +610,28 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                     return;
                   }
                   _openStepFlow(lesson, steps, kind);
+                },
+              ),
+            if (steps.isNotEmpty)
+              MathEntryCard(
+                key: const Key('lesson-step-challenge'),
+                locked: !practiceOpen,
+                leading: practiceOpen
+                    ? Icons.flag_outlined
+                    : Icons.lock_outline,
+                title: '闯',
+                subtitle: practiceOpen ? '把这一课的玩法连起来闯一闯' : '学完这一课再来闯',
+                onTap: () {
+                  if (!practiceOpen) {
+                    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+                      mathToast(
+                        '先学一学这一课，闯关就开放啦。',
+                        key: const Key('learn-first-toast'),
+                      ),
+                    );
+                    return;
+                  }
+                  _openChallenge(lesson, steps);
                 },
               ),
           ],

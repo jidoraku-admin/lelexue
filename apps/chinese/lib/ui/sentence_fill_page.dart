@@ -79,12 +79,27 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
           final cur = _session.current;
           if (cur != null) _missed.add(cur.sentence);
           _wrongNow = true;
-          _feedback = '这个词放进去意思不通，先看讲解，点「继续」稍后再来一次';
+          final picked = (cur != null && index < cur.options.length)
+              ? cur.options[index].prompt
+              : null;
+          final isBlank =
+              cur == null ||
+              cur.sentence.contains('（') ||
+              cur.sentence.contains('___') ||
+              cur.sentence.contains('＿');
+          final tail = '先看讲解，点「我知道了」稍后再来一次';
+          _feedback = picked == null
+              ? (isBlank
+                    ? '再把整句读一读，看哪个词放进去最合适。$tail'
+                    : '再把题目读一读，想想课文里是怎么说的。$tail')
+              : (isBlank
+                    ? '「$picked」放在这里不合适。正确的是「${cur!.answer.prompt}」，整句读成：${_filled(cur)}。$tail'
+                    : '「$picked」不是这题要的答案。这题要选的是「${cur.answer.prompt}」，想一想它为什么对。$tail');
       }
     });
   }
 
-  /// 答错讲解点「继续」：该题放到本组队尾再出一次（CH-RV-92 A2）。
+  /// 答错讲解点「我知道了」：该题放到本组队尾再出一次（CH-RV-92 A2）。
   void _continue() {
     setState(() {
       _session.continueAfterWrong();
@@ -102,6 +117,21 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
       _wrongNow = false;
     });
   }
+
+  /// 把正确答案放进空位后的整句（讲解用）。没有空位标记时原样返回。
+  static String _filled(SentenceFillQuestion q) {
+    final a = q.answer.prompt;
+    final blank = RegExp(r'（\s*）|\(\s*\)|_{3}|＿+');
+    return blank.hasMatch(q.sentence)
+        ? q.sentence.replaceFirst(blank, '「$a」')
+        : q.sentence;
+  }
+
+  /// 填空题（句中有空位）才给「带框的词」提示；选择题不框出答案。
+  static bool _isBlankQuestion(SentenceFillQuestion q) =>
+      q.sentence.contains('（') ||
+      q.sentence.contains('___') ||
+      q.sentence.contains('＿');
 
   @override
   Widget build(BuildContext context) {
@@ -132,7 +162,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
       step: _session.solvedCount,
       total: _session.total,
       onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
-      feedback: sheet,
+      feedback: _session.isComplete ? null : sheet,
       body: ListView(
         children: [
           Text(
@@ -151,8 +181,10 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
           if (_wrongNow) const BackToLearnButton(kind: 'skill'),
           const SizedBox(height: 16),
           if (!_wrongNow && q != null && _streak.needsHint)
-            const Text(
-              '没关系，这一题给你个提示：看带框的词。',
+            Text(
+              _isBlankQuestion(q)
+                  ? '没关系，这一题给你个提示：看带框的词。'
+                  : '没关系，这一题再把题目读一读，想想本课要点卡里的方法。',
               key: ValueKey('hint-note'),
               style: TextStyle(color: LxColors.text),
             ),
@@ -171,7 +203,11 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
                 key: ValueKey('sf-option-${o.id}'),
                 subject: 'chinese',
                 label: o.prompt,
-                state: !_wrongNow && _streak.needsHint && o.id == q.answer.id
+                state:
+                    !_wrongNow &&
+                        _streak.needsHint &&
+                        _isBlankQuestion(q) &&
+                        o.id == q.answer.id
                     ? ChoiceState.selected
                     : ChoiceState.normal,
                 onTap: _wrongNow ? null : () => _pick(q.options.indexOf(o)),

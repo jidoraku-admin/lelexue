@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
@@ -216,5 +217,53 @@ void main() {
       find.byKey(const ValueKey('golden')),
       matchesGoldenFile('goldens/drag_build_wide_done.png'),
     );
+  });
+
+  testWidgets('S-76-d：槽与零件进语义树且可点（button + tap）', (tester) async {
+    final h = tester.ensureSemantics();
+    final e = start();
+    await tester.pumpWidget(host(e));
+    final p = tester.getSemantics(find.bySemanticsLabel('甲'));
+    expect(p.flagsCollection.isButton, isTrue);
+    expect(p.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+    expect(find.bySemanticsLabel(RegExp('^空位')), findsNWidgets(2));
+    h.dispose();
+  });
+
+  testWidgets('S-76-i：360 宽 6 个格子的空位行全部可见可点', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final e = DragBuildEngine(nowMs: () => 0);
+    e.start(
+      DragBuildConfig(
+        onAnswer: (_) {},
+        onResult: results.add,
+        id: 'g',
+        layout: BuildLayout.grid,
+        slots: [
+          for (var c = 0; c < 6; c++)
+            DragSlot(id: 'g$c', acceptsKind: const {'k'}, row: 0, col: c),
+        ],
+        parts: [
+          for (var c = 0; c < 6; c++)
+            DragPart(id: 'cube$c', kind: 'k', reusable: true),
+        ],
+        solution: {for (var c = 0; c < 6; c++) 'g$c': 'cube$c'},
+        shuffleSeed: 1,
+      ),
+    );
+    await tester.pumpWidget(host(e));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/drag_build_slots_360x640.png'),
+    );
+    for (var c = 0; c < 6; c++) {
+      final r = tester.getRect(slot('g$c'));
+      expect(r.left, greaterThanOrEqualTo(0), reason: 'g$c');
+      expect(r.right, lessThanOrEqualTo(360), reason: 'g$c');
+    }
+    await tester.tap(slot('g5'));
+    await tester.pump();
   });
 }

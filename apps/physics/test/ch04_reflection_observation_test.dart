@@ -7,6 +7,8 @@ import 'package:lelexue_physics/ch04_reflection_observation_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'support/settlement_expect.dart';
+
 void main() {
   final data = parseReflectionData(
     File('assets/pep/g8a/data/ch04-observation-reflection.json').readAsStringSync(),
@@ -58,6 +60,8 @@ void main() {
       MaterialApp(home: Ch04ReflectionObservationPage(data: data)),
     );
     expect(find.byKey(const Key('refl-compare')), findsNothing);
+    // 走查：预测前就要有图（镜面、法线、入射光线），题面说「图中灰线是法线」。
+    expect(find.byKey(const Key('refl-diagram')), findsOneWidget);
     await tester.tap(find.byKey(const Key('refl-rel-equal')));
     await tester.pump();
     await tester.tap(find.byKey(const Key('refl-deg-20')));
@@ -74,5 +78,25 @@ void main() {
     await tester.pump();
     expect(find.textContaining('预测正确。反射角'), findsOneWidget);
     expect(find.text('度数预测正确。'), findsOneWidget);
+  });
+
+  testWidgets('PH-IN-83：对照后走到结算页能看到乐乐、星级、下一步', (tester) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(home: Ch04ReflectionObservationPage(data: data)),
+    );
+    await tester.tap(find.byKey(const Key('refl-rel-equal')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('refl-deg-20')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('refl-set-30')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('refl-set-45')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('refl-compare')));
+    await tester.pump();
+    expectSettlementShown();
   });
 }

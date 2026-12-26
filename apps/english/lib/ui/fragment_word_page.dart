@@ -5,6 +5,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
 import '../domain/fragment_word_round.dart';
+import '../domain/lesson_scope.dart';
 import '../domain/unit.dart';
 import '../feedback_entry.dart';
 import 'english_settlement.dart';
@@ -16,9 +17,12 @@ import 'lx_loading_view.dart';
 /// 拼好一个划掉一个。不限时、不扣分、不会输。第一次开局用发光圈教会点哪一片。
 /// 判定在 [FragmentWordRound]，词来自课本单元词表。
 class FragmentWordPage extends StatefulWidget {
-  const FragmentWordPage({super.key, required this.assetPath});
+  const FragmentWordPage({super.key, required this.assetPath, this.lesson});
 
   final String assetPath;
+
+  /// 课号（从 1 起）：只用本课和已学过各课的词；空则取整个单元（EN-T-473）。
+  final int? lesson;
 
   @override
   State<FragmentWordPage> createState() => _FragmentWordPageState();
@@ -46,14 +50,14 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
 
   void _start(Unit unit) {
     final words = fragmentWordsFrom([
-      for (final w in unit.words) (en: w.en, zh: w.zh),
+      ...unitWordsForLesson(unit, widget.lesson),
     ]);
     if (words == null) {
       _round = null;
       return;
     }
-    // 每次再来一组，从词表里轮转着取下一批 3 个词。
-    final off = (_turn * 3) % words.length;
+    // 每次再来一组，从词表里轮转着取下一批 6 个词（本课词在前，不够用已学课的补）。
+    final off = (_turn * 6) % words.length;
     final rotated = [...words.skip(off), ...words.take(off)];
     _turn++;
     _round = FragmentWordRound(words: rotated);
@@ -85,7 +89,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
         case FragmentMove.wrong:
           _wrongInRow++;
           _wordWrong = true;
-          _message = '换一片试试，不扣分。';
+          _message = '换一片试试。';
         case FragmentMove.accepted:
           _wrongInRow = 0;
           _message = null;
@@ -100,6 +104,15 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
           _finished = true;
       }
     });
+  }
+
+  /// 已拼出的字母 + 剩下字母数的空格（一个字母一个空，blue 是 4 格，不再固定 3 格）。
+  static String _blanks(FragmentWordRound r) {
+    final total = r.current.word.trim().length;
+    final left = total - r.built.length;
+    if (left <= 0) return r.built;
+    final blanks = List.filled(left, '＿').join(' ');
+    return r.built.isEmpty ? blanks : '${r.built} $blanks';
   }
 
   @override
@@ -172,7 +185,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
               const SizedBox(height: 16),
               Center(
                 child: Text(
-                  r.built.isEmpty ? '＿ ＿ ＿' : r.built,
+                  _blanks(r),
                   key: const ValueKey('fragment-word-built'),
                   style: enTileStyle(fontSize: 32, letterSpacing: 2),
                 ),

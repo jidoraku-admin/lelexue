@@ -70,6 +70,27 @@ class GuardianConsentApiTest {
     }
 
     @Test
+    void recordsCarryTextVersionDefaultingToV0() throws Exception {
+        mvc.perform(post(BASE).with(svc()).contentType(MediaType.APPLICATION_JSON)
+                .content(body("personal-info", true, PASSWORD))).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.textVersion").value("v0"));
+        mvc.perform(post(BASE).with(svc()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"purpose\":\"personal-info\",\"granted\":false,\"password\":\"" + PASSWORD
+                        + "\",\"textVersion\":\"v0.2\"}")).andExpect(status().isCreated());
+        mvc.perform(get(BASE).with(svc()))
+                .andExpect(jsonPath("$.records[0].textVersion").value("v0.2"))
+                .andExpect(jsonPath("$.records[1].textVersion").value("v0"));
+    }
+
+    @Test
+    void malformedTextVersionIs400() throws Exception {
+        mvc.perform(post(BASE).with(svc()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"purpose\":\"push\",\"granted\":true,\"password\":\"" + PASSWORD
+                        + "\",\"textVersion\":\"<script>\"}")).andExpect(status().isBadRequest());
+        mvc.perform(get(BASE).with(svc())).andExpect(jsonPath("$.records.length()").value(0));
+    }
+
+    @Test
     void wrongPasswordIs401AndRecordsNothing() throws Exception {
         mvc.perform(post(BASE).with(svc()).contentType(MediaType.APPLICATION_JSON)
                 .content(body("push", true, "wrong-password-9")))
@@ -104,6 +125,26 @@ class GuardianConsentApiTest {
                 .andExpect(status().isNotFound());
         mvc.perform(get("/api/identity/parents/g-p2/students/g-s1/consent").with(svc()))
                 .andExpect(status().isNotFound());
+    }
+
+    /** S-74-d：撤回后 consent-check 返回 403 consent_withdrawn；重新同意后恢复；无记录不拦；两事项互不影响。 */
+    @Test
+    void consentCheckRejectsAfterWithdrawal() throws Exception {
+        String check = "/api/identity/students/g-s1/consent-check";
+        mvc.perform(get(check).with(svc()).param("purpose", "personal-info")).andExpect(status().isOk());
+        mvc.perform(post(BASE).with(svc()).contentType(MediaType.APPLICATION_JSON)
+                .content(body("personal-info", true, PASSWORD))).andExpect(status().isCreated());
+        mvc.perform(get(check).with(svc()).param("purpose", "personal-info")).andExpect(status().isOk());
+        mvc.perform(post(BASE).with(svc()).contentType(MediaType.APPLICATION_JSON)
+                .content(body("personal-info", false, PASSWORD))).andExpect(status().isCreated());
+        mvc.perform(get(check).with(svc()).param("purpose", "personal-info"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.error").value("consent_withdrawn"));
+        mvc.perform(get(check).with(svc()).param("purpose", "push")).andExpect(status().isOk());
+        mvc.perform(post(BASE).with(svc()).contentType(MediaType.APPLICATION_JSON)
+                .content(body("personal-info", true, PASSWORD))).andExpect(status().isCreated());
+        mvc.perform(get(check).with(svc()).param("purpose", "personal-info")).andExpect(status().isOk());
+        mvc.perform(get(check).with(svc()).param("purpose", "bogus")).andExpect(status().isBadRequest());
     }
 
     @Test

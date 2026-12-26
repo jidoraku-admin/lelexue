@@ -207,133 +207,175 @@
       "id": "c-start-tiao",
       "char": "挑",
       "pinyin": "tiāo",
-      "radical": "扌",
+      "radical": "生字",
       "lesson": 4
     },
     "hand": [
       {
-        "id": "c-dou",
-        "char": "抖",
-        "pinyin": "dǒu",
-        "radical": "扌",
-        "lesson": 7
-      },
-      {
-        "id": "c-zhen",
-        "char": "振",
-        "pinyin": "zhèn",
-        "radical": "扌",
-        "lesson": 7
-      },
-      {
-        "id": "c-yin",
-        "char": "吟",
-        "pinyin": "yín",
-        "radical": "口",
-        "lesson": 7
-      },
-      {
-        "id": "c-mei",
-        "char": "枚",
-        "pinyin": "méi",
-        "radical": "木",
-        "lesson": 6
-      },
-      {
-        "id": "c-yue",
-        "char": "钥",
-        "pinyin": "yào",
-        "radical": "钅",
-        "lesson": 6
-      },
-      {
-        "id": "c-you",
-        "char": "邮",
-        "pinyin": "yóu",
-        "radical": "阝",
-        "lesson": 6
-      },
-      {
         "id": "c-feng",
         "char": "枫",
         "pinyin": "fēng",
-        "radical": "木",
+        "radical": "生字",
+        "lesson": 4
+      },
+      {
+        "id": "c-u2-5ead",
+        "char": "庭",
+        "pinyin": "tíng",
+        "radical": "生字",
+        "lesson": 4
+      },
+      {
+        "id": "c-u2-672a",
+        "char": "未",
+        "pinyin": "wèi",
+        "radical": "生字",
         "lesson": 4
       },
       {
         "id": "c-zong",
         "char": "棕",
         "pinyin": "zōng",
-        "radical": "木",
+        "radical": "生字",
         "lesson": 5
       },
       {
         "id": "c-zhu",
         "char": "珠",
         "pinyin": "zhū",
-        "radical": "王",
+        "radical": "生字",
         "lesson": 5
+      },
+      {
+        "id": "c-u2-7c98",
+        "char": "粘",
+        "pinyin": "zhān",
+        "radical": "生字",
+        "lesson": 5
+      },
+      {
+        "id": "c-u2-5370",
+        "char": "印",
+        "pinyin": "yìn",
+        "radical": "生字",
+        "lesson": 5
+      },
+      {
+        "id": "c-mei",
+        "char": "枚",
+        "pinyin": "méi",
+        "radical": "生字",
+        "lesson": 6
+      },
+      {
+        "id": "c-yue",
+        "char": "钥",
+        "pinyin": "yào",
+        "radical": "生字",
+        "lesson": 6
+      },
+      {
+        "id": "c-you",
+        "char": "邮",
+        "pinyin": "yóu",
+        "radical": "生字",
+        "lesson": 6
+      },
+      {
+        "id": "c-u2-5319",
+        "char": "匙",
+        "pinyin": "shi",
+        "radical": "生字",
+        "lesson": 6
+      },
+      {
+        "id": "c-dou",
+        "char": "抖",
+        "pinyin": "dǒu",
+        "radical": "生字",
+        "lesson": 7
+      },
+      {
+        "id": "c-zhen",
+        "char": "振",
+        "pinyin": "zhèn",
+        "radical": "生字",
+        "lesson": 7
+      },
+      {
+        "id": "c-yin",
+        "char": "吟",
+        "pinyin": "yín",
+        "radical": "生字",
+        "lesson": 7
+      },
+      {
+        "id": "c-u2-97f5",
+        "char": "韵",
+        "pinyin": "yùn",
+        "radical": "生字",
+        "lesson": 7
       }
     ]
   },
   "stepC_falling": {
     "targets": [
       {
-        "id": "t-tiao",
-        "char": "挑",
-        "radical": "扌",
+        "id": "t-0",
+        "char": "庭",
+        "radical": "生字",
         "lesson": 4
       },
       {
-        "id": "t-dou",
-        "char": "抖",
-        "radical": "扌",
-        "lesson": 7
+        "id": "t-1",
+        "char": "未",
+        "radical": "生字",
+        "lesson": 4
       },
       {
-        "id": "t-zhen",
-        "char": "振",
-        "radical": "扌",
-        "lesson": 7
+        "id": "t-2",
+        "char": "磨",
+        "radical": "生字",
+        "lesson": 4
       },
       {
-        "id": "t-ji",
-        "char": "挤",
-        "radical": "扌",
-        "lesson": 6
+        "id": "t-3",
+        "char": "斜",
+        "radical": "生字",
+        "lesson": 4
       }
     ],
     "distractors": [
       {
-        "id": "d-yin",
-        "char": "吟",
-        "radical": "口",
-        "lesson": 7
+        "id": "d-0",
+        "char": "粘",
+        "radical": "他课字",
+        "lesson": 5
       },
       {
-        "id": "d-mei",
-        "char": "枚",
-        "radical": "木",
-        "lesson": 6
+        "id": "d-1",
+        "char": "印",
+        "radical": "他课字",
+        "lesson": 5
       },
       {
-        "id": "d-yue",
-        "char": "钥",
-        "radical": "钅",
-        "lesson": 6
+        "id": "d-2",
+        "char": "列",
+        "radical": "他课字",
+        "lesson": 5
       },
       {
-        "id": "d-you",
-        "char": "邮",
-        "radical": "阝",
-        "lesson": 6
+        "id": "d-3",
+        "char": "凌",
+        "radical": "他课字",
+        "lesson": 5
       }
     ],
-    "question": "选出偏旁为「扌」的字",
+    "question": "选出本课要认的字（生字表里的字）",
     "lessonGroups": [
       {
         "lesson": 4,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 4 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g4-t-0",
@@ -389,7 +431,7 @@
       },
       {
         "lesson": 5,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 5 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g5-t-0",
@@ -445,7 +487,7 @@
       },
       {
         "lesson": 6,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 6 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g6-t-0",
@@ -501,7 +543,7 @@
       },
       {
         "lesson": 7,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 7 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g7-t-0",
@@ -776,7 +818,7 @@
         "options": [
           "粘",
           "枯",
-          "沾"
+          "姑"
         ],
         "answerIndex": 0
       },
@@ -1628,17 +1670,6 @@
         "answerIndex": 1
       },
       {
-        "id": "sfw56",
-        "lesson": 5,
-        "sentence": "这两个句子是___关系，不分主次。",
-        "options": [
-          "对立",
-          "凌乱",
-          "并列"
-        ],
-        "answerIndex": 2
-      },
-      {
         "id": "sfw57",
         "lesson": 5,
         "sentence": "一列高速___从站台缓缓驶出。",
@@ -1798,17 +1829,6 @@
         "answerIndex": 2
       },
       {
-        "id": "tr16",
-        "lesson": 5,
-        "sentence": "小鸟站在枝头快乐地___。",
-        "options": [
-          "歌唱",
-          "哭泣",
-          "沉睡"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr17",
         "lesson": 5,
         "sentence": "这条围巾上有漂亮的花朵___。",
@@ -1831,39 +1851,6 @@
         "answerIndex": 0
       },
       {
-        "id": "tr19",
-        "lesson": 5,
-        "sentence": "沿着这条小路走到___，就能看见小河。",
-        "options": [
-          "尽头",
-          "开头",
-          "正中"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr20",
-        "lesson": 6,
-        "sentence": "夏天的夜晚，微风吹来，觉得很___。",
-        "options": [
-          "闷热",
-          "寒冷",
-          "凉爽"
-        ],
-        "answerIndex": 2
-      },
-      {
-        "id": "tr21",
-        "lesson": 6,
-        "sentence": "秋天到了，院子里的___开得正艳。",
-        "options": [
-          "菊花",
-          "大雪",
-          "雷声"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr22",
         "lesson": 6,
         "sentence": "今年风调雨顺，田里喜获___。",
@@ -1871,17 +1858,6 @@
           "丰收",
           "歉收",
           "荒废"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr23",
-        "lesson": 6,
-        "sentence": "重阳节，爷爷在院子里摆了几盆___。",
-        "options": [
-          "菊花",
-          "荷花",
-          "梅花"
         ],
         "answerIndex": 0
       },
@@ -1902,8 +1878,8 @@
         "sentence": "听到好消息，大家___点头微笑。",
         "options": [
           "频频",
-          "悄悄",
-          "默默"
+          "清凉",
+          "松果"
         ],
         "answerIndex": 0
       },
@@ -2031,7 +2007,7 @@
       {
         "id": "tr37",
         "lesson": 5,
-        "sentence": "他读课文的声音清晰而___。",
+        "sentence": "天气晴___，万里无云。",
         "options": [
           "朗",
           "郎",
@@ -2146,6 +2122,61 @@
           "油",
           "由",
           "袖"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr48",
+        "lesson": 7,
+        "sentence": "天气太冷，小猫冻得直___。",
+        "options": [
+          "发抖",
+          "凉爽",
+          "邮票"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr49",
+        "lesson": 7,
+        "sentence": "一只小鸟___，飞向蓝天。",
+        "options": [
+          "振翅",
+          "邮票",
+          "菊花"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr50",
+        "lesson": 7,
+        "sentence": "草原___无边，一眼望不到头。",
+        "options": [
+          "辽阔",
+          "发抖",
+          "吟诵"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr51",
+        "lesson": 7,
+        "sentence": "燕子从水面上___，留下一圈圈波纹。",
+        "options": [
+          "掠过",
+          "发抖",
+          "菊花"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr52",
+        "lesson": 7,
+        "sentence": "他轻声___着古诗，十分好听。",
+        "options": [
+          "吟诵",
+          "辽阔",
+          "掠过"
         ],
         "answerIndex": 0
       }

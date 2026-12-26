@@ -56,6 +56,7 @@ class _WordTilePageState extends State<WordTilePage> {
 
   String? _hint;
   bool _wrongNow = false;
+  String _wrongMsg = '换个词再读一读，不限次数';
 
   void _place(int slot, String word) {
     setState(() {
@@ -72,9 +73,20 @@ class _WordTilePageState extends State<WordTilePage> {
 
   void _confirm() {
     setState(() {
+      final before = _s.slots;
+      final cur = _s.current!;
       final out = _s.confirm();
       _wrongNow = out == WordTileOutcome.wrong;
       _hint = null;
+      if (_wrongNow) {
+        for (var i = 0; i < cur.blanks; i++) {
+          if (before[i] != cur.answers[i]) {
+            final w = before[i]!.runes.length == 1 ? '字' : '词';
+            _wrongMsg = '「${before[i]}」放在这里读不通，换个$w再读一读';
+            break;
+          }
+        }
+      }
       if (_s.isDone && _lastGroup) widget.onComplete?.call();
     });
   }
@@ -108,10 +120,7 @@ class _WordTilePageState extends State<WordTilePage> {
 
   String _filled(WordTileItem it) {
     var i = 0;
-    return it.sentence.replaceAllMapped(
-      wordTileBlank,
-      (_) => it.answers[i++],
-    );
+    return it.sentence.replaceAllMapped(wordTileBlank, (_) => it.answers[i++]);
   }
 
   Widget _chip(String word, {Key? key, VoidCallback? onTap}) => GestureDetector(
@@ -200,7 +209,7 @@ class _WordTilePageState extends State<WordTilePage> {
                 ),
               ),
             Text(
-              '你用对了 ${_s.usedRight} 个词',
+              '你用对了 ${_s.items.fold<int>(0, (n, i) => n + i.blanks)} 个词',
               key: const ValueKey('wt-result'),
               style: const TextStyle(fontSize: 22, color: LxColors.text),
             ),
@@ -291,7 +300,7 @@ class _WordTilePageState extends State<WordTilePage> {
           if (_wrongNow)
             FeedbackSheet.explain(
               key: const ValueKey('wt-wrong'),
-              message: '换个词再读一读，不限次数',
+              message: _wrongMsg,
               title: '没关系，再试试',
               onContinue: () => setState(() => _wrongNow = false),
             )

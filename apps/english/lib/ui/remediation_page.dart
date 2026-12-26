@@ -10,6 +10,7 @@ import '../data/progress_store.dart';
 import '../domain/analytics.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
+import 'english_settlement.dart';
 
 /// 验收补救页（features §3「补救流程」）：逐题完成验收失分知识点的补救练习。
 /// 补救题不计入验收记录，只用于解除验收锁定。全部作答后解除锁定，
@@ -72,11 +73,38 @@ class _RemediationPageState extends State<RemediationPage> {
         ),
         actions: [englishReportButton(gameId: 'remediation')],
       ),
-      body: _body(context),
+      body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 900),
+            child: _body(context),
+          ),
+        ),
     );
   }
 
   Widget _body(BuildContext context) {
+    if (_finished && _questions.isNotEmpty) {
+      // EN-T-400：补救完成接统一结算页（乐乐、星级随首次作答正确率、下一步）。
+      final firstTry = [
+        for (final q in _questions)
+          if (_answers[q.id] == q.answer) q,
+      ].length;
+      return EnglishSettlement(
+        key: const ValueKey<String>('remediation-done'),
+        firstTryCorrect: firstTry,
+        total: _questions.length,
+        replayLabel: '返回验收',
+        learned: [
+          for (final q in _questions)
+            SettlementLearnedItem(
+              title: q.options[q.answer],
+              explanation: q.explanation.isEmpty ? q.prompt : q.explanation,
+            ),
+        ],
+        onReplay: () => Navigator.of(context).pop(true),
+        onBack: () => Navigator.of(context).pop(true),
+      );
+    }
     if (_finished) {
       return _message(
         context,

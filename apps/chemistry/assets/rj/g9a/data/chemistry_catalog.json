@@ -8,7 +8,65 @@
     {"id": "u02.k001", "title": "氧气的收集"},
     {"id": "u02.k002", "title": "过氧化氢制氧"},
     {"id": "u02.k003", "title": "氧气的检验"},
-    {"id": "u02.k004", "title": "木炭、铁丝在氧气中燃烧"}
+    {"id": "u02.k004", "title": "木炭、铁丝在氧气中燃烧"},
+    {"id": "u02.k005", "title": "空气的成分与混合物"},
+    {"id": "u02.k006", "title": "空气质量指数与污染物"},
+    {"id": "u02.k007", "title": "氧气的物理与化学性质"},
+    {"id": "u02.k008", "title": "反应类型判断与氧化反应"},
+    {"id": "u02.k009", "title": "催化剂的概念与判断"},
+    {"id": "u02.k010", "title": "工业分离液态空气制氧"},
+    {"id": "u02.k011", "title": "化合反应与分解反应概念"},
+    {"id": "u02.k012", "title": "自制空气质量检测站"},
+    {"id": "u02.k013", "title": "拉瓦锡测定空气成分"},
+    {"id": "u02.k014", "title": "稀有气体的种类与发现"},
+    {"id": "u02.k015", "title": "数字化实验测氧气含量"},
+    {"id": "u02.k016", "title": "制氧反应的文字表达式"},
+    {"id": "u02.k017", "title": "催化剂在化工中的应用"},
+    {"id": "u03.k001", "title": "分子的运动与扩散现象"},
+    {"id": "u03.k002", "title": "分子间隔与物态变化"},
+    {"id": "u03.k003", "title": "化学变化中的分子和原子"},
+    {"id": "u03.k004", "title": "原子的构成与不显电性"},
+    {"id": "u03.k005", "title": "最外层电子与化学性质"},
+    {"id": "u03.k006", "title": "离子的形成与带电"},
+    {"id": "u03.k007", "title": "元素的概念与地壳含量"},
+    {"id": "u03.k008", "title": "相对原子质量的标准与含义"},
+    {"id": "u03.k009", "title": "元素周期表与元素符号"},
+    {"id": "u04.k001", "title": "水资源现状与保护"},
+    {"id": "u04.k002", "title": "自来水净化的步骤"},
+    {"id": "u04.k003", "title": "过滤操作与滤液浑浊"},
+    {"id": "u04.k004", "title": "活性炭吸附与蒸馏净水"},
+    {"id": "u04.k005", "title": "电解水与水的组成"},
+    {"id": "u04.k006", "title": "单质与化合物的区分"},
+    {"id": "u04.k007", "title": "化学式的意义与读法"},
+    {"id": "u04.k008", "title": "化合价的规律与计算"},
+    {"id": "u05.k001", "title": "质量守恒定律的内容"},
+    {"id": "u05.k002", "title": "质量守恒的微观原因"},
+    {"id": "u05.k003", "title": "验证质量守恒的装置选择"},
+    {"id": "u05.k004", "title": "化学方程式的含义"},
+    {"id": "u05.k005", "title": "方程式书写原则与步骤"},
+    {"id": "u05.k006", "title": "配平与条件、气体符号"},
+    {"id": "u05.k007", "title": "根据方程式计算的步骤"},
+    {"id": "u05.k008", "title": "方程式中各物质的质量比"},
+    {"id": "u05.k009", "title": "方程式计算的应用"},
+    {"id": "u06.k001", "title": "金刚石、石墨与C60"},
+    {"id": "u06.k002", "title": "碳单质的吸附性与用途"},
+    {"id": "u06.k003", "title": "碳的稳定性与还原性"},
+    {"id": "u06.k004", "title": "二氧化碳的物理化学性质"},
+    {"id": "u06.k005", "title": "二氧化碳检验与水反应"},
+    {"id": "u06.k006", "title": "低碳生活与温室效应"},
+    {"id": "u06.k007", "title": "一氧化碳毒性与干冰"},
+    {"id": "u06.k008", "title": "实验室制二氧化碳的药品"},
+    {"id": "u06.k009", "title": "自然界的碳循环与光合作用"},
+    {"id": "u06.k010", "title": "碳达峰与碳中和的含义"},
+    {"id": "u06.k011", "title": "碳中和方案的设计思路"},
+    {"id": "u07.k001", "title": "燃烧的三个条件与探究"},
+    {"id": "u07.k002", "title": "灭火的原理与方法"},
+    {"id": "u07.k003", "title": "爆炸条件与燃气泄漏处理"},
+    {"id": "u07.k004", "title": "燃料的不充分燃烧"},
+    {"id": "u07.k005", "title": "化学反应中的能量变化"},
+    {"id": "u07.k006", "title": "三大化石燃料与天然气"},
+    {"id": "u07.k007", "title": "化石燃料与酸雨、温室效应"},
+    {"id": "u07.k008", "title": "氢能等清洁能源与新能源"}
   ],
   "level2Entries": [
     {"unit": 2, "title": "U2 应用 氧气的收集（2★）", "point": "u02.k001", "safetyNotice": "收集结束后，先移出导管再熄灭热源，防止水倒吸。"},
@@ -25,23 +83,35 @@
     "7": "assets/rj/g9a/data/animations/u7_01.json"
   },
   "playFiles": {
+    "1": {
+      "sorts": ["assets/rj/g9a/data/chemistry_more_sort.json"]
+    },
     "2": {
       "experiments": "assets/rj/g9a/data/chemistry_unit2_experiments.json",
-      "builds": "assets/rj/g9a/data/chemistry_unit2_build.json",
-      "sorts": "assets/rj/g9a/data/chemistry_unit2_sort.json"
+      "builds": ["assets/rj/g9a/data/chemistry_unit2_build.json", "assets/rj/g9a/data/chemistry_more_build.json"],
+      "sorts": ["assets/rj/g9a/data/chemistry_unit2_sort.json", "assets/rj/g9a/data/chemistry_more_sort.json"]
     },
     "3": {
       "experiments": "assets/rj/g9a/data/chemistry_unit3_experiments.json"
     },
     "4": {
       "experiments": "assets/rj/g9a/data/chemistry_unit4_experiments.json",
-      "builds": "assets/rj/g9a/data/chemistry_unit4_build.json"
+      "builds": ["assets/rj/g9a/data/chemistry_unit4_build.json", "assets/rj/g9a/data/chemistry_unit4_5_build.json", "assets/rj/g9a/data/chemistry_more_build.json"],
+      "sorts": ["assets/rj/g9a/data/chemistry_unit2_sort.json", "assets/rj/g9a/data/chemistry_more_sort.json"]
+    },
+    "5": {
+      "experiments": "assets/rj/g9a/data/chemistry_unit5_experiments.json",
+      "builds": ["assets/rj/g9a/data/chemistry_unit4_5_build.json"],
+      "sorts": ["assets/rj/g9a/data/chemistry_more_sort.json"]
     },
     "6": {
-      "experiments": "assets/rj/g9a/data/chemistry_unit6_experiments.json"
+      "experiments": "assets/rj/g9a/data/chemistry_unit6_experiments.json",
+      "builds": ["assets/rj/g9a/data/chemistry_more_build.json"],
+      "sorts": ["assets/rj/g9a/data/chemistry_more_sort.json"]
     },
     "7": {
-      "experiments": "assets/rj/g9a/data/chemistry_unit7_experiments.json"
+      "experiments": "assets/rj/g9a/data/chemistry_unit7_experiments.json",
+      "sorts": ["assets/rj/g9a/data/chemistry_more_sort.json"]
     }
   },
   "lessons": [
@@ -56,21 +126,15 @@
       {"kind": "phenomenon", "label": "U1 现象播放 实验 1-6", "page": "U1-X1-6"},
       {"kind": "phenomenon", "label": "U1 现象播放 探究 P21 蜡烛", "page": "U1-P21-candle"},
       {"kind": "labbench", "label": "U1 实验台 给试管里的液体加热", "page": "bench-u01-heat-liquid"},
-      {"kind": "basket", "label": "U1 仪器归位 按用途放好", "page": "basket-u01-instrument"},
-      {"kind": "match", "label": "U1 仪器配对 仪器与用途", "introTitle": "U1 仪器用途 讲解"},
+      {"kind": "basket", "label": "U1 仪器归位 按用途放好", "page": "basket-u01-instrument", "introTitle": "仪器用途 讲解"},
       {"kind": "safety", "label": "U1 安全讲解"}
     ]},
-    {"id": "u02.l1", "title": "课题1 我们周围的空气", "kind": "lesson", "points": ["u02.k005", "u02.k006", "u02.k013", "u02.k014", "u02.k015"]},
+    {"id": "u02.l1", "title": "课题1 我们周围的空气", "kind": "lesson", "points": ["u02.k005", "u02.k006", "u02.k013", "u02.k014", "u02.k015"], "plays": ["B2-3"]},
     {"id": "u02.l2", "title": "课题2 氧气", "kind": "lesson", "points": ["u02.k001", "u02.k004", "u02.k007", "u02.k011"], "plays": ["U2-X2-2-a", "U2-X2-2-b", "U2-X2-3"], "entries": [
       {"kind": "phenomenon", "label": "U2 现象播放 木炭在氧气中燃烧", "page": "U2-X2-2-a"}
     ]},
-    {"id": "u02.l3", "title": "课题3 制取氧气", "kind": "lesson", "points": ["u02.k002", "u02.k003", "u02.k008", "u02.k009", "u02.k010", "u02.k016", "u02.k017"], "plays": ["B2-1", "B2-2", "S2-1", "S2-2"], "entries": [
-      {"kind": "experiment", "page": "e1", "label": "E1 氧气的收集"},
-      {"kind": "experiment", "page": "e2", "label": "E2 过氧化氢制氧"},
-      {"kind": "experiment", "page": "e3", "label": "E3 氧气的检验"},
-      {"kind": "experiment", "page": "e4", "label": "E4 木炭、铁丝在氧气中燃烧"}
-    ]},
-    {"id": "u02.a1", "title": "实验活动1 氧气的实验室制取与性质", "kind": "activity"},
+    {"id": "u02.l3", "title": "课题3 制取氧气", "kind": "lesson", "points": ["u02.k002", "u02.k003", "u02.k008", "u02.k009", "u02.k010", "u02.k016", "u02.k017"], "plays": ["B2-1", "B2-2", "S2-2"]},
+    {"id": "u02.a1", "title": "实验活动1 氧气的实验室制取与性质", "kind": "activity", "plays": ["S2-1"]},
     {"id": "u02.x1", "title": "跨学科实践活动1 微型空气质量检测站", "kind": "practice", "points": ["u02.k012"]},
     {"id": "u03.l1", "title": "课题1 分子和原子", "kind": "lesson", "points": ["u03.k001", "u03.k002", "u03.k003"], "plays": ["U3-X3-1-a", "U3-X3-1-b", "U3-X3-0"]},
     {"id": "u03.l2", "title": "课题2 原子结构", "kind": "lesson", "points": ["u03.k004", "u03.k005", "u03.k006"]},
@@ -78,20 +142,20 @@
     {"id": "u03.x2", "title": "跨学科实践活动2 模型与科学家历程", "kind": "practice"},
     {"id": "u04.l1", "title": "课题1 水资源及其利用", "kind": "lesson", "points": ["u04.k001", "u04.k002", "u04.k003", "u04.k004"], "plays": ["X4-1", "S4-1", "S4-2", "U4-X4-1-alum", "U4-X4-1-a"]},
     {"id": "u04.l2", "title": "课题2 水的组成", "kind": "lesson", "points": ["u04.k005"], "plays": ["S4-3", "U4-X4-4-h2"]},
-    {"id": "u04.l3", "title": "课题3 物质组成的表示", "kind": "lesson", "points": ["u04.k006", "u04.k007", "u04.k008"]},
+    {"id": "u04.l3", "title": "课题3 物质组成的表示", "kind": "lesson", "points": ["u04.k006", "u04.k007", "u04.k008"], "plays": ["F4-1", "F4-2", "F4-3", "F4-4", "F4-5", "F4-6", "F4-7"]},
     {"id": "u04.a2", "title": "实验活动2 水的组成及变化的探究", "kind": "activity", "plays": ["U4-X4-3-a", "U4-X4-3-b"]},
     {"id": "u04.x3", "title": "跨学科实践活动3 水质检测及自制净水器", "kind": "practice", "plays": ["X4-4", "B4-4"]},
     {"id": "u05.l1", "title": "课题1 质量守恒定律", "kind": "lesson", "points": ["u05.k001", "u05.k002", "u05.k003"], "plays": ["U5-X5-1-a", "U5-X5-2-a", "U5-P111-copper"]},
-    {"id": "u05.l2", "title": "课题2 化学方程式", "kind": "lesson", "points": ["u05.k004", "u05.k005", "u05.k006", "u05.k007", "u05.k008", "u05.k009"]},
+    {"id": "u05.l2", "title": "课题2 化学方程式", "kind": "lesson", "points": ["u05.k004", "u05.k005", "u05.k006", "u05.k007", "u05.k008", "u05.k009"], "plays": ["S5-1"]},
     {"id": "u05.x4", "title": "跨学科实践活动4 简易供氧器", "kind": "practice", "plays": ["X5-1"]},
     {"id": "u06.l1", "title": "课题1 碳单质的多样性", "kind": "lesson", "points": ["u06.k001", "u06.k002", "u06.k003"], "plays": ["U6-X6-6-1", "U6-X6-6-2"]},
-    {"id": "u06.l2", "title": "课题2 碳的氧化物", "kind": "lesson", "points": ["u06.k004", "u06.k005", "u06.k007", "u06.k009", "u06.k010"], "plays": ["U6-X6-1-a", "U6-X6-1-b", "U6-X6-6-4"]},
+    {"id": "u06.l2", "title": "课题2 碳的氧化物", "kind": "lesson", "points": ["u06.k004", "u06.k005", "u06.k007", "u06.k009", "u06.k010"], "plays": ["U6-X6-1-a", "U6-X6-1-b", "U6-X6-6-4", "S6-2"]},
     {"id": "u06.l3", "title": "课题3 二氧化碳的实验室制取", "kind": "lesson", "points": ["u06.k008"], "plays": ["B6-1", "S6-1"]},
     {"id": "u06.a3", "title": "实验活动3 二氧化碳的实验室制取与性质", "kind": "activity", "plays": ["U6-X6-2-a", "U6-P159-soda"]},
     {"id": "u06.x5", "title": "跨学科实践活动5 低碳行动方案", "kind": "practice", "points": ["u06.k006", "u06.k011"]},
     {"id": "u07.l1", "title": "课题1 燃料的燃烧", "kind": "lesson", "points": ["u07.k001", "u07.k002", "u07.k003", "u07.k004", "u07.k005"], "plays": ["U7-X7-3-a", "S7-1", "U7-X7-2-a", "U7-P161-extinguisher", "U7-P-burn-cond"]},
-    {"id": "u07.l2", "title": "课题2 化石能源的合理利用", "kind": "lesson", "points": ["u07.k006", "u07.k007", "u07.k008"], "plays": ["U7-X7-7-2"]},
+    {"id": "u07.l2", "title": "课题2 化石能源的合理利用", "kind": "lesson", "points": ["u07.k006", "u07.k007"], "plays": ["U7-X7-7-2"]},
     {"id": "u07.a4", "title": "实验活动4 燃烧条件的探究", "kind": "activity", "plays": ["U7-X7-1-a", "U7-X7-1-b"]},
-    {"id": "u07.x6", "title": "跨学科实践活动6 家用燃料的变迁", "kind": "practice"}
+    {"id": "u07.x6", "title": "跨学科实践活动6 家用燃料的变迁", "kind": "practice", "points": ["u07.k008"]}
   ]
 }

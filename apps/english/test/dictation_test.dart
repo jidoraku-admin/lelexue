@@ -93,6 +93,11 @@ void main() {
     expect(find.textContaining('分'), findsNothing);
     expect(find.textContaining('秒'), findsNothing);
     expect(find.textContaining('排行'), findsNothing);
+    // 没听满两遍不能翻卡（S-76-a）；进题自动播了一遍，再点一次「再听一遍」。
+    expect(find.byKey(const Key('dictation-listen-more')), findsOneWidget);
+    await t.tap(find.byKey(const Key('dictation-replay')));
+    await t.pump();
+    expect(find.byKey(const Key('dictation-listen-more')), findsNothing);
     await t.tap(find.byKey(const Key('dictation-flip')));
     await t.pump();
     expect(find.byKey(const Key('dictation-card')), findsOneWidget);
@@ -118,6 +123,8 @@ void main() {
     expect(saved['position'], 1);
 
     for (var i = 0; i < 4; i++) {
+      await t.tap(find.byKey(const Key('dictation-replay')));
+      await t.pump();
       await t.tap(find.byKey(const Key('dictation-flip')));
       await t.pump();
       await t.tap(find.byKey(const Key('dictation-right')));
@@ -131,7 +138,7 @@ void main() {
     expect(find.byIcon(Icons.star_rounded), findsWidgets);
     expect(find.text('回到课'), findsOneWidget);
     expect(find.text('这一局学到了什么'), findsOneWidget);
-    expect(find.text('下一步'), findsOneWidget);
+    expect(find.text('再来一组'), findsOneWidget);
     expect(prefs.getString('english.unit1.dictation'), isNull);
   });
 

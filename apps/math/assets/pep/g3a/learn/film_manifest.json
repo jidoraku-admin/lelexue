@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "subject": "math",
+  "task": "MA-113",
+  "source": "docs/data/math-film-manifest.json 的应用内副本（Flutter 资源须在包内）。换版本时两处同改，film_manifest_test 校验两处讲解片条目一致。",
+  "units": [
+    {"unitNo": 1, "lessons": [
+      {"lessonId": "math.g3.v1.u01.l01", "explainFilm": {"workId": "math.g3.v1.u01.l01.c1", "status": "已定稿", "version": 4, "file": "ma/ma-u1-clip-01-f7677482-v4.mp4", "subtitle": "ma/ma-u1-clip-01-f7677482-v4.vtt", "startSec": 0, "endSec": 104.45}},
+      {"lessonId": "math.g3.v1.u01.l02", "explainFilm": {"workId": "math.g3.v1.u01.l02.c1", "status": "已定稿", "version": 4, "file": "ma/ma-u1-clip-01-f7677482-v4.mp4", "subtitle": "ma/ma-u1-clip-01-f7677482-v4.vtt", "startSec": 104.45, "endSec": 137.81}},
+      {"lessonId": "math.g3.v1.u01.l03", "explainFilm": {"workId": "math.g3.v1.u01.l03.c1", "status": "已定稿", "version": 4, "file": "ma/ma-u1-clip-01-f7677482-v4.mp4", "subtitle": "ma/ma-u1-clip-01-f7677482-v4.vtt", "startSec": 137.81, "endSec": 272.6}}
+    ]},
+    {"unitNo": 2, "lessons": [
+      {"lessonId": "math.g3.v1.u02.l01", "explainFilm": {"workId": "math.g3.v1.u02.l01.c1", "status": "已定稿", "version": 6, "file": "ma/ma-u2-clip-01-09aa33b3-v6.mp4", "subtitle": "ma/ma-u2-clip-01-09aa33b3-v6.vtt", "startSec": 0, "endSec": 90.38}},
+      {"lessonId": "math.g3.v1.u02.l02", "explainFilm": {"workId": "math.g3.v1.u02.l02.c1", "status": "已定稿", "version": 6, "file": "ma/ma-u2-clip-01-09aa33b3-v6.mp4", "subtitle": "ma/ma-u2-clip-01-09aa33b3-v6.vtt", "startSec": 90.38, "endSec": 136.02}},
+      {"lessonId": "math.g3.v1.u02.l03", "explainFilm": {"workId": "math.g3.v1.u02.l03.c1", "status": "已定稿", "version": 6, "file": "ma/ma-u2-clip-01-09aa33b3-v6.mp4", "subtitle": "ma/ma-u2-clip-01-09aa33b3-v6.vtt", "startSec": 136.02, "endSec": 182.36}},
+      {"lessonId": "math.g3.v1.u02.l04", "explainFilm": {"workId": "math.g3.v1.u02.l04.c1", "status": "已定稿", "version": 6, "file": "ma/ma-u2-clip-01-09aa33b3-v6.mp4", "subtitle": "ma/ma-u2-clip-01-09aa33b3-v6.vtt", "startSec": 182.36, "endSec": 259.73}},
+      {"lessonId": "math.g3.v1.u02.l05", "explainFilm": {"workId": "math.g3.v1.u02.l05.c1", "status": "已定稿", "version": 6, "file": "ma/ma-u2-clip-01-09aa33b3-v6.mp4", "subtitle": "ma/ma-u2-clip-01-09aa33b3-v6.vtt", "startSec": 259.73, "endSec": 304.59}},
+      {"lessonId": "math.g3.v1.u02.l06", "explainFilm": {"workId": "math.g3.v1.u02.l06.c1", "status": "已定稿", "version": 6, "file": "ma/ma-u2-clip-01-09aa33b3-v6.mp4", "subtitle": "ma/ma-u2-clip-01-09aa33b3-v6.vtt", "startSec": 304.59, "endSec": 352.12}},
+      {"lessonId": "math.g3.v1.u02.l07", "explainFilm": {"workId": "math.g3.v1.u02.l07.c1", "status": "已定稿", "version": 6, "file": "ma/ma-u2-clip-01-09aa33b3-v6.mp4", "subtitle": "ma/ma-u2-clip-01-09aa33b3-v6.vtt", "startSec": 352.12, "endSec": 392.71}}
+    ]},
+    {"unitNo": 3, "lessons": [
+      {"lessonId": "math.g3.v1.u03.l01", "explainFilm": {"workId": "math.g3.v1.u03.l01.c1", "status": "已定稿", "version": 6, "file": "ma/ma-u3-clip-01-7ad87ca6-v6.mp4", "subtitle": "ma/ma-u3-clip-01-7ad87ca6-v6.vtt", "startSec": 0, "endSec": 77.1}},
+      {"lessonId": "math.g3.v1.u03.l02", "explainFilm": {"workId": "math.g3.v1.u03.l02.c1", "status": "已定稿", "version": 6, "file": "ma/ma-u3-clip-01-7ad87ca6-v6.mp4", "subtitle": "ma/ma-u3-clip-01-7ad87ca6-v6.vtt", "startSec": 77.1, "endSec": 135.59}},
+      {"lessonId": "math.g3.v1.u03.l03", "explainFilm": {"workId": "math.g3.v1.u03.l03.c1", "status": "已定稿", "version": 6, "file": "ma/ma-u3-clip-01-7ad87ca6-v6.mp4", "subtitle": "ma/ma-u3-clip-01-7ad87ca6-v6.vtt", "startSec": 135.59, "endSec": 160.54}},
+      {"lessonId": "math.g3.v1.u03.l04", "explainFilm": {"workId": "math.g3.v1.u03.l04.c1", "status": "已定稿", "version": 6, "file": "ma/ma-u3-clip-01-7ad87ca6-v6.mp4", "subtitle": "ma/ma-u3-clip-01-7ad87ca6-v6.vtt", "startSec": 160.54, "endSec": 243.81}},
+      {"lessonId": "math.g3.v1.u03.l05", "explainFilm": {"workId": "math.g3.v1.u03.l05.c1", "status": "已定稿", "version": 6, "file": "ma/ma-u3-clip-01-7ad87ca6-v6.mp4", "subtitle": "ma/ma-u3-clip-01-7ad87ca6-v6.vtt", "startSec": 286.82, "endSec": 378.7}},
+      {"lessonId": "math.g3.v1.u03.l06", "explainFilm": {"workId": "math.g3.v1.u03.l06.c1", "status": "已定稿", "version": 6, "file": "ma/ma-u3-clip-01-7ad87ca6-v6.mp4", "subtitle": "ma/ma-u3-clip-01-7ad87ca6-v6.vtt", "startSec": 243.81, "endSec": 286.82}}
+    ]},
+    {"unitNo": 4, "lessons": [
+      {"lessonId": "math.g3.v1.u04.l01", "explainFilm": {"workId": "math.g3.v1.u04.l01.c1", "status": "已定稿", "version": 2, "file": "ma/ma-u4-clip-01-0354ab91-v2.mp4", "subtitle": "ma/ma-u4-clip-01-0354ab91-v2.vtt", "startSec": 0, "endSec": 53.48}},
+      {"lessonId": "math.g3.v1.u04.l02", "explainFilm": {"workId": "math.g3.v1.u04.l02.c1", "status": "已定稿", "version": 2, "file": "ma/ma-u4-clip-01-0354ab91-v2.mp4", "subtitle": "ma/ma-u4-clip-01-0354ab91-v2.vtt", "startSec": 53.48, "endSec": 121.12}},
+      {"lessonId": "math.g3.v1.u04.l03", "explainFilm": {"workId": "math.g3.v1.u04.l03.c1", "status": "已定稿", "version": 2, "file": "ma/ma-u4-clip-01-0354ab91-v2.mp4", "subtitle": "ma/ma-u4-clip-01-0354ab91-v2.vtt", "startSec": 121.12, "endSec": 148.33}},
+      {"lessonId": "math.g3.v1.u04.l04", "explainFilm": {"workId": "math.g3.v1.u04.l04.c1", "status": "已定稿", "version": 2, "file": "ma/ma-u4-clip-01-0354ab91-v2.mp4", "subtitle": "ma/ma-u4-clip-01-0354ab91-v2.vtt", "startSec": 148.33, "endSec": 221.89}},
+      {"lessonId": "math.g3.v1.u04.l05", "explainFilm": {"workId": "math.g3.v1.u04.l05.c1", "status": "已定稿", "version": 2, "file": "ma/ma-u4-clip-01-0354ab91-v2.mp4", "subtitle": "ma/ma-u4-clip-01-0354ab91-v2.vtt", "startSec": 221.89, "endSec": 304.62}},
+      {"lessonId": "math.g3.v1.u04.l06", "explainFilm": {"workId": "math.g3.v1.u04.l06.c1", "status": "已定稿", "version": 2, "file": "ma/ma-u4-clip-01-0354ab91-v2.mp4", "subtitle": "ma/ma-u4-clip-01-0354ab91-v2.vtt", "startSec": 304.62, "endSec": 365.71}},
+      {"lessonId": "math.g3.v1.u04.l07", "explainFilm": {"workId": "math.g3.v1.u04.l07.c1", "status": "已定稿", "version": 2, "file": "ma/ma-u4-clip-01-0354ab91-v2.mp4", "subtitle": "ma/ma-u4-clip-01-0354ab91-v2.vtt", "startSec": 365.71, "endSec": 406.3}},
+      {"lessonId": "math.g3.v1.u04.l08", "explainFilm": {"workId": "math.g3.v1.u04.l08.c1", "status": "已定稿", "version": 4, "file": "ma/ma-u4-clip-02-8783dca4-v4.mp4", "subtitle": "ma/ma-u4-clip-02-8783dca4-v4.vtt"}}
+    ]},
+    {"unitNo": 5, "lessons": [
+      {"lessonId": "math.g3.v1.u05.l01", "explainFilm": {"workId": "math.g3.v1.u05.l01.c1", "status": "已定稿", "version": 3, "file": "ma/ma-u5-clip-01-d8cf63ce-v3.mp4", "subtitle": "ma/ma-u5-clip-01-d8cf63ce-v3.vtt", "startSec": 0, "endSec": 114.24}},
+      {"lessonId": "math.g3.v1.u05.l02", "explainFilm": {"workId": "math.g3.v1.u05.l02.c1", "status": "已定稿", "version": 3, "file": "ma/ma-u5-clip-01-d8cf63ce-v3.mp4", "subtitle": "ma/ma-u5-clip-01-d8cf63ce-v3.vtt", "startSec": 114.24, "endSec": 161.79}},
+      {"lessonId": "math.g3.v1.u05.l03", "explainFilm": {"workId": "math.g3.v1.u05.l03.c1", "status": "已定稿", "version": 3, "file": "ma/ma-u5-clip-01-d8cf63ce-v3.mp4", "subtitle": "ma/ma-u5-clip-01-d8cf63ce-v3.vtt", "startSec": 161.79, "endSec": 212.46}},
+      {"lessonId": "math.g3.v1.u05.l04", "explainFilm": {"workId": "math.g3.v1.u05.l04.c1", "status": "已定稿", "version": 3, "file": "ma/ma-u5-clip-01-d8cf63ce-v3.mp4", "subtitle": "ma/ma-u5-clip-01-d8cf63ce-v3.vtt", "startSec": 212.46, "endSec": 251.81}},
+      {"lessonId": "math.g3.v1.u05.l05", "explainFilm": {"workId": "math.g3.v1.u05.l05.c1", "status": "已定稿", "version": 3, "file": "ma/ma-u5-clip-01-d8cf63ce-v3.mp4", "subtitle": "ma/ma-u5-clip-01-d8cf63ce-v3.vtt", "startSec": 251.81, "endSec": 284.5}}
+    ]},
+    {"unitNo": 6, "lessons": [
+      {"lessonId": "math.g3.v1.u06.l01", "explainFilm": {"workId": "math.g3.v1.u06.l01.c1", "status": "已定稿", "version": 3, "file": "ma/ma-u6-clip-01-85b13a92-v3.mp4", "subtitle": "ma/ma-u6-clip-01-85b13a92-v3.vtt", "startSec": 0, "endSec": 112.98}},
+      {"lessonId": "math.g3.v1.u06.l02", "explainFilm": {"workId": "math.g3.v1.u06.l02.c1", "status": "已定稿", "version": 3, "file": "ma/ma-u6-clip-01-85b13a92-v3.mp4", "subtitle": "ma/ma-u6-clip-01-85b13a92-v3.vtt", "startSec": 112.98, "endSec": 168.1}},
+      {"lessonId": "math.g3.v1.u06.l03", "explainFilm": {"workId": "math.g3.v1.u06.l03.c1", "status": "已定稿", "version": 3, "file": "ma/ma-u6-clip-01-85b13a92-v3.mp4", "subtitle": "ma/ma-u6-clip-01-85b13a92-v3.vtt", "startSec": 168.1, "endSec": 216.25}},
+      {"lessonId": "math.g3.v1.u06.l04", "explainFilm": {"workId": "math.g3.v1.u06.l04.c1", "status": "已定稿", "version": 3, "file": "ma/ma-u6-clip-01-85b13a92-v3.mp4", "subtitle": "ma/ma-u6-clip-01-85b13a92-v3.vtt", "startSec": 216.25, "endSec": 245.14}},
+      {"lessonId": "math.g3.v1.u06.l05", "explainFilm": {"workId": "math.g3.v1.u06.l05.c1", "status": "已定稿", "version": 3, "file": "ma/ma-u6-clip-01-85b13a92-v3.mp4", "subtitle": "ma/ma-u6-clip-01-85b13a92-v3.vtt", "startSec": 245.14, "endSec": 285.31}},
+      {"lessonId": "math.g3.v1.u06.l06", "explainFilm": {"workId": "math.g3.v1.u06.l06.c1", "status": "已定稿", "version": 3, "file": "ma/ma-u6-clip-01-85b13a92-v3.mp4", "subtitle": "ma/ma-u6-clip-01-85b13a92-v3.vtt", "startSec": 285.31, "endSec": 383.8}}
+    ]},
+    {"unitNo": 7, "lessons": [
+      {"lessonId": "math.g3.v1.u07.l01", "explainFilm": {"workId": "math.g3.v1.u07.l01.c1", "status": "已定稿", "version": 3, "file": "ma/ma-u7-clip-01-50aaaf02-v3.mp4", "subtitle": "ma/ma-u7-clip-01-50aaaf02-v3.vtt", "startSec": 0, "endSec": 119.95}},
+      {"lessonId": "math.g3.v1.u07.l02", "explainFilm": {"workId": "math.g3.v1.u07.l02.c1", "status": "已定稿", "version": 3, "file": "ma/ma-u7-clip-01-50aaaf02-v3.mp4", "subtitle": "ma/ma-u7-clip-01-50aaaf02-v3.vtt", "startSec": 119.95, "endSec": 227.39}},
+      {"lessonId": "math.g3.v1.u07.l03", "explainFilm": {"workId": "math.g3.v1.u07.l03.c1", "status": "已定稿", "version": 3, "file": "ma/ma-u7-clip-01-50aaaf02-v3.mp4", "subtitle": "ma/ma-u7-clip-01-50aaaf02-v3.vtt", "startSec": 227.39, "endSec": 258.3}},
+      {"lessonId": "math.g3.v1.u07.l04", "explainFilm": {"workId": "math.g3.v1.u07.l04.c1", "status": "已定稿", "version": 3, "file": "ma/ma-u7-clip-01-50aaaf02-v3.mp4", "subtitle": "ma/ma-u7-clip-01-50aaaf02-v3.vtt", "startSec": 258.3, "endSec": 410.13}},
+      {"lessonId": "math.g3.v1.u07.l05", "explainFilm": {"workId": "math.g3.v1.u07.l05.c1", "status": "已定稿", "version": 3, "file": "ma/ma-u7-clip-02-073e8cc3-v3.mp4", "subtitle": "ma/ma-u7-clip-02-073e8cc3-v3.vtt"}}
+    ]}
+  ]
+}

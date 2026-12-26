@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/ui/lesson_list_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -12,10 +13,16 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    // 步骤按钮收进「更多玩法」（EN-T-455），先展开第 1 课。
+    tester
+        .widget<LxButton>(find.byKey(const ValueKey<String>('more-1')))
+        .onPressed!();
+    await tester.pumpAndSettle();
     final steps = find.byWidgetPredicate(
       (w) =>
           w.key is ValueKey<String> &&
-          (w.key! as ValueKey<String>).value.startsWith('step-') &&
+          ((w.key! as ValueKey<String>).value.startsWith('step-') ||
+              (w.key! as ValueKey<String>).value.startsWith('practice-')) &&
           !(w.key! as ValueKey<String>).value.startsWith('step-lock-'),
     );
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -400));

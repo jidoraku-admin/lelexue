@@ -111,7 +111,11 @@ void main() {
       scrollable: find.byType(Scrollable).last,
     );
     expect(find.byKey(const ValueKey('step-learn-done')), findsOneWidget);
-    await t.ensureVisible(find.byKey(const ValueKey('step-match')));
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('step-match')),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('step-match')));
     await t.pumpAndSettle();
@@ -146,7 +150,11 @@ void main() {
     await t.tap(find.byKey(const ValueKey('lesson-1')));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('step-learn')), findsOneWidget);
-    await t.ensureVisible(find.byKey(const ValueKey('step-match')));
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('step-match')),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('step-match')));
     await t.pumpAndSettle();
@@ -173,7 +181,11 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lesson-1')));
     await t.pumpAndSettle();
-    await t.ensureVisible(find.byKey(const ValueKey('step-match')));
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('step-match')),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('step-match')));
     await t.pumpAndSettle();

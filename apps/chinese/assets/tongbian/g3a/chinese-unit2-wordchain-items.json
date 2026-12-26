@@ -119,7 +119,7 @@
         "hint": "看看哪些词语里也有「凉」字。"
       },
       "explanation": {
-        "text": "「清凉」都含有「凉」字，可以接在「凉爽」后面。"
+        "text": "「清凉」含有「凉」字，可以接在「凉爽」后面。"
       },
       "source": {
         "origin": "original",
@@ -180,7 +180,7 @@
         "hint": "看看哪些词语里也有「秋」字。"
       },
       "explanation": {
-        "text": "「秋天」都含有「秋」字，可以接在「秋风」后面。"
+        "text": "「秋天」含有「秋」字，可以接在「秋风」后面。"
       },
       "source": {
         "origin": "original",
@@ -203,14 +203,14 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「凉」。起始词语「清凉」，哪些词语可以接上？"
+        "text": "接龙字是「秋」。起始词语「秋天」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "秋风"
+          "text": "凉爽"
         },
         {
-          "text": "凉爽"
+          "text": "秋风"
         },
         {
           "text": "放晴"
@@ -229,19 +229,19 @@
         "lesson": 4,
         "chain": {
           "rule": "same-key",
-          "startWord": "清凉",
-          "startKey": "凉",
+          "startWord": "秋天",
+          "startKey": "秋",
           "keys": [
-            "秋",
             "凉",
+            "秋",
             "放",
             "明"
           ]
         },
-        "hint": "看看哪些词语里也有「凉」字。"
+        "hint": "看看哪些词语里也有「秋」字。"
       },
       "explanation": {
-        "text": "「凉爽」都含有「凉」字，可以接在「清凉」后面。"
+        "text": "「秋风」含有「秋」字，可以接在「秋天」后面。"
       },
       "source": {
         "origin": "original",
@@ -302,7 +302,7 @@
         "hint": "看看哪些词语里也有「树」字。"
       },
       "explanation": {
-        "text": "「果树」都含有「树」字，可以接在「枫树」后面。"
+        "text": "「果树」含有「树」字，可以接在「枫树」后面。"
       },
       "source": {
         "origin": "original",

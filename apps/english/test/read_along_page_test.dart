@@ -43,7 +43,7 @@ void main() {
     }
     expect(find.byKey(const Key('read-along-done')), findsOneWidget);
     expect(find.byType(SettlementPanel), findsOneWidget);
-    expect(find.text('下一步'), findsOneWidget);
+    expect(find.text('再来一组'), findsOneWidget);
     expect(find.text('这一局学到了什么'), findsOneWidget);
   });
 
@@ -67,7 +67,8 @@ void main() {
     expect(find.byKey(const Key('read-along-record')), findsOneWidget);
   });
 
-  testWidgets('游戏大厅有跟读入口，可进入', (tester) async {
+  // EN-T-513：跟读（只有一个词、无麦克风只提示）真玩评分不合格，游戏大厅已下线。
+  testWidgets('游戏大厅不再列出跟读', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
         home: GameHubPage(assetPath: 'assets/data/pep/unit1.json'),
@@ -77,17 +78,6 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 300)),
     );
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('跟读'), 200);
-    await tester.ensureVisible(find.text('跟读'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('跟读'));
-    await tester.pumpAndSettle();
-    expect(find.byType(ReadAlongGamePage), findsOneWidget);
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 300)),
-    );
-    await tester.pump();
-    await tester.pump();
-    expect(find.byKey(const Key('read-along-record')), findsOneWidget);
+    expect(find.text('跟读'), findsNothing);
   });
 }

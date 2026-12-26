@@ -161,7 +161,9 @@ class FinalMapPage extends StatefulWidget {
     required this.stageBuilder,
     this.onVolumeDone,
     this.onBackToLearn,
+    this.title = '期末闯关',
   });
+  final String title;
   final List<MapStage> stages;
   final Widget Function(
     BuildContext context,
@@ -203,7 +205,7 @@ class _FinalMapPageState extends State<FinalMapPage> {
     final all = _passed.length == widget.stages.length;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('期末闯关'),
+        title: Text(widget.title),
         actions: [MathFeedback.forGame(gameId: 'final-map')],
       ),
       body: SafeArea(

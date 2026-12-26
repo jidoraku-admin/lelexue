@@ -21,7 +21,7 @@ void main() {
           home: const DialoguePlayPage(assetPath: 'assets/data/pep/unit1.json'),
         ),
       );
-      final line = find.byKey(const ValueKey('dialogue-play-line'));
+      final line = find.byKey(const ValueKey('dialogue-play-audio-caption'));
       for (var i = 0; i < 40 && line.evaluate().isEmpty; i++) {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 200)),
@@ -52,7 +52,7 @@ void main() {
       expect(done, findsOneWidget, reason: '$width 没有到结算页');
       expect(find.byType(Mascot), findsOneWidget);
       expect(find.byIcon(Icons.star_rounded), findsWidgets);
-      expect(find.text('下一步'), findsOneWidget);
+      expect(find.text('再来一组'), findsOneWidget);
       expect(find.text('回到课'), findsOneWidget);
       expect(find.text('这一局学到了什么'), findsOneWidget);
     }

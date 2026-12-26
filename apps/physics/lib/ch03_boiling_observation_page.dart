@@ -143,9 +143,11 @@ class _Ch03BoilingObservationPageState
           ),
           const SizedBox(height: 4),
           Text(
-            obs.isPredictionCorrect(_prediction!)
-                ? obs.text('feedbackRight')
-                : obs.text('feedbackWrong'),
+            !_compared
+                ? obs.text('predictionNoted')
+                : (obs.isPredictionCorrect(_prediction!)
+                      ? obs.text('feedbackRight')
+                      : obs.text('feedbackWrong')),
           ),
           const SizedBox(height: 24),
           Text(
@@ -173,12 +175,26 @@ class _Ch03BoilingObservationPageState
             ),
           ),
           const SizedBox(height: 8),
-          LxButton.secondary(
-            key: const Key('boil-next'),
-            onPressed: (_minute < obs.points.length - 1 && !_compared)
-                ? () => _next(obs)
-                : null,
-            label: obs.text('forward'),
+          Wrap(
+            spacing: 8,
+            children: [
+              LxButton.secondary(
+                key: const Key('boil-next'),
+                expand: false,
+                onPressed: (_minute < obs.points.length - 1 && !_compared)
+                    ? () => _next(obs)
+                    : null,
+                label: obs.text('forward'),
+              ),
+              LxButton.secondary(
+                key: const Key('boil-skip'),
+                expand: false,
+                onPressed: (_minute < obs.points.length - 1 && !_compared)
+                    ? () => setState(() => _minute = obs.points.length - 1)
+                    : null,
+                label: obs.text('skip'),
+              ),
+            ],
           ),
           const SizedBox(height: 8),
           LxButton.primary(

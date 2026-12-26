@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
-    show LessonScaffold, LxButton, LxCard, LxColors, SettlementLearnedItem;
+    show LessonScaffold, LxButton, LxCard, LxColors, LxTheme, SettlementLearnedItem;
 
 import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
@@ -329,7 +329,7 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
           ),
           learned: [
             SettlementLearnedItem(
-              title: '这一局练了什么',
+              title: '这一局的要点',
               explanation: settlementText(
                 kind: MasteryKind.recognition,
                 results: allResults,
@@ -373,7 +373,7 @@ class _RulerPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: '$cm',
-          style: const TextStyle(color: LxColors.text, fontSize: 12),
+          style: TextStyle(fontFamily: LxTheme.fontFamily, color: LxColors.text, fontSize: 12),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
@@ -384,11 +384,15 @@ class _RulerPainter extends CustomPainter {
       ..strokeWidth = 3;
     if (startCm != null) {
       final x = startCm! * pxPerCm;
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), mark);
+      // 标记线分两段画，中间留出刻度数字（y 30～50），不盖住数字。
+      canvas.drawLine(Offset(x, 0), Offset(x, 30), mark);
+      canvas.drawLine(Offset(x, 50), Offset(x, size.height), mark);
     }
     if (endCm != null) {
       final x = endCm! * pxPerCm;
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), mark);
+      // 标记线分两段画，中间留出刻度数字（y 30～50），不盖住数字。
+      canvas.drawLine(Offset(x, 0), Offset(x, 30), mark);
+      canvas.drawLine(Offset(x, 50), Offset(x, size.height), mark);
     }
   }
 

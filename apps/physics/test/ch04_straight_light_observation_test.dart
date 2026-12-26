@@ -58,6 +58,10 @@ void main() {
   });
 
   testWidgets('先预测、调节 2 档后才能对照', (tester) async {
+    // 页面顶部加了光路图（PH-IN-111），测试屏加高以免按钮落在屏外。
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
         home: Ch04StraightLightObservationPage(scenario: scenarios[1], ui: ui),
@@ -107,7 +111,7 @@ void main() {
       await tester.tap(find.byKey(const Key('light-series-next')));
       await tester.pump();
     }
-    expect(find.text('答对 5 / 5 题，获得 1★'), findsOneWidget);
+    expect(find.text('答对 5 / 5 题'), findsOneWidget);
     expectSettlementShown();
   });
 

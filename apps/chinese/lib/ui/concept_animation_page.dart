@@ -67,6 +67,15 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
     for (final m in RegExp('「(.+?)」').allMatches(overlay)) m.group(1)!,
   ];
 
+  /// 本镜叠加里没写字时，沿用前面最近一镜里的字，画面上不再出现占位的「字」。
+  List<String> _charsFor(int i) {
+    for (var k = i; k >= 0; k--) {
+      final c = _charsOf(_shots[k].overlay);
+      if (c.isNotEmpty) return c;
+    }
+    return const [];
+  }
+
   int _shotAt(double seconds) {
     var t = 0;
     for (var i = 0; i < _shots.length; i++) {
@@ -151,7 +160,7 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
                     key: ValueKey('anim-art-${s.name}'),
                     index: _shot,
                     count: _shots.length,
-                    chars: _charsOf(s.overlay),
+                    chars: _charsFor(_shot),
                   ),
                 ),
               ),
@@ -264,37 +273,41 @@ class _AnimScene extends StatelessWidget {
             alignment: WrapAlignment.center,
             children: [
               for (final ch in seeds)
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 64,
-                      height: 72,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: LxColors.explainBg,
-                        borderRadius: BorderRadius.circular(32),
-                        border: Border.all(color: LxColors.sun, width: 2),
-                      ),
-                      child: Text(
-                        ch,
-                        style: const TextStyle(
-                          fontSize: 32,
-                          color: LxColors.text,
+                // 词语字数多时卡片随字数变宽，字不被截。
+                IntrinsicWidth(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Container(
+                        constraints: const BoxConstraints(minWidth: 64),
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        height: 72,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: LxColors.explainBg,
+                          borderRadius: BorderRadius.circular(32),
+                          border: Border.all(color: LxColors.sun, width: 2),
+                        ),
+                        child: Text(
+                          ch,
+                          style: const TextStyle(
+                            fontSize: 32,
+                            color: LxColors.text,
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Container(
-                      width: 64,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        color: cardsLit ? LxColors.sun : LxColors.starOff,
-                        borderRadius: BorderRadius.circular(6),
-                        border: Border.all(color: LxColors.outline),
+                      const SizedBox(height: 8),
+                      Container(
+                        height: 28,
+                        decoration: BoxDecoration(
+                          color: cardsLit ? LxColors.sun : LxColors.starOff,
+                          borderRadius: BorderRadius.circular(6),
+                          border: Border.all(color: LxColors.outline),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
             ],
           ),

@@ -5,7 +5,6 @@
  "itemType": "choose",
  "shuffleSalt": 3,
  "validation": "passed",
- "shuffleSalt": 3,
  "questions": [
   {
    "id": "english.g3.pep.u04.ch001",
@@ -260,7 +259,7 @@
      "text": "Do you like plants?"
     },
     {
-     "text": "What colour is it?"
+     "text": "Do you like the farm?"
     }
    ],
    "answer": {
@@ -601,7 +600,7 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "text": "chant 里问 Do you like grapes? 你喜欢，应该答："
+    "text": "有人问 Do you like grapes? 你喜欢，应该答："
    },
    "options": [
     {
@@ -611,7 +610,7 @@
      "text": "Yes, I am."
     },
     {
-     "text": "It's blue."
+     "text": "It's a cat."
     }
    ],
    "answer": {
@@ -629,7 +628,7 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 1
   },
   {
    "id": "english.g3.pep.u04.ch017",
@@ -640,7 +639,7 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "text": "说「很多个苹果」，水果词要写成："
+    "text": "Do you like ___?（苹果，多个）空格填："
    },
    "options": [
     {
@@ -658,7 +657,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "多个时词尾加 s：apples。"
+    "text": "教材写作 apples（p41）。"
    },
    "source": {
     "origin": "original",
@@ -668,7 +667,7 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 1
   },
   {
    "id": "english.g3.pep.u04.ch018",
@@ -679,25 +678,25 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "做纸花园 Project 时，可以用彩纸剪出哪一组？"
+    "text": "做纸花园 Project 的第 1 步是什么？"
    },
    "options": [
     {
-     "text": "dog、cat、bird"
+     "text": "做一些写着 sun、water 的卡片"
     },
     {
-     "text": "pen、book、bag"
+     "text": "画一只狗"
     },
     {
-     "text": "flower、tree、grass"
+     "text": "唱一首歌"
     }
    ],
    "answer": {
     "kind": "choice",
-    "index": 2
+    "index": 0
    },
    "explanation": {
-    "text": "纸花园要剪 flower、tree、grass，再画 sun 和 water。"
+    "text": "p47 Step 1：先做一些卡片，Step 2 再做花园。"
    },
    "source": {
     "origin": "original",
@@ -718,11 +717,11 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "纸花园做好后，介绍时可以说哪一句？"
+    "text": "纸花园做好后，分享时可以说哪一句？"
    },
    "options": [
     {
-     "text": "This is my paper garden."
+     "text": "This is my garden."
     },
     {
      "text": "How are you?"
@@ -736,7 +735,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "介绍作品用 This is my paper garden."
+    "text": "p47：分享时说 This is my garden."
    },
    "source": {
     "origin": "original",
@@ -775,7 +774,7 @@
     "index": 1
    },
    "explanation": {
-    "text": "Self-check 是自己检查学会了没有，会的就画星。"
+    "text": "Self-check 是自己检查学会了没有：对着四条 I can…，选一个小怪物表情给自己评一评（还要帮忙 / 基本会了 / 我会了）。"
    },
    "source": {
     "origin": "original",
@@ -796,17 +795,17 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "Self-check 里，下面哪一句是要检查的？"
+    "text": "Self-check 里，下面哪一条是要检查的？"
    },
    "options": [
     {
-     "text": "I have a big family."
+     "text": "我会数到一百"
     },
     {
-     "text": "Plants need air, water and sun."
+     "text": "我会说植物需要什么、怎么长"
     },
     {
-     "text": "Wave your hand."
+     "text": "我会唱英文歌"
     }
    ],
    "answer": {
@@ -814,7 +813,7 @@
     "index": 1
    },
    "explanation": {
-    "text": "本单元要会说 Plants need air, water and sun."
+    "text": "p47 第 2 条：说出一些植物，并说它们怎么长。"
    },
    "source": {
     "origin": "original",
@@ -892,7 +891,7 @@
     "index": 1
    },
    "explanation": {
-    "text": "Plants can give us many things 里，them 是它们；us 是我们。"
+    "text": "us 是“我们”，them 是“它们”（如 We can water them.）。"
    },
    "source": {
     "origin": "original",

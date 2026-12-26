@@ -207,7 +207,7 @@
       "id": "c-start-zhao",
       "char": "招",
       "pinyin": "zhāo",
-      "radical": "扌",
+      "radical": "生字",
       "lesson": 1
     },
     "hand": [
@@ -215,112 +215,146 @@
         "id": "c-yang",
         "char": "扬",
         "pinyin": "yáng",
-        "radical": "扌",
+        "radical": "生字",
         "lesson": 1
-      },
-      {
-        "id": "c-ai",
-        "char": "挨",
-        "pinyin": "āi",
-        "radical": "扌",
-        "lesson": 3
       },
       {
         "id": "c-du",
         "char": "读",
         "pinyin": "dú",
-        "radical": "讠",
+        "radical": "生字",
         "lesson": 1
-      },
-      {
-        "id": "c-song",
-        "char": "诵",
-        "pinyin": "sòng",
-        "radical": "讠",
-        "lesson": 3
       },
       {
         "id": "c-qiu",
         "char": "球",
         "pinyin": "qiú",
-        "radical": "王",
+        "radical": "生字",
         "lesson": 1
       },
       {
         "id": "c-hu",
         "char": "呼",
         "pinyin": "hū",
-        "radical": "口",
+        "radical": "生字",
         "lesson": 1
       },
       {
         "id": "c-shi",
         "char": "湿",
         "pinyin": "shī",
-        "radical": "氵",
+        "radical": "生字",
         "lesson": 2
       },
       {
         "id": "c-jia",
         "char": "假",
-        "pinyin": "jiǎ",
-        "radical": "亻",
+        "pinyin": "jià",
+        "radical": "生字",
         "lesson": 2
+      },
+      {
+        "id": "c-u1-8f70",
+        "char": "轰",
+        "pinyin": "hōng",
+        "radical": "生字",
+        "lesson": 2
+      },
+      {
+        "id": "c-u1-8352",
+        "char": "荒",
+        "pinyin": "huāng",
+        "radical": "生字",
+        "lesson": 2
+      },
+      {
+        "id": "c-ai",
+        "char": "挨",
+        "pinyin": "āi",
+        "radical": "生字",
+        "lesson": 3
+      },
+      {
+        "id": "c-song",
+        "char": "诵",
+        "pinyin": "sòng",
+        "radical": "生字",
+        "lesson": 3
+      },
+      {
+        "id": "c-u1-4f8b",
+        "char": "例",
+        "pinyin": "lì",
+        "radical": "生字",
+        "lesson": 3
+      },
+      {
+        "id": "c-u1-7cca",
+        "char": "糊",
+        "pinyin": "hú",
+        "radical": "生字",
+        "lesson": 3
       }
     ]
   },
   "stepC_falling": {
     "targets": [
       {
-        "id": "t-zhao",
-        "char": "招",
-        "radical": "扌",
+        "id": "t-0",
+        "char": "绒",
+        "radical": "生字",
         "lesson": 1
       },
       {
-        "id": "t-yang",
+        "id": "t-1",
+        "char": "昂",
+        "radical": "生字",
+        "lesson": 1
+      },
+      {
+        "id": "t-2",
         "char": "扬",
-        "radical": "扌",
+        "radical": "生字",
         "lesson": 1
       },
       {
-        "id": "t-ai",
-        "char": "挨",
-        "radical": "扌",
-        "lesson": 3
+        "id": "t-3",
+        "char": "凤",
+        "radical": "生字",
+        "lesson": 1
       }
     ],
     "distractors": [
       {
-        "id": "d-hu",
-        "char": "呼",
-        "radical": "口",
-        "lesson": 1
+        "id": "d-0",
+        "char": "糊",
+        "radical": "他课字",
+        "lesson": 3
       },
       {
-        "id": "d-du",
-        "char": "读",
-        "radical": "讠",
-        "lesson": 1
+        "id": "d-1",
+        "char": "笛",
+        "radical": "他课字",
+        "lesson": 2
       },
       {
-        "id": "d-re",
-        "char": "热",
-        "radical": "灬",
-        "lesson": 1
+        "id": "d-2",
+        "char": "例",
+        "radical": "他课字",
+        "lesson": 3
       },
       {
-        "id": "d-shi",
-        "char": "湿",
-        "radical": "氵",
+        "id": "d-3",
+        "char": "假",
+        "radical": "他课字",
         "lesson": 2
       }
     ],
-    "question": "选出偏旁为「扌」的字",
+    "question": "选出本课要认的字（生字表里的字）",
     "lessonGroups": [
       {
         "lesson": 1,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 1 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g1-t-0",
@@ -376,7 +410,7 @@
       },
       {
         "lesson": 2,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 2 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g2-t-0",
@@ -432,7 +466,7 @@
       },
       {
         "lesson": 3,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 3 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g3-t-0",
@@ -703,7 +737,7 @@
       {
         "id": "sfx9",
         "lesson": 2,
-        "sentence": "选出正确的字：做错了事要认___，下次改正。",
+        "sentence": "选出正确的字：做错了事要受___，下次改正。",
         "options": [
           "罚",
           "罢",
@@ -1374,7 +1408,7 @@
       {
         "id": "sfw34",
         "lesson": 1,
-        "sentence": "他轻轻敲了敲___，听听里面有没有声音。",
+        "sentence": "盖房子要先砌___，再装门窗。",
         "options": [
           "窗户",
           "墙壁",
@@ -1429,7 +1463,7 @@
       {
         "id": "sfw39",
         "lesson": 1,
-        "sentence": "小船在水面上轻轻___。",
+        "sentence": "小船在水面上轻轻___，像摇篮一样。",
         "options": [
           "摇晃",
           "安静",
@@ -1454,7 +1488,7 @@
         "sentence": "树叶在微风中轻轻___。",
         "options": [
           "安静",
-          "落下",
+          "沉没",
           "晃动"
         ],
         "answerIndex": 2
@@ -1586,17 +1620,6 @@
         "answerIndex": 0
       },
       {
-        "id": "tr11",
-        "lesson": 1,
-        "sentence": "春天，花香把小蝴蝶___了过来。",
-        "options": [
-          "招引",
-          "赶走",
-          "吓跑"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr12",
         "lesson": 1,
         "sentence": "清晨，我背着书包走进___。",
@@ -1630,35 +1653,13 @@
         "answerIndex": 0
       },
       {
-        "id": "tr15",
-        "lesson": 1,
-        "sentence": "这座___的石桥已经有几百年历史了。",
-        "options": [
-          "古老",
-          "崭新",
-          "年轻"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr16",
-        "lesson": 1,
-        "sentence": "花香___着小蜜蜂飞过来。",
-        "options": [
-          "招引",
-          "赶走",
-          "吓跑"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr17",
         "lesson": 1,
-        "sentence": "三伏天，太阳火辣辣的，天气十分___。",
+        "sentence": "放学后，我们沿着___爬到山顶。",
         "options": [
-          "炎热",
-          "凉爽",
-          "寒冷"
+          "山坡",
+          "课文",
+          "声音"
         ],
         "answerIndex": 0
       },
@@ -1674,17 +1675,6 @@
         "answerIndex": 1
       },
       {
-        "id": "tr19",
-        "lesson": 1,
-        "sentence": "冬天，树上的叶子掉光了，只剩下光秃秃的___。",
-        "options": [
-          "枝干",
-          "果实",
-          "花朵"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr20",
         "lesson": 1,
         "sentence": "小树苗长了几年，树干变得又___又结实。",
@@ -1692,17 +1682,6 @@
           "粗壮",
           "瘦弱",
           "疲倦"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr21",
-        "lesson": 1,
-        "sentence": "新买的衬衫像雪一样___。",
-        "options": [
-          "洁白",
-          "漆黑",
-          "鲜红"
         ],
         "answerIndex": 0
       },
@@ -1729,17 +1708,6 @@
         "answerIndex": 1
       },
       {
-        "id": "tr24",
-        "lesson": 2,
-        "sentence": "下过雨，泥土变得又黑又___。",
-        "options": [
-          "湿润",
-          "干燥",
-          "坚硬"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr25",
         "lesson": 2,
         "sentence": "远处传来悠扬的___，牧人正在吹奏。",
@@ -1758,28 +1726,6 @@
           "阵雨",
           "大雪",
           "冰雹"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr27",
-        "lesson": 2,
-        "sentence": "回到家，我先认真完成今天的___。",
-        "options": [
-          "功课",
-          "玩具",
-          "电视"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr28",
-        "lesson": 2,
-        "sentence": "晚上，我先认真完成___，再去玩。",
-        "options": [
-          "功课",
-          "雨伞",
-          "皮球"
         ],
         "answerIndex": 0
       },
@@ -1824,6 +1770,50 @@
           "急急忙忙",
           "慢慢吞吞",
           "安安静静"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr33",
+        "lesson": 3,
+        "sentence": "老师请同学们大声___这首诗。",
+        "options": [
+          "朗诵",
+          "糊涂",
+          "粗壮"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr34",
+        "lesson": 3,
+        "sentence": "他一时___，把两个字写反了。",
+        "options": [
+          "糊涂",
+          "热闹",
+          "详细"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr35",
+        "lesson": 3,
+        "sentence": "这道题老师讲得很___，我一下子就听懂了。",
+        "options": [
+          "详细",
+          "糊涂",
+          "粗壮"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr36",
+        "lesson": 3,
+        "sentence": "请你再举一个___，让大家更明白。",
+        "options": [
+          "例子",
+          "热闹",
+          "糊涂"
         ],
         "answerIndex": 0
       }

@@ -98,7 +98,7 @@ void main() {
       await tester.tap(find.byKey(const Key('melt-series-next')));
       await tester.pump();
     }
-    expect(find.text('答对 6 / 6 题，获得 2★'), findsOneWidget);
+    expect(find.text('答对 6 / 6 题'), findsOneWidget);
     expectSettlementShown();
     await expectLater(
       find.byType(MaterialApp),
@@ -129,6 +129,9 @@ void main() {
   });
 
   testWidgets('先预测、看完曲线才能对照', (tester) async {
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
         home: Ch03MeltingObservationPage(curve: curves[0], ui: ui),

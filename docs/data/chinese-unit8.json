@@ -231,120 +231,183 @@
       "id": "c-start-chi",
       "char": "持",
       "pinyin": "chí",
-      "radical": "扌",
+      "radical": "生字",
       "lesson": 23
     },
     "hand": [
       {
+        "id": "c-jie",
+        "char": "皆",
+        "pinyin": "jiē",
+        "radical": "生字",
+        "lesson": 23
+      },
+      {
+        "id": "c-u8-53f8",
+        "char": "司",
+        "pinyin": "sī",
+        "radical": "生字",
+        "lesson": 23
+      },
+      {
+        "id": "c-u8-5f03",
+        "char": "弃",
+        "pinyin": "qì",
+        "radical": "生字",
+        "lesson": 23
+      },
+      {
         "id": "c-shou",
         "char": "授",
         "pinyin": "shòu",
-        "radical": "扌",
+        "radical": "生字",
         "lesson": 24
-      },
-      {
-        "id": "c-kang",
-        "char": "抗",
-        "pinyin": "kàng",
-        "radical": "扌",
-        "lesson": 26
       },
       {
         "id": "c-zhou",
         "char": "洲",
         "pinyin": "zhōu",
-        "radical": "氵",
+        "radical": "生字",
         "lesson": 24
+      },
+      {
+        "id": "c-u8-88d5",
+        "char": "裕",
+        "pinyin": "yù",
+        "radical": "生字",
+        "lesson": 24
+      },
+      {
+        "id": "c-u8-5dee",
+        "char": "差",
+        "pinyin": "chà",
+        "radical": "生字",
+        "lesson": 24
+      },
+      {
+        "id": "c-u8-7741",
+        "char": "睁",
+        "pinyin": "zhēng",
+        "radical": "目",
+        "lesson": 25
+      },
+      {
+        "id": "c-u8-7728",
+        "char": "眨",
+        "pinyin": "zhǎ",
+        "radical": "目",
+        "lesson": 25
+      },
+      {
+        "id": "c-u8-77aa",
+        "char": "瞪",
+        "pinyin": "dèng",
+        "radical": "目",
+        "lesson": 25
+      },
+      {
+        "id": "c-u8-7785",
+        "char": "瞅",
+        "pinyin": "chǒu",
+        "radical": "目",
+        "lesson": 25
+      },
+      {
+        "id": "c-shang",
+        "char": "伤",
+        "pinyin": "shāng",
+        "radical": "生字",
+        "lesson": 25
+      },
+      {
+        "id": "c-pan",
+        "char": "盘",
+        "pinyin": "pán",
+        "radical": "生字",
+        "lesson": 25
+      },
+      {
+        "id": "c-kang",
+        "char": "抗",
+        "pinyin": "kàng",
+        "radical": "生字",
+        "lesson": 26
       },
       {
         "id": "c-zhan",
         "char": "沾",
         "pinyin": "zhān",
-        "radical": "氵",
+        "radical": "生字",
         "lesson": 26
       },
       {
         "id": "c-zao",
         "char": "灶",
         "pinyin": "zào",
-        "radical": "火",
+        "radical": "生字",
         "lesson": 26
       },
       {
-        "id": "c-shang",
-        "char": "伤",
-        "pinyin": "shāng",
-        "radical": "亻",
-        "lesson": 25
-      },
-      {
-        "id": "c-jie",
-        "char": "皆",
-        "pinyin": "jiē",
-        "radical": "白",
-        "lesson": 23
-      },
-      {
-        "id": "c-pan",
-        "char": "盘",
-        "pinyin": "pán",
-        "radical": "皿",
-        "lesson": 25
+        "id": "c-u8-74f7",
+        "char": "瓷",
+        "pinyin": "cí",
+        "radical": "生字",
+        "lesson": 26
       }
     ]
   },
   "stepC_falling": {
     "targets": [
       {
-        "id": "t-chi",
-        "char": "持",
-        "radical": "扌",
+        "id": "t-0",
+        "char": "司",
+        "radical": "生字",
         "lesson": 23
       },
       {
-        "id": "t-shou",
-        "char": "授",
-        "radical": "扌",
-        "lesson": 24
+        "id": "t-1",
+        "char": "皆",
+        "radical": "生字",
+        "lesson": 23
       },
       {
-        "id": "t-kang",
-        "char": "抗",
-        "radical": "扌",
-        "lesson": 26
+        "id": "t-2",
+        "char": "弃",
+        "radical": "生字",
+        "lesson": 23
       }
     ],
     "distractors": [
       {
-        "id": "d-zhou",
-        "char": "洲",
-        "radical": "氵",
+        "id": "d-0",
+        "char": "耐",
+        "radical": "他课字",
         "lesson": 24
       },
       {
-        "id": "d-zhan",
+        "id": "d-1",
+        "char": "瓷",
+        "radical": "他课字",
+        "lesson": 26
+      },
+      {
+        "id": "d-2",
         "char": "沾",
-        "radical": "氵",
+        "radical": "他课字",
         "lesson": 26
       },
       {
-        "id": "d-zao",
-        "char": "灶",
-        "radical": "火",
-        "lesson": 26
-      },
-      {
-        "id": "d-guo",
-        "char": "锅",
-        "radical": "钅",
-        "lesson": 26
+        "id": "d-3",
+        "char": "项",
+        "radical": "他课字",
+        "lesson": 24
       }
     ],
-    "question": "选出偏旁为「扌」的字",
+    "question": "选出本课要认的字（生字表里的字）",
     "lessonGroups": [
       {
         "lesson": 23,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 23 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g23-t-0",
@@ -394,7 +457,7 @@
       },
       {
         "lesson": 24,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 24 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g24-t-0",
@@ -450,7 +513,7 @@
       },
       {
         "lesson": 25,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 25 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g25-t-0",
@@ -506,7 +569,7 @@
       },
       {
         "lesson": 26,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 26 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g26-t-0",
@@ -689,7 +752,7 @@
       {
         "id": "sfx2",
         "lesson": 23,
-        "sentence": "选出正确的字：大家___大欢喜，笑着走出了教室。",
+        "sentence": "选出正确的字：晚会上，大家___都很开心。",
         "options": [
           "结",
           "皆",
@@ -755,7 +818,7 @@
       {
         "id": "sfx8",
         "lesson": 24,
-        "sentence": "选出正确的字：这两个数相___很大，要重新算一算。",
+        "sentence": "选出正确的字：这次考试我只___一分就满分了。",
         "options": [
           "着",
           "羞",
@@ -780,7 +843,7 @@
         "sentence": "选出正确的字：爸爸为我的学习投入了不少___金。",
         "options": [
           "姿",
-          "咨",
+          "次",
           "资"
         ],
         "answerIndex": 2
@@ -876,7 +939,7 @@
       {
         "id": "sfx19",
         "lesson": 25,
-        "sentence": "选出正确的字：这种___石可以用来做火药。",
+        "sentence": "选出正确的字：战场上，到处弥漫着___烟。",
         "options": [
           "硝",
           "消",
@@ -891,7 +954,7 @@
         "options": [
           "仓",
           "危",
-          "厄"
+          "免"
         ],
         "answerIndex": 1
       },
@@ -938,17 +1001,6 @@
           "帘"
         ],
         "answerIndex": 2
-      },
-      {
-        "id": "sfx25",
-        "lesson": 25,
-        "sentence": "选出正确的字：屋顶上盖着一片片灰色的___。",
-        "options": [
-          "瓦",
-          "互",
-          "丸"
-        ],
-        "answerIndex": 0
       },
       {
         "id": "sfx26",
@@ -1019,11 +1071,11 @@
       {
         "id": "sfx32",
         "lesson": 26,
-        "sentence": "选出正确的字：奶奶在___台边点火做饭，这个台子很旧了。",
+        "sentence": "选出正确的字：奶奶在___台边烧火做饭，台上放着一口大锅。",
         "options": [
           "灶",
           "灯",
-          "炉"
+          "楼"
         ],
         "answerIndex": 0
       },
@@ -1056,7 +1108,7 @@
         "options": [
           "侦",
           "贞",
-          "祯"
+          "值"
         ],
         "answerIndex": 0
       },
@@ -1231,8 +1283,8 @@
         "sentence": "明天要___，今晚我早早睡了。",
         "options": [
           "考试",
-          "努力",
-          "值班"
+          "平均",
+          "国家"
         ],
         "answerIndex": 0
       },
@@ -1503,7 +1555,7 @@
       {
         "id": "sfw25_2",
         "lesson": 25,
-        "sentence": "病人被推进了病房隔壁的___，灯一下子亮了。",
+        "sentence": "病人被抬上了___，无影灯一下子亮了。",
         "options": [
           "书架",
           "操场",
@@ -1613,24 +1665,24 @@
       {
         "id": "sfw25_12",
         "lesson": 25,
-        "sentence": "山洞里躺着几名受了伤的___，需要马上包扎。",
+        "sentence": "战斗结束后，卫生员忙着给___包扎伤口。",
         "options": [
           "伤员",
-          "游客",
-          "老师"
+          "观众",
+          "邻居"
         ],
         "answerIndex": 0
       },
       {
         "id": "sfw25_13",
         "lesson": 25,
-        "sentence": "下课铃一响，同学们___走出教室。",
+        "sentence": "第一位客人已经到了，过了一会儿又来了几位，客人们___到达。",
         "options": [
-          "突然",
           "陆续",
-          "一起"
+          "一起",
+          "突然"
         ],
-        "answerIndex": 1
+        "answerIndex": 0
       },
       {
         "id": "sfw25_14",
@@ -1880,8 +1932,8 @@
         "sentence": "他强忍着泪水，___红红的。",
         "options": [
           "眼眶",
-          "鼻尖",
-          "额头"
+          "额头",
+          "膝盖"
         ],
         "answerIndex": 0
       },
@@ -1890,11 +1942,11 @@
         "lesson": 25,
         "sentence": "魔术师变出了一只大象，观众们看得___。",
         "options": [
-          "津津有味",
           "目瞪口呆",
-          "心平气和"
+          "眼眶",
+          "连续"
         ],
-        "answerIndex": 1
+        "answerIndex": 0
       },
       {
         "id": "sfw25_38",
@@ -1921,11 +1973,11 @@
       {
         "id": "sfw25_40",
         "lesson": 25,
-        "sentence": "对村里的变化，老人家___，感慨很深。",
+        "sentence": "战场上，他___了许多感人的事，永远忘不了。",
         "options": [
-          "视而不见",
+          "争分夺秒",
           "耳闻目睹",
-          "充耳不闻"
+          "怒目圆睁"
         ],
         "answerIndex": 1
       },
@@ -1981,7 +2033,7 @@
       {
         "id": "tr1",
         "lesson": 23,
-        "sentence": "他不小心摔了一___，膝盖破了皮。",
+        "sentence": "他不小心___倒了，膝盖破了皮。",
         "options": [
           "跌",
           "铁",
@@ -2069,7 +2121,7 @@
       {
         "id": "tr10",
         "lesson": 23,
-        "sentence": "爷爷每天早晨___着拐杖去公园散步。",
+        "sentence": "爷爷每天早晨手___拐杖去公园散步。",
         "options": [
           "特",
           "持",
@@ -2146,7 +2198,7 @@
       {
         "id": "tr17",
         "lesson": 24,
-        "sentence": "这两个班的成绩相___无几。",
+        "sentence": "他的基础还___一点，要加倍努力。",
         "options": [
           "差",
           "着",
@@ -2170,7 +2222,7 @@
         "lesson": 24,
         "sentence": "这块蛋糕被他们平___分成了四份。",
         "options": [
-          "钧",
+          "钓",
           "均",
           "匀"
         ],
@@ -2245,7 +2297,7 @@
       {
         "id": "tr26",
         "lesson": 25,
-        "sentence": "这条路从山脚直通___地，非常平坦。",
+        "sentence": "坐了一夜的船，我们终于回到了___地上。",
         "options": [
           "陆",
           "陕",
@@ -2346,7 +2398,7 @@
         "lesson": 25,
         "sentence": "他从门缝里偷偷___了一眼。",
         "options": [
-          "啾",
+          "愁",
           "揪",
           "瞅"
         ],
@@ -2388,7 +2440,7 @@
       {
         "id": "tr39",
         "lesson": 25,
-        "sentence": "这种行为有目共___，大家都看在眼里。",
+        "sentence": "村里的变化，老人家耳闻目___，感慨很深。",
         "options": [
           "赌",
           "睹",
@@ -2403,7 +2455,7 @@
         "options": [
           "睁",
           "挣",
-          "峥"
+          "争"
         ],
         "answerIndex": 0
       },
@@ -2436,7 +2488,7 @@
         "options": [
           "瞅",
           "揪",
-          "啾"
+          "愁"
         ],
         "answerIndex": 0
       },
@@ -2458,18 +2510,18 @@
         "options": [
           "呆",
           "保",
-          "杲"
+          "果"
         ],
         "answerIndex": 0
       },
       {
         "id": "tr46",
         "lesson": 25,
-        "sentence": "这次考试作弊的事，有目共___，没人能抵赖。",
+        "sentence": "他不停地___眼睛。",
         "options": [
-          "睹",
-          "赌",
-          "堵"
+          "眨",
+          "贬",
+          "泛"
         ],
         "answerIndex": 0
       },
@@ -2502,7 +2554,7 @@
         "options": [
           "留",
           "溜",
-          "榴"
+          "流"
         ],
         "answerIndex": 0
       },
@@ -2523,7 +2575,7 @@
         "sentence": "听到好消息，大家兴___得跳了起来。",
         "options": [
           "奔",
-          "夯",
+          "奏",
           "奋"
         ],
         "answerIndex": 2

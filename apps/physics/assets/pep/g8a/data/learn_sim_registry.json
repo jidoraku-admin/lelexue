@@ -20,7 +20,10 @@
   "ch05_telescope_workshop": "望远镜：物镜成缩小的实像，目镜把这个像再放大。",
   "ch06_balance": "天平使用：放在水平台上，游码归零，调节平衡螺母使横梁平衡，左盘放物体、右盘放砝码。",
   "ch06_density_application": "已知密度和体积求质量：m=ρV；已知密度和质量求体积：V=m/ρ。",
-  "ch06_density_observation": "同种物质质量与体积的比值不变，这个比值就是密度 ρ=m/V。"
+  "ch06_density_observation": "同种物质质量与体积的比值不变，这个比值就是密度 ρ=m/V。",
+  "ch01_ruler": "拖动滑块改变木块长度，再换一换木块左端的位置：看看读数怎么得到。",
+  "ch01_frame": "选一个参照物，看看坐在列车里的你是运动还是静止。",
+  "ch01_speed_compare": "选一种比赛，先猜哪辆车快，再看结果。"
  },
  "entries": [
   {
@@ -28,6 +31,27 @@
    "pageKind": "ch01_observation",
    "dataFile": "ch01_observation.json",
    "placeholder": false
+  },
+  {
+   "simId": "ch01_speed_compare",
+   "pageKind": "ch01_speed_compare",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch01_speed_compare"
+  },
+  {
+   "simId": "ch01_frame",
+   "pageKind": "ch01_frame",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch01_frame"
+  },
+  {
+   "simId": "ch01_ruler",
+   "pageKind": "ch01_ruler",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch01_ruler"
   },
   {
    "simId": "ch02_echo",

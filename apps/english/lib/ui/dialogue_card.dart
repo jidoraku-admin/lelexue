@@ -13,6 +13,7 @@ class DialogueCard extends StatefulWidget {
     required this.lineAfter,
     required this.options,
     required this.onChoose,
+    this.isCorrect,
   });
 
   final String lineBefore;
@@ -20,12 +21,19 @@ class DialogueCard extends StatefulWidget {
   final List<String> options;
   final void Function(int index) onChoose;
 
+  /// 给出时，选错不锁题，可改选别的答案；不给则选后即锁（旧行为）。
+  final bool Function(int index)? isCorrect;
+
   @override
   State<DialogueCard> createState() => _DialogueCardState();
 }
 
 class _DialogueCardState extends State<DialogueCard> {
   int? _chosen;
+
+  bool get _locked =>
+      _chosen != null &&
+      (widget.isCorrect == null || widget.isCorrect!(_chosen!));
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +55,7 @@ class _DialogueCardState extends State<DialogueCard> {
               subject: 'english',
               label: widget.options[i],
               state: chosen == i ? ChoiceState.selected : ChoiceState.normal,
-              onTap: chosen != null
+              onTap: _locked || chosen == i
                   ? null
                   : () {
                       setState(() => _chosen = i);

@@ -17,19 +17,23 @@
    "script": {
     "what": "Hello 和 Hi 都是打招呼，Bye 是再见；问名字说 What's your name?，答 I'm ___.",
     "why": "Hi 和 Bye 更轻松，对同学、朋友用；Hello 稍正式一点，见老师、长辈也合适。",
-    "demo": "把角色拖到「教室门口」「放学路上」两个场景，句子随场景换成合适的问候；再把名牌拖进空格，拼出 I'm ___."
+    "demo": "看两个场景：教室门口说 Hello! / Hi!，放学路上说 Bye!；再把自己的名字放进 I'm ___.，比如 I'm Mike."
    },
    "demo": {
     "template": "step_through",
     "data": {
      "steps": [
       {
-       "title": "拖一拖",
-       "text": "把角色拖到「教室门口」「放学路上」两个场景，句子随场景换成合适的问候；再把名牌拖进空格，拼出 I'm ___."
+       "title": "教室门口",
+       "text": "Hello! / Hi!  What's your name?"
       },
       {
-       "title": "句子联动",
-       "text": "Hello! / Hi!  Bye!  I'm ___."
+       "title": "放学路上",
+       "text": "Bye!"
+      },
+      {
+       "title": "说名字",
+       "text": "I'm ___.  比如 I'm Mike."
       }
      ]
     }
@@ -45,7 +49,7 @@
    "script": {
     "what": "初次见面说 Nice to meet you.，对方回 Nice to meet you too.",
     "why": "第一次认识新朋友，说「很高兴认识你」是礼貌；对方回 too 表示「我也是」。",
-    "demo": "同一个场景，早晨与晚上见同学，各说什么（片 V1）。"
+    "demo": "同一个场景，早晨与晚上见同学，各说什么：先说 Nice to meet you.，对方再回 Nice to meet you too."
    },
    "clips": [
     {
@@ -58,7 +62,22 @@
       "早晨在校门口遇到新同学，笑着说 Nice to meet you。对方也笑着回答 Nice to meet you too。"
      ]
     }
-   ]
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "先说",
+       "text": "Nice to meet you."
+      },
+      {
+       "title": "对方回",
+       "text": "Nice to meet you too."
+      }
+     ]
+    }
+   }
   },
   {
    "lessonId": "u1-c",
@@ -69,7 +88,7 @@
    "script": {
     "what": "smile、listen、help、share 是做好朋友的四件小事。",
     "why": "微笑让人愿意靠近，认真听让人觉得被重视，帮助和分享让友谊更牢；四件事都是动作词。",
-    "demo": "四个短镜头各演一件小事，每个镜头出一个单词（片 V3）。"
+    "demo": "四件小事各配一个单词：smile 微笑、listen 认真听、help 帮忙、share 分享。"
    },
    "clips": [
     {
@@ -82,7 +101,30 @@
       "微笑 smile，认真听 listen，伸手帮忙 help，把好东西分享 share。"
      ]
     }
-   ]
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "微笑",
+       "text": "smile"
+      },
+      {
+       "title": "认真听",
+       "text": "listen"
+      },
+      {
+       "title": "帮忙",
+       "text": "help"
+      },
+      {
+       "title": "分享",
+       "text": "share"
+      }
+     ]
+    }
+   }
   },
   {
    "lessonId": "u2-a",
@@ -93,18 +135,18 @@
    "script": {
     "what": "介绍家人用 This is my ___.，空里放 mum、dad、grandma、grandpa 等词。",
     "why": "my 表示「我的」，所以介绍自己的家人要说 This is my…，不能漏掉 my。",
-    "demo": "家谱里点一位家人，称呼词弹出，句子联动成 This is my ___."
+    "demo": "看家谱里的一位家人，说出称呼，再把句子补成 This is my ___.，比如 This is my mum."
    },
    "demo": {
     "template": "step_through",
     "data": {
      "steps": [
       {
-       "title": "拖一拖",
-       "text": "家谱里点一位家人，称呼词弹出，句子联动成 This is my ___."
+       "title": "看家谱",
+       "text": "mum、dad、grandma、grandpa"
       },
       {
-       "title": "句子联动",
+       "title": "说句子",
        "text": "This is my ___."
       }
      ]
@@ -121,9 +163,9 @@
     "english.g3.pep.u02.k004"
    ],
    "script": {
-    "what": "问是不是某人：Is this/that your ___?，回答 Yes, it is. 或 No, it's my ___.（初次见面问候复用 U1 片 V1）",
+    "what": "问是不是某人：Is this/that your ___?，回答 Yes, it is. 或 No, it's my ___.",
     "why": "问句里 Is 提到最前面表示在问；this 指近处、that 指远处；答 Yes, it is. 或 No, it's my ___.，说清是谁。",
-    "demo": "指着照片问 Is this your sister?，点 Yes 或 No，句子联动并读出整句。"
+    "demo": "看着照片问 Is this your sister?，再选 Yes, it is. 或 No, it's my ___.，把整句读一遍。"
    },
    "reuseClipId": "en-u1-b-greeting-scene",
    "demo": {
@@ -131,12 +173,12 @@
     "data": {
      "steps": [
       {
-       "title": "拖一拖",
-       "text": "指着照片问 Is this your sister?，点 Yes 或 No，句子联动并读出整句。"
+       "title": "问",
+       "text": "Is this your sister?"
       },
       {
-       "title": "句子联动",
-       "text": "Is this/that your ___?  Yes, it is.  No, it's my ___."
+       "title": "答",
+       "text": "Yes, it is.  / No, it's my ___."
       }
      ]
     }
@@ -152,18 +194,18 @@
    "script": {
     "what": "说自己有哪些亲人：I have a ___.",
     "why": "have 表示「有」，I have 后面放自己拥有的人或物。",
-    "demo": "家谱里点亮亲人，每点亮一位，句子生成 I have a ___."
+    "demo": "数一数自己的亲人，每说出一位，就补一句 I have a ___."
    },
    "demo": {
     "template": "step_through",
     "data": {
      "steps": [
       {
-       "title": "拖一拖",
-       "text": "家谱里点亮亲人，每点亮一位，句子生成 I have a ___."
+       "title": "数亲人",
+       "text": "mum、dad、sister、brother"
       },
       {
-       "title": "句子联动",
+       "title": "说句子",
        "text": "I have a ___."
       }
      ]
@@ -183,7 +225,7 @@
    "script": {
     "what": "问有没有宠物：Do you have a pet?，回答 Yes, I do. 或 No, I don't.",
     "why": "问句开头 Do 对应答句里的 do；有说 Yes, I do.，没有说 No, I don't.",
-    "demo": "朋友家门口问答有没有宠物的短故事（片 V2）。"
+    "demo": "在朋友家门口：先问 Do you have a pet?，有就答 Yes, I do.，没有就答 No, I don't."
    },
    "clips": [
     {
@@ -196,7 +238,26 @@
       "在朋友家门口，小朋友问 Do you have a pet? 朋友笑着回答 Yes, I do."
      ]
     }
-   ]
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "问",
+       "text": "Do you have a pet?"
+      },
+      {
+       "title": "有",
+       "text": "Yes, I do. I have a cat."
+      },
+      {
+       "title": "没有",
+       "text": "No, I don't."
+      }
+     ]
+    }
+   }
   },
   {
    "lessonId": "u3-b",
@@ -234,11 +295,30 @@
    "script": {
     "what": "说喜欢或拥有的动物：I like ___. / I have a ___.",
     "why": "like 表示「喜欢」，have 表示「有」，说话先想清是喜欢还是拥有。",
-    "demo": "保留文字讲解，加词图标点读。"
+    "demo": "看一只动物，先问 What's this?，再说 It's a ___.，最后说喜欢或拥有：I like ___. / I have a ___."
    },
    "keep": {
     "addOn": "word_icon_tap_to_hear",
     "template": "无（点读）"
+   },
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "问",
+       "text": "What's this?"
+      },
+      {
+       "title": "答",
+       "text": "It's a ___."
+      },
+      {
+       "title": "说喜欢",
+       "text": "I like ___. / I have a ___."
+      }
+     ]
+    }
    }
   },
   {
@@ -278,15 +358,15 @@
    "script": {
     "what": "先说花园的情况 The school gardens need help.；问怎么帮忙用 How can we help?，回答 We can water the flowers.；说植物需要 Plants need air, water and sun.；在学校还可以 We can plant new trees.（新的树）。",
     "why": "can 后面直接接动作；need 后面接要的东西。",
-    "demo": "点 air、water、sun 三样，看植物长高，句子联动成 Plants need ___."
+    "demo": "依次看 air、water、sun 三样，植物一点点长高，句子联动成 Plants need ___."
    },
    "demo": {
     "template": "step_through",
     "data": {
      "steps": [
       {
-       "title": "点一点",
-       "text": "点 air、water、sun，看植物一点点长高。"
+       "title": "看一看",
+       "text": "点「下一步」，依次看 air、water、sun，植物一点点长高。"
       },
       {
        "title": "句子联动",
@@ -338,15 +418,15 @@
    "script": {
     "what": "问颜色：What colour is it?，回答 It's ___.",
     "why": "colour 是「颜色」，What colour 问「什么颜色」，答句直接用 It's 加颜色词；两种颜色混在一起用 make，如 Red and blue make purple.",
-    "demo": "调色盘点选一种颜色，物体变色，同时出问句与答句。"
+    "demo": "看物体一种一种变色，同时出问句与答句。"
    },
    "demo": {
     "template": "step_through",
     "data": {
      "steps": [
       {
-       "title": "点选",
-       "text": "调色盘点选一种颜色，物体变色，同时出问句与答句。"
+       "title": "看一看",
+       "text": "看物体一种一种变色，同时出问句与答句。"
       },
       {
        "title": "句子联动",
@@ -367,15 +447,15 @@
    "script": {
     "what": "说喜欢的颜色：What colours do you like? I like red and pink.",
     "why": "like 后面直接放颜色词，喜欢几种颜色就用 and 连起来，说的是自己的喜好，不是物体的颜色。",
-    "demo": "点选颜色，物体变色，句子出 What colours do you like? I like ___ and ___.，对比 It's ___. 的差别。"
+    "demo": "看物体一种一种变色，句子出 What colours do you like? I like ___ and ___.，对比 It's ___. 的差别。"
    },
    "demo": {
     "template": "step_through",
     "data": {
      "steps": [
       {
-       "title": "点选",
-       "text": "点选颜色，物体变色，句子出 What colours do you like? I like ___ and ___.，对比 It's ___. 的差别。"
+       "title": "看一看",
+       "text": "看物体一种一种变色，句子出 What colours do you like? I like ___ and ___.，对比 It's ___. 的差别。"
       },
       {
        "title": "句子联动",
@@ -397,15 +477,15 @@
    "script": {
     "what": "问颜色、答颜色、说喜欢：What colour is it? It's ___. I like ___.",
     "why": "先问再答再说喜欢：被问颜色用 It's ___.，说自己喜欢用 I like ___.",
-    "demo": "点选颜色，句子联动成 What colour is it? It's ___. I like ___."
+    "demo": "看物体一种一种变色，句子联动成 What colour is it? It's ___. I like ___."
    },
    "demo": {
     "template": "step_through",
     "data": {
      "steps": [
       {
-       "title": "点选",
-       "text": "点选颜色，句子联动成 What colour is it? It's ___. I like ___."
+       "title": "看一看",
+       "text": "看物体一种一种变色，句子联动成 What colour is it? It's ___. I like ___."
       },
       {
        "title": "句子联动",

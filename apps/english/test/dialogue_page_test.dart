@@ -56,7 +56,29 @@ void main() {
     expect(finished, 1);
     expect(find.byKey(const Key('dlp-done')), findsOneWidget);
     // 统一结算页（EN-T-400）：下一步、回到课
-    expect(find.text('下一步'), findsOneWidget);
+    expect(find.text('再来一组'), findsOneWidget);
     expect(find.text('回到课'), findsOneWidget);
+  });
+
+  testWidgets('答错后可改选重试，有提示，且不再加分', (tester) async {
+    final qs = _bank().take(1).toList();
+    int? finished;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: DialoguePage(questions: qs, onFinished: (s, t) => finished = s),
+        ),
+      ),
+    );
+    final wrong = (qs[0].answerIndex + 1) % qs[0].options.length;
+    await tester.tap(find.byKey(Key('dl-option-$wrong')));
+    await tester.pump();
+    expect(find.textContaining('可以改选别的答案再试一次'), findsOneWidget);
+    await tester.tap(find.byKey(Key('dl-option-${qs[0].answerIndex}')));
+    await tester.pump();
+    expect(find.text('答对了！'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('dlp-next')));
+    await tester.pump();
+    expect(finished, 0);
   });
 }

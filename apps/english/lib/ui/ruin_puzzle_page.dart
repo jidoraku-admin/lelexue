@@ -78,15 +78,18 @@ class _RuinPuzzlePageState extends State<RuinPuzzlePage> {
 
   void _afterSubmit(SortResult result) {
     final r = _round!;
-    final clean = r.wrongInItem == 0;
+    // EN-T-505：错一次再按提示拼对仍算对（原来错一次整段就 0 分，一课只有一段时整局 0 星）。
+    final clean = r.wrongInItem <= 1;
     final ok = r.noteResult(result.completed);
     if (ok && clean) _firstTry++;
     setState(() {
       _message = ok
           ? '修好了！听听整段。'
           : r.justSimplified
-          ? '换个简单点的：第一块已经帮你摆到最上面。'
-          : '还没拼对，对的碎片已经锁住。再试一次，不扣分。';
+          ? '换个简单点的：第一块已经帮你摆到最上面（可以再拖动）。'
+          : r.lockedPositions.isEmpty
+          ? '还没拼对，没有碎片在对的位置。再试一次，不扣分。'
+          : '还没拼对，第 ${r.lockedPositions.join('、')} 块位置对了，已经锁住。再试一次，不扣分。';
     });
     if (ok) _readAll(r.current);
   }

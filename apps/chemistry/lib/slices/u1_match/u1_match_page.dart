@@ -22,7 +22,7 @@ class U1MatchPage extends StatefulWidget {
     super.key,
     required this.scoring,
     required this.unit,
-    this.title = 'U1 仪器配对 仪器与用途',
+    this.title = '仪器配对：仪器与用途',
   });
 
   final ChemistryScoring scoring;
@@ -176,7 +176,7 @@ class _U1MatchPageState extends State<U1MatchPage> {
         : null;
     final lastCorrect = judgement?.correct ?? false;
 
-    return SingleChildScrollView(
+    final scroll = SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -235,14 +235,23 @@ class _U1MatchPageState extends State<U1MatchPage> {
             ],
             const SizedBox(height: 12),
           ],
-          if (_roundDone)
-            LxButton.primary(
-              key: const Key('next-round'),
-              onPressed: _nextRound,
-              label: _roundIndex + 1 >= _rounds.length ? '查看结果' : '下一轮',
-            ),
         ],
       ),
+    );
+    // 「下一轮」固定在底部，不必滚到反馈下面才找得到。
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(child: scroll),
+        if (_roundDone) ...[
+          const SizedBox(height: 8),
+          LxButton.primary(
+            key: const Key('next-round'),
+            onPressed: _nextRound,
+            label: _roundIndex + 1 >= _rounds.length ? '查看结果' : '下一轮',
+          ),
+        ],
+      ],
     );
   }
 
@@ -326,8 +335,8 @@ class U1MatchLoader extends StatelessWidget {
         if (snapshot.hasError) {
           return LessonScaffold(
             subject: 'chemistry',
-            title: 'U1 仪器配对',
-            report: ChemReportButton(targetId: 'U1 仪器配对'),
+            title: '仪器配对',
+            report: ChemReportButton(targetId: '仪器配对'),
             onClose: () => Navigator.of(context).maybePop(),
             body: const Center(
               child: Text(
@@ -340,8 +349,8 @@ class U1MatchLoader extends StatelessWidget {
         if (!snapshot.hasData) {
           return LessonScaffold(
             subject: 'chemistry',
-            title: 'U1 仪器配对',
-            report: ChemReportButton(targetId: 'U1 仪器配对'),
+            title: '仪器配对',
+            report: ChemReportButton(targetId: '仪器配对'),
             onClose: () => Navigator.of(context).maybePop(),
             body: const Padding(
               padding: EdgeInsets.all(16),

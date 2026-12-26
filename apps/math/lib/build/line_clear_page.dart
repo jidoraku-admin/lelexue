@@ -19,12 +19,27 @@ class LineClearItem {
     required this.capacities,
     required this.pieces,
     required this.knowledgePointId,
+    this.pre = const [],
   });
   final String id;
   final String prompt;
   final List<int> capacities;
   final List<int> pieces;
   final String knowledgePointId;
+
+  /// 每行开局已摆好的份数（「差几格」的花样关）；空表示都是空行。
+  final List<int> pre;
+
+  int preAt(int r) => r < pre.length ? pre[r] : 0;
+}
+
+/// 结算页「学到了」：题目 + 由本题数据推出的凑满说明（不另写讲解）。
+String lineClearLearnedHint(LineClearItem item) {
+  final rows = item.capacities.length;
+  final caps = item.capacities.join('、');
+  final pieces = item.pieces.join('、');
+  return '${item.prompt}。这一关有 $rows 行，每行要凑满 $caps 格；'
+      '手里的块是 $pieces，把块放进行里正好凑满，这一行就消掉了。';
 }
 
 /// 解析消行题目；块的份数必须恰好能凑满所有行（出题自检），否则抛 [FormatException]。
@@ -62,7 +77,24 @@ List<LineClearItem> parseLineClearItems(String source) {
 
     final caps = ints('rows');
     final pieces = ints('pieces');
-    if (!LineClearBoard.solvable(caps, pieces)) {
+    final preRaw = e['pre'];
+    final pre = <int>[];
+    if (preRaw != null) {
+      if (preRaw is! List ||
+          preRaw.length != caps.length ||
+          preRaw.any((x) => x is! int || x < 0)) {
+        throw FormatException('$id：pre 须是与 rows 等长的非负整数数组');
+      }
+      pre.addAll(preRaw.cast<int>());
+    }
+    final left = [
+      for (var i = 0; i < caps.length; i++)
+        caps[i] - (i < pre.length ? pre[i] : 0),
+    ];
+    if (left.any((x) => x <= 0)) {
+      throw FormatException('$id：pre 不能把一行摆满');
+    }
+    if (!LineClearBoard.solvable(left, pieces)) {
       throw FormatException('$id：块凑不满各行');
     }
     items.add(
@@ -72,10 +104,18 @@ List<LineClearItem> parseLineClearItems(String source) {
         capacities: caps,
         pieces: pieces,
         knowledgePointId: kp,
+        pre: pre,
       ),
     );
   }
   return items;
+}
+
+class _Snap {
+  _Snap(this.rows, this.hand, this.placed);
+  final List<(int, List<int>)> rows;
+  final List<int> hand;
+  final List<List<int>> placed;
 }
 
 class LineClearPage extends StatefulWidget {
@@ -117,15 +157,80 @@ class LineClearEffects {
 }
 
 class _LineClearPageState extends State<LineClearPage> {
-  late final LineClearBoard _board = LineClearBoard(
-    rows: [for (final c in widget.item.capacities) ClearRow(capacity: c)],
-  );
-  late final List<int> _hand = List.of(widget.item.pieces);
+  late LineClearBoard _board = _newBoard();
+  late List<int> _hand = List.of(widget.item.pieces);
   int? _selected; // 手上第几块
-  late final List<List<int>> _placed = [
-    for (final _ in widget.item.capacities) <int>[],
-  ]; // 每行已放的块，消行时拼出「为什么能消」
+  late List<List<int>> _placed = _newPlaced(); // 每行已放的块，消行时拼出「为什么能消」
+
+  LineClearBoard _newBoard() => LineClearBoard(
+    rows: [
+      for (var i = 0; i < widget.item.capacities.length; i++)
+        ClearRow(
+          capacity: widget.item.capacities[i],
+          filled: widget.item.preAt(i) > 0 ? [widget.item.preAt(i)] : const [],
+        ),
+    ],
+  );
+  List<List<int>> _newPlaced() => [
+    for (var i = 0; i < widget.item.capacities.length; i++)
+      widget.item.preAt(i) > 0 ? <int>[widget.item.preAt(i)] : <int>[],
+  ];
+
+  static const _stuckMsg = '这样摆，剩下的块凑不满剩下的行了。点「撤一步」或「重摆这关」再试，不扣星。';
+
+  // 每放一块前存一份快照，「撤一步」回到上一份；撤销和重摆都不扣星、不算答错。
+  final List<_Snap> _history = [];
+
+  void _save() => _history.add(
+    _Snap(
+      [for (final r in _board.rows) (r.capacity, List.of(r.filled))],
+      List.of(_hand),
+      [for (final p in _placed) List.of(p)],
+    ),
+  );
+
+  void _undo() {
+    if (_history.isEmpty) return;
+    final h = _history.removeLast();
+    setState(() {
+      _board = LineClearBoard(
+        rows: [for (final (c, f) in h.rows) ClearRow(capacity: c, filled: f)],
+      );
+      _hand = h.hand;
+      _placed = h.placed;
+      _cleared = _board.rows.length < widget.item.capacities.length
+          ? widget.item.capacities.length - _board.rows.length
+          : 0;
+      _combo = 0;
+      _gap = 9;
+      _selected = null;
+      _ghosts.clear();
+      _msg = '撤回一步了。';
+    });
+  }
+
+  /// 重摆这关：棋盘和手上的块回到本关开头；不扣分、不算答错。
+  void _reset() => setState(() {
+    _history.clear();
+    _board = _newBoard();
+    _hand = List.of(widget.item.pieces);
+    _placed = _newPlaced();
+    _selected = null;
+    _cleared = 0;
+    _combo = 0;
+    _gap = 9;
+    _ghosts.clear();
+    _msg = '重摆好了，先点一块，再点要放的那一行。';
+  });
+
+  /// 剩下的块已经凑不满剩下的行（摆进死局）。
+  bool get _stuck =>
+      !_board.isDone &&
+      !LineClearBoard.solvable([for (final r in _board.rows) r.left], _hand);
   String _msg = '先点一块，再点要放的那一行。';
+  int _cleared = 0; // 本关已消掉的行数
+  int _combo = 0; // 连消：两次消行之间最多隔一步放块
+  int _gap = 9; // 距上一次消行放了几块
   // 刚消掉的行：淡出约 0.4 秒并带小星星，结束后移除（减少动画时不显示）。
   final List<(int, int)> _ghosts = []; // (编号, 消掉那行的格数)
   int _ghostSeq = 0;
@@ -144,7 +249,12 @@ class _LineClearPageState extends State<LineClearPage> {
     }
     final size = _hand[s];
     final cap = _board.rows[r].capacity;
+    _save();
     final res = _board.place(r, size);
+    if (res.outcome == PlaceOutcome.overflow ||
+        res.outcome == PlaceOutcome.invalid) {
+      _history.removeLast(); // 没放成，不留快照
+    }
     setState(() {
       switch (res.outcome) {
         case PlaceOutcome.overflow:
@@ -154,12 +264,23 @@ class _LineClearPageState extends State<LineClearPage> {
           _hand.removeAt(s);
           _selected = null;
           _placed[r].add(size);
+          _gap++;
+          if (_gap > 1) _combo = 0;
           _msg = '放好了。';
+          if (_stuck) _msg = _stuckMsg;
         case PlaceOutcome.cleared:
           _hand.removeAt(s);
           _selected = null;
-          _msg = '凑满啦！${[..._placed[r], size].join('+')}=$cap，这一行消掉！';
+          _cleared++;
+          _combo = _gap <= 1 && _combo > 0 ? _combo + 1 : 1;
+          _gap = 0;
+          final parts = [..._placed[r], size]..sort();
+          _msg = '凑满啦！${parts.join('+')}=$cap，这一行消掉！';
+          if (_combo >= 2 && !_board.isDone) {
+            _msg = '$_msg 连消 $_combo 行，真棒！';
+          }
           _placed.removeAt(r); // 棋盘消行后行下标整体前移
+          if (_stuck) _msg = _stuckMsg;
           if (LineClearEffects.enabled.value) {
             if (!(MediaQuery.maybeOf(context)?.disableAnimations ?? false)) {
               _ghosts.add((_ghostSeq++, cap));
@@ -269,7 +390,29 @@ class _LineClearPageState extends State<LineClearPage> {
                 ),
             ],
           ),
+        if (_cleared > 0)
+          Text(
+            _combo >= 2 ? '已消 $_cleared 行 · 连消 ×$_combo' : '已消 $_cleared 行',
+            key: const Key('lc-combo'),
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
         Text(_msg, key: const Key('lc-msg')),
+        if (!_board.isDone)
+          Wrap(
+            spacing: 8,
+            children: [
+              TextButton(
+                key: const Key('lc-undo'),
+                onPressed: _history.isEmpty ? null : _undo,
+                child: const Text('撤一步'),
+              ),
+              TextButton(
+                key: const Key('lc-reset'),
+                onPressed: _reset,
+                child: const Text('重摆这关'),
+              ),
+            ],
+          ),
       ],
     );
   }
@@ -307,7 +450,10 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
         tracker: _tracker,
         learned: mathLearnedItems([
           for (var i = 0; i < widget.items.length; i++)
-            (title: '消行第 ${i + 1} 关', hint: widget.items[i].prompt),
+            (
+              title: '消行第 ${i + 1} 关',
+              hint: lineClearLearnedHint(widget.items[i]),
+            ),
         ]),
         firstTryCorrect: _roundCorrect,
         total: _roundTotal,
@@ -321,41 +467,55 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
       );
     }
     final item = widget.items[_index];
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        children: [
-          Text(
+    // MA-112：「下一关」固定在底部（占位不变），出现时页面不位移。
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: Text(
             '第 ${_index + 1} / ${widget.items.length} 关',
             key: const Key('lc-progress'),
           ),
-          if (_solved)
-            ElevatedButton(
-              key: const Key('lc-next'),
-              onPressed: () => setState(() {
-                _index++;
-                _missed = false;
-                _solved = false;
-              }),
-              child: Text(_index + 1 >= widget.items.length ? '完成' : '下一关'),
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+            child: LineClearPage(
+              key: ValueKey(item.id),
+              item: item,
+              onMiss: () => _missed = true,
+              onDone: () {
+                if (_solved) return;
+                _solved = true;
+                _roundTotal++;
+                if (!_missed) _roundCorrect++;
+                _tracker.record(item.knowledgePointId, !_missed);
+                final drafts = _tracker.takeNewDrafts();
+                if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
+                setState(() {});
+              },
             ),
-          LineClearPage(
-            key: ValueKey(item.id),
-            item: item,
-            onMiss: () => _missed = true,
-            onDone: () {
-              if (_solved) return;
-              _solved = true;
-              _roundTotal++;
-              if (!_missed) _roundCorrect++;
-              _tracker.record(item.knowledgePointId, !_missed);
-              final drafts = _tracker.takeNewDrafts();
-              if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
-              setState(() {});
-            },
           ),
-        ],
-      ),
+        ),
+        SizedBox(
+          height: 64,
+          child: _solved
+              ? Center(
+                  child: ElevatedButton(
+                    key: const Key('lc-next'),
+                    onPressed: () => setState(() {
+                      _index++;
+                      _missed = false;
+                      _solved = false;
+                    }),
+                    child: Text(
+                      _index + 1 >= widget.items.length ? '完成' : '下一关',
+                    ),
+                  ),
+                )
+              : null,
+        ),
+      ],
     );
   }
 }

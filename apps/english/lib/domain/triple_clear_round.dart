@@ -39,6 +39,7 @@ class TripleClearRound {
     this.trayCapacity = 6,
     int pileCount = 3,
     int seed = 0,
+    this.keepOrder = false,
   }) {
     if (groups <= 0 || pileCount <= 0 || trayCapacity < 3) {
       throw ArgumentError('参数不合法');
@@ -46,8 +47,11 @@ class TripleClearRound {
     if (pairs.length < groups) {
       throw ArgumentError('词不足 $groups 组');
     }
+    // 给了课号时 pairs 已按「本课在前」排好：取前 groups 组；没排过的整体打乱后取。
     final rng = Random(seed);
-    final use = ([...pairs]..shuffle(rng)).take(groups).toList();
+    final use = (keepOrder ? [...pairs] : ([...pairs]..shuffle(rng)))
+        .take(groups)
+        .toList();
     final all = <TripleCard>[];
     for (final p in use) {
       final audio = p.audioId.isEmpty ? p.en : p.audioId;
@@ -63,17 +67,128 @@ class TripleClearRound {
         );
       }
     }
-    all.shuffle(rng);
-    final built = List.generate(pileCount, (_) => <int>[]);
-    for (var i = 0; i < all.length; i++) {
-      built[i % pileCount].add(i);
+    // 换牌序直到这一局「有一条不走弯路的玩法」（EN-T-485：不出死局，也让满星拿得到）：
+    // 先找走弯路为 0 的牌序，找不到就退而求其次找能通关的，最多试 60 次。
+    var built = <List<int>>[];
+    var best = <List<int>>[];
+    var bestLevel = -1;
+    for (var attempt = 0; attempt < 60 && bestLevel < 2; attempt++) {
+      all.shuffle(rng);
+      built = List.generate(pileCount, (_) => <int>[]);
+      for (var i = 0; i < all.length; i++) {
+        built[i % pileCount].add(i);
+      }
+      final level = _find(all, built, const [], 0, trayCapacity, true) != null
+          ? 2
+          : (_find(all, built, const [], 0, trayCapacity, false) != null
+                ? 1
+                : 0);
+      if (level > bestLevel) {
+        bestLevel = level;
+        best = [for (final p in built) [...p]];
+      }
     }
+    built = best;
+    solvableDeal = bestLevel >= 1;
+    perfectDeal = bestLevel >= 2;
     piles = built;
     cards = List.unmodifiable(all);
     _home = {
       for (var p = 0; p < pileCount; p++)
         for (final i in built[p]) i: p,
     };
+  }
+
+  /// 这一局的牌序确认能通关（搜索验证过；60 次都没找到时为 false）。
+  late final bool solvableDeal;
+
+  /// 这一局存在一条没有放回、没有放着同组牌不取、托盘里不超过两组散牌的玩法（满星拿得到）。
+  late final bool perfectDeal;
+
+  /// [pairs] 已经按「本课在前」排好，不要再打乱。
+  final bool keepOrder;
+
+  /// 在当前局面下找下一步：返回 (牌下标, 是不是「放回」)。[strict] 时只走不弯路的步子。找不到返回 null。
+  /// 纯搜索，不改牌局；用于出牌序时验证，也用于卡住时给提示。
+  static (int, bool)? _find(
+    List<TripleCard> cards,
+    List<List<int>> piles,
+    List<int> tray,
+    int cleared,
+    int capacity,
+    bool strict, [
+    Map<int, int>? homeOf,
+  ]) {
+    // 放回的牌回到原来那一堆；开局时托盘是空的，原堆就是现在所在的堆。
+    final home = homeOf ??
+        <int, int>{
+          for (var p = 0; p < piles.length; p++)
+            for (final i in piles[p]) i: p,
+        };
+    final seen = <String>{};
+    (int, bool)? first;
+    bool go(List<List<int>> ps, List<int> tr, int clr, bool top) {
+      if (clr == cards.length) return true;
+      final key =
+          '${ps.map((p) => p.join(',')).join('|')}#${([...tr]..sort()).join(',')}';
+      if (!seen.add(key)) return false;
+      final pickable = [
+        for (var p = 0; p < ps.length; p++)
+          if (ps[p].isNotEmpty) p,
+      ];
+      final matching = [
+        for (final p in pickable)
+          if (tr.any((t) =>
+              cards[t].pairId == cards[ps[p].last].pairId &&
+              cards[t].kind != cards[ps[p].last].kind))
+            p,
+      ];
+      for (final p in (strict && matching.isNotEmpty ? matching : pickable)) {
+        if (tr.length >= capacity) break;
+        final c = ps[p].last;
+        final nt = [...tr, c];
+        final same = nt.where((t) => cards[t].pairId == cards[c].pairId);
+        final nps = [for (final x in ps) [...x]]..[p].removeLast();
+        if (same.length == 3) {
+          final rest = nt.where((t) => cards[t].pairId != cards[c].pairId);
+          if (go(nps, rest.toList(), clr + 3, false)) {
+            if (top) first = (c, false);
+            return true;
+          }
+        } else {
+          if (strict && nt.map((t) => cards[t].pairId).toSet().length >= 3) {
+            continue;
+          }
+          if (go(nps, nt, clr, false)) {
+            if (top) first = (c, false);
+            return true;
+          }
+        }
+      }
+      // 放回只在托盘满时才有意义；严格模式不放回。
+      if (!strict && tr.length >= capacity) {
+        for (final t in tr) {
+          final h = home[t];
+          if (h == null) continue;
+          final nps = [for (final x in ps) [...x]]..[h].add(t);
+          if (go(nps, tr.where((x) => x != t).toList(), clr, false)) {
+            if (top) first = (t, true);
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    return go(piles, tray, cleared, true) ? (first ?? (-1, false)) : null;
+  }
+
+  /// 卡住时的建议：先找不走弯路的取牌，没有再找放回。返回 (牌下标, 是不是「放回」)；已经通关返回 null。
+  (int, bool)? get suggestion {
+    if (isFinished) return null;
+    final s = _find(cards, piles, tray, cleared.length, trayCapacity, true, _home) ??
+        _find(cards, piles, tray, cleared.length, trayCapacity, false, _home);
+    return (s == null || s.$1 < 0) ? null : s;
   }
 
   static const int defaultGroups = 3;
@@ -92,6 +207,15 @@ class TripleClearRound {
   final EnglishKitScorer scorer = EnglishKitScorer();
 
   int putBacks = 0;
+
+  /// 本可以取同组牌却去取了别的牌（EN-T-485：乱点要扣分；手上没有同组牌可取的取牌不算）。
+  int avoidablePicks = 0;
+
+  /// 一次就对的组数不看这个，只看「走弯路」的次数：放回 + 本可凑组却取了别的牌。
+  int get misses => putBacks + avoidablePicks + overloadPicks;
+
+  /// 托盘里同时摊着三组以上散牌的取牌次数（EN-T-485：一次只摆一两组；没有同组牌可取、必须换牌时也算，所以出牌序时保证有不弯路的走法）。
+  int overloadPicks = 0;
 
   int get totalGroups => cards.length ~/ 3;
   int get clearedGroups => cleared.length ~/ 3;
@@ -122,10 +246,17 @@ class TripleClearRound {
     final pile = piles.indexWhere((p) => p.isNotEmpty && p.last == i);
     if (pile < 0) return TripleMove.ignored;
     if (tray.length >= trayCapacity) return TripleMove.full;
+    if (hint != null) {
+      final ok = tray.any((t) => cards[t].pairId == cards[i].pairId);
+      if (!ok) avoidablePicks++;
+    }
     piles[pile].removeLast();
     tray.add(i);
     final id = cards[i].pairId;
     final same = tray.where((t) => cards[t].pairId == id).toList();
+    if (same.length < 3 && tray.map((t) => cards[t].pairId).toSet().length >= 3) {
+      overloadPicks++;
+    }
     final kinds = same.map((t) => cards[t].kind).toSet();
     if (same.length == 3 && kinds.length == 3) {
       for (final t in same) {
@@ -147,3 +278,7 @@ class TripleClearRound {
     return TripleMove.putBack;
   }
 }
+
+/// 结算用的「一次就对」组数（EN-T-505）：走弯路越多星越少，但全清了至少 1 星（不再「全做完却 0 星」）。
+int tripleClearFirstTry({required int total, required int misses}) =>
+    (total - misses).clamp((total * 0.3).ceil(), total);

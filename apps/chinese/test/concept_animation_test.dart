@@ -138,6 +138,11 @@ void main() {
         await tester.pumpAndSettle();
       }
       final b = find.byKey(ValueKey('anim-${a.step}'));
+      // CH-181：课内只有按本课字生成的配对动画；其余步骤的动画例子是别课的字，课内隐藏。
+      if (a.step != 'match' && a.step != 'reading') {
+        expect(b, findsNothing, reason: a.step);
+        continue;
+      }
       expect(b, findsOneWidget, reason: a.step);
       await tester.tap(b);
       await tester.pump();
@@ -147,6 +152,69 @@ void main() {
         find.byKey(const ValueKey('lesson-close')),
       ); // CH-72：v2 外框顶栏为 ✕
       await tester.pumpAndSettle();
+    }
+  });
+
+  test('CH-181：配对动画换成本课的字，不够两个字则没有', () {
+    final a = matchAnimationForLesson(conceptAnimations, const [
+      (id: 'x1', char: '花', pinyin: 'huā'),
+      (id: 'x2', char: '草', pinyin: 'cǎo'),
+    ])!;
+    final all = [for (final s in a.shots) '${s.scene}${s.overlay}${s.caption}']
+        .join();
+    expect(all, contains('花'));
+    expect(all, contains('草'));
+    expect(all, isNot(contains('坡')));
+    expect(all, isNot(contains('球')));
+    expect(all, isNot(contains('湿')));
+    expect(matchAnimationForLesson(conceptAnimations, const []), isNull);
+  });
+
+  test('CH-191：每一镜都只讲本课的字，不留第 1 课「坡」的痕迹，入场不出现「某字上」的病句', () {
+    for (final pair in const [
+      ('轰', 'hōng', '湿', 'shī'),
+      ('假', 'jià', '臂', 'bì'),
+    ]) {
+      final a = matchAnimationForLesson(conceptAnimations, [
+        (id: 'a', char: pair.$1, pinyin: pair.$2),
+        (id: 'b', char: pair.$3, pinyin: pair.$4),
+      ])!;
+      final shots = [
+        for (final s in a.shots) '${s.scene}${s.overlay}${s.caption}',
+      ];
+      final all = shots.join();
+      expect(all, isNot(contains('坡')));
+      expect(all, isNot(contains('pō')));
+      expect(all, isNot(contains('${pair.$1}上')));
+      expect(shots.first, contains(pair.$1));
+      expect(shots[1], contains(pair.$1));
+    }
+  });
+
+  testWidgets('CH-193：配对动画每一镜的字牌都是本课的字，不再是占位的「字」', (tester) async {
+    final a = matchAnimationForLesson(conceptAnimations, const [
+      (id: 'a', char: '湿', pinyin: 'shī'),
+      (id: 'b', char: '笛', pinyin: 'dí'),
+    ])!;
+    await tester.pumpWidget(
+      MaterialApp(home: ConceptAnimationPage(animation: a, reduceMotion: true)),
+    );
+    await tester.pump();
+    for (var i = 0; i < a.shots.length; i++) {
+      await tester.tap(find.byKey(ValueKey('anim-jump-${a.shots[i].name}')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      final art = find.byKey(ValueKey('anim-art-${a.shots[i].name}'));
+      expect(
+        find.descendant(of: art, matching: find.text('湿')),
+        findsOneWidget,
+        reason: a.shots[i].name,
+      );
+      expect(
+        find.descendant(of: art, matching: find.text('字')),
+        findsNothing,
+        reason: a.shots[i].name,
+      );
     }
   });
 }

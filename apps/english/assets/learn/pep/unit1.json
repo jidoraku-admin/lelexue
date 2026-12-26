@@ -7,7 +7,7 @@
   "lessons": [
     {
       "lessonId": "u1-a",
-      "goal": "学完你能用 Hello、Hi 打招呼，并说出自己的名字。",
+      "goal": "学完你能用 Hello、Hi 打招呼，说出自己的名字，说出 ear、eye、mouth、hand、arm，并听指令做动作。",
       "screens": [
         {
           "type": "scene",
@@ -22,6 +22,28 @@
           "text": "想知道对方的名字，就问 What's your name? 回答时说 I'm ___. 把自己的名字放进空里。"
         },
         {
+          "type": "pattern",
+          "text": "ear 是耳朵，eye 是眼睛，mouth 是嘴巴，hand 是手，arm 是手臂。听用 ear，看用 eye，说话用 mouth；动作游戏里常常要用到 hand 和 arm。",
+          "words": [
+            "ear",
+            "eye",
+            "mouth",
+            "hand",
+            "arm"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "听指令做动作，每条指令配一个要说的词：Wave your hand.（挥挥手）——Hello!；Look into my eyes.（看着我的眼睛）——Hi!；Point to your ear.（指耳朵）——Listen!（听！）；Point to your mouth.（指嘴巴）——Smile!（笑一笑！）；Wave your arm.（挥挥手臂）——Bye!。"
+        },
+        {
+          "type": "pattern",
+          "text": "认识新朋友，心里很高兴，就说 Nice to meet you.（nice 是“好、令人愉快”）对方也回答 Nice to meet you too.（我也很高兴认识你。）",
+          "words": [
+            "nice"
+          ]
+        },
+        {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
@@ -34,13 +56,28 @@
             "answer": 0,
             "replayScreen": 2
           }
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "我们用哪个部位来“听”声音？",
+            "options": [
+              "ear",
+              "mouth",
+              "hand"
+            ],
+            "answer": 0,
+            "replayScreen": 3
+          }
         }
       ],
       "keyPoints": [
-        "Hello 和 Hi 都是打招呼。",
-        "Bye 是再见。",
+        "Hello 和 Hi 打招呼，Bye 是再见。",
         "问名字用 What's your name?",
-        "回答名字说 I'm ___."
+        "回答名字说 I'm ___.",
+        "认识新朋友说 Nice to meet you.",
+        "ear、eye、mouth、hand、arm。"
       ]
     },
     {
@@ -53,11 +90,21 @@
         },
         {
           "type": "pattern",
-          "text": "介绍自己时可以连着说：Hi, I'm ___. 对方也这样回应，两个人就认识了。"
+          "text": "介绍自己时可以连着说：Hi, I'm ___. 也可以说 My name is ___.（我的名字是……）。对方也这样回应，两个人就认识了。"
         },
         {
           "type": "pattern",
           "text": "认识新朋友很高兴，就说 Nice to meet you. 对方回答 Nice to meet you too. 意思是“我也很高兴认识你”。"
+        },
+        {
+          "type": "pattern",
+          "text": "好朋友之间常常说：I say Hello.（我说你好。）say 是“说”，good 是“好的”，a good friend 是好朋友，friend 是朋友。can 是“能、可以”：We can share.（我们可以分享。）",
+          "words": [
+            "say",
+            "good",
+            "friend",
+            "can"
+          ]
         },
         {
           "type": "check",
@@ -75,14 +122,15 @@
         }
       ],
       "keyPoints": [
-        "介绍自己：Hi, I'm ___.",
+        "自我介绍：I'm / My name is ___.",
         "认识新朋友说 Nice to meet you.",
-        "回答说 Nice to meet you too."
+        "回答说 Nice to meet you too.",
+        "say 说，good 好，friend 朋友，can 可以。"
       ]
     },
     {
       "lessonId": "u1-c",
-      "goal": "学完你能说出 smile、listen、help、share 这四个词。",
+      "goal": "学完你能说出 smile、listen、help、share 这四个词，做一张交友思维导图，并完成 Self-check 自我检查。",
       "screens": [
         {
           "type": "scene",
@@ -90,16 +138,10 @@
         },
         {
           "type": "vocab",
-          "text": "I smile 是我微笑，I listen 是我认真听。好朋友笑脸迎人，也愿意听别人说话。",
+          "text": "I smile 是我微笑，I listen 是我认真听，I help 是我帮忙，I share 是我分享。好朋友笑脸迎人、愿意听别人说话，有人需要就帮一把，有好东西就一起用。",
           "words": [
             "smile",
-            "listen"
-          ]
-        },
-        {
-          "type": "vocab",
-          "text": "I help 是我帮忙，I share 是我分享。有人需要就帮一把，有好东西就一起用。",
-          "words": [
+            "listen",
             "help",
             "share"
           ]
@@ -120,6 +162,14 @@
           ]
         },
         {
+          "type": "pattern",
+          "text": "思维导图：中间写 Make friends，旁边写 say Hi、say Bye、smile、listen、help、share。"
+        },
+        {
+          "type": "pattern",
+          "text": "Self-check 自我检查，问问自己：我会打招呼吗？我会说自己的名字吗？我知道好朋友要做哪些事吗？然后对着四条 I can…，选一个小怪物表情评一评：还要帮忙 / 基本会了 / 我会了。"
+        },
+        {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
@@ -130,7 +180,21 @@
               "smile"
             ],
             "answer": 0,
-            "replayScreen": 2
+            "replayScreen": 1
+          }
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "交友思维导图中间写什么？",
+            "options": [
+              "Make friends",
+              "arm",
+              "bye"
+            ],
+            "answer": 0,
+            "replayScreen": 4
           }
         }
       ],
@@ -138,106 +202,7 @@
         "smile 微笑，listen 听。",
         "help 帮忙，share 分享。",
         "好朋友会微笑、听、帮忙、分享。",
-        "Am I a good friend? Yes, I am."
-      ]
-    },
-    {
-      "lessonId": "u1-d",
-      "goal": "学完你能说出 ear、eye、mouth、hand、arm，并听指令做动作。",
-      "screens": [
-        {
-          "type": "scene",
-          "text": "Mike在课间和新朋友玩游戏：一个人发指令，另一个人听了就做动作。"
-        },
-        {
-          "type": "pattern",
-          "text": "ear 是耳朵，eye 是眼睛，mouth 是嘴巴。听用 ear，看用 eye，说话用 mouth。"
-        },
-        {
-          "type": "pattern",
-          "text": "hand 是手，arm 是手臂。动作游戏里常常要用到它们。"
-        },
-        {
-          "type": "pattern",
-          "text": "听指令做动作，每条指令配一个要说的词：Wave your hand.（挥挥手）——Hello!；Look into my eyes.（看着我的眼睛）——Hi!；Point to your ear.（指耳朵）——Listen!（听！）；Point to your mouth.（指嘴巴）——Smile!（笑一笑！）；Wave your arm.（挥挥手臂）——Bye!。"
-        },
-        {
-          "type": "check",
-          "text": "小检查：选一选。",
-          "check": {
-            "prompt": "我们用哪个部位来“听”声音？",
-            "options": [
-              "ear",
-              "mouth",
-              "hand"
-            ],
-            "answer": 0,
-            "replayScreen": 1
-          }
-        },
-        {
-          "type": "check",
-          "text": "小检查：选一选。",
-          "check": {
-            "prompt": "听到 Wave your hand. 应该做什么？",
-            "options": [
-              "挥挥手",
-              "眨眨眼",
-              "张张嘴"
-            ],
-            "answer": 0,
-            "replayScreen": 3
-          }
-        }
-      ],
-      "keyPoints": [
-        "ear 耳朵，eye 眼睛，mouth 嘴。",
-        "hand 手，arm 手臂。",
-        "Wave your hand. 是挥挥手。",
-        "Point to your ear. 指耳朵。",
-        "Listen! 是“听！”，Smile! 是“笑一笑！”。"
-      ]
-    },
-    {
-      "lessonId": "u1-e",
-      "goal": "学完你能做一张交友思维导图，并完成 Self-check 自我检查。",
-      "screens": [
-        {
-          "type": "scene",
-          "text": "单元学完啦！Mike要做一张交友思维导图，把学过的东西画成一棵“朋友树”。"
-        },
-        {
-          "type": "pattern",
-          "text": "思维导图：中间写 friend，旁边画出打招呼的话 Hello、Hi，还有 smile、listen、help、share 四个好习惯。"
-        },
-        {
-          "type": "pattern",
-          "text": "画好以后，对新朋友介绍自己：Hi, I'm ___. My name is ___. Nice to meet you."
-        },
-        {
-          "type": "pattern",
-          "text": "Self-check 自我检查，问问自己：我会打招呼吗？我会说自己的名字吗？我知道好朋友要做哪些事吗？都会了就给自己画颗星。"
-        },
-        {
-          "type": "check",
-          "text": "小检查：选一选。",
-          "check": {
-            "prompt": "交友思维导图中间写哪个词？",
-            "options": [
-              "friend",
-              "arm",
-              "bye"
-            ],
-            "answer": 0,
-            "replayScreen": 1
-          }
-        }
-      ],
-      "keyPoints": [
-        "做交友思维导图，中间写 friend。",
-        "介绍自己：Hi, I'm ___.",
-        "My name is ___.",
-        "Self-check：会的就画星。"
+        "做交友思维导图，完成 Self-check。"
       ]
     }
   ]

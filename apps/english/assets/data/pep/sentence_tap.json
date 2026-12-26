@@ -2,39 +2,45 @@
  "edition": "pep",
  "authored_by": "ai",
  "validation": "passed",
- "note": "点词成句（EN-T-398）数据：句子取自同单元 cards/unit<N>.json 的例句与 unit<N>.json 的句型，zh 为中文意思；新课只改此文件。字段：units.unitN.items[].{id,en,zh}",
+ "note": "点词成句（EN-T-398）数据：句子取自同单元 cards/unit<N>.json 的例句与 unit<N>.json 的句型，zh 为中文意思；新课只改此文件。字段：units.unitN.items[].{id,en,zh} EN-T-469：每项可带 lesson（课号），课内玩法只出本课和已学过各课的句子，不够一局用前面课补。",
  "units": {
   "unit1": {
    "items": [
     {
      "id": "u1-s1",
      "en": "What's your name?",
-     "zh": "你叫什么名字？"
+     "zh": "你叫什么名字？",
+     "lesson": 1
     },
     {
      "id": "u1-s2",
      "en": "Nice to meet you.",
-     "zh": "很高兴认识你。"
+     "zh": "很高兴认识你。",
+     "lesson": 1
     },
     {
      "id": "u1-s3",
      "en": "Nice to meet you too.",
-     "zh": "我也很高兴认识你。"
+     "zh": "我也很高兴认识你。",
+     "lesson": 1
     },
     {
      "id": "u1-s4",
      "en": "We can share.",
-     "zh": "我们可以分享。"
+     "zh": "我们可以分享。",
+     "lesson": 3
     },
     {
      "id": "u1-s5",
-     "en": "How are you?",
-     "zh": "你好吗？"
+     "en": "Hello! I'm Mike Black.",
+     "zh": "你好！我是迈克·布莱克。",
+     "lesson": 1
     },
     {
      "id": "u1-s6",
-     "en": "How do you do?",
-     "zh": "你好！（初次见面的问候）"
+     "en": "Hi! My name is Wu Binbin.",
+     "zh": "嗨！我叫吴斌斌。",
+     "lesson": 1
     }
    ]
   },
@@ -43,32 +49,44 @@
     {
      "id": "u2-s1",
      "en": "This is my brother.",
-     "zh": "这是我的哥哥。"
+     "zh": "这是我的哥哥。",
+     "lesson": 2
     },
     {
      "id": "u2-s2",
      "en": "This is my sister.",
-     "zh": "这是我的姐姐。"
+     "zh": "这是我的姐姐。",
+     "lesson": 1
     },
     {
      "id": "u2-s3",
      "en": "This is my uncle.",
-     "zh": "这是我的叔叔。"
+     "zh": "这是我的叔叔。",
+     "lesson": 2
     },
     {
      "id": "u2-s4",
      "en": "Nice to meet you.",
-     "zh": "很高兴认识你。"
+     "zh": "很高兴认识你。",
+     "lesson": 1
     },
     {
      "id": "u2-s5",
      "en": "This is my grandma.",
-     "zh": "这是我的奶奶。"
+     "zh": "这是我的奶奶。",
+     "lesson": 1
     },
     {
      "id": "u2-s6",
      "en": "Is this your uncle?",
-     "zh": "这是你的叔叔吗？"
+     "zh": "这是你的叔叔吗？",
+     "lesson": 2
+    },
+    {
+     "id": "u2-s7",
+     "en": "Is that your brother?",
+     "zh": "那是你的哥哥吗？",
+     "lesson": 2
     }
    ]
   },
@@ -77,27 +95,38 @@
     {
      "id": "u3-s1",
      "en": "Do you have a pet?",
-     "zh": "你有宠物吗？"
+     "zh": "你有宠物吗？",
+     "lesson": 1
     },
     {
      "id": "u3-s2",
      "en": "I have a fish.",
-     "zh": "我有一条鱼。"
+     "zh": "我有一条鱼。",
+     "lesson": 1
     },
     {
      "id": "u3-s3",
      "en": "I like your dog.",
-     "zh": "我喜欢你的狗。"
+     "zh": "我喜欢你的狗。",
+     "lesson": 1
     },
     {
      "id": "u3-s4",
      "en": "It's a tiger.",
-     "zh": "它是一只老虎。"
+     "zh": "它是一只老虎。",
+     "lesson": 2
     },
     {
      "id": "u3-s5",
      "en": "It's an elephant.",
-     "zh": "它是一头大象。"
+     "zh": "它是一头大象。",
+     "lesson": 2
+    },
+    {
+     "id": "u3-s6",
+     "en": "Run, run, run like a dog.",
+     "zh": "像小狗一样跑，跑，跑。",
+     "lesson": 1
     }
    ]
   },
@@ -106,32 +135,38 @@
     {
      "id": "u4-s1",
      "en": "Do you like apples?",
-     "zh": "你喜欢苹果吗？"
+     "zh": "你喜欢苹果吗？",
+     "lesson": 1
     },
     {
      "id": "u4-s2",
      "en": "Do you like bananas?",
-     "zh": "你喜欢香蕉吗？"
+     "zh": "你喜欢香蕉吗？",
+     "lesson": 1
     },
     {
      "id": "u4-s3",
      "en": "I like bananas.",
-     "zh": "我喜欢香蕉。"
+     "zh": "我喜欢香蕉。",
+     "lesson": 1
     },
     {
      "id": "u4-s4",
      "en": "How can we help?",
-     "zh": "我们怎么帮忙？"
+     "zh": "我们怎么帮忙？",
+     "lesson": 2
     },
     {
      "id": "u4-s5",
      "en": "We can water the flowers.",
-     "zh": "我们可以给花浇水。"
+     "zh": "我们可以给花浇水。",
+     "lesson": 2
     },
     {
      "id": "u4-s6",
      "en": "Plants need air, water and sun.",
-     "zh": "植物需要空气、水和阳光。"
+     "zh": "植物需要空气、水和阳光。",
+     "lesson": 2
     }
    ]
   },
@@ -140,27 +175,44 @@
     {
      "id": "u5-s1",
      "en": "What colour is it?",
-     "zh": "它是什么颜色？"
+     "zh": "它是什么颜色？",
+     "lesson": 1
     },
     {
      "id": "u5-s2",
      "en": "What colours do you like?",
-     "zh": "你喜欢什么颜色？"
+     "zh": "你喜欢什么颜色？",
+     "lesson": 2
     },
     {
      "id": "u5-s3",
      "en": "I like purple.",
-     "zh": "我喜欢紫色。"
+     "zh": "我喜欢紫色。",
+     "lesson": 2
     },
     {
      "id": "u5-s4",
      "en": "I like red and pink.",
-     "zh": "我喜欢红色和粉色。"
+     "zh": "我喜欢红色和粉色。",
+     "lesson": 2
     },
     {
      "id": "u5-s5",
      "en": "Red and blue make purple.",
-     "zh": "红色和蓝色混合成紫色。"
+     "zh": "红色和蓝色混合成紫色。",
+     "lesson": 2
+    },
+    {
+     "id": "u5-s6",
+     "en": "It's yellow.",
+     "zh": "它是黄色的。",
+     "lesson": 1
+    },
+    {
+     "id": "u5-s7",
+     "en": "It's green.",
+     "zh": "它是绿色的。",
+     "lesson": 1
     }
    ]
   },
@@ -169,32 +221,38 @@
     {
      "id": "u6-s1",
      "en": "How old are you?",
-     "zh": "你几岁了？"
+     "zh": "你几岁了？",
+     "lesson": 1
     },
     {
      "id": "u6-s2",
      "en": "I'm five years old.",
-     "zh": "我五岁了。"
+     "zh": "我五岁了。",
+     "lesson": 1
     },
     {
      "id": "u6-s3",
      "en": "It's seven o'clock.",
-     "zh": "现在七点钟。"
+     "zh": "现在七点钟。",
+     "lesson": 3
     },
     {
      "id": "u6-s4",
      "en": "I have eight yuan.",
-     "zh": "我有八元钱。"
+     "zh": "我有八元钱。",
+     "lesson": 2
     },
     {
      "id": "u6-s5",
      "en": "That's ten yuan, please.",
-     "zh": "请付十元。"
+     "zh": "请付十元。",
+     "lesson": 2
     },
     {
      "id": "u6-s6",
      "en": "How many apples?",
-     "zh": "有多少个苹果？"
+     "zh": "有多少个苹果？",
+     "lesson": 2
     }
    ]
   }

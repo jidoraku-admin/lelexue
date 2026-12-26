@@ -116,7 +116,7 @@
   },
   {
    "en": "us",
-   "zh": "我们",
+   "zh": "我们（作宾语，如 help us）",
    "page": 45
   },
   {
@@ -167,7 +167,12 @@
     "need",
     "flower",
     "tree",
-    "grass"
+    "grass",
+    "garden",
+    "new",
+    "school",
+    "them",
+    "us"
    ]
   },
   {

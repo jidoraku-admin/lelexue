@@ -28,17 +28,15 @@
        "study": {
         "Hello": [
          "u1-a",
+         "u1-b",
          "u1-c",
-         "u1-d",
-         "u1-e",
          "cards",
          "explain:u1-a"
         ],
         "Hi": [
          "u1-a",
          "u1-b",
-         "u1-d",
-         "u1-e",
+         "u1-c",
          "cards",
          "explain:u1-a"
         ]
@@ -70,12 +68,11 @@
         "I'm": [
          "u1-a",
          "u1-b",
-         "u1-e",
          "cards",
          "explain:u1-a"
         ],
         "My name is": [
-         "u1-e"
+         "u1-b"
         ]
        },
        "practice": {
@@ -103,7 +100,6 @@
         "Nice to meet you": [
          "u1-a",
          "u1-b",
-         "u1-e",
          "cards",
          "explain:u1-b"
         ]
@@ -131,24 +127,24 @@
        ],
        "study": {
         "ear": [
-         "u1-d",
+         "u1-a",
          "cards"
         ],
         "eye": [
-         "u1-d",
+         "u1-a",
          "cards"
         ],
         "mouth": [
-         "u1-d",
+         "u1-a",
          "cards"
         ],
         "hand": [
-         "u1-d",
+         "u1-a",
          "cards"
         ],
         "arm": [
-         "u1-d",
-         "u1-e",
+         "u1-a",
+         "u1-c",
          "cards"
         ]
        },
@@ -163,17 +159,17 @@
          "english.g3.pep.u01.ch033"
         ],
         "mouth": [
+         "english.g3.pep.u01.ch014",
          "english.g3.pep.u01.ch025",
-         "english.g3.pep.u01.ch028",
-         "english.g3.pep.u01.ch032"
+         "english.g3.pep.u01.ch028"
         ],
         "hand": [
          "english.g3.pep.u01.ch026"
         ],
         "arm": [
+         "english.g3.pep.u01.ch014",
          "english.g3.pep.u01.ch019",
-         "english.g3.pep.u01.ch029",
-         "english.g3.pep.u01.ch034"
+         "english.g3.pep.u01.ch029"
         ]
        },
        "status": "covered"
@@ -190,16 +186,15 @@
        ],
        "study": {
         "Listen!": [
-         "u1-d"
+         "u1-a"
         ],
         "Smile!": [
-         "u1-d"
+         "u1-a"
         ],
         "Bye": [
          "u1-a",
          "u1-b",
-         "u1-d",
-         "u1-e",
+         "u1-c",
          "cards",
          "explain:u1-a"
         ]
@@ -207,7 +202,8 @@
        "practice": {
         "Listen!": [
          "english.g3.pep.u01.ch031",
-         "english.g3.pep.u01.ch033"
+         "english.g3.pep.u01.ch033",
+         "english.g3.pep.u01.ch034"
         ],
         "Smile!": [
          "english.g3.pep.u01.ch031",
@@ -235,16 +231,16 @@
        ],
        "study": {
         "Look into my eyes": [
-         "u1-d"
+         "u1-a"
         ],
         "Point to your ear": [
-         "u1-d"
+         "u1-a"
         ],
         "Point to your mouth": [
-         "u1-d"
+         "u1-a"
         ],
         "Wave your arm": [
-         "u1-d"
+         "u1-a"
         ]
        },
        "practice": {
@@ -310,6 +306,7 @@
          "cards"
         ],
         "We can share": [
+         "u1-b",
          "u1-c",
          "cards"
         ],
@@ -322,17 +319,17 @@
         "Oh no": [
          "english.g3.pep.u01.ch015",
          "english.g3.pep.u01.cd001",
-         "english.g3.pep.u01.cd005"
+         "english.g3.pep.u01.cd004"
         ],
         "It's OK": [
          "english.g3.pep.u01.ch015",
-         "english.g3.pep.u01.cd005",
-         "english.g3.pep.u01.jp005"
+         "english.g3.pep.u01.cd004",
+         "english.g3.pep.u01.cd005"
         ],
         "We can share": [
          "english.g3.pep.u01.ch016",
-         "english.g3.pep.u01.cd005",
-         "english.g3.pep.u01.jp005"
+         "english.g3.pep.u01.cd004",
+         "english.g3.pep.u01.cd005"
         ],
         "Thank": [
          "english.g3.pep.u01.ch022",
@@ -354,28 +351,25 @@
        ],
        "study": {
         "smile": [
+         "u1-a",
          "u1-c",
-         "u1-d",
-         "u1-e",
          "cards",
          "explain:u1-c"
         ],
         "listen": [
+         "u1-a",
          "u1-c",
-         "u1-d",
-         "u1-e",
          "cards",
          "explain:u1-c"
         ],
         "help": [
          "u1-c",
-         "u1-e",
          "cards",
          "explain:u1-c"
         ],
         "share": [
+         "u1-b",
          "u1-c",
-         "u1-e",
          "cards",
          "explain:u1-c"
         ]
@@ -416,15 +410,17 @@
        ],
        "study": {
         "say": [
+         "u1-b",
          "u1-c",
          "cards"
         ],
         "friend": [
+         "u1-b",
          "u1-c",
-         "u1-e",
          "cards"
         ],
         "good": [
+         "u1-b",
          "u1-c",
          "cards"
         ]
@@ -465,10 +461,10 @@
        ],
        "study": {
         "思维导图": [
-         "u1-e"
+         "u1-c"
         ],
         "Self-check": [
-         "u1-e"
+         "u1-c"
         ]
        },
        "practice": {
@@ -527,7 +523,6 @@
         "This is my": [
          "u2-a",
          "u2-c",
-         "u2-d",
          "cards",
          "explain:u2-a"
         ],
@@ -535,7 +530,6 @@
          "u2-a",
          "u2-b",
          "u2-c",
-         "u2-d",
          "cards"
         ]
        },
@@ -573,27 +567,25 @@
        "study": {
         "grandma": [
          "u2-a",
-         "u2-d",
+         "u2-c",
          "cards",
          "explain:u2-a"
         ],
         "grandpa": [
          "u2-a",
-         "u2-d",
+         "u2-c",
          "cards",
          "explain:u2-a"
         ],
         "mum": [
          "u2-a",
          "u2-c",
-         "u2-d",
          "cards",
          "explain:u2-a"
         ],
         "dad": [
          "u2-a",
          "u2-c",
-         "u2-d",
          "cards",
          "explain:u2-a"
         ],
@@ -601,7 +593,6 @@
          "u2-a",
          "u2-b",
          "u2-c",
-         "u2-d",
          "cards",
          "explain:u2-b"
         ],
@@ -626,6 +617,7 @@
          "cards"
         ],
         "me": [
+         "u2-a",
          "cards"
         ]
        },
@@ -664,7 +656,8 @@
          "english.g3.pep.u02.tr001"
         ],
         "father": [
-         "english.g3.pep.u02.ch004"
+         "english.g3.pep.u02.ch004",
+         "english.g3.pep.u02.lc011"
         ],
         "grandfather": [
          "english.g3.pep.u02.ch021",
@@ -687,19 +680,16 @@
        ],
        "study": {
         "How do you do": [
-         "u2-d"
+         "u2-c"
         ],
         "How are you": [
-         "u2-d"
+         "u2-c"
         ]
        },
        "practice": {
         "How do you do": [
          "english.g3.pep.u02.ch014",
          "english.g3.pep.u02.ch019"
-        ],
-        "How are you": [
-         "english.g3.pep.u02.ch013"
         ]
        },
        "status": "covered"
@@ -740,11 +730,12 @@
         "Is this your": [
          "u2-a",
          "u2-b",
-         "u2-d",
+         "u2-c",
          "cards",
          "explain:u2-b"
         ],
         "Is that your": [
+         "u2-b",
          "cards"
         ],
         "Yes, it is": [
@@ -755,7 +746,6 @@
         "No, it's my": [
          "u2-b",
          "u2-c",
-         "u2-d",
          "cards",
          "explain:u2-b"
         ]
@@ -801,19 +791,16 @@
          "u2-a",
          "u2-b",
          "u2-c",
-         "u2-d",
          "cards"
         ],
         "aunt": [
          "u2-b",
          "u2-c",
-         "u2-d",
          "cards"
         ],
         "cousin": [
          "u2-b",
          "u2-c",
-         "u2-d",
          "cards"
         ],
         "baby sister": [
@@ -823,7 +810,6 @@
          "u2-a",
          "u2-b",
          "u2-c",
-         "u2-d",
          "cards"
         ]
        },
@@ -893,20 +879,21 @@
        ],
        "study": {
         "big": [
-         "u2-c",
+         "u2-b",
          "cards"
         ],
         "small": [
-         "u2-c",
+         "u2-b",
          "cards"
         ],
         "family": [
+         "u2-a",
+         "u2-b",
          "u2-c",
-         "u2-d",
          "cards"
         ],
         "love each other": [
-         "u2-c"
+         "u2-b"
         ]
        },
        "practice": {
@@ -947,11 +934,10 @@
        ],
        "study": {
         "家庭树": [
-         "u2-c",
-         "u2-d"
+         "u2-c"
         ],
         "Self-check": [
-         "u2-d"
+         "u2-c"
         ]
        },
        "practice": {
@@ -1014,14 +1000,13 @@
        "study": {
         "Do you have a pet": [
          "u3-a",
-         "u3-d",
+         "u3-c",
          "cards",
          "explain:u3-a"
         ],
         "Yes, I do": [
          "u3-a",
          "u3-b",
-         "u3-d",
          "cards",
          "explain:u3-a"
         ],
@@ -1032,7 +1017,6 @@
         ],
         "Come in": [
          "u3-a",
-         "u3-d",
          "cards"
         ],
         "I like your dog": [
@@ -1080,7 +1064,6 @@
          "u3-a",
          "u3-b",
          "u3-c",
-         "u3-d",
          "cards",
          "explain:u3-c"
         ]
@@ -1111,7 +1094,6 @@
         "pet": [
          "u3-a",
          "u3-c",
-         "u3-d",
          "cards",
          "explain:u3-a"
         ],
@@ -1176,6 +1158,9 @@
       },
       {
        "id": "en.g3a.u03.a.listen-do",
+       "requirement": "activity",
+       "activityGame": "listen_do",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 listen_do（EN-T-511），内容自编",
        "name": "Listen and do：run、sleep、sing、hop、swim",
        "pages": "p29",
        "kind": "word",
@@ -1191,18 +1176,8 @@
          "u3-a",
          "cards"
         ],
-        "sleep": [
-         "u3-a"
-        ],
         "sing": [
-         "u3-a",
          "cards"
-        ],
-        "hop": [
-         "u3-a"
-        ],
-        "swim": [
-         "u3-a"
         ]
        },
        "practice": {
@@ -1228,7 +1203,7 @@
          "english.g3.pep.u03.jp007"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       },
       {
        "id": "en.g3a.u03.a.letters-i-l",
@@ -1270,7 +1245,6 @@
         "What's this": [
          "u3-b",
          "u3-c",
-         "u3-d",
          "cards",
          "explain:u3-b"
         ],
@@ -1319,7 +1293,6 @@
         "panda": [
          "u3-b",
          "u3-c",
-         "u3-d",
          "cards"
         ],
         "red panda": [
@@ -1334,7 +1307,6 @@
          "u3-a",
          "u3-b",
          "u3-c",
-         "u3-d",
          "cards"
         ],
         "elephant": [
@@ -1402,7 +1374,8 @@
         ],
         "Miss White": [
          "english.g3.pep.u03.ch033",
-         "english.g3.pep.u03.ch034"
+         "english.g3.pep.u03.ch034",
+         "english.g3.pep.u03.jp007"
         ]
        },
        "status": "covered"
@@ -1421,7 +1394,6 @@
          "u3-a",
          "u3-b",
          "u3-c",
-         "u3-d",
          "cards",
          "explain:u3-b"
         ],
@@ -1473,11 +1445,11 @@
         ],
         "big": [
          "u3-b",
-         "u3-d"
+         "u3-c"
         ],
         "small": [
          "u3-b",
-         "u3-d",
+         "u3-c",
          "cards"
         ],
         "animal": [
@@ -1533,10 +1505,10 @@
        ],
        "study": {
         "图画书": [
-         "u3-d"
+         "u3-c"
         ],
         "Self-check": [
-         "u3-d"
+         "u3-c"
         ]
        },
        "practice": {
@@ -1600,7 +1572,6 @@
          "u4-a",
          "u4-b",
          "u4-c",
-         "u4-d",
          "cards",
          "explain:u4-a",
          "explain:u4-c"
@@ -1690,7 +1661,7 @@
         "air": [
          "u4-a",
          "u4-b",
-         "u4-d",
+         "u4-c",
          "cards",
          "explain:u4-a",
          "explain:u4-b",
@@ -1772,7 +1743,6 @@
         "We can water": [
          "u4-b",
          "u4-c",
-         "u4-d",
          "cards",
          "explain:u4-b",
          "explain:u4-c"
@@ -1843,7 +1813,7 @@
        "study": {
         "sun": [
          "u4-b",
-         "u4-d",
+         "u4-c",
          "cards",
          "explain:u4-b",
          "explain:u4-c"
@@ -1851,40 +1821,36 @@
         "water": [
          "u4-b",
          "u4-c",
-         "u4-d",
          "cards",
          "explain:u4-b",
          "explain:u4-c"
         ],
         "tree": [
          "u4-b",
-         "u4-d",
+         "u4-c",
          "cards",
          "explain:u4-b"
         ],
         "flower": [
          "u4-b",
          "u4-c",
-         "u4-d",
          "cards",
          "explain:u4-b",
          "explain:u4-c"
         ],
         "grass": [
          "u4-b",
-         "u4-d",
          "cards"
         ],
         "garden": [
          "u4-b",
-         "u4-d",
+         "u4-c",
          "cards",
          "explain:u4-b"
         ],
         "plant": [
          "u4-b",
          "u4-c",
-         "u4-d",
          "cards",
          "explain:u4-b",
          "explain:u4-c"
@@ -1917,17 +1883,16 @@
          "english.g3.pep.u04.ch012"
         ],
         "tree": [
-         "english.g3.pep.u04.ch018",
          "english.g3.pep.u04.ch032",
-         "english.g3.pep.u04.ch033"
+         "english.g3.pep.u04.ch033",
+         "english.g3.pep.u04.ch035"
         ],
         "flower": [
          "english.g3.pep.u04.ch008",
          "english.g3.pep.u04.ch014",
-         "english.g3.pep.u04.ch018"
+         "english.g3.pep.u04.ch022"
         ],
         "grass": [
-         "english.g3.pep.u04.ch018",
          "english.g3.pep.u04.tr003"
         ],
         "garden": [
@@ -1968,7 +1933,6 @@
         "Plants need": [
          "u4-b",
          "u4-c",
-         "u4-d",
          "cards",
          "explain:u4-b",
          "explain:u4-c"
@@ -1978,7 +1942,7 @@
         "Plants need": [
          "english.g3.pep.u04.ch008",
          "english.g3.pep.u04.ch009",
-         "english.g3.pep.u04.ch021"
+         "english.g3.pep.u04.ch022"
         ]
        },
        "status": "covered"
@@ -2005,15 +1969,13 @@
        },
        "practice": {
         "give us": [
-         "english.g3.pep.u04.ch022",
-         "english.g3.pep.u04.ch023"
+         "english.g3.pep.u04.ch022"
         ],
         "Plants can give": [
-         "english.g3.pep.u04.ch022",
-         "english.g3.pep.u04.ch023"
+         "english.g3.pep.u04.ch022"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       }
      ]
     },
@@ -2032,10 +1994,10 @@
        ],
        "study": {
         "纸花园": [
-         "u4-d"
+         "u4-c"
         ],
         "Self-check": [
-         "u4-d"
+         "u4-c"
         ]
        },
        "practice": {
@@ -2098,13 +2060,13 @@
          "u5-a",
          "u5-b",
          "u5-c",
-         "u5-d",
          "cards",
          "explain:u5-a",
          "explain:u5-c"
         ],
         "It's green": [
          "u5-a",
+         "u5-c",
          "cards"
         ],
         "It's orange": [
@@ -2118,6 +2080,7 @@
          "english.g3.pep.u05.ch005"
         ],
         "It's green": [
+         "english.g3.pep.u05.ch013",
          "english.g3.pep.u05.ch035"
         ],
         "It's orange": [
@@ -2139,7 +2102,7 @@
        "study": {
         "make": [
          "u5-a",
-         "u5-d",
+         "u5-c",
          "cards",
          "explain:u5-a"
         ]
@@ -2171,6 +2134,7 @@
         "green": [
          "u5-a",
          "u5-b",
+         "u5-c",
          "cards",
          "explain:u5-a",
          "explain:u5-b"
@@ -2179,7 +2143,6 @@
          "u5-a",
          "u5-b",
          "u5-c",
-         "u5-d",
          "cards",
          "explain:u5-a",
          "explain:u5-b",
@@ -2188,7 +2151,7 @@
         "purple": [
          "u5-a",
          "u5-b",
-         "u5-d",
+         "u5-c",
          "cards",
          "explain:u5-a"
         ],
@@ -2197,30 +2160,34 @@
          "cards"
         ],
         "yellow": [
+         "u5-a",
          "u5-b",
-         "u5-d",
+         "u5-c",
          "cards",
          "explain:u5-a",
          "explain:u5-b"
         ],
         "duck": [
+         "u5-a",
          "u5-c",
          "cards"
         ],
         "bear": [
+         "u5-a",
          "u5-c",
          "cards"
         ],
         "sea": [
+         "u5-a",
          "u5-c",
          "cards"
         ]
        },
        "practice": {
         "green": [
-         "english.g3.pep.u05.ch024",
-         "english.g3.pep.u05.ch026",
-         "english.g3.pep.u05.ch027"
+         "english.g3.pep.u05.ch013",
+         "english.g3.pep.u05.ch022",
+         "english.g3.pep.u05.ch026"
         ],
         "blue": [
          "english.g3.pep.u05.ch003",
@@ -2272,7 +2239,14 @@
         "Tt",
         "Uu"
        ],
-       "study": {},
+       "study": {
+        "Qq": [
+         "u5-c"
+        ],
+        "Uu": [
+         "u5-c"
+        ]
+       },
        "practice": {},
        "status": "covered"
       }
@@ -2306,7 +2280,8 @@
        "practice": {
         "What colours do you like": [
          "english.g3.pep.u05.ch030",
-         "english.g3.pep.u05.ch031"
+         "english.g3.pep.u05.ch031",
+         "english.g3.pep.u05.lc011"
         ],
         "I like red and pink": [
          "english.g3.pep.u05.ch031"
@@ -2349,7 +2324,7 @@
         "red": [
          "u5-a",
          "u5-b",
-         "u5-d",
+         "u5-c",
          "cards",
          "explain:u5-a",
          "explain:u5-b"
@@ -2371,7 +2346,6 @@
          "u5-a",
          "u5-b",
          "u5-c",
-         "u5-d",
          "cards",
          "explain:u5-a",
          "explain:u5-b",
@@ -2400,7 +2374,7 @@
         "red": [
          "english.g3.pep.u05.ch017",
          "english.g3.pep.u05.ch018",
-         "english.g3.pep.u05.ch022"
+         "english.g3.pep.u05.ch027"
         ],
         "white": [
          "english.g3.pep.u05.ch002",
@@ -2499,25 +2473,24 @@
      "points": [
       {
        "id": "en.g3a.u05.c.project-self",
-       "name": "Project 颜色翻翻书与 Self-check",
+       "name": "Project 颜色书与 Self-check",
        "pages": "p58-59",
        "kind": "project",
        "terms": [
-        "翻翻书",
+        "颜色书",
         "Self-check"
        ],
        "study": {
-        "翻翻书": [
-         "u5-d"
+        "颜色书": [
+         "u5-c"
         ],
         "Self-check": [
-         "u5-d"
+         "u5-c"
         ]
        },
        "practice": {
-        "翻翻书": [
-         "english.g3.pep.u05.ch022",
-         "english.g3.pep.u05.ch023"
+        "颜色书": [
+         "english.g3.pep.u05.ch022"
         ],
         "Self-check": [
          "english.g3.pep.u05.ch024",
@@ -2572,14 +2545,14 @@
        "study": {
         "How old are you": [
          "u6-a",
-         "u6-d",
+         "u6-c",
          "cards",
          "explain:u6-a"
         ],
         "years old": [
          "u6-a",
          "u6-b",
-         "u6-d",
+         "u6-c",
          "cards",
          "explain:u6-a"
         ],
@@ -2695,7 +2668,14 @@
         "Yy",
         "Zz"
        ],
-       "study": {},
+       "study": {
+        "Vv": [
+         "u6-c"
+        ],
+        "Zz": [
+         "u6-c"
+        ]
+       },
        "practice": {},
        "status": "covered"
       }
@@ -2749,7 +2729,6 @@
         "Here you are": [
          "u6-b",
          "u6-c",
-         "u6-d",
          "cards",
          "explain:u6-b"
         ]
@@ -2784,13 +2763,11 @@
         "six": [
          "u6-b",
          "u6-c",
-         "u6-d",
          "cards"
         ],
         "seven": [
          "u6-b",
          "u6-c",
-         "u6-d",
          "cards",
          "explain:u6-c"
         ],
@@ -2813,8 +2790,8 @@
        "practice": {
         "six": [
          "english.g3.pep.u06.ch010",
-         "english.g3.pep.u06.ch024",
-         "english.g3.pep.u06.ch040"
+         "english.g3.pep.u06.ch040",
+         "english.g3.pep.u06.ch041"
         ],
         "seven": [
          "english.g3.pep.u06.ch008",
@@ -2841,6 +2818,9 @@
       },
       {
        "id": "en.g3a.u06.b.chant-body",
+       "requirement": "activity",
+       "activityGame": "count_parts",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 count_parts（EN-T-511），内容自编",
        "name": "Listen and chant：数身体部位与动物腿数",
        "pages": "p68",
        "kind": "sentence",
@@ -2854,21 +2834,6 @@
        ],
        "study": {
         "Listen and chant": [
-         "u6-c"
-        ],
-        "legs": [
-         "u6-c"
-        ],
-        "bee": [
-         "u6-c"
-        ],
-        "wings": [
-         "u6-c"
-        ],
-        "eyes": [
-         "u6-c"
-        ],
-        "toes": [
          "u6-c"
         ]
        },
@@ -2897,10 +2862,13 @@
          "english.g3.pep.u06.ch042"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       },
       {
        "id": "en.g3a.u06.b.odd-even",
+       "requirement": "activity",
+       "activityGame": "odd_even",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 odd_even（EN-T-511），内容自编",
        "name": "odd / even 单双数分组",
        "pages": "p69",
        "kind": "word",
@@ -2908,14 +2876,7 @@
         "odd",
         "even"
        ],
-       "study": {
-        "odd": [
-         "u6-c"
-        ],
-        "even": [
-         "u6-c"
-        ]
-       },
+       "study": {},
        "practice": {
         "odd": [
          "english.g3.pep.u06.ch035",
@@ -2928,7 +2889,7 @@
          "english.g3.pep.u06.ch037"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       },
       {
        "id": "en.g3a.u06.b.start-to-read",
@@ -2946,14 +2907,12 @@
         "o'clock": [
          "u6-a",
          "u6-c",
-         "u6-d",
          "cards",
          "explain:u6-c"
         ],
         "Happy birthday": [
          "u6-b",
          "u6-c",
-         "u6-d",
          "cards",
          "explain:u6-c"
         ],
@@ -2969,7 +2928,6 @@
         ],
         "cake": [
          "u6-c",
-         "u6-d",
          "cards",
          "explain:u6-c"
         ]
@@ -3018,10 +2976,10 @@
        ],
        "study": {
         "生日卡": [
-         "u6-d"
+         "u6-c"
         ],
         "Self-check": [
-         "u6-d"
+         "u6-c"
         ]
        },
        "practice": {

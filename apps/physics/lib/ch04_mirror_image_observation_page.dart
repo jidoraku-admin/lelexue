@@ -68,6 +68,29 @@ class _Ch04MirrorImageObservationPageState
   List<Widget> _children(MirrorData d, MirrorReading first) {
     return [
       Text(d.text('obsIntro', {'object': first.object})),
+      // 示意图放在最上面：下面点选距离时，图一直在屏幕里。
+      // 先画平面镜和物体；选了距离、看过读数后才画像，不替学生答出预测。
+      SizedBox(
+        height: 80,
+        width: double.infinity,
+        child: CustomPaint(
+          key: const Key('mirror-diagram'),
+          painter: _MirrorImagePainter(
+            _distance == null ? first.object : d.readingFor(_distance!).object,
+            _distance == null ? null : d.readingFor(_distance!).image,
+            d.distances.last,
+            Theme.of(context).colorScheme.primary,
+          ),
+        ),
+      ),
+      if (_distance != null) ...[
+        Text(
+          d.text('readingTemplate', {
+            'object': d.readingFor(_distance!).object,
+            'image': d.readingFor(_distance!).image,
+          }),
+        ),
+      ],
       Wrap(
         spacing: 8,
         children: [
@@ -105,27 +128,6 @@ class _Ch04MirrorImageObservationPageState
               ),
           ],
         ),
-        if (_distance != null) ...[
-          SizedBox(
-            height: 80,
-            width: double.infinity,
-            child: CustomPaint(
-              key: const Key('mirror-diagram'),
-              painter: _MirrorImagePainter(
-                d.readingFor(_distance!).object,
-                d.readingFor(_distance!).image,
-                d.distances.last,
-                Theme.of(context).colorScheme.primary,
-              ),
-            ),
-          ),
-          Text(
-            d.text('readingTemplate', {
-              'object': d.readingFor(_distance!).object,
-              'image': d.readingFor(_distance!).image,
-            }),
-          ),
-        ],
         LxButton.primary(
           key: const Key('mirror-compare'),
           onPressed: canCompare(_tried) && !_compared
@@ -173,7 +175,7 @@ class _MirrorImagePainter extends CustomPainter {
   _MirrorImagePainter(this.object, this.image, this.maxDist, this.color);
 
   final int object;
-  final int image;
+  final int? image;
   final int maxDist;
   final Color color;
 
@@ -192,14 +194,16 @@ class _MirrorImagePainter extends CustomPainter {
       Paint()..color = color,
     );
     // 虚像：空心圆
-    canvas.drawCircle(
-      Offset(mid + image * unit, y),
-      8,
-      Paint()
-        ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2,
-    );
+    if (image != null) {
+      canvas.drawCircle(
+        Offset(mid + image! * unit, y),
+        8,
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2,
+      );
+    }
   }
 
   @override

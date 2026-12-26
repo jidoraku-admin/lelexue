@@ -1,6 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 
+import 'pitch_studio/pitch_studio_page.dart';
 import 'learn/learn_sim_registry.dart';
+
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
@@ -14,13 +17,18 @@ import 'package:shared/explain/explain.dart';
 
 import 'learn/learn_explain.dart';
 import 'physics_toast.dart';
-import 'ch01_boss_page.dart';
+import 'boss/basket_boss.dart';
+import 'story/story_chain.dart'
+    show echoAnimationKey, echoServiceFor;
+import 'concept_ops/color_bench_page.dart';
+import 'concept_ops/density_lab_page.dart';
+import 'concept_ops/lens_bench_page.dart';
+import 'concept_ops/thermo_bench_page.dart';
 import 'ch01_lab_puzzle.dart';
 import 'ch01_observation.dart';
 import 'ch01_observation_page.dart';
-import 'ch03_temperature_page.dart';
+import 'physics_settlement.dart';
 import 'ch03_boiling_observation_page.dart';
-import 'ch03_boss_page.dart';
 import 'ch03_melting_series_page.dart';
 import 'ch03_sublimation_page.dart';
 import 'ch03_sublimation_questions.dart';
@@ -34,16 +42,6 @@ import 'ch05_lens_image_observation_page.dart';
 import 'ch06_density_observation_page.dart';
 import 'ch04_refraction_series_page.dart';
 import 'ch04_straight_light_series_page.dart';
-import 'ch02_boss_page.dart';
-import 'ch04_boss_page.dart';
-import 'ch05_boss_page.dart';
-import 'ch06_boss_page.dart';
-import 'ch05_lens_concept_page.dart';
-import 'data/ch02_boss_questions.dart';
-import 'data/ch03_boss_questions.dart';
-import 'data/ch04_boss_questions.dart';
-import 'data/ch05_boss_questions.dart';
-import 'data/ch06_boss_questions.dart';
 import 'ch02_pitch_observation_page.dart';
 import 'ch05_workshop_telescope.dart';
 import 'ch05_workshop_telescope_page.dart';
@@ -62,9 +60,11 @@ import 'data/ch01_questions.dart';
 import 'data/choice_level.dart';
 import 'data/level_repository.dart';
 import 'main.dart' show FirstSlicePage;
+import 'p2_slope_lab_page.dart';
 import 'p2_speed_page.dart';
 import 'p3_uniform_page.dart';
 import 'review/review_loader.dart';
+import 'templates/template_common.dart' show TemplateDone, TemplateResult;
 import 'growth/growth.dart';
 import 'data/server_sync.dart';
 import 'templates/t1_param/frame_window_page.dart';
@@ -87,7 +87,14 @@ import 'hub_texts.dart';
 import 'package:shared/story_film/story_film_all.dart' show StoryFilmCard;
 
 import 'package:shared/widgets/widgets.dart'
-    show LxButton, LxCard, LxColors, LxEmptyState, SubjectBanner, XpBar;
+    show
+        LxButton,
+        LxColors,
+        LxEmptyState,
+        SubjectBanner,
+        UnitStatus,
+        UnitTile,
+        XpBar;
 
 /// 测试环境全部解锁（S-45-z 真人反馈 2026-12-14：测试阶段先不上锁）。
 /// 构建时传 `--dart-define=LELEXUE_UNLOCK_ALL=true` 打开；正式版不传，仍按章顺序开放。
@@ -662,26 +669,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     for (var l = 1; l <= physicsLessons[ch]!.length; l++) ...[
       Padding(
         padding: const EdgeInsets.only(top: 16),
-        child: LxCard(
-          padding: const EdgeInsets.all(12),
-          outlineColor: LxColors.subjectColor('physics')
-              .withValues(alpha: 0.25),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                _lessonHeading(ch, l),
-                key: Key('lesson-$ch-$l'),
-                style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                  color: LxColors.text,
-                ),
-              ),
-              _lessonLights(ch, l),
-            ],
-          ),
-        ),
+        child: _lessonTile(ch, l),
       ),
       if (_learn.containsKey(lessonKey(ch, l))) _button(_learnItem(ch, l)),
       for (final i in items.where((i) => i.lesson == l))
@@ -696,43 +684,74 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               : i,
         ),
     ],
-    for (final i in items.where((i) => i.lesson == 0)) _button(i),
+    // 章末：复习属于「练」，单列一个「章末练习」小标题；Boss 是闯关，放在它后面。
+    for (final i in items.where((i) => i.lesson == 0 && _isReview(i))) ...[
+      Padding(
+        padding: const EdgeInsets.only(top: 16),
+        child: Text(
+          _h('reviewSection'),
+          key: Key('review-section-$ch'),
+          style: const TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w800,
+            color: LxColors.text,
+          ),
+        ),
+      ),
+      _button(i),
+    ],
+    for (final i in items.where((i) => i.lesson == 0 && !_isReview(i)))
+      _button(i),
   ];
 
-  // 课站点「学、练、闯」三盏灯（PH-IN-18）：学＝学习关已通过；
-  // 练＝已通过至少一个练习步骤；闯＝本章 Boss 已通过。不计时、不扣血、不排名。
-  Widget _lessonLights(int ch, int l) {
+  bool _isReview(_Item i) => '${i.key}'.contains('entry-review-');
+
+  (bool, bool, bool) _lampsOf(int ch, int l) {
     final k = lessonKey(ch, l);
-    final learned = _learned(k);
     final practiced = _progress.lessonSteps
         .where((s) => s.startsWith('$k:') && s != '$k:learn')
         .isNotEmpty;
-    final dares = _progress.bosses.contains(ch);
-    Widget lamp(String id, String name, bool on) => Padding(
-      padding: const EdgeInsets.only(right: 16),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            on ? Icons.circle : Icons.circle_outlined,
-            key: Key('light-$id-$ch-$l-${on ? 'on' : 'off'}'),
-            size: 16,
-            color: on ? LxColors.sun : LxColors.starOff,
-          ),
-          const SizedBox(width: 4),
-          Text(name),
-        ],
+    return (_learned(k), practiced, _progress.bosses.contains(ch));
+  }
+
+  // 单元页顶部「这个单元学了 N / M 课」（PH-IN-104）：课学完＝学、练、闯三盏灯都亮。
+  Widget _unitLearned(int ch) {
+    final total = physicsLessons[ch]!.length;
+    var n = 0;
+    for (var l = 1; l <= total; l++) {
+      final (a, b, c) = _lampsOf(ch, l);
+      if (a && b && c) n++;
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Text(
+        _hub!.fill('unitLearned', {'n': n, 'm': total}),
+        key: Key('unit-learned-$ch'),
+        style: const TextStyle(fontSize: 14, color: LxColors.text),
       ),
     );
-    return Padding(
-      padding: const EdgeInsets.only(top: 4),
-      child: Row(
-        children: [
-          lamp('learn', _h('lampLearn'), learned),
-          lamp('practice', _h('lampPractice'), practiced),
-          lamp('dare', _h('lampDare'), dares),
-        ],
+  }
+
+  // 课卡（PH-IN-101）：共通 UnitTile——缩略图、状态、学练闯三盏灯；点开先到「学」。
+  Widget _lessonTile(int ch, int l) {
+    final k = lessonKey(ch, l);
+    final (learned, practiced, dares) = _lampsOf(ch, l);
+    return UnitTile(
+      key: Key('lesson-$ch-$l'),
+      subject: 'physics',
+      title: _lessonHeading(ch, l),
+      thumbnail: SvgPicture.asset(
+        PhysicsCatalog.current.thumbAsset(ch),
+        fit: BoxFit.cover,
+        placeholderBuilder: (_) => const SizedBox.shrink(),
       ),
+      status: learned && practiced
+          ? UnitStatus.done
+          : (learned || practiced
+                ? UnitStatus.inProgress
+                : UnitStatus.notStarted),
+      lights: [learned, practiced, dares],
+      onTap: _learn.containsKey(k) ? () => _openLearn(ch, l) : null,
     );
   }
 
@@ -774,7 +793,18 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     for (var ch = 1; ch <= physicsChapterCount && target == null; ch++) {
       if (!_chapterOpen(ch)) continue;
       chapter ??= ch;
-      for (final i in _itemsOf(ch, data)) {
+      final items = _itemsOf(ch, data);
+      // 先学后练（PH-IN-101）：每课先看「学」，未学完的课「继续学习」先进「学」。
+      final candidates = <_Item>[
+        for (var l = 1; l <= physicsLessons[ch]!.length; l++) ...[
+          if (_learn.containsKey(lessonKey(ch, l)) &&
+              !_learned(lessonKey(ch, l)))
+            _learnItem(ch, l),
+          ...items.where((i) => i.lesson == l),
+        ],
+        ...items.where((i) => i.lesson == 0),
+      ];
+      for (final i in candidates) {
         if (i.onTap != null && _statusOf(i) == null) {
           chapter = ch;
           target = i;
@@ -917,6 +947,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                             ),
                           ),
                         ),
+                      _unitLearned(ch),
                       ..._lessonSections(ch, _itemsOf(ch, data)),
                     ],
                   ],
@@ -962,10 +993,6 @@ class _TelescopeLoader extends StatelessWidget {
 
 Widget _buildReflection(ReflectionData d) =>
     Ch04ReflectionObservationPage(data: d);
-ChoiceLevel _parseChoiceLevel(String s) =>
-    const ChoiceLevelLoader().parseLevel(s);
-Widget _buildTemperature(ChoiceLevel l) => Ch03TemperaturePage(level: l);
-Widget _buildLensConcept(ChoiceLevel l) => Ch05LensConceptPage(level: l);
 Widget _buildSublimation(SublimationLevel l) => Ch03SublimationPage(level: l);
 Widget _buildLens(LensData d) => Ch05LensImageObservationPage(data: d);
 
@@ -1039,9 +1066,12 @@ class _Ch01ObservationLoader extends StatelessWidget {
 /// 第二轮游戏页接过关考验（R10）：按 check_mapping.json 取该游戏的第一条题库；
 /// 映射读不到时照常进入游戏、不挂考验。同一游戏的其余题库待页面支持多考验后再接。
 class _CheckedGame extends StatelessWidget {
-  const _CheckedGame(this.gameId, this.pageOf);
+  const _CheckedGame(this.gameId, this.pageOf, {this.knowledgeIds});
 
   final String gameId;
+
+  /// 只出这几个知识点的题（如光路台在第 2 课场景只考反射）；为空用映射表里配的。
+  final List<String>? knowledgeIds;
   final Widget Function(CheckSpec? check, VoidCallback onPassed) pageOf;
 
   @override
@@ -1051,7 +1081,15 @@ class _CheckedGame extends StatelessWidget {
           .then<CheckSpec?>((s) {
             final m = parseCheckMapping(jsonDecode(s));
             final l = m.forGame(gameId);
-            return l.isEmpty ? null : l.first.spec;
+            if (l.isEmpty) return null;
+            final spec = l.first.spec;
+            final only = knowledgeIds;
+            if (only == null) return spec;
+            return CheckSpec(
+              bankId: spec.bankId,
+              count: spec.count,
+              knowledgeIds: only,
+            );
           })
           .catchError((Object _) => null),
       builder: (context, snapshot) {
@@ -1064,6 +1102,145 @@ class _CheckedGame extends StatelessWidget {
   }
 }
 
+/// 用已合格的操作游戏当章 Boss：每个场景做成（命中）计一关；
+/// 若配了 [recapAsset]，还要做完一组「练一练」选择题（补上游戏里没练到的知识点）才算过 Boss。
+/// 页头写 Boss 的名字（「闯」阶段）；打完弹出「击败 Boss」战果，可回到课或再玩一轮。
+class GameBoss extends StatefulWidget {
+  const GameBoss({
+    super.key,
+    required this.needed,
+    required this.onPassed,
+    required this.pageOf,
+    this.recapAsset,
+    this.title = 'Boss',
+  });
+
+  final int needed;
+  final VoidCallback onPassed;
+  final Widget Function(TemplateDone done, String title) pageOf;
+
+  /// 练一练题库文件名（ChoiceLevel 格式）；为空则只看游戏场景。
+  final String? recapAsset;
+
+  /// Boss 的名字，用作页头。
+  final String title;
+
+  @override
+  State<GameBoss> createState() => GameBossState();
+}
+
+class GameBossState extends State<GameBoss> {
+  final Set<String> _hits = {};
+
+  /// 每个场景第一次做成时是否一次做成（misses 为 0），供战果页算星。
+  final Map<String, bool> _firstTry = {};
+  bool _passed = false;
+  late bool _recapDone = widget.recapAsset == null;
+  Timer? _defeatTimer;
+
+  @override
+  void dispose() {
+    _defeatTimer?.cancel();
+    super.dispose();
+  }
+
+  void _check() {
+    if (!_passed && _recapDone && _hits.length >= widget.needed) {
+      _passed = true;
+      widget.onPassed();
+      // 稍等一下，让玩法页自己的「做对了」反馈先露一下脸，再弹战果。
+      _defeatTimer = Timer(const Duration(milliseconds: 900), () {
+        if (mounted) _showDefeat();
+      });
+    }
+  }
+
+  void _done(TemplateResult r) {
+    if (!r.hit) return;
+    _hits.add(r.sceneId);
+    _firstTry.putIfAbsent(r.sceneId, () => r.misses == 0);
+    _check();
+  }
+
+  void _showDefeat() {
+    Navigator.of(context).push(
+      physicsRoute(
+        LessonScaffold(
+          subject: 'physics',
+          title: widget.title,
+          phase: 2,
+          onClose: () => Navigator.of(context).maybePop(),
+          body: PhysicsSettlement(
+            key: const Key('boss-defeated'),
+            results: _firstTry.values.toList(),
+            summaryLine: '击败 Boss！${_hits.length} 关全部做成。',
+            onReplay: () => Navigator.of(context).pop(),
+            onBackToLesson: () {
+              Navigator.of(context).pop(); // 关掉战果页
+              Navigator.of(context).maybePop(); // 回到课
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openRecap() async {
+    final asset = widget.recapAsset!;
+    try {
+      final level = const ChoiceLevelLoader().parseLevel(
+        await loadPhysicsString(physicsData(asset)),
+      );
+      final lamp = await loadLampTexts();
+      if (!mounted) return;
+      await Navigator.of(context).push(
+        physicsRoute(
+          ChoiceLevelPage(
+            lampTexts: lamp,
+            level: level,
+            onFinished: () {
+              if (!mounted) return;
+              setState(() => _recapDone = true);
+              _check();
+            },
+          ),
+        ),
+      );
+    } on Object {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(physicsToast('练一练暂时没有加载出来，请稍后再试。'));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final game = widget.pageOf(_done, widget.title);
+    if (_recapDone) return game;
+    return Column(
+      children: [
+        Material(
+          color: Theme.of(context).colorScheme.secondaryContainer,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            child: Row(
+              children: [
+                const Expanded(child: Text('过 Boss 还要做完一组「练一练」选择题。')),
+                LxButton.secondary(
+                  key: const Key('boss-recap-open'),
+                  label: '去练一练',
+                  expand: false,
+                  onPressed: _openRecap,
+                ),
+              ],
+            ),
+          ),
+        ),
+        Expanded(child: game),
+      ],
+    );
+  }
+}
+
 /// 页面注册表（PH-IN-21）：目录 steps 里的 `page` 编码 → 页面构造器。
 /// 目录只写编码与标题，页面类型在这里登记；新增册不改此处，只有新增页面类型才登记。
 final Map<String, Widget Function()> _pageRegistry = {
@@ -1072,7 +1249,11 @@ final Map<String, Widget Function()> _pageRegistry = {
     'speed_track',
     (c, f) => SpeedTrackPage(check: c, onCheckPassed: f),
   ),
+  // 课本「测量小车的平均速度」完整步骤：全程→挡板移到中点→算下半程。
+  'p2_slope_lab': () => const P2SlopeLabLoader(),
   't1_frame_window': () => const FrameWindowPage(),
+  // PH-IN-108：第二章第 3 课调音台改成「先自己调，再听着判断」，不再与第 2 课练重复。
+  't1_pitch_studio': () => const PitchStudioLoader(),
   't1_pitch_console': () => _CheckedGame(
     'pitch_console',
     (c, f) => PitchConsolePage(check: c, onCheckPassed: f),
@@ -1090,10 +1271,12 @@ final Map<String, Widget Function()> _pageRegistry = {
   't2_light_reflect': () => _CheckedGame(
     't2_light',
     (c, f) => T2LightPathPage(check: c, onCheckPassed: f, sceneId: 'r1'),
+    knowledgeIds: const ['ch04-l2'],
   ),
   't2_light_mirror': () => _CheckedGame(
     't2_light',
     (c, f) => T2LightPathPage(check: c, onCheckPassed: f, sceneId: 'm1'),
+    knowledgeIds: const ['ch04-l3'],
   ),
   't2_camera_studio': () => _CheckedGame(
     'camera_studio',
@@ -1120,16 +1303,18 @@ final Map<String, Widget Function()> _pageRegistry = {
   // PH-IN-73：第三章第 2、3 课的练直接落在控温台对应场景（熔化→蜡/冰，沸腾→保持沸腾）。
   't4_curve_melt': () => _CheckedGame(
     'heat_control',
-    (c, f) => T4CurvePage(check: c, onCheckPassed: f, sceneId: 'wax'),
+    (c, f) =>
+        T4CurvePage(check: c, onCheckPassed: f, sceneIds: const ['ice', 'wax', 'freeze']),
   ),
   't4_curve_boil': () => _CheckedGame(
     'heat_control',
     (c, f) => T4CurvePage(check: c, onCheckPassed: f, sceneId: 'keep'),
   ),
   't4_state_conveyor': () => const StateConveyorPage(),
+  // 第六章第 1 课（质量）的练：只称质量（天平读数，砝码加游码），不再与测密度同一场景。
   't6_weigh': () => _CheckedGame(
     'weigh_appraise',
-    (c, f) => T6WeighPage(check: c, onCheckPassed: f),
+    (c, f) => T6WeighPage(check: c, onCheckPassed: f, sceneId: 'm1'),
   ),
   // PH-IN-73：第六章第 3 课（测密度）的练落在称量台「量体积、称质量、算密度」场景。
   't6_weigh_density': () => _CheckedGame(
@@ -1145,11 +1330,8 @@ final Map<String, Widget Function()> _pageRegistry = {
   'ch01_observation': () => const _Ch01ObservationLoader(),
   'ch02_pitch_observation': () => const Ch02PitchObservationPage(),
   'ch02_workshop_soundproof': () => const Ch02WorkshopSoundproofPage(),
-  'ch03_temperature': () => _AssetLoader<ChoiceLevel>(
-    asset: physicsData('ch03-temperature-concept.json'),
-    parse: _parseChoiceLevel,
-    pageOf: _buildTemperature,
-  ),
+  // PH-IN-110：概念关温度计、透镜改成操作式（拖滑块看液柱、把透镜放进光路看光线）。
+  'ch03_temperature': () => const ThermoBenchLoader(),
   'ch03_melting_series': () => const Ch03MeltingSeriesPage(),
   'ch03_boiling_observation': () => const Ch03BoilingObservationPage(),
   'ch03_sublimation': () => _AssetLoader<SublimationLevel>(
@@ -1167,11 +1349,10 @@ final Map<String, Widget Function()> _pageRegistry = {
   'ch04_mirror_image_series': () => const Ch04MirrorImageSeriesPage(),
   'ch04_refraction_series': () => const Ch04RefractionSeriesPage(),
   'ch04_mirror_aim': () => const Ch04MirrorAimPage(),
-  'ch05_lens_concept': () => _AssetLoader<ChoiceLevel>(
-    asset: physicsData('ch05-lens-concept.json'),
-    parse: _parseChoiceLevel,
-    pageOf: _buildLensConcept,
-  ),
+  'ch05_lens_concept': () => const LensBenchLoader(),
+  // PH-IN-111：第四章第 5 课换成色散与色光调色台，第六章第 2 课换成密度归类练习，去掉重复入口。
+  'ch04_color_bench': () => const ColorBenchLoader(),
+  'ch06_density_basket': () => const DensityLabLoader(),
   'ch05_lens_image_observation': () => _AssetLoader<LensData>(
     asset: physicsData('ch05-observation-lens-image.json'),
     parse: parseLensData,
@@ -1182,54 +1363,71 @@ final Map<String, Widget Function()> _pageRegistry = {
 };
 
 /// 章 Boss 页面注册表：目录 `boss.page` 编码 → 页面。
+// 章 Boss 前的可选故事（沿用旧 Boss 页的做法：回声山谷第 4 段、雾凇工坊全部、宝石称重第 4 段）。
+final BossStory _gemBossStory = (
+  load: loadGemStory,
+  pick: (all) => [all[3]],
+  service: echoServiceFor,
+  animationKey: echoAnimationKey,
+);
+
 Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
-  'ch01_boss' => Ch01Loader(
-    builder: (_, q) => Ch01BossPage(
-      questions: q.boss,
-      reserve: q.bossReserve,
-      texts: q.bossTexts,
-      onPassed: onPassed,
+  // PH-IN-110：各章 Boss 改为「归类闯关」（拖卡片进筐），只换章数据。
+  'ch01_boss' => BasketBossLoader(
+    assetName: 'bossbasket-ch01.json',
+    chapter: 1,
+    onPassed: onPassed,
+  ),
+  // 第二、三章 Boss 换成已合格的操作玩法（只换数据/场景，不另写引擎）：
+  // 第二章连闯调音台全部 5 个场景，第三章连闯控温台熔化、沸腾、凝固与保持沸腾。
+  'ch02_boss' => GameBoss(
+    needed: 5,
+    recapAsset: 'boss-recap-ch02.json',
+    title: '第二章 Boss：声现象综合挑战',
+    onPassed: onPassed,
+    pageOf: (done, title) => _CheckedGame(
+      'pitch_console',
+      (c, f) => PitchConsolePage(
+        check: c,
+        onCheckPassed: f,
+        onDone: done,
+        titleOverride: title,
+        phase: 2,
+      ),
     ),
   ),
-  'ch02_boss' => Ch02BossLoader(
-    builder: (_, q) => Ch02BossPage(
-      questions: q.formal,
-      reserve: q.reserve,
-      texts: q.texts,
-      onPassed: onPassed,
+  'ch03_boss' => GameBoss(
+    needed: 4,
+    recapAsset: 'boss-recap-ch03.json',
+    title: '第三章 Boss：物态变化综合挑战',
+    onPassed: onPassed,
+    pageOf: (done, title) => _CheckedGame(
+      'heat_control',
+      (c, f) => T4CurvePage(
+        check: c,
+        onCheckPassed: f,
+        onDone: done,
+        titleOverride: title,
+        phase: 2,
+        sceneIds: const ['water', 'freeze', 'wax', 'keep'],
+      ),
     ),
   ),
-  'ch03_boss' => Ch03BossLoader(
-    builder: (_, q) => Ch03BossPage(
-      questions: q.formal,
-      reserve: q.reserve,
-      texts: q.texts,
-      onPassed: onPassed,
-    ),
+  'ch04_boss' => BasketBossLoader(
+    assetName: 'bossbasket-ch04.json',
+    chapter: 4,
+    onPassed: onPassed,
   ),
-  'ch04_boss' => Ch04BossLoader(
-    builder: (_, q) => Ch04BossPage(
-      questions: q.formal,
-      reserve: q.reserve,
-      texts: q.texts!,
-      onPassed: onPassed,
-    ),
+  'ch05_boss' => BasketBossLoader(
+    assetName: 'bossbasket-ch05.json',
+    chapter: 5,
+    onPassed: onPassed,
   ),
-  'ch05_boss' => Ch05BossLoader(
-    builder: (_, q) => Ch05BossPage(
-      questions: q.formal,
-      reserve: q.reserve,
-      texts: q.texts,
-      onPassed: onPassed,
-    ),
-  ),
-  'ch06_boss' => Ch06BossLoader(
-    builder: (_, q) => Ch06BossPage(
-      questions: q.formal,
-      reserve: q.reserve,
-      texts: q.texts!,
-      onPassed: onPassed,
-    ),
+  'ch06_boss' => BasketBossLoader(
+    assetName: 'bossbasket-ch06.json',
+    chapter: 6,
+    story: _gemBossStory,
+    onPassed: onPassed,
   ),
   _ => Builder(
     builder: (context) => LessonScaffold(

@@ -80,13 +80,19 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    final more = find.byKey(const ValueKey<String>('more-1'));
+    await tester.ensureVisible(more);
+    await tester.tap(more);
+    await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey<String>('learn-1')), findsOneWidget);
-    final step = find.byKey(const ValueKey<String>('step-1-word'));
+    final step = find.byKey(const ValueKey<String>('practice-1'));
     await tester.ensureVisible(step);
     await tester.pump();
     await tester.tap(step);
     await tester.pumpAndSettle();
     // EN-T-322：从头学先出讲解页，点「学会了」再进分屏学习。
+    await tester.ensureVisible(find.text('学会了'));
+    await tester.pump();
     await tester.tap(find.text('学会了'));
     await tester.pumpAndSettle();
     expect(find.byType(LearnFlowPage), findsOneWidget);

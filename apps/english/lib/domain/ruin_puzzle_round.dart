@@ -10,12 +10,16 @@ class RuinPassage {
     required this.title,
     required this.chunks,
     this.zh = '',
+    this.groups = const [],
   });
 
   final String id;
   final String title;
   final List<String> chunks;
   final String zh;
+
+  /// 可互换的碎片序号组（组内顺序都算对）。
+  final List<List<int>> groups;
 
   String get text => chunks.join(' ');
 }
@@ -71,6 +75,9 @@ class RuinPuzzleRound {
         ],
         expectedOrder: [for (var i = 0; i < n; i++) 'c$i'],
         shuffleSeed: seed + index,
+        groups: [
+          for (final g in p.groups) [for (final i in g) 'c$i'],
+        ],
         lockCorrect: true,
         allowHints: false,
       ),
@@ -83,6 +90,12 @@ class RuinPuzzleRound {
     final at = engine.order.indexOf('c0');
     if (at > 0) engine.move(at, 0);
   }
+
+  /// 当前被锁住的位置（从 1 起数），按从上到下排列；界面提示据此写，不猜。
+  List<int> get lockedPositions => [
+    for (var i = 0; i < engine.order.length; i++)
+      if (engine.isLocked(engine.order[i])) i + 1,
+  ];
 
   /// 点「检查」（纯逻辑入口，测试用）。返回本次是否拼对。
   bool submit() => noteResult(engine.submit().completed);

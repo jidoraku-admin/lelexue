@@ -1,3 +1,4 @@
+import 'lesson_catalog.dart';
 import 'progress.dart';
 import 'unit.dart';
 
@@ -11,6 +12,10 @@ class UnitSummary {
     required this.wordsTotal,
     required this.missedLeft,
     required this.complete,
+    this.lessonsTotal = 0,
+    this.lessonsLearned = 0,
+    this.lessonsDone = 0,
+    this.lessonStarsSum = 0,
   });
 
   final int starsEarned;
@@ -20,7 +25,19 @@ class UnitSummary {
   final int missedLeft;
   final bool complete;
 
-  factory UnitSummary.of(Unit unit, Progress progress) {
+  /// 课进度（学、练都完成才算一课学完；只学过的算已学）。首页单元卡据此显示进行中/已完成。
+  final int lessonsTotal;
+  final int lessonsLearned;
+  final int lessonsDone;
+
+  /// 各课星级之和（每课 0～3）。
+  final int lessonStarsSum;
+
+  factory UnitSummary.of(
+    Unit unit,
+    Progress progress, {
+    Map<String, String> banks = const {},
+  }) {
     var earned = 0;
     for (final level in unit.levels) {
       earned += progress.stars[level.id] ?? 0;
@@ -36,7 +53,21 @@ class UnitSummary {
     final complete = unit.levels
         .where((l) => l.isBoss)
         .any((l) => progress.isPassed(l.id));
+    final lessons = lessonsOf(unit, banks: banks);
+    var lessonsLearned = 0;
+    var lessonsDone = 0;
+    var lessonStarsSum = 0;
+    for (final l in lessons) {
+      final x = lessonLights(progress, l, unit: unit);
+      if (x.learn) lessonsLearned++;
+      if (x.learn && x.practice) lessonsDone++;
+      lessonStarsSum += lessonStars(progress, l, unit: unit);
+    }
     return UnitSummary(
+      lessonsTotal: lessons.length,
+      lessonsLearned: lessonsLearned,
+      lessonsDone: lessonsDone,
+      lessonStarsSum: lessonStarsSum,
       starsEarned: earned,
       starsTotal: unit.levels.length * 3,
       wordsLearned: learned,

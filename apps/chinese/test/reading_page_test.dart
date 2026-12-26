@@ -31,7 +31,7 @@ void main() {
     final wrong = (q.answerIndex + 1) % q.options.length;
     await tester.tap(find.byKey(ValueKey('reading-option-$wrong')));
     await tester.pump();
-    expect(find.textContaining('点「继续」'), findsOneWidget);
+    expect(find.textContaining('点「我知道了」'), findsOneWidget);
     expect(answers.single.correct, isFalse);
     expect(answers.single.itemId, q.id);
 
@@ -67,6 +67,8 @@ void main() {
       await tester.pump();
     }
     expect(find.byType(SettlementPanel), findsOneWidget);
+    // CH-182③：结算页不再叠底部绿条。
+    expect(find.byType(FeedbackSheet), findsNothing);
     expect(find.text('这一局学到了什么'), findsOneWidget);
     await expectLater(
       find.byType(SettlementPanel),

@@ -112,7 +112,40 @@ List<CurvePoint> simulateHeating(
   return out;
 }
 
-bool _isPlateau(CurvePoint p) => p.phase == 'melting' || p.phase == 'boiling';
+/// 按每步降温功率 [powerSeq]（0=停止，1=小冷，2=大冷）模拟液体放热凝固。
+/// 用「镜像」复用加热模型：温度取负后，液态相当于镜像里的固态，凝固平台相当于熔化平台。
+/// 返回的 phase：liquid / freezing / solid。
+List<CurvePoint> simulateCooling(
+  Substance s,
+  List<double> powerSeq,
+  double dt,
+) {
+  final mirror = Substance(
+    name: s.name,
+    meltPoint: -s.meltPoint,
+    boilPoint: 1000,
+    crystalline: s.crystalline,
+    heatRate: s.heatRate,
+    meltLatent: s.meltLatent,
+    boilLatent: s.boilLatent,
+    startTemp: -s.startTemp,
+  );
+  return [
+    for (final p in simulateHeating(mirror, powerSeq, dt))
+      (
+        t: p.t,
+        temp: -p.temp,
+        phase: const {
+          'solid': 'liquid',
+          'melting': 'freezing',
+          'liquid': 'solid',
+        }[p.phase]!,
+      ),
+  ];
+}
+
+bool _isPlateau(CurvePoint p) =>
+    p.phase == 'melting' || p.phase == 'boiling' || p.phase == 'freezing';
 
 /// 曲线中是否出现「走平」：连续 [minLen] 个同类相变点，温度波动不超过 [tolC]。
 bool plateauFound(List<CurvePoint> c, {double tolC = 0.5, int minLen = 5}) {
@@ -196,6 +229,7 @@ class HeatScene {
     required this.reachTemp,
     required this.holdSteps,
     required this.autoSteps,
+    this.cooling = false,
     required this.explain,
   });
 
@@ -214,6 +248,9 @@ class HeatScene {
   /// 只读学习版自动播放的步数。
   final int autoSteps;
   final String explain;
+
+  /// 降温凝固场景：火力按钮变成「冷却」，曲线从高往低走。
+  final bool cooling;
 }
 
 class HeatControlData implements TemplateData {
@@ -293,6 +330,7 @@ HeatControlData parseHeatControlData(String source) {
       holdSteps: (goal['holdSteps'] as int?) ?? 0,
       autoSteps: (s['autoSteps'] as int?) ?? 30,
       explain: (s['explain'] as String?) ?? '',
+      cooling: s['cooling'] == true,
     );
     final ok =
         substance.heatRate > 0 &&

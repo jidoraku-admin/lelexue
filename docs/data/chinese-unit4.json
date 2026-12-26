@@ -113,7 +113,7 @@
       {
         "id": "cz12-咽",
         "char": "咽",
-        "pinyin": "yān",
+        "pinyin": "yàn",
         "lesson": 12
       },
       {
@@ -216,93 +216,152 @@
         "id": "cz13-申",
         "char": "申",
         "pinyin": "shēn",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-介",
         "char": "介",
         "pinyin": "jiè",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-绍",
         "char": "绍",
         "pinyin": "shào",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-宗",
         "char": "宗",
         "pinyin": "zōng",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-旨",
         "char": "旨",
         "pinyin": "zhǐ",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-占",
         "char": "占",
         "pinyin": "zhàn",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-乏",
         "char": "乏",
         "pinyin": "fá",
-        "lesson": 13
+        "lesson": 12
       }
     ]
   },
   "stepB_cardplay": {
     "start": {
-      "id": "c-start-yan",
-      "char": "咽",
-      "radical": "口",
-      "lesson": 12
+      "id": "c-u4-666e",
+      "char": "普",
+      "pinyin": "pǔ",
+      "radical": "生字",
+      "lesson": 11
     },
     "hand": [
       {
-        "id": "c-ge",
-        "char": "嚼",
-        "radical": "口",
-        "lesson": 12
-      },
-      {
-        "id": "c-yao",
-        "char": "咬",
-        "radical": "口",
-        "lesson": 12
-      },
-      {
-        "id": "c-jue",
-        "char": "掘",
-        "pinyin": "jué",
-        "radical": "扌",
+        "id": "c-u4-77e9",
+        "char": "矩",
+        "pinyin": "jǔ",
+        "radical": "生字",
         "lesson": 11
       },
       {
-        "id": "c-you",
+        "id": "c-u4-4e2b",
+        "char": "丫",
+        "pinyin": "yā",
+        "radical": "生字",
+        "lesson": 11
+      },
+      {
+        "id": "c-u4-5bab",
+        "char": "宫",
+        "pinyin": "gōng",
+        "radical": "生字",
+        "lesson": 11
+      },
+      {
+        "id": "c-u4-54bd",
+        "char": "咽",
+        "pinyin": "yàn",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "c-u4-56bc",
+        "char": "嚼",
+        "pinyin": "jiáo",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "c-u4-54ac",
+        "char": "咬",
+        "pinyin": "yǎo",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "c-u4-541e",
+        "char": "吞",
+        "pinyin": "tūn",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "c-u4-53fc",
+        "char": "叼",
+        "pinyin": "diāo",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "c-u4-5543",
+        "char": "啃",
+        "pinyin": "kěn",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "c-u4-542b",
+        "char": "含",
+        "pinyin": "hán",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "c-u4-5ba3",
+        "char": "宣",
+        "pinyin": "xuān",
+        "radical": "生字",
+        "lesson": 13
+      },
+      {
+        "id": "c-u4-6050",
+        "char": "恐",
+        "pinyin": "kǒng",
+        "radical": "生字",
+        "lesson": 13
+      },
+      {
+        "id": "c-u4-8bf1",
         "char": "诱",
         "pinyin": "yòu",
-        "radical": "讠",
+        "radical": "生字",
         "lesson": 13
       },
       {
-        "id": "c-zha",
-        "char": "渣",
-        "pinyin": "zhā",
-        "radical": "氵",
+        "id": "c-u4-6bc5",
+        "char": "毅",
+        "pinyin": "yì",
+        "radical": "生字",
         "lesson": 13
-      },
-      {
-        "id": "c-shou",
-        "char": "瘦",
-        "pinyin": "shòu",
-        "radical": "疒",
-        "lesson": 11
       }
     ]
   },
@@ -357,7 +416,7 @@
     "lessonGroups": [
       {
         "lesson": 11,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 11 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g11-t-0",
@@ -413,7 +472,7 @@
       },
       {
         "lesson": 13,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 13 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g13-t-0",
@@ -561,17 +620,6 @@
         "answerIndex": 0
       },
       {
-        "id": "sf9",
-        "lesson": 12,
-        "sentence": "他向学校___参加比赛。",
-        "options": [
-          "申请",
-          "让步",
-          "所以"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "sf10",
         "lesson": 11,
         "sentence": "小猫被雨淋湿了，样子很___。",
@@ -618,7 +666,7 @@
       {
         "id": "sfx4",
         "lesson": 11,
-        "sentence": "选出正确的字：做木工要用到曲尺，也叫角尺或___尺。",
+        "sentence": "选出正确的字：做人做事都要讲规___。",
         "options": [
           "矩",
           "柜",
@@ -629,7 +677,7 @@
       {
         "id": "sfx5",
         "lesson": 11,
-        "sentence": "选出正确的字：小妹妹头上扎着两个小___髻，真可爱。",
+        "sentence": "选出正确的字：小妹妹是个活泼可爱的小___头。",
         "options": [
           "牙",
           "芽",
@@ -710,7 +758,7 @@
         "options": [
           "春",
           "吞",
-          "呑"
+          "吨"
         ],
         "answerIndex": 1
       },
@@ -728,7 +776,7 @@
       {
         "id": "sfx14",
         "lesson": 12,
-        "sentence": "选出正确的字：他一回家就赶紧写作业，连饭都顾不___吃。",
+        "sentence": "选出正确的字：他一回家就赶紧写作业，连饭都来不___吃。",
         "options": [
           "汲",
           "级",
@@ -761,7 +809,7 @@
       {
         "id": "sfx17",
         "lesson": 12,
-        "sentence": "选出正确的字：吃饭要细细咀___，这样对身体好。",
+        "sentence": "选出正确的字：吃饭要细___慢咽，这样对身体好。",
         "options": [
           "嚼",
           "爵",
@@ -772,7 +820,7 @@
       {
         "id": "sfx18",
         "lesson": 12,
-        "sentence": "选出正确的字：他喝水太急，被呛得直___喉咙。",
+        "sentence": "选出正确的字：他把嘴里的饭菜慢慢___下去。",
         "options": [
           "烟",
           "咽",
@@ -816,7 +864,7 @@
       {
         "id": "sfx22",
         "lesson": 13,
-        "sentence": "选出正确的字：小猫闻到鱼香，被___得直流口水。",
+        "sentence": "选出正确的字：鱼的香味___惑着小猫，馋得它直流口水。",
         "options": [
           "诱",
           "秀",
@@ -902,20 +950,9 @@
         "answerIndex": 2
       },
       {
-        "id": "sfx30",
-        "lesson": 11,
-        "sentence": "选出正确的字：盘子里的苹果只剩下很___了。",
-        "options": [
-          "少",
-          "小",
-          "沙"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "sfx31",
         "lesson": 11,
-        "sentence": "选出正确的字：这个月的零花钱已经用得很___了。",
+        "sentence": "选出正确的字：这个月的零花钱只剩下很___了。",
         "options": [
           "沙",
           "少",
@@ -948,7 +985,7 @@
       {
         "id": "sfx34",
         "lesson": 12,
-        "sentence": "选出正确的字：老师提问，他站起来大声___。",
+        "sentence": "选出正确的字：老师提问，他站起来大声回___。",
         "options": [
           "合",
           "答",
@@ -970,7 +1007,7 @@
       {
         "id": "sfx36",
         "lesson": 12,
-        "sentence": "选出正确的字：妈妈___许我周末去公园。",
+        "sentence": "选出正确的字：妈妈答___我周末去公园。",
         "options": [
           "应",
           "座",
@@ -1046,7 +1083,7 @@
       },
       {
         "id": "sfx43",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：想参加比赛的同学，可以向老师___请报名。",
         "options": [
           "由",
@@ -1057,7 +1094,7 @@
       },
       {
         "id": "sfx44",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：请允许我来向大家___绍一位新朋友。",
         "options": [
           "个",
@@ -1067,19 +1104,8 @@
         "answerIndex": 2
       },
       {
-        "id": "sfx45",
-        "lesson": 13,
-        "sentence": "选出正确的字：___兴是浙江的一座古城，水乡风光很迷人。",
-        "options": [
-          "召",
-          "招",
-          "绍"
-        ],
-        "answerIndex": 2
-      },
-      {
         "id": "sfx46",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：我们要继承祖___留下来的优良传统。",
         "options": [
           "棕",
@@ -1090,7 +1116,7 @@
       },
       {
         "id": "sfx47",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：老师请大家说说这篇短文的主___是什么。",
         "options": [
           "指",
@@ -1101,7 +1127,7 @@
       },
       {
         "id": "sfx48",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：他把座位让给了老奶奶，没有___着不放。",
         "options": [
           "站",
@@ -1112,7 +1138,7 @@
       },
       {
         "id": "sfx49",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：连续走了一天的山路，大家都感到很疲___。",
         "options": [
           "泛",
@@ -1364,17 +1390,6 @@
         "answerIndex": 0
       },
       {
-        "id": "sfw23",
-        "lesson": 11,
-        "sentence": "地上的小鸟受了伤，样子很___。",
-        "options": [
-          "条件",
-          "可怜",
-          "最好"
-        ],
-        "answerIndex": 1
-      },
-      {
         "id": "sfw24",
         "lesson": 11,
         "sentence": "我们要相信___，不要迷信。",
@@ -1417,17 +1432,6 @@
           "知觉"
         ],
         "answerIndex": 0
-      },
-      {
-        "id": "sfw28",
-        "lesson": 12,
-        "sentence": "妈妈在门外喊我，我连忙___了一声。",
-        "options": [
-          "旅行",
-          "答应",
-          "消化"
-        ],
-        "answerIndex": 1
       },
       {
         "id": "sfw29",
@@ -1553,7 +1557,7 @@
       {
         "id": "sfw40",
         "lesson": 12,
-        "sentence": "小鸟飞来飞去，辛苦地找___喂小鸟。",
+        "sentence": "鸟妈妈飞来飞去，辛苦地找___喂小鸟。",
         "options": [
           "当然",
           "救命",
@@ -1683,17 +1687,6 @@
         "answerIndex": 2
       },
       {
-        "id": "sfw60",
-        "lesson": 12,
-        "sentence": "我向老师___参加这次比赛。",
-        "options": [
-          "申请",
-          "介绍",
-          "占领"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "sfw61",
         "lesson": 12,
         "sentence": "弟弟___了一张新的借书卡。",
@@ -1705,17 +1698,6 @@
         "answerIndex": 1
       },
       {
-        "id": "sfw62",
-        "lesson": 12,
-        "sentence": "请你给大家___一下自己的家乡。",
-        "options": [
-          "占领",
-          "申请",
-          "介绍"
-        ],
-        "answerIndex": 2
-      },
-      {
         "id": "sfw63",
         "lesson": 12,
         "sentence": "导游向游客___了这座古城。",
@@ -1725,17 +1707,6 @@
           "乏力"
         ],
         "answerIndex": 0
-      },
-      {
-        "id": "sfw64",
-        "lesson": 12,
-        "sentence": "读完这篇短文，请说说它的___是什么。",
-        "options": [
-          "申请",
-          "主旨",
-          "占领"
-        ],
-        "answerIndex": 1
       },
       {
         "id": "sfw65",
@@ -1756,50 +1727,6 @@
           "占领",
           "申请",
           "主旨"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "sfw67",
-        "lesson": 12,
-        "sentence": "小鸟很快___了树上最高的枝头。",
-        "options": [
-          "乏力",
-          "占领",
-          "介绍"
-        ],
-        "answerIndex": 1
-      },
-      {
-        "id": "sfw68",
-        "lesson": 12,
-        "sentence": "跑了一整天，他觉得浑身___。",
-        "options": [
-          "占领",
-          "申请",
-          "乏力"
-        ],
-        "answerIndex": 2
-      },
-      {
-        "id": "sfw69",
-        "lesson": 12,
-        "sentence": "生病以后，她四肢___，只想躺着休息。",
-        "options": [
-          "乏力",
-          "主旨",
-          "介绍"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "sfw70",
-        "lesson": 12,
-        "sentence": "小明被急流卷走了，岸上的同学着急地大喊：“___！”",
-        "options": [
-          "救命",
-          "食物",
-          "做梦"
         ],
         "answerIndex": 0
       },
@@ -1853,17 +1780,6 @@
         "answerIndex": 2
       },
       {
-        "id": "tr5",
-        "lesson": 12,
-        "sentence": "刷牙要把每一颗牙___都刷干净。",
-        "options": [
-          "尺",
-          "赤",
-          "齿"
-        ],
-        "answerIndex": 2
-      },
-      {
         "id": "tr6",
         "lesson": 11,
         "sentence": "他生气地说：“算了，就此作___！”",
@@ -1873,17 +1789,6 @@
           "罗"
         ],
         "answerIndex": 1
-      },
-      {
-        "id": "tr7",
-        "lesson": 11,
-        "sentence": "爷爷腰间挂着一个红色的酒___。",
-        "options": [
-          "葫芦",
-          "糊涂",
-          "胡同"
-        ],
-        "answerIndex": 0
       },
       {
         "id": "tr8",
@@ -1954,7 +1859,7 @@
       {
         "id": "tr14",
         "lesson": 11,
-        "sentence": "看到小猫受伤了，大家都很同___它。",
+        "sentence": "看到小猫受伤了，大家都觉得它很可___。",
         "options": [
           "邻",
           "怜",
@@ -1998,24 +1903,13 @@
       {
         "id": "tr18",
         "lesson": 12,
-        "sentence": "他跑得很快，一会儿就赶___了前面的同学。",
+        "sentence": "他跑得很快，一会儿就追___了前面的同学。",
         "options": [
           "汲",
           "级",
           "及"
         ],
         "answerIndex": 2
-      },
-      {
-        "id": "tr19",
-        "lesson": 12,
-        "sentence": "风很大，把地上的落叶___了起来。",
-        "options": [
-          "卷",
-          "眷",
-          "拳"
-        ],
-        "answerIndex": 0
       },
       {
         "id": "tr20",
@@ -2051,17 +1945,6 @@
         "answerIndex": 0
       },
       {
-        "id": "tr23",
-        "lesson": 12,
-        "sentence": "吃得太急，他的___有些不舒服。",
-        "options": [
-          "谓",
-          "胃",
-          "渭"
-        ],
-        "answerIndex": 1
-      },
-      {
         "id": "tr24",
         "lesson": 12,
         "sentence": "班长___着大家排好队。",
@@ -2095,105 +1978,6 @@
         "answerIndex": 1
       },
       {
-        "id": "tr27",
-        "lesson": 12,
-        "sentence": "他向学校___请参加合唱队。",
-        "options": [
-          "伸",
-          "神",
-          "申"
-        ],
-        "answerIndex": 2
-      },
-      {
-        "id": "tr28",
-        "lesson": 12,
-        "sentence": "请你给大家___绍一下自己。",
-        "options": [
-          "介",
-          "界",
-          "价"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr29",
-        "lesson": 12,
-        "sentence": "老师给我们介___了一位著名的科学家。",
-        "options": [
-          "招",
-          "绍",
-          "昭"
-        ],
-        "answerIndex": 1
-      },
-      {
-        "id": "tr30",
-        "lesson": 12,
-        "sentence": "这个小组的___旨是帮助有困难的同学。",
-        "options": [
-          "综",
-          "棕",
-          "宗"
-        ],
-        "answerIndex": 2
-      },
-      {
-        "id": "tr31",
-        "lesson": 12,
-        "sentence": "这篇短文的主___很明确。",
-        "options": [
-          "旨",
-          "指",
-          "脂"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr32",
-        "lesson": 12,
-        "sentence": "这张桌子太大，___了不少地方。",
-        "options": [
-          "沾",
-          "占",
-          "站"
-        ],
-        "answerIndex": 1
-      },
-      {
-        "id": "tr33",
-        "lesson": 12,
-        "sentence": "运动了一整天，他觉得很疲___。",
-        "options": [
-          "泛",
-          "之",
-          "乏"
-        ],
-        "answerIndex": 2
-      },
-      {
-        "id": "tr34",
-        "lesson": 12,
-        "sentence": "同学们纷纷举手___请参加朗读比赛。",
-        "options": [
-          "申",
-          "伸",
-          "神"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr35",
-        "lesson": 12,
-        "sentence": "小明向大家___绍了自己的家乡。",
-        "options": [
-          "介",
-          "界",
-          "价"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr36",
         "lesson": 12,
         "sentence": "这次活动的___旨是保护环境。",
@@ -2201,17 +1985,6 @@
           "宗",
           "棕",
           "综"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr37",
-        "lesson": 12,
-        "sentence": "书桌___了教室的一大半地方。",
-        "options": [
-          "占",
-          "站",
-          "沾"
         ],
         "answerIndex": 0
       },
@@ -2227,24 +2000,57 @@
         "answerIndex": 0
       },
       {
-        "id": "tr39",
-        "lesson": 12,
-        "sentence": "新同学上台向大家做自我___。",
+        "id": "tr41",
+        "lesson": 13,
+        "sentence": "校长在大会上___了比赛结果。",
         "options": [
-          "介绍",
-          "绍介",
-          "介招"
+          "宣布",
+          "旧书",
+          "渣子"
         ],
         "answerIndex": 0
       },
       {
-        "id": "tr40",
-        "lesson": 12,
-        "sentence": "这篇短文的___是告诉我们要爱护身边的小动物。",
+        "id": "tr42",
+        "lesson": 13,
+        "sentence": "老师说，知错就改，人人都会___。",
         "options": [
-          "主旨",
-          "主意",
-          "注意"
+          "犯错",
+          "聚会",
+          "强壮"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr43",
+        "lesson": 13,
+        "sentence": "这里___吸烟，请大家遵守规定。",
+        "options": [
+          "禁止",
+          "犯错",
+          "渣子"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr44",
+        "lesson": 13,
+        "sentence": "饼干的___掉了一桌子。",
+        "options": [
+          "渣子",
+          "毅力",
+          "聚会"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr45",
+        "lesson": 13,
+        "sentence": "他___开朗，大家都愿意和他一起玩。",
+        "options": [
+          "性格",
+          "旧书",
+          "渣子"
         ],
         "answerIndex": 0
       }

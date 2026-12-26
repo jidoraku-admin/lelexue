@@ -1,0 +1,676 @@
+{
+  "version": 1,
+  "edition": "tongbian",
+  "volume": "g3a",
+  "note": "CH-145 成片清单（0086：成片存对象存储，仓库只登记清单）。状态只有「已定稿」「待片」；已定稿必须带 version、带版本号或哈希的 file、captions 字幕文件（与片子同名的 WebVTT，播放器默认不显示，决定 0095）、reviewedBy/reviewedAt（都须是非空字符串）；待片这些字段为 null，页面走文字讲解兜底。按决定 0095 第 4 条，语文讲解片与数学、英语、物理、化学一致，凭自查定稿放行：reviewedBy 写固定标记「自查定稿，未经真人签字」（不是人名，不代填真人签名），reviewedAt 写定稿日期 2026-12-26 占位，这是定稿日期，不是真人审核时间；正式对外上线前仍须真人看过（S-45-z，0078 第 1 条）。讲解片一课一部，文件放在 films/ch/，文件名带 sha256 前 8 位与版本，来源与体积登记在 docs/data/media/chinese-SOURCES.md。各课是否已接以本文件逐条状态为准。导读、园地等单元级讲解片语文页面暂无入口，未登记（unit1Clips 仍为待片）。换版本只改本文件。",
+  "lessons": [
+    {
+      "lessonNo": 1,
+      "lessonId": "u1-l1",
+      "unit": 1,
+      "title": "大青树下的小学",
+      "explain": {
+        "clipId": "ch.explain.u1-l1.A",
+        "version": 3,
+        "file": "ch/ch-u1-clip-01-5e70c25b-v3.mp4",
+        "captions": "ch/ch-u1-clip-01-5e70c25b-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 2,
+      "lessonId": "u1-l2",
+      "unit": 1,
+      "title": "花的学校",
+      "explain": {
+        "clipId": "ch.explain.u1-l2.A",
+        "version": 1,
+        "file": "ch/ch-u1-clip-02-9e355fe3-v1.mp4",
+        "captions": "ch/ch-u1-clip-02-9e355fe3-v1.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 3,
+      "lessonId": "u1-l3",
+      "unit": 1,
+      "title": "不懂就要问",
+      "explain": {
+        "clipId": "ch.explain.u1-l3.A",
+        "version": 2,
+        "file": "ch/ch-u1-clip-03-a2cdd76e-v2.mp4",
+        "captions": "ch/ch-u1-clip-03-a2cdd76e-v2.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 4,
+      "lessonId": "u2-l4",
+      "unit": 2,
+      "title": "古诗三首",
+      "explain": {
+        "clipId": "ch.explain.u2-l4.A",
+        "version": 6,
+        "file": "ch/ch-u2-clip-04-eb7777e1-v6.mp4",
+        "captions": "ch/ch-u2-clip-04-eb7777e1-v6.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 5,
+      "lessonId": "u2-l5",
+      "unit": 2,
+      "title": "铺满金色巴掌的水泥道",
+      "explain": {
+        "clipId": "ch.explain.u2-l5.A",
+        "version": 7,
+        "file": "ch/ch-u2-clip-05-dca13f4d-v7.mp4",
+        "captions": "ch/ch-u2-clip-05-dca13f4d-v7.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 6,
+      "lessonId": "u2-l6",
+      "unit": 2,
+      "title": "秋天的雨",
+      "explain": {
+        "clipId": "ch.explain.u2-l6.A",
+        "version": 6,
+        "file": "ch/ch-u2-clip-06-9bd161d9-v6.mp4",
+        "captions": "ch/ch-u2-clip-06-9bd161d9-v6.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 7,
+      "lessonId": "u2-l7",
+      "unit": 2,
+      "title": "听听，秋的声音",
+      "explain": {
+        "clipId": "ch.explain.u2-l7.A",
+        "version": 10,
+        "file": "ch/ch-u2-clip-07-465df3b2-v10.mp4",
+        "captions": "ch/ch-u2-clip-07-465df3b2-v10.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 8,
+      "lessonId": "u3-l8",
+      "unit": 3,
+      "title": "总也倒不了的老屋",
+      "explain": {
+        "clipId": "ch.explain.u3-l8.A",
+        "version": 3,
+        "file": "ch/ch-u3-clip-08-8512ec4b-v3.mp4",
+        "captions": "ch/ch-u3-clip-08-8512ec4b-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 9,
+      "lessonId": "u3-l9",
+      "unit": 3,
+      "title": "犟龟",
+      "explain": {
+        "clipId": "ch.explain.u3-l9.A",
+        "version": 5,
+        "file": "ch/ch-u3-clip-09-70c8c0a5-v5.mp4",
+        "captions": "ch/ch-u3-clip-09-70c8c0a5-v5.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 10,
+      "lessonId": "u3-l10",
+      "unit": 3,
+      "title": "小狗学叫",
+      "explain": {
+        "clipId": "ch.explain.u3-l10.A",
+        "version": 5,
+        "file": "ch/ch-u3-clip-10-b0d71008-v5.mp4",
+        "captions": "ch/ch-u3-clip-10-b0d71008-v5.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 11,
+      "lessonId": "u4-l11",
+      "unit": 4,
+      "title": "宝葫芦的秘密",
+      "explain": {
+        "clipId": "ch.explain.u4-l11.A",
+        "version": 4,
+        "file": "ch/ch-u4-clip-11-809dc8c3-v4.mp4",
+        "captions": "ch/ch-u4-clip-11-809dc8c3-v4.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 12,
+      "lessonId": "u4-l12",
+      "unit": 4,
+      "title": "在牛肚子里旅行",
+      "explain": {
+        "clipId": "ch.explain.u4-l12.A",
+        "version": 5,
+        "file": "ch/ch-u4-clip-12-bb181994-v5.mp4",
+        "captions": "ch/ch-u4-clip-12-bb181994-v5.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 13,
+      "lessonId": "u4-l13",
+      "unit": 4,
+      "title": "一块奶酪",
+      "explain": {
+        "clipId": "ch.explain.u4-l13.A",
+        "version": 3,
+        "file": "ch/ch-u4-clip-13-13d27a6f-v3.mp4",
+        "captions": "ch/ch-u4-clip-13-13d27a6f-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 14,
+      "lessonId": "u5-l14",
+      "unit": 5,
+      "title": "搭船的鸟",
+      "explain": {
+        "clipId": "ch.explain.u5-l14.A",
+        "version": 3,
+        "file": "ch/ch-u5-clip-14-ea22dc95-v3.mp4",
+        "captions": "ch/ch-u5-clip-14-ea22dc95-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 15,
+      "lessonId": "u5-l15",
+      "unit": 5,
+      "title": "金色的草地",
+      "explain": {
+        "clipId": "ch.explain.u5-l15.A",
+        "version": 5,
+        "file": "ch/ch-u5-clip-15-9bed7116-v5.mp4",
+        "captions": "ch/ch-u5-clip-15-9bed7116-v5.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 16,
+      "lessonId": "u6-l16",
+      "unit": 6,
+      "title": "富饶的西沙群岛",
+      "explain": {
+        "clipId": "ch.explain.u6-l16.A",
+        "version": 3,
+        "file": "ch/ch-u6-clip-16-8bea3c12-v3.mp4",
+        "captions": "ch/ch-u6-clip-16-8bea3c12-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 17,
+      "lessonId": "u6-l17",
+      "unit": 6,
+      "title": "海滨小城",
+      "explain": {
+        "clipId": "ch.explain.u6-l17.A",
+        "version": 4,
+        "file": "ch/ch-u6-clip-17-e719836b-v4.mp4",
+        "captions": "ch/ch-u6-clip-17-e719836b-v4.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 18,
+      "lessonId": "u6-l18",
+      "unit": 6,
+      "title": "美丽的小兴安岭",
+      "explain": {
+        "clipId": "ch.explain.u6-l18.A",
+        "version": 2,
+        "file": "ch/ch-u6-clip-18-dc983a63-v2.mp4",
+        "captions": "ch/ch-u6-clip-18-dc983a63-v2.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 19,
+      "lessonId": "u6-l19",
+      "unit": 6,
+      "title": "香港，璀璨的明珠",
+      "explain": {
+        "clipId": "ch.explain.u6-l19.A",
+        "version": 3,
+        "file": "ch/ch-u6-clip-19-c8f40aa4-v3.mp4",
+        "captions": "ch/ch-u6-clip-19-c8f40aa4-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 20,
+      "lessonId": "u7-l20",
+      "unit": 7,
+      "title": "古诗三首",
+      "explain": {
+        "clipId": "ch.explain.u7-l20.A",
+        "version": 3,
+        "file": "ch/ch-u7-clip-20-5eba7fa7-v3.mp4",
+        "captions": "ch/ch-u7-clip-20-5eba7fa7-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 21,
+      "lessonId": "u7-l21",
+      "unit": 7,
+      "title": "大自然的声音",
+      "explain": {
+        "clipId": "ch.explain.u7-l21.A",
+        "version": 3,
+        "file": "ch/ch-u7-clip-21-31dd328b-v3.mp4",
+        "captions": "ch/ch-u7-clip-21-31dd328b-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 22,
+      "lessonId": "u7-l22",
+      "unit": 7,
+      "title": "读不完的大书",
+      "explain": {
+        "clipId": "ch.explain.u7-l22.A",
+        "version": 3,
+        "file": "ch/ch-u7-clip-22-ae7f2471-v3.mp4",
+        "captions": "ch/ch-u7-clip-22-ae7f2471-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 23,
+      "lessonId": "u8-l23",
+      "unit": 8,
+      "title": "司马光",
+      "explain": {
+        "clipId": "ch.explain.u8-l23.A",
+        "version": 3,
+        "file": "ch/ch-u8-clip-23-7b76bde6-v3.mp4",
+        "captions": "ch/ch-u8-clip-23-7b76bde6-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 24,
+      "lessonId": "u8-l24",
+      "unit": 8,
+      "title": "一定要争气",
+      "explain": {
+        "clipId": "ch.explain.u8-l24.A",
+        "version": 3,
+        "file": "ch/ch-u8-clip-24-8ac01449-v3.mp4",
+        "captions": "ch/ch-u8-clip-24-8ac01449-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 25,
+      "lessonId": "u8-l25",
+      "unit": 8,
+      "title": "手术台就是阵地",
+      "explain": {
+        "clipId": "ch.explain.u8-l25.A",
+        "version": 3,
+        "file": "ch/ch-u8-clip-25-6ecce700-v3.mp4",
+        "captions": "ch/ch-u8-clip-25-6ecce700-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "lessonNo": 26,
+      "lessonId": "u8-l26",
+      "unit": 8,
+      "title": "一个粗瓷大碗",
+      "explain": {
+        "clipId": "ch.explain.u8-l26.A",
+        "version": 4,
+        "file": "ch/ch-u8-clip-26-6fd441d8-v4.mp4",
+        "captions": "ch/ch-u8-clip-26-6fd441d8-v4.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    }
+  ],
+  "units": [
+    {
+      "unit": 1,
+      "storyFilm": {
+        "id": null,
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "unit": 2,
+      "storyFilm": {
+        "id": null,
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "unit": 3,
+      "storyFilm": {
+        "id": null,
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "unit": 4,
+      "storyFilm": {
+        "id": null,
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "unit": 5,
+      "storyFilm": {
+        "id": null,
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "unit": 6,
+      "storyFilm": {
+        "id": null,
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "unit": 7,
+      "storyFilm": {
+        "id": null,
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    },
+    {
+      "unit": 8,
+      "storyFilm": {
+        "id": null,
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    }
+  ],
+  "unit1Clips": {
+    "note": "第一单元用按课分的片：导读、第1～3课（见 lessons）、园地篇；《会说话的种子坡》讲解片停用，不登记、不播放。",
+    "retired": [
+      "会说话的种子坡"
+    ],
+    "clips": [
+      {
+        "clipId": "ch.explain.u1-guide",
+        "title": "导读",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      },
+      {
+        "clipId": "ch.explain.u1-garden",
+        "title": "园地篇",
+        "version": null,
+        "file": null,
+        "captions": null,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "status": "待片"
+      }
+    ]
+  },
+  "unitFilms": [
+    {
+      "unit": 1,
+      "kind": "导读",
+      "title": "第一单元导读",
+      "film": {
+        "clipId": "ch.unit.ch-u1-guide-01",
+        "version": 1,
+        "file": "ch/ch-u1-guide-01-f8d4b6d3-v1.mp4",
+        "captions": "ch/ch-u1-guide-01-f8d4b6d3-v1.vtt",
+        "durationSec": 43.7,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 1,
+      "kind": "园地",
+      "title": "第一单元园地篇",
+      "film": {
+        "clipId": "ch.unit.ch-u1-garden-01",
+        "version": 1,
+        "file": "ch/ch-u1-garden-01-a3b2ecd3-v1.mp4",
+        "captions": "ch/ch-u1-garden-01-a3b2ecd3-v1.vtt",
+        "durationSec": 214.2,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 2,
+      "kind": "导读",
+      "title": "第二单元导读",
+      "film": {
+        "clipId": "ch.unit.ch-u2-guide-01",
+        "version": 5,
+        "file": "ch/ch-u2-guide-01-8046ad6c-v5.mp4",
+        "captions": "ch/ch-u2-guide-01-8046ad6c-v5.vtt",
+        "durationSec": 46.5,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 2,
+      "kind": "园地",
+      "title": "第二单元园地篇",
+      "film": {
+        "clipId": "ch.unit.ch-u2-garden-01",
+        "version": 7,
+        "file": "ch/ch-u2-garden-01-e989d26a-v7.mp4",
+        "captions": "ch/ch-u2-garden-01-e989d26a-v7.vtt",
+        "durationSec": 165.63,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 3,
+      "kind": "园地",
+      "title": "第三单元口语交际习作园地",
+      "film": {
+        "clipId": "ch.unit.ch-u3-garden-01",
+        "version": 4,
+        "file": "ch/ch-u3-garden-01-dea36db3-v4.mp4",
+        "captions": "ch/ch-u3-garden-01-dea36db3-v4.vtt",
+        "durationSec": 150.9,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 4,
+      "kind": "园地",
+      "title": "第四单元习作园地",
+      "film": {
+        "clipId": "ch.unit.ch-u4-garden-01",
+        "version": 5,
+        "file": "ch/ch-u4-garden-01-f606d5bf-v5.mp4",
+        "captions": "ch/ch-u4-garden-01-f606d5bf-v5.vtt",
+        "durationSec": 267.5,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 5,
+      "kind": "园地",
+      "title": "第五单元习作单元",
+      "film": {
+        "clipId": "ch.unit.ch-u5-garden-01",
+        "version": 4,
+        "file": "ch/ch-u5-garden-01-a6d2e188-v4.mp4",
+        "captions": "ch/ch-u5-garden-01-a6d2e188-v4.vtt",
+        "durationSec": 198.6,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 6,
+      "kind": "园地",
+      "title": "第六单元习作园地",
+      "film": {
+        "clipId": "ch.unit.ch-u6-garden-01",
+        "version": 5,
+        "file": "ch/ch-u6-garden-01-b1eca75c-v5.mp4",
+        "captions": "ch/ch-u6-garden-01-b1eca75c-v5.vtt",
+        "durationSec": 195.21,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 7,
+      "kind": "园地",
+      "title": "第七单元口语交际习作园地",
+      "film": {
+        "clipId": "ch.unit.ch-u7-garden-01",
+        "version": 5,
+        "file": "ch/ch-u7-garden-01-c635e579-v5.mp4",
+        "captions": "ch/ch-u7-garden-01-c635e579-v5.vtt",
+        "durationSec": 230.1,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 8,
+      "kind": "园地",
+      "title": "第八单元口语交际习作园地",
+      "film": {
+        "clipId": "ch.unit.ch-u8-garden-01",
+        "version": 3,
+        "file": "ch/ch-u8-garden-01-275bfc3f-v3.mp4",
+        "captions": "ch/ch-u8-garden-01-275bfc3f-v3.vtt",
+        "durationSec": 314.9,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    }
+  ]
+}

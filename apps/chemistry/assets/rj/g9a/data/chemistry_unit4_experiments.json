@@ -64,37 +64,188 @@
   "spotErrors": [
     {
       "id": "U4-X4-1-a",
+      "title": "过滤装置",
+      "figure": "images/spot/u4_filter.svg",
       "safety": "玻璃仪器轻拿轻放，不用手直接碰碎玻璃。",
+      "source": "人教版九年级上册 第四单元 实验4-2（P87）",
       "hotspots": [
         {
           "id": "level",
-          "rect": {"x": 0.1, "y": 0.2, "w": 0.45, "h": 0.12},
+          "rect": {
+            "x": 0.1,
+            "y": 0.28,
+            "w": 0.45,
+            "h": 0.14
+          },
           "label": "滤纸边缘与液面",
           "isError": true,
           "explain": "液面要低于滤纸边缘，否则液体会从滤纸与漏斗的缝隙流下，滤液仍然浑浊。"
         },
         {
           "id": "rod",
-          "rect": {"x": 0.58, "y": 0.05, "w": 0.14, "h": 0.35},
+          "rect": {
+            "x": 0.58,
+            "y": 0.05,
+            "w": 0.14,
+            "h": 0.35
+          },
           "label": "玻璃棒的位置",
           "isError": true,
           "explain": "倾倒液体时玻璃棒要靠在三层滤纸一边，用来引流并避免戳破滤纸。"
         },
         {
           "id": "paper",
-          "rect": {"x": 0.1, "y": 0.34, "w": 0.45, "h": 0.22},
+          "rect": {
+            "x": 0.1,
+            "y": 0.43,
+            "w": 0.45,
+            "h": 0.15
+          },
           "label": "滤纸与漏斗内壁",
           "isError": false,
           "explain": "滤纸紧贴漏斗内壁，中间没有气泡，这一处是正确的。"
         },
         {
           "id": "beaker",
-          "rect": {"x": 0.25, "y": 0.58, "w": 0.3, "h": 0.12},
+          "rect": {
+            "x": 0.25,
+            "y": 0.58,
+            "w": 0.3,
+            "h": 0.12
+          },
           "label": "漏斗下端管口",
           "isError": true,
           "explain": "漏斗下端管口要紧靠烧杯内壁，防止滤液溅出。"
         }
-      ]
+      ],
+      "fix": {
+        "base": "images/fix/filter/base.svg",
+        "startLabel": "开始过滤",
+        "success": {
+          "layer": "images/fix/filter/fx_clear.svg",
+          "note": "滤液是清的！三处都改对、液体沿玻璃棒慢慢倒，过滤才能把不溶性杂质留在滤纸上。"
+        },
+        "parts": [
+          {
+            "id": "level",
+            "label": "液面",
+            "at": {
+              "x": 0.3,
+              "y": 0.2
+            },
+            "states": [
+              {
+                "label": "液面高过滤纸边缘",
+                "layer": "images/fix/filter/level_wrong.svg",
+                "correct": false,
+                "why": "液面高过滤纸边缘，液体会从滤纸和漏斗的缝隙流下去，滤液仍然浑浊。",
+                "effect": "images/fix/filter/fx_turbid.svg",
+                "effectAnim": "rise",
+                "effectOrigin": {
+                  "x": 0.5,
+                  "y": 0.9
+                }
+              },
+              {
+                "label": "液面低于滤纸边缘",
+                "layer": "images/fix/filter/level_right.svg",
+                "correct": true,
+                "why": "液面要低于滤纸边缘，液体才只能从滤纸里滤过去。"
+              }
+            ]
+          },
+          {
+            "id": "rod",
+            "label": "玻璃棒",
+            "at": {
+              "x": 0.8,
+              "y": 0.1
+            },
+            "states": [
+              {
+                "label": "玻璃棒竖在漏斗外面",
+                "layer": "images/fix/filter/rod_wrong.svg",
+                "correct": false,
+                "why": "玻璃棒没有靠在三层滤纸一边：倒液体时没有引流，冲力大会戳破滤纸，滤液就浑了。",
+                "effect": "images/fix/filter/fx_torn.svg",
+                "effectAnim": "burst",
+                "effectOrigin": {
+                  "x": 0.38,
+                  "y": 0.52
+                }
+              },
+              {
+                "label": "玻璃棒靠在三层滤纸一边",
+                "layer": "images/fix/filter/rod_right.svg",
+                "correct": true,
+                "why": "倾倒液体时玻璃棒要靠在三层滤纸一边，用来引流，并避免戳破滤纸。"
+              }
+            ]
+          },
+          {
+            "id": "stem",
+            "label": "漏斗下端管口",
+            "at": {
+              "x": 0.2,
+              "y": 0.74
+            },
+            "states": [
+              {
+                "label": "管口悬在烧杯中间",
+                "layer": "images/fix/filter/stem_wrong.svg",
+                "correct": false,
+                "why": "漏斗下端管口没有靠烧杯内壁，滤液会溅出来。",
+                "effect": "images/fix/filter/fx_splash.svg",
+                "effectAnim": "burst",
+                "effectOrigin": {
+                  "x": 0.37,
+                  "y": 0.7
+                }
+              },
+              {
+                "label": "管口紧靠烧杯内壁",
+                "layer": "images/fix/filter/stem_right.svg",
+                "correct": true,
+                "why": "漏斗下端管口要紧靠烧杯内壁，滤液顺着杯壁流下，不会溅出。"
+              }
+            ]
+          }
+        ],
+        "pour": {
+          "intro": "装置改对了。按住「倒液体」，沿玻璃棒往漏斗里倒；倒得太快，液面会超过滤纸边缘。松手让液体慢慢滤下去，攒够滤液就完成。",
+          "button": "按住倒液体",
+          "streamFrom": {
+            "x": 72,
+            "y": 6
+          },
+          "streamTo": {
+            "x": 49,
+            "y": 37
+          },
+          "rimY": 30,
+          "edgeY": 38,
+          "bottomY": 55,
+          "coneTop": {
+            "x1": 10,
+            "x2": 56
+          },
+          "coneBottom": {
+            "x1": 34,
+            "x2": 39.6
+          },
+          "beakerX1": 25,
+          "beakerX2": 61,
+          "beakerBottom": 91,
+          "beakerTop": 76,
+          "overflowNote": "倒太快了，液面超过了滤纸边缘，一部分液体从滤纸和漏斗的缝隙流下去，滤液浑了。松手等液面降下来再倒。",
+          "hideParts": [
+            "level"
+          ],
+          "pourRate": 0.55,
+          "drainRate": 0.25,
+          "partialNote": "过滤完成，不过有几次倒太快，一部分滤液是浑的。下次沿玻璃棒慢一点倒，滤液就是清的。"
+        }
+      }
     }
   ],
   "matches": [
@@ -104,9 +255,18 @@
       "safety": "通电、可燃气体：先读提示；只观察教材规定的演示，不自行配制导电液，不在家操作。",
       "prompt": "把水通电实验中的现象与对应的结论配起来。",
       "pairs": [
-        {"left": "一极的气体使燃着的木条燃得更旺", "right": "该气体是氧气，支持燃烧"},
-        {"left": "另一极的气体能够燃烧", "right": "该气体是氢气，具有可燃性"},
-        {"left": "水通电后生成两种气体", "right": "说明水由氢、氧两种元素组成"}
+        {
+          "left": "一极的气体使燃着的木条燃得更旺",
+          "right": "该气体是氧气，支持燃烧"
+        },
+        {
+          "left": "另一极的气体能够燃烧",
+          "right": "该气体是氢气，具有可燃性"
+        },
+        {
+          "left": "水通电后生成两种气体",
+          "right": "说明水由氢、氧两种元素组成"
+        }
       ],
       "explain": "水通电分解生成氢气和氧气，由此可知水由氢、氧两种元素组成。",
       "source": "人教版九年级上册 实验活动 2"
@@ -117,12 +277,21 @@
       "safety": "",
       "prompt": "把物质与它所属的类别配起来。",
       "pairs": [
-        {"left": "氧气 O2", "right": "单质：只含一种元素的纯净物"},
-        {"left": "水 H2O", "right": "氧化物：含两种元素且其中一种是氧"},
-        {"left": "氯化钠 NaCl", "right": "化合物，但不含氧元素，不是氧化物"}
+        {
+          "left": "氧气 O₂",
+          "right": "单质：只含一种元素的纯净物"
+        },
+        {
+          "left": "水 H₂O",
+          "right": "氧化物：含两种元素且其中一种是氧"
+        },
+        {
+          "left": "氯化钠 NaCl",
+          "right": "化合物，但不含氧元素，不是氧化物"
+        }
       ],
       "explain": "单质由同种元素组成；化合物由不同种元素组成；氧化物是含氧的两种元素组成的化合物。",
-      "source": "人教版九年级上册 课题3 化学式与化合价"
+      "source": "人教版九年级上册 第四单元课题3 物质组成的表示（P96–P101）"
     },
     {
       "id": "U4-X4-3-e",
@@ -130,13 +299,25 @@
       "safety": "",
       "prompt": "把元素与它在常见化合物中的化合价配起来。",
       "pairs": [
-        {"left": "水中的氢元素 H", "right": "+1 价"},
-        {"left": "水中的氧元素 O", "right": "-2 价"},
-        {"left": "氯化钠中的氯元素 Cl", "right": "-1 价"},
-        {"left": "氧化镁中的镁元素 Mg", "right": "+2 价"}
+        {
+          "left": "水中的氢元素 H",
+          "right": "+1 价"
+        },
+        {
+          "left": "水中的氧元素 O",
+          "right": "-2 价"
+        },
+        {
+          "left": "氯化钠中的氯元素 Cl",
+          "right": "-1 价"
+        },
+        {
+          "left": "氧化镁中的镁元素 Mg",
+          "right": "+2 价"
+        }
       ],
-      "explain": "化合物里正负化合价代数和为零：H2O 中 2×(+1)+(-2)=0；NaCl 中 (+1)+(-1)=0。记住常见化合价，才能推出化学式。",
-      "source": "人教版九年级上册 课题3 化学式与化合价"
+      "explain": "化合物里正负化合价代数和为零：H₂O 中 2×(+1)+(-2)=0；NaCl 中 (+1)+(-1)=0。记住常见化合价，才能推出化学式。",
+      "source": "人教版九年级上册 第四单元课题3 物质组成的表示（P96–P101）"
     }
   ]
 }

@@ -104,7 +104,7 @@
     {
       "en": "bear",
       "zh": "熊",
-      "example": "The bear is brown.",
+      "example": "a brown bear",
       "imageAsset": "assets/art/pep/words/bear.svg",
       "audioAsset": "assets/audio/bear.wav",
       "slowAudioAsset": "assets/audio/slow/bear.wav"
@@ -112,7 +112,7 @@
     {
       "en": "duck",
       "zh": "鸭子",
-      "example": "The duck is yellow.",
+      "example": "a yellow duck",
       "imageAsset": "assets/art/pep/words/duck.svg",
       "audioAsset": "assets/audio/duck.wav",
       "slowAudioAsset": "assets/audio/slow/duck.wav"
@@ -120,7 +120,7 @@
     {
       "en": "sea",
       "zh": "大海",
-      "example": "The sea is blue.",
+      "example": "blue sea",
       "imageAsset": "assets/art/pep/words/sea.svg",
       "audioAsset": "assets/audio/sea.wav",
       "slowAudioAsset": "assets/audio/slow/sea.wav"
@@ -148,7 +148,7 @@
       "usage": "问颜色用 What colour is it?。",
       "examples": [
         "What colour is it?",
-        "What colour is the bird?"
+        "What colour is it?"
       ]
     },
     {

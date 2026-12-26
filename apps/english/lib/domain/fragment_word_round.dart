@@ -22,13 +22,38 @@ List<String> splitFragments(String word) {
 }
 
 class FragmentWordRound {
-  FragmentWordRound({required List<FragmentWord> words, int count = 3})
-    : words = words.take(count).toList() {
+  /// 一局默认 6 个词（EN-T-507）：[words] 先取 [count] 个，再按词长由短到长排，
+  /// 后半局每个词多放一片干扰碎片。
+  FragmentWordRound({required List<FragmentWord> words, int count = 6})
+    : words = _byLength(words.take(count).toList()) {
     if (this.words.isEmpty) throw ArgumentError('words must not be empty');
     _load();
   }
 
   final List<FragmentWord> words;
+
+  static List<FragmentWord> _byLength(List<FragmentWord> w) {
+    final idx = {for (var i = 0; i < w.length; i++) w[i]: i};
+    return [...w]..sort((a, b) {
+      final c = a.word.length.compareTo(b.word.length);
+      return c != 0 ? c : idx[a]!.compareTo(idx[b]!);
+    });
+  }
+
+  /// 本词是否带干扰碎片：后半局的词（至少 4 个词的一局里）。
+  bool get hasDistractor => words.length >= 4 && _index >= words.length ~/ 2;
+
+  /// 干扰碎片：别的词里的碎片，且不在本词的碎片里（点它一定是错的）。
+  String? _distractor() {
+    final own = splitFragments(current.word).toSet();
+    for (final w in words) {
+      for (final f in splitFragments(w.word)) {
+        if (!own.contains(f)) return f;
+      }
+    }
+    return null;
+  }
+
   int _index = 0;
   final List<String> _picked = [];
   List<String> _pool = [];
@@ -50,6 +75,12 @@ class FragmentWordRound {
     // 确定性打乱：反转顺序；若与原序相同（单片或回文）则轮转一位，保证碎片散着摆。
     var p = frags.reversed.toList();
     if (p.length > 1 && _same(p, frags)) p = [...p.skip(1), p.first];
+    if (hasDistractor) {
+      final d = _distractor();
+      if (d != null) {
+        p = [...p.take(p.length ~/ 2), d, ...p.skip(p.length ~/ 2)];
+      }
+    }
     _pool = p;
     _picked.clear();
     _usedPool.clear();
@@ -68,6 +99,7 @@ class FragmentWordRound {
       return FragmentMove.ignored;
     }
     final target = splitFragments(current.word);
+    if (_picked.length >= target.length) return FragmentMove.ignored;
     if (_pool[i] != target[_picked.length]) return FragmentMove.wrong;
     _picked.add(_pool[i]);
     _usedPool.add(i);

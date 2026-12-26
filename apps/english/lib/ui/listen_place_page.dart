@@ -1,5 +1,8 @@
 import 'package:lelexue_english/ui/en_tile.dart';
 
+import 'en_drag_build_view.dart';
+import 'word_icon.dart';
+
 import '../feedback_entry.dart';
 
 import 'dart:convert';
@@ -8,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart' show BuildResult;
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/caption_store.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/listen_place_adapter.dart';
@@ -48,6 +52,12 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
   String? _message;
   bool _finished = false;
 
+  /// 听力辅助：本题已听的遍数；字幕由共通 AudioCaption 控制（听满两遍才可看字，S-76-a）。
+  int _listens = 0;
+
+  /// 答错后才给图提示：没听就不能靠看图配对。
+  bool _hintPictures = false;
+
   @override
   void initState() {
     super.initState();
@@ -69,17 +79,29 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
     _round = items.isEmpty ? null : ListenPlaceRound(items: items, seed: _seed);
     _message = null;
     _finished = false;
+    _listens = 0;
+    _hintPictures = false;
     if (_round != null) {
+      // 第一题自动放一遍，但不记数：网页要点一下才允许播放，学生点喇叭听过后才能摆。
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && _round != null) _speech.speak(_round!.current.audioId);
       });
     }
   }
 
+  /// 播放本题指令并记一遍。
+  void _listen() {
+    final r = _round;
+    if (r == null) return;
+    _speech.speak(r.current.audioId);
+    setState(() => _listens++);
+  }
+
   void _afterSubmit(BuildResult result) {
     final r = _round!;
     final ok = r.noteResult(result.completed);
     setState(() {
+      if (!ok) _hintPictures = true;
       _message = ok
           ? '摆对了！${r.current.prompt}'
           : r.justSimplified
@@ -97,9 +119,11 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
       } else {
         r.next();
         _message = null;
+        _listens = 0;
+        _hintPictures = false;
       }
     });
-    if (!_finished) _speech.speak(r.current.audioId);
+    if (!_finished) _listen();
   }
 
   @override
@@ -124,7 +148,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
         if (_finished) {
           return EnglishSettlement(
             key: const ValueKey('listen-place-result'),
-            firstTryCorrect: (r.total - r.totalWrong).clamp(0, r.total),
+            firstTryCorrect: r.firstTryCorrect.clamp(0, r.total),
             total: r.total,
             learned: [
               for (final s in r.learned)
@@ -139,53 +163,94 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
           subject: 'english',
           title: '听音摆放',
           phase: 1,
-          step: r.index,
+          // EN-T-505：摆对这一题后进度就加一（原来摆对了还显示 0/N）。
+          step: r.index + (r.itemDone ? 1 : 0),
           total: r.total,
           onClose: close,
           report: englishReportButton(gameId: 'listen_place'),
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Text(
-                '听指令，把物品拖到对应的位置',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 18),
-              ),
-              TextButton.icon(
-                key: const ValueKey('listen-place-listen'),
-                onPressed: () => _speech.speak(item.audioId),
-                icon: const Icon(Icons.volume_up),
-                label: const Text('再听一遍'),
-              ),
-              Text(
-                '位置：${item.slots.map((s) => '${s.label}（${s.zh}）').join('　')}',
-                textAlign: TextAlign.center,
-              ),
-              EnDragScope(
-                child: DragBuildView(
-                  key: ValueKey('listen-place-${r.index}-${r.engine.hashCode}'),
-                  engine: r.engine,
-                  submitLabel: '检查',
-                  undoLabel: '撤回',
-                  clearLabel: '清空',
-                  onSubmitted: _afterSubmit,
-                ),
-              ),
-              if (_message != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(_message!, textAlign: TextAlign.center),
-                ),
-              if (r.itemDone)
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: LxButton.primary(
-                    key: const ValueKey('listen-place-next'),
-                    label: r.isFinished ? '看结果' : '下一题',
-                    onPressed: _next,
+          body: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  '听指令：先点物品，再点位置（也可以拖）',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: LxTheme.fontFamily,
+                    fontSize: 18,
                   ),
                 ),
-            ],
+                TextButton.icon(
+                  key: const ValueKey('listen-place-listen'),
+                  onPressed: _listen,
+                  icon: const Icon(Icons.volume_up),
+                  label: const Text('再听一遍'),
+                ),
+                if (r.itemDone)
+                  Text(
+                    item.prompt,
+                    key: const ValueKey('listen-place-caption'),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: LxTheme.fontFamily,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  )
+                else
+                  AudioCaption(
+                    key: const ValueKey('listen-place-audio-caption'),
+                    text: item.prompt,
+                    playedCount: _listens,
+                    settings: englishCaptions,
+                    resetKey: '${r.index}-$_seed',
+                  ),
+                if (_listens == 0 && !r.itemDone)
+                  const Text(
+                    '先点喇叭听指令，听完再摆',
+                    key: ValueKey('listen-place-listen-first'),
+                    textAlign: TextAlign.center,
+                  ),
+                IgnorePointer(
+                  key: const ValueKey('listen-place-gate'),
+                  ignoring: _listens == 0 && !r.itemDone,
+                  child: Opacity(
+                    opacity: _listens == 0 && !r.itemDone ? 0.45 : 1,
+                    child: EnDragScope(
+                      child: EnBuildView(
+                        key: ValueKey(
+                          'listen-place-${r.index}-${r.engine.hashCode}',
+                        ),
+                        engine: r.engine,
+                        submitLabel: '检查',
+                        undoLabel: '撤回',
+                        clearLabel: '清空',
+                        tapSelects: true,
+                        partPicture: (id) => wordArtPicture(id, size: 34),
+                        slotPicture: (slot) => _hintPictures || r.itemDone
+                            ? wordArtPicture(slot.id, size: 38)
+                            : const SizedBox(height: 38),
+                        onSubmitted: _afterSubmit,
+                      ),
+                    ),
+                  ),
+                ),
+                if (_message != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(_message!, textAlign: TextAlign.center),
+                  ),
+                if (r.itemDone)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: LxButton.primary(
+                      key: const ValueKey('listen-place-next'),
+                      label: r.isFinished ? '看结果' : '下一题',
+                      onPressed: _next,
+                    ),
+                  ),
+              ],
+            ),
           ),
         );
       },

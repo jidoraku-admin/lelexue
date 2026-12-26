@@ -35,24 +35,37 @@ void main() {
   test('每题 4 槽位、6 部件（2 个干扰项），引擎可启动', () {
     expect(data.builds.length, 2);
     for (final b in data.builds) {
-      expect(b.slots.length, 4);
-      expect(b.parts.length, 6);
+      // 水到空气那题多一个「反向延长线」槽；玻璃砖那题只拼入射、法线、折射 3 个槽。
+      expect(b.slots.length, b.id == 'refr-pool' ? 4 : 3);
+      expect(b.parts.length, b.id == 'refr-pool' ? 6 : 5);
       expect(b.parts.every((p) => p.label.isNotEmpty), isTrue);
       DragBuildEngine().start(buildRefractionConfig(data, b, onAnswer: (_) {}));
     }
   });
 
-  test('judge：只有向法线偏折的折射光线才对', () {
+  test('池底硬币那一题：光从水射向空气，应远离法线偏折（PH-IN-109）', () {
+    final pool = data.builds.first;
+    expect(pool.id, 'refr-pool');
+    expect(pool.from, '水');
+    expect(pool.to, '空气');
+    expect(data.bendFor(pool.from, pool.to), 'away');
+    expect(pool.slots.firstWhere((s) => s.id == 'incident').label, contains('水中'));
+    expect(pool.slots.firstWhere((s) => s.id == 'refracted').label, contains('空气中'));
+  });
+
+  test('judge：折射光线的偏折方向要与介质一致（水到空气远离、空气到玻璃向法线）', () {
     final b = data.builds.first;
     final cfg = buildRefractionConfig(data, b, onAnswer: (_) {});
+    final right = 'p-${data.bendFor(b.from, b.to)}';
     final good = <String, String>{
       'incident': 'p-incident',
       'normal': 'p-normal',
-      'refracted': 'p-toward',
+      'refracted': right,
       'apparent': 'p-apparent',
     };
     expect(cfg.judge!(good).correct, isTrue);
-    final bad = Map<String, String>.of(good)..['refracted'] = 'p-away';
+    final bad = Map<String, String>.of(good)
+      ..['refracted'] = right == 'p-toward' ? 'p-away' : 'p-toward';
     final r = cfg.judge!(bad);
     expect(r.correct, isFalse);
     expect(r.perSlot!['refracted'], isFalse);
@@ -73,6 +86,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(home: Ch04RefractionSeriesPage(source: src)),
     );
+    // 走查：预测前就要有折射示意图（分界面、法线、入射光线）。
+    expect(find.byKey(const Key('refr-figure')), findsOneWidget);
     for (var i = 0; i < 2; i++) {
       await tester.tap(find.text('向法线偏折').first);
       await tester.pump();
@@ -80,11 +95,12 @@ void main() {
       await tester.pump();
     }
     for (var i = 0; i < 2; i++) {
-      for (final (part, slot) in const [
+      // 第 1 条光路（池底硬币，水到空气）远离法线；第 2 条（空气到玻璃）向法线。
+      for (final (part, slot) in [
         ('p-incident', 'incident'),
         ('p-normal', 'normal'),
-        ('p-toward', 'refracted'),
-        ('p-apparent', 'apparent'),
+        (i == 0 ? 'p-away' : 'p-toward', 'refracted'),
+        if (i == 0) ('p-apparent', 'apparent'),
       ]) {
         await tester.tap(find.byKey(ValueKey('part-$part')));
         await tester.pump();
@@ -96,7 +112,7 @@ void main() {
       await tester.tap(find.byKey(const Key('refr-build-next')));
       await tester.pump();
     }
-    expect(find.textContaining('获得 2★'), findsOneWidget);
+    expect(find.textContaining('光路完成 2 / 2'), findsOneWidget);
     expectSettlementShown();
     await expectLater(
       find.byType(MaterialApp),
@@ -121,7 +137,7 @@ void main() {
       MaterialApp(
         home: Ch04RefractionSeriesPage(
           loader: () async =>
-              '{"indices": {}, "predictions": [], "builds": [], "texts": {}}',
+              '{"bendRank": {}, "predictions": [], "builds": [], "texts": {}}',
         ),
       ),
     );

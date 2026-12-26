@@ -751,13 +751,19 @@ class _MathEntryState extends State<MathEntry> {
     }
   }
 
-  /// 横幅上的「当前单元」：已开放的最后一个单元（至少第 1 单元）。
+  /// 横幅上的「当前单元」：第一个已开放且还有未学课的单元（MA-132）；
+  /// 全部学完或没有课表数据时落在已开放的最后一个单元（至少第 1 单元）。
   UnitSpec _currentUnit() {
-    var cur = unitSpecFor(1)!;
+    var last = unitSpecFor(1)!;
     for (final u in mathUnitManifest) {
-      if (u.unitNo > 1 && _unlocks.isUnlocked(u.unitNo, _ledger.level)) cur = u;
+      if (u.unitNo != 1 && !_unlocks.isUnlocked(u.unitNo, _ledger.level)) {
+        continue;
+      }
+      last = u;
+      final lessons = lessonsOfUnit(u.unitNo).where((l) => !l.extension);
+      if (lessons.any((l) => !_learned.contains(learnLessonId(l)))) return u;
     }
-    return cur;
+    return last;
   }
 
   void _openContinue() {
@@ -818,8 +824,9 @@ class _MathEntryState extends State<MathEntry> {
                 thumb: _unitThumb(u),
                 thumbFallback: MathCatalogRegistry.current.subjectArt,
                 locked: !_unlocks.isUnlocked(u.unitNo, _ledger.level),
+                // 已开放的单元和第 1 单元一样带「（N 个知识点，M 题）」；未开放的写升级条件。
                 title: _unlocks.isUnlocked(u.unitNo, _ledger.level)
-                    ? '${mathUnitLabel(u.unitNo)} ${u.title}'
+                    ? u.entryText
                     : '${mathUnitLabel(u.unitNo)} ${u.title}（升到 ${_unlocks.levelFor(u.unitNo)} 级开放）',
                 onTap: () => _openIsland(u),
               ),

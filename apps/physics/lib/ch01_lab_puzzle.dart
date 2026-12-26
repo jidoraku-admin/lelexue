@@ -164,6 +164,10 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
       final next = tierAfterMisses(_tier, misses);
       final lowered = next != _tier;
       _tier = next;
+      if (lowered) {
+        _slope = 0;
+        _start = 0;
+      }
       _tip =
           d.text(low ? 'tipLow' : 'tipHigh') +
           (lowered ? d.text('tipLowered') : '');
@@ -177,7 +181,7 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
       return LessonScaffold(
         subject: 'physics',
         title: '',
-        phase: 1,
+        phase: 2,
         onClose: () => Navigator.of(context).maybePop(),
         body: Center(
           child: _error != null
@@ -194,7 +198,7 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
     return LessonScaffold(
       subject: 'physics',
       title: d.text('pageTitle'),
-      phase: 1,
+      phase: 2,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: 'ch01_lab_puzzle',
@@ -219,6 +223,8 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
                     _solved = false;
                     _misses = 0;
                     _tip = null;
+                    _slope = 0;
+                    _start = 0;
                   }),
                 ),
             ],
@@ -288,6 +294,7 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
                 ),
               ],
               onNext: () => Navigator.of(context).maybePop(),
+              onBackToLesson: () => Navigator.of(context).maybePop(),
             ),
           ],
         ],

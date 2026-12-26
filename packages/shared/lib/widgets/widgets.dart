@@ -3,6 +3,7 @@
 library widgets;
 
 export 'answer_feedback.dart';
+export 'audio_caption.dart';
 export 'badge_wall.dart';
 export 'balance_scale.dart';
 export 'coin_counter.dart';
@@ -10,6 +11,7 @@ export 'drag_build_view.dart';
 export 'feedback_settings_panel.dart';
 export 'game_submit_button.dart';
 export 'growth_avatar.dart';
+export 'learned_overview_card.dart';
 export 'level_badge.dart';
 export 'lunxue_shell.dart';
 export 'lx_frame.dart';

@@ -1,3 +1,4 @@
+import '../data/english_assets.dart';
 import '../feedback_entry.dart';
 
 import 'dart:async';
@@ -19,6 +20,7 @@ import '../domain/unit.dart';
 import '../domain/grammar_note.dart';
 import '../domain/knowledge_points.dart';
 import '../domain/learn_content.dart';
+import '../domain/question_error_explanation.dart';
 import '../domain/learned_summary.dart';
 import '../domain/immediate_feedback.dart';
 import 'error_explanation_card.dart';
@@ -530,13 +532,22 @@ class _LevelPageState extends State<LevelPage> {
   /// 答错时的讲解卡（WBS 7.3～7.5）：预写错因卡 + 本题知识点对应的语法小讲解。
   Widget _wrongCards(Question q) {
     final content = learnContentForUnit(widget.store.unitCode);
-    if (content == null) return const SizedBox.shrink();
-    final ee = content.errorBank.lookup(errorKindForStage(widget.level.stage));
+    final kind = errorKindForStage(widget.level.stage);
+    // EN-T-465：先按本题生成讲解（题目是什么、选了什么、该选什么），没有再退回单元泛讲解。
+    final ee =
+        explanationForQuestion(
+          q,
+          run.lastChoice,
+          kind: kind,
+          vocab: content?.vocab ?? const [],
+        ) ??
+        content?.errorBank.lookup(kind);
+    if (content == null && ee == null) return const SizedBox.shrink();
     final pattern = widget.knowledgePoints
         .where((k) => k.id == q.knowledgePointId)
         .map((k) => k.pattern)
         .firstOrNull;
-    final notes = pattern == null
+    final notes = pattern == null || content == null
         ? const <GrammarNote>[]
         : grammarNotesForPattern(pattern, content.grammar);
     return Column(
@@ -591,8 +602,10 @@ class _LevelPageState extends State<LevelPage> {
   Widget _result(BuildContext context) {
     final passed = run.passed;
     final isBoss = widget.level.isBoss;
-    final learnedNames =
-        learnedPointNames(run.firstAnswers, widget.knowledgePoints);
+    final learnedNames = learnedPointNames(
+      run.firstAnswers,
+      widget.knowledgePoints,
+    );
     final learned = <SettlementLearnedItem>[
       for (final k in widget.knowledgePoints)
         if (learnedNames.contains(k.name))
@@ -630,8 +643,8 @@ class _LevelPageState extends State<LevelPage> {
                     key: n == '你用上了新的知识'
                         ? const ValueKey('knowledge-used')
                         : n.startsWith('本次学会了')
-                            ? const ValueKey('learned-summary')
-                            : null,
+                        ? const ValueKey('learned-summary')
+                        : null,
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -670,7 +683,7 @@ class _Dialogue extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        SvgPicture.asset(speaker.asset, width: 72, height: 72),
+        SvgPicture.asset(bundle: englishBundle, speaker.asset, width: 72, height: 72),
         const SizedBox(width: 8),
         Expanded(
           child: Column(

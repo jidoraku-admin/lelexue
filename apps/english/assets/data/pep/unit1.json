@@ -132,12 +132,12 @@
    ],
    "words": [
     "name",
-    "nice",
     "ear",
     "hand",
     "eye",
     "mouth",
-    "arm"
+    "arm",
+    "nice"
    ]
   },
   {
@@ -168,5 +168,12 @@
     "share"
    ]
   }
- ]
+ ],
+ "storyFilm": {
+  "id": "english.pep.g3a.u1.story",
+  "title": "新来的邻居",
+  "url": "en/en-u1-story-01-f174cdff-v2.mp4",
+  "durationSec": 54,
+  "version": 2
+ }
 }

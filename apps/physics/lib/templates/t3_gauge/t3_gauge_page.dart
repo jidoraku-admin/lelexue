@@ -42,6 +42,9 @@ class _T3GaugePageState extends State<T3GaugePage> {
   final Set<String> _played = {};
   T3Scene? _scene;
   double _pos = 0;
+
+  /// 拖动累计的未取整位置（慢拖每个事件只动 1px，直接对取整后的位置再取整会拖不动）。
+  double _posRaw = 0;
   bool _zoom = false;
   double _base = 0;
   final List<bool> _results = [];
@@ -85,6 +88,7 @@ class _T3GaugePageState extends State<T3GaugePage> {
   void _enter(T3Scene s) {
     _scene = s;
     _pos = s.objStart;
+    _posRaw = s.objStart;
     _base = s.gauge.min;
     _misses = 0;
     _solved = false;
@@ -96,10 +100,12 @@ class _T3GaugePageState extends State<T3GaugePage> {
 
   void _drag(double dx, double width) {
     final g = _scene!.gauge;
-    final raw = _pos + dx / width * (g.max - g.min);
+    final hi = g.max - _scene!.objLength;
+    final raw = (_posRaw + dx / width * (g.max - g.min)).clamp(g.min, hi).toDouble();
+    _posRaw = raw;
     final snapped = (raw / g.division).round() * g.division;
     setState(() {
-      _pos = snapped.clamp(g.min, g.max - _scene!.objLength).toDouble();
+      _pos = snapped.clamp(g.min, hi).toDouble();
     });
   }
 
@@ -379,7 +385,7 @@ class _GaugePainter extends CustomPainter {
         final tp = TextPainter(
           text: TextSpan(
             text: zoom ? v.toStringAsFixed(1) : v.toStringAsFixed(0),
-            style: TextStyle(color: ink, fontSize: zoom ? 10 : 11),
+            style: TextStyle(fontFamily: LxTheme.fontFamily, color: ink, fontSize: zoom ? 12 : 11),
           ),
           textDirection: TextDirection.ltr,
         )..layout();

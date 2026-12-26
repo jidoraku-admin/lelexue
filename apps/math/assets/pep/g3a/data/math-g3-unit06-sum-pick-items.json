@@ -10,7 +10,7 @@
    "itemType": "math.build",
    "variant": "sum_pick",
    "knowledgePoint": "math.g3.v1.u06.k006",
-   "prompt": "数字是几个五分之一。框出加起来是 5 的相邻数，5 个五分之一就是 1。",
+   "prompt": "每个数表示有几个 1/5。框出相邻的数，让它们加起来是 5：5 个 1/5 合起来就是 1。",
    "target": 5,
    "rows": [
     [

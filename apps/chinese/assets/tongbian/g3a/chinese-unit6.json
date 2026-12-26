@@ -270,74 +270,116 @@
   },
   "stepB_cardplay": {
     "start": {
-      "id": "c-start-tan",
-      "char": "滩",
-      "pinyin": "tān",
-      "radical": "氵",
-      "lesson": 17
+      "id": "c-qi",
+      "char": "栖",
+      "pinyin": "qī",
+      "radical": "生字",
+      "lesson": 16
     },
     "hand": [
+      {
+        "id": "c-lan",
+        "char": "懒",
+        "pinyin": "lǎn",
+        "radical": "生字",
+        "lesson": 16
+      },
+      {
+        "id": "c-u6-9976",
+        "char": "饶",
+        "pinyin": "ráo",
+        "radical": "生字",
+        "lesson": 16
+      },
+      {
+        "id": "c-u6-4f18",
+        "char": "优",
+        "pinyin": "yōu",
+        "radical": "生字",
+        "lesson": 16
+      },
+      {
+        "id": "c-start-tan",
+        "char": "滩",
+        "pinyin": "tān",
+        "radical": "生字",
+        "lesson": 17
+      },
       {
         "id": "c-bin",
         "char": "滨",
         "pinyin": "bīn",
-        "radical": "氵",
+        "radical": "生字",
         "lesson": 17
       },
       {
         "id": "c-yu",
         "char": "渔",
         "pinyin": "yú",
-        "radical": "氵",
+        "radical": "生字",
+        "lesson": 17
+      },
+      {
+        "id": "c-cai",
+        "char": "睬",
+        "pinyin": "cǎi",
+        "radical": "生字",
         "lesson": 17
       },
       {
         "id": "c-jin",
         "char": "浸",
         "pinyin": "jìn",
-        "radical": "氵",
+        "radical": "生字",
         "lesson": 18
-      },
-      {
-        "id": "c-qi",
-        "char": "栖",
-        "pinyin": "qī",
-        "radical": "木",
-        "lesson": 16
       },
       {
         "id": "c-mian",
         "char": "眠",
         "pinyin": "mián",
-        "radical": "目",
+        "radical": "生字",
         "lesson": 18
       },
       {
-        "id": "c-cai",
-        "char": "睬",
-        "pinyin": "cǎi",
-        "radical": "目",
-        "lesson": 17
+        "id": "c-u6-5174",
+        "char": "兴",
+        "pinyin": "xīng",
+        "radical": "生字",
+        "lesson": 18
       },
       {
-        "id": "c-lan",
-        "char": "懒",
-        "pinyin": "lǎn",
-        "radical": "忄",
-        "lesson": 16
+        "id": "c-u6-878d",
+        "char": "融",
+        "pinyin": "róng",
+        "radical": "生字",
+        "lesson": 18
       },
       {
         "id": "c-ao",
         "char": "澳",
         "pinyin": "ào",
-        "radical": "氵",
+        "radical": "生字",
         "lesson": 19
       },
       {
         "id": "c-ban",
         "char": "扮",
         "pinyin": "bàn",
-        "radical": "扌",
+        "radical": "生字",
+        "lesson": 19
+      },
+      {
+        "id": "c-u6-8d38",
+        "char": "贸",
+        "pinyin": "mào",
+        "radical": "生字",
+        "lesson": 19
+      },
+      {
+        "id": "c-u6-6127",
+        "char": "愧",
+        "pinyin": "kuì",
+        "radical": "生字",
         "lesson": 19
       }
     ]
@@ -345,73 +387,61 @@
   "stepC_falling": {
     "targets": [
       {
-        "id": "t-bin",
-        "char": "滨",
-        "radical": "氵",
-        "lesson": 17
-      },
-      {
-        "id": "t-tan",
-        "char": "滩",
-        "radical": "氵",
-        "lesson": 17
-      },
-      {
-        "id": "t-yu",
-        "char": "渔",
-        "radical": "氵",
-        "lesson": 17
-      },
-      {
-        "id": "t-dan",
-        "char": "淡",
-        "radical": "氵",
+        "id": "t-0",
+        "char": "饶",
+        "radical": "生字",
         "lesson": 16
       },
       {
-        "id": "t-jin",
-        "char": "浸",
-        "radical": "氵",
-        "lesson": 18
+        "id": "t-1",
+        "char": "优",
+        "radical": "生字",
+        "lesson": 16
       },
       {
-        "id": "t-ao",
-        "char": "澳",
-        "radical": "氵",
-        "lesson": 19
+        "id": "t-2",
+        "char": "崖",
+        "radical": "生字",
+        "lesson": 16
+      },
+      {
+        "id": "t-3",
+        "char": "参",
+        "radical": "生字",
+        "lesson": 16
       }
     ],
     "distractors": [
       {
-        "id": "d-fan",
-        "char": "帆",
-        "radical": "巾",
+        "id": "d-0",
+        "char": "滨",
+        "radical": "他课字",
         "lesson": 17
       },
       {
-        "id": "d-qi",
-        "char": "栖",
-        "radical": "木",
-        "lesson": 16
+        "id": "d-1",
+        "char": "胳",
+        "radical": "他课字",
+        "lesson": 17
       },
       {
-        "id": "d-mian",
-        "char": "眠",
-        "radical": "目",
-        "lesson": 18
+        "id": "d-2",
+        "char": "臂",
+        "radical": "他课字",
+        "lesson": 17
       },
       {
-        "id": "d-shao",
-        "char": "梢",
-        "radical": "木",
-        "lesson": 18
+        "id": "d-3",
+        "char": "滩",
+        "radical": "他课字",
+        "lesson": 17
       }
     ],
-    "question": "选出偏旁为「氵」的字",
+    "question": "选出本课要认的字（生字表里的字）",
     "lessonGroups": [
       {
         "lesson": 16,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 16 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g16-t-0",
@@ -467,7 +497,7 @@
       },
       {
         "lesson": 17,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 17 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g17-t-0",
@@ -523,7 +553,7 @@
       },
       {
         "lesson": 18,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 18 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g18-t-0",
@@ -579,7 +609,7 @@
       },
       {
         "lesson": 19,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 19 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g19-t-0",
@@ -828,7 +858,7 @@
       {
         "id": "sfx7",
         "lesson": 16,
-        "sentence": "选出正确的字：他小心地沿着山___往下走。",
+        "sentence": "选出正确的字：他站在悬___边，不敢往下看。",
         "options": [
           "涯",
           "崖",
@@ -1092,7 +1122,7 @@
       {
         "id": "sfx31",
         "lesson": 18,
-        "sentence": "选出正确的字：冬天到了，小熊躲进洞里___觉。",
+        "sentence": "冬天到了，小熊躲进洞里冬___。",
         "options": [
           "眠",
           "民",
@@ -1195,7 +1225,7 @@
         "options": [
           "焰",
           "陷",
-          "馅"
+          "炎"
         ],
         "answerIndex": 0
       },
@@ -1473,17 +1503,6 @@
           "优美"
         ],
         "answerIndex": 1
-      },
-      {
-        "id": "sfw120",
-        "lesson": 16,
-        "sentence": "森林里的树木长得十分___，阳光很难照进来。",
-        "options": [
-          "发展",
-          "周身",
-          "茂密"
-        ],
-        "answerIndex": 2
       },
       {
         "id": "sfw121",
@@ -1904,22 +1923,11 @@
         "answerIndex": 0
       },
       {
-        "id": "sfw159",
-        "lesson": 18,
-        "sentence": "我家在中国的___，那里的冬天会下很大的雪。",
-        "options": [
-          "宝库",
-          "东北",
-          "野兔"
-        ],
-        "answerIndex": 1
-      },
-      {
         "id": "sfw160",
         "lesson": 18,
         "sentence": "树林里的树长得___，几乎不见阳光。",
         "options": [
-          "严严实实",
+          "显得",
           "各种各样",
           "密密层层"
         ],
@@ -1931,7 +1939,7 @@
         "sentence": "春天，田里的小草长得___，把泥土盖住了。",
         "options": [
           "严严实实",
-          "密密层层",
+          "各种各样",
           "苍翠"
         ],
         "answerIndex": 0
@@ -1941,7 +1949,7 @@
         "lesson": 18,
         "sentence": "他爬到高处，___一下子开阔了。",
         "options": [
-          "景色",
+          "起来",
           "视线",
           "花坛"
         ],
@@ -2223,24 +2231,13 @@
         "answerIndex": 2
       },
       {
-        "id": "sfw188",
-        "lesson": 18,
-        "sentence": "大森林里的松树长得___，阳光很难照进来。",
-        "options": [
-          "密密层层",
-          "孤零零",
-          "光秃秃"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "sfw189",
         "lesson": 18,
         "sentence": "他把窗户关得___，一丝风也吹不进来。",
         "options": [
           "严严实实",
-          "稀稀落落",
-          "东倒西歪"
+          "苍翠",
+          "显得"
         ],
         "answerIndex": 0
       },
@@ -2329,7 +2326,7 @@
       {
         "id": "tr9",
         "lesson": 16,
-        "sentence": "傍晚的湖面很美，湖光山___倒映在水里。",
+        "sentence": "傍晚的湖面很美，四周的___物倒映在水里。",
         "options": [
           "景",
           "影",
@@ -2408,7 +2405,7 @@
         "lesson": 16,
         "sentence": "雨后，竹林里的竹子长得又高又___。",
         "options": [
-          "戊",
+          "戏",
           "茂",
           "成"
         ],
@@ -2417,7 +2414,7 @@
       {
         "id": "tr17",
         "lesson": 16,
-        "sentence": "这篇文章的原___我已经找到了。",
+        "sentence": "做蛋糕的原___有面粉、鸡蛋和糖。",
         "options": [
           "科",
           "斗",
@@ -2431,7 +2428,7 @@
         "sentence": "树林长得很___，阳光几乎照不进来。",
         "options": [
           "蜜",
-          "宓",
+          "必",
           "密"
         ],
         "answerIndex": 2
@@ -2443,7 +2440,7 @@
         "options": [
           "灰",
           "恢",
-          "炭"
+          "挥"
         ],
         "answerIndex": 0
       },
@@ -2542,20 +2539,20 @@
         "options": [
           "谈",
           "坛",
-          "檀"
+          "弹"
         ],
         "answerIndex": 1
       },
       {
         "id": "tr29",
         "lesson": 18,
-        "sentence": "这种药的效果很___，病人好得很快。",
+        "sentence": "这种药的效果很明___，病人好得很快。",
         "options": [
-          "明",
           "显",
-          "县"
+          "县",
+          "险"
         ],
-        "answerIndex": 1
+        "answerIndex": 0
       },
       {
         "id": "tr30",
@@ -2593,7 +2590,7 @@
       {
         "id": "tr33",
         "lesson": 18,
-        "sentence": "风很大，吹得人脸上像刀___一样疼。",
+        "sentence": "窗外___起了大风，树枝乱晃。",
         "options": [
           "割",
           "刮",
@@ -2630,7 +2627,7 @@
         "options": [
           "滨",
           "宾",
-          "傧"
+          "兵"
         ],
         "answerIndex": 0
       },
@@ -2641,7 +2638,7 @@
         "options": [
           "帆",
           "凡",
-          "矾"
+          "几"
         ],
         "answerIndex": 0
       },
@@ -2664,6 +2661,61 @@
           "睬",
           "踩",
           "彩"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr40",
+        "lesson": 19,
+        "sentence": "他做错了事，心里感到很___。",
+        "options": [
+          "惭愧",
+          "会议",
+          "火焰"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr41",
+        "lesson": 19,
+        "sentence": "两个国家之间做买卖，叫作___。",
+        "options": [
+          "贸易",
+          "幻想",
+          "政府"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr42",
+        "lesson": 19,
+        "sentence": "同学们正在开班级___，商量春游的事。",
+        "options": [
+          "会议",
+          "惭愧",
+          "贸易"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr43",
+        "lesson": 19,
+        "sentence": "妈妈把生日礼物___给了我。",
+        "options": [
+          "赠送",
+          "火焰",
+          "政府"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr44",
+        "lesson": 19,
+        "sentence": "他___爱读书，而且爱写字。",
+        "options": [
+          "不仅",
+          "火焰",
+          "幻想"
         ],
         "answerIndex": 0
       }

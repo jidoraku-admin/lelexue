@@ -52,6 +52,7 @@ import 'content/step_flow_adapter.dart';
 import 'content/question.dart';
 import 'content/unit1_question_loader.dart';
 import 'content/unit_gate.dart';
+import 'content/unit_lessons_done.dart';
 import 'content/unit_manifest.dart';
 import 'content/chemistry_unit1_drop_content.dart';
 import 'content/chemistry_unit1_drop_level2_content.dart';
@@ -63,9 +64,12 @@ import 'slices/e2_h2o2_oxygen/e2_page.dart';
 import 'slices/e3_oxygen_test/e3_page.dart';
 import 'slices/e4_charcoal_iron/e4_page.dart';
 import 'slices/experiment/prediction_page.dart';
+import 'slices/experiment/fix_setup_page.dart';
 import 'slices/experiment/spot_error_page.dart';
 import 'slices/experiment/variable_dial_page.dart';
+import 'slices/f01_build/formula_build_run_page.dart';
 import 'slices/particle/particle_bench_page.dart';
+import 'slices/particle/particle_run_page.dart';
 import 'content/particle_bench_model.dart';
 import 'slices/basket/basket_page.dart';
 import 'slices/f01_build/build_page.dart';
@@ -478,6 +482,17 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               final qs = await loadBasketQuestions(chemistryBundle);
               final q = qs.where((x) => x.id == def.page).firstOrNull;
               if (!mounted || q == null) return;
+              if (def.introTitle.isNotEmpty) {
+                // 仪器归位：先看仪器用途动画，再动手把仪器按用途放好（取代原仪器配对）。
+                await _open(
+                  () => IntroGate(
+                    title: def.introTitle,
+                    intro: const InstrumentUseAnimation(),
+                    next: BasketPage(scoring: _scoring, question: q),
+                  ),
+                );
+                return;
+              }
               await _open(() => BasketPage(scoring: _scoring, question: q));
             },
           ),
@@ -817,6 +832,33 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final questions = data.questions[n]!;
     final children = <Widget>[header];
 
+    // 单元页顶部「这个单元学了 N / M 课」（C-IN-103）：学、练、闯都过才算一课。
+    final unitLessons = lessonsOfUnit(n);
+    children.add(
+      UnitLessonsDone(
+        key: Key('chem-unit-$n-lessons-done'),
+        done: lessonsDoneCount([
+          for (final l in unitLessons)
+            LessonDoneFlags(
+              hasLearn: _learnLib[l.id] != null,
+              learned: _learn.isLearned(l.id),
+              practiced:
+                  lessonStars(
+                    l,
+                    questions.sets.values.expand((x) => x),
+                    _scoring,
+                  ) >=
+                  1,
+              hasChallenge: recipeIn(_recipes, l.id) != null,
+              challenged: _challenge.isCleared(
+                recipeIn(_recipes, l.id)?.lessonShortId ?? l.id,
+              ),
+            ),
+        ]),
+        total: unitLessons.length,
+      ),
+    );
+
     // 单元故事片（C-IN-28）：最上方「看故事」卡片，没有片子不显示；点开才播放。
     final film = unit.storyFilm;
     if (film != null) {
@@ -895,6 +937,18 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       d.spots.any((e) => lessonOfPlay(n, e.id) == null) ||
       d.dials.any((e) => lessonOfPlay(n, e.id) == null);
 
+  /// 第四～七单元（C-IN-111～113）：某一星级的三选一，其知识点在该星级都已有操作式玩法
+  /// （倒水分类、碎片拼词、三合一）时不再出三选一入口，题目仍留在题库里。
+  bool _coveredByPlay(int unit, List<Question> qs, int level) {
+    if (qs.isEmpty) return false;
+    return qs.every((q) {
+      final kp = q.knowledgePointId;
+      return _pours.any((p) => p.knowledgePointId == kp && p.level == level) ||
+          _fragments.any((f) => f.knowledgePointId == kp && f.level == level) ||
+          _triples.any((t) => t.knowledgePointId == kp && t.level == level);
+    });
+  }
+
   /// 一节课：标题与星级，下面列出该课的掌握步骤按钮（题组按课筛选）。
   List<Widget> _lessonSection(
     BuildContext context,
@@ -958,11 +1012,33 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       (def.kind == 'experiment' ? quizTail : buttons).add(w);
     }
 
+    // C-IN-109：1★「认识」三选一已被本课动手玩法覆盖的知识点不再单列入口，
+    // 题库仍留在数据里（掌握度由动手玩法按同一知识点记录）。
+    final opsCovered = <String>{
+      for (final f in _fragments)
+        if (f.level == 1) f.knowledgePointId,
+      for (final p in _pours)
+        if (p.level == 1) p.knowledgePointId,
+      for (final t in _triples)
+        if (t.level == 1) t.knowledgePointId,
+      if (lesson.entries.any(
+        (e) => const {'basket', 'labbench', 'match', 'drop'}.contains(e.kind),
+      ))
+        for (final p in lesson.points) chemistryCatalog.fullId(p),
+    };
+    bool level1Covered(List<Question> qs) =>
+        qs.isNotEmpty &&
+        qs.every((q) => opsCovered.contains(q.knowledgePointId));
+
     // 清单驱动的选择题题组（0024）：只取本课知识点的题，按 1★ → 2★ → 3★ 排列并依序开放。
     for (final level in [1, 2, 3]) {
       for (final entry in unit.questionSets) {
         final qs = mine(questions.of(entry.set));
         if (qs.isEmpty || ChemistryUnitGate.levelOf(qs) != level) continue;
+        if ((n < 4 && level == 1 && level1Covered(qs)) ||
+            _coveredByPlay(n, qs, level)) {
+          continue;
+        }
         if (gate.blockers(n, qs).isNotEmpty) {
           buttons.add(
             _lockedButton(
@@ -1006,6 +1082,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               .expand((l) => l)
               .where((q) => q.level == 2 && q.knowledgePointId == pointId)
               .toList();
+          if (_coveredByPlay(n, qs, 2)) continue;
           if (gate.blockers(n, qs).isNotEmpty) {
             buttons.add(_lockedButton(stepLabel(2, item.title), 1, level: 2));
             continue;
@@ -1033,6 +1110,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     for (final level in [1, 2, 3]) {
       final step = extra.where((q) => q.level == level).toList();
       if (step.isEmpty) continue;
+      if ((n < 4 && level == 1 && level1Covered(step)) ||
+          _coveredByPlay(n, step, level)) {
+        continue;
+      }
       final label = stepLabel(level, lessonShortName(lesson));
       if (!gate.unlockAll &&
           lessonStepLocked(level, step, lessonPool, _scoring)) {
@@ -1089,8 +1170,12 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       for (final e in play.spots.where((e) => inLesson(e.id))) {
         buttons.add(
           _button(
-            experimentLabel('查错：${e.id}'),
-            () => SpotErrorPage(experiment: e),
+            experimentLabel(
+              '${e.fix != null ? '动手改' : '查错'}：${e.title ?? '找出装置里的错误'}',
+            ),
+            () => e.fix != null
+                ? FixSetupPage(experiment: e)
+                : SpotErrorPage(experiment: e),
             key: Key('chem-lesson-${lesson.id}-spot-${e.id}'),
           ),
         );
@@ -1104,22 +1189,68 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           ),
         );
       }
-      for (final t in play.particles.where(
-        (t) => isStray
-            ? !chemistryLessons.any(
-                (l) => l.unit == n && l.ownsPoint(t.knowledgePointId),
-              )
-            : lesson.ownsPoint(t.knowledgePointId),
-      )) {
+      final lessonParticles = [
+        for (final t in play.particles)
+          if (isStray
+              ? !chemistryLessons.any(
+                  (l) => l.unit == n && l.ownsPoint(t.knowledgePointId),
+                )
+              : lesson.ownsPoint(t.knowledgePointId))
+            t,
+      ];
+      // 同一类规则（搭化学式、配平、比例）有两道以上时合成一个入口连续出题。
+      final byKind = <String, List<ParticleTask>>{};
+      for (final t in lessonParticles) {
+        (byKind[t.rules.first.type] ??= []).add(t);
+      }
+      for (final group in byKind.values) {
+        if (group.length == 1) {
+          final t = group.first;
+          buttons.add(
+            _button(
+              experimentLabel(t.title),
+              () => ParticleBenchPage(scoring: _scoring, task: t),
+              key: Key('chem-lesson-${lesson.id}-particle-${t.id}'),
+            ),
+          );
+        } else {
+          buttons.add(
+            _button(
+              experimentLabel(
+                '${group.first.title.split('：').first}（连做 ${group.length} 题）',
+              ),
+              () => ParticleRunPage(scoring: _scoring, tasks: group),
+              key: Key(
+                'chem-lesson-${lesson.id}-particle-run-${group.first.id}',
+              ),
+            ),
+          );
+        }
+      }
+      // 搭分子（课题3，有目标分子的搭建题）合成一个入口连做，过一关直接进下一关。
+      final moleculeBuilds = [
+        for (final q in play.builds)
+          if (q.target != null &&
+              play.runs[buildRunKey(q)] != null &&
+              inLesson(_playKey(q.title)))
+            q,
+      ];
+      if (moleculeBuilds.isNotEmpty) {
         buttons.add(
           _button(
-            experimentLabel(t.title),
-            () => ParticleBenchPage(scoring: _scoring, task: t),
-            key: Key('chem-lesson-${lesson.id}-particle-${t.id}'),
+            experimentLabel('拖拽搭建：搭分子（连做 ${moleculeBuilds.length} 关）'),
+            () => FormulaBuildRunPage(
+              scoring: _scoring,
+              questions: moleculeBuilds,
+              runs: play.runs,
+            ),
+            key: Key('chem-lesson-${lesson.id}-formula-build'),
           ),
         );
       }
-      for (final q in play.builds.where((q) => inLesson(_playKey(q.title)))) {
+      for (final q in play.builds.where(
+        (q) => q.target == null && inLesson(_playKey(q.title)),
+      )) {
         final run = play.runs[buildRunKey(q)];
         buttons.add(
           _button(
@@ -1204,7 +1335,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     if (recipe != null) {
       final cardsDone = lessonsOfUnit(n)
           .every((l) => _learnLib[l.id] == null || _learn.isLearned(l.id));
-      final wrong = _challenge.wrongSteps(lesson.id);
+      final wrong = _challenge.wrongSteps(recipe.lessonShortId);
       if (cardsDone || gate.unlockAll) {
         challengeButtons.add(
           _button(
@@ -1274,7 +1405,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           lessonId: lesson.id,
           learned: learned,
           practiced: stars >= 1,
-          challenged: _challenge.isCleared(lesson.id),
+          challenged: _challenge.isCleared(
+            recipeIn(_recipes, lesson.id)?.lessonShortId ?? lesson.id,
+          ),
           challengeOpen: recipeIn(_recipes, lesson.id) != null,
         ),
       if (learnLesson != null)
@@ -1307,10 +1440,87 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               style: const TextStyle(color: LxColors.text),
             ),
           ),
-        ...buttons,
+        ..._foldEntries(lesson.id, _dedupeEntries(buttons)),
       ],
       ...challengeButtons,
     ];
+  }
+}
+
+/// C-IN-120 ③：同一课里标题相同的入口只留第一个。
+List<Widget> _dedupeEntries(List<Widget> items) {
+  final seen = <String>{};
+  return [
+    for (final w in items)
+      if (_entryLabel(w) == null || seen.add(_entryLabel(w)!)) w,
+  ];
+}
+
+String? _entryLabel(Widget w) {
+  if (w is Padding) {
+    final c = w.child;
+    if (c is _EntryCard) return c.label;
+  }
+  return null;
+}
+
+/// 入口多于 [_foldAfter] 个时，前面的直接显示，其余折叠到「更多练习」，并写出推荐下一步。
+const _foldAfter = 6;
+
+List<Widget> _foldEntries(String lessonId, List<Widget> items) {
+  if (items.length <= _foldAfter + 1) return items;
+  String? next;
+  for (final w in items) {
+    final c = w is Padding ? w.child : null;
+    if (c is _EntryCard && c.onTap != null) {
+      next = c.label;
+      break;
+    }
+  }
+  return [
+    if (next != null)
+      Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Text(
+          '推荐下一步：$next',
+          key: Key('chem-lesson-$lessonId-recommend'),
+          style: const TextStyle(color: LxColors.text),
+        ),
+      ),
+    ...items.take(_foldAfter),
+    _MoreEntries(
+      key: Key('chem-lesson-$lessonId-more'),
+      children: items.sublist(_foldAfter),
+    ),
+  ];
+}
+
+class _MoreEntries extends StatefulWidget {
+  const _MoreEntries({super.key, required this.children});
+  final List<Widget> children;
+
+  @override
+  State<_MoreEntries> createState() => _MoreEntriesState();
+}
+
+class _MoreEntriesState extends State<_MoreEntries> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (_open) ...widget.children,
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: _open ? '收起' : '更多练习（${widget.children.length}）',
+            onTap: () => setState(() => _open = !_open),
+          ),
+        ),
+      ],
+    );
   }
 }
 
@@ -1347,6 +1557,10 @@ class _PlayEntries {
 
 /// 各单元的实验与玩法页（C-IN-1 第 2 单元；全面自评 2026-12-13 补第 3、4、6、7 单元已有数据）。
 /// 某个单元读不到时只跳过该单元，不影响其他单元。
+/// 题 id 形如 chemistry.g9.v1.u04.sort.002：多个单元共用的数据文件按单元号取题。
+bool _belongsToUnit(String id, int unit) =>
+    id.contains('.u${unit.toString().padLeft(2, '0')}.');
+
 Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
   Future<T> safe<T>(Future<T> Function() f, T empty) async {
     try {
@@ -1403,18 +1617,24 @@ Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
                   parseExperimentSet(await bundle.loadString(exp)).predictions,
               const <PredictionExperiment>[],
             ),
-      builds == null
-          ? const <BuildQuestion>[]
-          : await safe(
-              () async => parseBuildQuestions(await bundle.loadString(builds)),
-              const <BuildQuestion>[],
-            ),
-      sorts == null
-          ? const <SortQuestion>[]
-          : await safe(
-              () async => parseSortQuestions(await bundle.loadString(sorts)),
-              const <SortQuestion>[],
-            ),
+      [
+        for (final path in builds)
+          ...await safe(
+            () async => parseBuildQuestions(
+              await bundle.loadString(path),
+            ).where((q) => _belongsToUnit(q.id, e.key)).toList(),
+            const <BuildQuestion>[],
+          ),
+      ],
+      [
+        for (final path in sorts)
+          ...await safe(
+            () async => parseSortQuestions(
+              await bundle.loadString(path),
+            ).where((q) => _belongsToUnit(q.id, e.key)).toList(),
+            const <SortQuestion>[],
+          ),
+      ],
       runs,
       flows,
       set?.spotErrors ?? const <SpotErrorExperiment>[],

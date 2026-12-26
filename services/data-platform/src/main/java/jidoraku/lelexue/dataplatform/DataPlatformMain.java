@@ -24,8 +24,16 @@ public final class DataPlatformMain {
         DataPlatformConfig cfg = DataPlatformConfig.fromEnv(System.getenv());
         Flyway.configure().dataSource(cfg.dbUrl(), cfg.dbUser(), cfg.dbPassword())
                 .locations("classpath:db/migration").load().migrate();
-        HttpServer server = build(cfg, dataSource(cfg.dbUrl(), cfg), Clock.systemUTC());
+        DataSource ds = dataSource(cfg.dbUrl(), cfg);
+        HttpServer server = build(cfg, ds, Clock.systemUTC());
         server.start();
+        // D-35：每小时按保留期环境变量清理一轮；未配置的表不清理并告警。
+        DataRetentionJob retention = new DataRetentionJob(ds, Clock.systemUTC(), System::getenv, System.err::println);
+        java.util.concurrent.Executors.newSingleThreadScheduledExecutor(r -> {
+            Thread t = new Thread(r, "retention");
+            t.setDaemon(true);
+            return t;
+        }).scheduleWithFixedDelay(retention::runOnce, 1, 60, java.util.concurrent.TimeUnit.MINUTES);
         System.out.println("data-platform listening on " + cfg.bindHost() + ":" + server.getAddress().getPort());
     }
 
@@ -33,21 +41,28 @@ public final class DataPlatformMain {
     static HttpServer build(DataPlatformConfig cfg, DataSource ds, Clock clock) throws IOException {
         HttpServer server = HttpServer.create(
                 new InetSocketAddress(InetAddress.getByName(cfg.bindHost()), cfg.port()), 0);
-        server.createContext(AnalyticsReceiver.INGEST_PATH,
-                new AnalyticsReceiver(new JdbcAnalyticsIngest(ds, clock)).httpHandler());
+        AnalyticsReceiver analytics = new AnalyticsReceiver(new JdbcAnalyticsIngest(ds, clock));
+        server.createContext(AnalyticsReceiver.INGEST_PATH, analytics.httpHandler());
         server.createContext(ReferralRewardReceiver.INGEST_PATH,
                 new ReferralRewardReceiver(new JdbcReferralRewardIngest(ds, clock), cfg.referralEnabled()).httpHandler());
+        server.createContext(AccountDataDeletion.PATH,
+                new AccountDataDeletion(ds, clock, cfg.opsToken()).httpHandler());
         if (cfg.identityDbUrl().isEmpty()) {
             System.out.println("mastery/progress receivers disabled: DATA_PLATFORM_IDENTITY_DB_URL not set");
         } else {
             DataSource identityDs = dataSource(cfg.identityDbUrl(), cfg);
             JdbcSessionVerifier sessions = new JdbcSessionVerifier(identityDs, clock);
+            ConsentGate consent = new JdbcConsentGate(identityDs);
+            analytics.withConsent(consent);
             server.createContext(MasteryEventReceiver.PATH,
-                    new MasteryEventReceiver(sessions, new JdbcOutboxStore(ds), clock).httpHandler());
+                    new MasteryEventReceiver(sessions, new JdbcOutboxStore(ds), clock)
+                            .withConsent(consent).httpHandler());
             server.createContext(ProgressSyncReceiver.PATH,
-                    new ProgressSyncReceiver(sessions, ds, clock).httpHandler());
+                    new ProgressSyncReceiver(sessions, ds, clock).withConsent(consent).httpHandler());
             server.createContext(ProgressSnapshotsQuery.PATH,
                     new ProgressSnapshotsQuery(sessions, ds).httpHandler());
+            server.createContext(AccountDataExport.PATH,
+                    new AccountDataExport(sessions, ds).httpHandler());
             server.createContext(MasterySummaryQuery.PATH,
                     new MasterySummaryQuery(sessions, new JdbcGuardianLinks(identityDs), ds).httpHandler());
         }

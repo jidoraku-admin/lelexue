@@ -14,7 +14,7 @@
         },
         {
           "type": "vocab",
-          "text": "先认 old 是「……岁；老的」，year 是「年；岁」。",
+          "text": "先认 old 是「……岁」，year 是「年」。",
           "words": [
             "old",
             "year"
@@ -22,7 +22,7 @@
         },
         {
           "type": "vocab",
-          "text": "再认数字：one 一，two 二，three 三，four 四，five 五。",
+          "text": "再认数字：one 一，two 二，three 三，four 四，five 五。顺着数：One, two, three.",
           "words": [
             "one",
             "two",
@@ -105,7 +105,7 @@
         },
         {
           "type": "pattern",
-          "text": "付钱时，店员说 That's ten yuan, please. 你递钱说 Here you are.",
+          "text": "付钱前先说自己有多少钱：I have ten yuan. 付钱时，店员说 That's ten yuan, please. 你递钱说 Here you are.",
           "words": [
             "ten"
           ]
@@ -159,30 +159,50 @@
         },
         {
           "type": "pattern",
-          "text": "Listen and chant：边数边说。child 孩子有 two legs（两条腿）、ten toes（十个脚趾）；spider 蜘蛛有 eight legs（八条腿）、eight eyes（八只眼）；bee 蜜蜂有 four wings（四个翅膀）、six legs（六条腿）。",
+          "text": "Listen and chant：边数边说。One, two, three, four, five. Six, seven, eight, nine, ten.（一到十，再数一遍。）",
           "words": [
-            "two",
-            "four"
+            "one",
+            "five",
+            "six",
+            "ten"
           ]
         },
         {
           "type": "pattern",
-          "text": "数字可以分两组：1、3、5 是单数，英语叫 odd；2、4 是双数，英语叫 even。",
+          "text": "数数游戏：从 one 数到 ten，再倒着数 ten, nine, eight……数到 one。",
           "words": [
             "one",
-            "two",
-            "three",
-            "four",
-            "five"
+            "ten",
+            "nine",
+            "eight"
           ]
+        },
+        {
+          "type": "pattern",
+          "text": "Project 生日卡：先读生日卡，圈出卡上的数字（日期、时间、岁数）；再自己做一张生日卡送给朋友，说 Happy birthday!，对方答 Thanks!",
+          "words": [
+            "cake",
+            "old"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "送卡时一起说：Happy birthday! 对方答 Thanks! 还可以问 How old are you? 再回答 I'm ___ years old.",
+          "words": [
+            "old"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "Self-check 自我检查：能问年龄和数量、数 1–10、在不同场合用 1–10、读写 Vv–Zz。对着四条 I can…，选一个小怪物表情给自己评一评：还要帮忙 / 基本会了 / 我会了。"
         },
         {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
-            "prompt": "朋友过生日，你应该说？",
+            "prompt": "朋友收到你的生日卡，你说 Happy birthday!，他会答？",
             "options": [
-              "Happy birthday!",
+              "Thanks!",
               "How many?",
               "Here you are."
             ],
@@ -195,55 +215,8 @@
         "o'clock 是几点钟。",
         "cut 切，eat 吃，cake 蛋糕。",
         "It's seven o'clock.",
-        "chant：child、spider、bee 的腿与翅。",
-        "odd 是单数，even 是双数。"
-      ]
-    },
-    {
-      "lessonId": "u6-d",
-      "screens": [
-        {
-          "type": "scene",
-          "text": "同学的生日快到了，Mike想亲手做一张生日卡送给他。"
-        },
-        {
-          "type": "pattern",
-          "text": "Project 生日卡：卡上画一个大蛋糕，蛋糕上插几支蜡烛，就是他几岁。再写上 Happy birthday!，最后写一句 I'm six years old.",
-          "words": [
-            "cake",
-            "old"
-          ]
-        },
-        {
-          "type": "pattern",
-          "text": "送卡时一起说：Happy birthday! 对方可以问 How old are you? 你们用数字数一数蜡烛，再回答 I'm ___ years old.",
-          "words": [
-            "old"
-          ]
-        },
-        {
-          "type": "pattern",
-          "text": "Self-check 自我检查：我会说 Happy birthday! 吗？我会问 How old are you? 吗？我会答 I'm ___ years old. 吗？都会了就给自己画颗星。"
-        },
-        {
-          "type": "check",
-          "text": "小检查：选一选。",
-          "check": {
-            "prompt": "生日卡上蜡烛画了七支，同学问 How old are you?，他可以答？",
-            "options": [
-              "I'm seven years old.",
-              "It's seven o'clock.",
-              "Here you are."
-            ],
-            "answer": 0,
-            "replayScreen": 2
-          }
-        }
-      ],
-      "keyPoints": [
-        "生日卡：画蛋糕，写 Happy birthday!",
-        "蜡烛数就是年龄。",
-        "Self-check：会的就画星。"
+        "生日卡：读卡圈数字，送卡说 Happy birthday!",
+        "从 one 数到 ten，再倒着数。"
       ]
     }
   ]

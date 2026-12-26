@@ -19,6 +19,7 @@ class T4CurvePage extends StatefulWidget {
   const T4CurvePage({
     super.key,
     this.sceneId,
+    this.sceneIds,
     this.mode = TemplateMode.practice,
     this.onDone,
     this.source,
@@ -26,7 +27,13 @@ class T4CurvePage extends StatefulWidget {
     this.onCheckPassed,
     this.checkSource,
     this.checkMappingSource,
+    this.titleOverride,
+    this.phase = 1,
   });
+
+  /// 章 Boss 借用本玩法时，页头换成 Boss 的名字与「闯」阶段；为空用玩法自己的标题。
+  final String? titleOverride;
+  final int phase;
 
   /// 过关考验（R10）：给出则一组结束后在结算处接 2–3 道题；为空保持原流程。
   final CheckSpec? check;
@@ -37,6 +44,9 @@ class T4CurvePage extends StatefulWidget {
   final String? checkMappingSource;
 
   final String? sceneId;
+
+  /// 只玩这几个场景，按给出的顺序（如熔化课：先冰、再蜡，对比晶体与非晶体）；为空按数据顺序出一组。
+  final List<String>? sceneIds;
   final TemplateMode mode;
   final TemplateDone? onDone;
 
@@ -95,7 +105,7 @@ class _T4CurvePageState extends State<T4CurvePage> {
 
   void _init(HeatControlData d) {
     _data = d;
-    final id = widget.sceneId;
+    final id = widget.sceneId ?? widget.sceneIds?.first;
     _enter(
       id == null
           ? d.scenes.first
@@ -112,12 +122,22 @@ class _T4CurvePageState extends State<T4CurvePage> {
     }
   }
 
+  List<CurvePoint> _simulate(HeatScene s, List<double> seq) => s.cooling
+      ? simulateCooling(s.substance, seq, 1)
+      : simulateHeating(s.substance, seq, 1);
+
+  /// 降温场景优先用带 Cool 后缀的文案（没有就用加热版）。
+  String _tx(HeatControlData d, HeatScene s, String key, [Map<String, Object> args = const {}]) =>
+      s.cooling && d.texts.containsKey('${key}Cool')
+          ? d.text('${key}Cool', args)
+          : d.text(key, args);
+
   void _enter(HeatScene s) {
     _timer?.cancel();
     _timer = null;
     _scene = s;
     _powerSeq.clear();
-    _curve = simulateHeating(s.substance, const [], 1);
+    _curve = _simulate(s, const []);
     _power = 0;
     _started = false;
     _paused = false;
@@ -165,7 +185,7 @@ class _T4CurvePageState extends State<T4CurvePage> {
     final s = _scene!;
     setState(() {
       _powerSeq.add(_power);
-      _curve = simulateHeating(s.substance, _powerSeq, 1);
+      _curve = _simulate(s, _powerSeq);
       if (_readOnly) {
         if (_powerSeq.length >= s.autoSteps) {
           _started = false;
@@ -230,10 +250,10 @@ class _T4CurvePageState extends State<T4CurvePage> {
     setState(() {
       if (absorbing) {
         _asking = false;
-        _complete(s, d.text('askRight'));
+        _complete(s, _tx(d, s, 'askRight'));
       } else {
         _misses++;
-        _tip = d.text('askWrong') + (_misses >= 2 ? d.text('tipLowered') : '');
+        _tip = _tx(d, s, 'askWrong') + (_misses >= 2 ? d.text('tipLowered') : '');
       }
       _syncTimer();
     });
@@ -245,7 +265,13 @@ class _T4CurvePageState extends State<T4CurvePage> {
       setState(() => _finished = true);
       return;
     }
-    final left = d.scenes.where((s) => !_played.contains(s.id)).toList();
+    final pool = widget.sceneIds == null
+        ? d.scenes
+        : [
+            for (final id in widget.sceneIds!)
+              d.scenes.firstWhere((s) => s.id == id),
+          ];
+    final left = pool.where((s) => !_played.contains(s.id)).toList();
     setState(() {
       if (left.isEmpty) {
         _finished = true;
@@ -263,7 +289,11 @@ class _T4CurvePageState extends State<T4CurvePage> {
       _learned.clear();
       _hits = 0;
       _finished = false;
-      _enter(d.scenes.first);
+      _enter(
+        widget.sceneIds == null
+            ? d.scenes.first
+            : d.scenes.firstWhere((s) => s.id == widget.sceneIds!.first),
+      );
     });
   }
 
@@ -271,11 +301,23 @@ class _T4CurvePageState extends State<T4CurvePage> {
     const {
       'solid': 'phaseSolid',
       'melting': 'phaseMelting',
+      'freezing': 'phaseFreezing',
       'liquid': 'phaseLiquid',
       'boiling': 'phaseBoiling',
       'gas': 'phaseGas',
     }[phase]!,
   );
+
+  /// 非晶体（蜡）没有固定熔点：过了软化参考温度后，按升温过程写「变软 → 变稀 → 全部熔化」，
+  /// 不在某个温度突然跳成「液态」。文案键缺失时退回通用说法。
+  String _phaseTextFor(HeatControlData d, HeatScene s, CurvePoint p) {
+    if (s.substance.crystalline || p.phase != 'liquid') {
+      return _phaseText(d, p.phase);
+    }
+    final rise = p.temp - s.substance.meltPoint;
+    final key = rise < 12 ? 'waxSoft' : (rise < 30 ? 'waxThin' : 'waxMelted');
+    return d.texts[key] ?? _phaseText(d, p.phase);
+  }
 
   String _goalText(HeatControlData d, HeatScene s) {
     switch (s.kind) {
@@ -284,7 +326,7 @@ class _T4CurvePageState extends State<T4CurvePage> {
       case 'keepBoiling':
         return d.text('goalKeepBoiling', {'n': s.holdSteps});
       default:
-        return d.text('goalPlateau');
+        return _tx(d, s, 'goalPlateau');
     }
   }
 
@@ -292,7 +334,7 @@ class _T4CurvePageState extends State<T4CurvePage> {
   double? _guideTemp(HeatScene s) {
     if (_misses < 2) return null;
     if (s.kind == 'plateau') {
-      return s.substance.startTemp < s.substance.meltPoint
+      return s.cooling || s.substance.startTemp < s.substance.meltPoint
           ? s.substance.meltPoint
           : s.substance.boilPoint;
     }
@@ -319,14 +361,16 @@ class _T4CurvePageState extends State<T4CurvePage> {
     final s = _scene!;
     final tierKey = const ['tierBasic', 'tierStandard', 'tierAdvanced'][s.tier];
     final last = _curve.last;
-    final powerName = d.text(
+    final powerName = _tx(
+      d,
+      s,
       _power >= 2 ? 'powerBig' : (_power >= 1 ? 'powerSmall' : 'powerOff'),
     );
     final scheme = Theme.of(context).colorScheme;
     return LessonScaffold(
       subject: 'physics',
-      title: d.text('pageTitle'),
-      phase: 1,
+      title: widget.titleOverride ?? d.text('pageTitle'),
+      phase: widget.phase,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: 't4_curve',
@@ -343,7 +387,10 @@ class _T4CurvePageState extends State<T4CurvePage> {
                 ),
                 if (widget.check != null)
                   TemplateChecks(
-                    spec: widget.check!,
+                    onFirstTry: (r) {
+                    if (mounted) setState(() => _results.addAll(r));
+                  },
+                  spec: widget.check!,
                     onPassed: widget.onCheckPassed ?? () {},
                     source: widget.checkSource,
                     mappingSource: widget.checkMappingSource,
@@ -361,7 +408,7 @@ class _T4CurvePageState extends State<T4CurvePage> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Text(d.text('goal')),
+                Text(_tx(d, s, 'goal')),
                 Text(d.text(tierKey), key: const Key('heat-tier')),
                 if (!_readOnly)
                   Text(_goalText(d, s), key: const Key('heat-target')),
@@ -383,12 +430,12 @@ class _T4CurvePageState extends State<T4CurvePage> {
                   d.text('tempNow', {
                     'name': s.substance.name,
                     'v': last.temp.toStringAsFixed(0),
-                    'phase': _phaseText(d, last.phase),
+                    'phase': _phaseTextFor(d, s, last),
                   }),
                   key: const Key('heat-temp'),
                 ),
                 if (!_started && _powerSeq.isEmpty && !_readOnly)
-                  Text(d.text('hintStart'), key: const Key('heat-hint')),
+                  Text(_tx(d, s, 'hintStart'), key: const Key('heat-hint')),
                 if (!_readOnly) ...[
                   Text(
                     d.text('powerNow', {'p': powerName}),
@@ -406,7 +453,7 @@ class _T4CurvePageState extends State<T4CurvePage> {
                             padding: const EdgeInsets.only(right: 8),
                             child: LxButton.secondary(
                               key: Key(e.$1),
-                              label: d.text(e.$2),
+                              label: _tx(d, s, e.$2),
                               onPressed: _solved || _asking
                                   ? null
                                   : () => _setPower(e.$3),
@@ -427,16 +474,16 @@ class _T4CurvePageState extends State<T4CurvePage> {
                   Text(d.text('explain'), key: const Key('heat-explain'))
                 else ...[
                   if (_asking) ...[
-                    Text(d.text('ask'), key: const Key('heat-ask')),
+                    Text(_tx(d, s, 'ask'), key: const Key('heat-ask')),
                     const SizedBox(height: 8),
                     LxButton.secondary(
                       key: const Key('heat-yes'),
-                      label: d.text('askYes'),
+                      label: _tx(d, s, 'askYes'),
                       onPressed: () => _answer(true),
                     ),
                     LxButton.secondary(
                       key: const Key('heat-no'),
-                      label: d.text('askNo'),
+                      label: _tx(d, s, 'askNo'),
                       onPressed: () => _answer(false),
                     ),
                   ],
@@ -509,7 +556,9 @@ class T4CurvePainter extends CustomPainter {
     }
     for (var i = 1; i < points.length; i++) {
       final plateau =
-          points[i].phase == 'melting' || points[i].phase == 'boiling';
+          points[i].phase == 'melting' ||
+          points[i].phase == 'boiling' ||
+          points[i].phase == 'freezing';
       canvas.drawLine(
         at(points[i - 1].t, points[i - 1].temp),
         at(points[i].t, points[i].temp),

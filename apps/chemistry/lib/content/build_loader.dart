@@ -14,6 +14,18 @@ String get unit45BuildAssetPath =>
     chemistryAssetPath('data/chemistry_unit4_5_build.json');
 
 /// 一道搭建题（已校验）。
+/// 搭分子题的目标：常驻在台面上让学生一眼看到要搭什么。
+class MoleculeTarget {
+  const MoleculeTarget({
+    required this.name,
+    required this.formula,
+    required this.atoms,
+  });
+  final String name;
+  final String formula;
+  final Map<String, int> atoms;
+}
+
 class BuildQuestion {
   const BuildQuestion({
     required this.id,
@@ -30,6 +42,8 @@ class BuildQuestion {
     required this.shuffleSeed,
     required this.explain,
     required this.criticalTip,
+    this.partAtoms = const {},
+    this.target,
   });
 
   final String id;
@@ -50,6 +64,12 @@ class BuildQuestion {
   final int shuffleSeed;
   final String explain;
   final String criticalTip;
+
+  /// 搭分子类题：每个零件代表的原子（元素符号 → 个数），用于画出搭出的粒子。
+  final Map<String, Map<String, int>> partAtoms;
+
+  /// 搭分子类题的目标分子（名称、化学式、原子构成）；其余题为 null。
+  final MoleculeTarget? target;
 
   /// 转为框架配置。
   DragBuildConfig toConfig({
@@ -75,8 +95,8 @@ class BuildQuestion {
 /// 大于 1 的值视为已是像素，原样使用。
 const double kBuildBoardW = 360;
 const double kBuildBoardH = 380;
-const double kSlotMinW = 72;
-const double kSlotMinH = 56;
+const double kSlotMinW = 120;
+const double kSlotMinH = 84;
 
 double slotPx(double v, double board) => v <= 1 ? v * board : v;
 
@@ -84,6 +104,39 @@ double _slotSize(double? v, double board, double min) {
   if (v == null) return min;
   final px = slotPx(v, board);
   return px < min ? min : px;
+}
+
+/// C-IN-88：槽放大后（文字横排完整）若互相重叠或超出装配板，改按 3 列网格摆放。
+List<DragSlot> _fitSlots(List<DragSlot> raw) {
+  var bad = false;
+  for (var i = 0; i < raw.length && !bad; i++) {
+    final a = raw[i];
+    if (a.x! + a.w! > kBuildBoardW + 1 || a.y! + a.h! > kBuildBoardH + 1) {
+      bad = true;
+    }
+    for (var j = i + 1; j < raw.length && !bad; j++) {
+      final b = raw[j];
+      bad =
+          a.x! < b.x! + b.w! &&
+          b.x! < a.x! + a.w! &&
+          a.y! < b.y! + b.h! &&
+          b.y! < a.y! + a.h!;
+    }
+  }
+  if (!bad) return raw;
+  const cols = 3;
+  return [
+    for (final (i, s) in raw.indexed)
+      DragSlot(
+        id: s.id,
+        label: s.label,
+        acceptsKind: s.acceptsKind,
+        x: (i % cols) * kSlotMinW,
+        y: (i ~/ cols) * (kSlotMinH + 8),
+        w: kSlotMinW,
+        h: kSlotMinH,
+      ),
+  ];
 }
 
 final RegExp _dosage = RegExp(r'\d\s*(mL|ml|g|克|毫升)');
@@ -98,12 +151,12 @@ List<BuildQuestion> parseBuildQuestions(String raw) {
     final id = m['id'] as String;
     final opt = m['options'] as Map<String, dynamic>;
     final extra = m['extra'] as Map<String, dynamic>;
-    final slots = [
+    final slots = _fitSlots([
       for (final (i, s) in (opt['slots'] as List<dynamic>).indexed)
         DragSlot(
           id: s['id'] as String,
           // 空槽显示「第 N 处」，与试运行反馈里的槽名一致。
-          label: '第 ${i + 1} 处',
+          label: (s['label'] as String?) ?? '第 ${i + 1} 处',
           acceptsKind: {
             for (final k in s['acceptsKind'] as List<dynamic>) k as String,
           },
@@ -112,7 +165,7 @@ List<BuildQuestion> parseBuildQuestions(String raw) {
           w: _slotSize((s['w'] as num?)?.toDouble(), kBuildBoardW, kSlotMinW),
           h: _slotSize((s['h'] as num?)?.toDouble(), kBuildBoardH, kSlotMinH),
         ),
-    ];
+    ]);
     final parts = [
       for (final p in opt['parts'] as List<dynamic>)
         DragPart(
@@ -177,6 +230,25 @@ List<BuildQuestion> parseBuildQuestions(String raw) {
         shuffleSeed: extra['shuffleSeed'] as int? ?? 0,
         explain: m['explain'] as String,
         criticalTip: tips[id] as String? ?? '',
+        partAtoms: {
+          for (final p in opt['parts'] as List<dynamic>)
+            if (p['atoms'] is Map)
+              p['id'] as String: {
+                for (final e in (p['atoms'] as Map).entries)
+                  e.key as String: (e.value as num).toInt(),
+              },
+        },
+        target: extra['target'] is Map
+            ? MoleculeTarget(
+                name: (extra['target'] as Map)['name'] as String,
+                formula: (extra['target'] as Map)['formula'] as String,
+                atoms: {
+                  for (final e in ((extra['target'] as Map)['atoms'] as Map)
+                      .entries)
+                    e.key as String: (e.value as num).toInt(),
+                },
+              )
+            : null,
       ),
     );
   }

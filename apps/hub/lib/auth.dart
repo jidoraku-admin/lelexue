@@ -50,6 +50,7 @@ class AuthException implements Exception {
     'invalid_credentials' => '登录名或口令不对',
     'locked' => '失败次数太多，请 15 分钟后再试',
     'bad_request' => '请填写登录名和口令',
+    'consent_withdrawn' => '已撤回同意，进度只保存在本机，不会上传',
     _ => '网络不通，请稍后再试',
   };
 
@@ -71,7 +72,16 @@ abstract class AuthClient {
   Future<AuthSession> refresh(String sessionToken);
 }
 
-class HttpAuthClient implements AuthClient {
+/// 能查询账号数据是否已被删除的客户端（S-74-b，GET /students/{id}/deleted）。
+/// 单独成接口，不改 [AuthClient]；[HttpAuthClient] 实现它。网络错误抛 [AuthException]。
+abstract class DeletionChecker {
+  Future<bool> isDeleted(String userId);
+}
+
+/// 账号数据被删除后给用户的提示。
+const accountDeletedNotice = '这个账号的数据已按要求删除，本机的学习记录也已清除。需要的话请重新注册。';
+
+class HttpAuthClient implements AuthClient, DeletionChecker {
   HttpAuthClient({
     required this.baseUrl,
     http.Client? client,
@@ -153,6 +163,24 @@ class HttpAuthClient implements AuthClient {
   }
 
   @override
+  Future<bool> isDeleted(String userId) async {
+    final http.Response res;
+    try {
+      res = await _client
+          .get(Uri.parse('$baseUrl/students/${Uri.encodeComponent(userId)}/deleted'))
+          .timeout(timeout);
+    } catch (_) {
+      throw const AuthException('network');
+    }
+    if (res.statusCode != 200) throw const AuthException('network');
+    try {
+      return (jsonDecode(res.body) as Map)['deleted'] == true;
+    } catch (_) {
+      throw const AuthException('network');
+    }
+  }
+
+  @override
   Future<void> logout(String sessionToken) async {
     try {
       await _client.post(
@@ -168,8 +196,20 @@ class HttpAuthClient implements AuthClient {
 
 /// hub 的登录状态。未登录时 [session] 为 null。
 class AuthController extends ChangeNotifier {
-  AuthController(this._client, {SessionStore? store})
+  AuthController(this._client, {SessionStore? store, this.eraseLocalData})
       : _store = store ?? MemorySessionStore();
+
+  /// 账号数据被删除时清除该用户本机数据（S-74-b）；默认不清（测试），main 注入 LocalDataEraser。
+  final Future<void> Function(UserId userId)? eraseLocalData;
+
+  /// 下次启动发现账号已被删除时的提示；界面显示后调用 [clearNotice]。
+  String? _notice;
+  String? get notice => _notice;
+  void clearNotice() {
+    if (_notice == null) return;
+    _notice = null;
+    notifyListeners();
+  }
 
   final AuthClient _client;
   final SessionStore _store;
@@ -201,6 +241,7 @@ class AuthController extends ChangeNotifier {
       await _store.save(StoredSession(
         sessionToken: s.sessionToken,
         expiresAt: s.expiresAt,
+        userId: s.userId.value,
       ));
     } catch (_) {
       // 保存失败只影响刷新后保持登录，不影响本次登录；不记录令牌。
@@ -227,8 +268,30 @@ class AuthController extends ChangeNotifier {
       await _persist();
       notifyListeners();
     } on AuthException catch (e) {
-      if (e.code != 'network') await _clearStore();
+      if (e.code == 'network') return;
+      if (e.code == 'invalid_session' && !await _eraseIfDeleted(saved.userId)) {
+        return; // 查询没成功：保留令牌与用户编号，下次启动再查，不丢清除机会
+      }
+      await _clearStore();
     } catch (_) {}
+  }
+
+  /// 会话失效时问身份服务账号是否已被删除；是则清除本机数据并留提示。
+  /// 返回 false 表示暂时无法确认（网络），调用方应保留已存会话以便下次再查。
+  Future<bool> _eraseIfDeleted(String? userId) async {
+    final client = _client;
+    final erase = eraseLocalData;
+    if (userId == null || erase == null || client is! DeletionChecker) return true;
+    try {
+      if (await (client as DeletionChecker).isDeleted(userId)) {
+        await erase(UserId(userId));
+        _notice = accountDeletedNotice;
+        notifyListeners();
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   Future<void> _clearStore() async {

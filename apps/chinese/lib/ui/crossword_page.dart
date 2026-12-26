@@ -83,9 +83,13 @@ class _CrosswordPageState extends State<CrosswordPage> {
   /// 线索：见 [crosswordClue]（只对应本词，不露出词表里的其他词）。
   String _clue(String w) => crosswordClue(w, widget.explanations, widget.words);
 
+  // 格子加大：只有 2×2 的小盘面也能点得准、看得清。
+  static const _cellBox = 64.0;
+  static const _cellStep = 68.0;
+
   Widget _box(String t, {bool on = false, bool dim = false}) => Container(
-    width: 52,
-    height: 52,
+    width: _cellBox,
+    height: _cellBox,
     alignment: Alignment.center,
     decoration: BoxDecoration(
       color: dim ? LxColors.outline : LxColors.background,
@@ -95,7 +99,7 @@ class _CrosswordPageState extends State<CrosswordPage> {
       ),
       borderRadius: BorderRadius.circular(8),
     ),
-    child: Text(t, style: const TextStyle(fontSize: 24, color: LxColors.text)),
+    child: Text(t, style: const TextStyle(fontSize: 28, color: LxColors.text)),
   );
 
   @override
@@ -212,14 +216,14 @@ class _CrosswordPageState extends State<CrosswordPage> {
           const SizedBox(height: 12),
           Center(
             child: SizedBox(
-              width: cols * 56.0,
-              height: rows * 56.0,
+              width: cols * _cellStep,
+              height: rows * _cellStep,
               child: Stack(
                 children: [
                   for (var i = 0; i < s.cells.length; i++)
                     Positioned(
-                      left: s.cells[i].col * 56.0,
-                      top: s.cells[i].row * 56.0,
+                      left: s.cells[i].col * _cellStep,
+                      top: s.cells[i].row * _cellStep,
                       child: GestureDetector(
                         key: ValueKey('cross-cell-$i'),
                         onTap: () => setState(() => s.select(i)),
@@ -234,16 +238,20 @@ class _CrosswordPageState extends State<CrosswordPage> {
               ),
             ),
           ),
-          if (_bounce)
-            const Padding(
-              padding: EdgeInsets.only(top: 8),
-              child: Text(
-                '这格不是这个字，再试试',
-                key: ValueKey('cross-bounce'),
-                textAlign: TextAlign.center,
-                style: TextStyle(color: LxColors.textSecondary),
-              ),
+          // CH-144：提示放固定高度区域，出现与否都不挤动下面的字块。
+          SizedBox(
+            height: 32,
+            child: Center(
+              child: _bounce
+                  ? const Text(
+                      '这格不是这个字，再试试',
+                      key: ValueKey('cross-bounce'),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: LxColors.textSecondary),
+                    )
+                  : null,
             ),
+          ),
           const SizedBox(height: 16),
           Wrap(
             alignment: WrapAlignment.center,

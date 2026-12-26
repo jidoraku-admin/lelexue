@@ -258,177 +258,198 @@
         "id": "cz10-恒",
         "char": "恒",
         "pinyin": "héng",
-        "lesson": 10
+        "lesson": 8
       },
       {
         "id": "cz10-圣",
         "char": "圣",
         "pinyin": "shèng",
-        "lesson": 10
+        "lesson": 8
       },
       {
         "id": "cz10-萌",
         "char": "萌",
         "pinyin": "méng",
-        "lesson": 10
+        "lesson": 8
       },
       {
         "id": "cz10-妥",
         "char": "妥",
         "pinyin": "tuǒ",
-        "lesson": 10
+        "lesson": 8
       },
       {
         "id": "cz10-轴",
         "char": "轴",
         "pinyin": "zhóu",
-        "lesson": 10
+        "lesson": 8
       },
       {
         "id": "cz10-阁",
         "char": "阁",
         "pinyin": "gé",
-        "lesson": 10
+        "lesson": 8
       },
       {
         "id": "cz10-培",
         "char": "培",
         "pinyin": "péi",
-        "lesson": 10
+        "lesson": 8
       },
       {
         "id": "cz10-厘",
         "char": "厘",
         "pinyin": "lí",
-        "lesson": 10
+        "lesson": 8
       }
     ]
   },
   "stepB_cardplay": {
     "start": {
-      "id": "c-start-chi",
-      "char": "持",
-      "pinyin": "chí",
-      "radical": "扌",
-      "lesson": 9
+      "id": "c-miao",
+      "char": "喵",
+      "pinyin": "miāo",
+      "radical": "生字",
+      "lesson": 8
     },
     "hand": [
+      {
+        "id": "c-feng",
+        "char": "缝",
+        "pinyin": "féng",
+        "radical": "生字",
+        "lesson": 8
+      },
+      {
+        "id": "c-u3-772f",
+        "char": "眯",
+        "pinyin": "mī",
+        "radical": "生字",
+        "lesson": 8
+      },
+      {
+        "id": "c-u3-54e6",
+        "char": "哦",
+        "pinyin": "ò",
+        "radical": "生字",
+        "lesson": 8
+      },
+      {
+        "id": "c-start-chi",
+        "char": "持",
+        "pinyin": "chí",
+        "radical": "生字",
+        "lesson": 9
+      },
       {
         "id": "c-kuo",
         "char": "括",
         "pinyin": "kuò",
-        "radical": "扌",
+        "radical": "生字",
+        "lesson": 9
+      },
+      {
+        "id": "c-tao2",
+        "char": "陶",
+        "pinyin": "táo",
+        "radical": "生字",
+        "lesson": 9
+      },
+      {
+        "id": "c-u3-9002",
+        "char": "适",
+        "pinyin": "shì",
+        "radical": "生字",
         "lesson": 9
       },
       {
         "id": "c-gao",
         "char": "搞",
         "pinyin": "gǎo",
-        "radical": "扌",
+        "radical": "生字",
         "lesson": 10
       },
       {
         "id": "c-tao",
         "char": "讨",
         "pinyin": "tǎo",
-        "radical": "讠",
+        "radical": "生字",
         "lesson": 10
       },
       {
         "id": "c-fang",
         "char": "访",
         "pinyin": "fǎng",
-        "radical": "讠",
+        "radical": "生字",
         "lesson": 10
-      },
-      {
-        "id": "c-tao2",
-        "char": "陶",
-        "pinyin": "táo",
-        "radical": "阝",
-        "lesson": 9
       },
       {
         "id": "c-mo",
         "char": "陌",
         "pinyin": "mò",
-        "radical": "阝",
+        "radical": "生字",
         "lesson": 10
-      },
-      {
-        "id": "c-miao",
-        "char": "喵",
-        "pinyin": "miāo",
-        "radical": "口",
-        "lesson": 8
-      },
-      {
-        "id": "c-feng",
-        "char": "缝",
-        "pinyin": "féng",
-        "radical": "纟",
-        "lesson": 8
       }
     ]
   },
   "stepC_falling": {
     "targets": [
       {
-        "id": "t-tao",
-        "char": "讨",
-        "radical": "讠",
-        "lesson": 10
+        "id": "t-0",
+        "char": "眯",
+        "radical": "生字",
+        "lesson": 8
       },
       {
-        "id": "t-fang",
-        "char": "访",
-        "radical": "讠",
-        "lesson": 10
+        "id": "t-1",
+        "char": "哦",
+        "radical": "生字",
+        "lesson": 8
       },
       {
-        "id": "t-ji",
-        "char": "记",
-        "radical": "讠",
-        "lesson": 10
+        "id": "t-2",
+        "char": "喵",
+        "radical": "生字",
+        "lesson": 8
       },
       {
-        "id": "t-tan",
-        "char": "谈",
-        "radical": "讠",
-        "lesson": 9
+        "id": "t-3",
+        "char": "孵",
+        "radical": "生字",
+        "lesson": 8
       }
     ],
     "distractors": [
       {
-        "id": "d-kuo",
-        "char": "括",
-        "radical": "扌",
-        "lesson": 9
-      },
-      {
-        "id": "d-tao",
+        "id": "d-0",
         "char": "陶",
-        "radical": "阝",
+        "radical": "他课字",
         "lesson": 9
       },
       {
-        "id": "d-wang",
-        "char": "汪",
-        "radical": "氵",
-        "lesson": 10
+        "id": "d-1",
+        "char": "适",
+        "radical": "他课字",
+        "lesson": 9
       },
       {
-        "id": "d-mo",
-        "char": "陌",
-        "radical": "阝",
-        "lesson": 10
+        "id": "d-2",
+        "char": "谈",
+        "radical": "他课字",
+        "lesson": 9
+      },
+      {
+        "id": "d-3",
+        "char": "婚",
+        "radical": "他课字",
+        "lesson": 9
       }
     ],
-    "question": "选出偏旁为「讠」的字",
+    "question": "选出本课要认的字（生字表里的字）",
     "lessonGroups": [
       {
         "lesson": 8,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 8 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g8-t-0",
@@ -484,7 +505,7 @@
       },
       {
         "lesson": 9,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 9 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g9-t-0",
@@ -540,7 +561,7 @@
       },
       {
         "lesson": 10,
-        "question": "选出本课要认的字（生字表里的字）",
+        "question": "选出第 10 课要认的字（别课的字不要选）",
         "targets": [
           {
             "id": "g10-t-0",
@@ -888,7 +909,7 @@
       {
         "id": "sfx17",
         "lesson": 9,
-        "sentence": "选出正确的字：请把这几段话的意思概___一下。",
+        "sentence": "选出正确的字：这次活动包___了所有同学。",
         "options": [
           "抬",
           "括",
@@ -932,7 +953,7 @@
       {
         "id": "sfx21",
         "lesson": 9,
-        "sentence": "选出正确的字：那位政府官___正在认真听大家的意见。",
+        "sentence": "选出正确的字：那位政府___员正在认真听大家的意见。",
         "options": [
           "宫",
           "管",
@@ -1628,17 +1649,6 @@
         "answerIndex": 1
       },
       {
-        "id": "tr6",
-        "lesson": 10,
-        "sentence": "孩子们在雪地里___跑，笑声不断。",
-        "options": [
-          "访",
-          "委",
-          "疯"
-        ],
-        "answerIndex": 2
-      },
-      {
         "id": "tr7",
         "lesson": 8,
         "sentence": "过马路时，要___来往的车辆。",
@@ -1657,17 +1667,6 @@
           "屋子",
           "河水",
           "田野"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr9",
-        "lesson": 8,
-        "sentence": "风太大，把___吹得吱吱响。",
-        "options": [
-          "门板",
-          "窗帘",
-          "围巾"
         ],
         "answerIndex": 0
       },
@@ -1848,20 +1847,9 @@
         "answerIndex": 0
       },
       {
-        "id": "tr26",
-        "lesson": 8,
-        "sentence": "他每天坚持练字，这份___心让大家佩服。",
-        "options": [
-          "恒",
-          "桓",
-          "垣"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr27",
         "lesson": 8,
-        "sentence": "雪山洁白___洁，让人看了心里很宁静。",
+        "sentence": "雪山___洁，让人看了心里很宁静。",
         "options": [
           "圣",
           "胜",
@@ -1877,17 +1865,6 @@
           "萌",
           "明",
           "盟"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr29",
-        "lesson": 8,
-        "sentence": "这件事我已经安排___当，请放心。",
-        "options": [
-          "妥",
-          "受",
-          "爱"
         ],
         "answerIndex": 0
       },
@@ -1932,6 +1909,50 @@
           "厘",
           "里",
           "理"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr34",
+        "lesson": 10,
+        "sentence": "他刚转学来，对这里还很___，不认识几个人。",
+        "options": [
+          "陌生",
+          "委屈",
+          "访问"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr35",
+        "lesson": 10,
+        "sentence": "弟弟被冤枉了，心里觉得很___。",
+        "options": [
+          "委屈",
+          "陌生",
+          "访问"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr36",
+        "lesson": 10,
+        "sentence": "同学们去敬老院___老人，还送上了小礼物。",
+        "options": [
+          "访问",
+          "讨厌",
+          "陌生"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr37",
+        "lesson": 10,
+        "sentence": "蚊子整夜嗡嗡叫，真让人___。",
+        "options": [
+          "讨厌",
+          "委屈",
+          "访问"
         ],
         "answerIndex": 0
       }

@@ -51,6 +51,12 @@ class ChoiceLevelPage extends StatefulWidget {
   State<ChoiceLevelPage> createState() => _ChoiceLevelPageState();
 }
 
+/// 「学到了」只写本关知识点：取反馈里「」中的一句，去掉「回答正确。灯灯：」这类客套话（PH-IN-111）。
+String _learnedText(String feedback) {
+  final m = RegExp('「(.+)」').firstMatch(feedback);
+  return m == null ? feedback : m.group(1)!;
+}
+
 class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
   final List<bool> _results = [];
   // 先学后练（PH-IN-15）：有学习入口时，答错的题排到本组末尾再来一次，
@@ -66,7 +72,14 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
       ? widget.initialIndex
       : 0;
   int? _chosen;
-  late final LampController _lamp = LampController(texts: widget.lampTexts);
+  // 灯灯的待机提示和答错追问用本关自己的文案，不套别章（如第一章参照物）的话。
+  late final LampController _lamp = LampController(
+    texts: widget.lampTexts.withOverrides({
+      'idleHint': widget.level.text('hint'),
+      if (widget.level.texts['lampAsk'] != null)
+        'askWrong': widget.level.texts['lampAsk']!,
+    }),
+  );
 
   @override
   void dispose() {
@@ -199,7 +212,9 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
           : correct
           ? FeedbackSheet.correct(message: widget.level.correctFeedback)
           : FeedbackSheet.explain(
-              message: widget.level.wrongFeedback,
+              message: _questions[_index].explain == null
+                  ? widget.level.wrongFeedback
+                  : '这道题的关键：${_questions[_index].explain}',
               onContinue: _next,
             ),
     );
@@ -314,7 +329,7 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
             learned: [
               SettlementLearnedItem(
                 title: widget.level.title,
-                explanation: widget.level.correctFeedback,
+                explanation: _learnedText(widget.level.correctFeedback),
               ),
             ],
             onReplay: widget.onGoLearn == null

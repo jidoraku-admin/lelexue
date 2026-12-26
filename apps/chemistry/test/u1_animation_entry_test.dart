@@ -1,9 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/chemistry.dart';
+import 'package:lelexue_chemistry/slices/basket/basket_page.dart';
 import 'package:lelexue_chemistry/slices/u1_match/instrument_use_animation.dart';
-import 'package:lelexue_chemistry/slices/u1_safety/beaker_fix_animation.dart';
-import 'package:lelexue_chemistry/slices/u1_safety/guide_beaker_states.dart';
-import 'package:lelexue_chemistry/slices/u1_safety/heat_tube_animation.dart';
+import 'package:lelexue_chemistry/slices/u1_safety/u1_safety_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -52,20 +51,22 @@ void main() {
     await settleIo(tester);
   }
 
-  testWidgets('仪器配对先显示仪器用途动画，开始后进入配对页', (tester) async {
+  testWidgets('仪器归位先显示仪器用途动画，开始后进入动手归位页', (tester) async {
     await openEntry(tester);
-    await openLabel(tester, '认识 1★ · 仪器配对 仪器与用途');
+    await openLabel(tester, '认识 1★ · 仪器归位 按用途放好');
     expect(find.byType(InstrumentUseAnimation), findsOneWidget);
     await tester.tap(find.byKey(const Key('intro-start')));
     await settleIo(tester);
-    expect(find.byKey(const Key('instrument-0')), findsOneWidget);
+    expect(find.byType(BasketPage), findsOneWidget);
   });
 
-  testWidgets('实验安全讲解页含烧杯固定、试管加热动画与向导烧杯', (tester) async {
+  testWidgets('实验安全讲解页逐张讲解：先显示第一张，带示意画与进度点', (tester) async {
     await openEntry(tester);
     await openLabel(tester, '实验 · 安全讲解');
-    expect(find.byType(BeakerFixAnimation), findsOneWidget);
-    expect(find.byType(HeatTubeAnimation), findsOneWidget);
-    expect(find.byType(GuideBeaker), findsOneWidget);
+    expect(find.byType(U1SafetyPage), findsOneWidget);
+    expect(find.byKey(const Key('safety-slide-0')), findsOneWidget);
+    expect(find.byKey(const Key('safety-art-teacher')), findsOneWidget);
+    expect(find.byKey(const Key('safety-dots')), findsOneWidget);
+    expect(find.byKey(const Key('safety-next')), findsOneWidget);
   });
 }

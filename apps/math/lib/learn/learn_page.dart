@@ -2,9 +2,13 @@
 // 一屏一件事；无倒计时、无失败画面；答错只回到对应屏重看（0043）。
 import 'dart:convert';
 
-import 'package:flutter/services.dart' show rootBundle;
+import '../unit01/unit01_loader.dart' show loadMathAsset;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/explain/explain_all.dart';
+
+import '../units/film_manifest.dart';
+
 import 'package:shared/story_film/story_film_all.dart'
     show StoryFilmBackendFactory, VideoPlayerStoryFilmBackend;
 import 'package:shared/widgets/widgets.dart' hide XpBar;
@@ -13,6 +17,10 @@ import '../build/block_scene.dart';
 import '../feedback/math_feedback.dart';
 import '../layout/math_layout.dart';
 import 'learn_data.dart';
+import 'learn_speaker.dart';
+import 'demo_frames.dart';
+import 'demo_frames_data.dart';
+import 'learn_visual.dart';
 import 'angle_demo.dart';
 import 'fraction_demo.dart';
 import 'steps_demo.dart';
@@ -43,7 +51,11 @@ class LearnPage extends StatefulWidget {
     this.lessonNo,
     this.explain,
     this.explainBackendFactory = VideoPlayerStoryFilmBackend.new,
+    this.bundle,
   });
+
+  /// 资源来源（先试 hub 包路径、再试本包路径）；测试可注入，默认 rootBundle。
+  final AssetBundle? bundle;
 
   /// 本课讲解（MA-63，共通 S-63-c）；为空时从 assets 清单按 lessonId 读取，读不到则不显示讲解区。
   final ExplainLesson? explain;
@@ -80,7 +92,24 @@ class _LearnPageState extends State<LearnPage> {
     [0, 0, 1],
   ];
 
+  int _framesStep = 0;
   ExplainLesson? _explain;
+  final LearnSpeaker _speaker = createDeviceSpeaker();
+  bool _speakerHint = false;
+
+  @override
+  void dispose() {
+    _speaker.stop();
+    super.dispose();
+  }
+
+  void _readAloud() {
+    if (!_speaker.supported) {
+      setState(() => _speakerHint = true);
+      return;
+    }
+    _speaker.speak(_s.text);
+  }
 
   @override
   void initState() {
@@ -91,9 +120,20 @@ class _LearnPageState extends State<LearnPage> {
 
   Future<void> _loadExplain() async {
     try {
-      final raw = await rootBundle.loadString(mathExplainManifestPath);
+      Future<String> read(String p) => loadMathAsset(p, bundle: widget.bundle);
+      final raw = await read(mathExplainManifestPath);
       final m = ExplainManifest.tryFromJson(jsonDecode(raw));
-      final l = m?.lesson(widget.lesson.lessonId);
+      var l = m?.lesson(widget.lesson.lessonId);
+      if (l != null) {
+        try {
+          final film = parseFilmExplainEntries(
+            jsonDecode(await read(mathFilmManifestPath)),
+          );
+          l = applyFilmEntry(l, film[l.lessonId]);
+        } catch (_) {
+          // 成片清单读不到：保持文字兜底。
+        }
+      }
       if (l != null && mounted) setState(() => _explain = l);
     } catch (_) {
       // 读不到清单：保持原有文字屏。
@@ -108,6 +148,9 @@ class _LearnPageState extends State<LearnPage> {
     _picked = null;
     _demoDone = false;
     _stepsShown = 0;
+    _framesStep = 0;
+    _speakerHint = false;
+    _speaker.stop();
   });
 
   void _next() {
@@ -195,7 +238,25 @@ class _LearnPageState extends State<LearnPage> {
                           s.text,
                           style: const TextStyle(fontSize: 22, height: 1.6),
                         ),
-                        const SizedBox(height: 16),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: IconButton(
+                            key: const Key('learn-speaker'),
+                            tooltip: '朗读这一屏',
+                            icon: const Icon(Icons.volume_up),
+                            onPressed: _readAloud,
+                          ),
+                        ),
+                        if (_speakerHint)
+                          const Text(
+                            '这台设备暂时不能朗读，请自己读一读。',
+                            key: Key('learn-speaker-hint'),
+                          ),
+                        const SizedBox(height: 8),
+                        if (learnVisualKnown(s.visual)) ...[
+                          LearnVisual(id: s.visual!),
+                          const SizedBox(height: 16),
+                        ],
                         if (_i == 0 && _explain != null)
                           SizedBox(
                             key: const Key('learn-explain'),
@@ -205,7 +266,9 @@ class _LearnPageState extends State<LearnPage> {
                               backendFactory: widget.explainBackendFactory,
                             ),
                           ),
-                        if (s.type == 'demo') _demo(),
+                        if (s.type == 'demo' &&
+                            !learnDraggableIds.contains(s.visual))
+                          _demo(),
                         if (s.type == 'check' && s.check != null)
                           _check(s.check!),
                         if (s.type == 'keypoints')
@@ -235,12 +298,18 @@ class _LearnPageState extends State<LearnPage> {
                     expand: false,
                     onPressed: () => _go(_i - 1),
                   ),
-                const Spacer(),
-                LxButton.primary(
-                  key: const Key('learn-next'),
-                  label: _last ? '学会啦，收进知识卡册' : '下一屏',
-                  expand: false,
-                  onPressed: _canNext ? _next : null,
+                const SizedBox(width: 8),
+                // 窄屏（360 宽）上「学会啦，收进知识卡册」较长：占满剩余宽度、靠右，不被截断。
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: LxButton.primary(
+                      key: const Key('learn-next'),
+                      label: _last ? '学会啦，收进知识卡册' : '下一屏',
+                      expand: false,
+                      onPressed: _canNext ? _next : null,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -261,7 +330,19 @@ class _LearnPageState extends State<LearnPage> {
           style: const TextStyle(fontSize: 18),
         ),
         const SizedBox(height: 8),
-        if (_s.demoKind == 'blocks') ...[
+        if (demoFramesFor(widget.lesson.lessonId) case final frames?) ...[
+          DemoFramesDemo(frames: frames, step: _framesStep),
+          const SizedBox(height: 8),
+          LxButton.secondary(
+            key: const Key('learn-demo-act'),
+            label: '动一动',
+            expand: false,
+            onPressed: () => setState(() {
+              _framesStep++;
+              _demoDone = true;
+            }),
+          ),
+        ] else if (_s.demoKind == 'blocks') ...[
           Center(child: BlockScene(heights: _heights, side: 36)),
           const SizedBox(height: 8),
           const Text('点下面的格子，给那一格加一块（满 3 块后清空）。'),
@@ -376,17 +457,29 @@ class _LearnPageState extends State<LearnPage> {
               onTap: () => setState(() => _picked = i),
             ),
           ),
-        if (_picked == c.answer)
-          const Text('对啦！', key: Key('learn-check-ok'))
-        else if (wrong) ...[
-          const Text('再看一遍这一屏的讲解就清楚啦。', key: Key('learn-check-hint')),
-          LxButton.secondary(
-            key: const Key('learn-replay'),
-            label: '回到学习',
-            expand: false,
-            onPressed: () => _go(c.replayScreen),
-          ),
-        ],
+        // MA-173：反馈位固定高度，答对/答错出现时上面的题和选项不位移。
+        SizedBox(
+          height: 96,
+          child: _picked == c.answer
+              ? const Align(
+                  alignment: Alignment.topLeft,
+                  child: Text('对啦！', key: Key('learn-check-ok')),
+                )
+              : wrong
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('再看一遍这一屏的讲解就清楚啦。', key: Key('learn-check-hint')),
+                    LxButton.secondary(
+                      key: const Key('learn-replay'),
+                      label: '回到学习',
+                      expand: false,
+                      onPressed: () => _go(c.replayScreen),
+                    ),
+                  ],
+                )
+              : null,
+        ),
       ],
     );
   }

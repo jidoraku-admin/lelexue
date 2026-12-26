@@ -40,11 +40,69 @@ Map<String, ExplainLesson> parseExplainScripts(String raw) {
   return out;
 }
 
+/// 按成片清单（PH-IN-89）覆盖各课成片：只有「已定稿」且带文件名与字幕的条目才给出成片路径；
+/// 待片或坏条目保持原样（播放器走文字讲解兜底）。换版本只改清单数据。
+Map<String, ExplainLesson> applyFilmManifest(
+  Map<String, ExplainLesson> scripts,
+  String manifestRaw,
+) {
+  try {
+    final j = jsonDecode(manifestRaw);
+    if (j is! Map) return scripts;
+    final at = DateTime.tryParse('${j['updated']}');
+    final out = Map<String, ExplainLesson>.of(scripts);
+    for (final l in (j['lessons'] as List? ?? const [])) {
+      if (l is! Map) continue;
+      final id = l['lessonId'];
+      final e = l['explain'];
+      final base = out[id];
+      if (id is! String || base == null || e is! Map) continue;
+      final file = (e['file'] as String?) ?? '';
+      if (e['status'] != '已定稿' ||
+          file.isEmpty ||
+          ((e['subtitleFile'] as String?) ?? '').isEmpty) {
+        continue;
+      }
+      out[id] = ExplainLesson(
+        lessonId: id,
+        title: base.title,
+        script: base.script,
+        clips: [
+          ExplainClip(
+            id: '$id-v${e['version']}',
+            lessonId: id,
+            scriptPath: '',
+            videoPath: file,
+            duration: Duration.zero,
+            reviewedBy: '成片清单·已定稿',
+            reviewedAt: at ?? DateTime.fromMillisecondsSinceEpoch(0),
+            // 决定 0095：单元片挂到多课时只放本课这一段；没填就从头放。
+            start: ExplainClip.secToDuration(e['startSec']),
+            end: ExplainClip.secToDuration(e['endSec']),
+          ),
+        ],
+        demo: base.demo,
+      );
+    }
+    return out;
+  } catch (_) {
+    return scripts;
+  }
+}
+
 Future<Map<String, ExplainLesson>> loadExplainScripts() async {
   try {
-    return parseExplainScripts(
+    final scripts = parseExplainScripts(
       await loadPhysicsString(physicsExplain('explain_scripts.json')),
     );
+    try {
+      return applyFilmManifest(
+        scripts,
+        await loadPhysicsString(physicsExplain('film_manifest.json')),
+      );
+    } catch (_) {
+      return scripts;
+    }
   } catch (_) {
     return {};
   }

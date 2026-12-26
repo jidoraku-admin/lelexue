@@ -167,7 +167,12 @@ void main() {
     final wrong = q.options.firstWhere((o) => o.id != q.answer.id);
     await tester.tap(find.byKey(ValueKey('sf-option-${wrong.id}')));
     await tester.pump();
-    expect(find.text('这个词放进去意思不通，先看讲解，点「继续」稍后再来一次'), findsOneWidget);
+    // 答错讲解说出正确答案，并把答案放进空位读一遍整句。
+    expect(
+      find.textContaining('放在这里不合适。正确的是「${q.answer.prompt}」'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('整句读成：'), findsOneWidget);
     expect(answers.single.correct, isFalse);
 
     await tester.tap(find.byKey(const ValueKey('feedback-continue')));

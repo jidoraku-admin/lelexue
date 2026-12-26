@@ -7,7 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/domain/mastery.dart';
 import 'package:lelexue_chinese/domain/radical_pick_adapter.dart';
-import 'package:lelexue_chinese/domain/sentence_fill_adapter.dart';
+import 'package:lelexue_chinese/domain/word_tile_adapter.dart';
+import 'package:lelexue_chinese/domain/word_tile_data.dart';
+import 'package:lelexue_chinese/ui/word_road_page.dart';
 import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:lelexue_chinese/data/story_loader.dart';
 import 'package:lelexue_chinese/domain/textbook_toc.dart';
@@ -85,7 +87,7 @@ class _Student {
       await tapKey('option-${q.answer.id}');
       answers++;
     }
-    expect(find.text('全部答完！'), findsOneWidget);
+    expect(find.byType(FeedbackSheet), findsNothing); // CH-182③：结算页不叠绿条
     expect(find.byKey(const ValueKey('session-summary')), findsOneWidget);
     await back();
   }
@@ -96,7 +98,7 @@ class _Student {
       await tapKey('sf-option-${q.answer.id}');
       answers++;
     }
-    expect(find.text('全部答完！'), findsOneWidget);
+    expect(find.byType(FeedbackSheet), findsNothing); // CH-182③：结算页不叠绿条
     expect(find.byKey(const ValueKey('session-summary')), findsOneWidget);
     await back();
   }
@@ -107,27 +109,50 @@ class _Student {
       await tapKey('reading-option-${q.answerIndex}');
       answers++;
     }
-    expect(find.text('全部答完！'), findsOneWidget);
+    expect(find.byType(FeedbackSheet), findsNothing); // CH-182③：结算页不叠绿条
     expect(find.byKey(const ValueKey('session-summary')), findsOneWidget);
     await back();
   }
 
-  Future<void> wordChain(List<WordChainRound> rounds) async {
+  Future<void> wordChain(
+    List<WordChainRound> rounds,
+    List<WordChainRound> unitRounds,
+  ) async {
+    // 词牌搭路：本课的路不足 5 条时用单元内其他课补（与入口一致）。
+    // 入口每次随机取路与顺序：按屏幕上出现的牌找到当前这条路。
+    final play = roadRoundsForPlay(rounds, unitRounds);
     await tapKey('step-wordchain');
-    for (var r = 0; r < rounds.length; r++) {
-      for (final c in rounds[r].hand.where(
-        (c) => c.key == rounds[r].start.key,
-      )) {
-        await tapKey('chain-card-${c.id}');
+    for (var r = 0; r < play.length; r++) {
+      final cur = play.firstWhere(
+        (x) =>
+            x.hand.any((c) => c.key == x.start.key && has('road-tap-${c.id}')),
+      );
+      for (final c in cur.hand.where((c) => c.key == cur.start.key)) {
+        await tapKey('road-tap-${c.id}');
         answers++;
       }
-      if (r + 1 < rounds.length) {
-        expect(has('chain-done'), isTrue);
-        await tapKey('chain-next');
-      } else {
-        expect(has('chain-result'), isTrue);
+      expect(has('road-done'), isTrue);
+      await tapKey('road-next-btn');
+    }
+    expect(has('road-settlement'), isTrue);
+    await back();
+  }
+
+  /// 词卡拖拼：每组 6 句，逐句点出答案并确认，组间点「下一组」。
+  Future<void> tiles(String step, List<WordTileItem> items) async {
+    final play = items.take(12).toList();
+    await tapKey('step-$step');
+    for (var i = 0; i < play.length; i++) {
+      await tapKey('wt-word-${play[i].answers.single}');
+      await tapKey('wt-confirm');
+      answers++;
+      final groupEnd = (i + 1) % 6 == 0 && i + 1 < play.length;
+      if (groupEnd) {
+        await t.tap(find.text('下一组'));
+        await t.pumpAndSettle();
       }
     }
+    expect(has('wt-settlement'), isTrue);
     await back();
   }
 
@@ -158,13 +183,13 @@ class _Student {
     if (d.matchPairs.isNotEmpty) await match(d);
     if (unit.cardsOfLesson(l).isNotEmpty) await radical(unit, l);
     final rounds = chain.where((r) => r.lesson == l).toList();
-    if (rounds.isNotEmpty) await wordChain(rounds);
-    if (d.sentenceFills.isNotEmpty) {
-      await fill('sentence', buildSentenceFillConfig(d, (_) {}).questions);
+    if (rounds.isNotEmpty) await wordChain(rounds, chain);
+    if (wordTileFromUnitRecords(d.sentenceFills).isNotEmpty) {
+      await tiles('sentence', wordTileFromUnitRecords(d.sentenceFills));
     }
     if (d.fallingTargets.isNotEmpty) await falling(d);
-    if (d.transferFills.isNotEmpty) {
-      await fill('transfer', buildTransferConfig(d, (_) {}).questions);
+    if (wordTileFromUnitRecords(d.transferFills).isNotEmpty) {
+      await tiles('transfer', wordTileFromUnitRecords(d.transferFills));
     }
     await tapKey('lesson-back');
   }
@@ -181,6 +206,8 @@ class _Student {
 
 Widget _app(ProgressStorage storage) => MaterialApp(
   home: ChineseEntry(
+    // 本用例不测单元讲解片栏：用空表，避免影响单元页布局。
+    unitFilmLoader: () async => const {},
     tocLoader: () async => _toc,
     userId: UserId('playtest-chinese'),
     onExit: () {},

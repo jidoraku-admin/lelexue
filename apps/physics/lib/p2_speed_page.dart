@@ -18,6 +18,7 @@ import 'core/slice_progress.dart';
 import 'mastery/mastery_settlement.dart';
 
 import 'core/speed_answer.dart';
+import 'p2_measure_bench.dart';
 import 'p2_speed_questions.dart';
 
 class P2SpeedPage extends StatefulWidget {
@@ -37,9 +38,9 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
   final List<bool> _results = [];
   int _index = 0;
   SpeedJudgement? _last;
-  bool _measuredDist = false;
-  bool _measuredTime = false;
-  bool get _measured => _measuredDist && _measuredTime;
+  double? _sRec;
+  double? _tRec;
+  bool get _measured => _sRec != null && _tRec != null;
 
   /// 取文案并代入占位符。
   String _t(String key, [Map<String, Object> args = const {}]) {
@@ -57,7 +58,8 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
   }
 
   void _submit() {
-    final judgement = widget.questions[_index].judge(_controller.text);
+    // 用学生自己量到、测到的路程和时间算出的速度做标准答案。
+    final judgement = judgeSpeedAnswer(_controller.text, _sRec! / _tRec!);
     setState(() {
       _last = judgement;
       // 格式问题（无法识别）不计入作答，学生可改后再交。
@@ -134,8 +136,8 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     setState(() {
       _index++;
       _last = null;
-      _measuredDist = false;
-      _measuredTime = false;
+      _sRec = null;
+      _tRec = null;
       _controller.clear();
     });
   }
@@ -227,39 +229,15 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
                   key: const Key('p2-measure-hint'),
                 ),
                 const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    _measuredDist
-                        ? Chip(
-                            key: const Key('p2-measure-dist'),
-                            label: Text(
-                              _t('measureDist', {'v': _fmtNum(q.distanceM)}),
-                            ),
-                          )
-                        : LxButton.secondary(
-                            key: const Key('p2-measure-dist'),
-                            expand: false,
-                            onPressed: () =>
-                                setState(() => _measuredDist = true),
-                            label: _t('measureDistBtn'),
-                          ),
-                    _measuredTime
-                        ? Chip(
-                            key: const Key('p2-measure-time'),
-                            label: Text(
-                              _t('measureTime', {'v': _fmtNum(q.timeS)}),
-                            ),
-                          )
-                        : LxButton.secondary(
-                            key: const Key('p2-measure-time'),
-                            expand: false,
-                            onPressed: () =>
-                                setState(() => _measuredTime = true),
-                            label: _t('measureTimeBtn'),
-                          ),
-                  ],
+                P2MeasureBench(
+                  key: ValueKey('p2-bench-$_index'),
+                  distanceM: q.distanceM,
+                  timeS: q.timeS,
+                  text: _t,
+                  onMeasured: (sv, tv) => setState(() {
+                    _sRec = sv;
+                    _tRec = tv;
+                  }),
                 ),
                 const SizedBox(height: 16),
                 LxTextField(
@@ -303,7 +281,7 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
           '${_t(passed ? 'passed' : 'failed')}',
       learned: [
         SettlementLearnedItem(
-          title: '这一局练了什么',
+          title: '这一局的要点',
           explanation: settlementText(
             kind: MasteryKind.application,
             results: _results,
@@ -316,5 +294,3 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
   }
 }
 
-String _fmtNum(double v) =>
-    v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toString();

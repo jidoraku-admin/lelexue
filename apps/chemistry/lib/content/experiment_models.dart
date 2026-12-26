@@ -206,6 +206,9 @@ class SpotErrorExperiment {
     required this.id,
     required this.safety,
     required this.hotspots,
+    this.figure,
+    this.title,
+    this.fix,
   });
 
   factory SpotErrorExperiment.fromJson(Map<String, dynamic> m) {
@@ -223,6 +226,9 @@ class SpotErrorExperiment {
       id: _str(m, 'id'),
       safety: (m['safety'] as String?) ?? '',
       hotspots: spots,
+      figure: m['figure'] as String?,
+      title: m['title'] as String?,
+      fix: m['fix'] == null ? null : FixSetup.fromJson(_obj(m['fix'])),
     );
   }
 
@@ -230,10 +236,259 @@ class SpotErrorExperiment {
   final String safety;
   final List<Hotspot> hotspots;
 
+  /// 有此项时入口走「动手改装置」页（[FixSetup]），没有时走点热点的查错页。
+  final FixSetup? fix;
+
+  /// 装置图（相对本册资源根的 SVG 路径，如 images/spot/u4_filter.svg）；热点按它的比例叠放。
+  final String? figure;
+
+  /// 入口上的名称（如「过滤装置」）；缺省时用「找出装置里的错误」，不露内部编号。
+  final String? title;
+
   int get errorCount => hotspots.where((h) => h.isError).length;
 
   /// 所有热点都带 rect 时用示意图式作答，否则回退列表式。
   bool get hasStage => hotspots.every((h) => h.rect != null);
+}
+
+/// 动手改装置：给一套装错的装置，每个部件有几种摆法，学生自己改，再「开始」看结果。
+/// 全部是数据：图层是同一比例的 SVG（base 打底，部件按所选摆法叠一层），换装置只换数据。
+class FixSetup {
+  const FixSetup({
+    required this.base,
+    required this.parts,
+    required this.successLayer,
+    required this.successNote,
+    required this.startLabel,
+    this.pour,
+  });
+
+  factory FixSetup.fromJson(Map<String, dynamic> m) {
+    final parts = _list(
+      m,
+      'parts',
+    ).map((e) => FixPart.fromJson(_obj(e))).toList();
+    if (parts.map((p) => p.id).toSet().length != parts.length) {
+      throw const FormatException('parts 的 id 必须唯一');
+    }
+    if (!parts.any((p) => !p.states[p.start].correct)) {
+      throw const FormatException('至少有一个部件起始摆法是错的');
+    }
+    final ok = _obj(m['success']);
+    return FixSetup(
+      base: _str(m, 'base'),
+      parts: parts,
+      successLayer: _str(ok, 'layer'),
+      successNote: _str(ok, 'note'),
+      startLabel: (m['startLabel'] as String?) ?? '开始',
+      pour: m['pour'] == null ? null : FixPour.fromJson(_obj(m['pour'])),
+    );
+  }
+
+  /// 打底图层（相对本册资源根的 SVG）。
+  final String base;
+  final List<FixPart> parts;
+
+  /// 全部改对后叠加的图层与说明。
+  final String successLayer;
+  final String successNote;
+  final String startLabel;
+
+  /// 改对装置后的「倒液体」环节；没有时改对后直接成功。
+  final FixPour? pour;
+}
+
+/// 倒液体环节（坐标都是图上 0–100 的比例坐标）：按住按钮沿玻璃棒倒，液面升到滤纸边缘以上就溢出；
+/// 松手液体慢慢滤下去，滤液攒够就完成。速度可由数据调整。
+class FixPour {
+  const FixPour({
+    required this.intro,
+    required this.button,
+    required this.streamFrom,
+    required this.streamTo,
+    required this.rimY,
+    required this.bottomY,
+    required this.edgeY,
+    required this.coneTop,
+    required this.coneBottom,
+    required this.beakerX1,
+    required this.beakerX2,
+    required this.beakerBottom,
+    required this.beakerTop,
+    required this.overflowNote,
+    this.partialNote,
+    required this.hideParts,
+    required this.pourRate,
+    required this.drainRate,
+  });
+
+  factory FixPour.fromJson(Map<String, dynamic> m) {
+    List<double> pair(String k) {
+      final o = _obj(m[k]);
+      return [(o['x'] as num).toDouble(), (o['y'] as num).toDouble()];
+    }
+
+    double n(String k) => (m[k] as num).toDouble();
+    List<double> span(String k) {
+      final o = _obj(m[k]);
+      return [(o['x1'] as num).toDouble(), (o['x2'] as num).toDouble()];
+    }
+
+    final from = pair('streamFrom');
+    final to = pair('streamTo');
+    final top = span('coneTop');
+    final bottom = span('coneBottom');
+    final rim = n('rimY');
+    final bot = n('bottomY');
+    final edge = n('edgeY');
+    if (!(rim < edge && edge < bot)) {
+      throw const FormatException('rimY < edgeY < bottomY');
+    }
+    return FixPour(
+      intro: _str(m, 'intro'),
+      button: _str(m, 'button'),
+      streamFrom: Offset2(from[0], from[1]),
+      streamTo: Offset2(to[0], to[1]),
+      rimY: rim,
+      bottomY: bot,
+      edgeY: edge,
+      coneTop: top,
+      coneBottom: bottom,
+      beakerX1: n('beakerX1'),
+      beakerX2: n('beakerX2'),
+      beakerBottom: n('beakerBottom'),
+      beakerTop: n('beakerTop'),
+      overflowNote: _str(m, 'overflowNote'),
+      partialNote: m['partialNote'] as String?,
+      hideParts: ((m['hideParts'] as List?) ?? const []).cast<String>(),
+      pourRate: (m['pourRate'] as num?)?.toDouble() ?? 0.9,
+      drainRate: (m['drainRate'] as num?)?.toDouble() ?? 0.25,
+    );
+  }
+
+  final String intro;
+  final String button;
+  final Offset2 streamFrom;
+  final Offset2 streamTo;
+
+  /// 漏斗口、滤纸边缘、漏斗底的 y 坐标。
+  final double rimY;
+  final double edgeY;
+  final double bottomY;
+
+  /// 漏斗内腔在 rimY 与 bottomY 两处的左右 x 范围（[x1, x2]），中间线性插值。
+  final List<double> coneTop;
+  final List<double> coneBottom;
+  final double beakerX1;
+  final double beakerX2;
+  final double beakerBottom;
+  final double beakerTop;
+  final String overflowNote;
+
+  /// 倒完但溢出过时的完成说明；缺省用成功说明。
+  final String? partialNote;
+
+  /// 倒液体时不画的部件图层（它们的静态液面由本环节动态画出）。
+  final List<String> hideParts;
+  final double pourRate;
+  final double drainRate;
+}
+
+/// 轻量二维点（模型层不依赖 Flutter 的 Offset）。
+class Offset2 {
+  const Offset2(this.x, this.y);
+  final double x;
+  final double y;
+}
+
+class FixPart {
+  const FixPart({
+    required this.id,
+    required this.label,
+    required this.x,
+    required this.y,
+    required this.states,
+    required this.start,
+  });
+
+  factory FixPart.fromJson(Map<String, dynamic> m) {
+    final states = _list(
+      m,
+      'states',
+    ).map((e) => FixState.fromJson(_obj(e))).toList();
+    if (states.length < 2) throw const FormatException('每个部件至少两种摆法');
+    if (states.where((s) => s.correct).length != 1) {
+      throw const FormatException('每个部件必须恰有一种正确摆法');
+    }
+    final at = _obj(m['at']);
+    final start = (m['start'] as int?) ?? states.indexWhere((s) => !s.correct);
+    if (start < 0 || start >= states.length) {
+      throw const FormatException('start 越界');
+    }
+    return FixPart(
+      id: _str(m, 'id'),
+      label: _str(m, 'label'),
+      x: (at['x'] as num).toDouble(),
+      y: (at['y'] as num).toDouble(),
+      states: states,
+      start: start,
+    );
+  }
+
+  final String id;
+  final String label;
+
+  /// 标记圆点在图上的位置（0–1 比例）。
+  final double x;
+  final double y;
+  final List<FixState> states;
+  final int start;
+
+  FixState get right => states.firstWhere((s) => s.correct);
+}
+
+class FixState {
+  const FixState({
+    required this.label,
+    required this.layer,
+    required this.correct,
+    required this.why,
+    this.effect,
+    this.effectAnim = 'fade',
+    this.effectX = 0.5,
+    this.effectY = 0.5,
+  });
+
+  factory FixState.fromJson(Map<String, dynamic> m) {
+    final origin = m['effectOrigin'] is Map<String, dynamic>
+        ? m['effectOrigin'] as Map<String, dynamic>
+        : const <String, dynamic>{};
+    return FixState(
+      label: _str(m, 'label'),
+      layer: _str(m, 'layer'),
+      correct: m['correct'] == true,
+      why: _str(m, 'why'),
+      effect: m['effect'] as String?,
+      effectAnim: (m['effectAnim'] as String?) ?? 'fade',
+      effectX: (origin['x'] as num?)?.toDouble() ?? 0.5,
+      effectY: (origin['y'] as num?)?.toDouble() ?? 0.5,
+    );
+  }
+
+  final String label;
+  final String layer;
+  final bool correct;
+
+  /// 错的摆法：开始后会出什么问题；对的摆法：为什么要这样放（课本要点）。
+  final String why;
+
+  /// 开始后错误摆法叠加的后果图层（如滤纸破、液体溅出、滤液浑浊）。
+  final String? effect;
+
+  /// 后果出现的方式：rise 从下往上涨起来；burst 从 effectOrigin 处放大扩散；fade 渐显。
+  final String effectAnim;
+  final double effectX;
+  final double effectY;
 }
 
 /// 选择检验方法（X6-2）：单选题，答案为 options 的下标。

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/boss/basket_boss.dart';
 import 'package:lelexue_physics/ch01_boss_page.dart';
 
 import 'support/ch01_fixture.dart';
@@ -113,8 +114,9 @@ void main() {
       await tester.scrollUntilVisible(find.text('第一章 章 Boss：机械运动综合挑战'), 600);
       await tester.tap(find.text('第一章 章 Boss：机械运动综合挑战'));
       await tester.pumpAndSettle();
-      expect(find.byType(Ch01BossPage), findsOneWidget);
-      expect(find.textContaining('第 1 / 8 题'), findsOneWidget);
+      // PH-IN-110：入口的章 Boss 已换成归类闯关。
+      expect(find.byType(BasketBossPage), findsOneWidget);
+      expect(find.textContaining('第 1 / 4 轮'), findsOneWidget);
     });
 
     testWidgets('全部答对即击败 Boss', (tester) async {

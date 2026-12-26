@@ -225,7 +225,7 @@
       "level": 3,
       "difficulty": 4,
       "stem": {
-        "text": "Sarah: One, two, three, four, five.\nWu Binbin: Yes, five!\nChen Jie 数到了几？"
+        "text": "Sarah: One, two, three, four, five.\nWu Binbin: Yes, five!\nSarah 数到了几？"
       },
       "options": [
         {
@@ -271,7 +271,7 @@
       },
       "options": [
         {
-          "text": "Sarah"
+          "text": "Chen Jie"
         },
         {
           "text": "Mike"
@@ -288,7 +288,7 @@
         "index": 0
       },
       "explanation": {
-        "text": "nine 是 9，six 是 6，9 比 6 大，所以 Sarah 多。"
+        "text": "nine 是 9，six 是 6，9 比 6 大，所以 Chen Jie 的苹果多。"
       },
       "source": {
         "origin": "original",

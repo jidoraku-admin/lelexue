@@ -6,45 +6,6 @@
  "validation": "passed",
  "questions": [
   {
-   "id": "english.g3.pep.u05.cd001",
-   "itemType": "complete_dialogue",
-   "knowledgePoints": [
-    "english.g3.pep.u05.k001"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "A: What colour is it?\nB: ____"
-   },
-   "options": [
-    {
-     "text": "It's blue."
-    },
-    {
-     "text": "Yes, it is."
-    },
-    {
-     "text": "I'm Sarah."
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "问颜色要回答 It's + 颜色。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit5.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "passed",
-   "lesson": 1
-  },
-  {
    "id": "english.g3.pep.u05.cd002",
    "itemType": "complete_dialogue",
    "knowledgePoints": [
@@ -53,7 +14,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "A: What colour is the cat?\nB: ____ black."
+    "text": "A: What colour is it?\nB: ____ green."
    },
    "options": [
     {
@@ -92,17 +53,17 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "A: I like brown.\nB: ____"
+    "text": "A: What colours do you like?\nB: I ____ red and pink."
    },
    "options": [
     {
-     "text": "I like brown, too."
+     "text": "like"
     },
     {
-     "text": "It's brown, too."
+     "text": "am"
     },
     {
-     "text": "Bye."
+     "text": "it's"
     }
    ],
    "answer": {
@@ -110,7 +71,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "我也喜欢可以说 I like ..., too.。"
+    "text": "回答喜欢的颜色：I like ___ and ___.（p55）"
    },
    "source": {
     "origin": "original",
@@ -245,7 +206,7 @@
    "knowledgePoints": [
     "english.g3.pep.u05.k001"
    ],
-   "level": 1,
+   "level": 2,
    "difficulty": 1,
    "stem": {
     "text": "A: What colour is it?\nB: ____"
@@ -287,14 +248,14 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "A: I like pink.\nB: ____"
+    "text": "A: What colours do you like?\nB: ____"
    },
    "options": [
     {
-     "text": "I like pink, too."
+     "text": "I like purple and brown."
     },
     {
-     "text": "It's pink, too."
+     "text": "It's purple and brown."
     },
     {
      "text": "Bye."
@@ -305,7 +266,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "我也喜欢可以说 I like ..., too.。"
+    "text": "问喜欢哪些颜色，用 I like ... and ... 回答（p55）。"
    },
    "source": {
     "origin": "original",

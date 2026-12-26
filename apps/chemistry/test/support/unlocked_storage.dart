@@ -88,12 +88,17 @@ Future<void> findInEntry(WidgetTester tester, Finder finder) async {
     );
     await tester.pump(const Duration(milliseconds: 50));
   }
-  if (finder.evaluate().isEmpty) {
-    await tester.scrollUntilVisible(
-      finder,
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
+  // C-IN-120 ③：入口多的课把后面的入口折进「更多练习」；沿途遇到就展开，再继续找。
+  final scrollable = find.byType(Scrollable).first;
+  for (var i = 0; i < 400 && finder.evaluate().isEmpty; i++) {
+    final more = find.textContaining('更多练习');
+    if (more.evaluate().isNotEmpty) {
+      await tester.tap(more.first, warnIfMissed: false);
+      await tester.pumpAndSettle();
+      if (finder.evaluate().isNotEmpty) break;
+    }
+    await tester.drag(scrollable, const Offset(0, -200));
+    await tester.pumpAndSettle();
   }
   await tester.ensureVisible(finder.first);
   await tester.pumpAndSettle();

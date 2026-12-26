@@ -21,12 +21,15 @@ import 'learn_cards_page.dart';
 import 'learn_flow_page.dart';
 import 'knowledge_album_page.dart';
 import 'lesson_play_games.dart';
+import 'lesson_practice_page.dart';
 import 'level_page.dart';
 import 'pep_appendix_page.dart';
 import 'pep_extras_page.dart';
 import 'question_router.dart';
 import 'story_film_page.dart';
 import 'unit_map_page.dart';
+import 'unit_sentences_page.dart';
+import '../domain/unit_sentences.dart';
 
 /// 单元 → 课：列出 Lesson 1～3，每课下是该课的掌握步骤按钮（EN-T-233）。
 /// 单元 Boss、验收、小游戏等沿用「单元总览」（[UnitMapPage]）。
@@ -57,8 +60,24 @@ class _Loaded {
     this.scripts = const {},
     this.play = const {},
     this.unavailable = const {},
+    this.stepGames = const {},
+    this.stepGamesByLesson = const {},
+    this.maxGames = 2,
+    this.activities = const <String>{},
   ]);
   final Set<String> unavailable;
+
+  /// 步骤种类 → 代替题目页的玩法编号（lesson_play.json 的 stepGames）。
+  final Map<String, String> stepGames;
+
+  /// 某课单独指定的步骤玩法（stepGamesByLesson）。
+  final Map<int, Map<String, String>> stepGamesByLesson;
+
+  /// 课页每课最多显示的动手游戏数（EN-T-513 减入口）。
+  final int maxGames;
+
+  /// 课本活动（EN-T-511）：不计入每课游戏上限。
+  final Set<String> activities;
   final Map<int, LessonScript> scripts;
   final Map<int, List<String>> play;
   final Map<String, String> banks;
@@ -69,6 +88,9 @@ class _Loaded {
 
 class _LessonListPageState extends State<LessonListPage> {
   late Future<_Loaded> _future = _load();
+
+  /// 展开了「更多玩法」的课号（EN-T-455）。
+  final Set<int> _moreOpen = {};
 
   Future<_Loaded> _load() async {
     final unit = await const UnitRepository().load(widget.assetPath);
@@ -85,13 +107,34 @@ class _LessonListPageState extends State<LessonListPage> {
       } catch (_) {}
     }
     var play = const <int, List<String>>{};
+    var stepGames = const <String, String>{};
+    var byLesson = const <int, Map<String, String>>{};
+    var maxGames = 2;
+    final activities = <String>{};
     try {
-      play = parseLessonPlay(
-        await englishBundle.loadString('assets/data/lesson_play.json'),
+      final src = await englishBundle.loadString(
+        'assets/data/lesson_play.json',
       );
+      play = parseLessonPlay(src);
+      // 只在本单元出现的活动（EN-T-511）：并进本课的玩法清单。
+      final unitKey = widget.assetPath
+          .substring(widget.assetPath.lastIndexOf('/') + 1)
+          .replaceAll('.json', '');
+      parseLessonPlayForUnit(src, unitKey).forEach((n, ids) {
+        activities.addAll(ids);
+        play = {
+          ...play,
+          n: [...?play[n], ...ids.where((i) => !(play[n] ?? const []).contains(i))],
+        };
+      });
+      stepGames = parseLessonStepGames(src);
+      byLesson = parseLessonStepGamesByLesson(src);
+      maxGames = parseLessonMaxGames(src);
     } catch (_) {}
     final unavailable = await unavailableLessonGames(widget.assetPath, [
       for (final ids in play.values) ...ids,
+      ...stepGames.values,
+      for (final m in byLesson.values) ...m.values,
     ]);
     return _Loaded(
       unit,
@@ -101,6 +144,10 @@ class _LessonListPageState extends State<LessonListPage> {
       scripts,
       play,
       unavailable,
+      stepGames,
+      byLesson,
+      maxGames,
+      activities,
     );
   }
 
@@ -220,6 +267,57 @@ class _LessonListPageState extends State<LessonListPage> {
     ),
   );
 
+  /// 练一练（EN-T-494）：认读、听选、补全对话、本课小测里有动手玩法的步骤，并成一个入口。
+  List<PracticeStage> _practiceStages(_Loaded d, Lesson lesson) =>
+      practiceStagesOf(
+        lesson,
+        stepGames: d.stepGames,
+        stepGamesByLesson: d.stepGamesByLesson,
+        unavailable: d.unavailable,
+      );
+
+  Future<void> _openPractice(
+    _Loaded d,
+    Lesson lesson, {
+    bool resume = true,
+  }) async {
+    if (lessonNeedsLearnFirst(
+      d.progress,
+      lesson,
+      unit: d.unit,
+      hasLearnContent: learnContentForUnit(d.unit.code) != null,
+    )) {
+      await _openLearn(d, lesson);
+      return;
+    }
+    final stages = _practiceStages(d, lesson);
+    if (stages.isEmpty) return;
+    // 从第一关没玩过的地方接着玩；全玩过就从头来。
+    var start = stages.indexWhere(
+      (s) => lessonStepStars(d.progress, s.step, d.unit) == 0,
+    );
+    if (!resume || start < 0) start = 0;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => LessonPracticePage(
+          assetPath: widget.assetPath,
+          lesson: lesson.number,
+          stages: stages,
+          startAt: start,
+          onStage: (stage, o) async {
+            // 玩到这一关结束就算练过：至少 1★，答得好再加星（与原来各步骤一致）。
+            final stars = bankStepStars(o.firstTryCorrect, o.total).clamp(1, 3);
+            if (stars > lessonStepStars(d.progress, stage.step, d.unit)) {
+              d.progress.record(stage.step.level.id, stars);
+              await d.store.save(d.progress);
+            }
+          },
+        ),
+      ),
+    );
+    if (mounted) _reload();
+  }
+
   Future<void> _openStep(_Loaded d, Lesson lesson, LessonStep step) async {
     if (lessonNeedsLearnFirst(
       d.progress,
@@ -231,10 +329,32 @@ class _LessonListPageState extends State<LessonListPage> {
       await _openLearn(d, lesson);
       return;
     }
+    final gameId =
+        d.stepGamesByLesson[lesson.number]?[step.kind.name] ??
+        d.stepGames[step.kind.name];
+    final build = gameId == null ? null : lessonStepGameBuilders[gameId];
+    if (build != null && !d.unavailable.contains(gameId)) {
+      // 练步骤改成动手玩法（EN-T-469）：玩到结算页，按首次答对率回写本步骤星级。
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) =>
+              build(widget.assetPath, lesson.number, (score, total) async {
+                // 玩到结算页就算练过：至少 1★，答得好再加星。
+                final stars = bankStepStars(score, total).clamp(1, 3);
+                if (stars > lessonStepStars(d.progress, step, d.unit)) {
+                  d.progress.record(step.level.id, stars);
+                  await d.store.save(d.progress);
+                }
+              }),
+        ),
+      );
+      if (mounted) _reload();
+      return;
+    }
     if (step.isBank) {
       await Navigator.of(context).push<void>(
         MaterialPageRoute(
-          builder: (_) => _BankStepPage(
+          builder: (_) => BankStepPage(
             step: step,
             onFinished: (score, total) async {
               d.progress.record(step.level.id, bankStepStars(score, total));
@@ -373,6 +493,32 @@ class _LessonListPageState extends State<LessonListPage> {
               key: const ValueKey<String>('unit-progress'),
               style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 16),
             ),
+            const SizedBox(height: 4),
+            Text(
+              unitLearnedLabel(
+                lessons.where((l) => _lessonDone(d, l)).length,
+                lessons.length,
+              ),
+              key: const ValueKey<String>('unit-learned-count'),
+              style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 16),
+            ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: LxButton.secondary(
+                key: const ValueKey<String>('open-unit-sentences'),
+                label: '本单元重点句型',
+                expand: false,
+                onPressed: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) => UnitSentencesPage(
+                      unitCode: d.unit.code,
+                      assetPath: widget.assetPath,
+                    ),
+                  ),
+                ),
+              ),
+            ),
             const SizedBox(height: 8),
             Align(
               alignment: Alignment.centerLeft,
@@ -407,6 +553,12 @@ class _LessonListPageState extends State<LessonListPage> {
     );
   }
 
+  /// 一课算「学了」：学、练两盏灯都亮（与课卡上的灯一致）。
+  bool _lessonDone(_Loaded d, Lesson l) {
+    final x = lessonLights(d.progress, l, unit: d.unit);
+    return x.learn && x.practice;
+  }
+
   Widget _lessonCard(_Loaded d, List<Lesson> lessons, int i) {
     final lesson = lessons[i];
     final stars = lessonStars(d.progress, lesson, unit: d.unit);
@@ -425,8 +577,6 @@ class _LessonListPageState extends State<LessonListPage> {
                   style: Theme.of(context).textTheme.titleMedium
                       ?.copyWith(fontSize: 18),
                 ),
-                const SizedBox(width: 12),
-                _lights(lesson, lessonLights(d.progress, lesson, unit: d.unit)),
                 const Spacer(),
                 for (var s = 1; s <= 3; s++)
                   Icon(
@@ -436,43 +586,189 @@ class _LessonListPageState extends State<LessonListPage> {
                   ),
               ],
             ),
+            const SizedBox(height: 4),
+            _lights(d, lesson),
             const SizedBox(height: 8),
-            if (learnContentForUnit(d.unit.code) != null) ...[
-              LxButton.subject(
-                'english',
-                key: ValueKey<String>('learn-${lesson.number}'),
-                label: lessonLearned(d.progress, lesson, unit: d.unit)
-                    ? '✓ 学'
-                    : '学',
+            _primaryButton(d, lessons, i),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: LxButton.secondary(
+                key: ValueKey<String>('more-${lesson.number}'),
+                label: _moreOpen.contains(lesson.number) ? '收起更多玩法' : '更多玩法',
                 expand: false,
-                onPressed: () => _openLearn(d, lesson),
+                onPressed: () => setState(() {
+                  if (!_moreOpen.remove(lesson.number)) {
+                    _moreOpen.add(lesson.number);
+                  }
+                }),
               ),
+            ),
+            if (_moreOpen.contains(lesson.number)) ...[
               const SizedBox(height: 8),
+              if (learnContentForUnit(d.unit.code) != null) ...[
+                LxButton.subject(
+                  'english',
+                  key: ValueKey<String>('learn-${lesson.number}'),
+                  label: lessonLearned(d.progress, lesson, unit: d.unit)
+                      ? '✓ 学'
+                      : '学',
+                  expand: false,
+                  onPressed: () => _openLearn(d, lesson),
+                ),
+                const SizedBox(height: 8),
+              ],
+              ..._practiceRow(d, lessons, i),
+              ..._playRow(d, lesson),
+              if (lesson.steps.isEmpty)
+                const Text('本课题目待补充')
+              else
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (var j = 0; j < lesson.steps.length; j++)
+                      if (!_practiceStages(
+                        d,
+                        lesson,
+                      ).any((p) => p.step.kind == lesson.steps[j].kind))
+                        _stepButton(d, lessons, i, j),
+                  ],
+                ),
             ],
-            ..._playRow(d, lesson),
-            if (lesson.steps.isEmpty)
-              const Text('本课题目待补充')
-            else
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (var j = 0; j < lesson.steps.length; j++)
-                    _stepButton(d, lessons, i, j),
-                ],
-              ),
           ],
         ),
       ),
     );
   }
 
+  /// 主按钮（EN-T-455）：学 → 玩一个 → 本课小测，给出第一个未完成的；不弹窗。
+  Widget _primaryButton(_Loaded d, List<Lesson> lessons, int i) {
+    final lesson = lessons[i];
+    final hasLearn = learnContentForUnit(d.unit.code) != null;
+    final next = lessonNext(
+      d.progress,
+      lesson,
+      unit: d.unit,
+      hasLearnContent: hasLearn,
+    );
+    // 找第一个可进入的步骤：玩取首个未完成的非小测步骤，小测取小测步骤。
+    int stepIndex(bool Function(LessonStep) pick) {
+      for (var j = 0; j < lesson.steps.length; j++) {
+        final s = lesson.steps[j];
+        if (!pick(s)) continue;
+        if (lessonStepUnlocked(
+          d.progress,
+          lessons,
+          i,
+          j,
+          unit: d.unit,
+          firstLessonLocked: widget.firstLevelLocked,
+        )) {
+          return j;
+        }
+      }
+      return -1;
+    }
+
+    final (String label, VoidCallback? go) = switch (next) {
+      LessonNext.learn => ('下一步：学', () => _openLearn(d, lesson)),
+      LessonNext.play => () {
+        final j = stepIndex(
+          (s) =>
+              s.kind != LessonStepKind.quiz &&
+              lessonStepStars(d.progress, s, d.unit) == 0,
+        );
+        final inPractice =
+            j >= 0 &&
+            _practiceStages(
+              d,
+              lesson,
+            ).any((p) => p.step.kind == lesson.steps[j].kind);
+        return (
+          inPractice
+              ? '下一步：练一练'
+              : '下一步：玩一个 · ${j < 0 ? '' : lessonStepLabel(lesson.steps[j].kind)}',
+          j < 0
+              ? null
+              : inPractice
+              ? () => _openPractice(d, lesson)
+              : () => _openStep(d, lesson, lesson.steps[j]),
+        );
+      }(),
+      LessonNext.quiz => () {
+        final j = stepIndex((s) => s.kind == LessonStepKind.quiz);
+        final inPractice =
+            j >= 0 &&
+            _practiceStages(
+              d,
+              lesson,
+            ).any((p) => p.step.kind == LessonStepKind.quiz);
+        return (
+          inPractice ? '下一步：练一练' : '下一步：本课小测',
+          j < 0
+              ? null
+              : inPractice
+              ? () => _openPractice(d, lesson)
+              : () => _openStep(d, lesson, lesson.steps[j]),
+        );
+      }(),
+      LessonNext.done => (
+        '本课完成 · 复习一下',
+        hasLearn ? () => _openLearn(d, lesson) : null,
+      ),
+    };
+    return LxButton.subject(
+      'english',
+      key: ValueKey<String>('next-${lesson.number}'),
+      label: label,
+      expand: false,
+      onPressed: go,
+    );
+  }
+
+  Widget? _practiceButton(_Loaded d, List<Lesson> lessons, int i) {
+    final lesson = lessons[i];
+    final stages = _practiceStages(d, lesson);
+    if (stages.isEmpty) return null;
+    final first = lesson.steps.indexOf(stages.first.step);
+    final unlocked = lessonStepUnlocked(
+      d.progress,
+      lessons,
+      i,
+      first,
+      unit: d.unit,
+      firstLessonLocked: widget.firstLevelLocked,
+    );
+    final done = stages.every(
+      (s) => lessonStepStars(d.progress, s.step, d.unit) > 0,
+    );
+    return LxButton.subject(
+      'english',
+      key: ValueKey<String>('practice-${lesson.number}'),
+      label: done && unlocked ? '✓ 练一练' : '练一练',
+      expand: false,
+      onPressed: unlocked ? () => _openPractice(d, lesson) : null,
+    );
+  }
+
+  List<Widget> _practiceRow(_Loaded d, List<Lesson> lessons, int i) {
+    final b = _practiceButton(d, lessons, i);
+    return b == null ? const [] : [b, const SizedBox(height: 8)];
+  }
+
   /// 动手玩（EN-T-386）：本课「练」里的游戏玩法，数据来自 lesson_play.json。
   List<Widget> _playRow(_Loaded d, Lesson lesson) {
-    final games = [
+    List<MapEntry<String, LessonPlayGame>> pick(bool activity) => [
       for (final id in d.play[lesson.number] ?? const <String>[])
-        if (lessonPlayGames[id] != null) MapEntry(id, lessonPlayGames[id]!),
+        // EN-T-505：本单元没有数据的游戏不显示（灰按钮像内部备注，点不动）。
+        if (d.activities.contains(id) == activity &&
+            lessonPlayGames[id] != null &&
+            !d.unavailable.contains(id))
+          MapEntry(id, lessonPlayGames[id]!),
     ];
+    // EN-T-513：每课只留前几个有数据的游戏；课本活动（EN-T-511）不计入上限。
+    final games = [...pick(false).take(d.maxGames), ...pick(true)];
     if (games.isEmpty) return const [];
     return [
       Wrap(
@@ -483,17 +779,14 @@ class _LessonListPageState extends State<LessonListPage> {
             LxButton.subject(
               'english',
               key: ValueKey<String>('play-${lesson.number}-${g.key}'),
-              label: d.unavailable.contains(g.key)
-                  ? '${g.value.title} · 敬请期待'
-                  : '玩 · ${g.value.title}',
+              label: '玩 · ${g.value.title}',
               expand: false,
-              onPressed: d.unavailable.contains(g.key)
-                  ? null
-                  : () => Navigator.of(context).push<void>(
-                      MaterialPageRoute(
-                        builder: (_) => g.value.build(widget.assetPath),
-                      ),
-                    ),
+              onPressed: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (_) =>
+                      g.value.build(widget.assetPath, lesson.number),
+                ),
+              ),
             ),
         ],
       ),
@@ -501,8 +794,8 @@ class _LessonListPageState extends State<LessonListPage> {
     ];
   }
 
-  /// 三盏灯（学、练、闯）：亮灯用图标与文字区分，不只靠颜色，静态不闪烁（0043）。
-  Widget _lights(Lesson lesson, LessonLights l) {
+  /// 三盏灯（学、玩、小测）：亮灯用图标与文字区分，不只靠颜色，静态不闪烁（0043）。
+  Widget _lights(_Loaded d, Lesson lesson) {
     Widget lamp(String name, bool on) => Padding(
       padding: const EdgeInsets.only(right: 8),
       child: Row(
@@ -512,6 +805,7 @@ class _LessonListPageState extends State<LessonListPage> {
             on ? Icons.lightbulb : Icons.lightbulb_outline,
             size: 18,
             color: on ? LxColors.brandEdge : LxColors.textSecondary,
+            semanticLabel: on ? '$name 已完成' : '$name 未完成',
           ),
           const SizedBox(width: 2),
           Text(
@@ -523,7 +817,13 @@ class _LessonListPageState extends State<LessonListPage> {
     );
     return Row(
       key: ValueKey<String>('lights-${lesson.number}'),
-      children: [lamp('学', l.learn), lamp('练', l.practice)],
+      children: [
+        lamp('学', lessonLearned(d.progress, lesson, unit: d.unit)),
+        lamp('玩', lessonPlayDone(d.progress, lesson, unit: d.unit)),
+        // 没有小测步骤的课不显示「小测」灯（否则永远是未完成，主按钮却写「本课完成」）。
+        if (lesson.steps.any((s) => s.kind == LessonStepKind.quiz))
+          lamp('小测', lessonQuizDone(d.progress, lesson, unit: d.unit)),
+      ],
     );
   }
 
@@ -566,16 +866,17 @@ class _LessonListPageState extends State<LessonListPage> {
 }
 
 /// 听选、补全对话步骤的作答页：题目只含本课题，作答完成后回写本步骤星级。
-class _BankStepPage extends StatefulWidget {
-  const _BankStepPage({required this.step, required this.onFinished});
+@visibleForTesting
+class BankStepPage extends StatefulWidget {
+  const BankStepPage({super.key, required this.step, required this.onFinished});
   final LessonStep step;
   final Future<void> Function(int score, int total) onFinished;
 
   @override
-  State<_BankStepPage> createState() => _BankStepPageState();
+  State<BankStepPage> createState() => _BankStepPageState();
 }
 
-class _BankStepPageState extends State<_BankStepPage> {
+class _BankStepPageState extends State<BankStepPage> {
   final SpeechPlayer _speech = SpeechPlayer();
 
   @override
@@ -598,9 +899,13 @@ class _BankStepPageState extends State<_BankStepPage> {
     } catch (_) {
       page = null;
     }
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.step.level.title)),
-      body: SafeArea(child: page ?? const Center(child: Text('这类题暂时打不开'))),
+    // EN-T-490 ②：套课内外框，顶栏带「学→练→闯」环节条（听选、补全对话属「练」）。
+    return LessonScaffold(
+      subject: 'english',
+      title: widget.step.level.title,
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: page ?? const Center(child: Text('这类题暂时打不开')),
     );
   }
 }

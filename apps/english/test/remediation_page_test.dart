@@ -93,6 +93,11 @@ void main() {
       findsOneWidget,
     );
     expect(progress.remediationPending, isFalse);
+    // EN-T-400：走到统一结算页，能看到乐乐、星级、下一步。
+    expect(find.byType(Mascot), findsOneWidget);
+    expect(find.byIcon(Icons.star_rounded), findsWidgets);
+    expect(find.text('返回验收'), findsOneWidget);
+    expect(find.text('这一局学到了什么'), findsOneWidget);
   });
 
   testWidgets('没有补救题目时显示空状态，确认后解除锁定', (tester) async {

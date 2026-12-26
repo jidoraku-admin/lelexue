@@ -2,6 +2,8 @@
 
 代码：`packages/shared/lib/story_film/`（`story_film_all.dart` 一次导出）。各科单元页接入见各科 WBS 的单元故事片行（读 storyFilm，没有就不显示）。
 
+制作方法（背景、角色、道具怎么做，出片前检查，先审总图）见 [story-film-production.md](story-film-production.md)。
+
 ## 数据项（单元目录里的 storyFilm）
 | 字段 | 类型 | 说明 |
 |---|---|---|

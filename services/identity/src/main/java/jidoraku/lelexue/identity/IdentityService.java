@@ -166,18 +166,48 @@ public final class IdentityService {
     /** 监护人同意事项（0030 第 9 条）。 */
     public static final java.util.Set<String> CONSENT_PURPOSES = java.util.Set.of("personal-info", "push");
 
-    public record ConsentRecord(String purpose, boolean granted, java.time.Instant occurredAt) {}
+    public record ConsentRecord(String purpose, boolean granted, java.time.Instant occurredAt, String textVersion) {}
+
+    /** 未指明文书版本时记为现行文本 v0（文书正文待律师）。 */
+    public static final String DEFAULT_TEXT_VERSION = "v0";
+    private static final java.util.regex.Pattern TEXT_VERSION = java.util.regex.Pattern.compile("[A-Za-z0-9._-]{1,16}");
 
     /**
      * 记录监护人同意或撤回（S-15-g）。须家长账号二次输入口令；口令错误计入失败锁定。
      * 只追加一行，不做实名核验（0030 第 9 条）。
      */
     public void recordConsent(String parentId, String studentId, String purpose, boolean granted, String password) {
+        recordConsent(parentId, studentId, purpose, granted, password, null);
+    }
+
+    public void recordConsent(String parentId, String studentId, String purpose, boolean granted, String password,
+                              String textVersion) {
+        String version = textVersion == null || textVersion.isBlank() ? DEFAULT_TEXT_VERSION : textVersion;
+        if (!TEXT_VERSION.matcher(version).matches()) {
+            throw new IdentityException("textVersion must be 1-16 of letters, digits, . _ -");
+        }
         requirePasswordChanged(parentId);
         if (purpose == null || !CONSENT_PURPOSES.contains(purpose)) {
             throw new IdentityException("purpose must be personal-info or push");
         }
         studentLoginNameOf(parentId, studentId);
+        confirmParentPassword(parentId, password);
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "INSERT INTO identity_guardian_consent (parent_id, student_id, purpose, granted, text_version) VALUES (?,?,?,?,?)")) {
+            ps.setString(1, parentId);
+            ps.setString(2, studentId);
+            ps.setString(3, purpose);
+            ps.setBoolean(4, granted);
+            ps.setString(5, version);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new IdentityException("record consent failed: " + e.getMessage());
+        }
+    }
+
+    /** 家长二次输入口令确认（同意记录与删除账号数据共用）；口令错误计入失败锁定。 */
+    public void confirmParentPassword(String parentId, String password) {
         StoredCredential stored = findCredentialByUser(parentId);
         if (stored == null || stored.kind() != AccountKind.PARENT) {
             throw new IdentityException(IdentityException.FORBIDDEN, "parent credential required");
@@ -191,16 +221,26 @@ public final class IdentityService {
             throw new CredentialException(CredentialException.INVALID_CREDENTIALS);
         }
         lockout.recordSuccess(key);
+    }
+
+    /** 最新一条记录为 granted=false 即视为已撤回；无记录视为未撤回（S-74-d）。 */
+    public void requireNotWithdrawn(String studentId, String purpose) {
+        if (purpose == null || !CONSENT_PURPOSES.contains(purpose)) {
+            throw new IdentityException("purpose must be personal-info or push");
+        }
         try (Connection c = dataSource.getConnection();
              PreparedStatement ps = c.prepareStatement(
-                     "INSERT INTO identity_guardian_consent (parent_id, student_id, purpose, granted) VALUES (?,?,?,?)")) {
-            ps.setString(1, parentId);
-            ps.setString(2, studentId);
-            ps.setString(3, purpose);
-            ps.setBoolean(4, granted);
-            ps.executeUpdate();
+                     "SELECT granted FROM identity_guardian_consent WHERE student_id = ? AND purpose = ? "
+                             + "ORDER BY id DESC LIMIT 1")) {
+            ps.setString(1, studentId);
+            ps.setString(2, purpose);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next() && !rs.getBoolean(1)) {
+                    throw new IdentityException(IdentityException.CONSENT_WITHDRAWN, "guardian withdrew consent: " + purpose);
+                }
+            }
         } catch (SQLException e) {
-            throw new IdentityException("record consent failed: " + e.getMessage());
+            throw new IdentityException("consent check failed: " + e.getMessage());
         }
     }
 
@@ -209,13 +249,13 @@ public final class IdentityService {
         studentLoginNameOf(parentId, studentId);
         try (Connection c = dataSource.getConnection();
              PreparedStatement ps = c.prepareStatement(
-                     "SELECT purpose, granted, occurred_at FROM identity_guardian_consent "
+                     "SELECT purpose, granted, occurred_at, text_version FROM identity_guardian_consent "
                              + "WHERE student_id = ? ORDER BY id DESC")) {
             ps.setString(1, studentId);
             try (ResultSet rs = ps.executeQuery()) {
                 java.util.List<ConsentRecord> out = new java.util.ArrayList<>();
                 while (rs.next()) {
-                    out.add(new ConsentRecord(rs.getString(1), rs.getBoolean(2), rs.getTimestamp(3).toInstant()));
+                    out.add(new ConsentRecord(rs.getString(1), rs.getBoolean(2), rs.getTimestamp(3).toInstant(), rs.getString(4)));
                 }
                 return out;
             }

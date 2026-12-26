@@ -17,7 +17,19 @@ class EnBuildView extends StatefulWidget {
     this.undoLabel = '撤回',
     this.clearLabel = '清空',
     this.onSubmitted,
+    this.partPicture,
+    this.slotPicture,
+    this.tapSelects = false,
   });
+
+  /// 块上的配图（EN-T-479 听音摆放：每个物品有图，不只有字）。
+  final Widget Function(String partId)? partPicture;
+
+  /// 槽里没放块时的背景图（场景位置的示意图，淡色）。
+  final Widget Function(DragSlot slot)? slotPicture;
+
+  /// true：点托盘里的块只是「选中」，再点槽才放（位置有意义的玩法）；false：点块直接放进下一个空槽。
+  final bool tapSelects;
 
   final DragBuildEngine engine;
   final String submitLabel;
@@ -45,6 +57,13 @@ class _EnBuildViewState extends State<EnBuildView> {
   /// 点托盘里的块：放进第一个没有块、没锁的槽（按行列顺序）。
   void _tapPart(String partId) {
     if (_e.completed) return;
+    if (widget.tapSelects) {
+      setState(() {
+        _e.selectPart(partId);
+        _last = null;
+      });
+      return;
+    }
     final slots = [..._e.config.slots]
       ..sort((a, b) {
         final r = (a.row ?? 0).compareTo(b.row ?? 0);
@@ -92,12 +111,19 @@ class _EnBuildViewState extends State<EnBuildView> {
       children: [
         _board(),
         const SizedBox(height: 16),
-        Wrap(
-          key: const ValueKey('en-drag-tray'),
-          alignment: WrapAlignment.center,
-          spacing: 8,
-          runSpacing: 8,
-          children: [for (final id in trayIds) _trayPart(id, done)],
+        // 托盘区最少留两行高，拖走块时托盘变矮也不让槽区和按钮跳（EN-T-410）。
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 112),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: Wrap(
+              key: const ValueKey('en-drag-tray'),
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
+              children: [for (final id in trayIds) _trayPart(id, done)],
+            ),
+          ),
         ),
         if (done)
           Padding(
@@ -181,8 +207,8 @@ class _EnBuildViewState extends State<EnBuildView> {
       builder: (context, candidate, _) => GestureDetector(
         onTap: () => _tapSlot(slot),
         child: Container(
-          width: 64,
-          height: 56,
+          width: widget.slotPicture == null ? 64 : 62,
+          height: widget.slotPicture == null ? 56 : 92,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: color,
@@ -194,7 +220,9 @@ class _EnBuildViewState extends State<EnBuildView> {
                   : const Color(0xFFBDBDBD),
             ),
           ),
-          child: partId == null
+          child: widget.slotPicture != null
+              ? _pictureSlot(slot, partId, locked)
+              : partId == null
               ? null
               : Row(
                   mainAxisSize: MainAxisSize.min,
@@ -213,10 +241,53 @@ class _EnBuildViewState extends State<EnBuildView> {
     );
   }
 
+  /// 带图的槽：空槽显示淡色的位置示意图加中文名；放了块就显示那个块的图和词。
+  Widget _pictureSlot(DragSlot slot, String? partId, bool locked) {
+    if (partId == null) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Opacity(opacity: 0.35, child: widget.slotPicture!(slot)),
+          if ((slot.label ?? '').isNotEmpty)
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                slot.label!,
+                maxLines: 1,
+                style: enTileStyle(fontSize: 13, color: const Color(0xFF757575)),
+              ),
+            ),
+        ],
+      );
+    }
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (locked) const Icon(Icons.lock, size: 12),
+        if (widget.partPicture != null) widget.partPicture!(partId),
+        // EN-T-505：长词（grandmother）在窄槽里缩小成一行，不折行。
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            _labelOf(partId),
+            maxLines: 1,
+            style: enTileStyle(fontSize: 15),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _trayPart(String id, bool done) {
+    final selected = _e.selectedPart == id;
     final chip = Material(
-      color: const Color(0xFFF3F3F3),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      color: selected ? const Color(0xFFE3ECFF) : const Color(0xFFF3F3F3),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+        side: selected
+            ? const BorderSide(color: Color(0xFF2962FF), width: 2)
+            : BorderSide.none,
+      ),
       // 不用 Container(alignment)：它在 Wrap 里会撑满整行宽，块竖着叠成一列、5 字母时被挤出可视区。
       child: ConstrainedBox(
         constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
@@ -225,7 +296,15 @@ class _EnBuildViewState extends State<EnBuildView> {
           child: Center(
             widthFactor: 1,
             heightFactor: 1,
-            child: Text(_labelOf(id), style: enTileStyle(fontSize: 22)),
+            child: widget.partPicture == null
+                ? Text(_labelOf(id), style: enTileStyle(fontSize: 22))
+                : Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      widget.partPicture!(id),
+                      Text(_labelOf(id), style: enTileStyle(fontSize: 16)),
+                    ],
+                  ),
           ),
         ),
       ),

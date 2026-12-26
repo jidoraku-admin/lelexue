@@ -27,24 +27,18 @@ Future<void> _open(WidgetTester tester, Question q) async {
   );
 }
 
-Future<void> _place(WidgetTester tester, List<bool> yes) async {
-  for (var i = 0; i < yes.length; i++) {
-    final k = Key('classify-${yes[i] ? 'yes' : 'no'}-$i');
-    await tester.ensureVisible(find.byKey(k));
-    await tester.tap(find.byKey(k));
-    await tester.pump();
-  }
-  final submit = find.byKey(const Key('classify-submit'));
-  await tester.ensureVisible(submit);
-  await tester.tap(submit);
+Future<void> _pick(WidgetTester tester, int i) async {
+  final k = Key('classify-yes-$i');
+  await tester.ensureVisible(find.byKey(k));
+  await tester.tap(find.byKey(k));
   await tester.pump();
 }
 
 void main() {
-  testWidgets('2★ 应用档是分类：放对才答对', (tester) async {
+  testWidgets('2★ 应用档是分类：点对的那条一次就答对', (tester) async {
     await _open(tester, _q);
     expect(find.byKey(const Key('classify-hint')), findsOneWidget);
-    await _place(tester, [false, true, false]);
+    await _pick(tester, 1);
     expect(find.text('查看结果'), findsOneWidget);
     expect(find.textContaining('再想想'), findsNothing);
   });
@@ -60,7 +54,7 @@ void main() {
 
   testWidgets('2★ 分类放错：给出正确答案', (tester) async {
     await _open(tester, _q);
-    await _place(tester, [true, true, false]);
+    await _pick(tester, 0);
     expect(find.textContaining('再想想'), findsOneWidget);
   });
 

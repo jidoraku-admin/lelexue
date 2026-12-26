@@ -1,0 +1,105 @@
+{
+  "id": "ph-ch02-pitch-studio",
+  "title": "第二章 · 调音台",
+  "texts": {
+    "progress": "第 {n} / {total} 关",
+    "listen": "听一听",
+    "listenA": "听第一个音",
+    "listenB": "听第二个音",
+    "muted": "没有声音也能玩：看波形的疏密和高低。",
+    "freqLabel": "振动快慢（频率）：{v} 次/秒",
+    "ampLabel": "振动大小（振幅）：{v}",
+    "check": "我调好了",
+    "next": "下一关",
+    "wrongTip": "再仔细听第二个音，或者对照波形。",
+    "retryWait": "约 2 秒后可再答。",
+    "higher": "第二个更高",
+    "lower": "第二个更低",
+    "louder": "第一个更响",
+    "softer": "第二个更响",
+    "same": "一样",
+    "wave": "波形",
+    "summary": "调音台完成：一次答对 {correct} / {total} 题",
+    "tuneTooLow": "还要再调快一些，让音变高。",
+    "tuneNeedHear": "先点「听一听」听过，再确认。这不算错。",
+    "mystery": "神秘的音",
+    "pickTimbre": "这个音的音色像哪一个？",
+    "tryEach": "先点三个乐器听一听、看一看波形，再听神秘的音。",
+    "round": "第 {n} 题 / 共 {total} 题",
+    "timbreNames": {
+      "flute": "笛子（圆润）",
+      "clarinet": "单簧管（空洞）",
+      "violin": "小提琴（明亮）"
+    },
+    "nextRound": "下一题"
+  },
+  "levels": [
+    {
+      "kind": "tune",
+      "title": "入门：自己调高低",
+      "learn": "本关只变频率：频率越高，波形越密，音调越高。",
+      "prompt": "拖滑块把振动调快，波形变密，听听音有什么变化。",
+      "startFreq": 220,
+      "minFreq": 110,
+      "maxFreq": 880,
+      "goalDelta": 200,
+      "why": "振动越快（频率越高），音调越高；波形也画得越密。"
+    },
+    {
+      "kind": "pitch",
+      "title": "判断：哪个音更高",
+      "learn": "本关只比音调：两个音一样响，频率不同。",
+      "rounds": [
+        {
+          "a": 262,
+          "b": 392
+        },
+        {
+          "a": 440,
+          "b": 330
+        },
+        {
+          "a": 196,
+          "b": 294
+        }
+      ],
+      "why": "频率高的音，音调高。"
+    },
+    {
+      "kind": "loud",
+      "title": "响度：哪个更响",
+      "learn": "本关只比响度：两个音音调一样，振幅不同。",
+      "rounds": [
+        {
+          "a": 0.35,
+          "b": 0.9
+        },
+        {
+          "a": 0.9,
+          "b": 0.5
+        }
+      ],
+      "freq": 330,
+      "why": "振幅大，波形高，声音更响。"
+    },
+    {
+      "kind": "timbre",
+      "title": "音色：像哪个乐器",
+      "learn": "本关只比音色：音调、响度都一样，波形形状不同。",
+      "rounds": [
+        {
+          "target": "violin"
+        },
+        {
+          "target": "flute"
+        },
+        {
+          "target": "clarinet"
+        }
+      ],
+      "freq": 294,
+      "why": "发声体不同，波形形状不同，音色就不同。"
+    }
+  ],
+  "learn": "频率决定音调，振幅决定响度，波形形状决定音色。"
+}

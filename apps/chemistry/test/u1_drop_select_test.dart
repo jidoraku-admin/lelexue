@@ -137,7 +137,7 @@ void main() {
     }
 
     expect(
-      find.text('本轮答对 ${u1DropQuestions.length} / ${u1DropQuestions.length}'),
+      find.text('一次答对 ${u1DropQuestions.length} / ${u1DropQuestions.length} 题'),
       findsOneWidget,
     );
     final drafts = scoring.drainPendingMastery();

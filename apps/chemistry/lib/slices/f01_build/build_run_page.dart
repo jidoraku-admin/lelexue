@@ -109,8 +109,9 @@ class _BuildRunPageState extends State<BuildRunPage> {
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
-          firstTryCorrect: 1, // 先错后对按 1/2 计一星，不写「别灰心」
-          total: _firstTry ? 1 : 2,
+          // C-IN-88：先错后对不低于 2 星（3/5 = 60%），一次就对 3 星。
+          firstTryCorrect: _firstTry ? 1 : 3,
+          total: _firstTry ? 1 : 5,
           learned: [
             SettlementLearnedItem(
               title: q.displayTitle,
@@ -174,9 +175,17 @@ class _BuildRunPageState extends State<BuildRunPage> {
                       style: const TextStyle(color: LxColors.text),
                     ),
                   ),
-                FeedbackSheet.explain(
-                  message: '装置还没运行成功，再试试（不扣分）。',
-                  onContinue: () => setState(() => _outcome = null),
+                Container(
+                  key: const Key('build-fail-tip'),
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: LxColors.explainBg,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    '装置还没运行成功，直接调整零件再试试（不扣分）。',
+                    style: const TextStyle(color: LxColors.text),
+                  ),
                 ),
               ],
             ],

@@ -1,3 +1,4 @@
+import 'support/settlement_expect.dart';
 import 'support/review_texts_fixture.dart';
 import 'support/knowledge_fixture.dart';
 
@@ -149,6 +150,7 @@ void main() {
       (_k4, 0, 2),
     ]);
     expect(find.text('复习完成'), findsOneWidget);
+    expectSettlementShown(); // PH-IN-83：走到结算页能看到乐乐、星级、回到课
 
     // 错题回收小关：2 道错题集中重闯。
     await tester.tap(find.byKey(const Key('review-recycle')));

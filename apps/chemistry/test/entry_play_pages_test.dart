@@ -62,18 +62,22 @@ void main() {
     for (final (lesson, key) in [
       ('u04.l1', 'chem-lesson-u04.l1-spot-U4-X4-1-a'),
       ('u07.a4', 'chem-lesson-u07.a4-dial-U7-X7-1-a'),
-      ('u05.l1', 'chem-lesson-u05.l1-particle-particle-u05-water'),
+      // 同类粒子台两道以上合成一个连续出题入口（配平 5 题）；搭化学式 7 题走课题3的拖拽搭建。
+      ('u05.l2', 'chem-lesson-u05.l2-particle-run-particle-u05-mg'),
       // C-IN-74：u04.l1 的粒子台（k002、k003）也已在课内。
-      ('u04.l1', 'chem-lesson-u04.l1-particle-particle-u04-formula'),
       ('u04.l1', 'chem-lesson-u04.l1-particle-particle-u04-water-ratio'),
     ]) {
       await findInEntry(tester, find.byKey(Key('chem-lesson-$lesson')));
       await findInEntry(tester, find.byKey(Key(key)));
       expect(find.byKey(Key(key)), findsOneWidget, reason: key);
     }
+    // 课题3 物质组成的表示：搭化学式 7 题走拖拽搭建，不在课题1。
+    await findInEntry(tester, find.byKey(const Key('chem-lesson-u04.l3')));
+    await findInEntry(tester, find.textContaining('搭分子（连做 7 关）'));
+    expect(find.textContaining('搭分子（连做 7 关）'), findsOneWidget);
   });
   // C-IN-74：u01.l2 现象选择已换成实验台与仪器配对，入口可点进去。
-  testWidgets('u01.l2 课内有实验台与仪器配对入口且实验台可进入', (tester) async {
+  testWidgets('u01.l2 课内有实验台与仪器归位入口且实验台可进入', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: buildSubjectEntry(
@@ -88,8 +92,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     await findInEntry(tester, find.byKey(const Key('chem-lesson-u01.l2')));
-    await findInEntry(tester, find.textContaining('仪器配对'));
-    expect(find.textContaining('仪器配对'), findsWidgets);
+    await findInEntry(tester, find.textContaining('仪器归位'));
+    expect(find.textContaining('仪器归位'), findsWidgets);
     await findInEntry(tester, find.textContaining('实验台 给试管里的液体加热'));
     await tester.tap(find.textContaining('实验台 给试管里的液体加热').first);
     await tester.pumpAndSettle();

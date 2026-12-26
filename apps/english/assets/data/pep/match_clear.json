@@ -2,7 +2,7 @@
  "edition": "pep",
  "authored_by": "ai",
  "validation": "passed",
- "note": "消除配对（R6）数据，词取自同单元 unit<N>.json 的词表，新课只改此文件（决定 0082）。字段：grid=[行,列]（行列均为偶数），pairs[].{en,zh,img,audio}",
+ "note": "消除配对（R6）数据，词取自同单元 unit<N>.json 的词表，新课只改此文件（决定 0082）。字段：grid=[行,列]（行列均为偶数），pairs[].{en,zh,img,audio} EN-T-469：每对可带 lesson（课号），课内玩法只出本课和已学过各课的词，不够铺满时缩小棋盘。",
  "units": {
   "unit1": {
    "grid": [
@@ -14,43 +14,108 @@
      "en": "hello",
      "zh": "你好",
      "img": "hello",
-     "audio": "hello"
+     "audio": "hello",
+     "lesson": 1,
+     "group": "greet"
     },
     {
      "en": "hi",
      "zh": "嗨",
      "img": "hi",
-     "audio": "hi"
+     "audio": "hi",
+     "lesson": 1,
+     "group": "greet"
     },
     {
      "en": "bye",
      "zh": "再见",
      "img": "bye",
-     "audio": "bye"
+     "audio": "bye",
+     "lesson": 1
     },
     {
      "en": "smile",
      "zh": "微笑",
      "img": "smile",
-     "audio": "smile"
+     "audio": "smile",
+     "lesson": 3
     },
     {
      "en": "listen",
      "zh": "听",
      "img": "listen",
-     "audio": "listen"
+     "audio": "listen",
+     "lesson": 3
     },
     {
      "en": "help",
      "zh": "帮助",
      "img": "help",
-     "audio": "help"
+     "audio": "help",
+     "lesson": 3
     },
     {
      "en": "share",
      "zh": "分享",
      "img": "share",
-     "audio": "share"
+     "audio": "share",
+     "lesson": 3
+    },
+    {
+     "en": "name",
+     "zh": "名字",
+     "img": "name",
+     "audio": "name",
+     "lesson": 1
+    },
+    {
+     "en": "ear",
+     "zh": "耳朵",
+     "img": "ear",
+     "audio": "ear",
+     "lesson": 1
+    },
+    {
+     "en": "hand",
+     "zh": "手",
+     "img": "hand",
+     "audio": "hand",
+     "lesson": 1
+    },
+    {
+     "en": "eye",
+     "zh": "眼睛",
+     "img": "eye",
+     "audio": "eye",
+     "lesson": 1
+    },
+    {
+     "en": "can",
+     "zh": "能；会",
+     "img": "can",
+     "audio": "can",
+     "lesson": 2
+    },
+    {
+     "en": "say",
+     "zh": "说",
+     "img": "say",
+     "audio": "say",
+     "lesson": 2
+    },
+    {
+     "en": "friend",
+     "zh": "朋友",
+     "img": "friend",
+     "audio": "friend",
+     "lesson": 2
+    },
+    {
+     "en": "good",
+     "zh": "好的",
+     "img": "good",
+     "audio": "good",
+     "lesson": 2
     }
    ]
   },
@@ -64,49 +129,98 @@
      "en": "grandmother",
      "zh": "祖母",
      "img": "grandmother",
-     "audio": "grandmother"
+     "audio": "grandmother",
+     "lesson": 1,
+     "group": "gm"
     },
     {
      "en": "grandma",
      "zh": "奶奶",
      "img": "grandma",
-     "audio": "grandma"
+     "audio": "grandma",
+     "lesson": 1,
+     "group": "gm"
     },
     {
      "en": "mother",
      "zh": "母亲",
      "img": "mother",
-     "audio": "mother"
+     "audio": "mother",
+     "lesson": 1,
+     "group": "mom"
     },
     {
      "en": "mum",
      "zh": "妈妈",
      "img": "mum",
-     "audio": "mum"
+     "audio": "mum",
+     "lesson": 1,
+     "group": "mom"
     },
     {
      "en": "father",
      "zh": "父亲",
      "img": "father",
-     "audio": "father"
+     "audio": "father",
+     "lesson": 1,
+     "group": "dad"
     },
     {
      "en": "dad",
      "zh": "爸爸",
      "img": "dad",
-     "audio": "dad"
+     "audio": "dad",
+     "lesson": 1,
+     "group": "dad"
     },
     {
      "en": "me",
      "zh": "我",
      "img": "me",
-     "audio": "me"
+     "audio": "me",
+     "lesson": 1
     },
     {
      "en": "grandfather",
      "zh": "祖父",
      "img": "grandfather",
-     "audio": "grandfather"
+     "audio": "grandfather",
+     "lesson": 1
+    },
+    {
+     "en": "uncle",
+     "zh": "叔叔；舅舅；姨父",
+     "img": "uncle",
+     "audio": "uncle",
+     "lesson": 2
+    },
+    {
+     "en": "aunt",
+     "zh": "阿姨；姑姑；舅妈",
+     "img": "aunt",
+     "audio": "aunt",
+     "lesson": 2
+    },
+    {
+     "en": "cousin",
+     "zh": "堂（表）兄弟姐妹",
+     "img": "cousin",
+     "audio": "cousin",
+     "lesson": 2
+    },
+    {
+     "en": "baby",
+     "zh": "婴儿；宝宝",
+     "img": "baby",
+     "audio": "baby",
+     "lesson": 2
+    },
+    {
+     "en": "brother",
+     "zh": "哥哥；弟弟",
+     "img": "brother",
+     "audio": "brother",
+     "lesson": 2
     }
    ]
   },
@@ -120,49 +234,57 @@
      "en": "dog",
      "zh": "狗",
      "img": "dog",
-     "audio": "dog"
+     "audio": "dog",
+     "lesson": 1
     },
     {
      "en": "cat",
      "zh": "猫",
      "img": "cat",
-     "audio": "cat"
+     "audio": "cat",
+     "lesson": 1
     },
     {
      "en": "bird",
      "zh": "鸟",
      "img": "bird",
-     "audio": "bird"
+     "audio": "bird",
+     "lesson": 1
     },
     {
      "en": "rabbit",
      "zh": "兔子",
      "img": "rabbit",
-     "audio": "rabbit"
+     "audio": "rabbit",
+     "lesson": 1
     },
     {
      "en": "fish",
      "zh": "鱼",
      "img": "fish",
-     "audio": "fish"
+     "audio": "fish",
+     "lesson": 1
     },
     {
      "en": "pet",
      "zh": "宠物",
      "img": "pet",
-     "audio": "pet"
+     "audio": "pet",
+     "lesson": 1
     },
     {
      "en": "fox",
      "zh": "狐狸",
      "img": "fox",
-     "audio": "fox"
+     "audio": "fox",
+     "lesson": 2
     },
     {
      "en": "panda",
      "zh": "熊猫",
      "img": "panda",
-     "audio": "panda"
+     "audio": "panda",
+     "lesson": 2
     }
    ]
   },
@@ -176,49 +298,57 @@
      "en": "apple",
      "zh": "苹果",
      "img": "apple",
-     "audio": "apple"
+     "audio": "apple",
+     "lesson": 1
     },
     {
      "en": "banana",
      "zh": "香蕉",
      "img": "banana",
-     "audio": "banana"
+     "audio": "banana",
+     "lesson": 1
     },
     {
      "en": "grape",
      "zh": "葡萄",
      "img": "grape",
-     "audio": "grape"
+     "audio": "grape",
+     "lesson": 1
     },
     {
      "en": "orange",
      "zh": "橙子",
      "img": "orange",
-     "audio": "orange"
+     "audio": "orange",
+     "lesson": 1
     },
     {
      "en": "farm",
      "zh": "农场",
      "img": "farm",
-     "audio": "farm"
+     "audio": "farm",
+     "lesson": 1
     },
     {
      "en": "air",
      "zh": "空气",
      "img": "air",
-     "audio": "air"
+     "audio": "air",
+     "lesson": 1
     },
     {
      "en": "sun",
      "zh": "太阳",
      "img": "sun",
-     "audio": "sun"
+     "audio": "sun",
+     "lesson": 2
     },
     {
      "en": "water",
      "zh": "水",
      "img": "water",
-     "audio": "water"
+     "audio": "water",
+     "lesson": 2
     }
    ]
   },
@@ -232,43 +362,57 @@
      "en": "blue",
      "zh": "蓝色",
      "img": "blue",
-     "audio": "blue"
+     "audio": "blue",
+     "lesson": 1
     },
     {
      "en": "black",
      "zh": "黑色",
      "img": "black",
-     "audio": "black"
+     "audio": "black",
+     "lesson": 1
     },
     {
      "en": "white",
      "zh": "白色",
      "img": "white",
-     "audio": "white"
+     "audio": "white",
+     "lesson": 1
     },
     {
      "en": "orange",
      "zh": "橙红色",
      "img": "orange",
-     "audio": "orange"
+     "audio": "orange",
+     "lesson": 1
     },
     {
      "en": "pink",
      "zh": "粉色",
      "img": "pink",
-     "audio": "pink"
+     "audio": "pink",
+     "lesson": 2
     },
     {
      "en": "purple",
      "zh": "紫色",
      "img": "purple",
-     "audio": "purple"
+     "audio": "purple",
+     "lesson": 2
     },
     {
      "en": "brown",
      "zh": "棕色",
      "img": "brown",
-     "audio": "brown"
+     "audio": "brown",
+     "lesson": 2
+    },
+    {
+     "en": "green",
+     "zh": "绿色",
+     "img": "green",
+     "audio": "green",
+     "lesson": 1
     }
    ]
   },
@@ -280,51 +424,87 @@
    "pairs": [
     {
      "en": "old",
-     "zh": "…岁；老的",
+     "zh": "……岁",
      "img": "old",
-     "audio": "old"
+     "audio": "old",
+     "lesson": 1
     },
     {
      "en": "year",
-     "zh": "年；岁",
+     "zh": "年",
      "img": "year",
-     "audio": "year"
+     "audio": "year",
+     "lesson": 1
     },
     {
      "en": "five",
      "zh": "五",
      "img": "five",
-     "audio": "five"
+     "audio": "five",
+     "lesson": 1
     },
     {
      "en": "ten",
      "zh": "十",
      "img": "ten",
-     "audio": "ten"
+     "audio": "ten",
+     "lesson": 2
     },
     {
      "en": "o'clock",
      "zh": "……点钟",
      "img": "oclock",
-     "audio": "o'clock"
+     "audio": "o'clock",
+     "lesson": 3
     },
     {
      "en": "cut",
      "zh": "切；剪",
      "img": "cut",
-     "audio": "cut"
+     "audio": "cut",
+     "lesson": 3
     },
     {
      "en": "eat",
      "zh": "吃",
      "img": "eat",
-     "audio": "eat"
+     "audio": "eat",
+     "lesson": 3
     },
     {
      "en": "cake",
      "zh": "蛋糕",
      "img": "cake",
-     "audio": "cake"
+     "audio": "cake",
+     "lesson": 3
+    },
+    {
+     "en": "one",
+     "zh": "一",
+     "img": "one",
+     "audio": "one",
+     "lesson": 1
+    },
+    {
+     "en": "two",
+     "zh": "二",
+     "img": "two",
+     "audio": "two",
+     "lesson": 1
+    },
+    {
+     "en": "three",
+     "zh": "三",
+     "img": "three",
+     "audio": "three",
+     "lesson": 1
+    },
+    {
+     "en": "four",
+     "zh": "四",
+     "img": "four",
+     "audio": "four",
+     "lesson": 1
     }
    ]
   }

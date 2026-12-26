@@ -13,6 +13,7 @@ const _allowed = <String>{
   'wu',
   'binbin',
   'sam',
+  'thanks', // U6 p71 Happy birthday! — Thanks!（EN-T-459 resolution A2 第6条）
   'chant',
   'legs',
   'am',
@@ -65,6 +66,10 @@ const _allowed = <String>{
   'oranges',
   'sing',
   'dogs',
+  // 课本 p52、p64 的栏目名 Let's talk（EN-T-459 A2 第 1~3 条题干用）
+  'talk',
+  // 课本 p45–46 U4 Project：What do fruit trees need?（EN-T-458 resolution B2 第 2 条）
+  'fruit',
 };
 
 Iterable<String> _words(String s) =>

@@ -58,7 +58,7 @@
         "hint": "看看哪些词语里也有「心」字。"
       },
       "explanation": {
-        "text": "「恒心」都含有「心」字，可以接在「安心」后面。"
+        "text": "「恒心」含有「心」字，可以接在「安心」后面。"
       },
       "source": {
         "origin": "original",
@@ -119,68 +119,7 @@
         "hint": "看看哪些词语里也有「意」字。"
       },
       "explanation": {
-        "text": "「意思」都含有「意」字，可以接在「注意」后面。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "统编版三年级上册词语表词语（决定 0089、0090：本课→同单元→本册词语表，概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "pending_review"
-    },
-    {
-      "id": "chinese.g3a.u03.i303",
-      "subject": "chinese",
-      "stage": "primary",
-      "grade": 3,
-      "volume": 1,
-      "unit": "u03",
-      "knowledgePoints": [
-        "chinese.g3.v1.u03.k033"
-      ],
-      "itemType": "chinese.word_chain",
-      "difficulty": 2,
-      "stem": {
-        "text": "接龙字是「海」。起始词语「海滨」，哪些词语可以接上？"
-      },
-      "options": [
-        {
-          "text": "门板"
-        },
-        {
-          "text": "出海"
-        },
-        {
-          "text": "准备"
-        },
-        {
-          "text": "旁边"
-        }
-      ],
-      "answer": {
-        "kind": "multi",
-        "indexes": [
-          1
-        ]
-      },
-      "params": {
-        "lesson": 9,
-        "chain": {
-          "rule": "same-key",
-          "startWord": "海滨",
-          "startKey": "海",
-          "keys": [
-            "门",
-            "海",
-            "准",
-            "旁"
-          ]
-        },
-        "hint": "看看哪些词语里也有「海」字。"
-      },
-      "explanation": {
-        "text": "「出海」都含有「海」字，可以接在「海滨」后面。"
+        "text": "「意思」含有「意」字，可以接在「注意」后面。"
       },
       "source": {
         "origin": "original",
@@ -203,11 +142,11 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「心」。起始词语「安心」，哪些词语可以接上？"
+        "text": "接龙字是「心」。起始词语「恒心」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "恒心"
+          "text": "安心"
         },
         {
           "text": "母鸡"
@@ -229,7 +168,7 @@
         "lesson": 8,
         "chain": {
           "rule": "same-key",
-          "startWord": "安心",
+          "startWord": "恒心",
           "startKey": "心",
           "keys": [
             "心",
@@ -241,7 +180,7 @@
         "hint": "看看哪些词语里也有「心」字。"
       },
       "explanation": {
-        "text": "「恒心」含有「心」字，可以接在「安心」后面。"
+        "text": "「安心」含有「心」字，可以接在「恒心」后面。"
       },
       "source": {
         "origin": "original",
@@ -302,7 +241,7 @@
         "hint": "看看哪些词语里也有「意」字。"
       },
       "explanation": {
-        "text": "「注意」都含有「意」字，可以接在「意思」后面。"
+        "text": "「注意」含有「意」字，可以接在「意思」后面。"
       },
       "source": {
         "origin": "original",

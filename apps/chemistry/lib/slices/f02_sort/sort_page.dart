@@ -3,6 +3,7 @@ import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../../content/display_name.dart';
 import '../../content/sort_loader.dart';
 import '../../scoring/chemistry_scoring.dart';
 import '../chem_settlement.dart';
@@ -45,6 +46,7 @@ class _SortPageState extends State<SortPage> {
         correct: r.completed,
         answeredAt: DateTime.now().toUtc(),
         questionId: widget.question.id,
+        newContext: widget.question.level == 3,
       );
     }
     _tip = r.misplacedCritical.isNotEmpty ? widget.question.criticalTip : null;
@@ -66,7 +68,7 @@ class _SortPageState extends State<SortPage> {
     if (!_ready) {
       return LessonScaffold(
         subject: 'chemistry',
-        title: q.title,
+        title: displayName(q.title),
         report: ChemReportButton(targetId: q.title),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
@@ -92,7 +94,7 @@ class _SortPageState extends State<SortPage> {
     if (_passed) {
       return LessonScaffold(
         subject: 'chemistry',
-        title: q.title,
+        title: displayName(q.title),
         report: ChemReportButton(targetId: q.title),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
@@ -109,7 +111,7 @@ class _SortPageState extends State<SortPage> {
     }
     return LessonScaffold(
       subject: 'chemistry',
-      title: q.title,
+      title: displayName(q.title),
       report: ChemReportButton(targetId: q.title),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
