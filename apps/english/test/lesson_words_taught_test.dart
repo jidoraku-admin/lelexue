@@ -40,10 +40,9 @@ void main() {
   }
 
   // EN-T-492：按教材归课后，只剩 U3 的 red（教材 U3 只在短语 red panda 里出现，red 本身是 U5 的词）不挂课。
-  // U5 的 some 同理：教材里 some 是 U2 的词（B 部分 Start to read），U5 只在 draw some colours 里带到，不单独挂课。
+  // U5 换课后（EN-T-459）some 已挂入课内，不再是待核对词。
   const unassigned = <int, Set<String>>{
     3: {'red'},
-    5: {'some'},
   };
 
   test('三课合起来覆盖单元全部词（待核对归属的词除外，见 unassigned）', () {
