@@ -424,6 +424,18 @@
       ]
     },
     {
+      "id": "tm-u02-k010",
+      "knowledgePointId": "chemistry.g9.v1.u02.k010",
+      "level": 1,
+      "title": "三合一消除：工业分离液态空气制氧",
+      "explain": "工业制氧是把空气降温加压变成液态，再利用氮气和氧气沸点不同，加热分离，属于物理变化。",
+      "groups": [
+        {"id": "ind-liquid", "name": "先把空气液化", "symbol": "降温加压", "picture": "❄️", "reason": "工业制氧的原料是空气，先降温加压使空气变成液态。"},
+        {"id": "ind-boil", "name": "氮气先蒸发出来", "symbol": "氮沸点-196℃低于氧-183℃", "picture": "🌡️", "reason": "液态氮的沸点比液态氧低，升温时氮气先蒸发，剩下的主要是液态氧。"},
+        {"id": "ind-phys", "name": "物理变化", "symbol": "没有新物质生成", "picture": "🔄", "reason": "分离过程只是状态改变，没有生成新物质，所以是物理变化。"}
+      ]
+    },
+    {
       "id": "tm-u02-k009",
       "knowledgePointId": "chemistry.g9.v1.u02.k009",
       "level": 1,
