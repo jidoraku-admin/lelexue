@@ -627,6 +627,7 @@ class _LevelPageState extends State<LevelPage> {
             completed: passed,
             rewardText: passed ? '过关！' : '差一点，再挑战一次',
             learned: learned,
+            pinActions: true,
             nextLabel: '返回地图',
             onNext: () => Navigator.of(context).pop(true),
           ),
