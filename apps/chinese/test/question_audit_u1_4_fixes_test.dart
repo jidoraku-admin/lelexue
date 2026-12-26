@@ -235,4 +235,13 @@ void main() {
       expect(_byId(u4, id)['lesson'], 12, reason: id);
     }
   });
+
+  test('B1/B7：L12 学页小检查不再考咬的偏旁，改课后题', () {
+    final raw = File('assets/tongbian/g3a/chinese-learn-unit4.json')
+        .readAsStringSync();
+    expect(raw, isNot(contains('「咬」是什么偏旁')));
+    expect(raw, isNot(contains('咬、咽都是口字旁')));
+    expect(raw, isNot(contains('口字旁的字，多和嘴巴、声音有关')));
+    expect(raw, contains('从哪里看出青头和红头是非常要好的朋友'));
+  });
 }
