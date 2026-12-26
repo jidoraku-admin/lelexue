@@ -4,7 +4,7 @@
  "edition": "pep-g3a",
  "note": "EN-T-300 单元故事片接入状态。仓库内无英语已定稿成片（scripts/assets/film_directions.json 只有方向，无脚本无成片），按协调者 12-25 口径：没定稿的写待片，不接旧片，单元目录不填 storyFilm。status 取值：已定稿/待片。收到定稿成片后：把 status 改为已定稿并填 workId（与 storyFilm.id 一致）、version，同时在 apps/english/assets/data/pep/unitN.json 填 storyFilm 数据项；换片只改数据。",
  "storyFilms": [
-  {"unit": "unit1", "directionId": "en-u1-story-01", "title": "新来的邻居", "status": "待片", "workId": null, "version": null},
+  {"unit": "unit1", "directionId": "en-u1-story-01", "title": "新来的邻居", "status": "已定稿", "workId": "english.pep.g3a.u1.story", "version": 2},
   {"unit": "unit2", "directionId": "en-u2-story-01", "title": "照片墙上的空位", "status": "已定稿", "workId": "english.pep.g3a.u2.story", "version": 2},
   {"unit": "unit3", "directionId": "en-u3-story-01", "title": "脚印是谁的", "status": "待片", "workId": null, "version": null},
   {"unit": "unit4", "directionId": "en-u4-story-01", "title": "一粒不肯发芽的种子", "status": "待片", "workId": null, "version": null},

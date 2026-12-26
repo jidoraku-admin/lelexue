@@ -9,6 +9,8 @@ import 'package:lelexue_math/build/find_angle_page.dart';
 import 'package:lelexue_math/mastery/mastery_tracker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/find_angle_tool.dart';
+
 const _path = 'assets/pep/g3a/data/math-g3-unit05-find-angle-items.json';
 
 List<FindAngleItem> _all() =>
@@ -200,10 +202,12 @@ void main() {
     await _pump(t, _all(), tracker: tr);
     expect(find.byKey(const Key('find-angle-next')), findsNothing);
     await _tapKey(t, 'find-angle-corner-a');
+    await doFindAngleTool(t);
     await _tapKey(t, 'find-angle-check');
     expect(_feedbackText(t), contains('没找到'));
     expect(find.byKey(const Key('find-angle-next')), findsNothing);
     await _tapKey(t, 'find-angle-corner-d');
+    await doFindAngleTool(t);
     await _tapKey(t, 'find-angle-check');
     expect(_feedbackText(t), contains('找全'));
     expect(find.byKey(const Key('find-angle-next')), findsOneWidget);
@@ -222,6 +226,7 @@ void main() {
         .id;
     await _tapKey(t, 'find-angle-corner-$wrongId');
     expect(find.byKey(Key('find-angle-wrong-$wrongId')), findsNothing);
+    await doFindAngleTool(t);
     await _tapKey(t, 'find-angle-check');
     expect(find.byKey(Key('find-angle-wrong-$wrongId')), findsOneWidget);
   });
@@ -234,6 +239,7 @@ void main() {
     await _tapKey(t, 'find-angle-corner-b');
     expect(find.text('已选'), findsNothing);
     await _tapKey(t, 'find-angle-corner-b');
+    await doFindAngleTool(t);
     await _tapKey(t, 'find-angle-check');
     await _tapKey(t, 'find-angle-learn');
     expect(back, 1);
@@ -242,10 +248,12 @@ void main() {
   testWidgets('只换数据：另一课 fixture 跑通，一组做完出休息提示', (t) async {
     await _pump(t, parseFindAngleItems(_otherLesson), groupSize: 2);
     await _tapKey(t, 'find-angle-corner-a');
+    await doFindAngleTool(t);
     await _tapKey(t, 'find-angle-check');
     await _tapKey(t, 'find-angle-next');
     expect(find.text('另一课第二题'), findsOneWidget);
     await _tapKey(t, 'find-angle-corner-a');
+    await doFindAngleTool(t);
     await _tapKey(t, 'find-angle-check');
     await _tapKey(t, 'find-angle-next');
     expect(find.byKey(const Key('find-angle-rest')), findsOneWidget);
