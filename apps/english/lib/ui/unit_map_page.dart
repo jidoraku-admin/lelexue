@@ -548,6 +548,8 @@ class _UnitMapPageState extends State<UnitMapPage> {
                                             storyPath: _pepStoryPath(
                                               widget.assetPath,
                                             )!,
+                                            voiceOf:
+                                                StoryRepository.pepOpenVoice,
                                           ),
                                   ),
                                 ),

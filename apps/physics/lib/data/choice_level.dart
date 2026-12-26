@@ -198,6 +198,10 @@ class ChoiceLevelLoader {
             _object(root['texts'], '$id.texts')[k],
             '$id.texts.$k',
           ),
+        // 可选：本关灯灯答错时的追问（没有就用全局的）。
+        if (_object(root['texts'], '$id.texts')['lampAsk'] case final String a
+            when a.trim().isNotEmpty)
+          'lampAsk': a,
       },
     );
   }

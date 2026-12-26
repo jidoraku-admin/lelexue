@@ -1,0 +1,133 @@
+{
+ "version": "1",
+ "defaults": {
+  "rate": 0.8,
+  "gap_ms": 900,
+  "format": "mp3",
+  "sample_rate": 44100,
+  "lufs": -16,
+  "max_ratio_of_slot": 0.7
+ },
+ "unit": "english.g3.pep",
+ "animation": "story-open-u2-u6",
+ "title": "第 2–6 单元故事开场英语旁白",
+ "source": "apps/english/assets/data/pep/story_open_u2.json～u6.json",
+ "wbs": "EN-T-544",
+ "note": "只含各分镜里的英语台词（共 7 句）；中文旁白没有中文声线，仍只出字幕。音频由 0068 的 CI 流程按本清单生成，本文件不含音频。",
+ "subtitles": [
+  {
+   "shot": "o2-2",
+   "zh": "",
+   "en": "This is my family.",
+   "start_s": 0,
+   "end_s": 10
+  },
+  {
+   "shot": "o3-2",
+   "zh": "",
+   "en": "Hello, rabbit!",
+   "start_s": 10,
+   "end_s": 20
+  },
+  {
+   "shot": "o4-2",
+   "zh": "",
+   "en": "Plants need air, water and sun.",
+   "start_s": 20,
+   "end_s": 30
+  },
+  {
+   "shot": "o4-3",
+   "zh": "",
+   "en": "How can we help?",
+   "start_s": 30,
+   "end_s": 40
+  },
+  {
+   "shot": "o5-2",
+   "zh": "",
+   "en": "It's red.",
+   "start_s": 40,
+   "end_s": 50
+  },
+  {
+   "shot": "o6-2",
+   "zh": "",
+   "en": "How old are you?",
+   "start_s": 50,
+   "end_s": 60
+  },
+  {
+   "shot": "o6-3",
+   "zh": "",
+   "en": "Happy birthday!",
+   "start_s": 60,
+   "end_s": 70
+  }
+ ],
+ "lines": [
+  {
+   "shot": "o2-2",
+   "speaker": "xiaoli",
+   "text": "This is my family.",
+   "slot_s": 9,
+   "repeat": 1,
+   "core": true,
+   "file": "o2-2.mp3"
+  },
+  {
+   "shot": "o3-2",
+   "speaker": "xiaoli",
+   "text": "Hello, rabbit!",
+   "slot_s": 9,
+   "repeat": 1,
+   "core": true,
+   "file": "o3-2.mp3"
+  },
+  {
+   "shot": "o4-2",
+   "speaker": "xiaoli",
+   "text": "Plants need air, water and sun.",
+   "slot_s": 9,
+   "repeat": 1,
+   "core": true,
+   "file": "o4-2.mp3"
+  },
+  {
+   "shot": "o4-3",
+   "speaker": "xiaoli",
+   "text": "How can we help?",
+   "slot_s": 9,
+   "repeat": 1,
+   "core": true,
+   "file": "o4-3.mp3"
+  },
+  {
+   "shot": "o5-2",
+   "speaker": "xiaoli",
+   "text": "It's red.",
+   "slot_s": 9,
+   "repeat": 1,
+   "core": true,
+   "file": "o5-2.mp3"
+  },
+  {
+   "shot": "o6-2",
+   "speaker": "xiaoli",
+   "text": "How old are you?",
+   "slot_s": 9,
+   "repeat": 1,
+   "core": true,
+   "file": "o6-2.mp3"
+  },
+  {
+   "shot": "o6-3",
+   "speaker": "xiaoli",
+   "text": "Happy birthday!",
+   "slot_s": 9,
+   "repeat": 1,
+   "core": true,
+   "file": "o6-3.mp3"
+  }
+ ]
+}
