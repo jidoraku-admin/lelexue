@@ -64,9 +64,12 @@ class RecipeOp {
 
 /// 放错了也不扣分的干扰卡；[nudge] 为空时用该步的 nudge。
 class RecipeDecoy {
-  const RecipeDecoy({required this.label, this.nudge});
+  const RecipeDecoy({required this.label, this.nudge, this.mishap});
   final String label;
   final String? nudge;
+
+  /// 做错时台面上出现的「出事」短字（如「试管炸裂」「水倒吸」），为空时只显示通用标记。
+  final String? mishap;
 }
 
 class RecipeStep {
@@ -81,6 +84,7 @@ class RecipeStep {
     required this.why,
     this.ops = const [],
     this.decoys = const [],
+    this.anyOrder = false,
   });
 
   /// 真操作：非空时本步改为「拖/点卡到台面位置」，按顺序做完才算过；
@@ -89,6 +93,9 @@ class RecipeStep {
 
   /// 配合 [ops] 的干扰卡，3 张：基础/标准档出现前 2 张，提高档 3 张全出。
   final List<RecipeDecoy> decoys;
+
+  /// 为 true 时本步的几个操作可以按任意顺序做（如取两种药品）；默认按顺序。
+  final bool anyOrder;
 
   bool get handsOn => ops.isNotEmpty;
 
@@ -194,7 +201,9 @@ List<RecipeDecoy> _parseDecoys(Object? raw, String sid, List<RecipeOp> ops) {
     }
     final n = d['nudge'];
     if (n != null && (n is! String || n.isEmpty)) _bad('$sid 的 nudge 应为文字');
-    out.add(RecipeDecoy(label: label, nudge: n as String?));
+    final m = d['mishap'];
+    if (m != null && (m is! String || m.isEmpty)) _bad('$sid 的 mishap 应为文字');
+    out.add(RecipeDecoy(label: label, nudge: n as String?, mishap: m as String?));
   }
   return out;
 }
@@ -220,6 +229,7 @@ List<Recipe> parseRecipes(String json) {
       steps.add(
         RecipeStep(
           ops: ops,
+          anyOrder: s['anyOrder'] == true,
           decoys: _parseDecoys(s['decoys'], sid, ops),
           id: sid,
           prompt: _str(s, 'prompt', sid),

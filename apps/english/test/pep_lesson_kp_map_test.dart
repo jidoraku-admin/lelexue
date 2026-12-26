@@ -15,7 +15,8 @@ import 'package:flutter_test/flutter_test.dart';
 ///    新增超纲词会立即报错。
 void main() {
   // 待补缺口（单元.板块.知识点）。补齐后从这里删除。
-  const knownGaps = <String>{};
+  // U4 Start to read：ch023 解析去掉不存在的句子（EN-T-458）后，give us 练习只剩 ch022，待补一题。
+  const knownGaps = <String>{'en.g3a.u04.b.start-to-read'};
   // 已知超纲词（单元序号 -> 词）。EN-T-329/331 删除后从这里删除。
   const knownOutOfScope = <int, Set<String>>{};
 
