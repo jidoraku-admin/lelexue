@@ -1,9 +1,9 @@
 {
   "id": "ch04-observation-refraction",
-  "indices": {
-    "空气": 1.0,
-    "水": 1.33,
-    "玻璃": 1.5
+  "bendRank": {
+    "空气": 0,
+    "水": 1,
+    "玻璃": 2
   },
   "predictions": [
     {

@@ -123,6 +123,18 @@ void main() {
     t.widget<Slider>(find.byKey(Key(key))).onChanged!(v);
   }
 
+  testWidgets('慢慢拖物体（每个事件只动 1px）也能拖动，不会原地不动', (t) async {
+    await open(t);
+    final g = await t.startGesture(t.getCenter(find.byKey(const Key('t3-ruler'))));
+    for (var i = 0; i < 60; i++) {
+      await g.moveBy(const Offset(1, 0));
+      await t.pump();
+    }
+    await g.up();
+    await t.pump();
+    expect(find.text('物体左端在 0.0 cm 处。'), findsNothing);
+  });
+
   testWidgets('流程：拖动→放大→读整格→答错有原因可再试→答对一次上报', (t) async {
     final results = <TemplateResult>[];
     await open(t, onDone: results.add);
