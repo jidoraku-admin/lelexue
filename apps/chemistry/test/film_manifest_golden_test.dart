@@ -55,9 +55,8 @@ void main() {
   }
 
   testWidgets('C-IN-89 golden：待片课学习页出文字讲解兜底', (tester) async {
-    final e = entries.firstWhere(
-      (e) => (e['explainFilm'] as Map)['status'] != '已定稿',
-    );
+    // 讲解库这里不读清单（不出片），取第一课出兜底整页图；12-26 起清单各课已定稿，不再按状态挑。
+    final e = entries.first;
     final id = e['lessonId'] as String;
     await open(tester, id, lib[chemistryCatalog.shortId(id)]!);
     expect(find.byKey(const Key('explainTextFallback')), findsOneWidget);

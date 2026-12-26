@@ -102,7 +102,7 @@ void main() {
           scriptPath: '',
           videoPath: 'https://x.test/${(e['explainFilm'] as Map)['fileName']}',
           duration: const Duration(seconds: 60),
-          reviewedBy: '总监',
+          reviewedBy: chemistrySelfCheckMark,
           reviewedAt: DateTime(2026, 12, 25),
         );
         final fake = _Fake();
@@ -148,7 +148,7 @@ void main() {
             scriptPath: '',
             videoPath: 'https://x.test/v2.mp4',
             duration: const Duration(seconds: 60),
-            reviewedBy: '总监',
+            reviewedBy: chemistrySelfCheckMark,
             reviewedAt: DateTime(2026, 12, 25),
           ),
         ],

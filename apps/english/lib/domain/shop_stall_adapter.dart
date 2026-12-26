@@ -18,6 +18,7 @@ List<ShopStallOrder> shopStallOrdersFromJson(
         id: (g as Map)['id'] as String,
         label: g['label'] as String? ?? g['id'] as String,
         zh: g['zh'] as String? ?? '',
+        price: (g['price'] as num?)?.toInt() ?? 0,
       ),
   ];
   final ids = shelf.map((g) => g.id).toSet();

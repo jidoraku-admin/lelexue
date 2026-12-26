@@ -2,10 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'data/analytics_startup.dart';
+import 'data/caption_store.dart';
 import 'data/progress_sync_scope.dart';
 import 'ui/unit_list_page.dart';
 
 void main() {
+  loadEnglishCaptions();
   runApp(const LelexueEnglishApp());
 }
 

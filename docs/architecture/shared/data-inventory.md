@@ -19,6 +19,7 @@
 | identity_playtime_config | identity | V9 | 全站每日时长上限与提醒提前量 | 防沉迷配置 | 否 | 无（全站配置，不是个人数据） |
 | identity_entitlement | identity | V1 | 席位与权益 | 权益判定 | 是 | LELEXUE_RETENTION_IDENTITY_ENTITLEMENT_DAYS |
 | identity_feedback | identity | V10 | 纠错与评价反馈、提交人身份、账号（限频去重） | 内容纠错 | 是 | LELEXUE_RETENTION_IDENTITY_FEEDBACK_DAYS（现有：不采用的 90 天后清理） |
+| identity_account_deletion_audit | identity | V12 | 删除时间、操作者、目标用户编号（S-74-b，不记内容） | 删除留痕 | 是 | LELEXUE_RETENTION_IDENTITY_ACCOUNT_DELETION_AUDIT_DAYS（删除后是否保留【待律师定】） |
 | mastery_attempt | data-platform | V1,V2 | 用户编号、科目、知识点、是否答对、题型、时间 | 掌握度计算 | 是 | LELEXUE_RETENTION_MASTERY_ATTEMPT_DAYS |
 | mastery_published | data-platform | V2 | 掌握度事件（达到几星） | 发布给消费方 | 是 | LELEXUE_RETENTION_MASTERY_PUBLISHED_DAYS |
 | outbox_event | data-platform | V1,V2,V4 | 待投递事件 | 可靠投递 | 是 | 现有 RetentionPolicy（消息保留期由后台配置） |
@@ -38,6 +39,7 @@
 | --- | --- | --- | --- | --- |
 | lelexue.session.token | apps/hub/lib/session_store.dart | 会话令牌（Web 本地存储，移动端系统安全存储） | 是 | 退出登录 |
 | lelexue.session.expiresAt | apps/hub/lib/session_store.dart | 会话到期时间 | 是 | 退出登录 |
+| lelexue.session.userId | apps/hub/lib/session_store.dart | 登录用户编号（不透明编号），账号被删后据此清除本机数据（S-74-b） | 是 | 退出登录；账号删除后 |
 | lelexue.edition.`<用户>`\|`<科目>` | apps/hub/lib/edition_store.dart | 教材版本选择 | 是 | 退出登录或删除账号后 |
 | lelexue.progress.*.edition | apps/hub/lib/edition_store.dart | 教材版本选择（进度存储副本） | 是 | 同上 |
 | lelexue.progress.*.hub.daily-task | apps/hub/lib/daily_task_card.dart | 每日任务完成记录 | 是 | 同上 |
@@ -59,5 +61,5 @@
 ## 3. 缺省与待办
 
 - 保留期配置项本次只登记名称，identity 侧的登录审计、已处理反馈（rejected/duplicate/done）、过期会话已由 S-74-e 的 `RetentionService` 读取并每日清理（cron 可用 `LELEXUE_RETENTION_CRON` 覆盖）；未配置或非正整数的项不清理并告警。其余 identity 表尚未接线。
-- 账号数据删除与导出（S-74-b、S-74-c）以本清单为范围。
+- 账号数据删除（S-74-b，`DELETE /api/identity/students/{id}/data`，运营令牌或母账号会话加口令二次确认）与导出（S-74-c）以本清单为范围；删除一次事务内清理 identity 侧该学生的账号、会话、登录审计、监护人同意、出生年份变更、反馈，只留删除审计。同意证明是否保留【待律师定】。学科本地存储「下次登录清除并提示」已接线：身份服务 `GET /api/identity/students/{id}/deleted`（无需登录，只返回布尔值）告知账号是否已删；hub 启动恢复会话时若会话失效且账号已删，由 `LocalDataEraser`（packages/shared/lib/identity/local_data_eraser.dart）清除该用户的 `lelexue.progress.*.<用户>.*`、`lelexue.edition.<用户>|*` 与 `english.feedback.queue`、`english.analytics.pending`，并在登录页提示。查询失败时保留令牌与用户编号，下次启动再查。
 - 本地键以各科代码为准（本次逐文件核对，未做自动扫描）；新增键须同步登记第 2 节，CI 只校验第 1 节的表。
