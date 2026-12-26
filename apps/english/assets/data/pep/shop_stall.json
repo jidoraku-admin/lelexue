@@ -9,29 +9,33 @@
     {
      "id": "apple",
      "label": "apple",
-     "zh": "苹果"
+     "zh": "苹果",
+     "price": 2
     },
     {
      "id": "banana",
      "label": "banana",
-     "zh": "香蕉"
+     "zh": "香蕉",
+     "price": 3
     },
     {
      "id": "orange",
      "label": "orange",
-     "zh": "橙子"
+     "zh": "橙子",
+     "price": 4
     },
     {
      "id": "grape",
      "label": "grape",
-     "zh": "葡萄"
+     "zh": "葡萄",
+     "price": 5
     }
    ],
    "orders": [
     {
      "customer": "Sarah",
      "sentence": "How many apples? Two.",
-     "audio": "How many apples?",
+     "audio": "How many apples? Two.",
      "wants": {
       "apple": 2
      }
@@ -39,7 +43,7 @@
     {
      "customer": "Wu Binbin",
      "sentence": "How many bananas? Three.",
-     "audio": "How many?",
+     "audio": "How many bananas? Three.",
      "wants": {
       "banana": 3
      }
@@ -47,7 +51,7 @@
     {
      "customer": "Mike",
      "sentence": "How many oranges? Four.",
-     "audio": "How many?",
+     "audio": "How many oranges? Four.",
      "wants": {
       "orange": 4
      }
@@ -55,7 +59,7 @@
     {
      "customer": "Chen Jie",
      "sentence": "How many grapes? Five.",
-     "audio": "How many?",
+     "audio": "How many grapes? Five.",
      "wants": {
       "grape": 5
      }
@@ -63,7 +67,7 @@
     {
      "customer": "Sarah",
      "sentence": "How many bananas? One.",
-     "audio": "How many?",
+     "audio": "How many bananas? One.",
      "wants": {
       "banana": 1
      }
@@ -71,7 +75,7 @@
     {
      "customer": "Wu Binbin",
      "sentence": "How many apples? Six.",
-     "audio": "How many apples?",
+     "audio": "How many apples? Six.",
      "wants": {
       "apple": 6
      }
@@ -79,7 +83,7 @@
     {
      "customer": "Mike",
      "sentence": "How many grapes? Three.",
-     "audio": "How many?",
+     "audio": "How many grapes? Three.",
      "wants": {
       "grape": 3
      }
@@ -87,7 +91,7 @@
     {
      "customer": "Chen Jie",
      "sentence": "How many oranges? Two.",
-     "audio": "How many?",
+     "audio": "How many oranges? Two.",
      "wants": {
       "orange": 2
      }

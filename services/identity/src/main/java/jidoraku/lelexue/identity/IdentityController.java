@@ -23,6 +23,8 @@ public class IdentityController {
     public record RegisterParentRequest(String userId, Integer seatLimit) {}
     /** password 可空：为空时学生建好但不能登录，直到母账号设置口令。 */
     public record CreateStudentRequest(String studentId, String loginName, String password) {}
+    /** 家长删除须二次输入口令；运营令牌调用不需要。 */
+    public record DeleteStudentDataRequest(String parentPassword) {}
     public record StudentPasswordRequest(String password) {}
     public record EntitlementRequest(boolean paid, boolean trialActive) {}
     public record EntitlementResponse(boolean paid, boolean trialActive, boolean active) {}
@@ -30,15 +32,17 @@ public class IdentityController {
     private final IdentityService service;
     private final SessionService sessions;
     private final AccountExportService exports;
+    private final AccountDeletionService deletions;
     /** 学生登录上线开关（S-17-d，0028 第 2 条：2027-01-02 开放；上线前须 S-28 法务复核）。生产默认关闭。 */
     private final boolean studentLoginEnabled;
 
-    public IdentityController(IdentityService service, SessionService sessions, AccountExportService exports,
+    public IdentityController(IdentityService service, SessionService sessions, AccountExportService exports, AccountDeletionService deletions,
                               @org.springframework.beans.factory.annotation.Value("${identity.student-login-enabled:false}")
                               boolean studentLoginEnabled) {
         this.service = service;
         this.sessions = sessions;
         this.exports = exports;
+        this.deletions = deletions;
         this.studentLoginEnabled = studentLoginEnabled;
     }
 
@@ -298,6 +302,51 @@ public class IdentityController {
             }
         }
         return exports.export(studentId);
+    }
+
+    /**
+     * 账号数据删除（S-74-b）：删除该学生 identity 侧全部个人数据（账号、会话、同意记录、登录审计、反馈）。
+     * 调用方为运营令牌（X-Lelexue-Operator-Token）或该学生母账号会话（须在请求体带 parentPassword 二次确认）；
+     * 学生本人不能删；他人 403，无令牌 401。幂等：账号已删时运营返回 200 且 deleted=false。
+     * 删除记录写审计（时间、操作者、目标编号），不记内容。
+     */
+    @org.springframework.web.bind.annotation.DeleteMapping("/students/{studentId}/data")
+    public Map<String, Object> deleteStudentData(
+            @PathVariable String studentId,
+            @RequestHeader(value = SESSION_HEADER, required = false) String token,
+            @RequestHeader(value = "X-Lelexue-Operator-Token", required = false) String operatorToken,
+            @RequestBody(required = false) DeleteStudentDataRequest body) {
+        String actorId;
+        if (operatorToken != null && !operatorToken.isBlank()) {
+            SessionService.Session operator;
+            try {
+                operator = sessions.validate(operatorToken);
+            } catch (CredentialException e) {
+                throw new IdentityException(IdentityException.FORBIDDEN, "operator role required");
+            }
+            if (operator.kind() != AccountKind.OPERATOR) {
+                throw new IdentityException(IdentityException.FORBIDDEN, "operator role required");
+            }
+            actorId = operator.userId();
+        } else {
+            SessionService.Session session = sessions.validate(token);
+            String parentId = exports.parentOfStudent(studentId);
+            if (session.kind() != AccountKind.PARENT || parentId == null || !session.userId().equals(parentId)) {
+                throw new IdentityException(IdentityException.FORBIDDEN, "session does not own this student");
+            }
+            service.confirmParentPassword(session.userId(), body == null ? null : body.parentPassword());
+            actorId = session.userId();
+        }
+        return deletions.deleteStudent(actorId, studentId);
+    }
+
+    /**
+     * 该学生账号数据是否已被删除（S-74-b）。无需登录：被删账号已无会话，客户端靠它在下次启动时清除本机数据。
+     * 只返回布尔值，不返回任何个人信息；编号为不透明编号。
+     */
+    @org.springframework.web.bind.annotation.GetMapping("/students/{studentId}/deleted")
+    public Map<String, Object> studentDeleted(@PathVariable String studentId) {
+        return Map.of("deleted", deletions.wasDeleted(studentId));
     }
 
     @ExceptionHandler(CredentialException.class)

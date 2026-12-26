@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/lx_ui.dart';
 
 import 'recipe_co2_bench.dart';
 import 'recipe_gas_bench.dart';
@@ -182,6 +183,7 @@ class RecipeBenchPainter extends CustomPainter {
       text: const TextSpan(
         text: '!',
         style: TextStyle(
+          fontFamily: LxTheme.fontFamily,
           color: Color(0xFFB71C1C),
           fontSize: 20,
           fontWeight: FontWeight.bold,
@@ -193,7 +195,8 @@ class RecipeBenchPainter extends CustomPainter {
     final label = TextPainter(
       text: TextSpan(
         text: m.text,
-        style: const TextStyle(
+        style: TextStyle(
+          fontFamily: LxTheme.fontFamily,
           color: Color(0xFFB71C1C),
           fontSize: 13,
           fontWeight: FontWeight.bold,
@@ -202,7 +205,10 @@ class RecipeBenchPainter extends CustomPainter {
       ),
       textDirection: TextDirection.ltr,
     )..layout();
-    final x = (c.dx - label.width / 2).clamp(4.0, recipeBenchSize.width - label.width - 4);
+    final x = (c.dx - label.width / 2).clamp(
+      4.0,
+      recipeBenchSize.width - label.width - 4,
+    );
     final y = (c.dy - 40).clamp(4.0, recipeBenchSize.height - label.height - 4);
     label.paint(canvas, Offset(x, y));
   }
@@ -563,7 +569,11 @@ class RecipeBenchPainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: s,
-        style: TextStyle(color: _ink, fontSize: size),
+        style: TextStyle(
+          fontFamily: LxTheme.fontFamily,
+          color: _ink,
+          fontSize: size,
+        ),
       ),
       textDirection: TextDirection.ltr,
     )..layout();

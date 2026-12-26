@@ -482,7 +482,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "Let's talk 里有人指着颜色问 What colour is it? 应该答："
+    "text": "Let's talk 里有人指着一块绿色的积木问 What colour is it? 应该答："
    },
    "options": [
     {
@@ -510,7 +510,7 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 1
   },
   {
    "id": "english.g3.pep.u05.ch014",
@@ -531,7 +531,7 @@
      "text": "Do you like white?"
     },
     {
-     "text": "How old are you?"
+     "text": "Nice to meet you."
     }
    ],
    "answer": {
@@ -549,7 +549,7 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 1
   },
   {
    "id": "english.g3.pep.u05.ch015",
@@ -744,7 +744,7 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 1
   },
   {
    "id": "english.g3.pep.u05.ch020",
@@ -783,7 +783,7 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 1
   },
   {
    "id": "english.g3.pep.u05.ch021",
@@ -822,7 +822,7 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 1
   },
   {
    "id": "english.g3.pep.u05.ch022",
@@ -1046,7 +1046,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "黄加红是 orange（橙色）。"
+    "text": "黄加红是 orange（橙红色）。"
    },
    "source": {
     "origin": "original",

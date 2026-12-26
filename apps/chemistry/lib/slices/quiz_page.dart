@@ -355,8 +355,9 @@ class _QuizPageState extends State<QuizPage> {
   }
 }
 
-/// 应用档的分类玩法：每个说法点「对的」或「不对」放进篮子，放完点「确认」。
-class _ClassifyOptions extends StatefulWidget {
+/// 应用档的判断玩法：这题只有一个说法是对的，直接点那个说法的「对的」，一次操作就提交
+/// （C-IN-120 ⑤：不再逐条放「对的/不对」再确认）。
+class _ClassifyOptions extends StatelessWidget {
   const _ClassifyOptions({
     super.key,
     required this.options,
@@ -371,79 +372,46 @@ class _ClassifyOptions extends StatefulWidget {
   final void Function(List<bool> placed) onSubmit;
 
   @override
-  State<_ClassifyOptions> createState() => _ClassifyOptionsState();
-}
-
-class _ClassifyOptionsState extends State<_ClassifyOptions> {
-  late final List<bool?> _placed = List.filled(widget.options.length, null);
-
-  @override
   Widget build(BuildContext context) {
-    final ready = _placed.every((e) => e != null);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Text(
-          '把每个说法放进篮子：对的放「对的」，不对的放「不对」。',
+          '判断：只有一个说法是对的，点它的「对的」就提交。',
           key: Key('classify-hint'),
           style: TextStyle(color: LxColors.text),
         ),
         const SizedBox(height: 8),
-        for (var i = 0; i < widget.options.length; i++)
+        for (var i = 0; i < options.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: LxCard(
               key: Key('classify-card-$i'),
-              color: !widget.answered
-                  ? Colors.white
-                  : (_placed[i] == (i == widget.answerIndex)
-                        ? LxColors.correctBg
-                        : LxColors.explainBg),
+              color: answered && i == answerIndex
+                  ? LxColors.correctBg
+                  : Colors.white,
               padding: const EdgeInsets.all(12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    widget.options[i],
+                    options[i],
                     style: const TextStyle(fontSize: 18, color: LxColors.text),
                   ),
                   const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      for (final v in [true, false])
-                        Padding(
-                          padding: const EdgeInsets.only(right: 8),
-                          child: _placed[i] == v
-                              ? LxButton.primary(
-                                  key: Key('classify-${v ? 'yes' : 'no'}-$i'),
-                                  label: v ? '对的' : '不对',
-                                  expand: false,
-                                  onPressed: widget.answered
-                                      ? null
-                                      : () => setState(() => _placed[i] = v),
-                                )
-                              : LxButton.secondary(
-                                  key: Key('classify-${v ? 'yes' : 'no'}-$i'),
-                                  label: v ? '对的' : '不对',
-                                  expand: false,
-                                  onPressed: widget.answered
-                                      ? null
-                                      : () => setState(() => _placed[i] = v),
-                                ),
-                        ),
-                    ],
+                  LxButton.secondary(
+                    key: Key('classify-yes-$i'),
+                    label: '对的',
+                    expand: false,
+                    onPressed: answered
+                        ? null
+                        : () => onSubmit([
+                            for (var j = 0; j < options.length; j++) j == i,
+                          ]),
                   ),
                 ],
               ),
             ),
-          ),
-        if (!widget.answered)
-          LxButton.primary(
-            key: const Key('classify-submit'),
-            label: '确认',
-            onPressed: ready
-                ? () => widget.onSubmit([for (final e in _placed) e == true])
-                : null,
           ),
       ],
     );

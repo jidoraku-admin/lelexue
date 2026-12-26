@@ -1,4 +1,5 @@
 // C-IN-104：题目核对「确认错」先修项防回归（依据 resolution-chemistry-u1-3.md）。
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -68,5 +69,24 @@ void main() {
       expect(s.contains('一小块品红'), isFalse, reason: f);
       expect(s.contains('一滴品红'), isFalse, reason: f);
     }
+  });
+
+  test('T18：ps-u03-k001 不含金刚石、氯化镁，且仍不少于 5 项', () {
+    final j = jsonDecode(read('chemistry_pour_sort.json'));
+    Map<String, dynamic>? found;
+    void walk(dynamic o) {
+      if (o is Map<String, dynamic>) {
+        if (o['id'] == 'ps-u03-k001') found = o;
+        o.values.forEach(walk);
+      } else if (o is List) {
+        o.forEach(walk);
+      }
+    }
+    walk(j);
+    expect(found, isNotNull);
+    final txt = jsonEncode(found);
+    expect(txt.contains('金刚石'), isFalse);
+    expect(txt.contains('氯化镁'), isFalse);
+    expect((found!['items'] as List).length, greaterThanOrEqualTo(5));
   });
 }

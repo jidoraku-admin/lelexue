@@ -3,6 +3,7 @@
 library widgets;
 
 export 'answer_feedback.dart';
+export 'audio_caption.dart';
 export 'badge_wall.dart';
 export 'balance_scale.dart';
 export 'coin_counter.dart';

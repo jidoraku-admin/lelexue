@@ -424,16 +424,22 @@ class _PitchStudioPageState extends State<PitchStudioPage>
           ],
         ),
         if (_wrongId == 'heard' && !_solved)
-          Text(
-            _d.text('tuneNeedHear'),
-            key: const Key('studio-need-hear'),
-            style: const TextStyle(color: Color(0xFF1565C0)),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              _d.text('tuneNeedHear'),
+              key: const Key('studio-need-hear'),
+              style: const TextStyle(color: Color(0xFF1565C0)),
+            ),
           ),
         if (_wrongId == 'tune')
-          Text(
-            _d.text('tuneTooLow'),
-            key: const Key('studio-wrong'),
-            style: const TextStyle(color: Color(0xFFC62828)),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              _d.text('tuneTooLow'),
+              key: const Key('studio-wrong'),
+              style: const TextStyle(color: Color(0xFFC62828)),
+            ),
           ),
       ],
     );

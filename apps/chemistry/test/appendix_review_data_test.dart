@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:lelexue_chemistry/slices/learn/review_appendix_page.dart';
 import 'package:lelexue_chemistry/content/appendix_review_loader.dart';
 
@@ -60,8 +61,10 @@ void main() {
       ),
     );
     expect(find.byKey(const Key('review-game-inst')), findsOneWidget);
+    expect(find.byType(LessonPhaseStrip), findsNothing, reason: '复习页不显示学/练/闯栏');
     await tester.tap(find.byKey(const Key('review-tab-ref')));
     await tester.pump();
+    expect(find.byType(LessonPhaseStrip), findsNothing);
     expect(find.byKey(const Key('review-unit-1')), findsOneWidget);
     await tester.scrollUntilVisible(
       find.byKey(const Key('review-unit-7')),

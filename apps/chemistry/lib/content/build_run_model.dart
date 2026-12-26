@@ -170,11 +170,20 @@ RunOutcome resolveRun(BuildQuestion q, Placements placed, BuildRunSpec spec) {
       wrongSlots: const {},
     );
   }
-  final reasons = [
+  final matched = [
     for (final f in spec.failReasons)
       if (wrong.contains(f.slotId) &&
           (f.wrongPartId == null || placed[f.slotId] == f.wrongPartId))
         f,
+  ];
+  // 针对具体错件的原因优先；「任何不对（含空着）」的通用原因只在该槽没有具体原因时出。
+  final specific = {
+    for (final f in matched)
+      if (f.wrongPartId != null) f.slotId,
+  };
+  final reasons = [
+    for (final f in matched)
+      if (f.wrongPartId != null || !specific.contains(f.slotId)) f,
   ];
   final first = reasons.isEmpty
       ? const RunScene(sceneKey: 'still', caption: '装置没有出现预期的现象，再检查一下各部分。')

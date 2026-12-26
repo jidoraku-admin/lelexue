@@ -155,7 +155,7 @@
       "buildKey": "X5-1",
       "ok": {
         "sceneKey": "bubbles",
-        "caption": "试运行成功：氧气经加湿过滤仓冒出气泡，湿润后输出。"
+        "caption": "试运行成功：反应仓里产生氧气，从出气口输出。"
       },
       "failReasons": [
         {
@@ -168,7 +168,7 @@
           "slotId": "sl2",
           "wrongPartId": "p4",
           "sceneKey": "still",
-          "message": "导管不入水，气体直接出来，看不到气泡，也起不到湿润作用。"
+          "message": "出气口被封死，氧气输不出来，供氧器没法使用。"
         },
         {
           "slotId": "sl3",
@@ -195,6 +195,273 @@
           "wrongPartId": "p4",
           "sceneKey": "still",
           "message": "氧气不是约 78%：氧气约占空气体积的五分之一，即约 21%。"
+        }
+      ]
+    },
+    {
+      "buildKey": "F4-1",
+      "ok": {
+        "sceneKey": "still",
+        "caption": "搭好了：一个氢分子由 2 个氢原子构成，化学式 H₂。"
+      },
+      "failReasons": [
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p2",
+          "sceneKey": "still",
+          "message": "1 个氢原子只是一个原子，还不是氢分子；氢分子里有 2 个氢原子。"
+        },
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p3",
+          "sceneKey": "still",
+          "message": "氧原子构成的是氧分子 O₂；氢分子要用氢原子来搭。"
+        },
+        {
+          "slotId": "sl1",
+          "sceneKey": "still",
+          "message": "这一处还空着：氢分子由几个什么原子构成？"
+        }
+      ]
+    },
+    {
+      "buildKey": "F4-2",
+      "ok": {
+        "sceneKey": "still",
+        "caption": "搭好了：一个氧分子由 2 个氧原子构成，化学式 O₂。"
+      },
+      "failReasons": [
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p2",
+          "sceneKey": "still",
+          "message": "1 个氧原子只是一个原子，还不是氧分子；氧分子里有 2 个氧原子。"
+        },
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p3",
+          "sceneKey": "still",
+          "message": "氢原子构成的是氢分子 H₂；氧分子要用氧原子来搭。"
+        },
+        {
+          "slotId": "sl1",
+          "sceneKey": "still",
+          "message": "这一处还空着：氧分子由几个什么原子构成？"
+        }
+      ]
+    },
+    {
+      "buildKey": "F4-3",
+      "ok": {
+        "sceneKey": "still",
+        "caption": "搭好了：一个水分子由 2 个氢原子和 1 个氧原子构成，化学式 H₂O。"
+      },
+      "failReasons": [
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p2",
+          "sceneKey": "still",
+          "message": "氢为 +1 价、氧为 −2 价：1 个氧原子的 −2 要 2 个氢原子的 +2 才能抵消，1 个氢原子少了。"
+        },
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p3",
+          "sceneKey": "still",
+          "message": "3 个氢原子共 +3，而 1 个氧原子只有 −2，正负不能抵消，多了。"
+        },
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p5",
+          "sceneKey": "still",
+          "message": "2 个氧原子共 −4，要 4 个氢原子才能抵消；这一组的氧多了，水分子里只有 1 个氧原子。"
+        },
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p6",
+          "sceneKey": "still",
+          "message": "3 个氧原子共 −6，要 6 个氢原子才能抵消，氧多了。"
+        },
+        {
+          "slotId": "sl1",
+          "sceneKey": "still",
+          "message": "这一处还空着：氢原子要放几个？"
+        },
+        {
+          "slotId": "sl2",
+          "sceneKey": "still",
+          "message": "这一处还空着：氧原子要放几个？"
+        }
+      ]
+    },
+    {
+      "buildKey": "F4-4",
+      "ok": {
+        "sceneKey": "still",
+        "caption": "搭好了：一个二氧化碳分子由 1 个碳原子和 2 个氧原子构成，化学式 CO₂。"
+      },
+      "failReasons": [
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p2",
+          "sceneKey": "still",
+          "message": "名称里「二氧化碳」的「碳」前没有数字，只有 1 个碳原子；2 个碳原子多了。"
+        },
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p3",
+          "sceneKey": "still",
+          "message": "3 个碳原子多了；二氧化碳分子里只有 1 个碳原子。"
+        },
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p5",
+          "sceneKey": "still",
+          "message": "碳为 +4 价、氧为 −2 价：1 个氧原子只有 −2，抵消不了碳的 +4，氧少了；名称里的「二氧」就是 2 个氧原子。"
+        },
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p6",
+          "sceneKey": "still",
+          "message": "3 个氧原子共 −6，比碳的 +4 多，氧多了；「二氧化碳」是 2 个氧原子。"
+        },
+        {
+          "slotId": "sl1",
+          "sceneKey": "still",
+          "message": "这一处还空着：碳原子要放几个？"
+        },
+        {
+          "slotId": "sl2",
+          "sceneKey": "still",
+          "message": "这一处还空着：氧原子要放几个？"
+        }
+      ]
+    },
+    {
+      "buildKey": "F4-5",
+      "ok": {
+        "sceneKey": "still",
+        "caption": "搭好了：一个过氧化氢分子由 2 个氢原子和 2 个氧原子构成，化学式 H₂O₂，它和水 H₂O 是不同的物质。"
+      },
+      "failReasons": [
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p2",
+          "sceneKey": "still",
+          "message": "过氧化氢分子里氢原子有 2 个，1 个少了。"
+        },
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p3",
+          "sceneKey": "still",
+          "message": "过氧化氢分子里氢原子只有 2 个，3 个多了。"
+        },
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p5",
+          "sceneKey": "still",
+          "message": "1 个氧原子搭出的是水 H₂O；过氧化氢比水多 1 个氧原子，要放 2 个。"
+        },
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p6",
+          "sceneKey": "still",
+          "message": "3 个氧原子多了；过氧化氢分子里氧原子有 2 个。"
+        },
+        {
+          "slotId": "sl1",
+          "sceneKey": "still",
+          "message": "这一处还空着：氢原子要放几个？"
+        },
+        {
+          "slotId": "sl2",
+          "sceneKey": "still",
+          "message": "这一处还空着：氧原子要放几个？"
+        }
+      ]
+    },
+    {
+      "buildKey": "F4-6",
+      "ok": {
+        "sceneKey": "still",
+        "caption": "搭好了：一个二氧化硫分子由 1 个硫原子和 2 个氧原子构成，化学式 SO₂。"
+      },
+      "failReasons": [
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p2",
+          "sceneKey": "still",
+          "message": "硫为 +4 价、氧为 −2 价：1 个硫的 +4 配 2 个氧的 −4 就抵消了，2 个硫多了；名称里「二氧化硫」的「硫」前没有数字。"
+        },
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p3",
+          "sceneKey": "still",
+          "message": "3 个硫原子多了；二氧化硫分子里只有 1 个硫原子。"
+        },
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p5",
+          "sceneKey": "still",
+          "message": "1 个氧原子少了；「二氧化硫」的「二氧」就是 2 个氧原子（硫 +4 价、氧 −2 价，2 个氧才能抵消）。"
+        },
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p6",
+          "sceneKey": "still",
+          "message": "3 个氧原子多了；二氧化硫分子里是 2 个氧原子。"
+        },
+        {
+          "slotId": "sl1",
+          "sceneKey": "still",
+          "message": "这一处还空着：硫原子要放几个？"
+        },
+        {
+          "slotId": "sl2",
+          "sceneKey": "still",
+          "message": "这一处还空着：氧原子要放几个？"
+        }
+      ]
+    },
+    {
+      "buildKey": "F4-7",
+      "ok": {
+        "sceneKey": "still",
+        "caption": "搭好了：一个五氧化二磷分子由 2 个磷原子和 5 个氧原子构成，化学式 P₂O₅。"
+      },
+      "failReasons": [
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p2",
+          "sceneKey": "still",
+          "message": "名称里的「二磷」是 2 个磷原子，1 个少了（磷 +5 价、氧 −2 价，2 个磷共 +10，才能与 5 个氧的 −10 抵消）。"
+        },
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p3",
+          "sceneKey": "still",
+          "message": "3 个磷原子多了；名称里的「二磷」是 2 个磷原子。"
+        },
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p5",
+          "sceneKey": "still",
+          "message": "名称里的「五氧」是 5 个氧原子，2 个少了。"
+        },
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p6",
+          "sceneKey": "still",
+          "message": "名称里的「五氧」是 5 个氧原子，3 个少了。"
+        },
+        {
+          "slotId": "sl1",
+          "sceneKey": "still",
+          "message": "这一处还空着：磷原子要放几个？"
+        },
+        {
+          "slotId": "sl2",
+          "sceneKey": "still",
+          "message": "这一处还空着：氧原子要放几个？"
         }
       ]
     }

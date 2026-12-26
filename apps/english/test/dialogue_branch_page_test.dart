@@ -31,7 +31,8 @@ Widget _page(String src) => MaterialApp(
 );
 
 void main() {
-  testWidgets('游戏大厅可进入对话分支，真实题库出对话', (tester) async {
+  // EN-T-513：对话分支（重复标签、空的「对方：」）真玩评分不合格，游戏大厅已下线；页面仍可直接打开。
+  testWidgets('游戏大厅不再列出对话分支；真实题库直接打开仍出对话', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
         home: GameHubPage(assetPath: 'assets/data/pep/unit1.json'),
@@ -41,10 +42,12 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 300)),
     );
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('对话分支'), 200);
-    await tester.ensureVisible(find.text('对话分支'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('对话分支'));
+    expect(find.text('对话分支'), findsNothing);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: DialogueBranchPage(assetPath: 'assets/data/pep/unit1.json'),
+      ),
+    );
     await tester.pump();
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 300)),

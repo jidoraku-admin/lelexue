@@ -49,7 +49,7 @@
     "I'm ten years old.",
     "How many bananas?",
     "Point to your ear.",
-    "Point to your eye.",
+    "Look into my eyes.",
     "Point to your mouth.",
     "Wave your arm.",
     "Run like a dog.",
@@ -70,6 +70,14 @@
     "spider",
     "bee",
     "child",
-    "children"
+    "children",
+    "How many apples? Two.",
+    "How many bananas? Three.",
+    "How many oranges? Four.",
+    "How many grapes? Five.",
+    "How many bananas? One.",
+    "How many apples? Six.",
+    "How many grapes? Three.",
+    "How many oranges? Two."
   ]
 }

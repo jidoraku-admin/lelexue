@@ -29,7 +29,8 @@ void main() {
     );
   });
 
-  testWidgets('游戏大厅有看图选词入口，可进入答题', (tester) async {
+  // EN-T-513：看图选词（布局偏左、提示被截）真玩评分不合格，游戏大厅已下线；页面仍可直接打开。
+  testWidgets('游戏大厅不再列出看图选词；页面直接打开仍可答题', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
         home: GameHubPage(assetPath: 'assets/data/pep/unit1.json'),
@@ -39,15 +40,12 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 300)),
     );
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.text('看图选词'),
-      200,
-      scrollable: find.byType(Scrollable).first,
+    expect(find.text('看图选词'), findsNothing);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: RecognizeGamePage(assetPath: 'assets/data/pep/unit1.json'),
+      ),
     );
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('看图选词'));
-    await tester.pumpAndSettle();
-    expect(find.byType(RecognizeGamePage), findsOneWidget);
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 300)),
     );

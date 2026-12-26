@@ -190,9 +190,12 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                 builder: (context, c) => SingleChildScrollView(
                   child: ConstrainedBox(
                     constraints: BoxConstraints(minHeight: c.maxHeight),
-                    // 纯文字屏内容居中放大，下半屏不留整块空白（PH-IN-42）。
+                    // 纯文字屏内容居中放大，下半屏不留整块空白（PH-IN-42）；
+                    // 检查屏、动手屏内容靠上，偏高视口不会整块往下沉出大片空白。
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: _centered(s)
+                          ? MainAxisAlignment.center
+                          : MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         if (_i == 0 && widget.explain != null)
@@ -252,7 +255,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                 if (isLast)
                   LxButton.primary(
                     key: const Key('learn-done'),
-                    onPressed: () => Navigator.of(context).maybePop(),
+                    onPressed: () => _finish(tx),
                     label: tx['done'],
                     expand: false,
                   )
@@ -269,6 +272,26 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
         ),
       ),
     );
+  }
+
+  /// 学完：先给完成反馈（要点卡已收入），确认后再回列表（PH-IN-120 ⑦）。
+  Future<void> _finish(LearnTexts tx) async {
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        key: const Key('learn-done-dialog'),
+        title: Text(tx['doneTitle']),
+        content: Text(tx['doneBody']),
+        actions: [
+          TextButton(
+            key: const Key('learn-done-back'),
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(tx['doneBack']),
+          ),
+        ],
+      ),
+    );
+    if (mounted) Navigator.of(context).maybePop();
   }
 
   bool _centered(LearnScreen s) =>

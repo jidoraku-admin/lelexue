@@ -4,6 +4,28 @@ import 'package:lelexue_english/ui/explain_screens.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  test('复数词退回单数找图标（apples→apple）', () {
+    final one = explainScreenVisual('apple', Icons.menu_book);
+    final many = explainScreenVisual('apples', Icons.menu_book);
+    expect(one.icons, isNotEmpty);
+    expect(many.icons, contains(one.icons.first));
+    expect(many.words, isNotEmpty);
+  });
+
+  test('没有专门图标但有插画的词（elephant）用插画配图', () {
+    final v = explainScreenVisual('elephant', Icons.menu_book);
+    expect(v.words, ['elephant']);
+    expect(v.arts.single, endsWith('elephant.svg'));
+  });
+
+  testWidgets('本屏无英文词时，兜底配图仍给出专门图标', (tester) async {
+    final lesson = (await tester.runAsync(
+      () => loadExplainLesson('Unit 1', 1),
+    ))!;
+    final v = explainLessonVisual(lesson, '请看这里', Icons.menu_book);
+    expect(v.icons, isNotEmpty);
+  });
+
   testWidgets('第一单元每屏有配图，无纯文字屏', (tester) async {
     for (var n = 1; n <= 3; n++) {
       final lesson = (await tester.runAsync(

@@ -18,6 +18,9 @@ class LampTexts {
 
   String operator [](String key) => _t[key]!;
 
+  /// 换掉其中几条（如某一关自己的待机提示、答错追问），其余沿用。
+  LampTexts withOverrides(Map<String, String> o) => LampTexts({..._t, ...o});
+
   /// 取文案并替换占位符（花括号包住变量名）。
   String fill(String key, Map<String, Object> vars) {
     var s = _t[key]!;

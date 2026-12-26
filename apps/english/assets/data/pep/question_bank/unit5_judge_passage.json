@@ -5,7 +5,6 @@
  "itemType": "judge_passage",
  "shuffleSalt": 1,
  "validation": "passed",
- "shuffleSalt": 1,
  "questions": [
   {
    "id": "english.g3.pep.u05.jp001",
@@ -29,7 +28,7 @@
      "text": "蓝色"
     },
     {
-     "text": "橙色"
+     "text": "橙红色"
     }
    ],
    "answer": {
@@ -62,7 +61,7 @@
    },
    "options": [
     {
-     "text": "橙色"
+     "text": "橙红色"
     },
     {
      "text": "蓝色"
@@ -146,7 +145,7 @@
    },
    "options": [
     {
-     "text": "橙色"
+     "text": "橙红色"
     },
     {
      "text": "蓝色"
@@ -163,7 +162,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "Wu Binbin 回答 It's orange.，orange 是橙色。"
+    "text": "Wu Binbin 回答 It's orange.，orange 是橙红色。"
    },
    "source": {
     "origin": "original",
@@ -184,7 +183,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Teacher: Sit down. Turn around. Touch the ground.\n老师说的第二个口令是什么意思？"
+    "text": "Miss White: Sit down. Turn around. Touch the ground.\n老师说的第二个口令是什么意思？"
    },
    "options": [
     {

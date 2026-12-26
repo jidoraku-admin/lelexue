@@ -1,5 +1,5 @@
 // CH-88：把本科每课讲解数据（chinese-explain-clips.json，CH-85）转成共通讲解播放器（S-63-c）要的 ExplainLesson。
-// 只做数据转换，不含课本原文；成片未出或未人看时，播放器自动走文字讲解兜底。
+// 只做数据转换，不含课本原文；成片未定稿或清单条目不全时，播放器自动走文字讲解兜底。
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -71,8 +71,29 @@ Map<int, ExplainLesson> parseChineseExplain(
   return out;
 }
 
+/// 决定 0095 第 4 条：讲解片凭自查定稿放行（与数学、英语、物理、化学一致）时，
+/// 清单「审核人」一栏写的固定标记。不是人名，不代填真人签名。
+const chineseSelfCheckMark = '自查定稿，未经真人签字';
+
+/// 同上，清单「审核时间」一栏写定稿日期占位。这是定稿日期，不是真人审核时间。
+const chineseSelfCheckAt = '2026-12-26';
+
+/// 清单条目是否可放行：状态「已定稿」，带版本、文件名、字幕文件，审核人与审核时间都是非空字符串。
+bool _isFinalEntry(Map e) {
+  if (e['status'] != '已定稿') return false;
+  bool text(Object? v) => v is String && v.trim().isNotEmpty;
+  return e['version'] != null &&
+      text(e['file']) &&
+      text(e['captions']) &&
+      text(e['reviewedBy']) &&
+      text(e['reviewedAt']);
+}
+
 /// 成片清单（chinese-film-manifest.json，CH-145）→「课号 → 已定稿成片条目」。
-/// 只收状态「已定稿」且带版本、文件名、字幕文件、人看签名与时间的条目；其余一律视为待片，不进表。
+/// 只收状态「已定稿」且带版本、文件名、字幕文件、审核人与审核时间（都须是非空字符串）的条目；其余一律视为待片，不进表。
+/// 审核人一栏是真人签名，或固定标记 [chineseSelfCheckMark]（决定 0095 第 4 条，凭自查定稿放行）；
+/// 标记条目的审核时间是定稿日期占位 [chineseSelfCheckAt]，不是真人审核时间。
+/// 成片须人看移到 S-45-z（决定 0078 第 1 条），正式对外上线前仍须真人看过。
 Map<int, Map<String, dynamic>> parseFilmManifest(
   Map<String, dynamic>? manifest,
 ) {
@@ -80,19 +101,50 @@ Map<int, Map<String, dynamic>> parseFilmManifest(
   for (final l in (manifest?['lessons'] as List? ?? const [])) {
     if (l is! Map || l['lessonNo'] is! int) continue;
     final e = l['explain'];
-    if (e is! Map || e['status'] != '已定稿') continue;
-    final file = e['file'];
-    final caps = e['captions'];
-    if (e['version'] == null ||
-        file is! String ||
-        file.isEmpty ||
-        caps is! String ||
-        caps.isEmpty ||
-        e['reviewedBy'] is! String ||
-        e['reviewedAt'] is! String) {
+    if (e is! Map || !_isFinalEntry(e)) continue;
+    out[l['lessonNo'] as int] = Map<String, dynamic>.from(e);
+  }
+  return out;
+}
+
+/// 单元级讲解片（决定 0095：导读、园地、习作等不属于某一课的整部片）：
+/// 清单 `unitFilms` →「单元号 → 该单元已定稿的讲解片」，按清单顺序。
+/// 每部转成共通讲解播放器要的 [ExplainLesson]；没有成片的、写得不全的一律不进表。
+/// 文字兜底只有一句片名说明，不含课本原文。
+Map<int, List<ExplainLesson>> parseUnitFilms(Map<String, dynamic>? manifest) {
+  final out = <int, List<ExplainLesson>>{};
+  var n = 0;
+  for (final f in (manifest?['unitFilms'] as List? ?? const [])) {
+    if (f is! Map || f['unit'] is! int) continue;
+    final e = f['film'];
+    final title = f['title'];
+    if (e is! Map || !_isFinalEntry(e) || title is! String || title.isEmpty) {
       continue;
     }
-    out[l['lessonNo'] as int] = Map<String, dynamic>.from(e);
+    n++;
+    final unit = f['unit'] as int;
+    final id = 'u$unit-unit-film-$n';
+    final lesson = ExplainLesson.tryFromJson({
+      'lessonId': id,
+      'title': title,
+      'script': {
+        'what': '这部片子讲「$title」。',
+        'why': '先看一遍片子，再回到课里练，心里更有数。',
+        'demo': '边看边想，看不明白可以暂停、重看。',
+      },
+      'clips': [
+        {
+          'id': e['clipId'] ?? id,
+          'lessonId': id,
+          'scriptPath': '',
+          'videoPath': e['file'],
+          'reviewedBy': e['reviewedBy'],
+          'reviewedAt': e['reviewedAt'],
+          'durationSec': e['durationSec'] ?? 0,
+        },
+      ],
+    });
+    if (lesson != null) (out[unit] ??= []).add(lesson);
   }
   return out;
 }
@@ -126,6 +178,23 @@ Future<Map<int, ExplainLesson>> loadChineseExplain([
       return parseChineseExplain(
         jsonDecode(await b.loadString(key)) as Map<String, dynamic>,
         manifest: manifest,
+      );
+    } catch (_) {}
+  }
+  return const {};
+}
+
+/// 读取单元级讲解片；没有数据或读取失败时返回空表（单元页只是没有这一栏）。
+Future<Map<int, List<ExplainLesson>>> loadChineseUnitFilms([
+  AssetBundle? bundle,
+  String edition = defaultChineseEdition,
+  String volume = defaultChineseVolume,
+]) async {
+  final b = bundle ?? rootBundle;
+  for (final key in filmManifestAssetKeys(edition: edition, volume: volume)) {
+    try {
+      return parseUnitFilms(
+        jsonDecode(await b.loadString(key)) as Map<String, dynamic>,
       );
     } catch (_) {}
   }
