@@ -25,21 +25,34 @@ void main() {
     expect(view, findsOneWidget);
     // 先点喇叭听指令才能摆（EN-T-479）。
     await tester.tap(find.byKey(const ValueKey('listen-place-listen')));
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 4));
 
     final result = find.byKey(const ValueKey('listen-place-result'));
     var guard = 0;
     while (result.evaluate().isEmpty && guard++ < 40) {
       await tester.tap(find.byKey(const ValueKey('listen-place-listen')));
-      await tester.pump(const Duration(seconds: 2));
+      await tester.pump(const Duration(seconds: 4));
       final engine = tester.widget<EnBuildView>(view).engine;
       final cfg = engine.config;
-      // 目标物品的 id 即题目 id；用判分函数找出对的位置，一次摆对。
-      for (final s in cfg.slots) {
-        if ((cfg.judge?.call({s.id: cfg.id}).correct ?? false)) {
-          engine.place(s.id, cfg.id);
-          break;
+      // 单指令摆 1 张、双指令摆 2 张：用判分函数找出对的位置组合，一次摆对。
+      final ids = [for (final p in cfg.parts) p.id];
+      final slots = [for (final x in cfg.slots) x.id];
+      List<String>? found;
+      for (var a = 0; a < slots.length && found == null; a++) {
+        if (cfg.judge?.call({slots[a]: ids[0]}).correct ?? false) {
+          found = [slots[a]];
         }
+      }
+      for (var a = 0; a < slots.length && found == null; a++) {
+        for (var b = a + 1; b < slots.length && found == null; b++) {
+          if (cfg.judge?.call({slots[a]: ids[0], slots[b]: ids[1]}).correct ??
+              false) {
+            found = [slots[a], slots[b]];
+          }
+        }
+      }
+      for (var k = 0; k < found!.length; k++) {
+        engine.place(found[k], ids[k]);
       }
       await tester.pump();
       await tester.ensureVisible(find.text('检查'));

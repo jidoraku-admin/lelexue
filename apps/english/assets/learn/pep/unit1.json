@@ -97,6 +97,11 @@
           "text": "认识新朋友很高兴，就说 Nice to meet you. 对方回答 Nice to meet you too. 意思是“我也很高兴认识你”。"
         },
         {
+          "type": "vocab",
+          "text": "做好朋友要会四件小事：I smile 是我微笑，I listen 是我认真听，I help 是我帮忙，I share 是我分享。",
+          "words": ["smile", "listen", "help", "share"]
+        },
+        {
           "type": "pattern",
           "text": "好朋友之间常常说：I say Hello.（我说你好。）say 是“说”，good 是“好的”，a good friend 是好朋友，friend 是朋友。can 是“能、可以”：We can share.（我们可以分享。）",
           "words": [
