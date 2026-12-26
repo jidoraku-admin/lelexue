@@ -42,4 +42,14 @@ void main() {
     final fw = File('${d}chemistry_fragment_words.json').readAsStringSync();
     expect(fw.contains('转化为有机物'), isFalse);
   });
+
+  test('O4：电解水题与学页、图鉴不再出现「电解质」', () {
+    for (final f in [
+      'assets/rj/g9a/data/chemistry_lesson_questions.json',
+      'assets/rj/g9a/learn/unit04.json',
+      'assets/rj/g9a/growth/codex-pages.json',
+    ]) {
+      expect(File(f).readAsStringSync().contains('电解质'), isFalse, reason: f);
+    }
+  });
 }
