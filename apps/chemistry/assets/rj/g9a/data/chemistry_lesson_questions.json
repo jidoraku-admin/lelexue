@@ -1263,20 +1263,6 @@
       "explanation": "蒸馏能除去水中的可溶性杂质，得到的水纯度最高。"
     },
     {
-      "id": "lq-u04-l1-06",
-      "lesson": "u04.l1",
-      "knowledgePointId": "chemistry.g9.v1.u04.k004",
-      "level": 2,
-      "prompt": "蒸馏时在烧瓶里加碎瓷片，目的是？",
-      "options": [
-        "防止暴沸",
-        "吸附杂质",
-        "加快过滤"
-      ],
-      "answerIndex": 0,
-      "explanation": "碎瓷片可以防止液体受热时暴沸。"
-    },
-    {
       "id": "lq-u04-l1-07",
       "lesson": "u04.l1",
       "knowledgePointId": "chemistry.g9.v1.u04.k001",
@@ -1471,20 +1457,6 @@
       ],
       "answerIndex": 2,
       "explanation": "电解水时水分子分成氢原子、氧原子，原子再重新组合成氢分子、氧分子，原子本身不再分。"
-    },
-    {
-      "id": "lq-u04-l2-17",
-      "lesson": "u04.l2",
-      "knowledgePointId": "chemistry.g9.v1.u04.k005",
-      "level": 1,
-      "prompt": "电解水的实验说明水由哪两种元素组成？",
-      "options": [
-        "氢元素和氧元素",
-        "氢元素和氮元素",
-        "氧元素和碳元素"
-      ],
-      "answerIndex": 0,
-      "explanation": "水通电分解生成氢气和氧气，说明水由氢元素和氧元素组成。"
     },
     {
       "id": "lq-u04-l2-18",
@@ -1989,20 +1961,6 @@
       ],
       "answerIndex": 0,
       "explanation": "参加反应的镁与氧气的质量总和等于生成氧化镁的质量。"
-    },
-    {
-      "id": "lq-u05-l1-02",
-      "lesson": "u05.l1",
-      "knowledgePointId": "chemistry.g9.v1.u05.k001",
-      "level": 2,
-      "prompt": "化学反应前后一定不变的是？",
-      "options": [
-        "分子的种类",
-        "原子的种类和数目",
-        "物质的种类"
-      ],
-      "answerIndex": 1,
-      "explanation": "反应的实质是原子重新组合，原子种类、数目、质量不变。"
     },
     {
       "id": "lq-u05-l1-03",
