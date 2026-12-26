@@ -181,4 +181,23 @@ void main() {
     expect(words.firstWhere((x) => x['en'] == 'old')['zh'], '……岁');
     expect(words.firstWhere((x) => x['en'] == 'year')['zh'], '年');
   });
+
+  test('U5 cd003/cd010 按 p55 问 What colours do you like?，不再用「too」教材外句型', () {
+    final d = jsonDecode(
+      File('assets/data/pep/question_bank/unit5_complete_dialogue.json')
+          .readAsStringSync(),
+    ) as Map;
+    for (final s in ['cd003', 'cd010']) {
+      final q = (d['questions'] as List)
+          .cast<Map>()
+          .firstWhere((q) => (q['id'] as String).endsWith(s));
+      expect((q['stem'] as Map)['text'], contains('What colours do you like?'));
+      final o = (q['options'] as List).cast<Map>();
+      expect(
+        o[(q['answer'] as Map)['index'] as int]['text'],
+        s == 'cd003' ? 'like' : 'I like purple and brown.',
+      );
+      expect(jsonEncode(q), isNot(contains('too')));
+    }
+  });
 }

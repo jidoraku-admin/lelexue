@@ -124,6 +124,19 @@ class AccountDeletionApiTest {
     }
 
     @Test
+    void deletedFlagTurnsTrueOnlyAfterDeletion() throws Exception {
+        String flag = "/api/identity/students/d-s1/deleted";
+        mvc.perform(svc(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get(flag)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.deleted").value(false));
+        mvc.perform(svc(delete(URL)).header("X-Lelexue-Operator-Token", operatorToken)).andExpect(status().isOk());
+        mvc.perform(svc(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get(flag)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.deleted").value(true));
+        mvc.perform(svc(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                        .get("/api/identity/students/never-existed/deleted")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.deleted").value(false));
+    }
+
+    @Test
     void deletionIsIdempotent() throws Exception {
         mvc.perform(svc(delete(URL)).header("X-Lelexue-Operator-Token", operatorToken)).andExpect(status().isOk());
         mvc.perform(svc(delete(URL)).header("X-Lelexue-Operator-Token", operatorToken))

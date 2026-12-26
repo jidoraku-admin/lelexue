@@ -113,6 +113,7 @@ class _LoginFormState extends State<LoginForm> {
   }
 
   Future<void> _submit() async {
+    widget.auth.clearNotice();
     setState(() {
       _busy = true;
       _error = null;
@@ -145,6 +146,13 @@ class _LoginFormState extends State<LoginForm> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // S-74-b：账号数据已被删除、本机数据已清除时的提示，首次登录尝试后消失。
+        if (widget.auth.notice != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(widget.auth.notice!,
+                key: const Key('login-notice'), style: const TextStyle(fontSize: 14)),
+          ),
         // §5.2：圆角填充输入框，左侧图标；错误在框下方一行，不弹窗。
         KeyedSubtree(
           key: const Key('login-name'),

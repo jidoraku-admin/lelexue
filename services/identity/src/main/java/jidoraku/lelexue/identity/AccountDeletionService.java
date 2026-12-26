@@ -69,6 +69,22 @@ public class AccountDeletionService {
         }
     }
 
+    /** 该学生是否已被删除：账号不存在且删除审计里有目标编号。供客户端下次登录时清除本机数据（S-74-b）。 */
+    public boolean wasDeleted(String studentId) {
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT 1 FROM identity_account_deletion_audit a WHERE a.target_id = ? "
+                             + "AND NOT EXISTS (SELECT 1 FROM identity_account WHERE user_id = ?)")) {
+            ps.setString(1, studentId);
+            ps.setString(2, studentId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("deletion lookup failed: " + e.getMessage());
+        }
+    }
+
     private static int del(Connection c, String table, String column, String studentId) throws SQLException {
         try (PreparedStatement ps = c.prepareStatement("DELETE FROM " + table + " WHERE " + column + " = ?")) {
             ps.setString(1, studentId);
