@@ -241,6 +241,10 @@ void main() {
     );
     expect(tester.getRect(find.text('下一步')).bottom, lessThanOrEqualTo(844));
     expect(tester.getRect(find.text('回到课')).bottom, lessThanOrEqualTo(844));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/settlement_pinned_many_items.png'),
+    );
     await tester.tap(find.text('下一步'));
     expect(next, 1);
   });
