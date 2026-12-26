@@ -96,26 +96,7 @@ AcceptancePaper generateAcceptancePaper({
   AcceptanceBlueprint blueprint = const AcceptanceBlueprint(),
   Iterable<String>? previousPaperIds,
 }) {
-  final merged = Unit(
-    code: unit.code,
-    title: unit.title,
-    scenario: unit.scenario,
-    characters: unit.characters,
-    words: unit.words,
-    levels: [
-      if (bank.isNotEmpty)
-        Level(
-          id: '${unit.code}-bank',
-          stage: Stage.review,
-          title: '验收题库',
-          questions: bank,
-          passRate: 1,
-        ),
-      ...unit.levels,
-    ],
-    validation: unit.validation,
-    knowledgePoints: unit.knowledgePoints,
-  );
+  final merged = unitWithBank(unit, bank);
   try {
     return generateByBlueprint(
       unit: merged,
@@ -131,4 +112,29 @@ AcceptancePaper generateAcceptancePaper({
       rotation: rotation,
     );
   }
+}
+
+/// 验收卷与补救用的「合并单元」：把验收题库作为一个关卡放在最前面。
+/// 题库题带知识点，补救清单与补救页必须用同一份合并单元才能找到这些题（EN-T-498）。
+Unit unitWithBank(Unit unit, List<Question> bank) {
+  if (bank.isEmpty) return unit;
+  return Unit(
+    code: unit.code,
+    title: unit.title,
+    scenario: unit.scenario,
+    characters: unit.characters,
+    words: unit.words,
+    levels: [
+      Level(
+        id: '${unit.code}-bank',
+        stage: Stage.review,
+        title: '验收题库',
+        questions: bank,
+        passRate: 1,
+      ),
+      ...unit.levels,
+    ],
+    validation: unit.validation,
+    knowledgePoints: unit.knowledgePoints,
+  );
 }

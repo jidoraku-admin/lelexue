@@ -31,4 +31,39 @@ void main() {
     }
     expect(find.byKey(const Key('measure-balanced-mass')), findsNothing);
   });
+
+  testWidgets('偏重的一边慢慢沉下去，平衡时回正', (t) async {
+    const item = MassItem(
+      id: 'a',
+      knowledgePointId: 'math.g3.v1.u03.k008',
+      prompt: '称一称大米',
+      objectName: '一袋大米',
+      objectG: 500,
+      weightSteps: [500, 1000],
+    );
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: MassPracticePage(items: [item], groupSize: 1)),
+      ),
+    );
+    double pan() => t.getTopLeft(find.byKey(const Key('measure-pan'))).dy;
+    double obj() => t.getTopLeft(find.byKey(const Key('measure-object'))).dy;
+    final y0 = pan(); // 空盘：物体重，右盘在上，左盘低
+    await t.tap(find.byKey(const Key('measure-weight-1000')));
+    await t.pump(); // 动画从这一帧开始
+    await t.pump(const Duration(milliseconds: 550)); // 过了回正点、还没到底
+    final mid = pan();
+    await t.pumpAndSettle();
+    final end = pan();
+    expect(mid, greaterThan(y0), reason: '砝码重了，右盘开始下沉');
+    expect(mid, lessThan(end), reason: '是慢慢沉下去，不是一下到位');
+    // 换成平衡：500 克，两边回正。
+    await t.tap(find.byKey(const Key('measure-clear')));
+    await t.tap(find.byKey(const Key('measure-weight-500')));
+    await t.pumpAndSettle();
+    expect((pan() - obj()).abs(), lessThan(40), reason: '平衡时两盘回到同一高度附近');
+  });
 }

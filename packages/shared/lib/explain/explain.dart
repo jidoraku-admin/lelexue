@@ -26,7 +26,8 @@ class ExplainScript {
 }
 
 /// 片段清单里的一条。字段与各科 explain-videos.md 一致：
-/// lessonId、scriptPath、videoPath、durationSec、reviewedBy、reviewedAt。
+/// lessonId、scriptPath、videoPath、durationSec、reviewedBy、reviewedAt；
+/// 可选 startSec、endSec（决定 0095）：一部单元讲解片挂到多课时，本课只放这一段，没填就从头放。
 class ExplainClip {
   const ExplainClip({
     required this.id,
@@ -37,7 +38,22 @@ class ExplainClip {
     this.reviewedBy,
     this.reviewedAt,
     this.captions = const [],
+    this.start,
+    this.end,
   });
+
+  /// 本课这段在整部片里的起止（可选，决定 0095）。为空表示从头放、放到结尾。
+  final Duration? start;
+  final Duration? end;
+
+  /// 只放整部片里的一段（填了起或止）。
+  bool get hasRange => start != null || end != null;
+
+  /// 清单里的秒数（可带小数）转成时长；缺、非数字或负数都当没填。
+  static Duration? secToDuration(Object? v) {
+    if (v is! num || v < 0) return null;
+    return Duration(milliseconds: (v * 1000).round());
+  }
 
   final String id;
   final String lessonId;
@@ -75,6 +91,8 @@ class ExplainClip {
         captions: [
           for (final c in (raw['captions'] as List? ?? const [])) c as String
         ],
+        start: secToDuration(raw['startSec']),
+        end: secToDuration(raw['endSec']),
       );
     } catch (_) {
       return null;

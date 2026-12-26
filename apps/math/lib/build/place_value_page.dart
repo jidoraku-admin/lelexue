@@ -214,9 +214,9 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
     }
     final item = _item;
     final cfg = placeValueConfigFor(item);
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
+    return MathPinnedActions(
+      horizontal: cfg.places >= 4 ? 12 : 24,
+      content: Column(
         children: [
           Text(
             '第 ${_index + 1} / $_count 题',
@@ -257,16 +257,15 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
                 onPressed: widget.onBackToLearn,
               ),
           ],
-          const SizedBox(height: 12),
-          if (_solved)
-            LxButton.primary(
+        ],
+      ),
+      actions: _solved
+          ? LxButton.primary(
               key: const Key('place-value-next'),
               onPressed: _next,
               label: _index + 1 < _count ? '下一题' : '完成',
             )
-          else
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+          : Row(
               children: [
                 // LxButton 默认铺满宽度，并排时各占一半。
                 Expanded(
@@ -286,8 +285,6 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
                 ),
               ],
             ),
-        ],
-      ),
     );
   }
 
@@ -301,8 +298,9 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
       onWillAcceptWithDetails: (d) => d.data == p && canGroup,
       onAcceptWithDetails: (d) => _addGroup(p),
       builder: (context, candidate, rejected) => Padding(
-        padding: const EdgeInsets.all(4),
+        padding: const EdgeInsets.all(2),
         child: LxCard(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
           outlineColor: candidate.isNotEmpty ? LxColors.brandAccent : null,
           child: Column(
             children: [
@@ -311,8 +309,9 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 6),
-              SizedBox(
-                height: 96,
+              ConstrainedBox(
+                // 块多时让这一格自己长高，不盖住下面的「N 块」和按钮。
+                constraints: const BoxConstraints(minHeight: 96),
                 child: Wrap(
                   spacing: 2,
                   runSpacing: 2,

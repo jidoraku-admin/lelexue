@@ -13,6 +13,7 @@ const _allowed = <String>{
   'wu',
   'binbin',
   'sam',
+  'thanks', // U6 p71 Happy birthday! — Thanks!（EN-T-459 resolution A2 第6条）
   'chant',
   'legs',
   'am',

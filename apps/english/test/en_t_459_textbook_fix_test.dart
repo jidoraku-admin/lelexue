@@ -86,4 +86,36 @@ void main() {
     }
     expect(learn, contains('This is my book. I like yellow, red and blue.'));
   });
+
+  test('U6 生日卡 Project/Self-check（A2 第6条）按课本 p70–71 改', () {
+    final a = q('unit6', 'english.g3.pep.u06.ch024');
+    expect(((a['options'] as List).first as Map)['text'], '卡上的数字');
+    final b = q('unit6', 'english.g3.pep.u06.ch025');
+    expect(((b['options'] as List).first as Map)['text'], 'Thanks!');
+    final learn = File('assets/learn/pep/unit6.json').readAsStringSync();
+    final bank = File('assets/data/pep/question_bank/unit6_choose.json')
+        .readAsStringSync();
+    for (final s in [learn, bank]) {
+      expect(s, isNot(contains('画星')));
+      expect(s, isNot(contains('画颗星')));
+      expect(s, isNot(contains('蜡烛')));
+    }
+    expect(learn, contains('小怪物表情'));
+  });
+
+  test('U1 导图中心是 Make friends（T1）、U2 家庭树 me 在最下排（T3）', () {
+    final a = q('unit1', 'english.g3.pep.u01.ch019');
+    final ao = (a['options'] as List).map((o) => (o as Map)['text']).toList();
+    expect(ao[(a['answer'] as Map)['index'] as int], 'Make friends');
+    final u1 = File('assets/learn/pep/unit1.json').readAsStringSync();
+    expect(u1, contains('中间写 Make friends'));
+    expect(u1, isNot(contains('中间写 friend，')));
+
+    final b = q('unit2', 'english.g3.pep.u02.ch015');
+    final bo = (b['options'] as List).map((o) => (o as Map)['text']).toList();
+    expect(bo[(b['answer'] as Map)['index'] as int], '最下面一排');
+    final u2 = File('assets/learn/pep/unit2.json').readAsStringSync();
+    expect(u2, isNot(contains('中间画自己')));
+    expect(u2, contains('最下面一排是 me'));
+  });
 }

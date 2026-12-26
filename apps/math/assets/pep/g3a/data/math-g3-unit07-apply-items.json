@@ -3174,18 +3174,18 @@
       },
       "options": [
         {
+          "text": "3"
+        },
+        {
           "text": "6"
         },
         {
           "text": "9"
-        },
-        {
-          "text": "3"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 0
       },
       "params": {
         "hint": "视视：A 与 B 和 B 与 A 是同一场，别重复数。"

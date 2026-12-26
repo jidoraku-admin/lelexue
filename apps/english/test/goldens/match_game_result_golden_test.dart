@@ -35,7 +35,7 @@ void main() {
     expect(_cards, findsWidgets, reason: '整屏空白：没有牌');
     final n = _cards.evaluate().length;
     for (var a = 0; a < n; a++) {
-      if (find.text('下一步').evaluate().isNotEmpty) break;
+      if (find.text('再来一组').evaluate().isNotEmpty) break;
       if (!_live(tester, a)) continue;
       for (var b = a + 1; b < n; b++) {
         if (!_live(tester, a)) break;
@@ -46,11 +46,11 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 800));
         await tester.pump(const Duration(milliseconds: 400));
-        if (find.text('下一步').evaluate().isNotEmpty) break;
+        if (find.text('再来一组').evaluate().isNotEmpty) break;
       }
     }
     expect(tester.takeException(), isNull);
-    expect(find.text('下一步'), findsOneWidget);
+    expect(find.text('再来一组'), findsOneWidget);
     expect(find.byType(Mascot), findsOneWidget);
     expect(find.byIcon(Icons.star_rounded), findsWidgets);
     expect(find.text('回到课'), findsOneWidget);
