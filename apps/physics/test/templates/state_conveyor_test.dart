@@ -151,4 +151,15 @@ void main() {
     expect(find.byKey(const Key('state-solved')), findsNothing);
     expect(got, isEmpty);
   });
+
+  testWidgets('PH-IN-130：进入即见固/液/气三格图，出牌后图仍在', (t) async {
+    await t.pumpWidget(host());
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('state-figure')), findsOneWidget);
+    final p = t.widget<CustomPaint>(find.byKey(const Key('state-figure')))
+        .painter! as StateBeltPainter;
+    expect(p.names.length, 3);
+    expect(p.target, isNotNull);
+    expect(p.current, inInclusiveRange(0, 2));
+  });
 }

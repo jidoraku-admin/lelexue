@@ -1,29 +1,29 @@
 {
  "subject": "physics",
  "grade": "g8a",
- "note": "PH-IN-89 成片清单：逐课登记讲解片与单元故事片。status 只有「已定稿」「待片」；待片不得写成已有。已定稿条目必须填 workId、version（整数）、file（文件名带 _v<version> 或哈希）、subtitleFile。数据来源：私有库接入线程成片清单与 film-lessons 最新定稿版本；截至 2026-12-25 仓库内无任何已定稿成片（讲解稿成片 0，故事片 S-43-83、S-59-k 未交片），故全部待片。换版本只改本文件，不改代码。",
- "updated": "2026-12-25",
+ "note": "PH-IN-89 成片清单：逐课登记讲解片与单元故事片。status 只有「已定稿」「待片」；待片不得写成已有。已定稿条目必须填 workId、version（整数）、file（文件名带 _v<version> 或哈希）、subtitleFile。换版本只改本文件，不改代码。2026-12-26 接入定稿成片（定稿总表 2026-12-26）：讲解片按单元一部，挂到该单元各课，startSec/endSec 为本课对应的那几段（决定 0095，按分段数据算出）；不属于某一课的整部片登记在 unitFilms。文件放在 films/<学科缩写>/，文件名带哈希与版本，旁边是同名 WebVTT 字幕（与画面字幕逐句一致，播放器默认不显示）。第三章「物态变化」讲解片按总监 12-26 决定放宽到约 16 MB、恢复原帧率（每秒 24 帧）重压，换为 v8 文件（旧的每秒 12 帧 v7 文件保留不删）。",
+ "updated": "2026-12-26",
  "units": [
   {
    "unit": 1,
    "title": "长度与时间的测量、运动",
    "storyFilm": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch01.story",
+    "version": 2,
+    "file": "ph/ph-ch1-story-01-af5fd510-v2.mp4",
+    "subtitleFile": "ph/ph-ch1-story-01-af5fd510-v2.vtt"
    }
   },
   {
    "unit": 2,
    "title": "声现象",
    "storyFilm": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch02.story",
+    "version": 2,
+    "file": "ph/ph-ch2-story-01-42dca533-v2.mp4",
+    "subtitleFile": "ph/ph-ch2-story-01-42dca533-v2.vtt"
    }
   },
   {
@@ -76,242 +76,324 @@
    "lessonId": "ch01-l1",
    "topic": "刻度尺读数",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch01-l1.clip",
+    "version": 3,
+    "file": "ph/ph-ch1-clip-01-12d892f3-v3.mp4",
+    "subtitleFile": "ph/ph-ch1-clip-01-12d892f3-v3.vtt",
+    "startSec": 0,
+    "endSec": 157.95
    }
   },
   {
    "lessonId": "ch01-l2",
    "topic": "参照物",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch01-l2.clip",
+    "version": 3,
+    "file": "ph/ph-ch1-clip-01-12d892f3-v3.mp4",
+    "subtitleFile": "ph/ph-ch1-clip-01-12d892f3-v3.vtt",
+    "startSec": 157.95,
+    "endSec": 204.28
    }
   },
   {
    "lessonId": "ch02-l1",
    "topic": "声音的产生与传播",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch02-l1.clip",
+    "version": 5,
+    "file": "ph/ph-ch2-clip-01-bd98ffd0-v5.mp4",
+    "subtitleFile": "ph/ph-ch2-clip-01-bd98ffd0-v5.vtt",
+    "startSec": 0,
+    "endSec": 105.39
    }
   },
   {
    "lessonId": "ch02-l2",
    "topic": "音调、响度、音色",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch02-l2.clip",
+    "version": 5,
+    "file": "ph/ph-ch2-clip-01-bd98ffd0-v5.mp4",
+    "subtitleFile": "ph/ph-ch2-clip-01-bd98ffd0-v5.vtt",
+    "startSec": 127.41,
+    "endSec": 225.35
    }
   },
   {
    "lessonId": "ch02-l3",
    "topic": "回声与超声次声",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch02-l3.clip",
+    "version": 5,
+    "file": "ph/ph-ch2-clip-01-bd98ffd0-v5.mp4",
+    "subtitleFile": "ph/ph-ch2-clip-01-bd98ffd0-v5.vtt",
+    "startSec": 105.39,
+    "endSec": 127.41
    }
   },
   {
    "lessonId": "ch02-l4",
    "topic": "分贝与噪声控制",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch02-l4.clip",
+    "version": 5,
+    "file": "ph/ph-ch2-clip-01-bd98ffd0-v5.mp4",
+    "subtitleFile": "ph/ph-ch2-clip-01-bd98ffd0-v5.vtt",
+    "startSec": 279.03,
+    "endSec": 354.5
    }
   },
   {
    "lessonId": "ch03-l1",
    "topic": "温度计原理与摄氏温度",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch03-l1.clip",
+    "version": 8,
+    "file": "ph/ph-ch3-clip-01-901f597c-v8.mp4",
+    "subtitleFile": "ph/ph-ch3-clip-01-901f597c-v8.vtt",
+    "startSec": 0,
+    "endSec": 184.12
    }
   },
   {
    "lessonId": "ch03-l2",
    "topic": "晶体与非晶体、熔点",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch03-l2.clip",
+    "version": 8,
+    "file": "ph/ph-ch3-clip-01-901f597c-v8.mp4",
+    "subtitleFile": "ph/ph-ch3-clip-01-901f597c-v8.vtt",
+    "startSec": 184.12,
+    "endSec": 317.27
    }
   },
   {
    "lessonId": "ch03-l3",
    "topic": "沸腾与液化",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch03-l3.clip",
+    "version": 8,
+    "file": "ph/ph-ch3-clip-01-901f597c-v8.mp4",
+    "subtitleFile": "ph/ph-ch3-clip-01-901f597c-v8.vtt",
+    "startSec": 317.27,
+    "endSec": 516.77
    }
   },
   {
    "lessonId": "ch03-l4",
    "topic": "升华凝华与三态循环",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch03-l4.clip",
+    "version": 8,
+    "file": "ph/ph-ch3-clip-01-901f597c-v8.mp4",
+    "subtitleFile": "ph/ph-ch3-clip-01-901f597c-v8.vtt",
+    "startSec": 516.77,
+    "endSec": 640.5
    }
   },
   {
    "lessonId": "ch04-l1",
    "topic": "光的直线传播",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch04-l1.clip",
+    "version": 3,
+    "file": "ph/ph-ch4-clip-01-415bbea7-v3.mp4",
+    "subtitleFile": "ph/ph-ch4-clip-01-415bbea7-v3.vtt",
+    "startSec": 0,
+    "endSec": 129.75
    }
   },
   {
    "lessonId": "ch04-l2",
    "topic": "光的反射定律",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch04-l2.clip",
+    "version": 3,
+    "file": "ph/ph-ch4-clip-01-415bbea7-v3.mp4",
+    "subtitleFile": "ph/ph-ch4-clip-01-415bbea7-v3.vtt",
+    "startSec": 129.75,
+    "endSec": 242.73
    }
   },
   {
    "lessonId": "ch04-l3",
    "topic": "平面镜成像",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch04-l3.clip",
+    "version": 3,
+    "file": "ph/ph-ch4-clip-01-415bbea7-v3.mp4",
+    "subtitleFile": "ph/ph-ch4-clip-01-415bbea7-v3.vtt",
+    "startSec": 242.73,
+    "endSec": 320.19
    }
   },
   {
    "lessonId": "ch04-l4",
    "topic": "光的折射",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch04-l4.clip",
+    "version": 3,
+    "file": "ph/ph-ch4-clip-01-415bbea7-v3.mp4",
+    "subtitleFile": "ph/ph-ch4-clip-01-415bbea7-v3.vtt",
+    "startSec": 320.19,
+    "endSec": 387.48
    }
   },
   {
    "lessonId": "ch04-l5",
    "topic": "色散与三原色",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch04-l5.clip",
+    "version": 3,
+    "file": "ph/ph-ch4-clip-01-415bbea7-v3.mp4",
+    "subtitleFile": "ph/ph-ch4-clip-01-415bbea7-v3.vtt",
+    "startSec": 387.48,
+    "endSec": 486.1
    }
   },
   {
    "lessonId": "ch05-l1",
    "topic": "凸透镜与凹透镜",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch05-l1.clip",
+    "version": 4,
+    "file": "ph/ph-ch5-clip-01-ca7a9587-v4.mp4",
+    "subtitleFile": "ph/ph-ch5-clip-01-ca7a9587-v4.vtt",
+    "startSec": 0,
+    "endSec": 141.66
    }
   },
   {
    "lessonId": "ch05-l2",
    "topic": "照相机、投影仪、放大镜",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch05-l2.clip",
+    "version": 4,
+    "file": "ph/ph-ch5-clip-01-ca7a9587-v4.mp4",
+    "subtitleFile": "ph/ph-ch5-clip-01-ca7a9587-v4.vtt",
+    "startSec": 141.66,
+    "endSec": 224.4
    }
   },
   {
    "lessonId": "ch05-l3",
    "topic": "物距与成像规律",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch05-l3.clip",
+    "version": 4,
+    "file": "ph/ph-ch5-clip-01-ca7a9587-v4.mp4",
+    "subtitleFile": "ph/ph-ch5-clip-01-ca7a9587-v4.vtt",
+    "startSec": 224.4,
+    "endSec": 335.77
    }
   },
   {
    "lessonId": "ch05-l4",
    "topic": "近视与远视矫正",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch05-l4.clip",
+    "version": 4,
+    "file": "ph/ph-ch5-clip-01-ca7a9587-v4.mp4",
+    "subtitleFile": "ph/ph-ch5-clip-01-ca7a9587-v4.vtt",
+    "startSec": 335.77,
+    "endSec": 466.26
    }
   },
   {
    "lessonId": "ch06-l1",
    "topic": "质量与天平使用",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch06-l1.clip",
+    "version": 5,
+    "file": "ph/ph-ch6-clip-01-140f410b-v5.mp4",
+    "subtitleFile": "ph/ph-ch6-clip-01-140f410b-v5.vtt",
+    "startSec": 0,
+    "endSec": 185.76
    }
   },
   {
    "lessonId": "ch06-l2",
    "topic": "密度概念与公式",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch06-l2.clip",
+    "version": 5,
+    "file": "ph/ph-ch6-clip-01-140f410b-v5.mp4",
+    "subtitleFile": "ph/ph-ch6-clip-01-140f410b-v5.vtt",
+    "startSec": 185.76,
+    "endSec": 311.66
    }
   },
   {
    "lessonId": "ch06-l3",
    "topic": "测量液体与固体密度",
    "explain": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch06-l3.clip",
+    "version": 5,
+    "file": "ph/ph-ch6-clip-01-140f410b-v5.mp4",
+    "subtitleFile": "ph/ph-ch6-clip-01-140f410b-v5.vtt",
+    "startSec": 311.66,
+    "endSec": 473.5
+   }
+  }
+ ],
+ "unitFilms": [
+  {
+   "unit": 0,
+   "title": "绪言：开启科学探索之旅",
+   "kind": "绪言",
+   "film": {
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch00.unit.clip01",
+    "version": 7,
+    "file": "ph/ph-ch0-clip-01-8c5c5336-v7.mp4",
+    "subtitleFile": "ph/ph-ch0-clip-01-8c5c5336-v7.vtt"
+   }
+  },
+  {
+   "unit": 2,
+   "title": "跨学科实践：制作隔音房间模型",
+   "kind": "跨学科实践",
+   "film": {
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch02.unit.clip02",
+    "version": 4,
+    "file": "ph/ph-ch2-clip-02-cd723e00-v4.mp4",
+    "subtitleFile": "ph/ph-ch2-clip-02-cd723e00-v4.vtt"
+   }
+  },
+  {
+   "unit": 3,
+   "title": "跨学科实践：探索厨房中的物态变化",
+   "kind": "跨学科实践",
+   "film": {
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch03.unit.clip02",
+    "version": 4,
+    "file": "ph/ph-ch3-clip-02-31b769ee-v4.mp4",
+    "subtitleFile": "ph/ph-ch3-clip-02-31b769ee-v4.vtt"
    }
   }
  ]

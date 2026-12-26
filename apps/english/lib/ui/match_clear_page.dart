@@ -21,11 +21,15 @@ class MatchClearPage extends StatefulWidget {
     required this.assetPath,
     this.seed = 0,
     this.onResult,
+    this.onFinished,
     this.lesson,
   });
 
   /// 作为课内练步骤打开时，结算页出现后回传（首次答对数，总数）。
   final void Function(int firstTryCorrect, int total)? onResult;
+
+  /// 练一练（EN-T-494）里嵌套玩：结束时把成绩交给外层，不再显示本局结算页。
+  final void Function(GameOutcome outcome)? onFinished;
 
   /// 课号（从 1 起）：只出本课和已学过各课的内容；空则取整个单元。
   final int? lesson;
@@ -165,6 +169,7 @@ class _MatchClearPageState extends State<MatchClearPage> {
         if (_finished) {
           return EnglishSettlement(
             onResult: widget.onResult,
+            onEmbeddedFinish: widget.onFinished,
             key: const ValueKey('match-clear-result'),
             firstTryCorrect: _firstTry,
             total: _totalPairs,
@@ -185,7 +190,7 @@ class _MatchClearPageState extends State<MatchClearPage> {
           subject: 'english',
           title: '消除配对',
           phase: 1,
-          step: _doneBefore + r.clearedPairs,
+          step: (_doneBefore + r.clearedPairs + 1).clamp(1, _totalPairs),
           total: _totalPairs,
           onClose: close,
           report: englishReportButton(gameId: 'match_clear'),

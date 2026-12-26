@@ -167,6 +167,7 @@ class _LearnPageState extends State<LearnPage> {
             key: ValueKey('learn-cards-$_i'),
             cards: widget.lesson.cardsFor(s),
             onSpeak: widget.onSpeak,
+            hint: s.hint,
           ),
         ] else if (s.chars.isNotEmpty) ...[
           const SizedBox(height: 16),
@@ -182,7 +183,7 @@ class _LearnPageState extends State<LearnPage> {
             ],
           ),
         ],
-        if (s.hint != null) ...[
+        if (s.hint != null && widget.lesson.cardsFor(s).isEmpty) ...[
           const SizedBox(height: 12),
           Text(
             s.hint!,

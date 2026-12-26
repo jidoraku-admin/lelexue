@@ -4,14 +4,16 @@
   "edition": "pep",
   "volume": "g3a",
   "task": "MA-113",
-  "source": "成片存在对象存储（决定 0086），仓库只登记清单。截至 2026-12-25，仓库内 explain_manifest 的 clips 与 catalog 的 storyFilm 均无成片，且未收到「私有库接入」线程的定稿成片清单，因此全部登记为待片，不得写成已有。收到成片后只改本文件（status、version、file、subtitle），不改代码。",
+  "source": "成片存在对象存储（决定 0086），仓库只登记清单。收到成片后只改本文件（status、version、file、subtitle），不改代码。2026-12-26 接入定稿成片（定稿总表 2026-12-26）：讲解片按单元一部，挂到该单元各课，startSec/endSec 为本课对应的那几段（决定 0095，按分段数据算出）；不属于某一课的整部片登记在 unitFilms。文件放在 films/<学科缩写>/，文件名带哈希与版本，旁边是同名 WebVTT 字幕（与画面字幕逐句一致，播放器默认不显示）。",
   "rules": {
     "status": [
       "已定稿",
       "待片"
     ],
     "finalRequires": "status 为已定稿时：version 为正整数，file 以 -v<version>.mp4 或 -<8位哈希>.mp4 结尾，subtitle 以 .vtt 或 .srt 结尾且非空",
-    "pendingRequires": "status 为待片时：version、file、subtitle 为 null，学习页退回文字讲解兜底"
+    "pendingRequires": "status 为待片时：version、file、subtitle 为 null，学习页退回文字讲解兜底",
+    "range": "可选 startSec/endSec（秒）：只写在已定稿条目上，0 ≤ startSec < endSec；进课只放这一段，另有「看整部」（决定 0095）",
+    "unitFilms": "units[].unitFilms：不属于某一课的整部片（title、kind、film），film 规则同课条目（决定 0095）"
   },
   "units": [
     {
@@ -19,10 +21,10 @@
       "title": "观察物体",
       "storyFilm": {
         "workId": "math.g3.v1.u01.story",
-        "status": "待片",
-        "version": null,
-        "file": null,
-        "subtitle": null
+        "status": "已定稿",
+        "version": 3,
+        "file": "ma/ma-u1-story-01-0508d1f7-v3.mp4",
+        "subtitle": "ma/ma-u1-story-01-0508d1f7-v3.vtt"
       },
       "lessons": [
         {
@@ -31,10 +33,12 @@
           "title": "观察简单的立体图形",
           "explainFilm": {
             "workId": "math.g3.v1.u01.l01.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 4,
+            "file": "ma/ma-u1-clip-01-f7677482-v4.mp4",
+            "subtitle": "ma/ma-u1-clip-01-f7677482-v4.vtt",
+            "startSec": 0,
+            "endSec": 104.45
           }
         },
         {
@@ -43,10 +47,12 @@
           "title": "根据看到的面猜物体",
           "explainFilm": {
             "workId": "math.g3.v1.u01.l02.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 4,
+            "file": "ma/ma-u1-clip-01-f7677482-v4.mp4",
+            "subtitle": "ma/ma-u1-clip-01-f7677482-v4.vtt",
+            "startSec": 104.45,
+            "endSec": 137.81
           }
         },
         {
@@ -55,10 +61,12 @@
           "title": "长方体纸盒的展开",
           "explainFilm": {
             "workId": "math.g3.v1.u01.l03.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 4,
+            "file": "ma/ma-u1-clip-01-f7677482-v4.mp4",
+            "subtitle": "ma/ma-u1-clip-01-f7677482-v4.vtt",
+            "startSec": 137.81,
+            "endSec": 272.6
           }
         }
       ]
@@ -68,10 +76,10 @@
       "title": "混合运算",
       "storyFilm": {
         "workId": "math.g3.v1.u02.story",
-        "status": "待片",
-        "version": null,
-        "file": null,
-        "subtitle": null
+        "status": "已定稿",
+        "version": 3,
+        "file": "ma/ma-u2-story-01-c46d9f09-v3.mp4",
+        "subtitle": "ma/ma-u2-story-01-c46d9f09-v3.vtt"
       },
       "lessons": [
         {
@@ -80,10 +88,12 @@
           "title": "只有加减或只有乘除",
           "explainFilm": {
             "workId": "math.g3.v1.u02.l01.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 6,
+            "file": "ma/ma-u2-clip-01-09aa33b3-v6.mp4",
+            "subtitle": "ma/ma-u2-clip-01-09aa33b3-v6.vtt",
+            "startSec": 0,
+            "endSec": 90.38
           }
         },
         {
@@ -92,10 +102,12 @@
           "title": "既有乘除又有加减",
           "explainFilm": {
             "workId": "math.g3.v1.u02.l02.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 6,
+            "file": "ma/ma-u2-clip-01-09aa33b3-v6.mp4",
+            "subtitle": "ma/ma-u2-clip-01-09aa33b3-v6.vtt",
+            "startSec": 90.38,
+            "endSec": 136.02
           }
         },
         {
@@ -104,10 +116,12 @@
           "title": "含小括号的混合运算",
           "explainFilm": {
             "workId": "math.g3.v1.u02.l03.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 6,
+            "file": "ma/ma-u2-clip-01-09aa33b3-v6.mp4",
+            "subtitle": "ma/ma-u2-clip-01-09aa33b3-v6.vtt",
+            "startSec": 136.02,
+            "endSec": 182.36
           }
         },
         {
@@ -116,10 +130,12 @@
           "title": "解决问题（两步计算）",
           "explainFilm": {
             "workId": "math.g3.v1.u02.l04.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 6,
+            "file": "ma/ma-u2-clip-01-09aa33b3-v6.mp4",
+            "subtitle": "ma/ma-u2-clip-01-09aa33b3-v6.vtt",
+            "startSec": 182.36,
+            "endSec": 259.73
           }
         },
         {
@@ -128,10 +144,12 @@
           "title": "解决问题（连续计算）",
           "explainFilm": {
             "workId": "math.g3.v1.u02.l05.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 6,
+            "file": "ma/ma-u2-clip-01-09aa33b3-v6.mp4",
+            "subtitle": "ma/ma-u2-clip-01-09aa33b3-v6.vtt",
+            "startSec": 259.73,
+            "endSec": 304.59
           }
         },
         {
@@ -140,10 +158,12 @@
           "title": "解决问题（两种思路）",
           "explainFilm": {
             "workId": "math.g3.v1.u02.l06.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 6,
+            "file": "ma/ma-u2-clip-01-09aa33b3-v6.mp4",
+            "subtitle": "ma/ma-u2-clip-01-09aa33b3-v6.vtt",
+            "startSec": 304.59,
+            "endSec": 352.12
           }
         },
         {
@@ -152,10 +172,12 @@
           "title": "整理和复习",
           "explainFilm": {
             "workId": "math.g3.v1.u02.l07.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 6,
+            "file": "ma/ma-u2-clip-01-09aa33b3-v6.mp4",
+            "subtitle": "ma/ma-u2-clip-01-09aa33b3-v6.vtt",
+            "startSec": 352.12,
+            "endSec": 392.71
           }
         }
       ]
@@ -165,10 +187,10 @@
       "title": "毫米、分米和千米",
       "storyFilm": {
         "workId": "math.g3.v1.u03.story",
-        "status": "待片",
-        "version": null,
-        "file": null,
-        "subtitle": null
+        "status": "已定稿",
+        "version": 3,
+        "file": "ma/ma-u3-story-01-4425b1f2-v3.mp4",
+        "subtitle": "ma/ma-u3-story-01-4425b1f2-v3.vtt"
       },
       "lessons": [
         {
@@ -177,10 +199,12 @@
           "title": "毫米的认识",
           "explainFilm": {
             "workId": "math.g3.v1.u03.l01.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 6,
+            "file": "ma/ma-u3-clip-01-7ad87ca6-v6.mp4",
+            "subtitle": "ma/ma-u3-clip-01-7ad87ca6-v6.vtt",
+            "startSec": 0,
+            "endSec": 77.1
           }
         },
         {
@@ -189,10 +213,12 @@
           "title": "分米的认识与单位换算",
           "explainFilm": {
             "workId": "math.g3.v1.u03.l02.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 6,
+            "file": "ma/ma-u3-clip-01-7ad87ca6-v6.mp4",
+            "subtitle": "ma/ma-u3-clip-01-7ad87ca6-v6.vtt",
+            "startSec": 77.1,
+            "endSec": 135.59
           }
         },
         {
@@ -201,10 +227,12 @@
           "title": "千米的认识与单位换算",
           "explainFilm": {
             "workId": "math.g3.v1.u03.l03.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 6,
+            "file": "ma/ma-u3-clip-01-7ad87ca6-v6.mp4",
+            "subtitle": "ma/ma-u3-clip-01-7ad87ca6-v6.vtt",
+            "startSec": 135.59,
+            "endSec": 160.54
           }
         },
         {
@@ -213,10 +241,12 @@
           "title": "问题解决（估测距离）",
           "explainFilm": {
             "workId": "math.g3.v1.u03.l04.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 6,
+            "file": "ma/ma-u3-clip-01-7ad87ca6-v6.mp4",
+            "subtitle": "ma/ma-u3-clip-01-7ad87ca6-v6.vtt",
+            "startSec": 160.54,
+            "endSec": 243.81
           }
         },
         {
@@ -225,10 +255,12 @@
           "title": "质量单位（克、千克、吨）",
           "explainFilm": {
             "workId": "math.g3.v1.u03.l05.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 6,
+            "file": "ma/ma-u3-clip-01-7ad87ca6-v6.mp4",
+            "subtitle": "ma/ma-u3-clip-01-7ad87ca6-v6.vtt",
+            "startSec": 286.82,
+            "endSec": 378.7
           }
         },
         {
@@ -237,10 +269,12 @@
           "title": "综合与实践 曹冲称象的故事",
           "explainFilm": {
             "workId": "math.g3.v1.u03.l06.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 6,
+            "file": "ma/ma-u3-clip-01-7ad87ca6-v6.mp4",
+            "subtitle": "ma/ma-u3-clip-01-7ad87ca6-v6.vtt",
+            "startSec": 243.81,
+            "endSec": 286.82
           }
         }
       ]
@@ -262,10 +296,12 @@
           "title": "口算乘法",
           "explainFilm": {
             "workId": "math.g3.v1.u04.l01.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 2,
+            "file": "ma/ma-u4-clip-01-0354ab91-v2.mp4",
+            "subtitle": "ma/ma-u4-clip-01-0354ab91-v2.vtt",
+            "startSec": 0,
+            "endSec": 53.48
           }
         },
         {
@@ -274,10 +310,12 @@
           "title": "笔算乘法（不进位）",
           "explainFilm": {
             "workId": "math.g3.v1.u04.l02.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 2,
+            "file": "ma/ma-u4-clip-01-0354ab91-v2.mp4",
+            "subtitle": "ma/ma-u4-clip-01-0354ab91-v2.vtt",
+            "startSec": 53.48,
+            "endSec": 121.12
           }
         },
         {
@@ -286,10 +324,12 @@
           "title": "笔算乘法（进位）",
           "explainFilm": {
             "workId": "math.g3.v1.u04.l03.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 2,
+            "file": "ma/ma-u4-clip-01-0354ab91-v2.mp4",
+            "subtitle": "ma/ma-u4-clip-01-0354ab91-v2.vtt",
+            "startSec": 121.12,
+            "endSec": 148.33
           }
         },
         {
@@ -298,10 +338,12 @@
           "title": "笔算乘法（连续进位）",
           "explainFilm": {
             "workId": "math.g3.v1.u04.l04.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 2,
+            "file": "ma/ma-u4-clip-01-0354ab91-v2.mp4",
+            "subtitle": "ma/ma-u4-clip-01-0354ab91-v2.vtt",
+            "startSec": 148.33,
+            "endSec": 221.89
           }
         },
         {
@@ -310,10 +352,12 @@
           "title": "笔算乘法（0 的乘法）",
           "explainFilm": {
             "workId": "math.g3.v1.u04.l05.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 2,
+            "file": "ma/ma-u4-clip-01-0354ab91-v2.mp4",
+            "subtitle": "ma/ma-u4-clip-01-0354ab91-v2.vtt",
+            "startSec": 221.89,
+            "endSec": 304.62
           }
         },
         {
@@ -322,10 +366,12 @@
           "title": "乘法估算",
           "explainFilm": {
             "workId": "math.g3.v1.u04.l06.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 2,
+            "file": "ma/ma-u4-clip-01-0354ab91-v2.mp4",
+            "subtitle": "ma/ma-u4-clip-01-0354ab91-v2.vtt",
+            "startSec": 304.62,
+            "endSec": 365.71
           }
         },
         {
@@ -334,10 +380,12 @@
           "title": "整理和复习",
           "explainFilm": {
             "workId": "math.g3.v1.u04.l07.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 2,
+            "file": "ma/ma-u4-clip-01-0354ab91-v2.mp4",
+            "subtitle": "ma/ma-u4-clip-01-0354ab91-v2.vtt",
+            "startSec": 365.71,
+            "endSec": 406.3
           }
         },
         {
@@ -346,10 +394,10 @@
           "title": "综合与实践 数字编码",
           "explainFilm": {
             "workId": "math.g3.v1.u04.l08.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 4,
+            "file": "ma/ma-u4-clip-02-8783dca4-v4.mp4",
+            "subtitle": "ma/ma-u4-clip-02-8783dca4-v4.vtt"
           }
         }
       ]
@@ -371,10 +419,12 @@
           "title": "线段、射线、直线",
           "explainFilm": {
             "workId": "math.g3.v1.u05.l01.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u5-clip-01-d8cf63ce-v3.mp4",
+            "subtitle": "ma/ma-u5-clip-01-d8cf63ce-v3.vtt",
+            "startSec": 0,
+            "endSec": 114.24
           }
         },
         {
@@ -383,10 +433,12 @@
           "title": "用圆规比较线段长短",
           "explainFilm": {
             "workId": "math.g3.v1.u05.l02.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u5-clip-01-d8cf63ce-v3.mp4",
+            "subtitle": "ma/ma-u5-clip-01-d8cf63ce-v3.vtt",
+            "startSec": 114.24,
+            "endSec": 161.79
           }
         },
         {
@@ -395,10 +447,12 @@
           "title": "角的认识",
           "explainFilm": {
             "workId": "math.g3.v1.u05.l03.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u5-clip-01-d8cf63ce-v3.mp4",
+            "subtitle": "ma/ma-u5-clip-01-d8cf63ce-v3.vtt",
+            "startSec": 161.79,
+            "endSec": 212.46
           }
         },
         {
@@ -407,10 +461,12 @@
           "title": "直角、锐角、钝角",
           "explainFilm": {
             "workId": "math.g3.v1.u05.l04.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u5-clip-01-d8cf63ce-v3.mp4",
+            "subtitle": "ma/ma-u5-clip-01-d8cf63ce-v3.vtt",
+            "startSec": 212.46,
+            "endSec": 251.81
           }
         },
         {
@@ -419,10 +475,12 @@
           "title": "整理和复习",
           "explainFilm": {
             "workId": "math.g3.v1.u05.l05.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u5-clip-01-d8cf63ce-v3.mp4",
+            "subtitle": "ma/ma-u5-clip-01-d8cf63ce-v3.vtt",
+            "startSec": 251.81,
+            "endSec": 284.5
           }
         }
       ]
@@ -444,10 +502,12 @@
           "title": "认识几分之一",
           "explainFilm": {
             "workId": "math.g3.v1.u06.l01.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u6-clip-01-85b13a92-v3.mp4",
+            "subtitle": "ma/ma-u6-clip-01-85b13a92-v3.vtt",
+            "startSec": 0,
+            "endSec": 112.98
           }
         },
         {
@@ -456,10 +516,12 @@
           "title": "认识几分之几",
           "explainFilm": {
             "workId": "math.g3.v1.u06.l02.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u6-clip-01-85b13a92-v3.mp4",
+            "subtitle": "ma/ma-u6-clip-01-85b13a92-v3.vtt",
+            "startSec": 112.98,
+            "endSec": 168.1
           }
         },
         {
@@ -468,10 +530,12 @@
           "title": "简单的分数大小比较",
           "explainFilm": {
             "workId": "math.g3.v1.u06.l03.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u6-clip-01-85b13a92-v3.mp4",
+            "subtitle": "ma/ma-u6-clip-01-85b13a92-v3.vtt",
+            "startSec": 168.1,
+            "endSec": 216.25
           }
         },
         {
@@ -480,10 +544,12 @@
           "title": "同分母分数的加减法",
           "explainFilm": {
             "workId": "math.g3.v1.u06.l04.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u6-clip-01-85b13a92-v3.mp4",
+            "subtitle": "ma/ma-u6-clip-01-85b13a92-v3.vtt",
+            "startSec": 216.25,
+            "endSec": 245.14
           }
         },
         {
@@ -492,10 +558,12 @@
           "title": "问题解决",
           "explainFilm": {
             "workId": "math.g3.v1.u06.l05.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u6-clip-01-85b13a92-v3.mp4",
+            "subtitle": "ma/ma-u6-clip-01-85b13a92-v3.vtt",
+            "startSec": 245.14,
+            "endSec": 285.31
           }
         },
         {
@@ -504,10 +572,12 @@
           "title": "进一步认识分数",
           "explainFilm": {
             "workId": "math.g3.v1.u06.l06.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u6-clip-01-85b13a92-v3.mp4",
+            "subtitle": "ma/ma-u6-clip-01-85b13a92-v3.vtt",
+            "startSec": 285.31,
+            "endSec": 383.8
           }
         }
       ]
@@ -529,10 +599,12 @@
           "title": "数与运算",
           "explainFilm": {
             "workId": "math.g3.v1.u07.l01.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u7-clip-01-50aaaf02-v3.mp4",
+            "subtitle": "ma/ma-u7-clip-01-50aaaf02-v3.vtt",
+            "startSec": 0,
+            "endSec": 119.95
           }
         },
         {
@@ -541,10 +613,12 @@
           "title": "分数",
           "explainFilm": {
             "workId": "math.g3.v1.u07.l02.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u7-clip-01-50aaaf02-v3.mp4",
+            "subtitle": "ma/ma-u7-clip-01-50aaaf02-v3.vtt",
+            "startSec": 119.95,
+            "endSec": 227.39
           }
         },
         {
@@ -553,10 +627,12 @@
           "title": "量与计量",
           "explainFilm": {
             "workId": "math.g3.v1.u07.l03.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u7-clip-01-50aaaf02-v3.mp4",
+            "subtitle": "ma/ma-u7-clip-01-50aaaf02-v3.vtt",
+            "startSec": 227.39,
+            "endSec": 258.3
           }
         },
         {
@@ -565,10 +641,12 @@
           "title": "图形与几何",
           "explainFilm": {
             "workId": "math.g3.v1.u07.l04.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u7-clip-01-50aaaf02-v3.mp4",
+            "subtitle": "ma/ma-u7-clip-01-50aaaf02-v3.vtt",
+            "startSec": 258.3,
+            "endSec": 410.13
           }
         },
         {
@@ -577,10 +655,23 @@
           "title": "数学广角（搭配、比赛场次）",
           "explainFilm": {
             "workId": "math.g3.v1.u07.l05.c1",
-            "status": "待片",
-            "version": null,
-            "file": null,
-            "subtitle": null
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u7-clip-02-073e8cc3-v3.mp4",
+            "subtitle": "ma/ma-u7-clip-02-073e8cc3-v3.vtt"
+          }
+        }
+      ],
+      "unitFilms": [
+        {
+          "title": "比赛场次（数学广角）",
+          "kind": "整部",
+          "film": {
+            "workId": "math.g3.v1.u07.unit.clip03",
+            "status": "已定稿",
+            "version": 3,
+            "file": "ma/ma-u7-clip-03-fe10f1be-v3.mp4",
+            "subtitle": "ma/ma-u7-clip-03-fe10f1be-v3.vtt"
           }
         }
       ]

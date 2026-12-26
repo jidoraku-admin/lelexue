@@ -62,7 +62,76 @@
       "learnFile": "assets/pep/g3a/learn/unit01.json",
       "intro": "island1",
       "finishText": "这一单元你学会了从不同位置观察，下一站再见！",
-      "viewpointConcepts": true
+      "viewpointConcepts": true,
+      "storyFilm": {
+        "id": "math.g3.v1.u01.story",
+        "title": "影子城堡的入口",
+        "url": "ma/ma-u1-story-01-0508d1f7-v3.mp4",
+        "durationSec": 61,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 5292,
+            "text": "从不同方向看物体"
+          },
+          {
+            "startMs": 5292,
+            "endMs": 9292,
+            "text": "门的形状要求"
+          },
+          {
+            "startMs": 9292,
+            "endMs": 14333,
+            "text": "正方体的特征"
+          },
+          {
+            "startMs": 14333,
+            "endMs": 19375,
+            "text": "平放长方体的形状"
+          },
+          {
+            "startMs": 19375,
+            "endMs": 23792,
+            "text": "圆柱的形状"
+          },
+          {
+            "startMs": 23792,
+            "endMs": 28792,
+            "text": "观察位置影响形状"
+          },
+          {
+            "startMs": 28792,
+            "endMs": 33792,
+            "text": "从前面看圆柱"
+          },
+          {
+            "startMs": 33792,
+            "endMs": 39958,
+            "text": "正方形的面：正方体或长方体"
+          },
+          {
+            "startMs": 39958,
+            "endMs": 45792,
+            "text": "长方体有六个面"
+          },
+          {
+            "startMs": 45792,
+            "endMs": 50792,
+            "text": "相对面相同"
+          },
+          {
+            "startMs": 50792,
+            "endMs": 54792,
+            "text": "门开了！"
+          },
+          {
+            "startMs": 54792,
+            "endMs": 59333,
+            "text": "认清物体的方法"
+          }
+        ],
+        "version": 3
+      }
     },
     {
       "no": 2,
@@ -159,7 +228,76 @@
         "expr": "assets/pep/g3a/data/math-g3-unit02-expr-items.json",
         "sumPick": "assets/pep/g3a/data/math-g3-unit02-sum-pick-items.json"
       },
-      "learnFile": "assets/pep/g3a/learn/unit02.json"
+      "learnFile": "assets/pep/g3a/learn/unit02.json",
+      "storyFilm": {
+        "id": "math.g3.v1.u02.story",
+        "title": "算对船票上的题",
+        "url": "ma/ma-u2-story-01-c46d9f09-v3.mp4",
+        "durationSec": 112,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 8250,
+            "text": "学习混合运算的顺序"
+          },
+          {
+            "startMs": 8250,
+            "endMs": 16333,
+            "text": "船票上的三道题"
+          },
+          {
+            "startMs": 16333,
+            "endMs": 26167,
+            "text": "现在船上有多少位乘客？"
+          },
+          {
+            "startMs": 26167,
+            "endMs": 35708,
+            "text": "只有加减，从左往右算"
+          },
+          {
+            "startMs": 35708,
+            "endMs": 42417,
+            "text": "只有乘除，也从左往右算"
+          },
+          {
+            "startMs": 42417,
+            "endMs": 51625,
+            "text": "一共有多少盒酸奶？"
+          },
+          {
+            "startMs": 51625,
+            "endMs": 60875,
+            "text": "先算乘法，再算加法"
+          },
+          {
+            "startMs": 60875,
+            "endMs": 73792,
+            "text": "先乘除，后加减"
+          },
+          {
+            "startMs": 73792,
+            "endMs": 84208,
+            "text": "能装几盒桃子？"
+          },
+          {
+            "startMs": 84208,
+            "endMs": 92625,
+            "text": "画线段图"
+          },
+          {
+            "startMs": 92625,
+            "endMs": 102625,
+            "text": "有括号，先算括号里的"
+          },
+          {
+            "startMs": 102625,
+            "endMs": 109958,
+            "text": "先括号，再乘除，后加减"
+          }
+        ],
+        "version": 3
+      }
     },
     {
       "no": 3,
@@ -251,7 +389,76 @@
         "measure": "assets/pep/g3a/data/math-g3-unit03-measure-items.json",
         "sumPick": "assets/pep/g3a/data/math-g3-unit03-sum-pick-items.json"
       },
-      "learnFile": "assets/pep/g3a/learn/unit03.json"
+      "learnFile": "assets/pep/g3a/learn/unit03.json",
+      "storyFilm": {
+        "id": "math.g3.v1.u03.story",
+        "title": "给大家伙找座位",
+        "url": "ma/ma-u3-story-01-4425b1f2-v3.mp4",
+        "durationSec": 67,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 6958,
+            "text": "学习单位和称象方法"
+          },
+          {
+            "startMs": 6958,
+            "endMs": 12000,
+            "text": "如何安排座位"
+          },
+          {
+            "startMs": 12000,
+            "endMs": 17042,
+            "text": "小蚂蚁想坐最前面"
+          },
+          {
+            "startMs": 17042,
+            "endMs": 23125,
+            "text": "小狗想坐中间"
+          },
+          {
+            "startMs": 23125,
+            "endMs": 28167,
+            "text": "大象想坐最后面"
+          },
+          {
+            "startMs": 28167,
+            "endMs": 33208,
+            "text": "小蚂蚁长约3毫米"
+          },
+          {
+            "startMs": 33208,
+            "endMs": 38250,
+            "text": "小狗高约3分米"
+          },
+          {
+            "startMs": 38250,
+            "endMs": 43292,
+            "text": "大象高约3米"
+          },
+          {
+            "startMs": 43292,
+            "endMs": 48333,
+            "text": "克、千克和吨"
+          },
+          {
+            "startMs": 48333,
+            "endMs": 53375,
+            "text": "单位换算"
+          },
+          {
+            "startMs": 53375,
+            "endMs": 59583,
+            "text": "曹冲称象方法"
+          },
+          {
+            "startMs": 59583,
+            "endMs": 64583,
+            "text": "学会单位和称象方法"
+          }
+        ],
+        "version": 3
+      }
     },
     {
       "no": 4,
