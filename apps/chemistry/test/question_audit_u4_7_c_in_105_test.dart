@@ -134,6 +134,14 @@ void main() {
     expect(all, contains('携带方便、操作简单、安全可靠、成本较低'));
   });
 
+  test('第七批 O13：含杂质计算超纲，删 ps-u05-k007，fw-u05-k007 不再要求纯净物', () {
+    final levels = (_read('chemistry_pour_sort.json') as Map)['levels'] as List;
+    expect(levels.any((e) => e['id'] == 'ps-u05-k007'), isFalse);
+    expect(levels.any((e) => e['id'] == 'ps-u05-k007-b'), isTrue);
+    expect(jsonEncode(_read('chemistry_fragment_words.json')),
+        isNot(contains('"纯","净","物"')));
+  });
+
   test('第六批 T9b/O8/O9/T15b：能量变化只分放热/吸热，无电池；石油无「工业的血液」', () {
     final levels =
         (_read('chemistry_pour_sort.json') as Map)['levels'] as List? ??
@@ -147,5 +155,22 @@ void main() {
     expect(levels, isA<List>());
     expect(File('$_dir/chemistry_fragment_words.json').readAsStringSync(),
         isNot(contains('工业的血液')));
+  });
+
+  test('第八批 O1：lq-u04-a2-02 解析不写教材没有的体积比', () {
+    final list = (_read('chemistry_lesson_questions.json') as Map)['questions']
+        as List;
+    final q = list.firstWhere((e) => e['id'] == 'lq-u04-a2-02') as Map;
+    expect(q['explanation'], isNot(contains('体积比')));
+  });
+
+  test('终批 T10b：ps-u06-k003 常温稳定瓶里没有重复物品', () {
+    final data = _read('chemistry_pour_sort.json') as Map;
+    final all = (data['levels'] ?? data['items'] ?? data['sorts']) as List;
+    final k = all.firstWhere((e) => e['id'] == 'ps-u06-k003') as Map;
+    final labels =
+        (k['items'] as List).map((e) => e['label'] as String).toList();
+    expect(labels.toSet().length, labels.length);
+    expect(labels.where((l) => l.contains('字画')).length, 1);
   });
 }

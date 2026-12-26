@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/caption_store.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/dialogue_play_adapter.dart';
@@ -68,6 +69,17 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
   String? _notice;
   bool _finished = false;
 
+  /// 本步台词已听的遍数；字幕由共通 AudioCaption 控制（听满两遍才可看字，S-76-a、EN-T-467）。
+  int _listens = 0;
+  int _stepNo = 0;
+
+  void _hear() {
+    final r = _round;
+    if (r == null) return;
+    setState(() => _listens++);
+    _speech.speak(r.step.audioId);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -91,9 +103,11 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
     _last = null;
     _notice = null;
     _finished = false;
+    _listens = 0;
+    _stepNo++;
     if (_round != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _round != null) _speech.speak(_round!.step.audioId);
+        if (mounted && _round != null) _hear();
       });
     }
   }
@@ -122,9 +136,11 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
         r.next();
         _last = null;
         _notice = null;
+        _listens = 0;
+        _stepNo++;
       }
     });
-    if (!_finished) _speech.speak(r.step.audioId);
+    if (!_finished) _hear();
   }
 
   @override
@@ -182,12 +198,21 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
                 style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 16),
               ),
               const SizedBox(height: 8),
-              Text(
-                '${step.speaker}：${step.line}',
-                key: const ValueKey('dialogue-play-line'),
-                textAlign: TextAlign.center,
-                style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 22),
-              ),
+              if (r.stepDone)
+                Text(
+                  '${step.speaker}：${step.line}',
+                  key: const ValueKey('dialogue-play-line'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 22),
+                )
+              else
+                AudioCaption(
+                  key: const ValueKey('dialogue-play-audio-caption'),
+                  text: '${step.speaker}：${step.line}',
+                  playedCount: _listens,
+                  settings: englishCaptions,
+                  resetKey: '$_stepNo',
+                ),
               if (dialogueHintSwatch(step.hintColor) != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
@@ -204,9 +229,14 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
                     ),
                   ),
                 ),
+              if (step.hintEyes > 0)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Center(child: _BearFace(eyes: step.hintEyes)),
+                ),
               TextButton.icon(
                 key: const ValueKey('dialogue-play-listen'),
-                onPressed: () => _speech.speak(step.audioId),
+                onPressed: _hear,
                 icon: const Icon(Icons.volume_up),
                 label: const Text('再听一遍'),
               ),
@@ -273,3 +303,43 @@ Color? dialogueHintSwatch(String name) => switch (name) {
   'white' => const Color(0xFFFFFFFF),
   _ => null,
 };
+
+
+/// 数眼睛的图：一张小熊脸，画 [eyes] 只眼睛（只用 Flutter 自带图形，不依赖图片或表情字体）。
+class _BearFace extends StatelessWidget {
+  const _BearFace({required this.eyes});
+
+  final int eyes;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget eye() => Container(
+      width: 16,
+      height: 16,
+      decoration: const BoxDecoration(
+        shape: BoxShape.circle,
+        color: Colors.black87,
+      ),
+    );
+    return Semantics(
+      label: '小熊的脸，有 $eyes 只眼睛',
+      child: Container(
+        key: const ValueKey('dialogue-play-bear'),
+        width: 120,
+        height: 88,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: const Color(0xFFC68B59),
+          borderRadius: BorderRadius.circular(44),
+          border: Border.all(color: Colors.brown.shade700, width: 3),
+        ),
+        child: Wrap(
+          spacing: 10,
+          runSpacing: 6,
+          alignment: WrapAlignment.center,
+          children: [for (var i = 0; i < eyes; i++) eye()],
+        ),
+      ),
+    );
+  }
+}

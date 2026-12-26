@@ -3,6 +3,22 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+dynamic _find(dynamic n, String expId) {
+  if (n is Map) {
+    if (n['expId'] == expId) return n;
+    for (final v in n.values) {
+      final r = _find(v, expId);
+      if (r != null) return r;
+    }
+  } else if (n is List) {
+    for (final v in n) {
+      final r = _find(v, expId);
+      if (r != null) return r;
+    }
+  }
+  return null;
+}
+
 // EN-T-458：U4–6 题目核对修复的数据防回归。
 void main() {
   test('match_clear 每单元词对数不少于格数的一半（U5 曾只有 7 对打不开）', () {
@@ -222,6 +238,43 @@ void main() {
     }
     for (var n = 35; n <= 42; n++) {
       expect(lesson(6, n), 2);
+    }
+  });
+
+  test('附录 5 e4「Do you like ___?」归 Unit 4（教材 p40）', () {
+    final t = jsonDecode(
+        File('assets/learn/pep/appendix.json').readAsStringSync());
+    final e4 = _find(t, 'e4');
+    expect(e4, isNotNull);
+    expect(e4['unit'], 'Unit 4');
+    expect(e4['pattern'], 'Do you like ___?');
+  });
+
+  test('U5 ch014 干扰项不含 U6 句型 How old are you?', () {
+    final t = File('assets/data/pep/question_bank/unit5_choose.json')
+        .readAsStringSync();
+    expect(t.contains('How old are you?'), isFalse);
+  });
+
+  test('orange 释义按教材 p52/附录 3 是「橙红色」', () {
+    for (final f in ['unit5.json', 'match_clear.json', 'cards/unit5.json']) {
+      final t = File('assets/data/pep/$f').readAsStringSync();
+      expect(t.contains('"zh": "橙色"'), isFalse, reason: f);
+      expect(t.contains('"zh": "橙红色"'), isTrue, reason: f);
+    }
+  });
+
+  test('U5 题库与学页里 orange 的释义不再写「橙色」（教材 p52：橙红色）', () {
+    for (final f in [
+      'assets/data/pep/question_bank/unit5_choose.json',
+      'assets/data/pep/question_bank/unit5_listen_choose.json',
+      'assets/data/pep/question_bank/unit5_judge_passage.json',
+      'assets/learn/pep/unit5.json',
+    ]) {
+      final t = File(f).readAsStringSync();
+      expect(t.contains('orange 是橙色'), isFalse, reason: f);
+      expect(t.contains('orange（橙色）'), isFalse, reason: f);
+      expect(t.contains('"text": "橙色"'), isFalse, reason: f);
     }
   });
 }

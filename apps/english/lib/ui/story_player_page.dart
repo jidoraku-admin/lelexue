@@ -169,7 +169,7 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
       child: Column(
         children: [
           Expanded(
-            child: SvgPicture.asset(
+            child: SvgPicture.asset(bundle: englishBundle, 
               widget.artPathOf(cue.shot),
               key: ValueKey(cue.shot),
               fit: BoxFit.contain,

@@ -23,9 +23,9 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 TripleClearRound _twin(int lesson, int seed) {
-  final data =
-      jsonDecode(File('assets/data/pep/match_clear.json').readAsStringSync())
-          as Map<String, dynamic>;
+  final data = jsonDecode(
+    File('assets/data/pep/match_clear.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final pairs = tripleClearFromJson(data, 'unit1', lesson: lesson, seed: seed)!;
   return TripleClearRound(pairs: pairs, seed: seed, keepOrder: true);
 }
@@ -40,9 +40,10 @@ void main() {
     addTearDown(tester.view.reset);
     // 选一个开局就有读音牌在最上面的牌序。
     var seed = 0;
-    while (!_twin(1, seed).pickable.any(
-      (i) => _twin(1, seed).cards[i].kind == TripleKind.sound,
-    )) {
+    while (!_twin(
+      1,
+      seed,
+    ).pickable.any((i) => _twin(1, seed).cards[i].kind == TripleKind.sound)) {
       seed++;
     }
     await tester.pumpWidget(
@@ -58,7 +59,9 @@ void main() {
     expect(find.text('听 0/2'), findsWidgets);
     // 小喇叭在牌的右上角，落在牌里面。
     final card = tester.getRect(find.byKey(ValueKey('triple-clear-card-$snd')));
-    final btn = tester.getRect(find.byKey(ValueKey('triple-clear-listen-$snd')));
+    final btn = tester.getRect(
+      find.byKey(ValueKey('triple-clear-listen-$snd')),
+    );
     expect(card.contains(btn.center), isTrue);
     expect(btn.center.dx, greaterThan(card.center.dx));
     expect(btn.center.dy, lessThan(card.center.dy));
@@ -74,9 +77,14 @@ void main() {
     await tester.tap(find.byKey(ValueKey('triple-clear-listen-$snd')));
     await tester.pump();
     expect(find.text(twin.cards[snd].label), findsWidgets);
-    expect(find.byKey(ValueKey('triple-clear-sound-label-$snd')), findsOneWidget);
     expect(
-      tester.widget<Text>(find.byKey(ValueKey('triple-clear-sound-label-$snd'))).data,
+      find.byKey(ValueKey('triple-clear-sound-label-$snd')),
+      findsOneWidget,
+    );
+    expect(
+      tester
+          .widget<Text>(find.byKey(ValueKey('triple-clear-sound-label-$snd')))
+          .data,
       twin.cards[snd].label,
     );
   });
@@ -118,9 +126,10 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     var seed = 0;
-    while (!_twin(1, seed).pickable.any(
-      (i) => _twin(1, seed).cards[i].kind == TripleKind.sound,
-    )) {
+    while (!_twin(
+      1,
+      seed,
+    ).pickable.any((i) => _twin(1, seed).cards[i].kind == TripleKind.sound)) {
       seed++;
     }
     await tester.pumpWidget(
@@ -134,6 +143,14 @@ void main() {
       (i) => twin.cards[i].kind == TripleKind.sound,
     );
     expect(find.text('听 0/2'), findsWidgets);
+    // 没听满两遍：按钮不可用，牌面不写字。
+    await tester.tap(find.byKey(const ValueKey('triple-clear-show-text')));
+    await tester.pump();
+    expect(find.text('听 0/2'), findsWidgets);
+    expect(find.text('再听 2 遍后可看文字'), findsOneWidget);
+    await tester.tap(find.byKey(ValueKey('triple-clear-listen-$snd')));
+    await tester.tap(find.byKey(ValueKey('triple-clear-listen-$snd')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('triple-clear-show-text')));
     await tester.pump();
     expect(find.text('听 0/2'), findsNothing);

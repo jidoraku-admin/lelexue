@@ -181,7 +181,7 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
       return LessonScaffold(
         subject: 'physics',
         title: '',
-        phase: 1,
+        phase: 2,
         onClose: () => Navigator.of(context).maybePop(),
         body: Center(
           child: _error != null
@@ -198,7 +198,7 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
     return LessonScaffold(
       subject: 'physics',
       title: d.text('pageTitle'),
-      phase: 1,
+      phase: 2,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: 'ch01_lab_puzzle',
