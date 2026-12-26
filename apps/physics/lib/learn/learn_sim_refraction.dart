@@ -5,11 +5,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../ch04_refraction_observation.dart';
 
-/// 斯涅尔定律求折射角（度）；全反射时返回 null。
-double? refractionAngleDeg(double incidentDeg, double n1, double n2) {
-  final s = math.sin(incidentDeg * math.pi / 180) * n1 / n2;
-  if (s.abs() > 1) return null;
-  return math.asin(s) * 180 / math.pi;
+/// 折射角（度）：只按教材口径表现「折射角小于／大于入射角」，不涉及折射率与斯涅尔定律。
+/// 档位差每升一档，折射角约为入射角的 0.8 倍；反向则放大，最大取 89°。
+double refractionAngleDeg(double incidentDeg, int rankFrom, int rankTo) {
+  final k = rankTo >= rankFrom
+      ? math.pow(0.8, rankTo - rankFrom).toDouble()
+      : math.pow(1.25, rankFrom - rankTo).toDouble();
+  return math.min(89, incidentDeg * k);
 }
 
 class LearnRefractionSim extends StatefulWidget {
@@ -30,8 +32,8 @@ class _LearnRefractionSimState extends State<LearnRefractionSim> {
     final d = widget.data;
     final pairs = d.predictions;
     final p = pairs[_pair];
-    final n1 = d.indices[p.from]!;
-    final n2 = d.indices[p.to]!;
+    final n1 = d.bendRank[p.from]!;
+    final n2 = d.bendRank[p.to]!;
     final r = refractionAngleDeg(_angle, n1, n2);
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -72,10 +74,8 @@ class _LearnRefractionSimState extends State<LearnRefractionSim> {
         ),
         Text(
           key: const Key('refraction-readout'),
-          r == null
-              ? '入射角 ${_angle.round()}°：发生全反射'
-              : '入射角 ${_angle.round()}°，折射角 ${r.round()}°，'
-                    '${d.bendOption(d.bendFor(p.from, p.to))}',
+          '入射角 ${_angle.round()}°，折射角 ${r.round()}°，'
+          '${d.bendOption(d.bendFor(p.from, p.to))}',
         ),
       ],
     );

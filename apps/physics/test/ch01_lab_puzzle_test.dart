@@ -52,5 +52,6 @@ void main() {
     await t.pump();
     expectSettlementShown();
     expect(solved, 1);
+    expect(find.text('回到课'), findsOneWidget);
   });
 }

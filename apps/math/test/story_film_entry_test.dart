@@ -136,8 +136,13 @@ void main() {
     expect(find.byKey(const Key('lesson-step-observe')), findsOneWidget);
   });
 
-  test('目录数据：当前目录不含 storyFilm，缺项为 null', () {
-    expect(mathUnitManifest.every((u) => u.storyFilm == null), isTrue);
+  test('目录数据：storyFilm 缺项为 null，有项时片号与地址齐全（与成片清单的对账见 story_film_status_test）', () {
+    expect(
+      mathUnitManifest.every((u) =>
+          u.storyFilm == null ||
+          (u.storyFilm!.id.isNotEmpty && u.storyFilm!.url.isNotEmpty)),
+      isTrue,
+    );
     expect(MathCatalogRegistry.current.units, isNotEmpty);
   });
 }

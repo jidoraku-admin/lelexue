@@ -139,7 +139,10 @@ class _MatchPageState extends State<MatchPage> {
   Widget _tile(MatchSide side, int index, GameItem item, bool selected) {
     final matched = _session.isMatched(item.id);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      // CH-182 ②：题多（如单元级 14 行）时行距收紧，一屏多看几行。
+      padding: EdgeInsets.symmetric(
+        vertical: _session.leftItems.length > 8 ? 2 : 6,
+      ),
       child: ChoiceTile(
         key: ValueKey('${side.name}-${item.id}'),
         subject: 'chinese',

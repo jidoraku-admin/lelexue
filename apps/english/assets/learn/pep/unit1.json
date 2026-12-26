@@ -163,7 +163,7 @@
         },
         {
           "type": "pattern",
-          "text": "思维导图：中间写 friend，旁边画出打招呼的话 Hello、Hi，还有 smile、listen、help、share 四个好习惯。"
+          "text": "思维导图：中间写 Make friends，旁边写 say Hi、say Bye、smile、listen、help、share。"
         },
         {
           "type": "pattern",
@@ -187,9 +187,9 @@
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
-            "prompt": "交友思维导图中间写哪个词？",
+            "prompt": "交友思维导图中间写什么？",
             "options": [
-              "friend",
+              "Make friends",
               "arm",
               "bye"
             ],
