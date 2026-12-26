@@ -206,6 +206,8 @@ class _Student {
 
 Widget _app(ProgressStorage storage) => MaterialApp(
   home: ChineseEntry(
+    // 本用例不测单元讲解片栏：用空表，避免影响单元页布局。
+    unitFilmLoader: () async => const {},
     tocLoader: () async => _toc,
     userId: UserId('playtest-chinese'),
     onExit: () {},
