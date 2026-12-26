@@ -241,6 +241,12 @@ jobs:
           ref: ${{ needs.resolve.outputs.ref }}
           fetch-depth: 0
 
+      - name: 记录本作业看到的分流条件（排查自托管没接走的原因，只写日志）
+        run: |
+          echo "runner=${{ runner.name }} os=${{ runner.os }}"
+          echo "subject=${{ needs.resolve.outputs.subject }} mode=${{ needs.resolve.outputs.mode }} slot=${{ matrix.slot }}"
+          echo "SELF_HOSTED_JOBS=${{ vars.SELF_HOSTED_JOBS }}"
+
       - name: 数据库地址（服务容器宿主端口随机，写入环境变量）
         run: |
           P="${{ job.services.mysql.ports['3306'] }}"
