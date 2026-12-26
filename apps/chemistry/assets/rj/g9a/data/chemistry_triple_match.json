@@ -802,6 +802,18 @@
         {"id": "iron-rust", "name": "铁生锈", "symbol": "生成铁锈", "picture": "🔩", "reason": "铁生锈生成了红棕色的铁锈，有新物质生成，是化学变化。"},
         {"id": "candle-burn", "name": "蜡烛燃烧", "symbol": "生成二氧化碳和水", "picture": "🕯️", "reason": "蜡烛燃烧生成二氧化碳和水，有新物质生成，是化学变化。"}
       ]
+    },
+    {
+      "id": "tm-u01-k002-b",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "title": "三合一消除：加热与取药仪器、用途、图",
+      "explain": "酒精灯用来加热，胶头滴管吸取和滴加少量液体，药匙取用粉末状固体药品。",
+      "groups": [
+        {"id": "alcohol-lamp", "name": "酒精灯", "symbol": "加热", "picture": "🔥", "reason": "酒精灯是实验室常用的加热仪器，用完要用灯帽盖灭，不能用嘴吹。"},
+        {"id": "dropper", "name": "胶头滴管", "symbol": "滴加少量液体", "picture": "💧", "reason": "胶头滴管用来吸取和滴加少量液体，滴加时要悬空在容器口上方。"},
+        {"id": "spatula", "name": "药匙", "symbol": "取粉末药品", "picture": "🥄", "reason": "药匙用来取用粉末状固体药品，用后要擦净。"}
+      ]
     }
   ]
 }
