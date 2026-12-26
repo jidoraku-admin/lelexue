@@ -862,6 +862,18 @@
         {"id": "pollute-co", "name": "一氧化碳", "symbol": "使人中毒", "picture": "☠", "reason": "一氧化碳与血红蛋白结合，使人缺氧中毒，来自燃料不充分燃烧。"},
         {"id": "pollute-dust", "name": "可吸入颗粒物", "symbol": "造成雾霾", "picture": "🌫", "reason": "可吸入颗粒物悬浮在空气中形成雾霾，进入呼吸道危害健康。"}
       ]
+    },
+    {
+      "id": "tm-u07-k002",
+      "knowledgePointId": "chemistry.g9.v1.u07.k002",
+      "level": 1,
+      "title": "三合一消除：灭火原理、做法、图",
+      "explain": "灭火就是破坏燃烧的条件：清除可燃物、隔绝氧气（或空气）、降温到着火点以下。",
+      "groups": [
+        {"id": "fire-remove", "name": "清除可燃物", "symbol": "开辟隔离带", "picture": "🌲", "reason": "森林着火砍出隔离带，没有可燃物，火就烧不过去。"},
+        {"id": "fire-isolate", "name": "隔绝氧气", "symbol": "锅盖盖灭油火", "picture": "🍳", "reason": "油锅着火盖上锅盖，火与氧气隔开，燃烧就停止。"},
+        {"id": "fire-cool", "name": "降温到着火点以下", "symbol": "用水浇灭", "picture": "💧", "reason": "用水浇灭木柴，水吸热使温度降到着火点以下，火就灭了。"}
+      ]
     }
   ]
 }
