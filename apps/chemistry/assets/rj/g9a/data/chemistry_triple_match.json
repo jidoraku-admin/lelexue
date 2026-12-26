@@ -958,6 +958,30 @@
         {"id": "micro-atom-num", "name": "原子数目", "symbol": "个数没有增减", "picture": "🔢", "reason": "原子只是换了搭档，没有增加也没有减少，所以原子数目不变，总质量也不变。"},
         {"id": "micro-molecule-kind", "name": "分子种类", "symbol": "反应后一定改变", "picture": "🔀", "reason": "反应物的分子分开后重新组成新分子，生成了新物质，所以分子种类一定改变。"}
       ]
+    },
+    {
+      "id": "tm-u03-k002",
+      "knowledgePointId": "chemistry.g9.v1.u03.k002",
+      "level": 1,
+      "title": "三合一消除：分子间隔与物态变化",
+      "explain": "分子之间有间隔。气体分子间隔大，容易被压缩；温度升高，分子间隔变大；水蒸气变成液态水，分子间隔变小。分子本身的大小不变。",
+      "groups": [
+        {"id": "gap-gas-press", "name": "气体容易被压缩", "symbol": "气体分子间隔大", "picture": "💨", "reason": "气体分子之间的间隔很大，加压时间隔变小，所以体积容易缩小。"},
+        {"id": "gap-heat-expand", "name": "温度计受热液柱上升", "symbol": "分子间隔变大", "picture": "🌡️", "reason": "温度升高时分子间的间隔变大，物质体积变大；分子本身的大小并没有变。"},
+        {"id": "gap-vapor-liquid", "name": "水蒸气冷凝成水", "symbol": "分子间隔变小", "picture": "💧", "reason": "水蒸气变成液态水时，水分子之间的间隔变小，体积也随之变小，水分子本身没有改变。"}
+      ]
+    },
+    {
+      "id": "tm-u03-k004",
+      "knowledgePointId": "chemistry.g9.v1.u03.k004",
+      "level": 1,
+      "title": "三合一消除：原子的构成",
+      "explain": "原子由原子核和核外电子构成，原子核由质子和中子构成。质子带正电，电子带负电，中子不带电；质子数等于核外电子数，所以整个原子不显电性。",
+      "groups": [
+        {"id": "atom-proton", "name": "质子", "symbol": "带正电，在原子核内", "picture": "➕", "reason": "质子在原子核内，带正电；它的个数决定了原子是哪种元素。"},
+        {"id": "atom-neutron", "name": "中子", "symbol": "不带电，在原子核内", "picture": "⚪", "reason": "中子也在原子核内，但不带电，所以原子核整体带正电。"},
+        {"id": "atom-electron", "name": "电子", "symbol": "带负电，在核外运动", "picture": "➖", "reason": "电子带负电，在原子核外的空间里运动；原子里质子数等于电子数，正负电荷相互抵消，原子不显电性。"}
+      ]
     }
   ]
 }

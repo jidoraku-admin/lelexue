@@ -21,13 +21,20 @@ void main() {
       final ls = lessonsOf(u);
       expect(ls.length, 3, reason: u.code);
       expect(ls.any((l) => l.steps.isNotEmpty), isTrue, reason: u.code);
-      final ids = [
-        for (final l in ls)
+      // 同一课内认词题不重复；后面课认读不足一组时可复习本课自己列的词（EN-T-490④），所以不查跨课。
+      for (final l in ls) {
+        final ids = [
           for (final s in l.steps)
             if (s.kind == LessonStepKind.word)
               for (final q in s.level.questions) q.id,
-      ];
-      expect(ids.length, ids.toSet().length, reason: u.code);
+        ];
+        expect(ids.length, ids.toSet().length, reason: u.code);
+        expect(
+          ids.length,
+          greaterThanOrEqualTo(3),
+          reason: '${u.code} ${l.title} 认读不足一组',
+        );
+      }
     }
   });
 
