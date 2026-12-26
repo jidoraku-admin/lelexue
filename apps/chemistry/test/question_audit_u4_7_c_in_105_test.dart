@@ -124,4 +124,13 @@ void main() {
     expect(jsonEncode(_read('chemistry_unit6_experiments.json')),
         contains('实验 6-2（P133）'));
   });
+
+  test('第五批 T16：供氧器按教材要求，不再有加湿过滤仓', () {
+    final all = jsonEncode(_read('chemistry_unit4_5_build.json')) +
+        jsonEncode(_read('chemistry_build_run.json')) +
+        jsonEncode(_read('chemistry_lesson_questions.json'));
+    expect(all, isNot(contains('加湿')));
+    expect(all, isNot(contains('过滤仓')));
+    expect(all, contains('携带方便、操作简单、安全可靠、成本较低'));
+  });
 }

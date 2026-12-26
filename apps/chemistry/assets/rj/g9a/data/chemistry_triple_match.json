@@ -466,6 +466,36 @@
           "reason": "电解水时正极产生氧气 O₂，能使带火星的木条复燃。"
         }
       ]
+    },
+    {
+      "id": "tm-u06-k008",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 1,
+      "title": "三合一消除：实验室制二氧化碳的物质",
+      "explain": "实验室用大理石（碳酸钙）与稀盐酸反应制二氧化碳，同时生成氯化钙和水。",
+      "groups": [
+        {
+          "id": "caco3",
+          "name": "碳酸钙",
+          "symbol": "CaCO₃",
+          "picture": "🪨",
+          "reason": "大理石的主要成分是碳酸钙 CaCO₃，是制二氧化碳的固体药品。"
+        },
+        {
+          "id": "hcl",
+          "name": "盐酸",
+          "symbol": "HCl",
+          "picture": "🧪",
+          "reason": "稀盐酸中的氯化氢 HCl 与碳酸钙反应，反应速率适中。"
+        },
+        {
+          "id": "cacl2",
+          "name": "氯化钙",
+          "symbol": "CaCl₂",
+          "picture": "🧂",
+          "reason": "碳酸钙与盐酸反应除生成二氧化碳和水外，还生成易溶的氯化钙 CaCl₂。"
+        }
+      ]
     }
   ]
 }
