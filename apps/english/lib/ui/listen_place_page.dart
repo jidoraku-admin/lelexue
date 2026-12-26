@@ -166,7 +166,8 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
           subject: 'english',
           title: '听音摆放',
           phase: 1,
-          step: r.index,
+          // EN-T-505：摆对这一题后进度就加一（原来摆对了还显示 0/N）。
+          step: r.index + (r.itemDone ? 1 : 0),
           total: r.total,
           onClose: close,
           report: englishReportButton(gameId: 'listen_place'),

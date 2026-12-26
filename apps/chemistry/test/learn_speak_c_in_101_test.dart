@@ -87,6 +87,11 @@ void main() {
       expect(find.textContaining('点下面的演示'), findsWidgets);
       await tester.tap(find.byKey(const Key('learn-explain-speak')));
       expect(fake.said.single, contains('点下面的演示'));
+      final hasLab = lesson.screens.any((x) => x.labId == 'u1_safety');
+      expect(
+        find.byKey(const Key('learn-explain-open-labdemo')),
+        hasLab ? findsOneWidget : findsNothing,
+      );
       final n = lesson.screens.length;
       for (var i = 0; i < n; i++) {
         final s = lesson.screens[i];
