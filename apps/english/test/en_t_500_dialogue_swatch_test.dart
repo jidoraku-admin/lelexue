@@ -14,7 +14,7 @@ void main() {
         home: DialoguePlayPage(assetPath: 'assets/data/pep/unit5.json', lesson: 1),
       ),
     );
-    final line = find.byKey(const ValueKey('dialogue-play-line'));
+    final line = find.byKey(const ValueKey('dialogue-play-audio-caption'));
     for (var i = 0; i < 40 && line.evaluate().isEmpty; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 200)),
@@ -22,6 +22,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(line, findsOneWidget);
+    // 自动播了一遍；再听一遍满两遍后才可看字（S-76-a）。
+    expect(find.textContaining('What colour is it?'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('dialogue-play-listen')));
+    await tester.pump();
+    await tester.tap(find.text('看字'));
+    await tester.pump();
     expect(find.textContaining('What colour is it?'), findsOneWidget);
     expect(find.byKey(const ValueKey('dialogue-play-swatch')), findsOneWidget);
   });

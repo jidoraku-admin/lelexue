@@ -1,3 +1,4 @@
+import '../data/english_assets.dart';
 import 'dart:async';
 
 import 'package:flutter_svg/flutter_svg.dart';
@@ -85,7 +86,7 @@ class _StoryIntroPageState extends State<StoryIntroPage> {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    SvgPicture.asset(
+                    SvgPicture.asset(bundle: englishBundle, 
                       'assets/art/gate_bg.svg',
                       fit: BoxFit.cover,
                     ),
@@ -113,7 +114,7 @@ class _StoryIntroPageState extends State<StoryIntroPage> {
                                     ),
                                     child: _Bounce(
                                       speaking: _line == i + 1,
-                                      child: SvgPicture.asset(
+                                      child: SvgPicture.asset(bundle: englishBundle, 
                                         chars[i].asset,
                                         width: 96,
                                         height: 96,

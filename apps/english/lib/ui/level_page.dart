@@ -1,3 +1,4 @@
+import '../data/english_assets.dart';
 import '../feedback_entry.dart';
 
 import 'dart:async';
@@ -682,7 +683,7 @@ class _Dialogue extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        SvgPicture.asset(speaker.asset, width: 72, height: 72),
+        SvgPicture.asset(bundle: englishBundle, speaker.asset, width: 72, height: 72),
         const SizedBox(width: 8),
         Expanded(
           child: Column(

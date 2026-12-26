@@ -1,3 +1,5 @@
+import '../data/english_assets.dart';
+
 import 'dart:async';
 
 import 'package:flutter_svg/flutter_svg.dart';
@@ -463,51 +465,56 @@ class _UnitMapPageState extends State<UnitMapPage> {
                 children: [
                   _SummaryCard(summary: UnitSummary.of(unit, progress)),
                   const SizedBox(height: 12),
-                  LxCard(
-                    padding: EdgeInsets.zero,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        SvgPicture.asset(
-                          'assets/art/gate_bg.svg',
-                          height: 140,
-                          fit: BoxFit.cover,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Wrap(
-                                spacing: 8,
-                                runSpacing: 8,
-                                children: [
-                                  for (final c in unit.characters)
-                                    Tooltip(
-                                      message: '${c.name}：${c.line}',
-                                      child: SvgPicture.asset(
-                                        c.asset,
-                                        width: 56,
-                                        height: 56,
-                                      ),
-                                    ),
-                                ],
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                unit.scenario,
-                                style: TextStyle(
-                                  fontFamily: LxTheme.fontFamily,
-                                  fontSize: 16,
-                                  height: 1.5,
-                                ),
-                              ),
-                            ],
+                  // EN-T-490 ⑥：没有场景文字和角色时不画空白场景卡。
+                  if (unit.scenario.isNotEmpty || unit.characters.isNotEmpty)
+                    LxCard(
+                      key: const ValueKey<String>('unit-scenario-card'),
+                      padding: EdgeInsets.zero,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          SvgPicture.asset(
+                            bundle: englishBundle,
+                            'assets/art/gate_bg.svg',
+                            height: 140,
+                            fit: BoxFit.cover,
                           ),
-                        ),
-                      ],
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    for (final c in unit.characters)
+                                      Tooltip(
+                                        message: '${c.name}：${c.line}',
+                                        child: SvgPicture.asset(
+                                          bundle: englishBundle,
+                                          c.asset,
+                                          width: 56,
+                                          height: 56,
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  unit.scenario,
+                                  style: TextStyle(
+                                    fontFamily: LxTheme.fontFamily,
+                                    fontSize: 16,
+                                    height: 1.5,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
                   _decorationStrip(
                     ownedDecorationIds(
                       unit: unit,
@@ -547,6 +554,8 @@ class _UnitMapPageState extends State<UnitMapPage> {
                                             storyPath: _pepStoryPath(
                                               widget.assetPath,
                                             )!,
+                                            voiceOf:
+                                                StoryRepository.pepOpenVoice,
                                           ),
                                   ),
                                 ),

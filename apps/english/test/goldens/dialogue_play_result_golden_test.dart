@@ -18,7 +18,7 @@ void main() {
         home: DialoguePlayPage(assetPath: 'assets/data/pep/unit1.json'),
       ),
     );
-    final line = find.byKey(const ValueKey('dialogue-play-line'));
+    final line = find.byKey(const ValueKey('dialogue-play-audio-caption'));
     for (var i = 0; i < 40 && line.evaluate().isEmpty; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 200)),

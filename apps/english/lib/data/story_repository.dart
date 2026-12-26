@@ -54,4 +54,19 @@ class StoryRepository {
   }
 
   static String voiceName(String shot) => 'voice/u1/$shot.mp3';
+
+  /// PEP 第 2–6 单元故事开场的英语旁白（docs/data/english-pep-story-open-voice.json，共 7 句）。
+  /// 其余分镜是中文旁白，没有中文声线，只出字幕：返回 null，不去读不存在的文件。
+  static const Set<String> pepOpenVoiceShots = {
+    'o2-2',
+    'o3-2',
+    'o4-2',
+    'o4-3',
+    'o5-2',
+    'o6-2',
+    'o6-3',
+  };
+
+  static String? pepOpenVoice(String shot) =>
+      pepOpenVoiceShots.contains(shot) ? 'voice/story/$shot.mp3' : null;
 }

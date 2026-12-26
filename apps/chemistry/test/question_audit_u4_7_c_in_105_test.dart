@@ -156,4 +156,21 @@ void main() {
     expect(File('$_dir/chemistry_fragment_words.json').readAsStringSync(),
         isNot(contains('工业的血液')));
   });
+
+  test('第八批 O1：lq-u04-a2-02 解析不写教材没有的体积比', () {
+    final list = (_read('chemistry_lesson_questions.json') as Map)['questions']
+        as List;
+    final q = list.firstWhere((e) => e['id'] == 'lq-u04-a2-02') as Map;
+    expect(q['explanation'], isNot(contains('体积比')));
+  });
+
+  test('终批 T10b：ps-u06-k003 常温稳定瓶里没有重复物品', () {
+    final data = _read('chemistry_pour_sort.json') as Map;
+    final all = (data['levels'] ?? data['items'] ?? data['sorts']) as List;
+    final k = all.firstWhere((e) => e['id'] == 'ps-u06-k003') as Map;
+    final labels =
+        (k['items'] as List).map((e) => e['label'] as String).toList();
+    expect(labels.toSet().length, labels.length);
+    expect(labels.where((l) => l.contains('字画')).length, 1);
+  });
 }

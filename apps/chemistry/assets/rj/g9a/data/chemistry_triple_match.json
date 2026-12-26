@@ -736,6 +736,96 @@
           "reason": "铁架台用来固定和支持试管、烧瓶等各种仪器。"
         }
       ]
+    },
+    {
+      "id": "tm-u04-k004",
+      "knowledgePointId": "chemistry.g9.v1.u04.k004",
+      "level": 1,
+      "title": "三合一消除：净水方法、作用、图",
+      "explain": "过滤、活性炭吸附、蒸馏是三种常见净水方法，各自除掉的东西不一样。",
+      "groups": [
+        {
+          "id": "filtration",
+          "name": "过滤",
+          "symbol": "除不溶杂质",
+          "picture": "🧻",
+          "reason": "过滤能把水中不溶于水的固体杂质留在滤纸上，但除不掉可溶物。"
+        },
+        {
+          "id": "activated-carbon",
+          "name": "活性炭吸附",
+          "symbol": "除色素异味",
+          "picture": "⚫",
+          "reason": "活性炭疏松多孔，能吸附水中的色素和异味。"
+        },
+        {
+          "id": "distillation",
+          "name": "蒸馏",
+          "symbol": "得到纯水",
+          "picture": "♨️",
+          "reason": "蒸馏是加热变成水蒸气再冷凝，得到的蒸馏水是净化程度最高的水。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u04-k002",
+      "knowledgePointId": "chemistry.g9.v1.u04.k002",
+      "level": 1,
+      "title": "三合一消除：自来水净化步骤、作用、图",
+      "explain": "自来水厂净水要一步步来：先加明矾沉降，再过滤，最后消毒杀菌。",
+      "groups": [
+        {"id": "alum-settling", "name": "加明矾沉降", "symbol": "吸附悬浮杂质", "picture": "🧂", "reason": "明矾溶于水形成胶状物，能吸附悬浮杂质使其沉降。"},
+        {"id": "filter-tank", "name": "过滤池过滤", "symbol": "除不溶杂质", "picture": "🧻", "reason": "过滤能把沉降后水中不溶的固体杂质除去。"},
+        {"id": "disinfect", "name": "消毒杀菌", "symbol": "杀灭细菌病毒", "picture": "🧴", "reason": "最后通入氯气等消毒剂，杀死水中的细菌和病毒。"}
+      ]
+    },
+    {
+      "id": "tm-u04-k003",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
+      "level": 1,
+      "title": "三合一消除：过滤用到的仪器、作用、图",
+      "explain": "过滤要用到漏斗、玻璃棒和烧杯，各管一件事，缺一不可。",
+      "groups": [
+        {"id": "glass-rod", "name": "玻璃棒", "symbol": "引流", "picture": "🥢", "reason": "过滤时用玻璃棒引流，液体沿玻璃棒缓缓倒入漏斗，不会溅出。"},
+        {"id": "funnel", "name": "漏斗", "symbol": "分离固液", "picture": "🔻", "reason": "漏斗里放滤纸，把不溶的固体留在滤纸上，实现固体与液体分离。"},
+        {"id": "beaker-filtrate", "name": "烧杯", "symbol": "接滤液", "picture": "🥛", "reason": "烧杯放在漏斗下方接住滤液，漏斗下端紧靠烧杯内壁。"}
+      ]
+    },
+    {
+      "id": "tm-u01-k001",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 1,
+      "title": "三合一消除：变化实例、判断依据、图",
+      "explain": "判断物理变化还是化学变化，关键看有没有生成新物质。",
+      "groups": [
+        {"id": "ice-melt", "name": "冰熔化", "symbol": "没有新物质", "picture": "🧊", "reason": "冰熔化成水只是状态改变，没有生成新物质，是物理变化。"},
+        {"id": "iron-rust", "name": "铁生锈", "symbol": "生成铁锈", "picture": "🔩", "reason": "铁生锈生成了红棕色的铁锈，有新物质生成，是化学变化。"},
+        {"id": "candle-burn", "name": "蜡烛燃烧", "symbol": "生成二氧化碳和水", "picture": "🕯️", "reason": "蜡烛燃烧生成二氧化碳和水，有新物质生成，是化学变化。"}
+      ]
+    },
+    {
+      "id": "tm-u01-k002-b",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "title": "三合一消除：加热与取药仪器、用途、图",
+      "explain": "酒精灯用来加热，胶头滴管吸取和滴加少量液体，药匙取用粉末状固体药品。",
+      "groups": [
+        {"id": "alcohol-lamp", "name": "酒精灯", "symbol": "加热", "picture": "🔥", "reason": "酒精灯是实验室常用的加热仪器，用完要用灯帽盖灭，不能用嘴吹。"},
+        {"id": "dropper", "name": "胶头滴管", "symbol": "滴加少量液体", "picture": "💧", "reason": "胶头滴管用来吸取和滴加少量液体，滴加时要悬空在容器口上方。"},
+        {"id": "spatula", "name": "药匙", "symbol": "取粉末药品", "picture": "🥄", "reason": "药匙用来取用粉末状固体药品，用后要擦净。"}
+      ]
+    },
+    {
+      "id": "tm-u01-k002-c",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "title": "三合一消除：烧杯、集气瓶与试管夹、用途、图",
+      "explain": "烧杯用于溶解和较多液体的反应，集气瓶用来收集和储存气体，试管夹用来夹持加热中的试管。",
+      "groups": [
+        {"id": "beaker", "name": "烧杯", "symbol": "溶解、较多液体反应", "picture": "🥛", "reason": "烧杯可用来溶解物质和进行较多液体的反应，加热时要垫陶土网。"},
+        {"id": "gas-jar", "name": "集气瓶", "symbol": "收集储存气体", "picture": "🫙", "reason": "集气瓶用来收集和短时间储存气体，瓶口是磨砂的，用玻璃片盖住。"},
+        {"id": "test-tube-holder", "name": "试管夹", "symbol": "夹持试管", "picture": "🧷", "reason": "试管夹从试管底部套上，夹在离管口约三分之一处，用来夹持加热中的试管。"}
+      ]
     }
   ]
 }
