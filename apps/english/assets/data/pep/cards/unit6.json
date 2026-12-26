@@ -7,7 +7,7 @@
   "vocab": [
     {
       "en": "old",
-      "zh": "…岁；老的",
+      "zh": "……岁",
       "example": "How old are you?",
       "imageAsset": "assets/art/pep/words/old.svg",
       "audioAsset": "assets/audio/old.wav",
@@ -15,7 +15,7 @@
     },
     {
       "en": "year",
-      "zh": "年；岁",
+      "zh": "年",
       "example": "I'm five years old.",
       "imageAsset": "assets/art/pep/words/year.svg",
       "audioAsset": "assets/audio/year.wav",

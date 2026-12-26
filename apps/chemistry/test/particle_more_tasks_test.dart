@@ -20,6 +20,9 @@ void main() {
     'particle-u04-formula-water': {'h': 2, 'o': 1},
     'particle-u04-formula-o2': {'o': 2},
     'particle-u04-formula-h2': {'h': 2},
+    'particle-u04-formula-h2o2': {'h': 2, 'o': 2},
+    'particle-u04-formula-so2': {'s': 1, 'o': 2},
+    'particle-u04-formula-p2o5': {'p': 2, 'o': 5},
   };
 
   for (final e in solutions.entries) {
