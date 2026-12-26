@@ -45,7 +45,38 @@ void main() {
       await tester.tap(find.byKey(const Key('explainSpeaker-是什么')));
       await tester.pump(const Duration(seconds: 10));
       expect(spoken, contains('Hello'));
+      spoken.clear();
+      await tester.tap(find.byKey(const Key('explainTap-是什么-0')));
+      await tester.pump();
+      expect(spoken.length, 1, reason: '点配图读出对应单词');
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('没有配音的屏：喇叭用设备朗读兜底读本屏文字', (tester) async {
+    final lesson = (await tester.runAsync(
+      () => loadExplainLesson('Unit 1', 1),
+    ))!;
+    final device = <String>[];
+    final spoken = <String>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: EnglishExplainScreens(
+              lesson: lesson,
+              audioKeys: const <String>{},
+              speak: (t) async => spoken.add(t),
+              deviceSpeak: (t) async => device.add(t),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('explainSpeaker-是什么')));
+    await tester.pump();
+    expect(spoken, isEmpty);
+    expect(device.length, 1);
+    expect(device.first, isNotEmpty);
+  });
 }

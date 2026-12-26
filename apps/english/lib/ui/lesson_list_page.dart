@@ -106,6 +106,16 @@ class _LessonListPageState extends State<LessonListPage> {
         'assets/data/lesson_play.json',
       );
       play = parseLessonPlay(src);
+      // 只在本单元出现的活动（EN-T-511）：并进本课的玩法清单。
+      final unitKey = widget.assetPath
+          .substring(widget.assetPath.lastIndexOf('/') + 1)
+          .replaceAll('.json', '');
+      parseLessonPlayForUnit(src, unitKey).forEach((n, ids) {
+        play = {
+          ...play,
+          n: [...?play[n], ...ids.where((i) => !(play[n] ?? const []).contains(i))],
+        };
+      });
       stepGames = parseLessonStepGames(src);
       byLesson = parseLessonStepGamesByLesson(src);
     } catch (_) {}
@@ -330,7 +340,7 @@ class _LessonListPageState extends State<LessonListPage> {
     if (step.isBank) {
       await Navigator.of(context).push<void>(
         MaterialPageRoute(
-          builder: (_) => _BankStepPage(
+          builder: (_) => BankStepPage(
             step: step,
             onFinished: (score, total) async {
               d.progress.record(step.level.id, bankStepStars(score, total));
@@ -836,16 +846,17 @@ class _LessonListPageState extends State<LessonListPage> {
 }
 
 /// 听选、补全对话步骤的作答页：题目只含本课题，作答完成后回写本步骤星级。
-class _BankStepPage extends StatefulWidget {
-  const _BankStepPage({required this.step, required this.onFinished});
+@visibleForTesting
+class BankStepPage extends StatefulWidget {
+  const BankStepPage({super.key, required this.step, required this.onFinished});
   final LessonStep step;
   final Future<void> Function(int score, int total) onFinished;
 
   @override
-  State<_BankStepPage> createState() => _BankStepPageState();
+  State<BankStepPage> createState() => _BankStepPageState();
 }
 
-class _BankStepPageState extends State<_BankStepPage> {
+class _BankStepPageState extends State<BankStepPage> {
   final SpeechPlayer _speech = SpeechPlayer();
 
   @override
@@ -868,9 +879,13 @@ class _BankStepPageState extends State<_BankStepPage> {
     } catch (_) {
       page = null;
     }
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.step.level.title)),
-      body: SafeArea(child: page ?? const Center(child: Text('这类题暂时打不开'))),
+    // EN-T-490 ②：套课内外框，顶栏带「学→练→闯」环节条（听选、补全对话属「练」）。
+    return LessonScaffold(
+      subject: 'english',
+      title: widget.step.level.title,
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: page ?? const Center(child: Text('这类题暂时打不开')),
     );
   }
 }

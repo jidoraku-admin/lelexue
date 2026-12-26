@@ -100,7 +100,7 @@ class MathPinnedActions extends StatelessWidget {
     children: [
       Expanded(
         child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(horizontal, 24, horizontal, 8),
+          padding: EdgeInsets.fromLTRB(horizontal, 24, horizontal, 24),
           child: content,
         ),
       ),

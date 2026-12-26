@@ -212,6 +212,12 @@ class _BasketBossLoaderState extends State<BasketBossLoader> {
 
 enum _Phase { play, failed, cleared }
 
+/// 本次运行里每个 Boss 打得最好的一次成绩（只升不降）：再挑战打得差，星级也不会掉。
+final Map<String, List<bool>> _bestByBoss = {};
+
+/// 测试用：清空「历史最好」记录。
+void resetBasketBossBestForTest() => _bestByBoss.clear();
+
 class BasketBossPage extends StatefulWidget {
   const BasketBossPage({
     super.key,
@@ -243,6 +249,16 @@ class _BasketBossPageState extends State<BasketBossPage> {
   late List<List<int>> _order = _shuffle();
   final List<bool> _results = [];
   final Set<String> _weak = {};
+
+  List<bool> get _bestResults => _bestByBoss[_d.id] ?? _results;
+
+  void _recordBest() {
+    final best = _bestByBoss[_d.id];
+    final now = _results.where((x) => x).length;
+    if (best == null || now > best.where((x) => x).length) {
+      _bestByBoss[_d.id] = List.of(_results);
+    }
+  }
 
   BasketBossData get _d => widget.data;
   BasketRound get _r => _d.rounds[_round];
@@ -300,6 +316,7 @@ class _BasketBossPageState extends State<BasketBossPage> {
         _card = 0;
       } else {
         final pass = widget.practice || _damage >= _d.passDamage;
+        if (pass) _recordBest();
         _phase = pass ? _Phase.cleared : _Phase.failed;
         if (pass) widget.onPassed?.call();
       }
@@ -549,8 +566,10 @@ class _BasketBossPageState extends State<BasketBossPage> {
   Widget _cleared() {
     return PhysicsSettlement(
       key: const Key('basket-settlement'),
-      results: List.of(_results),
-      summaryLine: widget.practice ? null : _d.text('cleared', {'damage': _damage}),
+      results: List.of(_bestResults),
+      summaryLine: widget.practice
+          ? null
+          : _d.text('cleared', {'damage': _bestResults.where((x) => x).length}),
       learned: [
         for (final r in _d.rounds)
           SettlementLearnedItem(title: r.point, explanation: r.learn),

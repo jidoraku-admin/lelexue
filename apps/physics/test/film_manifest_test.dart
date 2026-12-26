@@ -154,17 +154,16 @@ void main() {
     expect(applyFilmManifest(scripts, 'bad'), same(scripts));
   });
 
-  // 待片课：学页第一屏出文字讲解兜底，不出播放入口。
+  // 没有片的课（讲解稿不套清单，即待片时的样子）：学页第一屏出文字讲解兜底，不出播放入口。
+  // 12-26 起清单 22 课都已定稿，这里直接用不套清单的讲解数据。
   final texts = parseLearnTexts(
     File('assets/pep/g8a/learn/ui.json').readAsStringSync(),
   );
-  for (final key in ['ch01-l2', 'ch03-l3', 'ch06-l2']) {
-    testWidgets('$key 待片显示文字兜底', (t) async {
+  for (final key in ['ch03-l1', 'ch03-l3', 'ch03-l4']) {
+    testWidgets('$key 无片显示文字兜底', (t) async {
       t.view.physicalSize = const Size(390, 900);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
-      final entry = lessons.firstWhere((e) => e['lessonId'] == key);
-      expect((entry['explain'] as Map)['status'], '待片');
       await t.pumpWidget(
         MaterialApp(
           home: LearnLessonPage(

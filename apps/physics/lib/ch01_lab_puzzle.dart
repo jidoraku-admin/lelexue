@@ -294,6 +294,7 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
                 ),
               ],
               onNext: () => Navigator.of(context).maybePop(),
+              onBackToLesson: () => Navigator.of(context).maybePop(),
             ),
           ],
         ],
