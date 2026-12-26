@@ -138,15 +138,16 @@
         "english.g3.pep.u05.k002"
       ],
       "words": [
-        "blue",
-        "black",
-        "white",
-        "orange",
         "colour",
-        "red",
+        "orange",
         "green",
-        "yellow",
+        "red",
+        "blue",
+        "make",
+        "purple",
+        "brown",
         "bear",
+        "yellow",
         "duck",
         "sea"
       ]
@@ -159,11 +160,11 @@
         "english.g3.pep.u05.k005"
       ],
       "words": [
+        "some",
         "pink",
-        "purple",
-        "brown",
-        "make",
-        "draw"
+        "draw",
+        "white",
+        "black"
       ]
     },
     {
