@@ -39,9 +39,9 @@ List<RadicalQuestion> workshopQuestionsFor(
 /// 收尾「你刚才用到的道理」：由本关用到的偏旁生成一句。
 String workshopPrinciple(Iterable<String> radicals) {
   final rs = radicals.toSet().toList();
-  if (rs.isEmpty) return '看偏旁，就能猜出字和什么有关。';
+  if (rs.isEmpty) return '读一读、记一记，字就记得牢。';
   final names = rs.map((r) => '「$r」').join();
-  return '看偏旁，就能猜出字和什么有关：这一关你用到了$names。';
+  return '读一读、记一记，这一关你用到了$names。';
 }
 
 /// 错题回收小关：只留本关答错过的题（按答案 id），保持原顺序；没有错题返回空表。
