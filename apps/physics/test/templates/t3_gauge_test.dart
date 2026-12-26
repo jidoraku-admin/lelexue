@@ -195,4 +195,18 @@ void main() {
     await t.pump();
     expect(calls, 0);
   });
+
+  testWidgets('慢慢拖（每次只动 1 像素）也能一路拖动，不会原地不动', (t) async {
+    await open(t);
+    String start() => t.widget<Text>(find.byKey(const Key('t3-start'))).data!;
+    final before = start();
+    final g = await t.startGesture(t.getCenter(find.byKey(const Key('t3-ruler'))));
+    for (var i = 0; i < 60; i++) {
+      await g.moveBy(const Offset(1, 0));
+      await t.pump();
+    }
+    await g.up();
+    await t.pump();
+    expect(start(), isNot(before));
+  });
 }

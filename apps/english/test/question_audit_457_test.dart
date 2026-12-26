@@ -101,4 +101,10 @@ void main() {
     expect(all('${b}unit2_listen_choose.json'), isNot(contains('婴儿妹妹')));
     expect(all('assets/data/pep/dialogue_play.json'), contains('堂（表）亲笑着挥了挥手'));
   });
+
+  test('EN-T-459 S4：教材没有 Sorry，U1 题库与附录 1 不再出现', () {
+    String all(String p) => File(p).readAsStringSync();
+    expect(all('${b}unit1_complete_dialogue.json'), isNot(contains('Sorry')));
+    expect(all('assets/learn/pep/appendix.json'), isNot(contains('Sorry')));
+  });
 }
