@@ -343,5 +343,58 @@ void main() {
       await t.pump();
       expect(find.text('说乙'), findsOneWidget);
     });
+
+    group('tap_choices（S-76-n）', () {
+      const spec = ExplainDemoSpec(template: ExplainTemplates.tapChoices, data: {
+        'prompt': '植物需要什么？',
+        'choices': [
+          {'label': 'water', 'correct': true, 'note': '水是必需的。'},
+          {'label': 'stone', 'note': '石头不行。'},
+        ]
+      });
+
+      test('校验：数据合法通过，缺正确项或少于两项报错，且在 all 里', () {
+        expect(ExplainTemplates.all, contains(ExplainTemplates.tapChoices));
+        expect(validateExplainDemo(spec), isEmpty);
+        expect(
+            validateExplainDemo(const ExplainDemoSpec(
+                template: ExplainTemplates.tapChoices, data: {
+              'prompt': 'p',
+              'choices': [
+                {'label': 'a'},
+                {'label': 'b'}
+              ]
+            })),
+            isNotEmpty);
+        expect(
+            validateExplainDemo(const ExplainDemoSpec(
+                template: ExplainTemplates.tapChoices,
+                data: {'prompt': 'p', 'choices': []})),
+            isNotEmpty);
+      });
+
+      for (final w in [360.0, 390.0]) {
+        testWidgets('点错再点对（宽 $w，触控区不小于 48）', (t) async {
+          t.view.physicalSize = Size(w, 800);
+          t.view.devicePixelRatio = 1;
+          addTearDown(t.view.reset);
+          await t.pumpWidget(_wrap(const ExplainDemoView(spec: spec)));
+          expect(find.byKey(const Key('explainTapFeedback')), findsNothing);
+          for (final k in ['explainTapChoice0', 'explainTapChoice1']) {
+            final sz = t.getSize(find.byKey(Key(k)));
+            expect(sz.height, greaterThanOrEqualTo(48));
+            expect(sz.width, greaterThanOrEqualTo(48));
+          }
+          await t.tap(find.byKey(const Key('explainTapChoice1')));
+          await t.pump();
+          expect(find.textContaining('再想想'), findsOneWidget);
+          expect(find.byKey(const Key('explainTapDone')), findsNothing);
+          await t.tap(find.byKey(const Key('explainTapChoice0')));
+          await t.pump();
+          expect(find.textContaining('答对了'), findsOneWidget);
+          expect(find.byKey(const Key('explainTapDone')), findsOneWidget);
+        });
+      }
+    });
   });
 }

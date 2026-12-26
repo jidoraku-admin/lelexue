@@ -23,7 +23,11 @@ class ExplainTemplates {
   /// 对比切换。data：`{a:{label, text}, b:{label, text}}`
   static const compare = 'compare';
 
-  static const all = [dragParam, stepThrough, compare];
+  /// 点选：一组可点的选项，点后即时给出对错与说明，点对后算完成（S-76-n）。
+  /// data：`{prompt, choices:[{label, correct?, note?}]}`；至少一个 correct 为 true。
+  static const tapChoices = 'tap_choices';
+
+  static const all = [dragParam, stepThrough, compare, tapChoices];
 }
 
 /// 校验演示数据；返回错误列表，空表示通过。供各科数据校验与运行时兜底共用。
@@ -63,6 +67,18 @@ List<String> validateExplainDemo(ExplainDemoSpec spec) {
         final v = d[k];
         if (v is! Map || !str(v['label']) || !str(v['text'])) {
           errs.add('$k 不完整');
+        }
+      }
+    case ExplainTemplates.tapChoices:
+      if (!str(d['prompt'])) errs.add('prompt 缺失');
+      final c = d['choices'];
+      if (c is! List || c.length < 2) {
+        errs.add('choices 至少两项');
+      } else {
+        if (c.any((e) => e is! Map || !str(e['label']))) {
+          errs.add('choice 不完整');
+        } else if (!c.any((e) => (e as Map)['correct'] == true)) {
+          errs.add('choices 缺正确项');
         }
       }
     default:
@@ -177,6 +193,8 @@ class ExplainDemoView extends StatelessWidget {
         return _StepDemo(data: spec.data);
       case ExplainTemplates.compare:
         return _CompareDemo(data: spec.data);
+      case ExplainTemplates.tapChoices:
+        return _TapChoicesDemo(data: spec.data);
     }
     return fb;
   }
@@ -324,6 +342,82 @@ class _CompareDemoState extends State<_CompareDemo> {
             key: const Key('explainCompareText'),
             style: const TextStyle(fontSize: UiTokens.bodyFont)),
       ]),
+    );
+  }
+}
+
+class _TapChoicesDemo extends StatefulWidget {
+  const _TapChoicesDemo({required this.data});
+  final Map<String, dynamic> data;
+  @override
+  State<_TapChoicesDemo> createState() => _TapChoicesDemoState();
+}
+
+class _TapChoicesDemoState extends State<_TapChoicesDemo> {
+  int? _picked;
+  bool _done = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final choices = (widget.data['choices'] as List).cast<Map>();
+    final picked = _picked == null ? null : choices[_picked!];
+    final ok = picked != null && picked['correct'] == true;
+    final note = picked == null ? null : picked['note'] as String?;
+    return _DemoBox(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '${widget.data['prompt']}',
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: LxColors.text,
+            ),
+          ),
+          const SizedBox(height: 8),
+          for (var i = 0; i < choices.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: ConstrainedBox(
+                // 触控区不小于 48 高
+                constraints: const BoxConstraints(minHeight: 48),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: _picked == i
+                      ? LxButton.primary(
+                          key: Key('explainTapChoice$i'),
+                          label: '${choices[i]['label']}',
+                          onPressed: () {},
+                        )
+                      : LxButton.secondary(
+                          key: Key('explainTapChoice$i'),
+                          label: '${choices[i]['label']}',
+                          onPressed: () => setState(() {
+                            _picked = i;
+                            if (choices[i]['correct'] == true) _done = true;
+                          }),
+                        ),
+                ),
+              ),
+            ),
+          if (picked != null)
+            Text(
+              ok ? '答对了！${note ?? ''}' : '再想想。${note ?? ''}',
+              key: const Key('explainTapFeedback'),
+              style: TextStyle(
+                fontSize: UiTokens.bodyFont,
+                color: ok ? LxColors.text : LxColors.textSecondary,
+              ),
+            ),
+          if (_done)
+            const Text(
+              '完成',
+              key: Key('explainTapDone'),
+              style: TextStyle(color: LxColors.textSecondary),
+            ),
+        ],
+      ),
     );
   }
 }

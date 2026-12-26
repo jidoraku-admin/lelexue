@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/caption_store.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/textbook_activity.dart';
@@ -218,13 +219,12 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
           : '1、3、5、7、9 是 odd（单数）；2、4、6、8、10 是 even（双数）',
   };
 
-  /// 「听不清？看文字」（听做小活动）：点一下显示这道题的指令原文，看文字不算错；默认先听。
-  String? _textShownFor;
+  /// 听做小活动接共通字幕（EN-T-467）：每题听满两遍后才可看字。
+  final Map<String, int> _plays = {};
 
   Widget _promptRow(ActivityQuestion q) {
     final show = widget.activity == 'count_parts' ? q.prompt : '';
     final canShowText = widget.activity == 'listen_do' && q.prompt.isNotEmpty;
-    final textOn = _textShownFor == q.id;
     return Wrap(
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
@@ -232,15 +232,19 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
         if (q.prompt.isNotEmpty)
           TextButton.icon(
             key: const ValueKey('activity-listen'),
-            onPressed: () => _speech.speak(q.prompt),
+            onPressed: () {
+              setState(() => _plays[q.id] = (_plays[q.id] ?? 0) + 1);
+              _speech.speak(q.prompt);
+            },
             icon: const Icon(Icons.volume_up),
             label: Text(show.isEmpty ? '听一听' : show),
           ),
         if (canShowText)
-          TextButton(
-            key: const ValueKey('activity-show-text'),
-            onPressed: () => setState(() => _textShownFor = textOn ? null : q.id),
-            child: Text(textOn ? q.prompt : '听不清？看文字'),
+          AudioCaption(
+            text: q.prompt,
+            playedCount: _plays[q.id] ?? 0,
+            settings: englishCaptions,
+            resetKey: q.id,
           ),
       ],
     );
