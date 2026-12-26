@@ -10,6 +10,7 @@ import '../data/first_launch_store.dart';
 import '../data/progress_pull_scope.dart';
 import '../data/progress_store.dart';
 import '../data/acceptance_bank.dart';
+import '../data/question_type_bank.dart';
 import '../data/unit_index.dart';
 import '../data/unit_repository.dart';
 import '../domain/unit_summary.dart';
@@ -514,13 +515,25 @@ class _DelayedSkeletonsState extends State<_DelayedSkeletons> {
 UnitStatus unitStatusOf(UnitSummary? s) {
   if (s == null) return UnitStatus.notStarted;
   if (s.complete) return UnitStatus.done;
-  if (s.starsEarned > 0 || s.wordsLearned > 0) return UnitStatus.inProgress;
+  if (s.lessonsTotal > 0 && s.lessonsDone == s.lessonsTotal) {
+    return UnitStatus.done;
+  }
+  if (s.starsEarned > 0 || s.wordsLearned > 0 || s.lessonsLearned > 0) {
+    return UnitStatus.inProgress;
+  }
   return UnitStatus.notStarted;
 }
 
 /// 把本单元星数折成 0～3 颗展示星。
-int unitStarsOf(UnitSummary s) =>
-    s.starsTotal == 0 ? 0 : (s.starsEarned * 3 / s.starsTotal).round();
+int unitStarsOf(UnitSummary s) {
+  final old = s.starsTotal == 0
+      ? 0
+      : (s.starsEarned * 3 / s.starsTotal).round();
+  final byLesson = s.lessonsTotal == 0
+      ? 0
+      : (s.lessonStarsSum / s.lessonsTotal).round();
+  return old > byLesson ? old : byLesson;
+}
 
 class _UnitTile extends StatelessWidget {
   const _UnitTile({
@@ -574,7 +587,11 @@ class _UnitTile extends StatelessWidget {
     try {
       final unit = await const UnitRepository().load(entry.assetPath);
       final progress = await ProgressStore(unitCode: unit.code).load();
-      return UnitSummary.of(unit, progress);
+      Map<String, String> banks = const {};
+      try {
+        banks = await const QuestionTypeBankRepository().load(entry.assetPath);
+      } catch (_) {}
+      return UnitSummary.of(unit, progress, banks: banks);
     } catch (_) {
       return null;
     }
