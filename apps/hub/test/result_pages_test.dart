@@ -116,7 +116,7 @@ void main() {
         t,
         'chemistry',
         w,
-        reward: '一次答对 4 / 5',
+        reward: '一次答对 4 / 5 题',
         primary: '回到课程',
         unified: true,
       );

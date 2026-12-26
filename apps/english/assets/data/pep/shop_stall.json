@@ -35,7 +35,7 @@
     {
      "customer": "Sarah",
      "sentence": "How many apples? Two.",
-     "audio": "How many apples?",
+     "audio": "How many apples? Two.",
      "wants": {
       "apple": 2
      }
@@ -43,7 +43,7 @@
     {
      "customer": "Wu Binbin",
      "sentence": "How many bananas? Three.",
-     "audio": "How many?",
+     "audio": "How many bananas? Three.",
      "wants": {
       "banana": 3
      }
@@ -51,7 +51,7 @@
     {
      "customer": "Mike",
      "sentence": "How many oranges? Four.",
-     "audio": "How many?",
+     "audio": "How many oranges? Four.",
      "wants": {
       "orange": 4
      }
@@ -59,7 +59,7 @@
     {
      "customer": "Chen Jie",
      "sentence": "How many grapes? Five.",
-     "audio": "How many?",
+     "audio": "How many grapes? Five.",
      "wants": {
       "grape": 5
      }
@@ -67,7 +67,7 @@
     {
      "customer": "Sarah",
      "sentence": "How many bananas? One.",
-     "audio": "How many?",
+     "audio": "How many bananas? One.",
      "wants": {
       "banana": 1
      }
@@ -75,7 +75,7 @@
     {
      "customer": "Wu Binbin",
      "sentence": "How many apples? Six.",
-     "audio": "How many apples?",
+     "audio": "How many apples? Six.",
      "wants": {
       "apple": 6
      }
@@ -83,7 +83,7 @@
     {
      "customer": "Mike",
      "sentence": "How many grapes? Three.",
-     "audio": "How many?",
+     "audio": "How many grapes? Three.",
      "wants": {
       "grape": 3
      }
@@ -91,7 +91,7 @@
     {
      "customer": "Chen Jie",
      "sentence": "How many oranges? Two.",
-     "audio": "How many?",
+     "audio": "How many oranges? Two.",
      "wants": {
       "orange": 2
      }

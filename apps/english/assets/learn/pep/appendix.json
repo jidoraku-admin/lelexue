@@ -9,7 +9,7 @@
    "unit": "Unit 1",
    "textbookPage": 78,
    "title": "附录 1 歌曲：问候歌",
-   "goal": "学完你能在歌里认出 Hello! / Hi! 与 What's your name? 这类问候和问名字的句子，并会回答。（只记知识点，不抄歌词，自编）",
+   "goal": "学完你能在歌里认出 Hello! / Hi! 与 What's your name? 这类问候和问名字的句子，并会回答。",
    "points": [
     "Hello!",
     "Hi!",
@@ -43,7 +43,7 @@
    "unit": "Unit 2",
    "textbookPage": 78,
    "title": "附录 1 歌曲：家庭歌",
-   "goal": "学完你能在歌里说出 father、mother、grandmother 等家人，并会用 This is my ___. 介绍。（只记知识点，不抄歌词，自编）",
+   "goal": "学完你能在歌里说出 father、mother、grandmother 等家人，并会用 This is my ___. 介绍。",
    "points": [
     "father",
     "mother",
@@ -78,7 +78,7 @@
    "unit": "Unit 3",
    "textbookPage": 79,
    "title": "附录 1 歌曲：动物园歌",
-   "goal": "学完你能在歌里认出 What's that? 与 It's a ___. 和几种动物。（只记知识点，不抄歌词，自编）",
+   "goal": "学完你能在歌里认出 What's that? 与 It's a ___. 和几种动物。",
    "points": [
     "What's that?",
     "It's a ___.",
@@ -113,7 +113,7 @@
    "unit": "Unit 4",
    "textbookPage": 79,
    "title": "附录 1 歌曲：植物与自然歌",
-   "goal": "学完你能在歌里认出 plant、tree、flower 等词，并会说 We can plant trees.（只记知识点，不抄歌词，自编）",
+   "goal": "学完你能在歌里认出 plant、tree、flower 等词，并会说 We can plant trees.",
    "points": [
     "plant",
     "tree",
@@ -148,7 +148,7 @@
    "unit": "Unit 5",
    "textbookPage": 79,
    "title": "附录 1 歌曲：颜色歌",
-   "goal": "学完你能在歌里认出 red、yellow、blue、green 等颜色，并会说 I like ___.（只记知识点，不抄歌词，自编）",
+   "goal": "学完你能在歌里认出 red、yellow、blue、green 等颜色，并会说 I like ___.",
    "points": [
     "red",
     "yellow",
@@ -184,7 +184,7 @@
    "unit": "Unit 6",
    "textbookPage": 79,
    "title": "附录 1 歌曲：生日歌",
-   "goal": "学完你能在歌里认出 birthday、cake、How old are you?，并会回答年龄。（只记知识点，不抄歌词，自编）",
+   "goal": "学完你能在歌里认出 birthday、cake、How old are you?，并会回答年龄。",
    "points": [
     "birthday",
     "cake",
@@ -220,7 +220,7 @@
    "unit": "Unit 1",
    "textbookPage": 80,
    "title": "Letters and sounds 歌谣：Aa Bb Cc Dd",
-   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。（不抄歌词，例词为自编）",
+   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。",
    "letters": [
     "a",
     "b",
@@ -261,7 +261,7 @@
    "unit": "Unit 2",
    "textbookPage": 80,
    "title": "Letters and sounds 歌谣：Ee Ff Gg Hh",
-   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。（不抄歌词，例词为自编）",
+   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。",
    "letters": [
     "e",
     "f",
@@ -302,7 +302,7 @@
    "unit": "Unit 3",
    "textbookPage": 81,
    "title": "Letters and sounds 歌谣：Ii Jj Kk Ll",
-   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。（不抄歌词，例词为自编）",
+   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。",
    "letters": [
     "i",
     "j",
@@ -343,7 +343,7 @@
    "unit": "Unit 4",
    "textbookPage": 81,
    "title": "Letters and sounds 歌谣：Mm Nn Oo Pp",
-   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。（不抄歌词，例词为自编）",
+   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。",
    "letters": [
     "m",
     "n",
@@ -384,7 +384,7 @@
    "unit": "Unit 5",
    "textbookPage": 82,
    "title": "Letters and sounds 歌谣：Qq Rr Ss Tt Uu",
-   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。（不抄歌词，例词为自编）",
+   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。",
    "letters": [
     "q",
     "r",
@@ -427,7 +427,7 @@
    "unit": "Unit 6",
    "textbookPage": 82,
    "title": "Letters and sounds 歌谣：Vv Ww Xx Yy Zz",
-   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。（不抄歌词，例词为自编）",
+   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。",
    "letters": [
     "v",
     "w",
@@ -559,7 +559,7 @@
   },
   {
    "expId": "e4",
-   "unit": "Unit 3",
+   "unit": "Unit 4",
    "textbookPage": 90,
    "pattern": "Do you like ___?",
    "meaning": "你喜欢___吗？",
@@ -811,7 +811,7 @@
    "revId": "r1",
    "textbookPage": 74,
    "title": "听并认身体部位",
-   "goal": "学完你能听到 arm、ear、eye、hand、mouth 时指出对应的身体部位，并会回应 Nice to meet you. 和递东西时说 This is for you.。（自编，不抄课文）",
+   "goal": "学完你能听到 arm、ear、eye、hand、mouth 时指出对应的身体部位，并会回应 Nice to meet you. 和递东西时说 This is for you.。",
    "points": [
     "arm",
     "ear",
@@ -868,7 +868,7 @@
    "revId": "r2",
    "textbookPage": 75,
    "title": "看图回答：数量、颜色、怎么帮忙",
-   "goal": "学完你能看图用 How many ___? 问数量，用 What colour ___? 问颜色，并说出 We can ___. 的帮忙方式。（自编）",
+   "goal": "学完你能看图用 How many ___? 问数量，用 What colour ___? 问颜色，并说出 We can ___. 的帮忙方式。",
    "points": [
     "How many ___?",
     "What colour ___?",
@@ -902,7 +902,7 @@
    "revId": "r3",
    "textbookPage": 76,
    "title": "读并谈：Being a good guest",
-   "goal": "学完你能说出做客时的礼貌表达：打招呼、说谢谢、说再见，并会用 What's this? 和 Is that a ...? 问答动物。（chant 不抄原文，用自编提示）",
+   "goal": "学完你能说出做客时的礼貌表达：打招呼、说谢谢、说再见，并会用 What's this? 和 Is that a ...? 问答动物。",
    "points": [
     "Hello!",
     "Thank you.",
@@ -959,7 +959,7 @@
    "revId": "r4",
    "textbookPage": 77,
    "title": "Knock! Knock!：敲门、问好、道谢、告别",
-   "goal": "学完你能按顺序用 Hello!、Thank you.、Goodbye! 完成一次礼貌做客。Goodbye 只在本页出现。（自编）",
+   "goal": "学完你能按顺序用 Hello!、Thank you.、Goodbye! 完成一次礼貌做客。Goodbye 只在本页出现。",
    "points": [
     "Knock! Knock!",
     "Hello!",

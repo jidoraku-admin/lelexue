@@ -820,7 +820,9 @@ class _LessonListPageState extends State<LessonListPage> {
       children: [
         lamp('学', lessonLearned(d.progress, lesson, unit: d.unit)),
         lamp('玩', lessonPlayDone(d.progress, lesson, unit: d.unit)),
-        lamp('小测', lessonQuizDone(d.progress, lesson, unit: d.unit)),
+        // 没有小测步骤的课不显示「小测」灯（否则永远是未完成，主按钮却写「本课完成」）。
+        if (lesson.steps.any((s) => s.kind == LessonStepKind.quiz))
+          lamp('小测', lessonQuizDone(d.progress, lesson, unit: d.unit)),
       ],
     );
   }
