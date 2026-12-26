@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'crossword_page.dart';
 import 'dialogue_play_page.dart';
+import 'english_settlement.dart';
 import 'exam_hall_page.dart';
 import 'fish_food_page.dart';
 import 'fragment_word_page.dart';
@@ -37,7 +38,10 @@ final Map<String, LessonPlayGame> lessonPlayGames = {
     '碎片拼词',
     (p, n) => FragmentWordPage(assetPath: p, lesson: n),
   ),
-  'crossword': LessonPlayGame('交叉填字', (p, n) => CrosswordPage(assetPath: p, lesson: n)),
+  'crossword': LessonPlayGame(
+    '交叉填字',
+    (p, n) => CrosswordPage(assetPath: p, lesson: n),
+  ),
   'sort_basket': LessonPlayGame('分拣篮', (p, n) => GuessSortPage(assetPath: p)),
   'sentence_blocks': LessonPlayGame(
     '句子积木',
@@ -80,4 +84,20 @@ lessonStepGameBuilders = {
       DialoguePlayPage(assetPath: p, lesson: n, onResult: f),
   'match_clear': (p, n, f) =>
       MatchClearPage(assetPath: p, lesson: n, onResult: f),
+};
+
+/// 练一练（EN-T-494）：把课内练的玩法嵌套播放，每局结束只回传成绩，由练一练统一结算。
+final Map<
+  String,
+  Widget Function(String assetPath, int lesson, void Function(GameOutcome))
+>
+lessonEmbeddedBuilders = {
+  'word_drag': (p, n, f) =>
+      WordDragPage(assetPath: p, lesson: n, onFinished: f),
+  'sentence_tap': (p, n, f) =>
+      SentenceTapPage(assetPath: p, lesson: n, onFinished: f),
+  'dialogue_play': (p, n, f) =>
+      DialoguePlayPage(assetPath: p, lesson: n, onFinished: f),
+  'match_clear': (p, n, f) =>
+      MatchClearPage(assetPath: p, lesson: n, onFinished: f),
 };

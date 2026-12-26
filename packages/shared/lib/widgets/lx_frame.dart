@@ -42,3 +42,38 @@ class LxContentFrame extends StatelessWidget {
     );
   }
 }
+
+/// 学页内容区（S-76-h）：内容比可用高度矮时垂直居中，避免下方大片空白；
+/// 内容更高时照常滚动，起点与滚动行为与普通 SingleChildScrollView 一致。
+/// 父级高度无界（已处在滚动容器里）时退化为普通滚动，不强行撑高。
+class LxCenteredScroll extends StatelessWidget {
+  const LxCenteredScroll({
+    super.key,
+    required this.child,
+    this.crossAxisAlignment = CrossAxisAlignment.start,
+  });
+
+  final Widget child;
+
+  /// 水平方向对齐；默认靠左，与原学页文字一致。
+  final CrossAxisAlignment crossAxisAlignment;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, c) {
+        if (!c.hasBoundedHeight) return SingleChildScrollView(child: child);
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: c.maxHeight),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: crossAxisAlignment,
+              children: [child],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

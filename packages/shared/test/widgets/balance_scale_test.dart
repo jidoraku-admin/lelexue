@@ -25,4 +25,15 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byKey(const Key('balance-scale-hint')), findsOneWidget);
   });
+
+  testWidgets('S-76-d：天平状态进语义树', (tester) async {
+    final h = tester.ensureSemantics();
+    await tester.pumpWidget(const MaterialApp(
+        home: Scaffold(body: BalanceScale(left: 5, right: 3))));
+    expect(find.bySemanticsLabel('天平：左盘更重'), findsOneWidget);
+    await tester.pumpWidget(const MaterialApp(
+        home: Scaffold(body: BalanceScale(left: 3, right: 3))));
+    expect(find.bySemanticsLabel('天平：两盘一样重'), findsOneWidget);
+    h.dispose();
+  });
 }

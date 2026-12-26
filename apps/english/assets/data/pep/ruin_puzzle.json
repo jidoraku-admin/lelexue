@@ -161,11 +161,11 @@
     {
      "id": "u4-p3",
      "title": "小花园",
-     "zh": "我们怎么帮忙？我们可以给花浇水。植物需要空气、水和阳光。",
+     "zh": "我们怎么帮忙？我们可以给花浇水。谢谢你。",
      "chunks": [
       "How can we help?",
       "We can water the flowers.",
-      "Plants need air, water and sun."
+      "Thank you."
      ]
     }
    ]
@@ -233,11 +233,12 @@
     {
      "id": "u6-p2",
      "title": "买东西",
-     "zh": "有几个苹果？两个。一共十元，给你。",
+     "zh": "有几个苹果？两个。一共十元。给你。",
      "chunks": [
       "How many apples?",
       "Two.",
-      "That's ten yuan, please."
+      "That's ten yuan, please.",
+      "Here you are."
      ]
     },
     {
