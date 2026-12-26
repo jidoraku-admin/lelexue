@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/lx_ui.dart';
 
 /// 「闯·实验配方」的电解水台面（水电解器：中间注水管、左右各一支带活塞的玻璃管、两个电极，右边直流电源）。
 /// 台面状态（字符串键值，坐标系同 [recipeBenchSize]）：
@@ -47,12 +48,16 @@ void paintWaterScene(Canvas canvas, Map<String, String> st) {
 
   void text(String t, Offset at, [double size = 10, Color? color]) {
     TextPainter(
-      text: TextSpan(
-        text: t,
-        style: TextStyle(color: color ?? _ink, fontSize: size),
-      ),
-      textDirection: TextDirection.ltr,
-    )
+        text: TextSpan(
+          text: t,
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            color: color ?? _ink,
+            fontSize: size,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )
       ..layout()
       ..paint(canvas, at);
   }
@@ -175,9 +180,17 @@ void paintWaterScene(Canvas canvas, Map<String, String> st) {
     // 刻度：负极管 4 格，正极管 2 格
     for (var i = 1; i <= 4; i++) {
       final y = _waterTop + i * 14.0;
-      canvas.drawLine(Offset(_negX - 5, y), Offset(_negX, y), line..strokeWidth = 1.2);
+      canvas.drawLine(
+        Offset(_negX - 5, y),
+        Offset(_negX, y),
+        line..strokeWidth = 1.2,
+      );
       if (i <= 2) {
-        canvas.drawLine(Offset(_posX - 5, y), Offset(_posX, y), line..strokeWidth = 1.2);
+        canvas.drawLine(
+          Offset(_posX - 5, y),
+          Offset(_posX, y),
+          line..strokeWidth = 1.2,
+        );
       }
     }
     line.strokeWidth = 2.2;

@@ -188,9 +188,9 @@ void main() {
           .readAsStringSync(),
     ) as Map;
     for (final s in ['cd003', 'cd010']) {
-      final q = (d['questions'] as List)
-          .cast<Map>()
-          .firstWhere((q) => (q['id'] as String).endsWith(s));
+      final q = (d['questions'] as List).cast<Map>().firstWhere(
+        (q) => (q['id'] as String).endsWith(s),
+      );
       expect((q['stem'] as Map)['text'], contains('What colours do you like?'));
       final o = (q['options'] as List).cast<Map>();
       expect(
@@ -198,6 +198,38 @@ void main() {
         s == 'cd003' ? 'like' : 'I like purple and brown.',
       );
       expect(jsonEncode(q), isNot(contains('too')));
+    }
+  });
+
+  test('U4–6 题目 lesson 标注按教材页（第二轮 B2-15）', () {
+    int lesson(int u, int n) {
+      final d = jsonDecode(
+        File('assets/data/pep/question_bank/unit${u}_choose.json')
+            .readAsStringSync(),
+      ) as Map;
+      final id = 'english.g3.pep.u0$u.ch${n.toString().padLeft(3, '0')}';
+      return (d['questions'] as List).cast<Map>().firstWhere(
+            (q) => q['id'] == id,
+          )['lesson']
+          as int;
+    }
+
+    for (final n in [16, 17]) {
+      expect(lesson(4, n), 1);
+    }
+    for (final n in [13, 14, 19, 20, 21]) {
+      expect(lesson(5, n), 1);
+    }
+    for (var n = 35; n <= 42; n++) {
+      expect(lesson(6, n), 2);
+    }
+  });
+
+  test('orange 释义按教材 p52/附录 3 是「橙红色」', () {
+    for (final f in ['unit5.json', 'match_clear.json', 'cards/unit5.json']) {
+      final t = File('assets/data/pep/$f').readAsStringSync();
+      expect(t.contains('"zh": "橙色"'), isFalse, reason: f);
+      expect(t.contains('"zh": "橙红色"'), isTrue, reason: f);
     }
   });
 }

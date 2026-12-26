@@ -124,4 +124,36 @@ void main() {
     expect(jsonEncode(_read('chemistry_unit6_experiments.json')),
         contains('实验 6-2（P133）'));
   });
+
+  test('第五批 T16：供氧器按教材要求，不再有加湿过滤仓', () {
+    final all = jsonEncode(_read('chemistry_unit4_5_build.json')) +
+        jsonEncode(_read('chemistry_build_run.json')) +
+        jsonEncode(_read('chemistry_lesson_questions.json'));
+    expect(all, isNot(contains('加湿')));
+    expect(all, isNot(contains('过滤仓')));
+    expect(all, contains('携带方便、操作简单、安全可靠、成本较低'));
+  });
+
+  test('第七批 O13：含杂质计算超纲，删 ps-u05-k007，fw-u05-k007 不再要求纯净物', () {
+    final levels = (_read('chemistry_pour_sort.json') as Map)['levels'] as List;
+    expect(levels.any((e) => e['id'] == 'ps-u05-k007'), isFalse);
+    expect(levels.any((e) => e['id'] == 'ps-u05-k007-b'), isTrue);
+    expect(jsonEncode(_read('chemistry_fragment_words.json')),
+        isNot(contains('"纯","净","物"')));
+  });
+
+  test('第六批 T9b/O8/O9/T15b：能量变化只分放热/吸热，无电池；石油无「工业的血液」', () {
+    final levels =
+        (_read('chemistry_pour_sort.json') as Map)['levels'] as List? ??
+            const [];
+    final raw = File('$_dir/chemistry_pour_sort.json').readAsStringSync();
+    expect(raw, isNot(contains('ps-u07-k005-b')));
+    for (final w in ['铅酸蓄电池', '干电池给手电筒', '煅烧石灰石', '氢氧燃料电池', '纽扣电池']) {
+      expect(raw, isNot(contains(w)), reason: w);
+    }
+    expect(raw, contains('"id": "ps-u07-k005"'));
+    expect(levels, isA<List>());
+    expect(File('$_dir/chemistry_fragment_words.json').readAsStringSync(),
+        isNot(contains('工业的血液')));
+  });
 }

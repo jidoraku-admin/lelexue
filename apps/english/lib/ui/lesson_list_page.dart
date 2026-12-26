@@ -62,6 +62,8 @@ class _Loaded {
     this.unavailable = const {},
     this.stepGames = const {},
     this.stepGamesByLesson = const {},
+    this.maxGames = 2,
+    this.activities = const <String>{},
   ]);
   final Set<String> unavailable;
 
@@ -70,6 +72,12 @@ class _Loaded {
 
   /// 某课单独指定的步骤玩法（stepGamesByLesson）。
   final Map<int, Map<String, String>> stepGamesByLesson;
+
+  /// 课页每课最多显示的动手游戏数（EN-T-513 减入口）。
+  final int maxGames;
+
+  /// 课本活动（EN-T-511）：不计入每课游戏上限。
+  final Set<String> activities;
   final Map<int, LessonScript> scripts;
   final Map<int, List<String>> play;
   final Map<String, String> banks;
@@ -101,6 +109,8 @@ class _LessonListPageState extends State<LessonListPage> {
     var play = const <int, List<String>>{};
     var stepGames = const <String, String>{};
     var byLesson = const <int, Map<String, String>>{};
+    var maxGames = 2;
+    final activities = <String>{};
     try {
       final src = await englishBundle.loadString(
         'assets/data/lesson_play.json',
@@ -111,6 +121,7 @@ class _LessonListPageState extends State<LessonListPage> {
           .substring(widget.assetPath.lastIndexOf('/') + 1)
           .replaceAll('.json', '');
       parseLessonPlayForUnit(src, unitKey).forEach((n, ids) {
+        activities.addAll(ids);
         play = {
           ...play,
           n: [...?play[n], ...ids.where((i) => !(play[n] ?? const []).contains(i))],
@@ -118,6 +129,7 @@ class _LessonListPageState extends State<LessonListPage> {
       });
       stepGames = parseLessonStepGames(src);
       byLesson = parseLessonStepGamesByLesson(src);
+      maxGames = parseLessonMaxGames(src);
     } catch (_) {}
     final unavailable = await unavailableLessonGames(widget.assetPath, [
       for (final ids in play.values) ...ids,
@@ -134,6 +146,8 @@ class _LessonListPageState extends State<LessonListPage> {
       unavailable,
       stepGames,
       byLesson,
+      maxGames,
+      activities,
     );
   }
 
@@ -745,12 +759,16 @@ class _LessonListPageState extends State<LessonListPage> {
 
   /// 动手玩（EN-T-386）：本课「练」里的游戏玩法，数据来自 lesson_play.json。
   List<Widget> _playRow(_Loaded d, Lesson lesson) {
-    final games = [
+    List<MapEntry<String, LessonPlayGame>> pick(bool activity) => [
       for (final id in d.play[lesson.number] ?? const <String>[])
         // EN-T-505：本单元没有数据的游戏不显示（灰按钮像内部备注，点不动）。
-        if (lessonPlayGames[id] != null && !d.unavailable.contains(id))
+        if (d.activities.contains(id) == activity &&
+            lessonPlayGames[id] != null &&
+            !d.unavailable.contains(id))
           MapEntry(id, lessonPlayGames[id]!),
     ];
+    // EN-T-513：每课只留前几个有数据的游戏；课本活动（EN-T-511）不计入上限。
+    final games = [...pick(false).take(d.maxGames), ...pick(true)];
     if (games.isEmpty) return const [];
     return [
       Wrap(
