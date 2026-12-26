@@ -47,10 +47,15 @@ const Map<String, String> recipeZoneLabels = {
   'wpos': '正极管口',
   'wpower': '直流电源',
   'wnote': '实验记录',
+  // 燃烧条件台面（burn）
+  'bbeaker': '烧杯热水',
+  'bunder': '水中',
+  'bplate': '铜片',
+  'bnote': '实验记录',
 };
 
-/// 台面画法：heat＝加热试管，change＝辨别变化，gas＝气体制取装置，co2＝二氧化碳制取，water＝电解水。
-const Set<String> recipeBenchScenes = {'heat', 'change', 'gas', 'co2', 'water'};
+/// 台面画法：heat＝加热试管，change＝辨别变化，gas＝气体制取装置，co2＝二氧化碳制取，water＝电解水，burn＝燃烧条件。
+const Set<String> recipeBenchScenes = {'heat', 'change', 'gas', 'co2', 'water', 'burn'};
 
 /// 一步里要完成的一次真操作：把「卡」放到台面的「位置」，成功后台面状态按 [effect] 更新。
 class RecipeOp {

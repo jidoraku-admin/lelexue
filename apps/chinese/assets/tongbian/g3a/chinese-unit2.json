@@ -1670,17 +1670,6 @@
         "answerIndex": 1
       },
       {
-        "id": "sfw56",
-        "lesson": 5,
-        "sentence": "这两个句子是___关系，不分主次。",
-        "options": [
-          "对立",
-          "凌乱",
-          "并列"
-        ],
-        "answerIndex": 2
-      },
-      {
         "id": "sfw57",
         "lesson": 5,
         "sentence": "一列高速___从站台缓缓驶出。",
