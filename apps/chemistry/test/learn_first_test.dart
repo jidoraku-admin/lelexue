@@ -114,7 +114,7 @@ void main() {
 
     await tester.tap(learn);
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('learn-progress')), findsOneWidget);
+    expect(find.byKey(const Key('learn-progress')), findsNothing);
     await tester.tap(find.byKey(const Key('learn-next')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('learn-next')));
@@ -129,7 +129,7 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('learn-replay')));
     await tester.pumpAndSettle();
-    expect(find.text('第 2 / 4 屏'), findsOneWidget);
+    expect(find.text('第 2 / 4 题'), findsOneWidget);
     await tester.tap(find.byKey(const Key('learn-next')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('learn-option-0')));

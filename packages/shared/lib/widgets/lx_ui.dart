@@ -913,6 +913,68 @@ class _Lights extends StatelessWidget {
       );
 }
 
+/// 学→练→闯环节指示条（S-76-c）：默认只是指示（不可点，读屏播报「第几步，共三步」）；
+/// 传 [onSelect] 时才可点，点击跳到对应环节，各科行为一致。
+class LessonPhaseStrip extends StatelessWidget {
+  const LessonPhaseStrip({
+    super.key,
+    required this.subject,
+    required this.phase,
+    this.onSelect,
+  });
+
+  final String subject;
+  final int phase;
+  final ValueChanged<int>? onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = LxColors.subjectColor(subject);
+    return Row(
+      children: [
+        for (var i = 0; i < 3; i++)
+          Expanded(
+            child: Semantics(
+              button: onSelect != null,
+              selected: i == phase,
+              label: '第 ${i + 1} 步，共 3 步：${LessonScaffold.phases[i]}'
+                  '${i == phase ? "，当前" : i < phase ? "，已完成" : ""}',
+              excludeSemantics: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: onSelect == null ? null : () => onSelect!(i),
+                child: Container(
+                  key: Key('lesson-phase-$i'),
+                  height: 32,
+                  margin: EdgeInsets.only(right: i < 2 ? 8 : 0),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: i == phase
+                        ? color
+                        : i < phase
+                            ? LxColors.subjectTint(subject)
+                            : Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Text(
+                    LessonScaffold.phases[i],
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: i == phase
+                          ? Colors.white
+                          : LxColors.subjectTextColor(subject),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 /// 课内外框（§5.4）：顶栏（✕、课名·环节、右槽）、学→练→闯分段条、进度、题干区、反馈面板插槽。
 class LessonScaffold extends StatelessWidget {
   const LessonScaffold({
@@ -950,7 +1012,6 @@ class LessonScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = LxColors.subjectColor(subject);
     final ratio = total <= 0 ? 0.0 : (step / total).clamp(0.0, 1.0);
     return Scaffold(
       backgroundColor: LxColors.background,
@@ -990,37 +1051,7 @@ class LessonScaffold extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Row(
-                  children: [
-                    for (var i = 0; i < 3; i++)
-                      Expanded(
-                        child: Container(
-                          key: Key('lesson-phase-$i'),
-                          height: 32,
-                          margin: EdgeInsets.only(right: i < 2 ? 8 : 0),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: i == phase
-                                ? color
-                                : i < phase
-                                    ? LxColors.subjectTint(subject)
-                                    : Colors.white,
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Text(
-                            phases[i],
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                              color: i == phase
-                                  ? Colors.white
-                                  : LxColors.subjectTextColor(subject),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
+                child: LessonPhaseStrip(subject: subject, phase: phase),
               ),
               if (total > 0)
                 Padding(

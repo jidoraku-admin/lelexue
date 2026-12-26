@@ -48,6 +48,19 @@ ExplainScreenVisual explainScreenVisual(String text, IconData fallback) {
   return ExplainScreenVisual(icons, words);
 }
 
+/// 本屏文字里没有可配图的词时，改用本课其他屏出现的英文词配图（仍是专门图标，不是主题图标）。
+ExplainScreenVisual explainLessonVisual(
+  ExplainLesson lesson,
+  String text,
+  IconData fallback,
+) {
+  final own = explainScreenVisual(text, fallback);
+  if (own.words.isNotEmpty) return own;
+  final all = lesson.script.sections.map((s) => s.value).join(' ');
+  final shared = explainScreenVisual(all, fallback);
+  return shared.words.isNotEmpty ? shared : own;
+}
+
 const _sectionIcon = {
   '是什么': Icons.lightbulb_outline,
   '为什么': Icons.help_outline,
@@ -104,7 +117,8 @@ class EnglishExplainScreens extends StatelessWidget {
           _ScreenCard(
             title: s.key,
             text: s.key == '演示' ? explainDemoHint(s.value) : s.value,
-            visual: explainScreenVisual(
+            visual: explainLessonVisual(
+              lesson,
               s.value,
               _sectionIcon[s.key] ?? Icons.menu_book,
             ),
