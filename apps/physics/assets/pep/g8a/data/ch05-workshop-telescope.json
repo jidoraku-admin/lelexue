@@ -76,10 +76,10 @@
       "focal": 15
     },
     {
-      "id": "convex5",
+      "id": "convex10",
       "kind": "convex",
-      "label": "凸透镜 焦距 5 厘米",
-      "focal": 5
+      "label": "凸透镜 焦距 10 厘米",
+      "focal": 10
     },
     {
       "id": "concave",
