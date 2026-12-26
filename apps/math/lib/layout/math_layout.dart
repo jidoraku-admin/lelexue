@@ -81,16 +81,56 @@ class MathSvg extends StatelessWidget {
 
 /// 练习页骨架：题面可滚动，操作按钮（检查/下一题等）固定在底部，
 /// 任何屏高（含 360×640 小屏）下按钮都在屏内，孩子不会以为卡住。
+/// 出现或内容变化时，把自己滚进可见区（反馈文字别被固定按钮挡在屏外）。
+class MathEnsureVisible extends StatefulWidget {
+  const MathEnsureVisible({super.key, required this.child});
+  final Widget child;
+
+  @override
+  State<MathEnsureVisible> createState() => _MathEnsureVisibleState();
+}
+
+class _MathEnsureVisibleState extends State<MathEnsureVisible> {
+  void _show() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted) {
+      Scrollable.ensureVisible(
+        context,
+        duration: const Duration(milliseconds: 200),
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      );
+    }
+  });
+
+  @override
+  void initState() {
+    super.initState();
+    _show();
+  }
+
+  @override
+  void didUpdateWidget(MathEnsureVisible old) {
+    super.didUpdateWidget(old);
+    _show();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
 class MathPinnedActions extends StatelessWidget {
   const MathPinnedActions({
     super.key,
     required this.content,
     required this.actions,
     this.horizontal = 24,
+    this.header,
   });
 
   final Widget content;
   final Widget actions;
+
+  /// 固定在顶部、不随内容滚动的部分（如题号和题干），反馈出现时题干不会滚出屏。
+  final Widget? header;
 
   /// 内容区左右留白；窄屏上并排多列时可调小。
   final double horizontal;
@@ -98,9 +138,19 @@ class MathPinnedActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
+      if (header != null)
+        Padding(
+          padding: EdgeInsets.fromLTRB(horizontal, 16, horizontal, 0),
+          child: header,
+        ),
       Expanded(
         child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(horizontal, 24, horizontal, 8),
+          padding: EdgeInsets.fromLTRB(
+            horizontal,
+            header == null ? 24 : 12,
+            horizontal,
+            24,
+          ),
           child: content,
         ),
       ),

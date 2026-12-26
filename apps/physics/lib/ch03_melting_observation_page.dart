@@ -92,12 +92,26 @@ class _Ch03MeltingObservationPageState
               _t('predictionTemplate')
                   .replaceAll('{label}', _t(_prediction!.textKey)),
             ),
-            LxButton.primary(
-              key: const Key('melt-step'),
-              onPressed: _seenAll || _compared
-                  ? null
-                  : () => setState(() => _minute++),
-              label: _t('step'),
+            Wrap(
+              spacing: 8,
+              children: [
+                LxButton.primary(
+                  key: const Key('melt-step'),
+                  expand: false,
+                  onPressed: _seenAll || _compared
+                      ? null
+                      : () => setState(() => _minute++),
+                  label: _t('step'),
+                ),
+                LxButton.secondary(
+                  key: const Key('melt-skip'),
+                  expand: false,
+                  onPressed: _seenAll || _compared
+                      ? null
+                      : () => setState(() => _minute = c.points.last[0]),
+                  label: _t('skip'),
+                ),
+              ],
             ),
             Text(
               _t('minuteTemplate')

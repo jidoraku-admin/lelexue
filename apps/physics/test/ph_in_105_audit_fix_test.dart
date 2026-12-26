@@ -89,4 +89,32 @@ void main() {
     final minF = focals.reduce((a, b) => a < b ? a : b);
     expect(maxF / minF, lessThanOrEqualTo(3));
   });
+
+  test('第六轮：折射数据不含折射率字段（教材不涉及）', () {
+    final t = File('$dir/ch04-observation-refraction.json').readAsStringSync();
+    expect(t.contains('"indices"'), isFalse);
+    expect(t.contains('折射率'), isFalse);
+  });
+
+  test('第七轮：文案类确认错已改（报告 §2 #3、#11–#21）', () {
+    String r(String f) => File('$dir/$f').readAsStringSync();
+    expect(r('ch02-review.json').contains('同一音叉发出的两个声音'), isFalse);
+    final app = r('ch01_application.json');
+    expect(app.contains('哪两样'), isFalse);
+    expect(app.contains('按停表'), isFalse);
+    expect(app.contains('看回声故事'), isFalse);
+    expect(app.contains('以谁为标准在看'), isFalse);
+    for (final f in [
+      'ch03-temperature-concept.json',
+      'ch03-thermometer-reading.json',
+      'ch03-sublimation-concept.json',
+    ]) {
+      final t = r(f);
+      expect(t.contains('看回声故事'), isFalse, reason: f);
+      expect(RegExp(r'[ "]-\d+ ℃').hasMatch(t), isFalse, reason: f);
+    }
+    expect(r('ch03-boss.json').contains('立即停止沸腾'), isFalse);
+    final echo = File('lib/learn/learn_sim_echo.dart').readAsStringSync();
+    expect(echo.contains('[5, 10, 20, 34, 68]'), isTrue);
+  });
 }

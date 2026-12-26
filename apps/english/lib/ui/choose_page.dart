@@ -25,6 +25,7 @@ class _ChoosePageState extends State<ChoosePage> {
   int _current = 0;
   int _score = 0;
   JudgeVerdict? _verdict;
+  bool _answered = false;
 
   void _choose(int index) {
     final q = widget.questions[_current];
@@ -34,8 +35,12 @@ class _ChoosePageState extends State<ChoosePage> {
       optionCount: q.options.length,
     );
     setState(() {
+      // 只有第一次作答计分；答错后改选对了不再加分。
+      if (!_answered) {
+        _score += j.score;
+        _answered = true;
+      }
       _verdict = j.verdict;
-      _score += j.score;
     });
   }
 
@@ -48,6 +53,7 @@ class _ChoosePageState extends State<ChoosePage> {
     setState(() {
       _current++;
       _verdict = null;
+      _answered = false;
     });
   }
 
@@ -64,12 +70,16 @@ class _ChoosePageState extends State<ChoosePage> {
         learned: [
           for (final q in widget.questions)
             if (q.explanation.isNotEmpty)
-              SettlementLearnedItem(title: q.stem, explanation: q.explanation),
+              SettlementLearnedItem(
+                title: q.options[q.answerIndex],
+                explanation: q.explanation,
+              ),
         ],
         onReplay: () => setState(() {
           _current = 0;
           _score = 0;
           _verdict = null;
+          _answered = false;
         }),
         onBack: () => Navigator.of(context).maybePop(),
       );
@@ -86,10 +96,11 @@ class _ChoosePageState extends State<ChoosePage> {
           stemText: q.stem,
           options: q.options,
           onChoose: _choose,
+          isCorrect: (i) => i == q.answerIndex,
         ),
         if (_verdict != null) ...[
           Text(
-            _verdict == JudgeVerdict.correct ? '答对了！' : '再想想：${q.explanation}',
+            _verdict == JudgeVerdict.correct ? '答对了！' : '再想想：${q.explanation}（可以改选别的答案再试一次）',
             key: const Key('chp-feedback'),
           ),
           FeedbackButton(questionId: q.id),

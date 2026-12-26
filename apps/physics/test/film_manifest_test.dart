@@ -81,6 +81,17 @@ void main() {
     }
   }
 
+  // 决定 0095：可选起止秒数（一部单元片挂到多课时，本课只放这一段；没填就从头放）。
+  // 只能写在已定稿条目上，0 ≤ startSec < endSec。
+  void checkRange(String where, Map<String, dynamic> e) {
+    final s = e['startSec'], t = e['endSec'];
+    if (s == null && t == null) return;
+    expect(e['status'], '已定稿', reason: '$where 待片不得写起止');
+    expect(s is num && s >= 0, isTrue, reason: '$where startSec');
+    expect(t is num && s is num && t > s, isTrue,
+        reason: '$where endSec 须大于 startSec');
+  }
+
   test('清单逐课覆盖 22 课与 6 个单元，课键与讲解稿一致', () {
     expect(lessons.map((e) => e['lessonId']).toSet(), scripts.keys.toSet());
     expect(lessons.length, 22);
@@ -93,7 +104,15 @@ void main() {
     for (final l in lessons) {
       final e = l['explain'] as Map<String, dynamic>;
       checkEntry('${l['lessonId']} 讲解片', e);
+      checkRange('${l['lessonId']} 讲解片', e);
       (e['status'] == '已定稿' ? done : pending).add(l['lessonId'] as String);
+    }
+    // 决定 0095：单元级条目（绪言、课外实践等不属于某一课的整部片），可无
+    for (final f in (m['unitFilms'] as List? ?? const []).cast<Map<String, dynamic>>()) {
+      final who = '第 ${f['unit']} 单元 ${f['title']}';
+      expect((f['title'] as String? ?? '').isNotEmpty, isTrue, reason: '$who 片名');
+      checkEntry(who, f['film'] as Map<String, dynamic>);
+      checkRange(who, f['film'] as Map<String, dynamic>);
     }
     for (final u in units) {
       checkEntry('第 ${u['unit']} 单元故事片', u['storyFilm'] as Map<String, dynamic>);
@@ -101,6 +120,15 @@ void main() {
     // ignore: avoid_print
     print('已接入 ${done.length} 课：$done；待片 ${pending.length} 课：$pending');
     expect(done.length + pending.length, 22);
+  });
+
+  test('起止秒数检查能识别不合规条目（决定 0095）', () {
+    expect(() => checkRange('x', {'status': '待片', 'startSec': 1, 'endSec': 2}),
+        throwsA(isA<TestFailure>()));
+    expect(() => checkRange('x', {'status': '已定稿', 'startSec': 5, 'endSec': 5}),
+        throwsA(isA<TestFailure>()));
+    checkRange('x', {'status': '已定稿', 'startSec': 0, 'endSec': 12.5});
+    checkRange('x', {'status': '待片'});
   });
 
   test('app 内清单副本与 docs 清单一致', () {
@@ -126,17 +154,16 @@ void main() {
     expect(applyFilmManifest(scripts, 'bad'), same(scripts));
   });
 
-  // 待片课：学页第一屏出文字讲解兜底，不出播放入口。
+  // 没有片的课（讲解稿不套清单，即待片时的样子）：学页第一屏出文字讲解兜底，不出播放入口。
+  // 12-26 起清单 22 课都已定稿，这里直接用不套清单的讲解数据。
   final texts = parseLearnTexts(
     File('assets/pep/g8a/learn/ui.json').readAsStringSync(),
   );
-  for (final key in ['ch01-l2', 'ch03-l3', 'ch06-l2']) {
-    testWidgets('$key 待片显示文字兜底', (t) async {
+  for (final key in ['ch03-l1', 'ch03-l3', 'ch03-l4']) {
+    testWidgets('$key 无片显示文字兜底', (t) async {
       t.view.physicalSize = const Size(390, 900);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
-      final entry = lessons.firstWhere((e) => e['lessonId'] == key);
-      expect((entry['explain'] as Map)['status'], '待片');
       await t.pumpWidget(
         MaterialApp(
           home: LearnLessonPage(

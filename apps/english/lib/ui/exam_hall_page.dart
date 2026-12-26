@@ -158,9 +158,9 @@ class _ExamHallPageState extends State<ExamHallPage> {
         firstTryCorrect: r.stages.where((s) => s.totalWrong == 0).length,
         total: total,
         learned: [
-          if (r.scrollTitle.isNotEmpty)
+          if (r.learned.isEmpty && r.scrollTitle.isNotEmpty)
             SettlementLearnedItem(
-              title: '古籍：${r.scrollTitle}',
+              title: r.scrollTitle,
               explanation: r.scrollText.isNotEmpty
                   ? r.scrollText
                   : r.scrollTitle,

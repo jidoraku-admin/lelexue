@@ -27,23 +27,21 @@ void main() {
     expect(next.label, '下一步：学');
     expect(next.onPressed, isNotNull);
     expect(find.byKey(const ValueKey<String>('learn-1')), findsNothing);
-    expect(find.byKey(const ValueKey<String>('step-1-word')), findsNothing);
+    expect(find.byKey(const ValueKey<String>('practice-1')), findsNothing);
     for (final n in [1, 2]) {
       final more = find.byKey(ValueKey<String>('more-$n'));
       tester.widget<LxButton>(more).onPressed!();
       await tester.pumpAndSettle();
     }
+    // EN-T-494：认读/听选/补全对话/本课小测并成一个「练一练」，后一课未解锁时点不开。
     final locked = tester.widget<LxButton>(
-      find.byKey(const ValueKey<String>('step-2-listen')),
+      find.byKey(const ValueKey<String>('practice-2')),
     );
     expect(locked.onPressed, isNull);
     expect(locked.label.contains('🔒'), isFalse);
-    expect(
-      find.byKey(const ValueKey<String>('step-lock-2-listen')),
-      findsOneWidget,
-    );
+    expect(find.byKey(const ValueKey<String>('step-2-listen')), findsNothing);
     final open = tester.widget<LxButton>(
-      find.byKey(const ValueKey<String>('step-1-word')),
+      find.byKey(const ValueKey<String>('practice-1')),
     );
     expect(open.onPressed, isNotNull);
     expect(
@@ -55,6 +53,6 @@ void main() {
         .widget<LxButton>(find.byKey(const ValueKey<String>('more-1')))
         .onPressed!();
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey<String>('step-1-word')), findsNothing);
+    expect(find.byKey(const ValueKey<String>('practice-1')), findsNothing);
   });
 }

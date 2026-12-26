@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 /// - bubbles：none / check（气密性）/ air（刚冒出的是空气）/ steady（连续均匀）
 /// - jar：none（空瓶在桌上）/ filled（装满水盖着玻璃片）/ water（倒扣在水槽里）/
 ///   gas（正在收集）/ capped（水下盖好）/ table（正放在桌上）
+/// - test：none / relight（带火星的木条伸进正放在桌上的集气瓶，复燃）
 /// 只用 CustomPaint 静态画，柔和色，不闪烁（0043）。
 
 const Rect gasStandZone = Rect.fromLTWH(4, 46, 26, 128);
@@ -278,6 +279,31 @@ void paintGasScene(Canvas canvas, Map<String, String> st) {
         );
       }
       if (jar != 'water') text('氧气', const Offset(_jarX + 6, 112));
+  }
+
+  // 检验氧气：带火星的木条伸进瓶里复燃
+  if (s('test', 'none') == 'relight' && jar == 'table') {
+    canvas.drawLine(
+      const Offset(tableX + 44, 108),
+      const Offset(tableX + 14, 156),
+      Paint()
+        ..color = const Color(0xFF9C6B3F)
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.drawCircle(
+      const Offset(tableX + 14, 156),
+      6,
+      Paint()..color = const Color(0xCCF6A03C),
+    );
+    canvas.drawCircle(
+      const Offset(tableX + 14, 156),
+      2.6,
+      Paint()..color = const Color(0xFFFFF2B0),
+    );
+    text('木条复燃：是氧气', const Offset(tableX - 6, 94), 9);
+  } else if (jar == 'table') {
+    text('收集到的氧气', const Offset(tableX - 14, 178), 9);
   }
 
   // 气泡
