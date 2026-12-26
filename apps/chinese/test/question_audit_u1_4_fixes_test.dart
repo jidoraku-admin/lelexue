@@ -167,4 +167,15 @@ void main() {
     expect(_answer(q), '山坡');
     expect(q['options'], isNot(contains('炎热')));
   });
+
+  test('第七批：U4 sfx45 绍兴、U2 sfw56 已删；U3/U4 sfx17 换教材词', () {
+    expect(jsonEncode(_json('chinese-unit2.json')), isNot(contains('"id":"sfw56"')));
+    expect(jsonEncode(_json('chinese-unit4.json')), isNot(contains('绍兴')));
+    final a = _byId(_json('chinese-unit3.json'), 'sfx17');
+    expect(a['sentence'], contains('包___'));
+    expect(_answer(a), '括');
+    final b = _byId(_json('chinese-unit4.json'), 'sfx17');
+    expect(b['sentence'], contains('细___慢咽'));
+    expect(_answer(b), '嚼');
+  });
 }
