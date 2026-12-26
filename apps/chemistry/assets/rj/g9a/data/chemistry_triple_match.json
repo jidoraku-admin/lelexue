@@ -922,6 +922,18 @@
         {"id": "carbon-cuo", "name": "碳还原氧化铜", "symbol": "黑色粉末变红", "picture": "🔴", "reason": "高温下碳夺取氧化铜中的氧，生成红色的铜和二氧化碳，说明碳具有还原性。"},
         {"id": "carbon-burn", "name": "碳充分燃烧", "symbol": "生成二氧化碳", "picture": "🔥", "reason": "碳在氧气充足时充分燃烧生成二氧化碳，说明碳具有可燃性。"}
       ]
+    },
+    {
+      "id": "tm-u06-k002",
+      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "level": 1,
+      "title": "三合一消除：碳单质的吸附性与用途",
+      "explain": "木炭和活性炭结构疏松多孔，具有吸附性，能吸附色素和异味；这是物理性质，吸附过程中没有生成新物质。",
+      "groups": [
+        {"id": "adsorb-fridge", "name": "冰箱除味", "symbol": "木炭吸附异味", "picture": "🧊", "reason": "木炭疏松多孔，能吸附冰箱里的异味气体，吸附是物理变化。"},
+        {"id": "adsorb-decolor", "name": "制糖脱色", "symbol": "活性炭吸附色素", "picture": "🍬", "reason": "活性炭吸附能力强，可以吸附红糖水中的色素，使糖水变白。"},
+        {"id": "adsorb-mask", "name": "防毒面具", "symbol": "活性炭吸附毒气", "picture": "😷", "reason": "防毒面具的滤毒罐里装有活性炭，能吸附有毒气体。"}
+      ]
     }
   ]
 }
