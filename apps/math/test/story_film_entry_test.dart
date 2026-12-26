@@ -133,16 +133,57 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('视视的第一个故事'));
     await t.pumpAndSettle();
+    // 留在播放页显示退回卡片，点「去学第一课」才进课。
+    expect(find.byKey(const Key('story-film-fallback')), findsOneWidget);
+    expect(find.byKey(const Key('lesson-step-observe')), findsNothing);
+    await t.tap(find.byKey(const Key('story-film-fallback-go')));
+    await t.pumpAndSettle();
     expect(find.byKey(const Key('lesson-step-observe')), findsOneWidget);
   });
 
-  test('目录数据：storyFilm 缺项为 null，有项时片号与地址齐全（与成片清单的对账见 story_film_status_test）', () {
-    expect(
-      mathUnitManifest.every((u) =>
-          u.storyFilm == null ||
-          (u.storyFilm!.id.isNotEmpty && u.storyFilm!.url.isNotEmpty)),
-      isTrue,
-    );
-    expect(MathCatalogRegistry.current.units, isNotEmpty);
-  });
+  for (final w in [390.0, 360.0]) {
+    testWidgets('没有影片地址（宽 ${w.toInt()}）：不在构建期换页、不红屏，显示退回卡片', (t) async {
+      t.view.physicalSize = Size(w, 640);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      final oldBase = StoryFilmConfig.baseUrl;
+      addTearDown(() => StoryFilmConfig.baseUrl = oldBase);
+      StoryFilmConfig.baseUrl = '';
+      const noAddr = StoryFilm(
+        id: 'math-u01',
+        title: '视视的第一个故事',
+        url: 'films/math-u01.mp4', // 相对地址 + 没配基地址 → 解析不出
+        duration: Duration(seconds: 60),
+      );
+      await t.pumpWidget(_page(noAddr, _Fake()));
+      await t.pumpAndSettle();
+      await t.tap(find.text('视视的第一个故事'));
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
+      expect(find.byKey(const Key('story-film-fallback')), findsOneWidget);
+      final go = t.getRect(find.byKey(const Key('story-film-fallback-go')));
+      expect(go.left, greaterThanOrEqualTo(0));
+      expect(go.right, lessThanOrEqualTo(w));
+      // 跳过：回到单元页，不强制进课。
+      await t.tap(find.byKey(const Key('story-film-fallback-skip')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('story-film-card')), findsOneWidget);
+      expect(find.byKey(const Key('lesson-step-observe')), findsNothing);
+    });
+  }
+
+  test(
+    '目录数据：storyFilm 缺项为 null，有项时片号与地址齐全（与成片清单的对账见 story_film_status_test）',
+    () {
+      expect(
+        mathUnitManifest.every(
+          (u) =>
+              u.storyFilm == null ||
+              (u.storyFilm!.id.isNotEmpty && u.storyFilm!.url.isNotEmpty),
+        ),
+        isTrue,
+      );
+      expect(MathCatalogRegistry.current.units, isNotEmpty);
+    },
+  );
 }
