@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart' show CachingAssetBundle, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/domain/word_art_index.dart';
 import 'package:lelexue_english/ui/shop_page.dart';
 
 // EN-T-548：商店交易只卖店里真能买到的东西，顾客点单才成情景。
@@ -20,8 +21,28 @@ void main() {
       ...await sellableGoods('unit4'),
       ...await sellableGoods('unit5'),
     };
-    for (final bad in ['small', 'big', 'tall', 'miss', 'school', 'sun', 'water', 'draw', 'sea', 'eat', 'four']) {
+    for (final bad in [
+      'small',
+      'big',
+      'tall',
+      'miss',
+      'school',
+      'sun',
+      'water',
+      'draw',
+      'sea',
+      'eat',
+      'four',
+    ]) {
       expect(all.contains(bad), isFalse, reason: bad);
     }
+  });
+
+  test('EN-T-552：U4 水果店至少 3 样商品有插画（banana、grape、orange 也配图）', () async {
+    final g = await sellableGoods('unit4');
+    expect(
+      g.where((e) => wordArtAssetFor(e) != null).length,
+      greaterThanOrEqualTo(3),
+    );
   });
 }

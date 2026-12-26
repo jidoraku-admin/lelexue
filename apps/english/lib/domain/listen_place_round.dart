@@ -115,11 +115,12 @@ class ListenPlaceRound {
   bool submit() => noteResult(engine.submit().completed);
 
   /// 记录一次已提交的结果。返回本次是否摆对。
-  bool noteResult(bool completed) {
+  /// [usedText]：本题看过整句文字，照着摆不算「一次答对」（不用真听也能过）。
+  bool noteResult(bool completed, {bool usedText = false}) {
     justSimplified = false;
     if (completed) {
       learned.add(current);
-      if (wrongInItem == 0) firstTryCorrect++;
+      if (wrongInItem == 0 && !usedText) firstTryCorrect++;
       return true;
     }
     wrongInItem++;

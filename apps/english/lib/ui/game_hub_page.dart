@@ -7,6 +7,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../data/caption_store.dart';
 import '../data/english_assets.dart';
+import '../domain/word_art_index.dart' show wordArtAssetFor;
 import '../domain/choose_question.dart';
 import '../domain/dialogue_question.dart';
 import '../domain/identity_service_config.dart';
@@ -141,7 +142,8 @@ class _GameHubPageState extends State<GameHubPage> {
     return (c?.vocab ?? const [])
             .where(
               (v) =>
-                  hasDedicatedIcon(v.en) && sellable.contains(v.en.toLowerCase()),
+                  (hasDedicatedIcon(v.en) || wordArtAssetFor(v.en) != null) &&
+                  sellable.contains(v.en.toLowerCase()),
             )
             .length >=
         3;
@@ -444,6 +446,5 @@ class _Game {
 }
 
 class _ShopSellable {
-  static Future<Set<String>> of(String unitKey) =>
-      sellableGoods(unitKey);
+  static Future<Set<String>> of(String unitKey) => sellableGoods(unitKey);
 }
