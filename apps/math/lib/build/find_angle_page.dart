@@ -202,15 +202,19 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
           ),
           if (_solved) ...[
             const SizedBox(height: 8),
-            Text(
-              '收获：找到了 ${[for (final c in item.corners)
-                if (item.answerIds.contains(c.id)) c.label].join('、')}。${item.hint ?? ''}',
-              key: const Key('find-angle-gain'),
+            MathEnsureVisible(
+              child: Text(
+                '收获：找到了 ${[for (final c in item.corners)
+                  if (item.answerIds.contains(c.id)) c.label].join('、')}。${item.hint ?? ''}',
+                key: const Key('find-angle-gain'),
+              ),
             ),
           ],
           if (_feedback != null) ...[
             const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('find-angle-feedback')),
+            MathEnsureVisible(
+              child: Text(_feedback!, key: const Key('find-angle-feedback')),
+            ),
             if (!_solved && _checked && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('find-angle-hint')),
             if (!_solved && _checked && widget.onBackToLearn != null)
@@ -262,7 +266,7 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
               Text(
                 '圈出的这个不太符合',
                 key: Key('find-angle-wrong-${c.id}'),
-                style: const TextStyle(fontSize: 12),
+                style: const TextStyle(fontSize: 14),
               ),
             CustomPaint(
               size: const Size(100, 80),

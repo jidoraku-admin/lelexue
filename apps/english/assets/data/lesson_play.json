@@ -36,5 +36,18 @@
     "1": {
       "listen": "word_drag"
     }
+  },
+  "playByUnit": {
+    "unit3": {
+      "1": [
+        "listen_do"
+      ]
+    },
+    "unit6": {
+      "2": [
+        "count_parts",
+        "odd_even"
+      ]
+    }
   }
 }
