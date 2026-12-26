@@ -204,6 +204,11 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
                     ),
                   ),
                 ),
+              if (step.hintEyes > 0)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Center(child: _BearFace(eyes: step.hintEyes)),
+                ),
               TextButton.icon(
                 key: const ValueKey('dialogue-play-listen'),
                 onPressed: () => _speech.speak(step.audioId),
@@ -273,3 +278,43 @@ Color? dialogueHintSwatch(String name) => switch (name) {
   'white' => const Color(0xFFFFFFFF),
   _ => null,
 };
+
+
+/// 数眼睛的图：一张小熊脸，画 [eyes] 只眼睛（只用 Flutter 自带图形，不依赖图片或表情字体）。
+class _BearFace extends StatelessWidget {
+  const _BearFace({required this.eyes});
+
+  final int eyes;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget eye() => Container(
+      width: 16,
+      height: 16,
+      decoration: const BoxDecoration(
+        shape: BoxShape.circle,
+        color: Colors.black87,
+      ),
+    );
+    return Semantics(
+      label: '小熊的脸，有 $eyes 只眼睛',
+      child: Container(
+        key: const ValueKey('dialogue-play-bear'),
+        width: 120,
+        height: 88,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: const Color(0xFFC68B59),
+          borderRadius: BorderRadius.circular(44),
+          border: Border.all(color: Colors.brown.shade700, width: 3),
+        ),
+        child: Wrap(
+          spacing: 10,
+          runSpacing: 6,
+          alignment: WrapAlignment.center,
+          children: [for (var i = 0; i < eyes; i++) eye()],
+        ),
+      ),
+    );
+  }
+}

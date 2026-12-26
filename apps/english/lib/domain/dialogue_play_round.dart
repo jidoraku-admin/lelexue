@@ -29,6 +29,7 @@ class DialogueStep {
     required this.choices,
     this.audioId = '',
     this.hintColor = '',
+    this.hintEyes = 0,
   });
 
   final String speaker;
@@ -38,6 +39,9 @@ class DialogueStep {
 
   /// 颜色图提示（EN-T-500）：问「What colour is it?」时在对话上方画出这个颜色，如 `blue`；空表示不画。
   final String hintColor;
+
+  /// 数数的图提示：在对话上方画一张有 N 只眼睛的小熊脸（如「How many eyes?」）；0 表示不画。
+  final int hintEyes;
 }
 
 /// 一段场景：选好扮演的角色，按步演完。

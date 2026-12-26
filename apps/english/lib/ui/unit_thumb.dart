@@ -1,3 +1,4 @@
+import '../data/english_assets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,12 +16,12 @@ class UnitThumb extends StatelessWidget {
     return SizedBox(
       width: size,
       height: size,
-      child: SvgPicture.asset(
+      child: SvgPicture.asset(bundle: englishBundle, 
         asset,
         width: size,
         height: size,
         errorBuilder: (context, error, stack) =>
-            SvgPicture.asset(fallbackThumbAsset, width: size, height: size),
+            SvgPicture.asset(bundle: englishBundle, fallbackThumbAsset, width: size, height: size),
       ),
     );
   }

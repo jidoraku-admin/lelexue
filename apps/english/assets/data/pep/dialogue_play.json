@@ -1702,12 +1702,13 @@
     },
     {
      "title": "看图数眼睛",
-     "role": "你是学生；图上的小熊有 2 只眼睛",
+     "role": "你是学生，看图回答老师的问题",
      "lesson": 2,
      "steps": [
       {
        "speaker": "Teacher",
        "line": "How many eyes?",
+       "hintEyes": 2,
        "choices": [
         {
          "text": "Two.",
