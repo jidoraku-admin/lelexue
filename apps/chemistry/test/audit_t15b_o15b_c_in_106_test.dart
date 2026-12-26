@@ -1,0 +1,21 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+/// C-IN-106：第二轮核对 T15b、O15b 防回归。
+void main() {
+  String read(String f) => File('assets/rj/g9a/data/$f').readAsStringSync();
+
+  test('T15b：教材无「工业的血液」说法', () {
+    expect(read('chemistry_fragment_words.json'), isNot(contains('工业的血液')));
+  });
+
+  test('O15b：第六单元不出现乙醇（第七单元才教），换成碳酸', () {
+    final s = read('chemistry_pour_sort.json');
+    final i = s.indexOf('"id": "ps-u06-k001-b"');
+    final j = s.indexOf('"id": "ps-', i + 10);
+    final seg = s.substring(i, j < 0 ? s.length : j);
+    expect(seg, isNot(contains('乙醇')));
+    expect(seg, contains('碳酸'));
+  });
+}
