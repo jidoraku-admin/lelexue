@@ -82,4 +82,19 @@ void main() {
       }
     }
   });
+
+  test('T16：供氧器设计目标按 P126 写，不再写「安全、稳定、可控」', () {
+    for (final f in [
+      'assets/rj/g9a/learn/unit05.json',
+      'assets/rj/g9a/growth/codex-pages.json',
+    ]) {
+      expect(File(f).readAsStringSync().contains('稳定、可控'), isFalse,
+          reason: f);
+    }
+    expect(
+        File('assets/rj/g9a/learn/unit05.json')
+            .readAsStringSync()
+            .contains('携带方便、操作简单、安全可靠、成本较低'),
+        isTrue);
+  });
 }

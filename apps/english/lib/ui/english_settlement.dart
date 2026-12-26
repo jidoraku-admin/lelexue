@@ -25,6 +25,7 @@ class EnglishSettlement extends StatelessWidget {
     required this.onReplay,
     required this.onBack,
     this.replayLabel = '再来一组',
+    this.completed = true,
     this.onResult,
     this.onEmbeddedFinish,
   });
@@ -41,6 +42,9 @@ class EnglishSettlement extends StatelessWidget {
   final VoidCallback onReplay;
   final VoidCallback onBack;
   final String replayLabel;
+
+  /// 做完一组才会进入本结算页，默认 true（EN-T-530）：0 星也写「调整之后做成了」。
+  final bool completed;
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +70,7 @@ class EnglishSettlement extends StatelessWidget {
       body: SettlementPanel(
         firstTryCorrect: firstTryCorrect,
         total: total,
+        completed: completed,
         learned: learned,
         nextLabel: replayLabel,
         onNext: onReplay,

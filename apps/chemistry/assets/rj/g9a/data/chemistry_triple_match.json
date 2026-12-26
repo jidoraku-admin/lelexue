@@ -838,6 +838,18 @@
         {"id": "air-o2", "name": "氧气", "symbol": "约占 21%", "picture": "💨", "reason": "氧气约占空气体积的 21%，能支持燃烧和供给呼吸。"},
         {"id": "air-rare", "name": "稀有气体", "symbol": "约占 0.94%", "picture": "💡", "reason": "稀有气体约占空气体积的 0.94%，化学性质很不活泼。"}
       ]
+    },
+    {
+      "id": "tm-u02-k004",
+      "knowledgePointId": "chemistry.g9.v1.u02.k004",
+      "level": 1,
+      "title": "三合一消除：硫、木炭、铁丝在氧气中燃烧的现象、图",
+      "explain": "硫在氧气中燃烧发出明亮的蓝紫色火焰，木炭发出白光，铁丝剧烈燃烧、火星四射（课本 P39–40）。",
+      "groups": [
+        {"id": "sulfur-burn", "name": "硫燃烧", "symbol": "蓝紫色火焰", "picture": "🔥", "reason": "硫在氧气中燃烧发出明亮的蓝紫色火焰，生成有刺激性气味的二氧化硫。"},
+        {"id": "charcoal-burn", "name": "木炭燃烧", "symbol": "发白光", "picture": "⚪", "reason": "木炭在氧气中燃烧发出白光、放出热量，生成使澄清石灰水变浑浊的二氧化碳。"},
+        {"id": "wire-burn", "name": "铁丝燃烧", "symbol": "火星四射", "picture": "✨", "reason": "铁丝在氧气中剧烈燃烧、火星四射，生成黑色固体，瓶底要放少量水或细沙。"}
+      ]
     }
   ]
 }
