@@ -27,6 +27,7 @@ import 'error_explanation_card.dart';
 import '../data/speech_player.dart';
 import 'english_session.dart';
 import 'question_type_page.dart';
+import 'spell_pad.dart';
 import 'word_icon.dart';
 
 /// 关卡页：逐题作答，答错即时讲解，结束后结算并保存进度。
@@ -373,21 +374,33 @@ class _LevelPageState extends State<LevelPage> {
               ),
             ),
           const SizedBox(height: 16),
-          for (var i = 0; i < q.options.length; i++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: AnimatedScale(
-                scale: run.lastCorrect && run.lastChoice == i ? 1.04 : 1.0,
-                duration: const Duration(milliseconds: 200),
-                child: ChoiceTile(
-                  key: ValueKey('option-$i'),
-                  subject: 'english',
-                  label: q.options[i],
-                  state: _optionState(i),
-                  onTap: run.lastCorrect ? null : () => _choose(i),
+          if (_spellMode(q))
+            SpellPad(
+            key: ValueKey('spell-${run.index}-${q.id}'),
+              word: q.options[q.answer],
+              enabled: !run.lastCorrect,
+              // 点错一张牌记一次错（与选错同一条路径）；拼完记答对。
+              onWrong: () => _choose(
+                q.options.indexWhere((o) => o != q.options[q.answer]),
+              ),
+              onDone: () => _choose(q.answer),
+            )
+          else
+            for (var i = 0; i < q.options.length; i++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: AnimatedScale(
+                  scale: run.lastCorrect && run.lastChoice == i ? 1.04 : 1.0,
+                  duration: const Duration(milliseconds: 200),
+                  child: ChoiceTile(
+                    key: ValueKey('option-$i'),
+                    subject: 'english',
+                    label: q.options[i],
+                    state: _optionState(i),
+                    onTap: run.lastCorrect ? null : () => _choose(i),
+                  ),
                 ),
               ),
-            ),
           const SizedBox(height: 12),
           if (run.feedback != null)
             Container(
@@ -579,6 +592,16 @@ class _LevelPageState extends State<LevelPage> {
     );
   }
 
+  /// 看图拼词（EN-T-566）：看图题里答案是 3～7 个字母的单词时，约一半换成动手拼写。
+  /// 按题号确定（同一题每次一样），不影响判分与掌握记录。
+  bool _spellMode(Question q) =>
+      _showPicture(q) &&
+      q.answer >= 0 &&
+      q.answer < q.options.length &&
+      canSpell(q.options[q.answer]) &&
+      q.options.length > 1 &&
+      q.id.codeUnits.fold<int>(0, (a, c) => a + c).isEven;
+
   /// 看图选词只在有专门图标的词上使用；没有图标的词保留文字题面。
   bool _showPicture(Question q) =>
       q.picture != null && hasDedicatedIcon(q.picture!);
@@ -685,7 +708,12 @@ class _Dialogue extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        SvgPicture.asset(bundle: englishBundle, speaker.asset, width: 72, height: 72),
+        SvgPicture.asset(
+          bundle: englishBundle,
+          speaker.asset,
+          width: 72,
+          height: 72,
+        ),
         const SizedBox(width: 8),
         Expanded(
           child: Column(
