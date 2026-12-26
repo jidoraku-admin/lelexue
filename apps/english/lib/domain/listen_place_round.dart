@@ -20,6 +20,7 @@ class ListenPlaceItem {
     required this.options,
     required this.slots,
     this.audioId = '',
+    this.also,
   });
 
   final String item;
@@ -28,6 +29,18 @@ class ListenPlaceItem {
   final List<String> options;
   final List<ListenPlaceSlot> slots;
   final String audioId;
+
+  /// 双指令：同一题再听一句（如 Point to your ear. 再 Wave your arm.），两句都摆对才算对。
+  final ListenPlaceItem? also;
+
+  /// 本题要摆的位置（单指令 1 个，双指令 2 个）。
+  List<String> get targets => [slot, if (also != null) also!.slot];
+
+  /// 本题要依次播放的音频（单指令 1 句，双指令 2 句）。
+  List<String> get audioIds => [audioId, if (also != null) also!.audioId];
+
+  /// 屏幕上可看的整句文字。
+  String get fullPrompt => also == null ? prompt : '$prompt  ${also!.prompt}';
 }
 
 /// 听音摆放一局（R3）：纯 Dart。每题一个共通 DragBuildEngine，场景位置为槽、物品为块。
@@ -69,14 +82,15 @@ class ListenPlaceRound {
   void _startItem() {
     final item = items[index];
     // 降档：场景只留目标位置和一个别的位置，物品只留目标和一个干扰物（引擎要求物品不少于位置）。
+    final targets = item.targets;
     final slotList = simplified
         ? [
-            item.slots.firstWhere((s) => s.id == item.slot),
-            item.slots.firstWhere((s) => s.id != item.slot),
+            for (final t in targets) item.slots.firstWhere((s) => s.id == t),
+            item.slots.firstWhere((s) => !targets.contains(s.id)),
           ]
         : item.slots;
     final opts = simplified
-        ? [item.item, item.options.firstWhere((o) => o != item.item)]
+        ? item.options.take(slotList.length).toList()
         : item.options;
     engine = kit.DragBuildEngine();
     engine.start(
@@ -101,10 +115,14 @@ class ListenPlaceRound {
           for (var i = 0; i < opts.length; i++)
             kit.DragPart(id: opts[i], kind: 'item', label: '指'),
         ],
-        // 只放一张，且放在目标位置才算对；摆在别处、放了多张都不算，场景里看得见。
+        // 只放指令说的张数（单指令 1 张、双指令 2 张），且都放在被指的位置才算对；摆在别处、放了多张都不算，场景里看得见。
         judge: (pl) {
-          final ok = pl.length == 1 && pl[item.slot] != null;
-          return kit.JudgeResult(correct: ok, perSlot: {item.slot: ok});
+          final ok =
+              pl.length == targets.length && targets.every((t) => pl[t] != null);
+          return kit.JudgeResult(
+            correct: ok,
+            perSlot: {for (final t in targets) t: ok},
+          );
         },
         lockCorrect: true,
         allowHints: true,
@@ -123,6 +141,7 @@ class ListenPlaceRound {
     justSimplified = false;
     if (completed) {
       learned.add(current);
+      if (current.also != null) learned.add(current.also!);
       if (wrongInItem == 0 && !usedText) firstTryCorrect++;
       if (usedText) textAssists++;
       return true;
