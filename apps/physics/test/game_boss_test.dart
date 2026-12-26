@@ -17,7 +17,7 @@ void main() {
         home: GameBoss(
           needed: 3,
           onPassed: () => passed++,
-          pageOf: (d) {
+          pageOf: (d, _) {
             done = d;
             return const SizedBox();
           },
@@ -60,7 +60,7 @@ void main() {
           needed: 1,
           recapAsset: 'boss-recap-ch02.json',
           onPassed: () => passed++,
-          pageOf: (d) {
+          pageOf: (d, _) {
             done = d;
             return const SizedBox();
           },
@@ -84,6 +84,52 @@ void main() {
       await t.pump();
     }
     expect(passed, 1);
+  });
+
+  testWidgets('GameBoss：够数后弹出「击败 Boss」战果，有回到课；页头用 Boss 名字', (t) async {
+    var passed = 0;
+    late TemplateDone done;
+    String? seenTitle;
+    await t.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (c) => TextButton(
+            onPressed: () => Navigator.of(c).push(
+              MaterialPageRoute<void>(
+                builder: (_) => GameBoss(
+                  needed: 2,
+                  title: '第九章 Boss：测试挑战',
+                  onPassed: () => passed++,
+                  pageOf: (d, title) {
+                    done = d;
+                    seenTitle = title;
+                    return const SizedBox();
+                  },
+                ),
+              ),
+            ),
+            child: const Text('进入'),
+          ),
+        ),
+      ),
+    );
+    await t.binding.setSurfaceSize(const Size(390, 1400));
+    await t.tap(find.text('进入'));
+    await t.pumpAndSettle();
+    expect(seenTitle, '第九章 Boss：测试挑战');
+    done(const TemplateResult(templateId: 't', sceneId: 'a', hit: true));
+    done(const TemplateResult(templateId: 't', sceneId: 'b', hit: true, misses: 1));
+    expect(passed, 1);
+    expect(find.byKey(const Key('boss-defeated')), findsNothing);
+    await t.pump(const Duration(milliseconds: 1000));
+    await t.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const Key('boss-defeated')), findsOneWidget);
+    expect(find.textContaining('击败 Boss'), findsWidgets);
+    // 点「回到课」：战果页和 Boss 页都关掉，回到最初页面。
+    await t.ensureVisible(find.text('回到课'));
+    await t.tap(find.text('回到课'));
+    await t.pumpAndSettle();
+    expect(find.text('进入'), findsOneWidget);
   });
 
   testWidgets('练一练答错：给出针对本题的讲解，而不是通用提示', (t) async {
