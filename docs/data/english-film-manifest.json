@@ -8,11 +8,11 @@
   {
    "unit": "u1",
    "storyFilm": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "fileName": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u1.story",
+    "version": 2,
+    "fileName": "en/en-u1-story-01-f174cdff-v2.mp4",
+    "subtitleFile": "en/en-u1-story-01-f174cdff-v2.vtt"
    }
   },
   {
