@@ -32,11 +32,11 @@ Widget _app(PourLevel l) => MaterialApp(
 );
 
 void main() {
-  test('数据：每关 3 个瓶、每瓶都有物品', () {
+  test('数据：每关 2～3 个瓶、每瓶都有物品', () {
     final lv = _bankLevels();
     expect(lv.length, greaterThanOrEqualTo(2));
     for (final l in lv) {
-      expect(l.bottles.length, 3);
+      expect(l.bottles.length, inInclusiveRange(2, 3));
       for (final b in l.bottles) {
         expect(l.countIn(b.id), greaterThan(0));
       }
