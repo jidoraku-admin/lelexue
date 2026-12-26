@@ -113,6 +113,7 @@ void main() {
     expect(find.text('这一局学到了什么'), findsOneWidget);
     expect(find.text('再玩一组'), findsOneWidget);
     expect(find.text('回到课'), findsOneWidget);
+    expect(find.text('别灰心，再来一次'), findsNothing); // CH-198：做完一组传 completed: true
     await expectLater(
       find.byType(SettlementPanel),
       matchesGoldenFile('goldens/ch139_spot_settlement.png'),

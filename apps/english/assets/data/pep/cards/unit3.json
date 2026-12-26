@@ -176,7 +176,7 @@
     {
       "en": "fast",
       "zh": "快的",
-      "example": "The tiger is fast.",
+      "example": "The lion is fast.",
       "imageAsset": "assets/art/pep/words/fast.svg",
       "audioAsset": "assets/audio/fast.wav",
       "slowAudioAsset": "assets/audio/slow/fast.wav"

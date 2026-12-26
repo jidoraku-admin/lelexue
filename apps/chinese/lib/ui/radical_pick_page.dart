@@ -207,6 +207,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
               height: 480,
               child: SettlementPanel(
                 key: const ValueKey('rp-settlement'),
+                completed: true,
                 firstTryCorrect: (_session.total - _missed.length).clamp(
                   0,
                   _session.total,

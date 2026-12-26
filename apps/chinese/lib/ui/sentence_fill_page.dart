@@ -225,6 +225,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
               height: 480,
               child: SettlementPanel(
                 key: const ValueKey('sf-settlement'),
+                completed: true,
                 firstTryCorrect: _session.total - _missed.length,
                 total: _session.total,
                 learned: [
