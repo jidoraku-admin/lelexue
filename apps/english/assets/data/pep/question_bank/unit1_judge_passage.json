@@ -58,7 +58,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Mike: What's your name?\nSam: I'm Sam.\nSam 做了什么？"
+    "text": "Mike: What's your name?\nWu Binbin: I'm Wu Binbin.\nWu Binbin 做了什么？"
    },
    "options": [
     {
@@ -79,7 +79,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "Sam 回答 I'm Sam.，说出了自己的名字。"
+    "text": "Wu Binbin 回答 I'm Wu Binbin.，说出了自己的名字。"
    },
    "source": {
     "origin": "original",
