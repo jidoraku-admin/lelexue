@@ -224,4 +224,12 @@ void main() {
       expect(lesson(6, n), 2);
     }
   });
+
+  test('orange 释义按教材 p52/附录 3 是「橙红色」', () {
+    for (final f in ['unit5.json', 'match_clear.json', 'cards/unit5.json']) {
+      final t = File('assets/data/pep/$f').readAsStringSync();
+      expect(t.contains('"zh": "橙色"'), isFalse, reason: f);
+      expect(t.contains('"zh": "橙红色"'), isTrue, reason: f);
+    }
+  });
 }
