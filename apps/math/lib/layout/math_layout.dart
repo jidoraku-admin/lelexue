@@ -123,10 +123,14 @@ class MathPinnedActions extends StatelessWidget {
     required this.content,
     required this.actions,
     this.horizontal = 24,
+    this.header,
   });
 
   final Widget content;
   final Widget actions;
+
+  /// 固定在顶部、不随内容滚动的部分（如题号和题干），反馈出现时题干不会滚出屏。
+  final Widget? header;
 
   /// 内容区左右留白；窄屏上并排多列时可调小。
   final double horizontal;
@@ -134,9 +138,19 @@ class MathPinnedActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
+      if (header != null)
+        Padding(
+          padding: EdgeInsets.fromLTRB(horizontal, 16, horizontal, 0),
+          child: header,
+        ),
       Expanded(
         child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(horizontal, 24, horizontal, 24),
+          padding: EdgeInsets.fromLTRB(
+            horizontal,
+            header == null ? 24 : 12,
+            horizontal,
+            24,
+          ),
           child: content,
         ),
       ),

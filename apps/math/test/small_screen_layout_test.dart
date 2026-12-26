@@ -14,6 +14,8 @@ import 'package:lelexue_math/mastery/mastery_tracker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' show SettlementLearnedItem;
 
+import 'support/find_angle_tool.dart';
+
 const _sizes = [Size(390, 844), Size(360, 640)];
 
 String _data(String n) => File('assets/pep/g3a/data/$n').readAsStringSync();
@@ -51,6 +53,7 @@ void main() {
         );
         await t.pump();
       }
+      await doFindAngleTool(t);
       await t.tap(find.byKey(const Key('find-angle-check')));
       await t.pump();
       _inScreen(t, find.byKey(const Key('find-angle-next')), s, '下一题/完成');
