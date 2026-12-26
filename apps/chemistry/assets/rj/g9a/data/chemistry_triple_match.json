@@ -970,6 +970,30 @@
         {"id": "gap-heat-expand", "name": "温度计受热液柱上升", "symbol": "分子间隔变大", "picture": "🌡️", "reason": "温度升高时分子间的间隔变大，物质体积变大；分子本身的大小并没有变。"},
         {"id": "gap-vapor-liquid", "name": "水蒸气冷凝成水", "symbol": "分子间隔变小", "picture": "💧", "reason": "水蒸气变成液态水时，水分子之间的间隔变小，体积也随之变小，水分子本身没有改变。"}
       ]
+    },
+    {
+      "id": "tm-u03-k004",
+      "knowledgePointId": "chemistry.g9.v1.u03.k004",
+      "level": 1,
+      "title": "三合一消除：原子的构成",
+      "explain": "原子由原子核和核外电子构成，原子核由质子和中子构成。质子带正电，电子带负电，中子不带电；质子数等于核外电子数，所以整个原子不显电性。",
+      "groups": [
+        {"id": "atom-proton", "name": "质子", "symbol": "带正电，在原子核内", "picture": "➕", "reason": "质子在原子核内，带正电；它的个数决定了原子是哪种元素。"},
+        {"id": "atom-neutron", "name": "中子", "symbol": "不带电，在原子核内", "picture": "⚪", "reason": "中子也在原子核内，但不带电，所以原子核整体带正电。"},
+        {"id": "atom-electron", "name": "电子", "symbol": "带负电，在核外运动", "picture": "➖", "reason": "电子带负电，在原子核外的空间里运动；原子里质子数等于电子数，正负电荷相互抵消，原子不显电性。"}
+      ]
+    },
+    {
+      "id": "tm-u03-k003",
+      "knowledgePointId": "chemistry.g9.v1.u03.k003",
+      "level": 1,
+      "title": "三合一消除：化学变化中的分子和原子",
+      "explain": "化学变化中，分子可以再分成原子，原子重新组合成新分子。所以分子会变，原子不变；原子是化学变化中的最小粒子。",
+      "groups": [
+        {"id": "chg-molecule", "name": "分子", "symbol": "化学变化中可以再分", "picture": "🔬", "reason": "在化学变化中，分子会分裂成原子，所以分子可以再分。"},
+        {"id": "chg-atom", "name": "原子", "symbol": "化学变化中不能再分", "picture": "⚛️", "reason": "化学变化中原子只是重新组合，种类和个数都不变，所以原子是化学变化中的最小粒子。"},
+        {"id": "chg-new-molecule", "name": "新分子", "symbol": "由原子重新组合而成", "picture": "🧪", "reason": "分子分成原子后，原子重新组合成新的分子，这就是化学变化生成新物质的微观过程。"}
+      ]
     }
   ]
 }

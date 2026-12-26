@@ -54,4 +54,11 @@ void main() {
     expect(solved, 1);
     expect(find.text('回到课'), findsOneWidget);
   });
+
+  testWidgets('页头高亮「闯」（phase 2）', (t) async {
+    await t.pumpWidget(
+      MaterialApp(home: Ch01LabPuzzlePage(source: src, onSolved: () {})),
+    );
+    expect(t.widget<LessonScaffold>(find.byType(LessonScaffold)).phase, 2);
+  });
 }
