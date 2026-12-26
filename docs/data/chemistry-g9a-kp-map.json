@@ -4437,8 +4437,7 @@
             "learn:u07.l1#7",
             "quiz:lq-u07-l1-20",
             "quiz:lq-u07-l1-31",
-            "quiz:lq-u07-l1-29",
-            "quiz:lq-u07-l1-19"
+            "quiz:lq-u07-l1-29"
           ],
           "kw": [
             "能量变化",
@@ -4458,8 +4457,8 @@
           },
           "content_ids": [
             "learn:u07.l1#7",
-            "quiz:lq-u07-l1-30",
-            "quiz:lq-u07-l1-19"
+            "quiz:u7b-q5",
+            "quiz:lq-u07-l1-29"
           ],
           "kw": [
             "生石灰",

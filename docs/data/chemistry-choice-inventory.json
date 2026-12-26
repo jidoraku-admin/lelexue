@@ -1,6 +1,6 @@
 {
  "note": "C-IN-90 清点；由 scripts/chemistry/build_choice_inventory.py 生成，勿手改",
- "total": 684,
+ "total": 682,
  "needReplace": 506,
  "rows": [
   {
@@ -3354,19 +3354,6 @@
    "status": "需换"
   },
   {
-   "id": "lq-u07-l1-19",
-   "source": "chemistry_lesson_questions.json",
-   "lesson": "u07.l1",
-   "knowledgePointId": "chemistry.g9.v1.u07.k005",
-   "kpMap": [
-    "KP-178",
-    "KP-179"
-   ],
-   "optionCount": 3,
-   "prompt": "生石灰与水反应过程中？",
-   "status": "已有操作式覆盖"
-  },
-  {
    "id": "lq-u07-l1-20",
    "source": "chemistry_lesson_questions.json",
    "lesson": "u07.l1",
@@ -4361,18 +4348,6 @@
    ],
    "optionCount": 3,
    "prompt": "下列变化中，属于放出热量的化学反应是？",
-   "status": "已有操作式覆盖"
-  },
-  {
-   "id": "lq-u07-l1-30",
-   "source": "chemistry_lesson_questions.json",
-   "lesson": "u07.l1",
-   "knowledgePointId": "chemistry.g9.v1.u07.k005",
-   "kpMap": [
-    "KP-179"
-   ],
-   "optionCount": 3,
-   "prompt": "生石灰与水反应放热，实验时可观察到？",
    "status": "已有操作式覆盖"
   },
   {
