@@ -5,7 +5,6 @@
  "itemType": "judge_passage",
  "shuffleSalt": 1,
  "validation": "passed",
- "shuffleSalt": 1,
  "questions": [
   {
    "id": "english.g3.pep.u01.jp001",
@@ -16,7 +15,7 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Mike: Hi, Sarah!\nChen Jie: Hello, Mike!\n他们在做什么？"
+    "text": "Mike: Hi, Sarah!\nSarah: Hello, Mike!\n他们在做什么？"
    },
    "options": [
     {

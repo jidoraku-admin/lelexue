@@ -156,4 +156,11 @@ void main() {
     expect(File('$_dir/chemistry_fragment_words.json').readAsStringSync(),
         isNot(contains('工业的血液')));
   });
+
+  test('第八批 O1：lq-u04-a2-02 解析不写教材没有的体积比', () {
+    final list = (_read('chemistry_lesson_questions.json') as Map)['questions']
+        as List;
+    final q = list.firstWhere((e) => e['id'] == 'lq-u04-a2-02') as Map;
+    expect(q['explanation'], isNot(contains('体积比')));
+  });
 }

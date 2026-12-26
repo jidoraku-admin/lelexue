@@ -1,3 +1,4 @@
+import '../data/english_assets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -32,7 +33,7 @@ class VocabCardView extends StatelessWidget {
             Center(
               child: Semantics(
                 label: card.en,
-                child: SvgPicture.asset(
+                child: SvgPicture.asset(bundle: englishBundle, 
                   card.imageAsset,
                   key: const Key('vc-image'),
                   width: 120,

@@ -250,6 +250,12 @@ void main() {
     expect(e4['pattern'], 'Do you like ___?');
   });
 
+  test('U5 ch014 干扰项不含 U6 句型 How old are you?', () {
+    final t = File('assets/data/pep/question_bank/unit5_choose.json')
+        .readAsStringSync();
+    expect(t.contains('How old are you?'), isFalse);
+  });
+
   test('orange 释义按教材 p52/附录 3 是「橙红色」', () {
     for (final f in ['unit5.json', 'match_clear.json', 'cards/unit5.json']) {
       final t = File('assets/data/pep/$f').readAsStringSync();

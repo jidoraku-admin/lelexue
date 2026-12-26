@@ -45,6 +45,23 @@ class WordUno {
 
   static const int colorCount = 4;
 
+  /// 花色顺序与界面一致：红、蓝、绿、橙。
+  static const Set<String> _unsuitedColorWords = {
+    'yellow',
+    'pink',
+    'purple',
+    'brown',
+    'black',
+    'white',
+  };
+
+  static const Map<String, int> _colorWordSuit = {
+    'red': 0,
+    'blue': 1,
+    'green': 2,
+    'orange': 3,
+  };
+
   /// 用题目前 [pairs] 个建牌。每个题目两张（主文本、短释义），颜色按顺序轮换。
   factory WordUno.fromItems(
     List<GameItem> items, {
@@ -53,10 +70,18 @@ class WordUno {
     int seed = 0,
     bool opponent = false,
   }) {
-    final chosen = items.take(pairs).toList();
+    // 没有同名花色的色彩词（yellow、pink…）不进牌堆：涂成别的颜色会教错。
+    final usable = items
+        .where(
+          (e) => !_unsuitedColorWords.contains(e.text.trim().toLowerCase()),
+        )
+        .toList();
+    final chosen = (usable.length >= 3 ? usable : items).take(pairs).toList();
     final deck = <UnoCard>[];
     for (var i = 0; i < chosen.length; i++) {
-      final color = i % colorCount;
+      // 色彩词不能涂成别的颜色（黄色牌涂成蓝色会教错）：红、蓝、绿、橙四个词固定用同名花色。
+      final color =
+          _colorWordSuit[chosen[i].text.trim().toLowerCase()] ?? i % colorCount;
       deck.add(
         UnoCard(pairId: i, text: chosen[i].text, isEnglish: true, color: color),
       );
