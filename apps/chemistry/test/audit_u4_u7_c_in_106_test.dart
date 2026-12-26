@@ -52,4 +52,21 @@ void main() {
       expect(File(f).readAsStringSync().contains('电解质'), isFalse, reason: f);
     }
   });
+
+  test('T9b/O8/O9：能量变化倒水分类只留教材例子，k005-b 整关删除', () {
+    final s =
+        File('assets/rj/g9a/data/chemistry_pour_sort.json').readAsStringSync();
+    expect(s.contains('ps-u07-k005-b'), isFalse);
+    for (final w in [
+      '干电池给手电筒',
+      '铅酸蓄电池',
+      '煅烧石灰石',
+      '化学能变电能',
+      '氢氧燃料电池',
+      '纽扣电池',
+    ]) {
+      expect(s.contains(w), isFalse, reason: w);
+    }
+    expect(s.contains('"id": "ps-u07-k005"'), isTrue);
+  });
 }

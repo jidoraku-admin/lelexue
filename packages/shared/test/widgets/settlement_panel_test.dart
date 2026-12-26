@@ -218,4 +218,30 @@ void main() {
       },
     );
   }
+
+  testWidgets('S-76-b 题多时按钮在首屏内，点下一步生效', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    var next = 0;
+    await tester.pumpWidget(
+      _wrap(
+        SettlementPanel(
+          firstTryCorrect: 5,
+          total: 10,
+          pinActions: true,
+          learned: [
+            for (var i = 0; i < 30; i++)
+              SettlementLearnedItem(title: '点$i', explanation: '讲解$i'),
+          ],
+          onNext: () => next++,
+          onBackToLesson: () {},
+        ),
+      ),
+    );
+    expect(tester.getRect(find.text('下一步')).bottom, lessThanOrEqualTo(844));
+    expect(tester.getRect(find.text('回到课')).bottom, lessThanOrEqualTo(844));
+    await tester.tap(find.text('下一步'));
+    expect(next, 1);
+  });
 }

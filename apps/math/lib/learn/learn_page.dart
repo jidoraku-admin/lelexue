@@ -457,17 +457,29 @@ class _LearnPageState extends State<LearnPage> {
               onTap: () => setState(() => _picked = i),
             ),
           ),
-        if (_picked == c.answer)
-          const Text('对啦！', key: Key('learn-check-ok'))
-        else if (wrong) ...[
-          const Text('再看一遍这一屏的讲解就清楚啦。', key: Key('learn-check-hint')),
-          LxButton.secondary(
-            key: const Key('learn-replay'),
-            label: '回到学习',
-            expand: false,
-            onPressed: () => _go(c.replayScreen),
-          ),
-        ],
+        // MA-173：反馈位固定高度，答对/答错出现时上面的题和选项不位移。
+        SizedBox(
+          height: 96,
+          child: _picked == c.answer
+              ? const Align(
+                  alignment: Alignment.topLeft,
+                  child: Text('对啦！', key: Key('learn-check-ok')),
+                )
+              : wrong
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('再看一遍这一屏的讲解就清楚啦。', key: Key('learn-check-hint')),
+                    LxButton.secondary(
+                      key: const Key('learn-replay'),
+                      label: '回到学习',
+                      expand: false,
+                      onPressed: () => _go(c.replayScreen),
+                    ),
+                  ],
+                )
+              : null,
+        ),
       ],
     );
   }
