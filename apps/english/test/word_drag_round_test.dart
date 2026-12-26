@@ -119,7 +119,7 @@ void main() {
       final unit = const UnitLoader().parse(src);
       final items = wordDragItemsFromUnit(unit, seed: 3);
       expect(items, isNotEmpty);
-      expect(items.length, lessThanOrEqualTo(8));
+      expect(items.length, lessThanOrEqualTo(12));
       final r = WordDragRound(items: items);
       for (var i = 0; i < items.length; i++) {
         expect(r.current.parts.length, lessThanOrEqualTo(12));

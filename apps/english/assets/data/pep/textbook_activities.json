@@ -1,0 +1,707 @@
+{
+  "edition": "pep",
+  "authored_by": "ai",
+  "validation": "passed",
+  "note": "EN-T-511：课本三个活动做成小游戏（不要求掌握，不考拼写；内容自编，不放课本原文）。units.<unit>.<活动>：listen_do 听指令点动物（U3 第 1 课），count_parts 数身体部位与人数（U6 第 2 课），odd_even 单数双数与补齐数列（U6 第 2 课）。facts 是数量依据，题目答案 = facts × groups，由测试校验。",
+  "facts": {
+    "child": {
+      "head": 1,
+      "eyes": 2,
+      "toes": 10
+    },
+    "spider": {
+      "legs": 8
+    },
+    "bee": {
+      "legs": 6,
+      "wings": 4
+    }
+  },
+  "units": {
+    "unit3": {
+      "listen_do": {
+        "title": "听做小活动",
+        "lesson": 1,
+        "questions": [
+          {
+            "id": "ld-dog",
+            "prompt": "Run like a dog.",
+            "zh": "像小狗一样跑",
+            "action": "run",
+            "actionZh": "跑",
+            "answer": "dog",
+            "options": [
+              "dog",
+              "cat",
+              "bird",
+              "rabbit",
+              "fish"
+            ]
+          },
+          {
+            "id": "ld-cat",
+            "prompt": "Sleep like a cat.",
+            "zh": "像小猫一样睡觉",
+            "action": "sleep",
+            "actionZh": "睡觉",
+            "answer": "cat",
+            "options": [
+              "dog",
+              "cat",
+              "bird",
+              "rabbit",
+              "fish"
+            ]
+          },
+          {
+            "id": "ld-bird",
+            "prompt": "Sing like a bird.",
+            "zh": "像小鸟一样唱歌",
+            "action": "sing",
+            "actionZh": "唱歌",
+            "answer": "bird",
+            "options": [
+              "dog",
+              "cat",
+              "bird",
+              "rabbit",
+              "fish"
+            ]
+          },
+          {
+            "id": "ld-rabbit",
+            "prompt": "Hop like a rabbit.",
+            "zh": "像兔子一样蹦跳",
+            "action": "hop",
+            "actionZh": "蹦跳",
+            "answer": "rabbit",
+            "options": [
+              "dog",
+              "cat",
+              "bird",
+              "rabbit",
+              "fish"
+            ]
+          },
+          {
+            "id": "ld-fish",
+            "prompt": "Swim like a fish.",
+            "zh": "像小鱼一样游泳",
+            "action": "swim",
+            "actionZh": "游泳",
+            "answer": "fish",
+            "options": [
+              "dog",
+              "cat",
+              "bird",
+              "rabbit",
+              "fish"
+            ]
+          }
+        ]
+      }
+    },
+    "unit6": {
+      "count_parts": {
+        "title": "数一数",
+        "lesson": 2,
+        "questions": [
+          {
+            "id": "cp-child-head",
+            "who": "child",
+            "part": "head",
+            "groups": 1,
+            "whoZh": "孩子",
+            "partZh": "头",
+            "prompt": "How many heads?",
+            "zh": "数一数：孩子的头有几个？",
+            "answer": "1",
+            "options": [
+              {
+                "id": "1",
+                "label": "1",
+                "sub": "one"
+              },
+              {
+                "id": "2",
+                "label": "2",
+                "sub": "two"
+              },
+              {
+                "id": "3",
+                "label": "3",
+                "sub": "three"
+              },
+              {
+                "id": "4",
+                "label": "4",
+                "sub": "four"
+              }
+            ]
+          },
+          {
+            "id": "cp-child-eyes",
+            "who": "child",
+            "part": "eyes",
+            "groups": 1,
+            "whoZh": "孩子",
+            "partZh": "眼睛",
+            "prompt": "How many eyes?",
+            "zh": "数一数：孩子的眼睛有几个？",
+            "answer": "2",
+            "options": [
+              {
+                "id": "1",
+                "label": "1",
+                "sub": "one"
+              },
+              {
+                "id": "2",
+                "label": "2",
+                "sub": "two"
+              },
+              {
+                "id": "3",
+                "label": "3",
+                "sub": "three"
+              },
+              {
+                "id": "4",
+                "label": "4",
+                "sub": "four"
+              }
+            ]
+          },
+          {
+            "id": "cp-child-toes",
+            "who": "child",
+            "part": "toes",
+            "groups": 1,
+            "whoZh": "孩子",
+            "partZh": "脚趾",
+            "prompt": "How many toes?",
+            "zh": "数一数：孩子的脚趾有几个？",
+            "answer": "10",
+            "options": [
+              {
+                "id": "7",
+                "label": "7",
+                "sub": "seven"
+              },
+              {
+                "id": "8",
+                "label": "8",
+                "sub": "eight"
+              },
+              {
+                "id": "9",
+                "label": "9",
+                "sub": "nine"
+              },
+              {
+                "id": "10",
+                "label": "10",
+                "sub": "ten"
+              }
+            ]
+          },
+          {
+            "id": "cp-spider-legs",
+            "who": "spider",
+            "part": "legs",
+            "groups": 1,
+            "whoZh": "蜘蛛",
+            "partZh": "腿",
+            "prompt": "How many legs?",
+            "zh": "数一数：蜘蛛的腿有几个？",
+            "answer": "8",
+            "options": [
+              {
+                "id": "5",
+                "label": "5",
+                "sub": "five"
+              },
+              {
+                "id": "7",
+                "label": "7",
+                "sub": "seven"
+              },
+              {
+                "id": "8",
+                "label": "8",
+                "sub": "eight"
+              },
+              {
+                "id": "9",
+                "label": "9",
+                "sub": "nine"
+              }
+            ]
+          },
+          {
+            "id": "cp-bee-legs",
+            "who": "bee",
+            "part": "legs",
+            "groups": 1,
+            "whoZh": "蜜蜂",
+            "partZh": "腿",
+            "prompt": "How many legs?",
+            "zh": "数一数：蜜蜂的腿有几个？",
+            "answer": "6",
+            "options": [
+              {
+                "id": "6",
+                "label": "6",
+                "sub": "six"
+              },
+              {
+                "id": "7",
+                "label": "7",
+                "sub": "seven"
+              },
+              {
+                "id": "8",
+                "label": "8",
+                "sub": "eight"
+              },
+              {
+                "id": "9",
+                "label": "9",
+                "sub": "nine"
+              }
+            ]
+          },
+          {
+            "id": "cp-bee-wings",
+            "who": "bee",
+            "part": "wings",
+            "groups": 1,
+            "whoZh": "蜜蜂",
+            "partZh": "翅膀",
+            "prompt": "How many wings?",
+            "zh": "数一数：蜜蜂的翅膀有几个？",
+            "answer": "4",
+            "options": [
+              {
+                "id": "1",
+                "label": "1",
+                "sub": "one"
+              },
+              {
+                "id": "2",
+                "label": "2",
+                "sub": "two"
+              },
+              {
+                "id": "3",
+                "label": "3",
+                "sub": "three"
+              },
+              {
+                "id": "4",
+                "label": "4",
+                "sub": "four"
+              }
+            ]
+          },
+          {
+            "id": "cp-children-7",
+            "who": "children",
+            "part": "children",
+            "groups": 7,
+            "whoZh": "孩子",
+            "partZh": "孩子",
+            "prompt": "How many children?",
+            "zh": "数一数：有几个孩子？",
+            "answer": "7",
+            "options": [
+              {
+                "id": "5",
+                "label": "5",
+                "sub": "five"
+              },
+              {
+                "id": "6",
+                "label": "6",
+                "sub": "six"
+              },
+              {
+                "id": "7",
+                "label": "7",
+                "sub": "seven"
+              },
+              {
+                "id": "8",
+                "label": "8",
+                "sub": "eight"
+              }
+            ]
+          },
+          {
+            "id": "cp-children-9",
+            "who": "children",
+            "part": "children",
+            "groups": 9,
+            "whoZh": "孩子",
+            "partZh": "孩子",
+            "prompt": "How many children?",
+            "zh": "数一数：有几个孩子？",
+            "answer": "9",
+            "options": [
+              {
+                "id": "6",
+                "label": "6",
+                "sub": "six"
+              },
+              {
+                "id": "8",
+                "label": "8",
+                "sub": "eight"
+              },
+              {
+                "id": "9",
+                "label": "9",
+                "sub": "nine"
+              },
+              {
+                "id": "10",
+                "label": "10",
+                "sub": "ten"
+              }
+            ]
+          }
+        ]
+      },
+      "odd_even": {
+        "title": "单数与双数",
+        "lesson": 2,
+        "questions": [
+          {
+            "id": "oe-1",
+            "kind": "sort",
+            "number": 1,
+            "prompt": "one",
+            "zh": "这个数是单数还是双数？",
+            "answer": "odd",
+            "options": [
+              {
+                "id": "odd",
+                "label": "odd",
+                "sub": "单数"
+              },
+              {
+                "id": "even",
+                "label": "even",
+                "sub": "双数"
+              }
+            ]
+          },
+          {
+            "id": "oe-2",
+            "kind": "sort",
+            "number": 2,
+            "prompt": "two",
+            "zh": "这个数是单数还是双数？",
+            "answer": "even",
+            "options": [
+              {
+                "id": "odd",
+                "label": "odd",
+                "sub": "单数"
+              },
+              {
+                "id": "even",
+                "label": "even",
+                "sub": "双数"
+              }
+            ]
+          },
+          {
+            "id": "oe-3",
+            "kind": "sort",
+            "number": 3,
+            "prompt": "three",
+            "zh": "这个数是单数还是双数？",
+            "answer": "odd",
+            "options": [
+              {
+                "id": "odd",
+                "label": "odd",
+                "sub": "单数"
+              },
+              {
+                "id": "even",
+                "label": "even",
+                "sub": "双数"
+              }
+            ]
+          },
+          {
+            "id": "oe-4",
+            "kind": "sort",
+            "number": 4,
+            "prompt": "four",
+            "zh": "这个数是单数还是双数？",
+            "answer": "even",
+            "options": [
+              {
+                "id": "odd",
+                "label": "odd",
+                "sub": "单数"
+              },
+              {
+                "id": "even",
+                "label": "even",
+                "sub": "双数"
+              }
+            ]
+          },
+          {
+            "id": "oe-5",
+            "kind": "sort",
+            "number": 5,
+            "prompt": "five",
+            "zh": "这个数是单数还是双数？",
+            "answer": "odd",
+            "options": [
+              {
+                "id": "odd",
+                "label": "odd",
+                "sub": "单数"
+              },
+              {
+                "id": "even",
+                "label": "even",
+                "sub": "双数"
+              }
+            ]
+          },
+          {
+            "id": "oe-6",
+            "kind": "sort",
+            "number": 6,
+            "prompt": "six",
+            "zh": "这个数是单数还是双数？",
+            "answer": "even",
+            "options": [
+              {
+                "id": "odd",
+                "label": "odd",
+                "sub": "单数"
+              },
+              {
+                "id": "even",
+                "label": "even",
+                "sub": "双数"
+              }
+            ]
+          },
+          {
+            "id": "oe-7",
+            "kind": "sort",
+            "number": 7,
+            "prompt": "seven",
+            "zh": "这个数是单数还是双数？",
+            "answer": "odd",
+            "options": [
+              {
+                "id": "odd",
+                "label": "odd",
+                "sub": "单数"
+              },
+              {
+                "id": "even",
+                "label": "even",
+                "sub": "双数"
+              }
+            ]
+          },
+          {
+            "id": "oe-8",
+            "kind": "sort",
+            "number": 8,
+            "prompt": "eight",
+            "zh": "这个数是单数还是双数？",
+            "answer": "even",
+            "options": [
+              {
+                "id": "odd",
+                "label": "odd",
+                "sub": "单数"
+              },
+              {
+                "id": "even",
+                "label": "even",
+                "sub": "双数"
+              }
+            ]
+          },
+          {
+            "id": "oe-9",
+            "kind": "sort",
+            "number": 9,
+            "prompt": "nine",
+            "zh": "这个数是单数还是双数？",
+            "answer": "odd",
+            "options": [
+              {
+                "id": "odd",
+                "label": "odd",
+                "sub": "单数"
+              },
+              {
+                "id": "even",
+                "label": "even",
+                "sub": "双数"
+              }
+            ]
+          },
+          {
+            "id": "oe-10",
+            "kind": "sort",
+            "number": 10,
+            "prompt": "ten",
+            "zh": "这个数是单数还是双数？",
+            "answer": "even",
+            "options": [
+              {
+                "id": "odd",
+                "label": "odd",
+                "sub": "单数"
+              },
+              {
+                "id": "even",
+                "label": "even",
+                "sub": "双数"
+              }
+            ]
+          },
+          {
+            "id": "oe-seq-1",
+            "kind": "seq",
+            "seq": [
+              1,
+              3,
+              null,
+              7,
+              9
+            ],
+            "prompt": "",
+            "zh": "补齐数列：缺的是哪个数？",
+            "answer": "5",
+            "options": [
+              {
+                "id": "2",
+                "label": "2",
+                "sub": "two"
+              },
+              {
+                "id": "3",
+                "label": "3",
+                "sub": "three"
+              },
+              {
+                "id": "5",
+                "label": "5",
+                "sub": "five"
+              }
+            ]
+          },
+          {
+            "id": "oe-seq-2",
+            "kind": "seq",
+            "seq": [
+              2,
+              4,
+              null,
+              8,
+              10
+            ],
+            "prompt": "",
+            "zh": "补齐数列：缺的是哪个数？",
+            "answer": "6",
+            "options": [
+              {
+                "id": "3",
+                "label": "3",
+                "sub": "three"
+              },
+              {
+                "id": "6",
+                "label": "6",
+                "sub": "six"
+              },
+              {
+                "id": "7",
+                "label": "7",
+                "sub": "seven"
+              }
+            ]
+          },
+          {
+            "id": "oe-seq-3",
+            "kind": "seq",
+            "seq": [
+              1,
+              3,
+              5,
+              null,
+              9
+            ],
+            "prompt": "",
+            "zh": "补齐数列：缺的是哪个数？",
+            "answer": "7",
+            "options": [
+              {
+                "id": "5",
+                "label": "5",
+                "sub": "five"
+              },
+              {
+                "id": "7",
+                "label": "7",
+                "sub": "seven"
+              },
+              {
+                "id": "9",
+                "label": "9",
+                "sub": "nine"
+              }
+            ]
+          },
+          {
+            "id": "oe-seq-4",
+            "kind": "seq",
+            "seq": [
+              2,
+              4,
+              6,
+              null,
+              10
+            ],
+            "prompt": "",
+            "zh": "补齐数列：缺的是哪个数？",
+            "answer": "8",
+            "options": [
+              {
+                "id": "6",
+                "label": "6",
+                "sub": "six"
+              },
+              {
+                "id": "8",
+                "label": "8",
+                "sub": "eight"
+              },
+              {
+                "id": "10",
+                "label": "10",
+                "sub": "ten"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

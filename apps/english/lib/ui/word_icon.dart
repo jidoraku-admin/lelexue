@@ -278,7 +278,19 @@ Widget wordArtPicture(String en, {required double size, Color? color}) {
 /// 单词配图：有插画用插画，没有则退回通用图标。
 Widget wordPicture(String en, {required double size, Color? color}) {
   final asset = wordIllustration(en);
-  if (asset == null) return _plain(en, size, color);
+  if (asset == null) {
+    // 讲解卡没读入时，用 assets/art/pep/words 的自制插画，不再显示首字圆标（EN-T-503：棕色等词曾配字母占位）。
+    final art = hasDedicatedIcon(en) ? null : wordArtAssetFor(en);
+    if (art == null) return _plain(en, size, color);
+    return SvgPicture.asset(
+      art,
+      bundle: englishBundle,
+      width: size,
+      height: size,
+      placeholderBuilder: (_) => SizedBox(width: size, height: size),
+      errorBuilder: (_, _, _) => _plain(en, size, color),
+    );
+  }
   // 插画加载失败时退回通用图标，题干卡片不留空白（EN-T-324）。
   Widget icon() => _plain(en, size, color);
   return SvgPicture.asset(
