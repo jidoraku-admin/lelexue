@@ -874,6 +874,18 @@
         {"id": "fire-isolate", "name": "隔绝氧气", "symbol": "锅盖盖灭油火", "picture": "🍳", "reason": "油锅着火盖上锅盖，火与氧气隔开，燃烧就停止。"},
         {"id": "fire-cool", "name": "降温到着火点以下", "symbol": "用水浇灭", "picture": "💧", "reason": "用水浇灭木柴，水吸热使温度降到着火点以下，火就灭了。"}
       ]
+    },
+    {
+      "id": "tm-u07-k003",
+      "knowledgePointId": "chemistry.g9.v1.u07.k003",
+      "level": 1,
+      "title": "三合一消除：易燃易爆场所、安全做法、图",
+      "explain": "可燃性气体或粉尘与空气混合，遇明火可能发生爆炸，所以这些场所要严禁烟火、注意通风。",
+      "groups": [
+        {"id": "safe-station", "name": "加油站", "symbol": "严禁烟火", "picture": "⛽", "reason": "汽油蒸气遇明火可能爆炸，所以加油站要严禁烟火。"},
+        {"id": "safe-gas-leak", "name": "家中燃气泄漏", "symbol": "关阀开窗通风", "picture": "🔥", "reason": "先关阀门再开窗通风，不开电器，避免火花引起爆炸。"},
+        {"id": "safe-flour", "name": "面粉加工厂", "symbol": "严禁明火", "picture": "🌾", "reason": "面粉粉尘悬浮在空气中遇明火会急剧燃烧甚至爆炸。"}
+      ]
     }
   ]
 }
