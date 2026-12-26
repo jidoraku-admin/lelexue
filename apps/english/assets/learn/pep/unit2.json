@@ -24,6 +24,7 @@
         {"type": "vocab", "text": "brother 是哥哥或弟弟。baby sister 是还在襁褓里的小妹妹。", "words": ["brother", "baby", "sister"]},
         {"type": "pattern", "text": "说自己有什么亲人，用 I have ___.，比如 I have a brother. I have an uncle.，整句直接记。", "words": ["brother", "uncle"]},
         {"type": "pattern", "text": "想确认是谁，就问 Is this your ___?（人离得远就用 Is that your ___?）答对说 Yes, it is. 答错说 No, it's my ___. 换词多问几遍。", "words": ["brother", "cousin"]},
+        {"type": "pattern", "text": "读一读（Start to read）：big family 是大家庭，small family 是小家庭，small 是“小的”。不管家大家小，一家人互相关爱：They love each other.（他们彼此相爱。）", "words": ["big", "family"]},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "别人问 Is this your brother? 他其实是你的表哥，应该答？", "options": ["No, it's my cousin.", "Yes, it is.", "Nice to meet you."], "answer": 0, "replayScreen": 4}}
       ],
       "keyPoints": ["uncle 叔叔，aunt 阿姨，cousin 表亲。", "I have a brother. 我有一个哥哥或弟弟。", "确认家人用 Is this your ___?", "不是就说 No, it's my ___.", "是就说 Yes, it is."]
@@ -35,14 +36,13 @@
         {"type": "vocab", "text": "把家人的词连起来看：father、mother、brother、sister、uncle。", "words": ["father", "mother", "brother", "sister", "uncle"]},
         {"type": "vocab", "text": "再看另外几位：grandfather、grandmother、aunt、cousin。", "words": ["grandfather", "grandmother", "aunt", "cousin"]},
         {"type": "pattern", "text": "讲家庭树时说 This is my family tree. This is my ___. 一位接一位介绍，家人多少都可以。", "words": ["mum", "dad"]},
-        {"type": "pattern", "text": "读一读（Start to read）：big family 是大家庭，small family 是小家庭，small 是“小的”。不管家大家小，一家人互相关爱：They love each other.（他们彼此相爱。）", "words": ["big", "family"]},
         {"type": "pattern", "text": "chant 里有两个问候：How do you do?（你好！初次见面的客气话）和 How are you?（你好吗？）。听到别人问好，要礼貌回应；初次见面可以说 Nice to meet you.（很高兴见到你）。"},
-        {"type": "pattern", "text": "Project 家庭树：中间画自己，旁边一枝一枝画上 mum、dad、grandpa、grandma、sister、brother，不同的家人数量不一样也没关系。"},
+        {"type": "pattern", "text": "Project 家庭树：最上面是 grandfather、grandmother，中间是爸爸妈妈和 uncle、aunt，最下面一排是 me、brother、sister、cousin。"},
         {"type": "pattern", "text": "做完介绍给大家：This is my family tree. This is my ___. Nice to meet you."},
         {"type": "pattern", "text": "Self-check 自我检查：我会介绍家人吗？我会问 Is this your ___? 吗？我认识 uncle、aunt、cousin 吗？然后对着四条 I can…，选一个小怪物表情评一评：还要帮忙 / 基本会了 / 我会了。"},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "开始讲自己的家庭树，第一句可以说？", "options": ["This is my family tree.", "No, it's my cousin.", "Nice to meet you."], "answer": 0, "replayScreen": 3}}
       ],
-      "keyPoints": ["家有大有小，家人互相关爱就是一家人。", "介绍家人时一位一位说 This is my ___.", "能说出这些家人的词，就能画家庭树。", "How do you do? 是初次见面问好。", "家庭树：自己在中间，家人在枝上。"]
+      "keyPoints": ["家有大有小，家人互相关爱就是一家人。", "介绍家人时一位一位说 This is my ___.", "能说出这些家人的词，就能画家庭树。", "How do you do? 是初次见面问好。", "家庭树：爷爷奶奶在最上面，自己和兄弟姐妹在最下面一排。"]
     }
   ]
 }

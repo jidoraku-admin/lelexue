@@ -64,15 +64,15 @@
       "failReasons": [
         {
           "slotId": "sl1",
-          "wrongPartId": "p5",
-          "sceneKey": "liquid_spill",
-          "message": "细沙放在最上层，很快堵住，水渗不下去，漫出来了。"
+          "wrongPartId": "p4",
+          "sceneKey": "water_cloudy",
+          "message": "大块石头缝隙太大，细小的杂质直接漏下去，水还是浑的。"
         },
         {
-          "slotId": "sl4",
-          "wrongPartId": "p6",
+          "slotId": "sl2",
+          "wrongPartId": "p3",
           "sceneKey": "water_cloudy",
-          "message": "没有托层，细小的沙和炭粉漏进水里，水还是浑浊。"
+          "message": "纯棉布层吸不走水里的颜色和异味，水还是黄的。"
         }
       ]
     },
@@ -117,7 +117,7 @@
           "message": "纯棉布层吸不走水里的颜色和异味，水还是黄的。"
         },
         {
-          "slotId": "sl3",
+          "slotId": "sl1",
           "wrongPartId": "p5",
           "sceneKey": "water_cloudy",
           "message": "大块石头缝隙太大，细小的杂质直接漏下去，水还是浑的。"

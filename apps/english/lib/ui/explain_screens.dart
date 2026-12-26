@@ -126,6 +126,16 @@ class _ScreenCard extends StatefulWidget {
 class _ScreenCardState extends State<_ScreenCard> {
   SpeechPlayer? _player;
 
+  Future<void> _playOne(String t) async {
+    final f = widget.speak;
+    if (f != null) {
+      await f(t);
+    } else {
+      _player ??= SpeechPlayer();
+      await _player!.speak(t);
+    }
+  }
+
   Future<void> _play() async {
     final f = widget.speak;
     for (final t in widget.speakTexts) {
@@ -183,20 +193,26 @@ class _ScreenCardState extends State<_ScreenCard> {
                 alignment: WrapAlignment.center,
                 children: [
                   for (var i = 0; i < v.icons.length; i++)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: Column(
-                        children: [
-                          Icon(v.icons[i], size: 40, color: LxColors.text),
-                          if (i < v.words.length)
-                            Text(
-                              v.words[i],
-                              style: TextStyle(
-                                fontFamily: LxTheme.fontFamily,
-                                fontSize: 12,
+                    InkWell(
+                      key: Key('explainTap-${widget.title}-$i'),
+                      onTap: i < v.words.length
+                          ? () => _playOne(v.words[i])
+                          : null,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: Column(
+                          children: [
+                            Icon(v.icons[i], size: 40, color: LxColors.text),
+                            if (i < v.words.length)
+                              Text(
+                                v.words[i],
+                                style: TextStyle(
+                                  fontFamily: LxTheme.fontFamily,
+                                  fontSize: 12,
+                                ),
                               ),
-                            ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                 ],

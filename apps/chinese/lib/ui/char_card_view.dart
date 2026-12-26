@@ -11,9 +11,27 @@ import 'workshop_bridge_page.dart';
 /// CH-73：一字一页生字卡。拼音、喇叭、部首、笔画数、结构、分步笔顺、释义、组词。
 /// 没有笔顺数据时回退静态大字（不报错、不显示笔顺按钮）。
 class CharCardPager extends StatefulWidget {
-  const CharCardPager({super.key, required this.cards, this.onSpeak});
+  const CharCardPager({
+    super.key,
+    required this.cards,
+    this.onSpeak,
+    this.hint,
+  });
 
   final List<CharCard> cards;
+
+  /// 整屏提示句（「甲可以组成「甲乙」；丙可以组成「丙丁」。」）；只显示当前字那一句。
+  final String? hint;
+
+  /// 取出以 [char] 开头的那一句；没有就返回 null。
+  static String? hintForChar(String? hint, String char) {
+    if (hint == null) return null;
+    for (final part in hint.split(RegExp(r'[；;。]'))) {
+      final t = part.trim();
+      if (t.startsWith(char)) return '$t。';
+    }
+    return null;
+  }
 
   /// 点喇叭时回调；没有读音资源（为空）时喇叭置灰。
   final void Function(String char)? onSpeak;
@@ -43,6 +61,14 @@ class _CharCardPagerState extends State<CharCardPager> {
           card: c,
           onSpeak: widget.onSpeak,
         ),
+        if (CharCardPager.hintForChar(widget.hint, c.char) case final h?) ...[
+          const SizedBox(height: 8),
+          Text(
+            h,
+            key: const ValueKey('char-card-hint'),
+            style: const TextStyle(fontSize: 15, color: LxColors.text),
+          ),
+        ],
         Row(
           children: [
             Expanded(

@@ -27,6 +27,7 @@
 | analytics_event | data-platform | V3 | 事件类型、单元、白名单属性、用户编号（目前仅英语） | 学习分析 | 是 | LELEXUE_RETENTION_ANALYTICS_EVENT_DAYS |
 | progress_snapshot | data-platform | V6 | 学习进度快照（换设备恢复） | 进度取回 | 是 | LELEXUE_RETENTION_PROGRESS_SNAPSHOT_DAYS |
 | referral_reward | data-platform | V5 | 推荐奖励记录 | 推荐奖励 | 是 | LELEXUE_RETENTION_REFERRAL_REWARD_DAYS |
+| account_deletion_audit | data-platform | V7 | 删除时间、操作者、目标用户编号、删除行数（D-32，不记内容） | 删除留痕 | 是 | LELEXUE_RETENTION_ACCOUNT_DELETION_AUDIT_DAYS（删除后是否保留【待律师定】） |
 <!-- /inventory:tables -->
 
 ## 2. 本地存储键（设备上，`shared_preferences` 或系统安全存储）
@@ -57,6 +58,6 @@
 
 ## 3. 缺省与待办
 
-- 保留期配置项本次只登记名称，读取与定时清理由 S-74-e 实现；未配置的项不清理并告警。
+- 保留期配置项本次只登记名称，identity 侧的登录审计、已处理反馈（rejected/duplicate/done）、过期会话已由 S-74-e 的 `RetentionService` 读取并每日清理（cron 可用 `LELEXUE_RETENTION_CRON` 覆盖）；未配置或非正整数的项不清理并告警。其余 identity 表尚未接线。
 - 账号数据删除与导出（S-74-b、S-74-c）以本清单为范围。
 - 本地键以各科代码为准（本次逐文件核对，未做自动扫描）；新增键须同步登记第 2 节，CI 只校验第 1 节的表。

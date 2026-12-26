@@ -32,7 +32,7 @@ void main() {
       }
       expect(intro, findsOneWidget, reason: '$width 整屏空白：没有玩法说明');
 
-      final done = find.text('下一步');
+      final done = find.text('再来一组');
       for (var n = 0; n < 60 && done.evaluate().isEmpty; n++) {
         final buttons = find.byType(LxButton);
         if (find.text('或者直接猜：').evaluate().isNotEmpty) {

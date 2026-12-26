@@ -60,6 +60,9 @@ ExplainLesson applyFilmManifest(ExplainLesson lesson, Object? filmManifest) {
                   (filmManifest['updated'] as String?) ?? '',
                 ),
                 captions: base?.captions ?? const [],
+                // 决定 0095：单元片挂到多课时只放本课这一段；没填就从头放。
+                start: ExplainClip.secToDuration(f['startSec']),
+                end: ExplainClip.secToDuration(f['endSec']),
               ),
             ],
     );

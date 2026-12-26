@@ -560,17 +560,17 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "做家庭树时，中间画谁？"
+    "text": "做家庭树时，me（自己）画在哪一排？"
    },
    "options": [
     {
-     "text": "自己"
+     "text": "最下面一排"
     },
     {
-     "text": "cousin"
+     "text": "最上面一排"
     },
     {
-     "text": "baby sister"
+     "text": "中间一排"
     }
    ],
    "answer": {
@@ -578,7 +578,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "家庭树把自己画在中间，家人画在旁边的枝上。"
+    "text": "p22 的家庭树里，爷爷奶奶在最上面，me 和兄弟姐妹、cousin 在最下面一排。"
    },
    "source": {
     "origin": "original",

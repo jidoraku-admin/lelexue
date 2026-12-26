@@ -178,7 +178,7 @@
         },
         {
           "type": "pattern",
-          "text": "Project 生日卡：卡上画一个大蛋糕，蛋糕上插几支蜡烛，就是他几岁。再写上 Happy birthday!，最后写一句 I'm six years old.",
+          "text": "Project 生日卡：先读生日卡，圈出卡上的数字（日期、时间、岁数）；再自己做一张生日卡送给朋友，说 Happy birthday!，对方答 Thanks!",
           "words": [
             "cake",
             "old"
@@ -186,22 +186,22 @@
         },
         {
           "type": "pattern",
-          "text": "送卡时一起说：Happy birthday! 对方可以问 How old are you? 你们用数字数一数蜡烛，再回答 I'm ___ years old.",
+          "text": "送卡时一起说：Happy birthday! 对方答 Thanks! 还可以问 How old are you? 再回答 I'm ___ years old.",
           "words": [
             "old"
           ]
         },
         {
           "type": "pattern",
-          "text": "Self-check 自我检查：我会说 Happy birthday! 吗？我会问 How old are you? 吗？我会答 I'm ___ years old. 吗？都会了就给自己画颗星。"
+          "text": "Self-check 自我检查：能问年龄和数量、数 1–10、在不同场合用 1–10、读写 Vv–Zz。对着四条 I can…，选一个小怪物表情给自己评一评：还要帮忙 / 基本会了 / 我会了。"
         },
         {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
-            "prompt": "朋友过生日，你应该说？",
+            "prompt": "朋友收到你的生日卡，你说 Happy birthday!，他会答？",
             "options": [
-              "Happy birthday!",
+              "Thanks!",
               "How many?",
               "Here you are."
             ],
@@ -214,7 +214,7 @@
         "o'clock 是几点钟。",
         "cut 切，eat 吃，cake 蛋糕。",
         "It's seven o'clock.",
-        "生日卡：画蛋糕，写 Happy birthday!",
+        "生日卡：读卡圈数字，送卡说 Happy birthday!",
         "odd 是单数，even 是双数。"
       ]
     }

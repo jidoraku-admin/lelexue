@@ -61,4 +61,32 @@ void main() {
       }
     }
   });
+
+  test('第四轮：教材未讲的偏折大小、沙漠海市蜃楼、太空望远镜波段不再出现', () {
+    const g = 'assets/pep/g8a';
+    final script = File('$g/explain/explain_scripts.json').readAsStringSync();
+    expect(script.contains('红光偏得最少'), isFalse);
+    expect(script.contains('红偏折最小'), isFalse);
+    expect(File('$g/learn/ch04.json').readAsStringSync().contains('沙漠'),
+        isFalse);
+    expect(
+        File('$dir/ch05-review.json')
+            .readAsStringSync()
+            .contains('被大气挡住的波段'),
+        isFalse);
+  });
+
+  test('第五轮：望远镜零件表没有焦距 5 厘米件，倍率不超过 3 倍', () {
+    final doc = jsonDecode(
+            File('$dir/ch05-workshop-telescope.json').readAsStringSync())
+        as Map;
+    final focals = [
+      for (final p in doc['parts'] as List)
+        if ((p as Map)['kind'] == 'convex') (p['focal'] as num).toInt()
+    ];
+    expect(focals.contains(5), isFalse);
+    final maxF = focals.reduce((a, b) => a > b ? a : b);
+    final minF = focals.reduce((a, b) => a < b ? a : b);
+    expect(maxF / minF, lessThanOrEqualTo(3));
+  });
 }
