@@ -23,14 +23,17 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(view, findsOneWidget);
-    final hint = find.byKey(const ValueKey('shop-stall-text-hint'));
-    expect(hint, findsNothing);
+    // EN-T-467：未听满两遍不含原文；再听一遍后出「看字」，点开见原文，价钱可见。
+    expect(find.byKey(const Key('caption-locked')), findsOneWidget);
+    expect(find.byKey(const Key('caption-text')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('shop-stall-listen')));
     await tester.pump();
-    expect(hint, findsOneWidget);
+    await tester.tap(find.byKey(const Key('caption-toggle')));
+    await tester.pump();
     expect(
-      (tester.widget<Text>(hint)).data,
-      startsWith('顾客说：How many '),
+      (tester.widget<Text>(find.byKey(const Key('caption-text')))).data,
+      startsWith('How many '),
     );
+    expect(find.textContaining('元'), findsWidgets);
   });
 }

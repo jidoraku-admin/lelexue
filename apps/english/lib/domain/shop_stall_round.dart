@@ -5,10 +5,18 @@ import 'game_kit_bridge.dart' show EnglishKitScorer;
 
 /// 货架上的一种货物。
 class ShopStallGood {
-  const ShopStallGood({required this.id, required this.label, this.zh = ''});
+  const ShopStallGood({
+    required this.id,
+    required this.label,
+    this.zh = '',
+    this.price = 0,
+  });
   final String id;
   final String label;
   final String zh;
+
+  /// 单价（元），0 表示不标价。
+  final int price;
 }
 
 /// 一张顾客订单：要几件什么货，并带一句要说的句型。
@@ -30,6 +38,12 @@ class ShopStallOrder {
   final Map<String, int> wants;
   final List<ShopStallGood> shelf;
   final String audioId;
+
+  /// 本单应收的钱（元）：各货单价 × 件数；货架没标价则为 0。
+  int get total => wants.entries.fold(
+    0,
+    (a, e) => a + e.value * shelf.firstWhere((g) => g.id == e.key).price,
+  );
 
   int get totalCount => wants.values.fold(0, (a, b) => a + b);
 }
