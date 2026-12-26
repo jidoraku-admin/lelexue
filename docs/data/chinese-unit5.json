@@ -730,17 +730,6 @@
         "answerIndex": 2
       },
       {
-        "id": "sfw112",
-        "lesson": 14,
-        "sentence": "一只___停在树枝上，盯着水里的小鱼。",
-        "options": [
-          "翠鸟",
-          "捕鱼",
-          "船夫"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "sfw113",
         "lesson": 14,
         "sentence": "溪边飞来一只羽毛漂亮的___，转眼又不见了。",
@@ -750,17 +739,6 @@
           "母亲"
         ],
         "answerIndex": 1
-      },
-      {
-        "id": "sfw114",
-        "lesson": 14,
-        "sentence": "渔民每天清晨出海___，傍晚才回来。",
-        "options": [
-          "翠鸟",
-          "羽毛",
-          "捕鱼"
-        ],
-        "answerIndex": 2
       },
       {
         "id": "sfw115",

@@ -40,7 +40,7 @@
         },
         {
           "type": "pattern",
-          "text": "去朋友家，先说 Good morning. 朋友请你进门说 Come in. 夸小狗说 I like your dog. 听口令做动作：Run! 跑，Sleep! 睡，Sing! 唱，Hop! 蹦跳，Swim! 游。儿歌里还有 Run, run, run like a tiger!（跑啊跑，像老虎一样跑！）"
+          "text": "去朋友家，先说 Good morning. 朋友请你进门说 Come in. 夸小狗说 I like your dog. 儿歌里有 Run, run, run like a dog!（跑啊跑，像小狗一样跑！）"
         },
         {
           "type": "check",
@@ -62,7 +62,7 @@
         "问宠物说 Do you have a pet?",
         "有说 Yes, I do. 没有说 No, I don't.",
         "Come in. 请进；Good morning. 早上好。",
-        "run、sleep、sing、hop、swim 是口令。"
+        "儿歌：Run, run, run like a dog."
       ]
     },
     {
@@ -171,7 +171,7 @@
         },
         {
           "type": "pattern",
-          "text": "做完介绍给大家：This is my picture book. What's this? 同学猜，你答 It's a ___. 最后说 I like the panda.（我喜欢熊猫。）"
+          "text": "做完介绍给大家：先问 What's this? 同学猜，你答 It's a ___. 最后说 I like the panda.（我喜欢熊猫。）"
         },
         {
           "type": "pattern",

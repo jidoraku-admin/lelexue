@@ -108,4 +108,19 @@ void main() {
     expect(find.byKey(const Key('pv-bundle-0-0')), findsNothing);
     expect(find.byKey(const Key('pv-note')), findsOneWidget);
   });
+
+  testWidgets('活动角：有动手任务，拖出符合要求的角后说「拼出来了」', (t) async {
+    await t.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Center(child: MovableAngleTool(goal: AngleTarget.obtuse)),
+        ),
+      ),
+    );
+    expect(find.text('试一试：拖出一个比直角大的角'), findsOneWidget);
+    final pad = t.getTopLeft(find.byKey(const Key('find-angle-tool-pad')));
+    await t.dragFrom(pad + const Offset(130, 98), const Offset(-110, -30));
+    await t.pump();
+    expect(find.textContaining('拼出来了'), findsOneWidget);
+  });
 }

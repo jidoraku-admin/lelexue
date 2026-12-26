@@ -66,4 +66,54 @@ void main() {
     final btn = t.getRect(find.byKey(const Key('find-angle-check')));
     expect(fb.bottom, lessThanOrEqualTo(btn.top + 0.5));
   });
+
+  testWidgets('360×640：找角换题后页面回到顶部，题干看得见', (t) async {
+    await t.binding.setSurfaceSize(const Size(360, 640));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    FindAngleItem mk(String id, String prompt) => FindAngleItem(
+      id: id,
+      knowledgePointId: 'math.g3.v1.u05.k006',
+      prompt: prompt,
+      target: AngleTarget.right,
+      corners: const [
+        FindAngleCorner(id: 'a', label: '书本的一角', degrees: 90),
+        FindAngleCorner(id: 'b', label: '铅笔尖', degrees: 30),
+        FindAngleCorner(id: 'c', label: '屋顶的尖角', degrees: 70),
+        FindAngleCorner(id: 'd', label: '打开的折扇', degrees: 130),
+        FindAngleCorner(id: 'e', label: '黑板的一角', degrees: 90),
+      ],
+    );
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: FindAnglePracticePage(
+            items: [mk('f1', '第一题题干'), mk('f2', '第二题题干')],
+            groupSize: 2,
+          ),
+        ),
+      ),
+    );
+    for (final id in ['a', 'e']) {
+      await t.ensureVisible(find.byKey(Key('find-angle-corner-$id')));
+      await t.tap(find.byKey(Key('find-angle-corner-$id')));
+    }
+    await t.tap(find.byKey(const Key('find-angle-check')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('find-angle-next')));
+    await t.pumpAndSettle();
+    final top = t.getTopLeft(find.byKey(const Key('find-angle-prompt'))).dy;
+    expect(top, greaterThanOrEqualTo(0));
+    expect(top, lessThan(200));
+  });
+
+  test('数位竖式：没发生换十时，答对的话不再说「十个换一个」', () {
+    final items = parsePlaceValueItems(
+      File('assets/pep/g3a/data/math-g3-unit04-place-value-items.json')
+          .readAsStringSync(),
+    );
+    final item = items.firstWhere((i) => i.id.endsWith('pv002')); // 23×3，不用换
+    final msg = placeValueFeedback(item, {0: 9, 1: 6}, {0: 3, 1: 3}, const []);
+    expect(msg, contains('不用换'));
+    expect(msg, isNot(contains('十个换一个')));
+  });
 }
