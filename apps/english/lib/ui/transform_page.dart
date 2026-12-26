@@ -75,7 +75,12 @@ class _TransformPageState extends State<TransformPage> {
         learned: [
           for (final q in widget.questions)
             if (q.explanation.isNotEmpty)
-              SettlementLearnedItem(title: q.stem, explanation: q.explanation),
+              SettlementLearnedItem(
+                title: (q.accepted?.isNotEmpty ?? false)
+                    ? q.accepted!.first
+                    : q.stem,
+                explanation: q.explanation,
+              ),
         ],
         onReplay: () => setState(() {
           _current = 0;

@@ -12,6 +12,7 @@ library explain_player;
 import 'package:material_ui/material_ui.dart';
 
 import '../story_film/story_film.dart';
+import '../widgets/lx_frame.dart';
 import '../widgets/lx_ui.dart';
 import '../widgets/ui_kit.dart';
 import 'explain.dart';
@@ -212,7 +213,7 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
     final showVideo = !_failed && _ready && b != null;
     final waiting = !_failed && !_ready;
     final demo = widget.lesson.demo;
-    return SingleChildScrollView(
+    return LxCenteredScroll(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(widget.lesson.title,
             style: const TextStyle(
