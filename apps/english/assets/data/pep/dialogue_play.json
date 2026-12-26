@@ -815,7 +815,7 @@
       "scenes": [
         {
           "title": "画画课",
-          "role": "你是学生",
+          "role": "你是学生，老师举起一支蓝色的笔",
           "lesson": 1,
           "steps": [
             {
@@ -823,15 +823,15 @@
               "line": "What colour is it?",
               "choices": [
                 {
-                  "text": "I like red.",
+                  "text": "I like blue.",
                   "correct": false,
-                  "result": "老师说：我问的是它的颜色。",
+                  "result": "老师说：我问的是它的颜色，不是你喜欢什么。",
                   "anim": "confused"
                 },
                 {
                   "text": "It's blue.",
                   "correct": true,
-                  "result": "老师在黑板上画上了蓝色。",
+                  "result": "老师点点头：对，是蓝色。",
                   "anim": "smile"
                 }
               ]
@@ -841,16 +841,16 @@
               "line": "Do you like white?",
               "choices": [
                 {
-                  "text": "It's white.",
-                  "correct": false,
-                  "result": "老师说：我在问你喜不喜欢。",
-                  "anim": "confused"
-                },
-                {
                   "text": "Yes, I do.",
                   "correct": true,
                   "result": "老师递给你一支白色的笔。",
                   "anim": "smile"
+                },
+                {
+                  "text": "It's white.",
+                  "correct": false,
+                  "result": "老师说：我在问你喜不喜欢。",
+                  "anim": "confused"
                 }
               ]
             }
@@ -858,7 +858,7 @@
         },
         {
           "title": "颜料盒",
-          "role": "你是学生",
+          "role": "你和朋友一起涂色",
           "lesson": 1,
           "steps": [
             {
@@ -866,33 +866,45 @@
               "line": "I like green.",
               "choices": [
                 {
-                  "text": "Me too.",
-                  "correct": true,
-                  "result": "朋友说：那我们一起涂绿色。",
-                  "anim": "smile"
-                },
-                {
                   "text": "It's green.",
                   "correct": false,
                   "result": "朋友说：我是在说我喜欢。",
                   "anim": "confused"
+                },
+                {
+                  "text": "No, I don't.",
+                  "correct": false,
+                  "result": "朋友说：我不是在问你。",
+                  "anim": "confused"
+                },
+                {
+                  "text": "Me too.",
+                  "correct": true,
+                  "result": "朋友说：那我们一起涂绿色。",
+                  "anim": "smile"
                 }
               ]
             },
             {
               "speaker": "Friend",
-              "line": "I like orange.",
+              "line": "I like pink.",
               "choices": [
                 {
-                  "text": "Me too.",
+                  "text": "I like pink, too.",
                   "correct": true,
-                  "result": "朋友笑了：我们都喜欢橙色。",
+                  "result": "朋友笑了：我们都喜欢粉色。",
                   "anim": "smile"
                 },
                 {
-                  "text": "No, I don't.",
+                  "text": "Yes, I do.",
                   "correct": false,
-                  "result": "朋友说：你也喜欢吗？",
+                  "result": "朋友说：我没有问你问题呀。",
+                  "anim": "confused"
+                },
+                {
+                  "text": "It's pink, too.",
+                  "correct": false,
+                  "result": "朋友说：我在说喜欢，不是在说东西的颜色。",
                   "anim": "confused"
                 }
               ]
@@ -909,34 +921,40 @@
               "line": "What colours do you like?",
               "choices": [
                 {
-                  "text": "It's blue.",
-                  "correct": false,
-                  "result": "店员说：我问的是你喜欢什么颜色。",
-                  "anim": "confused"
-                },
-                {
                   "text": "I like red and pink.",
                   "correct": true,
                   "result": "店员给你拿来红色和粉色的笔。",
                   "anim": "smile"
+                },
+                {
+                  "text": "It's blue.",
+                  "correct": false,
+                  "result": "店员说：我问的是你喜欢什么颜色。",
+                  "anim": "confused"
                 }
               ]
             },
             {
-              "speaker": "Shopkeeper",
-              "line": "I like purple.",
+              "speaker": "Friend",
+              "line": "I like brown.",
               "choices": [
                 {
-                  "text": "Me too.",
-                  "correct": true,
-                  "result": "店员说：紫色最好看了。",
-                  "anim": "smile"
+                  "text": "It's brown.",
+                  "correct": false,
+                  "result": "朋友说：我是在说我喜欢。",
+                  "anim": "confused"
                 },
                 {
-                  "text": "It's purple.",
+                  "text": "Yes, I do.",
                   "correct": false,
-                  "result": "店员说：我是在说我喜欢紫色。",
+                  "result": "朋友说：我没有问你问题呀。",
                   "anim": "confused"
+                },
+                {
+                  "text": "I like brown, too.",
+                  "correct": true,
+                  "result": "朋友说：那我们都选棕色！",
+                  "anim": "smile"
                 }
               ]
             }
@@ -944,7 +962,7 @@
         },
         {
           "title": "调色盘",
-          "role": "你是学生",
+          "role": "你是学生，老师在调颜色",
           "lesson": 3,
           "steps": [
             {
@@ -952,33 +970,21 @@
               "line": "Red and blue make purple.",
               "choices": [
                 {
-                  "text": "It's green.",
+                  "text": "It's red.",
                   "correct": false,
-                  "result": "老师说：这不是回答。",
+                  "result": "老师说：我是在说红色和蓝色调出了紫色。",
                   "anim": "confused"
                 },
                 {
-                  "text": "Thank you.",
-                  "correct": true,
-                  "result": "老师笑着点点头。",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Teacher",
-              "line": "I like black.",
-              "choices": [
-                {
-                  "text": "It's black.",
+                  "text": "Yes, I do.",
                   "correct": false,
-                  "result": "老师说：我是在说我喜欢黑色。",
+                  "result": "老师说：我没有问你问题呀。",
                   "anim": "confused"
                 },
                 {
-                  "text": "Me too.",
+                  "text": "I like purple.",
                   "correct": true,
-                  "result": "老师说：黑色也很酷。",
+                  "result": "老师笑了：紫色真漂亮！",
                   "anim": "smile"
                 }
               ]
@@ -991,7 +997,7 @@
       "scenes": [
         {
           "title": "生日会门口",
-          "role": "你是小客人",
+          "role": "你是七岁的小客人",
           "lesson": 1,
           "steps": [
             {
@@ -999,22 +1005,22 @@
               "line": "How old are you?",
               "choices": [
                 {
-                  "text": "I'm five years old.",
-                  "correct": true,
-                  "result": "朋友笑着说：和我一样大！",
-                  "anim": "smile"
-                },
-                {
                   "text": "Two.",
                   "correct": false,
                   "result": "朋友说：我在问你几岁。",
                   "anim": "confused"
+                },
+                {
+                  "text": "I'm seven years old.",
+                  "correct": true,
+                  "result": "朋友笑着说：我也是七岁！",
+                  "anim": "smile"
                 }
               ]
             },
             {
               "speaker": "Friend",
-              "line": "I'm six years old.",
+              "line": "I'm seven years old.",
               "choices": [
                 {
                   "text": "Two.",
@@ -1023,16 +1029,16 @@
                   "anim": "confused"
                 },
                 {
-                  "text": "Here you are.",
-                  "correct": false,
-                  "result": "朋友说：这不是回答。",
-                  "anim": "confused"
-                },
-                {
                   "text": "Me too.",
                   "correct": true,
                   "result": "朋友说：我们一样大！",
                   "anim": "smile"
+                },
+                {
+                  "text": "Here you are.",
+                  "correct": false,
+                  "result": "朋友说：这不是回答。",
+                  "anim": "confused"
                 }
               ]
             }
@@ -1040,48 +1046,54 @@
         },
         {
           "title": "数一数",
-          "role": "你是小朋友",
+          "role": "桌上有 2 个苹果、3 根香蕉",
           "lesson": 1,
           "steps": [
-            {
-              "speaker": "Teacher",
-              "line": "How many?",
-              "choices": [
-                {
-                  "text": "I'm five years old.",
-                  "correct": false,
-                  "result": "老师说：我问的是几个。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Three.",
-                  "correct": true,
-                  "result": "老师竖起三根手指。",
-                  "anim": "smile"
-                }
-              ]
-            },
             {
               "speaker": "Teacher",
               "line": "How many apples?",
               "choices": [
                 {
+                  "text": "Yes, I do.",
+                  "correct": false,
+                  "result": "老师说：我在问数量。",
+                  "anim": "confused"
+                },
+                {
                   "text": "Two.",
                   "correct": true,
-                  "result": "老师在黑板上画了两个苹果。",
+                  "result": "老师点点头：是两个。",
                   "anim": "smile"
                 },
                 {
-                  "text": "Three.",
+                  "text": "I'm seven years old.",
                   "correct": false,
-                  "result": "老师说：再数一数，只有两个。",
+                  "result": "老师说：我在问苹果有几个。",
+                  "anim": "confused"
+                }
+              ]
+            },
+            {
+              "speaker": "Teacher",
+              "line": "How many bananas?",
+              "choices": [
+                {
+                  "text": "Two.",
+                  "correct": false,
+                  "result": "老师说：再数一数，香蕉不是两根。",
                   "anim": "confused"
                 },
                 {
-                  "text": "Yes, I do.",
+                  "text": "Here you are.",
                   "correct": false,
-                  "result": "老师说：这不是回答。",
+                  "result": "老师说：我在问数量。",
                   "anim": "confused"
+                },
+                {
+                  "text": "Three.",
+                  "correct": true,
+                  "result": "老师说：对，三根香蕉。",
+                  "anim": "smile"
                 }
               ]
             }
@@ -1089,7 +1101,7 @@
         },
         {
           "title": "文具店",
-          "role": "你是顾客",
+          "role": "你是顾客，你有十块钱",
           "lesson": 2,
           "steps": [
             {
@@ -1099,14 +1111,20 @@
                 {
                   "text": "Two.",
                   "correct": false,
-                  "result": "店主说：我在说价钱。",
+                  "result": "店员说：我在说价钱。",
                   "anim": "confused"
                 },
                 {
-                  "text": "Here you are.",
+                  "text": "I have ten yuan.",
                   "correct": true,
-                  "result": "店主笑着收下钱。",
+                  "result": "店员笑了：刚好够。",
                   "anim": "smile"
+                },
+                {
+                  "text": "Happy birthday!",
+                  "correct": false,
+                  "result": "店员说：今天不是生日哦。",
+                  "anim": "confused"
                 }
               ]
             },
@@ -1115,16 +1133,22 @@
               "line": "That's ten yuan, please.",
               "choices": [
                 {
+                  "text": "Here you are.",
+                  "correct": true,
+                  "result": "店员接过钱：谢谢！",
+                  "anim": "smile"
+                },
+                {
                   "text": "Two.",
                   "correct": false,
-                  "result": "店主说：先付钱哦。",
+                  "result": "店员说：我是在说价钱。",
                   "anim": "confused"
                 },
                 {
-                  "text": "Here you are.",
-                  "correct": true,
-                  "result": "店主说：谢谢！",
-                  "anim": "smile"
+                  "text": "Yes, I do.",
+                  "correct": false,
+                  "result": "店员说：我没有问你问题呀。",
+                  "anim": "confused"
                 }
               ]
             }
@@ -1132,7 +1156,7 @@
         },
         {
           "title": "生日派对",
-          "role": "你是小客人",
+          "role": "今天是你的生日",
           "lesson": 3,
           "steps": [
             {
@@ -1140,39 +1164,21 @@
               "line": "Happy birthday!",
               "choices": [
                 {
-                  "text": "Thank you.",
-                  "correct": true,
-                  "result": "朋友开心地笑了。",
-                  "anim": "smile"
-                },
-                {
                   "text": "Here you are.",
                   "correct": false,
-                  "result": "朋友说：我在祝你生日快乐。",
+                  "result": "朋友说：这时候应该先谢谢我。",
                   "anim": "confused"
-                }
-              ]
-            },
-            {
-              "speaker": "Friend",
-              "line": "Cut the cake.",
-              "choices": [
+                },
                 {
                   "text": "Two.",
                   "correct": false,
-                  "result": "朋友说：这不是回答。",
+                  "result": "朋友说：我在祝你生日快乐。",
                   "anim": "confused"
                 },
                 {
-                  "text": "Here you are.",
-                  "correct": false,
-                  "result": "朋友说：蛋糕还没吃呢。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Happy birthday!",
+                  "text": "Thank you.",
                   "correct": true,
-                  "result": "大家一起唱起了生日歌。",
+                  "result": "朋友笑着递上礼物。",
                   "anim": "smile"
                 }
               ]

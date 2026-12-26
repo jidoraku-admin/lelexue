@@ -14,7 +14,7 @@ import 'finger_hint.dart';
 import 'lx_loading_view.dart';
 
 /// 交叉填字（EN-T-396 第二阶段）：看中文意思，点字母盘把单词填进格子，横竖词共用字母。
-/// 不限时、不扣分、不会输。第一局用发光圈教会点哪个字母。判定在 [CrosswordRound]。
+/// 不限时、不会输；点错只提示，结算按「首次答对的词数」给星。第一局用发光圈教会点哪个字母。判定在 [CrosswordRound]。
 class CrosswordPage extends StatefulWidget {
   const CrosswordPage({super.key, required this.assetPath, this.lesson});
 
@@ -79,7 +79,7 @@ class _CrosswordPageState extends State<CrosswordPage> {
         case CrossMove.wrong:
           _wrongInRow++;
           _wordWrong = true;
-          _message = '换一个字母试试，不扣分。';
+          _message = '换一个字母试试。';
         case CrossMove.accepted:
           _wrongInRow = 0;
           _message = null;
@@ -156,7 +156,7 @@ class _CrosswordPageState extends State<CrosswordPage> {
                         key: ValueKey('crossword-clue-$i'),
                         onPressed: () => setState(() => r.select(i)),
                         child: Text(
-                          '${r.placed[i].across ? "横" : "竖"} ${r.placed[i].word.zh}',
+                          '${i + 1}. ${r.placed[i].across ? "横" : "竖"} ${r.placed[i].word.zh}',
                           style: enTileStyle(
                             fontSize: 18,
                             fontWeight: i == r.active ? FontWeight.bold : null,
@@ -214,6 +214,11 @@ class _CrosswordPageState extends State<CrosswordPage> {
       if (c.$2 + 1 > cols) cols = c.$2 + 1;
     }
     const size = 32.0;
+    // 每个词的首格标线索序号，对应上面的「1. 横 …」「2. 竖 …」。
+    final starts = <(int, int), int>{};
+    for (var i = 0; i < r.placed.length; i++) {
+      starts.putIfAbsent((r.placed[i].row, r.placed[i].col), () => i + 1);
+    }
     return SizedBox(
       key: const ValueKey('crossword-grid'),
       width: cols * size,
@@ -237,9 +242,24 @@ class _CrosswordPageState extends State<CrosswordPage> {
                         : const Color(0xFF9E9E9E),
                   ),
                 ),
-                child: Text(
-                  r.filled.contains(e.key) ? e.value : '',
-                  style: enTileStyle(fontSize: 20),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    if (starts.containsKey(e.key))
+                      Positioned(
+                        left: 2,
+                        top: 0,
+                        child: Text(
+                          '${starts[e.key]}',
+                          key: ValueKey('crossword-no-${e.key.$1}-${e.key.$2}'),
+                          style: enTileStyle(fontSize: 10),
+                        ),
+                      ),
+                    Text(
+                      r.filled.contains(e.key) ? e.value : '',
+                      style: enTileStyle(fontSize: 20),
+                    ),
+                  ],
                 ),
               ),
             ),

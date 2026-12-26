@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show ValueKey;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/ui/story_player_page.dart';
 import 'package:lelexue_english/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -64,16 +65,12 @@ void main() {
     });
     await openUnit1(tester);
 
-    // 动画开场：角色出场，逐句台词，最后可以开始学习。
+    // 动画开场（EN-T-515）：播本单元故事分镜，不再是空白页；返回后回到地图。
     await tester.tap(find.text('动画开场'));
     await settle(tester, rounds: 40);
-    var guard = 0;
-    while (find.text('开始学习').evaluate().isEmpty && guard++ < 10) {
-      await tester.tap(find.byKey(const ValueKey('story-next')));
-      await settle(tester, rounds: 5);
-    }
-    expect(find.text('开始学习'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('story-next')));
+    expect(find.byType(StoryPlayerPage), findsOneWidget);
+    expect(find.text('跳过'), findsWidgets);
+    await tester.pageBack();
     await settle(tester);
     expect(find.text('动画开场'), findsOneWidget, reason: '回到单元地图');
 

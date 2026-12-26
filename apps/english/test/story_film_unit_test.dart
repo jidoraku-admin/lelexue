@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 import 'package:lelexue_english/ui/lesson_list_page.dart';
 import 'package:lelexue_english/ui/story_film_page.dart';
-import 'package:lelexue_english/ui/story_intro_page.dart';
+import 'package:lelexue_english/ui/story_player_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -112,7 +112,7 @@ void main() {
     expect(result, isTrue);
   });
 
-  testWidgets('播放页：打开失败退回原开场故事', (tester) async {
+  testWidgets('播放页：打开失败退回本单元故事分镜（不再是空白开场页）', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(
       MaterialApp(
@@ -126,7 +126,7 @@ void main() {
     // 开场故事有循环计时与动画，不能 pumpAndSettle。
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.byType(StoryIntroPage), findsOneWidget);
+    expect(find.byType(StoryPlayerPage), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 }
