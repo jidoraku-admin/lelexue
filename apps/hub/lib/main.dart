@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/feedback/feedback.dart';
+import 'package:shared/identity/local_data_eraser.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared/widgets/ui_kit.dart';
@@ -41,6 +42,8 @@ Future<void> main() async {
   final auth = AuthController(
     HttpAuthClient(baseUrl: _identityBaseUrl),
     store: platformSessionStore(prefs),
+    // S-74-b：账号数据被删除后，下次启动清除本机该用户的数据并提示。
+    eraseLocalData: (userId) => LocalDataEraser(prefs).eraseUser(userId),
   );
   // 决定 0084：刷新或重开后用已保存令牌恢复登录。
   await auth.restore();
