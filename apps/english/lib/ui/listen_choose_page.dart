@@ -77,7 +77,7 @@ class _ListenChoosePageState extends State<ListenChoosePage> {
           for (final q in widget.questions)
             if (q.explanation.isNotEmpty)
               SettlementLearnedItem(
-                title: q.prompt,
+                title: q.options[q.answerIndex],
                 explanation: q.explanation,
               ),
         ],

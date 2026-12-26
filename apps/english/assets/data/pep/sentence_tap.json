@@ -69,6 +69,12 @@
      "en": "Is this your uncle?",
      "zh": "这是你的叔叔吗？",
      "lesson": 2
+    },
+    {
+     "id": "u2-s7",
+     "en": "Is that your brother?",
+     "zh": "那是你的哥哥吗？",
+     "lesson": 2
     }
    ]
   },
@@ -103,6 +109,12 @@
      "en": "It's an elephant.",
      "zh": "它是一头大象。",
      "lesson": 2
+    },
+    {
+     "id": "u3-s6",
+     "en": "Run, run, run like a dog.",
+     "zh": "像小狗一样跑，跑，跑。",
+     "lesson": 1
     }
    ]
   },

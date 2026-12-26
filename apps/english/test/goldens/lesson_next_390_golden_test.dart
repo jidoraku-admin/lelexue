@@ -22,7 +22,7 @@ void main() {
     await tester.pumpAndSettle();
     // 收起时：只有一个主按钮。
     expect(find.byKey(const ValueKey<String>('next-1')), findsOneWidget);
-    expect(find.byKey(const ValueKey<String>('step-1-word')), findsNothing);
+    expect(find.byKey(const ValueKey<String>('practice-1')), findsNothing);
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('${c.name}.png'),
@@ -33,7 +33,7 @@ void main() {
         .onPressed!();
     await tester.pumpAndSettle();
     final open = tester.widget<LxButton>(
-      find.byKey(const ValueKey<String>('step-1-word')),
+      find.byKey(const ValueKey<String>('practice-1')),
     );
     expect(open.onPressed, isNotNull);
     await expectLater(

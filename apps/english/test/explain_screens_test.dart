@@ -45,6 +45,10 @@ void main() {
       await tester.tap(find.byKey(const Key('explainSpeaker-是什么')));
       await tester.pump(const Duration(seconds: 10));
       expect(spoken, contains('Hello'));
+      spoken.clear();
+      await tester.tap(find.byKey(const Key('explainTap-是什么-0')));
+      await tester.pump();
+      expect(spoken.length, 1, reason: '点配图读出对应单词');
       expect(tester.takeException(), isNull);
     });
   }
