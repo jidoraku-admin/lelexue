@@ -50,6 +50,9 @@ class AcceptancePage extends StatefulWidget {
 class _AcceptancePageState extends State<AcceptancePage> {
   static const _gate = UnitAcceptance();
 
+  /// 含验收题库的单元：补救清单和补救页都用它，才找得到带知识点的题。
+  late final Unit _merged = unitWithBank(widget.unit, widget.bank);
+
   AcceptancePaper? _paper;
   String? _blocked;
   int _index = 0;
@@ -158,7 +161,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
     final result = _gate.grade(paper, _answers);
     if (!result.passed) {
       final ids = _gate
-          .remediationQuestions(widget.unit, result)
+          .remediationQuestions(_merged, result)
           .map((q) => q.id);
       widget.progress.startAcceptanceRemediation(ids);
       await widget.store.save(widget.progress);
@@ -187,7 +190,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
     final done = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
         builder: (_) => RemediationPage(
-          unit: widget.unit,
+          unit: _merged,
           progress: widget.progress,
           store: widget.store,
         ),
@@ -222,7 +225,12 @@ class _AcceptancePageState extends State<AcceptancePage> {
             onPressed: () => Navigator.of(context).pop(_saved),
           ),
         ),
-        body: _body(context),
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 900),
+            child: _body(context),
+          ),
+        ),
       ),
     );
   }
@@ -416,7 +424,8 @@ class _AcceptancePageState extends State<AcceptancePage> {
                 onPressed: _openRemediation,
               )
             else
-              const Text('补救已完成。两次验收之间需要间隔 2 小时，稍后再来挑战。'),
+              const Text('这次没有可安排的补救题，休息一会儿再来挑战验收。',
+                  key: ValueKey<String>('acceptance-no-remediation')),
           ],
           const SizedBox(height: 24),
           LxButton.primary(

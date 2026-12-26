@@ -515,17 +515,17 @@
       "itemType": "chinese.reading_choice",
       "difficulty": 2,
       "stem": {
-        "text": "三伏天，太阳火辣辣的，天气十分___。"
+        "text": "放学后，我们沿着___爬到山顶。"
       },
       "options": [
         {
-          "text": "炎热"
+          "text": "山坡"
         },
         {
-          "text": "凉爽"
+          "text": "课文"
         },
         {
-          "text": "寒冷"
+          "text": "声音"
         }
       ],
       "answer": {
@@ -537,7 +537,7 @@
         "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
       },
       "explanation": {
-        "text": "这里应选「炎热」，放进句子里意思才通顺。"
+        "text": "这里应选「山坡」，放进句子里意思才通顺。"
       },
       "source": {
         "origin": "original",
@@ -992,6 +992,186 @@
       "source": {
         "origin": "original",
         "reference": "统编版三年级上册第 1 单元 第 2 课写字表字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i533",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k071"
+      ],
+      "itemType": "chinese.reading_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "老师请同学们大声___这首诗。"
+      },
+      "options": [
+        {
+          "text": "朗诵"
+        },
+        {
+          "text": "糊涂"
+        },
+        {
+          "text": "粗壮"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 3,
+        "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「朗诵」，放进句子里意思才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 3 课词语表组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i534",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k072"
+      ],
+      "itemType": "chinese.reading_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "他一时___，把两个字写反了。"
+      },
+      "options": [
+        {
+          "text": "糊涂"
+        },
+        {
+          "text": "热闹"
+        },
+        {
+          "text": "详细"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 3,
+        "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「糊涂」，放进句子里意思才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 3 课词语表组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i535",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k073"
+      ],
+      "itemType": "chinese.reading_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "这道题老师讲得很___，我一下子就听懂了。"
+      },
+      "options": [
+        {
+          "text": "详细"
+        },
+        {
+          "text": "糊涂"
+        },
+        {
+          "text": "粗壮"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 3,
+        "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「详细」，放进句子里意思才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 3 课词语表组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i536",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k074"
+      ],
+      "itemType": "chinese.reading_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "请你再举一个___，让大家更明白。"
+      },
+      "options": [
+        {
+          "text": "例子"
+        },
+        {
+          "text": "热闹"
+        },
+        {
+          "text": "糊涂"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "lesson": 3,
+        "hint": "把同类的词放进新句子里，想一想哪个词最合适。"
+      },
+      "explanation": {
+        "text": "这里应选「例子」，放进句子里意思才通顺。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元 第 3 课词语表组词（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,

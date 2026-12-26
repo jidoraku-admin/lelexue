@@ -108,4 +108,22 @@ void main() {
         .toList();
     expect(o, ['店员', '老师', '同学']);
   });
+
+  test('U5/U6 Project 与 Self-check 题按 p58–59、p70–71 改写，不再画星/蜡烛数年龄', () {
+    String bank(String f) =>
+        File('assets/data/pep/question_bank/$f.json').readAsStringSync();
+    String learn(String f) =>
+        File('assets/learn/pep/$f.json').readAsStringSync();
+    for (final s in [
+      bank('unit5_choose'),
+      bank('unit6_choose'),
+      learn('unit5'),
+      learn('unit6'),
+    ]) {
+      expect(s, isNot(contains('画星')));
+      expect(s, isNot(contains('画颗星')));
+      expect(s, isNot(contains('翻翻')));
+      expect(s, isNot(contains('蜡烛')));
+    }
+  });
 }
