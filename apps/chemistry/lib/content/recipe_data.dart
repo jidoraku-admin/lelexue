@@ -47,10 +47,15 @@ const Map<String, String> recipeZoneLabels = {
   'wpos': '正极管口',
   'wpower': '直流电源',
   'wnote': '实验记录',
+  // 燃烧条件台面（burn）
+  'bbeaker': '烧杯热水',
+  'bunder': '水中',
+  'bplate': '铜片',
+  'bnote': '实验记录',
 };
 
-/// 台面画法：heat＝加热试管，change＝辨别变化，gas＝气体制取装置，co2＝二氧化碳制取，water＝电解水。
-const Set<String> recipeBenchScenes = {'heat', 'change', 'gas', 'co2', 'water'};
+/// 台面画法：heat＝加热试管，change＝辨别变化，gas＝气体制取装置，co2＝二氧化碳制取，water＝电解水，burn＝燃烧条件。
+const Set<String> recipeBenchScenes = {'heat', 'change', 'gas', 'co2', 'water', 'burn'};
 
 /// 一步里要完成的一次真操作：把「卡」放到台面的「位置」，成功后台面状态按 [effect] 更新。
 class RecipeOp {
@@ -132,7 +137,11 @@ class Recipe {
     required this.takeaway,
     this.benchScene,
     this.benchInit = const {},
+    this.alsoLessons = const [],
   });
+
+  /// 课本讲这个实验的课题也放同一个入口（进度仍记在 [lessonShortId] 名下，共用一份）。
+  final List<String> alsoLessons;
 
   /// 实验台画法；null 表示全部步骤都是三选一，不画台面。
   final String? benchScene;
@@ -222,7 +231,9 @@ List<Recipe> parseRecipes(String json) {
   for (final r in (root['recipes'] as List)) {
     if (r is! Map) _bad('配方应为对象');
     final id = _str(r, 'lessonShortId', '配方');
-    if (out.any((o) => o.lessonShortId == id)) _bad('课重复（$id）');
+    if (out.any((o) => o.lessonShortId == id || o.alsoLessons.contains(id))) {
+      _bad('课重复（$id）');
+    }
     final rawSteps = r['steps'];
     if (rawSteps is! List || rawSteps.isEmpty) _bad('$id 没有步骤');
     final steps = <RecipeStep>[];
@@ -255,11 +266,16 @@ List<Recipe> parseRecipes(String json) {
     if (steps.any((x) => x.handsOn) && scene == null) {
       _bad('$id 有真操作步骤，需要 benchScene');
     }
+    final also = r['alsoLessons'] == null ? const <String>[] : _strs(r, 'alsoLessons', id);
+    if (also.any((a) => out.any((o) => o.lessonShortId == a || o.alsoLessons.contains(a)))) {
+      _bad('$id 的 alsoLessons 与别的配方重复');
+    }
     out.add(
       Recipe(
         benchScene: scene as String?,
         benchInit: _strMap(r['benchInit'], id),
         lessonShortId: id,
+        alsoLessons: r['alsoLessons'] == null ? const [] : _strs(r, 'alsoLessons', id),
         title: _str(r, 'title', id),
         intro: _str(r, 'intro', id),
         steps: steps,
@@ -281,7 +297,10 @@ Future<List<Recipe>> loadRecipes(AssetBundle bundle) async {
 
 Recipe? recipeIn(List<Recipe> recipes, String lessonShortId) {
   for (final r in recipes) {
-    if (r.lessonShortId == lessonShortId) return r;
+    if (r.lessonShortId == lessonShortId ||
+        r.alsoLessons.contains(lessonShortId)) {
+      return r;
+    }
   }
   return null;
 }

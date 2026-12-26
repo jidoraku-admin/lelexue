@@ -59,6 +59,24 @@ void main() {
     expect(() => PitchStudioData.parse(s), throwsFormatException);
   });
 
+  testWidgets('调好但没听过就点确认：提示先听一听，不算错', (t) async {
+    final d = data();
+    await t.binding.setSurfaceSize(const Size(390, 1800));
+    await t.pumpWidget(MaterialApp(home: PitchStudioPage(data: d, sink: FakeSink())));
+    await t.pump();
+    await t.drag(find.byKey(const Key('studio-slider')), const Offset(600, 0));
+    await t.pump();
+    await t.tap(find.byKey(const Key('studio-check')));
+    await t.pump();
+    expect(find.byKey(const Key('studio-need-hear')), findsOneWidget);
+    expect(find.byKey(const Key('studio-wrong')), findsNothing);
+    await t.tap(find.byKey(const Key('studio-listen')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('studio-check')));
+    await t.pump();
+    expect(find.byKey(const Key('studio-right')), findsOneWidget);
+  });
+
   testWidgets('走完四关：拖滑块、判断、响度、音色；答错 2 秒后可再答；到结算', (t) async {
     final d = data();
     final sink = FakeSink();

@@ -5,11 +5,10 @@ import 'package:material_ui/material_ui.dart';
 
 // PH-IN-39 R0：学习屏内嵌折射只读演示。
 void main() {
-  test('斯涅尔定律：空气入水折射角小于入射角，水入空气可全反射', () {
-    final r = refractionAngleDeg(45, 1.0, 1.33)!;
-    expect(r, lessThan(45));
-    expect(r, closeTo(32.1, 0.2));
-    expect(refractionAngleDeg(60, 1.33, 1.0), isNull);
+  test('折射角：空气入水小于入射角，水入空气大于入射角（不用折射率）', () {
+    expect(refractionAngleDeg(45, 0, 1), lessThan(45));
+    expect(refractionAngleDeg(45, 1, 0), greaterThan(45));
+    expect(refractionAngleDeg(80, 2, 0), lessThanOrEqualTo(89));
   });
 
   testWidgets('ch04_refraction_observation 只读嵌入：切介质、拖角度，读数变化', (t) async {

@@ -51,6 +51,7 @@ class _E1PageState extends State<E1Page> {
           );
         }
         return QuizPage(
+          experiment: true,
           title: 'E1 氧气的收集',
           questions: qs,
           scoring: widget.scoring,
