@@ -78,6 +78,29 @@ const _film = StoryFilm(
 Widget _wrap(Widget c) => MaterialApp(home: Scaffold(body: c));
 
 void main() {
+  group('S-76-m 启动配置入口', () {
+    test('构建参数决定初始地址：未传为空（各科退回图标卡片），传了则可解析', () {
+      final saved = StoryFilmConfig.baseUrl;
+      addTearDown(() => StoryFilmConfig.baseUrl = saved);
+      StoryFilmConfig.baseUrl = StoryFilmConfig.buildTimeBaseUrl;
+      if (StoryFilmConfig.buildTimeBaseUrl.isEmpty) {
+        expect(StoryFilmConfig.resolve('math/a.mp4'), isNull);
+      } else {
+        expect(StoryFilmConfig.resolve('math/a.mp4'), isNotNull);
+      }
+    });
+
+    test('启动时赋值：相对地址拼在前缀后，绝对地址原样返回', () {
+      final saved = StoryFilmConfig.baseUrl;
+      addTearDown(() => StoryFilmConfig.baseUrl = saved);
+      StoryFilmConfig.baseUrl = 'https://films.example.com/v1';
+      expect(StoryFilmConfig.resolve('math/a.mp4').toString(),
+          'https://films.example.com/v1/math/a.mp4');
+      expect(StoryFilmConfig.resolve('https://x.com/a.mp4').toString(),
+          'https://x.com/a.mp4');
+    });
+  });
+
   setUp(() => StoryFilmConfig.baseUrl = 'https://films.example.com/v1');
   tearDown(() => StoryFilmConfig.baseUrl = '');
 
