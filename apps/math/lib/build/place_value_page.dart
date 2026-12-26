@@ -48,7 +48,9 @@ String placeValueFeedback(
   List<int> merged,
 ) {
   final r = judgePlaceValue(item, placed, merged);
-  if (r.correct) return '对啦！十个换一个，进位就是这样来的。';
+  if (r.correct) {
+    return merged.isEmpty ? '对啦！每一位都不满十，不用换。' : '对啦！十个换一个，进位就是这样来的。';
+  }
   if (placed.values.any((c) => c >= 10)) return '这一位够十个了，能换吗？';
   final cfg = placeValueConfigFor(item);
   if (cfg.groupPlaces.any((p) => (groups[p] ?? 0) < item.multiplier)) {
@@ -225,6 +227,7 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
     final item = _item;
     final cfg = placeValueConfigFor(item);
     return MathPinnedActions(
+      key: ValueKey('place-value-q$_index'), // 换题时滚动回顶部
       horizontal: cfg.places >= 4 ? 12 : 24,
       content: Column(
         children: [
@@ -447,7 +450,15 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
       affinity: Axis.vertical,
       feedback: Material(type: MaterialType.transparency, child: chip),
       childWhenDragging: Opacity(opacity: 0.4, child: chip),
-      child: GestureDetector(onTap: onTap, child: chip),
+      child: GestureDetector(
+        onTap: onTap,
+        // 横着拖没有用：告诉孩子这里要上下拖（或点一下）。
+        onHorizontalDragStart: (_) => setState(() {
+          _feedback = null;
+          _note = '这里要上下拖，也可以直接点一下。';
+        }),
+        child: chip,
+      ),
     );
   }
 }
