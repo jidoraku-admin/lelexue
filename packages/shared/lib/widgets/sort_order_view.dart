@@ -125,8 +125,13 @@ class _SortOrderViewState extends State<SortOrderView> {
                 _tile(i, order[i], labels[order[i]] ?? order[i], done),
             ],
           ),
-          if (done) const Text('全部在位！', textAlign: TextAlign.center),
-          for (final h in hints) Text('提示：$h'),
+          if (done)
+            Semantics(
+              liveRegion: true,
+              child: const Text('全部在位！', textAlign: TextAlign.center),
+            ),
+          for (final h in hints)
+            Semantics(liveRegion: true, child: Text('提示：$h')),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -171,6 +176,7 @@ class _SortOrderViewState extends State<SortOrderView> {
               : BorderSide.none,
         ),
         child: ListTile(
+          selected: selected,
           onTap: () => _tap(index),
           title: Text(label),
           leading: locked ? const Icon(Icons.lock) : null,
