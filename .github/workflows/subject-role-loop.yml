@@ -745,6 +745,25 @@ jobs:
           git fetch -q origin main && git archive FETCH_HEAD docs/planning docs/automation scripts/wbs | tar -x -C "$TMPMAIN" || exit 0
           cd "$TMPMAIN" && python3 scripts/wbs/review_slots.py "$SUBJECT" --dispatch --self-run "$GITHUB_RUN_ID" || echo "续派失败，等下一轮工作模式派发。"
 
+      - name: 审核前等 PR 检查跑完（最多 45 分钟；检查没跑完就审核，结论只能是「等 CI 后再审」，之后没人重审）
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
+        env:
+          GH_TOKEN: ${{ env.READ_TOKEN || secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          N=${{ github.event.pull_request.number }}
+          [ -n "$N" ] || exit 0
+          SHA=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$N" --jq .head.sha) || exit 0
+          START=$(date +%s)
+          while :; do
+            # 只看名为 flutter 的 PR 检查（只改文档的 PR 也会跑一个很快的 flutter 检查）
+            ST=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?per_page=100" --jq '[.check_runs[]|select(.name=="flutter")][0].status // "none"' 2>/dev/null || echo none)
+            ELAPSED=$(( $(date +%s) - START ))
+            if [ "$ST" = completed ]; then echo "flutter 检查已完成，开始审核。"; exit 0; fi
+            if [ "$ST" = none ] && [ "$ELAPSED" -ge 180 ]; then echo "3 分钟内没有 flutter 检查，按无检查审核。"; exit 0; fi
+            if [ "$ELAPSED" -ge 2700 ]; then echo "等了 45 分钟 flutter 检查仍未完成，照常审核。"; exit 0; fi
+            sleep 60
+          done
+
       - name: 审核前同步 main（不 force-push，冲突时仅记录）
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
         env:

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/lx_ui.dart';
 
 import '../../content/particle_bench_model.dart';
 
@@ -212,6 +213,7 @@ class MoleculePainter extends CustomPainter {
         text: TextSpan(
           text: a.element,
           style: (base ?? const TextStyle()).copyWith(
+            fontFamily: LxTheme.fontFamily,
             fontSize: 12,
             fontWeight: FontWeight.bold,
             color: dark ? const Color(0xFFFFFFFF) : const Color(0xFF1E293B),

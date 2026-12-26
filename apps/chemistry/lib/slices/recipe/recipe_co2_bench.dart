@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/lx_ui.dart';
 
 /// 「闯·实验配方」的二氧化碳制取台面（锥形瓶、长颈漏斗、双孔塞、导管，向上排空气法收集，右边是澄清石灰水）。
 /// 台面状态（字符串键值，坐标系同 [recipeBenchSize]）：
@@ -42,12 +43,16 @@ void paintCo2Scene(Canvas canvas, Map<String, String> st) {
 
   void text(String t, Offset at, [double size = 10]) {
     TextPainter(
-      text: TextSpan(
-        text: t,
-        style: TextStyle(color: _ink, fontSize: size),
-      ),
-      textDirection: TextDirection.ltr,
-    )
+        text: TextSpan(
+          text: t,
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            color: _ink,
+            fontSize: size,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )
       ..layout()
       ..paint(canvas, at);
   }
@@ -110,31 +115,33 @@ void paintCo2Scene(Canvas canvas, Map<String, String> st) {
     canvas.drawPath(cone, line);
     text('长颈漏斗', const Offset(2, 28), 9);
     // 导管
-    final end = pipe == 'bottom' ? const Offset(210, 168) : const Offset(210, 112);
+    final end = pipe == 'bottom'
+        ? const Offset(210, 168)
+        : const Offset(210, 112);
     final route = Path()
       ..moveTo(76, 118)
       ..lineTo(76, 104)
       ..lineTo(210, 104)
       ..lineTo(end.dx, end.dy);
     if (pipeOn) {
-    canvas.drawPath(
-      route,
-      Paint()
-        ..color = _ink
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 4
-        ..strokeJoin = StrokeJoin.round
-        ..strokeCap = StrokeCap.round,
-    );
-    canvas.drawPath(
-      route,
-      Paint()
-        ..color = const Color(0xFFF6F9FB)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6
-        ..strokeJoin = StrokeJoin.round
-        ..strokeCap = StrokeCap.round,
-    );
+      canvas.drawPath(
+        route,
+        Paint()
+          ..color = _ink
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4
+          ..strokeJoin = StrokeJoin.round
+          ..strokeCap = StrokeCap.round,
+      );
+      canvas.drawPath(
+        route,
+        Paint()
+          ..color = const Color(0xFFF6F9FB)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.6
+          ..strokeJoin = StrokeJoin.round
+          ..strokeCap = StrokeCap.round,
+      );
     }
   }
   if (bubbles != 'none' && conn) {

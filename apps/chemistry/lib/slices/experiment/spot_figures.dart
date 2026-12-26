@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/lx_ui.dart';
 
 import '../../content/experiment_models.dart';
 import '../lab_art/lab_art.dart';
@@ -156,7 +157,11 @@ class SpotFigurePainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: h.label,
-          style: const TextStyle(color: labInk, fontSize: 12),
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            color: labInk,
+            fontSize: 12,
+          ),
         ),
         textDirection: TextDirection.ltr,
         maxLines: 2,

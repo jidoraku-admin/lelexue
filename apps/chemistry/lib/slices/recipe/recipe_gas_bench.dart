@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/lx_ui.dart';
 
 /// 「闯·实验配方」的气体制取台面（装置按课本画：铁架台、试管、导管、水槽、集气瓶）。
 /// 台面状态是一组字符串键值，和 [recipeBenchSize] 的坐标系一致：
@@ -54,12 +55,16 @@ void paintGasScene(Canvas canvas, Map<String, String> st) {
 
   void text(String t, Offset at, [double size = 10]) {
     TextPainter(
-      text: TextSpan(
-        text: t,
-        style: TextStyle(color: _ink, fontSize: size),
-      ),
-      textDirection: TextDirection.ltr,
-    )
+        text: TextSpan(
+          text: t,
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            color: _ink,
+            fontSize: size,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )
       ..layout()
       ..paint(canvas, at);
   }
@@ -309,7 +314,9 @@ void paintGasScene(Canvas canvas, Map<String, String> st) {
   // 气泡
   final bubbles = s('bubbles', 'none');
   if (bubbles != 'none') {
-    final at = s('pipe', 'out') == 'jar' ? const Offset(236, 150) : const Offset(205, 156);
+    final at = s('pipe', 'out') == 'jar'
+        ? const Offset(236, 150)
+        : const Offset(205, 156);
     final n = bubbles == 'steady' ? 4 : 2;
     for (var i = 0; i < n; i++) {
       canvas.drawCircle(
