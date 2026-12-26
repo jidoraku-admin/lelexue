@@ -37,7 +37,7 @@
       {"at": 2, "caption": "生成有刺激性气味的二氧化硫，瓶中的水吸收它。", "layers": ["集气瓶", "二氧化硫"], "look": {"v": "bottle", "liq": "water", "lv": 0.12, "smoke": "gas"}}
     ],
     "u3_x3_1_magenta": [
-      {"at": 0, "caption": "烧杯里盛着水，加入一小块品红。", "layers": ["烧杯", "品红"], "look": {"v": "beaker", "liq": "water", "sol": "redspeck"}},
+      {"at": 0, "caption": "烧杯里盛着水，加入少量品红。", "layers": ["烧杯", "品红"], "look": {"v": "beaker", "liq": "water", "sol": "redspeck"}},
       {"at": 1, "caption": "不搅拌，静置一会儿，红色慢慢向四周扩散。", "layers": ["烧杯", "扩散的红色"], "look": {"v": "beaker", "liq": "redgrad"}},
       {"at": 2, "caption": "最后整杯水都变红。", "layers": ["烧杯（整杯变红）"], "look": {"v": "beaker", "liq": "red"}}
     ],

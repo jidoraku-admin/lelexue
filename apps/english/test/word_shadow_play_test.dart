@@ -38,12 +38,19 @@ void main() {
     );
     final areaY = tester.getTopLeft(area).dy;
 
-    String shadow(int i) =>
-        tester.widget<Text>(find.byKey(ValueKey('shadow-s$i'))).data!;
-    // ② 亮相结束后打散，字槽里是半透明的影子字母，字槽位置不动。
+    String partLetter(int k) => tester
+        .widget<Text>(
+          find.descendant(
+            of: find.byKey(ValueKey('part-p$k')),
+            matching: find.byType(Text),
+          ),
+        )
+        .data!;
+    // ② 亮相结束后打散，字槽是空的（不再显示淡色答案字母），字槽位置不动。
     await tester.pump(const Duration(milliseconds: 2600));
     expect(find.byKey(const ValueKey('word-drag-reveal')), findsNothing);
-    expect(find.byKey(const ValueKey('shadow-s0')), findsOneWidget);
+    expect(find.byKey(const ValueKey('slot-box-0')), findsOneWidget);
+    expect(find.byKey(const ValueKey('shadow-s0')), findsNothing);
     expect(tester.getTopLeft(area).dy, areaY);
     expect(find.byKey(const ValueKey('part-p0')), findsOneWidget);
 
@@ -52,16 +59,16 @@ void main() {
           find.byWidgetPredicate(
             (w) =>
                 w.key is ValueKey<String> &&
-                (w.key! as ValueKey<String>).value.startsWith('shadow-s'),
+                (w.key! as ValueKey<String>).value.startsWith('slot-box-'),
           ),
         )
         .length;
     expect(n, greaterThan(1));
-    final first = shadow(0);
+    final first = partLetter(0);
 
     // ③ 拖动中：按住的字母长出眼睛和嘴（有 CustomPaint），松手在第 1 格上吸附。
     final from = tester.getCenter(find.byKey(const ValueKey('part-p0')));
-    final to = tester.getCenter(find.byKey(const ValueKey('shadow-s0')));
+    final to = tester.getCenter(find.byKey(const ValueKey('slot-box-0')));
     final g = await tester.startGesture(from);
     await g.moveTo(to + const Offset(6, 4));
     await tester.pump();
@@ -109,7 +116,7 @@ void main() {
           .byWidgetPredicate(
             (w) =>
                 w.key is ValueKey<String> &&
-                (w.key! as ValueKey<String>).value.startsWith('shadow-s'),
+                (w.key! as ValueKey<String>).value.startsWith('slot-box-'),
           )
           .evaluate()
           .length;
