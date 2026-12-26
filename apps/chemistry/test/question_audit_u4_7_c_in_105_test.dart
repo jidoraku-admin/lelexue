@@ -134,6 +134,14 @@ void main() {
     expect(all, contains('携带方便、操作简单、安全可靠、成本较低'));
   });
 
+  test('第七批 O13：含杂质计算超纲，删 ps-u05-k007，fw-u05-k007 不再要求纯净物', () {
+    final levels = (_read('chemistry_pour_sort.json') as Map)['levels'] as List;
+    expect(levels.any((e) => e['id'] == 'ps-u05-k007'), isFalse);
+    expect(levels.any((e) => e['id'] == 'ps-u05-k007-b'), isTrue);
+    expect(jsonEncode(_read('chemistry_fragment_words.json')),
+        isNot(contains('"纯","净","物"')));
+  });
+
   test('第六批 T9b/O8/O9/T15b：能量变化只分放热/吸热，无电池；石油无「工业的血液」', () {
     final levels =
         (_read('chemistry_pour_sort.json') as Map)['levels'] as List? ??
