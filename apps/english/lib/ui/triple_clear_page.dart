@@ -319,6 +319,19 @@ class _TripleClearPageState extends State<TripleClearPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(Icons.volume_up, size: 26),
+            // 听一遍后先露出首字母和字母数（c _ t），再听一遍才写出整词：
+            // 分不清是哪个词时有线索可循，不用靠乱点碰运气（EN-T-515）。
+            if (n == 1 && c.label.length > 1)
+              Text(
+                '${c.label[0]}${' _' * (c.label.length - 1)}',
+                key: ValueKey('triple-clear-sound-mask-$index'),
+                maxLines: 1,
+                style: TextStyle(
+                  fontFamily: LxTheme.fontFamily,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             Text(
               shown ? c.label : '听 $n/2',
               key: ValueKey('triple-clear-sound-label-$index'),

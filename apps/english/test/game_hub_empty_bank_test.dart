@@ -18,7 +18,11 @@ void main() {
     for (final t in ['机关门', '商店交易', '对话分支', '寻宝配对', '遗迹修复']) {
       expect(find.text(t), findsNothing, reason: t);
     }
-    expect(find.text('翻卡配对'), findsOneWidget);
+    expect(find.text('词卡拖拼'), findsOneWidget);
+    // EN-T-513：真玩评分不合格的小游戏已下线。
+    for (final t in ['翻卡配对', '青蛙吃虫', '看图选词', '对话分支', '跟读']) {
+      expect(find.text(t), findsNothing, reason: t);
+    }
     // EN-T-286：大厅卡片改用共通 LxCard，不再使用 ListTile。
     expect(find.byType(LxCard), findsWidgets);
     expect(find.byType(ListTile), findsNothing);

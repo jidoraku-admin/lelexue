@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/story_film/story_film_all.dart';
 
 import '../feedback_entry.dart';
+import '../data/story_repository.dart';
 import 'story_intro_page.dart';
+import 'story_player_page.dart';
 
 /// 单元「看故事」播放页（EN-T-298）：点卡片才进来，进来也不自动播放（0043）。
 /// 看完点「去学第一课」或点「跳过」都返回 true，由单元页接着进第一课；
@@ -55,7 +57,16 @@ class _StoryFilmPageState extends State<StoryFilmPage> {
               onSkip: () => Navigator.of(context).pop(true),
               onFallback: () => Navigator.of(context).pushReplacement(
                 MaterialPageRoute(
-                  builder: (_) => StoryIntroPage(assetPath: widget.assetPath),
+                  builder: (_) {
+                    // PEP 单元的单元数据没有角色台词，原开场故事是空白页（EN-T-515）：
+                    // 退回本单元的故事分镜；没有故事数据才用原开场故事。
+                    final story = widget.assetPath.contains('/pep/')
+                        ? StoryRepository.storyPathFor(widget.assetPath)
+                        : null;
+                    return story != null
+                        ? StoryPlayerPage(title: '动画开场', storyPath: story)
+                        : StoryIntroPage(assetPath: widget.assetPath);
+                  },
                 ),
               ),
             ),

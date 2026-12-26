@@ -141,4 +141,19 @@ void main() {
     expect(jsonEncode(_read('chemistry_fragment_words.json')),
         isNot(contains('"纯","净","物"')));
   });
+
+  test('第六批 T9b/O8/O9/T15b：能量变化只分放热/吸热，无电池；石油无「工业的血液」', () {
+    final levels =
+        (_read('chemistry_pour_sort.json') as Map)['levels'] as List? ??
+            const [];
+    final raw = File('$_dir/chemistry_pour_sort.json').readAsStringSync();
+    expect(raw, isNot(contains('ps-u07-k005-b')));
+    for (final w in ['铅酸蓄电池', '干电池给手电筒', '煅烧石灰石', '氢氧燃料电池', '纽扣电池']) {
+      expect(raw, isNot(contains(w)), reason: w);
+    }
+    expect(raw, contains('"id": "ps-u07-k005"'));
+    expect(levels, isA<List>());
+    expect(File('$_dir/chemistry_fragment_words.json').readAsStringSync(),
+        isNot(contains('工业的血液')));
+  });
 }

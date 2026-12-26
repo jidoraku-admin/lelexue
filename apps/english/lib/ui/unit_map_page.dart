@@ -37,6 +37,7 @@ import 'game_hub_page.dart';
 import 'review_hub_page.dart';
 import 'question_type_page.dart';
 import 'story_intro_page.dart';
+import 'story_player_page.dart';
 import '../domain/unlock_all.dart';
 
 /// 单元地图：按路径展示关卡，已通过、可挑战、未解锁三种状态。
@@ -135,6 +136,11 @@ class _UnitMapPageState extends State<UnitMapPage> {
       ),
     );
   }
+
+  /// PEP 单元的故事分镜路径；非 PEP 路径或没有故事数据的单元返回 null。
+  static String? _pepStoryPath(String assetPath) => assetPath.contains('/pep/')
+      ? StoryRepository.storyPathFor(assetPath)
+      : null;
 
   static String _taskId(String unitCode, SessionPhase phase) =>
       '$unitCode-${phase.name}';
@@ -521,19 +527,31 @@ class _UnitMapPageState extends State<UnitMapPage> {
                         spacing: 8,
                         runSpacing: 8,
                         children: [
-                          entry(
-                            child: LxButton.secondary(
-                              label: '动画开场',
-                              onPressed: () => Navigator.of(context).push(
-                                MaterialPageRoute(
-                                  builder: (_) => StoryIntroPage(
-                                    assetPath: widget.assetPath,
+                          // 动画开场（EN-T-515）：有角色台词数据的单元播原开场故事；
+                          // PEP 单元播本单元故事分镜（story_open_uN.json）；两者都没有就不显示入口，
+                          // 不再进空白页。
+                          if (unit.characters.isNotEmpty ||
+                              _pepStoryPath(widget.assetPath) != null)
+                            entry(
+                              child: LxButton.secondary(
+                                key: const ValueKey('unit-story-intro'),
+                                label: '动画开场',
+                                onPressed: () => Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (_) => unit.characters.isNotEmpty
+                                        ? StoryIntroPage(
+                                            assetPath: widget.assetPath,
+                                          )
+                                        : StoryPlayerPage(
+                                            title: '动画开场',
+                                            storyPath: _pepStoryPath(
+                                              widget.assetPath,
+                                            )!,
+                                          ),
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-
                           entry(
                             child: LxButton.secondary(
                               label: '小游戏',
