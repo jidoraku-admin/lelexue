@@ -216,43 +216,43 @@
         "id": "cz13-申",
         "char": "申",
         "pinyin": "shēn",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-介",
         "char": "介",
         "pinyin": "jiè",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-绍",
         "char": "绍",
         "pinyin": "shào",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-宗",
         "char": "宗",
         "pinyin": "zōng",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-旨",
         "char": "旨",
         "pinyin": "zhǐ",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-占",
         "char": "占",
         "pinyin": "zhàn",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-乏",
         "char": "乏",
         "pinyin": "fá",
-        "lesson": 13
+        "lesson": 12
       }
     ]
   },
@@ -1083,7 +1083,7 @@
       },
       {
         "id": "sfx43",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：想参加比赛的同学，可以向老师___请报名。",
         "options": [
           "由",
@@ -1094,7 +1094,7 @@
       },
       {
         "id": "sfx44",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：请允许我来向大家___绍一位新朋友。",
         "options": [
           "个",
@@ -1105,7 +1105,7 @@
       },
       {
         "id": "sfx46",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：我们要继承祖___留下来的优良传统。",
         "options": [
           "棕",
@@ -1116,7 +1116,7 @@
       },
       {
         "id": "sfx47",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：老师请大家说说这篇短文的主___是什么。",
         "options": [
           "指",
@@ -1127,7 +1127,7 @@
       },
       {
         "id": "sfx48",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：他把座位让给了老奶奶，没有___着不放。",
         "options": [
           "站",
@@ -1138,7 +1138,7 @@
       },
       {
         "id": "sfx49",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：连续走了一天的山路，大家都感到很疲___。",
         "options": [
           "泛",
