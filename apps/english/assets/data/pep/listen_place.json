@@ -1,24 +1,562 @@
 {
-  "edition": "pep",
-  "authored_by": "ai",
-  "validation": "passed",
-  "note": "听音摆放（R3）数据，新课只改此文件（决定 0082）；U2、U3 数据已按 EN-T-329 删除；U1 按教材 p5 Point to your ___ / Wave your ___ 指令重建（EN-T-392）：听到指令，把对应部位的词卡放到身体上",
-  "units": {
-    "unit1": {
-      "slots": [
-        {"id": "ear", "label": "ear", "zh": "耳朵"},
-        {"id": "eye", "label": "eye", "zh": "眼睛"},
-        {"id": "mouth", "label": "mouth", "zh": "嘴"},
-        {"id": "hand", "label": "hand", "zh": "手"},
-        {"id": "arm", "label": "arm", "zh": "手臂"}
-      ],
-      "tasks": [
-        {"item": "ear", "slot": "ear", "prompt": "Point to your ear.", "audio": "Point to your ear.", "options": ["ear", "eye", "mouth", "hand", "arm"]},
-        {"item": "eye", "slot": "eye", "prompt": "Point to your eye.", "audio": "Point to your eye.", "options": ["ear", "eye", "mouth", "hand", "arm"]},
-        {"item": "mouth", "slot": "mouth", "prompt": "Point to your mouth.", "audio": "Point to your mouth.", "options": ["ear", "eye", "mouth", "hand", "arm"]},
-        {"item": "hand", "slot": "hand", "prompt": "Wave your hand.", "audio": "Wave your hand.", "options": ["ear", "eye", "mouth", "hand", "arm"]},
-        {"item": "arm", "slot": "arm", "prompt": "Wave your arm.", "audio": "Wave your arm.", "options": ["ear", "eye", "mouth", "hand", "arm"]}
-      ]
+ "edition": "pep",
+ "authored_by": "ai",
+ "validation": "passed",
+ "note": "听音摆放（R3）数据，新课只改此文件（决定 0082）；U1 按教材 p5 Point to your ___ / Wave your ___ 指令重建（EN-T-392）；U2–U6（EN-T-500）：听一句有语音的句子，把对应词卡摆到图上，句子都在 audio_index 里",
+ "units": {
+  "unit1": {
+   "slots": [
+    {
+     "id": "ear",
+     "label": "ear",
+     "zh": "耳朵"
+    },
+    {
+     "id": "eye",
+     "label": "eye",
+     "zh": "眼睛"
+    },
+    {
+     "id": "mouth",
+     "label": "mouth",
+     "zh": "嘴"
+    },
+    {
+     "id": "hand",
+     "label": "hand",
+     "zh": "手"
+    },
+    {
+     "id": "arm",
+     "label": "arm",
+     "zh": "手臂"
     }
+   ],
+   "tasks": [
+    {
+     "item": "ear",
+     "slot": "ear",
+     "prompt": "Point to your ear.",
+     "audio": "Point to your ear.",
+     "options": [
+      "ear",
+      "eye",
+      "mouth",
+      "hand",
+      "arm"
+     ]
+    },
+    {
+     "item": "eye",
+     "slot": "eye",
+     "prompt": "Point to your eye.",
+     "audio": "Point to your eye.",
+     "options": [
+      "ear",
+      "eye",
+      "mouth",
+      "hand",
+      "arm"
+     ]
+    },
+    {
+     "item": "mouth",
+     "slot": "mouth",
+     "prompt": "Point to your mouth.",
+     "audio": "Point to your mouth.",
+     "options": [
+      "ear",
+      "eye",
+      "mouth",
+      "hand",
+      "arm"
+     ]
+    },
+    {
+     "item": "hand",
+     "slot": "hand",
+     "prompt": "Wave your hand.",
+     "audio": "Wave your hand.",
+     "options": [
+      "ear",
+      "eye",
+      "mouth",
+      "hand",
+      "arm"
+     ]
+    },
+    {
+     "item": "arm",
+     "slot": "arm",
+     "prompt": "Wave your arm.",
+     "audio": "Wave your arm.",
+     "options": [
+      "ear",
+      "eye",
+      "mouth",
+      "hand",
+      "arm"
+     ]
+    }
+   ]
+  },
+  "unit2": {
+   "slots": [
+    {
+     "id": "mum",
+     "label": "mum",
+     "zh": "妈妈"
+    },
+    {
+     "id": "dad",
+     "label": "dad",
+     "zh": "爸爸"
+    },
+    {
+     "id": "sister",
+     "label": "sister",
+     "zh": "姐妹"
+    },
+    {
+     "id": "brother",
+     "label": "brother",
+     "zh": "兄弟"
+    },
+    {
+     "id": "grandma",
+     "label": "grandma",
+     "zh": "奶奶"
+    }
+   ],
+   "tasks": [
+    {
+     "item": "mum",
+     "slot": "mum",
+     "prompt": "This is my mum.",
+     "audio": "This is my mum.",
+     "options": [
+      "mum",
+      "dad",
+      "sister",
+      "brother",
+      "grandma"
+     ]
+    },
+    {
+     "item": "dad",
+     "slot": "dad",
+     "prompt": "This is my dad.",
+     "audio": "This is my dad.",
+     "options": [
+      "mum",
+      "dad",
+      "sister",
+      "brother",
+      "grandma"
+     ]
+    },
+    {
+     "item": "sister",
+     "slot": "sister",
+     "prompt": "This is my sister.",
+     "audio": "This is my sister.",
+     "options": [
+      "mum",
+      "dad",
+      "sister",
+      "brother",
+      "grandma"
+     ]
+    },
+    {
+     "item": "brother",
+     "slot": "brother",
+     "prompt": "This is my brother.",
+     "audio": "This is my brother.",
+     "options": [
+      "mum",
+      "dad",
+      "sister",
+      "brother",
+      "grandma"
+     ]
+    },
+    {
+     "item": "grandma",
+     "slot": "grandma",
+     "prompt": "This is my grandma.",
+     "audio": "This is my grandma.",
+     "options": [
+      "mum",
+      "dad",
+      "sister",
+      "brother",
+      "grandma"
+     ]
+    }
+   ]
+  },
+  "unit3": {
+   "slots": [
+    {
+     "id": "cat",
+     "label": "cat",
+     "zh": "猫"
+    },
+    {
+     "id": "dog",
+     "label": "dog",
+     "zh": "狗"
+    },
+    {
+     "id": "panda",
+     "label": "panda",
+     "zh": "熊猫"
+    },
+    {
+     "id": "tiger",
+     "label": "tiger",
+     "zh": "老虎"
+    },
+    {
+     "id": "elephant",
+     "label": "elephant",
+     "zh": "大象"
+    }
+   ],
+   "tasks": [
+    {
+     "item": "cat",
+     "slot": "cat",
+     "prompt": "It's a cat.",
+     "audio": "It's a cat.",
+     "options": [
+      "cat",
+      "dog",
+      "panda",
+      "tiger",
+      "elephant"
+     ]
+    },
+    {
+     "item": "dog",
+     "slot": "dog",
+     "prompt": "It's a dog.",
+     "audio": "It's a dog.",
+     "options": [
+      "cat",
+      "dog",
+      "panda",
+      "tiger",
+      "elephant"
+     ]
+    },
+    {
+     "item": "panda",
+     "slot": "panda",
+     "prompt": "It's a panda.",
+     "audio": "It's a panda.",
+     "options": [
+      "cat",
+      "dog",
+      "panda",
+      "tiger",
+      "elephant"
+     ]
+    },
+    {
+     "item": "tiger",
+     "slot": "tiger",
+     "prompt": "It's a tiger.",
+     "audio": "It's a tiger.",
+     "options": [
+      "cat",
+      "dog",
+      "panda",
+      "tiger",
+      "elephant"
+     ]
+    },
+    {
+     "item": "elephant",
+     "slot": "elephant",
+     "prompt": "It's an elephant.",
+     "audio": "It's an elephant.",
+     "options": [
+      "cat",
+      "dog",
+      "panda",
+      "tiger",
+      "elephant"
+     ]
+    }
+   ]
+  },
+  "unit4": {
+   "slots": [
+    {
+     "id": "apple",
+     "label": "apple",
+     "zh": "苹果"
+    },
+    {
+     "id": "banana",
+     "label": "banana",
+     "zh": "香蕉"
+    },
+    {
+     "id": "flower",
+     "label": "flower",
+     "zh": "花"
+    },
+    {
+     "id": "tree",
+     "label": "tree",
+     "zh": "树"
+    }
+   ],
+   "tasks": [
+    {
+     "item": "apple",
+     "slot": "apple",
+     "prompt": "I like apples.",
+     "audio": "I like apples.",
+     "options": [
+      "apple",
+      "banana",
+      "flower",
+      "tree"
+     ]
+    },
+    {
+     "item": "banana",
+     "slot": "banana",
+     "prompt": "I like bananas.",
+     "audio": "I like bananas.",
+     "options": [
+      "apple",
+      "banana",
+      "flower",
+      "tree"
+     ]
+    },
+    {
+     "item": "flower",
+     "slot": "flower",
+     "prompt": "I like the flower.",
+     "audio": "I like the flower.",
+     "options": [
+      "apple",
+      "banana",
+      "flower",
+      "tree"
+     ]
+    },
+    {
+     "item": "tree",
+     "slot": "tree",
+     "prompt": "I like the tree.",
+     "audio": "I like the tree.",
+     "options": [
+      "apple",
+      "banana",
+      "flower",
+      "tree"
+     ]
+    }
+   ]
+  },
+  "unit5": {
+   "slots": [
+    {
+     "id": "black",
+     "label": "black",
+     "zh": "黑色"
+    },
+    {
+     "id": "white",
+     "label": "white",
+     "zh": "白色"
+    },
+    {
+     "id": "brown",
+     "label": "brown",
+     "zh": "棕色"
+    },
+    {
+     "id": "pink",
+     "label": "pink",
+     "zh": "粉色"
+    },
+    {
+     "id": "purple",
+     "label": "purple",
+     "zh": "紫色"
+    }
+   ],
+   "tasks": [
+    {
+     "item": "black",
+     "slot": "black",
+     "prompt": "I like black.",
+     "audio": "I like black.",
+     "options": [
+      "black",
+      "white",
+      "brown",
+      "pink",
+      "purple"
+     ]
+    },
+    {
+     "item": "white",
+     "slot": "white",
+     "prompt": "I like white.",
+     "audio": "I like white.",
+     "options": [
+      "black",
+      "white",
+      "brown",
+      "pink",
+      "purple"
+     ]
+    },
+    {
+     "item": "brown",
+     "slot": "brown",
+     "prompt": "I like brown.",
+     "audio": "I like brown.",
+     "options": [
+      "black",
+      "white",
+      "brown",
+      "pink",
+      "purple"
+     ]
+    },
+    {
+     "item": "pink",
+     "slot": "pink",
+     "prompt": "I like pink.",
+     "audio": "I like pink.",
+     "options": [
+      "black",
+      "white",
+      "brown",
+      "pink",
+      "purple"
+     ]
+    },
+    {
+     "item": "purple",
+     "slot": "purple",
+     "prompt": "I like purple.",
+     "audio": "I like purple.",
+     "options": [
+      "black",
+      "white",
+      "brown",
+      "pink",
+      "purple"
+     ]
+    }
+   ]
+  },
+  "unit6": {
+   "slots": [
+    {
+     "id": "three",
+     "label": "three",
+     "zh": "三"
+    },
+    {
+     "id": "five",
+     "label": "five",
+     "zh": "五"
+    },
+    {
+     "id": "six",
+     "label": "six",
+     "zh": "六"
+    },
+    {
+     "id": "seven",
+     "label": "seven",
+     "zh": "七"
+    },
+    {
+     "id": "eight",
+     "label": "eight",
+     "zh": "八"
+    }
+   ],
+   "tasks": [
+    {
+     "item": "three",
+     "slot": "three",
+     "prompt": "I'm three years old.",
+     "audio": "I'm three years old.",
+     "options": [
+      "three",
+      "five",
+      "six",
+      "seven",
+      "eight"
+     ]
+    },
+    {
+     "item": "five",
+     "slot": "five",
+     "prompt": "I'm five years old.",
+     "audio": "I'm five years old.",
+     "options": [
+      "three",
+      "five",
+      "six",
+      "seven",
+      "eight"
+     ]
+    },
+    {
+     "item": "six",
+     "slot": "six",
+     "prompt": "I'm six years old.",
+     "audio": "I'm six years old.",
+     "options": [
+      "three",
+      "five",
+      "six",
+      "seven",
+      "eight"
+     ]
+    },
+    {
+     "item": "seven",
+     "slot": "seven",
+     "prompt": "I'm seven years old.",
+     "audio": "I'm seven years old.",
+     "options": [
+      "three",
+      "five",
+      "six",
+      "seven",
+      "eight"
+     ]
+    },
+    {
+     "item": "eight",
+     "slot": "eight",
+     "prompt": "I'm eight years old.",
+     "audio": "I'm eight years old.",
+     "options": [
+      "three",
+      "five",
+      "six",
+      "seven",
+      "eight"
+     ]
+    }
+   ]
   }
+ }
 }
