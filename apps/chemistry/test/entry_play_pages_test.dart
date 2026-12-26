@@ -73,8 +73,8 @@ void main() {
     }
     // 课题3 物质组成的表示：搭化学式 7 题走拖拽搭建，不在课题1。
     await findInEntry(tester, find.byKey(const Key('chem-lesson-u04.l3')));
-    await findInEntry(tester, find.textContaining('搭水分子 H₂O'));
-    expect(find.textContaining('搭水分子 H₂O'), findsOneWidget);
+    await findInEntry(tester, find.textContaining('搭分子（连做 7 关）'));
+    expect(find.textContaining('搭分子（连做 7 关）'), findsOneWidget);
   });
   // C-IN-74：u01.l2 现象选择已换成实验台与仪器配对，入口可点进去。
   testWidgets('u01.l2 课内有实验台与仪器归位入口且实验台可进入', (tester) async {
