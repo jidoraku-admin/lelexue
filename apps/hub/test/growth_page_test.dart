@@ -164,6 +164,37 @@ void main() {
     expect(find.text('到课了'), findsOneWidget);
   });
 
+  for (final w in [390.0, 1280.0]) {
+    testWidgets('成长页学会了/再玩一次更牢 golden ${w.toInt()}（S-75-a）',
+        (tester) async {
+      await tester.binding.setSurfaceSize(Size(w, w < 600 ? 844 : 800));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final auth = await _login(AuthKind.student);
+      await tester.pumpWidget(MaterialApp(
+        home: GrowthPage(
+          auth: auth,
+          source: _Source(_records),
+          catalog: _catalog,
+          now: _now,
+          learnedProviders: [
+            _Learned(SubjectLearned(
+              subject: SubjectCode.math,
+              learnedCount: 5,
+              replay: [
+                ReplayItem(
+                    id: 'm1', title: '分数加法', lessonRoute: '/math/lesson/m1')
+              ],
+            )),
+          ],
+        ),
+      ));
+      await tester.pumpAndSettle();
+      expect(find.text('学会了 5 个'), findsOneWidget);
+      await expectLater(find.byType(MaterialApp),
+          matchesGoldenFile('goldens/growth_learned_${w.toInt()}.png'));
+    });
+  }
+
   testWidgets('没有接入任何科时不显示学会了一块', (tester) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));

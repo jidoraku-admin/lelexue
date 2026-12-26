@@ -21,7 +21,8 @@ void main() {
     final steps = find.byWidgetPredicate(
       (w) =>
           w.key is ValueKey<String> &&
-          (w.key! as ValueKey<String>).value.startsWith('step-') &&
+          ((w.key! as ValueKey<String>).value.startsWith('step-') ||
+              (w.key! as ValueKey<String>).value.startsWith('practice-')) &&
           !(w.key! as ValueKey<String>).value.startsWith('step-lock-'),
     );
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -400));

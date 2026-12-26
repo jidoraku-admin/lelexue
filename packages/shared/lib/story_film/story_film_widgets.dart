@@ -98,7 +98,9 @@ class StoryFilmFeedback {
   final FeedbackTemplatePack templates;
 }
 
-/// 故事片播放组件：不自动播放，可暂停、跳过、重看；有字幕；看完引导进第一课；
+/// 故事片播放组件：不自动播放，可暂停、跳过、重看；看完引导进第一课；
+/// 字幕（决定 0095）：片子画面里已有字幕，数据里的外挂字幕默认不显示，免得叠两层；
+/// 有字幕数据时给「显示字幕」开关，[showSubtitles] 为 true 时一打开就显示。
 /// 地址无法解析、打开失败或播放中出错时调用 [onFallback]（退回原故事或直接进入学习）。
 /// 画面本身由接入方放在本组件上方（后端的视频视图），本组件负责字幕与控制。
 class StoryFilmPlayer extends StatefulWidget {
@@ -111,7 +113,11 @@ class StoryFilmPlayer extends StatefulWidget {
     this.onSkip,
     this.goLessonLabel = '去学第一课',
     this.feedback,
+    this.showSubtitles = false,
   });
+
+  /// 外挂字幕是否一打开就显示（默认不显示，决定 0095）。
+  final bool showSubtitles;
 
   /// 报告问题入口（决定 0092）；为空不显示。点开时暂停并取当前秒数。
   final StoryFilmFeedback? feedback;
@@ -137,6 +143,7 @@ class _StoryFilmPlayerState extends State<StoryFilmPlayer> {
   StoryFilmBackend? _backend;
   bool _ready = false;
   bool _failed = false;
+  late bool _subs = widget.showSubtitles;
 
   @override
   void initState() {
@@ -218,15 +225,25 @@ class _StoryFilmPlayerState extends State<StoryFilmPlayer> {
                 sceneId: fb.context.sceneId ?? 'film:${widget.film.id}'),
           ),
         ),
-      Container(
-        constraints: const BoxConstraints(minHeight: 48),
-        padding: const EdgeInsets.all(12),
-        alignment: Alignment.center,
-        child: Text(sub ?? '',
-            key: const Key('storyFilmSubtitle'),
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 20, color: LxColors.text)),
-      ),
+      if (_subs)
+        Container(
+          constraints: const BoxConstraints(minHeight: 48),
+          padding: const EdgeInsets.all(12),
+          alignment: Alignment.center,
+          child: Text(sub ?? '',
+              key: const Key('storyFilmSubtitle'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 20, color: LxColors.text)),
+        ),
+      if (widget.film.cues.isNotEmpty)
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            key: const Key('storyFilmSubtitleToggle'),
+            onPressed: () => setState(() => _subs = !_subs),
+            child: Text(_subs ? '隐藏字幕' : '显示字幕'),
+          ),
+        ),
       Slider(
         key: const Key('storyFilmSeek'),
         value: pos.inMilliseconds.clamp(0, total.inMilliseconds).toDouble(),

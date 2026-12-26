@@ -43,26 +43,32 @@ class BalanceScale extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SizedBox(
-          width: 240,
-          height: 120,
-          child: TweenAnimationBuilder<double>(
-            tween: Tween<double>(end: angle),
-            duration: duration,
-            curve: Curves.easeOutCubic,
-            builder: (context, a, _) => CustomPaint(
-              key: const Key('balance-scale-paint'),
-              painter: _BeamPainter(a),
+        Semantics(
+          label: balanced ? '天平：两盘一样重' : (left > right ? '天平：左盘更重' : '天平：右盘更重'),
+          child: SizedBox(
+            width: 240,
+            height: 120,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween<double>(end: angle),
+              duration: duration,
+              curve: Curves.easeOutCubic,
+              builder: (context, a, _) => CustomPaint(
+                key: const Key('balance-scale-paint'),
+                painter: _BeamPainter(a),
+              ),
             ),
           ),
         ),
         if (balanced)
-          Text(balancedHint,
-              key: const Key('balance-scale-hint'),
-              style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: LxColors.text)),
+          Text(
+            balancedHint,
+            key: const Key('balance-scale-hint'),
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+              color: LxColors.text,
+            ),
+          ),
       ],
     );
   }
@@ -90,8 +96,13 @@ class _BeamPainter extends CustomPainter {
     for (final e in [l, r]) {
       final pan = e + const Offset(0, 24);
       canvas.drawLine(e, pan, p);
-      canvas.drawArc(Rect.fromCenter(center: pan, width: 48, height: 24), 0,
-          math.pi, true, Paint()..color = LxColors.brandEdge);
+      canvas.drawArc(
+        Rect.fromCenter(center: pan, width: 48, height: 24),
+        0,
+        math.pi,
+        true,
+        Paint()..color = LxColors.brandEdge,
+      );
     }
   }
 
