@@ -36,7 +36,8 @@ void main() {
     expect(find.byKey(const Key('rec-feedback')), findsNothing);
     await tester.tap(find.byKey(const Key('rec-option-1')));
     await tester.pump();
-    expect(find.text('答错了，正确答案是 pen'), findsOneWidget);
+    expect(find.text('✗ 答错了，正确答案是 pen'), findsOneWidget);
+    expect(find.byKey(const Key('rec-wrong-1')), findsOneWidget);
     expect(
       tester.widget<ChoiceTile>(find.byKey(const Key('rec-option-1'))).state,
       ChoiceState.selected,

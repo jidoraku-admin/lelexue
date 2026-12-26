@@ -14,102 +14,68 @@
           {
             "id": "sl1",
             "acceptsKind": [
-              "coarse"
+              "filter"
             ],
             "x": 0.3,
-            "y": 0.1,
+            "y": 0.2,
             "w": 0.4,
-            "h": 0.18
+            "h": 0.22
           },
           {
             "id": "sl2",
             "acceptsKind": [
-              "fine"
-            ],
-            "x": 0.3,
-            "y": 0.32,
-            "w": 0.4,
-            "h": 0.18
-          },
-          {
-            "id": "sl3",
-            "acceptsKind": [
               "adsorb"
             ],
             "x": 0.3,
-            "y": 0.54,
+            "y": 0.55,
             "w": 0.4,
-            "h": 0.18
-          },
-          {
-            "id": "sl4",
-            "acceptsKind": [
-              "support"
-            ],
-            "x": 0.3,
-            "y": 0.76,
-            "w": 0.4,
-            "h": 0.18
+            "h": 0.22
           }
         ],
         "parts": [
           {
             "id": "p1",
-            "kind": "coarse",
-            "label": "小卵石",
-            "hint": "先除去水中较大的颗粒"
+            "kind": "filter",
+            "label": "过滤层",
+            "hint": "先除去水中不溶性的杂质"
           },
           {
             "id": "p2",
-            "kind": "fine",
-            "label": "石英砂",
-            "hint": "再除去较小的颗粒"
+            "kind": "adsorb",
+            "label": "活性炭层（吸附）",
+            "hint": "能吸附色素和异味"
           },
           {
             "id": "p3",
             "kind": "adsorb",
-            "label": "活性炭",
-            "hint": "能吸附色素和异味"
+            "label": "纯棉布层",
+            "hint": "只能挡住较大颗粒，不吸附色素"
           },
           {
             "id": "p4",
-            "kind": "support",
-            "label": "蓬松棉",
-            "hint": "托住上面的材料，防止漏出"
-          },
-          {
-            "id": "p5",
-            "kind": "coarse",
-            "label": "细沙（放在最上层）",
-            "hint": "颗粒太细放最上层容易堵住水流"
-          },
-          {
-            "id": "p6",
-            "kind": "support",
-            "label": "不放托层",
-            "hint": "没有托层，上面的材料会被水冲走"
+            "kind": "filter",
+            "label": "大块石头层",
+            "hint": "缝隙大，挡不住细小杂质"
           }
         ]
       },
       "answer": {
         "placements": {
           "sl1": "p1",
-          "sl2": "p2",
-          "sl3": "p3",
-          "sl4": "p4"
+          "sl2": "p2"
         }
       },
       "extra": {
         "layout": "free",
         "ordered": true,
         "critical": [
-          "sl3"
+          "sl2"
         ],
         "lockCorrect": false,
         "shuffleSeed": 5,
         "source": "人教版九年级上册 第四单元 跨学科实践活动 3"
       },
-      "explain": "水由上往下流，先除大颗粒、再除小颗粒、再吸附色素异味，最后由蓬松棉托住。净化后的水仍含可溶性杂质，不是纯水，不能直接饮用。"
+      "explain": "水先经过滤层除去不溶性杂质，再经活性炭层吸附色素和异味。净化后的水仍含可溶性杂质，不是纯水，不能直接饮用。"
     },
     {
       "id": "chemistry.g9.v1.u06.build.001",
