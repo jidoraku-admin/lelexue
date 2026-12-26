@@ -89,4 +89,10 @@ void main() {
     final minF = focals.reduce((a, b) => a < b ? a : b);
     expect(maxF / minF, lessThanOrEqualTo(3));
   });
+
+  test('第六轮：折射数据不含折射率字段（教材不涉及）', () {
+    final t = File('$dir/ch04-observation-refraction.json').readAsStringSync();
+    expect(t.contains('"indices"'), isFalse);
+    expect(t.contains('折射率'), isFalse);
+  });
 }
