@@ -1483,7 +1483,7 @@
     },
     {
      "title": "彩虹屋",
-     "role": "你和同学 Mike 在彩虹屋里，你也喜欢黑色和橙色",
+     "role": "你和同学 Mike 在彩虹屋里，你也喜欢黑色和橙红色",
      "lesson": 3,
      "steps": [
       {
@@ -1517,7 +1517,7 @@
         {
          "text": "Me too.",
          "correct": true,
-         "result": "Mike 开心地拿出橙色的笔。",
+         "result": "Mike 开心地拿出橙红色的笔。",
          "anim": "smile"
         },
         {
@@ -1529,7 +1529,7 @@
         {
          "text": "It's blue.",
          "correct": false,
-         "result": "Mike 说：我是在说我喜欢橙色。",
+         "result": "Mike 说：我是在说我喜欢橙红色。",
          "anim": "confused"
         }
        ]
