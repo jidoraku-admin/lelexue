@@ -12,7 +12,7 @@
      "groups": [
       {
        "id": "face",
-       "label": "脸上"
+       "label": "头和脸上"
       },
       {
        "id": "body",
@@ -28,14 +28,14 @@
        "id": "ear",
        "word": "ear",
        "group": "face",
-       "hint": "ear 耳朵长在脸上。",
+       "hint": "ear 耳朵长在头的两侧。",
        "zh": "耳朵"
       },
       {
        "id": "hand",
        "word": "hand",
        "group": "body",
-       "hint": "hand 手是手上的部位。",
+       "hint": "hand 是手，长在手臂的末端。",
        "zh": "手"
       },
       {
@@ -56,7 +56,7 @@
        "id": "arm",
        "word": "arm",
        "group": "body",
-       "hint": "arm 手臂是手上的部位。",
+       "hint": "arm 是手臂，连着手和肩膀。",
        "zh": "手臂"
       },
       {

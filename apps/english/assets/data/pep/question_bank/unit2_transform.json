@@ -111,7 +111,9 @@
     "kind": "text",
     "accepted": [
      "No, it's my dad.",
-     "No, it is my dad."
+     "No, it is my dad.",
+     "No, it’s my dad",
+     "No, it is my dad"
     ]
    },
    "explanation": {
