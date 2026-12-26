@@ -25,6 +25,7 @@ class WordDragPage extends StatefulWidget {
     this.revealDuration = const Duration(milliseconds: 2500),
     this.autoNextDelay = const Duration(milliseconds: 3500),
     this.onResult,
+    this.onFinished,
     this.lesson,
   });
 
@@ -33,6 +34,9 @@ class WordDragPage extends StatefulWidget {
 
   /// 作为课内练步骤打开时，结算页出现后回传（首次答对数，总数）。
   final void Function(int firstTryCorrect, int total)? onResult;
+
+  /// 练一练（EN-T-494）里嵌套玩：结束时把成绩交给外层，不再显示本局结算页。
+  final void Function(GameOutcome outcome)? onFinished;
 
   final String assetPath;
   final int seed;
@@ -129,6 +133,7 @@ class _WordDragPageState extends State<WordDragPage> {
         if (_finished) {
           return EnglishSettlement(
             onResult: widget.onResult,
+            onEmbeddedFinish: widget.onFinished,
             key: const ValueKey('word-drag-result'),
             firstTryCorrect: r.firstTryCorrect,
             total: r.learned.length,
@@ -149,7 +154,7 @@ class _WordDragPageState extends State<WordDragPage> {
           subject: 'english',
           title: '词卡拖拼',
           phase: 1,
-          step: r.index,
+          step: (r.index + 1).clamp(1, r.total),
           total: r.total,
           onClose: close,
           report: englishReportButton(gameId: 'word_drag'),
