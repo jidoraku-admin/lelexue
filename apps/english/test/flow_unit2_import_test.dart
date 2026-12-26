@@ -1,3 +1,4 @@
+import 'support/spell_test_helper.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -68,8 +69,12 @@ void main() {
               orElse: () => level.questions[i],
             );
         final correct = q.options[q.answer];
-        await tester.ensureVisible(find.text(correct).first);
-        await tester.tap(find.text(correct).first);
+        if (spellPadShown()) {
+          await spellWord(tester, correct);
+        } else {
+          await tester.ensureVisible(find.text(correct).first);
+          await tester.tap(find.text(correct).first);
+        }
         await tester.pump(const Duration(milliseconds: 300));
         expect(
           find.byKey(const ValueKey<String>('next')),

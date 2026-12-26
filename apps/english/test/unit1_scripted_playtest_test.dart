@@ -1,3 +1,4 @@
+import 'support/spell_test_helper.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -167,9 +168,18 @@ void main() {
           ];
     var first = true;
     for (final i in order) {
-      final opt = find.byKey(ValueKey('option-$i'));
-      await tester.ensureVisible(opt);
-      await tester.tap(opt);
+      if (spellPadShown()) {
+        // 看图拼词：非正确项 = 点一张错牌；正确项 = 拼出整个词。
+        if (i != answerIdx) {
+          await spellTapWrong(tester, q.options[q.answer]);
+        } else {
+          await spellWord(tester, q.options[q.answer]);
+        }
+      } else {
+        final opt = find.byKey(ValueKey('option-$i'));
+        await tester.ensureVisible(opt);
+        await tester.tap(opt);
+      }
       await tester.pump(const Duration(milliseconds: 300));
       r.firstFeedbackAt ??= r.seconds;
       final ok = find.byKey(const ValueKey('next')).evaluate().isNotEmpty;
