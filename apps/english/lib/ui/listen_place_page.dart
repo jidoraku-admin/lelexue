@@ -60,6 +60,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
   static Duration heardDelay = const Duration(milliseconds: 1600);
   bool _heard = false;
   Timer? _heardTimer;
+  final List<Timer> _speakTimers = [];
 
   /// 答错后才给图提示：没听就不能靠看图配对。
   bool _hintPictures = false;
@@ -73,6 +74,9 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
   @override
   void dispose() {
     _heardTimer?.cancel();
+    for (final t in _speakTimers) {
+      t.cancel();
+    }
     _speech.dispose();
     super.dispose();
   }
@@ -82,6 +86,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
       data,
       ListenPlacePage.unitKeyFor(widget.assetPath),
       seed: _seed++,
+      doubled: true,
     );
     _round = items.isEmpty ? null : ListenPlaceRound(items: items, seed: _seed);
     _message = null;
@@ -91,8 +96,26 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
     if (_round != null) {
       // 第一题自动放一遍，但不记数：网页要点一下才允许播放，学生点喇叭听过后才能摆。
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _round != null) _speech.speak(_round!.current.audioId);
+        if (mounted && _round != null) _speakAll(_round!.current);
       });
+    }
+  }
+
+  /// 依次播放本题的指令（双指令两句，中间隔开一点）。
+  void _speakAll(ListenPlaceItem item) {
+    final ids = item.audioIds;
+    for (final t in _speakTimers) {
+      t.cancel();
+    }
+    _speakTimers.clear();
+    _speech.speak(ids.first);
+    for (var i = 1; i < ids.length; i++) {
+      final id = ids[i];
+      _speakTimers.add(
+        Timer(Duration(milliseconds: 2400 * i), () {
+          if (mounted && _round?.current == item) _speech.speak(id);
+        }),
+      );
     }
   }
 
@@ -100,9 +123,9 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
   void _listen() {
     final r = _round;
     if (r == null) return;
-    _speech.speak(r.current.audioId);
+    _speakAll(r.current);
     _heardTimer?.cancel();
-    _heardTimer = Timer(heardDelay, () {
+    _heardTimer = Timer(heardDelay * r.current.audioIds.length, () {
       if (mounted) setState(() => _heard = true);
     });
     setState(() {
@@ -117,12 +140,12 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
     setState(() {
       if (!ok) _hintPictures = true;
       _message = ok
-          ? '摆对了！${r.current.prompt}'
+          ? '摆对了！${r.current.fullPrompt}'
           : r.justSimplified
           ? '换个简单点的：干扰的物品已经拿走了。'
           : '位置不对，再听一遍指令，重新摆一摆。';
     });
-    if (ok) _speech.speak(r.current.audioId);
+    if (ok) _speakAll(r.current);
   }
 
   void _next() {
@@ -187,8 +210,10 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  '听指令：拿一张「指」牌，放到对应的位置上（只放一张）',
+                Text(
+                  item.also == null
+                      ? '听指令：拿一张「指」牌，放到对应的位置上（只放一张）'
+                      : '听两句指令，拿两张「指」牌，分别放到对应的两个位置上',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: LxTheme.fontFamily,
@@ -203,7 +228,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
                 ),
                 if (r.itemDone)
                   Text(
-                    item.prompt,
+                    item.fullPrompt,
                     key: const ValueKey('listen-place-caption'),
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -215,7 +240,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
                 else
                   AudioCaption(
                     key: const ValueKey('listen-place-audio-caption'),
-                    text: item.prompt,
+                    text: item.fullPrompt,
                     playedCount: _listens,
                     settings: englishCaptions,
                     resetKey: '${r.index}-$_seed',

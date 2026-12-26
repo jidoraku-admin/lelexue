@@ -162,14 +162,19 @@ void main() {
     expect(find.byKey(const ValueKey('go')), findsOneWidget);
   });
 
-  testWidgets('EN-T-538 听做小活动有「听不清？看文字」，点一下显示指令原文', (tester) async {
+  testWidgets('EN-T-467 听做小活动接共通字幕：听满两遍前不见原文，之后可看字', (tester) async {
     SpeechPlayer.enabled = false;
     await _open(tester, 'unit3', 'listen_do', 390);
-    final btn = find.byKey(const ValueKey('activity-show-text'));
-    expect(btn, findsOneWidget);
-    expect(find.text('听不清？看文字'), findsOneWidget);
-    await tester.tap(btn);
+    expect(find.byKey(const Key('caption-locked')), findsOneWidget);
+    expect(find.byKey(const Key('caption-text')), findsNothing);
+    final listen = find.byKey(const ValueKey('activity-listen'));
+    await tester.tap(listen);
     await tester.pump();
-    expect(find.text('听不清？看文字'), findsNothing);
+    await tester.tap(listen);
+    await tester.pump();
+    expect(find.byKey(const Key('caption-locked')), findsNothing);
+    await tester.tap(find.byKey(const Key('caption-toggle')));
+    await tester.pump();
+    expect(find.byKey(const Key('caption-text')), findsOneWidget);
   });
 }

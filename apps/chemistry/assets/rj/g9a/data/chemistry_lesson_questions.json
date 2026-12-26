@@ -1487,20 +1487,6 @@
       "explanation": "氧气支持燃烧，使燃着的木条燃烧更旺；氢气能燃烧，火焰呈淡蓝色。"
     },
     {
-      "id": "lq-u04-l2-16",
-      "lesson": "u04.l2",
-      "knowledgePointId": "chemistry.g9.v1.u04.k005",
-      "level": 3,
-      "prompt": "在氢气燃烧的火焰上方罩一个干燥的冷烧杯，杯壁出现水雾。这个现象说明？",
-      "options": [
-        "氢气燃烧生成了水",
-        "氢气燃烧生成了氧气",
-        "烧杯本身会产生水"
-      ],
-      "answerIndex": 0,
-      "explanation": "杯壁的水雾是氢气燃烧生成的水，与电解水互为逆过程，都说明水由氢、氧两种元素组成。"
-    },
-    {
       "id": "lq-u04-l2-13",
       "lesson": "u04.l2",
       "knowledgePointId": "chemistry.g9.v1.u04.k005",
@@ -3269,7 +3255,7 @@
       "lesson": "u07.a4",
       "knowledgePointId": "chemistry.g9.v1.u07.k001",
       "level": 1,
-      "prompt": "实验活动4中，在铜片上同样加热小木块和小煤块，小木块先燃烧，说明？",
+      "prompt": "实验活动4中，用坩埚钳夹住大小相同的小木块和小煤块，同时放在酒精灯火焰上加热，小木块先燃烧，说明？",
       "options": [
         "不同物质的着火点不同",
         "煤块不是可燃物",
@@ -3297,7 +3283,7 @@
       "lesson": "u07.a4",
       "knowledgePointId": "chemistry.g9.v1.u07.k001",
       "level": 1,
-      "prompt": "实验活动4中加热铜片时，下列做法正确的是？",
+      "prompt": "实验活动4中加热小木块、小煤块时，下列做法正确的是？",
       "options": [
         "在老师指导下进行并注意通风防火",
         "带回家自己再做一遍",
@@ -3923,20 +3909,6 @@
       "explanation": "可燃粉尘混空气。"
     },
     {
-      "id": "lq-u07-l1-15",
-      "lesson": "u07.l1",
-      "knowledgePointId": "chemistry.g9.v1.u07.k004",
-      "level": 3,
-      "prompt": "家用燃气泄漏时首先应？",
-      "options": [
-        "关闭阀门并开窗通风",
-        "开灯检查",
-        "点火"
-      ],
-      "answerIndex": 0,
-      "explanation": "避免电火花。"
-    },
-    {
       "id": "lq-u07-l1-16",
       "lesson": "u07.l1",
       "knowledgePointId": "chemistry.g9.v1.u07.k005",
@@ -3977,20 +3949,6 @@
       ],
       "answerIndex": 0,
       "explanation": "充分接触。"
-    },
-    {
-      "id": "lq-u07-l1-19",
-      "lesson": "u07.l1",
-      "knowledgePointId": "chemistry.g9.v1.u07.k005",
-      "level": 3,
-      "prompt": "生石灰与水反应过程中？",
-      "options": [
-        "吸收热量",
-        "放出热量",
-        "无变化"
-      ],
-      "answerIndex": 1,
-      "explanation": "该反应放热。"
     },
     {
       "id": "lq-u07-l1-20",
@@ -5097,20 +5055,6 @@
       ],
       "answerIndex": 0,
       "explanation": "燃烧放热；冰融化、水蒸发是物理变化。"
-    },
-    {
-      "id": "lq-u07-l1-30",
-      "lesson": "u07.l1",
-      "knowledgePointId": "chemistry.g9.v1.u07.k005",
-      "level": 2,
-      "prompt": "生石灰与水反应放热，实验时可观察到？",
-      "options": [
-        "试管外壁发热",
-        "试管外壁结冰",
-        "溶液立即变蓝"
-      ],
-      "answerIndex": 0,
-      "explanation": "氧化钙与水反应放出热量。"
     },
     {
       "id": "lq-u07-l1-31",
@@ -6497,6 +6441,20 @@
       ],
       "answerIndex": 1,
       "explanation": "化学变化中分子分成原子、原子重新组合，原子的种类和数目不变，分子的种类改变。"
+    },
+    {
+      "id": "lq-u04-l2-30",
+      "lesson": "u04.l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 3,
+      "prompt": "电解水时，与电源负极相连的玻璃管中产生的气体是？",
+      "options": [
+        "氧气",
+        "氢气",
+        "二氧化碳"
+      ],
+      "answerIndex": 1,
+      "explanation": "与负极相连的管里是氢气，与正极相连的管里是氧气（实验活动 2）；教材不要求记体积比。"
     },
     {
       "id": "lq-u02-l1-c53-01",

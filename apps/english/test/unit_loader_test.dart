@@ -90,7 +90,12 @@ void main() {
     final reviewWithMissed = progress
         .path(unit)
         .firstWhere((l) => l.id == Progress.reviewId);
-    expect(reviewWithMissed.questions.map((q) => q.id), missedIds);
+    // EN-T-546：错题排在最前，不足 6 题时用单元词汇补满。
+    expect(
+      reviewWithMissed.questions.take(missedIds.length).map((q) => q.id),
+      missedIds,
+    );
+    expect(reviewWithMissed.questions.length, greaterThan(missedIds.length));
   });
 
   test('复习答对的题目从错题本移除，答错的保留', () {

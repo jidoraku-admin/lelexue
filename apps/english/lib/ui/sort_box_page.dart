@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/caption_store.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/sort_box_adapter.dart';
@@ -44,6 +45,7 @@ class _SortBoxPageState extends State<SortBoxPage> {
   int _seed = 0;
   String? _notice;
   bool _finished = false;
+  int _plays = 0; // 当前目标词已听遍数（S-76-a 字幕门槛）
 
   @override
   void initState() {
@@ -67,13 +69,17 @@ class _SortBoxPageState extends State<SortBoxPage> {
     _seed++;
     _notice = null;
     _finished = false;
-    _sayTarget();
+    _sayTarget(fresh: true);
   }
 
-  void _sayTarget() {
+  void _sayTarget({bool fresh = false}) {
     final r = _round;
     final t = r?.target;
-    if (r != null && t != null) _speech.speak(r.items[t].audioId);
+    if (fresh) _plays = 0;
+    if (r != null && t != null) {
+      _plays++;
+      _speech.speak(r.items[t].audioId);
+    }
   }
 
   void _tap(int i) {
@@ -87,7 +93,9 @@ class _SortBoxPageState extends State<SortBoxPage> {
       };
       if (r.isFinished) _finished = true;
     });
-    if (res == SortMove.stored) _sayTarget();
+    if (res == SortMove.stored) {
+      setState(() => _sayTarget(fresh: true));
+    }
   }
 
   @override
@@ -147,10 +155,18 @@ class _SortBoxPageState extends State<SortBoxPage> {
                     key: const ValueKey('sort-box-replay'),
                     tooltip: '再听一遍',
                     icon: const Icon(Icons.volume_up),
-                    onPressed: _sayTarget,
+                    onPressed: () => setState(_sayTarget),
                   ),
                 ],
               ),
+              if (r.target != null)
+                AudioCaption(
+                  key: const ValueKey('sort-box-audio-caption'),
+                  text: r.items[r.target!].label,
+                  playedCount: _plays,
+                  settings: englishCaptions,
+                  resetKey: '${r.done.length}-$_seed',
+                ),
               const SizedBox(height: 8),
               Wrap(
                 alignment: WrapAlignment.center,

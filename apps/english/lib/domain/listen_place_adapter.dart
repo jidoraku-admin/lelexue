@@ -9,6 +9,7 @@ List<ListenPlaceItem> listenPlaceItemsFromJson(
   String unitKey, {
   int seed = 0,
   int count = 8,
+  bool doubled = false,
 }) {
   final u = (json['units'] as Map?)?[unitKey] as Map?;
   if (u == null) return const [];
@@ -50,5 +51,31 @@ List<ListenPlaceItem> listenPlaceItemsFromJson(
     );
   }
   items.shuffle(Random(seed));
-  return items.take(count).toList();
+  final picked = items.take(count).toList();
+  if (!doubled) return picked;
+  // 双指令（EN-T-562）：第一题仍是单指令热身，之后每两句合成一题，听两句再摆两个。
+  final out = <ListenPlaceItem>[picked.first];
+  var i = 1;
+  while (i < picked.length) {
+    final a = picked[i];
+    final b = i + 1 < picked.length ? picked[i + 1] : null;
+    if (b == null || b.slot == a.slot || b.item == a.item) {
+      out.add(a);
+      i += 1;
+      continue;
+    }
+    out.add(
+      ListenPlaceItem(
+        item: a.item,
+        slot: a.slot,
+        prompt: a.prompt,
+        options: a.options,
+        slots: a.slots,
+        audioId: a.audioId,
+        also: b,
+      ),
+    );
+    i += 2;
+  }
+  return out;
 }

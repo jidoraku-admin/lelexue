@@ -13,6 +13,9 @@ import 'listen_choose_card.dart';
 import 'english_settlement.dart';
 
 import 'package:shared/widgets/settlement_panel.dart';
+import 'package:shared/widgets/widgets.dart' show AudioCaption;
+
+import '../data/caption_store.dart';
 
 /// 寻宝配对页面（WBS 8.6，英语-29）：把 TreasureRound 接到听选题库与 ListenChooseCard。
 /// 每处宝藏听一段音频，选出对应的选项；选错可再选，次数用完则宝藏错过。
@@ -179,9 +182,20 @@ class _TreasurePageState extends State<TreasurePage> {
           key: ValueKey('${q.id}-$_cardSeed'),
           player: r.player,
           options: q.options,
-          onPlay: (_) => _speech.speak(q.audio),
+          onPlay: (_) {
+            _speech.speak(q.audio);
+            setState(() {});
+          },
           onChoose: _choose,
         ),
+        if (q.audio.isNotEmpty)
+          AudioCaption(
+            key: const Key('treasure-caption'),
+            text: q.audio,
+            playedCount: r.player.played,
+            settings: englishCaptions,
+            resetKey: '${q.id}-$_cardSeed',
+          ),
       ],
     );
   }

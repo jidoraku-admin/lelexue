@@ -1,7 +1,7 @@
 # 化学三选一题清点（C-IN-90 ①）
 
 生成：`python3 scripts/chemistry/build_choice_inventory.py`；明细见 chemistry-choice-inventory.json。
-总题数 685，需换 507，已有操作式覆盖 178。
+总题数 682，需换 506，已有操作式覆盖 176。
 
 | 课/题组 | 知识点 | 题数 | 需换 | 已覆盖 |
 | --- | --- | --- | --- | --- |
@@ -40,7 +40,7 @@
 | u04.l1 | chemistry.g9.v1.u04.k003 | 9 | 5 | 4 |
 | u04.l1 | chemistry.g9.v1.u04.k004 | 4 | 4 | 0 |
 | u04.l2 | chemistry.g9.v1.u04.k004 | 1 | 0 | 1 |
-| u04.l2 | chemistry.g9.v1.u04.k005 | 22 | 12 | 10 |
+| u04.l2 | chemistry.g9.v1.u04.k005 | 22 | 13 | 9 |
 | u04.l3 | chemistry.g9.v1.u04.k006 | 7 | 7 | 0 |
 | u04.l3 | chemistry.g9.v1.u04.k007 | 8 | 7 | 1 |
 | u04.l3 | chemistry.g9.v1.u04.k008 | 23 | 18 | 5 |
@@ -77,8 +77,8 @@
 | u07.l1 | chemistry.g9.v1.u07.k001 | 5 | 0 | 5 |
 | u07.l1 | chemistry.g9.v1.u07.k002 | 9 | 0 | 9 |
 | u07.l1 | chemistry.g9.v1.u07.k003 | 4 | 2 | 2 |
-| u07.l1 | chemistry.g9.v1.u07.k004 | 5 | 3 | 2 |
-| u07.l1 | chemistry.g9.v1.u07.k005 | 10 | 5 | 5 |
+| u07.l1 | chemistry.g9.v1.u07.k004 | 4 | 2 | 2 |
+| u07.l1 | chemistry.g9.v1.u07.k005 | 8 | 5 | 3 |
 | u07.l2 | chemistry.g9.v1.u07.k006 | 11 | 11 | 0 |
 | u07.l2 | chemistry.g9.v1.u07.k007 | 6 | 5 | 1 |
 | u07.l2 | chemistry.g9.v1.u07.k008 | 13 | 7 | 6 |
@@ -142,7 +142,7 @@
 | 单元题组 U7A | chemistry.g9.v1.u07.k002 | 3 | 3 | 0 |
 | 单元题组 U7B | chemistry.g9.v1.u07.k003 | 2 | 2 | 0 |
 | 单元题组 U7B | chemistry.g9.v1.u07.k004 | 2 | 2 | 0 |
-| 单元题组 U7B | chemistry.g9.v1.u07.k005 | 2 | 2 | 0 |
+| 单元题组 U7B | chemistry.g9.v1.u07.k005 | 2 | 1 | 1 |
 | 单元题组 U7C | chemistry.g9.v1.u07.k006 | 2 | 2 | 0 |
 | 单元题组 U7C | chemistry.g9.v1.u07.k007 | 2 | 2 | 0 |
 | 单元题组 U7C | chemistry.g9.v1.u07.k008 | 1 | 1 | 0 |

@@ -21,13 +21,20 @@ void main() {
       final ls = lessonsOf(u);
       expect(ls.length, 3, reason: u.code);
       expect(ls.any((l) => l.steps.isNotEmpty), isTrue, reason: u.code);
-      final ids = [
-        for (final l in ls)
+      // 同一课内认词题不重复；后面课认读不足一组时可复习本课自己列的词（EN-T-490④），所以不查跨课。
+      for (final l in ls) {
+        final ids = [
           for (final s in l.steps)
             if (s.kind == LessonStepKind.word)
               for (final q in s.level.questions) q.id,
-      ];
-      expect(ids.length, ids.toSet().length, reason: u.code);
+        ];
+        expect(ids.length, ids.toSet().length, reason: u.code);
+        expect(
+          ids.length,
+          greaterThanOrEqualTo(3),
+          reason: '${u.code} ${l.title} 认读不足一组',
+        );
+      }
     }
   });
 
@@ -67,11 +74,21 @@ void main() {
     final ls = lessonsOf(u);
     final w1 = ls[0].steps.first.level.questions.map((q) => q.id).toSet();
     expect(w1.contains('w-name') || w1.contains('wz-name'), isTrue);
-    final ids = [
-      for (final l in ls)
-        for (final q in l.questions) q.id,
-    ];
-    expect(ids.length, ids.toSet().length);
+    // 同一课内不重复；第 3 课（Project）复习前课已学的词，所以不查跨课（EN-T-490⑤）。
+    for (final l in ls) {
+      final ids = [for (final q in l.questions) q.id];
+      expect(ids.length, ids.toSet().length, reason: 'L${l.number}');
+    }
+  });
+
+  test('EN-T-490⑤：U1 第 2 课认读含教材 B 部分动作词 smile/listen/help/share', () {
+    final ls = lessonsOf(load(1));
+    final w2 = [
+      for (final q in ls[1].steps.first.level.questions) q.id,
+    ].join(' ');
+    for (final w in ['smile', 'listen', 'help', 'share']) {
+      expect(w2.contains('-$w'), isTrue, reason: w);
+    }
   });
 
   test('解锁：课内按步骤、跨课按上一课最后一步；解锁全开不受限', () {

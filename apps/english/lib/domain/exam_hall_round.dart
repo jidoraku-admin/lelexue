@@ -16,6 +16,12 @@ abstract class ExamStage {
   bool get itemDone;
   bool get isFinished;
   int get totalWrong;
+
+  /// 这一式是否一路没错、也没靠看字（星级用）。
+  bool get cleanFirstTry => totalWrong == 0;
+
+  /// 一次答对（没错、没靠看字）的题数，结算按题数算。
+  int get cleanItems => (total - totalWrong).clamp(0, total);
   bool get justSimplified;
   kit.DragBuildEngine get engine;
   List<String> get learnedNames;
@@ -100,6 +106,11 @@ class ListenPlaceStage extends ExamStage {
   bool get isFinished => round.isFinished;
   @override
   int get totalWrong => round.totalWrong;
+  @override
+  bool get cleanFirstTry => round.totalWrong == 0 && round.textAssists == 0;
+  @override
+  int get cleanItems =>
+      (total - round.totalWrong - round.textAssists).clamp(0, total);
   @override
   bool get justSimplified => round.justSimplified;
   @override

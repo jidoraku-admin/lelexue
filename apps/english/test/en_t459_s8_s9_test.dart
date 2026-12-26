@@ -15,6 +15,11 @@ void main() {
     expect(u3.contains("Sam: No, I don't"), isFalse);
   });
 
+  test('S8 附带：U1 jp004 人物不用 Sam（教材 p4 有 Mike Black）', () {
+    final u1 = read('assets/data/pep/question_bank/unit1_judge_passage.json');
+    expect(RegExp(r'\bSam\b').hasMatch(u1), isFalse);
+  });
+
   test('S9 卡片例句：Come in. 与 I have a brother.', () {
     final c3 = read('assets/data/pep/cards/unit3.json');
     expect(c3.contains('Come in, please.'), isFalse);
