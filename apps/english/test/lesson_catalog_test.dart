@@ -136,9 +136,16 @@ void main() {
     for (final l in ls) {
       for (final s in l.steps.where((s) => s.isBank)) {
         expect(s.bankCount, greaterThan(0));
-        final (_, again) = filterBankByLesson(s.bankSource!, l.number);
+        // 本课不足一组时由前面课补齐（EN-T-490④），所以步骤里的题数至少一组或等于全部可用题。
+        final (_, again) = filterBankByLesson(
+          s.bankSource!,
+          l.number,
+          minCount: lessonBankMin,
+        );
         expect(again, s.bankCount);
-        expect(filterBankByLesson(s.bankSource!, l.number == 1 ? 2 : 1).$2, 0);
+        if (l.number > 1) {
+          expect(s.bankCount, greaterThanOrEqualTo(lessonBankMin));
+        }
       }
     }
     final kinds = {
