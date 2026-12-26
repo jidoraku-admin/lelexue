@@ -28,7 +28,13 @@ class PitchConsolePage extends StatefulWidget {
     this.onCheckPassed,
     this.checkSource,
     this.checkMappingSource,
+    this.titleOverride,
+    this.phase = 1,
   });
+
+  /// 章 Boss 借用本玩法时，页头换成 Boss 的名字与「闯」阶段；为空用玩法自己的标题。
+  final String? titleOverride;
+  final int phase;
 
   /// 过关考验（R10）：给出则一组结束后在结算处接 2–3 道题；为空保持原流程。
   final CheckSpec? check;
@@ -245,8 +251,8 @@ class _PitchConsolePageState extends State<PitchConsolePage>
     final tierKey = const ['tierBasic', 'tierStandard', 'tierAdvanced'][s.tier];
     return LessonScaffold(
       subject: 'physics',
-      title: d.text('pageTitle'),
-      phase: 1,
+      title: widget.titleOverride ?? d.text('pageTitle'),
+      phase: widget.phase,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: 't1_pitch_console',
