@@ -48,13 +48,28 @@ String? lessonBankType(LessonStepKind k) => switch (k) {
 };
 
 /// 按 `lesson` 字段筛出本课题目，返回（筛后题库 JSON，题数）；无法解析时题数为 0。
-(String, int) filterBankByLesson(String source, int lesson, {int? max}) {
+///
+/// [minCount] 大于 0 时（EN-T-490④）：本课题数不足一组，就从前面已学过的课里由近到远补齐到 [minCount] 题，
+/// 不补后面课的题；本课题数够了不补。
+(String, int) filterBankByLesson(
+  String source,
+  int lesson, {
+  int? max,
+  int minCount = 0,
+}) {
   try {
     final root = jsonDecode(source) as Map<String, dynamic>;
+    final all = root['questions'] as List? ?? const [];
     final qs = [
-      for (final q in (root['questions'] as List? ?? const []))
+      for (final q in all)
         if (q is Map && q['lesson'] == lesson) q,
     ];
+    for (var l = lesson - 1; l >= 1 && qs.length < minCount; l--) {
+      for (final q in all) {
+        if (qs.length >= minCount) break;
+        if (q is Map && q['lesson'] == l) qs.add(q);
+      }
+    }
     // 听选、补全对话也只留少量巩固（EN-T-386）：题多时等距抽样。
     final picked = (max == null || qs.length <= max)
         ? qs
@@ -73,6 +88,9 @@ int bankStepStars(int score, int total) {
   if (r >= 0.8) return 2;
   return r >= 0.6 ? 1 : 0;
 }
+
+/// 听选、补全对话一组至少的题数（EN-T-490④）：本课不够时用前面课的题补。
+const lessonBankMin = 3;
 
 /// 本课小测只留少量巩固（EN-T-386）：题多时等距抽样，最多 [lessonQuizMax] 道，动手玩为主。
 const lessonQuizMax = 6;
@@ -181,7 +199,12 @@ List<Lesson> lessonsOf(Unit unit, {Map<String, String> banks = const {}}) {
     LessonStep? bankStep(LessonStepKind k) {
       final src = banks[lessonBankType(k)];
       if (src == null) return null;
-      final (filtered, count) = filterBankByLesson(src, n, max: lessonQuizMax);
+      final (filtered, count) = filterBankByLesson(
+        src,
+        n,
+        max: lessonQuizMax,
+        minCount: lessonBankMin,
+      );
       if (count == 0) return null;
       return LessonStep(
         kind: k,
