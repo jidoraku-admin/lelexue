@@ -768,6 +768,18 @@
       ]
     },
     {
+      "id": "tm-u04-k001",
+      "knowledgePointId": "chemistry.g9.v1.u04.k001",
+      "level": 1,
+      "title": "三合一消除：水资源现状与保护",
+      "explain": "地球上水很多，但淡水很少，所以要节约用水、防治水体污染。",
+      "groups": [
+        {"id": "wr-fresh", "name": "淡水很少", "symbol": "可利用淡水不足 1%", "picture": "💧", "reason": "地球上水虽多，但大部分是海水，可利用的淡水很少。"},
+        {"id": "wr-save", "name": "节约用水", "symbol": "一水多用、关紧水龙头", "picture": "🚰", "reason": "淡水资源有限，洗菜水浇花等一水多用能减少浪费。"},
+        {"id": "wr-pollute", "name": "防治污染", "symbol": "工业废水处理后再排放", "picture": "🏭", "reason": "废水直接排放会污染水体，处理达标后再排放才能保护水资源。"}
+      ]
+    },
+    {
       "id": "tm-u04-k002",
       "knowledgePointId": "chemistry.g9.v1.u04.k002",
       "level": 1,
