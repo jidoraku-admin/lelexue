@@ -27,14 +27,14 @@
      "explain": "问名字要回答 My name is ___."
     },
     {
-     "stem": "见面打招呼可以说：",
+     "stem": "见面打招呼时，下面哪个不能说？",
      "options": [
       "Hello!",
       "Hi.",
       "Bye!"
      ],
-     "answer": 0,
-     "explain": "Hello! 是见面问候。"
+     "answer": 2,
+     "explain": "Hello! 和 Hi. 都是见面问候，Bye! 是再见时说的。"
     }
    ]
   },
