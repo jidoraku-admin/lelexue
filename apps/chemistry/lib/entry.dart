@@ -67,6 +67,7 @@ import 'slices/experiment/prediction_page.dart';
 import 'slices/experiment/fix_setup_page.dart';
 import 'slices/experiment/spot_error_page.dart';
 import 'slices/experiment/variable_dial_page.dart';
+import 'slices/f01_build/formula_build_run_page.dart';
 import 'slices/particle/particle_bench_page.dart';
 import 'slices/particle/particle_run_page.dart';
 import 'content/particle_bench_model.dart';
@@ -849,7 +850,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                   ) >=
                   1,
               hasChallenge: recipeIn(_recipes, l.id) != null,
-              challenged: _challenge.isCleared(l.id),
+              challenged: _challenge.isCleared(
+                recipeIn(_recipes, l.id)?.lessonShortId ?? l.id,
+              ),
             ),
         ]),
         total: unitLessons.length,
@@ -1224,7 +1227,30 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           );
         }
       }
-      for (final q in play.builds.where((q) => inLesson(_playKey(q.title)))) {
+      // 搭分子（课题3，有目标分子的搭建题）合成一个入口连做，过一关直接进下一关。
+      final moleculeBuilds = [
+        for (final q in play.builds)
+          if (q.target != null &&
+              play.runs[buildRunKey(q)] != null &&
+              inLesson(_playKey(q.title)))
+            q,
+      ];
+      if (moleculeBuilds.isNotEmpty) {
+        buttons.add(
+          _button(
+            experimentLabel('拖拽搭建：搭分子（连做 ${moleculeBuilds.length} 关）'),
+            () => FormulaBuildRunPage(
+              scoring: _scoring,
+              questions: moleculeBuilds,
+              runs: play.runs,
+            ),
+            key: Key('chem-lesson-${lesson.id}-formula-build'),
+          ),
+        );
+      }
+      for (final q in play.builds.where(
+        (q) => q.target == null && inLesson(_playKey(q.title)),
+      )) {
         final run = play.runs[buildRunKey(q)];
         buttons.add(
           _button(
@@ -1309,7 +1335,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     if (recipe != null) {
       final cardsDone = lessonsOfUnit(n)
           .every((l) => _learnLib[l.id] == null || _learn.isLearned(l.id));
-      final wrong = _challenge.wrongSteps(lesson.id);
+      final wrong = _challenge.wrongSteps(recipe.lessonShortId);
       if (cardsDone || gate.unlockAll) {
         challengeButtons.add(
           _button(
@@ -1379,7 +1405,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           lessonId: lesson.id,
           learned: learned,
           practiced: stars >= 1,
-          challenged: _challenge.isCleared(lesson.id),
+          challenged: _challenge.isCleared(
+            recipeIn(_recipes, lesson.id)?.lessonShortId ?? lesson.id,
+          ),
           challengeOpen: recipeIn(_recipes, lesson.id) != null,
         ),
       if (learnLesson != null)

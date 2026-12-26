@@ -28,10 +28,34 @@ const Map<String, String> recipeZoneLabels = {
   'candle': '蜡烛',
   'damp': '潮湿处',
   'verdict': '判定牌',
+  // 气体制取台面（gas）
+  'gstand': '铁架台',
+  'gtube': '试管',
+  'glamp': '酒精灯',
+  'gtrough': '水槽',
+  'gjar': '集气瓶口',
+  'gtable': '桌面',
+  // 二氧化碳制取台面（co2）
+  'cflask': '锥形瓶',
+  'cfunnel': '长颈漏斗',
+  'cjar': '集气瓶',
+  'cmouth': '集气瓶口',
+  'clime': '澄清石灰水',
+  // 电解水台面（water）
+  'wtank': '水电解器',
+  'wneg': '负极管口',
+  'wpos': '正极管口',
+  'wpower': '直流电源',
+  'wnote': '实验记录',
+  // 燃烧条件台面（burn）
+  'bbeaker': '烧杯热水',
+  'bunder': '水中',
+  'bplate': '铜片',
+  'bnote': '实验记录',
 };
 
-/// 台面画法：heat＝加热试管，change＝辨别变化。
-const Set<String> recipeBenchScenes = {'heat', 'change'};
+/// 台面画法：heat＝加热试管，change＝辨别变化，gas＝气体制取装置，co2＝二氧化碳制取，water＝电解水，burn＝燃烧条件。
+const Set<String> recipeBenchScenes = {'heat', 'change', 'gas', 'co2', 'water', 'burn'};
 
 /// 一步里要完成的一次真操作：把「卡」放到台面的「位置」，成功后台面状态按 [effect] 更新。
 class RecipeOp {
@@ -51,9 +75,12 @@ class RecipeOp {
 
 /// 放错了也不扣分的干扰卡；[nudge] 为空时用该步的 nudge。
 class RecipeDecoy {
-  const RecipeDecoy({required this.label, this.nudge});
+  const RecipeDecoy({required this.label, this.nudge, this.mishap});
   final String label;
   final String? nudge;
+
+  /// 做错时台面上出现的「出事」短字（如「试管炸裂」「水倒吸」），为空时只显示通用标记。
+  final String? mishap;
 }
 
 class RecipeStep {
@@ -68,6 +95,7 @@ class RecipeStep {
     required this.why,
     this.ops = const [],
     this.decoys = const [],
+    this.anyOrder = false,
   });
 
   /// 真操作：非空时本步改为「拖/点卡到台面位置」，按顺序做完才算过；
@@ -76,6 +104,9 @@ class RecipeStep {
 
   /// 配合 [ops] 的干扰卡，3 张：基础/标准档出现前 2 张，提高档 3 张全出。
   final List<RecipeDecoy> decoys;
+
+  /// 为 true 时本步的几个操作可以按任意顺序做（如取两种药品）；默认按顺序。
+  final bool anyOrder;
 
   bool get handsOn => ops.isNotEmpty;
 
@@ -106,7 +137,11 @@ class Recipe {
     required this.takeaway,
     this.benchScene,
     this.benchInit = const {},
+    this.alsoLessons = const [],
   });
+
+  /// 课本讲这个实验的课题也放同一个入口（进度仍记在 [lessonShortId] 名下，共用一份）。
+  final List<String> alsoLessons;
 
   /// 实验台画法；null 表示全部步骤都是三选一，不画台面。
   final String? benchScene;
@@ -181,7 +216,9 @@ List<RecipeDecoy> _parseDecoys(Object? raw, String sid, List<RecipeOp> ops) {
     }
     final n = d['nudge'];
     if (n != null && (n is! String || n.isEmpty)) _bad('$sid 的 nudge 应为文字');
-    out.add(RecipeDecoy(label: label, nudge: n as String?));
+    final m = d['mishap'];
+    if (m != null && (m is! String || m.isEmpty)) _bad('$sid 的 mishap 应为文字');
+    out.add(RecipeDecoy(label: label, nudge: n as String?, mishap: m as String?));
   }
   return out;
 }
@@ -194,7 +231,9 @@ List<Recipe> parseRecipes(String json) {
   for (final r in (root['recipes'] as List)) {
     if (r is! Map) _bad('配方应为对象');
     final id = _str(r, 'lessonShortId', '配方');
-    if (out.any((o) => o.lessonShortId == id)) _bad('课重复（$id）');
+    if (out.any((o) => o.lessonShortId == id || o.alsoLessons.contains(id))) {
+      _bad('课重复（$id）');
+    }
     final rawSteps = r['steps'];
     if (rawSteps is! List || rawSteps.isEmpty) _bad('$id 没有步骤');
     final steps = <RecipeStep>[];
@@ -207,6 +246,7 @@ List<Recipe> parseRecipes(String json) {
       steps.add(
         RecipeStep(
           ops: ops,
+          anyOrder: s['anyOrder'] == true,
           decoys: _parseDecoys(s['decoys'], sid, ops),
           id: sid,
           prompt: _str(s, 'prompt', sid),
@@ -226,11 +266,16 @@ List<Recipe> parseRecipes(String json) {
     if (steps.any((x) => x.handsOn) && scene == null) {
       _bad('$id 有真操作步骤，需要 benchScene');
     }
+    final also = r['alsoLessons'] == null ? const <String>[] : _strs(r, 'alsoLessons', id);
+    if (also.any((a) => out.any((o) => o.lessonShortId == a || o.alsoLessons.contains(a)))) {
+      _bad('$id 的 alsoLessons 与别的配方重复');
+    }
     out.add(
       Recipe(
         benchScene: scene as String?,
         benchInit: _strMap(r['benchInit'], id),
         lessonShortId: id,
+        alsoLessons: r['alsoLessons'] == null ? const [] : _strs(r, 'alsoLessons', id),
         title: _str(r, 'title', id),
         intro: _str(r, 'intro', id),
         steps: steps,
@@ -252,7 +297,10 @@ Future<List<Recipe>> loadRecipes(AssetBundle bundle) async {
 
 Recipe? recipeIn(List<Recipe> recipes, String lessonShortId) {
   for (final r in recipes) {
-    if (r.lessonShortId == lessonShortId) return r;
+    if (r.lessonShortId == lessonShortId ||
+        r.alsoLessons.contains(lessonShortId)) {
+      return r;
+    }
   }
   return null;
 }

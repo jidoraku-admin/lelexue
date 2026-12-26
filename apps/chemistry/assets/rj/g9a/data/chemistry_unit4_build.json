@@ -99,6 +99,717 @@
         "source": "人教版九年级上册 第四单元 实验4-2"
       },
       "explain": "过滤时滤纸紧贴漏斗内壁，边缘低于漏斗口，液面低于滤纸边缘；倾倒液体的烧杯口紧靠玻璃棒，玻璃棒靠在三层滤纸一边，漏斗下端管口紧靠烧杯内壁。"
+    },
+    {
+      "id": "chemistry.g9.v1.u04.build.101",
+      "unit": 4,
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "itemType": "build",
+      "level": 1,
+      "title": "F4-1 搭氢分子 H₂",
+      "options": {
+        "slots": [
+          {
+            "id": "sl1",
+            "acceptsKind": [
+              "k1"
+            ],
+            "x": 0.2,
+            "y": 0.0,
+            "w": 0.6,
+            "h": 0.2,
+            "label": "构成氢分子的原子"
+          }
+        ],
+        "parts": [
+          {
+            "id": "p1",
+            "kind": "k1",
+            "label": "2 个氢原子",
+            "hint": "这一处放对了",
+            "atoms": {
+              "H": 2
+            }
+          },
+          {
+            "id": "p2",
+            "kind": "k1",
+            "label": "1 个氢原子",
+            "hint": "1 个氢原子只是一个原子，还不是氢分子；氢分子里有 2 个氢原子。",
+            "atoms": {
+              "H": 1
+            }
+          },
+          {
+            "id": "p3",
+            "kind": "k1",
+            "label": "2 个氧原子",
+            "hint": "氧原子构成的是氧分子 O₂；氢分子要用氢原子来搭。",
+            "atoms": {
+              "O": 2
+            }
+          }
+        ]
+      },
+      "answer": {
+        "placements": {
+          "sl1": "p1"
+        }
+      },
+      "extra": {
+        "layout": "free",
+        "ordered": false,
+        "critical": [],
+        "lockCorrect": false,
+        "shuffleSeed": 21,
+        "source": "人教版九年级上册 第四单元 课题3 物质组成的表示",
+        "target": {
+          "name": "氢分子",
+          "formula": "H₂",
+          "atoms": {
+            "H": 2
+          }
+        }
+      },
+      "explain": "一个氢分子由 2 个氢原子构成，化学式 H₂。"
+    },
+    {
+      "id": "chemistry.g9.v1.u04.build.102",
+      "unit": 4,
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "itemType": "build",
+      "level": 1,
+      "title": "F4-2 搭氧分子 O₂",
+      "options": {
+        "slots": [
+          {
+            "id": "sl1",
+            "acceptsKind": [
+              "k1"
+            ],
+            "x": 0.2,
+            "y": 0.0,
+            "w": 0.6,
+            "h": 0.2,
+            "label": "构成氧分子的原子"
+          }
+        ],
+        "parts": [
+          {
+            "id": "p1",
+            "kind": "k1",
+            "label": "2 个氧原子",
+            "hint": "这一处放对了",
+            "atoms": {
+              "O": 2
+            }
+          },
+          {
+            "id": "p2",
+            "kind": "k1",
+            "label": "1 个氧原子",
+            "hint": "1 个氧原子只是一个原子，还不是氧分子；氧分子里有 2 个氧原子。",
+            "atoms": {
+              "O": 1
+            }
+          },
+          {
+            "id": "p3",
+            "kind": "k1",
+            "label": "2 个氢原子",
+            "hint": "氢原子构成的是氢分子 H₂；氧分子要用氧原子来搭。",
+            "atoms": {
+              "H": 2
+            }
+          }
+        ]
+      },
+      "answer": {
+        "placements": {
+          "sl1": "p1"
+        }
+      },
+      "extra": {
+        "layout": "free",
+        "ordered": false,
+        "critical": [],
+        "lockCorrect": false,
+        "shuffleSeed": 22,
+        "source": "人教版九年级上册 第四单元 课题3 物质组成的表示",
+        "target": {
+          "name": "氧分子",
+          "formula": "O₂",
+          "atoms": {
+            "O": 2
+          }
+        }
+      },
+      "explain": "一个氧分子由 2 个氧原子构成，化学式 O₂。"
+    },
+    {
+      "id": "chemistry.g9.v1.u04.build.103",
+      "unit": 4,
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "itemType": "build",
+      "level": 1,
+      "title": "F4-3 搭水分子 H₂O",
+      "options": {
+        "slots": [
+          {
+            "id": "sl1",
+            "acceptsKind": [
+              "k1"
+            ],
+            "x": 0.04,
+            "y": 0.0,
+            "w": 0.42,
+            "h": 0.2,
+            "label": "氢原子放几个"
+          },
+          {
+            "id": "sl2",
+            "acceptsKind": [
+              "k2"
+            ],
+            "x": 0.54,
+            "y": 0.0,
+            "w": 0.42,
+            "h": 0.2,
+            "label": "氧原子放几个"
+          }
+        ],
+        "parts": [
+          {
+            "id": "p1",
+            "kind": "k1",
+            "label": "2 个氢原子",
+            "hint": "这一处放对了",
+            "atoms": {
+              "H": 2
+            }
+          },
+          {
+            "id": "p2",
+            "kind": "k1",
+            "label": "1 个氢原子",
+            "hint": "氢为 +1 价、氧为 −2 价：1 个氧原子的 −2 要 2 个氢原子的 +2 才能抵消，1 个氢原子少了。",
+            "atoms": {
+              "H": 1
+            }
+          },
+          {
+            "id": "p3",
+            "kind": "k1",
+            "label": "3 个氢原子",
+            "hint": "3 个氢原子共 +3，而 1 个氧原子只有 −2，正负不能抵消，多了。",
+            "atoms": {
+              "H": 3
+            }
+          },
+          {
+            "id": "p4",
+            "kind": "k2",
+            "label": "1 个氧原子",
+            "hint": "这一处放对了",
+            "atoms": {
+              "O": 1
+            }
+          },
+          {
+            "id": "p5",
+            "kind": "k2",
+            "label": "2 个氧原子",
+            "hint": "2 个氧原子共 −4，要 4 个氢原子才能抵消；这一组的氧多了，水分子里只有 1 个氧原子。",
+            "atoms": {
+              "O": 2
+            }
+          },
+          {
+            "id": "p6",
+            "kind": "k2",
+            "label": "3 个氧原子",
+            "hint": "3 个氧原子共 −6，要 6 个氢原子才能抵消，氧多了。",
+            "atoms": {
+              "O": 3
+            }
+          }
+        ]
+      },
+      "answer": {
+        "placements": {
+          "sl1": "p1",
+          "sl2": "p4"
+        }
+      },
+      "extra": {
+        "layout": "free",
+        "ordered": false,
+        "critical": [],
+        "lockCorrect": false,
+        "shuffleSeed": 23,
+        "source": "人教版九年级上册 第四单元 课题3 物质组成的表示",
+        "target": {
+          "name": "水分子",
+          "formula": "H₂O",
+          "atoms": {
+            "H": 2,
+            "O": 1
+          }
+        }
+      },
+      "explain": "一个水分子由 2 个氢原子和 1 个氧原子构成，化学式 H₂O。"
+    },
+    {
+      "id": "chemistry.g9.v1.u04.build.104",
+      "unit": 4,
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "itemType": "build",
+      "level": 1,
+      "title": "F4-4 搭二氧化碳 CO₂",
+      "options": {
+        "slots": [
+          {
+            "id": "sl1",
+            "acceptsKind": [
+              "k1"
+            ],
+            "x": 0.04,
+            "y": 0.0,
+            "w": 0.42,
+            "h": 0.2,
+            "label": "碳原子放几个"
+          },
+          {
+            "id": "sl2",
+            "acceptsKind": [
+              "k2"
+            ],
+            "x": 0.54,
+            "y": 0.0,
+            "w": 0.42,
+            "h": 0.2,
+            "label": "氧原子放几个"
+          }
+        ],
+        "parts": [
+          {
+            "id": "p1",
+            "kind": "k1",
+            "label": "1 个碳原子",
+            "hint": "这一处放对了",
+            "atoms": {
+              "C": 1
+            }
+          },
+          {
+            "id": "p2",
+            "kind": "k1",
+            "label": "2 个碳原子",
+            "hint": "名称里「二氧化碳」的「碳」前没有数字，只有 1 个碳原子；2 个碳原子多了。",
+            "atoms": {
+              "C": 2
+            }
+          },
+          {
+            "id": "p3",
+            "kind": "k1",
+            "label": "3 个碳原子",
+            "hint": "3 个碳原子多了；二氧化碳分子里只有 1 个碳原子。",
+            "atoms": {
+              "C": 3
+            }
+          },
+          {
+            "id": "p4",
+            "kind": "k2",
+            "label": "2 个氧原子",
+            "hint": "这一处放对了",
+            "atoms": {
+              "O": 2
+            }
+          },
+          {
+            "id": "p5",
+            "kind": "k2",
+            "label": "1 个氧原子",
+            "hint": "碳为 +4 价、氧为 −2 价：1 个氧原子只有 −2，抵消不了碳的 +4，氧少了；名称里的「二氧」就是 2 个氧原子。",
+            "atoms": {
+              "O": 1
+            }
+          },
+          {
+            "id": "p6",
+            "kind": "k2",
+            "label": "3 个氧原子",
+            "hint": "3 个氧原子共 −6，比碳的 +4 多，氧多了；「二氧化碳」是 2 个氧原子。",
+            "atoms": {
+              "O": 3
+            }
+          }
+        ]
+      },
+      "answer": {
+        "placements": {
+          "sl1": "p1",
+          "sl2": "p4"
+        }
+      },
+      "extra": {
+        "layout": "free",
+        "ordered": false,
+        "critical": [],
+        "lockCorrect": false,
+        "shuffleSeed": 24,
+        "source": "人教版九年级上册 第四单元 课题3 物质组成的表示",
+        "target": {
+          "name": "二氧化碳分子",
+          "formula": "CO₂",
+          "atoms": {
+            "C": 1,
+            "O": 2
+          }
+        }
+      },
+      "explain": "一个二氧化碳分子由 1 个碳原子和 2 个氧原子构成，化学式 CO₂。"
+    },
+    {
+      "id": "chemistry.g9.v1.u04.build.105",
+      "unit": 4,
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "itemType": "build",
+      "level": 1,
+      "title": "F4-5 搭过氧化氢 H₂O₂",
+      "options": {
+        "slots": [
+          {
+            "id": "sl1",
+            "acceptsKind": [
+              "k1"
+            ],
+            "x": 0.04,
+            "y": 0.0,
+            "w": 0.42,
+            "h": 0.2,
+            "label": "氢原子放几个"
+          },
+          {
+            "id": "sl2",
+            "acceptsKind": [
+              "k2"
+            ],
+            "x": 0.54,
+            "y": 0.0,
+            "w": 0.42,
+            "h": 0.2,
+            "label": "氧原子放几个"
+          }
+        ],
+        "parts": [
+          {
+            "id": "p1",
+            "kind": "k1",
+            "label": "2 个氢原子",
+            "hint": "这一处放对了",
+            "atoms": {
+              "H": 2
+            }
+          },
+          {
+            "id": "p2",
+            "kind": "k1",
+            "label": "1 个氢原子",
+            "hint": "过氧化氢分子里氢原子有 2 个，1 个少了。",
+            "atoms": {
+              "H": 1
+            }
+          },
+          {
+            "id": "p3",
+            "kind": "k1",
+            "label": "3 个氢原子",
+            "hint": "过氧化氢分子里氢原子只有 2 个，3 个多了。",
+            "atoms": {
+              "H": 3
+            }
+          },
+          {
+            "id": "p4",
+            "kind": "k2",
+            "label": "2 个氧原子",
+            "hint": "这一处放对了",
+            "atoms": {
+              "O": 2
+            }
+          },
+          {
+            "id": "p5",
+            "kind": "k2",
+            "label": "1 个氧原子",
+            "hint": "1 个氧原子搭出的是水 H₂O；过氧化氢比水多 1 个氧原子，要放 2 个。",
+            "atoms": {
+              "O": 1
+            }
+          },
+          {
+            "id": "p6",
+            "kind": "k2",
+            "label": "3 个氧原子",
+            "hint": "3 个氧原子多了；过氧化氢分子里氧原子有 2 个。",
+            "atoms": {
+              "O": 3
+            }
+          }
+        ]
+      },
+      "answer": {
+        "placements": {
+          "sl1": "p1",
+          "sl2": "p4"
+        }
+      },
+      "extra": {
+        "layout": "free",
+        "ordered": false,
+        "critical": [],
+        "lockCorrect": false,
+        "shuffleSeed": 25,
+        "source": "人教版九年级上册 第四单元 课题3 物质组成的表示",
+        "target": {
+          "name": "过氧化氢分子",
+          "formula": "H₂O₂",
+          "atoms": {
+            "H": 2,
+            "O": 2
+          }
+        }
+      },
+      "explain": "一个过氧化氢分子由 2 个氢原子和 2 个氧原子构成，化学式 H₂O₂，它和水 H₂O 是不同的物质。"
+    },
+    {
+      "id": "chemistry.g9.v1.u04.build.106",
+      "unit": 4,
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "itemType": "build",
+      "level": 1,
+      "title": "F4-6 搭二氧化硫 SO₂",
+      "options": {
+        "slots": [
+          {
+            "id": "sl1",
+            "acceptsKind": [
+              "k1"
+            ],
+            "x": 0.04,
+            "y": 0.0,
+            "w": 0.42,
+            "h": 0.2,
+            "label": "硫原子放几个"
+          },
+          {
+            "id": "sl2",
+            "acceptsKind": [
+              "k2"
+            ],
+            "x": 0.54,
+            "y": 0.0,
+            "w": 0.42,
+            "h": 0.2,
+            "label": "氧原子放几个"
+          }
+        ],
+        "parts": [
+          {
+            "id": "p1",
+            "kind": "k1",
+            "label": "1 个硫原子",
+            "hint": "这一处放对了",
+            "atoms": {
+              "S": 1
+            }
+          },
+          {
+            "id": "p2",
+            "kind": "k1",
+            "label": "2 个硫原子",
+            "hint": "硫为 +4 价、氧为 −2 价：1 个硫的 +4 配 2 个氧的 −4 就抵消了，2 个硫多了；名称里「二氧化硫」的「硫」前没有数字。",
+            "atoms": {
+              "S": 2
+            }
+          },
+          {
+            "id": "p3",
+            "kind": "k1",
+            "label": "3 个硫原子",
+            "hint": "3 个硫原子多了；二氧化硫分子里只有 1 个硫原子。",
+            "atoms": {
+              "S": 3
+            }
+          },
+          {
+            "id": "p4",
+            "kind": "k2",
+            "label": "2 个氧原子",
+            "hint": "这一处放对了",
+            "atoms": {
+              "O": 2
+            }
+          },
+          {
+            "id": "p5",
+            "kind": "k2",
+            "label": "1 个氧原子",
+            "hint": "1 个氧原子少了；「二氧化硫」的「二氧」就是 2 个氧原子（硫 +4 价、氧 −2 价，2 个氧才能抵消）。",
+            "atoms": {
+              "O": 1
+            }
+          },
+          {
+            "id": "p6",
+            "kind": "k2",
+            "label": "3 个氧原子",
+            "hint": "3 个氧原子多了；二氧化硫分子里是 2 个氧原子。",
+            "atoms": {
+              "O": 3
+            }
+          }
+        ]
+      },
+      "answer": {
+        "placements": {
+          "sl1": "p1",
+          "sl2": "p4"
+        }
+      },
+      "extra": {
+        "layout": "free",
+        "ordered": false,
+        "critical": [],
+        "lockCorrect": false,
+        "shuffleSeed": 26,
+        "source": "人教版九年级上册 第四单元 课题3 物质组成的表示",
+        "target": {
+          "name": "二氧化硫分子",
+          "formula": "SO₂",
+          "atoms": {
+            "S": 1,
+            "O": 2
+          }
+        }
+      },
+      "explain": "一个二氧化硫分子由 1 个硫原子和 2 个氧原子构成，化学式 SO₂。"
+    },
+    {
+      "id": "chemistry.g9.v1.u04.build.107",
+      "unit": 4,
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "itemType": "build",
+      "level": 1,
+      "title": "F4-7 搭五氧化二磷P₂O₅",
+      "options": {
+        "slots": [
+          {
+            "id": "sl1",
+            "acceptsKind": [
+              "k1"
+            ],
+            "x": 0.04,
+            "y": 0.0,
+            "w": 0.42,
+            "h": 0.2,
+            "label": "磷原子放几个"
+          },
+          {
+            "id": "sl2",
+            "acceptsKind": [
+              "k2"
+            ],
+            "x": 0.54,
+            "y": 0.0,
+            "w": 0.42,
+            "h": 0.2,
+            "label": "氧原子放几个"
+          }
+        ],
+        "parts": [
+          {
+            "id": "p1",
+            "kind": "k1",
+            "label": "2 个磷原子",
+            "hint": "这一处放对了",
+            "atoms": {
+              "P": 2
+            }
+          },
+          {
+            "id": "p2",
+            "kind": "k1",
+            "label": "1 个磷原子",
+            "hint": "名称里的「二磷」是 2 个磷原子，1 个少了（磷 +5 价、氧 −2 价，2 个磷共 +10，才能与 5 个氧的 −10 抵消）。",
+            "atoms": {
+              "P": 1
+            }
+          },
+          {
+            "id": "p3",
+            "kind": "k1",
+            "label": "3 个磷原子",
+            "hint": "3 个磷原子多了；名称里的「二磷」是 2 个磷原子。",
+            "atoms": {
+              "P": 3
+            }
+          },
+          {
+            "id": "p4",
+            "kind": "k2",
+            "label": "5 个氧原子",
+            "hint": "这一处放对了",
+            "atoms": {
+              "O": 5
+            }
+          },
+          {
+            "id": "p5",
+            "kind": "k2",
+            "label": "2 个氧原子",
+            "hint": "名称里的「五氧」是 5 个氧原子，2 个少了。",
+            "atoms": {
+              "O": 2
+            }
+          },
+          {
+            "id": "p6",
+            "kind": "k2",
+            "label": "3 个氧原子",
+            "hint": "名称里的「五氧」是 5 个氧原子，3 个少了。",
+            "atoms": {
+              "O": 3
+            }
+          }
+        ]
+      },
+      "answer": {
+        "placements": {
+          "sl1": "p1",
+          "sl2": "p4"
+        }
+      },
+      "extra": {
+        "layout": "free",
+        "ordered": false,
+        "critical": [],
+        "lockCorrect": false,
+        "shuffleSeed": 27,
+        "source": "人教版九年级上册 第四单元 课题3 物质组成的表示",
+        "target": {
+          "name": "五氧化二磷分子",
+          "formula": "P₂O₅",
+          "atoms": {
+            "P": 2,
+            "O": 5
+          }
+        }
+      },
+      "explain": "一个五氧化二磷分子由 2 个磷原子和 5 个氧原子构成，化学式 P₂O₅。"
     }
   ],
   "criticalTips": {

@@ -137,7 +137,7 @@ void main() {
       MaterialApp(
         home: Ch04RefractionSeriesPage(
           loader: () async =>
-              '{"indices": {}, "predictions": [], "builds": [], "texts": {}}',
+              '{"bendRank": {}, "predictions": [], "builds": [], "texts": {}}',
         ),
       ),
     );

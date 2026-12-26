@@ -202,6 +202,7 @@ SoundproofData parseSoundproofData(String source) {
         DragSlot(
           id: (s as Map)['id'] as String,
           acceptsKind: {s['kind'] as String},
+          label: s['label'] as String?,
           x: (s['x'] as num).toDouble(),
           y: (s['y'] as num).toDouble(),
           w: (s['w'] as num).toDouble(),

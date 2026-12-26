@@ -35,7 +35,7 @@ void main() {
       }
       expect(hand, findsWidgets, reason: '$width 整屏空白：没有手牌');
 
-      final done = find.text('下一步');
+      final done = find.text('再来一组');
       for (var n = 0; n < 1500 && done.evaluate().isEmpty; n++) {
         final count = hand.evaluate().length;
         var played = false;

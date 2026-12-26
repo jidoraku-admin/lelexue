@@ -28,12 +28,16 @@ class DialogueStep {
     required this.line,
     required this.choices,
     this.audioId = '',
+    this.hintColor = '',
   });
 
   final String speaker;
   final String line;
   final List<DialogueChoice> choices;
   final String audioId;
+
+  /// 颜色图提示（EN-T-500）：问「What colour is it?」时在对话上方画出这个颜色，如 `blue`；空表示不画。
+  final String hintColor;
 }
 
 /// 一段场景：选好扮演的角色，按步演完。

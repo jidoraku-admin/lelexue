@@ -37,7 +37,7 @@
       {"at": 2, "caption": "生成有刺激性气味的二氧化硫，瓶中的水吸收它。", "layers": ["集气瓶", "二氧化硫"], "look": {"v": "bottle", "liq": "water", "lv": 0.12, "smoke": "gas"}}
     ],
     "u3_x3_1_magenta": [
-      {"at": 0, "caption": "烧杯里盛着水，加入一小块品红。", "layers": ["烧杯", "品红"], "look": {"v": "beaker", "liq": "water", "sol": "redspeck"}},
+      {"at": 0, "caption": "烧杯里盛着水，加入少量品红。", "layers": ["烧杯", "品红"], "look": {"v": "beaker", "liq": "water", "sol": "redspeck"}},
       {"at": 1, "caption": "不搅拌，静置一会儿，红色慢慢向四周扩散。", "layers": ["烧杯", "扩散的红色"], "look": {"v": "beaker", "liq": "redgrad"}},
       {"at": 2, "caption": "最后整杯水都变红。", "layers": ["烧杯（整杯变红）"], "look": {"v": "beaker", "liq": "red"}}
     ],
@@ -64,7 +64,7 @@
       {"at": 1, "caption": "火焰上方罩一个干燥的冷烧杯。", "layers": ["淡蓝色火焰", "干燥烧杯"], "look": {"v": "beaker", "pose": "inv", "it": ["jet"], "fl": "pale", "fp": "jet"}},
       {"at": 2, "caption": "烧杯内壁出现水雾。", "layers": ["干燥烧杯（内壁水雾）"], "look": {"v": "beaker", "pose": "inv", "it": ["jet"], "fl": "pale", "fp": "jet", "mist": 1}}
     ],
-    "u5_p111_copper": [{"at": 0, "caption": "密闭容器里有铜丝，放在天平上，天平平衡。", "layers": ["密闭容器", "铜丝", "天平（平衡）"], "look": {"v": "flask", "sol": "copper", "bal": "level"}}, {"at": 1, "caption": "加热后铜丝表面变黑，冷却后再放回天平。", "layers": ["表面变黑的铜丝", "天平"], "look": {"v": "flask", "sol": "black", "bal": "level"}}, {"at": 2, "caption": "天平仍然平衡，总质量不变。", "layers": ["天平（平衡）"], "look": {"v": "flask", "sol": "black", "bal": "level"}}],
+    "u5_p111_copper": [{"at": 0, "caption": "密闭容器里有铜粉，放在天平上，天平平衡。", "layers": ["密闭容器", "铜粉", "天平（平衡）"], "look": {"v": "flask", "sol": "copper", "bal": "level"}}, {"at": 1, "caption": "加热后铜粉表面变黑，冷却后再放回天平。", "layers": ["表面变黑的铜粉", "天平"], "look": {"v": "flask", "sol": "black", "bal": "level"}}, {"at": 2, "caption": "天平仍然平衡，总质量不变。", "layers": ["天平（平衡）"], "look": {"v": "flask", "sol": "black", "bal": "level"}}],
     "u6_p159_soda": [{"at": 0, "caption": "打开汽水瓶，用导管把冒出的气体通入澄清石灰水。", "layers": ["汽水", "导管", "澄清石灰水"], "look": {"v": "plastic", "liq": "soda", "lv": 0.7, "bub": 1, "second": {"v": "tube", "liq": "clear"}, "link": 1}}, {"at": 1, "caption": "澄清石灰水变浑浊。", "layers": ["浑浊的石灰水"], "look": {"v": "plastic", "liq": "soda", "lv": 0.7, "bub": 1, "second": {"v": "tube", "liq": "milky"}, "link": 1}}],
     "u7_p161_extinguisher": [{"at": 0, "caption": "碳酸钠与盐酸混合，冒出大量气泡，气体对准燃着的蜡烛。", "layers": ["气泡", "导管", "燃着的蜡烛"], "look": {"v": "flask", "liq": "water", "lv": 0.35, "bub": 1, "second": {"v": "candle", "lit": 1}, "link": 1}}, {"at": 1, "caption": "蜡烛火焰熄灭。", "layers": ["熄灭的蜡烛"], "look": {"v": "flask", "liq": "water", "lv": 0.35, "second": {"v": "candle", "lit": 0}, "link": 1}}],
     "u5_x5_1_phosphorus_balance": [
