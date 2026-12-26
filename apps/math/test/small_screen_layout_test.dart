@@ -128,5 +128,35 @@ void main() {
         expect(t.getRect(lastTitle).bottom, lessThanOrEqualTo(bottomLimit));
       }
     });
+
+    testWidgets('结算页：再玩一组、回到课、下一步固定在屏内（内容很长也不用滚） $s', (t) async {
+      final tracker = MasteryTracker();
+      await _pump(
+        t,
+        s,
+        MathStepFlow(
+          onNext: () {},
+          isLast: false,
+          child: mathSettlement(
+            prefix: 'y',
+            tracker: tracker,
+            firstTryCorrect: 0,
+            total: 5,
+            onReplay: () {},
+            onBack: () {},
+            learned: [
+              for (var i = 0; i < 8; i++)
+                SettlementLearnedItem(title: '知识点 ${i + 1}', explanation: '讲解'),
+            ],
+          ),
+        ),
+      );
+      _inScreen(t, find.text('再玩一组'), s, '再玩一组');
+      _inScreen(t, find.text('回到课'), s, '回到课');
+      _inScreen(t, find.byKey(const Key('math-settlement-next')), s, '下一步');
+      // 做成了：0 星也是肯定标题，不出现「别灰心」。
+      expect(find.text('调整之后做成了'), findsOneWidget);
+      expect(find.textContaining('别灰心'), findsNothing);
+    });
   }
 }
