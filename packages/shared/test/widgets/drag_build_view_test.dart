@@ -32,10 +32,10 @@ void main() {
   }
 
   Widget host(DragBuildEngine e) => MaterialApp(
-    home: Scaffold(
-      body: SingleChildScrollView(child: DragBuildView(engine: e)),
-    ),
-  );
+        home: Scaffold(
+          body: SingleChildScrollView(child: DragBuildView(engine: e)),
+        ),
+      );
 
   Finder slot(String id) => find.byKey(ValueKey('slot-$id'));
   Finder part(String id) => find.byKey(ValueKey('part-$id'));
@@ -228,5 +228,38 @@ void main() {
     expect(p.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
     expect(find.bySemanticsLabel(RegExp('^空位')), findsNWidgets(2));
     h.dispose();
+  });
+
+  testWidgets('S-76-i：360 宽 6 个格子的空位行全部可见可点', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final e = DragBuildEngine(nowMs: () => 0);
+    e.start(
+      DragBuildConfig(
+        onAnswer: (_) {},
+        onResult: results.add,
+        id: 'g',
+        layout: BuildLayout.grid,
+        slots: [
+          for (var c = 0; c < 6; c++)
+            DragSlot(id: 'g$c', acceptsKind: const {'k'}, row: 0, col: c),
+        ],
+        parts: [
+          for (var c = 0; c < 6; c++)
+            DragPart(id: 'cube$c', kind: 'k', reusable: true),
+        ],
+        solution: {for (var c = 0; c < 6; c++) 'g$c': 'cube$c'},
+        shuffleSeed: 1,
+      ),
+    );
+    await tester.pumpWidget(host(e));
+    for (var c = 0; c < 6; c++) {
+      final r = tester.getRect(slot('g$c'));
+      expect(r.left, greaterThanOrEqualTo(0), reason: 'g$c');
+      expect(r.right, lessThanOrEqualTo(360), reason: 'g$c');
+    }
+    await tester.tap(slot('g5'));
+    await tester.pump();
   });
 }
