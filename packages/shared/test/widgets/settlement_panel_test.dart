@@ -1,3 +1,5 @@
+import 'dart:ui' show Tristate;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/lx_ui.dart';
@@ -115,6 +117,31 @@ void main() {
     await tester.tap(find.text('一般现在时'));
     await tester.pump();
     expect(find.text('经常做的事用动词原形。'), findsNothing);
+  });
+
+  testWidgets('知识点条目在语义树里是可展开的按钮（S-76-d）', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      _wrap(
+        const SettlementPanel(
+          firstTryCorrect: 4,
+          total: 6,
+          learned: [
+            SettlementLearnedItem(title: '一般现在时', explanation: '经常做的事用动词原形。'),
+          ],
+        ),
+      ),
+    );
+    final node = tester.getSemantics(find.text('一般现在时'));
+    expect(node.flagsCollection.isButton, isTrue);
+    expect(node.flagsCollection.isExpanded, Tristate.isFalse);
+    await tester.tap(find.text('一般现在时'));
+    await tester.pump();
+    expect(
+      tester.getSemantics(find.text('一般现在时')).flagsCollection.isExpanded,
+      Tristate.isTrue,
+    );
+    handle.dispose();
   });
 
   testWidgets('没有知识点时不显示该区块', (tester) async {

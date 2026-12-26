@@ -172,52 +172,57 @@ class _SettlementLearnedListState extends State<SettlementLearnedList> {
         ),
         for (var i = 0; i < widget.items.length; i++) ...[
           const SizedBox(height: 8),
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => setState(
-              () => _open.contains(i) ? _open.remove(i) : _open.add(i),
-            ),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: BoxDecoration(
-                color: LxColors.explainBg,
-                borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+          Semantics(
+            button: true,
+            expanded: _open.contains(i),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => setState(
+                () => _open.contains(i) ? _open.remove(i) : _open.add(i),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          widget.items[i].title,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: LxColors.text,
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                decoration: BoxDecoration(
+                  color: LxColors.explainBg,
+                  borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            widget.items[i].title,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: LxColors.text,
+                            ),
                           ),
                         ),
-                      ),
+                        Text(
+                          _open.contains(i) ? '收起' : '点开看',
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: LxColors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (_open.contains(i)) ...[
+                      const SizedBox(height: 6),
                       Text(
-                        _open.contains(i) ? '收起' : '点开看',
+                        widget.items[i].explanation,
                         style: const TextStyle(
-                          fontSize: 14,
+                          fontSize: 15,
                           color: LxColors.textSecondary,
                         ),
                       ),
                     ],
-                  ),
-                  if (_open.contains(i)) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      widget.items[i].explanation,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        color: LxColors.textSecondary,
-                      ),
-                    ),
                   ],
-                ],
+                ),
               ),
             ),
           ),
