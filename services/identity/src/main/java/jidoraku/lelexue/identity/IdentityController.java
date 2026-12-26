@@ -340,6 +340,15 @@ public class IdentityController {
         return deletions.deleteStudent(actorId, studentId);
     }
 
+    /**
+     * 该学生账号数据是否已被删除（S-74-b）。无需登录：被删账号已无会话，客户端靠它在下次启动时清除本机数据。
+     * 只返回布尔值，不返回任何个人信息；编号为不透明编号。
+     */
+    @org.springframework.web.bind.annotation.GetMapping("/students/{studentId}/deleted")
+    public Map<String, Object> studentDeleted(@PathVariable String studentId) {
+        return Map.of("deleted", deletions.wasDeleted(studentId));
+    }
+
     @ExceptionHandler(CredentialException.class)
     public ResponseEntity<Map<String, String>> onCredentialError(CredentialException e) {
         HttpStatus status = CredentialException.LOCKED.equals(e.getCode())
