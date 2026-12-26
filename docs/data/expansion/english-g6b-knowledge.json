@@ -1,0 +1,593 @@
+{
+  "key": "english-g6b",
+  "subject": "english",
+  "volume": "六年级下册",
+  "stage": "小学",
+  "source": {
+    "file": "小学_英语_人教版（主编：吴欣）_六年级_义务教育教科书·英语（三年级起点）六年级下册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "未标修订（PEP，主编吴欣；版权页 Copyright © 2013，旧版）",
+    "pdf_pages": 78,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit 1 How tall are you?",
+      "book_pages": "2-11",
+      "knowledge": [
+        {
+          "code": "english.g6b.v1.u1.k1",
+          "point": "用 How tall are you? 询问身高",
+          "pages": "4"
+        },
+        {
+          "code": "english.g6b.v1.u1.k2",
+          "point": "用 How heavy are you? 询问体重",
+          "pages": "6"
+        },
+        {
+          "code": "english.g6b.v1.u1.k3",
+          "point": "用 What size are your shoes? 询问鞋码",
+          "pages": "6"
+        },
+        {
+          "code": "english.g6b.v1.u1.k4",
+          "point": "用形容词比较级比较两人（taller than）",
+          "pages": "4-7"
+        },
+        {
+          "code": "english.g6b.v1.u1.k5",
+          "point": "掌握比较级构成：加 -er、双写加 -er、变 y 为 i",
+          "pages": "4-8"
+        },
+        {
+          "code": "english.g6b.v1.u1.k6",
+          "point": "读写：比较影子与动物的大小长短",
+          "pages": "8-10"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "younger",
+          "zh": "（young 的比较级）更年轻的"
+        },
+        {
+          "word": "older",
+          "zh": "（old 的比较级）更年长的"
+        },
+        {
+          "word": "taller",
+          "zh": "（tall 的比较级）更高的"
+        },
+        {
+          "word": "shorter",
+          "zh": "（short 的比较级）更矮的；更短的"
+        },
+        {
+          "word": "longer",
+          "zh": "（long 的比较级）更长的"
+        },
+        {
+          "word": "thinner",
+          "zh": "（thin 的比较级）更瘦的"
+        },
+        {
+          "word": "heavier",
+          "zh": "（heavy 的比较级）更重的"
+        },
+        {
+          "word": "bigger",
+          "zh": "（big 的比较级）更大的"
+        },
+        {
+          "word": "smaller",
+          "zh": "（small 的比较级）更小的"
+        },
+        {
+          "word": "stronger",
+          "zh": "（strong 的比较级）更强壮的"
+        },
+        {
+          "word": "dinosaur",
+          "zh": "恐龙"
+        },
+        {
+          "word": "hall",
+          "zh": "大厅"
+        },
+        {
+          "word": "metre",
+          "zh": "米（美式英语： meter ）"
+        },
+        {
+          "word": "than",
+          "zh": "比"
+        },
+        {
+          "word": "both",
+          "zh": "两个都"
+        },
+        {
+          "word": "kilogram",
+          "zh": "千克；公斤"
+        },
+        {
+          "word": "countryside",
+          "zh": "乡村"
+        },
+        {
+          "word": "lower",
+          "zh": "（low 的比较级）更低"
+        },
+        {
+          "word": "shadow",
+          "zh": "阴影；影子"
+        },
+        {
+          "word": "smarter",
+          "zh": "（smart 的比较级）更聪明的"
+        },
+        {
+          "word": "become",
+          "zh": "开始变得；变成"
+        }
+      ],
+      "patterns": [
+        "How tall/heavy are you? — I'm ... metres/kilograms.",
+        "What size are your shoes? — My shoes are size ...",
+        "... is taller/older/bigger than ..."
+      ],
+      "topics": [
+        "身体特征",
+        "比较",
+        "测量"
+      ],
+      "grammar": [
+        "形容词比较级 + than",
+        "比较级变化规则（taller、bigger、heavier）",
+        "度量单位 metre、kilogram"
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit 2 Last weekend",
+      "book_pages": "12-21",
+      "knowledge": [
+        {
+          "code": "english.g6b.v1.u2.k1",
+          "point": "用 How was your weekend? 询问周末",
+          "pages": "14"
+        },
+        {
+          "code": "english.g6b.v1.u2.k2",
+          "point": "用 What did you do? 谈论过去的活动",
+          "pages": "14-15"
+        },
+        {
+          "code": "english.g6b.v1.u2.k3",
+          "point": "用 Did you ...? 问答是否做过某事",
+          "pages": "14-16"
+        },
+        {
+          "code": "english.g6b.v1.u2.k4",
+          "point": "认读规则动词过去式（cleaned、watched 等）",
+          "pages": "14-15"
+        },
+        {
+          "code": "english.g6b.v1.u2.k5",
+          "point": "认读不规则动词过去式（slept、saw、drank 等）",
+          "pages": "16-17"
+        },
+        {
+          "code": "english.g6b.v1.u2.k6",
+          "point": "读写：写一篇周末日记",
+          "pages": "18-20"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "cleaned",
+          "zh": "（clean 的过去式）打扫"
+        },
+        {
+          "word": "stayed",
+          "zh": "（stay 的过去式）停留；待"
+        },
+        {
+          "word": "washed",
+          "zh": "（wash 的过去式）洗"
+        },
+        {
+          "word": "watched",
+          "zh": "（watch 的过去式）看"
+        },
+        {
+          "word": "had",
+          "zh": "（have 的过去式）患病；得病"
+        },
+        {
+          "word": "had a cold",
+          "zh": "感冒"
+        },
+        {
+          "word": "slept",
+          "zh": "（sleep 的过去式）睡觉"
+        },
+        {
+          "word": "read",
+          "zh": "（read 的过去式）读"
+        },
+        {
+          "word": "saw",
+          "zh": "（see 的过去式）看见"
+        },
+        {
+          "word": "last",
+          "zh": "最近的；上一个的"
+        },
+        {
+          "word": "yesterday",
+          "zh": "昨天"
+        },
+        {
+          "word": "before",
+          "zh": "在……之前"
+        },
+        {
+          "word": "drank",
+          "zh": "（drink 的过去式）喝"
+        },
+        {
+          "word": "show",
+          "zh": "演出"
+        },
+        {
+          "word": "magazine",
+          "zh": "杂志"
+        },
+        {
+          "word": "better",
+          "zh": "（well 的比较级）更好的"
+        },
+        {
+          "word": "faster",
+          "zh": "（fast 的比较级）更快的"
+        },
+        {
+          "word": "hotel",
+          "zh": "旅馆"
+        },
+        {
+          "word": "fixed",
+          "zh": "（fix 的过去式）修理"
+        },
+        {
+          "word": "broken",
+          "zh": "破损的"
+        },
+        {
+          "word": "lamp",
+          "zh": "台灯"
+        },
+        {
+          "word": "loud",
+          "zh": "喧闹的；大声的"
+        },
+        {
+          "word": "enjoy",
+          "zh": "享受……乐趣；喜爱"
+        },
+        {
+          "word": "stay",
+          "zh": "暂住；逗留"
+        }
+      ],
+      "patterns": [
+        "How was your weekend? — It was good, thank you.",
+        "What did you do? — I stayed at home and ...",
+        "Did you ...? — Yes, I did. / No, I didn't."
+      ],
+      "topics": [
+        "周末生活",
+        "过去的活动",
+        "日记"
+      ],
+      "grammar": [
+        "一般过去时（规则动词加 -ed 的读音与拼写）",
+        "不规则动词过去式",
+        "last weekend、yesterday 等过去时间状语"
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit 3 Where did you go?",
+      "book_pages": "22-31",
+      "knowledge": [
+        {
+          "code": "english.g6b.v1.u3.k1",
+          "point": "用 What happened? 等句子关心他人",
+          "pages": "24"
+        },
+        {
+          "code": "english.g6b.v1.u3.k2",
+          "point": "用 Where did you go? 谈假期去处",
+          "pages": "24-26"
+        },
+        {
+          "code": "english.g6b.v1.u3.k3",
+          "point": "用 How did you go there? 询问交通方式",
+          "pages": "26"
+        },
+        {
+          "code": "english.g6b.v1.u3.k4",
+          "point": "说出假期活动的过去式词组（went camping 等）",
+          "pages": "24-25"
+        },
+        {
+          "code": "english.g6b.v1.u3.k5",
+          "point": "读写：分享假期旅行经历",
+          "pages": "28-30"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "went",
+          "zh": "（go 的过去式）去"
+        },
+        {
+          "word": "camp",
+          "zh": "野营"
+        },
+        {
+          "word": "went camping",
+          "zh": "（尤指在假日）野营"
+        },
+        {
+          "word": "fish",
+          "zh": "钓鱼；捕鱼"
+        },
+        {
+          "word": "went fishing",
+          "zh": "去钓鱼"
+        },
+        {
+          "word": "rode",
+          "zh": "（ride 的过去式）骑（马；自行车）"
+        },
+        {
+          "word": "hurt",
+          "zh": "（hurt 的过去式）（使）受伤"
+        },
+        {
+          "word": "ate",
+          "zh": "（eat 的过去式）吃"
+        },
+        {
+          "word": "took",
+          "zh": "（take 的过去式）拍照"
+        },
+        {
+          "word": "took pictures",
+          "zh": "照相"
+        },
+        {
+          "word": "bought",
+          "zh": "（buy 的过去式）买"
+        },
+        {
+          "word": "gift",
+          "zh": "礼物"
+        },
+        {
+          "word": "fell",
+          "zh": "（fall的过去式）摔倒"
+        },
+        {
+          "word": "off",
+          "zh": "从（某处）落下"
+        },
+        {
+          "word": "mule",
+          "zh": "骡子"
+        },
+        {
+          "word": "Turpan",
+          "zh": "吐鲁番"
+        },
+        {
+          "word": "could",
+          "zh": "（can 的过去式）能"
+        },
+        {
+          "word": "till",
+          "zh": "直到"
+        },
+        {
+          "word": "beach",
+          "zh": "海滩；沙滩"
+        },
+        {
+          "word": "basket",
+          "zh": "篮；筐"
+        },
+        {
+          "word": "part",
+          "zh": "角色"
+        },
+        {
+          "word": "licked",
+          "zh": "（lick 的过去式）舔"
+        },
+        {
+          "word": "laughed",
+          "zh": "（laugh 的过去式）笑"
+        }
+      ],
+      "patterns": [
+        "Where did you go (over the holiday)? — I went to ...",
+        "How did you go there? — We went there by ...",
+        "What did you do there? — I ..."
+      ],
+      "topics": [
+        "假期旅行",
+        "出行方式",
+        "意外与关心"
+      ],
+      "grammar": [
+        "一般过去时的特殊疑问句",
+        "by + 交通工具",
+        "go + 动词-ing 表示活动（go camping、go fishing）"
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit 4 Then and now",
+      "book_pages": "32-41",
+      "knowledge": [
+        {
+          "code": "english.g6b.v1.u4.k1",
+          "point": "用 There was/were no ... 描述过去没有的东西",
+          "pages": "34"
+        },
+        {
+          "code": "english.g6b.v1.u4.k2",
+          "point": "对比学校、社区过去与现在的变化",
+          "pages": "34-35"
+        },
+        {
+          "code": "english.g6b.v1.u4.k3",
+          "point": "用 Before, I was ... Now, I'm ... 谈自身变化",
+          "pages": "36"
+        },
+        {
+          "code": "english.g6b.v1.u4.k4",
+          "point": "用 couldn't 表示过去不能做的事",
+          "pages": "36-37"
+        },
+        {
+          "code": "english.g6b.v1.u4.k5",
+          "point": "读写：讲述家人或自己今昔对比",
+          "pages": "38-40"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "dining hall",
+          "zh": "饭厅"
+        },
+        {
+          "word": "grass",
+          "zh": "草坪"
+        },
+        {
+          "word": "gym",
+          "zh": "体育馆"
+        },
+        {
+          "word": "ago",
+          "zh": "以前"
+        },
+        {
+          "word": "cycling",
+          "zh": "骑自行车运动（或活动）"
+        },
+        {
+          "word": "go cycling",
+          "zh": "去骑自行车"
+        },
+        {
+          "word": "ice-skate",
+          "zh": "滑冰"
+        },
+        {
+          "word": "badminton",
+          "zh": "羽毛球运动"
+        },
+        {
+          "word": "star",
+          "zh": "星"
+        },
+        {
+          "word": "easy",
+          "zh": "容易的"
+        },
+        {
+          "word": "look up",
+          "zh": "（在词典中或通过电脑）查阅"
+        },
+        {
+          "word": "Internet",
+          "zh": "互联网"
+        },
+        {
+          "word": "different",
+          "zh": "不同的"
+        },
+        {
+          "word": "active",
+          "zh": "积极的；活跃的"
+        },
+        {
+          "word": "race",
+          "zh": "赛跑"
+        },
+        {
+          "word": "nothing",
+          "zh": "没有什么"
+        },
+        {
+          "word": "thought",
+          "zh": "（think 的过去式）想"
+        },
+        {
+          "word": "felt",
+          "zh": "（feel 的过去式）感觉"
+        },
+        {
+          "word": "cheetah",
+          "zh": "猎豹"
+        },
+        {
+          "word": "trip",
+          "zh": "绊倒"
+        },
+        {
+          "word": "woke",
+          "zh": "（wake 的过去式）醒"
+        },
+        {
+          "word": "dream",
+          "zh": "梦"
+        }
+      ],
+      "patterns": [
+        "There was/were no ... (in my time). Now there is/are ...",
+        "Before, I was ... Now, I'm ...",
+        "I couldn't ... Now, I can ..."
+      ],
+      "topics": [
+        "今昔变化",
+        "成长",
+        "学校与社区"
+      ],
+      "grammar": [
+        "There was / There were 一般过去时",
+        "was / were 与 am / is / are 对比",
+        "could / couldn't 表示过去的能力"
+      ]
+    }
+  ],
+  "gaps": [
+    "比较级（taller、bigger、heavier）和身高体重数值比较需要「量一量/比一比」的数值操作玩法，现有选择题覆盖有限。",
+    "一般过去时规则动词 -ed 的三种读音与不规则变化需要专项变形与听辨玩法，transform 只做文本短答。",
+    "Appendix 6 短剧需要分角色朗读/表演，read_along 只支持逐词跟读，不支持分角色对白。"
+  ],
+  "notes": [
+    "PEP 吴欣版，现用三上为精通版，版本待定（0055）；精通版六下缺，先按 PEP 整理。",
+    "版次：文件名未标修订，版权页为 Copyright © 2013（与 Lingo Learning 合编），属旧版 PEP，只有 4 个单元；需在国家平台核对是否已有 2022 修订版。",
+    "偏移 5 已用目录页与正文页脚页码核对，一致。",
+    "vocabulary 取自书后 Appendix 2「Words in each unit」；音标残缺已清理；无法区分黑体，未标 core。",
+    "Appendix 6 为短剧（课外读物性质，未录入），Appendix 7 不规则动词表未录入 vocabulary。"
+  ]
+}

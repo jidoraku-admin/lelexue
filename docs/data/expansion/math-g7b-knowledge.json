@@ -1,0 +1,409 @@
+{
+  "key": "math-g7b",
+  "subject": "math",
+  "volume": "七年级下册",
+  "stage": "初中",
+  "source": {
+    "file": "初中_数学_人教版_七年级_（根据2022年版课程标准修订）义务教育教科书·数学七年级下册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2022 修订",
+    "pdf_pages": 202,
+    "page_offset": 7
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "第七章 相交线与平行线",
+      "book_pages": "1-38",
+      "knowledge": [
+        {
+          "code": "math.g7b.v1.u1.k1",
+          "point": "邻补角、对顶角及对顶角相等",
+          "pages": "2-5"
+        },
+        {
+          "code": "math.g7b.v1.u1.k2",
+          "point": "垂线、垂线段最短与点到直线的距离",
+          "pages": "5-9"
+        },
+        {
+          "code": "math.g7b.v1.u1.k3",
+          "point": "同位角、内错角、同旁内角",
+          "pages": "9-10"
+        },
+        {
+          "code": "math.g7b.v1.u1.k4",
+          "point": "平行线的判定方法",
+          "pages": "11-16"
+        },
+        {
+          "code": "math.g7b.v1.u1.k5",
+          "point": "平行线的性质",
+          "pages": "16-21"
+        },
+        {
+          "code": "math.g7b.v1.u1.k6",
+          "point": "定义、命题、定理与证明",
+          "pages": "22-25"
+        },
+        {
+          "code": "math.g7b.v1.u1.k7",
+          "point": "平移的特征与平移作图",
+          "pages": "26-29"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g7b.v1.u1.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：在相交线图中选出对顶角"
+        },
+        {
+          "knowledge": "math.g7b.v1.u1.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 刻度尺：量出点到直线的垂线段长度"
+        },
+        {
+          "knowledge": "math.g7b.v1.u1.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：角对点亮：在三线八角图上点选指定类型的一对角"
+        },
+        {
+          "knowledge": "math.g7b.v1.u1.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：转动直线：旋转一条直线，角度关系满足时两线变为平行"
+        },
+        {
+          "knowledge": "math.g7b.v1.u1.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：已知一角选出相关角的度数"
+        },
+        {
+          "knowledge": "math.g7b.v1.u1.k6",
+          "type": "新玩法",
+          "suggestion": "新玩法：证明拼图：把推理步骤与依据卡片拖到正确位置"
+        },
+        {
+          "knowledge": "math.g7b.v1.u1.k7",
+          "type": "新玩法",
+          "suggestion": "新玩法：网格平移：拖动图形按方向和格数平移，对应点自动连线"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第八章 实数",
+      "book_pages": "39-62",
+      "knowledge": [
+        {
+          "code": "math.g7b.v1.u2.k1",
+          "point": "算术平方根与平方根",
+          "pages": "40-47"
+        },
+        {
+          "code": "math.g7b.v1.u2.k2",
+          "point": "用有理数逐步估计无理数的大小",
+          "pages": "43-46"
+        },
+        {
+          "code": "math.g7b.v1.u2.k3",
+          "point": "立方根的概念与求法",
+          "pages": "48-51"
+        },
+        {
+          "code": "math.g7b.v1.u2.k4",
+          "point": "无理数与实数的分类",
+          "pages": "52-55"
+        },
+        {
+          "code": "math.g7b.v1.u2.k5",
+          "point": "实数与数轴上的点一一对应",
+          "pages": "54-55"
+        },
+        {
+          "code": "math.g7b.v1.u2.k6",
+          "point": "实数的简单运算与近似计算",
+          "pages": "55-57"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g7b.v1.u2.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出某数的平方根"
+        },
+        {
+          "knowledge": "math.g7b.v1.u2.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：夹逼估算：在数轴上逐步缩小区间定位根号数"
+        },
+        {
+          "knowledge": "math.g7b.v1.u2.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出某数的立方根"
+        },
+        {
+          "knowledge": "math.g7b.v1.u2.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：把数卡分到有理数或无理数"
+        },
+        {
+          "knowledge": "math.g7b.v1.u2.k5",
+          "type": "新玩法",
+          "suggestion": "新玩法：数轴放点：把数卡拖到数轴上的准确位置，系统按距离判定"
+        },
+        {
+          "knowledge": "math.g7b.v1.u2.k6",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 算序笔：按顺序计算含根号的式子"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "第九章 平面直角坐标系",
+      "book_pages": "63-86",
+      "knowledge": [
+        {
+          "code": "math.g7b.v1.u3.k1",
+          "point": "用有序数对表示位置",
+          "pages": "64"
+        },
+        {
+          "code": "math.g7b.v1.u3.k2",
+          "point": "平面直角坐标系与点的坐标",
+          "pages": "64-70"
+        },
+        {
+          "code": "math.g7b.v1.u3.k3",
+          "point": "各象限及坐标轴上点的坐标特征",
+          "pages": "66-70"
+        },
+        {
+          "code": "math.g7b.v1.u3.k4",
+          "point": "用坐标表示地理位置",
+          "pages": "72-75"
+        },
+        {
+          "code": "math.g7b.v1.u3.k5",
+          "point": "用坐标表示平移",
+          "pages": "75-80"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g7b.v1.u3.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：按数对找座位"
+        },
+        {
+          "knowledge": "math.g7b.v1.u3.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：坐标描点：在坐标网格中点出指定点或描点连线画图象"
+        },
+        {
+          "knowledge": "math.g7b.v1.u3.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断点所在象限"
+        },
+        {
+          "knowledge": "math.g7b.v1.u3.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：坐标描点：在坐标网格中点出指定点或描点连线画图象"
+        },
+        {
+          "knowledge": "math.g7b.v1.u3.k5",
+          "type": "新玩法",
+          "suggestion": "新玩法：坐标平移：拖动图形后读出坐标的变化规律"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "第十章 二元一次方程组",
+      "book_pages": "87-119",
+      "knowledge": [
+        {
+          "code": "math.g7b.v1.u4.k1",
+          "point": "二元一次方程、方程组及其解",
+          "pages": "88-90"
+        },
+        {
+          "code": "math.g7b.v1.u4.k2",
+          "point": "代入消元法",
+          "pages": "91-95"
+        },
+        {
+          "code": "math.g7b.v1.u4.k3",
+          "point": "加减消元法",
+          "pages": "95-100"
+        },
+        {
+          "code": "math.g7b.v1.u4.k4",
+          "point": "列二元一次方程组解实际问题",
+          "pages": "101-106"
+        },
+        {
+          "code": "math.g7b.v1.u4.k5",
+          "point": "三元一次方程组的解法",
+          "pages": "107-111"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g7b.v1.u4.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断一组数是不是方程组的解"
+        },
+        {
+          "knowledge": "math.g7b.v1.u4.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：消元卡：把一个方程整体代入另一个，逐步消去未知数"
+        },
+        {
+          "knowledge": "math.g7b.v1.u4.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：消元卡：调整系数后两式相加减，消去一个未知数"
+        },
+        {
+          "knowledge": "math.g7b.v1.u4.k4",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出符合题意的方程组"
+        },
+        {
+          "knowledge": "math.g7b.v1.u4.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选择先消哪个未知数"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "第十一章 不等式与不等式组",
+      "book_pages": "120-149",
+      "knowledge": [
+        {
+          "code": "math.g7b.v1.u5.k1",
+          "point": "不等式及其解集，在数轴上表示解集",
+          "pages": "121-125"
+        },
+        {
+          "code": "math.g7b.v1.u5.k2",
+          "point": "不等式的三条性质",
+          "pages": "125-129"
+        },
+        {
+          "code": "math.g7b.v1.u5.k3",
+          "point": "解一元一次不等式",
+          "pages": "131-137"
+        },
+        {
+          "code": "math.g7b.v1.u5.k4",
+          "point": "一元一次不等式组的解集",
+          "pages": "138-143"
+        },
+        {
+          "code": "math.g7b.v1.u5.k5",
+          "point": "不等式解决实际问题（含低碳生活实践）",
+          "pages": "133-149"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g7b.v1.u5.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：数轴画解集：拖动端点并选空心或实心圆表示解集"
+        },
+        {
+          "knowledge": "math.g7b.v1.u5.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：跷跷板：两边同时变化，看不等号方向是否改变"
+        },
+        {
+          "knowledge": "math.g7b.v1.u5.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：找出解题过程中出错的一步"
+        },
+        {
+          "knowledge": "math.g7b.v1.u5.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：数轴画解集：叠放两个解集，找出公共部分"
+        },
+        {
+          "knowledge": "math.g7b.v1.u5.k5",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出符合条件的方案"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "第十二章 数据的收集、整理与描述",
+      "book_pages": "150-191",
+      "knowledge": [
+        {
+          "code": "math.g7b.v1.u6.k1",
+          "point": "全面调查与抽样调查的选择",
+          "pages": "151-158"
+        },
+        {
+          "code": "math.g7b.v1.u6.k2",
+          "point": "总体、个体、样本与样本容量",
+          "pages": "154-158"
+        },
+        {
+          "code": "math.g7b.v1.u6.k3",
+          "point": "条形图、折线图、扇形图的选用",
+          "pages": "160-170"
+        },
+        {
+          "code": "math.g7b.v1.u6.k4",
+          "point": "频数分布表与频数分布直方图",
+          "pages": "170-179"
+        },
+        {
+          "code": "math.g7b.v1.u6.k5",
+          "point": "白昼时长规律的探究（综合与实践）",
+          "pages": "188-191"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g7b.v1.u6.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断情境适合哪种调查"
+        },
+        {
+          "knowledge": "math.g7b.v1.u6.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：在情境中指出样本与样本容量"
+        },
+        {
+          "knowledge": "math.g7b.v1.u6.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：统计图工坊：拖动柱高、描点或扇形，生成并选用统计图"
+        },
+        {
+          "knowledge": "math.g7b.v1.u6.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：分组装箱：把数据卡拖入各组距箱子，生成频数分布直方图"
+        },
+        {
+          "knowledge": "math.g7b.v1.u6.k5",
+          "type": "新玩法",
+          "suggestion": "新玩法：统计图工坊：拖动柱高、描点或扇形，生成并选用统计图"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "坐标系描点与坐标平移：现有玩法没有坐标网格，需新做坐标描点玩法。",
+    "不等式解集要在数轴上画出端点和方向：需数轴类新玩法（与七上数轴共用）。",
+    "几何证明与命题：选择题难以考查推理链条，需新做证明拼图（步骤加依据排序）。",
+    "统计图绘制与直方图：现有无图表交互，需新做统计图工坊和分组装箱。"
+  ],
+  "notes": [
+    "页码核对：目录所列各章、节首页与正文页码逐一核对，偏移均为 7（PDF 第 8 页为书页 P1）。",
+    "知识点页码在节内为粗略细分，以节的起止页为准。"
+  ]
+}

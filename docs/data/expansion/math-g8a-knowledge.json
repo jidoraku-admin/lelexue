@@ -1,0 +1,448 @@
+{
+  "key": "math-g8a",
+  "subject": "math",
+  "volume": "八年级上册",
+  "stage": "初中",
+  "source": {
+    "file": "初中_数学_人教版_八年级_（根据2022年版课程标准修订）义务教育教科书·数学八年级上册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2022 修订",
+    "pdf_pages": 182,
+    "page_offset": 7
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "第十三章 三角形",
+      "book_pages": "1-27",
+      "knowledge": [
+        {
+          "code": "math.g8a.v1.u1.k1",
+          "point": "三角形的概念及按边、按角分类",
+          "pages": "2-4"
+        },
+        {
+          "code": "math.g8a.v1.u1.k2",
+          "point": "三角形三边关系",
+          "pages": "5-7"
+        },
+        {
+          "code": "math.g8a.v1.u1.k3",
+          "point": "三角形的高、中线与角平分线",
+          "pages": "7-9"
+        },
+        {
+          "code": "math.g8a.v1.u1.k4",
+          "point": "三角形的稳定性",
+          "pages": "9-10"
+        },
+        {
+          "code": "math.g8a.v1.u1.k5",
+          "point": "三角形内角和定理及证明",
+          "pages": "11-14"
+        },
+        {
+          "code": "math.g8a.v1.u1.k6",
+          "point": "三角形外角的性质",
+          "pages": "14-17"
+        },
+        {
+          "code": "math.g8a.v1.u1.k7",
+          "point": "确定匀质薄板的重心（综合与实践）",
+          "pages": "23-27"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g8a.v1.u1.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：把三角形卡片分类"
+        },
+        {
+          "knowledge": "math.g8a.v1.u1.k2",
+          "type": "复用",
+          "suggestion": "复用 条块搭长度（length）：用三根条块试拼，判断能否围成三角形"
+        },
+        {
+          "knowledge": "math.g8a.v1.u1.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：三线作图：在三角形中拖出高、中线和角平分线"
+        },
+        {
+          "knowledge": "math.g8a.v1.u1.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断哪些结构利用了稳定性"
+        },
+        {
+          "knowledge": "math.g8a.v1.u1.k5",
+          "type": "复用",
+          "suggestion": "复用 角卡拼搭（angle）：把三个内角卡拼成一个平角"
+        },
+        {
+          "knowledge": "math.g8a.v1.u1.k6",
+          "type": "复用",
+          "suggestion": "复用 角卡拼搭（angle）：用角卡验证外角等于不相邻两内角和"
+        },
+        {
+          "knowledge": "math.g8a.v1.u1.k7",
+          "type": "新玩法",
+          "suggestion": "新玩法：找重心：拖动悬挂点，薄板平衡时标出重心"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第十四章 全等三角形",
+      "book_pages": "28-60",
+      "knowledge": [
+        {
+          "code": "math.g8a.v1.u2.k1",
+          "point": "全等三角形的对应边、对应角",
+          "pages": "29-31"
+        },
+        {
+          "code": "math.g8a.v1.u2.k2",
+          "point": "边边边判定全等",
+          "pages": "32-35"
+        },
+        {
+          "code": "math.g8a.v1.u2.k3",
+          "point": "边角边判定全等",
+          "pages": "35-38"
+        },
+        {
+          "code": "math.g8a.v1.u2.k4",
+          "point": "角边角与角角边判定全等",
+          "pages": "38-42"
+        },
+        {
+          "code": "math.g8a.v1.u2.k5",
+          "point": "直角三角形斜边、直角边判定",
+          "pages": "42-45"
+        },
+        {
+          "code": "math.g8a.v1.u2.k6",
+          "point": "角平分线的作法与性质",
+          "pages": "48-53"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g8a.v1.u2.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：叠合配对：平移旋转一个三角形与另一个重合，找出对应顶点"
+        },
+        {
+          "knowledge": "math.g8a.v1.u2.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：给出已知条件选判定方法"
+        },
+        {
+          "knowledge": "math.g8a.v1.u2.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断条件是否构成夹角"
+        },
+        {
+          "knowledge": "math.g8a.v1.u2.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：补一个条件使两三角形全等"
+        },
+        {
+          "knowledge": "math.g8a.v1.u2.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出适用的判定方法"
+        },
+        {
+          "knowledge": "math.g8a.v1.u2.k6",
+          "type": "新玩法",
+          "suggestion": "新玩法：尺规作图：按步骤拖动圆规和直尺完成作图，逐步判定"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "第十五章 轴对称",
+      "book_pages": "61-96",
+      "knowledge": [
+        {
+          "code": "math.g8a.v1.u3.k1",
+          "point": "轴对称图形与两个图形成轴对称",
+          "pages": "62-65"
+        },
+        {
+          "code": "math.g8a.v1.u3.k2",
+          "point": "线段垂直平分线的性质与作法",
+          "pages": "65-71"
+        },
+        {
+          "code": "math.g8a.v1.u3.k3",
+          "point": "画轴对称图形及坐标中的对称点",
+          "pages": "72-77"
+        },
+        {
+          "code": "math.g8a.v1.u3.k4",
+          "point": "等腰三角形的性质与三线合一",
+          "pages": "78-81"
+        },
+        {
+          "code": "math.g8a.v1.u3.k5",
+          "point": "等腰三角形的判定",
+          "pages": "81-84"
+        },
+        {
+          "code": "math.g8a.v1.u3.k6",
+          "point": "等边三角形及含30°角的直角三角形",
+          "pages": "84-89"
+        },
+        {
+          "code": "math.g8a.v1.u3.k7",
+          "point": "最短路径问题（综合与实践）",
+          "pages": "94-96"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g8a.v1.u3.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断图形是否轴对称"
+        },
+        {
+          "knowledge": "math.g8a.v1.u3.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：尺规作图：按步骤拖动圆规和直尺完成作图，逐步判定"
+        },
+        {
+          "knowledge": "math.g8a.v1.u3.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：网格对称画：在网格或坐标系中点出对称点"
+        },
+        {
+          "knowledge": "math.g8a.v1.u3.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：已知顶角选底角度数"
+        },
+        {
+          "knowledge": "math.g8a.v1.u3.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断三角形是否等腰"
+        },
+        {
+          "knowledge": "math.g8a.v1.u3.k6",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出30°所对直角边与斜边关系"
+        },
+        {
+          "knowledge": "math.g8a.v1.u3.k7",
+          "type": "新玩法",
+          "suggestion": "新玩法：河边取点：拖动取水点，实时显示路程和并找最短"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "第十六章 整式的乘法",
+      "book_pages": "97-122",
+      "knowledge": [
+        {
+          "code": "math.g8a.v1.u4.k1",
+          "point": "同底数幂乘法、幂的乘方与积的乘方",
+          "pages": "98-102"
+        },
+        {
+          "code": "math.g8a.v1.u4.k2",
+          "point": "单项式乘单项式与多项式",
+          "pages": "103-107"
+        },
+        {
+          "code": "math.g8a.v1.u4.k3",
+          "point": "多项式乘多项式",
+          "pages": "107-108"
+        },
+        {
+          "code": "math.g8a.v1.u4.k4",
+          "point": "同底数幂除法与整式除法",
+          "pages": "108-111"
+        },
+        {
+          "code": "math.g8a.v1.u4.k5",
+          "point": "平方差公式",
+          "pages": "112-114"
+        },
+        {
+          "code": "math.g8a.v1.u4.k6",
+          "point": "完全平方公式",
+          "pages": "114-117"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g8a.v1.u4.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出幂运算的正确结果"
+        },
+        {
+          "knowledge": "math.g8a.v1.u4.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：面积块拼图：用长方形面积块拼出整式乘积或分解因式"
+        },
+        {
+          "knowledge": "math.g8a.v1.u4.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：面积块拼图：用长方形面积块拼出整式乘积或分解因式"
+        },
+        {
+          "knowledge": "math.g8a.v1.u4.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出除法运算的正确结果"
+        },
+        {
+          "knowledge": "math.g8a.v1.u4.k5",
+          "type": "新玩法",
+          "suggestion": "新玩法：面积块拼图：用长方形面积块拼出整式乘积或分解因式"
+        },
+        {
+          "knowledge": "math.g8a.v1.u4.k6",
+          "type": "新玩法",
+          "suggestion": "新玩法：面积块拼图：用长方形面积块拼出整式乘积或分解因式"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "第十七章 因式分解",
+      "book_pages": "123-136",
+      "knowledge": [
+        {
+          "code": "math.g8a.v1.u5.k1",
+          "point": "因式分解与整式乘法互为逆变形",
+          "pages": "124"
+        },
+        {
+          "code": "math.g8a.v1.u5.k2",
+          "point": "提公因式法",
+          "pages": "124-127"
+        },
+        {
+          "code": "math.g8a.v1.u5.k3",
+          "point": "用平方差公式分解因式",
+          "pages": "128-130"
+        },
+        {
+          "code": "math.g8a.v1.u5.k4",
+          "point": "用完全平方公式分解因式",
+          "pages": "130-132"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g8a.v1.u5.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断哪个变形是因式分解"
+        },
+        {
+          "knowledge": "math.g8a.v1.u5.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：找出各项的公因式"
+        },
+        {
+          "knowledge": "math.g8a.v1.u5.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：面积块拼图：用长方形面积块拼出整式乘积或分解因式"
+        },
+        {
+          "knowledge": "math.g8a.v1.u5.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：面积块拼图：用长方形面积块拼出整式乘积或分解因式"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "第十八章 分式",
+      "book_pages": "137-171",
+      "knowledge": [
+        {
+          "code": "math.g8a.v1.u6.k1",
+          "point": "分式的概念及有意义的条件",
+          "pages": "138-141"
+        },
+        {
+          "code": "math.g8a.v1.u6.k2",
+          "point": "分式的基本性质、约分与通分",
+          "pages": "141-145"
+        },
+        {
+          "code": "math.g8a.v1.u6.k3",
+          "point": "分式的乘除与乘方",
+          "pages": "146-151"
+        },
+        {
+          "code": "math.g8a.v1.u6.k4",
+          "point": "分式的加减运算",
+          "pages": "152-157"
+        },
+        {
+          "code": "math.g8a.v1.u6.k5",
+          "point": "负整数指数幂与科学记数法",
+          "pages": "158-163"
+        },
+        {
+          "code": "math.g8a.v1.u6.k6",
+          "point": "分式方程的解法与验根",
+          "pages": "164-168"
+        },
+        {
+          "code": "math.g8a.v1.u6.k7",
+          "point": "列分式方程解实际问题",
+          "pages": "168-171"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g8a.v1.u6.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出使分式有意义的取值"
+        },
+        {
+          "knowledge": "math.g8a.v1.u6.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出约分后的最简分式"
+        },
+        {
+          "knowledge": "math.g8a.v1.u6.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出运算正确的一项"
+        },
+        {
+          "knowledge": "math.g8a.v1.u6.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 算序笔：先通分再按顺序计算"
+        },
+        {
+          "knowledge": "math.g8a.v1.u6.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：把小数写成科学记数法"
+        },
+        {
+          "knowledge": "math.g8a.v1.u6.k6",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断所得的根是否为增根"
+        },
+        {
+          "knowledge": "math.g8a.v1.u6.k7",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出符合题意的分式方程"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "尺规作图（角平分线、垂直平分线）：现有玩法无圆规直尺操作，需新做尺规作图。",
+    "整式乘法公式与因式分解的几何意义：需要可拖动的面积块拼图，现有方块搭建只做立体视图。",
+    "全等的对应关系、最短路径：需要拖动、旋转图形或取点的动态几何玩法。"
+  ],
+  "notes": [
+    "页码核对：目录所列各章、节首页与正文页码逐一核对，偏移均为 7（PDF 第 8 页为书页 P1）。",
+    "知识点页码在节内为粗略细分，以节的起止页为准。"
+  ]
+}

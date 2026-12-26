@@ -1,0 +1,480 @@
+{
+  "key": "math-g7a",
+  "subject": "math",
+  "volume": "七年级上册",
+  "stage": "初中",
+  "source": {
+    "file": "初中_数学_人教版_七年级_（根据2022年版课程标准修订）义务教育教科书·数学七年级上册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2022 修订",
+    "pdf_pages": 202,
+    "page_offset": 7
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "第一章 有理数",
+      "book_pages": "1-23",
+      "knowledge": [
+        {
+          "code": "math.g7a.v1.u1.k1",
+          "point": "用正数和负数表示具有相反意义的量",
+          "pages": "2-6"
+        },
+        {
+          "code": "math.g7a.v1.u1.k2",
+          "point": "有理数按整数、分数及正负性分类",
+          "pages": "7-9"
+        },
+        {
+          "code": "math.g7a.v1.u1.k3",
+          "point": "数轴三要素，用数轴上的点表示有理数",
+          "pages": "9-11"
+        },
+        {
+          "code": "math.g7a.v1.u1.k4",
+          "point": "相反数：数轴上关于原点对称的两个数",
+          "pages": "11-12"
+        },
+        {
+          "code": "math.g7a.v1.u1.k5",
+          "point": "绝对值表示数轴上的点到原点的距离",
+          "pages": "12-14"
+        },
+        {
+          "code": "math.g7a.v1.u1.k6",
+          "point": "借助数轴或绝对值比较有理数大小",
+          "pages": "14-17"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g7a.v1.u1.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：情境卡片中选出正确的正负数记法"
+        },
+        {
+          "knowledge": "math.g7a.v1.u1.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断数卡属于哪一类"
+        },
+        {
+          "knowledge": "math.g7a.v1.u1.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：数轴放点：把数卡拖到数轴上的准确位置，系统按距离判定"
+        },
+        {
+          "knowledge": "math.g7a.v1.u1.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：数轴放点：把数卡拖到数轴上的准确位置，系统按距离判定"
+        },
+        {
+          "knowledge": "math.g7a.v1.u1.k5",
+          "type": "新玩法",
+          "suggestion": "新玩法：数轴放点：把数卡拖到数轴上的准确位置，系统按距离判定"
+        },
+        {
+          "knowledge": "math.g7a.v1.u1.k6",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：两数比大小，选出较大者"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第二章 有理数的运算",
+      "book_pages": "24-67",
+      "knowledge": [
+        {
+          "code": "math.g7a.v1.u2.k1",
+          "point": "有理数加法法则：同号、异号与零相加",
+          "pages": "25-29"
+        },
+        {
+          "code": "math.g7a.v1.u2.k2",
+          "point": "加法交换律、结合律在有理数范围成立",
+          "pages": "29-31"
+        },
+        {
+          "code": "math.g7a.v1.u2.k3",
+          "point": "减去一个数等于加上它的相反数",
+          "pages": "31-36"
+        },
+        {
+          "code": "math.g7a.v1.u2.k4",
+          "point": "有理数乘法法则与积的符号规律",
+          "pages": "38-43"
+        },
+        {
+          "code": "math.g7a.v1.u2.k5",
+          "point": "乘法运算律与倒数",
+          "pages": "43-45"
+        },
+        {
+          "code": "math.g7a.v1.u2.k6",
+          "point": "有理数除法可转化为乘法",
+          "pages": "45-49"
+        },
+        {
+          "code": "math.g7a.v1.u2.k7",
+          "point": "乘方的意义、底数、指数与幂的符号",
+          "pages": "51-53"
+        },
+        {
+          "code": "math.g7a.v1.u2.k8",
+          "point": "有理数混合运算顺序",
+          "pages": "53-55"
+        },
+        {
+          "code": "math.g7a.v1.u2.k9",
+          "point": "科学记数法与近似数",
+          "pages": "55-57"
+        },
+        {
+          "code": "math.g7a.v1.u2.k10",
+          "point": "进位制的认识与转换（综合与实践）",
+          "pages": "63-67"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g7a.v1.u2.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：数轴行走：正数向右、负数向左走步，演示加减结果"
+        },
+        {
+          "knowledge": "math.g7a.v1.u2.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 算序笔：选出更简便的运算顺序"
+        },
+        {
+          "knowledge": "math.g7a.v1.u2.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：数轴行走：正数向右、负数向左走步，演示加减结果"
+        },
+        {
+          "knowledge": "math.g7a.v1.u2.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：先定符号再算绝对值"
+        },
+        {
+          "knowledge": "math.g7a.v1.u2.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 算序笔：标出可用运算律简算的部分"
+        },
+        {
+          "knowledge": "math.g7a.v1.u2.k6",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出等价的乘法算式"
+        },
+        {
+          "knowledge": "math.g7a.v1.u2.k7",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断幂的值与符号"
+        },
+        {
+          "knowledge": "math.g7a.v1.u2.k8",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 算序笔：先标运算顺序再计算"
+        },
+        {
+          "knowledge": "math.g7a.v1.u2.k9",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出正确的科学记数法写法"
+        },
+        {
+          "knowledge": "math.g7a.v1.u2.k10",
+          "type": "新玩法",
+          "suggestion": "新玩法：进位计数器：拨珠在二进制与十进制之间转换"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "第三章 代数式",
+      "book_pages": "68-87",
+      "knowledge": [
+        {
+          "code": "math.g7a.v1.u3.k1",
+          "point": "用字母表示数，列代数式",
+          "pages": "69-74"
+        },
+        {
+          "code": "math.g7a.v1.u3.k2",
+          "point": "代数式的书写规范",
+          "pages": "69-72"
+        },
+        {
+          "code": "math.g7a.v1.u3.k3",
+          "point": "用代数式表示数量关系和变化规律",
+          "pages": "74-77"
+        },
+        {
+          "code": "math.g7a.v1.u3.k4",
+          "point": "求代数式的值",
+          "pages": "79-82"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g7a.v1.u3.k1",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：从情境中选出正确的代数式"
+        },
+        {
+          "knowledge": "math.g7a.v1.u3.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：找出写法不规范的代数式"
+        },
+        {
+          "knowledge": "math.g7a.v1.u3.k3",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：按图形规律选出第n个的式子"
+        },
+        {
+          "knowledge": "math.g7a.v1.u3.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：代数式输入机：投入字母取值，先预测再看机器输出"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "第四章 整式的加减",
+      "book_pages": "88-109",
+      "knowledge": [
+        {
+          "code": "math.g7a.v1.u4.k1",
+          "point": "单项式的系数与次数",
+          "pages": "89-92"
+        },
+        {
+          "code": "math.g7a.v1.u4.k2",
+          "point": "多项式的项、次数与整式概念",
+          "pages": "92-94"
+        },
+        {
+          "code": "math.g7a.v1.u4.k3",
+          "point": "同类项与合并同类项",
+          "pages": "95-99"
+        },
+        {
+          "code": "math.g7a.v1.u4.k4",
+          "point": "去括号法则",
+          "pages": "99-101"
+        },
+        {
+          "code": "math.g7a.v1.u4.k5",
+          "point": "整式加减的一般步骤",
+          "pages": "101-103"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g7a.v1.u4.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出单项式的系数和次数"
+        },
+        {
+          "knowledge": "math.g7a.v1.u4.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断多项式的项数与次数"
+        },
+        {
+          "knowledge": "math.g7a.v1.u4.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：同类项消消乐：把同类项卡拖到一起合并系数"
+        },
+        {
+          "knowledge": "math.g7a.v1.u4.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出去括号后正确的式子"
+        },
+        {
+          "knowledge": "math.g7a.v1.u4.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 算序笔：按去括号、合并的顺序逐步化简"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "第五章 一元一次方程",
+      "book_pages": "110-148",
+      "knowledge": [
+        {
+          "code": "math.g7a.v1.u5.k1",
+          "point": "方程、一元一次方程与方程的解",
+          "pages": "111-115"
+        },
+        {
+          "code": "math.g7a.v1.u5.k2",
+          "point": "等式的基本性质",
+          "pages": "115-119"
+        },
+        {
+          "code": "math.g7a.v1.u5.k3",
+          "point": "移项与合并同类项解方程",
+          "pages": "120-124"
+        },
+        {
+          "code": "math.g7a.v1.u5.k4",
+          "point": "去括号、去分母解方程",
+          "pages": "124-131"
+        },
+        {
+          "code": "math.g7a.v1.u5.k5",
+          "point": "列一元一次方程解实际问题",
+          "pages": "133-141"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g7a.v1.u5.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断哪个是一元一次方程或方程的解"
+        },
+        {
+          "knowledge": "math.g7a.v1.u5.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：天平解方程：两边同加减乘除保持平衡，逐步把未知数单独留下"
+        },
+        {
+          "knowledge": "math.g7a.v1.u5.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：天平解方程：两边同加减乘除保持平衡，逐步把未知数单独留下"
+        },
+        {
+          "knowledge": "math.g7a.v1.u5.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：解题步骤排序：把解方程的步骤卡按正确顺序排列"
+        },
+        {
+          "knowledge": "math.g7a.v1.u5.k5",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出能表示等量关系的方程"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "第六章 几何图形初步",
+      "book_pages": "149-191",
+      "knowledge": [
+        {
+          "code": "math.g7a.v1.u6.k1",
+          "point": "辨认立体图形与平面图形",
+          "pages": "150-153"
+        },
+        {
+          "code": "math.g7a.v1.u6.k2",
+          "point": "从不同方向看立体图形",
+          "pages": "153-155"
+        },
+        {
+          "code": "math.g7a.v1.u6.k3",
+          "point": "立体图形的展开图",
+          "pages": "155-157"
+        },
+        {
+          "code": "math.g7a.v1.u6.k4",
+          "point": "点、线、面、体之间的关系",
+          "pages": "157-159"
+        },
+        {
+          "code": "math.g7a.v1.u6.k5",
+          "point": "直线、射线、线段及两点确定一条直线",
+          "pages": "162-165"
+        },
+        {
+          "code": "math.g7a.v1.u6.k6",
+          "point": "线段比较、中点与两点之间线段最短",
+          "pages": "165-167"
+        },
+        {
+          "code": "math.g7a.v1.u6.k7",
+          "point": "角的表示及度、分、秒换算",
+          "pages": "170-173"
+        },
+        {
+          "code": "math.g7a.v1.u6.k8",
+          "point": "角的比较、和差与角平分线",
+          "pages": "173-176"
+        },
+        {
+          "code": "math.g7a.v1.u6.k9",
+          "point": "余角和补角及其性质",
+          "pages": "176-179"
+        },
+        {
+          "code": "math.g7a.v1.u6.k10",
+          "point": "设计田径运动会比赛场地（综合与实践）",
+          "pages": "189-191"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g7a.v1.u6.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：把实物与几何体配对"
+        },
+        {
+          "knowledge": "math.g7a.v1.u6.k2",
+          "type": "复用",
+          "suggestion": "复用 match_viewpoint（视角配对）：从正面、上面、左面看配对"
+        },
+        {
+          "knowledge": "math.g7a.v1.u6.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：展开图折叠：拖动展开图各面，看能否折成目标立体"
+        },
+        {
+          "knowledge": "math.g7a.v1.u6.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断点动成线、面动成体等现象"
+        },
+        {
+          "knowledge": "math.g7a.v1.u6.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：按端点个数和延伸方向分类"
+        },
+        {
+          "knowledge": "math.g7a.v1.u6.k6",
+          "type": "复用",
+          "suggestion": "复用 条块搭长度（length）：用条块比较、拼接线段长度"
+        },
+        {
+          "knowledge": "math.g7a.v1.u6.k7",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出正确的度分秒换算"
+        },
+        {
+          "knowledge": "math.g7a.v1.u6.k8",
+          "type": "复用",
+          "suggestion": "复用 角卡拼搭（angle）：用角卡拼出两角之和或差"
+        },
+        {
+          "knowledge": "math.g7a.v1.u6.k9",
+          "type": "复用",
+          "suggestion": "复用 角卡拼搭（angle）：用角卡补成直角或平角"
+        },
+        {
+          "knowledge": "math.g7a.v1.u6.k10",
+          "type": "新玩法",
+          "suggestion": "新玩法：跑道设计：调整弯道半径，看各道起跑线前伸距离"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "数轴类内容（正负数、相反数、绝对值、有理数加减）：现有玩法没有数轴，无法拖点或走步，需新做「数轴放点/数轴行走」。",
+    "等式性质与解方程：现有选择题只能判对错，体现不了「两边同时变化保持平衡」，需新做天平解方程。",
+    "立体图形展开图：方块搭建只管视图与高度，不能折叠展开图，需新做展开图折叠。",
+    "同类项合并、代数式求值：需要能拖动代数项和输入字母取值的新玩法。"
+  ],
+  "notes": [
+    "页码核对：目录所列各章、节首页与正文页码逐一核对，偏移均为 7（PDF 第 8 页为书页 P1）。",
+    "知识点页码在节内为粗略细分，以节的起止页为准。",
+    "选学栏目（阅读与思考、图说数学史、探究与发现、信息技术应用）只列入目录，未单列知识点。"
+  ]
+}

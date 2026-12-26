@@ -1,0 +1,618 @@
+{
+  "key": "chinese-g9a",
+  "subject": "chinese",
+  "volume": "九年级上册",
+  "stage": "初中",
+  "source": {
+    "file": "初中_语文_统编版_(默认首项)_九年级_（根据2022年版课程标准修订）义务教育教科书·语文九年级上册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2022 修订",
+    "pdf_pages": 170,
+    "page_offset": 7
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "第一单元 活动·探究",
+      "book_pages": "1-20",
+      "knowledge": [
+        {
+          "code": "chinese.g9a.v1.u1.k1",
+          "point": "把握诗歌意象，体会意象中蕴含的情感",
+          "pages": "3-13"
+        },
+        {
+          "code": "chinese.g9a.v1.u1.k2",
+          "point": "诗歌的抒情方式与感情基调",
+          "pages": "3-13"
+        },
+        {
+          "code": "chinese.g9a.v1.u1.k3",
+          "point": "朗诵技巧：重音、停连、节奏与语调",
+          "pages": "14-17"
+        },
+        {
+          "code": "chinese.g9a.v1.u1.k4",
+          "point": "新诗的分行、节奏与韵律",
+          "pages": "3-17"
+        },
+        {
+          "code": "chinese.g9a.v1.u1.k5",
+          "point": "尝试创作小诗，注意句式与节奏",
+          "pages": "18-20"
+        }
+      ],
+      "texts": [
+        {
+          "title": "学习鉴赏",
+          "author": "",
+          "type": "任务一",
+          "page": 2
+        },
+        {
+          "title": "沁园春·雪",
+          "author": "毛泽东",
+          "type": "词",
+          "page": 3
+        },
+        {
+          "title": "周总理，你在哪里",
+          "author": "柯岩",
+          "type": "现代诗",
+          "page": 5
+        },
+        {
+          "title": "我爱这土地",
+          "author": "艾青",
+          "type": "现代诗",
+          "page": 8
+        },
+        {
+          "title": "乡愁",
+          "author": "余光中",
+          "type": "现代诗",
+          "page": 9
+        },
+        {
+          "title": "你是人间的四月天——一句爱的赞颂",
+          "author": "林徽因",
+          "type": "现代诗",
+          "page": 10
+        },
+        {
+          "title": "我看",
+          "author": "穆旦",
+          "type": "现代诗",
+          "page": 12
+        },
+        {
+          "title": "诗歌朗诵",
+          "author": "",
+          "type": "任务二",
+          "page": 14
+        },
+        {
+          "title": "尝试创作",
+          "author": "",
+          "type": "任务三",
+          "page": 18
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第二单元",
+      "book_pages": "21-48",
+      "knowledge": [
+        {
+          "code": "chinese.g9a.v1.u2.k1",
+          "point": "议论文三要素：论点、论据、论证",
+          "pages": "22-40"
+        },
+        {
+          "code": "chinese.g9a.v1.u2.k2",
+          "point": "区分观点与材料，理解二者的联系",
+          "pages": "22-40"
+        },
+        {
+          "code": "chinese.g9a.v1.u2.k3",
+          "point": "立论与驳论的区别；驳论点、驳论据、驳论证",
+          "pages": "30-32"
+        },
+        {
+          "code": "chinese.g9a.v1.u2.k4",
+          "point": "常用论证方法：举例、道理、对比、比喻论证",
+          "pages": "22-40"
+        },
+        {
+          "code": "chinese.g9a.v1.u2.k5",
+          "point": "联系时代背景理解文章观点的现实意义",
+          "pages": "22-40"
+        },
+        {
+          "code": "chinese.g9a.v1.u2.k6",
+          "point": "写议论文观点要明确，标题或开头亮观点",
+          "pages": "43-45"
+        }
+      ],
+      "texts": [
+        {
+          "title": "培养德智体美劳全面发展的社会主义建设者和接班人",
+          "author": "习近平",
+          "type": "讲话（议论文）（教读）",
+          "page": 22
+        },
+        {
+          "title": "中国人失掉自信力了吗",
+          "author": "鲁迅",
+          "type": "驳论文（教读）",
+          "page": 30
+        },
+        {
+          "title": "谈骨气",
+          "author": "吴晗",
+          "type": "立论文（自读）",
+          "page": 33
+        },
+        {
+          "title": "创造宣言",
+          "author": "陶行知",
+          "type": "议论文（自读）",
+          "page": 36
+        },
+        {
+          "title": "阅读综合实践",
+          "author": "",
+          "type": "阅读综合实践",
+          "page": 41
+        },
+        {
+          "title": "观点要明确",
+          "author": "",
+          "type": "写作",
+          "page": 43
+        },
+        {
+          "title": "君子自强不息",
+          "author": "",
+          "type": "专题学习活动",
+          "page": 46
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "第三单元",
+      "book_pages": "49-66",
+      "knowledge": [
+        {
+          "code": "chinese.g9a.v1.u3.k1",
+          "point": "写景记游文章融记叙、描写、抒情、议论于一体",
+          "pages": "50-57"
+        },
+        {
+          "code": "chinese.g9a.v1.u3.k2",
+          "point": "借景抒情、情景交融的写法",
+          "pages": "50-60"
+        },
+        {
+          "code": "chinese.g9a.v1.u3.k3",
+          "point": "文言知识：虚词“而”“之”“也”关联文意与传达语气",
+          "pages": "50-57"
+        },
+        {
+          "code": "chinese.g9a.v1.u3.k4",
+          "point": "文言知识：常见实词积累与名言警句",
+          "pages": "50-57"
+        },
+        {
+          "code": "chinese.g9a.v1.u3.k5",
+          "point": "理解作者理想志趣与人生态度",
+          "pages": "50-60"
+        },
+        {
+          "code": "chinese.g9a.v1.u3.k6",
+          "point": "白描手法与量词妙用营造意境",
+          "pages": "56-57"
+        },
+        {
+          "code": "chinese.g9a.v1.u3.k7",
+          "point": "议论要言之有据：论据真实、典型、充分",
+          "pages": "62-64"
+        }
+      ],
+      "texts": [
+        {
+          "title": "岳阳楼记",
+          "author": "范仲淹",
+          "type": "文言文（记）（教读）",
+          "page": 50
+        },
+        {
+          "title": "醉翁亭记",
+          "author": "欧阳修",
+          "type": "文言文（记）（教读）",
+          "page": 53
+        },
+        {
+          "title": "湖心亭看雪",
+          "author": "张岱",
+          "type": "文言文（小品文）（自读）",
+          "page": 56
+        },
+        {
+          "title": "行路难（其一）",
+          "author": "李白",
+          "type": "古诗（乐府）",
+          "page": 58
+        },
+        {
+          "title": "酬乐天扬州初逢席上见赠",
+          "author": "刘禹锡",
+          "type": "古诗（七律）",
+          "page": 58
+        },
+        {
+          "title": "水调歌头（明月几时有）",
+          "author": "苏轼",
+          "type": "宋词",
+          "page": 58
+        },
+        {
+          "title": "阅读综合实践",
+          "author": "",
+          "type": "阅读综合实践",
+          "page": 61
+        },
+        {
+          "title": "议论要言之有据",
+          "author": "",
+          "type": "写作",
+          "page": 62
+        },
+        {
+          "title": "月夜忆舍弟",
+          "author": "杜甫",
+          "type": "课外古诗词诵读",
+          "page": 65
+        },
+        {
+          "title": "长沙过贾谊宅",
+          "author": "刘长卿",
+          "type": "课外古诗词诵读",
+          "page": 65
+        },
+        {
+          "title": "左迁至蓝关示侄孙湘",
+          "author": "韩愈",
+          "type": "课外古诗词诵读",
+          "page": 65
+        },
+        {
+          "title": "商山早行",
+          "author": "温庭筠",
+          "type": "课外古诗词诵读",
+          "page": 65
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "第四单元",
+      "book_pages": "67-110",
+      "knowledge": [
+        {
+          "code": "chinese.g9a.v1.u4.k1",
+          "point": "小说三要素：人物、情节、环境",
+          "pages": "68-102"
+        },
+        {
+          "code": "chinese.g9a.v1.u4.k2",
+          "point": "梳理小说情节，复述故事内容",
+          "pages": "68-102"
+        },
+        {
+          "code": "chinese.g9a.v1.u4.k3",
+          "point": "从不同角度分析人物性格",
+          "pages": "68-102"
+        },
+        {
+          "code": "chinese.g9a.v1.u4.k4",
+          "point": "环境描写在小说中的作用",
+          "pages": "68-92"
+        },
+        {
+          "code": "chinese.g9a.v1.u4.k5",
+          "point": "对比手法与叙述视角（第一人称）",
+          "pages": "68-84"
+        },
+        {
+          "code": "chinese.g9a.v1.u4.k6",
+          "point": "小小说构思：情节集中、结尾出人意料",
+          "pages": "105-107"
+        },
+        {
+          "code": "chinese.g9a.v1.u4.k7",
+          "point": "外国小说阅读：了解文化背景与人物命运",
+          "pages": "108-110"
+        }
+      ],
+      "texts": [
+        {
+          "title": "故乡",
+          "author": "鲁迅",
+          "type": "小说（教读）",
+          "page": 68
+        },
+        {
+          "title": "我的叔叔于勒",
+          "author": "莫泊桑",
+          "type": "小说（教读）",
+          "page": 78
+        },
+        {
+          "title": "孤独之旅",
+          "author": "曹文轩",
+          "type": "小说（自读）",
+          "page": 85
+        },
+        {
+          "title": "蒲柳人家（节选）",
+          "author": "刘绍棠",
+          "type": "小说（自读）",
+          "page": 93
+        },
+        {
+          "title": "阅读综合实践",
+          "author": "",
+          "type": "阅读综合实践",
+          "page": 103
+        },
+        {
+          "title": "学写小小说",
+          "author": "",
+          "type": "写作",
+          "page": 105
+        },
+        {
+          "title": "《简·爱》 怎样读外国小说",
+          "author": "",
+          "type": "整本书阅读",
+          "page": 108
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "第五单元",
+      "book_pages": "111-134",
+      "knowledge": [
+        {
+          "code": "chinese.g9a.v1.u5.k1",
+          "point": "体会议论文的思辨性，培养理性思维",
+          "pages": "112-125"
+        },
+        {
+          "code": "chinese.g9a.v1.u5.k2",
+          "point": "把握作者看待问题的角度、态度与立场",
+          "pages": "112-125"
+        },
+        {
+          "code": "chinese.g9a.v1.u5.k3",
+          "point": "论证思路：提出问题、分析问题、解决问题",
+          "pages": "112-125"
+        },
+        {
+          "code": "chinese.g9a.v1.u5.k4",
+          "point": "比喻论证、对比论证、引用论证的作用",
+          "pages": "112-125"
+        },
+        {
+          "code": "chinese.g9a.v1.u5.k5",
+          "point": "论证要合理：论据与论点一致，推理严密",
+          "pages": "127-129"
+        },
+        {
+          "code": "chinese.g9a.v1.u5.k6",
+          "point": "数字时代的信息辨别与合理使用（专题活动）",
+          "pages": "130-134"
+        }
+      ],
+      "texts": [
+        {
+          "title": "想和做",
+          "author": "胡绳",
+          "type": "议论文（教读）",
+          "page": 112
+        },
+        {
+          "title": "怀疑与学问",
+          "author": "顾颉刚",
+          "type": "议论文（教读）",
+          "page": 115
+        },
+        {
+          "title": "就英法联军远征中国致巴特勒上尉的信",
+          "author": "雨果",
+          "type": "书信（议论性）（自读）",
+          "page": 118
+        },
+        {
+          "title": "精神的三间小屋",
+          "author": "毕淑敏",
+          "type": "议论性散文（自读）",
+          "page": 122
+        },
+        {
+          "title": "阅读综合实践",
+          "author": "",
+          "type": "阅读综合实践",
+          "page": 126
+        },
+        {
+          "title": "论证要合理",
+          "author": "",
+          "type": "写作",
+          "page": 127
+        },
+        {
+          "title": "我们的数字时代",
+          "author": "",
+          "type": "专题学习活动",
+          "page": 130
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "第六单元",
+      "book_pages": "135-163",
+      "knowledge": [
+        {
+          "code": "chinese.g9a.v1.u6.k1",
+          "point": "史传文中人物对话与情节体现人物性格",
+          "pages": "136-145"
+        },
+        {
+          "code": "chinese.g9a.v1.u6.k2",
+          "point": "文言知识：古今词义差异",
+          "pages": "136-149"
+        },
+        {
+          "code": "chinese.g9a.v1.u6.k3",
+          "point": "文言知识：特殊句式（判断句、省略句、倒装句）",
+          "pages": "136-149"
+        },
+        {
+          "code": "chinese.g9a.v1.u6.k4",
+          "point": "文言知识：常见实词、虚词与通假字积累",
+          "pages": "136-149"
+        },
+        {
+          "code": "chinese.g9a.v1.u6.k5",
+          "point": "“表”的文体特点与恳切的说理抒情",
+          "pages": "146-149"
+        },
+        {
+          "code": "chinese.g9a.v1.u6.k6",
+          "point": "诗词曲体裁差异与怀古、边塞题材",
+          "pages": "150-153"
+        },
+        {
+          "code": "chinese.g9a.v1.u6.k7",
+          "point": "写作学会深入思考：由现象追问原因与本质",
+          "pages": "155-157"
+        }
+      ],
+      "texts": [
+        {
+          "title": "曹刿论战",
+          "author": "《左传》",
+          "type": "文言文（史传）（教读）",
+          "page": 136
+        },
+        {
+          "title": "邹忌讽齐王纳谏",
+          "author": "《战国策》",
+          "type": "文言文（史传）（自读）",
+          "page": 139
+        },
+        {
+          "title": "陈涉世家",
+          "author": "司马迁",
+          "type": "文言文（史传）（自读）",
+          "page": 142
+        },
+        {
+          "title": "出师表",
+          "author": "诸葛亮",
+          "type": "文言文（表）（教读）",
+          "page": 146
+        },
+        {
+          "title": "十五从军征",
+          "author": "汉乐府",
+          "type": "古诗（乐府）",
+          "page": 150
+        },
+        {
+          "title": "白雪歌送武判官归京",
+          "author": "岑参",
+          "type": "古诗（边塞诗）",
+          "page": 150
+        },
+        {
+          "title": "南乡子·登京口北固亭有怀",
+          "author": "辛弃疾",
+          "type": "宋词",
+          "page": 150
+        },
+        {
+          "title": "过零丁洋",
+          "author": "文天祥",
+          "type": "古诗（七律）",
+          "page": 150
+        },
+        {
+          "title": "山坡羊·潼关怀古",
+          "author": "张养浩",
+          "type": "元曲",
+          "page": 150
+        },
+        {
+          "title": "阅读综合实践",
+          "author": "",
+          "type": "阅读综合实践",
+          "page": 154
+        },
+        {
+          "title": "学会深入思考",
+          "author": "",
+          "type": "写作",
+          "page": 155
+        },
+        {
+          "title": "《唐诗三百首》",
+          "author": "",
+          "type": "整本书阅读",
+          "page": 158
+        },
+        {
+          "title": "咸阳城东楼",
+          "author": "许浑",
+          "type": "课外古诗词诵读",
+          "page": 159
+        },
+        {
+          "title": "无题",
+          "author": "李商隐",
+          "type": "课外古诗词诵读",
+          "page": 159
+        },
+        {
+          "title": "浣溪沙（漠漠轻寒上小楼）",
+          "author": "秦观",
+          "type": "课外古诗词诵读",
+          "page": 159
+        },
+        {
+          "title": "丑奴儿·书博山道中壁",
+          "author": "辛弃疾",
+          "type": "课外古诗词诵读",
+          "page": 159
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "议论文论点、论据、论证方法辨识需要“论证结构拆解”玩法，现有填空与配对无法表达层级关系。",
+    "诗歌朗诵与创作（第一单元活动·探究）需录音与创作提交，现有玩法无此能力。",
+    "小说情节梳理与人物分析（含《简·爱》整本书）可做“情节卡片排序”新玩法，现有 story_page 只能播放既定故事。",
+    "文言特殊句式识别需“句式分类”玩法，现有玩法覆盖不了。"
+  ],
+  "notes": [
+    "偏移核对：目录 P22 第 7 课等与正文页眉一致，偏移 7 与 README 一致。",
+    "本册（2022 修订版）第六单元与本批九年级下册旧版第六单元课文重合（曹刿论战、出师表、诗词曲五首等），印证九年级下册文件为旧版。",
+    "课文后“读读写写”词语未能从 PDF 文字层提取，本册不列 lessons。文体为整理时自行归纳。"
+  ]
+}

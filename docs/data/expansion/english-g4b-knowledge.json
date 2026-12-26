@@ -1,0 +1,915 @@
+{
+  "key": "english-g4b",
+  "subject": "english",
+  "volume": "四年级下册",
+  "stage": "小学",
+  "source": {
+    "file": "小学_英语_人教版（主编：吴欣）_四年级_（根据2022年版课程标准修订）义务教育教科书·英语_四年级下册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2022 修订（PEP，主编吴欣）",
+    "pdf_pages": 98,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit 1 Class rules",
+      "book_pages": "2-13",
+      "knowledge": [
+        {
+          "code": "english.g4b.v1.u1.k1",
+          "point": "用 Hurry up! / Don't be late! 等提醒守时",
+          "pages": "4"
+        },
+        {
+          "code": "english.g4b.v1.u1.k2",
+          "point": "认读教室物品与设施（light、fan、blackboard 等）",
+          "pages": "4-5"
+        },
+        {
+          "code": "english.g4b.v1.u1.k3",
+          "point": "用 Who's on duty today? 谈论值日任务",
+          "pages": "7"
+        },
+        {
+          "code": "english.g4b.v1.u1.k4",
+          "point": "说出班级规则并解释为什么要遵守",
+          "pages": "7-10"
+        },
+        {
+          "code": "english.g4b.v1.u1.k5",
+          "point": "用 Excuse me? 等礼貌用语请求重复",
+          "pages": "7"
+        },
+        {
+          "code": "english.g4b.v1.u1.k6",
+          "point": "拼读：字母组合 ar 的读音与拼写",
+          "pages": "6"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "sorry",
+          "zh": "对不起"
+        },
+        {
+          "word": "hurry up",
+          "zh": "快点；赶快"
+        },
+        {
+          "word": "late",
+          "zh": "迟到；迟发生"
+        },
+        {
+          "word": "class",
+          "zh": "课；课程；班；班级"
+        },
+        {
+          "word": "ready",
+          "zh": "准备好"
+        },
+        {
+          "word": "rule",
+          "zh": "规则；规章"
+        },
+        {
+          "word": "classroom",
+          "zh": "教室"
+        },
+        {
+          "word": "turn off",
+          "zh": "关掉"
+        },
+        {
+          "word": "light",
+          "zh": "灯；光"
+        },
+        {
+          "word": "blackboard",
+          "zh": "黑板"
+        },
+        {
+          "word": "desk",
+          "zh": "书桌；办公桌"
+        },
+        {
+          "word": "chair",
+          "zh": "椅子"
+        },
+        {
+          "word": "tidy",
+          "zh": "整洁的；整齐的；使整洁；整理"
+        },
+        {
+          "word": "music",
+          "zh": "音乐"
+        },
+        {
+          "word": "door",
+          "zh": "门"
+        },
+        {
+          "word": "window",
+          "zh": "窗"
+        },
+        {
+          "word": "fan",
+          "zh": "风扇"
+        },
+        {
+          "word": "when",
+          "zh": "当……时；什么时候"
+        },
+        {
+          "word": "understand",
+          "zh": "懂；理解"
+        },
+        {
+          "word": "wall",
+          "zh": "墙；壁"
+        },
+        {
+          "word": "newspaper",
+          "zh": "报纸"
+        },
+        {
+          "word": "hand out",
+          "zh": "分发"
+        },
+        {
+          "word": "workbook",
+          "zh": "练习册；作业本"
+        }
+      ],
+      "patterns": [
+        "Hurry up! Don't be late for class!",
+        "Who's on duty today? — I can ...",
+        "Turn off the light, please. / Don't ..."
+      ],
+      "topics": [
+        "班级规则",
+        "值日",
+        "课堂礼仪"
+      ],
+      "grammar": [
+        "祈使句肯定式与否定式（Don't + 动词原形）",
+        "情态动词 can 表示能做的事",
+        "Let's + 动词原形提出建议"
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit 2 Family rules",
+      "book_pages": "14-25",
+      "knowledge": [
+        {
+          "code": "english.g4b.v1.u2.k1",
+          "point": "认读家中房间名称（bedroom、kitchen 等）",
+          "pages": "16-17"
+        },
+        {
+          "code": "english.g4b.v1.u2.k2",
+          "point": "用 Can I ...? 请求许可并作答",
+          "pages": "16"
+        },
+        {
+          "code": "english.g4b.v1.u2.k3",
+          "point": "用 You have to ... first. 说明必须先做的事",
+          "pages": "16"
+        },
+        {
+          "code": "english.g4b.v1.u2.k4",
+          "point": "用 Don't be so loud! 等提醒家庭安全与礼貌",
+          "pages": "19"
+        },
+        {
+          "code": "english.g4b.v1.u2.k5",
+          "point": "列出家规并说明它们的好处",
+          "pages": "19-22"
+        },
+        {
+          "code": "english.g4b.v1.u2.k6",
+          "point": "拼读：字母组合 er 的读音与拼写",
+          "pages": "18"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "watch",
+          "zh": "看"
+        },
+        {
+          "word": "TV",
+          "zh": "电视"
+        },
+        {
+          "word": "homework",
+          "zh": "家庭作业"
+        },
+        {
+          "word": "first",
+          "zh": "首先；首次；第一"
+        },
+        {
+          "word": "wet",
+          "zh": "湿的；未干的"
+        },
+        {
+          "word": "run",
+          "zh": "跑；奔跑"
+        },
+        {
+          "word": "living room",
+          "zh": "客厅；起居室"
+        },
+        {
+          "word": "safe",
+          "zh": "安全的"
+        },
+        {
+          "word": "word",
+          "zh": "言语；单词；字"
+        },
+        {
+          "word": "wash",
+          "zh": "洗"
+        },
+        {
+          "word": "helpful",
+          "zh": "有帮助的；有用的"
+        },
+        {
+          "word": "loud",
+          "zh": "说话太大声的；吵闹的"
+        },
+        {
+          "word": "sleep",
+          "zh": "睡觉"
+        },
+        {
+          "word": "bedroom",
+          "zh": "卧室"
+        },
+        {
+          "word": "kitchen",
+          "zh": "厨房"
+        },
+        {
+          "word": "study",
+          "zh": "书房"
+        },
+        {
+          "word": "bathroom",
+          "zh": "浴室；洗手间"
+        },
+        {
+          "word": "think",
+          "zh": "想；思考"
+        },
+        {
+          "word": "work",
+          "zh": "（花费时间和精力）做（某事）；工作"
+        },
+        {
+          "word": "hard",
+          "zh": "努力地；费力地"
+        },
+        {
+          "word": "follow",
+          "zh": "遵循，听从（忠告、指示等）"
+        },
+        {
+          "word": "feel",
+          "zh": "觉得；感到"
+        }
+      ],
+      "patterns": [
+        "Can I ...? — Yes, you can. / No. You have to ... first.",
+        "Don't be so loud! / Be careful. Don't touch ...",
+        "In the ..., we can/can't ..."
+      ],
+      "topics": [
+        "家庭规则",
+        "家中房间",
+        "安全习惯"
+      ],
+      "grammar": [
+        "have to + 动词原形表示必须",
+        "Can I ...? 请求许可",
+        "否定祈使句 Don't ..."
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit 3 Time for school",
+      "book_pages": "26-37",
+      "knowledge": [
+        {
+          "code": "english.g4b.v1.u3.k1",
+          "point": "用 What time is it? 问答整点时间",
+          "pages": "28"
+        },
+        {
+          "code": "english.g4b.v1.u3.k2",
+          "point": "用 It's time for/to ... 说该做的事",
+          "pages": "28-29"
+        },
+        {
+          "code": "english.g4b.v1.u3.k3",
+          "point": "认读学校科目（art、maths 等）",
+          "pages": "31"
+        },
+        {
+          "code": "english.g4b.v1.u3.k4",
+          "point": "描述一天的作息（get up、go to school 等）",
+          "pages": "28-31"
+        },
+        {
+          "code": "english.g4b.v1.u3.k5",
+          "point": "为每天制订时间表",
+          "pages": "34"
+        },
+        {
+          "code": "english.g4b.v1.u3.k6",
+          "point": "拼读：字母组合 or 的读音与拼写",
+          "pages": "30"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "over",
+          "zh": "结束（的）"
+        },
+        {
+          "word": "kid",
+          "zh": "小孩"
+        },
+        {
+          "word": "dinner",
+          "zh": "（中午或晚上吃的）正餐"
+        },
+        {
+          "word": "art",
+          "zh": "美术；艺术"
+        },
+        {
+          "word": "lunch",
+          "zh": "午餐"
+        },
+        {
+          "word": "maths",
+          "zh": "数学"
+        },
+        {
+          "word": "get up",
+          "zh": "起床"
+        },
+        {
+          "word": "go to school",
+          "zh": "上学"
+        },
+        {
+          "word": "go home",
+          "zh": "回家"
+        },
+        {
+          "word": "go to bed",
+          "zh": "上床睡觉"
+        },
+        {
+          "word": "want",
+          "zh": "想要"
+        },
+        {
+          "word": "clock",
+          "zh": "时钟"
+        },
+        {
+          "word": "just",
+          "zh": "只是；仅仅；正要"
+        },
+        {
+          "word": "minute",
+          "zh": "分钟"
+        }
+      ],
+      "patterns": [
+        "What time is it? — It's ... o'clock.",
+        "It's time for + 名词. / It's time to + 动词原形.",
+        "Time to ..., kids."
+      ],
+      "topics": [
+        "时间",
+        "学校科目",
+        "日常作息"
+      ],
+      "grammar": [
+        "整点时间表达 ... o'clock",
+        "It's time for + 名词 / to + 动词原形",
+        "go to school、go home、go to bed 等固定搭配"
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit 4 Going shopping",
+      "book_pages": "38-49",
+      "knowledge": [
+        {
+          "code": "english.g4b.v1.u4.k1",
+          "point": "认读衣物与配饰名称（jacket、hat、sunglasses 等）",
+          "pages": "40-41"
+        },
+        {
+          "code": "english.g4b.v1.u4.k2",
+          "point": "用 Can I help you? 等进行购物对话",
+          "pages": "43"
+        },
+        {
+          "code": "english.g4b.v1.u4.k3",
+          "point": "用 How much ...? 询问价格并决定买什么",
+          "pages": "43-45"
+        },
+        {
+          "code": "english.g4b.v1.u4.k4",
+          "point": "用 expensive / cheap 等评价商品",
+          "pages": "43"
+        },
+        {
+          "code": "english.g4b.v1.u4.k5",
+          "point": "分享合理购物的想法",
+          "pages": "45-46"
+        },
+        {
+          "code": "english.g4b.v1.u4.k6",
+          "point": "拼读：字母组合 ir、ur 的读音与拼写",
+          "pages": "42"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "trousers",
+          "zh": "裤子"
+        },
+        {
+          "word": "pair",
+          "zh": "（由连在一起的相似两部分构成的）一条，一副"
+        },
+        {
+          "word": "clothes",
+          "zh": "衣服；服装"
+        },
+        {
+          "word": "those",
+          "zh": "（指较远的人或事物）那些"
+        },
+        {
+          "word": "shorts",
+          "zh": "短裤"
+        },
+        {
+          "word": "jacket",
+          "zh": "夹克衫；短上衣"
+        },
+        {
+          "word": "skirt",
+          "zh": "裙子"
+        },
+        {
+          "word": "dear",
+          "zh": "亲爱的"
+        },
+        {
+          "word": "expensive",
+          "zh": "昂贵的；价格高的"
+        },
+        {
+          "word": "take",
+          "zh": "买下"
+        },
+        {
+          "word": "cheap",
+          "zh": "便宜的"
+        },
+        {
+          "word": "shoe",
+          "zh": "鞋"
+        },
+        {
+          "word": "beautiful",
+          "zh": "美丽的"
+        },
+        {
+          "word": "hat",
+          "zh": "帽子"
+        },
+        {
+          "word": "sunglasses",
+          "zh": "太阳镜；墨镜"
+        },
+        {
+          "word": "free",
+          "zh": "免费的"
+        },
+        {
+          "word": "large",
+          "zh": "（服装、食物、 日用品等）大型号的"
+        },
+        {
+          "word": "size",
+          "zh": "尺码；号"
+        },
+        {
+          "word": "list",
+          "zh": "清单；目录"
+        },
+        {
+          "word": "try on",
+          "zh": "试穿"
+        },
+        {
+          "word": "any",
+          "zh": "任何的；任一的"
+        }
+      ],
+      "patterns": [
+        "Can I help you? — Yes. I like this ...",
+        "How much is it/are they? — It's/They're ... yuan.",
+        "Let's take it. / Can I try it on?"
+      ],
+      "topics": [
+        "购物",
+        "服装",
+        "理性消费"
+      ],
+      "grammar": [
+        "指示代词复数 these / those",
+        "a pair of + 成对名词（a pair of shoes）",
+        "How much 询问价格"
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit 5 Farms and us",
+      "book_pages": "50-61",
+      "knowledge": [
+        {
+          "code": "english.g4b.v1.u5.k1",
+          "point": "认读农场动物名称（cow、horse、sheep 等）",
+          "pages": "52"
+        },
+        {
+          "code": "english.g4b.v1.u5.k2",
+          "point": "认读常见蔬菜名称（tomato、potato、carrot 等）",
+          "pages": "55"
+        },
+        {
+          "code": "english.g4b.v1.u5.k3",
+          "point": "用 What are these? — They're ... 问答复数事物",
+          "pages": "55"
+        },
+        {
+          "code": "english.g4b.v1.u5.k4",
+          "point": "用 What animals do you have? 谈论农场",
+          "pages": "52"
+        },
+        {
+          "code": "english.g4b.v1.u5.k5",
+          "point": "说明为什么我们需要农场",
+          "pages": "55-58"
+        },
+        {
+          "code": "english.g4b.v1.u5.k6",
+          "point": "拼读：字母组合 air 的读音与拼写",
+          "pages": "54"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "cow",
+          "zh": "奶牛"
+        },
+        {
+          "word": "horse",
+          "zh": "马"
+        },
+        {
+          "word": "sheep",
+          "zh": "羊；绵羊"
+        },
+        {
+          "word": "pig",
+          "zh": "猪"
+        },
+        {
+          "word": "chicken",
+          "zh": "鸡；鸡肉"
+        },
+        {
+          "word": "tomato",
+          "zh": "西红柿"
+        },
+        {
+          "word": "bee",
+          "zh": "蜜蜂"
+        },
+        {
+          "word": "mouse",
+          "zh": "（复数mice ）老鼠"
+        },
+        {
+          "word": "carrot",
+          "zh": "胡萝卜"
+        },
+        {
+          "word": "potato",
+          "zh": "土豆"
+        },
+        {
+          "word": "green bean",
+          "zh": "青刀豆；四季豆"
+        },
+        {
+          "word": "can",
+          "zh": "（盛食品或饮料的）金属罐"
+        },
+        {
+          "word": "a box of",
+          "zh": "一盒，一箱（东西）"
+        }
+      ],
+      "patterns": [
+        "What animals do you have on the farm? — I have ...",
+        "What are these? — They're ...",
+        "How fresh! / How big!"
+      ],
+      "topics": [
+        "农场",
+        "动物与蔬菜",
+        "食物来源"
+      ],
+      "grammar": [
+        "名词复数规则：tomato→tomatoes、mouse→mice",
+        "What are these/those? 问复数事物",
+        "How + 形容词! 感叹句初步"
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Unit 6 From farm to table",
+      "book_pages": "62-73",
+      "knowledge": [
+        {
+          "code": "english.g4b.v1.u6.k1",
+          "point": "说出农民的劳动（feed、pick、milk 等）",
+          "pages": "64-65"
+        },
+        {
+          "code": "english.g4b.v1.u6.k2",
+          "point": "认读餐具名称（knife、fork、chopsticks 等）",
+          "pages": "67"
+        },
+        {
+          "code": "english.g4b.v1.u6.k3",
+          "point": "用 Would you like ...? 礼貌地提供物品",
+          "pages": "67"
+        },
+        {
+          "code": "english.g4b.v1.u6.k4",
+          "point": "用 Can you please pass me ...? 请求递东西",
+          "pages": "67"
+        },
+        {
+          "code": "english.g4b.v1.u6.k5",
+          "point": "说出用餐礼仪并做到不浪费食物",
+          "pages": "67-69"
+        },
+        {
+          "code": "english.g4b.v1.u6.k6",
+          "point": "拼读：字母组合 ear 的读音与拼写",
+          "pages": "66"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "feed",
+          "zh": "给（人或动物）食物；饲养"
+        },
+        {
+          "word": "pass",
+          "zh": "给；递"
+        },
+        {
+          "word": "pick",
+          "zh": "采；摘"
+        },
+        {
+          "word": "milk",
+          "zh": "挤奶"
+        },
+        {
+          "word": "knife",
+          "zh": "刀"
+        },
+        {
+          "word": "fork",
+          "zh": "餐叉"
+        },
+        {
+          "word": "chopstick",
+          "zh": "（常用复数）筷子"
+        },
+        {
+          "word": "waste",
+          "zh": "浪费；废品"
+        },
+        {
+          "word": "food",
+          "zh": "菜肴；食物"
+        },
+        {
+          "word": "delicious",
+          "zh": "美味的；可口的"
+        },
+        {
+          "word": "clear the table",
+          "zh": "收拾餐桌"
+        },
+        {
+          "word": "set the table",
+          "zh": "摆放餐具"
+        },
+        {
+          "word": "bowl",
+          "zh": "碗"
+        },
+        {
+          "word": "spoon",
+          "zh": "勺；匙；调羹"
+        },
+        {
+          "word": "supermarket",
+          "zh": "超市"
+        },
+        {
+          "word": "herself",
+          "zh": "（用作女性的反身代词）她自己，自己"
+        },
+        {
+          "word": "week",
+          "zh": "周；星期"
+        },
+        {
+          "word": "salad",
+          "zh": "蔬菜沙拉"
+        }
+      ],
+      "patterns": [
+        "Let's feed the ...",
+        "Can you please pass me the ...?",
+        "Would you like a ...? — Yes, please. / No, thank you."
+      ],
+      "topics": [
+        "农事劳动",
+        "餐桌礼仪",
+        "珍惜粮食"
+      ],
+      "grammar": [
+        "Would you like ...? 礼貌询问",
+        "请求句 Can you please ...?",
+        "反身代词 herself 初见"
+      ]
+    }
+  ],
+  "appendix_vocabulary": [
+    {
+      "group": "Numbers 数词（Appendix 2 末尾）",
+      "items": [
+        {
+          "word": "one",
+          "zh": "一"
+        },
+        {
+          "word": "two",
+          "zh": "二"
+        },
+        {
+          "word": "three",
+          "zh": "三"
+        },
+        {
+          "word": "four",
+          "zh": "四"
+        },
+        {
+          "word": "five",
+          "zh": "五"
+        },
+        {
+          "word": "six",
+          "zh": "六"
+        },
+        {
+          "word": "seven",
+          "zh": "七"
+        },
+        {
+          "word": "eight",
+          "zh": "八"
+        },
+        {
+          "word": "nine",
+          "zh": "九"
+        },
+        {
+          "word": "ten",
+          "zh": "十"
+        },
+        {
+          "word": "eleven",
+          "zh": "十一"
+        },
+        {
+          "word": "twelve",
+          "zh": "十二"
+        },
+        {
+          "word": "thirteen",
+          "zh": "十三"
+        },
+        {
+          "word": "fourteen",
+          "zh": "十四"
+        },
+        {
+          "word": "fifteen",
+          "zh": "十五"
+        },
+        {
+          "word": "sixteen",
+          "zh": "十六"
+        },
+        {
+          "word": "seventeen",
+          "zh": "十七"
+        },
+        {
+          "word": "eighteen",
+          "zh": "十八"
+        },
+        {
+          "word": "nineteen",
+          "zh": "十九"
+        },
+        {
+          "word": "twenty",
+          "zh": "二十"
+        },
+        {
+          "word": "thirty",
+          "zh": "三十"
+        },
+        {
+          "word": "forty",
+          "zh": "四十"
+        },
+        {
+          "word": "fifty",
+          "zh": "五十"
+        },
+        {
+          "word": "sixty",
+          "zh": "六十"
+        },
+        {
+          "word": "seventy",
+          "zh": "七十"
+        },
+        {
+          "word": "eighty",
+          "zh": "八十"
+        },
+        {
+          "word": "ninety",
+          "zh": "九十"
+        },
+        {
+          "word": "hundred",
+          "zh": "百"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "钟面读时间（What time is it?）与制订作息表需要拖动指针/排时间表的操作玩法，现有选择题只能考词句。",
+    "购物单元涉及价格计算与比价决策，shop 玩法可承载情境，但缺少金额计算与预算判断。",
+    "字母组合拼读（ar、er、or、ir/ur、air、ear）需要拼读/拼写玩法，现有玩法只做整词识别。",
+    "Part C 项目（班规、家规、周末计划、流程图、广告）需要创作产出，现有题型覆盖不了。"
+  ],
+  "notes": [
+    "PEP 吴欣版，现用三上为精通版，版本待定（0055）；精通版四下缺，先按 PEP 整理。",
+    "偏移 5 已用目录页与正文页脚页码核对，一致。",
+    "vocabulary 取自书后 Appendix 2「Words in each unit」；文字层每行都带 *，无法区分课标二级词与黑体，未标 core。",
+    "Appendix 2 末尾附有数词表（Numbers，28 词），不属于某一单元，单列在 appendix_vocabulary。",
+    "patterns 依据 Appendix 4「Useful expressions」概括为句型结构；Part A/B/C 与 Self-check 页码按固定版式推算并抽查核对。"
+  ]
+}
