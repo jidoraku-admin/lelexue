@@ -520,5 +520,157 @@
         "status": "待片"
       }
     ]
-  }
+  },
+  "unitFilms": [
+    {
+      "unit": 1,
+      "kind": "导读",
+      "title": "第一单元导读",
+      "film": {
+        "clipId": "ch.unit.ch-u1-guide-01",
+        "version": 1,
+        "file": "ch/ch-u1-guide-01-f8d4b6d3-v1.mp4",
+        "captions": "ch/ch-u1-guide-01-f8d4b6d3-v1.vtt",
+        "durationSec": 43.7,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 1,
+      "kind": "园地",
+      "title": "第一单元园地篇",
+      "film": {
+        "clipId": "ch.unit.ch-u1-garden-01",
+        "version": 1,
+        "file": "ch/ch-u1-garden-01-a3b2ecd3-v1.mp4",
+        "captions": "ch/ch-u1-garden-01-a3b2ecd3-v1.vtt",
+        "durationSec": 214.2,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 2,
+      "kind": "导读",
+      "title": "第二单元导读",
+      "film": {
+        "clipId": "ch.unit.ch-u2-guide-01",
+        "version": 5,
+        "file": "ch/ch-u2-guide-01-8046ad6c-v5.mp4",
+        "captions": "ch/ch-u2-guide-01-8046ad6c-v5.vtt",
+        "durationSec": 46.5,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 2,
+      "kind": "园地",
+      "title": "第二单元园地篇",
+      "film": {
+        "clipId": "ch.unit.ch-u2-garden-01",
+        "version": 7,
+        "file": "ch/ch-u2-garden-01-e989d26a-v7.mp4",
+        "captions": "ch/ch-u2-garden-01-e989d26a-v7.vtt",
+        "durationSec": 165.63,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 3,
+      "kind": "园地",
+      "title": "第三单元口语交际习作园地",
+      "film": {
+        "clipId": "ch.unit.ch-u3-garden-01",
+        "version": 4,
+        "file": "ch/ch-u3-garden-01-dea36db3-v4.mp4",
+        "captions": "ch/ch-u3-garden-01-dea36db3-v4.vtt",
+        "durationSec": 150.9,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 4,
+      "kind": "园地",
+      "title": "第四单元习作园地",
+      "film": {
+        "clipId": "ch.unit.ch-u4-garden-01",
+        "version": 5,
+        "file": "ch/ch-u4-garden-01-f606d5bf-v5.mp4",
+        "captions": "ch/ch-u4-garden-01-f606d5bf-v5.vtt",
+        "durationSec": 267.5,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 5,
+      "kind": "园地",
+      "title": "第五单元习作单元",
+      "film": {
+        "clipId": "ch.unit.ch-u5-garden-01",
+        "version": 4,
+        "file": "ch/ch-u5-garden-01-a6d2e188-v4.mp4",
+        "captions": "ch/ch-u5-garden-01-a6d2e188-v4.vtt",
+        "durationSec": 198.6,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 6,
+      "kind": "园地",
+      "title": "第六单元习作园地",
+      "film": {
+        "clipId": "ch.unit.ch-u6-garden-01",
+        "version": 5,
+        "file": "ch/ch-u6-garden-01-b1eca75c-v5.mp4",
+        "captions": "ch/ch-u6-garden-01-b1eca75c-v5.vtt",
+        "durationSec": 195.21,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 7,
+      "kind": "园地",
+      "title": "第七单元口语交际习作园地",
+      "film": {
+        "clipId": "ch.unit.ch-u7-garden-01",
+        "version": 5,
+        "file": "ch/ch-u7-garden-01-c635e579-v5.mp4",
+        "captions": "ch/ch-u7-garden-01-c635e579-v5.vtt",
+        "durationSec": 230.1,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    },
+    {
+      "unit": 8,
+      "kind": "园地",
+      "title": "第八单元口语交际习作园地",
+      "film": {
+        "clipId": "ch.unit.ch-u8-garden-01",
+        "version": 3,
+        "file": "ch/ch-u8-garden-01-275bfc3f-v3.mp4",
+        "captions": "ch/ch-u8-garden-01-275bfc3f-v3.vtt",
+        "durationSec": 314.9,
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
+      }
+    }
+  ]
 }
