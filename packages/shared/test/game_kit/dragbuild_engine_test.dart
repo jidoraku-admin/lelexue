@@ -205,6 +205,26 @@ void main() {
     expect(e.placements, {'s1': 'p1'});
   });
 
+  test('lockCorrect：锁定后撤回不会清空已锁定的格子（EN-T-515）', () {
+    final e = start(cfg(lock: true));
+    e.place('s2', 'p3');
+    e.place('s1', 'p1');
+    e.submit();
+    expect(e.isLocked('s1'), isTrue);
+    // 锁定后只剩锁定之后的操作可撤回：此时无可撤回，锁定格仍有零件。
+    expect(e.canUndo, isFalse);
+    expect(e.undo(), isFalse);
+    expect(e.placements['s1'], 'p1');
+    // 锁定之后再放的零件可以撤回，锁定格不受影响。
+    e.place('s2', 'p2');
+    expect(e.undo(), isTrue);
+    // 撤回回到「锁定后」的状态：锁定格仍在，放错的 s2 仍是 p3。
+    expect(e.placements, {'s1': 'p1', 's2': 'p3'});
+    expect(e.place('s2', 'p2'), isTrue);
+    expect(e.place('s3', 'p3'), isTrue);
+    expect(e.submit().completed, isTrue);
+  });
+
   test('critical：放错或留空的关键槽位单独上报', () {
     final e = start(cfg(critical: ['s3', 's1']));
     e.place('s1', 'p1');

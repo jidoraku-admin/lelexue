@@ -1,5 +1,5 @@
 /// 交叉填字（EN-T-396 第二阶段）：一个横词做主干，其余词竖着穿过主干的共用字母。
-/// 看中文意思，从字母盘点字母填进当前词的下一个空格；不限时、不扣分、不会输。
+/// 看中文意思，从字母盘点字母填进当前词的下一个空格；不限时、不会输（点错只提示，首次答对的词数算星）。
 class CrossWord {
   const CrossWord({required this.word, required this.zh});
   final String word;
@@ -41,6 +41,8 @@ List<PlacedWord>? layoutCrossword(List<CrossWord> words, {int maxWords = 4}) {
     }
   }
   if (vertical.isEmpty) return null;
+  // 竖词按所在列从左到右排，线索顺序与格子位置对应（EN-T-515）。
+  vertical.sort((a, b) => a.col.compareTo(b.col));
   final top = vertical.map((v) => v.idx).reduce((a, b) => a > b ? a : b);
   return [
     PlacedWord(spine, top, 0, true),
