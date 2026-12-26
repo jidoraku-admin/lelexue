@@ -32,10 +32,10 @@ void main() {
   }
 
   Widget host(DragBuildEngine e) => MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(child: DragBuildView(engine: e)),
-        ),
-      );
+    home: Scaffold(
+      body: SingleChildScrollView(child: DragBuildView(engine: e)),
+    ),
+  );
 
   Finder slot(String id) => find.byKey(ValueKey('slot-$id'));
   Finder part(String id) => find.byKey(ValueKey('part-$id'));

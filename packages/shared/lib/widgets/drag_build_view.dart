@@ -97,18 +97,18 @@ class _DragBuildViewState extends State<DragBuildView> {
               onPressed: done || !_e.canUndo
                   ? null
                   : () => setState(() {
-                        _e.undo();
-                        _last = null;
-                      }),
+                      _e.undo();
+                      _last = null;
+                    }),
               child: Text(widget.undoLabel),
             ),
             TextButton(
               onPressed: done
                   ? null
                   : () => setState(() {
-                        _e.clear();
-                        _last = null;
-                      }),
+                      _e.clear();
+                      _last = null;
+                    }),
               child: Text(widget.clearLabel),
             ),
             const SizedBox(width: 12),
@@ -219,11 +219,11 @@ class _DragBuildViewState extends State<DragBuildView> {
             ),
             child: partId == null
                 ? (slot.label == null
-                    ? null
-                    : Text(
-                        slot.label!,
-                        style: const TextStyle(color: Color(0xFF9E9E9E)),
-                      ))
+                      ? null
+                      : Text(
+                          slot.label!,
+                          style: const TextStyle(color: Color(0xFF9E9E9E)),
+                        ))
                 : Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
