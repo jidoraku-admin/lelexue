@@ -39,8 +39,7 @@ void main() {
     });
   }
 
-  // EN-T-492：按教材归课后，只剩 U3 的 red（教材 U3 只在短语 red panda 里出现，red 本身是 U5 的词）不挂课。
-  // U5 换课后（EN-T-459）some 已挂入课内，不再是待核对词。
+  // EN-T-492：按教材归课后，只剩 U3 的 red（教材 U3 只在短语 red panda 里出现，red 本身是 U5 的词）不挂课。EN-T-459 起 U5 的 some 已挂 B 课（draw some colours），不再待归属。
   const unassigned = <int, Set<String>>{
     3: {'red'},
   };
