@@ -24,7 +24,7 @@ class EnglishSettlement extends StatelessWidget {
     required this.learned,
     required this.onReplay,
     required this.onBack,
-    this.replayLabel = '下一步',
+    this.replayLabel = '再来一组',
     this.onResult,
     this.onEmbeddedFinish,
   });

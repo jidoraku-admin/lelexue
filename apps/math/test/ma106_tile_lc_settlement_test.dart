@@ -91,6 +91,18 @@ void main() {
     // 「学到了」标题是「消行第 1 关」，不含题目 id
     expect(find.text('消行第 1 关'), findsOneWidget);
     expect(find.text('x'), findsNothing);
+    expect(
+      lineClearLearnedHint(
+        const LineClearItem(
+          id: 'x',
+          prompt: '同分母相加',
+          capacities: [5],
+          pieces: [3, 2],
+          knowledgePointId: 'k',
+        ),
+      ),
+      contains('每行要凑满 5 格'),
+    );
   });
 
   testWidgets('tile 进结算页「学到了」标题是「拼放第 1 关」，不含题目 id', (t) async {

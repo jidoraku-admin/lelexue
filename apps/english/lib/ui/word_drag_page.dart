@@ -144,7 +144,7 @@ class _WordDragPageState extends State<WordDragPage> {
                   explanation: w.zh.isEmpty ? w.word : '${w.word}：${w.zh}',
                 ),
             ],
-            replayLabel: '下一步',
+            replayLabel: '再来一组',
             onReplay: () => setState(() => _start(_unit!)),
             onBack: close,
           );
