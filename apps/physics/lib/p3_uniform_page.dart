@@ -315,7 +315,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
           explanation: '相同时间内走过的路程相等，速度不变，就是匀速运动；路程和时间的比值就是速度。',
         ),
         SettlementLearnedItem(
-          title: '这一局练了什么',
+          title: '这一局的要点',
           explanation: settlementText(
             kind: MasteryKind.recognition,
             results: _results,
