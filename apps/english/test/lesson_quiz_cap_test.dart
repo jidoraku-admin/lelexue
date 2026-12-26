@@ -22,6 +22,21 @@ void main() {
     expect(filterBankByLesson(src, 2, max: lessonQuizMax).$2, 1);
   });
 
+  test('本课题数不足一组时用前面课的题补齐，不补后面课（EN-T-490④）', () {
+    final src = jsonEncode({
+      'questions': [
+        {'id': 'a1', 'lesson': 1},
+        {'id': 'a2', 'lesson': 1},
+        {'id': 'b1', 'lesson': 2},
+        {'id': 'c1', 'lesson': 3},
+      ],
+    });
+    expect(filterBankByLesson(src, 2, minCount: 3).$2, 3);
+    expect(filterBankByLesson(src, 1, minCount: 3).$2, 2);
+    expect(filterBankByLesson(src, 3, minCount: 3).$2, 3);
+    expect(filterBankByLesson(src, 2).$2, 1);
+  });
+
   Question cq(String id) => Question(
     id: id,
     prompt: id,

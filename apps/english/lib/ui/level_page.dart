@@ -624,6 +624,7 @@ class _LevelPageState extends State<LevelPage> {
             key: const ValueKey('level-settlement'),
             firstTryCorrect: run.firstTryCorrect,
             total: widget.level.questions.length,
+            completed: passed,
             rewardText: passed ? '过关！' : '差一点，再挑战一次',
             learned: learned,
             nextLabel: '返回地图',

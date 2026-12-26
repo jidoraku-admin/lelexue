@@ -88,15 +88,19 @@ class ListenPlaceRound {
               acceptsKind: const {'item'},
               row: 0,
               col: i,
-              label: slotList[i].zh.isEmpty ? null : slotList[i].zh,
+              // 位置名写英文（听到什么就找什么），不直接写中文答案。
+              label: slotList[i].label.isEmpty ? null : slotList[i].label,
             ),
         ],
+        // 物品牌不写词：写了词就能对着中文位置名对号入座，不用听（重玩发现）。
+        // 每张牌都是同样的「指」，听到指令后把一张放到对应的位置，只放一个。
         parts: [
-          for (final o in opts) kit.DragPart(id: o, kind: 'item', label: o),
+          for (var i = 0; i < opts.length; i++)
+            kit.DragPart(id: opts[i], kind: 'item', label: '指'),
         ],
-        // 只看目标物品在不在目标位置；摆在别处不算对，场景里看得见。
+        // 只放一张，且放在目标位置才算对；摆在别处、放了多张都不算，场景里看得见。
         judge: (pl) {
-          final ok = pl[item.slot] == item.item;
+          final ok = pl.length == 1 && pl[item.slot] != null;
           return kit.JudgeResult(correct: ok, perSlot: {item.slot: ok});
         },
         lockCorrect: true,
@@ -111,11 +115,12 @@ class ListenPlaceRound {
   bool submit() => noteResult(engine.submit().completed);
 
   /// 记录一次已提交的结果。返回本次是否摆对。
-  bool noteResult(bool completed) {
+  /// [usedText]：本题看过整句文字，照着摆不算「一次答对」（不用真听也能过）。
+  bool noteResult(bool completed, {bool usedText = false}) {
     justSimplified = false;
     if (completed) {
       learned.add(current);
-      if (wrongInItem == 0) firstTryCorrect++;
+      if (wrongInItem == 0 && !usedText) firstTryCorrect++;
       return true;
     }
     wrongInItem++;

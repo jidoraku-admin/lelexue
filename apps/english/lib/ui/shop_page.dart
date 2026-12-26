@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import '../data/english_assets.dart';
+import '../domain/word_art_index.dart' show wordArtAssetFor;
 import '../feedback_entry.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -52,9 +56,14 @@ class _ShopPageState extends State<ShopPage> {
     var goods = widget.goods;
     if (goods == null) {
       final c = await loadLearnContent(ShopPage.unitKeyFor(widget.assetPath));
+      final sellable = await sellableGoods(
+        ShopPage.unitKeyFor(widget.assetPath),
+      );
       goods = [
         for (final v in c?.vocab ?? const [])
-          if (hasDedicatedIcon(v.en)) ShopGood(v.en, v.zh),
+          if ((hasDedicatedIcon(v.en) || wordArtAssetFor(v.en) != null) &&
+              sellable.contains(v.en.toLowerCase()))
+            ShopGood(v.en, v.zh),
       ];
     }
     if (!mounted) return;
@@ -210,5 +219,21 @@ class _ShopPageState extends State<ShopPage> {
         ),
       ),
     );
+  }
+}
+
+/// 本单元店里真能买到的商品（assets/data/pep/shop_goods.json）；没列出的单元为空，不出商店交易。
+Future<Set<String>> sellableGoods(String unitKey) async {
+  try {
+    final j = jsonDecode(
+      await englishBundle.loadString('assets/data/pep/shop_goods.json'),
+    ) as Map<String, dynamic>;
+    final u = (j['units'] as Map?)?[unitKey] as Map?;
+    return {
+      for (final g in (u?['goods'] as List? ?? const []))
+        (g as String).toLowerCase(),
+    };
+  } catch (_) {
+    return const {};
   }
 }

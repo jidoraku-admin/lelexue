@@ -124,6 +124,7 @@ class _WorkshopBridgePageState extends State<WorkshopBridgePage> {
                 height: 480,
                 child: SettlementPanel(
                   key: const ValueKey('bridge-settlement'),
+                  completed: true,
                   firstTryCorrect: _s.wrongCount == 0 ? 1 : 0,
                   total: 1,
                   learned: [

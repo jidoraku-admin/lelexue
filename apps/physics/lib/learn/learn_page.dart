@@ -232,10 +232,16 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                               ),
                         if (s.visual != null) ...[
                           const SizedBox(height: 16),
-                          ExplainDemoView(
-                            key: ValueKey('learn-visual-$_i'),
-                            spec: s.visual!,
-                          ),
+                          if (s.visual!.template == ExplainTemplates.stepThrough)
+                            _LearnStepList(
+                              key: ValueKey('learn-visual-$_i'),
+                              data: s.visual!.data,
+                            )
+                          else
+                            ExplainDemoView(
+                              key: ValueKey('learn-visual-$_i'),
+                              spec: s.visual!,
+                            ),
                         ],
                       ],
                     ),
@@ -415,6 +421,31 @@ class _Ch01SimEmbed extends StatelessWidget {
         }
         return const SizedBox.shrink();
       },
+    );
+  }
+}
+
+/// 学页上的分步演示：一次列全，不再自带「上一步/下一步」，
+/// 避免与学页的「上一屏/下一屏」并存（PH-IN-120 ⑥）。
+class _LearnStepList extends StatelessWidget {
+  const _LearnStepList({super.key, required this.data});
+  final Map<String, dynamic> data;
+
+  @override
+  Widget build(BuildContext context) {
+    final steps = (data['steps'] as List).cast<Map>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (var i = 0; i < steps.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              '${i + 1}. ${steps[i]['title']}：${steps[i]['text']}',
+              key: Key('learn-step-$i'),
+            ),
+          ),
+      ],
     );
   }
 }

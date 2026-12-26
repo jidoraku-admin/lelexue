@@ -838,6 +838,54 @@
         {"id": "air-o2", "name": "氧气", "symbol": "约占 21%", "picture": "💨", "reason": "氧气约占空气体积的 21%，能支持燃烧和供给呼吸。"},
         {"id": "air-rare", "name": "稀有气体", "symbol": "约占 0.94%", "picture": "💡", "reason": "稀有气体约占空气体积的 0.94%，化学性质很不活泼。"}
       ]
+    },
+    {
+      "id": "tm-u02-k004",
+      "knowledgePointId": "chemistry.g9.v1.u02.k004",
+      "level": 1,
+      "title": "三合一消除：硫、木炭、铁丝在氧气中燃烧的现象、图",
+      "explain": "硫在氧气中燃烧发出明亮的蓝紫色火焰，木炭发出白光，铁丝剧烈燃烧、火星四射（课本 P39–40）。",
+      "groups": [
+        {"id": "sulfur-burn", "name": "硫燃烧", "symbol": "蓝紫色火焰", "picture": "🔥", "reason": "硫在氧气中燃烧发出明亮的蓝紫色火焰，生成有刺激性气味的二氧化硫。"},
+        {"id": "charcoal-burn", "name": "木炭燃烧", "symbol": "发白光", "picture": "⚪", "reason": "木炭在氧气中燃烧发出白光、放出热量，生成使澄清石灰水变浑浊的二氧化碳。"},
+        {"id": "wire-burn", "name": "铁丝燃烧", "symbol": "火星四射", "picture": "✨", "reason": "铁丝在氧气中剧烈燃烧、火星四射，生成黑色固体，瓶底要放少量水或细沙。"}
+      ]
+    },
+    {
+      "id": "tm-u02-k006",
+      "knowledgePointId": "chemistry.g9.v1.u02.k006",
+      "level": 1,
+      "title": "三合一消除：空气污染物、主要危害、图",
+      "explain": "二氧化硫形成酸雨，一氧化碳使人中毒，可吸入颗粒物造成雾霾，都是空气污染物（课本 P29）。",
+      "groups": [
+        {"id": "pollute-so2", "name": "二氧化硫", "symbol": "形成酸雨", "picture": "🌧", "reason": "二氧化硫排入空气，溶于雨水形成酸雨，腐蚀建筑、伤害植物。"},
+        {"id": "pollute-co", "name": "一氧化碳", "symbol": "使人中毒", "picture": "☠", "reason": "一氧化碳与血红蛋白结合，使人缺氧中毒，来自燃料不充分燃烧。"},
+        {"id": "pollute-dust", "name": "可吸入颗粒物", "symbol": "造成雾霾", "picture": "🌫", "reason": "可吸入颗粒物悬浮在空气中形成雾霾，进入呼吸道危害健康。"}
+      ]
+    },
+    {
+      "id": "tm-u07-k002",
+      "knowledgePointId": "chemistry.g9.v1.u07.k002",
+      "level": 1,
+      "title": "三合一消除：灭火原理、做法、图",
+      "explain": "灭火就是破坏燃烧的条件：清除可燃物、隔绝氧气（或空气）、降温到着火点以下。",
+      "groups": [
+        {"id": "fire-remove", "name": "清除可燃物", "symbol": "开辟隔离带", "picture": "🌲", "reason": "森林着火砍出隔离带，没有可燃物，火就烧不过去。"},
+        {"id": "fire-isolate", "name": "隔绝氧气", "symbol": "锅盖盖灭油火", "picture": "🍳", "reason": "油锅着火盖上锅盖，火与氧气隔开，燃烧就停止。"},
+        {"id": "fire-cool", "name": "降温到着火点以下", "symbol": "用水浇灭", "picture": "💧", "reason": "用水浇灭木柴，水吸热使温度降到着火点以下，火就灭了。"}
+      ]
+    },
+    {
+      "id": "tm-u07-k003",
+      "knowledgePointId": "chemistry.g9.v1.u07.k003",
+      "level": 1,
+      "title": "三合一消除：易燃易爆场所、安全做法、图",
+      "explain": "可燃性气体或粉尘与空气混合，遇明火可能发生爆炸，所以这些场所要严禁烟火、注意通风。",
+      "groups": [
+        {"id": "safe-station", "name": "加油站", "symbol": "严禁烟火", "picture": "⛽", "reason": "汽油蒸气遇明火可能爆炸，所以加油站要严禁烟火。"},
+        {"id": "safe-gas-leak", "name": "家中燃气泄漏", "symbol": "关阀开窗通风", "picture": "🔥", "reason": "先关阀门再开窗通风，不开电器，避免火花引起爆炸。"},
+        {"id": "safe-flour", "name": "面粉加工厂", "symbol": "严禁明火", "picture": "🌾", "reason": "面粉粉尘悬浮在空气中遇明火会急剧燃烧甚至爆炸。"}
+      ]
     }
   ]
 }

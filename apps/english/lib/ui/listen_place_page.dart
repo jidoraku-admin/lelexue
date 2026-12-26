@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:lelexue_english/ui/en_tile.dart';
 
 import 'en_drag_build_view.dart';
@@ -55,6 +56,11 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
   /// 听力辅助：本题已听的遍数；字幕由共通 AudioCaption 控制（听满两遍才可看字，S-76-a）。
   int _listens = 0;
 
+  /// 点了喇叭并等够一句话的时间才算「听完」，才开放摆放（点一下就解锁太容易绕过）。
+  static Duration heardDelay = const Duration(milliseconds: 1600);
+  bool _heard = false;
+  Timer? _heardTimer;
+
   /// 答错后才给图提示：没听就不能靠看图配对。
   bool _hintPictures = false;
 
@@ -66,6 +72,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
 
   @override
   void dispose() {
+    _heardTimer?.cancel();
     _speech.dispose();
     super.dispose();
   }
@@ -94,12 +101,19 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
     final r = _round;
     if (r == null) return;
     _speech.speak(r.current.audioId);
-    setState(() => _listens++);
+    _heardTimer?.cancel();
+    _heardTimer = Timer(heardDelay, () {
+      if (mounted) setState(() => _heard = true);
+    });
+    setState(() {
+      _listens++;
+      _heard = false;
+    });
   }
 
   void _afterSubmit(BuildResult result) {
     final r = _round!;
-    final ok = r.noteResult(result.completed);
+    final ok = r.noteResult(result.completed, usedText: _listens >= 2);
     setState(() {
       if (!ok) _hintPictures = true;
       _message = ok
@@ -120,6 +134,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
         r.next();
         _message = null;
         _listens = 0;
+        _heard = false;
         _hintPictures = false;
       }
     });
@@ -173,7 +188,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const Text(
-                  '听指令：先点物品，再点位置（也可以拖）',
+                  '听指令：拿一张「指」牌，放到对应的位置上（只放一张）',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: LxTheme.fontFamily,
@@ -205,17 +220,17 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
                     settings: englishCaptions,
                     resetKey: '${r.index}-$_seed',
                   ),
-                if (_listens == 0 && !r.itemDone)
-                  const Text(
-                    '先点喇叭听指令，听完再摆',
+                if (!_heard && !r.itemDone)
+                  Text(
+                    _listens == 0 ? '先点喇叭听指令，听完再摆' : '正在听……听完就能摆了',
                     key: ValueKey('listen-place-listen-first'),
                     textAlign: TextAlign.center,
                   ),
                 IgnorePointer(
                   key: const ValueKey('listen-place-gate'),
-                  ignoring: _listens == 0 && !r.itemDone,
+                  ignoring: !_heard && !r.itemDone,
                   child: Opacity(
-                    opacity: _listens == 0 && !r.itemDone ? 0.45 : 1,
+                    opacity: !_heard && !r.itemDone ? 0.45 : 1,
                     child: EnDragScope(
                       child: EnBuildView(
                         key: ValueKey(
@@ -226,7 +241,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
                         undoLabel: '撤回',
                         clearLabel: '清空',
                         tapSelects: true,
-                        partPicture: (id) => wordArtPicture(id, size: 34),
+                        partPicture: (id) => const Icon(Icons.touch_app, size: 30),
                         slotPicture: (slot) => _hintPictures || r.itemDone
                             ? wordArtPicture(slot.id, size: 38)
                             : const SizedBox(height: 38),

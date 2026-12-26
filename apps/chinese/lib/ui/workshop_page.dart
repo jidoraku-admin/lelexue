@@ -206,6 +206,7 @@ class _WorkshopPageState extends State<WorkshopPage> {
                         height: 480,
                         child: SettlementPanel(
                           key: const ValueKey('workshop-settlement'),
+                          completed: true,
                           firstTryCorrect: (s.total - _wrong.length).clamp(
                             0,
                             s.total,
