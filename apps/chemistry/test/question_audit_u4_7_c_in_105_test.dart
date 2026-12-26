@@ -101,4 +101,27 @@ void main() {
     }
     expect(qs.any((e) => e['id'] == 'lq-u05-l2-c50r-02'), isFalse);
   });
+
+  test('第四批：火灾自救先报警、燃着的木条、出处与化学式下标', () {
+    final sort = (_read('chemistry_more_sort.json') as Map).values
+        .whereType<List>()
+        .expand((e) => e)
+        .firstWhere((e) => e['id'] == 'chemistry.g9.v1.u07.sort.001') as Map;
+    expect((sort['answer'] as Map)['order'], ['s1', 's5', 's2', 's3', 's4']);
+    final flow = ((_read('chemistry_step_flow.json') as Map).values
+            .whereType<Map>()
+            .first)['chemistry.g9.v1.u07.sort.001'] as Map;
+    expect((flow['steps'] as List)[1]['action'], '报警');
+
+    expect(jsonEncode(_read('chemistry_fragment_words.json')),
+        contains('"燃","着","的","木","条"'));
+
+    final u4 = jsonEncode(_read('chemistry_unit4_experiments.json'));
+    expect(u4, contains('实验4-2（P87）'));
+    expect(u4, isNot(contains('氧气 O2')));
+    expect(u4, isNot(contains('水 H2O')));
+    expect(u4, isNot(contains('化学式与化合价')));
+    expect(jsonEncode(_read('chemistry_unit6_experiments.json')),
+        contains('实验 6-2（P133）'));
+  });
 }
