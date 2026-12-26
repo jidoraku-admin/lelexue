@@ -358,15 +358,15 @@
    "script": {
     "what": "先说花园的情况 The school gardens need help.；问怎么帮忙用 How can we help?，回答 We can water the flowers.；说植物需要 Plants need air, water and sun.；在学校还可以 We can plant new trees.（新的树）。",
     "why": "can 后面直接接动作；need 后面接要的东西。",
-    "demo": "点 air、water、sun 三样，看植物长高，句子联动成 Plants need ___."
+    "demo": "依次看 air、water、sun 三样，植物一点点长高，句子联动成 Plants need ___."
    },
    "demo": {
     "template": "step_through",
     "data": {
      "steps": [
       {
-       "title": "点一点",
-       "text": "点 air、water、sun，看植物一点点长高。"
+       "title": "看一看",
+       "text": "点「下一步」，依次看 air、water、sun，植物一点点长高。"
       },
       {
        "title": "句子联动",
@@ -418,15 +418,15 @@
    "script": {
     "what": "问颜色：What colour is it?，回答 It's ___.",
     "why": "colour 是「颜色」，What colour 问「什么颜色」，答句直接用 It's 加颜色词；两种颜色混在一起用 make，如 Red and blue make purple.",
-    "demo": "调色盘点选一种颜色，物体变色，同时出问句与答句。"
+    "demo": "看物体一种一种变色，同时出问句与答句。"
    },
    "demo": {
     "template": "step_through",
     "data": {
      "steps": [
       {
-       "title": "点选",
-       "text": "调色盘点选一种颜色，物体变色，同时出问句与答句。"
+       "title": "看一看",
+       "text": "看物体一种一种变色，同时出问句与答句。"
       },
       {
        "title": "句子联动",
@@ -447,15 +447,15 @@
    "script": {
     "what": "说喜欢的颜色：What colours do you like? I like red and pink.",
     "why": "like 后面直接放颜色词，喜欢几种颜色就用 and 连起来，说的是自己的喜好，不是物体的颜色。",
-    "demo": "点选颜色，物体变色，句子出 What colours do you like? I like ___ and ___.，对比 It's ___. 的差别。"
+    "demo": "看物体一种一种变色，句子出 What colours do you like? I like ___ and ___.，对比 It's ___. 的差别。"
    },
    "demo": {
     "template": "step_through",
     "data": {
      "steps": [
       {
-       "title": "点选",
-       "text": "点选颜色，物体变色，句子出 What colours do you like? I like ___ and ___.，对比 It's ___. 的差别。"
+       "title": "看一看",
+       "text": "看物体一种一种变色，句子出 What colours do you like? I like ___ and ___.，对比 It's ___. 的差别。"
       },
       {
        "title": "句子联动",
@@ -477,15 +477,15 @@
    "script": {
     "what": "问颜色、答颜色、说喜欢：What colour is it? It's ___. I like ___.",
     "why": "先问再答再说喜欢：被问颜色用 It's ___.，说自己喜欢用 I like ___.",
-    "demo": "点选颜色，句子联动成 What colour is it? It's ___. I like ___."
+    "demo": "看物体一种一种变色，句子联动成 What colour is it? It's ___. I like ___."
    },
    "demo": {
     "template": "step_through",
     "data": {
      "steps": [
       {
-       "title": "点选",
-       "text": "点选颜色，句子联动成 What colour is it? It's ___. I like ___."
+       "title": "看一看",
+       "text": "看物体一种一种变色，句子联动成 What colour is it? It's ___. I like ___."
       },
       {
        "title": "句子联动",
