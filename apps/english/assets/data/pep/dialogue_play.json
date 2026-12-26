@@ -224,55 +224,10 @@
        "line": "Hello, I'm Sarah.",
        "choices": [
         {
-<<<<<<< HEAD
          "text": "I'm Mike.",
          "correct": true,
          "result": "Sarah 笑着看着你。",
          "anim": "smile"
-=======
-          "title": "画画课",
-          "role": "你是学生",
-          "lesson": 1,
-          "steps": [
-            {
-              "speaker": "Teacher",
-              "line": "What colour is it?",
-              "choices": [
-                {
-                  "text": "I like red.",
-                  "correct": false,
-                  "result": "老师说：我问的是它的颜色。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "It's blue.",
-                  "correct": true,
-                  "result": "老师在黑板上画上了蓝色。",
-                  "anim": "smile"
-                }
-              ],
-              "hintColor": "blue"
-            },
-            {
-              "speaker": "Teacher",
-              "line": "Do you like white?",
-              "choices": [
-                {
-                  "text": "It's white.",
-                  "correct": false,
-                  "result": "老师说：我在问你喜不喜欢。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Yes, I do.",
-                  "correct": true,
-                  "result": "老师递给你一支白色的笔。",
-                  "anim": "smile"
-                }
-              ]
-            }
-          ]
->>>>>>> origin/main
         },
         {
          "text": "Bye!",
