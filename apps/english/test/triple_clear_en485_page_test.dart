@@ -112,4 +112,37 @@ void main() {
     expect(twin.misses, 0);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('EN-T-533 听不清？看文字：点一下读音牌就写出单词，不算错', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    var seed = 0;
+    while (!_twin(1, seed).pickable.any(
+      (i) => _twin(1, seed).cards[i].kind == TripleKind.sound,
+    )) {
+      seed++;
+    }
+    await tester.pumpWidget(
+      MaterialApp(
+        home: TripleClearPage(assetPath: _unit, lesson: 1, seed: seed),
+      ),
+    );
+    await _settle(tester);
+    final twin = _twin(1, seed);
+    final snd = twin.pickable.firstWhere(
+      (i) => twin.cards[i].kind == TripleKind.sound,
+    );
+    expect(find.text('听 0/2'), findsWidgets);
+    await tester.tap(find.byKey(const ValueKey('triple-clear-show-text')));
+    await tester.pump();
+    expect(find.text('听 0/2'), findsNothing);
+    expect(
+      tester
+          .widget<Text>(find.byKey(ValueKey('triple-clear-sound-label-$snd')))
+          .data,
+      twin.cards[snd].label,
+    );
+    expect(find.text('收起读音牌文字'), findsOneWidget);
+  });
 }
