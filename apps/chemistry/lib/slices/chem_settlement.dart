@@ -24,6 +24,7 @@ class ChemSettlement extends StatelessWidget {
     return SettlementPanel(
       key: const Key('chem-settlement'),
       firstTryCorrect: firstTryCorrect,
+      completed: true, // 进入结算即做完一组；中途退出不会到这里（S-76-g）
       total: total,
       learned: learned,
       onNext: back,
