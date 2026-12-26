@@ -364,6 +364,18 @@
       ]
     },
     {
+      "id": "tm-u02-k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "level": 1,
+      "title": "三合一消除：氧气的收集方法",
+      "explain": "氧气不易溶于水，可用排水法收集；氧气密度比空气大，可用向上排空气法收集。",
+      "groups": [
+        {"id": "oc-water", "name": "排水法", "symbol": "氧气不易溶于水", "picture": "🫧", "reason": "氧气不易溶于水，也不与水反应，所以能用排水法收集，收集到的氧气比较纯净。"},
+        {"id": "oc-up", "name": "向上排空气法", "symbol": "氧气密度比空气大", "picture": "⬆️", "reason": "氧气密度比空气大，导管要伸到集气瓶底部，把空气从瓶口向上排出。"},
+        {"id": "oc-stop", "name": "先撤导管后熄灯", "symbol": "防止水倒吸炸裂试管", "picture": "🔥", "reason": "排水法收集完要先把导管移出水面再熄灭酒精灯，否则水会倒吸使热试管炸裂。"}
+      ]
+    },
+    {
       "id": "tm-u02-k002",
       "knowledgePointId": "chemistry.g9.v1.u02.k002",
       "level": 1,
@@ -768,6 +780,18 @@
       ]
     },
     {
+      "id": "tm-u04-k001",
+      "knowledgePointId": "chemistry.g9.v1.u04.k001",
+      "level": 1,
+      "title": "三合一消除：水资源现状与保护",
+      "explain": "地球上水很多，但淡水很少，所以要节约用水、防治水体污染。",
+      "groups": [
+        {"id": "wr-fresh", "name": "淡水很少", "symbol": "可利用淡水不足 1%", "picture": "💧", "reason": "地球上水虽多，但大部分是海水，可利用的淡水很少。"},
+        {"id": "wr-save", "name": "节约用水", "symbol": "一水多用、关紧水龙头", "picture": "🚰", "reason": "淡水资源有限，洗菜水浇花等一水多用能减少浪费。"},
+        {"id": "wr-pollute", "name": "防治污染", "symbol": "工业废水处理后再排放", "picture": "🏭", "reason": "废水直接排放会污染水体，处理达标后再排放才能保护水资源。"}
+      ]
+    },
+    {
       "id": "tm-u04-k002",
       "knowledgePointId": "chemistry.g9.v1.u04.k002",
       "level": 1,
@@ -776,7 +800,7 @@
       "groups": [
         {"id": "alum-settling", "name": "加明矾沉降", "symbol": "吸附悬浮杂质", "picture": "🧂", "reason": "明矾溶于水形成胶状物，能吸附悬浮杂质使其沉降。"},
         {"id": "filter-tank", "name": "过滤池过滤", "symbol": "除不溶杂质", "picture": "🧻", "reason": "过滤能把沉降后水中不溶的固体杂质除去。"},
-        {"id": "disinfect", "name": "消毒杀菌", "symbol": "杀灭细菌病毒", "picture": "🧴", "reason": "最后通入氯气等消毒剂，杀死水中的细菌和病毒。"}
+        {"id": "disinfect", "name": "消毒杀菌", "symbol": "杀灭细菌病毒", "picture": "🧴", "reason": "最后投药消毒，杀死水中的细菌和病毒（教材图 4-9）。"}
       ]
     },
     {
@@ -981,6 +1005,66 @@
         {"id": "atom-proton", "name": "质子", "symbol": "带正电，在原子核内", "picture": "➕", "reason": "质子在原子核内，带正电；它的个数决定了原子是哪种元素。"},
         {"id": "atom-neutron", "name": "中子", "symbol": "不带电，在原子核内", "picture": "⚪", "reason": "中子也在原子核内，但不带电，所以原子核整体带正电。"},
         {"id": "atom-electron", "name": "电子", "symbol": "带负电，在核外运动", "picture": "➖", "reason": "电子带负电，在原子核外的空间里运动；原子里质子数等于电子数，正负电荷相互抵消，原子不显电性。"}
+      ]
+    },
+    {
+      "id": "tm-u03-k003",
+      "knowledgePointId": "chemistry.g9.v1.u03.k003",
+      "level": 1,
+      "title": "三合一消除：化学变化中的分子和原子",
+      "explain": "化学变化中，分子可以再分成原子，原子重新组合成新分子。所以分子会变，原子不变；原子是化学变化中的最小粒子。",
+      "groups": [
+        {"id": "chg-molecule", "name": "分子", "symbol": "化学变化中可以再分", "picture": "🔬", "reason": "在化学变化中，分子会分裂成原子，所以分子可以再分。"},
+        {"id": "chg-atom", "name": "原子", "symbol": "化学变化中不能再分", "picture": "⚛️", "reason": "化学变化中原子只是重新组合，种类和个数都不变，所以原子是化学变化中的最小粒子。"},
+        {"id": "chg-new-molecule", "name": "新分子", "symbol": "由原子重新组合而成", "picture": "🧪", "reason": "分子分成原子后，原子重新组合成新的分子，这就是化学变化生成新物质的微观过程。"}
+      ]
+    },
+    {
+      "id": "tm-u03-k005",
+      "knowledgePointId": "chemistry.g9.v1.u03.k005",
+      "level": 1,
+      "title": "三合一消除：最外层电子与化学性质",
+      "explain": "原子的化学性质由最外层电子数决定：最外层 8 个（氦 2 个）很稳定；少于 4 个一般是金属，易失电子；多于 4 个一般是非金属，易得电子。",
+      "groups": [
+        {"id": "ol-stable", "name": "稀有气体原子", "symbol": "最外层 8 个（氦 2 个），很稳定", "picture": "🎈", "reason": "最外层电子数已达稳定结构，化学性质很不活泼。"},
+        {"id": "ol-metal", "name": "金属原子", "symbol": "最外层一般少于 4 个，易失电子", "picture": "🔩", "reason": "最外层电子少，反应中容易失去电子，形成阳离子。"},
+        {"id": "ol-nonmetal", "name": "非金属原子", "symbol": "最外层一般多于 4 个，易得电子", "picture": "🧪", "reason": "最外层电子较多，反应中容易得到电子，形成阴离子。"}
+      ]
+    },
+    {
+      "id": "tm-u02-k003",
+      "knowledgePointId": "chemistry.g9.v1.u02.k003",
+      "level": 1,
+      "title": "三合一消除：氧气的检验与验满",
+      "explain": "检验氧气：把带火星的木条伸入集气瓶内，复燃就是氧气；验满：把带火星的木条放在集气瓶口，复燃说明已集满；氧气含量低（如空气）时木条不复燃。",
+      "groups": [
+        {"id": "chk-inside", "name": "检验氧气", "symbol": "带火星木条伸入瓶内", "picture": "🔥", "reason": "木条在瓶内复燃，说明瓶里是氧气，氧气能支持燃烧。"},
+        {"id": "chk-mouth", "name": "氧气验满", "symbol": "带火星木条放瓶口", "picture": "🫙", "reason": "木条在瓶口复燃，说明氧气已经集满，可以盖上玻璃片了。"},
+        {"id": "chk-air", "name": "空气", "symbol": "木条伸入瓶内不复燃", "picture": "💨", "reason": "空气中氧气只占约五分之一，浓度不够，带火星木条不会复燃。"}
+      ]
+    },
+    {
+      "id": "tm-u06-k006",
+      "knowledgePointId": "chemistry.g9.v1.u06.k006",
+      "level": 1,
+      "title": "三合一消除：低碳生活与温室效应",
+      "explain": "二氧化碳过多会加剧温室效应；低碳生活就是减少化石燃料的使用、少排放二氧化碳，如乘公共交通、随手关灯；植树造林能吸收二氧化碳。",
+      "groups": [
+        {"id": "lc-greenhouse", "name": "温室效应", "symbol": "二氧化碳过多使气温升高", "picture": "🌡️", "reason": "二氧化碳能保留地面的热量，排放过多会使全球气候变暖。"},
+        {"id": "lc-bus", "name": "低碳出行", "symbol": "乘公共交通、少开私家车", "picture": "🚌", "reason": "少烧汽油柴油，就能减少二氧化碳的排放。"},
+        {"id": "lc-tree", "name": "植树造林", "symbol": "绿色植物吸收二氧化碳", "picture": "🌳", "reason": "植物光合作用吸收二氧化碳，能缓解温室效应。"}
+      ]
+    },
+    {
+      "id": "tm-u07-k005",
+      "knowledgePointId": "chemistry.g9.v1.u07.k005",
+      "level": 1,
+      "title": "三合一消除：化学反应中的能量变化",
+      "explain": "化学反应常伴随能量变化：燃烧会放出热量，干电池把化学能转化为电能，高温煅烧石灰石则要不断吸收热量。",
+      "groups": [
+        {"id": "ec-burn", "name": "燃烧放热", "symbol": "燃料燃烧放出热量", "picture": "🔥", "reason": "燃烧是剧烈的氧化反应，化学能转化为热能，可用来取暖、做饭。"},
+        {"id": "ec-battery", "name": "化学能变电能", "symbol": "干电池供电", "picture": "🔋", "reason": "电池里发生化学反应，化学能转化为电能，让手电筒发光。"},
+        {"id": "ec-lime", "name": "吸热反应", "symbol": "高温煅烧石灰石", "picture": "🪨", "reason": "碳酸钙高温分解要持续加热，说明这个反应需要吸收热量。"}
       ]
     }
   ]

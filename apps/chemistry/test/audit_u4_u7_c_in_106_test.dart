@@ -41,6 +41,11 @@ void main() {
     expect(ps.contains('把二氧化碳和水转化为有机物'), isFalse);
     final fw = File('${d}chemistry_fragment_words.json').readAsStringSync();
     expect(fw.contains('转化为有机物'), isFalse);
+    final ps47 =
+        File('${d}chemistry_pour_sort_u4_7.json').readAsStringSync();
+    expect(ps.contains('合成有机物'), isFalse);
+    expect(ps47.contains('转变成有机物'), isFalse);
+    expect(ps47.contains('把有机物氧化'), isFalse);
   });
 
   test('O4：电解水题与学页、图鉴不再出现「电解质」', () {
@@ -96,5 +101,23 @@ void main() {
             .readAsStringSync()
             .contains('携带方便、操作简单、安全可靠、成本较低'),
         isTrue);
+  });
+
+  test('O1：lq-u04-l2-30 不再考电解水体积比，改考负极产生氢气', () {
+    final x = q('lq-u04-l2-30');
+    expect((x.prompt as String).contains('体积'), isFalse);
+    expect(x.options[x.answerIndex], '氢气');
+  });
+
+  test('T1b：自来水「消毒」不写加氯/氯气，也不写消毒是化学变化（教材 P86 只写投药消毒）', () {
+    for (final f in [
+      'chemistry_fragment_words.json',
+      'chemistry_triple_match.json',
+    ]) {
+      final t = File('assets/rj/g9a/data/$f').readAsStringSync();
+      expect(t.contains('氯气等消毒剂'), isFalse, reason: f);
+      expect(t.contains('消毒会杀死'), isFalse, reason: f);
+      expect(t.contains('消毒会杀死细菌，是化学变化'), isFalse, reason: f);
+    }
   });
 }
