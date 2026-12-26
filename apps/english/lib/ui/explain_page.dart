@@ -29,6 +29,9 @@ String? explainLessonId(String unitCode, int lessonNumber) {
 String filmManifestAsset() =>
     '${englishEditionBase('assets/data')}/film_manifest.json';
 
+/// 决定 0095 第 4 条：成片清单「已定稿」即放行时，审核人一栏写的固定标记（不是人名，不代填真人签名）。
+const englishSelfCheckMark = '自查定稿，未经真人签字';
+
 /// 按成片清单改写一课的讲解片（EN-T-412）：
 /// 「已定稿」→ 用清单里的文件名（带版本）生成可播片；「待片」→ 不带片，走文字兜底。
 /// 换版本只改清单数据，不改代码。清单没有这一课时原样返回。
@@ -55,7 +58,7 @@ ExplainLesson applyFilmManifest(ExplainLesson lesson, Object? filmManifest) {
                 scriptPath: base?.scriptPath ?? '',
                 videoPath: file,
                 duration: base?.duration ?? Duration.zero,
-                reviewedBy: '成片清单（已定稿）',
+                reviewedBy: englishSelfCheckMark,
                 reviewedAt: DateTime.tryParse(
                   (filmManifest['updated'] as String?) ?? '',
                 ),

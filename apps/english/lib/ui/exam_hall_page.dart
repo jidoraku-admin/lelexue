@@ -158,8 +158,11 @@ class _ExamHallPageState extends State<ExamHallPage> {
   }
 
   String _hint(ExamStage s) {
-    if (s is WordDragStage)
-      return '听词，把拼块拖进空格拼出来：${s.round.current.zh.split(RegExp(r'[（(]')).first}';
+    if (s is WordDragStage) {
+      // 释义括号里的例句（如 help us）会把答案写出来，题干只取括号前的中文。
+      final zh = s.round.current.zh.split(RegExp(r'[（(]')).first;
+      return '听词，把拼块拖进空格拼出来：$zh';
+    }
     if (s is SentenceBlocksStage) return '把词块拖进空格，拼成一句话';
     if (s is ListenPlaceStage) {
       // 不再把位置名一个个列在题面上（列出来就能对着中文答，不用听）；位置名只在场景里的格子上。
