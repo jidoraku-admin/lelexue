@@ -358,19 +358,32 @@
    "script": {
     "what": "先说花园的情况 The school gardens need help.；问怎么帮忙用 How can we help?，回答 We can water the flowers.；说植物需要 Plants need air, water and sun.；在学校还可以 We can plant new trees.（新的树）。",
     "why": "can 后面直接接动作；need 后面接要的东西。",
-    "demo": "依次看 air、water、sun 三样，植物一点点长高，句子联动成 Plants need ___."
+    "demo": "点一点选项，选出植物需要的东西；选对了出 Plants need ___.，选错了告诉你为什么。"
    },
    "demo": {
-    "template": "step_through",
+    "template": "tap_choices",
     "data": {
-     "steps": [
+     "prompt": "Plants need ___.  植物需要什么？点一点。",
+     "choices": [
       {
-       "title": "看一看",
-       "text": "点「下一步」，依次看 air、water、sun，植物一点点长高。"
+       "label": "air",
+       "correct": true,
+       "note": "对：Plants need air. 植物需要空气。"
       },
       {
-       "title": "句子联动",
-       "text": "Plants need air, water and sun. / We can water the flowers."
+       "label": "water",
+       "correct": true,
+       "note": "对：Plants need water. 植物需要水。"
+      },
+      {
+       "label": "sun",
+       "correct": true,
+       "note": "对：Plants need sun. 植物需要阳光。"
+      },
+      {
+       "label": "toys",
+       "correct": false,
+       "note": "植物不需要玩具，再想想：air、water、sun。"
       }
      ]
     }
@@ -451,19 +464,27 @@
    "script": {
     "what": "说喜欢的颜色：What colours do you like? I like red and pink.",
     "why": "like 后面直接放颜色词，喜欢几种颜色就用 and 连起来，说的是自己的喜好，不是物体的颜色。",
-    "demo": "看物体一种一种变色，句子出 What colours do you like? I like ___ and ___.，对比 It's ___. 的差别。"
+    "demo": "点一点选项：听 Mike 说 I like red and blue.，选出他喜欢的颜色；选对了对比 It's ___. 的差别。"
    },
    "demo": {
-    "template": "step_through",
+    "template": "tap_choices",
     "data": {
-     "steps": [
+     "prompt": "Mike 说：I like red and blue.  他喜欢什么颜色？",
+     "choices": [
       {
-       "title": "看一看",
-       "text": "看物体一种一种变色，句子出 What colours do you like? I like ___ and ___.，对比 It's ___. 的差别。"
+       "label": "red and blue",
+       "correct": true,
+       "note": "对：I like red and blue. 他喜欢红色和蓝色。"
       },
       {
-       "title": "句子联动",
-       "text": "What colours do you like? I like ___ and ___.（可选：red / yellow / green / blue / pink）"
+       "label": "It's red.",
+       "correct": false,
+       "note": "It's red. 是回答 What colour is it?（它是什么颜色），不是说喜欢。"
+      },
+      {
+       "label": "green and yellow",
+       "correct": false,
+       "note": "他说的是 red and blue，再听一遍。"
       }
      ]
     }

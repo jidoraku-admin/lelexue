@@ -376,6 +376,18 @@
       ]
     },
     {
+      "id": "tm-u02-k008",
+      "knowledgePointId": "chemistry.g9.v1.u02.k008",
+      "level": 1,
+      "title": "三合一消除：化合、分解与氧化反应",
+      "explain": "化合反应是多变一，分解反应是一变多，物质与氧发生的反应叫氧化反应。",
+      "groups": [
+        {"id": "rt-combine", "name": "化合反应", "symbol": "多变一", "picture": "➕", "reason": "两种或两种以上物质生成一种物质的反应叫化合反应，如木炭在氧气中燃烧生成二氧化碳。"},
+        {"id": "rt-decomp", "name": "分解反应", "symbol": "一变多", "picture": "✂️", "reason": "一种物质生成两种或两种以上物质的反应叫分解反应，如加热高锰酸钾放出氧气。"},
+        {"id": "rt-oxid", "name": "氧化反应", "symbol": "物质与氧发生反应", "picture": "🔥", "reason": "物质与氧发生的反应叫氧化反应，硫、磷、铁丝在氧气中燃烧既是化合反应也是氧化反应。"}
+      ]
+    },
+    {
       "id": "tm-u02-k002",
       "knowledgePointId": "chemistry.g9.v1.u02.k002",
       "level": 1,
