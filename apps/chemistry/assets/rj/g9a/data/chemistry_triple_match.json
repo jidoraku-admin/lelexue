@@ -812,7 +812,7 @@
       "groups": [
         {"id": "alum-settling", "name": "加明矾沉降", "symbol": "吸附悬浮杂质", "picture": "🧂", "reason": "明矾溶于水形成胶状物，能吸附悬浮杂质使其沉降。"},
         {"id": "filter-tank", "name": "过滤池过滤", "symbol": "除不溶杂质", "picture": "🧻", "reason": "过滤能把沉降后水中不溶的固体杂质除去。"},
-        {"id": "disinfect", "name": "消毒杀菌", "symbol": "杀灭细菌病毒", "picture": "🧴", "reason": "最后通入氯气等消毒剂，杀死水中的细菌和病毒。"}
+        {"id": "disinfect", "name": "消毒杀菌", "symbol": "杀灭细菌病毒", "picture": "🧴", "reason": "最后投药消毒，杀死水中的细菌和病毒（教材图 4-9）。"}
       ]
     },
     {
