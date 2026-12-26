@@ -1306,6 +1306,18 @@
         {"id": "aq-no2", "name": "常见污染物", "symbol": "二氧化氮", "picture": "🏭", "reason": "二氧化氮是常见的大气污染物，氮气、氧气是空气的正常成分，不是污染物。"},
         {"id": "aq-record", "name": "记录数据", "symbol": "如实记录并多次测量", "picture": "📝", "reason": "科学记录要真实、可重复，不能只挑好看的数据，更不能凭感觉估计。"}
       ]
+    },
+    {
+      "id": "tm-u02-k011",
+      "knowledgePointId": "chemistry.g9.v1.u02.k011",
+      "level": 1,
+      "title": "三合一消除：化合反应与分解反应概念",
+      "explain": "化合反应是多变一，分解反应是一变多；先认特征，再看例子，最后写出表达式的形式。",
+      "groups": [
+        {"id": "rc-combine", "name": "化合反应", "symbol": "多变一（A+B→C）", "picture": "🔥", "reason": "两种或两种以上物质生成一种物质的反应叫化合反应，如硫在氧气中燃烧。"},
+        {"id": "rc-decomp", "name": "分解反应", "symbol": "一变多（A→B+C）", "picture": "⚡", "reason": "一种物质生成两种或两种以上物质的反应叫分解反应，如电解水。"},
+        {"id": "rc-water", "name": "水通电", "symbol": "水→氢气+氧气", "picture": "💧", "reason": "反应物只有水一种，生成氢气和氧气两种，属于分解反应。"}
+      ]
     }
   ]
 }
