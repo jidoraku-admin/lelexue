@@ -104,11 +104,40 @@ void main() {
     expect(find.text('go'), findsOneWidget);
   });
 
-  testWidgets('加载失败时直接回单元页进入学习', (tester) async {
+  testWidgets('有地址但加载失败：原页显示退回卡片，不空白（360 宽）', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     chemistryStoryFilmBackendOverride = () => _FakeBackend(failOpen: true);
     await tester.pumpWidget(_host((_) => const UnitStoryPage(film: _film)));
     await tester.tap(find.text('go'));
     await tester.pumpAndSettle();
+    expect(find.byKey(const Key('chem-story-fallback')), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byKey(const Key('chem-story-fallback-go')));
+    await tester.pumpAndSettle();
     expect(find.text('go'), findsOneWidget);
+  });
+
+  testWidgets('没配影片地址：原页显示退回卡片，不空白（360 宽）', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final old = StoryFilmConfig.baseUrl;
+    StoryFilmConfig.baseUrl = '';
+    addTearDown(() => StoryFilmConfig.baseUrl = old);
+    const rel = StoryFilm(
+      id: 'c1',
+      title: '氧气的故事',
+      url: 'c1.mp4',
+      duration: Duration(seconds: 60),
+    );
+    await tester.pumpWidget(_host((_) => const UnitStoryPage(film: rel)));
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('chem-story-fallback')), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 }

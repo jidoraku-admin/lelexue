@@ -11,7 +11,7 @@ import 'report_entry.dart';
 StoryFilmBackendFactory? chemistryStoryFilmBackendOverride;
 
 /// 单元故事片页（C-IN-28）：不自动播放、可跳过；看完或跳过回单元页（第一课就在下面）；
-/// 加载失败时直接回单元页进入学习。
+/// 没有地址或加载失败时留在原页显示退回卡片，点按钮回单元页进入学习。
 class UnitStoryPage extends StatefulWidget {
   const UnitStoryPage({super.key, required this.film});
   final StoryFilm film;
@@ -23,6 +23,7 @@ class UnitStoryPage extends StatefulWidget {
 class _UnitStoryPageState extends State<UnitStoryPage> {
   VideoPlayerStoryFilmBackend? _video;
   bool _left = false;
+  bool _failed = false;
 
   StoryFilmBackend _make() {
     final o = chemistryStoryFilmBackendOverride;
@@ -55,14 +56,44 @@ class _UnitStoryPageState extends State<UnitStoryPage> {
         child: Column(
           children: [
             if (_video != null) _video!.buildView(),
-            StoryFilmPlayer(
-              film: widget.film,
-              backendFactory: _make,
-              onFinishedGoLesson: _leave,
-              onSkip: _leave,
-              onFallback: () =>
-                  WidgetsBinding.instance.addPostFrameCallback((_) => _leave()),
-            ),
+            if (_failed)
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: LxCard(
+                  key: const Key('chem-story-fallback'),
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    children: [
+                      Text(
+                        '「${widget.film.title}」暂时看不了，直接去学吧。',
+                        style: const TextStyle(
+                          fontSize: 18,
+                          color: LxColors.text,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      LxButton.primary(
+                        key: const Key('chem-story-fallback-go'),
+                        label: '去学第一课',
+                        onPressed: _leave,
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            else
+              StoryFilmPlayer(
+                film: widget.film,
+                backendFactory: _make,
+                onFinishedGoLesson: _leave,
+                onSkip: _leave,
+                // 没地址、不可达、加载失败：留在原页显示退回卡片，不空白、不自动关页。
+                onFallback: () => WidgetsBinding.instance.addPostFrameCallback((
+                  _,
+                ) {
+                  if (mounted) setState(() => _failed = true);
+                }),
+              ),
           ],
         ),
       ),
