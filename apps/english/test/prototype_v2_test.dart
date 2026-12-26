@@ -1,5 +1,5 @@
 import 'package:lelexue_english/data/speech_player.dart';
-import 'package:material_ui/material_ui.dart' show Icons;
+import 'package:material_ui/material_ui.dart' show Icons, MaterialApp;
 
 import 'dart:convert';
 import 'dart:io';
@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show ValueKey;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/ui/story_player_page.dart';
+import 'package:lelexue_english/ui/match_game_page.dart';
 import 'package:lelexue_english/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -77,7 +78,13 @@ void main() {
     // 翻卡挑战：可以翻牌，翻开的牌显示文字，未翻的牌仍是问号。
     await tester.tap(find.text('小游戏'));
     await settle(tester);
-    await tester.tap(find.text('翻卡配对'));
+    // EN-T-513：翻卡配对真玩评分不合格，游戏大厅已下线；页面本身仍可直接打开。
+    expect(find.text('翻卡配对'), findsNothing);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: MatchGamePage(assetPath: 'assets/data/pep/unit1.json'),
+      ),
+    );
     await settle(tester);
     expect(find.byIcon(Icons.star_border), findsWidgets);
     final before = find.byIcon(Icons.star_border).evaluate().length;
