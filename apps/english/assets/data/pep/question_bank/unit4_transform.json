@@ -109,7 +109,12 @@
    "answer": {
     "kind": "text",
     "accepted": [
-     "Plants need air, water and sun."
+     "Plants need air, water and sun.",
+     "Plants need air, sun and water.",
+     "Plants need water, air and sun.",
+     "Plants need water, sun and air.",
+     "Plants need sun, air and water.",
+     "Plants need sun, water and air."
     ]
    },
    "explanation": {
