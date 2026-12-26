@@ -134,8 +134,15 @@ class _GameHubPageState extends State<GameHubPage> {
   }
 
   Future<bool> _hasShopGoods() async {
-    final c = await loadLearnContent(ShopPage.unitKeyFor(assetPath));
-    return (c?.vocab ?? const []).where((v) => hasDedicatedIcon(v.en)).length >=
+    final key = ShopPage.unitKeyFor(assetPath);
+    final c = await loadLearnContent(key);
+    final sellable = await _ShopSellable.of(key);
+    return (c?.vocab ?? const [])
+            .where(
+              (v) =>
+                  hasDedicatedIcon(v.en) && sellable.contains(v.en.toLowerCase()),
+            )
+            .length >=
         3;
   }
 
@@ -411,4 +418,9 @@ class _Game {
   final String desc;
   final IconData icon;
   final Widget page;
+}
+
+class _ShopSellable {
+  static Future<Set<String>> of(String unitKey) =>
+      sellableGoods(unitKey);
 }
