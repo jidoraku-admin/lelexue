@@ -10,15 +10,9 @@
 - 扫全部 pubspec.yaml 与 lib：出现 `google_fonts`、`fonts.googleapis.com`、`fonts.gstatic.com`、`www.gstatic.com`、`googleusercontent.com`（非注释行）即红。
 - 他科尚未修的旧写法登记在测试里的 `_pendingFix`（文件 → 允许数量）。修好后必须同时从清单删除（清单里已合规的文件会让测试失败），所以清单只减不增。
 
-### 当前清单（2026-12-26，1 处，待各科修）
+### 当前清单（2026-12-26）
 
-| 科目 | 文件（允许数量） |
-| --- | --- |
-| 英语 | apps/english/lib/ui/match_clear_page.dart（1） |
-
-以测试里的 `_pendingFix` 为唯一依据（英语 1 个文件 1 处；化学、数学已无遗留）。
-
-修法：`TextStyle(fontFamily: LxTheme.fontFamily, ...)`。WBS 原列的 block_scene.dart、particle_table.dart 已在 main 上修好，已不在清单。
+`_pendingFix` 已清空：全仓库无遗留。英语 match_clear_page.dart 用 `enTileStyle()`（内含 `fontFamily: LxTheme.fontFamily`），原为扫描误报，现已把 `enTileStyle(` 加入识别。
 
 ## 2. 打包产物检查
 
