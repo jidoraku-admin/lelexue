@@ -36,4 +36,12 @@ void main() {
     expect(find.textContaining('还有 2 处'), findsOneWidget);
     expect(find.text('回到课程'), findsOneWidget);
   });
+
+  testWidgets('做完但 0 星：标题是肯定语，不写「别灰心」（S-76-g）', (t) async {
+    await t.pumpWidget(_app(0, 6));
+    expect(find.text('调整之后做成了'), findsOneWidget);
+    expect(find.textContaining('别灰心'), findsNothing);
+    await t.pumpWidget(_app(3, 6));
+    expect(find.text('做成了，再练一练更好'), findsOneWidget);
+  });
 }
