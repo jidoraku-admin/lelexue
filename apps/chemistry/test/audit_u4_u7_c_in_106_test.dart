@@ -108,4 +108,16 @@ void main() {
     expect((x.prompt as String).contains('体积'), isFalse);
     expect(x.options[x.answerIndex], '氢气');
   });
+
+  test('T1b：自来水「消毒」不写加氯/氯气，也不写消毒是化学变化（教材 P86 只写投药消毒）', () {
+    for (final f in [
+      'chemistry_fragment_words.json',
+      'chemistry_triple_match.json',
+    ]) {
+      final t = File('assets/rj/g9a/data/$f').readAsStringSync();
+      expect(t.contains('氯气等消毒剂'), isFalse, reason: f);
+      expect(t.contains('消毒会杀死'), isFalse, reason: f);
+      expect(t.contains('消毒会杀死细菌，是化学变化'), isFalse, reason: f);
+    }
+  });
 }
