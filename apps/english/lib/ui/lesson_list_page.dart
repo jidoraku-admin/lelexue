@@ -62,6 +62,7 @@ class _Loaded {
     this.unavailable = const {},
     this.stepGames = const {},
     this.stepGamesByLesson = const {},
+    this.maxGames = 2,
   ]);
   final Set<String> unavailable;
 
@@ -70,6 +71,9 @@ class _Loaded {
 
   /// 某课单独指定的步骤玩法（stepGamesByLesson）。
   final Map<int, Map<String, String>> stepGamesByLesson;
+
+  /// 课页每课最多显示的动手游戏数（EN-T-513 减入口）。
+  final int maxGames;
   final Map<int, LessonScript> scripts;
   final Map<int, List<String>> play;
   final Map<String, String> banks;
@@ -101,6 +105,7 @@ class _LessonListPageState extends State<LessonListPage> {
     var play = const <int, List<String>>{};
     var stepGames = const <String, String>{};
     var byLesson = const <int, Map<String, String>>{};
+    var maxGames = 2;
     try {
       final src = await englishBundle.loadString(
         'assets/data/lesson_play.json',
@@ -108,6 +113,7 @@ class _LessonListPageState extends State<LessonListPage> {
       play = parseLessonPlay(src);
       stepGames = parseLessonStepGames(src);
       byLesson = parseLessonStepGamesByLesson(src);
+      maxGames = parseLessonMaxGames(src);
     } catch (_) {}
     final unavailable = await unavailableLessonGames(widget.assetPath, [
       for (final ids in play.values) ...ids,
@@ -124,6 +130,7 @@ class _LessonListPageState extends State<LessonListPage> {
       unavailable,
       stepGames,
       byLesson,
+      maxGames,
     );
   }
 
@@ -740,7 +747,7 @@ class _LessonListPageState extends State<LessonListPage> {
         // EN-T-505：本单元没有数据的游戏不显示（灰按钮像内部备注，点不动）。
         if (lessonPlayGames[id] != null && !d.unavailable.contains(id))
           MapEntry(id, lessonPlayGames[id]!),
-    ];
+    ].take(d.maxGames).toList(); // EN-T-513：每课只留前几个有数据的游戏
     if (games.isEmpty) return const [];
     return [
       Wrap(

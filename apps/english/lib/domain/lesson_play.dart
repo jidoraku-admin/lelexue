@@ -49,3 +49,25 @@ Map<int, Map<String, String>> parseLessonStepGamesByLesson(String source) {
     return const {};
   }
 }
+
+/// 课页每课最多显示几个动手游戏（EN-T-513 减入口）：lesson_play.json 的 maxGames；缺省 2。
+int parseLessonMaxGames(String source) {
+  try {
+    final root = jsonDecode(source) as Map<String, dynamic>;
+    final v = root['maxGames'];
+    return v is int && v >= 0 ? v : 2;
+  } catch (_) {
+    return 2;
+  }
+}
+
+/// 游戏大厅不再显示的小游戏标题（EN-T-513）：lesson_play.json 的 hubOffline；坏数据返回空集。
+Set<String> parseHubOffline(String source) {
+  try {
+    final root = jsonDecode(source) as Map<String, dynamic>;
+    final m = root['hubOffline'] as List? ?? const [];
+    return {for (final t in m) t as String};
+  } catch (_) {
+    return const {};
+  }
+}

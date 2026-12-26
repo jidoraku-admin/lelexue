@@ -10,6 +10,7 @@ import '../domain/choose_question.dart';
 import '../domain/dialogue_question.dart';
 import '../domain/identity_service_config.dart';
 import '../domain/learn_content.dart';
+import '../domain/lesson_play.dart';
 import '../domain/listen_choose_question.dart';
 import '../domain/read_along_consent_store.dart';
 import 'word_icon.dart';
@@ -56,6 +57,9 @@ class GameHubPage extends StatefulWidget {
 class _GameHubPageState extends State<GameHubPage> {
   /// 依赖单元题库的游戏：题库缺失或为空时不在列表出现（EN-T-236②）。
   Set<String>? _empty;
+
+  /// 真玩评分不合格、已下线的小游戏标题（lesson_play.json 的 hubOffline，EN-T-513）。
+  Set<String> _offline = const {};
 
   /// 按单元存数据的游戏：本单元没有数据时灰掉并写「敬请期待」（EN-T-392①）。
   Set<String> _comingSoon = {..._unitDataGames.keys};
@@ -174,10 +178,17 @@ class _GameHubPageState extends State<GameHubPage> {
       } catch (_) {}
       if (!has) soon.add(e.key);
     }
+    var offline = const <String>{};
+    try {
+      offline = parseHubOffline(
+        await englishBundle.loadString('assets/data/lesson_play.json'),
+      );
+    } catch (_) {}
     if (!mounted) return;
     setState(() {
       _empty = empty;
       _comingSoon = soon;
+      _offline = offline;
     });
   }
 
@@ -338,7 +349,10 @@ class _GameHubPageState extends State<GameHubPage> {
         padding: const EdgeInsets.all(16),
         children: [
           // EN-T-505：本单元没有数据的游戏不显示。
-          for (final g in games.where((g) => !_comingSoon.contains(g.title)))
+          for (final g in games.where(
+            (g) =>
+                !_comingSoon.contains(g.title) && !_offline.contains(g.title),
+          ))
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: LxCard(
