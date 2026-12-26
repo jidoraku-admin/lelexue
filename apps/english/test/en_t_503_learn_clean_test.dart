@@ -37,7 +37,7 @@ const _ok = <String>{
   'wave', 'read', 'start', 'learn', 'talk', 'again', 'careful', 'check',
   'chant', 'project', 'self', "let's", 'mike', 'friends', 'tree', 'trees',
   'eyes', 'fresh', 'grapes', 'oranges', 'things', 'animals', 'thanks',
-  'picture', 'book', 'white', 'qq', 'uu', 'vv', 'zz', //
+  'picture', 'book', 'white', 'qq', 'uu', 'vv', 'zz', 'make', //
 };
 
 void main() {
