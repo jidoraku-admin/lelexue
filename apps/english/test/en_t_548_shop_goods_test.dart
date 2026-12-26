@@ -12,14 +12,13 @@ void main() {
     expect(await sellableGoods('unit3'), containsAll(['cat', 'fish', 'dog']));
     expect(await sellableGoods('unit4'), containsAll(['apple', 'banana']));
     // 家人、身体部位、数字和动作不是商品。
-    for (final u in ['unit1', 'unit2', 'unit6']) {
+    for (final u in ['unit1', 'unit2', 'unit5', 'unit6']) {
       expect(await sellableGoods(u), isEmpty, reason: u);
     }
     // 不会把 small、big、tall、Miss、school、sun 之类卖出去。
     final all = {
       ...await sellableGoods('unit3'),
       ...await sellableGoods('unit4'),
-      ...await sellableGoods('unit5'),
     };
     for (final bad in [
       'small',
