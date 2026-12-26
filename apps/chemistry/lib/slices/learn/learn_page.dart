@@ -8,12 +8,27 @@ import 'package:shared/widgets/widgets.dart';
 import '../../content/chemistry_catalog.dart';
 import '../../learn/learn_data.dart';
 import '../../learn/learn_progress.dart';
+import '../../learn/learn_speaker.dart';
 import '../u1_safety/heat_tube_animation.dart';
 import '../u1_safety/u1_safety_page.dart';
 import '../unit_animation/unit_animation.dart';
 import '../chem_svg.dart';
 import '../unit_story_page.dart' show chemistryStoryFilmBackendOverride;
 import '../report_entry.dart';
+
+/// 学页每屏的视觉（C-IN-101）：动画、可操作演示或本课配图，不留纯文字屏。
+enum LearnVisual { animation, labdemo, illustration }
+
+LearnVisual learnVisualOf(LearnScreen s) {
+  if (s.type == LearnScreenType.phenomenon &&
+      chemistryCatalog.animationByKey(s.animKey) != null) {
+    return LearnVisual.animation;
+  }
+  if (s.type == LearnScreenType.labdemo && s.labId == 'u1_safety') {
+    return LearnVisual.labdemo;
+  }
+  return LearnVisual.illustration;
+}
 
 /// 学习关播放页（C-IN-12）：一屏一件事，可上一屏、可重看、可随时退出（位置自动保存）。
 /// 小检查不计分；答错只回看对应屏，不出失败画面。看完「本课题要点」后收入知识卡册。
@@ -26,7 +41,11 @@ class LearnPage extends StatefulWidget {
     this.startAt,
     this.onLearned,
     this.explain,
+    this.speaker,
   });
+
+  /// 朗读（C-IN-101）：缺省用设备朗读；测试可注入。
+  final LearnSpeaker? speaker;
 
   /// 本课讲解（C-IN-37）；缺省不显示。缺片时播放器显示文字讲解兜底。
   final ExplainLesson? explain;
@@ -49,6 +68,7 @@ class _LearnPageState extends State<LearnPage> {
   int _checksRight = 0;
   final Set<int> _checked = {};
   VideoPlayerStoryFilmBackend? _video;
+  late final LearnSpeaker _speaker = widget.speaker ?? createDeviceSpeaker();
 
   List<LearnScreen> get _screens => widget.lesson.screens;
   LearnScreen get _screen => _screens[_index];
@@ -81,11 +101,31 @@ class _LearnPageState extends State<LearnPage> {
     return _video = VideoPlayerStoryFilmBackend();
   }
 
+  @override
+  void dispose() {
+    _speaker.stop();
+    super.dispose();
+  }
+
+  /// 朗读喇叭：设备无朗读能力时隐藏（不假装在读）。
+  Widget _speak(String text, {Key? key}) => SpeakButton(
+    key: key,
+    onSpeak: _speaker.supported ? () async => _speaker.speak(text) : null,
+  );
+
   Widget _explainCard(ExplainLesson e) {
+    // 「演示」一段改成对演示的一句操作提示（C-IN-101）。
+    final script = e.demo == null
+        ? e.script
+        : ExplainScript(
+            what: e.script.what,
+            why: e.script.why,
+            demo: '点下面的演示，一步一步看变化。',
+          );
     final lesson = ExplainLesson(
       lessonId: e.lessonId,
       title: '讲明白：${widget.title}',
-      script: e.script,
+      script: script,
       clips: e.clips,
       demo: e.demo,
     );
@@ -96,12 +136,38 @@ class _LearnPageState extends State<LearnPage> {
         padding: const EdgeInsets.all(12),
         child: Column(
           children: [
+            Align(
+              alignment: Alignment.centerRight,
+              child: _speak(
+                '${script.what}。${script.why}。${script.demo}',
+                key: const Key('learn-explain-speak'),
+              ),
+            ),
             if (_video != null) _video!.buildView(),
             ExplainPlayer(lesson: lesson, backendFactory: _makeBackend),
+            ..._lessonDemoLink(),
           ],
         ),
       ),
     );
+  }
+
+  /// 「演示」换成本课已有的实验台小演示（C-IN-101）：本课有可操作演示屏就给入口。
+  List<Widget> _lessonDemoLink() {
+    final hasLab = _screens.any(
+      (x) => x.type == LearnScreenType.labdemo && x.labId == 'u1_safety',
+    );
+    if (!hasLab) return const [];
+    return [
+      const SizedBox(height: 8),
+      LxButton.secondary(
+        key: const Key('learn-explain-open-labdemo'),
+        label: '去实验台点一点',
+        onPressed: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => const U1SafetyPage())),
+      ),
+    ];
   }
 
   @override
@@ -120,42 +186,52 @@ class _LearnPageState extends State<LearnPage> {
       total: _screens.length,
       onClose: () => Navigator.of(context).maybePop(),
       // 版心由 LessonScaffold 提供（S-65-a）。
-      body: ListView(
+      body: Column(
         children: [
-          if (_index == 0 && explain != null) _explainCard(explain),
-          Text(
-            '第 ${_index + 1} / ${_screens.length} 屏',
-            key: const Key('learn-progress'),
-            style: const TextStyle(color: LxColors.textSecondary),
+          Expanded(
+            child: ListView(
+              children: [
+                if (_index == 0 && explain != null) _explainCard(explain),
+                Text(
+                  '第 ${_index + 1} / ${_screens.length} 屏',
+                  key: const Key('learn-progress'),
+                  style: const TextStyle(color: LxColors.textSecondary),
+                ),
+                const SizedBox(height: 12),
+                if (_index == 0 && widget.lesson.goal != null) ...[
+                  LxCard(
+                    key: const Key('learn-goal'),
+                    color: LxColors.correctBg,
+                    padding: const EdgeInsets.all(12),
+                    child: Text(
+                      widget.lesson.goal!,
+                      style: const TextStyle(color: LxColors.text),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                if (_screen.safety != null) ...[
+                  LxCard(
+                    key: const Key('learn-safety'),
+                    color: LxColors.explainBg,
+                    padding: const EdgeInsets.all(12),
+                    child: Text(
+                      '安全提示：${_screen.safety}',
+                      style: const TextStyle(color: LxColors.text),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                ..._body(),
+                const SizedBox(height: 16),
+              ],
+            ),
           ),
-          const SizedBox(height: 12),
-          if (_index == 0 && widget.lesson.goal != null) ...[
-            LxCard(
-              key: const Key('learn-goal'),
-              color: LxColors.correctBg,
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                widget.lesson.goal!,
-                style: const TextStyle(color: LxColors.text),
-              ),
-            ),
-            const SizedBox(height: 12),
-          ],
-          if (_screen.safety != null) ...[
-            LxCard(
-              key: const Key('learn-safety'),
-              color: LxColors.explainBg,
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                '安全提示：${_screen.safety}',
-                style: const TextStyle(color: LxColors.text),
-              ),
-            ),
-            const SizedBox(height: 12),
-          ],
-          ..._body(),
-          const SizedBox(height: 16),
-          _nav(),
+          // 导航固定在底部，不随讲解内容滚出屏幕（C-IN-100）。
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: _nav(),
+          ),
         ],
       ),
     );
@@ -176,11 +252,8 @@ class _LearnPageState extends State<LearnPage> {
           child: HeatTubeAnimation(key: ValueKey('lab-$_index')),
         ),
       // 没有动画的讲解屏补一张本课配图，下半屏不留空白（缺图回退学科主插画）。
-      if (spec == null &&
-          !(_index == 0 && widget.explain != null) &&
-          (s.type == LearnScreenType.phenomenon ||
-              s.type == LearnScreenType.card ||
-              s.type == LearnScreenType.keypoints))
+      if (learnVisualOf(s) == LearnVisual.illustration &&
+          !(_index == 0 && widget.explain != null))
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: ChemSvg(
@@ -191,10 +264,18 @@ class _LearnPageState extends State<LearnPage> {
         ),
       if (s.type != LearnScreenType.keypoints &&
           s.type != LearnScreenType.check)
-        Text(
-          s.text,
-          key: const Key('learn-text'),
-          style: const TextStyle(fontSize: 20, color: LxColors.text),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Text(
+                s.text,
+                key: const Key('learn-text'),
+                style: const TextStyle(fontSize: 20, color: LxColors.text),
+              ),
+            ),
+            _speak(s.text, key: const Key('learn-speak')),
+          ],
         ),
       if (s.type == LearnScreenType.labdemo && s.labId == 'u1_safety') ...[
         const SizedBox(height: 12),
@@ -208,13 +289,23 @@ class _LearnPageState extends State<LearnPage> {
       ],
       if (s.type == LearnScreenType.check) ..._check(s.check!),
       if (s.type == LearnScreenType.keypoints) ...[
-        const Text(
-          '本课题要点',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: LxColors.text,
-          ),
+        Row(
+          children: [
+            const Expanded(
+              child: Text(
+                '本课题要点',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: LxColors.text,
+                ),
+              ),
+            ),
+            _speak(
+              '本课题要点。${s.keyPoints.join('。')}',
+              key: const Key('learn-speak'),
+            ),
+          ],
         ),
         const SizedBox(height: 8),
         for (var i = 0; i < s.keyPoints.length; i++)
@@ -238,7 +329,18 @@ class _LearnPageState extends State<LearnPage> {
 
   List<Widget> _check(LearnCheck c) {
     return [
-      Text(c.stem, style: const TextStyle(fontSize: 20, color: LxColors.text)),
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Text(
+              c.stem,
+              style: const TextStyle(fontSize: 20, color: LxColors.text),
+            ),
+          ),
+          _speak(c.stem, key: const Key('learn-speak')),
+        ],
+      ),
       const SizedBox(height: 12),
       for (var i = 0; i < c.options.length; i++)
         Padding(

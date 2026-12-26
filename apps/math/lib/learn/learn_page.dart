@@ -18,6 +18,8 @@ import '../feedback/math_feedback.dart';
 import '../layout/math_layout.dart';
 import 'learn_data.dart';
 import 'learn_speaker.dart';
+import 'demo_frames.dart';
+import 'demo_frames_data.dart';
 import 'learn_visual.dart';
 import 'angle_demo.dart';
 import 'fraction_demo.dart';
@@ -90,6 +92,7 @@ class _LearnPageState extends State<LearnPage> {
     [0, 0, 1],
   ];
 
+  int _framesStep = 0;
   ExplainLesson? _explain;
   final LearnSpeaker _speaker = createDeviceSpeaker();
   bool _speakerHint = false;
@@ -145,6 +148,7 @@ class _LearnPageState extends State<LearnPage> {
     _picked = null;
     _demoDone = false;
     _stepsShown = 0;
+    _framesStep = 0;
     _speakerHint = false;
     _speaker.stop();
   });
@@ -320,7 +324,19 @@ class _LearnPageState extends State<LearnPage> {
           style: const TextStyle(fontSize: 18),
         ),
         const SizedBox(height: 8),
-        if (_s.demoKind == 'blocks') ...[
+        if (demoFramesFor(widget.lesson.lessonId) case final frames?) ...[
+          DemoFramesDemo(frames: frames, step: _framesStep),
+          const SizedBox(height: 8),
+          LxButton.secondary(
+            key: const Key('learn-demo-act'),
+            label: '动一动',
+            expand: false,
+            onPressed: () => setState(() {
+              _framesStep++;
+              _demoDone = true;
+            }),
+          ),
+        ] else if (_s.demoKind == 'blocks') ...[
           Center(child: BlockScene(heights: _heights, side: 36)),
           const SizedBox(height: 8),
           const Text('点下面的格子，给那一格加一块（满 3 块后清空）。'),

@@ -27,7 +27,7 @@ void _expectSettlement(Finder result) {
   expect(result, findsOneWidget);
   expect(find.byType(Mascot), findsOneWidget);
   expect(find.byIcon(Icons.star_rounded), findsWidgets);
-  expect(find.text('下一步'), findsOneWidget);
+  expect(find.text('再来一组'), findsOneWidget);
   expect(find.text('回到课'), findsOneWidget);
   expect(find.text('这一局学到了什么'), findsOneWidget);
 }

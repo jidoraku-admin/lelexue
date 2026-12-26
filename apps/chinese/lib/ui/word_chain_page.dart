@@ -53,7 +53,7 @@ class _WordChainPageState extends State<WordChainPage> {
 
   int _roundIndex = 0;
 
-  /// 本组出题队列；答错讲解点「继续」后，该题移到队尾再出一次（CH-RV-92 A2，每题只移一次）。
+  /// 本组出题队列；答错讲解点「我知道了」后，该题移到队尾再出一次（CH-RV-92 A2，每题只移一次）。
   late final List<WordChainRound> _queue = List.of(widget.rounds);
   final Set<String> _requeued = {};
   late WordChainSession _session = _open();
@@ -85,7 +85,7 @@ class _WordChainPageState extends State<WordChainPage> {
   void _tap(int index) {
     setState(() {
       final ok = _session.play(index);
-      _feedback = ok ? '接上了！' : '这个词不含接龙字，先看讲解，点「继续」稍后再来一次';
+      _feedback = ok ? '接上了！' : '这个词不含接龙字，先看讲解，点「我知道了」稍后再来一次';
       _wrongNow = !ok;
       if (!ok) _missedRounds.add(_queue[_roundIndex].id);
     });
@@ -102,7 +102,7 @@ class _WordChainPageState extends State<WordChainPage> {
     }
   }
 
-  /// 答错讲解点「继续」：该题移到队尾再出（已在队尾或已移过则原题重开）。
+  /// 答错讲解点「我知道了」：该题移到队尾再出（已在队尾或已移过则原题重开）。
   void _continueAfterWrong() {
     final round = _queue[_roundIndex];
     if (!_last && _requeued.add(round.id)) {

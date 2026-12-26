@@ -87,7 +87,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
               cur.sentence.contains('（') ||
               cur.sentence.contains('___') ||
               cur.sentence.contains('＿');
-          final tail = '先看讲解，点「继续」稍后再来一次';
+          final tail = '先看讲解，点「我知道了」稍后再来一次';
           _feedback = picked == null
               ? (isBlank
                     ? '再把整句读一读，看哪个词放进去最合适。$tail'
@@ -99,7 +99,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
     });
   }
 
-  /// 答错讲解点「继续」：该题放到本组队尾再出一次（CH-RV-92 A2）。
+  /// 答错讲解点「我知道了」：该题放到本组队尾再出一次（CH-RV-92 A2）。
   void _continue() {
     setState(() {
       _session.continueAfterWrong();
@@ -162,7 +162,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
       step: _session.solvedCount,
       total: _session.total,
       onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
-      feedback: sheet,
+      feedback: _session.isComplete ? null : sheet,
       body: ListView(
         children: [
           Text(

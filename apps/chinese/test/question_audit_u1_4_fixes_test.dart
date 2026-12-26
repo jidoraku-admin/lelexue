@@ -151,4 +151,20 @@ void main() {
     final it = u1.firstWhere((e) => e['id'] == 'spot-u1-1');
     expect((it['errors'] as List).first['options'], ['晴', '情', '请']);
   });
+
+  test('第五批：第 12 课识字表「吞」有字卡，读 tūn', () {
+    final l12 = (_json('chinese-learn-unit4.json')['lessons'] as List)
+        .firstWhere((l) => l['lesson'] == 12);
+    final c = (l12['charCards'] as Map<String, dynamic>)['吞'];
+    expect(c, isNotNull);
+    expect(c['pinyin'], 'tūn');
+    expect(c['words'], contains('吞咽'));
+  });
+
+  test('B4：U1 tr17 换为第 1 课词语表词（山坡），不再用第 6 课的炎热', () {
+    final q = _byId(_json('chinese-unit1.json'), 'tr17');
+    expect(q['sentence'], contains('山顶'));
+    expect(_answer(q), '山坡');
+    expect(q['options'], isNot(contains('炎热')));
+  });
 }
