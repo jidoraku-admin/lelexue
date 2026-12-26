@@ -27,7 +27,7 @@ void main() {
 
   test('已定稿条目换成可播放片；待片原样返回；只改数据不改代码', () {
     final l = explain.lessons.first;
-    expect(applyFilmEntry(l, docs[l.lessonId]).playableClip, isNull);
+    expect(applyFilmEntry(l, const {'status': '待片'}).playableClip, isNull);
     final done = {
       'workId': 'w',
       'status': '已定稿',
@@ -41,6 +41,17 @@ void main() {
     expect(p.reviewedBy, '自查定稿，未经真人签字');
     expect(p.reviewedBy, mathSelfCheckMark);
     expect(applyFilmEntry(l, null), same(l));
+  });
+
+  test('清单里的起止秒数带给片段；没填就从头放（决定 0095）', () {
+    final l = explain.lessons.first;
+    final e = docs[l.lessonId]!;
+    final p = applyFilmEntry(l, e).playableClip!;
+    expect(p.start, ExplainClip.secToDuration(e['startSec']));
+    expect(p.end, ExplainClip.secToDuration(e['endSec']));
+    expect(p.hasRange, e['endSec'] != null);
+    final whole = applyFilmEntry(l, {...e}..remove('startSec')..remove('endSec')).playableClip!;
+    expect(whole.hasRange, isFalse);
   });
 
   // 随机三课（固定种子）：点开学页能看到讲解入口，待片课出兜底文字。

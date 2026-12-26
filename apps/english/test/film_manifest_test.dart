@@ -180,15 +180,22 @@ void main() {
     expect(applyFilmManifest(base, null).lessonId, base.lessonId);
   });
 
-  // 待片课：讲解页出文字兜底，不出播放入口。
+  // 待片课：讲解页出文字兜底，不出播放入口。12-26 起 18 课都已定稿，这里用清单写成待片的条目验证兜底。
   for (final key in [('Unit 1', 2), ('Unit 3', 1), ('Unit 6', 3)]) {
-    testWidgets('${key.$1} 第 ${key.$2} 课待片显示文字兜底', (t) async {
+    testWidgets('${key.$1} 第 ${key.$2} 课清单写待片时显示文字兜底', (t) async {
       final id = explainLessonId(key.$1, key.$2)!;
-      final entry = lessons.firstWhere((e) => e['lessonId'] == id);
-      expect((entry['explain'] as Map)['status'], '待片');
-      final lesson = (await t.runAsync(
+      final loaded = (await t.runAsync(
         () => loadExplainLesson(key.$1, key.$2),
       ))!;
+      final lesson = applyFilmManifest(loaded, {
+        'lessons': [
+          {
+            'lessonId': id,
+            'explain': {'status': '待片', 'fileName': null},
+          },
+        ],
+      });
+      expect(lesson.playableClip, isNull);
       t.view.physicalSize = const Size(390, 844);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
