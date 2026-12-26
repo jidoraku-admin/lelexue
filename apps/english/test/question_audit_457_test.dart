@@ -65,7 +65,7 @@ void main() {
     expect(all('${b}unit2_choose.json'), contains('同学旁边站着一个男孩'));
     expect(
       all('${b}unit2_complete_dialogue.json'),
-      contains("No, it's my sister."),
+      contains("B: No, it's my ____."),
     );
     final ruin = all('assets/data/pep/ruin_puzzle.json');
     expect(ruin, contains('我也很高兴认识你'));

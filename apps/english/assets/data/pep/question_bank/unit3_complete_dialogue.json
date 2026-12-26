@@ -288,11 +288,11 @@
    "level": 2,
    "difficulty": 1,
    "stem": {
-    "text": "A: What's this?\nB: It's a ____."
+    "text": "A: What's that?\nB: It's a ____."
    },
    "options": [
     {
-     "text": "tiger"
+     "text": "panda"
     },
     {
      "text": "Hi"
@@ -306,7 +306,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "回答 It's a + 动物名。"
+    "text": "远处的东西用 What's that? 问，答 It's a panda."
    },
    "source": {
     "origin": "original",
