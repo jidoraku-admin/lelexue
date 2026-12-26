@@ -12,6 +12,16 @@ ParticleTask _task(String id) => parseParticleTasks(
   File('assets/rj/g9a/data/chemistry_particle_tasks.json').readAsStringSync(),
 ).firstWhere((t) => t.id == id);
 
+
+/// 搭化学式的个数规则（已改走拖拽搭建，数据里不再有）：仅作粒子台判定与页面的测试夹具。
+const _co2Raw =
+    '{"tasks":[{"id":"particle-u04-formula","knowledgePointId":"chemistry.g9.v1.u04.k007","title":"积木搭化学式：搭出一个二氧化碳分子","explain":"一个二氧化碳分子由 1 个碳原子和 2 个氧原子构成。",'
+    '"particles":[{"id":"c","label":"碳原子 C","atoms":{"C":1}},{"id":"o","label":"氧原子 O","atoms":{"O":1}}],'
+    '"rules":[{"type":"count_equals","hint":"碳原子的个数再想想。","args":{"particle":"c","count":1}},'
+    '{"type":"count_equals","hint":"氧原子的个数再想想。","args":{"particle":"o","count":2}}]}]}';
+
+ParticleTask _co2() => parseParticleTasks(_co2Raw).single;
+
 Widget _app(ParticleTask t, {ChemistryScoring? s}) => MaterialApp(
   home: ParticleBenchPage(
     scoring: s ?? ChemistryScoring(userId: UserId('u')),
@@ -97,7 +107,7 @@ void main() {
   });
 
   testWidgets('减到 0 为止，不出现负数', (t) async {
-    await t.pumpWidget(_app(_task('particle-u04-formula')));
+    await t.pumpWidget(_app(_co2()));
     await t.tap(find.byKey(const Key('particle-minus-c')));
     await t.pump();
     expect(find.text('0'), findsWidgets);
@@ -105,7 +115,7 @@ void main() {
   });
 
   testWidgets('只换数据：另一任务同一页面跑通', (t) async {
-    await t.pumpWidget(_app(_task('particle-u04-formula')));
+    await t.pumpWidget(_app(_co2()));
     await _plus(t, 'c', 1);
     await _plus(t, 'o', 2);
     await _check(t);
@@ -114,7 +124,7 @@ void main() {
   });
 
   testWidgets('不累：无倒计时、无排名', (t) async {
-    await t.pumpWidget(_app(_task('particle-u04-formula')));
+    await t.pumpWidget(_app(_co2()));
     expect(find.byType(LinearProgressIndicator), findsNothing);
     for (final w in ['倒计时', '排名', '快点', '剩余时间']) {
       expect(find.textContaining(w), findsNothing);

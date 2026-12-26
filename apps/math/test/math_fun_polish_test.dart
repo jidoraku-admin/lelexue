@@ -11,6 +11,8 @@ import 'package:lelexue_math/build/place_value_judge.dart';
 import 'package:lelexue_math/build/place_value_page.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/find_angle_tool.dart';
+
 Future<void> _place(WidgetTester t, int piece, int row) async {
   await t.tap(find.byKey(Key('lc-piece-$piece')));
   await t.tap(find.byKey(Key('lc-row-$row')));
@@ -52,7 +54,7 @@ void main() {
         home: Scaffold(body: Center(child: MovableAngleTool())),
       ),
     );
-    expect(find.text('比直角小（锐角）'), findsOneWidget);
+    expect(find.text('拖一拖橙色的边试试'), findsOneWidget);
     final pad = t.getTopLeft(find.byKey(const Key('find-angle-tool-pad')));
     // 顶点 (40, 98)；拖到正上方 → 90°。
     await t.dragFrom(pad + const Offset(130, 98), const Offset(-90, -60));
@@ -81,6 +83,7 @@ void main() {
       ),
     );
     await t.tap(find.byKey(const Key('find-angle-corner-a')));
+    await doFindAngleTool(t);
     await t.tap(find.byKey(const Key('find-angle-check')));
     await t.pump();
     expect(find.textContaining('收获：找到了 书本的一角'), findsOneWidget);

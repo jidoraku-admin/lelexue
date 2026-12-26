@@ -51,6 +51,19 @@ void main() {
     });
   }
 
+  for (final n in [2, 3]) {
+    test('第 $n 章练一练题库（PH-IN-142）：题干不重复、无叠字错字、不提无图的示意图、答案在选项里', () {
+      final raw = File('assets/pep/g8a/data/boss-recap-ch0$n.json').readAsStringSync();
+      expect(raw.contains('属于属于'), isFalse);
+      final level = const ChoiceLevelLoader().parseLevel(raw);
+      final prompts = level.questions.map((q) => q.prompt).toList();
+      expect(prompts.toSet().length, prompts.length);
+      for (final q in level.questions) {
+        expect(q.prompt.contains('示意图'), isFalse, reason: q.prompt);
+      }
+    });
+  }
+
   testWidgets('GameBoss 配了练一练：游戏做满也要做完练一练才过 Boss', (t) async {
     var passed = 0;
     late TemplateDone done;

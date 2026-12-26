@@ -12,6 +12,7 @@
 | 数据库静态加密 | **无法从仓库核实**。是 RDS 控制台设置（磁盘加密、TDE），须真人在控制台确认并截图留档 | `docs/architecture/production-aliyun-mainland.md` 未写明 |
 | 备份加密 | **已补文件级加密**。`backup_db.sh` 真跑默认用 openssl AES-256-CBC+PBKDF2 加密（口令走环境变量，未设则报错），再上传；桶服务端加密是否开启仍须真人确认 | `scripts/ops/backup_db.sh`；`db-backup-restore.md` |
 | 库里只有清单第 1 节的数据 | **代码侧通过并加了防回归**。迁移里没有真实姓名、证件、手机号、地址、学校、人脸、位置、明文口令或明文令牌列；线上库实际列仍须真人抽查 | `NoSensitiveColumnsTest` |
+| 第三方统计依赖 | **代码侧通过并加了防回归**。6 个应用与 packages/shared 的 pubspec.lock（含传递依赖）里没有统计、广告、崩溃上报、归因、定位、支付类包；新增须先过法务复核 | `packages/shared/test/no_tracking_deps_test.dart`（2026-12-26 核） |
 
 ## 待真人在阿里云控制台核实（不属代码，不进上线开关）
 

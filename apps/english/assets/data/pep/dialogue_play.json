@@ -834,7 +834,8 @@
                   "result": "老师在黑板上画上了蓝色。",
                   "anim": "smile"
                 }
-              ]
+              ],
+              "hintColor": "blue"
             },
             {
               "speaker": "Teacher",

@@ -3,6 +3,8 @@
 // 无倒计时、无排名、答错不扣分；界面不显示度数，反馈只说「漏了还是多了」，不说是哪一个。
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart' show EagerGestureRecognizer;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -118,6 +120,7 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
   bool _recorded = false;
   bool _solved = false;
   bool _checked = false;
+  bool _toolDone = false; // 本题活动角任务已完成
   String? _feedback;
   final Set<String> _selected = {};
 
@@ -137,6 +140,15 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
 
   void _check() {
     final item = _item;
+    if (!_toolDone) {
+      // 先动手：拼出题目要求的角，再点「找好了」。
+      setState(() {
+        _checked = false;
+        _feedback =
+            '先拖一拖活动角，拼出一个${_goalText(_toolGoals[_index % _toolGoals.length])}的角，再点「找好了」。';
+      });
+      return;
+    }
     final r = judgeFindAngle(item, _selected);
     if (!_recorded) {
       _recorded = true;
@@ -157,6 +169,7 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
       _recorded = false;
       _solved = false;
       _checked = false;
+      _toolDone = false;
       _feedback = null;
       _selected.clear();
     });
@@ -177,7 +190,8 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
     }
     final item = _item;
     return MathPinnedActions(
-      content: Column(
+      key: ValueKey('find-angle-q$_index'), // 换题时滚动回顶部
+      header: Column(
         children: [
           Text(
             '第 ${_index + 1} / $_count 题',
@@ -189,16 +203,20 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
             key: const Key('find-angle-prompt'),
             style: const TextStyle(fontSize: 20),
           ),
-          const SizedBox(height: 12),
-          MovableAngleTool(
-            key: ValueKey('tool-$_index'),
-            goal: _toolGoals[_index % _toolGoals.length],
-          ),
-          const SizedBox(height: 12),
+        ],
+      ),
+      content: Column(
+        children: [
           Wrap(
             spacing: 12,
             runSpacing: 12,
             children: [for (final c in item.corners) _corner(c)],
+          ),
+          const SizedBox(height: 12),
+          MovableAngleTool(
+            key: ValueKey('tool-$_index'),
+            goal: _toolGoals[_index % _toolGoals.length],
+            onGoalReached: () => _toolDone = true,
           ),
           if (_solved) ...[
             const SizedBox(height: 8),
@@ -348,7 +366,10 @@ String _goalText(AngleTarget g) => switch (g) {
 };
 
 class MovableAngleTool extends StatefulWidget {
-  const MovableAngleTool({super.key, this.goal});
+  const MovableAngleTool({super.key, this.goal, this.onGoalReached});
+
+  /// 拼出任务要求的角时回调（只回调一次）。
+  final VoidCallback? onGoalReached;
 
   /// 动手任务：拖出一个符合要求的角；null 表示自由拖。
   final AngleTarget? goal;
@@ -371,15 +392,22 @@ class _MovableAngleToolState extends State<MovableAngleTool> {
     if ((a - 90).abs() < 3) a = 90;
     setState(() {
       _deg = a;
-      if (widget.goal != null && _kind == widget.goal) _reached = true;
+      _touched = true;
+      if (widget.goal != null && _kind == widget.goal && !_reached) {
+        _reached = true;
+        widget.onGoalReached?.call();
+      }
     });
   }
 
   bool _reached = false;
+  bool _touched = false; // 拖过之后才说比直角大还是小
 
   AngleTarget get _kind => classifyAngle(_deg, 0);
 
-  String get _label =>
+  String get _label => !_touched ? '拖一拖橙色的边试试' : _kindLabel;
+
+  String get _kindLabel =>
       _deg == 90 ? '正好是直角' : (_deg < 90 ? '比直角小（锐角）' : '比直角大（钝角）');
 
   @override
@@ -396,14 +424,24 @@ class _MovableAngleToolState extends State<MovableAngleTool> {
             key: const Key('find-angle-tool-goal'),
             style: const TextStyle(fontWeight: FontWeight.w800),
           ),
-        GestureDetector(
+        // 放在可滚动页面里：用「立即认领」手势，拖活动角时页面不跟着滚。
+        RawGestureDetector(
           key: const Key('find-angle-tool-pad'),
-          onPanStart: (d) => _drag(d.localPosition),
-          onPanUpdate: (d) => _drag(d.localPosition),
-          child: SizedBox(
-            width: _w,
-            height: _h,
-            child: CustomPaint(painter: _ToolPainter(_deg, _v)),
+          gestures: {
+            EagerGestureRecognizer:
+                GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(
+                  EagerGestureRecognizer.new,
+                  (_) {},
+                ),
+          },
+          child: Listener(
+            onPointerDown: (e) => _drag(e.localPosition),
+            onPointerMove: (e) => _drag(e.localPosition),
+            child: SizedBox(
+              width: _w,
+              height: _h,
+              child: CustomPaint(painter: _ToolPainter(_deg, _v)),
+            ),
           ),
         ),
         Text(_label, key: const Key('find-angle-tool-label')),

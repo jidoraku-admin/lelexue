@@ -33,23 +33,16 @@ void main() {
     final icon = find.byKey(const ValueKey('word-drag-icon'));
     final sizeBefore = tester.getSize(icon);
     final topBefore = tester.getTopLeft(icon);
-    // 点选入格：按影子字母依次点托盘里对应的字母，拼完整个词。
+    // 点选入格：按字母顺序依次点托盘里对应的块，拼完整个词。
     final shadows = find.byWidgetPredicate(
       (w) =>
           w.key is ValueKey<String> &&
-          (w.key! as ValueKey<String>).value.startsWith('shadow-s'),
+          (w.key! as ValueKey<String>).value.startsWith('slot-box-'),
     );
     final n = shadows.evaluate().length;
     for (var k = 0; k < n; k++) {
-      final letter = tester.widget<Text>(find.byKey(ValueKey('shadow-s$k'))).data!;
-      await tester.tap(
-        find
-            .descendant(
-              of: find.byKey(const ValueKey('en-drag-tray')),
-              matching: find.text(letter),
-            )
-            .first,
-      );
+      // 第 k 块就是第 k 个字母（托盘里已打散，按块编号取）。
+      await tester.tap(find.byKey(ValueKey('part-p$k')));
       await tester.pump(const Duration(milliseconds: 50));
     }
     await tester.pump(const Duration(milliseconds: 600));
