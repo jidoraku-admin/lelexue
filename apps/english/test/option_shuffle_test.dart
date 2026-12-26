@@ -53,6 +53,30 @@ void main() {
       expect(c / total, lessThanOrEqualTo(0.5));
     }
   });
+  test('题库整体各位置答案占比 25%～40%（EN-T-459，实测 32/32/36）', () {
+    final dir = Directory('assets/data/pep/question_bank');
+    final counts = <int, int>{};
+    var total = 0;
+    for (final f in dir.listSync().whereType<File>()) {
+      final name = f.path.split('/').last;
+      final src = f.readAsStringSync();
+      Iterable<int> idx = const <int>[];
+      if (name.endsWith('_choose.json')) {
+        idx = parseChooseBank(src).map((q) => q.answerIndex);
+      } else if (name.endsWith('_listen_choose.json')) {
+        idx = parseListenChooseBank(src).map((q) => q.answerIndex);
+      }
+      for (final a in idx) {
+        counts[a] = (counts[a] ?? 0) + 1;
+        total++;
+      }
+    }
+    expect(counts.length, greaterThanOrEqualTo(3));
+    for (final e in counts.entries) {
+      final r = e.value / total;
+      expect(r, inInclusiveRange(0.25, 0.40), reason: '位置 ${e.key} 占比 $r');
+    }
+  });
   test('dialogue_play 各步正确回应位置占比不超 50%（EN-T-366）', () {
     final data = jsonDecode(
       File('assets/data/pep/dialogue_play.json').readAsStringSync(),

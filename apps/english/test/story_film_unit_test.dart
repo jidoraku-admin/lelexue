@@ -57,7 +57,7 @@ const _film = StoryFilm(
 );
 
 void main() {
-  const path = 'assets/data/pep/unit1.json';
+  const path = 'assets/data/pep/unit3.json';
 
   test('单元数据带 storyFilm 就解析，没有或字段不对为 null', () {
     final json = jsonDecode(File(path).readAsStringSync()) as Map;
