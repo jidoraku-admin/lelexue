@@ -255,6 +255,7 @@ class _MatchPageState extends State<MatchPage> {
             child: _session.isComplete
                 ? SettlementPanel(
                     key: const ValueKey('session-result'),
+                    completed: true,
                     firstTryCorrect: left.length - _missed.length,
                     total: left.length,
                     learned: [
