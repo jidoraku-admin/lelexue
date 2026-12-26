@@ -19,6 +19,7 @@
 | identity_playtime_config | identity | V9 | 全站每日时长上限与提醒提前量 | 防沉迷配置 | 否 | 无（全站配置，不是个人数据） |
 | identity_entitlement | identity | V1 | 席位与权益 | 权益判定 | 是 | LELEXUE_RETENTION_IDENTITY_ENTITLEMENT_DAYS |
 | identity_feedback | identity | V10 | 纠错与评价反馈、提交人身份、账号（限频去重） | 内容纠错 | 是 | LELEXUE_RETENTION_IDENTITY_FEEDBACK_DAYS（现有：不采用的 90 天后清理） |
+| identity_account_deletion_audit | identity | V12 | 删除时间、操作者、目标用户编号（S-74-b，不记内容） | 删除留痕 | 是 | LELEXUE_RETENTION_IDENTITY_ACCOUNT_DELETION_AUDIT_DAYS（删除后是否保留【待律师定】） |
 | mastery_attempt | data-platform | V1,V2 | 用户编号、科目、知识点、是否答对、题型、时间 | 掌握度计算 | 是 | LELEXUE_RETENTION_MASTERY_ATTEMPT_DAYS |
 | mastery_published | data-platform | V2 | 掌握度事件（达到几星） | 发布给消费方 | 是 | LELEXUE_RETENTION_MASTERY_PUBLISHED_DAYS |
 | outbox_event | data-platform | V1,V2,V4 | 待投递事件 | 可靠投递 | 是 | 现有 RetentionPolicy（消息保留期由后台配置） |
@@ -59,5 +60,5 @@
 ## 3. 缺省与待办
 
 - 保留期配置项本次只登记名称，identity 侧的登录审计、已处理反馈（rejected/duplicate/done）、过期会话已由 S-74-e 的 `RetentionService` 读取并每日清理（cron 可用 `LELEXUE_RETENTION_CRON` 覆盖）；未配置或非正整数的项不清理并告警。其余 identity 表尚未接线。
-- 账号数据删除与导出（S-74-b、S-74-c）以本清单为范围。
+- 账号数据删除（S-74-b，`DELETE /api/identity/students/{id}/data`，运营令牌或母账号会话加口令二次确认）与导出（S-74-c）以本清单为范围；删除一次事务内清理 identity 侧该学生的账号、会话、登录审计、监护人同意、出生年份变更、反馈，只留删除审计。同意证明是否保留【待律师定】。学科本地存储「下次登录清除并提示」属客户端，尚未接线。
 - 本地键以各科代码为准（本次逐文件核对，未做自动扫描）；新增键须同步登记第 2 节，CI 只校验第 1 节的表。
