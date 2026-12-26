@@ -20,7 +20,10 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: SortPage(
-            scoring: ChemistryScoring(userId: UserId('u')),
+            scoring: ChemistryScoring(
+              userId: UserId('u'),
+              reviewInterval: const Duration(days: 1),
+            ),
             question: q,
           ),
         ),

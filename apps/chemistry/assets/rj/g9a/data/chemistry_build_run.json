@@ -209,19 +209,18 @@
           "slotId": "sl1",
           "wrongPartId": "p2",
           "sceneKey": "still",
-          "message": "氧原子 O 构成的是氧分子 O₂；氢分子要用氢原子 H 来搭。"
-        },
-        {
-          "slotId": "sl2",
-          "wrongPartId": "p4",
-          "sceneKey": "still",
           "message": "1 个氢原子只是一个原子，还不是氢分子；氢分子里有 2 个氢原子。"
         },
         {
-          "slotId": "sl2",
-          "wrongPartId": "p5",
+          "slotId": "sl1",
+          "wrongPartId": "p3",
           "sceneKey": "still",
-          "message": "3 个多了：氢分子由 2 个氢原子构成，写作 H₂。"
+          "message": "氧原子构成的是氧分子 O₂；氢分子要用氢原子来搭。"
+        },
+        {
+          "slotId": "sl1",
+          "sceneKey": "still",
+          "message": "这一处还空着：氢分子由几个什么原子构成？"
         }
       ]
     },
@@ -236,19 +235,18 @@
           "slotId": "sl1",
           "wrongPartId": "p2",
           "sceneKey": "still",
-          "message": "氢原子 H 构成的是氢分子 H₂；氧分子要用氧原子 O 来搭。"
-        },
-        {
-          "slotId": "sl2",
-          "wrongPartId": "p4",
-          "sceneKey": "still",
           "message": "1 个氧原子只是一个原子，还不是氧分子；氧分子里有 2 个氧原子。"
         },
         {
-          "slotId": "sl2",
-          "wrongPartId": "p5",
+          "slotId": "sl1",
+          "wrongPartId": "p3",
           "sceneKey": "still",
-          "message": "3 个多了：氧分子由 2 个氧原子构成，写作 O₂。"
+          "message": "氢原子构成的是氢分子 H₂；氧分子要用氧原子来搭。"
+        },
+        {
+          "slotId": "sl1",
+          "sceneKey": "still",
+          "message": "这一处还空着：氧分子由几个什么原子构成？"
         }
       ]
     },
@@ -282,6 +280,16 @@
           "wrongPartId": "p6",
           "sceneKey": "still",
           "message": "3 个氧原子共 −6，要 6 个氢原子才能抵消，氧多了。"
+        },
+        {
+          "slotId": "sl1",
+          "sceneKey": "still",
+          "message": "这一处还空着：氢原子要放几个？"
+        },
+        {
+          "slotId": "sl2",
+          "sceneKey": "still",
+          "message": "这一处还空着：氧原子要放几个？"
         }
       ]
     },
@@ -315,6 +323,16 @@
           "wrongPartId": "p6",
           "sceneKey": "still",
           "message": "3 个氧原子共 −6，比碳的 +4 多，氧多了；「二氧化碳」是 2 个氧原子。"
+        },
+        {
+          "slotId": "sl1",
+          "sceneKey": "still",
+          "message": "这一处还空着：碳原子要放几个？"
+        },
+        {
+          "slotId": "sl2",
+          "sceneKey": "still",
+          "message": "这一处还空着：氧原子要放几个？"
         }
       ]
     },
@@ -348,6 +366,16 @@
           "wrongPartId": "p6",
           "sceneKey": "still",
           "message": "3 个氧原子多了；过氧化氢分子里氧原子有 2 个。"
+        },
+        {
+          "slotId": "sl1",
+          "sceneKey": "still",
+          "message": "这一处还空着：氢原子要放几个？"
+        },
+        {
+          "slotId": "sl2",
+          "sceneKey": "still",
+          "message": "这一处还空着：氧原子要放几个？"
         }
       ]
     },
@@ -362,7 +390,7 @@
           "slotId": "sl1",
           "wrongPartId": "p2",
           "sceneKey": "still",
-          "message": "名称里「二氧化硫」的「硫」前没有数字，只有 1 个硫原子，2 个多了。"
+          "message": "硫为 +4 价、氧为 −2 价：1 个硫的 +4 配 2 个氧的 −4 就抵消了，2 个硫多了；名称里「二氧化硫」的「硫」前没有数字。"
         },
         {
           "slotId": "sl1",
@@ -381,6 +409,16 @@
           "wrongPartId": "p6",
           "sceneKey": "still",
           "message": "3 个氧原子多了；二氧化硫分子里是 2 个氧原子。"
+        },
+        {
+          "slotId": "sl1",
+          "sceneKey": "still",
+          "message": "这一处还空着：硫原子要放几个？"
+        },
+        {
+          "slotId": "sl2",
+          "sceneKey": "still",
+          "message": "这一处还空着：氧原子要放几个？"
         }
       ]
     },
@@ -414,6 +452,16 @@
           "wrongPartId": "p6",
           "sceneKey": "still",
           "message": "名称里的「五氧」是 5 个氧原子，3 个少了。"
+        },
+        {
+          "slotId": "sl1",
+          "sceneKey": "still",
+          "message": "这一处还空着：磷原子要放几个？"
+        },
+        {
+          "slotId": "sl2",
+          "sceneKey": "still",
+          "message": "这一处还空着：氧原子要放几个？"
         }
       ]
     }
