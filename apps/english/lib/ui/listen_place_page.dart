@@ -1,4 +1,7 @@
+import 'exam_hall_page.dart' show examCaptionMinHeight;
+
 import 'dart:async';
+
 import 'package:lelexue_english/ui/en_tile.dart';
 
 import 'en_drag_build_view.dart';
@@ -238,12 +241,18 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
                     ),
                   )
                 else
-                  AudioCaption(
-                    key: const ValueKey('listen-place-audio-caption'),
-                    text: item.fullPrompt,
-                    playedCount: _listens,
-                    settings: englishCaptions,
-                    resetKey: '${r.index}-$_seed',
+                  // 看字展开时不推动下面的槽位和牌（与考场一致，EN-T-564）。
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minHeight: examCaptionMinHeight,
+                    ),
+                    child: AudioCaption(
+                      key: const ValueKey('listen-place-audio-caption'),
+                      text: item.fullPrompt,
+                      playedCount: _listens,
+                      settings: englishCaptions,
+                      resetKey: '${r.index}-$_seed',
+                    ),
                   ),
                 if (!_heard && !r.itemDone)
                   Text(
@@ -266,7 +275,8 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
                         undoLabel: '撤回',
                         clearLabel: '清空',
                         tapSelects: true,
-                        partPicture: (id) => const Icon(Icons.touch_app, size: 30),
+                        partPicture: (id) =>
+                            const Icon(Icons.touch_app, size: 30),
                         slotPicture: (slot) => _hintPictures || r.itemDone
                             ? wordArtPicture(slot.id, size: 38)
                             : const SizedBox(height: 38),
