@@ -553,6 +553,7 @@ class _LevelPageState extends State<LevelPage> {
           run.lastChoice,
           kind: kind,
           vocab: content?.vocab ?? const [],
+          spelled: _spellMode(q),
         ) ??
         content?.errorBank.lookup(kind);
     if (content == null && ee == null) return const SizedBox.shrink();
