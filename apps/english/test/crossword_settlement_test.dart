@@ -15,7 +15,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     final result = find.byKey(const ValueKey('crossword-result'));
-    // 错字母不扣分：把字母盘逐个点一遍，对的会被填进去，反复直到拼完。
+    // 错字母只提示：把字母盘逐个点一遍，对的会被填进去，反复直到拼完。
     for (var g = 0; g < 600 && result.evaluate().isEmpty; g++) {
       final keys = find
           .byWidgetPredicate(
