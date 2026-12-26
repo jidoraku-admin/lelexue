@@ -155,8 +155,9 @@ void main() {
       for (final g in groups) {
         for (final m in g) {
           // 课本园地、识字加油站（P56 口字旁、P93 虫字旁鱼字旁、P107 目字旁）教到、不归本课字表的字。 语文园地字（B8）按词语表位置挂第 8、12 课，不在该课识字表。
-          if ('叼啃含螺螃蟹鲤鲫鲨睁眨瞪瞅恒圣萌妥轴阁培厘申介绍宗旨占乏'.contains(m['char'] as String))
+          if ('叼啃含螺螃蟹鲤鲫鲨睁眨瞪瞅恒圣萌妥轴阁培厘申介绍宗旨占乏'.contains(m['char'] as String)) {
             continue;
+          }
           expect(
             lessonChars[m['lesson']],
             contains(m['char']),
