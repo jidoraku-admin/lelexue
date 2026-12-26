@@ -13,7 +13,11 @@ class ChooseCard extends StatefulWidget {
     this.stemWidget,
     required this.options,
     required this.onChoose,
+    this.isCorrect,
   });
+
+  /// 给出时：选错不锁题，可改选其他项（EN-T-490 ③）；选对才锁定。
+  final bool Function(int index)? isCorrect;
 
   final String? stemText;
   final Widget? stemWidget;
@@ -26,6 +30,10 @@ class ChooseCard extends StatefulWidget {
 
 class _ChooseCardState extends State<ChooseCard> {
   int? _chosen;
+
+  bool get _locked =>
+      _chosen != null &&
+      (widget.isCorrect == null || widget.isCorrect!(_chosen!));
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +55,7 @@ class _ChooseCardState extends State<ChooseCard> {
               subject: 'english',
               label: widget.options[i],
               state: _chosen == i ? ChoiceState.selected : ChoiceState.normal,
-              onTap: _chosen != null
+              onTap: _locked || _chosen == i
                   ? null
                   : () {
                       setState(() => _chosen = i);

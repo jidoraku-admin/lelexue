@@ -5,7 +5,6 @@
   "itemType": "complete_dialogue",
   "shuffleSalt": 1,
   "validation": "passed",
-  "shuffleSalt": 1,
   "questions": [
     {
       "id": "english.g3.pep.u06.cd001",
@@ -211,17 +210,17 @@
       "level": 2,
       "difficulty": 2,
       "stem": {
-        "text": "数数：One, two, ____, four."
+        "text": "数数：Five, six, ____, eight."
       },
       "options": [
         {
-          "text": "three"
+          "text": "seven"
+        },
+        {
+          "text": "nine"
         },
         {
           "text": "ten"
-        },
-        {
-          "text": "five"
         }
       ],
       "answer": {
@@ -229,7 +228,7 @@
         "index": 0
       },
       "explanation": {
-        "text": "one、two 后面是 three。"
+        "text": "five、six 后面是 seven。"
       },
       "source": {
         "origin": "original",
