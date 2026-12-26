@@ -2,7 +2,7 @@
   "version": 1,
   "edition": "tongbian",
   "volume": "g3a",
-  "note": "CH-145 成片清单（0086：成片存对象存储，仓库只登记清单）。状态只有「已定稿」「待片」；已定稿必须带 version、带版本号或哈希的 file、captions 字幕文件、reviewedBy/reviewedAt（成片须人看，播放器要求）；待片这些字段为 null，页面走文字讲解兜底。截至 2026-12-25 私有库尚未交付任何语文成片，仓库内也无定稿版本记录，故全部待片，不得写成已有。换版本只改本文件。",
+  "note": "CH-145 成片清单（0086：成片存对象存储，仓库只登记清单）。状态只有「已定稿」「待片」；已定稿必须带 version、带版本号或哈希的 file、captions 字幕文件（与片子同名的 WebVTT，播放器默认不显示，决定 0095）、reviewedBy/reviewedAt（都须是非空字符串）；待片这些字段为 null，页面走文字讲解兜底。按决定 0095 第 4 条，语文讲解片与数学、英语、物理、化学一致，凭自查定稿放行：reviewedBy 写固定标记「自查定稿，未经真人签字」（不是人名，不代填真人签名），reviewedAt 写定稿日期 2026-12-26 占位，这是定稿日期，不是真人审核时间；正式对外上线前仍须真人看过（S-45-z，0078 第 1 条）。讲解片一课一部，文件放在 films/ch/，文件名带 sha256 前 8 位与版本，来源与体积登记在 docs/data/media/chinese-SOURCES.md。各课是否已接以本文件逐条状态为准。导读、园地等单元级讲解片语文页面暂无入口，未登记（unit1Clips 仍为待片）。换版本只改本文件。",
   "lessons": [
     {
       "lessonNo": 1,
@@ -11,12 +11,12 @@
       "title": "大青树下的小学",
       "explain": {
         "clipId": "ch.explain.u1-l1.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 3,
+        "file": "ch/ch-u1-clip-01-5e70c25b-v3.mp4",
+        "captions": "ch/ch-u1-clip-01-5e70c25b-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -26,12 +26,12 @@
       "title": "花的学校",
       "explain": {
         "clipId": "ch.explain.u1-l2.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 1,
+        "file": "ch/ch-u1-clip-02-9e355fe3-v1.mp4",
+        "captions": "ch/ch-u1-clip-02-9e355fe3-v1.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -41,12 +41,12 @@
       "title": "不懂就要问",
       "explain": {
         "clipId": "ch.explain.u1-l3.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 2,
+        "file": "ch/ch-u1-clip-03-a2cdd76e-v2.mp4",
+        "captions": "ch/ch-u1-clip-03-a2cdd76e-v2.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -56,12 +56,12 @@
       "title": "古诗三首",
       "explain": {
         "clipId": "ch.explain.u2-l4.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 6,
+        "file": "ch/ch-u2-clip-04-eb7777e1-v6.mp4",
+        "captions": "ch/ch-u2-clip-04-eb7777e1-v6.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -71,12 +71,12 @@
       "title": "铺满金色巴掌的水泥道",
       "explain": {
         "clipId": "ch.explain.u2-l5.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 7,
+        "file": "ch/ch-u2-clip-05-dca13f4d-v7.mp4",
+        "captions": "ch/ch-u2-clip-05-dca13f4d-v7.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -86,12 +86,12 @@
       "title": "秋天的雨",
       "explain": {
         "clipId": "ch.explain.u2-l6.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 6,
+        "file": "ch/ch-u2-clip-06-9bd161d9-v6.mp4",
+        "captions": "ch/ch-u2-clip-06-9bd161d9-v6.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -101,12 +101,12 @@
       "title": "听听，秋的声音",
       "explain": {
         "clipId": "ch.explain.u2-l7.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 10,
+        "file": "ch/ch-u2-clip-07-465df3b2-v10.mp4",
+        "captions": "ch/ch-u2-clip-07-465df3b2-v10.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -116,12 +116,12 @@
       "title": "总也倒不了的老屋",
       "explain": {
         "clipId": "ch.explain.u3-l8.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 3,
+        "file": "ch/ch-u3-clip-08-8512ec4b-v3.mp4",
+        "captions": "ch/ch-u3-clip-08-8512ec4b-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -131,12 +131,12 @@
       "title": "犟龟",
       "explain": {
         "clipId": "ch.explain.u3-l9.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 5,
+        "file": "ch/ch-u3-clip-09-70c8c0a5-v5.mp4",
+        "captions": "ch/ch-u3-clip-09-70c8c0a5-v5.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -146,12 +146,12 @@
       "title": "小狗学叫",
       "explain": {
         "clipId": "ch.explain.u3-l10.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 5,
+        "file": "ch/ch-u3-clip-10-b0d71008-v5.mp4",
+        "captions": "ch/ch-u3-clip-10-b0d71008-v5.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -161,12 +161,12 @@
       "title": "宝葫芦的秘密",
       "explain": {
         "clipId": "ch.explain.u4-l11.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 4,
+        "file": "ch/ch-u4-clip-11-809dc8c3-v4.mp4",
+        "captions": "ch/ch-u4-clip-11-809dc8c3-v4.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -176,12 +176,12 @@
       "title": "在牛肚子里旅行",
       "explain": {
         "clipId": "ch.explain.u4-l12.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 5,
+        "file": "ch/ch-u4-clip-12-bb181994-v5.mp4",
+        "captions": "ch/ch-u4-clip-12-bb181994-v5.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -191,12 +191,12 @@
       "title": "一块奶酪",
       "explain": {
         "clipId": "ch.explain.u4-l13.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 3,
+        "file": "ch/ch-u4-clip-13-13d27a6f-v3.mp4",
+        "captions": "ch/ch-u4-clip-13-13d27a6f-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -206,12 +206,12 @@
       "title": "搭船的鸟",
       "explain": {
         "clipId": "ch.explain.u5-l14.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 3,
+        "file": "ch/ch-u5-clip-14-ea22dc95-v3.mp4",
+        "captions": "ch/ch-u5-clip-14-ea22dc95-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -221,12 +221,12 @@
       "title": "金色的草地",
       "explain": {
         "clipId": "ch.explain.u5-l15.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 5,
+        "file": "ch/ch-u5-clip-15-9bed7116-v5.mp4",
+        "captions": "ch/ch-u5-clip-15-9bed7116-v5.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -236,12 +236,12 @@
       "title": "富饶的西沙群岛",
       "explain": {
         "clipId": "ch.explain.u6-l16.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 3,
+        "file": "ch/ch-u6-clip-16-8bea3c12-v3.mp4",
+        "captions": "ch/ch-u6-clip-16-8bea3c12-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -251,12 +251,12 @@
       "title": "海滨小城",
       "explain": {
         "clipId": "ch.explain.u6-l17.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 4,
+        "file": "ch/ch-u6-clip-17-e719836b-v4.mp4",
+        "captions": "ch/ch-u6-clip-17-e719836b-v4.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -266,12 +266,12 @@
       "title": "美丽的小兴安岭",
       "explain": {
         "clipId": "ch.explain.u6-l18.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 2,
+        "file": "ch/ch-u6-clip-18-dc983a63-v2.mp4",
+        "captions": "ch/ch-u6-clip-18-dc983a63-v2.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -281,12 +281,12 @@
       "title": "香港，璀璨的明珠",
       "explain": {
         "clipId": "ch.explain.u6-l19.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 3,
+        "file": "ch/ch-u6-clip-19-c8f40aa4-v3.mp4",
+        "captions": "ch/ch-u6-clip-19-c8f40aa4-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -296,12 +296,12 @@
       "title": "古诗三首",
       "explain": {
         "clipId": "ch.explain.u7-l20.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 3,
+        "file": "ch/ch-u7-clip-20-5eba7fa7-v3.mp4",
+        "captions": "ch/ch-u7-clip-20-5eba7fa7-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -311,12 +311,12 @@
       "title": "大自然的声音",
       "explain": {
         "clipId": "ch.explain.u7-l21.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 3,
+        "file": "ch/ch-u7-clip-21-31dd328b-v3.mp4",
+        "captions": "ch/ch-u7-clip-21-31dd328b-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -326,12 +326,12 @@
       "title": "读不完的大书",
       "explain": {
         "clipId": "ch.explain.u7-l22.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 3,
+        "file": "ch/ch-u7-clip-22-ae7f2471-v3.mp4",
+        "captions": "ch/ch-u7-clip-22-ae7f2471-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -341,12 +341,12 @@
       "title": "司马光",
       "explain": {
         "clipId": "ch.explain.u8-l23.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 3,
+        "file": "ch/ch-u8-clip-23-7b76bde6-v3.mp4",
+        "captions": "ch/ch-u8-clip-23-7b76bde6-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -356,12 +356,12 @@
       "title": "一定要争气",
       "explain": {
         "clipId": "ch.explain.u8-l24.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 3,
+        "file": "ch/ch-u8-clip-24-8ac01449-v3.mp4",
+        "captions": "ch/ch-u8-clip-24-8ac01449-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -371,12 +371,12 @@
       "title": "手术台就是阵地",
       "explain": {
         "clipId": "ch.explain.u8-l25.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 3,
+        "file": "ch/ch-u8-clip-25-6ecce700-v3.mp4",
+        "captions": "ch/ch-u8-clip-25-6ecce700-v3.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
@@ -386,12 +386,12 @@
       "title": "一个粗瓷大碗",
       "explain": {
         "clipId": "ch.explain.u8-l26.A",
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "version": 4,
+        "file": "ch/ch-u8-clip-26-6fd441d8-v4.mp4",
+        "captions": "ch/ch-u8-clip-26-6fd441d8-v4.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     }
   ],

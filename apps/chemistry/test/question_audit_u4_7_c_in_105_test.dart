@@ -86,4 +86,19 @@ void main() {
       isNot(contains('实验 5-1 现象预测')),
     );
   });
+
+  test('第三批：消毒、硫酸钠、拉瓦锡选项、石油、方程式计算、汽水溶解', () {
+    final qs = (_read('chemistry_lesson_questions.json') as Map)['questions']
+        as List;
+    Map q(String id) => qs.firstWhere((e) => e['id'] == id) as Map;
+    expect(jsonEncode(q('lq-u04-l1-02')), isNot(contains('化学变化')));
+    expect(jsonEncode(q('lq-u04-l2-04')), isNot(contains('电解质')));
+    expect(jsonEncode(q('lq-u04-l2-25')), isNot(contains('徐寿')));
+    expect(jsonEncode(q('lq-u07-l2-02')), isNot(contains('有机物')));
+    expect(jsonEncode(q('lq-u06-a3-c50-02')), isNot(contains('溶解度')));
+    for (final id in ['lq-u05-l2-13', 'lq-u05-l2-c50r-01']) {
+      expect(jsonEncode(q(id)), isNot(contains('纯净物')));
+    }
+    expect(qs.any((e) => e['id'] == 'lq-u05-l2-c50r-02'), isFalse);
+  });
 }

@@ -1,5 +1,5 @@
 // CH-88：把本科每课讲解数据（chinese-explain-clips.json，CH-85）转成共通讲解播放器（S-63-c）要的 ExplainLesson。
-// 只做数据转换，不含课本原文；成片未出或未人看时，播放器自动走文字讲解兜底。
+// 只做数据转换，不含课本原文；成片未定稿或清单条目不全时，播放器自动走文字讲解兜底。
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -71,8 +71,18 @@ Map<int, ExplainLesson> parseChineseExplain(
   return out;
 }
 
+/// 决定 0095 第 4 条：讲解片凭自查定稿放行（与数学、英语、物理、化学一致）时，
+/// 清单「审核人」一栏写的固定标记。不是人名，不代填真人签名。
+const chineseSelfCheckMark = '自查定稿，未经真人签字';
+
+/// 同上，清单「审核时间」一栏写定稿日期占位。这是定稿日期，不是真人审核时间。
+const chineseSelfCheckAt = '2026-12-26';
+
 /// 成片清单（chinese-film-manifest.json，CH-145）→「课号 → 已定稿成片条目」。
-/// 只收状态「已定稿」且带版本、文件名、字幕文件、人看签名与时间的条目；其余一律视为待片，不进表。
+/// 只收状态「已定稿」且带版本、文件名、字幕文件、审核人与审核时间（都须是非空字符串）的条目；其余一律视为待片，不进表。
+/// 审核人一栏是真人签名，或固定标记 [chineseSelfCheckMark]（决定 0095 第 4 条，凭自查定稿放行）；
+/// 标记条目的审核时间是定稿日期占位 [chineseSelfCheckAt]，不是真人审核时间。
+/// 成片须人看移到 S-45-z（决定 0078 第 1 条），正式对外上线前仍须真人看过。
 Map<int, Map<String, dynamic>> parseFilmManifest(
   Map<String, dynamic>? manifest,
 ) {
@@ -89,7 +99,9 @@ Map<int, Map<String, dynamic>> parseFilmManifest(
         caps is! String ||
         caps.isEmpty ||
         e['reviewedBy'] is! String ||
-        e['reviewedAt'] is! String) {
+        (e['reviewedBy'] as String).trim().isEmpty ||
+        e['reviewedAt'] is! String ||
+        (e['reviewedAt'] as String).trim().isEmpty) {
       continue;
     }
     out[l['lessonNo'] as int] = Map<String, dynamic>.from(e);
