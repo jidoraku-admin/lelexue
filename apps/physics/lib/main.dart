@@ -1,6 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
-    show LessonScaffold, LxButton, LxCard, LxColors, LxTheme, SettlementLearnedItem;
+    show
+        LessonScaffold,
+        LxButton,
+        LxCard,
+        LxColors,
+        LxTheme,
+        SettlementLearnedItem;
 
 import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
@@ -318,34 +324,39 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
     final allResults = _rulerResults;
     final ok =
         starsEarned(kind: MasteryKind.recognition, results: allResults) >= 1;
-    return Stack(
+    // 徽章特效放在结算面板上方单独一条，不再叠在乐乐头部上（PH-IN-120 ⑤）。
+    return Column(
       children: [
-        PhysicsSettlement(
-          key: const Key('settlement'),
-          results: allResults,
-          summaryLine: settlementText(
-            kind: MasteryKind.recognition,
-            results: allResults,
-          ),
-          learned: [
-            SettlementLearnedItem(
-              title: '这一局的要点',
-              explanation: settlementText(
-                kind: MasteryKind.recognition,
-                results: allResults,
-              ),
-            ),
-          ],
-          nextLabel: _t('backToObserve'),
-          onNext: Navigator.canPop(context)
-              ? () => Navigator.of(context).pop(ok)
-              : null,
-        ),
         if (ok)
-          Align(
-            alignment: Alignment.topCenter,
-            child: FirstClearEffectPlayer(service: firstClearServiceFor()),
+          SizedBox(
+            height: 110,
+            child: FittedBox(
+              child: FirstClearEffectPlayer(service: firstClearServiceFor()),
+            ),
           ),
+        Expanded(
+          child: PhysicsSettlement(
+            key: const Key('settlement'),
+            results: allResults,
+            summaryLine: settlementText(
+              kind: MasteryKind.recognition,
+              results: allResults,
+            ),
+            learned: [
+              SettlementLearnedItem(
+                title: '这一局的要点',
+                explanation: settlementText(
+                  kind: MasteryKind.recognition,
+                  results: allResults,
+                ),
+              ),
+            ],
+            nextLabel: _t('backToObserve'),
+            onNext: Navigator.canPop(context)
+                ? () => Navigator.of(context).pop(ok)
+                : null,
+          ),
+        ),
       ],
     );
   }
@@ -373,7 +384,11 @@ class _RulerPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: '$cm',
-          style: TextStyle(fontFamily: LxTheme.fontFamily, color: LxColors.text, fontSize: 12),
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            color: LxColors.text,
+            fontSize: 12,
+          ),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
