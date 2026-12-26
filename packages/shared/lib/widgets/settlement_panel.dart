@@ -21,10 +21,10 @@ int settlementStars(int firstTryCorrect, int total) {
 
 /// 乐乐表情：三星开心，两星加油，其余想一想（鼓励而不责备）。
 MascotPose settlementPose(int stars) => switch (stars) {
-      3 => MascotPose.happy,
-      2 => MascotPose.cheer,
-      _ => MascotPose.think,
-    };
+  3 => MascotPose.happy,
+  2 => MascotPose.cheer,
+  _ => MascotPose.think,
+};
 
 /// 标题按「是否做成」取（S-76-g）：做成了（学科传 completed: true）一律肯定语，0 星也写「调整之后做成了」；
 /// 只有真的没做成（先到这里、中途退出）才用鼓励语「别灰心，再来一次」。
@@ -64,6 +64,7 @@ class SettlementPanel extends StatelessWidget {
     this.onBackToLesson,
     this.nextLabel = '下一步',
     this.completed = false,
+    this.pinActions = false,
   });
 
   /// 首次作答就答对的题数。
@@ -83,10 +84,14 @@ class SettlementPanel extends StatelessWidget {
   /// 本局是否做成。默认 false（保持各科现有标题与 golden 不变）；学科确认本局做成时传 true。
   final bool completed;
 
+  /// 按钮固定在底部、内容区单独滚动（S-76-g）。默认 false 保持各科现有布局与 golden；各科接入时传 true。
+  final bool pinActions;
+
   @override
   Widget build(BuildContext context) {
     final stars = settlementStars(firstTryCorrect, total);
     final shown = total <= 0 ? 0 : firstTryCorrect.clamp(0, total);
+    if (pinActions) return _buildPinned(stars, shown);
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -95,68 +100,97 @@ class SettlementPanel extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Mascot(settlementPose(stars), size: 140),
-              const SizedBox(height: 12),
-              Text(
-                settlementHeadline(stars, completed: completed),
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w800,
-                  color: LxColors.text,
-                ),
-              ),
-              const SizedBox(height: 12),
-              LxStars(count: stars, size: 44),
-              const SizedBox(height: 8),
-              Text(
-                '一次答对 $shown / $total 题',
-                style: const TextStyle(
-                  fontSize: 16,
-                  color: LxColors.textSecondary,
-                ),
-              ),
-              if (rewardText != null && rewardText!.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    color: LxColors.explainBg,
-                    borderRadius: BorderRadius.circular(LxTheme.cardRadius),
-                  ),
-                  child: Text(
-                    rewardText!,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: LxColors.text,
-                    ),
-                  ),
-                ),
-              ],
-              if (learned.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                SettlementLearnedList(items: learned),
-              ],
+              ..._content(stars, shown),
               const SizedBox(height: 24),
-              if (onNext != null)
-                LxButton.primary(label: nextLabel, onPressed: onNext),
-              if (onReplay != null) ...[
-                const SizedBox(height: 12),
-                LxButton.secondary(label: '再玩一组', onPressed: onReplay),
-              ],
-              if (onBackToLesson != null) ...[
-                const SizedBox(height: 12),
-                LxButton.secondary(label: '回到课', onPressed: onBackToLesson),
-              ],
+              ..._actions(),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  List<Widget> _content(int stars, int shown) => [
+    Mascot(settlementPose(stars), size: 140),
+    const SizedBox(height: 12),
+    Text(
+      settlementHeadline(stars, completed: completed),
+      textAlign: TextAlign.center,
+      style: const TextStyle(
+        fontSize: 24,
+        fontWeight: FontWeight.w800,
+        color: LxColors.text,
+      ),
+    ),
+    const SizedBox(height: 12),
+    LxStars(count: stars, size: 44),
+    const SizedBox(height: 8),
+    Text(
+      '一次答对 $shown / $total 题',
+      style: const TextStyle(fontSize: 16, color: LxColors.textSecondary),
+    ),
+    if (rewardText != null && rewardText!.isNotEmpty) ...[
+      const SizedBox(height: 16),
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        decoration: BoxDecoration(
+          color: LxColors.explainBg,
+          borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+        ),
+        child: Text(
+          rewardText!,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+            color: LxColors.text,
+          ),
+        ),
+      ),
+    ],
+    if (learned.isNotEmpty) ...[
+      const SizedBox(height: 16),
+      SettlementLearnedList(items: learned),
+    ],
+  ];
+
+  List<Widget> _actions() => [
+    if (onNext != null) LxButton.primary(label: nextLabel, onPressed: onNext),
+    if (onReplay != null) ...[
+      const SizedBox(height: 12),
+      LxButton.secondary(label: '再玩一组', onPressed: onReplay),
+    ],
+    if (onBackToLesson != null) ...[
+      const SizedBox(height: 12),
+      LxButton.secondary(label: '回到课', onPressed: onBackToLesson),
+    ],
+  ];
+
+  Widget _buildPinned(int stars, int shown) {
+    return Column(
+      children: [
+        Expanded(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: _content(stars, shown),
+                ),
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Column(mainAxisSize: MainAxisSize.min, children: _actions()),
+          ),
+        ),
+      ],
     );
   }
 }
