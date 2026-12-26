@@ -6065,20 +6065,6 @@
       "explanation": "氢气无色无臭，难溶于水。"
     },
     {
-      "id": "lq-u04-l2-22",
-      "lesson": "u04.l2",
-      "knowledgePointId": "chemistry.g9.v1.u04.k005",
-      "level": 1,
-      "prompt": "点燃氢气前必须先做的一步是？",
-      "options": [
-        "加入明矾",
-        "通入氧气",
-        "检验氢气的纯度"
-      ],
-      "answerIndex": 2,
-      "explanation": "氢气不纯时点燃可能爆炸，所以点燃前要先验纯。"
-    },
-    {
       "id": "lq-u04-l2-23",
       "lesson": "u04.l2",
       "knowledgePointId": "chemistry.g9.v1.u04.k005",
