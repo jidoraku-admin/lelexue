@@ -208,4 +208,17 @@ void main() {
       expect((e['options'] as List).first, isNot(e['right']), reason: en.key);
     }
   });
+
+  test('B6：U1–U4 无词条课的词语卡头改「字卡组词」，L4 庭院换家庭', () {
+    String raw(int u) =>
+        File('assets/tongbian/g3a/chinese-learn-unit$u.json').readAsStringSync();
+    String w(String s) => '词语卡（字卡组词，本课词语表没有词条）：$s';
+    expect(raw(1), contains(w('朗诵、例子、糊涂、详细、挨着')));
+    expect(raw(2), contains(w('家庭、寒冷、深浅、落叶')));
+    expect(raw(2), contains(w('抖动、振翅、吟唱、辽阔')));
+    expect(raw(3), contains(w('谈话、庆典、路途、坚持')));
+    expect(raw(3), contains(w('陌生、讨厌、访问、委屈')));
+    expect(raw(4), contains(w('宣布、恐怕、纪律、聚会')));
+    expect(raw(2), isNot(contains('庭院')));
+  });
 }

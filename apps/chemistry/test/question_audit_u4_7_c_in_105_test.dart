@@ -60,6 +60,20 @@ void main() {
     expect(k, isNot(contains('2∶1')));
   });
 
+  test('第二批：电解水检验前先断电、碳性质解析、碳循环、CO2 无毒等措辞', () {
+    final qs = (_read('chemistry_lesson_questions.json') as Map)['questions']
+        as List;
+    Map q(String id) => qs.firstWhere((e) => e['id'] == id) as Map;
+    final a = q('lq-u04-a2-01');
+    expect((a['options'] as List)[a['answerIndex'] as int], '先切断电源');
+    expect(q('lq-u04-l2-11')['explanation'], isNot(contains('元素组成的气体')));
+    expect(q('lq-u06-l1-05')['explanation'], isNot(contains('最外层')));
+    expect((q('lq-u06-l1-13')['options'] as List)[0], contains('CO₂'));
+    expect(jsonEncode(q('lq-u05-l1-06')), isNot(contains('分子的种类')));
+    expect(jsonEncode(q('lq-u06-l2-c50-04')), isNot(contains('灯火')));
+    expect(jsonEncode(q('lq-u06-l2-c61-01')), isNot(contains('有机物')));
+  });
+
   test('U5-X5-1-a：红磷密闭称量不再冒充教材实验 5-1', () {
     final p = ((_read('chemistry_unit5_experiments.json') as Map)['predictions']
             as List)
