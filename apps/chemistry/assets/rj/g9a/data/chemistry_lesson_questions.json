@@ -3923,20 +3923,6 @@
       "explanation": "可燃粉尘混空气。"
     },
     {
-      "id": "lq-u07-l1-15",
-      "lesson": "u07.l1",
-      "knowledgePointId": "chemistry.g9.v1.u07.k004",
-      "level": 3,
-      "prompt": "家用燃气泄漏时首先应？",
-      "options": [
-        "关闭阀门并开窗通风",
-        "开灯检查",
-        "点火"
-      ],
-      "answerIndex": 0,
-      "explanation": "避免电火花。"
-    },
-    {
       "id": "lq-u07-l1-16",
       "lesson": "u07.l1",
       "knowledgePointId": "chemistry.g9.v1.u07.k005",

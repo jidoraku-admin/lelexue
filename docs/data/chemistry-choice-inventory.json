@@ -1,7 +1,7 @@
 {
  "note": "C-IN-90 清点；由 scripts/chemistry/build_choice_inventory.py 生成，勿手改",
- "total": 685,
- "needReplace": 507,
+ "total": 684,
+ "needReplace": 506,
  "rows": [
   {
    "id": "lq-u01-l1-01",
@@ -2774,7 +2774,7 @@
     "KP-190"
    ],
    "optionCount": 3,
-   "prompt": "实验活动4中，在铜片上同样加热小木块和小煤块，小木块先燃烧，说明？",
+   "prompt": "实验活动4中，用坩埚钳夹住大小相同的小木块和小煤块，同时放在酒精灯火焰上加热，小",
    "status": "已有操作式覆盖"
   },
   {
@@ -2796,7 +2796,7 @@
    "knowledgePointId": "chemistry.g9.v1.u07.k001",
    "kpMap": [],
    "optionCount": 3,
-   "prompt": "实验活动4中加热铜片时，下列做法正确的是？",
+   "prompt": "实验活动4中加热小木块、小煤块时，下列做法正确的是？",
    "status": "需换"
   },
   {
@@ -3318,16 +3318,6 @@
    "optionCount": 3,
    "prompt": "面粉厂车间内严禁明火，因为？",
    "status": "已有操作式覆盖"
-  },
-  {
-   "id": "lq-u07-l1-15",
-   "source": "chemistry_lesson_questions.json",
-   "lesson": "u07.l1",
-   "knowledgePointId": "chemistry.g9.v1.u07.k004",
-   "kpMap": [],
-   "optionCount": 3,
-   "prompt": "家用燃气泄漏时首先应？",
-   "status": "需换"
   },
   {
    "id": "lq-u07-l1-16",
