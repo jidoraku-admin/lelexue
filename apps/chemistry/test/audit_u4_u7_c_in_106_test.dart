@@ -102,4 +102,10 @@ void main() {
             .contains('携带方便、操作简单、安全可靠、成本较低'),
         isTrue);
   });
+
+  test('O1：lq-u04-l2-30 不再考电解水体积比，改考负极产生氢气', () {
+    final x = q('lq-u04-l2-30');
+    expect((x.prompt as String).contains('体积'), isFalse);
+    expect(x.options[x.answerIndex], '氢气');
+  });
 }
