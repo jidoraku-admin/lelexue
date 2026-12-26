@@ -34,7 +34,8 @@ void main() {
         expect(inCat, isNotNull, reason: '第$n单元已定稿，目录须接入');
         expect(inCat!.id, f['workId']);
         expect(inCat.version, f['version']);
-        expect(inCat.url, contains('_v${f['version']}'));
+        // 文件名按 asset-production-pipeline.md 9.2 用连字符，版本写作 -v<版本>；旧写法 _v<版本> 也认
+        expect(inCat.url, matches(RegExp('[-_]v${f['version']}\\.mp4\$')));
       } else {
         waiting.add(n);
         expect(f['status'], '待片');
