@@ -40,7 +40,7 @@
 | u04.l1 | chemistry.g9.v1.u04.k003 | 9 | 5 | 4 |
 | u04.l1 | chemistry.g9.v1.u04.k004 | 4 | 4 | 0 |
 | u04.l2 | chemistry.g9.v1.u04.k004 | 1 | 0 | 1 |
-| u04.l2 | chemistry.g9.v1.u04.k005 | 22 | 12 | 10 |
+| u04.l2 | chemistry.g9.v1.u04.k005 | 22 | 13 | 9 |
 | u04.l3 | chemistry.g9.v1.u04.k006 | 7 | 7 | 0 |
 | u04.l3 | chemistry.g9.v1.u04.k007 | 8 | 7 | 1 |
 | u04.l3 | chemistry.g9.v1.u04.k008 | 23 | 18 | 5 |
@@ -142,7 +142,7 @@
 | 单元题组 U7A | chemistry.g9.v1.u07.k002 | 3 | 3 | 0 |
 | 单元题组 U7B | chemistry.g9.v1.u07.k003 | 2 | 2 | 0 |
 | 单元题组 U7B | chemistry.g9.v1.u07.k004 | 2 | 2 | 0 |
-| 单元题组 U7B | chemistry.g9.v1.u07.k005 | 2 | 2 | 0 |
+| 单元题组 U7B | chemistry.g9.v1.u07.k005 | 2 | 1 | 1 |
 | 单元题组 U7C | chemistry.g9.v1.u07.k006 | 2 | 2 | 0 |
 | 单元题组 U7C | chemistry.g9.v1.u07.k007 | 2 | 2 | 0 |
 | 单元题组 U7C | chemistry.g9.v1.u07.k008 | 1 | 1 | 0 |
