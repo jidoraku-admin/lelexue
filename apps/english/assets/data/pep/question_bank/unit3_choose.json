@@ -833,7 +833,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "兔子跑得很快，可以说：It's ___."
+    "text": "狮子跑得很快，可以说：It's ___."
    },
    "options": [
     {
@@ -911,7 +911,7 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "小老鼠很小，可以说：It's ___.（small 是小的）"
+    "text": "小鱼很小，可以说：It's ___.（small 是小的）"
    },
    "options": [
     {
@@ -950,11 +950,11 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "做动物图画书 Project 时，一页可以怎么做？"
+    "text": "做动物图画书 Project 时，第一步要做什么？"
    },
    "options": [
     {
-     "text": "一页画一只动物，再写一句话"
+     "text": "从分好的动物组里选一组"
     },
     {
      "text": "一页只写数字"
@@ -968,7 +968,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "图画书一页画一只动物，下面写一句话，如 It's a tiger."
+    "text": "p35 Step 1：从分好的动物组里选一组，再做成书。"
    },
    "source": {
     "origin": "original",
@@ -1028,17 +1028,17 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "Self-check 里，下面哪一句是要检查自己会不会问的？"
+    "text": "Self-check 里，下面哪一条是要检查的？"
    },
    "options": [
     {
-     "text": "Do you have a pet?"
+     "text": "我会向别人介绍我的宠物"
     },
     {
-     "text": "How do you do?"
+     "text": "我会数到一百"
     },
     {
-     "text": "This is my mum."
+     "text": "我会唱英文歌"
     }
    ],
    "answer": {
@@ -1046,7 +1046,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "Self-check 要检查：我会问 What's this? 和 Do you have a pet? 吗？"
+    "text": "p35 第 1 条：I can tell others about my pets."
    },
    "source": {
     "origin": "original",
