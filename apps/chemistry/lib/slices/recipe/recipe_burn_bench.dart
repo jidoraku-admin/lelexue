@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 /// 台面状态（字符串键值，坐标系同 [recipeBenchSize]）：
 /// - water：none / hot（约 80℃ 的热水）；copper：0 / 1（铜片放在杯口）
 /// - wp：0 / 1（铜片上放了白磷）；rp：0 / 1（铜片上放了红磷）；under：0 / 1（水中放了白磷）
-/// - look：0 / 1（等一会儿，看到三处现象）；oxy：0 / 1（向水中白磷通入氧气）
+/// - look：0 / 1（看了铜片上的两处）；lookw：0 / 1（看了水中的白磷）；oxy：0 / 1（向水中白磷通入氧气）
 /// - note：0 / 1 / 2（实验记录写了几条结论）
 /// 只用 CustomPaint 静态画，柔和色，不闪烁（0043）。
 
@@ -25,7 +25,7 @@ Rect? burnZoneRect(String id) => switch (id) {
 
 const _ink = Color(0xFF5B6770);
 const _glass = Color(0xFFBFE3F2);
-const _hot = Color(0x66F2B27A);
+const _hot = Color(0x884FA8E0);
 
 void paintBurnScene(Canvas canvas, Map<String, String> st) {
   String s(String k, String d) => st[k] ?? d;
@@ -71,7 +71,7 @@ void paintBurnScene(Canvas canvas, Map<String, String> st) {
       const Rect.fromLTWH(104, 116, 116, 56),
       Paint()..color = _hot,
     );
-    text('热水 约80℃', const Offset(112, 118), 9);
+    text('热水 80℃', const Offset(112, 118), 9);
   }
   canvas.drawRect(beaker, line);
 
@@ -87,6 +87,7 @@ void paintBurnScene(Canvas canvas, Map<String, String> st) {
     text('铜片', const Offset(208, 84), 9);
   }
   final look = s('look', '0') == '1';
+  final lookW = s('lookw', '0') == '1';
   if (s('wp', '0') == '1') {
     canvas.drawCircle(
       const Offset(120, 94),
@@ -121,7 +122,7 @@ void paintBurnScene(Canvas canvas, Map<String, String> st) {
     canvas.drawCircle(const Offset(150, 160), 4.5, line..strokeWidth = 1.2);
     line.strokeWidth = 2.2;
     text('水中白磷', const Offset(164, 162), 9);
-    if (look && s('oxy', '0') == '0') text('不燃烧', const Offset(164, 148), 9);
+    if (lookW && s('oxy', '0') == '0') text('不燃烧', const Offset(164, 148), 9);
   }
   if (s('oxy', '0') == '1') {
     // 导管通入氧气，白磷在水下燃烧
