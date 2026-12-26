@@ -64,6 +64,7 @@ import 'data/garden_cards.dart';
 import 'ui/garden_cards_page.dart';
 import 'domain/word_chain_session.dart';
 import 'ui/concept_animation_page.dart';
+import 'ui/film_or_animation_page.dart';
 import 'ui/dictation_page.dart';
 import 'ui/growth_panel.dart';
 import 'ui/learn_page.dart';
@@ -1000,15 +1001,25 @@ class _ChineseEntryState extends State<ChineseEntry> {
               label: '看动画',
               expand: false,
               // 首次进入不强制播放，学生主动点「看动画」（脚本：交互与接入约束）。
-              onPressed: () => _push(
-                ConceptAnimationPage(
-                  animation: anim,
-                  // 动画最后一屏的「去试试」直接进入本步练习。
-                  onTryIt: lesson == null || onPressed == null
-                      ? onPressed
-                      : _gated(lesson, onPressed),
-                ),
-              ),
+              onPressed: () {
+                // 动画最后一屏的「去试试」直接进入本步练习。
+                final tryIt = lesson == null || onPressed == null
+                    ? onPressed
+                    : _gated(lesson, onPressed);
+                // CH-196：课内优先看本课讲解片；地址没配好或打开失败时退回概念动画。
+                _push(
+                  lesson == null
+                      ? ConceptAnimationPage(animation: anim, onTryIt: tryIt)
+                      : FilmOrAnimationPage(
+                          film: _explain[lesson],
+                          animation: anim,
+                          backendFactory:
+                              widget.storyFilmBackendFactory ??
+                              VideoPlayerStoryFilmBackend.new,
+                          onTryIt: tryIt,
+                        ),
+                );
+              },
             ),
         ],
       ),
