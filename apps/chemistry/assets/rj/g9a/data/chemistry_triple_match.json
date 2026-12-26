@@ -228,6 +228,18 @@
       ]
     },
     {
+      "id": "tm-u05-k007",
+      "knowledgePointId": "chemistry.g9.v1.u05.k007",
+      "level": 1,
+      "title": "三合一消除：方程式计算的步骤",
+      "explain": "根据化学方程式计算，先设未知量，再写方程式、标质量，列比例式求解，最后作答。",
+      "groups": [
+        {"id": "calc-set", "name": "设未知量", "symbol": "设 x", "picture": "❓", "reason": "第一步设未知量，如「设生成氧气的质量为 x」，x 本身已带单位，后面不再写。"},
+        {"id": "calc-ratio", "name": "列比例式", "symbol": "质量比 = 已知量 : x", "picture": "⚖️", "reason": "在方程式下方写出相关物质的质量比和已知量、未知量，再列出比例式求解。"},
+        {"id": "calc-answer", "name": "简明作答", "symbol": "答：……", "picture": "✅", "reason": "最后一步写出答案，说明所求物质的质量是多少，计算过程才算完整。"}
+      ]
+    },
+    {
       "id": "tm-u05-k006",
       "knowledgePointId": "chemistry.g9.v1.u05.k006",
       "level": 1,
