@@ -27,6 +27,15 @@ class LineClearItem {
   final String knowledgePointId;
 }
 
+/// 结算页「学到了」：题目 + 由本题数据推出的凑满说明（不另写讲解）。
+String lineClearLearnedHint(LineClearItem item) {
+  final rows = item.capacities.length;
+  final caps = item.capacities.join('、');
+  final pieces = item.pieces.join('、');
+  return '${item.prompt}。这一关有 $rows 行，每行要凑满 $caps 格；'
+      '手里的块是 $pieces，把块放进行里正好凑满，这一行就消掉了。';
+}
+
 /// 解析消行题目；块的份数必须恰好能凑满所有行（出题自检），否则抛 [FormatException]。
 List<LineClearItem> parseLineClearItems(String source) {
   final decoded = jsonDecode(source);
@@ -405,7 +414,10 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
         tracker: _tracker,
         learned: mathLearnedItems([
           for (var i = 0; i < widget.items.length; i++)
-            (title: '消行第 ${i + 1} 关', hint: widget.items[i].prompt),
+            (
+              title: '消行第 ${i + 1} 关',
+              hint: lineClearLearnedHint(widget.items[i]),
+            ),
         ]),
         firstTryCorrect: _roundCorrect,
         total: _roundTotal,

@@ -50,7 +50,9 @@
         "kind": "text",
         "accepted": [
           "I'm eight years old.",
-          "I am eight years old."
+          "I am eight years old.",
+          "I'm eight.",
+          "I am eight."
         ]
       },
       "explanation": {

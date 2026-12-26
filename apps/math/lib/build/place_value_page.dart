@@ -224,6 +224,7 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
     final item = _item;
     final cfg = placeValueConfigFor(item);
     return MathPinnedActions(
+      horizontal: cfg.places >= 4 ? 12 : 24,
       content: Column(
         children: [
           Text(
@@ -313,6 +314,7 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
         padding: const EdgeInsets.all(2),
         child: LxCard(
           key: Key('pv-col-$p'),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
           outlineColor: (candidate.isNotEmpty || _flash == p)
               ? LxColors.brandAccent
               : null,

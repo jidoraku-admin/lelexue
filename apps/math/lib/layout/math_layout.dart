@@ -86,17 +86,21 @@ class MathPinnedActions extends StatelessWidget {
     super.key,
     required this.content,
     required this.actions,
+    this.horizontal = 24,
   });
 
   final Widget content;
   final Widget actions;
+
+  /// 内容区左右留白；窄屏上并排多列时可调小。
+  final double horizontal;
 
   @override
   Widget build(BuildContext context) => Column(
     children: [
       Expanded(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+          padding: EdgeInsets.fromLTRB(horizontal, 24, horizontal, 24),
           child: content,
         ),
       ),

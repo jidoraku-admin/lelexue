@@ -64,7 +64,10 @@ class _ChoosePageState extends State<ChoosePage> {
         learned: [
           for (final q in widget.questions)
             if (q.explanation.isNotEmpty)
-              SettlementLearnedItem(title: q.stem, explanation: q.explanation),
+              SettlementLearnedItem(
+                title: q.options[q.answerIndex],
+                explanation: q.explanation,
+              ),
         ],
         onReplay: () => setState(() {
           _current = 0;
