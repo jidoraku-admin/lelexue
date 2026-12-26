@@ -147,7 +147,7 @@ class _LessonListPageState extends State<LessonListPage> {
       stepGames,
       byLesson,
       maxGames,
-      activities: activities,
+      activities,
     );
   }
 
