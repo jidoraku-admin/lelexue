@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 import 'package:lelexue_english/domain/word_drag_adapter.dart';
-import 'package:lelexue_english/ui/word_drag_page.dart';
+import 'package:lelexue_english/domain/word_drag_round.dart';
+import 'package:lelexue_english/ui/word_shadow_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// EN-T-477：词卡拖拼——①拼之前题干图就看得见（不再是问号）；②长词（grandmother）字槽一行排完不折行。
@@ -18,23 +19,25 @@ void main() {
     final unit = const UnitLoader().parse(
       File('assets/data/pep/unit2.json').readAsStringSync(),
     );
-    // 找一个让 grandmother 排第一题的种子（页面首局取 seed 本身）。
-    int? seed;
-    for (var s = 0; s < 200 && seed == null; s++) {
-      if (wordDragItemsFromUnit(unit, seed: s).first.word == 'grandmother') {
-        seed = s;
-      }
-    }
-    expect(seed, isNotNull);
+    final item = wordDragItemsFromUnit(
+      unit,
+      count: 100,
+    ).firstWhere((i) => i.word == 'grandmother');
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
-        home: WordDragPage(
-          assetPath: 'assets/data/pep/unit2.json',
-          seed: seed!,
-          revealDuration: Duration.zero,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: WordShadowView(
+              round: WordDragRound(items: [item]),
+              speech: SpeechPlayer(),
+              revealDuration: Duration.zero,
+              onSolved: () {},
+              onAutoNext: () {},
+            ),
+          ),
         ),
       ),
     );
@@ -49,23 +52,22 @@ void main() {
     // ① 还没拼，图位上不是问号占位。
     expect(find.byIcon(Icons.help_outline), findsNothing);
     expect(
-      find.descendant(
-        of: find.byKey(const ValueKey('word-drag-icon')),
-        matching: find.byType(SizedBox),
-      ),
-      findsWidgets,
+      tester
+          .widget<SizedBox>(find.byKey(const ValueKey('word-drag-icon')))
+          .child,
+      isNotNull,
     );
     // ② 所有字槽在同一行，且都在屏幕内。
     final slots = find.byWidgetPredicate(
       (w) =>
           w.key is ValueKey<String> &&
-          (w.key! as ValueKey<String>).value.startsWith('shadow-s'),
+          (w.key! as ValueKey<String>).value.startsWith('slot-box-'),
     );
     final n = slots.evaluate().length;
     expect(n, greaterThan(8), reason: '长词应有 9 个以上字槽');
     final ys = <double>{};
     for (var i = 0; i < n; i++) {
-      final r = tester.getRect(find.byKey(ValueKey('shadow-s$i')));
+      final r = tester.getRect(find.byKey(ValueKey('slot-box-$i')));
       ys.add(r.center.dy.roundToDouble());
       expect(r.left, greaterThanOrEqualTo(0));
       expect(r.right, lessThanOrEqualTo(390));
