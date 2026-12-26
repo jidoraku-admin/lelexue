@@ -71,7 +71,7 @@ void paintBurnScene(Canvas canvas, Map<String, String> st) {
       const Rect.fromLTWH(104, 116, 116, 56),
       Paint()..color = _hot,
     );
-    text('热水 80℃', const Offset(112, 118), 9);
+    text('热水 80℃', const Offset(160, 116), 12);
   }
   canvas.drawRect(beaker, line);
 
