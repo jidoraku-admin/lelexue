@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/entry.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/widgets/lx_ui.dart';
 
 import 'support/unlocked_storage.dart';
 
@@ -23,6 +24,9 @@ Future<void> _open(WidgetTester tester, ProgressStorage storage) async {
     await tester.pump(const Duration(milliseconds: 100));
   }
 }
+
+double _top(Element e) =>
+    (e.renderObject! as RenderBox).localToGlobal(Offset.zero).dy;
 
 void main() {
   late ProgressStorage storage;
@@ -75,4 +79,49 @@ void main() {
       expect(moreBtn, findsOneWidget);
     });
   }
+
+  // 同标题入口去重：u01.l1、u04.l3、u05.l1 各课内每个入口标题只出现一次。
+  testWidgets('同标题入口在 u01.l1、u04.l3、u05.l1 只出现一次', (tester) async {
+    tester.view.physicalSize = const Size(390, 30000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await _open(tester, storage);
+    await findInEntry(tester, find.byKey(const Key('chem-lesson-u01.l1')));
+    for (var i = 0; i < 80; i++) {
+      final more = find.textContaining('更多练习（');
+      if (more.evaluate().isEmpty) break;
+      await tester.tap(more.first, warnIfMissed: false);
+      await tester.pumpAndSettle();
+    }
+    final headerRe = RegExp(r'^chem-lesson-u\d+\.[a-z0-9]+$');
+    final headers = <String, double>{};
+    for (final e in find.byWidgetPredicate((w) {
+      final k = w.key;
+      return k is ValueKey<String> && headerRe.hasMatch(k.value);
+    }).evaluate()) {
+      headers[(e.widget.key as ValueKey<String>).value] =
+          _top(e);
+    }
+    final order = headers.keys.toList()
+      ..sort((a, b) => headers[a]!.compareTo(headers[b]!));
+    for (final id in ['u01.l1', 'u04.l3', 'u05.l1']) {
+      final key = 'chem-lesson-$id';
+      expect(headers.containsKey(key), isTrue, reason: '$key 应已渲染');
+      final top = headers[key]!;
+      final idx = order.indexOf(key);
+      final bottom =
+          idx + 1 < order.length ? headers[order[idx + 1]]! : double.infinity;
+      final labels = <String>[];
+      for (final e in find
+          .descendant(of: find.byType(LxCard), matching: find.byType(Text))
+          .evaluate().toSet()) {
+        final t = e.widget as Text;
+        final dy = _top(e);
+        if (dy > top && dy < bottom && t.data != null) labels.add(t.data!);
+      }
+      expect(labels, isNotEmpty, reason: '$id 应有入口');
+      expect(labels.toSet().length, labels.length,
+          reason: '$id 入口标题重复：$labels');
+    }
+  });
 }
