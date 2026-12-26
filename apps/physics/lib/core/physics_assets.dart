@@ -50,10 +50,19 @@ class PhysicsAssetBundle extends AssetBundle {
 
 /// 读取文本资源（两种路径依次尝试）。
 Future<String> loadPhysicsString(String key) async {
+  if (PhysicsAssetBundle._packagedFirst) {
+    try {
+      return await rootBundle.loadString(physicsPackagedKey(key));
+    } catch (_) {
+      return rootBundle.loadString(key);
+    }
+  }
   try {
     return await rootBundle.loadString(key);
   } catch (_) {
-    return rootBundle.loadString(physicsPackagedKey(key));
+    final r = await rootBundle.loadString(physicsPackagedKey(key));
+    PhysicsAssetBundle._packagedFirst = true;
+    return r;
   }
 }
 
