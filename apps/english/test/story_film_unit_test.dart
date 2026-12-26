@@ -126,7 +126,38 @@ void main() {
     // 开场故事有循环计时与动画，不能 pumpAndSettle。
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 100));
     expect(find.byType(StoryPlayerPage), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('EN-T-554：没配影片地址（360 宽）：退回本单元故事分镜，不留空白', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final old = StoryFilmConfig.baseUrl;
+    StoryFilmConfig.baseUrl = '';
+    addTearDown(() => StoryFilmConfig.baseUrl = old);
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: StoryFilmPage(
+          film: const StoryFilm(
+            id: 'f2',
+            title: '小镇故事',
+            url: 'u1_story_v1.mp4',
+            duration: Duration(seconds: 60),
+          ),
+          assetPath: path,
+          backendFactory: () => _FakeBackend(),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byType(StoryPlayerPage), findsOneWidget);
+    expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
 }

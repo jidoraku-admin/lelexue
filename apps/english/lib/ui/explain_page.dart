@@ -98,13 +98,77 @@ Future<ExplainLesson?> loadExplainLesson(
 
 /// 「学」页讲解（EN-T-322）：共通讲解播放器；缺片时文字兜底；内容在宽屏居中限宽。
 /// 点「学会了」返回 true。
-class ExplainPage extends StatelessWidget {
+class ExplainPage extends StatefulWidget {
   const ExplainPage({super.key, required this.lesson, this.backendFactory});
 
   final ExplainLesson lesson;
   final StoryFilmBackendFactory? backendFactory;
 
+  @override
+  State<ExplainPage> createState() => _ExplainPageState();
+}
+
+/// 包一层后端：打开失败时通知页面，页面改回原来的图标卡片分屏讲解（EN-T-554）。
+class _ProbeBackend implements StoryFilmBackend {
+  _ProbeBackend(this._inner, this._onOpenFailed);
+  final StoryFilmBackend _inner;
+  final VoidCallback _onOpenFailed;
+
+  @override
+  Future<void> open(Uri uri) async {
+    try {
+      await _inner.open(uri);
+    } catch (_) {
+      _onOpenFailed();
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> play() => _inner.play();
+  @override
+  Future<void> pause() => _inner.pause();
+  @override
+  Future<void> seekTo(Duration position) => _inner.seekTo(position);
+  @override
+  Duration get position => _inner.position;
+  @override
+  Duration get duration => _inner.duration;
+  @override
+  bool get isPlaying => _inner.isPlaying;
+  @override
+  bool get isFinished => _inner.isFinished;
+  @override
+  void addListener(void Function() listener) => _inner.addListener(listener);
+  @override
+  void removeListener(void Function() listener) =>
+      _inner.removeListener(listener);
+  @override
+  Future<void> dispose() => _inner.dispose();
+}
+
+class _ExplainPageState extends State<ExplainPage> {
+  ExplainLesson get lesson => widget.lesson;
+  bool _openFailed = false;
+
   static StoryFilmBackend _defaultBackend() => VideoPlayerStoryFilmBackend();
+
+  /// 有可播的片、片地址能解析出来、且没打开失败，才放片；否则一律用原来的图标卡片讲解。
+  bool get _canPlay {
+    final clip = lesson.playableClip;
+    if (clip == null || _openFailed) return false;
+    return StoryFilmConfig.resolve(clip.videoPath) != null;
+  }
+
+  StoryFilmBackend _backend() => _ProbeBackend(
+    (widget.backendFactory ?? _defaultBackend)(),
+    () {
+      if (!mounted || _openFailed) return;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() => _openFailed = true);
+      });
+    },
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -118,12 +182,12 @@ class ExplainPage extends StatelessWidget {
         maxWidth: 960,
         child: Padding(
           padding: EdgeInsets.all(wide ? 32 : 16),
-          child: lesson.playableClip == null
+          child: !_canPlay
               ? _screens(context)
               : ExplainPlayer(
                   key: const Key('english-explain'),
                   lesson: lesson,
-                  backendFactory: backendFactory ?? _defaultBackend,
+                  backendFactory: _backend,
                   onDone: () => Navigator.of(context).pop(true),
                 ),
         ),
