@@ -190,9 +190,12 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                 builder: (context, c) => SingleChildScrollView(
                   child: ConstrainedBox(
                     constraints: BoxConstraints(minHeight: c.maxHeight),
-                    // 纯文字屏内容居中放大，下半屏不留整块空白（PH-IN-42）。
+                    // 纯文字屏内容居中放大，下半屏不留整块空白（PH-IN-42）；
+                    // 检查屏、动手屏内容靠上，偏高视口不会整块往下沉出大片空白。
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: _centered(s)
+                          ? MainAxisAlignment.center
+                          : MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         if (_i == 0 && widget.explain != null)
