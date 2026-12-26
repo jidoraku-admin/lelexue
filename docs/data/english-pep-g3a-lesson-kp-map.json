@@ -1158,6 +1158,9 @@
       },
       {
        "id": "en.g3a.u03.a.listen-do",
+       "requirement": "activity",
+       "activityGame": "listen_do",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 listen_do（EN-T-511），内容自编",
        "name": "Listen and do：run、sleep、sing、hop、swim",
        "pages": "p29",
        "kind": "word",
@@ -1173,18 +1176,8 @@
          "u3-a",
          "cards"
         ],
-        "sleep": [
-         "u3-a"
-        ],
         "sing": [
-         "u3-a",
          "cards"
-        ],
-        "hop": [
-         "u3-a"
-        ],
-        "swim": [
-         "u3-a"
         ]
        },
        "practice": {
@@ -1210,7 +1203,7 @@
          "english.g3.pep.u03.jp007"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       },
       {
        "id": "en.g3a.u03.a.letters-i-l",
@@ -2825,6 +2818,9 @@
       },
       {
        "id": "en.g3a.u06.b.chant-body",
+       "requirement": "activity",
+       "activityGame": "count_parts",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 count_parts（EN-T-511），内容自编",
        "name": "Listen and chant：数身体部位与动物腿数",
        "pages": "p68",
        "kind": "sentence",
@@ -2838,21 +2834,6 @@
        ],
        "study": {
         "Listen and chant": [
-         "u6-c"
-        ],
-        "legs": [
-         "u6-c"
-        ],
-        "bee": [
-         "u6-c"
-        ],
-        "wings": [
-         "u6-c"
-        ],
-        "eyes": [
-         "u6-c"
-        ],
-        "toes": [
          "u6-c"
         ]
        },
@@ -2881,10 +2862,13 @@
          "english.g3.pep.u06.ch042"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       },
       {
        "id": "en.g3a.u06.b.odd-even",
+       "requirement": "activity",
+       "activityGame": "odd_even",
+       "requirementNote": "课本里的活动，不要求掌握，不考拼写；做成小游戏 odd_even（EN-T-511），内容自编",
        "name": "odd / even 单双数分组",
        "pages": "p69",
        "kind": "word",
@@ -2892,14 +2876,7 @@
         "odd",
         "even"
        ],
-       "study": {
-        "odd": [
-         "u6-c"
-        ],
-        "even": [
-         "u6-c"
-        ]
-       },
+       "study": {},
        "practice": {
         "odd": [
          "english.g3.pep.u06.ch035",
@@ -2912,7 +2889,7 @@
          "english.g3.pep.u06.ch037"
         ]
        },
-       "status": "covered"
+       "status": "gap"
       },
       {
        "id": "en.g3a.u06.b.start-to-read",

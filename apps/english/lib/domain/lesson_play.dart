@@ -71,3 +71,20 @@ Set<String> parseHubOffline(String source) {
     return const {};
   }
 }
+
+/// 只在某个单元出现的课内玩法（EN-T-511）：lesson_play.json 的 playByUnit，单元键 → 课号 → 游戏编号。
+/// 返回 [unitKey] 对应的 课号 → 游戏编号 表；没写返回空表。
+Map<int, List<String>> parseLessonPlayForUnit(String source, String unitKey) {
+  try {
+    final root = jsonDecode(source) as Map<String, dynamic>;
+    final byUnit = root['playByUnit'] as Map<String, dynamic>? ?? const {};
+    final m = byUnit[unitKey] as Map<String, dynamic>? ?? const {};
+    return {
+      for (final e in m.entries)
+        if (int.tryParse(e.key) != null)
+          int.parse(e.key): [for (final g in (e.value as List)) g as String],
+    };
+  } catch (_) {
+    return const {};
+  }
+}

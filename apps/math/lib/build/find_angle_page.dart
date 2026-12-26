@@ -188,15 +188,29 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
             key: const Key('find-angle-prompt'),
             style: const TextStyle(fontSize: 20),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
+          const MovableAngleTool(),
+          const SizedBox(height: 12),
           Wrap(
             spacing: 12,
             runSpacing: 12,
             children: [for (final c in item.corners) _corner(c)],
           ),
+          if (_solved) ...[
+            const SizedBox(height: 8),
+            MathEnsureVisible(
+              child: Text(
+                '收获：找到了 ${[for (final c in item.corners)
+                  if (item.answerIds.contains(c.id)) c.label].join('、')}。${item.hint ?? ''}',
+                key: const Key('find-angle-gain'),
+              ),
+            ),
+          ],
           if (_feedback != null) ...[
             const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('find-angle-feedback')),
+            MathEnsureVisible(
+              child: Text(_feedback!, key: const Key('find-angle-feedback')),
+            ),
             if (!_solved && _checked && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('find-angle-hint')),
             if (!_solved && _checked && widget.onBackToLearn != null)
@@ -248,11 +262,11 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
               Text(
                 '圈出的这个不太符合',
                 key: Key('find-angle-wrong-${c.id}'),
-                style: const TextStyle(fontSize: 12),
+                style: const TextStyle(fontSize: 14),
               ),
             CustomPaint(
               size: const Size(100, 80),
-              painter: _AnglePainter(c.degrees, on),
+              painter: _AnglePainter(c.degrees, on, showRef: true),
             ),
             Text(c.label, textAlign: TextAlign.center),
             Text(
@@ -269,9 +283,12 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
 
 /// 画一个角：顶点在左下，一条边水平向右，另一条边按度数向上；选中时加粗。
 class _AnglePainter extends CustomPainter {
-  _AnglePainter(this.degrees, this.selected);
+  _AnglePainter(this.degrees, this.selected, {this.showRef = false});
   final double degrees;
   final bool selected;
+
+  /// 画一条浅灰虚线的直角参照边，方便和直角比（不显示度数）。
+  final bool showRef;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -282,6 +299,23 @@ class _AnglePainter extends CustomPainter {
     final v = Offset(size.width * 0.5, size.height - 8);
     const len = 44.0;
     final rad = degrees * math.pi / 180;
+    if (showRef) {
+      final ref = Paint()
+        ..color = const Color(0xFF9E9E9E)
+        ..strokeWidth = 1.5;
+      const dash = 4.0;
+      for (var d = 0.0; d < len; d += dash * 2) {
+        canvas.drawLine(
+          v + Offset(0, -d),
+          v + Offset(0, -math.min(d + dash, len)),
+          ref,
+        );
+      }
+      canvas.drawRect(
+        Rect.fromLTWH(v.dx, v.dy - 8, 8, 8),
+        ref..style = PaintingStyle.stroke,
+      );
+    }
     canvas.drawLine(v, v + const Offset(len, 0), paint);
     canvas.drawLine(
       v,
@@ -293,4 +327,89 @@ class _AnglePainter extends CustomPainter {
   @override
   bool shouldRepaint(_AnglePainter old) =>
       old.degrees != degrees || old.selected != selected;
+}
+
+/// 活动角：拖动一条边转一转，和灰色虚线的直角比一比，只说「比直角小 / 是直角 / 比直角大」，不显示度数。
+class MovableAngleTool extends StatefulWidget {
+  const MovableAngleTool({super.key});
+
+  @override
+  State<MovableAngleTool> createState() => _MovableAngleToolState();
+}
+
+class _MovableAngleToolState extends State<MovableAngleTool> {
+  double _deg = 60;
+  static const double _w = 180, _h = 110;
+  Offset get _v => const Offset(40, _h - 12);
+
+  void _drag(Offset p) {
+    final d = p - _v;
+    var a = math.atan2(-d.dy, d.dx) * 180 / math.pi;
+    if (a < 5) a = 5;
+    if (a > 175) a = 175;
+    // 靠近直角时吸附，方便拖到正好。
+    if ((a - 90).abs() < 3) a = 90;
+    setState(() => _deg = a);
+  }
+
+  String get _label =>
+      _deg == 90 ? '正好是直角' : (_deg < 90 ? '比直角小（锐角）' : '比直角大（钝角）');
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      key: const Key('find-angle-tool'),
+      children: [
+        const Text('活动角：拖一拖橙色的边，和虚线的直角比一比'),
+        GestureDetector(
+          key: const Key('find-angle-tool-pad'),
+          onPanStart: (d) => _drag(d.localPosition),
+          onPanUpdate: (d) => _drag(d.localPosition),
+          child: SizedBox(
+            width: _w,
+            height: _h,
+            child: CustomPaint(painter: _ToolPainter(_deg, _v)),
+          ),
+        ),
+        Text(_label, key: const Key('find-angle-tool-label')),
+      ],
+    );
+  }
+}
+
+class _ToolPainter extends CustomPainter {
+  _ToolPainter(this.deg, this.v);
+  final double deg;
+  final Offset v;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const len = 90.0;
+    final base = Paint()
+      ..color = LxColors.brandAccent
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.round;
+    final arm = Paint()
+      ..color = const Color(0xFFFFB300)
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round;
+    final ref = Paint()
+      ..color = const Color(0xFF9E9E9E)
+      ..strokeWidth = 1.5;
+    for (var d = 0.0; d < len; d += 8) {
+      canvas.drawLine(v + Offset(0, -d), v + Offset(0, -(d + 4)), ref);
+    }
+    canvas.drawRect(
+      Rect.fromLTWH(v.dx, v.dy - 10, 10, 10),
+      ref..style = PaintingStyle.stroke,
+    );
+    canvas.drawLine(v, v + const Offset(len, 0), base);
+    final rad = deg * math.pi / 180;
+    final tip = v + Offset(len * math.cos(rad), -len * math.sin(rad));
+    canvas.drawLine(v, tip, arm);
+    canvas.drawCircle(tip, 9, arm..style = PaintingStyle.fill);
+  }
+
+  @override
+  bool shouldRepaint(_ToolPainter old) => old.deg != deg;
 }

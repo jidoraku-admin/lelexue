@@ -63,6 +63,7 @@ class _Loaded {
     this.stepGames = const {},
     this.stepGamesByLesson = const {},
     this.maxGames = 2,
+    this.activities = const <String>{},
   ]);
   final Set<String> unavailable;
 
@@ -74,6 +75,9 @@ class _Loaded {
 
   /// 课页每课最多显示的动手游戏数（EN-T-513 减入口）。
   final int maxGames;
+
+  /// 课本活动（EN-T-511）：不计入每课游戏上限。
+  final Set<String> activities;
   final Map<int, LessonScript> scripts;
   final Map<int, List<String>> play;
   final Map<String, String> banks;
@@ -106,11 +110,23 @@ class _LessonListPageState extends State<LessonListPage> {
     var stepGames = const <String, String>{};
     var byLesson = const <int, Map<String, String>>{};
     var maxGames = 2;
+    final activities = <String>{};
     try {
       final src = await englishBundle.loadString(
         'assets/data/lesson_play.json',
       );
       play = parseLessonPlay(src);
+      // 只在本单元出现的活动（EN-T-511）：并进本课的玩法清单。
+      final unitKey = widget.assetPath
+          .substring(widget.assetPath.lastIndexOf('/') + 1)
+          .replaceAll('.json', '');
+      parseLessonPlayForUnit(src, unitKey).forEach((n, ids) {
+        activities.addAll(ids);
+        play = {
+          ...play,
+          n: [...?play[n], ...ids.where((i) => !(play[n] ?? const []).contains(i))],
+        };
+      });
       stepGames = parseLessonStepGames(src);
       byLesson = parseLessonStepGamesByLesson(src);
       maxGames = parseLessonMaxGames(src);
@@ -131,6 +147,7 @@ class _LessonListPageState extends State<LessonListPage> {
       stepGames,
       byLesson,
       maxGames,
+      activities: activities,
     );
   }
 
@@ -337,7 +354,7 @@ class _LessonListPageState extends State<LessonListPage> {
     if (step.isBank) {
       await Navigator.of(context).push<void>(
         MaterialPageRoute(
-          builder: (_) => _BankStepPage(
+          builder: (_) => BankStepPage(
             step: step,
             onFinished: (score, total) async {
               d.progress.record(step.level.id, bankStepStars(score, total));
@@ -742,12 +759,16 @@ class _LessonListPageState extends State<LessonListPage> {
 
   /// 动手玩（EN-T-386）：本课「练」里的游戏玩法，数据来自 lesson_play.json。
   List<Widget> _playRow(_Loaded d, Lesson lesson) {
-    final games = [
+    List<MapEntry<String, LessonPlayGame>> pick(bool activity) => [
       for (final id in d.play[lesson.number] ?? const <String>[])
         // EN-T-505：本单元没有数据的游戏不显示（灰按钮像内部备注，点不动）。
-        if (lessonPlayGames[id] != null && !d.unavailable.contains(id))
+        if (d.activities.contains(id) == activity &&
+            lessonPlayGames[id] != null &&
+            !d.unavailable.contains(id))
           MapEntry(id, lessonPlayGames[id]!),
-    ].take(d.maxGames).toList(); // EN-T-513：每课只留前几个有数据的游戏
+    ];
+    // EN-T-513：每课只留前几个有数据的游戏；课本活动（EN-T-511）不计入上限。
+    final games = [...pick(false).take(d.maxGames), ...pick(true)];
     if (games.isEmpty) return const [];
     return [
       Wrap(
@@ -843,16 +864,17 @@ class _LessonListPageState extends State<LessonListPage> {
 }
 
 /// 听选、补全对话步骤的作答页：题目只含本课题，作答完成后回写本步骤星级。
-class _BankStepPage extends StatefulWidget {
-  const _BankStepPage({required this.step, required this.onFinished});
+@visibleForTesting
+class BankStepPage extends StatefulWidget {
+  const BankStepPage({super.key, required this.step, required this.onFinished});
   final LessonStep step;
   final Future<void> Function(int score, int total) onFinished;
 
   @override
-  State<_BankStepPage> createState() => _BankStepPageState();
+  State<BankStepPage> createState() => _BankStepPageState();
 }
 
-class _BankStepPageState extends State<_BankStepPage> {
+class _BankStepPageState extends State<BankStepPage> {
   final SpeechPlayer _speech = SpeechPlayer();
 
   @override
@@ -875,9 +897,13 @@ class _BankStepPageState extends State<_BankStepPage> {
     } catch (_) {
       page = null;
     }
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.step.level.title)),
-      body: SafeArea(child: page ?? const Center(child: Text('这类题暂时打不开'))),
+    // EN-T-490 ②：套课内外框，顶栏带「学→练→闯」环节条（听选、补全对话属「练」）。
+    return LessonScaffold(
+      subject: 'english',
+      title: widget.step.level.title,
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: page ?? const Center(child: Text('这类题暂时打不开')),
     );
   }
 }

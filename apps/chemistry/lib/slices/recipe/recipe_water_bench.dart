@@ -148,8 +148,8 @@ void paintWaterScene(Canvas canvas, Map<String, String> st) {
 
   tube(_negX, negGas);
   tube(_posX, posGas);
-  text('负极', const Offset(_negX - 8, 158), 9);
-  text('正极', const Offset(_posX + 6, 158), 9);
+  text('负极 －', const Offset(_negX - 10, 158), 9);
+  text('正极 ＋', const Offset(_posX + 2, 158), 9);
 
   // 通电后两极的气泡
   if (s('power', 'off') == 'on' && full) {
@@ -169,6 +169,17 @@ void paintWaterScene(Canvas canvas, Map<String, String> st) {
     text('氢气', const Offset(_negX + 1, _waterTop + 8), 9);
     text('氧气', const Offset(_posX + 1, _waterTop - 1), 9);
     text('体积约 2∶1', const Offset(8, 56), 9);
+    // 刻度：负极管 4 格，正极管 2 格
+    for (var i = 1; i <= 4; i++) {
+      final y = _waterTop + i * 14.0;
+      canvas.drawLine(Offset(_negX - 5, y), Offset(_negX, y), line..strokeWidth = 1.2);
+      if (i <= 2) {
+        canvas.drawLine(Offset(_posX - 5, y), Offset(_posX, y), line..strokeWidth = 1.2);
+      }
+    }
+    line.strokeWidth = 2.2;
+    text('4格', const Offset(_negX - 24, _waterTop + 46), 9);
+    text('2格', const Offset(_posX + _tubeW + 3, _waterTop + 18), 9);
   }
   if (s('additive', '0') == '1') {
     text('加了少量氢氧化钠', const Offset(8, 84), 9);

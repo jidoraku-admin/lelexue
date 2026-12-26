@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'pitch_studio/pitch_studio_page.dart';
@@ -26,6 +27,7 @@ import 'concept_ops/thermo_bench_page.dart';
 import 'ch01_lab_puzzle.dart';
 import 'ch01_observation.dart';
 import 'ch01_observation_page.dart';
+import 'physics_settlement.dart';
 import 'ch03_boiling_observation_page.dart';
 import 'ch03_melting_series_page.dart';
 import 'ch03_sublimation_page.dart';
@@ -1091,6 +1093,7 @@ class _CheckedGame extends StatelessWidget {
 
 /// 用已合格的操作游戏当章 Boss：每个场景做成（命中）计一关；
 /// 若配了 [recapAsset]，还要做完一组「练一练」选择题（补上游戏里没练到的知识点）才算过 Boss。
+/// 页头写 Boss 的名字（「闯」阶段）；打完弹出「击败 Boss」战果，可回到课或再玩一轮。
 class GameBoss extends StatefulWidget {
   const GameBoss({
     super.key,
@@ -1098,14 +1101,18 @@ class GameBoss extends StatefulWidget {
     required this.onPassed,
     required this.pageOf,
     this.recapAsset,
+    this.title = 'Boss',
   });
 
   final int needed;
   final VoidCallback onPassed;
-  final Widget Function(TemplateDone done) pageOf;
+  final Widget Function(TemplateDone done, String title) pageOf;
 
   /// 练一练题库文件名（ChoiceLevel 格式）；为空则只看游戏场景。
   final String? recapAsset;
+
+  /// Boss 的名字，用作页头。
+  final String title;
 
   @override
   State<GameBoss> createState() => GameBossState();
@@ -1113,20 +1120,58 @@ class GameBoss extends StatefulWidget {
 
 class GameBossState extends State<GameBoss> {
   final Set<String> _hits = {};
+
+  /// 每个场景第一次做成时是否一次做成（misses 为 0），供战果页算星。
+  final Map<String, bool> _firstTry = {};
   bool _passed = false;
   late bool _recapDone = widget.recapAsset == null;
+  Timer? _defeatTimer;
+
+  @override
+  void dispose() {
+    _defeatTimer?.cancel();
+    super.dispose();
+  }
 
   void _check() {
     if (!_passed && _recapDone && _hits.length >= widget.needed) {
       _passed = true;
       widget.onPassed();
+      // 稍等一下，让玩法页自己的「做对了」反馈先露一下脸，再弹战果。
+      _defeatTimer = Timer(const Duration(milliseconds: 900), () {
+        if (mounted) _showDefeat();
+      });
     }
   }
 
   void _done(TemplateResult r) {
     if (!r.hit) return;
     _hits.add(r.sceneId);
+    _firstTry.putIfAbsent(r.sceneId, () => r.misses == 0);
     _check();
+  }
+
+  void _showDefeat() {
+    Navigator.of(context).push(
+      physicsRoute(
+        LessonScaffold(
+          subject: 'physics',
+          title: widget.title,
+          phase: 2,
+          onClose: () => Navigator.of(context).maybePop(),
+          body: PhysicsSettlement(
+            key: const Key('boss-defeated'),
+            results: _firstTry.values.toList(),
+            summaryLine: '击败 Boss！${_hits.length} 关全部做成。',
+            onReplay: () => Navigator.of(context).pop(),
+            onBackToLesson: () {
+              Navigator.of(context).pop(); // 关掉战果页
+              Navigator.of(context).maybePop(); // 回到课
+            },
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> _openRecap() async {
@@ -1158,7 +1203,7 @@ class GameBossState extends State<GameBoss> {
 
   @override
   Widget build(BuildContext context) {
-    final game = widget.pageOf(_done);
+    final game = widget.pageOf(_done, widget.title);
     if (_recapDone) return game;
     return Column(
       children: [
@@ -1325,22 +1370,32 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
   'ch02_boss' => GameBoss(
     needed: 5,
     recapAsset: 'boss-recap-ch02.json',
+    title: '第二章 Boss：声现象综合挑战',
     onPassed: onPassed,
-    pageOf: (done) => _CheckedGame(
+    pageOf: (done, title) => _CheckedGame(
       'pitch_console',
-      (c, f) => PitchConsolePage(check: c, onCheckPassed: f, onDone: done),
+      (c, f) => PitchConsolePage(
+        check: c,
+        onCheckPassed: f,
+        onDone: done,
+        titleOverride: title,
+        phase: 2,
+      ),
     ),
   ),
   'ch03_boss' => GameBoss(
     needed: 4,
     recapAsset: 'boss-recap-ch03.json',
+    title: '第三章 Boss：物态变化综合挑战',
     onPassed: onPassed,
-    pageOf: (done) => _CheckedGame(
+    pageOf: (done, title) => _CheckedGame(
       'heat_control',
       (c, f) => T4CurvePage(
         check: c,
         onCheckPassed: f,
         onDone: done,
+        titleOverride: title,
+        phase: 2,
         sceneIds: const ['water', 'freeze', 'wax', 'keep'],
       ),
     ),
