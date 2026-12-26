@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'recipe_test_helpers.dart';
 import 'package:lelexue_chemistry/content/recipe_data.dart';
 import 'package:lelexue_chemistry/learn/challenge_progress.dart';
 import 'package:lelexue_chemistry/slices/recipe/recipe_page.dart';
@@ -58,6 +59,7 @@ void main() {
         );
       }
     }
+    await finishIfPending(tester);
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     expect(p.isCleared('u02.a1'), isTrue);
   });
