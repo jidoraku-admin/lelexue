@@ -29,7 +29,7 @@
      "text": "蓝色"
     },
     {
-     "text": "橙红色"
+     "text": "橙色"
     }
    ],
    "answer": {
@@ -62,7 +62,7 @@
    },
    "options": [
     {
-     "text": "橙红色"
+     "text": "橙色"
     },
     {
      "text": "蓝色"
@@ -79,7 +79,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "Sarah 说 I like orange.。"
+    "text": "Chen Jie 说 I like orange."
    },
    "source": {
     "origin": "original",
@@ -146,7 +146,7 @@
    },
    "options": [
     {
-     "text": "橙红色"
+     "text": "橙色"
     },
     {
      "text": "蓝色"

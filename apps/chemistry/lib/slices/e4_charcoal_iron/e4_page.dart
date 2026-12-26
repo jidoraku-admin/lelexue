@@ -63,6 +63,7 @@ class _E4PageState extends State<E4Page> {
           );
         }
         return QuizPage(
+          experiment: true,
           title: 'E4 木炭、铁丝在氧气中燃烧',
           questions: data.questions,
           scoring: widget.scoring,

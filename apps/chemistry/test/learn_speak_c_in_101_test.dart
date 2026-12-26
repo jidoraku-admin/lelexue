@@ -37,6 +37,24 @@ void main() {
     expect(screens, greaterThan(0));
   });
 
+  test('u02–u07 每单元至少一屏接了看动画（animKey 有对应脚本）', () {
+    for (var u = 2; u <= 7; u++) {
+      final d = jsonDecode(File('$_dir/unit0$u.json').readAsStringSync());
+      final keys = <String>[
+        for (final l in d['lessons'] as List)
+          for (final s in l['screens'] as List)
+            if (s['animKey'] != null) s['animKey'] as String,
+      ];
+      expect(keys, isNotEmpty, reason: 'u0$u');
+      for (final k in keys) {
+        expect(
+          File('assets/rj/g9a/data/animations/$k.json').existsSync(),
+          isTrue,
+        );
+      }
+    }
+  });
+
   test('讲解脚本每课带演示数据（缺的列待补，不假装已有）', () {
     final d = jsonDecode(File('$_dir/explain_scripts.json').readAsStringSync());
     final missing = [

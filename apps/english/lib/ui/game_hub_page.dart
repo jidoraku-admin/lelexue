@@ -252,7 +252,7 @@ class _GameHubPageState extends State<GameHubPage> {
       ),
       _Game(
         title: '考场切磋',
-        desc: '本单元考场：用拼词、拼句、摆放过三式，通过得一页古籍。',
+        desc: '本单元考场：用拼词、拼句、摆放过三式，通过后带走本局学到的内容。',
         icon: Icons.school,
         page: ExamHallPage(assetPath: assetPath),
       ),

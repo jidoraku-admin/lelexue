@@ -63,7 +63,7 @@ void main() {
     expect(done, 1);
     expect(miss, 0);
     expect(find.byKey(const Key('lc-done')), findsOneWidget);
-    expect(find.textContaining('3+2=5'), findsOneWidget); // 消行时说明为什么能消
+    expect(find.textContaining('2+3=5'), findsOneWidget); // 消行时说明为什么能消
   });
 
   testWidgets('摆进死局会提示；「撤一步」「重摆这关」都不扣星、不算答错', (tester) async {

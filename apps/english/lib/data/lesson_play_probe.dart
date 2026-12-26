@@ -13,6 +13,9 @@ const _unitDataFiles = {
   'match_clear': 'match_clear.json',
 };
 
+/// 课本小活动（EN-T-511）：数据在 textbook_activities.json 的 `units.<unit>.<活动>`。
+const _activityIds = {'listen_do', 'count_parts', 'odd_even'};
+
 Future<Set<String>> unavailableLessonGames(
   String assetPath,
   Iterable<String> ids,
@@ -30,6 +33,14 @@ Future<Set<String>> unavailableLessonGames(
         final u = (j as Map)['units'];
         final unit = u is Map ? u[unitKey] : null;
         ok = unit is Map && unit.isNotEmpty;
+      } else if (_activityIds.contains(id)) {
+        final j = jsonDecode(
+          await englishBundle.loadString('${dir}textbook_activities.json'),
+        );
+        final u = (j as Map)['units'];
+        final unit = u is Map ? u[unitKey] : null;
+        final act = unit is Map ? unit[id] : null;
+        ok = act is Map && (act['questions'] as List? ?? const []).isNotEmpty;
       } else if (id == 'fish_food') {
         final j = jsonDecode(await englishBundle.loadString(assetPath));
         ok = foodItemsFromJson(j as Map<String, dynamic>) != null;

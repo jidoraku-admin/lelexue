@@ -167,4 +167,25 @@ void main() {
     expect(_answer(q), '山坡');
     expect(q['options'], isNot(contains('炎热')));
   });
+
+  test('第七批：U4 sfx45 绍兴、U2 sfw56 已删；U3/U4 sfx17 换教材词', () {
+    expect(jsonEncode(_json('chinese-unit2.json')), isNot(contains('"id":"sfw56"')));
+    expect(jsonEncode(_json('chinese-unit4.json')), isNot(contains('绍兴')));
+    final a = _byId(_json('chinese-unit3.json'), 'sfx17');
+    expect(a['sentence'], contains('包___'));
+    expect(_answer(a), '括');
+    final b = _byId(_json('chinese-unit4.json'), 'sfx17');
+    expect(b['sentence'], contains('细___慢咽'));
+    expect(_answer(b), '嚼');
+  });
+
+  test('第八批：接龙 u1.i201 换「古老→老师」，i203 去掉汽笛改第 2 课，u3.i303 已删', () {
+    String raw(String f) => File('assets/tongbian/g3a/$f').readAsStringSync();
+    final u1 = raw('chinese-unit1-wordchain-items.json');
+    expect(u1, isNot(contains('汽笛')));
+    expect(u1, isNot(contains('炎热')));
+    expect(u1, contains('古老'));
+    expect(raw('chinese-unit3-wordchain-items.json'),
+        isNot(contains('chinese.g3a.u03.i303')));
+  });
 }

@@ -40,9 +40,9 @@ void main() {
     );
   });
 
-  test('解析 4 题，每题至少有一张可接的牌', () {
+  test('解析 3 题，每题至少有一张可接的牌', () {
     final rounds = load();
-    expect(rounds.length, 4);
+    expect(rounds.length, 3);
     for (final r in rounds) {
       expect(r.linkCount, greaterThan(0));
     }
@@ -150,7 +150,7 @@ void main() {
     await tester.ensureVisible(find.byKey(const ValueKey('chain-next')));
     await tester.tap(find.byKey(const ValueKey('chain-next')));
     await tester.pump();
-    expect(find.textContaining('第 2/4 题'), findsOneWidget);
+    expect(find.textContaining('第 2/3 题'), findsOneWidget);
   });
 
   testWidgets('A3：接完一题稍停后自动进下一题，不必点按钮', (tester) async {
@@ -167,7 +167,7 @@ void main() {
     }
     expect(find.byKey(const ValueKey('chain-done')), findsOneWidget);
     await tester.pump(autoNextDelayForTest + const Duration(milliseconds: 50));
-    expect(find.textContaining('第 2/4 题'), findsOneWidget);
+    expect(find.textContaining('第 2/3 题'), findsOneWidget);
     expect(find.byKey(const ValueKey('chain-done')), findsNothing);
   });
 }

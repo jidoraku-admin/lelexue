@@ -62,6 +62,58 @@ void main() {
     expect(jsonEncode(q['explanation']).contains('Sarah'), isFalse);
   });
 
+  // 第二批：jp006 / jp002 / ch023 / tr002 / lc016
+  Map qq(String f, String id) {
+    final d = jsonDecode(
+      File('assets/data/pep/question_bank/$f.json').readAsStringSync(),
+    ) as Map;
+    return (d['questions'] as List).cast<Map>().firstWhere(
+      (q) => q['id'] == id,
+    );
+  }
+
+  String txt(Object? m) => (m as Map)['text'] as String;
+
+  test('U6 jp006 题干问 Sarah（对话里没有 Chen Jie）', () {
+    final t = txt(
+      qq('unit6_judge_passage', 'english.g3.pep.u06.jp006')['stem'],
+    );
+    expect(t.contains('Chen Jie'), isFalse);
+    expect(t.contains('Sarah 数到了几'), isTrue);
+  });
+
+  test('U5 jp002 解析说话人是 Chen Jie 且无双标点', () {
+    final e = txt(
+      qq('unit5_judge_passage', 'english.g3.pep.u05.jp002')['explanation'],
+    );
+    expect(e.contains('Chen Jie'), isTrue);
+    expect(e.contains('.。'), isFalse);
+  });
+
+  test('U4 ch023 解析不再引用不存在的句子', () {
+    final e = txt(
+      qq('unit4_choose', 'english.g3.pep.u04.ch023')['explanation'],
+    );
+    expect(e.contains('Plants can give us many things'), isFalse);
+  });
+
+  test("U6 tr002 接受 I'm eight.", () {
+    final a =
+        (qq('unit6_transform', 'english.g3.pep.u06.tr002')['answer']
+                as Map)['accepted']
+            as List;
+    expect(a, containsAll(["I'm eight.", 'I am eight.']));
+  });
+
+  test('U6 lc016 干扰项与「谁在说」同类', () {
+    final o =
+        (qq('unit6_listen_choose', 'english.g3.pep.u06.lc016')['options']
+                as List)
+            .map(txt)
+            .toList();
+    expect(o, ['店员', '老师', '同学']);
+  });
+
   test('U5/U6 Project 与 Self-check 题按 p58–59、p70–71 改写，不再画星/蜡烛数年龄', () {
     String bank(String f) =>
         File('assets/data/pep/question_bank/$f.json').readAsStringSync();
@@ -78,5 +130,38 @@ void main() {
       expect(s, isNot(contains('翻翻')));
       expect(s, isNot(contains('蜡烛')));
     }
+  });
+
+  test('U5/U6 重复题已去重（U5 cd009 并入 cd001、U6 lc009/lc012 改成不同音频；U6 cd006 不再与 ch003 同题）', () {
+    Map<String, dynamic> load(String f) => jsonDecode(
+      File('assets/data/pep/question_bank/$f.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    List<String> ids(String f) => [
+      for (final q in load(f)['questions'] as List) q['id'] as String,
+    ];
+    // 同音频同形式的重复题不再并存：U6 听选音频不重复，U5 填对话题干不重复。
+    List<String> keys(String f, String Function(Map<String, dynamic>) k) => [
+      for (final q in load(f)['questions'] as List)
+        k(q as Map<String, dynamic>),
+    ];
+    final audios = keys(
+      'unit6_listen_choose',
+      (q) => q['stem']['audio'] as String,
+    );
+    expect(audios.where((a) => a == 'How many apples?').length, 1);
+    expect(audios.where((a) => a == 'One, two, three.').length, 1);
+    final stems = keys(
+      'unit5_complete_dialogue',
+      (q) => q['stem']['text'] as String,
+    );
+    expect(stems.toSet().length, stems.length);
+    expect(ids('unit5_complete_dialogue').length, 7);
+    final cd6 = (load('unit6_complete_dialogue')['questions'] as List)
+        .firstWhere((q) => (q['id'] as String).endsWith('cd006'));
+    expect(cd6['stem']['text'], contains('Five, six'));
+    expect(
+      (cd6['options'] as List)[cd6['answer']['index'] as int]['text'],
+      'seven',
+    );
   });
 }
