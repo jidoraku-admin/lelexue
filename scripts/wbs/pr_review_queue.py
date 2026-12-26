@@ -6,6 +6,9 @@
 - 归属：按分支前缀（docs/automation/subjects.json 的 branch_prefix）；bot/<科目>- 前缀同样归该科目；
   其余（plan/、wbs/ 等基础设施分支）归 shared。
 - 审核结论：PR 评论或 review 中，正文含 head sha 前 7 位，且含「审核结论」「审核通过」「审核不通过」「需修改」之一。
+- CI 还没跑完（flutter 检查未完成，或「PR Flutter 检查」工作流运行还在排队/运行）的 PR 暂不入队：
+  审核太早会得出「需修改（待 CI）」，之后没人重审（#7186 因此多次被拒）。CI 跑完后才入队；
+  正文含「待 CI」的旧结论不算审核结论，CI 跑完后会重新入队。
 - 每个 PR 一条，互不依赖；调用方可按条并行派给本科审核泳道。
 - 不依赖 WBS 状态字符串与正则，也不需要「待审」行；找不到对应审核行不影响入队。
 """
@@ -36,7 +39,27 @@ def subject_of(ref, keys_prefixes):
 
 def has_verdict(texts, sha):
     short = sha[:7]
-    return any(short in t and any(k in t for k in VERDICT) for t in texts)
+    # 「待 CI」的结论是因为检查没跑完而没给出实质结论，不算已审
+    return any(short in t and any(k in t for k in VERDICT) and "待 CI" not in t
+               and "待CI" not in t for t in texts)
+
+
+def ci_pending(sha):
+    """该 head 的 CI 是否还没跑完：flutter 检查未完成，或「PR Flutter 检查」运行未结束（排队时检查尚未创建）。"""
+    try:
+        cr = subprocess.run(
+            ["gh", "api", "repos/%s/commits/%s/check-runs?per_page=100" % (REPO, sha),
+             "--jq", '[.check_runs[]|select(.name=="flutter")|.status]|join(",")'],
+            capture_output=True, text=True, check=True).stdout.strip()
+        if cr and any(x != "completed" for x in cr.split(",")):
+            return True
+        runs = subprocess.run(
+            ["gh", "api", "repos/%s/actions/runs?head_sha=%s&per_page=50" % (REPO, sha),
+             "--jq", '[.workflow_runs[]|select(.name=="PR Flutter 检查" and .status!="completed")]|length'],
+            capture_output=True, text=True, check=True).stdout.strip()
+        return int(runs or 0) > 0
+    except Exception:
+        return False  # 查不到就按原行为入队，不因接口抖动让 PR 永远没人审
 
 
 def build_queue(key="all"):
@@ -53,6 +76,8 @@ def build_queue(key="all"):
         texts = [c.get("body") or "" for c in gh_list("repos/%s/issues/%d/comments?per_page=100" % (REPO, n))]
         texts += [r.get("body") or "" for r in gh_list("repos/%s/pulls/%d/reviews?per_page=100" % (REPO, n))]
         if has_verdict(texts, sha):
+            continue
+        if ci_pending(sha):
             continue
         queue.append({"pr": n, "subject": subj, "head_sha": sha, "title": pr["title"]})
     return queue
