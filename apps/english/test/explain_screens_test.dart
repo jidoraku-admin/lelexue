@@ -12,6 +12,12 @@ void main() {
     expect(many.words, isNotEmpty);
   });
 
+  test('没有专门图标但有插画的词（elephant）用插画配图', () {
+    final v = explainScreenVisual('elephant', Icons.menu_book);
+    expect(v.words, ['elephant']);
+    expect(v.arts.single, endsWith('elephant.svg'));
+  });
+
   testWidgets('本屏无英文词时，兜底配图仍给出专门图标', (tester) async {
     final lesson = (await tester.runAsync(
       () => loadExplainLesson('Unit 1', 1),
