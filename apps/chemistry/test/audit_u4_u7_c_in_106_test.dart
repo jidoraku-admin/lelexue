@@ -41,6 +41,11 @@ void main() {
     expect(ps.contains('把二氧化碳和水转化为有机物'), isFalse);
     final fw = File('${d}chemistry_fragment_words.json').readAsStringSync();
     expect(fw.contains('转化为有机物'), isFalse);
+    final ps47 =
+        File('${d}chemistry_pour_sort_u4_7.json').readAsStringSync();
+    expect(ps.contains('合成有机物'), isFalse);
+    expect(ps47.contains('转变成有机物'), isFalse);
+    expect(ps47.contains('把有机物氧化'), isFalse);
   });
 
   test('O4：电解水题与学页、图鉴不再出现「电解质」', () {
