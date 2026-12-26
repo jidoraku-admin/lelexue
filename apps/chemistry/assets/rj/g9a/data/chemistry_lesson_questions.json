@@ -1487,20 +1487,6 @@
       "explanation": "氧气支持燃烧，使燃着的木条燃烧更旺；氢气能燃烧，火焰呈淡蓝色。"
     },
     {
-      "id": "lq-u04-l2-16",
-      "lesson": "u04.l2",
-      "knowledgePointId": "chemistry.g9.v1.u04.k005",
-      "level": 3,
-      "prompt": "在氢气燃烧的火焰上方罩一个干燥的冷烧杯，杯壁出现水雾。这个现象说明？",
-      "options": [
-        "氢气燃烧生成了水",
-        "氢气燃烧生成了氧气",
-        "烧杯本身会产生水"
-      ],
-      "answerIndex": 0,
-      "explanation": "杯壁的水雾是氢气燃烧生成的水，与电解水互为逆过程，都说明水由氢、氧两种元素组成。"
-    },
-    {
       "id": "lq-u04-l2-13",
       "lesson": "u04.l2",
       "knowledgePointId": "chemistry.g9.v1.u04.k005",
@@ -6455,6 +6441,20 @@
       ],
       "answerIndex": 1,
       "explanation": "化学变化中分子分成原子、原子重新组合，原子的种类和数目不变，分子的种类改变。"
+    },
+    {
+      "id": "lq-u04-l2-30",
+      "lesson": "u04.l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 3,
+      "prompt": "电解水时，负极与正极收集到的气体体积之比约为？",
+      "options": [
+        "1∶2",
+        "2∶1",
+        "1∶1"
+      ],
+      "answerIndex": 1,
+      "explanation": "负极产生氢气、正极产生氧气，体积比约为 2∶1。"
     },
     {
       "id": "lq-u02-l1-c53-01",

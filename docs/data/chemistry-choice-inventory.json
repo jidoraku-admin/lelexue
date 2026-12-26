@@ -1289,18 +1289,6 @@
    "status": "已有操作式覆盖"
   },
   {
-   "id": "lq-u04-l2-16",
-   "source": "chemistry_lesson_questions.json",
-   "lesson": "u04.l2",
-   "knowledgePointId": "chemistry.g9.v1.u04.k005",
-   "kpMap": [
-    "KP-103"
-   ],
-   "optionCount": 3,
-   "prompt": "在氢气燃烧的火焰上方罩一个干燥的冷烧杯，杯壁出现水雾。这个现象说明？",
-   "status": "已有操作式覆盖"
-  },
-  {
    "id": "lq-u04-l2-13",
    "source": "chemistry_lesson_questions.json",
    "lesson": "u04.l2",
@@ -4344,7 +4332,8 @@
    "lesson": "u07.l1",
    "knowledgePointId": "chemistry.g9.v1.u07.k005",
    "kpMap": [
-    "KP-178"
+    "KP-178",
+    "KP-179"
    ],
    "optionCount": 3,
    "prompt": "下列变化中，属于放出热量的化学反应是？",
@@ -5589,6 +5578,16 @@
    ],
    "optionCount": 3,
    "prompt": "用微观示意图表示水分子分解：水分子分解、原子重新组合后，下列哪项不变？",
+   "status": "需换"
+  },
+  {
+   "id": "lq-u04-l2-30",
+   "source": "chemistry_lesson_questions.json",
+   "lesson": "u04.l2",
+   "knowledgePointId": "chemistry.g9.v1.u04.k005",
+   "kpMap": [],
+   "optionCount": 3,
+   "prompt": "电解水时，负极与正极收集到的气体体积之比约为？",
    "status": "需换"
   },
   {
@@ -7888,10 +7887,12 @@
    "source": "chemistry_unit7_questions.json#U7B",
    "lesson": "单元题组 U7B",
    "knowledgePointId": "chemistry.g9.v1.u07.k005",
-   "kpMap": [],
+   "kpMap": [
+    "KP-179"
+   ],
    "optionCount": 3,
    "prompt": "生石灰与水反应，用手摸试管外壁会感觉？",
-   "status": "需换"
+   "status": "已有操作式覆盖"
   },
   {
    "id": "u7b-q6",
