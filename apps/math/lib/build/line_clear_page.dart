@@ -167,6 +167,10 @@ class _LineClearPageState extends State<LineClearPage> {
       );
       _hand = h.hand;
       _placed = h.placed;
+      _cleared = _board.rows.length < widget.item.capacities.length
+          ? widget.item.capacities.length - _board.rows.length
+          : 0;
+      _combo = 0;
       _selected = null;
       _ghosts.clear();
       _msg = '撤回一步了。';
@@ -180,6 +184,8 @@ class _LineClearPageState extends State<LineClearPage> {
     _hand = List.of(widget.item.pieces);
     _placed = _newPlaced();
     _selected = null;
+    _cleared = 0;
+    _combo = 0;
     _ghosts.clear();
     _msg = '重摆好了，先点一块，再点要放的那一行。';
   });
@@ -189,6 +195,8 @@ class _LineClearPageState extends State<LineClearPage> {
       !_board.isDone &&
       !LineClearBoard.solvable([for (final r in _board.rows) r.left], _hand);
   String _msg = '先点一块，再点要放的那一行。';
+  int _cleared = 0; // 本关已消掉的行数
+  int _combo = 0; // 连消：连续几步都消了行；中间放了没消掉的块就清零
   // 刚消掉的行：淡出约 0.4 秒并带小星星，结束后移除（减少动画时不显示）。
   final List<(int, int)> _ghosts = []; // (编号, 消掉那行的格数)
   int _ghostSeq = 0;
@@ -222,12 +230,19 @@ class _LineClearPageState extends State<LineClearPage> {
           _hand.removeAt(s);
           _selected = null;
           _placed[r].add(size);
+          _combo = 0;
           _msg = '放好了。';
           if (_stuck) _msg = _stuckMsg;
         case PlaceOutcome.cleared:
           _hand.removeAt(s);
           _selected = null;
-          _msg = '凑满啦！${[..._placed[r], size].join('+')}=$cap，这一行消掉！';
+          _cleared++;
+          _combo++;
+          final parts = [..._placed[r], size]..sort();
+          _msg = '凑满啦！${parts.join('+')}=$cap，这一行消掉！';
+          if (_combo >= 2 && !_board.isDone) {
+            _msg = '$_msg 连消 $_combo 行，真棒！';
+          }
           _placed.removeAt(r); // 棋盘消行后行下标整体前移
           if (_stuck) _msg = _stuckMsg;
           if (LineClearEffects.enabled.value) {
@@ -338,6 +353,12 @@ class _LineClearPageState extends State<LineClearPage> {
                   ),
                 ),
             ],
+          ),
+        if (_cleared > 0)
+          Text(
+            _combo >= 2 ? '已消 $_cleared 行 · 连消 ×$_combo' : '已消 $_cleared 行',
+            key: const Key('lc-combo'),
+            style: const TextStyle(fontWeight: FontWeight.w800),
           ),
         Text(_msg, key: const Key('lc-msg')),
         if (!_board.isDone)
