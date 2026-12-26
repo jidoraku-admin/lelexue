@@ -141,7 +141,8 @@ class _TripleClearPageState extends State<TripleClearPage> {
           final total = r.totalGroups;
           return EnglishSettlement(
             key: const ValueKey('triple-clear-result'),
-            firstTryCorrect: (total - r.misses).clamp(0, total),
+            // EN-T-505：全清了就至少 1 星（不再「全做完却 0 星，别灰心」）；走弯路多只是星少。
+            firstTryCorrect: tripleClearFirstTry(total: total, misses: r.misses),
             total: total,
             learned: [
               for (final w in r.learned)
@@ -281,7 +282,7 @@ class _TripleClearPageState extends State<TripleClearPage> {
           ),
         ),
       ),
-      TripleKind.picture => wordPicture(c.label, size: 36),
+      TripleKind.picture => wordArtPicture(c.label, size: 40),
       TripleKind.sound => _soundFace(c, index),
     };
     return OutlinedButton(

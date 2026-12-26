@@ -15,6 +15,7 @@ class QuizPage extends StatefulWidget {
     required this.questions,
     required this.scoring,
     this.safetyNotice,
+    this.experiment = false,
     this.guideOpening,
     this.guideCleared,
     this.onBackToLearn,
@@ -30,6 +31,9 @@ class QuizPage extends StatefulWidget {
 
   /// 安全提示：不为空时在每一题（每一步）顶部常驻显示。
   final String? safetyNotice;
+
+  /// 实验类题页才显示「向导提醒」与装置类答错鼓励；普通题页只给题目相关反馈。
+  final bool experiment;
 
   /// 向导（烧杯或氧博士）的开场台词，显示在第一题之前。
   final String? guideOpening;
@@ -162,7 +166,7 @@ class _QuizPageState extends State<QuizPage> {
         children: [
           if (!right)
             Text(
-              '向导：$guideWrongLine',
+              '向导：${widget.experiment ? guideWrongLine : '看看上面的解释，找到这道题的关键，下次就能答对。'}',
               key: const Key('guide-wrong'),
               style: const TextStyle(color: LxColors.text),
             ),
@@ -246,12 +250,14 @@ class _QuizPageState extends State<QuizPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          '向导提醒：$guideSafetyLine',
-          key: const Key('guide-safety'),
-          style: const TextStyle(color: LxColors.text),
-        ),
-        const SizedBox(height: 12),
+        if (widget.experiment) ...[
+          Text(
+            '向导提醒：$guideSafetyLine',
+            key: const Key('guide-safety'),
+            style: const TextStyle(color: LxColors.text),
+          ),
+          const SizedBox(height: 12),
+        ],
         if (widget.safetyNotice != null) ...[
           _SafetyBanner(text: widget.safetyNotice!),
           const SizedBox(height: 12),

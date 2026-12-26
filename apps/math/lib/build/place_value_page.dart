@@ -48,7 +48,9 @@ String placeValueFeedback(
   List<int> merged,
 ) {
   final r = judgePlaceValue(item, placed, merged);
-  if (r.correct) return '对啦！十个换一个，进位就是这样来的。';
+  if (r.correct) {
+    return merged.isEmpty ? '对啦！每一位都不满十，不用换。' : '对啦！十个换一个，进位就是这样来的。';
+  }
   if (placed.values.any((c) => c >= 10)) return '这一位够十个了，能换吗？';
   final cfg = placeValueConfigFor(item);
   if (cfg.groupPlaces.any((p) => (groups[p] ?? 0) < item.multiplier)) {
@@ -136,6 +138,8 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
   final Map<int, int> _placed = {};
   final Map<int, int> _groups = {};
   final List<int> _merged = [];
+  String? _note; // 换完一次的提示，不带「视视提示」
+  int? _flash; // 刚换进一块的数位，短暂高亮
 
   int get _count => widget.items.length < widget.groupSize
       ? widget.items.length
@@ -147,6 +151,8 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
     _groups.clear();
     _merged.clear();
     _feedback = null;
+    _note = null;
+    _flash = null;
   }
 
   void _addGroup(int place) {
@@ -155,6 +161,8 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
       _groups[place] = (_groups[place] ?? 0) + 1;
       _placed[place] = (_placed[place] ?? 0) + _item.blocksPerPlace[place];
       _feedback = null;
+      _note = null;
+      _flash = null;
     });
   }
 
@@ -166,6 +174,9 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
       _placed[place + 1] = (_placed[place + 1] ?? 0) + 1;
       _merged.add(place);
       _feedback = null;
+      _note =
+          '十个${placeValueNames[place]}块，换成 1 个${placeValueNames[place + 1]}块！';
+      _flash = place + 1;
     });
   }
 
@@ -185,6 +196,7 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
       if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
     setState(() {
+      _note = null;
       _solved = r.correct;
       _feedback = placeValueFeedback(item, placed, _groups, _merged);
     });
@@ -215,6 +227,7 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
     final item = _item;
     final cfg = placeValueConfigFor(item);
     return MathPinnedActions(
+      key: ValueKey('place-value-q$_index'), // 换题时滚动回顶部
       horizontal: cfg.places >= 4 ? 12 : 24,
       content: Column(
         children: [
@@ -244,10 +257,16 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
             ],
           ),
           const SizedBox(height: 12),
-          _mergeZone(),
+          if (item.carryPlaces.isNotEmpty) _mergeZone(),
+          if (_note != null && _feedback == null) ...[
+            const SizedBox(height: 8),
+            MathEnsureVisible(child: Text(_note!, key: const Key('pv-note'))),
+          ],
           if (_feedback != null) ...[
             const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('place-value-feedback')),
+            MathEnsureVisible(
+              child: Text(_feedback!, key: const Key('place-value-feedback')),
+            ),
             if (!_solved && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('place-value-hint')),
             if (!_solved && widget.onBackToLearn != null)
@@ -295,13 +314,27 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
         (_groups[p] ?? 0) < item.multiplier &&
         !_solved;
     return DragTarget<int>(
-      onWillAcceptWithDetails: (d) => d.data == p && canGroup,
-      onAcceptWithDetails: (d) => _addGroup(p),
+      // 拖错列也接住，告诉孩子这一组该放哪一列（不扣分）。
+      onWillAcceptWithDetails: (d) => !_solved,
+      onAcceptWithDetails: (d) {
+        if (d.data != p) {
+          setState(() {
+            _feedback = null;
+            _note =
+                '这一组是${placeValueNames[d.data]}的块，要放进${placeValueNames[d.data]}那一列哦。';
+          });
+        } else if (canGroup) {
+          _addGroup(p);
+        }
+      },
       builder: (context, candidate, rejected) => Padding(
         padding: const EdgeInsets.all(2),
         child: LxCard(
+          key: Key('pv-col-$p'),
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
-          outlineColor: candidate.isNotEmpty ? LxColors.brandAccent : null,
+          outlineColor: (candidate.isNotEmpty || _flash == p)
+              ? LxColors.brandAccent
+              : null,
           child: Column(
             children: [
               Text(
@@ -316,7 +349,10 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
                   spacing: 2,
                   runSpacing: 2,
                   children: [
-                    for (var k = 0; k < count && k < 40; k++) _block(p),
+                    // 满十的块捆成一束（看得见「十个」），不满十的零散放。
+                    for (var t = 0; t < count ~/ 10 && t < 4; t++)
+                      _tenBundle(p, t),
+                    for (var k = 0; k < count % 10; k++) _block(p),
                   ],
                 ),
               ),
@@ -361,6 +397,28 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
     ),
   );
 
+  Widget _tenBundle(int p, int t) => Container(
+    key: Key('pv-bundle-$p-$t'),
+    padding: const EdgeInsets.all(2),
+    decoration: BoxDecoration(
+      color: const Color(0x33FFB300),
+      border: Border.all(color: const Color(0xFFFFB300), width: 2),
+      borderRadius: BorderRadius.circular(4),
+    ),
+    child: Wrap(
+      spacing: 1,
+      runSpacing: 1,
+      children: [
+        for (var k = 0; k < 10; k++)
+          SizedBox(
+            width: p == 0 ? 8 : 10,
+            height: p == 0 ? 8 : 10,
+            child: _block(p),
+          ),
+      ],
+    ),
+  );
+
   Widget _block(int p) => Container(
     width: p == 0 ? 12 : 16,
     height: p == 0 ? 12 : 16,
@@ -392,7 +450,15 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
       affinity: Axis.vertical,
       feedback: Material(type: MaterialType.transparency, child: chip),
       childWhenDragging: Opacity(opacity: 0.4, child: chip),
-      child: GestureDetector(onTap: onTap, child: chip),
+      child: GestureDetector(
+        onTap: onTap,
+        // 横着拖没有用：告诉孩子这里要上下拖（或点一下）。
+        onHorizontalDragStart: (_) => setState(() {
+          _feedback = null;
+          _note = '这里要上下拖，也可以直接点一下。';
+        }),
+        child: chip,
+      ),
     );
   }
 }

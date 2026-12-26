@@ -60,6 +60,7 @@ Future<void> playAll(
 
 void main() {
   storyTests();
+  bestTests();
   test('归类 Boss 数据（一、四、五、六章）都能读，卡片不少于 15 张（第一章 4 轮，其余 3 轮；二三章 Boss 改用操作游戏）', () {
     for (final n in [1, 4, 5, 6]) {
       final d = load(n);
@@ -114,6 +115,34 @@ void main() {
       ),
       throwsFormatException,
     );
+  });
+}
+
+void bestTests() {
+  testWidgets('再挑战打得差：结算按历史最好的一次算，星级只升不降', (t) async {
+    resetBasketBossBestForTest();
+    final d = load(5);
+    await t.binding.setSurfaceSize(const Size(390, 1400));
+    // 第一次：全对。
+    await t.pumpWidget(host(d));
+    await playAll(t, d, correct: true);
+    expect(find.textContaining('造成 ${d.total} 点伤害'), findsOneWidget);
+    // 第二次进入：只错一张，仍然通过，但结算显示第一次的最好成绩。
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(host(d));
+    var first = true;
+    for (var i = 0; i < d.total; i++) {
+      final b = first ? wrongBasket(d, t) : correctBasket(d, t);
+      first = false;
+      await t.tap(find.byKey(Key('basket-$b')));
+      await t.pump();
+      await t.ensureVisible(find.byKey(const Key('basket-next')));
+      await t.tap(find.byKey(const Key('basket-next')));
+      await t.pump();
+    }
+    expect(find.byKey(const Key('basket-settlement')), findsOneWidget);
+    expect(find.textContaining('造成 ${d.total} 点伤害'), findsOneWidget);
+    resetBasketBossBestForTest();
   });
 }
 

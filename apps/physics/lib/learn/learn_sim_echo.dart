@@ -13,7 +13,7 @@ double echoDelay(double distanceM) => 2 * distanceM / kEchoSpeed;
 /// 回声与原声能否被分开听到。
 bool echoAudible(double distanceM) => echoDelay(distanceM) >= kEchoMinGap;
 
-const List<double> kEchoDistances = [5, 10, 17, 34, 68];
+const List<double> kEchoDistances = [5, 10, 20, 34, 68];
 
 class LearnEchoSim extends StatefulWidget {
   const LearnEchoSim({super.key, required this.hint});
