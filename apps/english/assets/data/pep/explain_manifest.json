@@ -396,12 +396,16 @@
     "data": {
      "steps": [
       {
-       "title": "先问",
+       "title": "水果",
        "text": "Do you like apples? Yes, I do. / No, I don't."
       },
       {
-       "title": "再帮",
-       "text": "How can we help? We can water the flowers. Plants need air, water and sun."
+       "title": "花园",
+       "text": "How can we help? We can water the flowers."
+      },
+      {
+       "title": "阳光",
+       "text": "Plants need air, water and sun."
       }
      ]
     }
