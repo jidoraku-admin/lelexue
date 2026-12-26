@@ -201,6 +201,129 @@
       ]
     },
     {
+      "id": "particle-u04-formula-h2o2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
+      "title": "积木搭化学式：搭出一个过氧化氢分子",
+      "groupSize": 1,
+      "explain": "一个过氧化氢分子由 2 个氢原子和 2 个氧原子构成，化学式 H₂O₂。",
+      "particles": [
+        {
+          "id": "h",
+          "label": "氢原子 H",
+          "atoms": {
+            "H": 1
+          }
+        },
+        {
+          "id": "o",
+          "label": "氧原子 O",
+          "atoms": {
+            "O": 1
+          }
+        }
+      ],
+      "rules": [
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "h",
+            "count": 2
+          },
+          "hint": "氢原子的个数再想想。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "o",
+            "count": 2
+          },
+          "hint": "氧原子的个数再想想。"
+        }
+      ]
+    },
+    {
+      "id": "particle-u04-formula-so2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
+      "title": "积木搭化学式：搭出一个二氧化硫分子",
+      "groupSize": 1,
+      "explain": "一个二氧化硫分子由 1 个硫原子和 2 个氧原子构成，化学式 SO₂。",
+      "particles": [
+        {
+          "id": "s",
+          "label": "硫原子 S",
+          "atoms": {
+            "S": 1
+          }
+        },
+        {
+          "id": "o",
+          "label": "氧原子 O",
+          "atoms": {
+            "O": 1
+          }
+        }
+      ],
+      "rules": [
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "s",
+            "count": 1
+          },
+          "hint": "硫原子的个数再想想。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "o",
+            "count": 2
+          },
+          "hint": "氧原子的个数再想想。"
+        }
+      ]
+    },
+    {
+      "id": "particle-u04-formula-p2o5",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
+      "title": "积木搭化学式：搭出一个五氧化二磷分子",
+      "groupSize": 1,
+      "explain": "一个五氧化二磷分子由 2 个磷原子和 5 个氧原子构成，化学式 P₂O₅。",
+      "particles": [
+        {
+          "id": "p",
+          "label": "磷原子 P",
+          "atoms": {
+            "P": 1
+          }
+        },
+        {
+          "id": "o",
+          "label": "氧原子 O",
+          "atoms": {
+            "O": 1
+          }
+        }
+      ],
+      "rules": [
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "p",
+            "count": 2
+          },
+          "hint": "磷原子的个数再想想。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "o",
+            "count": 5
+          },
+          "hint": "氧原子的个数再想想。"
+        }
+      ]
+    },
+    {
       "id": "particle-u05-mg",
       "knowledgePointId": "chemistry.g9.v1.u05.k004",
       "title": "配平台：镁与氧气生成氧化镁",

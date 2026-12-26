@@ -62,7 +62,7 @@ void main() {
     for (final (lesson, key) in [
       ('u04.l1', 'chem-lesson-u04.l1-spot-U4-X4-1-a'),
       ('u07.a4', 'chem-lesson-u07.a4-dial-U7-X7-1-a'),
-      // 同类粒子台两道以上合成一个连续出题入口（配平 5 题、搭化学式 4 题）。
+      // 同类粒子台两道以上合成一个连续出题入口（配平 5 题、搭化学式 7 题）。
       ('u05.l2', 'chem-lesson-u05.l2-particle-run-particle-u05-mg'),
       // C-IN-74：u04.l1 的粒子台（k002、k003）也已在课内。
       ('u04.l1', 'chem-lesson-u04.l1-particle-run-particle-u04-formula-h2'),
