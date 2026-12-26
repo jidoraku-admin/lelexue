@@ -50,6 +50,17 @@ void main() {
     }
   }
 
+  // 决定 0095：可选起止秒数（一部单元片挂到多课时，本课只放这一段；没填就从头放）。
+  // 只能写在已定稿条目上，0 ≤ startSec < endSec。
+  void checkRange(String where, Map<String, dynamic> e) {
+    final s = e['startSec'], t = e['endSec'];
+    if (s == null && t == null) return;
+    expect(e['status'], '已定稿', reason: '$where 待片不得写起止');
+    expect(s is num && s >= 0, isTrue, reason: '$where startSec');
+    expect(t is num && s is num && t > s, isTrue,
+        reason: '$where endSec 须大于 startSec');
+  }
+
   test('清单与课表逐课一致，无缺无多', () {
     expect(entries.map((e) => e['lessonId']).toSet(), lessonIds());
     expect(entries.length, lessonIds().length);
@@ -58,10 +69,27 @@ void main() {
   test('每个条目状态合规', () {
     for (final e in entries) {
       checkFilm(e['lessonId'] as String, e['explainFilm'] as Map<String, dynamic>);
+      checkRange(e['lessonId'] as String, e['explainFilm'] as Map<String, dynamic>);
+    }
+    // 决定 0095：单元级条目（绪论、跨学科实践等不属于某一课的整部片），可无
+    for (final f in (m['unitFilms'] as List? ?? const []).cast<Map<String, dynamic>>()) {
+      final who = '${f['unit']} ${f['title']}';
+      expect((f['title'] as String? ?? '').isNotEmpty, isTrue, reason: '$who 片名');
+      checkFilm(who, f['film'] as Map<String, dynamic>);
+      checkRange(who, f['film'] as Map<String, dynamic>);
     }
     for (final s in stories) {
       checkFilm(s['unit'] as String, s['storyFilm'] as Map<String, dynamic>);
     }
+  });
+
+  test('起止秒数检查能识别不合规条目（决定 0095）', () {
+    expect(() => checkRange('x', {'status': '待片', 'startSec': 1, 'endSec': 2}),
+        throwsA(isA<TestFailure>()));
+    expect(() => checkRange('x', {'status': '已定稿', 'startSec': 5, 'endSec': 5}),
+        throwsA(isA<TestFailure>()));
+    checkRange('x', {'status': '已定稿', 'startSec': 0, 'endSec': 12.5});
+    checkRange('x', {'status': '待片'});
   });
 
   test('输出已接入/待片课次清单', () {
