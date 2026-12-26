@@ -9,6 +9,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'math_settlement.dart';
+import 'angle_judge.dart' show AngleTarget;
 import 'find_angle_judge.dart';
 
 String findAngleFeedback(FindAngleItem item, Set<String> selected) {
@@ -176,6 +177,7 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
     }
     final item = _item;
     return MathPinnedActions(
+      key: ValueKey('find-angle-q$_index'), // 换题时滚动回顶部
       content: Column(
         children: [
           Text(
@@ -189,12 +191,15 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 12),
-          const MovableAngleTool(),
-          const SizedBox(height: 12),
           Wrap(
             spacing: 12,
             runSpacing: 12,
             children: [for (final c in item.corners) _corner(c)],
+          ),
+          const SizedBox(height: 12),
+          MovableAngleTool(
+            key: ValueKey('tool-$_index'),
+            goal: _toolGoals[_index % _toolGoals.length],
           ),
           if (_solved) ...[
             const SizedBox(height: 8),
@@ -330,8 +335,24 @@ class _AnglePainter extends CustomPainter {
 }
 
 /// 活动角：拖动一条边转一转，和灰色虚线的直角比一比，只说「比直角小 / 是直角 / 比直角大」，不显示度数。
+/// 每题的动手任务轮流换：先拼比直角小的，再拼直角，再拼比直角大的。
+const List<AngleTarget> _toolGoals = [
+  AngleTarget.acute,
+  AngleTarget.right,
+  AngleTarget.obtuse,
+];
+
+String _goalText(AngleTarget g) => switch (g) {
+  AngleTarget.acute => '比直角小',
+  AngleTarget.right => '正好是直角',
+  AngleTarget.obtuse => '比直角大',
+};
+
 class MovableAngleTool extends StatefulWidget {
-  const MovableAngleTool({super.key});
+  const MovableAngleTool({super.key, this.goal});
+
+  /// 动手任务：拖出一个符合要求的角；null 表示自由拖。
+  final AngleTarget? goal;
 
   @override
   State<MovableAngleTool> createState() => _MovableAngleToolState();
@@ -349,8 +370,15 @@ class _MovableAngleToolState extends State<MovableAngleTool> {
     if (a > 175) a = 175;
     // 靠近直角时吸附，方便拖到正好。
     if ((a - 90).abs() < 3) a = 90;
-    setState(() => _deg = a);
+    setState(() {
+      _deg = a;
+      if (widget.goal != null && _kind == widget.goal) _reached = true;
+    });
   }
+
+  bool _reached = false;
+
+  AngleTarget get _kind => classifyAngle(_deg, 0);
 
   String get _label =>
       _deg == 90 ? '正好是直角' : (_deg < 90 ? '比直角小（锐角）' : '比直角大（钝角）');
@@ -361,6 +389,14 @@ class _MovableAngleToolState extends State<MovableAngleTool> {
       key: const Key('find-angle-tool'),
       children: [
         const Text('活动角：拖一拖橙色的边，和虚线的直角比一比'),
+        if (widget.goal != null)
+          Text(
+            _reached
+                ? '拼出来了！这个角${_goalText(widget.goal!)}。'
+                : '试一试：拖出一个${_goalText(widget.goal!)}的角',
+            key: const Key('find-angle-tool-goal'),
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
         GestureDetector(
           key: const Key('find-angle-tool-pad'),
           onPanStart: (d) => _drag(d.localPosition),

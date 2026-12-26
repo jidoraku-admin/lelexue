@@ -48,12 +48,54 @@ class WordDragRound {
   int wrongInWord = 0;
   int totalWrong = 0;
 
+  /// 本词是否点过提示，以及整局点了几次提示（提示按需点按钮才出，用过就不算一次拼对）。
+  bool hintedInWord = false;
+  int totalHints = 0;
+
   /// 一次就拼对的词数（结算页星级用）。
   int firstTryCorrect = 0;
   final List<WordDragItem> learned = [];
   late kit.DragBuildEngine engine;
 
   WordDragItem get current => items[index];
+
+  /// 难度阶段（EN-T-507）：0 看图+词形提示，1 看图但不亮词，2 只听音拼词（无图无中文）。
+  /// 一局平均分成三段，随词序递进；不足三个词时全部是 0。
+  int get stage =>
+      items.length < 3 ? 0 : (index * 3 ~/ items.length).clamp(0, 2);
+
+  /// 听音阶段的干扰字母：取同局里和本词只差一个字母的词（如 big/pig）差异处的字母，
+  /// 没有就取别的词里本词没有的字母；没有可用的返回 null。
+  String? get distractor {
+    final w = current.word.toLowerCase();
+    for (final o in items) {
+      final ow = o.word.toLowerCase();
+      if (ow == w || ow.length != w.length) continue;
+      var diff = -1, n = 0;
+      for (var i = 0; i < w.length; i++) {
+        if (w[i] != ow[i]) {
+          n++;
+          diff = i;
+        }
+      }
+      if (n == 1 && !current.parts.contains(ow[diff])) return ow[diff];
+    }
+    for (final o in items) {
+      for (final ch in o.word.toLowerCase().split('')) {
+        if (RegExp(r'^[a-z]$').hasMatch(ch) && !current.parts.contains(ch)) {
+          return ch;
+        }
+      }
+    }
+    return null;
+  }
+
+  /// 记一次提示（不算答错，但这个词不再算「一次拼对」）。
+  void noteHint() {
+    hintedInWord = true;
+    totalHints++;
+  }
+
   bool get wordDone => engine.completed;
   bool get isFinished => index >= items.length - 1 && wordDone;
   int get total => items.length;
@@ -113,6 +155,7 @@ class WordDragRound {
       ),
     );
     wrongInWord = 0;
+    hintedInWord = false;
     if (simplified) _giveFirst();
   }
 
@@ -139,7 +182,7 @@ class WordDragRound {
   bool noteResult(bool completed) {
     justSimplified = false;
     if (completed) {
-      if (wrongInWord == 0) firstTryCorrect++;
+      if (wrongInWord == 0 && !hintedInWord) firstTryCorrect++;
       learned.add(current);
       return true;
     }

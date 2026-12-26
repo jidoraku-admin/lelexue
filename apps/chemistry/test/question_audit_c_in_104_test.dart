@@ -40,4 +40,33 @@ void main() {
       expect(line.contains(w), isFalse, reason: 'k003-b $w');
     }
   });
+
+  test('T1：试管夹夹持位置按教材 P19（距管口 1/4～1/3 处），不写靠近试管口', () {
+    for (final f in [
+      'recipes.json',
+      'chemistry_step_flow.json',
+      'chemistry_more_sort.json',
+      'chemistry_lab_bench.json',
+      'chemistry_unit1_questions.json',
+    ]) {
+      final s = read(f);
+      expect(s.contains('靠近试管口'), isFalse, reason: f);
+      expect(s.contains('近口处'), isFalse, reason: f);
+    }
+    expect(read('recipes.json').contains('四分之一到三分之一处'), isTrue);
+  });
+
+  test('T14：实验 3-1 统一写「少量品红」，不写一小块/一滴', () {
+    for (final f in [
+      'chemistry_unit3_experiments.json',
+      'chemistry_phenomena.json',
+      'chemistry_lesson_questions.json',
+      '../learn/unit03.json',
+      '../learn/explain_scripts.json',
+    ]) {
+      final s = read(f);
+      expect(s.contains('一小块品红'), isFalse, reason: f);
+      expect(s.contains('一滴品红'), isFalse, reason: f);
+    }
+  });
 }
