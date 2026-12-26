@@ -8,6 +8,7 @@ import 'lx_loading_view.dart';
 
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/caption_store.dart';
 import '../data/dictation_store.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
@@ -38,6 +39,9 @@ class _DictationPageState extends State<DictationPage> {
   late final _store = DictationStore(unitCode: widget.unitCode);
   DictationSession? _session;
   bool _flipped = false;
+
+  /// 本题已听遍数；听满两遍才可翻卡看原文（S-76-a、EN-T-467）。
+  int _played = 0;
   bool _ready = false;
 
   @override
@@ -83,7 +87,9 @@ class _DictationPageState extends State<DictationPage> {
 
   void _speak() {
     final c = _session?.current;
-    if (c != null) _speech.speak(c.text);
+    if (c == null) return;
+    _played++;
+    _speech.speak(c.text);
   }
 
   Future<void> _answer(bool retry) async {
@@ -95,7 +101,10 @@ class _DictationPageState extends State<DictationPage> {
       await _store.save([for (final e in s.items) e.text], s.queue, s.position);
     }
     if (!mounted) return;
-    setState(() => _flipped = false);
+    setState(() {
+      _flipped = false;
+      _played = 0;
+    });
     _speak();
   }
 
@@ -113,6 +122,7 @@ class _DictationPageState extends State<DictationPage> {
         pickDictationSet(pool, preferred: widget.wrongWords),
       );
       _flipped = false;
+      _played = 0;
     });
     _speak();
   }
@@ -160,23 +170,38 @@ class _DictationPageState extends State<DictationPage> {
                   key: const Key('dictation-replay'),
                   expand: false,
                   label: '再听一遍',
-                  onPressed: () => _speech.speak(c.text),
+                  onPressed: () => setState(_speak),
                 ),
                 LxButton.secondary(
                   key: const Key('dictation-slow'),
                   expand: false,
                   label: '慢速听',
-                  onPressed: () => _speech.speakSlow(c.text),
+                  onPressed: () => setState(() {
+                    _played++;
+                    _speech.speakSlow(c.text);
+                  }),
                 ),
               ],
             ),
             const SizedBox(height: 24),
-            if (!_flipped)
+            if (!_flipped) ...[
+              if (englishCaptions.enabled && !englishCaptions.canReveal(_played))
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    '再听 ${englishCaptions.requiredPlays - _played} 遍后可翻卡',
+                    key: const Key('dictation-listen-more'),
+                  ),
+                ),
               LxButton.primary(
                 key: const Key('dictation-flip'),
                 label: '翻卡',
-                onPressed: () => setState(() => _flipped = true),
-              )
+                onPressed: englishCaptions.enabled &&
+                        !englishCaptions.canReveal(_played)
+                    ? null
+                    : () => setState(() => _flipped = true),
+              ),
+            ]
             else ...[
               LxCard(
                 key: const Key('dictation-card'),
