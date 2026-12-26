@@ -383,19 +383,21 @@
    "chantId": "u5-chant",
    "unit": "Unit 5",
    "textbookPage": 82,
-   "title": "Letters and sounds 歌谣：Qq Rr Ss Tt",
+   "title": "Letters and sounds 歌谣：Qq Rr Ss Tt Uu",
    "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。（不抄歌词，例词为自编）",
    "letters": [
     "q",
     "r",
     "s",
-    "t"
+    "t",
+   "u"
    ],
    "exampleWords": [
     "queen",
     "red",
     "sun",
-    "tiger"
+    "tiger",
+    "up"
    ],
    "practice": [
     {
@@ -409,14 +411,14 @@
      "explain": "queen 以 q 开头。"
     },
     {
-     "stem": "哪个词以 t 开头？",
+     "stem": "哪个词以 u 开头？",
      "options": [
       "dog",
       "egg",
-      "tiger"
+      "up"
      ],
      "answer": 2,
-     "explain": "tiger 以 t 开头。"
+     "explain": "up 以 u 开头。"
     }
    ]
   },
@@ -424,10 +426,9 @@
    "chantId": "u6-chant",
    "unit": "Unit 6",
    "textbookPage": 82,
-   "title": "Letters and sounds 歌谣：Uu Vv Ww Xx Yy Zz",
+   "title": "Letters and sounds 歌谣：Vv Ww Xx Yy Zz",
    "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。（不抄歌词，例词为自编）",
    "letters": [
-    "u",
     "v",
     "w",
     "x",
@@ -435,7 +436,6 @@
     "z"
    ],
    "exampleWords": [
-    "up",
     "van",
     "win",
     "box",
@@ -444,14 +444,14 @@
    ],
    "practice": [
     {
-     "stem": "哪个词以 u 开头？",
+     "stem": "哪个词以 v 开头？",
      "options": [
-      "up",
+      "van",
       "pig",
       "sun"
      ],
      "answer": 0,
-     "explain": "up 以 u 开头。"
+     "explain": "van 以 v 开头。"
     },
     {
      "stem": "哪个词以 z 开头？",
