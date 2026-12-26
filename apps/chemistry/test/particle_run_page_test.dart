@@ -13,10 +13,10 @@ void main() {
     File('assets/rj/g9a/data/chemistry_particle_tasks.json').readAsStringSync(),
   );
 
-  test('搭化学式 4 题、配平 5 题，由易到难排在数据里', () {
+  test('搭化学式 7 题、配平 5 题，由易到难排在数据里', () {
     final build = all.where((t) => t.rules.first.type == 'count_equals');
     final bal = all.where((t) => t.rules.first.type == 'balanced');
-    expect(build.length, 4);
+    expect(build.length, 7);
     expect(bal.length, 5);
     expect(build.first.id, 'particle-u04-formula-h2');
     expect(bal.first.id, 'particle-u05-mg');

@@ -148,6 +148,9 @@ void paintWaterScene(Canvas canvas, Map<String, String> st) {
 
   tube(_negX, negGas);
   tube(_posX, posGas);
+  // 电极上常驻的正负号
+  text('－', const Offset(_negX + _tubeW / 2 - 4, 124), 14);
+  text('＋', const Offset(_posX + _tubeW / 2 - 6, 124), 14);
   text('负极 －', const Offset(_negX - 10, 158), 9);
   text('正极 ＋', const Offset(_posX + 2, 158), 9);
 
