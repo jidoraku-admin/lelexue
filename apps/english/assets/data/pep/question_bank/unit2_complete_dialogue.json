@@ -209,11 +209,11 @@
    "level": 2,
    "difficulty": 1,
    "stem": {
-    "text": "A: This is my ____.\nB: Nice to meet you."
+    "text": "A: This is my cousin.\nB: ____"
    },
    "options": [
     {
-     "text": "uncle"
+     "text": "Nice to meet you."
     },
     {
      "text": "Yes, it is."
@@ -227,7 +227,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "介绍家人用 This is my ___.，空里放家人称呼 uncle。"
+    "text": "别人介绍家人，你说 Nice to meet you."
    },
    "source": {
     "origin": "original",
@@ -248,17 +248,17 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "A: Is this your sister?\nB: ____"
+    "text": "A: Is this your sister?\nB: No, it's my ____."
    },
    "options": [
+    {
+     "text": "cousin"
+    },
     {
      "text": "Yes, it is."
     },
     {
-     "text": "Yes, I am."
-    },
-    {
-     "text": "No, it's my sister."
+     "text": "Bye."
     }
    ],
    "answer": {
@@ -266,7 +266,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "Is this ...? 的肯定回答是 Yes, it is.。"
+    "text": "不是的话用 No, it's my ___. 回答，这里是 cousin。"
    },
    "source": {
     "origin": "original",

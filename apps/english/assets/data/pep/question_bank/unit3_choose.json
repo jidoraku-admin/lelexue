@@ -443,11 +443,11 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "别人指着熊猫问 What's this?，应该答："
+    "text": "别人指着猴子问 What's this?，应该答："
    },
    "options": [
     {
-     "text": "It's a panda."
+     "text": "It's a monkey."
     },
     {
      "text": "Yes, I do."
@@ -461,7 +461,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "回答是什么动物用 It's a ___."
+    "text": "问 What's this? 用 It's a ___. 回答，这里是 It's a monkey."
    },
    "source": {
     "origin": "original",
