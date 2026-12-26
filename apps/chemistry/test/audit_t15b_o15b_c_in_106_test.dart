@@ -10,6 +10,12 @@ void main() {
     expect(read('chemistry_fragment_words.json'), isNot(contains('工业的血液')));
   });
 
+  test('T15b：三合一消除化石燃料组无「工业的血液/粮食」', () {
+    final s = read('chemistry_triple_match.json');
+    expect(s, isNot(contains('工业的血液')));
+    expect(s, isNot(contains('工业的粮食')));
+  });
+
   test('O15b：第六单元不出现乙醇（第七单元才教），换成碳酸', () {
     final s = read('chemistry_pour_sort.json');
     final i = s.indexOf('"id": "ps-u06-k001-b"');
