@@ -849,7 +849,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                   ) >=
                   1,
               hasChallenge: recipeIn(_recipes, l.id) != null,
-              challenged: _challenge.isCleared(l.id),
+              challenged: _challenge.isCleared(
+                recipeIn(_recipes, l.id)?.lessonShortId ?? l.id,
+              ),
             ),
         ]),
         total: unitLessons.length,
@@ -1309,7 +1311,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     if (recipe != null) {
       final cardsDone = lessonsOfUnit(n)
           .every((l) => _learnLib[l.id] == null || _learn.isLearned(l.id));
-      final wrong = _challenge.wrongSteps(lesson.id);
+      final wrong = _challenge.wrongSteps(recipe.lessonShortId);
       if (cardsDone || gate.unlockAll) {
         challengeButtons.add(
           _button(
@@ -1379,7 +1381,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           lessonId: lesson.id,
           learned: learned,
           practiced: stars >= 1,
-          challenged: _challenge.isCleared(lesson.id),
+          challenged: _challenge.isCleared(
+            recipeIn(_recipes, lesson.id)?.lessonShortId ?? lesson.id,
+          ),
           challengeOpen: recipeIn(_recipes, lesson.id) != null,
         ),
       if (learnLesson != null)
