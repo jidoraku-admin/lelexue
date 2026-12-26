@@ -886,6 +886,18 @@
         {"id": "safe-gas-leak", "name": "家中燃气泄漏", "symbol": "关阀开窗通风", "picture": "🔥", "reason": "先关阀门再开窗通风，不开电器，避免火花引起爆炸。"},
         {"id": "safe-flour", "name": "面粉加工厂", "symbol": "严禁明火", "picture": "🌾", "reason": "面粉粉尘悬浮在空气中遇明火会急剧燃烧甚至爆炸。"}
       ]
+    },
+    {
+      "id": "tm-u07-k006",
+      "knowledgePointId": "chemistry.g9.v1.u07.k006",
+      "level": 1,
+      "title": "三合一消除：三大化石燃料、状态、图",
+      "explain": "煤、石油、天然气是三大化石燃料，它们都是不可再生的能源，要合理开采、节约使用。",
+      "groups": [
+        {"id": "fossil-coal", "name": "煤", "symbol": "固态，称“工业的粮食”", "picture": "⚫", "reason": "煤是固态的化石燃料，主要含碳元素，被称为“工业的粮食”。"},
+        {"id": "fossil-oil", "name": "石油", "symbol": "液态，称“工业的血液”", "picture": "🛢️", "reason": "石油是液态的混合物，经分馏可得汽油、柴油等，被称为“工业的血液”。"},
+        {"id": "fossil-gas", "name": "天然气", "symbol": "气态，主要成分甲烷", "picture": "🔥", "reason": "天然气是气态的化石燃料，主要成分是甲烷（CH₄）。"}
+      ]
     }
   ]
 }
