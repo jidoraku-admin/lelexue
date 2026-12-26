@@ -45,9 +45,12 @@ void main() {
 
   // CH-127：迁移题多字答案只用词语表内的词，教材无词语表的课（第 3、4、7、9、10、13、19、26 课）不设多字词迁移题，也不要求最少迁移题量。
   final wordTable = {
-    for (final e in (_json(
-      '$testDocsDataDir/chinese-$defaultChineseVolume-word-list.json',
-    )['lessons'] as Map<String, dynamic>).entries)
+    for (final e
+        in (_json(
+                  '$testDocsDataDir/chinese-$defaultChineseVolume-word-list.json',
+                )['lessons']
+                as Map<String, dynamic>)
+            .entries)
       int.parse(e.key): (e.value as List).cast<String>().toSet(),
   };
   final wordTableLessons = wordTable.keys.toSet();
@@ -151,8 +154,9 @@ void main() {
       final fallingIds = <String>[];
       for (final g in groups) {
         for (final m in g) {
-          // 课本园地、识字加油站（P56 口字旁、P93 虫字旁鱼字旁、P107 目字旁）教到、不归本课字表的字。
-          if ('叼啃含螺螃蟹鲤鲫鲨睁眨瞪瞅'.contains(m['char'] as String)) continue;
+          // 课本园地、识字加油站（P56 口字旁、P93 虫字旁鱼字旁、P107 目字旁）教到、不归本课字表的字。 语文园地字（B8）按词语表位置挂第 8、12 课，不在该课识字表。
+          if ('叼啃含螺螃蟹鲤鲫鲨睁眨瞪瞅恒圣萌妥轴阁培厘申介绍宗旨占乏'.contains(m['char'] as String))
+            continue;
           expect(
             lessonChars[m['lesson']],
             contains(m['char']),
@@ -249,9 +253,7 @@ void main() {
         final key = (p['chain'] as Map)['startKey'] as String;
         final table = wordTable[p['lesson']] ?? const <String>{};
         // 决定 0090：来源层级依次为本课 → 同单元 → 本册词语表（取到即止）。
-        final unitTable = {
-          for (final l in unitLessons[u]!) ...?wordTable[l],
-        };
+        final unitTable = {for (final l in unitLessons[u]!) ...?wordTable[l]};
         final volTable = wordTable.values.expand((s) => s).toSet();
         int hit(Set<String> t) => t.where((w) => w.contains(key)).length;
         expect(
