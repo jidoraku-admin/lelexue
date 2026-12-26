@@ -91,7 +91,20 @@ class _ExamHallPageState extends State<ExamHallPage> {
     );
     _message = null;
     _finished = false;
+    _resetListenHelp();
     _speakCurrent();
+  }
+
+  /// 「听不清？看文字」（只在听音摆放一式）：点过一次「再听一遍」或错过一次后出现；
+  /// 看文字不算错，照样能过关。默认先听，静音的课堂也能靠文字完成。
+  int _listenClicks = 0;
+  int _wrongTries = 0;
+  bool _showText = false;
+
+  void _resetListenHelp() {
+    _listenClicks = 0;
+    _wrongTries = 0;
+    _showText = false;
   }
 
   /// 当前题要读的音频文本（拼词读词、拼句读句、摆放读指令）。
@@ -115,6 +128,7 @@ class _ExamHallPageState extends State<ExamHallPage> {
     final s = r.stage;
     final ok = s.noteResult(result.completed);
     setState(() {
+      if (!ok) _wrongTries++;
       _message = ok
           ? '对了！'
           : s.justSimplified
@@ -129,6 +143,7 @@ class _ExamHallPageState extends State<ExamHallPage> {
     final s = r.stage;
     setState(() {
       _message = null;
+      _resetListenHelp();
       if (r.isFinished) {
         _finished = true;
       } else if (s.isFinished) {
@@ -258,10 +273,26 @@ class _ExamHallPageState extends State<ExamHallPage> {
               ),
               TextButton.icon(
                 key: const ValueKey('exam-hall-listen'),
-                onPressed: () => _speech.speak(_audio(s)),
+                onPressed: () {
+                  setState(() => _listenClicks++);
+                  _speech.speak(_audio(s));
+                },
                 icon: const Icon(Icons.volume_up),
                 label: const Text('再听一遍'),
               ),
+              if (s is ListenPlaceStage &&
+                  (_listenClicks >= 1 || _wrongTries >= 1))
+                TextButton(
+                  key: const ValueKey('exam-hall-show-text'),
+                  onPressed: () => setState(() => _showText = !_showText),
+                  child: Text(_showText ? '收起文字' : '听不清？看文字'),
+                ),
+              if (s is ListenPlaceStage && _showText)
+                Text(
+                  s.round.current.prompt,
+                  key: const ValueKey('exam-hall-text'),
+                  textAlign: TextAlign.center,
+                ),
               EnDragScope(
                 child: DragBuildView(
                   key: ValueKey(

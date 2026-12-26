@@ -493,9 +493,13 @@ class DragBuildEngine extends _BaseEngine<DragBuildConfig> {
     _failedStreak = done ? 0 : _failedStreak + 1;
     _completed = done;
     if (c.lockCorrect && !done && per != null) {
+      final before = _locked.length;
       per.forEach((id, ok) {
         if (ok && _placements.containsKey(id)) _locked.add(id);
       });
+      // 锁定后的撤回只回到锁定之后的状态；否则撤回会把已锁定的格子清空，
+      // 锁定格又不能再放，留下「放不进去」的空格（EN-T-515）。
+      if (_locked.length != before) _history.clear();
     }
     final result = BuildResult(
       attempt: _attempt,

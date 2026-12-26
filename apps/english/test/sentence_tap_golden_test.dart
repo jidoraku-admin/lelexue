@@ -38,7 +38,7 @@ void main() {
       for (final i in sentenceTapItemsFromJson(data, 'unit1', count: 99))
         i.zh: i,
     };
-    for (var n = 0; n < 4; n++) {
+    for (var n = 0; n < 5; n++) {
       final zh = (tester.widget(find.byKey(const ValueKey('sentence-tap-zh')))
               as Text)
           .data!;
