@@ -178,4 +178,14 @@ void main() {
     expect(b['sentence'], contains('细___慢咽'));
     expect(_answer(b), '嚼');
   });
+
+  test('第八批：接龙 u1.i201 换「古老→老师」，i203 去掉汽笛改第 2 课，u3.i303 已删', () {
+    String raw(String f) => File('assets/tongbian/g3a/$f').readAsStringSync();
+    final u1 = raw('chinese-unit1-wordchain-items.json');
+    expect(u1, isNot(contains('汽笛')));
+    expect(u1, isNot(contains('炎热')));
+    expect(u1, contains('古老'));
+    expect(raw('chinese-unit3-wordchain-items.json'),
+        isNot(contains('chinese.g3a.u03.i303')));
+  });
 }

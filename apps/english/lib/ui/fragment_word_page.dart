@@ -56,8 +56,8 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
       _round = null;
       return;
     }
-    // 每次再来一组，从词表里轮转着取下一批 3 个词。
-    final off = (_turn * 3) % words.length;
+    // 每次再来一组，从词表里轮转着取下一批 6 个词（本课词在前，不够用已学课的补）。
+    final off = (_turn * 6) % words.length;
     final rotated = [...words.skip(off), ...words.take(off)];
     _turn++;
     _round = FragmentWordRound(words: rotated);
@@ -89,7 +89,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
         case FragmentMove.wrong:
           _wrongInRow++;
           _wordWrong = true;
-          _message = '换一片试试，不扣分。';
+          _message = '换一片试试。';
         case FragmentMove.accepted:
           _wrongInRow = 0;
           _message = null;

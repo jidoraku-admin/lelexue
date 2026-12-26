@@ -1505,17 +1505,6 @@
         "answerIndex": 1
       },
       {
-        "id": "sfw120",
-        "lesson": 16,
-        "sentence": "森林里的树木长得十分___，阳光很难照进来。",
-        "options": [
-          "发展",
-          "周身",
-          "茂密"
-        ],
-        "answerIndex": 2
-      },
-      {
         "id": "sfw121",
         "lesson": 16,
         "sentence": "春天到了，爷爷往果树下撒了一些___。",
@@ -1934,17 +1923,6 @@
         "answerIndex": 0
       },
       {
-        "id": "sfw159",
-        "lesson": 18,
-        "sentence": "我家在中国的___，那里的冬天会下很大的雪。",
-        "options": [
-          "宝库",
-          "东北",
-          "野兔"
-        ],
-        "answerIndex": 1
-      },
-      {
         "id": "sfw160",
         "lesson": 18,
         "sentence": "树林里的树长得___，几乎不见阳光。",
@@ -2251,17 +2229,6 @@
           "宝库"
         ],
         "answerIndex": 2
-      },
-      {
-        "id": "sfw188",
-        "lesson": 18,
-        "sentence": "大森林里的松树长得___，阳光很难照进来。",
-        "options": [
-          "密密层层",
-          "孤零零",
-          "光秃秃"
-        ],
-        "answerIndex": 0
       },
       {
         "id": "sfw189",

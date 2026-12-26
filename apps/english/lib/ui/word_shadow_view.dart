@@ -53,6 +53,9 @@ class _WordShadowViewState extends State<WordShadowView> {
   late final List<GlobalKey> _slotKeys;
   late List<int?> _slotPart;
   late final List<int> _trayOrder;
+  late final int _stage;
+  String? _distractor;
+  final Set<int> _hintSlots = {};
   late bool _revealing;
   int? _flashSlot;
   String? _message;
@@ -71,11 +74,21 @@ class _WordShadowViewState extends State<WordShadowView> {
     final n = _parts.length;
     _slotKeys = List.generate(n, (_) => GlobalKey());
     _slotPart = List<int?>.filled(n, null);
-    // 托盘顺序取引擎的打散顺序。
-    _trayOrder = [for (final id in _r.engine.tray) int.parse(id.substring(1))];
+    _stage = _r.stage;
+    // 托盘顺序取引擎的打散顺序；打散后若恰好是正确顺序，转一位，保证不是现成答案。
+    final order = [for (final id in _r.engine.tray) int.parse(id.substring(1))];
+    for (var t = 0; t < n && n > 1 && _isInOrder(order); t++) {
+      order.add(order.removeAt(0));
+    }
+    // 听音阶段多放一个易混的干扰字母（放进托盘的中间，不影响拼对）。
+    _distractor = _stage == 2 ? _r.distractor : null;
+    if (_distractor != null) order.insert(order.length ~/ 2, n);
+    _trayOrder = order;
     _syncFromEngine();
     _solved = _r.wordDone;
-    _revealing = widget.revealDuration > Duration.zero && !_solved;
+    // 只有第一阶段先亮相整词；后两阶段不亮词形。
+    _revealing =
+        _stage == 0 && widget.revealDuration > Duration.zero && !_solved;
     if (_revealing) {
       _revealTimer = Timer(widget.revealDuration, _endReveal);
     }
@@ -89,6 +102,17 @@ class _WordShadowViewState extends State<WordShadowView> {
     _speakTimer?.cancel();
     _autoTimer?.cancel();
     super.dispose();
+  }
+
+  String _label(int k) => k < _parts.length ? _parts[k] : (_distractor ?? '');
+
+  bool _isInOrder(List<int> order) {
+    var allSame = true;
+    for (var i = 0; i < order.length; i++) {
+      if (_parts[order[i]] != _parts[i]) return false;
+      if (_parts[i] != _parts[0]) allSame = false;
+    }
+    return !allSame;
   }
 
   /// 降档时引擎替学生摆好的块，同步到本地摆放。
@@ -110,7 +134,7 @@ class _WordShadowViewState extends State<WordShadowView> {
   /// 把第 [k] 个字母块放向第 [slot] 格：字母对才吸附，错了弹回（不扣分）。
   void _tryPlace(int slot, int k) {
     if (_solved || _revealing || _slotPart[slot] != null) return;
-    if (_parts[k] == _parts[slot]) {
+    if (_label(k) == _parts[slot]) {
       setState(() {
         _slotPart[slot] = k;
         _message = null;
@@ -123,7 +147,7 @@ class _WordShadowViewState extends State<WordShadowView> {
         _flashSlot = slot;
         _message = _r.justSimplified
             ? '换个简单点的：第一个字母已经帮你摆好。'
-            : '不是这里，字母弹回去了，再试试（不扣分）。';
+            : '不是这里，字母弹回去了，再试试。';
       });
       _flashTimer?.cancel();
       _flashTimer = Timer(const Duration(milliseconds: 500), () {
@@ -137,6 +161,18 @@ class _WordShadowViewState extends State<WordShadowView> {
     final slot = _slotPart.indexWhere((p) => p == null);
     if (slot < 0) return;
     _tryPlace(slot, k);
+  }
+
+  /// 提示（按需点才出，计一次提示）：在下一个空格里显示一个淡色的目标字母。
+  void _hint() {
+    if (_solved || _revealing) return;
+    final slot = _slotPart.indexWhere((p) => p == null);
+    if (slot < 0) return;
+    _r.noteHint();
+    setState(() {
+      _hintSlots.add(slot);
+      _message = '提示：这一格要放「${_parts[slot]}」。';
+    });
   }
 
   void _complete() {
@@ -176,20 +212,34 @@ class _WordShadowViewState extends State<WordShadowView> {
             key: const ValueKey('word-drag-icon'),
             width: 96,
             height: 96,
-            child: _picture(item),
+            child: _listenOnly
+                ? const Icon(Icons.hearing, size: 72, color: Color(0xFF1E88E5))
+                : _picture(item),
           ),
         ),
         const SizedBox(height: 8),
         Text(
-          item.zh,
+          _listenOnly ? '听一听，拼出这个词' : item.zh,
+          key: const ValueKey('word-drag-zh'),
           textAlign: TextAlign.center,
           style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 20),
         ),
-        TextButton.icon(
-          key: const ValueKey('word-drag-listen'),
-          onPressed: () => widget.speech.speak(item.audioId),
-          icon: const Icon(Icons.volume_up),
-          label: const Text('再听一遍'),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            TextButton.icon(
+              key: const ValueKey('word-drag-listen'),
+              onPressed: () => widget.speech.speak(item.audioId),
+              icon: const Icon(Icons.volume_up),
+              label: const Text('再听一遍'),
+            ),
+            TextButton.icon(
+              key: const ValueKey('word-drag-hint'),
+              onPressed: _solved || _revealing ? null : _hint,
+              icon: const Icon(Icons.lightbulb_outline),
+              label: const Text('提示'),
+            ),
+          ],
         ),
         // 固定高度：亮相、拼词、拼完三个阶段，字槽的位置都不动。
         SizedBox(
@@ -246,6 +296,9 @@ class _WordShadowViewState extends State<WordShadowView> {
       ),
     ),
   );
+
+  /// 听音阶段：拼完之前不给图、不给中文，只靠听。
+  bool get _listenOnly => _stage == 2 && !_solved;
 
   Widget _picture(WordDragItem item) {
     final asset = widget.card?.imageAsset ?? '';
@@ -351,41 +404,46 @@ class _WordShadowViewState extends State<WordShadowView> {
     Color bg = const Color(0xFFF3F3F3);
     if (placed != null) bg = const Color(0xFFDFF5E1);
     if (flash) bg = const Color(0xFFFFE3E0);
-    return Container(
-      key: _slotKeys[i],
-      width: w,
-      height: _slotH,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: placed != null
-              ? const Color(0xFF43A047)
-              : const Color(0xFFBDBDBD),
+    return KeyedSubtree(
+      key: ValueKey('slot-box-$i'),
+      child: Container(
+        key: _slotKeys[i],
+        width: w,
+        height: _slotH,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: placed != null
+                ? const Color(0xFF43A047)
+                : const Color(0xFFBDBDBD),
+          ),
         ),
+        child: placed != null
+            ? Text(
+                _parts[placed],
+                key: ValueKey('slot-s$i'),
+                style: enTileStyle(
+                  fontSize: font,
+                  color: _solved
+                      ? const Color(0xFF2E7D32)
+                      : const Color(0xFF1A1A1A),
+                  fontWeight: _solved ? FontWeight.bold : null,
+                ),
+              )
+            : (_hintSlots.contains(i)
+                  ? Text(
+                      // 只有点了「提示」的格子才露出淡色的目标字母。
+                      _parts[i],
+                      key: ValueKey('shadow-s$i'),
+                      style: enTileStyle(
+                        fontSize: font,
+                        color: const Color(0x55000000),
+                      ),
+                    )
+                  : null),
       ),
-      child: placed != null
-          ? Text(
-              _parts[placed],
-              key: ValueKey('slot-s$i'),
-              style: enTileStyle(
-                fontSize: font,
-                color: _solved
-                    ? const Color(0xFF2E7D32)
-                    : const Color(0xFF1A1A1A),
-                fontWeight: _solved ? FontWeight.bold : null,
-              ),
-            )
-          : Text(
-              // 影子：半透明的目标字母。
-              _parts[i],
-              key: ValueKey('shadow-s$i'),
-              style: enTileStyle(
-                fontSize: font,
-                color: const Color(0x33000000),
-              ),
-            ),
     );
   }
 
@@ -407,7 +465,7 @@ class _WordShadowViewState extends State<WordShadowView> {
           child: Center(
             widthFactor: 1,
             heightFactor: 1,
-            child: Text(_parts[k], style: enTileStyle(fontSize: 22)),
+            child: Text(_label(k), style: enTileStyle(fontSize: 22)),
           ),
         ),
       ),
@@ -430,7 +488,7 @@ class _WordShadowViewState extends State<WordShadowView> {
       data: k,
       dragAnchorStrategy: (_, _, _) =>
           const Offset(_tileSize / 2, _tileSize / 2),
-      onDragStarted: () => widget.speech.speak(_parts[k]),
+      onDragStarted: () => widget.speech.speak(_label(k)),
       feedback: SizedBox(
         width: (_parts.length > 8 ? 38 : _tileSize) + 12,
         height: _tileSize,
