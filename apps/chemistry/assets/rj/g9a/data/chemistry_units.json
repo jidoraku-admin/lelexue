@@ -69,7 +69,76 @@
           "label": "排序"
         }
       ],
-      "thumbnail": "images/units/unit01.svg"
+      "thumbnail": "images/units/unit01.svg",
+      "storyFilm": {
+        "id": "chemistry.rj.g9a.u01.story",
+        "title": "蜡烛的两种变化",
+        "url": "cd/cd-u1-story-01-ebb1d394-v2.mp4",
+        "durationSec": 68,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 5042,
+            "text": "学习蜡烛的变化"
+          },
+          {
+            "startMs": 5042,
+            "endMs": 10250,
+            "text": "蜡烛熔化无新物质"
+          },
+          {
+            "startMs": 10250,
+            "endMs": 14250,
+            "text": "物理变化无新物质"
+          },
+          {
+            "startMs": 14250,
+            "endMs": 20000,
+            "text": "燃烧生成新物质"
+          },
+          {
+            "startMs": 20000,
+            "endMs": 26000,
+            "text": "物理性质包括颜色"
+          },
+          {
+            "startMs": 26000,
+            "endMs": 32083,
+            "text": "化学性质在变化中表现"
+          },
+          {
+            "startMs": 32083,
+            "endMs": 38208,
+            "text": "实验安全须知"
+          },
+          {
+            "startMs": 38208,
+            "endMs": 42792,
+            "text": "正确闻气味方法"
+          },
+          {
+            "startMs": 42792,
+            "endMs": 48083,
+            "text": "液体不超过试管容积的1/3"
+          },
+          {
+            "startMs": 48083,
+            "endMs": 55625,
+            "text": "试管口不对着人"
+          },
+          {
+            "startMs": 55625,
+            "endMs": 60875,
+            "text": "科学探究步骤"
+          },
+          {
+            "startMs": 60875,
+            "endMs": 65708,
+            "text": "新物质决定变化"
+          }
+        ],
+        "version": 2
+      }
     },
     {
       "unit": 2,
@@ -146,7 +215,76 @@
           "label": "排序"
         }
       ],
-      "thumbnail": "images/units/unit02.svg"
+      "thumbnail": "images/units/unit02.svg",
+      "storyFilm": {
+        "id": "chemistry.rj.g9a.u02.story",
+        "title": "看不见的五分之一",
+        "url": "cd/cd-u2-story-01-c1ea88f6-v2.mp4",
+        "durationSec": 79,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 5042,
+            "text": "学习空气和氧气"
+          },
+          {
+            "startMs": 5042,
+            "endMs": 10083,
+            "text": "盖紧后火苗熄灭"
+          },
+          {
+            "startMs": 10083,
+            "endMs": 18042,
+            "text": "氧气占空气多少"
+          },
+          {
+            "startMs": 18042,
+            "endMs": 26292,
+            "text": "水面上方分成五等份"
+          },
+          {
+            "startMs": 26292,
+            "endMs": 36292,
+            "text": "红磷燃烧，产生大量白烟"
+          },
+          {
+            "startMs": 36292,
+            "endMs": 41458,
+            "text": "进水约占五分之一"
+          },
+          {
+            "startMs": 41458,
+            "endMs": 49583,
+            "text": "氮气约78%，氧气约21%"
+          },
+          {
+            "startMs": 49583,
+            "endMs": 54625,
+            "text": "氧气的用途"
+          },
+          {
+            "startMs": 54625,
+            "endMs": 61542,
+            "text": "只有少量气泡"
+          },
+          {
+            "startMs": 61542,
+            "endMs": 66583,
+            "text": "加入二氧化锰"
+          },
+          {
+            "startMs": 66583,
+            "endMs": 71875,
+            "text": "二氧化锰是催化剂"
+          },
+          {
+            "startMs": 71875,
+            "endMs": 76833,
+            "text": "保护大气环境"
+          }
+        ],
+        "version": 2
+      }
     },
     {
       "unit": 3,
