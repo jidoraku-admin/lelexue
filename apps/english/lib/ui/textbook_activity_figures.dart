@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/textbook_activity.dart';
+import 'en_tile.dart';
 
 /// 数身体部位的配图（EN-T-511）：自绘，被问的部位用橙色画出来，数量取自
 /// [activityFigureCounts]，和题目答案同一个来源，数得清、不会和题目不一致。
@@ -245,11 +246,7 @@ class SequenceStrip extends StatelessWidget {
           ),
           child: Text(
             seq[i]?.toString() ?? (filled?.toString() ?? '?'),
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF1A1A1A),
-            ),
+            style: enTileStyle(fontSize: 24, fontWeight: FontWeight.bold),
           ),
         ),
     ],
