@@ -216,6 +216,18 @@
       ]
     },
     {
+      "id": "tm-u05-k008",
+      "knowledgePointId": "chemistry.g9.v1.u05.k008",
+      "level": 1,
+      "title": "三合一消除：碳燃烧的质量比",
+      "explain": "C + O₂ 点燃 CO₂ 中，质量比等于相对分子质量乘系数之比：12 : 32 : 44。",
+      "groups": [
+        {"id": "c", "name": "碳", "symbol": "12", "picture": "⚫", "reason": "碳的相对原子质量是 12，系数为 1，所以反应中碳的质量份数是 12。"},
+        {"id": "o2", "name": "氧气", "symbol": "32", "picture": "💨", "reason": "氧气 O₂ 的相对分子质量是 16×2=32，系数为 1，质量份数是 32。"},
+        {"id": "co2", "name": "二氧化碳", "symbol": "44", "picture": "☁️", "reason": "二氧化碳 CO₂ 的相对分子质量是 12+16×2=44，所以三者质量比是 12 : 32 : 44。"}
+      ]
+    },
+    {
       "id": "tm-u05-k006",
       "knowledgePointId": "chemistry.g9.v1.u05.k006",
       "level": 1,
