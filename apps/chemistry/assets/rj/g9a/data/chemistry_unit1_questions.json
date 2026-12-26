@@ -356,14 +356,14 @@
           "id": "u1a-l3-q3",
           "knowledgePointId": "chemistry.g9.v1.u01.k001",
           "level": 3,
-          "prompt": "把一小段铜丝放在酒精灯火焰上灼烧，表面变成黑色。这一变化属于？",
+          "prompt": "铜在潮湿的空气中会生成铜绿。这一变化属于？",
           "options": [
             "物理变化",
             "化学变化",
             "状态变化"
           ],
           "answerIndex": 1,
-          "explanation": "铜与氧气反应生成了黑色的氧化铜，有新物质生成，是化学变化。"
+          "explanation": "生成了铜绿这种新物质，是化学变化。"
         },
         {
           "id": "u1a-l3-q4",
