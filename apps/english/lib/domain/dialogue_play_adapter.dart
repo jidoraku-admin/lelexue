@@ -63,6 +63,7 @@ List<DialogueScene> dialogueScenesFromJson(
           choices: choices,
           audioId: sm['audio'] as String? ?? line,
           hintColor: sm['hintColor'] as String? ?? '',
+          hintEyes: (sm['hintEyes'] as num?)?.toInt() ?? 0,
         ),
       );
     }

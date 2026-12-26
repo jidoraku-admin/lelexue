@@ -736,6 +736,48 @@
           "reason": "铁架台用来固定和支持试管、烧瓶等各种仪器。"
         }
       ]
+    },
+    {
+      "id": "tm-u04-k004",
+      "knowledgePointId": "chemistry.g9.v1.u04.k004",
+      "level": 1,
+      "title": "三合一消除：净水方法、作用、图",
+      "explain": "过滤、活性炭吸附、蒸馏是三种常见净水方法，各自除掉的东西不一样。",
+      "groups": [
+        {
+          "id": "filtration",
+          "name": "过滤",
+          "symbol": "除不溶杂质",
+          "picture": "🧻",
+          "reason": "过滤能把水中不溶于水的固体杂质留在滤纸上，但除不掉可溶物。"
+        },
+        {
+          "id": "activated-carbon",
+          "name": "活性炭吸附",
+          "symbol": "除色素异味",
+          "picture": "⚫",
+          "reason": "活性炭疏松多孔，能吸附水中的色素和异味。"
+        },
+        {
+          "id": "distillation",
+          "name": "蒸馏",
+          "symbol": "得到纯水",
+          "picture": "♨️",
+          "reason": "蒸馏是加热变成水蒸气再冷凝，得到的蒸馏水是净化程度最高的水。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u04-k002",
+      "knowledgePointId": "chemistry.g9.v1.u04.k002",
+      "level": 1,
+      "title": "三合一消除：自来水净化步骤、作用、图",
+      "explain": "自来水厂净水要一步步来：先加明矾沉降，再过滤，最后消毒杀菌。",
+      "groups": [
+        {"id": "alum-settling", "name": "加明矾沉降", "symbol": "吸附悬浮杂质", "picture": "🧂", "reason": "明矾溶于水形成胶状物，能吸附悬浮杂质使其沉降。"},
+        {"id": "filter-tank", "name": "过滤池过滤", "symbol": "除不溶杂质", "picture": "🧻", "reason": "过滤能把沉降后水中不溶的固体杂质除去。"},
+        {"id": "disinfect", "name": "消毒杀菌", "symbol": "杀灭细菌病毒", "picture": "🧴", "reason": "最后通入氯气等消毒剂，杀死水中的细菌和病毒。"}
+      ]
     }
   ]
 }
