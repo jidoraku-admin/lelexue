@@ -1,5 +1,6 @@
 // 章页「看故事」播放页（PH-IN-31，S-59-f）：不自动播放，可暂停、拖动、重看、跳过。
-// 结果：pop(true)＝看完或跳过，去第一课；pop(false)＝加载失败或返回（原故事仍在各关卡里）。
+// 结果：pop(true)＝看完、跳过或在退回卡片上点「去学第一课」，去第一课；pop(false)＝返回。
+// 没配影片地址、地址不可达或加载失败：留在本页显示退回卡片，不空白、不自动关页。
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -26,6 +27,7 @@ class PhysicsStoryFilmPage extends StatefulWidget {
 
 class _PhysicsStoryFilmPageState extends State<PhysicsStoryFilmPage> {
   VideoPlayerStoryFilmBackend? _video;
+  bool _failed = false;
 
   StoryFilmBackend _make() {
     final f = widget.backendFactory;
@@ -57,13 +59,43 @@ class _PhysicsStoryFilmPageState extends State<PhysicsStoryFilmPage> {
         child: Column(
           children: [
             if (_video != null) _video!.buildView(),
-            StoryFilmPlayer(
-              film: widget.film,
-              backendFactory: _make,
-              onFinishedGoLesson: () => _close(true),
-              onSkip: () => _close(true),
-              onFallback: () => _close(false),
-            ),
+            if (_failed)
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: LxCard(
+                  key: const Key('physics-story-fallback'),
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    children: [
+                      Text(
+                        '「${widget.film.title}」暂时看不了，直接去学吧。',
+                        style: const TextStyle(
+                          fontSize: 18,
+                          color: LxColors.text,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      LxButton.primary(
+                        key: const Key('physics-story-fallback-go'),
+                        label: '去学第一课',
+                        onPressed: () => _close(true),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            else
+              StoryFilmPlayer(
+                film: widget.film,
+                backendFactory: _make,
+                onFinishedGoLesson: () => _close(true),
+                onSkip: () => _close(true),
+                // 没地址、不可达、加载失败：留在原页显示退回卡片。
+                onFallback: () =>
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      if (mounted) setState(() => _failed = true);
+                    }),
+              ),
           ],
         ),
       ),
