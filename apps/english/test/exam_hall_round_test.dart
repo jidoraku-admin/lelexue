@@ -74,6 +74,29 @@ void _wrongOnce(ExamStage s) {
 }
 
 void main() {
+  test('EN-T-556：听音摆放一式看过整句文字再摆对，这一式不算一次答对', () {
+    final stage = ListenPlaceStage(
+      ListenPlaceRound(
+        items: const [
+          ListenPlaceItem(
+            item: 'cat',
+            slot: 'desk',
+            prompt: 'Put the cat.',
+            options: ['cat', 'dog'],
+            slots: _slots,
+          ),
+        ],
+      ),
+    );
+    stage.engine.place('desk', 'cat');
+    expect(
+      stage.round.noteResult(stage.engine.submit().completed, usedText: true),
+      isTrue,
+    );
+    expect(stage.totalWrong, 0);
+    expect(stage.cleanFirstTry, isFalse);
+  });
+
   test('依次过三式，全部做完得古籍页并带出已学内容', () {
     final r = _exam();
     expect(r.stageCount, 3);
