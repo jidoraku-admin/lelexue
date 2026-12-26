@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/caption_store.dart';
 import '../domain/judge_listen_choose.dart';
 import '../domain/listen_choose_question.dart';
 import '../domain/listening_player.dart';
@@ -111,10 +112,21 @@ class _ListenChoosePageState extends State<ListenChoosePage> {
           key: ValueKey(q.id),
           player: _player,
           options: q.options,
-          onPlay: (rate) => widget.onSpeak(q.audio, rate),
+          onPlay: (rate) {
+            widget.onSpeak(q.audio, rate);
+            setState(() {});
+          },
           onChoose: _choose,
           isCorrect: (i) => i == q.answerIndex,
         ),
+        if (q.audio.isNotEmpty)
+          AudioCaption(
+            key: const Key('lcp-caption'),
+            text: q.audio,
+            playedCount: _player.played,
+            settings: englishCaptions,
+            resetKey: q.id,
+          ),
         if (_verdict != null) ...[
           Text(
             _verdict == JudgeVerdict.correct
