@@ -171,6 +171,7 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
       _placed[place] = _placed[place]! - 10;
       _placed[place + 1] = (_placed[place + 1] ?? 0) + 1;
       _merged.add(place);
+      _feedback = null;
       _note =
           '十个${placeValueNames[place]}块，换成 1 个${placeValueNames[place + 1]}块！';
       _flash = place + 1;
@@ -256,11 +257,13 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
           _mergeZone(),
           if (_note != null && _feedback == null) ...[
             const SizedBox(height: 8),
-            Text(_note!, key: const Key('pv-note')),
+            MathEnsureVisible(child: Text(_note!, key: const Key('pv-note'))),
           ],
           if (_feedback != null) ...[
             const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('place-value-feedback')),
+            MathEnsureVisible(
+              child: Text(_feedback!, key: const Key('place-value-feedback')),
+            ),
             if (!_solved && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('place-value-hint')),
             if (!_solved && widget.onBackToLearn != null)
@@ -308,8 +311,19 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
         (_groups[p] ?? 0) < item.multiplier &&
         !_solved;
     return DragTarget<int>(
-      onWillAcceptWithDetails: (d) => d.data == p && canGroup,
-      onAcceptWithDetails: (d) => _addGroup(p),
+      // 拖错列也接住，告诉孩子这一组该放哪一列（不扣分）。
+      onWillAcceptWithDetails: (d) => !_solved,
+      onAcceptWithDetails: (d) {
+        if (d.data != p) {
+          setState(() {
+            _feedback = null;
+            _note =
+                '这一组是${placeValueNames[d.data]}的块，要放进${placeValueNames[d.data]}那一列哦。';
+          });
+        } else if (canGroup) {
+          _addGroup(p);
+        }
+      },
       builder: (context, candidate, rejected) => Padding(
         padding: const EdgeInsets.all(2),
         child: LxCard(
