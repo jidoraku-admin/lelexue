@@ -191,6 +191,23 @@ public final class IdentityService {
             throw new IdentityException("purpose must be personal-info or push");
         }
         studentLoginNameOf(parentId, studentId);
+        confirmParentPassword(parentId, password);
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "INSERT INTO identity_guardian_consent (parent_id, student_id, purpose, granted, text_version) VALUES (?,?,?,?,?)")) {
+            ps.setString(1, parentId);
+            ps.setString(2, studentId);
+            ps.setString(3, purpose);
+            ps.setBoolean(4, granted);
+            ps.setString(5, version);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new IdentityException("record consent failed: " + e.getMessage());
+        }
+    }
+
+    /** 家长二次输入口令确认（同意记录与删除账号数据共用）；口令错误计入失败锁定。 */
+    public void confirmParentPassword(String parentId, String password) {
         StoredCredential stored = findCredentialByUser(parentId);
         if (stored == null || stored.kind() != AccountKind.PARENT) {
             throw new IdentityException(IdentityException.FORBIDDEN, "parent credential required");
@@ -204,18 +221,6 @@ public final class IdentityService {
             throw new CredentialException(CredentialException.INVALID_CREDENTIALS);
         }
         lockout.recordSuccess(key);
-        try (Connection c = dataSource.getConnection();
-             PreparedStatement ps = c.prepareStatement(
-                     "INSERT INTO identity_guardian_consent (parent_id, student_id, purpose, granted, text_version) VALUES (?,?,?,?,?)")) {
-            ps.setString(1, parentId);
-            ps.setString(2, studentId);
-            ps.setString(3, purpose);
-            ps.setBoolean(4, granted);
-            ps.setString(5, version);
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            throw new IdentityException("record consent failed: " + e.getMessage());
-        }
     }
 
     /** 最新一条记录为 granted=false 即视为已撤回；无记录视为未撤回（S-74-d）。 */
