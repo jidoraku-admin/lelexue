@@ -70,6 +70,16 @@ void main() {
     await t.pump();
     expect(find.byKey(const Key('studio-need-hear')), findsOneWidget);
     expect(find.byKey(const Key('studio-wrong')), findsNothing);
+    // 提示文字是朗读区，读屏能读到。
+    expect(
+      find.ancestor(
+        of: find.byKey(const Key('studio-need-hear')),
+        matching: find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.liveRegion == true,
+        ),
+      ),
+      findsOneWidget,
+    );
     await t.tap(find.byKey(const Key('studio-listen')));
     await t.pump();
     await t.tap(find.byKey(const Key('studio-check')));
