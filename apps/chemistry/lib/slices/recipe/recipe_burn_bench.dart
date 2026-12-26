@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/lx_ui.dart';
 
 /// 「闯·实验配方」的燃烧条件探究台面（烧杯里约 80℃ 的热水，杯口放铜片，铜片两端分别放白磷、红磷，
 /// 杯底水中另放一小块白磷，必要时用导管通入氧气）。
@@ -38,12 +39,16 @@ void paintBurnScene(Canvas canvas, Map<String, String> st) {
 
   void text(String t, Offset at, [double size = 10]) {
     TextPainter(
-      text: TextSpan(
-        text: t,
-        style: TextStyle(color: _ink, fontSize: size),
-      ),
-      textDirection: TextDirection.ltr,
-    )
+        text: TextSpan(
+          text: t,
+          style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
+            color: _ink,
+            fontSize: size,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )
       ..layout()
       ..paint(canvas, at);
   }
@@ -51,8 +56,22 @@ void paintBurnScene(Canvas canvas, Map<String, String> st) {
   void flame(Offset base, double h) {
     final p = Path()
       ..moveTo(base.dx, base.dy)
-      ..cubicTo(base.dx - 9, base.dy - h * 0.4, base.dx - 5, base.dy - h * 0.8, base.dx, base.dy - h)
-      ..cubicTo(base.dx + 5, base.dy - h * 0.8, base.dx + 9, base.dy - h * 0.4, base.dx, base.dy)
+      ..cubicTo(
+        base.dx - 9,
+        base.dy - h * 0.4,
+        base.dx - 5,
+        base.dy - h * 0.8,
+        base.dx,
+        base.dy - h,
+      )
+      ..cubicTo(
+        base.dx + 5,
+        base.dy - h * 0.8,
+        base.dx + 9,
+        base.dy - h * 0.4,
+        base.dx,
+        base.dy,
+      )
       ..close();
     canvas.drawPath(p, Paint()..color = const Color(0xCCF6A03C));
     canvas.drawCircle(
