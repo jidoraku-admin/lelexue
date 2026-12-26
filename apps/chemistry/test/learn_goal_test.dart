@@ -52,7 +52,7 @@ void main() {
   testWidgets('缺目标数据不显示也不报错', (tester) async {
     await _open(tester, _unit());
     expect(find.byKey(const Key('learn-goal')), findsNothing);
-    expect(find.byKey(const Key('learn-progress')), findsOneWidget);
+    expect(find.byKey(const Key('learn-progress')), findsNothing);
   });
 
   test('goal 类型错误被拒', () {
