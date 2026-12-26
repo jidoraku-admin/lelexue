@@ -43,6 +43,8 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 300));
     });
     await tester.pump();
+    await tester.tap(find.byKey(const Key('dictation-replay'))); // 听满两遍才可翻卡
+    await tester.pump();
     await tester.tap(find.byKey(const Key('dictation-flip')));
     await tester.pump();
     await tester.tap(find.byKey(const Key('dictation-right')));
