@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'recipe_co2_bench.dart';
+import 'recipe_gas_bench.dart';
 import 'recipe_burn_bench.dart';
 
 /// 「闯·实验配方」的实验台画面：状态是一组字符串键值（见 recipes.json 的 benchInit 与 ops.effect），
@@ -37,6 +39,10 @@ const _rackBottom = Offset(58, 168);
 Rect recipeZoneRect(String id, Map<String, String> st) {
   final burn = burnZoneRect(id);
   if (burn != null) return burn;
+  final co2 = co2ZoneRect(id);
+  if (co2 != null) return co2;
+  final gas = gasZoneRect(id);
+  if (gas != null) return gas;
   switch (id) {
     case 'tube':
       final (b, m) = tubeEnds(st);
@@ -59,22 +65,36 @@ Rect recipeZoneRect(String id, Map<String, String> st) {
   return Rect.zero;
 }
 
+/// 做错时台面上的「出事」标记：在出事的位置画一个醒目的爆裂星和一句短字（不吓人，不闪烁）。
+class RecipeMishap {
+  const RecipeMishap({required this.text, required this.at});
+  final String text;
+  final Rect at;
+}
+
 class RecipeBench extends StatelessWidget {
-  const RecipeBench({super.key, required this.scene, required this.state});
+  const RecipeBench({
+    super.key,
+    required this.scene,
+    required this.state,
+    this.mishap,
+  });
   final String scene;
   final Map<String, String> state;
+  final RecipeMishap? mishap;
 
   @override
   Widget build(BuildContext context) => AspectRatio(
     aspectRatio: recipeBenchSize.width / recipeBenchSize.height,
-    child: CustomPaint(painter: RecipeBenchPainter(scene, state)),
+    child: CustomPaint(painter: RecipeBenchPainter(scene, state, mishap)),
   );
 }
 
 class RecipeBenchPainter extends CustomPainter {
-  RecipeBenchPainter(this.scene, this.st);
+  RecipeBenchPainter(this.scene, this.st, [this.mishap]);
   final String scene;
   final Map<String, String> st;
+  final RecipeMishap? mishap;
 
   String _s(String k, [String d = '']) => st[k] ?? d;
 
@@ -106,12 +126,80 @@ class RecipeBenchPainter extends CustomPainter {
     );
     if (scene == 'burn') {
       paintBurnScene(canvas, st);
+    } else if (scene == 'co2') {
+      paintCo2Scene(canvas, st);
+    } else if (scene == 'gas') {
+      paintGasScene(canvas, st);
     } else if (scene == 'heat') {
       _heatScene(canvas);
     } else {
       _changeScene(canvas);
     }
+    final m = mishap;
+    if (m != null) _paintMishap(canvas, m);
     canvas.restore();
+  }
+
+  void _paintMishap(Canvas canvas, RecipeMishap m) {
+    // 台面外框变红，出事的位置画一颗爆裂星，旁边写一句短字。
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Offset.zero & recipeBenchSize,
+        const Radius.circular(10),
+      ).deflate(1.5),
+      Paint()
+        ..color = const Color(0x99E57373)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3,
+    );
+    final c = m.at.center;
+    final star = Path();
+    for (var i = 0; i < 16; i++) {
+      final r = i.isEven ? 22.0 : 11.0;
+      final a = i * math.pi / 8;
+      final pt = c + Offset(math.cos(a), math.sin(a)) * r;
+      if (i == 0) {
+        star.moveTo(pt.dx, pt.dy);
+      } else {
+        star.lineTo(pt.dx, pt.dy);
+      }
+    }
+    star.close();
+    canvas.drawPath(star, Paint()..color = const Color(0xDDFFC857));
+    canvas.drawPath(
+      star,
+      Paint()
+        ..color = const Color(0xFFE57373)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
+    );
+    final tp = TextPainter(
+      text: const TextSpan(
+        text: '!',
+        style: TextStyle(
+          color: Color(0xFFB71C1C),
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas, c - Offset(tp.width / 2, tp.height / 2));
+    final label = TextPainter(
+      text: TextSpan(
+        text: m.text,
+        style: const TextStyle(
+          color: Color(0xFFB71C1C),
+          fontSize: 13,
+          fontWeight: FontWeight.bold,
+          backgroundColor: Color(0xE6FFFFFF),
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final x = (c.dx - label.width / 2).clamp(4.0, recipeBenchSize.width - label.width - 4);
+    final y = (c.dy - 40).clamp(4.0, recipeBenchSize.height - label.height - 4);
+    label.paint(canvas, Offset(x, y));
   }
 
   // ───────────── 加热试管 ─────────────
@@ -479,7 +567,10 @@ class RecipeBenchPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(RecipeBenchPainter old) =>
-      old.scene != scene || !_same(old.st, st);
+      old.scene != scene ||
+      old.mishap?.text != mishap?.text ||
+      old.mishap?.at != mishap?.at ||
+      !_same(old.st, st);
 
   static bool _same(Map<String, String> a, Map<String, String> b) {
     if (a.length != b.length) return false;

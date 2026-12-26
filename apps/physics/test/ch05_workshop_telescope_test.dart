@@ -15,9 +15,9 @@ void main() {
   bool judge(Map<String, String> pl) => judgeTelescope(d, pl).correct;
 
   test('判定：物镜焦距大于目镜才对，相同或颠倒不对', () {
-    expect(judge({'objective': 'convex30', 'eyepiece': 'convex5'}), isTrue);
+    expect(judge({'objective': 'convex30', 'eyepiece': 'convex10'}), isTrue);
     expect(judge({'objective': 'convex30', 'eyepiece': 'convex15'}), isTrue);
-    expect(judge({'objective': 'convex5', 'eyepiece': 'convex30'}), isFalse);
+    expect(judge({'objective': 'convex10', 'eyepiece': 'convex30'}), isFalse);
     expect(judge({'objective': 'convex15', 'eyepiece': 'convex15'}), isFalse);
     expect(judge({'objective': 'convex30'}), isFalse);
   });
@@ -33,7 +33,7 @@ void main() {
     expect(e.place('eyepiece', 'plane'), isFalse);
     expect(e.placements, isEmpty);
     expect(e.place('objective', 'convex30'), isTrue);
-    expect(e.place('eyepiece', 'convex5'), isTrue);
+    expect(e.place('eyepiece', 'convex10'), isTrue);
     expect(e.submit().completed, isTrue);
     e.dispose();
   });

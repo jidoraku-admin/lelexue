@@ -249,9 +249,13 @@ class _EnBuildViewState extends State<EnBuildView> {
         children: [
           Opacity(opacity: 0.35, child: widget.slotPicture!(slot)),
           if ((slot.label ?? '').isNotEmpty)
-            Text(
-              slot.label!,
-              style: enTileStyle(fontSize: 13, color: const Color(0xFF757575)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                slot.label!,
+                maxLines: 1,
+                style: enTileStyle(fontSize: 13, color: const Color(0xFF757575)),
+              ),
             ),
         ],
       );
@@ -261,7 +265,15 @@ class _EnBuildViewState extends State<EnBuildView> {
       children: [
         if (locked) const Icon(Icons.lock, size: 12),
         if (widget.partPicture != null) widget.partPicture!(partId),
-        Text(_labelOf(partId), style: enTileStyle(fontSize: 15)),
+        // EN-T-505：长词（grandmother）在窄槽里缩小成一行，不折行。
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            _labelOf(partId),
+            maxLines: 1,
+            style: enTileStyle(fontSize: 15),
+          ),
+        ),
       ],
     );
   }

@@ -75,4 +75,18 @@ void main() {
             .contains('被大气挡住的波段'),
         isFalse);
   });
+
+  test('第五轮：望远镜零件表没有焦距 5 厘米件，倍率不超过 3 倍', () {
+    final doc = jsonDecode(
+            File('$dir/ch05-workshop-telescope.json').readAsStringSync())
+        as Map;
+    final focals = [
+      for (final p in doc['parts'] as List)
+        if ((p as Map)['kind'] == 'convex') (p['focal'] as num).toInt()
+    ];
+    expect(focals.contains(5), isFalse);
+    final maxF = focals.reduce((a, b) => a > b ? a : b);
+    final minF = focals.reduce((a, b) => a < b ? a : b);
+    expect(maxF / minF, lessThanOrEqualTo(3));
+  });
 }

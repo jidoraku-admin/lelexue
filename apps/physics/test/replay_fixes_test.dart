@@ -26,7 +26,7 @@ void main() {
     await t.binding.setSurfaceSize(const Size(900, 2400));
     await t.pumpWidget(MaterialApp(home: Ch05WorkshopTelescopePage(data: d)));
     // 物镜放凹透镜会被弹回；物镜 5、目镜 30（物镜焦距小于目镜）→ 检查不通过。
-    for (final (part, slot) in [('convex5', 'objective'), ('convex30', 'eyepiece')]) {
+    for (final (part, slot) in [('convex10', 'objective'), ('convex30', 'eyepiece')]) {
       await t.tap(find.byKey(ValueKey('part-$part')));
       await t.pump();
       await t.tap(find.byKey(ValueKey('slot-$slot')));

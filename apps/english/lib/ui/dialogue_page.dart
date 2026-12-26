@@ -66,7 +66,7 @@ class _DialoguePageState extends State<DialoguePage> {
           for (final q in widget.questions)
             if (q.explanation.isNotEmpty)
               SettlementLearnedItem(
-                title: q.lineBefore,
+                title: q.options[q.answerIndex],
                 explanation: q.explanation,
               ),
         ],

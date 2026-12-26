@@ -196,7 +196,7 @@
      "radicalName": "草字头",
      "strokeCount": 12,
      "structure": "上下",
-     "meaning": "葫芦这种植物名字里的用字",
+     "meaning": "葫芦：藤上结的、中间细两头鼓的果实，可以做瓢",
      "words": [
       "葫芦"
      ],
@@ -509,7 +509,7 @@
      "radicalName": "草字头",
      "strokeCount": 7,
      "structure": "上下",
-     "meaning": "一种能长出葫芦的植物",
+     "meaning": "芦苇、葫芦的芦；芦苇是长在水边的高草",
      "words": [
       "葫芦"
      ],
@@ -3691,6 +3691,18 @@
       ]
      ]
     },
+    "吞": {
+     "pinyin": "tūn",
+     "radical": "口",
+     "radicalName": "口字底",
+     "strokeCount": 7,
+     "structure": "上下",
+     "meaning": "整个咽下去",
+     "words": [
+      "吞咽",
+      "吞下"
+     ]
+    },
     "嚼": {
      "pinyin": "jiáo",
      "radical": "口",
@@ -4819,7 +4831,7 @@
      "radicalName": "骨字旁",
      "strokeCount": 9,
      "structure": "上下",
-     "meaning": "骨碌：滚动",
+     "meaning": "身体里硬硬的支架（骨头）；骨碌是圆圆的东西滚动",
      "words": [
       "骨碌"
      ],
@@ -5556,6 +5568,18 @@
      "meaning": "答应；应当",
      "words": [
       "答应"
+     ]
+    },
+    "吞": {
+     "pinyin": "tūn",
+     "radical": "口",
+     "radicalName": "口字底",
+     "strokeCount": 7,
+     "structure": "上下",
+     "meaning": "整个咽下去",
+     "words": [
+      "吞下",
+      "吞咽"
      ]
     }
    },

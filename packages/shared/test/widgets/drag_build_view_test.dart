@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
@@ -216,5 +217,16 @@ void main() {
       find.byKey(const ValueKey('golden')),
       matchesGoldenFile('goldens/drag_build_wide_done.png'),
     );
+  });
+
+  testWidgets('S-76-d：槽与零件进语义树且可点（button + tap）', (tester) async {
+    final h = tester.ensureSemantics();
+    final e = start();
+    await tester.pumpWidget(host(e));
+    final p = tester.getSemantics(find.bySemanticsLabel('甲'));
+    expect(p.flagsCollection.isButton, isTrue);
+    expect(p.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+    expect(find.bySemanticsLabel(RegExp('^空位')), findsNWidgets(2));
+    h.dispose();
   });
 }

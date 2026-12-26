@@ -37,13 +37,22 @@ class _RecipePageState extends State<RecipePage> {
   String? _message;
   String? _lastWhy;
   bool _done = false;
+  // 最后一步是真操作时，先停在做完的台面上看结果，再点「看总结」进结算。
+  bool _pendingFinish = false;
   final Set<String> _missed = {};
   bool _downgraded = false;
 
   // 真操作步骤的台面状态、本步已做完的操作数、点选中的卡。
   Map<String, String> _bench = {};
-  int _opIdx = 0;
+  final Set<int> _doneOps = {};
+  int get _opIdx => _doneOps.length;
   String? _selected;
+
+  // 做错后：台面上的出事标记、要提示的位置、本步已用掉的干扰卡。
+  RecipeMishap? _mishap;
+  String? _flashZone;
+  bool _isMishapMsg = false;
+  final Set<String> _burned = {};
 
   late final List<RecipeStep> _steps = [
     for (final s in widget.recipe.steps)
@@ -96,7 +105,11 @@ class _RecipePageState extends State<RecipePage> {
       _streakWrong = 0;
       _downgraded = false;
       _selected = null;
-      _opIdx = 0;
+      _doneOps.clear();
+      _burned.clear();
+      _mishap = null;
+      _flashZone = null;
+      _isMishapMsg = false;
       _index++;
       if (_index < _steps.length) _bench = _benchBefore(_steps[_index]);
     });
@@ -112,12 +125,27 @@ class _RecipePageState extends State<RecipePage> {
           _tier!.name,
         );
       }
-      if (mounted) setState(() => _done = true);
+      if (mounted) {
+        final lastHandsOn = _steps.isNotEmpty && _steps.last.handsOn;
+        setState(() {
+          if (lastHandsOn) {
+            _pendingFinish = true;
+          } else {
+            _done = true;
+          }
+        });
+      }
     }
   }
 
   /// 做错：只给温和方向提示，记入错题，不扣分，原地可重试。
-  Future<void> _wrong(RecipeStep s, String msg) async {
+  Future<void> _wrong(
+    RecipeStep s,
+    String msg, {
+    RecipeMishap? mishap,
+    String? flashZone,
+    String? burnCard,
+  }) async {
     await widget.progress.addWrong(widget.recipe.lessonShortId, s.id);
     if (!mounted) return;
     setState(() {
@@ -125,6 +153,10 @@ class _RecipePageState extends State<RecipePage> {
       _streakWrong++;
       _message = msg;
       _selected = null;
+      _mishap = mishap;
+      _isMishapMsg = mishap != null;
+      _flashZone = flashZone;
+      if (burnCard != null) _burned.add(burnCard);
       if (_tier == RecipeTier.advanced && _streakWrong >= 2) {
         _tier = RecipeTier.standard;
         _hintShown = true;
@@ -136,26 +168,55 @@ class _RecipePageState extends State<RecipePage> {
 
   /// 把 [card] 放到台面位置 [zone]（拖放或点选后点位置都走这里）。
   Future<void> _drop(RecipeStep s, String card, String zone) async {
-    final op = s.ops[_opIdx];
-    if (card == op.card && zone == op.zone) {
-      setState(() {
-        _bench = {..._bench, ...op.effect};
-        _opIdx++;
-        _message = null;
-        _selected = null;
-      });
-      if (_opIdx >= s.ops.length) await _stepDone(s);
-      return;
+    final undone = [
+      for (var i = 0; i < s.ops.length; i++)
+        if (!_doneOps.contains(i)) i,
+    ];
+    if (undone.isEmpty) return;
+    final candidates = s.anyOrder ? undone : [undone.first];
+    for (final i in candidates) {
+      final op = s.ops[i];
+      if (card == op.card && zone == op.zone) {
+        setState(() {
+          _bench = {..._bench, ...op.effect};
+          _doneOps.add(i);
+          _message = null;
+          _selected = null;
+          _mishap = null;
+          _flashZone = null;
+          _isMishapMsg = false;
+        });
+        if (_doneOps.length >= s.ops.length) await _stepDone(s);
+        return;
+      }
+    }
+    for (final d in s.decoys) {
+      if (d.label == card) {
+        return _wrong(
+          s,
+          d.nudge ?? s.nudge,
+          mishap: RecipeMishap(
+            text: d.mishap ?? '出事了',
+            at: recipeZoneRect(zone, _bench),
+          ),
+          burnCard: d.label,
+        );
+      }
     }
     final later = s.ops.indexWhere((o) => o.card == card);
-    for (final d in s.decoys) {
-      if (d.label == card) return _wrong(s, d.nudge ?? s.nudge);
+    if (later >= 0 && _doneOps.contains(later)) {
+      return _wrong(s, '这一步已经做过了，看看接下来该做什么。');
     }
-    if (later > _opIdx) {
+    if (later >= 0 && !candidates.contains(later)) {
       return _wrong(s, '这张卡要等前面的步骤做完再用，先想想现在该做什么。');
     }
-    if (later >= 0 && later < _opIdx) {
-      return _wrong(s, '这一步已经做过了，看看接下来该做什么。');
+    if (later >= 0) {
+      // 卡对了，位置不对：把该放的位置亮出来。
+      return _wrong(
+        s,
+        '这张卡该放在「${recipeZoneLabels[s.ops[later].zone] ?? s.ops[later].zone}」，已经帮你标出来了。',
+        flashZone: s.ops[later].zone,
+      );
     }
     return _wrong(s, '这张卡该放在别的位置，看看台面上哪里需要它。');
   }
@@ -187,6 +248,8 @@ class _RecipePageState extends State<RecipePage> {
           ? _buildTierChoice(r)
           : _done
           ? _buildDone(r)
+          : _pendingFinish
+          ? _buildFinish(r)
           : _buildStep(),
     );
   }
@@ -234,7 +297,7 @@ class _RecipePageState extends State<RecipePage> {
         if (_lastWhy != null) ...[
           const SizedBox(height: 4),
           Text(
-            '上一步：$_lastWhy',
+            '做对了 ✓ $_lastWhy',
             key: const Key('recipe-last-why'),
             style: const TextStyle(color: LxColors.text),
           ),
@@ -271,19 +334,7 @@ class _RecipePageState extends State<RecipePage> {
             key: Key('recipe-downgraded'),
             style: TextStyle(color: LxColors.text),
           ),
-        if (_message != null)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: LxCard(
-              color: LxColors.explainBg,
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                '提示：$_message',
-                key: const Key('recipe-nudge'),
-                style: const TextStyle(color: LxColors.text),
-              ),
-            ),
-          ),
+        if (!s.handsOn) ..._messageCard(),
         if (_hintShown)
           Text(
             '想一想：${s.hint}',
@@ -301,10 +352,28 @@ class _RecipePageState extends State<RecipePage> {
     );
   }
 
+  List<Widget> _messageCard() {
+    if (_message == null) return const [];
+    return [
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: LxCard(
+          color: _isMishapMsg ? const Color(0xFFFFEBEE) : LxColors.explainBg,
+          padding: const EdgeInsets.all(12),
+          child: Text(
+            _isMishapMsg ? '出事了：$_message' : '提示：$_message',
+            key: const Key('recipe-nudge'),
+            style: const TextStyle(color: LxColors.text),
+          ),
+        ),
+      ),
+    ];
+  }
+
   /// 真操作：台面＋卡片。拖卡到台面位置，或先点卡再点位置。
   List<Widget> _handsOn(RecipeStep s) {
     final zones = {for (final o in s.ops) o.zone};
-    final done = {for (var i = 0; i < _opIdx; i++) s.ops[i].card};
+    final done = {for (final i in _doneOps) s.ops[i].card};
     return [
       Text(
         '做法：把卡片拖到台面的虚线框里（也可以先点卡片，再点虚线框）。'
@@ -322,6 +391,7 @@ class _RecipePageState extends State<RecipePage> {
                 key: const Key('recipe-bench'),
                 scene: widget.recipe.benchScene ?? 'heat',
                 state: _bench,
+                mishap: _mishap,
               ),
               for (final z in zones)
                 Builder(
@@ -342,14 +412,18 @@ class _RecipePageState extends State<RecipePage> {
                               : () => _drop(s, _selected!, z),
                           child: DecoratedBox(
                             decoration: BoxDecoration(
-                              color: cand.isNotEmpty
+                              color: _flashZone == z
+                                  ? const Color(0x44FF9800)
+                                  : cand.isNotEmpty
                                   ? const Color(0x3326A69A)
                                   : (_selected != null
                                         ? const Color(0x1A26A69A)
                                         : null),
                               border: Border.all(
-                                color: const Color(0xFF26A69A),
-                                width: 1.4,
+                                color: _flashZone == z
+                                    ? const Color(0xFFFF9800)
+                                    : const Color(0xFF26A69A),
+                                width: _flashZone == z ? 3.5 : 1.4,
                               ),
                               borderRadius: BorderRadius.circular(8),
                             ),
@@ -376,23 +450,27 @@ class _RecipePageState extends State<RecipePage> {
           );
         },
       ),
+      ..._messageCard(),
       const SizedBox(height: 12),
       Wrap(
         spacing: 8,
         runSpacing: 8,
-        children: [for (final c in _cards(s)) _card(c, used: done.contains(c))],
+        children: [
+          for (final c in _cards(s))
+            _card(c, used: done.contains(c), burned: _burned.contains(c)),
+        ],
       ),
       const SizedBox(height: 12),
     ];
   }
 
-  Widget _card(String label, {required bool used}) {
+  Widget _card(String label, {required bool used, bool burned = false}) {
     final chosen = _selected == label;
     Widget chip(bool dragging) => Container(
       constraints: const BoxConstraints(minHeight: 44),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: used
+        color: (used || burned)
             ? const Color(0xFFE8ECEF)
             : (chosen ? const Color(0xFFD7F3EF) : Colors.white),
         border: Border.all(
@@ -402,15 +480,15 @@ class _RecipePageState extends State<RecipePage> {
         borderRadius: BorderRadius.circular(10),
       ),
       child: Text(
-        used ? '✓ $label' : label,
+        used ? '✓ $label' : (burned ? '✗ $label' : label),
         style: TextStyle(
-          color: used ? const Color(0xFF8A969E) : LxColors.text,
+          color: (used || burned) ? const Color(0xFF8A969E) : LxColors.text,
           fontSize: 15,
           decoration: TextDecoration.none,
         ),
       ),
     );
-    if (used) {
+    if (used || burned) {
       return KeyedSubtree(key: Key('recipe-card-$label'), child: chip(false));
     }
     return Draggable<String>(
@@ -425,6 +503,44 @@ class _RecipePageState extends State<RecipePage> {
         onTap: () => setState(() => _selected = chosen ? null : label),
         child: chip(false),
       ),
+    );
+  }
+
+  /// 做完最后一步：停在做完的台面上看结果，再进结算。
+  Widget _buildFinish(Recipe r) {
+    return ListView(
+      children: [
+        const Text(
+          '实验做完了，看看台面上的结果：',
+          key: Key('recipe-finish-title'),
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: LxColors.text,
+          ),
+        ),
+        const SizedBox(height: 8),
+        RecipeBench(
+          key: const Key('recipe-bench'),
+          scene: r.benchScene ?? 'heat',
+          state: _bench,
+        ),
+        if (_lastWhy != null) ...[
+          const SizedBox(height: 8),
+          Text(
+            '做对了 ✓ $_lastWhy',
+            key: const Key('recipe-last-why'),
+            style: const TextStyle(color: LxColors.text),
+          ),
+        ],
+        const SizedBox(height: 12),
+        LxButton.subject(
+          'chemistry',
+          key: const Key('recipe-finish'),
+          label: '看总结',
+          onPressed: () => setState(() => _done = true),
+        ),
+      ],
     );
   }
 

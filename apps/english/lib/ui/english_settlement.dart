@@ -4,6 +4,18 @@ import 'package:shared/widgets/settlement_panel.dart';
 /// 英语玩法统一结算页（EN-T-400）：套共通的 [SettlementPanel]。
 /// 乐乐按成绩给表情，星级随首次正确率，按钮为「再来一组 / 回到课」，
 /// 「这一局学到了什么」点开看课本里已有的释义，不另写内容。
+/// 一局玩法的成绩：首次答对数、总数、这一局学到的条目。
+class GameOutcome {
+  const GameOutcome({
+    required this.firstTryCorrect,
+    required this.total,
+    required this.learned,
+  });
+  final int firstTryCorrect;
+  final int total;
+  final List<SettlementLearnedItem> learned;
+}
+
 class EnglishSettlement extends StatelessWidget {
   const EnglishSettlement({
     super.key,
@@ -14,7 +26,11 @@ class EnglishSettlement extends StatelessWidget {
     required this.onBack,
     this.replayLabel = '再来一组',
     this.onResult,
+    this.onEmbeddedFinish,
   });
+
+  /// 练一练（EN-T-494）里嵌套玩时给出：不显示本局结算页，改把成绩交给外层，由外层统一结算。
+  final void Function(GameOutcome outcome)? onEmbeddedFinish;
 
   /// 结算页出现时只调用一次（课内练把玩法当「练」步骤时，用来回写步骤星级）。
   final void Function(int firstTryCorrect, int total)? onResult;
@@ -27,7 +43,24 @@ class EnglishSettlement extends StatelessWidget {
   final String replayLabel;
 
   @override
-  Widget build(BuildContext context) => _ResultOnce(
+  Widget build(BuildContext context) {
+    final embedded = onEmbeddedFinish;
+    if (embedded != null) {
+      return _ResultOnce(
+        onResult: () => embedded(
+          GameOutcome(
+            firstTryCorrect: firstTryCorrect,
+            total: total,
+            learned: learned,
+          ),
+        ),
+        child: const Scaffold(body: Center(child: CircularProgressIndicator())),
+      );
+    }
+    return _build();
+  }
+
+  Widget _build() => _ResultOnce(
     onResult: onResult == null ? null : () => onResult!(firstTryCorrect, total),
     child: Scaffold(
       body: SettlementPanel(
