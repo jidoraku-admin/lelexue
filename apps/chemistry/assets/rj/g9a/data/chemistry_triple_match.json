@@ -424,6 +424,18 @@
       ]
     },
     {
+      "id": "tm-u02-k009",
+      "knowledgePointId": "chemistry.g9.v1.u02.k009",
+      "level": 1,
+      "title": "三合一消除：催化剂的概念",
+      "explain": "催化剂能改变反应速率，而自身的质量和化学性质在反应前后都不变。",
+      "groups": [
+        {"id": "cat-rate", "name": "改变反应速率", "symbol": "加快或减慢", "picture": "⏩", "reason": "催化剂能改变化学反应的速率，既可以加快，也可以减慢，但不能让反应凭空发生。"},
+        {"id": "cat-mass", "name": "质量不变", "symbol": "反应前后质量相等", "picture": "⚖️", "reason": "反应结束后把催化剂过滤、烘干称量，质量和反应前相同。"},
+        {"id": "cat-prop", "name": "化学性质不变", "symbol": "可重复使用", "picture": "♻️", "reason": "催化剂的化学性质在反应前后不变，所以二氧化锰可以反复催化过氧化氢分解。"}
+      ]
+    },
+    {
       "id": "tm-u02-k008",
       "knowledgePointId": "chemistry.g9.v1.u02.k008",
       "level": 1,
