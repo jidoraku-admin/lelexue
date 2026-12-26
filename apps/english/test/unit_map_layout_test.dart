@@ -36,6 +36,11 @@ void main() {
       final list = tester.getSize(find.byType(ListView).first);
       expect(list.width, lessThanOrEqualTo(840));
       expect(find.text('菜单'), findsOneWidget);
+      // EN-T-490 ⑥：数据无场景文字/角色时不留空白场景卡。
+      expect(
+        find.byKey(const ValueKey<String>('unit-scenario-card')),
+        findsNothing,
+      );
       await tester.tap(find.byKey(const ValueKey<String>('unit-menu')));
       await tester.pumpAndSettle();
       for (final t in ['今日集结', '讲解卡', '我的收集', '复习', '知识点学情']) {
