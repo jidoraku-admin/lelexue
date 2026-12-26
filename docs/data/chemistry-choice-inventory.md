@@ -1,7 +1,7 @@
 # 化学三选一题清点（C-IN-90 ①）
 
 生成：`python3 scripts/chemistry/build_choice_inventory.py`；明细见 chemistry-choice-inventory.json。
-总题数 690，需换 512，已有操作式覆盖 178。
+总题数 686，需换 508，已有操作式覆盖 178。
 
 | 课/题组 | 知识点 | 题数 | 需换 | 已覆盖 |
 | --- | --- | --- | --- | --- |
@@ -38,9 +38,9 @@
 | u04.l1 | chemistry.g9.v1.u04.k001 | 4 | 4 | 0 |
 | u04.l1 | chemistry.g9.v1.u04.k002 | 8 | 8 | 0 |
 | u04.l1 | chemistry.g9.v1.u04.k003 | 9 | 5 | 4 |
-| u04.l1 | chemistry.g9.v1.u04.k004 | 5 | 5 | 0 |
+| u04.l1 | chemistry.g9.v1.u04.k004 | 4 | 4 | 0 |
 | u04.l2 | chemistry.g9.v1.u04.k004 | 1 | 0 | 1 |
-| u04.l2 | chemistry.g9.v1.u04.k005 | 24 | 14 | 10 |
+| u04.l2 | chemistry.g9.v1.u04.k005 | 23 | 13 | 10 |
 | u04.l3 | chemistry.g9.v1.u04.k006 | 7 | 7 | 0 |
 | u04.l3 | chemistry.g9.v1.u04.k007 | 8 | 7 | 1 |
 | u04.l3 | chemistry.g9.v1.u04.k008 | 23 | 18 | 5 |
@@ -48,13 +48,13 @@
 | u04.x3 | chemistry.g9.v1.u04.k002 | 1 | 0 | 1 |
 | u04.x3 | chemistry.g9.v1.u04.k003 | 1 | 0 | 1 |
 | u04.x3 | chemistry.g9.v1.u04.k004 | 1 | 0 | 1 |
-| u05.l1 | chemistry.g9.v1.u05.k001 | 12 | 7 | 5 |
+| u05.l1 | chemistry.g9.v1.u05.k001 | 11 | 7 | 4 |
 | u05.l1 | chemistry.g9.v1.u05.k002 | 8 | 3 | 5 |
 | u05.l1 | chemistry.g9.v1.u05.k003 | 4 | 2 | 2 |
 | u05.l2 | chemistry.g9.v1.u05.k004 | 2 | 1 | 1 |
 | u05.l2 | chemistry.g9.v1.u05.k005 | 2 | 2 | 0 |
 | u05.l2 | chemistry.g9.v1.u05.k006 | 2 | 2 | 0 |
-| u05.l2 | chemistry.g9.v1.u05.k007 | 8 | 6 | 2 |
+| u05.l2 | chemistry.g9.v1.u05.k007 | 7 | 5 | 2 |
 | u05.l2 | chemistry.g9.v1.u05.k008 | 2 | 2 | 0 |
 | u05.l2 | chemistry.g9.v1.u05.k009 | 2 | 1 | 1 |
 | u05.x4 | chemistry.g9.v1.u05.k001 | 2 | 1 | 1 |
@@ -120,7 +120,7 @@
 | 单元题组 U4C | chemistry.g9.v1.u04.k007 | 2 | 2 | 0 |
 | 单元题组 U4C | chemistry.g9.v1.u04.k008 | 2 | 2 | 0 |
 | 单元题组 U5A | chemistry.g9.v1.u05.k001 | 2 | 2 | 0 |
-| 单元题组 U5A | chemistry.g9.v1.u05.k002 | 2 | 2 | 0 |
+| 单元题组 U5A | chemistry.g9.v1.u05.k002 | 2 | 1 | 1 |
 | 单元题组 U5A | chemistry.g9.v1.u05.k003 | 2 | 2 | 0 |
 | 单元题组 U5B | chemistry.g9.v1.u05.k004 | 2 | 2 | 0 |
 | 单元题组 U5B | chemistry.g9.v1.u05.k005 | 2 | 2 | 0 |
