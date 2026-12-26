@@ -159,6 +159,8 @@ void main() {
       }),
     );
     expect(done.playableClip?.videoPath, 'u1a_v2.mp4');
+    expect(done.playableClip?.reviewedBy, '自查定稿，未经真人签字');
+    expect(done.playableClip?.reviewedBy, englishSelfCheckMark);
     final v3 = applyFilmManifest(
       base,
       film({

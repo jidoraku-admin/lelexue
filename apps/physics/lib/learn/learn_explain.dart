@@ -40,6 +40,9 @@ Map<String, ExplainLesson> parseExplainScripts(String raw) {
   return out;
 }
 
+/// 决定 0095 第 4 条：成片清单「已定稿」即放行时，审核人一栏写的固定标记（不是人名，不代填真人签名）。
+const physicsSelfCheckMark = '自查定稿，未经真人签字';
+
 /// 按成片清单（PH-IN-89）覆盖各课成片：只有「已定稿」且带文件名与字幕的条目才给出成片路径；
 /// 待片或坏条目保持原样（播放器走文字讲解兜底）。换版本只改清单数据。
 Map<String, ExplainLesson> applyFilmManifest(
@@ -74,7 +77,7 @@ Map<String, ExplainLesson> applyFilmManifest(
             scriptPath: '',
             videoPath: file,
             duration: Duration.zero,
-            reviewedBy: '成片清单·已定稿',
+            reviewedBy: physicsSelfCheckMark,
             reviewedAt: at ?? DateTime.fromMillisecondsSinceEpoch(0),
             // 决定 0095：单元片挂到多课时只放本课这一段；没填就从头放。
             start: ExplainClip.secToDuration(e['startSec']),

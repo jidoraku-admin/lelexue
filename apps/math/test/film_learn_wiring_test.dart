@@ -38,6 +38,8 @@ void main() {
     final p = applyFilmEntry(l, done).playableClip;
     expect(p, isNotNull);
     expect(p!.videoPath, 'u01-l01-v2.mp4');
+    expect(p.reviewedBy, '自查定稿，未经真人签字');
+    expect(p.reviewedBy, mathSelfCheckMark);
     expect(applyFilmEntry(l, null), same(l));
   });
 

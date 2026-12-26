@@ -149,6 +149,8 @@ void main() {
 {"lessonId":"ch01-l2","explain":{"status":"待片"}}]}''';
     final r = applyFilmManifest(scripts, mf);
     expect(r['ch01-l1']!.clips.single.videoPath, 'x_v2.mp4');
+    expect(r['ch01-l1']!.clips.single.reviewedBy, '自查定稿，未经真人签字');
+    expect(r['ch01-l1']!.clips.single.reviewedBy, physicsSelfCheckMark);
     expect(r['ch01-l1']!.clips.single.isPlayable, isTrue);
     expect(r['ch01-l2']!.clips.where((c) => c.isPlayable), isEmpty);
     expect(applyFilmManifest(scripts, 'bad'), same(scripts));
