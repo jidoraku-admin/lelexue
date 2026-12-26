@@ -73,13 +73,13 @@ const refractionTextKeys = [
 
 class RefractionData {
   const RefractionData(
-    this.indices,
+    this.bendRank,
     this.predictions,
     this.builds, [
     this.texts = const {},
   ]);
 
-  final Map<String, double> indices;
+  final Map<String, int> bendRank;
   final List<RefractionPrediction> predictions;
   final List<RefractionBuild> builds;
 
@@ -93,10 +93,10 @@ class RefractionData {
     return t;
   }
 
-  /// 偏折方向由介质数据推出：光从空气斜射入水或玻璃向法线偏折，反之远离。
+  /// 偏折方向由介质档位推出（档位只表示偏折方向的先后，不是量）：光从空气斜射入水或玻璃向法线偏折，反之远离。
   String bendFor(String from, String to) {
-    final a = indices[from]!;
-    final b = indices[to]!;
+    final a = bendRank[from]!;
+    final b = bendRank[to]!;
     if (a == b) return 'straight';
     return b > a ? 'toward' : 'away';
   }
@@ -134,8 +134,8 @@ RefractionData parseRefractionData(String source) {
   }
   return RefractionData(
     {
-      for (final e in (j['indices'] as Map).entries)
-        e.key as String: (e.value as num).toDouble(),
+      for (final e in (j['bendRank'] as Map).entries)
+        e.key as String: (e.value as num).toInt(),
     },
     [
       for (final (i, p) in (j['predictions'] as List).indexed)

@@ -81,6 +81,42 @@ class MathSvg extends StatelessWidget {
 
 /// 练习页骨架：题面可滚动，操作按钮（检查/下一题等）固定在底部，
 /// 任何屏高（含 360×640 小屏）下按钮都在屏内，孩子不会以为卡住。
+/// 出现或内容变化时，把自己滚进可见区（反馈文字别被固定按钮挡在屏外）。
+class MathEnsureVisible extends StatefulWidget {
+  const MathEnsureVisible({super.key, required this.child});
+  final Widget child;
+
+  @override
+  State<MathEnsureVisible> createState() => _MathEnsureVisibleState();
+}
+
+class _MathEnsureVisibleState extends State<MathEnsureVisible> {
+  void _show() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted) {
+      Scrollable.ensureVisible(
+        context,
+        duration: const Duration(milliseconds: 200),
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      );
+    }
+  });
+
+  @override
+  void initState() {
+    super.initState();
+    _show();
+  }
+
+  @override
+  void didUpdateWidget(MathEnsureVisible old) {
+    super.didUpdateWidget(old);
+    _show();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
 class MathPinnedActions extends StatelessWidget {
   const MathPinnedActions({
     super.key,
@@ -100,7 +136,7 @@ class MathPinnedActions extends StatelessWidget {
     children: [
       Expanded(
         child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(horizontal, 24, horizontal, 8),
+          padding: EdgeInsets.fromLTRB(horizontal, 24, horizontal, 24),
           child: content,
         ),
       ),
