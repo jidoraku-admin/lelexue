@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart' show BuildResult;
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/caption_store.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/listen_place_adapter.dart';
@@ -51,10 +52,8 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
   String? _message;
   bool _finished = false;
 
-  /// 听力辅助：本题已听的遍数；听满 [_listensToShowText] 遍后才出现「看文字」，点开后才显示指令文字。
-  static const int _listensToShowText = 2;
+  /// 听力辅助：本题已听的遍数；字幕由共通 AudioCaption 控制（听满两遍才可看字，S-76-a）。
   int _listens = 0;
-  bool _showText = false;
 
   /// 答错后才给图提示：没听就不能靠看图配对。
   bool _hintPictures = false;
@@ -81,7 +80,6 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
     _message = null;
     _finished = false;
     _listens = 0;
-    _showText = false;
     _hintPictures = false;
     if (_round != null) {
       // 第一题自动放一遍，但不记数：网页要点一下才允许播放，学生点喇叭听过后才能摆。
@@ -122,7 +120,6 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
         r.next();
         _message = null;
         _listens = 0;
-        _showText = false;
         _hintPictures = false;
       }
     });
@@ -189,7 +186,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
                   icon: const Icon(Icons.volume_up),
                   label: const Text('再听一遍'),
                 ),
-                if (_showText || r.itemDone)
+                if (r.itemDone)
                   Text(
                     item.prompt,
                     key: const ValueKey('listen-place-caption'),
@@ -200,17 +197,13 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
                       fontWeight: FontWeight.w700,
                     ),
                   )
-                else if (_listens >= _listensToShowText)
-                  TextButton(
-                    key: const ValueKey('listen-place-show-text'),
-                    onPressed: () => setState(() => _showText = true),
-                    child: const Text('看文字'),
-                  )
                 else
-                  Text(
-                    '先听，听两遍后可以看文字',
-                    key: const ValueKey('listen-place-caption-hint'),
-                    textAlign: TextAlign.center,
+                  AudioCaption(
+                    key: const ValueKey('listen-place-audio-caption'),
+                    text: item.prompt,
+                    playedCount: _listens,
+                    settings: englishCaptions,
+                    resetKey: '${r.index}-$_seed',
                   ),
                 if (_listens == 0 && !r.itemDone)
                   const Text(
