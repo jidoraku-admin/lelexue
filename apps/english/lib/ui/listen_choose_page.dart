@@ -33,6 +33,7 @@ class _ListenChoosePageState extends State<ListenChoosePage> {
   int _current = 0;
   int _score = 0;
   JudgeVerdict? _verdict;
+  bool _answered = false;
 
   ListenChooseQuestion get _q => widget.questions[_current];
 
@@ -45,8 +46,12 @@ class _ListenChoosePageState extends State<ListenChoosePage> {
       hasAudio: q.audio.isNotEmpty,
     );
     setState(() {
+      // 只有第一次作答计分；答错后改选对了不再加分。
+      if (!_answered) {
+        _score += j.score;
+        _answered = true;
+      }
       _verdict = j.verdict;
-      _score += j.score;
     });
   }
 
@@ -60,6 +65,7 @@ class _ListenChoosePageState extends State<ListenChoosePage> {
     setState(() {
       _current++;
       _verdict = null;
+      _answered = false;
     });
   }
 
@@ -87,6 +93,7 @@ class _ListenChoosePageState extends State<ListenChoosePage> {
             _current = 0;
             _score = 0;
             _verdict = null;
+            _answered = false;
           });
         },
         onBack: () => Navigator.of(context).maybePop(),
@@ -106,10 +113,13 @@ class _ListenChoosePageState extends State<ListenChoosePage> {
           options: q.options,
           onPlay: (rate) => widget.onSpeak(q.audio, rate),
           onChoose: _choose,
+          isCorrect: (i) => i == q.answerIndex,
         ),
         if (_verdict != null) ...[
           Text(
-            _verdict == JudgeVerdict.correct ? '答对了！' : '再想想：${q.explanation}',
+            _verdict == JudgeVerdict.correct
+                ? '答对了！'
+                : '再想想：${q.explanation}\n可以改选别的答案再试一次',
             key: const Key('lcp-feedback'),
           ),
           FeedbackButton(questionId: q.id),
