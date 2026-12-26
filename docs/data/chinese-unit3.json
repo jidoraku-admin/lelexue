@@ -975,13 +975,13 @@
       {
         "id": "sfx23",
         "lesson": 10,
-        "sentence": "选出正确的字：小狗汪汪叫，你听见了___？",
+        "sentence": "选出正确的字：你___要这样做？",
         "options": [
+          "妈",
           "吗",
-          "码",
-          "妈"
+          "马"
         ],
-        "answerIndex": 0
+        "answerIndex": 1
       },
       {
         "id": "sfx24",
