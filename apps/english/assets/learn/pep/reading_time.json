@@ -95,9 +95,9 @@
       "title": "At the zoo",
       "sentences": [
         "Let's go to the zoo!",
-        "I see a panda. It is cute.",
-        "I see a tall giraffe.",
-        "I see a fast tiger.",
+        "It's a panda. It's cute.",
+        "It's a tall giraffe.",
+        "It's a fast lion.",
         "I like animals. I like the zoo!"
       ],
       "keyWords": [
@@ -106,7 +106,7 @@
         "cute",
         "giraffe",
         "tall",
-        "tiger",
+        "lion",
         "fast",
         "animal"
       ],

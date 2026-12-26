@@ -167,15 +167,15 @@
         },
         {
           "type": "pattern",
-          "text": "Project 动物图画书：一页画一只动物，下面写一句话，比如 It's a tiger. 大的动物可以写 big，小的写 small。最后把几页订在一起，就是图画书。"
+          "text": "Project 动物图画书：先看大家喜欢哪些动物，把动物分组；再选一组，做成一本图画书。分享时说 This is my book. This is a monkey. It's cute."
         },
         {
           "type": "pattern",
-          "text": "做完介绍给大家：先问 What's this? 同学猜，你答 It's a ___. 最后说 I like the panda.（我喜欢熊猫。）"
+          "text": "做完介绍给大家：先说 This is my book.，再翻到一页说 This is a monkey. It's cute."
         },
         {
           "type": "pattern",
-          "text": "Self-check 自我检查：我会问 What's this? 吗？我会说 It's a ___. 吗？我会说 Do you have a pet? 吗？然后对着四条 I can…，选一个小怪物表情评一评：还要帮忙 / 基本会了 / 我会了。"
+          "text": "Self-check 自我检查，对着四条 I can…：介绍自己的宠物、说出野生动物、给动物分组、读写本单元的四个字母；每条选一个小怪物表情评一评：还要帮忙 / 基本会了 / 我会了。"
         },
         {
           "type": "check",
@@ -196,7 +196,7 @@
         "动物有大有小，有宠物，也有野生的。",
         "问 What's this? 答 It's a ___.",
         "I like ___. 喜欢；I have ___. 拥有。",
-        "图画书：一页一只动物，写一句话。",
+        "图画书：先把动物分组，选一组做成书。",
         "Self-check：选小怪物表情评一评自己。"
       ]
     }
