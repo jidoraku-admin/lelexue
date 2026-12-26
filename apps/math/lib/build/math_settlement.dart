@@ -51,6 +51,7 @@ Widget mathSettlement({
         total: total,
         onNext: flow?.onNext,
         nextLabel: (flow?.isLast ?? false) ? '完成，回到课' : '下一步',
+        isLast: flow?.isLast ?? false,
       );
     },
   );
@@ -135,6 +136,7 @@ Widget _settlement({
   required int? total,
   required VoidCallback? onNext,
   required String nextLabel,
+  bool isLast = false,
 }) {
   return KeyedSubtree(
     key: Key('$prefix-rest'),
@@ -148,7 +150,8 @@ Widget _settlement({
               total: total ?? tracker.totalAttempts,
               learned: learned,
               onReplay: onReplay,
-              onBackToLesson: onBack,
+              // 最后一步的「完成，回到课」就是回课，不再另放一个「回到课」（MA-106，C5）。
+              onBackToLesson: (isLast && onNext != null) ? null : onBack,
               completed: true, // 进入结算＝做完了一组
               pinActions: true,
             ),

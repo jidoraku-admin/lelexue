@@ -2,6 +2,7 @@ import 'package:lelexue_chinese/domain/lesson_learn.dart';
 import 'package:lelexue_chinese/ui/dictation_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/feedback/caption_settings.dart';
 import 'package:shared/widgets/widgets.dart' show SettlementPanel;
 
 CharCard _c(String ch, String word) => CharCard(
@@ -27,6 +28,38 @@ Future<void> _round(WidgetTester t, {required bool correct}) async {
 }
 
 void main() {
+  testWidgets('CH-171：听满两遍前不显示文字，之后可看字（答案字遮成 □）；开关关闭则不出现', (t) async {
+    final caps = CaptionSettings();
+    await t.pumpWidget(
+      MaterialApp(
+        home: DictationPage(
+          cards: [_c('清', '清水')],
+          onSpeak: (_) {},
+          captions: caps,
+        ),
+      ),
+    );
+    expect(find.text('再听 2 遍后可看字'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('dictation-speak')));
+    await t.pump();
+    expect(find.text('再听 1 遍后可看字'), findsOneWidget);
+    expect(find.byKey(const Key('caption-toggle')), findsNothing);
+    await t.tap(find.byKey(const ValueKey('dictation-speak')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('caption-toggle')));
+    await t.pump();
+    expect(find.text('□水'), findsOneWidget);
+    expect(find.text('清水'), findsNothing);
+    await expectLater(
+      find.byType(DictationPage),
+      matchesGoldenFile('goldens/ch171_dictation_caption.png'),
+    );
+    caps.setEnabled(false); // 同步通知监听者；本机存储在测试里不等待。
+    await t.pump();
+    expect(find.byKey(const Key('caption-toggle')), findsNothing);
+    expect(find.byKey(const Key('caption-locked')), findsNothing);
+  });
+
   testWidgets('听写：听词、写、翻卡；再看看重听一轮；无分数计时', (t) async {
     final spoken = <String>[];
     Set<String>? reported;
