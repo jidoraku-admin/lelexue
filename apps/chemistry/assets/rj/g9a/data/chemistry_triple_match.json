@@ -364,6 +364,18 @@
       ]
     },
     {
+      "id": "tm-u02-k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "level": 1,
+      "title": "三合一消除：氧气的收集方法",
+      "explain": "氧气不易溶于水，可用排水法收集；氧气密度比空气大，可用向上排空气法收集。",
+      "groups": [
+        {"id": "oc-water", "name": "排水法", "symbol": "氧气不易溶于水", "picture": "🫧", "reason": "氧气不易溶于水，也不与水反应，所以能用排水法收集，收集到的氧气比较纯净。"},
+        {"id": "oc-up", "name": "向上排空气法", "symbol": "氧气密度比空气大", "picture": "⬆️", "reason": "氧气密度比空气大，导管要伸到集气瓶底部，把空气从瓶口向上排出。"},
+        {"id": "oc-stop", "name": "先撤导管后熄灯", "symbol": "防止水倒吸炸裂试管", "picture": "🔥", "reason": "排水法收集完要先把导管移出水面再熄灭酒精灯，否则水会倒吸使热试管炸裂。"}
+      ]
+    },
+    {
       "id": "tm-u02-k002",
       "knowledgePointId": "chemistry.g9.v1.u02.k002",
       "level": 1,
