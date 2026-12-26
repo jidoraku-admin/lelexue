@@ -41,10 +41,10 @@ void main() {
     // 5 个字母的字槽在同一行，不折行。
     final ys = {
       for (var i = 0; i < 5; i++)
-        tester.getTopLeft(find.byKey(ValueKey('shadow-s$i'))).dy,
+        tester.getTopLeft(find.byKey(ValueKey('slot-box-$i'))).dy,
     };
     expect(ys.length, 1, reason: '5 字母字槽折行了：$ys');
-    final right = tester.getTopRight(find.byKey(const ValueKey('shadow-s4')));
+    final right = tester.getTopRight(find.byKey(const ValueKey('slot-box-4')));
     expect(right.dx, lessThan(390));
 
     String letter(int k) =>
@@ -57,7 +57,7 @@ void main() {
       final g = await tester.startGesture(
         tester.getCenter(find.byKey(ValueKey('part-p$k'))),
       );
-      await g.moveTo(tester.getCenter(find.byKey(ValueKey('shadow-s$slot'))));
+      await g.moveTo(tester.getCenter(find.byKey(ValueKey('slot-box-$slot'))));
       await tester.pump();
       await g.up();
       await tester.pump();
@@ -67,7 +67,7 @@ void main() {
     expect(find.byKey(const ValueKey('slot-s0')), findsNothing);
     expect(find.byKey(const ValueKey('part-p4')), findsOneWidget);
     expect(round.wrongInWord, 1);
-    expect(find.textContaining('不扣分'), findsOneWidget);
+    expect(find.textContaining('再试试'), findsOneWidget);
     // 再放错一次：降档，第一块自动摆好。
     await drag(3, 0);
     await tester.pump(const Duration(milliseconds: 600));

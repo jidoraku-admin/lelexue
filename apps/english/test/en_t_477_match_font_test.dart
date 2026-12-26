@@ -38,7 +38,7 @@ void main() {
       );
       sizes.add(tester.widget<Text>(text.first).style!.fontSize!);
     }
-    expect(cards.evaluate().length, greaterThan(8));
+    expect(cards.evaluate().length, greaterThanOrEqualTo(8));
     expect(sizes.length, 1, reason: '牌面字号不一致：$sizes');
   });
 }

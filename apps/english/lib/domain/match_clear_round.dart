@@ -66,8 +66,8 @@ List<MatchPair> pickDistinctGroups(
 /// 点牌的结果。
 enum MatchTap { selected, deselected, cleared, wrong, ignored }
 
-/// 消除配对一局（R6）：纯 Dart。棋盘 rows×cols，每对词的两张牌初始上下或左右相邻；
-/// 相邻的中英词相连即消除并读音；清空棋盘完成一组。
+/// 消除配对一局（R6）：纯 Dart。棋盘 rows×cols，每对词的两张牌随机散放；
+/// 点中英搭档即消除并读音；清空棋盘完成一关。
 /// 选错只取消选择、不扣分；连续选错 2 次降档：选中一张牌后高亮它的搭档。
 class MatchClearRound {
   MatchClearRound({
@@ -75,49 +75,58 @@ class MatchClearRound {
     required this.rows,
     required this.cols,
     int seed = 0,
-  }) : assert(rows.isEven && cols.isEven && rows > 0 && cols > 0) {
+  }) : assert((rows * cols).isEven && rows > 0 && cols > 0) {
     if (pairs.length < rows * cols ~/ 2) {
       throw ArgumentError('词对不足以铺满 $rows×$cols 棋盘');
     }
     final rng = Random(seed);
     final chosen = [...pairs]..shuffle(rng);
     final use = pickDistinctGroups(chosen, rows * cols ~/ 2);
-    final cells = List<MatchCard?>.filled(rows * cols, null);
-    var k = 0;
-    // 以 2×2 为一块，每块随机放成两个横对或两个竖对，保证每对相邻且棋盘不单调。
-    for (var r = 0; r < rows; r += 2) {
-      for (var c = 0; c < cols; c += 2) {
-        final horizontal = rng.nextBool();
-        for (var j = 0; j < 2; j++) {
-          final p = use[k++];
-          final en = MatchCard(
+    // 每对的两张牌随机散在棋盘上（EN-T-507：不再成对相邻），点任意中英搭档即可消除；
+    // 最多重排 20 次，尽量让配成对的两张不挨着。
+    final cards = <MatchCard>[];
+    for (final p in use) {
+      final audio = p.audioId.isEmpty ? p.en : p.audioId;
+      cards
+        ..add(
+          MatchCard(
             pairId: p.id,
             isEnglish: true,
             label: p.en,
-            audioId: p.audioId.isEmpty ? p.en : p.audioId,
+            audioId: audio,
             img: p.img,
-          );
-          final zh = MatchCard(
+          ),
+        )
+        ..add(
+          MatchCard(
             pairId: p.id,
             isEnglish: false,
             label: p.zh,
-            audioId: p.audioId.isEmpty ? p.en : p.audioId,
+            audioId: audio,
             img: p.img,
-          );
-          final swap = rng.nextBool();
-          final a = swap ? zh : en;
-          final b = swap ? en : zh;
-          if (horizontal) {
-            cells[(r + j) * cols + c] = a;
-            cells[(r + j) * cols + c + 1] = b;
-          } else {
-            cells[r * cols + c + j] = a;
-            cells[(r + 1) * cols + c + j] = b;
-          }
+          ),
+        );
+    }
+    List<MatchCard> best = cards;
+    var bestAdj = 1 << 30;
+    for (var t = 0; t < 20; t++) {
+      final trial = [...cards]..shuffle(rng);
+      var adj = 0;
+      for (var i = 0; i < trial.length; i++) {
+        for (var j = i + 1; j < trial.length; j++) {
+          if (trial[i].pairId != trial[j].pairId) continue;
+          final ar = i ~/ cols, ac = i % cols, br = j ~/ cols, bc = j % cols;
+          if ((ar - br).abs() + (ac - bc).abs() == 1) adj++;
         }
       }
+      if (adj < bestAdj) {
+        bestAdj = adj;
+        best = trial;
+      }
+      if (adj == 0) break;
     }
-    board = List.unmodifiable(cells.cast<MatchCard>());
+    final cells = best;
+    board = List.unmodifiable(cells);
   }
 
   static const int downgradeAfter = 2;
@@ -176,7 +185,6 @@ class MatchClearRound {
       return MatchTap.deselected;
     }
     final a = board[s], b = board[i];
-    // 每对初始即相邻、牌不移动，故同对的两张必相邻。
     final samePair = a.pairId == b.pairId && a.isEnglish != b.isEnglish;
     scorer.call(
       kit.GameAnswer(itemId: a.pairId, correct: samePair, durationMs: 0),
