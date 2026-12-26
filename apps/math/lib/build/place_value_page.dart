@@ -257,7 +257,7 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
             ],
           ),
           const SizedBox(height: 12),
-          _mergeZone(),
+          if (item.carryPlaces.isNotEmpty) _mergeZone(),
           if (_note != null && _feedback == null) ...[
             const SizedBox(height: 8),
             MathEnsureVisible(child: Text(_note!, key: const Key('pv-note'))),

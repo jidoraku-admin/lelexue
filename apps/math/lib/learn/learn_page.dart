@@ -298,12 +298,18 @@ class _LearnPageState extends State<LearnPage> {
                     expand: false,
                     onPressed: () => _go(_i - 1),
                   ),
-                const Spacer(),
-                LxButton.primary(
-                  key: const Key('learn-next'),
-                  label: _last ? '学会啦，收进知识卡册' : '下一屏',
-                  expand: false,
-                  onPressed: _canNext ? _next : null,
+                const SizedBox(width: 8),
+                // 窄屏（360 宽）上「学会啦，收进知识卡册」较长：占满剩余宽度、靠右，不被截断。
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: LxButton.primary(
+                      key: const Key('learn-next'),
+                      label: _last ? '学会啦，收进知识卡册' : '下一屏',
+                      expand: false,
+                      onPressed: _canNext ? _next : null,
+                    ),
+                  ),
                 ),
               ],
             ),

@@ -149,7 +149,7 @@ void main() {
     final spot = _json('chinese-g3a-spot-items.json');
     final u1 = (spot['units'] as List).first['items'] as List;
     final it = u1.firstWhere((e) => e['id'] == 'spot-u1-1');
-    expect((it['errors'] as List).first['options'], ['晴', '情', '请']);
+    expect(jsonEncode(it['errors']), isNot(contains('清')));
   });
 
   test('第五批：第 12 课识字表「吞」有字卡，读 tūn', () {
@@ -187,5 +187,38 @@ void main() {
     expect(u1, contains('古老'));
     expect(raw('chinese-unit3-wordchain-items.json'),
         isNot(contains('chinese.g3a.u03.i303')));
+  });
+  test('B2：U1–U4 找茬正确字取自本单元字表示例，单错点、下标对得上、正确字不在第 1 位', () {
+    final root = _json('chinese-g3a-spot-items.json') as Map<String, dynamic>;
+    const right = {
+      'spot-u1-1': '洁', 'spot-u1-2': '球', 'spot-u1-3': '招', 'spot-u1-4': '粗',
+      'spot-u1-5': '急', 'spot-u2-1': '枫', 'spot-u2-2': '落', 'spot-u2-3': '邮',
+      'spot-u2-4': '珠', 'spot-u2-5': '凉', 'spot-u3-1': '漂', 'spot-u3-2': '准',
+      'spot-u3-3': '晒', 'spot-u3-4': '暴', 'spot-u3-5': '爬', 'spot-u4-1': '救',
+      'spot-u4-2': '怜', 'spot-u4-3': '管', 'spot-u4-4': '刚', 'spot-u4-5': '胃',
+    };
+    for (final en in right.entries) {
+      final p = _byId(root, en.key);
+      final errors = p['errors'] as List;
+      expect(errors.length, 1, reason: en.key);
+      final e = errors.single as Map<String, dynamic>;
+      expect(e['right'], en.value, reason: en.key);
+      expect((p['text'] as String)[e['at'] as int], e['wrong'], reason: en.key);
+      expect(e['options'], contains(e['right']), reason: en.key);
+      expect((e['options'] as List).first, isNot(e['right']), reason: en.key);
+    }
+  });
+
+  test('B6：U1–U4 无词条课的词语卡头改「字卡组词」，L4 庭院换家庭', () {
+    String raw(int u) =>
+        File('assets/tongbian/g3a/chinese-learn-unit$u.json').readAsStringSync();
+    String w(String s) => '词语卡（字卡组词，本课词语表没有词条）：$s';
+    expect(raw(1), contains(w('朗诵、例子、糊涂、详细、挨着')));
+    expect(raw(2), contains(w('家庭、寒冷、深浅、落叶')));
+    expect(raw(2), contains(w('抖动、振翅、吟唱、辽阔')));
+    expect(raw(3), contains(w('谈话、庆典、路途、坚持')));
+    expect(raw(3), contains(w('陌生、讨厌、访问、委屈')));
+    expect(raw(4), contains(w('宣布、恐怕、纪律、聚会')));
+    expect(raw(2), isNot(contains('庭院')));
   });
 }

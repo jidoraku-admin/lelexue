@@ -9,6 +9,8 @@ import 'package:lelexue_math/build/place_value_judge.dart';
 import 'package:lelexue_math/build/place_value_page.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/find_angle_tool.dart';
+
 void main() {
   testWidgets('数位竖式：答错后再换十，旧提示消失、换十提示出现', (t) async {
     final items = parsePlaceValueItems(
@@ -60,6 +62,7 @@ void main() {
     );
     await t.ensureVisible(find.byKey(const Key('find-angle-corner-b')));
     await t.tap(find.byKey(const Key('find-angle-corner-b')));
+    await doFindAngleTool(t);
     await t.tap(find.byKey(const Key('find-angle-check')));
     await t.pumpAndSettle();
     final fb = t.getRect(find.byKey(const Key('find-angle-feedback')));
@@ -97,6 +100,7 @@ void main() {
       await t.ensureVisible(find.byKey(Key('find-angle-corner-$id')));
       await t.tap(find.byKey(Key('find-angle-corner-$id')));
     }
+    await doFindAngleTool(t);
     await t.tap(find.byKey(const Key('find-angle-check')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('find-angle-next')));
@@ -115,5 +119,81 @@ void main() {
     final msg = placeValueFeedback(item, {0: 9, 1: 6}, {0: 3, 1: 3}, const []);
     expect(msg, contains('不用换'));
     expect(msg, isNot(contains('十个换一个')));
+  });
+
+  FindAngleItem mkAngle(String prompt) => FindAngleItem(
+    id: 'g1',
+    knowledgePointId: 'math.g3.v1.u05.k006',
+    prompt: prompt,
+    target: AngleTarget.right,
+    corners: const [
+      FindAngleCorner(id: 'a', label: '书本的一角', degrees: 90),
+      FindAngleCorner(id: 'b', label: '铅笔尖', degrees: 30),
+      FindAngleCorner(id: 'c', label: '屋顶的尖角', degrees: 70),
+      FindAngleCorner(id: 'd', label: '打开的折扇', degrees: 130),
+      FindAngleCorner(id: 'e', label: '黑板的一角', degrees: 90),
+    ],
+  );
+
+  testWidgets('找角：没拖活动角就点「找好了」，不判题，提示先动手', (t) async {
+    await t.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: FindAnglePracticePage(items: [mkAngle('找直角')])),
+      ),
+    );
+    for (final id in ['a', 'e']) {
+      await t.ensureVisible(find.byKey(Key('find-angle-corner-$id')));
+      await t.tap(find.byKey(Key('find-angle-corner-$id')));
+    }
+    await t.tap(find.byKey(const Key('find-angle-check')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('find-angle-next')), findsNothing);
+    expect(find.textContaining('先拖一拖活动角'), findsOneWidget);
+    await doFindAngleTool(t);
+    await t.tap(find.byKey(const Key('find-angle-check')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('find-angle-next')), findsOneWidget);
+  });
+
+  testWidgets('360×640：选错后题干仍固定在顶部看得见', (t) async {
+    await t.binding.setSurfaceSize(const Size(360, 640));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: FindAnglePracticePage(items: [mkAngle('找直角')])),
+      ),
+    );
+    await t.ensureVisible(find.byKey(const Key('find-angle-corner-b')));
+    await t.tap(find.byKey(const Key('find-angle-corner-b')));
+    await doFindAngleTool(t);
+    await t.tap(find.byKey(const Key('find-angle-check')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('find-angle-feedback')), findsOneWidget);
+    final top = t.getTopLeft(find.byKey(const Key('find-angle-prompt'))).dy;
+    expect(top, greaterThanOrEqualTo(0));
+    expect(top, lessThan(120));
+  });
+
+  testWidgets('数位竖式：不用换的题没有「合成区」卡片', (t) async {
+    final items = parsePlaceValueItems(
+      File('assets/pep/g3a/data/math-g3-unit04-place-value-items.json')
+          .readAsStringSync(),
+    );
+    final plain = items.firstWhere((e) => e.carryPlaces.isEmpty);
+    final carry = items.firstWhere((e) => e.carryPlaces.isNotEmpty);
+    for (final (item, shown) in [(plain, false), (carry, true)]) {
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: PlaceValuePracticePage(items: [item])),
+        ),
+      );
+      await t.pump();
+      expect(
+        find.byKey(const Key('pv-merge-zone')),
+        shown ? findsOneWidget : findsNothing,
+      );
+    }
   });
 }

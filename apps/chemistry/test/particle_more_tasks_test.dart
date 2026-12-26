@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/particle_bench_model.dart';
 
-/// 走查补题：第四单元化学式搭建、第五单元配平各补到一局，每题都能做对、错的会被拒绝。
+/// 走查补题：第五单元配平补到一局（第四单元搭化学式已改走拖拽搭建），每题都能做对、错的会被拒绝。
 void main() {
   final tasks = parseParticleTasks(
     File('assets/rj/g9a/data/chemistry_particle_tasks.json').readAsStringSync(),
@@ -16,10 +16,6 @@ void main() {
     'particle-u05-p': {'p': 4, 'o2': 5, 'p2o5': 2},
     'particle-u05-electrolysis': {'h2o': 2, 'h2': 2, 'o2': 1},
     'particle-u05-fe': {'fe': 3, 'o2': 2, 'fe3o4': 1},
-    'particle-u04-formula': {'c': 1, 'o': 2},
-    'particle-u04-formula-water': {'h': 2, 'o': 1},
-    'particle-u04-formula-o2': {'o': 2},
-    'particle-u04-formula-h2': {'h': 2},
   };
 
   for (final e in solutions.entries) {
@@ -32,10 +28,10 @@ void main() {
     });
   }
 
-  test('每个单元至少 3 道粒子台题', () {
+  test('第四单元保留水通电体积比，第五单元配平至少 3 道粒子台题', () {
     int count(String u) =>
         tasks.where((x) => x.knowledgePointId.contains('.$u.')).length;
-    expect(count('u04'), greaterThanOrEqualTo(3));
+    expect(count('u04'), greaterThanOrEqualTo(1));
     expect(count('u05'), greaterThanOrEqualTo(3));
   });
 }
