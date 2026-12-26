@@ -166,10 +166,10 @@ class _ExamHallPageState extends State<ExamHallPage> {
 
   Widget _result(ExamHallRound r, VoidCallback close) {
     if (r.passed) {
-      final total = r.stages.length;
+      final total = r.stages.fold<int>(0, (a, e) => a + e.total);
       return EnglishSettlement(
         key: const ValueKey('exam-hall-result'),
-        firstTryCorrect: r.stages.where((s) => s.cleanFirstTry).length,
+        firstTryCorrect: r.stages.fold<int>(0, (a, e) => a + e.cleanItems),
         total: total,
         learned: [
           if (r.learned.isEmpty && r.scrollTitle.isNotEmpty)
@@ -251,8 +251,13 @@ class _ExamHallPageState extends State<ExamHallPage> {
           subject: 'english',
           title: '考场切磋',
           phase: 1,
-          step: r.stageIndex,
-          total: r.stageCount,
+          // 进度按真正要做的题数算（各式题数不同，不再写成「第N/3题」）。
+          step:
+              r.stages
+                  .take(r.stageIndex)
+                  .fold<int>(0, (a, e) => a + e.total) +
+              s.index,
+          total: r.stages.fold<int>(0, (a, e) => a + e.total),
           onClose: close,
           report: englishReportButton(gameId: 'exam_hall'),
           body: Column(

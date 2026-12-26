@@ -74,11 +74,21 @@ void main() {
     final ls = lessonsOf(u);
     final w1 = ls[0].steps.first.level.questions.map((q) => q.id).toSet();
     expect(w1.contains('w-name') || w1.contains('wz-name'), isTrue);
-    final ids = [
-      for (final l in ls)
-        for (final q in l.questions) q.id,
-    ];
-    expect(ids.length, ids.toSet().length);
+    // 同一课内不重复；第 3 课（Project）复习前课已学的词，所以不查跨课（EN-T-490⑤）。
+    for (final l in ls) {
+      final ids = [for (final q in l.questions) q.id];
+      expect(ids.length, ids.toSet().length, reason: 'L${l.number}');
+    }
+  });
+
+  test('EN-T-490⑤：U1 第 2 课认读含教材 B 部分动作词 smile/listen/help/share', () {
+    final ls = lessonsOf(load(1));
+    final w2 = [
+      for (final q in ls[1].steps.first.level.questions) q.id,
+    ].join(' ');
+    for (final w in ['smile', 'listen', 'help', 'share']) {
+      expect(w2.contains('-$w'), isTrue, reason: w);
+    }
   });
 
   test('解锁：课内按步骤、跨课按上一课最后一步；解锁全开不受限', () {
