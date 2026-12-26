@@ -10,14 +10,13 @@
 - 扫全部 pubspec.yaml 与 lib：出现 `google_fonts`、`fonts.googleapis.com`、`fonts.gstatic.com`、`www.gstatic.com`、`googleusercontent.com`（非注释行）即红。
 - 他科尚未修的旧写法登记在测试里的 `_pendingFix`（文件 → 允许数量）。修好后必须同时从清单删除（清单里已合规的文件会让测试失败），所以清单只减不增。
 
-### 当前清单（2026-12-26，11 处，待各科修）
+### 当前清单（2026-12-26，1 处，待各科修）
 
 | 科目 | 文件（允许数量） |
 | --- | --- |
-| 化学 | apps/chemistry/lib/slices/f01_build/formula_build_run_page.dart（1）、recipe/recipe_gas_bench.dart（1）、recipe/recipe_bench.dart（3）、recipe/recipe_co2_bench.dart（1）、recipe/recipe_water_bench.dart（1）、recipe/recipe_burn_bench.dart（1）、phenomenon/phenomenon_bench.dart（1）、experiment/spot_figures.dart（1） |
 | 英语 | apps/english/lib/ui/match_clear_page.dart（1） |
 
-以测试里的 `_pendingFix` 为唯一依据（化学 8 个文件共 10 处、英语 1 个文件 1 处，合计 11 处；数学已无遗留）。
+以测试里的 `_pendingFix` 为唯一依据（英语 1 个文件 1 处；化学、数学已无遗留）。
 
 修法：`TextStyle(fontFamily: LxTheme.fontFamily, ...)`。WBS 原列的 block_scene.dart、particle_table.dart 已在 main 上修好，已不在清单。
 
