@@ -1,7 +1,7 @@
 {
  "note": "C-IN-90 清点；由 scripts/chemistry/build_choice_inventory.py 生成，勿手改",
- "total": 686,
- "needReplace": 508,
+ "total": 685,
+ "needReplace": 507,
  "rows": [
   {
    "id": "lq-u01-l1-01",
@@ -5235,18 +5235,6 @@
    "optionCount": 3,
    "prompt": "关于氢气的物理性质，下列说法正确的是？",
    "status": "已有操作式覆盖"
-  },
-  {
-   "id": "lq-u04-l2-22",
-   "source": "chemistry_lesson_questions.json",
-   "lesson": "u04.l2",
-   "knowledgePointId": "chemistry.g9.v1.u04.k005",
-   "kpMap": [
-    "KP-102"
-   ],
-   "optionCount": 3,
-   "prompt": "点燃氢气前必须先做的一步是？",
-   "status": "需换"
   },
   {
    "id": "lq-u04-l2-23",
