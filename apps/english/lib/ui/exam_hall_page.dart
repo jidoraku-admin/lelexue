@@ -28,6 +28,9 @@ class _ExamData {
 /// 考场切磋（R11）：本单元的守关考场，依次用拼词、拼句、摆放完成任务；
 /// 通过得一页古籍，没过的式提示「回去温习」，可重修再考。无计时、无排名。
 /// 页面只做展示；进度与判定在 [ExamHallRound]，数据在单元数据同目录 exam_hall.json。
+/// 听音摆放一式「看字」那一块的最小高度：够放「看字」行和展开的两句整句，展开时下面不跳动。
+const double examCaptionMinHeight = 104;
+
 class ExamHallPage extends StatefulWidget {
   const ExamHallPage({super.key, required this.assetPath, this.seed = 0});
 
@@ -155,7 +158,11 @@ class _ExamHallPageState extends State<ExamHallPage> {
   }
 
   String _hint(ExamStage s) {
-    if (s is WordDragStage) return '听词，把拼块拖进空格拼出来：${s.round.current.zh.split(RegExp(r'[（(]')).first}';
+    if (s is WordDragStage) {
+      // 释义括号里的例句（如 help us）会把答案写出来，题干只取括号前的中文。
+      final zh = s.round.current.zh.split(RegExp(r'[（(]')).first;
+      return '听词，把拼块拖进空格拼出来：$zh';
+    }
     if (s is SentenceBlocksStage) return '把词块拖进空格，拼成一句话';
     if (s is ListenPlaceStage) {
       // 不再把位置名一个个列在题面上（列出来就能对着中文答，不用听）；位置名只在场景里的格子上。
@@ -253,9 +260,7 @@ class _ExamHallPageState extends State<ExamHallPage> {
           phase: 1,
           // 进度按真正要做的题数算（各式题数不同，不再写成「第N/3题」）。
           step:
-              r.stages
-                  .take(r.stageIndex)
-                  .fold<int>(0, (a, e) => a + e.total) +
+              r.stages.take(r.stageIndex).fold<int>(0, (a, e) => a + e.total) +
               s.index,
           total: r.stages.fold<int>(0, (a, e) => a + e.total),
           onClose: close,
@@ -285,13 +290,20 @@ class _ExamHallPageState extends State<ExamHallPage> {
                 label: const Text('再听一遍'),
               ),
               if (s is ListenPlaceStage)
-                AudioCaption(
-                  key: const ValueKey('exam-hall-audio-caption'),
-                  text: s.round.current.prompt,
-                  // 进题自动读一遍，再加上点「再听一遍」的次数（S-76-a：听满两遍才可看字）。
-                  playedCount: _listenClicks + 1,
-                  settings: englishCaptions,
-                  resetKey: '${r.stageIndex}-${s.index}-$_seed',
+                // 给「看字」行和展开的整句留出固定高度：点「看字」展开时槽位和牌不跳动，
+                // 学生已经按旧位置伸手拖放时不会落空（EN-T-564）。
+                ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: examCaptionMinHeight,
+                  ),
+                  child: AudioCaption(
+                    key: const ValueKey('exam-hall-audio-caption'),
+                    text: s.round.current.prompt,
+                    // 进题自动读一遍，再加上点「再听一遍」的次数（S-76-a：听满两遍才可看字）。
+                    playedCount: _listenClicks + 1,
+                    settings: englishCaptions,
+                    resetKey: '${r.stageIndex}-${s.index}-$_seed',
+                  ),
                 ),
               EnDragScope(
                 child: DragBuildView(

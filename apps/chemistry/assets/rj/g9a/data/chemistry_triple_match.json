@@ -216,6 +216,54 @@
       ]
     },
     {
+      "id": "tm-u05-k008",
+      "knowledgePointId": "chemistry.g9.v1.u05.k008",
+      "level": 1,
+      "title": "三合一消除：碳燃烧的质量比",
+      "explain": "C + O₂ 点燃 CO₂ 中，质量比等于相对分子质量乘系数之比：12 : 32 : 44。",
+      "groups": [
+        {"id": "c", "name": "碳", "symbol": "12", "picture": "⚫", "reason": "碳的相对原子质量是 12，系数为 1，所以反应中碳的质量份数是 12。"},
+        {"id": "o2", "name": "氧气", "symbol": "32", "picture": "💨", "reason": "氧气 O₂ 的相对分子质量是 16×2=32，系数为 1，质量份数是 32。"},
+        {"id": "co2", "name": "二氧化碳", "symbol": "44", "picture": "☁️", "reason": "二氧化碳 CO₂ 的相对分子质量是 12+16×2=44，所以三者质量比是 12 : 32 : 44。"}
+      ]
+    },
+    {
+      "id": "tm-u05-k007",
+      "knowledgePointId": "chemistry.g9.v1.u05.k007",
+      "level": 1,
+      "title": "三合一消除：方程式计算的步骤",
+      "explain": "根据化学方程式计算，先设未知量，再写方程式、标质量，列比例式求解，最后作答。",
+      "groups": [
+        {"id": "calc-set", "name": "设未知量", "symbol": "设 x", "picture": "❓", "reason": "第一步设未知量，如「设生成氧气的质量为 x」，x 本身已带单位，后面不再写。"},
+        {"id": "calc-ratio", "name": "列比例式", "symbol": "质量比 = 已知量 : x", "picture": "⚖️", "reason": "在方程式下方写出相关物质的质量比和已知量、未知量，再列出比例式求解。"},
+        {"id": "calc-answer", "name": "简明作答", "symbol": "答：……", "picture": "✅", "reason": "最后一步写出答案，说明所求物质的质量是多少，计算过程才算完整。"}
+      ]
+    },
+    {
+      "id": "tm-u05-k009",
+      "knowledgePointId": "chemistry.g9.v1.u05.k009",
+      "level": 1,
+      "title": "三合一消除：方程式计算的应用",
+      "explain": "应用方程式计算时，质量守恒可求未知质量，代入的必须是纯净物质量，单位也要统一。",
+      "groups": [
+        {"id": "app-conserve", "name": "质量守恒求质量", "symbol": "生成物 = 反应物总质量 − 其余生成物", "picture": "⚖️", "reason": "反应前后总质量不变，已知反应物总质量和部分生成物质量，就能算出另一种生成物的质量。"},
+        {"id": "app-pure", "name": "代入纯净物质量", "symbol": "纯净物质量 = 样品 × 纯度", "picture": "🧪", "reason": "方程式中的质量比只对纯净物成立，含杂质的样品要先乘纯度再代入。"},
+        {"id": "app-unit", "name": "单位要统一", "symbol": "g 与 g、kg 与 kg", "picture": "📏", "reason": "质量比和已知量单位必须一致，否则比例式列不对，答案会差 1000 倍。"}
+      ]
+    },
+    {
+      "id": "tm-u05-k006",
+      "knowledgePointId": "chemistry.g9.v1.u05.k006",
+      "level": 1,
+      "title": "三合一消除：配平与条件、气体符号",
+      "explain": "配平是在化学式前面加系数，使两边原子个数相等；条件写在等号上方；生成物中的气体在化学式后标↑。",
+      "groups": [
+        {"id": "eq-balance", "name": "配平", "symbol": "化学式前加系数", "picture": "⚖️", "reason": "配平是在化学式前面添上适当的系数，使等号两边每种原子的个数相等，只能改系数，不能改化学式里的小数字。"},
+        {"id": "eq-cond", "name": "反应条件", "symbol": "点燃、加热、通电", "picture": "🔥", "reason": "反应条件写在等号上方，如点燃、加热（△）、通电、催化剂等，不是反应物也不是生成物。"},
+        {"id": "eq-gas", "name": "气体符号", "symbol": "↑", "picture": "🫧", "reason": "反应物中没有气体而生成物中有气体时，在气体的化学式后标「↑」，如 2KMnO₄ 加热 K₂MnO₄ + MnO₂ + O₂↑。"}
+      ]
+    },
+    {
       "id": "tm-u05-k005",
       "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "level": 1,

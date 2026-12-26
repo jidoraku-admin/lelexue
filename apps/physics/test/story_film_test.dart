@@ -66,32 +66,68 @@ void main() {
     expect(f?.duration, const Duration(seconds: 90));
   });
 
-  testWidgets('加载失败：退回章页（返回 false）', (tester) async {
-    Object? result = 'none';
-    await tester.pumpWidget(
+  Widget host(StoryFilm film, void Function(Object?) onResult,
+      {StoryFilmBackendFactory? backend}) =>
       MaterialApp(
         home: Builder(
           builder: (c) => TextButton(
-            onPressed: () async => result = await Navigator.of(c).push<bool>(
+            onPressed: () async => onResult(await Navigator.of(c).push<bool>(
               MaterialPageRoute(
-                builder: (_) => PhysicsStoryFilmPage(
-                  film: const StoryFilm(
-                    id: 'a',
-                    title: '片',
-                    url: 'https://example.invalid/a.mp4',
-                    duration: Duration(seconds: 5),
-                  ),
-                  backendFactory: _FailBackend.new,
-                ),
+                builder: (_) =>
+                    PhysicsStoryFilmPage(film: film, backendFactory: backend),
               ),
-            ),
+            )),
             child: const Text('go'),
           ),
         ),
+      );
+
+  testWidgets('有地址但加载失败：原页显示退回卡片，不空白，点按钮去第一课（360 宽）', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    Object? result = 'none';
+    await tester.pumpWidget(host(
+      const StoryFilm(
+        id: 'a',
+        title: '片',
+        url: 'https://example.invalid/a.mp4',
+        duration: Duration(seconds: 5),
       ),
-    );
+      (r) => result = r,
+      backend: _FailBackend.new,
+    ));
     await tester.tap(find.text('go'));
     await tester.pumpAndSettle();
-    expect(result, false);
+    expect(find.byKey(const Key('physics-story-fallback')), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(tester.takeException(), isNull);
+    expect(result, 'none', reason: '不再自动关页');
+    await tester.tap(find.byKey(const Key('physics-story-fallback-go')));
+    await tester.pumpAndSettle();
+    expect(result, true);
+  });
+
+  testWidgets('没配影片地址：原页显示退回卡片，不空白（360 宽）', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final old = StoryFilmConfig.baseUrl;
+    StoryFilmConfig.baseUrl = '';
+    addTearDown(() => StoryFilmConfig.baseUrl = old);
+    await tester.pumpWidget(host(
+      const StoryFilm(
+        id: 'p1',
+        title: '赛道的秘密',
+        url: 'ph/ch01.mp4',
+        duration: Duration(seconds: 60),
+      ),
+      (_) {},
+    ));
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('physics-story-fallback')), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 }
