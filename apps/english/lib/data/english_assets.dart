@@ -13,12 +13,27 @@ class EnglishAssetBundle extends AssetBundle {
 
   final AssetBundle _parent;
 
+  /// 在 hub 中资源只在包路径下：首次包路径成功后记住，之后包路径优先，避免每个文件先 404 一次（S-76-e）。
+  static bool _packagedFirst = false;
+
+  /// 测试用：恢复默认顺序。
+  static void resetOrder() => _packagedFirst = false;
+
   Future<T> _either<T>(String key, Future<T> Function(String k) read) async {
+    if (key.startsWith('packages/')) return read(key);
+    if (_packagedFirst) {
+      try {
+        return await read(englishPackagedKey(key));
+      } catch (_) {
+        return read(key);
+      }
+    }
     try {
       return await read(key);
     } catch (_) {
-      if (key.startsWith('packages/')) rethrow;
-      return read(englishPackagedKey(key));
+      final r = await read(englishPackagedKey(key));
+      _packagedFirst = true;
+      return r;
     }
   }
 

@@ -7,8 +7,15 @@ library story_film;
 class StoryFilmConfig {
   const StoryFilmConfig._();
 
-  /// 为空表示尚未配置：相对地址无法解析，播放组件会走加载失败的替代内容。
-  static String baseUrl = '';
+  /// 构建参数入口（S-76-m）：
+  /// flutter build web --dart-define=LELEXUE_FILM_BASE_URL=https://films.example.com/v1/
+  /// 地址不写死在代码里，存放位置确定后只改构建参数（或启动时给 [baseUrl] 赋值）。
+  static const String buildTimeBaseUrl =
+      String.fromEnvironment('LELEXUE_FILM_BASE_URL');
+
+  /// 为空表示尚未配置：相对地址无法解析，播放组件会走加载失败的替代内容
+  /// （各科退回原来的图标卡片或文字讲解，不留空白）。
+  static String baseUrl = buildTimeBaseUrl;
 
   /// 绝对地址（http/https 开头）原样返回；相对地址拼在 [baseUrl] 后。未配置前缀时返回 null。
   static Uri? resolve(String url) {

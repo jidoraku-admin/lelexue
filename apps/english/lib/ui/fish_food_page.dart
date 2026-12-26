@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/caption_store.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/fish_food_adapter.dart';
@@ -39,6 +40,10 @@ class _FishFoodPageState extends State<FishFoodPage> {
   int _misses = 0;
   int _firstTry = 0;
 
+  /// 听力辅助（EN-T-467）：当前这个词已听的遍数与对应下标，字幕由共通 AudioCaption 控制。
+  int _listens = 0;
+  int? _listenTarget;
+
   @override
   void initState() {
     super.initState();
@@ -59,13 +64,21 @@ class _FishFoodPageState extends State<FishFoodPage> {
     _finished = false;
     _misses = 0;
     _firstTry = 0;
+    _listenTarget = null;
     _sayTarget();
   }
 
   void _sayTarget() {
     final r = _round;
     final t = r?.target;
-    if (r != null && t != null) _speech.speak(r.pot[t].audioId);
+    if (r != null && t != null) {
+      if (_listenTarget != t) {
+        _listenTarget = t;
+        _listens = 0;
+      }
+      _listens++;
+      _speech.speak(r.pot[t].audioId);
+    }
   }
 
   void _fish(int i) {
@@ -135,9 +148,17 @@ class _FishFoodPageState extends State<FishFoodPage> {
                 child: IconButton(
                   key: const ValueKey('fish-food-replay'),
                   icon: const Icon(Icons.volume_up),
-                  onPressed: _sayTarget,
+                  onPressed: () => setState(_sayTarget),
                 ),
               ),
+              if (r.target != null)
+                AudioCaption(
+                  key: const ValueKey('fish-food-caption'),
+                  text: r.pot[r.target!].label,
+                  playedCount: _listens,
+                  settings: englishCaptions,
+                  resetKey: '${r.caught}-$_seed',
+                ),
               Wrap(
                 alignment: WrapAlignment.center,
                 spacing: 12,

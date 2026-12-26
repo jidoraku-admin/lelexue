@@ -185,35 +185,21 @@
     {
      "id": "u5-p2",
      "title": "彩虹屋",
-     "zh": "它是什么颜色？它是白色的，也是橙色的。我喜欢粉色。",
+     "zh": "它是什么颜色？它是白色和橙色的。我喜欢粉色。",
      "chunks": [
       "What colour is it?",
-      "It's white.",
-      "It's orange.",
+      "It's white and orange.",
       "I like pink."
-     ],
-     "groups": [
-      [
-       1,
-       2
-      ]
      ]
     },
     {
      "id": "u5-p3",
      "title": "我喜欢的颜色",
-     "zh": "它是什么颜色？它是黑色的。我喜欢紫色，也喜欢棕色。",
+     "zh": "它是什么颜色？它是黑色的。我喜欢紫色和棕色。",
      "chunks": [
       "What colour is it?",
       "It's black.",
-      "I like purple.",
-      "I like brown."
-     ],
-     "groups": [
-      [
-       2,
-       3
-      ]
+      "I like purple and brown."
      ]
     }
    ]
@@ -233,10 +219,10 @@
     {
      "id": "u6-p2",
      "title": "买东西",
-     "zh": "有几个苹果？两个。一共十元。给你。",
+     "zh": "有几个苹果？五个。一共十元。给你。",
      "chunks": [
       "How many apples?",
-      "Two.",
+      "Five.",
       "That's ten yuan, please.",
       "Here you are."
      ]

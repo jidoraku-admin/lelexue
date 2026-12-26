@@ -139,6 +139,7 @@ class _SpotPageState extends State<SpotPage> {
         onClose: exit,
         body: SettlementPanel(
           key: const ValueKey('spot-result'),
+          completed: true,
           firstTryCorrect: widget.passages.length - _missed.length,
           total: widget.passages.length,
           rewardText: '${widget.passages.length} 篇短文的错别字都找全了',

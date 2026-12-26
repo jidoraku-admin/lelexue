@@ -142,6 +142,16 @@ void main() {
         isNot(contains('"纯","净","物"')));
   });
 
+  test('C-IN-106 O13：ps4-u05-k007-l3 不再含杂质/纯净物/氯酸钾，保留 3★ 关', () {
+    final raw = File('$_dir/chemistry_pour_sort_u4_7.json').readAsStringSync();
+    expect(raw, contains('ps4-u05-k007-l3'));
+    expect(raw, isNot(contains('只能代入纯净物')));
+    expect(raw, isNot(contains('含杂质的工业石灰石')));
+    final l3 = ((jsonDecode(raw) as Map)['levels'] as List)
+        .firstWhere((e) => e['id'] == 'ps4-u05-k007-l3');
+    expect(jsonEncode(l3), isNot(contains('氯酸钾')));
+  });
+
   test('第六批 T9b/O8/O9/T15b：能量变化只分放热/吸热，无电池；石油无「工业的血液」', () {
     final levels =
         (_read('chemistry_pour_sort.json') as Map)['levels'] as List? ??

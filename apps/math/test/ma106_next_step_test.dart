@@ -4,14 +4,18 @@ import 'package:lelexue_math/build/math_settlement.dart';
 import 'package:lelexue_math/mastery/mastery_tracker.dart';
 import 'package:material_ui/material_ui.dart';
 
-Widget _host({required bool isLast, required VoidCallback onNext}) {
+Widget _host({
+  required bool isLast,
+  required VoidCallback onNext,
+  VoidCallback? onBack,
+}) {
   final t = MasteryTracker()..record('math.g3.v1.u01.k001', true);
   return MaterialApp(
     home: Scaffold(
       body: MathStepFlow(
         isLast: isLast,
         onNext: onNext,
-        child: mathSettlement(prefix: 'demo', tracker: t),
+        child: mathSettlement(prefix: 'demo', tracker: t, onBack: onBack),
       ),
     ),
   );
@@ -31,5 +35,11 @@ void main() {
     expect(find.text('下一步'), findsNothing);
     await tester.tap(find.text('完成，回到课'));
     expect(next, 1);
+  });
+
+  testWidgets('最后一步只有「完成，回到课」，不再多一个「回到课」', (tester) async {
+    await tester.pumpWidget(_host(isLast: true, onNext: () {}, onBack: () {}));
+    expect(find.text('完成，回到课'), findsOneWidget);
+    expect(find.text('回到课'), findsNothing);
   });
 }

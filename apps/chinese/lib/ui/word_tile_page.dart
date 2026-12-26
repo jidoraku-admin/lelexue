@@ -216,6 +216,7 @@ class _WordTilePageState extends State<WordTilePage> {
             Expanded(
               child: SettlementPanel(
                 key: const ValueKey('wt-settlement'),
+                completed: true,
                 firstTryCorrect: _s.firstTryCorrect,
                 total: _s.total,
                 learned: _learnedItems(),

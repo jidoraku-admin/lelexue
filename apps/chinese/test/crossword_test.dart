@@ -108,6 +108,7 @@ void main() {
     }
     expect(find.byType(SettlementPanel), findsOneWidget);
     expect(find.text('一次答对 1 / 2 题'), findsOneWidget);
+    expect(find.text('别灰心，再来一次'), findsNothing); // CH-198：做完一组传 completed: true
     await expectLater(
       find.byType(SettlementPanel),
       matchesGoldenFile('goldens/ch139_crossword_settlement.png'),

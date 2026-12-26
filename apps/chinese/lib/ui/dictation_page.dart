@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 import 'package:shared/widgets/widgets.dart'
     show
+        AudioCaption,
         LessonScaffold,
         LxButton,
         LxColors,
@@ -15,6 +16,9 @@ import 'package:shared/widgets/widgets.dart'
         SettlementLearnedItem,
         SettlementPanel;
 
+import 'package:shared/feedback/caption_settings.dart';
+
+import '../data/caption_store.dart';
 import '../domain/dictation_session.dart';
 import '../feedback_entry.dart';
 import '../domain/lesson_learn.dart';
@@ -31,7 +35,9 @@ class DictationPage extends StatefulWidget {
     this.onExit,
     this.onFinished,
     this.rng,
-  }) : cards = {for (final c in cards) c.char: c};
+    CaptionSettings? captions,
+  }) : captions = captions ?? chineseCaptions,
+       cards ={for (final c in cards) c.char: c};
 
   /// 候选字卡（已按会写字筛好）；按 [pickDictationChars] 取至多 5 个。
   final Map<String, CharCard> cards;
@@ -46,6 +52,9 @@ class DictationPage extends StatefulWidget {
   /// 单元复习传入则随机抽 5 个；课内为空，取前 5 个。
   final Random? rng;
 
+  /// 听力字幕开关（共通 S-76-a）：听满两遍后才可看字。
+  final CaptionSettings captions;
+
   @override
   State<DictationPage> createState() => _DictationPageState();
 }
@@ -59,12 +68,16 @@ class _DictationPageState extends State<DictationPage> {
   _Phase _phase = _Phase.listen;
   bool _reported = false;
 
+  /// 本字已听的遍数（点喇叭一次算一遍），换字清零。
+  int _plays = 0;
+
   String _clue(String ch) => dictationClue(ch, widget.cards[ch]!.words);
 
   void _answer(bool correct) {
     setState(() {
       _s.answer(correct: correct);
       _phase = _Phase.listen;
+      _plays = 0;
     });
     if (_s.isFinished && !_reported) {
       _reported = true;
@@ -93,6 +106,7 @@ class _DictationPageState extends State<DictationPage> {
   void _restart() => setState(() {
     _s = DictationSession(_chars);
     _phase = _Phase.listen;
+    _plays = 0;
     _reported = false;
   });
 
@@ -102,6 +116,7 @@ class _DictationPageState extends State<DictationPage> {
     final first = (total - _s.lookAgainChars.length).clamp(0, total);
     return SettlementPanel(
       key: const ValueKey('dictation-done'),
+      completed: true,
       firstTryCorrect: first,
       total: total,
       learned: [for (final ch in _chars) _learned(ch)],
@@ -182,7 +197,17 @@ class _DictationPageState extends State<DictationPage> {
           key: const ValueKey('dictation-speak'),
           tooltip: '再听一遍',
           icon: Icons.volume_up,
-          onPressed: () => widget.onSpeak!(_clue(ch)),
+          onPressed: () {
+            widget.onSpeak!(_clue(ch));
+            setState(() => _plays++);
+          },
+        ),
+        // 字幕只给含该字的词，且把答案字遮成 □，不泄露要写的字。
+        AudioCaption(
+          text: _clue(ch).replaceAll(ch, '□'),
+          playedCount: _plays,
+          settings: widget.captions,
+          resetKey: '${_s.index}-$ch',
         ),
         LxButton.primary(
           key: const ValueKey('dictation-to-write'),
