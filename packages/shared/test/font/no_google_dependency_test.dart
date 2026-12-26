@@ -9,9 +9,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 /// 尚未修的旧写法（他科负责范围）：文件相对仓库根 → 允许的违规数。
-const Map<String, int> _pendingFix = {
-  'apps/english/lib/ui/match_clear_page.dart': 1,
-};
+const Map<String, int> _pendingFix = {};
 
 Directory _repoRoot() {
   var d = Directory.current.absolute;
@@ -68,6 +66,7 @@ int countUnstyledPainters(String src) {
     final styled = b.contains('fontFamily') ||
         b.contains('LxTheme.') ||
         b.contains('textStyle') ||
+        b.contains('enTileStyle(') ||
         b.contains('copyWith');
     if (!styled) n++;
   }

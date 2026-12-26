@@ -53,15 +53,22 @@ class _RewardToastState extends State<RewardToast> {
       duration: const Duration(milliseconds: 200),
       child: IgnorePointer(
         ignoring: !_visible,
-        child: Material(
-          elevation: 4,
-          borderRadius: BorderRadius.circular(12),
-          color: scheme.inverseSurface,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: Text(
-              widget.message,
-              style: TextStyle(color: scheme.onInverseSurface),
+        // S-76-d：弹出即朗读（liveRegion），消失后不再留在语义树里。
+        child: Semantics(
+          liveRegion: _visible,
+          container: true,
+          label: widget.message,
+          excludeSemantics: true,
+          child: Material(
+            elevation: 4,
+            borderRadius: BorderRadius.circular(12),
+            color: scheme.inverseSurface,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Text(
+                widget.message,
+                style: TextStyle(color: scheme.onInverseSurface),
+              ),
             ),
           ),
         ),

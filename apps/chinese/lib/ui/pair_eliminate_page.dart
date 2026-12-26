@@ -465,6 +465,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
             child: _done
                 ? SettlementPanel(
                     key: const ValueKey('session-result'),
+                    completed: true,
                     firstTryCorrect: total - _misses,
                     total: total,
                     rewardText: _streak.summary(total),

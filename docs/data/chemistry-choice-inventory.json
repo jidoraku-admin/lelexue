@@ -1,7 +1,7 @@
 {
  "note": "C-IN-90 清点；由 scripts/chemistry/build_choice_inventory.py 生成，勿手改",
- "total": 690,
- "needReplace": 512,
+ "total": 686,
+ "needReplace": 508,
  "rows": [
   {
    "id": "lq-u01-l1-01",
@@ -226,7 +226,7 @@
     "KP-013"
    ],
    "optionCount": 3,
-   "prompt": "用氦气充气球，是利用氦气的哪个性质？",
+   "prompt": "石墨可用来制铅笔芯，这是利用石墨的什么？",
    "status": "需换"
   },
   {
@@ -966,7 +966,7 @@
    "knowledgePointId": "chemistry.g9.v1.u03.k008",
    "kpMap": [],
    "optionCount": 3,
-   "prompt": "氧的相对原子质量约为 16，氢约为 1，则 1 个水分子的相对分子质量为？",
+   "prompt": "氧的相对原子质量约为 16，氢约为 1，则氧原子与氢原子的相对原子质量之比为？",
    "status": "需换"
   },
   {
@@ -979,7 +979,7 @@
     "KP-089"
    ],
    "optionCount": 3,
-   "prompt": "元素周期表同一周期（横行）的元素，其原子具有相同的？",
+   "prompt": "元素周期表中，原子序数在数值上等于？",
    "status": "需换"
   },
   {
@@ -1064,7 +1064,7 @@
     "KP-095"
    ],
    "optionCount": 3,
-   "prompt": "自来水净化过程中，沉降、过滤、吸附、消毒四步，其中发生化学变化的是？",
+   "prompt": "自来水厂净水过程中，最后用来杀灭水中微生物的一步是？",
    "status": "需换"
   },
   {
@@ -1099,18 +1099,6 @@
    "kpMap": [],
    "optionCount": 3,
    "prompt": "下列净水方法中，得到水纯度最高的是？",
-   "status": "需换"
-  },
-  {
-   "id": "lq-u04-l1-06",
-   "source": "chemistry_lesson_questions.json",
-   "lesson": "u04.l1",
-   "knowledgePointId": "chemistry.g9.v1.u04.k004",
-   "kpMap": [
-    "KP-100"
-   ],
-   "optionCount": 3,
-   "prompt": "蒸馏时在烧瓶里加碎瓷片，目的是？",
    "status": "需换"
   },
   {
@@ -1213,7 +1201,7 @@
     "KP-105"
    ],
    "optionCount": 3,
-   "prompt": "电解水时常加入少量硫酸钠或氢氧化钠，目的是？",
+   "prompt": "电解水时常在水中加入少量硫酸钠溶液或氢氧化钠溶液，目的是？",
    "status": "已有操作式覆盖"
   },
   {
@@ -1235,7 +1223,7 @@
     "KP-104"
    ],
    "optionCount": 3,
-   "prompt": "检验电解水产生的氧气，可用？",
+   "prompt": "检验氧气，可用？",
    "status": "已有操作式覆盖"
   },
   {
@@ -1273,16 +1261,6 @@
    ],
    "optionCount": 3,
    "prompt": "下列关于电解水实验的说法，正确的是？",
-   "status": "需换"
-  },
-  {
-   "id": "lq-u04-l2-17",
-   "source": "chemistry_lesson_questions.json",
-   "lesson": "u04.l2",
-   "knowledgePointId": "chemistry.g9.v1.u04.k005",
-   "kpMap": [],
-   "optionCount": 3,
-   "prompt": "电解水的实验说明水由哪两种元素组成？",
    "status": "需换"
   },
   {
@@ -1551,7 +1529,7 @@
    "knowledgePointId": "chemistry.g9.v1.u04.k005",
    "kpMap": [],
    "optionCount": 3,
-   "prompt": "该实验中，水在电解前加入少量电解质，是为了？",
+   "prompt": "该实验中，水在电解前加入少量硫酸钠或氢氧化钠溶液，是为了？",
    "status": "需换"
   },
   {
@@ -1652,7 +1630,7 @@
     "KP-120"
    ],
    "optionCount": 3,
-   "prompt": "自制净水器中，小卵石、石英砂、活性炭的摆放顺序（水流方向）应当是？",
+   "prompt": "自制净水器里用活性炭，利用了它的什么性质？",
    "status": "已有操作式覆盖"
   },
   {
@@ -1686,18 +1664,6 @@
    "optionCount": 3,
    "prompt": "镁条在空气中燃烧后，生成的白色固体质量比原镁条大。这一现象？",
    "status": "需换"
-  },
-  {
-   "id": "lq-u05-l1-02",
-   "source": "chemistry_lesson_questions.json",
-   "lesson": "u05.l1",
-   "knowledgePointId": "chemistry.g9.v1.u05.k001",
-   "kpMap": [
-    "KP-126"
-   ],
-   "optionCount": 3,
-   "prompt": "化学反应前后一定不变的是？",
-   "status": "已有操作式覆盖"
   },
   {
    "id": "lq-u05-l1-03",
@@ -1954,7 +1920,7 @@
     "KP-135"
    ],
    "optionCount": 3,
-   "prompt": "简易供氧器中设置“过滤仓”（加水）的作用之一是？",
+   "prompt": "设计简易供氧器时，教材提出的要求是？",
    "status": "已有操作式覆盖"
   },
   {
@@ -3199,10 +3165,11 @@
    "knowledgePointId": "chemistry.g9.v1.u05.k007",
    "kpMap": [
     "KP-129",
-    "KP-133"
+    "KP-133",
+    "KP-134"
    ],
    "optionCount": 3,
-   "prompt": "利用化学方程式计算时，代入的量必须是？",
+   "prompt": "利用化学方程式计算的步骤顺序是？",
    "status": "需换"
   },
   {
@@ -3868,7 +3835,7 @@
     "KP-065"
    ],
    "optionCount": 3,
-   "prompt": "向一杯清水中滴入一滴品红溶液，静置后整杯水慢慢变红。这个现象说明？",
+   "prompt": "向一杯清水中加入少量品红，静置后整杯水慢慢变红。这个现象说明？",
    "status": "需换"
   },
   {
@@ -3882,7 +3849,7 @@
     "KP-069"
    ],
    "optionCount": 3,
-   "prompt": "做品红扩散实验时，把同样的品红溶液分别滴入等量冷水和热水，热水先变红。想要得出“",
+   "prompt": "做品红扩散实验时，把同样多的少量品红分别加入等量冷水和热水，热水先变红。想要得出",
    "status": "需换"
   },
   {
@@ -4084,7 +4051,7 @@
     "KP-145"
    ],
    "optionCount": 3,
-   "prompt": "进入久未开启的菜窖前，应先做灯火实验，目的是检验？",
+   "prompt": "二氧化碳本身没有毒性，但空气中含量过高会使人？",
    "status": "已有操作式覆盖"
   },
   {
@@ -4160,7 +4127,7 @@
     "KP-167"
    ],
    "optionCount": 3,
-   "prompt": "汽水打开瓶盖冒出大量气泡，说明气体溶解度？",
+   "prompt": "汽水瓶盖打开后冒出大量气泡，是因为压强减小，二氧化碳在水中溶解的量？",
    "status": "已有操作式覆盖"
   },
   {
@@ -4604,7 +4571,7 @@
    "knowledgePointId": "chemistry.g9.v1.u03.k009",
    "kpMap": [],
    "optionCount": 3,
-   "prompt": "元素周期表一共有多少个周期（横行）和多少个族（纵列）？",
+   "prompt": "元素周期表一共有多少个周期（横行）和多少个纵行？",
    "status": "需换"
   },
   {
@@ -4760,19 +4727,7 @@
     "KP-134"
    ],
    "optionCount": 3,
-   "prompt": "利用化学方程式计算时，代入的反应物质量应是？",
-   "status": "需换"
-  },
-  {
-   "id": "lq-u05-l2-c50r-02",
-   "source": "chemistry_lesson_questions.json",
-   "lesson": "u05.l2",
-   "knowledgePointId": "chemistry.g9.v1.u05.k007",
-   "kpMap": [
-    "KP-134"
-   ],
-   "optionCount": 3,
-   "prompt": "含杂质的石灰石样品，直接用样品质量代入方程式计算，会？",
+   "prompt": "利用化学方程式计算，解题的第一步是？",
    "status": "需换"
   },
   {
@@ -5552,7 +5507,7 @@
     "KP-122"
    ],
    "optionCount": 3,
-   "prompt": "教材探究：在密闭容器里加热铜丝，反应前后称量整个装置的总质量，天平的情况是？",
+   "prompt": "教材探究：在密闭容器里加热铜粉，反应前后称量整个装置的总质量，天平的情况是？",
    "status": "已有操作式覆盖"
   },
   {
@@ -5875,7 +5830,7 @@
     "KP-154"
    ],
    "optionCount": 3,
-   "prompt": "自然界碳循环中，能把大气中的二氧化碳转化为有机物的过程是？",
+   "prompt": "自然界碳循环中，能吸收大气中的二氧化碳并释放氧气的过程是？",
    "status": "需换"
   },
   {
@@ -6209,7 +6164,7 @@
    "knowledgePointId": "chemistry.g9.v1.u01.k001",
    "kpMap": [],
    "optionCount": 3,
-   "prompt": "干冰放在桌面上会逐渐消失变成气体，没有新物质生成。这一变化属于？",
+   "prompt": "蜡烛受热熔化成液体，没有新物质生成。这一变化属于？",
    "status": "需换"
   },
   {
@@ -6333,7 +6288,7 @@
    "knowledgePointId": "chemistry.g9.v1.u01.k001",
    "kpMap": [],
    "optionCount": 3,
-   "prompt": "把一小段铜丝放在酒精灯火焰上灼烧，表面变成黑色。这一变化属于？",
+   "prompt": "铜在潮湿的空气中会生成铜绿。这一变化属于？",
    "status": "需换"
   },
   {
@@ -6363,7 +6318,7 @@
    "knowledgePointId": "chemistry.g9.v1.u01.k001",
    "kpMap": [],
    "optionCount": 3,
-   "prompt": "用稀盐酸除去铁制品表面的铁锈（氧化铁），溶液逐渐变黄。这一变化属于？",
+   "prompt": "向大理石中加入稀盐酸，产生气体，这一变化属于？",
    "status": "需换"
   },
   {
@@ -6489,7 +6444,7 @@
    "knowledgePointId": "chemistry.g9.v1.u02.k001",
    "kpMap": [],
    "optionCount": 3,
-   "prompt": "用排水法收集氧气时，怎样判断集气瓶已经集满？",
+   "prompt": "用排水法收集氧气，什么时候在水面下盖上玻璃片？",
    "status": "需换"
   },
   {
@@ -6663,7 +6618,7 @@
    "knowledgePointId": "chemistry.g9.v1.u02.k002",
    "kpMap": [],
    "optionCount": 3,
-   "prompt": "条件：向盛有过氧化氢溶液的试管中加入少量二氧化锰，把带火星的木条放在试管口。预测",
+   "prompt": "条件：向盛有过氧化氢溶液的试管中加入少量二氧化锰，把带火星的木条插入试管中。预测",
    "status": "需换"
   },
   {
@@ -6785,7 +6740,7 @@
    "knowledgePointId": "chemistry.g9.v1.u02.k003",
    "kpMap": [],
    "optionCount": 3,
-   "prompt": "用排水法收集的氧气，带火星木条放在瓶口却没有复燃，最可能的原因是？",
+   "prompt": "用排水法收集的氧气，带火星的木条伸入瓶中没有复燃，最可能的原因是？",
    "status": "需换"
   },
   {
@@ -7528,10 +7483,12 @@
    "source": "chemistry_unit5_questions.json#U5A",
    "lesson": "单元题组 U5A",
    "knowledgePointId": "chemistry.g9.v1.u05.k002",
-   "kpMap": [],
+   "kpMap": [
+    "KP-126"
+   ],
    "optionCount": 3,
    "prompt": "化学反应前后，一定不变的是？",
-   "status": "需换"
+   "status": "已有操作式覆盖"
   },
   {
    "id": "u5a-q4",

@@ -138,6 +138,7 @@ class _WordChainPageState extends State<WordChainPage> {
       onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
       body: SettlementPanel(
         key: const ValueKey('chain-result'),
+        completed: true,
         firstTryCorrect: (total - _missedRounds.length).clamp(0, total),
         total: total,
         rewardText: '这一局你接完了 ${_learned.length} 个接龙字',

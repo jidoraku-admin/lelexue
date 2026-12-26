@@ -5,6 +5,7 @@ import 'package:shared/read_along/read_along.dart';
 import 'package:shared/read_along/read_along_consent.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/caption_store.dart';
 import '../data/english_assets.dart';
 import '../domain/choose_question.dart';
 import '../domain/dialogue_question.dart';
@@ -134,8 +135,15 @@ class _GameHubPageState extends State<GameHubPage> {
   }
 
   Future<bool> _hasShopGoods() async {
-    final c = await loadLearnContent(ShopPage.unitKeyFor(assetPath));
-    return (c?.vocab ?? const []).where((v) => hasDedicatedIcon(v.en)).length >=
+    final key = ShopPage.unitKeyFor(assetPath);
+    final c = await loadLearnContent(key);
+    final sellable = await _ShopSellable.of(key);
+    return (c?.vocab ?? const [])
+            .where(
+              (v) =>
+                  hasDedicatedIcon(v.en) && sellable.contains(v.en.toLowerCase()),
+            )
+            .length >=
         3;
   }
 
@@ -344,7 +352,29 @@ class _GameHubPageState extends State<GameHubPage> {
           g,
     ];
     return Scaffold(
-      appBar: AppBar(title: const Text('游戏大厅')),
+      appBar: AppBar(
+        title: const Text('游戏大厅'),
+        actions: [
+          IconButton(
+            key: const Key('hub-caption-settings'),
+            tooltip: '听力字幕设置',
+            icon: const Icon(Icons.closed_caption_outlined),
+            onPressed: () => showDialog<void>(
+              context: context,
+              builder: (ctx) => AlertDialog(
+                title: const Text('听力设置'),
+                content: CaptionSwitchTile(settings: englishCaptions),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(ctx).pop(),
+                    child: const Text('好了'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -411,4 +441,9 @@ class _Game {
   final String desc;
   final IconData icon;
   final Widget page;
+}
+
+class _ShopSellable {
+  static Future<Set<String>> of(String unitKey) =>
+      sellableGoods(unitKey);
 }

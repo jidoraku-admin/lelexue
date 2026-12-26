@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart' show BuildResult;
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/caption_store.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/exam_hall_adapter.dart';
@@ -98,13 +99,9 @@ class _ExamHallPageState extends State<ExamHallPage> {
   /// 「听不清？看文字」（只在听音摆放一式）：点过一次「再听一遍」或错过一次后出现；
   /// 看文字不算错，照样能过关。默认先听，静音的课堂也能靠文字完成。
   int _listenClicks = 0;
-  int _wrongTries = 0;
-  bool _showText = false;
 
   void _resetListenHelp() {
     _listenClicks = 0;
-    _wrongTries = 0;
-    _showText = false;
   }
 
   /// 当前题要读的音频文本（拼词读词、拼句读句、摆放读指令）。
@@ -128,7 +125,6 @@ class _ExamHallPageState extends State<ExamHallPage> {
     final s = r.stage;
     final ok = s.noteResult(result.completed);
     setState(() {
-      if (!ok) _wrongTries++;
       _message = ok
           ? '对了！'
           : s.justSimplified
@@ -159,8 +155,8 @@ class _ExamHallPageState extends State<ExamHallPage> {
     if (s is WordDragStage) return '听词，把拼块拖进空格拼出来：${s.round.current.zh}';
     if (s is SentenceBlocksStage) return '把词块拖进空格，拼成一句话';
     if (s is ListenPlaceStage) {
-      final it = s.round.current;
-      return '听指令，把物品拖到对应的位置　${it.slots.map((e) => '${e.label}（${e.zh}）').join('　')}';
+      // 不再把位置名一个个列在题面上（列出来就能对着中文答，不用听）；位置名只在场景里的格子上。
+      return '听指令，拿一张「指」牌，放到对应的位置上（只放一张）';
     }
     return '';
   }
@@ -280,18 +276,14 @@ class _ExamHallPageState extends State<ExamHallPage> {
                 icon: const Icon(Icons.volume_up),
                 label: const Text('再听一遍'),
               ),
-              if (s is ListenPlaceStage &&
-                  (_listenClicks >= 1 || _wrongTries >= 1))
-                TextButton(
-                  key: const ValueKey('exam-hall-show-text'),
-                  onPressed: () => setState(() => _showText = !_showText),
-                  child: Text(_showText ? '收起文字' : '听不清？看文字'),
-                ),
-              if (s is ListenPlaceStage && _showText)
-                Text(
-                  s.round.current.prompt,
-                  key: const ValueKey('exam-hall-text'),
-                  textAlign: TextAlign.center,
+              if (s is ListenPlaceStage)
+                AudioCaption(
+                  key: const ValueKey('exam-hall-audio-caption'),
+                  text: s.round.current.prompt,
+                  // 进题自动读一遍，再加上点「再听一遍」的次数（S-76-a：听满两遍才可看字）。
+                  playedCount: _listenClicks + 1,
+                  settings: englishCaptions,
+                  resetKey: '${r.stageIndex}-${s.index}-$_seed',
                 ),
               EnDragScope(
                 child: DragBuildView(
