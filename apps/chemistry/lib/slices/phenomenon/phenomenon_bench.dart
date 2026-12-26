@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/lx_ui.dart';
 
 /// C-IN-108 现象预测统一画面模板：由每一幕的 `look` 数据画出实验台，
 /// 集气瓶、烧杯、试管、天平、石灰水变浑浊等都只换数据，不逐个手画。
@@ -1099,7 +1100,8 @@ class BenchPainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: text,
-        style: const TextStyle(
+        style: TextStyle(
+          fontFamily: LxTheme.fontFamily,
           color: _ink,
           fontSize: 12,
           fontWeight: FontWeight.bold,

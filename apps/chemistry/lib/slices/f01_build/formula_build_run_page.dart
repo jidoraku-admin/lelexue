@@ -418,6 +418,7 @@ class _AtomsPainter extends CustomPainter {
         text: TextSpan(
           text: list[i],
           style: TextStyle(
+            fontFamily: LxTheme.fontFamily,
             fontSize: radius * 0.9,
             fontWeight: FontWeight.w700,
             color: ghost ? LxColors.textSecondary : LxColors.text,
