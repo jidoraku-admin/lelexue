@@ -7,7 +7,8 @@ import 'package:material_ui/material_ui.dart';
 /// - flask：empty / marble（放了大理石）；acid：0 / 1（稀盐酸加到没过漏斗下端）
 /// - pipe：out（导管口在集气瓶外）/ bottom（导管伸到集气瓶底）
 /// - jar：none / gas（正在收集）/ full（已满）/ capped（盖好玻璃片，正放）
-/// - test：none / out（燃着木条在瓶口熄灭）/ lime（石灰水变浑浊）
+/// - test：none / out（燃着木条在瓶口熄灭）
+/// - lime：none / poured（往瓶里倒了澄清石灰水）/ turbid（盖片振荡后变浑浊）
 /// 只用 CustomPaint 静态画，柔和色，不闪烁（0043）。
 
 const Rect co2FlaskZone = Rect.fromLTWH(34, 108, 72, 68);
@@ -58,6 +59,9 @@ void paintCo2Scene(Canvas canvas, Map<String, String> st) {
   final pipe = s('pipe', 'out');
   final jar = s('jar', 'none');
   final test = s('test', 'none');
+  final lime = s('lime', 'none');
+  // 收集完、盖好玻璃片后导管已撤走。
+  final pipeOn = jar == 'none' || jar == 'gas' || jar == 'full';
 
   // 锥形瓶
   final body = Path()
@@ -112,6 +116,7 @@ void paintCo2Scene(Canvas canvas, Map<String, String> st) {
       ..lineTo(76, 104)
       ..lineTo(210, 104)
       ..lineTo(end.dx, end.dy);
+    if (pipeOn) {
     canvas.drawPath(
       route,
       Paint()
@@ -130,6 +135,7 @@ void paintCo2Scene(Canvas canvas, Map<String, String> st) {
         ..strokeJoin = StrokeJoin.round
         ..strokeCap = StrokeCap.round,
     );
+    }
   }
   if (bubbles != 'none' && conn) {
     final n = bubbles == 'steady' ? 4 : 2;
@@ -158,7 +164,17 @@ void paintCo2Scene(Canvas canvas, Map<String, String> st) {
   if (jar == 'capped') {
     canvas.drawLine(const Offset(190, 124), const Offset(230, 124), line);
   }
-  if (test == 'out') {
+  if (jar == 'capped' && lime != 'none') {
+    final turbid = lime == 'turbid';
+    canvas.drawRect(
+      Rect.fromLTRB(194, 148, 226, 172),
+      Paint()
+        ..color = turbid ? const Color(0xFFE3DED0) : const Color(0x55CFE8F4),
+    );
+    canvas.drawRect(jarRect, line);
+    text(turbid ? '石灰水变浑浊' : '倒入石灰水', const Offset(186, 108), 9);
+  }
+  if (test == 'out' && jar == 'full') {
     canvas.drawLine(
       const Offset(238, 100),
       const Offset(212, 118),
@@ -172,21 +188,13 @@ void paintCo2Scene(Canvas canvas, Map<String, String> st) {
 
   // 澄清石灰水
   const cup = Rect.fromLTWH(266, 142, 32, 30);
+  final poured = lime != 'none';
   canvas.drawRect(
-    cup,
-    Paint()
-      ..color = test == 'lime'
-          ? const Color(0xAAE8E4DA)
-          : const Color(0x44CFE8F4),
+    Rect.fromLTRB(266, poured ? 164 : 142, 298, 172),
+    Paint()..color = const Color(0x44CFE8F4),
   );
   canvas.drawRect(cup, line);
-  text(test == 'lime' ? '变浑浊' : '澄清石灰水', Offset(test == 'lime' ? 270 : 256, 128), 9);
-  if (test == 'lime') {
-    for (var i = 0; i < 2; i++) {
-      final c = Offset(276 + i * 8.0, 164 - i * 6);
-      canvas.drawCircle(c, 2, Paint()..color = Colors.white);
-    }
-  }
+  text('澄清石灰水', const Offset(256, 128), 9);
 
   // 桌面标注
   text('向上排空气法', const Offset(190, 176), 9);
