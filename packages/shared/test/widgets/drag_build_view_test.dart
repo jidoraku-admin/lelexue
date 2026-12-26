@@ -254,6 +254,10 @@ void main() {
       ),
     );
     await tester.pumpWidget(host(e));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/drag_build_slots_360x640.png'),
+    );
     for (var c = 0; c < 6; c++) {
       final r = tester.getRect(slot('g$c'));
       expect(r.left, greaterThanOrEqualTo(0), reason: 'g$c');
