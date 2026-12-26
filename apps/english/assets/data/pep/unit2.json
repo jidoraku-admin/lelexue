@@ -199,5 +199,74 @@
     "cousin"
    ]
   }
- ]
+ ],
+ "storyFilm": {
+  "id": "english.pep.g3a.u2.story",
+  "title": "照片墙上的空位",
+  "url": "en/en-u2-story-01-3c5beeef-v2.mp4",
+  "durationSec": 49,
+  "subtitles": [
+   {
+    "startMs": 0,
+    "endMs": 5750,
+    "text": "学习介绍家人"
+   },
+   {
+    "startMs": 5750,
+    "endMs": 10917,
+    "text": "把家人的照片贴上墙"
+   },
+   {
+    "startMs": 10917,
+    "endMs": 13917,
+    "text": "这是我的妈妈"
+   },
+   {
+    "startMs": 13917,
+    "endMs": 16917,
+    "text": "这是我的爸爸"
+   },
+   {
+    "startMs": 16917,
+    "endMs": 19917,
+    "text": "这是我的妹妹"
+   },
+   {
+    "startMs": 19917,
+    "endMs": 24208,
+    "text": "这是我的奶奶，这是我的爷爷"
+   },
+   {
+    "startMs": 24208,
+    "endMs": 28750,
+    "text": "团团来了"
+   },
+   {
+    "startMs": 28750,
+    "endMs": 31750,
+    "text": "这是你的哥哥吗？"
+   },
+   {
+    "startMs": 31750,
+    "endMs": 34750,
+    "text": "不是，是我的表哥"
+   },
+   {
+    "startMs": 34750,
+    "endMs": 38333,
+    "text": "我有一个叔叔，我有一个阿姨"
+   },
+   {
+    "startMs": 38333,
+    "endMs": 41333,
+    "text": "我的家是个大家庭"
+   },
+   {
+    "startMs": 41333,
+    "endMs": 46583,
+    "text": "家人们互相爱护"
+   }
+  ],
+  "version": 2
+ }
 }
