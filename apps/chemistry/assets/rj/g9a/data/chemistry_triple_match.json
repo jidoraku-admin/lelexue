@@ -850,6 +850,18 @@
         {"id": "charcoal-burn", "name": "木炭燃烧", "symbol": "发白光", "picture": "⚪", "reason": "木炭在氧气中燃烧发出白光、放出热量，生成使澄清石灰水变浑浊的二氧化碳。"},
         {"id": "wire-burn", "name": "铁丝燃烧", "symbol": "火星四射", "picture": "✨", "reason": "铁丝在氧气中剧烈燃烧、火星四射，生成黑色固体，瓶底要放少量水或细沙。"}
       ]
+    },
+    {
+      "id": "tm-u02-k006",
+      "knowledgePointId": "chemistry.g9.v1.u02.k006",
+      "level": 1,
+      "title": "三合一消除：空气污染物、主要危害、图",
+      "explain": "二氧化硫形成酸雨，一氧化碳使人中毒，可吸入颗粒物造成雾霾，都是空气污染物（课本 P29）。",
+      "groups": [
+        {"id": "pollute-so2", "name": "二氧化硫", "symbol": "形成酸雨", "picture": "🌧", "reason": "二氧化硫排入空气，溶于雨水形成酸雨，腐蚀建筑、伤害植物。"},
+        {"id": "pollute-co", "name": "一氧化碳", "symbol": "使人中毒", "picture": "☠", "reason": "一氧化碳与血红蛋白结合，使人缺氧中毒，来自燃料不充分燃烧。"},
+        {"id": "pollute-dust", "name": "可吸入颗粒物", "symbol": "造成雾霾", "picture": "🌫", "reason": "可吸入颗粒物悬浮在空气中形成雾霾，进入呼吸道危害健康。"}
+      ]
     }
   ]
 }
