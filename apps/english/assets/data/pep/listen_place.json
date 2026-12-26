@@ -49,8 +49,8 @@
     {
      "item": "eye",
      "slot": "eye",
-     "prompt": "Point to your eye.",
-     "audio": "Point to your eye.",
+     "prompt": "Look into my eyes.",
+     "audio": "Look into my eyes.",
      "options": [
       "ear",
       "eye",
