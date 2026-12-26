@@ -4,9 +4,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// 已保存的会话：只有令牌与到期时间（决定 0084），不含口令与个人资料。
 class StoredSession {
-  const StoredSession({required this.sessionToken, this.expiresAt});
+  const StoredSession({required this.sessionToken, this.expiresAt, this.userId});
   final String sessionToken;
   final String? expiresAt;
+
+  /// 登录用户编号（不透明编号，不是姓名）；账号被删除后用它清除本机数据（S-74-b）。
+  final String? userId;
 }
 
 abstract class SessionStore {
@@ -28,6 +31,7 @@ class MemorySessionStore implements SessionStore {
 
 const _kToken = 'lelexue.session.token';
 const _kExpires = 'lelexue.session.expiresAt';
+const _kUserId = 'lelexue.session.userId';
 
 /// Web 用浏览器本地存储（shared_preferences）。
 class PrefsSessionStore implements SessionStore {
@@ -38,7 +42,11 @@ class PrefsSessionStore implements SessionStore {
   Future<StoredSession?> load() async {
     final t = _prefs.getString(_kToken);
     if (t == null || t.isEmpty) return null;
-    return StoredSession(sessionToken: t, expiresAt: _prefs.getString(_kExpires));
+    return StoredSession(
+      sessionToken: t,
+      expiresAt: _prefs.getString(_kExpires),
+      userId: _prefs.getString(_kUserId),
+    );
   }
 
   @override
@@ -49,12 +57,18 @@ class PrefsSessionStore implements SessionStore {
     } else {
       await _prefs.remove(_kExpires);
     }
+    if (s.userId != null) {
+      await _prefs.setString(_kUserId, s.userId!);
+    } else {
+      await _prefs.remove(_kUserId);
+    }
   }
 
   @override
   Future<void> clear() async {
     await _prefs.remove(_kToken);
     await _prefs.remove(_kExpires);
+    await _prefs.remove(_kUserId);
   }
 }
 
@@ -68,7 +82,11 @@ class SecureSessionStore implements SessionStore {
   Future<StoredSession?> load() async {
     final t = await _s.read(key: _kToken);
     if (t == null || t.isEmpty) return null;
-    return StoredSession(sessionToken: t, expiresAt: await _s.read(key: _kExpires));
+    return StoredSession(
+      sessionToken: t,
+      expiresAt: await _s.read(key: _kExpires),
+      userId: await _s.read(key: _kUserId),
+    );
   }
 
   @override
@@ -79,12 +97,18 @@ class SecureSessionStore implements SessionStore {
     } else {
       await _s.delete(key: _kExpires);
     }
+    if (s.userId != null) {
+      await _s.write(key: _kUserId, value: s.userId);
+    } else {
+      await _s.delete(key: _kUserId);
+    }
   }
 
   @override
   Future<void> clear() async {
     await _s.delete(key: _kToken);
     await _s.delete(key: _kExpires);
+    await _s.delete(key: _kUserId);
   }
 }
 
