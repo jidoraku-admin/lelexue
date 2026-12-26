@@ -42,6 +42,8 @@ class _T3GaugePageState extends State<T3GaugePage> {
   final Set<String> _played = {};
   T3Scene? _scene;
   double _pos = 0;
+  // 拖动时累计的未取整位置：每次移动只有几个像素，直接取整会一直原地不动。
+  double _posRaw = 0;
   bool _zoom = false;
   double _base = 0;
   final List<bool> _results = [];
@@ -85,6 +87,7 @@ class _T3GaugePageState extends State<T3GaugePage> {
   void _enter(T3Scene s) {
     _scene = s;
     _pos = s.objStart;
+    _posRaw = s.objStart;
     _base = s.gauge.min;
     _misses = 0;
     _solved = false;
@@ -96,8 +99,10 @@ class _T3GaugePageState extends State<T3GaugePage> {
 
   void _drag(double dx, double width) {
     final g = _scene!.gauge;
-    final raw = _pos + dx / width * (g.max - g.min);
-    final snapped = (raw / g.division).round() * g.division;
+    final hi = g.max - _scene!.objLength;
+    final raw = (_posRaw + dx / width * (g.max - g.min)).clamp(g.min, hi);
+    _posRaw = raw.toDouble();
+    final snapped = (_posRaw / g.division).round() * g.division;
     setState(() {
       _pos = snapped.clamp(g.min, g.max - _scene!.objLength).toDouble();
     });
