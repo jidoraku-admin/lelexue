@@ -65,6 +65,12 @@ void main() {
     await tester.tap(find.byKey(ValueKey('triple-clear-listen-$snd')));
     await tester.pump();
     expect(find.text('听 1/2'), findsWidgets);
+    // EN-T-515：听一遍后露出首字母和字母数。
+    final mask = tester.widget<Text>(
+      find.byKey(ValueKey('triple-clear-sound-mask-$snd')),
+    );
+    final w = twin.cards[snd].label;
+    expect(mask.data, '${w[0]}${' _' * (w.length - 1)}');
     await tester.tap(find.byKey(ValueKey('triple-clear-listen-$snd')));
     await tester.pump();
     expect(find.text(twin.cards[snd].label), findsWidgets);

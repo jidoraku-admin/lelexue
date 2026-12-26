@@ -1,1186 +1,1762 @@
 {
-  "edition": "pep",
-  "authored_by": "ai",
-  "validation": "passed",
-  "note": "对话摆演（R5）数据，新课只改此文件（决定 0082）。每步恰一个正确回应；错误回应也有结果动画，可重选不扣分 EN-T-469：每个场景可带 lesson（该场景用到的最晚一课），课内玩法只出本课和已学过各课的场景。",
-  "units": {
-    "unit1": {
-      "scenes": [
+ "edition": "pep",
+ "authored_by": "ai",
+ "validation": "passed",
+ "note": "对话摆演（R5）数据，新课只改此文件（决定 0082）。每步恰一个正确回应；错误回应也有结果动画，可重选。EN-T-469：每个场景可带 lesson（该场景用到的最晚一课），课内玩法只出本课和已学过各课的场景。EN-T-515：每个场景的 role 写明解题所需的事实，使每步只有一个合理回应；台词与选项都有语音。",
+ "units": {
+  "unit1": {
+   "scenes": [
+    {
+     "title": "教室门口",
+     "role": "你是新同学 Sarah，刚走进教室",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Miss White",
+       "line": "Hello!",
+       "choices": [
         {
-          "title": "教室门口",
-          "role": "你是新同学",
-          "lesson": 1,
-          "steps": [
-            {
-              "speaker": "Miss White",
-              "line": "Hello!",
-              "choices": [
-                {
-                  "text": "Bye!",
-                  "correct": false,
-                  "result": "老师歪着头：我只是想打个招呼。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Hi!",
-                  "correct": true,
-                  "result": "老师笑着点头。",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Miss White",
-              "line": "What's your name?",
-              "choices": [
-                {
-                  "text": "I'm Sarah.",
-                  "correct": true,
-                  "result": "老师在名单上写下了你的名字。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "Hi!",
-                  "correct": false,
-                  "result": "老师说：我们已经打过招呼啦。",
-                  "anim": "confused"
-                }
-              ]
-            }
-          ]
+         "text": "Hi!",
+         "correct": true,
+         "result": "老师笑着说：你好！",
+         "anim": "smile"
         },
         {
-          "title": "放学道别",
-          "role": "你是 Mike",
-          "lesson": 1,
-          "steps": [
-            {
-              "speaker": "Sarah",
-              "line": "Bye!",
-              "choices": [
-                {
-                  "text": "Hello!",
-                  "correct": false,
-                  "result": "Sarah 愣了一下：我是要走啦。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Hi!",
-                  "correct": false,
-                  "result": "Sarah 笑了：现在是说再见的时候。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Bye!",
-                  "correct": true,
-                  "result": "Sarah 挥挥手走远了。",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Sarah",
-              "line": "What's your name?",
-              "choices": [
-                {
-                  "text": "Bye!",
-                  "correct": false,
-                  "result": "Sarah 说：我是问你的名字。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "I'm Mike.",
-                  "correct": true,
-                  "result": "Sarah 记住了你的名字。",
-                  "anim": "smile"
-                }
-              ]
-            }
-          ]
+         "text": "Bye!",
+         "correct": false,
+         "result": "老师说：刚见面，还不是说再见的时候。",
+         "anim": "confused"
         },
         {
-          "title": "走廊遇见新同学",
-          "role": "你是 Sarah",
-          "lesson": 1,
-          "steps": [
-            {
-              "speaker": "Mike",
-              "line": "Hi!",
-              "choices": [
-                {
-                  "text": "Hello!",
-                  "correct": true,
-                  "result": "Mike 笑着点头。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "Bye!",
-                  "correct": false,
-                  "result": "Mike 说：我才刚到呢。",
-                  "anim": "confused"
-                }
-              ]
-            },
-            {
-              "speaker": "Mike",
-              "line": "What's your name?",
-              "choices": [
-                {
-                  "text": "Hi!",
-                  "correct": false,
-                  "result": "Mike 说：我们已经打过招呼啦。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "I'm Sarah.",
-                  "correct": true,
-                  "result": "Mike 说：好听的名字！",
-                  "anim": "clap"
-                },
-                {
-                  "text": "Bye!",
-                  "correct": false,
-                  "result": "Mike 歪着头：我们才刚见面。",
-                  "anim": "confused"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "title": "第一天上学",
-          "role": "你是新同学",
-          "steps": [
-            {
-              "speaker": "Miss White",
-              "line": "Hello!",
-              "choices": [
-                {
-                  "text": "Bye!",
-                  "correct": false,
-                  "result": "老师歪着头：我只是想打个招呼。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Hi!",
-                  "correct": true,
-                  "result": "老师笑着点头，请你进教室。",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Miss White",
-              "line": "What's your name?",
-              "choices": [
-                {
-                  "text": "I'm Sarah.",
-                  "correct": true,
-                  "result": "老师在名单上写下了你的名字。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "Nice to meet you.",
-                  "correct": false,
-                  "result": "老师还是不知道你叫什么。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Hi!",
-                  "correct": false,
-                  "result": "老师说：我们已经打过招呼啦。",
-                  "anim": "confused"
-                }
-              ]
-            },
-            {
-              "speaker": "Miss White",
-              "line": "Nice to meet you.",
-              "choices": [
-                {
-                  "text": "Nice to meet you too.",
-                  "correct": true,
-                  "result": "同学们鼓起掌来，欢迎你。",
-                  "anim": "clap"
-                },
-                {
-                  "text": "I'm Sarah.",
-                  "correct": false,
-                  "result": "全班笑了：名字老师已经记下啦。",
-                  "anim": "confused"
-                }
-              ]
-            }
-          ],
-          "lesson": 2
-        },
-        {
-          "title": "操场遇见朋友",
-          "role": "你是 Mike",
-          "steps": [
-            {
-              "speaker": "Sarah",
-              "line": "Hi! What's your name?",
-              "choices": [
-                {
-                  "text": "Hello, hello!",
-                  "correct": false,
-                  "result": "Sarah 笑着等你说出名字。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "I'm Mike.",
-                  "correct": true,
-                  "result": "Sarah 说：好听的名字！",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Sarah",
-              "line": "Nice to meet you.",
-              "choices": [
-                {
-                  "text": "Nice to meet you too.",
-                  "correct": true,
-                  "result": "你们击了一下掌，成了朋友。",
-                  "anim": "clap"
-                },
-                {
-                  "text": "I'm Mike.",
-                  "correct": false,
-                  "result": "Sarah 说：这个我刚听过啦。",
-                  "anim": "confused"
-                }
-              ]
-            }
-          ],
-          "lesson": 2
+         "text": "Thank you.",
+         "correct": false,
+         "result": "对方说：我是在跟你打招呼呢。",
+         "anim": "confused"
         }
-      ]
+       ]
+      },
+      {
+       "speaker": "Miss White",
+       "line": "What's your name?",
+       "choices": [
+        {
+         "text": "I'm Sarah.",
+         "correct": true,
+         "result": "老师记住了你的名字。",
+         "anim": "smile"
+        },
+        {
+         "text": "Thank you.",
+         "correct": false,
+         "result": "老师说：我问的是你的名字呀。",
+         "anim": "confused"
+        },
+        {
+         "text": "Bye!",
+         "correct": false,
+         "result": "对方说：我们才刚见面，先告诉我你的名字吧。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
     },
-    "unit2": {
-      "scenes": [
+    {
+     "title": "放学道别",
+     "role": "放学了，你是 Mike，要回家了",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Sarah",
+       "line": "Bye!",
+       "choices": [
         {
-          "title": "介绍家人",
-          "role": "你是客人",
-          "lesson": 1,
-          "steps": [
-            {
-              "speaker": "Mike",
-              "line": "This is my mum.",
-              "choices": [
-                {
-                  "text": "Yes, it is.",
-                  "correct": false,
-                  "result": "Mike 说：我不是在问问题呀。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Nice to meet you.",
-                  "correct": true,
-                  "result": "妈妈笑着说：我也很高兴认识你。",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Mike",
-              "line": "This is my grandma.",
-              "choices": [
-                {
-                  "text": "I'm Sarah.",
-                  "correct": false,
-                  "result": "奶奶说：我知道你是 Sarah。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Nice to meet you.",
-                  "correct": true,
-                  "result": "奶奶笑眯眯地点点头。",
-                  "anim": "smile"
-                }
-              ]
-            }
-          ]
+         "text": "Bye!",
+         "correct": true,
+         "result": "Sarah 朝你挥挥手。",
+         "anim": "smile"
         },
         {
-          "title": "来到同学家",
-          "role": "你是客人",
-          "lesson": 1,
-          "steps": [
-            {
-              "speaker": "Mike",
-              "line": "This is my dad.",
-              "choices": [
-                {
-                  "text": "Nice to meet you.",
-                  "correct": true,
-                  "result": "爸爸和你握了握手。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "Yes, it is.",
-                  "correct": false,
-                  "result": "Mike 说：我不是在问问题呀。",
-                  "anim": "confused"
-                }
-              ]
-            },
-            {
-              "speaker": "Mike",
-              "line": "This is my grandpa.",
-              "choices": [
-                {
-                  "text": "Nice to meet you.",
-                  "correct": true,
-                  "result": "爷爷拍拍你的肩。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "This is my sister.",
-                  "correct": false,
-                  "result": "爷爷说：我是 Mike 的爷爷。",
-                  "anim": "confused"
-                }
-              ]
-            }
-          ]
+         "text": "Hello!",
+         "correct": false,
+         "result": "Sarah 说：我是在跟你说再见呀。",
+         "anim": "confused"
         },
         {
-          "title": "全家福",
-          "role": "你是客人",
-          "lesson": 2,
-          "steps": [
-            {
-              "speaker": "Mike",
-              "line": "Is this your sister?",
-              "choices": [
-                {
-                  "text": "Nice to meet you.",
-                  "correct": false,
-                  "result": "Mike 歪头：我在问你问题。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Yes, it is.",
-                  "correct": true,
-                  "result": "Mike 点头：她是我姐姐。",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Mike",
-              "line": "Is this your brother?",
-              "choices": [
-                {
-                  "text": "No, it's my cousin.",
-                  "correct": true,
-                  "result": "堂（表）亲笑着挥了挥手。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "This is my sister.",
-                  "correct": false,
-                  "result": "Mike 说：我问的是照片里的人。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "I'm Sarah.",
-                  "correct": false,
-                  "result": "Mike 说：我知道你是 Sarah。",
-                  "anim": "confused"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "title": "看相册",
-          "role": "你是客人",
-          "lesson": 3,
-          "steps": [
-            {
-              "speaker": "Mike",
-              "line": "Is this your uncle?",
-              "choices": [
-                {
-                  "text": "Yes, it is.",
-                  "correct": false,
-                  "result": "Mike 说：不对哦，再看看。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "No, it's my dad.",
-                  "correct": true,
-                  "result": "Mike 笑了：对，他是爸爸。",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Mike",
-              "line": "Is this your aunt?",
-              "choices": [
-                {
-                  "text": "No, it's my cousin.",
-                  "correct": false,
-                  "result": "Mike 说：她比表弟大很多呢。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Yes, it is.",
-                  "correct": true,
-                  "result": "Mike 点头：这是我阿姨。",
-                  "anim": "smile"
-                }
-              ]
-            }
-          ]
+         "text": "Thank you.",
+         "correct": false,
+         "result": "对方说：我是在跟你说再见呢。",
+         "anim": "confused"
         }
-      ]
+       ]
+      },
+      {
+       "speaker": "Sarah",
+       "line": "Bye, Mike!",
+       "choices": [
+        {
+         "text": "Bye!",
+         "correct": true,
+         "result": "Sarah 笑着走远了。",
+         "anim": "smile"
+        },
+        {
+         "text": "I'm Mike.",
+         "correct": false,
+         "result": "Sarah 说：我知道你是 Mike，我在跟你道别呢。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
     },
-    "unit3": {
-      "scenes": [
+    {
+     "title": "走廊相遇",
+     "role": "你是 Mike，在走廊里碰到新同学 Sarah",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Sarah",
+       "line": "Hi!",
+       "choices": [
         {
-          "title": "动物园入口",
-          "role": "你是游客",
-          "lesson": 1,
-          "steps": [
-            {
-              "speaker": "Guide",
-              "line": "What's this?",
-              "choices": [
-                {
-                  "text": "It's a panda.",
-                  "correct": true,
-                  "result": "导游点点头：没错，是大熊猫。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "Yes, I do.",
-                  "correct": false,
-                  "result": "导游歪头：我在问这是什么。",
-                  "anim": "confused"
-                }
-              ]
-            },
-            {
-              "speaker": "Guide",
-              "line": "What's that?",
-              "choices": [
-                {
-                  "text": "It's a panda.",
-                  "correct": false,
-                  "result": "导游说：那边是猴子。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "No, I don't.",
-                  "correct": false,
-                  "result": "导游说：我在问那是什么。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "It's a monkey.",
-                  "correct": true,
-                  "result": "小猴子在树上翻了个跟头。",
-                  "anim": "smile"
-                }
-              ]
-            }
-          ]
+         "text": "Hello!",
+         "correct": true,
+         "result": "Sarah 开心地笑了。",
+         "anim": "smile"
         },
         {
-          "title": "动物园门口",
-          "role": "你是游客",
-          "lesson": 1,
-          "steps": [
-            {
-              "speaker": "Guide",
-              "line": "Good morning.",
-              "choices": [
-                {
-                  "text": "What's this?",
-                  "correct": false,
-                  "result": "导游说：我是在跟你问好。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Good morning.",
-                  "correct": true,
-                  "result": "导游向你点点头。",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Guide",
-              "line": "Come in.",
-              "choices": [
-                {
-                  "text": "Thank you.",
-                  "correct": true,
-                  "result": "导游带你走进动物园。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "Yes, I do.",
-                  "correct": false,
-                  "result": "导游说：这不是回答。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "It's a panda.",
-                  "correct": false,
-                  "result": "导游说：我是请你进来。",
-                  "anim": "confused"
-                }
-              ]
-            }
-          ]
+         "text": "Bye!",
+         "correct": false,
+         "result": "Sarah 说：我们才刚见面呢。",
+         "anim": "confused"
         },
         {
-          "title": "宠物店门口",
-          "role": "你是顾客",
-          "lesson": 2,
-          "steps": [
-            {
-              "speaker": "Shopkeeper",
-              "line": "Do you have a pet?",
-              "choices": [
-                {
-                  "text": "It's a rabbit.",
-                  "correct": false,
-                  "result": "店员眨了眨眼睛：我问的是你有没有宠物。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Yes, I do.",
-                  "correct": true,
-                  "result": "店员说：那给它买点好吃的吧。",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Shopkeeper",
-              "line": "Do you have a rabbit?",
-              "choices": [
-                {
-                  "text": "It's a rabbit.",
-                  "correct": false,
-                  "result": "店员说：我在问你有没有。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "No, I don't.",
-                  "correct": true,
-                  "result": "店员说：那你看看我们的小兔子吧。",
-                  "anim": "smile"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "title": "遛狗",
-          "role": "你是主人",
-          "lesson": 3,
-          "steps": [
-            {
-              "speaker": "Friend",
-              "line": "I like your dog.",
-              "choices": [
-                {
-                  "text": "Thank you.",
-                  "correct": true,
-                  "result": "小狗摇了摇尾巴。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "Yes, I do.",
-                  "correct": false,
-                  "result": "朋友说：我在夸你的狗。",
-                  "anim": "confused"
-                }
-              ]
-            },
-            {
-              "speaker": "Friend",
-              "line": "I like cats.",
-              "choices": [
-                {
-                  "text": "Me too.",
-                  "correct": true,
-                  "result": "你们都笑了。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "Yes, I do.",
-                  "correct": false,
-                  "result": "朋友说：我是在说我自己喜欢。",
-                  "anim": "confused"
-                }
-              ]
-            }
-          ]
+         "text": "Thank you.",
+         "correct": false,
+         "result": "对方说：我是在跟你打招呼呢。",
+         "anim": "confused"
         }
-      ]
+       ]
+      },
+      {
+       "speaker": "Sarah",
+       "line": "Hi, I'm Sarah.",
+       "choices": [
+        {
+         "text": "I'm Mike.",
+         "correct": true,
+         "result": "Sarah 说：我们认识啦！",
+         "anim": "smile"
+        },
+        {
+         "text": "Bye!",
+         "correct": false,
+         "result": "Sarah 说：别急着走，先说说你的名字。",
+         "anim": "confused"
+        },
+        {
+         "text": "Thank you.",
+         "correct": false,
+         "result": "Sarah 说：先告诉我你的名字吧。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
     },
-    "unit4": {
-      "scenes": [
+    {
+     "title": "第一天上学",
+     "role": "你是新同学 Sarah，Miss White 欢迎你",
+     "lesson": 2,
+     "steps": [
+      {
+       "speaker": "Miss White",
+       "line": "Hello, Sarah!",
+       "choices": [
         {
-          "title": "水果摊",
-          "role": "你是顾客",
-          "lesson": 1,
-          "steps": [
-            {
-              "speaker": "Seller",
-              "line": "Do you like apples?",
-              "choices": [
-                {
-                  "text": "We can water the flowers.",
-                  "correct": false,
-                  "result": "摊主说：我在问你喜不喜欢苹果。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Yes, I do.",
-                  "correct": true,
-                  "result": "摊主笑着递来一个苹果。",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Seller",
-              "line": "Do you like bananas?",
-              "choices": [
-                {
-                  "text": "No, I don't.",
-                  "correct": true,
-                  "result": "摊主说：那尝尝苹果吧。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "I like apples.",
-                  "correct": false,
-                  "result": "摊主说：我问的是香蕉。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "We can water the flowers.",
-                  "correct": false,
-                  "result": "摊主说：我问的是香蕉。",
-                  "anim": "confused"
-                }
-              ]
-            }
-          ]
+         "text": "Hello!",
+         "correct": true,
+         "result": "老师点点头。",
+         "anim": "smile"
         },
         {
-          "title": "果园",
-          "role": "你是顾客",
-          "lesson": 1,
-          "steps": [
-            {
-              "speaker": "Farmer",
-              "line": "I like bananas.",
-              "choices": [
-                {
-                  "text": "No, I don't.",
-                  "correct": false,
-                  "result": "农夫说：你也喜欢吗？",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Me too.",
-                  "correct": true,
-                  "result": "农夫摘了一把香蕉给你。",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Farmer",
-              "line": "I like apples.",
-              "choices": [
-                {
-                  "text": "No, I don't.",
-                  "correct": false,
-                  "result": "农夫说：你也喜欢吗？",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Me too.",
-                  "correct": true,
-                  "result": "农夫笑着递来一个苹果。",
-                  "anim": "smile"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "title": "学校花园",
-          "role": "你是学生",
-          "lesson": 2,
-          "steps": [
-            {
-              "speaker": "Teacher",
-              "line": "How can we help?",
-              "choices": [
-                {
-                  "text": "We can water the flowers.",
-                  "correct": true,
-                  "result": "老师点头：我们去浇花吧。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "I like apples.",
-                  "correct": false,
-                  "result": "老师说：我问的是怎么帮助花园。",
-                  "anim": "confused"
-                }
-              ]
-            },
-            {
-              "speaker": "Teacher",
-              "line": "Do you like the flowers?",
-              "choices": [
-                {
-                  "text": "Yes, I do.",
-                  "correct": true,
-                  "result": "老师说：我们一起照顾它们。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "We can water the flowers.",
-                  "correct": false,
-                  "result": "老师说：先说说喜不喜欢。",
-                  "anim": "confused"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "title": "植物课",
-          "role": "你是学生",
-          "lesson": 3,
-          "steps": [
-            {
-              "speaker": "Teacher",
-              "line": "Plants need air, water and sun.",
-              "choices": [
-                {
-                  "text": "Do you like apples?",
-                  "correct": false,
-                  "result": "老师说：这不是老师的问题。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Thank you.",
-                  "correct": true,
-                  "result": "老师笑着让你坐下。",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Teacher",
-              "line": "Do you like plants?",
-              "choices": [
-                {
-                  "text": "Yes, I do.",
-                  "correct": true,
-                  "result": "老师说：那我们多种一些吧。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "No, I don't.",
-                  "correct": false,
-                  "result": "老师说：再想想，植物给我们空气呀。",
-                  "anim": "confused"
-                }
-              ]
-            }
-          ]
+         "text": "Thank you.",
+         "correct": false,
+         "result": "老师说：我是在跟你打招呼。",
+         "anim": "confused"
         }
-      ]
+       ]
+      },
+      {
+       "speaker": "Miss White",
+       "line": "Nice to meet you.",
+       "choices": [
+        {
+         "text": "Nice to meet you too.",
+         "correct": true,
+         "result": "老师笑着欢迎你。",
+         "anim": "smile"
+        },
+        {
+         "text": "What's your name?",
+         "correct": false,
+         "result": "老师说：我们已经知道你的名字了。",
+         "anim": "confused"
+        },
+        {
+         "text": "Bye!",
+         "correct": false,
+         "result": "对方说：我们才刚认识，还不用说再见。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
     },
-    "unit5": {
-      "scenes": [
+    {
+     "title": "操场遇见朋友",
+     "role": "你是 Mike，在操场上碰到新朋友 Sarah",
+     "lesson": 2,
+     "steps": [
+      {
+       "speaker": "Sarah",
+       "line": "Hello, I'm Sarah.",
+       "choices": [
         {
-          "title": "画画课",
-          "role": "你是学生",
-          "lesson": 1,
-          "steps": [
-            {
-              "speaker": "Teacher",
-              "line": "What colour is it?",
-              "choices": [
-                {
-                  "text": "I like red.",
-                  "correct": false,
-                  "result": "老师说：我问的是它的颜色。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "It's blue.",
-                  "correct": true,
-                  "result": "老师在黑板上画上了蓝色。",
-                  "anim": "smile"
-                }
-              ],
-              "hintColor": "blue"
-            },
-            {
-              "speaker": "Teacher",
-              "line": "Do you like white?",
-              "choices": [
-                {
-                  "text": "It's white.",
-                  "correct": false,
-                  "result": "老师说：我在问你喜不喜欢。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Yes, I do.",
-                  "correct": true,
-                  "result": "老师递给你一支白色的笔。",
-                  "anim": "smile"
-                }
-              ]
-            }
-          ]
+         "text": "I'm Mike.",
+         "correct": true,
+         "result": "Sarah 笑着看着你。",
+         "anim": "smile"
         },
         {
-          "title": "颜料盒",
-          "role": "你是学生",
-          "lesson": 1,
-          "steps": [
-            {
-              "speaker": "Friend",
-              "line": "I like green.",
-              "choices": [
-                {
-                  "text": "Me too.",
-                  "correct": true,
-                  "result": "朋友说：那我们一起涂绿色。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "It's green.",
-                  "correct": false,
-                  "result": "朋友说：我是在说我喜欢。",
-                  "anim": "confused"
-                }
-              ]
-            },
-            {
-              "speaker": "Friend",
-              "line": "I like orange.",
-              "choices": [
-                {
-                  "text": "Me too.",
-                  "correct": true,
-                  "result": "朋友笑了：我们都喜欢橙色。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "No, I don't.",
-                  "correct": false,
-                  "result": "朋友说：你也喜欢吗？",
-                  "anim": "confused"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "title": "颜色小店",
-          "role": "你是顾客",
-          "lesson": 2,
-          "steps": [
-            {
-              "speaker": "Shopkeeper",
-              "line": "What colours do you like?",
-              "choices": [
-                {
-                  "text": "It's blue.",
-                  "correct": false,
-                  "result": "店员说：我问的是你喜欢什么颜色。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "I like red and pink.",
-                  "correct": true,
-                  "result": "店员给你拿来红色和粉色的笔。",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Shopkeeper",
-              "line": "I like purple.",
-              "choices": [
-                {
-                  "text": "Me too.",
-                  "correct": true,
-                  "result": "店员说：紫色最好看了。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "It's purple.",
-                  "correct": false,
-                  "result": "店员说：我是在说我喜欢紫色。",
-                  "anim": "confused"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "title": "调色盘",
-          "role": "你是学生",
-          "lesson": 3,
-          "steps": [
-            {
-              "speaker": "Teacher",
-              "line": "Red and blue make purple.",
-              "choices": [
-                {
-                  "text": "It's green.",
-                  "correct": false,
-                  "result": "老师说：这不是回答。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Thank you.",
-                  "correct": true,
-                  "result": "老师笑着点点头。",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Teacher",
-              "line": "I like black.",
-              "choices": [
-                {
-                  "text": "It's black.",
-                  "correct": false,
-                  "result": "老师说：我是在说我喜欢黑色。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Me too.",
-                  "correct": true,
-                  "result": "老师说：黑色也很酷。",
-                  "anim": "smile"
-                }
-              ]
-            }
-          ]
+         "text": "Bye!",
+         "correct": false,
+         "result": "Sarah 说：我们才刚认识呢。",
+         "anim": "confused"
         }
-      ]
+       ]
+      }
+     ]
     },
-    "unit6": {
-      "scenes": [
+    {
+     "title": "借笔",
+     "role": "你有两支笔，同学 Mike 没带笔",
+     "lesson": 3,
+     "steps": [
+      {
+       "speaker": "Mike",
+       "line": "Oh no!",
+       "choices": [
         {
-          "title": "生日会门口",
-          "role": "你是小客人",
-          "lesson": 1,
-          "steps": [
-            {
-              "speaker": "Friend",
-              "line": "How old are you?",
-              "choices": [
-                {
-                  "text": "I'm five years old.",
-                  "correct": true,
-                  "result": "朋友笑着说：和我一样大！",
-                  "anim": "smile"
-                },
-                {
-                  "text": "Two.",
-                  "correct": false,
-                  "result": "朋友说：我在问你几岁。",
-                  "anim": "confused"
-                }
-              ]
-            },
-            {
-              "speaker": "Friend",
-              "line": "I'm six years old.",
-              "choices": [
-                {
-                  "text": "Two.",
-                  "correct": false,
-                  "result": "朋友说：我在说我的年龄。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Here you are.",
-                  "correct": false,
-                  "result": "朋友说：这不是回答。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Me too.",
-                  "correct": true,
-                  "result": "朋友说：我们一样大！",
-                  "anim": "smile"
-                }
-              ]
-            }
-          ]
+         "text": "We can share.",
+         "correct": true,
+         "result": "Mike 开心地接过笔。",
+         "anim": "smile"
         },
         {
-          "title": "数一数",
-          "role": "你是小朋友",
-          "lesson": 1,
-          "steps": [
-            {
-              "speaker": "Teacher",
-              "line": "How many?",
-              "choices": [
-                {
-                  "text": "I'm five years old.",
-                  "correct": false,
-                  "result": "老师说：我问的是几个。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Three.",
-                  "correct": true,
-                  "result": "老师竖起三根手指。",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Teacher",
-              "line": "How many apples?",
-              "choices": [
-                {
-                  "text": "Two.",
-                  "correct": true,
-                  "result": "老师在黑板上画了两个苹果。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "Three.",
-                  "correct": false,
-                  "result": "老师说：再数一数，只有两个。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Yes, I do.",
-                  "correct": false,
-                  "result": "老师说：这不是回答。",
-                  "anim": "confused"
-                }
-              ]
-            }
-          ]
+         "text": "Hello!",
+         "correct": false,
+         "result": "Mike 说：我在发愁呢，不是打招呼。",
+         "anim": "confused"
         },
         {
-          "title": "文具店",
-          "role": "你是顾客",
-          "lesson": 2,
-          "steps": [
-            {
-              "speaker": "Shopkeeper",
-              "line": "It's ten yuan.",
-              "choices": [
-                {
-                  "text": "Two.",
-                  "correct": false,
-                  "result": "店主说：我在说价钱。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Here you are.",
-                  "correct": true,
-                  "result": "店主笑着收下钱。",
-                  "anim": "smile"
-                }
-              ]
-            },
-            {
-              "speaker": "Shopkeeper",
-              "line": "That's ten yuan, please.",
-              "choices": [
-                {
-                  "text": "Two.",
-                  "correct": false,
-                  "result": "店主说：先付钱哦。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Here you are.",
-                  "correct": true,
-                  "result": "店主说：谢谢！",
-                  "anim": "smile"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "title": "生日派对",
-          "role": "你是小客人",
-          "lesson": 3,
-          "steps": [
-            {
-              "speaker": "Friend",
-              "line": "Happy birthday!",
-              "choices": [
-                {
-                  "text": "Thank you.",
-                  "correct": true,
-                  "result": "朋友开心地笑了。",
-                  "anim": "smile"
-                },
-                {
-                  "text": "Here you are.",
-                  "correct": false,
-                  "result": "朋友说：我在祝你生日快乐。",
-                  "anim": "confused"
-                }
-              ]
-            },
-            {
-              "speaker": "Friend",
-              "line": "Cut the cake.",
-              "choices": [
-                {
-                  "text": "Two.",
-                  "correct": false,
-                  "result": "朋友说：这不是回答。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Here you are.",
-                  "correct": false,
-                  "result": "朋友说：蛋糕还没吃呢。",
-                  "anim": "confused"
-                },
-                {
-                  "text": "Happy birthday!",
-                  "correct": true,
-                  "result": "大家一起唱起了生日歌。",
-                  "anim": "smile"
-                }
-              ]
-            }
-          ]
+         "text": "Bye!",
+         "correct": false,
+         "result": "Mike 说：别走，帮帮我。",
+         "anim": "confused"
         }
-      ]
+       ]
+      },
+      {
+       "speaker": "Mike",
+       "line": "Thank you!",
+       "choices": [
+        {
+         "text": "It's OK.",
+         "correct": true,
+         "result": "Mike 笑着点头。",
+         "anim": "smile"
+        },
+        {
+         "text": "Bye!",
+         "correct": false,
+         "result": "Mike 说：我还没说完呢。",
+         "anim": "confused"
+        },
+        {
+         "text": "Hello!",
+         "correct": false,
+         "result": "Mike 说：我是在谢谢你呢。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "分零食",
+     "role": "你是 Mike，不小心碰掉了 Sarah 的笔",
+     "lesson": 3,
+     "steps": [
+      {
+       "speaker": "Sarah",
+       "line": "It's OK.",
+       "choices": [
+        {
+         "text": "Thank you.",
+         "correct": true,
+         "result": "Sarah 把笔捡了起来。",
+         "anim": "smile"
+        },
+        {
+         "text": "What's your name?",
+         "correct": false,
+         "result": "Sarah 说：我们早就认识啦。",
+         "anim": "confused"
+        },
+        {
+         "text": "Hello!",
+         "correct": false,
+         "result": "Sarah 说：我在说没关系呢。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Sarah",
+       "line": "We can share.",
+       "choices": [
+        {
+         "text": "Thank you!",
+         "correct": true,
+         "result": "Sarah 递给你一支笔。",
+         "anim": "smile"
+        },
+        {
+         "text": "Bye!",
+         "correct": false,
+         "result": "Sarah 说：别走，先收下笔。",
+         "anim": "confused"
+        },
+        {
+         "text": "Hello!",
+         "correct": false,
+         "result": "Sarah 说：我在分享给你呢。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
     }
+   ]
+  },
+  "unit2": {
+   "scenes": [
+    {
+     "title": "介绍家人",
+     "role": "你是客人，同学 Mike 带你去见他的家人",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Mike",
+       "line": "This is my mum.",
+       "choices": [
+        {
+         "text": "Nice to meet you.",
+         "correct": true,
+         "result": "妈妈笑着和你握手。",
+         "anim": "smile"
+        },
+        {
+         "text": "Hi, Grandma!",
+         "correct": false,
+         "result": "Mike 说：这是我妈妈，不是奶奶哦。",
+         "anim": "confused"
+        },
+        {
+         "text": "Hello, Grandpa!",
+         "correct": false,
+         "result": "Mike 说：这是我妈妈，不是爷爷哦。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Mike",
+       "line": "This is my grandpa.",
+       "choices": [
+        {
+         "text": "Hello, Grandpa!",
+         "correct": true,
+         "result": "爷爷笑眯眯地点头。",
+         "anim": "smile"
+        },
+        {
+         "text": "Hi, Grandma!",
+         "correct": false,
+         "result": "Mike 说：这是爷爷，不是奶奶哦。",
+         "anim": "confused"
+        },
+        {
+         "text": "No, it's my aunt.",
+         "correct": false,
+         "result": "Mike 说：我是在给你介绍爷爷呀。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "见外婆和叔叔",
+     "role": "你是客人，同学 Sarah 带你去见她的家人",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Sarah",
+       "line": "This is my grandma.",
+       "choices": [
+        {
+         "text": "Hi, Grandma!",
+         "correct": true,
+         "result": "奶奶笑着说：你好呀！",
+         "anim": "smile"
+        },
+        {
+         "text": "Hello, Grandpa!",
+         "correct": false,
+         "result": "Sarah 说：这是奶奶，不是爷爷哦。",
+         "anim": "confused"
+        },
+        {
+         "text": "No, it's my uncle.",
+         "correct": false,
+         "result": "Sarah 说：我是在给你介绍奶奶呀。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Sarah",
+       "line": "This is my uncle.",
+       "choices": [
+        {
+         "text": "Nice to meet you, Uncle.",
+         "correct": true,
+         "result": "叔叔笑着和你握手。",
+         "anim": "smile"
+        },
+        {
+         "text": "Hello, Grandpa!",
+         "correct": false,
+         "result": "Sarah 说：这是叔叔，不是爷爷哦。",
+         "anim": "confused"
+        },
+        {
+         "text": "Hi, Grandma!",
+         "correct": false,
+         "result": "Sarah 说：这是叔叔，不是奶奶哦。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "全家福",
+     "role": "你是 Mike；照片里第一张是你的姐姐，第二张是你的堂哥（cousin）",
+     "lesson": 2,
+     "steps": [
+      {
+       "speaker": "Sarah",
+       "line": "Is this your sister?",
+       "choices": [
+        {
+         "text": "Yes, it is.",
+         "correct": true,
+         "result": "Sarah 说：你姐姐真漂亮！",
+         "anim": "smile"
+        },
+        {
+         "text": "No, it's my cousin.",
+         "correct": false,
+         "result": "Sarah 说：第一张明明是你的姐姐呀。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Sarah",
+       "line": "Is that your brother?",
+       "choices": [
+        {
+         "text": "No, it's my cousin.",
+         "correct": true,
+         "result": "Sarah 说：原来是你的堂哥。",
+         "anim": "smile"
+        },
+        {
+         "text": "Yes, it is.",
+         "correct": false,
+         "result": "Sarah 说：你不是说他是堂哥吗？",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "看相册",
+     "role": "你是 Mike；相册里第一张是你的叔叔，第二张是你的姐姐",
+     "lesson": 2,
+     "steps": [
+      {
+       "speaker": "Sarah",
+       "line": "Is this your aunt?",
+       "choices": [
+        {
+         "text": "No, it's my uncle.",
+         "correct": true,
+         "result": "Sarah 说：哦，是你的叔叔！",
+         "anim": "smile"
+        },
+        {
+         "text": "Yes, it is.",
+         "correct": false,
+         "result": "Sarah 说：照片里是位叔叔呀。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Sarah",
+       "line": "Is that your sister?",
+       "choices": [
+        {
+         "text": "Yes, it is.",
+         "correct": true,
+         "result": "Sarah 说：你们长得真像！",
+         "anim": "smile"
+        },
+        {
+         "text": "No, it's my aunt.",
+         "correct": false,
+         "result": "Sarah 说：第二张明明是你的姐姐。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "到同学家做客",
+     "role": "你是 Sarah，到 Mike 家做客",
+     "lesson": 3,
+     "steps": [
+      {
+       "speaker": "Mike",
+       "line": "This is my brother.",
+       "choices": [
+        {
+         "text": "Hello, brother.",
+         "correct": true,
+         "result": "哥哥朝你挥挥手。",
+         "anim": "smile"
+        },
+        {
+         "text": "Hi, Grandma!",
+         "correct": false,
+         "result": "Mike 说：这是我哥哥，不是奶奶哦。",
+         "anim": "confused"
+        },
+        {
+         "text": "Hello, Grandpa!",
+         "correct": false,
+         "result": "Mike 说：这是我哥哥，不是爷爷哦。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Mike",
+       "line": "This is my cousin.",
+       "choices": [
+        {
+         "text": "Nice to meet you.",
+         "correct": true,
+         "result": "堂（表）亲笑着挥了挥手：很高兴认识你！",
+         "anim": "smile"
+        },
+        {
+         "text": "Hello, Grandpa!",
+         "correct": false,
+         "result": "Mike 说：这是我堂姐，不是爷爷哦。",
+         "anim": "confused"
+        },
+        {
+         "text": "Hi, Grandma!",
+         "correct": false,
+         "result": "Mike 说：这是我堂姐，不是奶奶哦。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "照片问答",
+     "role": "你是 Mike；第一张照片是你的姐姐，第二张是你的堂姐（cousin）",
+     "lesson": 3,
+     "steps": [
+      {
+       "speaker": "Sarah",
+       "line": "Is this your brother?",
+       "choices": [
+        {
+         "text": "No, it's my sister.",
+         "correct": true,
+         "result": "Sarah 说：啊，是姐姐。",
+         "anim": "smile"
+        },
+        {
+         "text": "Yes, it is.",
+         "correct": false,
+         "result": "Sarah 说：照片里是你的姐姐呀。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Sarah",
+       "line": "Is that your aunt?",
+       "choices": [
+        {
+         "text": "No, it's my cousin.",
+         "correct": true,
+         "result": "Sarah 说：原来是堂姐。",
+         "anim": "smile"
+        },
+        {
+         "text": "No, it's my uncle.",
+         "correct": false,
+         "result": "Sarah 说：第二张是个女孩，不是叔叔。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "unit3": {
+   "scenes": [
+    {
+     "title": "动物园入口",
+     "role": "你是导游；近处的图片是熊猫（panda），远处的是猴子（monkey）",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Visitor",
+       "line": "What's this?",
+       "choices": [
+        {
+         "text": "It's a panda.",
+         "correct": true,
+         "result": "游客说：哇，熊猫！",
+         "anim": "smile"
+        },
+        {
+         "text": "It's a monkey.",
+         "correct": false,
+         "result": "游客说：近处的明明是熊猫。",
+         "anim": "confused"
+        },
+        {
+         "text": "It's a lion.",
+         "correct": false,
+         "result": "游客说：近处的不是狮子。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Visitor",
+       "line": "What's that?",
+       "choices": [
+        {
+         "text": "It's a monkey.",
+         "correct": true,
+         "result": "游客说：猴子真可爱！",
+         "anim": "smile"
+        },
+        {
+         "text": "It's a tiger.",
+         "correct": false,
+         "result": "游客说：远处没有老虎呀。",
+         "anim": "confused"
+        },
+        {
+         "text": "It's a panda.",
+         "correct": false,
+         "result": "游客说：熊猫在近处，远处的是另一只动物。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "进动物园",
+     "role": "你是游客，早上走到动物园门口",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Miss White",
+       "line": "Good morning!",
+       "choices": [
+        {
+         "text": "Good morning.",
+         "correct": true,
+         "result": "老师笑着说：欢迎！",
+         "anim": "smile"
+        },
+        {
+         "text": "What's this?",
+         "correct": false,
+         "result": "老师说：先打个招呼吧。",
+         "anim": "confused"
+        },
+        {
+         "text": "Yes, I do.",
+         "correct": false,
+         "result": "老师说：先问个好吧。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Miss White",
+       "line": "Come in, please.",
+       "choices": [
+        {
+         "text": "Thank you.",
+         "correct": true,
+         "result": "老师带你走进动物园。",
+         "anim": "smile"
+        },
+        {
+         "text": "No, I don't.",
+         "correct": false,
+         "result": "老师说：我在请你进来呢。",
+         "anim": "confused"
+        },
+        {
+         "text": "It's a panda.",
+         "correct": false,
+         "result": "老师说：我在请你进来呢。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "宠物店",
+     "role": "你是顾客，你有一只小猫（cat），没有兔子",
+     "lesson": 2,
+     "steps": [
+      {
+       "speaker": "Shopkeeper",
+       "line": "Do you have a pet?",
+       "choices": [
+        {
+         "text": "Yes, I do.",
+         "correct": true,
+         "result": "店员说：小猫一定很可爱。",
+         "anim": "smile"
+        },
+        {
+         "text": "No, I don't.",
+         "correct": false,
+         "result": "店员说：你不是有一只小猫吗？",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Shopkeeper",
+       "line": "Do you have a rabbit?",
+       "choices": [
+        {
+         "text": "No, I don't.",
+         "correct": true,
+         "result": "店员说：那来看看我们的小兔子吧。",
+         "anim": "smile"
+        },
+        {
+         "text": "Yes, I do.",
+         "correct": false,
+         "result": "店员说：你家里没有兔子呀。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "说说喜欢的动物",
+     "role": "你是 Mike，你也喜欢猫和熊猫",
+     "lesson": 2,
+     "steps": [
+      {
+       "speaker": "Sarah",
+       "line": "I have a cat.",
+       "choices": [
+        {
+         "text": "I like cats, too.",
+         "correct": true,
+         "result": "Sarah 开心地说：我们都爱猫！",
+         "anim": "smile"
+        },
+        {
+         "text": "Yes, I do.",
+         "correct": false,
+         "result": "Sarah 说：我不是在问问题。",
+         "anim": "confused"
+        },
+        {
+         "text": "No, I don't.",
+         "correct": false,
+         "result": "Sarah 说：我是在说我有一只猫呢。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Sarah",
+       "line": "I like pandas.",
+       "choices": [
+        {
+         "text": "I like pandas, too.",
+         "correct": true,
+         "result": "Sarah 说：熊猫太可爱啦！",
+         "anim": "smile"
+        },
+        {
+         "text": "No, I don't.",
+         "correct": false,
+         "result": "Sarah 说：你不是也喜欢熊猫吗？",
+         "anim": "confused"
+        },
+        {
+         "text": "It's a panda.",
+         "correct": false,
+         "result": "Sarah 说：我是在说我喜欢熊猫。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "遛狗",
+     "role": "你是主人，你很爱你的狗",
+     "lesson": 3,
+     "steps": [
+      {
+       "speaker": "Friend",
+       "line": "I like your dog.",
+       "choices": [
+        {
+         "text": "Thank you.",
+         "correct": true,
+         "result": "小狗摇起了尾巴。",
+         "anim": "smile"
+        },
+        {
+         "text": "Come in.",
+         "correct": false,
+         "result": "朋友说：我在夸你的狗呢。",
+         "anim": "confused"
+        },
+        {
+         "text": "I like cats.",
+         "correct": false,
+         "result": "朋友说：我在夸你的狗呢。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Friend",
+       "line": "I like animals.",
+       "choices": [
+        {
+         "text": "Me too.",
+         "correct": true,
+         "result": "你们一起笑了。",
+         "anim": "smile"
+        },
+        {
+         "text": "Good morning.",
+         "correct": false,
+         "result": "朋友说：现在不是打招呼的时候。",
+         "anim": "confused"
+        },
+        {
+         "text": "Yes, I do.",
+         "correct": false,
+         "result": "朋友说：我是在说我喜欢动物。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "来我家玩",
+     "role": "你是 Sarah，到 Mike 家玩；你喜欢狗，你也有一条鱼",
+     "lesson": 3,
+     "steps": [
+      {
+       "speaker": "Mike",
+       "line": "Come in.",
+       "choices": [
+        {
+         "text": "Thank you.",
+         "correct": true,
+         "result": "Mike 请你坐下。",
+         "anim": "smile"
+        },
+        {
+         "text": "Good morning.",
+         "correct": false,
+         "result": "Mike 说：我在请你进来呢。",
+         "anim": "confused"
+        },
+        {
+         "text": "It's a lion.",
+         "correct": false,
+         "result": "Mike 说：我在请你进来呢。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Mike",
+       "line": "I have a dog.",
+       "choices": [
+        {
+         "text": "I like dogs.",
+         "correct": true,
+         "result": "小狗朝你跑来。",
+         "anim": "smile"
+        },
+        {
+         "text": "I like cats.",
+         "correct": false,
+         "result": "Mike 说：你不是喜欢狗吗？",
+         "anim": "confused"
+        },
+        {
+         "text": "Yes, I do.",
+         "correct": false,
+         "result": "Mike 说：我是在说我有一只狗。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Mike",
+       "line": "I have a fish.",
+       "choices": [
+        {
+         "text": "Me too.",
+         "correct": true,
+         "result": "你们都有一条小鱼。",
+         "anim": "smile"
+        },
+        {
+         "text": "I like cats.",
+         "correct": false,
+         "result": "Mike 说：你不是也有一条鱼吗？",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "unit4": {
+   "scenes": [
+    {
+     "title": "水果摊",
+     "role": "你是顾客，你喜欢香蕉，不喜欢苹果",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Seller",
+       "line": "Do you like apples?",
+       "choices": [
+        {
+         "text": "No, I don't.",
+         "correct": true,
+         "result": "老板说：那尝尝香蕉吧。",
+         "anim": "smile"
+        },
+        {
+         "text": "Yes, I do.",
+         "correct": false,
+         "result": "老板说：你不是不喜欢苹果吗？",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Seller",
+       "line": "Do you like bananas?",
+       "choices": [
+        {
+         "text": "Yes, I do.",
+         "correct": true,
+         "result": "老板给你拿了一把香蕉。",
+         "anim": "smile"
+        },
+        {
+         "text": "No, I don't.",
+         "correct": false,
+         "result": "老板说：你不是喜欢香蕉吗？",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "果园",
+     "role": "你是 Mike，你喜欢葡萄，也喜欢橙子",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Farmer",
+       "line": "Do you like grapes?",
+       "choices": [
+        {
+         "text": "Yes, I do.",
+         "correct": true,
+         "result": "农夫给你摘了一串葡萄。",
+         "anim": "smile"
+        },
+        {
+         "text": "No, I don't.",
+         "correct": false,
+         "result": "农夫说：你不是喜欢葡萄吗？",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Farmer",
+       "line": "I like oranges.",
+       "choices": [
+        {
+         "text": "Me too.",
+         "correct": true,
+         "result": "农夫笑着递来一个橙子。",
+         "anim": "smile"
+        },
+        {
+         "text": "No, I don't.",
+         "correct": false,
+         "result": "农夫说：你不是也喜欢橙子吗？",
+         "anim": "confused"
+        },
+        {
+         "text": "Do you like apples?",
+         "correct": false,
+         "result": "农夫说：我是在说我喜欢橙子。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "学校花园",
+     "role": "你是学生，老师带大家照顾学校的花园",
+     "lesson": 2,
+     "steps": [
+      {
+       "speaker": "Teacher",
+       "line": "How can we help?",
+       "choices": [
+        {
+         "text": "We can water the flowers.",
+         "correct": true,
+         "result": "大家拿起了水壶。",
+         "anim": "smile"
+        },
+        {
+         "text": "I like bananas.",
+         "correct": false,
+         "result": "老师说：我在问怎么帮忙呢。",
+         "anim": "confused"
+        },
+        {
+         "text": "Do you like apples?",
+         "correct": false,
+         "result": "老师说：我在问怎么帮忙呢。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Teacher",
+       "line": "The school gardens need help.",
+       "choices": [
+        {
+         "text": "We can plant trees.",
+         "correct": true,
+         "result": "大家拿起了小铲子。",
+         "anim": "smile"
+        },
+        {
+         "text": "Do you like apples?",
+         "correct": false,
+         "result": "老师说：花园需要的是帮忙。",
+         "anim": "confused"
+        },
+        {
+         "text": "I like bananas.",
+         "correct": false,
+         "result": "老师说：花园需要的是帮忙。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "参观新花园",
+     "role": "你是客人，同学 Mike 带你看新花园",
+     "lesson": 2,
+     "steps": [
+      {
+       "speaker": "Mike",
+       "line": "This is my garden.",
+       "choices": [
+        {
+         "text": "I like the flower.",
+         "correct": true,
+         "result": "Mike 开心地笑了。",
+         "anim": "smile"
+        },
+        {
+         "text": "No, I don't.",
+         "correct": false,
+         "result": "Mike 说：我在给你看花园呢。",
+         "anim": "confused"
+        },
+        {
+         "text": "We can plant trees.",
+         "correct": false,
+         "result": "Mike 说：我是在给你看我的花园。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Mike",
+       "line": "The school gardens are new.",
+       "choices": [
+        {
+         "text": "I like the tree.",
+         "correct": true,
+         "result": "Mike 说：那棵树是我种的！",
+         "anim": "smile"
+        },
+        {
+         "text": "Do you like grapes?",
+         "correct": false,
+         "result": "Mike 说：我们在说花园呢。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "植物课",
+     "role": "你是学生，花园里的树很渴，叶子垂着；你喜欢植物",
+     "lesson": 3,
+     "steps": [
+      {
+       "speaker": "Teacher",
+       "line": "Plants need water.",
+       "choices": [
+        {
+         "text": "We can water the trees.",
+         "correct": true,
+         "result": "大家浇了水，树精神了。",
+         "anim": "smile"
+        },
+        {
+         "text": "We can plant trees.",
+         "correct": false,
+         "result": "老师说：树已经在这儿了，它在喊渴呢。",
+         "anim": "confused"
+        },
+        {
+         "text": "I like grapes.",
+         "correct": false,
+         "result": "老师说：树渴了，我们该做点什么？",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Teacher",
+       "line": "Do you like plants?",
+       "choices": [
+        {
+         "text": "Yes, I do.",
+         "correct": true,
+         "result": "老师说：那我们一起照顾它们。",
+         "anim": "smile"
+        },
+        {
+         "text": "No, I don't.",
+         "correct": false,
+         "result": "老师说：你不是喜欢植物吗？",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "种树",
+     "role": "你是 Sarah，和同学 Mike 一起照顾花园；你也喜欢树",
+     "lesson": 3,
+     "steps": [
+      {
+       "speaker": "Mike",
+       "line": "I like the tree.",
+       "choices": [
+        {
+         "text": "Me too.",
+         "correct": true,
+         "result": "你们一起给树浇了水。",
+         "anim": "smile"
+        },
+        {
+         "text": "Do you like apples?",
+         "correct": false,
+         "result": "Mike 说：我在说我自己的想法呢。",
+         "anim": "confused"
+        },
+        {
+         "text": "Plants need water.",
+         "correct": false,
+         "result": "Mike 说：我是在说我喜欢这棵树。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "unit5": {
+   "scenes": [
+    {
+     "title": "画画课",
+     "role": "你是学生，老师举起一支蓝色的笔；你喜欢白色",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Teacher",
+       "hintColor": "blue",
+       "line": "What colour is it?",
+       "choices": [
+        {
+         "text": "It's blue.",
+         "correct": true,
+         "result": "老师点点头：对，是蓝色。",
+         "anim": "smile"
+        },
+        {
+         "text": "I like blue.",
+         "correct": false,
+         "result": "老师说：我问的是它的颜色，不是你喜欢什么。",
+         "anim": "confused"
+        },
+        {
+         "text": "I like red.",
+         "correct": false,
+         "result": "老师说：我问的是它的颜色。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Teacher",
+       "line": "Do you like white?",
+       "choices": [
+        {
+         "text": "Yes, I do.",
+         "correct": true,
+         "result": "老师递给你一支白色的笔。",
+         "anim": "smile"
+        },
+        {
+         "text": "No, I don't.",
+         "correct": false,
+         "result": "老师说：你不是喜欢白色吗？",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "池塘边",
+     "role": "你和同学 Mike 在池塘边；你喜欢绿色，不喜欢红色",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Mike",
+       "line": "I like green.",
+       "choices": [
+        {
+         "text": "Me too.",
+         "correct": true,
+         "result": "Mike 说：我们都喜欢绿色！",
+         "anim": "smile"
+        },
+        {
+         "text": "It's green.",
+         "correct": false,
+         "result": "Mike 说：我是在说我喜欢，不是问颜色。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Mike",
+       "line": "I like red.",
+       "choices": [
+        {
+         "text": "I like green.",
+         "correct": true,
+         "result": "Mike 说：那你就选绿色的笔吧。",
+         "anim": "smile"
+        },
+        {
+         "text": "Me too.",
+         "correct": false,
+         "result": "Mike 说：你不是不喜欢红色吗？",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "颜色小店",
+     "role": "你是顾客，你喜欢红色和粉色",
+     "lesson": 2,
+     "steps": [
+      {
+       "speaker": "Shopkeeper",
+       "line": "What colours do you like?",
+       "choices": [
+        {
+         "text": "I like red and pink.",
+         "correct": true,
+         "result": "店员给你拿来红色和粉色的笔。",
+         "anim": "smile"
+        },
+        {
+         "text": "It's blue.",
+         "correct": false,
+         "result": "店员说：我问的是你喜欢什么颜色。",
+         "anim": "confused"
+        },
+        {
+         "text": "I like it.",
+         "correct": false,
+         "result": "店员说：我问的是你喜欢哪些颜色。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "颜料盒",
+     "role": "你是学生，和同学 Sarah 一起涂色；你也喜欢棕色和粉色",
+     "lesson": 2,
+     "steps": [
+      {
+       "speaker": "Sarah",
+       "line": "I like brown.",
+       "choices": [
+        {
+         "text": "I like brown, too.",
+         "correct": true,
+         "result": "Sarah 说：太好啦，一起涂吧！",
+         "anim": "smile"
+        },
+        {
+         "text": "It's brown.",
+         "correct": false,
+         "result": "Sarah 说：我是在说我喜欢，不是问颜色。",
+         "anim": "confused"
+        },
+        {
+         "text": "It's blue.",
+         "correct": false,
+         "result": "Sarah 说：我是在说我喜欢棕色。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Sarah",
+       "line": "I like pink.",
+       "choices": [
+        {
+         "text": "I like pink, too.",
+         "correct": true,
+         "result": "你们一起涂上了粉色。",
+         "anim": "smile"
+        },
+        {
+         "text": "It's red.",
+         "correct": false,
+         "result": "Sarah 说：我不是在问你问题。",
+         "anim": "confused"
+        },
+        {
+         "text": "No, I don't.",
+         "correct": false,
+         "result": "Sarah 说：你不是也喜欢粉色吗？",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "调色盘",
+     "role": "你是学生，老师在调颜色；你很喜欢紫色",
+     "lesson": 3,
+     "steps": [
+      {
+       "speaker": "Teacher",
+       "line": "Red and blue make purple.",
+       "choices": [
+        {
+         "text": "I like purple.",
+         "correct": true,
+         "result": "老师笑着说：那你来涂紫色吧。",
+         "anim": "smile"
+        },
+        {
+         "text": "It's red.",
+         "correct": false,
+         "result": "老师说：红色和蓝色在一起，变成了紫色。",
+         "anim": "confused"
+        },
+        {
+         "text": "I like blue.",
+         "correct": false,
+         "result": "老师说：我是在说颜色变化呢。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "彩虹屋",
+     "role": "你和同学 Mike 在彩虹屋里，你也喜欢黑色和橙色",
+     "lesson": 3,
+     "steps": [
+      {
+       "speaker": "Mike",
+       "line": "I like black.",
+       "choices": [
+        {
+         "text": "Me too.",
+         "correct": true,
+         "result": "Mike 说：我们的黑色笔可以一起用。",
+         "anim": "smile"
+        },
+        {
+         "text": "It's black.",
+         "correct": false,
+         "result": "Mike 说：我是在说我喜欢，不是问颜色。",
+         "anim": "confused"
+        },
+        {
+         "text": "It's red.",
+         "correct": false,
+         "result": "Mike 说：我是在说我喜欢黑色。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Mike",
+       "line": "I like orange.",
+       "choices": [
+        {
+         "text": "Me too.",
+         "correct": true,
+         "result": "Mike 开心地拿出橙色的笔。",
+         "anim": "smile"
+        },
+        {
+         "text": "It's orange.",
+         "correct": false,
+         "result": "Mike 说：我是在说我喜欢，不是问颜色。",
+         "anim": "confused"
+        },
+        {
+         "text": "It's blue.",
+         "correct": false,
+         "result": "Mike 说：我是在说我喜欢橙色。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "unit6": {
+   "scenes": [
+    {
+     "title": "生日会门口",
+     "role": "你今年七岁，来参加朋友的生日会",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Friend",
+       "line": "How old are you?",
+       "choices": [
+        {
+         "text": "I'm seven years old.",
+         "correct": true,
+         "result": "朋友说：我们一样大！",
+         "anim": "smile"
+        },
+        {
+         "text": "I'm five years old.",
+         "correct": false,
+         "result": "朋友说：你不是七岁吗？",
+         "anim": "confused"
+        },
+        {
+         "text": "I'm three years old.",
+         "correct": false,
+         "result": "朋友说：你不是七岁吗？",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "数一数",
+     "role": "你是学生；桌上有 2 个苹果、3 根香蕉",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Teacher",
+       "line": "How many apples?",
+       "choices": [
+        {
+         "text": "Two.",
+         "correct": true,
+         "result": "老师说：对，是两个。",
+         "anim": "smile"
+        },
+        {
+         "text": "Three.",
+         "correct": false,
+         "result": "老师说：再数一数，苹果只有两个。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Teacher",
+       "line": "How many bananas?",
+       "choices": [
+        {
+         "text": "Three.",
+         "correct": true,
+         "result": "老师说：对，是三根。",
+         "anim": "smile"
+        },
+        {
+         "text": "Two.",
+         "correct": false,
+         "result": "老师说：再数一数，香蕉有三根。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "买苹果",
+     "role": "你是顾客，你的篮子里有 3 个苹果",
+     "lesson": 1,
+     "steps": [
+      {
+       "speaker": "Shopkeeper",
+       "line": "How many?",
+       "choices": [
+        {
+         "text": "Three.",
+         "correct": true,
+         "result": "店员说：对，三个苹果。",
+         "anim": "smile"
+        },
+        {
+         "text": "Two.",
+         "correct": false,
+         "result": "店员说：再数一数，篮子里有三个苹果。",
+         "anim": "confused"
+        },
+        {
+         "text": "I have ten yuan.",
+         "correct": false,
+         "result": "店员说：我问的是苹果的数量。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "文具店",
+     "role": "你是顾客，你有十块钱",
+     "lesson": 2,
+     "steps": [
+      {
+       "speaker": "Shopkeeper",
+       "line": "It's ten yuan.",
+       "choices": [
+        {
+         "text": "I have ten yuan.",
+         "correct": true,
+         "result": "店员说：钱刚好。",
+         "anim": "smile"
+        },
+        {
+         "text": "I have five yuan.",
+         "correct": false,
+         "result": "店员说：你有十块钱呀。",
+         "anim": "confused"
+        },
+        {
+         "text": "Two.",
+         "correct": false,
+         "result": "店员说：我是在说价钱。",
+         "anim": "confused"
+        }
+       ]
+      },
+      {
+       "speaker": "Shopkeeper",
+       "line": "That's ten yuan, please.",
+       "choices": [
+        {
+         "text": "Here you are.",
+         "correct": true,
+         "result": "店员收下钱，把笔递给你。",
+         "anim": "smile"
+        },
+        {
+         "text": "Thank you.",
+         "correct": false,
+         "result": "店员说：先把钱递给我哦。",
+         "anim": "confused"
+        },
+        {
+         "text": "Two.",
+         "correct": false,
+         "result": "店员说：我在等你付钱。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "看图数眼睛",
+     "role": "你是学生；图上的小熊有 2 只眼睛",
+     "lesson": 2,
+     "steps": [
+      {
+       "speaker": "Teacher",
+       "line": "How many eyes?",
+       "choices": [
+        {
+         "text": "Two.",
+         "correct": true,
+         "result": "老师说：对，小熊有两只眼睛。",
+         "anim": "smile"
+        },
+        {
+         "text": "Three.",
+         "correct": false,
+         "result": "老师说：再数一数，小熊只有两只眼睛。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "生日派对",
+     "role": "今天是你的生日，朋友们来了",
+     "lesson": 3,
+     "steps": [
+      {
+       "speaker": "Friend",
+       "line": "Happy birthday!",
+       "choices": [
+        {
+         "text": "Thank you.",
+         "correct": true,
+         "result": "朋友笑着把蛋糕推到你面前。",
+         "anim": "smile"
+        },
+        {
+         "text": "Here you are.",
+         "correct": false,
+         "result": "朋友说：今天是你的生日，我在祝福你。",
+         "anim": "confused"
+        },
+        {
+         "text": "Two.",
+         "correct": false,
+         "result": "朋友说：我是在祝你生日快乐。",
+         "anim": "confused"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
+ }
 }
