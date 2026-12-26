@@ -189,6 +189,7 @@ class _ReadingPageState extends State<ReadingPage> {
               height: 480,
               child: SettlementPanel(
                 key: const ValueKey('reading-settlement'),
+                completed: true,
                 firstTryCorrect: (_session.total - _missed.length).clamp(
                   0,
                   _session.total,
