@@ -87,7 +87,14 @@ class UnitLoader {
 
     final all = [...wordQuestions, ...sentenceQuestions, ...useQuestions];
     final step = all.length / bossSize;
-    final boss = [for (var k = 0; k < bossSize; k++) all[(k * step).floor()]];
+    // Boss 不再与认词关原题一模一样：抽到词题时换成相反的问法（认词关英→中，Boss 就中→英并带图，可拼字）。
+    final boss = [
+      for (var k = 0; k < bossSize; k++)
+        if ((k * step).floor() < wordQuestions.length)
+          _wordQuestion(words, (k * step).floor(), flip: true)
+        else
+          all[(k * step).floor()],
+    ];
     levels.add(
       Level(
         id: 'boss-1',
@@ -133,9 +140,9 @@ class UnitLoader {
 
   /// 第 [index] 个词的选择题。偶数题英文→中文，奇数题中文→英文，兼顾认读与记忆。
   /// 干扰项不得与正确答案的释义共享任何词段（如「你好」），否则孩子无法区分。
-  Question _wordQuestion(List<Word> words, int index) {
+  Question _wordQuestion(List<Word> words, int index, {bool flip = false}) {
     final target = words[index];
-    final forward = index.isEven;
+    final forward = index.isEven != flip;
     String value(Word w) => forward ? w.zh : w.en;
     final targetTokens = _tokens(target.zh);
     final candidates = <Word>[
