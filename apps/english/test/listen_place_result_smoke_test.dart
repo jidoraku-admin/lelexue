@@ -25,11 +25,13 @@ void main() {
     expect(view, findsOneWidget);
     // 先点喇叭听指令才能摆（EN-T-479）。
     await tester.tap(find.byKey(const ValueKey('listen-place-listen')));
-    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
 
     final result = find.byKey(const ValueKey('listen-place-result'));
     var guard = 0;
     while (result.evaluate().isEmpty && guard++ < 40) {
+      await tester.tap(find.byKey(const ValueKey('listen-place-listen')));
+      await tester.pump(const Duration(seconds: 2));
       final engine = tester.widget<EnBuildView>(view).engine;
       final cfg = engine.config;
       // 目标物品的 id 即题目 id；用判分函数找出对的位置，一次摆对。
