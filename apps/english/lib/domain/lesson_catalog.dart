@@ -92,6 +92,9 @@ int bankStepStars(int score, int total) {
 /// 听选、补全对话一组至少的题数（EN-T-490④）：本课不够时用前面课的题补。
 const lessonBankMin = 3;
 
+/// 认读一组至少的题数（EN-T-490④）：本课新词不足时用本课已学过的词复习补齐。
+const lessonWordMin = 3;
+
 /// 本课小测只留少量巩固（EN-T-386）：题多时等距抽样，最多 [lessonQuizMax] 道，动手玩为主。
 const lessonQuizMax = 6;
 
@@ -171,6 +174,14 @@ List<Lesson> lessonsOf(Unit unit, {Map<String, String> banks = const {}}) {
       for (final q in wordQs)
         if (mine.contains(wordOf(q))) q,
     ];
+    // EN-T-490④：本课词大多已在前面课出现、认读不足一组时，用本课自己列的词复习补齐（词仍出自本课）。
+    if (words.length < lessonWordMin) {
+      final own = d.words.toSet();
+      for (final q in wordQs) {
+        if (words.length >= lessonWordMin) break;
+        if (own.contains(wordOf(q)) && !words.contains(q)) words.add(q);
+      }
+    }
     final sentences = [
       for (final q in sentenceQs)
         if (inKp(q)) q,
