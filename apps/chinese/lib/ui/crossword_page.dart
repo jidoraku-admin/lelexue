@@ -163,6 +163,7 @@ class _CrosswordPageState extends State<CrosswordPage> {
         onClose: () => Navigator.of(context).maybePop(),
         body: SettlementPanel(
           key: const ValueKey('cross-result'),
+          completed: true,
           firstTryCorrect: _doneFirstTry + s.firstTryCorrect,
           total: _doneTotal + total,
           rewardText: '这一局你填出了 ${_pairs.length * 2} 个词',

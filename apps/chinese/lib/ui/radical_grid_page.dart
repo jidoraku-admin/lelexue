@@ -198,6 +198,7 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
           height: 480,
           child: SettlementPanel(
             key: const ValueKey('pick-settlement'),
+            completed: _engine.won,
             firstTryCorrect: _engine.won
                 ? (widget.config.targets.length - _wrong.length).clamp(
                     0,

@@ -213,6 +213,7 @@ class _WordRoadPageState extends State<WordRoadPage> {
             Expanded(
               child: SettlementPanel(
                 key: const ValueKey('road-settlement'),
+                completed: true,
                 firstTryCorrect: _firstTry,
                 total: _queue.length,
                 learned: [

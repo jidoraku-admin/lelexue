@@ -116,6 +116,7 @@ class _DictationPageState extends State<DictationPage> {
     final first = (total - _s.lookAgainChars.length).clamp(0, total);
     return SettlementPanel(
       key: const ValueKey('dictation-done'),
+      completed: true,
       firstTryCorrect: first,
       total: total,
       learned: [for (final ch in _chars) _learned(ch)],

@@ -110,6 +110,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
         onClose: () => Navigator.of(context).maybePop(),
         body: SettlementPanel(
           key: const ValueKey('frag-result'),
+          completed: true,
           firstTryCorrect: (total - _s.bounceCount).clamp(0, total),
           total: total,
           rewardText: '这一局你拼出了 $total 个词',
