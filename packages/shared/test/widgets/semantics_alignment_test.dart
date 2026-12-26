@@ -27,28 +27,60 @@ void expectAligned(WidgetTester tester, Finder visible, Finder semanticsOwner) {
 void main() {
   testWidgets('结算页「下一步」「回到课」在语义树里且框与按钮一致', (tester) async {
     final h = tester.ensureSemantics();
-    await tester.pumpWidget(_wrap(SettlementPanel(
-      firstTryCorrect: 4,
-      total: 6,
-      onNext: () {},
-      onBackToLesson: () {},
-    )));
+    await tester.pumpWidget(
+      _wrap(
+        SettlementPanel(
+          firstTryCorrect: 4,
+          total: 6,
+          onNext: () {},
+          onBackToLesson: () {},
+        ),
+      ),
+    );
     expect(find.bySemanticsLabel('下一步'), findsOneWidget);
     expect(find.bySemanticsLabel('回到课'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('一次答对 4 / 6 题')), findsOneWidget);
     expectAligned(
-        tester, find.byType(LxButton).first, find.bySemanticsLabel('下一步'));
+      tester,
+      find.byType(LxButton).first,
+      find.bySemanticsLabel('下一步'),
+    );
     expectAligned(
-        tester, find.byType(LxButton).last, find.bySemanticsLabel('回到课'));
+      tester,
+      find.byType(LxButton).last,
+      find.bySemanticsLabel('回到课'),
+    );
     h.dispose();
   });
 
   testWidgets('答题反馈进语义树并是 liveRegion', (tester) async {
     final h = tester.ensureSemantics();
     await tester.pumpWidget(
-        _wrap(const AnswerFeedback(correct: false, why: '因为冰熔化吸热')));
+      _wrap(const AnswerFeedback(correct: false, why: '因为冰熔化吸热')),
+    );
     final n = tester.getSemantics(find.bySemanticsLabel('再想想。因为冰熔化吸热'));
     expect(n.flagsCollection.isLiveRegion, isTrue);
+    h.dispose();
+  });
+
+  testWidgets('底部反馈面板是 liveRegion，「我知道了」框与按钮一致', (tester) async {
+    final h = tester.ensureSemantics();
+    await tester.pumpWidget(
+      _wrap(
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: FeedbackSheet.explain(message: '冰熔化要吸热', onContinue: () {}),
+        ),
+      ),
+    );
+    final n = tester.getSemantics(find.bySemanticsLabel(RegExp('我们一起看看')));
+    expect(n.flagsCollection.isLiveRegion, isTrue);
+    expect(n.label, contains('冰熔化要吸热'));
+    expectAligned(
+      tester,
+      find.byKey(const Key('feedback-continue')),
+      find.bySemanticsLabel('我知道了'),
+    );
     h.dispose();
   });
 }
