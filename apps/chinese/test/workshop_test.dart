@@ -59,6 +59,9 @@ void main() {
   test('道理一句话包含用到的偏旁', () {
     expect(workshopPrinciple(['氵', '木', '氵']), contains('「氵」「木」'));
     expect(workshopPrinciple(const []), isNotEmpty);
+    // CH-164 B1：课本第 1–3 单元无偏旁考点，收尾文案不再讲「看偏旁猜字」
+    expect(workshopPrinciple(['氵']), isNot(contains('猜出字')));
+    expect(workshopPrinciple(const []), isNot(contains('偏旁')));
   });
 
   testWidgets('先选档，通关后给「你刚才用到的道理」并回调一次', (t) async {

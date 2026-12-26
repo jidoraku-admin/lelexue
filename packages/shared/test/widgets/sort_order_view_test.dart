@@ -156,4 +156,16 @@ void main() {
     expect(got.single.misplacedCritical.toSet(), expected.toSet());
     expect(results.single.misplacedCritical.toSet(), expected.toSet());
   });
+
+  testWidgets('选中项带 selected 语义', (tester) async {
+    final h = tester.ensureSemantics();
+    final e = start();
+    await tester.pumpWidget(host(e));
+    await tester.tap(find.text('项${e.order[0]}'));
+    await tester.pump();
+    final node = tester.getSemantics(find.text('项${e.order[0]}'));
+    expect(node.flagsCollection.isSelected, isNotNull);
+    expect(node.flagsCollection.isSelected.toString(), contains('isTrue'));
+    h.dispose();
+  });
 }

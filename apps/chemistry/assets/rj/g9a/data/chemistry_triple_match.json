@@ -814,6 +814,18 @@
         {"id": "dropper", "name": "胶头滴管", "symbol": "滴加少量液体", "picture": "💧", "reason": "胶头滴管用来吸取和滴加少量液体，滴加时要悬空在容器口上方。"},
         {"id": "spatula", "name": "药匙", "symbol": "取粉末药品", "picture": "🥄", "reason": "药匙用来取用粉末状固体药品，用后要擦净。"}
       ]
+    },
+    {
+      "id": "tm-u01-k002-c",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "title": "三合一消除：烧杯、集气瓶与试管夹、用途、图",
+      "explain": "烧杯用于溶解和较多液体的反应，集气瓶用来收集和储存气体，试管夹用来夹持加热中的试管。",
+      "groups": [
+        {"id": "beaker", "name": "烧杯", "symbol": "溶解、较多液体反应", "picture": "🥛", "reason": "烧杯可用来溶解物质和进行较多液体的反应，加热时要垫陶土网。"},
+        {"id": "gas-jar", "name": "集气瓶", "symbol": "收集储存气体", "picture": "🫙", "reason": "集气瓶用来收集和短时间储存气体，瓶口是磨砂的，用玻璃片盖住。"},
+        {"id": "test-tube-holder", "name": "试管夹", "symbol": "夹持试管", "picture": "🧷", "reason": "试管夹从试管底部套上，夹在离管口约三分之一处，用来夹持加热中的试管。"}
+      ]
     }
   ]
 }
