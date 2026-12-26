@@ -164,4 +164,21 @@ void main() {
       'seven',
     );
   });
+
+  test('U4 tr004 收全 air/water/sun 六种顺序；U6 old/year 释义不再共享「岁」', () {
+    final t = jsonDecode(
+      File('assets/data/pep/question_bank/unit4_transform.json')
+          .readAsStringSync(),
+    ) as Map;
+    final q = (t['questions'] as List).cast<Map>().firstWhere(
+      (q) => (q['stem'] as Map)['text'].toString().contains('plants、need'),
+    );
+    expect(((q['answer'] as Map)['accepted'] as List).toSet().length, 6);
+    final w = jsonDecode(
+      File('assets/data/pep/unit6.json').readAsStringSync(),
+    ) as Map;
+    final words = (w['words'] as List).cast<Map>();
+    expect(words.firstWhere((x) => x['en'] == 'old')['zh'], '……岁');
+    expect(words.firstWhere((x) => x['en'] == 'year')['zh'], '年');
+  });
 }
