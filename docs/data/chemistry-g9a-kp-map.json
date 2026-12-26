@@ -3391,13 +3391,13 @@
             "explain": false
           },
           "content_ids": [
-            "quiz:lq-u05-l2-c50r-02",
             "learn:u05.l2#5",
-            "quiz:lq-u05-l2-c50r-01"
+            "quiz:lq-u05-l2-c50r-01",
+            "quiz:lq-u05-l2-13"
           ],
           "kw": [
             "代入",
-            "纯净物"
+            "计算"
           ]
         },
         {

@@ -224,9 +224,9 @@ class _NetPageState extends State<NetPracticePage>
       );
     }
     final item = _item;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
+    return MathPinnedActions(
+      key: ValueKey('net-q$_index'), // 换题时滚动回顶部
+      header: Column(
         children: [
           Text('第 ${_index + 1} / $_count 题', key: const Key('net-progress')),
           const SizedBox(height: 8),
@@ -235,7 +235,10 @@ class _NetPageState extends State<NetPracticePage>
             key: const Key('net-prompt'),
             style: const TextStyle(fontSize: 20),
           ),
-          const SizedBox(height: 16),
+        ],
+      ),
+      content: Column(
+        children: [
           if (item.foldable)
             Text(
               _selected == null
@@ -261,7 +264,9 @@ class _NetPageState extends State<NetPracticePage>
           if (_result != null && !_result!.correct) ..._problemMarks(),
           if (_feedback != null) ...[
             const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('net-feedback')),
+            MathEnsureVisible(
+              child: Text(_feedback!, key: const Key('net-feedback')),
+            ),
             if (!_solved && _checked && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('net-hint')),
             if (!_solved && _checked && widget.onBackToLearn != null)
@@ -271,15 +276,15 @@ class _NetPageState extends State<NetPracticePage>
                 onPressed: widget.onBackToLearn,
               ),
           ],
-          const SizedBox(height: 12),
-          if (_solved)
-            LxButton.primary(
+        ],
+      ),
+      actions: _solved
+          ? LxButton.primary(
               key: const Key('net-next'),
               onPressed: _next,
               label: _index + 1 < _count ? '下一题' : '完成',
             )
-          else
-            Wrap(
+          : Wrap(
               spacing: 12,
               runSpacing: 8,
               alignment: WrapAlignment.center,
@@ -298,8 +303,6 @@ class _NetPageState extends State<NetPracticePage>
                 ),
               ],
             ),
-        ],
-      ),
     );
   }
 

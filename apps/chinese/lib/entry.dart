@@ -45,6 +45,7 @@ import 'domain/knowledge_map.dart';
 import 'package:shared/explain/explain_all.dart' show ExplainLesson;
 
 import 'data/explain_loader.dart';
+import 'ui/unit_explain_page.dart';
 import 'domain/lesson_learn.dart';
 import 'domain/lesson_progress.dart';
 import 'domain/mastery.dart';
@@ -238,11 +239,15 @@ class ChineseEntry extends StatefulWidget {
     this.animationLoader,
     this.unitLearnLoader,
     this.explainLoader,
+    this.unitFilmLoader,
     this.storyFilmBackendFactory,
   });
 
   /// CH-88：每课讲解数据读取（缺省读本册讲解清单；测试可注入）。
   final Future<Map<int, ExplainLesson>> Function()? explainLoader;
+
+  /// 单元级讲解片（导读、园地、习作）；测试可注入。
+  final Future<Map<int, List<ExplainLesson>>> Function()? unitFilmLoader;
 
   /// 单元故事片播放后端（CH-78；缺省用 video_player，测试可注入假后端）。
   final StoryFilmBackendFactory? storyFilmBackendFactory;
@@ -372,6 +377,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
 
   /// CH-88：课号 → 讲解（共通讲解播放器数据）；读不到为空表，学习页不显示讲解块。
   Map<int, ExplainLesson> _explain = const {};
+  Map<int, List<ExplainLesson>> _unitFilms = const {};
 
   void _loadLearn(int unit) {
     if (_learn.containsKey(unit)) return;
@@ -479,6 +485,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
             () => loadChineseExplain(null, widget.edition, widget.volume))()
         .then((m) {
           if (mounted) setState(() => _explain = m);
+        }, onError: (_) {});
+    (widget.unitFilmLoader ??
+            () => loadChineseUnitFilms(null, widget.edition, widget.volume))()
+        .then((m) {
+          if (mounted) setState(() => _unitFilms = m);
         }, onError: (_) {});
     widget.tocLoader().then(
       _onToc,
@@ -711,6 +722,37 @@ class _ChineseEntryState extends State<ChineseEntry> {
               child: page,
             ),
     );
+  }
+
+  /// 单元页的「单元讲解片」（决定 0095）：导读、园地、习作等不属于某一课的整部片。
+  /// 清单里没有已定稿的片就不显示这一栏；点开才播放，不自动播放。
+  List<Widget> _unitFilmEntries() {
+    final films = _unitFilms[_unit] ?? const <ExplainLesson>[];
+    if (films.isEmpty || _lesson != null) return const [];
+    return [
+      const Padding(
+        padding: EdgeInsets.only(bottom: 8),
+        child: Text(
+          '单元讲解片',
+          key: ValueKey('unit-films-title'),
+          style: TextStyle(color: LxColors.text, fontWeight: FontWeight.w800),
+        ),
+      ),
+      for (final f in films)
+        _entryCard(
+          key: ValueKey('unit-film-${f.lessonId}'),
+          title: f.title,
+          onTap: () => _push(
+            UnitExplainPage(
+              lesson: f,
+              backendFactory:
+                  widget.storyFilmBackendFactory ??
+                  VideoPlayerStoryFilmBackend.new,
+            ),
+          ),
+        ),
+      const SizedBox(height: 8),
+    ];
   }
 
   /// 单元页最上方的「看故事」卡片（CH-78）：读目录里的 storyFilm，没有片子就不显示；
@@ -1850,6 +1892,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         ),
                       if (_lesson == null) ...[
                         _lessonList(data),
+                        ..._unitFilmEntries(),
                         const Padding(
                           padding: EdgeInsets.only(bottom: 8),
                           child: Text(

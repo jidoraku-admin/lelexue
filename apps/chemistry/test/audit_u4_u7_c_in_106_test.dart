@@ -32,4 +32,14 @@ void main() {
   test('T20：lq-u04-l2-06 不再标电解水产生的', () {
     expect((q('lq-u04-l2-06').prompt as String).contains('电解水'), isFalse);
   });
+
+  test('T10b/T10c/T19：木桩防腐、CO 密度、有机物说法已去掉', () {
+    const d = 'assets/rj/g9a/data/';
+    final ps = File('${d}chemistry_pour_sort.json').readAsStringSync();
+    expect(ps.contains('木桩'), isFalse);
+    expect(ps.contains('密度比空气略小'), isFalse);
+    expect(ps.contains('把二氧化碳和水转化为有机物'), isFalse);
+    final fw = File('${d}chemistry_fragment_words.json').readAsStringSync();
+    expect(fw.contains('转化为有机物'), isFalse);
+  });
 }
