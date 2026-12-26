@@ -244,4 +244,11 @@ void main() {
     expect(raw, isNot(contains('口字旁的字，多和嘴巴、声音有关')));
     expect(raw, contains('从哪里看出青头和红头是非常要好的朋友'));
   });
+
+  test('sfx23：考第 10 课新学读音 má（干吗），答案吗且不在第 1 位', () {
+    final q = _byId(_json('chinese-unit3.json'), 'sfx23');
+    expect(q['sentence'], contains('你___要这样做'));
+    expect(_answer(q), '吗');
+    expect(q['answerIndex'], isNot(0));
+  });
 }
