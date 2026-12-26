@@ -107,6 +107,8 @@ Widget mathSettlementBody({
     learned: learned,
     onReplay: onReplay,
     onBackToLesson: onBackToLesson,
+    completed: true, // 进入结算＝做完了一组
+    pinActions: true,
   );
 }
 
@@ -147,6 +149,8 @@ Widget _settlement({
               learned: learned,
               onReplay: onReplay,
               onBackToLesson: onBack,
+              completed: true, // 进入结算＝做完了一组
+              pinActions: true,
             ),
           ),
           // MA-108：休息提示放在「下一步」上方，「下一步」固定在底部，不随内容滚走、不被遮。
