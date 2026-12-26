@@ -1278,6 +1278,7 @@
      "steps": [
       {
        "speaker": "Teacher",
+       "hintColor": "blue",
        "line": "What colour is it?",
        "choices": [
         {
@@ -1385,7 +1386,7 @@
          "anim": "confused"
         },
         {
-         "text": "Yes, I do.",
+         "text": "I like it.",
          "correct": false,
          "result": "店员说：我问的是你喜欢哪些颜色。",
          "anim": "confused"
@@ -1434,7 +1435,7 @@
          "anim": "smile"
         },
         {
-         "text": "Yes, I do.",
+         "text": "It's red.",
          "correct": false,
          "result": "Sarah 说：我不是在问你问题。",
          "anim": "confused"
@@ -1471,7 +1472,7 @@
          "anim": "confused"
         },
         {
-         "text": "Yes, I do.",
+         "text": "I like blue.",
          "correct": false,
          "result": "老师说：我是在说颜色变化呢。",
          "anim": "confused"
