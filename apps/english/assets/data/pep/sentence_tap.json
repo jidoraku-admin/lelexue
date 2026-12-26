@@ -29,6 +29,18 @@
      "en": "We can share.",
      "zh": "我们可以分享。",
      "lesson": 3
+    },
+    {
+     "id": "u1-s5",
+     "en": "Hello! I'm Mike Black.",
+     "zh": "你好！我是迈克·布莱克。",
+     "lesson": 1
+    },
+    {
+     "id": "u1-s6",
+     "en": "Hi! My name is Wu Binbin.",
+     "zh": "嗨！我叫吴斌斌。",
+     "lesson": 1
     }
    ]
   },

@@ -20,11 +20,15 @@ class DialoguePlayPage extends StatefulWidget {
     required this.assetPath,
     this.seed = 0,
     this.onResult,
+    this.onFinished,
     this.lesson,
   });
 
   /// 作为课内练步骤打开时，结算页出现后回传（首次答对数，总数）。
   final void Function(int firstTryCorrect, int total)? onResult;
+
+  /// 练一练（EN-T-494）里嵌套玩：结束时把成绩交给外层，不再显示本局结算页。
+  final void Function(GameOutcome outcome)? onFinished;
 
   /// 课号（从 1 起）：只出本课和已学过各课的内容；空则取整个单元。
   final int? lesson;
@@ -104,7 +108,7 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
           ? null
           : r.justSimplified
           ? '换个简单点的：只留两个回应。'
-          : '换个回应再试试，不扣分。';
+          : '换个回应再试试（这一步不算一次选对）。';
     });
     if (ok) _speech.speak(c.text);
   }
@@ -145,6 +149,7 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
         if (_finished) {
           return EnglishSettlement(
             onResult: widget.onResult,
+            onEmbeddedFinish: widget.onFinished,
             key: const ValueKey('dialogue-play-result'),
             firstTryCorrect: r.firstTryCorrect,
             total: r.total,
@@ -164,7 +169,7 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
           subject: 'english',
           title: '对话摆演',
           phase: 1,
-          step: r.done,
+          step: (r.done + 1).clamp(1, r.total),
           total: r.total,
           onClose: close,
           report: englishReportButton(gameId: 'dialogue_play'),
@@ -183,6 +188,22 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
                 textAlign: TextAlign.center,
                 style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 22),
               ),
+              if (dialogueHintSwatch(step.hintColor) != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Center(
+                    child: Container(
+                      key: const ValueKey('dialogue-play-swatch'),
+                      width: 56,
+                      height: 56,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: dialogueHintSwatch(step.hintColor),
+                        border: Border.all(color: Colors.black54, width: 2),
+                      ),
+                    ),
+                  ),
+                ),
               TextButton.icon(
                 key: const ValueKey('dialogue-play-listen'),
                 onPressed: () => _speech.speak(step.audioId),
@@ -237,3 +258,18 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
     );
   }
 }
+
+/// 颜色图提示用的色块（EN-T-500）；名字不认识返回 null，不画。
+Color? dialogueHintSwatch(String name) => switch (name) {
+  'red' => const Color(0xFFE53935),
+  'blue' => const Color(0xFF1E88E5),
+  'green' => const Color(0xFF43A047),
+  'yellow' => const Color(0xFFFDD835),
+  'orange' => const Color(0xFFFB8C00),
+  'pink' => const Color(0xFFF48FB1),
+  'purple' => const Color(0xFF8E24AA),
+  'brown' => const Color(0xFF795548),
+  'black' => const Color(0xFF212121),
+  'white' => const Color(0xFFFFFFFF),
+  _ => null,
+};

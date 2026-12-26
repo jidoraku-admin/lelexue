@@ -10,6 +10,7 @@ import '../domain/choose_question.dart';
 import '../domain/dialogue_question.dart';
 import '../domain/identity_service_config.dart';
 import '../domain/learn_content.dart';
+import '../domain/lesson_play.dart';
 import '../domain/listen_choose_question.dart';
 import '../domain/read_along_consent_store.dart';
 import 'word_icon.dart';
@@ -57,8 +58,11 @@ class _GameHubPageState extends State<GameHubPage> {
   /// 依赖单元题库的游戏：题库缺失或为空时不在列表出现（EN-T-236②）。
   Set<String>? _empty;
 
+  /// 真玩评分不合格、已下线的小游戏标题（lesson_play.json 的 hubOffline，EN-T-513）。
+  Set<String> _offline = const {};
+
   /// 按单元存数据的游戏：本单元没有数据时灰掉并写「敬请期待」（EN-T-392①）。
-  Set<String> _comingSoon = {};
+  Set<String> _comingSoon = {..._unitDataGames.keys};
 
   String get assetPath => widget.assetPath;
 
@@ -174,10 +178,17 @@ class _GameHubPageState extends State<GameHubPage> {
       } catch (_) {}
       if (!has) soon.add(e.key);
     }
+    var offline = const <String>{};
+    try {
+      offline = parseHubOffline(
+        await englishBundle.loadString('assets/data/lesson_play.json'),
+      );
+    } catch (_) {}
     if (!mounted) return;
     setState(() {
       _empty = empty;
       _comingSoon = soon;
+      _offline = offline;
     });
   }
 
@@ -252,7 +263,7 @@ class _GameHubPageState extends State<GameHubPage> {
       ),
       _Game(
         title: '考场切磋',
-        desc: '本单元考场：用拼词、拼句、摆放过三式，通过得一页古籍。',
+        desc: '本单元考场：用拼词、拼句、摆放过三式，通过后带走本局学到的内容。',
         icon: Icons.school,
         page: ExamHallPage(assetPath: assetPath),
       ),
@@ -337,17 +348,19 @@ class _GameHubPageState extends State<GameHubPage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          for (final g in games)
+          // EN-T-505：本单元没有数据的游戏不显示。
+          for (final g in games.where(
+            (g) =>
+                !_comingSoon.contains(g.title) && !_offline.contains(g.title),
+          ))
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: LxCard(
-                onTap: _comingSoon.contains(g.title)
-                    ? null
-                    : () =>
-                          Navigator.of(context)
-                              .push(MaterialPageRoute(builder: (_) => g.page)),
+                onTap: () =>
+                    Navigator.of(context)
+                        .push(MaterialPageRoute(builder: (_) => g.page)),
                 child: Opacity(
-                  opacity: _comingSoon.contains(g.title) ? 0.5 : 1,
+                  opacity: 1,
                   child: Row(
                     children: [
                       CircleAvatar(child: Icon(g.icon)),
@@ -365,10 +378,7 @@ class _GameHubPageState extends State<GameHubPage> {
                           ],
                         ),
                       ),
-                      if (_comingSoon.contains(g.title))
-                        const Text('敬请期待')
-                      else
-                        const Icon(Icons.chevron_right),
+                      const Icon(Icons.chevron_right),
                     ],
                   ),
                 ),

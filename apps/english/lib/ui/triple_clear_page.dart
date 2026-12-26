@@ -51,6 +51,9 @@ class _TripleClearPageState extends State<TripleClearPage> {
   Map<String, dynamic>? _data;
   int _seed = 0;
   String? _notice;
+
+  /// 「听不清？看文字」：点一下，所有读音牌直接写出单词（不算错，默认先听）。
+  bool _soundText = false;
   bool _finished = false;
 
   /// 每张读音牌听过几次（EN-T-485：听满两遍后牌面显示单词，静音也能玩）。
@@ -83,6 +86,7 @@ class _TripleClearPageState extends State<TripleClearPage> {
             keepOrder: widget.lesson != null,
           );
     _listens.clear();
+    _soundText = false;
     _notice = null;
     _finished = false;
   }
@@ -141,7 +145,8 @@ class _TripleClearPageState extends State<TripleClearPage> {
           final total = r.totalGroups;
           return EnglishSettlement(
             key: const ValueKey('triple-clear-result'),
-            firstTryCorrect: (total - r.misses).clamp(0, total),
+            // EN-T-505：全清了就至少 1 星（不再「全做完却 0 星，别灰心」）；走弯路多只是星少。
+            firstTryCorrect: tripleClearFirstTry(total: total, misses: r.misses),
             total: total,
             learned: [
               for (final w in r.learned)
@@ -174,7 +179,12 @@ class _TripleClearPageState extends State<TripleClearPage> {
                 '从下面取牌放进托盘：同一个词的单词、图片、读音三张凑齐就消除。',
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 12),
+              TextButton(
+                key: const ValueKey('triple-clear-show-text'),
+                onPressed: () => setState(() => _soundText = !_soundText),
+                child: Text(_soundText ? '收起读音牌文字' : '听不清？看文字'),
+              ),
+              const SizedBox(height: 4),
               Row(
                 children: [
                   for (var p = 0; p < r.piles.length; p++)
@@ -281,7 +291,7 @@ class _TripleClearPageState extends State<TripleClearPage> {
           ),
         ),
       ),
-      TripleKind.picture => wordPicture(c.label, size: 36),
+      TripleKind.picture => wordArtPicture(c.label, size: 40),
       TripleKind.sound => _soundFace(c, index),
     };
     return OutlinedButton(
@@ -309,7 +319,7 @@ class _TripleClearPageState extends State<TripleClearPage> {
   /// 右上角小喇叭只听不取牌；整张牌点一下是取牌（同时读一遍，算听过一遍）。
   Widget _soundFace(TripleCard c, int index) {
     final n = _listens[index] ?? 0;
-    final shown = n >= 2;
+    final shown = n >= 2 || _soundText;
     return SizedBox.expand(
       child: Stack(
       alignment: Alignment.center,
@@ -318,6 +328,19 @@ class _TripleClearPageState extends State<TripleClearPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(Icons.volume_up, size: 26),
+            // 听一遍后先露出首字母和字母数（c _ t），再听一遍才写出整词：
+            // 分不清是哪个词时有线索可循，不用靠乱点碰运气（EN-T-515）。
+            if (n == 1 && c.label.length > 1)
+              Text(
+                '${c.label[0]}${' _' * (c.label.length - 1)}',
+                key: ValueKey('triple-clear-sound-mask-$index'),
+                maxLines: 1,
+                style: TextStyle(
+                  fontFamily: LxTheme.fontFamily,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             Text(
               shown ? c.label : '听 $n/2',
               key: ValueKey('triple-clear-sound-label-$index'),

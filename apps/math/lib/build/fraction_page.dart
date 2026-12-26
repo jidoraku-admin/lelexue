@@ -239,6 +239,7 @@ class _FractionPracticePageState extends State<FractionPracticePage> {
     final item = _item;
     final hint = _engine.hintsAvailable ? item.hint : null;
     return SingleChildScrollView(
+      key: ValueKey('fraction-scroll-$_index'),
       padding: const EdgeInsets.all(24),
       child: Column(
         children: [

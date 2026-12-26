@@ -168,7 +168,7 @@ const List<SubjectModule> subjectRegistry = [
     displayName: '物理',
     stagedEntry: physics.buildSubjectEntry,
     volumeEntry: physics.buildSubjectEntry,
-    editionsAsset: 'packages/lelexue_physics/assets/data/editions.json',
+    editionsAsset: 'packages/lelexue_physics/assets/editions.json',
   ),
   SubjectModule(
     code: SubjectCode.chemistry,

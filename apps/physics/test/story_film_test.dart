@@ -41,6 +41,8 @@ void main() {
   PhysicsCatalog parseWith(Object? film) {
     final m = jsonDecode(jsonEncode(base)) as Map<String, dynamic>;
     final u = (m['units'] as List).first as Map<String, dynamic>;
+    // 目录里第一章已接定稿故事片，先去掉再按用例放入。
+    u.remove('storyFilm');
     if (film != null) u['storyFilm'] = film;
     return PhysicsCatalog.parse(jsonEncode(m));
   }

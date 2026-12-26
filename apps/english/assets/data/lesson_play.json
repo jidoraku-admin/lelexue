@@ -1,29 +1,21 @@
 {
-  "_note": "EN-T-386：每课「练」里的动手玩法，按课号列游戏编号；换课只改本文件。游戏编号见 lib/ui/lesson_play_games.dart。EN-T-469：stepGames 把课内练的认读/听选/补全对话/本课小测改用动手玩法（结算页回写步骤星级），单元缺该玩法数据时退回原题目页；原来的听词收盒、捞食材换成点词成句、词卡拖拼。 stepGamesByLesson：某课本课内容不够一局时单独指定步骤玩法（第 1 课点词成句只有 1 句带语音，听选改词卡拖拼）。",
+  "_note": "EN-T-386：每课「练」里的动手玩法，按课号列游戏编号；换课只改本文件。游戏编号见 lib/ui/lesson_play_games.dart。EN-T-469：stepGames 把课内练的认读/听选/补全对话/本课小测改用动手玩法（结算页回写步骤星级），单元缺该玩法数据时退回原题目页；原来的听词收盒、捞食材换成点词成句、词卡拖拼。 stepGamesByLesson：某课本课内容不够一局时单独指定步骤玩法（第 1 课点词成句只有 1 句带语音，听选改词卡拖拼）。 EN-T-513 减入口：lessons 里的游戏按优先级排序，课页每课只显示前 maxGames 个有数据的（练一练里已有的词卡拖拼、点词成句（第 2、3 课）、对话摆演、消除配对不再重复列）；hubOffline 是游戏大厅不再显示的小游戏（真玩评分不合格：青蛙吃虫、看图选词、翻卡配对、对话分支、跟读）。",
   "lessons": {
     "1": [
-      "word_drag",
-      "match_clear",
-      "fragment_word",
-      "crossword",
-      "triple_clear",
-      "dialogue_play"
-    ],
-    "2": [
       "sentence_tap",
-      "listen_place",
-      "shop_stall",
-      "word_drag",
-      "fragment_word",
-      "crossword"
-    ],
-    "3": [
-      "dialogue_play",
-      "ruin_puzzle",
-      "exam_hall",
-      "spell_spot",
       "crossword",
       "fragment_word"
+    ],
+    "2": [
+      "shop_stall",
+      "listen_place",
+      "crossword",
+      "fragment_word"
+    ],
+    "3": [
+      "ruin_puzzle",
+      "spell_spot",
+      "exam_hall"
     ]
   },
   "stepGames": {
@@ -35,6 +27,27 @@
   "stepGamesByLesson": {
     "1": {
       "listen": "word_drag"
+    }
+  },
+  "maxGames": 2,
+  "hubOffline": [
+    "青蛙吃虫",
+    "看图选词",
+    "翻卡配对",
+    "对话分支",
+    "跟读"
+  ],
+  "playByUnit": {
+    "unit3": {
+      "1": [
+        "listen_do"
+      ]
+    },
+    "unit6": {
+      "2": [
+        "count_parts",
+        "odd_even"
+      ]
     }
   }
 }

@@ -260,7 +260,7 @@
      "text": "Do you like plants?"
     },
     {
-     "text": "What colour is it?"
+     "text": "Do you like the farm?"
     }
    ],
    "answer": {
@@ -611,7 +611,7 @@
      "text": "Yes, I am."
     },
     {
-     "text": "It's blue."
+     "text": "It's a cat."
     }
    ],
    "answer": {
@@ -629,7 +629,7 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 1
   },
   {
    "id": "english.g3.pep.u04.ch017",
@@ -640,7 +640,7 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "text": "说「很多个苹果」，水果词要写成："
+    "text": "Do you like ___?（苹果，多个）空格填："
    },
    "options": [
     {
@@ -658,7 +658,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "多个时词尾加 s：apples。"
+    "text": "教材写作 apples（p41）。"
    },
    "source": {
     "origin": "original",
@@ -668,7 +668,7 @@
    "version": 1,
    "status": "draft",
    "validation": "passed",
-   "lesson": 3
+   "lesson": 1
   },
   {
    "id": "english.g3.pep.u04.ch018",
@@ -892,7 +892,7 @@
     "index": 1
    },
    "explanation": {
-    "text": "Plants can give us many things 里，them 是它们；us 是我们。"
+    "text": "us 是“我们”，them 是“它们”（如 We can water them.）。"
    },
    "source": {
     "origin": "original",

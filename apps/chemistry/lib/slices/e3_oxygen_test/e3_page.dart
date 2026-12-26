@@ -52,6 +52,7 @@ class _E3PageState extends State<E3Page> {
           );
         }
         return QuizPage(
+          experiment: true,
           title: 'E3 氧气的检验',
           questions: qs,
           scoring: widget.scoring,

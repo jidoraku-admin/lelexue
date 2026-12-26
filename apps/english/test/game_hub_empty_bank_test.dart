@@ -18,27 +18,34 @@ void main() {
     for (final t in ['机关门', '商店交易', '对话分支', '寻宝配对', '遗迹修复']) {
       expect(find.text(t), findsNothing, reason: t);
     }
-    expect(find.text('翻卡配对'), findsOneWidget);
+    expect(find.text('词卡拖拼'), findsOneWidget);
+    // EN-T-513：真玩评分不合格的小游戏已下线。
+    for (final t in ['翻卡配对', '青蛙吃虫', '看图选词', '对话分支', '跟读']) {
+      expect(find.text(t), findsNothing, reason: t);
+    }
     // EN-T-286：大厅卡片改用共通 LxCard，不再使用 ListTile。
     expect(find.byType(LxCard), findsWidgets);
     expect(find.byType(ListTile), findsNothing);
   });
 
-  // EN-T-392①：本单元没有数据的听音摆放等在大厅灰掉并写「敬请期待」。
-  testWidgets('Unit 1 摆摊找零没数据：灰掉并写敬请期待（听音摆放已补 Unit 1 数据，不再灰）', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: GameHubPage(assetPath: 'assets/data/pep/unit1.json'),
-      ),
-    );
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 300)),
-    );
-    await tester.pumpAndSettle();
-    expect(find.text('摆摊找零', skipOffstage: false), findsOneWidget);
-    expect(find.text('敬请期待', skipOffstage: false), findsWidgets);
-    // EN-T-392①：听音摆放 Unit 1 有数据，大厅里是可点的。
-    expect(find.text('听音摆放', skipOffstage: false), findsOneWidget);
-    expect(find.text('敬请期待', skipOffstage: false), findsNWidgets(1));
-  });
+  // EN-T-505：本单元没有数据的游戏不显示（原来灰掉写「敬请期待」，像内部备注）。
+  for (final n in [1, 2, 3, 4, 5, 6]) {
+    testWidgets('Unit $n 大厅没有「敬请期待」', (tester) async {
+      tester.view.physicalSize = const Size(800, 6000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: GameHubPage(assetPath: 'assets/data/pep/unit$n.json'),
+        ),
+      );
+      for (var i = 0; i < 4; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 250)),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('敬请期待', skipOffstage: false), findsNothing);
+      }
+    });
+  }
 }

@@ -177,7 +177,7 @@
           "text": "蛋糕"
         },
         {
-          "text": "年；岁"
+          "text": "年"
         },
         {
           "text": "点钟"
@@ -1173,7 +1173,7 @@
       "version": 1,
       "status": "draft",
       "validation": "passed",
-      "lesson": 3
+      "lesson": 2
     },
     {
       "id": "english.g3.pep.u06.ch036",
@@ -1212,7 +1212,7 @@
       "version": 1,
       "status": "draft",
       "validation": "passed",
-      "lesson": 3
+      "lesson": 2
     },
     {
       "id": "english.g3.pep.u06.ch037",
@@ -1251,7 +1251,7 @@
       "version": 1,
       "status": "draft",
       "validation": "passed",
-      "lesson": 3
+      "lesson": 2
     },
     {
       "id": "english.g3.pep.u06.ch038",
@@ -1290,7 +1290,7 @@
       "version": 1,
       "status": "draft",
       "validation": "passed",
-      "lesson": 3
+      "lesson": 2
     },
     {
       "id": "english.g3.pep.u06.ch039",
@@ -1329,7 +1329,7 @@
       "version": 1,
       "status": "draft",
       "validation": "passed",
-      "lesson": 3
+      "lesson": 2
     },
     {
       "id": "english.g3.pep.u06.ch040",
@@ -1368,7 +1368,7 @@
       "version": 1,
       "status": "draft",
       "validation": "passed",
-      "lesson": 3
+      "lesson": 2
     },
     {
       "id": "english.g3.pep.u06.ch041",
@@ -1407,7 +1407,7 @@
       "version": 1,
       "status": "draft",
       "validation": "passed",
-      "lesson": 3
+      "lesson": 2
     },
     {
       "id": "english.g3.pep.u06.ch042",
@@ -1446,7 +1446,7 @@
       "version": 1,
       "status": "draft",
       "validation": "passed",
-      "lesson": 3
+      "lesson": 2
     }
   ]
 }

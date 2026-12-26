@@ -56,8 +56,8 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
       _round = null;
       return;
     }
-    // 每次再来一组，从词表里轮转着取下一批 3 个词。
-    final off = (_turn * 3) % words.length;
+    // 每次再来一组，从词表里轮转着取下一批 6 个词（本课词在前，不够用已学课的补）。
+    final off = (_turn * 6) % words.length;
     final rotated = [...words.skip(off), ...words.take(off)];
     _turn++;
     _round = FragmentWordRound(words: rotated);
@@ -89,7 +89,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
         case FragmentMove.wrong:
           _wrongInRow++;
           _wordWrong = true;
-          _message = '换一片试试，不扣分。';
+          _message = '换一片试试。';
         case FragmentMove.accepted:
           _wrongInRow = 0;
           _message = null;
@@ -104,6 +104,15 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
           _finished = true;
       }
     });
+  }
+
+  /// 已拼出的字母 + 剩下字母数的空格（一个字母一个空，blue 是 4 格，不再固定 3 格）。
+  static String _blanks(FragmentWordRound r) {
+    final total = r.current.word.trim().length;
+    final left = total - r.built.length;
+    if (left <= 0) return r.built;
+    final blanks = List.filled(left, '＿').join(' ');
+    return r.built.isEmpty ? blanks : '${r.built} $blanks';
   }
 
   @override
@@ -176,7 +185,7 @@ class _FragmentWordPageState extends State<FragmentWordPage> {
               const SizedBox(height: 16),
               Center(
                 child: Text(
-                  r.built.isEmpty ? '＿ ＿ ＿' : r.built,
+                  _blanks(r),
                   key: const ValueKey('fragment-word-built'),
                   style: enTileStyle(fontSize: 32, letterSpacing: 2),
                 ),

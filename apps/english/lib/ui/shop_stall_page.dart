@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart' show BuildResult;
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/caption_store.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
 import '../domain/shop_stall_adapter.dart';
@@ -45,6 +46,7 @@ class _ShopStallPageState extends State<ShopStallPage> {
   String? _message;
   bool _finished = false;
   int _firstTry = 0;
+  int _listens = 1;
 
   @override
   void initState() {
@@ -70,6 +72,7 @@ class _ShopStallPageState extends State<ShopStallPage> {
     _message = null;
     _finished = false;
     _firstTry = 0;
+    _listens = 1;
     if (_round != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && _round != null) _speech.speak(_round!.current.audioId);
@@ -83,8 +86,10 @@ class _ShopStallPageState extends State<ShopStallPage> {
     final ok = r.noteResult(result.completed);
     if (ok && clean) _firstTry++;
     setState(() {
+      // 摆错一次，字幕就放开（算多听了一遍）：看文字不算错。
+      if (!ok) _listens++;
       _message = ok
-          ? '顾客满意了！${r.current.sentence}'
+          ? '顾客满意了！${r.current.sentence}${r.current.total > 0 ? ' 收钱：${r.current.total} 元' : ''}'
           : r.justSimplified
           ? '换个简单点的：用不上的货已经收走了。'
           : '数量或货物不对，再听一遍顾客的话，重新摆一摆。';
@@ -100,6 +105,7 @@ class _ShopStallPageState extends State<ShopStallPage> {
       } else {
         r.next();
         _message = null;
+        _listens = 1;
       }
     });
     if (!_finished) _speech.speak(r.current.audioId);
@@ -159,12 +165,23 @@ class _ShopStallPageState extends State<ShopStallPage> {
               ),
               TextButton.icon(
                 key: const ValueKey('shop-stall-listen'),
-                onPressed: () => _speech.speak(order.audioId),
+                onPressed: () {
+                  _speech.speak(order.audioId);
+                  setState(() => _listens++);
+                },
                 icon: const Icon(Icons.volume_up),
                 label: const Text('再听一遍'),
               ),
+              // EN-T-467：共通字幕组件，听满两遍（含开局自动读的一遍）后可看字。
+              AudioCaption(
+                key: const ValueKey('shop-stall-caption'),
+                text: order.sentence,
+                playedCount: _listens,
+                settings: englishCaptions,
+                resetKey: r.index,
+              ),
               Text(
-                '货架：${order.shelf.map((g) => '${g.label}（${g.zh}）').join('，')}',
+                '货架：${order.shelf.map((g) => '${g.label}（${g.zh}）${g.price > 0 ? ' ${g.price}元' : ''}').join('，')}',
                 textAlign: TextAlign.center,
               ),
               EnDragScope(

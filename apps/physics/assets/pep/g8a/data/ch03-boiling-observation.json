@@ -27,6 +27,7 @@
     "minuteLine": "第 {minute} 分钟：{temp} ℃",
     "plateauNote": "温度不变（沸点平台，虚线标注）",
     "forward": "前进 1 分钟",
+    "skip": "快进到最后一分钟",
     "compare": "对照预测",
     "quizIntro": "再来几道小题：",
     "boilPointPrompt": "从曲线读出，水的沸点是？",

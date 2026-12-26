@@ -97,18 +97,18 @@ class _DragBuildViewState extends State<DragBuildView> {
               onPressed: done || !_e.canUndo
                   ? null
                   : () => setState(() {
-                        _e.undo();
-                        _last = null;
-                      }),
+                      _e.undo();
+                      _last = null;
+                    }),
               child: Text(widget.undoLabel),
             ),
             TextButton(
               onPressed: done
                   ? null
                   : () => setState(() {
-                        _e.clear();
-                        _last = null;
-                      }),
+                      _e.clear();
+                      _last = null;
+                    }),
               child: Text(widget.clearLabel),
             ),
             const SizedBox(width: 12),
@@ -133,15 +133,20 @@ class _DragBuildViewState extends State<DragBuildView> {
       return Column(
         children: [
           for (final r in keys)
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                for (final s in (rows[r]!..sort((a, b) => a.col!.compareTo(b.col!))))
-                  Padding(
-                    padding: const EdgeInsets.all(3),
-                    child: _slot(s, 64, 56),
-                  ),
-              ],
+            // 窄屏时整行等比缩小，空位不被截（S-76-i）。
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final s
+                      in (rows[r]!..sort((a, b) => a.col!.compareTo(b.col!))))
+                    Padding(
+                      padding: const EdgeInsets.all(3),
+                      child: _slot(s, 64, 56),
+                    ),
+                ],
+              ),
             ),
         ],
       );
@@ -188,36 +193,45 @@ class _DragBuildViewState extends State<DragBuildView> {
       onWillAcceptWithDetails: (d) =>
           slot.acceptsKind.contains(_part(d.data).kind) && !locked,
       onAcceptWithDetails: (d) => _place(slot.id, d.data),
-      builder: (context, candidate, _) => GestureDetector(
+      builder: (context, candidate, _) => Semantics(
+        container: true,
+        button: true,
         onTap: () => _tapSlot(slot),
-        child: Container(
-          width: w,
-          height: h,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              width: candidate.isNotEmpty ? 2 : 1,
-              color: candidate.isNotEmpty
-                  ? const Color(0xFF2962FF)
-                  : const Color(0xFFBDBDBD),
+        label: partId == null
+            ? '空位${slot.label == null ? '' : '：${slot.label}'}'
+            : '已放：${_labelOf(partId)}',
+        excludeSemantics: true,
+        child: GestureDetector(
+          onTap: () => _tapSlot(slot),
+          child: Container(
+            width: w,
+            height: h,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                width: candidate.isNotEmpty ? 2 : 1,
+                color: candidate.isNotEmpty
+                    ? const Color(0xFF2962FF)
+                    : const Color(0xFFBDBDBD),
+              ),
             ),
+            child: partId == null
+                ? (slot.label == null
+                      ? null
+                      : Text(
+                          slot.label!,
+                          style: const TextStyle(color: Color(0xFF9E9E9E)),
+                        ))
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (locked) const Icon(Icons.lock, size: 14),
+                      Flexible(child: Text(_labelOf(partId))),
+                    ],
+                  ),
           ),
-          child: partId == null
-              ? (slot.label == null
-                    ? null
-                    : Text(
-                        slot.label!,
-                        style: const TextStyle(color: Color(0xFF9E9E9E)),
-                      ))
-              : Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (locked) const Icon(Icons.lock, size: 14),
-                    Flexible(child: Text(_labelOf(partId))),
-                  ],
-                ),
         ),
       ),
     );
@@ -244,9 +258,17 @@ class _DragBuildViewState extends State<DragBuildView> {
       data: id,
       feedback: Opacity(opacity: 0.8, child: chip),
       childWhenDragging: Opacity(opacity: 0.3, child: chip),
-      child: GestureDetector(
+      child: Semantics(
+        container: true,
+        button: true,
+        selected: selected,
+        label: _labelOf(id),
         onTap: () => setState(() => _e.selectPart(id)),
-        child: chip,
+        excludeSemantics: true,
+        child: GestureDetector(
+          onTap: () => setState(() => _e.selectPart(id)),
+          child: chip,
+        ),
       ),
     );
   }

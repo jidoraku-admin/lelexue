@@ -234,7 +234,7 @@ class _P4FramePageState extends State<P4FramePage> {
           explanation: '判断运动还是静止要先选参照物：位置相对参照物不变就是静止，变化就是运动，参照物不同结论可以不同。',
         ),
         SettlementLearnedItem(
-          title: '这一局练了什么',
+          title: '这一局的要点',
           explanation: settlementText(
             kind: MasteryKind.recognition,
             results: _results,

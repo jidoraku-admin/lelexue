@@ -18,7 +18,14 @@ void main() {
     expect(scenes.length, greaterThanOrEqualTo(3));
     final steps = scenes.fold<int>(0, (n, s) => n + s.steps.length);
     expect(steps, greaterThanOrEqualTo(6));
-    const allowed = {'Hello!', 'Hi!', 'Bye!', "What's your name?"};
+    const allowed = {
+      'Hello!',
+      'Hi!',
+      'Bye!',
+      "What's your name?",
+      "Hi, I'm Sarah.",
+      'Bye, Mike!',
+    };
     for (final s in scenes) {
       for (final st in s.steps) {
         expect(

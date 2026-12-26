@@ -63,6 +63,7 @@ class _E2PageState extends State<E2Page> {
           );
         }
         return QuizPage(
+          experiment: true,
           title: 'E2 过氧化氢制氧',
           questions: data.questions,
           scoring: widget.scoring,

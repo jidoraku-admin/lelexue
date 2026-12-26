@@ -28,12 +28,12 @@ void main() {
     expect(parseLessonStepGames('bad'), isEmpty);
   });
 
-  test('各课动手玩法不再含听词收盒、捞食材，且每课至少 5 个', () {
+  test('各课动手玩法不再含听词收盒、捞食材，且每课备选至少 3 个（课页只显示前 2 个，EN-T-513）', () {
     final m = parseLessonPlay(src);
     for (final e in m.entries) {
       expect(e.value, isNot(contains('sort_box')), reason: '第${e.key}课');
       expect(e.value, isNot(contains('fish_food')), reason: '第${e.key}课');
-      expect(e.value.length, greaterThanOrEqualTo(5));
+      expect(e.value.length, greaterThanOrEqualTo(3));
     }
   });
 
@@ -92,7 +92,7 @@ void main() {
     await tester.ensureVisible(more);
     await tester.tap(more);
     await tester.pumpAndSettle();
-    final step = find.byKey(const ValueKey<String>('step-1-word'));
+    final step = find.byKey(const ValueKey<String>('practice-1'));
     await tester.ensureVisible(step);
     await tester.pump();
     await tester.tap(step);

@@ -325,6 +325,327 @@
           "reason": "液化石油气的主要成分之一是丙烷 C₃H₈。"
         }
       ]
+    },
+    {
+      "id": "tm-u03-ion",
+      "knowledgePointId": "chemistry.g9.v1.u03.k006",
+      "level": 2,
+      "title": "三合一消除：离子名、离子符号、图",
+      "explain": "原子失去电子成阳离子（带正电），得到电子成阴离子（带负电）；离子符号右上角写电荷数和正负号。",
+      "groups": [
+        {
+          "id": "na-ion",
+          "name": "钠离子",
+          "symbol": "Na⁺",
+          "picture": "⚛️",
+          "reason": "钠原子最外层 1 个电子，失去后成为钠离子 Na⁺，带 1 个单位正电荷。"
+        },
+        {
+          "id": "cl-ion",
+          "name": "氯离子",
+          "symbol": "Cl⁻",
+          "picture": "⚛️",
+          "reason": "氯原子最外层 7 个电子，得到 1 个电子成为氯离子 Cl⁻，带 1 个单位负电荷。"
+        },
+        {
+          "id": "mg-ion",
+          "name": "镁离子",
+          "symbol": "Mg²⁺",
+          "picture": "⚛️",
+          "reason": "镁原子最外层 2 个电子，失去后成为镁离子 Mg²⁺，带 2 个单位正电荷。"
+        },
+        {
+          "id": "o-ion",
+          "name": "氧离子",
+          "symbol": "O²⁻",
+          "picture": "⚛️",
+          "reason": "氧原子最外层 6 个电子，得到 2 个电子成为氧离子 O²⁻，带 2 个单位负电荷。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u02-k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 1,
+      "title": "三合一消除：制氧的药品名、化学式、图",
+      "explain": "实验室制氧气的药品：过氧化氢加二氧化锰、氯酸钾加二氧化锰、高锰酸钾；二氧化锰在前两个反应中是催化剂。",
+      "groups": [
+        {
+          "id": "h2o2",
+          "name": "过氧化氢",
+          "symbol": "H₂O₂",
+          "picture": "🧪",
+          "reason": "过氧化氢 H₂O₂ 的水溶液常称双氧水，加二氧化锰可在常温下分解制氧。"
+        },
+        {
+          "id": "mno2",
+          "name": "二氧化锰",
+          "symbol": "MnO₂",
+          "picture": "⚫",
+          "reason": "二氧化锰 MnO₂ 是黑色粉末，在制氧反应中作催化剂，自身质量和化学性质不变。"
+        },
+        {
+          "id": "kclo3",
+          "name": "氯酸钾",
+          "symbol": "KClO₃",
+          "picture": "⚪",
+          "reason": "氯酸钾 KClO₃ 是白色固体，与二氧化锰混合加热制氧。"
+        },
+        {
+          "id": "kmno4",
+          "name": "高锰酸钾",
+          "symbol": "KMnO₄",
+          "picture": "🟣",
+          "reason": "高锰酸钾 KMnO₄ 是紫黑色固体，加热分解制氧，试管口要放一团棉花。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u02-k007",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
+      "level": 1,
+      "title": "三合一消除：物质在氧气中燃烧的产物",
+      "explain": "镁、红磷、铁丝、木炭在氧气中燃烧，分别生成氧化镁、五氧化二磷、四氧化三铁和二氧化碳，都属于氧化反应。",
+      "groups": [
+        {
+          "id": "mgo",
+          "name": "氧化镁",
+          "symbol": "MgO",
+          "picture": "⚪",
+          "reason": "镁条在氧气中燃烧，发出耀眼白光，生成白色固体氧化镁 MgO。"
+        },
+        {
+          "id": "p2o5",
+          "name": "五氧化二磷",
+          "symbol": "P₂O₅",
+          "picture": "☁️",
+          "reason": "红磷燃烧产生大量白烟，白烟是五氧化二磷 P₂O₅ 的固体小颗粒。"
+        },
+        {
+          "id": "fe3o4",
+          "name": "四氧化三铁",
+          "symbol": "Fe₃O₄",
+          "picture": "⚫",
+          "reason": "铁丝在氧气中剧烈燃烧、火星四射，生成黑色固体四氧化三铁 Fe₃O₄。"
+        },
+        {
+          "id": "co2",
+          "name": "二氧化碳",
+          "symbol": "CO₂",
+          "picture": "🫧",
+          "reason": "木炭在氧气中燃烧发白光，生成能使澄清石灰水变浑浊的二氧化碳 CO₂。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u04-k005",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "title": "三合一消除：电解水的反应物与生成物",
+      "explain": "水通电分解生成氢气和氧气，说明水由氢元素和氧元素组成。",
+      "groups": [
+        {
+          "id": "h2o",
+          "name": "水",
+          "symbol": "H₂O",
+          "picture": "💧",
+          "reason": "电解的是水 H₂O，它通电后分解成氢气和氧气。"
+        },
+        {
+          "id": "h2",
+          "name": "氢气",
+          "symbol": "H₂",
+          "picture": "🎈",
+          "reason": "电解水时负极产生氢气 H₂，体积是氧气的 2 倍，能燃烧。"
+        },
+        {
+          "id": "o2",
+          "name": "氧气",
+          "symbol": "O₂",
+          "picture": "🫁",
+          "reason": "电解水时正极产生氧气 O₂，能使带火星的木条复燃。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u06-k008",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 1,
+      "title": "三合一消除：实验室制二氧化碳的物质",
+      "explain": "实验室用大理石（碳酸钙）与稀盐酸反应制二氧化碳，同时生成氯化钙和水。",
+      "groups": [
+        {
+          "id": "caco3",
+          "name": "碳酸钙",
+          "symbol": "CaCO₃",
+          "picture": "🪨",
+          "reason": "大理石的主要成分是碳酸钙 CaCO₃，是制二氧化碳的固体药品。"
+        },
+        {
+          "id": "hcl",
+          "name": "盐酸",
+          "symbol": "HCl",
+          "picture": "🧪",
+          "reason": "稀盐酸中的氯化氢 HCl 与碳酸钙反应，反应速率适中。"
+        },
+        {
+          "id": "cacl2",
+          "name": "氯化钙",
+          "symbol": "CaCl₂",
+          "picture": "🧂",
+          "reason": "碳酸钙与盐酸反应除生成二氧化碳和水外，还生成易溶的氯化钙 CaCl₂。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u07-k007",
+      "knowledgePointId": "chemistry.g9.v1.u07.k007",
+      "level": 1,
+      "title": "三合一消除：化石燃料燃烧带来的气体",
+      "explain": "化石燃料燃烧会排出二氧化硫、二氧化氮等气体，溶于雨水形成酸雨；燃烧还产生二氧化碳，增强温室效应。",
+      "groups": [
+        {
+          "id": "so2",
+          "name": "二氧化硫",
+          "symbol": "SO₂",
+          "picture": "☁️",
+          "reason": "含硫煤燃烧生成二氧化硫 SO₂，是形成酸雨的主要气体之一。"
+        },
+        {
+          "id": "no2",
+          "name": "二氧化氮",
+          "symbol": "NO₂",
+          "picture": "🚗",
+          "reason": "汽车尾气等高温燃烧会产生氮氧化物如 NO₂，也会造成酸雨。"
+        },
+        {
+          "id": "co2",
+          "name": "二氧化碳",
+          "symbol": "CO₂",
+          "picture": "🌡️",
+          "reason": "化石燃料燃烧产生二氧化碳 CO₂，排放过多会加剧温室效应。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u06-k005",
+      "knowledgePointId": "chemistry.g9.v1.u06.k005",
+      "level": 1,
+      "title": "三合一消除：二氧化碳的检验与水反应",
+      "explain": "二氧化碳通入澄清石灰水，生成碳酸钙使石灰水变浑浊，这是检验二氧化碳的方法；二氧化碳溶于水生成碳酸，使紫色石蕊变红。",
+      "groups": [
+        {
+          "id": "caoh2",
+          "name": "氢氧化钙",
+          "symbol": "Ca(OH)₂",
+          "picture": "🧪",
+          "reason": "澄清石灰水的溶质是氢氧化钙 Ca(OH)₂，通入二氧化碳会变浑浊，用来检验二氧化碳。"
+        },
+        {
+          "id": "caco3",
+          "name": "碳酸钙",
+          "symbol": "CaCO₃",
+          "picture": "🪨",
+          "reason": "二氧化碳与石灰水反应生成难溶的碳酸钙 CaCO₃，所以石灰水变浑浊。"
+        },
+        {
+          "id": "h2co3",
+          "name": "碳酸",
+          "symbol": "H₂CO₃",
+          "picture": "🥤",
+          "reason": "二氧化碳与水反应生成碳酸 H₂CO₃，能使紫色石蕊溶液变红。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u05-k001",
+      "knowledgePointId": "chemistry.g9.v1.u05.k001",
+      "level": 1,
+      "title": "三合一消除：质量守恒中的镁燃烧",
+      "explain": "镁与氧气反应生成氧化镁，参加反应的镁和氧气的质量总和，等于生成的氧化镁的质量，这就是质量守恒定律。",
+      "groups": [
+        {
+          "id": "mg",
+          "name": "镁",
+          "symbol": "Mg",
+          "picture": "✨",
+          "reason": "镁条是反应物之一，燃烧时发出耀眼白光；参加反应的镁的质量加上氧气的质量，等于生成物氧化镁的质量。"
+        },
+        {
+          "id": "o2",
+          "name": "氧气",
+          "symbol": "O₂",
+          "picture": "💨",
+          "reason": "氧气是另一个反应物，它的质量也要算进参加反应的物质总质量里，所以镁条燃烧后固体会变重。"
+        },
+        {
+          "id": "mgo",
+          "name": "氧化镁",
+          "symbol": "MgO",
+          "picture": "⚪",
+          "reason": "生成物氧化镁 MgO 的质量等于参加反应的镁与氧气的质量总和。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u05-k004",
+      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "level": 1,
+      "title": "三合一消除：化学方程式里的氢气燃烧",
+      "explain": "化学方程式 2H₂ + O₂ 点燃 2H₂O 表示：氢气和氧气在点燃条件下反应生成水，还能读出各物质之间的粒子个数比和质量比。",
+      "groups": [
+        {
+          "id": "h2",
+          "name": "氢气",
+          "symbol": "H₂",
+          "picture": "🎈",
+          "reason": "氢气是反应物，写在方程式左边，系数 2 表示 2 个氢分子参加反应。"
+        },
+        {
+          "id": "o2",
+          "name": "氧气",
+          "symbol": "O₂",
+          "picture": "💨",
+          "reason": "氧气也是反应物，写在左边，系数 1 省略不写，表示 1 个氧分子参加反应。"
+        },
+        {
+          "id": "h2o",
+          "name": "水",
+          "symbol": "H₂O",
+          "picture": "💧",
+          "reason": "水是生成物，写在箭头或等号右边，系数 2 表示生成 2 个水分子。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u07-k004",
+      "knowledgePointId": "chemistry.g9.v1.u07.k004",
+      "level": 1,
+      "title": "三合一消除：碳燃烧得到什么",
+      "explain": "含碳燃料燃烧时，氧气充足生成二氧化碳，氧气不足就不充分燃烧，会生成有毒的一氧化碳，还浪费燃料。",
+      "groups": [
+        {
+          "id": "c",
+          "name": "碳",
+          "symbol": "C",
+          "picture": "⚫",
+          "reason": "碳是常见燃料中的可燃元素，燃烧要同时有氧气和足够高的温度。"
+        },
+        {
+          "id": "co2",
+          "name": "二氧化碳",
+          "symbol": "CO₂",
+          "picture": "☁️",
+          "reason": "氧气充足、充分燃烧时，碳完全变成二氧化碳。"
+        },
+        {
+          "id": "co",
+          "name": "一氧化碳",
+          "symbol": "CO",
+          "picture": "☠️",
+          "reason": "氧气不足、不充分燃烧时会生成有毒的一氧化碳，所以烧煤取暖要通风。"
+        }
+      ]
     }
   ]
 }
