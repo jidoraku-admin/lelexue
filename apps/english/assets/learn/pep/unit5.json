@@ -40,7 +40,7 @@
         {"type": "pattern", "text": "Project 颜色书：先把东西和颜色配对，再加上颜色标签（比如 green）；然后选自己喜欢的颜色，做成一本书。两种颜色叠在一起，还能混出新颜色：Red and blue make purple.", "words": ["red", "blue"]},
         {"type": "pattern", "text": "做完介绍给大家：This is my book. I like yellow, red and blue.（我喜欢黄色、红色和蓝色。）", "words": []},
         {"type": "pattern", "text": "Listen and do 听口令做动作：Sit down.（坐下）Turn around.（转身）Touch the ground.（摸地面）Jump up and down.（上下跳）", "words": []},
-        {"type": "pattern", "text": "Self-check 自我检查：我会说自己看到和喜欢的颜色吗？我会说东西的颜色吗？我会说颜色的含义吗？我会读写 Qq–Uu 吗？对着四条，选一个小怪物表情评一评自己：还要帮忙 / 基本会了 / 我会了。"},
+        {"type": "pattern", "text": "Self-check 自我检查：我会说自己看到和喜欢的颜色吗？我会说东西的颜色吗？我会说颜色的含义吗？我会读写 Qq–Uu 吗？翻到课本这一页，对着四条，在书上选一个小怪物表情评一评自己：还要帮忙 / 基本会了 / 我会了。"},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "朋友指着一个橙色的东西问 What colour is it?，应该答？", "options": ["It's orange.", "I like pink.", "Yes, I do."], "answer": 0, "replayScreen": 1}}
       ],
       "keyPoints": ["先问 What colour is it?", "再答 It's ___.", "最后说喜欢 I like ___.", "duck 鸭，bear 熊，sea 海。", "Sit down. 坐下。Turn around. 转身。"]

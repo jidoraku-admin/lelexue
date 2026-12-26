@@ -331,7 +331,7 @@
    "script": {
     "what": "问喜欢用 Do you like ___?，回答 Yes, I do. / No, I don't.，再用 I like ___. 说喜欢的水果；在农场还可以说 I like the fresh air.（新鲜空气）。",
     "why": "Do 开头的问句要用 do 回答：喜欢是 Yes, I do.，不喜欢是 No, I don't.",
-    "demo": "点一种水果听 Do you like…?，再选 Yes 或 No，句子联动成完整回答。"
+    "demo": "先看水果问句 Do you like…?，再看 Yes 或 No 的回答，句子联动成完整回答。"
    },
    "demo": {
     "template": "compare",
@@ -389,7 +389,7 @@
    "script": {
     "what": "复习水果与喜欢的问答、怎么帮植物、植物需要什么。",
     "why": "把四个句型串起来：先问喜欢，再说怎么帮，最后说植物需要什么。",
-    "demo": "依次点水果、花园、阳光，句子联动。"
+    "demo": "点「下一步」，依次看水果、花园、阳光，句子联动。"
    },
    "demo": {
     "template": "step_through",
@@ -507,7 +507,7 @@
    "script": {
     "what": "问年龄：How old are you?，答年龄：I'm ___ years old.，并按顺序数 one 到 five；对方和你同岁，可答 Me too.（我也是）。",
     "why": "How old 问的是年龄，答案是数字加 years old；数字有固定顺序。",
-    "demo": "先点问句，再依次点亮 one 到 five，最后说 I'm five years old."
+    "demo": "点「下一步」：先看问句，再依次看 one 到 five，最后说 I'm five years old."
    },
    "demo": {
     "template": "step_through",
