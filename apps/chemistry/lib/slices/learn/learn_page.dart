@@ -145,10 +145,29 @@ class _LearnPageState extends State<LearnPage> {
             ),
             if (_video != null) _video!.buildView(),
             ExplainPlayer(lesson: lesson, backendFactory: _makeBackend),
+            ..._lessonDemoLink(),
           ],
         ),
       ),
     );
+  }
+
+  /// 「演示」换成本课已有的实验台小演示（C-IN-101）：本课有可操作演示屏就给入口。
+  List<Widget> _lessonDemoLink() {
+    final hasLab = _screens.any(
+      (x) => x.type == LearnScreenType.labdemo && x.labId == 'u1_safety',
+    );
+    if (!hasLab) return const [];
+    return [
+      const SizedBox(height: 8),
+      LxButton.secondary(
+        key: const Key('learn-explain-open-labdemo'),
+        label: '去实验台点一点',
+        onPressed: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => const U1SafetyPage())),
+      ),
+    ];
   }
 
   @override
