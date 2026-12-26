@@ -1440,10 +1440,87 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               style: const TextStyle(color: LxColors.text),
             ),
           ),
-        ...buttons,
+        ..._foldEntries(lesson.id, _dedupeEntries(buttons)),
       ],
       ...challengeButtons,
     ];
+  }
+}
+
+/// C-IN-120 ③：同一课里标题相同的入口只留第一个。
+List<Widget> _dedupeEntries(List<Widget> items) {
+  final seen = <String>{};
+  return [
+    for (final w in items)
+      if (_entryLabel(w) == null || seen.add(_entryLabel(w)!)) w,
+  ];
+}
+
+String? _entryLabel(Widget w) {
+  if (w is Padding) {
+    final c = w.child;
+    if (c is _EntryCard) return c.label;
+  }
+  return null;
+}
+
+/// 入口多于 [_foldAfter] 个时，前面的直接显示，其余折叠到「更多练习」，并写出推荐下一步。
+const _foldAfter = 6;
+
+List<Widget> _foldEntries(String lessonId, List<Widget> items) {
+  if (items.length <= _foldAfter + 1) return items;
+  String? next;
+  for (final w in items) {
+    final c = w is Padding ? w.child : null;
+    if (c is _EntryCard && c.onTap != null) {
+      next = c.label;
+      break;
+    }
+  }
+  return [
+    if (next != null)
+      Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Text(
+          '推荐下一步：$next',
+          key: Key('chem-lesson-$lessonId-recommend'),
+          style: const TextStyle(color: LxColors.text),
+        ),
+      ),
+    ...items.take(_foldAfter),
+    _MoreEntries(
+      key: Key('chem-lesson-$lessonId-more'),
+      children: items.sublist(_foldAfter),
+    ),
+  ];
+}
+
+class _MoreEntries extends StatefulWidget {
+  const _MoreEntries({super.key, required this.children});
+  final List<Widget> children;
+
+  @override
+  State<_MoreEntries> createState() => _MoreEntriesState();
+}
+
+class _MoreEntriesState extends State<_MoreEntries> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (_open) ...widget.children,
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: _open ? '收起' : '更多练习（${widget.children.length}）',
+            onTap: () => setState(() => _open = !_open),
+          ),
+        ),
+      ],
+    );
   }
 }
 
