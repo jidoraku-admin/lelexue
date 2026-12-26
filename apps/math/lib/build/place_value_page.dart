@@ -136,6 +136,8 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
   final Map<int, int> _placed = {};
   final Map<int, int> _groups = {};
   final List<int> _merged = [];
+  String? _note; // 换完一次的提示，不带「视视提示」
+  int? _flash; // 刚换进一块的数位，短暂高亮
 
   int get _count => widget.items.length < widget.groupSize
       ? widget.items.length
@@ -147,6 +149,8 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
     _groups.clear();
     _merged.clear();
     _feedback = null;
+    _note = null;
+    _flash = null;
   }
 
   void _addGroup(int place) {
@@ -155,6 +159,8 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
       _groups[place] = (_groups[place] ?? 0) + 1;
       _placed[place] = (_placed[place] ?? 0) + _item.blocksPerPlace[place];
       _feedback = null;
+      _note = null;
+      _flash = null;
     });
   }
 
@@ -165,7 +171,9 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
       _placed[place] = _placed[place]! - 10;
       _placed[place + 1] = (_placed[place + 1] ?? 0) + 1;
       _merged.add(place);
-      _feedback = null;
+      _note =
+          '十个${placeValueNames[place]}块，换成 1 个${placeValueNames[place + 1]}块！';
+      _flash = place + 1;
     });
   }
 
@@ -185,6 +193,7 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
       if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
     setState(() {
+      _note = null;
       _solved = r.correct;
       _feedback = placeValueFeedback(item, placed, _groups, _merged);
     });
@@ -245,6 +254,10 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
           ),
           const SizedBox(height: 12),
           _mergeZone(),
+          if (_note != null && _feedback == null) ...[
+            const SizedBox(height: 8),
+            Text(_note!, key: const Key('pv-note')),
+          ],
           if (_feedback != null) ...[
             const SizedBox(height: 8),
             Text(_feedback!, key: const Key('place-value-feedback')),
@@ -300,8 +313,11 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
       builder: (context, candidate, rejected) => Padding(
         padding: const EdgeInsets.all(2),
         child: LxCard(
+          key: Key('pv-col-$p'),
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
-          outlineColor: candidate.isNotEmpty ? LxColors.brandAccent : null,
+          outlineColor: (candidate.isNotEmpty || _flash == p)
+              ? LxColors.brandAccent
+              : null,
           child: Column(
             children: [
               Text(
@@ -316,7 +332,10 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
                   spacing: 2,
                   runSpacing: 2,
                   children: [
-                    for (var k = 0; k < count && k < 40; k++) _block(p),
+                    // 满十的块捆成一束（看得见「十个」），不满十的零散放。
+                    for (var t = 0; t < count ~/ 10 && t < 4; t++)
+                      _tenBundle(p, t),
+                    for (var k = 0; k < count % 10; k++) _block(p),
                   ],
                 ),
               ),
@@ -358,6 +377,28 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
         width: double.infinity,
         child: Text('合成区：把十块往下拖进来，换成高一位的一块', textAlign: TextAlign.center),
       ),
+    ),
+  );
+
+  Widget _tenBundle(int p, int t) => Container(
+    key: Key('pv-bundle-$p-$t'),
+    padding: const EdgeInsets.all(2),
+    decoration: BoxDecoration(
+      color: const Color(0x33FFB300),
+      border: Border.all(color: const Color(0xFFFFB300), width: 2),
+      borderRadius: BorderRadius.circular(4),
+    ),
+    child: Wrap(
+      spacing: 1,
+      runSpacing: 1,
+      children: [
+        for (var k = 0; k < 10; k++)
+          SizedBox(
+            width: p == 0 ? 8 : 10,
+            height: p == 0 ? 8 : 10,
+            child: _block(p),
+          ),
+      ],
     ),
   );
 
