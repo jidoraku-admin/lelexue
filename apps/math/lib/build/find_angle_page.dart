@@ -177,6 +177,7 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
     }
     final item = _item;
     return MathPinnedActions(
+      key: ValueKey('find-angle-q$_index'), // 换题时滚动回顶部
       content: Column(
         children: [
           Text(
@@ -190,15 +191,15 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 12),
-          MovableAngleTool(
-            key: ValueKey('tool-$_index'),
-            goal: _toolGoals[_index % _toolGoals.length],
-          ),
-          const SizedBox(height: 12),
           Wrap(
             spacing: 12,
             runSpacing: 12,
             children: [for (final c in item.corners) _corner(c)],
+          ),
+          const SizedBox(height: 12),
+          MovableAngleTool(
+            key: ValueKey('tool-$_index'),
+            goal: _toolGoals[_index % _toolGoals.length],
           ),
           if (_solved) ...[
             const SizedBox(height: 8),
