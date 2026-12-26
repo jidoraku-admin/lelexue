@@ -83,4 +83,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('treasure-empty')), findsOneWidget);
   });
+
+  testWidgets('寻宝配对：听满两遍后才可看字（EN-T-467）', (tester) async {
+    await tester.pumpWidget(_page(_bank()));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('treasure-caption')), findsOneWidget);
+    expect(find.text('看字'), findsNothing);
+    await tester.tap(find.byKey(const Key('lc-play')));
+    await tester.pump();
+    expect(find.text('看字'), findsNothing);
+    await tester.tap(find.byKey(const Key('lc-play')));
+    await tester.pump();
+    expect(find.text('看字'), findsOneWidget);
+  });
 }
