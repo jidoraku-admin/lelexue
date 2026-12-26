@@ -46,6 +46,7 @@ class _SortPageState extends State<SortPage> {
         correct: r.completed,
         answeredAt: DateTime.now().toUtc(),
         questionId: widget.question.id,
+        newContext: widget.question.level == 3,
       );
     }
     _tip = r.misplacedCritical.isNotEmpty ? widget.question.criticalTip : null;

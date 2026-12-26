@@ -96,7 +96,12 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
         _wrong.add(item.id);
         _streak.miss();
         _wrongNow = true;
-        _feedback = '「${item.prompt}」不是，再看看题目';
+        final left = widget.config.targets
+            .where((t) => !_picked.contains(t.id))
+            .toList();
+        _feedback = left.isEmpty
+            ? '「${item.prompt}」不是，再看看题目'
+            : '「${item.prompt}」不是。要找的字里有「${left.first.prompt}」，再看看题目';
       }
     });
     if (_engine.won) widget.onComplete?.call();

@@ -258,49 +258,49 @@
         "id": "cz10-恒",
         "char": "恒",
         "pinyin": "héng",
-        "lesson": 10
+        "lesson": 8
       },
       {
         "id": "cz10-圣",
         "char": "圣",
         "pinyin": "shèng",
-        "lesson": 10
+        "lesson": 8
       },
       {
         "id": "cz10-萌",
         "char": "萌",
         "pinyin": "méng",
-        "lesson": 10
+        "lesson": 8
       },
       {
         "id": "cz10-妥",
         "char": "妥",
         "pinyin": "tuǒ",
-        "lesson": 10
+        "lesson": 8
       },
       {
         "id": "cz10-轴",
         "char": "轴",
         "pinyin": "zhóu",
-        "lesson": 10
+        "lesson": 8
       },
       {
         "id": "cz10-阁",
         "char": "阁",
         "pinyin": "gé",
-        "lesson": 10
+        "lesson": 8
       },
       {
         "id": "cz10-培",
         "char": "培",
         "pinyin": "péi",
-        "lesson": 10
+        "lesson": 8
       },
       {
         "id": "cz10-厘",
         "char": "厘",
         "pinyin": "lí",
-        "lesson": 10
+        "lesson": 8
       }
     ]
   },
@@ -909,7 +909,7 @@
       {
         "id": "sfx17",
         "lesson": 9,
-        "sentence": "选出正确的字：请把这几段话的意思概___一下。",
+        "sentence": "选出正确的字：这次活动包___了所有同学。",
         "options": [
           "抬",
           "括",

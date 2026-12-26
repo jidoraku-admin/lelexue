@@ -22,4 +22,26 @@ void main() {
     ]);
     expect(r, isEmpty);
   });
+
+  test('课本小活动（EN-T-511）：只有有数据的单元可玩', () async {
+    expect(
+      await unavailableLessonGames('assets/data/pep/unit3.json', ['listen_do']),
+      isEmpty,
+    );
+    expect(
+      await unavailableLessonGames('assets/data/pep/unit6.json', [
+        'count_parts',
+        'odd_even',
+      ]),
+      isEmpty,
+    );
+    expect(
+      await unavailableLessonGames('assets/data/pep/unit1.json', [
+        'listen_do',
+        'count_parts',
+        'odd_even',
+      ]),
+      {'listen_do', 'count_parts', 'odd_even'},
+    );
+  });
 }

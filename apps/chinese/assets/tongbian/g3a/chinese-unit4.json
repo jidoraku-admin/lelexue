@@ -216,43 +216,43 @@
         "id": "cz13-申",
         "char": "申",
         "pinyin": "shēn",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-介",
         "char": "介",
         "pinyin": "jiè",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-绍",
         "char": "绍",
         "pinyin": "shào",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-宗",
         "char": "宗",
         "pinyin": "zōng",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-旨",
         "char": "旨",
         "pinyin": "zhǐ",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-占",
         "char": "占",
         "pinyin": "zhàn",
-        "lesson": 13
+        "lesson": 12
       },
       {
         "id": "cz13-乏",
         "char": "乏",
         "pinyin": "fá",
-        "lesson": 13
+        "lesson": 12
       }
     ]
   },
@@ -620,17 +620,6 @@
         "answerIndex": 0
       },
       {
-        "id": "sf9",
-        "lesson": 12,
-        "sentence": "他向学校___参加比赛。",
-        "options": [
-          "申请",
-          "让步",
-          "所以"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "sf10",
         "lesson": 11,
         "sentence": "小猫被雨淋湿了，样子很___。",
@@ -820,7 +809,7 @@
       {
         "id": "sfx17",
         "lesson": 12,
-        "sentence": "选出正确的字：吃饭要细细咀___，这样对身体好。",
+        "sentence": "选出正确的字：吃饭要细___慢咽，这样对身体好。",
         "options": [
           "嚼",
           "爵",
@@ -1094,7 +1083,7 @@
       },
       {
         "id": "sfx43",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：想参加比赛的同学，可以向老师___请报名。",
         "options": [
           "由",
@@ -1105,7 +1094,7 @@
       },
       {
         "id": "sfx44",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：请允许我来向大家___绍一位新朋友。",
         "options": [
           "个",
@@ -1115,19 +1104,8 @@
         "answerIndex": 2
       },
       {
-        "id": "sfx45",
-        "lesson": 13,
-        "sentence": "选出正确的字：___兴是浙江的一座古城，水乡风光很迷人。",
-        "options": [
-          "召",
-          "招",
-          "绍"
-        ],
-        "answerIndex": 2
-      },
-      {
         "id": "sfx46",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：我们要继承祖___留下来的优良传统。",
         "options": [
           "棕",
@@ -1138,7 +1116,7 @@
       },
       {
         "id": "sfx47",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：老师请大家说说这篇短文的主___是什么。",
         "options": [
           "指",
@@ -1149,7 +1127,7 @@
       },
       {
         "id": "sfx48",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：他把座位让给了老奶奶，没有___着不放。",
         "options": [
           "站",
@@ -1160,7 +1138,7 @@
       },
       {
         "id": "sfx49",
-        "lesson": 13,
+        "lesson": 12,
         "sentence": "选出正确的字：连续走了一天的山路，大家都感到很疲___。",
         "options": [
           "泛",
@@ -1709,17 +1687,6 @@
         "answerIndex": 2
       },
       {
-        "id": "sfw60",
-        "lesson": 12,
-        "sentence": "我向老师___参加这次比赛。",
-        "options": [
-          "申请",
-          "介绍",
-          "占领"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "sfw61",
         "lesson": 12,
         "sentence": "弟弟___了一张新的借书卡。",
@@ -1731,17 +1698,6 @@
         "answerIndex": 1
       },
       {
-        "id": "sfw62",
-        "lesson": 12,
-        "sentence": "请你给大家___一下自己的家乡。",
-        "options": [
-          "占领",
-          "申请",
-          "介绍"
-        ],
-        "answerIndex": 2
-      },
-      {
         "id": "sfw63",
         "lesson": 12,
         "sentence": "导游向游客___了这座古城。",
@@ -1751,17 +1707,6 @@
           "乏力"
         ],
         "answerIndex": 0
-      },
-      {
-        "id": "sfw64",
-        "lesson": 12,
-        "sentence": "读完这篇短文，请说说它的___是什么。",
-        "options": [
-          "申请",
-          "主旨",
-          "占领"
-        ],
-        "answerIndex": 1
       },
       {
         "id": "sfw65",
@@ -1782,39 +1727,6 @@
           "占领",
           "申请",
           "主旨"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "sfw67",
-        "lesson": 12,
-        "sentence": "小鸟很快___了树上最高的枝头。",
-        "options": [
-          "乏力",
-          "占领",
-          "介绍"
-        ],
-        "answerIndex": 1
-      },
-      {
-        "id": "sfw68",
-        "lesson": 12,
-        "sentence": "跑了一整天，他觉得浑身___。",
-        "options": [
-          "占领",
-          "申请",
-          "乏力"
-        ],
-        "answerIndex": 2
-      },
-      {
-        "id": "sfw69",
-        "lesson": 12,
-        "sentence": "生病以后，她四肢___，只想躺着休息。",
-        "options": [
-          "乏力",
-          "主旨",
-          "介绍"
         ],
         "answerIndex": 0
       },
@@ -2066,105 +1978,6 @@
         "answerIndex": 1
       },
       {
-        "id": "tr27",
-        "lesson": 12,
-        "sentence": "他向学校___请参加合唱队。",
-        "options": [
-          "伸",
-          "神",
-          "申"
-        ],
-        "answerIndex": 2
-      },
-      {
-        "id": "tr28",
-        "lesson": 12,
-        "sentence": "请你给大家___绍一下自己。",
-        "options": [
-          "介",
-          "界",
-          "价"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr29",
-        "lesson": 12,
-        "sentence": "老师给我们介___了一位著名的科学家。",
-        "options": [
-          "招",
-          "绍",
-          "昭"
-        ],
-        "answerIndex": 1
-      },
-      {
-        "id": "tr30",
-        "lesson": 12,
-        "sentence": "这个小组的___旨是帮助有困难的同学。",
-        "options": [
-          "综",
-          "棕",
-          "宗"
-        ],
-        "answerIndex": 2
-      },
-      {
-        "id": "tr31",
-        "lesson": 12,
-        "sentence": "这篇短文的主___很明确。",
-        "options": [
-          "旨",
-          "指",
-          "脂"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr32",
-        "lesson": 12,
-        "sentence": "这张桌子太大，___了不少地方。",
-        "options": [
-          "沾",
-          "占",
-          "站"
-        ],
-        "answerIndex": 1
-      },
-      {
-        "id": "tr33",
-        "lesson": 12,
-        "sentence": "运动了一整天，他觉得很疲___。",
-        "options": [
-          "泛",
-          "之",
-          "乏"
-        ],
-        "answerIndex": 2
-      },
-      {
-        "id": "tr34",
-        "lesson": 12,
-        "sentence": "同学们纷纷举手___请参加朗读比赛。",
-        "options": [
-          "申",
-          "伸",
-          "神"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr35",
-        "lesson": 12,
-        "sentence": "小明向大家___绍了自己的家乡。",
-        "options": [
-          "介",
-          "界",
-          "价"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr36",
         "lesson": 12,
         "sentence": "这次活动的___旨是保护环境。",
@@ -2176,17 +1989,6 @@
         "answerIndex": 0
       },
       {
-        "id": "tr37",
-        "lesson": 12,
-        "sentence": "书桌___了教室的一大半地方。",
-        "options": [
-          "占",
-          "站",
-          "沾"
-        ],
-        "answerIndex": 0
-      },
-      {
         "id": "tr38",
         "lesson": 12,
         "sentence": "他缺___锻炼，爬几级台阶就累了。",
@@ -2194,28 +1996,6 @@
           "乏",
           "泛",
           "之"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr39",
-        "lesson": 12,
-        "sentence": "新同学上台向大家做自我___。",
-        "options": [
-          "介绍",
-          "绍介",
-          "介招"
-        ],
-        "answerIndex": 0
-      },
-      {
-        "id": "tr40",
-        "lesson": 12,
-        "sentence": "这篇短文的___是告诉我们要爱护身边的小动物。",
-        "options": [
-          "主旨",
-          "主意",
-          "注意"
         ],
         "answerIndex": 0
       },

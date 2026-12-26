@@ -102,4 +102,20 @@ void main() {
     }
     expect(learn, contains('小怪物表情'));
   });
+
+  test('U1 导图中心是 Make friends（T1）、U2 家庭树 me 在最下排（T3）', () {
+    final a = q('unit1', 'english.g3.pep.u01.ch019');
+    final ao = (a['options'] as List).map((o) => (o as Map)['text']).toList();
+    expect(ao[(a['answer'] as Map)['index'] as int], 'Make friends');
+    final u1 = File('assets/learn/pep/unit1.json').readAsStringSync();
+    expect(u1, contains('中间写 Make friends'));
+    expect(u1, isNot(contains('中间写 friend，')));
+
+    final b = q('unit2', 'english.g3.pep.u02.ch015');
+    final bo = (b['options'] as List).map((o) => (o as Map)['text']).toList();
+    expect(bo[(b['answer'] as Map)['index'] as int], '最下面一排');
+    final u2 = File('assets/learn/pep/unit2.json').readAsStringSync();
+    expect(u2, isNot(contains('中间画自己')));
+    expect(u2, contains('最下面一排是 me'));
+  });
 }

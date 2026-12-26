@@ -19,12 +19,27 @@ class LineClearItem {
     required this.capacities,
     required this.pieces,
     required this.knowledgePointId,
+    this.pre = const [],
   });
   final String id;
   final String prompt;
   final List<int> capacities;
   final List<int> pieces;
   final String knowledgePointId;
+
+  /// 每行开局已摆好的份数（「差几格」的花样关）；空表示都是空行。
+  final List<int> pre;
+
+  int preAt(int r) => r < pre.length ? pre[r] : 0;
+}
+
+/// 结算页「学到了」：题目 + 由本题数据推出的凑满说明（不另写讲解）。
+String lineClearLearnedHint(LineClearItem item) {
+  final rows = item.capacities.length;
+  final caps = item.capacities.join('、');
+  final pieces = item.pieces.join('、');
+  return '${item.prompt}。这一关有 $rows 行，每行要凑满 $caps 格；'
+      '手里的块是 $pieces，把块放进行里正好凑满，这一行就消掉了。';
 }
 
 /// 解析消行题目；块的份数必须恰好能凑满所有行（出题自检），否则抛 [FormatException]。
@@ -62,7 +77,24 @@ List<LineClearItem> parseLineClearItems(String source) {
 
     final caps = ints('rows');
     final pieces = ints('pieces');
-    if (!LineClearBoard.solvable(caps, pieces)) {
+    final preRaw = e['pre'];
+    final pre = <int>[];
+    if (preRaw != null) {
+      if (preRaw is! List ||
+          preRaw.length != caps.length ||
+          preRaw.any((x) => x is! int || x < 0)) {
+        throw FormatException('$id：pre 须是与 rows 等长的非负整数数组');
+      }
+      pre.addAll(preRaw.cast<int>());
+    }
+    final left = [
+      for (var i = 0; i < caps.length; i++)
+        caps[i] - (i < pre.length ? pre[i] : 0),
+    ];
+    if (left.any((x) => x <= 0)) {
+      throw FormatException('$id：pre 不能把一行摆满');
+    }
+    if (!LineClearBoard.solvable(left, pieces)) {
       throw FormatException('$id：块凑不满各行');
     }
     items.add(
@@ -72,6 +104,7 @@ List<LineClearItem> parseLineClearItems(String source) {
         capacities: caps,
         pieces: pieces,
         knowledgePointId: kp,
+        pre: pre,
       ),
     );
   }
@@ -130,10 +163,17 @@ class _LineClearPageState extends State<LineClearPage> {
   late List<List<int>> _placed = _newPlaced(); // 每行已放的块，消行时拼出「为什么能消」
 
   LineClearBoard _newBoard() => LineClearBoard(
-    rows: [for (final c in widget.item.capacities) ClearRow(capacity: c)],
+    rows: [
+      for (var i = 0; i < widget.item.capacities.length; i++)
+        ClearRow(
+          capacity: widget.item.capacities[i],
+          filled: widget.item.preAt(i) > 0 ? [widget.item.preAt(i)] : const [],
+        ),
+    ],
   );
   List<List<int>> _newPlaced() => [
-    for (final _ in widget.item.capacities) <int>[],
+    for (var i = 0; i < widget.item.capacities.length; i++)
+      widget.item.preAt(i) > 0 ? <int>[widget.item.preAt(i)] : <int>[],
   ];
 
   static const _stuckMsg = '这样摆，剩下的块凑不满剩下的行了。点「撤一步」或「重摆这关」再试，不扣星。';
@@ -158,6 +198,11 @@ class _LineClearPageState extends State<LineClearPage> {
       );
       _hand = h.hand;
       _placed = h.placed;
+      _cleared = _board.rows.length < widget.item.capacities.length
+          ? widget.item.capacities.length - _board.rows.length
+          : 0;
+      _combo = 0;
+      _gap = 9;
       _selected = null;
       _ghosts.clear();
       _msg = '撤回一步了。';
@@ -171,6 +216,9 @@ class _LineClearPageState extends State<LineClearPage> {
     _hand = List.of(widget.item.pieces);
     _placed = _newPlaced();
     _selected = null;
+    _cleared = 0;
+    _combo = 0;
+    _gap = 9;
     _ghosts.clear();
     _msg = '重摆好了，先点一块，再点要放的那一行。';
   });
@@ -180,6 +228,9 @@ class _LineClearPageState extends State<LineClearPage> {
       !_board.isDone &&
       !LineClearBoard.solvable([for (final r in _board.rows) r.left], _hand);
   String _msg = '先点一块，再点要放的那一行。';
+  int _cleared = 0; // 本关已消掉的行数
+  int _combo = 0; // 连消：两次消行之间最多隔一步放块
+  int _gap = 9; // 距上一次消行放了几块
   // 刚消掉的行：淡出约 0.4 秒并带小星星，结束后移除（减少动画时不显示）。
   final List<(int, int)> _ghosts = []; // (编号, 消掉那行的格数)
   int _ghostSeq = 0;
@@ -213,12 +264,21 @@ class _LineClearPageState extends State<LineClearPage> {
           _hand.removeAt(s);
           _selected = null;
           _placed[r].add(size);
+          _gap++;
+          if (_gap > 1) _combo = 0;
           _msg = '放好了。';
           if (_stuck) _msg = _stuckMsg;
         case PlaceOutcome.cleared:
           _hand.removeAt(s);
           _selected = null;
-          _msg = '凑满啦！${[..._placed[r], size].join('+')}=$cap，这一行消掉！';
+          _cleared++;
+          _combo = _gap <= 1 && _combo > 0 ? _combo + 1 : 1;
+          _gap = 0;
+          final parts = [..._placed[r], size]..sort();
+          _msg = '凑满啦！${parts.join('+')}=$cap，这一行消掉！';
+          if (_combo >= 2 && !_board.isDone) {
+            _msg = '$_msg 连消 $_combo 行，真棒！';
+          }
           _placed.removeAt(r); // 棋盘消行后行下标整体前移
           if (_stuck) _msg = _stuckMsg;
           if (LineClearEffects.enabled.value) {
@@ -330,6 +390,12 @@ class _LineClearPageState extends State<LineClearPage> {
                 ),
             ],
           ),
+        if (_cleared > 0)
+          Text(
+            _combo >= 2 ? '已消 $_cleared 行 · 连消 ×$_combo' : '已消 $_cleared 行',
+            key: const Key('lc-combo'),
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
         Text(_msg, key: const Key('lc-msg')),
         if (!_board.isDone)
           Wrap(
@@ -384,7 +450,10 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
         tracker: _tracker,
         learned: mathLearnedItems([
           for (var i = 0; i < widget.items.length; i++)
-            (title: '消行第 ${i + 1} 关', hint: widget.items[i].prompt),
+            (
+              title: '消行第 ${i + 1} 关',
+              hint: lineClearLearnedHint(widget.items[i]),
+            ),
         ]),
         firstTryCorrect: _roundCorrect,
         total: _roundTotal,

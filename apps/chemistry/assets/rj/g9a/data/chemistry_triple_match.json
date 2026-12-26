@@ -325,6 +325,80 @@
           "reason": "液化石油气的主要成分之一是丙烷 C₃H₈。"
         }
       ]
+    },
+    {
+      "id": "tm-u03-ion",
+      "knowledgePointId": "chemistry.g9.v1.u03.k006",
+      "level": 2,
+      "title": "三合一消除：离子名、离子符号、图",
+      "explain": "原子失去电子成阳离子（带正电），得到电子成阴离子（带负电）；离子符号右上角写电荷数和正负号。",
+      "groups": [
+        {
+          "id": "na-ion",
+          "name": "钠离子",
+          "symbol": "Na⁺",
+          "picture": "⚛️",
+          "reason": "钠原子最外层 1 个电子，失去后成为钠离子 Na⁺，带 1 个单位正电荷。"
+        },
+        {
+          "id": "cl-ion",
+          "name": "氯离子",
+          "symbol": "Cl⁻",
+          "picture": "⚛️",
+          "reason": "氯原子最外层 7 个电子，得到 1 个电子成为氯离子 Cl⁻，带 1 个单位负电荷。"
+        },
+        {
+          "id": "mg-ion",
+          "name": "镁离子",
+          "symbol": "Mg²⁺",
+          "picture": "⚛️",
+          "reason": "镁原子最外层 2 个电子，失去后成为镁离子 Mg²⁺，带 2 个单位正电荷。"
+        },
+        {
+          "id": "o-ion",
+          "name": "氧离子",
+          "symbol": "O²⁻",
+          "picture": "⚛️",
+          "reason": "氧原子最外层 6 个电子，得到 2 个电子成为氧离子 O²⁻，带 2 个单位负电荷。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u02-k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "level": 1,
+      "title": "三合一消除：制氧的药品名、化学式、图",
+      "explain": "实验室制氧气的药品：过氧化氢加二氧化锰、氯酸钾加二氧化锰、高锰酸钾；二氧化锰在前两个反应中是催化剂。",
+      "groups": [
+        {
+          "id": "h2o2",
+          "name": "过氧化氢",
+          "symbol": "H₂O₂",
+          "picture": "🧪",
+          "reason": "过氧化氢 H₂O₂ 的水溶液常称双氧水，加二氧化锰可在常温下分解制氧。"
+        },
+        {
+          "id": "mno2",
+          "name": "二氧化锰",
+          "symbol": "MnO₂",
+          "picture": "⚫",
+          "reason": "二氧化锰 MnO₂ 是黑色粉末，在制氧反应中作催化剂，自身质量和化学性质不变。"
+        },
+        {
+          "id": "kclo3",
+          "name": "氯酸钾",
+          "symbol": "KClO₃",
+          "picture": "⚪",
+          "reason": "氯酸钾 KClO₃ 是白色固体，与二氧化锰混合加热制氧。"
+        },
+        {
+          "id": "kmno4",
+          "name": "高锰酸钾",
+          "symbol": "KMnO₄",
+          "picture": "🟣",
+          "reason": "高锰酸钾 KMnO₄ 是紫黑色固体，加热分解制氧，试管口要放一团棉花。"
+        }
+      ]
     }
   ]
 }

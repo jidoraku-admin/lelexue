@@ -1,3 +1,6 @@
+> **⚠️ 英语第 2～6 单元的页文本不能当人教版 PEP 的依据。**
+> 本目录 `english-g3a-u02～u06-*.md` 是旧的精通版教材（Toys、Friends、Drinks and fruits、Food 等）的文字，不是人教版 PEP（主编吴欣）三年级上册。PEP 三上的原页只在 Lisa 的 `smartedu_pdfs` 文件夹里；要核对 PEP 的课、词、句，请向项目总监索取对应原页，不要用本目录的英语文件。详见 `english-g3a-source-record.md`。
+
 # 教材原文（仅内部核验，不参与打包发行）
 
 依据：`docs/decisions/0012-textbook-source-texts-internal.md`。

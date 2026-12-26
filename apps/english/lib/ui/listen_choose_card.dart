@@ -14,6 +14,7 @@ class ListenChooseCard extends StatefulWidget {
     required this.options,
     required this.onPlay,
     required this.onChoose,
+    this.isCorrect,
   });
 
   final ListeningPlayer player;
@@ -23,12 +24,19 @@ class ListenChooseCard extends StatefulWidget {
   final void Function(double rate) onPlay;
   final void Function(int index) onChoose;
 
+  /// 给出时，选错不锁题，可改选别的答案；不给则选后即锁（旧行为）。
+  final bool Function(int index)? isCorrect;
+
   @override
   State<ListenChooseCard> createState() => _ListenChooseCardState();
 }
 
 class _ListenChooseCardState extends State<ListenChooseCard> {
   int? _chosen;
+
+  bool get _locked =>
+      _chosen != null &&
+      (widget.isCorrect == null || widget.isCorrect!(_chosen!));
 
   void _play() {
     if (!widget.player.tryPlay()) return;
@@ -83,7 +91,7 @@ class _ListenChooseCardState extends State<ListenChooseCard> {
               subject: 'english',
               label: widget.options[i],
               state: _chosen == i ? ChoiceState.selected : ChoiceState.normal,
-              onTap: _chosen != null
+              onTap: _locked || _chosen == i
                   ? null
                   : () {
                       setState(() => _chosen = i);

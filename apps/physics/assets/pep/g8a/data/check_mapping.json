@@ -54,19 +54,14 @@
     },
     {
       "gameId": "t2_light",
-      "bankId": "ch04-dispersion-concept",
-      "bankFile": "ch04-dispersion-concept.json",
-      "count": 2,
-      "knowledgeIds": []
-    },
-    {
-      "gameId": "t2_light",
       "bankId": "ch04-application",
       "bankFile": "ch04-application.json",
       "count": 3,
       "knowledgeIds": [
+        "ch04-l1",
         "ch04-l2",
-        "ch04-l3"
+        "ch04-l3",
+        "ch04-l4"
       ]
     },
     {

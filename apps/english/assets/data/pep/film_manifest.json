@@ -2,34 +2,408 @@
  "schema": "film-manifest/v1",
  "subject": "english",
  "edition": "pep-g3a",
- "note": "EN-T-412 逐课成片清单。仓库只登记清单，成片在对象存储。status 取值：已定稿/待片。已定稿条目必须填 workId、version（整数）、fileName（文件名带 _v<version> 或哈希）、subtitleFile；待片条目这些字段为 null，不得假装已有。换版本只改本文件，不改代码。依据：仓库内 explain_manifest.json 的 3 条短片 videoPath 均为空（未出片），各单元数据无 storyFilm 项；「私有库接入」线程成片清单与 film-lessons 定稿版本未提供，故截至 2026-12-25 全部待片。出片后由接入线程回填本文件。",
- "updated": "2026-12-25",
+ "note": "EN-T-412 逐课成片清单。仓库只登记清单，成片在对象存储。status 取值：已定稿/待片。已定稿条目必须填 workId、version（整数）、fileName（文件名带 _v<version> 或哈希）、subtitleFile；待片条目这些字段为 null，不得假装已有。换版本只改本文件，不改代码。2026-12-26 接入定稿成片（定稿总表 2026-12-26）：讲解片按单元一部，挂到该单元各课，startSec/endSec 为本课对应的那几段（决定 0095，按分段数据算出）；不属于某一课的整部片登记在 unitFilms。文件放在 films/<学科缩写>/，文件名带哈希与版本，旁边是同名 WebVTT 字幕（与画面字幕逐句一致，播放器默认不显示）。",
+ "updated": "2026-12-26",
  "storyFilms": [
-  {"unit": "u1", "storyFilm": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"unit": "u2", "storyFilm": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"unit": "u3", "storyFilm": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"unit": "u4", "storyFilm": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"unit": "u5", "storyFilm": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"unit": "u6", "storyFilm": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}}
+  {
+   "unit": "u1",
+   "storyFilm": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u1.story",
+    "version": 2,
+    "fileName": "en/en-u1-story-01-f174cdff-v2.mp4",
+    "subtitleFile": "en/en-u1-story-01-f174cdff-v2.vtt"
+   }
+  },
+  {
+   "unit": "u2",
+   "storyFilm": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u2.story",
+    "version": 2,
+    "fileName": "en/en-u2-story-01-3c5beeef-v2.mp4",
+    "subtitleFile": "en/en-u2-story-01-3c5beeef-v2.vtt"
+   }
+  },
+  {
+   "unit": "u3",
+   "storyFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "unit": "u4",
+   "storyFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "unit": "u5",
+   "storyFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  },
+  {
+   "unit": "u6",
+   "storyFilm": {
+    "status": "待片",
+    "workId": null,
+    "version": null,
+    "fileName": null,
+    "subtitleFile": null
+   }
+  }
  ],
  "lessons": [
-  {"lessonId": "u1-a", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u1-b", "plannedClipIds": ["en-u1-b-greeting-scene"], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u1-c", "plannedClipIds": ["en-u1-c-four-things"], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u2-a", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u2-b", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u2-c", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u3-a", "plannedClipIds": ["en-u3-a-pet-question"], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u3-b", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u3-c", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u4-a", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u4-b", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u4-c", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u5-a", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u5-b", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u5-c", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u6-a", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u6-b", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}},
-  {"lessonId": "u6-c", "plannedClipIds": [], "explain": {"status": "待片", "workId": null, "version": null, "fileName": null, "subtitleFile": null}}
+  {
+   "lessonId": "u1-a",
+   "plannedClipIds": [],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u1-a.clip",
+    "version": 3,
+    "fileName": "en/en-u1-clip-01-a12b3e96-v3.mp4",
+    "subtitleFile": "en/en-u1-clip-01-a12b3e96-v3.vtt",
+    "startSec": 0,
+    "endSec": 74.57
+   }
+  },
+  {
+   "lessonId": "u1-b",
+   "plannedClipIds": [
+    "en-u1-b-greeting-scene"
+   ],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u1-b.clip",
+    "version": 3,
+    "fileName": "en/en-u1-clip-01-a12b3e96-v3.mp4",
+    "subtitleFile": "en/en-u1-clip-01-a12b3e96-v3.vtt",
+    "startSec": 74.57,
+    "endSec": 96.57
+   }
+  },
+  {
+   "lessonId": "u1-c",
+   "plannedClipIds": [
+    "en-u1-c-four-things"
+   ],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u1-c.clip",
+    "version": 3,
+    "fileName": "en/en-u1-clip-01-a12b3e96-v3.mp4",
+    "subtitleFile": "en/en-u1-clip-01-a12b3e96-v3.vtt",
+    "startSec": 147.06,
+    "endSec": 252.1
+   }
+  },
+  {
+   "lessonId": "u2-a",
+   "plannedClipIds": [],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u2-a.clip",
+    "version": 6,
+    "fileName": "en/en-u2-clip-01-e5ecb841-v6.mp4",
+    "subtitleFile": "en/en-u2-clip-01-e5ecb841-v6.vtt",
+    "startSec": 0,
+    "endSec": 165.15
+   }
+  },
+  {
+   "lessonId": "u2-b",
+   "plannedClipIds": [],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u2-b.clip",
+    "version": 6,
+    "fileName": "en/en-u2-clip-01-e5ecb841-v6.mp4",
+    "subtitleFile": "en/en-u2-clip-01-e5ecb841-v6.vtt",
+    "startSec": 165.15,
+    "endSec": 275.4
+   }
+  },
+  {
+   "lessonId": "u2-c",
+   "plannedClipIds": [],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u2-c.clip",
+    "version": 6,
+    "fileName": "en/en-u2-clip-01-e5ecb841-v6.mp4",
+    "subtitleFile": "en/en-u2-clip-01-e5ecb841-v6.vtt",
+    "startSec": 275.4,
+    "endSec": 359.2
+   }
+  },
+  {
+   "lessonId": "u3-a",
+   "plannedClipIds": [
+    "en-u3-a-pet-question"
+   ],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u3-a.clip",
+    "version": 5,
+    "fileName": "en/en-u3-clip-01-193a9a23-v5.mp4",
+    "subtitleFile": "en/en-u3-clip-01-193a9a23-v5.vtt",
+    "startSec": 0,
+    "endSec": 130.07
+   }
+  },
+  {
+   "lessonId": "u3-b",
+   "plannedClipIds": [],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u3-b.clip",
+    "version": 5,
+    "fileName": "en/en-u3-clip-01-193a9a23-v5.mp4",
+    "subtitleFile": "en/en-u3-clip-01-193a9a23-v5.vtt",
+    "startSec": 130.07,
+    "endSec": 180.85
+   }
+  },
+  {
+   "lessonId": "u3-c",
+   "plannedClipIds": [],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u3-c.clip",
+    "version": 5,
+    "fileName": "en/en-u3-clip-01-193a9a23-v5.mp4",
+    "subtitleFile": "en/en-u3-clip-01-193a9a23-v5.vtt",
+    "startSec": 180.85,
+    "endSec": 289.8
+   }
+  },
+  {
+   "lessonId": "u4-a",
+   "plannedClipIds": [],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u4-a.clip",
+    "version": 4,
+    "fileName": "en/en-u4-clip-01-0b98108d-v4.mp4",
+    "subtitleFile": "en/en-u4-clip-01-0b98108d-v4.vtt",
+    "startSec": 0,
+    "endSec": 148.31
+   }
+  },
+  {
+   "lessonId": "u4-b",
+   "plannedClipIds": [],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u4-b.clip",
+    "version": 4,
+    "fileName": "en/en-u4-clip-01-0b98108d-v4.mp4",
+    "subtitleFile": "en/en-u4-clip-01-0b98108d-v4.vtt",
+    "startSec": 148.31,
+    "endSec": 206.5
+   }
+  },
+  {
+   "lessonId": "u4-c",
+   "plannedClipIds": [],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u4-c.clip",
+    "version": 4,
+    "fileName": "en/en-u4-clip-01-0b98108d-v4.mp4",
+    "subtitleFile": "en/en-u4-clip-01-0b98108d-v4.vtt",
+    "startSec": 206.5,
+    "endSec": 284.8
+   }
+  },
+  {
+   "lessonId": "u5-a",
+   "plannedClipIds": [],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u5-a.clip",
+    "version": 4,
+    "fileName": "en/en-u5-clip-01-f6d11ec8-v4.mp4",
+    "subtitleFile": "en/en-u5-clip-01-f6d11ec8-v4.vtt",
+    "startSec": 0,
+    "endSec": 136.43
+   }
+  },
+  {
+   "lessonId": "u5-b",
+   "plannedClipIds": [],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u5-b.clip",
+    "version": 4,
+    "fileName": "en/en-u5-clip-01-f6d11ec8-v4.mp4",
+    "subtitleFile": "en/en-u5-clip-01-f6d11ec8-v4.vtt",
+    "startSec": 136.43,
+    "endSec": 204.16
+   }
+  },
+  {
+   "lessonId": "u5-c",
+   "plannedClipIds": [],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u5-c.clip",
+    "version": 4,
+    "fileName": "en/en-u5-clip-01-f6d11ec8-v4.mp4",
+    "subtitleFile": "en/en-u5-clip-01-f6d11ec8-v4.vtt",
+    "startSec": 204.16,
+    "endSec": 315.54
+   }
+  },
+  {
+   "lessonId": "u6-a",
+   "plannedClipIds": [],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u6-a.clip",
+    "version": 6,
+    "fileName": "en/en-u6-clip-01-554c9642-v6.mp4",
+    "subtitleFile": "en/en-u6-clip-01-554c9642-v6.vtt",
+    "startSec": 0,
+    "endSec": 119.1
+   }
+  },
+  {
+   "lessonId": "u6-b",
+   "plannedClipIds": [],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u6-b.clip",
+    "version": 6,
+    "fileName": "en/en-u6-clip-01-554c9642-v6.mp4",
+    "subtitleFile": "en/en-u6-clip-01-554c9642-v6.vtt",
+    "startSec": 119.1,
+    "endSec": 183.57
+   }
+  },
+  {
+   "lessonId": "u6-c",
+   "plannedClipIds": [],
+   "explain": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u6-c.clip",
+    "version": 6,
+    "fileName": "en/en-u6-clip-01-554c9642-v6.mp4",
+    "subtitleFile": "en/en-u6-clip-01-554c9642-v6.vtt",
+    "startSec": 183.57,
+    "endSec": 273.13
+   }
+  }
+ ],
+ "unitFilms": [
+  {
+   "unit": "u1",
+   "title": "Reading time：Zip 和 Zoom 交朋友",
+   "kind": "阅读",
+   "film": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u1.unit.clip02",
+    "version": 5,
+    "fileName": "en/en-u1-clip-02-7e534256-v5.mp4",
+    "subtitleFile": "en/en-u1-clip-02-7e534256-v5.vtt"
+   }
+  },
+  {
+   "unit": "u1",
+   "title": "字母 A–D 发音与思维导图",
+   "kind": "字母",
+   "film": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u1.unit.clip03",
+    "version": 3,
+    "fileName": "en/en-u1-clip-03-ece2fa00-v3.mp4",
+    "subtitleFile": "en/en-u1-clip-03-ece2fa00-v3.vtt"
+   }
+  },
+  {
+   "unit": "u2",
+   "title": "Reading time：小家庭和大家庭",
+   "kind": "阅读",
+   "film": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u2.unit.clip02",
+    "version": 3,
+    "fileName": "en/en-u2-clip-02-60f78ee0-v3.mp4",
+    "subtitleFile": "en/en-u2-clip-02-60f78ee0-v3.vtt"
+   }
+  },
+  {
+   "unit": "u3",
+   "title": "Reading time：我们会唱歌",
+   "kind": "阅读",
+   "film": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u3.unit.clip02",
+    "version": 3,
+    "fileName": "en/en-u3-clip-02-e631cb3a-v3.mp4",
+    "subtitleFile": "en/en-u3-clip-02-e631cb3a-v3.vtt"
+   }
+  },
+  {
+   "unit": "u4",
+   "title": "Reading time：苹果树的一年",
+   "kind": "阅读",
+   "film": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u4.unit.clip02",
+    "version": 2,
+    "fileName": "en/en-u4-clip-02-c9449dfa-v2.mp4",
+    "subtitleFile": "en/en-u4-clip-02-c9449dfa-v2.vtt"
+   }
+  },
+  {
+   "unit": "u5",
+   "title": "Reading time：向日葵的颜色",
+   "kind": "阅读",
+   "film": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u5.unit.clip02",
+    "version": 2,
+    "fileName": "en/en-u5-clip-02-4298bb0b-v2.mp4",
+    "subtitleFile": "en/en-u5-clip-02-4298bb0b-v2.vtt"
+   }
+  },
+  {
+   "unit": "u6",
+   "title": "Reading time：六的几种写法",
+   "kind": "阅读",
+   "film": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u6.unit.clip02",
+    "version": 2,
+    "fileName": "en/en-u6-clip-02-c310e551-v2.mp4",
+    "subtitleFile": "en/en-u6-clip-02-c310e551-v2.vtt"
+   }
+  },
+  {
+   "unit": "u7",
+   "title": "复习单元：Being a good guest",
+   "kind": "复习单元",
+   "film": {
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u7.unit.clip01",
+    "version": 6,
+    "fileName": "en/en-u7-clip-01-816b8c87-v6.mp4",
+    "subtitleFile": "en/en-u7-clip-01-816b8c87-v6.vtt"
+   }
+  }
  ]
 }

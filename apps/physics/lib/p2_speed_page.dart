@@ -281,7 +281,7 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
           '${_t(passed ? 'passed' : 'failed')}',
       learned: [
         SettlementLearnedItem(
-          title: '这一局练了什么',
+          title: '这一局的要点',
           explanation: settlementText(
             kind: MasteryKind.application,
             results: _results,

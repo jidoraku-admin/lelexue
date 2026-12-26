@@ -92,7 +92,7 @@ void main() {
     await tester.ensureVisible(more);
     await tester.tap(more);
     await tester.pumpAndSettle();
-    final step = find.byKey(const ValueKey<String>('step-1-word'));
+    final step = find.byKey(const ValueKey<String>('practice-1'));
     await tester.ensureVisible(step);
     await tester.pump();
     await tester.tap(step);
