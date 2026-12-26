@@ -603,9 +603,11 @@ class _LevelPageState extends State<LevelPage> {
       q.options.length > 1 &&
       q.id.codeUnits.fold<int>(0, (a, c) => a + c).isEven;
 
-  /// 看图选词只在有专门图标的词上使用；没有图标的词保留文字题面。
+  /// 看图选词用在有专门图标、或有自制插画的词上（颜色、动物等原先没有图标的词也配图）；都没有的词保留文字题面。
   bool _showPicture(Question q) =>
-      q.picture != null && hasDedicatedIcon(q.picture!);
+      q.picture != null &&
+      (hasDedicatedIcon(q.picture!) ||
+          wordArtOrIllustration(q.picture!) != null);
 
   bool get _isDialogue =>
       widget.level.stage == Stage.sentence || widget.level.stage == Stage.use;
