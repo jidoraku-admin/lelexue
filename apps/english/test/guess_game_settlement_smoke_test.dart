@@ -48,7 +48,7 @@ void main() {
     expect(result, findsOneWidget, reason: '没有到结算页');
     expect(find.byType(Mascot), findsOneWidget, reason: '没有乐乐');
     expect(find.byIcon(Icons.star_rounded), findsWidgets);
-    expect(find.text('下一步'), findsOneWidget);
+    expect(find.text('再来一组'), findsOneWidget);
     expect(find.text('回到课'), findsOneWidget);
     expect(find.text('这一局学到了什么'), findsOneWidget);
   });

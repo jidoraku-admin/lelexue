@@ -64,3 +64,4 @@
 - [0091 英语 R10 整句跟读评分：真人已答复可做（2026-12-24）](0091-english-r10-read-along-voice-2026-12-24.md)
 - [0092 视频与游戏的纠错评价入口，后台审核后才采用](0092-feedback-entry-and-admin-review-2026-12-24.md)
 - [0094 重玩发现未修到位：重开原行、补结算接入行，验收必须玩到结算并附截图](0094-replay-rework-and-acceptance-2026-12-25.md)
+- [0095 课程成片：外挂字幕默认不显示、课内起止秒数、单元级条目、讲解片自查定稿放行](0095-course-film-subtitles-and-lesson-range-2026-12-26.md)

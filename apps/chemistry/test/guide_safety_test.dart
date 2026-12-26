@@ -38,7 +38,12 @@ void main() {
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(
       MaterialApp(
-        home: QuizPage(title: '测试', questions: _questions, scoring: scoring),
+        home: QuizPage(
+          title: '测试',
+          questions: _questions,
+          scoring: scoring,
+          experiment: true,
+        ),
       ),
     );
 
@@ -69,7 +74,12 @@ void main() {
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(
       MaterialApp(
-        home: QuizPage(title: '测试', questions: _questions, scoring: scoring),
+        home: QuizPage(
+          title: '测试',
+          questions: _questions,
+          scoring: scoring,
+          experiment: true,
+        ),
       ),
     );
 
@@ -81,5 +91,19 @@ void main() {
     expect(find.text('向导：$guideWrongLine'), findsOneWidget);
     expect(find.text('向导提醒：$guideSafetyLine'), findsOneWidget);
     expect(find.textContaining('扣'), findsNothing);
+  });
+
+  testWidgets('普通题页不显示实验向导提醒，答错给与题相关的反馈', (tester) async {
+    final scoring = ChemistryScoring(userId: UserId('test-user'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizPage(title: '测试', questions: _questions, scoring: scoring),
+      ),
+    );
+    expect(find.byKey(const Key('guide-safety')), findsNothing);
+    await tester.tap(find.text('乙'));
+    await tester.pump();
+    expect(find.byKey(const Key('guide-wrong')), findsOneWidget);
+    expect(find.text('向导：$guideWrongLine'), findsNothing);
   });
 }

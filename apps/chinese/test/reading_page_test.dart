@@ -67,6 +67,8 @@ void main() {
       await tester.pump();
     }
     expect(find.byType(SettlementPanel), findsOneWidget);
+    // CH-182③：结算页不再叠底部绿条。
+    expect(find.byType(FeedbackSheet), findsNothing);
     expect(find.text('这一局学到了什么'), findsOneWidget);
     await expectLater(
       find.byType(SettlementPanel),

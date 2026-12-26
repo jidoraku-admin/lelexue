@@ -11,6 +11,8 @@ import 'package:lelexue_math/build/measure_judge.dart';
 import 'package:lelexue_math/build/measure_page.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/find_angle_tool.dart';
+
 String _data(String name) =>
     File('assets/pep/g3a/data/math-g3-$name.json').readAsStringSync();
 
@@ -56,6 +58,7 @@ void main() {
       for (final id in angle.answerIds) {
         await tapKey(t, 'find-angle-corner-$id');
       }
+      await doFindAngleTool(t);
       await tapKey(t, 'find-angle-check');
       await toSummary(t, 'find-angle');
     });
