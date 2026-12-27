@@ -17,9 +17,7 @@ const _knownGaps = <int>{
   // U+9FFF 是语文 word_chain_rule.dart 里的 CJK 区间上界，仅比较用，不显示（S-56-c）。
   0x9FFF,
   // S-81-c：收紧检查后新暴露的文本符号，其余已由 add_fallback_glyphs.py 补入字体。
-  // DejaVu 也没有的字符，需各科改用图标或字体已有字符（属各科范围）：
-  // 物理数据 ⛰ U+26F0（⛏ U+26CF 与 ❔ U+2754 已由各科移除）。
-  0x26F0,
+  // ⛏ U+26CF、⛰ U+26F0、❔ U+2754 已由化学、物理、数学移除，基线已删（PR #8227、#8245、#8230）。
 };
 
 Set<int> _cmap(Uint8List d) {
