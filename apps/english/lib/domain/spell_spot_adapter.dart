@@ -67,15 +67,18 @@ List<SpellSpotItem>? spellSpotItemsFromJson(
         if (next == c) next = pool[(pool.indexOf(c) + 1) % pool.length];
       }
       shown = en.substring(0, idx) + next + en.substring(idx + 1);
-      if (!spellSpotRealWords.contains(shown)) break;
+      if (!spellSpotRealWords.contains(shown) && !spellSpotIsWordForm(shown)) {
+        break;
+      }
     }
-    if (spellSpotRealWords.contains(shown)) {
+    if (spellSpotRealWords.contains(shown) || spellSpotIsWordForm(shown)) {
       // 兜底（如 pet 只能换成 pat、them 只能换成 then）：从末位往前，换成不成词的字母。
       search:
       for (final idx in all.reversed) {
         for (final n in const ['q', 'z', 'x']) {
           final cand = en.substring(0, idx) + n + en.substring(idx + 1);
-          if (!spellSpotRealWords.contains(cand)) {
+          if (!spellSpotRealWords.contains(cand) &&
+              !spellSpotIsWordForm(cand)) {
             shown = cand;
             break search;
           }
