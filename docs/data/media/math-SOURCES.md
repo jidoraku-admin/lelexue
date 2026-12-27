@@ -26,3 +26,4 @@
 | `ma-u7-clip-01-50aaaf02-v3.mp4` | 讲解片 | v3 | 410.13 | 7981352 | `50aaaf02df3d262830069b6cb18e450afdcf335d74987fba9aebea4bf5b12cca` | `ma-u7-clip-01-50aaaf02-v3.vtt`（5719 字节） | 83 | 数学-第七单元-复习与关联-第三版 |
 | `ma-u7-clip-02-073e8cc3-v3.mp4` | 讲解片 | v3 | 203.92 | 6784635 | `073e8cc3ad5f75d2104fcdfb389426ecbd927bbc0e81c10420b3654ccb871658` | `ma-u7-clip-02-073e8cc3-v3.vtt`（3215 字节） | 47 | 数学-第七单元-数学广角搭配问题-第三版 |
 | `ma-u7-clip-03-fe10f1be-v3.mp4` | 讲解片 | v3 | 118.5 | 3323721 | `fe10f1be321a6c2caf7b8f4e7ee4562cd731b2c39a16300276de7601b4fb1d7d` | `ma-u7-clip-03-fe10f1be-v3.vtt`（1478 字节） | 22 | 数学-第七单元-比赛场次-第三版 |
+| `ma-u7-story-01-93ce8d5d-v1.mp4` | 故事片 | v1 | 158.0 | 10314385 | `93ce8d5d6c5a25f97db8cb51091b37871de91e6dd03c4c843d5f4b05f0011729` | `ma-u7-story-01-93ce8d5d-v1.vtt`（694 字节） | 12 | ma7合成-1227-B/整片-v2（归航的地图），原样复制 |
