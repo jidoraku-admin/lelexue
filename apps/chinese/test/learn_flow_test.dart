@@ -71,8 +71,17 @@ void main() {
     addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(_app());
     await t.pumpAndSettle();
+    // 单元页最上方有「看故事」卡片时（只在单元页出现，课页不出现），第 1 课可能
+    // 落在首屏之下：先滚到再点。进课后第一项仍须是「学」。
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('lesson-1')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lesson-1')));
     await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('unit-story-film')), findsNothing);
     expect(find.byKey(const ValueKey('step-learn-todo')), findsOneWidget);
 
     await t.scrollUntilVisible(
