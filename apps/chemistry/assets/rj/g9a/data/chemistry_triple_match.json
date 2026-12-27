@@ -1188,6 +1188,18 @@
       ]
     },
     {
+      "id": "tm-u03-k007-d",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 4,
+      "title": "三合一消除：钡、锂、铂的名称与符号",
+      "explain": "元素符号第一个字母大写、第二个字母小写，不要把 Ba、Li、Pt 写成全大写。",
+      "groups": [
+        {"id": "el4-ba", "name": "钡", "symbol": "Ba", "picture": "🎆", "reason": "钡元素的符号是 Ba，第二个字母小写，含钡的化合物在烟花里能发出绿色的光。"},
+        {"id": "el4-li", "name": "锂", "symbol": "Li", "picture": "🔋", "reason": "锂元素的符号是 Li，第二个字母小写，手机和电动车的锂电池里含有锂。"},
+        {"id": "el4-pt", "name": "铂", "symbol": "Pt", "picture": "💍", "reason": "铂元素的符号是 Pt，第二个字母小写，铂俗称白金，常用来做首饰。"}
+      ]
+    },
+    {
       "id": "tm-u02-k003",
       "knowledgePointId": "chemistry.g9.v1.u02.k003",
       "level": 1,
