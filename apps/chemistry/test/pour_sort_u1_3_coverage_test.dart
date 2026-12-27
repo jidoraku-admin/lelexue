@@ -1,0 +1,53 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+const _dir = 'assets/rj/g9a/data';
+
+Set<String> _keys(String file, String listKey) => {
+  for (final q
+      in (jsonDecode(File('$_dir/$file').readAsStringSync()) as Map)[listKey]
+          as List)
+    '${(q as Map)['knowledgePointId']}|${q['level'] ?? 1}',
+};
+
+void main() {
+  test('第一～三单元每个出过三选一的知识点＋星级都有操作式关卡（不冒出三选一入口）', () {
+    // entry 只在操作式关覆盖某个星级时才收起该星级的三选一；并掉重复关后，每个有题的
+    // 知识点＋星级都必须仍有倒水、碎片拼词或三合一关，否则三选一入口会回来。
+    final covered = <String>{
+      for (final f
+          in Directory(_dir)
+              .listSync()
+              .map((e) => e.path)
+              .where(
+                (p) => RegExp(r'chemistry_pour_sort[^/]*\.json$').hasMatch(p),
+              ))
+        ..._keys(f.split('/data/').last, 'levels'),
+      ..._keys('chemistry_fragment_words.json', 'levels'),
+      ..._keys('chemistry_triple_match.json', 'levels'),
+    };
+    final need = <String>{
+      ..._keys('chemistry_lesson_questions.json', 'questions'),
+    };
+    for (var u = 1; u <= 3; u++) {
+      final d = jsonDecode(
+        File('$_dir/chemistry_unit${u}_questions.json').readAsStringSync(),
+      ) as Map;
+      for (final s in d['sets'] as List) {
+        for (final q in (s as Map)['questions'] as List) {
+          need.add('${(q as Map)['knowledgePointId']}|${q['level'] ?? 1}');
+        }
+      }
+    }
+    final missing =
+        need
+            .where(
+              (k) => RegExp(r'\.u0[1-3]\.').hasMatch(k) && !covered.contains(k),
+            )
+            .toList()
+          ..sort();
+    expect(missing, isEmpty);
+  });
+}
