@@ -318,7 +318,96 @@
      "skim": true
     }
    ],
-   "thumb": "thumb/unit4.svg"
+   "thumb": "thumb/unit4.svg",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u04.story",
+    "title": "许愿瓶的小脾气",
+    "url": "ch/ch-u4-story-01-5efc7696-v1.mp4",
+    "durationSec": 137,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 8420,
+      "text": "读童话，编童话"
+     },
+     {
+      "startMs": 8420,
+      "endMs": 13880,
+      "text": "树下冒出一只小瓶子"
+     },
+     {
+      "startMs": 13880,
+      "endMs": 22210,
+      "text": "会说话的许愿瓶"
+     },
+     {
+      "startMs": 22210,
+      "endMs": 31920,
+      "text": "第一个愿望走了样"
+     },
+     {
+      "startMs": 31920,
+      "endMs": 39800,
+      "text": "大苹果滚个不停"
+     },
+     {
+      "startMs": 39800,
+      "endMs": 46470,
+      "text": "童话的想象真奇妙"
+     },
+     {
+      "startMs": 46470,
+      "endMs": 53720,
+      "text": "葫芦变宝贝，蟋蟀去旅行"
+     },
+     {
+      "startMs": 53720,
+      "endMs": 62470,
+      "text": "自己动手更踏实"
+     },
+     {
+      "startMs": 62470,
+      "endMs": 72010,
+      "text": "小芽自己浇菜园"
+     },
+     {
+      "startMs": 72010,
+      "endMs": 81720,
+      "text": "善良又真诚"
+     },
+     {
+      "startMs": 81720,
+      "endMs": 93430,
+      "text": "想一想谁善良、谁真诚"
+     },
+     {
+      "startMs": 93430,
+      "endMs": 100720,
+      "text": "编童话，先选词语"
+     },
+     {
+      "startMs": 100720,
+      "endMs": 110100,
+      "text": "有谁？在哪？发生什么？"
+     },
+     {
+      "startMs": 110100,
+      "endMs": 116350,
+      "text": "故事有头有尾"
+     },
+     {
+      "startMs": 116350,
+      "endMs": 124390,
+      "text": "题目居中，改一改"
+     },
+     {
+      "startMs": 124390,
+      "endMs": 134520,
+      "text": "读童话，编童话"
+     }
+    ],
+    "version": 1
+   }
   },
   {
    "unit": 5,
