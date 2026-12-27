@@ -13,6 +13,7 @@ List<WordDragItem> wordDragItemsFromUnit(
   int seed = 0,
   int count = 12,
   int? lesson,
+  int minLength = 0,
 }) {
   // [lesson] 为课号（从 1 起）时只取本课和已学过各课的词（本课在前，不够一局用前面课补），
   // 课内练的「认读」用它做到按课全覆盖又不提前出现后面课的词。
@@ -43,6 +44,15 @@ List<WordDragItem> wordDragItemsFromUnit(
         audioId: w.en,
       ),
     );
+  }
+  // 考场首式用较长的词（EN-T-658）：够数才筛，不够就不筛。
+  if (minLength > 0) {
+    final longer = items.where((i) => i.word.length >= minLength).toList();
+    if (longer.length >= count) {
+      items
+        ..clear()
+        ..addAll(longer);
+    }
   }
   final List<WordDragItem> picked;
   if (!scoped) {
