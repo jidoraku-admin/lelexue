@@ -204,14 +204,14 @@
     },
     {
      "id": "u5-s6",
-     "en": "It's yellow.",
-     "zh": "它是黄色的。",
+     "en": "It's red and pink.",
+     "zh": "它是红色和粉色的。",
      "lesson": 1
     },
     {
      "id": "u5-s7",
-     "en": "It's green.",
-     "zh": "它是绿色的。",
+     "en": "What colour is blue?",
+     "zh": "蓝色是什么颜色？",
      "lesson": 1
     }
    ]
@@ -253,6 +253,12 @@
      "en": "How many apples?",
      "zh": "有多少个苹果？",
      "lesson": 2
+    },
+    {
+     "id": "u6-s7",
+     "en": "I'm six years old.",
+     "zh": "我六岁了。",
+     "lesson": 1
     }
    ]
   }
