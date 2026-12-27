@@ -193,6 +193,75 @@
    ]
   }
  ],
+ "storyFilm": {
+  "id": "english.pep.g3a.u4.story",
+  "title": "一粒不肯发芽的种子",
+  "url": "en/en-u4-story-01-837b568a-v2.mp4",
+  "durationSec": 73,
+  "subtitles": [
+   {
+    "startMs": 0,
+    "endMs": 7790,
+    "text": "学水果和帮助植物"
+   },
+   {
+    "startMs": 7790,
+    "endMs": 13330,
+    "text": "种子一直不发芽"
+   },
+   {
+    "startMs": 13330,
+    "endMs": 16330,
+    "text": "我们能怎么帮忙？"
+   },
+   {
+    "startMs": 16330,
+    "endMs": 19960,
+    "text": "植物需要空气、水和阳光"
+   },
+   {
+    "startMs": 19960,
+    "endMs": 22960,
+    "text": "我们可以给花浇水"
+   },
+   {
+    "startMs": 22960,
+    "endMs": 29380,
+    "text": "种子发芽了"
+   },
+   {
+    "startMs": 29380,
+    "endMs": 32380,
+    "text": "我们可以种新树"
+   },
+   {
+    "startMs": 32380,
+    "endMs": 40460,
+    "text": "小树结出了苹果"
+   },
+   {
+    "startMs": 40460,
+    "endMs": 53790,
+    "text": "你喜欢苹果吗？喜欢"
+   },
+   {
+    "startMs": 53790,
+    "endMs": 58500,
+    "text": "还有香蕉、葡萄、橙子"
+   },
+   {
+    "startMs": 58500,
+    "endMs": 63420,
+    "text": "不喜欢，我喜欢香蕉"
+   },
+   {
+    "startMs": 63420,
+    "endMs": 70590,
+    "text": "植物和我们互相帮助"
+   }
+  ],
+  "version": 2
+ },
  "sentenceZh": {
   "Do you like apples?": "你喜欢苹果吗？",
   "Yes, I do.": "是的，我喜欢。",
