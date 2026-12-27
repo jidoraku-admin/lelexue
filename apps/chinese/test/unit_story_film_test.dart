@@ -32,9 +32,13 @@ const _film = {
 
 TextbookToc _toc({bool withFilm = true}) {
   final j = _json('$testVolumeDir/toc.json');
+  final first = (j['units'] as List).cast<Map<String, dynamic>>().first;
+  // 第一单元（单元页默认打开的单元）：有片用测试片；没片就去掉 storyFilm，
+  // 不依赖真实目录里哪几个单元已接片（以后接第 4～8 单元也不用改这里）。
   if (withFilm) {
-    (j['units'] as List).cast<Map<String, dynamic>>().first['storyFilm'] =
-        _film;
+    first['storyFilm'] = _film;
+  } else {
+    first.remove('storyFilm');
   }
   return TextbookToc.fromJson(j);
 }
