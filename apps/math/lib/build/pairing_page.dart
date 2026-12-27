@@ -544,7 +544,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(grown ? '🌿' : '❔'),
+          Text(grown ? '🌿' : '？'),
           CustomPaint(
             size: const Size(24, 24),
             painter: _GarmentPainter(

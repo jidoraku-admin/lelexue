@@ -7,6 +7,8 @@ library;
 
 import 'dart:convert';
 
+import 'package:shared/progress/lesson_lamps.dart';
+
 import 'progress.dart';
 import 'unit.dart';
 import 'unlock_all.dart';
@@ -246,6 +248,21 @@ List<Lesson> lessonsOf(Unit unit, {Map<String, String> banks = const {}}) {
   return lessons;
 }
 
+/// 步骤自己的星级（EN-T-694）：只读本步骤关卡的记录，不借旧关星数。灯与「本课完成」只用它。
+int lessonStepOwnStars(Progress p, LessonStep step) =>
+    p.stars[step.level.id] ?? 0;
+
+/// 本课自己的星级（各步自有星级的最小值），不借旧关星数。
+int lessonOwnStars(Progress p, Lesson lesson) {
+  if (lesson.steps.isEmpty) return 0;
+  var min = 3;
+  for (final s in lesson.steps) {
+    final v = lessonStepOwnStars(p, s);
+    if (v < min) min = v;
+  }
+  return min;
+}
+
 /// 课星级 ＝ 各步星级的最小值。
 int lessonStars(Progress p, Lesson lesson, {Unit? unit}) {
   if (lesson.steps.isEmpty) return 0;
@@ -319,7 +336,8 @@ bool lessonStepUnlocked(
 /// 有学习记录，或老用户该课已有星级，视为已学。
 bool lessonLearned(Progress p, Lesson lesson, {Unit? unit}) {
   if (p.hasLearned(lesson.number)) return true;
-  return lessonStars(p, lesson, unit: unit) > 0;
+  // 灯只认本课自己的事实：不借同单元旧关的星数（EN-T-694）。
+  return lessonOwnStars(p, lesson) > 0;
 }
 
 /// 练习是否要先去学：该单元有学习内容、本课未学，且未开 LELEXUE_UNLOCK_ALL。
@@ -354,27 +372,28 @@ class LessonLights {
   int get litCount => [learn, practice, challenge].where((e) => e).length;
 }
 
-LessonLights lessonLights(Progress p, Lesson lesson, {Unit? unit}) =>
-    LessonLights(
-      learn: lessonLearned(p, lesson, unit: unit),
-      practice: lessonStars(p, lesson, unit: unit) > 0,
-      challenge: p.hasChallenged(lesson.number),
-    );
+LessonLights lessonLights(Progress p, Lesson lesson, {Unit? unit}) {
+  // 走共享统一判定（S-81-b）；事实只来自本课自己的记录。
+  final j = judgeLessonLamps(
+    LessonLampFacts(
+      learned: lessonLearned(p, lesson, unit: unit),
+      practiced: lessonOwnStars(p, lesson) > 0,
+      dared: p.hasChallenged(lesson.number),
+    ),
+  );
+  return LessonLights(learn: j.learn, practice: j.practice, challenge: j.dare);
+}
 
 /// 课页「下一步」（EN-T-455）：学 → 玩一个 → 本课小测，取第一个未完成的。
 enum LessonNext { learn, play, quiz, done }
 
 /// 「玩一个」的完成口径：本课任一非小测步骤已有星级。
-bool lessonPlayDone(Progress p, Lesson lesson, {Unit? unit}) =>
-    lesson.steps.any(
-      (s) => s.kind != LessonStepKind.quiz && lessonStepStars(p, s, unit) > 0,
-    );
+bool lessonPlayDone(Progress p, Lesson lesson, {Unit? unit}) => lesson.steps
+    .any((s) => s.kind != LessonStepKind.quiz && lessonStepOwnStars(p, s) > 0);
 
 /// 小测完成：小测步骤已有星级。
-bool lessonQuizDone(Progress p, Lesson lesson, {Unit? unit}) =>
-    lesson.steps.any(
-      (s) => s.kind == LessonStepKind.quiz && lessonStepStars(p, s, unit) > 0,
-    );
+bool lessonQuizDone(Progress p, Lesson lesson, {Unit? unit}) => lesson.steps
+    .any((s) => s.kind == LessonStepKind.quiz && lessonStepOwnStars(p, s) > 0);
 
 /// 下一步：无学习内容的单元跳过「学」；无小测的课玩完即 [LessonNext.done]。
 LessonNext lessonNext(

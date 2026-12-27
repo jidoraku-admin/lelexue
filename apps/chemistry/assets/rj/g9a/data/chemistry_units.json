@@ -768,7 +768,76 @@
           "label": "排序"
         }
       ],
-      "thumbnail": "images/units/unit06.svg"
+      "thumbnail": "images/units/unit06.svg",
+      "storyFilm": {
+        "id": "chemistry.rj.g9a.u06.story",
+        "title": "黑与亮的兄弟",
+        "url": "cd/cd-u6-story-01-8223f5fe-v6.mp4",
+        "durationSec": 154,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 13210,
+            "text": "学习碳和碳的氧化物"
+          },
+          {
+            "startMs": 13210,
+            "endMs": 21790,
+            "text": "金刚石：天然存在的最硬的物质"
+          },
+          {
+            "startMs": 21790,
+            "endMs": 30500,
+            "text": "石墨：很软，能导电"
+          },
+          {
+            "startMs": 30500,
+            "endMs": 45250,
+            "text": "碳原子的排列方式不同"
+          },
+          {
+            "startMs": 45250,
+            "endMs": 59500,
+            "text": "木炭的吸附性"
+          },
+          {
+            "startMs": 59500,
+            "endMs": 69130,
+            "text": "常温下碳不活泼"
+          },
+          {
+            "startMs": 69130,
+            "endMs": 84090,
+            "text": "木炭还原氧化铜"
+          },
+          {
+            "startMs": 84090,
+            "endMs": 100260,
+            "text": "二氧化碳和一氧化碳"
+          },
+          {
+            "startMs": 100260,
+            "endMs": 117930,
+            "text": "二氧化碳不支持燃烧"
+          },
+          {
+            "startMs": 117930,
+            "endMs": 126060,
+            "text": "检验二氧化碳"
+          },
+          {
+            "startMs": 126060,
+            "endMs": 136770,
+            "text": "一氧化碳有毒，要通风"
+          },
+          {
+            "startMs": 136770,
+            "endMs": 151520,
+            "text": "低碳行动"
+          }
+        ],
+        "version": 6
+      }
     },
     {
       "unit": 7,
