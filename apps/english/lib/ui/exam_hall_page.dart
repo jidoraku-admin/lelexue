@@ -2,6 +2,7 @@ import 'package:lelexue_english/ui/en_tile.dart';
 
 import '../feedback_entry.dart';
 
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -65,6 +66,7 @@ class _ExamHallPageState extends State<ExamHallPage> {
 
   @override
   void dispose() {
+    _cancelSpeakTimers();
     _speech.dispose();
     super.dispose();
   }
@@ -107,12 +109,40 @@ class _ExamHallPageState extends State<ExamHallPage> {
     _listenClicks = 0;
   }
 
+  final List<Timer> _speakTimers = [];
+
+  void _cancelSpeakTimers() {
+    for (final t in _speakTimers) {
+      t.cancel();
+    }
+    _speakTimers.clear();
+  }
+
+  /// 读本题的音频；摆放的双指令依次读两句（中间隔开一点）。
+  void _speakStage(ExamStage s) {
+    _cancelSpeakTimers();
+    if (s is ListenPlaceStage) {
+      final ids = s.round.current.audioIds;
+      _speech.speak(ids.first);
+      for (var i = 1; i < ids.length; i++) {
+        final id = ids[i];
+        _speakTimers.add(
+          Timer(Duration(milliseconds: 2400 * i), () {
+            if (mounted) _speech.speak(id);
+          }),
+        );
+      }
+      return;
+    }
+    _speech.speak(_audio(s));
+  }
+
   /// 当前题要读的音频文本（拼词读词、拼句读句、摆放读指令）。
   void _speakCurrent() {
     final r = _round;
     if (r == null) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _round == r && !_finished) _speech.speak(_audio(r.stage));
+      if (mounted && _round == r && !_finished) _speakStage(r.stage);
     });
   }
 
@@ -137,7 +167,7 @@ class _ExamHallPageState extends State<ExamHallPage> {
           ? '换个简单点的：已经帮你减轻了一点。'
           : '再试一次，对的部分留着，不扣分。';
     });
-    if (ok) _speech.speak(_audio(s));
+    if (ok) _speakStage(s);
   }
 
   void _next() {
@@ -166,7 +196,9 @@ class _ExamHallPageState extends State<ExamHallPage> {
     if (s is SentenceBlocksStage) return '把词块拖进空格，拼成一句话';
     if (s is ListenPlaceStage) {
       // 不再把位置名一个个列在题面上（列出来就能对着中文答，不用听）；位置名只在场景里的格子上。
-      return '听指令，拿一张牌（牌都一样）放到对应的位置上（只放一张）';
+      return s.round.current.also == null
+          ? '听指令，拿一张牌（牌都一样）放到对应的位置上（只放一张）'
+          : '听两句指令，拿两张牌（牌都一样），分别放到对应的两个位置上';
     }
     return '';
   }
@@ -284,7 +316,7 @@ class _ExamHallPageState extends State<ExamHallPage> {
                 key: const ValueKey('exam-hall-listen'),
                 onPressed: () {
                   setState(() => _listenClicks++);
-                  _speech.speak(_audio(s));
+                  _speakStage(s);
                 },
                 icon: const Icon(Icons.volume_up),
                 label: const Text('再听一遍'),
@@ -298,7 +330,7 @@ class _ExamHallPageState extends State<ExamHallPage> {
                   ),
                   child: AudioCaption(
                     key: const ValueKey('exam-hall-audio-caption'),
-                    text: s.round.current.prompt,
+                    text: s.round.current.fullPrompt,
                     // 进题自动读一遍，再加上点「再听一遍」的次数（S-76-a：听满两遍才可看字）。
                     playedCount: _listenClicks + 1,
                     settings: englishCaptions,
