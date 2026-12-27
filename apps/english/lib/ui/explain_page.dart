@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/explain/explain_all.dart';
 import 'package:shared/story_film/story_film_all.dart';
+import 'package:shared/story_film/story_film_view.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/english_assets.dart';
@@ -112,10 +113,19 @@ class ExplainPage extends StatefulWidget {
 }
 
 /// 包一层后端：打开失败时通知页面，页面改回原来的图标卡片分屏讲解（EN-T-554）。
-class _ProbeBackend implements StoryFilmBackend {
+class _ProbeBackend implements StoryFilmBackend, StoryFilmViewProvider {
   _ProbeBackend(this._inner, this._onOpenFailed);
   final StoryFilmBackend _inner;
   final VoidCallback _onOpenFailed;
+
+  /// 透传内层后端的画面（EN-T-676）；内层没有画面时给空盒。
+  @override
+  Widget buildView() {
+    final i = _inner;
+    return i is StoryFilmViewProvider
+        ? (i as StoryFilmViewProvider).buildView()
+        : const SizedBox.shrink();
+  }
 
   @override
   Future<void> open(Uri uri) async {
@@ -163,15 +173,13 @@ class _ExplainPageState extends State<ExplainPage> {
     return StoryFilmConfig.resolve(clip.videoPath) != null;
   }
 
-  StoryFilmBackend _backend() => _ProbeBackend(
-    (widget.backendFactory ?? _defaultBackend)(),
-    () {
-      if (!mounted || _openFailed) return;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) setState(() => _openFailed = true);
+  StoryFilmBackend _backend() =>
+      _ProbeBackend((widget.backendFactory ?? _defaultBackend)(), () {
+        if (!mounted || _openFailed) return;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) setState(() => _openFailed = true);
+        });
       });
-    },
-  );
 
   @override
   Widget build(BuildContext context) {
