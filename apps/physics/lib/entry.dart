@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/widgets/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/progress/persistent_progress_storage.dart'
     show ProgressStorageHolder;
@@ -255,6 +256,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     var next = _growth;
     final before = next.level;
     for (final g in grants) {
+      if (!physicsGrantSendable(g)) continue;
       final (n, isNew) = next.record(g);
       if (isNew) _publisher.enqueue(g);
       next = n;
@@ -426,7 +428,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         PhysicsSettleScope(
           onSettled: (r) => _grant([
             MasteryGrant(
-              'physics.${PhysicsCatalog.current.unit(chapter).code}.${level.id}',
+              physicsKnowledgePointId(
+                PhysicsCatalog.current.unit(chapter).code,
+                level.id,
+              ),
               _settleLevel(r),
             ),
           ]),
@@ -491,7 +496,12 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   ) {
     if (!mounted) return;
     if (lesson > 0) _update(_progress.withLessonStep(ch, lesson, page));
-    _grant([MasteryGrant('physics.$unitCode.$page', _settleLevel(results))]);
+    _grant([
+      MasteryGrant(
+        physicsKnowledgePointId(unitCode, page),
+        _settleLevel(results),
+      ),
+    ]);
   }
 
   static int _settleLevel(List<bool> r) =>
@@ -746,14 +756,20 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     return (_learned(k), practiced, _progress.bosses.contains(ch));
   }
 
+  // 学练闯统一走共享判定（PH-IN-155）：整章 Boss 不是本课事实，闯灯照常显示但不参与课完成。
+  LessonLampState _lampStateOf(int ch, int l) {
+    final (a, b, c) = _lampsOf(ch, l);
+    return judgeLessonLamps(
+      LessonLampFacts(learned: a, practiced: b, dared: c, hasDare: false),
+    );
+  }
+
   // 单元页顶部「这个单元学了 N / M 课」（PH-IN-104）：课学完＝学、练、闯三盏灯都亮。
   Widget _unitLearned(int ch) {
     final total = physicsLessons[ch]!.length;
-    var n = 0;
-    for (var l = 1; l <= total; l++) {
-      final (a, b, c) = _lampsOf(ch, l);
-      if (a && b && c) n++;
-    }
+    final n = countDoneLessons([
+      for (var l = 1; l <= total; l++) _lampStateOf(ch, l),
+    ]);
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Text(
@@ -777,11 +793,11 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         fit: BoxFit.cover,
         placeholderBuilder: (_) => const SizedBox.shrink(),
       ),
-      status: learned && practiced
-          ? UnitStatus.done
-          : (learned || practiced
-                ? UnitStatus.inProgress
-                : UnitStatus.notStarted),
+      status: switch (_lampStateOf(ch, l).status) {
+        LessonLampStatus.done => UnitStatus.done,
+        LessonLampStatus.inProgress => UnitStatus.inProgress,
+        LessonLampStatus.notStarted => UnitStatus.notStarted,
+      },
       lights: [learned, practiced, dares],
       onTap: _learn.containsKey(k) ? () => _openLearn(ch, l) : null,
     );
