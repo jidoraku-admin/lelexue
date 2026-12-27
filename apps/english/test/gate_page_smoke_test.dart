@@ -29,10 +29,15 @@ void main() {
         await tester.pumpAndSettle();
         final doors =
             (((data['units'] as Map)['unit$u'] as Map)['doors'] as List);
-        for (final d in doors) {
+        // 6 扇门里随机抽 4 扇：每扇门按屏上有的正确钥匙来开。
+        for (var n = 0; n < 4; n++) {
           expect(tester.takeException(), isNull);
           expect(find.byKey(const Key('gate-pattern')), findsOneWidget);
-          final answer = (d as Map)['keys'][0] as String;
+          final answer =
+              [for (final d in doors) (d as Map)['keys'][0] as String]
+                  .firstWhere(
+                    (k) => find.byKey(Key('gate-key-$k')).evaluate().isNotEmpty,
+                  );
           await tester.ensureVisible(find.byKey(Key('gate-key-$answer')));
           await tester.tap(find.byKey(Key('gate-key-$answer')));
           await tester.pumpAndSettle();
@@ -49,14 +54,14 @@ void main() {
   test('U6 数字门用大字数字，不让孩子数点阵', () {
     final doors = (((data['units'] as Map)['unit6'] as Map)['doors'] as List);
     final badges = [for (final d in doors) (d as Map)['badge']];
-    expect(badges.whereType<String>().toSet(), {'5', '10'});
+    expect(badges.whereType<String>().toSet(), {'5', '10', '3', '8', '7'});
   });
 
-  test('六个单元每单元 3 扇门，三把钥匙互不相同，门上的词有配图', () {
+  test('六个单元每单元 6 扇门，三把钥匙互不相同，门上的词有配图', () {
     final units = data['units'] as Map;
     for (var u = 1; u <= 6; u++) {
       final doors = (units['unit$u'] as Map)['doors'] as List;
-      expect(doors.length, 3);
+      expect(doors.length, 6);
       for (final d in doors) {
         final keys = List<String>.from((d as Map)['keys'] as List);
         expect(keys.toSet().length, keys.length);
