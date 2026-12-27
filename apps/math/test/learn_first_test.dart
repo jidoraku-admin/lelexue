@@ -211,9 +211,12 @@ void main() {
       await tester.ensureVisible(first.first);
       await tester.tap(first.first);
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('下一题'));
+      final next = find.text('下一题').evaluate().isNotEmpty
+          ? find.text('下一题')
+          : find.text('我知道了');
+      await tester.ensureVisible(next);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('下一题'));
+      await tester.tap(next);
       await tester.pumpAndSettle();
     }
     expect(find.byKey(const Key('summary')), findsOneWidget);

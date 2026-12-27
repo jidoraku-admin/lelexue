@@ -21,7 +21,7 @@ Future<void> _play(WidgetTester t, String choice) async {
   for (var i = 0; i < 2; i++) {
     await t.tap(find.byKey(Key('option-$choice')));
     await t.pump();
-    await t.tap(find.text('下一题'));
+    await t.tap(find.text('下一题').evaluate().isNotEmpty ? find.text('下一题') : find.text('我知道了'));
     await t.pumpAndSettle();
   }
 }
