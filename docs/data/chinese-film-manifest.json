@@ -471,13 +471,13 @@
     {
       "unit": 7,
       "storyFilm": {
-        "id": null,
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "id": "chinese.tongbian.g3a.u07.story",
+        "version": 2,
+        "file": "ch/ch-u7-story-01-11e2909f-v2.mp4",
+        "captions": "ch/ch-u7-story-01-11e2909f-v2.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {

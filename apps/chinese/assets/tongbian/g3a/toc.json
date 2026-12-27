@@ -631,7 +631,86 @@
      "stories": []
     }
    ],
-   "thumb": "thumb/unit7.svg"
+   "thumb": "thumb/unit7.svg",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u07.story",
+    "title": "森林音乐会",
+    "url": "ch/ch-u7-story-01-11e2909f-v2.mp4",
+    "durationSec": 119,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 8580,
+      "text": "积累好句，记下想法"
+     },
+     {
+      "startMs": 8580,
+      "endMs": 18040,
+      "text": "小芽当指挥"
+     },
+     {
+      "startMs": 18040,
+      "endMs": 28420,
+      "text": "微风轻轻柔柔"
+     },
+     {
+      "startMs": 28420,
+      "endMs": 36130,
+      "text": "狂风充满力量"
+     },
+     {
+      "startMs": 36130,
+      "endMs": 42800,
+      "text": "雨点滴滴答答"
+     },
+     {
+      "startMs": 42800,
+      "endMs": 49720,
+      "text": "小溪淙淙，河水哗哗"
+     },
+     {
+      "startMs": 49720,
+      "endMs": 59760,
+      "text": "小鸟叽叽喳喳"
+     },
+     {
+      "startMs": 59760,
+      "endMs": 67390,
+      "text": "叠词有节奏"
+     },
+     {
+      "startMs": 67390,
+      "endMs": 74970,
+      "text": "摘抄喜欢的句子"
+     },
+     {
+      "startMs": 74970,
+      "endMs": 82760,
+      "text": "写感受，注出处，分类抄"
+     },
+     {
+      "startMs": 82760,
+      "endMs": 91180,
+      "text": "留心身边的小事"
+     },
+     {
+      "startMs": 91180,
+      "endMs": 100260,
+      "text": "把想法写下来"
+     },
+     {
+      "startMs": 100260,
+      "endMs": 110390,
+      "text": "写清问题和办法"
+     },
+     {
+      "startMs": 110390,
+      "endMs": 116890,
+      "text": "积累好句，记下想法"
+     }
+    ],
+    "version": 2
+   }
   },
   {
    "unit": 8,
