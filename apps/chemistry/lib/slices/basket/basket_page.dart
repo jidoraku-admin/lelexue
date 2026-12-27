@@ -7,6 +7,9 @@ import '../chem_settlement.dart';
 import '../lab_art/lab_art.dart';
 import '../report_entry.dart';
 
+/// 放错时卡片、篮子和文字提示共用的红色。
+const Color _wrongColor = Color(0xFFC62828);
+
 /// C-R1 分类篮：把物品卡放进篮子（拖过去，或先点卡再点篮子）。
 /// 放错卡片回到待分类并提示判据，不扣分、不计时；放对卡片落入篮子并显示依据。
 /// 每张卡首次放置计一次作答（questionId 为物品 id），重放不再计。
@@ -29,6 +32,8 @@ class _BasketPageState extends State<BasketPage> {
   String? _selected;
   String? _hint;
   String? _lastReason;
+  String? _wrongCard; // 刚放错的卡片与篮子：红框，和文字提示同色
+  String? _wrongBasket;
 
   @override
   void initState() {
@@ -57,6 +62,8 @@ class _BasketPageState extends State<BasketPage> {
     }
     setState(() {
       _selected = null;
+      _wrongCard = ok ? null : itemId;
+      _wrongBasket = ok ? null : basketId;
       if (ok) {
         _placed[itemId] = basketId;
         _hint = null;
@@ -100,10 +107,6 @@ class _BasketPageState extends State<BasketPage> {
         ),
       );
     }
-    final tray = [
-      for (final i in _group)
-        if (!_placed.containsKey(i.id)) i,
-    ];
     if (_done) {
       return LessonScaffold(
         subject: 'chemistry',
@@ -152,7 +155,18 @@ class _BasketPageState extends State<BasketPage> {
               child: Wrap(
                 spacing: 8,
                 runSpacing: 8,
-                children: [for (final i in tray) _card(i)],
+                // 每张卡有固定槽位：放走一张后其余卡片不重排，避免拖错。
+                children: [
+                  for (final i in _group)
+                    SizedBox(
+                      key: Key('basket-slot-${i.id}'),
+                      width: 150,
+                      height: 130,
+                      child: _placed.containsKey(i.id)
+                          ? null
+                          : Center(child: _card(i)),
+                    ),
+                ],
               ),
             ),
             if (_hint != null)
@@ -161,7 +175,7 @@ class _BasketPageState extends State<BasketPage> {
                 child: Text(
                   _hint!,
                   key: const Key('basket-hint'),
-                  style: const TextStyle(color: LxColors.text),
+                  style: const TextStyle(color: _wrongColor),
                 ),
               ),
             if (_lastReason != null)
@@ -199,15 +213,21 @@ class _BasketPageState extends State<BasketPage> {
 
   Widget _card(BasketItem i) {
     final selected = _selected == i.id;
+    final wrong = _wrongCard == i.id;
     final chip = Material(
       color: selected ? LxColors.brandAccent : LxColors.background,
-      borderRadius: BorderRadius.circular(8),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+        side: wrong
+            ? const BorderSide(color: _wrongColor, width: 3)
+            : BorderSide.none,
+      ),
       child: InkWell(
         key: Key('basket-card-${i.id}'),
         borderRadius: BorderRadius.circular(8),
         onTap: () => setState(() => _selected = selected ? null : i.id),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48, maxWidth: 220),
+          constraints: const BoxConstraints(minHeight: 48, maxWidth: 150),
           child: Padding(
             padding: const EdgeInsets.all(10),
             child: Column(
@@ -250,9 +270,12 @@ class _BasketPageState extends State<BasketPage> {
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               border: Border.all(
-                color: candidates.isNotEmpty
+                color: _wrongBasket == b.id
+                    ? _wrongColor
+                    : candidates.isNotEmpty
                     ? LxColors.brandAccent
                     : LxColors.textSecondary,
+                width: _wrongBasket == b.id ? 3 : 1,
               ),
               borderRadius: BorderRadius.circular(8),
             ),
