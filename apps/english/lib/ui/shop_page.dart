@@ -1,6 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 
+import '../data/caption_store.dart';
 import '../data/english_assets.dart';
+import '../data/speech_player.dart';
 import '../domain/word_art_index.dart' show wordArtAssetFor;
 import '../feedback_entry.dart';
 
@@ -10,6 +13,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../domain/learn_content.dart';
 import '../domain/shop_order_round.dart';
 import 'english_settlement.dart';
+import 'exam_hall_page.dart' show examCaptionMinHeight;
 import 'lx_loading_view.dart';
 import 'word_icon.dart';
 
@@ -29,6 +33,9 @@ class ShopPage extends StatefulWidget {
   final List<ShopGood>? goods;
   final int seed;
 
+  /// 点了喇叭并等够一句话的时间才算「听完」，才开放挑货（不听看不到顾客要什么）。
+  static Duration heardDelay = const Duration(milliseconds: 1600);
+
   /// assets/data/pep/unit1.json → unit1。
   static String unitKeyFor(String assetPath) => assetPath
       .substring(assetPath.lastIndexOf('/') + 1)
@@ -44,6 +51,20 @@ class _ShopPageState extends State<ShopPage> {
   bool _loaded = false;
   String? _message;
   int _seed = 0;
+  final SpeechPlayer _speech = SpeechPlayer();
+
+  /// 本单已听的遍数；字幕由共通 AudioCaption 控制（听满两遍才可看字）。
+  int _listens = 0;
+
+  bool _heard = false;
+  Timer? _heardTimer;
+
+  /// 顾客点单的英文句子：不显示中文，要靠听（或听满两遍后看字）。
+  static String orderSentence(List<ShopGood> wanted) {
+    final names = wanted.map((g) => g.en).toList();
+    final text = names.length == 1 ? names.first : names.join(' and ');
+    return '${text[0].toUpperCase()}${text.substring(1)}, please.';
+  }
 
   @override
   void initState() {
@@ -74,14 +95,47 @@ class _ShopPageState extends State<ShopPage> {
     });
   }
 
+  @override
+  void dispose() {
+    _heardTimer?.cancel();
+    _speech.dispose();
+    super.dispose();
+  }
+
+  /// 念顾客点单并记一遍；念完（等够一句话的时间）才能挑货。
+  void _listen() {
+    final r = _round;
+    if (r == null || r.finished) return;
+    _speech.speak(orderSentence(r.current.wanted));
+    _heardTimer?.cancel();
+    _heardTimer = Timer(ShopPage.heardDelay, () {
+      if (mounted) setState(() => _heard = true);
+    });
+    setState(() {
+      _listens++;
+      _heard = false;
+    });
+  }
+
   void _start() {
     final r = ShopOrderRound(_all, seed: _seed++);
     _round = r.orders.isEmpty ? null : r;
     _message = null;
+    _listens = 0;
+    _heard = false;
+    if (_round != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _listen();
+      });
+    }
   }
 
   void _submit() {
     final r = _round!;
+    if (!_heard) {
+      setState(() => _message = '先听顾客点了什么，再挑货。');
+      return;
+    }
     if (r.basket.isEmpty) {
       setState(() => _message = '先从货架上挑商品放进篮子。');
       return;
@@ -89,6 +143,13 @@ class _ShopPageState extends State<ShopPage> {
     final wrong = r.wrongItems;
     final miss = r.missing;
     final ok = r.submit();
+    if (ok && !r.finished) {
+      _listens = 0;
+      _heard = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _listen();
+      });
+    }
     setState(() {
       _message = ok
           ? '成交！'
@@ -145,14 +206,37 @@ class _ShopPageState extends State<ShopPage> {
       report: englishReportButton(gameId: 'shop'),
       body: ListView(
         children: [
-          Text(
-            '顾客点单：${o.wanted.map((g) => '${g.en}（${g.zh}）').join(' + ')}',
-            key: const Key('shop-order'),
-            textAlign: TextAlign.center,
-            style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 18),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text('顾客说：'),
+              LxIconButton(
+                key: const Key('shop-listen'),
+                tooltip: '听顾客点单',
+                icon: Icons.volume_up,
+                onPressed: _listen,
+              ),
+            ],
           ),
+          // 看字展开时不推动下面的货架（与考场一致，EN-T-564）。
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: examCaptionMinHeight),
+            child: AudioCaption(
+              key: const Key('shop-order'),
+              text: orderSentence(o.wanted),
+              playedCount: _listens,
+              settings: englishCaptions,
+              resetKey: '${r.index}-$_seed',
+            ),
+          ),
+          if (!_heard)
+            Text(
+              _listens == 0 ? '先点喇叭听顾客点单，听完再挑货' : '正在听……听完就能挑货了',
+              key: const Key('shop-listen-first'),
+              textAlign: TextAlign.center,
+            ),
           const SizedBox(height: 12),
-          const Text('货架（点一下放进篮子，再点拿出来）', textAlign: TextAlign.center),
+          const Text('货架（听完后点一下放进篮子，再点拿出来）', textAlign: TextAlign.center),
           const SizedBox(height: 8),
           Wrap(
             alignment: WrapAlignment.center,
@@ -164,6 +248,10 @@ class _ShopPageState extends State<ShopPage> {
                   g,
                   picked: r.basket.contains(g),
                   onTap: () => setState(() {
+                    if (!_heard) {
+                      _message = '先听顾客点了什么，再挑货。';
+                      return;
+                    }
                     r.toggle(g);
                     _message = null;
                   }),
