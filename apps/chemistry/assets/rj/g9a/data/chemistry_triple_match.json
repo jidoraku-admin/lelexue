@@ -1224,6 +1224,18 @@
       ]
     },
     {
+      "id": "tm-u03-k007-g",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 7,
+      "title": "三合一消除：硼、钨、溴的名称与符号",
+      "explain": "元素符号第一个字母大写、第二个小写：硼是 B（只有一个字母），钨是 W（来自拉丁名，别写成 Wu），溴是 Br。",
+      "groups": [
+        {"id": "el7-b", "name": "硼", "symbol": "B", "picture": "🧪", "reason": "硼元素的符号是 B，只有一个字母要大写，硼砂和硼酸常用在玻璃器皿的制造里。"},
+        {"id": "el7-w", "name": "钨", "symbol": "W", "picture": "💡", "reason": "钨元素的符号是 W，钨的熔点很高，所以常用来做白炽灯的灯丝。"},
+        {"id": "el7-br", "name": "溴", "symbol": "Br", "picture": "🧴", "reason": "溴元素的符号是 Br，第二个字母小写，溴是常温下少见的红棕色液态非金属。"}
+      ]
+    },
+    {
       "id": "tm-u02-k003",
       "knowledgePointId": "chemistry.g9.v1.u02.k003",
       "level": 1,
