@@ -145,7 +145,7 @@
      "pattern": "Plants need ___.",
      "keys": [
       "Plants need water.",
-      "Plants need sun.",
+      "Plants need bananas.",
       "Plants needs water."
      ],
      "explain": "Plants 是复数，need 不加 s；门上画的是水 water。"
@@ -200,7 +200,8 @@
       "I'm six years old.",
       "I am five year old."
      ],
-     "explain": "说年龄用 I'm ... years old.；门上画的是数字 five。"
+     "explain": "说年龄用 I'm ... years old.；门上画的是数字 five。",
+     "badge": "5"
     },
     {
      "id": "u6-door2",
@@ -211,7 +212,8 @@
       "I have nine yuan.",
       "I has ten yuan."
      ],
-     "explain": "I 后面用 have；门上画的是数字 ten。"
+     "explain": "I 后面用 have；门上画的是数字 ten。",
+     "badge": "10"
     },
     {
      "id": "u6-door3",

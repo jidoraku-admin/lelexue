@@ -72,10 +72,18 @@ void main() {
 
     await tapKey('right1'); // 门 1 开了
     expect(find.byKey(const Key('gate-unlocked')), findsOneWidget);
+    // EN-T-626：「下一扇门」按钮上必须看得见字。
+    expect(find.text('下一扇门'), findsOneWidget);
     await next();
     expect(find.text('守卫 2 / 3'), findsOneWidget);
     await tapKey('wrongA2'); // 门 2 第一次错，仍可再选
     expect(find.byKey(const Key('gate-retry')), findsOneWidget);
+    // EN-T-626：提示随选错的钥匙变化（词不对让看图），不直接给答案。
+    expect(find.textContaining('对不上'), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('gate-retry'))).data,
+      isNot(contains('right2')),
+    );
     expect(find.byKey(const Key('gate-next')), findsNothing);
     await tapKey('wrongB2'); // 第二次错，被拦下
     expect(find.byKey(const Key('gate-message')), findsOneWidget);
