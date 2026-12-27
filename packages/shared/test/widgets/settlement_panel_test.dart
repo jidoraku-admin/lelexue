@@ -99,7 +99,10 @@ void main() {
         const SettlementPanel(firstTryCorrect: 0, total: 6, completed: true),
       ),
     );
-    expect(find.text('调整之后做成了'), findsOneWidget);
+    expect(find.text('这一关还没过，再试一次'), findsOneWidget);
+    expect(find.text('再试一次，就能拿到星星'), findsOneWidget);
+    expect(find.textContaining('做成了'), findsNothing);
+    expect(find.textContaining('搭对了'), findsNothing);
     expect(find.textContaining('别灰心'), findsNothing);
     await tester.pumpWidget(
       _wrap(
@@ -110,6 +113,36 @@ void main() {
     expect(settlementHeadline(1, completed: true), '做成了，再练一练更好');
     expect(settlementHeadline(1), '再练一练就更好了');
   });
+
+  testWidgets('S-76-o：1 星、3 星标题不变，没完成不变，均无副文案', (tester) async {
+    await tester.pumpWidget(_wrap(
+        const SettlementPanel(firstTryCorrect: 2, total: 6, completed: true)));
+    expect(find.text('做成了，再练一练更好'), findsOneWidget);
+    expect(find.text('再试一次，就能拿到星星'), findsNothing);
+    await tester.pumpWidget(_wrap(
+        const SettlementPanel(firstTryCorrect: 6, total: 6, completed: true)));
+    expect(find.text('太棒了！'), findsOneWidget);
+    expect(find.text('再试一次，就能拿到星星'), findsNothing);
+    await tester.pumpWidget(
+        _wrap(const SettlementPanel(firstTryCorrect: 0, total: 6)));
+    expect(find.text('别灰心，再来一次'), findsOneWidget);
+    expect(find.text('再试一次，就能拿到星星'), findsNothing);
+  });
+
+  for (final c in [
+    ('1 星', 2, true, 'settlement_completed_one_star'),
+    ('3 星', 6, true, 'settlement_completed_three_star'),
+    ('没完成', 0, false, 'settlement_not_completed'),
+  ]) {
+    testWidgets('S-76-o golden：${c.$1}', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(420, 640));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(_wrap(SettlementPanel(
+          firstTryCorrect: c.$2, total: 6, completed: c.$3)));
+      await expectLater(find.byType(MaterialApp),
+          matchesGoldenFile('goldens/${c.$4}.png'));
+    });
+  }
 
   testWidgets('S-76-g golden：完成但 0 星', (tester) async {
     await tester.binding.setSurfaceSize(const Size(420, 640));
