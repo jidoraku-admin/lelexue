@@ -24,9 +24,27 @@ void main() {
       find.byKey(const Key('ras-hint'), skipOffstage: false),
       findsOneWidget,
     );
+    // 没有设备识别时，跟读后要选「刚才听到的是哪一句」，不是点一下就过。
+    expect(find.byKey(const Key('ras-sentence')), findsOneWidget);
+    expect(find.text('听一听，再大声跟着读一遍'), findsOneWidget);
     await t.tap(self);
     await t.pump(const Duration(milliseconds: 300));
-    expect(find.byKey(const Key('ras-sentence')), findsOneWidget);
+    expect(find.byKey(const Key('ras-pick-title')), findsOneWidget);
+    final opts = find.byWidgetPredicate(
+      (w) =>
+          w.key is ValueKey &&
+          '${(w.key as ValueKey).value}'.startsWith('ras-opt-'),
+    );
+    expect(opts, findsNWidgets(3));
+    // 最多选错一次，第二次一定能进入下一句（选对，或错两次先记住往下）。
+    await t.tap(opts.first);
+    await t.pump(const Duration(milliseconds: 300));
+    if (find.byKey(const Key('ras-pick-title')).evaluate().isNotEmpty) {
+      await t.tap(opts.at(1));
+      await t.pump(const Duration(milliseconds: 300));
+    }
+    expect(find.byKey(const Key('ras-pick-title')), findsNothing);
+    expect(find.byKey(const Key('ras-self')), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 }
