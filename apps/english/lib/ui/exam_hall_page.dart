@@ -196,13 +196,9 @@ class _ExamHallPageState extends State<ExamHallPage> {
     if (s is SentenceBlocksStage) return '把词块拖进空格，拼成一句话';
     if (s is ListenPlaceStage) {
       // 不再把位置名一个个列在题面上（列出来就能对着中文答，不用听）；位置名只在场景里的格子上。
-<<<<<<< HEAD
       return s.round.current.also == null
-          ? '听指令，拿一张「指」牌，放到对应的位置上（只放一张）'
-          : '听两句指令，拿两张「指」牌，分别放到对应的两个位置上';
-=======
-      return '听指令，拿一张牌（牌都一样）放到对应的位置上（只放一张）';
->>>>>>> origin/main
+          ? '听指令，拿一张牌（牌都一样）放到对应的位置上（只放一张）'
+          : '听两句指令，拿两张牌（牌都一样），分别放到对应的两个位置上';
     }
     return '';
   }
