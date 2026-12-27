@@ -70,8 +70,10 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
   }
 
   void _start(Map<String, dynamic> data) {
-    final items = spellSpotItemsFromJson(data);
-    _round = items == null ? null : SpellSpotRound(items: items, seed: _seed);
+    final items = spellSpotItemsFromJson(data, seed: _seed);
+    _round = items == null
+        ? null
+        : SpellSpotRound(items: items, questions: 8, seed: _seed);
     _seed++;
     _notice = null;
     _finished = false;
