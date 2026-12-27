@@ -1260,6 +1260,18 @@
       ]
     },
     {
+      "id": "tm-u03-k007-j",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 10,
+      "title": "三合一消除：氯、砷、镓的名称与符号",
+      "explain": "元素符号第一个字母大写、第二个小写：氯是 Cl，砷是 As，镓是 Ga，三个都是两个字母，别把第二个字母也写成大写。",
+      "groups": [
+        {"id": "el10-cl", "name": "氯", "symbol": "Cl", "picture": "🧪", "reason": "氯元素的符号是 Cl，第二个字母小写，氯气可以给自来水消毒。"},
+        {"id": "el10-as", "name": "砷", "symbol": "As", "picture": "⚠️", "reason": "砷元素的符号是 As，第二个字母小写，砷的化合物有毒，要远离。"},
+        {"id": "el10-ga", "name": "镓", "symbol": "Ga", "picture": "🌡️", "reason": "镓元素的符号是 Ga，第二个字母小写，镓熔点很低，放在手心就会化。"}
+      ]
+    },
+    {
       "id": "tm-u02-k003",
       "knowledgePointId": "chemistry.g9.v1.u02.k003",
       "level": 1,
