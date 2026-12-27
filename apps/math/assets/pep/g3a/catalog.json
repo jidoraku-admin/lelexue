@@ -66,71 +66,71 @@
       "storyFilm": {
         "id": "math.g3.v1.u01.story",
         "title": "影子城堡的入口",
-        "url": "ma/ma-u1-story-01-0508d1f7-v3.mp4",
-        "durationSec": 61,
+        "url": "ma/ma-u1-story-01-3347fef3-v6.mp4",
+        "durationSec": 71,
         "subtitles": [
           {
             "startMs": 0,
-            "endMs": 5292,
+            "endMs": 5290,
             "text": "从不同方向看物体"
           },
           {
-            "startMs": 5292,
-            "endMs": 9292,
+            "startMs": 5290,
+            "endMs": 9290,
             "text": "门的形状要求"
           },
           {
-            "startMs": 9292,
-            "endMs": 14333,
+            "startMs": 9290,
+            "endMs": 13750,
             "text": "正方体的特征"
           },
           {
-            "startMs": 14333,
-            "endMs": 19375,
+            "startMs": 13750,
+            "endMs": 18790,
             "text": "平放长方体的形状"
           },
           {
-            "startMs": 19375,
-            "endMs": 23792,
+            "startMs": 18790,
+            "endMs": 23210,
             "text": "圆柱的形状"
           },
           {
-            "startMs": 23792,
-            "endMs": 28792,
+            "startMs": 23210,
+            "endMs": 28210,
             "text": "观察位置影响形状"
           },
           {
-            "startMs": 28792,
-            "endMs": 33792,
+            "startMs": 28210,
+            "endMs": 33210,
             "text": "从前面看圆柱"
           },
           {
-            "startMs": 33792,
-            "endMs": 39958,
+            "startMs": 33210,
+            "endMs": 40210,
             "text": "正方形的面：正方体或长方体"
           },
           {
-            "startMs": 39958,
-            "endMs": 45792,
+            "startMs": 40210,
+            "endMs": 50090,
             "text": "长方体有六个面"
           },
           {
-            "startMs": 45792,
-            "endMs": 50792,
+            "startMs": 50090,
+            "endMs": 57670,
             "text": "相对面相同"
           },
           {
-            "startMs": 50792,
-            "endMs": 54792,
+            "startMs": 57670,
+            "endMs": 62960,
             "text": "门开了！"
           },
           {
-            "startMs": 54792,
-            "endMs": 59333,
+            "startMs": 62960,
+            "endMs": 68920,
             "text": "认清物体的方法"
           }
         ],
-        "version": 3
+        "version": 6
       }
     },
     {
@@ -232,8 +232,8 @@
       "storyFilm": {
         "id": "math.g3.v1.u02.story",
         "title": "算对船票上的题",
-        "url": "ma/ma-u2-story-01-c46d9f09-v3.mp4",
-        "durationSec": 112,
+        "url": "ma/ma-u2-story-01-1664db48-v6.mp4",
+        "durationSec": 125,
         "subtitles": [
           {
             "startMs": 0,
@@ -242,61 +242,61 @@
           },
           {
             "startMs": 8250,
-            "endMs": 16333,
+            "endMs": 16330,
             "text": "船票上的三道题"
           },
           {
-            "startMs": 16333,
-            "endMs": 26167,
+            "startMs": 16330,
+            "endMs": 34580,
             "text": "现在船上有多少位乘客？"
           },
           {
-            "startMs": 26167,
-            "endMs": 35708,
+            "startMs": 34580,
+            "endMs": 44120,
             "text": "只有加减，从左往右算"
           },
           {
-            "startMs": 35708,
-            "endMs": 42417,
+            "startMs": 44120,
+            "endMs": 50790,
             "text": "只有乘除，也从左往右算"
           },
           {
-            "startMs": 42417,
-            "endMs": 51625,
+            "startMs": 50790,
+            "endMs": 60000,
             "text": "一共有多少盒酸奶？"
           },
           {
-            "startMs": 51625,
-            "endMs": 60875,
+            "startMs": 60000,
+            "endMs": 71830,
             "text": "先算乘法，再算加法"
           },
           {
-            "startMs": 60875,
-            "endMs": 73792,
+            "startMs": 71830,
+            "endMs": 84710,
             "text": "先乘除，后加减"
           },
           {
-            "startMs": 73792,
-            "endMs": 84208,
+            "startMs": 84710,
+            "endMs": 95130,
             "text": "能装几盒桃子？"
           },
           {
-            "startMs": 84208,
-            "endMs": 92625,
+            "startMs": 95130,
+            "endMs": 103550,
             "text": "画线段图"
           },
           {
-            "startMs": 92625,
-            "endMs": 102625,
+            "startMs": 103550,
+            "endMs": 113510,
             "text": "有括号，先算括号里的"
           },
           {
-            "startMs": 102625,
-            "endMs": 109958,
+            "startMs": 113510,
+            "endMs": 122390,
             "text": "先括号，再乘除，后加减"
           }
         ],
-        "version": 3
+        "version": 6
       }
     },
     {
@@ -393,71 +393,71 @@
       "storyFilm": {
         "id": "math.g3.v1.u03.story",
         "title": "给大家伙找座位",
-        "url": "ma/ma-u3-story-01-4425b1f2-v3.mp4",
-        "durationSec": 67,
+        "url": "ma/ma-u3-story-01-ea28e6d0-v5.mp4",
+        "durationSec": 84,
         "subtitles": [
           {
             "startMs": 0,
-            "endMs": 6958,
+            "endMs": 7380,
             "text": "学习单位和称象方法"
           },
           {
-            "startMs": 6958,
-            "endMs": 12000,
+            "startMs": 7380,
+            "endMs": 12590,
             "text": "如何安排座位"
           },
           {
-            "startMs": 12000,
-            "endMs": 17042,
+            "startMs": 12590,
+            "endMs": 18380,
             "text": "小蚂蚁想坐最前面"
           },
           {
-            "startMs": 17042,
-            "endMs": 23125,
+            "startMs": 18380,
+            "endMs": 26380,
             "text": "小狗想坐中间"
           },
           {
-            "startMs": 23125,
-            "endMs": 28167,
+            "startMs": 26380,
+            "endMs": 32800,
             "text": "大象想坐最后面"
           },
           {
-            "startMs": 28167,
-            "endMs": 33208,
+            "startMs": 32800,
+            "endMs": 38180,
             "text": "小蚂蚁长约3毫米"
           },
           {
-            "startMs": 33208,
-            "endMs": 38250,
+            "startMs": 38180,
+            "endMs": 44850,
             "text": "小狗高约3分米"
           },
           {
-            "startMs": 38250,
-            "endMs": 43292,
+            "startMs": 44850,
+            "endMs": 49890,
             "text": "大象高约3米"
           },
           {
-            "startMs": 43292,
-            "endMs": 48333,
+            "startMs": 49890,
+            "endMs": 55810,
             "text": "克、千克和吨"
           },
           {
-            "startMs": 48333,
-            "endMs": 53375,
+            "startMs": 55810,
+            "endMs": 63640,
             "text": "单位换算"
           },
           {
-            "startMs": 53375,
-            "endMs": 59583,
+            "startMs": 63640,
+            "endMs": 75640,
             "text": "曹冲称象方法"
           },
           {
-            "startMs": 59583,
-            "endMs": 64583,
+            "startMs": 75640,
+            "endMs": 82350,
             "text": "学会单位和称象方法"
           }
         ],
-        "version": 3
+        "version": 5
       }
     },
     {
