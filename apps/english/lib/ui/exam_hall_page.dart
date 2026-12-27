@@ -62,7 +62,10 @@ class _ExamHallPageState extends State<ExamHallPage> {
   @override
   void initState() {
     super.initState();
-    _seed = widget.seed;
+    // 默认（0）每次进来换一批题，不再两局完全一样（EN-T-658）。
+    _seed = widget.seed != 0
+        ? widget.seed
+        : DateTime.now().millisecondsSinceEpoch % 100000;
   }
 
   @override
