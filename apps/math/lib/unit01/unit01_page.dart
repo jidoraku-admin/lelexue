@@ -609,11 +609,13 @@ class _Unit01PageState extends State<Unit01Page> {
                 ),
                 const SizedBox(height: 8),
               ],
-              LxButton.primary(
-                key: const Key('math-next-item'),
-                onPressed: _next,
-                label: '下一题',
-              ),
+              // MA-185 ⑥：答错时讲解卡自带「我知道了」继续键，不再并排放第二个前进键。
+              if (_solved)
+                LxButton.primary(
+                  key: const Key('math-next-item'),
+                  onPressed: _next,
+                  label: '下一题',
+                ),
             ],
           ],
         ),
