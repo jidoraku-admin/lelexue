@@ -64,6 +64,8 @@ void _solve(ExamStage s) {
     }
   } else if (s is ListenPlaceStage) {
     s.engine.place(s.round.current.slot, s.round.current.item);
+    final also = s.round.current.also;
+    if (also != null) s.engine.place(also.slot, also.item);
   }
   expect(s.noteResult(s.engine.submit().completed), isTrue);
 }
