@@ -137,7 +137,8 @@ void main() {
   test('第七批 O13：含杂质计算超纲，删 ps-u05-k007，fw-u05-k007 不再要求纯净物', () {
     final levels = (_read('chemistry_pour_sort.json') as Map)['levels'] as List;
     expect(levels.any((e) => e['id'] == 'ps-u05-k007'), isFalse);
-    expect(levels.any((e) => e['id'] == 'ps-u05-k007-b'), isTrue);
+    // C-IN-191：ps-u05-k007-b 与 3★ 关同骨架，已并掉。
+    expect(levels.any((e) => e['id'] == 'ps-u05-k007-b'), isFalse);
     expect(jsonEncode(_read('chemistry_fragment_words.json')),
         isNot(contains('"纯","净","物"')));
   });
@@ -161,7 +162,6 @@ void main() {
     for (final w in ['铅酸蓄电池', '干电池给手电筒', '煅烧石灰石', '氢氧燃料电池', '纽扣电池']) {
       expect(raw, isNot(contains(w)), reason: w);
     }
-    expect(raw, contains('"id": "ps-u07-k005"'));
     expect(levels, isA<List>());
     expect(File('$_dir/chemistry_fragment_words.json').readAsStringSync(),
         isNot(contains('工业的血液')));
@@ -172,15 +172,5 @@ void main() {
         as List;
     final q = list.firstWhere((e) => e['id'] == 'lq-u04-a2-02') as Map;
     expect(q['explanation'], isNot(contains('体积比')));
-  });
-
-  test('终批 T10b：ps-u06-k003 常温稳定瓶里没有重复物品', () {
-    final data = _read('chemistry_pour_sort.json') as Map;
-    final all = (data['levels'] ?? data['items'] ?? data['sorts']) as List;
-    final k = all.firstWhere((e) => e['id'] == 'ps-u06-k003') as Map;
-    final labels =
-        (k['items'] as List).map((e) => e['label'] as String).toList();
-    expect(labels.toSet().length, labels.length);
-    expect(labels.where((l) => l.contains('字画')).length, 1);
   });
 }

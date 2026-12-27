@@ -72,7 +72,7 @@ void main() {
     ]) {
       expect(s.contains(w), isFalse, reason: w);
     }
-    expect(s.contains('"id": "ps-u07-k005"'), isTrue);
+    // C-IN-191：ps-u07-k005 是纯词条归类，已并掉；能量变化的 3★ 关保留在补充文件里。
   });
 
   test('T6：学页、讲解、倒水分类不再出现教材没有的小卵石/石英砂/蓬松棉', () {

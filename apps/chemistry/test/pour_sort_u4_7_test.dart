@@ -69,7 +69,7 @@ void main() {
     expect(missing, isEmpty);
   });
 
-  test('第四单元倒水关：每瓶至少 2 项（重玩单：单项瓶靠排除法就能猜）', () {
+  test('第四～七单元倒水关：每瓶至少 2 项（重玩单：单项瓶靠排除法就能猜）', () {
     final bad = <String>[];
     for (final f in [
       'chemistry_pour_sort.json',
@@ -78,7 +78,11 @@ void main() {
       final d = jsonDecode(File('$_dir/$f').readAsStringSync()) as Map;
       for (final l in d['levels'] as List) {
         l as Map;
-        if (!(l['knowledgePointId'] as String).contains('.u04.')) continue;
+        if (!RegExp(r'\.u0[4-7]\.').hasMatch(l['knowledgePointId'] as String)) {
+          continue;
+        }
+        // 做反应看读数的 invariant 关，一瓶一项是它的玩法，不在此列。
+        if (l['mode'] != null) continue;
         final n = <String, int>{
           for (final b in l['bottles'] as List) (b as Map)['id'] as String: 0,
         };
