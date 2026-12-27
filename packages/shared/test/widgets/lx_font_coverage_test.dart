@@ -16,6 +16,10 @@ const _knownGaps = <int>{
   0x23E9, 0x20E3,
   // U+9FFF 是语文 word_chain_rule.dart 里的 CJK 区间上界，仅比较用，不显示（S-56-c）。
   0x9FFF,
+  // S-81-c：收紧检查后新暴露的文本符号，其余已由 add_fallback_glyphs.py 补入字体。
+  // DejaVu 也没有的字符，需各科改用图标或字体已有字符（属各科范围）：
+  // 物理数据 ⛰ U+26F0（⛏ U+26CF 与 ❔ U+2754 已由各科移除）。
+  0x26F0,
 };
 
 Set<int> _cmap(Uint8List d) {
@@ -58,8 +62,13 @@ Set<int> _cmap(Uint8List d) {
 }
 
 // 由彩色 emoji 字体负责的符号，不要求在中文字体里。
-bool _emojiLike(int c) =>
-    c >= 0x1F000 || (c >= 0x2600 && c <= 0x27BF) || c == 0x200D || c == 0xFE0F;
+// S-81-c：只豁免默认就按 emoji 呈现的字符；★ ✓ ✗ ❤ ☁ 等文本呈现的符号会触发
+// Noto Sans Symbols2 回退（网页版请求 fonts.gstatic.com），必须在自带字体里。
+const _emojiPresentation = <int>{
+  0x2705, 0x2728, 0x2753, 0x2795, 0x2796, 0x26A1, 0x26AA, 0x26AB,
+  0x26BD, 0x26F5, 0x26FD, 0x200D, 0xFE0F,
+};
+bool _emojiLike(int c) => c >= 0x1F000 || _emojiPresentation.contains(c);
 
 void main() {
   test('五科数据与界面字符串用到的字符都在中文字体子集里（S-56-b/c，除已知缺口）', () {
