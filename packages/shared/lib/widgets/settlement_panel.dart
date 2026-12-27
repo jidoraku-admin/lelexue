@@ -26,8 +26,9 @@ MascotPose settlementPose(int stars) => switch (stars) {
   _ => MascotPose.think,
 };
 
-/// 标题按「是否做成」取（S-76-g）：做成了（学科传 completed: true）一律肯定语，0 星也写「调整之后做成了」；
-/// 只有真的没做成（先到这里、中途退出）才用鼓励语「别灰心，再来一次」。
+/// 标题按「是否做成」取（S-76-g、S-76-o）：做成了（学科传 completed: true）1 星以上用肯定语；
+/// 0 星＝没有一次通过，如实说「这一关还没过」并鼓励再试，不写「做成了」；
+/// 真的没做成（中途退出）用「别灰心，再来一次」。
 String settlementHeadline(int stars, {bool completed = false}) {
   if (!completed) {
     return switch (stars) {
@@ -41,9 +42,13 @@ String settlementHeadline(int stars, {bool completed = false}) {
     3 => '太棒了！',
     2 => '做得不错！',
     1 => '做成了，再练一练更好',
-    _ => '调整之后做成了',
+    _ => '这一关还没过，再试一次',
   };
 }
+
+/// 完成但 0 星时的副文案（S-76-o）：说明可以再试、再试就能拿星；其余情况不显示。
+String? settlementSubline(int stars, {bool completed = false}) =>
+    completed && stars == 0 ? '再试一次，就能拿到星星' : null;
 
 /// 本局学到的一个知识点：标题 + 各科已有的讲解文字（不另写）。
 class SettlementLearnedItem {
@@ -123,6 +128,14 @@ class SettlementPanel extends StatelessWidget {
       ),
     ),
     const SizedBox(height: 12),
+    if (settlementSubline(stars, completed: completed) case final sub?) ...[
+      Text(
+        sub,
+        textAlign: TextAlign.center,
+        style: const TextStyle(fontSize: 16, color: LxColors.textSecondary),
+      ),
+      const SizedBox(height: 8),
+    ],
     LxStars(count: stars, size: 44),
     const SizedBox(height: 8),
     Text(
