@@ -109,12 +109,14 @@ class _GatePageState extends State<GatePage>
 
   String? _lastWrong;
 
-  /// 按选错的那把钥匙给提示：词不对就让看图，句型不对就让对门牌；不直接给答案。
+  /// 按选错的那把钥匙给提示：词不对就让看图；句型不对就指出钥匙里哪里和门牌对不上
+  /// （词形、顺序或多少了词），不直接给答案（EN-T-664）。
   String _retryHint(GateDoor d) {
     final i = _lastWrong == null ? -1 : d.keys.indexOf(_lastWrong!);
-    return i == 1
-        ? '锁没打开，这把钥匙作废了。钥匙里的词和门上的图对不上，再看看门上画的是什么。'
-        : '锁没打开，这把钥匙作废了。钥匙里的句子和门牌句型不一样，再对对门牌上的句型。';
+    if (i == 1) {
+      return '锁没打开，这把钥匙作废了。钥匙里的词和门上的图对不上，再看看门上画的是什么。';
+    }
+    return '锁没打开，这把钥匙作废了。${gateGrammarHint(d.answer, i < 0 ? d.keys.last : d.keys[i])}';
   }
 
   void _next() => setState(() {
@@ -309,4 +311,32 @@ class _GatePageState extends State<GatePage>
     }),
     onBack: () => Navigator.of(context).maybePop(),
   );
+}
+
+/// 钥匙 [wrong] 和正确句子 [right] 比较，说出语法上哪一处不对（不说出正确写法）。
+String gateGrammarHint(String right, String wrong) {
+  List<String> toks(String x) => [
+    for (final t in x.split(RegExp(r'\s+')))
+      if (t.isNotEmpty) t,
+  ];
+  String bare(String t) => t.replaceAll(RegExp(r'[.,?!]'), '').toLowerCase();
+  final a = toks(right), b = toks(wrong);
+  if (a.length == b.length) {
+    final sameSet =
+        ([for (final t in a) bare(t)]..sort()).join(' ') ==
+        ([for (final t in b) bare(t)]..sort()).join(' ');
+    if (sameSet) return '钥匙里的词都对，但顺序不对，读一读门牌句型，句子该怎么排？';
+    for (var k = 0; k < a.length; k++) {
+      if (bare(a[k]) != bare(b[k])) {
+        return '钥匙里的「${bare(b[k])}」用得不对，和门牌句型对一对，这个词该换成什么形式？';
+      }
+    }
+  }
+  // 句子长短不同：指出第一处对不上的词。
+  for (var k = 0; k < b.length; k++) {
+    if (k >= a.length || bare(a[k]) != bare(b[k])) {
+      return '钥匙里「${bare(b[k])}」这里和门牌句型对不上，是不是多了或少了一个词？';
+    }
+  }
+  return '钥匙里的句子和门牌句型不一样，再对对门牌上的句型。';
 }
