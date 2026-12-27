@@ -15,7 +15,8 @@ Future<void> pumpPhone(WidgetTester tester) async {
   await tester.pumpWidget(
     MaterialApp(
       home: buildSubjectEntry(
-        tocLoader: testTocLoader,
+        // 只拍提示卡：目录去掉 storyFilm，首屏不出「看故事」卡片，golden 不随接片变化。
+        tocLoader: testTocLoaderWithoutStoryFilms,
         userId: UserId('s-minor'),
         subject: SubjectCode.chinese,
         onExit: () {},
