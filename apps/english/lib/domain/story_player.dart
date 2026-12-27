@@ -21,16 +21,19 @@ class SubtitleCue {
 
   bool get isSilent => en.isEmpty && zh.isEmpty;
 
-  /// 把占位替换为玩家名；名字为空则保持原样。
+  /// 把占位替换为玩家名；名字为空时用称呼代替（英文 friend、中文 小朋友），不把 {name} 原样露给孩子。
   SubtitleCue withPlayerName(String name) {
-    if (name.isEmpty) return this;
-    String sub(String s) =>
-        s.replaceAll('{name}', name).replaceAll('___', name);
+    final hasName = name.isNotEmpty;
+    String sub(String s, String fallback) {
+      final replaced = s.replaceAll('{name}', hasName ? name : fallback);
+      return hasName ? replaced.replaceAll('___', name) : replaced;
+    }
+
     return SubtitleCue(
       shot: shot,
       duration: duration,
-      en: sub(en),
-      zh: sub(zh),
+      en: sub(en, 'friend'),
+      zh: sub(zh, '小朋友'),
     );
   }
 }
