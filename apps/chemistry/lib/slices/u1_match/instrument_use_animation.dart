@@ -48,7 +48,7 @@ const List<LabInstrument> _arts = [
   LabInstrument.cylinder,
   LabInstrument.gasJar,
   LabInstrument.lamp,
-  LabInstrument.dropperBottle,
+  LabInstrument.dropper,
   LabInstrument.beaker,
 ];
 

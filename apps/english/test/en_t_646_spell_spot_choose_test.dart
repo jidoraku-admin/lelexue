@@ -28,7 +28,7 @@ void main() {
     }
   });
 
-  test('三选一选项：含正确字母和错写字母，三个互不相同', () {
+  test('三选一选项：含正确字母，不含屏幕上已错写的字母，三个互不相同', () {
     for (final w in ['mouth', 'small', 'pet', 'them', 'bird', 'apple']) {
       final it = spellSpotItemsFromJson({
         'words': [
@@ -38,7 +38,7 @@ void main() {
       expect(it.options.length, 3);
       expect(it.options.toSet().length, 3, reason: w);
       expect(it.options, contains(it.word[it.wrongIndex]));
-      expect(it.options, contains(it.shown[it.wrongIndex]));
+      expect(it.options, isNot(contains(it.shown[it.wrongIndex])));
     }
   });
 
