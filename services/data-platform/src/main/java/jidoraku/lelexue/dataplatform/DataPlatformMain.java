@@ -66,6 +66,8 @@ public final class DataPlatformMain {
             server.createContext(MasterySummaryQuery.PATH,
                     new MasterySummaryQuery(sessions, new JdbcGuardianLinks(identityDs), ds).httpHandler());
         }
+        FilmUrlSigner films = FilmUrlSigner.fromEnv(System.getenv(), clock);
+        server.createContext(FilmUrlSigner.PATH, films.httpHandler());
         server.createContext("/healthz", ex -> {
             try (ex) {
                 byte[] ok = "ok".getBytes();
