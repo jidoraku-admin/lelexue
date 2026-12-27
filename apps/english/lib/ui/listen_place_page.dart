@@ -215,8 +215,8 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
               children: [
                 Text(
                   item.also == null
-                      ? '听指令：拿一张「指」牌，放到对应的位置上（只放一张）'
-                      : '听两句指令，拿两张「指」牌，分别放到对应的两个位置上',
+                      ? '听指令：拿一张牌（牌都一样）放到对应的位置上（只放一张）'
+                      : '听两句指令，拿两张牌（牌都一样），分别放到对应的两个位置上',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: LxTheme.fontFamily,
