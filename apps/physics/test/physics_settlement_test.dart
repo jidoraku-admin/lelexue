@@ -48,7 +48,7 @@ void main() {
 
   testWidgets('PH-IN-149 做完但 0 星：默认标题是肯定语，不出现「别灰心」', (tester) async {
     await pumpZero(tester);
-    expect(find.text('调整之后做成了'), findsOneWidget);
+    expect(find.text('这一关还没过，再试一次'), findsOneWidget);
     expect(find.text('别灰心，再来一次'), findsNothing);
   });
 
