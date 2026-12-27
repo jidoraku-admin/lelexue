@@ -509,7 +509,76 @@
           "label": "排序"
         }
       ],
-      "thumbnail": "images/units/unit04.svg"
+      "thumbnail": "images/units/unit04.svg",
+      "storyFilm": {
+        "id": "chemistry.rj.g9a.u04.story",
+        "title": "一杯水的来历",
+        "url": "cd/cd-u4-story-01-3e3787ad-v2.mp4",
+        "durationSec": 148,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 12000,
+            "text": "学习自然界的水"
+          },
+          {
+            "startMs": 12000,
+            "endMs": 24380,
+            "text": "天然水里有杂质"
+          },
+          {
+            "startMs": 24380,
+            "endMs": 36050,
+            "text": "加明矾，静置沉降"
+          },
+          {
+            "startMs": 36050,
+            "endMs": 47090,
+            "text": "过滤"
+          },
+          {
+            "startMs": 47090,
+            "endMs": 58220,
+            "text": "活性炭吸附"
+          },
+          {
+            "startMs": 58220,
+            "endMs": 71510,
+            "text": "硬水和软水"
+          },
+          {
+            "startMs": 71510,
+            "endMs": 84390,
+            "text": "蒸馏"
+          },
+          {
+            "startMs": 84390,
+            "endMs": 99770,
+            "text": "氢气燃烧生成水"
+          },
+          {
+            "startMs": 99770,
+            "endMs": 111520,
+            "text": "电解水"
+          },
+          {
+            "startMs": 111520,
+            "endMs": 122850,
+            "text": "检验两种气体"
+          },
+          {
+            "startMs": 122850,
+            "endMs": 136680,
+            "text": "化学式表示什么"
+          },
+          {
+            "startMs": 136680,
+            "endMs": 145350,
+            "text": "水由氢、氧元素组成"
+          }
+        ],
+        "version": 2
+      }
     },
     {
       "unit": 5,
