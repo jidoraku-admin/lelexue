@@ -2,7 +2,7 @@
  "edition": "pep",
  "authored_by": "ai",
  "validation": "passed",
- "note": "遗迹修复（EN-T-622）：每单元 3 块石板，每块是一段短对话，缺 1–2 句；从候选句里选回缺的句子（候选含干扰句）。gaps 是缺句的下标，distractors 是干扰句（功能和缺句不同，放进哪个缺口都不对）。新单元只改此文件。",
+ "note": "遗迹修复（EN-T-622）：每单元 3 块石板，每块是一段短对话，缺 1–2 句；从候选句里选回缺的句子（候选含干扰句）。gaps 是缺句的下标，distractors 是干扰句（功能和缺句不同，放进哪个缺口都不对）。新单元只改此文件。；EN-T-638：U2 第 1 块石板只留「No, it's my cousin.」一个缺句（原两空可互换）",
  "units": {
   "unit1": {
    "slabs": [
@@ -71,11 +71,11 @@
       "No, it's my cousin."
      ],
      "gaps": [
-      1,
       3
      ],
      "distractors": [
-      "I have a big family."
+      "I have a big family.",
+      "Bye!"
      ]
     },
     {
