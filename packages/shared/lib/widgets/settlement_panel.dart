@@ -52,6 +52,9 @@ class SettlementLearnedItem {
   final String explanation;
 }
 
+/// 固定按钮时内容区至少要有的高度（够放乐乐、标题、星级与一行成绩），不够就整页滚动。
+const double _kMinPinnedContentHeight = 300;
+
 class SettlementPanel extends StatelessWidget {
   const SettlementPanel({
     super.key,
@@ -99,7 +102,15 @@ class SettlementPanel extends StatelessWidget {
         final compact = box.maxHeight.isFinite &&
             box.maxWidth < 600 &&
             (box.maxHeight < 600 || box.maxHeight < 600 * scale);
-        if (pinActions) return _buildPinned(stars, shown, compact);
+        // 固定按钮只在剩余高度够放下内容区时才用（S-81-a）：嵌进课页壳后可用高度常被
+        // 外层固定底栏吃掉，若仍固定按钮，内容区视口会被挤成 0 高，星与列表不可见也滚不动。
+        final buttons = (onNext != null ? 1 : 0) +
+            (onReplay != null ? 1 : 0) +
+            (onBackToLesson != null ? 1 : 0);
+        final actionsH = buttons * 60.0 + 16;
+        final canPin = !box.maxHeight.isFinite ||
+            box.maxHeight - actionsH >= _kMinPinnedContentHeight;
+        if (pinActions && canPin) return _buildPinned(stars, shown, compact);
         return _buildScrolling(stars, shown, compact);
       },
     );
@@ -116,7 +127,7 @@ class SettlementPanel extends StatelessWidget {
             children: [
               ..._content(stars, shown, compact: compact),
               SizedBox(height: compact ? 16 : 24),
-              ..._actions(),
+              ..._actions(compact: compact),
             ],
           ),
         ),
