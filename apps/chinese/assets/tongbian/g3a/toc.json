@@ -426,7 +426,86 @@
     }
    ],
    "thumb": "thumb/unit5.svg",
-   "kind": "习作单元"
+   "kind": "习作单元",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u05.story",
+    "title": "草地换衣服了",
+    "url": "ch/ch-u5-story-01-84def556-v1.mp4",
+    "durationSec": 115,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 8420,
+      "text": "留心观察，写下发现"
+     },
+     {
+      "startMs": 8420,
+      "endMs": 16550,
+      "text": "早上，草地是绿的"
+     },
+     {
+      "startMs": 16550,
+      "endMs": 21300,
+      "text": "中午，草地变金黄"
+     },
+     {
+      "startMs": 21300,
+      "endMs": 27130,
+      "text": "傍晚，又变绿了"
+     },
+     {
+      "startMs": 27130,
+      "endMs": 35460,
+      "text": "蹲下来，凑近看"
+     },
+     {
+      "startMs": 35460,
+      "endMs": 42210,
+      "text": "花张开，草地金黄"
+     },
+     {
+      "startMs": 42210,
+      "endMs": 53090,
+      "text": "花合拢，草地变绿"
+     },
+     {
+      "startMs": 53090,
+      "endMs": 60590,
+      "text": "按顺序，看变化"
+     },
+     {
+      "startMs": 60590,
+      "endMs": 69260,
+      "text": "看清颜色和样子"
+     },
+     {
+      "startMs": 69260,
+      "endMs": 78890,
+      "text": "抓住动作"
+     },
+     {
+      "startMs": 78890,
+      "endMs": 89770,
+      "text": "用眼看，耳听，手摸，鼻闻"
+     },
+     {
+      "startMs": 89770,
+      "endMs": 100270,
+      "text": "用几句话写下来"
+     },
+     {
+      "startMs": 100270,
+      "endMs": 106150,
+      "text": "读一读，改一改"
+     },
+     {
+      "startMs": 106150,
+      "endMs": 112320,
+      "text": "留心观察有发现"
+     }
+    ],
+    "version": 1
+   }
   },
   {
    "unit": 6,
