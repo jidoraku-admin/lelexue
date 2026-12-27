@@ -6,13 +6,153 @@ import 'game_kit_bridge.dart' show EnglishKitScorer;
 
 /// 选项字母代入后会变成另一个真单词的词形（重玩复验见到的 net、sin、dock、beg 等），选项里要避开。
 const spellSpotOptionRealWords = {
-  'net', 'sin', 'dock', 'beg', 'pen', 'pet', 'pat', 'pin', 'pan', 'bad', //
-  'bed', 'big', 'bag', 'dig', 'dog', 'dad', 'did', 'den', 'ten', 'tan', 'tin',
-  'bat', 'bet', 'bit', 'but', 'cat', 'cut', 'cap', 'cup', 'cop', 'cot', 'hat',
-  'hit', 'hot', 'hut', 'hug', 'hen', 'leg', 'log', 'lip', 'lap', 'mat', 'men',
-  'met', 'mug', 'nod', 'nut', 'not', 'pig', 'pot', 'rat', 'red', 'rid', 'rug',
-  'run', 'sat', 'set', 'sit', 'sun', 'son', 'top', 'tip', 'tap', 'van', 'wet',
-  'win', 'yes', 'zip', 'duck', 'deck', 'luck', 'lock', 'rock', 'sock', 'neck',
+  'air',
+  'baby',
+  'bear',
+  'big',
+  'bog',
+  'bug',
+  'boar',
+  'can',
+  'cat',
+  'cut',
+  'cute',
+  'dad',
+  'dig',
+  'dog',
+  'dug',
+  'draw',
+  'eat',
+  'eyes',
+  'fast',
+  'farm',
+  'firm',
+  'form',
+  'give',
+  'grade',
+  'grape',
+  'grass',
+  'gripe',
+  'grope',
+  'hand',
+  'hard',
+  'have',
+  'help',
+  'hind',
+  'hive',
+  'hold',
+  'like',
+  'lion',
+  'make',
+  'mum',
+  'mike',
+  'name',
+  'need',
+  'new',
+  'none',
+  'now',
+  'old',
+  'one',
+  'pink',
+  'punk',
+  'pet',
+  'pen',
+  'pin',
+  'red',
+  'ref',
+  'sax',
+  'say',
+  'sea',
+  'sin',
+  'six',
+  'soy',
+  'some',
+  'sun',
+  'tall',
+  'ten',
+  'them',
+  'tree',
+  'two',
+  'white',
+  'year',
+  'yes',
+  'zoo',
+  'net',
+  'dock',
+  'beg',
+  'pat',
+  'pan',
+  'bad',
+  'bed',
+  'bag',
+  'den',
+  'tan',
+  'tin',
+  'bat',
+  'bet',
+  'bit',
+  'but',
+  'cap',
+  'cup',
+  'cop',
+  'cot',
+  'hat',
+  'hit',
+  'hot',
+  'hut',
+  'hug',
+  'hen',
+  'leg',
+  'log',
+  'lip',
+  'lap',
+  'mat',
+  'men',
+  'met',
+  'mug',
+  'nod',
+  'nut',
+  'not',
+  'pig',
+  'pot',
+  'rat',
+  'rid',
+  'rug',
+  'run',
+  'sat',
+  'set',
+  'sit',
+  'son',
+  'top',
+  'tip',
+  'tap',
+  'van',
+  'wet',
+  'win',
+  'zip',
+  'duck',
+  'deck',
+  'luck',
+  'lock',
+  'rock',
+  'sock',
+  'neck',
+};
+
+/// 儿童不宜的词形：任何情况下都不能当选项或错形（重玩复验见到 dick、sex 等）。
+const spellSpotNeverWords = {
+  'dick',
+  'sex',
+  'ass',
+  'tit',
+  'tits',
+  'hell',
+  'damn',
+  'gay',
+  'nike',
+  'sexy',
+  'poo',
+  'pee',
 };
 
 /// 一道找拼写错题：一个词被换掉一个字母，点出错的那个字母位置。
@@ -44,8 +184,10 @@ class SpellSpotItem {
   List<String> get options {
     final right = word[wrongIndex], bad = shown[wrongIndex];
     const vowels = 'aeiou', consonants = 'bcdfghjklmnpqrstvwxyz';
-    final pool = vowels.contains(right) ? vowels : consonants;
-    final start = word.codeUnits.fold<int>(0, (a, b) => a + b) % pool.length;
+    final base = vowels.contains(right) ? vowels : consonants;
+    // 同类字母避不开真词时，再用不容易成词的 y、w（元音位）或 q/x/z（辅音位）补。
+    final pool = base + (vowels.contains(right) ? 'yw' : 'qxz');
+    final start = word.codeUnits.fold<int>(0, (a, b) => a + b) % base.length;
     final distractors = <String>[];
     // 先避开错写字母和会成真词的字母；元音只有 5 个，不够时再放宽（先放宽错写字母，最后才放宽真词，因为真词会让正确答案有两个）。
     for (var level = 0; level < 3 && distractors.length < 2; level++) {
@@ -55,6 +197,7 @@ class SpellSpotItem {
         if (level < 1 && c == bad) continue;
         final form =
             word.substring(0, wrongIndex) + c + word.substring(wrongIndex + 1);
+        if (spellSpotNeverWords.contains(form)) continue;
         if (level < 2 && spellSpotOptionRealWords.contains(form)) continue;
         distractors.add(c);
       }
@@ -122,3 +265,8 @@ class SpellSpotRound {
     return SpotMove.right;
   }
 }
+
+/// 错形（或选项代入后的词形）是不是真单词或儿童不宜词：是就不能用。
+bool spellSpotIsWordForm(String form) =>
+    spellSpotNeverWords.contains(form) ||
+    spellSpotOptionRealWords.contains(form);

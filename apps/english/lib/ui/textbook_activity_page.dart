@@ -104,12 +104,25 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
         _message = '答对了！';
       } else {
         _wrongId = o.id;
-        _message = '再想想，不扣分，可以再选。';
+        _message = _wrongHint(r.current);
       }
     });
     if (ok && widget.activity == 'odd_even' && r.current.kind == 'sort') {
       _speech.speak(r.current.answer);
     }
+  }
+
+  /// 答错的提示：单双数的补数列、找单双数题给对症的话（EN-T-688），其余沿用通用提示。
+  String _wrongHint(ActivityQuestion q) {
+    if (widget.activity == 'odd_even') {
+      if (q.kind == 'seq') {
+        return '再想想：看缺口左右两个数，每次加 2（倒着数就是减 2），这样隔一个数写下去。';
+      }
+      if (q.kind == 'pick') {
+        return '再想想：1、3、5、7、9 是 odd，2、4、6、8、10 是 even，先分清再选。';
+      }
+    }
+    return '再想想，不扣分，可以再选。';
   }
 
   void _next() {
@@ -384,8 +397,8 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
                           '这些是 odd（单数）；two、four、six、eight、ten 是 even（双数）',
                     )
                   : const SettlementLearnedItem(
-                      title: 'odd / even',
-                      explanation: '单数、双数的数列要一个隔一个补齐',
+                      title: '补数列',
+                      explanation: '单数、双数的数列每次加 2，一个隔一个补齐',
                     ),
             );
           }
