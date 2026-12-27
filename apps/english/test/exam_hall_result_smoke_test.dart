@@ -84,6 +84,18 @@ void main() {
       final next = find.byKey(const ValueKey('exam-hall-next'));
       var guard = 0;
       while (result.evaluate().isEmpty && guard++ < 80) {
+        final st = mirror.stage;
+        if (st is ListenPlaceStage) {
+          // EN-T-594：双指令题的题面要说「两句、两张牌」，不能还写「只放一张」。
+          final hint = tester
+              .widget<Text>(find.byKey(const ValueKey('exam-hall-hint')))
+              .data!;
+          expect(
+            hint.contains(st.round.current.also == null ? '只放一张' : '两张'),
+            isTrue,
+            reason: '$width 听音摆放题面与题型不符：$hint',
+          );
+        }
         final pairs = _answer(mirror.stage);
         final engine = tester.widget<DragBuildView>(view).engine;
         for (final p in pairs) {
