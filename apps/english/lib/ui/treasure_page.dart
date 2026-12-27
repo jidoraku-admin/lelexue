@@ -177,7 +177,8 @@ class _TreasurePageState extends State<TreasurePage> {
         ),
         if (q.prompt.isNotEmpty) Text(q.prompt),
         if (_verdict == JudgeVerdict.wrong)
-          Text('没找到，再试一次：${q.explanation}', key: const Key('treasure-retry')),
+          // 答错时不念出讲解：讲解里直接写着答案（如「elephant 是大象」），会让孩子不用听就能选对。
+          const Text('没找到，再听一遍，再试一次。', key: Key('treasure-retry')),
         ListenChooseCard(
           key: ValueKey('${q.id}-$_cardSeed'),
           player: r.player,
