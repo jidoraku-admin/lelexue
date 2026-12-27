@@ -16,6 +16,14 @@ const _knownGaps = <int>{
   0x23E9, 0x20E3,
   // U+9FFF 是语文 word_chain_rule.dart 里的 CJK 区间上界，仅比较用，不显示（S-56-c）。
   0x9FFF,
+  // S-81-c：收紧检查后新暴露的文本呈现符号，网页版会回退 Noto Sans Symbols2（请求
+  // fonts.gstatic.com）。英语 ✗ ❤（frog_pond 等）、语文 ✕、数学 ✗ ✦ ✧ ✏ ❔、
+  // 物理 ✈、化学 triple_match 数据 ☀☁☠♨♻⚖⚛⛏⛰✂✌✍❄。
+  // 补法：tool/add_fallback_glyphs.py 的 CODEPOINTS 已列入，需有 fonttools 的机器
+  // 重新运行后从这里删除；或各科改用字体已有的字符（× ♥ 等，属各科范围）。
+  0x2600, 0x2601, 0x2620, 0x2668, 0x267B, 0x2696, 0x269B, 0x26CF, 0x26F0,
+  0x2702, 0x2708, 0x270C, 0x270D, 0x270F, 0x2715, 0x2717, 0x2726, 0x2727,
+  0x2744, 0x2754, 0x2764,
 };
 
 Set<int> _cmap(Uint8List d) {
@@ -58,8 +66,13 @@ Set<int> _cmap(Uint8List d) {
 }
 
 // 由彩色 emoji 字体负责的符号，不要求在中文字体里。
-bool _emojiLike(int c) =>
-    c >= 0x1F000 || (c >= 0x2600 && c <= 0x27BF) || c == 0x200D || c == 0xFE0F;
+// S-81-c：只豁免默认就按 emoji 呈现的字符；★ ✓ ✗ ❤ ☁ 等文本呈现的符号会触发
+// Noto Sans Symbols2 回退（网页版请求 fonts.gstatic.com），必须在自带字体里。
+const _emojiPresentation = <int>{
+  0x2705, 0x2728, 0x2753, 0x2795, 0x2796, 0x26A1, 0x26AA, 0x26AB,
+  0x26BD, 0x26F5, 0x26FD, 0x200D, 0xFE0F,
+};
+bool _emojiLike(int c) => c >= 0x1F000 || _emojiPresentation.contains(c);
 
 void main() {
   test('五科数据与界面字符串用到的字符都在中文字体子集里（S-56-b/c，除已知缺口）', () {
