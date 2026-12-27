@@ -2,25 +2,21 @@
  "edition": "pep",
  "authored_by": "ai",
  "validation": "passed",
- "note": "分拣篮（R8）数据：每组把物件拖进对应的篮子。新课只改此文件（决定 0082）。字段：sets[].{id,title,groups[2-3].{id,label},items[4-10].{id,word,group,hint,zh}}；hint 为答对后的读音/规则提示。；EN-T-329 已删 U1–U3（a/an 篮、only child/ant/owl/egg/onion）与 U5（暖冷色篮），教材没有，到相应课按教材重建；EN-T-392① 已按教材词表补 U1（脸上/手和手臂/朋友小事）、U2（女/男性家人）；EN-T-394 补 U3（宠物/野生动物）、U5（颜色/动物）供听词收盒用；EN-T-606：每单元补到 3 组（2 篮→2 篮→3 篮递增），U6 去掉课本外的单数/双数篮改用本册数字词",
+ "note": "分拣篮（R8）数据：每组把物件拖进对应的篮子。新课只改此文件（决定 0082）。字段：sets[].{id,title,groups[2-3].{id,label},items[4-10].{id,word,group,hint,zh}}；hint 为答对后的读音/规则提示。；EN-T-329 已删 U1–U3（a/an 篮、only child/ant/owl/egg/onion）与 U5（暖冷色篮），教材没有，到相应课按教材重建；EN-T-392① 已按教材词表补 U1（脸上/手和手臂/朋友小事）、U2（女/男性家人）；EN-T-394 补 U3（宠物/野生动物）、U5（颜色/动物）供听词收盒用；EN-T-606：每单元补到 3 组（2 篮→2 篮→3 篮递增），U6 去掉课本外的单数/双数篮改用本册数字词；EN-T-630：篮数统一 2→2→3，U1 去掉脸/手/事歧义（smile 移出，help/share 只进做的事），U3 删 fox，U6 篮名改「生日派对上的」",
  "units": {
   "unit1": {
    "sets": [
     {
      "id": "u1-s1",
-     "title": "脸上的、手上的和好朋友小事",
+     "title": "脸上的和手上的",
      "groups": [
       {
        "id": "face",
        "label": "头和脸上"
       },
       {
-       "id": "body",
+       "id": "hand",
        "label": "手和手臂"
-      },
-      {
-       "id": "act",
-       "label": "朋友小事"
       }
      ],
      "items": [
@@ -34,16 +30,9 @@
       {
        "id": "hand",
        "word": "hand",
-       "group": "body",
+       "group": "hand",
        "hint": "hand 是手，长在手臂的末端。",
        "zh": "手"
-      },
-      {
-       "id": "smile",
-       "word": "smile",
-       "group": "act",
-       "hint": "smile 微笑是做好朋友的一件小事。",
-       "zh": "微笑"
       },
       {
        "id": "eye",
@@ -55,16 +44,9 @@
       {
        "id": "arm",
        "word": "arm",
-       "group": "body",
+       "group": "hand",
        "hint": "arm 是手臂，连着手和肩膀。",
        "zh": "手臂"
-      },
-      {
-       "id": "listen",
-       "word": "listen",
-       "group": "act",
-       "hint": "listen 听是做好朋友的一件小事。",
-       "zh": "听"
       },
       {
        "id": "mouth",
@@ -72,20 +54,6 @@
        "group": "face",
        "hint": "mouth 嘴长在脸上。",
        "zh": "嘴"
-      },
-      {
-       "id": "help",
-       "word": "help",
-       "group": "act",
-       "hint": "help 帮助是做好朋友的一件小事。",
-       "zh": "帮助"
-      },
-      {
-       "id": "share",
-       "word": "share",
-       "group": "act",
-       "hint": "share 分享是做好朋友的一件小事。",
-       "zh": "分享"
       }
      ]
     },
@@ -116,13 +84,6 @@
        "group": "body",
        "hint": "ear 耳朵是身体部位。",
        "zh": "耳朵"
-      },
-      {
-       "id": "smile",
-       "word": "smile",
-       "group": "act",
-       "hint": "smile 微笑是一件事。",
-       "zh": "微笑"
       },
       {
        "id": "eye",
@@ -158,89 +119,96 @@
        "group": "body",
        "hint": "mouth 嘴是身体部位。",
        "zh": "嘴"
+      },
+      {
+       "id": "help",
+       "word": "help",
+       "group": "act",
+       "hint": "help 帮助是一件事，要用手去做。",
+       "zh": "帮助"
       }
      ]
     },
     {
      "id": "u1-s3",
-     "title": "耳朵、嘴巴和手各管什么",
+     "title": "脸上、手上和做的事",
      "groups": [
       {
-       "id": "ear",
-       "label": "耳朵管的"
-      },
-      {
-       "id": "mouth",
-       "label": "嘴巴管的"
+       "id": "face",
+       "label": "头和脸上"
       },
       {
        "id": "hand",
-       "label": "手管的"
+       "label": "手和手臂"
+      },
+      {
+       "id": "act",
+       "label": "做的事"
       }
      ],
      "items": [
       {
        "id": "ear",
        "word": "ear",
-       "group": "ear",
-       "hint": "ear 耳朵用来听。",
+       "group": "face",
+       "hint": "ear 耳朵长在头的两侧。",
        "zh": "耳朵"
-      },
-      {
-       "id": "listen",
-       "word": "listen",
-       "group": "ear",
-       "hint": "listen 听要用耳朵。",
-       "zh": "听"
       },
       {
        "id": "mouth",
        "word": "mouth",
-       "group": "mouth",
-       "hint": "mouth 嘴用来说和吃。",
+       "group": "face",
+       "hint": "mouth 嘴长在脸上。",
        "zh": "嘴"
       },
       {
-       "id": "say",
-       "word": "say",
-       "group": "mouth",
-       "hint": "say 说要用嘴。",
-       "zh": "说"
-      },
-      {
-       "id": "smile",
-       "word": "smile",
-       "group": "mouth",
-       "hint": "smile 微笑时嘴角会上扬。",
-       "zh": "微笑"
+       "id": "eye",
+       "word": "eye",
+       "group": "face",
+       "hint": "eye 眼睛长在脸上。",
+       "zh": "眼睛"
       },
       {
        "id": "hand",
        "word": "hand",
        "group": "hand",
-       "hint": "hand 手用来拿东西。",
+       "hint": "hand 是手，长在手臂的末端。",
        "zh": "手"
       },
       {
        "id": "arm",
        "word": "arm",
        "group": "hand",
-       "hint": "arm 手臂带着手活动。",
+       "hint": "arm 是手臂，连着手和肩膀。",
        "zh": "手臂"
       },
       {
-       "id": "share",
-       "word": "share",
-       "group": "hand",
-       "hint": "share 分享常常要把东西递给朋友。",
-       "zh": "分享"
+       "id": "listen",
+       "word": "listen",
+       "group": "act",
+       "hint": "listen 听是一件事，要用耳朵做。",
+       "zh": "听"
+      },
+      {
+       "id": "say",
+       "word": "say",
+       "group": "act",
+       "hint": "say 说是一件事，要用嘴做。",
+       "zh": "说"
       },
       {
        "id": "help",
        "word": "help",
-       "group": "hand",
-       "hint": "help 帮助常常要动手。",
+       "group": "act",
+       "hint": "help 帮助是一件事。",
        "zh": "帮助"
+      },
+      {
+       "id": "share",
+       "word": "share",
+       "group": "act",
+       "hint": "share 分享是一件事。",
+       "zh": "分享"
       }
      ]
     }
@@ -675,13 +643,6 @@
        "group": "fierce",
        "hint": "lion 狮子很凶猛。",
        "zh": "狮子"
-      },
-      {
-       "id": "fox",
-       "word": "fox",
-       "group": "fierce",
-       "hint": "fox 狐狸很机灵，常在野外觅食。",
-       "zh": "狐狸"
       }
      ]
     }
@@ -1126,7 +1087,7 @@
       },
       {
        "id": "party",
-       "label": "生日要用的"
+       "label": "生日派对上的"
       }
      ],
      "items": [
@@ -1169,7 +1130,7 @@
        "id": "eat",
        "word": "eat",
        "group": "party",
-       "hint": "eat 吃蛋糕。",
+       "hint": "eat 吃蛋糕，是生日派对上做的事。",
        "zh": "吃"
       },
       {
@@ -1270,7 +1231,7 @@
       },
       {
        "id": "party",
-       "label": "生日要用的"
+       "label": "生日派对上的"
       },
       {
        "id": "time",
@@ -1310,7 +1271,7 @@
        "id": "eat",
        "word": "eat",
        "group": "party",
-       "hint": "eat 吃蛋糕。",
+       "hint": "eat 吃蛋糕，是生日派对上做的事。",
        "zh": "吃"
       },
       {
