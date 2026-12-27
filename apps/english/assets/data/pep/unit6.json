@@ -189,6 +189,65 @@
       ]
     }
   ],
+  "storyFilm": {
+    "id": "english.pep.g3a.u6.story",
+    "title": "集市上的十盏灯",
+    "url": "en/en-u6-story-01-32e9d43b-v2.mp4",
+    "durationSec": 64,
+    "subtitles": [
+      {
+        "startMs": 0,
+        "endMs": 4540,
+        "text": "学数数、问多少和几岁"
+      },
+      {
+        "startMs": 4540,
+        "endMs": 12080,
+        "text": "按顺序数，灯才会亮"
+      },
+      {
+        "startMs": 12080,
+        "endMs": 17750,
+        "text": "团团漏数了四"
+      },
+      {
+        "startMs": 17750,
+        "endMs": 24380,
+        "text": "从头数：一到五"
+      },
+      {
+        "startMs": 24380,
+        "endMs": 29960,
+        "text": "六到十，灯全亮了"
+      },
+      {
+        "startMs": 29960,
+        "endMs": 34210,
+        "text": "有几个苹果？两个"
+      },
+      {
+        "startMs": 34210,
+        "endMs": 38420,
+        "text": "有几根香蕉？三根"
+      },
+      {
+        "startMs": 38420,
+        "endMs": 46960,
+        "text": "我有十元。一共十元，给你"
+      },
+      {
+        "startMs": 46960,
+        "endMs": 53590,
+        "text": "你几岁？我八岁。我也是"
+      },
+      {
+        "startMs": 53590,
+        "endMs": 61510,
+        "text": "数字真有用"
+      }
+    ],
+    "version": 2
+  },
   "sentenceZh": {
     "How old are you?": "你几岁了？",
     "I'm five years old.": "我五岁了。",
