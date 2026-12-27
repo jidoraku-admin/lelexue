@@ -16,14 +16,10 @@ const _knownGaps = <int>{
   0x23E9, 0x20E3,
   // U+9FFF 是语文 word_chain_rule.dart 里的 CJK 区间上界，仅比较用，不显示（S-56-c）。
   0x9FFF,
-  // S-81-c：收紧检查后新暴露的文本呈现符号，网页版会回退 Noto Sans Symbols2（请求
-  // fonts.gstatic.com）。英语 ✗ ❤（frog_pond 等）、语文 ✕、数学 ✗ ✦ ✧ ✏ ❔、
-  // 物理 ✈、化学 triple_match 数据 ☀☁☠♨♻⚖⚛⛏⛰✂✌✍❄。
-  // 补法：tool/add_fallback_glyphs.py 的 CODEPOINTS 已列入，需有 fonttools 的机器
-  // 重新运行后从这里删除；或各科改用字体已有的字符（× ♥ 等，属各科范围）。
-  0x2600, 0x2601, 0x2620, 0x2668, 0x267B, 0x2696, 0x269B, 0x26CF, 0x26F0,
-  0x2702, 0x2708, 0x270C, 0x270D, 0x270F, 0x2715, 0x2717, 0x2726, 0x2727,
-  0x2744, 0x2754, 0x2764,
+  // S-81-c：收紧检查后新暴露的文本符号，其余已由 add_fallback_glyphs.py 补入字体。
+  // DejaVu 也没有的三个，需各科改用图标或字体已有字符（属各科范围）：
+  // 化学 triple_match 数据 ⛏ U+26CF、⛰ U+26F0，数学 ❔ U+2754。
+  0x26CF, 0x26F0, 0x2754,
 };
 
 Set<int> _cmap(Uint8List d) {
