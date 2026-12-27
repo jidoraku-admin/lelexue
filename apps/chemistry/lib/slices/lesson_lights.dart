@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 /// 单元地图课站点的「学、练、闯」三盏灯（C-IN-15）。
-/// 亮灯用图标加文字区分，不只靠颜色；[challengeOpen] 为 false 表示该课暂无「闯」。
+/// 亮灯用图标加文字区分，不只靠颜色；[challengeOpen] 为 false 表示该课没有「闯」，不画这盏灯（决定 0081 第 17 条：概念课不留空入口）。
 class LessonLights extends StatelessWidget {
   const LessonLights({
     super.key,
@@ -19,8 +19,8 @@ class LessonLights extends StatelessWidget {
   final bool challenged;
   final bool challengeOpen;
 
-  Widget _light(String key, String label, bool on, {bool na = false}) {
-    final text = na ? '$label 暂无' : (on ? '$label 已亮' : '$label 未亮');
+  Widget _light(String key, String label, bool on) {
+    final text = on ? '$label 已亮' : '$label 未亮';
     return Padding(
       padding: const EdgeInsets.only(right: 12),
       child: Row(
@@ -49,7 +49,7 @@ class LessonLights extends StatelessWidget {
       children: [
         _light('learn', '学', learned),
         _light('practice', '练', practiced),
-        _light('challenge', '闯', challenged, na: !challengeOpen),
+        if (challengeOpen) _light('challenge', '闯', challenged),
       ],
     ),
   );
