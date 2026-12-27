@@ -22,9 +22,9 @@
       "storyFilm": {
         "workId": "math.g3.v1.u01.story",
         "status": "已定稿",
-        "version": 3,
-        "file": "ma/ma-u1-story-01-0508d1f7-v3.mp4",
-        "subtitle": "ma/ma-u1-story-01-0508d1f7-v3.vtt"
+        "version": 6,
+        "file": "ma/ma-u1-story-01-3347fef3-v6.mp4",
+        "subtitle": "ma/ma-u1-story-01-3347fef3-v6.vtt"
       },
       "lessons": [
         {
@@ -77,9 +77,9 @@
       "storyFilm": {
         "workId": "math.g3.v1.u02.story",
         "status": "已定稿",
-        "version": 3,
-        "file": "ma/ma-u2-story-01-c46d9f09-v3.mp4",
-        "subtitle": "ma/ma-u2-story-01-c46d9f09-v3.vtt"
+        "version": 6,
+        "file": "ma/ma-u2-story-01-1664db48-v6.mp4",
+        "subtitle": "ma/ma-u2-story-01-1664db48-v6.vtt"
       },
       "lessons": [
         {
@@ -188,9 +188,9 @@
       "storyFilm": {
         "workId": "math.g3.v1.u03.story",
         "status": "已定稿",
-        "version": 3,
-        "file": "ma/ma-u3-story-01-4425b1f2-v3.mp4",
-        "subtitle": "ma/ma-u3-story-01-4425b1f2-v3.vtt"
+        "version": 5,
+        "file": "ma/ma-u3-story-01-ea28e6d0-v5.mp4",
+        "subtitle": "ma/ma-u3-story-01-ea28e6d0-v5.vtt"
       },
       "lessons": [
         {
