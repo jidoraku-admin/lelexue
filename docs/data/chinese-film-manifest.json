@@ -400,9 +400,9 @@
       "unit": 1,
       "storyFilm": {
         "id": "chinese.tongbian.g3a.u01.story",
-        "version": 2,
-        "file": "ch/ch-u1-story-01-411843b2-v2.mp4",
-        "captions": "ch/ch-u1-story-01-411843b2-v2.vtt",
+        "version": 4,
+        "file": "ch/ch-u1-story-01-94fce10f-v4e.mp4",
+        "captions": "ch/ch-u1-story-01-94fce10f-v4e.vtt",
         "reviewedBy": "自查定稿，未经真人签字",
         "reviewedAt": "2026-12-26",
         "status": "已定稿"
@@ -412,9 +412,9 @@
       "unit": 2,
       "storyFilm": {
         "id": "chinese.tongbian.g3a.u02.story",
-        "version": 2,
-        "file": "ch/ch-u2-story-01-9136970b-v2.mp4",
-        "captions": "ch/ch-u2-story-01-9136970b-v2.vtt",
+        "version": 4,
+        "file": "ch/ch-u2-story-01-3b821132-v4e.mp4",
+        "captions": "ch/ch-u2-story-01-3b821132-v4e.vtt",
         "reviewedBy": "自查定稿，未经真人签字",
         "reviewedAt": "2026-12-26",
         "status": "已定稿"
@@ -424,9 +424,9 @@
       "unit": 3,
       "storyFilm": {
         "id": "chinese.tongbian.g3a.u03.story",
-        "version": 3,
-        "file": "ch/ch-u3-story-01-3a329ce5-v3.mp4",
-        "captions": "ch/ch-u3-story-01-3a329ce5-v3.vtt",
+        "version": 4,
+        "file": "ch/ch-u3-story-01-a9485152-v4e.mp4",
+        "captions": "ch/ch-u3-story-01-a9485152-v4e.vtt",
         "reviewedBy": "自查定稿，未经真人签字",
         "reviewedAt": "2026-12-26",
         "status": "已定稿"

@@ -237,6 +237,11 @@ class _LessonListPageState extends State<LessonListPage> {
               openStep: widget.openStep,
               openChallengeStep: widget.openChallengeStep,
               onSettled: widget.onSettled,
+              starsOf: () => lessonStars(
+                lesson,
+                widget.awardedKeys(),
+                kpsWithItems: catalog.kpsWithItems,
+              ),
               learn: _learn[learnLessonId(lesson)],
               learned: widget.learned,
               onLearned: widget.onLearned,
@@ -435,6 +440,7 @@ class LessonStepsPage extends StatefulWidget {
     required this.openStep,
     this.openChallengeStep,
     this.onSettled,
+    this.starsOf,
     this.learn,
     this.learned,
     this.onLearned,
@@ -452,6 +458,9 @@ class LessonStepsPage extends StatefulWidget {
   final LessonStepOpener openStep;
   final LessonStepOpener? openChallengeStep;
   final void Function(LessonSpec lesson, {required bool dare})? onSettled;
+
+  /// 本课当前星级（MA-189：行上的 ✓ 与单元页灯走同一判定 [lessonLampState]）；为空按 0★。
+  final int Function()? starsOf;
 
   /// 本课学习数据；为空表示没有，课页不显示「学」也不拦练习。
   final LearnLesson? learn;
@@ -496,6 +505,18 @@ List<LessonStepKind> orderStepsForLesson(
 }
 
 class _LessonStepsPageState extends State<LessonStepsPage> {
+  LessonLampState get _lamps => lessonLampState(
+    widget.lesson,
+    widget.starsOf?.call() ?? 0,
+    widget.learned?.call() ?? const <String>{},
+  );
+
+  // 结算后先交给上层记事实，再重建本页，行上的 ✓ 当场出现（刷新后由持久化的事实还原）。
+  void _onSettled(LessonSpec lesson, {required bool dare}) {
+    widget.onSettled?.call(lesson, dare: dare);
+    if (mounted) setState(() {});
+  }
+
   bool get _isLearned =>
       widget.learned?.call().contains(learnLessonId(widget.lesson)) ?? false;
 
@@ -559,7 +580,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
         builder: (_) => FinalMapPage(
           title: '第 ${lesson.lessonNo} 课 闯一闯',
           stages: stages,
-          onVolumeDone: () => widget.onSettled?.call(lesson, dare: true),
+          onVolumeDone: () => _onSettled(lesson, dare: true),
           stageBuilder: (ctx, stage, onDone) {
             final kind = kinds.firstWhere((k) => k.name == stage.id);
             return Scaffold(
@@ -638,6 +659,11 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                     ? Icons.play_circle_outline
                     : Icons.lock_outline,
                 title: kind.label,
+                trailing: kind == LessonStepKind.observe && _lamps.practice
+                    ? '✓'
+                    : kind == LessonStepKind.apply && _lamps.dare
+                    ? '✓'
+                    : null,
                 subtitle: practiceOpen
                     ? (kind == mainKind
                           ? '主练习：动手玩一玩'
@@ -666,7 +692,12 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                     ? Icons.flag_outlined
                     : Icons.lock_outline,
                 title: '闯',
-                subtitle: practiceOpen ? '把这一课的玩法连起来闯一闯' : '学完这一课再来闯',
+                trailing: _lamps.dare ? '✓' : null,
+                subtitle: practiceOpen
+                    ? (steps.any((k) => !_isChoiceStep(k))
+                          ? '把这一课的玩法连起来闯一闯'
+                          : '闯＝应用挑战（2★）同一关，做完两处一起打勾')
+                    : '学完这一课再来闯',
                 onTap: () {
                   if (!practiceOpen) {
                     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
