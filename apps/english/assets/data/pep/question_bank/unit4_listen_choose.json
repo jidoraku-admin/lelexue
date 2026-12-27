@@ -399,6 +399,166 @@
    "status": "draft",
    "validation": "passed",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u04.lc011",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "grape",
+    "text": "听一听，这是什么？"
+   },
+   "options": [
+    {
+     "text": "葡萄"
+    },
+    {
+     "text": "橙子"
+    },
+    {
+     "text": "苹果"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "grape 是葡萄。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u04.lc012",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "banana",
+    "text": "听一听，这是什么？"
+   },
+   "options": [
+    {
+     "text": "香蕉"
+    },
+    {
+     "text": "苹果"
+    },
+    {
+     "text": "葡萄"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "banana 是香蕉。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u04.lc013",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "tree",
+    "text": "听一听，这是什么？"
+   },
+   "options": [
+    {
+     "text": "花"
+    },
+    {
+     "text": "树"
+    },
+    {
+     "text": "草"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "tree 是树。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u04.lc014",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "water",
+    "text": "听一听，这是什么？"
+   },
+   "options": [
+    {
+     "text": "太阳"
+    },
+    {
+     "text": "空气"
+    },
+    {
+     "text": "水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "water 是水。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1
   }
  ]
 }
