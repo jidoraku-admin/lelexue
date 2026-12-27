@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'learned_knowledge.dart';
 import 'math_settlement.dart';
 import 'tile_judge.dart';
 
@@ -477,10 +478,9 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
       return mathSettlement(
         prefix: 'tile',
         tracker: _tracker,
-        learned: mathLearnedItems([
-          for (var i = 0; i < widget.items.length; i++)
-            (title: '拼放第 ${i + 1} 关', hint: widget.items[i].prompt),
-        ]),
+        learned: knowledgeItems([
+          for (final it in widget.items) it.prompt,
+        ], tileKnowledge),
         firstTryCorrect: _roundCorrect,
         total: _roundTotal,
         onReplay: () => setState(() {

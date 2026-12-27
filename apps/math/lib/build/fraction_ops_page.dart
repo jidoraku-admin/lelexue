@@ -6,6 +6,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'learned_knowledge.dart';
 import 'math_settlement.dart';
 import 'fraction_ops_judge.dart';
 
@@ -165,10 +166,9 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
       return mathSettlement(
         prefix: 'fops',
         tracker: _tracker,
-        learned: mathLearnedItems([
-          for (var i = 0; i < _count; i++)
-            (title: widget.items[i].prompt, hint: widget.items[i].hint),
-        ]),
+        learned: knowledgeItems([
+          for (var i = 0; i < _count; i++) widget.items[i].prompt,
+        ], fractionOpsKnowledge),
         onBack: widget.onBackToLearn,
       );
     }

@@ -61,34 +61,43 @@ class _UnitStoryFilmPageState extends State<UnitStoryFilmPage> {
         targetId: widget.film.id,
         kind: FeedbackTargetKind.video,
       ),
-      body: Column(
-        children: [
-          if (!_fellBack && b is VideoPlayerStoryFilmBackend)
-            StreamBuilder<int>(
-              stream: Stream.periodic(
-                const Duration(milliseconds: 250),
-                (i) => i,
-              ),
-              builder: (_, _) => b.buildView(),
-            ),
-          if (_fellBack)
-            Expanded(
-              child: _FallbackCard(film: widget.film, onGo: _leave),
-            )
-          else
-            Expanded(
-              child: SingleChildScrollView(
-                child: StoryFilmPlayer(
-                  key: const ValueKey('unit-story-film-player'),
-                  film: widget.film,
-                  backendFactory: () => b,
-                  onFinishedGoLesson: _leave,
-                  onSkip: _leave,
-                  onFallback: _onFallback,
+      body: LayoutBuilder(
+        builder: (context, box) => Column(
+          children: [
+            // 画面最多占可用高度一半（CH-202）：矮窗口里下方控件区始终可见。
+            if (!_fellBack && b is VideoPlayerStoryFilmBackend)
+              ConstrainedBox(
+                key: const ValueKey('unit-story-film-view-box'),
+                constraints: BoxConstraints(maxHeight: box.maxHeight * 0.5),
+                child: Center(
+                  child: StreamBuilder<int>(
+                    stream: Stream.periodic(
+                      const Duration(milliseconds: 250),
+                      (i) => i,
+                    ),
+                    builder: (_, _) => b.buildView(),
+                  ),
                 ),
               ),
-            ),
-        ],
+            if (_fellBack)
+              Expanded(
+                child: _FallbackCard(film: widget.film, onGo: _leave),
+              )
+            else
+              Expanded(
+                child: SingleChildScrollView(
+                  child: StoryFilmPlayer(
+                    key: const ValueKey('unit-story-film-player'),
+                    film: widget.film,
+                    backendFactory: () => b,
+                    onFinishedGoLesson: _leave,
+                    onSkip: _leave,
+                    onFallback: _onFallback,
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

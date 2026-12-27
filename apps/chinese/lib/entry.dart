@@ -1077,7 +1077,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
     final practiced = lamps.practiced;
     final challenged = lamps.challenged;
     final stars = _lessonStarsOf(data, l.no);
-    return UnitTile(
+    final tile = UnitTile(
       key: ValueKey('lesson-${l.no}'),
       subject: 'chinese',
       title: l.label,
@@ -1092,9 +1092,61 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 ? UnitStatus.inProgress
                 : UnitStatus.notStarted),
       stars: stars > 0 ? stars.clamp(0, 3) : null,
-      lights: [learned, practiced, if (_workshopEntryEnabled) challenged],
       onTap: () => setState(() => _lesson = l.no),
     );
+    // CH-203：三盏灯做成可点（共通 UnitTile 的灯只显示），放在课卡下方。
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        tile,
+        Padding(
+          padding: const EdgeInsets.only(left: 8, top: 2, bottom: 6),
+          child: LessonLights(
+            key: ValueKey('lesson-lights-${l.no}'),
+            learned: learned,
+            practiced: practiced,
+            challenged: challenged,
+            onTap: (lamp) => _onLampTap(lamp, l.no, learned, practiced),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// CH-203：点灯进对应环节；还不能进就提示一行。不改进度判定与解锁规则。
+  void _onLampTap(String lamp, int lesson, bool learned, bool practiced) {
+    final l = _learn[_unit]?.forLesson(lesson);
+    switch (lamp) {
+      case '学':
+        if (l != null) {
+          _openLearn(lesson, l);
+        } else {
+          setState(() => _lesson = lesson);
+        }
+      case '练':
+        if (practiceNeedsLearn(
+          hasLearnData: l != null,
+          done: _done[_unit] ?? const {},
+          lesson: lesson,
+          unlockAll: widget.unlockAll,
+        )) {
+          _lampHint('先学完再练');
+        } else {
+          setState(() => _lesson = lesson);
+        }
+      default:
+        if (!practiced && !widget.unlockAll) {
+          _lampHint('先练再闯');
+        } else {
+          setState(() => _lesson = lesson);
+        }
+    }
+  }
+
+  void _lampHint(String text) {
+    ScaffoldMessenger.maybeOf(context)
+      ?..clearSnackBars()
+      ..showSnackBar(SnackBar(content: Text(text)));
   }
 
   /// 学科页教材横幅（视觉 v2 §5.3 第 2 条）：当前单元、上次学到、继续学习。
