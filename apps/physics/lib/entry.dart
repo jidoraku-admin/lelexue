@@ -1471,3 +1471,6 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
     ),
   ),
 };
+
+/// 仅供测试：页面注册表（PH-IN-153 逐入口检查用）。
+Map<String, Widget Function()> get pageRegistryForTest => _pageRegistry;
