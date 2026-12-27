@@ -191,9 +191,19 @@
   "It's OK.": "没关系。",
   "We can share.": "我们可以分享。",
   "Thank you.": "谢谢你。",
-  "Hi, I'm Sarah.": "嗨，我是萨拉。"
+  "Hi, I'm Sarah.": "嗨，我是萨拉。",
+  "Point to your ear.": "指一指你的耳朵。",
+  "Point to your mouth.": "指一指你的嘴巴。",
+  "Wave your hand.": "挥一挥你的手。",
+  "Wave your arm.": "挥一挥你的手臂。",
+  "Look into my eyes.": "看着我的眼睛。"
  },
  "blockSentences": [
-  "Hi, I'm Sarah."
+  "Hi, I'm Sarah.",
+  "Point to your ear.",
+  "Point to your mouth.",
+  "Wave your hand.",
+  "Wave your arm.",
+  "Look into my eyes."
  ]
 }
