@@ -13,7 +13,6 @@ import '../domain/dialogue_question.dart';
 import '../domain/identity_service_config.dart';
 import '../domain/learn_content.dart';
 import '../domain/lesson_play.dart';
-import '../domain/listen_choose_question.dart';
 import '../domain/read_along_consent_store.dart';
 import 'word_icon.dart';
 
@@ -44,7 +43,7 @@ import 'recognize_game_page.dart';
 import 'ruin_fix_page.dart';
 import '../domain/ruin_fix_round.dart';
 import 'shop_page.dart';
-import 'treasure_page.dart';
+import 'treasure_match_page.dart';
 
 /// 游戏大厅：同一个单元的词，用不同的玩法来练。玩家自己选。
 class GameHubPage extends StatefulWidget {
@@ -164,8 +163,13 @@ class _GameHubPageState extends State<GameHubPage> {
         (s) => parseDialogueBank(s).length,
       ),
       '寻宝配对': _hasQuestions(
-        TreasurePage.bankPathFor(assetPath),
-        (s) => parseListenChooseBank(s).length,
+        TreasureMatchPage.dataPathFor(assetPath),
+        (s) =>
+            (((jsonDecode(s) as Map)['units']
+                        as Map?)?[TreasureMatchPage.unitKeyFor(assetPath)]
+                    as Map?)?['words']
+                ?.length ??
+            0,
       ),
       '遗迹修复': _hasQuestions(
         RuinFixPage.dataPathFor(assetPath),
@@ -339,9 +343,9 @@ class _GameHubPageState extends State<GameHubPage> {
       ),
       _Game(
         title: '寻宝配对',
-        desc: '听音频，找出对应的宝藏。',
+        desc: '宝藏地图两站：先听音找图，再看词找图，挖出 9 颗宝石。',
         icon: Icons.diamond,
-        page: TreasurePage(assetPath: assetPath),
+        page: TreasureMatchPage(assetPath: assetPath),
       ),
       _Game(
         title: '遗迹修复',
