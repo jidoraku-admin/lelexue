@@ -16,7 +16,11 @@ class Ch04MirrorImageObservationPage extends StatefulWidget {
     required this.data,
     this.onCompared,
     this.embedded = false,
+    this.showSettlement = true,
   });
+
+  /// 系列页里只做对照，结算由系列页统一出一次，这里传 false，避免重复上报。
+  final bool showSettlement;
 
   final MirrorData data;
 
@@ -145,7 +149,7 @@ class _Ch04MirrorImageObservationPageState
       ],
       if (_compared)
         Text(mirrorConclusion(isImagePredictionCorrect(_guess!, first), d)),
-      if (_compared && !widget.embedded)
+      if (_compared && !widget.embedded && widget.showSettlement)
         PhysicsSettlement(
           key: const Key('mirror-settlement'),
           results: [isImagePredictionCorrect(_guess!, first)],
