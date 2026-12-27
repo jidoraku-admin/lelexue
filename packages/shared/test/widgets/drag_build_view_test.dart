@@ -266,4 +266,43 @@ void main() {
     await tester.tap(slot('g5'));
     await tester.pump();
   });
+
+  testWidgets('S-76-l：360 宽 7 个字母的槽位不小于 48×48，全部可见可点', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final e = DragBuildEngine(nowMs: () => 0);
+    e.start(
+      DragBuildConfig(
+        onAnswer: (_) {},
+        onResult: results.add,
+        id: 'g7',
+        layout: BuildLayout.grid,
+        slots: [
+          for (var c = 0; c < 7; c++)
+            DragSlot(id: 'g$c', acceptsKind: const {'k'}, row: 0, col: c),
+        ],
+        parts: [
+          for (var c = 0; c < 7; c++)
+            DragPart(id: 'l$c', kind: 'k', reusable: true),
+        ],
+        solution: {for (var c = 0; c < 7; c++) 'g$c': 'l$c'},
+        shuffleSeed: 1,
+      ),
+    );
+    await tester.pumpWidget(host(e));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/drag_build_slots7_360x640.png'),
+    );
+    for (var c = 0; c < 7; c++) {
+      final r = tester.getRect(slot('g$c'));
+      expect(r.width, greaterThanOrEqualTo(48), reason: 'g$c');
+      expect(r.height, greaterThanOrEqualTo(48), reason: 'g$c');
+      expect(r.left, greaterThanOrEqualTo(0), reason: 'g$c');
+      expect(r.right, lessThanOrEqualTo(360), reason: 'g$c');
+    }
+    await tester.tap(slot('g6'));
+    await tester.pump();
+  });
 }
