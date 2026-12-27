@@ -51,6 +51,39 @@ class PourEquation {
   List<PourSpecies> get all => [...left, ...right];
 }
 
+/// 「变与不变」玩法里反应中的一种分子：名称、化学式、含的原子，和反应里有几个。
+class InvMolecule {
+  const InvMolecule({
+    required this.name,
+    required this.formula,
+    required this.atoms,
+    required this.count,
+  });
+  final String name;
+  final String formula;
+  final Map<String, int> atoms;
+  final int count;
+}
+
+/// 学生亲手做一遍的反应：反应前、反应后各有哪些分子、几个。
+class InvReaction {
+  const InvReaction({
+    required this.title,
+    required this.before,
+    required this.after,
+  });
+  final String title;
+  final List<InvMolecule> before;
+  final List<InvMolecule> after;
+}
+
+/// 原子（元素）的名称和相对原子质量，读数里算总质量用。
+class InvElement {
+  const InvElement(this.name, this.mass);
+  final String name;
+  final double mass;
+}
+
 class PourItem {
   const PourItem({
     required this.id,
@@ -61,6 +94,8 @@ class PourItem {
     this.art = '',
     this.artFill = 0.5,
     this.artFlame = false,
+    this.hint = '',
+    this.row = '',
   });
   final String id;
   final String label;
@@ -76,6 +111,10 @@ class PourItem {
   /// 线图里液体占的比例（0～1）和酒精灯是否点着。
   final double artFill;
   final bool artFlame;
+
+  /// 只有 mode=invariant 的关卡才有：放错时提示去看哪一行读数（不直接说答案）。
+  final String hint;
+  final String row;
 }
 
 class PourLevel {
@@ -89,14 +128,21 @@ class PourLevel {
     required this.items,
     this.mode = '',
     this.checks = const [],
+    this.reactions = const [],
+    this.elements = const {},
   });
 
   /// 空为倒水分类；balance 为点加减系数配平方程式（瓶子和物品的 bottle 都可以不写）；
+  /// invariant 为先亲手做反应、看读数，再把各项拖进「一定不变／一定改变／可能改变」；
   /// collect 为看气泡收集氧气（仍带 bottles、items，结算页的知识回顾用它们，页面不再倒物品）。
   final String mode;
 
   /// 只有 mode=collect 才有：看气泡收集氧气之后的确认题。
   final List<CollectCheck> checks;
+
+  /// 只有 mode=invariant 才有：要做的反应和元素信息。
+  final List<InvReaction> reactions;
+  final Map<String, InvElement> elements;
   final String id;
   final String knowledgePointId;
   final int level;
@@ -145,6 +191,7 @@ List<PourLevel> parsePourLevels(String raw) {
     if (!ids.add(id)) throw FormatException('关卡 id 重复：$id');
     final isBalance = r['mode'] == 'balance';
     final isCollect = r['mode'] == 'collect';
+    final isInv = r['mode'] == 'invariant';
     final bl = isBalance && r['bottles'] == null ? const [] : r['bottles'];
     final il = r['items'];
     if (bl is! List || (!isBalance && bl.length < 2)) {
@@ -178,6 +225,8 @@ List<PourLevel> parsePourLevels(String raw) {
           art: (i['art'] as String?) ?? '',
           artFill: (i['artFill'] as num?)?.toDouble() ?? 0.5,
           artFlame: i['artFlame'] == true,
+          hint: isInv ? _str(i, 'hint') : '',
+          row: isInv ? _str(i, 'row') : '',
         ),
       );
     }
@@ -197,10 +246,14 @@ List<PourLevel> parsePourLevels(String raw) {
         items: items,
         mode: isBalance
             ? 'balance'
+            : isInv
+            ? 'invariant'
             : isCollect
             ? 'collect'
             : '',
         checks: isCollect ? _parseChecks(r['checks'], id) : const [],
+        reactions: isInv ? _parseReactions(r['reactions'], id) : const [],
+        elements: isInv ? _parseElements(r['elements'], id) : const {},
       ),
     );
   }
@@ -234,6 +287,68 @@ List<CollectCheck> _parseChecks(Object? v, String where) {
       else
         throw FormatException('$where 确认题格式错误'),
   ];
+}
+
+List<InvReaction> _parseReactions(Object? v, String where) {
+  if (v is! List || v.length < 2) throw FormatException('$where 至少 2 个反应');
+  List<InvMolecule> side(Object? l, String w) {
+    if (l is! List || l.isEmpty) throw FormatException('$w 一边为空');
+    return [
+      for (final m in l)
+        if (m is Map && m['atoms'] is Map && m['n'] is num)
+          InvMolecule(
+            name: _str(m, 'name'),
+            formula: _str(m, 'formula'),
+            atoms: {
+              for (final a in (m['atoms'] as Map).entries)
+                a.key as String: (a.value as num).toInt(),
+            },
+            count: (m['n'] as num).toInt(),
+          )
+        else
+          throw FormatException('$w 分子格式错误'),
+    ];
+  }
+
+  final out = <InvReaction>[];
+  for (final r in v) {
+    if (r is! Map) throw FormatException('$where 反应项须为对象');
+    final w = '$where/${r['title']}';
+    final rx = InvReaction(
+      title: _str(r, 'title'),
+      before: side(r['before'], w),
+      after: side(r['after'], w),
+    );
+    // 反应前后每种原子的个数必须相等，否则读数会骗人。
+    Map<String, int> total(List<InvMolecule> l) {
+      final t = <String, int>{};
+      for (final m in l) {
+        for (final a in m.atoms.entries) {
+          t[a.key] = (t[a.key] ?? 0) + a.value * m.count;
+        }
+      }
+      return t;
+    }
+
+    final b = total(rx.before);
+    final a = total(rx.after);
+    if (b.length != a.length || b.entries.any((e) => a[e.key] != e.value)) {
+      throw FormatException('$w 反应前后原子个数不相等');
+    }
+    out.add(rx);
+  }
+  return out;
+}
+
+Map<String, InvElement> _parseElements(Object? v, String where) {
+  if (v is! Map || v.isEmpty) throw FormatException('$where 缺少 elements');
+  return {
+    for (final e in v.entries)
+      e.key as String: InvElement(
+        _str(e.value as Map, 'name'),
+        ((e.value as Map)['mass'] as num).toDouble(),
+      ),
+  };
 }
 
 PourEquation _parseEq(Object? v, String where) {
