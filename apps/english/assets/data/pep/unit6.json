@@ -189,5 +189,34 @@
       ]
     }
   ],
-  "sentenceZh": {"How old are you?": "你几岁了？", "I'm five years old.": "我五岁了。", "How many apples?": "有几个苹果？", "Two.": "二。", "I have ten yuan.": "我有十元钱。", "That's ten yuan, please.": "请付十元。", "Here you are.": "给你。", "It's seven o'clock.": "现在七点钟。", "Happy birthday!": "生日快乐！", "One, two, three.": "一，二，三。"}
+  "sentenceZh": {
+    "How old are you?": "你几岁了？",
+    "I'm five years old.": "我五岁了。",
+    "How many apples?": "有几个苹果？",
+    "Two.": "二。",
+    "I have ten yuan.": "我有十元钱。",
+    "That's ten yuan, please.": "请付十元。",
+    "Here you are.": "给你。",
+    "It's seven o'clock.": "现在七点钟。",
+    "Happy birthday!": "生日快乐！",
+    "One, two, three.": "一，二，三。",
+    "It's eight o'clock.": "现在八点钟。",
+    "It's five o'clock.": "现在五点钟。",
+    "It's ten yuan.": "是十元。",
+    "I'm six years old.": "我六岁了。",
+    "I have eight yuan.": "我有八元钱。",
+    "I'm three years old.": "我三岁了。",
+    "I have seven yuan.": "我有七元钱。",
+    "I have five yuan.": "我有五元钱。"
+  },
+  "blockSentences": [
+    "It's eight o'clock.",
+    "It's five o'clock.",
+    "It's ten yuan.",
+    "I'm six years old.",
+    "I have eight yuan.",
+    "I'm three years old.",
+    "I have seven yuan.",
+    "I have five yuan."
+  ]
 }
