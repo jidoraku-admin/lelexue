@@ -54,6 +54,16 @@ void main() {
     expect(r.currentIndex, 1);
   });
 
+  test('EN-T-598：错一次再对的守卫放行但不算一次做对', () {
+    final r = GateRound([_text('1', 'a'), _text('2', 'b'), _text('3', 'c')]);
+    expect(r.submit(text: 'a'), JudgeVerdict.correct);
+    expect(r.submit(text: 'x'), JudgeVerdict.wrong);
+    expect(r.submit(text: 'b'), JudgeVerdict.correct);
+    expect(r.submit(text: 'c'), JudgeVerdict.correct);
+    expect(r.passedCount, 3);
+    expect(r.firstTryCount, 2);
+  });
+
   test('通过数不足门不开；空题库不开', () {
     final r = GateRound([_text('1', 'a'), _text('2', 'b')], guards: 2);
     r.submit(text: 'a');

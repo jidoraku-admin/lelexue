@@ -39,6 +39,10 @@ class GateRound {
   int get passedCount =>
       _states.where((s) => s == GateGuardState.passed).length;
 
+  /// 一次就答对而放行的守卫数（错过再对的不算），结算星级按它算。
+  int get firstTryCount => _firstTry;
+  int _firstTry = 0;
+
   /// 需通过的守卫数：总数的 2/3 向上取整，至少 1。
   int get passNeeded => questions.isEmpty
       ? 0
@@ -67,6 +71,7 @@ class GateRound {
     if (j.verdict == JudgeVerdict.invalid) return j.verdict;
     if (j.verdict == JudgeVerdict.correct) {
       _states[_current] = GateGuardState.passed;
+      if (_attempts == 0) _firstTry++;
       _advance();
     } else if (++_attempts >= maxAttempts) {
       _states[_current] = GateGuardState.blocked;
