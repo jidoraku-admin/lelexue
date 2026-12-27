@@ -46,6 +46,12 @@ void main() {
     }
   }
 
+  test('U6 数字门用大字数字，不让孩子数点阵', () {
+    final doors = (((data['units'] as Map)['unit6'] as Map)['doors'] as List);
+    final badges = [for (final d in doors) (d as Map)['badge']];
+    expect(badges.whereType<String>().toSet(), {'5', '10'});
+  });
+
   test('六个单元每单元 3 扇门，三把钥匙互不相同，门上的词有配图', () {
     final units = data['units'] as Map;
     for (var u = 1; u <= 6; u++) {
