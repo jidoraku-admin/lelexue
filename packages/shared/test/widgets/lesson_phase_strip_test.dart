@@ -52,4 +52,53 @@ void main() {
     expect(r.width, LxContentFrame.defaultMaxWidth);
     expect(r.center.dx, 640);
   });
+
+  Future<void> hint(WidgetTester tester, Size size) async {
+    tester.view.devicePixelRatio = 1;
+    await tester.binding.setSurfaceSize(size);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(MaterialApp(
+      theme: UiTokens.theme(),
+      home: LessonScaffold(
+        subject: 'chinese',
+        title: 't',
+        phase: 1,
+        onClose: () {},
+        body: const SizedBox.expand(),
+      ),
+    ));
+    await tester.tap(find.byKey(const Key('lesson-phase-2')));
+    await tester.pump();
+    expect(find.text('先练完再闯'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('lesson-phase-0')));
+    await tester.pump();
+    expect(find.text('这一步已完成'), findsOneWidget);
+  }
+
+  testWidgets('S-80-a：360×640 点闯/学出现提示', (t) => hint(t, const Size(360, 640)));
+  testWidgets('S-80-a：宽屏点闯/学出现提示', (t) => hint(t, const Size(1280, 800)));
+
+  testWidgets('S-80-a：学阶段点练提示先学完再练；传 onPhaseSelect 则回调', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      theme: UiTokens.theme(),
+      home: LessonScaffold(
+          subject: 'math', title: 't', onClose: () {}, body: const SizedBox()),
+    ));
+    await tester.tap(find.byKey(const Key('lesson-phase-1')));
+    await tester.pump();
+    expect(find.text('先学完再练'), findsOneWidget);
+    int? got;
+    await tester.pumpWidget(MaterialApp(
+      theme: UiTokens.theme(),
+      home: LessonScaffold(
+          subject: 'math',
+          title: 't',
+          onClose: () {},
+          onPhaseSelect: (i) => got = i,
+          body: const SizedBox()),
+    ));
+    await tester.tap(find.byKey(const Key('lesson-phase-2')));
+    expect(got, 2);
+  });
 }
