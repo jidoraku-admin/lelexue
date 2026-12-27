@@ -12,6 +12,7 @@ enum LabInstrument {
   cylinder,
   gasJar,
   dropperBottle,
+  dropper,
   stand,
   funnel,
   flask,
@@ -25,6 +26,7 @@ const Map<LabInstrument, double> labAspect = {
   LabInstrument.cylinder: 0.36,
   LabInstrument.gasJar: 0.58,
   LabInstrument.dropperBottle: 0.62,
+  LabInstrument.dropper: 0.24,
   LabInstrument.stand: 0.8,
   LabInstrument.funnel: 0.78,
   LabInstrument.flask: 0.8,
@@ -250,6 +252,49 @@ void paintInstrument(
       );
       c.drawRRect(cap, _fill(const Color(0xFFC0623B)));
       c.drawRRect(cap, _line(sw));
+    case LabInstrument.dropper:
+      // 胶头滴管：上端橡胶胶帽，下端细长玻璃管，管口收细。
+      final cx = r.center.dx;
+      final capH = r.height * .3;
+      final tubeW = r.width * .5;
+      final capTop = r.top;
+      final tubeTop = r.top + capH * .92;
+      final body = Path()
+        ..moveTo(cx - tubeW / 2, tubeTop)
+        ..lineTo(cx - tubeW / 2, r.bottom - r.height * .2)
+        ..lineTo(cx - tubeW * .12, r.bottom)
+        ..lineTo(cx + tubeW * .12, r.bottom)
+        ..lineTo(cx + tubeW / 2, r.bottom - r.height * .2)
+        ..lineTo(cx + tubeW / 2, tubeTop)
+        ..close();
+      _glassBody(
+        c,
+        body,
+        Rect.fromLTRB(cx - tubeW / 2, tubeTop, cx + tubeW / 2, r.bottom),
+        sw,
+        liquid: liquid,
+        fill: fill * .5,
+      );
+      // 玻璃管上端的卡口
+      c.drawLine(
+        Offset(cx - tubeW * .7, tubeTop),
+        Offset(cx + tubeW * .7, tubeTop),
+        _line(sw * 1.4),
+      );
+      // 胶帽：上圆下窄
+      final cap = Path()
+        ..moveTo(cx - tubeW * .55, tubeTop)
+        ..lineTo(cx - r.width * .5, capTop + capH * .45)
+        ..arcTo(
+          Rect.fromLTWH(cx - r.width * .5, capTop, r.width, capH * .9),
+          math.pi,
+          math.pi,
+          false,
+        )
+        ..lineTo(cx + tubeW * .55, tubeTop)
+        ..close();
+      c.drawPath(cap, _fill(const Color(0xFFC0623B)));
+      c.drawPath(cap, _line(sw));
     case LabInstrument.stand:
       final pole = r.left + r.width * .18;
       c.drawRRect(

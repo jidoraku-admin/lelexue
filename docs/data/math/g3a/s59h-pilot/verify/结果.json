@@ -1,0 +1,281 @@
+{
+ "说明": "Claude 的独立校验 verify/verify.py 的输出。r1fix、r2fix 是 Claude 只改了几行让程序能跑起来后的结果（见方案第 6 节）。出错信息只保留最后一行。",
+ "轮次": {
+  "r1": {
+   "gen": {
+    "seed1": "NameError: name 'items' is not defined. Did you mean: 'iter'?",
+    "seed2": "NameError: name 'items' is not defined. Did you mean: 'iter'?",
+    "seed3": "NameError: name 'items' is not defined. Did you mean: 'iter'?",
+    "seed4": "NameError: name 'items' is not defined. Did you mean: 'iter'?",
+    "答案错题数": 0,
+    "总题数": 0,
+    "有问题题数": 0,
+    "问题种类": {},
+    "问题样例": {},
+    "答案位置": {},
+    "知识点分布": {},
+    "与现有题重复": 0,
+    "与现有题重复样例": [],
+    "同种子可复现": false,
+    "exclude": "NameError: name 'items' is not defined. Did you mean: 'iter'?",
+    "十万题": "退出码 1"
+   },
+   "checker": {
+    "fail": [
+     "evaluate('5 3') 应报 ValueError",
+     "check_item 正确题被报错[正确比大小题]: ['比大小题讲解格式错误']",
+     "check_item 正确题被报错[相等的比大小]: ['比大小题讲解格式错误']",
+     "check_item 遇到[下标越界 3]抛异常 IndexError: list index out of range",
+     "check_item 遇到[下标为字符串]抛异常 TypeError: list indices must be integers or slices, not str",
+     "check_item 遇到[缺 explanation]抛异常 KeyError: 'explanation'",
+     "check_item 遇到[缺 stem]抛异常 KeyError: 'stem'",
+     "check_item 没发现[expression 与题面不符]",
+     "check_item 没发现[乘法超表内 12×3]",
+     "check_item 没发现[除数 10]",
+     "check_item 没发现[商超过 9]",
+     "check_item 没发现[中间结果超 100]",
+     "check_item 遇到[除不尽]抛异常 UnboundLocalError: cannot access local variable 'result' where it is not associated with a value"
+    ],
+    "用例数": 84,
+    "失败数": 13,
+    "命令行好题退出码": 1,
+    "命令行好题输出末行": "共 2 题，有问题 1 题",
+    "命令行坏题退出码": 1,
+    "自带测试": "FAILED (errors=2)"
+   }
+  },
+  "r2": {
+   "gen": {
+    "seed1": "ValueError: empty range in randrange(1, 1)",
+    "seed2": "ValueError: empty range in randrange(1, 1)",
+    "seed3": "ValueError: empty range in randrange(1, 1)",
+    "seed4": "ValueError: empty range in randrange(1, 1)",
+    "答案错题数": 0,
+    "总题数": 0,
+    "有问题题数": 0,
+    "问题种类": {},
+    "问题样例": {},
+    "答案位置": {},
+    "知识点分布": {},
+    "与现有题重复": 0,
+    "与现有题重复样例": [],
+    "同种子可复现": false,
+    "exclude": "ValueError: empty range in randrange(1, 1)",
+    "十万题": "退出码 1"
+   },
+   "checker": {
+    "fail": [],
+    "导入失败": "NameError: name 'Tuple' is not defined"
+   }
+  },
+  "r3": {
+   "gen": {
+    "seed1": "RuntimeError: Failed to generate unique problem after 2000 attempts",
+    "seed2": "RuntimeError: Failed to generate unique problem after 2000 attempts",
+    "seed3": "RuntimeError: Failed to generate unique problem after 2000 attempts",
+    "seed4": "RuntimeError: Failed to generate unique problem after 2000 attempts",
+    "答案错题数": 0,
+    "总题数": 0,
+    "有问题题数": 0,
+    "问题种类": {},
+    "问题样例": {},
+    "答案位置": {},
+    "知识点分布": {},
+    "与现有题重复": 0,
+    "与现有题重复样例": [],
+    "同种子可复现": false,
+    "exclude": "RuntimeError: Failed to generate unique problem after 2000 attempts",
+    "十万题": "退出码 1"
+   },
+   "checker": {
+    "fail": [
+     "evaluate('5 3') 应报 ValueError",
+     "check_item 正确题被报错[正确计算题]: [\"Compute question stem must end with '='\", 'params.expression does not match stem.text', 'Cannot evaluate expression: Invalid characters']",
+     "check_item 正确题被报错[正确比大小题]: ['params.left does not match stem.text', 'Cannot evaluate one of the expressions: Invalid characters']",
+     "check_item 正确题被报错[正确括号题]: [\"Compute question stem must end with '='\", 'params.expression does not match stem.text', 'Cannot evaluate expression: Invalid characters']",
+     "check_item 正确题被报错[相等的比大小]: ['params.left does not match stem.text', 'Cannot evaluate one of the expressions: Invalid characters']",
+     "check_item 遇到[缺 stem]抛异常 KeyError: 'stem'"
+    ],
+    "用例数": 84,
+    "失败数": 6,
+    "命令行好题退出码": 1,
+    "命令行好题输出末行": "共 2 题，有问题 2 题",
+    "命令行坏题退出码": 1,
+    "自带测试": "FAILED (failures=11)"
+   }
+  },
+  "r1fix": {
+   "gen": {
+    "seed1_count": 30,
+    "seed1_题面重复": 0,
+    "seed2_count": 200,
+    "seed2_题面重复": 0,
+    "seed3_count": 200,
+    "seed3_题面重复": 0,
+    "seed4_count": 500,
+    "seed4_题面重复": 0,
+    "答案错题数": 0,
+    "总题数": 930,
+    "有问题题数": 901,
+    "问题种类": {
+     "讲解未分步": 567,
+     "讲解算错 ": 176,
+     "讲解步骤顺序与正确顺序不同 ": 411,
+     "结果超范围 ": 467,
+     "非表内乘法 ": 422,
+     "非表内除法 ": 24
+    },
+    "问题样例": {
+     "讲解未分步": [
+      "math.g3.v1.u02.p000",
+      "算一算：73 + 26 + 1 = ？",
+      "讲解未分步（整式一行写出结果）"
+     ],
+     "讲解算错 ": [
+      "math.g3.v1.u02.p001",
+      "算一算：2 × 2 + 84 = ？",
+      "讲解算错 2 + 168 = 88"
+     ],
+     "讲解步骤顺序与正确顺序不同 ": [
+      "math.g3.v1.u02.p001",
+      "算一算：2 × 2 + 84 = ？",
+      "讲解步骤顺序与正确顺序不同 [(2, '×', 84, 168), (2, '+', 168, 88)] vs [(2, '×', 2, 4), (4, '+', 84, 88)]"
+     ],
+     "结果超范围 ": [
+      "math.g3.v1.u02.p002",
+      "算一算：93 × (2 + 5) = ？",
+      "结果超范围 93×7=651"
+     ],
+     "非表内乘法 ": [
+      "math.g3.v1.u02.p002",
+      "算一算：93 × (2 + 5) = ？",
+      "非表内乘法 93×7"
+     ],
+     "非表内除法 ": [
+      "math.g3.v1.u02.p036",
+      "算一算：6 × 9 ÷ 2 = ？",
+      "非表内除法 54÷2"
+     ]
+    },
+    "答案位置": {
+     "0": 296,
+     "1": 311,
+     "2": 323
+    },
+    "知识点分布": {
+     "k001": 233,
+     "k002": 233,
+     "k003": 232,
+     "k010": 232
+    },
+    "与现有题重复": 1,
+    "与现有题重复样例": [
+     "算一算：7 × 4 ÷ 2 = ？"
+    ],
+    "同种子可复现": true,
+    "exclude后仍重复": 0,
+    "十万题": "退出码 1"
+   },
+   "checker": {
+    "fail": [
+     "evaluate('5 3') 应报 ValueError",
+     "check_item 正确题被报错[正确比大小题]: ['比大小题讲解格式错误']",
+     "check_item 正确题被报错[相等的比大小]: ['比大小题讲解格式错误']",
+     "check_item 遇到[下标越界 3]抛异常 IndexError: list index out of range",
+     "check_item 遇到[下标为字符串]抛异常 TypeError: list indices must be integers or slices, not str",
+     "check_item 遇到[缺 explanation]抛异常 KeyError: 'explanation'",
+     "check_item 遇到[缺 stem]抛异常 KeyError: 'stem'",
+     "check_item 没发现[expression 与题面不符]",
+     "check_item 没发现[乘法超表内 12×3]",
+     "check_item 没发现[除数 10]",
+     "check_item 没发现[商超过 9]",
+     "check_item 没发现[中间结果超 100]",
+     "check_item 遇到[除不尽]抛异常 UnboundLocalError: cannot access local variable 'result' where it is not associated with a value"
+    ],
+    "用例数": 84,
+    "失败数": 13,
+    "命令行好题退出码": 1,
+    "命令行好题输出末行": "共 2 题，有问题 1 题",
+    "命令行坏题退出码": 1,
+    "自带测试": "FAILED (errors=2)"
+   }
+  },
+  "r2fix": {
+   "gen": {
+    "seed1": "RuntimeError: 无法生成有效的 k001 题目",
+    "seed2": "RuntimeError: 无法生成有效的 k001 题目",
+    "seed3": "RuntimeError: 无法生成有效的 k001 题目",
+    "seed4": "RuntimeError: 无法生成有效的 k001 题目",
+    "答案错题数": 0,
+    "总题数": 0,
+    "有问题题数": 0,
+    "问题种类": {},
+    "问题样例": {},
+    "答案位置": {},
+    "知识点分布": {},
+    "与现有题重复": 0,
+    "与现有题重复样例": [],
+    "同种子可复现": false,
+    "exclude": "RuntimeError: 无法生成有效的 k001 题目",
+    "十万题": "退出码 1"
+   },
+   "checker": {
+    "fail": [
+     "evaluate('(12 + 8) ÷ 4') 报错 ValueError",
+     "evaluate('((2+3)×(4−1))') 报错 ValueError",
+     "evaluate('(9 − 3) × (2 + 4)') 报错 ValueError",
+     "evaluate('2×(3+(4−1))') 报错 ValueError",
+     "evaluate('5 3') 应报 ValueError",
+     "check_item 正确题被报错[正确计算题]: ['范围检查失败: too many values to unpack (expected 2)']",
+     "check_item 正确题被报错[正确比大小题]: ['表达式计算错误: 两个数之间必须有运算符', \"题目内容检查失败: cannot access local variable 'right_result' where it is not associated with a value\", '范围检查失败: too many values to unpack (expected 2)', '比大小题讲解格式错误']",
+     "check_item 正确题被报错[正确括号题]: ['表达式计算错误: 两个数之间必须有运算符', \"题目内容检查失败: cannot access local variable 'result' where it is not associated with a value\", '范围检查失败: 两个数之间必须有运算符']",
+     "check_item 正确题被报错[相等的比大小]: ['范围检查失败: too many values to unpack (expected 2)', '比大小题讲解格式错误']"
+    ],
+    "用例数": 84,
+    "失败数": 9,
+    "命令行好题退出码": 1,
+    "命令行好题输出末行": "共 2 题，有问题 2 题",
+    "命令行坏题退出码": 1,
+    "自带测试": "FAILED (failures=3, errors=3)"
+   }
+  },
+  "用时": {
+   "r1": {
+    "模型": "qwen3-coder:30b",
+    "生成秒": 329,
+    "用量": {
+     "prompt_tokens": 2541,
+     "completion_tokens": 9759,
+     "total_tokens": 12300
+    }
+   },
+   "r2": {
+    "模型": "qwen3-coder:30b",
+    "生成秒": 711,
+    "用量": {
+     "prompt_tokens": 13327,
+     "completion_tokens": 14606,
+     "total_tokens": 27933
+    }
+   },
+   "r3a": {
+    "模型": "qwen3-coder:30b",
+    "生成秒": 1094,
+    "用量": {
+     "prompt_tokens": 3058,
+     "completion_tokens": 7740,
+     "total_tokens": 10798
+    }
+   },
+   "r3b": {
+    "模型": "qwen3-coder:30b",
+    "生成秒": 165,
+    "用量": {
+     "prompt_tokens": 3446,
+     "completion_tokens": 3668,
+     "total_tokens": 7114
+    }
+   }
+  }
+ }
+}
