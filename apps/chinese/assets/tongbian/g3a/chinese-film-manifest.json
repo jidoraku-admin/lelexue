@@ -459,13 +459,13 @@
     {
       "unit": 6,
       "storyFilm": {
-        "id": null,
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "id": "chinese.tongbian.g3a.u06.story",
+        "version": 1,
+        "file": "ch/ch-u6-story-01-7c48589a-v1.mp4",
+        "captions": "ch/ch-u6-story-01-7c48589a-v1.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {

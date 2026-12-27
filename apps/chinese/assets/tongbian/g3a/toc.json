@@ -534,7 +534,81 @@
      "skim": true
     }
    ],
-   "thumb": "thumb/unit6.svg"
+   "thumb": "thumb/unit6.svg",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u06.story",
+    "title": "小芽当导游",
+    "url": "ch/ch-u6-story-01-7c48589a-v1.mp4",
+    "durationSec": 114,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 7880,
+      "text": "找关键句，说清一段话"
+     },
+     {
+      "startMs": 7880,
+      "endMs": 18840,
+      "text": "爷爷想看大海"
+     },
+     {
+      "startMs": 18840,
+      "endMs": 24760,
+      "text": "先说关键句"
+     },
+     {
+      "startMs": 24760,
+      "endMs": 33340,
+      "text": "再一句一句说清楚"
+     },
+     {
+      "startMs": 33340,
+      "endMs": 42880,
+      "text": "每句都围绕它"
+     },
+     {
+      "startMs": 42880,
+      "endMs": 50630,
+      "text": "开头是关键句"
+     },
+     {
+      "startMs": 50630,
+      "endMs": 57710,
+      "text": "也可能在中间、结尾"
+     },
+     {
+      "startMs": 57710,
+      "endMs": 70380,
+      "text": "森林里有什么"
+     },
+     {
+      "startMs": 70380,
+      "endMs": 78510,
+      "text": "关键句在结尾"
+     },
+     {
+      "startMs": 78510,
+      "endMs": 86550,
+      "text": "用“得”说清楚"
+     },
+     {
+      "startMs": 86550,
+      "endMs": 96680,
+      "text": "好像就在眼前"
+     },
+     {
+      "startMs": 96680,
+      "endMs": 107180,
+      "text": "围绕一个意思写"
+     },
+     {
+      "startMs": 107180,
+      "endMs": 112180,
+      "text": "抓住关键句"
+     }
+    ],
+    "version": 1
+   }
   },
   {
    "unit": 7,
