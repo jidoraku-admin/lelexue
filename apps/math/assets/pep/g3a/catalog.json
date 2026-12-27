@@ -721,8 +721,8 @@
       "storyFilm": {
         "id": "math.g3.v1.u05.story",
         "title": "灯塔的光",
-        "url": "ma/ma-u5-story-01-2a87736c-v2.mp4",
-        "durationSec": 129,
+        "url": "ma/ma-u5-story-01-6b010b28-v6.mp4",
+        "durationSec": 133,
         "subtitles": [
           {
             "startMs": 0,
@@ -771,21 +771,21 @@
           },
           {
             "startMs": 105090,
-            "endMs": 109590,
+            "endMs": 110590,
             "text": "锐角和钝角"
           },
           {
-            "startMs": 109590,
-            "endMs": 118090,
+            "startMs": 110590,
+            "endMs": 120590,
             "text": "线段、射线和直线"
           },
           {
-            "startMs": 118090,
-            "endMs": 126590,
+            "startMs": 120590,
+            "endMs": 130670,
             "text": "看端点，看张口"
           }
         ],
-        "version": 2
+        "version": 6
       }
     },
     {
@@ -881,8 +881,8 @@
       "storyFilm": {
         "id": "math.g3.v1.u06.story",
         "title": "分不匀的月饼",
-        "url": "ma/ma-u6-story-01-ec6c25ea-v1.mp4",
-        "durationSec": 167,
+        "url": "ma/ma-u6-story-01-b2eb099c-v5.mp4",
+        "durationSec": 170,
         "subtitles": [
           {
             "startMs": 0,
@@ -917,35 +917,40 @@
           {
             "startMs": 71260,
             "endMs": 80970,
-            "text": "五分之二大于五分之一"
+            "text": "五分之二和五分之一比大小"
           },
           {
             "startMs": 80970,
-            "endMs": 100260,
+            "endMs": 95140,
+            "text": "二分之一和三分之一，谁大？"
+          },
+          {
+            "startMs": 95140,
+            "endMs": 101310,
             "text": "二分之一大于三分之一"
           },
           {
-            "startMs": 100260,
-            "endMs": 121430,
+            "startMs": 101310,
+            "endMs": 122480,
             "text": "八分之一加八分之二"
           },
           {
-            "startMs": 121430,
-            "endMs": 135100,
+            "startMs": 122480,
+            "endMs": 136150,
             "text": "八分之二减八分之一"
           },
           {
-            "startMs": 135100,
-            "endMs": 154100,
+            "startMs": 136150,
+            "endMs": 155150,
             "text": "1可以看作四分之四"
           },
           {
-            "startMs": 154100,
-            "endMs": 165140,
+            "startMs": 155150,
+            "endMs": 167400,
             "text": "分数要先平均分"
           }
         ],
-        "version": 1
+        "version": 5
       }
     },
     {
