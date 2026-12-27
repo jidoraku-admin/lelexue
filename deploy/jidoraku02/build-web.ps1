@@ -31,6 +31,10 @@ function Build-App([string]$app, [string]$base, [string]$sub) {
     & $Flutter build web --release --no-web-resources-cdn --base-href $base @defines
     if ($LASTEXITCODE -ne 0) { throw "apps/$app 构建失败" }
   } finally { Pop-Location }
+  # 产物检查（S-56-a）：必须自带 CanvasKit，且不得引用 Google CDN 上的 CanvasKit，否则连不上 gstatic 时整页空白。
+  $bw = Join-Path $root "apps\$app\build\web"
+  if (-not (Test-Path (Join-Path $bw 'canvaskit\canvaskit.wasm'))) { throw "构建检查失败：apps/$app 产物缺少本地 canvaskit/canvaskit.wasm" }
+  if (Select-String -Path (Join-Path $bw 'main.dart.js') -SimpleMatch 'www.gstatic.com/flutter-canvaskit' -Quiet) { throw "构建检查失败：apps/$app 的 main.dart.js 仍引用 www.gstatic.com/flutter-canvaskit（是否漏了 --no-web-resources-cdn）" }
   $dest = if ($sub) { Join-Path $Out $sub } else { $Out }
   New-Item -ItemType Directory -Force $dest | Out-Null
   Copy-Item -Recurse -Force (Join-Path $root "apps\$app\build\web\*") $dest
