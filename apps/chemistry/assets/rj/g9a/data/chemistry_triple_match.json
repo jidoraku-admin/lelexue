@@ -1248,6 +1248,18 @@
       ]
     },
     {
+      "id": "tm-u03-k007-i",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 9,
+      "title": "三合一消除：钼、锑、锗的名称与符号",
+      "explain": "元素符号第一个字母大写、第二个小写：钼是 Mo，锑是 Sb，锗是 Ge，三个都是两个字母，别把第二个字母也写成大写。",
+      "groups": [
+        {"id": "el9-mo", "name": "钼", "symbol": "Mo", "picture": "🔩", "reason": "钼元素的符号是 Mo，第二个字母小写，钼常加进钢里，让钢更硬更耐热。"},
+        {"id": "el9-sb", "name": "锑", "symbol": "Sb", "picture": "🔥", "reason": "锑元素的符号是 Sb，第二个字母小写，锑的化合物可以做阻燃剂。"},
+        {"id": "el9-ge", "name": "锗", "symbol": "Ge", "picture": "💡", "reason": "锗元素的符号是 Ge，第二个字母小写，锗是重要的半导体材料。"}
+      ]
+    },
+    {
       "id": "tm-u02-k003",
       "knowledgePointId": "chemistry.g9.v1.u02.k003",
       "level": 1,
