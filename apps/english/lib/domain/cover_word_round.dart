@@ -79,7 +79,17 @@ class CoverWordRound {
   bool get finished => index >= items.length;
   Word get current => items[index].word;
   List<String> get options => items[index].options;
-  String get shown => coverZh ? current.en : current.zh;
+  String get shown => coverZh ? current.en : _hideLatin(current.zh);
+
+  /// 遮英文时，中文释义括号里带英文例子（如「我们（作宾语，如 help us）」）会把答案送出去，
+  /// 去掉含英文字母的括号注释，只留中文意思。
+  static String _hideLatin(String zh) {
+    final out = zh
+        .replaceAll(RegExp(r'[（(][^）)]*[A-Za-z][^）)]*[）)]'), '')
+        .trim();
+    return out.isEmpty ? zh : out;
+  }
+
   String get answer => _answer(current);
   int get wrongOnThis => _wrong;
 
