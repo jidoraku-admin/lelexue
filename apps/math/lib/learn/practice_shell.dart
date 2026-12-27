@@ -67,7 +67,10 @@ class _PracticeShellState extends State<PracticeShell> {
   Widget build(BuildContext context) {
     return LessonScaffold(
       subject: 'math',
-      title: widget.title,
+      // MA-185 ⑥：窄屏（≤360 宽）顶栏放不下「（1★）」，只留关名，免得被截成「…」。
+      title: MediaQuery.sizeOf(context).width <= 380
+          ? widget.title.replaceAll(RegExp(r'（[^）]*）'), '')
+          : widget.title,
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       report: MathFeedback.forGame(
