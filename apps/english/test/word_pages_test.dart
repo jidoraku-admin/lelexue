@@ -7,7 +7,6 @@ import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/ui/guess_game_page.dart';
 import 'package:lelexue_english/ui/word_uno_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart';
 
 /// 真实异步加载资源，用真实时间推进，再交替泵帧。
 Future<void> settle(WidgetTester tester, {int rounds = 20}) async {
@@ -50,21 +49,22 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(home: GuessGamePage(assetPath: _assetPath)),
     );
-    await settleUntil(tester, find.textContaining('已问 0/20'));
-    expect(find.textContaining('已问 0/20'), findsOneWidget);
+    await settleUntil(tester, find.textContaining('已问 0/4'));
+    expect(find.textContaining('已问 0/4'), findsOneWidget);
 
-    for (var k = 0; k < 25; k++) {
+    // 点图猜：把卡片逐张点一遍，猜中或猜错两次都会结束（变灰的卡片点了没反应）。
+    final cards = find
+        .byWidgetPredicate(
+          (w) =>
+              w.key is ValueKey<String> &&
+              (w.key! as ValueKey<String>).value.startsWith('guess-card-'),
+        )
+        .evaluate()
+        .map((e) => e.widget.key!)
+        .toList();
+    for (final k in cards) {
       if (find.text('再来一组').evaluate().isNotEmpty) break;
-      // 先确认待问的问题；候选词不多时直接猜（列表里的第一个），否则选第一个问题。
-      final confirm = find.text('确定提问');
-      final guesses = find.byType(LxButton);
-      if (confirm.evaluate().isNotEmpty) {
-        await tester.tap(confirm);
-      } else if (guesses.evaluate().isNotEmpty) {
-        await tester.tap(guesses.first);
-      } else {
-        await tester.tap(find.byType(LxButton).first);
-      }
+      await tester.tap(find.byKey(k), warnIfMissed: false);
       await settle(tester, rounds: 2);
     }
     // 结束后进统一结算页（EN-T-400）：有「这一局学到了什么」，不再有「答案是」文案。

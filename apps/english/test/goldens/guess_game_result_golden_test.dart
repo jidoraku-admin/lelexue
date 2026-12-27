@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/ui/guess_game_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart';
 
 /// EN-T-400：20 个问题结算页 golden（决定 0094 补充）——玩到结算后截图，图里有乐乐、星级、再来一局。
 /// EN-T-325 原口径：先提问缩小范围，
@@ -23,7 +22,7 @@ void main() {
           ),
         ),
       );
-      final intro = find.textContaining('系统想好了一个本单元的英文单词');
+      final intro = find.byKey(const Key('guess-intro'));
       for (var i = 0; i < 40 && intro.evaluate().isEmpty; i++) {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 200)),
@@ -31,35 +30,10 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
       expect(intro, findsOneWidget, reason: '$width 整屏空白：没有玩法说明');
-
       final done = find.text('再来一组');
-      for (var n = 0; n < 60 && done.evaluate().isEmpty; n++) {
-        final buttons = find.byType(LxButton);
-        if (find.text('或者直接猜：').evaluate().isNotEmpty) {
-          // 「直接猜」的候选词按钮排在最后。
-          final last = buttons.last;
-          await tester.ensureVisible(last);
-          await tester.tap(last, warnIfMissed: false);
-        } else {
-          if (buttons.evaluate().isEmpty) {
-            // 随机答案：猜中后结算卡在列表上方，列表被滚到下面时它不在构建范围内，先滚回顶部。
-            await tester.drag(find.byType(ListView), const Offset(0, 3000));
-            await tester.pump(const Duration(milliseconds: 100));
-            if (done.evaluate().isNotEmpty) continue;
-          }
-          final ask = buttons.first;
-          await tester.ensureVisible(ask);
-          await tester.tap(ask, warnIfMissed: false);
-          await tester.pump(const Duration(milliseconds: 50));
-          final ok = find.text('确定提问');
-          if (ok.evaluate().isNotEmpty) {
-            await tester.ensureVisible(ok);
-            await tester.tap(ok, warnIfMissed: false);
-          }
-        }
-        await tester.pump(const Duration(milliseconds: 50));
-        expect(tester.takeException(), isNull, reason: '$width');
-      }
+      // 固定答案是第 0 张卡（ear）：直接点它猜中。
+      await tester.tap(find.byKey(const Key('guess-card-ear')));
+      await tester.pump(const Duration(milliseconds: 100));
       expect(done, findsOneWidget, reason: '$width 没有到结算');
       expect(find.text('这一局学到了什么'), findsOneWidget);
       await expectLater(
