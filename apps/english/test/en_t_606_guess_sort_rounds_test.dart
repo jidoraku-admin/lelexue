@@ -33,4 +33,20 @@ void main() {
       }
     });
   }
+
+  // EN-T-630：每单元篮数统一 2→2→3；做事的词不进身体部位篮；fox 不放进「凶猛的」。
+  for (var n = 1; n <= 6; n++) {
+    test('unit$n：篮数 2→2→3，无歧义归属', () {
+      final sets = sortSetsFromJson(json, 'unit$n');
+      expect(sets.map((s) => s.groups.length).toList(), [2, 2, 3]);
+      for (final s in sets) {
+        for (final i in s.items) {
+          expect(i.word, isNot('fox'), reason: s.id);
+          if (n == 1 && {'smile', 'share', 'help'}.contains(i.word)) {
+            expect(i.group, 'act', reason: '${s.id} ${i.word}');
+          }
+        }
+      }
+    });
+  }
 }
