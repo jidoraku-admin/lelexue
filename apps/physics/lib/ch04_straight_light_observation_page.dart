@@ -18,7 +18,11 @@ class Ch04StraightLightObservationPage extends StatefulWidget {
     required this.ui,
     this.onCompared,
     this.embedded = false,
+    this.showSettlement = true,
   });
+
+  /// 系列页里每轮只做对照，结算由系列页统一出一次，这里传 false，避免每轮各上报一次。
+  final bool showSettlement;
 
   /// 学习屏只读嵌入：不带 Scaffold（PH-IN-39 R0）；只经 onCompared 回调，不写掌握事件。
   final bool embedded;
@@ -121,7 +125,7 @@ class _Ch04StraightLightObservationPageState
               label: _t('compare'),
             ),
             if (_compared) Text(lightConclusion(_prediction!, s, widget.ui)),
-            if (_compared && !widget.embedded)
+            if (_compared && !widget.embedded && widget.showSettlement)
               PhysicsSettlement(
                 key: const Key('light-settlement'),
                 results: [isSpotPredictionCorrect(_prediction!, s)],
