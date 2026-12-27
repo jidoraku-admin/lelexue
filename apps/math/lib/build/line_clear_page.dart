@@ -445,13 +445,7 @@ class _LineClearSeriesPageState extends State<LineClearSeriesPage> {
         ], lineClearKnowledge),
         firstTryCorrect: _roundCorrect,
         total: _roundTotal,
-        onReplay: () => setState(() {
-          _index = 0;
-          _missed = false;
-          _solved = false;
-          _roundCorrect = 0;
-          _roundTotal = 0;
-        }),
+        // 换不了题的玩法不放「再玩一组」，与其他玩法统一（MA-185 ⑦）。
       );
     }
     final item = widget.items[_index];
