@@ -100,7 +100,7 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
       if (ok) {
         _message = r.itemDone ? '拼对了！听听整句。' : null;
       } else {
-        _message = '不是这个词，再听一遍想一想。不扣分。';
+        _message = '不是这个词，再听一遍想一想。可以再点，不限次数。';
         if (r.autoHint) _glow = r.nextCard;
       }
     });
