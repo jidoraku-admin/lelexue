@@ -15,6 +15,28 @@ ListenChooseQuestion _q(String id, {int answer = 0, String audio = 'cat'}) =>
     );
 
 void main() {
+  test('EN-T-608：给 seed 洗牌，9 处宝藏，每局出的题不同；不给 seed 保持原顺序', () {
+    final bank = [for (var i = 0; i < 12; i++) _q('$i')];
+    final a = TreasureRound(bank, spots: 9, seed: 1);
+    final b = TreasureRound(bank, spots: 9, seed: 2);
+    expect(a.questions.length, 9);
+    expect(a.treasuresNeeded, 6);
+    expect(
+      a.questions.map((q) => q.id).toList(),
+      isNot(b.questions.map((q) => q.id).toList()),
+    );
+    expect(a.questions.map((q) => q.id).toSet().length, 9);
+    final plain = TreasureRound(bank, spots: 9);
+    expect(plain.questions.map((q) => q.id), [
+      for (var i = 0; i < 9; i++) '$i',
+    ]);
+    // 题库只有 3 题时，有几题挖几处。
+    expect(
+      TreasureRound(bank.take(3).toList(), spots: 9, seed: 5).questions.length,
+      3,
+    );
+  });
+
   test('最多取处数，需找到 2/3', () {
     final r = TreasureRound([for (var i = 0; i < 5; i++) _q('$i')]);
     expect(r.questions.length, 3);
