@@ -269,5 +269,26 @@
   ],
   "version": 2
  },
-  "sentenceZh": {"Nice to meet you.": "见到你很高兴。", "Yes, it is.": "是的，它是。"}
+ "sentenceZh": {
+  "Nice to meet you.": "见到你很高兴。",
+  "Yes, it is.": "是的，它是。",
+  "This is my sister.": "这是我的姐姐。",
+  "This is my brother.": "这是我的哥哥。",
+  "Is this your dad?": "这是你的爸爸吗？",
+  "This is my grandma.": "这是我的奶奶。",
+  "This is my uncle.": "这是我的叔叔。",
+  "Is this your mum?": "这是你的妈妈吗？",
+  "This is my dad.": "这是我的爸爸。",
+  "Is this your uncle?": "这是你的叔叔吗？"
+ },
+ "blockSentences": [
+  "This is my sister.",
+  "This is my brother.",
+  "Is this your dad?",
+  "This is my grandma.",
+  "This is my uncle.",
+  "Is this your mum?",
+  "This is my dad.",
+  "Is this your uncle?"
+ ]
 }

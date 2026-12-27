@@ -232,5 +232,31 @@
    ]
   }
  ],
-  "sentenceZh": {"What's this?": "这是什么？", "Do you have a pet?": "你有宠物吗？", "Yes, I do.": "是的，我有。", "No, I don't.": "不，我没有。", "Come in.": "请进。", "Good morning.": "早上好。", "I like your dog.": "我喜欢你的狗。"}
+ "sentenceZh": {
+  "What's this?": "这是什么？",
+  "Do you have a pet?": "你有宠物吗？",
+  "Yes, I do.": "是的，我有。",
+  "No, I don't.": "不，我没有。",
+  "Come in.": "请进。",
+  "Good morning.": "早上好。",
+  "I like your dog.": "我喜欢你的狗。",
+  "It's a tiger.": "它是一只老虎。",
+  "I like animals.": "我喜欢动物。",
+  "It's an elephant.": "它是一头大象。",
+  "It's a cat.": "它是一只猫。",
+  "It's a fox.": "它是一只狐狸。",
+  "I have a fish.": "我有一条鱼。",
+  "I like pandas, too.": "我也喜欢熊猫。",
+  "I like rabbits.": "我喜欢兔子。"
+ },
+ "blockSentences": [
+  "It's a tiger.",
+  "I like animals.",
+  "It's an elephant.",
+  "It's a cat.",
+  "It's a fox.",
+  "I like rabbits.",
+  "I have a fish.",
+  "I like pandas, too."
+ ]
 }
