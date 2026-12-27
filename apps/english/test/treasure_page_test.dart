@@ -67,6 +67,11 @@ void main() {
     expect(find.text('点一格挖宝：第 2 格（共 3 格）'), findsOneWidget);
     await pick(1);
     expect(find.byKey(const Key('treasure-retry')), findsOneWidget);
+    // EN-T-580：答错提示不念出讲解（讲解里写着答案）。
+    expect(
+      tester.widget<Text>(find.byKey(const Key('treasure-retry'))).data,
+      '没找到，再听一遍，再试一次。',
+    );
     await pick(1);
     expect(find.text('点一格挖宝：第 3 格（共 3 格）'), findsOneWidget);
     await pick(0);

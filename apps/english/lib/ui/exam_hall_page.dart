@@ -187,7 +187,7 @@ class _ExamHallPageState extends State<ExamHallPage> {
                   : r.scrollTitle,
             ),
           for (final n in r.learned)
-            SettlementLearnedItem(title: n, explanation: '$n：这场考场里学会的内容'),
+            SettlementLearnedItem(title: n, explanation: '本场考场里练对的内容：$n'),
         ],
         onReplay: () => setState(() => _start(_data!)),
         onBack: close,
