@@ -1,5 +1,5 @@
 // CH-66-e：课站点「学、练、闯」三盏灯（设计见 docs/product/chinese-learn-first-design.md 第 4 节）。
-// 灯只显示状态，不阻挡进入。
+// 灯只显示状态，不阻挡进入。CH-203：灯可点，点了进对应环节，未开放时给一行提示。
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' show LxColors;
@@ -13,7 +13,11 @@ class LessonLights extends StatelessWidget {
     required this.learned,
     required this.practiced,
     required this.challenged,
+    this.onTap,
   });
+
+  /// CH-203：点灯回调，参数为灯名「学」「练」「闯」；null 时灯只显示状态。
+  final void Function(String lamp)? onTap;
 
   /// 学：学习关完成；练：六步任一步 ≥1★；闯：本课汉字工坊通关。
   final bool learned;
@@ -32,9 +36,8 @@ class LessonLights extends StatelessWidget {
     );
   }
 
-  Widget _lamp(String label, bool on) => Padding(
-    padding: const EdgeInsets.only(right: 12),
-    child: Row(
+  Widget _lamp(String label, bool on) {
+    final lamp = Row(
       key: ValueKey('light-$label-${on ? 'on' : 'off'}'),
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -46,6 +49,21 @@ class LessonLights extends StatelessWidget {
         const SizedBox(width: 2),
         Text(label, style: const TextStyle(fontSize: 13, color: LxColors.text)),
       ],
-    ),
-  );
+    );
+    final tap = onTap;
+    return Padding(
+      padding: const EdgeInsets.only(right: 4),
+      child: tap == null
+          ? lamp
+          : InkWell(
+              key: ValueKey('lamp-tap-$label'),
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => tap(label),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                child: lamp,
+              ),
+            ),
+    );
+  }
 }
