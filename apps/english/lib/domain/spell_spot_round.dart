@@ -4,6 +4,17 @@ import 'package:shared/game_kit/game_kit.dart' as kit;
 
 import 'game_kit_bridge.dart' show EnglishKitScorer;
 
+/// 选项字母代入后会变成另一个真单词的词形（重玩复验见到的 net、sin、dock、beg 等），选项里要避开。
+const spellSpotOptionRealWords = {
+  'net', 'sin', 'dock', 'beg', 'pen', 'pet', 'pat', 'pin', 'pan', 'bad', //
+  'bed', 'big', 'bag', 'dig', 'dog', 'dad', 'did', 'den', 'ten', 'tan', 'tin',
+  'bat', 'bet', 'bit', 'but', 'cat', 'cut', 'cap', 'cup', 'cop', 'cot', 'hat',
+  'hit', 'hot', 'hut', 'hug', 'hen', 'leg', 'log', 'lip', 'lap', 'mat', 'men',
+  'met', 'mug', 'nod', 'nut', 'not', 'pig', 'pot', 'rat', 'red', 'rid', 'rug',
+  'run', 'sat', 'set', 'sit', 'sun', 'son', 'top', 'tip', 'tap', 'van', 'wet',
+  'win', 'yes', 'zip', 'duck', 'deck', 'luck', 'lock', 'rock', 'sock', 'neck',
+};
+
 /// 一道找拼写错题：一个词被换掉一个字母，点出错的那个字母位置。
 class SpellSpotItem {
   SpellSpotItem({
@@ -27,17 +38,29 @@ class SpellSpotItem {
   /// 错字母的位置。
   final int wrongIndex;
 
-  /// 改正时三选一的字母（EN-T-646）：正确字母、错写的字母、再加一个同类字母；顺序按词固定。
+  /// 改正时三选一的字母（EN-T-646、EN-T-678）：正确字母，加两个同类的干扰字母。
+  /// 干扰字母不含屏幕上已经错写的那个（否则孩子一眼排除它，等于二选一），
+  /// 也不会让词变成另一个真单词；顺序按词固定。
   List<String> get options {
     final right = word[wrongIndex], bad = shown[wrongIndex];
     const vowels = 'aeiou', consonants = 'bcdfghjklmnpqrstvwxyz';
     final pool = vowels.contains(right) ? vowels : consonants;
-    var k = word.codeUnits.fold<int>(0, (a, b) => a + b) % pool.length;
-    while (pool[k] == right || pool[k] == bad) {
-      k = (k + 1) % pool.length;
+    final start = word.codeUnits.fold<int>(0, (a, b) => a + b) % pool.length;
+    final distractors = <String>[];
+    // 先避开错写字母和会成真词的字母；元音只有 5 个，不够时再放宽（先放宽错写字母，最后才放宽真词，因为真词会让正确答案有两个）。
+    for (var level = 0; level < 3 && distractors.length < 2; level++) {
+      for (var step = 0; step < pool.length && distractors.length < 2; step++) {
+        final c = pool[(start + step) % pool.length];
+        if (c == right || distractors.contains(c)) continue;
+        if (level < 1 && c == bad) continue;
+        final form =
+            word.substring(0, wrongIndex) + c + word.substring(wrongIndex + 1);
+        if (level < 2 && spellSpotOptionRealWords.contains(form)) continue;
+        distractors.add(c);
+      }
     }
-    final list = [right, bad, pool[k]];
-    final shift = word.length % 3;
+    final list = [right, ...distractors];
+    final shift = word.length % list.length;
     return [...list.skip(shift), ...list.take(shift)];
   }
 
