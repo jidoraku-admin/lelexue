@@ -51,6 +51,6 @@ void main() {
     await tester.pump();
     expect(sent, isNotEmpty);
     expect(sent.first['subject'], 'physics');
-    expect(sent.first['knowledgePointId'], contains('t3_gauge'));
+    expect(sent.first['knowledgePointId'], matches(RegExp(r'^physics\.g8\.v1\.u\d{2}\.k\d{3}$')));
   });
 }

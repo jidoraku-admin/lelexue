@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/services.dart' show rootBundle;
+
 import 'pitch_studio/pitch_studio_page.dart';
 import 'learn/learn_sim_registry.dart';
 
@@ -9,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/widgets/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/progress/persistent_progress_storage.dart'
     show ProgressStorageHolder;
@@ -66,6 +69,7 @@ import 'p2_speed_page.dart';
 import 'p3_uniform_page.dart';
 import 'review/review_loader.dart';
 import 'templates/template_common.dart' show TemplateDone, TemplateResult;
+import 'data/knowledge_points.dart';
 import 'growth/growth.dart';
 import 'data/server_sync.dart';
 import 'templates/t1_param/frame_window_page.dart';
@@ -243,6 +247,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   Map<String, ExplainLesson> _explain = const {};
   HubTexts? _hub = HubTexts.cached;
   bool _catalogReady = PhysicsCatalog.isLoaded;
+  KnowledgePointTable? _kpTable;
   late final PhysicsMasteryPublisher _publisher = PhysicsMasteryPublisher(
     userId: widget.userId,
     sender:
@@ -256,7 +261,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     final before = next.level;
     for (final g in grants) {
       final (n, isNew) = next.record(g);
-      if (isNew) _publisher.enqueue(g);
+      if (isNew) {
+        final id = serverKnowledgePointId(_kpTable, g.knowledgePointId);
+        if (id != null) _publisher.enqueue(MasteryGrant(id, g.level));
+      }
       next = n;
     }
     if (identical(next, _growth)) return;
@@ -281,6 +289,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         .then((_) {
           _initRepos();
           _loadStored();
+          KnowledgePointRepository(rootBundle).load().then((t) {
+            _kpTable = t;
+          }, onError: (Object _) {});
           (widget.hubTexts ?? loadHubTexts()).then((h) {
             if (mounted) setState(() => _hub = h);
           }, onError: (Object _) {});
@@ -738,22 +749,34 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
 
   bool _isReview(_Item i) => '${i.key}'.contains('entry-review-');
 
-  (bool, bool, bool) _lampsOf(int ch, int l) {
+  // 三盏灯统一走共享判定（PH-IN-155）：闯灯只看本课的闯关（slice）步骤是否全部通过，
+  // 本课没有闯关则没有闯灯；整章 Boss 不再算到每一课上。
+  LessonLampState _lampsOf(int ch, int l) {
     final k = lessonKey(ch, l);
     final practiced = _progress.lessonSteps
         .where((s) => s.startsWith('$k:') && s != '$k:learn')
         .isNotEmpty;
-    return (_learned(k), practiced, _progress.bosses.contains(ch));
+    final slices = [
+      for (final s in PhysicsCatalog.current.unit(ch).steps)
+        if (s.type == 'slice' && s.lesson == l)
+          SliceLevel.values.byName(s.level!),
+    ];
+    return judgeLessonLamps(
+      LessonLampFacts(
+        learned: _learned(k),
+        practiced: practiced,
+        dared: slices.isNotEmpty && slices.every(_progress.slice.isPassed),
+        hasDare: slices.isNotEmpty,
+      ),
+    );
   }
 
   // 单元页顶部「这个单元学了 N / M 课」（PH-IN-104）：课学完＝学、练、闯三盏灯都亮。
   Widget _unitLearned(int ch) {
     final total = physicsLessons[ch]!.length;
-    var n = 0;
-    for (var l = 1; l <= total; l++) {
-      final (a, b, c) = _lampsOf(ch, l);
-      if (a && b && c) n++;
-    }
+    final n = countDoneLessons([
+      for (var l = 1; l <= total; l++) _lampsOf(ch, l),
+    ]);
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Text(
@@ -767,7 +790,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   // 课卡（PH-IN-101）：共通 UnitTile——缩略图、状态、学练闯三盏灯；点开先到「学」。
   Widget _lessonTile(int ch, int l) {
     final k = lessonKey(ch, l);
-    final (learned, practiced, dares) = _lampsOf(ch, l);
+    final lamps = _lampsOf(ch, l);
     return UnitTile(
       key: Key('lesson-$ch-$l'),
       subject: 'physics',
@@ -777,12 +800,12 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         fit: BoxFit.cover,
         placeholderBuilder: (_) => const SizedBox.shrink(),
       ),
-      status: learned && practiced
-          ? UnitStatus.done
-          : (learned || practiced
-                ? UnitStatus.inProgress
-                : UnitStatus.notStarted),
-      lights: [learned, practiced, dares],
+      status: switch (lamps.status) {
+        LessonLampStatus.done => UnitStatus.done,
+        LessonLampStatus.inProgress => UnitStatus.inProgress,
+        LessonLampStatus.notStarted => UnitStatus.notStarted,
+      },
+      lights: lamps.lights,
       onTap: _learn.containsKey(k) ? () => _openLearn(ch, l) : null,
     );
   }

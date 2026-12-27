@@ -44,8 +44,8 @@ void main() {
       },
       now: () => DateTime.utc(2026, 12, 14),
     );
-    p.enqueue(const MasteryGrant('k', 2));
-    p.enqueue(const MasteryGrant('k', 2));
+    p.enqueue(const MasteryGrant('physics.g8.v1.u01.k001', 2));
+    p.enqueue(const MasteryGrant('physics.g8.v1.u01.k001', 2));
     expect(p.pendingCount, 1);
     expect(await p.flush(), 0);
     fail = false;
