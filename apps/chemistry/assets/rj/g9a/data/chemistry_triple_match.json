@@ -1164,6 +1164,18 @@
       ]
     },
     {
+      "id": "tm-u03-k007-b",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 2,
+      "title": "三合一消除：汞、碘、锰的名称与符号",
+      "explain": "每种元素都有固定的名称和符号，符号第一个字母大写，第二个字母小写。",
+      "groups": [
+        {"id": "el2-hg", "name": "汞", "symbol": "Hg", "picture": "🌡️", "reason": "汞元素的符号是 Hg，水银温度计里的银白色液体是汞。"},
+        {"id": "el2-i", "name": "碘", "symbol": "I", "picture": "🧴", "reason": "碘元素的符号是 I，只有一个字母所以要大写，碘酒里含有碘。"},
+        {"id": "el2-mn", "name": "锰", "symbol": "Mn", "picture": "🔋", "reason": "锰元素的符号是 Mn，第二个字母小写，干电池和高锰酸钾里都含锰。"}
+      ]
+    },
+    {
       "id": "tm-u02-k003",
       "knowledgePointId": "chemistry.g9.v1.u02.k003",
       "level": 1,
