@@ -9,7 +9,6 @@ import '../data/caption_store.dart';
 import '../data/english_assets.dart';
 import '../domain/gate_round.dart';
 import '../domain/word_art_index.dart' show wordArtAssetFor;
-import '../domain/choose_question.dart';
 import '../domain/dialogue_question.dart';
 import '../domain/identity_service_config.dart';
 import '../domain/learn_content.dart';
@@ -42,7 +41,8 @@ import 'package:shared/core/user_id.dart';
 
 import 'read_along_score_page.dart';
 import 'recognize_game_page.dart';
-import 'ruin_page.dart';
+import 'ruin_fix_page.dart';
+import '../domain/ruin_fix_round.dart';
 import 'shop_page.dart';
 import 'treasure_page.dart';
 
@@ -168,8 +168,11 @@ class _GameHubPageState extends State<GameHubPage> {
         (s) => parseListenChooseBank(s).length,
       ),
       '遗迹修复': _hasQuestions(
-        RuinPage.bankPathFor(assetPath),
-        (s) => parseChooseBank(s).length,
+        RuinFixPage.dataPathFor(assetPath),
+        (s) => ruinSlabsFromJson(
+          jsonDecode(s) as Map<String, dynamic>,
+          RuinFixPage.unitKeyFor(assetPath),
+        ).length,
       ),
     };
     final empty = <String>{};
@@ -342,9 +345,9 @@ class _GameHubPageState extends State<GameHubPage> {
       ),
       _Game(
         title: '遗迹修复',
-        desc: '复习旧知识，把遗迹一处处修好。',
+        desc: '石板上的对话缺了几句，选回正确的句子，把遗迹修好。',
         icon: Icons.account_balance,
-        page: RuinPage(assetPath: assetPath),
+        page: RuinFixPage(assetPath: assetPath),
       ),
     ];
     final empty = _empty;
