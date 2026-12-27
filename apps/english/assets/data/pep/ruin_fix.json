@@ -1,0 +1,343 @@
+{
+ "edition": "pep",
+ "authored_by": "ai",
+ "validation": "passed",
+ "note": "遗迹修复（EN-T-622）：每单元 3 块石板，每块是一段短对话，缺 1–2 句；从候选句里选回缺的句子（候选含干扰句）。gaps 是缺句的下标，distractors 是干扰句（功能和缺句不同，放进哪个缺口都不对）。新单元只改此文件。",
+ "units": {
+  "unit1": {
+   "slabs": [
+    {
+     "id": "u1-slab1",
+     "title": "新同学来了",
+     "lines": [
+      "Hello!",
+      "What's your name?",
+      "I'm Mike.",
+      "Nice to meet you."
+     ],
+     "gaps": [
+      2
+     ],
+     "distractors": [
+      "Bye!",
+      "It's OK."
+     ]
+    },
+    {
+     "id": "u1-slab2",
+     "title": "糟糕，没关系",
+     "lines": [
+      "Oh no!",
+      "It's OK.",
+      "We can share.",
+      "Thank you."
+     ],
+     "gaps": [
+      1
+     ],
+     "distractors": [
+      "Hello!",
+      "Bye!"
+     ]
+    },
+    {
+     "id": "u1-slab3",
+     "title": "道别",
+     "lines": [
+      "Hi!",
+      "Nice to meet you.",
+      "Nice to meet you too.",
+      "Bye!"
+     ],
+     "gaps": [
+      2,
+      3
+     ],
+     "distractors": [
+      "Oh no!"
+     ]
+    }
+   ]
+  },
+  "unit2": {
+   "slabs": [
+    {
+     "id": "u2-slab1",
+     "title": "问家人",
+     "lines": [
+      "Is this your sister?",
+      "Yes, it is.",
+      "Is that your aunt?",
+      "No, it's my cousin."
+     ],
+     "gaps": [
+      1,
+      3
+     ],
+     "distractors": [
+      "I have a big family."
+     ]
+    },
+    {
+     "id": "u2-slab2",
+     "title": "介绍爸爸",
+     "lines": [
+      "This is my father.",
+      "Nice to meet you.",
+      "Nice to meet you too.",
+      "I love my family."
+     ],
+     "gaps": [
+      2
+     ],
+     "distractors": [
+      "Yes, it is.",
+      "Bye!"
+     ]
+    },
+    {
+     "id": "u2-slab3",
+     "title": "这是你爸爸吗",
+     "lines": [
+      "Is this your dad?",
+      "Yes, it is.",
+      "This is my mum.",
+      "Nice to meet you."
+     ],
+     "gaps": [
+      1,
+      3
+     ],
+     "distractors": [
+      "I have an uncle."
+     ]
+    }
+   ]
+  },
+  "unit3": {
+   "slabs": [
+    {
+     "id": "u3-slab1",
+     "title": "这是什么",
+     "lines": [
+      "What's this?",
+      "It's a cat.",
+      "Do you have a pet?",
+      "Yes, I do."
+     ],
+     "gaps": [
+      1
+     ],
+     "distractors": [
+      "I like dogs.",
+      "Let's go to the zoo."
+     ]
+    },
+    {
+     "id": "u3-slab2",
+     "title": "宠物和动物",
+     "lines": [
+      "Do you have a pet?",
+      "Yes, I do.",
+      "What's this?",
+      "It's a monkey."
+     ],
+     "gaps": [
+      1,
+      3
+     ],
+     "distractors": [
+      "I like cats.",
+      "Let's go to the zoo."
+     ]
+    },
+    {
+     "id": "u3-slab3",
+     "title": "兔子",
+     "lines": [
+      "Do you have a rabbit?",
+      "Yes, I do.",
+      "I like rabbits.",
+      "Let's go to the zoo."
+     ],
+     "gaps": [
+      1
+     ],
+     "distractors": [
+      "It's a fox.",
+      "Good morning."
+     ]
+    }
+   ]
+  },
+  "unit4": {
+   "slabs": [
+    {
+     "id": "u4-slab1",
+     "title": "喜欢苹果",
+     "lines": [
+      "Do you like apples?",
+      "Yes, I do.",
+      "I like bananas.",
+      "Do you like grapes?"
+     ],
+     "gaps": [
+      1
+     ],
+     "distractors": [
+      "It's blue.",
+      "Plants need sun."
+     ]
+    },
+    {
+     "id": "u4-slab2",
+     "title": "怎么帮忙",
+     "lines": [
+      "How can we help?",
+      "We can water the flowers.",
+      "Plants need sun.",
+      "Plants need water."
+     ],
+     "gaps": [
+      1
+     ],
+     "distractors": [
+      "I like apples.",
+      "Do you like grapes?"
+     ]
+    },
+    {
+     "id": "u4-slab3",
+     "title": "花和花园",
+     "lines": [
+      "Do you like flowers?",
+      "Yes, I do.",
+      "We can plant trees.",
+      "The school gardens are new."
+     ],
+     "gaps": [
+      1
+     ],
+     "distractors": [
+      "Plants need sun.",
+      "I like grapes."
+     ]
+    }
+   ]
+  },
+  "unit5": {
+   "slabs": [
+    {
+     "id": "u5-slab1",
+     "title": "颜色问答",
+     "lines": [
+      "What colour is it?",
+      "It's blue.",
+      "What colours do you like?",
+      "I like red and pink."
+     ],
+     "gaps": [
+      1,
+      3
+     ],
+     "distractors": [
+      "Sit down.",
+      "Touch the ground."
+     ]
+    },
+    {
+     "id": "u5-slab2",
+     "title": "喜欢白色",
+     "lines": [
+      "Do you like white?",
+      "Yes, I do.",
+      "What colour is it?",
+      "It's white and orange."
+     ],
+     "gaps": [
+      1,
+      3
+     ],
+     "distractors": [
+      "Sit down.",
+      "I like black."
+     ]
+    },
+    {
+     "id": "u5-slab3",
+     "title": "粉色和黑色",
+     "lines": [
+      "Do you like pink?",
+      "Yes, I do.",
+      "What colour is it?",
+      "It's black."
+     ],
+     "gaps": [
+      1,
+      3
+     ],
+     "distractors": [
+      "Sit down.",
+      "Jump up and down."
+     ]
+    }
+   ]
+  },
+  "unit6": {
+   "slabs": [
+    {
+     "id": "u6-slab1",
+     "title": "几岁几个",
+     "lines": [
+      "How old are you?",
+      "I'm five years old.",
+      "How many apples?",
+      "Two."
+     ],
+     "gaps": [
+      1,
+      3
+     ],
+     "distractors": [
+      "Here you are.",
+      "Happy birthday!"
+     ]
+    },
+    {
+     "id": "u6-slab2",
+     "title": "付钱",
+     "lines": [
+      "I have ten yuan.",
+      "That's ten yuan, please.",
+      "Here you are.",
+      "Thank you."
+     ],
+     "gaps": [
+      2
+     ],
+     "distractors": [
+      "Two.",
+      "It's seven o'clock."
+     ]
+    },
+    {
+     "id": "u6-slab3",
+     "title": "生日",
+     "lines": [
+      "Happy birthday!",
+      "Cut the cake.",
+      "How old are you?",
+      "I'm seven years old."
+     ],
+     "gaps": [
+      3
+     ],
+     "distractors": [
+      "Here you are.",
+      "One, two, three."
+     ]
+    }
+   ]
+  }
+ }
+}
