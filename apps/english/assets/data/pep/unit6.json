@@ -188,5 +188,6 @@
         "cake"
       ]
     }
-  ]
+  ],
+  "sentenceZh": {"How old are you?": "你几岁了？", "I'm five years old.": "我五岁了。", "How many apples?": "有几个苹果？", "Two.": "二。", "I have ten yuan.": "我有十元钱。", "That's ten yuan, please.": "请付十元。", "Here you are.": "给你。", "It's seven o'clock.": "现在七点钟。", "Happy birthday!": "生日快乐！", "One, two, three.": "一，二，三。"}
 }
