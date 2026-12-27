@@ -919,7 +919,76 @@
         "page": "ch06_boss",
         "title": "第六章 章 Boss：宝石称重综合挑战"
       },
-      "thumb": "art/ch06.svg"
+      "thumb": "art/ch06.svg",
+      "storyFilm": {
+        "id": "physics.pep.g8a.ch06.story",
+        "title": "真假宝石",
+        "url": "ph/ph-ch6-story-01-00b15e52-v1.mp4",
+        "durationSec": 100,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 5290,
+            "text": "学质量和密度"
+          },
+          {
+            "startMs": 5290,
+            "endMs": 12670,
+            "text": "两块宝石一模一样"
+          },
+          {
+            "startMs": 12670,
+            "endMs": 23460,
+            "text": "物体所含物质的多少"
+          },
+          {
+            "startMs": 23460,
+            "endMs": 32380,
+            "text": "先把天平调平衡"
+          },
+          {
+            "startMs": 32380,
+            "endMs": 42630,
+            "text": "左物右码，都是20克"
+          },
+          {
+            "startMs": 42630,
+            "endMs": 51550,
+            "text": "再用量筒测体积"
+          },
+          {
+            "startMs": 51550,
+            "endMs": 62130,
+            "text": "体积是5立方厘米"
+          },
+          {
+            "startMs": 62130,
+            "endMs": 69800,
+            "text": "体积是8立方厘米"
+          },
+          {
+            "startMs": 69800,
+            "endMs": 76800,
+            "text": "密度＝质量÷体积"
+          },
+          {
+            "startMs": 76800,
+            "endMs": 84050,
+            "text": "4克每立方厘米，是真的"
+          },
+          {
+            "startMs": 84050,
+            "endMs": 92300,
+            "text": "2.5克每立方厘米，是假的"
+          },
+          {
+            "startMs": 92300,
+            "endMs": 97840,
+            "text": "用密度鉴别物质"
+          }
+        ],
+        "version": 1
+      }
     }
   ]
 }

@@ -63,11 +63,11 @@
    "unit": 6,
    "title": "质量与密度",
    "storyFilm": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch06.story",
+    "version": 1,
+    "file": "ph/ph-ch6-story-01-00b15e52-v1.mp4",
+    "subtitleFile": "ph/ph-ch6-story-01-00b15e52-v1.vtt"
    }
   }
  ],
