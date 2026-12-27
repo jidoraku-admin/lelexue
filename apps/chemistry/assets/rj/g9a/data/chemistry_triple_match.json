@@ -1272,6 +1272,18 @@
       ]
     },
     {
+      "id": "tm-u03-k007-k",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 11,
+      "title": "三合一消除：铍、锶、铀的名称与符号",
+      "explain": "铍是 Be，锶是 Sr，铀是 U：前两个是两个字母，第一个大写、第二个小写；铀只有一个字母，大写 U。",
+      "groups": [
+        {"id": "el11-be", "name": "铍", "symbol": "Be", "picture": "🔭", "reason": "铍元素的符号是 Be，第二个字母小写，铍又轻又硬，常用在航天材料里。"},
+        {"id": "el11-sr", "name": "锶", "symbol": "Sr", "picture": "🎆", "reason": "锶元素的符号是 Sr，第二个字母小写，锶的化合物能让烟花发出红光。"},
+        {"id": "el11-u", "name": "铀", "symbol": "U", "picture": "⚛️", "reason": "铀元素的符号是 U，只有一个字母要大写，铀是核电站的燃料。"}
+      ]
+    },
+    {
       "id": "tm-u02-k003",
       "knowledgePointId": "chemistry.g9.v1.u02.k003",
       "level": 1,

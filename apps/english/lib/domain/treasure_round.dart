@@ -24,10 +24,28 @@ class TreasureRound {
     int? seed,
   }) : questions = List.unmodifiable(
          // 给了 seed 就先打乱题库再取，每局出的宝藏不同（EN-T-608）；不给则保持题库原顺序。
-         (seed == null ? bank : ([...bank]..shuffle(Random(seed)))).take(spots),
+         // 同一局里答案相同的题只留一道（EN-T-620：不会连考两次「白色」）。
+         _pick(seed == null ? bank : ([...bank]..shuffle(Random(seed))), spots),
        ),
        player = player ?? ListeningPlayer() {
     _states = List.filled(questions.length, TreasureState.hidden);
+  }
+
+  static List<ListenChooseQuestion> _pick(
+    List<ListenChooseQuestion> ordered,
+    int spots,
+  ) {
+    final seen = <String>{};
+    final picked = <ListenChooseQuestion>[];
+    final rest = <ListenChooseQuestion>[];
+    for (final q in ordered) {
+      final a = q.answerIndex >= 0 && q.answerIndex < q.options.length
+          ? q.options[q.answerIndex]
+          : q.id;
+      (seen.add(a) ? picked : rest).add(q);
+    }
+    // 不同答案不够凑满格数时，才用答案重复的题补。
+    return [...picked, ...rest].take(spots).toList();
   }
 
   final List<ListenChooseQuestion> questions;
