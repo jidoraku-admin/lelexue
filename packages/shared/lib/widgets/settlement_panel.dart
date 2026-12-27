@@ -7,17 +7,12 @@ import 'package:flutter/widgets.dart';
 
 import 'lx_ui.dart';
 import 'mascot.dart';
+import 'star_rating.dart';
 
-/// 星级：按首次正确率给 0～3 星。≥90% 三星，≥60% 两星，≥30% 一星，其余零星。
+/// 星级：按首次正确率给 0～3 星，口径见 [starsForAccuracy]（全站唯一一套）。
 /// 答对 3/6（50%）只得一星，不再白送三星。
-int settlementStars(int firstTryCorrect, int total) {
-  if (total <= 0) return 0;
-  final r = firstTryCorrect.clamp(0, total) / total;
-  if (r >= 0.9) return 3;
-  if (r >= 0.6) return 2;
-  if (r >= 0.3) return 1;
-  return 0;
-}
+int settlementStars(int firstTryCorrect, int total) =>
+    starsForAccuracy(firstTryCorrect, total);
 
 /// 乐乐表情：三星开心，两星加油，其余想一想（鼓励而不责备）。
 MascotPose settlementPose(int stars) => switch (stars) {
