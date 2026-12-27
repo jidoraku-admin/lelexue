@@ -7,6 +7,7 @@ import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/widgets/lx_ui.dart';
 
+import 'support/units_without_story_films.dart';
 import 'support/unlocked_storage.dart';
 
 Future<void> _open(WidgetTester tester, ProgressStorage storage) async {
@@ -39,6 +40,9 @@ void main() {
       tester.view.physicalSize = Size(w.toDouble(), w == 390 ? 844 : 800);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
+      // 本用例只拍课菜单折叠：单元清单去掉 storyFilm，单元页顶部不出「看故事」卡片，
+      // 截图不随接片变化（卡片本身见 unit_story_film_test）。
+      useUnitsWithoutStoryFilms(tester);
       await _open(tester, storage);
       await findInEntry(tester, find.byKey(const Key('chem-lesson-u04.l1')));
       const more = Key('chem-lesson-u04.l1-more');
