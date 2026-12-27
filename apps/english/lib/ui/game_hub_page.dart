@@ -303,7 +303,7 @@ class _GameHubPageState extends State<GameHubPage> {
       ),
       _Game(
         title: '机关门',
-        desc: '用句型转换题闯过守卫，打开机关门。',
+        desc: '看门上的图和门牌句型，选对钥匙打开机关门。',
         icon: Icons.door_front_door,
         page: GatePage(assetPath: assetPath),
       ),

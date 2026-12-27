@@ -22,6 +22,7 @@ class GateDoor {
     required this.pattern,
     required this.keys,
     this.explain = '',
+    this.badge = '',
   });
 
   final String id;
@@ -29,6 +30,9 @@ class GateDoor {
   final String pattern;
   final List<String> keys;
   final String explain;
+
+  /// 门上要显示的大字（如数字 5）；为空时显示 [word] 的配图。
+  final String badge;
 
   String get answer => keys.first;
 }
@@ -55,6 +59,7 @@ List<GateDoor> gateDoorsFromJson(Map<String, dynamic> json, String unitKey) {
         pattern: raw['pattern'] as String,
         keys: List<String>.from(keys),
         explain: raw['explain'] as String? ?? '',
+        badge: raw['badge'] as String? ?? '',
       ),
     );
   }
