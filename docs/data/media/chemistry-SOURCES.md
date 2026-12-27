@@ -16,3 +16,4 @@
 | `cd-u4-story-01-3e3787ad-v2.mp4` | 故事片 | v2 | 147.5 | 10027154 | `3e3787adf7c64d8fa5042af41e1b460bd5d0d58c9769076780a66e9796847024` | `cd-u4-story-01-3e3787ad-v2.vtt`（671 字节） | 12 | cd4合成-1227-B/整片-v3（一杯水的来历），原样复制 |
 | `cd-u5-story-01-d5254c71-v1.mp4` | 故事片 | v1 | 149.8 | 9905482 | `d5254c71d1066541b1dbea8297f24dc83e711d4f8b896ed558e200863d3ef9b9` | `cd-u5-story-01-d5254c71-v1.vtt`（761 字节） | 12 | cd5合成-1227-B/整片-v2（少掉的重量去哪了），原样复制 |
 | `cd-u6-story-01-1e1bffbd-v2.mp4` | 故事片 | v2 | 152.1 | 9967591 | `1e1bffbd4d8efc0a3adf7b0d51b44f2307baeb51b42ded91c7dc43f763b0a4cd` | `cd-u6-story-01-1e1bffbd-v2.vtt`（743 字节） | 12 | cd6合成-1227-B/整片-v3（黑与亮的兄弟），原样复制 |
+| `cd-u7-story-01-d47b51ce-v1.mp4` | 故事片 | v1 | 135.0 | 9915529 | `d47b51cefa0b8e1cd529beacdbbc25c265536e61bc080be540b9bf760aa787df` | `cd-u7-story-01-d47b51ce-v1.vtt`（752 字节） | 12 | cd7合成-1227-B/整片-v2（熄灭一场小火），原样复制 |

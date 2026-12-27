@@ -906,7 +906,76 @@
           "label": "排序"
         }
       ],
-      "thumbnail": "images/units/unit07.svg"
+      "thumbnail": "images/units/unit07.svg",
+      "storyFilm": {
+        "id": "chemistry.rj.g9a.u07.story",
+        "title": "熄灭一场小火",
+        "url": "cd/cd-u7-story-01-d47b51ce-v1.mp4",
+        "durationSec": 135,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 10580,
+            "text": "学习燃料的燃烧"
+          },
+          {
+            "startMs": 10580,
+            "endMs": 23080,
+            "text": "燃烧需要三个条件"
+          },
+          {
+            "startMs": 23080,
+            "endMs": 39580,
+            "text": "探究燃烧的条件"
+          },
+          {
+            "startMs": 39580,
+            "endMs": 51160,
+            "text": "通入氧气，白磷燃烧"
+          },
+          {
+            "startMs": 51160,
+            "endMs": 64290,
+            "text": "灭火就是破坏燃烧的条件"
+          },
+          {
+            "startMs": 64290,
+            "endMs": 70710,
+            "text": "锅盖盖灭：隔绝空气"
+          },
+          {
+            "startMs": 70710,
+            "endMs": 78500,
+            "text": "用水浇灭：降温"
+          },
+          {
+            "startMs": 78500,
+            "endMs": 89330,
+            "text": "火大先撤离，拨打119"
+          },
+          {
+            "startMs": 89330,
+            "endMs": 100540,
+            "text": "燃料要充分燃烧"
+          },
+          {
+            "startMs": 100540,
+            "endMs": 109670,
+            "text": "化石能源不可再生"
+          },
+          {
+            "startMs": 109670,
+            "endMs": 122630,
+            "text": "氢气是清洁燃料"
+          },
+          {
+            "startMs": 122630,
+            "endMs": 132920,
+            "text": "合理利用能源"
+          }
+        ],
+        "version": 1
+      }
     }
   ]
 }
