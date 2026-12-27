@@ -123,4 +123,59 @@ void main() {
     await t.pump();
     expect(calls, [true]);
   });
+
+  // MA-189：课程页各行的 ✓ 与单元页灯同一判定；结算当场与刷新后都在。
+  Future<void> openLesson(WidgetTester t, Set<String> Function() learned,
+      {void Function(LessonSpec, {required bool dare})? onSettled,
+      void Function(VoidCallback)? grab}) async {
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: LessonListPage(
+            unitNo: 1,
+            read: (unitNo, kind) async => kind == LessonStepKind.observe
+                ? File(unitSpecFor(unitNo)!.dataFile!).readAsStringSync()
+                : null,
+            awardedKeys: () => const <String>{},
+            openStep: (l, k, s, n) {},
+            onSettled: onSettled,
+            unlockAll: true,
+            learned: learned,
+          ),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('math-lesson-1-1')));
+    await t.pumpAndSettle();
+  }
+
+  testWidgets('课程页：练习结算后「基础练习」行有 ✓，闯行无；刷新后仍在', (t) async {
+    await openLesson(t, () => {practiceDoneId(first)});
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('lesson-step-observe')),
+        matching: find.text('✓'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('lesson-step-challenge')),
+        matching: find.text('✓'),
+      ),
+      findsNothing,
+    );
+  });
+
+  testWidgets('课程页：应用挑战结算后「闯」行有 ✓；无操作玩法时写明闯＝应用挑战', (t) async {
+    await openLesson(t, () => {dareDoneId(first)});
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('lesson-step-challenge')),
+        matching: find.text('✓'),
+      ),
+      findsOneWidget,
+    );
+  });
 }

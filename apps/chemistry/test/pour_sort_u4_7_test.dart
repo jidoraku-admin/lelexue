@@ -37,7 +37,9 @@ void main() {
     }
   });
 
-  test('第四～七单元每个出过三选一的知识点和星级都有操作式关卡', () {
+  test('第四～七单元每个出过三选一的星级都有操作式关卡（不冒出三选一入口）', () {
+    // entry 只在操作式关覆盖某个星级时才收起该星级的三选一；并掉重复关后，每个有题的
+    // 知识点＋星级都必须仍有倒水、碎片拼词或三合一关，否则三选一入口会回来。
     final covered = {
       ..._keys('chemistry_pour_sort.json', 'levels'),
       ..._keys('chemistry_pour_sort_u4_7.json', 'levels'),
@@ -65,6 +67,30 @@ void main() {
             .toList()
           ..sort();
     expect(missing, isEmpty);
+  });
+
+  test('第四单元倒水关：每瓶至少 2 项（重玩单：单项瓶靠排除法就能猜）', () {
+    final bad = <String>[];
+    for (final f in [
+      'chemistry_pour_sort.json',
+      'chemistry_pour_sort_u4_7.json',
+    ]) {
+      final d = jsonDecode(File('$_dir/$f').readAsStringSync()) as Map;
+      for (final l in d['levels'] as List) {
+        l as Map;
+        if (!(l['knowledgePointId'] as String).contains('.u04.')) continue;
+        final n = <String, int>{
+          for (final b in l['bottles'] as List) (b as Map)['id'] as String: 0,
+        };
+        for (final i in l['items'] as List) {
+          n[(i as Map)['bottle'] as String] = n[i['bottle']]! + 1;
+        }
+        n.forEach((b, c) {
+          if (c < 2) bad.add('${l['id']} 瓶 $b 只有 $c 项');
+        });
+      }
+    }
+    expect(bad, isEmpty);
   });
 
   testWidgets('迁移关（3★）倒完不抛错并走到结算页', (t) async {

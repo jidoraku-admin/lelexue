@@ -73,16 +73,16 @@
       "storyFilm": {
         "id": "chemistry.rj.g9a.u01.story",
         "title": "蜡烛的两种变化",
-        "url": "cd/cd-u1-story-01-ebb1d394-v2.mp4",
-        "durationSec": 68,
+        "url": "cd/cd-u1-story-01-4084bb41-v5.mp4",
+        "durationSec": 74,
         "subtitles": [
           {
             "startMs": 0,
-            "endMs": 5042,
+            "endMs": 5040,
             "text": "学习蜡烛的变化"
           },
           {
-            "startMs": 5042,
+            "startMs": 5040,
             "endMs": 10250,
             "text": "蜡烛熔化无新物质"
           },
@@ -93,51 +93,51 @@
           },
           {
             "startMs": 14250,
-            "endMs": 20000,
+            "endMs": 23670,
             "text": "燃烧生成新物质"
           },
           {
-            "startMs": 20000,
-            "endMs": 26000,
+            "startMs": 23670,
+            "endMs": 29670,
             "text": "物理性质包括颜色"
           },
           {
-            "startMs": 26000,
-            "endMs": 32083,
+            "startMs": 29670,
+            "endMs": 35750,
             "text": "化学性质在变化中表现"
           },
           {
-            "startMs": 32083,
-            "endMs": 38208,
+            "startMs": 35750,
+            "endMs": 42670,
             "text": "实验安全须知"
           },
           {
-            "startMs": 38208,
-            "endMs": 42792,
+            "startMs": 42670,
+            "endMs": 47250,
             "text": "正确闻气味方法"
           },
           {
-            "startMs": 42792,
-            "endMs": 48083,
+            "startMs": 47250,
+            "endMs": 52540,
             "text": "液体不超过试管容积的1/3"
           },
           {
-            "startMs": 48083,
-            "endMs": 55625,
+            "startMs": 52540,
+            "endMs": 60080,
             "text": "试管口不对着人"
           },
           {
-            "startMs": 55625,
-            "endMs": 60875,
+            "startMs": 60080,
+            "endMs": 65330,
             "text": "科学探究步骤"
           },
           {
-            "startMs": 60875,
-            "endMs": 65708,
+            "startMs": 65330,
+            "endMs": 71710,
             "text": "新物质决定变化"
           }
         ],
-        "version": 2
+        "version": 5
       }
     },
     {
@@ -219,71 +219,71 @@
       "storyFilm": {
         "id": "chemistry.rj.g9a.u02.story",
         "title": "看不见的五分之一",
-        "url": "cd/cd-u2-story-01-c1ea88f6-v2.mp4",
-        "durationSec": 79,
+        "url": "cd/cd-u2-story-01-f6fb04ee-v4.mp4",
+        "durationSec": 85,
         "subtitles": [
           {
             "startMs": 0,
-            "endMs": 5042,
+            "endMs": 5460,
             "text": "学习空气和氧气"
           },
           {
-            "startMs": 5042,
-            "endMs": 10083,
+            "startMs": 5460,
+            "endMs": 9710,
             "text": "盖紧后火苗熄灭"
           },
           {
-            "startMs": 10083,
-            "endMs": 18042,
+            "startMs": 9710,
+            "endMs": 18000,
             "text": "氧气占空气多少"
           },
           {
-            "startMs": 18042,
-            "endMs": 26292,
+            "startMs": 18000,
+            "endMs": 27130,
             "text": "水面上方分成五等份"
           },
           {
-            "startMs": 26292,
-            "endMs": 36292,
+            "startMs": 27130,
+            "endMs": 38550,
             "text": "红磷燃烧，产生大量白烟"
           },
           {
-            "startMs": 36292,
-            "endMs": 41458,
+            "startMs": 38550,
+            "endMs": 45090,
             "text": "进水约占五分之一"
           },
           {
-            "startMs": 41458,
-            "endMs": 49583,
+            "startMs": 45090,
+            "endMs": 53590,
             "text": "氮气约78%，氧气约21%"
           },
           {
-            "startMs": 49583,
-            "endMs": 54625,
+            "startMs": 53590,
+            "endMs": 58630,
             "text": "氧气的用途"
           },
           {
-            "startMs": 54625,
-            "endMs": 61542,
+            "startMs": 58630,
+            "endMs": 65880,
             "text": "只有少量气泡"
           },
           {
-            "startMs": 61542,
-            "endMs": 66583,
+            "startMs": 65880,
+            "endMs": 70510,
             "text": "加入二氧化锰"
           },
           {
-            "startMs": 66583,
-            "endMs": 71875,
+            "startMs": 70510,
+            "endMs": 76220,
             "text": "二氧化锰是催化剂"
           },
           {
-            "startMs": 71875,
-            "endMs": 76833,
+            "startMs": 76220,
+            "endMs": 82930,
             "text": "保护大气环境"
           }
         ],
-        "version": 2
+        "version": 4
       }
     },
     {

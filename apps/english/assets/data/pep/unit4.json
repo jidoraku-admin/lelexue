@@ -196,7 +196,7 @@
  "storyFilm": {
   "id": "english.pep.g3a.u4.story",
   "title": "一粒不肯发芽的种子",
-  "url": "en/en-u4-story-01-837b568a-v2.mp4",
+  "url": "en/en-u4-story-01-c4d3a542-v5.mp4",
   "durationSec": 73,
   "subtitles": [
    {
@@ -216,51 +216,56 @@
    },
    {
     "startMs": 16330,
-    "endMs": 19960,
+    "endMs": 20960,
     "text": "植物需要空气、水和阳光"
    },
    {
-    "startMs": 19960,
-    "endMs": 22960,
+    "startMs": 20960,
+    "endMs": 25460,
     "text": "我们可以给花浇水"
    },
    {
-    "startMs": 22960,
-    "endMs": 29380,
-    "text": "种子发芽了"
+    "startMs": 25460,
+    "endMs": 33380,
+    "text": "搬到阳光下，发芽了"
    },
    {
-    "startMs": 29380,
-    "endMs": 32380,
+    "startMs": 33380,
+    "endMs": 39300,
     "text": "我们可以种新树"
    },
    {
-    "startMs": 32380,
-    "endMs": 40460,
+    "startMs": 39300,
+    "endMs": 47380,
     "text": "小树结出了苹果"
    },
    {
-    "startMs": 40460,
-    "endMs": 53790,
+    "startMs": 47380,
+    "endMs": 52130,
     "text": "你喜欢苹果吗？喜欢"
    },
    {
-    "startMs": 53790,
-    "endMs": 58500,
+    "startMs": 52130,
+    "endMs": 56840,
     "text": "还有香蕉、葡萄、橙子"
    },
    {
-    "startMs": 58500,
-    "endMs": 63420,
+    "startMs": 56840,
+    "endMs": 59840,
+    "text": "你喜欢苹果吗？"
+   },
+   {
+    "startMs": 59840,
+    "endMs": 64090,
     "text": "不喜欢，我喜欢香蕉"
    },
    {
-    "startMs": 63420,
-    "endMs": 70590,
+    "startMs": 64090,
+    "endMs": 71260,
     "text": "植物和我们互相帮助"
    }
   ],
-  "version": 2
+  "version": 5
  },
  "sentenceZh": {
   "Do you like apples?": "你喜欢苹果吗？",
