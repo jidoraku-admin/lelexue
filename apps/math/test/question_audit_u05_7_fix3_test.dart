@@ -63,7 +63,7 @@ void main() {
   test('u07.p002 三类搭配改两类午餐（课本只有两类搭配）', () {
     final p = _item('math-g3-unit07-pairing-items.json', 'u07.p002');
     expect(p.containsKey('groupC'), isFalse);
-    expect(p['theme'], 'meal');
+    expect(p['theme'], 'lunch');
     expect(p['groupA'], ['米饭', '面条']);
     expect(p['groupB'], ['青菜', '鸡蛋', '豆腐']);
   });

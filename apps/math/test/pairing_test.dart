@@ -261,6 +261,24 @@ void main() {
     expect(find.byKey(const Key('pairing-tree')), findsOneWidget);
   });
 
+  testWidgets('主食×菜题：提示写「一样菜」、不写饮料（MA-185 题面与图文一致）', (t) async {
+    final items = _all();
+    final idx = items.indexWhere((e) => e.theme == PairingTheme.lunch);
+    expect(idx, greaterThanOrEqualTo(0));
+    expect(items[idx].prompt, contains('菜'));
+    await _pump(t, [items[idx]], groupSize: 1);
+    final guide = t.widget<Text>(find.byKey(const Key('pairing-guide'))).data!;
+    expect(guide, contains('主食'));
+    expect(guide, contains('菜'));
+    expect(guide, isNot(contains('饮料')));
+    for (final e in items) {
+      if (e.theme == PairingTheme.meal) expect(e.prompt, contains('饮料'));
+      if (e.theme == PairingTheme.lunch) {
+        expect(e.prompt, isNot(contains('饮料')));
+      }
+    }
+  });
+
   testWidgets('比赛场次：点两队连线，再点同一对擦掉；最多 6 次连线', (t) async {
     final items = _all();
     final rr = items.firstWhere((e) => e.mode == PairingMode.roundRobin);

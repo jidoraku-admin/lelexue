@@ -427,9 +427,11 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
   }
 
   String _guide(PairingItem item) {
-    final n = item.theme == PairingTheme.meal
-        ? ('一样主食', '一种饮料')
-        : ('一件上衣', '一条裤子');
+    final n = switch (item.theme) {
+      PairingTheme.meal => ('一样主食', '一种饮料'),
+      PairingTheme.lunch => ('一样主食', '一样菜'),
+      PairingTheme.clothes => ('一件上衣', '一条裤子'),
+    };
     if (item.groupC.isNotEmpty) {
       return _pickA == null
           ? '先点${n.$1}，再点${n.$2}，最后点一顶帽子，配成一套。'
@@ -469,7 +471,8 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
               painter: _GarmentPainter(
                 top: top,
                 hat: hat,
-                meal: _item.theme == PairingTheme.meal,
+                meal: _item.theme != PairingTheme.clothes,
+                dish: _item.theme == PairingTheme.lunch,
                 color: _garmentColor(name, index),
               ),
             ),
@@ -487,7 +490,8 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
     List<(int, int)> grown,
     Set<(int, int)> missing,
   ) {
-    final meal = item.theme == PairingTheme.meal;
+    final meal = item.theme != PairingTheme.clothes;
+    final dish = item.theme == PairingTheme.lunch;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -499,6 +503,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
             painter: _GarmentPainter(
               top: true,
               meal: meal,
+              dish: dish,
               color: _garmentColor(item.groupA[i], i),
             ),
           ),
@@ -524,7 +529,8 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
     final a = item.groupA[p.$1];
     final b = item.groupB[item.bottomOf(p.$2)];
     final hatIdx = item.groupC.isEmpty ? null : item.hatOf(p.$2);
-    final meal = item.theme == PairingTheme.meal;
+    final meal = item.theme != PairingTheme.clothes;
+    final dish = item.theme == PairingTheme.lunch;
     return Container(
       key: Key('pairing-branch-${p.$1}-${p.$2}${grown ? '' : '-missing'}'),
       padding: const EdgeInsets.all(4),
@@ -544,6 +550,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
             painter: _GarmentPainter(
               top: true,
               meal: meal,
+              dish: dish,
               color: _garmentColor(a, p.$1),
             ),
           ),
@@ -552,6 +559,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
             painter: _GarmentPainter(
               top: false,
               meal: meal,
+              dish: dish,
               color: _garmentColor(b, item.bottomOf(p.$2)),
             ),
           ),
@@ -618,8 +626,12 @@ class _GarmentPainter extends CustomPainter {
     required this.color,
     this.hat = false,
     this.meal = false,
+    this.dish = false,
   });
   final bool meal;
+
+  /// 主食×菜：第二组画盘子而不是杯子。
+  final bool dish;
   final bool top;
   final bool hat;
   final Color color;
@@ -642,6 +654,11 @@ class _GarmentPainter extends CustomPainter {
         ..quadraticBezierTo(w * .90, h * .90, w * .50, h * .90)
         ..quadraticBezierTo(w * .10, h * .90, w * .08, h * .40)
         ..close();
+    } else if (meal && dish) {
+      // 盘：椭圆盘加内圈
+      path
+        ..addOval(Rect.fromLTRB(w * .06, h * .30, w * .94, h * .85))
+        ..addOval(Rect.fromLTRB(w * .22, h * .42, w * .78, h * .72));
     } else if (meal) {
       // 杯：上宽下窄加杯把
       path
@@ -692,5 +709,6 @@ class _GarmentPainter extends CustomPainter {
       old.top != top ||
       old.hat != hat ||
       old.meal != meal ||
+      old.dish != dish ||
       old.color != color;
 }
