@@ -28,7 +28,7 @@ function Build-App([string]$app, [string]$base, [string]$sub) {
   Write-Host "==> 构建 apps/$app，base href: $base"
   Push-Location (Join-Path $root "apps\$app")
   try {
-    & $Flutter build web --release --base-href $base @defines
+    & $Flutter build web --release --no-web-resources-cdn --base-href $base @defines
     if ($LASTEXITCODE -ne 0) { throw "apps/$app 构建失败" }
   } finally { Pop-Location }
   $dest = if ($sub) { Join-Path $Out $sub } else { $Out }
