@@ -3,6 +3,8 @@
 /// 本文件不含任何一科、任何一课的内容；课只是数据。教材内容只写提要，不放原文。
 library explain;
 
+import '../story_film/story_film.dart' show StoryFilmCue;
+
 /// 讲解脚本的三问文字，也是缺片时的文字讲解兜底。
 class ExplainScript {
   const ExplainScript(
@@ -38,6 +40,7 @@ class ExplainClip {
     this.reviewedBy,
     this.reviewedAt,
     this.captions = const [],
+    this.subtitles = const [],
     this.start,
     this.end,
   });
@@ -68,6 +71,17 @@ class ExplainClip {
   /// 配音文本（分段）。
   final List<String> captions;
 
+  /// 带时间的字幕（清单里的 subtitles，每条 startMs/endMs/text）；为空表示没有字幕，不显示字幕开关。
+  final List<StoryFilmCue> subtitles;
+
+  /// 某一时刻应显示的字幕，没有则 null。
+  String? subtitleAt(Duration position) {
+    for (final c in subtitles) {
+      if (position >= c.start && position < c.end) return c.text;
+    }
+    return null;
+  }
+
   /// 「成片每条须人看」：没有人看签名与时间的片不得上线播放。
   bool get isReviewed =>
       (reviewedBy?.trim().isNotEmpty ?? false) && reviewedAt != null;
@@ -91,6 +105,14 @@ class ExplainClip {
         captions: [
           for (final c in (raw['captions'] as List? ?? const [])) c as String
         ],
+        subtitles: [
+          for (final e in (raw['subtitles'] as List? ?? const []))
+            if (e is Map &&
+                e['startMs'] is num &&
+                e['endMs'] is num &&
+                e['text'] is String)
+              StoryFilmCue.fromJson(Map<String, dynamic>.from(e))
+        ]..sort((a, b) => a.start.compareTo(b.start)),
         start: secToDuration(raw['startSec']),
         end: secToDuration(raw['endSec']),
       );

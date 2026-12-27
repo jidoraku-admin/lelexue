@@ -12,6 +12,7 @@ library explain_player;
 import 'package:material_ui/material_ui.dart';
 
 import '../story_film/story_film.dart';
+import '../story_film/story_film_view.dart';
 import '../widgets/lx_frame.dart';
 import '../widgets/lx_ui.dart';
 import '../widgets/ui_kit.dart';
@@ -43,6 +44,9 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
 
   /// 点了「看整部」：不再限制在本课这一段。
   bool _whole = false;
+
+  /// 外挂字幕开关。片子画面里已有字幕，默认不叠加（决定 0095），有字幕数据时可手动打开。
+  bool _subs = false;
 
   /// 可点选演示已做对：下方的「下一步」代替「学会了」，不重复显示。
   bool _demoDone = false;
@@ -150,7 +154,46 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
     final lo = _start.inMilliseconds.toDouble();
     final hiMs = (_end ?? total).inMilliseconds.toDouble();
     final hi = hiMs > lo ? hiMs : lo + 1;
+    final subtitle = clip.subtitleAt(pos);
+    final view = b is StoryFilmViewProvider
+        ? (b as StoryFilmViewProvider).buildView()
+        : null;
     return Column(children: [
+      // 画面：后端能给视图时放在进度条上方，16:9 且高度受限，小屏下按钮仍在可视范围内
+      if (view != null)
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 200),
+            child: AspectRatio(
+              aspectRatio: 16 / 9,
+              child: ColoredBox(
+                key: const Key('explainVideoView'),
+                color: const Color(0xFF000000),
+                child: Center(child: view),
+              ),
+            ),
+          ),
+        ),
+      if (clip.subtitles.isNotEmpty) ...[
+        if (_subs)
+          Container(
+            constraints: const BoxConstraints(minHeight: 40),
+            padding: const EdgeInsets.all(8),
+            alignment: Alignment.center,
+            child: Text(subtitle ?? '',
+                key: const Key('explainSubtitle'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 18, color: LxColors.text)),
+          ),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            key: const Key('explainSubtitleToggle'),
+            onPressed: () => setState(() => _subs = !_subs),
+            child: Text(_subs ? '隐藏字幕' : '显示字幕'),
+          ),
+        ),
+      ],
       Slider(
         key: const Key('explainSeek'),
         value: pos.inMilliseconds.toDouble().clamp(lo, hi).toDouble(),
