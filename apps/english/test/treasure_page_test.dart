@@ -74,6 +74,9 @@ void main() {
     );
     await pick(1);
     expect(find.text('点一格挖宝：第 3 格（共 3 格）'), findsOneWidget);
+    // EN-T-596：错满次数换到下一格后，不再留着上一格的「没找到，再试一次」。
+    expect(find.byKey(const Key('treasure-retry')), findsNothing);
+    expect(find.byKey(const Key('treasure-skipped')), findsOneWidget);
     await pick(0);
     expect(find.byKey(const Key('treasure-result')), findsOneWidget);
     expect(find.byType(Mascot), findsOneWidget, reason: '没有乐乐');

@@ -152,7 +152,7 @@ class _ShopPageState extends State<ShopPage> {
     }
     setState(() {
       _message = ok
-          ? '成交！'
+          ? (r.finished ? '成交！' : '成交！下一位顾客来了。')
           : wrong.isNotEmpty
           ? '篮子里的 ${wrong.map((g) => g.en).join('、')} 顾客没要，拿出来再看看。'
           : '还少 ${miss.length} 件，再看看订单。';
