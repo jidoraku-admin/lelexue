@@ -55,7 +55,7 @@ class _PracticeShellState extends State<PracticeShell> {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => LearnPage(
-          title: '回到学习',
+          title: '学一学',
           lesson: _lesson!,
           onLearned: widget.onLearned,
         ),

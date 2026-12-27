@@ -34,7 +34,7 @@ void main() {
     await tester.tap(find.byKey(const Key('option-1')));
     await tester.pump();
     expect(find.text('别着急，换个角度再看一次。'), findsOneWidget);
-    await tester.tap(find.text('下一题'));
+    await tester.tap(find.text('我知道了'));
     await tester.pump();
     expect(find.textContaining('这一单元你学会了'), findsNothing);
   });
@@ -155,7 +155,7 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('option-1')));
     await tester.pump();
-    await tester.tap(find.text('下一题'));
+    await tester.tap(find.text('我知道了'));
     await tester.pump();
     expect(find.textContaining('这一单元你学会了'), findsNothing);
   });
