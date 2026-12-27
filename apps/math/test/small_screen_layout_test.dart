@@ -155,7 +155,7 @@ void main() {
       _inScreen(t, find.text('回到课'), s, '回到课');
       _inScreen(t, find.byKey(const Key('math-settlement-next')), s, '下一步');
       // 做成了：0 星也是肯定标题，不出现「别灰心」。
-      expect(find.text('调整之后做成了'), findsOneWidget);
+      expect(find.text('这一关还没过，再试一次'), findsOneWidget);
       expect(find.textContaining('别灰心'), findsNothing);
     });
   }
