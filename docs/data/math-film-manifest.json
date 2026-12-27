@@ -284,10 +284,10 @@
       "title": "多位数乘一位数",
       "storyFilm": {
         "workId": "math.g3.v1.u04.story",
-        "status": "待片",
-        "version": null,
-        "file": null,
-        "subtitle": null
+        "status": "已定稿",
+        "version": 1,
+        "file": "ma/ma-u4-story-01-769c8ccb-v1.mp4",
+        "subtitle": "ma/ma-u4-story-01-769c8ccb-v1.vtt"
       },
       "lessons": [
         {

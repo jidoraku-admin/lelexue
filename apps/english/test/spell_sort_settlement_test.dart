@@ -49,6 +49,15 @@ void main() {
         continue;
       }
       for (var i = 0; i < 12 && next.evaluate().isEmpty; i++) {
+        final opts = _keyed('spell-spot-opt-');
+        if (opts.evaluate().isNotEmpty) {
+          for (var k = 0; k < opts.evaluate().length; k++) {
+            await tester.tap(opts.at(k), warnIfMissed: false);
+            await tester.pump();
+            if (next.evaluate().isNotEmpty) break;
+          }
+          break;
+        }
         final letter = find.byKey(ValueKey('spell-spot-letter-$i'));
         if (letter.evaluate().isEmpty) break;
         await tester.tap(letter, warnIfMissed: false);
