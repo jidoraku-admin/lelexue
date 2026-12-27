@@ -240,6 +240,12 @@ class _Unit01PageState extends State<Unit01Page> {
 
   void _restartGroup() {
     setState(() {
+      // 再玩一组换题（MA-185 ⑦）：有下一组就接着往后，到头了回到第一组；只有一组则原样重来。
+      final size = widget.groupSize;
+      if (size != null && size > 0 && widget.items.length > size) {
+        final next = _groupStart + _base.length;
+        _groupStart = next >= widget.items.length ? 0 : next;
+      }
       _resetRound();
       _retry.clear();
       _index = 0;
