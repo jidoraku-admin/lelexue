@@ -70,6 +70,10 @@ class _GameHubPageState extends State<GameHubPage> {
   /// 整句跟读的评分服务：探测本平台本机识别通道（Web 或无原生实现则为「不支持」，页面退回自己点读）。
   /// 授权来源是本机的监护人授权记录：只有家长账号登录后才能开启，未授权不录音（EN-T-374）。
   ReadAlongService? _readAlong;
+
+  /// 本机能不能给整句跟读打分（或家长授权后能打分）。不能时「整句跟读」移出游戏列表，
+  /// 开口读的练习由「跟读」（听示范、录自己的声音回放、自己对比）承担（EN-T-660，不判对错）。
+  bool _readAlongScorable = false;
   final ReadAlongConsentStore _consent = ReadAlongConsentStore();
   String? _studentId;
 
@@ -119,8 +123,14 @@ class _GameHubPageState extends State<GameHubPage> {
       final s = await createReadAlongService(
         consent: _consent.sourceFor(() => _studentId),
       );
+      final a = await s.availability();
       if (!mounted) return;
-      setState(() => _readAlong = s);
+      setState(() {
+        _readAlong = s;
+        _readAlongScorable =
+            a == ReadAlongAvailability.available ||
+            a == ReadAlongAvailability.notAuthorized;
+      });
     } catch (_) {
       // 探测失败：保持 null，页面走「听示范、自己点读」。
     }
@@ -393,7 +403,9 @@ class _GameHubPageState extends State<GameHubPage> {
           // EN-T-505：本单元没有数据的游戏不显示。
           for (final g in games.where(
             (g) =>
-                !_comingSoon.contains(g.title) && !_offline.contains(g.title),
+                !_comingSoon.contains(g.title) &&
+                !_offline.contains(g.title) &&
+                (g.title != '整句跟读' || _readAlongScorable),
           ))
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
