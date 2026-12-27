@@ -425,8 +425,23 @@ class _ChineseEntryState extends State<ChineseEntry> {
           widget.storyFilmBackendFactory ?? VideoPlayerStoryFilmBackend.new,
       onSpeak: CharVoice.ready ? _charVoice.play : null,
       onComplete: () => _complete(_unit, chineseLearnStep, lesson: lesson),
+      cardQuiz: _afterClassFor(lesson),
+      cardClaimed: lessonStepDone(
+        _done[_unit] ?? const <String>{},
+        lesson,
+        chineseCardStep,
+      ),
+      onClaimCard: () => _complete(_unit, chineseCardStep, lesson: lesson),
     ),
   );
+
+  /// CH-201：本单元某课的课后题要点（要点卡来源）。
+  AfterClassLesson? _afterClassFor(int lesson) {
+    for (final e in _afterClass) {
+      if (e.lesson == lesson && e.unit == _unit) return e;
+    }
+    return null;
+  }
 
   /// 课页第一项「学」，及知识卡册入口。
   List<Widget> _learnEntries(int lesson) {
@@ -456,7 +471,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
               onPressed: () => _push(
                 KnowledgeCardBookPage(
                   lessons: u.lessons,
-                  learned: (n) => lessonStepDone(done, n, chineseLearnStep),
+                  claimed: (n) => lessonStepDone(done, n, chineseCardStep),
+                  cardFor: _afterClassFor,
                 ),
               ),
             ),

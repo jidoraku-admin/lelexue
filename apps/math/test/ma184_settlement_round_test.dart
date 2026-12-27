@@ -57,4 +57,30 @@ void main() {
       matchesGoldenFile('goldens/ma184_unit01_round2_zero.png'),
     );
   });
+
+  for (final size in const [Size(390, 844), Size(360, 640)]) {
+    testWidgets('网页窄屏 ${size.width.toInt()}×${size.height.toInt()}：第 2 轮 0/2 结算页无溢出', (t) async {
+      t.view.physicalSize = size;
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: MathStepFlow(
+              isLast: false,
+              onNext: () {},
+              child: Unit01Page(items: _items, showConcepts: false),
+            ),
+          ),
+        ),
+      );
+      await _play(t, '对');
+      await t.tap(find.text('再玩一组'));
+      await t.pumpAndSettle();
+      await _play(t, '错');
+      expect(find.text('本轮答对 0 / 2 题'), findsOneWidget);
+      expect(find.textContaining('这一局学到了什么'), findsOneWidget);
+      expect(t.takeException(), isNull);
+    });
+  }
 }

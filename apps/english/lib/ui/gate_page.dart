@@ -50,6 +50,7 @@ class GatePage extends StatefulWidget {
 class _GatePageState extends State<GatePage>
     with SingleTickerProviderStateMixin {
   GateRound? _round;
+  List<GateDoor> _bank = const [];
   bool _loaded = false;
   JudgeVerdict? _verdict;
   late final AnimationController _shake = AnimationController(
@@ -88,7 +89,8 @@ class _GatePageState extends State<GatePage>
     }
     if (!mounted) return;
     setState(() {
-      _round = GateRound(doors, seed: _seed);
+      _bank = doors;
+      _round = GateRound(doors, seed: _seed, guards: 4, shuffleBank: true);
       _loaded = true;
     });
   }
@@ -296,7 +298,13 @@ class _GatePageState extends State<GatePage>
         ),
     ],
     onReplay: () => setState(() {
-      _round = GateRound(r.doors, seed: DateTime.now().millisecondsSinceEpoch);
+      // 每局从 6 扇门里随机抽 4 扇，再来一组换一批（EN-T-656）。
+      _round = GateRound(
+        _bank,
+        seed: DateTime.now().millisecondsSinceEpoch,
+        guards: 4,
+        shuffleBank: true,
+      );
       _verdict = null;
     }),
     onBack: () => Navigator.of(context).maybePop(),
