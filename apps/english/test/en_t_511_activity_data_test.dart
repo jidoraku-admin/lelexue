@@ -75,15 +75,31 @@ void main() {
         expect(m['answer'], n.isOdd ? 'odd' : 'even', reason: '$n');
       } else if (m['kind'] == 'pick') {
         final ans = int.parse(m['answer'] as String);
-        expect(m['parity'], ans.isOdd ? 'odd' : 'even');
+        final parity = m['parity'] as String;
         final opts = [
           for (final o in m['options'] as List) int.parse((o as Map)['id']),
         ];
-        expect(opts.where((n) => n.isOdd == ans.isOdd), [ans], reason: '只有一个对');
+        if (parity.startsWith('not-')) {
+          // 「哪个不是 odd／even」：答案与要排除的类型相反，其余选项都是那一类。
+          final excluded = parity == 'not-odd' ? 'odd' : 'even';
+          expect(ans.isOdd ? 'odd' : 'even', isNot(excluded));
+          expect(
+            opts.where((n) => (n.isOdd ? 'odd' : 'even') == excluded).length,
+            opts.length - 1,
+          );
+        } else {
+          expect(parity, ans.isOdd ? 'odd' : 'even');
+          expect(opts.where((n) => n.isOdd == ans.isOdd), [
+            ans,
+          ], reason: '只有一个对');
+        }
       } else {
         final seq = [for (final v in (m['seq'] as List)) (v as num?)?.toInt()];
         final gap = seq.indexOf(null);
-        final other = gap == 0 ? 1 : 0;
+        final other = [
+          for (var i = 0; i + 1 < seq.length; i++)
+            if (seq[i] != null && seq[i + 1] != null) i,
+        ].first;
         final step = seq[other + 1]! - seq[other]!;
         expect(step.abs(), 2, reason: '单数、双数数列隔一个');
         final ans = int.parse(m['answer'] as String);
@@ -98,8 +114,16 @@ void main() {
     final sorts = round.where((q) => q.kind == 'sort').toList();
     expect(sorts.where((q) => q.answer == 'odd').length, 3);
     expect(sorts.where((q) => q.answer == 'even').length, 3);
-    expect(round.where((q) => q.kind == 'pick').length, 2);
+    expect(round.where((q) => q.kind == 'pick').length, 3);
     expect(round.where((q) => q.kind == 'seq').length, 3);
+    // 补数列至少两道缺口在中间，不能一眼看出两端。
+    final inner = round.where((q) {
+      if (q.kind != 'seq') return false;
+      final sq = q.raw['seq'] as List;
+      final g = sq.indexOf(null);
+      return g > 0 && g < sq.length - 1;
+    });
+    expect(inner.length, greaterThanOrEqualTo(2));
   });
 
   test('听做：五个动作对五个动物；选项只有动物词，动作词不当干扰项', () {
