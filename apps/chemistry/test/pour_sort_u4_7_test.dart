@@ -37,13 +37,16 @@ void main() {
     }
   });
 
-  test('第四～七单元每个出过三选一的知识点和星级都有操作式关卡', () {
+  test('第四～七单元每个出过三选一的知识点都有操作式关卡', () {
+    // 重复换词的关并掉后（C-IN-190），某个星级可以没有倒水关：该星级的三选一入口会回来
+    // （entry 只在操作式关覆盖该星级时才收起三选一），所以这里只要求知识点至少留一关。
+    String kp(String k) => k.split('|').first;
     final covered = {
       ..._keys('chemistry_pour_sort.json', 'levels'),
       ..._keys('chemistry_pour_sort_u4_7.json', 'levels'),
       ..._keys('chemistry_fragment_words.json', 'levels'),
       ..._keys('chemistry_triple_match.json', 'levels'),
-    };
+    }.map(kp).toSet();
     final need = <String>{
       ..._keys('chemistry_lesson_questions.json', 'questions'),
     };
@@ -60,11 +63,39 @@ void main() {
     final missing =
         need
             .where(
-              (k) => RegExp(r'\.u0[4-7]\.').hasMatch(k) && !covered.contains(k),
+              (k) =>
+                  RegExp(r'\.u0[4-7]\.').hasMatch(k) &&
+                  !covered.contains(kp(k)),
             )
+            .map(kp)
+            .toSet()
             .toList()
           ..sort();
     expect(missing, isEmpty);
+  });
+
+  test('第四单元倒水关：每瓶至少 2 项（重玩单：单项瓶靠排除法就能猜）', () {
+    final bad = <String>[];
+    for (final f in [
+      'chemistry_pour_sort.json',
+      'chemistry_pour_sort_u4_7.json',
+    ]) {
+      final d = jsonDecode(File('$_dir/$f').readAsStringSync()) as Map;
+      for (final l in d['levels'] as List) {
+        l as Map;
+        if (!(l['knowledgePointId'] as String).contains('.u04.')) continue;
+        final n = <String, int>{
+          for (final b in l['bottles'] as List) (b as Map)['id'] as String: 0,
+        };
+        for (final i in l['items'] as List) {
+          n[(i as Map)['bottle'] as String] = n[i['bottle']]! + 1;
+        }
+        n.forEach((b, c) {
+          if (c < 2) bad.add('${l['id']} 瓶 $b 只有 $c 项');
+        });
+      }
+    }
+    expect(bad, isEmpty);
   });
 
   testWidgets('迁移关（3★）倒完不抛错并走到结算页', (t) async {
