@@ -292,11 +292,20 @@ def cmd_check(args):
 
 
 # ---------- film（S-59-e） ----------
-# /v1/films 的字段名在私有库文档公开前按下面的约定；字段名集中在 build_film_body 与 film_result，
-# 实测后只改这两处。教材 PDF 只从本机路径读，不进仓库、不写日志。
+# 请求体与结果按私有库 POST /v1/films（FilmIn / MaterialsIn / StoryIn）与 GET /v1/films/{id}
+# （gateway_films._out → films.film_dict）组；字段名集中在 build_film_body 与 film_result。
+# 教材 PDF 只从本机路径读，不进仓库、不写日志。
 
-DONE = ("succeeded", "completed", "done")
-FAIL = ("failed", "error", "cancelled")
+DONE = ("done",)
+FAIL = ("failed",)
+WAIT_HUMAN = ("review_article", "review_plan", "review_design", "review_shots", "review_keys")
+DURATIONS = (15, 30, 60)
+STORY_LIMITS = {"audience": 300, "tone": 300, "characters": 600, "visual_style": 200, "length": 200,
+                "must": 600, "avoid": 600, "review_rules": 600}
+HINT_LIMIT = 300
+PAGES_LIMIT = 100
+STYLE_LIMIT = 20
+FILE_B64_LIMIT = 28_000_000
 
 
 def load_directions(path):
@@ -311,23 +320,57 @@ def select_films(directions, subject, film_ids=None):
     return sub, films
 
 
+def _story(story):
+    """只留 StoryIn 认识的字段；超长在本地报错，不等接口 422。"""
+    out = {}
+    for k, v in (story or {}).items():
+        if k not in STORY_LIMITS:
+            raise ValueError(f"故事设定没有 {k} 这一项（可用：{'、'.join(STORY_LIMITS)}）")
+        v = str(v)
+        if len(v) > STORY_LIMITS[k]:
+            raise ValueError(f"故事设定 {k} 超过 {STORY_LIMITS[k]} 字")
+        out[k] = v
+    return out
+
+
 def build_film_body(directions, sub, film, pdf_path, pages):
-    """pages 形如 "12-20"。PDF 以 base64 随请求提交；模式沿用 defaults（AI 审核模式）。"""
+    """pages 形如 "12-20"。故事设定放在 materials.story，PDF 以 base64 放在 materials.files；
+    顶层没有 story（接口会 422）。duration 只能是 15、30、60。"""
     d = directions.get("defaults", {})
+    duration = d.get("duration", 60)
+    if duration not in DURATIONS:
+        raise ValueError(f"duration 只能是 15、30 或 60，现在是 {duration!r}")
+    hint = film.get("hint", "")
+    if len(hint) > HINT_LIMIT:
+        raise ValueError(f"story_hint 超过 {HINT_LIMIT} 字")
+    if len(str(pages)) > PAGES_LIMIT:
+        raise ValueError(f"页码超过 {PAGES_LIMIT} 字")
+    style = d.get("style", "")
+    if len(style) > STYLE_LIMIT:
+        raise ValueError(f"style 超过 {STYLE_LIMIT} 字")
+    data = base64.b64encode(Path(pdf_path).read_bytes()).decode()
+    if len(data) > FILE_B64_LIMIT:
+        raise ValueError("教材 PDF 太大（接口上限约 20MB），请只截取需要的页")
     return {
-        "preset": sub["preset"], "writing": d.get("writing", "story"), "mode": d.get("mode", "ai"),
-        "duration": d.get("duration", 60), "aspect_ratio": d.get("aspect_ratio", "16:9"),
+        "materials": {
+            "files": [{"name": Path(pdf_path).name, "data_base64": data, "pages": str(pages)}],
+            "writing": d.get("writing", "story"),
+            "story_hint": hint,
+            "story": _story(sub.get("story")),
+        },
+        "duration": duration, "aspect_ratio": d.get("aspect_ratio", "16:9"),
         "language": d.get("language", "chinese"), "music": d.get("music", True),
-        "story": sub["story"], "story_hint": film["hint"], "title": film["title"],
-        "source": {"filename": Path(pdf_path).name, "pages": pages,
-                   "data": base64.b64encode(Path(pdf_path).read_bytes()).decode()},
+        "mode": d.get("mode", "ai"), "style": style,
     }
 
 
 def film_result(st):
-    """从进度响应取 (成片地址, 字幕文本或字幕地址)。"""
-    res = st.get("result") or st
-    return res.get("video_url") or res.get("url"), res.get("subtitles") or res.get("subtitle_url")
+    """从 GET /v1/films/{id} 取 (成片签名地址, 字幕文本)。
+    成片在 files.final.url；接口不给字幕文件，字幕是 shots[].subtitle，每段一行。"""
+    final = (st.get("files") or {}).get("final") or {}
+    lines = [str(s.get("subtitle") or "").strip() for s in st.get("shots") or []]
+    text = "\n".join(x for x in lines if x)
+    return final.get("url"), (text + "\n" if text else "")
 
 
 def run_films(cfg, directions, subject, pdf, pages_map, out_dir, film_ids=None,
@@ -340,7 +383,7 @@ def run_films(cfg, directions, subject, pdf, pages_map, out_dir, film_ids=None,
     done, skipped, pending, failed = [], [], [], []
     for idx, f in enumerate(films):
         fid = f["id"]
-        mp4, srt, job = out_dir / f"{fid}.mp4", out_dir / f"{fid}.srt", out_dir / f"{fid}.job"
+        mp4, subs, job = out_dir / f"{fid}.mp4", out_dir / f"{fid}.subtitles.txt", out_dir / f"{fid}.job"
         if mp4.is_file() and mp4.stat().st_size > 0:
             skipped.append(fid)
             continue
@@ -353,7 +396,9 @@ def run_films(cfg, directions, subject, pdf, pages_map, out_dir, film_ids=None,
                     raise RuntimeError("页码表里没有这一部")
                 body = build_film_body(directions, sub, f, pdf, pages)
                 resp = request_json(cfg, "POST", "/v1/films", body, sleep=sleep, **kw)
-                tid = resp.get("id") or resp.get("film_id")
+                tid = resp.get("id")
+                if tid is None:
+                    raise RuntimeError("提交后没有返回作品编号")
                 job.write_text(str(tid), encoding="utf-8")
             for _ in range(POLL_LIMIT if wait else 1):
                 st = request_json(cfg, "GET", f"/v1/films/{tid}", sleep=sleep, **kw)
@@ -362,20 +407,23 @@ def run_films(cfg, directions, subject, pdf, pages_map, out_dir, film_ids=None,
                     break
                 if status in FAIL:
                     job.unlink(missing_ok=True)
-                    raise RuntimeError(f"成片任务失败：{status}")
+                    raise RuntimeError(f"成片任务失败：{st.get('error') or status}")
+                if status in WAIT_HUMAN:  # AI 审核没改好等人确认：留到下次，编号保留
+                    break
                 if wait:
                     sleep(POLL_SECONDS)
             else:
                 pending.append(fid)
                 continue
-            url, sub_ref = film_result(st)
+            if status in WAIT_HUMAN:
+                pending.append(fid)
+                continue
+            url, sub_text = film_result(st)
             if not url:
                 raise RuntimeError("任务完成但没有成片地址")
             data = fetch_url(cfg, url, sleep=sleep, **kw)
-            if sub_ref:
-                if sub_ref.startswith(("http", "/")) and "\n" not in sub_ref:
-                    sub_ref = fetch_url(cfg, sub_ref, sleep=sleep, **kw).decode("utf-8")
-                srt.write_text(sub_ref, encoding="utf-8")
+            if sub_text:
+                subs.write_text(sub_text, encoding="utf-8")
             tmp = mp4.with_name(mp4.name + ".part")
             tmp.write_bytes(data)
             tmp.replace(mp4)
@@ -403,9 +451,9 @@ def cmd_film(args):
     if args.source:  # 字幕文本与教材原稿比对，只报行号与长度
         source = "\n".join(Path(x).read_text(encoding="utf-8") for x in args.source)
         for fid in done + skipped:
-            srt = Path(args.out_dir) / f"{fid}.srt"
-            if srt.is_file():
-                for line, length in check_overlap(srt.read_text(encoding="utf-8"), source,
+            subs = Path(args.out_dir) / f"{fid}.subtitles.txt"
+            if subs.is_file():
+                for line, length in check_overlap(subs.read_text(encoding="utf-8"), source,
                                                   max_run=args.max_run):
                     print(f"{fid}: 字幕第 {line} 行起连续 {length} 字与教材相同（上限 {args.max_run}）")
                     rc = 1

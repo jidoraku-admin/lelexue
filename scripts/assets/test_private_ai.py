@@ -196,6 +196,79 @@ class ConfigTests(unittest.TestCase):
             p.Config({}).validate()
 
 
+def film_status(status):
+    """GET /v1/films/{id} 的返回（私有库 gateway_films._out）。"""
+    done = status == "done"
+    url = "http://ai.test/v1/film-files/1/final?expires=9&sig=abc"
+    return {"id": 1, "title": "T", "status": status, "mode": "ai", "stage": "", "progress": 100 if done else 10,
+            "duration": 60, "has_final": done, "waiting_until": None, "error": "出错了" if status == "failed" else None,
+            "article": "", "plan": None, "cost": {}, "ai_review": {"done": True, "problems": []},
+            "files": {"final": {"url": url, "expires_at": 9}} if done else {},
+            "shots": [{"n": 1, "status": "done", "subtitle": "你好"}, {"n": 2, "status": "done", "subtitle": ""},
+                      {"n": 3, "status": "done", "subtitle": "再见"}]}
+
+
+class FilmBodyTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.pdf = self.tmp / "book.pdf"
+        self.pdf.write_bytes(b"%PDF-fake")
+        self.sub = {"preset": "P", "story": {"tone": "t", "audience": "a"}}
+        self.film = {"id": "en-u1", "title": "T", "hint": "H"}
+
+    def body(self, defaults=None):
+        return p.build_film_body({"defaults": defaults or {"duration": 30, "style": "动画插画"}},
+                                 self.sub, self.film, self.pdf, "3-9")
+
+    def test_body_matches_film_in(self):
+        b = self.body()
+        self.assertEqual(set(b), {"materials", "duration", "aspect_ratio", "language", "music", "mode", "style"})
+        m = b["materials"]
+        self.assertEqual(set(m), {"files", "writing", "story_hint", "story"})
+        self.assertEqual(m["files"], [{"name": "book.pdf", "data_base64": "JVBERi1mYWtl", "pages": "3-9"}])
+        self.assertEqual((m["writing"], m["story_hint"], m["story"]), ("story", "H", {"tone": "t", "audience": "a"}))
+        self.assertEqual((b["duration"], b["mode"], b["style"]), (30, "ai", "动画插画"))
+
+    def test_no_top_level_story_source_preset(self):
+        b = self.body()
+        for k in ("story", "story_hint", "source", "preset", "title", "writing"):
+            self.assertNotIn(k, b)
+
+    def test_bad_duration_raises_locally(self):
+        for d in (45, 0, "60", None):
+            with self.assertRaises(ValueError):
+                self.body({"duration": d})
+        for d in (15, 30, 60):
+            self.assertEqual(self.body({"duration": d})["duration"], d)
+
+    def test_story_unknown_or_too_long_raises(self):
+        self.sub["story"] = {"tone": "t", "colour": "x"}
+        with self.assertRaises(ValueError):
+            self.body()
+        self.sub["story"] = {"tone": "长" * 301}
+        with self.assertRaises(ValueError):
+            self.body()
+        self.sub["story"] = {"tone": "t"}
+        self.film["hint"] = "长" * 301
+        with self.assertRaises(ValueError):
+            self.body()
+
+    def test_real_directions_build(self):
+        dirs = p.load_directions(Path(p.__file__).with_name("film_directions.json"))
+        for subject, sub in dirs["subjects"].items():
+            for f in sub["films"]:
+                b = p.build_film_body(dirs, sub, f, self.pdf, "1-5")
+                self.assertNotIn("story", b, subject)
+                self.assertIn(b["duration"], (15, 30, 60))
+
+    def test_film_result(self):
+        url, subs = p.film_result(film_status("done"))
+        self.assertEqual(url, "http://ai.test/v1/film-files/1/final?expires=9&sig=abc")
+        self.assertEqual(subs, "你好\n再见\n")
+        self.assertIsNone(p.film_result(film_status("shooting"))[0])
+        self.assertEqual(p.film_result({"status": "done", "files": {}, "shots": []}), (None, ""))
+
+
 class FilmTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
@@ -214,11 +287,10 @@ class FilmTest(unittest.TestCase):
             path = req.full_url.replace("http://ai.test", "")
             calls.append((req.get_method(), path, req.data))
             if path == "/v1/films":
-                return FakeResp(b'{"id":"f1"}')
-            if path == "/v1/films/f1":
-                return FakeResp(json.dumps({"status": status, "video_url": "http://ai.test/f/v.mp4",
-                                            "subtitles": "1\n00:00:00,000 --> 00:00:02,000\n你好\n"}).encode())
-            if path == "/f/v.mp4":
+                return FakeResp(b'{"id": 1, "status": "queued", "files": {}, "shots": []}')
+            if path == "/v1/films/1":
+                return FakeResp(json.dumps(film_status(status)).encode())
+            if path.startswith("/v1/film-files/1/final?"):
                 return FakeResp(b"MP4", "video/mp4")
             raise http_err(404)
         srv.calls = calls
@@ -232,11 +304,31 @@ class FilmTest(unittest.TestCase):
         done, skipped, pending, failed = self.run_it(self.srv)
         self.assertEqual((done, failed), (["en-u1"], []))
         self.assertEqual((self.tmp / "out/en-u1.mp4").read_bytes(), b"MP4")
-        self.assertIn("你好", (self.tmp / "out/en-u1.srt").read_text(encoding="utf-8"))
+        self.assertEqual((self.tmp / "out/en-u1.subtitles.txt").read_text(encoding="utf-8"), "你好\n再见\n")
         body = json.loads(self.srv.calls[0][2])
-        self.assertEqual(body["source"]["pages"], "3-9")
-        self.assertEqual(body["story_hint"], "H")
+        self.assertNotIn("story", body)
+        self.assertEqual(body["materials"]["files"][0]["pages"], "3-9")
+        self.assertEqual(body["materials"]["story_hint"], "H")
         self.assertFalse((self.tmp / "out/en-u1.job").exists())
+
+    def test_failed_status_reports_error(self):
+        r = self.run_it(self.make_server(status="failed"))
+        self.assertEqual(r[3][0][0], "en-u1")
+        self.assertIn("出错了", r[3][0][1])
+        self.assertFalse((self.tmp / "out/en-u1.job").exists())
+
+    def test_waiting_for_human_review_stays_pending(self):
+        srv = self.make_server(status="review_article")
+        self.assertEqual(self.run_it(srv)[2], ["en-u1"])
+        self.assertEqual(len([c for c in srv.calls if c[0] == "GET"]), 1)
+        self.assertEqual((self.tmp / "out/en-u1.job").read_text(encoding="utf-8"), "1")
+
+    def test_bad_duration_fails_without_request(self):
+        self.dirs["defaults"]["duration"] = 45
+        srv = self.make_server()
+        r = self.run_it(srv)
+        self.assertEqual(r[3][0][0], "en-u1")
+        self.assertEqual(srv.calls, [])
 
     def test_skip_existing(self):
         self.run_it(self.srv)
