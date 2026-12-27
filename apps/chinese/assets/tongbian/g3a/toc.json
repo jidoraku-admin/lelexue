@@ -32,7 +32,76 @@
      "skim": true
     }
    ],
-   "thumb": "thumb/unit1.svg"
+   "thumb": "thumb/unit1.svg",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u01.story",
+    "title": "会说话的种子坡",
+    "url": "ch/ch-u1-story-01-411843b2-v2.mp4",
+    "durationSec": 77,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 6208,
+      "text": "种子坡开学，留意新鲜的词句"
+     },
+     {
+      "startMs": 6208,
+      "endMs": 10625,
+      "text": "什么样的词句有新鲜感？"
+     },
+     {
+      "startMs": 10625,
+      "endMs": 16375,
+      "text": "新奇、眼前一亮，就有新鲜感"
+     },
+     {
+      "startMs": 16375,
+      "endMs": 23750,
+      "text": "国旗飘扬，各族孩子成了好朋友"
+     },
+     {
+      "startMs": 23750,
+      "endMs": 29250,
+      "text": "鸟儿不叫，蝴蝶停下来听"
+     },
+     {
+      "startMs": 29250,
+      "endMs": 36542,
+      "text": "昂首挺胸、摇头晃脑，读一读记一记"
+     },
+     {
+      "startMs": 36542,
+      "endMs": 44625,
+      "text": "阵雨一来，花孩子放假狂欢"
+     },
+     {
+      "startMs": 44625,
+      "endMs": 50792,
+      "text": "东风吹风笛，雷云拍大手"
+     },
+     {
+      "startMs": 50792,
+      "endMs": 57375,
+      "text": "孙中山不懂，壮着胆子去问"
+     },
+     {
+      "startMs": 57375,
+      "endMs": 63458,
+      "text": "不懂就大胆问：敢问"
+     },
+     {
+      "startMs": 63458,
+      "endMs": 69250,
+      "text": "新鲜词句多读几遍，再抄下来"
+     },
+     {
+      "startMs": 69250,
+      "endMs": 75083,
+      "text": "留意词句，多读多抄，不懂敢问"
+     }
+    ],
+    "version": 2
+   }
   },
   {
    "unit": 2,
@@ -61,7 +130,76 @@
      "skim": true
     }
    ],
-   "thumb": "thumb/unit2.svg"
+   "thumb": "thumb/unit2.svg",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u02.story",
+    "title": "秋天寄来的信",
+    "url": "ch/ch-u2-story-01-9136970b-v2.mp4",
+    "durationSec": 104,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 9917,
+      "text": "学古诗、理解词语、写日记"
+     },
+     {
+      "startMs": 9917,
+      "endMs": 18125,
+      "text": "信上只有三幅画"
+     },
+     {
+      "startMs": 18125,
+      "endMs": 25792,
+      "text": "用眼睛看，用鼻子闻，用耳朵听"
+     },
+     {
+      "startMs": 25792,
+      "endMs": 34125,
+      "text": "《望洞庭》"
+     },
+     {
+      "startMs": 34125,
+      "endMs": 42250,
+      "text": "《山行》"
+     },
+     {
+      "startMs": 42250,
+      "endMs": 51375,
+      "text": "《夜书所见》"
+     },
+     {
+      "startMs": 51375,
+      "endMs": 56833,
+      "text": "促织就是蟋蟀"
+     },
+     {
+      "startMs": 56833,
+      "endMs": 65875,
+      "text": "凌乱：排得不整齐"
+     },
+     {
+      "startMs": 65875,
+      "endMs": 75667,
+      "text": "秋雨的颜色和香味"
+     },
+     {
+      "startMs": 75667,
+      "endMs": 84667,
+      "text": "听听，秋的声音"
+     },
+     {
+      "startMs": 84667,
+      "endMs": 94458,
+      "text": "日期星期天气，见闻和感受"
+     },
+     {
+      "startMs": 94458,
+      "endMs": 101667,
+      "text": "读懂秋天的信"
+     }
+    ],
+    "version": 2
+   }
   },
   {
    "unit": 3,
@@ -87,7 +225,76 @@
     }
    ],
    "thumb": "thumb/unit3.svg",
-   "kind": "阅读策略单元"
+   "kind": "阅读策略单元",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u03.story",
+    "title": "猜猜后来怎么样",
+    "url": "ch/ch-u3-story-01-3a329ce5-v3.mp4",
+    "durationSec": 63,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 5042,
+      "text": "学会预测和讲故事"
+     },
+     {
+      "startMs": 5042,
+      "endMs": 10083,
+      "text": "看线索猜故事"
+     },
+     {
+      "startMs": 10083,
+      "endMs": 15125,
+      "text": "预测要有依据"
+     },
+     {
+      "startMs": 15125,
+      "endMs": 20167,
+      "text": "依据生活经验猜"
+     },
+     {
+      "startMs": 20167,
+      "endMs": 25208,
+      "text": "边读边猜故事"
+     },
+     {
+      "startMs": 25208,
+      "endMs": 30250,
+      "text": "续写故事"
+     },
+     {
+      "startMs": 30250,
+      "endMs": 35583,
+      "text": "名字里的故事"
+     },
+     {
+      "startMs": 35583,
+      "endMs": 40625,
+      "text": "学会预测和讲故事"
+     },
+     {
+      "startMs": 40625,
+      "endMs": 45667,
+      "text": "边读边猜真有趣"
+     },
+     {
+      "startMs": 45667,
+      "endMs": 50708,
+      "text": "猜猜看对不对"
+     },
+     {
+      "startMs": 50708,
+      "endMs": 55750,
+      "text": "边读边猜真有趣"
+     },
+     {
+      "startMs": 55750,
+      "endMs": 60792,
+      "text": "边读边猜，真有趣"
+     }
+    ],
+    "version": 3
+   }
   },
   {
    "unit": 4,
