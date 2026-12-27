@@ -1409,6 +1409,20 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             recipeIn(_recipes, lesson.id)?.lessonShortId ?? lesson.id,
           ),
           challengeOpen: recipeIn(_recipes, lesson.id) != null,
+          onLearn: learnLesson == null
+              ? null
+              : () => _open(
+                  () => LearnPage(
+                    lesson: learnLesson,
+                    title: learnTitle,
+                    progress: _learn,
+                    explain: _explainLib[lesson.id],
+                  ),
+                ),
+          onPractice: practiceGated ? null : _firstEntryTap(buttons),
+          practiceHint: practiceGated ? '先学完再练' : '本课练习准备中',
+          onChallenge: _firstEntryTap(challengeButtons),
+          challengeHint: '先学完本单元知识卡再闯',
         ),
       if (learnLesson != null)
         learnButton(learned ? '学 · 重看本课（已学完）' : '学 · 先看本课'),
@@ -1445,6 +1459,15 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       ...challengeButtons,
     ];
   }
+}
+
+/// C-IN-170：入口列表里第一个能点的入口，供「练」「闯」灯跳转；没有则为 null。
+VoidCallback? _firstEntryTap(List<Widget> items) {
+  for (final w in items) {
+    final c = w is Padding ? w.child : null;
+    if (c is _EntryCard && c.onTap != null) return c.onTap;
+  }
+  return null;
 }
 
 /// C-IN-120 ③：同一课里标题相同的入口只留第一个。
@@ -1620,18 +1643,20 @@ Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
       [
         for (final path in builds)
           ...await safe(
-            () async => parseBuildQuestions(
-              await bundle.loadString(path),
-            ).where((q) => _belongsToUnit(q.id, e.key)).toList(),
+            () async =>
+                parseBuildQuestions(await bundle.loadString(path))
+                    .where((q) => _belongsToUnit(q.id, e.key))
+                    .toList(),
             const <BuildQuestion>[],
           ),
       ],
       [
         for (final path in sorts)
           ...await safe(
-            () async => parseSortQuestions(
-              await bundle.loadString(path),
-            ).where((q) => _belongsToUnit(q.id, e.key)).toList(),
+            () async =>
+                parseSortQuestions(await bundle.loadString(path))
+                    .where((q) => _belongsToUnit(q.id, e.key))
+                    .toList(),
             const <SortQuestion>[],
           ),
       ],
