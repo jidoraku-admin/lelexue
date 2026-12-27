@@ -1,6 +1,7 @@
 // 按课入口页面（MA-43-c）：单元 → 课列表（星级、锁）→ 课页（该课掌握步骤按钮）。
 // 数据读取与玩法打开由 entry.dart 注入，本文件只负责目录与筛选展示。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -114,6 +115,8 @@ class LessonListPage extends StatefulWidget {
     required this.read,
     required this.awardedKeys,
     required this.openStep,
+    this.openChallengeStep,
+    this.onSettled,
     this.unlockAll = mathUnlockAll,
     this.readLearn,
     this.learned,
@@ -146,6 +149,12 @@ class LessonListPage extends StatefulWidget {
   /// 经验账本已发放的「知识点|级别」键；每次重绘时重新读取，做完一课回来星级即刷新。
   final Set<String> Function() awardedKeys;
   final LessonStepOpener openStep;
+
+  /// 从「闯」进入的关；为空用 [openStep]。
+  final LessonStepOpener? openChallengeStep;
+
+  /// 闯关地图全部通过时回调（记「闯」灯事实）。
+  final void Function(LessonSpec lesson, {required bool dare})? onSettled;
   final bool unlockAll;
 
   @override
@@ -226,6 +235,8 @@ class _LessonListPageState extends State<LessonListPage> {
               lesson: lesson,
               catalog: catalog,
               openStep: widget.openStep,
+              openChallengeStep: widget.openChallengeStep,
+              onSettled: widget.onSettled,
               learn: _learn[learnLessonId(lesson)],
               learned: widget.learned,
               onLearned: widget.onLearned,
@@ -312,9 +323,9 @@ class _LessonListPageState extends State<LessonListPage> {
       for (final l in lessonsOfUnit(widget.unitNo))
         if (catalog.stepsOf(l).isNotEmpty) l,
     ];
-    final n = shown
-        .where((l) => done.contains(learnLessonId(l)) && starsOf(l) >= 2)
-        .length;
+    final n = countDoneLessons([
+      for (final l in shown) lessonLampState(l, starsOf(l), done),
+    ]);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Text(
@@ -345,12 +356,20 @@ class _LessonListPageState extends State<LessonListPage> {
       subtitle: open ? '点开选择练习步骤' : '先拿到上一课的 1★ 再来',
       trailing: open ? starText(stars) : null,
       trailingKey: Key('lesson-stars-${lesson.unitNo}-${lesson.lessonNo}'),
-      bottom: LessonLamps(
-        key: Key('lesson-lamps-${lesson.unitNo}-${lesson.lessonNo}'),
-        learned:
-            widget.learned?.call().contains(learnLessonId(lesson)) ?? false,
-        practiced: stars >= 1,
-        challenged: stars >= 2,
+      bottom: Builder(
+        builder: (_) {
+          final lamps = lessonLampState(
+            lesson,
+            stars,
+            widget.learned?.call() ?? const <String>{},
+          );
+          return LessonLamps(
+            key: Key('lesson-lamps-${lesson.unitNo}-${lesson.lessonNo}'),
+            learned: lamps.learn,
+            practiced: lamps.practice,
+            challenged: lamps.dare,
+          );
+        },
       ),
       onTap: () {
         if (!open) {
@@ -383,6 +402,23 @@ class _SkeletonBlock extends StatelessWidget {
   );
 }
 
+/// 「练」「闯」灯的事实键（MA-187）：基础练习、应用挑战（或闯关地图）结算后写入，和「学」同存。
+String practiceDoneId(LessonSpec l) => '${learnLessonId(l)}#practice';
+String dareDoneId(LessonSpec l) => '${learnLessonId(l)}#dare';
+
+/// 本课三盏灯：走共享统一判定（S-81-b）。练＝星≥1 或练习已结算；闯＝星≥2 或应用挑战/闯关已结算。
+LessonLampState lessonLampState(
+  LessonSpec lesson,
+  int stars,
+  Set<String> done,
+) => judgeLessonLamps(
+  LessonLampFacts(
+    learned: done.contains(learnLessonId(lesson)),
+    practiced: stars >= 1 || done.contains(practiceDoneId(lesson)),
+    dared: stars >= 2 || done.contains(dareDoneId(lesson)),
+  ),
+);
+
 /// 学习数据里的课编号，对齐 [LessonSpec]：`<目录 kpPrefix>.uNN.lNN`。
 String learnLessonId(LessonSpec l) {
   final u = l.unitNo.toString().padLeft(2, '0');
@@ -397,6 +433,8 @@ class LessonStepsPage extends StatefulWidget {
     required this.lesson,
     required this.catalog,
     required this.openStep,
+    this.openChallengeStep,
+    this.onSettled,
     this.learn,
     this.learned,
     this.onLearned,
@@ -412,6 +450,8 @@ class LessonStepsPage extends StatefulWidget {
   final LessonSpec lesson;
   final LessonCatalog catalog;
   final LessonStepOpener openStep;
+  final LessonStepOpener? openChallengeStep;
+  final void Function(LessonSpec lesson, {required bool dare})? onSettled;
 
   /// 本课学习数据；为空表示没有，课页不显示「学」也不拦练习。
   final LearnLesson? learn;
@@ -499,7 +539,11 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
   // 「闯」：本课操作玩法串成一张地图（没有操作玩法时用全部步骤），做完一关回到地图。
   void _openChallenge(LessonSpec lesson, List<LessonStepKind> steps) {
     final ops = steps.where((k) => !_isChoiceStep(k)).toList();
-    final kinds = (ops.isEmpty ? steps : ops).take(4).toList();
+    // 没有操作玩法时闯＝应用挑战（不再把基础练习同一套题当闯）。
+    final choice = steps.contains(LessonStepKind.apply)
+        ? [LessonStepKind.apply]
+        : steps;
+    final kinds = (ops.isEmpty ? choice : ops).take(4).toList();
     final stages = [
       for (final k in kinds)
         MapStage(
@@ -515,6 +559,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
         builder: (_) => FinalMapPage(
           title: '第 ${lesson.lessonNo} 课 闯一闯',
           stages: stages,
+          onVolumeDone: () => widget.onSettled?.call(lesson, dare: true),
           stageBuilder: (ctx, stage, onDone) {
             final kind = kinds.firstWhere((k) => k.name == stage.id);
             return Scaffold(
@@ -524,12 +569,13 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                   key: Key('challenge-start-${kind.name}'),
                   label: '开始这一关',
                   expand: false,
-                  onPressed: () => widget.openStep(
-                    lesson,
-                    kind,
-                    widget.catalog.filtered(lesson, kind),
-                    () => onDone(true),
-                  ),
+                  onPressed: () =>
+                      (widget.openChallengeStep ?? widget.openStep)(
+                        lesson,
+                        kind,
+                        widget.catalog.filtered(lesson, kind),
+                        () => onDone(true),
+                      ),
                 ),
               ),
             );
