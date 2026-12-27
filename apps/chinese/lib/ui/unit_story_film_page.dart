@@ -16,6 +16,7 @@ class UnitStoryFilmPage extends StatefulWidget {
     required this.film,
     required this.backendFactory,
     required this.onGoLesson,
+    this.goLessonLabel = '去学第一课',
   });
 
   final StoryFilm film;
@@ -23,6 +24,9 @@ class UnitStoryFilmPage extends StatefulWidget {
 
   /// 看完点「去学第一课」、点「跳过」或加载失败时调用；调用前本页已关闭。
   final VoidCallback onGoLesson;
+
+  /// 去第一课按钮的文字，与片尾一句、课程列表叫法一致（写实际课号，如「去学第 14 课」）。
+  final String goLessonLabel;
 
   @override
   State<UnitStoryFilmPage> createState() => _UnitStoryFilmPageState();
@@ -81,7 +85,11 @@ class _UnitStoryFilmPageState extends State<UnitStoryFilmPage> {
               ),
             if (_fellBack)
               Expanded(
-                child: _FallbackCard(film: widget.film, onGo: _leave),
+                child: _FallbackCard(
+                  film: widget.film,
+                  goLabel: widget.goLessonLabel,
+                  onGo: _leave,
+                ),
               )
             else
               Expanded(
@@ -90,6 +98,7 @@ class _UnitStoryFilmPageState extends State<UnitStoryFilmPage> {
                     key: const ValueKey('unit-story-film-player'),
                     film: widget.film,
                     backendFactory: () => b,
+                    goLessonLabel: widget.goLessonLabel,
                     onFinishedGoLesson: _leave,
                     onSkip: _leave,
                     onFallback: _onFallback,
@@ -104,8 +113,13 @@ class _UnitStoryFilmPageState extends State<UnitStoryFilmPage> {
 }
 
 class _FallbackCard extends StatelessWidget {
-  const _FallbackCard({required this.film, required this.onGo});
+  const _FallbackCard({
+    required this.film,
+    required this.goLabel,
+    required this.onGo,
+  });
   final StoryFilm film;
+  final String goLabel;
   final VoidCallback onGo;
 
   @override
@@ -121,9 +135,9 @@ class _FallbackCard extends StatelessWidget {
             const SizedBox(height: 12),
             Text('本单元故事：《${film.title}》', textAlign: TextAlign.center),
             const SizedBox(height: 8),
-            const Text('故事片暂时打不开，先去学第一课吧。', textAlign: TextAlign.center),
+            Text('故事片暂时打不开，先$goLabel吧。', textAlign: TextAlign.center),
             const SizedBox(height: 16),
-            ElevatedButton(onPressed: onGo, child: const Text('去学第一课')),
+            ElevatedButton(onPressed: onGo, child: Text(goLabel)),
           ],
         ),
       ),
