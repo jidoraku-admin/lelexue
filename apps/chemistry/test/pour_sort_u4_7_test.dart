@@ -37,16 +37,15 @@ void main() {
     }
   });
 
-  test('第四～七单元每个出过三选一的知识点都有操作式关卡', () {
-    // 重复换词的关并掉后（C-IN-190），某个星级可以没有倒水关：该星级的三选一入口会回来
-    // （entry 只在操作式关覆盖该星级时才收起三选一），所以这里只要求知识点至少留一关。
-    String kp(String k) => k.split('|').first;
+  test('第四～七单元每个出过三选一的星级都有操作式关卡（不冒出三选一入口）', () {
+    // entry 只在操作式关覆盖某个星级时才收起该星级的三选一；并掉重复关后，每个有题的
+    // 知识点＋星级都必须仍有倒水、碎片拼词或三合一关，否则三选一入口会回来。
     final covered = {
       ..._keys('chemistry_pour_sort.json', 'levels'),
       ..._keys('chemistry_pour_sort_u4_7.json', 'levels'),
       ..._keys('chemistry_fragment_words.json', 'levels'),
       ..._keys('chemistry_triple_match.json', 'levels'),
-    }.map(kp).toSet();
+    };
     final need = <String>{
       ..._keys('chemistry_lesson_questions.json', 'questions'),
     };
@@ -63,12 +62,8 @@ void main() {
     final missing =
         need
             .where(
-              (k) =>
-                  RegExp(r'\.u0[4-7]\.').hasMatch(k) &&
-                  !covered.contains(kp(k)),
+              (k) => RegExp(r'\.u0[4-7]\.').hasMatch(k) && !covered.contains(k),
             )
-            .map(kp)
-            .toSet()
             .toList()
           ..sort();
     expect(missing, isEmpty);
