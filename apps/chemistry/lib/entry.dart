@@ -12,6 +12,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import 'config.dart';
 import 'slices/fragment_words/fragment_words_page.dart';
+import 'slices/pour_sort/balance_level_page.dart';
 import 'slices/pour_sort/pour_sort_page.dart';
 import 'slices/triple_match/triple_match_page.dart';
 import 'content/appendix_review_loader.dart';
@@ -1293,7 +1294,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         buttons.add(
           _button(
             experimentLabel(p.title),
-            () => PourSortPage(scoring: _scoring, level: p),
+            () => p.mode == 'balance'
+                ? BalanceLevelPage(scoring: _scoring, level: p)
+                : PourSortPage(scoring: _scoring, level: p),
             key: Key('chem-lesson-${lesson.id}-pour-${p.id}'),
           ),
         );

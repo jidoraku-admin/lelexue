@@ -45,7 +45,7 @@ void main() {
       final part = m['part'] as String;
       final groups = (m['groups'] as num).toInt();
       final int per;
-      if (who == 'children') {
+      if (who == 'children' || who == 'things') {
         per = 1;
       } else {
         per = (activityFigureCounts[who]![part])!;

@@ -434,8 +434,8 @@
       "storyFilm": {
         "id": "physics.pep.g8a.ch03.story",
         "title": "霜花从哪里来",
-        "url": "ph/ph-ch3-story-01-10a0c5b8-v1.mp4",
-        "durationSec": 99,
+        "url": "ph/ph-ch3-story-01-f931ca28-v5.mp4",
+        "durationSec": 106,
         "subtitles": [
           {
             "startMs": 0,
@@ -449,56 +449,56 @@
           },
           {
             "startMs": 18000,
-            "endMs": 27170,
+            "endMs": 30710,
             "text": "熔化吸热，凝固放热"
           },
           {
-            "startMs": 27170,
-            "endMs": 35130,
+            "startMs": 30710,
+            "endMs": 38670,
             "text": "晶体熔化，温度不变"
           },
           {
-            "startMs": 35130,
-            "endMs": 43880,
+            "startMs": 38670,
+            "endMs": 47420,
             "text": "汽化吸热"
           },
           {
-            "startMs": 43880,
-            "endMs": 49300,
+            "startMs": 47420,
+            "endMs": 52840,
             "text": "沸腾时温度不变"
           },
           {
-            "startMs": 49300,
-            "endMs": 57300,
+            "startMs": 52840,
+            "endMs": 62050,
             "text": "液化放热"
           },
           {
-            "startMs": 57300,
-            "endMs": 64970,
+            "startMs": 62050,
+            "endMs": 69720,
             "text": "凝华放热"
           },
           {
-            "startMs": 64970,
-            "endMs": 70930,
+            "startMs": 69720,
+            "endMs": 75680,
             "text": "霜花是凝华形成的"
           },
           {
-            "startMs": 70930,
-            "endMs": 80350,
+            "startMs": 75680,
+            "endMs": 85100,
             "text": "升华吸热"
           },
           {
-            "startMs": 80350,
-            "endMs": 90850,
+            "startMs": 85100,
+            "endMs": 97770,
             "text": "三种吸热，三种放热"
           },
           {
-            "startMs": 90850,
-            "endMs": 96850,
+            "startMs": 97770,
+            "endMs": 103770,
             "text": "霜是水蒸气凝华成的"
           }
         ],
-        "version": 1
+        "version": 5
       }
     },
     {
@@ -602,8 +602,8 @@
       "storyFilm": {
         "id": "physics.pep.g8a.ch04.story",
         "title": "镜子迷宫",
-        "url": "ph/ph-ch4-story-01-1338cdec-v2.mp4",
-        "durationSec": 111,
+        "url": "ph/ph-ch4-story-01-4fbff48c-v6.mp4",
+        "durationSec": 113,
         "subtitles": [
           {
             "startMs": 0,
@@ -667,11 +667,11 @@
           },
           {
             "startMs": 99870,
-            "endMs": 108540,
+            "endMs": 111040,
             "text": "灯灯走出了迷宫"
           }
         ],
-        "version": 2
+        "version": 6
       }
     },
     {
@@ -770,8 +770,8 @@
       "storyFilm": {
         "id": "physics.pep.g8a.ch05.story",
         "title": "模糊的花园",
-        "url": "ph/ph-ch5-story-01-a983a7e9-v1.mp4",
-        "durationSec": 115,
+        "url": "ph/ph-ch5-story-01-b30483b0-v5.mp4",
+        "durationSec": 111,
         "subtitles": [
           {
             "startMs": 0,
@@ -780,61 +780,61 @@
           },
           {
             "startMs": 10460,
-            "endMs": 25460,
+            "endMs": 19920,
             "text": "花忽大忽小、忽正忽倒"
           },
           {
-            "startMs": 25460,
-            "endMs": 37000,
+            "startMs": 19920,
+            "endMs": 31460,
             "text": "凸透镜会聚光"
           },
           {
-            "startMs": 37000,
-            "endMs": 43040,
+            "startMs": 31460,
+            "endMs": 37500,
             "text": "凹透镜发散光"
           },
           {
-            "startMs": 43040,
-            "endMs": 50960,
+            "startMs": 37500,
+            "endMs": 45420,
             "text": "倒立、缩小的实像"
           },
           {
-            "startMs": 50960,
-            "endMs": 62920,
+            "startMs": 45420,
+            "endMs": 57380,
             "text": "倒立、放大的实像"
           },
           {
-            "startMs": 62920,
-            "endMs": 71750,
+            "startMs": 57380,
+            "endMs": 66210,
             "text": "正立、放大的虚像"
           },
           {
-            "startMs": 71750,
-            "endMs": 80630,
+            "startMs": 66210,
+            "endMs": 75090,
             "text": "眼睛像一架照相机"
           },
           {
-            "startMs": 80630,
-            "endMs": 87510,
+            "startMs": 75090,
+            "endMs": 81970,
             "text": "近视戴凹透镜"
           },
           {
-            "startMs": 87510,
-            "endMs": 93430,
+            "startMs": 81970,
+            "endMs": 89390,
             "text": "远视戴凸透镜"
           },
           {
-            "startMs": 93430,
-            "endMs": 103470,
+            "startMs": 89390,
+            "endMs": 99430,
             "text": "花园清楚了"
           },
           {
-            "startMs": 103470,
-            "endMs": 112430,
+            "startMs": 99430,
+            "endMs": 108390,
             "text": "物距决定成像"
           }
         ],
-        "version": 1
+        "version": 5
       }
     },
     {
@@ -923,8 +923,8 @@
       "storyFilm": {
         "id": "physics.pep.g8a.ch06.story",
         "title": "真假宝石",
-        "url": "ph/ph-ch6-story-01-00b15e52-v1.mp4",
-        "durationSec": 100,
+        "url": "ph/ph-ch6-story-01-780fc0ce-v5.mp4",
+        "durationSec": 106,
         "subtitles": [
           {
             "startMs": 0,
@@ -933,61 +933,61 @@
           },
           {
             "startMs": 5290,
-            "endMs": 12670,
-            "text": "两块宝石一模一样"
+            "endMs": 15460,
+            "text": "两块宝石颜色、样子很像"
           },
           {
-            "startMs": 12670,
-            "endMs": 23460,
+            "startMs": 15460,
+            "endMs": 26250,
             "text": "物体所含物质的多少"
           },
           {
-            "startMs": 23460,
-            "endMs": 32380,
+            "startMs": 26250,
+            "endMs": 36670,
             "text": "先把天平调平衡"
           },
           {
-            "startMs": 32380,
-            "endMs": 42630,
+            "startMs": 36670,
+            "endMs": 48420,
             "text": "左物右码，都是20克"
           },
           {
-            "startMs": 42630,
-            "endMs": 51550,
+            "startMs": 48420,
+            "endMs": 57340,
             "text": "再用量筒测体积"
           },
           {
-            "startMs": 51550,
-            "endMs": 62130,
+            "startMs": 57340,
+            "endMs": 67920,
             "text": "体积是5立方厘米"
           },
           {
-            "startMs": 62130,
-            "endMs": 69800,
+            "startMs": 67920,
+            "endMs": 75590,
             "text": "体积是8立方厘米"
           },
           {
-            "startMs": 69800,
-            "endMs": 76800,
+            "startMs": 75590,
+            "endMs": 82590,
             "text": "密度＝质量÷体积"
           },
           {
-            "startMs": 76800,
-            "endMs": 84050,
+            "startMs": 82590,
+            "endMs": 89840,
             "text": "4克每立方厘米，是真的"
           },
           {
-            "startMs": 84050,
-            "endMs": 92300,
+            "startMs": 89840,
+            "endMs": 98090,
             "text": "2.5克每立方厘米，是假的"
           },
           {
-            "startMs": 92300,
-            "endMs": 97840,
+            "startMs": 98090,
+            "endMs": 103630,
             "text": "用密度鉴别物质"
           }
         ],
-        "version": 1
+        "version": 5
       }
     }
   ]

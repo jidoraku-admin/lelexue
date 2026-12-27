@@ -107,105 +107,6 @@
         "lesson": 2,
         "questions": [
           {
-            "id": "cp-child-head",
-            "who": "child",
-            "part": "head",
-            "groups": 1,
-            "whoZh": "孩子",
-            "partZh": "头",
-            "prompt": "How many heads?",
-            "zh": "数一数：孩子的头有几个？",
-            "answer": "1",
-            "options": [
-              {
-                "id": "1",
-                "label": "1",
-                "sub": "one"
-              },
-              {
-                "id": "2",
-                "label": "2",
-                "sub": "two"
-              },
-              {
-                "id": "3",
-                "label": "3",
-                "sub": "three"
-              },
-              {
-                "id": "4",
-                "label": "4",
-                "sub": "four"
-              }
-            ]
-          },
-          {
-            "id": "cp-child-eyes",
-            "who": "child",
-            "part": "eyes",
-            "groups": 1,
-            "whoZh": "孩子",
-            "partZh": "眼睛",
-            "prompt": "How many eyes?",
-            "zh": "数一数：孩子的眼睛有几个？",
-            "answer": "2",
-            "options": [
-              {
-                "id": "1",
-                "label": "1",
-                "sub": "one"
-              },
-              {
-                "id": "2",
-                "label": "2",
-                "sub": "two"
-              },
-              {
-                "id": "3",
-                "label": "3",
-                "sub": "three"
-              },
-              {
-                "id": "4",
-                "label": "4",
-                "sub": "four"
-              }
-            ]
-          },
-          {
-            "id": "cp-child-toes",
-            "who": "child",
-            "part": "toes",
-            "groups": 1,
-            "whoZh": "孩子",
-            "partZh": "脚趾",
-            "prompt": "How many toes?",
-            "zh": "数一数：孩子的脚趾有几个？",
-            "answer": "10",
-            "options": [
-              {
-                "id": "7",
-                "label": "7",
-                "sub": "seven"
-              },
-              {
-                "id": "8",
-                "label": "8",
-                "sub": "eight"
-              },
-              {
-                "id": "9",
-                "label": "9",
-                "sub": "nine"
-              },
-              {
-                "id": "10",
-                "label": "10",
-                "sub": "ten"
-              }
-            ]
-          },
-          {
             "id": "cp-spider-legs",
             "who": "spider",
             "part": "legs",
@@ -235,72 +136,6 @@
                 "id": "9",
                 "label": "9",
                 "sub": "nine"
-              }
-            ]
-          },
-          {
-            "id": "cp-bee-legs",
-            "who": "bee",
-            "part": "legs",
-            "groups": 1,
-            "whoZh": "蜜蜂",
-            "partZh": "腿",
-            "prompt": "How many legs?",
-            "zh": "数一数：蜜蜂的腿有几个？",
-            "answer": "6",
-            "options": [
-              {
-                "id": "6",
-                "label": "6",
-                "sub": "six"
-              },
-              {
-                "id": "7",
-                "label": "7",
-                "sub": "seven"
-              },
-              {
-                "id": "8",
-                "label": "8",
-                "sub": "eight"
-              },
-              {
-                "id": "9",
-                "label": "9",
-                "sub": "nine"
-              }
-            ]
-          },
-          {
-            "id": "cp-bee-wings",
-            "who": "bee",
-            "part": "wings",
-            "groups": 1,
-            "whoZh": "蜜蜂",
-            "partZh": "翅膀",
-            "prompt": "How many wings?",
-            "zh": "数一数：蜜蜂的翅膀有几个？",
-            "answer": "4",
-            "options": [
-              {
-                "id": "1",
-                "label": "1",
-                "sub": "one"
-              },
-              {
-                "id": "2",
-                "label": "2",
-                "sub": "two"
-              },
-              {
-                "id": "3",
-                "label": "3",
-                "sub": "three"
-              },
-              {
-                "id": "4",
-                "label": "4",
-                "sub": "four"
               }
             ]
           },
@@ -352,6 +187,237 @@
                 "id": "6",
                 "label": "6",
                 "sub": "six"
+              },
+              {
+                "id": "8",
+                "label": "8",
+                "sub": "eight"
+              },
+              {
+                "id": "9",
+                "label": "9",
+                "sub": "nine"
+              },
+              {
+                "id": "10",
+                "label": "10",
+                "sub": "ten"
+              }
+            ]
+          },
+          {
+            "id": "cp-apple-2",
+            "who": "things",
+            "part": "apple",
+            "groups": 2,
+            "whoZh": "苹果",
+            "partZh": "苹果",
+            "prompt": "How many apples?",
+            "zh": "数一数：有几个苹果？",
+            "answer": "2",
+            "options": [
+              {
+                "id": "1",
+                "label": "1",
+                "sub": "one"
+              },
+              {
+                "id": "2",
+                "label": "2",
+                "sub": "two"
+              },
+              {
+                "id": "3",
+                "label": "3",
+                "sub": "three"
+              },
+              {
+                "id": "4",
+                "label": "4",
+                "sub": "four"
+              }
+            ]
+          },
+          {
+            "id": "cp-apple-3",
+            "who": "things",
+            "part": "apple",
+            "groups": 3,
+            "whoZh": "苹果",
+            "partZh": "苹果",
+            "prompt": "How many apples?",
+            "zh": "数一数：有几个苹果？",
+            "answer": "3",
+            "options": [
+              {
+                "id": "2",
+                "label": "2",
+                "sub": "two"
+              },
+              {
+                "id": "3",
+                "label": "3",
+                "sub": "three"
+              },
+              {
+                "id": "4",
+                "label": "4",
+                "sub": "four"
+              },
+              {
+                "id": "5",
+                "label": "5",
+                "sub": "five"
+              }
+            ]
+          },
+          {
+            "id": "cp-apple-5",
+            "who": "things",
+            "part": "apple",
+            "groups": 5,
+            "whoZh": "苹果",
+            "partZh": "苹果",
+            "prompt": "How many apples?",
+            "zh": "数一数：有几个苹果？",
+            "answer": "5",
+            "options": [
+              {
+                "id": "4",
+                "label": "4",
+                "sub": "four"
+              },
+              {
+                "id": "5",
+                "label": "5",
+                "sub": "five"
+              },
+              {
+                "id": "6",
+                "label": "6",
+                "sub": "six"
+              },
+              {
+                "id": "7",
+                "label": "7",
+                "sub": "seven"
+              }
+            ]
+          },
+          {
+            "id": "cp-apple-8",
+            "who": "things",
+            "part": "apple",
+            "groups": 8,
+            "whoZh": "苹果",
+            "partZh": "苹果",
+            "prompt": "How many apples?",
+            "zh": "数一数：有几个苹果？",
+            "answer": "8",
+            "options": [
+              {
+                "id": "7",
+                "label": "7",
+                "sub": "seven"
+              },
+              {
+                "id": "8",
+                "label": "8",
+                "sub": "eight"
+              },
+              {
+                "id": "9",
+                "label": "9",
+                "sub": "nine"
+              },
+              {
+                "id": "10",
+                "label": "10",
+                "sub": "ten"
+              }
+            ]
+          },
+          {
+            "id": "cp-banana-4",
+            "who": "things",
+            "part": "banana",
+            "groups": 4,
+            "whoZh": "香蕉",
+            "partZh": "香蕉",
+            "prompt": "How many bananas?",
+            "zh": "数一数：有几根香蕉？",
+            "answer": "4",
+            "options": [
+              {
+                "id": "3",
+                "label": "3",
+                "sub": "three"
+              },
+              {
+                "id": "4",
+                "label": "4",
+                "sub": "four"
+              },
+              {
+                "id": "5",
+                "label": "5",
+                "sub": "five"
+              },
+              {
+                "id": "6",
+                "label": "6",
+                "sub": "six"
+              }
+            ]
+          },
+          {
+            "id": "cp-banana-6",
+            "who": "things",
+            "part": "banana",
+            "groups": 6,
+            "whoZh": "香蕉",
+            "partZh": "香蕉",
+            "prompt": "How many bananas?",
+            "zh": "数一数：有几根香蕉？",
+            "answer": "6",
+            "options": [
+              {
+                "id": "5",
+                "label": "5",
+                "sub": "five"
+              },
+              {
+                "id": "6",
+                "label": "6",
+                "sub": "six"
+              },
+              {
+                "id": "7",
+                "label": "7",
+                "sub": "seven"
+              },
+              {
+                "id": "8",
+                "label": "8",
+                "sub": "eight"
+              }
+            ]
+          },
+          {
+            "id": "cp-banana-9",
+            "who": "things",
+            "part": "banana",
+            "groups": 9,
+            "whoZh": "香蕉",
+            "partZh": "香蕉",
+            "prompt": "How many bananas?",
+            "zh": "数一数：有几根香蕉？",
+            "answer": "9",
+            "options": [
+              {
+                "id": "7",
+                "label": "7",
+                "sub": "seven"
               },
               {
                 "id": "8",

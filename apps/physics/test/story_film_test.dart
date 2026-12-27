@@ -33,6 +33,11 @@ class _FailBackend implements StoryFilmBackend {
   Future<void> dispose() async {}
 }
 
+class _OkBackend extends _FailBackend {
+  @override
+  Future<void> open(Uri uri) async {}
+}
+
 void main() {
   final base =
       jsonDecode(File('assets/pep/g8a/data/catalog.json').readAsStringSync())
@@ -103,6 +108,9 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(tester.takeException(), isNull);
     expect(result, 'none', reason: '不再自动关页');
+    // 按钮文字与片尾、课程列表一致，写「去学第 1 节」，不写「去学第一课」。
+    expect(find.text('去学第 1 节'), findsOneWidget);
+    expect(find.text('去学第一课'), findsNothing);
     await tester.tap(find.byKey(const Key('physics-story-fallback-go')));
     await tester.pumpAndSettle();
     expect(result, true);
@@ -129,5 +137,25 @@ void main() {
     expect(find.byKey(const Key('physics-story-fallback')), findsOneWidget);
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('正常播放页：看完后的去第一课按钮文字传入「去学第 1 节」', (tester) async {
+    await tester.pumpWidget(host(
+      const StoryFilm(
+        id: 'b',
+        title: '片',
+        url: 'https://example.invalid/b.mp4',
+        duration: Duration(seconds: 5),
+      ),
+      (_) {},
+      backend: _OkBackend.new,
+    ));
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('physics-story-fallback')), findsNothing);
+    final player =
+        tester.widget<StoryFilmPlayer>(find.byType(StoryFilmPlayer));
+    expect(player.goLessonLabel, physicsStoryGoLessonLabel);
+    expect(physicsStoryGoLessonLabel, '去学第 1 节');
   });
 }
