@@ -1200,6 +1200,18 @@
       ]
     },
     {
+      "id": "tm-u03-k007-e",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 5,
+      "title": "三合一消除：钴、铬、钛的名称与符号",
+      "explain": "元素符号第一个字母大写、第二个字母小写，不要把 Co、Cr、Ti 写成全大写，也别把 Co（钴）和 CO（一氧化碳）弄混。",
+      "groups": [
+        {"id": "el5-co", "name": "钴", "symbol": "Co", "picture": "🔵", "reason": "钴元素的符号是 Co，第二个字母小写，含钴的化合物能让玻璃和陶瓷呈现蓝色。"},
+        {"id": "el5-cr", "name": "铬", "symbol": "Cr", "picture": "🚰", "reason": "铬元素的符号是 Cr，第二个字母小写，水龙头表面镀的亮闪闪的一层就是铬。"},
+        {"id": "el5-ti", "name": "钛", "symbol": "Ti", "picture": "👓", "reason": "钛元素的符号是 Ti，第二个字母小写，钛合金又轻又结实，常用来做眼镜架。"}
+      ]
+    },
+    {
       "id": "tm-u02-k003",
       "knowledgePointId": "chemistry.g9.v1.u02.k003",
       "level": 1,
