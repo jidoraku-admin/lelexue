@@ -49,7 +49,7 @@
    "script": {
     "what": "初次见面说 Nice to meet you.，对方回 Nice to meet you too.",
     "why": "第一次认识新朋友，说「很高兴认识你」是礼貌；对方回 too 表示「我也是」。",
-    "demo": "同一个场景，早晨与晚上见同学，各说什么：先说 Nice to meet you.，对方再回 Nice to meet you too."
+    "demo": "同学对你说 Nice to meet you.，点出该怎么回答：回 Nice to meet you too."
    },
    "clips": [
     {
@@ -174,7 +174,7 @@
    "script": {
     "what": "问是不是某人：Is this/that your ___?，回答 Yes, it is. 或 No, it's my ___.",
     "why": "问句里 Is 提到最前面表示在问；this 指近处、that 指远处；答 Yes, it is. 或 No, it's my ___.，说清是谁。",
-    "demo": "看着照片问 Is this your sister?，再选 Yes, it is. 或 No, it's my ___.，把整句读一遍。"
+    "demo": "看着照片问 Is this your sister?，点出该怎么回答：Yes, it is."
    },
    "reuseClipId": "en-u1-b-greeting-scene",
    "demo": {
@@ -589,12 +589,12 @@
    "script": {
     "what": "问数量：How many ___?，回答数字；买东西：That's ten yuan, please. / Here you are.",
     "why": "How many 问有多少个，直接回答数字；付钱时递给对方并说 Here you are.",
-    "demo": "点物体计数，数完回答；再演示店员报价、顾客付钱。"
+    "demo": "数一数苹果，点出 How many apples? 的答案。"
    },
    "demo": {
     "template": "tap_choices",
     "data": {
-     "prompt": "How many apples? 🍎🍎 数一数，点出答案。",
+     "prompt": "How many apples? 苹果在这里：● ●（一个圆点代表一个苹果）数一数，点出答案。",
      "choices": [
       {
        "label": "Two.",
@@ -627,12 +627,12 @@
    "script": {
     "what": "说整点：It's seven o'clock.，祝生日快乐：Happy birthday!，认 cut、eat、cake。",
     "why": "整点后面加 o'clock；生日要说 Happy birthday!。",
-    "demo": "点钟面读出整点，再切蛋糕说祝福。"
+    "demo": "看到七点整，点出报时的一句：It's seven o'clock."
    },
    "demo": {
     "template": "tap_choices",
     "data": {
-     "prompt": "钟面指着 7 点。点出报时的一句。",
+     "prompt": "现在是 7:00，时针指着 7，分针指着 12。点出报时的一句。",
      "choices": [
       {
        "label": "It's seven o'clock.",
