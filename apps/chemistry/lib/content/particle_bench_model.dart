@@ -46,6 +46,7 @@ class ParticleTask {
     required this.groupSize,
     required this.safety,
     required this.explain,
+    this.mode = '',
   });
   final String id;
   final String knowledgePointId;
@@ -55,6 +56,9 @@ class ParticleTask {
   final int groupSize;
   final String safety;
   final String explain;
+
+  /// 玩法模式：空为加减粒子的计数台；'electrolysis' 为水通电的拆分、重组、收集玩法。
+  final String mode;
 }
 
 class ParticleResult {
@@ -208,6 +212,7 @@ List<ParticleTask> parseParticleTasks(String raw) {
         groupSize: (r['groupSize'] as int?) ?? 1,
         safety: (r['safety'] as String?) ?? '',
         explain: _str(r, 'explain'),
+        mode: (r['mode'] as String?) ?? '',
       ),
     );
   }
