@@ -143,6 +143,16 @@ void main() {
         expect(b, findsNothing, reason: a.step);
         continue;
       }
+      if (a.step == 'reading') {
+        // 单元阅读在单元页靠下；单元页顶部有「看故事」卡片时可能还没建出来
+        // （列表懒加载）：先滚到它。
+        await tester.scrollUntilVisible(
+          b,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+      }
       expect(b, findsOneWidget, reason: a.step);
       await tester.tap(b);
       await tester.pump();
