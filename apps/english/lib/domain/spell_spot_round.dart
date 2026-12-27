@@ -6,6 +6,10 @@ import 'game_kit_bridge.dart' show EnglishKitScorer;
 
 /// 选项字母代入后会变成另一个真单词的词形（重玩复验见到的 net、sin、dock、beg 等），选项里要避开。
 const spellSpotOptionRealWords = {
+  'con',
+  'nile',
+  'nine',
+  'sox',
   'air',
   'baby',
   'bear',
@@ -153,6 +157,14 @@ const spellSpotNeverWords = {
   'sexy',
   'poo',
   'pee',
+  'sux',
+  'sucks',
+  'suck',
+  'butt',
+  'fart',
+  'crap',
+  'slut',
+  'sox',
 };
 
 /// 一道找拼写错题：一个词被换掉一个字母，点出错的那个字母位置。
