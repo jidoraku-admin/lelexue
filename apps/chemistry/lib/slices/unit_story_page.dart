@@ -10,6 +10,9 @@ import 'report_entry.dart';
 /// 测试用：替换播放后端；默认走 video_player。
 StoryFilmBackendFactory? chemistryStoryFilmBackendOverride;
 
+/// 看完和退回卡片上的去学按钮：化学单元第一课叫「课题1」，和片尾、单元列表的叫法一致。
+const chemistryStoryGoLessonLabel = '去学课题1';
+
 /// 单元故事片页（C-IN-28）：不自动播放、可跳过；看完或跳过回单元页（第一课就在下面）；
 /// 没有地址或加载失败时留在原页显示退回卡片，点按钮回单元页进入学习。
 class UnitStoryPage extends StatefulWidget {
@@ -74,7 +77,7 @@ class _UnitStoryPageState extends State<UnitStoryPage> {
                       const SizedBox(height: 12),
                       LxButton.primary(
                         key: const Key('chem-story-fallback-go'),
-                        label: '去学第一课',
+                        label: chemistryStoryGoLessonLabel,
                         onPressed: _leave,
                       ),
                     ],
@@ -85,6 +88,7 @@ class _UnitStoryPageState extends State<UnitStoryPage> {
               StoryFilmPlayer(
                 film: widget.film,
                 backendFactory: _make,
+                goLessonLabel: chemistryStoryGoLessonLabel,
                 onFinishedGoLesson: _leave,
                 onSkip: _leave,
                 // 没地址、不可达、加载失败：留在原页显示退回卡片，不空白、不自动关页。
