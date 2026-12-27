@@ -189,9 +189,21 @@ class _GuessGamePageState extends State<GuessGamePage> {
             ),
           ],
           const SizedBox(height: 12),
-          Text(
-            r.canAsk ? '选一个问题问：' : '问题问完了，点图猜一猜：',
-            style: theme.textTheme.titleSmall,
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  r.canAsk ? '选一个问题问：' : '问题问完了，点图猜一猜：',
+                  style: theme.textTheme.titleSmall,
+                ),
+              ),
+              LxButton.secondary(
+                key: const Key('guess-hint'),
+                label: '提示',
+                expand: false,
+                onPressed: _hint,
+              ),
+            ],
           ),
           const SizedBox(height: 8),
           if (r.canAsk)
@@ -209,16 +221,6 @@ class _GuessGamePageState extends State<GuessGamePage> {
                     ),
               ],
             ),
-          const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: LxButton.secondary(
-              key: const Key('guess-hint'),
-              label: '提示',
-              expand: false,
-              onPressed: _hint,
-            ),
-          ),
           const SizedBox(height: 12),
           for (final line in _log) Text(line),
         ],
