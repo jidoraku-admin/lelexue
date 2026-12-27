@@ -8,6 +8,9 @@ import 'option_shuffle.dart';
 /// 学习关步骤名（不进入 [chineseLessonSteps]）。
 const String chineseLearnStep = 'learn';
 
+/// CH-201：领要点卡步骤名（答对本课课后题才记；不进入 [chineseLessonSteps]，不影响星级与单元进度）。
+const String chineseCardStep = 'card';
+
 /// CH-160：一屏的配图或小演示。kind 为 art（本课配图）| cards（生字卡，可点可听）| tap（点词语看提示并朗读）。
 class LearnVisual {
   const LearnVisual({
