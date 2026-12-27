@@ -373,6 +373,45 @@ void main() {
             isNotEmpty);
       });
 
+      testWidgets('做对前无「下一步」，做对后有，点击触发回调（390×844，触控区≥48）', (t) async {
+        t.view.physicalSize = const Size(390, 844);
+        t.view.devicePixelRatio = 1;
+        addTearDown(t.view.reset);
+        var next = 0, correct = 0;
+        await t.pumpWidget(_wrap(ExplainDemoView(
+            spec: spec, onNext: () => next++, onCorrect: () => correct++)));
+        expect(find.byKey(const Key('explainTapNext')), findsNothing);
+        await t.tap(find.byKey(const Key('explainTapChoice1')));
+        await t.pump();
+        expect(find.byKey(const Key('explainTapNext')), findsNothing);
+        await t.tap(find.byKey(const Key('explainTapChoice0')));
+        await t.pump();
+        expect(correct, 1);
+        expect(find.byKey(const Key('explainTapDone')), findsNothing);
+        final f = find.byKey(const Key('explainTapNext'));
+        expect(f, findsOneWidget);
+        expect(t.getSize(f).height, greaterThanOrEqualTo(48));
+        await t.tap(f);
+        expect(next, 1);
+      });
+
+      testWidgets('播放器：做对后「下一步」代替「学会了」，点了等同学会了', (t) async {
+        var done = 0;
+        final l = ExplainLesson.tryFromJson(_lesson(
+            by: null, demo: {'template': 'tap_choices', 'data': spec.data}))!;
+        await t.pumpWidget(_wrap(ExplainPlayer(
+            lesson: l, backendFactory: () => _Fake(), onDone: () => done++)));
+        await t.pump();
+        expect(find.text('学会了'), findsOneWidget);
+        expect(find.byKey(const Key('explainTapNext')), findsNothing);
+        await t.tap(find.byKey(const Key('explainTapChoice0')));
+        await t.pump();
+        expect(find.text('学会了'), findsNothing);
+        await t.ensureVisible(find.byKey(const Key('explainTapNext')));
+        await t.tap(find.byKey(const Key('explainTapNext')));
+        expect(done, 1);
+      });
+
       for (final w in [360.0, 390.0]) {
         testWidgets('点错再点对（宽 $w，触控区不小于 48）', (t) async {
           t.view.physicalSize = Size(w, 800);

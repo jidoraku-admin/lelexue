@@ -44,6 +44,9 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
   /// 点了「看整部」：不再限制在本课这一段。
   bool _whole = false;
 
+  /// 可点选演示已做对：下方的「下一步」代替「学会了」，不重复显示。
+  bool _demoDone = false;
+
   ExplainClip? get _clip => widget.lesson.playableClip;
 
   /// 本课这段的起点（没填或看整部时为 0）。
@@ -229,9 +232,13 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
           _text(),
         if (demo != null) ...[
           const SizedBox(height: 12),
-          ExplainDemoView(spec: demo),
+          ExplainDemoView(
+            spec: demo,
+            onNext: widget.onDone,
+            onCorrect: () => setState(() => _demoDone = true),
+          ),
         ],
-        if (widget.onDone != null) ...[
+        if (widget.onDone != null && !_demoDone) ...[
           const SizedBox(height: 12),
           LxButton.primary(label: '学会了', onPressed: widget.onDone),
         ],
