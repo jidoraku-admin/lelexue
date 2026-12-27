@@ -12,6 +12,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../data/caption_store.dart';
 import '../data/english_assets.dart';
 import '../data/speech_player.dart';
+import '../domain/exam_gloss.dart';
 import '../domain/exam_hall_adapter.dart';
 import '../domain/exam_hall_round.dart';
 import '../domain/unit_loader.dart';
@@ -219,7 +220,15 @@ class _ExamHallPageState extends State<ExamHallPage> {
                   : r.scrollTitle,
             ),
           for (final n in r.learned)
-            SettlementLearnedItem(title: n, explanation: '本场考场里练对的内容：$n'),
+            SettlementLearnedItem(
+              title: n,
+              explanation: examLearnedExplanation(
+                n,
+                unitJson: _data!.unitJson,
+                listenPlaceJson: _data!.listenPlace,
+                unitKey: ExamHallPage.unitKeyFor(widget.assetPath),
+              ),
+            ),
         ],
         onReplay: () => setState(() => _start(_data!)),
         onBack: close,
