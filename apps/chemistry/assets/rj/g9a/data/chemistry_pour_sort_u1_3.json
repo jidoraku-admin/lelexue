@@ -57,49 +57,6 @@
    ]
   },
   {
-   "id": "ps-u02-station-do",
-   "knowledgePointId": "chemistry.g9.v1.u02.k012",
-   "level": 2,
-   "title": "倒水分类：检测站记录数据该不该这样做",
-   "explain": "科学记录要如实、可重复。",
-   "bottles": [
-    {
-     "id": "y",
-     "name": "应该这样做"
-    },
-    {
-     "id": "x",
-     "name": "不应该"
-    }
-   ],
-   "items": [
-    {
-     "id": "i1",
-     "label": "如实记录并多次测量",
-     "bottle": "y",
-     "why": "数据真实、可重复才可信。"
-    },
-    {
-     "id": "i2",
-     "label": "发现空气质量差，分析原因并向有关部门反映",
-     "bottle": "y",
-     "why": "依据数据提出合理建议。"
-    },
-    {
-     "id": "i3",
-     "label": "只记录好看的数据",
-     "bottle": "x",
-     "why": "选择性记录会让结论失真。"
-    },
-    {
-     "id": "i4",
-     "label": "凭感觉估计，不看仪器",
-     "bottle": "x",
-     "why": "没有数据支持，不科学。"
-    }
-   ]
-  },
-  {
    "id": "ps-u02-lavoisier",
    "knowledgePointId": "chemistry.g9.v1.u02.k013",
    "level": 2,

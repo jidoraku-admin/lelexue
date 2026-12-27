@@ -1478,7 +1478,7 @@
     {
       "id": "tm-u01-k002-d",
       "knowledgePointId": "chemistry.g9.v1.u01.k002",
-      "level": 1,
+      "level": 2,
       "title": "三合一消除：药品取用与量筒读数",
       "explain": "取块状固体用镊子，倾倒液体时标签向着手心，用量筒量液体时视线与凹液面最低处保持水平。",
       "groups": [
@@ -1514,7 +1514,7 @@
     {
       "id": "tm-u01-k002-f",
       "knowledgePointId": "chemistry.g9.v1.u01.k002",
-      "level": 1,
+      "level": 3,
       "title": "三合一消除：化学实验“三不”原则",
       "explain": "实验室里不用手直接接触药品、不凑近容器口闻气味、不尝任何药品的味道。",
       "groups": [
