@@ -73,22 +73,32 @@ void main() {
       if (m['kind'] == 'sort') {
         final n = (m['number'] as num).toInt();
         expect(m['answer'], n.isOdd ? 'odd' : 'even', reason: '$n');
+      } else if (m['kind'] == 'pick') {
+        final ans = int.parse(m['answer'] as String);
+        expect(m['parity'], ans.isOdd ? 'odd' : 'even');
+        final opts = [
+          for (final o in m['options'] as List) int.parse((o as Map)['id']),
+        ];
+        expect(opts.where((n) => n.isOdd == ans.isOdd), [ans], reason: '只有一个对');
       } else {
         final seq = [for (final v in (m['seq'] as List)) (v as num?)?.toInt()];
         final gap = seq.indexOf(null);
-        expect(gap, greaterThan(0));
-        final step = seq[1]! - seq[0]!;
-        expect(step, 2, reason: '单数、双数数列隔一个');
-        expect(int.parse(m['answer'] as String), seq[gap - 1]! + 2);
-        if (gap + 1 < seq.length) {
-          expect(seq[gap + 1], int.parse(m['answer'] as String) + 2);
+        final other = gap == 0 ? 1 : 0;
+        final step = seq[other + 1]! - seq[other]!;
+        expect(step.abs(), 2, reason: '单数、双数数列隔一个');
+        final ans = int.parse(m['answer'] as String);
+        expect(ans, gap == 0 ? seq[1]! - step : seq[gap - 1]! + step);
+        final shown = seq.whereType<int>().toSet();
+        for (final o in m['options'] as List) {
+          expect(shown.contains(int.parse((o as Map)['id'])), isFalse);
         }
       }
     }
     final round = activityQuestionsFromJson(data, 'unit6', 'odd_even', seed: 3);
     final sorts = round.where((q) => q.kind == 'sort').toList();
-    expect(sorts.where((q) => q.answer == 'odd').length, 4);
-    expect(sorts.where((q) => q.answer == 'even').length, 4);
+    expect(sorts.where((q) => q.answer == 'odd').length, 3);
+    expect(sorts.where((q) => q.answer == 'even').length, 3);
+    expect(round.where((q) => q.kind == 'pick').length, 2);
     expect(round.where((q) => q.kind == 'seq').length, 3);
   });
 
