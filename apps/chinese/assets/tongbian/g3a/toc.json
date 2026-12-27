@@ -739,7 +739,86 @@
      "skim": true
     }
    ],
-   "thumb": "thumb/unit8.svg"
+   "thumb": "thumb/unit8.svg",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u08.story",
+    "title": "大雨来的那天",
+    "url": "ch/ch-u8-story-01-ea668769-v1.mp4",
+    "durationSec": 125,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 9290,
+      "text": "默读、请教、写经过"
+     },
+     {
+      "startMs": 9290,
+      "endMs": 18750,
+      "text": "大路被冲断了"
+     },
+     {
+      "startMs": 18750,
+      "endMs": 24710,
+      "text": "先冷静下来"
+     },
+     {
+      "startMs": 24710,
+      "endMs": 33040,
+      "text": "有礼貌地请教"
+     },
+     {
+      "startMs": 33040,
+      "endMs": 42040,
+      "text": "爷爷出主意"
+     },
+     {
+      "startMs": 42040,
+      "endMs": 50040,
+      "text": "没听清就追问"
+     },
+     {
+      "startMs": 50040,
+      "endMs": 56870,
+      "text": "记得说谢谢"
+     },
+     {
+      "startMs": 56870,
+      "endMs": 68000,
+      "text": "带着问题默读"
+     },
+     {
+      "startMs": 68000,
+      "endMs": 78460,
+      "text": "不出声，不指读"
+     },
+     {
+      "startMs": 78460,
+      "endMs": 87750,
+      "text": "遇事冷静想办法"
+     },
+     {
+      "startMs": 87750,
+      "endMs": 99130,
+      "text": "像放电影一样回想"
+     },
+     {
+      "startMs": 99130,
+      "endMs": 108420,
+      "text": "先、接着、最后"
+     },
+     {
+      "startMs": 108420,
+      "endMs": 115550,
+      "text": "别忘了标点"
+     },
+     {
+      "startMs": 115550,
+      "endMs": 123340,
+      "text": "这一天真难忘"
+     }
+    ],
+    "version": 1
+   }
   }
  ]
 }
