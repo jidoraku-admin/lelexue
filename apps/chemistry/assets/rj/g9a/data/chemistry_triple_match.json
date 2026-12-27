@@ -1284,6 +1284,18 @@
       ]
     },
     {
+      "id": "tm-u03-k007-l",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 12,
+      "title": "三合一消除：氪、氙、氡的名称与符号",
+      "explain": "氪是 Kr，氙是 Xe，氡是 Rn：三个都是两个字母，第一个大写、第二个小写，它们和氦、氖、氩一样都是稀有气体。",
+      "groups": [
+        {"id": "el12-kr", "name": "氪", "symbol": "Kr", "picture": "💡", "reason": "氪元素的符号是 Kr，第二个字母小写，氪是稀有气体，可以填进灯泡里发光。"},
+        {"id": "el12-xe", "name": "氙", "symbol": "Xe", "picture": "🚗", "reason": "氙元素的符号是 Xe，第二个字母小写，氙是稀有气体，充进汽车大灯会发出很亮的白光。"},
+        {"id": "el12-rn", "name": "氡", "symbol": "Rn", "picture": "☢️", "reason": "氡元素的符号是 Rn，第二个字母小写，氡是有放射性的稀有气体。"}
+      ]
+    },
+    {
       "id": "tm-u02-k003",
       "knowledgePointId": "chemistry.g9.v1.u02.k003",
       "level": 1,
