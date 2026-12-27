@@ -13,9 +13,9 @@ PourLevel _k001() => parsePourLevels(
 ).firstWhere((l) => l.id == 'ps-u02-k001');
 
 void main() {
-  test('氧气收集关：七项都配了仪器线图名，且都是真实的仪器', () {
+  test('氧气收集关：六项都配了仪器线图名，且都是真实的仪器', () {
     final l = _k001();
-    expect(l.items.length, 7);
+    expect(l.items.length, 6);
     for (final i in l.items) {
       expect(i.art, isNotEmpty, reason: i.id);
       expect(
@@ -43,7 +43,7 @@ void main() {
       ),
     );
     expect(find.byKey(const Key('ps-art-dense')), findsOneWidget);
-    for (final id in ['insol', 'pure']) {
+    for (final id in ['insol', 'exp25']) {
       final it = l.items.firstWhere((x) => x.id == id);
       await t.ensureVisible(find.byKey(Key('ps-item-$id')));
       await t.tap(find.byKey(Key('ps-item-$id')));
