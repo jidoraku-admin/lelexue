@@ -20,7 +20,15 @@ import '../data/caption_store.dart';
 /// 寻宝配对页面（WBS 8.6，英语-29）：把 TreasureRound 接到听选题库与 ListenChooseCard。
 /// 每处宝藏听一段音频，选出对应的选项；选错可再选，次数用完则宝藏错过。
 class TreasurePage extends StatefulWidget {
-  const TreasurePage({super.key, required this.assetPath, this.bankSource});
+  const TreasurePage({
+    super.key,
+    required this.assetPath,
+    this.bankSource,
+    this.seed,
+  });
+
+  /// 洗题用的种子；不给就按当前时间，保证每次进来出的宝藏不一样。
+  final int? seed;
 
   final String assetPath;
 
@@ -45,6 +53,11 @@ class _TreasurePageState extends State<TreasurePage> {
   bool _loaded = false;
   JudgeVerdict? _verdict;
   int _cardSeed = 0;
+  late int _seed = widget.seed ?? DateTime.now().millisecondsSinceEpoch ~/ 1000;
+
+  /// 一局 9 处宝藏（题库不足 9 题就有几题挖几处），每局洗牌。
+  TreasureRound _newRound(List<ListenChooseQuestion> bank) =>
+      TreasureRound(bank, spots: 9, seed: _seed++);
   List<ListenChooseQuestion> _bank = const [];
   int _firstTry = 0;
   final Set<int> _wrongSpots = {};
@@ -71,7 +84,7 @@ class _TreasurePageState extends State<TreasurePage> {
     if (!mounted) return;
     setState(() {
       _bank = bank;
-      _round = TreasureRound(bank);
+      _round = _newRound(bank);
       _loaded = true;
     });
   }
@@ -114,7 +127,7 @@ class _TreasurePageState extends State<TreasurePage> {
             ),
         ],
         onReplay: () => setState(() {
-          _round = TreasureRound(_bank);
+          _round = _newRound(_bank);
           _firstTry = 0;
           _wrongSpots.clear();
           _skippedNote = false;

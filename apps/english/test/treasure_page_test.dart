@@ -86,6 +86,36 @@ void main() {
     expect(find.text('再来一组'), findsOneWidget);
   });
 
+  testWidgets('EN-T-608：题库够多时一局 9 格，宝藏不再只有固定 3 格', (tester) async {
+    final src = jsonEncode({
+      'questions': [
+        for (var i = 1; i <= 12; i++)
+          {
+            'id': 't$i',
+            'itemType': 'listen_choose',
+            'stem': {'text': '听音选图$i', 'audio': 'apple'},
+            'options': [
+              {'text': '对'},
+              {'text': '错'},
+            ],
+            'answer': {'kind': 'choice', 'index': 0},
+            'explanation': {'text': '解释$i'},
+          },
+      ],
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        home: TreasurePage(
+          assetPath: 'assets/data/pep/unit1.json',
+          bankSource: src,
+          seed: 7,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('点一格挖宝：第 1 格（共 9 格）'), findsOneWidget);
+  });
+
   testWidgets('没有题库时显示暂无', (tester) async {
     await tester.pumpWidget(_page(jsonEncode({'questions': []})));
     await tester.pumpAndSettle();
