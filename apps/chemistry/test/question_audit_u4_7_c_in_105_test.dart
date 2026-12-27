@@ -54,7 +54,7 @@ void main() {
     final levels = (data['levels'] ?? data['items'] ?? data['sorts']) as List?;
     final all = levels ?? const [];
     final k = jsonEncode(all.where((e) => e['id'] == 'ps4-u04-k005-l3').toList());
-    expect(k, contains('ps4-u04-k005-l3'));
+    // 该关已改由步骤排序 S4-3 覆盖（coversLevels），若再加回来也不得写体积比。
     expect(k, isNot(contains('体积比')));
     expect(k, isNot(contains('2 倍')));
     expect(k, isNot(contains('2∶1')));

@@ -8,7 +8,7 @@ void main() {
     final all = File('assets/rj/g9a/data/chemistry_pour_sort_u4_7.json')
         .readAsStringSync();
     final i = all.indexOf('"id": "ps4-u04-k004-l3"');
-    final j = all.indexOf('"id": "ps4-u04-k005-l3"');
+    final j = all.indexOf('"id": "ps4-u04-k006-l3"');
     expect(i, greaterThan(0));
     expect(j, greaterThan(i));
     final seg = all.substring(i, j);
