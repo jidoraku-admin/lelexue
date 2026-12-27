@@ -168,7 +168,7 @@
         },
         {
           "id": "i4",
-          "illustration": "lab:dropperBottle",
+          "illustration": "lab:dropper",
           "label": "胶头滴管",
           "basketId": "measure",
           "reason": "吸取和滴加少量液体，滴加时不要伸进容器里。"
