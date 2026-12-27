@@ -56,7 +56,7 @@
     {
       "subject": "战斗机", "subjectIcon": "🛩️", "subjectV": 5, "goal": "static",
       "objects": [
-        {"label": "地面的山", "icon": "⛰️", "v": 0},
+        {"label": "地面的山", "icon": "🗻", "v": 0},
         {"label": "同速飞行的加油机", "icon": "✈️", "v": 5},
         {"label": "慢慢飘的云", "icon": "☁️", "v": 1}
       ]
