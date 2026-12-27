@@ -10,6 +10,7 @@ import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import '../core/catalog.dart';
+import '../data/knowledge_points.dart';
 import '../mastery/mastery_settlement.dart';
 
 /// 一次掌握：知识点与星级。
@@ -154,6 +155,8 @@ class PhysicsMasteryPublisher {
   int get pendingCount => _queue.length;
 
   void enqueue(MasteryGrant g) {
+    // 服务端必回 400 的 id 不入队，也不重试。
+    if (!isServerAcceptableKnowledgePointId(g.knowledgePointId)) return;
     if (_seen.add(g.key)) _queue.add((g, _now().toUtc()));
   }
 
@@ -224,6 +227,23 @@ List<MasteryGrant> grantsForBoss(int chapter) => [
     2,
   ),
 ];
+
+/// 把本地授予（`physics.<单元码>.<关卡/页面/boss>`）换成服务端接受的知识点 id（PH-IN-155）。
+///
+/// 服务端要求 `physics.g8.v1.uNN.kNNN`。取单元内 bossPoint 与关卡名相同的知识点；
+/// 没有对应时取该单元第一个知识点。表里查不到或格式不合格返回 null，调用方丢弃（重试无意义）。
+String? serverKnowledgePointId(KnowledgePointTable? table, String localId) {
+  if (isServerAcceptableKnowledgePointId(localId)) return localId;
+  if (table == null) return null;
+  final parts = localId.split('.');
+  if (parts.length < 3 || parts.first != 'physics') return null;
+  final unit = parts[1];
+  final key = parts.sublist(2).join('.');
+  final inUnit = table.points.where((p) => p.unit == unit).toList();
+  if (inUnit.isEmpty) return null;
+  final hit = inUnit.where((p) => p.bossPoint == key).firstOrNull ?? inUnit.first;
+  return isServerAcceptableKnowledgePointId(hit.id) ? hit.id : null;
+}
 
 /// 发送前自检：不合格的 id 服务端必回 400，重试无意义，丢弃不入队。
 bool physicsGrantSendable(MasteryGrant g) =>

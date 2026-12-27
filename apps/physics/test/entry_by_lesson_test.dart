@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/core/chapter_progress.dart';
 import 'package:lelexue_physics/core/lessons.dart';
+import 'package:lelexue_physics/core/slice_progress.dart';
 import 'package:lelexue_physics/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
@@ -83,13 +84,16 @@ void main() {
     final p = const ChapterProgress()
         .withLessonStep(1, 1, 'learn')
         .withLessonStep(1, 1, 'p1')
-        .withBoss(1);
+        .withSlice(SliceLevel.p1);
     await _pumpUnit(t, p, 'u104-part');
     expect(find.text('这个单元学了 1 / 4 课'), findsOneWidget);
   });
 
   testWidgets('全部学完：学了 4 / 4 课', (t) async {
-    var p = const ChapterProgress().withBoss(1);
+    var p = const ChapterProgress();
+    for (final s in SliceLevel.values) {
+      p = p.withSlice(s);
+    }
     for (var l = 1; l <= 4; l++) {
       p = p.withLessonStep(1, l, 'learn').withLessonStep(1, l, 'p1');
     }

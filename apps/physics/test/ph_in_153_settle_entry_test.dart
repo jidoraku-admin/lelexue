@@ -52,6 +52,7 @@ void main() {
     await tester.pump();
     expect(sent, isNotEmpty);
     expect(sent.first['subject'], 'physics');
+    expect(sent.first['knowledgePointId'], matches(RegExp(r'^physics\.g8\.v1\.u\d{2}\.k\d{3}$')));
     // PH-IN-155：本地模拟服务端校验，每条上报的知识点 id 都须被接受（否则服务端回 400）。
     for (final p in sent) {
       expect(
