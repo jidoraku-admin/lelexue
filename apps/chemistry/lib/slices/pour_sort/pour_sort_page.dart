@@ -172,7 +172,7 @@ class _PourSortPageState extends State<PourSortPage>
                 ),
                 // 讲解区高度固定：有没有讲解，瓶子和物品的位置都不动。
                 SizedBox(
-                  height: 108,
+                  height: lv.items.length > 6 ? 150 : 108,
                   child: SingleChildScrollView(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,

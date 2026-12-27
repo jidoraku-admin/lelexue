@@ -41,10 +41,21 @@ void main() {
         }
       }
     }
+    // 目录里没有的知识点（如实验探究 u02.k018）课表里没有入口，三选一也不会外露，不要求。
+    final cat = jsonDecode(
+      File('$_dir/chemistry_catalog.json').readAsStringSync(),
+    ) as Map;
+    final inCatalog = {
+      for (final k in cat['knowledgePoints'] as List)
+        '${cat['idPrefix']}${(k as Map)['id']}',
+    };
     final missing =
         need
             .where(
-              (k) => RegExp(r'\.u0[1-3]\.').hasMatch(k) && !covered.contains(k),
+              (k) =>
+                  RegExp(r'\.u0[1-3]\.').hasMatch(k) &&
+                  inCatalog.contains(k.split('|').first) &&
+                  !covered.contains(k),
             )
             .toList()
           ..sort();
