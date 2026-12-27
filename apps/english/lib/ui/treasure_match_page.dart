@@ -44,6 +44,9 @@ class TreasureMatchPage extends StatefulWidget {
 class _TreasureMatchPageState extends State<TreasureMatchPage> {
   TreasureMatchRound? _round;
   List<MatchWord> _pool = const [];
+
+  /// 图下加中文小标（家人图、数字图只靠图分不清，EN-T-654）。
+  bool caption = false;
   bool _loaded = false;
   String _note = '';
   final SpeechPlayer _speech = SpeechPlayer();
@@ -76,6 +79,12 @@ class _TreasureMatchPageState extends State<TreasureMatchPage> {
         for (final w in (unit['words'] as List? ?? const []))
           '${(w as Map)['en']}': '${w['zh']}',
       };
+      caption =
+          ((jsonDecode(src) as Map)['units']
+              as Map?)?[TreasureMatchPage.unitKeyFor(
+            widget.assetPath,
+          )]?['caption'] ==
+          true;
       pool = treasureWordsFromJson(
         jsonDecode(src) as Map<String, dynamic>,
         zh,
@@ -246,6 +255,23 @@ class _TreasureMatchPageState extends State<TreasureMatchPage> {
         ),
         child: covered
             ? const Center(child: Icon(Icons.close, size: 36))
+            : caption
+            ? Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  wordArtPicture(w.en, size: 54),
+                  const SizedBox(height: 2),
+                  Text(
+                    w.zh,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: LxTheme.fontFamily,
+                      fontSize: 14,
+                    ),
+                  ),
+                ],
+              )
             : wordArtPicture(w.en, size: 72),
       ),
     );
