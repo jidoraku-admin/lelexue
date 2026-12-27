@@ -10,6 +10,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'learned_knowledge.dart';
 import 'math_settlement.dart';
 import 'angle_judge.dart' show AngleTarget;
 import 'find_angle_judge.dart';
@@ -181,10 +182,9 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
       return mathSettlement(
         prefix: 'find-angle',
         tracker: _tracker,
-        learned: mathLearnedItems([
-          for (var i = 0; i < _count; i++)
-            (title: widget.items[i].prompt, hint: widget.items[i].hint),
-        ]),
+        learned: knowledgeItems([
+          for (var i = 0; i < _count; i++) widget.items[i].prompt,
+        ], findAngleKnowledge),
         onBack: widget.onBackToLearn,
       );
     }
