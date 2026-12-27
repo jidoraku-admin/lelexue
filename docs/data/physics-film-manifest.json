@@ -32,9 +32,9 @@
    "storyFilm": {
     "status": "已定稿",
     "workId": "physics.pep.g8a.ch03.story",
-    "version": 1,
-    "file": "ph/ph-ch3-story-01-10a0c5b8-v1.mp4",
-    "subtitleFile": "ph/ph-ch3-story-01-10a0c5b8-v1.vtt"
+    "version": 5,
+    "file": "ph/ph-ch3-story-01-f931ca28-v5.mp4",
+    "subtitleFile": "ph/ph-ch3-story-01-f931ca28-v5.vtt"
    }
   },
   {
@@ -43,9 +43,9 @@
    "storyFilm": {
     "status": "已定稿",
     "workId": "physics.pep.g8a.ch04.story",
-    "version": 2,
-    "file": "ph/ph-ch4-story-01-1338cdec-v2.mp4",
-    "subtitleFile": "ph/ph-ch4-story-01-1338cdec-v2.vtt"
+    "version": 6,
+    "file": "ph/ph-ch4-story-01-4fbff48c-v6.mp4",
+    "subtitleFile": "ph/ph-ch4-story-01-4fbff48c-v6.vtt"
    }
   },
   {
@@ -54,9 +54,9 @@
    "storyFilm": {
     "status": "已定稿",
     "workId": "physics.pep.g8a.ch05.story",
-    "version": 1,
-    "file": "ph/ph-ch5-story-01-a983a7e9-v1.mp4",
-    "subtitleFile": "ph/ph-ch5-story-01-a983a7e9-v1.vtt"
+    "version": 5,
+    "file": "ph/ph-ch5-story-01-b30483b0-v5.mp4",
+    "subtitleFile": "ph/ph-ch5-story-01-b30483b0-v5.vtt"
    }
   },
   {
@@ -65,9 +65,9 @@
    "storyFilm": {
     "status": "已定稿",
     "workId": "physics.pep.g8a.ch06.story",
-    "version": 1,
-    "file": "ph/ph-ch6-story-01-00b15e52-v1.mp4",
-    "subtitleFile": "ph/ph-ch6-story-01-00b15e52-v1.vtt"
+    "version": 5,
+    "file": "ph/ph-ch6-story-01-780fc0ce-v5.mp4",
+    "subtitleFile": "ph/ph-ch6-story-01-780fc0ce-v5.vtt"
    }
   }
  ],

@@ -7,6 +7,7 @@ import 'package:lelexue_chinese/domain/textbook_toc.dart';
 import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:lelexue_chinese/entry.dart';
+import 'package:lelexue_chinese/ui/unit_story_film_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -165,7 +166,9 @@ void main() {
 
     fake.finish();
     await tester.pump();
-    await tester.tap(find.text('去学第一课'));
+    // 按钮写本单元第一课的实际课号，与片尾、课程列表一致（不写「去学第一课」）。
+    expect(find.text('去学第一课'), findsNothing);
+    await tester.tap(find.text('去学第 1 课'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
   });
@@ -189,7 +192,7 @@ void main() {
     );
     expect(find.byKey(const ValueKey('lesson-title')), findsNothing);
     expect(tester.takeException(), isNull);
-    await tester.tap(find.text('去学第一课'));
+    await tester.tap(find.text('去学第 1 课'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
   }
@@ -217,5 +220,53 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('unit-story-film')));
     await tester.pumpAndSettle();
     await expectFallback(tester);
+  });
+
+  testWidgets('按钮文字按单元第一课课号传入：看完与退回卡片都写「去学第 14 课」', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(900, 1800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final film = StoryFilm.tryFromJson({..._film, 'id': 'cn-u5'})!;
+    var went = 0;
+    Future<void> open(_Fake fake) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) => TextButton(
+              key: const Key('open'),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => UnitStoryFilmPage(
+                    film: film,
+                    backendFactory: () => fake,
+                    goLessonLabel: '去学第 14 课',
+                    onGoLesson: () => went++,
+                  ),
+                ),
+              ),
+              child: const Text('开'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byKey(const Key('open')));
+      await tester.pumpAndSettle();
+    }
+
+    final fake = _Fake();
+    await open(fake);
+    await tester.tap(find.text('播放'));
+    await tester.pump();
+    fake.finish();
+    await tester.pump();
+    expect(find.text('去学第一课'), findsNothing);
+    await tester.tap(find.text('去学第 14 课'));
+    await tester.pumpAndSettle();
+    expect(went, 1);
+
+    await open(_Fake(failOpen: true));
+    expect(find.text('故事片暂时打不开，先去学第 14 课吧。'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ElevatedButton, '去学第 14 课'));
+    await tester.pumpAndSettle();
+    expect(went, 2);
   });
 }

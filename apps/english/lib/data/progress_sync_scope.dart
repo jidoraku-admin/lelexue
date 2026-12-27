@@ -69,8 +69,22 @@ class ProgressSyncScope extends StatefulWidget {
   /// 测试用：每轮同步结束后回调仍未同步的单元代码。
   final void Function(List<String> pending)? onFlushed;
 
+  /// 一局玩法结算时立即补传待同步进度（EN-T-682）；没有外层 scope 时什么都不做。
+  /// 不等待结果、不抛错，失败时保留待同步标记，下次启动或回到前台再传。
+  static void flushNow(BuildContext context) {
+    context.getInheritedWidgetOfExactType<_SyncHandle>()?.flush();
+  }
+
   @override
   State<ProgressSyncScope> createState() => _ProgressSyncScopeState();
+}
+
+class _SyncHandle extends InheritedWidget {
+  const _SyncHandle({required this.flush, required super.child});
+  final void Function() flush;
+
+  @override
+  bool updateShouldNotify(_SyncHandle old) => false;
 }
 
 class _ProgressSyncScopeState extends State<ProgressSyncScope>
@@ -114,5 +128,6 @@ class _ProgressSyncScopeState extends State<ProgressSyncScope>
   }
 
   @override
-  Widget build(BuildContext context) => widget.child;
+  Widget build(BuildContext context) =>
+      _SyncHandle(flush: () => _flush(), child: widget.child);
 }

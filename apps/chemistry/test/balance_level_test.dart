@@ -20,7 +20,7 @@ const _answers = <List<int>>[
   [2, 1, 2],
   [2, 2, 1],
   [3, 2, 1],
-  [4, 3, 2],
+  [4, 5, 2],
 ];
 
 Future<void> _pump(WidgetTester t) async {
@@ -104,7 +104,7 @@ void main() {
         await _bump(t, s, _answers[k][s] - 1);
       }
       expect(find.textContaining('✓'), findsOneWidget, reason: 'k=$k');
-      if (k == 2) {
+      if (k == 5) {
         await expectLater(
           find.byType(MaterialApp),
           matchesGoldenFile('goldens/balance_level_solved.png'),
