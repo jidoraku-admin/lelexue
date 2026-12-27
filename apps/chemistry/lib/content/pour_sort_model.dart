@@ -18,6 +18,24 @@ class PourBottle {
   final String name;
 }
 
+/// 「收集氧气」玩法动手之后的一道确认题：选项、正确的下标、提示和讲解。
+class CollectCheck {
+  const CollectCheck({
+    required this.id,
+    required this.question,
+    required this.options,
+    required this.answer,
+    required this.hint,
+    required this.why,
+  });
+  final String id;
+  final String question;
+  final List<String> options;
+  final int answer;
+  final String hint;
+  final String why;
+}
+
 /// 配平玩法里的一种物质：化学式和它含有的各种原子个数。
 class PourSpecies {
   const PourSpecies(this.formula, this.atoms);
@@ -70,10 +88,15 @@ class PourLevel {
     required this.bottles,
     required this.items,
     this.mode = '',
+    this.checks = const [],
   });
 
-  /// 空为倒水分类；balance 为点加减系数配平方程式（瓶子和物品的 bottle 都可以不写）。
+  /// 空为倒水分类；balance 为点加减系数配平方程式（瓶子和物品的 bottle 都可以不写）；
+  /// collect 为看气泡收集氧气（仍带 bottles、items，结算页的知识回顾用它们，页面不再倒物品）。
   final String mode;
+
+  /// 只有 mode=collect 才有：看气泡收集氧气之后的确认题。
+  final List<CollectCheck> checks;
   final String id;
   final String knowledgePointId;
   final int level;
@@ -121,6 +144,7 @@ List<PourLevel> parsePourLevels(String raw) {
     final id = _str(r, 'id');
     if (!ids.add(id)) throw FormatException('关卡 id 重复：$id');
     final isBalance = r['mode'] == 'balance';
+    final isCollect = r['mode'] == 'collect';
     final bl = isBalance && r['bottles'] == null ? const [] : r['bottles'];
     final il = r['items'];
     if (bl is! List || (!isBalance && bl.length < 2)) {
@@ -171,12 +195,45 @@ List<PourLevel> parsePourLevels(String raw) {
         explain: _str(r, 'explain'),
         bottles: bottles,
         items: items,
-        mode: isBalance ? 'balance' : '',
+        mode: isBalance
+            ? 'balance'
+            : isCollect
+            ? 'collect'
+            : '',
+        checks: isCollect ? _parseChecks(r['checks'], id) : const [],
       ),
     );
   }
   if (out.isEmpty) throw const FormatException('倒水分类数据为空');
   return out;
+}
+
+List<CollectCheck> _parseChecks(Object? v, String where) {
+  if (v is! List || v.isEmpty) throw FormatException('$where 缺少 checks');
+  final ids = <String>{};
+  return [
+    for (final c in v)
+      if (c is Map && c['options'] is List && c['answer'] is num)
+        () {
+          final opts = [for (final o in c['options'] as List) '$o'];
+          final ans = (c['answer'] as num).toInt();
+          if (opts.length < 2 || ans < 0 || ans >= opts.length) {
+            throw FormatException('$where 确认题选项或答案下标错误');
+          }
+          final id = _str(c, 'id');
+          if (!ids.add(id)) throw FormatException('$where 确认题 id 重复：$id');
+          return CollectCheck(
+            id: id,
+            question: _str(c, 'question'),
+            options: opts,
+            answer: ans,
+            hint: _str(c, 'hint'),
+            why: _str(c, 'why'),
+          );
+        }()
+      else
+        throw FormatException('$where 确认题格式错误'),
+  ];
 }
 
 PourEquation _parseEq(Object? v, String where) {
