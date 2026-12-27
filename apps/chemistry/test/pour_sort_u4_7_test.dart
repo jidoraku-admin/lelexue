@@ -45,6 +45,13 @@ void main() {
       ..._keys('chemistry_pour_sort_u4_7.json', 'levels'),
       ..._keys('chemistry_fragment_words.json', 'levels'),
       ..._keys('chemistry_triple_match.json', 'levels'),
+      // 目录里 coversLevels 声明的操作玩法覆盖（现象预测、查错、配对、搭建等）。
+      for (final l in (jsonDecode(
+            File('$_dir/chemistry_catalog.json').readAsStringSync(),
+          ) as Map)['lessons'] as List)
+        for (final e in (((l as Map)['coversLevels'] ?? {}) as Map).entries)
+          for (final lv in e.value as List)
+            'chemistry.g9.v1.${e.key}|$lv',
     };
     final need = <String>{
       ..._keys('chemistry_lesson_questions.json', 'questions'),

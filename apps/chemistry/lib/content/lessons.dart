@@ -31,6 +31,7 @@ class ChemistryLesson {
     this.points = const [],
     this.plays = const [],
     this.entries = const [],
+    this.coversLevels = const {},
   });
 
   /// 如 u03.l2。
@@ -46,6 +47,16 @@ class ChemistryLesson {
 
   /// 本课专用玩法入口（按 kind 派发）。
   final List<LessonEntryDef> entries;
+
+  /// 本课已有操作玩法（现象预测、查错、配对、拖拽搭建等）覆盖的知识点与星级，
+  /// 键形如 u04.k003。这些星级不再出三选一补题入口（目录数据 coversLevels）。
+  final Map<String, List<int>> coversLevels;
+
+  /// [knowledgePointId] 的 [level] 星是否由本课的操作玩法覆盖。
+  bool coversPlay(String knowledgePointId, int level) => coversLevels.entries
+      .any(
+        (e) => knowledgePointId.endsWith('.${e.key}') && e.value.contains(level),
+      );
 
   int get unit => int.parse(id.substring(1, 3));
 

@@ -30,6 +30,16 @@ void main() {
     ]);
   });
 
+  test('目录 coversLevels：操作玩法覆盖的知识点与星级', () {
+    final l1 = lessonsOfUnit(4).firstWhere((l) => l.id == 'u04.l1');
+    expect(l1.coversPlay('chemistry.g9.v1.u04.k003', 2), isTrue);
+    expect(l1.coversPlay('chemistry.g9.v1.u04.k003', 3), isTrue);
+    expect(l1.coversPlay('chemistry.g9.v1.u04.k003', 1), isFalse);
+    expect(l1.coversPlay('chemistry.g9.v1.u04.k001', 2), isFalse);
+    expect(lessonsOfUnit(1).first.coversPlay('chemistry.g9.v1.u01.k001', 1),
+        isFalse);
+  });
+
   test('逐课解锁：下一课在上一课 1★ 达标后开放', () {
     final l1 = lessonsOfUnit(1)[0];
     final l2 = lessonsOfUnit(1)[1];
