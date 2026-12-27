@@ -58,9 +58,12 @@ Start-Component 'identity' ([int]$env:IDENTITY_PORT) $java @(
   '--server.address=127.0.0.1')
 
 # 3. data-platform（源文件模式启动器）
+# 优先使用运行目录里与 jar 配套的启动入口（pin 在 D-29 版；jar 未升级时仓库里的新入口会编译失败）
+$dpSrc = Join-Path $app 'data-platform\DataPlatformServer.java'
+if (-not (Test-Path $dpSrc)) { $dpSrc = Join-Path $here 'DataPlatformServer.java' }
 $dpCp = "$(Join-Path $app 'data-platform\data-platform.jar');$(Join-Path $app 'data-platform\lib')\*"
 Start-Component 'data-platform' ([int]$env:DATA_PLATFORM_PORT) $java @(
-  '-cp', "`"$dpCp`"", "`"$(Join-Path $here 'DataPlatformServer.java')`"")
+  '-cp', "`"$dpCp`"", "`"$dpSrc`"")
 
 # 4. ai-gateway（配置了 Cloudflare 或私有 AI 库时启动）
 if (($env:CF_ACCOUNT_ID -and $env:CF_API_TOKEN) -or $env:AI_COMPAT_BASE_URL) {
