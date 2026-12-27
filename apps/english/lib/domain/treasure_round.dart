@@ -7,6 +7,8 @@
 /// 控制，换处时重置。找到数达到 [TreasureRound.treasuresNeeded] 时本轮成功。
 library;
 
+import 'dart:math';
+
 import 'judge_listen_choose.dart';
 import 'listen_choose_question.dart';
 import 'listening_player.dart';
@@ -19,7 +21,11 @@ class TreasureRound {
     int spots = 3,
     this.maxAttempts = 2,
     ListeningPlayer? player,
-  }) : questions = List.unmodifiable(bank.take(spots)),
+    int? seed,
+  }) : questions = List.unmodifiable(
+         // 给了 seed 就先打乱题库再取，每局出的宝藏不同（EN-T-608）；不给则保持题库原顺序。
+         (seed == null ? bank : ([...bank]..shuffle(Random(seed)))).take(spots),
+       ),
        player = player ?? ListeningPlayer() {
     _states = List.filled(questions.length, TreasureState.hidden);
   }
