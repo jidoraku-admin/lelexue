@@ -276,6 +276,9 @@ void main() {
     );
 
     // 进入第 2 单元：题目与剧情随单元变化
+    // CH-203：课卡下多了灯行，页面更长，先滚到单元选择再点。
+    await t.ensureVisible(find.byKey(const ValueKey('unit-2')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('unit-2')));
     await t.pumpAndSettle();
     expect(
