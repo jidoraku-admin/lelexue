@@ -17,7 +17,11 @@ const _knownGaps = <int>{
   // U+9FFF 是语文 word_chain_rule.dart 里的 CJK 区间上界，仅比较用，不显示（S-56-c）。
   0x9FFF,
   // S-81-c：收紧检查后新暴露的文本符号，其余已由 add_fallback_glyphs.py 补入字体。
-  // ⛏ U+26CF、⛰ U+26F0、❔ U+2754 已由化学、物理、数学移除，基线已删（PR #8227、#8245、#8230）。
+  // DejaVu 也没有的字符，需各科改用图标或字体已有字符（属各科范围）：
+  // ⛰ U+26F0 现只在注释里出现，已不需要豁免（S-81-e）。
+  // S-81-e：开始扫描 packages/shared/lib 后新暴露：lx_ui.dart 的 ▾ U+25BE（教材横幅胶囊）。
+  // #8266 补字形合并后字体含此字，届时本行会提示删除；补字形属共通，不在各科行。
+  0x25BE,
 };
 
 Set<int> _cmap(Uint8List d) {
@@ -68,7 +72,72 @@ const _emojiPresentation = <int>{
 };
 bool _emojiLike(int c) => c >= 0x1F000 || _emojiPresentation.contains(c);
 
+/// S-81-e：取出 Dart 源码里字符串字面量的内容（排除注释），并把 \uXXXX、\u{...}
+/// 转义还原成字符。返回字符串字面量里出现的所有字符。
+Set<int> dartLiteralRunes(String src) {
+  final out = <int>{};
+  var i = 0;
+  final n = src.length;
+  while (i < n) {
+    final c = src[i];
+    if (c == '/' && i + 1 < n && src[i + 1] == '/') {
+      while (i < n && src[i] != '\n') {
+        i++;
+      }
+    } else if (c == '/' && i + 1 < n && src[i + 1] == '*') {
+      var depth = 1;
+      i += 2;
+      while (i < n && depth > 0) {
+        if (src.startsWith('/*', i)) {
+          depth++;
+          i += 2;
+        } else if (src.startsWith('*/', i)) {
+          depth--;
+          i += 2;
+        } else {
+          i++;
+        }
+      }
+    } else if (c == "'" || c == '"') {
+      final raw = i > 0 && src[i - 1] == 'r';
+      final triple = src.startsWith(c * 3, i);
+      final q = triple ? c * 3 : c;
+      i += q.length;
+      final buf = StringBuffer();
+      while (i < n && !src.startsWith(q, i)) {
+        if (!triple && src[i] == '\n') break;
+        if (!raw && src[i] == '\\' && i + 1 < n) {
+          final m = RegExp(r'\\u(?:\{([0-9a-fA-F]+)\}|([0-9a-fA-F]{4}))')
+              .matchAsPrefix(src, i);
+          if (m != null) {
+            buf.writeCharCode(int.parse(m.group(1) ?? m.group(2)!, radix: 16));
+            i += m.end - m.start;
+          } else {
+            i += 2;
+          }
+          continue;
+        }
+        buf.write(src[i]);
+        i++;
+      }
+      i += q.length;
+      out.addAll(buf.toString().runes);
+    } else {
+      i++;
+    }
+  }
+  return out;
+}
+
 void main() {
+  test('S-81-e：字面量扫描排除注释、还原转义，未覆盖符号会被抓到', () {
+    const src = "// 注释里的 ◈\nconst a = 'x\u25BE';\nconst b = '\\u{1F600}\\u2B50';\n/* ◆ */ const c = r'\\u2B50◇';";
+    final r = dartLiteralRunes(src);
+    expect(r.contains(0x25C8), isFalse);
+    expect(r.contains(0x25C6), isFalse);
+    expect(r.containsAll([0x25BE, 0x1F600, 0x2B50, 0x25C7]), isTrue);
+  });
+
   test('五科数据与界面字符串用到的字符都在中文字体子集里（S-56-b/c，除已知缺口）', () {
     final inShared = Directory.current.path.endsWith('packages/shared');
     final root = inShared ? Directory('../../apps') : Directory('apps');
@@ -91,14 +160,16 @@ void main() {
     ];
     for (final e in files) {
       if (e is! File) continue;
-      final p = e.path;
+      final p = '/${e.path.replaceAll('\\', '/')}';
       final isData = p.contains('/assets/') &&
           (p.endsWith('.json') || p.endsWith('.csv') || p.endsWith('.txt'));
       // S-56-c：界面字符串（各科 lib 下的 .dart）也要在自带字体里。
       final isUi = p.contains('/lib/') && p.endsWith('.dart');
       if (!isData && !isUi) continue;
       final text = utf8.decode(e.readAsBytesSync(), allowMalformed: true);
-      for (final r in text.runes) {
+      // S-81-e：.dart 只看字符串字面量（排除注释）；数据文件仍看全部字符。
+      final runes = isUi ? dartLiteralRunes(text) : text.runes;
+      for (final r in runes) {
         if (r > 0x7F && !_emojiLike(r)) used.putIfAbsent(r, () => p);
       }
     }
