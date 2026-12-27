@@ -64,20 +64,29 @@
     }
    ],
    "demo": {
-    "template": "step_through",
+    "template": "tap_choices",
     "data": {
-     "steps": [
+     "prompt": "同学对你说 Nice to meet you.，你怎么回答？点一点。",
+     "choices": [
       {
-       "title": "先说",
-       "text": "Nice to meet you."
+       "label": "Nice to meet you too.",
+       "correct": true,
+       "note": "对：对方说 Nice to meet you.，你回 Nice to meet you too."
       },
       {
-       "title": "对方回",
-       "text": "Nice to meet you too."
+       "label": "Bye!",
+       "correct": false,
+       "note": "Bye! 是道别，刚见面不说，再想想。"
+      },
+      {
+       "label": "I'm Mike.",
+       "correct": false,
+       "note": "I'm Mike. 是介绍自己的名字，这里要回一句问候。"
       }
      ]
     }
-   }
+   },
+   "sourceTemplate": "stepper"
   },
   {
    "lessonId": "u1-c",
@@ -169,16 +178,24 @@
    },
    "reuseClipId": "en-u1-b-greeting-scene",
    "demo": {
-    "template": "step_through",
+    "template": "tap_choices",
     "data": {
-     "steps": [
+     "prompt": "Is this your sister? 照片里是你的姐姐，怎么回答？点一点。",
+     "choices": [
       {
-       "title": "问",
-       "text": "Is this your sister?"
+       "label": "Yes, it is.",
+       "correct": true,
+       "note": "对：问 Is this ...? 用 Yes, it is. 回答。"
       },
       {
-       "title": "答",
-       "text": "Yes, it is.  / No, it's my ___."
+       "label": "No, it's my brother.",
+       "correct": false,
+       "note": "照片里是姐姐，不是哥哥，再想想。"
+      },
+      {
+       "label": "Yes, I do.",
+       "correct": false,
+       "note": "Yes, I do. 是回答 Do you...? 的，这里问的是 Is this...?"
       }
      ]
     }
@@ -240,24 +257,29 @@
     }
    ],
    "demo": {
-    "template": "step_through",
+    "template": "tap_choices",
     "data": {
-     "steps": [
+     "prompt": "Do you have a pet? 你有宠物吗？点出可以用的回答。",
+     "choices": [
       {
-       "title": "问",
-       "text": "Do you have a pet?"
+       "label": "Yes, I do.",
+       "correct": true,
+       "note": "对：有宠物就答 Yes, I do."
       },
       {
-       "title": "有",
-       "text": "Yes, I do. I have a cat."
+       "label": "No, I don't.",
+       "correct": true,
+       "note": "对：没有宠物就答 No, I don't."
       },
       {
-       "title": "没有",
-       "text": "No, I don't."
+       "label": "It's a dog.",
+       "correct": false,
+       "note": "那是回答 What's this? 的，这里问的是 Do you have...?"
       }
      ]
     }
-   }
+   },
+   "sourceTemplate": "stepper"
   },
   {
    "lessonId": "u3-b",
@@ -570,24 +592,24 @@
     "demo": "点物体计数，数完回答；再演示店员报价、顾客付钱。"
    },
    "demo": {
-    "template": "step_through",
+    "template": "tap_choices",
     "data": {
-     "steps": [
+     "prompt": "How many apples? 🍎🍎 数一数，点出答案。",
+     "choices": [
       {
-       "title": "问",
-       "text": "How many apples?"
+       "label": "Two.",
+       "correct": true,
+       "note": "对：有两个苹果，回答 Two."
       },
       {
-       "title": "数",
-       "text": "点物体计数，数一个读一个"
+       "label": "One.",
+       "correct": false,
+       "note": "再数一数：有两个苹果。"
       },
       {
-       "title": "答",
-       "text": "Two."
-      },
-      {
-       "title": "买",
-       "text": "That's ten yuan, please. — Here you are."
+       "label": "Ten.",
+       "correct": false,
+       "note": "再数一数：没有那么多，只有两个。"
       }
      ]
     }
@@ -608,20 +630,24 @@
     "demo": "点钟面读出整点，再切蛋糕说祝福。"
    },
    "demo": {
-    "template": "step_through",
+    "template": "tap_choices",
     "data": {
-     "steps": [
+     "prompt": "钟面指着 7 点。点出报时的一句。",
+     "choices": [
       {
-       "title": "几点",
-       "text": "It's seven o'clock."
+       "label": "It's seven o'clock.",
+       "correct": true,
+       "note": "对：整点后面加 o'clock，It's seven o'clock."
       },
       {
-       "title": "切",
-       "text": "cut the cake"
+       "label": "It's seven yuan.",
+       "correct": false,
+       "note": "yuan 是钱，说钟点要用 o'clock。"
       },
       {
-       "title": "祝",
-       "text": "Happy birthday!"
+       "label": "Happy birthday!",
+       "correct": false,
+       "note": "这是生日祝福，不是报时。"
       }
      ]
     }
