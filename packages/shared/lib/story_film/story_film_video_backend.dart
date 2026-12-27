@@ -2,10 +2,12 @@ import 'package:flutter/widgets.dart';
 import 'package:video_player/video_player.dart';
 
 import 'story_film.dart';
+import 'story_film_view.dart';
 
 /// 基于 video_player 的播放后端：网页与手机均走网络地址直接播放，支持 seekTo 拖动。
 /// 画面用 VideoPlayer(controller!) 放在 StoryFilmPlayer 上方。
-class VideoPlayerStoryFilmBackend implements StoryFilmBackend {
+class VideoPlayerStoryFilmBackend
+    implements StoryFilmBackend, StoryFilmViewProvider {
   VideoPlayerController? _c;
 
   /// 监听列表由后端自己保存：页面常在 open 之前就注册（S-78-b），
@@ -16,6 +18,7 @@ class VideoPlayerStoryFilmBackend implements StoryFilmBackend {
   VideoPlayerController? get controller => _c;
 
   /// 画面视图：未打开前给空盒子；打开后按片子比例显示。放在 StoryFilmPlayer 上方即可。
+  @override
   Widget buildView() {
     final c = _c;
     if (c == null || !c.value.isInitialized) return const SizedBox.shrink();
