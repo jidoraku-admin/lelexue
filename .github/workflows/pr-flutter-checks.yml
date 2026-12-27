@@ -76,6 +76,19 @@ jobs:
           done
           exit $FAIL
 
+      # S-76-f：任何 apps/ 或 packages/ 的改动都跑「禁止依赖 Google 地址」扫描测试（扫描全仓库 lib），
+      # 否则只改学科 app 时不会触发 packages/shared 的测试。
+      - name: Google 依赖扫描
+        id: gscan
+        run: |
+          set -uo pipefail
+          CH=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "$SHA")
+          if echo "$CH" | grep -qE '^(apps|packages)/'; then
+            ( cd packages/shared && flutter pub get && flutter test test/font/no_google_dependency_test.dart )
+          else
+            echo "无 apps/packages 改动，跳过"
+          fi
+
       - name: 把结果附到 PR
         if: always()
         run: |

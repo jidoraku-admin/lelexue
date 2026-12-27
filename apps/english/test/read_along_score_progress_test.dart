@@ -32,7 +32,17 @@ void main() {
       );
       await t.pump(const Duration(milliseconds: 100));
       final self = find.byKey(const Key('ras-self'));
-      if (self.evaluate().isNotEmpty) await t.tap(self);
+      if (self.evaluate().isNotEmpty) {
+        await t.tap(self);
+      } else {
+        // 选句子：随手点第一个，错两次也会往下走。
+        final opt = find.byWidgetPredicate(
+          (w) =>
+              w.key is ValueKey &&
+              '${(w.key as ValueKey).value}'.startsWith('ras-opt-'),
+        );
+        if (opt.evaluate().isNotEmpty) await t.tap(opt.first);
+      }
     }
     expect(done, findsOneWidget);
     await t.runAsync(
