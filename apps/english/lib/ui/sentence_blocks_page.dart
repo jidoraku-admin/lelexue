@@ -79,7 +79,7 @@ class _SentenceBlocksPageState extends State<SentenceBlocksPage> {
     if (ok && clean) _firstTry++;
     setState(() {
       _message = ok
-          ? '拼对了！听听整句。'
+          ? '拼对了！${r.builtSentence}  听听整句。'
           : r.justSimplified
           ? '换个简单点的：第一块已经帮你摆好。'
           : '顺序不对，句子读不通。再试一次，对的块已经留着。';
@@ -151,6 +151,19 @@ class _SentenceBlocksPageState extends State<SentenceBlocksPage> {
                 textAlign: TextAlign.center,
                 style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 18),
               ),
+              if (item.zh.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    item.zh,
+                    key: const ValueKey('sentence-blocks-zh'),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: LxTheme.fontFamily,
+                      fontSize: 18,
+                    ),
+                  ),
+                ),
               TextButton.icon(
                 key: const ValueKey('sentence-blocks-listen'),
                 onPressed: () => _speech.speak(item.audioId),
