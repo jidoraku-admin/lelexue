@@ -1,82 +1,144 @@
-/// 机关门（WBS 8.3，英语-26）：句型 2★ 玩法的回合逻辑。
+/// 机关门（WBS 8.3，英语-26；EN-T-616 重做）：句型 2★ 玩法的回合逻辑。
 ///
-/// 依据 docs/product/english-mechanic-classification.md：句型填空或排序，
-/// 由句型数据（句型转换题）驱动。每个守卫一道 2★ 句型转换题，
-/// 每道题最多答 [GateRound.maxAttempts] 次，答对即放行；
-/// 用完次数则守卫拦下，不扣分，继续下一位。
-/// 通过的守卫数达到 [GateRound.passNeeded] 时门打开。
+/// 每扇门有两条线索：门上的图（词）和门牌上的句型（带空格）。
+/// 玩家从三把钥匙（整句）里选一把：词和句型都对才打得开；
+/// 选错锁会抖一下、这把钥匙作废，每扇门最多试 [GateRound.maxAttempts] 次，
+/// 用完次数这扇门拦下，不扣分，继续下一扇。
+/// 通过的门数达到 [GateRound.passNeeded] 时机关门打开。
 library;
 
-import 'judge_choose.dart';
+import 'dart:math';
+
 import 'judge_listen_choose.dart' show JudgeVerdict;
-import 'judge_transform.dart';
-import 'transform_question.dart';
 
 enum GateGuardState { waiting, passed, blocked }
 
+/// 一扇门：[word] 是门上画的词，[pattern] 是门牌句型，
+/// [keys] 的第 0 个是正确钥匙（页面洗牌后展示）。
+class GateDoor {
+  const GateDoor({
+    required this.id,
+    required this.word,
+    required this.pattern,
+    required this.keys,
+    this.explain = '',
+  });
+
+  final String id;
+  final String word;
+  final String pattern;
+  final List<String> keys;
+  final String explain;
+
+  String get answer => keys.first;
+}
+
+/// 解析 gate_doors.json 某个单元的门；结构不合格的门直接跳过。
+List<GateDoor> gateDoorsFromJson(Map<String, dynamic> json, String unitKey) {
+  final doors = <GateDoor>[];
+  final unit = (json['units'] as Map?)?[unitKey] as Map?;
+  for (final raw in (unit?['doors'] as List? ?? const [])) {
+    if (raw is! Map) continue;
+    final keys = raw['keys'];
+    if (raw['id'] is! String ||
+        raw['word'] is! String ||
+        raw['pattern'] is! String ||
+        keys is! List ||
+        keys.length < 2 ||
+        keys.any((k) => k is! String)) {
+      continue;
+    }
+    doors.add(
+      GateDoor(
+        id: raw['id'] as String,
+        word: raw['word'] as String,
+        pattern: raw['pattern'] as String,
+        keys: List<String>.from(keys),
+        explain: raw['explain'] as String? ?? '',
+      ),
+    );
+  }
+  return doors;
+}
+
 class GateRound {
   GateRound(
-    List<TransformQuestion> bank, {
+    List<GateDoor> bank, {
     int guards = 3,
     this.maxAttempts = 2,
-  }) : questions = List.unmodifiable(
-         bank.where((q) => q.level == 2).take(guards),
-       ) {
-    _states = List.filled(questions.length, GateGuardState.waiting);
+    int seed = 0,
+  }) : doors = List.unmodifiable(bank.take(guards)) {
+    _states = List.filled(doors.length, GateGuardState.waiting);
+    final rnd = Random(seed);
+    _order = [
+      for (final d in doors) ([...d.keys]..shuffle(rnd)),
+    ];
   }
 
-  final List<TransformQuestion> questions;
+  final List<GateDoor> doors;
   final int maxAttempts;
   late final List<GateGuardState> _states;
+  late final List<List<String>> _order;
   int _current = 0;
   int _attempts = 0;
+  final Set<String> _spent = {};
 
   List<GateGuardState> get states => List.unmodifiable(_states);
   int get currentIndex => _current;
-  bool get finished => _current >= questions.length;
-  TransformQuestion? get currentQuestion =>
-      finished ? null : questions[_current];
+  int get total => doors.length;
+  bool get finished => _current >= doors.length;
+  GateDoor? get currentDoor => finished ? null : doors[_current];
+
+  /// 当前门的钥匙（已洗牌）。
+  List<String> get keys => finished ? const [] : _order[_current];
+
+  /// 这扇门已经试错、不能再选的钥匙。
+  Set<String> get spentKeys => Set.unmodifiable(_spent);
+
   int get passedCount =>
       _states.where((s) => s == GateGuardState.passed).length;
 
-  /// 需通过的守卫数：总数的 2/3 向上取整，至少 1。
-  int get passNeeded => questions.isEmpty
-      ? 0
-      : ((questions.length * 2 + 2) ~/ 3).clamp(1, questions.length);
+  /// 一次就开门的数量（错过再对的不算），结算星级按它算。
+  int get firstTryCount => _firstTry;
+  int _firstTry = 0;
 
-  /// 门是否已打开（回合结束且通过数达标）。
+  /// 需通过的门数：总数的 2/3 向上取整，至少 1。
+  int get passNeeded =>
+      doors.isEmpty ? 0 : ((doors.length * 2 + 2) ~/ 3).clamp(1, doors.length);
+
+  /// 机关门是否已打开（全部门走完且通过数达标）。
   bool get gateOpen =>
-      finished && questions.isNotEmpty && passedCount >= passNeeded;
+      finished && doors.isNotEmpty && passedCount >= passNeeded;
 
-  /// 提交当前守卫的答案：文本型传 [text]，排序型传 [chosen]。
-  /// 未作答（invalid）不消耗次数；返回判定结果。
-  JudgeVerdict submit({String? text, List<String> chosen = const []}) {
-    final q = currentQuestion;
-    if (q == null) return JudgeVerdict.invalid;
-    final ChooseJudgement j = q.isSequence
-        ? judgeTransformSequence(
-            order: q.order!,
-            chosen: chosen,
-            level: q.level,
-          )
-        : judgeTransformText(
-            accepted: q.accepted!,
-            input: text,
-            level: q.level,
-          );
-    if (j.verdict == JudgeVerdict.invalid) return j.verdict;
-    if (j.verdict == JudgeVerdict.correct) {
-      _states[_current] = GateGuardState.passed;
-      _advance();
-    } else if (++_attempts >= maxAttempts) {
-      _states[_current] = GateGuardState.blocked;
-      _advance();
+  /// 选当前门的一把钥匙；选过的错钥匙再点不消耗次数（invalid）。
+  /// 这扇门走完（开门或被拦下）后不会自动前进，由 [next] 前进。
+  JudgeVerdict pick(String key) {
+    final d = currentDoor;
+    if (d == null || _doorDone || _spent.contains(key)) {
+      return JudgeVerdict.invalid;
     }
-    return j.verdict;
+    if (key == d.answer) {
+      _states[_current] = GateGuardState.passed;
+      if (_attempts == 0) _firstTry++;
+      return JudgeVerdict.correct;
+    }
+    _spent.add(key);
+    if (++_attempts >= maxAttempts) {
+      _states[_current] = GateGuardState.blocked;
+    }
+    return JudgeVerdict.wrong;
   }
 
-  void _advance() {
+  /// 当前这扇门已经有结果（开了或被拦下）。
+  bool get _doorDone =>
+      !finished && _states[_current] != GateGuardState.waiting;
+  bool get doorDone => _doorDone;
+
+  /// 走向下一扇门。
+  void next() {
+    if (!_doorDone) return;
     _current++;
     _attempts = 0;
+    _spent.clear();
   }
 }

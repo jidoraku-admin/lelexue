@@ -9,7 +9,6 @@ import 'package:lelexue_english/ui/guess_game_page.dart';
 import 'package:lelexue_english/ui/match_game_page.dart';
 import 'package:lelexue_english/ui/word_uno_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart';
 
 Future<void> settle(WidgetTester tester, {int rounds = 20}) async {
   for (var i = 0; i < rounds; i++) {
@@ -50,13 +49,17 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(home: GuessGamePage(assetPath: path)),
       );
-      await settleUntil(tester, find.textContaining('已问 0/20'));
+      await settleUntil(tester, find.textContaining('已问 0/4'));
       expect(
-        find.textContaining('已问 0/20'),
+        find.textContaining('已问 0/4'),
         findsOneWidget,
         reason: '$unit 20问',
       );
-      expect(find.byType(LxButton), findsWidgets, reason: '$unit 20问应有问题');
+      expect(
+        find.byKey(const Key('guess-q-0')),
+        findsOneWidget,
+        reason: '$unit 20问应有问题',
+      );
 
       await tester.pumpWidget(const SizedBox());
       await settle(tester, rounds: 2);

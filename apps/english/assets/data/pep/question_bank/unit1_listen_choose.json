@@ -404,6 +404,166 @@
    "status": "draft",
    "validation": "passed",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.lc011",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "ear",
+    "text": "听一听，这是什么？"
+   },
+   "options": [
+    {
+     "text": "耳朵"
+    },
+    {
+     "text": "眼睛"
+    },
+    {
+     "text": "嘴"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "ear 是耳朵。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u01.lc012",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "hand",
+    "text": "听一听，这是什么？"
+   },
+   "options": [
+    {
+     "text": "手"
+    },
+    {
+     "text": "手臂"
+    },
+    {
+     "text": "耳朵"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "hand 是手。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u01.lc013",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "eye",
+    "text": "听一听，这是什么？"
+   },
+   "options": [
+    {
+     "text": "嘴"
+    },
+    {
+     "text": "眼睛"
+    },
+    {
+     "text": "手"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "eye 是眼睛。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u01.lc014",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "friend",
+    "text": "听一听，这是什么？"
+   },
+   "options": [
+    {
+     "text": "朋友"
+    },
+    {
+     "text": "名字"
+    },
+    {
+     "text": "耳朵"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "friend 是朋友。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1
   }
  ]
 }

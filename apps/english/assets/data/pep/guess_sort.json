@@ -2,25 +2,21 @@
  "edition": "pep",
  "authored_by": "ai",
  "validation": "passed",
- "note": "分拣篮（R8）数据：每组把物件拖进对应的篮子。新课只改此文件（决定 0082）。字段：sets[].{id,title,groups[2-3].{id,label},items[4-10].{id,word,group,hint,zh}}；hint 为答对后的读音/规则提示。；EN-T-329 已删 U1–U3（a/an 篮、only child/ant/owl/egg/onion）与 U5（暖冷色篮），教材没有，到相应课按教材重建；EN-T-392① 已按教材词表补 U1（脸上/手和手臂/朋友小事）、U2（女/男性家人）；EN-T-394 补 U3（宠物/野生动物）、U5（颜色/动物）供听词收盒用",
+ "note": "分拣篮（R8）数据：每组把物件拖进对应的篮子。新课只改此文件（决定 0082）。字段：sets[].{id,title,groups[2-3].{id,label},items[4-10].{id,word,group,hint,zh}}；hint 为答对后的读音/规则提示。；EN-T-329 已删 U1–U3（a/an 篮、only child/ant/owl/egg/onion）与 U5（暖冷色篮），教材没有，到相应课按教材重建；EN-T-392① 已按教材词表补 U1（脸上/手和手臂/朋友小事）、U2（女/男性家人）；EN-T-394 补 U3（宠物/野生动物）、U5（颜色/动物）供听词收盒用；EN-T-606：每单元补到 3 组（2 篮→2 篮→3 篮递增），U6 去掉课本外的单数/双数篮改用本册数字词；EN-T-630：篮数统一 2→2→3，U1 去掉脸/手/事歧义（smile 移出，help/share 只进做的事），U3 删 fox，U6 篮名改「生日派对上的」",
  "units": {
   "unit1": {
    "sets": [
     {
      "id": "u1-s1",
-     "title": "脸上的、手上的和好朋友小事",
+     "title": "脸上的和手上的",
      "groups": [
       {
        "id": "face",
        "label": "头和脸上"
       },
       {
-       "id": "body",
+       "id": "hand",
        "label": "手和手臂"
-      },
-      {
-       "id": "act",
-       "label": "朋友小事"
       }
      ],
      "items": [
@@ -34,16 +30,9 @@
       {
        "id": "hand",
        "word": "hand",
-       "group": "body",
+       "group": "hand",
        "hint": "hand 是手，长在手臂的末端。",
        "zh": "手"
-      },
-      {
-       "id": "smile",
-       "word": "smile",
-       "group": "act",
-       "hint": "smile 微笑是做好朋友的一件小事。",
-       "zh": "微笑"
       },
       {
        "id": "eye",
@@ -55,16 +44,115 @@
       {
        "id": "arm",
        "word": "arm",
-       "group": "body",
+       "group": "hand",
        "hint": "arm 是手臂，连着手和肩膀。",
        "zh": "手臂"
       },
       {
+       "id": "mouth",
+       "word": "mouth",
+       "group": "face",
+       "hint": "mouth 嘴长在脸上。",
+       "zh": "嘴"
+      }
+     ]
+    },
+    {
+     "id": "u1-s2",
+     "title": "做的事和身体部位",
+     "groups": [
+      {
+       "id": "act",
+       "label": "做的事"
+      },
+      {
+       "id": "body",
+       "label": "身体部位"
+      }
+     ],
+     "items": [
+      {
        "id": "listen",
        "word": "listen",
        "group": "act",
-       "hint": "listen 听是做好朋友的一件小事。",
+       "hint": "listen 听是一件事，要用耳朵做。",
        "zh": "听"
+      },
+      {
+       "id": "ear",
+       "word": "ear",
+       "group": "body",
+       "hint": "ear 耳朵是身体部位。",
+       "zh": "耳朵"
+      },
+      {
+       "id": "eye",
+       "word": "eye",
+       "group": "body",
+       "hint": "eye 眼睛是身体部位。",
+       "zh": "眼睛"
+      },
+      {
+       "id": "say",
+       "word": "say",
+       "group": "act",
+       "hint": "say 说是一件事，要用嘴做。",
+       "zh": "说"
+      },
+      {
+       "id": "hand",
+       "word": "hand",
+       "group": "body",
+       "hint": "hand 手是身体部位。",
+       "zh": "手"
+      },
+      {
+       "id": "share",
+       "word": "share",
+       "group": "act",
+       "hint": "share 分享是一件事。",
+       "zh": "分享"
+      },
+      {
+       "id": "mouth",
+       "word": "mouth",
+       "group": "body",
+       "hint": "mouth 嘴是身体部位。",
+       "zh": "嘴"
+      },
+      {
+       "id": "help",
+       "word": "help",
+       "group": "act",
+       "hint": "help 帮助是一件事，要用手去做。",
+       "zh": "帮助"
+      }
+     ]
+    },
+    {
+     "id": "u1-s3",
+     "title": "脸上、手上和做的事",
+     "groups": [
+      {
+       "id": "face",
+       "label": "头和脸上"
+      },
+      {
+       "id": "hand",
+       "label": "手和手臂"
+      },
+      {
+       "id": "act",
+       "label": "做的事"
+      }
+     ],
+     "items": [
+      {
+       "id": "ear",
+       "word": "ear",
+       "group": "face",
+       "hint": "ear 耳朵长在头的两侧。",
+       "zh": "耳朵"
       },
       {
        "id": "mouth",
@@ -74,17 +162,52 @@
        "zh": "嘴"
       },
       {
+       "id": "eye",
+       "word": "eye",
+       "group": "face",
+       "hint": "eye 眼睛长在脸上。",
+       "zh": "眼睛"
+      },
+      {
+       "id": "hand",
+       "word": "hand",
+       "group": "hand",
+       "hint": "hand 是手，长在手臂的末端。",
+       "zh": "手"
+      },
+      {
+       "id": "arm",
+       "word": "arm",
+       "group": "hand",
+       "hint": "arm 是手臂，连着手和肩膀。",
+       "zh": "手臂"
+      },
+      {
+       "id": "listen",
+       "word": "listen",
+       "group": "act",
+       "hint": "listen 听是一件事，要用耳朵做。",
+       "zh": "听"
+      },
+      {
+       "id": "say",
+       "word": "say",
+       "group": "act",
+       "hint": "say 说是一件事，要用嘴做。",
+       "zh": "说"
+      },
+      {
        "id": "help",
        "word": "help",
        "group": "act",
-       "hint": "help 帮助是做好朋友的一件小事。",
+       "hint": "help 帮助是一件事。",
        "zh": "帮助"
       },
       {
        "id": "share",
        "word": "share",
        "group": "act",
-       "hint": "share 分享是做好朋友的一件小事。",
+       "hint": "share 分享是一件事。",
        "zh": "分享"
       }
      ]
@@ -164,6 +287,161 @@
        "zh": "爸爸"
       }
      ]
+    },
+    {
+     "id": "u2-s2",
+     "title": "长辈和同辈小辈",
+     "groups": [
+      {
+       "id": "old",
+       "label": "长辈"
+      },
+      {
+       "id": "young",
+       "label": "同辈和小辈"
+      }
+     ],
+     "items": [
+      {
+       "id": "grandma",
+       "word": "grandma",
+       "group": "old",
+       "hint": "grandma 奶奶是长辈。",
+       "zh": "奶奶；姥姥"
+      },
+      {
+       "id": "sister",
+       "word": "sister",
+       "group": "young",
+       "hint": "sister 姐姐或妹妹和你是同辈。",
+       "zh": "姐姐；妹妹"
+      },
+      {
+       "id": "grandpa",
+       "word": "grandpa",
+       "group": "old",
+       "hint": "grandpa 爷爷是长辈。",
+       "zh": "爷爷；外公"
+      },
+      {
+       "id": "brother",
+       "word": "brother",
+       "group": "young",
+       "hint": "brother 哥哥或弟弟和你是同辈。",
+       "zh": "哥哥；弟弟"
+      },
+      {
+       "id": "uncle",
+       "word": "uncle",
+       "group": "old",
+       "hint": "uncle 叔叔是长辈。",
+       "zh": "叔叔；舅舅；姨父"
+      },
+      {
+       "id": "baby",
+       "word": "baby",
+       "group": "young",
+       "hint": "baby 宝宝是小辈。",
+       "zh": "婴儿；宝宝"
+      },
+      {
+       "id": "aunt",
+       "word": "aunt",
+       "group": "old",
+       "hint": "aunt 阿姨是长辈。",
+       "zh": "阿姨；姑姑；舅妈"
+      },
+      {
+       "id": "cousin",
+       "word": "cousin",
+       "group": "young",
+       "hint": "cousin 堂（表）兄弟姐妹和你是同辈。",
+       "zh": "堂（表）兄弟姐妹"
+      }
+     ]
+    },
+    {
+     "id": "u2-s3",
+     "title": "爸爸妈妈、祖辈和兄弟姐妹",
+     "groups": [
+      {
+       "id": "parent",
+       "label": "爸爸妈妈"
+      },
+      {
+       "id": "grand",
+       "label": "爷爷奶奶辈"
+      },
+      {
+       "id": "sib",
+       "label": "兄弟姐妹和宝宝"
+      }
+     ],
+     "items": [
+      {
+       "id": "mum",
+       "word": "mum",
+       "group": "parent",
+       "hint": "mum 妈妈是爸爸妈妈这一辈。",
+       "zh": "妈妈"
+      },
+      {
+       "id": "dad",
+       "word": "dad",
+       "group": "parent",
+       "hint": "dad 爸爸是爸爸妈妈这一辈。",
+       "zh": "爸爸"
+      },
+      {
+       "id": "father",
+       "word": "father",
+       "group": "parent",
+       "hint": "father 父亲是爸爸妈妈这一辈。",
+       "zh": "父亲"
+      },
+      {
+       "id": "grandma",
+       "word": "grandma",
+       "group": "grand",
+       "hint": "grandma 奶奶是爷爷奶奶辈。",
+       "zh": "奶奶；姥姥"
+      },
+      {
+       "id": "grandpa",
+       "word": "grandpa",
+       "group": "grand",
+       "hint": "grandpa 爷爷是爷爷奶奶辈。",
+       "zh": "爷爷；外公"
+      },
+      {
+       "id": "grandmother",
+       "word": "grandmother",
+       "group": "grand",
+       "hint": "grandmother 祖母是爷爷奶奶辈。",
+       "zh": "祖母；外祖母"
+      },
+      {
+       "id": "sister",
+       "word": "sister",
+       "group": "sib",
+       "hint": "sister 姐姐或妹妹。",
+       "zh": "姐姐；妹妹"
+      },
+      {
+       "id": "brother",
+       "word": "brother",
+       "group": "sib",
+       "hint": "brother 哥哥或弟弟。",
+       "zh": "哥哥；弟弟"
+      },
+      {
+       "id": "baby",
+       "word": "baby",
+       "group": "sib",
+       "hint": "baby 宝宝是家里最小的。",
+       "zh": "婴儿；宝宝"
+      }
+     ]
     }
    ]
   },
@@ -224,6 +502,147 @@
        "group": "wild",
        "hint": "elephant 大象是野生动物。",
        "zh": "大象"
+      }
+     ]
+    },
+    {
+     "id": "u3-s2",
+     "title": "家里养的和动物园里的",
+     "groups": [
+      {
+       "id": "home",
+       "label": "家里养的"
+      },
+      {
+       "id": "zoo",
+       "label": "动物园里的"
+      }
+     ],
+     "items": [
+      {
+       "id": "dog",
+       "word": "dog",
+       "group": "home",
+       "hint": "dog 狗常在家里养。",
+       "zh": "狗"
+      },
+      {
+       "id": "panda",
+       "word": "panda",
+       "group": "zoo",
+       "hint": "panda 熊猫在动物园里能看到。",
+       "zh": "熊猫"
+      },
+      {
+       "id": "cat",
+       "word": "cat",
+       "group": "home",
+       "hint": "cat 猫常在家里养。",
+       "zh": "猫"
+      },
+      {
+       "id": "monkey",
+       "word": "monkey",
+       "group": "zoo",
+       "hint": "monkey 猴子在动物园里能看到。",
+       "zh": "猴子"
+      },
+      {
+       "id": "rabbit",
+       "word": "rabbit",
+       "group": "home",
+       "hint": "rabbit 兔子常在家里养。",
+       "zh": "兔子"
+      },
+      {
+       "id": "giraffe",
+       "word": "giraffe",
+       "group": "zoo",
+       "hint": "giraffe 长颈鹿在动物园里能看到。",
+       "zh": "长颈鹿"
+      },
+      {
+       "id": "bird",
+       "word": "bird",
+       "group": "home",
+       "hint": "bird 鸟也能在家里养。",
+       "zh": "鸟"
+      },
+      {
+       "id": "elephant",
+       "word": "elephant",
+       "group": "zoo",
+       "hint": "elephant 大象在动物园里能看到。",
+       "zh": "大象"
+      }
+     ]
+    },
+    {
+     "id": "u3-s3",
+     "title": "高大的、可爱的和凶猛的",
+     "groups": [
+      {
+       "id": "tall",
+       "label": "高大的"
+      },
+      {
+       "id": "cute",
+       "label": "可爱的"
+      },
+      {
+       "id": "fierce",
+       "label": "凶猛的"
+      }
+     ],
+     "items": [
+      {
+       "id": "giraffe",
+       "word": "giraffe",
+       "group": "tall",
+       "hint": "giraffe 长颈鹿又高又大。",
+       "zh": "长颈鹿"
+      },
+      {
+       "id": "elephant",
+       "word": "elephant",
+       "group": "tall",
+       "hint": "elephant 大象又高又大。",
+       "zh": "大象"
+      },
+      {
+       "id": "panda",
+       "word": "panda",
+       "group": "cute",
+       "hint": "panda 熊猫很可爱。",
+       "zh": "熊猫"
+      },
+      {
+       "id": "rabbit",
+       "word": "rabbit",
+       "group": "cute",
+       "hint": "rabbit 兔子很可爱。",
+       "zh": "兔子"
+      },
+      {
+       "id": "cat",
+       "word": "cat",
+       "group": "cute",
+       "hint": "cat 猫很可爱。",
+       "zh": "猫"
+      },
+      {
+       "id": "tiger",
+       "word": "tiger",
+       "group": "fierce",
+       "hint": "tiger 老虎很凶猛。",
+       "zh": "老虎"
+      },
+      {
+       "id": "lion",
+       "word": "lion",
+       "group": "fierce",
+       "hint": "lion 狮子很凶猛。",
+       "zh": "狮子"
       }
      ]
     }
@@ -288,6 +707,161 @@
        "zh": "太阳"
       }
      ]
+    },
+    {
+     "id": "u4-s2",
+     "title": "水果和植物",
+     "groups": [
+      {
+       "id": "fruit",
+       "label": "水果"
+      },
+      {
+       "id": "plant",
+       "label": "植物"
+      }
+     ],
+     "items": [
+      {
+       "id": "apple",
+       "word": "apple",
+       "group": "fruit",
+       "hint": "apple 苹果是水果。",
+       "zh": "苹果"
+      },
+      {
+       "id": "flower",
+       "word": "flower",
+       "group": "plant",
+       "hint": "flower 花是植物。",
+       "zh": "花"
+      },
+      {
+       "id": "banana",
+       "word": "banana",
+       "group": "fruit",
+       "hint": "banana 香蕉是水果。",
+       "zh": "香蕉"
+      },
+      {
+       "id": "tree",
+       "word": "tree",
+       "group": "plant",
+       "hint": "tree 树是植物。",
+       "zh": "树"
+      },
+      {
+       "id": "grape",
+       "word": "grape",
+       "group": "fruit",
+       "hint": "grape 葡萄是水果。",
+       "zh": "葡萄"
+      },
+      {
+       "id": "grass",
+       "word": "grass",
+       "group": "plant",
+       "hint": "grass 草是植物。",
+       "zh": "草"
+      },
+      {
+       "id": "orange",
+       "word": "orange",
+       "group": "fruit",
+       "hint": "orange 橙子是水果。",
+       "zh": "橙子"
+      },
+      {
+       "id": "plant",
+       "word": "plant",
+       "group": "plant",
+       "hint": "plant 本身就是植物。",
+       "zh": "植物"
+      }
+     ]
+    },
+    {
+     "id": "u4-s3",
+     "title": "能吃的、会长大的和植物要的",
+     "groups": [
+      {
+       "id": "eat",
+       "label": "能吃的水果"
+      },
+      {
+       "id": "grow",
+       "label": "会长大的植物"
+      },
+      {
+       "id": "need",
+       "label": "植物需要的"
+      }
+     ],
+     "items": [
+      {
+       "id": "apple",
+       "word": "apple",
+       "group": "eat",
+       "hint": "apple 苹果能吃。",
+       "zh": "苹果"
+      },
+      {
+       "id": "banana",
+       "word": "banana",
+       "group": "eat",
+       "hint": "banana 香蕉能吃。",
+       "zh": "香蕉"
+      },
+      {
+       "id": "orange",
+       "word": "orange",
+       "group": "eat",
+       "hint": "orange 橙子能吃。",
+       "zh": "橙子"
+      },
+      {
+       "id": "flower",
+       "word": "flower",
+       "group": "grow",
+       "hint": "flower 花会长大开花。",
+       "zh": "花"
+      },
+      {
+       "id": "tree",
+       "word": "tree",
+       "group": "grow",
+       "hint": "tree 树会长高。",
+       "zh": "树"
+      },
+      {
+       "id": "grass",
+       "word": "grass",
+       "group": "grow",
+       "hint": "grass 草会长出来。",
+       "zh": "草"
+      },
+      {
+       "id": "sun",
+       "word": "sun",
+       "group": "need",
+       "hint": "植物需要 sun 太阳。",
+       "zh": "太阳"
+      },
+      {
+       "id": "air",
+       "word": "air",
+       "group": "need",
+       "hint": "植物需要 air 空气。",
+       "zh": "空气"
+      },
+      {
+       "id": "water",
+       "word": "water",
+       "group": "need",
+       "hint": "植物需要 water 水。",
+       "zh": "水"
+      }
+     ]
     }
    ]
   },
@@ -350,6 +924,154 @@
        "zh": "蓝色"
       }
      ]
+    },
+    {
+     "id": "u5-s2",
+     "title": "三原色和其他颜色",
+     "groups": [
+      {
+       "id": "primary",
+       "label": "红黄蓝"
+      },
+      {
+       "id": "other",
+       "label": "其他颜色"
+      }
+     ],
+     "items": [
+      {
+       "id": "red",
+       "word": "red",
+       "group": "primary",
+       "hint": "red 红色是三原色之一。",
+       "zh": "红色"
+      },
+      {
+       "id": "green",
+       "word": "green",
+       "group": "other",
+       "hint": "green 绿色不是三原色。",
+       "zh": "绿色"
+      },
+      {
+       "id": "yellow",
+       "word": "yellow",
+       "group": "primary",
+       "hint": "yellow 黄色是三原色之一。",
+       "zh": "黄色"
+      },
+      {
+       "id": "pink",
+       "word": "pink",
+       "group": "other",
+       "hint": "pink 粉色不是三原色。",
+       "zh": "粉色"
+      },
+      {
+       "id": "blue",
+       "word": "blue",
+       "group": "primary",
+       "hint": "blue 蓝色是三原色之一。",
+       "zh": "蓝色"
+      },
+      {
+       "id": "purple",
+       "word": "purple",
+       "group": "other",
+       "hint": "purple 紫色不是三原色。",
+       "zh": "紫色"
+      },
+      {
+       "id": "brown",
+       "word": "brown",
+       "group": "other",
+       "hint": "brown 棕色不是三原色。",
+       "zh": "棕色"
+      },
+      {
+       "id": "orange",
+       "word": "orange",
+       "group": "other",
+       "hint": "orange 橙红色不是三原色。",
+       "zh": "橙红色"
+      }
+     ]
+    },
+    {
+     "id": "u5-s3",
+     "title": "三原色、混出来的颜色和动物",
+     "groups": [
+      {
+       "id": "primary",
+       "label": "红黄蓝"
+      },
+      {
+       "id": "mixed",
+       "label": "混出来的颜色"
+      },
+      {
+       "id": "animal",
+       "label": "动物"
+      }
+     ],
+     "items": [
+      {
+       "id": "red",
+       "word": "red",
+       "group": "primary",
+       "hint": "red 红色是三原色之一。",
+       "zh": "红色"
+      },
+      {
+       "id": "yellow",
+       "word": "yellow",
+       "group": "primary",
+       "hint": "yellow 黄色是三原色之一。",
+       "zh": "黄色"
+      },
+      {
+       "id": "blue",
+       "word": "blue",
+       "group": "primary",
+       "hint": "blue 蓝色是三原色之一。",
+       "zh": "蓝色"
+      },
+      {
+       "id": "green",
+       "word": "green",
+       "group": "mixed",
+       "hint": "green 绿色可以由黄色和蓝色混成。",
+       "zh": "绿色"
+      },
+      {
+       "id": "orange",
+       "word": "orange",
+       "group": "mixed",
+       "hint": "orange 橙红色可以由红色和黄色混成。",
+       "zh": "橙红色"
+      },
+      {
+       "id": "purple",
+       "word": "purple",
+       "group": "mixed",
+       "hint": "purple 紫色可以由红色和蓝色混成。",
+       "zh": "紫色"
+      },
+      {
+       "id": "bear",
+       "word": "bear",
+       "group": "animal",
+       "hint": "bear 熊是动物。",
+       "zh": "熊"
+      },
+      {
+       "id": "duck",
+       "word": "duck",
+       "group": "animal",
+       "hint": "duck 鸭子是动物。",
+       "zh": "鸭子"
+      }
+     ]
     }
    ]
   },
@@ -357,59 +1079,228 @@
    "sets": [
     {
      "id": "u6-s1",
-     "title": "单数篮和双数篮",
+     "title": "数字和生日要用的词",
      "groups": [
       {
-       "id": "odd",
-       "label": "单数"
+       "id": "num",
+       "label": "数字"
       },
       {
-       "id": "even",
-       "label": "双数"
+       "id": "party",
+       "label": "生日派对上的"
       }
      ],
      "items": [
       {
        "id": "one",
        "word": "one",
-       "group": "odd",
-       "hint": "one 是 1，单数。",
+       "group": "num",
+       "hint": "one 是数字 1。",
        "zh": "一"
       },
       {
-       "id": "two",
-       "word": "two",
-       "group": "even",
-       "hint": "two 是 2，双数。",
-       "zh": "二"
-      },
-      {
-       "id": "three",
-       "word": "three",
-       "group": "odd",
-       "hint": "three 是 3，单数。",
-       "zh": "三"
-      },
-      {
-       "id": "four",
-       "word": "four",
-       "group": "even",
-       "hint": "four 是 4，双数。",
-       "zh": "四"
+       "id": "cake",
+       "word": "cake",
+       "group": "party",
+       "hint": "cake 蛋糕是生日要用的。",
+       "zh": "蛋糕"
       },
       {
        "id": "five",
        "word": "five",
-       "group": "odd",
-       "hint": "five 是 5，单数。",
+       "group": "num",
+       "hint": "five 是数字 5。",
        "zh": "五"
       },
       {
-       "id": "six",
-       "word": "six",
-       "group": "even",
-       "hint": "six 是 6，双数。",
-       "zh": "六"
+       "id": "cut",
+       "word": "cut",
+       "group": "party",
+       "hint": "cut 切蛋糕。",
+       "zh": "切；剪"
+      },
+      {
+       "id": "nine",
+       "word": "nine",
+       "group": "num",
+       "hint": "nine 是数字 9。",
+       "zh": "九"
+      },
+      {
+       "id": "eat",
+       "word": "eat",
+       "group": "party",
+       "hint": "eat 吃蛋糕，是生日派对上做的事。",
+       "zh": "吃"
+      },
+      {
+       "id": "ten",
+       "word": "ten",
+       "group": "num",
+       "hint": "ten 是数字 10。",
+       "zh": "十"
+      },
+      {
+       "id": "o'clock",
+       "word": "o'clock",
+       "group": "party",
+       "hint": "o'clock 是整点，生日派对几点开始要用到。",
+       "zh": "……点钟"
+      }
+     ]
+    },
+    {
+     "id": "u6-s2",
+     "title": "小一点的数和大一点的数",
+     "groups": [
+      {
+       "id": "small",
+       "label": "1 到 4"
+      },
+      {
+       "id": "big",
+       "label": "7 到 10"
+      }
+     ],
+     "items": [
+      {
+       "id": "one",
+       "word": "one",
+       "group": "small",
+       "hint": "one 是 1，比较小。",
+       "zh": "一"
+      },
+      {
+       "id": "seven",
+       "word": "seven",
+       "group": "big",
+       "hint": "seven 是 7，比较大。",
+       "zh": "七"
+      },
+      {
+       "id": "two",
+       "word": "two",
+       "group": "small",
+       "hint": "two 是 2，比较小。",
+       "zh": "二"
+      },
+      {
+       "id": "eight",
+       "word": "eight",
+       "group": "big",
+       "hint": "eight 是 8，比较大。",
+       "zh": "八"
+      },
+      {
+       "id": "three",
+       "word": "three",
+       "group": "small",
+       "hint": "three 是 3，比较小。",
+       "zh": "三"
+      },
+      {
+       "id": "nine",
+       "word": "nine",
+       "group": "big",
+       "hint": "nine 是 9，比较大。",
+       "zh": "九"
+      },
+      {
+       "id": "four",
+       "word": "four",
+       "group": "small",
+       "hint": "four 是 4，比较小。",
+       "zh": "四"
+      },
+      {
+       "id": "ten",
+       "word": "ten",
+       "group": "big",
+       "hint": "ten 是 10，比较大。",
+       "zh": "十"
+      }
+     ]
+    },
+    {
+     "id": "u6-s3",
+     "title": "数字、生日和时间年龄",
+     "groups": [
+      {
+       "id": "num",
+       "label": "数字"
+      },
+      {
+       "id": "party",
+       "label": "生日派对上的"
+      },
+      {
+       "id": "time",
+       "label": "时间和年龄"
+      }
+     ],
+     "items": [
+      {
+       "id": "one",
+       "word": "one",
+       "group": "num",
+       "hint": "one 是数字 1。",
+       "zh": "一"
+      },
+      {
+       "id": "five",
+       "word": "five",
+       "group": "num",
+       "hint": "five 是数字 5。",
+       "zh": "五"
+      },
+      {
+       "id": "ten",
+       "word": "ten",
+       "group": "num",
+       "hint": "ten 是数字 10。",
+       "zh": "十"
+      },
+      {
+       "id": "cut",
+       "word": "cut",
+       "group": "party",
+       "hint": "cut 切蛋糕。",
+       "zh": "切；剪"
+      },
+      {
+       "id": "eat",
+       "word": "eat",
+       "group": "party",
+       "hint": "eat 吃蛋糕，是生日派对上做的事。",
+       "zh": "吃"
+      },
+      {
+       "id": "cake",
+       "word": "cake",
+       "group": "party",
+       "hint": "cake 蛋糕是生日要用的。",
+       "zh": "蛋糕"
+      },
+      {
+       "id": "o'clock",
+       "word": "o'clock",
+       "group": "time",
+       "hint": "o'clock 是整点。",
+       "zh": "……点钟"
+      },
+      {
+       "id": "year",
+       "word": "year",
+       "group": "time",
+       "hint": "year 年，岁数按年算。",
+       "zh": "年"
+      },
+      {
+       "id": "old",
+       "word": "old",
+       "group": "time",
+       "hint": "old 用来说几岁。",
+       "zh": "……岁"
       }
      ]
     }

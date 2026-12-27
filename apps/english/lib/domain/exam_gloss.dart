@@ -16,6 +16,8 @@ String examLearnedExplanation(
           : '$key 的意思是「${w['zh']}」（课本第 $page 页）。';
     }
   }
+  final sentenceZh = (unitJson['sentenceZh'] as Map?)?[key];
+  if (sentenceZh != null) return '「$key」的意思是「$sentenceZh」。';
   final unit = (listenPlaceJson['units'] as Map?)?[unitKey] as Map?;
   for (final s in (unit?['slots'] as List? ?? const [])) {
     if (s is Map && '${s['label']}'.toLowerCase() == lower && s['zh'] != null) {

@@ -2,68 +2,73 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/domain/gate_round.dart';
 import 'package:lelexue_english/domain/judge_listen_choose.dart'
     show JudgeVerdict;
-import 'package:lelexue_english/domain/transform_question.dart';
 
-TransformQuestion _text(String id, String ans, {int level = 2}) =>
-    TransformQuestion(
-      id: id,
-      stem: 's',
-      level: level,
-      explanation: '',
-      accepted: [ans],
-    );
-
-TransformQuestion _seq(String id) => TransformQuestion(
+GateDoor _door(String id) => GateDoor(
   id: id,
-  stem: 's',
-  level: 2,
-  explanation: '',
-  tokens: const [('a', 'Hi'), ('b', 'Tom')],
-  order: const ['a', 'b'],
+  word: 'cat',
+  pattern: "It's a ___.",
+  keys: ["It's a cat.", "It's a dog.", "It's an cat."],
 );
 
 void main() {
-  test('只取 2★ 题，最多守卫数', () {
-    final r = GateRound([
-      _text('1', 'a', level: 3),
-      _text('2', 'b'),
-      _text('3', 'c'),
-      _text('4', 'd'),
-      _text('5', 'e'),
-    ]);
-    expect(r.questions.map((q) => q.id), ['2', '3', '4']);
+  test('最多取守卫数扇门，钥匙洗牌后仍含正确钥匙', () {
+    final r = GateRound([for (var i = 1; i <= 5; i++) _door('$i')]);
+    expect(r.doors.map((d) => d.id), ['1', '2', '3']);
     expect(r.passNeeded, 2);
+    expect(r.keys.toSet(), _door('x').keys.toSet());
   });
 
-  test('全部答对：门打开', () {
-    final r = GateRound([_text('1', 'Hello'), _seq('2'), _text('3', 'Bye')]);
-    expect(r.submit(text: ' hello. '), JudgeVerdict.correct);
-    expect(r.submit(chosen: ['a', 'b']), JudgeVerdict.correct);
-    expect(r.submit(text: 'bye'), JudgeVerdict.correct);
+  test('选对钥匙开门，next 前进；全部开门机关门打开', () {
+    final r = GateRound([_door('1'), _door('2'), _door('3')]);
+    for (var i = 0; i < 3; i++) {
+      expect(r.pick("It's a cat."), JudgeVerdict.correct);
+      expect(r.doorDone, isTrue);
+      r.next();
+    }
     expect(r.finished, isTrue);
     expect(r.gateOpen, isTrue);
+    expect(r.firstTryCount, 3);
   });
 
-  test('未作答不消耗次数；错两次被拦下后进入下一位', () {
-    final r = GateRound([_text('1', 'Hello'), _text('2', 'Bye')], guards: 2);
-    expect(r.submit(text: ' '), JudgeVerdict.invalid);
-    expect(r.submit(text: 'x'), JudgeVerdict.wrong);
-    expect(r.currentIndex, 0);
-    expect(r.submit(text: 'y'), JudgeVerdict.wrong);
+  test('选错一把作废，再点同一把不消耗次数；错两次被拦下', () {
+    final r = GateRound([_door('1'), _door('2')], guards: 2);
+    expect(r.pick("It's a dog."), JudgeVerdict.wrong);
+    expect(r.spentKeys, contains("It's a dog."));
+    expect(r.pick("It's a dog."), JudgeVerdict.invalid);
+    expect(r.doorDone, isFalse);
+    expect(r.pick("It's an cat."), JudgeVerdict.wrong);
     expect(r.states.first, GateGuardState.blocked);
+    expect(r.doorDone, isTrue);
+    expect(r.pick("It's a cat."), JudgeVerdict.invalid);
+    r.next();
     expect(r.currentIndex, 1);
   });
 
-  test('通过数不足门不开；空题库不开', () {
-    final r = GateRound([_text('1', 'a'), _text('2', 'b')], guards: 2);
-    r.submit(text: 'a');
-    r.submit(text: 'x');
-    r.submit(text: 'x');
+  test('EN-T-598：错一次再对的门放行但不算一次开门', () {
+    final r = GateRound([_door('1'), _door('2'), _door('3')]);
+    r.pick("It's a cat.");
+    r.next();
+    r.pick("It's a dog.");
+    expect(r.pick("It's a cat."), JudgeVerdict.correct);
+    r.next();
+    r.pick("It's a cat.");
+    r.next();
+    expect(r.passedCount, 3);
+    expect(r.firstTryCount, 2);
+  });
+
+  test('通过数不足门不开；空数据不开', () {
+    final r = GateRound([_door('1'), _door('2')], guards: 2);
+    r.pick("It's a cat.");
+    r.next();
+    r.pick("It's a dog.");
+    r.pick("It's an cat.");
+    r.next();
     expect(r.finished, isTrue);
     expect(r.passedCount, 1);
     expect(r.passNeeded, 2);
     expect(r.gateOpen, isFalse);
     expect(GateRound(const []).gateOpen, isFalse);
-    expect(GateRound(const []).submit(text: 'a'), JudgeVerdict.invalid);
+    expect(GateRound(const []).pick('x'), JudgeVerdict.invalid);
   });
 }
