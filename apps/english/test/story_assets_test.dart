@@ -6,6 +6,7 @@ import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/data/story_repository.dart';
 import 'package:lelexue_english/domain/story_hook.dart';
 import 'package:lelexue_english/ui/story_player_page.dart';
+import 'package:lelexue_english/domain/story_player.dart';
 
 void main() {
   final segs = StoryRepository.parse(
@@ -46,6 +47,19 @@ void main() {
     final c = shots.firstWhere((c) => c.shot == '2-5').withPlayerName('Amy');
     expect(c.en, "I'm Amy.");
     expect(c.zh, '我是Amy。');
+  });
+
+  test('没有玩家名时不露出 {name} 占位（EN-T-580）', () {
+    const cue = SubtitleCue(
+      shot: 'x',
+      duration: Duration(seconds: 1),
+      en: 'Can you help me, {name}?',
+      zh: '{name}，你能帮帮我吗？',
+    );
+    final c = cue.withPlayerName('');
+    expect(c.en, 'Can you help me, friend?');
+    expect(c.zh, '小朋友，你能帮帮我吗？');
+    expect(c.en + c.zh, isNot(contains('{name}')));
   });
 
   test('PEP 主题：故事不再含精通版的一天问候，含 Nice to meet you', () {

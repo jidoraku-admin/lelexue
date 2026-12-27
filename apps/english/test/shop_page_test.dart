@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/domain/shop_order_round.dart';
 import 'package:lelexue_english/ui/shop_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show AudioCaption;
 
 const _goods = [
   ShopGood('pencil', '铅笔'),
@@ -16,20 +17,30 @@ Widget _page({List<ShopGood> goods = _goods}) => MaterialApp(
   home: ShopPage(assetPath: 'assets/data/pep/unit1.json', goods: goods),
 );
 
+/// 顾客点单是一句英文（「Pencil and ruler, please.」），从字幕组件的文字里读出要的商品。
+List<ShopGood> _wanted(WidgetTester tester) {
+  final text = tester
+      .widget<AudioCaption>(find.byKey(const Key('shop-order')))
+      .text
+      .toLowerCase();
+  return [
+    for (final g in _goods)
+      if (RegExp('\\b${g.en}\\b').hasMatch(text)) g,
+  ];
+}
+
 void main() {
+  setUp(() => ShopPage.heardDelay = Duration.zero);
+
   for (final width in [390.0, 1280.0]) {
-    testWidgets('商店交易：${width.toInt()} 宽摆商品成交，玩到结算页', (tester) async {
+    testWidgets('商店交易：${width.toInt()} 宽听单、挑货、成交，玩到结算页', (tester) async {
       tester.view.physicalSize = Size(width, 1200);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(_page());
       await tester.pumpAndSettle();
       for (var i = 0; i < 4; i++) {
-        final order = tester.widget<Text>(find.byKey(const Key('shop-order')));
-        final wanted = [
-          for (final g in _goods)
-            if (order.data!.contains('${g.en}（')) g,
-        ];
+        final wanted = _wanted(tester);
         expect(wanted.length, 2);
         // 先故意放错一件：指出哪件错，不成交。
         final wrong = _goods.firstWhere((g) => !wanted.contains(g));
@@ -51,6 +62,27 @@ void main() {
       expect(find.text('再来一组'), findsOneWidget);
     });
   }
+
+  testWidgets('没听完顾客点单前不能挑货，也不显示中文点单（EN-T-586）', (tester) async {
+    ShopPage.heardDelay = const Duration(seconds: 5);
+    await tester.pumpWidget(_page());
+    await tester.pump();
+    await tester.pump();
+    final wanted = _wanted(tester);
+    for (final g in wanted) {
+      expect(find.textContaining(g.zh), findsNothing, reason: '不能直接写中文点单');
+    }
+    await tester.tap(find.byKey(Key('shop-good-${wanted.first.en}')));
+    await tester.pump();
+    expect(find.textContaining('先听顾客点了什么'), findsOneWidget);
+    expect(find.byKey(const Key('shop-listen-first')), findsOneWidget);
+    // 听完（等够时间）后才能挑。
+    await tester.pump(const Duration(seconds: 6));
+    expect(find.byKey(const Key('shop-listen-first')), findsNothing);
+    await tester.tap(find.byKey(Key('shop-good-${wanted.first.en}')));
+    await tester.pump();
+    expect(find.textContaining('篮子：${wanted.first.en}'), findsOneWidget);
+  });
 
   testWidgets('商品不够：敬请期待并有返回键', (tester) async {
     await tester.pumpWidget(_page(goods: const [ShopGood("pen", "钢笔")]));
