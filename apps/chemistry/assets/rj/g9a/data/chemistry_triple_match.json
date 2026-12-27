@@ -1236,6 +1236,18 @@
       ]
     },
     {
+      "id": "tm-u03-k007-h",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 8,
+      "title": "三合一消除：硒、镉、铋的名称与符号",
+      "explain": "元素符号第一个字母大写、第二个小写：硒是 Se，镉是 Cd，铋是 Bi，三个都是两个字母，别把第二个字母也写成大写。",
+      "groups": [
+        {"id": "el8-se", "name": "硒", "symbol": "Se", "picture": "🥜", "reason": "硒元素的符号是 Se，第二个字母小写，硒是人体需要的微量元素。"},
+        {"id": "el8-cd", "name": "镉", "symbol": "Cd", "picture": "🔋", "reason": "镉元素的符号是 Cd，第二个字母小写，镍镉电池里用到镉，镉有毒，废电池要回收。"},
+        {"id": "el8-bi", "name": "铋", "symbol": "Bi", "picture": "💊", "reason": "铋元素的符号是 Bi，第二个字母小写，铋的化合物可以做治疗胃病的药物。"}
+      ]
+    },
+    {
       "id": "tm-u02-k003",
       "knowledgePointId": "chemistry.g9.v1.u02.k003",
       "level": 1,
