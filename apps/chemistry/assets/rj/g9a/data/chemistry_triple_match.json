@@ -1176,21 +1176,9 @@
       ]
     },
     {
-      "id": "tm-u03-k007-c",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 3,
-      "title": "三合一消除：锡、铅、镍的名称与符号",
-      "explain": "元素符号来自拉丁文名称的字母，有的和中文名读音差别很大，要记牢。",
-      "groups": [
-        {"id": "el3-sn", "name": "锡", "symbol": "Sn", "picture": "🥫", "reason": "锡元素的符号是 Sn，罐头盒的镀层用的就是锡。"},
-        {"id": "el3-pb", "name": "铅", "symbol": "Pb", "picture": "🔋", "reason": "铅元素的符号是 Pb，汽车铅蓄电池里含有铅。"},
-        {"id": "el3-ni", "name": "镍", "symbol": "Ni", "picture": "🪙", "reason": "镍元素的符号是 Ni，第二个字母小写，硬币里常含有镍。"}
-      ]
-    },
-    {
       "id": "tm-u03-k007-d",
       "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 4,
+      "level": 3,
       "title": "三合一消除：钡、锂、铂的名称与符号",
       "explain": "元素符号第一个字母大写、第二个字母小写，不要把 Ba、Li、Pt 写成全大写。",
       "groups": [
@@ -1200,21 +1188,9 @@
       ]
     },
     {
-      "id": "tm-u03-k007-e",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 5,
-      "title": "三合一消除：钴、铬、钛的名称与符号",
-      "explain": "元素符号第一个字母大写、第二个字母小写，不要把 Co、Cr、Ti 写成全大写，也别把 Co（钴）和 CO（一氧化碳）弄混。",
-      "groups": [
-        {"id": "el5-co", "name": "钴", "symbol": "Co", "picture": "🔵", "reason": "钴元素的符号是 Co，第二个字母小写，含钴的化合物能让玻璃和陶瓷呈现蓝色。"},
-        {"id": "el5-cr", "name": "铬", "symbol": "Cr", "picture": "🚰", "reason": "铬元素的符号是 Cr，第二个字母小写，水龙头表面镀的亮闪闪的一层就是铬。"},
-        {"id": "el5-ti", "name": "钛", "symbol": "Ti", "picture": "👓", "reason": "钛元素的符号是 Ti，第二个字母小写，钛合金又轻又结实，常用来做眼镜架。"}
-      ]
-    },
-    {
       "id": "tm-u03-k007-f",
       "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 6,
+      "level": 4,
       "title": "三合一消除：硅、磷、氟的名称与符号",
       "explain": "元素符号只有一个字母时要大写，硅是 Si（两个字母，第二个小写），磷是 P，氟是 F；别把磷 P 和硫 S 弄混。",
       "groups": [
@@ -1224,75 +1200,15 @@
       ]
     },
     {
-      "id": "tm-u03-k007-g",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 7,
-      "title": "三合一消除：硼、钨、溴的名称与符号",
-      "explain": "元素符号第一个字母大写、第二个小写：硼是 B（只有一个字母），钨是 W（来自拉丁名，别写成 Wu），溴是 Br。",
-      "groups": [
-        {"id": "el7-b", "name": "硼", "symbol": "B", "picture": "🧪", "reason": "硼元素的符号是 B，只有一个字母要大写，硼砂和硼酸常用在玻璃器皿的制造里。"},
-        {"id": "el7-w", "name": "钨", "symbol": "W", "picture": "💡", "reason": "钨元素的符号是 W，钨的熔点很高，所以常用来做白炽灯的灯丝。"},
-        {"id": "el7-br", "name": "溴", "symbol": "Br", "picture": "🧴", "reason": "溴元素的符号是 Br，第二个字母小写，溴是常温下少见的红棕色液态非金属。"}
-      ]
-    },
-    {
-      "id": "tm-u03-k007-h",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 8,
-      "title": "三合一消除：硒、镉、铋的名称与符号",
-      "explain": "元素符号第一个字母大写、第二个小写：硒是 Se，镉是 Cd，铋是 Bi，三个都是两个字母，别把第二个字母也写成大写。",
-      "groups": [
-        {"id": "el8-se", "name": "硒", "symbol": "Se", "picture": "🥜", "reason": "硒元素的符号是 Se，第二个字母小写，硒是人体需要的微量元素。"},
-        {"id": "el8-cd", "name": "镉", "symbol": "Cd", "picture": "🔋", "reason": "镉元素的符号是 Cd，第二个字母小写，镍镉电池里用到镉，镉有毒，废电池要回收。"},
-        {"id": "el8-bi", "name": "铋", "symbol": "Bi", "picture": "💊", "reason": "铋元素的符号是 Bi，第二个字母小写，铋的化合物可以做治疗胃病的药物。"}
-      ]
-    },
-    {
-      "id": "tm-u03-k007-i",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 9,
-      "title": "三合一消除：钼、锑、锗的名称与符号",
-      "explain": "元素符号第一个字母大写、第二个小写：钼是 Mo，锑是 Sb，锗是 Ge，三个都是两个字母，别把第二个字母也写成大写。",
-      "groups": [
-        {"id": "el9-mo", "name": "钼", "symbol": "Mo", "picture": "🔩", "reason": "钼元素的符号是 Mo，第二个字母小写，钼常加进钢里，让钢更硬更耐热。"},
-        {"id": "el9-sb", "name": "锑", "symbol": "Sb", "picture": "🔥", "reason": "锑元素的符号是 Sb，第二个字母小写，锑的化合物可以做阻燃剂。"},
-        {"id": "el9-ge", "name": "锗", "symbol": "Ge", "picture": "💡", "reason": "锗元素的符号是 Ge，第二个字母小写，锗是重要的半导体材料。"}
-      ]
-    },
-    {
       "id": "tm-u03-k007-j",
       "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 10,
-      "title": "三合一消除：氯、砷、镓的名称与符号",
-      "explain": "元素符号第一个字母大写、第二个小写：氯是 Cl，砷是 As，镓是 Ga，三个都是两个字母，别把第二个字母也写成大写。",
+      "level": 5,
+      "title": "三合一消除：氯、氦、氖的名称与符号",
+      "explain": "元素符号第一个字母大写、第二个小写：氯是 Cl，氦是 He，氖是 Ne，三个都是两个字母，别把第二个字母也写成大写。",
       "groups": [
         {"id": "el10-cl", "name": "氯", "symbol": "Cl", "picture": "🧪", "reason": "氯元素的符号是 Cl，第二个字母小写，氯气可以给自来水消毒。"},
-        {"id": "el10-as", "name": "砷", "symbol": "As", "picture": "⚠️", "reason": "砷元素的符号是 As，第二个字母小写，砷的化合物有毒，要远离。"},
-        {"id": "el10-ga", "name": "镓", "symbol": "Ga", "picture": "🌡️", "reason": "镓元素的符号是 Ga，第二个字母小写，镓熔点很低，放在手心就会化。"}
-      ]
-    },
-    {
-      "id": "tm-u03-k007-k",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 11,
-      "title": "三合一消除：铍、锶、铀的名称与符号",
-      "explain": "铍是 Be，锶是 Sr，铀是 U：前两个是两个字母，第一个大写、第二个小写；铀只有一个字母，大写 U。",
-      "groups": [
-        {"id": "el11-be", "name": "铍", "symbol": "Be", "picture": "🔭", "reason": "铍元素的符号是 Be，第二个字母小写，铍又轻又硬，常用在航天材料里。"},
-        {"id": "el11-sr", "name": "锶", "symbol": "Sr", "picture": "🎆", "reason": "锶元素的符号是 Sr，第二个字母小写，锶的化合物能让烟花发出红光。"},
-        {"id": "el11-u", "name": "铀", "symbol": "U", "picture": "⚛️", "reason": "铀元素的符号是 U，只有一个字母要大写，铀是核电站的燃料。"}
-      ]
-    },
-    {
-      "id": "tm-u03-k007-l",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 12,
-      "title": "三合一消除：氪、氙、氡的名称与符号",
-      "explain": "氪是 Kr，氙是 Xe，氡是 Rn：三个都是两个字母，第一个大写、第二个小写，它们和氦、氖、氩一样都是稀有气体。",
-      "groups": [
-        {"id": "el12-kr", "name": "氪", "symbol": "Kr", "picture": "💡", "reason": "氪元素的符号是 Kr，第二个字母小写，氪是稀有气体，可以填进灯泡里发光。"},
-        {"id": "el12-xe", "name": "氙", "symbol": "Xe", "picture": "🚗", "reason": "氙元素的符号是 Xe，第二个字母小写，氙是稀有气体，充进汽车大灯会发出很亮的白光。"},
-        {"id": "el12-rn", "name": "氡", "symbol": "Rn", "picture": "☢️", "reason": "氡元素的符号是 Rn，第二个字母小写，氡是有放射性的稀有气体。"}
+        {"id": "el10-he", "name": "氦", "symbol": "He", "picture": "🎈", "reason": "氦元素的符号是 He，第二个字母小写，氦气比空气轻，常用来充气球。"},
+        {"id": "el10-ne", "name": "氖", "symbol": "Ne", "picture": "🚦", "reason": "氖元素的符号是 Ne，第二个字母小写，通电时氖能发出红光，用在霓虹灯里。"}
       ]
     },
     {
