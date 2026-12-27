@@ -27,6 +27,7 @@ void main() {
       u4.expand((s) => s.groups).any((g) => g.label.contains('会长大')),
       isFalse,
     );
+    expect(u4.any((s) => s.title.contains('会长大')), isFalse);
     final u6 = sortSetsFromJson(json, 'unit6');
     expect(u6.first.items.where((i) => i.word == "o'clock"), isEmpty);
   });
