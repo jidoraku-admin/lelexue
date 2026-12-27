@@ -996,9 +996,33 @@ class LessonScaffold extends StatelessWidget {
     this.trailing,
     this.feedback,
     this.report,
+    this.onPhaseSelect,
   });
 
   static const phases = ['学', '练', '闯'];
+
+  /// 点学/练/闯药丸的回调；没接时走默认提示（S-80-a）。
+  final ValueChanged<int>? onPhaseSelect;
+
+  static String? phaseHint(int tapped, int current) {
+    if (tapped == current) return null;
+    if (tapped < current) return '这一步已完成';
+    return tapped == 1 ? '先学完再练' : '先练完再闯';
+  }
+
+  void _defaultPhaseSelect(BuildContext context, int i) {
+    final hint = phaseHint(i, phase.clamp(0, 2));
+    if (hint == null) return;
+    final m = ScaffoldMessenger.of(context);
+    m.clearSnackBars();
+    m.showSnackBar(
+      SnackBar(
+        key: const Key('lesson-phase-hint'),
+        content: Text(hint),
+        duration: const Duration(milliseconds: 1500),
+      ),
+    );
+  }
 
   final String subject;
   final String title;
@@ -1058,7 +1082,12 @@ class LessonScaffold extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: LessonPhaseStrip(subject: subject, phase: phase),
+                child: LessonPhaseStrip(
+                  subject: subject,
+                  phase: phase,
+                  onSelect:
+                      onPhaseSelect ?? (i) => _defaultPhaseSelect(context, i),
+                ),
               ),
               if (total > 0)
                 Padding(
