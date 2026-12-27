@@ -35,11 +35,8 @@ void main() {
     for (final w in ['向上排空气法', '验满', '氯酸钾', '长颈漏斗', '大气泡']) {
       expect(seg.contains(w), isFalse, reason: w);
     }
-    final k3b = s.substring(s.indexOf('"id": "ps-u02-k003-b"'));
-    final line = k3b.substring(0, k3b.indexOf('\n'));
-    for (final w in ['向上排空气法', '验满', '大气泡']) {
-      expect(line.contains(w), isFalse, reason: 'k003-b $w');
-    }
+    // ps-u02-k003-b 已在倒水整改中并掉（同知识点已有三合一覆盖），原只对它做的检查随之取消；
+    // 上面对整段的检查仍然生效。
   });
 
   test('T1：试管夹夹持位置按教材 P19（距管口 1/4～1/3 处），不写靠近试管口', () {
@@ -82,6 +79,7 @@ void main() {
         o.forEach(walk);
       }
     }
+
     walk(j);
     expect(found, isNotNull);
     final txt = jsonEncode(found);

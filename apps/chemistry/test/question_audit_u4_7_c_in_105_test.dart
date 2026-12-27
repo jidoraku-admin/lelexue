@@ -49,12 +49,12 @@ void main() {
   });
 
   test('电解水倒水分类：不写体积比 1∶2 / 2∶1', () {
-    final s = File('$_dir/chemistry_pour_sort.json').readAsStringSync();
+    final s = File('$_dir/chemistry_pour_sort_u4_7.json').readAsStringSync();
     final data = jsonDecode(s) as Map;
     final levels = (data['levels'] ?? data['items'] ?? data['sorts']) as List?;
     final all = levels ?? const [];
-    final k = jsonEncode(all.where((e) => e['id'] == 'ps-u04-k005').toList());
-    expect(k, contains('ps-u04-k005'));
+    final k = jsonEncode(all.where((e) => e['id'] == 'ps4-u04-k005-l3').toList());
+    expect(k, contains('ps4-u04-k005-l3'));
     expect(k, isNot(contains('体积比')));
     expect(k, isNot(contains('2 倍')));
     expect(k, isNot(contains('2∶1')));
