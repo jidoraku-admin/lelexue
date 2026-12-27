@@ -1092,6 +1092,18 @@
       ]
     },
     {
+      "id": "tm-u03-k002-b",
+      "knowledgePointId": "chemistry.g9.v1.u03.k002",
+      "level": 2,
+      "title": "三合一消除：分子间隔的生活例子",
+      "explain": "分子之间有间隔，物质三态变化、热胀冷缩、气体压缩，都是分子间隔改变的结果，分子本身大小不变。",
+      "groups": [
+        {"id": "gap2-dissolve", "name": "酒精和水混合后总体积变小", "symbol": "分子间有间隔", "picture": "🧴", "reason": "酒精分子和水分子互相进入对方分子之间的间隔，所以混合后总体积小于二者体积之和。"},
+        {"id": "gap2-tire", "name": "夏天自行车胎容易爆", "symbol": "温度升高间隔变大", "picture": "🚲", "reason": "夏天温度高，车胎内气体分子间的间隔变大，气体体积膨胀，车胎容易爆；分子本身的大小没有变。"},
+        {"id": "gap2-ice", "name": "水结成冰体积变大", "symbol": "水分子间隔变大", "picture": "🧊", "reason": "水结成冰时水分子间的间隔变大，所以体积变大；水分子本身没有变化。"}
+      ]
+    },
+    {
       "id": "tm-u03-k003",
       "knowledgePointId": "chemistry.g9.v1.u03.k003",
       "level": 1,
