@@ -29,9 +29,9 @@
    "storyFilm": {
     "status": "已定稿",
     "workId": "chemistry.rj.g9a.u03.story",
-    "version": 1,
-    "fileName": "cd/cd-u3-story-01-39bea236-v1.mp4",
-    "subtitleFile": "cd/cd-u3-story-01-39bea236-v1.vtt"
+    "version": 6,
+    "fileName": "cd/cd-u3-story-01-a664a05c-v6.mp4",
+    "subtitleFile": "cd/cd-u3-story-01-a664a05c-v6.vtt"
    }
   },
   {
@@ -39,19 +39,19 @@
    "storyFilm": {
     "status": "已定稿",
     "workId": "chemistry.rj.g9a.u04.story",
-    "version": 2,
-    "fileName": "cd/cd-u4-story-01-3e3787ad-v2.mp4",
-    "subtitleFile": "cd/cd-u4-story-01-3e3787ad-v2.vtt"
+    "version": 10,
+    "fileName": "cd/cd-u4-story-01-804c3c1b-v10.mp4",
+    "subtitleFile": "cd/cd-u4-story-01-804c3c1b-v10.vtt"
    }
   },
   {
    "unit": "u05",
    "storyFilm": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "fileName": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "chemistry.rj.g9a.u05.story",
+    "version": 7,
+    "fileName": "cd/cd-u5-story-01-03ff11fe-v7.mp4",
+    "subtitleFile": "cd/cd-u5-story-01-03ff11fe-v7.vtt"
    }
   },
   {
@@ -67,11 +67,11 @@
   {
    "unit": "u07",
    "storyFilm": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "fileName": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "chemistry.rj.g9a.u07.story",
+    "version": 8,
+    "fileName": "cd/cd-u7-story-01-a11fe044-v8.mp4",
+    "subtitleFile": "cd/cd-u7-story-01-a11fe044-v8.vtt"
    }
   }
  ],
