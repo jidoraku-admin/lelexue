@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_english/data/unit_repository.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 import 'package:lelexue_english/ui/lesson_list_page.dart';
 import 'package:lelexue_english/ui/story_film_page.dart';
@@ -80,9 +79,12 @@ void main() {
   testWidgets('没有片子：单元页不显示看故事卡片', (tester) async {
     SharedPreferences.setMockInitialValues({});
     // 6 个单元都已接片，用测试数据构造「没有片子」：本单元数据去掉 storyFilm，其余照旧。
-    useUnitWithoutStoryFilm(tester, path);
-    final unit = await tester.runAsync(() => const UnitRepository().load(path));
-    expect(unit!.storyFilm, isNull, reason: '测试数据应已去掉 storyFilm');
+    expect(const UnitLoader().parse(File(path).readAsStringSync()).storyFilm,
+        isNotNull,
+        reason: '本单元真实数据带片，去掉后才是「没有片子」');
+    final stripped = useUnitWithoutStoryFilm(tester, path);
+    expect(const UnitLoader().parse(stripped).storyFilm, isNull,
+        reason: '测试数据应已去掉 storyFilm');
     await tester.pumpWidget(
       MaterialApp(home: LessonListPage(assetPath: path)),
     );

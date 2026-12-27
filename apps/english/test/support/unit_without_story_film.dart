@@ -9,10 +9,12 @@ import 'package:lelexue_english/data/english_assets.dart';
 ///
 /// 不依赖真实清单里还有没有待片单元，6 个单元都接上片子后这条测试也照常跑。
 /// 只截下 [key] 这一个资源（含 hub 包路径），其余资源照常从测试资源目录读取。
-void useUnitWithoutStoryFilm(WidgetTester tester, String key) {
+/// 返回改写后的单元数据原文，供用例核对。
+String useUnitWithoutStoryFilm(WidgetTester tester, String key) {
   final unit = jsonDecode(File(key).readAsStringSync()) as Map<String, dynamic>;
   unit.remove('storyFilm');
-  final stripped = Uint8List.fromList(utf8.encode(jsonEncode(unit)));
+  final text = jsonEncode(unit);
+  final stripped = Uint8List.fromList(utf8.encode(text));
   final messenger = tester.binding.defaultBinaryMessenger;
 
   // flutter test 设了测试资源目录时，默认就是按这个目录读资源（与框架的默认读取一致）；
@@ -49,4 +51,5 @@ void useUnitWithoutStoryFilm(WidgetTester tester, String key) {
     );
     englishBundle.evict(key);
   });
+  return text;
 }
