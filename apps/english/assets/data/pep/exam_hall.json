@@ -2,7 +2,7 @@
  "edition": "pep",
  "authored_by": "ai",
  "validation": "passed",
- "note": "考场切磋（R11）数据：每单元的考官、古籍页和任务列表，任务引用 R1–R3 数据；新课只改此文件（决定 0082）。字段：units.<unit>.examiner.name、scroll.title/text、tasks[].kind(word_drag|sentence_blocks|listen_place)/count",
+ "note": "考场切磋（R11）数据：每单元的考官、古籍页和任务列表，任务引用 R1–R3 数据；新课只改此文件（决定 0082）。字段：units.<unit>.examiner.name、scroll.title/text、tasks[].kind(word_drag|sentence_blocks|listen_place)/count；EN-T-636：每单元 5 式（拼词→拼句短句→听音摆放→拼句长句→听音摆放双指令），越考越难，后式不重复前式出过的题",
  "units": {
   "unit1": {
    "examiner": {
@@ -20,7 +20,17 @@
     },
     {
      "kind": "sentence_blocks",
+     "count": 3,
+     "tier": "短句"
+    },
+    {
+     "kind": "listen_place",
      "count": 3
+    },
+    {
+     "kind": "sentence_blocks",
+     "count": 3,
+     "tier": "长句"
     },
     {
      "kind": "listen_place",
@@ -45,7 +55,17 @@
     },
     {
      "kind": "sentence_blocks",
+     "count": 3,
+     "tier": "短句"
+    },
+    {
+     "kind": "listen_place",
      "count": 3
+    },
+    {
+     "kind": "sentence_blocks",
+     "count": 3,
+     "tier": "长句"
     },
     {
      "kind": "listen_place",
@@ -70,7 +90,17 @@
     },
     {
      "kind": "sentence_blocks",
+     "count": 3,
+     "tier": "短句"
+    },
+    {
+     "kind": "listen_place",
      "count": 3
+    },
+    {
+     "kind": "sentence_blocks",
+     "count": 3,
+     "tier": "长句"
     },
     {
      "kind": "listen_place",
@@ -95,7 +125,17 @@
     },
     {
      "kind": "sentence_blocks",
+     "count": 3,
+     "tier": "短句"
+    },
+    {
+     "kind": "listen_place",
      "count": 3
+    },
+    {
+     "kind": "sentence_blocks",
+     "count": 3,
+     "tier": "长句"
     },
     {
      "kind": "listen_place",
@@ -120,7 +160,17 @@
     },
     {
      "kind": "sentence_blocks",
+     "count": 3,
+     "tier": "短句"
+    },
+    {
+     "kind": "listen_place",
      "count": 3
+    },
+    {
+     "kind": "sentence_blocks",
+     "count": 3,
+     "tier": "长句"
     },
     {
      "kind": "listen_place",
@@ -145,7 +195,17 @@
     },
     {
      "kind": "sentence_blocks",
+     "count": 3,
+     "tier": "短句"
+    },
+    {
+     "kind": "listen_place",
      "count": 3
+    },
+    {
+     "kind": "sentence_blocks",
+     "count": 3,
+     "tier": "长句"
     },
     {
      "kind": "listen_place",

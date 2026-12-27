@@ -10,6 +10,8 @@ List<SentenceBlocksItem> sentenceBlocksItemsFromUnitJson(
   Map<String, dynamic> unitJson, {
   int seed = 0,
   int count = 8,
+  String? tier,
+  Set<String> exclude = const {},
 }) {
   final items = <SentenceBlocksItem>[];
   final seen = <String>{};
@@ -21,7 +23,12 @@ List<SentenceBlocksItem> sentenceBlocksItemsFromUnitJson(
   for (final s in pool) {
     for (final part in (s as String).split('/')) {
       final t = part.trim();
-      if (t.isEmpty || t.contains('___') || !seen.add(t)) continue;
+      if (t.isEmpty ||
+          t.contains('___') ||
+          exclude.contains(t) ||
+          !seen.add(t)) {
+        continue;
+      }
       final chunks = splitSentence(t);
       if (chunks.length < SentenceBlocksRound.minSlots ||
           chunks.length > SentenceBlocksRound.maxSlots) {
@@ -33,6 +40,12 @@ List<SentenceBlocksItem> sentenceBlocksItemsFromUnitJson(
     }
   }
   items.shuffle(Random(seed));
+  // tier：考场前半场取最短的几句（短句），后半场取最长的几句（长句），越考越难（EN-T-636）。
+  if (tier == '长句') {
+    items.sort((a, b) => b.chunks.length.compareTo(a.chunks.length));
+  } else if (tier == '短句') {
+    items.sort((a, b) => a.chunks.length.compareTo(b.chunks.length));
+  }
   // 取够数后按词块数从少到多排，一局里先短句后长句（EN-T-624）。
   final picked = items.take(count).toList()
     ..sort((a, b) => a.chunks.length.compareTo(b.chunks.length));
