@@ -1,20 +1,20 @@
-import '../feedback_entry.dart';
-
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/english_assets.dart';
+import '../data/unit_repository.dart';
+import '../domain/picture_guess_round.dart';
+import '../domain/unit.dart';
+import '../feedback_entry.dart';
 import 'english_settlement.dart';
 import 'lx_loading_view.dart';
-import '../data/unit_repository.dart';
-import '../domain/kit_guess_round.dart';
-import '../domain/twenty_questions.dart' show YesNoQuestion;
-import '../domain/english_game_adapter.dart';
-import '../domain/game_item.dart';
-import '../domain/unit.dart';
+import 'word_icon.dart';
 
-/// 20 个问题：系统想好一个单词，玩家问是/否问题，缩小范围后猜出来。
+/// 20 个问题（EN-T-618 重做）：系统藏了一张图片卡，
+/// 玩家问「是/否」问题（最多 4 个）排除卡片，再点图猜；有「提示」按钮告诉你问哪个更有用。
 class GuessGamePage extends StatefulWidget {
   const GuessGamePage({
     super.key,
@@ -27,48 +27,76 @@ class GuessGamePage extends StatefulWidget {
   /// 仅供测试：固定答案下标，让 golden 图每次一致；正式玩法留空即每局随机。
   final int? fixedSecretIndex;
 
+  static String dataPathFor(String assetPath) =>
+      '${assetPath.substring(0, assetPath.lastIndexOf('/') + 1)}guess_clues.json';
+
   @override
   State<GuessGamePage> createState() => _GuessGamePageState();
 }
 
 class _GuessGamePageState extends State<GuessGamePage> {
-  late final Future<Unit> _future = const UnitRepository().load(
-    widget.assetPath,
-  );
-  KitGuessRound? _game;
-  YesNoQuestion? _pending;
+  late final Future<(Unit, Map<String, dynamic>)> _future = _load();
+  PictureGuessRound? _round;
   final List<String> _log = [];
+  String _note = '';
 
-  /// 每局随机选答案，不使用固定种子，避免每次答案相同。
-  KitGuessRound _newRound(Unit unit) => KitGuessRound(
-    items: wordsToItems(unit.words),
-    secretIndex: widget.fixedSecretIndex ?? Random().nextInt(unit.words.length),
-  );
+  Future<(Unit, Map<String, dynamic>)> _load() async {
+    final unit = await const UnitRepository().load(widget.assetPath);
+    final json = jsonDecode(
+      await englishBundle.loadString(
+        GuessGamePage.dataPathFor(widget.assetPath),
+      ),
+    ) as Map<String, dynamic>;
+    return (unit, json);
+  }
 
-  void _restart(Unit unit) {
+  String get _unitKey => widget.assetPath
+      .substring(widget.assetPath.lastIndexOf('/') + 1)
+      .replaceAll('.json', '');
+
+  PictureGuessRound? _newRound(Map<String, dynamic> json) {
+    final c = guessCluesFromJson(json, _unitKey);
+    if (c.cards.length < 3 || c.questions.isEmpty) return null;
+    return PictureGuessRound(
+      cards: c.cards,
+      questions: c.questions,
+      seed: Random().nextInt(1 << 30),
+      secretIndex: widget.fixedSecretIndex,
+    );
+  }
+
+  void _restart(Map<String, dynamic> json) => setState(() {
+    _round = _newRound(json);
+    _log.clear();
+    _note = '';
+  });
+
+  void _ask(int i) {
+    final r = _round!;
+    final yes = r.ask(i);
+    if (yes == null) return;
     setState(() {
-      _game = _newRound(unit);
-      _pending = null;
-      _log.clear();
+      _log.insert(0, '问：${r.questions[i].text}　答：${yes ? '是' : '否'}');
+      _note = yes ? '是！不符合的卡片变灰了。' : '不是。符合的卡片变灰了。';
     });
   }
 
-  void _confirmAsk() {
-    final q = _pending!;
-    final game = _game!;
+  void _hint() {
+    final r = _round!;
+    final i = r.hint();
     setState(() {
-      _pending = null;
-      final yes = game.ask(q);
-      _log.insert(0, '问：${q.text}  系统答：${yes ? '是' : '否'}');
+      _note = i == null
+          ? '问题差不多问完了，可以直接点图猜。'
+          : '提示：试试问「${r.questions[i].text}」，能一下排除很多卡片。';
     });
   }
 
-  void _guess(GameItem w) {
-    final game = _game!;
+  void _guess(String w) {
+    final r = _round!;
+    final ok = r.guess(w);
     setState(() {
-      _pending = null;
-      final ok = game.guess(w);
-      _log.insert(0, '直接猜：${w.text}  →  ${ok ? '猜对了！' : '不对'}');
+      _log.insert(0, '猜：$w　${ok ? '猜对了！' : '不对，这张卡片排除了。'}');
+      _note = ok ? '' : '不对，这张排除了，再想想。';
     });
   }
 
@@ -79,155 +107,146 @@ class _GuessGamePageState extends State<GuessGamePage> {
         title: const Text('20 个问题'),
         actions: [englishReportButton(gameId: 'guess_game')],
       ),
-      body: FutureBuilder<Unit>(
+      body: FutureBuilder<(Unit, Map<String, dynamic>)>(
         future: _future,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
             return Center(child: Text('加载失败：${snapshot.error}'));
           }
-          if (!snapshot.hasData) {
-            return const LxLoadingView();
-          }
-          final unit = snapshot.data!;
-          final game = _game ??= _newRound(unit);
-          if (game.isOver) {
-            final answer = game.reveal();
-            return EnglishSettlement(
-              key: const ValueKey('guess-game-result'),
-              firstTryCorrect: game.isWon ? 1 : 0,
-              total: 1,
-              learned: [
-                SettlementLearnedItem(
-                  title: answer.text,
-                  explanation: answer.detail.isEmpty
-                      ? answer.text
-                      : '${answer.text}：${answer.detail}',
-                ),
-              ],
-              onReplay: () => _restart(unit),
-              onBack: () => Navigator.of(context).maybePop(),
+          if (!snapshot.hasData) return const LxLoadingView();
+          final (unit, json) = snapshot.data!;
+          final r = _round ??= _newRound(json);
+          if (r == null) {
+            return const Center(
+              key: Key('guess-empty'),
+              child: Text('这个单元暂时没有 20 个问题'),
             );
           }
-          final theme = Theme.of(context);
-          final questions = game.availableQuestions().take(8).toList();
-          final candidates = game.remainingCandidates;
-          final allWords = wordsToItems(unit.words);
-          final possible = allWords.where(game.candidatesContain).toList();
-          return ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              // 玩法说明：页面本身要能看懂在玩什么。
-              LxCard(
-                padding: const EdgeInsets.all(12),
-                child: Text(
-                  '系统想好了一个本单元的英文单词。选一个「是/否」问题提问，缩小范围；候选词少的时候可以直接猜。最多问 ${KitGuessRound.defaultMax} 次。',
-                  style: theme.textTheme.bodyMedium,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                '已问 ${game.asked}/${KitGuessRound.defaultMax}　还剩 $candidates 个候选词',
-                style: theme.textTheme.titleMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 8),
-              // 候选词默认收起：展开后会直接看到全部答案范围，失去玩的意义。
-              LxCard(
-                padding: EdgeInsets.zero,
-                child: Material(
-                  type: MaterialType.transparency,
-                  child: ExpansionTile(
-                    shape: const Border(),
-                    collapsedShape: const Border(),
-                    initiallyExpanded: false,
-                    title: Text('剩余候选词（$candidates）'),
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                        child: Text(
-                          possible.map((w) => w.text).join('、'),
-                          style: theme.textTheme.bodyLarge,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              if (!game.isOver) ...[
-                if (_pending != null)
-                  LxCard(
-                    padding: const EdgeInsets.all(12),
-                    child: Padding(
-                      padding: EdgeInsets.zero,
-                      child: Column(
-                        children: [
-                          Text(
-                            '确定问：${_pending!.text}',
-                            style: theme.textTheme.titleSmall,
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 8),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              LxButton.secondary(
-                                label: '取消',
-                                expand: false,
-                                onPressed: () =>
-                                    setState(() => _pending = null),
-                              ),
-                              const SizedBox(width: 12),
-                              LxButton.primary(
-                                label: '确定提问',
-                                expand: false,
-                                onPressed: _confirmAsk,
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                const SizedBox(height: 8),
-                Text('选一个问题问：', style: theme.textTheme.titleSmall),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final q in questions)
-                      LxButton.secondary(
-                        label: q.text,
-                        expand: false,
-                        onPressed: () => setState(() => _pending = q),
-                      ),
-                  ],
-                ),
-                if (candidates <= 6) ...[
-                  const SizedBox(height: 16),
-                  Text('或者直接猜：', style: theme.textTheme.titleSmall),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final w in possible)
-                        LxButton.secondary(
-                          label: w.text,
-                          expand: false,
-                          onPressed: () => _guess(w),
-                        ),
-                    ],
-                  ),
-                ],
-              ],
-              const SizedBox(height: 16),
-              for (final line in _log) Text(line),
-            ],
-          );
+          if (r.over) return _result(r, unit, json);
+          return _play(r);
         },
       ),
     );
   }
+
+  Widget _result(PictureGuessRound r, Unit unit, Map<String, dynamic> json) {
+    final zh = <String, String>{
+      for (final w in unit.words) w.en.toLowerCase(): w.zh,
+    };
+    final z = zh[r.secret.toLowerCase()];
+    return EnglishSettlement(
+      key: const ValueKey('guess-game-result'),
+      firstTryCorrect: r.won && r.wrong == 0 ? 1 : 0,
+      total: 1,
+      learned: [
+        SettlementLearnedItem(
+          title: r.secret,
+          explanation: z == null ? r.secret : '${r.secret}：$z',
+        ),
+      ],
+      onReplay: () => _restart(json),
+      onBack: () => Navigator.of(context).maybePop(),
+    );
+  }
+
+  Widget _play(PictureGuessRound r) {
+    final theme = Theme.of(context);
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          LxCard(
+            padding: const EdgeInsets.all(12),
+            child: Text(
+              '系统藏了一张图片卡。选一个「是/否」问题问问看，不符合的卡片会变灰；最多问 ${r.maxQuestions} 个问题，然后点图猜。猜错 ${r.maxWrong} 次这一局就结束。',
+              key: const Key('guess-intro'),
+              style: theme.textTheme.bodyMedium,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            '已问 ${r.asked}/${r.maxQuestions}　还剩 ${r.alive.length} 张可能的卡片',
+            key: const Key('guess-progress'),
+            style: theme.textTheme.titleMedium,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final w in r.cards) _card(w, r.isAlive(w), () => _guess(w)),
+            ],
+          ),
+          if (_note.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              _note,
+              key: const Key('guess-note'),
+              textAlign: TextAlign.center,
+            ),
+          ],
+          const SizedBox(height: 12),
+          Text(
+            r.canAsk ? '选一个问题问：' : '问题问完了，点图猜一猜：',
+            style: theme.textTheme.titleSmall,
+          ),
+          const SizedBox(height: 8),
+          if (r.canAsk)
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (var i = 0; i < r.questions.length; i++)
+                  if (!r.wasAsked(i))
+                    LxButton.secondary(
+                      key: Key('guess-q-$i'),
+                      label: r.questions[i].text,
+                      expand: false,
+                      onPressed: () => _ask(i),
+                    ),
+              ],
+            ),
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: LxButton.secondary(
+              key: const Key('guess-hint'),
+              label: '提示',
+              expand: false,
+              onPressed: _hint,
+            ),
+          ),
+          const SizedBox(height: 12),
+          for (final line in _log) Text(line),
+        ],
+      ),
+    );
+  }
+
+  Widget _card(String word, bool alive, VoidCallback onTap) => Opacity(
+    opacity: alive ? 1 : 0.25,
+    child: InkWell(
+      key: Key('guess-card-$word'),
+      onTap: alive ? onTap : null,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        width: 84,
+        padding: const EdgeInsets.all(6),
+        decoration: BoxDecoration(
+          border: Border.all(color: const Color(0xFFBDBDBD)),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          children: [
+            wordArtPicture(word, size: 60),
+            const SizedBox(height: 4),
+            Text(word, style: Theme.of(context).textTheme.bodySmall),
+          ],
+        ),
+      ),
+    ),
+  );
 }

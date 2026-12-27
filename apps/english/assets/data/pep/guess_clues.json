@@ -1,0 +1,339 @@
+{
+ "edition": "pep",
+ "authored_by": "ai",
+ "validation": "passed",
+ "note": "20 个问题（EN-T-618）：每单元 6–8 张图片卡，系统藏一张；玩家用「是/否」问题（最多 4 个）排除卡片，再点图猜。questions[].yes 列出答案为「是」的卡片；新单元只改此文件。",
+ "units": {
+  "unit1": {
+   "cards": [
+    "ear",
+    "eye",
+    "hand",
+    "mouth",
+    "arm",
+    "friend"
+   ],
+   "questions": [
+    {
+     "text": "它长在头上吗？",
+     "yes": [
+      "ear",
+      "eye",
+      "mouth"
+     ]
+    },
+    {
+     "text": "我们身上有两个吗？",
+     "yes": [
+      "ear",
+      "eye",
+      "hand",
+      "arm"
+     ]
+    },
+    {
+     "text": "它是人吗？",
+     "yes": [
+      "friend"
+     ]
+    },
+    {
+     "text": "它能拿东西吗？",
+     "yes": [
+      "hand",
+      "arm"
+     ]
+    },
+    {
+     "text": "它能用来听声音吗？",
+     "yes": [
+      "ear"
+     ]
+    },
+    {
+     "text": "它能用来看东西吗？",
+     "yes": [
+      "eye"
+     ]
+    }
+   ]
+  },
+  "unit2": {
+   "cards": [
+    "grandmother",
+    "grandfather",
+    "mother",
+    "father",
+    "sister",
+    "brother",
+    "baby",
+    "uncle"
+   ],
+   "questions": [
+    {
+     "text": "他是男的吗？",
+     "yes": [
+      "grandfather",
+      "father",
+      "brother",
+      "uncle"
+     ]
+    },
+    {
+     "text": "他（她）比爸爸妈妈年纪还大吗？",
+     "yes": [
+      "grandmother",
+      "grandfather"
+     ]
+    },
+    {
+     "text": "他（她）和爸爸妈妈是同一辈吗？",
+     "yes": [
+      "mother",
+      "father",
+      "uncle"
+     ]
+    },
+    {
+     "text": "他（她）是小孩吗？",
+     "yes": [
+      "sister",
+      "brother",
+      "baby"
+     ]
+    },
+    {
+     "text": "他（她）是女的吗？",
+     "yes": [
+      "grandmother",
+      "mother",
+      "sister",
+      "baby"
+     ]
+    },
+    {
+     "text": "他（她）是最小的宝宝吗？",
+     "yes": [
+      "baby"
+     ]
+    }
+   ]
+  },
+  "unit3": {
+   "cards": [
+    "cat",
+    "dog",
+    "bird",
+    "rabbit",
+    "fish",
+    "panda",
+    "elephant",
+    "monkey"
+   ],
+   "questions": [
+    {
+     "text": "它常被养在家里吗？",
+     "yes": [
+      "cat",
+      "dog",
+      "rabbit",
+      "fish"
+     ]
+    },
+    {
+     "text": "它的体型很大吗？",
+     "yes": [
+      "elephant",
+      "panda"
+     ]
+    },
+    {
+     "text": "它会飞吗？",
+     "yes": [
+      "bird"
+     ]
+    },
+    {
+     "text": "它生活在水里吗？",
+     "yes": [
+      "fish"
+     ]
+    },
+    {
+     "text": "它有长长的耳朵吗？",
+     "yes": [
+      "rabbit"
+     ]
+    },
+    {
+     "text": "它喜欢爬树吗？",
+     "yes": [
+      "monkey"
+     ]
+    }
+   ]
+  },
+  "unit4": {
+   "cards": [
+    "apple",
+    "banana",
+    "grape",
+    "orange",
+    "flower",
+    "tree",
+    "grass",
+    "water"
+   ],
+   "questions": [
+    {
+     "text": "它能当水果吃吗？",
+     "yes": [
+      "apple",
+      "banana",
+      "grape",
+      "orange"
+     ]
+    },
+    {
+     "text": "它是圆圆的吗？",
+     "yes": [
+      "apple",
+      "grape",
+      "orange"
+     ]
+    },
+    {
+     "text": "它是一种植物吗？",
+     "yes": [
+      "flower",
+      "tree",
+      "grass"
+     ]
+    },
+    {
+     "text": "它是黄色长长的吗？",
+     "yes": [
+      "banana"
+     ]
+    },
+    {
+     "text": "它很高大吗？",
+     "yes": [
+      "tree"
+     ]
+    },
+    {
+     "text": "它能喝吗？",
+     "yes": [
+      "water"
+     ]
+    }
+   ]
+  },
+  "unit5": {
+   "cards": [
+    "red",
+    "yellow",
+    "green",
+    "blue",
+    "black",
+    "white",
+    "pink",
+    "orange"
+   ],
+   "questions": [
+    {
+     "text": "它是暖色（像火和太阳）吗？",
+     "yes": [
+      "red",
+      "yellow",
+      "orange",
+      "pink"
+     ]
+    },
+    {
+     "text": "它像天空和大海吗？",
+     "yes": [
+      "blue"
+     ]
+    },
+    {
+     "text": "它像草地和树叶吗？",
+     "yes": [
+      "green"
+     ]
+    },
+    {
+     "text": "它像雪和牛奶吗？",
+     "yes": [
+      "white"
+     ]
+    },
+    {
+     "text": "它像夜晚一样黑吗？",
+     "yes": [
+      "black"
+     ]
+    },
+    {
+     "text": "它像香蕉和太阳吗？",
+     "yes": [
+      "yellow"
+     ]
+    }
+   ]
+  },
+  "unit6": {
+   "cards": [
+    "one",
+    "three",
+    "five",
+    "seven",
+    "eight",
+    "ten"
+   ],
+   "questions": [
+    {
+     "text": "它比 4 小吗？",
+     "yes": [
+      "one",
+      "three"
+     ]
+    },
+    {
+     "text": "它比 6 大吗？",
+     "yes": [
+      "seven",
+      "eight",
+      "ten"
+     ]
+    },
+    {
+     "text": "它是 5 吗？",
+     "yes": [
+      "five"
+     ]
+    },
+    {
+     "text": "它是 10 吗？",
+     "yes": [
+      "ten"
+     ]
+    },
+    {
+     "text": "它的英文以 t 开头吗？",
+     "yes": [
+      "three",
+      "ten"
+     ]
+    },
+    {
+     "text": "它是 8 吗？",
+     "yes": [
+      "eight"
+     ]
+    }
+   ]
+  }
+ }
+}
