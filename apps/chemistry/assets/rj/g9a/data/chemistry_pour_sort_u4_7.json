@@ -203,6 +203,83 @@
       ]
     },
     {
+      "id": "ps4-u04-k003-l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
+      "level": 2,
+      "title": "倒水分类：过滤、吸附、蒸馏各怎么做",
+      "explain": "过滤靠漏斗和滤纸分开不溶物；吸附靠活性炭的疏松多孔结构；蒸馏靠加热汽化再冷凝。",
+      "bottles": [
+        {
+          "id": "filter",
+          "name": "过滤"
+        },
+        {
+          "id": "adsorb",
+          "name": "吸附"
+        },
+        {
+          "id": "distill",
+          "name": "蒸馏"
+        }
+      ],
+      "items": [
+        {
+          "id": "f1",
+          "label": "用玻璃棒引流，把泥沙水倒进漏斗",
+          "bottle": "filter",
+          "why": "过滤时要用玻璃棒引流。"
+        },
+        {
+          "id": "f2",
+          "label": "漏斗里的液面低于滤纸边缘",
+          "bottle": "filter",
+          "why": "这是过滤操作的要点之一。"
+        },
+        {
+          "id": "f3",
+          "label": "滤纸上留下泥沙，下面流出较清的水",
+          "bottle": "filter",
+          "why": "过滤把不溶于水的固体留在滤纸上。"
+        },
+        {
+          "id": "a1",
+          "label": "把活性炭放进红墨水里，颜色变浅",
+          "bottle": "adsorb",
+          "why": "活性炭疏松多孔，能吸附色素。"
+        },
+        {
+          "id": "a2",
+          "label": "自制净水器里放一层活性炭",
+          "bottle": "adsorb",
+          "why": "活性炭层吸附水中的色素和异味。"
+        },
+        {
+          "id": "a3",
+          "label": "利用物质表面把杂质吸住",
+          "bottle": "adsorb",
+          "why": "吸附就是把杂质吸附在物质表面。"
+        },
+        {
+          "id": "d1",
+          "label": "给水加热，使水沸腾变成水蒸气",
+          "bottle": "distill",
+          "why": "蒸馏先加热使水汽化。"
+        },
+        {
+          "id": "d2",
+          "label": "水蒸气遇冷凝结成水珠被收集",
+          "bottle": "distill",
+          "why": "蒸馏再把水蒸气冷凝成液态水。"
+        },
+        {
+          "id": "d3",
+          "label": "得到的水几乎不含杂质",
+          "bottle": "distill",
+          "why": "蒸馏水是净化程度最高的水。"
+        }
+      ]
+    },
+    {
       "id": "ps4-u04-k003-l3",
       "knowledgePointId": "chemistry.g9.v1.u04.k003",
       "level": 3,
