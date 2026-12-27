@@ -598,7 +598,81 @@
         "page": "ch04_boss",
         "title": "第四章 章 Boss：光现象综合挑战"
       },
-      "thumb": "art/ch04.svg"
+      "thumb": "art/ch04.svg",
+      "storyFilm": {
+        "id": "physics.pep.g8a.ch04.story",
+        "title": "镜子迷宫",
+        "url": "ph/ph-ch4-story-01-1338cdec-v2.mp4",
+        "durationSec": 111,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 8540,
+            "text": "学五种光现象"
+          },
+          {
+            "startMs": 8540,
+            "endMs": 16620,
+            "text": "漆黑的迷宫"
+          },
+          {
+            "startMs": 16620,
+            "endMs": 24580,
+            "text": "光沿直线传播"
+          },
+          {
+            "startMs": 24580,
+            "endMs": 33160,
+            "text": "镜子把光反射回来"
+          },
+          {
+            "startMs": 33160,
+            "endMs": 40410,
+            "text": "反射角等于入射角"
+          },
+          {
+            "startMs": 40410,
+            "endMs": 45120,
+            "text": "像和物大小相等"
+          },
+          {
+            "startMs": 45120,
+            "endMs": 51540,
+            "text": "像和物到镜面距离相等"
+          },
+          {
+            "startMs": 51540,
+            "endMs": 58370,
+            "text": "平面镜成虚像"
+          },
+          {
+            "startMs": 58370,
+            "endMs": 67080,
+            "text": "光的折射"
+          },
+          {
+            "startMs": 67080,
+            "endMs": 75660,
+            "text": "折射角小于入射角"
+          },
+          {
+            "startMs": 75660,
+            "endMs": 85580,
+            "text": "池底看起来变浅"
+          },
+          {
+            "startMs": 85580,
+            "endMs": 99870,
+            "text": "光的色散"
+          },
+          {
+            "startMs": 99870,
+            "endMs": 108540,
+            "text": "灯灯走出了迷宫"
+          }
+        ],
+        "version": 2
+      }
     },
     {
       "code": "ch05",
@@ -692,7 +766,76 @@
         "page": "ch05_boss",
         "title": "第五章 章 Boss：透镜综合挑战"
       },
-      "thumb": "art/ch05.svg"
+      "thumb": "art/ch05.svg",
+      "storyFilm": {
+        "id": "physics.pep.g8a.ch05.story",
+        "title": "模糊的花园",
+        "url": "ph/ph-ch5-story-01-a983a7e9-v1.mp4",
+        "durationSec": 115,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 10460,
+            "text": "学透镜和成像规律"
+          },
+          {
+            "startMs": 10460,
+            "endMs": 25460,
+            "text": "花忽大忽小、忽正忽倒"
+          },
+          {
+            "startMs": 25460,
+            "endMs": 37000,
+            "text": "凸透镜会聚光"
+          },
+          {
+            "startMs": 37000,
+            "endMs": 43040,
+            "text": "凹透镜发散光"
+          },
+          {
+            "startMs": 43040,
+            "endMs": 50960,
+            "text": "倒立、缩小的实像"
+          },
+          {
+            "startMs": 50960,
+            "endMs": 62920,
+            "text": "倒立、放大的实像"
+          },
+          {
+            "startMs": 62920,
+            "endMs": 71750,
+            "text": "正立、放大的虚像"
+          },
+          {
+            "startMs": 71750,
+            "endMs": 80630,
+            "text": "眼睛像一架照相机"
+          },
+          {
+            "startMs": 80630,
+            "endMs": 87510,
+            "text": "近视戴凹透镜"
+          },
+          {
+            "startMs": 87510,
+            "endMs": 93430,
+            "text": "远视戴凸透镜"
+          },
+          {
+            "startMs": 93430,
+            "endMs": 103470,
+            "text": "花园清楚了"
+          },
+          {
+            "startMs": 103470,
+            "endMs": 112430,
+            "text": "物距决定成像"
+          }
+        ],
+        "version": 1
+      }
     },
     {
       "code": "ch06",
