@@ -97,6 +97,71 @@
       "hand",
       "arm"
      ]
+    },
+    {
+     "item": "ear",
+     "slot": "ear",
+     "prompt": "ear",
+     "audio": "ear",
+     "options": [
+      "ear",
+      "eye",
+      "mouth",
+      "hand",
+      "arm"
+     ]
+    },
+    {
+     "item": "eye",
+     "slot": "eye",
+     "prompt": "eye",
+     "audio": "eye",
+     "options": [
+      "ear",
+      "eye",
+      "mouth",
+      "hand",
+      "arm"
+     ]
+    },
+    {
+     "item": "mouth",
+     "slot": "mouth",
+     "prompt": "mouth",
+     "audio": "mouth",
+     "options": [
+      "ear",
+      "eye",
+      "mouth",
+      "hand",
+      "arm"
+     ]
+    },
+    {
+     "item": "hand",
+     "slot": "hand",
+     "prompt": "hand",
+     "audio": "hand",
+     "options": [
+      "ear",
+      "eye",
+      "mouth",
+      "hand",
+      "arm"
+     ]
+    },
+    {
+     "item": "arm",
+     "slot": "arm",
+     "prompt": "arm",
+     "audio": "arm",
+     "options": [
+      "ear",
+      "eye",
+      "mouth",
+      "hand",
+      "arm"
+     ]
     }
    ]
   },
