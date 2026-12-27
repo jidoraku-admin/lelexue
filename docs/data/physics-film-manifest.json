@@ -30,11 +30,11 @@
    "unit": 3,
    "title": "物态变化",
    "storyFilm": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch03.story",
+    "version": 1,
+    "file": "ph/ph-ch3-story-01-10a0c5b8-v1.mp4",
+    "subtitleFile": "ph/ph-ch3-story-01-10a0c5b8-v1.vtt"
    }
   },
   {
