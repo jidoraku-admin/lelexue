@@ -436,9 +436,9 @@
       "unit": 4,
       "storyFilm": {
         "id": "chinese.tongbian.g3a.u04.story",
-        "version": 1,
-        "file": "ch/ch-u4-story-01-5efc7696-v1.mp4",
-        "captions": "ch/ch-u4-story-01-5efc7696-v1.vtt",
+        "version": 9,
+        "file": "ch/ch-u4-story-01-dd9cfd9f-v9e.mp4",
+        "captions": "ch/ch-u4-story-01-dd9cfd9f-v9e.vtt",
         "reviewedBy": "自查定稿，未经真人签字",
         "reviewedAt": "2026-12-26",
         "status": "已定稿"
@@ -448,9 +448,9 @@
       "unit": 5,
       "storyFilm": {
         "id": "chinese.tongbian.g3a.u05.story",
-        "version": 1,
-        "file": "ch/ch-u5-story-01-84def556-v1.mp4",
-        "captions": "ch/ch-u5-story-01-84def556-v1.vtt",
+        "version": 7,
+        "file": "ch/ch-u5-story-01-736a5b23-v7e.mp4",
+        "captions": "ch/ch-u5-story-01-736a5b23-v7e.vtt",
         "reviewedBy": "自查定稿，未经真人签字",
         "reviewedAt": "2026-12-26",
         "status": "已定稿"
@@ -459,37 +459,37 @@
     {
       "unit": 6,
       "storyFilm": {
-        "id": null,
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "id": "chinese.tongbian.g3a.u06.story",
+        "version": 8,
+        "file": "ch/ch-u6-story-01-fbfedd32-v8e.mp4",
+        "captions": "ch/ch-u6-story-01-fbfedd32-v8e.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
       "unit": 7,
       "storyFilm": {
-        "id": null,
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "id": "chinese.tongbian.g3a.u07.story",
+        "version": 12,
+        "file": "ch/ch-u7-story-01-940b521a-v12e.mp4",
+        "captions": "ch/ch-u7-story-01-940b521a-v12e.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     },
     {
       "unit": 8,
       "storyFilm": {
-        "id": null,
-        "version": null,
-        "file": null,
-        "captions": null,
-        "reviewedBy": null,
-        "reviewedAt": null,
-        "status": "待片"
+        "id": "chinese.tongbian.g3a.u08.story",
+        "version": 6,
+        "file": "ch/ch-u8-story-01-6876f426-v6e.mp4",
+        "captions": "ch/ch-u8-story-01-6876f426-v6e.vtt",
+        "reviewedBy": "自查定稿，未经真人签字",
+        "reviewedAt": "2026-12-26",
+        "status": "已定稿"
       }
     }
   ],
