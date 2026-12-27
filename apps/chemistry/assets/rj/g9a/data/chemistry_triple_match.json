@@ -1212,6 +1212,18 @@
       ]
     },
     {
+      "id": "tm-u04-k008-b",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 2,
+      "title": "三合一消除：算出元素的化合价",
+      "explain": "用“代数和为 0”求化合价：先写出已知的氢 +1、氧 -2、钠 +1，再算出未知元素。",
+      "groups": [
+        {"id": "val2-h2o", "name": "氢元素为 +1 价", "symbol": "H₂O 中氢元素", "picture": "💧", "reason": "氧为 -2 价，水中氢与氧的化合价代数和为 0，每个氢为 +1 价。"},
+        {"id": "val2-fe2o3", "name": "铁元素为 +3 价", "symbol": "Fe₂O₃ 中铁元素", "picture": "🟫", "reason": "三个氧共 -6，两个铁要共 +6，所以每个铁为 +3 价。"},
+        {"id": "val2-nacl", "name": "氯元素为 -1 价", "symbol": "NaCl 中氯元素", "picture": "🧂", "reason": "钠为 +1 价，根据代数和为 0，氯为 -1 价。"}
+      ]
+    },
+    {
       "id": "tm-u02-k016",
       "knowledgePointId": "chemistry.g9.v1.u02.k016",
       "level": 1,
