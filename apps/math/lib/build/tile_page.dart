@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
+import 'learned_knowledge.dart';
 import 'math_settlement.dart';
 import 'tile_judge.dart';
 
@@ -174,22 +175,29 @@ class _TilePracticePageState extends State<TilePracticePage> {
                               Positioned(
                                 left: c * cellSize,
                                 top: r * cellSize,
-                                child: GestureDetector(
-                                  behavior: HitTestBehavior.opaque,
-                                  onTap: () => _tapCell((r, c)),
-                                  child: Container(
-                                    key: Key('tile-cell-$r-$c'),
-                                    width: cellSize,
-                                    height: cellSize,
-                                    decoration: BoxDecoration(
-                                      color: _cellColor(
-                                        (r, c),
-                                        item,
-                                        covered,
-                                        result,
-                                      ),
-                                      border: Border.all(
-                                        color: const Color(0xFFB0BEC5),
+                                child: Semantics(
+                                  label:
+                                      '第${r + 1}行第${c + 1}列，'
+                                      '${covered.contains((r, c)) ? '已摆方块' : '空格'}',
+                                  button: true,
+                                  excludeSemantics: true,
+                                  child: GestureDetector(
+                                    behavior: HitTestBehavior.opaque,
+                                    onTap: () => _tapCell((r, c)),
+                                    child: Container(
+                                      key: Key('tile-cell-$r-$c'),
+                                      width: cellSize,
+                                      height: cellSize,
+                                      decoration: BoxDecoration(
+                                        color: _cellColor(
+                                          (r, c),
+                                          item,
+                                          covered,
+                                          result,
+                                        ),
+                                        border: Border.all(
+                                          color: const Color(0xFFB0BEC5),
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -221,22 +229,32 @@ class _TilePracticePageState extends State<TilePracticePage> {
                                 opacity: .7,
                               ),
                               childWhenDragging: const SizedBox.shrink(),
-                              child: GestureDetector(
-                                key: Key('tile-pick-${p.id}'),
-                                onTap: () => setState(() {
-                                  _selected = _selected == p.id ? null : p.id;
-                                  _placeHint = null;
-                                }),
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    border: _selected == p.id
-                                        ? Border.all(
-                                            color: const Color(0xFFFFB300),
-                                            width: 3,
-                                          )
-                                        : null,
+                              child: Semantics(
+                                label:
+                                    '拼块，共${p.cells.length}格'
+                                    '${_selected == p.id ? '，已选中' : ''}',
+                                button: true,
+                                excludeSemantics: true,
+                                child: GestureDetector(
+                                  key: Key('tile-pick-${p.id}'),
+                                  onTap: () => setState(() {
+                                    _selected = _selected == p.id ? null : p.id;
+                                    _placeHint = null;
+                                  }),
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      border: _selected == p.id
+                                          ? Border.all(
+                                              color: const Color(0xFFFFB300),
+                                              width: 3,
+                                            )
+                                          : null,
+                                    ),
+                                    child: _PieceShape(
+                                      piece: p,
+                                      size: cellSize,
+                                    ),
                                   ),
-                                  child: _PieceShape(piece: p, size: cellSize),
                                 ),
                               ),
                             ),
@@ -477,19 +495,12 @@ class _TileSeriesPageState extends State<TileSeriesPage> {
       return mathSettlement(
         prefix: 'tile',
         tracker: _tracker,
-        learned: mathLearnedItems([
-          for (var i = 0; i < widget.items.length; i++)
-            (title: '拼放第 ${i + 1} 关', hint: widget.items[i].prompt),
-        ]),
+        learned: knowledgeItems([
+          for (final it in widget.items) it.prompt,
+        ], tileKnowledge),
         firstTryCorrect: _roundCorrect,
         total: _roundTotal,
-        onReplay: () => setState(() {
-          _index = 0;
-          _missed = false;
-          _solved = false;
-          _roundCorrect = 0;
-          _roundTotal = 0;
-        }),
+        // 换不了题的玩法不放「再玩一组」，与其他玩法统一（MA-185 ⑦）。
       );
     }
     final item = widget.items[_index];

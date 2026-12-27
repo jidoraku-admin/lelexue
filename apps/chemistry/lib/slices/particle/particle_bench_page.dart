@@ -5,6 +5,7 @@ import '../../content/particle_bench_model.dart';
 import '../../scoring/chemistry_scoring.dart';
 import '../chem_settlement.dart';
 import '../report_entry.dart';
+import 'electrolysis_play.dart';
 import 'particle_table.dart';
 
 /// C-R8 粒子/配平台：往台面加减粒子，搭出目标或配平，点「检查」看哪条规则没满足。
@@ -41,6 +42,8 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
   bool _scored = false;
   bool _done = false;
   bool _firstOk = false;
+  int _elOk = 0; // 水通电：送对的次数
+  int _elTotal = 0; // 水通电：送对加送错的次数，用来给结算页算星
   List<ParticleRule> _failed = const [];
 
   void _add(String id, int d) {
@@ -49,6 +52,25 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
       final v = (_state[id] ?? 0) + d;
       _state[id] = v < 0 ? 0 : (v > 12 ? 12 : v);
     });
+  }
+
+  /// 水通电的操作玩法做完：全程没送错管才算第一次就对，计一次作答。
+  void _electrolysisSolved(bool noMistake, int okSends, int mistakes) {
+    final t = widget.task;
+    _elOk = okSends;
+    _elTotal = okSends + mistakes;
+    if (!_scored) {
+      _scored = true;
+      _firstOk = noMistake;
+      widget.scoring.recordAnswer(
+        knowledgePointId: t.knowledgePointId,
+        level: 1,
+        correct: noMistake,
+        answeredAt: DateTime.now().toUtc(),
+        questionId: t.id,
+      );
+    }
+    setState(() => _done = true);
   }
 
   void _check() {
@@ -137,8 +159,8 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
             ),
             Expanded(
               child: ChemSettlement(
-                firstTryCorrect: _firstOk ? 1 : 0,
-                total: 1,
+                firstTryCorrect: _elTotal > 0 ? _elOk : (_firstOk ? 1 : 0),
+                total: _elTotal > 0 ? _elTotal : 1,
                 learned: [
                   SettlementLearnedItem(title: t.title, explanation: t.explain),
                 ],
@@ -224,6 +246,20 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
   }
 
   Widget _content(ParticleTask t) {
+    if (t.mode == 'electrolysis') {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (widget.runLabel != null) ...[
+            Text(widget.runLabel!, key: const Key('particle-run-label')),
+            const SizedBox(height: 8),
+          ],
+          ElectrolysisPlay(onSolved: _electrolysisSolved),
+          const SizedBox(height: 12),
+          const Text('仅作教材实验示意，不在家操作', style: TextStyle(color: LxColors.text)),
+        ],
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

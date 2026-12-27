@@ -154,21 +154,22 @@ class _RuinFixPageState extends State<RuinFixPage> {
               runSpacing: 8,
               children: [
                 for (final c in r.candidates)
-                  OutlinedButton(
+                  LxButton.secondary(
                     key: Key('ruin-cand-$c'),
+                    label: c,
+                    expand: false,
                     onPressed: () => _place(c),
-                    child: Text(c),
                   ),
               ],
             )
           else
-            FilledButton(
+            LxButton.primary(
               key: const Key('ruin-next'),
+              label: r.index + 1 >= r.total ? '看结果' : '下一块石板',
               onPressed: () => setState(() {
                 r.next();
                 _note = '';
               }),
-              child: Text(r.index + 1 >= r.total ? '看结果' : '下一块石板'),
             ),
         ],
       ),

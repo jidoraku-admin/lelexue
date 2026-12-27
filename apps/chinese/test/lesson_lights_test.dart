@@ -25,4 +25,48 @@ void main() {
     expect(icons[0].color, LxColors.sun);
     expect(icons[1].color, LxColors.starOff);
   });
+
+  testWidgets('CH-203：点灯回调灯名；没传回调时不可点', (t) async {
+    final taps = <String>[];
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: LessonLights(
+            learned: false,
+            practiced: false,
+            challenged: false,
+            onTap: taps.add,
+          ),
+        ),
+      ),
+    );
+    await t.tap(find.byKey(const ValueKey('lamp-tap-学')));
+    await t.tap(find.byKey(const ValueKey('lamp-tap-练')));
+    await t.tap(find.byKey(const ValueKey('lamp-tap-闯')));
+    expect(taps, ['学', '练', '闯']);
+    await t.pumpWidget(_w(false, false, false));
+    expect(find.byKey(const ValueKey('lamp-tap-学')), findsNothing);
+  });
+
+  testWidgets('CH-203：点灯回调灯名；没传回调时不可点', (t) async {
+    final taps = <String>[];
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: LessonLights(
+            learned: false,
+            practiced: false,
+            challenged: false,
+            onTap: taps.add,
+          ),
+        ),
+      ),
+    );
+    await t.tap(find.byKey(const ValueKey('lamp-tap-学')));
+    await t.tap(find.byKey(const ValueKey('lamp-tap-练')));
+    await t.tap(find.byKey(const ValueKey('lamp-tap-闯')));
+    expect(taps, ['学', '练', '闯']);
+    await t.pumpWidget(_w(false, false, false));
+    expect(find.byKey(const ValueKey('lamp-tap-学')), findsNothing);
+  });
 }

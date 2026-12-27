@@ -284,10 +284,10 @@
       "title": "多位数乘一位数",
       "storyFilm": {
         "workId": "math.g3.v1.u04.story",
-        "status": "待片",
-        "version": null,
-        "file": null,
-        "subtitle": null
+        "status": "已定稿",
+        "version": 1,
+        "file": "ma/ma-u4-story-01-769c8ccb-v1.mp4",
+        "subtitle": "ma/ma-u4-story-01-769c8ccb-v1.vtt"
       },
       "lessons": [
         {
@@ -407,10 +407,10 @@
       "title": "线和角",
       "storyFilm": {
         "workId": "math.g3.v1.u05.story",
-        "status": "待片",
-        "version": null,
-        "file": null,
-        "subtitle": null
+        "status": "已定稿",
+        "version": 2,
+        "file": "ma/ma-u5-story-01-2a87736c-v2.mp4",
+        "subtitle": "ma/ma-u5-story-01-2a87736c-v2.vtt"
       },
       "lessons": [
         {
@@ -490,10 +490,10 @@
       "title": "分数的初步认识",
       "storyFilm": {
         "workId": "math.g3.v1.u06.story",
-        "status": "待片",
-        "version": null,
-        "file": null,
-        "subtitle": null
+        "status": "已定稿",
+        "version": 1,
+        "file": "ma/ma-u6-story-01-ec6c25ea-v1.mp4",
+        "subtitle": "ma/ma-u6-story-01-ec6c25ea-v1.vtt"
       },
       "lessons": [
         {
@@ -587,10 +587,10 @@
       "title": "复习与关联",
       "storyFilm": {
         "workId": "math.g3.v1.u07.story",
-        "status": "待片",
-        "version": null,
-        "file": null,
-        "subtitle": null
+        "status": "已定稿",
+        "version": 1,
+        "file": "ma/ma-u7-story-01-93ce8d5d-v1.mp4",
+        "subtitle": "ma/ma-u7-story-01-93ce8d5d-v1.vtt"
       },
       "lessons": [
         {

@@ -3,6 +3,7 @@
   "tasks": [
     {
       "id": "particle-u04-water-ratio",
+      "mode": "electrolysis",
       "knowledgePointId": "chemistry.g9.v1.u04.k002",
       "title": "粒子台：水通电后两极的气体",
       "groupSize": 1,

@@ -1,0 +1,14 @@
+{
+ "edition": "pep",
+ "authored_by": "ai",
+ "validation": "passed",
+ "note": "EN-T-654：unit2（家人图只差衣服颜色）和 unit6（数字用圆点难数）caption=true，每张图下加中文小标。寻宝配对（EN-T-642 重做）：每单元一个词池，词都在本单元词表里、有插画；一局两站（听音找图 5 个、看词找图 4 个），每站从词池里摆 9 张图。新课只改此文件（决定 0082）。",
+ "units": {
+  "unit1": {"words": ["ear", "eye", "mouth", "hand", "arm", "smile", "listen", "friend", "help", "share", "say", "name"]},
+  "unit2": {"words": ["grandmother", "grandfather", "mother", "father", "sister", "brother", "baby", "uncle", "aunt", "cousin"], "caption": true},
+  "unit3": {"words": ["dog", "cat", "bird", "rabbit", "fish", "panda", "elephant", "monkey", "tiger", "lion", "giraffe", "fox"]},
+  "unit4": {"words": ["apple", "banana", "grape", "orange", "flower", "tree", "grass", "water", "sun", "farm", "school", "garden"]},
+  "unit5": {"words": ["red", "yellow", "green", "blue", "black", "white", "pink", "purple", "brown", "bear", "duck", "sea"]},
+  "unit6": {"words": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "cake", "cut"], "caption": true}
+ }
+}

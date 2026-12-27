@@ -44,6 +44,9 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
   int _qMisses = 0;
   bool _idle = false;
   String _fixedZh = '';
+
+  /// 已找到错字母、还没选对正确字母的那一题（EN-T-646：先找错，再改对）。
+  SpellSpotItem? _pending;
   Timer? _idleTimer;
 
   /// 停顿多久后出手指提示。
@@ -52,7 +55,10 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
   @override
   void initState() {
     super.initState();
-    _seed = widget.seed;
+    // 没指定种子时每次进来随机，不再每次都是同样的 8 个词（EN-T-678）。
+    _seed = widget.seed != 0
+        ? widget.seed
+        : DateTime.now().millisecondsSinceEpoch % 100000 + 1;
   }
 
   @override
@@ -81,12 +87,34 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
     _firstTry = 0;
     _qMissed = false;
     _qMisses = 0;
+    _pending = null;
     _armIdle();
+  }
+
+  void _choose(String letter) {
+    final it = _pending;
+    if (it == null) return;
+    setState(() {
+      if (letter == it.word[it.wrongIndex]) {
+        _pending = null;
+        _fixedZh = it.zh;
+        _fixed = true;
+        _notice = null;
+        _qMisses = 0;
+        if (!_qMissed) _firstTry++;
+        _qMissed = false;
+      } else {
+        _qMissed = true;
+        _notice = '不是它。想一想，这个词怎么拼？';
+      }
+    });
   }
 
   void _tap(int i) {
     final r = _round!;
-    final zhNow = r.current?.zh ?? '';
+    if (_pending != null) return;
+    final cur = r.current;
+    final zhNow = cur?.zh ?? '';
     final res = r.tap(i);
     setState(() {
       _notice = res == SpotMove.wrong ? '这个字母没错，再看看别的。' : null;
@@ -98,10 +126,8 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
       if (res == SpotMove.right) {
         _idleTimer?.cancel();
         _fixedZh = zhNow;
-        _fixed = true;
+        _pending = cur;
         _qMisses = 0;
-        if (!_qMissed) _firstTry++;
-        _qMissed = false;
       }
     });
   }
@@ -148,12 +174,17 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
           );
         }
         // 刚改正的那题：r 已前进，展示刚学的正确词。
-        final String shown = _fixed ? r.learned.last : r.current!.shown;
-        final picture = _fixed ? r.learned.last : r.current!.word;
+        final pend = _pending;
+        final String shown = _fixed
+            ? r.learned.last
+            : (pend?.shown ?? r.current!.shown);
+        final picture = _fixed
+            ? r.learned.last
+            : (pend?.word ?? r.current!.word);
         // 手指提示：本题点错过，或停了一会儿没动，才指出错字母。
         final hinted = !_fixed && (_qMisses >= 1 || _idle) ? r.hint : null;
         final fingerAt = hinted;
-        final zh = _fixed ? _fixedZh : (r.current?.zh ?? '');
+        final zh = _fixed || pend != null ? _fixedZh : (r.current?.zh ?? '');
         return LessonScaffold(
           subject: 'english',
           title: '找拼写错',
@@ -165,7 +196,11 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text('有一个字母写错了，点出它。', textAlign: TextAlign.center),
+              Text(
+                pend != null ? '找到了！它应该改成哪个字母？' : '有一个字母写错了，点出它。',
+                key: const ValueKey('spell-spot-prompt'),
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 16),
               Center(child: wordArtPicture(picture, size: 64)),
               if (zh.isNotEmpty)
@@ -197,15 +232,21 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
                           style: OutlinedButton.styleFrom(
                             padding: EdgeInsets.zero,
                             side: BorderSide(
-                              width: hinted == i ? 3 : 1,
+                              width: hinted == i || pend?.wrongIndex == i
+                                  ? 3
+                                  : 1,
                               color: _fixed
                                   ? Colors.green
+                                  : pend?.wrongIndex == i
+                                  ? Colors.red
                                   : hinted == i
                                   ? Colors.orange
                                   : Colors.blue,
                             ),
                           ),
-                          onPressed: _fixed ? null : () => _tap(i),
+                          onPressed: _fixed || pend != null
+                              ? null
+                              : () => _tap(i),
                           child: Text(
                             shown[i],
                             style: TextStyle(
@@ -225,6 +266,23 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
                     _notice!,
                     key: const ValueKey('spell-spot-notice'),
                     textAlign: TextAlign.center,
+                  ),
+                ),
+              if (pend != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 12,
+                    children: [
+                      for (final o in pend.options)
+                        LxButton.secondary(
+                          key: ValueKey('spell-spot-opt-$o'),
+                          label: o,
+                          expand: false,
+                          onPressed: () => _choose(o),
+                        ),
+                    ],
                   ),
                 ),
               if (_fixed)

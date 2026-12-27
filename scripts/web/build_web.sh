@@ -38,6 +38,16 @@ build_app() {
   local app="$1" base="$2" sub="$3"
   echo "==> 构建 apps/$app，base href: $base"
   (cd "$ROOT/apps/$app" && "$FLUTTER" build web "$BUILD_MODE" --no-web-resources-cdn --base-href "$base" ${DEFINE_ARGS[@]+"${DEFINE_ARGS[@]}"})
+  # 产物检查（S-56-a）：必须自带 CanvasKit，且不得引用 Google CDN 上的 CanvasKit，否则连不上 gstatic 时整页空白。
+  local bw="$ROOT/apps/$app/build/web"
+  if [ ! -f "$bw/canvaskit/canvaskit.wasm" ]; then
+    echo "构建检查失败：apps/$app 产物缺少本地 canvaskit/canvaskit.wasm" >&2
+    exit 1
+  fi
+  if grep -q "www.gstatic.com/flutter-canvaskit" "$bw/main.dart.js"; then
+    echo "构建检查失败：apps/$app 的 main.dart.js 仍引用 www.gstatic.com/flutter-canvaskit（是否漏了 --no-web-resources-cdn）" >&2
+    exit 1
+  fi
   local dest="$OUT${sub:+/$sub}"
   mkdir -p "$dest"
   cp -R "$ROOT/apps/$app/build/web/." "$dest/"

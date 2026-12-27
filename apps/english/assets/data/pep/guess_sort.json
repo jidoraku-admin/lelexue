@@ -2,7 +2,7 @@
  "edition": "pep",
  "authored_by": "ai",
  "validation": "passed",
- "note": "分拣篮（R8）数据：每组把物件拖进对应的篮子。新课只改此文件（决定 0082）。字段：sets[].{id,title,groups[2-3].{id,label},items[4-10].{id,word,group,hint,zh}}；hint 为答对后的读音/规则提示。；EN-T-329 已删 U1–U3（a/an 篮、only child/ant/owl/egg/onion）与 U5（暖冷色篮），教材没有，到相应课按教材重建；EN-T-392① 已按教材词表补 U1（脸上/手和手臂/朋友小事）、U2（女/男性家人）；EN-T-394 补 U3（宠物/野生动物）、U5（颜色/动物）供听词收盒用；EN-T-606：每单元补到 3 组（2 篮→2 篮→3 篮递增），U6 去掉课本外的单数/双数篮改用本册数字词；EN-T-630：篮数统一 2→2→3，U1 去掉脸/手/事歧义（smile 移出，help/share 只进做的事），U3 删 fox，U6 篮名改「生日派对上的」",
+ "note": "分拣篮（R8）数据：每组把物件拖进对应的篮子。新课只改此文件（决定 0082）。字段：sets[].{id,title,groups[2-3].{id,label},items[4-10].{id,word,group,hint,zh}}；hint 为答对后的读音/规则提示。；EN-T-329 已删 U1–U3（a/an 篮、only child/ant/owl/egg/onion）与 U5（暖冷色篮），教材没有，到相应课按教材重建；EN-T-392① 已按教材词表补 U1（脸上/手和手臂/朋友小事）、U2（女/男性家人）；EN-T-394 补 U3（宠物/野生动物）、U5（颜色/动物）供听词收盒用；EN-T-606：每单元补到 3 组（2 篮→2 篮→3 篮递增），U6 去掉课本外的单数/双数篮改用本册数字词；EN-T-630：篮数统一 2→2→3，U1 去掉脸/手/事歧义（smile 移出，help/share 只进做的事），U3 删 fox，U6 篮名改「生日派对上的」；EN-T-644：U3 第 2 组改「小小的/大大的」、第 3 组「鼻子或脖子长长的」去掉大象既高大又可爱的歧义，U4 第 3 组改「花草和树」去掉水果也会长大的歧义，U6 第 1 组去掉 o'clock；页面给词配插画、篮子里留下已放的词、连对提示",
  "units": {
   "unit1": {
    "sets": [
@@ -507,83 +507,83 @@
     },
     {
      "id": "u3-s2",
-     "title": "家里养的和动物园里的",
+     "title": "小小的和大大的",
      "groups": [
       {
-       "id": "home",
-       "label": "家里养的"
+       "id": "small",
+       "label": "小小的"
       },
       {
-       "id": "zoo",
-       "label": "动物园里的"
+       "id": "big",
+       "label": "大大的"
       }
      ],
      "items": [
       {
-       "id": "dog",
-       "word": "dog",
-       "group": "home",
-       "hint": "dog 狗常在家里养。",
-       "zh": "狗"
-      },
-      {
-       "id": "panda",
-       "word": "panda",
-       "group": "zoo",
-       "hint": "panda 熊猫在动物园里能看到。",
-       "zh": "熊猫"
-      },
-      {
        "id": "cat",
        "word": "cat",
-       "group": "home",
-       "hint": "cat 猫常在家里养。",
+       "group": "small",
+       "hint": "cat 猫个子小。",
        "zh": "猫"
       },
       {
-       "id": "monkey",
-       "word": "monkey",
-       "group": "zoo",
-       "hint": "monkey 猴子在动物园里能看到。",
-       "zh": "猴子"
+       "id": "elephant",
+       "word": "elephant",
+       "group": "big",
+       "hint": "elephant 大象个子很大。",
+       "zh": "大象"
       },
       {
        "id": "rabbit",
        "word": "rabbit",
-       "group": "home",
-       "hint": "rabbit 兔子常在家里养。",
+       "group": "small",
+       "hint": "rabbit 兔子个子小。",
        "zh": "兔子"
       },
       {
        "id": "giraffe",
        "word": "giraffe",
-       "group": "zoo",
-       "hint": "giraffe 长颈鹿在动物园里能看到。",
+       "group": "big",
+       "hint": "giraffe 长颈鹿个子很大。",
        "zh": "长颈鹿"
       },
       {
        "id": "bird",
        "word": "bird",
-       "group": "home",
-       "hint": "bird 鸟也能在家里养。",
+       "group": "small",
+       "hint": "bird 鸟个子小。",
        "zh": "鸟"
       },
       {
-       "id": "elephant",
-       "word": "elephant",
-       "group": "zoo",
-       "hint": "elephant 大象在动物园里能看到。",
-       "zh": "大象"
+       "id": "panda",
+       "word": "panda",
+       "group": "big",
+       "hint": "panda 熊猫个子很大。",
+       "zh": "熊猫"
+      },
+      {
+       "id": "fish",
+       "word": "fish",
+       "group": "small",
+       "hint": "fish 鱼个子小。",
+       "zh": "鱼"
+      },
+      {
+       "id": "lion",
+       "word": "lion",
+       "group": "big",
+       "hint": "lion 狮子个子很大。",
+       "zh": "狮子"
       }
      ]
     },
     {
      "id": "u3-s3",
-     "title": "高大的、可爱的和凶猛的",
+     "title": "长长的、可爱的和凶猛的",
      "groups": [
       {
        "id": "tall",
-       "label": "高大的"
+       "label": "鼻子或脖子长长的"
       },
       {
        "id": "cute",
@@ -599,14 +599,14 @@
        "id": "giraffe",
        "word": "giraffe",
        "group": "tall",
-       "hint": "giraffe 长颈鹿又高又大。",
+       "hint": "giraffe 长颈鹿的脖子长长的。",
        "zh": "长颈鹿"
       },
       {
        "id": "elephant",
        "word": "elephant",
        "group": "tall",
-       "hint": "elephant 大象又高又大。",
+       "hint": "elephant 大象的鼻子长长的。",
        "zh": "大象"
       },
       {
@@ -718,7 +718,7 @@
       },
       {
        "id": "plant",
-       "label": "植物"
+       "label": "花草树木"
       }
      ],
      "items": [
@@ -782,7 +782,7 @@
     },
     {
      "id": "u4-s3",
-     "title": "能吃的、会长大的和植物要的",
+     "title": "能吃的、花草树木和植物要的",
      "groups": [
       {
        "id": "eat",
@@ -790,7 +790,7 @@
       },
       {
        "id": "grow",
-       "label": "会长大的植物"
+       "label": "花草和树"
       },
       {
        "id": "need",
@@ -823,21 +823,21 @@
        "id": "flower",
        "word": "flower",
        "group": "grow",
-       "hint": "flower 花会长大开花。",
+       "hint": "flower 是花草树木。",
        "zh": "花"
       },
       {
        "id": "tree",
        "word": "tree",
        "group": "grow",
-       "hint": "tree 树会长高。",
+       "hint": "tree 是花草树木。",
        "zh": "树"
       },
       {
        "id": "grass",
        "word": "grass",
        "group": "grow",
-       "hint": "grass 草会长出来。",
+       "hint": "grass 是花草树木。",
        "zh": "草"
       },
       {
@@ -1139,13 +1139,6 @@
        "group": "num",
        "hint": "ten 是数字 10。",
        "zh": "十"
-      },
-      {
-       "id": "o'clock",
-       "word": "o'clock",
-       "group": "party",
-       "hint": "o'clock 是整点，生日派对几点开始要用到。",
-       "zh": "……点钟"
       }
      ]
     },

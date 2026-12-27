@@ -110,6 +110,10 @@ class _Unit01PageState extends State<Unit01Page> {
   /// 本组已答对的题号（「本次学会了」小结用）。
   final Set<String> _learned = {};
 
+  /// 本轮（本组）首次作答的成绩；「再玩一组」「再来一组」时清零，结算页只用它（MA-184）。
+  int _roundCorrect = 0;
+  int _roundTotal = 0;
+
   /// 当前题是否已记入掌握度。只记第一次作答，重试不重复计数，避免靠重试刷次数。
   bool _recorded = false;
 
@@ -177,7 +181,10 @@ class _Unit01PageState extends State<Unit01Page> {
   late final MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
 
   /// 2★ 只统计应用题的作答（MA-18 定稿，mathLevel2Rule）。
-  final MasteryTracker _applyTracker = MasteryTracker(rule: mathLevel2Rule);
+  MasteryTracker _applyTracker = MasteryTracker(rule: mathLevel2Rule);
+
+  /// 应用挑战本组答对的题号（结算页「学到了什么」用）。
+  final Set<String> _applyLearned = {};
 
   /// false：1★ 题；true：应用挑战（2★）。
   bool _applyPhase = false;
@@ -191,8 +198,16 @@ class _Unit01PageState extends State<Unit01Page> {
   /// 当前组在 [Unit01Page.items] 中的起点。
   int _groupStart = 0;
 
+  /// 应用挑战「再玩一组」的轮换位移：本科应用题就这些，换一组＝换起点和顺序重来（MA-183）。
+  int _applyStart = 0;
+
   List<Unit01Item> get _base {
-    if (_applyPhase) return widget.applyItems;
+    if (_applyPhase) {
+      final all = widget.applyItems;
+      if (_applyStart == 0 || all.isEmpty) return all;
+      final k = _applyStart % all.length;
+      return [...all.sublist(k), ...all.sublist(0, k)];
+    }
     final size = widget.groupSize;
     if (size == null || size <= 0) return widget.items;
     final end = (_groupStart + size).clamp(0, widget.items.length);
@@ -206,6 +221,7 @@ class _Unit01PageState extends State<Unit01Page> {
   void _nextGroup() {
     setState(() {
       _groupStart += _base.length;
+      _resetRound();
       _retry.clear();
       _index = 0;
       _feedback = null;
@@ -216,8 +232,21 @@ class _Unit01PageState extends State<Unit01Page> {
     });
   }
 
+  void _resetRound() {
+    _roundCorrect = 0;
+    _roundTotal = 0;
+    _learned.clear();
+  }
+
   void _restartGroup() {
     setState(() {
+      // 再玩一组换题（MA-185 ⑦）：有下一组就接着往后，到头了回到第一组；只有一组则原样重来。
+      final size = widget.groupSize;
+      if (size != null && size > 0 && widget.items.length > size) {
+        final next = _groupStart + _base.length;
+        _groupStart = next >= widget.items.length ? 0 : next;
+      }
+      _resetRound();
       _retry.clear();
       _index = 0;
       _feedback = null;
@@ -225,6 +254,26 @@ class _Unit01PageState extends State<Unit01Page> {
       _solved = false;
       _recorded = false;
       _maybeConcept();
+    });
+  }
+
+  /// 应用挑战「再玩一组」：有下一组就换题，没有就从头再来；成绩只算新一组。
+  void _replayApply() {
+    setState(() {
+      final all = widget.applyItems;
+      // 换一组：从下一半开始，先做上一轮靠后的题；题少于 2 道时原样重来。
+      if (all.length > 1) {
+        _applyStart = (_applyStart + (all.length + 1) ~/ 2) % all.length;
+      }
+      _applyTracker = MasteryTracker(rule: mathLevel2Rule);
+      _applyLearned.clear();
+      _retry.clear();
+      _requeued.clear();
+      _index = 0;
+      _feedback = null;
+      _guide = ShishiState.idle;
+      _solved = false;
+      _recorded = false;
     });
   }
 
@@ -272,6 +321,10 @@ class _Unit01PageState extends State<Unit01Page> {
       _streak = correct ? _streak + 1 : 0;
       _wrongRun = correct ? 0 : _wrongRun + 1;
       _recorded = true;
+      if (!_applyPhase) {
+        _roundTotal++;
+        if (correct) _roundCorrect++;
+      }
       final tracker = _applyPhase ? _applyTracker : _tracker;
       tracker.record(item.id, correct);
       widget.onItemResult?.call(item.id, correct);
@@ -279,7 +332,7 @@ class _Unit01PageState extends State<Unit01Page> {
       if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
     if (correct) {
-      _learned.add(item.id);
+      (_applyPhase ? _applyLearned : _learned).add(item.id);
       final delay = widget.autoAdvanceDelay;
       if (delay != null) {
         final at = _index;
@@ -354,11 +407,26 @@ class _Unit01PageState extends State<Unit01Page> {
                 firstTryCorrect: _applyTracker.totalCorrect,
                 total: _applyTracker.totalAttempts,
                 // 在步骤流里「完成，回到课」就是回课，不再另放一个「回到课」。
+                learned: mathLearnedItems([
+                  for (final it in widget.applyItems)
+                    if (_applyLearned.contains(it.id))
+                      (title: it.prompt, hint: it.hint),
+                ]),
+                onReplay: _replayApply,
                 onBackToLesson: flow?.onNext == null
                     ? () => Navigator.of(context).maybePop()
                     : null,
               ),
             ),
+            if (flow?.onNext != null)
+              const Padding(
+                key: Key('apply-next-hint'),
+                padding: EdgeInsets.fromLTRB(24, 8, 24, 0),
+                child: Text(
+                  '下一步：这一课的练习都做完啦，回到课页看看下一课。',
+                  textAlign: TextAlign.center,
+                ),
+              ),
             mathSettlementNextButton(flow),
             Text(
               '应用题答对 ${_applyTracker.totalCorrect} / ${_applyTracker.totalAttempts} 题',
@@ -376,12 +444,15 @@ class _Unit01PageState extends State<Unit01Page> {
               builder: (context) {
                 final flow = MathStepFlow.maybeOf(context);
                 return mathSettlementBody(
-                  firstTryCorrect: _tracker.totalCorrect,
-                  total: _tracker.totalAttempts,
-                  rewardText: spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！',
+                  firstTryCorrect: _roundCorrect,
+                  total: _roundTotal,
+                  rewardText: _roundCorrect == 0
+                      ? '「${spec.title}」这一轮做完了，先看看下面的讲解，再来一组吧！'
+                      : spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！',
                   learned: mathLearnedItems([
-                    for (final it in widget.items)
-                      if (_learned.contains(it.id))
+                    // 0 分时也列出本组题目的讲解，不让「学到了什么」整块消失。
+                    for (final it in _base)
+                      if (_roundCorrect == 0 || _learned.contains(it.id))
                         (title: it.prompt, hint: it.hint),
                   ]),
                   onReplay: _restartGroup,
@@ -395,12 +466,14 @@ class _Unit01PageState extends State<Unit01Page> {
           // 「下一步」固定在底部，和「再来一组」一样首屏可见，不埋在长列表末尾。
           mathSettlementNextButton(MathStepFlow.maybeOf(context)),
           Text(
-            '本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
+            '本轮答对 $_roundCorrect / $_roundTotal 题',
             key: const Key('summary'),
           ),
           const SizedBox(height: 4),
           Text(
-            '本次学会了 ${_learned.length} 个知识点',
+            _learned.isEmpty
+                ? '这一轮还没有一次答对的题，看看上面的讲解'
+                : '本次学会了 ${_learned.length} 个知识点',
             key: const Key('learned-summary'),
           ),
           if (_remaining > 0) ...[
@@ -542,11 +615,13 @@ class _Unit01PageState extends State<Unit01Page> {
                 ),
                 const SizedBox(height: 8),
               ],
-              LxButton.primary(
-                key: const Key('math-next-item'),
-                onPressed: _next,
-                label: '下一题',
-              ),
+              // MA-185 ⑥：答错时讲解卡自带「我知道了」继续键，不再并排放第二个前进键。
+              if (_solved)
+                LxButton.primary(
+                  key: const Key('math-next-item'),
+                  onPressed: _next,
+                  label: '下一题',
+                ),
             ],
           ],
         ),

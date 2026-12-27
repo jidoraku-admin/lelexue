@@ -430,7 +430,76 @@
         "page": "ch03_boss",
         "title": "第三章 章 Boss：物态变化综合挑战"
       },
-      "thumb": "art/ch03.svg"
+      "thumb": "art/ch03.svg",
+      "storyFilm": {
+        "id": "physics.pep.g8a.ch03.story",
+        "title": "霜花从哪里来",
+        "url": "ph/ph-ch3-story-01-f931ca28-v5.mp4",
+        "durationSec": 106,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 8330,
+            "text": "学六种物态变化"
+          },
+          {
+            "startMs": 8330,
+            "endMs": 18000,
+            "text": "窗上长满了霜花"
+          },
+          {
+            "startMs": 18000,
+            "endMs": 30710,
+            "text": "熔化吸热，凝固放热"
+          },
+          {
+            "startMs": 30710,
+            "endMs": 38670,
+            "text": "晶体熔化，温度不变"
+          },
+          {
+            "startMs": 38670,
+            "endMs": 47420,
+            "text": "汽化吸热"
+          },
+          {
+            "startMs": 47420,
+            "endMs": 52840,
+            "text": "沸腾时温度不变"
+          },
+          {
+            "startMs": 52840,
+            "endMs": 62050,
+            "text": "液化放热"
+          },
+          {
+            "startMs": 62050,
+            "endMs": 69720,
+            "text": "凝华放热"
+          },
+          {
+            "startMs": 69720,
+            "endMs": 75680,
+            "text": "霜花是凝华形成的"
+          },
+          {
+            "startMs": 75680,
+            "endMs": 85100,
+            "text": "升华吸热"
+          },
+          {
+            "startMs": 85100,
+            "endMs": 97770,
+            "text": "三种吸热，三种放热"
+          },
+          {
+            "startMs": 97770,
+            "endMs": 103770,
+            "text": "霜是水蒸气凝华成的"
+          }
+        ],
+        "version": 5
+      }
     },
     {
       "code": "ch04",
@@ -529,7 +598,81 @@
         "page": "ch04_boss",
         "title": "第四章 章 Boss：光现象综合挑战"
       },
-      "thumb": "art/ch04.svg"
+      "thumb": "art/ch04.svg",
+      "storyFilm": {
+        "id": "physics.pep.g8a.ch04.story",
+        "title": "镜子迷宫",
+        "url": "ph/ph-ch4-story-01-4fbff48c-v6.mp4",
+        "durationSec": 113,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 8540,
+            "text": "学五种光现象"
+          },
+          {
+            "startMs": 8540,
+            "endMs": 16620,
+            "text": "漆黑的迷宫"
+          },
+          {
+            "startMs": 16620,
+            "endMs": 24580,
+            "text": "光沿直线传播"
+          },
+          {
+            "startMs": 24580,
+            "endMs": 33160,
+            "text": "镜子把光反射回来"
+          },
+          {
+            "startMs": 33160,
+            "endMs": 40410,
+            "text": "反射角等于入射角"
+          },
+          {
+            "startMs": 40410,
+            "endMs": 45120,
+            "text": "像和物大小相等"
+          },
+          {
+            "startMs": 45120,
+            "endMs": 51540,
+            "text": "像和物到镜面距离相等"
+          },
+          {
+            "startMs": 51540,
+            "endMs": 58370,
+            "text": "平面镜成虚像"
+          },
+          {
+            "startMs": 58370,
+            "endMs": 67080,
+            "text": "光的折射"
+          },
+          {
+            "startMs": 67080,
+            "endMs": 75660,
+            "text": "折射角小于入射角"
+          },
+          {
+            "startMs": 75660,
+            "endMs": 85580,
+            "text": "池底看起来变浅"
+          },
+          {
+            "startMs": 85580,
+            "endMs": 99870,
+            "text": "光的色散"
+          },
+          {
+            "startMs": 99870,
+            "endMs": 111040,
+            "text": "灯灯走出了迷宫"
+          }
+        ],
+        "version": 6
+      }
     },
     {
       "code": "ch05",
@@ -623,7 +766,76 @@
         "page": "ch05_boss",
         "title": "第五章 章 Boss：透镜综合挑战"
       },
-      "thumb": "art/ch05.svg"
+      "thumb": "art/ch05.svg",
+      "storyFilm": {
+        "id": "physics.pep.g8a.ch05.story",
+        "title": "模糊的花园",
+        "url": "ph/ph-ch5-story-01-b30483b0-v5.mp4",
+        "durationSec": 111,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 10460,
+            "text": "学透镜和成像规律"
+          },
+          {
+            "startMs": 10460,
+            "endMs": 19920,
+            "text": "花忽大忽小、忽正忽倒"
+          },
+          {
+            "startMs": 19920,
+            "endMs": 31460,
+            "text": "凸透镜会聚光"
+          },
+          {
+            "startMs": 31460,
+            "endMs": 37500,
+            "text": "凹透镜发散光"
+          },
+          {
+            "startMs": 37500,
+            "endMs": 45420,
+            "text": "倒立、缩小的实像"
+          },
+          {
+            "startMs": 45420,
+            "endMs": 57380,
+            "text": "倒立、放大的实像"
+          },
+          {
+            "startMs": 57380,
+            "endMs": 66210,
+            "text": "正立、放大的虚像"
+          },
+          {
+            "startMs": 66210,
+            "endMs": 75090,
+            "text": "眼睛像一架照相机"
+          },
+          {
+            "startMs": 75090,
+            "endMs": 81970,
+            "text": "近视戴凹透镜"
+          },
+          {
+            "startMs": 81970,
+            "endMs": 89390,
+            "text": "远视戴凸透镜"
+          },
+          {
+            "startMs": 89390,
+            "endMs": 99430,
+            "text": "花园清楚了"
+          },
+          {
+            "startMs": 99430,
+            "endMs": 108390,
+            "text": "物距决定成像"
+          }
+        ],
+        "version": 5
+      }
     },
     {
       "code": "ch06",
@@ -707,7 +919,76 @@
         "page": "ch06_boss",
         "title": "第六章 章 Boss：宝石称重综合挑战"
       },
-      "thumb": "art/ch06.svg"
+      "thumb": "art/ch06.svg",
+      "storyFilm": {
+        "id": "physics.pep.g8a.ch06.story",
+        "title": "真假宝石",
+        "url": "ph/ph-ch6-story-01-780fc0ce-v5.mp4",
+        "durationSec": 106,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 5290,
+            "text": "学质量和密度"
+          },
+          {
+            "startMs": 5290,
+            "endMs": 15460,
+            "text": "两块宝石颜色、样子很像"
+          },
+          {
+            "startMs": 15460,
+            "endMs": 26250,
+            "text": "物体所含物质的多少"
+          },
+          {
+            "startMs": 26250,
+            "endMs": 36670,
+            "text": "先把天平调平衡"
+          },
+          {
+            "startMs": 36670,
+            "endMs": 48420,
+            "text": "左物右码，都是20克"
+          },
+          {
+            "startMs": 48420,
+            "endMs": 57340,
+            "text": "再用量筒测体积"
+          },
+          {
+            "startMs": 57340,
+            "endMs": 67920,
+            "text": "体积是5立方厘米"
+          },
+          {
+            "startMs": 67920,
+            "endMs": 75590,
+            "text": "体积是8立方厘米"
+          },
+          {
+            "startMs": 75590,
+            "endMs": 82590,
+            "text": "密度＝质量÷体积"
+          },
+          {
+            "startMs": 82590,
+            "endMs": 89840,
+            "text": "4克每立方厘米，是真的"
+          },
+          {
+            "startMs": 89840,
+            "endMs": 98090,
+            "text": "2.5克每立方厘米，是假的"
+          },
+          {
+            "startMs": 98090,
+            "endMs": 103630,
+            "text": "用密度鉴别物质"
+          }
+        ],
+        "version": 5
+      }
     }
   ]
 }

@@ -80,7 +80,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
-    testWidgets('单元看故事页（${c.$1}）：直接进入学习，不卡空页', (tester) async {
+    testWidgets('单元看故事页（${c.$1}）：留在原页显示退回卡片，不卡空页', (tester) async {
       await small(tester);
       StoryFilmConfig.baseUrl = c.$2;
       var went = 0;
@@ -116,10 +116,14 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
       await tester.pumpAndSettle();
+      expect(went, 0);
+      expect(find.byType(UnitStoryFilmPage), findsOneWidget);
+      expect(find.byKey(const Key('unit-story-film-fallback')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text('去学第一课'));
+      await tester.pumpAndSettle();
       expect(went, 1);
       expect(find.byType(UnitStoryFilmPage), findsNothing);
-      expect(find.byKey(const Key('open')), findsOneWidget);
-      expect(tester.takeException(), isNull);
     });
   }
 }

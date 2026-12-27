@@ -189,6 +189,13 @@ void main() {
     );
     await t.pumpWidget(app());
     await t.pumpAndSettle();
+    // 单元页顶部有「看故事」卡片时，第 1 课可能在首屏之下：先滚到再点。
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('lesson-1')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lesson-1')));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('step-workshop')), findsNothing);

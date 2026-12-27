@@ -11,18 +11,87 @@ class CoverWordRound {
     int seed = 0,
     int count = 6,
     this.maxWrong = 2,
+    this.spell = false,
   }) {
     final rnd = Random(seed);
     // 遮英文时，首字母大写的词（如 Miss）一眼就能排除，不拿来出题。
     final usable = coverZh
         ? words
         : words.where((w) => !_startsUpper(w.en)).toList();
-    final base = usable.length >= 6 ? usable : words;
-    final pool = [...base]..shuffle(rnd);
-    items = [
-      for (final w in pool.take(min(count, pool.length)))
-        CoverWordItem(w, _options(w, base, rnd)),
-    ];
+    var base = usable.length >= 6 ? usable : words;
+    // 拼写版（EN-T-652）：遮英文时看着中文和图把单词拼出来，只出纯字母词。
+    final spellable = base
+        .where(
+          (w) => _spellable(w.en) && !_picWeak.contains(w.en.toLowerCase()),
+        )
+        .toList();
+    final doSpell = spell && !coverZh && spellable.length >= 4;
+    if (doSpell) base = spellable;
+    final shuffled = [...base]..shuffle(rnd);
+    // 同一局不出意思相近、图也相近的词（dad 与 father、grandpa 与 grandfather），EN-T-668。
+    final pool = <Word>[];
+    for (final w in shuffled) {
+      if (pool.length >= count) break;
+      if (pool.any((p) => _clash(p, w))) continue;
+      pool.add(w);
+    }
+    items = [for (final w in pool) _item(w, base, rnd, doSpell)];
+  }
+
+  /// 配图表达不出来的虚词、动词、形容词（图弱或几个词同图），不用来按图选 / 看图拼。
+  static const _picWeak = {
+    'new', 'us', 'them', 'need', 'give', 'can', 'say', 'have', 'like', 'go', //
+    'make', 'some', 'good', 'nice', 'help', 'share', 'name', 'me', 'year',
+    'old', 'animal', 'big', 'small', 'cute', 'fast', 'tall', 'plant',
+  };
+
+  /// 家人词：图是同款小人只换衣服颜色，按图选分不清。
+  static const _family = {
+    'mother',
+    'father',
+    'sister',
+    'brother',
+    'aunt',
+    'uncle',
+    'grandmother',
+    'grandfather',
+    'grandma',
+    'grandpa',
+    'mum',
+    'dad',
+    'cousin',
+    'baby',
+  };
+
+  /// 这个词按图选 / 看图拼不合适。
+  static bool pictureWeak(String en) =>
+      _picWeak.contains(en.toLowerCase()) || _family.contains(en.toLowerCase());
+
+  /// 拼写版：true 时遮英文那面改成点字母拼词。
+  final bool spell;
+
+  static bool _spellable(String en) => RegExp(r'^[a-z]{2,10}$').hasMatch(en);
+
+  CoverWordItem _item(Word w, List<Word> base, Random rnd, bool doSpell) {
+    if (doSpell) {
+      const abc = 'abcdefghijklmnopqrstuvwxyz';
+      final letters = w.en.split('');
+      final decoys = <String>[];
+      final pool = abc.split('')..shuffle(rnd);
+      for (final c in pool) {
+        if (decoys.length >= 2) break;
+        if (!letters.contains(c)) decoys.add(c);
+      }
+      final tiles = [...letters, ...decoys]..shuffle(rnd);
+      return CoverWordItem(w, const [], optionWords: const [], tiles: tiles);
+    }
+    final opts = _options(w, base, rnd);
+    final byAnswer = {for (final x in base) _answer(x): x};
+    return CoverWordItem(
+      w,
+      opts,
+      optionWords: [for (final o in opts) byAnswer[o] ?? w],
+    );
   }
 
   /// true：遮住中文（看英文选意思）；false：遮住英文（看中文选单词）。
@@ -75,6 +144,42 @@ class CoverWordRound {
     return opts;
   }
 
+  // ---- 拼写版状态 ----
+  String filled = '';
+  final Set<int> usedTiles = {};
+  int _posMiss = 0;
+  bool get isSpell => !finished && items[index].tiles.isNotEmpty;
+  List<String> get tiles => items[index].tiles;
+
+  /// 点第 [i] 张字母牌：是下一个字母就填进去；填满整词就翻开。返回是否点对。
+  bool tapTile(int i) {
+    if (finished || revealed || !isSpell || usedTiles.contains(i)) return false;
+    final want = current.en[filled.length];
+    if (tiles[i] != want) {
+      _wrong++;
+      _posMiss++;
+      return false;
+    }
+    usedTiles.add(i);
+    filled += want;
+    _posMiss = 0;
+    if (filled.length == current.en.length) {
+      if (_wrong == 0) firstTry++;
+      revealed = true;
+    }
+    return true;
+  }
+
+  /// 在同一个位置错满 2 次后，提示该点哪张牌。
+  int? get hintTile {
+    if (!isSpell || revealed || _posMiss < 2) return null;
+    final want = current.en[filled.length];
+    for (var i = 0; i < tiles.length; i++) {
+      if (!usedTiles.contains(i) && tiles[i] == want) return i;
+    }
+    return null;
+  }
+
   int get total => items.length;
   bool get finished => index >= items.length;
   Word get current => items[index].word;
@@ -123,11 +228,25 @@ class CoverWordRound {
     index++;
     _wrong = 0;
     revealed = false;
+    filled = '';
+    usedTiles.clear();
+    _posMiss = 0;
   }
 }
 
 class CoverWordItem {
-  CoverWordItem(this.word, this.options);
+  CoverWordItem(
+    this.word,
+    this.options, {
+    this.optionWords = const [],
+    this.tiles = const [],
+  });
   final Word word;
   final List<String> options;
+
+  /// 每个选项对应的词（遮中文时按图选意思用）。
+  final List<Word> optionWords;
+
+  /// 拼写版的字母牌（词的字母加 2 个干扰字母，已打乱）；空表示不是拼写题。
+  final List<String> tiles;
 }

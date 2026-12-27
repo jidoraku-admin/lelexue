@@ -177,14 +177,25 @@ void main() {
       final tiles = t.widgetList<UnitTile>(find.byType(UnitTile)).toList();
       expect(tiles.length, _toc.lessonsOf(1).length);
       for (final tile in tiles) {
-        expect(tile.lights, [false, false]);
+        expect(tile.lights, isNull); // CH-203：灯改由可点的 LessonLights 显示
         expect(tile.status, UnitStatus.notStarted);
       }
       // 单元页不再直接列六步，只有单元阅读。
       expect(find.byKey(const ValueKey('step-match')), findsNothing);
       expect(find.byKey(const ValueKey('step-reading')), findsOneWidget);
 
-      await t.tap(find.byKey(const ValueKey('lesson-2')));
+      // CH-203：本课没学完时点「闯」灯提示「先练再闯」不进课页（「先学完再练」在有学数据时出现）。
+      Finder lamp(String n) => find.descendant(
+        of: find.byKey(const ValueKey('lesson-lights-2')),
+        matching: find.byKey(ValueKey('lamp-tap-$n')),
+      );
+      await t.tap(lamp('闯'));
+      await t.pump();
+      expect(find.text('先练再闯'), findsOneWidget);
+      expect(find.byKey(const ValueKey('lesson-title')), findsNothing);
+      await t.pumpAndSettle(const Duration(seconds: 6));
+      // 本测试没有「学」数据，练不被「先学」拦住：点「练」灯直接进课页。
+      await t.tap(lamp('练'));
       await t.pumpAndSettle();
       expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
       for (final s in chineseLessonSteps) {

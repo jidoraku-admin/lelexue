@@ -27,21 +27,21 @@
   {
    "unit": "u03",
    "storyFilm": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "fileName": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "chemistry.rj.g9a.u03.story",
+    "version": 1,
+    "fileName": "cd/cd-u3-story-01-39bea236-v1.mp4",
+    "subtitleFile": "cd/cd-u3-story-01-39bea236-v1.vtt"
    }
   },
   {
    "unit": "u04",
    "storyFilm": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "fileName": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "chemistry.rj.g9a.u04.story",
+    "version": 2,
+    "fileName": "cd/cd-u4-story-01-3e3787ad-v2.mp4",
+    "subtitleFile": "cd/cd-u4-story-01-3e3787ad-v2.vtt"
    }
   },
   {

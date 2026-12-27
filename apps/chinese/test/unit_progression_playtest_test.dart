@@ -50,6 +50,15 @@ class _Student {
   bool has(String k) => find.byKey(ValueKey(k)).evaluate().isNotEmpty;
 
   Future<void> tapKey(String k) async {
+    // 单元页顶部有「看故事」卡片时，靠下的入口（如单元阅读）可能还没建出来
+    // （列表懒加载）：先滚到它，再照旧点。
+    if (find.byKey(ValueKey(k)).evaluate().isEmpty) {
+      await t.scrollUntilVisible(
+        find.byKey(ValueKey(k)),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+    }
     await t.ensureVisible(find.byKey(ValueKey(k)));
     await t.tap(find.byKey(ValueKey(k)));
     await t.pumpAndSettle();
@@ -267,6 +276,9 @@ void main() {
     );
 
     // 进入第 2 单元：题目与剧情随单元变化
+    // CH-203：课卡下多了灯行，页面更长，先滚到单元选择再点。
+    await t.ensureVisible(find.byKey(const ValueKey('unit-2')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('unit-2')));
     await t.pumpAndSettle();
     expect(

@@ -12,9 +12,10 @@ const _knownGaps = <int>{
   // 偏旁与生僻字（DejaVu 没有，需 Noto Sans SC 完整字体）
   0x2E88, 0x2EAE, 0x4E37, 0x4E5A, 0x530A, 0x5570, 0x5ECB,
   0x62C3, 0x665E, 0x6C3E, 0x7676, 0x8002,
-  // 箭头与键帽类符号（⬆⬇⏩ ⃣ ↔↕），来自化学三合一等新数据，主线已有，非本 PR 引入；
-  // 需补字形或由各科改用图标，登记于 S-56-b 跟进。
-  0x2B06, 0x2B07, 0x23E9, 0x20E3, 0x2194, 0x2195,
+  // ↔↕⬆⬇ 已由 add_fallback_glyphs.py 补入；⏩ 与键帽 ⃣ DejaVu 也没有，需各科改用图标。
+  0x23E9, 0x20E3,
+  // U+9FFF 是语文 word_chain_rule.dart 里的 CJK 区间上界，仅比较用，不显示（S-56-c）。
+  0x9FFF,
 };
 
 Set<int> _cmap(Uint8List d) {
@@ -61,10 +62,9 @@ bool _emojiLike(int c) =>
     c >= 0x1F000 || (c >= 0x2600 && c <= 0x27BF) || c == 0x200D || c == 0xFE0F;
 
 void main() {
-  test('五科数据用到的字符都在中文字体子集里（S-56-b，除已知缺口）', () {
-    final root = Directory.current.path.endsWith('packages/shared')
-        ? Directory('../../apps')
-        : Directory('apps');
+  test('五科数据与界面字符串用到的字符都在中文字体子集里（S-56-b/c，除已知缺口）', () {
+    final inShared = Directory.current.path.endsWith('packages/shared');
+    final root = inShared ? Directory('../../apps') : Directory('apps');
     expect(root.existsSync(), isTrue);
     final fonts = [
       'NotoSansSC-Regular-subset.ttf',
@@ -77,13 +77,19 @@ void main() {
       covered.addAll(covered.isEmpty ? cs : cs.intersection(covered));
     }
     final used = <int, String>{};
-    for (final e in root.listSync(recursive: true, followLinks: false)) {
+    final files = <FileSystemEntity>[
+      ...root.listSync(recursive: true, followLinks: false),
+      ...Directory(inShared ? 'lib' : 'packages/shared/lib')
+          .listSync(recursive: true, followLinks: false),
+    ];
+    for (final e in files) {
       if (e is! File) continue;
       final p = e.path;
-      if (!p.contains('/assets/')) continue;
-      if (!(p.endsWith('.json') || p.endsWith('.csv') || p.endsWith('.txt'))) {
-        continue;
-      }
+      final isData = p.contains('/assets/') &&
+          (p.endsWith('.json') || p.endsWith('.csv') || p.endsWith('.txt'));
+      // S-56-c：界面字符串（各科 lib 下的 .dart）也要在自带字体里。
+      final isUi = p.contains('/lib/') && p.endsWith('.dart');
+      if (!isData && !isUi) continue;
       final text = utf8.decode(e.readAsBytesSync(), allowMalformed: true);
       for (final r in text.runes) {
         if (r > 0x7F && !_emojiLike(r)) used.putIfAbsent(r, () => p);

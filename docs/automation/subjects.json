@@ -4,11 +4,11 @@
     {
       "key": "shared",
       "label": "共通",
-      "issue": 4255,
+      "issue": 8148,
       "branch_prefix": "feat/shared-",
       "enabled": true,
       "parallel": true,
-      "slots": 3,
+      "slots": 6,
       "review_slots": 1
     },
     {
@@ -44,7 +44,7 @@
     {
       "key": "chinese",
       "label": "语文",
-      "issue": 4172,
+      "issue": 8150,
       "branch_prefix": "feat/chinese-",
       "enabled": true,
       "parallel": true,
@@ -54,7 +54,7 @@
     {
       "key": "physics",
       "label": "物理",
-      "issue": 4256,
+      "issue": 8149,
       "branch_prefix": "feat/physics-",
       "enabled": true,
       "parallel": true,

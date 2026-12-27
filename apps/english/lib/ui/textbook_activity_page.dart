@@ -216,7 +216,12 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
     _ =>
       q.kind == 'seq'
           ? '补齐数列：缺的是哪个数？'
-          : '1、3、5、7、9 是 odd（单数）；2、4、6、8、10 是 even（双数）',
+          : q.kind == 'pick'
+          ? q.zh
+          // 规则不再一直印在题面上（会变成照抄），选错一次后才提示（EN-T-662）。
+          : _wrongId == null
+          ? '这个数是 odd（单数）还是 even（双数）？'
+          : '提示：1、3、5、7、9 是 odd（单数）；2、4、6、8、10 是 even（双数）',
   };
 
   /// 听做小活动接共通字幕（EN-T-467）：每题听满两遍后才可看字。
@@ -278,6 +283,17 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
             const SizedBox(height: 6),
             if (who == 'children')
               ChildrenFigure(count: groups)
+            else if (who == 'things')
+              // 课本「How many apples?」式数数：把东西一个个摆出来数（EN-T-686）。
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (var i = 0; i < groups; i++)
+                    wordArtPicture(part, size: 44),
+                ],
+              )
             else
               PartsFigure(who: who, part: part),
           ],
@@ -293,6 +309,7 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
             filled: r.answered ? int.tryParse(q.answer) : null,
           );
         }
+        if (q.kind == 'pick') return const SizedBox(height: 8);
         return Column(
           children: [
             Text(
@@ -359,6 +376,12 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
                   ? const SettlementLearnedItem(
                       title: 'odd / even',
                       explanation: 'odd 是单数，even 是双数',
+                    )
+                  : q.kind == 'pick'
+                  ? const SettlementLearnedItem(
+                      title: 'one、three、five、seven、nine',
+                      explanation:
+                          '这些是 odd（单数）；two、four、six、eight、ten 是 even（双数）',
                     )
                   : const SettlementLearnedItem(
                       title: 'odd / even',

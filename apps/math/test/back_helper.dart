@@ -14,7 +14,11 @@ Future<void> goBack(WidgetTester tester) async {
 
 /// 点「下一题」：v2 外框下按钮可能在屏外，先滚到可见再点。
 Future<void> tapNext(WidgetTester tester) async {
-  await tester.ensureVisible(find.text('下一题'));
+  // MA-185 ⑥：答错时只有讲解卡的「我知道了」，答对才有「下一题」。
+  final next = find.text('下一题').evaluate().isNotEmpty
+      ? find.text('下一题')
+      : find.text('我知道了');
+  await tester.ensureVisible(next);
   await tester.pumpAndSettle();
-  await tester.tap(find.text('下一题'));
+  await tester.tap(next);
 }

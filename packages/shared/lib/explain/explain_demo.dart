@@ -178,9 +178,21 @@ String _num(double v) {
 
 /// 按模板名渲染互动演示。数据不合法或模板未知时显示 [fallback]（默认不占位）。
 class ExplainDemoView extends StatelessWidget {
-  const ExplainDemoView({super.key, required this.spec, this.fallback});
+  const ExplainDemoView({
+    super.key,
+    required this.spec,
+    this.fallback,
+    this.onNext,
+    this.onCorrect,
+  });
   final ExplainDemoSpec spec;
   final Widget? fallback;
+
+  /// 可点选模板做对后出现「下一步」按钮，点了触发（S-76-p）。不传则只显示「完成」文字。
+  final VoidCallback? onNext;
+
+  /// 可点选模板做对时通知一次（播放器据此收起重复的「学会了」入口）。
+  final VoidCallback? onCorrect;
 
   @override
   Widget build(BuildContext context) {
@@ -194,7 +206,8 @@ class ExplainDemoView extends StatelessWidget {
       case ExplainTemplates.compare:
         return _CompareDemo(data: spec.data);
       case ExplainTemplates.tapChoices:
-        return _TapChoicesDemo(data: spec.data);
+        return _TapChoicesDemo(
+            data: spec.data, onNext: onNext, onCorrect: onCorrect);
     }
     return fb;
   }
@@ -347,8 +360,10 @@ class _CompareDemoState extends State<_CompareDemo> {
 }
 
 class _TapChoicesDemo extends StatefulWidget {
-  const _TapChoicesDemo({required this.data});
+  const _TapChoicesDemo({required this.data, this.onNext, this.onCorrect});
   final Map<String, dynamic> data;
+  final VoidCallback? onNext;
+  final VoidCallback? onCorrect;
   @override
   State<_TapChoicesDemo> createState() => _TapChoicesDemoState();
 }
@@ -395,7 +410,10 @@ class _TapChoicesDemoState extends State<_TapChoicesDemo> {
                           label: '${choices[i]['label']}',
                           onPressed: () => setState(() {
                             _picked = i;
-                            if (choices[i]['correct'] == true) _done = true;
+                            if (choices[i]['correct'] == true && !_done) {
+                              _done = true;
+                              widget.onCorrect?.call();
+                            }
                           }),
                         ),
                 ),
@@ -410,7 +428,20 @@ class _TapChoicesDemoState extends State<_TapChoicesDemo> {
                 color: ok ? LxColors.text : LxColors.textSecondary,
               ),
             ),
-          if (_done)
+          if (_done && widget.onNext != null) ...[
+            const SizedBox(height: 4),
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: SizedBox(
+                width: double.infinity,
+                child: LxButton.primary(
+                  key: const Key('explainTapNext'),
+                  label: '下一步',
+                  onPressed: widget.onNext,
+                ),
+              ),
+            ),
+          ] else if (_done)
             const Text(
               '完成',
               key: Key('explainTapDone'),

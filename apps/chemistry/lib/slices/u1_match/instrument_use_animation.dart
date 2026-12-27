@@ -1,4 +1,5 @@
 import 'package:lelexue_chemistry/content/chemistry_edition.dart';
+import 'package:lelexue_chemistry/slices/lab_art/lab_art.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 import 'package:shared/animation/animation.dart';
@@ -40,6 +41,16 @@ const List<InstrumentUseScene> instrumentUseScenes = [
 ];
 
 const List<String> _names = ['试管', '量筒', '集气瓶', '酒精灯', '胶头滴管', '烧杯'];
+
+/// 六件仪器各配一张线图（与分类篮、仪器归位同一套图）。
+const List<LabInstrument> _arts = [
+  LabInstrument.tube,
+  LabInstrument.cylinder,
+  LabInstrument.gasJar,
+  LabInstrument.lamp,
+  LabInstrument.dropper,
+  LabInstrument.beaker,
+];
 
 /// 占位动画：矩形加文字标注，按分镜逐个「点亮」仪器。无闪烁，可跳过、可重看。
 class InstrumentUseAnimation extends StatefulWidget {
@@ -111,8 +122,8 @@ class _InstrumentUseAnimationState extends State<InstrumentUseAnimation> {
               for (var i = 0; i < _names.length; i++)
                 Container(
                   key: Key('instrument-$i'),
-                  width: 72,
-                  height: 72,
+                  width: 84,
+                  height: 104,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: (last || i < _index)
@@ -120,9 +131,19 @@ class _InstrumentUseAnimationState extends State<InstrumentUseAnimation> {
                         : LxColors.starOff,
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: Text(
-                    _names[i],
-                    style: const TextStyle(color: LxColors.text),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Semantics(
+                        label: '${_names[i]}的示意图',
+                        child: InstrumentArt(_arts[i], size: 60),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _names[i],
+                        style: const TextStyle(color: LxColors.text),
+                      ),
+                    ],
                   ),
                 ),
             ],

@@ -93,7 +93,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
                     ? '再把整句读一读，看哪个词放进去最合适。$tail'
                     : '再把题目读一读，想想课文里是怎么说的。$tail')
               : (isBlank
-                    ? '「$picked」放在这里不合适。正确的是「${cur!.answer.prompt}」，整句读成：${_filled(cur)}。$tail'
+                    ? '「$picked」放在这里不合适。正确的是「${cur!.answer.prompt}」，整句读成：${_withStop(_filled(cur))}$tail'
                     : '「$picked」不是这题要的答案。这题要选的是「${cur.answer.prompt}」，想一想它为什么对。$tail');
       }
     });
@@ -117,6 +117,10 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
       _wrongNow = false;
     });
   }
+
+  /// 句末已有标点就不再补句号，避免出现「。。」。
+  static String _withStop(String s) =>
+      RegExp(r'[。！？!?.]$').hasMatch(s) ? s : '$s。';
 
   /// 把正确答案放进空位后的整句（讲解用）。没有空位标记时原样返回。
   static String _filled(SentenceFillQuestion q) {

@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/lx_ui.dart';
 import 'package:shared/widgets/settlement_panel.dart';
 
+import '../data/progress_sync_scope.dart';
+
 /// 英语玩法统一结算页（EN-T-400）：套共通的 [SettlementPanel]。
-/// 乐乐按成绩给表情，星级随首次正确率，按钮为「再来一组 / 回到课」，
+/// 乐乐按成绩给表情，星级随首次正确率，按钮为「下一步 / 回到课 / 再来一组」，
 /// 「这一局学到了什么」点开看课本里已有的释义，不另写内容。
 /// 一局玩法的成绩：首次答对数、总数、这一局学到的条目。
 class GameOutcome {
@@ -28,7 +31,11 @@ class EnglishSettlement extends StatelessWidget {
     this.completed = true,
     this.onResult,
     this.onEmbeddedFinish,
+    this.onNext,
   });
+
+  /// 「下一步」（EN-T-682）：默认回到课，由课页的「下一步」接着走。
+  final VoidCallback? onNext;
 
   /// 练一练（EN-T-494）里嵌套玩时给出：不显示本局结算页，改把成绩交给外层，由外层统一结算。
   final void Function(GameOutcome outcome)? onEmbeddedFinish;
@@ -65,16 +72,36 @@ class EnglishSettlement extends StatelessWidget {
   }
 
   Widget _build() => _ResultOnce(
-    onResult: onResult == null ? null : () => onResult!(firstTryCorrect, total),
+    onResult: () => onResult?.call(firstTryCorrect, total),
     child: Scaffold(
-      body: SettlementPanel(
-        firstTryCorrect: firstTryCorrect,
-        total: total,
-        completed: completed,
-        learned: learned,
-        nextLabel: replayLabel,
-        onNext: onReplay,
-        onBackToLesson: onBack,
+      body: Column(
+        children: [
+          Expanded(
+            child: SettlementPanel(
+              firstTryCorrect: firstTryCorrect,
+              total: total,
+              completed: completed,
+              learned: learned,
+              nextLabel: '下一步',
+              onNext: onNext ?? onBack,
+              onBackToLesson: onBack,
+            ),
+          ),
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: LxButton.secondary(
+                  key: const ValueKey('english-settlement-replay'),
+                  label: replayLabel,
+                  onPressed: onReplay,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     ),
   );
@@ -94,7 +121,11 @@ class _ResultOnceState extends State<_ResultOnce> {
   void initState() {
     super.initState();
     final cb = widget.onResult;
-    if (cb != null) WidgetsBinding.instance.addPostFrameCallback((_) => cb());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      cb?.call();
+      // 结算出现即补传待同步进度（EN-T-682），不再只等启动与回到前台。
+      if (mounted) ProgressSyncScope.flushNow(context);
+    });
   }
 
   @override

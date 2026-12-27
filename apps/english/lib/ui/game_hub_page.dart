@@ -13,7 +13,6 @@ import '../domain/dialogue_question.dart';
 import '../domain/identity_service_config.dart';
 import '../domain/learn_content.dart';
 import '../domain/lesson_play.dart';
-import '../domain/listen_choose_question.dart';
 import '../domain/read_along_consent_store.dart';
 import 'word_icon.dart';
 
@@ -44,7 +43,7 @@ import 'recognize_game_page.dart';
 import 'ruin_fix_page.dart';
 import '../domain/ruin_fix_round.dart';
 import 'shop_page.dart';
-import 'treasure_page.dart';
+import 'treasure_match_page.dart';
 
 /// 游戏大厅：同一个单元的词，用不同的玩法来练。玩家自己选。
 class GameHubPage extends StatefulWidget {
@@ -71,6 +70,10 @@ class _GameHubPageState extends State<GameHubPage> {
   /// 整句跟读的评分服务：探测本平台本机识别通道（Web 或无原生实现则为「不支持」，页面退回自己点读）。
   /// 授权来源是本机的监护人授权记录：只有家长账号登录后才能开启，未授权不录音（EN-T-374）。
   ReadAlongService? _readAlong;
+
+  /// 本机能不能给整句跟读打分（或家长授权后能打分）。不能时「整句跟读」移出游戏列表，
+  /// 开口读的练习由「跟读」（听示范、录自己的声音回放、自己对比）承担（EN-T-660，不判对错）。
+  bool _readAlongScorable = false;
   final ReadAlongConsentStore _consent = ReadAlongConsentStore();
   String? _studentId;
 
@@ -120,8 +123,14 @@ class _GameHubPageState extends State<GameHubPage> {
       final s = await createReadAlongService(
         consent: _consent.sourceFor(() => _studentId),
       );
+      final a = await s.availability();
       if (!mounted) return;
-      setState(() => _readAlong = s);
+      setState(() {
+        _readAlong = s;
+        _readAlongScorable =
+            a == ReadAlongAvailability.available ||
+            a == ReadAlongAvailability.notAuthorized;
+      });
     } catch (_) {
       // 探测失败：保持 null，页面走「听示范、自己点读」。
     }
@@ -164,8 +173,13 @@ class _GameHubPageState extends State<GameHubPage> {
         (s) => parseDialogueBank(s).length,
       ),
       '寻宝配对': _hasQuestions(
-        TreasurePage.bankPathFor(assetPath),
-        (s) => parseListenChooseBank(s).length,
+        TreasureMatchPage.dataPathFor(assetPath),
+        (s) =>
+            (((jsonDecode(s) as Map)['units']
+                        as Map?)?[TreasureMatchPage.unitKeyFor(assetPath)]
+                    as Map?)?['words']
+                ?.length ??
+            0,
       ),
       '遗迹修复': _hasQuestions(
         RuinFixPage.dataPathFor(assetPath),
@@ -279,7 +293,7 @@ class _GameHubPageState extends State<GameHubPage> {
       ),
       _Game(
         title: '考场切磋',
-        desc: '本单元考场：用拼词、拼句、摆放过三式，通过后带走本局学到的内容。',
+        desc: '本单元考场：拼词、拼句、听音摆放一路过五式，越考越难，通过后带走本局学到的内容。',
         icon: Icons.school,
         page: ExamHallPage(assetPath: assetPath),
       ),
@@ -297,7 +311,7 @@ class _GameHubPageState extends State<GameHubPage> {
       ),
       _Game(
         title: '遮词自测',
-        desc: '遮住中文或英文，从三个里选回来，选对翻开词牌，一局 6 个词。',
+        desc: '遮住英文：看中文和图把单词拼出来；遮住中文：看英文按图选意思。一局 6 个词。',
         icon: Icons.visibility_off,
         page: CoverWordPage(assetPath: assetPath),
       ),
@@ -339,9 +353,9 @@ class _GameHubPageState extends State<GameHubPage> {
       ),
       _Game(
         title: '寻宝配对',
-        desc: '听音频，找出对应的宝藏。',
+        desc: '宝藏地图两站：先听音找图，再看词找图，挖出 9 颗宝石。',
         icon: Icons.diamond,
-        page: TreasurePage(assetPath: assetPath),
+        page: TreasureMatchPage(assetPath: assetPath),
       ),
       _Game(
         title: '遗迹修复',
@@ -389,7 +403,9 @@ class _GameHubPageState extends State<GameHubPage> {
           // EN-T-505：本单元没有数据的游戏不显示。
           for (final g in games.where(
             (g) =>
-                !_comingSoon.contains(g.title) && !_offline.contains(g.title),
+                !_comingSoon.contains(g.title) &&
+                !_offline.contains(g.title) &&
+                (g.title != '整句跟读' || _readAlongScorable),
           ))
             Padding(
               padding: const EdgeInsets.only(bottom: 12),

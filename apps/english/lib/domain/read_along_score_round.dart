@@ -63,6 +63,9 @@ class ReadAlongScoreRound {
     return _advance();
   }
 
+  /// 无评分能力的「听后选句子」选错一次：这一句不再算「一次就会」。
+  void noteMiss() => _triedCurrent = true;
+
   bool _advance() {
     _learned.add(current);
     _index++;

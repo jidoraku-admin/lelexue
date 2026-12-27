@@ -66,13 +66,34 @@ List<GateDoor> gateDoorsFromJson(Map<String, dynamic> json, String unitKey) {
   return doors;
 }
 
+/// 抽门：打乱后上一局出现过的门排到后面（先用没出现过的），再取前 [guards] 扇并重新打乱顺序，
+/// 这样「再来一组」不会抽到完全相同的一组（EN-T-674）。
+List<GateDoor> _pickDoors(
+  List<GateDoor> bank,
+  int guards,
+  bool shuffleBank,
+  int seed,
+  Set<String> avoid,
+) {
+  if (!shuffleBank || bank.length <= guards) return bank.take(guards).toList();
+  final rnd = Random(seed);
+  final shuffled = [...bank]..shuffle(rnd);
+  final fresh = shuffled.where((d) => !avoid.contains(d.id)).toList();
+  final old = shuffled.where((d) => avoid.contains(d.id)).toList();
+  return ([...fresh, ...old].take(guards).toList())..shuffle(rnd);
+}
+
 class GateRound {
   GateRound(
     List<GateDoor> bank, {
     int guards = 3,
     this.maxAttempts = 2,
     int seed = 0,
-  }) : doors = List.unmodifiable(bank.take(guards)) {
+    bool shuffleBank = false,
+    Iterable<String> avoidIds = const [],
+  }) : doors = List.unmodifiable(
+         _pickDoors(bank, guards, shuffleBank, seed, avoidIds.toSet()),
+       ) {
     _states = List.filled(doors.length, GateGuardState.waiting);
     final rnd = Random(seed);
     _order = [

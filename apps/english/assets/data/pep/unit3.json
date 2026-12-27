@@ -232,6 +232,80 @@
    ]
   }
  ],
+ "storyFilm": {
+  "id": "english.pep.g3a.u3.story",
+  "title": "脚印是谁的",
+  "url": "en/en-u3-story-01-8e6d85d0-v2.mp4",
+  "durationSec": 64,
+  "subtitles": [
+   {
+    "startMs": 0,
+    "endMs": 6170,
+    "text": "学问宠物和动物"
+   },
+   {
+    "startMs": 6170,
+    "endMs": 11840,
+    "text": "门口有一串小脚印"
+   },
+   {
+    "startMs": 11840,
+    "endMs": 14840,
+    "text": "早上好！请进"
+   },
+   {
+    "startMs": 14840,
+    "endMs": 18340,
+    "text": "你有宠物吗？没有"
+   },
+   {
+    "startMs": 18340,
+    "endMs": 22840,
+    "text": "我有一只小狗"
+   },
+   {
+    "startMs": 22840,
+    "endMs": 25840,
+    "text": "我喜欢你的狗。谢谢"
+   },
+   {
+    "startMs": 25840,
+    "endMs": 34760,
+    "text": "还有猫、兔子、鸟和鱼"
+   },
+   {
+    "startMs": 34760,
+    "endMs": 38300,
+    "text": "我们去动物园吧"
+   },
+   {
+    "startMs": 38300,
+    "endMs": 41550,
+    "text": "这是什么？是狐狸"
+   },
+   {
+    "startMs": 41550,
+    "endMs": 45800,
+    "text": "那是什么？是小熊猫"
+   },
+   {
+    "startMs": 45800,
+    "endMs": 49880,
+    "text": "长颈鹿高，大象大"
+   },
+   {
+    "startMs": 49880,
+    "endMs": 53800,
+    "text": "狮子快，鱼很小"
+   },
+   {
+    "startMs": 53800,
+    "endMs": 61800,
+    "text": "动物都是我们的朋友"
+   }
+  ],
+  "version": 2
+ },
  "sentenceZh": {
   "What's this?": "这是什么？",
   "Do you have a pet?": "你有宠物吗？",

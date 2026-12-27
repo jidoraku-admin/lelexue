@@ -568,7 +568,76 @@
         "lineClear": "assets/pep/g3a/data/math-g3-unit04-line-clear-items.json",
         "sumPick": "assets/pep/g3a/data/math-g3-unit04-sum-pick-items.json"
       },
-      "learnFile": "assets/pep/g3a/learn/unit04.json"
+      "learnFile": "assets/pep/g3a/learn/unit04.json",
+      "storyFilm": {
+        "id": "math.g3.v1.u04.story",
+        "title": "丰收节的果篮",
+        "url": "ma/ma-u4-story-01-769c8ccb-v1.mp4",
+        "durationSec": 149,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 9750,
+            "text": "学习多位数乘一位数"
+          },
+          {
+            "startMs": 9750,
+            "endMs": 19670,
+            "text": "口算：2个十乘3"
+          },
+          {
+            "startMs": 19670,
+            "endMs": 35210,
+            "text": "12是1个十和2个一"
+          },
+          {
+            "startMs": 35210,
+            "endMs": 44790,
+            "text": "口算24乘2"
+          },
+          {
+            "startMs": 44790,
+            "endMs": 56370,
+            "text": "写成竖式，从个位乘起"
+          },
+          {
+            "startMs": 56370,
+            "endMs": 69370,
+            "text": "满几十，就向前一位进几"
+          },
+          {
+            "startMs": 69370,
+            "endMs": 84000,
+            "text": "先估一估"
+          },
+          {
+            "startMs": 84000,
+            "endMs": 97920,
+            "text": "估算用来检查"
+          },
+          {
+            "startMs": 97920,
+            "endMs": 110460,
+            "text": "笔算乘法的两条方法"
+          },
+          {
+            "startMs": 110460,
+            "endMs": 119750,
+            "text": "0和任何数相乘都得0"
+          },
+          {
+            "startMs": 119750,
+            "endMs": 137710,
+            "text": "中间有0的乘法"
+          },
+          {
+            "startMs": 137710,
+            "endMs": 146880,
+            "text": "从个位乘起，满几十进几"
+          }
+        ],
+        "version": 1
+      }
     },
     {
       "no": 5,
@@ -648,7 +717,76 @@
         "findAngle": "assets/pep/g3a/data/math-g3-unit05-find-angle-items.json",
         "geometry": "assets/pep/g3a/data/math-g3-unit05-geometry-items.json"
       },
-      "learnFile": "assets/pep/g3a/learn/unit05.json"
+      "learnFile": "assets/pep/g3a/learn/unit05.json",
+      "storyFilm": {
+        "id": "math.g3.v1.u05.story",
+        "title": "灯塔的光",
+        "url": "ma/ma-u5-story-01-2a87736c-v2.mp4",
+        "durationSec": 129,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 15750,
+            "text": "学习线和角"
+          },
+          {
+            "startMs": 15750,
+            "endMs": 29130,
+            "text": "线段有两个端点"
+          },
+          {
+            "startMs": 29130,
+            "endMs": 38130,
+            "text": "射线只有一个端点"
+          },
+          {
+            "startMs": 38130,
+            "endMs": 51260,
+            "text": "直线没有端点"
+          },
+          {
+            "startMs": 51260,
+            "endMs": 63090,
+            "text": "两点间线段最短"
+          },
+          {
+            "startMs": 63090,
+            "endMs": 77260,
+            "text": "用圆规比较线段长短"
+          },
+          {
+            "startMs": 77260,
+            "endMs": 88720,
+            "text": "角有一个顶点、两条边"
+          },
+          {
+            "startMs": 88720,
+            "endMs": 98260,
+            "text": "张口越大，角越大"
+          },
+          {
+            "startMs": 98260,
+            "endMs": 105090,
+            "text": "用三角尺比直角"
+          },
+          {
+            "startMs": 105090,
+            "endMs": 109590,
+            "text": "锐角和钝角"
+          },
+          {
+            "startMs": 109590,
+            "endMs": 118090,
+            "text": "线段、射线和直线"
+          },
+          {
+            "startMs": 118090,
+            "endMs": 126590,
+            "text": "看端点，看张口"
+          }
+        ],
+        "version": 2
+      }
     },
     {
       "no": 6,
@@ -739,7 +877,76 @@
         "lineClear": "assets/pep/g3a/data/math-g3-unit06-line-clear-items.json",
         "sumPick": "assets/pep/g3a/data/math-g3-unit06-sum-pick-items.json"
       },
-      "learnFile": "assets/pep/g3a/learn/unit06.json"
+      "learnFile": "assets/pep/g3a/learn/unit06.json",
+      "storyFilm": {
+        "id": "math.g3.v1.u06.story",
+        "title": "分不匀的月饼",
+        "url": "ma/ma-u6-story-01-ec6c25ea-v1.mp4",
+        "durationSec": 167,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 11920,
+            "text": "学习分数的初步认识"
+          },
+          {
+            "startMs": 11920,
+            "endMs": 24130,
+            "text": "要平均分，每份一样大"
+          },
+          {
+            "startMs": 24130,
+            "endMs": 34300,
+            "text": "每份是二分之一"
+          },
+          {
+            "startMs": 34300,
+            "endMs": 50840,
+            "text": "分子、分数线、分母"
+          },
+          {
+            "startMs": 50840,
+            "endMs": 61050,
+            "text": "每份是四分之一"
+          },
+          {
+            "startMs": 61050,
+            "endMs": 71260,
+            "text": "2个五分之一是五分之二"
+          },
+          {
+            "startMs": 71260,
+            "endMs": 80970,
+            "text": "五分之二大于五分之一"
+          },
+          {
+            "startMs": 80970,
+            "endMs": 100260,
+            "text": "二分之一大于三分之一"
+          },
+          {
+            "startMs": 100260,
+            "endMs": 121430,
+            "text": "八分之一加八分之二"
+          },
+          {
+            "startMs": 121430,
+            "endMs": 135100,
+            "text": "八分之二减八分之一"
+          },
+          {
+            "startMs": 135100,
+            "endMs": 154100,
+            "text": "1可以看作四分之四"
+          },
+          {
+            "startMs": 154100,
+            "endMs": 165140,
+            "text": "分数要先平均分"
+          }
+        ],
+        "version": 1
+      }
     },
     {
       "no": 7,
@@ -823,7 +1030,76 @@
         "lineClear": "assets/pep/g3a/data/math-g3-unit07-line-clear-items.json",
         "sumPick": "assets/pep/g3a/data/math-g3-unit07-sum-pick-items.json"
       },
-      "learnFile": "assets/pep/g3a/learn/unit07.json"
+      "learnFile": "assets/pep/g3a/learn/unit07.json",
+      "storyFilm": {
+        "id": "math.g3.v1.u07.story",
+        "title": "归航的地图",
+        "url": "ma/ma-u7-story-01-93ce8d5d-v1.mp4",
+        "durationSec": 158,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 10170,
+            "text": "复习与关联"
+          },
+          {
+            "startMs": 10170,
+            "endMs": 20960,
+            "text": "2加3等于5"
+          },
+          {
+            "startMs": 20960,
+            "endMs": 29790,
+            "text": "2件上装、3件下装"
+          },
+          {
+            "startMs": 29790,
+            "endMs": 44040,
+            "text": "不重复，不遗漏"
+          },
+          {
+            "startMs": 44040,
+            "endMs": 63460,
+            "text": "组成两位数"
+          },
+          {
+            "startMs": 63460,
+            "endMs": 76420,
+            "text": "填上合适的单位"
+          },
+          {
+            "startMs": 76420,
+            "endMs": 97380,
+            "text": "多飞了55千米"
+          },
+          {
+            "startMs": 97380,
+            "endMs": 109010,
+            "text": "先乘、除，后加、减"
+          },
+          {
+            "startMs": 109010,
+            "endMs": 120890,
+            "text": "先算括号里面的"
+          },
+          {
+            "startMs": 120890,
+            "endMs": 127970,
+            "text": "分数墙"
+          },
+          {
+            "startMs": 127970,
+            "endMs": 142300,
+            "text": "一共踢6场"
+          },
+          {
+            "startMs": 142300,
+            "endMs": 155880,
+            "text": "按顺序，不重复，不遗漏"
+          }
+        ],
+        "version": 1
+      }
     }
   ]
 }

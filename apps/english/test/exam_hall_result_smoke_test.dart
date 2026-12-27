@@ -29,6 +29,7 @@ ExamHallRound _mirror() {
     listenPlaceJson: jsonDecode(
       File('$_base/listen_place.json').readAsStringSync(),
     ) as Map<String, dynamic>,
+    seed: 7,
   )!;
 }
 
@@ -67,7 +68,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           key: ValueKey(width),
-          home: const ExamHallPage(assetPath: _unit),
+          home: const ExamHallPage(assetPath: _unit, seed: 7),
         ),
       );
       final view = find.byType(DragBuildView);

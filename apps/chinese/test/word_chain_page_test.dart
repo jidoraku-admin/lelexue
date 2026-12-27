@@ -107,6 +107,13 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    // 单元页顶部有「看故事」卡片时，第 1 课可能在首屏之下：先滚到再点。
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('lesson-1')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('lesson-1')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('step-wordchain')));

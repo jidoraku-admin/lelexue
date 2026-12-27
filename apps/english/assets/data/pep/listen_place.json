@@ -97,6 +97,71 @@
       "hand",
       "arm"
      ]
+    },
+    {
+     "item": "ear",
+     "slot": "ear",
+     "prompt": "ear",
+     "audio": "ear",
+     "options": [
+      "ear",
+      "eye",
+      "mouth",
+      "hand",
+      "arm"
+     ]
+    },
+    {
+     "item": "eye",
+     "slot": "eye",
+     "prompt": "eye",
+     "audio": "eye",
+     "options": [
+      "ear",
+      "eye",
+      "mouth",
+      "hand",
+      "arm"
+     ]
+    },
+    {
+     "item": "mouth",
+     "slot": "mouth",
+     "prompt": "mouth",
+     "audio": "mouth",
+     "options": [
+      "ear",
+      "eye",
+      "mouth",
+      "hand",
+      "arm"
+     ]
+    },
+    {
+     "item": "hand",
+     "slot": "hand",
+     "prompt": "hand",
+     "audio": "hand",
+     "options": [
+      "ear",
+      "eye",
+      "mouth",
+      "hand",
+      "arm"
+     ]
+    },
+    {
+     "item": "arm",
+     "slot": "arm",
+     "prompt": "arm",
+     "audio": "arm",
+     "options": [
+      "ear",
+      "eye",
+      "mouth",
+      "hand",
+      "arm"
+     ]
     }
    ]
   },
@@ -186,6 +251,58 @@
      "slot": "grandma",
      "prompt": "This is my grandma.",
      "audio": "This is my grandma.",
+     "options": [
+      "mum",
+      "dad",
+      "sister",
+      "brother",
+      "grandma"
+     ]
+    },
+    {
+     "item": "mum",
+     "slot": "mum",
+     "prompt": "Is this your mum?",
+     "audio": "Is this your mum?",
+     "options": [
+      "mum",
+      "dad",
+      "sister",
+      "brother",
+      "grandma"
+     ]
+    },
+    {
+     "item": "dad",
+     "slot": "dad",
+     "prompt": "Is this your dad?",
+     "audio": "Is this your dad?",
+     "options": [
+      "mum",
+      "dad",
+      "sister",
+      "brother",
+      "grandma"
+     ]
+    },
+    {
+     "item": "sister",
+     "slot": "sister",
+     "prompt": "I have a sister.",
+     "audio": "I have a sister.",
+     "options": [
+      "mum",
+      "dad",
+      "sister",
+      "brother",
+      "grandma"
+     ]
+    },
+    {
+     "item": "brother",
+     "slot": "brother",
+     "prompt": "I have a brother.",
+     "audio": "I have a brother.",
      "options": [
       "mum",
       "dad",
@@ -289,6 +406,45 @@
       "tiger",
       "elephant"
      ]
+    },
+    {
+     "item": "cat",
+     "slot": "cat",
+     "prompt": "I have a cat.",
+     "audio": "I have a cat.",
+     "options": [
+      "cat",
+      "dog",
+      "panda",
+      "tiger",
+      "elephant"
+     ]
+    },
+    {
+     "item": "dog",
+     "slot": "dog",
+     "prompt": "I like dogs.",
+     "audio": "I like dogs.",
+     "options": [
+      "cat",
+      "dog",
+      "panda",
+      "tiger",
+      "elephant"
+     ]
+    },
+    {
+     "item": "panda",
+     "slot": "panda",
+     "prompt": "I like pandas.",
+     "audio": "I like pandas.",
+     "options": [
+      "cat",
+      "dog",
+      "panda",
+      "tiger",
+      "elephant"
+     ]
     }
    ]
   },
@@ -357,6 +513,42 @@
      "slot": "tree",
      "prompt": "I like the tree.",
      "audio": "I like the tree.",
+     "options": [
+      "apple",
+      "banana",
+      "flower",
+      "tree"
+     ]
+    },
+    {
+     "item": "apple",
+     "slot": "apple",
+     "prompt": "I have an apple.",
+     "audio": "I have an apple.",
+     "options": [
+      "apple",
+      "banana",
+      "flower",
+      "tree"
+     ]
+    },
+    {
+     "item": "flower",
+     "slot": "flower",
+     "prompt": "We can water the flowers.",
+     "audio": "We can water the flowers.",
+     "options": [
+      "apple",
+      "banana",
+      "flower",
+      "tree"
+     ]
+    },
+    {
+     "item": "tree",
+     "slot": "tree",
+     "prompt": "We can water the trees.",
+     "audio": "We can water the trees.",
      "options": [
       "apple",
       "banana",
@@ -459,6 +651,58 @@
       "pink",
       "purple"
      ]
+    },
+    {
+     "item": "black",
+     "slot": "black",
+     "prompt": "It's black.",
+     "audio": "It's black.",
+     "options": [
+      "black",
+      "white",
+      "brown",
+      "pink",
+      "purple"
+     ]
+    },
+    {
+     "item": "white",
+     "slot": "white",
+     "prompt": "It's white.",
+     "audio": "It's white.",
+     "options": [
+      "black",
+      "white",
+      "brown",
+      "pink",
+      "purple"
+     ]
+    },
+    {
+     "item": "brown",
+     "slot": "brown",
+     "prompt": "It's brown.",
+     "audio": "It's brown.",
+     "options": [
+      "black",
+      "white",
+      "brown",
+      "pink",
+      "purple"
+     ]
+    },
+    {
+     "item": "pink",
+     "slot": "pink",
+     "prompt": "I like pink, too.",
+     "audio": "I like pink, too.",
+     "options": [
+      "black",
+      "white",
+      "brown",
+      "pink",
+      "purple"
+     ]
     }
    ]
   },
@@ -548,6 +792,58 @@
      "slot": "eight",
      "prompt": "I'm eight years old.",
      "audio": "I'm eight years old.",
+     "options": [
+      "three",
+      "five",
+      "six",
+      "seven",
+      "eight"
+     ]
+    },
+    {
+     "item": "seven",
+     "slot": "seven",
+     "prompt": "I have seven yuan.",
+     "audio": "I have seven yuan.",
+     "options": [
+      "three",
+      "five",
+      "six",
+      "seven",
+      "eight"
+     ]
+    },
+    {
+     "item": "eight",
+     "slot": "eight",
+     "prompt": "I have eight yuan.",
+     "audio": "I have eight yuan.",
+     "options": [
+      "three",
+      "five",
+      "six",
+      "seven",
+      "eight"
+     ]
+    },
+    {
+     "item": "five",
+     "slot": "five",
+     "prompt": "I have five yuan.",
+     "audio": "I have five yuan.",
+     "options": [
+      "three",
+      "five",
+      "six",
+      "seven",
+      "eight"
+     ]
+    },
+    {
+     "item": "three",
+     "slot": "three",
+     "prompt": "It's three o'clock.",
+     "audio": "It's three o'clock.",
      "options": [
       "three",
       "five",

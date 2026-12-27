@@ -32,7 +32,76 @@
      "skim": true
     }
    ],
-   "thumb": "thumb/unit1.svg"
+   "thumb": "thumb/unit1.svg",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u01.story",
+    "title": "会说话的种子坡",
+    "url": "ch/ch-u1-story-01-411843b2-v2.mp4",
+    "durationSec": 77,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 6208,
+      "text": "种子坡开学，留意新鲜的词句"
+     },
+     {
+      "startMs": 6208,
+      "endMs": 10625,
+      "text": "什么样的词句有新鲜感？"
+     },
+     {
+      "startMs": 10625,
+      "endMs": 16375,
+      "text": "新奇、眼前一亮，就有新鲜感"
+     },
+     {
+      "startMs": 16375,
+      "endMs": 23750,
+      "text": "国旗飘扬，各族孩子成了好朋友"
+     },
+     {
+      "startMs": 23750,
+      "endMs": 29250,
+      "text": "鸟儿不叫，蝴蝶停下来听"
+     },
+     {
+      "startMs": 29250,
+      "endMs": 36542,
+      "text": "昂首挺胸、摇头晃脑，读一读记一记"
+     },
+     {
+      "startMs": 36542,
+      "endMs": 44625,
+      "text": "阵雨一来，花孩子放假狂欢"
+     },
+     {
+      "startMs": 44625,
+      "endMs": 50792,
+      "text": "东风吹风笛，雷云拍大手"
+     },
+     {
+      "startMs": 50792,
+      "endMs": 57375,
+      "text": "孙中山不懂，壮着胆子去问"
+     },
+     {
+      "startMs": 57375,
+      "endMs": 63458,
+      "text": "不懂就大胆问：敢问"
+     },
+     {
+      "startMs": 63458,
+      "endMs": 69250,
+      "text": "新鲜词句多读几遍，再抄下来"
+     },
+     {
+      "startMs": 69250,
+      "endMs": 75083,
+      "text": "留意词句，多读多抄，不懂敢问"
+     }
+    ],
+    "version": 2
+   }
   },
   {
    "unit": 2,
@@ -61,7 +130,76 @@
      "skim": true
     }
    ],
-   "thumb": "thumb/unit2.svg"
+   "thumb": "thumb/unit2.svg",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u02.story",
+    "title": "秋天寄来的信",
+    "url": "ch/ch-u2-story-01-9136970b-v2.mp4",
+    "durationSec": 104,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 9917,
+      "text": "学古诗、理解词语、写日记"
+     },
+     {
+      "startMs": 9917,
+      "endMs": 18125,
+      "text": "信上只有三幅画"
+     },
+     {
+      "startMs": 18125,
+      "endMs": 25792,
+      "text": "用眼睛看，用鼻子闻，用耳朵听"
+     },
+     {
+      "startMs": 25792,
+      "endMs": 34125,
+      "text": "《望洞庭》"
+     },
+     {
+      "startMs": 34125,
+      "endMs": 42250,
+      "text": "《山行》"
+     },
+     {
+      "startMs": 42250,
+      "endMs": 51375,
+      "text": "《夜书所见》"
+     },
+     {
+      "startMs": 51375,
+      "endMs": 56833,
+      "text": "促织就是蟋蟀"
+     },
+     {
+      "startMs": 56833,
+      "endMs": 65875,
+      "text": "凌乱：排得不整齐"
+     },
+     {
+      "startMs": 65875,
+      "endMs": 75667,
+      "text": "秋雨的颜色和香味"
+     },
+     {
+      "startMs": 75667,
+      "endMs": 84667,
+      "text": "听听，秋的声音"
+     },
+     {
+      "startMs": 84667,
+      "endMs": 94458,
+      "text": "日期星期天气，见闻和感受"
+     },
+     {
+      "startMs": 94458,
+      "endMs": 101667,
+      "text": "读懂秋天的信"
+     }
+    ],
+    "version": 2
+   }
   },
   {
    "unit": 3,
@@ -87,7 +225,76 @@
     }
    ],
    "thumb": "thumb/unit3.svg",
-   "kind": "阅读策略单元"
+   "kind": "阅读策略单元",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u03.story",
+    "title": "猜猜后来怎么样",
+    "url": "ch/ch-u3-story-01-3a329ce5-v3.mp4",
+    "durationSec": 63,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 5042,
+      "text": "学会预测和讲故事"
+     },
+     {
+      "startMs": 5042,
+      "endMs": 10083,
+      "text": "看线索猜故事"
+     },
+     {
+      "startMs": 10083,
+      "endMs": 15125,
+      "text": "预测要有依据"
+     },
+     {
+      "startMs": 15125,
+      "endMs": 20167,
+      "text": "依据生活经验猜"
+     },
+     {
+      "startMs": 20167,
+      "endMs": 25208,
+      "text": "边读边猜故事"
+     },
+     {
+      "startMs": 25208,
+      "endMs": 30250,
+      "text": "续写故事"
+     },
+     {
+      "startMs": 30250,
+      "endMs": 35583,
+      "text": "名字里的故事"
+     },
+     {
+      "startMs": 35583,
+      "endMs": 40625,
+      "text": "学会预测和讲故事"
+     },
+     {
+      "startMs": 40625,
+      "endMs": 45667,
+      "text": "边读边猜真有趣"
+     },
+     {
+      "startMs": 45667,
+      "endMs": 50708,
+      "text": "猜猜看对不对"
+     },
+     {
+      "startMs": 50708,
+      "endMs": 55750,
+      "text": "边读边猜真有趣"
+     },
+     {
+      "startMs": 55750,
+      "endMs": 60792,
+      "text": "边读边猜，真有趣"
+     }
+    ],
+    "version": 3
+   }
   },
   {
    "unit": 4,
@@ -111,7 +318,96 @@
      "skim": true
     }
    ],
-   "thumb": "thumb/unit4.svg"
+   "thumb": "thumb/unit4.svg",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u04.story",
+    "title": "许愿瓶变过了头",
+    "url": "ch/ch-u4-story-01-dd9cfd9f-v9e.mp4",
+    "durationSec": 137,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 8400,
+      "text": "读童话，编童话"
+     },
+     {
+      "startMs": 8400,
+      "endMs": 13900,
+      "text": "树下冒出一只小瓶子"
+     },
+     {
+      "startMs": 13900,
+      "endMs": 22200,
+      "text": "会说话的许愿瓶"
+     },
+     {
+      "startMs": 22200,
+      "endMs": 32000,
+      "text": "第一个愿望走了样"
+     },
+     {
+      "startMs": 32000,
+      "endMs": 39900,
+      "text": "大苹果滚个不停"
+     },
+     {
+      "startMs": 39900,
+      "endMs": 46600,
+      "text": "童话的想象真奇妙"
+     },
+     {
+      "startMs": 46600,
+      "endMs": 53800,
+      "text": "葫芦变宝贝，蟋蟀去旅行"
+     },
+     {
+      "startMs": 53800,
+      "endMs": 62600,
+      "text": "自己动手更踏实"
+     },
+     {
+      "startMs": 62600,
+      "endMs": 72100,
+      "text": "小芽自己浇菜园"
+     },
+     {
+      "startMs": 72100,
+      "endMs": 81900,
+      "text": "善良又真诚"
+     },
+     {
+      "startMs": 81900,
+      "endMs": 93600,
+      "text": "想一想谁善良、谁真诚"
+     },
+     {
+      "startMs": 93600,
+      "endMs": 100900,
+      "text": "编童话，先选词语"
+     },
+     {
+      "startMs": 100900,
+      "endMs": 110300,
+      "text": "有谁？在哪？发生什么？"
+     },
+     {
+      "startMs": 110300,
+      "endMs": 116500,
+      "text": "故事有头有尾"
+     },
+     {
+      "startMs": 116500,
+      "endMs": 124600,
+      "text": "题目居中，改一改"
+     },
+     {
+      "startMs": 124600,
+      "endMs": 134700,
+      "text": "读童话，编童话"
+     }
+    ],
+    "version": 9
+   }
   },
   {
    "unit": 5,
@@ -130,7 +426,86 @@
     }
    ],
    "thumb": "thumb/unit5.svg",
-   "kind": "习作单元"
+   "kind": "习作单元",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u05.story",
+    "title": "草地换衣服了",
+    "url": "ch/ch-u5-story-01-736a5b23-v7e.mp4",
+    "durationSec": 124,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 8420,
+      "text": "留心观察，写下发现"
+     },
+     {
+      "startMs": 8420,
+      "endMs": 16550,
+      "text": "早上，草地是绿的"
+     },
+     {
+      "startMs": 16550,
+      "endMs": 21300,
+      "text": "中午，草地变金黄"
+     },
+     {
+      "startMs": 21300,
+      "endMs": 27130,
+      "text": "傍晚，又变绿了"
+     },
+     {
+      "startMs": 27130,
+      "endMs": 35460,
+      "text": "蹲下来，凑近看"
+     },
+     {
+      "startMs": 35460,
+      "endMs": 43790,
+      "text": "花打开，草地金黄"
+     },
+     {
+      "startMs": 43790,
+      "endMs": 53000,
+      "text": "花收拢，草地变绿"
+     },
+     {
+      "startMs": 53000,
+      "endMs": 60750,
+      "text": "按顺序，看变化"
+     },
+     {
+      "startMs": 60750,
+      "endMs": 74460,
+      "text": "看清颜色和样子"
+     },
+     {
+      "startMs": 74460,
+      "endMs": 86750,
+      "text": "抓住动作"
+     },
+     {
+      "startMs": 86750,
+      "endMs": 97630,
+      "text": "用眼看，耳听，手摸，鼻闻"
+     },
+     {
+      "startMs": 97630,
+      "endMs": 108130,
+      "text": "用几句话写下来"
+     },
+     {
+      "startMs": 108130,
+      "endMs": 115380,
+      "text": "读一读，改一改"
+     },
+     {
+      "startMs": 115380,
+      "endMs": 121550,
+      "text": "留心观察有发现"
+     }
+    ],
+    "version": 7
+   }
   },
   {
    "unit": 6,
@@ -159,7 +534,81 @@
      "skim": true
     }
    ],
-   "thumb": "thumb/unit6.svg"
+   "thumb": "thumb/unit6.svg",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u06.story",
+    "title": "小芽当导游",
+    "url": "ch/ch-u6-story-01-fbfedd32-v8e.mp4",
+    "durationSec": 114,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 7880,
+      "text": "找关键句，说清一段话"
+     },
+     {
+      "startMs": 7880,
+      "endMs": 18840,
+      "text": "爷爷想看大海"
+     },
+     {
+      "startMs": 18840,
+      "endMs": 24760,
+      "text": "先说关键句"
+     },
+     {
+      "startMs": 24760,
+      "endMs": 33340,
+      "text": "再一句一句说清楚"
+     },
+     {
+      "startMs": 33340,
+      "endMs": 42880,
+      "text": "每句都围绕它"
+     },
+     {
+      "startMs": 42880,
+      "endMs": 50630,
+      "text": "开头是关键句"
+     },
+     {
+      "startMs": 50630,
+      "endMs": 57710,
+      "text": "也可能在中间、结尾"
+     },
+     {
+      "startMs": 57710,
+      "endMs": 70210,
+      "text": "森林里有什么"
+     },
+     {
+      "startMs": 70210,
+      "endMs": 78340,
+      "text": "关键句在结尾"
+     },
+     {
+      "startMs": 78340,
+      "endMs": 85970,
+      "text": "用“得”说清楚"
+     },
+     {
+      "startMs": 85970,
+      "endMs": 96100,
+      "text": "好像就在眼前"
+     },
+     {
+      "startMs": 96100,
+      "endMs": 106600,
+      "text": "围绕一个意思写"
+     },
+     {
+      "startMs": 106600,
+      "endMs": 111600,
+      "text": "抓住关键句"
+     }
+    ],
+    "version": 8
+   }
   },
   {
    "unit": 7,
@@ -182,7 +631,86 @@
      "stories": []
     }
    ],
-   "thumb": "thumb/unit7.svg"
+   "thumb": "thumb/unit7.svg",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u07.story",
+    "title": "森林音乐会",
+    "url": "ch/ch-u7-story-01-940b521a-v12e.mp4",
+    "durationSec": 122,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 8580,
+      "text": "积累好句，记下想法"
+     },
+     {
+      "startMs": 8580,
+      "endMs": 18040,
+      "text": "小芽当指挥"
+     },
+     {
+      "startMs": 18040,
+      "endMs": 28370,
+      "text": "风小，树叶沙沙"
+     },
+     {
+      "startMs": 28370,
+      "endMs": 39450,
+      "text": "风大，呼呼作响"
+     },
+     {
+      "startMs": 39450,
+      "endMs": 46120,
+      "text": "雨点滴滴答答"
+     },
+     {
+      "startMs": 46120,
+      "endMs": 54000,
+      "text": "小溪流进大河"
+     },
+     {
+      "startMs": 54000,
+      "endMs": 62330,
+      "text": "小鸟叽叽喳喳"
+     },
+     {
+      "startMs": 62330,
+      "endMs": 69960,
+      "text": "叠词有节奏"
+     },
+     {
+      "startMs": 69960,
+      "endMs": 77540,
+      "text": "摘抄喜欢的句子"
+     },
+     {
+      "startMs": 77540,
+      "endMs": 85330,
+      "text": "写感受，注出处，分类抄"
+     },
+     {
+      "startMs": 85330,
+      "endMs": 93750,
+      "text": "留心身边的小事"
+     },
+     {
+      "startMs": 93750,
+      "endMs": 102830,
+      "text": "把想法写下来"
+     },
+     {
+      "startMs": 102830,
+      "endMs": 112960,
+      "text": "写清问题和办法"
+     },
+     {
+      "startMs": 112960,
+      "endMs": 119460,
+      "text": "积累好句，记下想法"
+     }
+    ],
+    "version": 12
+   }
   },
   {
    "unit": 8,
@@ -211,7 +739,86 @@
      "skim": true
     }
    ],
-   "thumb": "thumb/unit8.svg"
+   "thumb": "thumb/unit8.svg",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u08.story",
+    "title": "大雨来的那天",
+    "url": "ch/ch-u8-story-01-6876f426-v6e.mp4",
+    "durationSec": 128,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 9290,
+      "text": "默读、请教、写经过"
+     },
+     {
+      "startMs": 9290,
+      "endMs": 18750,
+      "text": "大路被冲断了"
+     },
+     {
+      "startMs": 18750,
+      "endMs": 24710,
+      "text": "先冷静下来"
+     },
+     {
+      "startMs": 24710,
+      "endMs": 33040,
+      "text": "有礼貌地请教"
+     },
+     {
+      "startMs": 33040,
+      "endMs": 42040,
+      "text": "爷爷出主意"
+     },
+     {
+      "startMs": 42040,
+      "endMs": 50040,
+      "text": "没听清就追问"
+     },
+     {
+      "startMs": 50040,
+      "endMs": 56870,
+      "text": "记得说谢谢"
+     },
+     {
+      "startMs": 56870,
+      "endMs": 68000,
+      "text": "带着问题默读"
+     },
+     {
+      "startMs": 68000,
+      "endMs": 78460,
+      "text": "不出声，不指读"
+     },
+     {
+      "startMs": 78460,
+      "endMs": 87750,
+      "text": "遇事冷静想办法"
+     },
+     {
+      "startMs": 87750,
+      "endMs": 99130,
+      "text": "像放电影一样回想"
+     },
+     {
+      "startMs": 99130,
+      "endMs": 108420,
+      "text": "先、接着、最后"
+     },
+     {
+      "startMs": 108420,
+      "endMs": 118590,
+      "text": "句号、问号、感叹号"
+     },
+     {
+      "startMs": 118590,
+      "endMs": 126380,
+      "text": "这一天真难忘"
+     }
+    ],
+    "version": 6
+   }
   }
  ]
 }

@@ -1,6 +1,7 @@
 import '../feedback_entry.dart';
 
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
@@ -69,6 +70,42 @@ class _ReadAlongScorePageState extends State<ReadAlongScorePage> {
   int _seed = 0;
   bool _saved = false;
 
+  // 没有设备识别时的「听后复述→选句子」：读完再选刚才听到的是哪一句，选错不扣分，错两次先记住并往下。
+  bool _showOptions = false;
+  int _misses = 0;
+
+  List<ReadAlongScoreItem> _optionsFor(ReadAlongScoreRound r) {
+    final others = [
+      for (final i in r.items)
+        if (i.id != r.current.id) i,
+    ]..shuffle(Random(_seed * 31 + r.index));
+    return [r.current, ...others.take(2)]
+      ..shuffle(Random(_seed * 17 + r.index));
+  }
+
+  void _pick(ReadAlongScoreRound r, ReadAlongScoreItem o) {
+    setState(() {
+      if (o.id == r.current.id) {
+        r.confirmSelf();
+        _message = null;
+        _showOptions = false;
+        _misses = 0;
+        return;
+      }
+      r.noteMiss();
+      _misses++;
+      if (_misses >= 2) {
+        final cur = r.current;
+        r.confirmSelf();
+        _message = '先记住这句：${cur.en}（${cur.zh}），下一句继续。';
+        _showOptions = false;
+        _misses = 0;
+      } else {
+        _message = '不是这句，再听一遍示范，再选。';
+      }
+    });
+  }
+
   @override
   void initState() {
     super.initState();
@@ -91,6 +128,8 @@ class _ReadAlongScorePageState extends State<ReadAlongScorePage> {
     _round = items.isEmpty ? null : ReadAlongScoreRound(items);
     _saved = false;
     _message = null;
+    _showOptions = false;
+    _misses = 0;
     final s = widget.service;
     _avail = ReadAlongAvailability.unsupported;
     if (s == null) return;
@@ -221,12 +260,12 @@ class _ReadAlongScorePageState extends State<ReadAlongScorePage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                item.en,
+                canScore ? item.en : '听一听，再大声跟着读一遍',
                 key: const Key('ras-sentence'),
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
-              if (item.zh.isNotEmpty)
+              if (canScore && item.zh.isNotEmpty)
                 Text(item.zh, textAlign: TextAlign.center),
               const SizedBox(height: 16),
               LxButton.secondary(
@@ -241,15 +280,28 @@ class _ReadAlongScorePageState extends State<ReadAlongScorePage> {
                   label: _listening ? '正在听你读…' : '开始跟读',
                   onPressed: _listening ? null : _score,
                 )
-              else
+              else if (!_showOptions)
                 LxButton.primary(
                   key: const Key('ras-self'),
-                  label: '我读好了',
+                  label: '我读好了，选一选',
                   onPressed: () => setState(() {
-                    r.confirmSelf();
+                    _showOptions = true;
                     _message = null;
                   }),
-                ),
+                )
+              else ...[
+                const Text('刚才听到的是哪一句？', key: Key('ras-pick-title')),
+                const SizedBox(height: 8),
+                for (final o in _optionsFor(r))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: LxButton.secondary(
+                      key: Key('ras-opt-${o.id}'),
+                      label: o.en,
+                      onPressed: () => _pick(r, o),
+                    ),
+                  ),
+              ],
               if (_message != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 12),

@@ -1,5 +1,5 @@
 // 章页「看故事」播放页（PH-IN-31，S-59-f）：不自动播放，可暂停、拖动、重看、跳过。
-// 结果：pop(true)＝看完、跳过或在退回卡片上点「去学第一课」，去第一课；pop(false)＝返回。
+// 结果：pop(true)＝看完、跳过或在退回卡片上点「去学第 1 节」，去第一课；pop(false)＝返回。
 // 没配影片地址、地址不可达或加载失败：留在本页显示退回卡片，不空白、不自动关页。
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,6 +8,9 @@ import 'package:shared/feedback/feedback.dart';
 import 'package:shared/story_film/story_film_all.dart';
 
 import '../feedback_entry.dart';
+
+/// 去第一课按钮的文字：与片尾一句、课程列表「第 {n} 节」叫法一致（各章第一节都是第 1 节）。
+const physicsStoryGoLessonLabel = '去学第 1 节';
 
 class PhysicsStoryFilmPage extends StatefulWidget {
   const PhysicsStoryFilmPage({
@@ -77,7 +80,7 @@ class _PhysicsStoryFilmPageState extends State<PhysicsStoryFilmPage> {
                       const SizedBox(height: 12),
                       LxButton.primary(
                         key: const Key('physics-story-fallback-go'),
-                        label: '去学第一课',
+                        label: physicsStoryGoLessonLabel,
                         onPressed: () => _close(true),
                       ),
                     ],
@@ -88,6 +91,7 @@ class _PhysicsStoryFilmPageState extends State<PhysicsStoryFilmPage> {
               StoryFilmPlayer(
                 film: widget.film,
                 backendFactory: _make,
+                goLessonLabel: physicsStoryGoLessonLabel,
                 onFinishedGoLesson: () => _close(true),
                 onSkip: () => _close(true),
                 // 没地址、不可达、加载失败：留在原页显示退回卡片。

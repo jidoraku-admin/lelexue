@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'english_settlement.dart';
+import 'word_icon.dart';
 import 'lx_loading_view.dart';
 import '../data/unit_repository.dart';
 import '../domain/cover_word_round.dart';
@@ -34,7 +35,12 @@ class _CoverWordPageState extends State<CoverWordPage> {
   String? _message;
 
   void _start() {
-    _round = CoverWordRound(_words, coverZh: _coverZh, seed: _seed++);
+    _round = CoverWordRound(
+      _words,
+      coverZh: _coverZh,
+      seed: _seed++,
+      spell: true,
+    );
     _message = null;
   }
 
@@ -53,6 +59,17 @@ class _CoverWordPageState extends State<CoverWordPage> {
           : r.revealed
           ? '这个先记下：答案是「${r.answer}」。'
           : '不对，${r.hint}';
+    });
+  }
+
+  void _tile(CoverWordRound r, int i) {
+    final ok = r.tapTile(i);
+    setState(() {
+      _message = r.revealed
+          ? '拼对了！翻开词牌看看。'
+          : ok
+          ? '对了，接着拼下一个字母。'
+          : '不是这个字母，再找找。';
     });
   }
 
@@ -164,32 +181,49 @@ class _CoverWordPageState extends State<CoverWordPage> {
             ),
           ),
           const SizedBox(height: 12),
-          Text(
-            _coverZh ? '这个词是什么意思？选一个。' : '这是哪个单词？选一个。',
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 8),
-          for (var i = 0; i < r.options.length; i++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child:
-                  (r.revealed && r.options[i] == r.answer
-                  ? LxButton.primary
-                  : LxButton.secondary)(
-                    key: Key('cover-opt-$i'),
-                    label: r.options[i],
-                    onPressed: r.revealed ? null : () => _choose(r, i),
+          if (r.isSpell)
+            ..._spellPart(r)
+          else ...[
+            Text(
+              _coverZh ? '这个词是什么意思？选一个。' : '这是哪个单词？选一个。',
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            if (_coverZh && _picOptions(r))
+              Row(
+                children: [
+                  for (var i = 0; i < r.options.length; i++)
+                    Expanded(child: _picOption(r, i)),
+                ],
+              )
+            else
+              for (var i = 0; i < r.options.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child:
+                      (r.revealed && r.options[i] == r.answer
+                      ? LxButton.primary
+                      : LxButton.secondary)(
+                        key: Key('cover-opt-$i'),
+                        label: r.options[i],
+                        onPressed: r.revealed ? null : () => _choose(r, i),
+                      ),
+                ),
+          ],
+          // 提示行留固定高度，出现或消失时下面的字母牌和按钮不跳动。
+          SizedBox(
+            height: 48,
+            child: _message == null
+                ? null
+                : Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      _message!,
+                      key: const Key('cover-message'),
+                      textAlign: TextAlign.center,
+                    ),
                   ),
-            ),
-          if (_message != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(
-                _message!,
-                key: const Key('cover-message'),
-                textAlign: TextAlign.center,
-              ),
-            ),
+          ),
           if (r.revealed)
             Padding(
               padding: const EdgeInsets.only(top: 12),
@@ -200,6 +234,133 @@ class _CoverWordPageState extends State<CoverWordPage> {
               ),
             ),
         ],
+      ),
+    );
+  }
+
+  /// 遮中文时三个选项都有插画，就按图选（不再是纯文字三选一）。
+  bool _picOptions(CoverWordRound r) {
+    final ws = r.items[r.index].optionWords;
+    return ws.length == r.options.length &&
+        ws.every(
+          (w) =>
+              wordArtOrIllustration(w.en) != null &&
+              !CoverWordRound.pictureWeak(w.en),
+        );
+  }
+
+  Widget _picOption(CoverWordRound r, int i) {
+    final w = r.items[r.index].optionWords[i];
+    final right = r.revealed && r.options[i] == r.answer;
+    return Padding(
+      padding: const EdgeInsets.all(4),
+      child: InkWell(
+        key: Key('cover-opt-$i'),
+        onTap: r.revealed ? null : () => _choose(r, i),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          decoration: BoxDecoration(
+            border: Border.all(
+              width: right ? 3 : 1,
+              color: right ? Colors.green : Colors.blueGrey,
+            ),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Column(
+            children: [
+              wordArtPicture(w.en, size: 72),
+              SizedBox(
+                height: 24,
+                child: r.revealed
+                    ? Text(
+                        r.options[i],
+                        style: TextStyle(fontFamily: LxTheme.fontFamily),
+                      )
+                    : null,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// 遮英文时的拼写版：看着中文和图，点字母牌把单词拼出来。
+  List<Widget> _spellPart(CoverWordRound r) {
+    final en = r.current.en;
+    final hint = r.hintTile;
+    return [
+      Center(child: wordArtPicture(en, size: 88)),
+      const SizedBox(height: 8),
+      const Text('看着中文和图，把单词拼出来。', textAlign: TextAlign.center),
+      const SizedBox(height: 12),
+      Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 6,
+        children: [
+          for (var i = 0; i < en.length; i++)
+            Container(
+              key: Key('cover-slot-$i'),
+              width: 36,
+              height: 44,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    width: 3,
+                    color: i < r.filled.length ? Colors.green : Colors.blueGrey,
+                  ),
+                ),
+              ),
+              child: Text(
+                i < r.filled.length ? r.filled[i] : '',
+                style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 24),
+              ),
+            ),
+        ],
+      ),
+      const SizedBox(height: 16),
+      Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (var i = 0; i < r.tiles.length; i++) _tileButton(r, i, hint == i),
+        ],
+      ),
+    ];
+  }
+
+  /// 字母牌：固定大小的小方块，横着排、放不下自动换行（不再一张一行竖排）。
+  Widget _tileButton(CoverWordRound r, int i, bool hint) {
+    final used = r.usedTiles.contains(i);
+    final enabled = !r.revealed && !used;
+    return SizedBox(
+      width: 48,
+      height: 52,
+      child: Material(
+        color: used
+            ? const Color(0xFFE0E0E0)
+            : hint
+            ? const Color(0xFFFFE082)
+            : const Color(0xFFE3F2FD),
+        borderRadius: BorderRadius.circular(10),
+        child: InkWell(
+          key: Key('cover-tile-$i'),
+          borderRadius: BorderRadius.circular(10),
+          onTap: enabled ? () => _tile(r, i) : null,
+          child: Center(
+            child: Text(
+              r.tiles[i],
+              style: TextStyle(
+                fontFamily: LxTheme.fontFamily,
+                fontSize: 24,
+                fontWeight: FontWeight.w700,
+                color: used ? Colors.black38 : Colors.black87,
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

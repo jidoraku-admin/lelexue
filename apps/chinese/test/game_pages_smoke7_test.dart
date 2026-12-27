@@ -70,7 +70,7 @@ void main() {
       final lessons = _learn().lessons;
       await tester.pumpWidget(
         MaterialApp(
-          home: KnowledgeCardBookPage(lessons: lessons, learned: (_) => true),
+          home: KnowledgeCardBookPage(lessons: lessons, claimed: (_) => true),
         ),
       );
       expect(tester.takeException(), isNull);

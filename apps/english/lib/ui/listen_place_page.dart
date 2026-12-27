@@ -68,6 +68,9 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
   /// 答错后才给图提示：没听就不能靠看图配对。
   bool _hintPictures = false;
 
+  /// 本题真的点开过「看字」才算看了字（EN-T-648：只是多听几遍不再算看字，不扣一次答对）。
+  bool _peeked = false;
+
   @override
   void initState() {
     super.initState();
@@ -95,6 +98,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
     _message = null;
     _finished = false;
     _listens = 0;
+    _peeked = false;
     _hintPictures = false;
     if (_round != null) {
       // 第一题自动放一遍，但不记数：网页要点一下才允许播放，学生点喇叭听过后才能摆。
@@ -139,7 +143,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
 
   void _afterSubmit(BuildResult result) {
     final r = _round!;
-    final ok = r.noteResult(result.completed, usedText: _listens >= 2);
+    final ok = r.noteResult(result.completed, usedText: _peeked);
     setState(() {
       if (!ok) _hintPictures = true;
       _message = ok
@@ -160,6 +164,7 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
         r.next();
         _message = null;
         _listens = 0;
+        _peeked = false;
         _heard = false;
         _hintPictures = false;
       }
@@ -246,12 +251,19 @@ class _ListenPlacePageState extends State<ListenPlacePage> {
                     constraints: const BoxConstraints(
                       minHeight: examCaptionMinHeight,
                     ),
-                    child: AudioCaption(
-                      key: const ValueKey('listen-place-audio-caption'),
-                      text: item.fullPrompt,
-                      playedCount: _listens,
-                      settings: englishCaptions,
-                      resetKey: '${r.index}-$_seed',
+                    child: Listener(
+                      key: const ValueKey('listen-place-caption-peek'),
+                      // 「看字」按钮只在听满遍数后才出现；点到它就记为看过字。
+                      onPointerUp: (_) {
+                        if (_listens >= 2 && !_peeked) _peeked = true;
+                      },
+                      child: AudioCaption(
+                        key: const ValueKey('listen-place-audio-caption'),
+                        text: item.fullPrompt,
+                        playedCount: _listens,
+                        settings: englishCaptions,
+                        resetKey: '${r.index}-$_seed',
+                      ),
                     ),
                   ),
                 if (!_heard && !r.itemDone)

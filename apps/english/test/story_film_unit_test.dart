@@ -58,9 +58,18 @@ const _film = StoryFilm(
 
 void main() {
   const path = 'assets/data/pep/unit3.json';
+  // 还没有片子的单元：取状态清单里第一个待片单元，不写死单元号（接入新片后不用改测试）。
+  final pendingUnit = ((jsonDecode(
+    File('../../docs/data/english-story-film-status.json').readAsStringSync(),
+  ) as Map)['storyFilms'] as List)
+      .cast<Map>()
+      .where((f) => f['status'] == '待片')
+      .map((f) => f['unit'] as String)
+      .firstOrNull;
 
   test('单元数据带 storyFilm 就解析，没有或字段不对为 null', () {
     final json = jsonDecode(File(path).readAsStringSync()) as Map;
+    json.remove('storyFilm');
     expect(const UnitLoader().parse(jsonEncode(json)).storyFilm, isNull);
     json['storyFilm'] = {
       'id': 'f1',
@@ -73,15 +82,20 @@ void main() {
     expect(const UnitLoader().parse(jsonEncode(json)).storyFilm, isNull);
   });
 
-  testWidgets('没有片子：单元页不显示看故事卡片', (tester) async {
+  testWidgets('没有片子：单元页不显示看故事卡片（$pendingUnit）', (tester) async {
     SharedPreferences.setMockInitialValues({});
+    final raw = File('assets/data/pep/$pendingUnit.json').readAsStringSync();
+    expect(const UnitLoader().parse(raw).storyFilm, isNull,
+        reason: '状态清单写待片的单元不得带 storyFilm');
     await tester.pumpWidget(
-      const MaterialApp(home: LessonListPage(assetPath: path)),
+      MaterialApp(
+        home: LessonListPage(assetPath: 'assets/data/pep/$pendingUnit.json'),
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey<String>('story-film-card')), findsNothing);
     expect(find.text('单元进度 0%'), findsOneWidget);
-  });
+  }, skip: pendingUnit == null);
 
   testWidgets('播放页：进入不自动播放，点跳过返回 true', (tester) async {
     final backend = _FakeBackend();
