@@ -48,6 +48,7 @@ class _TreasurePageState extends State<TreasurePage> {
   List<ListenChooseQuestion> _bank = const [];
   int _firstTry = 0;
   final Set<int> _wrongSpots = {};
+  bool _skippedNote = false;
 
   @override
   void initState() {
@@ -84,8 +85,13 @@ class _TreasurePageState extends State<TreasurePage> {
     } else {
       _wrongSpots.add(spot);
     }
+    // 错满次数后这一格算「没挖到」，已换到下一格：别把上一格的「再试一次」留给下一格。
+    final skipped =
+        v == JudgeVerdict.wrong &&
+        (_round!.currentIndex != spot || _round!.finished);
     setState(() {
-      _verdict = v;
+      _verdict = skipped ? null : v;
+      _skippedNote = skipped;
       _cardSeed++; // 换新卡片，选项重新可选。
     });
   }
@@ -111,6 +117,7 @@ class _TreasurePageState extends State<TreasurePage> {
           _round = TreasureRound(_bank);
           _firstTry = 0;
           _wrongSpots.clear();
+          _skippedNote = false;
           _verdict = null;
           _cardSeed++;
         }),
@@ -151,6 +158,7 @@ class _TreasurePageState extends State<TreasurePage> {
                     ? () => setState(() {
                         if (r.selectSpot(i)) {
                           _verdict = null;
+                          _skippedNote = false;
                           _cardSeed++;
                         }
                       })
@@ -176,6 +184,8 @@ class _TreasurePageState extends State<TreasurePage> {
           ],
         ),
         if (q.prompt.isNotEmpty) Text(q.prompt),
+        if (_skippedNote)
+          const Text('上一格没挖到，这一格重新听，再试试。', key: Key('treasure-skipped')),
         if (_verdict == JudgeVerdict.wrong)
           // 答错时不念出讲解：讲解里直接写着答案（如「elephant 是大象」），会让孩子不用听就能选对。
           const Text('没找到，再听一遍，再试一次。', key: Key('treasure-retry')),

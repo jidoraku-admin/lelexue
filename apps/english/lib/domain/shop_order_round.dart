@@ -31,10 +31,18 @@ class ShopOrderRound {
     }
     final rnd = Random(seed);
     final list = <ShopOrder>[];
+    final seen = <String>{};
     for (var i = 0; i < orders; i++) {
-      final p = [...goods]..shuffle(rnd);
-      final shelf = p.take(min(shelfSize, p.length)).toList();
-      final wanted = shelf.take(perOrder).toList();
+      late List<ShopGood> shelf;
+      late List<ShopGood> wanted;
+      // 同一轮里不出重复的订单（如 Dog and rabbit 与 Rabbit and dog）：重抽，抽不出新的再接受重复。
+      for (var tries = 0; tries < 20; tries++) {
+        final p = [...goods]..shuffle(rnd);
+        shelf = p.take(min(shelfSize, p.length)).toList();
+        wanted = shelf.take(perOrder).toList();
+        final key = (wanted.map((g) => g.en).toList()..sort()).join('|');
+        if (seen.add(key)) break;
+      }
       shelf.shuffle(rnd);
       list.add(ShopOrder(wanted, shelf));
     }
