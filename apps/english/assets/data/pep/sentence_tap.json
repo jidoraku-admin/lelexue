@@ -2,7 +2,7 @@
  "edition": "pep",
  "authored_by": "ai",
  "validation": "passed",
- "note": "点词成句（EN-T-398）数据：句子取自同单元 cards/unit<N>.json 的例句与 unit<N>.json 的句型，zh 为中文意思；新课只改此文件。字段：units.unitN.items[].{id,en,zh} EN-T-469：每项可带 lesson（课号），课内玩法只出本课和已学过各课的句子，不够一局用前面课补。",
+ "note": "点词成句（EN-T-398）数据：句子取自同单元 cards/unit<N>.json 的例句与 unit<N>.json 的句型，zh 为中文意思；新课只改此文件。字段：units.unitN.items[].{id,en,zh} EN-T-469：每项可带 lesson（课号），课内玩法只出本课和已学过各课的句子，不够一局用前面课补。；EN-T-610：每课补到 ≥5 句（只用有配音的句子），句子不跨课重复",
  "units": {
   "unit1": {
    "items": [
@@ -87,6 +87,120 @@
      "en": "Is that your brother?",
      "zh": "那是你的哥哥吗？",
      "lesson": 2
+    },
+    {
+     "id": "u2-s8",
+     "en": "This is my dad.",
+     "zh": "这是我的爸爸。",
+     "lesson": 1
+    },
+    {
+     "id": "u2-s9",
+     "en": "This is my mum.",
+     "zh": "这是我的妈妈。",
+     "lesson": 1
+    },
+    {
+     "id": "u2-s10",
+     "en": "This is my mother.",
+     "zh": "这是我的母亲。",
+     "lesson": 1
+    },
+    {
+     "id": "u2-s11",
+     "en": "This is my father.",
+     "zh": "这是我的父亲。",
+     "lesson": 1
+    },
+    {
+     "id": "u2-s12",
+     "en": "This is my grandmother.",
+     "zh": "这是我的祖母。",
+     "lesson": 1
+    },
+    {
+     "id": "u2-s13",
+     "en": "This is my grandfather.",
+     "zh": "这是我的祖父。",
+     "lesson": 1
+    },
+    {
+     "id": "u2-s14",
+     "en": "This is my aunt.",
+     "zh": "这是我的阿姨。",
+     "lesson": 2
+    },
+    {
+     "id": "u2-s15",
+     "en": "This is my cousin.",
+     "zh": "这是我的堂（表）兄弟姐妹。",
+     "lesson": 2
+    },
+    {
+     "id": "u2-s16",
+     "en": "I have a brother.",
+     "zh": "我有一个哥哥。",
+     "lesson": 2
+    },
+    {
+     "id": "u2-s17",
+     "en": "I have a sister.",
+     "zh": "我有一个姐姐。",
+     "lesson": 2
+    },
+    {
+     "id": "u2-s18",
+     "en": "I have an uncle.",
+     "zh": "我有一个叔叔。",
+     "lesson": 2
+    },
+    {
+     "id": "u2-s19",
+     "en": "I have a big family.",
+     "zh": "我有一个大家庭。",
+     "lesson": 2
+    },
+    {
+     "id": "u2-s20",
+     "en": "No, it's my aunt.",
+     "zh": "不，是我的阿姨。",
+     "lesson": 2
+    },
+    {
+     "id": "u2-s21",
+     "en": "No, it's my cousin.",
+     "zh": "不，是我的堂（表）兄弟姐妹。",
+     "lesson": 2
+    },
+    {
+     "id": "u2-s22",
+     "en": "Is this your dad?",
+     "zh": "这是你的爸爸吗？",
+     "lesson": 3
+    },
+    {
+     "id": "u2-s23",
+     "en": "Is this your mum?",
+     "zh": "这是你的妈妈吗？",
+     "lesson": 3
+    },
+    {
+     "id": "u2-s24",
+     "en": "Is that your aunt?",
+     "zh": "那是你的阿姨吗？",
+     "lesson": 3
+    },
+    {
+     "id": "u2-s25",
+     "en": "Is this your brother?",
+     "zh": "这是你的哥哥吗？",
+     "lesson": 3
+    },
+    {
+     "id": "u2-s26",
+     "en": "This is my family.",
+     "zh": "这是我的家人。",
+     "lesson": 3
     }
    ]
   },
@@ -127,6 +241,120 @@
      "en": "Run, run, run like a dog.",
      "zh": "像小狗一样跑，跑，跑。",
      "lesson": 1
+    },
+    {
+     "id": "u3-s7",
+     "en": "It's a cat.",
+     "zh": "它是一只猫。",
+     "lesson": 1
+    },
+    {
+     "id": "u3-s8",
+     "en": "It's a dog.",
+     "zh": "它是一只狗。",
+     "lesson": 1
+    },
+    {
+     "id": "u3-s9",
+     "en": "I have a cat.",
+     "zh": "我有一只猫。",
+     "lesson": 1
+    },
+    {
+     "id": "u3-s10",
+     "en": "I have a dog.",
+     "zh": "我有一只狗。",
+     "lesson": 1
+    },
+    {
+     "id": "u3-s11",
+     "en": "I have a pet.",
+     "zh": "我有一只宠物。",
+     "lesson": 1
+    },
+    {
+     "id": "u3-s12",
+     "en": "Do you have a rabbit?",
+     "zh": "你有兔子吗？",
+     "lesson": 1
+    },
+    {
+     "id": "u3-s13",
+     "en": "I like rabbits.",
+     "zh": "我喜欢兔子。",
+     "lesson": 1
+    },
+    {
+     "id": "u3-s14",
+     "en": "It's a fox.",
+     "zh": "它是一只狐狸。",
+     "lesson": 2
+    },
+    {
+     "id": "u3-s15",
+     "en": "It's a lion.",
+     "zh": "它是一头狮子。",
+     "lesson": 2
+    },
+    {
+     "id": "u3-s16",
+     "en": "It's a monkey.",
+     "zh": "它是一只猴子。",
+     "lesson": 2
+    },
+    {
+     "id": "u3-s17",
+     "en": "It's a panda.",
+     "zh": "它是一只熊猫。",
+     "lesson": 2
+    },
+    {
+     "id": "u3-s18",
+     "en": "It's an animal.",
+     "zh": "它是一只动物。",
+     "lesson": 2
+    },
+    {
+     "id": "u3-s19",
+     "en": "I like pandas.",
+     "zh": "我喜欢熊猫。",
+     "lesson": 2
+    },
+    {
+     "id": "u3-s20",
+     "en": "I have a monkey.",
+     "zh": "我有一只猴子。",
+     "lesson": 2
+    },
+    {
+     "id": "u3-s21",
+     "en": "I like animals.",
+     "zh": "我喜欢动物。",
+     "lesson": 3
+    },
+    {
+     "id": "u3-s22",
+     "en": "I like pandas, too.",
+     "zh": "我也喜欢熊猫。",
+     "lesson": 3
+    },
+    {
+     "id": "u3-s23",
+     "en": "I like cats, too.",
+     "zh": "我也喜欢猫。",
+     "lesson": 3
+    },
+    {
+     "id": "u3-s24",
+     "en": "Let's go to the zoo.",
+     "zh": "我们去动物园吧。",
+     "lesson": 3
+    },
+    {
+     "id": "u3-s25",
+     "en": "I like cats.",
+     "zh": "我喜欢猫。",
+     "lesson": 3
     }
    ]
   },
@@ -167,6 +395,114 @@
      "en": "Plants need air, water and sun.",
      "zh": "植物需要空气、水和阳光。",
      "lesson": 2
+    },
+    {
+     "id": "u4-s7",
+     "en": "I like apples.",
+     "zh": "我喜欢苹果。",
+     "lesson": 1
+    },
+    {
+     "id": "u4-s8",
+     "en": "I like grapes.",
+     "zh": "我喜欢葡萄。",
+     "lesson": 1
+    },
+    {
+     "id": "u4-s9",
+     "en": "I like oranges.",
+     "zh": "我喜欢橙子。",
+     "lesson": 1
+    },
+    {
+     "id": "u4-s10",
+     "en": "Do you like grapes?",
+     "zh": "你喜欢葡萄吗？",
+     "lesson": 1
+    },
+    {
+     "id": "u4-s11",
+     "en": "I have an apple.",
+     "zh": "我有一个苹果。",
+     "lesson": 1
+    },
+    {
+     "id": "u4-s12",
+     "en": "Do you like the farm?",
+     "zh": "你喜欢农场吗？",
+     "lesson": 1
+    },
+    {
+     "id": "u4-s13",
+     "en": "Plants need air.",
+     "zh": "植物需要空气。",
+     "lesson": 2
+    },
+    {
+     "id": "u4-s14",
+     "en": "Plants need sun.",
+     "zh": "植物需要阳光。",
+     "lesson": 2
+    },
+    {
+     "id": "u4-s15",
+     "en": "Plants need water.",
+     "zh": "植物需要水。",
+     "lesson": 2
+    },
+    {
+     "id": "u4-s16",
+     "en": "We can plant trees.",
+     "zh": "我们可以种树。",
+     "lesson": 2
+    },
+    {
+     "id": "u4-s17",
+     "en": "We can water the trees.",
+     "zh": "我们可以给树浇水。",
+     "lesson": 2
+    },
+    {
+     "id": "u4-s18",
+     "en": "The school gardens are new.",
+     "zh": "学校的花园是新的。",
+     "lesson": 2
+    },
+    {
+     "id": "u4-s19",
+     "en": "Do you like flowers?",
+     "zh": "你喜欢花吗？",
+     "lesson": 3
+    },
+    {
+     "id": "u4-s20",
+     "en": "Do you like plants?",
+     "zh": "你喜欢植物吗？",
+     "lesson": 3
+    },
+    {
+     "id": "u4-s21",
+     "en": "I like the flower.",
+     "zh": "我喜欢这朵花。",
+     "lesson": 3
+    },
+    {
+     "id": "u4-s22",
+     "en": "I like the tree.",
+     "zh": "我喜欢这棵树。",
+     "lesson": 3
+    },
+    {
+     "id": "u4-s23",
+     "en": "This is my garden.",
+     "zh": "这是我的花园。",
+     "lesson": 3
+    },
+    {
+     "id": "u4-s24",
+     "en": "We can plant new trees.",
+     "zh": "我们可以种新树。",
+     "lesson": 3
     }
    ]
   },
@@ -213,6 +549,102 @@
      "en": "What colour is blue?",
      "zh": "蓝色是什么颜色？",
      "lesson": 1
+    },
+    {
+     "id": "u5-s8",
+     "en": "I like red.",
+     "zh": "我喜欢红色。",
+     "lesson": 1
+    },
+    {
+     "id": "u5-s9",
+     "en": "I like green.",
+     "zh": "我喜欢绿色。",
+     "lesson": 1
+    },
+    {
+     "id": "u5-s10",
+     "en": "I like blue.",
+     "zh": "我喜欢蓝色。",
+     "lesson": 1
+    },
+    {
+     "id": "u5-s11",
+     "en": "I like orange.",
+     "zh": "我喜欢橙红色。",
+     "lesson": 1
+    },
+    {
+     "id": "u5-s12",
+     "en": "I like brown.",
+     "zh": "我喜欢棕色。",
+     "lesson": 1
+    },
+    {
+     "id": "u5-s13",
+     "en": "I like purple and brown.",
+     "zh": "我喜欢紫色和棕色。",
+     "lesson": 1
+    },
+    {
+     "id": "u5-s14",
+     "en": "I like pink.",
+     "zh": "我喜欢粉色。",
+     "lesson": 2
+    },
+    {
+     "id": "u5-s15",
+     "en": "I like white.",
+     "zh": "我喜欢白色。",
+     "lesson": 2
+    },
+    {
+     "id": "u5-s16",
+     "en": "I like black.",
+     "zh": "我喜欢黑色。",
+     "lesson": 2
+    },
+    {
+     "id": "u5-s17",
+     "en": "I like pink, too.",
+     "zh": "我也喜欢粉色。",
+     "lesson": 2
+    },
+    {
+     "id": "u5-s18",
+     "en": "Do you like white?",
+     "zh": "你喜欢白色吗？",
+     "lesson": 2
+    },
+    {
+     "id": "u5-s19",
+     "en": "It's white and orange.",
+     "zh": "它是白色和橙红色的。",
+     "lesson": 3
+    },
+    {
+     "id": "u5-s20",
+     "en": "It's purple and brown.",
+     "zh": "它是紫色和棕色的。",
+     "lesson": 3
+    },
+    {
+     "id": "u5-s21",
+     "en": "It's pink, too.",
+     "zh": "它也是粉色的。",
+     "lesson": 3
+    },
+    {
+     "id": "u5-s22",
+     "en": "It's brown, too.",
+     "zh": "它也是棕色的。",
+     "lesson": 3
+    },
+    {
+     "id": "u5-s23",
+     "en": "I like brown, too.",
+     "zh": "我也喜欢棕色。",
+     "lesson": 3
     }
    ]
   },
@@ -259,6 +691,84 @@
      "en": "I'm six years old.",
      "zh": "我六岁了。",
      "lesson": 1
+    },
+    {
+     "id": "u6-s8",
+     "en": "I'm three years old.",
+     "zh": "我三岁了。",
+     "lesson": 1
+    },
+    {
+     "id": "u6-s9",
+     "en": "One, two, three.",
+     "zh": "一，二，三。",
+     "lesson": 1
+    },
+    {
+     "id": "u6-s10",
+     "en": "I have five yuan.",
+     "zh": "我有五元钱。",
+     "lesson": 1
+    },
+    {
+     "id": "u6-s11",
+     "en": "I have seven yuan.",
+     "zh": "我有七元钱。",
+     "lesson": 2
+    },
+    {
+     "id": "u6-s12",
+     "en": "I have ten yuan.",
+     "zh": "我有十元钱。",
+     "lesson": 2
+    },
+    {
+     "id": "u6-s13",
+     "en": "It's ten yuan.",
+     "zh": "是十元。",
+     "lesson": 2
+    },
+    {
+     "id": "u6-s14",
+     "en": "I'm seven years old.",
+     "zh": "我七岁了。",
+     "lesson": 2
+    },
+    {
+     "id": "u6-s15",
+     "en": "I'm eight years old.",
+     "zh": "我八岁了。",
+     "lesson": 2
+    },
+    {
+     "id": "u6-s16",
+     "en": "I'm ten years old.",
+     "zh": "我十岁了。",
+     "lesson": 2
+    },
+    {
+     "id": "u6-s17",
+     "en": "It's eight o'clock.",
+     "zh": "现在八点钟。",
+     "lesson": 3
+    },
+    {
+     "id": "u6-s18",
+     "en": "It's five o'clock.",
+     "zh": "现在五点钟。",
+     "lesson": 3
+    },
+    {
+     "id": "u6-s19",
+     "en": "It's three o'clock.",
+     "zh": "现在三点钟。",
+     "lesson": 3
+    },
+    {
+     "id": "u6-s20",
+     "en": "Cut the cake.",
+     "zh": "切蛋糕。",
+     "lesson": 3
     }
    ]
   }
