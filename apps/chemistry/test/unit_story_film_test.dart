@@ -104,6 +104,18 @@ void main() {
     expect(find.text('go'), findsOneWidget);
   });
 
+  testWidgets('看完的去学按钮写「去学课题1」，和片尾一致', (tester) async {
+    chemistryStoryFilmBackendOverride = () => _FakeBackend();
+    await tester.pumpWidget(_host((_) => const UnitStoryPage(film: _film)));
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<StoryFilmPlayer>(find.byType(StoryFilmPlayer)).goLessonLabel,
+      chemistryStoryGoLessonLabel,
+    );
+    expect(chemistryStoryGoLessonLabel, '去学课题1');
+  });
+
   testWidgets('有地址但加载失败：原页显示退回卡片，不空白（360 宽）', (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
@@ -115,6 +127,8 @@ void main() {
     expect(find.byKey(const Key('chem-story-fallback')), findsOneWidget);
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(tester.takeException(), isNull);
+    expect(find.text('去学课题1'), findsOneWidget);
+    expect(find.text('去学第一课'), findsNothing);
     await tester.tap(find.byKey(const Key('chem-story-fallback-go')));
     await tester.pumpAndSettle();
     expect(find.text('go'), findsOneWidget);
