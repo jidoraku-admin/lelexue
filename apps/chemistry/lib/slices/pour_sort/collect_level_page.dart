@@ -44,6 +44,9 @@ const _evenSeen = 2;
 /// 点了「现在收集」之后，导管移到瓶下、气体进瓶把水排走的动画长度（秒）。
 const _collectSecs = 2.0;
 
+/// 气泡连续均匀后，这么多秒内收集才算对；再久瓶口就有气体跑到空气里，浪费了。
+const _lateSecs = 3.5;
+
 /// 气泡从管口升到水面的时间（秒）。
 const _riseSecs = 1.6;
 
@@ -59,6 +62,7 @@ class _CollectLevelPageState extends State<CollectLevelPage>
   int _air = 0; // 本局前几个是空气
   double? _pressAt; // 点「现在收集」的时间（本局秒）
   bool _early = false;
+  bool _late = false;
   bool _everEarly = false;
   int _phase = 0; // 0 看气泡收集，1 确认题，2 结算
   int _check = 0;
@@ -105,6 +109,7 @@ class _CollectLevelPageState extends State<CollectLevelPage>
     _times = times;
     _pressAt = null;
     _early = false;
+    _late = false;
     _t0 = _abs;
   }
 
@@ -113,12 +118,19 @@ class _CollectLevelPageState extends State<CollectLevelPage>
   /// 已经看到几个均匀冒出的气泡。
   bool get _evenNow => _emitted >= _air + _evenSeen;
 
+  /// 气泡刚好连续均匀的那一刻（本局秒）。
+  double get _evenAt => _times[_air + _evenSeen - 1];
+
+  /// 等得太久：均匀之后已过了收集窗口。
+  bool _pastWindow(double at) => at > _evenAt + _lateSecs;
+
   void _collectNow() {
     if (_pressAt != null) return;
     setState(() {
       _pressAt = _t;
       _early = !_evenNow;
-      if (_early) _everEarly = true;
+      _late = !_early && _pastWindow(_t);
+      if (_early || _late) _everEarly = true;
     });
     _startTicker();
   }
@@ -239,11 +251,15 @@ class _CollectLevelPageState extends State<CollectLevelPage>
     final done = pressed && _t - _pressAt! >= _collectSecs;
     String msg;
     if (!pressed) {
-      msg = '气泡在冒了，再看看。';
+      msg = _pastWindow(_t) && _evenNow
+          ? '气泡一直在冒，瓶口已经有气体跑掉了，再不收集就浪费了！'
+          : '气泡在冒了，再看看。';
     } else if (!done) {
       msg = '气体正在把集气瓶里的水排出来……';
     } else if (_early) {
-      msg = '收早了：刚开始冒出来的是装置里原来的空气，它们混进了集气瓶，收到的氧气不纯。点「重来」再试一次，不扣分。';
+      msg = '收早了：刚开始冒出来的是装置里原来的空气，它们混进了集气瓶，收到的氧气不纯。点「重来」再试一次，这一关会少一颗星。';
+    } else if (_late) {
+      msg = '收晚了：气泡连续冒了太久，集气瓶早就装满，多出来的氧气从瓶口跑掉了，白白浪费。点「重来」再试一次，这一关会少一颗星。';
     } else {
       msg = '✓ 气泡已经连续、均匀地冒了，这时候收集，瓶里是氧气。刚开始冒的气泡是装置里的空气，要等它们过去。';
     }
@@ -252,20 +268,22 @@ class _CollectLevelPageState extends State<CollectLevelPage>
         msg,
         key: const Key('col-msg'),
         style: TextStyle(
-          color: done && !_early ? const Color(0xFF2E7D32) : LxColors.text,
+          color: done && !_early && !_late
+              ? const Color(0xFF2E7D32)
+              : LxColors.text,
         ),
       ),
       const SizedBox(height: 10),
       Row(
         children: [
-          if (done && _early)
+          if (done && (_early || _late))
             OutlinedButton(
               key: const Key('col-retry'),
               onPressed: _retry,
               child: const Text('重来'),
             ),
           const Spacer(),
-          if (done && !_early)
+          if (done && !_early && !_late)
             FilledButton(
               key: const Key('col-next'),
               onPressed: _toChecks,
@@ -306,7 +324,7 @@ class _CollectLevelPageState extends State<CollectLevelPage>
         Padding(
           padding: const EdgeInsets.only(top: 6),
           child: Text(
-            '再想一想：$_wrongHint',
+            _wrongHint!,
             key: const Key('col-hint'),
             style: const TextStyle(color: LxColors.brandAccent),
           ),
