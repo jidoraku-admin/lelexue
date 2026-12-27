@@ -130,7 +130,7 @@ class _GatePageState extends State<GatePage> {
   /// 统一结算页：乐乐、星级随通过守卫数、学到内容点开看句型讲解。
   Widget _result(GateRound r) => EnglishSettlement(
     key: const Key('gate-result'),
-    firstTryCorrect: r.passedCount,
+    firstTryCorrect: r.firstTryCount,
     total: r.questions.length,
     learned: [
       for (final q in r.questions)
