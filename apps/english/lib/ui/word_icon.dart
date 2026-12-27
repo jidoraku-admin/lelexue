@@ -116,7 +116,7 @@ const Map<String, IconData> _byWord = {
   'mr': Icons.school,
   'arm': Icons.sports_gymnastics,
   'help': Icons.support,
-  'can': Icons.fitness_center,
+  'can': Icons.thumb_up,
   'tomatoes with eggs': Icons.dinner_dining,
   // EN-T-410：词义明确、能找到相符图标的具体词。
   'bird': Icons.flutter_dash,
