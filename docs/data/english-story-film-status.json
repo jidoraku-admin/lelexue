@@ -8,7 +8,7 @@
   {"unit": "unit2", "directionId": "en-u2-story-01", "title": "照片墙上的空位", "status": "已定稿", "workId": "english.pep.g3a.u2.story", "version": 2},
   {"unit": "unit3", "directionId": "en-u3-story-01", "title": "脚印是谁的", "status": "已定稿", "workId": "english.pep.g3a.u3.story", "version": 2},
   {"unit": "unit4", "directionId": "en-u4-story-01", "title": "一粒不肯发芽的种子", "status": "已定稿", "workId": "english.pep.g3a.u4.story", "version": 2},
-  {"unit": "unit5", "directionId": "en-u5-story-01", "title": "褪色的彩虹桥", "status": "已定稿", "workId": "english.pep.g3a.u5.story", "version": 1},
-  {"unit": "unit6", "directionId": "en-u6-story-01", "title": "集市上的十盏灯", "status": "已定稿", "workId": "english.pep.g3a.u6.story", "version": 1}
+  {"unit": "unit5", "directionId": "en-u5-story-01", "title": "褪色的彩虹桥", "status": "待片", "workId": null, "version": null},
+  {"unit": "unit6", "directionId": "en-u6-story-01", "title": "集市上的十盏灯", "status": "待片", "workId": null, "version": null}
  ]
 }

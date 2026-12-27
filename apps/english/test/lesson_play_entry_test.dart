@@ -97,12 +97,11 @@ void activityEntryTests() {
       );
       await tester.pumpAndSettle();
       final more = find.byKey(ValueKey<String>('more-$lesson'));
-      // 单元页顶部有「看故事」卡片时内容下移；列表是懒加载的，先滚到能建出来的位置。
-      await tester.scrollUntilVisible(more, 200);
+      await tester.ensureVisible(more);
       await tester.tap(more);
       await tester.pumpAndSettle();
       final btn = find.byKey(ValueKey<String>('play-$lesson-$id'));
-      await tester.scrollUntilVisible(btn, 200);
+      await tester.ensureVisible(btn);
       await tester.pumpAndSettle();
       expect(btn, findsOneWidget);
       await tester.tap(btn);
