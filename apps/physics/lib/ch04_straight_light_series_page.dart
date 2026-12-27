@@ -153,6 +153,7 @@ class _Ch04StraightLightSeriesPageState
           child: Ch04StraightLightObservationPage(
             key: ValueKey('light-round-$_round'),
             scenario: list[_round],
+            showSettlement: false,
             ui: _ui,
             onCompared: (ok) {
               if (ok) _correct++;

@@ -308,6 +308,9 @@ class _MathEntryState extends State<MathEntry> {
             read: _readLessonSource,
             awardedKeys: () => _ledger.awardedKeys,
             openStep: _openLessonStep,
+            openChallengeStep: (l, k, s, n) =>
+                _openLessonStep(l, k, s, n, dare: true),
+            onSettled: _markSettled,
             unlockAll: widget.unlockAllLessons,
             readLearn: _readLearnSource,
             learned: () => _learned,
@@ -406,6 +409,10 @@ class _MathEntryState extends State<MathEntry> {
     );
   }
 
+  // MA-187：基础练习、应用挑战结算后记「练/闯」事实，刷新、重启后仍在（与「学」同存）。
+  void _markSettled(LessonSpec lesson, {required bool dare}) =>
+      _markLearned(dare ? dareDoneId(lesson) : practiceDoneId(lesson));
+
   void _markLearned(String lessonId) {
     if (_learned.contains(lessonId)) return;
     setState(() => _learned = {..._learned, lessonId});
@@ -476,8 +483,9 @@ class _MathEntryState extends State<MathEntry> {
     LessonSpec lesson,
     LessonStepKind kind,
     String source,
-    VoidCallback? openNext,
-  ) async {
+    VoidCallback? openNext, {
+    bool dare = false,
+  }) async {
     LearnLesson? learn;
     if (kind == LessonStepKind.observe || kind == LessonStepKind.apply) {
       final raw = await _readLearnSource(lesson.unitNo);
@@ -500,6 +508,7 @@ class _MathEntryState extends State<MathEntry> {
               filterItemsByKnowledgePoints(await read(f), lesson.kpIds),
           onMasteryDrafts: _onMasteryDrafts,
           onItemResult: (id, ok) => _onItemResult(lesson, id, ok),
+          onSettled: (apply) => _markSettled(lesson, dare: apply),
           initialIndex: _positions[_posKey(lesson, kind)] ?? 0,
           onPositionChanged: (i) => _savePosition(_posKey(lesson, kind), i),
           learnLesson: learn,
@@ -600,6 +609,7 @@ class _MathEntryState extends State<MathEntry> {
           gameId: kind.name,
           unitNo: lesson.unitNo,
           lessonNo: lesson.lessonNo,
+          phase: dare ? 2 : 1,
           body: MathStepFlow(
             isLast: openNext == null,
             onNext: () {
