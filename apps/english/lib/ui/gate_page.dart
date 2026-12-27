@@ -306,6 +306,7 @@ class _GatePageState extends State<GatePage>
         seed: DateTime.now().millisecondsSinceEpoch,
         guards: 4,
         shuffleBank: true,
+        avoidIds: [for (final d in r.doors) d.id],
       );
       _verdict = null;
     }),

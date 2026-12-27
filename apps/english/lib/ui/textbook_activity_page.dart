@@ -216,6 +216,8 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
     _ =>
       q.kind == 'seq'
           ? '补齐数列：缺的是哪个数？'
+          : q.kind == 'pick'
+          ? q.zh
           // 规则不再一直印在题面上（会变成照抄），选错一次后才提示（EN-T-662）。
           : _wrongId == null
           ? '这个数是 odd（单数）还是 even（双数）？'
@@ -296,6 +298,7 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
             filled: r.answered ? int.tryParse(q.answer) : null,
           );
         }
+        if (q.kind == 'pick') return const SizedBox(height: 8);
         return Column(
           children: [
             Text(
@@ -362,6 +365,12 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
                   ? const SettlementLearnedItem(
                       title: 'odd / even',
                       explanation: 'odd 是单数，even 是双数',
+                    )
+                  : q.kind == 'pick'
+                  ? const SettlementLearnedItem(
+                      title: 'one、three、five、seven、nine',
+                      explanation:
+                          '这些是 odd（单数）；two、four、six、eight、ten 是 even（双数）',
                     )
                   : const SettlementLearnedItem(
                       title: 'odd / even',

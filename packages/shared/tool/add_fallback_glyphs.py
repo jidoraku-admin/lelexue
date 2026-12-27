@@ -17,7 +17,9 @@ from fontTools.ttLib import TTFont
 # 音标、上标、下标（化学式、物理单位指数）
 CODEPOINTS = [0x0252, 0x0261, 0x026A, 0x028C, 0x0292] + list(
     range(0x2070, 0x2080)
-) + list(range(0x2080, 0x208F))
+) + list(range(0x2080, 0x208F)) + [
+    0x2194, 0x2195, 0x2B06, 0x2B07, 0x23E9, 0x20E3,  # 箭头与键帽符号
+]
 
 FONTS = [
     ("NotoSansSC-Regular-subset.ttf", "DejaVuSans.ttf"),

@@ -81,14 +81,18 @@ List<ActivityQuestion> activityQuestionsFromJson(
     );
   }
   if (activity == 'odd_even') {
-    // 单双数：先分类（单双各半），再补齐数列，分类题放前面。
+    // 单双数：先分类（单双各半），再「找出单数／双数」，最后补齐数列（EN-T-672）。
     final rnd = Random(seed);
     final sort = out.where((q) => q.kind == 'sort').toList()..shuffle(rnd);
-    final odds = sort.where((q) => q.answer == 'odd').take(4).toList();
-    final evens = sort.where((q) => q.answer == 'even').take(4).toList();
+    final odds = sort.where((q) => q.answer == 'odd').take(3).toList();
+    final evens = sort.where((q) => q.answer == 'even').take(3).toList();
     final mixed = [...odds, ...evens]..shuffle(rnd);
+    final pick = out.where((q) => q.kind == 'pick').toList()..shuffle(rnd);
+    final pOdd = pick.where((q) => q.raw['parity'] == 'odd').take(1);
+    final pEven = pick.where((q) => q.raw['parity'] == 'even').take(1);
+    final picks = [...pOdd, ...pEven]..shuffle(rnd);
     final seq = out.where((q) => q.kind == 'seq').toList()..shuffle(rnd);
-    final all = [...mixed, ...seq.take(3)];
+    final all = [...mixed, ...picks, ...seq.take(3)];
     return count == null ? all : all.take(count).toList();
   }
   out.shuffle(Random(seed));
