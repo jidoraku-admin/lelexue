@@ -12,7 +12,6 @@ ParticleTask _task(String id) => parseParticleTasks(
   File('assets/rj/g9a/data/chemistry_particle_tasks.json').readAsStringSync(),
 ).firstWhere((t) => t.id == id);
 
-
 /// 搭化学式的个数规则（已改走拖拽搭建，数据里不再有）：仅作粒子台判定与页面的测试夹具。
 const _co2Raw =
     '{"tasks":[{"id":"particle-u04-formula","knowledgePointId":"chemistry.g9.v1.u04.k007","title":"积木搭化学式：搭出一个二氧化碳分子","explain":"一个二氧化碳分子由 1 个碳原子和 2 个氧原子构成。",'
@@ -64,23 +63,114 @@ void main() {
     );
   });
 
-  testWidgets('水通电比例：提示区分缺一种、氢气偏少、偏多，完成页写出方程式', (t) async {
+  // 水通电：拆水分子、拼分子、送进管里的操作玩法。
+  Future<void> tapKey(WidgetTester t, String k) async {
+    await t.ensureVisible(find.byKey(Key(k)));
+    await t.tap(find.byKey(Key(k)));
+    await t.pump();
+  }
+
+  Future<void> splitAll(WidgetTester t) async {
+    for (var i = 0; i < 4; i++) {
+      await tapKey(t, 'electro-water-$i');
+    }
+  }
+
+  Future<void> sendFirst(WidgetTester t, String tube) async {
+    await tapKey(t, 'electro-bubble-0');
+    await tapKey(t, tube);
+  }
+
+  String msg(WidgetTester t) =>
+      (t.widget(find.byKey(const Key('electro-msg'))) as Text).data!;
+
+  testWidgets('水通电：原子不够不能拼分子，提示缺什么，不报答案', (t) async {
     await t.pumpWidget(_app(_task('particle-u04-water-ratio')));
-    String hint() =>
-        (t.widget(find.byKey(const Key('particle-hint'))) as Text).data!;
-    await _plus(t, 'h2', 1);
-    await _check(t);
-    expect(hint(), contains('还缺一种'));
-    await _plus(t, 'o2', 1);
-    await _plus(t, 'o2', 1);
-    await _check(t);
-    expect(hint(), contains('放少了'));
-    await _plus(t, 'h2', 4);
-    await _check(t);
-    expect(hint(), contains('放多了'));
+    await tapKey(t, 'electro-make-h2');
+    expect(msg(t), contains('还没有氢原子'));
+    await tapKey(t, 'electro-make-o2');
+    expect(msg(t), contains('还没有氧原子'));
+    await tapKey(t, 'electro-water-0'); // 2 个氢、1 个氧
+    await tapKey(t, 'electro-make-o2');
+    expect(msg(t), contains('只剩 1 个氧原子'));
+    await tapKey(t, 'electro-make-h2');
+    expect(find.byKey(const Key('electro-bubble-0')), findsOneWidget);
+    expect(find.text('H₂'), findsOneWidget);
   });
 
-  testWidgets('水通电比例：一次搭对写明负极氢气；先错后对不再写「搭对了」与别灰心矛盾', (t) async {
+  testWidgets('水通电：送错管有提示、气泡退回、不报答案；之后做对也不算第一次就对', (t) async {
+    await t.pumpWidget(_app(_task('particle-u04-water-ratio')));
+    await tapKey(t, 'electro-water-0');
+    await tapKey(t, 'electro-make-h2');
+    await sendFirst(t, 'electro-tube-pos'); // 氢分子送进正极管：错
+    expect(msg(t), contains('放错管了'));
+    expect(msg(t), isNot(contains('氢气是')));
+    expect(find.byKey(const Key('electro-bubble-0')), findsOneWidget);
+    expect(
+      (t.widget(find.byKey(const Key('electro-tube-pos-count'))) as Text).data,
+      '气体 0 格',
+    );
+    await sendFirst(t, 'electro-tube-neg');
+    expect(
+      (t.widget(find.byKey(const Key('electro-tube-neg-count'))) as Text).data,
+      '气体 1 格',
+    );
+  });
+
+  testWidgets('水通电：拆 4 个水分子、拼出的气体送进两管，两管格数是学生自己数出来的', (t) async {
+    final s = ChemistryScoring(userId: UserId('u'));
+    final task = _task('particle-u04-water-ratio');
+    await t.pumpWidget(_app(task, s: s));
+    await splitAll(t);
+    for (var i = 0; i < 4; i++) {
+      await tapKey(t, 'electro-make-h2');
+    }
+    for (var i = 0; i < 2; i++) {
+      await tapKey(t, 'electro-make-o2');
+    }
+    // 还有气泡没送：不算完成。
+    expect(find.byKey(const Key('particle-correct')), findsNothing);
+    for (var i = 0; i < 4; i++) {
+      await sendFirst(t, 'electro-tube-neg');
+    }
+    expect(find.byKey(const Key('particle-correct')), findsNothing);
+    for (var i = 0; i < 2; i++) {
+      await sendFirst(t, 'electro-tube-pos');
+    }
+    String banner() =>
+        ((t.widget(
+                  find.byKey(const Key('particle-correct')),
+                ) as Container).child!
+                as Text)
+            .data!;
+    expect(banner(), startsWith('✓ 搭对了！'));
+    expect(banner(), contains('负极'));
+    expect(banner(), contains('氢气'));
+    expect(banner(), isNot(contains('H₂O → H₂')));
+    // 终态满足数据里的比例规则（氢 4 格、氧 2 格）。
+    expect(judgeParticle(task, {'h2': 4, 'o2': 2}).ok, isTrue);
+  });
+
+  testWidgets('水通电：操作到一半的画面（golden）', (t) async {
+    await t.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(_app(_task('particle-u04-water-ratio')));
+    await splitAll(t);
+    await tapKey(t, 'electro-make-o2');
+    for (var i = 0; i < 3; i++) {
+      await tapKey(t, 'electro-make-h2');
+    }
+    await sendFirst(t, 'electro-tube-pos'); // 第一个气泡是氧分子
+    for (var i = 0; i < 2; i++) {
+      await sendFirst(t, 'electro-tube-neg');
+    }
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/particle_electrolysis.png'),
+    );
+  });
+
+  testWidgets('水通电：先送错再送对，完成页写「调整之后搭对了」', (t) async {
     String banner() =>
         ((t.widget(
                   find.byKey(const Key('particle-correct')),
@@ -88,20 +178,20 @@ void main() {
                 as Text)
             .data!;
     await t.pumpWidget(_app(_task('particle-u04-water-ratio')));
-    await _plus(t, 'h2', 2);
-    await _plus(t, 'o2', 1);
-    await _check(t);
-    expect(banner(), startsWith('✓ 搭对了！'));
-    expect(banner(), contains('负极'));
-    expect(banner(), contains('氢气'));
-
-    await t.pumpWidget(const SizedBox());
-    await t.pumpWidget(_app(_task('particle-u04-water-ratio')));
-    await _plus(t, 'h2', 1);
-    await _plus(t, 'o2', 1);
-    await _check(t);
-    await _plus(t, 'h2', 1);
-    await _check(t);
+    await splitAll(t);
+    for (var i = 0; i < 4; i++) {
+      await tapKey(t, 'electro-make-h2');
+    }
+    for (var i = 0; i < 2; i++) {
+      await tapKey(t, 'electro-make-o2');
+    }
+    await sendFirst(t, 'electro-tube-pos'); // 错一次
+    for (var i = 0; i < 4; i++) {
+      await sendFirst(t, 'electro-tube-neg');
+    }
+    for (var i = 0; i < 2; i++) {
+      await sendFirst(t, 'electro-tube-pos');
+    }
     expect(banner(), startsWith('✓ 调整之后搭对了'));
     expect(banner(), isNot(contains('✓ 搭对了！')));
   });
