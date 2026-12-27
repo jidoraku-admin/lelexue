@@ -1116,6 +1116,18 @@
       ]
     },
     {
+      "id": "tm-u03-k003-b",
+      "knowledgePointId": "chemistry.g9.v1.u03.k003",
+      "level": 2,
+      "title": "三合一消除：水分解的微观过程",
+      "explain": "化学变化的实质是分子分成原子，原子再重新组合成新分子。变化前后原子的种类和个数不变，变的是分子。",
+      "groups": [
+        {"id": "chg2-split", "name": "水通电分解时水分子", "symbol": "分成氢原子和氧原子", "picture": "💧", "reason": "水分子在通电时分裂成氢原子和氧原子，说明化学变化中分子可以再分。"},
+        {"id": "chg2-h2", "name": "氢原子重新组合", "symbol": "每 2 个结合成 1 个氢分子", "picture": "🎈", "reason": "分裂出的氢原子两两结合，生成氢分子，这是新的分子，新的物质。"},
+        {"id": "chg2-same", "name": "反应前后的原子", "symbol": "种类和个数都不变", "picture": "⚛️", "reason": "化学变化只是原子重新组合，原子的种类和个数都没有变化，所以化学反应遵守质量守恒。"}
+      ]
+    },
+    {
       "id": "tm-u03-k005",
       "knowledgePointId": "chemistry.g9.v1.u03.k005",
       "level": 1,
