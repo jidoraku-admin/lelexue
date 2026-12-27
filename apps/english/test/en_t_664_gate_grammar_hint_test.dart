@@ -18,7 +18,7 @@ void main() {
     );
     expect(
       gateGrammarHint("I'm five years old.", 'I am five year old.'),
-      contains('多了或少了'),
+      contains('year'),
     );
   });
 

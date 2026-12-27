@@ -1,8 +1,14 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/lx_ui.dart';
 import 'package:shared/widgets/settlement_panel.dart';
 
+import '../data/mastery_publisher.dart';
+import '../data/progress_store.dart';
 import '../data/progress_sync_scope.dart';
+import '../data/unit_index.dart';
+import 'english_session.dart';
 
 /// 英语玩法统一结算页（EN-T-400）：套共通的 [SettlementPanel]。
 /// 乐乐按成绩给表情，星级随首次正确率，按钮为「下一步 / 回到课 / 再来一组」，
@@ -124,10 +130,43 @@ class _ResultOnceState extends State<_ResultOnce> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       cb?.call();
       // 结算出现即补传待同步进度（EN-T-682），不再只等启动与回到前台。
-      if (mounted) ProgressSyncScope.flushNow(context);
+      if (mounted) {
+        ProgressSyncScope.flushNow(context);
+        final sender = EnglishSession.masterySenderOf(context);
+        final identity = EnglishSession.identityOf(context);
+        if (sender != null) {
+          unawaited(
+            flushPendingMastery(
+              publisher: MasteryPublisher(identity: identity, sender: sender),
+            ),
+          );
+        }
+      }
     });
   }
 
   @override
   Widget build(BuildContext context) => widget.child;
+}
+
+/// 结算出现即补发各单元排队中的掌握事件（EN-T-682）；失败保留队列，不抛错。
+Future<int> flushPendingMastery({
+  required MasteryPublisher publisher,
+  Future<List<UnitIndexEntry>> Function()? loadUnits,
+}) async {
+  var sent = 0;
+  try {
+    final units = await (loadUnits ?? () => const UnitIndex().load())();
+    for (final u in units) {
+      final store = ProgressStore(unitCode: u.code);
+      final progress = await store.load();
+      if (progress.pendingAchievements.isEmpty) continue;
+      final n = await publisher.flush(progress);
+      if (n > 0) {
+        await store.save(progress);
+        sent += n;
+      }
+    }
+  } catch (_) {}
+  return sent;
 }
