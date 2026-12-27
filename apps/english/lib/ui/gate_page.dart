@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/settlement_panel.dart';
+import 'package:shared/widgets/widgets.dart' show LxButton;
 
 import '../data/english_assets.dart';
 import '../domain/gate_round.dart';
@@ -98,7 +99,20 @@ class _GatePageState extends State<GatePage>
     if (v == JudgeVerdict.invalid) return;
     _speech.speak(key);
     if (v == JudgeVerdict.wrong) _shake.forward(from: 0);
-    setState(() => _verdict = v);
+    setState(() {
+      _verdict = v;
+      _lastWrong = v == JudgeVerdict.wrong ? key : null;
+    });
+  }
+
+  String? _lastWrong;
+
+  /// 按选错的那把钥匙给提示：词不对就让看图，句型不对就让对门牌；不直接给答案。
+  String _retryHint(GateDoor d) {
+    final i = _lastWrong == null ? -1 : d.keys.indexOf(_lastWrong!);
+    return i == 1
+        ? '锁没打开，这把钥匙作废了。钥匙里的词和门上的图对不上，再看看门上画的是什么。'
+        : '锁没打开，这把钥匙作废了。钥匙里的句子和门牌句型不一样，再对对门牌上的句型。';
   }
 
   void _next() => setState(() {
@@ -183,7 +197,21 @@ class _GatePageState extends State<GatePage>
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: wordArtPicture(d.word, size: 96),
+                    child: d.badge.isNotEmpty
+                        ? SizedBox(
+                            width: 96,
+                            height: 96,
+                            child: Center(
+                              child: Text(
+                                d.badge,
+                                key: const Key('gate-badge'),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displayMedium,
+                              ),
+                            ),
+                          )
+                        : wordArtPicture(d.word, size: 96),
                   ),
                   const SizedBox(height: 8),
                   Container(
@@ -214,10 +242,7 @@ class _GatePageState extends State<GatePage>
           ),
           const SizedBox(height: 12),
           if (_verdict == JudgeVerdict.wrong && !done)
-            Text(
-              '锁没打开，这把钥匙作废了。再看看门上的图和门牌句型：${d.explain}',
-              key: const Key('gate-retry'),
-            ),
+            Text(_retryHint(d), key: const Key('gate-retry')),
           if (done)
             Text(
               opened ? '咔嗒！门开了。${d.explain}' : '这扇门没打开。正确钥匙是：${d.answer}',
@@ -248,10 +273,10 @@ class _GatePageState extends State<GatePage>
               ),
             ),
           if (done)
-            FilledButton(
+            LxButton.primary(
               key: const Key('gate-next'),
+              label: r.currentIndex + 1 >= r.total ? '看结果' : '下一扇门',
               onPressed: _next,
-              child: Text(r.currentIndex + 1 >= r.total ? '看结果' : '下一扇门'),
             ),
         ],
       ),
