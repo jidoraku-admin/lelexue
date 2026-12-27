@@ -1152,6 +1152,18 @@
       ]
     },
     {
+      "id": "tm-u04-k006-b",
+      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "level": 2,
+      "title": "三合一消除：更多物质的名称、化学式、图",
+      "explain": "化学式用元素符号和数字表示物质的组成：单质如 N₂，化合物按“某化某”读，如 MgO、SO₂。",
+      "groups": [
+        {"id": "fs2-n2", "name": "氮气", "symbol": "N₂", "picture": "🎈", "reason": "氮气的化学式是 N₂，占空气体积的约 78%，常用来给食品袋充气防腐。"},
+        {"id": "fs2-mgo", "name": "氧化镁", "symbol": "MgO", "picture": "🎆", "reason": "氧化镁的化学式是 MgO，镁条燃烧后留下的白色固体就是它。"},
+        {"id": "fs2-so2", "name": "二氧化硫", "symbol": "SO₂", "picture": "🌫️", "reason": "二氧化硫的化学式是 SO₂，有刺激性气味，是形成酸雨的气体之一。"}
+      ]
+    },
+    {
       "id": "tm-u04-k007",
       "knowledgePointId": "chemistry.g9.v1.u04.k007",
       "level": 1,
