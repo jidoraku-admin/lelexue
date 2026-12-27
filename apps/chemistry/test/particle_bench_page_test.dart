@@ -121,22 +121,20 @@ void main() {
     final s = ChemistryScoring(userId: UserId('u'));
     final task = _task('particle-u04-water-ratio');
     await t.pumpWidget(_app(task, s: s));
-    await splitAll(t);
-    for (var i = 0; i < 4; i++) {
-      await tapKey(t, 'electro-make-h2');
-    }
-    for (var i = 0; i < 2; i++) {
-      await tapKey(t, 'electro-make-o2');
-    }
+    await tapKey(t, 'electro-split-all'); // 一次全拆开：8 个氢原子、4 个氧原子
+    await tapKey(t, 'electro-make-h2'); // 一次拼完所有氢分子
+    await tapKey(t, 'electro-make-o2');
+    expect(find.byKey(const Key('electro-bubble-5')), findsOneWidget);
     // 还有气泡没送：不算完成。
     expect(find.byKey(const Key('particle-correct')), findsNothing);
-    for (var i = 0; i < 4; i++) {
-      await sendFirst(t, 'electro-tube-neg');
-    }
+    await sendFirst(t, 'electro-tube-neg'); // 同种气泡一起送
+    expect(
+      (t.widget(find.byKey(const Key('electro-tube-neg-count'))) as Text).data,
+      '气体 4 格',
+    );
+    expect(find.byKey(const Key('electro-tube-neg-rising')), findsOneWidget);
     expect(find.byKey(const Key('particle-correct')), findsNothing);
-    for (var i = 0; i < 2; i++) {
-      await sendFirst(t, 'electro-tube-pos');
-    }
+    await sendFirst(t, 'electro-tube-pos');
     String banner() =>
         ((t.widget(
                   find.byKey(const Key('particle-correct')),
@@ -155,15 +153,13 @@ void main() {
     await t.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(_app(_task('particle-u04-water-ratio')));
-    await splitAll(t);
-    await tapKey(t, 'electro-make-o2');
-    for (var i = 0; i < 3; i++) {
-      await tapKey(t, 'electro-make-h2');
-    }
+    await tapKey(t, 'electro-water-0');
+    await tapKey(t, 'electro-water-1'); // 4 个氢原子、2 个氧原子
+    await tapKey(t, 'electro-make-o2'); // 1 个氧分子气泡
+    await tapKey(t, 'electro-make-h2'); // 2 个氢分子气泡
     await sendFirst(t, 'electro-tube-pos'); // 第一个气泡是氧分子
-    for (var i = 0; i < 2; i++) {
-      await sendFirst(t, 'electro-tube-neg');
-    }
+    await sendFirst(t, 'electro-tube-neg'); // 两个氢分子一起送
+    await t.pumpAndSettle();
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/particle_electrolysis.png'),
@@ -179,19 +175,11 @@ void main() {
             .data!;
     await t.pumpWidget(_app(_task('particle-u04-water-ratio')));
     await splitAll(t);
-    for (var i = 0; i < 4; i++) {
-      await tapKey(t, 'electro-make-h2');
-    }
-    for (var i = 0; i < 2; i++) {
-      await tapKey(t, 'electro-make-o2');
-    }
-    await sendFirst(t, 'electro-tube-pos'); // 错一次
-    for (var i = 0; i < 4; i++) {
-      await sendFirst(t, 'electro-tube-neg');
-    }
-    for (var i = 0; i < 2; i++) {
-      await sendFirst(t, 'electro-tube-pos');
-    }
+    await tapKey(t, 'electro-make-h2');
+    await tapKey(t, 'electro-make-o2');
+    await sendFirst(t, 'electro-tube-pos'); // 氢分子送进正极管：错一次
+    await sendFirst(t, 'electro-tube-neg');
+    await sendFirst(t, 'electro-tube-pos');
     expect(banner(), startsWith('✓ 调整之后搭对了'));
     expect(banner(), isNot(contains('✓ 搭对了！')));
   });
