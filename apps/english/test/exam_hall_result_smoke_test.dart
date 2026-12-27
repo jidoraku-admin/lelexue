@@ -45,6 +45,8 @@ List<(String, String)> _answer(ExamStage s) {
     }
   } else if (s is ListenPlaceStage) {
     pairs.add((s.round.current.slot, s.round.current.item));
+    final also = s.round.current.also;
+    if (also != null) pairs.add((also.slot, also.item));
   }
   for (final p in pairs) {
     s.engine.place(p.$1, p.$2);

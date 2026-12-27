@@ -1,6 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/ui/lesson_list_page.dart';
+import 'package:lelexue_english/ui/pep_appendix_page.dart';
+import 'package:lelexue_english/ui/unit_list_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show UnitTile;
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// EN-T-352：从单元列表的入口进入「复习与附录」，学到 Revision 4 页、6 首歌曲、6 首歌谣、6 句表达法、26 个字母。
@@ -12,15 +15,7 @@ void main() {
     tester.view.physicalSize = const Size(900, 4000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: LessonListPage(assetPath: 'assets/data/pep/unit1.json'),
-      ),
-    );
-    await tester.pumpAndSettle();
-    final entry = find.byKey(const ValueKey<String>('open-pep-appendix'));
-    await tester.scrollUntilVisible(entry, 200);
-    await tester.tap(entry);
+    await tester.pumpWidget(const MaterialApp(home: PepAppendixPage()));
     await tester.pumpAndSettle();
     expect(find.text('复习与附录'), findsOneWidget);
 
@@ -89,5 +84,41 @@ void main() {
       if (find.textContaining('答对了').evaluate().isNotEmpty) break;
     }
     expect(find.textContaining('答对了'), findsOneWidget);
+  });
+
+  testWidgets('单元页不再挂「复习与附录」（全书附录在册首页，EN-T-582）', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(900, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: LessonListPage(assetPath: 'assets/data/pep/unit4.json'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey<String>('open-pep-appendix')),
+      findsNothing,
+    );
+  });
+
+  testWidgets('册首页有「全书复习与附录」入口（EN-T-582）', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(700, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const MaterialApp(home: UnitListPage()));
+    for (var i = 0; i < 100 && find.byType(UnitTile).evaluate().isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(
+      find.byKey(const ValueKey<String>('open-pep-appendix')),
+      findsOneWidget,
+    );
+    expect(find.text('全书复习与附录'), findsOneWidget);
   });
 }
