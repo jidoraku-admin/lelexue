@@ -23,7 +23,6 @@ import 'knowledge_album_page.dart';
 import 'lesson_play_games.dart';
 import 'lesson_practice_page.dart';
 import 'level_page.dart';
-import 'pep_appendix_page.dart';
 import 'pep_extras_page.dart';
 import 'question_router.dart';
 import 'story_film_page.dart';
@@ -535,18 +534,6 @@ class _LessonListPageState extends State<LessonListPage> {
             ),
             const SizedBox(height: 8),
             for (var i = 0; i < lessons.length; i++) _lessonCard(d, lessons, i),
-            const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: LxButton.secondary(
-                key: const ValueKey<String>('open-pep-appendix'),
-                label: '复习与附录',
-                expand: false,
-                onPressed: () => Navigator.of(context).push<void>(
-                  MaterialPageRoute(builder: (_) => const PepAppendixPage()),
-                ),
-              ),
-            ),
           ],
         ),
       ),
