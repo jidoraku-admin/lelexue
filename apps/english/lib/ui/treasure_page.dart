@@ -10,6 +10,8 @@ import '../domain/judge_listen_choose.dart' show JudgeVerdict;
 import '../domain/listen_choose_question.dart';
 import '../domain/treasure_round.dart';
 import 'listen_choose_card.dart';
+import 'word_icon.dart';
+import '../domain/word_art_index.dart' show wordArtAssetFor;
 import 'english_settlement.dart';
 
 import 'package:shared/widgets/settlement_panel.dart';
@@ -47,7 +49,20 @@ class TreasurePage extends StatefulWidget {
   State<TreasurePage> createState() => _TreasurePageState();
 }
 
-class _TreasurePageState extends State<TreasurePage> {
+class _TreasurePageState extends State<TreasurePage>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _shake = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 360),
+  );
+  ({String title, String word})? _found;
+
+  @override
+  void dispose() {
+    _shake.dispose();
+    super.dispose();
+  }
+
   final SpeechPlayer _speech = SpeechPlayer();
   TreasureRound? _round;
   bool _loaded = false;
@@ -91,6 +106,7 @@ class _TreasurePageState extends State<TreasurePage> {
 
   void _choose(int index) {
     final spot = _round!.currentIndex;
+    final q0 = _round!.currentQuestion!;
     final v = _round!.submit(index);
     if (v == JudgeVerdict.invalid) return;
     if (v == JudgeVerdict.correct) {
@@ -102,7 +118,11 @@ class _TreasurePageState extends State<TreasurePage> {
     final skipped =
         v == JudgeVerdict.wrong &&
         (_round!.currentIndex != spot || _round!.finished);
+    if (v == JudgeVerdict.wrong) _shake.forward(from: 0);
     setState(() {
+      _found = v == JudgeVerdict.correct
+          ? (title: q0.options[q0.answerIndex], word: q0.audio)
+          : null;
       _verdict = skipped ? null : v;
       _skippedNote = skipped;
       _cardSeed++; // 换新卡片，选项重新可选。
@@ -131,6 +151,7 @@ class _TreasurePageState extends State<TreasurePage> {
           _firstTry = 0;
           _wrongSpots.clear();
           _skippedNote = false;
+          _found = null;
           _verdict = null;
           _cardSeed++;
         }),
@@ -159,58 +180,93 @@ class _TreasurePageState extends State<TreasurePage> {
           '点一格挖宝：第 ${r.currentIndex + 1} 格（共 ${r.questions.length} 格）',
           key: const Key('treasure-progress'),
         ),
-        // 挖宝格：点一格去挖，挖到的亮宝石，错过的打叉。
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (var i = 0; i < r.states.length; i++)
-              InkWell(
-                key: Key('treasure-spot-$i'),
-                onTap: r.states[i] == TreasureState.hidden
-                    ? () => setState(() {
-                        if (r.selectSpot(i)) {
-                          _verdict = null;
-                          _skippedNote = false;
-                          _cardSeed++;
-                        }
-                      })
-                    : null,
-                child: Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    color: i == r.currentIndex
-                        ? const Color(0xFFFFE082)
-                        : const Color(0xFFD7CCC8),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Icon(
-                    r.states[i] == TreasureState.found
-                        ? Icons.diamond
-                        : r.states[i] == TreasureState.missed
-                        ? Icons.cancel_outlined
-                        : Icons.grid_view,
+        // 挖宝格分成片区，每片 3 格：点一格去挖，泥土盖着的格子挖到后亮出宝石，错过的打叉。
+        for (var z = 0; z * 3 < r.states.length; z++) ...[
+          Padding(
+            padding: const EdgeInsets.only(top: 8, bottom: 4),
+            child: Text(
+              '片区 ${z + 1}：已挖到 ${r.states.skip(z * 3).take(3).where((e) => e == TreasureState.found).length}/${r.states.skip(z * 3).take(3).length}',
+              key: Key('treasure-zone-$z'),
+            ),
+          ),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (var i = z * 3; i < r.states.length && i < z * 3 + 3; i++)
+                InkWell(
+                  key: Key('treasure-spot-$i'),
+                  onTap: r.states[i] == TreasureState.hidden
+                      ? () => setState(() {
+                          if (r.selectSpot(i)) {
+                            _verdict = null;
+                            _skippedNote = false;
+                            _found = null;
+                            _cardSeed++;
+                          }
+                        })
+                      : null,
+                  child: Container(
+                    width: 56,
+                    height: 56,
+                    decoration: BoxDecoration(
+                      color: r.states[i] == TreasureState.found
+                          ? const Color(0xFFB3E5FC)
+                          : i == r.currentIndex
+                          ? const Color(0xFFFFE082)
+                          : const Color(0xFFA1887F),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Icon(
+                      r.states[i] == TreasureState.found
+                          ? Icons.diamond
+                          : r.states[i] == TreasureState.missed
+                          ? Icons.cancel_outlined
+                          : Icons.terrain,
+                    ),
                   ),
                 ),
-              ),
-          ],
-        ),
+            ],
+          ),
+        ],
+        if (_found != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Row(
+              key: const Key('treasure-found'),
+              children: [
+                if (wordArtAssetFor(_found!.word) != null)
+                  wordArtPicture(_found!.word, size: 48),
+                const SizedBox(width: 8),
+                Expanded(child: Text('挖到了！宝物是「${_found!.title}」。')),
+              ],
+            ),
+          ),
         if (q.prompt.isNotEmpty) Text(q.prompt),
         if (_skippedNote)
           const Text('上一格没挖到，这一格重新听，再试试。', key: Key('treasure-skipped')),
         if (_verdict == JudgeVerdict.wrong)
           // 答错时不念出讲解：讲解里直接写着答案（如「elephant 是大象」），会让孩子不用听就能选对。
           const Text('没找到，再听一遍，再试一次。', key: Key('treasure-retry')),
-        ListenChooseCard(
-          key: ValueKey('${q.id}-$_cardSeed'),
-          player: r.player,
-          options: q.options,
-          onPlay: (_) {
-            _speech.speak(q.audio);
-            setState(() {});
-          },
-          onChoose: _choose,
+        AnimatedBuilder(
+          animation: _shake,
+          builder: (_, child) => Transform.translate(
+            offset: Offset(
+              (1 - _shake.value) * 12 * (_shake.value * 12 % 2 < 1 ? 1 : -1),
+              0,
+            ),
+            child: child,
+          ),
+          child: ListenChooseCard(
+            key: ValueKey('${q.id}-$_cardSeed'),
+            player: r.player,
+            options: q.options,
+            onPlay: (_) {
+              _speech.speak(q.audio);
+              setState(() {});
+            },
+            onChoose: _choose,
+          ),
         ),
         if (q.audio.isNotEmpty)
           AudioCaption(
