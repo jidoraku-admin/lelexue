@@ -4,7 +4,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
-class PhysicsSettlement extends StatelessWidget {
+import 'core/settle_scope.dart';
+
+class PhysicsSettlement extends StatefulWidget {
   const PhysicsSettlement({
     super.key,
     required this.results,
@@ -33,17 +35,34 @@ class PhysicsSettlement extends StatelessWidget {
   final bool completed;
 
   @override
+  State<PhysicsSettlement> createState() => _PhysicsSettlementState();
+}
+
+class _PhysicsSettlementState extends State<PhysicsSettlement> {
+  @override
+  void initState() {
+    super.initState();
+    // 做完一组才上报；中途退出（completed 为 false）不记。
+    if (widget.completed) {
+      final results = List<bool>.of(widget.results);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) PhysicsSettleScope.maybeOf(context)?.onSettled(results);
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return SettlementPanel(
-      firstTryCorrect: results.where((r) => r).length,
-      total: results.length,
-      rewardText: summaryLine,
-      learned: learned,
-      onNext: onNext,
-      nextLabel: nextLabel,
-      onReplay: onReplay,
-      onBackToLesson: onBackToLesson,
-      completed: completed,
+      firstTryCorrect: widget.results.where((r) => r).length,
+      total: widget.results.length,
+      rewardText: widget.summaryLine,
+      learned: widget.learned,
+      onNext: widget.onNext,
+      nextLabel: widget.nextLabel,
+      onReplay: widget.onReplay,
+      onBackToLesson: widget.onBackToLesson,
+      completed: widget.completed,
     );
   }
 }
