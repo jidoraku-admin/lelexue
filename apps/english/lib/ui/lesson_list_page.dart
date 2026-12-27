@@ -123,7 +123,10 @@ class _LessonListPageState extends State<LessonListPage> {
         activities.addAll(ids);
         play = {
           ...play,
-          n: [...?play[n], ...ids.where((i) => !(play[n] ?? const []).contains(i))],
+          n: [
+            ...?play[n],
+            ...ids.where((i) => !(play[n] ?? const []).contains(i)),
+          ],
         };
       });
       stepGames = parseLessonStepGames(src);
@@ -664,7 +667,7 @@ class _LessonListPageState extends State<LessonListPage> {
         final j = stepIndex(
           (s) =>
               s.kind != LessonStepKind.quiz &&
-              lessonStepStars(d.progress, s, d.unit) == 0,
+              lessonStepOwnStars(d.progress, s) == 0,
         );
         final inPractice =
             j >= 0 &&
@@ -728,7 +731,7 @@ class _LessonListPageState extends State<LessonListPage> {
       firstLessonLocked: widget.firstLevelLocked,
     );
     final done = stages.every(
-      (s) => lessonStepStars(d.progress, s.step, d.unit) > 0,
+      (s) => lessonStepOwnStars(d.progress, s.step) > 0,
     );
     return LxButton.subject(
       'english',
@@ -824,7 +827,7 @@ class _LessonListPageState extends State<LessonListPage> {
       unit: d.unit,
       firstLessonLocked: widget.firstLevelLocked,
     );
-    final done = lessonStepStars(d.progress, step, d.unit) > 0;
+    final done = lessonStepOwnStars(d.progress, step) > 0;
     final label = lessonStepLabel(step.kind);
     final button = LxButton.secondary(
       key: ValueKey<String>('step-${lessons[i].number}-${step.kind.name}'),
