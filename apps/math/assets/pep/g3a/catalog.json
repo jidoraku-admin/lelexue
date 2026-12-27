@@ -877,7 +877,76 @@
         "lineClear": "assets/pep/g3a/data/math-g3-unit06-line-clear-items.json",
         "sumPick": "assets/pep/g3a/data/math-g3-unit06-sum-pick-items.json"
       },
-      "learnFile": "assets/pep/g3a/learn/unit06.json"
+      "learnFile": "assets/pep/g3a/learn/unit06.json",
+      "storyFilm": {
+        "id": "math.g3.v1.u06.story",
+        "title": "分不匀的月饼",
+        "url": "ma/ma-u6-story-01-ec6c25ea-v1.mp4",
+        "durationSec": 167,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 11920,
+            "text": "学习分数的初步认识"
+          },
+          {
+            "startMs": 11920,
+            "endMs": 24130,
+            "text": "要平均分，每份一样大"
+          },
+          {
+            "startMs": 24130,
+            "endMs": 34300,
+            "text": "每份是二分之一"
+          },
+          {
+            "startMs": 34300,
+            "endMs": 50840,
+            "text": "分子、分数线、分母"
+          },
+          {
+            "startMs": 50840,
+            "endMs": 61050,
+            "text": "每份是四分之一"
+          },
+          {
+            "startMs": 61050,
+            "endMs": 71260,
+            "text": "2个五分之一是五分之二"
+          },
+          {
+            "startMs": 71260,
+            "endMs": 80970,
+            "text": "五分之二大于五分之一"
+          },
+          {
+            "startMs": 80970,
+            "endMs": 100260,
+            "text": "二分之一大于三分之一"
+          },
+          {
+            "startMs": 100260,
+            "endMs": 121430,
+            "text": "八分之一加八分之二"
+          },
+          {
+            "startMs": 121430,
+            "endMs": 135100,
+            "text": "八分之二减八分之一"
+          },
+          {
+            "startMs": 135100,
+            "endMs": 154100,
+            "text": "1可以看作四分之四"
+          },
+          {
+            "startMs": 154100,
+            "endMs": 165140,
+            "text": "分数要先平均分"
+          }
+        ],
+        "version": 1
+      }
     },
     {
       "no": 7,
