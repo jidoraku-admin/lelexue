@@ -8,9 +8,22 @@ import 'package:lelexue_chemistry/slices/lab_art/lab_art.dart';
 import 'package:lelexue_chemistry/slices/pour_sort/pour_sort_page.dart';
 import 'package:shared/core/core.dart';
 
-PourLevel _k001() => parsePourLevels(
-  File('assets/rj/g9a/data/chemistry_pour_sort.json').readAsStringSync(),
-).firstWhere((l) => l.id == 'ps-u02-k001');
+/// 氧气收集关现在是看气泡的操作玩法（mode=collect），但它的六个物品仍带仪器线图；
+/// 这里用同样的物品拼成一个普通倒水分类关，继续检查「物品牌上有线图」这件事。
+PourLevel _k001() {
+  final l = parsePourLevels(
+    File('assets/rj/g9a/data/chemistry_pour_sort.json').readAsStringSync(),
+  ).firstWhere((l) => l.id == 'ps-u02-k001');
+  return PourLevel(
+    id: l.id,
+    knowledgePointId: l.knowledgePointId,
+    level: l.level,
+    title: l.title,
+    explain: l.explain,
+    bottles: l.bottles,
+    items: l.items,
+  );
+}
 
 void main() {
   test('氧气收集关：六项都配了仪器线图名，且都是真实的仪器', () {
