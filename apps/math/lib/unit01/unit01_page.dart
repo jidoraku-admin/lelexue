@@ -110,6 +110,10 @@ class _Unit01PageState extends State<Unit01Page> {
   /// 本组已答对的题号（「本次学会了」小结用）。
   final Set<String> _learned = {};
 
+  /// 本轮（本组）首次作答的成绩；「再玩一组」「再来一组」时清零，结算页只用它（MA-184）。
+  int _roundCorrect = 0;
+  int _roundTotal = 0;
+
   /// 当前题是否已记入掌握度。只记第一次作答，重试不重复计数，避免靠重试刷次数。
   bool _recorded = false;
 
@@ -206,6 +210,7 @@ class _Unit01PageState extends State<Unit01Page> {
   void _nextGroup() {
     setState(() {
       _groupStart += _base.length;
+      _resetRound();
       _retry.clear();
       _index = 0;
       _feedback = null;
@@ -216,8 +221,15 @@ class _Unit01PageState extends State<Unit01Page> {
     });
   }
 
+  void _resetRound() {
+    _roundCorrect = 0;
+    _roundTotal = 0;
+    _learned.clear();
+  }
+
   void _restartGroup() {
     setState(() {
+      _resetRound();
       _retry.clear();
       _index = 0;
       _feedback = null;
@@ -272,6 +284,10 @@ class _Unit01PageState extends State<Unit01Page> {
       _streak = correct ? _streak + 1 : 0;
       _wrongRun = correct ? 0 : _wrongRun + 1;
       _recorded = true;
+      if (!_applyPhase) {
+        _roundTotal++;
+        if (correct) _roundCorrect++;
+      }
       final tracker = _applyPhase ? _applyTracker : _tracker;
       tracker.record(item.id, correct);
       widget.onItemResult?.call(item.id, correct);
@@ -376,12 +392,15 @@ class _Unit01PageState extends State<Unit01Page> {
               builder: (context) {
                 final flow = MathStepFlow.maybeOf(context);
                 return mathSettlementBody(
-                  firstTryCorrect: _tracker.totalCorrect,
-                  total: _tracker.totalAttempts,
-                  rewardText: spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！',
+                  firstTryCorrect: _roundCorrect,
+                  total: _roundTotal,
+                  rewardText: _roundCorrect == 0
+                      ? '「${spec.title}」这一轮做完了，先看看下面的讲解，再来一组吧！'
+                      : spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！',
                   learned: mathLearnedItems([
-                    for (final it in widget.items)
-                      if (_learned.contains(it.id))
+                    // 0 分时也列出本组题目的讲解，不让「学到了什么」整块消失。
+                    for (final it in _base)
+                      if (_roundCorrect == 0 || _learned.contains(it.id))
                         (title: it.prompt, hint: it.hint),
                   ]),
                   onReplay: _restartGroup,
@@ -395,12 +414,14 @@ class _Unit01PageState extends State<Unit01Page> {
           // 「下一步」固定在底部，和「再来一组」一样首屏可见，不埋在长列表末尾。
           mathSettlementNextButton(MathStepFlow.maybeOf(context)),
           Text(
-            '本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
+            '本轮答对 $_roundCorrect / $_roundTotal 题',
             key: const Key('summary'),
           ),
           const SizedBox(height: 4),
           Text(
-            '本次学会了 ${_learned.length} 个知识点',
+            _learned.isEmpty
+                ? '这一轮还没有一次答对的题，看看上面的讲解'
+                : '本次学会了 ${_learned.length} 个知识点',
             key: const Key('learned-summary'),
           ),
           if (_remaining > 0) ...[

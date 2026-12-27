@@ -11,6 +11,7 @@ import '../domain/guess_sort_adapter.dart';
 import '../domain/guess_sort_round.dart';
 import 'english_settlement.dart';
 import 'lx_loading_view.dart';
+import 'word_icon.dart';
 
 /// 分拣篮（R8）：把词拖进（或点）正确的篮子并听读音；放错回弹，可重来，不扣分。
 /// 页面只做展示；进度与判定在 [GuessSortRound]。数据在单元数据同目录 guess_sort.json。
@@ -44,6 +45,10 @@ class _GuessSortPageState extends State<GuessSortPage> {
   int _firstTry = 0;
   int _placed = 0;
 
+  /// 本组每个篮子里已经放进去的词；连对数（一次放对，错一次清零）。
+  final Map<String, List<String>> _inBasket = {};
+  int _streak = 0;
+
   @override
   void initState() {
     super.initState();
@@ -66,6 +71,8 @@ class _GuessSortPageState extends State<GuessSortPage> {
     _finished = false;
     _firstTry = 0;
     _placed = 0;
+    _inBasket.clear();
+    _streak = 0;
   }
 
   void _drop(String groupId) {
@@ -76,11 +83,19 @@ class _GuessSortPageState extends State<GuessSortPage> {
     final ok = r.place(groupId);
     if (ok) {
       _placed++;
-      if (clean) _firstTry++;
+      if (clean) {
+        _firstTry++;
+        _streak++;
+      } else {
+        _streak = 0;
+      }
+      (_inBasket[groupId] ??= []).add(t.word);
+    } else {
+      _streak = 0;
     }
     setState(() {
       _message = ok
-          ? '对了！${t.hint}'
+          ? '${_streak >= 2 ? '连对 $_streak 个！' : '对了！'}${t.hint}'
           : r.justShownAnswer
           ? '换个简单点的：正确的篮子已经亮起来了。'
           : '没放对，东西弹回来了。再试一次，不扣分。';
@@ -96,6 +111,7 @@ class _GuessSortPageState extends State<GuessSortPage> {
       } else {
         r.next();
         _message = null;
+        _inBasket.clear();
       }
     });
   }
@@ -122,13 +138,34 @@ class _GuessSortPageState extends State<GuessSortPage> {
               borderRadius: BorderRadius.circular(16),
             ),
             alignment: Alignment.center,
-            child: Text(
-              g.label,
-              style: TextStyle(
-                fontFamily: LxTheme.fontFamily,
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  g.label,
+                  style: TextStyle(
+                    fontFamily: LxTheme.fontFamily,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                // 放进来的词留在篮子里，一眼看到这个篮子已经装了什么。
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 4,
+                  children: [
+                    for (final w in _inBasket[g.id] ?? const <String>[])
+                      Text(
+                        w,
+                        key: ValueKey('guess-sort-in-${g.id}-$w'),
+                        style: TextStyle(
+                          fontFamily: LxTheme.fontFamily,
+                          fontSize: 14,
+                        ),
+                      ),
+                  ],
+                ),
+              ],
             ),
           ),
         ),
@@ -137,15 +174,21 @@ class _GuessSortPageState extends State<GuessSortPage> {
   }
 
   Widget _chip(String word) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+    padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 10),
     decoration: BoxDecoration(
       color: Colors.white,
       border: Border.all(color: Colors.blueGrey, width: 1.5),
       borderRadius: BorderRadius.circular(14),
     ),
-    child: Text(
-      word,
-      style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 26),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        wordArtPicture(word, size: 56),
+        Text(
+          word,
+          style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 26),
+        ),
+      ],
     ),
   );
 
