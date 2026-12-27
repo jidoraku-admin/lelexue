@@ -20,15 +20,52 @@ class CoverWordRound {
         : words.where((w) => !_startsUpper(w.en)).toList();
     var base = usable.length >= 6 ? usable : words;
     // 拼写版（EN-T-652）：遮英文时看着中文和图把单词拼出来，只出纯字母词。
-    final spellable = base.where((w) => _spellable(w.en)).toList();
+    final spellable = base
+        .where(
+          (w) => _spellable(w.en) && !_picWeak.contains(w.en.toLowerCase()),
+        )
+        .toList();
     final doSpell = spell && !coverZh && spellable.length >= 4;
     if (doSpell) base = spellable;
-    final pool = [...base]..shuffle(rnd);
-    items = [
-      for (final w in pool.take(min(count, pool.length)))
-        _item(w, base, rnd, doSpell),
-    ];
+    final shuffled = [...base]..shuffle(rnd);
+    // 同一局不出意思相近、图也相近的词（dad 与 father、grandpa 与 grandfather），EN-T-668。
+    final pool = <Word>[];
+    for (final w in shuffled) {
+      if (pool.length >= count) break;
+      if (pool.any((p) => _clash(p, w))) continue;
+      pool.add(w);
+    }
+    items = [for (final w in pool) _item(w, base, rnd, doSpell)];
   }
+
+  /// 配图表达不出来的虚词、动词、形容词（图弱或几个词同图），不用来按图选 / 看图拼。
+  static const _picWeak = {
+    'new', 'us', 'them', 'need', 'give', 'can', 'say', 'have', 'like', 'go', //
+    'make', 'some', 'good', 'nice', 'help', 'share', 'name', 'me', 'year',
+    'old', 'animal', 'big', 'small', 'cute', 'fast', 'tall', 'plant',
+  };
+
+  /// 家人词：图是同款小人只换衣服颜色，按图选分不清。
+  static const _family = {
+    'mother',
+    'father',
+    'sister',
+    'brother',
+    'aunt',
+    'uncle',
+    'grandmother',
+    'grandfather',
+    'grandma',
+    'grandpa',
+    'mum',
+    'dad',
+    'cousin',
+    'baby',
+  };
+
+  /// 这个词按图选 / 看图拼不合适。
+  static bool pictureWeak(String en) =>
+      _picWeak.contains(en.toLowerCase()) || _family.contains(en.toLowerCase());
 
   /// 拼写版：true 时遮英文那面改成点字母拼词。
   final bool spell;

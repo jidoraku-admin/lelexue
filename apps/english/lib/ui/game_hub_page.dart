@@ -311,7 +311,7 @@ class _GameHubPageState extends State<GameHubPage> {
       ),
       _Game(
         title: '遮词自测',
-        desc: '遮住中文或英文，从三个里选回来，选对翻开词牌，一局 6 个词。',
+        desc: '遮住英文：看中文和图把单词拼出来；遮住中文：看英文按图选意思。一局 6 个词。',
         icon: Icons.visibility_off,
         page: CoverWordPage(assetPath: assetPath),
       ),

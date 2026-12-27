@@ -210,15 +210,20 @@ class _CoverWordPageState extends State<CoverWordPage> {
                       ),
                 ),
           ],
-          if (_message != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(
-                _message!,
-                key: const Key('cover-message'),
-                textAlign: TextAlign.center,
-              ),
-            ),
+          // 提示行留固定高度，出现或消失时下面的字母牌和按钮不跳动。
+          SizedBox(
+            height: 48,
+            child: _message == null
+                ? null
+                : Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      _message!,
+                      key: const Key('cover-message'),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+          ),
           if (r.revealed)
             Padding(
               padding: const EdgeInsets.only(top: 12),
@@ -237,7 +242,11 @@ class _CoverWordPageState extends State<CoverWordPage> {
   bool _picOptions(CoverWordRound r) {
     final ws = r.items[r.index].optionWords;
     return ws.length == r.options.length &&
-        ws.every((w) => wordArtOrIllustration(w.en) != null);
+        ws.every(
+          (w) =>
+              wordArtOrIllustration(w.en) != null &&
+              !CoverWordRound.pictureWeak(w.en),
+        );
   }
 
   Widget _picOption(CoverWordRound r, int i) {
@@ -316,18 +325,44 @@ class _CoverWordPageState extends State<CoverWordPage> {
         spacing: 8,
         runSpacing: 8,
         children: [
-          for (var i = 0; i < r.tiles.length; i++)
-            (hint == i ? LxButton.primary : LxButton.secondary)(
-              key: Key('cover-tile-$i'),
-              label: r.tiles[i],
-              expand: false,
-              onPressed: r.revealed || r.usedTiles.contains(i)
-                  ? null
-                  : () => _tile(r, i),
-            ),
+          for (var i = 0; i < r.tiles.length; i++) _tileButton(r, i, hint == i),
         ],
       ),
     ];
+  }
+
+  /// 字母牌：固定大小的小方块，横着排、放不下自动换行（不再一张一行竖排）。
+  Widget _tileButton(CoverWordRound r, int i, bool hint) {
+    final used = r.usedTiles.contains(i);
+    final enabled = !r.revealed && !used;
+    return SizedBox(
+      width: 48,
+      height: 52,
+      child: Material(
+        color: used
+            ? const Color(0xFFE0E0E0)
+            : hint
+            ? const Color(0xFFFFE082)
+            : const Color(0xFFE3F2FD),
+        borderRadius: BorderRadius.circular(10),
+        child: InkWell(
+          key: Key('cover-tile-$i'),
+          borderRadius: BorderRadius.circular(10),
+          onTap: enabled ? () => _tile(r, i) : null,
+          child: Center(
+            child: Text(
+              r.tiles[i],
+              style: TextStyle(
+                fontFamily: LxTheme.fontFamily,
+                fontSize: 24,
+                fontWeight: FontWeight.w700,
+                color: used ? Colors.black38 : Colors.black87,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _result(CoverWordRound r) => EnglishSettlement(
