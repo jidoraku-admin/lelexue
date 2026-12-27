@@ -37,6 +37,7 @@ class Unit01Page extends StatefulWidget {
     this.initialIndex = 0,
     this.onPositionChanged,
     this.onItemResult,
+    this.onSettled,
   });
 
   /// 一组题数（MA-46-b：一组约 5 分钟）；为空则一次做完全部。
@@ -51,6 +52,9 @@ class Unit01Page extends StatefulWidget {
 
   /// 每道题首次作答后回调（题号，是否答对），上层据此维护错题本（MA-46-e）。
   final void Function(String itemId, bool correct)? onItemResult;
+
+  /// 进入结算页（一组做完）时回调，每个阶段只一次；参数＝是否应用挑战阶段（MA-187：课页灯据此点亮）。
+  final void Function(bool applyPhase)? onSettled;
 
   /// 答对后自动进下一题的等待时长（MA-46-b）；为空则不自动进（仍可点「下一题」）。
   final Duration? autoAdvanceDelay;
@@ -188,6 +192,21 @@ class _Unit01PageState extends State<Unit01Page> {
 
   /// false：1★ 题；true：应用挑战（2★）。
   bool _applyPhase = false;
+  bool _settledPractice = false;
+  bool _settledApply = false;
+
+  void _notifySettled(bool apply, int total) {
+    if (total <= 0 || widget.onSettled == null) return;
+    if (apply ? _settledApply : _settledPractice) return;
+    if (apply) {
+      _settledApply = true;
+    } else {
+      _settledPractice = true;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onSettled?.call(apply);
+    });
+  }
 
   Timer? _autoTimer;
 
@@ -397,6 +416,10 @@ class _Unit01PageState extends State<Unit01Page> {
   Widget build(BuildContext context) {
     if (_index >= _items.length) {
       final spec = widget.spec ?? mathUnitManifest.first;
+      _notifySettled(
+        _applyPhase,
+        _applyPhase ? _applyTracker.totalAttempts : _roundTotal,
+      );
       if (_applyPhase) {
         // MA-106：应用挑战结算也用共通结算页（乐乐、星级随首次正确率、下一步）。
         final flow = MathStepFlow.maybeOf(context);

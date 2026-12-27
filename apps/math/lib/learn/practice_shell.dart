@@ -17,6 +17,7 @@ class PracticeShell extends StatefulWidget {
     this.gameId,
     this.unitNo,
     this.lessonNo,
+    this.phase = 1,
   });
 
   final String title;
@@ -30,6 +31,9 @@ class PracticeShell extends StatefulWidget {
   final String? gameId;
   final int? unitNo;
   final int? lessonNo;
+
+  /// 顶部学练闯进度：1＝练，2＝闯（从「闯」进入的关用 2）。
+  final int phase;
 
   @override
   State<PracticeShell> createState() => _PracticeShellState();
@@ -71,7 +75,7 @@ class _PracticeShellState extends State<PracticeShell> {
       title: MediaQuery.sizeOf(context).width <= 380
           ? widget.title.replaceAll(RegExp(r'（[^）]*）'), '')
           : widget.title,
-      phase: 1,
+      phase: widget.phase,
       onClose: () => Navigator.of(context).maybePop(),
       report: MathFeedback.forGame(
         gameId: widget.gameId ?? widget.title,

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../feedback/math_feedback.dart';
+import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import '../unit01/judge.dart' show isValidKnowledgePointId;
 
@@ -209,47 +210,49 @@ class _FinalMapPageState extends State<FinalMapPage> {
         actions: [MathFeedback.forGame(gameId: 'final-map')],
       ),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            const Text('期末闯关地图：挑一关，慢慢来。'),
-            const SizedBox(height: 12),
-            for (var i = 0; i < widget.stages.length; i++)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: LxCard(
-                  key: Key('map-stage-${widget.stages[i].id}'),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          _passed.contains(widget.stages[i].id)
-                              ? '第 ${i + 1} 关 已通过'
-                              : '第 ${i + 1} 关',
+        child: MathContentWidth(
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              const Text('期末闯关地图：挑一关，慢慢来。'),
+              const SizedBox(height: 12),
+              for (var i = 0; i < widget.stages.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: LxCard(
+                    key: Key('map-stage-${widget.stages[i].id}'),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _passed.contains(widget.stages[i].id)
+                                ? '第 ${i + 1} 关 已通过'
+                                : '第 ${i + 1} 关',
+                          ),
                         ),
-                      ),
-                      LxButton.secondary(
-                        label: _passed.contains(widget.stages[i].id)
-                            ? '再玩一次'
-                            : '去闯关',
-                        expand: false,
-                        onPressed: () => _open(widget.stages[i]),
-                      ),
-                    ],
+                        LxButton.secondary(
+                          label: _passed.contains(widget.stages[i].id)
+                              ? '再玩一次'
+                              : '去闯关',
+                          expand: false,
+                          onPressed: () => _open(widget.stages[i]),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            if (all)
-              const LxCard(
-                key: Key('map-volume-done'),
-                child: Text('本册学完啦！休息一下，看看远处吧。'),
-              ),
-            if (widget.onBackToLearn != null)
-              LxButton.secondary(
-                label: '回到学习',
-                onPressed: widget.onBackToLearn,
-              ),
-          ],
+              if (all)
+                const LxCard(
+                  key: Key('map-volume-done'),
+                  child: Text('本册学完啦！休息一下，看看远处吧。'),
+                ),
+              if (widget.onBackToLearn != null)
+                LxButton.secondary(
+                  label: '回到学习',
+                  onPressed: widget.onBackToLearn,
+                ),
+            ],
+          ),
         ),
       ),
     );
