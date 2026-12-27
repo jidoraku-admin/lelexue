@@ -9,8 +9,8 @@ const int pairingDefaultGroupSize = 5;
 
 enum PairingMode { product, roundRobin }
 
-/// 画面主题：clothes 衣裤帽；meal 主食×饮料（碗和杯）。
-enum PairingTheme { clothes, meal }
+/// 画面主题：clothes 衣裤帽；meal 主食×饮料（碗和杯）；lunch 主食×菜（碗和盘）。
+enum PairingTheme { clothes, meal, lunch }
 
 class PairingItem {
   const PairingItem({
@@ -166,7 +166,8 @@ List<PairingItem> parsePairingItems(String source) {
         theme: switch (e['theme']) {
           null || 'clothes' => PairingTheme.clothes,
           'meal' => PairingTheme.meal,
-          _ => throw FormatException('$id：theme 须为 clothes 或 meal'),
+          'lunch' => PairingTheme.lunch,
+          _ => throw FormatException('$id：theme 须为 clothes、meal 或 lunch'),
         },
       ),
     );
