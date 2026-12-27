@@ -106,8 +106,12 @@ class _ExamHallPageState extends State<ExamHallPage> {
   /// 看文字不算错，照样能过关。默认先听，静音的课堂也能靠文字完成。
   int _listenClicks = 0;
 
+  /// 真的点开过「看字」才算看了字（EN-T-648：只是多听几遍不扣一次答对）。
+  bool _peeked = false;
+
   void _resetListenHelp() {
     _listenClicks = 0;
+    _peeked = false;
   }
 
   final List<Timer> _speakTimers = [];
@@ -159,7 +163,7 @@ class _ExamHallPageState extends State<ExamHallPage> {
     final s = r.stage;
     // 听音摆放：点过「再听一遍」就能看整句文字，照着摆不算一次答对（EN-T-556）。
     final ok = s is ListenPlaceStage
-        ? s.round.noteResult(result.completed, usedText: _listenClicks >= 1)
+        ? s.round.noteResult(result.completed, usedText: _peeked)
         : s.noteResult(result.completed);
     setState(() {
       _message = ok
@@ -337,13 +341,18 @@ class _ExamHallPageState extends State<ExamHallPage> {
                   constraints: const BoxConstraints(
                     minHeight: examCaptionMinHeight,
                   ),
-                  child: AudioCaption(
-                    key: const ValueKey('exam-hall-audio-caption'),
-                    text: s.round.current.fullPrompt,
-                    // 进题自动读一遍，再加上点「再听一遍」的次数（S-76-a：听满两遍才可看字）。
-                    playedCount: _listenClicks + 1,
-                    settings: englishCaptions,
-                    resetKey: '${r.stageIndex}-${s.index}-$_seed',
+                  child: Listener(
+                    onPointerUp: (_) {
+                      if (_listenClicks >= 1) _peeked = true;
+                    },
+                    child: AudioCaption(
+                      key: const ValueKey('exam-hall-audio-caption'),
+                      text: s.round.current.fullPrompt,
+                      // 进题自动读一遍，再加上点「再听一遍」的次数（S-76-a：听满两遍才可看字）。
+                      playedCount: _listenClicks + 1,
+                      settings: englishCaptions,
+                      resetKey: '${r.stageIndex}-${s.index}-$_seed',
+                    ),
                   ),
                 ),
               EnDragScope(
