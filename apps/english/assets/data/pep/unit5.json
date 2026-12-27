@@ -184,6 +184,75 @@
       ]
     }
   ],
+  "storyFilm": {
+    "id": "english.pep.g3a.u5.story",
+    "title": "褪色的彩虹桥",
+    "url": "en/en-u5-story-01-37bd5ccb-v6.mp4",
+    "durationSec": 72,
+    "subtitles": [
+      {
+        "startMs": 0,
+        "endMs": 5880,
+        "text": "学问颜色和说颜色"
+      },
+      {
+        "startMs": 5880,
+        "endMs": 12340,
+        "text": "说对颜色，桥就亮"
+      },
+      {
+        "startMs": 12340,
+        "endMs": 17470,
+        "text": "这是什么颜色？红色"
+      },
+      {
+        "startMs": 17470,
+        "endMs": 24390,
+        "text": "橙子是什么颜色？橙色"
+      },
+      {
+        "startMs": 24390,
+        "endMs": 30100,
+        "text": "小鸭是黄色的"
+      },
+      {
+        "startMs": 30100,
+        "endMs": 35100,
+        "text": "蓝和黄变成绿"
+      },
+      {
+        "startMs": 35100,
+        "endMs": 40730,
+        "text": "气球是什么颜色？蓝色"
+      },
+      {
+        "startMs": 40730,
+        "endMs": 45480,
+        "text": "红和蓝变成紫"
+      },
+      {
+        "startMs": 45480,
+        "endMs": 50810,
+        "text": "我喜欢红色和粉色"
+      },
+      {
+        "startMs": 50810,
+        "endMs": 55940,
+        "text": "我喜欢绿色，也喜欢黄色"
+      },
+      {
+        "startMs": 55940,
+        "endMs": 62070,
+        "text": "还有棕色、黑色、白色"
+      },
+      {
+        "startMs": 62070,
+        "endMs": 70070,
+        "text": "颜色让世界更美丽"
+      }
+    ],
+    "version": 6
+  },
   "sentenceZh": {
     "What colour is it?": "它是什么颜色的？",
     "It's blue.": "它是蓝色的。",
