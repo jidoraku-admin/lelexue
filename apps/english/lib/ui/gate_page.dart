@@ -1,44 +1,62 @@
-import '../feedback_entry.dart';
-import '../data/english_assets.dart';
+import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/settlement_panel.dart';
 
-import 'english_settlement.dart';
-import 'lx_loading_view.dart';
-
+import '../data/english_assets.dart';
 import '../domain/gate_round.dart';
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
-import '../domain/transform_question.dart';
-import 'transform_card.dart';
+import '../feedback_entry.dart';
+import '../data/speech_player.dart';
+import 'english_settlement.dart';
+import 'lx_loading_view.dart';
+import 'word_icon.dart';
 
-/// 机关门页面（WBS 8.3，英语-26）：把 GateRound 接到句型转换题库与界面。
-/// 每位守卫一道 2★ 句型转换题，答对放行，用完次数则拦下；通过数达标则门开。
+/// 机关门页面（WBS 8.3，英语-26；EN-T-616 重做）：
+/// 门上画着一个词，门牌写着句型（带空格），从三把钥匙（整句）里选出词和句型都对的那把。
+/// 选错锁会抖一下、钥匙作废；每扇门试两次；通过数达标机关门打开。
 class GatePage extends StatefulWidget {
-  const GatePage({super.key, required this.assetPath, this.bankSource});
+  const GatePage({
+    super.key,
+    required this.assetPath,
+    this.doorsSource,
+    this.seed,
+  });
 
   final String assetPath;
 
-  /// 测试可直接传入题库原文；为空时按 assetPath 读取。
-  final String? bankSource;
+  /// 测试可直接传入机关门数据原文；为空时按 assetPath 同目录的 gate_doors.json 读取。
+  final String? doorsSource;
 
-  /// unit1.json → question_bank/unit1_transform.json。
-  static String bankPathFor(String unitAssetPath) {
+  /// 钥匙洗牌的种子；为空时用当前时间，每次进门顺序不同。
+  final int? seed;
+
+  /// unit1.json → pep/gate_doors.json。
+  static String dataPathFor(String unitAssetPath) {
     final slash = unitAssetPath.lastIndexOf('/');
     final dir = slash < 0 ? '' : unitAssetPath.substring(0, slash + 1);
-    final name = unitAssetPath.substring(slash + 1).replaceAll('.json', '');
-    return '${dir}question_bank/${name}_transform.json';
+    return '${dir}gate_doors.json';
   }
+
+  static String unitKeyFor(String unitAssetPath) => unitAssetPath
+      .substring(unitAssetPath.lastIndexOf('/') + 1)
+      .replaceAll('.json', '');
 
   @override
   State<GatePage> createState() => _GatePageState();
 }
 
-class _GatePageState extends State<GatePage> {
+class _GatePageState extends State<GatePage>
+    with SingleTickerProviderStateMixin {
   GateRound? _round;
   bool _loaded = false;
   JudgeVerdict? _verdict;
-  int _cardSeed = 0;
+  late final AnimationController _shake = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 360),
+  );
+  final SpeechPlayer _speech = SpeechPlayer();
+  late final int _seed = widget.seed ?? DateTime.now().millisecondsSinceEpoch;
 
   @override
   void initState() {
@@ -46,33 +64,47 @@ class _GatePageState extends State<GatePage> {
     _load();
   }
 
+  @override
+  void dispose() {
+    _shake.dispose();
+    super.dispose();
+  }
+
   Future<void> _load() async {
-    var bank = <TransformQuestion>[];
+    var doors = <GateDoor>[];
     try {
       final src =
-          widget.bankSource ??
+          widget.doorsSource ??
           await englishBundle.loadString(
-            GatePage.bankPathFor(widget.assetPath),
+            GatePage.dataPathFor(widget.assetPath),
           );
-      bank = parseTransformBank(src);
+      doors = gateDoorsFromJson(
+        jsonDecode(src) as Map<String, dynamic>,
+        GatePage.unitKeyFor(widget.assetPath),
+      );
     } catch (_) {
-      // 该单元没有句型题库：显示「暂无」。
+      // 该单元没有机关门数据：显示「暂无」。
     }
     if (!mounted) return;
     setState(() {
-      _round = GateRound(bank);
+      _round = GateRound(doors, seed: _seed);
       _loaded = true;
     });
   }
 
-  void _submit({String? text, List<String> chosen = const []}) {
-    final v = _round!.submit(text: text, chosen: chosen);
+  void _pick(String key) {
+    final r = _round!;
+    final v = r.pick(key);
     if (v == JudgeVerdict.invalid) return;
-    setState(() {
-      _verdict = v;
-      _cardSeed++; // 换新卡片，清空上一次的输入。
-    });
+    _speech.speak(key);
+    if (v == JudgeVerdict.wrong) _shake.forward(from: 0);
+    setState(() => _verdict = v);
   }
+
+  void _next() => setState(() {
+    _round!.next();
+    _verdict = null;
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -84,65 +116,163 @@ class _GatePageState extends State<GatePage> {
       ),
       body: !_loaded
           ? const LxLoadingView()
-          : r!.questions.isEmpty
+          : r!.doors.isEmpty
           ? const Center(key: Key('gate-empty'), child: Text('这个单元暂时没有机关门'))
           : r.finished
           ? _result(r)
-          : _guard(r),
+          : _door(r),
     );
   }
 
-  Widget _guard(GateRound r) {
-    final q = r.currentQuestion!;
-    return ListView(
+  Widget _door(GateRound r) {
+    final d = r.currentDoor!;
+    final done = r.doorDone;
+    final opened = r.states[r.currentIndex] == GateGuardState.passed;
+    final scheme = Theme.of(context).colorScheme;
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
-      children: [
-        Text(
-          '守卫 ${r.currentIndex + 1} / ${r.questions.length}',
-          key: const Key('gate-progress'),
-        ),
-        Row(
-          children: [
-            for (final s in r.states)
-              Icon(
-                s == GateGuardState.passed
-                    ? Icons.check_circle
-                    : s == GateGuardState.blocked
-                    ? Icons.cancel
-                    : Icons.shield,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            '守卫 ${r.currentIndex + 1} / ${r.total}',
+            key: const Key('gate-progress'),
+          ),
+          Row(
+            children: [
+              for (final s in r.states)
+                Icon(
+                  s == GateGuardState.passed
+                      ? Icons.check_circle
+                      : s == GateGuardState.blocked
+                      ? Icons.cancel
+                      : Icons.shield,
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          const Text('门上有两条线索：门上的图，和门牌上的句型。选出能把这扇门打开的钥匙。'),
+          const SizedBox(height: 12),
+          AnimatedBuilder(
+            animation: _shake,
+            builder: (_, child) => Transform.translate(
+              offset: Offset(
+                (1 - _shake.value) * 14 * (_shake.value * 12 % 2 < 1 ? 1 : -1),
+                0,
               ),
-          ],
-        ),
-        if (_verdict == JudgeVerdict.wrong)
-          Text('再试一次：${q.explanation}', key: const Key('gate-retry')),
-        TransformCard(
-          key: ValueKey('${q.id}-$_cardSeed'),
-          source: q.stem,
-          hint: '',
-          tokens: q.tokens,
-          onSubmitText: (s) => _submit(text: s),
-          onSubmitSequence: (c) => _submit(chosen: c),
-        ),
-      ],
+              child: child,
+            ),
+            child: Container(
+              key: const Key('gate-door'),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: opened
+                    ? const Color(0xFFC8E6C9)
+                    : const Color(0xFF8D6E63),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(80),
+                  bottom: Radius.circular(8),
+                ),
+                border: Border.all(color: const Color(0xFF5D4037), width: 4),
+              ),
+              child: Column(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: wordArtPicture(d.word, size: 96),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    key: const Key('gate-pattern'),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFF8E1),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      d.pattern,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Icon(
+                    opened ? Icons.lock_open : Icons.lock,
+                    key: Key(opened ? 'gate-unlocked' : 'gate-lock'),
+                    color: Colors.white,
+                    size: 32,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          if (_verdict == JudgeVerdict.wrong && !done)
+            Text(
+              '锁没打开，这把钥匙作废了。再看看门上的图和门牌句型：${d.explain}',
+              key: const Key('gate-retry'),
+            ),
+          if (done)
+            Text(
+              opened ? '咔嗒！门开了。${d.explain}' : '这扇门没打开。正确钥匙是：${d.answer}',
+              key: const Key('gate-message'),
+            ),
+          const SizedBox(height: 8),
+          for (final k in r.keys)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: OutlinedButton.icon(
+                key: Key('gate-key-$k'),
+                icon: const Icon(Icons.vpn_key),
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: r.spentKeys.contains(k)
+                      ? scheme.surfaceContainerHighest
+                      : null,
+                ),
+                onPressed: done || r.spentKeys.contains(k)
+                    ? null
+                    : () => _pick(k),
+                label: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Text(
+                    k,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+              ),
+            ),
+          if (done)
+            FilledButton(
+              key: const Key('gate-next'),
+              onPressed: _next,
+              child: Text(r.currentIndex + 1 >= r.total ? '看结果' : '下一扇门'),
+            ),
+        ],
+      ),
     );
   }
 
-  /// 统一结算页：乐乐、星级随通过守卫数、学到内容点开看句型讲解。
+  /// 统一结算页：乐乐、星级随一次开门的数量、学到内容点开看句型讲解。
   Widget _result(GateRound r) => EnglishSettlement(
     key: const Key('gate-result'),
     firstTryCorrect: r.firstTryCount,
-    total: r.questions.length,
+    total: r.total,
     learned: [
-      for (final q in r.questions)
+      for (final d in r.doors)
         SettlementLearnedItem(
-          title: q.stem,
-          explanation: q.explanation.isEmpty ? q.stem : q.explanation,
+          title: d.answer,
+          explanation: d.explain.isEmpty ? d.answer : d.explain,
         ),
     ],
     onReplay: () => setState(() {
-      _round = GateRound(r.questions);
+      _round = GateRound(r.doors, seed: DateTime.now().millisecondsSinceEpoch);
       _verdict = null;
-      _cardSeed++;
     }),
     onBack: () => Navigator.of(context).maybePop(),
   );

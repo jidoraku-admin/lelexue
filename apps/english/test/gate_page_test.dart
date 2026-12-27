@@ -6,25 +6,25 @@ import 'package:lelexue_english/ui/gate_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/settlement_panel.dart';
 
-String _bank() => jsonEncode({
-  'questions': [
-    for (var i = 1; i <= 3; i++)
-      {
-        'id': 'g$i',
-        'itemType': 'transform',
-        'level': 2,
-        'stem': {'text': '题$i'},
-        'answer': {
-          'kind': 'text',
-          'accepted': ['ok$i'],
-        },
-        'explanation': {'text': '解释$i'},
-      },
-  ],
+String _doors() => jsonEncode({
+  'units': {
+    'unit1': {
+      'doors': [
+        for (var i = 1; i <= 3; i++)
+          {
+            'id': 'd$i',
+            'word': 'cat',
+            'pattern': "It's a ___.",
+            'keys': ['right$i', 'wrongA$i', 'wrongB$i'],
+            'explain': '解释$i',
+          },
+      ],
+    },
+  },
 });
 
 void main() {
-  testWidgets('游戏大厅可进入机关门，真实题库出守卫', (tester) async {
+  testWidgets('游戏大厅可进入机关门，真实数据出门', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
         home: GameHubPage(assetPath: 'assets/data/pep/unit1.json'),
@@ -43,43 +43,56 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(GatePage), findsOneWidget);
     expect(find.byKey(const Key('gate-progress')), findsOneWidget);
+    expect(find.byKey(const Key('gate-door')), findsOneWidget);
+    expect(find.byKey(const Key('gate-pattern')), findsOneWidget);
   });
 
-  testWidgets('答对放行，答错两次被拦下，通过数达标门开', (tester) async {
+  testWidgets('选对钥匙开门，错两次被拦下，通过数达标机关门开', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: GatePage(
           assetPath: 'assets/data/pep/unit1.json',
-          bankSource: _bank(),
+          doorsSource: _doors(),
+          seed: 1,
         ),
       ),
     );
     await tester.pumpAndSettle();
-    Future<void> answer(String s) async {
-      await tester.enterText(find.byKey(const Key('tf-input')), s);
-      await tester.pump();
-      await tester.tap(find.byKey(const Key('tf-submit')));
+    Future<void> tapKey(String k) async {
+      await tester.ensureVisible(find.byKey(Key('gate-key-$k')));
+      await tester.tap(find.byKey(Key('gate-key-$k')));
       await tester.pumpAndSettle();
     }
 
-    await answer('ok1'); // 守卫 1 通过
+    Future<void> next() async {
+      await tester.ensureVisible(find.byKey(const Key('gate-next')));
+      await tester.tap(find.byKey(const Key('gate-next')));
+      await tester.pumpAndSettle();
+    }
+
+    await tapKey('right1'); // 门 1 开了
+    expect(find.byKey(const Key('gate-unlocked')), findsOneWidget);
+    await next();
     expect(find.text('守卫 2 / 3'), findsOneWidget);
-    await answer('bad'); // 守卫 2 第一次错，仍在守卫 2
-    expect(find.text('守卫 2 / 3'), findsOneWidget);
+    await tapKey('wrongA2'); // 门 2 第一次错，仍可再选
     expect(find.byKey(const Key('gate-retry')), findsOneWidget);
-    await answer('bad'); // 第二次错，被拦下
+    expect(find.byKey(const Key('gate-next')), findsNothing);
+    await tapKey('wrongB2'); // 第二次错，被拦下
+    expect(find.byKey(const Key('gate-message')), findsOneWidget);
+    await next();
     expect(find.text('守卫 3 / 3'), findsOneWidget);
-    await answer('ok3');
+    await tapKey('right3');
+    await next();
     expect(find.byKey(const Key('gate-result')), findsOneWidget);
     expect(find.byType(SettlementPanel), findsOneWidget); // 2/3 达标，统一结算页
   });
 
-  testWidgets('没有句型题库的单元显示暂无', (tester) async {
+  testWidgets('没有机关门数据的单元显示暂无', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
         home: GatePage(
           assetPath: 'assets/data/pep/unit1.json',
-          bankSource: '{}',
+          doorsSource: '{}',
         ),
       ),
     );

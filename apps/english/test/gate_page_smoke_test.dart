@@ -1,54 +1,66 @@
-import 'dart:convert';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/ui/gate_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/settlement_panel.dart';
 
-/// EN-T-325：机关门冒烟——390、1280 宽能打开、不空白，
-/// 用测试题库答完能玩到结算页并显示结果。
-String _bank() => jsonEncode({
-  'questions': [
-    for (var i = 1; i <= 3; i++)
-      {
-        'id': 'g$i',
-        'itemType': 'transform',
-        'level': 2,
-        'stem': {'text': '题$i'},
-        'answer': {
-          'kind': 'text',
-          'accepted': ['ok$i'],
-        },
-        'explanation': {'text': '解释$i'},
-      },
-  ],
-});
+import 'dart:convert';
+import 'dart:io';
 
+/// EN-T-325 / EN-T-616：机关门冒烟——390、1280 宽能打开、不空白；
+/// 六个单元的真实数据都能玩完整局（选对钥匙、点下一扇门）到结算页，不卡住。
 void main() {
+  final json = File('assets/data/pep/gate_doors.json').readAsStringSync();
+  final data = jsonDecode(json) as Map<String, dynamic>;
   for (final width in [390.0, 1280.0]) {
-    testWidgets('机关门：${width.toInt()} 宽能打开、玩到结算页', (tester) async {
-      tester.view.physicalSize = Size(width, 900);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      await tester.pumpWidget(
-        MaterialApp(
-          home: GatePage(
-            assetPath: 'assets/data/pep/unit1.json',
-            bankSource: _bank(),
+    for (var u = 1; u <= 6; u++) {
+      testWidgets('机关门：U$u ${width.toInt()} 宽能打开、玩到结算页', (tester) async {
+        tester.view.physicalSize = Size(width, 1000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: GatePage(
+              assetPath: 'assets/data/pep/unit$u.json',
+              doorsSource: json,
+              seed: u,
+            ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      expect(find.text('题1'), findsWidgets, reason: '整屏空白：没有题面');
-      for (var i = 1; i <= 3; i++) {
-        await tester.enterText(find.byKey(const Key('tf-input')), 'ok$i');
-        await tester.pump();
-        await tester.tap(find.byKey(const Key('tf-submit')));
+        );
         await tester.pumpAndSettle();
-      }
-      expect(tester.takeException(), isNull);
-      expect(find.byType(SettlementPanel), findsOneWidget);
-    });
+        final doors =
+            (((data['units'] as Map)['unit$u'] as Map)['doors'] as List);
+        for (final d in doors) {
+          expect(tester.takeException(), isNull);
+          expect(find.byKey(const Key('gate-pattern')), findsOneWidget);
+          final answer = (d as Map)['keys'][0] as String;
+          await tester.ensureVisible(find.byKey(Key('gate-key-$answer')));
+          await tester.tap(find.byKey(Key('gate-key-$answer')));
+          await tester.pumpAndSettle();
+          await tester.ensureVisible(find.byKey(const Key('gate-next')));
+          await tester.tap(find.byKey(const Key('gate-next')));
+          await tester.pumpAndSettle();
+        }
+        expect(tester.takeException(), isNull);
+        expect(find.byType(SettlementPanel), findsOneWidget);
+      });
+    }
   }
+
+  test('六个单元每单元 3 扇门，三把钥匙互不相同，门上的词有配图', () {
+    final units = data['units'] as Map;
+    for (var u = 1; u <= 6; u++) {
+      final doors = (units['unit$u'] as Map)['doors'] as List;
+      expect(doors.length, 3);
+      for (final d in doors) {
+        final keys = List<String>.from((d as Map)['keys'] as List);
+        expect(keys.toSet().length, keys.length);
+        expect(keys.length, 3);
+        expect(
+          File('assets/art/pep/words/${d['word']}.svg').existsSync(),
+          isTrue,
+          reason: '${d['word']} 没有配图',
+        );
+      }
+    }
+  });
 }
