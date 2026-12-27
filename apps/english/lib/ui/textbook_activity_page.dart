@@ -296,6 +296,17 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
             const SizedBox(height: 6),
             if (who == 'children')
               ChildrenFigure(count: groups)
+            else if (who == 'things')
+              // 课本「How many apples?」式数数：把东西一个个摆出来数（EN-T-686）。
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (var i = 0; i < groups; i++)
+                    wordArtPicture(part, size: 44),
+                ],
+              )
             else
               PartsFigure(who: who, part: part),
           ],

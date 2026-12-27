@@ -14,8 +14,8 @@ import '../lab_art/lab_art.dart';
 class ElectrolysisPlay extends StatefulWidget {
   const ElectrolysisPlay({super.key, required this.onSolved, this.waters = 4});
 
-  /// 完成时回调；参数为是否全程没送错管。
-  final void Function(bool noMistake) onSolved;
+  /// 完成时回调：是否全程没送错管、送对了几次、送错了几次。
+  final void Function(bool noMistake, int okSends, int mistakes) onSolved;
 
   /// 水分子个数（偶数，保证原子能拼成整数个分子）。
   final int waters;
@@ -26,12 +26,27 @@ class ElectrolysisPlay extends StatefulWidget {
 
 enum _Gas { h2, o2 }
 
-class _ElectrolysisPlayState extends State<ElectrolysisPlay> {
+class _ElectrolysisPlayState extends State<ElectrolysisPlay>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _rise = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 800),
+  );
+  _Gas? _riseTube;
+  int _riseCount = 0;
+
+  @override
+  void dispose() {
+    _rise.dispose();
+    super.dispose();
+  }
+
   late final List<bool> _split = List.filled(widget.waters, false);
   int _h = 0;
   int _o = 0;
   final List<_Gas> _bubbles = [];
-  int? _selected; // 选中的气泡下标
+  _Gas? _selected; // 选中的一类气泡（同种气泡一起送）
+  int _okSends = 0;
   int _neg = 0; // 负极管里的氢分子数
   int _pos = 0; // 正极管里的氧分子数
   int _mistakes = 0;
@@ -56,12 +71,31 @@ class _ElectrolysisPlayState extends State<ElectrolysisPlay> {
     });
   }
 
+  void _splitAll() {
+    if (_waterLeft == 0) return;
+    setState(() {
+      final n = _waterLeft;
+      for (var i = 0; i < _split.length; i++) {
+        _split[i] = true;
+      }
+      _h += 2 * n;
+      _o += n;
+      _say('$n 个水分子都拆开了：$n 个氧原子、${2 * n} 个氢原子。');
+    });
+  }
+
   void _makeH2() {
     setState(() {
       if (_h >= 2) {
-        _h -= 2;
-        _bubbles.add(_Gas.h2);
-        _say('2 个氢原子拼成 1 个氢分子，变成一个气泡。');
+        final n = _h ~/ 2;
+        _h -= 2 * n;
+        for (var k = 0; k < n; k++) {
+          _bubbles.add(_Gas.h2);
+        }
+        _say(
+          '${2 * n} 个氢原子两两拼成 $n 个氢分子，变成 $n 个气泡。'
+          '${_h == 1 ? '还剩 1 个氢原子，等再拆一个水分子。' : ''}',
+        );
       } else if (_h == 1) {
         _say('只剩 1 个氢原子，一个氢分子要 2 个氢原子，再去拆一个水分子。');
       } else {
@@ -73,9 +107,15 @@ class _ElectrolysisPlayState extends State<ElectrolysisPlay> {
   void _makeO2() {
     setState(() {
       if (_o >= 2) {
-        _o -= 2;
-        _bubbles.add(_Gas.o2);
-        _say('2 个氧原子拼成 1 个氧分子，变成一个气泡。');
+        final n = _o ~/ 2;
+        _o -= 2 * n;
+        for (var k = 0; k < n; k++) {
+          _bubbles.add(_Gas.o2);
+        }
+        _say(
+          '${2 * n} 个氧原子两两拼成 $n 个氧分子，变成 $n 个气泡。'
+          '${_o == 1 ? '还剩 1 个氧原子，等再拆一个水分子。' : ''}',
+        );
       } else if (_o == 1) {
         _say('只剩 1 个氧原子，一个氧分子要 2 个氧原子，再去拆一个水分子。');
       } else {
@@ -85,17 +125,17 @@ class _ElectrolysisPlayState extends State<ElectrolysisPlay> {
   }
 
   void _pick(int i) => setState(() {
-    _selected = _selected == i ? null : i;
-    if (_selected != null) _say('再点要送进的管子。');
+    final g = _bubbles[i];
+    _selected = _selected == g ? null : g;
+    if (_selected != null) _say('同种气泡一起选中了，再点要送进的管子。');
   });
 
   void _send(_Gas tube) {
-    final i = _selected;
-    if (i == null) {
+    final g = _selected;
+    if (g == null) {
       setState(() => _say('先点一个气泡，再点要送进的管子。'));
       return;
     }
-    final g = _bubbles[i];
     if (g != tube) {
       setState(() {
         _mistakes++;
@@ -108,19 +148,24 @@ class _ElectrolysisPlayState extends State<ElectrolysisPlay> {
       });
       return;
     }
+    final n = _bubbles.where((b) => b == g).length;
     setState(() {
-      _bubbles.removeAt(i);
+      _bubbles.removeWhere((b) => b == g);
       _selected = null;
+      _okSends++;
       if (g == _Gas.h2) {
-        _neg++;
+        _neg += n;
       } else {
-        _pos++;
+        _pos += n;
       }
-      _say('气泡升进管里，管里的水面降了一格。');
+      _riseTube = g;
+      _riseCount = n;
+      _say('$n 个气泡升进管里，管里的水面降了 $n 格。');
     });
+    _rise.forward(from: 0);
     if (!_fired && _waterLeft == 0 && _h == 0 && _o == 0 && _bubbles.isEmpty) {
       _fired = true;
-      widget.onSolved(_mistakes == 0);
+      widget.onSolved(_mistakes == 0, _okSends, _mistakes);
     }
   }
 
@@ -141,6 +186,33 @@ class _ElectrolysisPlayState extends State<ElectrolysisPlay> {
     child: Text(t, style: const TextStyle(fontSize: 12, color: Colors.white)),
   );
 
+  Widget _risingBubble(int k, _Gas gas) {
+    // 每个气泡错开一点出发，从管底升到水面附近，到顶就消失。
+    final v = ((_rise.value * 1.5) - k * 0.15).clamp(0.0, 1.0);
+    if (v <= 0 || v >= 1) return const SizedBox.shrink();
+    return Positioned(
+      left: 26.0 + (k.isEven ? 4 : -4) * math.sin(v * 9),
+      bottom: 14 + v * 100,
+      child: Opacity(
+        opacity: 1 - v * v,
+        child: Container(
+          width: 18,
+          height: 18,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Colors.white.withValues(alpha: 0.8),
+            border: Border.all(color: labInk, width: 1.5),
+          ),
+          child: Text(
+            gas == _Gas.h2 ? 'H₂' : 'O₂',
+            style: const TextStyle(fontSize: 8, color: labInk),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _tube(String key, String label, int n, _Gas gas) {
     return Expanded(
       child: InkWell(
@@ -156,9 +228,28 @@ class _ElectrolysisPlayState extends State<ElectrolysisPlay> {
               ),
             ),
             const SizedBox(height: 4),
-            CustomPaint(
-              size: const Size(70, 150),
-              painter: _TubePainter(n, widget.waters * 3 ~/ 2),
+            SizedBox(
+              width: 70,
+              height: 150,
+              child: Stack(
+                children: [
+                  CustomPaint(
+                    size: const Size(70, 150),
+                    painter: _TubePainter(n, widget.waters * 3 ~/ 2),
+                  ),
+                  if (_riseTube == gas)
+                    AnimatedBuilder(
+                      animation: _rise,
+                      builder: (_, _) => Stack(
+                        key: Key('$key-rising'),
+                        children: [
+                          for (var k = 0; k < math.min(_riseCount, 4); k++)
+                            _risingBubble(k, gas),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
             ),
             Text(
               '气体 $n 格',
@@ -178,13 +269,14 @@ class _ElectrolysisPlayState extends State<ElectrolysisPlay> {
       children: [
         const Text(
           '水通电会分解。先点水分子把它拆开，再把原子拼成气体分子（气泡），'
-          '最后点气泡、再点管子，把气体送进去。',
+          '最后点气泡（同种气泡会一起选中）、再点管子，把气体送进去。',
           style: TextStyle(fontSize: 16, color: LxColors.text),
         ),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
           runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             for (var i = 0; i < _split.length; i++)
               InkWell(
@@ -204,6 +296,11 @@ class _ElectrolysisPlayState extends State<ElectrolysisPlay> {
                   ),
                 ),
               ),
+            TextButton(
+              key: const Key('electro-split-all'),
+              onPressed: _waterLeft == 0 ? null : _splitAll,
+              child: const Text('一次全拆开'),
+            ),
           ],
         ),
         const SizedBox(height: 8),
@@ -257,7 +354,7 @@ class _ElectrolysisPlayState extends State<ElectrolysisPlay> {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: _selected == i
+                    color: _selected == _bubbles[i]
                         ? LxColors.brandAccent
                         : labGlass.withValues(alpha: 0.5),
                     border: Border.all(color: labInk, width: 2),
