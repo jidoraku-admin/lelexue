@@ -183,5 +183,6 @@
         "pink"
       ]
     }
-  ]
+  ],
+  "sentenceZh": {"What colour is it?": "它是什么颜色的？", "It's blue.": "它是蓝色的。", "It's orange.": "它是橙红色的。", "What colours do you like?": "你喜欢什么颜色？", "I like red and pink.": "我喜欢红色和粉色。", "Red and blue make purple.": "红色和蓝色混合成紫色。", "Sit down.": "坐下。", "Turn around.": "转个身。", "Touch the ground.": "摸摸地面。", "Jump up and down.": "上下跳一跳。"}
 }
