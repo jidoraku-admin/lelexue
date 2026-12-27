@@ -1176,6 +1176,18 @@
       ]
     },
     {
+      "id": "tm-u04-k007-b",
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "level": 2,
+      "title": "三合一消除：化学式里的数字与读法",
+      "explain": "元素符号右下角的数字表示一个分子中的原子个数，符号前面的数字表示分子个数；两种元素组成的化合物从右向左读。",
+      "groups": [
+        {"id": "fm2-sub", "name": "右下角数字：一个分子中的原子个数", "symbol": "CO₂ 中的 2", "picture": "🔢", "reason": "元素符号右下角的数字表示一个分子中该原子的个数，CO₂ 中的 2 表示每个分子含 2 个氧原子。"},
+        {"id": "fm2-coef", "name": "前面的数字：分子的个数", "symbol": "2H₂O 中的 2", "picture": "✌️", "reason": "化学式前面的数字表示分子的个数，2H₂O 表示 2 个水分子。"},
+        {"id": "fm2-read", "name": "读作四氧化三铁", "symbol": "Fe₃O₄ 的读法", "picture": "🧲", "reason": "从右向左读作“某化某”，并读出原子个数，Fe₃O₄ 读作四氧化三铁。"}
+      ]
+    },
+    {
       "id": "tm-u03-k008",
       "knowledgePointId": "chemistry.g9.v1.u03.k008",
       "level": 1,
