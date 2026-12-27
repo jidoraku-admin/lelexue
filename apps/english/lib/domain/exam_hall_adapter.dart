@@ -25,6 +25,7 @@ ExamHallRound? examHallFromData({
   var n = 0;
   // 拼句后半场不重复前半场出过的句子（摆放题库只有 4～5 题，两式摆放允许重出，第二次是双指令）（EN-T-636）。
   final usedSentences = <String>{};
+  final usedPrompts = <String>{};
   for (final t in (u['tasks'] as List? ?? const [])) {
     if (t is! Map) continue;
     final count = (t['count'] as num?)?.toInt() ?? 2;
@@ -32,7 +33,12 @@ ExamHallRound? examHallFromData({
     final s = seed + n++;
     switch (t['kind']) {
       case 'word_drag':
-        final items = wordDragItemsFromUnit(unit, seed: s, count: count);
+        final items = wordDragItemsFromUnit(
+          unit,
+          seed: s,
+          count: count,
+          minLength: (t['minLen'] as num?)?.toInt() ?? 0,
+        );
         if (items.isNotEmpty) {
           stages.add(WordDragStage(WordDragRound(items: items, seed: s)));
         }
@@ -58,8 +64,13 @@ ExamHallRound? examHallFromData({
           count: count,
           // 第三式用双指令（听两句摆两个），比课内单指令更有「考」的升级感。
           doubled: t['doubled'] == true,
+          exclude: usedPrompts,
         );
         if (items.isNotEmpty) {
+          for (final i in items) {
+            usedPrompts.add(i.prompt);
+            if (i.also != null) usedPrompts.add(i.also!.prompt);
+          }
           stages.add(ListenPlaceStage(ListenPlaceRound(items: items, seed: s)));
         }
     }
