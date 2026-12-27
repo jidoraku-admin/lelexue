@@ -21,6 +21,12 @@ const _confusable = {
   'o': 'a',
 };
 
+/// 换掉字母后恰好是另一个真单词的错形（EN-T-646）：孩子会以为没错，必须避开。
+const spellSpotRealWords = {
+  'month', 'smell', 'pat', 'then', 'tail', 'tell', 'same', 'beer', 'see', //
+  'drew', 'dab', 'fax', 'rad', 'sum', 'tan', 'cam', 'goad', 'fest',
+};
+
 /// 找拼写错（EN-T-394 ④，EN-T-628 改进）：从单元 unitN.json 的 `words` 生成题目。
 /// 只取全小写字母、长度 ≥ 3 的单词（不含空格、连字符）；每词换掉一个字母：
 /// 位置随 [seed] 在非首字母里随机（有易混字母的位置优先，如 b/d、p/q、a/e），
@@ -48,21 +54,39 @@ List<SpellSpotItem>? spellSpotItemsFromJson(
         if (_confusable.containsKey(en[i])) i,
     ];
     final pickFrom = conf.isNotEmpty ? conf : all;
-    final idx = pickFrom[rnd.nextInt(pickFrom.length)];
-    final c = en[idx];
-    String next;
-    if (_confusable.containsKey(c)) {
-      next = _confusable[c]!;
-    } else {
-      final pool = vowels.contains(c) ? vowels : consonants;
-      next = pool[(pool.indexOf(c) + 1 + rnd.nextInt(3)) % pool.length];
-      if (next == c) next = pool[(pool.indexOf(c) + 1) % pool.length];
+    String shown = '';
+    for (var attempt = 0; attempt < 30; attempt++) {
+      final idx = pickFrom[rnd.nextInt(pickFrom.length)];
+      final c = en[idx];
+      String next;
+      if (_confusable.containsKey(c)) {
+        next = _confusable[c]!;
+      } else {
+        final pool = vowels.contains(c) ? vowels : consonants;
+        next = pool[(pool.indexOf(c) + 1 + rnd.nextInt(3)) % pool.length];
+        if (next == c) next = pool[(pool.indexOf(c) + 1) % pool.length];
+      }
+      shown = en.substring(0, idx) + next + en.substring(idx + 1);
+      if (!spellSpotRealWords.contains(shown)) break;
+    }
+    if (spellSpotRealWords.contains(shown)) {
+      // 兜底（如 pet 只能换成 pat、them 只能换成 then）：从末位往前，换成不成词的字母。
+      search:
+      for (final idx in all.reversed) {
+        for (final n in const ['q', 'z', 'x']) {
+          final cand = en.substring(0, idx) + n + en.substring(idx + 1);
+          if (!spellSpotRealWords.contains(cand)) {
+            shown = cand;
+            break search;
+          }
+        }
+      }
     }
     out.add(
       SpellSpotItem(
         id: en,
         word: en,
-        shown: en.substring(0, idx) + next + en.substring(idx + 1),
+        shown: shown,
         zh: (w['zh'] as String?) ?? '',
       ),
     );

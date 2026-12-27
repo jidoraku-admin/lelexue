@@ -27,6 +27,20 @@ class SpellSpotItem {
   /// 错字母的位置。
   final int wrongIndex;
 
+  /// 改正时三选一的字母（EN-T-646）：正确字母、错写的字母、再加一个同类字母；顺序按词固定。
+  List<String> get options {
+    final right = word[wrongIndex], bad = shown[wrongIndex];
+    const vowels = 'aeiou', consonants = 'bcdfghjklmnpqrstvwxyz';
+    final pool = vowels.contains(right) ? vowels : consonants;
+    var k = word.codeUnits.fold<int>(0, (a, b) => a + b) % pool.length;
+    while (pool[k] == right || pool[k] == bad) {
+      k = (k + 1) % pool.length;
+    }
+    final list = [right, bad, pool[k]];
+    final shift = word.length % 3;
+    return [...list.skip(shift), ...list.take(shift)];
+  }
+
   static int _diff(String a, String b) {
     if (a.length != b.length) throw ArgumentError('长度需相同');
     final idx = <int>[];
