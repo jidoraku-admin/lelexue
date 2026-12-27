@@ -51,6 +51,8 @@ ExamHallRound? examHallFromData({
           unitKey,
           seed: s,
           count: count,
+          // 第三式用双指令（听两句摆两个），比课内单指令更有「考」的升级感。
+          doubled: t['doubled'] == true,
         );
         if (items.isNotEmpty) {
           stages.add(ListenPlaceStage(ListenPlaceRound(items: items, seed: s)));
