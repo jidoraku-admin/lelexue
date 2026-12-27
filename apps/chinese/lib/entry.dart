@@ -777,6 +777,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
   List<Widget> _storyFilmEntry() {
     final film = _toc?.unit(_unit)?.storyFilm;
     if (film == null || _lesson != null) return const [];
+    final firstNo = _toc?.firstLessonOf(_unit)?.no;
     return [
       Padding(
         padding: const EdgeInsets.only(bottom: 12),
@@ -789,6 +790,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
               backendFactory:
                   widget.storyFilmBackendFactory ??
                   VideoPlayerStoryFilmBackend.new,
+              goLessonLabel: firstNo == null ? '去学第一课' : '去学第 $firstNo 课',
               onGoLesson: () {
                 final first = _toc?.firstLessonOf(_unit);
                 if (mounted && first != null) {
