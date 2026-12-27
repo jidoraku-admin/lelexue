@@ -178,13 +178,40 @@ void main() {
     expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
   });
 
-  testWidgets('加载失败：直接进入学习', (tester) async {
+  Future<void> expectFallback(WidgetTester tester) async {
+    expect(
+      find.byKey(const ValueKey('unit-story-film-fallback')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('lesson-title')), findsNothing);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('去学第一课'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+  }
+
+  testWidgets('加载失败（open 抛错）：留在原页显示退回卡片，点按钮才进课', (tester) async {
     await tester.binding.setSurfaceSize(const Size(900, 1800));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(_app(_toc(), _Fake(failOpen: true)));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('unit-story-film')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+    await expectFallback(tester);
+  });
+
+  testWidgets('地址未配置：留在原页显示退回卡片，点按钮才进课', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(900, 1800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final j = _json('$testVolumeDir/toc.json');
+    (j['units'] as List).cast<Map<String, dynamic>>().first['storyFilm'] = {
+      ..._film,
+      'url': 'cn-u1.mp4', // 相对地址且未配置前缀
+    };
+    await tester.pumpWidget(_app(TextbookToc.fromJson(j), _Fake()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('unit-story-film')));
+    await tester.pumpAndSettle();
+    await expectFallback(tester);
   });
 }
