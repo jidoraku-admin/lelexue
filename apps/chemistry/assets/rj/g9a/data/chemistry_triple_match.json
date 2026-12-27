@@ -1224,6 +1224,18 @@
       ]
     },
     {
+      "id": "tm-u04-k005-b",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 2,
+      "title": "三合一消除：电解水的两个电极与体积比",
+      "explain": "电解水时，正极产生氧气、负极产生氢气，两者体积比约为 1:2，验证方法各不相同。",
+      "groups": [
+        {"id": "el2-pos", "name": "正极：氧气", "symbol": "O₂", "picture": "🔴", "reason": "正极产生的气体较少，能使带火星的木条复燃，是氧气。"},
+        {"id": "el2-neg", "name": "负极：氢气", "symbol": "H₂", "picture": "🔵", "reason": "负极产生的气体较多，点燃时发出淡蓝色火焰，是氢气。"},
+        {"id": "el2-ratio", "name": "体积比约 1:2", "symbol": "V(O₂):V(H₂)", "picture": "📏", "reason": "氧气与氢气的体积比约为 1:2，负极气体体积是正极的两倍。"}
+      ]
+    },
+    {
       "id": "tm-u02-k016",
       "knowledgePointId": "chemistry.g9.v1.u02.k016",
       "level": 1,
