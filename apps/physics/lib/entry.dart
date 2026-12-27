@@ -53,6 +53,7 @@ import 'p4_frame_drag_page.dart';
 import 'core/catalog.dart';
 import 'entry_texts.dart';
 import 'core/chapter_progress.dart';
+import 'core/settle_scope.dart';
 import 'core/lessons.dart';
 import 'core/physics_assets.dart';
 import 'core/slice_progress.dart';
@@ -422,7 +423,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     final chapter = PhysicsCatalog.current.chapterOfLevel(entry.id) ?? 1;
     await Navigator.of(context).push(
       physicsRoute(
-        ChoiceLevelPage(
+        PhysicsSettleScope(
+          onSettled: (r) => _grant([
+            MasteryGrant(
+              'physics.${PhysicsCatalog.current.unit(chapter).code}.${level.id}',
+              _settleLevel(r),
+            ),
+          ]),
+          child: ChoiceLevelPage(
           lampTexts: lampTexts,
           level: lesson == null
               ? level
@@ -458,6 +466,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                 },
           story: story,
         ),
+        ),
       ),
     );
   }
@@ -470,6 +479,23 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       _grant(grantsForSlice(level.name));
     }
   }
+
+  // 玩法打完进结算页（PH-IN-153）：记课内步骤（触发 progress/sync），并发掌握事件（mastery/events）。
+  // 首次正确率不低于八成记应用级（2★），否则记识别级（1★）。
+  void _gameSettled(
+    int ch,
+    int lesson,
+    String page,
+    String unitCode,
+    List<bool> results,
+  ) {
+    if (!mounted) return;
+    if (lesson > 0) _update(_progress.withLessonStep(ch, lesson, page));
+    _grant([MasteryGrant('physics.$unitCode.$page', _settleLevel(results))]);
+  }
+
+  static int _settleLevel(List<bool> r) =>
+      r.isNotEmpty && r.where((x) => x).length * 5 >= r.length * 4 ? 2 : 1;
 
   void _push(Widget page) => Navigator.of(context).push(physicsRoute(page));
 
@@ -639,7 +665,13 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           steps.add((
             key: s.key == null ? null : Key(s.key!),
             label: s.label ?? '',
-            onTap: () => _push(builder()),
+            onTap: () => _push(
+              PhysicsSettleScope(
+                onSettled: (r) =>
+                    _gameSettled(ch, s.lesson, s.page!, unit.code, r),
+                child: builder(),
+              ),
+            ),
             lesson: s.lesson,
           ));
       }
