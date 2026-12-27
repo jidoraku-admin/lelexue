@@ -48,21 +48,21 @@
   {
    "unit": "u5",
    "storyFilm": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "fileName": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u5.story",
+    "version": 1,
+    "fileName": "en/en-u5-story-01-1b4e3b30-v1.mp4",
+    "subtitleFile": "en/en-u5-story-01-1b4e3b30-v1.vtt"
    }
   },
   {
    "unit": "u6",
    "storyFilm": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "fileName": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "english.pep.g3a.u6.story",
+    "version": 1,
+    "fileName": "en/en-u6-story-01-1e646323-v1.mp4",
+    "subtitleFile": "en/en-u6-story-01-1e646323-v1.vtt"
    }
   }
  ],
