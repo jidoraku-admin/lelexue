@@ -59,10 +59,22 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('minor-notice-dismiss')));
     await tester.pump();
     expect(find.byKey(const ValueKey('minor-notice')), findsNothing);
+    // 说明行在单元页最底部；单元页顶部有「看故事」卡片时可能还没建出来（列表懒加载）：先滚到。
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('minor-notice-line')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.byKey(const ValueKey('minor-notice-line')), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     await pumpEntry(tester, minor, storage: st);
     expect(find.byKey(const ValueKey('minor-notice')), findsNothing);
+    // 说明行在单元页最底部；单元页顶部有「看故事」卡片时可能还没建出来（列表懒加载）：先滚到。
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('minor-notice-line')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.byKey(const ValueKey('minor-notice-line')), findsOneWidget);
   });
 }
