@@ -52,11 +52,11 @@
    "unit": 5,
    "title": "透镜及其应用",
    "storyFilm": {
-    "status": "待片",
-    "workId": null,
-    "version": null,
-    "file": null,
-    "subtitleFile": null
+    "status": "已定稿",
+    "workId": "physics.pep.g8a.ch05.story",
+    "version": 1,
+    "file": "ph/ph-ch5-story-01-a983a7e9-v1.mp4",
+    "subtitleFile": "ph/ph-ch5-story-01-a983a7e9-v1.vtt"
    }
   },
   {

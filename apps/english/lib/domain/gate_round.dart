@@ -72,7 +72,13 @@ class GateRound {
     int guards = 3,
     this.maxAttempts = 2,
     int seed = 0,
-  }) : doors = List.unmodifiable(bank.take(guards)) {
+    bool shuffleBank = false,
+  }) : doors = List.unmodifiable(
+         (shuffleBank && bank.length > guards
+                 ? ([...bank]..shuffle(Random(seed)))
+                 : bank)
+             .take(guards),
+       ) {
     _states = List.filled(doors.length, GateGuardState.waiting);
     final rnd = Random(seed);
     _order = [
