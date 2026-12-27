@@ -9,7 +9,7 @@ const _l2 = LessonLearn(lesson: 2, title: '二', screens: [], keyPoints: ['乙']
 Widget _book(Set<int> learned) => MaterialApp(
   home: KnowledgeCardBookPage(
     lessons: const [_l1, _l2],
-    learned: learned.contains,
+    claimed: learned.contains,
   ),
 );
 

@@ -186,6 +186,32 @@ void main() {
     expect(find.text('已完成 1 / ${config.questions.length}'), findsOneWidget);
   });
 
+  testWidgets('CH-201 实测：每道填空题答错后都出讲解，含正确答案与整句', (tester) async {
+    final config = buildSentenceFillConfig(loadData(), (_) {});
+    await tester.pumpWidget(
+      MaterialApp(home: SentenceFillPage(config: config)),
+    );
+    final q = config.questions.first;
+    final wrong = q.options.firstWhere((o) => o.id != q.answer.id);
+    await tester.tap(find.byKey(ValueKey('sf-option-${wrong.id}')));
+    await tester.pump();
+    final texts = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((t) => t.data ?? t.textSpan?.toPlainText() ?? '')
+        .where((t) => t.contains('正确的是') || t.contains('整句读成'))
+        .toList();
+    // ignore: avoid_print
+    print('填空答错讲解实测：$texts');
+    expect(texts, isNotEmpty);
+    expect(texts.any((t) => t.contains('「${q.answer.prompt}」')), isTrue);
+    expect(texts.any((t) => t.contains('。。')), isFalse);
+    expect(find.byKey(const ValueKey('feedback-continue')), findsOneWidget);
+    // 点「我知道了」后可继续，不卡住。
+    await tester.tap(find.byKey(const ValueKey('feedback-continue')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('feedback-continue')), findsNothing);
+  });
+
   testWidgets('连错 2 题后下一题给提示（CH-66-b 降档），答对后恢复', (tester) async {
     final config = buildSentenceFillConfig(loadData(), (_) {});
     await tester.pumpWidget(
