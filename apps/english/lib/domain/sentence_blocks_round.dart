@@ -14,6 +14,9 @@ class SentenceBlocksItem {
     required this.chunks,
     this.zh = '',
     this.audioId = '',
+    this.swap = const [],
+    this.tails = const {},
+    this.capFirst = false,
   });
 
   final String id;
@@ -21,6 +24,16 @@ class SentenceBlocksItem {
   final List<String> chunks;
   final String zh;
   final String audioId;
+
+  /// 可以互换位置的词块下标（并列词，如 red and pink、air, water and sun；EN-T-650）。
+  /// 这些块的词面不带标点，放在组里任一位置都算对；标点按位置在拼好的整句里补回。
+  final List<int> swap;
+
+  /// 互换块各自位置上原本带的标点（逗号、句号）。
+  final Map<int, String> tails;
+
+  /// 互换块里含句首词：句首词面小写，拼好的整句里首字母再大写。
+  final bool capFirst;
 }
 
 /// 句子积木一局（R2）：纯 Dart，无 Flutter 依赖。
@@ -62,13 +75,42 @@ class SentenceBlocksRound {
     var n = 0;
     for (var i = 0; i < exp.length; i++) {
       final p = pl['s$i'];
-      if (p != null && _label(p) == exp[i] && engine.isLocked('s$i')) n++;
+      if (p != null && _fits(current, i, _label(p)) && engine.isLocked('s$i')) {
+        n++;
+      }
     }
     return n;
   }
 
   String _label(String partId) =>
       current.chunks[int.parse(partId.substring(1))];
+
+  /// 第 [i] 个槽放 [label] 是否对：并列词组里任一位置的词都算对。
+  bool _fits(SentenceBlocksItem item, int i, String label) {
+    if (item.swap.contains(i)) {
+      return item.swap.any((j) => item.chunks[j] == label);
+    }
+    return label == item.chunks[i];
+  }
+
+  /// 本题已拼好的整句（并列词按学生摆的顺序，标点按位置补回）。
+  String get builtSentence {
+    final item = current;
+    final pl = engine.placements;
+    final out = <String>[];
+    for (var i = 0; i < item.chunks.length; i++) {
+      final p = pl['s$i'];
+      var w = p == null ? item.chunks[i] : _label(p);
+      if (item.swap.contains(i)) {
+        if (i == 0 && item.capFirst) {
+          w = w[0].toUpperCase() + w.substring(1);
+        }
+        w += item.tails[i] ?? '';
+      }
+      out.add(w);
+    }
+    return out.join(' ');
+  }
 
   void _startItem() {
     final item = items[index];
@@ -97,7 +139,7 @@ class SentenceBlocksRound {
           final per = <String, bool>{};
           for (var i = 0; i < n; i++) {
             final p = pl['s$i'];
-            per['s$i'] = p != null && _label(p) == item.chunks[i];
+            per['s$i'] = p != null && _fits(item, i, _label(p));
           }
           return kit.JudgeResult(
             correct: per.values.every((v) => v),
@@ -116,7 +158,7 @@ class SentenceBlocksRound {
   void _giveFirst() {
     if (current.chunks.length < 2) return;
     final pl = engine.placements;
-    if (pl['s0'] != null && _label(pl['s0']!) == current.chunks.first) return;
+    if (pl['s0'] != null && _fits(current, 0, _label(pl['s0']!))) return;
     final want = current.chunks.first;
     final usedSet = pl.entries
         .where((e) => e.key != 's0')

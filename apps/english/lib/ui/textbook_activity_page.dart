@@ -216,7 +216,10 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
     _ =>
       q.kind == 'seq'
           ? '补齐数列：缺的是哪个数？'
-          : '1、3、5、7、9 是 odd（单数）；2、4、6、8、10 是 even（双数）',
+          // 规则不再一直印在题面上（会变成照抄），选错一次后才提示（EN-T-662）。
+          : _wrongId == null
+          ? '这个数是 odd（单数）还是 even（双数）？'
+          : '提示：1、3、5、7、9 是 odd（单数）；2、4、6、8、10 是 even（双数）',
   };
 
   /// 听做小活动接共通字幕（EN-T-467）：每题听满两遍后才可看字。
