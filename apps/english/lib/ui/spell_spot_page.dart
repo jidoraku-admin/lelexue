@@ -55,7 +55,10 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
   @override
   void initState() {
     super.initState();
-    _seed = widget.seed;
+    // 没指定种子时每次进来随机，不再每次都是同样的 8 个词（EN-T-678）。
+    _seed = widget.seed != 0
+        ? widget.seed
+        : DateTime.now().millisecondsSinceEpoch % 100000 + 1;
   }
 
   @override
