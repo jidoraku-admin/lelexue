@@ -231,5 +231,6 @@
     "elephant"
    ]
   }
- ]
+ ],
+  "sentenceZh": {"What's this?": "这是什么？", "Do you have a pet?": "你有宠物吗？", "Yes, I do.": "是的，我有。", "No, I don't.": "不，我没有。", "Come in.": "请进。", "Good morning.": "早上好。", "I like your dog.": "我喜欢你的狗。"}
 }

@@ -192,5 +192,6 @@
     "air"
    ]
   }
- ]
+ ],
+  "sentenceZh": {"Do you like apples?": "你喜欢苹果吗？", "Yes, I do.": "是的，我喜欢。", "No, I don't.": "不，我不喜欢。", "I like bananas.": "我喜欢香蕉。", "How can we help?": "我们怎么帮忙？", "We can water the flowers.": "我们可以给花浇水。", "Plants need air, water and sun.": "植物需要空气、水和阳光。", "The school gardens need help.": "学校的花园需要帮助。"}
 }
