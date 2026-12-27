@@ -49,15 +49,36 @@ void main() {
               .widget<Text>(find.byKey(const Key('cover-shown')))
               .data!;
           final answer = coverZh ? words[shown]! : zhToEn[shown]!;
-          for (var i = 0; i < 3; i++) {
+          if (!coverZh) {
+            // 遮英文是拼写版：按字母逐个点字母牌。
+            final used = <int>{};
+            for (final ch in answer.split('')) {
+              for (var k = 0; k < 12; k++) {
+                final t = find.byKey(Key('cover-tile-$k'));
+                if (t.evaluate().isEmpty) break;
+                if (used.contains(k)) continue;
+                if (find
+                    .descendant(of: t, matching: find.text(ch))
+                    .evaluate()
+                    .isNotEmpty) {
+                  used.add(k);
+                  await tester.ensureVisible(t);
+                  await tester.tap(t);
+                  await tester.pump();
+                  break;
+                }
+              }
+            }
+          }
+          for (var i = 0; i < (coverZh ? 3 : 0); i++) {
+            // 选项可能是图（没有文字），就逐个点，选对或错满两次都会出「下一个」。
             final b = find.byKey(Key('cover-opt-$i'));
-            final label = find.descendant(of: b, matching: find.text(answer));
-            if (label.evaluate().isNotEmpty) {
-              await tester.ensureVisible(b);
-              await tester.tap(b);
-              await tester.pump();
+            if (find.byKey(const Key('cover-next')).evaluate().isNotEmpty) {
               break;
             }
+            await tester.ensureVisible(b);
+            await tester.tap(b);
+            await tester.pump();
           }
           final next = find.byKey(const Key('cover-next'));
           expect(next, findsOneWidget, reason: '$width $side 选对没有下一步');

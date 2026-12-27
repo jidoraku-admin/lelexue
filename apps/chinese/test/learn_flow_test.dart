@@ -131,7 +131,7 @@ void main() {
     expect(find.byType(MatchPage), findsOneWidget);
   });
 
-  testWidgets('跳到要点可直接完成；要点入知识卡册', (t) async {
+  testWidgets('跳到要点可直接完成但不领卡', (t) async {
     await t.binding.setSurfaceSize(const Size(900, 1800));
     addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(_app());
@@ -148,7 +148,8 @@ void main() {
     await t.tap(find.byKey(const ValueKey('card-book')));
     await t.pumpAndSettle();
     expect(find.byType(KnowledgeCardBookPage), findsOneWidget);
-    expect(find.byKey(const ValueKey('card-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('card-1')), findsNothing);
+    expect(find.byKey(const ValueKey('card-locked-1')), findsOneWidget);
   });
 
   testWidgets('LELEXUE_UNLOCK_ALL：练习不被拦，课页仍有「学」', (t) async {

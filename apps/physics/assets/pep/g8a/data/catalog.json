@@ -430,7 +430,76 @@
         "page": "ch03_boss",
         "title": "第三章 章 Boss：物态变化综合挑战"
       },
-      "thumb": "art/ch03.svg"
+      "thumb": "art/ch03.svg",
+      "storyFilm": {
+        "id": "physics.pep.g8a.ch03.story",
+        "title": "霜花从哪里来",
+        "url": "ph/ph-ch3-story-01-10a0c5b8-v1.mp4",
+        "durationSec": 99,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 8330,
+            "text": "学六种物态变化"
+          },
+          {
+            "startMs": 8330,
+            "endMs": 18000,
+            "text": "窗上长满了霜花"
+          },
+          {
+            "startMs": 18000,
+            "endMs": 27170,
+            "text": "熔化吸热，凝固放热"
+          },
+          {
+            "startMs": 27170,
+            "endMs": 35130,
+            "text": "晶体熔化，温度不变"
+          },
+          {
+            "startMs": 35130,
+            "endMs": 43880,
+            "text": "汽化吸热"
+          },
+          {
+            "startMs": 43880,
+            "endMs": 49300,
+            "text": "沸腾时温度不变"
+          },
+          {
+            "startMs": 49300,
+            "endMs": 57300,
+            "text": "液化放热"
+          },
+          {
+            "startMs": 57300,
+            "endMs": 64970,
+            "text": "凝华放热"
+          },
+          {
+            "startMs": 64970,
+            "endMs": 70930,
+            "text": "霜花是凝华形成的"
+          },
+          {
+            "startMs": 70930,
+            "endMs": 80350,
+            "text": "升华吸热"
+          },
+          {
+            "startMs": 80350,
+            "endMs": 90850,
+            "text": "三种吸热，三种放热"
+          },
+          {
+            "startMs": 90850,
+            "endMs": 96850,
+            "text": "霜是水蒸气凝华成的"
+          }
+        ],
+        "version": 1
+      }
     },
     {
       "code": "ch04",
