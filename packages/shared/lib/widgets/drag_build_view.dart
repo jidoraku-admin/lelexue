@@ -133,20 +133,17 @@ class _DragBuildViewState extends State<DragBuildView> {
       return Column(
         children: [
           for (final r in keys)
-            // 窄屏时整行等比缩小，空位不被截（S-76-i）。
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (final s
-                      in (rows[r]!..sort((a, b) => a.col!.compareTo(b.col!))))
-                    Padding(
-                      padding: const EdgeInsets.all(3),
-                      child: _slot(s, 64, 56),
-                    ),
-                ],
-              ),
+            // 窄屏时放不下就换行，槽位保持 64×56，触控区不再缩小（S-76-l）。
+            Wrap(
+              alignment: WrapAlignment.center,
+              children: [
+                for (final s
+                    in (rows[r]!..sort((a, b) => a.col!.compareTo(b.col!))))
+                  Padding(
+                    padding: const EdgeInsets.all(3),
+                    child: _slot(s, 64, 56),
+                  ),
+              ],
             ),
         ],
       );
