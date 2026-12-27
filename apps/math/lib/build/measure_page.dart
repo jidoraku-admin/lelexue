@@ -257,8 +257,8 @@ class _MassPracticePageState extends State<MassPracticePage> {
   }
 
   Widget _balance(MassItem item, BalanceTilt tilt, int diffG) {
-    // 倾斜随差距变化：差得越多歪得越明显，差一点也看得出（最小 0.1，最大 0.35 弧度）。
-    final mag = (0.1 + 0.5 * diffG.abs() / item.objectG).clamp(0.1, 0.35);
+    // 倾斜随差距变化：差得越多歪得越明显，差一点也看得出（最小 0.15，最大 0.35 弧度）。
+    final mag = (0.15 + 0.5 * diffG.abs() / item.objectG).clamp(0.15, 0.35);
     final angle = switch (tilt) {
       BalanceTilt.level => 0.0,
       BalanceTilt.objectHeavier => -mag,
@@ -395,13 +395,13 @@ class _MassPracticePageState extends State<MassPracticePage> {
                       Positioned(
                         left: 4,
                         width: w * 0.5 - 14,
-                        top: leftTop,
+                        top: leftTop + _hang,
                         child: Center(child: left),
                       ),
                       Positioned(
                         left: w * 0.5 + 10,
                         width: w * 0.5 - 14,
-                        top: rightTop,
+                        top: rightTop + _hang,
                         child: Center(child: right),
                       ),
                     ],
@@ -437,7 +437,9 @@ class _MassPracticePageState extends State<MassPracticePage> {
 
   static const double _maxDrop = 36;
   static const double _panH = 150;
-  static const double _beamAreaH = _maxDrop * 2 + _panH + 48;
+  static const double _beamAreaH = _maxDrop * 2 + _panH + 48 + _hang;
+  // 横梁端点与盘子之间留出吊线，盘子不再盖住横梁。
+  static const double _hang = 16;
 
   Widget _weightChip(int g, {required bool enabled}) {
     final chip = LxCard(
@@ -480,6 +482,11 @@ class _BeamPainter extends CustomPainter {
     final l = Offset(size.width * 0.25, leftY);
     final r = Offset(size.width * 0.75, rightY);
     canvas.drawLine(l, r, p);
+    final thin = Paint()
+      ..color = color
+      ..strokeWidth = 2;
+    canvas.drawLine(l, l.translate(0, 16), thin);
+    canvas.drawLine(r, r.translate(0, 16), thin);
     final mid = Offset(size.width * 0.5, (leftY + rightY) / 2);
     canvas.drawLine(mid, Offset(mid.dx, size.height - 4), p);
     canvas.drawLine(
