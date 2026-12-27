@@ -1176,6 +1176,18 @@
       ]
     },
     {
+      "id": "tm-u03-k007-c",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 3,
+      "title": "三合一消除：锡、铅、镍的名称与符号",
+      "explain": "元素符号来自拉丁文名称的字母，有的和中文名读音差别很大，要记牢。",
+      "groups": [
+        {"id": "el3-sn", "name": "锡", "symbol": "Sn", "picture": "🥫", "reason": "锡元素的符号是 Sn，罐头盒的镀层用的就是锡。"},
+        {"id": "el3-pb", "name": "铅", "symbol": "Pb", "picture": "🔋", "reason": "铅元素的符号是 Pb，汽车铅蓄电池里含有铅。"},
+        {"id": "el3-ni", "name": "镍", "symbol": "Ni", "picture": "🪙", "reason": "镍元素的符号是 Ni，第二个字母小写，硬币里常含有镍。"}
+      ]
+    },
+    {
       "id": "tm-u02-k003",
       "knowledgePointId": "chemistry.g9.v1.u02.k003",
       "level": 1,
