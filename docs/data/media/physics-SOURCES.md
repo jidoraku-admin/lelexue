@@ -20,5 +20,7 @@
 | `ph-ch3-clip-02-31b769ee-v4.mp4` | 讲解片 | v4 | 139.0 | 7978890 | `31b769ee806c8a1e82acf759f3aa5696cc7386031b768f954c13b3624f8c02e5` | `ph-ch3-clip-02-31b769ee-v4.vtt`（2812 字节） | 39 | 物理-第三章-探索厨房中的物态变化-第四版 |
 | `ph-ch3-story-01-10a0c5b8-v1.mp4` | 故事片 | v1 | 99.01 | 9917374 | `10a0c5b89ebd35432fddb0296105a123c78a408908b6b8aebf491e80b66de0fd` | `ph-ch3-story-01-10a0c5b8-v1.vtt`（710 字节） | 12 | ph3合成-1227-A/成片/ph3-整部-2（霜花从哪里来），原样复制 |
 | `ph-ch4-clip-01-415bbea7-v3.mp4` | 讲解片 | v3 | 486.1 | 7688440 | `415bbea703498f42a23e9bd205f4cb9cd8ef39b2b7b657649163eafdf256ada6` | `ph-ch4-clip-01-415bbea7-v3.vtt`（9221 字节） | 123 | 物理-第四章-光现象-第三版 |
+| `ph-ch4-story-01-1338cdec-v2.mp4` | 故事片 | v2 | 110.75 | 8533493 | `1338cdec53acbfc02c49cf2c0ec1b9be139a9af0544c281645a8af026b556538` | `ph-ch4-story-01-1338cdec-v2.vtt`（764 字节） | 13 | ph4合成-1227-A2/成片/ph4-整部-2（镜子迷宫），原样复制 |
 | `ph-ch5-clip-01-ca7a9587-v4.mp4` | 讲解片 | v4 | 557.71 | 7691771 | `ca7a9587206a0a13d537cb6dbde02f56fa5b6618d3157fcd44c80503b7580097` | `ph-ch5-clip-01-ca7a9587-v4.vtt`（10548 字节） | 136 | 物理-第五章-透镜及其应用-第四版 |
+| `ph-ch5-story-01-a983a7e9-v1.mp4` | 故事片 | v1 | 114.67 | 7904978 | `a983a7e9f21f3b29f8a0f9d0ba4de5ee2bdee4add1f2c23e7c9b1693841018cb` | `ph-ch5-story-01-a983a7e9-v1.vtt`（722 字节） | 12 | ph5合成-1227-A/成片/ph5-整部-1（模糊的花园），原样复制 |
 | `ph-ch6-clip-01-140f410b-v5.mp4` | 讲解片 | v5 | 473.5 | 7919889 | `140f410b47c56487c4ca4af3d5ffeb5efb1d88e90a876203fc1f4a7aadd79ccd` | `ph-ch6-clip-01-140f410b-v5.vtt`（8646 字节） | 123 | 物理-第六章-质量与密度-第五版 |
