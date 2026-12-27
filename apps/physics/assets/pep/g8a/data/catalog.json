@@ -766,7 +766,76 @@
         "page": "ch05_boss",
         "title": "第五章 章 Boss：透镜综合挑战"
       },
-      "thumb": "art/ch05.svg"
+      "thumb": "art/ch05.svg",
+      "storyFilm": {
+        "id": "physics.pep.g8a.ch05.story",
+        "title": "模糊的花园",
+        "url": "ph/ph-ch5-story-01-a983a7e9-v1.mp4",
+        "durationSec": 115,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 10460,
+            "text": "学透镜和成像规律"
+          },
+          {
+            "startMs": 10460,
+            "endMs": 25460,
+            "text": "花忽大忽小、忽正忽倒"
+          },
+          {
+            "startMs": 25460,
+            "endMs": 37000,
+            "text": "凸透镜会聚光"
+          },
+          {
+            "startMs": 37000,
+            "endMs": 43040,
+            "text": "凹透镜发散光"
+          },
+          {
+            "startMs": 43040,
+            "endMs": 50960,
+            "text": "倒立、缩小的实像"
+          },
+          {
+            "startMs": 50960,
+            "endMs": 62920,
+            "text": "倒立、放大的实像"
+          },
+          {
+            "startMs": 62920,
+            "endMs": 71750,
+            "text": "正立、放大的虚像"
+          },
+          {
+            "startMs": 71750,
+            "endMs": 80630,
+            "text": "眼睛像一架照相机"
+          },
+          {
+            "startMs": 80630,
+            "endMs": 87510,
+            "text": "近视戴凹透镜"
+          },
+          {
+            "startMs": 87510,
+            "endMs": 93430,
+            "text": "远视戴凸透镜"
+          },
+          {
+            "startMs": 93430,
+            "endMs": 103470,
+            "text": "花园清楚了"
+          },
+          {
+            "startMs": 103470,
+            "endMs": 112430,
+            "text": "物距决定成像"
+          }
+        ],
+        "version": 1
+      }
     },
     {
       "code": "ch06",
