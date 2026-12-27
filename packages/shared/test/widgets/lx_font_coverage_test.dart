@@ -12,9 +12,8 @@ const _knownGaps = <int>{
   // 偏旁与生僻字（DejaVu 没有，需 Noto Sans SC 完整字体）
   0x2E88, 0x2EAE, 0x4E37, 0x4E5A, 0x530A, 0x5570, 0x5ECB,
   0x62C3, 0x665E, 0x6C3E, 0x7676, 0x8002,
-  // 箭头与键帽类符号（⬆⬇⏩ ⃣ ↔↕），来自化学三合一等新数据，主线已有，非本 PR 引入；
-  // 需补字形或由各科改用图标，登记于 S-56-b 跟进。
-  0x2B06, 0x2B07, 0x23E9, 0x20E3, 0x2194, 0x2195,
+  // ↔↕⬆⬇ 已由 add_fallback_glyphs.py 补入；⏩ 与键帽 ⃣ DejaVu 也没有，需各科改用图标。
+  0x23E9, 0x20E3,
 };
 
 Set<int> _cmap(Uint8List d) {
