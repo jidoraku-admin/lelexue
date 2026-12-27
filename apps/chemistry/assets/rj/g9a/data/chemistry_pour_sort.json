@@ -612,13 +612,13 @@
         { "id": "note", "name": "收集时与收集后的操作" }
       ],
       "items": [
-        { "id": "insol", "label": "利用氧气不易溶于水", "bottle": "water", "why": "氧气不易溶于水，所以能用排水法收集。" },
-        { "id": "bubble", "label": "刚点燃酒精灯，导管口先冒出的头几个气泡", "bottle": "note", "why": "头几个气泡是装置里的空气，要等气泡连续均匀冒出再收集。" },
-        { "id": "dense", "label": "集气瓶先盛满水倒立在水槽里", "bottle": "air", "why": "排水法要先把集气瓶盛满水，氧气才能把水排出来。" },
-        { "id": "cover", "label": "集气瓶盛满水后用玻璃片盖住瓶口，再倒立在水槽里", "bottle": "air", "why": "盖住瓶口再倒立，瓶里才没有空气，水也不会流出。" },
-        { "id": "check", "label": "先检查装置的气密性", "bottle": "air", "why": "装置漏气就收集不到氧气，所以先检查再装药品。" },
-        { "id": "pipe", "label": "排水法收集结束：先移出导管再熄灭酒精灯", "bottle": "note", "why": "防止水倒吸入热的试管使试管炸裂。" },
-        { "id": "pure", "label": "看到集气瓶里的水被排尽，瓶中收集的氧气比较纯净", "bottle": "water", "why": "排水法能看到集气瓶里的水被排尽，收集的气体较纯净。" }
+        { "id": "insol", "art": "gasJar", "artFill": 1.0, "label": "利用氧气不易溶于水", "bottle": "water", "why": "氧气不易溶于水，所以能用排水法收集。" },
+        { "id": "bubble", "art": "tube", "artFill": 0.0, "label": "刚点燃酒精灯，导管口先冒出的头几个气泡", "bottle": "note", "why": "头几个气泡是装置里的空气，要等气泡连续均匀冒出再收集。" },
+        { "id": "dense", "art": "gasJar", "artFill": 1.0, "label": "集气瓶先盛满水倒立在水槽里", "bottle": "air", "why": "排水法要先把集气瓶盛满水，氧气才能把水排出来。" },
+        { "id": "cover", "art": "gasJar", "artFill": 1.0, "label": "集气瓶盛满水后用玻璃片盖住瓶口，再倒立在水槽里", "bottle": "air", "why": "盖住瓶口再倒立，瓶里才没有空气，水也不会流出。" },
+        { "id": "check", "art": "tube", "artFill": 0.0, "label": "先检查装置的气密性", "bottle": "air", "why": "装置漏气就收集不到氧气，所以先检查再装药品。" },
+        { "id": "pipe", "art": "lamp", "artFlame": true, "label": "排水法收集结束：先移出导管再熄灭酒精灯", "bottle": "note", "why": "防止水倒吸入热的试管使试管炸裂。" },
+        { "id": "pure", "art": "gasJar", "artFill": 0.0, "label": "看到集气瓶里的水被排尽，瓶中收集的氧气比较纯净", "bottle": "water", "why": "排水法能看到集气瓶里的水被排尽，收集的气体较纯净。" }
       ]
     },
     {

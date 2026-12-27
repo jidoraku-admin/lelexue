@@ -42,6 +42,8 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
   bool _scored = false;
   bool _done = false;
   bool _firstOk = false;
+  int _elOk = 0; // 水通电：送对的次数
+  int _elTotal = 0; // 水通电：送对加送错的次数，用来给结算页算星
   List<ParticleRule> _failed = const [];
 
   void _add(String id, int d) {
@@ -53,8 +55,10 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
   }
 
   /// 水通电的操作玩法做完：全程没送错管才算第一次就对，计一次作答。
-  void _electrolysisSolved(bool noMistake) {
+  void _electrolysisSolved(bool noMistake, int okSends, int mistakes) {
     final t = widget.task;
+    _elOk = okSends;
+    _elTotal = okSends + mistakes;
     if (!_scored) {
       _scored = true;
       _firstOk = noMistake;
@@ -155,8 +159,8 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
             ),
             Expanded(
               child: ChemSettlement(
-                firstTryCorrect: _firstOk ? 1 : 0,
-                total: 1,
+                firstTryCorrect: _elTotal > 0 ? _elOk : (_firstOk ? 1 : 0),
+                total: _elTotal > 0 ? _elTotal : 1,
                 learned: [
                   SettlementLearnedItem(title: t.title, explanation: t.explain),
                 ],

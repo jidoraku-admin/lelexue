@@ -6,6 +6,7 @@ import 'package:shared/widgets/widgets.dart';
 import '../../content/pour_sort_model.dart';
 import '../../scoring/chemistry_scoring.dart';
 import '../chem_settlement.dart';
+import '../lab_art/lab_art.dart';
 import '../report_entry.dart';
 
 /// C-IN-82 倒水分类：先点一个物品，再点要倒入的瓶。
@@ -349,13 +350,31 @@ class _PourSortPageState extends State<PourSortPage>
               border: Border.all(color: LxColors.textSecondary),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Text(
-              i.label,
-              style: const TextStyle(
-                color: LxColors.text,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (i.art.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: InstrumentArt(
+                      LabInstrument.values.byName(i.art),
+                      key: Key('ps-art-${i.id}'),
+                      size: 44,
+                      fill: i.artFill,
+                      flame: i.artFlame,
+                    ),
+                  ),
+                Flexible(
+                  child: Text(
+                    i.label,
+                    style: const TextStyle(
+                      color: LxColors.text,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -432,7 +451,17 @@ class _PourSortPageState extends State<PourSortPage>
                             curve: Curves.easeOut,
                             heightFactor: fill,
                             widthFactor: 1,
-                            child: const ColoredBox(color: Color(0xFFBFE3F2)),
+                            child: const DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: Color(0xFF9ED8F2),
+                                border: Border(
+                                  top: BorderSide(
+                                    color: Color(0xFF4FC3F7),
+                                    width: 3,
+                                  ),
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ),
