@@ -23,10 +23,10 @@ void main() {
           ),
   );
 
-  testWidgets('默认（做完一组）0 星写「调整之后做成了」', (tester) async {
+  testWidgets('默认（做完一组）0 星如实写「这一关还没过，再试一次」', (tester) async {
     await tester.pumpWidget(host());
     await tester.pump();
-    expect(find.text('调整之后做成了'), findsOneWidget);
+    expect(find.text('这一关还没过，再试一次'), findsOneWidget);
     expect(find.text('别灰心，再来一次'), findsNothing);
   });
 
