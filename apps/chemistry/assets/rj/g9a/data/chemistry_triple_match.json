@@ -1212,6 +1212,18 @@
       ]
     },
     {
+      "id": "tm-u03-k007-f",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 6,
+      "title": "三合一消除：硅、磷、氟的名称与符号",
+      "explain": "元素符号只有一个字母时要大写，硅是 Si（两个字母，第二个小写），磷是 P，氟是 F；别把磷 P 和硫 S 弄混。",
+      "groups": [
+        {"id": "el6-si", "name": "硅", "symbol": "Si", "picture": "💻", "reason": "硅元素的符号是 Si，第二个字母小写，硅是制作芯片的重要材料。"},
+        {"id": "el6-p", "name": "磷", "symbol": "P", "picture": "🔥", "reason": "磷元素的符号是 P，只有一个字母要大写，红磷燃烧会产生大量白烟。"},
+        {"id": "el6-f", "name": "氟", "symbol": "F", "picture": "🦷", "reason": "氟元素的符号是 F，只有一个字母要大写，含氟牙膏能帮助预防龋齿。"}
+      ]
+    },
+    {
       "id": "tm-u02-k003",
       "knowledgePointId": "chemistry.g9.v1.u02.k003",
       "level": 1,
