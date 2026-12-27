@@ -1516,6 +1516,66 @@
           "reason": "质量比 = 相对分子质量×系数之比：2×24 : 32 : 2×40 = 48:32:80。"
         }
       ]
+    },
+    {
+      "id": "tm-u05-k005-b",
+      "knowledgePointId": "chemistry.g9.v1.u05.k005",
+      "level": 2,
+      "title": "三合一消除：写氯酸钾制氧的方程式",
+      "explain": "书写 2KClO₃ 2KCl + 3O₂↑ 时，要注明催化剂和加热条件、配平系数、气体符号。",
+      "groups": [
+        {
+          "id": "eq-kclo3-cond",
+          "name": "反应条件",
+          "symbol": "MnO₂、加热",
+          "picture": "🔥",
+          "reason": "二氧化锰是催化剂，与加热一起写在等号上方，不是反应物也不是生成物。"
+        },
+        {
+          "id": "eq-kclo3-coef",
+          "name": "配平后的系数",
+          "symbol": "2、2、3",
+          "picture": "⚖️",
+          "reason": "KClO₃、KCl、O₂ 前的系数依次是 2、2、3，才能使两边 K、Cl、O 原子个数都相等。"
+        },
+        {
+          "id": "eq-kclo3-gas",
+          "name": "气体符号",
+          "symbol": "O₂↑",
+          "picture": "🫧",
+          "reason": "反应物中没有气体而生成了氧气，要在 O₂ 后面标「↑」。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u05-k006-b",
+      "knowledgePointId": "chemistry.g9.v1.u05.k006",
+      "level": 2,
+      "title": "三合一消除：写电解水的方程式",
+      "explain": "书写 2H₂O 2H₂↑ + O₂↑ 时，要注明通电条件、配平系数、两种气体都标「↑」。",
+      "groups": [
+        {
+          "id": "eq-h2o-cond",
+          "name": "反应条件",
+          "symbol": "通电",
+          "picture": "⚡",
+          "reason": "水在通直流电时才分解，「通电」写在等号上方，不能写成点燃或加热。"
+        },
+        {
+          "id": "eq-h2o-coef",
+          "name": "配平后的系数",
+          "symbol": "2、2、1",
+          "picture": "⚖️",
+          "reason": "H₂O、H₂、O₂ 前的系数依次是 2、2、1，两边 H、O 原子个数才都相等。"
+        },
+        {
+          "id": "eq-h2o-gas",
+          "name": "气体符号",
+          "symbol": "H₂↑、O₂↑",
+          "picture": "🫧",
+          "reason": "反应物水是液体，生成的氢气和氧气都是气体，所以两个都要标「↑」。"
+        }
+      ]
     }
   ]
 }
