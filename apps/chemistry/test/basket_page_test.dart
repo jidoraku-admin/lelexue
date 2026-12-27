@@ -73,12 +73,69 @@ void main() {
 
   testWidgets('放走一张卡后篮子位置不变（C-IN-81 ⑩）', (tester) async {
     final q = _q();
+    await tester.binding.setSurfaceSize(const Size(800, 1600)); // 不滚动，位置才可比
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(_app(ChemistryScoring(userId: UserId('u')), q));
     final ice = q.items.firstWhere((i) => i.label.contains('冰块'));
     final before = tester.getTopLeft(find.byKey(const Key('basket-physical')));
     await _put(tester, ice.id, 'physical');
     expect(find.byKey(Key('basket-in-${ice.id}')), findsOneWidget);
     expect(tester.getTopLeft(find.byKey(const Key('basket-physical'))), before);
+  });
+
+  testWidgets('放走一张卡后其余卡片位置不变（固定槽位）', (tester) async {
+    final q = _q();
+    await tester.binding.setSurfaceSize(const Size(800, 1600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(_app(ChemistryScoring(userId: UserId('u')), q));
+    final group = q.items.take(q.groupSize).toList();
+    final first = group.first;
+    final others = group.skip(1).toList();
+    final before = {
+      for (final i in others)
+        i.id: tester.getTopLeft(find.byKey(Key('basket-card-${i.id}'))),
+    };
+    await _put(tester, first.id, first.basketId);
+    for (final i in others) {
+      expect(
+        tester.getTopLeft(find.byKey(Key('basket-card-${i.id}'))),
+        before[i.id],
+        reason: '${i.label} 不应因别的卡放走而挪位',
+      );
+    }
+  });
+
+  testWidgets('放错时卡片和篮子都出红框，与文字提示同色；放对后红框消失', (tester) async {
+    final q = _q();
+    await tester.pumpWidget(_app(ChemistryScoring(userId: UserId('u')), q));
+    final ice = q.items.firstWhere((i) => i.label.contains('冰块'));
+    const red = Color(0xFFC62828);
+    await _put(tester, ice.id, 'chemical');
+    final basket = tester.widget<Container>(
+      find
+          .descendant(
+            of: find.byKey(const Key('basket-chemical')),
+            matching: find.byType(Container),
+          )
+          .first,
+    );
+    expect(
+      ((basket.decoration! as BoxDecoration).border! as Border).top.color,
+      red,
+    );
+    final card = tester.widget<Material>(
+      find
+          .ancestor(
+            of: find.byKey(Key('basket-card-${ice.id}')),
+            matching: find.byType(Material),
+          )
+          .first,
+    );
+    expect((card.shape! as RoundedRectangleBorder).side.color, red);
+    final hint = tester.widget<Text>(find.byKey(const Key('basket-hint')));
+    expect(hint.style!.color, red);
+    await _put(tester, ice.id, 'physical');
+    expect(find.byKey(Key('basket-in-${ice.id}')), findsOneWidget);
   });
 
   testWidgets('放错只提示判据、不泄露答案、卡仍可再放；放对显示依据', (tester) async {
