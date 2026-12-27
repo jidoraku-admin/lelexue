@@ -10,6 +10,7 @@ List<ListenPlaceItem> listenPlaceItemsFromJson(
   int seed = 0,
   int count = 8,
   bool doubled = false,
+  Set<String> exclude = const {},
 }) {
   final u = (json['units'] as Map?)?[unitKey] as Map?;
   if (u == null) return const [];
@@ -51,6 +52,14 @@ List<ListenPlaceItem> listenPlaceItemsFromJson(
     );
   }
   items.shuffle(Random(seed));
+  // 先出没出过的指令；不够数再用出过的补（考场前后两式不重复，EN-T-658）。
+  if (exclude.isNotEmpty) {
+    items.sort((a, b) {
+      final x = exclude.contains(a.prompt) ? 1 : 0;
+      final y = exclude.contains(b.prompt) ? 1 : 0;
+      return x.compareTo(y);
+    });
+  }
   final picked = items.take(count).toList();
   if (!doubled) return picked;
   // 双指令（EN-T-562）：第一题仍是单指令热身，之后每两句合成一题，听两句再摆两个。

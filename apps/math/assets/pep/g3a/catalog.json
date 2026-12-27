@@ -568,7 +568,76 @@
         "lineClear": "assets/pep/g3a/data/math-g3-unit04-line-clear-items.json",
         "sumPick": "assets/pep/g3a/data/math-g3-unit04-sum-pick-items.json"
       },
-      "learnFile": "assets/pep/g3a/learn/unit04.json"
+      "learnFile": "assets/pep/g3a/learn/unit04.json",
+      "storyFilm": {
+        "id": "math.g3.v1.u04.story",
+        "title": "丰收节的果篮",
+        "url": "ma/ma-u4-story-01-769c8ccb-v1.mp4",
+        "durationSec": 149,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 9750,
+            "text": "学习多位数乘一位数"
+          },
+          {
+            "startMs": 9750,
+            "endMs": 19670,
+            "text": "口算：2个十乘3"
+          },
+          {
+            "startMs": 19670,
+            "endMs": 35210,
+            "text": "12是1个十和2个一"
+          },
+          {
+            "startMs": 35210,
+            "endMs": 44790,
+            "text": "口算24乘2"
+          },
+          {
+            "startMs": 44790,
+            "endMs": 56370,
+            "text": "写成竖式，从个位乘起"
+          },
+          {
+            "startMs": 56370,
+            "endMs": 69370,
+            "text": "满几十，就向前一位进几"
+          },
+          {
+            "startMs": 69370,
+            "endMs": 84000,
+            "text": "先估一估"
+          },
+          {
+            "startMs": 84000,
+            "endMs": 97920,
+            "text": "估算用来检查"
+          },
+          {
+            "startMs": 97920,
+            "endMs": 110460,
+            "text": "笔算乘法的两条方法"
+          },
+          {
+            "startMs": 110460,
+            "endMs": 119750,
+            "text": "0和任何数相乘都得0"
+          },
+          {
+            "startMs": 119750,
+            "endMs": 137710,
+            "text": "中间有0的乘法"
+          },
+          {
+            "startMs": 137710,
+            "endMs": 146880,
+            "text": "从个位乘起，满几十进几"
+          }
+        ],
+        "version": 1
+      }
     },
     {
       "no": 5,
@@ -648,7 +717,76 @@
         "findAngle": "assets/pep/g3a/data/math-g3-unit05-find-angle-items.json",
         "geometry": "assets/pep/g3a/data/math-g3-unit05-geometry-items.json"
       },
-      "learnFile": "assets/pep/g3a/learn/unit05.json"
+      "learnFile": "assets/pep/g3a/learn/unit05.json",
+      "storyFilm": {
+        "id": "math.g3.v1.u05.story",
+        "title": "灯塔的光",
+        "url": "ma/ma-u5-story-01-2a87736c-v2.mp4",
+        "durationSec": 129,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 15750,
+            "text": "学习线和角"
+          },
+          {
+            "startMs": 15750,
+            "endMs": 29130,
+            "text": "线段有两个端点"
+          },
+          {
+            "startMs": 29130,
+            "endMs": 38130,
+            "text": "射线只有一个端点"
+          },
+          {
+            "startMs": 38130,
+            "endMs": 51260,
+            "text": "直线没有端点"
+          },
+          {
+            "startMs": 51260,
+            "endMs": 63090,
+            "text": "两点间线段最短"
+          },
+          {
+            "startMs": 63090,
+            "endMs": 77260,
+            "text": "用圆规比较线段长短"
+          },
+          {
+            "startMs": 77260,
+            "endMs": 88720,
+            "text": "角有一个顶点、两条边"
+          },
+          {
+            "startMs": 88720,
+            "endMs": 98260,
+            "text": "张口越大，角越大"
+          },
+          {
+            "startMs": 98260,
+            "endMs": 105090,
+            "text": "用三角尺比直角"
+          },
+          {
+            "startMs": 105090,
+            "endMs": 109590,
+            "text": "锐角和钝角"
+          },
+          {
+            "startMs": 109590,
+            "endMs": 118090,
+            "text": "线段、射线和直线"
+          },
+          {
+            "startMs": 118090,
+            "endMs": 126590,
+            "text": "看端点，看张口"
+          }
+        ],
+        "version": 2
+      }
     },
     {
       "no": 6,

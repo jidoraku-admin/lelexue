@@ -13,7 +13,10 @@ import 'package:shared/widgets/widgets.dart'
         LxEmptyState,
         LxTheme;
 
+import '../data/after_class_items.dart';
+import '../data/textbook_point_items.dart' show TextbookPointItem;
 import '../domain/lesson_learn.dart';
+import '../domain/option_shuffle.dart';
 import 'char_card_view.dart';
 import 'lesson_art.dart';
 import '../feedback_entry.dart';
@@ -31,7 +34,19 @@ class LearnPage extends StatefulWidget {
     this.onSpeak,
     this.explain,
     this.backendFactory,
+    this.cardQuiz,
+    this.cardClaimed = false,
+    this.onClaimCard,
   });
+
+  /// CH-201：本课课后题（要点卡的来源）；末屏答对其中一题才领本课要点卡。为空则末屏不出题。
+  final AfterClassLesson? cardQuiz;
+
+  /// 本课要点卡是否已领过。
+  final bool cardClaimed;
+
+  /// 答对后回调一次，由入口写 `lesson<N>.card`。
+  final VoidCallback? onClaimCard;
 
   /// CH-88：本课讲解（共通讲解播放器）；为空时不显示讲解块。缺片时播放器自动显示文字讲解。
   final ExplainLesson? explain;
@@ -60,6 +75,109 @@ class _LearnPageState extends State<LearnPage> {
   int? _tapped;
   int _wrong = 0;
   bool _done = false;
+  late bool _claimed = widget.cardClaimed;
+  bool _justClaimed = false;
+  int _quizTry = 0;
+  int? _quizWrongIdx;
+
+  /// CH-201：本课领卡用的课后题（取第一道选择题）。
+  TextbookPointItem? get _quizItem {
+    final q = widget.cardQuiz;
+    if (q == null) return null;
+    for (final i in q.group.items) {
+      if (i.options.length >= 2 && i.answer != null) return i;
+    }
+    return null;
+  }
+
+  void _quizAnswer(String picked, String answer) {
+    if (picked == answer) {
+      setState(() {
+        _claimed = true;
+        _justClaimed = true;
+        _quizWrongIdx = null;
+      });
+      widget.onClaimCard?.call();
+    } else {
+      setState(() {
+        _quizTry++;
+        _quizWrongIdx = _quizTry;
+      });
+    }
+  }
+
+  List<Widget> _cardQuizBody() {
+    final item = _quizItem;
+    final lessonCards = widget.cardQuiz?.cards ?? const <AfterClassCard>[];
+    if (item == null) return const [];
+    if (_claimed) {
+      return [
+        const SizedBox(height: 16),
+        Container(
+          key: ValueKey(_justClaimed ? 'card-got' : 'card-have'),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: LxColors.correctBg,
+            border: Border.all(color: LxColors.correct, width: 2),
+            borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.military_tech, color: LxColors.correct),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  _justClaimed ? '得到一张要点卡！已放进知识卡册。' : '本课要点卡已在知识卡册里。',
+                  style: const TextStyle(fontSize: 16, color: LxColors.text),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ];
+    }
+    final sh = shuffleOptions(
+      'card-quiz-${item.id}',
+      item.options,
+      item.options.indexOf(item.answer!),
+    );
+    return [
+      const SizedBox(height: 16),
+      const Text(
+        '答对这道课后题，领本课要点卡',
+        key: ValueKey('card-quiz-title'),
+        style: TextStyle(fontSize: 16, color: LxColors.text),
+      ),
+      const SizedBox(height: 8),
+      Text(
+        item.question,
+        key: const ValueKey('card-quiz-q'),
+        style: const TextStyle(fontSize: 18, color: LxColors.text),
+      ),
+      const SizedBox(height: 8),
+      for (var k = 0; k < sh.options.length; k++)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: LxButton.secondary(
+            key: ValueKey('card-quiz-option-$k'),
+            label: sh.options[k],
+            onPressed: () => _quizAnswer(sh.options[k], item.answer!),
+          ),
+        ),
+      if (_quizWrongIdx != null) ...[
+        const Text(
+          '再想一想，看看这一课的方法，再选一次（不扣星，不扣卡）：',
+          key: ValueKey('card-quiz-wrong'),
+          style: TextStyle(color: LxColors.text),
+        ),
+        for (final c in lessonCards)
+          Text(
+            '• ${c.point}：${c.method}',
+            style: const TextStyle(color: LxColors.text),
+          ),
+      ],
+    ];
+  }
 
   int get _count => widget.lesson.screens.length + 1; // 末屏为本课要点
   bool get _isSummary => _i == _count - 1;
@@ -106,6 +224,7 @@ class _LearnPageState extends State<LearnPage> {
                 style: const TextStyle(fontSize: 16, color: LxColors.text),
               ),
             ),
+          ..._cardQuizBody(),
         ],
       );
     }
@@ -419,23 +538,31 @@ class _LearnNavButton extends StatelessWidget {
 
 StoryFilmBackend _noBackend() => throw UnsupportedError('no backend');
 
-/// 知识卡册：每个已学完的课一张要点卡。
+/// 知识卡册（CH-201）：每课一张要点卡，学页末屏答对本课课后题才领；
+/// 已领的卡与未领的空槽并排，顶部显示「还差几张」。
 class KnowledgeCardBookPage extends StatelessWidget {
   const KnowledgeCardBookPage({
     super.key,
     required this.lessons,
-    required this.learned,
+    required this.claimed,
+    this.cardFor,
   });
 
   final List<LessonLearn> lessons;
-  final bool Function(int lesson) learned;
+
+  /// 某课的要点卡是否已领。
+  final bool Function(int lesson) claimed;
+
+  /// 某课的卡内容（课后题要点）；为空或无数据时退回本课要点。
+  final AfterClassLesson? Function(int lesson)? cardFor;
 
   @override
   Widget build(BuildContext context) {
-    final cards = [
+    final got = [
       for (final l in lessons)
-        if (learned(l.lesson)) l,
+        if (claimed(l.lesson)) l,
     ];
+    final left = lessons.length - got.length;
     return LessonScaffold(
       subject: 'chinese',
       title: '知识卡册',
@@ -445,19 +572,45 @@ class KnowledgeCardBookPage extends StatelessWidget {
       ),
       phase: 0,
       onClose: () => Navigator.maybeOf(context)?.maybePop(),
-      body: cards.isEmpty
-          ? ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                const LxEmptyState(
-                  key: ValueKey('cards-empty'),
-                  message: '把一课的「学」翻到最后一屏，就能领到这一课的要点卡',
-                ),
-                // 还没收到的卡先摆出空位，告诉孩子每一张在哪一课拿。
-                for (final l in lessons)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: LxCard(
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          if (got.isEmpty)
+            const LxEmptyState(
+              key: ValueKey('cards-empty'),
+              message: '在一课「学」的最后一屏，答对一道课后题，就能领到这一课的要点卡',
+            )
+          else if (left == 0)
+            const LxCard(
+              key: ValueKey('cards-badge'),
+              child: Row(
+                children: [
+                  Icon(Icons.military_tech, color: LxColors.brandStart),
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      '本单元知识卡集齐啦！',
+                      style: TextStyle(fontSize: 16, color: LxColors.text),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          if (left > 0)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                '已领 ${got.length} 张，还差 $left 张',
+                key: const ValueKey('cards-left'),
+                style: const TextStyle(fontSize: 16, color: LxColors.text),
+              ),
+            ),
+          for (final l in lessons)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: claimed(l.lesson)
+                  ? _card(l, cardFor?.call(l.lesson))
+                  : LxCard(
                       key: ValueKey('card-locked-${l.lesson}'),
                       padding: const EdgeInsets.all(12),
                       child: Row(
@@ -469,7 +622,7 @@ class KnowledgeCardBookPage extends StatelessWidget {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              '${l.title}：把这一课的「学」翻到最后一屏领卡',
+                              '${l.title}：学完后答对一道课后题领卡',
                               style: const TextStyle(
                                 color: LxColors.textSecondary,
                               ),
@@ -478,56 +631,30 @@ class KnowledgeCardBookPage extends StatelessWidget {
                         ],
                       ),
                     ),
-                  ),
-              ],
-            )
-          : ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                // 集齐本单元全部课的卡：展示徽记（只展示，不改单元解锁口径）。
-                if (cards.length == lessons.length)
-                  const LxCard(
-                    key: ValueKey('cards-badge'),
-                    child: Row(
-                      children: [
-                        Icon(Icons.military_tech, color: LxColors.brandStart),
-                        SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            '本单元知识卡集齐啦！',
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: LxColors.text,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                for (final l in cards)
-                  LxCard(
-                    key: ValueKey('card-${l.lesson}'),
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l.title,
-                          style: const TextStyle(
-                            fontSize: 18,
-                            color: LxColors.text,
-                          ),
-                        ),
-                        for (final p in l.keyPoints)
-                          Text(
-                            '• $p',
-                            style: const TextStyle(color: LxColors.text),
-                          ),
-                      ],
-                    ),
-                  ),
-              ],
             ),
+        ],
+      ),
+    );
+  }
+
+  Widget _card(LessonLearn l, AfterClassLesson? a) {
+    final lines = a != null && a.cards.isNotEmpty
+        ? [for (final c in a.cards) '${c.point}：${c.method}']
+        : l.keyPoints;
+    return LxCard(
+      key: ValueKey('card-${l.lesson}'),
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l.title,
+            style: const TextStyle(fontSize: 18, color: LxColors.text),
+          ),
+          for (final p in lines)
+            Text('• $p', style: const TextStyle(color: LxColors.text)),
+        ],
+      ),
     );
   }
 }
