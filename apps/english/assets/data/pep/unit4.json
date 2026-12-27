@@ -193,5 +193,32 @@
    ]
   }
  ],
-  "sentenceZh": {"Do you like apples?": "你喜欢苹果吗？", "Yes, I do.": "是的，我喜欢。", "No, I don't.": "不，我不喜欢。", "I like bananas.": "我喜欢香蕉。", "How can we help?": "我们怎么帮忙？", "We can water the flowers.": "我们可以给花浇水。", "Plants need air, water and sun.": "植物需要空气、水和阳光。", "The school gardens need help.": "学校的花园需要帮助。"}
+ "sentenceZh": {
+  "Do you like apples?": "你喜欢苹果吗？",
+  "Yes, I do.": "是的，我喜欢。",
+  "No, I don't.": "不，我不喜欢。",
+  "I like bananas.": "我喜欢香蕉。",
+  "How can we help?": "我们怎么帮忙？",
+  "We can water the flowers.": "我们可以给花浇水。",
+  "Plants need air, water and sun.": "植物需要空气、水和阳光。",
+  "The school gardens need help.": "学校的花园需要帮助。",
+  "Plants need air.": "植物需要空气。",
+  "I like apples.": "我喜欢苹果。",
+  "Plants need sun.": "植物需要阳光。",
+  "I like grapes.": "我喜欢葡萄。",
+  "Plants need water.": "植物需要水。",
+  "Do you like bananas?": "你喜欢香蕉吗？",
+  "Do you like flowers?": "你喜欢花吗？",
+  "Do you like plants?": "你喜欢植物吗？"
+ },
+ "blockSentences": [
+  "Plants need air.",
+  "I like apples.",
+  "Plants need sun.",
+  "I like grapes.",
+  "Plants need water.",
+  "Do you like bananas?",
+  "Do you like flowers?",
+  "Do you like plants?"
+ ]
 }

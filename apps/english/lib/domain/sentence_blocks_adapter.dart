@@ -13,7 +13,12 @@ List<SentenceBlocksItem> sentenceBlocksItemsFromUnitJson(
 }) {
   final items = <SentenceBlocksItem>[];
   final seen = <String>{};
-  for (final s in (unitJson['sentences'] as List? ?? const [])) {
+  // 单元句型里的整句不够时，用 blockSentences（本单元学过、有配音的整句）补足（EN-T-624）。
+  final pool = [
+    ...(unitJson['sentences'] as List? ?? const []),
+    ...(unitJson['blockSentences'] as List? ?? const []),
+  ];
+  for (final s in pool) {
     for (final part in (s as String).split('/')) {
       final t = part.trim();
       if (t.isEmpty || t.contains('___') || !seen.add(t)) continue;
@@ -28,7 +33,10 @@ List<SentenceBlocksItem> sentenceBlocksItemsFromUnitJson(
     }
   }
   items.shuffle(Random(seed));
-  return items.take(count).toList();
+  // 取够数后按词块数从少到多排，一局里先短句后长句（EN-T-624）。
+  final picked = items.take(count).toList()
+    ..sort((a, b) => a.chunks.length.compareTo(b.chunks.length));
+  return picked;
 }
 
 /// 按空白切词块（标点跟在词后）。

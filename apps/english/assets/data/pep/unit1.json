@@ -180,5 +180,20 @@
   "durationSec": 54,
   "version": 2
  },
-  "sentenceZh": {"Hello!": "你好！", "Hi!": "嗨！", "Bye!": "再见！", "What's your name?": "你叫什么名字？", "Nice to meet you.": "见到你很高兴。", "Nice to meet you too.": "我见到你也很高兴。", "Oh no!": "哎呀，糟了！", "It's OK.": "没关系。", "We can share.": "我们可以分享。", "Thank you.": "谢谢你。"}
+ "sentenceZh": {
+  "Hello!": "你好！",
+  "Hi!": "嗨！",
+  "Bye!": "再见！",
+  "What's your name?": "你叫什么名字？",
+  "Nice to meet you.": "见到你很高兴。",
+  "Nice to meet you too.": "我见到你也很高兴。",
+  "Oh no!": "哎呀，糟了！",
+  "It's OK.": "没关系。",
+  "We can share.": "我们可以分享。",
+  "Thank you.": "谢谢你。",
+  "Hi, I'm Sarah.": "嗨，我是萨拉。"
+ },
+ "blockSentences": [
+  "Hi, I'm Sarah."
+ ]
 }

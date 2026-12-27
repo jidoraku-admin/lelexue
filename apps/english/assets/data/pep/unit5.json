@@ -184,5 +184,34 @@
       ]
     }
   ],
-  "sentenceZh": {"What colour is it?": "它是什么颜色的？", "It's blue.": "它是蓝色的。", "It's orange.": "它是橙红色的。", "What colours do you like?": "你喜欢什么颜色？", "I like red and pink.": "我喜欢红色和粉色。", "Red and blue make purple.": "红色和蓝色混合成紫色。", "Sit down.": "坐下。", "Turn around.": "转个身。", "Touch the ground.": "摸摸地面。", "Jump up and down.": "上下跳一跳。"}
+  "sentenceZh": {
+    "What colour is it?": "它是什么颜色的？",
+    "It's blue.": "它是蓝色的。",
+    "It's orange.": "它是橙红色的。",
+    "What colours do you like?": "你喜欢什么颜色？",
+    "I like red and pink.": "我喜欢红色和粉色。",
+    "Red and blue make purple.": "红色和蓝色混合成紫色。",
+    "Sit down.": "坐下。",
+    "Turn around.": "转个身。",
+    "Touch the ground.": "摸摸地面。",
+    "Jump up and down.": "上下跳一跳。",
+    "I like purple.": "我喜欢紫色。",
+    "I like pink.": "我喜欢粉色。",
+    "I like red.": "我喜欢红色。",
+    "I like white.": "我喜欢白色。",
+    "It's red and pink.": "它是红色和粉色的。",
+    "It's white and orange.": "它是白色和橙红色的。",
+    "It's purple and brown.": "它是紫色和棕色的。",
+    "I like black.": "我喜欢黑色。"
+  },
+  "blockSentences": [
+    "I like purple.",
+    "I like pink.",
+    "I like red.",
+    "I like white.",
+    "I like black.",
+    "It's red and pink.",
+    "It's white and orange.",
+    "It's purple and brown."
+  ]
 }
