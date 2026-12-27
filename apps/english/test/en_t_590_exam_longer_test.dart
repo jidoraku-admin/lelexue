@@ -25,12 +25,13 @@ void main() {
         unitJson: jsonDecode(src) as Map<String, dynamic>,
         listenPlaceJson: place,
       )!;
-      expect(r.stageCount, 3, reason: key);
+      expect(r.stageCount, 5, reason: key);
       final totals = <int>[];
       var doubled = false;
       for (final s in r.stages) {
         totals.add(s.total);
-        if (s is ListenPlaceStage) {
+        // 最后一式（听音摆放）带双指令。
+        if (s == r.stages.last && s is ListenPlaceStage) {
           doubled = s.round.items.any((it) => it.also != null);
         }
       }
@@ -39,6 +40,7 @@ void main() {
       expect(totals[1], greaterThanOrEqualTo(2), reason: '$key 拼句');
       expect(totals.fold<int>(0, (a, b) => a + b), greaterThanOrEqualTo(8));
       expect(totals[2], greaterThanOrEqualTo(3), reason: '$key 摆放');
+      expect(totals[4], greaterThanOrEqualTo(2), reason: '$key 双指令摆放');
       expect(doubled, isTrue, reason: '$key 第三式要有双指令');
     }
   });
