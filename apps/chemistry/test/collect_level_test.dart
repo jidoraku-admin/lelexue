@@ -38,6 +38,19 @@ Future<void> _wait(WidgetTester t, double secs) async {
   }
 }
 
+/// 与页面同一套随机序列：气泡刚好连续均匀的时刻（秒）。
+double _evenAt(int seed) {
+  final r = Random(seed);
+  final air = 3 + r.nextInt(4);
+  var at = 0.6;
+  double? even;
+  for (var i = 0; i < air + 2; i++) {
+    if (i == air + 1) even = at;
+    at += i < air - 1 ? 0.7 + r.nextDouble() * 1.4 : 0.45;
+  }
+  return even!;
+}
+
 String _msg(WidgetTester t) =>
     t.widget<Text>(find.byKey(const Key('col-msg'))).data!;
 
@@ -46,6 +59,9 @@ void main() {
     final l = _level();
     expect(l.mode, 'collect');
     expect(l.checks.length, 2);
+    for (final c in l.checks) {
+      expect(c.options.length, 3, reason: c.id);
+    }
     expect(l.items.length, 6);
     final all = [
       l.explain,
@@ -79,7 +95,7 @@ void main() {
 
   testWidgets('等气泡连续均匀再收集：收对了才能继续，两道确认题答完结算', (t) async {
     await _pump(t);
-    await _wait(t, 12);
+    await _wait(t, _evenAt(1) + 1.0);
     await t.tap(find.byKey(const Key('col-now')));
     await t.pump();
     await _wait(t, 2.5);
@@ -100,6 +116,21 @@ void main() {
     await t.tap(find.byKey(const Key('col-opt-pipe-0')));
     await t.pump();
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+  });
+
+  testWidgets('等太久才点：收晚了，气体从瓶口跑掉，要重来，并提示会少一颗星', (t) async {
+    await _pump(t);
+    await _wait(t, _evenAt(1) + 3.5 + 1.5);
+    expect(_msg(t), contains('跑掉'));
+    await t.tap(find.byKey(const Key('col-now')));
+    await t.pump();
+    await _wait(t, 2.5);
+    expect(_msg(t), contains('收晚了'));
+    expect(_msg(t), contains('少一颗星'));
+    expect(find.byKey(const Key('col-next')), findsNothing);
+    await t.tap(find.byKey(const Key('col-retry')));
+    await t.pump();
+    expect(_msg(t), contains('再看看'));
   });
 
   testWidgets('每一局空气气泡的个数不同：换种子，同一时刻已冒出的气泡数不同', (t) async {

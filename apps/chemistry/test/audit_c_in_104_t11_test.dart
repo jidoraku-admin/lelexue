@@ -7,12 +7,8 @@ void main() {
   test('T11：ps-u02-k004-b 不含红磷、镁条', () {
     final s = File('assets/rj/g9a/data/chemistry_pour_sort.json')
         .readAsStringSync();
-    final a = s.indexOf('"id": "ps-u02-k004-b"');
-    final b = s.indexOf('"id": "ps-u02-k007-b"');
-    final txt = s.substring(a, b);
-    expect(txt.contains('红磷'), isFalse);
-    expect(txt.contains('镁'), isFalse);
-    expect(txt.contains('铁丝'), isTrue);
-    expect(txt.contains('木炭'), isTrue);
+    // ps-u02-k004-b 已在倒水整改中并掉（同知识点已有三合一覆盖）；
+    // 这里只确认它没有被原样加回来。
+    expect(s.contains('"id": "ps-u02-k004-b"'), isFalse);
   });
 }
