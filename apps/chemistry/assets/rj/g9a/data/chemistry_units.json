@@ -351,7 +351,7 @@
       "storyFilm": {
         "id": "chemistry.rj.g9a.u03.story",
         "title": "香味的旅行",
-        "url": "cd/cd-u3-story-01-39bea236-v1.mp4",
+        "url": "cd/cd-u3-story-01-a664a05c-v6.mp4",
         "durationSec": 137,
         "subtitles": [
           {
@@ -415,7 +415,7 @@
             "text": "分子、原子和离子"
           }
         ],
-        "version": 1
+        "version": 6
       }
     },
     {
@@ -513,8 +513,8 @@
       "storyFilm": {
         "id": "chemistry.rj.g9a.u04.story",
         "title": "一杯水的来历",
-        "url": "cd/cd-u4-story-01-3e3787ad-v2.mp4",
-        "durationSec": 148,
+        "url": "cd/cd-u4-story-01-804c3c1b-v10.mp4",
+        "durationSec": 147,
         "subtitles": [
           {
             "startMs": 0,
@@ -534,7 +534,7 @@
           {
             "startMs": 36050,
             "endMs": 47090,
-            "text": "过滤"
+            "text": "过滤：液体沿玻璃棒倒进漏斗"
           },
           {
             "startMs": 47090,
@@ -577,7 +577,7 @@
             "text": "水由氢、氧元素组成"
           }
         ],
-        "version": 2
+        "version": 10
       }
     },
     {
@@ -626,7 +626,76 @@
           "label": "搭建"
         }
       ],
-      "thumbnail": "images/units/unit05.svg"
+      "thumbnail": "images/units/unit05.svg",
+      "storyFilm": {
+        "id": "chemistry.rj.g9a.u05.story",
+        "title": "少掉的重量去哪了",
+        "url": "cd/cd-u5-story-01-03ff11fe-v7.mp4",
+        "durationSec": 150,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 11460,
+            "text": "学习化学反应的定量关系"
+          },
+          {
+            "startMs": 11460,
+            "endMs": 27790,
+            "text": "反应后变轻了"
+          },
+          {
+            "startMs": 27790,
+            "endMs": 37080,
+            "text": "气体跑到空气里了"
+          },
+          {
+            "startMs": 37080,
+            "endMs": 47870,
+            "text": "用密闭装置再做一次"
+          },
+          {
+            "startMs": 47870,
+            "endMs": 60910,
+            "text": "反应后质量没有变"
+          },
+          {
+            "startMs": 60910,
+            "endMs": 72830,
+            "text": "质量守恒定律"
+          },
+          {
+            "startMs": 72830,
+            "endMs": 84960,
+            "text": "原子重新组合"
+          },
+          {
+            "startMs": 84960,
+            "endMs": 95170,
+            "text": "原子的种类、数目、质量不变"
+          },
+          {
+            "startMs": 95170,
+            "endMs": 105130,
+            "text": "拉瓦锡的定量实验"
+          },
+          {
+            "startMs": 105130,
+            "endMs": 118380,
+            "text": "化学方程式"
+          },
+          {
+            "startMs": 118380,
+            "endMs": 133710,
+            "text": "配平化学方程式"
+          },
+          {
+            "startMs": 133710,
+            "endMs": 147670,
+            "text": "质量守恒，方程式要配平"
+          }
+        ],
+        "version": 7
+      }
     },
     {
       "unit": 6,
@@ -768,7 +837,76 @@
           "label": "排序"
         }
       ],
-      "thumbnail": "images/units/unit07.svg"
+      "thumbnail": "images/units/unit07.svg",
+      "storyFilm": {
+        "id": "chemistry.rj.g9a.u07.story",
+        "title": "熄灭一场小火",
+        "url": "cd/cd-u7-story-01-a11fe044-v8.mp4",
+        "durationSec": 142,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 10580,
+            "text": "学习燃料的燃烧"
+          },
+          {
+            "startMs": 10580,
+            "endMs": 23080,
+            "text": "燃烧需要三个条件"
+          },
+          {
+            "startMs": 23080,
+            "endMs": 39580,
+            "text": "探究燃烧的条件"
+          },
+          {
+            "startMs": 39580,
+            "endMs": 51160,
+            "text": "通入氧气，白磷燃烧"
+          },
+          {
+            "startMs": 51160,
+            "endMs": 64290,
+            "text": "灭火就是破坏燃烧的条件"
+          },
+          {
+            "startMs": 64290,
+            "endMs": 72920,
+            "text": "锅盖盖灭：隔绝空气"
+          },
+          {
+            "startMs": 72920,
+            "endMs": 82500,
+            "text": "用水浇灭：降温"
+          },
+          {
+            "startMs": 82500,
+            "endMs": 93330,
+            "text": "先拨119，再捂口鼻离开"
+          },
+          {
+            "startMs": 93330,
+            "endMs": 104540,
+            "text": "燃料要充分燃烧"
+          },
+          {
+            "startMs": 104540,
+            "endMs": 113670,
+            "text": "化石能源不可再生"
+          },
+          {
+            "startMs": 113670,
+            "endMs": 126630,
+            "text": "氢能、太阳能和风能"
+          },
+          {
+            "startMs": 126630,
+            "endMs": 139590,
+            "text": "先报警，火大捂口鼻离开"
+          }
+        ],
+        "version": 8
+      }
     }
   ]
 }

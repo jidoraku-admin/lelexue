@@ -316,27 +316,41 @@ class _GatePageState extends State<GatePage>
 
 /// 钥匙 [wrong] 和正确句子 [right] 比较，说出语法上哪一处不对（不说出正确写法）。
 String gateGrammarHint(String right, String wrong) {
-  List<String> toks(String x) => [
-    for (final t in x.split(RegExp(r'\s+')))
-      if (t.isNotEmpty) t,
-  ];
-  String bare(String t) => t.replaceAll(RegExp(r'[.,?!]'), '').toLowerCase();
+  // 先把缩写拆开再比较：I'm = I am，It's = It is，这样 I'm five years old. 和
+  // I am five year old. 才能对到真正错的词 year（EN-T-690）。
+  const contractions = {
+    "i'm": ['i', 'am'],
+    "it's": ['it', 'is'],
+    "that's": ['that', 'is'],
+    "what's": ['what', 'is'],
+    "he's": ['he', 'is'],
+    "she's": ['she', 'is'],
+    "don't": ['do', 'not'],
+  };
+  List<String> toks(String x) {
+    final out = <String>[];
+    for (final t in x.split(RegExp(r'\s+'))) {
+      if (t.isEmpty) continue;
+      final b = t.replaceAll(RegExp(r'[.,?!]'), '').toLowerCase();
+      out.addAll(contractions[b] ?? [b]);
+    }
+    return out;
+  }
+
   final a = toks(right), b = toks(wrong);
   if (a.length == b.length) {
-    final sameSet =
-        ([for (final t in a) bare(t)]..sort()).join(' ') ==
-        ([for (final t in b) bare(t)]..sort()).join(' ');
+    final sameSet = ([...a]..sort()).join(' ') == ([...b]..sort()).join(' ');
     if (sameSet) return '钥匙里的词都对，但顺序不对，读一读门牌句型，句子该怎么排？';
     for (var k = 0; k < a.length; k++) {
-      if (bare(a[k]) != bare(b[k])) {
-        return '钥匙里的「${bare(b[k])}」用得不对，和门牌句型对一对，这个词该换成什么形式？';
+      if (a[k] != b[k]) {
+        return '钥匙里的「${b[k]}」用得不对，和门牌句型对一对，这个词该换成什么形式？';
       }
     }
   }
   // 句子长短不同：指出第一处对不上的词。
   for (var k = 0; k < b.length; k++) {
-    if (k >= a.length || bare(a[k]) != bare(b[k])) {
-      return '钥匙里「${bare(b[k])}」这里和门牌句型对不上，是不是多了或少了一个词？';
+    if (k >= a.length || a[k] != b[k]) {
+      return '钥匙里「${b[k]}」这里和门牌句型对不上，是不是多了或少了一个词？';
     }
   }
   return '钥匙里的句子和门牌句型不一样，再对对门牌上的句型。';
