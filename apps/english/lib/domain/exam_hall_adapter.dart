@@ -21,16 +21,41 @@ ExamHallRound? examHallFromData({
 }) {
   final u = (examJson['units'] as Map?)?[unitKey] as Map?;
   if (u == null) return null;
-  final stages = <ExamStage>[];
+  // 摆放题库小（U1 只有 10 条），拼句题库大：先排好摆放式，再让拼句式避开摆放出过的句子，
+  // 这样同一句话不会在拼句式和摆放式里各出现一次（EN-T-680）。最后仍按任务顺序组装。
+  final tasks = <(int, Map, int)>[];
   var n = 0;
-  // 拼句后半场不重复前半场出过的句子（摆放题库只有 4～5 题，两式摆放允许重出，第二次是双指令）（EN-T-636）。
-  final usedSentences = <String>{};
-  final usedPrompts = <String>{};
   for (final t in (u['tasks'] as List? ?? const [])) {
     if (t is! Map) continue;
     final count = (t['count'] as num?)?.toInt() ?? 2;
     if (count < 1) continue;
-    final s = seed + n++;
+    tasks.add((count, t, seed + n++));
+  }
+  final byIndex = <int, ExamStage>{};
+  final usedPrompts = <String>{};
+  for (var k = 0; k < tasks.length; k++) {
+    final (count, t, s) = tasks[k];
+    if (t['kind'] != 'listen_place') continue;
+    final items = listenPlaceItemsFromJson(
+      listenPlaceJson,
+      unitKey,
+      seed: s,
+      count: count,
+      // 第三式用双指令（听两句摆两个），比课内单指令更有「考」的升级感。
+      doubled: t['doubled'] == true,
+      exclude: usedPrompts,
+    );
+    if (items.isEmpty) continue;
+    for (final i in items) {
+      usedPrompts.add(i.prompt);
+      if (i.also != null) usedPrompts.add(i.also!.prompt);
+    }
+    byIndex[k] = ListenPlaceStage(ListenPlaceRound(items: items, seed: s));
+  }
+  // 拼句后半场不重复前半场出过的句子，也避开摆放式的指令。
+  final usedSentences = <String>{...usedPrompts};
+  for (var k = 0; k < tasks.length; k++) {
+    final (count, t, s) = tasks[k];
     switch (t['kind']) {
       case 'word_drag':
         final items = wordDragItemsFromUnit(
@@ -40,7 +65,7 @@ ExamHallRound? examHallFromData({
           minLength: (t['minLen'] as num?)?.toInt() ?? 0,
         );
         if (items.isNotEmpty) {
-          stages.add(WordDragStage(WordDragRound(items: items, seed: s)));
+          byIndex[k] = WordDragStage(WordDragRound(items: items, seed: s));
         }
       case 'sentence_blocks':
         final items = sentenceBlocksItemsFromUnitJson(
@@ -52,29 +77,16 @@ ExamHallRound? examHallFromData({
         );
         if (items.isNotEmpty) {
           usedSentences.addAll([for (final i in items) i.sentence]);
-          stages.add(
-            SentenceBlocksStage(SentenceBlocksRound(items: items, seed: s)),
+          byIndex[k] = SentenceBlocksStage(
+            SentenceBlocksRound(items: items, seed: s),
           );
-        }
-      case 'listen_place':
-        final items = listenPlaceItemsFromJson(
-          listenPlaceJson,
-          unitKey,
-          seed: s,
-          count: count,
-          // 第三式用双指令（听两句摆两个），比课内单指令更有「考」的升级感。
-          doubled: t['doubled'] == true,
-          exclude: usedPrompts,
-        );
-        if (items.isNotEmpty) {
-          for (final i in items) {
-            usedPrompts.add(i.prompt);
-            if (i.also != null) usedPrompts.add(i.also!.prompt);
-          }
-          stages.add(ListenPlaceStage(ListenPlaceRound(items: items, seed: s)));
         }
     }
   }
+  final stages = <ExamStage>[
+    for (var k = 0; k < tasks.length; k++)
+      if (byIndex[k] != null) byIndex[k]!,
+  ];
   if (stages.isEmpty) return null;
   final scroll = u['scroll'] as Map?;
   return ExamHallRound(
