@@ -1,3 +1,4 @@
+import 'toc_fixture.dart';
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -22,7 +23,9 @@ import 'package:shared/progress/progress_store.dart';
 Map<String, dynamic> _json(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
 
-final _toc = TextbookToc.fromJson(_json('$testVolumeDir/toc.json'));
+// 本用例只拍「学了 N / M 课」：目录去掉 storyFilm，单元页顶部不出「看故事」卡片，
+// golden 不随接片变化（卡片本身见 unit_story_film_test）。
+final TextbookToc _toc = testTocWithoutStoryFilms();
 ChineseUnitData _unit(int n) =>
     ChineseUnitData.fromJson(_json('$testVolumeDir/chinese-unit$n.json'));
 

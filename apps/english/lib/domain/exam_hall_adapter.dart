@@ -23,6 +23,8 @@ ExamHallRound? examHallFromData({
   if (u == null) return null;
   final stages = <ExamStage>[];
   var n = 0;
+  // 拼句后半场不重复前半场出过的句子（摆放题库只有 4～5 题，两式摆放允许重出，第二次是双指令）（EN-T-636）。
+  final usedSentences = <String>{};
   for (final t in (u['tasks'] as List? ?? const [])) {
     if (t is! Map) continue;
     final count = (t['count'] as num?)?.toInt() ?? 2;
@@ -39,8 +41,11 @@ ExamHallRound? examHallFromData({
           unitJson,
           seed: s,
           count: count,
+          tier: t['tier'] as String?,
+          exclude: usedSentences,
         );
         if (items.isNotEmpty) {
+          usedSentences.addAll([for (final i in items) i.sentence]);
           stages.add(
             SentenceBlocksStage(SentenceBlocksRound(items: items, seed: s)),
           );
