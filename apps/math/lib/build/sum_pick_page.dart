@@ -90,7 +90,10 @@ class _SumPickPageState extends State<SumPickPracticePage> {
   int get _count => widget.items.length < widget.groupSize
       ? widget.items.length
       : widget.groupSize;
-  SumPickItem get _item => widget.items[_index];
+  // 再玩一组换题：题多于一组就接着往后取，不够就换起点（MA-185 ⑦）。
+  int _offset = 0;
+  SumPickItem get _item =>
+      widget.items[(_offset + _index) % widget.items.length];
   bool get _passed => _groups >= _item.needGroups;
 
   void _apply(SumPickRect rect) {
@@ -140,6 +143,8 @@ class _SumPickPageState extends State<SumPickPracticePage> {
   void _again() {
     setState(() {
       _replay = true;
+      final n = widget.items.length;
+      _offset = (_offset + (n > _count ? _count : 1)) % n;
       _tracker = MasteryTracker();
       _done.clear();
       _index = 0;
