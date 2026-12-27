@@ -568,7 +568,76 @@
         "lineClear": "assets/pep/g3a/data/math-g3-unit04-line-clear-items.json",
         "sumPick": "assets/pep/g3a/data/math-g3-unit04-sum-pick-items.json"
       },
-      "learnFile": "assets/pep/g3a/learn/unit04.json"
+      "learnFile": "assets/pep/g3a/learn/unit04.json",
+      "storyFilm": {
+        "id": "math.g3.v1.u04.story",
+        "title": "丰收节的果篮",
+        "url": "ma/ma-u4-story-01-769c8ccb-v1.mp4",
+        "durationSec": 149,
+        "subtitles": [
+          {
+            "startMs": 0,
+            "endMs": 9750,
+            "text": "学习多位数乘一位数"
+          },
+          {
+            "startMs": 9750,
+            "endMs": 19670,
+            "text": "口算：2个十乘3"
+          },
+          {
+            "startMs": 19670,
+            "endMs": 35210,
+            "text": "12是1个十和2个一"
+          },
+          {
+            "startMs": 35210,
+            "endMs": 44790,
+            "text": "口算24乘2"
+          },
+          {
+            "startMs": 44790,
+            "endMs": 56370,
+            "text": "写成竖式，从个位乘起"
+          },
+          {
+            "startMs": 56370,
+            "endMs": 69370,
+            "text": "满几十，就向前一位进几"
+          },
+          {
+            "startMs": 69370,
+            "endMs": 84000,
+            "text": "先估一估"
+          },
+          {
+            "startMs": 84000,
+            "endMs": 97920,
+            "text": "估算用来检查"
+          },
+          {
+            "startMs": 97920,
+            "endMs": 110460,
+            "text": "笔算乘法的两条方法"
+          },
+          {
+            "startMs": 110460,
+            "endMs": 119750,
+            "text": "0和任何数相乘都得0"
+          },
+          {
+            "startMs": 119750,
+            "endMs": 137710,
+            "text": "中间有0的乘法"
+          },
+          {
+            "startMs": 137710,
+            "endMs": 146880,
+            "text": "从个位乘起，满几十进几"
+          }
+        ],
+        "version": 1
+      }
     },
     {
       "no": 5,

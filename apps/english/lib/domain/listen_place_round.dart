@@ -110,10 +110,10 @@ class ListenPlaceRound {
             ),
         ],
         // 物品牌不写词：写了词就能对着中文位置名对号入座，不用听（重玩发现）。
-        // 每张牌都是同样的「指」，听到指令后把一张放到对应的位置，只放一个。
+        // 每张牌都是同样的「牌」，听到指令后把一张放到对应的位置，只放一个。
         parts: [
           for (var i = 0; i < opts.length; i++)
-            kit.DragPart(id: opts[i], kind: 'item', label: '指'),
+            kit.DragPart(id: opts[i], kind: 'item', label: '牌'),
         ],
         // 只放指令说的张数（单指令 1 张、双指令 2 张），且都放在被指的位置才算对；摆在别处、放了多张都不算，场景里看得见。
         judge: (pl) {
