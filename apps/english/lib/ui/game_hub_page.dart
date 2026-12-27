@@ -7,6 +7,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../data/caption_store.dart';
 import '../data/english_assets.dart';
+import '../domain/gate_round.dart';
 import '../domain/word_art_index.dart' show wordArtAssetFor;
 import '../domain/choose_question.dart';
 import '../domain/dialogue_question.dart';
@@ -16,7 +17,6 @@ import '../domain/lesson_play.dart';
 import '../domain/listen_choose_question.dart';
 import '../domain/read_along_consent_store.dart';
 import 'word_icon.dart';
-import '../domain/transform_question.dart';
 
 import 'cover_word_page.dart';
 import 'dialogue_branch_page.dart';
@@ -152,8 +152,11 @@ class _GameHubPageState extends State<GameHubPage> {
   Future<void> _probe() async {
     final checks = <String, Future<bool>>{
       '机关门': _hasQuestions(
-        GatePage.bankPathFor(assetPath),
-        (s) => parseTransformBank(s).length,
+        GatePage.dataPathFor(assetPath),
+        (s) => gateDoorsFromJson(
+          jsonDecode(s) as Map<String, dynamic>,
+          GatePage.unitKeyFor(assetPath),
+        ).length,
       ),
       '商店交易': _hasShopGoods(),
       '对话分支': _hasQuestions(

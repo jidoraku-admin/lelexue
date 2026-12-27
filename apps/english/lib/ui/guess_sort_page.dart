@@ -174,7 +174,8 @@ class _GuessSortPageState extends State<GuessSortPage> {
             firstTryCorrect: _firstTry,
             total: _placed,
             learned: [
-              for (final t in r.learned)
+              // 三组里同一个词可能出现多次，结算只列一次。
+              for (final t in {for (final t in r.learned) t.word: t}.values)
                 SettlementLearnedItem(
                   title: t.word,
                   explanation: t.hint.isNotEmpty
@@ -191,7 +192,7 @@ class _GuessSortPageState extends State<GuessSortPage> {
           subject: 'english',
           title: '分拣篮',
           phase: 1,
-          step: r.setIndex,
+          step: r.setIndex + 1,
           total: r.total,
           onClose: close,
           report: englishReportButton(gameId: 'guess_sort'),
@@ -199,7 +200,8 @@ class _GuessSortPageState extends State<GuessSortPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                s.title,
+                '第 ${r.setIndex + 1} / ${r.total} 组：${s.title}',
+                key: const ValueKey('guess-sort-round'),
                 textAlign: TextAlign.center,
                 style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 18),
               ),

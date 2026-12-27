@@ -1,0 +1,230 @@
+{
+ "edition": "pep",
+ "authored_by": "ai",
+ "validation": "passed",
+ "note": "机关门（EN-T-616）：每扇门有两条线索——门上的图（词）和门牌上的句型；三把钥匙里只有一把词和句型都对（keys[0] 是正确钥匙，页面按种子洗牌）。新单元只改此文件。",
+ "units": {
+  "unit1": {
+   "doors": [
+    {
+     "id": "u1-door1",
+     "word": "ear",
+     "pattern": "I have two ___.",
+     "keys": [
+      "I have two ears.",
+      "I have two hands.",
+      "I am two ears."
+     ],
+     "explain": "耳朵 ear 前面用 two，要用复数 ears。"
+    },
+    {
+     "id": "u1-door2",
+     "word": "friend",
+     "pattern": "You are my ___.",
+     "keys": [
+      "You are my friend.",
+      "You are my hand.",
+      "You is my friend."
+     ],
+     "explain": "You 后面用 are；这扇门画的是朋友 friend。"
+    },
+    {
+     "id": "u1-door3",
+     "word": "mouth",
+     "pattern": "I have a ___.",
+     "keys": [
+      "I have a mouth.",
+      "I have a hand.",
+      "I has a mouth."
+     ],
+     "explain": "I 后面用 have，不用 has；这扇门画的是嘴 mouth。"
+    }
+   ]
+  },
+  "unit2": {
+   "doors": [
+    {
+     "id": "u2-door1",
+     "word": "grandmother",
+     "pattern": "This is my ___.",
+     "keys": [
+      "This is my grandmother.",
+      "This is my grandfather.",
+      "This are my grandmother."
+     ],
+     "explain": "介绍人用 This is my ...；门上画的是祖母 grandmother。"
+    },
+    {
+     "id": "u2-door2",
+     "word": "sister",
+     "pattern": "Is this your ___?",
+     "keys": [
+      "Is this your sister?",
+      "Is this your brother?",
+      "Are this your sister?"
+     ],
+     "explain": "问「这是你的……吗」用 Is this your ...?；门上画的是姐妹 sister。"
+    },
+    {
+     "id": "u2-door3",
+     "word": "uncle",
+     "pattern": "I have an ___.",
+     "keys": [
+      "I have an uncle.",
+      "I have an aunt.",
+      "I have a uncle."
+     ],
+     "explain": "uncle 以元音开头，前面用 an；门上画的是叔叔 uncle。"
+    }
+   ]
+  },
+  "unit3": {
+   "doors": [
+    {
+     "id": "u3-door1",
+     "word": "cat",
+     "pattern": "It's a ___.",
+     "keys": [
+      "It's a cat.",
+      "It's a dog.",
+      "It's an cat."
+     ],
+     "explain": "cat 前面用 a；门上画的是猫 cat。"
+    },
+    {
+     "id": "u3-door2",
+     "word": "elephant",
+     "pattern": "It's an ___.",
+     "keys": [
+      "It's an elephant.",
+      "It's a lion.",
+      "It's a elephant."
+     ],
+     "explain": "elephant 以元音开头，前面用 an；门上画的是大象 elephant。"
+    },
+    {
+     "id": "u3-door3",
+     "word": "rabbit",
+     "pattern": "Do you have a ___?",
+     "keys": [
+      "Do you have a rabbit?",
+      "Do you have a panda?",
+      "Does you have a rabbit?"
+     ],
+     "explain": "you 前面的助动词用 Do；门上画的是兔子 rabbit。"
+    }
+   ]
+  },
+  "unit4": {
+   "doors": [
+    {
+     "id": "u4-door1",
+     "word": "apple",
+     "pattern": "I like ___.",
+     "keys": [
+      "I like apples.",
+      "I like bananas.",
+      "I likes apples."
+     ],
+     "explain": "I 后面用 like；门上画的是苹果 apple。"
+    },
+    {
+     "id": "u4-door2",
+     "word": "grape",
+     "pattern": "Do you like ___?",
+     "keys": [
+      "Do you like grapes?",
+      "Do you like oranges?",
+      "Does you like grapes?"
+     ],
+     "explain": "问「你喜欢……吗」用 Do you like ...?；门上画的是葡萄 grape。"
+    },
+    {
+     "id": "u4-door3",
+     "word": "water",
+     "pattern": "Plants need ___.",
+     "keys": [
+      "Plants need water.",
+      "Plants need sun.",
+      "Plants needs water."
+     ],
+     "explain": "Plants 是复数，need 不加 s；门上画的是水 water。"
+    }
+   ]
+  },
+  "unit5": {
+   "doors": [
+    {
+     "id": "u5-door1",
+     "word": "blue",
+     "pattern": "It's ___.",
+     "keys": [
+      "It's blue.",
+      "It's red.",
+      "It blue is."
+     ],
+     "explain": "回答颜色用 It's + 颜色；门上画的是蓝色 blue。"
+    },
+    {
+     "id": "u5-door2",
+     "word": "pink",
+     "pattern": "I like ___.",
+     "keys": [
+      "I like pink.",
+      "I like purple.",
+      "I likes pink."
+     ],
+     "explain": "I 后面用 like；门上画的是粉色 pink。"
+    },
+    {
+     "id": "u5-door3",
+     "word": "duck",
+     "pattern": "It's a yellow ___.",
+     "keys": [
+      "It's a yellow duck.",
+      "It's a yellow bear.",
+      "It's a duck yellow."
+     ],
+     "explain": "颜色词放在名词前面；门上画的是鸭子 duck。"
+    }
+   ]
+  },
+  "unit6": {
+   "doors": [
+    {
+     "id": "u6-door1",
+     "word": "five",
+     "pattern": "I'm ___ years old.",
+     "keys": [
+      "I'm five years old.",
+      "I'm six years old.",
+      "I am five year old."
+     ],
+     "explain": "说年龄用 I'm ... years old.；门上画的是数字 five。"
+    },
+    {
+     "id": "u6-door2",
+     "word": "ten",
+     "pattern": "I have ___ yuan.",
+     "keys": [
+      "I have ten yuan.",
+      "I have nine yuan.",
+      "I has ten yuan."
+     ],
+     "explain": "I 后面用 have；门上画的是数字 ten。"
+    },
+    {
+     "id": "u6-door3",
+     "word": "cake",
+     "pattern": "I eat ___.",
+     "keys": [
+      "I eat cake.",
+      "I eat eggs.",
+      "I eats cake."
+     ],
+     "explain": "I 后面的动词不加 s；门上画的是蛋糕 cake。"
+    }
+   ]
+  }
+ }
+}

@@ -13,35 +13,40 @@ void main() {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 900);
     final bank = jsonEncode({
-      'questions': [
-        for (var i = 1; i <= 3; i++)
-          {
-            'id': 'g$i',
-            'itemType': 'transform',
-            'level': 2,
-            'stem': {'text': 'I am a student. (变一般疑问句) $i'},
-            'answer': {
-              'kind': 'text',
-              'accepted': ['ok$i'],
-            },
-            'explanation': {'text': '把 am 提到句首：Are you a student?'},
-          },
-      ],
+      'units': {
+        'unit1': {
+          'doors': [
+            for (var i = 1; i <= 3; i++)
+              {
+                'id': 'g$i',
+                'word': 'ear',
+                'pattern': 'I have two ___.',
+                'keys': [
+                  'I have two ears.',
+                  'I have two hands.',
+                  'I am two ears.',
+                ],
+                'explain': 'ear 前面用 two，要用复数 ears。',
+              },
+          ],
+        },
+      },
     });
     await tester.pumpWidget(
       MaterialApp(
         debugShowCheckedModeBanner: false,
         home: GatePage(
           assetPath: 'assets/data/pep/unit1.json',
-          bankSource: bank,
+          doorsSource: bank,
+          seed: 1,
         ),
       ),
     );
     await tester.pumpAndSettle();
     for (var i = 1; i <= 3; i++) {
-      await tester.enterText(find.byKey(const Key('tf-input')), 'ok$i');
-      await tester.pump();
-      await tester.tap(find.byKey(const Key('tf-submit')));
+      await tester.tap(find.byKey(const Key('gate-key-I have two ears.')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('gate-next')));
       await tester.pumpAndSettle();
     }
     expect(find.byType(SettlementPanel), findsOneWidget);
