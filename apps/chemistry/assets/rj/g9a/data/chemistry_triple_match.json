@@ -1200,6 +1200,54 @@
       ]
     },
     {
+      "id": "tm-u03-k007-e",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 5,
+      "title": "三合一消除：钴、铬、钛的名称与符号",
+      "explain": "元素符号第一个字母大写、第二个字母小写，不要把 Co、Cr、Ti 写成全大写，也别把 Co（钴）和 CO（一氧化碳）弄混。",
+      "groups": [
+        {"id": "el5-co", "name": "钴", "symbol": "Co", "picture": "🔵", "reason": "钴元素的符号是 Co，第二个字母小写，含钴的化合物能让玻璃和陶瓷呈现蓝色。"},
+        {"id": "el5-cr", "name": "铬", "symbol": "Cr", "picture": "🚰", "reason": "铬元素的符号是 Cr，第二个字母小写，水龙头表面镀的亮闪闪的一层就是铬。"},
+        {"id": "el5-ti", "name": "钛", "symbol": "Ti", "picture": "👓", "reason": "钛元素的符号是 Ti，第二个字母小写，钛合金又轻又结实，常用来做眼镜架。"}
+      ]
+    },
+    {
+      "id": "tm-u03-k007-f",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 6,
+      "title": "三合一消除：硅、磷、氟的名称与符号",
+      "explain": "元素符号只有一个字母时要大写，硅是 Si（两个字母，第二个小写），磷是 P，氟是 F；别把磷 P 和硫 S 弄混。",
+      "groups": [
+        {"id": "el6-si", "name": "硅", "symbol": "Si", "picture": "💻", "reason": "硅元素的符号是 Si，第二个字母小写，硅是制作芯片的重要材料。"},
+        {"id": "el6-p", "name": "磷", "symbol": "P", "picture": "🔥", "reason": "磷元素的符号是 P，只有一个字母要大写，红磷燃烧会产生大量白烟。"},
+        {"id": "el6-f", "name": "氟", "symbol": "F", "picture": "🦷", "reason": "氟元素的符号是 F，只有一个字母要大写，含氟牙膏能帮助预防龋齿。"}
+      ]
+    },
+    {
+      "id": "tm-u03-k007-g",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 7,
+      "title": "三合一消除：硼、钨、溴的名称与符号",
+      "explain": "元素符号第一个字母大写、第二个小写：硼是 B（只有一个字母），钨是 W（来自拉丁名，别写成 Wu），溴是 Br。",
+      "groups": [
+        {"id": "el7-b", "name": "硼", "symbol": "B", "picture": "🧪", "reason": "硼元素的符号是 B，只有一个字母要大写，硼砂和硼酸常用在玻璃器皿的制造里。"},
+        {"id": "el7-w", "name": "钨", "symbol": "W", "picture": "💡", "reason": "钨元素的符号是 W，钨的熔点很高，所以常用来做白炽灯的灯丝。"},
+        {"id": "el7-br", "name": "溴", "symbol": "Br", "picture": "🧴", "reason": "溴元素的符号是 Br，第二个字母小写，溴是常温下少见的红棕色液态非金属。"}
+      ]
+    },
+    {
+      "id": "tm-u03-k007-h",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 8,
+      "title": "三合一消除：硒、镉、铋的名称与符号",
+      "explain": "元素符号第一个字母大写、第二个小写：硒是 Se，镉是 Cd，铋是 Bi，三个都是两个字母，别把第二个字母也写成大写。",
+      "groups": [
+        {"id": "el8-se", "name": "硒", "symbol": "Se", "picture": "🥜", "reason": "硒元素的符号是 Se，第二个字母小写，硒是人体需要的微量元素。"},
+        {"id": "el8-cd", "name": "镉", "symbol": "Cd", "picture": "🔋", "reason": "镉元素的符号是 Cd，第二个字母小写，镍镉电池里用到镉，镉有毒，废电池要回收。"},
+        {"id": "el8-bi", "name": "铋", "symbol": "Bi", "picture": "💊", "reason": "铋元素的符号是 Bi，第二个字母小写，铋的化合物可以做治疗胃病的药物。"}
+      ]
+    },
+    {
       "id": "tm-u02-k003",
       "knowledgePointId": "chemistry.g9.v1.u02.k003",
       "level": 1,
