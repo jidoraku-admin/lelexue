@@ -66,4 +66,13 @@ void main() {
     await t.pump();
     expect(find.textContaining('应用题 2'), findsOneWidget);
   });
+
+  testWidgets('golden：应用挑战结算页（下一步、学到了什么、再玩一组）', (t) async {
+    await _pump(t, const Size(390, 844), 3);
+    await _answer(t, 3);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/ma183_apply_settlement.png'),
+    );
+  });
 }
