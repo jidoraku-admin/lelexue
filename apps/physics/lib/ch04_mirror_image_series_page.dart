@@ -103,6 +103,7 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
           Expanded(
             child: Ch04MirrorImageObservationPage(
               data: d,
+              showSettlement: false,
               onCompared: (ok) => setState(() {
                 _predictionOk = ok;
                 _observed = true;

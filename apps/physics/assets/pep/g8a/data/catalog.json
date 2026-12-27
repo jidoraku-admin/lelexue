@@ -109,71 +109,71 @@
       "storyFilm": {
         "id": "physics.pep.g8a.ch01.story",
         "title": "赛道上的争论",
-        "url": "ph/ph-ch1-story-01-af5fd510-v2.mp4",
-        "durationSec": 76,
+        "url": "ph/ph-ch1-story-01-bad583b0-v5.mp4",
+        "durationSec": 97,
         "subtitles": [
           {
             "startMs": 0,
-            "endMs": 9667,
+            "endMs": 9630,
             "text": "学习测量与速度"
           },
           {
-            "startMs": 9667,
-            "endMs": 15125,
+            "startMs": 9630,
+            "endMs": 17710,
             "text": "刻度尺的使用"
           },
           {
-            "startMs": 15125,
-            "endMs": 21125,
+            "startMs": 17710,
+            "endMs": 25170,
             "text": "时间的测量"
           },
           {
-            "startMs": 21125,
-            "endMs": 26958,
+            "startMs": 25170,
+            "endMs": 34210,
             "text": "多次测量求平均值"
           },
           {
-            "startMs": 26958,
-            "endMs": 31917,
+            "startMs": 34210,
+            "endMs": 39130,
             "text": "参照物的选择"
           },
           {
-            "startMs": 31917,
-            "endMs": 39125,
+            "startMs": 39130,
+            "endMs": 46340,
             "text": "参照物不同，结论不同"
           },
           {
-            "startMs": 39125,
-            "endMs": 43125,
+            "startMs": 46340,
+            "endMs": 53420,
             "text": "路程相同，比时间"
           },
           {
-            "startMs": 43125,
-            "endMs": 47625,
+            "startMs": 53420,
+            "endMs": 60500,
             "text": "时间相同，比路程"
           },
           {
-            "startMs": 47625,
-            "endMs": 53167,
+            "startMs": 60500,
+            "endMs": 68460,
             "text": "速度的计算"
           },
           {
-            "startMs": 53167,
-            "endMs": 61583,
+            "startMs": 68460,
+            "endMs": 76880,
             "text": "匀速直线运动"
           },
           {
-            "startMs": 61583,
-            "endMs": 68583,
+            "startMs": 76880,
+            "endMs": 87050,
             "text": "平均速度"
           },
           {
-            "startMs": 68583,
-            "endMs": 73542,
+            "startMs": 87050,
+            "endMs": 94590,
             "text": "测量带来答案"
           }
         ],
-        "version": 2
+        "version": 5
       }
     },
     {
@@ -261,71 +261,71 @@
       "storyFilm": {
         "id": "physics.pep.g8a.ch02.story",
         "title": "消失的回声",
-        "url": "ph/ph-ch2-story-01-42dca533-v2.mp4",
-        "durationSec": 76,
+        "url": "ph/ph-ch2-story-01-5bcbd451-v4.mp4",
+        "durationSec": 82,
         "subtitles": [
           {
             "startMs": 0,
-            "endMs": 5042,
+            "endMs": 6040,
             "text": "学习声音的奥秘"
           },
           {
-            "startMs": 5042,
-            "endMs": 11542,
+            "startMs": 6040,
+            "endMs": 12960,
             "text": "回声消失了"
           },
           {
-            "startMs": 11542,
-            "endMs": 16583,
+            "startMs": 12960,
+            "endMs": 17170,
             "text": "贴着岩石喊"
           },
           {
-            "startMs": 16583,
-            "endMs": 24250,
+            "startMs": 17170,
+            "endMs": 25210,
             "text": "回声和原声混在一起"
           },
           {
-            "startMs": 24250,
-            "endMs": 29292,
+            "startMs": 25210,
+            "endMs": 30420,
             "text": "退远再喊"
           },
           {
-            "startMs": 29292,
-            "endMs": 34333,
+            "startMs": 30420,
+            "endMs": 35880,
             "text": "晚0.1秒以上才分得清"
           },
           {
-            "startMs": 34333,
-            "endMs": 39375,
-            "text": "土电话"
+            "startMs": 35880,
+            "endMs": 41510,
+            "text": "找到一个土电话"
           },
           {
-            "startMs": 39375,
-            "endMs": 44417,
+            "startMs": 41510,
+            "endMs": 46510,
             "text": "固体也能传声"
           },
           {
-            "startMs": 44417,
-            "endMs": 49458,
+            "startMs": 46510,
+            "endMs": 51970,
             "text": "声音由振动产生"
           },
           {
-            "startMs": 49458,
-            "endMs": 54500,
+            "startMs": 51970,
+            "endMs": 57800,
             "text": "振幅越大，响度越大"
           },
           {
-            "startMs": 54500,
-            "endMs": 66833,
+            "startMs": 57800,
+            "endMs": 70510,
             "text": "控制噪声三方面"
           },
           {
-            "startMs": 66833,
-            "endMs": 73750,
+            "startMs": 70510,
+            "endMs": 79680,
             "text": "声音靠介质传播"
           }
         ],
-        "version": 2
+        "version": 4
       }
     },
     {

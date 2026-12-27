@@ -58,7 +58,9 @@ void main() {
     await t.tap(find.byKey(const Key('lesson-step-challenge')));
     await t.pumpAndSettle();
     expect(find.text('第 1 课 闯一闯'), findsOneWidget);
-    expect(find.byKey(const Key('map-stage-observe')), findsOneWidget);
+    // MA-187：本课没有操作玩法时，闯＝应用挑战，不再是基础练习同一套题。
+    expect(find.byKey(const Key('map-stage-apply')), findsOneWidget);
+    expect(find.byKey(const Key('map-stage-observe')), findsNothing);
   });
 
   for (final size in const [Size(390, 844), Size(360, 640)]) {

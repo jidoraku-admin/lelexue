@@ -18,3 +18,8 @@
 
 ## 后端
 无需更新后端；400 是客户端字段不合格。
+
+## 语文、化学核查（只读，S-81-b 收尾）
+- 语文：`apps/chinese/lib/entry.dart:1049` 学=`lessonLearned`、练=六步任一步≥1★、闯=工坊通关，各灯只认自己的事实，不借别步或旧关星数；本次走查未见同类现象，暂无需接入行。
+- 化学：`apps/chemistry/lib/entry.dart:847` 学=`_learn.isLearned`、练=星数≥1、闯=`_challenge.isCleared`；单元计数 `unit_lessons_done.dart` 的 `done` 与课卡口径一致。未见同类现象，暂无需接入行。
+- 两科后续若要统一，可改走 `judgeLessonLamps`，属可选整理，不阻塞；由各科对话视需要自提。

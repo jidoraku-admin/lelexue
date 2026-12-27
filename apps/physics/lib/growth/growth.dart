@@ -6,9 +6,8 @@
 import 'dart:convert';
 
 import 'package:shared/core/core.dart';
-import 'package:shared/progress/progress_store.dart';
-
 import 'package:shared/progress/lesson_lamps.dart';
+import 'package:shared/progress/progress_store.dart';
 
 import '../core/catalog.dart';
 import '../data/knowledge_points.dart';
@@ -185,19 +184,48 @@ class PhysicsMasteryPublisher {
   }
 }
 
-/// 闯关对应的掌握：P2 为应用（2★），其余为识别（1★）；知识点 id 的单元码来自目录中该闯关所在单元。
+/// 把「单元码 + 来源键」映射成服务端接受的知识点 id（PH-IN-155）：
+/// `physics.g8.v1.uNN.kNNN`。单元码如 ch03 → u03；来源键 p1～p9 → k001～k009（与知识点表的
+/// Boss 考点序号一致），boss → k900，其余（玩法页、关卡 id）按键稳定散列到 k100～k899。
+/// 同一来源键永远得到同一 id；结果必过 [isServerAcceptableKnowledgePointId]。
+String physicsKnowledgePointId(String unitCode, String key) {
+  final n = int.tryParse(unitCode.replaceAll(RegExp(r'\D'), '')) ?? 0;
+  final unit = (n < 1 ? 1 : (n > 99 ? 99 : n)).toString().padLeft(2, '0');
+  final slice = RegExp(r'^p([1-9])$').firstMatch(key);
+  final int k;
+  if (slice != null) {
+    k = int.parse(slice.group(1)!);
+  } else if (key == 'boss') {
+    k = 900;
+  } else {
+    var h = 0x811c9dc5;
+    for (final c in key.codeUnits) {
+      h = ((h ^ c) * 0x01000193) & 0xffffffff;
+    }
+    k = 100 + h % 800;
+  }
+  return 'physics.g8.v1.u$unit.k${k.toString().padLeft(3, '0')}';
+}
+
+/// 闯关对应的掌握：P2 为应用（2★），其余为识别（1★）；单元码来自目录中该闯关所在单元。
 List<MasteryGrant> grantsForSlice(String sliceName) {
   final unit = PhysicsCatalog.current.units.firstWhere(
     (u) => u.steps.any((s) => s.type == 'slice' && s.level == sliceName),
   );
-  return sliceName == 'p2'
-      ? [MasteryGrant('physics.${unit.code}.p2', 2)]
-      : [MasteryGrant('physics.${unit.code}.$sliceName', 1)];
+  return [
+    MasteryGrant(
+      physicsKnowledgePointId(unit.code, sliceName),
+      sliceName == 'p2' ? 2 : 1,
+    ),
+  ];
 }
 
 /// 章 Boss 通过记应用级（2★）。
 List<MasteryGrant> grantsForBoss(int chapter) => [
-  MasteryGrant('physics.${PhysicsCatalog.current.unitKey(chapter)}.boss', 2),
+  MasteryGrant(
+    physicsKnowledgePointId(PhysicsCatalog.current.unitKey(chapter), 'boss'),
+    2,
+  ),
 ];
 
 /// 把本地授予（`physics.<单元码>.<关卡/页面/boss>`）换成服务端接受的知识点 id（PH-IN-155）。
@@ -216,3 +244,7 @@ String? serverKnowledgePointId(KnowledgePointTable? table, String localId) {
   final hit = inUnit.where((p) => p.bossPoint == key).firstOrNull ?? inUnit.first;
   return isServerAcceptableKnowledgePointId(hit.id) ? hit.id : null;
 }
+
+/// 发送前自检：不合格的 id 服务端必回 400，重试无意义，丢弃不入队。
+bool physicsGrantSendable(MasteryGrant g) =>
+    isServerAcceptableKnowledgePointId(g.knowledgePointId);

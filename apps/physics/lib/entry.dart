@@ -260,6 +260,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     var next = _growth;
     final before = next.level;
     for (final g in grants) {
+      if (!physicsGrantSendable(g)) continue;
       final (n, isNew) = next.record(g);
       if (isNew) {
         final id = serverKnowledgePointId(_kpTable, g.knowledgePointId);
@@ -437,7 +438,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         PhysicsSettleScope(
           onSettled: (r) => _grant([
             MasteryGrant(
-              'physics.${PhysicsCatalog.current.unit(chapter).code}.${level.id}',
+              physicsKnowledgePointId(
+                PhysicsCatalog.current.unit(chapter).code,
+                level.id,
+              ),
               _settleLevel(r),
             ),
           ]),
@@ -502,7 +506,12 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   ) {
     if (!mounted) return;
     if (lesson > 0) _update(_progress.withLessonStep(ch, lesson, page));
-    _grant([MasteryGrant('physics.$unitCode.$page', _settleLevel(results))]);
+    _grant([
+      MasteryGrant(
+        physicsKnowledgePointId(unitCode, page),
+        _settleLevel(results),
+      ),
+    ]);
   }
 
   static int _settleLevel(List<bool> r) =>

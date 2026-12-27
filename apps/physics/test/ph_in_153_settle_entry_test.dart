@@ -3,6 +3,7 @@ import 'package:lelexue_physics/entry.dart';
 import 'package:lelexue_physics/physics_settlement.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/lesson_lamps.dart';
 
 import 'support/unlocked_storage.dart';
 
@@ -52,5 +53,13 @@ void main() {
     expect(sent, isNotEmpty);
     expect(sent.first['subject'], 'physics');
     expect(sent.first['knowledgePointId'], matches(RegExp(r'^physics\.g8\.v1\.u\d{2}\.k\d{3}$')));
+    // PH-IN-155：本地模拟服务端校验，每条上报的知识点 id 都须被接受（否则服务端回 400）。
+    for (final p in sent) {
+      expect(
+        isServerAcceptableKnowledgePointId(p['knowledgePointId']! as String),
+        isTrue,
+        reason: '${p['knowledgePointId']}',
+      );
+    }
   });
 }
