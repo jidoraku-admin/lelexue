@@ -318,7 +318,96 @@
      "skim": true
     }
    ],
-   "thumb": "thumb/unit4.svg"
+   "thumb": "thumb/unit4.svg",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u04.story",
+    "title": "许愿瓶的小脾气",
+    "url": "ch/ch-u4-story-01-5efc7696-v1.mp4",
+    "durationSec": 137,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 8420,
+      "text": "读童话，编童话"
+     },
+     {
+      "startMs": 8420,
+      "endMs": 13880,
+      "text": "树下冒出一只小瓶子"
+     },
+     {
+      "startMs": 13880,
+      "endMs": 22210,
+      "text": "会说话的许愿瓶"
+     },
+     {
+      "startMs": 22210,
+      "endMs": 31920,
+      "text": "第一个愿望走了样"
+     },
+     {
+      "startMs": 31920,
+      "endMs": 39800,
+      "text": "大苹果滚个不停"
+     },
+     {
+      "startMs": 39800,
+      "endMs": 46470,
+      "text": "童话的想象真奇妙"
+     },
+     {
+      "startMs": 46470,
+      "endMs": 53720,
+      "text": "葫芦变宝贝，蟋蟀去旅行"
+     },
+     {
+      "startMs": 53720,
+      "endMs": 62470,
+      "text": "自己动手更踏实"
+     },
+     {
+      "startMs": 62470,
+      "endMs": 72010,
+      "text": "小芽自己浇菜园"
+     },
+     {
+      "startMs": 72010,
+      "endMs": 81720,
+      "text": "善良又真诚"
+     },
+     {
+      "startMs": 81720,
+      "endMs": 93430,
+      "text": "想一想谁善良、谁真诚"
+     },
+     {
+      "startMs": 93430,
+      "endMs": 100720,
+      "text": "编童话，先选词语"
+     },
+     {
+      "startMs": 100720,
+      "endMs": 110100,
+      "text": "有谁？在哪？发生什么？"
+     },
+     {
+      "startMs": 110100,
+      "endMs": 116350,
+      "text": "故事有头有尾"
+     },
+     {
+      "startMs": 116350,
+      "endMs": 124390,
+      "text": "题目居中，改一改"
+     },
+     {
+      "startMs": 124390,
+      "endMs": 134520,
+      "text": "读童话，编童话"
+     }
+    ],
+    "version": 1
+   }
   },
   {
    "unit": 5,
@@ -337,7 +426,86 @@
     }
    ],
    "thumb": "thumb/unit5.svg",
-   "kind": "习作单元"
+   "kind": "习作单元",
+   "storyFilm": {
+    "id": "chinese.tongbian.g3a.u05.story",
+    "title": "草地换衣服了",
+    "url": "ch/ch-u5-story-01-84def556-v1.mp4",
+    "durationSec": 115,
+    "subtitles": [
+     {
+      "startMs": 0,
+      "endMs": 8420,
+      "text": "留心观察，写下发现"
+     },
+     {
+      "startMs": 8420,
+      "endMs": 16550,
+      "text": "早上，草地是绿的"
+     },
+     {
+      "startMs": 16550,
+      "endMs": 21300,
+      "text": "中午，草地变金黄"
+     },
+     {
+      "startMs": 21300,
+      "endMs": 27130,
+      "text": "傍晚，又变绿了"
+     },
+     {
+      "startMs": 27130,
+      "endMs": 35460,
+      "text": "蹲下来，凑近看"
+     },
+     {
+      "startMs": 35460,
+      "endMs": 42210,
+      "text": "花张开，草地金黄"
+     },
+     {
+      "startMs": 42210,
+      "endMs": 53090,
+      "text": "花合拢，草地变绿"
+     },
+     {
+      "startMs": 53090,
+      "endMs": 60590,
+      "text": "按顺序，看变化"
+     },
+     {
+      "startMs": 60590,
+      "endMs": 69260,
+      "text": "看清颜色和样子"
+     },
+     {
+      "startMs": 69260,
+      "endMs": 78890,
+      "text": "抓住动作"
+     },
+     {
+      "startMs": 78890,
+      "endMs": 89770,
+      "text": "用眼看，耳听，手摸，鼻闻"
+     },
+     {
+      "startMs": 89770,
+      "endMs": 100270,
+      "text": "用几句话写下来"
+     },
+     {
+      "startMs": 100270,
+      "endMs": 106150,
+      "text": "读一读，改一改"
+     },
+     {
+      "startMs": 106150,
+      "endMs": 112320,
+      "text": "留心观察有发现"
+     }
+    ],
+    "version": 1
+   }
   },
   {
    "unit": 6,
