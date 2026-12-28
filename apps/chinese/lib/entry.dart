@@ -696,6 +696,14 @@ class _ChineseEntryState extends State<ChineseEntry> {
     if ((u.xpGained > 0 || batch != null) && mounted) setState(() {});
   };
 
+  /// CH-209：听写每个字写完（第一次就写对 = 对，选过「再看看」= 错）按「单元·dictation」计入成长；
+  /// 听写是单元级玩法，不点亮某一课的练灯，也不写课步骤。
+  void Function(String char, bool correct) _dictationReporter(int unit) {
+    final r = _reporter(unit, 'dictation');
+    return (ch, ok) =>
+        r(GameAnswer(itemId: 'dictation-$ch', correct: ok, durationMs: 0));
+  }
+
   /// 完成一步：按课的步骤写 `lesson<N>.<step>`；单元阅读（[lesson] 为空）写原步骤名。
   void _complete(int unit, String step, {int? lesson, List<String>? kps}) {
     final key = lesson == null ? step : lessonStepKey(lesson, step);
@@ -1255,6 +1263,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   if (l.charCards[c] != null) l.charCards[c]!,
               ],
               onSpeakChar: CharVoice.ready ? _charVoice.play : null,
+              onCharResult: _dictationReporter(_unit),
               onExit: () => Navigator.of(context).maybePop(),
             ),
           ),
@@ -1286,6 +1295,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
               cards: cards,
               rng: Random(),
               onSpeakChar: CharVoice.ready ? _charVoice.play : null,
+              onCharResult: _dictationReporter(_unit),
               onExit: () => Navigator.of(context).maybePop(),
             ),
           ),
@@ -1310,7 +1320,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
             onPressed: () => _push(
               SpotPage(
                 passages: spot,
-                onAnswer: widget.onAnswer,
+                onAnswer: _reporter(_unit, 'spot'),
                 onExit: () => Navigator.of(context).maybePop(),
               ),
             ),
@@ -1319,14 +1329,14 @@ class _ChineseEntryState extends State<ChineseEntry> {
       // 字词连线（趣味 3 分、不合格）由课内「配对消除 · 字词」取代，同一批本单元字词数据。
       for (final g in pinyinGroups(_pointGroups, unit: _unit))
         if (!isWordLinkGroup(g) &&
-            buildTextbookPointMatchConfig(g, widget.onAnswer) != null)
+            buildTextbookPointMatchConfig(g, _reporter(_unit, 'link')) != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: LxButton.secondary(
               key: ValueKey('lesson-point-match-${g.id}'),
               label: pointMatchLabel(g),
               onPressed: () {
-                final cfg = buildTextbookPointMatchConfig(g, widget.onAnswer);
+                final cfg = buildTextbookPointMatchConfig(g, _reporter(_unit, 'link'));
                 if (cfg == null) return;
                 // 字音连线趣味 3 分、不合格：同一批字音数据改用已合格的配对消除。
                 _push(
@@ -1385,7 +1395,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
             onPressed: () => _push(
               SpotPage(
                 passages: spot,
-                onAnswer: widget.onAnswer,
+                onAnswer: _reporter(_unit, 'spot'),
                 onExit: () => Navigator.of(context).maybePop(),
               ),
             ),
@@ -1434,14 +1444,14 @@ class _ChineseEntryState extends State<ChineseEntry> {
             ),
           ),
         if (!isWordLinkGroup(g) &&
-            buildTextbookPointMatchConfig(g, widget.onAnswer) != null)
+            buildTextbookPointMatchConfig(g, _reporter(_unit, 'link')) != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: LxButton.secondary(
               key: ValueKey('point-match-${g.id}'),
               label: pointMatchLabel(g),
               onPressed: () {
-                final cfg = buildTextbookPointMatchConfig(g, widget.onAnswer);
+                final cfg = buildTextbookPointMatchConfig(g, _reporter(_unit, 'link'));
                 if (cfg == null) return;
                 // 字音连线趣味 3 分、不合格：同一批字音数据改用已合格的配对消除。
                 _push(
