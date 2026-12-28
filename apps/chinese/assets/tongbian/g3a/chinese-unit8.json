@@ -2656,6 +2656,50 @@
           "沙"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr59",
+        "lesson": 26,
+        "sentence": "院子里的水___里养着几条金鱼。",
+        "options": [
+          "江",
+          "缸",
+          "钢"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr60",
+        "lesson": 26,
+        "sentence": "雨后路过泥地，裤脚上___满了泥点。",
+        "options": [
+          "占",
+          "沾",
+          "钻"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr61",
+        "lesson": 26,
+        "sentence": "这件事发生后，警察请来了___探帮忙破案。",
+        "options": [
+          "贞",
+          "值",
+          "侦"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr62",
+        "lesson": 26,
+        "sentence": "一___鲜花插在花瓶里，十分好看。",
+        "options": [
+          "束",
+          "速",
+          "柬"
+        ],
+        "answerIndex": 0
       }
     ]
   },
