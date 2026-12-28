@@ -128,6 +128,14 @@ class _KnowledgePointRow extends StatelessWidget {
     );
   }
 
+  bool _has(int level) => events.any(
+    (e) =>
+        e.subject == SubjectCode.chemistry &&
+        e.userId == scoring.userId &&
+        e.knowledgePointId == kp.id &&
+        e.level == level,
+  );
+
   String _statusOf(int level) {
     final fromEvent = events.any(
       (e) =>
@@ -136,7 +144,12 @@ class _KnowledgePointRow extends StatelessWidget {
           e.knowledgePointId == kp.id &&
           e.level == level,
     );
-    return fromEvent || scoring.isMastered(kp.id, level) ? '已掌握' : '未掌握';
+    if (fromEvent || scoring.isMastered(kp.id, level)) return '已掌握';
+    // 3★ 要在 2★ 达成后隔一天再答对一次复习题才算掌握：只改显示，判定不变。
+    if (level == 3 && (_has(2) || scoring.isMastered(kp.id, 2))) {
+      return '未掌握（2★ 已达成，隔一天再答对一次复习题就掌握）';
+    }
+    return '未掌握';
   }
 }
 
