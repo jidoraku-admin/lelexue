@@ -99,7 +99,7 @@ class _AtomPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2
       ..color = const Color(0xFF9FB4D1);
-    final radii = [52.0, 72.0, 92.0, 98.0];
+    final radii = [44.0, 62.0, 80.0, 96.0];
     for (var i = 0; i < math.max(shells.length, 2); i++) {
       canvas.drawCircle(c, radii[i], ring);
     }
@@ -112,10 +112,10 @@ class _AtomPainter extends CustomPainter {
       }
     }
     // 原子核：质子（红）与中子（灰）按个数排在核里。
-    canvas.drawCircle(c, 34, Paint()..color = const Color(0xFFFFF3E0));
+    canvas.drawCircle(c, 30, Paint()..color = const Color(0xFFFFF3E0));
     canvas.drawCircle(
       c,
-      34,
+      30,
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5
@@ -125,7 +125,7 @@ class _AtomPainter extends CustomPainter {
     for (var i = 0; i < total; i++) {
       final r = 5.0 * math.sqrt(i + 0.5) * 1.6;
       final a = i * 2.399963;
-      final pos = c + Offset(math.cos(a), math.sin(a)) * math.min(r, 27);
+      final pos = c + Offset(math.cos(a), math.sin(a)) * math.min(r, 24);
       canvas.drawCircle(
         pos,
         4,
