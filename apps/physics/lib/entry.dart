@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/services.dart' show rootBundle;
 
 import 'pitch_studio/pitch_studio_page.dart';
 import 'learn/learn_sim_registry.dart';
@@ -290,7 +289,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         .then((_) {
           _initRepos();
           _loadStored();
-          KnowledgePointRepository(rootBundle).load().then((t) {
+          KnowledgePointRepository(PhysicsAssetBundle()).load().then((t) {
             _kpTable = t;
           }, onError: (Object _) {});
           (widget.hubTexts ?? loadHubTexts()).then((h) {
