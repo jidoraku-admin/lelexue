@@ -122,15 +122,24 @@ class _Ch03BoilingObservationPageState
       children: [
         Text(obs.prompt),
         const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
+        Row(
           children: [
             for (final p in BoilingPrediction.values)
-              LxButton.secondary(
-                key: Key('boil-predict-${p.name}'),
-                onPressed: _predicted ? null : () => _predict(p),
-                label: obs.predictionLabel(p),
-                expand: false,
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: KeyedSubtree(
+                    key: Key('boil-predict-${p.name}'),
+                    child: ChoiceTile(
+                      subject: 'physics',
+                      label: obs.predictionLabel(p),
+                      state: _prediction == p
+                          ? ChoiceState.selected
+                          : ChoiceState.normal,
+                      onTap: _predicted ? null : () => _predict(p),
+                    ),
+                  ),
+                ),
               ),
           ],
         ),
