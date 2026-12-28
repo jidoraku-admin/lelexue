@@ -28,6 +28,10 @@ Uri? parseDataPlatformBaseUrl(String raw) {
 /// 取当前会话令牌；未登录返回 null（hub-contract.md §9.1）。
 typedef SessionTokenGetter = String? Function();
 
+/// 401 后取别的标签页换发的新令牌（S-81-k AuthController.renewToken）；
+/// 返回与失败令牌不同的非空值才重发，null 表示真失效。
+typedef RenewToken = Future<String?> Function(String? failed);
+
 /// 进度分单元上传：unit 为 `chemistry:uNN`（§9.3，≤32 字符）。
 String chemistryProgressUnit(int unit) =>
     'chemistry:u${unit.toString().padLeft(2, '0')}';
@@ -87,8 +91,11 @@ class ChemistryPlatformSync {
     required this.userId,
     required this.baseUrl,
     required this.sessionToken,
+    this.renewToken,
     http.Client? client,
   }) : _client = client ?? http.Client();
+
+  final RenewToken? renewToken;
 
   final UserId userId;
   final Uri baseUrl;
@@ -172,19 +179,15 @@ class ChemistryPlatformSync {
     final token = sessionToken();
     if (token == null || token.isEmpty) return _Result.noToken;
     if (_rejectedToken == token) return _Result.noToken;
-    final base = baseUrl.toString().replaceAll(RegExp(r'/+$'), '');
     try {
-      final res = await _client
-          .post(
-            Uri.parse('$base$path'),
-            headers: {
-              'content-type': 'application/json',
-              'authorization': 'Bearer $token',
-            },
-            body: jsonEncode(body),
-          )
-          .timeout(const Duration(seconds: 10));
-      final code = res.statusCode;
+      var code = await _send(path, body, token);
+      // 401：令牌可能被别的标签页换发；取新令牌重发一次（C-IN-262），仍 401 才算失效。
+      if (code == 401 && renewToken != null) {
+        final fresh = await renewToken!(token);
+        if (fresh != null && fresh.isNotEmpty && fresh != token) {
+          code = await _send(path, body, fresh);
+        }
+      }
       if (code >= 200 && code < 300) return _Result.ok;
       if (code == 401) {
         _rejectedToken = token;
@@ -195,6 +198,21 @@ class ChemistryPlatformSync {
     } catch (_) {
       return _Result.retry;
     }
+  }
+
+  Future<int> _send(String path, Map<String, Object?> body, String token) async {
+    final base = baseUrl.toString().replaceAll(RegExp(r'/+$'), '');
+    final res = await _client
+        .post(
+          Uri.parse('$base$path'),
+          headers: {
+            'content-type': 'application/json',
+            'authorization': 'Bearer $token',
+          },
+          body: jsonEncode(body),
+        )
+        .timeout(const Duration(seconds: 10));
+    return res.statusCode;
   }
 }
 
@@ -207,9 +225,11 @@ class ChemistryProgressPull {
   ChemistryProgressPull({
     required SessionTokenGetter? sessionToken,
     required Uri? baseUrl,
+    RenewToken? renewToken,
     http.Client? client,
   }) : _client = pull_.ProgressPullClient(
          subject: SubjectCode.chemistry,
+         renewToken: renewToken,
          baseUrl: baseUrl,
          tokenOf: sessionToken ?? (() => null),
          httpGet: (uri, headers) async {

@@ -70,10 +70,12 @@ Widget buildSubjectEntry({
   required VoidCallback onExit,
   Stage? stage,
   String? Function()? sessionToken,
+  Future<String?> Function(String? failed)? renewToken,
 }) {
   return MathCatalogGate(
     child: MathEntry(
       sessionToken: sessionToken,
+      renewToken: renewToken,
       userId: userId,
       // S-47-a：经共通持有者取存储；hub 启动时注入持久化实现，重启不清空，未注入时回退内存。
       storage: ProgressStorageHolder.current,
@@ -135,6 +137,7 @@ class MathEntry extends StatefulWidget {
     this.storage,
     this.masterySender,
     this.sessionToken,
+    this.renewToken,
     this.dataPlatformBaseUrl = dataPlatformBaseUrlFromEnv,
     this.httpClient,
     this.playIsland1Intro = false,
@@ -153,6 +156,9 @@ class MathEntry extends StatefulWidget {
 
   /// 会话令牌读取函数（S-49-a）：每次发请求时调用，未登录返回 null；不缓存、不落盘。
   final String? Function()? sessionToken;
+
+  /// 401 后换令牌函数（MA-193）；hub 注入后进度推送与取回遇 401 重发一次。
+  final Future<String?> Function(String? failed)? renewToken;
 
   /// 数据平台地址；默认取 LELEXUE_DATA_PLATFORM_BASE_URL，为空则不发请求。
   final String dataPlatformBaseUrl;
@@ -203,12 +209,14 @@ class _MathEntryState extends State<MathEntry> {
       final client = DataPlatformClient(
         baseUrl: widget.dataPlatformBaseUrl,
         sessionToken: tokenFn,
+        renewToken: widget.renewToken,
         client: widget.httpClient,
       );
       _uploader = ProgressUploader(userId: widget.userId.value, client: client);
       _puller = buildMathPullClient(
         baseUrl: widget.dataPlatformBaseUrl,
         sessionToken: tokenFn,
+        renewToken: widget.renewToken,
         client: widget.httpClient,
       );
       sender ??= client.sendMastery;
