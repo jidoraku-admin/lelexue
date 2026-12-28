@@ -449,11 +449,6 @@
           "label": "X4-3 现象预测"
         },
         {
-          "id": "U4-X4-3-b",
-          "kind": "prediction",
-          "label": "X4-3 现象预测"
-        },
-        {
           "id": "U4-X4-1-alum",
           "kind": "prediction",
           "label": "X4-1 明矾沉降预测"
@@ -616,11 +611,6 @@
           "label": "实验 5-2 现象预测"
         },
         {
-          "id": "U5-P111-copper",
-          "kind": "prediction",
-          "label": "探究 P111 现象预测"
-        },
-        {
           "id": "chemistry.g9.v1.u05.build.001",
           "kind": "build",
           "label": "搭建"
@@ -736,11 +726,6 @@
           "id": "U6-X6-6-4",
           "kind": "prediction",
           "label": "实验 6-4 现象预测"
-        },
-        {
-          "id": "U6-P159-soda",
-          "kind": "prediction",
-          "label": "汽水含二氧化碳 现象预测"
         },
         {
           "id": "U6-X6-1-a",
@@ -887,11 +872,6 @@
         },
         {
           "id": "U7-X7-1-a",
-          "kind": "variableControl",
-          "label": "X7-1 变量控制"
-        },
-        {
-          "id": "U7-X7-1-b",
           "kind": "variableControl",
           "label": "X7-1 变量控制"
         },
