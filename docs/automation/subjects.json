@@ -34,7 +34,7 @@
     {
       "key": "math",
       "label": "数学",
-      "issue": 4438,
+      "issue": 8438,
       "branch_prefix": "feat/math-",
       "enabled": true,
       "parallel": true,
