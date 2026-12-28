@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/speech_player.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import '../data/english_assets.dart';
+import '../domain/learn_pictures.dart';
 import '../domain/learn_script.dart';
 import '../domain/phonics_split.dart';
 import 'phonics_split_view.dart';
@@ -172,6 +175,7 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
               title: Text(widget.script.goal!),
             ),
           ),
+        if (s.type != LearnScreenType.check) _pictures(s),
         Text(s.text, style: t.titleMedium),
         if (s.words.isNotEmpty) ...[
           const SizedBox(height: 12),
@@ -231,6 +235,34 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
             ),
         ],
       ],
+    );
+  }
+
+  /// 每屏一排图（EN-T-702）：词图或本单元插图，没有只剩文字的屏。
+  Widget _pictures(LearnScreen s) {
+    final assets = learnPictureAssets(s, widget.script.lessonId);
+    final size = assets.length == 1 ? 160.0 : 96.0;
+    return Padding(
+      key: const Key('learn-pictures'),
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Center(
+        child: Wrap(
+          spacing: 12,
+          runSpacing: 8,
+          alignment: WrapAlignment.center,
+          children: [
+            for (final a in assets)
+              SvgPicture.asset(
+                a,
+                bundle: englishBundle,
+                width: size,
+                height: size,
+                placeholderBuilder: (_) => SizedBox(width: size, height: size),
+                errorBuilder: (_, _, _) => SizedBox(width: size, height: size),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }
