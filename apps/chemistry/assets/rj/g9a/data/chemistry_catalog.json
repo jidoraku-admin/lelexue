@@ -169,13 +169,13 @@
     {"id": "u06.l3", "title": "课题3 二氧化碳的实验室制取", "kind": "lesson", "points": ["u06.k008"], "practiceIds": ["S6-1", "ps4-u06-k008-l3", "fw-u06-k008", "fw-u06-k008-l2", "tm-u06-k008"], "plays": ["B6-1", "S6-1"]},
     {"id": "u06.a3", "title": "实验活动3 二氧化碳的实验室制取与性质", "kind": "activity", "practiceIds": ["U6-X6-2-a"], "plays": ["U6-X6-2-a"]},
     {"id": "u06.x5", "title": "跨学科实践活动5 低碳行动方案", "kind": "practice", "points": ["u06.k006", "u06.k011"], "practiceIds": ["fw-u06-k006", "tm-u06-k006", "tm-u06-k011", "tm-u06-k006-b"], "entries": [
-      {"kind": "trial", "label": "低碳行动方案：自选做法、看排放与吸收", "page": "trial-lowcarbon"}
+      {"kind": "sim", "label": "低碳行动方案：调旋钮看排放曲线", "page": "sim-lowcarbon"}
     ]},
     {"id": "u07.l1", "title": "课题1 燃料的燃烧", "kind": "lesson", "points": ["u07.k001", "u07.k002", "u07.k003", "u07.k004", "u07.k005"], "practiceIds": ["fw-u07-k005", "fw-u07-k005-l2", "fw-u07-k004", "fw-u07-k001", "fw-u07-k001-l2", "fw-u07-k002", "fw-u07-k003", "tm-u07-k001", "tm-u07-k004", "tm-u07-k002", "tm-u07-k003", "tm-u07-k005", "tm-u07-k001-b", "tm-u07-k002-b", "tm-u07-k003-b"], "plays": ["U7-X7-3-a", "S7-1", "U7-X7-2-a", "U7-P161-extinguisher", "U7-P-burn-cond"]},
     {"id": "u07.l2", "title": "课题2 化石能源的合理利用", "kind": "lesson", "points": ["u07.k006", "u07.k007"], "practiceIds": ["ps4-u07-k006-l2", "ps4-u07-k006-l3", "ps4-u07-k007-l2", "U7-X7-7-2", "fw-u07-k007", "fw-u07-k006", "tm-u07-k007", "tm-u07-k006"], "plays": ["U7-X7-7-2"]},
     {"id": "u07.a4", "title": "实验活动4 燃烧条件的探究", "kind": "activity", "practiceIds": ["U7-X7-1-a"], "plays": ["U7-X7-1-a"]},
     {"id": "u07.x6", "title": "跨学科实践活动6 家用燃料的变迁", "kind": "practice", "points": ["u07.k008"], "practiceIds": ["fw-u07-k008", "tm-u07-k008"], "entries": [
-      {"kind": "trial", "label": "家用燃料：选燃料、燃具、进风口，点火看看", "page": "trial-fuel"}
+      {"kind": "sim", "label": "家用燃料：选燃料、调进风口，看火焰", "page": "sim-fuel"}
     ]}
   ]
 }
