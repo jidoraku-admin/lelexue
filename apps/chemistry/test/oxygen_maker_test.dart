@@ -54,6 +54,19 @@ void main() {
     );
   });
 
+  test('需要加热的药品在简易供氧器里不适用', () {
+    final s = _spec();
+    for (final id in ['kmno4', 'kclo3']) {
+      final r = runOxygenMaker(s, {
+        'react': id,
+        'humid': 'yes',
+        'pipe': 'tight',
+      });
+      expect(r.passed, isFalse);
+      expect(r.lines.first.$2.note, contains('加热'));
+    }
+  });
+
   testWidgets('页面：选齐才能试运行，漏气给原因，改好后走到结算', (tester) async {
     tester.view.physicalSize = const Size(600, 1600);
     tester.view.devicePixelRatio = 1;

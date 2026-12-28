@@ -8,9 +8,7 @@ import 'package:lelexue_chemistry/slices/pour_sort/balance_level_page.dart';
 import 'package:shared/core/core.dart';
 
 PourLevel _level() => parsePourLevels(
-  File(
-    'assets/rj/g9a/data/chemistry_pour_sort_u4_7.json',
-  ).readAsStringSync(),
+  File('assets/rj/g9a/data/chemistry_pour_sort_u4_7.json').readAsStringSync(),
 ).firstWhere((l) => l.id == 'ps4-u05-k006-l2');
 
 // 每个方程式的最简系数（与 JSON 里的顺序一致）。
