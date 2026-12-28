@@ -25,10 +25,18 @@ const parentViewEnabled =
 /// 知识点名称与已上线总数，来自各科内容包清单。
 /// 查不到名称的知识点不显示（growth-page.md §2）；各科名称表由学科行补齐后注入。
 class GrowthCatalog {
-  const GrowthCatalog({this.names = const {}, this.totalOnline = const {}});
+  const GrowthCatalog({
+    this.names = const {},
+    this.totalOnline = const {},
+    this.localStarted = const {},
+  });
 
   final Map<SubjectCode, Map<String, String>> names;
   final Map<SubjectCode, int> totalOnline;
+
+  /// 学科本机已开始学的知识点数（S-81-m）：服务端掌握记录要达标才有，
+  /// 首页卡取「服务端已学数」与本数的较大值，避免课程页已有进度、首页却「还没开始」。
+  final Map<SubjectCode, Future<int> Function(String userId)> localStarted;
 }
 
 /// 各科今日待复习数的来源（S-51-b 待复习接入点）。

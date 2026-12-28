@@ -52,5 +52,26 @@ Future<int> englishDueCount(String userId, {DateTime? now}) async {
   return due.length;
 }
 
+/// 已开始学的知识点数：本机各单元作答记录（含已掌握）里出现过的知识点，按 id 去重（S-81-m）。
+///
+/// 英语的服务端掌握记录要「应用题 5 题、正确率 ≥ 80%」才有 2★ 事件，只做了一两课时首页卡
+/// 会一直显示「还没开始」，而课程页已显示进度；hub 用本数补上（取两者较大值）。
+/// 只读，不写任何存储；只数内容包里有名称的知识点。
+Future<int> englishStartedCount(String userId) async {
+  final names = await englishKnowledgePointNames();
+  final started = <String>{};
+  for (final unit in await const UnitIndex().load()) {
+    final progress = await ProgressStore(unitCode: unit.code).load();
+    for (final a in progress.attempts) {
+      started.add(a.knowledgePointId);
+    }
+    for (final key in progress.mastered) {
+      final i = key.lastIndexOf('#');
+      started.add(i < 0 ? key : key.substring(0, i));
+    }
+  }
+  return started.where(names.containsKey).length;
+}
+
 /// hub 约定名：`Future<int> dueCount(String userId)`。
 Future<int> dueCount(String userId) => englishDueCount(userId);
