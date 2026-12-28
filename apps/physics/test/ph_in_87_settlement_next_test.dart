@@ -18,9 +18,11 @@ void main() {
     for (var k = 0; k < p3UniformQuestions.length; k++) {
       final n = p3UniformQuestions[k].cumulativeM.length;
       for (var i = 1; i < n; i++) {
+        await tester.ensureVisible(find.byKey(Key('p3-seg-$i')));
         await tester.tap(find.byKey(Key('p3-seg-$i')));
         await tester.pump();
       }
+      await tester.ensureVisible(find.byKey(const Key('p3-uniform')));
       await tester.tap(find.byKey(const Key('p3-uniform')));
       await tester.pump();
       await tester.ensureVisible(find.byKey(const Key('p3-next')));

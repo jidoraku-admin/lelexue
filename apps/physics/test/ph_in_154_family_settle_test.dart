@@ -165,9 +165,11 @@ void main() {
       ),
     );
     for (var i = 1; i < 4; i++) {
+      await tester.ensureVisible(find.byKey(Key('p3-seg-$i')));
       await tester.tap(find.byKey(Key('p3-seg-$i')));
       await tester.pump();
     }
+    await tester.ensureVisible(find.byKey(const Key('p3-uniform')));
     await tester.tap(find.byKey(const Key('p3-uniform')));
     await tester.pump();
     await tester.ensureVisible(find.text('完成'));

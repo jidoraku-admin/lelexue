@@ -188,7 +188,7 @@ class _Ch05LensImageObservationPageState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          height: 80,
+          height: 120,
           width: double.infinity,
           child: CustomPaint(
             key: const Key('lens-diagram'),
@@ -248,37 +248,94 @@ class _LensPainter extends CustomPainter {
   final int focal;
   final Color color;
 
+  /// 光路示意（PH-IN-175）：主光轴、透镜、焦点 F 与 2F；物体箭头；两条特殊光线；
+  /// 实像用实线倒立箭头，虚像用虚线正立箭头，画出来学生才看得见「像在哪」。
   @override
   void paint(Canvas canvas, Size size) {
+    canvas.clipRect(Offset.zero & size);
     final mid = size.width / 2;
     final y = size.height / 2;
     final unit = (size.width / 2 - 16) / (3 * focal);
-    final p = Paint()
+    final line = Paint()
       ..color = color
-      ..strokeWidth = 3;
-    canvas.drawLine(Offset(mid, 4), Offset(mid, size.height - 4), p);
-    canvas.drawCircle(
-      Offset(mid - object * unit, y),
-      8,
-      Paint()..color = color,
-    );
+      ..strokeWidth = 2;
+    final thin = Paint()
+      ..color = color.withValues(alpha: 0.55)
+      ..strokeWidth = 1;
+    // 主光轴与透镜
+    canvas.drawLine(Offset(8, y), Offset(size.width - 8, y), thin);
+    canvas.drawLine(Offset(mid, 4), Offset(mid, size.height - 4), line..strokeWidth = 3);
+    line.strokeWidth = 2;
+    // 焦点 F、2F 小刻度
+    for (final k in [1, 2]) {
+      for (final sign in [-1, 1]) {
+        final x = mid + sign * k * focal * unit;
+        canvas.drawLine(Offset(x, y - 4), Offset(x, y + 4), thin);
+      }
+    }
+    // 物体箭头（向上）
+    const h = 28.0;
+    final ox = mid - object * unit;
+    _arrow(canvas, Offset(ox, y), Offset(ox, y - h), line);
+    final tip = Offset(ox, y - h);
     final img = result.image;
     if (result.imaged && img != null) {
-      final x = result.virtual ? mid - img * unit : mid + img * unit;
-      // 虚像：空心圆；实像：实心圆。大小随放缩变化。
-      final radius = switch (result.size!) {
-        LensSize.smaller => 5.0,
-        LensSize.same => 8.0,
-        LensSize.larger => 12.0,
-      };
-      canvas.drawCircle(
-        Offset(x.clamp(8, size.width - 8), y),
-        radius,
-        Paint()
-          ..color = color
-          ..style = result.virtual ? PaintingStyle.stroke : PaintingStyle.fill
-          ..strokeWidth = 2,
+      final ix = result.virtual ? mid - img * unit : mid + img * unit;
+      final ratio = img / object;
+      final ih = (h * ratio).clamp(6.0, size.height / 2 - 6);
+      final up = result.virtual;
+      final itip = Offset(ix, up ? y - ih : y + ih);
+      final dashed = result.virtual;
+      // 光线 1：平行光轴射到透镜，再经过（或反向经过）像尖。
+      final lensTop = Offset(mid, y - h);
+      canvas.drawLine(tip, lensTop, line);
+      // 光线 2：过光心的光线直接射向像尖方向。
+      final center = Offset(mid, y);
+      if (dashed) {
+        canvas.drawLine(lensTop, Offset(size.width - 8, y - h + (size.width - 8 - mid) * (itip.dy - lensTop.dy) / (itip.dx - mid)), line);
+        _dashed(canvas, lensTop, itip, thin);
+        canvas.drawLine(tip, Offset(size.width - 8, y + (size.width - 8 - ox) * (center.dy - tip.dy) / (mid - ox)), line);
+        _dashed(canvas, center, itip, thin);
+      } else {
+        canvas.drawLine(lensTop, itip, line);
+        canvas.drawLine(tip, itip, line);
+      }
+      _arrow(
+        canvas,
+        Offset(ix, y),
+        itip,
+        dashed ? (Paint()..color = color.withValues(alpha: 0.6)..strokeWidth = 2) : line,
+        dashed: dashed,
       );
+    } else {
+      // 物距等于焦距：出射光平行，不成像。
+      final lensTop = Offset(mid, y - h);
+      canvas.drawLine(tip, lensTop, line);
+      canvas.drawLine(lensTop, Offset(size.width - 8, y - h), line);
+    }
+  }
+
+  void _arrow(Canvas c, Offset from, Offset to, Paint p, {bool dashed = false}) {
+    if (dashed) {
+      _dashed(c, from, to, p);
+    } else {
+      c.drawLine(from, to, p);
+    }
+    final dir = (to - from);
+    if (dir.distance == 0) return;
+    final n = dir / dir.distance;
+    final perp = Offset(-n.dy, n.dx);
+    c.drawLine(to, to - n * 7 + perp * 4, p);
+    c.drawLine(to, to - n * 7 - perp * 4, p);
+  }
+
+  void _dashed(Canvas c, Offset a, Offset b, Paint p) {
+    final d = b - a;
+    final len = d.distance;
+    if (len == 0) return;
+    final n = d / len;
+    for (var t = 0.0; t < len; t += 8) {
+      c.drawLine(a + n * t, a + n * (t + 4 < len ? t + 4 : len), p);
     }
   }
 
