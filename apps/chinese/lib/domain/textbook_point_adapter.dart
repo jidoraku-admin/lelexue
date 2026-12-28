@@ -45,6 +45,7 @@ SentenceFillConfig? buildTextbookPointFillConfig(
         sentence: sentence,
         options: options,
         answer: options.firstWhere((o) => o.prompt == answer),
+        explain: i.why,
       ),
     );
   }
