@@ -5,6 +5,7 @@ import '../../content/particle_bench_model.dart';
 import '../../scoring/chemistry_scoring.dart';
 import '../chem_settlement.dart';
 import '../report_entry.dart';
+import 'atom_view.dart';
 import 'electrolysis_play.dart';
 import 'particle_table.dart';
 
@@ -50,7 +51,11 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
     if (_done) return;
     setState(() {
       final v = (_state[id] ?? 0) + d;
-      _state[id] = v < 0 ? 0 : (v > 12 ? 12 : v);
+      _state[id] = v < 0
+          ? 0
+          : (v > (widget.task.mode == 'atom' ? 20 : 12)
+                ? (widget.task.mode == 'atom' ? 20 : 12)
+                : v);
     });
   }
 
@@ -272,6 +277,7 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
           style: TextStyle(fontSize: 18, color: LxColors.text),
         ),
         const SizedBox(height: 8),
+        if (t.mode == 'atom') AtomView(state: _state),
         ParticleTable(particles: t.particles, state: _state),
         const SizedBox(height: 8),
         for (final p in t.particles)
