@@ -224,7 +224,7 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
             runSpacing: 8,
             alignment: WrapAlignment.center,
             children: [
-              for (var k = 0; k < item.opCount; k++)
+              for (final k in exprDisplayOrder(item))
                 _opCard(item, k, enabled: !_order.contains(k) && !_solved),
             ],
           ),

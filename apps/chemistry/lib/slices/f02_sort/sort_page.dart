@@ -53,7 +53,17 @@ class _SortPageState extends State<SortPage> {
     _passed = r.completed;
     _result = r.completed
         ? '顺序正确（第 ${r.attempt} 次）。${widget.question.explain}'
-        : '还有步骤不在位，再试试（成绩按第一次算）。';
+        : '${_misplacedText(r)}一次就排对 3 星，调整后排对至少 2 星。';
+  }
+
+  /// 指出哪几步还不在位（用卡片上的文字），不直接说正确位置。
+  String _misplacedText(SortResult r) {
+    final labels = <String>[
+      for (final it in widget.question.items)
+        if (r.inPlace[it.id] == false) '「${it.label}」',
+    ];
+    if (labels.isEmpty) return '还有步骤不在位，再试试。';
+    return '这几步还不在位：${labels.join('、')}，再想想它们该排在哪里。';
   }
 
   @override
@@ -99,8 +109,9 @@ class _SortPageState extends State<SortPage> {
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
-          firstTryCorrect: _firstTry ? 1 : 0,
-          total: 1,
+          // 一次排对 3 星；调整后排对至少 2 星（3/5），与页面提示一致。
+          firstTryCorrect: _firstTry ? 1 : 3,
+          total: _firstTry ? 1 : 5,
           learned: [
             SettlementLearnedItem(title: '这一关排序', explanation: q.explain),
             if (q.criticalTip.isNotEmpty)

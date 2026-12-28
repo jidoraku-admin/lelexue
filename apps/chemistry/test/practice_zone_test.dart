@@ -19,6 +19,12 @@ Map<String, String> _levelKp() {
   for (final f in [
     'chemistry_fragment_words.json',
     'chemistry_triple_match.json',
+    // 倒水分类关里纯记忆、重复的也归练一练（如 ps-u01-kp005、第一到三单元补关）。
+    'chemistry_pour_sort.json',
+    'chemistry_pour_sort_u1_3.json',
+    'chemistry_pour_sort_u1_3_u02.json',
+    'chemistry_pour_sort_u1_3_u03.json',
+    'chemistry_pour_sort_u4_7.json',
   ]) {
     final m = jsonDecode(File('$_data$f').readAsStringSync()) as Map;
     for (final l in m['levels'] as List) {
@@ -29,13 +35,18 @@ Map<String, String> _levelKp() {
 }
 
 void main() {
-  test('practiceIds：每个 id 都是本课知识点下真实存在的碎片拼词或三合一关卡，且不跨课重复', () {
+  test('practiceIds：每个 id 都是本课知识点下真实存在的碎片拼词、三合一或倒水分类关卡，且不跨课重复', () {
     final kp = _levelKp();
     final seen = <String>{};
     var total = 0;
     for (final l in chemistryLessons) {
       for (final id in l.practiceIds) {
         total++;
+        if (l.plays.contains(id)) {
+          // 玩法条目（预测、搭建、排序、旋钮）也可标练一练，按本课玩法键归属。
+          expect(seen.add(id), isTrue, reason: '$id 重复标注');
+          continue;
+        }
         expect(kp.containsKey(id), isTrue, reason: '${l.id} 的 $id 不存在');
         expect(l.ownsPoint(kp[id]!), isTrue, reason: '$id 不属于 ${l.id}');
         expect(seen.add(id), isTrue, reason: '$id 重复标注');
@@ -47,7 +58,7 @@ void main() {
   test('标 practice 不改变覆盖：每个被标的关卡仍由本课入口渲染（按知识点归属）', () {
     final kp = _levelKp();
     for (final l in chemistryLessons.where((l) => l.practiceIds.isNotEmpty)) {
-      for (final id in l.practiceIds) {
+      for (final id in l.practiceIds.where(kp.containsKey)) {
         // 入口按 lesson.ownsPoint(知识点) 渲染；标 practice 只换所在区，不换归属。
         expect(l.ownsPoint(kp[id]!), isTrue);
       }
@@ -75,7 +86,13 @@ void main() {
     }
     await findInEntry(tester, find.byKey(const Key('chem-lesson-u04.l1')));
     final l1 = chemistryLessons.firstWhere((l) => l.id == 'u04.l1');
-    expect(l1.practiceIds.length, greaterThan(2));
+    final kp = _levelKp();
+    expect(
+      l1.practiceIds
+          .where((id) => kp.containsKey(id) && !id.startsWith('ps'))
+          .length,
+      greaterThan(2),
+    );
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 500)),
     );
@@ -105,6 +122,11 @@ void main() {
         .map((e) => (e.widget.key as ValueKey<String>).value)
         .toSet();
     // 展开后，标为练一练的关卡一个不少。
-    expect(shown.length, l1.practiceIds.length);
+    expect(
+      shown.length,
+      l1.practiceIds
+          .where((id) => kp.containsKey(id) && !id.startsWith('ps'))
+          .length,
+    );
   });
 }

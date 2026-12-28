@@ -58,6 +58,11 @@ const Map<String, String> recipeZoneLabels = {
   'dC': '大烧杯罩',
   'dK': '试管',
   'dN': '实验记录',
+  // 灭火原理台面（candle）
+  'kc1': '第一支蜡烛',
+  'kc2': '第二支蜡烛',
+  'kc3': '第三支蜡烛',
+  'knote': '实验记录',
   // 石蕊纸花台面（litmus）
   'lf1': '第一朵纸花',
   'lf2': '第二朵纸花',
@@ -65,6 +70,20 @@ const Map<String, String> recipeZoneLabels = {
   'ljar': '集气瓶',
   'ldry': '吹风机',
   'lnote': '实验记录',
+  // 铁丝在氧气中燃烧台面（iron）
+  'iWire': '铁丝',
+  'iLamp': '酒精灯',
+  'iMatch': '火柴',
+  'iBottle': '氧气瓶',
+  'iNote': '实验记录',
+  // 测定空气里氧气含量台面（air）
+  'aJar': '集气瓶',
+  'aStopper': '瓶口塞子',
+  'aClamp': '乳胶管弹簧夹',
+  'aSpoon': '燃烧匙',
+  'aLamp': '酒精灯',
+  'aBeaker': '烧杯',
+  'aNote': '实验记录',
   // 木炭还原氧化铜台面（cuo）
   'utube': '试管',
   'ulime': '澄清石灰水',
@@ -93,6 +112,9 @@ const Set<String> recipeBenchScenes = {
   'water',
   'burn',
   'diffuse',
+  'air',
+  'iron',
+  'candle',
   'litmus',
   'cuo',
   'mass',
