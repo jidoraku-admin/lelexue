@@ -247,6 +247,183 @@
           "reason": "颜色、状态、密度都是物理性质。"
         }
       ]
+    },
+    {
+      "id": "basket-u04-element",
+      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "level": 1,
+      "title": "分类篮：单质与化合物",
+      "groupSize": 6,
+      "baskets": [
+        {
+          "id": "simple",
+          "label": "单质",
+          "hint": "只由一种元素组成的纯净物"
+        },
+        {
+          "id": "compound",
+          "label": "化合物",
+          "hint": "由不同种元素组成的纯净物"
+        }
+      ],
+      "retryHint": "再想想：它是由几种元素组成的？",
+      "explain": "单质只含一种元素；化合物含两种或两种以上的元素。",
+      "items": [
+        {
+          "id": "i1",
+          "label": "氧气 O₂",
+          "basketId": "simple",
+          "reason": "只含氧元素一种元素。"
+        },
+        {
+          "id": "i2",
+          "label": "水 H₂O",
+          "basketId": "compound",
+          "reason": "含氢、氧两种元素。"
+        },
+        {
+          "id": "i3",
+          "label": "铁 Fe",
+          "basketId": "simple",
+          "reason": "只含铁元素一种元素。"
+        },
+        {
+          "id": "i4",
+          "label": "二氧化碳 CO₂",
+          "basketId": "compound",
+          "reason": "含碳、氧两种元素。"
+        },
+        {
+          "id": "i5",
+          "label": "氢气 H₂",
+          "basketId": "simple",
+          "reason": "只含氢元素一种元素。"
+        },
+        {
+          "id": "i6",
+          "label": "氯化钠 NaCl",
+          "basketId": "compound",
+          "reason": "含钠、氯两种元素。"
+        }
+      ]
+    },
+    {
+      "id": "basket-u04-number",
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "level": 1,
+      "title": "分类篮：化学式里数字的意思",
+      "groupSize": 6,
+      "baskets": [
+        {
+          "id": "molecules",
+          "label": "分子的个数",
+          "hint": "写在化学式前面"
+        },
+        {
+          "id": "atoms",
+          "label": "一个分子里的原子个数",
+          "hint": "写在元素符号右下角"
+        }
+      ],
+      "retryHint": "再想想：这个数字是写在化学式前面，还是元素符号右下角？",
+      "explain": "化学式前面的数字表示分子的个数；元素符号右下角的数字表示一个分子里这种原子的个数。",
+      "items": [
+        {
+          "id": "i1",
+          "label": "2H₂O 中前面的 2",
+          "basketId": "molecules",
+          "reason": "写在化学式前面，表示 2 个水分子。"
+        },
+        {
+          "id": "i2",
+          "label": "H₂O 中 H 右下角的 2",
+          "basketId": "atoms",
+          "reason": "表示一个水分子里有 2 个氢原子。"
+        },
+        {
+          "id": "i3",
+          "label": "3O₂ 中前面的 3",
+          "basketId": "molecules",
+          "reason": "写在化学式前面，表示 3 个氧分子。"
+        },
+        {
+          "id": "i4",
+          "label": "O₂ 中 O 右下角的 2",
+          "basketId": "atoms",
+          "reason": "表示一个氧分子里有 2 个氧原子。"
+        },
+        {
+          "id": "i5",
+          "label": "5CO₂ 中前面的 5",
+          "basketId": "molecules",
+          "reason": "写在化学式前面，表示 5 个二氧化碳分子。"
+        },
+        {
+          "id": "i6",
+          "label": "CO₂ 中 O 右下角的 2",
+          "basketId": "atoms",
+          "reason": "表示一个二氧化碳分子里有 2 个氧原子。"
+        }
+      ]
+    },
+    {
+      "id": "basket-u04-valence",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 1,
+      "title": "分类篮：元素在化合物中显正价还是负价",
+      "groupSize": 6,
+      "baskets": [
+        {
+          "id": "plus",
+          "label": "显正价",
+          "hint": "如氢、金属元素"
+        },
+        {
+          "id": "minus",
+          "label": "显负价",
+          "hint": "如氧、氯"
+        }
+      ],
+      "retryHint": "再想想：氧通常显负价，氢和金属元素通常显正价。",
+      "explain": "在化合物里，氧通常显 −2 价，氢显 +1 价，金属元素显正价；氯化钠中氯显 −1 价。",
+      "items": [
+        {
+          "id": "i1",
+          "label": "H₂O 中的氢元素",
+          "basketId": "plus",
+          "reason": "氢通常显 +1 价。"
+        },
+        {
+          "id": "i2",
+          "label": "H₂O 中的氧元素",
+          "basketId": "minus",
+          "reason": "氧通常显 −2 价。"
+        },
+        {
+          "id": "i3",
+          "label": "NaCl 中的钠元素",
+          "basketId": "plus",
+          "reason": "钠显 +1 价。"
+        },
+        {
+          "id": "i4",
+          "label": "NaCl 中的氯元素",
+          "basketId": "minus",
+          "reason": "氯在氯化钠中显 −1 价。"
+        },
+        {
+          "id": "i5",
+          "label": "MgO 中的镁元素",
+          "basketId": "plus",
+          "reason": "镁显 +2 价。"
+        },
+        {
+          "id": "i6",
+          "label": "MgO 中的氧元素",
+          "basketId": "minus",
+          "reason": "氧显 −2 价。"
+        }
+      ]
     }
   ]
 }
