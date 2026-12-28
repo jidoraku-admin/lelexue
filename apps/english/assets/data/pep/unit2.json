@@ -203,71 +203,71 @@
  "storyFilm": {
   "id": "english.pep.g3a.u2.story",
   "title": "照片墙上的空位",
-  "url": "en/en-u2-story-01-3c5beeef-v2.mp4",
-  "durationSec": 49,
+  "url": "en/en-u2-story-01-ae76fcac-v7.mp4",
+  "durationSec": 72,
   "subtitles": [
    {
     "startMs": 0,
-    "endMs": 5750,
+    "endMs": 6170,
     "text": "学习介绍家人"
    },
    {
-    "startMs": 5750,
-    "endMs": 10917,
+    "startMs": 6170,
+    "endMs": 11550,
     "text": "把家人的照片贴上墙"
    },
    {
-    "startMs": 10917,
-    "endMs": 13917,
+    "startMs": 11550,
+    "endMs": 14550,
     "text": "这是我的妈妈"
    },
    {
-    "startMs": 13917,
-    "endMs": 16917,
+    "startMs": 14550,
+    "endMs": 19470,
     "text": "这是我的爸爸"
    },
    {
-    "startMs": 16917,
-    "endMs": 19917,
+    "startMs": 19470,
+    "endMs": 24300,
     "text": "这是我的妹妹"
    },
    {
-    "startMs": 19917,
-    "endMs": 24208,
+    "startMs": 24300,
+    "endMs": 34800,
     "text": "这是我的奶奶，这是我的爷爷"
    },
    {
-    "startMs": 24208,
-    "endMs": 28750,
+    "startMs": 34800,
+    "endMs": 44130,
     "text": "团团来了"
    },
    {
-    "startMs": 28750,
-    "endMs": 31750,
+    "startMs": 44130,
+    "endMs": 47130,
     "text": "这是你的哥哥吗？"
    },
    {
-    "startMs": 31750,
-    "endMs": 34750,
+    "startMs": 47130,
+    "endMs": 50260,
     "text": "不是，是我的表哥"
    },
    {
-    "startMs": 34750,
-    "endMs": 38333,
+    "startMs": 50260,
+    "endMs": 60010,
     "text": "我有一个叔叔，我有一个阿姨"
    },
    {
-    "startMs": 38333,
-    "endMs": 41333,
+    "startMs": 60010,
+    "endMs": 63090,
     "text": "我的家是个大家庭"
    },
    {
-    "startMs": 41333,
-    "endMs": 46583,
+    "startMs": 63090,
+    "endMs": 70130,
     "text": "家人们互相爱护"
    }
   ],
-  "version": 2
+  "version": 7
  },
  "sentenceZh": {
   "Nice to meet you.": "见到你很高兴。",
