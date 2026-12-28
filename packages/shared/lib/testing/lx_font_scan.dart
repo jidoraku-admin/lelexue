@@ -67,7 +67,7 @@ List<String> findTextPainterViolations(
       if (baseline.any(f.path.endsWith)) continue;
       final lines = f.readAsLinesSync();
       for (var i = 0; i < lines.length; i++) {
-        if (!lines[i].contains('TextPainter(')) continue;
+        if (!lines[i].contains('TextPainter' '(')) continue;
         final block = lines.skip(i).take(window).join('\n');
         if (block.contains('fontFamily')) continue;
         bad.add('${f.path}:${i + 1}');
