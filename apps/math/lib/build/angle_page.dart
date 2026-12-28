@@ -215,6 +215,29 @@ class _AnglePracticePageState extends State<AnglePracticePage> {
   bool _recorded = false;
   String? _feedback;
   late DragBuildEngine _engine = _newEngine();
+  // MA-192：上方的角预览要跟着摆放走。引擎没有变化通知，而读屏/无障碍点按不产生指针抬手事件，
+  // 所以每帧结束后核对一次摆放张数，变了就刷新（不依赖指针事件）。
+  ({int right, int half}) _shown = (right: 0, half: 0);
+  bool _watching = true;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPersistentFrameCallback((_) {
+      if (!_watching || !mounted) return;
+      if (angleCountsOf(_engine.placements) != _shown) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) setState(() {});
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _watching = false;
+    super.dispose();
+  }
 
   AngleItem get _item => widget.items[_index];
 
@@ -297,22 +320,16 @@ class _AnglePracticePageState extends State<AnglePracticePage> {
           Builder(
             builder: (_) {
               final c = angleCountsOf(_engine.placements);
+              _shown = c;
               return AnglePreview(rightCards: c.right, halfCards: c.half);
             },
           ),
           const SizedBox(height: 8),
-          Listener(
-            // 放卡、撤回、清空都以抬手结束，抬手后刷新上方的扇形角。
-            onPointerUp: (_) =>
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  if (mounted) setState(() {});
-                }),
-            child: BuildButtonTheme(
-              child: DragBuildView(
-                key: ValueKey(item.id),
-                engine: _engine,
-                submitLabel: '检查',
-              ),
+          BuildButtonTheme(
+            child: DragBuildView(
+              key: ValueKey(item.id),
+              engine: _engine,
+              submitLabel: '检查',
             ),
           ),
           if (_feedback != null) ...[
