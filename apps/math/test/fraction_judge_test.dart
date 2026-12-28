@@ -27,12 +27,12 @@ void main() {
     expect(judgeFraction(it, 2).placed, 2);
   });
 
-  test('greater：比 1/2 大的多种摆法都对，等于或更少判错', () {
-    final it = items[5]; // 8 份里比 4 份多
-    for (final n in [5, 6, 7, 8]) {
+  test('greater：比 3/8 大的多种摆法都对，等于或更少判错', () {
+    final it = items.firstWhere((i) => i.id.endsWith('.b015')); // 8 份里比 3 份多
+    for (final n in [4, 5, 6, 7, 8]) {
       expect(judgeFraction(it, n).correct, isTrue, reason: '$n 份');
     }
-    expect(judgeFraction(it, 4).correct, isFalse);
+    expect(judgeFraction(it, 3).correct, isFalse);
     expect(judgeFraction(it, 1).correct, isFalse);
     expect(judgeFraction(it, 9).correct, isFalse);
   });
