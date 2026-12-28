@@ -96,7 +96,7 @@ void main() {
     final pos = <int>[];
     for (final g in groups) {
       for (final i in g.items) {
-        if (i.pairs.isEmpty) pos.add(i.options.indexOf(i.answer));
+        if (i.pairs.isEmpty) pos.add(i.options.indexOf(i.answer ?? ""));
       }
     }
     expect(pos.toSet().length, greaterThan(1));
