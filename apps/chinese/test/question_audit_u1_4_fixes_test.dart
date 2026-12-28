@@ -124,8 +124,10 @@ void main() {
     };
     wrong.forEach((id, w) {
       final q = _byId(tp, id);
-      expect((q['options'] as List)[1], w, reason: id);
-      expect(q['answer'], (q['options'] as List)[0], reason: id);
+      // CH-207：答案位置已打乱，只核对选项含形近干扰字与答案，不再限定位置。
+      expect(q['options'], contains(w), reason: id);
+      expect(q['options'], contains(q['answer']), reason: id);
+      expect(q['answer'], isNot(w), reason: id);
     });
     for (final n in [1, 2, 3, 4]) {
       final raw = File('assets/tongbian/g3a/chinese-unit$n-wordchain-items.json')

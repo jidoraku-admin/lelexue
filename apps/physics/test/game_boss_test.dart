@@ -83,6 +83,13 @@ void main() {
     done(const TemplateResult(templateId: 't', sceneId: 'a', hit: true));
     expect(passed, 0, reason: '练一练还没做');
     expect(find.byKey(const Key('boss-recap-open')), findsOneWidget);
+    // 横幅写明是哪一项、几题、游戏里已做成几关（PH-IN-170）。
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await t.pump();
+    final banner = (t.widget(find.byKey(const Key('boss-recap-banner'))) as Text).data!;
+    expect(banner, contains('练一练'));
+    expect(banner, matches(RegExp(r'（\d+ 题）')));
+    expect(banner, contains('1/1 关'));
     await t.tap(find.byKey(const Key('boss-recap-open')));
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
     await t.pump();

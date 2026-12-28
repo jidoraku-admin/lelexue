@@ -233,7 +233,18 @@ List<MasteryGrant> grantsForBoss(int chapter) => [
 /// 服务端要求 `physics.g8.v1.uNN.kNNN`。取单元内 bossPoint 与关卡名相同的知识点；
 /// 没有对应时取该单元第一个知识点。表里查不到或格式不合格返回 null，调用方丢弃（重试无意义）。
 String? serverKnowledgePointId(KnowledgePointTable? table, String localId) {
-  if (isServerAcceptableKnowledgePointId(localId)) return localId;
+  if (isServerAcceptableKnowledgePointId(localId)) {
+    if (table == null) return localId;
+    // 格式合格但不在知识点名称表里的（Boss 的 k900、页面键散列出的 k100～k899）：
+    // hub 按名称表过滤已学，查不到名称就不计入，所以要归到所属单元表内的知识点（PH-IN-172）。
+    if (table.points.any((p) => p.id == localId)) return localId;
+    final m = RegExp(r'\.u(\d{2})\.k\d{3}$').firstMatch(localId);
+    if (m == null) return null;
+    final inUnit = table.points.where((p) => p.unit == 'ch${m.group(1)}').toList();
+    if (inUnit.isEmpty) return null;
+    final boss = inUnit.where((p) => p.bossPoint == 'boss').firstOrNull;
+    return (boss ?? inUnit.first).id;
+  }
   if (table == null) return null;
   final parts = localId.split('.');
   if (parts.length < 3 || parts.first != 'physics') return null;

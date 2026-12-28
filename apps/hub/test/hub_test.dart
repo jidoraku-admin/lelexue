@@ -77,6 +77,7 @@ void main() {
           required onExit,
           stage,
           sessionToken,
+          renewToken,
         }) {
           got = stage;
           return const SizedBox();
@@ -271,6 +272,7 @@ void main() {
           required onExit,
           stage,
           sessionToken,
+          renewToken,
         }) {
           got = stage;
           return const Scaffold(body: Text('staged'));
@@ -298,6 +300,7 @@ void main() {
           required onExit,
           stage,
           sessionToken,
+          renewToken,
         }) {
           got = sessionToken;
           return const Scaffold(body: Text('staged'));

@@ -91,4 +91,15 @@ void main() {
     });
     expect(r.single.items.map((i) => i.id), ['b']);
   });
+
+  test('CH-207 答案位置打乱：选择题答案不全在首项，首项占比不超过六成', () {
+    final pos = <int>[];
+    for (final g in groups) {
+      for (final i in g.items) {
+        if (i.pairs.isEmpty) pos.add(i.options.indexOf(i.answer ?? ""));
+      }
+    }
+    expect(pos.toSet().length, greaterThan(1));
+    expect(pos.where((p) => p == 0).length / pos.length, lessThan(0.6));
+  });
 }

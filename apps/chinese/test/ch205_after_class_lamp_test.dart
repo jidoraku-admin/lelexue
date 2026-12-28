@@ -8,6 +8,7 @@ import 'package:lelexue_chinese/domain/word_chain_session.dart';
 
 import 'volume_paths.dart';
 
+import 'package:lelexue_chinese/domain/chinese_growth.dart';
 import 'package:lelexue_chinese/domain/chinese_progress.dart';
 import 'package:lelexue_chinese/domain/lesson_progress.dart';
 import 'package:lelexue_chinese/domain/unit_data.dart';
@@ -119,5 +120,14 @@ void main() {
       done!.completedSteps,
       contains(lessonStepKey(1, chineseAfterClassStep)),
     );
+    // 总监决定：做完该步骤即得 1★ 并记经验，hub 据此计已学。
+    final g = await t.runAsync(
+      () => ChineseGrowthRepository(
+        storage,
+        userId: UserId('ch205-ac'),
+      ).load(),
+    );
+    expect(g!.states.values.any((s) => s.stars >= 1), isTrue);
+    expect(g.totalXp, greaterThan(0));
   });
 }

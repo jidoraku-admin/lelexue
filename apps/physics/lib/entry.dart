@@ -1227,6 +1227,21 @@ class GameBossState extends State<GameBoss> {
   late bool _recapDone = widget.recapAsset == null;
   Timer? _defeatTimer;
 
+  /// 练一练的题数，用于横幅写明是哪一项；没读到就不写题数。
+  int? _recapCount;
+
+  @override
+  void initState() {
+    super.initState();
+    final asset = widget.recapAsset;
+    if (asset != null) {
+      loadPhysicsString(physicsData(asset)).then((raw) {
+        final n = const ChoiceLevelLoader().parseLevel(raw).questions.length;
+        if (mounted) setState(() => _recapCount = n);
+      }, onError: (Object _) {});
+    }
+  }
+
   @override
   void dispose() {
     _defeatTimer?.cancel();
@@ -1314,7 +1329,14 @@ class GameBossState extends State<GameBoss> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: Row(
               children: [
-                const Expanded(child: Text('过 Boss 还要做完一组「练一练」选择题。')),
+                Expanded(
+                  child: Text(
+                    '「${widget.title}」要做完它的「练一练」'
+                    '${_recapCount == null ? '' : '（$_recapCount 题）'}'
+                    '才算过关，战果才计入；游戏里已做成 ${_hits.length}/${widget.needed} 关。',
+                    key: const Key('boss-recap-banner'),
+                  ),
+                ),
                 LxButton.secondary(
                   key: const Key('boss-recap-open'),
                   label: '去练一练',
@@ -1407,7 +1429,12 @@ final Map<String, Widget Function()> _pageRegistry = {
   't4_curve_boil': () => _CheckedGame(
     'heat_control',
     (c, f) =>
-        T4CurvePage(check: c, onCheckPassed: f, sceneId: 'keep', checkSeed: 1),
+        T4CurvePage(
+          check: c,
+          onCheckPassed: f,
+          sceneIds: const ['water', 'keep', 'boil-low'],
+          checkSeed: 1,
+        ),
   ),
   't4_state_conveyor': () => const StateConveyorPage(),
   // 第六章第 1 课（质量）的练：只称质量（天平读数，砝码加游码），不再与测密度同一场景。
@@ -1512,7 +1539,7 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
         onDone: done,
         titleOverride: title,
         phase: 2,
-        sceneIds: const ['water', 'freeze', 'wax', 'keep'],
+        sceneIds: const ['naphthalene', 'rosin', 'hypo', 'soup'],
         checkSeed: 4,
       ),
     ),
