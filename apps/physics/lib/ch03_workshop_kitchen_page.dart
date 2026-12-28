@@ -21,7 +21,15 @@ import 'physics_settlement.dart';
 import 'hub_texts.dart';
 
 class Ch03WorkshopKitchenPage extends StatefulWidget {
-  const Ch03WorkshopKitchenPage({super.key, this.source, this.onAnswer});
+  const Ch03WorkshopKitchenPage({
+    super.key,
+    this.source,
+    this.onAnswer,
+    this.startAtSummary = false,
+  });
+
+  /// 仅测试用：直接进入总结步骤（拖拽步骤另有测试覆盖）。
+  final bool startAtSummary;
 
   /// 测试可直接注入 JSON 文本；为空则读取资源文件。
   final String? source;
@@ -79,13 +87,15 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
       : _data!.text('workshopTitle');
   KitchenData? _data;
   Object? _error;
-  _Phase _phase = _Phase.intro;
+  late _Phase _phase = widget.startAtSummary ? _Phase.summary : _Phase.intro;
   DragBuildEngine? _build;
   SortEngine? _sort;
   int _attempt = 0;
   String? _predicted;
   int? _summaryPick;
   bool _summaryOk = false;
+  // 总结题序号：0 为锅盖水珠，之后依次是 summaryMore（PH-IN-165）。
+  int _sumStep = 0;
 
   @override
   void initState() {
@@ -226,12 +236,14 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
           ),
         ]);
       case _Phase.summary:
-        final s = d.summary;
+        final all = [d.summary, ...d.summaryMore];
+        final s = all[_sumStep];
+        final last = _sumStep == all.length - 1;
         c.addAll([
           Text(d.text('summaryPrompt', {'q': s.q})),
           for (var i = 0; i < s.options.length; i++)
             LxButton.secondary(
-              key: Key('w3-sum-$i'),
+              key: Key(_sumStep == 0 ? 'w3-sum-$i' : 'w3-sum$_sumStep-$i'),
               onPressed: _summaryOk
                   ? null
                   : () => setState(() {
@@ -244,14 +256,22 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
           if (_summaryOk) ...[
             Text(s.why),
             LxButton.primary(
-              key: const Key('w3-finish'),
-              onPressed: () => setState(() => _phase = _Phase.done),
-              label: d.text('finish'),
+              key: Key(last ? 'w3-finish' : 'w3-sum-next'),
+              onPressed: () => setState(() {
+                if (last) {
+                  _phase = _Phase.done;
+                } else {
+                  _sumStep++;
+                  _summaryPick = null;
+                  _summaryOk = false;
+                }
+              }),
+              label: d.text(last ? 'finish' : 'summaryNext'),
             ),
           ],
         ]);
       case _Phase.done:
-        final predOk = _predicted == d.timeChange(_build!.placements);
+        final predOk = _predicted == d.timeChange(_build?.placements ?? const {});
         c.add(
           Ch03WorkshopDoneView(
             data: d,
