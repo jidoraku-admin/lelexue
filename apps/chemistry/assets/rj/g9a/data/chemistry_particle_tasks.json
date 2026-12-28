@@ -471,6 +471,170 @@
           "hint": "失去 2 个电子后，电子数比原来的镁原子少 2 个，再数一数。"
         }
       ]
+    },
+    {
+      "id": "atom-u03-o",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "title": "搭原子：氧元素的原子（核电荷数 8）",
+      "groupSize": 1,
+      "mode": "atom",
+      "safety": "",
+      "explain": "元素是质子数（即核电荷数）相同的一类原子的总称。氧元素的原子核电荷数是 8，有 8 个质子；原子不显电性，所以核外也有 8 个电子。",
+      "particles": [
+        {
+          "id": "p",
+          "label": "质子（带正电，在原子核里）"
+        },
+        {
+          "id": "n",
+          "label": "中子（不带电，在原子核里）"
+        },
+        {
+          "id": "e",
+          "label": "电子（带负电，在核外分层排布）"
+        }
+      ],
+      "rules": [
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "p",
+            "count": 8
+          },
+          "hint": "元素种类由质子数（核电荷数）决定，数一数台面上的质子够不够。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "e",
+            "count": 8
+          },
+          "hint": "原子整体不显电性：电子数要和质子数一样多。"
+        }
+      ]
+    },
+    {
+      "id": "atom-u03-o-ion",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "title": "搭离子：氧原子得到 2 个电子变成氧离子 O²⁻",
+      "groupSize": 1,
+      "mode": "atom",
+      "safety": "",
+      "explain": "氧原子得到 2 个电子变成氧离子，电子数变了，质子数还是 8，核电荷数不变，所以氧原子和氧离子仍是同一种元素。",
+      "particles": [
+        {
+          "id": "p",
+          "label": "质子（带正电，在原子核里）"
+        },
+        {
+          "id": "n",
+          "label": "中子（不带电，在原子核里）"
+        },
+        {
+          "id": "e",
+          "label": "电子（带负电，在核外分层排布）"
+        }
+      ],
+      "rules": [
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "p",
+            "count": 8
+          },
+          "hint": "元素种类由质子数（核电荷数）决定，数一数台面上的质子够不够。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "e",
+            "count": 10
+          },
+          "hint": "得到 2 个电子后，电子数比原来的氧原子多 2 个，再数一数。"
+        }
+      ]
+    },
+    {
+      "id": "atom-u03-al",
+      "knowledgePointId": "chemistry.g9.v1.u03.k009",
+      "title": "搭原子：原子序数为 13 的铝原子",
+      "groupSize": 1,
+      "mode": "atom",
+      "safety": "",
+      "explain": "元素周期表中，元素的原子序数等于原子的核电荷数，也等于质子数。铝的原子序数是 13，所以铝原子有 13 个质子；不显电性，核外有 13 个电子。",
+      "particles": [
+        {
+          "id": "p",
+          "label": "质子（带正电，在原子核里）"
+        },
+        {
+          "id": "n",
+          "label": "中子（不带电，在原子核里）"
+        },
+        {
+          "id": "e",
+          "label": "电子（带负电，在核外分层排布）"
+        }
+      ],
+      "rules": [
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "p",
+            "count": 13
+          },
+          "hint": "元素种类由质子数（核电荷数）决定，数一数台面上的质子够不够。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "e",
+            "count": 13
+          },
+          "hint": "原子整体不显电性：电子数要和质子数一样多。"
+        }
+      ]
+    },
+    {
+      "id": "atom-u03-ca",
+      "knowledgePointId": "chemistry.g9.v1.u03.k009",
+      "title": "搭原子：原子序数为 20 的钙原子",
+      "groupSize": 1,
+      "mode": "atom",
+      "safety": "",
+      "explain": "钙的原子序数是 20，所以钙原子有 20 个质子，核外有 20 个电子，排成 2、8、8、2 四层。",
+      "particles": [
+        {
+          "id": "p",
+          "label": "质子（带正电，在原子核里）"
+        },
+        {
+          "id": "n",
+          "label": "中子（不带电，在原子核里）"
+        },
+        {
+          "id": "e",
+          "label": "电子（带负电，在核外分层排布）"
+        }
+      ],
+      "rules": [
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "p",
+            "count": 20
+          },
+          "hint": "元素种类由质子数（核电荷数）决定，数一数台面上的质子够不够。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "e",
+            "count": 20
+          },
+          "hint": "原子整体不显电性：电子数要和质子数一样多。"
+        }
+      ]
     }
   ]
 }

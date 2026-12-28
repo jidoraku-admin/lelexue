@@ -31,19 +31,24 @@ void main() {
     expect(electronShells(11), [2, 8, 1]);
     expect(electronShells(18), [2, 8, 8]);
     expect(electronShells(0), isEmpty);
+    expect(electronShells(20), [2, 8, 8, 2]);
     expect(atomChargeText(11, 11), contains('不显电性'));
     expect(atomChargeText(11, 10), contains('1 个单位正电荷'));
     expect(atomChargeText(17, 18), contains('1 个单位负电荷'));
     expect(atomChargeText(12, 10), contains('2 个单位正电荷'));
   });
 
-  test('五道搭原子题都在数据里且判定符合教材', () {
+  test('九道搭原子题都在数据里且判定符合教材', () {
     for (final (id, p, e) in [
       ('atom-u03-c', 6, 6),
       ('atom-u03-na', 11, 11),
       ('atom-u03-na-ion', 11, 10),
       ('atom-u03-cl-ion', 17, 18),
       ('atom-u03-mg-ion', 12, 10),
+      ('atom-u03-o', 8, 8),
+      ('atom-u03-o-ion', 8, 10),
+      ('atom-u03-al', 13, 13),
+      ('atom-u03-ca', 20, 20),
     ]) {
       final t = _task(id);
       expect(t.mode, 'atom');
