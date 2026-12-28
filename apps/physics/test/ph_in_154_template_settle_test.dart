@@ -62,6 +62,24 @@ void main() {
     _expectReportedOnce(calls);
   });
 
+  testWidgets('t1 测速场：最后一个测准后按钮写「看结算」，点后出结算', (t) async {
+    await setUpSize(t);
+    await t.pumpWidget(
+      _scoped(
+        <int>[],
+        SpeedTrackPage(source: _data('speed_track'), sceneId: 'track-b1'),
+      ),
+    );
+    await t.drag(find.byKey(const Key('st-track')), const Offset(200, 0));
+    await t.pump();
+    await t.enterText(find.byKey(const Key('st-input')), '2');
+    await _tap(t, 'st-submit');
+    expect(find.text('测完了，看结算'), findsOneWidget);
+    expect(find.text('再来一个'), findsNothing);
+    await _tap(t, 'st-next');
+    expect(find.byKey(const Key('st-settlement')), findsOneWidget);
+  });
+
   testWidgets('t1 相框窗：选对参照物到结算页并上报', (t) async {
     await setUpSize(t);
     final calls = <int>[];

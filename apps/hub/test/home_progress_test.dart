@@ -1,0 +1,90 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:lelexue_hub/auth.dart';
+import 'package:lelexue_hub/growth_page.dart';
+import 'package:lelexue_hub/main.dart';
+import 'package:lelexue_hub/registry.dart';
+import 'package:shared/core/subject_code.dart';
+import 'package:shared/core/user_id.dart';
+import 'package:lelexue_hub/daily_task_card.dart';
+import 'package:shared/growth/growth_summary.dart';
+import 'package:shared/progress/progress_store.dart';
+
+class _Auth implements AuthClient {
+  @override
+  Future<AuthSession> refresh(String t) async =>
+      throw const AuthException('invalid_session');
+  @override
+  Future<AuthSession> login(
+          {required String type,
+          required String loginName,
+          required String password}) async =>
+      AuthSession(
+          userId: UserId('u1'), kind: AuthKind.student, sessionToken: 't');
+  @override
+  Future<void> logout(String t) async {}
+}
+
+class _Src implements MasterySummarySource {
+  _Src(this.fn);
+  final Future<Map<SubjectCode, List<MasteryRecord>>> Function() fn;
+  @override
+  Future<Map<SubjectCode, List<MasteryRecord>>> fetch(String u) => fn();
+}
+
+final _catalog = GrowthCatalog(
+  names: {
+    SubjectCode.english: {'e1': '问候', 'e2': '颜色'},
+  },
+  totalOnline: {SubjectCode.english: 4},
+);
+
+Future<void> _pump(WidgetTester t, MasterySummarySource src,
+    {bool login = true}) async {
+  final auth = AuthController(_Auth());
+  if (login) await auth.login(type: 'x', loginName: 'x', password: 'x');
+  await t.pumpWidget(MaterialApp(
+    home: HubHomePage(
+      auth: auth,
+      growthSource: src,
+      growthCatalog: _catalog,
+      taskController: DailyTaskController(
+          modules: subjectRegistry, storage: InMemoryProgressStorage()),
+    ),
+  ));
+  await t.pumpAndSettle();
+}
+
+void main() {
+  testWidgets('有进度时显示已学 N / M 课', (t) async {
+    await _pump(
+        t,
+        _Src(() async => {
+              SubjectCode.english: [
+                MasteryRecord(
+                    knowledgePointId: 'e1',
+                    level: 2,
+                    achievedAt: DateTime.utc(2026, 12, 20)),
+                MasteryRecord(
+                    knowledgePointId: 'e2',
+                    level: 1,
+                    achievedAt: DateTime.utc(2026, 12, 21)),
+              ],
+            }));
+    expect(find.text('已学 2 / 4 课'), findsOneWidget);
+    expect(find.text('还没开始'), findsWidgets);
+  });
+
+  testWidgets('读取失败时显示还没开始且首页正常', (t) async {
+    await _pump(t, _Src(() async => throw Exception('boom')));
+    expect(find.text('还没开始'), findsWidgets);
+    expect(find.textContaining('已学'), findsNothing);
+    expect(find.text('我的科目'), findsOneWidget);
+  });
+
+  testWidgets('未登录显示还没开始', (t) async {
+    await _pump(t, _Src(() async => {}), login: false);
+    expect(find.text('还没开始'), findsWidgets);
+    expect(find.textContaining('已学'), findsNothing);
+  });
+}

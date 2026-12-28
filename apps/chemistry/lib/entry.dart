@@ -1,6 +1,9 @@
 import 'content/chemistry_assets.dart';
 import 'content/fragment_words_model.dart';
 import 'content/pour_sort_model.dart';
+import 'content/valence_build_model.dart';
+import 'content/oxygen_maker_model.dart';
+import 'content/water_filter_model.dart';
 import 'content/triple_match_model.dart';
 
 import 'package:http/http.dart' as http;
@@ -13,6 +16,9 @@ import 'package:shared/widgets/widgets.dart';
 import 'config.dart';
 import 'slices/fragment_words/fragment_words_page.dart';
 import 'slices/pour_sort/balance_level_page.dart';
+import 'slices/valence/valence_build_page.dart';
+import 'slices/gas_trial/oxygen_maker_page.dart';
+import 'slices/water_filter/water_filter_page.dart';
 import 'slices/pour_sort/collect_level_page.dart';
 import 'slices/pour_sort/invariant_level_page.dart';
 import 'slices/pour_sort/pour_sort_page.dart';
@@ -497,6 +503,45 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 return;
               }
               await _open(() => BasketPage(scoring: _scoring, question: q));
+            },
+          ),
+        );
+      case 'waterfilter':
+        // 实践活动3 自制净水器试验：自由选层、排顺序、倒浑水看结果，数据在 chemistry_water_filter.json。
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: experimentLabel(def.label),
+            onTap: () async {
+              final spec = await loadWaterFilter(chemistryBundle);
+              if (!mounted) return;
+              await _open(() => WaterFilterPage(scoring: _scoring, spec: spec));
+            },
+          ),
+        );
+      case 'oxygenmaker':
+        // 实践活动4 简易供氧器试验：自选做法、试运行看气泡和漏气，数据在 chemistry_oxygen_maker.json。
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: experimentLabel(def.label),
+            onTap: () async {
+              final spec = await loadOxygenMaker(chemistryBundle);
+              if (!mounted) return;
+              await _open(() => OxygenMakerPage(scoring: _scoring, spec: spec));
+            },
+          ),
+        );
+      case 'valence':
+        // 化合价积木：由化合价搭化学式，题面全在 chemistry_valence_build.json。
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: experimentLabel(def.label),
+            onTap: () async {
+              final lv = await loadValenceLevel(chemistryBundle);
+              if (!mounted) return;
+              await _open(() => ValenceBuildPage(scoring: _scoring, level: lv));
             },
           ),
         );
@@ -1160,7 +1205,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         final e = preds[i];
         final no = preds.length > 1 ? ' ${i + 1}' : '';
         // C-IN-74：预测后播放真实现象（有场景时），不再只是选择题；缺场景才退回预测页。
-        buttons.add(
+        bucket(e.id).add(
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: _EntryCard(
@@ -1181,7 +1226,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         );
       }
       for (final e in play.spots.where((e) => inLesson(e.id))) {
-        buttons.add(
+        bucket(e.id).add(
           _button(
             experimentLabel(
               '${e.fix != null ? '动手改' : '查错'}：${e.title ?? '找出装置里的错误'}',
@@ -1194,7 +1239,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         );
       }
       for (final e in play.dials.where((e) => inLesson(e.id))) {
-        buttons.add(
+        bucket(e.id).add(
           _button(
             experimentLabel('变量旋钮：${e.varied}'),
             () => VariableDialPage(experiment: e),
@@ -1265,7 +1310,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         (q) => q.target == null && inLesson(_playKey(q.title)),
       )) {
         final run = play.runs[buildRunKey(q)];
-        buttons.add(
+        bucket(_playKey(q.title)).add(
           _button(
             experimentLabel('拖拽搭建：${_playTitle(q.title)}'),
             () => run == null
@@ -1275,7 +1320,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         );
       }
       for (final q in play.sorts.where((q) => inLesson(_playKey(q.title)))) {
-        buttons.add(
+        bucket(_playKey(q.title)).add(
           // C-IN-81 ⑥：步骤排序是真排序，不再复用实验台。
           _button(
             experimentLabel('步骤排序：${_playTitle(q.title)}'),
