@@ -48,6 +48,7 @@ class KitchenData {
     required this.prediction,
     required this.sort,
     required this.summary,
+    this.summaryMore = const [],
     required this.texts,
   });
 
@@ -60,6 +61,9 @@ class KitchenData {
   final KitchenPrediction prediction;
   final SortConfig Function(AnswerReporter, SortResultReporter?) sort;
   final KitchenSummary summary;
+
+  /// 总结的后续题（升华、凝华等，PH-IN-165）；可为空。
+  final List<KitchenSummary> summaryMore;
 
   /// 页面文案（PH-IN-24：移出 Dart，键见 [kitchenTextKeys]；占位符写成花括号包名字）。
   final Map<String, String> texts;
@@ -163,6 +167,7 @@ const kitchenTextKeys = [
   'toSummary',
   'summaryPrompt',
   'summaryRetry',
+  'summaryNext',
   'finish',
   'doneTitle',
   'doneStars',
@@ -194,6 +199,7 @@ KitchenData parseKitchenData(String source) {
           y: (s['y'] as num).toDouble(),
           w: (s['w'] as num).toDouble(),
           h: (s['h'] as num).toDouble(),
+          label: s['label'] as String?,
         ),
     ],
     slotLabels: {
@@ -234,6 +240,9 @@ KitchenData parseKitchenData(String source) {
       ],
     ),
     summary: _summary(sm),
+    summaryMore: [
+      for (final m in (j['summaryMore'] as List? ?? const [])) _summary(m as Map),
+    ],
     texts: {
       for (final e in (j['texts'] as Map<String, dynamic>).entries)
         e.key: e.value as String,

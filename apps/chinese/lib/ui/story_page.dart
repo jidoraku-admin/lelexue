@@ -109,9 +109,8 @@ class _StoryPageState extends State<StoryPage> {
       widget.onFinished?.call();
       final next = widget.then;
       if (next != null) {
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute<void>(builder: (_) => next()),
-        );
+        Navigator.of(context)
+            .pushReplacement(MaterialPageRoute<void>(builder: (_) => next()));
       } else {
         Navigator.of(context).maybePop();
       }

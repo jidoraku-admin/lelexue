@@ -1053,9 +1053,13 @@ class _ChineseEntryState extends State<ChineseEntry> {
     final done = _done[_unit] ?? const <String>{};
     return (
       learned: lessonLearned(done, lesson),
-      practiced: chineseLessonSteps.any(
-        (s) => _lessonStepStars(data, lesson, s) >= 1,
-      ),
+      // CH-205：星级需要答够题数且正确率达标才有；做完过的步骤（含课后题要点）也算练过，
+      // 与单元完成判定同一口径，只认本课自己的步骤键，不串课。
+      practiced:
+          chineseLessonSteps.any(
+            (s) => _lessonStepStars(data, lesson, s) >= 1,
+          ) ||
+          lessonPracticeDone(done, lesson),
       challenged:
           _workshopEntryEnabled &&
           lessonStepDone(done, lesson, chineseWorkshopStep),
@@ -1486,7 +1490,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
     final a = _afterClass.where((e) => e.lesson == lesson && e.unit == _unit);
     if (a.isEmpty) return const [];
     final l = a.first;
-    final cfg = buildTextbookPointChoiceConfig(l.group, widget.onAnswer);
+    // CH-205：课后题要点计入成长（经验、星级），并记本课完成，练灯随之亮。
+    final cfg = buildTextbookPointChoiceConfig(
+      l.group,
+      _reporter(_unit, chineseAfterClassStep),
+    );
     return [
       Padding(
         padding: const EdgeInsets.only(bottom: 12),
@@ -1503,6 +1511,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         title: '课后题要点 · 第 ${l.lesson} 课',
                         hint: '读一读题目，选出正确的答案',
                         config: cfg,
+                        onComplete: () => _complete(
+                          _unit,
+                          chineseAfterClassStep,
+                          lesson: l.lesson,
+                        ),
                         onExit: () => Navigator.of(context).maybePop(),
                       ),
                     ),
