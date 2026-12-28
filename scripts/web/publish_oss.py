@@ -63,7 +63,7 @@ def plan(root: Path, prefix: str):
     items = []
     for f in sorted(x for x in root.rglob("*") if x.is_file()):
         rel = f.relative_to(root).as_posix()
-        if rel == "_redirects":
+        if rel in ("_redirects", "_headers"):
             continue
         key = "/".join(p for p in (prefix.strip("/"), rel) if p)
         items.append((f, key, cache_control(rel), f.stat().st_size))
