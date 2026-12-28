@@ -1479,13 +1479,18 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         if (practiceButtons.isNotEmpty) ...[
           Padding(
             padding: const EdgeInsets.only(top: 4, bottom: 8),
-            child: Text(
-              '练一练（记忆与配对，不算游戏）',
-              key: Key('chem-lesson-${lesson.id}-practice-title'),
-              style: const TextStyle(
-                color: LxColors.text,
-                fontWeight: FontWeight.bold,
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: '练一练',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  TextSpan(text: '  记一记、配一配', style: TextStyle(fontSize: 12)),
+                ],
               ),
+              key: Key('chem-lesson-${lesson.id}-practice-title'),
+              style: const TextStyle(color: LxColors.text),
             ),
           ),
           ..._foldPractice(lesson.id, _dedupeEntries(practiceButtons)),
@@ -1569,11 +1574,7 @@ List<Widget> _foldPractice(String lessonId, List<Widget> items) {
 }
 
 class _MoreEntries extends StatefulWidget {
-  const _MoreEntries({
-    super.key,
-    required this.children,
-    this.label = '更多练习',
-  });
+  const _MoreEntries({super.key, required this.children, this.label = '更多练习'});
   final List<Widget> children;
   final String label;
 
