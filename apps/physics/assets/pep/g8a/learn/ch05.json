@@ -44,7 +44,8 @@
                 "text": "中间薄边缘厚，发散光"
               }
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         },
         {
           "type": "card",
@@ -67,7 +68,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         },
         {
           "type": "check",
@@ -94,7 +96,8 @@
                 "text": "对光有发散作用"
               }
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         },
         {
           "type": "keypoints",
@@ -128,7 +131,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         }
       ]
     },
@@ -173,7 +177,8 @@
                 "text": "与物体在透镜同侧，光屏接不到"
               }
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         },
         {
           "type": "check",
@@ -200,7 +205,8 @@
                 "text": "倒立、缩小的实像"
               }
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         },
         {
           "type": "card",
@@ -223,7 +229,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         },
         {
           "type": "keypoints",
@@ -252,7 +259,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         }
       ]
     },
@@ -303,7 +311,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         },
         {
           "type": "check",
@@ -330,7 +339,8 @@
                 "text": "实像越来越大，焦点内成虚像"
               }
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         },
         {
           "type": "keypoints",
@@ -364,7 +374,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         }
       ]
     },
@@ -409,7 +420,8 @@
                 "text": "像在视网膜后，用凸透镜"
               }
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         },
         {
           "type": "card",
@@ -426,7 +438,8 @@
                 "text": "晶状体变厚"
               }
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         },
         {
           "type": "check",
@@ -453,7 +466,8 @@
                 "text": "配戴凸透镜"
               }
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         },
         {
           "type": "keypoints",
@@ -487,7 +501,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         }
       ]
     },
@@ -538,7 +553,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         },
         {
           "type": "check",
@@ -565,7 +581,8 @@
                 "text": "把像再放大"
               }
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         },
         {
           "type": "keypoints",
@@ -595,7 +612,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch05.svg"
         }
       ]
     }
