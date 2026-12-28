@@ -70,12 +70,12 @@ void main() {
         await _tap(t, '$g-$k');
       }
     }
-    // 走到结算页：乐乐、星级、下一步；凑错过 h、o 两组，首次正确 1/3。
+    // 走到结算页：乐乐、星级、下一步；错一次只记一组（h），首次正确 2/3，不会因一次错得 0 星。
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     expect(find.byType(Mascot), findsOneWidget);
     expect(find.byType(LxStars), findsOneWidget);
     expect(find.text('下一步'), findsOneWidget);
-    expect(find.textContaining('一次答对 1 /'), findsOneWidget);
+    expect(find.textContaining('一次答对 2 /'), findsOneWidget);
     expect(find.byKey(const Key('tm-card-h-name')), findsNothing);
     // 决定 0094：三连消结算页 golden 图。
     await expectLater(
