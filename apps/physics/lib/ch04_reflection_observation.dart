@@ -15,6 +15,8 @@ const reflectionTextKeys = [
   'predictedAsk',
   'degLabel',
   'adjustHint',
+  'aimNow',
+  'measure',
   'protractor',
   'compare',
   'degCorrect',
