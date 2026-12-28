@@ -52,6 +52,7 @@ class _BuildRunPageState extends State<BuildRunPage> {
       widget.scoring.recordAnswer(
         knowledgePointId: widget.question.knowledgePointId,
         level: widget.question.level,
+        newContext: widget.question.level == 3,
         correct: r.completed,
         answeredAt: DateTime.now().toUtc(),
         questionId: widget.question.id,

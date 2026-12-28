@@ -75,6 +75,7 @@ class _U1DropSelectPageState extends State<U1DropSelectPage>
     final reached = widget.scoring.recordAnswer(
       knowledgePointId: q.knowledgePointId,
       level: q.level,
+      newContext: q.level == 3,
       correct: correct,
       answeredAt: DateTime.now().toUtc(),
     );
