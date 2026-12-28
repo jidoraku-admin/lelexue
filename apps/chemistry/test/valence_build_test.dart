@@ -55,10 +55,14 @@ void main() {
     await tester.tap(find.byKey(const Key('val-next')));
     await tester.pump();
     expect(find.textContaining('第 2 / 8'), findsOneWidget);
-    // NaBr：1:1 已平，钠、溴各 2 个相等但不是最小比。
-    await tapKey('val-pos-plus');
+    // NaBr：1:1 是答案，开局是 2 个钠、1 个溴，必须动手；调成 2:2 平衡但不是最小比。
+    expect(next().onPressed, isNull);
     await tapKey('val-neg-plus');
     expect(find.textContaining('更小的整数比'), findsOneWidget);
     expect(next().onPressed, isNull);
+    await tapKey('val-pos-minus');
+    await tapKey('val-neg-minus');
+    expect(find.text('NaBr'), findsOneWidget);
+    expect(next().onPressed, isNotNull);
   });
 }
