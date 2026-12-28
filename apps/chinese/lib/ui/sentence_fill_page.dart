@@ -96,7 +96,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
                     : '再把题目读一读，想想课文里是怎么说的。$tail')
               : (isBlank
                     ? '「$picked」放在这里不合适。正确的是「${cur!.answer.prompt}」，整句读成：${_withStop(_filled(cur))}$tail'
-                    : '「$picked」不对。这题的答案是「${cur.answer.prompt}」。再读一遍题目，想想为什么选它。$tail');
+                    : '「$picked」不对。这题的答案是「${cur.answer.prompt}」。${cur.explain ?? '再读一遍题目，想想为什么选它。'}$tail');
       }
     });
   }

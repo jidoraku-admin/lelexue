@@ -14,6 +14,7 @@ class SentenceFillQuestion {
     required this.sentence,
     required this.options,
     required this.answer,
+    this.explain,
   });
 
   /// 题目 id，上报时作为 itemId 使用。
@@ -27,6 +28,9 @@ class SentenceFillQuestion {
 
   /// 正确答案，必须是 [options] 之一。
   final GameItem answer;
+
+  /// 答错时的一句讲解（为什么对、易错项错在哪）；没有则用通用提示。
+  final String? explain;
 }
 
 /// 一次句中选词填空的配置。
