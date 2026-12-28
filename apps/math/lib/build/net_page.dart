@@ -224,21 +224,30 @@ class _NetPageState extends State<NetPracticePage>
       );
     }
     final item = _item;
+    final compact = MediaQuery.sizeOf(context).height < 700;
+    final promptText = Text(
+      item.prompt,
+      key: const Key('net-prompt'),
+      style: TextStyle(fontSize: compact ? 18 : 20),
+    );
     return MathPinnedActions(
       key: ValueKey('net-q$_index'), // 换题时滚动回顶部
-      header: Column(
-        children: [
-          Text('第 ${_index + 1} / $_count 题', key: const Key('net-progress')),
-          const SizedBox(height: 8),
-          Text(
-            item.prompt,
-            key: const Key('net-prompt'),
-            style: const TextStyle(fontSize: 20),
-          ),
-        ],
-      ),
+      // MA-200：矮屏（360×640）上题干放进可滚动区，固定头只留题号，给展开图和盒面留出高度。
+      header: compact
+          ? Text('第 ${_index + 1} / $_count 题', key: const Key('net-progress'))
+          : Column(
+              children: [
+                Text(
+                  '第 ${_index + 1} / $_count 题',
+                  key: const Key('net-progress'),
+                ),
+                const SizedBox(height: 8),
+                promptText,
+              ],
+            ),
       content: Column(
         children: [
+          if (compact) ...[promptText, const SizedBox(height: 8)],
           if (item.foldable)
             Text(
               _selected == null
@@ -284,22 +293,22 @@ class _NetPageState extends State<NetPracticePage>
               onPressed: _next,
               label: _index + 1 < _count ? '下一题' : '完成',
             )
-          : Wrap(
-              spacing: 12,
-              runSpacing: 8,
-              alignment: WrapAlignment.center,
+          : Row(
               children: [
-                LxButton.primary(
-                  key: const Key('net-fold'),
-                  label: '折起来',
-                  expand: false,
-                  onPressed: _fold,
+                Expanded(
+                  child: LxButton.primary(
+                    key: const Key('net-fold'),
+                    label: '折起来',
+                    onPressed: _fold,
+                  ),
                 ),
-                LxButton.secondary(
-                  key: const Key('net-cannot'),
-                  label: '折不成盒',
-                  expand: false,
-                  onPressed: _cannotFold,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: LxButton.secondary(
+                    key: const Key('net-cannot'),
+                    label: '折不成盒',
+                    onPressed: _cannotFold,
+                  ),
                 ),
               ],
             ),

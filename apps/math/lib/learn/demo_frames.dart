@@ -1,5 +1,7 @@
 // 学页「动一动」通用分帧演示模板（MA-140）：每点一次换到下一帧，画面和说明一起变，
 // 演示内容只在 demo_frames_data.dart 里换数据，不逐课写代码。
+import '../layout/math_layout.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' show LxColors, LxTheme;
 
@@ -171,10 +173,13 @@ class DemoFramesDemo extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        Text(
-          '第 ${i + 1}/${frames.length} 步：${f.caption}',
-          key: const Key('frames-demo-caption'),
-          style: const TextStyle(fontSize: 16),
+        // MA-200：每点一次「动一动」，新一步的文字滚进可见区，不被底栏盖住。
+        MathEnsureVisible(
+          child: Text(
+            '第 ${i + 1}/${frames.length} 步：${f.caption}',
+            key: const Key('frames-demo-caption'),
+            style: const TextStyle(fontSize: 16),
+          ),
         ),
       ],
     );
