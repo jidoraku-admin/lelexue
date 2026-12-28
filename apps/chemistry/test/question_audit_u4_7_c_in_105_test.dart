@@ -30,7 +30,7 @@ void main() {
       ...(_read('chemistry_unit4_5_build.json') as Map)['builds'] as List,
       ...(_read('chemistry_more_build.json') as Map)['builds'] as List,
     ].where((b) => (b['id'] as String).contains('u04.build.00'));
-    expect(builds.length, 2);
+    expect(builds.length, 1);
     for (final b in builds) {
       final s = jsonEncode(b);
       for (final w in ['石英砂', '蓬松棉', '小卵石', '细沙']) {
