@@ -1223,6 +1223,21 @@ class GameBossState extends State<GameBoss> {
   late bool _recapDone = widget.recapAsset == null;
   Timer? _defeatTimer;
 
+  /// 练一练的题数，用于横幅写明是哪一项；没读到就不写题数。
+  int? _recapCount;
+
+  @override
+  void initState() {
+    super.initState();
+    final asset = widget.recapAsset;
+    if (asset != null) {
+      loadPhysicsString(physicsData(asset)).then((raw) {
+        final n = const ChoiceLevelLoader().parseLevel(raw).questions.length;
+        if (mounted) setState(() => _recapCount = n);
+      }, onError: (Object _) {});
+    }
+  }
+
   @override
   void dispose() {
     _defeatTimer?.cancel();
@@ -1310,7 +1325,14 @@ class GameBossState extends State<GameBoss> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: Row(
               children: [
-                const Expanded(child: Text('过 Boss 还要做完一组「练一练」选择题。')),
+                Expanded(
+                  child: Text(
+                    '「${widget.title}」要做完它的「练一练」'
+                    '${_recapCount == null ? '' : '（$_recapCount 题）'}'
+                    '才算过关，战果才计入；游戏里已做成 ${_hits.length}/${widget.needed} 关。',
+                    key: const Key('boss-recap-banner'),
+                  ),
+                ),
                 LxButton.secondary(
                   key: const Key('boss-recap-open'),
                   label: '去练一练',
