@@ -148,6 +148,7 @@ class _CollectLevelPageState extends State<CollectLevelPage>
       widget.scoring.recordAnswer(
         knowledgePointId: widget.level.knowledgePointId,
         level: widget.level.level,
+        newContext: widget.level.level == 3,
         correct: ok,
         answeredAt: DateTime.now().toUtc(),
         questionId: id,

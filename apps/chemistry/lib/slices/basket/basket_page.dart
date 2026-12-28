@@ -55,6 +55,7 @@ class _BasketPageState extends State<BasketPage> {
       widget.scoring.recordAnswer(
         knowledgePointId: q.knowledgePointId,
         level: q.level,
+        newContext: q.level == 3,
         correct: ok,
         answeredAt: DateTime.now().toUtc(),
         questionId: itemId,

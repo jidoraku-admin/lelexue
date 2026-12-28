@@ -67,11 +67,6 @@
     "u5_p111_copper": [{"at": 0, "caption": "密闭容器里有铜粉，放在天平上，天平平衡。", "layers": ["密闭容器", "铜粉", "天平（平衡）"], "look": {"v": "flask", "sol": "copper", "bal": "level"}}, {"at": 1, "caption": "加热后铜粉表面变黑，冷却后再放回天平。", "layers": ["表面变黑的铜粉", "天平"], "look": {"v": "flask", "sol": "black", "bal": "level"}}, {"at": 2, "caption": "天平仍然平衡，总质量不变。", "layers": ["天平（平衡）"], "look": {"v": "flask", "sol": "black", "bal": "level"}}],
     "u6_p159_soda": [{"at": 0, "caption": "打开汽水瓶，用导管把冒出的气体通入澄清石灰水。", "layers": ["汽水", "导管", "澄清石灰水"], "look": {"v": "plastic", "liq": "soda", "lv": 0.7, "bub": 1, "second": {"v": "tube", "liq": "clear"}, "link": 1}}, {"at": 1, "caption": "澄清石灰水变浑浊。", "layers": ["浑浊的石灰水"], "look": {"v": "plastic", "liq": "soda", "lv": 0.7, "bub": 1, "second": {"v": "tube", "liq": "milky"}, "link": 1}}],
     "u7_p161_extinguisher": [{"at": 0, "caption": "碳酸钠与盐酸混合，冒出大量气泡，气体对准燃着的蜡烛。", "layers": ["气泡", "导管", "燃着的蜡烛"], "look": {"v": "flask", "liq": "water", "lv": 0.35, "bub": 1, "second": {"v": "candle", "lit": 1}, "link": 1}}, {"at": 1, "caption": "蜡烛火焰熄灭。", "layers": ["熄灭的蜡烛"], "look": {"v": "flask", "liq": "water", "lv": 0.35, "second": {"v": "candle", "lit": 0}, "link": 1}}],
-    "u5_x5_1_phosphorus_balance": [
-      {"at": 0, "caption": "密闭的锥形瓶里有红磷，放在天平上，天平平衡。", "layers": ["锥形瓶", "红磷", "天平（平衡）"], "look": {"v": "flask", "sol": "redp", "bal": "level"}},
-      {"at": 1, "caption": "引燃红磷，冒出大量白烟，冷却后再放回天平。", "layers": ["锥形瓶", "白烟", "天平"], "look": {"v": "flask", "sol": "redp", "smoke": "white", "bal": "level"}},
-      {"at": 2, "caption": "天平仍然平衡，反应前后总质量不变。", "layers": ["天平（平衡）"], "look": {"v": "flask", "sol": "white", "bal": "level"}}
-    ],
     "u5_x5_2_magnesium_mass": [
       {"at": 0, "caption": "称量一段打磨过的镁条。", "layers": ["镁条", "托盘天平"], "look": {"v": "none", "it": ["mg"], "bal": "level"}},
       {"at": 1, "caption": "在空气中点燃，发出耀眼白光，生成白色固体。", "layers": ["坩埚钳", "耀眼白光", "白色固体"], "look": {"v": "none", "it": ["tongs", "mg"], "glow": 1, "sol": "white", "bal": "level"}},

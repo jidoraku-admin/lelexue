@@ -105,11 +105,24 @@ List<ActivityQuestion> activityQuestionsFromJson(
 
     // 四个选项的最难：同奇偶的选项不止一个，不能只靠「单还是双」蒙对，至少两道。
     bool four(ActivityQuestion q) => q.options.length >= 4;
-    final fourInner = seqAll.where((q) => inner(q) && four(q)).take(2).toList();
-    final rest = seqAll.where((q) => !fourInner.contains(q)).toList();
-    final seq = [...fourInner, ...rest.where((q) => !inner(q)).take(1)]
-      ..shuffle(rnd);
-    final all = [...mixed, ...picks, ...seq];
+    // 三道补数列都取缺口在中间的 4 选项题（两端缺口、3 选项连续数的一眼能蒙，不再出）。
+    final fourInner = seqAll.where((q) => inner(q) && four(q)).take(3).toList();
+    final seq = fourInner.isNotEmpty
+        ? fourInner
+        : seqAll.where(inner).take(3).toList();
+    // 选项洗牌：答案不能总在固定位置（重玩复验：4 选项 7 次第一个就是答案）。
+    ActivityQuestion shuffled(ActivityQuestion q) => ActivityQuestion(
+      id: q.id,
+      kind: q.kind,
+      prompt: q.prompt,
+      zh: q.zh,
+      options: [...q.options]..shuffle(rnd),
+      answer: q.answer,
+      raw: q.raw,
+    );
+    final all = [
+      for (final q in [...mixed, ...picks, ...seq]) shuffled(q),
+    ];
     return count == null ? all : all.take(count).toList();
   }
   out.shuffle(Random(seed));
