@@ -10,7 +10,7 @@ import 'volume_paths.dart';
 /// CH-221：复验线程第五轮发现的剩余问题。
 /// ①荒谬干扰项（「不用观察」「声音越小越好」等）不再出现；
 /// ②每个入口（一组题）里答案唯一最长的题不超过一半；
-/// ③教材点专练的选择题都有讲解；④多音字「担架」读 dàn。
+/// ③教材点专练的选择题都有讲解；④多音字「担架」读 dān（复核词典：dān jià）。
 const _absurd = [
   '只背最后一句',
   '不用写日期天气',
@@ -122,11 +122,11 @@ void main() {
     expect(bad, isEmpty, reason: bad.join('\n'));
   });
 
-  test('「担架」的「担」读 dàn；课后题第 16 课属第 6 单元', () {
+  test('「担架」的「担」读 dān；课后题第 16 课属第 6 单元', () {
     for (final g
         in _read('chinese-g3a-textbook-point-items.json')['groups'] as List) {
       for (final it in (g as Map)['items'] as List) {
-        if ((it as Map)['id'] == 'pb804') expect(it['answer'], 'dàn');
+        if ((it as Map)['id'] == 'pb804') expect(it['answer'], 'dān');
       }
     }
     for (final l
