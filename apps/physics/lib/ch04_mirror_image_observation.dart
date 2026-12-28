@@ -16,12 +16,31 @@ class MirrorReading {
 }
 
 class MirrorQuestion {
-  const MirrorQuestion(this.q, this.options, this.answer, [this.why = '']);
+  const MirrorQuestion(
+    this.q,
+    this.options,
+    this.answer, [
+    this.why = '',
+    this.whyByOption = const {},
+    this.tryDistances = const [],
+  ]);
 
   final String q;
 
   /// 答错时的讲解（为空只给正确答案）。
   final String why;
+
+  /// 按选项文字给的针对性讲解（PH-IN-176）：学生选了哪一项，就讲那一项错在哪。
+  final Map<String, String> whyByOption;
+
+  /// 非空：先在示意图上把蜡烛放到这些距离试一试，看过至少一档才能作答（亲手验证再答）。
+  final List<int> tryDistances;
+
+  /// 答错时给的讲解：优先本选项的针对性讲解，没有就用本题通用讲解。
+  String explainWrong(int choice) =>
+      (whyByOption[options[choice]] ?? '').isNotEmpty
+          ? '${whyByOption[options[choice]]} $why'.trim()
+          : why;
   final List<String> options;
   final int answer;
 
@@ -39,6 +58,9 @@ const mirrorTextKeys = [
   'next',
   'toSettle',
   'obsTitle',
+  'tryHint',
+  'tryChip',
+  'tryReading',
   'obsIntro',
   'optionLabel',
   'cmLabel',
@@ -134,5 +156,10 @@ MirrorQuestion _mirrorQ(Map q) {
     sh.options,
     sh.answer,
     (q['why'] as String?) ?? '',
+    {
+      for (final e in ((q['whyByOption'] as Map?) ?? const {}).entries)
+        e.key as String: e.value as String,
+    },
+    [for (final x in ((q['tryDistances'] as List?) ?? const [])) (x as num).toInt()],
   );
 }

@@ -2,6 +2,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'support/mirror_try.dart';
 import 'package:lelexue_physics/ch03_melting_observation.dart';
 import 'package:lelexue_physics/ch03_melting_series_page.dart';
 import 'package:lelexue_physics/ch04_mirror_image_observation.dart';
@@ -67,6 +68,9 @@ void main() {
   });
 
   testWidgets('平面镜系列页：预测对照后答题上报', (tester) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     final calls = <int>[];
     final src = _data('ch04-observation-mirror-image');
     final data = parseMirrorData(src);
@@ -84,9 +88,9 @@ void main() {
     await tester.tap(find.byKey(const Key('mirror-series-start')));
     await tester.pump();
     for (final q in data.questions) {
-      await tester.tap(find.byKey(Key('mirror-opt-${q.answer}')));
-      await tester.pump();
-      await tester.tap(find.byKey(const Key('mirror-series-next')));
+      await mirrorAnswer(tester, q, q.answer);
+      await tester.ensureVisible(find.byKey(const Key('mirror-series-next')));
+    await tester.tap(find.byKey(const Key('mirror-series-next')));
       await tester.pump();
     }
     _expectReportedOnce(calls);

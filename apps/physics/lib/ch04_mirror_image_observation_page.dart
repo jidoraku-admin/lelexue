@@ -79,7 +79,7 @@ class _Ch04MirrorImageObservationPageState
         width: double.infinity,
         child: CustomPaint(
           key: const Key('mirror-diagram'),
-          painter: _MirrorImagePainter(
+          painter: MirrorImagePainter(
             _distance == null ? first.object : d.readingFor(_distance!).object,
             _distance == null ? null : d.readingFor(_distance!).image,
             d.distances.last,
@@ -175,8 +175,8 @@ class _Ch04MirrorImageObservationPageState
   }
 }
 
-class _MirrorImagePainter extends CustomPainter {
-  _MirrorImagePainter(this.object, this.image, this.maxDist, this.color);
+class MirrorImagePainter extends CustomPainter {
+  MirrorImagePainter(this.object, this.image, this.maxDist, this.color);
 
   final int object;
   final int? image;
@@ -211,6 +211,6 @@ class _MirrorImagePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_MirrorImagePainter old) =>
+  bool shouldRepaint(MirrorImagePainter old) =>
       old.object != object || old.image != image;
 }

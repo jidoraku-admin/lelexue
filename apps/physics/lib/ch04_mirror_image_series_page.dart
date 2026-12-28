@@ -40,6 +40,8 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
   int _correct = 0;
   final List<bool> _results = [];
   int? _picked;
+  final Set<int> _tried = {};
+  int? _trying;
 
   @override
   void initState() {
@@ -172,10 +174,48 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
         padding: const EdgeInsets.all(16),
         children: [
           Text(q.q),
+          if (q.tryDistances.isNotEmpty) ...[
+            // 亲手验证再答（PH-IN-176）：蜡烛放到几个位置，像的位置画在图上。
+            const SizedBox(height: 8),
+            Text(d.text('tryHint')),
+            SizedBox(
+              height: 80,
+              width: double.infinity,
+              child: CustomPaint(
+                key: const Key('mirror-try-diagram'),
+                painter: MirrorImagePainter(
+                  _trying ?? q.tryDistances.first,
+                  _trying,
+                  q.tryDistances.reduce((a, b) => a > b ? a : b),
+                  Theme.of(context).colorScheme.primary,
+                ),
+              ),
+            ),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final cm in q.tryDistances)
+                  ChoiceChip(
+                    key: Key('mirror-try-$cm'),
+                    label: Text(d.text('tryChip', {'cm': cm})),
+                    selected: _trying == cm,
+                    onSelected: _picked != null
+                        ? null
+                        : (_) => setState(() {
+                            _trying = cm;
+                            _tried.add(cm);
+                          }),
+                  ),
+              ],
+            ),
+            if (_trying != null)
+              Text(d.text('tryReading', {'object': _trying!, 'image': _trying!})),
+          ],
           for (final (i, o) in q.options.indexed)
             LxButton.secondary(
               key: Key('mirror-opt-$i'),
-              onPressed: _picked != null
+              onPressed: _picked != null ||
+                      (q.tryDistances.isNotEmpty && _tried.isEmpty)
                   ? null
                   : () => setState(() {
                       _picked = i;
@@ -189,13 +229,17 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
               q.isCorrect(_picked!)
                   ? d.text('correct')
                   : d.text('wrong', {'answer': q.options[q.answer]}) +
-                        (q.why.isEmpty ? '' : ' ${q.why}'),
+                        (q.explainWrong(_picked!).isEmpty
+                            ? ''
+                            : ' ${q.explainWrong(_picked!)}'),
             ),
             LxButton.primary(
               key: const Key('mirror-series-next'),
               onPressed: () => setState(() {
                 _q++;
                 _picked = null;
+                _tried.clear();
+                _trying = null;
               }),
               label: _q == d.questions.length - 1
                   ? d.text('toSettle')
