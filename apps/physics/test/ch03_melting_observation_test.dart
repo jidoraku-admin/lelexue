@@ -6,6 +6,7 @@ import 'package:lelexue_physics/ch03_melting_observation.dart';
 import 'package:lelexue_physics/ch03_melting_observation_page.dart';
 import 'package:lelexue_physics/ch03_melting_series_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'support/settlement_expect.dart';
 
@@ -82,9 +83,13 @@ void main() {
       await tester.tap(find.byKey(Key('melt-predict-$a')));
       await tester.pump();
       for (var i = 0; i < 10; i++) {
+        await tester.tap(find.byKey(const Key('melt-record')));
+        await tester.pump();
         await tester.tap(find.byKey(const Key('melt-step')));
         await tester.pump();
       }
+      await tester.tap(find.byKey(const Key('melt-record')));
+      await tester.pump();
       await tester.ensureVisible(find.byKey(const Key('melt-compare')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('melt-compare')));
@@ -128,6 +133,29 @@ void main() {
     expect(find.text('关卡数据读取失败，请稍后再试。'), findsOneWidget);
   });
 
+  testWidgets('必须自己读数并描点才能继续加热、才能对照（PH-IN-171）', (tester) async {
+    tester.view.physicalSize = const Size(900, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Ch03MeltingObservationPage(curve: curves[0], ui: ui),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('melt-predict-plateau')));
+    await tester.pump();
+    LxButton btn(String k) => tester.widget<LxButton>(find.byKey(Key(k)));
+    expect(btn('melt-step').onPressed, isNull, reason: '没描点不能加热下一分钟');
+    await tester.tap(find.byKey(const Key('melt-record')));
+    await tester.pump();
+    expect(btn('melt-step').onPressed, isNotNull);
+    expect(btn('melt-record').onPressed, isNull, reason: '同一分钟不重复描点');
+    await tester.tap(find.byKey(const Key('melt-step')));
+    await tester.pump();
+    expect(btn('melt-step').onPressed, isNull);
+    expect(btn('melt-compare').onPressed, isNull);
+  });
+
   testWidgets('先预测、看完曲线才能对照', (tester) async {
     tester.view.physicalSize = const Size(900, 1800);
     tester.view.devicePixelRatio = 1;
@@ -141,9 +169,13 @@ void main() {
     await tester.tap(find.byKey(const Key('melt-predict-plateau')));
     await tester.pump();
     for (var i = 0; i < 10; i++) {
+      await tester.tap(find.byKey(const Key('melt-record')));
+      await tester.pump();
       await tester.tap(find.byKey(const Key('melt-step')));
       await tester.pump();
     }
+    await tester.tap(find.byKey(const Key('melt-record')));
+    await tester.pump();
     await tester.ensureVisible(find.byKey(const Key('melt-compare')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('melt-compare')));
@@ -166,9 +198,13 @@ void main() {
     await tester.tap(find.byKey(const Key('melt-predict-plateau')));
     await tester.pump();
     for (var i = 0; i < 10; i++) {
+      await tester.tap(find.byKey(const Key('melt-record')));
+      await tester.pump();
       await tester.tap(find.byKey(const Key('melt-step')));
       await tester.pump();
     }
+    await tester.tap(find.byKey(const Key('melt-record')));
+    await tester.pump();
     expect(find.byKey(const Key('melt-settlement')), findsNothing);
     await tester.ensureVisible(find.byKey(const Key('melt-compare')));
     await tester.pumpAndSettle();
