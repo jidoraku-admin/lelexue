@@ -276,6 +276,7 @@ class _LensPainter extends CustomPainter {
           text: TextSpan(
             text: k == 1 ? 'F' : '2F',
             style: TextStyle(
+              fontFamily: LxTheme.fontFamily,
               color: color,
               fontSize: 12,
               fontWeight: FontWeight.bold,
