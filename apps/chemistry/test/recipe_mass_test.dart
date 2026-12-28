@@ -1,0 +1,77 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/content/recipe_data.dart';
+import 'package:lelexue_chemistry/learn/challenge_progress.dart';
+import 'package:lelexue_chemistry/slices/recipe/recipe_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/core.dart';
+import 'package:shared/progress/progress_store.dart';
+
+import 'recipe_test_helpers.dart';
+
+// 闯·质量守恒台面（第五单元课题1，课本图 5-1 铜粉加热称量）：做错有后果提示，做对走完七步通关。
+void main() {
+  late Recipe r;
+  setUpAll(() {
+    r = recipeIn(
+      parseRecipes(File('assets/rj/g9a/data/recipes.json').readAsStringSync()),
+      'u05.l1',
+    )!;
+  });
+
+  Future<void> tapOp(WidgetTester tester, String card, String zone) async {
+    await tester.tap(find.byKey(Key('recipe-card-$card')));
+    await tester.pump();
+    await tester.tap(find.byKey(Key('recipe-zone-$zone')));
+    await tester.pumpAndSettle();
+  }
+
+  test('数据：用铜粉加热（不是红磷），台面不出现用量数字', () {
+    expect(r.benchScene, 'mass');
+    expect(r.steps.length, 7);
+    final all = r.steps.map((s) => s.prompt + s.correct + s.why).join();
+    expect(all, isNot(contains('红磷')));
+    expect(RegExp(r'\d+\s*(g|克|mL|毫升)').hasMatch(all), isFalse);
+  });
+
+  testWidgets('铜粉加热称量：每步做错有提示，做对走完通关，台面逐步变化', (tester) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final p = ChallengeProgress(
+      storage: InMemoryProgressStorage(),
+      userId: UserId('u-mass'),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: RecipePage(recipe: r, progress: p),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('recipe-tier-basic')));
+    await tester.pumpAndSettle();
+    for (var i = 0; i < r.steps.length; i++) {
+      final s = r.steps[i];
+      final bad = s.decoys.first;
+      await tapOp(tester, bad.label, s.ops.first.zone);
+      expect(
+        find.byKey(const Key('recipe-nudge')),
+        findsOneWidget,
+        reason: s.id,
+      );
+      expect(find.text('第 ${i + 1} / 7 步'), findsOneWidget);
+      for (final o in s.ops) {
+        await tapOp(tester, o.card, o.zone);
+      }
+      if (i == 3) {
+        await expectLater(
+          find.byKey(const Key('recipe-bench')),
+          matchesGoldenFile('goldens/recipe_mass_heat.png'),
+        );
+      }
+    }
+    await finishIfPending(tester);
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+    expect(p.isCleared('u05.l1'), isTrue);
+  });
+}

@@ -7,6 +7,7 @@ import 'recipe_co2_bench.dart';
 import 'recipe_gas_bench.dart';
 import 'recipe_burn_bench.dart';
 import 'recipe_litmus_bench.dart';
+import 'recipe_mass_bench.dart';
 import 'recipe_water_bench.dart';
 import 'recipe_diffuse_bench.dart';
 
@@ -45,6 +46,8 @@ Rect recipeZoneRect(String id, Map<String, String> st) {
   if (burn != null) return burn;
   final litmus = litmusZoneRect(id);
   if (litmus != null) return litmus;
+  final mass = massZoneRect(id);
+  if (mass != null) return mass;
   final diffuse = diffuseZoneRect(id);
   if (diffuse != null) return diffuse;
   final water = waterZoneRect(id);
@@ -140,6 +143,8 @@ class RecipeBenchPainter extends CustomPainter {
       paintBurnScene(canvas, st);
     } else if (scene == 'litmus') {
       paintLitmusScene(canvas, st);
+    } else if (scene == 'mass') {
+      paintMassScene(canvas, st);
     } else if (scene == 'diffuse') {
       paintDiffuseScene(canvas, st);
     } else if (scene == 'co2') {
