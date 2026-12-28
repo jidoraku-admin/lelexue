@@ -63,7 +63,7 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     setState(() {
       _last = judgement;
       // 格式问题（无法识别）不计入作答，学生可改后再交。
-      if (judgement != SpeedJudgement.unparsable) {
+      if (!judgement.needsRewrite) {
         _results.add(judgement == SpeedJudgement.correct);
       }
     });
@@ -150,7 +150,7 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     SpeedJudgement.unparsable => 'feedbackUnparsable',
   });
 
-  bool get _answered => _last != null && _last != SpeedJudgement.unparsable;
+  bool get _answered => _last != null && !_last!.needsRewrite;
 
   @override
   Widget build(BuildContext context) {
