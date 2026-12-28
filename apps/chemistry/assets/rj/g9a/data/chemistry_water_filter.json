@@ -1,0 +1,17 @@
+{
+  "title": "自制净水器：试一试",
+  "knowledgePointId": "chemistry.g9.v1.u04.k002",
+  "level": 2,
+  "note": "课本跨学科实践活动3只给任务（了解净水器原理、自己选物品设计、净化天然水后评价并优化），没写材料和层次。这里按「一种可行做法」给材料，层数和顺序不限死，示意模拟，不是课本步骤。",
+  "water": {"big": 40, "fine": 40, "color": 20},
+  "passClarity": 80,
+  "passSpeed": 30,
+  "maxLayers": 4,
+  "layers": [
+    {"id": "stone", "name": "小石子", "desc": "缝隙大，先挡住树叶、泥块这样的大颗粒", "bigOut": 0.7, "fineOut": 0.1, "colorOut": 0.0, "flow": 0.95, "clogBig": 99},
+    {"id": "sand", "name": "细沙", "desc": "缝隙小，能挡住细小的泥沙，但大颗粒多了容易堵", "bigOut": 0.3, "fineOut": 0.75, "colorOut": 0.0, "flow": 0.7, "clogBig": 20},
+    {"id": "cotton", "name": "棉花", "desc": "软而蓬松，能挡住细小颗粒，水流较慢", "bigOut": 0.4, "fineOut": 0.6, "colorOut": 0.0, "flow": 0.8, "clogBig": 25},
+    {"id": "charcoal", "name": "活性炭", "desc": "能吸附色素和异味；表面被细小颗粒糊住就吸附不好", "bigOut": 0.0, "fineOut": 0.2, "colorOut": 0.9, "flow": 0.8, "clogBig": 99, "clogFine": 25}
+  ],
+  "explain": "净水器的各层分工不同：先挡大颗粒，再挡细小颗粒，最后用活性炭吸附色素和异味；顺序放得合理，水又清又不太慢。净化后的水仍含可溶物，不是纯水，不能直接饮用。"
+}

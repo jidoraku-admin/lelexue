@@ -152,10 +152,14 @@
       {"kind": "basket", "label": "U4 分类篮 化合价的正与负", "page": "basket-u04-valence"}
     ]},
     {"id": "u04.a2", "title": "实验活动2 水的组成及变化的探究", "kind": "activity", "practiceIds": ["U4-X4-3-a"], "plays": ["U4-X4-3-a"]},
-    {"id": "u04.x3", "title": "跨学科实践活动3 水质检测及自制净水器", "kind": "practice", "plays": ["X4-4"]},
+    {"id": "u04.x3", "title": "跨学科实践活动3 水质检测及自制净水器", "kind": "practice", "practiceIds": ["X4-4"], "plays": ["X4-4"], "entries": [
+      {"kind": "waterfilter", "label": "自制净水器：选层、排顺序、倒浑水试一试", "page": "water-filter-u04"}
+    ]},
     {"id": "u05.l1", "title": "课题1 质量守恒定律", "kind": "lesson", "points": ["u05.k001", "u05.k002", "u05.k003"], "practiceIds": ["ps-u05-k002", "ps4-u05-k002-l3", "ps4-u05-k001-l3", "U5-X5-2-a", "U5-P111-copper", "fw-u05-k003", "fw-u05-k002", "fw-u05-k001", "fw-u05-k001-l2", "fw-u05-k002-l2", "tm-u05-k001", "tm-u05-k003", "tm-u05-k002", "tm-u05-k002-b", "tm-u05-k001-b", "tm-u05-k003-b"], "plays": ["U5-X5-2-a", "U5-P111-copper"]},
     {"id": "u05.l2", "title": "课题2 化学方程式", "kind": "lesson", "points": ["u05.k004", "u05.k005", "u05.k006", "u05.k007", "u05.k008", "u05.k009"], "practiceIds": ["ps4-u05-k004-l3", "ps4-u05-k007-l3", "S5-1", "fw-u05-k008", "fw-u05-k005", "fw-u05-k004", "fw-u05-k006", "fw-u05-k007", "fw-u05-k004-l2", "fw-u05-k005-l2", "tm-u05-k008", "tm-u05-k007", "tm-u05-k009", "tm-u05-k006", "tm-u05-k005", "tm-u05-k004", "tm-u05-k004-b", "tm-u05-k005-b", "tm-u05-k006-b", "tm-u05-k007-b", "tm-u05-k008-b", "tm-u05-k009-b"], "plays": ["S5-1"]},
-    {"id": "u05.x4", "title": "跨学科实践活动4 简易供氧器", "kind": "practice", "plays": ["X5-1"]},
+    {"id": "u05.x4", "title": "跨学科实践活动4 简易供氧器", "kind": "practice", "practiceIds": ["X5-1"], "plays": ["X5-1"], "entries": [
+      {"kind": "oxygenmaker", "label": "简易供氧器：自选做法、试运行看气泡", "page": "oxygen-maker-u05"}
+    ]},
     {"id": "u06.l1", "title": "课题1 碳单质的多样性", "kind": "lesson", "points": ["u06.k001", "u06.k002", "u06.k003"], "practiceIds": ["fw-u06-k002", "fw-u06-k003", "fw-u06-k003-l2", "fw-u06-k001", "fw-u06-k002-l2", "fw-u06-k001-l2", "tm-u06-k001", "tm-u06-k003", "tm-u06-k002"], "plays": ["U6-X6-6-1", "U6-X6-6-2"]},
     {"id": "u06.l2", "title": "课题2 碳的氧化物", "kind": "lesson", "points": ["u06.k004", "u06.k005", "u06.k007", "u06.k009", "u06.k010"], "practiceIds": ["ps4-u06-k007-l3", "ps4-u06-k004-l3", "fw-u06-k005", "fw-u06-k004", "fw-u06-k007", "fw-u06-k009", "fw-u06-k010", "fw-u06-k004-l2", "fw-u06-k005-l2", "fw-u06-k007-l2", "tm-u06-k004", "tm-u06-k005", "tm-u06-k007", "tm-u06-k009", "tm-u06-k010", "tm-u06-k004-b"], "plays": ["U6-X6-1-a", "U6-X6-1-b", "U6-X6-6-4", "S6-2"]},
     {"id": "u06.l3", "title": "课题3 二氧化碳的实验室制取", "kind": "lesson", "points": ["u06.k008"], "practiceIds": ["ps4-u06-k008-l3", "fw-u06-k008", "fw-u06-k008-l2", "tm-u06-k008"], "plays": ["B6-1", "S6-1"]},
