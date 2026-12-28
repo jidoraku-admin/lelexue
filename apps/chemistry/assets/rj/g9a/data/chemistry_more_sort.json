@@ -86,7 +86,7 @@
     {
       "id": "chemistry.g9.v1.u05.sort.001",
       "unit": 5,
-      "knowledgePointId": "chemistry.g9.v1.u05.k009",
+      "knowledgePointId": "chemistry.g9.v1.u05.k007",
       "itemType": "sequence",
       "level": 2,
       "title": "S5-1 根据化学方程式计算的 5 步格式",
@@ -105,7 +105,7 @@
     {
       "id": "chemistry.g9.v1.u06.sort.001",
       "unit": 6,
-      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
       "itemType": "sequence",
       "level": 2,
       "title": "S6-1 实验室制取二氧化碳的操作顺序",
@@ -124,7 +124,7 @@
     {
       "id": "chemistry.g9.v1.u06.sort.002",
       "unit": 6,
-      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "knowledgePointId": "chemistry.g9.v1.u06.k003",
       "itemType": "sequence",
       "level": 2,
       "title": "S6-2 木炭还原氧化铜（实验 6-2）的操作顺序",
@@ -143,7 +143,7 @@
     {
       "id": "chemistry.g9.v1.u07.sort.001",
       "unit": 7,
-      "knowledgePointId": "chemistry.g9.v1.u07.k003",
+      "knowledgePointId": "chemistry.g9.v1.u07.k002",
       "itemType": "sequence",
       "level": 3,
       "title": "S7-1 火势较大时的自救流程",
