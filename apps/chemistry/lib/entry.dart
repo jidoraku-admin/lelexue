@@ -1182,10 +1182,14 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       if (level == 2) {
         for (final def in lesson.entries.where((e) => e.kind == 'basket2')) {
           final label = stepLabel(2, def.label);
+          // 只考记忆的应用篮题：practiceIds 里列了它的 page 就归练一练。
+          final zone = lesson.practiceIds.contains(def.page)
+              ? practiceButtons
+              : buttons;
           if (chemistryUnlockAll || _scoring.isMastered(_u1DropPoint, 1)) {
-            buttons.add(_entryButton(def)!);
+            zone.add(_entryButton(def)!);
           } else {
-            buttons.add(_lockedButton(label, 1, level: 2));
+            zone.add(_lockedButton(label, 1, level: 2));
           }
         }
       }
@@ -1232,12 +1236,16 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         continue;
       }
       final label = stepLabel(level, lessonShortName(lesson));
+      // 按课补的三选一若只考记忆，practiceIds 里写 extra-$level 就归练一练。
+      final extraZone = lesson.practiceIds.contains('extra-$level')
+          ? practiceButtons
+          : buttons;
       if (!gate.unlockAll &&
           lessonStepLocked(level, step, lessonPool, _scoring)) {
-        buttons.add(_lockedButton(label, level - 1, level: level));
+        extraZone.add(_lockedButton(label, level - 1, level: level));
         continue;
       }
-      buttons.add(
+      extraZone.add(
         _button(
           label,
           level: level,

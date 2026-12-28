@@ -134,7 +134,7 @@
       {"kind": "phenomenon", "label": "U2 现象播放 木炭在氧气中燃烧", "page": "U2-X2-2-a"}
     ]},
     {"id": "u02.l3", "title": "课题3 制取氧气", "kind": "lesson", "points": ["u02.k002", "u02.k003", "u02.k008", "u02.k009", "u02.k010", "u02.k016", "u02.k017"], "practiceIds": ["fw-u02-k002", "fw-u02-k003", "fw-u02-k003-l2", "fw-u02-k002-l2", "fw-u02-k008-l2", "fw-u02-k016-l2", "fw-u02-k016-l3", "fw-u02-k017-l3", "tm-u02-k010", "tm-u02-k009", "tm-u02-k008", "tm-u02-k002", "tm-u02-k003", "tm-u02-k016", "tm-u02-k017", "ps-u02-catalyst", "ps-u02-catalyst-use", "ps-u02-k008-l3", "ps-u02-k010-l2", "ps-u02-k008", "S2-2"], "plays": ["B2-1", "B2-2", "S2-2"]},
-    {"id": "u02.a1", "title": "实验活动1 氧气的实验室制取与性质", "kind": "activity", "practiceIds": ["S2-1"], "plays": ["S2-1"]},
+    {"id": "u02.a1", "title": "实验活动1 氧气的实验室制取与性质", "kind": "activity", "practiceIds": ["S2-1", "extra-1"], "plays": ["S2-1"]},
     {"id": "u02.x1", "title": "跨学科实践活动1 微型空气质量检测站", "kind": "practice", "points": ["u02.k012"], "practiceIds": ["tm-u02-k012"], "entries": [
       {"kind": "airstation", "label": "微型空气质量检测站：选传感器、接线、去不同地点测", "page": "air-station-u02"}
     ]},
