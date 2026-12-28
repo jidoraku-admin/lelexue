@@ -110,6 +110,7 @@ void main() {
             required onExit,
             stage,
             sessionToken,
+            renewToken,
           }) {
             entered.add('旧入口');
             return const Scaffold(body: Text('旧入口'));
@@ -121,6 +122,7 @@ void main() {
             required onExit,
             stage,
             sessionToken,
+            renewToken,
             edition,
             volume,
           }) {

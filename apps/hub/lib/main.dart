@@ -562,6 +562,8 @@ class _SubjectEntryPageState extends State<SubjectEntryPage> {
       // 每次请求时取当前令牌：刷新后取新值，登出后为 null；
       // HUB_DEV_USER_ID 开发模式没有会话，同样返回 null（S-49-b）。
       sessionToken: () => auth.session?.sessionToken,
+      // 进度推送 401 后取新令牌重发一次（S-81-k、S-81-n）。
+      renewToken: auth.renewToken,
       edition: choice?.edition,
       volume: choice?.volume,
       onExit: () => Navigator.of(context).popUntil((r) => r.isFirst),

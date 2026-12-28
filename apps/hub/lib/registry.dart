@@ -24,6 +24,7 @@ typedef StagedSubjectEntryBuilder = Widget Function({
   required VoidCallback onExit,
   Stage? stage,
   String? Function()? sessionToken,
+  Future<String?> Function(String? failed)? renewToken,
 });
 
 /// 带版本与册的入口签名（textbook-edition-contract 2.2）：在 [StagedSubjectEntryBuilder]
@@ -34,6 +35,7 @@ typedef VolumeSubjectEntryBuilder = Widget Function({
   required VoidCallback onExit,
   Stage? stage,
   String? Function()? sessionToken,
+  Future<String?> Function(String? failed)? renewToken,
   String? edition,
   String? volume,
 });
@@ -102,6 +104,7 @@ class SubjectModule {
     String? initialTaskKey,
     void Function(DailyTaskResult)? onTaskGroupDone,
     String? Function()? sessionToken,
+    Future<String?> Function(String? failed)? renewToken,
     String? edition,
     String? volume,
   }) {
@@ -113,6 +116,7 @@ class SubjectModule {
         onExit: onExit,
         stage: stage,
         sessionToken: sessionToken,
+        renewToken: renewToken,
         edition: edition,
         volume: volume,
       );
@@ -136,6 +140,7 @@ class SubjectModule {
         onExit: onExit,
         stage: stage,
         sessionToken: sessionToken,
+        renewToken: renewToken,
       );
     }
     final legacy = entry;
@@ -144,12 +149,30 @@ class SubjectModule {
   }
 }
 
+/// 英语入口暂未接收 renewToken（EN-T-714 #8562 在途）；先在此吞掉，合并后改回直接登记
+/// english.buildSubjectEntry（S-81-n）。
+Widget _englishEntry({
+  required UserId userId,
+  required SubjectCode subject,
+  required VoidCallback onExit,
+  Stage? stage,
+  String? Function()? sessionToken,
+  Future<String?> Function(String? failed)? renewToken,
+}) =>
+    english.buildSubjectEntry(
+      userId: userId,
+      subject: subject,
+      onExit: onExit,
+      stage: stage,
+      sessionToken: sessionToken,
+    );
+
 /// 静态注册表，顺序固定：英语、数学、语文、物理、化学。
 const List<SubjectModule> subjectRegistry = [
   SubjectModule(
     code: SubjectCode.english,
     displayName: '英语',
-    stagedEntry: english.buildSubjectEntry,
+    stagedEntry: _englishEntry,
   ),
   SubjectModule(
     code: SubjectCode.math,
