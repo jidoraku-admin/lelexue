@@ -256,16 +256,18 @@ void main() {
     await dragTo(t, 30);
     await tapKey(t, 'light-check');
     await tapKey(t, 'light-next');
-    expect(find.byKey(const Key('light-finished')), findsOneWidget);
+    expect(find.byKey(const Key('checks-option-0')), findsOneWidget);
+    expect(find.byKey(const Key('light-finished')), findsNothing);
     var guard = 0;
-    while (find.byKey(const Key('checks-passed')).evaluate().isEmpty &&
-        guard++ < 8) {
+    while (passed == 0 && guard++ < 8) {
       await tapKey(t, 'checks-option-0');
       await tapKey(t, 'checks-next');
       await t.pumpAndSettle();
     }
-    expect(find.byKey(const Key('checks-passed')), findsOneWidget);
+    // 考验答完才进结算：考验题已收起，结算页出现。
     expect(passed, 1);
+    expect(find.byKey(const Key('checks-option-0')), findsNothing);
+    expect(find.byKey(const Key('light-finished')), findsOneWidget);
   });
 
   testWidgets('不传 check：结算页没有过关考验', (t) async {

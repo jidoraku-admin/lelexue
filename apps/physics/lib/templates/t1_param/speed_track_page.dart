@@ -269,23 +269,19 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
                   d.text('finished', {'n': _hits}),
                   key: const Key('st-finished'),
                 ),
-                if (widget.check != null)
-                  TemplateChecks(
-                    onFirstTry: (r) {
-                    if (mounted) setState(() => _results.addAll(r));
-                  },
-                  spec: widget.check!,
-                    onPassed: widget.onCheckPassed ?? () {},
-                    source: widget.checkSource,
-                    mappingSource: widget.checkMappingSource,
-                  ),
                 const SizedBox(height: 12),
-                PhysicsSettlement(
-                  key: const Key('st-settlement'),
-                  results: _results,
-                  learned: _learned,
-                  onReplay: _again,
-                  onBackToLesson: () => Navigator.of(context).maybePop(),
+                ChecksThenSettle(
+                  spec: widget.check,
+                  onPassed: widget.onCheckPassed,
+                  source: widget.checkSource,
+                  mappingSource: widget.checkMappingSource,
+                  settle: (c) => PhysicsSettlement(
+                    key: const Key('st-settlement'),
+                    results: [..._results, ...c],
+                    learned: _learned,
+                    onReplay: _again,
+                    onBackToLesson: () => Navigator.of(context).maybePop(),
+                  ),
                 ),
               ],
             )

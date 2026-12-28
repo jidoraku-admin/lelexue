@@ -237,30 +237,28 @@ class _T2LightPathPageState extends State<T2LightPathPage> {
           ? ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                PhysicsSettlement(
-                  key: const Key('light-finished'),
-                  results: _results.isEmpty ? [true] : _results,
-                  summaryLine: d.text('finished', {'n': _hits}),
-                  onBackToLesson: () => Navigator.of(context).maybePop(),
-                  learned: [
-                    for (final sc in d.scenes)
-                      if (_played.contains(sc.id))
-                        SettlementLearnedItem(
-                          title: d.text('pageTitle'),
-                          explanation: sc.explain,
-                        ),
-                  ],
-                ),
-                if (widget.check != null)
-                  TemplateChecks(
-                    onFirstTry: (r) {
-                    if (mounted) setState(() => _results.addAll(r));
-                  },
-                  spec: widget.check!,
-                    onPassed: widget.onCheckPassed ?? () {},
-                    source: widget.checkSource,
-                    mappingSource: widget.checkMappingSource,
+                ChecksThenSettle(
+                  spec: widget.check,
+                  onPassed: widget.onCheckPassed,
+                  source: widget.checkSource,
+                  mappingSource: widget.checkMappingSource,
+                  settle: (c) => PhysicsSettlement(
+                    key: const Key('light-finished'),
+                    results: [..._results, ...c].isEmpty
+                        ? [true]
+                        : [..._results, ...c],
+                    summaryLine: d.text('finished', {'n': _hits}),
+                    onBackToLesson: () => Navigator.of(context).maybePop(),
+                    learned: [
+                      for (final sc in d.scenes)
+                        if (_played.contains(sc.id))
+                          SettlementLearnedItem(
+                            title: d.text('pageTitle'),
+                            explanation: sc.explain,
+                          ),
+                    ],
                   ),
+                ),
                 const SizedBox(height: 12),
                 LxButton.primary(
                   key: const Key('light-again'),
