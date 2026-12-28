@@ -33,6 +33,53 @@ String exprFeedback(
       '换一换先算哪一步，看看结果会不会不一样。';
 }
 
+/// 运算牌的摆放次序：按题号固定打乱，且不等于任何一种正确次序，
+/// 避免牌从左到右排好就是答案（MA-192）。
+List<int> exprCardDisplayOrder(ExprItem item) {
+  final n = item.opCount;
+  final base = [for (var k = 0; k < n; k++) k];
+  if (n < 2) return base;
+  var seed = 0;
+  for (final c in item.id.codeUnits) {
+    seed = (seed * 31 + c) & 0x7fffffff;
+  }
+  final accepted = [item.order, ...item.equivalentOrders];
+  bool isAnswer(List<int> l) => accepted.any(
+    (o) =>
+        o.length == l.length &&
+        [for (var i = 0; i < l.length; i++) o[i] == l[i]].every((e) => e),
+  );
+  final list = [...base];
+  for (var i = n - 1; i > 0; i--) {
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+    final j = seed % (i + 1);
+    final t = list[i];
+    list[i] = list[j];
+    list[j] = t;
+  }
+  // 仍是答案次序时，整体左移一位直到不是答案。
+  for (var tries = 0; tries < n && isAnswer(list); tries++) {
+    list.add(list.removeAt(0));
+  }
+  if (!isAnswer(list)) return list;
+  return isAnswer(base) ? [...base.reversed] : base;
+}
+
+/// 执行记录一步的文案：用学生实际放的那张牌；牌面数与此刻两边的数不同时说明白。
+String exprTraceText(
+  ExprItem item,
+  ExprStepLine line,
+  int i,
+  ParenSpan? parens,
+) {
+  final card = item.cardLabel(line.opIndex, parens: parens);
+  if (card == line.text.split(' = ').first) {
+    return '第 ${i + 1} 步：${line.text}';
+  }
+  return '第 ${i + 1} 步：你放的牌「$card」，此刻两边是 ${line.left} 和 ${line.right}，'
+      '${line.text}';
+}
+
 class ExprPracticeLoader extends StatelessWidget {
   const ExprPracticeLoader({
     super.key,
@@ -224,7 +271,7 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
             runSpacing: 8,
             alignment: WrapAlignment.center,
             children: [
-              for (var k = 0; k < item.opCount; k++)
+              for (final k in exprCardDisplayOrder(item))
                 _opCard(item, k, enabled: !_order.contains(k) && !_solved),
             ],
           ),
@@ -237,7 +284,7 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
               children: [
                 for (var i = 0; i < trace.length; i++)
                   Text(
-                    '第 ${i + 1} 步：${trace[i].text}',
+                    exprTraceText(item, trace[i], i, _parens),
                     key: Key('expr-trace-$i'),
                   ),
               ],
