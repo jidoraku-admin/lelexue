@@ -515,13 +515,15 @@ class _ScrollWithMoreHint extends StatefulWidget {
 }
 
 class _ScrollWithMoreHintState extends State<_ScrollWithMoreHint> {
+  static const _bottomGap = 24.0;
   final _controller = ScrollController();
   bool _more = false;
 
   void _check() {
     if (!mounted || !_controller.hasClients) return;
     final p = _controller.position;
-    final more = p.maxScrollExtent - p.pixels > 8;
+    // 底部留白 24 本身算在可滑距离里，不算「还有内容」，所以门槛是 留白 + 8。
+    final more = p.maxScrollExtent - p.pixels > _bottomGap + 8;
     if (more != _more) setState(() => _more = more);
   }
 
@@ -544,7 +546,7 @@ class _ScrollWithMoreHintState extends State<_ScrollWithMoreHint> {
           child: SingleChildScrollView(
             controller: _controller,
             // 底部留白：滑到底时最后一项完整露出，不贴着底栏。
-            padding: const EdgeInsets.only(bottom: 24),
+            padding: const EdgeInsets.only(bottom: _bottomGap),
             child: widget.child,
           ),
         ),
