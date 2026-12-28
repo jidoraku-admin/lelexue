@@ -277,7 +277,20 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
           style: TextStyle(fontSize: 18, color: LxColors.text),
         ),
         const SizedBox(height: 8),
-        if (t.mode == 'atom') AtomView(state: _state),
+        if (t.mode == 'atom') ...[
+          // 题干完整写出目标（原子或离子），避免顶部标题被截断后看不到要搭什么。
+          Text(
+            '目标：${t.title.replaceFirst(RegExp('^搭(原子|离子)：'), '')}',
+            key: const Key('particle-atom-goal'),
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: LxColors.text,
+            ),
+          ),
+          const SizedBox(height: 8),
+          AtomView(state: _state),
+        ],
         ParticleTable(particles: t.particles, state: _state),
         const SizedBox(height: 8),
         for (final p in t.particles)
@@ -306,6 +319,12 @@ class _ParticleBenchPageState extends State<ParticleBenchPage> {
                 icon: const Icon(Icons.add),
                 onPressed: () => _add(p.id, 1),
               ),
+              if (t.mode == 'atom')
+                TextButton(
+                  key: Key('particle-plus5-${p.id}'),
+                  onPressed: () => _add(p.id, 5),
+                  child: const Text('＋5'),
+                ),
             ],
           ),
         const SizedBox(height: 8),
