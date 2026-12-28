@@ -107,6 +107,9 @@ class KnowledgePointRepository {
   final AssetBundle bundle;
 
   Future<KnowledgePointTable> load() async => KnowledgePointTable.parse(
-    await bundle.loadString(knowledgePointsAsset, cache: false),
+    await bundle.loadString(
+      await resolvePhysicsKey(bundle, knowledgePointsAsset),
+      cache: false,
+    ),
   );
 }
