@@ -255,4 +255,28 @@ void main() {
       matchesGoldenFile('goldens/ch139_sentence_fill_settlement.png'),
     );
   });
+
+  testWidgets('CH-218 选择题答错讲解：说答案与怎么想，不把答案塞进题干读「整句」', (tester) async {
+    final a = GameItem(id: 'a', prompt: '联系上下文');
+    final b = GameItem(id: 'b', prompt: '只看笔画');
+    final config = SentenceFillConfig(
+      questions: [
+        SentenceFillQuestion(
+          id: 'q1',
+          sentence: '理解词语的办法是？  ___',
+          options: [b, a],
+          answer: a,
+        ),
+      ],
+      onAnswer: (_) {},
+    );
+    await tester.pumpWidget(
+      MaterialApp(home: SentenceFillPage(config: config)),
+    );
+    await tester.tap(find.byKey(const ValueKey('sf-option-b')));
+    await tester.pump();
+    expect(find.textContaining('「只看笔画」不对。这题的答案是「联系上下文」'), findsOneWidget);
+    expect(find.textContaining('整句读成'), findsNothing);
+    expect(find.textContaining('想想为什么选它'), findsOneWidget);
+  });
 }
