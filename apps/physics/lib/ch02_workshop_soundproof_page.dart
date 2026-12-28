@@ -220,12 +220,22 @@ class _Ch02WorkshopSoundproofPageState
           ],
         ]);
       case _Phase.done:
-        final predOk = _predicted == d.weakest(_build!.placements);
+        final weakest = d.weakest(_build!.placements);
+        final predOk = _predicted == weakest;
         c.add(
           Ch02WorkshopDoneView(
             data: d,
             predictionOk: predOk,
+            // 全部满档时没有「最薄弱」的标准答案，预测不计对错（PH-IN-159）。
+            predictionGraded: weakest != 'none',
             attempt: _attempt,
+            onReplay: () => setState(() {
+              _phase = _Phase.intro;
+              _predicted = null;
+              _summaryPick = null;
+              _summaryOk = false;
+              _attempt = 0;
+            }),
           ),
         );
     }
@@ -251,11 +261,17 @@ class Ch02WorkshopDoneView extends StatelessWidget {
     required this.data,
     required this.predictionOk,
     required this.attempt,
+    this.predictionGraded = true,
+    this.onReplay,
   });
 
   final SoundproofData data;
   final bool predictionOk;
   final int attempt;
+
+  /// 预测题有标准答案才计对错；无标准答案时不计入答对数。
+  final bool predictionGraded;
+  final VoidCallback? onReplay;
 
   @override
   Widget build(BuildContext context) {
@@ -266,7 +282,7 @@ class Ch02WorkshopDoneView extends StatelessWidget {
     );
     return PhysicsSettlement(
       key: const Key('w2-settlement'),
-      results: [predictionOk, attempt <= 2],
+      results: [if (predictionGraded) predictionOk, attempt <= 2],
       summaryLine: d.text('stars', {
         'stars': stars,
         'attempt': attempt,
@@ -278,6 +294,7 @@ class Ch02WorkshopDoneView extends StatelessWidget {
           explanation: d.text('takeaway', {'s': d.takeaway}),
         ),
       ],
+      onReplay: onReplay,
       onBackToLesson: () => Navigator.of(context).maybePop(),
     );
   }
