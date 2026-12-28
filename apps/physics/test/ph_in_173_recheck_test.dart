@@ -74,4 +74,18 @@ void main() {
     expect(titles.every((t) => t is String && t.isNotEmpty), isTrue);
     expect(titles.toSet().length, titles.length);
   });
+
+  test('PH-IN-174：摄影棚三个专用入口场景的焦距与起点，不与总览前 5 关重复', () {
+    final scenes = (_bank('camera_studio.json')['scenes'] as List)
+        .cast<Map<String, dynamic>>();
+    String key(Map<String, dynamic> s) => '${s['f']}|${s['start']}|${s['uRange']}';
+    final overview = [
+      for (final s in scenes..sort((a, b) => (a['order'] as int).compareTo(b['order'] as int)))
+        key(s),
+    ].take(5).toSet();
+    for (final id in ['c3', 'p3', 'm3']) {
+      final s = scenes.firstWhere((e) => e['id'] == id);
+      expect(overview.contains(key(s)), isFalse, reason: id);
+    }
+  });
 }

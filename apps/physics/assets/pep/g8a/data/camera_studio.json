@@ -51,6 +51,12 @@
   {"id": "m1", "order": 5, "f": 10, "uRange": [3, 8], "start": 6, "screenRange": [4, 60], "screenStart": 30, "ask": ["inverted", "size", "real"],
    "explain": "物距小于焦距，光屏上接不到像，透过透镜看到正立放大的虚像，是放大镜。"},
   {"id": "m2", "order": 6, "f": 15, "uRange": [4, 13], "start": 9, "screenRange": [4, 60], "screenStart": 30, "ask": ["inverted", "size", "real"],
-   "explain": "放大镜要把物放在焦距以内，离焦点越近，虚像越大。"}
+   "explain": "放大镜要把物放在焦距以内，离焦点越近，虚像越大。"},
+  {"id": "c3", "order": 7, "f": 12, "uRange": [26, 45], "start": 40, "screenRange": [4, 60], "screenStart": 35, "ask": ["inverted", "size", "real"],
+   "explain": "焦距 12 cm 时，物距超过 24 cm 就在二倍焦距之外，成缩小的实像，是照相机的原理。"},
+  {"id": "p3", "order": 8, "f": 6, "uRange": [7, 11], "start": 10, "screenRange": [4, 60], "screenStart": 45, "ask": ["inverted", "size", "real"],
+   "explain": "焦距 6 cm，物距 7～11 cm 在一倍到二倍焦距之间，成放大的实像，是投影仪的原理。"},
+  {"id": "m3", "order": 9, "f": 12, "uRange": [3, 10], "start": 8, "screenRange": [4, 60], "screenStart": 30, "ask": ["inverted", "size", "real"],
+   "explain": "焦距 12 cm，物距小于 12 cm 时只能透过透镜看到正立放大的虚像，是放大镜。"}
  ]
 }
