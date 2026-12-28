@@ -45,6 +45,13 @@ void main() {
       ..._keys('chemistry_pour_sort_u4_7.json', 'levels'),
       ..._keys('chemistry_fragment_words.json', 'levels'),
       ..._keys('chemistry_triple_match.json', 'levels'),
+      // 目录里 coversLevels 声明的操作玩法覆盖（现象预测、查错、配对、搭建等）。
+      for (final l in (jsonDecode(
+            File('$_dir/chemistry_catalog.json').readAsStringSync(),
+          ) as Map)['lessons'] as List)
+        for (final e in (((l as Map)['coversLevels'] ?? {}) as Map).entries)
+          for (final lv in e.value as List)
+            'chemistry.g9.v1.${e.key}|$lv',
     };
     final need = <String>{
       ..._keys('chemistry_lesson_questions.json', 'questions'),
@@ -69,7 +76,7 @@ void main() {
     expect(missing, isEmpty);
   });
 
-  test('第四单元倒水关：每瓶至少 2 项（重玩单：单项瓶靠排除法就能猜）', () {
+  test('第四到七单元倒水关：每瓶至少 2 项（重玩单：单项瓶靠排除法就能猜）', () {
     final bad = <String>[];
     for (final f in [
       'chemistry_pour_sort.json',
@@ -78,7 +85,11 @@ void main() {
       final d = jsonDecode(File('$_dir/$f').readAsStringSync()) as Map;
       for (final l in d['levels'] as List) {
         l as Map;
-        if (!(l['knowledgePointId'] as String).contains('.u04.')) continue;
+        if (!RegExp(r'\.u0[4-7]\.').hasMatch(l['knowledgePointId'] as String) ||
+            l['bottles'] == null ||
+            (l['mode'] ?? '') != '') {
+          continue;
+        }
         final n = <String, int>{
           for (final b in l['bottles'] as List) (b as Map)['id'] as String: 0,
         };

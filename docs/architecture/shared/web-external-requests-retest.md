@@ -27,3 +27,16 @@ hub、english、math、chinese、physics、chemistry 六个产物扫描结果一
 
 ## 以后怎么复测
 构建后运行 `python3 -I scripts/web/check_external_requests.py dist/web/<目录>`，输出表格与上表逐类对应；出现「未登记」即为新增外链，须先处理再发布。
+
+## 浏览器拦截实测（S-56-c，12-27，部分）
+云端槽可装 Playwright + Chromium（`pip install playwright && python3 -m playwright install chromium`，注意不要用 `python3 -I`，会屏蔽用户目录里的 playwright）。新增 `scripts/web/browser_block_external_fonts.py <产物目录> <base-href> [截图目录] ["x,y;x,y"]`：本地起静态服务，拦截并记录所有非本机请求（含 gstatic.com、googleapis.com），有外部请求退出码为 1。
+
+- 实测：main 82a18a64e，`flutter build web --release --no-web-resources-cdn --base-href /chemistry/`，Chromium 161 打开化学入口，等 15 秒：**外部请求 0，本机请求失败 0，首屏汉字无方框**（NotoSansSC 子集 + Roboto 本地加载）。
+- 未做：进入课题页的实测。Flutter 画布无 DOM，脚本用坐标点击，本次点击「E1」未触发跳转（原因未查清），所以化学课题 2 学页、其余四科的页面仍未走过。其余入口也未逐个构建。后续需要能稳定进入课页的办法（如开启语义树按文字点击，或带测试 UserId 的 profile 构建）。
+
+### 12-28 补充：语义树点击（S-56-c，仍为部分）
+`browser_block_external_fonts.py` 新增 `walk` 参数（第 5 个参数，或环境变量 `WALK=1`）：先点击 `flt-semantics-placeholder` 开启语义树，Flutter 画布的按钮就以 `flt-semantics[role=button]` 出现在 DOM 里，可按文字定位并用真实鼠标点击，不用猜坐标。用法：`python3 scripts/web/browser_block_external_fonts.py <产物目录> <base-href> <截图目录> "" walk`。
+
+- 实测：main a2982b08a，化学入口构建同上。语义树可开启，首屏按钮读出「E1 氧气的收集」「E3 氧气的检验」；外部请求 0，本机请求失败 0。
+- 仍未通过：点击 E1/E3 后页面不跳转，浏览器控制台报 `Null check operator used on a null value`（release 压缩栈，位置不明）。化学 `lib/main.dart` 是开发用单入口（userId 写死 local-dev），可能不是学生真实路径，也可能是无头 Chromium + swiftshader 的限制。下一步：用 `HUB_DEV_USER_ID` 的 profile 构建（`build_web.sh`）从 hub 进入各科，看能否稳定进课页；若 profile 构建里可复现，向化学对话提问题。
+- 因此化学课题页与其余四科页面的无外链、无方框实测仍未完成，S-56-c 保持「进行中」。

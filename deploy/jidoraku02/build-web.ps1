@@ -18,7 +18,9 @@ $api = $ApiOrigin.TrimEnd('/')
 $defines = @(
   "--dart-define=IDENTITY_BASE_URL=$api/api/identity",
   "--dart-define=LELEXUE_IDENTITY_BASE_URL=$api",
-  "--dart-define=LELEXUE_DATA_PLATFORM_BASE_URL=$api")
+  "--dart-define=LELEXUE_DATA_PLATFORM_BASE_URL=$api",
+  # hub「我的成长」读 DATA_PLATFORM_BASE_URL（默认相对路径，会打到 Pages 域名得 404）
+  "--dart-define=DATA_PLATFORM_BASE_URL=$api/api/data-platform")
 if ($FilmBaseUrl) { $defines += "--dart-define=LELEXUE_FILM_BASE_URL=$FilmBaseUrl" }
 # 测试环境默认五科全部解锁，便于真人测试（S-45-z；PR #3158 的 LELEXUE_UNLOCK_ALL）。正式环境用 -NoUnlockAll。
 if (-not $NoUnlockAll) { $defines += '--dart-define=LELEXUE_UNLOCK_ALL=true' }
