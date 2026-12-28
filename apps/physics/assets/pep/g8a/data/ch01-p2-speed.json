@@ -44,50 +44,50 @@
     {
       "id": "physics.g8.v1.u01.i201", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
       "knowledgePoints": ["physics.g8.v1.u01.k002"], "itemType": "physics.speed_value", "level": 1, "difficulty": 1,
-      "stem": { "text": "灯灯：一辆小车 10 s 内通过 5 m 路程，它的平均速度是多少？" },
+      "stem": { "text": "灯灯：一辆小车要通过 5 m 路程。用秒表量出它用的时间，再算它的平均速度是多少？" },
       "answer": { "kind": "text", "accepted": ["0.5 m/s"] },
       "params": { "distanceM": 5.0, "timeS": 10.0 },
-      "explanation": { "text": "平均速度 v = s ÷ t = 5 m ÷ 10 s = 0.5 m/s。" },
+      "explanation": { "text": "平均速度 v = s ÷ t：用 5 m 除以你量到的时间。标准用时 10 s 时是 0.5 m/s。" },
       "source": { "origin": "original", "reference": "人教版八年级上册第一章第 4 节（概括，不入库原文）", "generator": "manual" },
       "version": 1, "status": "draft"
     },
     {
       "id": "physics.g8.v1.u01.i202", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
       "knowledgePoints": ["physics.g8.v1.u01.k002"], "itemType": "physics.speed_value", "level": 1, "difficulty": 1,
-      "stem": { "text": "灯灯：小车从斜面顶端滑到底端，路程 1.20 m，用时 3.0 s，全程的平均速度是多少？" },
+      "stem": { "text": "灯灯：小车从斜面顶端滑到底端，路程 1.20 m。量出它用的时间，算全程的平均速度是多少？" },
       "answer": { "kind": "text", "accepted": ["0.4 m/s"] },
       "params": { "distanceM": 1.2, "timeS": 3.0 },
-      "explanation": { "text": "平均速度 v = s ÷ t = 1.20 m ÷ 3.0 s = 0.4 m/s。" },
+      "explanation": { "text": "平均速度 v = s ÷ t：用 1.20 m 除以你量到的时间。标准用时 3.0 s 时是 1.2 ÷ 3.0 = 0.4 m/s。" },
       "source": { "origin": "original", "reference": "人教版八年级上册第一章第 4 节（概括，不入库原文）", "generator": "manual" },
       "version": 1, "status": "draft"
     },
     {
       "id": "physics.g8.v1.u01.i203", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
       "knowledgePoints": ["physics.g8.v1.u01.k002"], "itemType": "physics.speed_value", "level": 1, "difficulty": 1,
-      "stem": { "text": "灯灯：小车通过斜面上半段，路程 0.60 m，用时 2.0 s，这段的平均速度是多少？" },
+      "stem": { "text": "灯灯：小车通过斜面上半段，路程 0.60 m。量出这段用的时间，算这段的平均速度是多少？" },
       "answer": { "kind": "text", "accepted": ["0.3 m/s"] },
       "params": { "distanceM": 0.6, "timeS": 2.0 },
-      "explanation": { "text": "平均速度 v = s ÷ t = 0.60 m ÷ 2.0 s = 0.3 m/s。" },
+      "explanation": { "text": "平均速度 v = s ÷ t：用 0.60 m 除以你量到的时间。标准用时 2.0 s 时是 0.60 ÷ 2.0 = 0.3 m/s。" },
       "source": { "origin": "original", "reference": "人教版八年级上册第一章第 4 节（概括，不入库原文）", "generator": "manual" },
       "version": 1, "status": "draft"
     },
     {
       "id": "physics.g8.v1.u01.i204", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
       "knowledgePoints": ["physics.g8.v1.u01.k002"], "itemType": "physics.speed_value", "level": 1, "difficulty": 2,
-      "stem": { "text": "灯灯：小车通过斜面下半段，路程 0.60 m，用时 1.0 s，这段的平均速度是多少？" },
+      "stem": { "text": "灯灯：小车通过斜面下半段，路程 0.60 m。量出这段用的时间，算这段的平均速度是多少？" },
       "answer": { "kind": "text", "accepted": ["0.6 m/s"] },
       "params": { "distanceM": 0.6, "timeS": 1.0 },
-      "explanation": { "text": "平均速度 v = s ÷ t = 0.60 m ÷ 1.0 s = 0.6 m/s。" },
+      "explanation": { "text": "平均速度 v = s ÷ t：用 0.60 m 除以你量到的时间。标准用时 1.0 s 时是 0.6 m/s。" },
       "source": { "origin": "original", "reference": "人教版八年级上册第一章第 4 节（概括，不入库原文）", "generator": "manual" },
       "version": 1, "status": "draft"
     },
     {
       "id": "physics.g8.v1.u01.i205", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
       "knowledgePoints": ["physics.g8.v1.u01.k002"], "itemType": "physics.speed_value", "level": 1, "difficulty": 2,
-      "stem": { "text": "灯灯：赛车在赛道上跑完 100 m，秒表显示 8.0 s，赛车的平均速度是多少？" },
+      "stem": { "text": "灯灯：赛车在赛道上跑完 100 m。用秒表量出它用的时间，算赛车的平均速度是多少？" },
       "answer": { "kind": "text", "accepted": ["12.5 m/s"] },
       "params": { "distanceM": 100.0, "timeS": 8.0 },
-      "explanation": { "text": "平均速度 v = s ÷ t = 100 m ÷ 8.0 s = 12.5 m/s。" },
+      "explanation": { "text": "平均速度 v = s ÷ t：用 100 m 除以你量到的时间。标准用时 8.0 s 时是 12.5 m/s。" },
       "source": { "origin": "original", "reference": "人教版八年级上册第一章第 4 节（概括，不入库原文）", "generator": "manual" },
       "version": 1, "status": "draft"
     }

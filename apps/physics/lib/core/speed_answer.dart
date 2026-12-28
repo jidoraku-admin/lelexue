@@ -35,6 +35,12 @@ enum SpeedJudgement {
   unparsable,
 }
 
+/// 写法问题（无法识别、漏写单位）不算作答：提示后可改了再交，不记错、不锁定（PH-IN-166）。
+extension SpeedJudgementRetry on SpeedJudgement {
+  bool get needsRewrite =>
+      this == SpeedJudgement.unparsable || this == SpeedJudgement.missingUnit;
+}
+
 /// 允许的相对误差：2%（物理学科自定，小事）。
 /// 例如标准答案 0.30 m/s 时，0.294–0.306 m/s 判为正确。
 const double speedRelativeTolerance = 0.02;

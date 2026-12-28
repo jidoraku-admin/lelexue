@@ -26,7 +26,7 @@ void main() {
           .cast<Map<String, dynamic>>();
       for (final l in e.value) {
         final ls = qs.where((q) => q['lesson'] == l).toList();
-        // 第 9 课原本就只有 1 题，课文词语很少，不在本口径内；第 26 课已由 CH-209 补到 5 题。
+        // 第 9 课原本就只有 1 题，课文词语很少，不在本口径内；第 26 课已由 CH-212 补到 5 题。
         if (l == 9) continue;
         expect(ls.length, greaterThanOrEqualTo(3), reason: '第 $l 课');
       }

@@ -103,7 +103,7 @@ class _P2SlopeLabPageState extends State<P2SlopeLabPage> {
     final j = judgeSpeedAnswer(_ctl.text, _trueV());
     setState(() {
       _last = j;
-      if (j != SpeedJudgement.unparsable) _results.add(j == SpeedJudgement.correct);
+      if (!j.needsRewrite) _results.add(j == SpeedJudgement.correct);
     });
   }
 
@@ -121,7 +121,7 @@ class _P2SlopeLabPageState extends State<P2SlopeLabPage> {
     SpeedJudgement.unparsable => 'feedbackUnparsable',
   });
 
-  bool get _answered => _last != null && _last != SpeedJudgement.unparsable;
+  bool get _answered => _last != null && !_last!.needsRewrite;
 
   @override
   void dispose() {

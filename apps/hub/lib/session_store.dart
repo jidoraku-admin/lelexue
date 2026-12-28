@@ -40,6 +40,10 @@ class PrefsSessionStore implements SessionStore {
 
   @override
   Future<StoredSession?> load() async {
+    // 别的标签页可能刚换发了令牌：每次读之前同步浏览器存储的最新值（S-81-k）。
+    try {
+      await _prefs.reload();
+    } catch (_) {}
     final t = _prefs.getString(_kToken);
     if (t == null || t.isEmpty) return null;
     return StoredSession(
