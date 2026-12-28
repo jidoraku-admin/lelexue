@@ -112,43 +112,6 @@
       ]
     },
     {
-      "id": "tm-u03-4",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 1,
-      "title": "三合一消除：更多元素名、符号、图",
-      "explain": "元素种类由质子数（核电荷数）决定，每种元素有固定的名称和符号。",
-      "groups": [
-        {
-          "id": "k",
-          "name": "钾",
-          "symbol": "K",
-          "picture": "🍌",
-          "reason": "钾元素的符号是 K，香蕉等水果含钾。"
-        },
-        {
-          "id": "zn",
-          "name": "锌",
-          "symbol": "Zn",
-          "picture": "🔋",
-          "reason": "锌元素的符号是 Zn，干电池外壳常用锌。"
-        },
-        {
-          "id": "ag",
-          "name": "银",
-          "symbol": "Ag",
-          "picture": "🥄",
-          "reason": "银元素的符号是 Ag，银勺、银饰由银制成。"
-        },
-        {
-          "id": "au",
-          "name": "金",
-          "symbol": "Au",
-          "picture": "👑",
-          "reason": "金元素的符号是 Au，金饰品由金制成。"
-        }
-      ]
-    },
-    {
       "id": "tm-u04-k006",
       "knowledgePointId": "chemistry.g9.v1.u04.k006",
       "level": 1,
@@ -1176,39 +1139,15 @@
       ]
     },
     {
-      "id": "tm-u03-k007-d",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 3,
-      "title": "三合一消除：钡、锂、铂的名称与符号",
-      "explain": "元素符号第一个字母大写、第二个字母小写，不要把 Ba、Li、Pt 写成全大写。",
-      "groups": [
-        {"id": "el4-ba", "name": "钡", "symbol": "Ba", "picture": "🎆", "reason": "钡元素的符号是 Ba，第二个字母小写，含钡的化合物在烟花里能发出绿色的光。"},
-        {"id": "el4-li", "name": "锂", "symbol": "Li", "picture": "🔋", "reason": "锂元素的符号是 Li，第二个字母小写，手机和电动车的锂电池里含有锂。"},
-        {"id": "el4-pt", "name": "铂", "symbol": "Pt", "picture": "💍", "reason": "铂元素的符号是 Pt，第二个字母小写，铂俗称白金，常用来做首饰。"}
-      ]
-    },
-    {
       "id": "tm-u03-k007-f",
       "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 4,
+      "level": 3,
       "title": "三合一消除：硅、磷、氟的名称与符号",
       "explain": "元素符号只有一个字母时要大写，硅是 Si（两个字母，第二个小写），磷是 P，氟是 F；别把磷 P 和硫 S 弄混。",
       "groups": [
         {"id": "el6-si", "name": "硅", "symbol": "Si", "picture": "💻", "reason": "硅元素的符号是 Si，第二个字母小写，硅是制作芯片的重要材料。"},
         {"id": "el6-p", "name": "磷", "symbol": "P", "picture": "🔥", "reason": "磷元素的符号是 P，只有一个字母要大写，红磷燃烧会产生大量白烟。"},
         {"id": "el6-f", "name": "氟", "symbol": "F", "picture": "🦷", "reason": "氟元素的符号是 F，只有一个字母要大写，含氟牙膏能帮助预防龋齿。"}
-      ]
-    },
-    {
-      "id": "tm-u03-k007-j",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 5,
-      "title": "三合一消除：氯、氦、氖的名称与符号",
-      "explain": "元素符号第一个字母大写、第二个小写：氯是 Cl，氦是 He，氖是 Ne，三个都是两个字母，别把第二个字母也写成大写。",
-      "groups": [
-        {"id": "el10-cl", "name": "氯", "symbol": "Cl", "picture": "🧪", "reason": "氯元素的符号是 Cl，第二个字母小写，氯气可以给自来水消毒。"},
-        {"id": "el10-he", "name": "氦", "symbol": "He", "picture": "🎈", "reason": "氦元素的符号是 He，第二个字母小写，氦气比空气轻，常用来充气球。"},
-        {"id": "el10-ne", "name": "氖", "symbol": "Ne", "picture": "🚦", "reason": "氖元素的符号是 Ne，第二个字母小写，通电时氖能发出红光，用在霓虹灯里。"}
       ]
     },
     {

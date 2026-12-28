@@ -202,14 +202,19 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
     return InkWell(
       key: Key('fw-target-${t.id}'),
       onTap: done ? null : () => _select(t),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Text(
-          done ? '${t.prompt}：${t.text}' : t.prompt,
-          style: TextStyle(
-            color: done ? LxColors.textSecondary : LxColors.text,
-            decoration: done ? TextDecoration.lineThrough : null,
-            fontWeight: cur?.id == t.id ? FontWeight.bold : FontWeight.normal,
+      child: Semantics(
+        label: done ? '已拼好：${t.text}' : '目标：${t.prompt}',
+        button: !done,
+        excludeSemantics: true,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Text(
+            done ? '${t.prompt}：${t.text}' : t.prompt,
+            style: TextStyle(
+              color: done ? LxColors.textSecondary : LxColors.text,
+              decoration: done ? TextDecoration.lineThrough : null,
+              fontWeight: cur?.id == t.id ? FontWeight.bold : FontWeight.normal,
+            ),
           ),
         ),
       ),
@@ -283,24 +288,39 @@ class _FragmentWordsPageState extends State<FragmentWordsPage>
     runSpacing: 6,
     children: [
       for (var s = 0; s < t.answer.length; s++)
-        InkWell(
-          key: Key('fw-slot-$s'),
-          onTap: s < _picked.length ? () => _undo(s) : null,
-          child: Container(
-            constraints: const BoxConstraints(minWidth: 40, minHeight: 44),
-            alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            decoration: BoxDecoration(
-              border: Border.all(color: LxColors.textSecondary),
-              borderRadius: BorderRadius.circular(6),
+        Semantics(
+          // C-IN-200：槽位与碎片池里的同名碎片语义标签不同，读屏/自动化按字找不会点到槽位而撤销。
+          label: s < _picked.length
+              ? '第 ${s + 1} 格已放：${_pool[_picked[s]]}，点按撤回'
+              : '第 ${s + 1} 格：空',
+          button: s < _picked.length,
+          excludeSemantics: true,
+          child: InkWell(
+            key: Key('fw-slot-$s'),
+            onTap: s < _picked.length ? () => _undo(s) : null,
+            child: Container(
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 44),
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              decoration: BoxDecoration(
+                border: Border.all(color: LxColors.textSecondary),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: _chemText(s < _picked.length ? _pool[_picked[s]] : '', 22),
             ),
-            child: _chemText(s < _picked.length ? _pool[_picked[s]] : '', 22),
           ),
         ),
     ],
   );
 
-  Widget _fragment(int i) => Material(
+  Widget _fragment(int i) => Semantics(
+    label: '碎片：${_pool[i]}',
+    button: true,
+    excludeSemantics: true,
+    child: _fragmentBox(i),
+  );
+
+  Widget _fragmentBox(int i) => Material(
     color: LxColors.background,
     borderRadius: BorderRadius.circular(8),
     child: InkWell(

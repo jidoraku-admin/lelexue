@@ -200,38 +200,47 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
     return Material(
       color: sel ? LxColors.brandAccent : LxColors.background,
       borderRadius: BorderRadius.circular(8),
-      child: InkWell(
-        key: Key('tm-card-${c.id}'),
-        borderRadius: BorderRadius.circular(8),
-        onTap: () => _tap(c),
-        child: Container(
-          constraints: const BoxConstraints(minWidth: 72, minHeight: 56),
-          alignment: Alignment.center,
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            border: Border.all(color: LxColors.textSecondary),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: c.kind == TripleKind.picture
-              ? Semantics(
-                  label: '图：${c.alt.isEmpty ? c.label : c.alt}',
-                  // hub 里资源在包路径下，须用化学资源包读取。
-                  child: DefaultAssetBundle(
+      child: Semantics(
+        // C-IN-200：同组三张卡的读屏/自动化标签带类型前缀且互不相同，选中状态可读，
+        // 按字找卡不会点到另一张而把已选的取消。
+        label: switch (c.kind) {
+          TripleKind.name => '名称：${c.label}',
+          TripleKind.symbol => '符号：${c.label}',
+          TripleKind.picture => '图：${c.alt.isEmpty ? c.label : c.alt}',
+        },
+        button: true,
+        selected: sel,
+        excludeSemantics: true,
+        child: InkWell(
+          key: Key('tm-card-${c.id}'),
+          borderRadius: BorderRadius.circular(8),
+          onTap: () => _tap(c),
+          child: Container(
+            constraints: const BoxConstraints(minWidth: 72, minHeight: 56),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              border: Border.all(color: LxColors.textSecondary),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: c.kind == TripleKind.picture
+                ? DefaultAssetBundle(
+                    // hub 里资源在包路径下，须用化学资源包读取。
                     bundle: chemistryBundle,
                     child: ChemSvg(
                       chemistryAssetPath('images/triple/${c.groupId}.svg'),
                       size: 44,
                     ),
+                  )
+                : Text(
+                    c.label,
+                    style: TextStyle(
+                      color: LxColors.text,
+                      fontSize: big ? 28 : 20,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                )
-              : Text(
-                  c.label,
-                  style: TextStyle(
-                    color: LxColors.text,
-                    fontSize: big ? 28 : 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+          ),
         ),
       ),
     );
