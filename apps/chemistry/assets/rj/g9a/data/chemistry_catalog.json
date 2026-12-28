@@ -140,7 +140,10 @@
     {"id": "u03.l2", "title": "课题2 原子结构", "kind": "lesson", "points": ["u03.k004", "u03.k005", "u03.k006"]},
     {"id": "u03.l3", "title": "课题3 元素", "kind": "lesson", "points": ["u03.k007", "u03.k008", "u03.k009"]},
     {"id": "u03.x2", "title": "跨学科实践活动2 模型与科学家历程", "kind": "practice"},
-    {"id": "u04.l1", "title": "课题1 水资源及其利用", "kind": "lesson", "points": ["u04.k001", "u04.k002", "u04.k003", "u04.k004"], "practiceIds": ["fw-u04-k003", "fw-u04-k004", "fw-u04-k001", "fw-u04-k002", "fw-u04-k004-l2", "tm-u04-k004", "tm-u04-k001", "tm-u04-k002", "tm-u04-k003", "tm-u04-k004-hard"], "coversLevels": {"u04.k003": [2, 3]}, "plays": ["X4-1", "S4-1", "S4-2", "U4-X4-1-alum", "U4-X4-1-a"]},
+    {"id": "u04.l1", "title": "课题1 水资源及其利用", "kind": "lesson", "points": ["u04.k001", "u04.k002", "u04.k003", "u04.k004"], "practiceIds": ["fw-u04-k003", "fw-u04-k004", "fw-u04-k001", "fw-u04-k002", "fw-u04-k004-l2", "tm-u04-k004", "tm-u04-k001", "tm-u04-k002", "tm-u04-k003", "tm-u04-k004-hard"], "coversLevels": {"u04.k002": [1], "u04.k003": [2, 3], "u04.k004": [1]}, "plays": ["X4-1", "S4-1", "S4-2", "U4-X4-1-alum", "U4-X4-1-a"], "entries": [
+      {"kind": "basket", "label": "U4 分类篮 净化的每一步解决什么问题", "page": "basket-u04-purify"},
+      {"kind": "basket", "label": "U4 分类篮 活性炭吸附与蒸馏", "page": "basket-u04-adsorb"}
+    ]},
     {"id": "u04.l2", "title": "课题2 水的组成", "kind": "lesson", "points": ["u04.k005"], "practiceIds": ["fw-u04-k005", "fw-u04-k005-l2", "tm-u04-k005", "tm-u04-k005-b"], "coversLevels": {"u04.k005": [3]}, "plays": ["S4-3", "U4-X4-4-h2"]},
     {"id": "u04.l3", "title": "课题3 物质组成的表示", "kind": "lesson", "points": ["u04.k006", "u04.k007", "u04.k008"], "practiceIds": ["fw-u04-k006", "fw-u04-k007", "fw-u04-k007-l2", "fw-u04-k008", "fw-u04-k006-l2", "fw-u04-k008-l2", "tm-u04-k006", "tm-u04-k006-b", "tm-u04-k007", "tm-u04-k007-b", "tm-u04-k008", "tm-u04-k008-b"], "coversLevels": {"u04.k006": [1], "u04.k007": [1], "u04.k008": [1]}, "plays": ["F4-1", "F4-2", "F4-3", "F4-4", "F4-5", "F4-6", "F4-7"], "entries": [
       {"kind": "basket", "label": "U4 分类篮 单质与化合物", "page": "basket-u04-element"},
