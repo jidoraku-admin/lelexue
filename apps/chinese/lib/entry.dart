@@ -1641,6 +1641,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 lesson,
                 MatchPage(
                   config: buildMatchConfig(d, _reporter(unit, 'match')),
+                  groupAbove: 14,
                   onComplete: () => done('match'),
                 ),
               ),

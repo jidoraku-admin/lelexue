@@ -11,6 +11,7 @@ import 'package:shared/widgets/widgets.dart'
         ChoiceState,
         ChoiceTile,
         FeedbackSheet,
+        GameSubmitButton,
         LessonScaffold,
         LxCard,
         LxColors,
@@ -40,9 +41,13 @@ class MatchPage extends StatefulWidget {
     this.onExit,
     this.onComplete,
     this.kind = MatchKind.pinyin,
+    this.groupAbove,
   });
 
   final MatchConfig config;
+
+  /// 题数超过此值时分组（每组最多 12 对）；为空则不分组（CH-206）。
+  final int? groupAbove;
 
   /// 配对类型；决定标题、提示与结算文案。
   final MatchKind kind;
@@ -61,7 +66,14 @@ class MatchPage extends StatefulWidget {
 }
 
 class _MatchPageState extends State<MatchPage> {
+  /// CH-206：题多（如 23 对）时分组，超过 [_noGroupUpTo] 对时每组最多 [_groupMax] 对，做完点「下一组」。
+  static const _groupMax = 12;
+  int get _noGroupUpTo => widget.groupAbove ?? 1 << 30;
+  int _group = 0;
+  int _doneBefore = 0;
   late MatchSession _session = _newSession();
+  final _scroll = ScrollController();
+  bool _moreBelow = false;
   late String _feedback = _hintIdle;
   bool _wrongNow = false;
 
@@ -75,8 +87,72 @@ class _MatchPageState extends State<MatchPage> {
   /// 配错过的字（按 id），用于结算页的「一次配对」数。
   final _missed = <String>{};
 
-  MatchSession _newSession() =>
-      MatchSession(widget.config, rightOrder: widget.rightOrder);
+  int get _total => widget.config.pairs.length;
+
+  int get _groupCount =>
+      _total <= _noGroupUpTo ? 1 : (_total + _groupMax - 1) ~/ _groupMax;
+
+  /// 均分各组（23 题 → 12/11），余数从前面的组各补一个。
+  int _groupLen(int g) =>
+      _total ~/ _groupCount + (g < _total % _groupCount ? 1 : 0);
+
+  int _groupStart(int g) {
+    var s = 0;
+    for (var i = 0; i < g; i++) {
+      s += _groupLen(i);
+    }
+    return s;
+  }
+
+  bool get _hasNextGroup => _session.isComplete && _group + 1 < _groupCount;
+
+  bool get _allDone => _session.isComplete && !_hasNextGroup;
+
+  MatchSession _newSession() {
+    if (_groupCount <= 1) {
+      return MatchSession(widget.config, rightOrder: widget.rightOrder);
+    }
+    final pairs = widget.config.pairs
+        .skip(_groupStart(_group))
+        .take(_groupLen(_group))
+        .toList();
+    return MatchSession(
+      MatchConfig(onAnswer: widget.config.onAnswer, pairs: pairs),
+    );
+  }
+
+  void _nextGroup() {
+    setState(() {
+      _doneBefore += _session.matchedCount;
+      _group++;
+      _session = _newSession();
+      _feedback = _hintIdle;
+      _wrongNow = false;
+      _explain = null;
+      _moreBelow = false;
+    });
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _updateMore());
+  }
+
+  void _updateMore() {
+    if (!mounted || !_scroll.hasClients) return;
+    final more = _scroll.position.maxScrollExtent - _scroll.offset > 4;
+    if (more != _moreBelow) setState(() => _moreBelow = more);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_updateMore);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _updateMore());
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   bool _guide = true;
 
@@ -91,8 +167,12 @@ class _MatchPageState extends State<MatchPage> {
         case MatchOutcome.correct:
           _wrongNow = false;
           _streak.hit();
-          _feedback = _session.isComplete ? '全部配对完成！' : _streak.decorate('对了！');
-          if (_session.isComplete) widget.onComplete?.call();
+          _feedback = _allDone
+              ? '全部配对完成！'
+              : _hasNextGroup
+              ? '这一组配完了！'
+              : _streak.decorate('对了！');
+          if (_allDone) widget.onComplete?.call();
         case MatchOutcome.wrong:
           _wrongNow = true;
           _streak.miss();
@@ -112,6 +192,8 @@ class _MatchPageState extends State<MatchPage> {
 
   void _restart() {
     setState(() {
+      _group = 0;
+      _doneBefore = 0;
       _session = _newSession();
       _feedback = _hintIdle;
       _wrongNow = false;
@@ -141,7 +223,7 @@ class _MatchPageState extends State<MatchPage> {
     return Padding(
       // CH-182 ②：题多（如单元级 14 行）时行距收紧，一屏多看几行。
       padding: EdgeInsets.symmetric(
-        vertical: _session.leftItems.length > 8 ? 2 : 6,
+        vertical: _session.leftItems.length > 6 ? 2 : 6,
       ),
       child: ChoiceTile(
         key: ValueKey('${side.name}-${item.id}'),
@@ -188,8 +270,8 @@ class _MatchPageState extends State<MatchPage> {
         kind: FeedbackTargetKind.game,
       ),
       phase: 1,
-      step: _session.matchedCount,
-      total: left.length,
+      step: _doneBefore + _session.matchedCount,
+      total: _total,
       onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
       // 进行中反馈条放在固定高度的区域里（CH-141）。
       // CH-143：反馈条都放进版面里，不用底部浮层（会盖住结算按钮）。
@@ -197,15 +279,23 @@ class _MatchPageState extends State<MatchPage> {
       body: Column(
         children: [
           Text(
-            '已配对 ${_session.matchedCount} / ${left.length}',
+            '已配对 ${_doneBefore + _session.matchedCount} / $_total',
             key: const ValueKey('progress'),
             style: const TextStyle(color: LxColors.textSecondary),
           ),
           // CH-141：反馈区高度固定，反馈条/讲解卡出现与消失都不挤动下面的列表。
-          if (!_session.isComplete)
-            SizedBox(
+          if (!_allDone)
+            ConstrainedBox(
               key: const ValueKey('match-feedback-slot'),
-              height: _feedbackSlotHeight,
+              constraints: BoxConstraints(
+                minHeight: _feedbackSlotHeight,
+                // CH-206：内容比固定高度高时整块长高，不再截掉「我知道了」。
+                maxHeight:
+                    _feedbackSlotHeight >
+                        MediaQuery.sizeOf(context).height * 0.5
+                    ? _feedbackSlotHeight
+                    : MediaQuery.sizeOf(context).height * 0.5,
+              ),
               child: SingleChildScrollView(
                 child: Column(
                   children: [
@@ -249,15 +339,15 @@ class _MatchPageState extends State<MatchPage> {
               ),
             ),
           // CH-143：通关后的反馈条放进版面里（不再叠在底部盖住结算按钮）。
-          if (_session.isComplete && sheet != null) sheet,
+          if (_allDone && sheet != null) sheet,
           const SizedBox(height: 12),
           Expanded(
-            child: _session.isComplete
+            child: _allDone
                 ? SettlementPanel(
                     key: const ValueKey('session-result'),
                     completed: true,
-                    firstTryCorrect: left.length - _missed.length,
-                    total: left.length,
+                    firstTryCorrect: _total - _missed.length,
+                    total: _total,
                     learned: [
                       for (final p in widget.config.pairs)
                         SettlementLearnedItem(
@@ -273,39 +363,70 @@ class _MatchPageState extends State<MatchPage> {
                         widget.onExit ??
                         () => Navigator.maybeOf(context)?.maybePop(),
                   )
-                : SingleChildScrollView(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            children: [
-                              for (var i = 0; i < left.length; i++)
-                                _tile(
-                                  MatchSide.left,
-                                  i,
-                                  left[i],
-                                  _session.selectedLeft == i,
-                                ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: Column(
-                            children: [
-                              for (var i = 0; i < right.length; i++)
-                                _tile(
-                                  MatchSide.right,
-                                  i,
-                                  right[i],
-                                  _session.selectedRight == i,
-                                ),
-                            ],
-                          ),
-                        ),
-                      ],
+                : _hasNextGroup
+                ? Center(
+                    child: GameSubmitButton(
+                      key: const ValueKey('match-next-group'),
+                      onPressed: _nextGroup,
+                      label: '下一组（${_group + 1}/$_groupCount）',
                     ),
+                  )
+                : Stack(
+                    children: [
+                      SingleChildScrollView(
+                        controller: _scroll,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                children: [
+                                  for (var i = 0; i < left.length; i++)
+                                    _tile(
+                                      MatchSide.left,
+                                      i,
+                                      left[i],
+                                      _session.selectedLeft == i,
+                                    ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Column(
+                                children: [
+                                  for (var i = 0; i < right.length; i++)
+                                    _tile(
+                                      MatchSide.right,
+                                      i,
+                                      right[i],
+                                      _session.selectedRight == i,
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (_moreBelow)
+                        const Positioned(
+                          key: ValueKey('match-more-below'),
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          child: IgnorePointer(
+                            child: Center(
+                              child: Text(
+                                '▼ 往下滑，还有',
+                                style: TextStyle(
+                                  color: LxColors.textSecondary,
+                                  backgroundColor: Color(0xE6FFFFFF),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
           ),
         ],
