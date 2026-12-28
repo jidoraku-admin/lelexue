@@ -24,7 +24,7 @@ class ReviewPairing extends StatefulWidget {
 
 class _ReviewPairingState extends State<ReviewPairing> {
   late final List<String> _answers = [
-    for (final it in widget.card.items) it.options[it.correctIndex!],
+    for (final it in widget.card.pairItems) it.options[it.correctIndex!],
   ];
   // 右侧展示顺序：与题目顺序错开（倒序），避免一眼对位。
   late final List<int> _order = [
@@ -62,7 +62,7 @@ class _ReviewPairingState extends State<ReviewPairing> {
   @override
   Widget build(BuildContext context) {
     final tx = widget.texts;
-    final items = widget.card.items;
+    final items = widget.card.pairItems;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
