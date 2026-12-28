@@ -9,7 +9,8 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   final data = parseLensData(
-    File('assets/pep/g8a/data/ch05-observation-lens-image.json').readAsStringSync(),
+    File('assets/pep/g8a/data/ch05-observation-lens-image.json')
+        .readAsStringSync(),
   );
 
   Future<void> open(WidgetTester tester, String stage) async {
@@ -49,5 +50,22 @@ void main() {
       find.byKey(const Key('shot')),
       matchesGoldenFile('goldens/ph_in_175_lens_virtual.png'),
     );
+  });
+
+  testWidgets('每一档读数下都有本档的规律句（PH-IN-180）', (tester) async {
+    await open(tester, 'A');
+    String rule() =>
+        tester.widget<Text>(find.byKey(const Key('lens-rule'))).data!;
+    expect(rule(), contains('大于 2F'));
+    for (final e in {
+      'B': '等于 2F',
+      'C': 'F 与 2F 之间',
+      'D': '等于 F',
+      'E': '小于 F',
+    }.entries) {
+      await tester.tap(find.byKey(Key('lens-set-${e.key}')));
+      await tester.pump();
+      expect(rule(), contains(e.value), reason: '档 ${e.key}');
+    }
   });
 }
