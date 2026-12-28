@@ -118,6 +118,7 @@ Widget buildSubjectEntry({
   MasterySender? masterySender,
   bool unlockAll = physicsUnlockAll,
   String? Function()? sessionToken,
+  Future<String?> Function(String? failedToken)? renewToken,
   http.Client? httpClient,
   String dataPlatformBaseUrl = dataPlatformBaseUrlFromEnv,
   Future<Map<String, LearnLesson>>? learnData,
@@ -137,17 +138,20 @@ Widget buildSubjectEntry({
           masterySender ??
           createPhysicsMasterySender(
             sessionToken: sessionToken,
+            renewToken: renewToken,
             baseUrl: dataPlatformBaseUrl,
             client: httpClient,
           ),
       progressPull: PhysicsProgressPull(
         sessionToken: sessionToken,
+        renewToken: renewToken,
         baseUrl: dataPlatformBaseUrl,
         client: httpClient,
       ),
       progressSync: PhysicsProgressSync(
         userId: userId.value,
         sessionToken: sessionToken,
+        renewToken: renewToken,
         baseUrl: dataPlatformBaseUrl,
         client: httpClient,
       ),
@@ -1373,17 +1377,17 @@ final Map<String, Widget Function()> _pageRegistry = {
   't2_camera_photo': () => _CheckedGame(
     'camera_studio',
     (c, f) => CameraStudioPage(check: c, onCheckPassed: f, sceneId: 'c1'),
-     seed: 1,
+    seed: 1,
   ),
   't2_camera_projector': () => _CheckedGame(
     'camera_studio',
     (c, f) => CameraStudioPage(check: c, onCheckPassed: f, sceneId: 'p1'),
-     seed: 2,
+    seed: 2,
   ),
   't2_camera_magnifier': () => _CheckedGame(
     'camera_studio',
     (c, f) => CameraStudioPage(check: c, onCheckPassed: f, sceneId: 'm1'),
-     seed: 3,
+    seed: 3,
   ),
   't3_gauge': () => const T3GaugePage(),
   't4_curve': () => _CheckedGame(
@@ -1415,13 +1419,13 @@ final Map<String, Widget Function()> _pageRegistry = {
   't6_weigh_density': () => _CheckedGame(
     'weigh_appraise',
     (c, f) => T6WeighPage(check: c, onCheckPassed: f, sceneId: 'w1'),
-     seed: 1,
+    seed: 1,
   ),
   // PH-IN-73：第六章第 4 课（密度的应用）的练落在称量台鉴宝场景，称、量、算后判断真假。
   't6_weigh_appraise': () => _CheckedGame(
     'weigh_appraise',
     (c, f) => T6WeighPage(check: c, onCheckPassed: f, sceneId: 'w3'),
-     seed: 2,
+    seed: 2,
   ),
   'ch01_lab_puzzle': () => const Ch01LabPuzzlePage(),
   'ch01_observation': () => const _Ch01ObservationLoader(),

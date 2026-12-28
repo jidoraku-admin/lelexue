@@ -189,4 +189,78 @@ void main() {
     await pumpEntry(tester, rec: noTok);
     expect(noTok.reqs, isEmpty);
   });
+
+  // C-IN-262：两个标签页共用一份存储，A 的令牌被 B 换发后，A 的推送 401 → 新令牌重发。
+  group('C-IN-262 401 重发', () {
+    // 服务端：只认 validToken。
+    MockClient server(List<http.Request> log, String Function() validToken) =>
+        MockClient((r) async {
+          log.add(r);
+          final ok = r.headers['authorization'] == 'Bearer ${validToken()}';
+          return http.Response('{}', ok ? 200 : 401);
+        });
+
+    test('令牌被另一标签页换发：用新令牌重发一次，进度不丢', () async {
+      final log = <http.Request>[];
+      const tabA = 'tok-old'; // A 内存里的旧令牌
+      const stored = 'tok-new'; // 共用存储：B 已换发
+      var renewCalls = 0;
+      final sync = ChemistryPlatformSync(
+        userId: alice,
+        baseUrl: _base,
+        sessionToken: () => tabA,
+        renewToken: (failed) async {
+          renewCalls++;
+          return stored == failed ? null : stored;
+        },
+        client: server(log, () => stored),
+      );
+      final sc = ChemistryScoring(userId: alice);
+      _master(sc);
+      await sync.onProgressChanged(sc);
+      expect(renewCalls, greaterThanOrEqualTo(1));
+      expect(sync.pendingMastery, 0);
+      expect(sync.pendingProgressUnits, 0);
+      expect(log.first.headers['authorization'], 'Bearer tok-old');
+      expect(log[1].headers['authorization'], 'Bearer tok-new');
+    });
+
+    test('真失效的令牌：不重发、不死循环，之后不再请求，进度保留', () async {
+      final log = <http.Request>[];
+      var renewCalls = 0;
+      final sync = ChemistryPlatformSync(
+        userId: alice,
+        baseUrl: _base,
+        sessionToken: () => 'tok-dead',
+        renewToken: (failed) async {
+          renewCalls++;
+          return null; // 存储里仍是同一个失效令牌
+        },
+        client: server(log, () => 'other'),
+      );
+      final sc = ChemistryScoring(userId: alice);
+      _master(sc);
+      await sync.onProgressChanged(sc);
+      expect(log.length, 1);
+      expect(renewCalls, 1);
+      await sync.flush();
+      expect(log.length, 1);
+      expect(sync.pendingMastery, 1);
+    });
+
+    test('新令牌仍 401：只重发一次', () async {
+      final log = <http.Request>[];
+      final sync = ChemistryPlatformSync(
+        userId: alice,
+        baseUrl: _base,
+        sessionToken: () => 'tok-a',
+        renewToken: (failed) async => 'tok-b',
+        client: server(log, () => 'tok-c'),
+      );
+      final sc = ChemistryScoring(userId: alice);
+      _master(sc);
+      await sync.onProgressChanged(sc);
+      expect(log.length, 2);
+    });
+  });
 }
