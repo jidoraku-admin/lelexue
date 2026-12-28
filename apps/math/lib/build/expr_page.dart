@@ -33,6 +33,55 @@ String exprFeedback(
       '换一换先算哪一步，看看结果会不会不一样。';
 }
 
+/// 运算牌的摆放次序：按题号固定打乱，且不等于任何正确次序，
+/// 学生不能靠「从左到右依次点」蒙对（MA-192）。
+List<int> exprCardDisplayOrder(ExprItem item) {
+  final n = item.opCount;
+  final accepted = [item.order, ...item.equivalentOrders];
+  bool isAccepted(List<int> o) => accepted.any((a) {
+    for (var i = 0; i < n; i++) {
+      if (a[i] != o[i]) return false;
+    }
+    return true;
+  });
+  var seed = item.id.codeUnits.fold<int>(
+    7,
+    (h, c) => (h * 31 + c) & 0x7fffffff,
+  );
+  final list = [for (var k = 0; k < n; k++) k];
+  // 固定种子的 Fisher-Yates；若恰好落在正确次序上，循环右移直到不是。
+  for (var i = n - 1; i > 0; i--) {
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+    final j = seed % (i + 1);
+    final t = list[i];
+    list[i] = list[j];
+    list[j] = t;
+  }
+  for (var r = 0; r < n && isAccepted(list); r++) {
+    list.add(list.removeAt(0));
+  }
+  return list;
+}
+
+/// 执行记录一行。牌面上的数是按正确次序算到这一步时的数；
+/// 学生放错序时，这张牌两边此刻的数不同，文案用学生实际放的那张牌并说明（MA-192）。
+String exprTraceText(
+  ExprItem item,
+  int i,
+  ExprStepLine line,
+  int cardIndex,
+  ParenSpan? parens,
+) {
+  final label = item.cardLabel(cardIndex, parens: parens);
+  final op = line.op == '-' ? '−' : line.op;
+  final actual = '${line.left} $op ${line.right}';
+  if (label.replaceAll(' ', '') == actual.replaceAll(' ', '')) {
+    return '第 ${i + 1} 步：${line.text}';
+  }
+  return '第 ${i + 1} 步：你放的牌「$label」，这时它两边是 ${line.left} 和 ${line.right}，'
+      '算出 ${line.text}';
+}
+
 class ExprPracticeLoader extends StatelessWidget {
   const ExprPracticeLoader({
     super.key,
@@ -224,7 +273,7 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
             runSpacing: 8,
             alignment: WrapAlignment.center,
             children: [
-              for (var k = 0; k < item.opCount; k++)
+              for (final k in exprCardDisplayOrder(item))
                 _opCard(item, k, enabled: !_order.contains(k) && !_solved),
             ],
           ),
@@ -237,7 +286,7 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
               children: [
                 for (var i = 0; i < trace.length; i++)
                   Text(
-                    '第 ${i + 1} 步：${trace[i].text}',
+                    exprTraceText(item, i, trace[i], _order[i], _parens),
                     key: Key('expr-trace-$i'),
                   ),
               ],

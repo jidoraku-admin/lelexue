@@ -197,4 +197,33 @@ void main() {
     expect(find.byKey(const Key('expr-load-error')), findsOneWidget);
     expect(jsonDecode(_otherLesson)['items'].length, 3);
   });
+
+  test('MA-192：运算牌摆放次序固定打乱，所有题都不等于正确次序', () {
+    final items = [..._all(), ...parseExprItems(_otherLesson)];
+    for (final it in items) {
+      final d = exprCardDisplayOrder(it);
+      // 两张牌且两种摆法都算对（同级运算），无法避开，只要求是全排列。
+      final allOk = it.opCount == 2 && it.equivalentOrders.isNotEmpty;
+      expect([...d]..sort(), [for (var k = 0; k < it.opCount; k++) k]);
+      for (final o in [it.order, ...it.equivalentOrders]) {
+        if (!allOk) expect(d, isNot(o), reason: it.id);
+      }
+      expect(exprCardDisplayOrder(it), d);
+    }
+  });
+
+  test('MA-192：错序执行文案用学生实际放的牌，不把 14−4 说成 6−4', () {
+    final it = parseExprItems(
+      '{"items":[{"id":"x","itemType":"math.build","variant":"expr_order",'
+      '"knowledgePoint":"math.g3.v1.u02.k002","prompt":"p",'
+      '"tokens":["14","-","2","×","3"],"order":[1,0],"steps":[6,8]}]}',
+    ).first;
+    final t = traceSteps(it, [0, 1])!;
+    final text = exprTraceText(it, 0, t[0], 0, null);
+    expect(text, contains('你放的牌'));
+    expect(text, contains('14 和 2'));
+    expect(text, contains('14 − 2 = 12'));
+    final ok = traceSteps(it, [1, 0])!;
+    expect(exprTraceText(it, 0, ok[0], 1, null), '第 1 步：2 × 3 = 6');
+  });
 }
