@@ -40,15 +40,16 @@ void main() {
       final it = parseGeometryItems(
         File('assets/pep/g3a/data/math-g3-unit05-geometry-items.json')
             .readAsStringSync(),
-      ).firstWhere((i) => i.targetKind == LineKind.segment);
+      ).firstWhere((i) => i.mode == GeometryMode.measure);
       await t.pumpWidget(
         MaterialApp(
           home: Scaffold(body: GeometryPracticePage(items: [it])),
         ),
       );
-      // 线段题起始是两端都延伸，要先把两端收回。
+      // 量一量题起始是两端都延伸，要先把两端收回，再点「量一量」。
       await t.tap(find.byKey(const Key('geometry-left')));
       await t.tap(find.byKey(const Key('geometry-right')));
+      await t.tap(find.byKey(const Key('geometry-measure')));
       await t.pump();
       await t.tap(find.byKey(const Key('geometry-check')));
       await t.pump();
