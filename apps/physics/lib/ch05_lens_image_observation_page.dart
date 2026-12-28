@@ -219,7 +219,7 @@ class _Ch05LensImageObservationPageState
               if (j.virtual) d.text('itemVirtual'),
             ].join(d.text('itemSep')),
           })),
-        Text(d.conclusion(all, r)),
+        Text(d.conclusion(all, r, object: d.stages.first.object)),
         PhysicsSettlement(
           key: const Key('ch5l-settlement'),
           results: [j.size, j.upright, j.virtual],
@@ -229,7 +229,7 @@ class _Ch05LensImageObservationPageState
                 'unit': PhysicsCatalog.current.unit(5).title,
                 'lesson': PhysicsCatalog.current.unit(5).lessons[2].title,
               }),
-              explanation: d.conclusion(all, r),
+              explanation: d.conclusion(all, r, object: d.stages.first.object),
             ),
           ],
           onNext: () => Navigator.of(context).maybePop(),
