@@ -200,6 +200,18 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                           : MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        if (s.figure != null) ...[
+                          SizedBox(
+                            height: 140,
+                            child: SvgPicture.asset(
+                              '${PhysicsCatalog.current.root}${s.figure}',
+                              key: ValueKey('learn-figure-$_i'),
+                              fit: BoxFit.contain,
+                              placeholderBuilder: (_) => const SizedBox.shrink(),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                        ],
                         if (_i == 0 && widget.explain != null)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 16),
@@ -232,18 +244,6 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                                 alignment: Alignment.topCenter,
                                 child: _body(s, tx),
                               ),
-                        if (s.figure != null) ...[
-                          const SizedBox(height: 16),
-                          SizedBox(
-                            height: 140,
-                            child: SvgPicture.asset(
-                              '${PhysicsCatalog.current.root}${s.figure}',
-                              key: ValueKey('learn-figure-$_i'),
-                              fit: BoxFit.contain,
-                              placeholderBuilder: (_) => const SizedBox.shrink(),
-                            ),
-                          ),
-                        ],
                         if (s.visual != null) ...[
                           const SizedBox(height: 16),
                           if (s.visual!.template == ExplainTemplates.stepThrough)
