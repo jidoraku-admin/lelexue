@@ -1175,7 +1175,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         final e = preds[i];
         final no = preds.length > 1 ? ' ${i + 1}' : '';
         // C-IN-74：预测后播放真实现象（有场景时），不再只是选择题；缺场景才退回预测页。
-        buttons.add(
+        bucket(e.id).add(
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: _EntryCard(
@@ -1196,7 +1196,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         );
       }
       for (final e in play.spots.where((e) => inLesson(e.id))) {
-        buttons.add(
+        bucket(e.id).add(
           _button(
             experimentLabel(
               '${e.fix != null ? '动手改' : '查错'}：${e.title ?? '找出装置里的错误'}',
@@ -1209,7 +1209,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         );
       }
       for (final e in play.dials.where((e) => inLesson(e.id))) {
-        buttons.add(
+        bucket(e.id).add(
           _button(
             experimentLabel('变量旋钮：${e.varied}'),
             () => VariableDialPage(experiment: e),
@@ -1280,7 +1280,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         (q) => q.target == null && inLesson(_playKey(q.title)),
       )) {
         final run = play.runs[buildRunKey(q)];
-        buttons.add(
+        bucket(_playKey(q.title)).add(
           _button(
             experimentLabel('拖拽搭建：${_playTitle(q.title)}'),
             () => run == null
@@ -1290,7 +1290,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         );
       }
       for (final q in play.sorts.where((q) => inLesson(_playKey(q.title)))) {
-        buttons.add(
+        bucket(_playKey(q.title)).add(
           // C-IN-81 ⑥：步骤排序是真排序，不再复用实验台。
           _button(
             experimentLabel('步骤排序：${_playTitle(q.title)}'),

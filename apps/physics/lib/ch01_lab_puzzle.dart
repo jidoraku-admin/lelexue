@@ -285,7 +285,8 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
             const SizedBox(height: 12),
             PhysicsSettlement(
               key: const Key('puzzle-solved'),
-              results: [_misses == 0],
+              // 命中目标即通过：结算星级、文案与列表记录一致（PH-IN-159），试错次数只影响提示档位。
+              results: const [true],
               summaryLine: d.text('solved'),
               learned: [
                 SettlementLearnedItem(

@@ -38,6 +38,11 @@ void main() {
     for (final l in chemistryLessons) {
       for (final id in l.practiceIds) {
         total++;
+        if (l.plays.contains(id)) {
+          // 玩法条目（预测、搭建、排序、旋钮）也可标练一练，按本课玩法键归属。
+          expect(seen.add(id), isTrue, reason: '$id 重复标注');
+          continue;
+        }
         expect(kp.containsKey(id), isTrue, reason: '${l.id} 的 $id 不存在');
         expect(l.ownsPoint(kp[id]!), isTrue, reason: '$id 不属于 ${l.id}');
         expect(seen.add(id), isTrue, reason: '$id 重复标注');
@@ -49,7 +54,7 @@ void main() {
   test('标 practice 不改变覆盖：每个被标的关卡仍由本课入口渲染（按知识点归属）', () {
     final kp = _levelKp();
     for (final l in chemistryLessons.where((l) => l.practiceIds.isNotEmpty)) {
-      for (final id in l.practiceIds) {
+      for (final id in l.practiceIds.where(kp.containsKey)) {
         // 入口按 lesson.ownsPoint(知识点) 渲染；标 practice 只换所在区，不换归属。
         expect(l.ownsPoint(kp[id]!), isTrue);
       }
@@ -77,7 +82,8 @@ void main() {
     }
     await findInEntry(tester, find.byKey(const Key('chem-lesson-u04.l1')));
     final l1 = chemistryLessons.firstWhere((l) => l.id == 'u04.l1');
-    expect(l1.practiceIds.length, greaterThan(2));
+    final kp = _levelKp();
+    expect(l1.practiceIds.where(kp.containsKey).length, greaterThan(2));
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 500)),
     );
@@ -107,6 +113,6 @@ void main() {
         .map((e) => (e.widget.key as ValueKey<String>).value)
         .toSet();
     // 展开后，标为练一练的关卡一个不少。
-    expect(shown.length, l1.practiceIds.length);
+    expect(shown.length, l1.practiceIds.where(kp.containsKey).length);
   });
 }
