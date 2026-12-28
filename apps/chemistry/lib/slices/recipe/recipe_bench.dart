@@ -7,6 +7,7 @@ import 'recipe_co2_bench.dart';
 import 'recipe_gas_bench.dart';
 import 'recipe_burn_bench.dart';
 import 'recipe_candle_bench.dart';
+import 'recipe_cuo_bench.dart';
 import 'recipe_mass_bench.dart';
 import 'recipe_water_bench.dart';
 import 'recipe_diffuse_bench.dart';
@@ -46,6 +47,8 @@ Rect recipeZoneRect(String id, Map<String, String> st) {
   if (burn != null) return burn;
   final candle = candleZoneRect(id);
   if (candle != null) return candle;
+  final cuo = cuoZoneRect(id);
+  if (cuo != null) return cuo;
   final mass = massZoneRect(id);
   if (mass != null) return mass;
   final diffuse = diffuseZoneRect(id);
@@ -143,6 +146,8 @@ class RecipeBenchPainter extends CustomPainter {
       paintBurnScene(canvas, st);
     } else if (scene == 'candle') {
       paintCandleScene(canvas, st);
+    } else if (scene == 'cuo') {
+      paintCuoScene(canvas, st);
     } else if (scene == 'mass') {
       paintMassScene(canvas, st);
     } else if (scene == 'diffuse') {
