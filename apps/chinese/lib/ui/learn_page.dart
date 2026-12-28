@@ -451,7 +451,8 @@ class _LearnPageState extends State<LearnPage> {
             Expanded(
               // CH-141：内容靠上排，顶部不留大块空白（原 CH-91 垂直居中会把内容推到屏中）。
               child: LayoutBuilder(
-                builder: (context, c) => SingleChildScrollView(
+                builder: (context, c) => _ScrollWithMoreHint(
+                  key: ValueKey('learn-scroll-$_i'),
                   child: ConstrainedBox(
                     constraints: BoxConstraints(minHeight: c.maxHeight),
                     child: Align(
@@ -498,6 +499,80 @@ class _LearnPageState extends State<LearnPage> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// CH-220：内容比屏高时（窄屏、小屏常见），在底栏上方提示「往下滑，还有」，
+/// 滑到底后提示消失，避免最后一个选项、进度条被底栏盖住一半而不知道还能滑。
+class _ScrollWithMoreHint extends StatefulWidget {
+  const _ScrollWithMoreHint({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<_ScrollWithMoreHint> createState() => _ScrollWithMoreHintState();
+}
+
+class _ScrollWithMoreHintState extends State<_ScrollWithMoreHint> {
+  final _controller = ScrollController();
+  bool _more = false;
+
+  void _check() {
+    if (!mounted || !_controller.hasClients) return;
+    final p = _controller.position;
+    final more = p.maxScrollExtent - p.pixels > 8;
+    if (more != _more) setState(() => _more = more);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) => _check());
+    return Stack(
+      children: [
+        NotificationListener<ScrollNotification>(
+          onNotification: (_) {
+            _check();
+            return false;
+          },
+          child: SingleChildScrollView(
+            controller: _controller,
+            // 底部留白：滑到底时最后一项完整露出，不贴着底栏。
+            padding: const EdgeInsets.only(bottom: 24),
+            child: widget.child,
+          ),
+        ),
+        if (_more)
+          const Positioned(
+            key: ValueKey('learn-more-hint'),
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: IgnorePointer(
+              child: Center(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Color(0xF2FFFFFF),
+                    borderRadius: BorderRadius.all(Radius.circular(12)),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                    child: Text(
+                      '↓ 往下滑，还有',
+                      style: TextStyle(color: LxColors.textSecondary),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }
