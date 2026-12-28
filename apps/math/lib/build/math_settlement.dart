@@ -13,17 +13,23 @@ class MathStepFlow extends InheritedWidget {
     required this.onNext,
     required this.isLast,
     required super.child,
+    this.onSettled,
   });
 
   final VoidCallback onNext;
   final bool isLast;
+
+  /// 本步结算页出现时调用（MA-191）：上层据此记「这一步做完了」，课页行上打 ✓，刷新后仍在。
+  final VoidCallback? onSettled;
 
   static MathStepFlow? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<MathStepFlow>();
 
   @override
   bool updateShouldNotify(MathStepFlow old) =>
-      old.onNext != onNext || old.isLast != isLast;
+      old.onNext != onNext ||
+      old.isLast != isLast ||
+      old.onSettled != onSettled;
 }
 
 /// 过关页。保持各玩法原有的 `<prefix>-rest` / `<prefix>-summary` Key；
@@ -41,6 +47,11 @@ Widget mathSettlement({
   return Builder(
     builder: (context) {
       final flow = MathStepFlow.maybeOf(context);
+      final settled = flow?.onSettled;
+      if (settled != null) {
+        // 结算页一出现就记事实；上层按「已记过」去重，重复重建不会重复写。
+        WidgetsBinding.instance.addPostFrameCallback((_) => settled());
+      }
       return _settlement(
         prefix: prefix,
         tracker: tracker,

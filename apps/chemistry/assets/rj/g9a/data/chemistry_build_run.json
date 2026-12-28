@@ -99,7 +99,7 @@
           "slotId": "sl1",
           "wrongPartId": "p5",
           "sceneKey": "water_cloudy",
-          "message": "大块石头缝隙太大，细小的杂质直接漏下去，水还是浑的。"
+          "message": "塑料袋层挡住了水，水流不过去，起不到过滤作用。"
         }
       ]
     },
@@ -152,7 +152,8 @@
         {
           "slotId": "sl3",
           "sceneKey": "gas_leak",
-          "message": "导管没有接好，气体从缝隙里跑掉了。"
+          "message": "导管接口没接牢，氧气从缝隙里跑掉了。",
+          "wrongPartId": "p6"
         }
       ]
     },

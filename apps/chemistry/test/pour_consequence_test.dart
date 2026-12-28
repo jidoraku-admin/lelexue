@@ -70,6 +70,8 @@ void main() {
     await t.pump(const Duration(seconds: 2));
     await put(p1, 'pollute'); // 放对
     expect(find.byKey(const Key('ps-fx-pollute')), findsOneWidget);
+    // 后果也直接演示在刚放进去的药品／试管图上（C-IN-246）。
+    expect(find.byKey(const Key('ps-item-fx-p1')), findsOneWidget);
     await t.pump(const Duration(milliseconds: 500));
     await expectLater(
       find.byType(MaterialApp),
@@ -77,5 +79,6 @@ void main() {
     );
     await t.pump(const Duration(seconds: 2));
     expect(find.byKey(const Key('ps-fx-pollute')), findsNothing);
+    expect(find.byKey(const Key('ps-item-fx-p1')), findsNothing);
   });
 }

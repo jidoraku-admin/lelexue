@@ -5,7 +5,7 @@
 /// 不含个人信息、排名、分数；直达路由为物理入口（hub 暂无单课路由）。
 library;
 
-import 'package:flutter/services.dart' show rootBundle;
+import 'core/physics_assets.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/growth/learned_overview.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
@@ -80,7 +80,7 @@ class PhysicsLearnedProvider implements LearnedOverviewProvider {
   }
 
   static Future<Map<String, String>> _defaultNames() async {
-    final table = await KnowledgePointRepository(rootBundle).load();
+    final table = await KnowledgePointRepository(PhysicsAssetBundle()).load();
     return {
       for (final p in table.points)
         if (p.name.trim().isNotEmpty) p.id: p.name,

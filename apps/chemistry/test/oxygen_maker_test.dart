@@ -1,0 +1,88 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/content/oxygen_maker_model.dart';
+import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
+import 'package:lelexue_chemistry/slices/gas_trial/oxygen_maker_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/core.dart';
+
+OxygenSpec _spec() => parseOxygenMaker(
+  File('assets/rj/g9a/data/chemistry_oxygen_maker.json').readAsStringSync(),
+);
+
+void main() {
+  test('加湿仓有无两种做法都能过；药品不对、漏气、堵住都过不了', () {
+    final s = _spec();
+    expect(
+      runOxygenMaker(s, {
+        'react': 'h2o2mno2',
+        'humid': 'yes',
+        'pipe': 'tight',
+      }).passed,
+      isTrue,
+    );
+    expect(
+      runOxygenMaker(s, {
+        'react': 'h2o2mno2',
+        'humid': 'no',
+        'pipe': 'tight',
+      }).passed,
+      isTrue,
+    );
+    final leak = runOxygenMaker(s, {
+      'react': 'h2o2mno2',
+      'humid': 'yes',
+      'pipe': 'loose',
+    });
+    expect(leak.passed, isFalse);
+    expect(leak.bubbles, lessThan(3));
+    final blocked = runOxygenMaker(s, {
+      'react': 'h2o2mno2',
+      'humid': 'yes',
+      'pipe': 'blocked',
+    });
+    expect(blocked.passed, isFalse);
+    expect(blocked.bubbles, 0);
+    expect(
+      runOxygenMaker(s, {
+        'react': 'water',
+        'humid': 'yes',
+        'pipe': 'tight',
+      }).bubbles,
+      lessThan(3),
+    );
+  });
+
+  testWidgets('页面：选齐才能试运行，漏气给原因，改好后走到结算', (tester) async {
+    tester.view.physicalSize = const Size(600, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: OxygenMakerPage(
+          scoring: ChemistryScoring(userId: UserId('u')),
+          spec: _spec(),
+        ),
+      ),
+    );
+    FilledButton run() =>
+        tester.widget<FilledButton>(find.byKey(const Key('ox-run')));
+    expect(run().onPressed, isNull);
+    for (final k in ['ox-react-h2o2mno2', 'ox-humid-yes', 'ox-pipe-loose']) {
+      await tester.tap(find.byKey(Key(k)));
+      await tester.pump();
+    }
+    await tester.tap(find.byKey(const Key('ox-run')));
+    await tester.pump();
+    expect(find.byKey(const Key('ox-next')), findsNothing);
+    expect(find.textContaining('漏气'), findsWidgets);
+    await tester.tap(find.byKey(const Key('ox-pipe-tight')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('ox-run')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('ox-next')));
+    await tester.pump();
+    expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
+  });
+}
