@@ -180,7 +180,7 @@ void main() {
     await _settle(t);
     await _tapKey(t, 'lamp-tap-练');
     await _settle(t);
-    await _tapKey(t, 'game-tile-1');
+    await _tapKey(t, 'step-sentence');
     await _settle(t);
     final before = storage.writes.length;
     // 答错：「花香___来了一群蜜蜂」填「风笛」。
