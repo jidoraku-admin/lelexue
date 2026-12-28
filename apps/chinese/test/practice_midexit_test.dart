@@ -59,10 +59,9 @@ void main() {
     final p = unit.forLesson(1).matchPairs.first;
     await t.tap(find.byKey(const ValueKey('step-match')));
     await t.pumpAndSettle();
-    await t.ensureVisible(find.byKey(ValueKey('left-${p.id}')));
-    await t.tap(find.byKey(ValueKey('left-${p.id}')));
-    await t.ensureVisible(find.byKey(ValueKey('right-${p.id}')));
-    await t.tap(find.byKey(ValueKey('right-${p.id}')));
+    await t.tap(find.byKey(ValueKey('pair-pick-${p.id}')));
+    await t.pump();
+    await t.tap(find.byKey(ValueKey('pair-tap-${p.id}')));
     await t.pumpAndSettle();
     // 中途退出（不做完）。
     await t.tap(find.byKey(const Key('lesson-close')));
