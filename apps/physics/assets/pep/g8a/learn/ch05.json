@@ -8,6 +8,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "figure": "art/ch05.svg",
           "text": "放大镜能把字放大，近视眼镜却让人脸看起来变小。它们有什么不一样？",
           "visual": {
             "template": "compare",
@@ -136,6 +137,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "figure": "art/ch05.svg",
           "text": "照相机、投影仪、放大镜都用到凸透镜，可它们得到的像不一样：有的缩小，有的放大。",
           "visual": {
             "template": "compare",
@@ -259,6 +261,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "figure": "art/ch05.svg",
           "text": "把蜡烛在凸透镜前慢慢向远处移，光屏上的像会越来越小；移到很近时，光屏上又接不到像了。",
           "visual": {
             "template": "compare",
@@ -370,6 +373,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "figure": "art/ch05.svg",
           "text": "很多同学看不清黑板，要戴眼镜。眼镜是怎样帮眼睛看清楚的？",
           "visual": {
             "template": "compare",
@@ -492,6 +496,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "figure": "art/ch05.svg",
           "text": "把两个凸透镜组合起来，就能看清远处的景物，这就是望远镜的做法。",
           "visual": {
             "template": "compare",

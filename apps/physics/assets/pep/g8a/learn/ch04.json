@@ -8,6 +8,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "figure": "art/ch04.svg",
           "text": "阳光透过树叶缝隙，地上出现一束束笔直的光；手电筒的光也是一条直线。",
           "visual": {
             "template": "compare",
@@ -136,6 +137,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "figure": "art/ch04.svg",
           "text": "对着镜子照一照，镜子里能看到自己；手电筒照向镜子，光会反弹到墙上。",
           "visual": {
             "template": "compare",
@@ -278,6 +280,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "figure": "art/ch04.svg",
           "text": "站在镜子前，镜子里的你好像在镜子后面，和你离镜子一样远。它是真的在那里吗？",
           "visual": {
             "template": "compare",
@@ -402,6 +405,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "figure": "art/ch04.svg",
           "text": "把筷子斜插进水里，看起来像是折断了；水池看上去比实际浅。",
           "visual": {
             "template": "compare",
@@ -506,6 +510,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "figure": "art/ch04.svg",
           "text": "雨后的天空会出现彩虹；电视屏幕上的各种颜色，又是怎么变出来的？",
           "visual": {
             "template": "compare",
