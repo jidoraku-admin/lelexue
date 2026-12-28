@@ -363,6 +363,60 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
     );
   }
 
+  final ScrollController _boardScroll = ScrollController();
+  bool _moreBelow = false;
+
+  void _syncMore(ScrollMetrics m) {
+    final more = m.extentAfter > 1;
+    if (more != _moreBelow) setState(() => _moreBelow = more);
+  }
+
+  @override
+  void dispose() {
+    _boardScroll.dispose();
+    super.dispose();
+  }
+
+  /// 棋盘可滚动：滚动条常显，且还没到底时在底部显示「往下滑，还有」提示。
+  Widget _scrollBoard() {
+    return Column(
+      children: [
+        Expanded(
+          child: NotificationListener<Notification>(
+            onNotification: (n) {
+              if (n is ScrollMetricsNotification) {
+                final m = n.metrics;
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) _syncMore(m);
+                });
+              } else if (n is ScrollNotification) {
+                _syncMore(n.metrics);
+              }
+              return false;
+            },
+            child: Scrollbar(
+              controller: _boardScroll,
+              thumbVisibility: true,
+              child: SingleChildScrollView(
+                controller: _boardScroll,
+                child: _isPinyin ? _pinyinBoard() : _radicalBoard(),
+              ),
+            ),
+          ),
+        ),
+        if (_moreBelow)
+          const Padding(
+            key: ValueKey('pair-scroll-hint'),
+            padding: EdgeInsets.only(top: 4),
+            child: Text(
+              '↓ 往下滑，还有',
+              style: TextStyle(color: LxColors.textSecondary),
+            ),
+          ),
+      ],
+    );
+  }
+
   Widget _radicalBoard() {
     final hint = _hintId;
     return Wrap(
@@ -509,9 +563,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
                       ),
                     ),
                   )
-                : SingleChildScrollView(
-                    child: _isPinyin ? _pinyinBoard() : _radicalBoard(),
-                  ),
+                : _scrollBoard(),
           ),
         ],
       ),
