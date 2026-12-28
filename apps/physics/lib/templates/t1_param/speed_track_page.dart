@@ -402,7 +402,9 @@ class _SpeedTrackPageState extends State<SpeedTrackPage>
                     const SizedBox(height: 8),
                     LxButton.primary(
                       key: const Key('st-next'),
-                      label: d.text('again'),
+                      label: (widget.sceneId != null || _hits >= d.groupSize)
+                          ? d.text('toSettle')
+                          : d.text('again'),
                       onPressed: _next,
                     ),
                   ],
