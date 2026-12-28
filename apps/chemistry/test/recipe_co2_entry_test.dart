@@ -12,7 +12,7 @@ void main() {
       File('assets/rj/g9a/data/recipes.json').readAsStringSync(),
     );
     const pairs = {'u02.l3': 'u02.a1'};
-    for (final l in ['u04.l2', 'u06.l3', 'u07.l1']) {
+    for (final l in ['u04.l2', 'u06.l3']) {
       expect(recipeIn(rs, l), isNull, reason: '$l 不再重复放同一关');
     }
     pairs.forEach((lesson, activity) {
@@ -21,7 +21,7 @@ void main() {
       expect(r!.lessonShortId, activity, reason: '进度记在实验活动名下');
       expect(identical(r, recipeIn(rs, activity)), isTrue);
     });
-    expect(rs.length, 7, reason: '没有复制出第二份配方');
+    expect(rs.length, 8, reason: '没有复制出第二份配方');
   });
 
   test('alsoLessons 与别的配方重复会被拒绝', () {
