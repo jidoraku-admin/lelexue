@@ -6,6 +6,7 @@ import 'package:shared/widgets/lx_ui.dart';
 import 'recipe_co2_bench.dart';
 import 'recipe_gas_bench.dart';
 import 'recipe_burn_bench.dart';
+import 'recipe_candle_bench.dart';
 import 'recipe_litmus_bench.dart';
 import 'recipe_cuo_bench.dart';
 import 'recipe_mass_bench.dart';
@@ -46,6 +47,8 @@ const _rackBottom = Offset(58, 168);
 Rect recipeZoneRect(String id, Map<String, String> st) {
   final burn = burnZoneRect(id);
   if (burn != null) return burn;
+  final candle = candleZoneRect(id);
+  if (candle != null) return candle;
   final litmus = litmusZoneRect(id);
   if (litmus != null) return litmus;
   final cuo = cuoZoneRect(id);
@@ -147,6 +150,8 @@ class RecipeBenchPainter extends CustomPainter {
       paintWaterScene(canvas, st);
     } else if (scene == 'burn') {
       paintBurnScene(canvas, st);
+    } else if (scene == 'candle') {
+      paintCandleScene(canvas, st);
     } else if (scene == 'litmus') {
       paintLitmusScene(canvas, st);
     } else if (scene == 'cuo') {

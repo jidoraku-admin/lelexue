@@ -58,6 +58,11 @@ const Map<String, String> recipeZoneLabels = {
   'dC': '大烧杯罩',
   'dK': '试管',
   'dN': '实验记录',
+  // 灭火原理台面（candle）
+  'kc1': '第一支蜡烛',
+  'kc2': '第二支蜡烛',
+  'kc3': '第三支蜡烛',
+  'knote': '实验记录',
   // 石蕊纸花台面（litmus）
   'lf1': '第一朵纸花',
   'lf2': '第二朵纸花',
@@ -93,6 +98,7 @@ const Set<String> recipeBenchScenes = {
   'water',
   'burn',
   'diffuse',
+  'candle',
   'litmus',
   'cuo',
   'mass',
