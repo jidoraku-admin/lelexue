@@ -46,6 +46,7 @@ class _BuildPageState extends State<BuildPage> {
       widget.scoring.recordAnswer(
         knowledgePointId: widget.question.knowledgePointId,
         level: widget.question.level,
+        newContext: widget.question.level == 3,
         correct: r.completed,
         answeredAt: DateTime.now().toUtc(),
         questionId: widget.question.id,
@@ -55,7 +56,7 @@ class _BuildPageState extends State<BuildPage> {
     _passed = r.completed;
     _result = r.completed
         ? '装配正确（第 ${r.attempt} 次）。${widget.question.explain}'
-        : '还有槽位不对，再试试（不扣分）。';
+        : '还有槽位不对，再试试（成绩按第一次算）。';
   }
 
   @override

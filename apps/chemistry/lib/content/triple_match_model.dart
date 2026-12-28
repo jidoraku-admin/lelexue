@@ -108,7 +108,9 @@ TripleJudge judgeTriple(TripleLevel level, List<TripleCard> picked) {
     return TripleJudge.cleared(g(picked.first.groupId));
   }
   if (gids.length == 3) {
-    return const TripleJudge.rejected('这三张来自三种不同的元素，换一张试试。');
+    // C-IN-200：说明按本关内容措辞，非元素题不再写「元素」。
+    final what = level.title.contains('元素') ? '元素' : '组';
+    return TripleJudge.rejected('这三张来自三个不同的$what，换一张试试。');
   }
   // 恰有两张同组：指出多出来的那张属于谁。
   final counts = <String, int>{};

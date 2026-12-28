@@ -162,6 +162,14 @@ const spellSpotNeverWords = {
   'poo',
   'pee',
   'sux',
+  'cnt',
+  'cnte',
+  'cnut',
+  'cunt',
+  'cote',
+  'reg',
+  'nina',
+  'grandqa',
   'sucks',
   'suck',
   'butt',
@@ -266,14 +274,29 @@ class SpellSpotRound {
       throw ArgumentError('题目 id 重复');
     }
     final list = [...items]..shuffle(Random(seed));
+    seedForPicks = seed * 7 + 3;
     queue = List.unmodifiable(list.take(min(questions, list.length)));
   }
 
   late final List<SpellSpotItem> queue;
+  late final int seedForPicks;
 
   /// 第几题换成「三个拼法选哪个拼对了」（0 起；一局够长才换，第一题永远是找错字母）。
   /// 玩法有变化：找字母、改字母之外，再有两题直接认出正确拼法。
-  bool isPickAt(int pos) => queue.length >= 6 && (pos == 2 || pos == 5);
+  /// 位置按种子随机（不总在第 3、6 题）：两题不相邻，都不在第 1 题。
+  late final Set<int> pickPositions = _pickPositions();
+
+  Set<int> _pickPositions() {
+    if (queue.length < 6) return const {};
+    final rnd = Random(seedForPicks);
+    final first = 1 + rnd.nextInt(queue.length - 3); // 1..len-3
+    final lo = first + 2, hi = queue.length - 1; // 第二题与第一题至少隔一题
+    if (lo > hi) return {first};
+    final second = lo + rnd.nextInt(hi - lo + 1);
+    return {first, second};
+  }
+
+  bool isPickAt(int pos) => pickPositions.contains(pos);
   final List<String> learned = [];
   final EnglishKitScorer scorer = EnglishKitScorer();
   int misses = 0;

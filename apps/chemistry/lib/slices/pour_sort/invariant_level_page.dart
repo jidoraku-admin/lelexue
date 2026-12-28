@@ -160,6 +160,7 @@ class _InvariantLevelPageState extends State<InvariantLevelPage> {
         widget.scoring.recordAnswer(
           knowledgePointId: widget.level.knowledgePointId,
           level: widget.level.level,
+          newContext: widget.level.level == 3,
           correct: r.ok,
           answeredAt: DateTime.now().toUtc(),
           questionId: item.id,
