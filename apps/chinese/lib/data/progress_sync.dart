@@ -39,6 +39,7 @@ class ChineseProgressSync {
   ChineseProgressSync({
     required this.userId,
     required this.sessionToken,
+    this.renewToken,
     String baseUrl = dataPlatformBaseUrlFromEnv,
     http.Client? client,
     this.edition = defaultChineseEdition,
@@ -52,6 +53,10 @@ class ChineseProgressSync {
   final String edition;
   final String volume;
   final String? Function()? sessionToken;
+
+  /// 401 后取别的标签页换发的新令牌（S-81-k，hub 注入 AuthController.renewToken）。
+  /// 返回与失败令牌不同的非空令牌才重发，每次请求最多一次（CH-210）。
+  final Future<String?> Function(String? failed)? renewToken;
   final String? _base;
   final http.Client _client;
 
@@ -83,6 +88,7 @@ class ChineseProgressSync {
       subject: SubjectCode.chinese,
       baseUrl: Uri.parse(base),
       tokenOf: sessionToken!,
+      renewToken: renewToken,
       httpGet: (uri, headers) async {
         final r = await _client
             .get(uri, headers: headers)
@@ -119,9 +125,10 @@ class ChineseProgressSync {
 
   Future<void> flush() async {
     if (!enabled || _flushing) return;
-    final token = sessionToken!();
-    if (token == null || token.isEmpty) return;
-    if (_rejectedToken == token) return;
+    final current = sessionToken!();
+    if (current == null || current.isEmpty) return;
+    var token = current;
+    if (_rejectedToken == current) return;
     _flushing = true;
     try {
       for (final unit in _pending.keys.toList()) {
@@ -136,20 +143,28 @@ class ChineseProgressSync {
           'progress': {'version': 1, 'completedSteps': steps.toList()..sort()},
         });
         try {
-          final res = await _client
+          Future<http.Response> send(String t) => _client
               .post(
                 Uri.parse('$_base$progressSyncPath'),
                 headers: {
                   'content-type': 'application/json',
-                  'Authorization': 'Bearer $token',
+                  'Authorization': 'Bearer $t',
                 },
                 body: body,
               )
               .timeout(const Duration(seconds: 10));
+          var res = await send(token);
+          if (res.statusCode == 401 && renewToken != null) {
+            final fresh = await renewToken!(token);
+            if (fresh != null && fresh.isNotEmpty && fresh != token) {
+              token = fresh;
+              res = await send(fresh);
+            }
+          }
           if (res.statusCode >= 200 && res.statusCode < 300) {
             if (identical(_pending[unit], steps)) _pending.remove(unit);
           } else if (res.statusCode == 401) {
-            _rejectedToken = token;
+            _rejectedToken = current;
             return;
           } else if (res.statusCode == 400 || res.statusCode == 403) {
             _pending.remove(unit);
