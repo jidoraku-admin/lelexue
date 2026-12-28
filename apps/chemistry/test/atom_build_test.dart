@@ -27,28 +27,45 @@ Future<void> _check(WidgetTester t) async {
 }
 
 void main() {
+  test('搭氯化钠：钠离子和氯离子 1 对 1 才算对', () {
+    final t = _task('atom-u03-nacl');
+    expect(judgeParticle(t, {'na': 1, 'cl': 1}).ok, isTrue);
+    expect(judgeParticle(t, {'na': 2, 'cl': 2}).ok, isTrue);
+    expect(judgeParticle(t, {'na': 1, 'cl': 2}).ok, isFalse);
+    expect(judgeParticle(t, {'na': 1, 'cl': 0}).ok, isFalse);
+  });
+
+  test('课本没讲的两个电荷的离子（镁离子、氧离子）不出现在搭原子题里', () {
+    final ids = parseParticleTasks(
+      File('assets/rj/g9a/data/chemistry_particle_tasks.json')
+          .readAsStringSync(),
+    ).map((t) => t.id);
+    expect(ids, isNot(contains('atom-u03-mg-ion')));
+    expect(ids, isNot(contains('atom-u03-o-ion')));
+  });
+
   test('电子按 2、8、8 层排布；带电文字由质子数与电子数之差算出', () {
     expect(electronShells(11), [2, 8, 1]);
     expect(electronShells(18), [2, 8, 8]);
     expect(electronShells(0), isEmpty);
     expect(electronShells(20), [2, 8, 8, 2]);
+    expect(electronShells(8), [2, 6]);
     expect(atomChargeText(11, 11), contains('不显电性'));
     expect(atomChargeText(11, 10), contains('1 个单位正电荷'));
     expect(atomChargeText(17, 18), contains('1 个单位负电荷'));
     expect(atomChargeText(12, 10), contains('2 个单位正电荷'));
   });
 
-  test('九道搭原子题都在数据里且判定符合教材', () {
+  test('八道搭原子题都在数据里且判定符合教材', () {
     for (final (id, p, e) in [
       ('atom-u03-c', 6, 6),
       ('atom-u03-na', 11, 11),
       ('atom-u03-na-ion', 11, 10),
       ('atom-u03-cl-ion', 17, 18),
-      ('atom-u03-mg-ion', 12, 10),
+      ('atom-u03-o-shell', 8, 8),
       ('atom-u03-o', 8, 8),
-      ('atom-u03-o-ion', 8, 10),
-      ('atom-u03-al', 13, 13),
-      ('atom-u03-ca', 20, 20),
+      ('atom-u03-h', 1, 1),
+      ('atom-u03-c-same', 6, 6),
     ]) {
       final t = _task(id);
       expect(t.mode, 'atom');

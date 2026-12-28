@@ -315,7 +315,7 @@
       "groupSize": 1,
       "mode": "atom",
       "safety": "",
-      "explain": "钠原子核电荷数是 11，有 11 个质子；原子不显电性，核外有 11 个电子，排成 2、8、1 三层。最外层只有 1 个电子，容易失去。",
+      "explain": "钠原子核电荷数是 11，有 11 个质子；原子不显电性，核外有 11 个电子，排成 2、8、1 三层。最外层只有 1 个电子，少于 4 个，容易失去电子。",
       "particles": [
         {
           "id": "p",
@@ -356,7 +356,7 @@
       "groupSize": 1,
       "mode": "atom",
       "safety": "",
-      "explain": "钠原子失去最外层 1 个电子后，核电荷数还是 11，电子只剩 10 个，比质子少 1 个，所以带 1 个单位正电荷，成为钠离子 Na⁺。",
+      "explain": "钠原子失去最外层 1 个电子后，核电荷数还是 11，电子只剩 10 个，比质子少 1 个，所以带 1 个单位正电荷，成为钠离子 Na⁺（阳离子）。",
       "particles": [
         {
           "id": "p",
@@ -397,7 +397,7 @@
       "groupSize": 1,
       "mode": "atom",
       "safety": "",
-      "explain": "氯原子核电荷数是 17，得到 1 个电子后有 18 个电子，比质子多 1 个，所以带 1 个单位负电荷，成为氯离子 Cl⁻。",
+      "explain": "氯原子核电荷数是 17，得到 1 个电子后有 18 个电子，比质子多 1 个，所以带 1 个单位负电荷，成为氯离子 Cl⁻（阴离子）。钠离子和氯离子互相吸引，结合成氯化钠。",
       "particles": [
         {
           "id": "p",
@@ -432,54 +432,13 @@
       ]
     },
     {
-      "id": "atom-u03-mg-ion",
-      "knowledgePointId": "chemistry.g9.v1.u03.k006",
-      "title": "搭离子：镁原子（核电荷数 12）失去 2 个电子变成镁离子 Mg²⁺",
-      "groupSize": 1,
-      "mode": "atom",
-      "safety": "",
-      "explain": "镁原子核电荷数是 12，失去最外层 2 个电子后只剩 10 个电子，比质子少 2 个，所以带 2 个单位正电荷，成为镁离子 Mg²⁺。",
-      "particles": [
-        {
-          "id": "p",
-          "label": "质子（带正电，在原子核里）"
-        },
-        {
-          "id": "n",
-          "label": "中子（不带电，在原子核里）"
-        },
-        {
-          "id": "e",
-          "label": "电子（带负电，在核外分层排布）"
-        }
-      ],
-      "rules": [
-        {
-          "type": "count_equals",
-          "args": {
-            "particle": "p",
-            "count": 12
-          },
-          "hint": "原子核里的质子数就是核电荷数，数一数台面上的质子够不够。"
-        },
-        {
-          "type": "count_equals",
-          "args": {
-            "particle": "e",
-            "count": 10
-          },
-          "hint": "失去 2 个电子后，电子数比原来的镁原子少 2 个，再数一数。"
-        }
-      ]
-    },
-    {
       "id": "atom-u03-o",
       "knowledgePointId": "chemistry.g9.v1.u03.k007",
       "title": "搭原子：氧元素的原子（核电荷数 8）",
       "groupSize": 1,
       "mode": "atom",
       "safety": "",
-      "explain": "元素是质子数（即核电荷数）相同的一类原子的总称。氧元素的原子核电荷数是 8，有 8 个质子；原子不显电性，所以核外也有 8 个电子。",
+      "explain": "元素是质子数（即核电荷数）相同的一类原子的总称。氧元素的原子核电荷数是 8，有 8 个质子；原子不显电性，所以核外有 8 个电子。",
       "particles": [
         {
           "id": "p",
@@ -514,13 +473,90 @@
       ]
     },
     {
-      "id": "atom-u03-o-ion",
+      "id": "atom-u03-o-shell",
+      "knowledgePointId": "chemistry.g9.v1.u03.k005",
+      "title": "搭原子：氧原子（核电荷数 8），看电子层",
+      "groupSize": 1,
+      "mode": "atom",
+      "safety": "",
+      "explain": "氧原子核外 8 个电子分两层，排成 2、6。最外层有 6 个电子，多于 4 个，容易得到电子。",
+      "particles": [
+        {
+          "id": "p",
+          "label": "质子（带正电，在原子核里）"
+        },
+        {
+          "id": "n",
+          "label": "中子（不带电，在原子核里）"
+        },
+        {
+          "id": "e",
+          "label": "电子（带负电，在核外分层排布）"
+        }
+      ],
+      "rules": [
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "p",
+            "count": 8
+          },
+          "hint": "元素种类由质子数（核电荷数）决定，数一数台面上的质子够不够。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "e",
+            "count": 8
+          },
+          "hint": "原子整体不显电性：电子数要和质子数一样多。"
+        }
+      ]
+    },
+    {
+      "id": "atom-u03-nacl",
+      "knowledgePointId": "chemistry.g9.v1.u03.k006",
+      "title": "搭氯化钠：钠离子和氯离子结合",
+      "groupSize": 1,
+      "safety": "",
+      "explain": "钠离子 Na⁺ 带正电，氯离子 Cl⁻ 带负电，两者相互吸引，按 1 个对 1 个结合成氯化钠，整体不显电性。",
+      "particles": [
+        {
+          "id": "na",
+          "label": "钠离子 Na⁺（带 1 个单位正电荷）",
+          "atoms": {
+            "Na": 1
+          }
+        },
+        {
+          "id": "cl",
+          "label": "氯离子 Cl⁻（带 1 个单位负电荷）",
+          "atoms": {
+            "Cl": 1
+          }
+        }
+      ],
+      "rules": [
+        {
+          "type": "ratio",
+          "args": {
+            "a": "na",
+            "b": "cl",
+            "ra": 1,
+            "rb": 1
+          },
+          "hint": "正电荷和负电荷要一样多才不显电性：每个钠离子带 1 个正电荷，每个氯离子带 1 个负电荷，个数要怎么配？"
+        }
+      ]
+    },
+    {
+      "id": "atom-u03-h",
       "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "title": "搭离子：氧原子得到 2 个电子变成氧离子 O²⁻",
+      "title": "搭原子：氢元素的原子（核电荷数 1）",
       "groupSize": 1,
       "mode": "atom",
       "safety": "",
-      "explain": "氧原子得到 2 个电子变成氧离子，电子数变了，质子数还是 8，核电荷数不变，所以氧原子和氧离子仍是同一种元素。",
+      "explain": "氢元素的原子核电荷数是 1，只有 1 个质子；原子不显电性，核外有 1 个电子。",
       "particles": [
         {
           "id": "p",
@@ -540,7 +576,7 @@
           "type": "count_equals",
           "args": {
             "particle": "p",
-            "count": 8
+            "count": 1
           },
           "hint": "元素种类由质子数（核电荷数）决定，数一数台面上的质子够不够。"
         },
@@ -548,61 +584,20 @@
           "type": "count_equals",
           "args": {
             "particle": "e",
-            "count": 10
-          },
-          "hint": "得到 2 个电子后，电子数比原来的氧原子多 2 个，再数一数。"
-        }
-      ]
-    },
-    {
-      "id": "atom-u03-al",
-      "knowledgePointId": "chemistry.g9.v1.u03.k009",
-      "title": "搭原子：原子序数为 13 的铝原子",
-      "groupSize": 1,
-      "mode": "atom",
-      "safety": "",
-      "explain": "元素周期表中，元素的原子序数等于原子的核电荷数，也等于质子数。铝的原子序数是 13，所以铝原子有 13 个质子；不显电性，核外有 13 个电子。",
-      "particles": [
-        {
-          "id": "p",
-          "label": "质子（带正电，在原子核里）"
-        },
-        {
-          "id": "n",
-          "label": "中子（不带电，在原子核里）"
-        },
-        {
-          "id": "e",
-          "label": "电子（带负电，在核外分层排布）"
-        }
-      ],
-      "rules": [
-        {
-          "type": "count_equals",
-          "args": {
-            "particle": "p",
-            "count": 13
-          },
-          "hint": "元素种类由质子数（核电荷数）决定，数一数台面上的质子够不够。"
-        },
-        {
-          "type": "count_equals",
-          "args": {
-            "particle": "e",
-            "count": 13
+            "count": 1
           },
           "hint": "原子整体不显电性：电子数要和质子数一样多。"
         }
       ]
     },
     {
-      "id": "atom-u03-ca",
-      "knowledgePointId": "chemistry.g9.v1.u03.k009",
-      "title": "搭原子：原子序数为 20 的钙原子",
+      "id": "atom-u03-c-same",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "title": "同种元素：质子数是 6，中子数不限，仍是碳元素",
       "groupSize": 1,
       "mode": "atom",
       "safety": "",
-      "explain": "钙的原子序数是 20，所以钙原子有 20 个质子，核外有 20 个电子，排成 2、8、8、2 四层。",
+      "explain": "元素是质子数（即核电荷数）相同的一类原子的总称。只要质子数是 6 就是碳元素，中子数多一个少一个，还是碳；质子数一变，就成了别的元素。",
       "particles": [
         {
           "id": "p",
@@ -622,15 +617,15 @@
           "type": "count_equals",
           "args": {
             "particle": "p",
-            "count": 20
+            "count": 6
           },
-          "hint": "元素种类由质子数（核电荷数）决定，数一数台面上的质子够不够。"
+          "hint": "只有质子数决定是哪种元素：碳元素的原子核里要有 6 个质子，中子数可以不同。"
         },
         {
           "type": "count_equals",
           "args": {
             "particle": "e",
-            "count": 20
+            "count": 6
           },
           "hint": "原子整体不显电性：电子数要和质子数一样多。"
         }
