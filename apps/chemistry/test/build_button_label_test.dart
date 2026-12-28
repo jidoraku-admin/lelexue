@@ -33,6 +33,14 @@ Future<void> _check(WidgetTester t, Widget page, String expectedLabel) async {
   final bg = style.backgroundColor!.resolve({})!;
   expect(fg, isNot(bg));
   expect(buildButtonContrast(fg, bg), greaterThanOrEqualTo(4.5));
+  // C-IN-199：按钮 textStyle 会整体替换主题字体，必须显式带打包字体，
+  // 否则网页端字形回退到 fonts.gstatic.com 的 Noto Sans 切片。
+  final theme = Theme.of(t.element(button));
+  expect(style.textStyle!.resolve({})!.fontFamily, LxTheme.fontFamily);
+  expect(
+    theme.textButtonTheme.style!.textStyle!.resolve({})!.fontFamily,
+    LxTheme.fontFamily,
+  );
 }
 
 void main() {
