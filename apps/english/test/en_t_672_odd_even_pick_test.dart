@@ -47,14 +47,14 @@ void main() {
       }
     }
     final kinds = <String>{};
-    for (var step = 0; step < 11; step++) {
+    for (var step = 0; step < 12; step++) {
       final key = answers.keys.firstWhere(
         (k) => find.byKey(ValueKey(k)).evaluate().isNotEmpty,
       );
       final text = tester
           .widget<Text>(find.byKey(const ValueKey('activity-instruction')))
           .data!;
-      if (text.startsWith('哪个是')) kinds.add('pick');
+      if (text.startsWith('哪个')) kinds.add('pick');
       if (text.startsWith('补齐')) kinds.add('seq');
       await tester.tap(find.byKey(ValueKey('activity-option-${answers[key]}')));
       await tester.pump(const Duration(milliseconds: 200));

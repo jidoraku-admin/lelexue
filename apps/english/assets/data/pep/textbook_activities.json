@@ -1039,6 +1039,246 @@
                 "sub": "four"
               }
             ]
+          },
+          {
+            "id": "oe-not-1",
+            "kind": "pick",
+            "parity": "not-odd",
+            "prompt": "",
+            "zh": "哪个不是 odd（单数）？",
+            "answer": "6",
+            "options": [
+              {
+                "id": "3",
+                "label": "3",
+                "sub": "three"
+              },
+              {
+                "id": "6",
+                "label": "6",
+                "sub": "six"
+              },
+              {
+                "id": "9",
+                "label": "9",
+                "sub": "nine"
+              }
+            ]
+          },
+          {
+            "id": "oe-not-2",
+            "kind": "pick",
+            "parity": "not-even",
+            "prompt": "",
+            "zh": "哪个不是 even（双数）？",
+            "answer": "5",
+            "options": [
+              {
+                "id": "2",
+                "label": "2",
+                "sub": "two"
+              },
+              {
+                "id": "5",
+                "label": "5",
+                "sub": "five"
+              },
+              {
+                "id": "8",
+                "label": "8",
+                "sub": "eight"
+              }
+            ]
+          },
+          {
+            "id": "oe-not-3",
+            "kind": "pick",
+            "parity": "not-odd",
+            "prompt": "",
+            "zh": "哪个不是 odd（单数）？",
+            "answer": "4",
+            "options": [
+              {
+                "id": "1",
+                "label": "1",
+                "sub": "one"
+              },
+              {
+                "id": "7",
+                "label": "7",
+                "sub": "seven"
+              },
+              {
+                "id": "4",
+                "label": "4",
+                "sub": "four"
+              }
+            ]
+          },
+          {
+            "id": "oe-not-4",
+            "kind": "pick",
+            "parity": "not-even",
+            "prompt": "",
+            "zh": "哪个不是 even（双数）？",
+            "answer": "9",
+            "options": [
+              {
+                "id": "10",
+                "label": "10",
+                "sub": "ten"
+              },
+              {
+                "id": "6",
+                "label": "6",
+                "sub": "six"
+              },
+              {
+                "id": "9",
+                "label": "9",
+                "sub": "nine"
+              }
+            ]
+          },
+          {
+            "id": "oe-seq-9",
+            "kind": "seq",
+            "seq": [
+              1,
+              3,
+              null,
+              7
+            ],
+            "prompt": "",
+            "zh": "补齐数列：缺的是哪个数？",
+            "answer": "5",
+            "options": [
+              {
+                "id": "4",
+                "label": "4",
+                "sub": "four"
+              },
+              {
+                "id": "5",
+                "label": "5",
+                "sub": "five"
+              },
+              {
+                "id": "6",
+                "label": "6",
+                "sub": "six"
+              },
+              {
+                "id": "8",
+                "label": "8",
+                "sub": "eight"
+              }
+            ]
+          },
+          {
+            "id": "oe-seq-10",
+            "kind": "seq",
+            "seq": [
+              10,
+              8,
+              null,
+              4
+            ],
+            "prompt": "",
+            "zh": "补齐数列：缺的是哪个数？",
+            "answer": "6",
+            "options": [
+              {
+                "id": "5",
+                "label": "5",
+                "sub": "five"
+              },
+              {
+                "id": "6",
+                "label": "6",
+                "sub": "six"
+              },
+              {
+                "id": "7",
+                "label": "7",
+                "sub": "seven"
+              },
+              {
+                "id": "9",
+                "label": "9",
+                "sub": "nine"
+              }
+            ]
+          },
+          {
+            "id": "oe-seq-11",
+            "kind": "seq",
+            "seq": [
+              2,
+              null,
+              6,
+              8
+            ],
+            "prompt": "",
+            "zh": "补齐数列：缺的是哪个数？",
+            "answer": "4",
+            "options": [
+              {
+                "id": "3",
+                "label": "3",
+                "sub": "three"
+              },
+              {
+                "id": "4",
+                "label": "4",
+                "sub": "four"
+              },
+              {
+                "id": "5",
+                "label": "5",
+                "sub": "five"
+              },
+              {
+                "id": "7",
+                "label": "7",
+                "sub": "seven"
+              }
+            ]
+          },
+          {
+            "id": "oe-seq-12",
+            "kind": "seq",
+            "seq": [
+              9,
+              null,
+              5,
+              3
+            ],
+            "prompt": "",
+            "zh": "补齐数列：缺的是哪个数？",
+            "answer": "7",
+            "options": [
+              {
+                "id": "6",
+                "label": "6",
+                "sub": "six"
+              },
+              {
+                "id": "7",
+                "label": "7",
+                "sub": "seven"
+              },
+              {
+                "id": "8",
+                "label": "8",
+                "sub": "eight"
+              },
+              {
+                "id": "4",
+                "label": "4",
+                "sub": "four"
+              }
+            ]
           }
         ]
       }
