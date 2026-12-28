@@ -52,10 +52,24 @@ const Map<String, String> recipeZoneLabels = {
   'bunder': '水中',
   'bplate': '铜片',
   'bnote': '实验记录',
+  // 分子运动台面（diffuse）
+  'dA': 'A 烧杯',
+  'dB': 'B 烧杯',
+  'dC': '大烧杯罩',
+  'dK': '对照杯',
+  'dN': '实验记录',
 };
 
 /// 台面画法：heat＝加热试管，change＝辨别变化，gas＝气体制取装置，co2＝二氧化碳制取，water＝电解水，burn＝燃烧条件。
-const Set<String> recipeBenchScenes = {'heat', 'change', 'gas', 'co2', 'water', 'burn'};
+const Set<String> recipeBenchScenes = {
+  'heat',
+  'change',
+  'gas',
+  'co2',
+  'water',
+  'burn',
+  'diffuse',
+};
 
 /// 一步里要完成的一次真操作：把「卡」放到台面的「位置」，成功后台面状态按 [effect] 更新。
 class RecipeOp {
@@ -218,7 +232,9 @@ List<RecipeDecoy> _parseDecoys(Object? raw, String sid, List<RecipeOp> ops) {
     if (n != null && (n is! String || n.isEmpty)) _bad('$sid 的 nudge 应为文字');
     final m = d['mishap'];
     if (m != null && (m is! String || m.isEmpty)) _bad('$sid 的 mishap 应为文字');
-    out.add(RecipeDecoy(label: label, nudge: n as String?, mishap: m as String?));
+    out.add(
+      RecipeDecoy(label: label, nudge: n as String?, mishap: m as String?),
+    );
   }
   return out;
 }
@@ -266,8 +282,12 @@ List<Recipe> parseRecipes(String json) {
     if (steps.any((x) => x.handsOn) && scene == null) {
       _bad('$id 有真操作步骤，需要 benchScene');
     }
-    final also = r['alsoLessons'] == null ? const <String>[] : _strs(r, 'alsoLessons', id);
-    if (also.any((a) => out.any((o) => o.lessonShortId == a || o.alsoLessons.contains(a)))) {
+    final also = r['alsoLessons'] == null
+        ? const <String>[]
+        : _strs(r, 'alsoLessons', id);
+    if (also.any(
+      (a) => out.any((o) => o.lessonShortId == a || o.alsoLessons.contains(a)),
+    )) {
       _bad('$id 的 alsoLessons 与别的配方重复');
     }
     out.add(
@@ -275,7 +295,9 @@ List<Recipe> parseRecipes(String json) {
         benchScene: scene as String?,
         benchInit: _strMap(r['benchInit'], id),
         lessonShortId: id,
-        alsoLessons: r['alsoLessons'] == null ? const [] : _strs(r, 'alsoLessons', id),
+        alsoLessons: r['alsoLessons'] == null
+            ? const []
+            : _strs(r, 'alsoLessons', id),
         title: _str(r, 'title', id),
         intro: _str(r, 'intro', id),
         steps: steps,
