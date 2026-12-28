@@ -103,10 +103,12 @@ List<ActivityQuestion> activityQuestionsFromJson(
       return i > 0 && i < s.length - 1;
     }
 
-    final seq = [
-      ...seqAll.where(inner).take(2),
-      ...seqAll.where((q) => !inner(q)).take(1),
-    ]..shuffle(rnd);
+    // 四个选项的最难：同奇偶的选项不止一个，不能只靠「单还是双」蒙对，至少两道。
+    bool four(ActivityQuestion q) => q.options.length >= 4;
+    final fourInner = seqAll.where((q) => inner(q) && four(q)).take(2).toList();
+    final rest = seqAll.where((q) => !fourInner.contains(q)).toList();
+    final seq = [...fourInner, ...rest.where((q) => !inner(q)).take(1)]
+      ..shuffle(rnd);
     final all = [...mixed, ...picks, ...seq];
     return count == null ? all : all.take(count).toList();
   }
