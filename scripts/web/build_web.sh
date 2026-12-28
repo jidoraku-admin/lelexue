@@ -78,5 +78,7 @@ done
   done
   echo "/* /index.html 200"
 } > "$OUT/_redirects"
+# Pages 默认给 js/字体 max-age=14400，换版后 4 小时内浏览器不问服务器；改为每次校验（ETag，未变化返回 304）。
+printf '/*\n  Cache-Control: public, max-age=0, must-revalidate\n' > "$OUT/_headers"
 
 echo "完成：$OUT"
