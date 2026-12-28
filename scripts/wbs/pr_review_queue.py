@@ -37,6 +37,29 @@ def subject_of(ref, keys_prefixes):
     return "shared"
 
 
+SUBJECT_APPS = ("english", "math", "chinese", "physics", "chemistry")
+
+
+def matches_prefix(ref, keys_prefixes):
+    return any(ref.startswith(pre) or ref.startswith("bot/%s-" % key) for key, pre in keys_prefixes)
+
+
+def subject_from_files(paths):
+    """分支名匹配不到科目时按改动路径判断（#1942 同款思路）：
+    全部文件都属于同一学科（apps/<学科>/、该科 WBS、docs/product|data/<学科>…）才归该科，其余（跨科、改 shared 等）归共通。"""
+    owners = set()
+    for f in paths:
+        owner = "shared"
+        for k in SUBJECT_APPS:
+            if (f.startswith("apps/%s/" % k) or f == "docs/planning/wbs-%s.md" % k
+                    or f.startswith("docs/product/%s" % k) or f.startswith("docs/data/%s-" % k)
+                    or f.startswith("docs/data/media/%s-" % k)):
+                owner = k
+                break
+        owners.add(owner)
+    return owners.pop() if len(owners) == 1 else "shared"
+
+
 def has_verdict(texts, sha):
     short = sha[:7]
     # 「待 CI」的结论是因为检查没跑完而没给出实质结论，不算已审
@@ -71,6 +94,13 @@ def build_queue(key="all"):
             continue
         n, sha, ref = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
         subj = subject_of(ref, kp)
+        if subj == "shared" and not matches_prefix(ref, kp):
+            try:  # claude/、plan/ 等分支：按改动路径归科（云端线程只能推 claude/ 分支）
+                files = [f["filename"] for f in gh_list("repos/%s/pulls/%d/files?per_page=100" % (REPO, n))]
+                if files:
+                    subj = subject_from_files(files)
+            except Exception:
+                pass
         if key != "all" and subj != key:
             continue
         texts = [c.get("body") or "" for c in gh_list("repos/%s/issues/%d/comments?per_page=100" % (REPO, n))]
