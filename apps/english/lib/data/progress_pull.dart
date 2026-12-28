@@ -35,6 +35,7 @@ const List<String> _orBoolKeys = [
 /// 令牌只经 [sessionToken] 读取，不保存、不记录。
 ProgressPullClient createProgressPullClient({
   String? Function()? sessionToken,
+  Future<String?> Function(String? failed)? renewToken,
   String baseUrl = dataPlatformBaseUrlFromEnv,
   http.Client? client,
 }) {
@@ -43,6 +44,7 @@ ProgressPullClient createProgressPullClient({
     subject: SubjectCode.english,
     baseUrl: parseDataPlatformBaseUrl(baseUrl),
     tokenOf: sessionToken ?? () => null,
+    renewToken: renewToken,
     httpGet: (uri, headers) async {
       final res = await c
           .get(uri, headers: headers)

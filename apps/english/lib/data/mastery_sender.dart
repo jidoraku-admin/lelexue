@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../domain/http_analytics_transport.dart';
+import 'renew_retry.dart';
 import 'mastery_publisher.dart';
 
 /// 掌握事件上传路径（服务端接口约定待共通对话确认，同 #3035；未配置地址时不发请求）。
@@ -14,6 +15,7 @@ MasteryPublisherSender? createMasterySender({
   String baseUrl = dataPlatformBaseUrlFromEnv,
   http.Client? client,
   String? Function()? sessionToken,
+  RenewToken? renewToken,
 }) {
   final u = parseDataPlatformBaseUrl(baseUrl);
   if (u == null) return null;
@@ -23,16 +25,14 @@ MasteryPublisherSender? createMasterySender({
     // 契约 9.1：无令牌不发请求（抛错，队列保留待重试）。
     final token = sessionToken?.call();
     if (token == null || token.isEmpty) throw StateError('no session token');
-    final res = await c
-        .post(
-          Uri.parse('$base$masteryEventsPath'),
-          headers: {
-            'content-type': 'application/json',
-            'Authorization': 'Bearer $token',
-          },
-          body: jsonEncode(payload),
-        )
-        .timeout(const Duration(seconds: 10));
+    // 401 后换令牌重发一次（EN-T-714）；仍 401 抛错，队列保留待重试。
+    final res = await postWithRenew(
+      client: c,
+      uri: Uri.parse('$base$masteryEventsPath'),
+      token: token,
+      body: jsonEncode(payload),
+      renewToken: renewToken,
+    );
     if (res.statusCode < 200 || res.statusCode >= 300) {
       throw StateError('mastery publish failed ${res.statusCode}');
     }

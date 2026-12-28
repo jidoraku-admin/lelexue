@@ -697,10 +697,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
   };
 
   /// 完成一步：按课的步骤写 `lesson<N>.<step>`；单元阅读（[lesson] 为空）写原步骤名。
-  void _complete(int unit, String step, {int? lesson}) {
+  void _complete(int unit, String step, {int? lesson, List<String>? kps}) {
     final key = lesson == null ? step : lessonStepKey(lesson, step);
     final steps = _done[unit] ??= {};
     if (!steps.add(key)) return;
+    if (kps != null) _grantFirstStar(kps);
     _progressRepo?.completeStep(unit, key);
     widget.progressSync?.sync(unit, steps);
     if (!mounted) return;
@@ -725,6 +726,23 @@ class _ChineseEntryState extends State<ChineseEntry> {
         ),
       );
     }
+  }
+
+  /// CH-205（总监决定）：本课某练习步骤首次做完，该步骤知识点各得 1★、记经验并上报掌握事件。
+  /// 只在「做完」时调用；同课同步骤只触发一次（[_complete] 以进度键去重）。
+  void _grantFirstStar(Iterable<String> kps) {
+    final m = _m;
+    if (m == null) return;
+    var any = false;
+    for (final kp in kps.toSet()) {
+      final u = _growth.grantFirstStar(m, kp);
+      if (u.newStars.isEmpty) continue;
+      any = true;
+      _publisher.enqueueUpdate(kp, u);
+    }
+    if (!any) return;
+    _growthRepo?.save(_growth);
+    if (widget.masterySender != null) _publisher.flush();
   }
 
   void _push(Widget page) =>
@@ -1521,6 +1539,14 @@ class _ChineseEntryState extends State<ChineseEntry> {
                           _unit,
                           chineseAfterClassStep,
                           lesson: l.lesson,
+                          kps: [
+                            for (final i in l.group.items)
+                              _kp.kpFor(
+                                _unit,
+                                chineseAfterClassStep,
+                                '${l.group.id}-${i.id}',
+                              ),
+                          ],
                         ),
                         onExit: () => Navigator.of(context).maybePop(),
                       ),
@@ -1613,7 +1639,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
       for (final r in _rounds)
         if (r.lesson == lesson) r,
     ];
-    void done(String step) => _complete(unit, step, lesson: lesson);
+    void done(String step) => _complete(
+      unit,
+      step,
+      lesson: lesson,
+      kps: [
+        for (final id in _stepItemIds(data, lesson, step))
+          _kp.kpFor(unit, step, id),
+      ],
+    );
     int stars(String step) => _lessonStepStars(data, lesson, step);
     final games = _gameEntries(data, d, lesson, lessonRounds);
     return [
