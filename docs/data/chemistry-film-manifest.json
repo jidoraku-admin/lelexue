@@ -216,9 +216,9 @@
    "explainFilm": {
     "status": "已定稿",
     "workId": "chemistry.rj.g9a.u03.clip02",
-    "version": 2,
-    "fileName": "cd/cd-u3-clip-02-1fe8e097-v2.mp4",
-    "subtitleFile": "cd/cd-u3-clip-02-1fe8e097-v2.vtt",
+    "version": 3,
+    "fileName": "cd/cd-u3-clip-02-a8bd85c8-v3.mp4",
+    "subtitleFile": "cd/cd-u3-clip-02-a8bd85c8-v3.vtt",
     "placeholderFileName": "chemistry_u03_x2_explain.mp4",
     "placeholderSubtitleFile": "chemistry_u03_x2_explain.srt"
    }
@@ -229,9 +229,9 @@
    "explainFilm": {
     "status": "已定稿",
     "workId": "chemistry.rj.g9a.u04.clip01",
-    "version": 2,
-    "fileName": "cd/cd-u4-clip-01-29af0fb8-v2.mp4",
-    "subtitleFile": "cd/cd-u4-clip-01-29af0fb8-v2.vtt",
+    "version": 3,
+    "fileName": "cd/cd-u4-clip-01-e90c7eb9-v3.mp4",
+    "subtitleFile": "cd/cd-u4-clip-01-e90c7eb9-v3.vtt",
     "startSec": 0,
     "endSec": 199.77
    }
@@ -242,9 +242,9 @@
    "explainFilm": {
     "status": "已定稿",
     "workId": "chemistry.rj.g9a.u04.clip01",
-    "version": 2,
-    "fileName": "cd/cd-u4-clip-01-29af0fb8-v2.mp4",
-    "subtitleFile": "cd/cd-u4-clip-01-29af0fb8-v2.vtt",
+    "version": 3,
+    "fileName": "cd/cd-u4-clip-01-e90c7eb9-v3.mp4",
+    "subtitleFile": "cd/cd-u4-clip-01-e90c7eb9-v3.vtt",
     "startSec": 199.77,
     "endSec": 322.97
    }
@@ -255,9 +255,9 @@
    "explainFilm": {
     "status": "已定稿",
     "workId": "chemistry.rj.g9a.u04.clip01",
-    "version": 2,
-    "fileName": "cd/cd-u4-clip-01-29af0fb8-v2.mp4",
-    "subtitleFile": "cd/cd-u4-clip-01-29af0fb8-v2.vtt",
+    "version": 3,
+    "fileName": "cd/cd-u4-clip-01-e90c7eb9-v3.mp4",
+    "subtitleFile": "cd/cd-u4-clip-01-e90c7eb9-v3.vtt",
     "startSec": 322.97,
     "endSec": 486.8
    }
@@ -268,9 +268,9 @@
    "explainFilm": {
     "status": "已定稿",
     "workId": "chemistry.rj.g9a.u04.clip01",
-    "version": 2,
-    "fileName": "cd/cd-u4-clip-01-29af0fb8-v2.mp4",
-    "subtitleFile": "cd/cd-u4-clip-01-29af0fb8-v2.vtt",
+    "version": 3,
+    "fileName": "cd/cd-u4-clip-01-e90c7eb9-v3.mp4",
+    "subtitleFile": "cd/cd-u4-clip-01-e90c7eb9-v3.vtt",
     "startSec": 204.75,
     "endSec": 279.27
    }
@@ -281,9 +281,9 @@
    "explainFilm": {
     "status": "已定稿",
     "workId": "chemistry.rj.g9a.u04.clip02",
-    "version": 2,
-    "fileName": "cd/cd-u4-clip-02-6e87d891-v2.mp4",
-    "subtitleFile": "cd/cd-u4-clip-02-6e87d891-v2.vtt"
+    "version": 3,
+    "fileName": "cd/cd-u4-clip-02-81d8c81e-v3.mp4",
+    "subtitleFile": "cd/cd-u4-clip-02-81d8c81e-v3.vtt"
    }
   },
   {
@@ -292,9 +292,9 @@
    "explainFilm": {
     "status": "已定稿",
     "workId": "chemistry.rj.g9a.u05.clip01",
-    "version": 5,
-    "fileName": "cd/cd-u5-clip-01-211598ec-v5.mp4",
-    "subtitleFile": "cd/cd-u5-clip-01-211598ec-v5.vtt",
+    "version": 6,
+    "fileName": "cd/cd-u5-clip-01-99e88ac9-v6.mp4",
+    "subtitleFile": "cd/cd-u5-clip-01-99e88ac9-v6.vtt",
     "startSec": 0,
     "endSec": 174.69
    }
@@ -305,9 +305,9 @@
    "explainFilm": {
     "status": "已定稿",
     "workId": "chemistry.rj.g9a.u05.clip01",
-    "version": 5,
-    "fileName": "cd/cd-u5-clip-01-211598ec-v5.mp4",
-    "subtitleFile": "cd/cd-u5-clip-01-211598ec-v5.vtt",
+    "version": 6,
+    "fileName": "cd/cd-u5-clip-01-99e88ac9-v6.mp4",
+    "subtitleFile": "cd/cd-u5-clip-01-99e88ac9-v6.vtt",
     "startSec": 174.69,
     "endSec": 389.6
    }
@@ -396,9 +396,9 @@
    "explainFilm": {
     "status": "已定稿",
     "workId": "chemistry.rj.g9a.u07.clip01",
-    "version": 5,
-    "fileName": "cd/cd-u7-clip-01-8a3df8fe-v5.mp4",
-    "subtitleFile": "cd/cd-u7-clip-01-8a3df8fe-v5.vtt",
+    "version": 6,
+    "fileName": "cd/cd-u7-clip-01-0062c7ea-v6.mp4",
+    "subtitleFile": "cd/cd-u7-clip-01-0062c7ea-v6.vtt",
     "startSec": 0,
     "endSec": 286.1
    }
@@ -409,9 +409,9 @@
    "explainFilm": {
     "status": "已定稿",
     "workId": "chemistry.rj.g9a.u07.clip01",
-    "version": 5,
-    "fileName": "cd/cd-u7-clip-01-8a3df8fe-v5.mp4",
-    "subtitleFile": "cd/cd-u7-clip-01-8a3df8fe-v5.vtt",
+    "version": 6,
+    "fileName": "cd/cd-u7-clip-01-0062c7ea-v6.mp4",
+    "subtitleFile": "cd/cd-u7-clip-01-0062c7ea-v6.vtt",
     "placeholderFileName": "chemistry_u07_l2_explain.mp4",
     "placeholderSubtitleFile": "chemistry_u07_l2_explain.srt",
     "startSec": 286.1,
@@ -424,9 +424,9 @@
    "explainFilm": {
     "status": "已定稿",
     "workId": "chemistry.rj.g9a.u07.clip01",
-    "version": 5,
-    "fileName": "cd/cd-u7-clip-01-8a3df8fe-v5.mp4",
-    "subtitleFile": "cd/cd-u7-clip-01-8a3df8fe-v5.vtt",
+    "version": 6,
+    "fileName": "cd/cd-u7-clip-01-0062c7ea-v6.mp4",
+    "subtitleFile": "cd/cd-u7-clip-01-0062c7ea-v6.vtt",
     "startSec": 424.74,
     "endSec": 449.36
    }
