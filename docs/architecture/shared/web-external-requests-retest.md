@@ -40,3 +40,10 @@ hub、english、math、chinese、physics、chemistry 六个产物扫描结果一
 - 实测：main a2982b08a，化学入口构建同上。语义树可开启，首屏按钮读出「E1 氧气的收集」「E3 氧气的检验」；外部请求 0，本机请求失败 0。
 - 仍未通过：点击 E1/E3 后页面不跳转，浏览器控制台报 `Null check operator used on a null value`（release 压缩栈，位置不明）。化学 `lib/main.dart` 是开发用单入口（userId 写死 local-dev），可能不是学生真实路径，也可能是无头 Chromium + swiftshader 的限制。下一步：用 `HUB_DEV_USER_ID` 的 profile 构建（`build_web.sh`）从 hub 进入各科，看能否稳定进课页；若 profile 构建里可复现，向化学对话提问题。
 - 因此化学课题页与其余四科页面的无外链、无方框实测仍未完成，S-56-c 保持「进行中」。
+
+### 12-28 再补：从 hub 进入五科课页（S-56-c，仍为部分）
+化学单入口的 Null check 在 hub 路径下不复现。脚本新增 `deep` 参数：`python3 scripts/web/browser_block_external_fonts.py apps/hub/build/web / <截图目录> "" walk deep`，进入学科后再按「继续学习 / 第 1 节 / 学」优先级点两层进课页。
+
+- 构建：`cd apps/hub && flutter build web --profile --no-web-resources-cdn --base-href / --dart-define=HUB_DEV_USER_ID=dev-user-1`（Flutter 3.50.4，Chromium 161，拦截 gstatic.com、googleapis.com 及一切非本机域名）。
+- 结果：hub 首屏、我的成长、登录、我、五科入口全部走过；数学进到「第 1 课 观察简单的立体图形」学页，物理进到第一章学页，化学进到课题 1 学页（截图汉字、数字、按钮无方框）。**外部请求 0，本机请求失败 0。**
+- 未完成：语文深入两层仍停在单元页（点击后按钮不变，未查因）；英语停在开场动画「跳过」；含上下标、箭头的化学式页（如课题 2 学页）与各科练、闯页未逐屏走到。S-56-c 仍为「进行中」。
