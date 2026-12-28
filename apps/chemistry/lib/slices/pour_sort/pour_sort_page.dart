@@ -227,7 +227,7 @@ class _PourSortPageState extends State<PourSortPage>
                   height: 28,
                   child: _selected == null && _in.isEmpty && _scored.isEmpty
                       ? const Text(
-                          '👆 先点一个物品试试',
+                          '先点一个物品试试',
                           key: Key('ps-finger'),
                           style: TextStyle(color: LxColors.brandAccent),
                         )
@@ -495,7 +495,7 @@ class _PourSortPageState extends State<PourSortPage>
                         child: Column(
                           children: [
                             Text(
-                              full ? '🌸 ${b.name}' : b.name,
+                              full ? '✓ ${b.name}' : b.name,
                               style: const TextStyle(
                                 color: LxColors.text,
                                 fontWeight: FontWeight.bold,

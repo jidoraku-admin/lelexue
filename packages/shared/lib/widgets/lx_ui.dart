@@ -170,7 +170,11 @@ class LxTheme {
           disabledBackgroundColor: const Color(0xFFD9DCE5),
           disabledForegroundColor: LxColors.text,
           minimumSize: const Size(48, buttonHeight),
-          textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+          textStyle: const TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+          ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(buttonRadius),
           ),
@@ -181,11 +185,18 @@ class LxTheme {
           minimumSize: const Size(48, 48),
           foregroundColor: LxColors.text,
           side: const BorderSide(color: LxColors.outline, width: 2),
-          textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+          textStyle: const TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 18,
+            fontWeight: FontWeight.w800,
+          ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(buttonRadius),
           ),
         ),
+      ),
+      chipTheme: const ChipThemeData(
+        labelStyle: TextStyle(fontFamily: fontFamily, fontSize: 14, color: LxColors.text),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
