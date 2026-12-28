@@ -2,6 +2,8 @@ import 'content/chemistry_assets.dart';
 import 'content/fragment_words_model.dart';
 import 'content/pour_sort_model.dart';
 import 'content/valence_build_model.dart';
+import 'content/oxygen_maker_model.dart';
+import 'content/water_filter_model.dart';
 import 'content/triple_match_model.dart';
 
 import 'package:http/http.dart' as http;
@@ -15,6 +17,8 @@ import 'config.dart';
 import 'slices/fragment_words/fragment_words_page.dart';
 import 'slices/pour_sort/balance_level_page.dart';
 import 'slices/valence/valence_build_page.dart';
+import 'slices/gas_trial/oxygen_maker_page.dart';
+import 'slices/water_filter/water_filter_page.dart';
 import 'slices/pour_sort/collect_level_page.dart';
 import 'slices/pour_sort/invariant_level_page.dart';
 import 'slices/pour_sort/pour_sort_page.dart';
@@ -499,6 +503,32 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 return;
               }
               await _open(() => BasketPage(scoring: _scoring, question: q));
+            },
+          ),
+        );
+      case 'waterfilter':
+        // 实践活动3 自制净水器试验：自由选层、排顺序、倒浑水看结果，数据在 chemistry_water_filter.json。
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: experimentLabel(def.label),
+            onTap: () async {
+              final spec = await loadWaterFilter(chemistryBundle);
+              if (!mounted) return;
+              await _open(() => WaterFilterPage(scoring: _scoring, spec: spec));
+            },
+          ),
+        );
+      case 'oxygenmaker':
+        // 实践活动4 简易供氧器试验：自选做法、试运行看气泡和漏气，数据在 chemistry_oxygen_maker.json。
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: experimentLabel(def.label),
+            onTap: () async {
+              final spec = await loadOxygenMaker(chemistryBundle);
+              if (!mounted) return;
+              await _open(() => OxygenMakerPage(scoring: _scoring, spec: spec));
             },
           ),
         );
