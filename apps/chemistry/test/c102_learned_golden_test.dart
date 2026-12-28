@@ -47,18 +47,18 @@ void main() {
   }
 
   SubjectLearned build(ChemistryScoring s) => buildChemistryLearned(
-        scoring: s,
-        names: chemistryKnowledgePointNames(catalog: catalog),
-        now: later,
-        interval: _interval,
-      );
+    scoring: s,
+    names: chemistryKnowledgePointNames(catalog: catalog),
+    now: later,
+    interval: _interval,
+  );
 
   final cases = <String, SubjectLearned>{
     'empty': build(scoring({})),
     'partial': build(scoring({'u01.k001': 2, 'u01.k002': 1})),
-    'all': build(scoring(
-        {'u01.k001': 2, 'u01.k002': 2, 'u01.k003': 2},
-        reviewed: true)),
+    'all': build(
+      scoring({'u01.k001': 2, 'u01.k002': 2, 'u01.k003': 2}, reviewed: true),
+    ),
   };
   const sizes = <String, Size>{
     '390x844': Size(390, 844),

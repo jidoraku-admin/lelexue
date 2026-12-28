@@ -12,6 +12,7 @@ OxygenSpec _spec() => parseOxygenMaker(
 );
 
 void main() {
+  trialTests();
   test('加湿仓有无两种做法都能过；药品不对、漏气、堵住都过不了', () {
     final s = _spec();
     expect(
@@ -54,6 +55,19 @@ void main() {
     );
   });
 
+  test('需要加热的药品在简易供氧器里不适用', () {
+    final s = _spec();
+    for (final id in ['kmno4', 'kclo3']) {
+      final r = runOxygenMaker(s, {
+        'react': id,
+        'humid': 'yes',
+        'pipe': 'tight',
+      });
+      expect(r.passed, isFalse);
+      expect(r.lines.first.$2.note, contains('加热'));
+    }
+  });
+
   testWidgets('页面：选齐才能试运行，漏气给原因，改好后走到结算', (tester) async {
     tester.view.physicalSize = const Size(600, 1600);
     tester.view.devicePixelRatio = 1;
@@ -85,4 +99,29 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
   });
+}
+
+void trialTests() {
+  for (final name in ['lowcarbon', 'fuel']) {
+    test('实践活动试验 $name：数据可解析，全选合理做法通过，选错一处不通过', () {
+      final s = parseOxygenMaker(
+        File('assets/rj/g9a/data/chemistry_trial_$name.json')
+            .readAsStringSync(),
+      );
+      Map<String, String> pick(String? wrongSlot) => {
+        for (final slot in s.slots)
+          slot.id:
+              (slot.id == wrongSlot
+                      ? slot.options.firstWhere((o) => !o.ok)
+                      : slot.options.firstWhere((o) => o.ok))
+                  .id,
+      };
+      expect(runOxygenMaker(s, pick(null)).passed, isTrue);
+      expect(runOxygenMaker(s, pick(null)).bubbles, greaterThan(1));
+      for (final slot in s.slots) {
+        final r = runOxygenMaker(s, pick(slot.id));
+        expect(r.passed, isFalse, reason: '${slot.id} 选错应不通过');
+      }
+    });
+  }
 }

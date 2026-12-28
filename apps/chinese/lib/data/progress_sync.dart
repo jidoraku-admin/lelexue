@@ -43,6 +43,7 @@ class ChineseProgressSync {
     http.Client? client,
     this.edition = defaultChineseEdition,
     this.volume = defaultChineseVolume,
+    this.renewToken,
   }) : _base = parseDataPlatformBaseUrl(baseUrl)
            ?.toString()
            .replaceAll(RegExp(r'/+$'), ''),
@@ -52,6 +53,9 @@ class ChineseProgressSync {
   final String edition;
   final String volume;
   final String? Function()? sessionToken;
+
+  /// 401 后取别的标签页换发的新令牌（S-81-k，CH-208）；每次请求最多重发一次。
+  final Future<String?> Function(String? failed)? renewToken;
   final String? _base;
   final http.Client _client;
 
@@ -83,6 +87,7 @@ class ChineseProgressSync {
       subject: SubjectCode.chinese,
       baseUrl: Uri.parse(base),
       tokenOf: sessionToken!,
+      renewToken: renewToken,
       httpGet: (uri, headers) async {
         final r = await _client
             .get(uri, headers: headers)
@@ -136,16 +141,23 @@ class ChineseProgressSync {
           'progress': {'version': 1, 'completedSteps': steps.toList()..sort()},
         });
         try {
-          final res = await _client
+          Future<http.Response> send(String t) => _client
               .post(
                 Uri.parse('$_base$progressSyncPath'),
                 headers: {
                   'content-type': 'application/json',
-                  'Authorization': 'Bearer $token',
+                  'Authorization': 'Bearer $t',
                 },
                 body: body,
               )
               .timeout(const Duration(seconds: 10));
+          var res = await send(token);
+          if (res.statusCode == 401 && renewToken != null) {
+            final fresh = await renewToken!(token);
+            if (fresh != null && fresh.isNotEmpty && fresh != token) {
+              res = await send(fresh);
+            }
+          }
           if (res.statusCode >= 200 && res.statusCode < 300) {
             if (identical(_pending[unit], steps)) _pending.remove(unit);
           } else if (res.statusCode == 401) {

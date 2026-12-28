@@ -20,6 +20,7 @@ import '../domain/match_session.dart';
 import 'match_page.dart' show fillWordBlank;
 import '../domain/streak.dart';
 import '../feedback_entry.dart';
+import 'learn_page.dart' show BackToLearnButton;
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
@@ -363,6 +364,60 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
     );
   }
 
+  final ScrollController _boardScroll = ScrollController();
+  bool _moreBelow = false;
+
+  void _syncMore(ScrollMetrics m) {
+    final more = m.extentAfter > 1;
+    if (more != _moreBelow) setState(() => _moreBelow = more);
+  }
+
+  @override
+  void dispose() {
+    _boardScroll.dispose();
+    super.dispose();
+  }
+
+  /// 棋盘可滚动：滚动条常显，且还没到底时在底部显示「往下滑，还有」提示。
+  Widget _scrollBoard() {
+    return Column(
+      children: [
+        Expanded(
+          child: NotificationListener<Notification>(
+            onNotification: (n) {
+              if (n is ScrollMetricsNotification) {
+                final m = n.metrics;
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) _syncMore(m);
+                });
+              } else if (n is ScrollNotification) {
+                _syncMore(n.metrics);
+              }
+              return false;
+            },
+            child: Scrollbar(
+              controller: _boardScroll,
+              thumbVisibility: true,
+              child: SingleChildScrollView(
+                controller: _boardScroll,
+                child: _isPinyin ? _pinyinBoard() : _radicalBoard(),
+              ),
+            ),
+          ),
+        ),
+        if (_moreBelow)
+          const Padding(
+            key: ValueKey('pair-scroll-hint'),
+            padding: EdgeInsets.only(top: 4),
+            child: Text(
+              '↓ 往下滑，还有',
+              style: TextStyle(color: LxColors.textSecondary),
+            ),
+          ),
+      ],
+    );
+  }
+
   Widget _radicalBoard() {
     final hint = _hintId;
     return Wrap(
@@ -458,6 +513,9 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
             ),
           ),
           if (_bounce) const SizedBox(key: ValueKey('pair-bounce'), height: 4),
+          // CH-211：字音连线并入配对消除后，答错仍可「回到学习」看对应的字卡（有学习数据时才显示）。
+          if (_bounce && _isPinyin)
+            BackToLearnButton(kind: widget.wordLink ? 'word' : 'char'),
           const SizedBox(height: 12),
           Expanded(
             child: _done
@@ -509,9 +567,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
                       ),
                     ),
                   )
-                : SingleChildScrollView(
-                    child: _isPinyin ? _pinyinBoard() : _radicalBoard(),
-                  ),
+                : _scrollBoard(),
           ),
         ],
       ),

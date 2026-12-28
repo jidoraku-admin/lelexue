@@ -19,7 +19,9 @@ LessonDoneFlags _lesson({
 Future<void> _show(WidgetTester tester, int done, int total) =>
     tester.pumpWidget(
       MaterialApp(
-        home: Scaffold(body: UnitLessonsDone(done: done, total: total)),
+        home: Scaffold(
+          body: UnitLessonsDone(done: done, total: total),
+        ),
       ),
     );
 

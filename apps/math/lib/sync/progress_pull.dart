@@ -18,6 +18,7 @@ const Map<String, MergeKind> mathMergeRules = {
 ProgressPullClient buildMathPullClient({
   required String baseUrl,
   required String? Function() sessionToken,
+  Future<String?> Function(String? failed)? renewToken,
   http.Client? client,
 }) {
   final c = client ?? http.Client();
@@ -25,6 +26,7 @@ ProgressPullClient buildMathPullClient({
     subject: SubjectCode.math,
     baseUrl: parseDataPlatformBaseUrl(baseUrl),
     tokenOf: sessionToken,
+    renewToken: renewToken,
     httpGet: (uri, headers) async {
       final r = await c
           .get(uri, headers: headers)

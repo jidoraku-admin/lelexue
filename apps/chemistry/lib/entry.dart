@@ -3,6 +3,7 @@ import 'content/fragment_words_model.dart';
 import 'content/pour_sort_model.dart';
 import 'content/valence_build_model.dart';
 import 'content/oxygen_maker_model.dart';
+import 'content/practice_lab_model.dart';
 import 'content/water_filter_model.dart';
 import 'content/triple_match_model.dart';
 
@@ -18,6 +19,8 @@ import 'slices/fragment_words/fragment_words_page.dart';
 import 'slices/pour_sort/balance_level_page.dart';
 import 'slices/valence/valence_build_page.dart';
 import 'slices/gas_trial/oxygen_maker_page.dart';
+import 'slices/practice_lab/air_station_page.dart';
+import 'slices/practice_lab/atom_model_page.dart';
 import 'slices/water_filter/water_filter_page.dart';
 import 'slices/pour_sort/collect_level_page.dart';
 import 'slices/pour_sort/invariant_level_page.dart';
@@ -115,6 +118,8 @@ Widget buildSubjectEntry({
   MasteryEventSource? masteryEvents,
   // 会话令牌（hub-contract.md §9，S-49-a）：每次发请求时调用取当前值；null 或函数返回 null 时不发服务端请求，只存本地。
   String? Function()? sessionToken,
+  // 401 后取新令牌重发一次（S-81-k、C-IN-262）；hub 注入 AuthController.renewToken，未传入则不重发。
+  Future<String?> Function(String? failed)? renewToken,
   // 数据平台地址与 HTTP 客户端：默认取 LELEXUE_DATA_PLATFORM_BASE_URL；仅测试注入。
   String? dataPlatformBaseUrl,
   http.Client? httpClient,
@@ -127,6 +132,7 @@ Widget buildSubjectEntry({
     storage: storage,
     masteryEvents: masteryEvents,
     sessionToken: sessionToken,
+    renewToken: renewToken,
     dataPlatformBaseUrl: dataPlatformBaseUrl,
     httpClient: httpClient,
     learnBundle: learnBundle,
@@ -196,6 +202,7 @@ class _ChemistryEntry extends StatefulWidget {
     this.storage,
     this.masteryEvents,
     this.sessionToken,
+    this.renewToken,
     this.dataPlatformBaseUrl,
     this.httpClient,
     this.learnBundle,
@@ -204,6 +211,7 @@ class _ChemistryEntry extends StatefulWidget {
   final AssetBundle? learnBundle;
   final MasteryEventSource? masteryEvents;
   final String? Function()? sessionToken;
+  final Future<String?> Function(String? failed)? renewToken;
   final String? dataPlatformBaseUrl;
   final http.Client? httpClient;
 
@@ -236,6 +244,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       userId: widget.userId,
       baseUrl: base,
       sessionToken: token,
+      renewToken: widget.renewToken,
       client: widget.httpClient,
     );
   }
@@ -252,6 +261,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     if (base == null) return null;
     return ChemistryProgressPull(
       sessionToken: token,
+      renewToken: widget.renewToken,
       baseUrl: base,
       client: widget.httpClient,
     );
@@ -516,6 +526,48 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               final spec = await loadWaterFilter(chemistryBundle);
               if (!mounted) return;
               await _open(() => WaterFilterPage(scoring: _scoring, spec: spec));
+            },
+          ),
+        );
+      case 'airstation':
+        // 第二单元实践活动1 微型空气质量检测站：选传感器、接线、换地点试测，数据在 chemistry_air_station.json。
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: experimentLabel(def.label),
+            onTap: () async {
+              final spec = await loadAirStation(chemistryBundle);
+              if (!mounted) return;
+              await _open(() => AirStationPage(scoring: _scoring, spec: spec));
+            },
+          ),
+        );
+      case 'atommodel':
+        // 第三单元实践活动2 原子模型：选模型、用实验现象检验，数据在 chemistry_atom_model.json。
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: experimentLabel(def.label),
+            onTap: () async {
+              final spec = await loadAtomModel(chemistryBundle);
+              if (!mounted) return;
+              await _open(() => AtomModelPage(scoring: _scoring, spec: spec));
+            },
+          ),
+        );
+      case 'trial':
+        // 实践活动 5、6 试验：自选做法、试运行看结果再改；def.page 为 trial-<名字>，数据在 chemistry_trial_<名字>.json。
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: experimentLabel(def.label),
+            onTap: () async {
+              final spec = await loadTrial(
+                chemistryBundle,
+                def.page.replaceFirst('trial-', ''),
+              );
+              if (!mounted) return;
+              await _open(() => OxygenMakerPage(scoring: _scoring, spec: spec));
             },
           ),
         );
@@ -1067,6 +1119,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       if (def.kind == 'basket2') continue; // 2★ 入口在题组循环里按星级插入
       final w = _entryButton(def);
       if (w == null) continue;
+      // 只考记忆的入口（分类篮、现象播放、安全讲解等）按 page（无 page 用 label）列入 practiceIds，归练一练。
+      if (lesson.practiceIds.contains(
+        def.page.isEmpty ? def.label : def.page,
+      )) {
+        practiceButtons.add(w);
+        continue;
+      }
       (def.kind == 'experiment' ? quizTail : buttons).add(w);
     }
 
@@ -1520,7 +1579,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               style: const TextStyle(color: LxColors.text),
             ),
           ),
-        ..._foldEntries(lesson.id, _dedupeEntries(buttons)),
+        ..._foldEntries(
+          lesson.id,
+          _dedupeEntries(_withoutPractice(buttons, practiceButtons)),
+        ),
         if (practiceButtons.isNotEmpty) ...[
           Padding(
             padding: const EdgeInsets.only(top: 4, bottom: 8),
@@ -1556,6 +1618,18 @@ VoidCallback? _firstEntryTap(List<Widget> items) {
 }
 
 /// C-IN-120 ③：同一课里标题相同的入口只留第一个。
+/// 已归入练一练的入口，同名的三选一不再在游戏区重复出现。
+List<Widget> _withoutPractice(List<Widget> items, List<Widget> practice) {
+  final names = {
+    for (final w in practice)
+      if (_entryLabel(w) != null) _entryLabel(w)!,
+  };
+  return [
+    for (final w in items)
+      if (_entryLabel(w) == null || !names.contains(_entryLabel(w))) w,
+  ];
+}
+
 List<Widget> _dedupeEntries(List<Widget> items) {
   final seen = <String>{};
   return [

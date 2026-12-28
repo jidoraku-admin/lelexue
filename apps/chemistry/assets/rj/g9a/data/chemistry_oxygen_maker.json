@@ -7,6 +7,8 @@
     {"id": "react", "title": "反应仓里放什么", "options": [
       {"id": "h2o2mno2", "label": "过氧化氢溶液 + 二氧化锰", "ok": true, "bubbles": 3, "note": "二氧化锰催化过氧化氢分解，持续冒出氧气气泡。"},
       {"id": "h2o2", "label": "只有过氧化氢溶液", "ok": false, "bubbles": 1, "note": "没有催化剂，分解很慢，几乎看不到气泡，供氧不够。"},
+      {"id": "kmno4", "label": "高锰酸钾（固体）", "ok": false, "bubbles": 0, "note": "高锰酸钾要加热才放出氧气，简易供氧器没有加热装置，不适用。"},
+      {"id": "kclo3", "label": "氯酸钾 + 二氧化锰", "ok": false, "bubbles": 0, "note": "氯酸钾也要加热才放出氧气，简易供氧器没有加热装置，不适用。"},
       {"id": "water", "label": "水 + 二氧化锰", "ok": false, "bubbles": 0, "note": "水不能分解产生氧气，没有气泡。"}
     ]},
     {"id": "humid", "title": "要不要加湿仓", "options": [

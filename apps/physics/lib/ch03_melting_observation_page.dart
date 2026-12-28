@@ -41,6 +41,9 @@ class _Ch03MeltingObservationPageState
   int _minute = 0;
   bool _compared = false;
 
+  /// 学生已经读数并描点的分钟；描过点才能继续加热、才能对照。
+  final Set<int> _recorded = {};
+
   String _t(String key) => widget.ui[key] as String;
 
   bool get _seenAll => _minute >= widget.curve.points.last[0];
@@ -73,19 +76,21 @@ class _Ch03MeltingObservationPageState
         padding: const EdgeInsets.all(16),
         children: [
           Text(_t('promptTemplate').replaceAll('{substance}', c.substance)),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final t in MeltTrend.values)
-                LxButton.secondary(
-                  key: Key('melt-predict-${t.name}'),
-                  onPressed: _prediction != null
-                      ? null
-                      : () => setState(() => _prediction = t),
-                  label: _t(t.textKey),
-                ),
-            ],
-          ),
+          for (final t in MeltTrend.values)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: ChoiceTile(
+                key: Key('melt-predict-${t.name}'),
+                subject: 'physics',
+                label: _t(t.textKey),
+                state: _prediction == t
+                    ? ChoiceState.selected
+                    : ChoiceState.normal,
+                onTap: _prediction != null
+                    ? null
+                    : () => setState(() => _prediction = t),
+              ),
+            ),
           if (_prediction != null) ...[
             const SizedBox(height: 12),
             Text(
@@ -98,7 +103,7 @@ class _Ch03MeltingObservationPageState
                 LxButton.primary(
                   key: const Key('melt-step'),
                   expand: false,
-                  onPressed: _seenAll || _compared
+                  onPressed: _seenAll || _compared || !_recorded.contains(_minute)
                       ? null
                       : () => setState(() => _minute++),
                   label: _t('step'),
@@ -108,7 +113,12 @@ class _Ch03MeltingObservationPageState
                   expand: false,
                   onPressed: _seenAll || _compared
                       ? null
-                      : () => setState(() => _minute = c.points.last[0]),
+                      : () => setState(() {
+                          _minute = c.points.last[0];
+                          _recorded.addAll(
+                            List.generate(_minute + 1, (i) => i),
+                          );
+                        }),
                   label: _t('skip'),
                 ),
               ],
@@ -119,13 +129,22 @@ class _Ch03MeltingObservationPageState
                   .replaceAll('{temp}', '${c.temps[_minute]}')
                   .replaceAll('{state}', stateLabel(c, _minute, widget.ui)),
             ),
+            Text(_t('recordHint')),
+            LxButton.secondary(
+              key: const Key('melt-record'),
+              expand: false,
+              onPressed: (!_recorded.contains(_minute) && !_compared)
+                  ? () => setState(() => _recorded.add(_minute))
+                  : null,
+              label: _t('record'),
+            ),
             SizedBox(
               height: 140,
               width: double.infinity,
               child: CustomPaint(
                 key: const Key('melt-curve'),
                 painter: _CurvePainter(
-                  c.temps.sublist(0, _minute + 1),
+                  [for (final m in (_recorded.toList()..sort())) m],
                   c.temps,
                   Theme.of(context).colorScheme.primary,
                 ),
@@ -133,7 +152,7 @@ class _Ch03MeltingObservationPageState
             ),
             LxButton.primary(
               key: const Key('melt-compare'),
-              onPressed: _seenAll && !_compared
+              onPressed: _seenAll && !_compared && _recorded.contains(_minute)
                   ? () {
                       setState(() => _compared = true);
                       if (!widget.embedded) {
@@ -176,6 +195,7 @@ class _Ch03MeltingObservationPageState
           _prediction = null;
           _minute = 0;
           _compared = false;
+          _recorded.clear();
         }),
         onBackToLesson: () => Navigator.of(context).maybePop(),
       ),
@@ -184,9 +204,10 @@ class _Ch03MeltingObservationPageState
 }
 
 class _CurvePainter extends CustomPainter {
-  _CurvePainter(this.shown, this.all, this.color);
+  _CurvePainter(this.shownMinutes, this.all, this.color);
 
-  final List<int> shown;
+  /// 学生已描点的分钟（升序）；曲线只连这些点。
+  final List<int> shownMinutes;
   final List<int> all;
   final Color color;
 
@@ -194,15 +215,17 @@ class _CurvePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final lo = all.reduce((a, b) => a < b ? a : b).toDouble();
     final hi = all.reduce((a, b) => a > b ? a : b).toDouble();
+    Offset at(int m) => Offset(
+      size.width * m / (all.length - 1),
+      size.height - (all[m] - lo) / (hi - lo) * (size.height - 8) - 4,
+    );
     final path = Path();
-    for (var i = 0; i < shown.length; i++) {
-      final x = size.width * i / (all.length - 1);
-      final y =
-          size.height - (shown[i] - lo) / (hi - lo) * (size.height - 8) - 4;
+    for (var i = 0; i < shownMinutes.length; i++) {
+      final o = at(shownMinutes[i]);
       if (i == 0) {
-        path.moveTo(x, y);
+        path.moveTo(o.dx, o.dy);
       } else {
-        path.lineTo(x, y);
+        path.lineTo(o.dx, o.dy);
       }
     }
     canvas.drawPath(
@@ -212,8 +235,12 @@ class _CurvePainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2,
     );
+    for (final m in shownMinutes) {
+      canvas.drawCircle(at(m), 3.5, Paint()..color = color);
+    }
   }
 
   @override
-  bool shouldRepaint(_CurvePainter old) => old.shown.length != shown.length;
+  bool shouldRepaint(_CurvePainter old) =>
+      old.shownMinutes.length != shownMinutes.length;
 }

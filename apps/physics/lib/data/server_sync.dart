@@ -21,6 +21,20 @@ const String physicsProgressUnit = 'physics:chapters';
 /// 取当前会话令牌；未登录返回 null。学科只持有函数，不缓存令牌字符串。
 typedef SessionTokenGetter = String? Function();
 
+/// 401 后取别的标签页换发的新令牌（S-81-k AuthController.renewToken）；
+/// 返回与失败令牌不同的非空令牌才重发，每次请求最多一次。
+typedef RenewToken = Future<String?> Function(String? failedToken);
+
+Future<String?> _fresh(RenewToken? renew, String failed) async {
+  if (renew == null) return null;
+  try {
+    final t = await renew(failed);
+    return (t == null || t.isEmpty || t == failed) ? null : t;
+  } catch (_) {
+    return null;
+  }
+}
+
 /// 只接受 http/https 且带主机的绝对地址，否则返回 null。
 Uri? parseDataPlatformBaseUrl(String raw) {
   final s = raw.trim();
@@ -37,6 +51,7 @@ String _trimUrl(Uri u) => u.toString().replaceAll(RegExp(r'/+$'), '');
 /// 无令牌时抛错（事件留在队列，不发请求）；非 2xx、网络异常、超时都抛错。
 Future<void> Function(Map<String, Object?>)? createPhysicsMasterySender({
   required SessionTokenGetter? sessionToken,
+  RenewToken? renewToken,
   String baseUrl = dataPlatformBaseUrlFromEnv,
   http.Client? client,
 }) {
@@ -47,16 +62,21 @@ Future<void> Function(Map<String, Object?>)? createPhysicsMasterySender({
   return (payload) async {
     final token = sessionToken();
     if (token == null) throw StateError('no session token');
-    final res = await c
+    Future<http.Response> post(String t) => c
         .post(
           Uri.parse('$base$masteryEventsPath'),
           headers: {
             'content-type': 'application/json',
-            'Authorization': 'Bearer $token',
+            'Authorization': 'Bearer $t',
           },
           body: jsonEncode(payload),
         )
         .timeout(const Duration(seconds: 10));
+    var res = await post(token);
+    if (res.statusCode == 401) {
+      final fresh = await _fresh(renewToken, token);
+      if (fresh != null) res = await post(fresh);
+    }
     if (res.statusCode < 200 || res.statusCode >= 300) {
       throw StateError('mastery publish failed ${res.statusCode}');
     }
@@ -70,6 +90,7 @@ class PhysicsProgressSync {
   PhysicsProgressSync({
     required this.userId,
     required this.sessionToken,
+    this.renewToken,
     String baseUrl = dataPlatformBaseUrlFromEnv,
     http.Client? client,
   }) : _base = parseDataPlatformBaseUrl(baseUrl),
@@ -77,6 +98,7 @@ class PhysicsProgressSync {
 
   final String userId;
   final SessionTokenGetter? sessionToken;
+  final RenewToken? renewToken;
   final Uri? _base;
   final http.Client _client;
 
@@ -102,12 +124,12 @@ class PhysicsProgressSync {
     if (token == null || token == _rejectedToken) return false;
     _running = true;
     try {
-      final res = await _client
+      Future<http.Response> post(String t) => _client
           .post(
             Uri.parse('${_trimUrl(base)}$progressSyncPath'),
             headers: {
               'content-type': 'application/json',
-              'Authorization': 'Bearer $token',
+              'Authorization': 'Bearer $t',
             },
             body: jsonEncode({
               'userId': userId,
@@ -116,6 +138,12 @@ class PhysicsProgressSync {
             }),
           )
           .timeout(const Duration(seconds: 10));
+      var res = await post(token);
+      if (res.statusCode == 401) {
+        // S-81-k：令牌可能被别的标签页换发，取新令牌重发一次；仍 401 才当失效。
+        final fresh = await _fresh(renewToken, token);
+        if (fresh != null) res = await post(fresh);
+      }
       if (res.statusCode >= 200 && res.statusCode < 300) {
         if (identical(_pendingJson, json)) _pendingJson = null;
         return true;
@@ -140,12 +168,14 @@ class PhysicsProgressSync {
 class PhysicsProgressPull {
   PhysicsProgressPull({
     required SessionTokenGetter? sessionToken,
+    RenewToken? renewToken,
     String baseUrl = dataPlatformBaseUrlFromEnv,
     http.Client? client,
   }) : _client = pull_.ProgressPullClient(
          subject: SubjectCode.physics,
          baseUrl: parseDataPlatformBaseUrl(baseUrl),
          tokenOf: sessionToken ?? (() => null),
+         renewToken: renewToken,
          httpGet: (uri, headers) async {
            final res = await (client ?? http.Client())
                .get(uri, headers: headers)

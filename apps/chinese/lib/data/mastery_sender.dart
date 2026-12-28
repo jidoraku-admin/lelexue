@@ -29,6 +29,7 @@ ChineseMasterySender? createMasterySender({
   String baseUrl = dataPlatformBaseUrlFromEnv,
   http.Client? client,
   String? Function()? sessionToken,
+  Future<String?> Function(String? failed)? renewToken,
 }) {
   final u = parseDataPlatformBaseUrl(baseUrl);
   if (u == null) return null;
@@ -40,16 +41,24 @@ ChineseMasterySender? createMasterySender({
     if (token == null || token.isEmpty) {
       throw StateError('mastery publish skipped: no session token');
     }
-    final res = await c
+    Future<http.Response> send(String t) => c
         .post(
           Uri.parse('$base$masteryEventsPath'),
           headers: {
             'content-type': 'application/json',
-            'Authorization': 'Bearer $token',
+            'Authorization': 'Bearer $t',
           },
           body: jsonEncode(payload),
         )
         .timeout(const Duration(seconds: 10));
+    var res = await send(token);
+    // CH-208：401 后取别的标签页换发的新令牌，只重发一次。
+    if (res.statusCode == 401 && renewToken != null) {
+      final fresh = await renewToken(token);
+      if (fresh != null && fresh.isNotEmpty && fresh != token) {
+        res = await send(fresh);
+      }
+    }
     if (res.statusCode < 200 || res.statusCode >= 300) {
       throw StateError('mastery publish failed ${res.statusCode}');
     }
