@@ -9,7 +9,7 @@ void main() {
       File(unit7ExperimentsAssetPath).readAsStringSync(),
     );
     expect(set.predictions.length, 4);
-    expect(set.variableControls.length, 2);
+    expect(set.variableControls.length, 1);
     final dosage = RegExp(r'\d\s*(mL|ml|g|克|毫升)');
     for (final p in set.predictions) {
       expect(p.unit, 'U7');

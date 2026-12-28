@@ -57,6 +57,7 @@ class _LabBenchPageState extends State<LabBenchPage> {
       widget.scoring.recordAnswer(
         knowledgePointId: q.knowledgePointId,
         level: q.level,
+        newContext: q.level == 3,
         correct: !_slipped,
         answeredAt: DateTime.now().toUtc(),
         questionId: q.id,

@@ -93,6 +93,7 @@ class _BalanceLevelPageState extends State<BalanceLevelPage> {
     widget.scoring.recordAnswer(
       knowledgePointId: widget.level.knowledgePointId,
       level: widget.level.level,
+      newContext: widget.level.level == 3,
       correct: ok,
       answeredAt: DateTime.now().toUtc(),
       questionId: it.id,
