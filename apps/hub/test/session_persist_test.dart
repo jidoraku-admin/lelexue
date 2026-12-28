@@ -8,6 +8,7 @@ import 'package:shared/core/user_id.dart';
 class _C implements AuthClient {
   int refreshes = 0;
   bool refreshFails = false;
+  String failCode = 'invalid_session';
   String? loggedOut;
   AuthSession _s(String t) => AuthSession(
         userId: UserId('u1'),
@@ -25,7 +26,7 @@ class _C implements AuthClient {
   @override
   Future<AuthSession> refresh(String t) async {
     refreshes++;
-    if (refreshFails) throw const AuthException('invalid_session');
+    if (refreshFails) throw AuthException(failCode);
     return _s('t2');
   }
 
@@ -54,6 +55,24 @@ void main() {
     await a.restore();
     expect(a.isLoggedIn, isFalse);
     expect(await store.load(), isNull);
+  });
+
+  test('刷新遇网络错误或服务暂时不可用：保留令牌，下次启动再试', () async {
+    final store = MemorySessionStore()
+      ..value = const StoredSession(
+          sessionToken: 'good', expiresAt: '2999-01-01T00:00:00Z', userId: 'u1');
+    final c = _C()
+      ..refreshFails = true
+      ..failCode = 'network';
+    final a = AuthController(c, store: store);
+    await a.restore();
+    expect(a.isLoggedIn, isFalse);
+    expect((await store.load())!.sessionToken, 'good');
+    // 服务恢复后下一次启动即可恢复登录
+    c.refreshFails = false;
+    final a2 = AuthController(c, store: store);
+    await a2.restore();
+    expect(a2.isLoggedIn, isTrue);
   });
 
   test('已过期不请求刷新，直接清除', () async {
