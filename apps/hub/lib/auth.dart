@@ -172,6 +172,8 @@ class HttpAuthClient implements AuthClient, DeletionChecker {
     } catch (_) {
       throw const AuthException('network');
     }
+    // 旧版身份服务没有该接口会返回 404：按「账号没被删」处理（S-81-g2）。
+    if (res.statusCode == 404) return false;
     if (res.statusCode != 200) throw const AuthException('network');
     try {
       return (jsonDecode(res.body) as Map)['deleted'] == true;

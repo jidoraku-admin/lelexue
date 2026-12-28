@@ -92,6 +92,8 @@ void main() {
     for (final e in root.listSync(recursive: true)) {
       if (e is! File) continue;
       final p = e.path;
+      // 构建产物（apps/*/build、.dart_tool）不是源数据，自托管运行器上可能残留旧产物。
+      if (p.contains('/build/') || p.contains('/.dart_tool/')) continue;
       if (!p.contains('/assets/') ||
           !(p.endsWith('.json') || p.endsWith('.tsv'))) {
         continue;
