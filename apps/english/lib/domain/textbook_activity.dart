@@ -90,9 +90,24 @@ List<ActivityQuestion> activityQuestionsFromJson(
     final pick = out.where((q) => q.kind == 'pick').toList()..shuffle(rnd);
     final pOdd = pick.where((q) => q.raw['parity'] == 'odd').take(1);
     final pEven = pick.where((q) => q.raw['parity'] == 'even').take(1);
-    final picks = [...pOdd, ...pEven]..shuffle(rnd);
-    final seq = out.where((q) => q.kind == 'seq').toList()..shuffle(rnd);
-    final all = [...mixed, ...picks, ...seq.take(3)];
+    // 再加一道「哪个不是 odd／even」的反问，答案不能靠「同类」一眼扫出来。
+    final pNot = pick
+        .where((q) => '${q.raw['parity']}'.startsWith('not-'))
+        .take(1);
+    final picks = [...pOdd, ...pEven, ...pNot]..shuffle(rnd);
+    // 补数列：缺口在中间的才有看左右两个数的味道；缺口在两端的最多留一道。
+    final seqAll = out.where((q) => q.kind == 'seq').toList()..shuffle(rnd);
+    bool inner(ActivityQuestion q) {
+      final s = q.raw['seq'] as List;
+      final i = s.indexOf(null);
+      return i > 0 && i < s.length - 1;
+    }
+
+    final seq = [
+      ...seqAll.where(inner).take(2),
+      ...seqAll.where((q) => !inner(q)).take(1),
+    ]..shuffle(rnd);
+    final all = [...mixed, ...picks, ...seq];
     return count == null ? all : all.take(count).toList();
   }
   out.shuffle(Random(seed));

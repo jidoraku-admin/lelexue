@@ -48,7 +48,7 @@ void main() {
       }
     }
     final seen = <String>{};
-    for (var step = 0; step < 11; step++) {
+    for (var step = 0; step < 12; step++) {
       final key = byKey.keys.firstWhere(
         (k) => find.byKey(ValueKey(k)).evaluate().isNotEmpty,
       );
