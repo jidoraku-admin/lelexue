@@ -54,6 +54,21 @@ void main() {
     expect(find.byKey(const Key('lensbench-next')), findsOneWidget); // 第 1 题答案是凸透镜
   });
 
+  testWidgets('温度计：±1 ℃ 精调按钮每次只动 1 ℃', (t) async {
+    final d = thermo();
+    await t.binding.setSurfaceSize(const Size(390, 1400));
+    await t.pumpWidget(MaterialApp(home: ThermoBenchPage(data: d)));
+    expect(find.textContaining('20 ℃'), findsWidgets);
+    await t.tap(find.byKey(const Key('thermo-plus')));
+    await t.pump();
+    expect(find.byKey(const Key('thermo-water')), findsOneWidget);
+    expect((t.widget<Text>(find.byKey(const Key('thermo-water')))).data, contains('21'));
+    await t.tap(find.byKey(const Key('thermo-minus')));
+    await t.tap(find.byKey(const Key('thermo-minus')));
+    await t.pump();
+    expect((t.widget<Text>(find.byKey(const Key('thermo-water')))).data, contains('19'));
+  });
+
   testWidgets('温度计：滑块改水温，调不到目标时提示高低，调对后下一步', (t) async {
     final d = thermo();
     await t.binding.setSurfaceSize(const Size(390, 1400));

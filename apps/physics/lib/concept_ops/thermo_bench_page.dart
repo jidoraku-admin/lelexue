@@ -274,6 +274,28 @@ class _ThermoBenchPageState extends State<ThermoBenchPage> {
       label: '$_temp ℃',
       onChanged: _solved ? null : (v) => setState(() => _temp = v.round()),
     ),
+    Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        IconButton(
+          key: const Key('thermo-minus'),
+          tooltip: '-1 ℃',
+          icon: const Icon(Icons.remove_circle_outline),
+          onPressed: (_solved || _temp <= _d.min)
+              ? null
+              : () => setState(() => _temp -= 1),
+        ),
+        const Text('精调 1 ℃'),
+        IconButton(
+          key: const Key('thermo-plus'),
+          tooltip: '+1 ℃',
+          icon: const Icon(Icons.add_circle_outline),
+          onPressed: (_solved || _temp >= _d.max)
+              ? null
+              : () => setState(() => _temp += 1),
+        ),
+      ],
+    ),
   ];
 
   List<Widget> _posControls(ThermoTask t) => [
