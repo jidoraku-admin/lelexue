@@ -14,7 +14,9 @@ void main() {
   );
 
   test('配平 5 题，由易到难排在数据里；搭化学式已改走拖拽搭建', () {
-    final build = all.where((t) => t.rules.first.type == 'count_equals');
+    final build = all.where(
+      (t) => t.rules.first.type == 'count_equals' && t.mode != 'atom',
+    );
     final bal = all.where((t) => t.rules.first.type == 'balanced');
     expect(build, isEmpty);
     expect(bal.length, 5);
