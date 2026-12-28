@@ -57,21 +57,31 @@ class HttpLinkedStudentsSource implements LinkedStudentsSource {
   HttpLinkedStudentsSource({
     required this.baseUrl,
     required this.tokenProvider,
+    this.renewToken,
     http.Client? client,
   }) : _client = client ?? http.Client();
 
   final String baseUrl;
   final String? Function() tokenProvider;
+
+  /// 401 后取别的标签页换发的新令牌（S-81-k）；每个请求最多重发一次。
+  final Future<String?> Function(String? failed)? renewToken;
   final http.Client _client;
 
   @override
   Future<List<LinkedStudent>> list(String parentUserId) async {
+    final uri = Uri.parse(
+        '$baseUrl/parents/${Uri.encodeComponent(parentUserId)}/students');
     final token = tokenProvider();
-    final res = await _client.get(
-      Uri.parse(
-          '$baseUrl/parents/${Uri.encodeComponent(parentUserId)}/students'),
-      headers: {'X-Lelexue-Session-Token': ?token},
-    );
+    var res = await _client
+        .get(uri, headers: {'X-Lelexue-Session-Token': ?token});
+    if (res.statusCode == 401 && renewToken != null) {
+      final fresh = await renewToken!(token);
+      if (fresh != null) {
+        res = await _client
+            .get(uri, headers: {'X-Lelexue-Session-Token': fresh});
+      }
+    }
     if (res.statusCode != 200) throw GrowthAccessException(res.statusCode);
     final body = jsonDecode(utf8.decode(res.bodyBytes));
     if (body is! List) throw const GrowthAccessException(502);
@@ -91,21 +101,31 @@ class HttpMasterySummarySource implements MasterySummarySource {
   HttpMasterySummarySource({
     required this.baseUrl,
     required this.tokenProvider,
+    this.renewToken,
     http.Client? client,
   }) : _client = client ?? http.Client();
 
   final String baseUrl;
   final String? Function() tokenProvider;
+
+  /// 401 后取别的标签页换发的新令牌（S-81-k）；每个请求最多重发一次。
+  final Future<String?> Function(String? failed)? renewToken;
   final http.Client _client;
 
   @override
   Future<Map<SubjectCode, List<MasteryRecord>>> fetch(String userId) async {
+    final uri = Uri.parse('$baseUrl/mastery/summary')
+        .replace(queryParameters: {'userId': userId});
     final token = tokenProvider();
-    final res = await _client.get(
-      Uri.parse('$baseUrl/mastery/summary')
-          .replace(queryParameters: {'userId': userId}),
-      headers: {if (token != null) 'Authorization': 'Bearer $token'},
-    );
+    var res = await _client.get(uri,
+        headers: {if (token != null) 'Authorization': 'Bearer $token'});
+    if (res.statusCode == 401 && renewToken != null) {
+      final fresh = await renewToken!(token);
+      if (fresh != null) {
+        res = await _client
+            .get(uri, headers: {'Authorization': 'Bearer $fresh'});
+      }
+    }
     if (res.statusCode != 200) throw GrowthAccessException(res.statusCode);
     return parseMasterySummary(jsonDecode(utf8.decode(res.bodyBytes)));
   }

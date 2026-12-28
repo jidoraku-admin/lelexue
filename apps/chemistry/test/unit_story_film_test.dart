@@ -110,7 +110,9 @@ void main() {
     await tester.tap(find.text('go'));
     await tester.pumpAndSettle();
     expect(
-      tester.widget<StoryFilmPlayer>(find.byType(StoryFilmPlayer)).goLessonLabel,
+      tester
+          .widget<StoryFilmPlayer>(find.byType(StoryFilmPlayer))
+          .goLessonLabel,
       chemistryStoryGoLessonLabel,
     );
     expect(chemistryStoryGoLessonLabel, '去学课题1');

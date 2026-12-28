@@ -12,8 +12,8 @@ void main() {
   });
 
   test('电解水台面画布不写体积比文字', () {
-    final s =
-        File('lib/slices/recipe/recipe_water_bench.dart').readAsStringSync();
+    final s = File('lib/slices/recipe/recipe_water_bench.dart')
+        .readAsStringSync();
     expect(s.contains('体积约 2∶1'), isFalse);
   });
 }

@@ -39,8 +39,10 @@ void main() {
     expect(l1.coversPlay('chemistry.g9.v1.u04.k003', 3), isTrue);
     expect(l1.coversPlay('chemistry.g9.v1.u04.k003', 1), isFalse);
     expect(l1.coversPlay('chemistry.g9.v1.u04.k001', 2), isFalse);
-    expect(lessonsOfUnit(1).first.coversPlay('chemistry.g9.v1.u01.k001', 1),
-        isFalse);
+    expect(
+      lessonsOfUnit(1).first.coversPlay('chemistry.g9.v1.u01.k001', 1),
+      isFalse,
+    );
   });
 
   test('课题3 有三个分类篮入口，题目存在且知识点与目录一致', () {
@@ -137,8 +139,8 @@ void main() {
       await findInEntry(tester, find.byKey(Key('chem-lesson-$id')));
       expect(find.byKey(Key('chem-lesson-$id')), findsOneWidget, reason: id);
     }
-    // 没有题的课显示准备中，不显示星级。
-    expect(find.byKey(const Key('chem-lesson-u03.x2-empty')), findsOneWidget);
+    // 实践活动2 已有「原子模型检验」操作游戏，不再是空课，也不显示星级。
+    expect(find.byKey(const Key('chem-lesson-u03.x2-empty')), findsNothing);
     expect(find.byKey(const Key('chem-lesson-u03.x2-stars')), findsNothing);
     // 实验活动1、实践活动6 已挂上玩法或知识点，不再是空课。
     expect(find.byKey(const Key('chem-lesson-u02.a1-empty')), findsNothing);

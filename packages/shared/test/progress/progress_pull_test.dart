@@ -127,5 +127,24 @@ void main() {
       expect((await make(() => 't', (u, h) async => (status: 200, body: '{')).pull()).status,
           ProgressPullStatus.failed);
     });
+
+    test('S-81-k：401 后 renewToken 给出新令牌，重发一次成功；同一令牌不重发', () async {
+      final seen = <String>[];
+      ProgressPullClient mk(Future<String?> Function(String?) renew) => ProgressPullClient(
+            subject: SubjectCode.math,
+            baseUrl: Uri.parse('https://example.test'),
+            httpGet: (u, h) async {
+              seen.add(h['Authorization']!);
+              return (status: h['Authorization'] == 'Bearer new' ? 200 : 401, body: '[]');
+            },
+            tokenOf: () => 'old',
+            renewToken: renew,
+          );
+      expect((await mk((f) async => 'new').pull()).status, ProgressPullStatus.ok);
+      expect(seen, ['Bearer old', 'Bearer new']);
+      seen.clear();
+      expect((await mk((f) async => 'old').pull()).status, ProgressPullStatus.unauthorized);
+      expect(seen, ['Bearer old']);
+    });
   });
 }

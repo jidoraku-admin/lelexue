@@ -3,7 +3,9 @@ import 'package:shared/widgets/widgets.dart';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+
 import 'recipe_test_helpers.dart';
+
 import 'package:lelexue_chemistry/content/lessons.dart';
 import 'package:lelexue_chemistry/content/recipe_data.dart';
 import 'package:lelexue_chemistry/entry.dart';

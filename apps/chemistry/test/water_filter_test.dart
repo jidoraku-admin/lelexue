@@ -25,7 +25,7 @@ void main() {
     expect(sandOnly.notes.first.bad, isTrue, reason: '大颗粒多，细沙放最上面会堵');
     final charcoalFirst = _run(s, ['charcoal', 'stone', 'sand']);
     expect(charcoalFirst.passed, isFalse);
-    expect(charcoalFirst.advice, isNotEmpty);
+    expect(charcoalFirst.advice, contains('放在吸附层前面'));
     final noColor = _run(s, ['stone', 'sand', 'cotton']);
     expect(noColor.passed, isFalse);
     expect(noColor.advice, contains('色素'));
