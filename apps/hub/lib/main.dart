@@ -109,11 +109,13 @@ class HubApp extends StatelessWidget {
                   HttpLinkedStudentsSource(
                     baseUrl: _identityBaseUrl,
                     tokenProvider: () => auth.session?.sessionToken,
+                    renewToken: auth.renewToken,
                   ),
               source: growthSource ??
                   HttpMasterySummarySource(
                     baseUrl: dataPlatformBaseUrl,
                     tokenProvider: () => auth.session?.sessionToken,
+                    renewToken: auth.renewToken,
                   ),
             ),
           );

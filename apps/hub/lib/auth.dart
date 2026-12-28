@@ -266,7 +266,7 @@ class AuthController extends ChangeNotifier {
       return;
     }
     try {
-      _session = await _client.refresh(saved.sessionToken);
+      _session = await _refreshTolerant(saved);
       await _persist();
       notifyListeners();
     } on AuthException catch (e) {
@@ -276,6 +276,43 @@ class AuthController extends ChangeNotifier {
       }
       await _clearStore();
     } catch (_) {}
+  }
+
+  /// 换发令牌；遇 invalid_session 先重读存储：令牌已被别的标签页换成新的，
+  /// 就用新令牌再试一次（只一次）；存储里仍是同一个令牌才算真失效（S-81-k）。
+  Future<AuthSession> _refreshTolerant(StoredSession saved) async {
+    try {
+      return await _client.refresh(saved.sessionToken);
+    } on AuthException catch (e) {
+      if (e.code != 'invalid_session') rethrow;
+      final now = await _store.load();
+      if (now == null || now.sessionToken == saved.sessionToken) rethrow;
+      return await _client.refresh(now.sessionToken);
+    }
+  }
+
+  /// 带令牌请求收到 401 后调用（S-81-k）：重读存储，令牌已被别的标签页换新就
+  /// 采用并返回新令牌，调用方用它重发一次；存储里仍是 [failedToken] 返回 null（真失效）。
+  Future<String?> renewToken(String? failedToken) async {
+    StoredSession? now;
+    try {
+      now = await _store.load();
+    } catch (_) {
+      return null;
+    }
+    final s = _session;
+    if (now == null || s == null || now.sessionToken == failedToken) return null;
+    if (now.sessionToken != s.sessionToken) {
+      _session = AuthSession(
+        userId: s.userId,
+        kind: s.kind,
+        sessionToken: now.sessionToken,
+        expiresAt: now.expiresAt ?? s.expiresAt,
+        stage: s.stage,
+      );
+      notifyListeners();
+    }
+    return now.sessionToken;
   }
 
   /// 会话失效时问身份服务账号是否已被删除；是则清除本机数据并留提示。
