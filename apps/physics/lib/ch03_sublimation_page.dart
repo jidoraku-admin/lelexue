@@ -31,6 +31,7 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
   int _index = 0;
   SortEngine? _engine;
   bool _sortDone = false;
+  bool _sortReported = false;
   int? _chosen;
 
   bool get _finished => _index >= _total;
@@ -52,11 +53,15 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
       ..start(
         q.toConfig(
           onAnswer: (a) {
+            // 每题只记第一次提交（PH-IN-173）：重复提交不再多算一题，结算才不会出现「4/6」。
+            if (_sortReported) return;
+            _sortReported = true;
             _results.add(a.correct);
           },
         ),
       );
     _sortDone = false;
+    _sortReported = false;
   }
 
   void _next() {

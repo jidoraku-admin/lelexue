@@ -230,6 +230,7 @@ class HeatScene {
     required this.holdSteps,
     required this.autoSteps,
     this.cooling = false,
+    this.title = '',
     required this.explain,
   });
 
@@ -248,6 +249,9 @@ class HeatScene {
   /// 只读学习版自动播放的步数。
   final int autoSteps;
   final String explain;
+
+  /// 结算「学到了什么」里的标题；为空取物质名（PH-IN-173：同名「水」场景要能区分）。
+  final String title;
 
   /// 降温凝固场景：火力按钮变成「冷却」，曲线从高往低走。
   final bool cooling;
@@ -331,6 +335,7 @@ HeatControlData parseHeatControlData(String source) {
       autoSteps: (s['autoSteps'] as int?) ?? 30,
       explain: (s['explain'] as String?) ?? '',
       cooling: s['cooling'] == true,
+      title: (s['title'] as String?) ?? '',
     );
     final ok =
         substance.heatRate > 0 &&

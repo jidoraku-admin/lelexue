@@ -15,7 +15,7 @@ void main() {
         .readAsStringSync(),
   );
 
-  test('第 2 单元第 4 课（同级两步）：先后会改变结果，不靠蒙', () {
+  test('第 2 单元第 4 课：先后会改变结果，不靠蒙，且至少 2 道三张牌', () {
     for (final i in expr.where((i) => i.knowledgePointId.endsWith('.k007'))) {
       if (i.opCount == 2 &&
           i.parens == null &&
@@ -23,6 +23,8 @@ void main() {
         expect(i.equivalentOrders, isEmpty, reason: i.id);
       }
     }
+    final l4 = expr.where((i) => i.knowledgePointId.endsWith('.k007')).toList();
+    expect(l4.where((i) => i.opCount >= 3).length, greaterThanOrEqualTo(2));
   });
 
   test('第 2 单元第 7 课：前 5 题里至少 2 道三张牌', () {

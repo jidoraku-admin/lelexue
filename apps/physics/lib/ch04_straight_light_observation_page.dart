@@ -49,6 +49,17 @@ class _Ch04StraightLightObservationPageState
 
   String _t(String key) => widget.ui[key] as String;
 
+  /// 对照时先复述学生自己试过的孔位和结果，再给题目原来孔位的结论（PH-IN-173：避免结论与所选孔位对不上）。
+  String _triedLine(LightScenario s) {
+    final levels = _tried.toList()..sort();
+    final parts = [
+      for (final l in levels)
+        _t(s.spotAppearsWithMiddleAt(l) ? 'triedAppears' : 'triedBlocked')
+            .replaceAll('{n}', '${l + 1}'),
+    ];
+    return _t('triedTemplate').replaceAll('{list}', parts.join('、'));
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = widget.scenario;
@@ -124,6 +135,7 @@ class _Ch04StraightLightObservationPageState
                   : null,
               label: _t('compare'),
             ),
+            if (_compared) Text(_triedLine(s)),
             if (_compared) Text(lightConclusion(_prediction!, s, widget.ui)),
             if (_compared && !widget.embedded && widget.showSettlement)
               PhysicsSettlement(

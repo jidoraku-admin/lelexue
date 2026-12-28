@@ -15,8 +15,14 @@ void main() {
     ) as Map<String, dynamic>,
   );
 
-  final base = [for (final g in groups) if (!g.id.startsWith('char-link-') && !g.id.startsWith('word-link-')) g];
-  final links = [for (final g in groups) if (g.id.startsWith('char-link-')) g];
+  final base = [
+    for (final g in groups)
+      if (!g.id.startsWith('char-link-') && !g.id.startsWith('word-link-')) g,
+  ];
+  final links = [
+    for (final g in groups)
+      if (g.id.startsWith('char-link-')) g,
+  ];
 
   test('四类教材点齐全，加 CH-108 蓝字多音字 5 组，共 47 题', () {
     expect(base.map((g) => g.id).toSet(), {
@@ -90,5 +96,45 @@ void main() {
       ],
     });
     expect(r.single.items.map((i) => i.id), ['b']);
+  });
+
+  test('CH-207 答案位置打乱：选择题答案不全在首项，首项占比不超过六成', () {
+    final pos = <int>[];
+    for (final g in groups) {
+      for (final i in g.items) {
+        if (i.pairs.isEmpty) pos.add(i.options.indexOf(i.answer ?? ""));
+      }
+    }
+    expect(pos.toSet().length, greaterThan(1));
+    expect(pos.where((p) => p == 0).length / pos.length, lessThan(0.6));
+  });
+
+  test('CH-215 防猜：选择题答案不总在同一位置，也不总是最长的选项', () {
+    var unequal = 0;
+    var longest = 0;
+    for (final g in groups) {
+      final mc = [
+        for (final i in g.items)
+          if (i.pairs.isEmpty) i,
+      ];
+      if (mc.length >= 4) {
+        final pos = {for (final i in mc) i.options.indexOf(i.answer ?? '')};
+        expect(pos.length, greaterThan(1), reason: '${g.id} 答案都在同一位');
+      }
+      for (final i in mc) {
+        final lens = [for (final o in i.options) o.runes.length];
+        if (lens.toSet().length > 1) {
+          unequal++;
+          final a = (i.answer ?? '').runes.length;
+          // 答案唯一最长，且比最长的干扰项多出 3 个字以上，才算「选最长就对」。
+          final other = [
+            for (final o in i.options)
+              if (o != i.answer) o.runes.length,
+          ]..sort();
+          if (a > other.last + 2) longest++;
+        }
+      }
+    }
+    expect(longest, 0, reason: '$longest / $unequal 题答案明显最长');
   });
 }

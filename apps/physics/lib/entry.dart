@@ -1151,7 +1151,11 @@ class _CheckedGame extends StatelessWidget {
     this.pageOf, {
     this.knowledgeIds,
     this.seed = 0,
+    this.mappingGameId,
   });
+
+  /// 考验题改取 check_mapping 里另一条映射（如摄影棚各场景用自己的题库，不与概念关重复）。
+  final String? mappingGameId;
 
   /// 同一题库被几个入口共用时，各用不同种子抽题，考验题不重复。
   final int seed;
@@ -1168,11 +1172,11 @@ class _CheckedGame extends StatelessWidget {
       future: loadPhysicsString(physicsData('check_mapping.json'))
           .then<CheckSpec?>((s) {
             final m = parseCheckMapping(jsonDecode(s));
-            final l = m.forGame(gameId);
+            final l = m.forGame(mappingGameId ?? gameId);
             if (l.isEmpty) return null;
             final spec = l.first.spec;
             final only = knowledgeIds;
-            if (only == null && seed == 0) return spec;
+            if (only == null && seed == 0 && mappingGameId == null) return spec;
             return CheckSpec(
               bankId: spec.bankId,
               count: spec.count,
@@ -1395,20 +1399,26 @@ final Map<String, Widget Function()> _pageRegistry = {
     'camera_studio',
     (c, f) => CameraStudioPage(check: c, onCheckPassed: f),
   ),
-  // PH-IN-73：第五章第 2、4 课的练直接落在摄影棚对应场景（照相机 c1、投影仪 p1、放大镜 m1）。
+  // PH-IN-73：第五章第 2、4 课的练直接落在摄影棚对应场景（照相机 c3、投影仪 p3、放大镜 m3；与透镜台总览的 c1、p1、m1 参数不同，PH-IN-174）。
   't2_camera_photo': () => _CheckedGame(
     'camera_studio',
-    (c, f) => CameraStudioPage(check: c, onCheckPassed: f, sceneId: 'c1'),
+    (c, f) => CameraStudioPage(check: c, onCheckPassed: f, sceneId: 'c3'),
+    mappingGameId: 'camera_studio_scene',
+    knowledgeIds: const ['cam-c1'],
     seed: 1,
   ),
   't2_camera_projector': () => _CheckedGame(
     'camera_studio',
-    (c, f) => CameraStudioPage(check: c, onCheckPassed: f, sceneId: 'p1'),
+    (c, f) => CameraStudioPage(check: c, onCheckPassed: f, sceneId: 'p3'),
+    mappingGameId: 'camera_studio_scene',
+    knowledgeIds: const ['cam-p1'],
     seed: 2,
   ),
   't2_camera_magnifier': () => _CheckedGame(
     'camera_studio',
-    (c, f) => CameraStudioPage(check: c, onCheckPassed: f, sceneId: 'm1'),
+    (c, f) => CameraStudioPage(check: c, onCheckPassed: f, sceneId: 'm3'),
+    mappingGameId: 'camera_studio_scene',
+    knowledgeIds: const ['cam-m1'],
     seed: 3,
   ),
   't3_gauge': () => const T3GaugePage(),
@@ -1425,6 +1435,8 @@ final Map<String, Widget Function()> _pageRegistry = {
       sceneIds: const ['ice', 'wax', 'freeze'],
       checkSeed: 2,
     ),
+    mappingGameId: 'heat_control_scene',
+    knowledgeIds: const ['heat-melt'],
   ),
   't4_curve_boil': () => _CheckedGame(
     'heat_control',
@@ -1435,6 +1447,8 @@ final Map<String, Widget Function()> _pageRegistry = {
           sceneIds: const ['water', 'keep', 'boil-low'],
           checkSeed: 1,
         ),
+    mappingGameId: 'heat_control_scene',
+    knowledgeIds: const ['heat-boil'],
   ),
   't4_state_conveyor': () => const StateConveyorPage(),
   // 第六章第 1 课（质量）的练：只称质量（天平读数，砝码加游码），不再与测密度同一场景。
@@ -1542,6 +1556,8 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
         sceneIds: const ['naphthalene', 'rosin', 'hypo', 'soup'],
         checkSeed: 4,
       ),
+      mappingGameId: 'heat_control_scene',
+      knowledgeIds: const ['heat-boss'],
     ),
   ),
   'ch04_boss' => BasketBossLoader(
