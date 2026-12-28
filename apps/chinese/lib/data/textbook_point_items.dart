@@ -24,6 +24,7 @@ class TextbookPointItem {
     this.options = const [],
     this.answer,
     this.pairs = const [],
+    this.why,
   });
 
   final String id;
@@ -31,6 +32,9 @@ class TextbookPointItem {
   final List<String> options;
   final String? answer;
   final List<(String, String)> pairs;
+
+  /// 答错时显示的一句讲解：为什么对、最容易选错的错在哪（CH-219）。
+  final String? why;
 }
 
 /// 一组同类题（对应教材某页的一个点）。
@@ -78,6 +82,9 @@ List<TextbookPointGroup> parseTextbookPointItems(Map<String, dynamic> data) {
           options: options,
           answer: answer,
           pairs: pairs,
+          why: i['why'] is String && (i['why'] as String).isNotEmpty
+              ? i['why'] as String
+              : null,
         ),
       );
     }

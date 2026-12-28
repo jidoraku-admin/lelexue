@@ -102,6 +102,7 @@ SentenceFillConfig? buildTextbookPointChoiceConfig(
         sentence: '${i.question}  ___',
         options: options,
         answer: options.firstWhere((o) => o.prompt == answer),
+        explain: i.why,
       ),
     );
   }
