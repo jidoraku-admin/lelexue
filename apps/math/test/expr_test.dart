@@ -79,7 +79,9 @@ void main() {
     await _tapKey(t, 'expr-card-0');
     await _tapKey(t, 'expr-run');
     expect(find.byKey(const Key('expr-trace-0')), findsOneWidget);
-    expect(find.text('第 2 步：8 + 6 = 14'), findsOneWidget);
+    // 第 2 步：牌上写原式里的 8 + 2，这时 2 已先乘成 6，文案说清两边此刻是 8 和 6。
+    expect(find.textContaining('你放的牌「8 + 2」'), findsOneWidget);
+    expect(find.textContaining('8 + 6 = 14'), findsOneWidget);
     expect(find.byKey(const Key('expr-next')), findsOneWidget);
   });
 
@@ -196,5 +198,18 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byKey(const Key('expr-load-error')), findsOneWidget);
     expect(jsonDecode(_otherLesson)['items'].length, 3);
+  });
+
+  test('MA-192：先放第 2 张牌时，执行记录说明牌两边此刻的数，不让牌面与算式对不上', () {
+    final it = _all().firstWhere((i) => i.id.endsWith('e003')); // 20 − 6 − 4
+    final t = traceSteps(it, [1, 0])!;
+    expect(exprTraceText(it, 0, t[0], null), '第 1 步：6 − 4 = 2');
+    final second = exprTraceText(it, 1, t[1], null);
+    expect(second, contains('你放的牌「20 − 6」'));
+    expect(second, contains('20 和 2'));
+    expect(second, contains('20 − 2 = 18'));
+    // 次序正确时仍是简洁的一句。
+    final ok = traceSteps(it, it.order)!;
+    expect(exprTraceText(it, 0, ok[0], null), '第 1 步：${ok[0].text}');
   });
 }
