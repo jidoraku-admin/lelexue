@@ -132,9 +132,18 @@ void main() {
       expect(btn.onPressed, isNull);
 
       final slider = tester.widget<Slider>(find.byKey(const Key('obs-slider')));
+      // 只调档位、不放小车：仍不可对照（PH-IN-163）
+      await tester.ensureVisible(find.byKey(const Key('obs-sim-play')));
+      await tester.tap(find.byKey(const Key('obs-sim-play')));
+      await tester.pump();
       slider.onChanged!(2);
       await tester.pump();
       expect(find.textContaining('第 3 档'), findsWidgets);
+      btn = tester.widget<LxButton>(find.byKey(const Key('obs-compare')));
+      expect(btn.onPressed, isNull);
+      await tester.ensureVisible(find.byKey(const Key('obs-sim-play')));
+      await tester.tap(find.byKey(const Key('obs-sim-play')));
+      await tester.pump();
       btn = tester.widget<LxButton>(find.byKey(const Key('obs-compare')));
       expect(btn.onPressed, isNotNull);
 
@@ -149,11 +158,18 @@ void main() {
       await pump(tester);
       await tester.tap(find.byKey(const Key('obs-predict-slower')));
       await tester.pump();
-      final other = tester.widget<LxButton>(
-        find.byKey(const Key('obs-predict-faster')),
+      final other = tester.widget<ChoiceTile>(
+        find.descendant(
+          of: find.byKey(const Key('obs-predict-faster')),
+          matching: find.byType(ChoiceTile),
+        ),
       );
-      expect(other.onPressed, isNull);
+      expect(other.onTap, isNull);
+      await tester.tap(find.byKey(const Key('obs-sim-play')));
+      await tester.pump();
       tester.widget<Slider>(find.byKey(const Key('obs-slider'))).onChanged!(1);
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('obs-sim-play')));
       await tester.pump();
       await tester.ensureVisible(find.byKey(const Key('obs-compare')));
       await tester.tap(find.byKey(const Key('obs-compare')));

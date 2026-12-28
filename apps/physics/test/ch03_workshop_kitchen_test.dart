@@ -24,6 +24,17 @@ void main() {
     }
   });
 
+  test('PH-IN-165：设计步的槽位带标签；总结覆盖升华与凝华', () {
+    expect(data.slots.map((s) => s.label), ['火力', '锅盖', '食材处理']);
+    final all = [data.summary, ...data.summaryMore];
+    expect(all.length, 3);
+    final text = all.map((q) => q.q + q.options.join()).join();
+    expect(text.contains('升华'), isTrue);
+    expect(text.contains('凝华'), isTrue);
+    expect(data.text('takeaway').contains('升华'), isTrue);
+    expect(data.text('takeaway').contains('凝华'), isTrue);
+  });
+
   test('判定：3 槽均合理才全对，逐槽标记', () {
     expect(data.judge(good).correct, isTrue);
     final r = data.judge({...good, 'lid': 'lid-off'});
@@ -62,6 +73,41 @@ void main() {
     await tester.tap(find.byKey(const Key('w3-start')));
     await tester.pump();
     expect(find.byKey(const Key('w3-sort')), findsOneWidget);
+  });
+
+  testWidgets('PH-IN-165：总结三题依次作答，答对才可下一题，最后一题才有完成', (tester) async {
+    tester.view.physicalSize = const Size(390, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Ch03WorkshopKitchenPage(source: src, startAtSummary: true),
+      ),
+    );
+    final all = [data.summary, ...data.summaryMore];
+    for (var step = 0; step < all.length; step++) {
+      final q = all[step];
+      String k(int i) => step == 0 ? 'w3-sum-$i' : 'w3-sum$step-$i';
+      final wrong = q.answer == 0 ? 1 : 0;
+      await tester.tap(find.byKey(Key(k(wrong))));
+      await tester.pump();
+      expect(find.byKey(const Key('w3-sum-next')), findsNothing);
+      expect(find.byKey(const Key('w3-finish')), findsNothing);
+      await tester.tap(find.byKey(Key(k(q.answer))));
+      await tester.pump();
+      if (step == 0) {
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('goldens/ph_in_165_kitchen_summary.png'),
+        );
+      }
+      final last = step == all.length - 1;
+      final btn = find.byKey(Key(last ? 'w3-finish' : 'w3-sum-next'));
+      await tester.ensureVisible(btn);
+      await tester.tap(btn);
+      await tester.pump();
+    }
+    expect(find.byType(Ch03WorkshopDoneView), findsOneWidget);
   });
 
   test('页面文案来自数据：占位符全部代入，缺键即报错', () {

@@ -4,11 +4,61 @@
 // 字幕白字深蓝灰底，系统「减少动态效果」时只切灯色与字幕，不做位移与倾斜。
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart' show AssetBundle, AssetManifest;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/widgets/widgets.dart' show LxColors;
 
 final AnimationKey shishiGuideKey = AnimationKey('math.guide.shishi');
+
+const String shishiAssetKey = 'assets/images/shishi/shishi.png';
+
+/// 按资源清单选键（MA-190）：独立运行用 [shishiAssetKey]，hub 引用时用 `packages/lelexue_math/` 前缀，
+/// 避免先请求裸路径得 404。清单读不到时原样返回裸路径。
+Future<String> resolveShishiKey(AssetBundle bundle) async {
+  try {
+    final keys = (await AssetManifest.loadFromAssetBundle(bundle)).listAssets();
+    if (keys.contains(shishiAssetKey)) return shishiAssetKey;
+    final packaged = 'packages/lelexue_math/$shishiAssetKey';
+    if (keys.contains(packaged)) return packaged;
+  } catch (_) {}
+  return shishiAssetKey;
+}
+
+class ShishiImage extends StatefulWidget {
+  const ShishiImage({super.key});
+
+  @override
+  State<ShishiImage> createState() => _ShishiImageState();
+}
+
+class _ShishiImageState extends State<ShishiImage> {
+  String? _key;
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    resolveShishiKey(DefaultAssetBundle.of(context)).then((k) {
+      if (mounted) setState(() => _key = k);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final k = _key;
+    if (k == null) return const SizedBox(width: 96, height: 96);
+    return Image.asset(
+      k,
+      key: const Key('shishi-image'),
+      width: 96,
+      height: 96,
+      errorBuilder: (_, _, _) => const SizedBox(width: 96, height: 96),
+    );
+  }
+}
 
 enum ShishiState { idle, hint, cheer, wrong }
 
@@ -119,13 +169,7 @@ class _ShishiGuideState extends State<ShishiGuide>
           child: Stack(
             alignment: Alignment.topCenter,
             children: [
-              Image.asset(
-                'assets/images/shishi/shishi.png',
-                width: 96,
-                height: 96,
-                errorBuilder: (_, _, _) =>
-                    const SizedBox(width: 96, height: 96),
-              ),
+              const ShishiImage(),
               AnimatedContainer(
                 key: Key('shishi-lamp-${s.name}'),
                 duration: const Duration(milliseconds: 300),
