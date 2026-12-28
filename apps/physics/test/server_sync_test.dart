@@ -100,6 +100,112 @@ void main() {
     expect(sync.hasPending, isFalse);
   });
 
+  group('S-81-k 401 重发', () {
+    test('两个标签页：A 的令牌被 B 换发，进度推送 401 后用新令牌重发成功', () async {
+      final seen = <String>[];
+      final c = MockClient((r) async {
+        final t = r.headers['Authorization']!;
+        seen.add(t);
+        return http.Response('', t == 'Bearer new' ? 200 : 401);
+      });
+      final sync = PhysicsProgressSync(
+        userId: 'u1',
+        sessionToken: () => 'old',
+        renewToken: (failed) async => 'new',
+        baseUrl: _base,
+        client: c,
+      );
+      expect(await sync.sync('{"version":1}'), isTrue);
+      expect(seen, ['Bearer old', 'Bearer new']);
+      expect(sync.hasPending, isFalse, reason: '进度不丢');
+    });
+
+    test('真正失效：只重发一次，不死循环，保留待同步', () async {
+      var n = 0;
+      var renews = 0;
+      final sync = PhysicsProgressSync(
+        userId: 'u1',
+        sessionToken: () => 'dead',
+        renewToken: (failed) async {
+          renews++;
+          return null;
+        },
+        baseUrl: _base,
+        client: MockClient((r) async {
+          n++;
+          return http.Response('', 401);
+        }),
+      );
+      expect(await sync.sync('{"version":1}'), isFalse);
+      expect(n, 1);
+      expect(await sync.flush(), isFalse);
+      expect(n, 1, reason: '同一令牌 401 后不再发');
+      expect(renews, 1);
+      var m = 0;
+      final s2 = PhysicsProgressSync(
+        userId: 'u1',
+        sessionToken: () => 'a',
+        renewToken: (f) async => 'b',
+        baseUrl: _base,
+        client: MockClient((r) async {
+          m++;
+          return http.Response('', 401);
+        }),
+      );
+      expect(await s2.sync('{"version":1}'), isFalse);
+      expect(m, 2, reason: '换发后仍 401 只重发一次');
+      expect(s2.hasPending, isTrue);
+    });
+
+    test('掌握事件发送器：401 后用新令牌重发一次；真失效抛错', () async {
+      final seen = <String>[];
+      final send = createPhysicsMasterySender(
+        sessionToken: () => 'old',
+        renewToken: (f) async => 'new',
+        baseUrl: _base,
+        client: MockClient((r) async {
+          seen.add(r.headers['Authorization']!);
+          return http.Response(
+            '',
+            r.headers['Authorization'] == 'Bearer new' ? 200 : 401,
+          );
+        }),
+      )!;
+      await send({'k': 1});
+      expect(seen, ['Bearer old', 'Bearer new']);
+      var n = 0;
+      final dead = createPhysicsMasterySender(
+        sessionToken: () => 'old',
+        renewToken: (f) async => null,
+        baseUrl: _base,
+        client: MockClient((r) async {
+          n++;
+          return http.Response('', 401);
+        }),
+      )!;
+      await expectLater(dead({'k': 1}), throwsStateError);
+      expect(n, 1);
+    });
+
+    test('进度取回：401 后新令牌重取一次', () async {
+      final seen = <String>[];
+      final pull = PhysicsProgressPull(
+        sessionToken: () => 'old',
+        renewToken: (f) async => 'new',
+        baseUrl: _base,
+        client: MockClient((r) async {
+          seen.add(r.headers['Authorization']!);
+          return http.Response(
+            '{"snapshots":[]}',
+            r.headers['Authorization'] == 'Bearer new' ? 200 : 401,
+          );
+        }),
+      );
+      await pull.pullAndMerge(const ChapterProgress());
+      expect(seen, ['Bearer old', 'Bearer new']);
+    });
+  });
+
   test('掌握事件发送器：带 Bearer，无令牌抛错且不发请求', () async {
     final reqs = <http.Request>[];
     final c = MockClient((r) async {
