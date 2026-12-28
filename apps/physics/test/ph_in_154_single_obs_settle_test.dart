@@ -12,6 +12,7 @@ import 'package:lelexue_physics/ch05_lens_image_observation_page.dart';
 import 'package:lelexue_physics/core/settle_scope.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/refl_measure.dart';
 import 'support/settlement_expect.dart';
 
 String _data(String n) =>
@@ -54,9 +55,13 @@ void main() {
     await tester.tap(find.byKey(const Key('melt-predict-plateau')));
     await tester.pump();
     for (var i = 0; i < 10; i++) {
+      await tester.tap(find.byKey(const Key('melt-record')));
+      await tester.pump();
       await tester.tap(find.byKey(const Key('melt-step')));
       await tester.pump();
     }
+    await tester.tap(find.byKey(const Key('melt-record')));
+    await tester.pump();
     expect(calls, isEmpty);
     await tester.ensureVisible(find.byKey(const Key('melt-compare')));
     await tester.pumpAndSettle();
@@ -72,10 +77,8 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const Key('refl-deg-20')));
     await tester.pump();
-    await tester.tap(find.byKey(const Key('refl-set-30')));
-    await tester.pump();
-    await tester.tap(find.byKey(const Key('refl-set-45')));
-    await tester.pump();
+    await reflMeasure(tester, 30);
+    await reflMeasure(tester, 45);
     expect(calls, isEmpty);
     await tester.tap(find.byKey(const Key('refl-compare')));
     await tester.pump();

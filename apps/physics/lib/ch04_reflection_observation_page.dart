@@ -33,7 +33,8 @@ class _Ch04ReflectionObservationPageState
     extends State<Ch04ReflectionObservationPage> {
   AngleRelation? _relation;
   int? _degree;
-  int? _angle;
+  int? _angle; // 已「量一量」得到读数的入射角
+  int? _aim; // 滑块当前对准的入射角
   final Set<int> _tried = {};
   bool _compared = false;
 
@@ -55,8 +56,10 @@ class _Ch04ReflectionObservationPageState
             child: CustomPaint(
               key: const Key('refl-diagram'),
               painter: _MirrorPainter(
-                _angle ?? firstAngle,
-                _angle == null ? null : d.readingFor(_angle!).reflected,
+                _aim ?? _angle ?? firstAngle,
+                (_angle != null && _angle == (_aim ?? _angle))
+                    ? d.readingFor(_angle!).reflected
+                    : null,
                 Theme.of(context).colorScheme.primary,
               ),
             ),
@@ -108,22 +111,31 @@ class _Ch04ReflectionObservationPageState
           if (_degree != null) ...[
             const SizedBox(height: 12),
             Text(d.text('adjustHint')),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final a in d.angles)
-                  ChoiceChip(
-                    key: Key('refl-set-$a'),
-                    label: Text(d.text('degLabel', {'deg': a})),
-                    selected: _angle == a,
-                    onSelected: _compared
-                        ? null
-                        : (_) => setState(() {
-                            _angle = a;
-                            _tried.add(a);
-                          }),
-                  ),
-              ],
+            Slider(
+              key: const Key('refl-slider'),
+              min: 0,
+              max: (d.angles.length - 1).toDouble(),
+              divisions: d.angles.length - 1,
+              value: (d.angles.indexOf(_aim ?? d.angles.first)).toDouble(),
+              label: d.text('degLabel', {'deg': _aim ?? d.angles.first}),
+              onChanged: _compared
+                  ? null
+                  : (v) => setState(() => _aim = d.angles[v.round()]),
+            ),
+            Text(
+              d.text('aimNow', {'deg': _aim ?? d.angles.first}),
+              key: const Key('refl-aim'),
+            ),
+            LxButton.secondary(
+              key: const Key('refl-measure'),
+              expand: false,
+              onPressed: _compared
+                  ? null
+                  : () => setState(() {
+                      _angle = _aim ?? d.angles.first;
+                      _tried.add(_angle!);
+                    }),
+              label: d.text('measure'),
             ),
             LxButton.primary(
               key: const Key('refl-compare'),
