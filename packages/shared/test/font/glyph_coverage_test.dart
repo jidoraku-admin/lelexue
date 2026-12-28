@@ -78,6 +78,11 @@ Set<int> _cmap(Uint8List b) {
   return out;
 }
 
+/// 文本里需要字体子集负责、但两个字重里缺字形的字符。
+Iterable<int> _outOfFont(String text, Set<int> cm, Set<int> cmBold) =>
+    text.runes
+        .where((r) => _inScope(r) && !(cm.contains(r) && cmBold.contains(r)));
+
 void main() {
   const fonts = [
     'assets/fonts/NotoSansSC-Regular-subset.ttf',
@@ -93,9 +98,11 @@ void main() {
         0x2074, 0x2075, 0x2076, 0x2077, 0x2078, 0x2079, 0x207A, 0x207B,
       ];
       final miss = need.where((c) => !cm.contains(c)).toList();
-      expect(miss, isEmpty,
-          reason:
-              '$f 缺 ${miss.map((c) => 'U+${c.toRadixString(16)}').join(' ')}');
+      expect(
+        miss,
+        isEmpty,
+        reason: '$f 缺 ${miss.map((c) => 'U+${c.toRadixString(16)}').join(' ')}',
+      );
     }
   });
 
@@ -129,13 +136,13 @@ void main() {
         text = text
             .split('\n')
             .where(
-                (l) => !l.trimLeft().startsWith('//') && !l.contains('RegExp('))
+              (l) => !l.trimLeft().startsWith('//') && !l.contains('RegExp('),
+            )
             .map((l) => l.replaceFirst(RegExp(r'\s//\s.*\$'), ''))
             .join('\n');
       }
-      for (final r in text.runes) {
-        if (!_inScope(r)) continue; // 拉丁字母、彩色 emoji 交给系统后备字体
-        if (cm.contains(r) && cmBold.contains(r)) continue;
+      // 拉丁字母、彩色 emoji 交给系统后备字体（_inScope 已排除）。
+      for (final r in _outOfFont(text, cm, cmBold)) {
         seen.putIfAbsent(r, () => p);
       }
     }
@@ -149,5 +156,22 @@ void main() {
       reason:
           '字体子集缺字：\n${missing.map((c) => 'U+${c.toRadixString(16).toUpperCase()} ${String.fromCharCode(c)} ← ${seen[c]}').join('\n')}',
     );
+  });
+
+  test('自检：检查器能拦住符号区漏字符（U+26F0 山形符号）', () {
+    final cm = _cmap(File(fonts[0]).readAsBytesSync());
+    final cmBold = _cmap(File(fonts[1]).readAsBytesSync());
+    final miss = _outOfFont(
+      "Text('\u26F0 山 H\u2082O \u{1F600}')",
+      cm,
+      cmBold,
+    ).toSet();
+    expect(
+      miss,
+      contains(0x26F0),
+      reason: '符号区漏字符必须被报出，实际：$miss',
+    );
+    expect(miss.contains(0x2082), isFalse, reason: '下标 2 在子集内，不应误报');
+    expect(miss.contains(0x1F600), isFalse, reason: '彩色 emoji 不归字体子集管');
   });
 }
