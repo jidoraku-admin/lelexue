@@ -13,6 +13,7 @@ import 'package:lelexue_math/units/lesson_manifest.dart';
 import 'package:lelexue_math/units/lesson_pages.dart';
 import 'package:lelexue_math/units/lesson_progress.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LxButton, LxTheme;
 
 const _path = 'assets/pep/g3a/data/math-g3-unit03-build-items.json';
 const _sizes = [Size(390, 844), Size(360, 640)];
@@ -29,6 +30,7 @@ Future<void> _pump(WidgetTester t, Size size, List<LengthItem> items) async {
   addTearDown(t.view.reset);
   await t.pumpWidget(
     MaterialApp(
+      theme: LxTheme.theme(),
       home: Scaffold(
         body: LengthPracticePage(items: items, tracker: MasteryTracker()),
       ),
@@ -107,6 +109,29 @@ Future<void> _solve(WidgetTester t, LengthItem item) async {
       await _tap(t, item.longerIsFirst ? 'length-pick-a' : 'length-pick-b');
       await build(item.differenceMm, item.allowedUnits);
       await _tap(t, 'length-check');
+  }
+}
+
+/// 正式入口里按钮字体族丢了会只剩数字（汉字不显示）：板上所有按钮里的字都要带共通字体。
+void _expectButtonFonts(WidgetTester t) {
+  final texts = find.descendant(
+    of: find.byWidgetPredicate(
+      (w) =>
+          w is LxButton ||
+          w is FilledButton ||
+          w is TextButton ||
+          w is OutlinedButton,
+    ),
+    matching: find.byType(Text),
+  );
+  expect(texts, findsWidgets);
+  for (final e in texts.evaluate()) {
+    final style = DefaultTextStyle.of(e).style.merge((e.widget as Text).style);
+    expect(
+      style.fontFamily,
+      LxTheme.fontFamily,
+      reason: '按钮文字「${(e.widget as Text).data}」没带共通中文字体',
+    );
   }
 }
 
@@ -352,6 +377,7 @@ void main() {
     testWidgets('$tag 先估后量：估对才开放条块，估错只提示方向，量完并排显示', (t) async {
       final it = _byMode(LengthMode.estimate, kp: 'k001');
       await _pump(t, size, [it]);
+      _expectButtonFonts(t); // 三个估计选项
       expect(
         find.byKey(const Key('length-add-cm')),
         findsNothing,
@@ -380,6 +406,7 @@ void main() {
     testWidgets('$tag 换条：并成一根/拆成十根，换完才算过；材料不够有提示', (t) async {
       final merge = _byMode(LengthMode.exchange, kp: 'k001');
       await _pump(t, size, [merge]);
+      _expectButtonFonts(t); // 换条按钮
       _actionsOnScreen(t, size);
       await _tap(t, 'length-exchange-mm>cm');
       expect(
@@ -440,6 +467,7 @@ void main() {
       }
       expect(find.byKey(const Key('length-done-0')), findsOneWidget);
       expect(find.byKey(const Key('length-done-1')), findsOneWidget);
+      _expectButtonFonts(t); // 「谁更长」两个按钮
       // 点错一次，再点对
       await _tap(t, it.longerIsFirst ? 'length-pick-b' : 'length-pick-a');
       expect(

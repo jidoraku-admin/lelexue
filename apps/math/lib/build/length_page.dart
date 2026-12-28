@@ -119,6 +119,35 @@ int lengthGroupSizeOf(String source) {
   return 5;
 }
 
+/// 估一估、点谁更长、换条用的选择按钮：自带共通中文字体（不靠宿主主题），语义上是可点按的按钮。
+class _ChoiceButton extends StatelessWidget {
+  const _ChoiceButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton(
+    onPressed: onPressed,
+    style: OutlinedButton.styleFrom(
+      minimumSize: const Size(48, 48),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      foregroundColor: LxColors.text,
+      side: const BorderSide(color: LxColors.outline, width: 2),
+      textStyle: const TextStyle(
+        fontFamily: LxTheme.fontFamily,
+        fontSize: 18,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+    child: Text(label),
+  );
+}
+
 class LengthPracticeLoader extends StatelessWidget {
   const LengthPracticeLoader({
     super.key,
@@ -186,6 +215,7 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
   int _index = 0;
   bool _recorded = false;
   bool _completed = false;
+  bool _missed = false; // 最近一次检查是错的（提示 hint 只在这时出现）
   String? _feedback;
   List<String> _placed = [];
 
@@ -288,6 +318,7 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
         _record(ok);
         setState(() {
           _completed = ok;
+          _missed = !ok;
           _feedback = ok
               ? '换对啦！条块和长度都对。'
               : lengthExchangeFeedback(item, _placed);
@@ -296,6 +327,7 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
         final ok = judgeTotal(_placed, _stageTarget, item.allowedUnits).correct;
         _record(ok);
         setState(() {
+          _missed = !ok;
           if (!ok) {
             _feedback = lengthStepFeedback(item, _placed, _stageTarget);
           } else if (_stage == 3) {
@@ -315,6 +347,7 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
         _record(ok);
         setState(() {
           _completed = ok;
+          _missed = !ok;
           _feedback = ok ? '拼对啦！长度正好。' : lengthFeedback(item, _placed);
         });
     }
@@ -325,6 +358,7 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
       _index++;
       _recorded = false;
       _completed = false;
+      _missed = false;
       _feedback = null;
       _placed = [];
       _estimateOk = false;
@@ -350,7 +384,7 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
                 children: [
                   LengthBar(unit: u, scale: scale),
                   const SizedBox(width: 6),
-                  Text(lengthBarLabel[u]!),
+                  Flexible(child: Text(lengthBarLabel[u]!)),
                 ],
               ),
             ),
@@ -366,7 +400,7 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
       key: Key('length-object-${o.name}'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('${o.icon} ${o.name}'.trim()),
+        Text(o.name),
         const SizedBox(height: 4),
         Container(
           width: w < 6 ? 6 : w,
@@ -445,7 +479,7 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
       );
     }
     final item = _item;
-    final hint = _recorded && !_completed ? item.hint : null;
+    final hint = _missed && !_completed ? item.hint : null;
     final isCompare = item.mode == LengthMode.compare;
     final picking = isCompare && _stage == 2;
     return MathPinnedActions(
@@ -469,131 +503,137 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
         child: LayoutBuilder(
           builder: (context, box) {
             final scale = lengthScaleForAll(_items, box.maxWidth - 8);
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (item.mode == LengthMode.estimate &&
-                    item.object != null) ...[
-                  _objectBar(item.object!, item.targetMm, scale),
-                  const SizedBox(height: 8),
-                  if (!_estimateOk) ...[
-                    const Text('先估一估，它大约有多长？'),
-                    const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (var i = 0; i < item.estimateOptions.length; i++)
-                          OutlinedButton(
-                            key: Key('length-estimate-$i'),
-                            onPressed: () => _pickEstimate(i),
-                            child: Text(item.estimateOptions[i]),
-                          ),
-                      ],
-                    ),
-                  ] else
-                    Text(
-                      _completed
-                          ? '你估的：${item.estimateOptions[item.estimateAnswer!]}　量出的：${lengthText(item.targetMm)}'
-                          : '你估的：${item.estimateOptions[item.estimateAnswer!]}。再动手量一量。',
-                      key: const Key('length-estimate-result'),
-                    ),
-                  const SizedBox(height: 8),
-                ] else if (item.mode == LengthMode.measure &&
-                    item.object != null) ...[
-                  _objectBar(item.object!, item.targetMm, scale),
-                  const SizedBox(height: 8),
-                ],
-                if (isCompare) ...[
-                  Text(_stagePrompt, key: const Key('length-stage')),
-                  const SizedBox(height: 6),
-                  for (var i = 0; i < _doneBoards.length; i++)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
-                      child: Column(
-                        key: Key('length-done-$i'),
-                        crossAxisAlignment: CrossAxisAlignment.start,
+            return SizedBox(
+              width: double.infinity,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (item.mode == LengthMode.estimate &&
+                      item.object != null) ...[
+                    _objectBar(item.object!, item.targetMm, scale),
+                    const SizedBox(height: 8),
+                    if (!_estimateOk) ...[
+                      const Text('先估一估，它大约有多长？'),
+                      const SizedBox(height: 6),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
                         children: [
-                          Text(
-                            i == 0
-                                ? (item.object?.name ?? '第一件')
-                                : (item.compareTarget?.name ?? '第二件'),
-                          ),
-                          Wrap(
-                            runSpacing: 2,
-                            children: [
-                              for (final u in _doneBoards[i])
-                                LengthBar(unit: u, scale: scale),
-                            ],
-                          ),
+                          for (var i = 0; i < item.estimateOptions.length; i++)
+                            _ChoiceButton(
+                              key: Key('length-estimate-$i'),
+                              onPressed: () => _pickEstimate(i),
+                              label: item.estimateOptions[i],
+                            ),
                         ],
                       ),
-                    ),
-                ],
-                if (picking) ...[
-                  Wrap(
-                    spacing: 12,
-                    children: [
-                      OutlinedButton(
-                        key: const Key('length-pick-a'),
-                        onPressed: () => _pickLonger(true),
-                        child: Text('${item.object?.name ?? '第一件'}更长'),
+                    ] else
+                      Text(
+                        _completed
+                            ? '你估的：${item.estimateOptions[item.estimateAnswer!]}　量出的：${lengthText(item.targetMm)}'
+                            : '你估的：${item.estimateOptions[item.estimateAnswer!]}。再动手量一量。',
+                        key: const Key('length-estimate-result'),
                       ),
-                      OutlinedButton(
-                        key: const Key('length-pick-b'),
-                        onPressed: () => _pickLonger(false),
-                        child: Text('${item.compareTarget?.name ?? '第二件'}更长'),
-                      ),
-                    ],
-                  ),
-                ] else if (_trayOpen) ...[
-                  Text(
-                    item.mode == LengthMode.limit
-                        ? '点一下条块放到拼板上（最多用 ${item.maxPieces} 块）：'
-                        : '点一下条块放到拼板上（条块长短是真实比例）：',
-                    key: const Key('length-tray-label'),
-                  ),
-                  const SizedBox(height: 6),
-                  _tray(item, scale),
-                  if (item.mode == LengthMode.exchange) ...[
+                    const SizedBox(height: 8),
+                  ] else if (item.mode == LengthMode.measure &&
+                      item.object != null) ...[
+                    _objectBar(item.object!, item.targetMm, scale),
+                    const SizedBox(height: 8),
+                  ],
+                  if (isCompare) ...[
+                    Text(_stagePrompt, key: const Key('length-stage')),
                     const SizedBox(height: 6),
+                    for (var i = 0; i < _doneBoards.length; i++)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Column(
+                          key: Key('length-done-$i'),
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              i == 0
+                                  ? (item.object?.name ?? '第一件')
+                                  : (item.compareTarget?.name ?? '第二件'),
+                            ),
+                            Wrap(
+                              runSpacing: 2,
+                              children: [
+                                for (final u in _doneBoards[i])
+                                  LengthBar(unit: u, scale: scale),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                  if (picking) ...[
                     Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
+                      spacing: 12,
                       children: [
-                        for (final r in item.exchange)
-                          OutlinedButton(
-                            key: Key('length-exchange-$r'),
-                            onPressed: _completed ? null : () => _exchange(r),
-                            child: Text(lengthExchangeLabel(r)),
-                          ),
+                        _ChoiceButton(
+                          key: const Key('length-pick-a'),
+                          onPressed: () => _pickLonger(true),
+                          label: '${item.object?.name ?? '第一件'}更长',
+                        ),
+                        _ChoiceButton(
+                          key: const Key('length-pick-b'),
+                          onPressed: () => _pickLonger(false),
+                          label: '${item.compareTarget?.name ?? '第二件'}更长',
+                        ),
                       ],
                     ),
+                  ] else if (_trayOpen) ...[
+                    Text(
+                      item.mode == LengthMode.limit
+                          ? '点一下条块放到拼板上（最多用 ${item.maxPieces} 块）：'
+                          : '点一下条块放到拼板上（条块长短是真实比例）：',
+                      key: const Key('length-tray-label'),
+                    ),
+                    const SizedBox(height: 6),
+                    _tray(item, scale),
+                    if (item.mode == LengthMode.exchange) ...[
+                      const SizedBox(height: 6),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final r in item.exchange)
+                            _ChoiceButton(
+                              key: Key('length-exchange-$r'),
+                              onPressed: _completed ? null : () => _exchange(r),
+                              label: lengthExchangeLabel(r),
+                            ),
+                        ],
+                      ),
+                    ],
+                    const SizedBox(height: 12),
+                    _board(
+                      scale,
+                      alignMm:
+                          item.mode == LengthMode.measure && item.object != null
+                          ? item.targetMm
+                          : null,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      _placed.length >= lengthMaxSlots
+                          ? '拼板放满了，点一根条块可以撤回。'
+                          : '点拼板上的条块可以撤回。',
+                    ),
                   ],
-                  const SizedBox(height: 12),
-                  _board(
-                    scale,
-                    alignMm:
-                        item.mode == LengthMode.measure && item.object != null
-                        ? item.targetMm
-                        : null,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    _placed.length >= lengthMaxSlots
-                        ? '拼板放满了，点一根条块可以撤回。'
-                        : '点拼板上的条块可以撤回。',
-                  ),
+                  if (_feedback != null) ...[
+                    const SizedBox(height: 8),
+                    MathEnsureVisible(
+                      child: Text(
+                        _feedback!,
+                        key: const Key('length-feedback'),
+                      ),
+                    ),
+                  ],
+                  if (hint != null)
+                    Text('视视提示：$hint', key: const Key('length-hint')),
                 ],
-                if (_feedback != null) ...[
-                  const SizedBox(height: 8),
-                  MathEnsureVisible(
-                    child: Text(_feedback!, key: const Key('length-feedback')),
-                  ),
-                ],
-                if (hint != null)
-                  Text('视视提示：$hint', key: const Key('length-hint')),
-              ],
+              ),
             );
           },
         ),
