@@ -59,9 +59,13 @@ class ObservationSimView extends StatefulWidget {
     required this.trial,
     required this.service,
     required this.ui,
+    this.onPlayed,
   });
 
   final ObservationTrial trial;
+
+  /// 学生点「放小车」时回调（PH-IN-163：自己放小车，才算观察过这一档）。
+  final VoidCallback? onPlayed;
 
   /// 固定文案，来自 ch01_observation.json 的 ui 块（PH-IN-24）。
   final Map<String, dynamic> ui;
@@ -108,6 +112,7 @@ class _ObservationSimViewState extends State<ObservationSimView>
   }
 
   void _play() {
+    widget.onPlayed?.call();
     _stop();
     _model.reset();
     if (MediaQuery.of(context).disableAnimations) {
