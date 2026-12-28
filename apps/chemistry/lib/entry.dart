@@ -19,6 +19,7 @@ import 'slices/fragment_words/fragment_words_page.dart';
 import 'slices/pour_sort/balance_level_page.dart';
 import 'slices/valence/valence_build_page.dart';
 import 'slices/gas_trial/oxygen_maker_page.dart';
+import 'slices/sim_trial/sim_trial_page.dart';
 import 'slices/practice_lab/air_station_page.dart';
 import 'slices/practice_lab/atom_model_page.dart';
 import 'slices/water_filter/water_filter_page.dart';
@@ -555,19 +556,18 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             },
           ),
         );
-      case 'trial':
-        // 实践活动 5、6 试验：自选做法、试运行看结果再改；def.page 为 trial-<名字>，数据在 chemistry_trial_<名字>.json。
+      case 'sim':
+        // 实践活动 5、6：可调参数的小模拟，def.page 为 sim-lowcarbon / sim-fuel。
         return Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: _EntryCard(
             label: experimentLabel(def.label),
             onTap: () async {
-              final spec = await loadTrial(
-                chemistryBundle,
-                def.page.replaceFirst('trial-', ''),
+              await _open(
+                () => def.page == 'sim-fuel'
+                    ? HomeFuelPage(scoring: _scoring)
+                    : LowCarbonPage(scoring: _scoring),
               );
-              if (!mounted) return;
-              await _open(() => OxygenMakerPage(scoring: _scoring, spec: spec));
             },
           ),
         );
@@ -1182,10 +1182,14 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       if (level == 2) {
         for (final def in lesson.entries.where((e) => e.kind == 'basket2')) {
           final label = stepLabel(2, def.label);
+          // 只考记忆的应用篮题：practiceIds 里列了它的 page 就归练一练。
+          final zone = lesson.practiceIds.contains(def.page)
+              ? practiceButtons
+              : buttons;
           if (chemistryUnlockAll || _scoring.isMastered(_u1DropPoint, 1)) {
-            buttons.add(_entryButton(def)!);
+            zone.add(_entryButton(def)!);
           } else {
-            buttons.add(_lockedButton(label, 1, level: 2));
+            zone.add(_lockedButton(label, 1, level: 2));
           }
         }
       }
@@ -1232,12 +1236,16 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         continue;
       }
       final label = stepLabel(level, lessonShortName(lesson));
+      // 按课补的三选一若只考记忆，practiceIds 里写 extra-$level 就归练一练。
+      final extraZone = lesson.practiceIds.contains('extra-$level')
+          ? practiceButtons
+          : buttons;
       if (!gate.unlockAll &&
           lessonStepLocked(level, step, lessonPool, _scoring)) {
-        buttons.add(_lockedButton(label, level - 1, level: level));
+        extraZone.add(_lockedButton(label, level - 1, level: level));
         continue;
       }
-      buttons.add(
+      extraZone.add(
         _button(
           label,
           level: level,

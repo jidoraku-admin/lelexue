@@ -195,9 +195,6 @@ class LxTheme {
           ),
         ),
       ),
-      chipTheme: const ChipThemeData(
-        labelStyle: TextStyle(fontFamily: fontFamily, fontSize: 14, color: LxColors.text),
-      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: const Color(0xFFEEF1F8),
