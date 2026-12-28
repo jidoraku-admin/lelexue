@@ -46,4 +46,38 @@ void main() {
       expect(bottles(), before, reason: '放进 ${it.label} 后');
     }
   });
+
+  testWidgets('矮屏 360×560：前几件物品一开始就露得出来、点得到', (t) async {
+    final level = parsePourLevels(
+      File('assets/rj/g9a/data/chemistry_pour_sort.json').readAsStringSync(),
+    ).first;
+    t.view.physicalSize = const Size(360, 560);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      MaterialApp(
+        home: PourSortPage(
+          scoring: ChemistryScoring(userId: UserId('u')),
+          level: level,
+        ),
+      ),
+    );
+    await t.pump();
+    for (final it in level.items.take(3)) {
+      final r = t.getRect(find.byKey(Key('ps-item-${it.id}')));
+      expect(r.bottom <= 560, isTrue, reason: '${it.label} $r');
+    }
+    for (final b in level.bottles) {
+      final r = t.getRect(find.byKey(Key('ps-bottle-${b.id}')));
+      expect(r.bottom <= 560 && r.top >= 0, isTrue, reason: '${b.id} $r');
+    }
+    // 其余物品可在物品区里滚动到。
+    final last = level.items.last;
+    await t.ensureVisible(find.byKey(Key('ps-item-${last.id}')));
+    await t.pump();
+    expect(
+      t.getRect(find.byKey(Key('ps-item-${last.id}'))).bottom <= 560,
+      isTrue,
+    );
+  });
 }
