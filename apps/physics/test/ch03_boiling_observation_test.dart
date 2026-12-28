@@ -24,11 +24,38 @@ void main() {
 
   Future<void> reachBoiling(WidgetTester tester) async {
     for (var i = 0; i < 5; i++) {
+      await tester.ensureVisible(find.byKey(const Key('boil-record')));
+      await tester.tap(find.byKey(const Key('boil-record')));
+      await tester.pump();
       await tester.ensureVisible(find.byKey(const Key('boil-next')));
       await tester.tap(find.byKey(const Key('boil-next')));
       await tester.pump();
     }
+    // 最后一个点也要自己记下，才能对照
+    await tester.ensureVisible(find.byKey(const Key('boil-record')));
+    await tester.tap(find.byKey(const Key('boil-record')));
+    await tester.pump();
   }
+
+  testWidgets('PH-IN-163：没记下温度不能继续加热；记下后才可前进', (tester) async {
+    tall(tester);
+    await tester.pumpWidget(
+      MaterialApp(home: Ch03BoilingObservationPage(observation: obs)),
+    );
+    await tester.tap(find.byKey(const Key('boil-predict-constant')));
+    await tester.pump();
+    await tester.ensureVisible(find.byKey(const Key('boil-next')));
+    expect(
+      tester.widget<LxButton>(find.byKey(const Key('boil-next'))).onPressed,
+      isNull,
+    );
+    await tester.tap(find.byKey(const Key('boil-record')));
+    await tester.pump();
+    expect(
+      tester.widget<LxButton>(find.byKey(const Key('boil-next'))).onPressed,
+      isNotNull,
+    );
+  });
 
   group('沸腾观测关纯逻辑', () {
     test('数据：11 个点，前 5 分钟升温，之后保持 100 ℃', () {

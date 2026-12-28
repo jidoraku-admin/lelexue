@@ -64,8 +64,13 @@ void main() {
     expect(calls, isEmpty);
     await tester.tap(find.byKey(Key('obs-predict-${s.correctTrend.name}')));
     await tester.pump();
+    await tester.ensureVisible(find.byKey(const Key('obs-sim-play')));
+    await tester.tap(find.byKey(const Key('obs-sim-play')));
+    await tester.pump();
     final slider = tester.widget<Slider>(find.byKey(const Key('obs-slider')));
     slider.onChanged!((s.trials.length - 1).toDouble());
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('obs-sim-play')));
     await tester.pump();
     await tester.ensureVisible(find.byKey(const Key('obs-compare')));
     await tester.tap(find.byKey(const Key('obs-compare')));

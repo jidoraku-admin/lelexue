@@ -41,6 +41,8 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
   SpeedTrend? _prediction;
   int _index = 0;
   final Set<int> _seen = {0};
+  // 亲手放过小车的档位（PH-IN-163）。
+  final Set<int> _played = {};
   bool _compared = false;
 
   ObservationScenario get _s => widget.scenario;
@@ -60,7 +62,7 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
   }
 
   void _compare() {
-    if (_seen.length < 2 || _compared) return;
+    if (_played.length < 2 || _compared) return;
     setState(() => _compared = true);
   }
 
@@ -70,14 +72,24 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
     final children = <Widget>[
       Text(_s.prompt),
       const SizedBox(height: 12),
-      Wrap(
-        spacing: 8,
+      Row(
         children: [
           for (final p in SpeedTrend.values)
-            LxButton.secondary(
-              key: Key('obs-predict-${p.name}'),
-              onPressed: _predicted ? null : () => _predict(p),
-              label: p.label(widget.ui),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: KeyedSubtree(
+                  key: Key('obs-predict-${p.name}'),
+                  child: ChoiceTile(
+                    subject: 'physics',
+                    label: p.label(widget.ui),
+                    state: _prediction == p
+                        ? ChoiceState.selected
+                        : ChoiceState.normal,
+                    onTap: _predicted ? null : () => _predict(p),
+                  ),
+                ),
+              ),
             ),
         ],
       ),
@@ -110,14 +122,15 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
           trial: trial,
           service: widget.animationService,
           ui: widget.ui,
+          onPlayed: () => setState(() => _played.add(trial.level)),
         ),
         const SizedBox(height: 8),
         LxButton.primary(
           key: const Key('obs-compare'),
-          onPressed: (_seen.length >= 2 && !_compared) ? _compare : null,
+          onPressed: (_played.length >= 2 && !_compared) ? _compare : null,
           label: _t('compare'),
         ),
-        if (_seen.length < 2) Text(_t('needTwoLevels')),
+        if (_played.length < 2) Text(_t('needTwoLevels')),
         if (_compared) ...[
           const SizedBox(height: 12),
           Text(key: const Key('obs-conclusion'), _s.conclusion(_prediction!, widget.ui)),
@@ -139,6 +152,7 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
                 _seen
                   ..clear()
                   ..add(0);
+                _played.clear();
                 _compared = false;
               }),
               onBackToLesson: () => Navigator.of(context).maybePop(),
