@@ -149,30 +149,12 @@ class SubjectModule {
   }
 }
 
-/// 英语入口暂未接收 renewToken（EN-T-714 #8562 在途）；先在此吞掉，合并后改回直接登记
-/// english.buildSubjectEntry（S-81-n）。
-Widget _englishEntry({
-  required UserId userId,
-  required SubjectCode subject,
-  required VoidCallback onExit,
-  Stage? stage,
-  String? Function()? sessionToken,
-  Future<String?> Function(String? failed)? renewToken,
-}) =>
-    english.buildSubjectEntry(
-      userId: userId,
-      subject: subject,
-      onExit: onExit,
-      stage: stage,
-      sessionToken: sessionToken,
-    );
-
 /// 静态注册表，顺序固定：英语、数学、语文、物理、化学。
 const List<SubjectModule> subjectRegistry = [
   SubjectModule(
     code: SubjectCode.english,
     displayName: '英语',
-    stagedEntry: _englishEntry,
+    stagedEntry: english.buildSubjectEntry,
   ),
   SubjectModule(
     code: SubjectCode.math,
