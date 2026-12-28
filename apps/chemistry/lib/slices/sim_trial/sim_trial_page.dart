@@ -76,8 +76,9 @@ class _SimShellState extends State<_SimShell> {
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
-          firstTryCorrect: _tries == 1 ? 1 : 0,
-          total: 1,
+          // 自选做法允许反复试：一次就对满分，改过再对仍算做成（一半）。
+          firstTryCorrect: _tries == 1 ? 2 : 1,
+          total: 2,
           learned: [
             SettlementLearnedItem(
               title: widget.learnedTitle,

@@ -156,7 +156,7 @@ FuelRun runFuel(HomeFuel f, int air, bool ventilated) {
     advice = '空气不够，燃烧不充分会生成有毒的一氧化碳，房间又不通风，危险！先开窗通风，再把进风口开大。';
   } else if (lack > 5) {
     advice = '进风口太小，空气不够，燃料没充分燃烧：火力弱、冒烟、还产生一氧化碳。把进风口开大一点。';
-  } else if (excess > 25) {
+  } else if (excess > 25 && heat < fuelPassHeat) {
     advice = '进风口开得太大，多出来的空气把热量带走了，火力反而变弱，白白浪费燃料。适当关小一点。';
   } else if (!ventilated) {
     advice = '燃烧充分，但用燃料的房间也要保持通风，防止万一不充分燃烧产生的一氧化碳积在室内。打开通风再确认。';
