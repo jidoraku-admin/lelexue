@@ -57,6 +57,7 @@ class _PourSortPageState extends State<PourSortPage>
     duration: const Duration(milliseconds: 1400),
   )..addStatusListener((_) => setState(() {}));
   String? _fxBottle;
+  String? _fxItem;
   String _fxKind = '';
 
   GlobalKey _ik(String id) => _itemKeys.putIfAbsent(id, GlobalKey.new);
@@ -130,6 +131,7 @@ class _PourSortPageState extends State<PourSortPage>
         (_in[b.id] ??= []).add(item);
         if (item.fx.isNotEmpty) {
           _fxBottle = b.id;
+          _fxItem = item.id;
           _fxKind = item.fx;
           _fx.forward(from: 0);
         }
@@ -527,14 +529,54 @@ class _PourSortPageState extends State<PourSortPage>
                                               )
                                             : Stack(
                                                 children: [
-                                                  InstrumentArt(
-                                                    LabInstrument.values.byName(
-                                                      i.art,
+                                                  AnimatedBuilder(
+                                                    animation: _fx,
+                                                    builder: (_, child) {
+                                                      final on =
+                                                          i.id == _fxItem &&
+                                                          _fx.isAnimating;
+                                                      return Transform.scale(
+                                                        scale: on
+                                                            ? 1 +
+                                                                  0.8 *
+                                                                      math.sin(
+                                                                        math.pi *
+                                                                            _fx.value,
+                                                                      )
+                                                            : 1,
+                                                        child: child,
+                                                      );
+                                                    },
+                                                    child: InstrumentArt(
+                                                      LabInstrument.values
+                                                          .byName(i.art),
+                                                      size: 30,
+                                                      fill: i.artFill,
+                                                      flame: i.artFlame,
                                                     ),
-                                                    size: 30,
-                                                    fill: i.artFill,
-                                                    flame: i.artFlame,
                                                   ),
+                                                  // 刚放进去的这一项：后果就在这张药品／试管图上演示（放大、变色、起泡）。
+                                                  if (i.id == _fxItem &&
+                                                      i.fx.isNotEmpty &&
+                                                      _fx.isAnimating)
+                                                    Positioned.fill(
+                                                      child: IgnorePointer(
+                                                        child: AnimatedBuilder(
+                                                          animation: _fx,
+                                                          builder: (_, _) =>
+                                                              CustomPaint(
+                                                                key: Key(
+                                                                  'ps-item-fx-${i.id}',
+                                                                ),
+                                                                painter:
+                                                                    _FxPainter(
+                                                                      i.fx,
+                                                                      _fx.value,
+                                                                    ),
+                                                              ),
+                                                        ),
+                                                      ),
+                                                    ),
                                                   // 后果直接画在药品图上，留作记号。
                                                   if (i.fx.isNotEmpty &&
                                                       i.fx != 'ok')
