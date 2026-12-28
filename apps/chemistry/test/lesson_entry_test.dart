@@ -39,8 +39,10 @@ void main() {
     expect(l1.coversPlay('chemistry.g9.v1.u04.k003', 3), isTrue);
     expect(l1.coversPlay('chemistry.g9.v1.u04.k003', 1), isFalse);
     expect(l1.coversPlay('chemistry.g9.v1.u04.k001', 2), isFalse);
-    expect(lessonsOfUnit(1).first.coversPlay('chemistry.g9.v1.u01.k001', 1),
-        isFalse);
+    expect(
+      lessonsOfUnit(1).first.coversPlay('chemistry.g9.v1.u01.k001', 1),
+      isFalse,
+    );
   });
 
   test('课题3 有三个分类篮入口，题目存在且知识点与目录一致', () {

@@ -150,9 +150,17 @@ String _advice(
   if (clarity >= s.passClarity && speed < s.passSpeed) {
     return '水够清了，但流得太慢。检查有没有堵住的层，把挡大颗粒的材料放在前面。';
   }
-  if (color > 5) return '水还带黄色、有异味，试试加一层能吸附色素的材料。';
+  if (color > 5) {
+    if (stack.any((l) => l.colorOut > 0)) {
+      return '水里的色素没吸附干净，细小颗粒糊住了吸附层：把挡颗粒的材料放在吸附层前面再试。';
+    }
+    return '水还带黄色、有异味，试试加一层能吸附色素的材料。';
+  }
   if (big > 8) return '水里还有较多大颗粒，试试在最上面加一层缝隙大的材料。';
   if (fine > 8) return '水里还有细小颗粒，试试加一层缝隙小的材料。';
+  if (stack.length == 1) {
+    return '只有一层，大小颗粒和色素没法都处理：再加几层分工不同的材料试试。';
+  }
   return '再调整一下层的搭配或顺序，试试看。';
 }
 

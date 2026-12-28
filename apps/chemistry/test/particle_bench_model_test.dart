@@ -9,7 +9,6 @@ List<ParticleTask> _real() => parseParticleTasks(
 
 ParticleTask _byId(String id) => _real().firstWhere((t) => t.id == id);
 
-
 /// 搭化学式的个数规则（已改走拖拽搭建，数据里不再有）：仅作粒子台判定与页面的测试夹具。
 const _co2Raw =
     '{"tasks":[{"id":"particle-u04-formula","knowledgePointId":"chemistry.g9.v1.u04.k007","title":"积木搭化学式：搭出一个二氧化碳分子","explain":"一个二氧化碳分子由 1 个碳原子和 2 个氧原子构成。",'

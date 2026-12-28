@@ -16,8 +16,11 @@ void main() {
     final seen = <String, String>{};
     for (final q in qs) {
       final key = '${q['prompt']}|${(q['options'] as List).join('/')}';
-      expect(seen.containsKey(key), isFalse,
-          reason: '${q['id']} 与 ${seen[key]} 题干选项全同');
+      expect(
+        seen.containsKey(key),
+        isFalse,
+        reason: '${q['id']} 与 ${seen[key]} 题干选项全同',
+      );
       seen[key] = q['id'] as String;
     }
   });

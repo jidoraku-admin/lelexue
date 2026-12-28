@@ -58,8 +58,11 @@ void main() {
     if (s == null && t == null) return;
     expect(e['status'], '已定稿', reason: '$where 待片不得写起止');
     expect(s is num && s >= 0, isTrue, reason: '$where startSec');
-    expect(t is num && s is num && t > s, isTrue,
-        reason: '$where endSec 须大于 startSec');
+    expect(
+      t is num && s is num && t > s,
+      isTrue,
+      reason: '$where endSec 须大于 startSec',
+    );
   }
 
   test('清单与课表逐课一致，无缺无多', () {
@@ -69,13 +72,24 @@ void main() {
 
   test('每个条目状态合规', () {
     for (final e in entries) {
-      checkFilm(e['lessonId'] as String, e['explainFilm'] as Map<String, dynamic>);
-      checkRange(e['lessonId'] as String, e['explainFilm'] as Map<String, dynamic>);
+      checkFilm(
+        e['lessonId'] as String,
+        e['explainFilm'] as Map<String, dynamic>,
+      );
+      checkRange(
+        e['lessonId'] as String,
+        e['explainFilm'] as Map<String, dynamic>,
+      );
     }
     // 决定 0095：单元级条目（绪论、跨学科实践等不属于某一课的整部片），可无
-    for (final f in (m['unitFilms'] as List? ?? const []).cast<Map<String, dynamic>>()) {
+    for (final f
+        in (m['unitFilms'] as List? ?? const []).cast<Map<String, dynamic>>()) {
       final who = '${f['unit']} ${f['title']}';
-      expect((f['title'] as String? ?? '').isNotEmpty, isTrue, reason: '$who 片名');
+      expect(
+        (f['title'] as String? ?? '').isNotEmpty,
+        isTrue,
+        reason: '$who 片名',
+      );
       checkFilm(who, f['film'] as Map<String, dynamic>);
       checkRange(who, f['film'] as Map<String, dynamic>);
     }
@@ -85,10 +99,14 @@ void main() {
   });
 
   test('起止秒数检查能识别不合规条目（决定 0095）', () {
-    expect(() => checkRange('x', {'status': '待片', 'startSec': 1, 'endSec': 2}),
-        throwsA(isA<TestFailure>()));
-    expect(() => checkRange('x', {'status': '已定稿', 'startSec': 5, 'endSec': 5}),
-        throwsA(isA<TestFailure>()));
+    expect(
+      () => checkRange('x', {'status': '待片', 'startSec': 1, 'endSec': 2}),
+      throwsA(isA<TestFailure>()),
+    );
+    expect(
+      () => checkRange('x', {'status': '已定稿', 'startSec': 5, 'endSec': 5}),
+      throwsA(isA<TestFailure>()),
+    );
     checkRange('x', {'status': '已定稿', 'startSec': 0, 'endSec': 12.5});
     checkRange('x', {'status': '待片'});
   });
@@ -96,8 +114,9 @@ void main() {
   test('输出已接入/待片课次清单', () {
     final done = <String>[], wait = <String>[];
     for (final e in entries) {
-      ((e['explainFilm'] as Map)['status'] == '已定稿' ? done : wait)
-          .add(e['lessonId'] as String);
+      ((e['explainFilm'] as Map)['status'] == '已定稿' ? done : wait).add(
+        e['lessonId'] as String,
+      );
     }
     // ignore: avoid_print
     print('已接入 ${done.length}：$done\n待片 ${wait.length}：$wait');
@@ -105,11 +124,13 @@ void main() {
   });
 
   Map<String, dynamic> appCopy() => {
-        for (final e in (jsonDecode(
-          File('assets/rj/g9a/learn/film_manifest.json').readAsStringSync(),
-        )['lessons'] as List))
-          (e as Map)['lessonId'] as String: e['explainFilm'],
-      };
+    for (final e
+        in (jsonDecode(
+              File('assets/rj/g9a/learn/film_manifest.json').readAsStringSync(),
+            )['lessons']
+            as List))
+      (e as Map)['lessonId'] as String: e['explainFilm'],
+  };
 
   test('应用内清单副本与 docs/data 清单逐课状态、版本、文件名、起止秒数一致', () {
     final app = appCopy();
@@ -117,27 +138,21 @@ void main() {
     for (final e in entries) {
       final a = app[e['lessonId']] as Map;
       final d = e['explainFilm'] as Map;
-      for (final k in [
-        'status',
-        'version',
-        'fileName',
-        'startSec',
-        'endSec',
-      ]) {
+      for (final k in ['status', 'version', 'fileName', 'startSec', 'endSec']) {
         expect(a[k], d[k], reason: '${e['lessonId']} $k');
       }
     }
   });
 
   test('学习页讲解库读清单：已定稿就放行（自查定稿标记、清单文件名、起止秒数），待片不给片', () {
-    final scripts =
-        File('assets/rj/g9a/learn/explain_scripts.json').readAsStringSync();
+    final scripts = File('assets/rj/g9a/learn/explain_scripts.json')
+        .readAsStringSync();
     String short(String id) => id.split('.').skip(3).join('.');
     final lib = parseExplainScripts(
       scripts,
       short,
-      manifestRaw:
-          File('assets/rj/g9a/learn/film_manifest.json').readAsStringSync(),
+      manifestRaw: File('assets/rj/g9a/learn/film_manifest.json')
+          .readAsStringSync(),
     );
     for (final e in entries) {
       final id = e['lessonId'] as String;
@@ -158,8 +173,8 @@ void main() {
   });
 
   test('放行只看清单：讲解稿里的片是占位也放行；清单待片不给片；没有清单时占位片不放行', () {
-    final scripts =
-        File('assets/rj/g9a/learn/explain_scripts.json').readAsStringSync();
+    final scripts = File('assets/rj/g9a/learn/explain_scripts.json')
+        .readAsStringSync();
     String short(String id) => id.split('.').skip(3).join('.');
     const id = 'chemistry.g9.v1.u02.l1';
     final fake = jsonEncode({
