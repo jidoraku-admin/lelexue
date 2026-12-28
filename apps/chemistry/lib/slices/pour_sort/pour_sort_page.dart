@@ -507,18 +507,32 @@ class _PourSortPageState extends State<PourSortPage>
                             if (cloudy)
                               const Text('放错了', key: Key('ps-cloudy')),
                             // 瓶子高度固定：放进的物品在瓶里滚动看，瓶子不再变高。
+                            // C-IN-208：瓶里不再堆小字（被截断、看不清），
+                            // 放进去的物品只留小图（无图的物品留一个点），整句话在上方反馈里讲。
                             Expanded(
                               child: SingleChildScrollView(
-                                child: Column(
+                                child: Wrap(
+                                  alignment: WrapAlignment.center,
+                                  spacing: 6,
+                                  runSpacing: 4,
                                   children: [
                                     for (final i in got)
-                                      Text(
-                                        i.label,
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(
-                                          color: LxColors.text,
-                                          fontSize: 12,
-                                        ),
+                                      Semantics(
+                                        label: '已放入：${i.label}',
+                                        child: i.art.isEmpty
+                                            ? const Icon(
+                                                Icons.circle,
+                                                size: 14,
+                                                color: LxColors.textSecondary,
+                                              )
+                                            : InstrumentArt(
+                                                LabInstrument.values.byName(
+                                                  i.art,
+                                                ),
+                                                size: 30,
+                                                fill: i.artFill,
+                                                flame: i.artFlame,
+                                              ),
                                       ),
                                   ],
                                 ),

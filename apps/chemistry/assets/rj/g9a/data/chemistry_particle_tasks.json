@@ -266,6 +266,211 @@
           "hint": "数一数：左右两边每种原子的个数相等了吗？系数要取最简整数。"
         }
       ]
+    },
+    {
+      "id": "atom-u03-c",
+      "knowledgePointId": "chemistry.g9.v1.u03.k004",
+      "title": "搭原子：碳原子（核电荷数 6）",
+      "groupSize": 1,
+      "mode": "atom",
+      "safety": "",
+      "explain": "原子由原子核和核外电子构成，原子核里有带正电的质子和不带电的中子。碳原子核电荷数是 6，有 6 个质子；原子不显电性，所以电子数等于质子数，也是 6 个。",
+      "particles": [
+        {
+          "id": "p",
+          "label": "质子（带正电，在原子核里）"
+        },
+        {
+          "id": "n",
+          "label": "中子（不带电，在原子核里）"
+        },
+        {
+          "id": "e",
+          "label": "电子（带负电，在核外分层排布）"
+        }
+      ],
+      "rules": [
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "p",
+            "count": 6
+          },
+          "hint": "原子核里的质子数就是核电荷数，数一数台面上的质子够不够。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "e",
+            "count": 6
+          },
+          "hint": "原子整体不显电性：电子数要和质子数一样多。"
+        }
+      ]
+    },
+    {
+      "id": "atom-u03-na",
+      "knowledgePointId": "chemistry.g9.v1.u03.k004",
+      "title": "搭原子：钠原子（核电荷数 11）",
+      "groupSize": 1,
+      "mode": "atom",
+      "safety": "",
+      "explain": "钠原子核电荷数是 11，有 11 个质子；原子不显电性，核外有 11 个电子，排成 2、8、1 三层。最外层只有 1 个电子，容易失去。",
+      "particles": [
+        {
+          "id": "p",
+          "label": "质子（带正电，在原子核里）"
+        },
+        {
+          "id": "n",
+          "label": "中子（不带电，在原子核里）"
+        },
+        {
+          "id": "e",
+          "label": "电子（带负电，在核外分层排布）"
+        }
+      ],
+      "rules": [
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "p",
+            "count": 11
+          },
+          "hint": "原子核里的质子数就是核电荷数，数一数台面上的质子够不够。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "e",
+            "count": 11
+          },
+          "hint": "原子整体不显电性：电子数要和质子数一样多。"
+        }
+      ]
+    },
+    {
+      "id": "atom-u03-na-ion",
+      "knowledgePointId": "chemistry.g9.v1.u03.k006",
+      "title": "搭离子：钠原子失去 1 个电子变成钠离子 Na⁺",
+      "groupSize": 1,
+      "mode": "atom",
+      "safety": "",
+      "explain": "钠原子失去最外层 1 个电子后，核电荷数还是 11，电子只剩 10 个，比质子少 1 个，所以带 1 个单位正电荷，成为钠离子 Na⁺。",
+      "particles": [
+        {
+          "id": "p",
+          "label": "质子（带正电，在原子核里）"
+        },
+        {
+          "id": "n",
+          "label": "中子（不带电，在原子核里）"
+        },
+        {
+          "id": "e",
+          "label": "电子（带负电，在核外分层排布）"
+        }
+      ],
+      "rules": [
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "p",
+            "count": 11
+          },
+          "hint": "原子核里的质子数就是核电荷数，数一数台面上的质子够不够。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "e",
+            "count": 10
+          },
+          "hint": "失去 1 个电子后，电子数比原来的钠原子少 1 个，再数一数。"
+        }
+      ]
+    },
+    {
+      "id": "atom-u03-cl-ion",
+      "knowledgePointId": "chemistry.g9.v1.u03.k006",
+      "title": "搭离子：氯原子（核电荷数 17）得到 1 个电子变成氯离子 Cl⁻",
+      "groupSize": 1,
+      "mode": "atom",
+      "safety": "",
+      "explain": "氯原子核电荷数是 17，得到 1 个电子后有 18 个电子，比质子多 1 个，所以带 1 个单位负电荷，成为氯离子 Cl⁻。",
+      "particles": [
+        {
+          "id": "p",
+          "label": "质子（带正电，在原子核里）"
+        },
+        {
+          "id": "n",
+          "label": "中子（不带电，在原子核里）"
+        },
+        {
+          "id": "e",
+          "label": "电子（带负电，在核外分层排布）"
+        }
+      ],
+      "rules": [
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "p",
+            "count": 17
+          },
+          "hint": "原子核里的质子数就是核电荷数，数一数台面上的质子够不够。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "e",
+            "count": 18
+          },
+          "hint": "得到 1 个电子后，电子数比原来的氯原子多 1 个，再数一数。"
+        }
+      ]
+    },
+    {
+      "id": "atom-u03-mg-ion",
+      "knowledgePointId": "chemistry.g9.v1.u03.k006",
+      "title": "搭离子：镁原子（核电荷数 12）失去 2 个电子变成镁离子 Mg²⁺",
+      "groupSize": 1,
+      "mode": "atom",
+      "safety": "",
+      "explain": "镁原子核电荷数是 12，失去最外层 2 个电子后只剩 10 个电子，比质子少 2 个，所以带 2 个单位正电荷，成为镁离子 Mg²⁺。",
+      "particles": [
+        {
+          "id": "p",
+          "label": "质子（带正电，在原子核里）"
+        },
+        {
+          "id": "n",
+          "label": "中子（不带电，在原子核里）"
+        },
+        {
+          "id": "e",
+          "label": "电子（带负电，在核外分层排布）"
+        }
+      ],
+      "rules": [
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "p",
+            "count": 12
+          },
+          "hint": "原子核里的质子数就是核电荷数，数一数台面上的质子够不够。"
+        },
+        {
+          "type": "count_equals",
+          "args": {
+            "particle": "e",
+            "count": 10
+          },
+          "hint": "失去 2 个电子后，电子数比原来的镁原子少 2 个，再数一数。"
+        }
+      ]
     }
   ]
 }

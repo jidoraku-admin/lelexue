@@ -235,8 +235,8 @@
  "storyFilm": {
   "id": "english.pep.g3a.u3.story",
   "title": "脚印是谁的",
-  "url": "en/en-u3-story-01-8e6d85d0-v2.mp4",
-  "durationSec": 64,
+  "url": "en/en-u3-story-01-af5b3596-v6.mp4",
+  "durationSec": 87,
   "subtitles": [
    {
     "startMs": 0,
@@ -250,61 +250,66 @@
    },
    {
     "startMs": 11840,
-    "endMs": 14840,
+    "endMs": 16090,
     "text": "早上好！请进"
    },
    {
-    "startMs": 14840,
-    "endMs": 18340,
+    "startMs": 16090,
+    "endMs": 20920,
     "text": "你有宠物吗？没有"
    },
    {
-    "startMs": 18340,
-    "endMs": 22840,
-    "text": "我有一只小狗"
+    "startMs": 20920,
+    "endMs": 26090,
+    "text": "跟着脚印走到灌木旁"
    },
    {
-    "startMs": 22840,
-    "endMs": 25840,
+    "startMs": 26090,
+    "endMs": 33920,
+    "text": "你有宠物吗？我有小狗"
+   },
+   {
+    "startMs": 33920,
+    "endMs": 39170,
     "text": "我喜欢你的狗。谢谢"
    },
    {
-    "startMs": 25840,
-    "endMs": 34760,
+    "startMs": 39170,
+    "endMs": 50050,
     "text": "还有猫、兔子、鸟和鱼"
    },
    {
-    "startMs": 34760,
-    "endMs": 38300,
+    "startMs": 50050,
+    "endMs": 55220,
     "text": "我们去动物园吧"
    },
    {
-    "startMs": 38300,
-    "endMs": 41550,
+    "startMs": 55220,
+    "endMs": 60010,
     "text": "这是什么？是狐狸"
    },
    {
-    "startMs": 41550,
-    "endMs": 45800,
+    "startMs": 60010,
+    "endMs": 65180,
     "text": "那是什么？是小熊猫"
    },
    {
-    "startMs": 45800,
-    "endMs": 49880,
+    "startMs": 65180,
+    "endMs": 70600,
     "text": "长颈鹿高，大象大"
    },
    {
-    "startMs": 49880,
-    "endMs": 53800,
+    "startMs": 70600,
+    "endMs": 76230,
     "text": "狮子快，鱼很小"
    },
    {
-    "startMs": 53800,
-    "endMs": 61800,
+    "startMs": 76230,
+    "endMs": 85230,
     "text": "动物都是我们的朋友"
    }
   ],
-  "version": 2
+  "version": 6
  },
  "sentenceZh": {
   "What's this?": "这是什么？",

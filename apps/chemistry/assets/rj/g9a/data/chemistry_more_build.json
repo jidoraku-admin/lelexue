@@ -124,7 +124,7 @@
       "knowledgePointId": "chemistry.g9.v1.u02.k001",
       "itemType": "build",
       "level": 2,
-      "title": "B2-3 空气成分饼图",
+      "title": "B2-3 空气成分占比配对",
       "safety": "仅作图表示意，不涉及实验操作。",
       "options": {
         "slots": [
