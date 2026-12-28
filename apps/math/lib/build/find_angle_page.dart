@@ -386,7 +386,14 @@ class _MovableAngleToolState extends State<MovableAngleTool> {
 
   void _drag(Offset p) {
     final d = p - _v;
-    var a = math.atan2(-d.dy, d.dx) * 180 / math.pi;
+    _setDeg(math.atan2(-d.dy, d.dx) * 180 / math.pi);
+  }
+
+  /// MA-192：不方便拖（读屏、手指不稳）时，用「小一点／大一点」一次转 15°。
+  void _step(double delta) => _setDeg(_deg + delta);
+
+  void _setDeg(double v) {
+    var a = v;
     if (a < 5) a = 5;
     if (a > 175) a = 175;
     // 靠近直角时吸附，方便拖到正好。
@@ -446,6 +453,21 @@ class _MovableAngleToolState extends State<MovableAngleTool> {
           ),
         ),
         Text(_label, key: const Key('find-angle-tool-label')),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextButton(
+              key: const Key('find-angle-tool-less'),
+              onPressed: () => _step(-15),
+              child: const Text('角小一点'),
+            ),
+            TextButton(
+              key: const Key('find-angle-tool-more'),
+              onPressed: () => _step(15),
+              child: const Text('角大一点'),
+            ),
+          ],
+        ),
       ],
     );
   }
