@@ -239,7 +239,10 @@ class _T4CurvePageState extends State<T4CurvePage> {
     _played.add(s.id);
     _results.add(_misses == 0);
     _learned.add(
-      SettlementLearnedItem(title: s.substance.name, explanation: s.explain),
+      SettlementLearnedItem(
+        title: s.title.isEmpty ? s.substance.name : s.title,
+        explanation: s.explain,
+      ),
     );
     _tip = null;
     _reason = msg;
