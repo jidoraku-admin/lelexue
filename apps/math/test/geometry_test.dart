@@ -12,6 +12,30 @@ const _path = 'assets/pep/g3a/data/math-g3-unit05-geometry-items.json';
 
 List<GeometryItem> _all() => parseGeometryItems(File(_path).readAsStringSync());
 
+GeometryItem _g(
+  String id,
+  LineKind k, {
+  LineEnd? dir,
+  GeometryMode mode = GeometryMode.target,
+}) => GeometryItem(
+  id: id,
+  knowledgePointId: 'math.g3.v1.u05.k001',
+  prompt: '题 $id',
+  targetKind: k,
+  rayDirection: dir,
+  hint: '提示 $id',
+  mode: mode,
+);
+
+// 旧式（MA-61）目标题：线段、右射线、直线、左射线、线段。
+List<GeometryItem> _legacy() => [
+  _g('a1', LineKind.segment),
+  _g('a2', LineKind.ray, dir: LineEnd.right),
+  _g('a3', LineKind.line),
+  _g('a4', LineKind.ray, dir: LineEnd.left),
+  _g('a5', LineKind.segment),
+];
+
 String _one(Map<String, Object?> over) {
   final base = <String, Object?>{
     'id': 'x1',
@@ -69,7 +93,7 @@ String _feedbackText(WidgetTester t) =>
 
 void main() {
   group('判定', () {
-    final items = _all();
+    final items = _legacy();
     GeometryItem kind(LineKind k, [LineEnd? d]) =>
         items.firstWhere((i) => i.targetKind == k && i.rayDirection == d);
     test('线段：两端都停住才对，任一端延伸判错', () {
@@ -139,12 +163,12 @@ void main() {
   });
 
   group('数据', () {
-    test('asset 能解析，id 不重复，每题可解，三种线型都有', () {
+    test('asset 能解析，id 不重复，每题可解，一组 5 题五种玩法各一', () {
       final items = _all();
       expect(items.length, greaterThanOrEqualTo(5));
       expect(items.map((i) => i.id).toSet().length, items.length);
-      expect(items.map((i) => i.targetKind).toSet().length, 3);
-      for (final i in items) {
+      expect(items.map((i) => i.mode).toSet(), GeometryMode.values.toSet());
+      for (final i in items.where((i) => i.mode != GeometryMode.free)) {
         final solvable = [false, true].any(
           (l) => [false, true].any(
             (r) => judgeGeometry(i, leftExtended: l, rightExtended: r).correct,
@@ -202,7 +226,7 @@ void main() {
   });
 
   test('反馈文案：只说哪一端再想想，不说答案线型', () {
-    final it = _all().firstWhere((i) => i.targetKind == LineKind.line);
+    final it = _legacy().firstWhere((i) => i.targetKind == LineKind.line);
     final f = geometryFeedback(it, leftExtended: true, rightExtended: false);
     expect(f, contains('右边'));
     for (final w in ['直线', '射线', '线段']) {
@@ -220,7 +244,7 @@ void main() {
 
   testWidgets('能进入；摆对后出现「下一题」，摆错只给方向', (t) async {
     final tr = MasteryTracker();
-    await _pump(t, _all(), tracker: tr);
+    await _pump(t, _legacy(), tracker: tr);
     expect(find.byKey(const Key('geometry-prompt')), findsOneWidget);
     expect(find.byKey(const Key('geometry-next')), findsNothing);
     // 第 1 题：线段。起始是两端都延伸（直线），先只收回右端，左端还伸着。
@@ -241,7 +265,7 @@ void main() {
 
   testWidgets('答错有回去看讲解的入口', (t) async {
     var back = 0;
-    await _pump(t, _all(), onBackToLearn: () => back++);
+    await _pump(t, _legacy(), onBackToLearn: () => back++);
     await _tapKey(t, 'geometry-right');
     await _tapKey(t, 'geometry-check');
     await _tapKey(t, 'geometry-learn');
@@ -300,7 +324,7 @@ void main() {
   });
 
   testWidgets('MA-192：起始摆法不是答案——线段题一进来就点「摆好了」是错的', (t) async {
-    final items = _all().where((i) => i.targetKind == LineKind.segment);
+    final items = _legacy().where((i) => i.targetKind == LineKind.segment);
     expect(items, isNotEmpty);
     for (final it in items) {
       await _pump(t, [it]);
