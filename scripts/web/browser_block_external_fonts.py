@@ -53,6 +53,21 @@ def walk(pg, url, shots):
         pg.wait_for_timeout(4000)
         inner = [x for x in pg.evaluate(BTN_JS) if x.strip()]
         print(f"进入「{label.splitlines()[0]}」后按钮:", inner[:8])
+        # deep 参数（或 DEEP=1）：在学科页里按优先级再点两层进课页，并截图。
+        if (os.environ.get("DEEP") or "deep" in sys.argv) and label.startswith(("英语", "数学", "语文", "物理", "化学")):
+            for step in range(2):
+                pick = next((x for k in ("继续学习", "第 1 节", "学 ", "第一单元") for x in inner if k in x), None)
+                if not pick:
+                    break
+                b = pg.locator("flt-semantics[role=button]", has_text=pick.splitlines()[0]).first.bounding_box()
+                if not b:
+                    break
+                pg.mouse.click(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2)
+                pg.wait_for_timeout(4000)
+                inner = [x for x in pg.evaluate(BTN_JS) if x.strip()]
+                print(f"  深入「{pick.splitlines()[0][:20]}」后按钮:", inner[:6])
+                if shots:
+                    pg.screenshot(path=str(shots / f"walk{i}_deep{step}.png"))
         if shots:
             shots.mkdir(parents=True, exist_ok=True)
             pg.screenshot(path=str(shots / f"walk{i}.png"))
