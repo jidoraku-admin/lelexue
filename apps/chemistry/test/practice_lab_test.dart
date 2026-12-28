@@ -7,6 +7,8 @@ import 'package:lelexue_chemistry/slices/practice_lab/air_station_page.dart';
 import 'package:lelexue_chemistry/slices/practice_lab/atom_model_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/testing/lx_font_expect.dart';
+import 'package:shared/widgets/widgets.dart';
 
 AirStationSpec _air() => parseAirStation(
   File('assets/rj/g9a/data/chemistry_air_station.json').readAsStringSync(),
@@ -19,7 +21,7 @@ Future<void> _pump(WidgetTester t, Widget w) async {
   t.view.physicalSize = const Size(700, 2400);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
-  await t.pumpWidget(MaterialApp(home: w));
+  await t.pumpWidget(MaterialApp(theme: LxTheme.theme(), home: w));
 }
 
 void main() {
@@ -80,6 +82,7 @@ void main() {
     await t.pump();
     expect(find.textContaining('二氧化硫（SO₂）：一般'), findsWidgets);
     expect(find.byKey(const Key('as-eval')), findsNothing);
+    expectAllTextUsesLxFont(t, allowed: const {'MaterialIcons'});
     await t.tap(find.byKey(const Key('as-site-factory')));
     await t.pump();
     await t.ensureVisible(find.byKey(const Key('as-eval-road')));
@@ -102,6 +105,8 @@ void main() {
       ),
     );
     expect(find.byKey(const Key('am-final')), findsNothing);
+    // 按钮、选项文字必须走打包字体，否则网页版会去请求 fonts.gstatic（大陆打不开，文字空白）。
+    expectAllTextUsesLxFont(t, allowed: const {'MaterialIcons'});
     await t.tap(find.byKey(const Key('am-model-dalton')));
     await t.pump();
     await t.tap(find.byKey(const Key('am-test-electron')));
