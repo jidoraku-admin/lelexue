@@ -917,27 +917,125 @@ class _Lights extends StatelessWidget {
 
 /// 学→练→闯环节指示条（S-76-c）：默认只是指示（不可点，读屏播报「第几步，共三步」）；
 /// 传 [onSelect] 时才可点，点击跳到对应环节，各科行为一致。
-class LessonPhaseStrip extends StatelessWidget {
+/// [showHints] 为真（且没传 [onSelect]）时（S-80-b）：未解锁的药丸带小锁；点药丸在药丸正下方
+/// 出提示气泡并停留 [hintDuration]，同时「该先做」的当前药丸脉冲亮边。
+class LessonPhaseStrip extends StatefulWidget {
   const LessonPhaseStrip({
     super.key,
     required this.subject,
     required this.phase,
     this.onSelect,
+    this.showHints = false,
   });
+
+  /// 提示气泡停留时长（走查要求至少 2.5 秒）。
+  static const hintDuration = Duration(milliseconds: 3000);
 
   final String subject;
   final int phase;
   final ValueChanged<int>? onSelect;
+  final bool showHints;
+
+  @override
+  State<LessonPhaseStrip> createState() => _LessonPhaseStripState();
+}
+
+class _LessonPhaseStripState extends State<LessonPhaseStrip>
+    with SingleTickerProviderStateMixin {
+  final _links = List.generate(3, (_) => LayerLink());
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 500),
+  );
+  OverlayEntry? _entry;
+  Timer? _timer;
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _entry?.remove();
+    _entry = null;
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  void _hideHint() {
+    _timer?.cancel();
+    _entry?.remove();
+    _entry = null;
+    _pulse.stop();
+    if (mounted) setState(() {});
+  }
+
+  void _tap(int i) {
+    if (widget.onSelect != null) {
+      widget.onSelect!(i);
+      return;
+    }
+    if (!widget.showHints) return;
+    final hint = LessonScaffold.phaseHint(i, widget.phase.clamp(0, 2));
+    if (hint == null) return;
+    _entry?.remove();
+    _entry = OverlayEntry(
+      builder: (_) => Positioned(
+        left: 0,
+        top: 0,
+        child: CompositedTransformFollower(
+          link: _links[i],
+          showWhenUnlinked: false,
+          targetAnchor: Alignment.bottomCenter,
+          followerAnchor: Alignment.topCenter,
+          offset: const Offset(0, 6),
+          child: IgnorePointer(
+            child: Material(
+              color: Colors.transparent,
+              child: Container(
+                key: const Key('lesson-phase-hint'),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF263238),
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: const [
+                    BoxShadow(color: Color(0x33000000), blurRadius: 8),
+                  ],
+                ),
+                child: Text(
+                  hint,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    Overlay.of(context).insert(_entry!);
+    _pulse.repeat(reverse: true);
+    _timer?.cancel();
+    _timer = Timer(LessonPhaseStrip.hintDuration, _hideHint);
+    setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
+    final subject = widget.subject;
+    final phase = widget.phase;
     final color = LxColors.subjectColor(subject);
+    final interactive = widget.onSelect != null || widget.showHints;
+    final hinting = _entry != null;
     return Row(
       children: [
         for (var i = 0; i < 3; i++)
           Expanded(
             child: Semantics(
-              button: onSelect != null,
+              button: interactive,
               selected: i == phase,
               label:
                   '第 ${i + 1} 步，共 3 步：${LessonScaffold.phases[i]}'
@@ -945,32 +1043,62 @@ class LessonPhaseStrip extends StatelessWidget {
                       ? "，当前"
                       : i < phase
                       ? "，已完成"
+                      : widget.showHints
+                      ? "，未解锁"
                       : ""}',
               excludeSemantics: true,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: onSelect == null ? null : () => onSelect!(i),
-                child: Container(
-                  key: Key('lesson-phase-$i'),
-                  height: 32,
-                  margin: EdgeInsets.only(right: i < 2 ? 8 : 0),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: i == phase
-                        ? color
-                        : i < phase
-                        ? LxColors.subjectTint(subject)
-                        : Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Text(
-                    LessonScaffold.phases[i],
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                      color: i == phase
-                          ? Colors.white
-                          : LxColors.subjectTextColor(subject),
+              child: CompositedTransformTarget(
+                link: _links[i],
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: interactive ? () => _tap(i) : null,
+                  child: AnimatedBuilder(
+                    animation: _pulse,
+                    builder: (context, child) => Container(
+                      key: Key('lesson-phase-$i'),
+                      height: 32,
+                      margin: EdgeInsets.only(right: i < 2 ? 8 : 0),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: i == phase
+                            ? color
+                            : i < phase
+                            ? LxColors.subjectTint(subject)
+                            : Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        border: hinting && i == phase
+                            ? Border.all(
+                                color: const Color(0xFFFFB300),
+                                width: 2 + 2 * _pulse.value,
+                              )
+                            : null,
+                      ),
+                      child: child,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (widget.showHints && i > phase)
+                          Padding(
+                            padding: const EdgeInsets.only(right: 4),
+                            child: Icon(
+                              Icons.lock_rounded,
+                              key: Key('lesson-phase-lock-$i'),
+                              size: 14,
+                              color: LxColors.subjectTextColor(subject),
+                            ),
+                          ),
+                        Text(
+                          LessonScaffold.phases[i],
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                            color: i == phase
+                                ? Colors.white
+                                : LxColors.subjectTextColor(subject),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -1008,20 +1136,6 @@ class LessonScaffold extends StatelessWidget {
     if (tapped == current) return null;
     if (tapped < current) return '这一步已完成';
     return tapped == 1 ? '先学完再练' : '先练完再闯';
-  }
-
-  void _defaultPhaseSelect(BuildContext context, int i) {
-    final hint = phaseHint(i, phase.clamp(0, 2));
-    if (hint == null) return;
-    final m = ScaffoldMessenger.of(context);
-    m.clearSnackBars();
-    m.showSnackBar(
-      SnackBar(
-        key: const Key('lesson-phase-hint'),
-        content: Text(hint),
-        duration: const Duration(milliseconds: 1500),
-      ),
-    );
   }
 
   final String subject;
@@ -1085,8 +1199,8 @@ class LessonScaffold extends StatelessWidget {
                 child: LessonPhaseStrip(
                   subject: subject,
                   phase: phase,
-                  onSelect:
-                      onPhaseSelect ?? (i) => _defaultPhaseSelect(context, i),
+                  onSelect: onPhaseSelect,
+                  showHints: onPhaseSelect == null,
                 ),
               ),
               if (total > 0)
