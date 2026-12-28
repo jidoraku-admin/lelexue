@@ -63,6 +63,13 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular-latin.ttf
+          weight: 400
+        - asset: assets/fonts/Roboto-Bold-latin.ttf
+          weight: 700
 
   # 关卡数据（决定 0024）：新增关卡只加数据文件并在 levels.json 登记。
   assets:

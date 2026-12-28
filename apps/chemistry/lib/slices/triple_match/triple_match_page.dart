@@ -77,9 +77,8 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
               'w-${cards.map((x) => x.groupId).toSet().toList()..sort()}';
           if (_scored.add(key)) _record(false, cards.first.groupId);
         }
-        for (final x in cards) {
-          _missed.add(x.groupId);
-        }
+        // 一次凑错只记一组（与记分同一组）：以前三张各算一组，三组的关错一次就 0 星。
+        _missed.add(cards.first.groupId);
         _note = r.wrongNote;
         _reason = null;
       }
@@ -87,13 +86,22 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
     });
   }
 
-  void _record(bool ok, String qid) => widget.scoring.recordAnswer(
-    knowledgePointId: widget.level.knowledgePointId,
-    level: widget.level.level,
-    correct: ok,
-    answeredAt: DateTime.now().toUtc(),
-    questionId: qid,
-  );
+  /// 记分出错不能让页面卡在 setState 里冻结（C-IN-207：3★ 漏传 newContext 曾致冻结），
+  /// 记分失败只丢这一条记录，学生继续玩。
+  void _record(bool ok, String qid) {
+    try {
+      widget.scoring.recordAnswer(
+        knowledgePointId: widget.level.knowledgePointId,
+        level: widget.level.level,
+        newContext: widget.level.level == 3,
+        correct: ok,
+        answeredAt: DateTime.now().toUtc(),
+        questionId: qid,
+      );
+    } on Object catch (e) {
+      debugPrint('记分失败，已跳过：$e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -191,38 +199,47 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
     return Material(
       color: sel ? LxColors.brandAccent : LxColors.background,
       borderRadius: BorderRadius.circular(8),
-      child: InkWell(
-        key: Key('tm-card-${c.id}'),
-        borderRadius: BorderRadius.circular(8),
-        onTap: () => _tap(c),
-        child: Container(
-          constraints: const BoxConstraints(minWidth: 72, minHeight: 56),
-          alignment: Alignment.center,
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            border: Border.all(color: LxColors.textSecondary),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: c.kind == TripleKind.picture
-              ? Semantics(
-                  label: '图：${c.alt.isEmpty ? c.label : c.alt}',
-                  // hub 里资源在包路径下，须用化学资源包读取。
-                  child: DefaultAssetBundle(
+      child: Semantics(
+        // C-IN-200：同组三张卡的读屏/自动化标签带类型前缀且互不相同，选中状态可读，
+        // 按字找卡不会点到另一张而把已选的取消。
+        label: switch (c.kind) {
+          TripleKind.name => '名称：${c.label}',
+          TripleKind.symbol => '符号：${c.label}',
+          TripleKind.picture => '图：${c.alt.isEmpty ? c.label : c.alt}',
+        },
+        button: true,
+        selected: sel,
+        excludeSemantics: true,
+        child: InkWell(
+          key: Key('tm-card-${c.id}'),
+          borderRadius: BorderRadius.circular(8),
+          onTap: () => _tap(c),
+          child: Container(
+            constraints: const BoxConstraints(minWidth: 72, minHeight: 56),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              border: Border.all(color: LxColors.textSecondary),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: c.kind == TripleKind.picture
+                ? DefaultAssetBundle(
+                    // hub 里资源在包路径下，须用化学资源包读取。
                     bundle: chemistryBundle,
                     child: ChemSvg(
                       chemistryAssetPath('images/triple/${c.groupId}.svg'),
                       size: 44,
                     ),
+                  )
+                : Text(
+                    c.label,
+                    style: TextStyle(
+                      color: LxColors.text,
+                      fontSize: big ? 28 : 20,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                )
-              : Text(
-                  c.label,
-                  style: TextStyle(
-                    color: LxColors.text,
-                    fontSize: big ? 28 : 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+          ),
         ),
       ),
     );

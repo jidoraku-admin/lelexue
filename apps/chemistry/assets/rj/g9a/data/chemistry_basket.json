@@ -247,6 +247,306 @@
           "reason": "颜色、状态、密度都是物理性质。"
         }
       ]
+    },
+    {
+      "id": "basket-u04-element",
+      "knowledgePointId": "chemistry.g9.v1.u04.k006",
+      "level": 1,
+      "title": "分类篮：单质与化合物",
+      "groupSize": 6,
+      "baskets": [
+        {
+          "id": "simple",
+          "label": "单质",
+          "hint": "只由一种元素组成的纯净物"
+        },
+        {
+          "id": "compound",
+          "label": "化合物",
+          "hint": "由不同种元素组成的纯净物"
+        }
+      ],
+      "retryHint": "再想想：它是由几种元素组成的？",
+      "explain": "单质只含一种元素；化合物含两种或两种以上的元素。",
+      "items": [
+        {
+          "id": "i1",
+          "label": "氧气 O₂",
+          "basketId": "simple",
+          "reason": "只含氧元素一种元素。"
+        },
+        {
+          "id": "i2",
+          "label": "水 H₂O",
+          "basketId": "compound",
+          "reason": "含氢、氧两种元素。"
+        },
+        {
+          "id": "i3",
+          "label": "铁 Fe",
+          "basketId": "simple",
+          "reason": "只含铁元素一种元素。"
+        },
+        {
+          "id": "i4",
+          "label": "二氧化碳 CO₂",
+          "basketId": "compound",
+          "reason": "含碳、氧两种元素。"
+        },
+        {
+          "id": "i5",
+          "label": "氢气 H₂",
+          "basketId": "simple",
+          "reason": "只含氢元素一种元素。"
+        },
+        {
+          "id": "i6",
+          "label": "氯化钠 NaCl",
+          "basketId": "compound",
+          "reason": "含钠、氯两种元素。"
+        }
+      ]
+    },
+    {
+      "id": "basket-u04-number",
+      "knowledgePointId": "chemistry.g9.v1.u04.k007",
+      "level": 1,
+      "title": "分类篮：化学式里数字的意思",
+      "groupSize": 6,
+      "baskets": [
+        {
+          "id": "molecules",
+          "label": "分子的个数",
+          "hint": "写在化学式前面"
+        },
+        {
+          "id": "atoms",
+          "label": "一个分子里的原子个数",
+          "hint": "写在元素符号右下角"
+        }
+      ],
+      "retryHint": "再想想：这个数字是写在化学式前面，还是元素符号右下角？",
+      "explain": "化学式前面的数字表示分子的个数；元素符号右下角的数字表示一个分子里这种原子的个数。",
+      "items": [
+        {
+          "id": "i1",
+          "label": "2H₂O 中前面的 2",
+          "basketId": "molecules",
+          "reason": "写在化学式前面，表示 2 个水分子。"
+        },
+        {
+          "id": "i2",
+          "label": "H₂O 中 H 右下角的 2",
+          "basketId": "atoms",
+          "reason": "表示一个水分子里有 2 个氢原子。"
+        },
+        {
+          "id": "i3",
+          "label": "3O₂ 中前面的 3",
+          "basketId": "molecules",
+          "reason": "写在化学式前面，表示 3 个氧分子。"
+        },
+        {
+          "id": "i4",
+          "label": "O₂ 中 O 右下角的 2",
+          "basketId": "atoms",
+          "reason": "表示一个氧分子里有 2 个氧原子。"
+        },
+        {
+          "id": "i5",
+          "label": "5CO₂ 中前面的 5",
+          "basketId": "molecules",
+          "reason": "写在化学式前面，表示 5 个二氧化碳分子。"
+        },
+        {
+          "id": "i6",
+          "label": "CO₂ 中 O 右下角的 2",
+          "basketId": "atoms",
+          "reason": "表示一个二氧化碳分子里有 2 个氧原子。"
+        }
+      ]
+    },
+    {
+      "id": "basket-u04-valence",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 1,
+      "title": "分类篮：元素在化合物中显正价还是负价",
+      "groupSize": 6,
+      "baskets": [
+        {
+          "id": "plus",
+          "label": "显正价",
+          "hint": "如氢、金属元素"
+        },
+        {
+          "id": "minus",
+          "label": "显负价",
+          "hint": "如氧、氯"
+        }
+      ],
+      "retryHint": "再想想：氧通常显负价，氢和金属元素通常显正价。",
+      "explain": "在化合物里，氧通常显 −2 价，氢显 +1 价，金属元素显正价；氯化钠中氯显 −1 价。",
+      "items": [
+        {
+          "id": "i1",
+          "label": "H₂O 中的氢元素",
+          "basketId": "plus",
+          "reason": "氢通常显 +1 价。"
+        },
+        {
+          "id": "i2",
+          "label": "H₂O 中的氧元素",
+          "basketId": "minus",
+          "reason": "氧通常显 −2 价。"
+        },
+        {
+          "id": "i3",
+          "label": "NaCl 中的钠元素",
+          "basketId": "plus",
+          "reason": "钠显 +1 价。"
+        },
+        {
+          "id": "i4",
+          "label": "NaCl 中的氯元素",
+          "basketId": "minus",
+          "reason": "氯在氯化钠中显 −1 价。"
+        },
+        {
+          "id": "i5",
+          "label": "MgO 中的镁元素",
+          "basketId": "plus",
+          "reason": "镁显 +2 价。"
+        },
+        {
+          "id": "i6",
+          "label": "MgO 中的氧元素",
+          "basketId": "minus",
+          "reason": "氧显 −2 价。"
+        }
+      ]
+    },
+    {
+      "id": "basket-u04-purify",
+      "knowledgePointId": "chemistry.g9.v1.u04.k002",
+      "level": 1,
+      "title": "分类篮：自来水净化的每一步解决什么问题",
+      "groupSize": 6,
+      "baskets": [
+        {
+          "id": "solid",
+          "label": "除去不溶性杂质",
+          "hint": "让泥沙之类沉下去或挡下来"
+        },
+        {
+          "id": "color",
+          "label": "除去色素和异味",
+          "hint": "靠吸附"
+        },
+        {
+          "id": "germ",
+          "label": "杀灭细菌",
+          "hint": "消毒"
+        }
+      ],
+      "retryHint": "再想想：这一步是把固体挡下来、吸走颜色气味，还是杀菌？",
+      "explain": "自来水厂先沉降、过滤除去不溶性杂质，再用活性炭吸附色素和异味，最后通入氯气等消毒杀菌。",
+      "items": [
+        {
+          "id": "i1",
+          "label": "加入明矾，静置后悬浮的小颗粒沉到底部",
+          "basketId": "solid",
+          "reason": "明矾使水中悬浮的杂质聚集沉降。"
+        },
+        {
+          "id": "i2",
+          "label": "让水流过滤层，浑浊的水变清",
+          "basketId": "solid",
+          "reason": "过滤能除去水中不溶性的杂质。"
+        },
+        {
+          "id": "i3",
+          "label": "水流过活性炭层，黄色褪去",
+          "basketId": "color",
+          "reason": "活性炭疏松多孔，能吸附色素。"
+        },
+        {
+          "id": "i4",
+          "label": "水流过活性炭层，异味消失",
+          "basketId": "color",
+          "reason": "活性炭能吸附异味。"
+        },
+        {
+          "id": "i5",
+          "label": "向水中通入氯气",
+          "basketId": "germ",
+          "reason": "氯气能杀灭水中的细菌，这一步叫消毒。"
+        },
+        {
+          "id": "i6",
+          "label": "自来水厂在水中加入消毒剂",
+          "basketId": "germ",
+          "reason": "消毒剂杀灭水中的细菌。"
+        }
+      ]
+    },
+    {
+      "id": "basket-u04-adsorb",
+      "knowledgePointId": "chemistry.g9.v1.u04.k004",
+      "level": 1,
+      "title": "分类篮：活性炭吸附与蒸馏",
+      "groupSize": 6,
+      "baskets": [
+        {
+          "id": "carbon",
+          "label": "活性炭吸附",
+          "hint": "疏松多孔的炭"
+        },
+        {
+          "id": "distill",
+          "label": "蒸馏",
+          "hint": "加热变水蒸气，再冷凝"
+        }
+      ],
+      "retryHint": "再想想：是靠炭吸走杂质，还是靠加热再冷凝？",
+      "explain": "活性炭吸附只能除去色素和异味；蒸馏能得到几乎不含杂质的蒸馏水，净化程度最高。",
+      "items": [
+        {
+          "id": "i1",
+          "label": "除去水中的色素和异味",
+          "basketId": "carbon",
+          "reason": "活性炭疏松多孔，能吸附色素和异味。"
+        },
+        {
+          "id": "i2",
+          "label": "靠疏松多孔的结构把杂质吸在表面",
+          "basketId": "carbon",
+          "reason": "吸附就是杂质附着在炭的表面。"
+        },
+        {
+          "id": "i3",
+          "label": "仍然留下水中的可溶性杂质",
+          "basketId": "carbon",
+          "reason": "吸附不能除去所有可溶性杂质，水不是纯水。"
+        },
+        {
+          "id": "i4",
+          "label": "把水加热成水蒸气，再冷凝成水",
+          "basketId": "distill",
+          "reason": "蒸馏是先汽化、再冷凝。"
+        },
+        {
+          "id": "i5",
+          "label": "得到几乎不含杂质的蒸馏水",
+          "basketId": "distill",
+          "reason": "蒸馏能除去可溶性杂质，净化程度最高。"
+        },
+        {
+          "id": "i6",
+          "label": "需要在烧瓶里加沸石防暴沸",
+          "basketId": "distill",
+          "reason": "蒸馏加热时加沸石防止暴沸。"
+        }
+      ]
     }
   ]
 }

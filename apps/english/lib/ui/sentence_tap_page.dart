@@ -65,7 +65,10 @@ class _SentenceTapPageState extends State<SentenceTapPage> {
   @override
   void initState() {
     super.initState();
-    _seed = widget.seed;
+    // 每次进来换一批题（seed 为 0 时随机；测试里传固定 seed）。
+    _seed = widget.seed != 0
+        ? widget.seed
+        : DateTime.now().microsecondsSinceEpoch & 0x7fffffff;
   }
 
   @override

@@ -122,6 +122,7 @@ class _FormulaStepState extends State<_FormulaStep> {
       widget.scoring.recordAnswer(
         knowledgePointId: q.knowledgePointId,
         level: q.level,
+        newContext: q.level == 3,
         correct: r.completed,
         answeredAt: DateTime.now().toUtc(),
         questionId: q.id,

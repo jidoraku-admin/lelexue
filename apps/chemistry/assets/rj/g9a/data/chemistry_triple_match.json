@@ -112,43 +112,6 @@
       ]
     },
     {
-      "id": "tm-u03-4",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 1,
-      "title": "三合一消除：更多元素名、符号、图",
-      "explain": "元素种类由质子数（核电荷数）决定，每种元素有固定的名称和符号。",
-      "groups": [
-        {
-          "id": "k",
-          "name": "钾",
-          "symbol": "K",
-          "picture": "🍌",
-          "reason": "钾元素的符号是 K，香蕉等水果含钾。"
-        },
-        {
-          "id": "zn",
-          "name": "锌",
-          "symbol": "Zn",
-          "picture": "🔋",
-          "reason": "锌元素的符号是 Zn，干电池外壳常用锌。"
-        },
-        {
-          "id": "ag",
-          "name": "银",
-          "symbol": "Ag",
-          "picture": "🥄",
-          "reason": "银元素的符号是 Ag，银勺、银饰由银制成。"
-        },
-        {
-          "id": "au",
-          "name": "金",
-          "symbol": "Au",
-          "picture": "👑",
-          "reason": "金元素的符号是 Au，金饰品由金制成。"
-        }
-      ]
-    },
-    {
       "id": "tm-u04-k006",
       "knowledgePointId": "chemistry.g9.v1.u04.k006",
       "level": 1,
@@ -244,10 +207,10 @@
       "knowledgePointId": "chemistry.g9.v1.u05.k009",
       "level": 1,
       "title": "三合一消除：方程式计算的应用",
-      "explain": "应用方程式计算时，质量守恒可求未知质量，代入的必须是纯净物质量，单位也要统一。",
+      "explain": "应用方程式计算时，质量守恒可求未知质量，代入的必须是纯净物的质量，单位也要统一。",
       "groups": [
         {"id": "app-conserve", "name": "质量守恒求质量", "symbol": "生成物 = 反应物总质量 − 其余生成物", "picture": "⚖️", "reason": "反应前后总质量不变，已知反应物总质量和部分生成物质量，就能算出另一种生成物的质量。"},
-        {"id": "app-pure", "name": "代入纯净物质量", "symbol": "纯净物质量 = 样品 × 纯度", "picture": "🧪", "reason": "方程式中的质量比只对纯净物成立，含杂质的样品要先乘纯度再代入。"},
+        {"id": "app-pure", "name": "代入纯净物质量", "symbol": "已知量是某物质的质量", "picture": "🧪", "reason": "方程式中的质量比是纯净物之间的质量比，代入的已知量必须是参加反应或生成的某种纯净物的质量。"},
         {"id": "app-unit", "name": "单位要统一", "symbol": "g 与 g、kg 与 kg", "picture": "📏", "reason": "质量比和已知量单位必须一致，否则比例式列不对，答案会差 1000 倍。"}
       ]
     },
@@ -304,8 +267,8 @@
       "id": "tm-u06-k004",
       "knowledgePointId": "chemistry.g9.v1.u06.k004",
       "level": 1,
-      "title": "三合一消除：碳的氧化物与碳酸盐",
-      "explain": "碳的氧化物有一氧化碳和二氧化碳，含碳酸根的物质叫碳酸盐。",
+      "title": "三合一消除：一氧化碳、二氧化碳、碳酸与碳酸钙",
+      "explain": "一氧化碳、二氧化碳是碳的氧化物；二氧化碳溶于水生成碳酸；大理石、石灰石的主要成分是碳酸钙。",
       "groups": [
         {
           "id": "co",
@@ -747,8 +710,8 @@
       "id": "tm-u07-k008",
       "knowledgePointId": "chemistry.g9.v1.u07.k008",
       "level": 1,
-      "title": "三合一消除：清洁能源与新能源",
-      "explain": "乙醇、沼气（主要成分甲烷）、氢气都能作为新能源：乙醇可由粮食发酵得到，沼气来自秸秆粪便发酵，氢气燃烧只生成水、最清洁。",
+      "title": "三合一消除：乙醇、沼气与氢气",
+      "explain": "乙醇、沼气（主要成分甲烷）、氢气都是教材介绍的新能源：乙醇可由粮食发酵得到，沼气来自秸秆粪便发酵，氢气燃烧只生成水、最清洁。",
       "groups": [
         {
           "id": "c2h5oh",
@@ -1176,39 +1139,15 @@
       ]
     },
     {
-      "id": "tm-u03-k007-d",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 3,
-      "title": "三合一消除：钡、锂、铂的名称与符号",
-      "explain": "元素符号第一个字母大写、第二个字母小写，不要把 Ba、Li、Pt 写成全大写。",
-      "groups": [
-        {"id": "el4-ba", "name": "钡", "symbol": "Ba", "picture": "🎆", "reason": "钡元素的符号是 Ba，第二个字母小写，含钡的化合物在烟花里能发出绿色的光。"},
-        {"id": "el4-li", "name": "锂", "symbol": "Li", "picture": "🔋", "reason": "锂元素的符号是 Li，第二个字母小写，手机和电动车的锂电池里含有锂。"},
-        {"id": "el4-pt", "name": "铂", "symbol": "Pt", "picture": "💍", "reason": "铂元素的符号是 Pt，第二个字母小写，铂俗称白金，常用来做首饰。"}
-      ]
-    },
-    {
       "id": "tm-u03-k007-f",
       "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 4,
+      "level": 3,
       "title": "三合一消除：硅、磷、氟的名称与符号",
       "explain": "元素符号只有一个字母时要大写，硅是 Si（两个字母，第二个小写），磷是 P，氟是 F；别把磷 P 和硫 S 弄混。",
       "groups": [
         {"id": "el6-si", "name": "硅", "symbol": "Si", "picture": "💻", "reason": "硅元素的符号是 Si，第二个字母小写，硅是制作芯片的重要材料。"},
         {"id": "el6-p", "name": "磷", "symbol": "P", "picture": "🔥", "reason": "磷元素的符号是 P，只有一个字母要大写，红磷燃烧会产生大量白烟。"},
         {"id": "el6-f", "name": "氟", "symbol": "F", "picture": "🦷", "reason": "氟元素的符号是 F，只有一个字母要大写，含氟牙膏能帮助预防龋齿。"}
-      ]
-    },
-    {
-      "id": "tm-u03-k007-j",
-      "knowledgePointId": "chemistry.g9.v1.u03.k007",
-      "level": 5,
-      "title": "三合一消除：氯、氦、氖的名称与符号",
-      "explain": "元素符号第一个字母大写、第二个小写：氯是 Cl，氦是 He，氖是 Ne，三个都是两个字母，别把第二个字母也写成大写。",
-      "groups": [
-        {"id": "el10-cl", "name": "氯", "symbol": "Cl", "picture": "🧪", "reason": "氯元素的符号是 Cl，第二个字母小写，氯气可以给自来水消毒。"},
-        {"id": "el10-he", "name": "氦", "symbol": "He", "picture": "🎈", "reason": "氦元素的符号是 He，第二个字母小写，氦气比空气轻，常用来充气球。"},
-        {"id": "el10-ne", "name": "氖", "symbol": "Ne", "picture": "🚦", "reason": "氖元素的符号是 Ne，第二个字母小写，通电时氖能发出红光，用在霓虹灯里。"}
       ]
     },
     {
@@ -1617,10 +1556,10 @@
         },
         {
           "id": "dev-p-balloon",
-          "name": "红磷在带气球的锥形瓶中燃烧",
+          "name": "铜粉在带气球的锥形瓶中加热",
           "symbol": "气球防止胀塞",
           "picture": "🎈",
-          "reason": "红磷燃烧放热使瓶内气体膨胀，气球缓冲压力、避免瓶塞冲出，同时保持密闭，称量结果不变。"
+          "reason": "铜粉加热时瓶内气体受热膨胀，气球缓冲压力、避免瓶塞冲出，同时保持密闭，称量结果不变。"
         },
         {
           "id": "dev-fe-cuso4",
@@ -1756,26 +1695,26 @@
       "knowledgePointId": "chemistry.g9.v1.u05.k008",
       "level": 2,
       "title": "三合一消除：氢气燃烧的质量比",
-      "explain": "2H₂ + O₂ 点燃 2H₂O 中，质量比等于相对分子质量乘系数之比：4 : 32 : 36。",
+      "explain": "2H₂ + O₂ 点燃 2H₂O 中，质量比等于相对分子质量乘系数之比：(2×2) : 32 : (2×18) = 4 : 32 : 36。",
       "groups": [
         {
           "id": "h2q-h2",
-          "name": "氢气",
-          "symbol": "4",
+          "name": "2H₂ 的质量份数",
+          "symbol": "2×2=4",
           "picture": "🎈",
           "reason": "H₂ 的相对分子质量是 2，系数为 2，所以氢气的质量份数是 2×2=4。"
         },
         {
           "id": "h2q-o2",
-          "name": "氧气",
-          "symbol": "32",
+          "name": "O₂ 的质量份数",
+          "symbol": "1×32=32",
           "picture": "💨",
           "reason": "O₂ 的相对分子质量是 32，系数为 1，所以氧气的质量份数是 32。"
         },
         {
           "id": "h2q-h2o",
-          "name": "水",
-          "symbol": "36",
+          "name": "2H₂O 的质量份数",
+          "symbol": "2×18=36",
           "picture": "💧",
           "reason": "H₂O 的相对分子质量是 18，系数为 2，质量份数是 36，正好等于 4+32，符合质量守恒。"
         }
@@ -1786,14 +1725,14 @@
       "knowledgePointId": "chemistry.g9.v1.u05.k009",
       "level": 2,
       "title": "三合一消除：方程式计算前先换算",
-      "explain": "代入方程式前先把已知量换成纯净物质量、统一单位，再用质量守恒求出所需的量。",
+      "explain": "代入方程式前先统一单位，再用质量守恒求出所需的量。",
       "groups": [
         {
-          "id": "app2-impure",
-          "name": "10 g 样品含杂质 20%",
-          "symbol": "纯净物 8 g",
+          "id": "app2-ratio",
+          "name": "36 g 水完全电解",
+          "symbol": "氢气 4 g",
           "picture": "🧪",
-          "reason": "纯度是 80%，10 g × 80% = 8 g，代入方程式的必须是这个纯净物质量。"
+          "reason": "质量比 4 : 32 : 36 中水是 36 份、氢气是 4 份，所以 36 g 水生成 4 g 氢气。"
         },
         {
           "id": "app2-unit",

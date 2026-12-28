@@ -90,9 +90,39 @@ List<ActivityQuestion> activityQuestionsFromJson(
     final pick = out.where((q) => q.kind == 'pick').toList()..shuffle(rnd);
     final pOdd = pick.where((q) => q.raw['parity'] == 'odd').take(1);
     final pEven = pick.where((q) => q.raw['parity'] == 'even').take(1);
-    final picks = [...pOdd, ...pEven]..shuffle(rnd);
-    final seq = out.where((q) => q.kind == 'seq').toList()..shuffle(rnd);
-    final all = [...mixed, ...picks, ...seq.take(3)];
+    // 再加一道「哪个不是 odd／even」的反问，答案不能靠「同类」一眼扫出来。
+    final pNot = pick
+        .where((q) => '${q.raw['parity']}'.startsWith('not-'))
+        .take(1);
+    final picks = [...pOdd, ...pEven, ...pNot]..shuffle(rnd);
+    // 补数列：缺口在中间的才有看左右两个数的味道；缺口在两端的最多留一道。
+    final seqAll = out.where((q) => q.kind == 'seq').toList()..shuffle(rnd);
+    bool inner(ActivityQuestion q) {
+      final s = q.raw['seq'] as List;
+      final i = s.indexOf(null);
+      return i > 0 && i < s.length - 1;
+    }
+
+    // 四个选项的最难：同奇偶的选项不止一个，不能只靠「单还是双」蒙对，至少两道。
+    bool four(ActivityQuestion q) => q.options.length >= 4;
+    // 三道补数列都取缺口在中间的 4 选项题（两端缺口、3 选项连续数的一眼能蒙，不再出）。
+    final fourInner = seqAll.where((q) => inner(q) && four(q)).take(3).toList();
+    final seq = fourInner.isNotEmpty
+        ? fourInner
+        : seqAll.where(inner).take(3).toList();
+    // 选项洗牌：答案不能总在固定位置（重玩复验：4 选项 7 次第一个就是答案）。
+    ActivityQuestion shuffled(ActivityQuestion q) => ActivityQuestion(
+      id: q.id,
+      kind: q.kind,
+      prompt: q.prompt,
+      zh: q.zh,
+      options: [...q.options]..shuffle(rnd),
+      answer: q.answer,
+      raw: q.raw,
+    );
+    final all = [
+      for (final q in [...mixed, ...picks, ...seq]) shuffled(q),
+    ];
     return count == null ? all : all.take(count).toList();
   }
   out.shuffle(Random(seed));

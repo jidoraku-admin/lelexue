@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/content/basket_model.dart';
 import 'package:lelexue_chemistry/content/lessons.dart';
 import 'package:lelexue_chemistry/content/question.dart';
 import 'package:lelexue_chemistry/entry.dart';
@@ -28,6 +31,55 @@ void main() {
       'u03.l3',
       'u03.x2',
     ]);
+  });
+
+  test('目录 coversLevels：操作玩法覆盖的知识点与星级', () {
+    final l1 = lessonsOfUnit(4).firstWhere((l) => l.id == 'u04.l1');
+    expect(l1.coversPlay('chemistry.g9.v1.u04.k003', 2), isTrue);
+    expect(l1.coversPlay('chemistry.g9.v1.u04.k003', 3), isTrue);
+    expect(l1.coversPlay('chemistry.g9.v1.u04.k003', 1), isFalse);
+    expect(l1.coversPlay('chemistry.g9.v1.u04.k001', 2), isFalse);
+    expect(lessonsOfUnit(1).first.coversPlay('chemistry.g9.v1.u01.k001', 1),
+        isFalse);
+  });
+
+  test('课题3 有三个分类篮入口，题目存在且知识点与目录一致', () {
+    final l3 = lessonsOfUnit(4).firstWhere((l) => l.id == 'u04.l3');
+    final baskets = l3.entries.where((e) => e.kind == 'basket').toList();
+    expect(baskets.length, 3);
+    final qs = {
+      for (final q in parseBasketQuestions(
+        File('assets/rj/g9a/data/chemistry_basket.json').readAsStringSync(),
+      ))
+        q.id: q,
+    };
+    final kps = <String>{};
+    for (final e in baskets) {
+      final q = qs[e.page];
+      expect(q, isNotNull, reason: '${e.page} 不在分类篮数据里');
+      expect(l3.ownsPoint(q!.knowledgePointId), isTrue);
+      kps.add(q.knowledgePointId);
+      expect(l3.coversPlay(q.knowledgePointId, q.level), isTrue);
+    }
+    expect(kps.length, 3, reason: '每个知识点各有一个分类篮');
+  });
+
+  test('课题1 有两个分类篮入口（净化步骤、吸附与蒸馏），声明覆盖 1★', () {
+    final l1 = lessonsOfUnit(4).firstWhere((l) => l.id == 'u04.l1');
+    final baskets = l1.entries.where((e) => e.kind == 'basket').toList();
+    expect(baskets.length, 2);
+    final qs = {
+      for (final q in parseBasketQuestions(
+        File('assets/rj/g9a/data/chemistry_basket.json').readAsStringSync(),
+      ))
+        q.id: q,
+    };
+    for (final e in baskets) {
+      final q = qs[e.page];
+      expect(q, isNotNull, reason: '${e.page} 不在分类篮数据里');
+      expect(l1.ownsPoint(q!.knowledgePointId), isTrue);
+      expect(l1.coversPlay(q.knowledgePointId, q.level), isTrue);
+    }
   });
 
   test('逐课解锁：下一课在上一课 1★ 达标后开放', () {

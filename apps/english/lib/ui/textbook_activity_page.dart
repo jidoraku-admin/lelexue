@@ -66,7 +66,10 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
   @override
   void initState() {
     super.initState();
-    _seed = widget.seed;
+    // 每次进来换一组题（seed 为 0 时随机；测试里传固定 seed）。
+    _seed = widget.seed != 0
+        ? widget.seed
+        : DateTime.now().microsecondsSinceEpoch & 0x7fffffff;
   }
 
   @override
@@ -116,9 +119,31 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
   String _wrongHint(ActivityQuestion q) {
     if (widget.activity == 'odd_even') {
       if (q.kind == 'seq') {
-        return '再想想：看缺口左右两个数，每次加 2（倒着数就是减 2），这样隔一个数写下去。';
+        final sq = [
+          for (final v in (q.raw['seq'] as List)) (v as num?)?.toInt(),
+        ];
+        final g = sq.indexOf(null);
+        final left = g > 0 ? sq[g - 1] : null;
+        final right = g < sq.length - 1 ? sq[g + 1] : null;
+        final near = [
+          if (left != null) '左边是 $left',
+          if (right != null) '右边是 $right',
+        ].join('、');
+        final ansOdd = (int.tryParse(q.answer) ?? 0).isOdd;
+        final sameParity = q.options
+            .where((o) => (int.tryParse(o.id) ?? 0).isOdd == ansOdd)
+            .length;
+        final more = sameParity > 1
+            ? '选项里有 $sameParity 个${ansOdd ? '单' : '双'}数，要看哪个跟左右数接得上。'
+            : '';
+        return '再想想：缺口$near，数列每次加 2（倒着数就是减 2），隔一个数写下去。$more';
       }
       if (q.kind == 'pick') {
+        final parity = '${q.raw['parity']}';
+        if (parity.startsWith('not-')) {
+          final word = parity == 'not-odd' ? 'odd' : 'even';
+          return '再想想：先在三个数里找出哪两个是 $word，剩下那个就是「不是 $word」的。';
+        }
         return '再想想：1、3、5、7、9 是 odd，2、4、6、8、10 是 even，先分清再选。';
       }
     }

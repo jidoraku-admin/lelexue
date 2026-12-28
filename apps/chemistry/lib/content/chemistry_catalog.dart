@@ -163,6 +163,17 @@ ChemistryCatalog parseChemistryCatalog(
     if (!lessonIds.add(id)) throw FormatException('课 id 重复：$id');
     final k = LessonKind.values.where((e) => e.name == kind);
     if (k.isEmpty) throw FormatException('课类型未知：$kind');
+    final coversRaw = l['coversLevels'] ?? const <String, dynamic>{};
+    if (coversRaw is! Map<String, dynamic>) {
+      throw FormatException('课 $id 的 coversLevels 必须是对象');
+    }
+    final covers = <String, List<int>>{
+      for (final e in coversRaw.entries) e.key: (e.value as List).cast<int>(),
+    };
+    final practiceRaw = l['practiceIds'] ?? const <dynamic>[];
+    if (practiceRaw is! List) {
+      throw FormatException('课 $id 的 practiceIds 必须是数组');
+    }
     final entriesRaw = l['entries'] ?? const [];
     if (entriesRaw is! List) throw const FormatException('entries 必须是数组');
     final entries = <LessonEntryDef>[];
@@ -190,6 +201,8 @@ ChemistryCatalog parseChemistryCatalog(
         points: points.cast<String>(),
         plays: plays.cast<String>(),
         entries: entries,
+        coversLevels: covers,
+        practiceIds: practiceRaw.cast<String>(),
       ),
     );
   }

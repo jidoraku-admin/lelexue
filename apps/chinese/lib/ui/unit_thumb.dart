@@ -1,10 +1,10 @@
 // 单元缩略图（CH-71，视觉 v2 §4）：图路径来自 toc.json 的 thumb 字段，相对册目录（S-54-a）；
 // 缺图或读不到时回退学科主插画 assets/art/zi-seed.svg，不显示占位字。
 import 'package:flutter/widgets.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../data/asset_paths.dart';
 import '../domain/textbook_toc.dart';
+import 'resolved_svg.dart';
 
 /// 回退用的学科主插画。
 const unitThumbFallback = 'assets/art/zi-seed.svg';
@@ -44,23 +44,13 @@ class UnitThumb extends StatelessWidget {
     width: size,
     height: size,
     // 单独运行时资源在本包根下；被 hub 引用时在 packages/lelexue_chinese 下。
-    // 没传 package 时先试原路径，读不到再试包路径，最后才用主插画，避免 hub 里是一块空色。
-    child: SvgPicture.asset(
-      unitThumbAsset(unit, edition: edition, volume: volume),
+    // 按 AssetManifest 一次选对键（CH-204），不再先 404 再回退；缺图用主插画。
+    child: ResolvedSvg(
       package: package,
-      fit: BoxFit.contain,
-      errorBuilder: (_, _, _) => package != null
-          ? SvgPicture.asset(unitThumbFallback, package: package)
-          : SvgPicture.asset(
-              unitThumbAsset(unit, edition: edition, volume: volume),
-              package: 'lelexue_chinese',
-              fit: BoxFit.contain,
-              errorBuilder: (_, _, _) => SvgPicture.asset(
-                unitThumbFallback,
-                package: 'lelexue_chinese',
-                errorBuilder: (_, _, _) => SvgPicture.asset(unitThumbFallback),
-              ),
-            ),
+      paths: [
+        unitThumbAsset(unit, edition: edition, volume: volume),
+        unitThumbFallback,
+      ],
     ),
   );
 }

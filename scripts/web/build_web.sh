@@ -48,6 +48,10 @@ build_app() {
     echo "构建检查失败：apps/$app 的 main.dart.js 仍引用 www.gstatic.com/flutter-canvaskit（是否漏了 --no-web-resources-cdn）" >&2
     exit 1
   fi
+  # 资源 404 检查（S-81-h）：hub 构建里声明过的资源逐个请求，404 即失败（放行清单 scripts/web/asset_404_allowlist.txt）。
+  if [ "$app" = "hub" ]; then
+    python3 "$ROOT/scripts/web/check_hub_assets.py" "$bw" || { echo "构建检查失败：hub 有声明资源 404" >&2; exit 1; }
+  fi
   local dest="$OUT${sub:+/$sub}"
   mkdir -p "$dest"
   cp -R "$ROOT/apps/$app/build/web/." "$dest/"
@@ -74,5 +78,7 @@ done
   done
   echo "/* /index.html 200"
 } > "$OUT/_redirects"
+# Pages 默认给 js/字体 max-age=14400，换版后 4 小时内浏览器不问服务器；改为每次校验（ETag，未变化返回 304）。
+printf '/*\n  Cache-Control: public, max-age=0, must-revalidate\n' > "$OUT/_headers"
 
 echo "完成：$OUT"

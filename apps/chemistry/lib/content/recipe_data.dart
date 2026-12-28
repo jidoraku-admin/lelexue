@@ -52,10 +52,74 @@ const Map<String, String> recipeZoneLabels = {
   'bunder': '水中',
   'bplate': '铜片',
   'bnote': '实验记录',
+  // 分子运动台面（diffuse）
+  'dA': 'A 烧杯',
+  'dB': 'B 烧杯',
+  'dC': '大烧杯罩',
+  'dK': '试管',
+  'dN': '实验记录',
+  // 灭火原理台面（candle）
+  'kc1': '第一支蜡烛',
+  'kc2': '第二支蜡烛',
+  'kc3': '第三支蜡烛',
+  'knote': '实验记录',
+  // 石蕊纸花台面（litmus）
+  'lf1': '第一朵纸花',
+  'lf2': '第二朵纸花',
+  'lf3': '第三朵纸花',
+  'ljar': '集气瓶',
+  'ldry': '吹风机',
+  'lnote': '实验记录',
+  // 铁丝在氧气中燃烧台面（iron）
+  'iWire': '铁丝',
+  'iLamp': '酒精灯',
+  'iMatch': '火柴',
+  'iBottle': '氧气瓶',
+  'iNote': '实验记录',
+  // 测定空气里氧气含量台面（air）
+  'aJar': '集气瓶',
+  'aStopper': '瓶口塞子',
+  'aClamp': '乳胶管弹簧夹',
+  'aSpoon': '燃烧匙',
+  'aLamp': '酒精灯',
+  'aBeaker': '烧杯',
+  'aNote': '实验记录',
+  // 木炭还原氧化铜台面（cuo）
+  'utube': '试管',
+  'ulime': '澄清石灰水',
+  'uclamp': '弹簧夹',
+  'ulamp': '酒精灯',
+  'upaper': '纸',
+  // 质量守恒台面（mass）
+  'mflask': '锥形瓶',
+  'mneck': '瓶口',
+  'mscale': '天平',
+  'mgauze': '陶土网上',
+  'mnote': '实验记录',
+  // 甲烷燃烧台面（methane）
+  'qpipe': '导管尖嘴',
+  'qflame': '火焰上方',
+  'qbeaker': '烧杯',
+  'qnote': '实验记录',
 };
 
-/// 台面画法：heat＝加热试管，change＝辨别变化，gas＝气体制取装置，co2＝二氧化碳制取，water＝电解水，burn＝燃烧条件。
-const Set<String> recipeBenchScenes = {'heat', 'change', 'gas', 'co2', 'water', 'burn'};
+/// 台面画法：heat＝加热试管，change＝辨别变化，gas＝气体制取装置，co2＝二氧化碳制取，water＝电解水，burn＝燃烧条件，mass＝质量守恒（铜粉加热称量）。
+const Set<String> recipeBenchScenes = {
+  'heat',
+  'change',
+  'gas',
+  'co2',
+  'water',
+  'burn',
+  'diffuse',
+  'air',
+  'iron',
+  'candle',
+  'litmus',
+  'cuo',
+  'mass',
+  'methane',
+};
 
 /// 一步里要完成的一次真操作：把「卡」放到台面的「位置」，成功后台面状态按 [effect] 更新。
 class RecipeOp {
@@ -218,7 +282,9 @@ List<RecipeDecoy> _parseDecoys(Object? raw, String sid, List<RecipeOp> ops) {
     if (n != null && (n is! String || n.isEmpty)) _bad('$sid 的 nudge 应为文字');
     final m = d['mishap'];
     if (m != null && (m is! String || m.isEmpty)) _bad('$sid 的 mishap 应为文字');
-    out.add(RecipeDecoy(label: label, nudge: n as String?, mishap: m as String?));
+    out.add(
+      RecipeDecoy(label: label, nudge: n as String?, mishap: m as String?),
+    );
   }
   return out;
 }
@@ -266,8 +332,12 @@ List<Recipe> parseRecipes(String json) {
     if (steps.any((x) => x.handsOn) && scene == null) {
       _bad('$id 有真操作步骤，需要 benchScene');
     }
-    final also = r['alsoLessons'] == null ? const <String>[] : _strs(r, 'alsoLessons', id);
-    if (also.any((a) => out.any((o) => o.lessonShortId == a || o.alsoLessons.contains(a)))) {
+    final also = r['alsoLessons'] == null
+        ? const <String>[]
+        : _strs(r, 'alsoLessons', id);
+    if (also.any(
+      (a) => out.any((o) => o.lessonShortId == a || o.alsoLessons.contains(a)),
+    )) {
       _bad('$id 的 alsoLessons 与别的配方重复');
     }
     out.add(
@@ -275,7 +345,9 @@ List<Recipe> parseRecipes(String json) {
         benchScene: scene as String?,
         benchInit: _strMap(r['benchInit'], id),
         lessonShortId: id,
-        alsoLessons: r['alsoLessons'] == null ? const [] : _strs(r, 'alsoLessons', id),
+        alsoLessons: r['alsoLessons'] == null
+            ? const []
+            : _strs(r, 'alsoLessons', id),
         title: _str(r, 'title', id),
         intro: _str(r, 'intro', id),
         steps: steps,

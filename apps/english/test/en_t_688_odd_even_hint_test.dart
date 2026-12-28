@@ -48,7 +48,7 @@ void main() {
       }
     }
     final seen = <String>{};
-    for (var step = 0; step < 11; step++) {
+    for (var step = 0; step < 12; step++) {
       final key = byKey.keys.firstWhere(
         (k) => find.byKey(ValueKey(k)).evaluate().isNotEmpty,
       );
@@ -65,9 +65,19 @@ void main() {
       final text = tester.widget<Text>(notice).data ?? '';
       if (kind == 'seq') {
         expect(text, contains('加 2'));
+        final sq = q['seq'] as List;
+        final g = sq.indexOf(null);
+        if (g > 0) expect(text, contains('左边是 ${sq[g - 1]}'));
+        if (g < sq.length - 1) expect(text, contains('右边是 ${sq[g + 1]}'));
         seen.add('seq');
       } else if (kind == 'pick') {
-        expect(text, contains('odd'));
+        final parity = '${q['parity']}';
+        if (parity.startsWith('not-')) {
+          expect(text, contains('不是'));
+          expect(text, contains(parity == 'not-odd' ? 'odd' : 'even'));
+        } else {
+          expect(text, contains('odd'));
+        }
         seen.add('pick');
       }
       await tester.tap(find.byKey(ValueKey('activity-option-$answer')));

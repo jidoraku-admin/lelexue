@@ -67,12 +67,44 @@ final AssetBundle englishBundle = EnglishAssetBundle();
 Widget withEnglishAssets(Widget child) =>
     DefaultAssetBundle(bundle: englishBundle, child: child);
 
-/// 播放 assets/ 下的音频（[path] 不带 assets/ 前缀）；本包路径失败时改用 hub 的包路径。
+/// 当前是否为 hub 形态（资源只在包路径下）。首次调用用资源清单判断（不发请求），之后复用。
+/// 与 [EnglishAssetBundle] 共用「包路径优先」标记，使第一次请求就是正确路径（EN-T-700）。
+Future<bool> englishPackagedFirst({AssetBundle? bundle}) async {
+  if (EnglishAssetBundle._packagedFirst) return true;
+  try {
+    final m = await AssetManifest.loadFromAssetBundle(bundle ?? rootBundle);
+    final assets = m.listAssets();
+    if (!assets.contains('assets/audio/audio_index.json') &&
+        assets.contains(
+          'packages/lelexue_english/assets/audio/audio_index.json',
+        )) {
+      EnglishAssetBundle._packagedFirst = true;
+    }
+  } catch (_) {}
+  return EnglishAssetBundle._packagedFirst;
+}
+
+/// 播放时使用的 AudioCache 前缀：hub 为包前缀，独立运行为默认 `assets/`。
+Future<String> englishAudioPrefix({AssetBundle? bundle}) async =>
+    await englishPackagedFirst(bundle: bundle)
+    ? 'packages/lelexue_english/assets/'
+    : 'assets/';
+
+/// 播放 assets/ 下的音频（[path] 不带 assets/ 前缀）。先判定形态，第一次请求即用正确前缀；
+/// Web 上 play 遇 404 不同步抛错，所以不能靠失败回退。
 Future<void> playEnglishAsset(AudioPlayer player, String path) async {
+  final prefix = await englishAudioPrefix();
+  if (prefix != 'assets/') player.audioCache = AudioCache(prefix: prefix);
   try {
     await player.play(AssetSource(path));
   } catch (_) {
-    player.audioCache = AudioCache(prefix: 'packages/lelexue_english/assets/');
-    await player.play(AssetSource(path));
+    if (prefix == 'assets/') {
+      player.audioCache = AudioCache(
+        prefix: 'packages/lelexue_english/assets/',
+      );
+      await player.play(AssetSource(path));
+    } else {
+      rethrow;
+    }
   }
 }

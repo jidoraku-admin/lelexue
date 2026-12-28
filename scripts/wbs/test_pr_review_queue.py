@@ -16,6 +16,23 @@ class VerdictTest(unittest.TestCase):
         self.assertFalse(q.has_verdict(["head 9999999：审核通过"], "abc1234ffff"))
 
 
+class SubjectFromFilesTest(unittest.TestCase):
+    def test_single_subject_paths(self):
+        self.assertEqual(q.subject_from_files(["apps/chemistry/lib/a.dart", "docs/planning/wbs-chemistry.md"]), "chemistry")
+        self.assertEqual(q.subject_from_files(["apps/english/assets/x.json", "docs/data/english-film-manifest.json"]), "english")
+
+    def test_cross_subject_or_shared_goes_shared(self):
+        self.assertEqual(q.subject_from_files(["apps/english/a.dart", "apps/math/b.dart"]), "shared")
+        self.assertEqual(q.subject_from_files(["apps/english/a.dart", "docs/planning/wbs-shared.md"]), "shared")
+        self.assertEqual(q.subject_from_files(["packages/shared/x.dart"]), "shared")
+
+    def test_prefix_match(self):
+        kp = [("english", "feat/english-")]
+        self.assertTrue(q.matches_prefix("feat/english-x", kp))
+        self.assertTrue(q.matches_prefix("bot/english-x", kp))
+        self.assertFalse(q.matches_prefix("claude/english-x", kp))
+
+
 class CiPendingTest(unittest.TestCase):
     def _run(self, outs):
         it = iter(outs)

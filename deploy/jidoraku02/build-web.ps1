@@ -18,7 +18,9 @@ $api = $ApiOrigin.TrimEnd('/')
 $defines = @(
   "--dart-define=IDENTITY_BASE_URL=$api/api/identity",
   "--dart-define=LELEXUE_IDENTITY_BASE_URL=$api",
-  "--dart-define=LELEXUE_DATA_PLATFORM_BASE_URL=$api")
+  "--dart-define=LELEXUE_DATA_PLATFORM_BASE_URL=$api",
+  # hub「我的成长」读 DATA_PLATFORM_BASE_URL（默认相对路径，会打到 Pages 域名得 404）
+  "--dart-define=DATA_PLATFORM_BASE_URL=$api/api/data-platform")
 if ($FilmBaseUrl) { $defines += "--dart-define=LELEXUE_FILM_BASE_URL=$FilmBaseUrl" }
 # 测试环境默认五科全部解锁，便于真人测试（S-45-z；PR #3158 的 LELEXUE_UNLOCK_ALL）。正式环境用 -NoUnlockAll。
 if (-not $NoUnlockAll) { $defines += '--dart-define=LELEXUE_UNLOCK_ALL=true' }
@@ -72,6 +74,8 @@ foreach ($s in $built) { Set-EntryVersion (Join-Path $Out $s) }
 # 学科拿到 HTML 当 JSON 解析而报错。hub 用 # 路由，不需要根回退。
 $lines = @($built | ForEach-Object { "/$_/* /$_/index.html 200" })
 [IO.File]::WriteAllLines((Join-Path $Out '_redirects'), $lines)
+# Pages 默认给 js/字体 max-age=14400，换版后 4 小时内浏览器不问服务器；改为每次校验（ETag，未变化返回 304）。
+[IO.File]::WriteAllLines((Join-Path $Out '_headers'), @('/*', '  Cache-Control: public, max-age=0, must-revalidate'))
 [IO.File]::WriteAllText((Join-Path $Out '404.html'),
   '<!DOCTYPE html><html lang="zh"><meta charset="utf-8"><title>404</title><p>页面不存在。<a href="/">回到乐乐学</a></p></html>',
   (New-Object Text.UTF8Encoding $false))

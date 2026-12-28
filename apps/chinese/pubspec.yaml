@@ -25,6 +25,13 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular-latin.ttf
+          weight: 400
+        - asset: assets/fonts/Roboto-Bold-latin.ttf
+          weight: 700
   assets:
     - mastery-rules/
     - assets/art/

@@ -9,6 +9,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "figure": "art/ch01.svg",
           "shotKey": "K1",
           "text": "小灯想量一量课桌多长。同一把尺，有人读 60.1 厘米，有人读 60.3 厘米。到底谁对？先看看尺子上的格子，再看看尺是怎么放的。",
           "visual": {
@@ -130,7 +131,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch01.svg"
         },
         {
           "type": "keypoints",
@@ -154,7 +156,8 @@
                 "text": "读错、放歪造成的，可以避免"
               }
             }
-          }
+          },
+          "figure": "art/ch01.svg"
         }
       ]
     },
@@ -164,6 +167,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "figure": "art/ch01.svg",
           "shotKey": "K3",
           "text": "小灯坐在行驶的列车里，看着旁边的列车，觉得自己在后退，可站台明明没动。是谁在动？",
           "visual": {
@@ -200,7 +204,8 @@
                 "text": "汽车和乘客位置不变，汽车是静止的"
               }
             }
-          }
+          },
+          "figure": "art/ch01.svg"
         },
         {
           "type": "check",
@@ -233,7 +238,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch01.svg"
         },
         {
           "type": "keypoints",
@@ -256,7 +262,8 @@
                 "text": "物体是静止的"
               }
             }
-          }
+          },
+          "figure": "art/ch01.svg"
         }
       ]
     },
@@ -266,6 +273,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "figure": "art/ch01.svg",
           "shotKey": "K4",
           "text": "红车和蓝车在赛道上赛跑，谁快？有时时间相同比路程，有时路程相同比时间，还有两样都不同的呢？",
           "visual": {
@@ -380,7 +388,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch01.svg"
         }
       ]
     },
@@ -390,6 +399,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "figure": "art/ch01.svg",
           "shotKey": "K6",
           "text": "小车从斜面顶端滑下来，越滑越快。想知道它全程有多快，得量哪两样东西？",
           "visual": {
@@ -470,7 +480,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch01.svg"
         },
         {
           "type": "keypoints",
@@ -494,7 +505,8 @@
                 "text": "测时间 t"
               }
             }
-          }
+          },
+          "figure": "art/ch01.svg"
         }
       ]
     }

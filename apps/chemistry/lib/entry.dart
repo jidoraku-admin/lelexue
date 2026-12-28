@@ -1,6 +1,7 @@
 import 'content/chemistry_assets.dart';
 import 'content/fragment_words_model.dart';
 import 'content/pour_sort_model.dart';
+import 'content/valence_build_model.dart';
 import 'content/triple_match_model.dart';
 
 import 'package:http/http.dart' as http;
@@ -13,6 +14,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'config.dart';
 import 'slices/fragment_words/fragment_words_page.dart';
 import 'slices/pour_sort/balance_level_page.dart';
+import 'slices/valence/valence_build_page.dart';
 import 'slices/pour_sort/collect_level_page.dart';
 import 'slices/pour_sort/invariant_level_page.dart';
 import 'slices/pour_sort/pour_sort_page.dart';
@@ -500,6 +502,19 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             },
           ),
         );
+      case 'valence':
+        // 化合价积木：由化合价搭化学式，题面全在 chemistry_valence_build.json。
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: experimentLabel(def.label),
+            onTap: () async {
+              final lv = await loadValenceLevel(chemistryBundle);
+              if (!mounted) return;
+              await _open(() => ValenceBuildPage(scoring: _scoring, level: lv));
+            },
+          ),
+        );
       case 'match':
         return _button(
           stepLabel(1, def.label),
@@ -942,10 +957,16 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
 
   /// 第四～七单元（C-IN-111～113）：某一星级的三选一，其知识点在该星级都已有操作式玩法
   /// （倒水分类、碎片拼词、三合一）时不再出三选一入口，题目仍留在题库里。
-  bool _coveredByPlay(int unit, List<Question> qs, int level) {
+  bool _coveredByPlay(
+    int unit,
+    List<Question> qs,
+    int level, [
+    ChemistryLesson? lesson,
+  ]) {
     if (qs.isEmpty) return false;
     return qs.every((q) {
       final kp = q.knowledgePointId;
+      if (lesson?.coversPlay(kp, level) ?? false) return true;
       return _pours.any((p) => p.knowledgePointId == kp && p.level == level) ||
           _fragments.any((f) => f.knowledgePointId == kp && f.level == level) ||
           _triples.any((t) => t.knowledgePointId == kp && t.level == level);
@@ -1001,6 +1022,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final learnTitle = lesson.title;
     final buttons = <Widget>[];
     final challengeButtons = <Widget>[];
+    // 「练一练」：只考记忆、名称与符号配对的关卡，目录 practiceIds 指定，不算游戏。
+    final practiceButtons = <Widget>[];
+    List<Widget> bucket(String id) =>
+        lesson.practiceIds.contains(id) ? practiceButtons : buttons;
 
     List<Question> mine(List<Question> qs) =>
         qs.where((q) => lesson.ownsPoint(q.knowledgePointId)).toList();
@@ -1039,7 +1064,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         final qs = mine(questions.of(entry.set));
         if (qs.isEmpty || ChemistryUnitGate.levelOf(qs) != level) continue;
         if ((n < 4 && level == 1 && level1Covered(qs)) ||
-            _coveredByPlay(n, qs, level)) {
+            _coveredByPlay(n, qs, level, lesson)) {
           continue;
         }
         if (gate.blockers(n, qs).isNotEmpty) {
@@ -1085,7 +1110,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               .expand((l) => l)
               .where((q) => q.level == 2 && q.knowledgePointId == pointId)
               .toList();
-          if (_coveredByPlay(n, qs, 2)) continue;
+          if (_coveredByPlay(n, qs, 2, lesson)) continue;
           if (gate.blockers(n, qs).isNotEmpty) {
             buttons.add(_lockedButton(stepLabel(2, item.title), 1, level: 2));
             continue;
@@ -1114,7 +1139,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       final step = extra.where((q) => q.level == level).toList();
       if (step.isEmpty) continue;
       if ((n < 4 && level == 1 && level1Covered(step)) ||
-          _coveredByPlay(n, step, level)) {
+          _coveredByPlay(n, step, level, lesson)) {
         continue;
       }
       final label = stepLabel(level, lessonShortName(lesson));
@@ -1279,7 +1304,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       for (final f in _fragments.where(
         (f) => lesson.ownsPoint(f.knowledgePointId),
       )) {
-        buttons.add(
+        bucket(f.id).add(
           _button(
             experimentLabel(f.title),
             () => FragmentWordsPage(scoring: _scoring, level: f),
@@ -1293,7 +1318,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       for (final p in _pours.where(
         (p) => lesson.ownsPoint(p.knowledgePointId),
       )) {
-        buttons.add(
+        bucket(p.id).add(
           _button(
             experimentLabel(p.title),
             () => p.mode == 'balance'
@@ -1310,7 +1335,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       for (final t in _triples.where(
         (t) => lesson.ownsPoint(t.knowledgePointId),
       )) {
-        buttons.add(
+        bucket(t.id).add(
           _button(
             experimentLabel(t.title),
             () => TripleMatchPage(scoring: _scoring, level: t),
@@ -1428,7 +1453,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                     explain: _explainLib[lesson.id],
                   ),
                 ),
-          onPractice: practiceGated ? null : _firstEntryTap(buttons),
+          onPractice: practiceGated
+              ? null
+              : _firstEntryTap([...buttons, ...practiceButtons]),
           practiceHint: practiceGated ? '先学完再练' : '本课练习准备中',
           onChallenge: _firstEntryTap(challengeButtons),
           challengeHint: '先学完本单元知识卡再闯',
@@ -1444,7 +1471,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             style: const TextStyle(color: LxColors.text),
           ),
         )
-      else if (buttons.isEmpty)
+      else if (buttons.isEmpty && practiceButtons.isEmpty)
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: Text(
@@ -1464,6 +1491,25 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             ),
           ),
         ..._foldEntries(lesson.id, _dedupeEntries(buttons)),
+        if (practiceButtons.isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.only(top: 4, bottom: 8),
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: '练一练',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  TextSpan(text: '  记一记、配一配', style: TextStyle(fontSize: 12)),
+                ],
+              ),
+              key: Key('chem-lesson-${lesson.id}-practice-title'),
+              style: const TextStyle(color: LxColors.text),
+            ),
+          ),
+          ..._foldPractice(lesson.id, _dedupeEntries(practiceButtons)),
+        ],
       ],
       ...challengeButtons,
     ];
@@ -1527,9 +1573,25 @@ List<Widget> _foldEntries(String lessonId, List<Widget> items) {
   ];
 }
 
+/// 「练一练」默认显示 [_practiceShown] 关，其余折叠到「更多练一练」。
+const _practiceShown = 2;
+
+List<Widget> _foldPractice(String lessonId, List<Widget> items) {
+  if (items.length <= _practiceShown + 1) return items;
+  return [
+    ...items.take(_practiceShown),
+    _MoreEntries(
+      key: Key('chem-lesson-$lessonId-practice-more'),
+      label: '更多练一练',
+      children: items.sublist(_practiceShown),
+    ),
+  ];
+}
+
 class _MoreEntries extends StatefulWidget {
-  const _MoreEntries({super.key, required this.children});
+  const _MoreEntries({super.key, required this.children, this.label = '更多练习'});
   final List<Widget> children;
+  final String label;
 
   @override
   State<_MoreEntries> createState() => _MoreEntriesState();
@@ -1547,7 +1609,7 @@ class _MoreEntriesState extends State<_MoreEntries> {
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: _EntryCard(
-            label: _open ? '收起' : '更多练习（${widget.children.length}）',
+            label: _open ? '收起' : '${widget.label}（${widget.children.length}）',
             onTap: () => setState(() => _open = !_open),
           ),
         ),

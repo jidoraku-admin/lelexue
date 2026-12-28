@@ -6,6 +6,14 @@ import 'game_kit_bridge.dart' show EnglishKitScorer;
 
 /// 选项字母代入后会变成另一个真单词的词形（重玩复验见到的 net、sin、dock、beg 等），选项里要避开。
 const spellSpotOptionRealWords = {
+  'did',
+  'rec',
+  'titer',
+  'dox',
+  'con',
+  'nile',
+  'nine',
+  'sox',
   'air',
   'baby',
   'bear',
@@ -153,6 +161,22 @@ const spellSpotNeverWords = {
   'sexy',
   'poo',
   'pee',
+  'sux',
+  'cnt',
+  'cnte',
+  'cnut',
+  'cunt',
+  'cote',
+  'reg',
+  'nina',
+  'grandqa',
+  'sucks',
+  'suck',
+  'butt',
+  'fart',
+  'crap',
+  'slut',
+  'sox',
 };
 
 /// 一道找拼写错题：一个词被换掉一个字母，点出错的那个字母位置。
@@ -207,6 +231,23 @@ class SpellSpotItem {
     return [...list.skip(shift), ...list.take(shift)];
   }
 
+  /// 「三个拼法选哪个拼对了」的三个候选（正确拼法、屏幕上的错形、再一个错形），顺序按词固定。
+  /// 再一个错形用改正选项里的干扰字母换出，不会成真词。
+  List<String> get pickForms {
+    final bad = shown[wrongIndex];
+    final other = options.firstWhere(
+      (c) => c != word[wrongIndex] && c != bad,
+      orElse: () => options.last,
+    );
+    final third =
+        word.substring(0, wrongIndex) + other + word.substring(wrongIndex + 1);
+    final list = <String>[word, shown];
+    if (third != word && third != shown) list.add(third);
+    final shift =
+        (word.codeUnits.fold<int>(0, (a, b) => a + b) + 1) % list.length;
+    return [...list.skip(shift), ...list.take(shift)];
+  }
+
   static int _diff(String a, String b) {
     if (a.length != b.length) throw ArgumentError('长度需相同');
     final idx = <int>[];
@@ -233,10 +274,29 @@ class SpellSpotRound {
       throw ArgumentError('题目 id 重复');
     }
     final list = [...items]..shuffle(Random(seed));
+    seedForPicks = seed * 7 + 3;
     queue = List.unmodifiable(list.take(min(questions, list.length)));
   }
 
   late final List<SpellSpotItem> queue;
+  late final int seedForPicks;
+
+  /// 第几题换成「三个拼法选哪个拼对了」（0 起；一局够长才换，第一题永远是找错字母）。
+  /// 玩法有变化：找字母、改字母之外，再有两题直接认出正确拼法。
+  /// 位置按种子随机（不总在第 3、6 题）：两题不相邻，都不在第 1 题。
+  late final Set<int> pickPositions = _pickPositions();
+
+  Set<int> _pickPositions() {
+    if (queue.length < 6) return const {};
+    final rnd = Random(seedForPicks);
+    final first = 1 + rnd.nextInt(queue.length - 3); // 1..len-3
+    final lo = first + 2, hi = queue.length - 1; // 第二题与第一题至少隔一题
+    if (lo > hi) return {first};
+    final second = lo + rnd.nextInt(hi - lo + 1);
+    return {first, second};
+  }
+
+  bool isPickAt(int pos) => pickPositions.contains(pos);
   final List<String> learned = [];
   final EnglishKitScorer scorer = EnglishKitScorer();
   int misses = 0;

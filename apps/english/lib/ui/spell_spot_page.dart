@@ -110,6 +110,28 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
     });
   }
 
+  /// 「三个拼法选哪个拼对了」：选对算过这一题（和改正字母一样记首次答对）。
+  void _pickForm(String form) {
+    final r = _round!;
+    final cur = r.current;
+    if (cur == null || _fixed || _pending != null) return;
+    setState(() {
+      if (form == cur.word) {
+        _idleTimer?.cancel();
+        _fixedZh = cur.zh;
+        r.tap(cur.wrongIndex);
+        _fixed = true;
+        _notice = null;
+        _qMisses = 0;
+        if (!_qMissed) _firstTry++;
+        _qMissed = false;
+      } else {
+        _qMissed = true;
+        _notice = '再看看，哪一个每个字母都对？';
+      }
+    });
+  }
+
   void _tap(int i) {
     final r = _round!;
     if (_pending != null) return;
@@ -184,6 +206,8 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
         // 手指提示：本题点错过，或停了一会儿没动，才指出错字母。
         final hinted = !_fixed && (_qMisses >= 1 || _idle) ? r.hint : null;
         final fingerAt = hinted;
+        final pickMode =
+            !_fixed && pend == null && r.current != null && r.isPickAt(r.done);
         final zh = _fixed || pend != null ? _fixedZh : (r.current?.zh ?? '');
         return LessonScaffold(
           subject: 'english',
@@ -197,7 +221,11 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                pend != null ? '找到了！它应该改成哪个字母？' : '有一个字母写错了，点出它。',
+                pend != null
+                    ? '找到了！它应该改成哪个字母？'
+                    : pickMode
+                    ? '三种拼法里，哪一个每个字母都对？'
+                    : '有一个字母写错了，点出它。',
                 key: const ValueKey('spell-spot-prompt'),
                 textAlign: TextAlign.center,
               ),
@@ -217,48 +245,64 @@ class _SpellSpotPageState extends State<SpellSpotPage> {
                   ),
                 ),
               const SizedBox(height: 16),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 6,
-                children: [
-                  for (var i = 0; i < shown.length; i++)
-                    SizedBox(
-                      width: 44,
-                      height: 52,
-                      child: FingerHint(
-                        show: fingerAt == i,
-                        child: OutlinedButton(
-                          key: ValueKey('spell-spot-letter-$i'),
-                          style: OutlinedButton.styleFrom(
-                            padding: EdgeInsets.zero,
-                            side: BorderSide(
-                              width: hinted == i || pend?.wrongIndex == i
-                                  ? 3
-                                  : 1,
-                              color: _fixed
-                                  ? Colors.green
-                                  : pend?.wrongIndex == i
-                                  ? Colors.red
-                                  : hinted == i
-                                  ? Colors.orange
-                                  : Colors.blue,
+              if (pickMode)
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: [
+                    for (final f in r.current!.pickForms)
+                      LxButton.secondary(
+                        key: ValueKey('spell-spot-opt-pick-$f'),
+                        label: f,
+                        expand: false,
+                        onPressed: () => _pickForm(f),
+                      ),
+                  ],
+                )
+              else
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 6,
+                  children: [
+                    for (var i = 0; i < shown.length; i++)
+                      SizedBox(
+                        width: 44,
+                        height: 52,
+                        child: FingerHint(
+                          show: fingerAt == i,
+                          child: OutlinedButton(
+                            key: ValueKey('spell-spot-letter-$i'),
+                            style: OutlinedButton.styleFrom(
+                              padding: EdgeInsets.zero,
+                              side: BorderSide(
+                                width: hinted == i || pend?.wrongIndex == i
+                                    ? 3
+                                    : 1,
+                                color: _fixed
+                                    ? Colors.green
+                                    : pend?.wrongIndex == i
+                                    ? Colors.red
+                                    : hinted == i
+                                    ? Colors.orange
+                                    : Colors.blue,
+                              ),
                             ),
-                          ),
-                          onPressed: _fixed || pend != null
-                              ? null
-                              : () => _tap(i),
-                          child: Text(
-                            shown[i],
-                            style: TextStyle(
-                              fontFamily: LxTheme.fontFamily,
-                              fontSize: 22,
+                            onPressed: _fixed || pend != null
+                                ? null
+                                : () => _tap(i),
+                            child: Text(
+                              shown[i],
+                              style: TextStyle(
+                                fontFamily: LxTheme.fontFamily,
+                                fontSize: 22,
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                ],
-              ),
+                  ],
+                ),
               if (_notice != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 12),

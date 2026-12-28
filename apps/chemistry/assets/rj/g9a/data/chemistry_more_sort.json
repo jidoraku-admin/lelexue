@@ -76,17 +76,16 @@
         { "id": "s2", "label": "接通电源", "hint": "通电后才有气体" },
         { "id": "s3", "label": "观察两极气体的体积", "hint": "先看体积" },
         { "id": "s4", "label": "断开电源", "hint": "检验气体前要先断电" },
-        { "id": "s5", "label": "检验一极产生的气体", "hint": "先检验一个" },
-        { "id": "s6", "label": "检验另一极产生的气体", "hint": "再检验另一个" }
+        { "id": "s5", "label": "分别检验两极管里的气体", "hint": "连负极的是氢气，连正极的是氧气" }
       ],
-      "answer": { "order": ["s1", "s2", "s3", "s4", "s5", "s6"] },
+      "answer": { "order": ["s1", "s2", "s3", "s4", "s5"] },
       "extra": { "critical": ["s4"], "lockCorrect": false, "shuffleSeed": 13, "source": "人教版九年级上册 第四单元 实验活动2" },
-      "explain": "先断电再检验气体，保证操作安全；两极气体体积要在通电期间观察。"
+      "explain": "先断电再检验气体，保证操作安全；两极气体体积要在通电期间观察。检验时：连负极的气体能燃烧（氢气），连正极的气体使燃着的木条燃得更旺（氧气）。"
     },
     {
       "id": "chemistry.g9.v1.u05.sort.001",
       "unit": 5,
-      "knowledgePointId": "chemistry.g9.v1.u05.k009",
+      "knowledgePointId": "chemistry.g9.v1.u05.k007",
       "itemType": "sequence",
       "level": 2,
       "title": "S5-1 根据化学方程式计算的 5 步格式",
@@ -105,7 +104,7 @@
     {
       "id": "chemistry.g9.v1.u06.sort.001",
       "unit": 6,
-      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
       "itemType": "sequence",
       "level": 2,
       "title": "S6-1 实验室制取二氧化碳的操作顺序",
@@ -124,7 +123,7 @@
     {
       "id": "chemistry.g9.v1.u06.sort.002",
       "unit": 6,
-      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "knowledgePointId": "chemistry.g9.v1.u06.k003",
       "itemType": "sequence",
       "level": 2,
       "title": "S6-2 木炭还原氧化铜（实验 6-2）的操作顺序",
@@ -143,21 +142,19 @@
     {
       "id": "chemistry.g9.v1.u07.sort.001",
       "unit": 7,
-      "knowledgePointId": "chemistry.g9.v1.u07.k003",
+      "knowledgePointId": "chemistry.g9.v1.u07.k002",
       "itemType": "sequence",
       "level": 3,
-      "title": "S7-1 火势较大时的自救流程",
-      "safety": "遇到火险先保证自身安全并报告老师或拨打火警电话；只做静态示意。",
+      "title": "S7-1 火势较大时怎么自救",
+      "safety": "遇到火险先保证自身安全并拨打火警电话；只做静态示意。",
       "options": [
-        { "id": "s1", "label": "发现火情，保持冷静", "hint": "先稳住" },
-        { "id": "s2", "label": "火势大、有蔓延趋势，决定尽快撤离", "hint": "不硬扑" },
-        { "id": "s3", "label": "用湿毛巾捂住口鼻", "hint": "减少吸入烟尘" },
-        { "id": "s4", "label": "弯腰低行离开现场", "hint": "远离烟尘" },
-        { "id": "s5", "label": "立即拨打火警电话", "hint": "先报警求援" }
+        { "id": "s1", "label": "发现火险，沉着应对并立即拨打火警电话", "hint": "教材：沉着应对，并立即拨打火警电话" },
+        { "id": "s2", "label": "看火势：火势较大或可能蔓延，就自救，不硬扑", "hint": "火势不大才按起火原因选方法灭火" },
+        { "id": "s3", "label": "用湿毛巾捂住口鼻，迅速离开着火区域", "hint": "捂口鼻和离开同时做，不分先后" }
       ],
-      "answer": { "order": ["s1", "s5", "s2", "s3", "s4"] },
-      "extra": { "critical": [], "lockCorrect": false, "shuffleSeed": 19, "source": "人教版九年级上册 第七单元 课题1" },
-      "explain": "发现火险先沉着应对并立即拨打火警电话；火势大或有蔓延趋势要尽快撤离，撤离时用湿毛巾捂住口鼻、弯腰低行。"
+      "answer": { "order": ["s1", "s2", "s3"] },
+      "extra": { "critical": [], "lockCorrect": false, "shuffleSeed": 19, "source": "人教版九年级上册 第七单元 课题1（P163）" },
+      "explain": "先沉着应对并立即拨打火警电话；再看火势：火势较大或可能蔓延，就自救，用湿毛巾捂住口鼻、迅速离开着火区域（捂口鼻和离开同时做，不分先后）。弯腰低行等是常见的安全提示，课本这一页没有写，不作为计分步骤。"
     }
   ]
 }

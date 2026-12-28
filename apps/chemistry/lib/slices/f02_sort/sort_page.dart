@@ -53,7 +53,7 @@ class _SortPageState extends State<SortPage> {
     _passed = r.completed;
     _result = r.completed
         ? '顺序正确（第 ${r.attempt} 次）。${widget.question.explain}'
-        : '还有步骤不在位，再试试（不扣分）。';
+        : '还有步骤不在位，再试试（成绩按第一次算）。';
   }
 
   @override

@@ -2,85 +2,9 @@
   "note": "仅作教材实验示意，不在家操作。原创部件标签与解释，无剂量（F-01-d §3）。",
   "builds": [
     {
-      "id": "chemistry.g9.v1.u04.build.004",
-      "unit": 4,
-      "knowledgePointId": "chemistry.g9.v1.u04.k003",
-      "itemType": "build",
-      "level": 2,
-      "title": "B4-4 自制简易净水器的材料层",
-      "safety": "自制净水器得到的水仍不能直接饮用；仅作示意，不在家操作。",
-      "options": {
-        "slots": [
-          {
-            "id": "sl1",
-            "acceptsKind": [
-              "filter"
-            ],
-            "x": 0.3,
-            "y": 0.2,
-            "w": 0.4,
-            "h": 0.22
-          },
-          {
-            "id": "sl2",
-            "acceptsKind": [
-              "adsorb"
-            ],
-            "x": 0.3,
-            "y": 0.55,
-            "w": 0.4,
-            "h": 0.22
-          }
-        ],
-        "parts": [
-          {
-            "id": "p1",
-            "kind": "filter",
-            "label": "过滤层",
-            "hint": "先除去水中不溶性的杂质"
-          },
-          {
-            "id": "p2",
-            "kind": "adsorb",
-            "label": "活性炭层（吸附）",
-            "hint": "能吸附色素和异味"
-          },
-          {
-            "id": "p3",
-            "kind": "adsorb",
-            "label": "纯棉布层",
-            "hint": "只能挡住较大颗粒，不吸附色素"
-          },
-          {
-            "id": "p4",
-            "kind": "filter",
-            "label": "大块石头层",
-            "hint": "缝隙大，挡不住细小杂质"
-          }
-        ]
-      },
-      "answer": {
-        "placements": {
-          "sl1": "p1",
-          "sl2": "p2"
-        }
-      },
-      "extra": {
-        "layout": "free",
-        "ordered": true,
-        "critical": [
-          "sl2"
-        ],
-        "lockCorrect": false,
-        "shuffleSeed": 5,
-        "source": "人教版九年级上册 第四单元 跨学科实践活动 3"
-      },
-      "explain": "水先经过滤层除去不溶性杂质，再经活性炭层吸附色素和异味。净化后的水仍含可溶性杂质，不是纯水，不能直接饮用。"
-    },
-    {
       "id": "chemistry.g9.v1.u06.build.001",
       "unit": 6,
-      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
       "itemType": "build",
       "level": 2,
       "title": "B6-1 实验室制取二氧化碳的装置",
@@ -200,7 +124,7 @@
       "knowledgePointId": "chemistry.g9.v1.u02.k001",
       "itemType": "build",
       "level": 2,
-      "title": "B2-3 空气成分饼图",
+      "title": "B2-3 空气成分占比配对",
       "safety": "仅作图表示意，不涉及实验操作。",
       "options": {
         "slots": [
