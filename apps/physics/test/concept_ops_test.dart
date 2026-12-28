@@ -51,7 +51,25 @@ void main() {
     await t.pump();
     await t.tap(find.byKey(const Key('lensbench-check')));
     await t.pump();
-    expect(find.byKey(const Key('lensbench-next')), findsOneWidget); // 第 1 题答案是凸透镜
+    expect(
+      find.byKey(const Key('lensbench-next')),
+      findsOneWidget,
+    ); // 第 1 题答案是凸透镜
+  });
+
+  testWidgets('温度计：±1 ℃ 精调按钮每次只动 1 ℃', (t) async {
+    final d = thermo();
+    await t.binding.setSurfaceSize(const Size(390, 1400));
+    await t.pumpWidget(MaterialApp(home: ThermoBenchPage(data: d)));
+    expect(find.textContaining('20 ℃'), findsWidgets);
+    await t.tap(find.byKey(const Key('thermo-plus')));
+    await t.pump();
+    expect(find.byKey(const Key('thermo-water')), findsOneWidget);
+    expect((t.widget<Text>(find.byKey(const Key('thermo-water')))).data, contains('21'));
+    await t.tap(find.byKey(const Key('thermo-minus')));
+    await t.tap(find.byKey(const Key('thermo-minus')));
+    await t.pump();
+    expect((t.widget<Text>(find.byKey(const Key('thermo-water')))).data, contains('19'));
   });
 
   testWidgets('温度计：滑块改水温，调不到目标时提示高低，调对后下一步', (t) async {
@@ -72,6 +90,21 @@ void main() {
     expect(find.byKey(const Key('thermo-next')), findsOneWidget);
   });
 
+  testWidgets('温度计：微调按钮每次一度，不用拖准滑块', (t) async {
+    final d = thermo();
+    await t.binding.setSurfaceSize(const Size(390, 1400));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(MaterialApp(home: ThermoBenchPage(data: d)));
+    // 默认 20 ℃：加三下是 23 ℃，减一下是 22 ℃。
+    for (var i = 0; i < 3; i++) {
+      await t.tap(find.byKey(const Key('thermo-plus')));
+      await t.pump();
+    }
+    await t.tap(find.byKey(const Key('thermo-minus')));
+    await t.pump();
+    expect(find.textContaining('22 ℃'), findsWidgets);
+  });
+
   testWidgets('温度计：走完全部步骤到结算，放法选错再选对', (t) async {
     final d = thermo();
     await t.binding.setSurfaceSize(const Size(390, 1400));
@@ -83,7 +116,10 @@ void main() {
         // 用 tester 按比例拖到目标位置。
         final rect = t.getRect(slider);
         final frac = ((task.lo + task.hi) / 2 - d.min) / (d.max - d.min);
-        final target = Offset(rect.left + 24 + (rect.width - 48) * frac, rect.center.dy);
+        final target = Offset(
+          rect.left + 24 + (rect.width - 48) * frac,
+          rect.center.dy,
+        );
         await t.tapAt(target);
         await t.pump();
       } else {
@@ -97,7 +133,11 @@ void main() {
       }
       await t.tap(find.byKey(const Key('thermo-check')));
       await t.pump();
-      expect(find.byKey(const Key('thermo-next')), findsOneWidget, reason: task.prompt);
+      expect(
+        find.byKey(const Key('thermo-next')),
+        findsOneWidget,
+        reason: task.prompt,
+      );
       await t.tap(find.byKey(const Key('thermo-next')));
       await t.pump();
     }

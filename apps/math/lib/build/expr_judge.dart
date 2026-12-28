@@ -91,13 +91,8 @@ class ExprItem {
 
     var left = tokens[2 * k];
     var right = tokens[2 * k + 2];
-    // MA-107：不让学生选括号的题，牌面写按正确次序执行到这一步时两边真正的数
-    // （8 + 2 × 3 里 + 牌写 8 + 6，6 × 3 + 2 里 + 牌写 18 + 2），与计算步骤一致。
-    if (!askParens && parens == null) {
-      final lines = traceSteps(this, order);
-      final line = lines?.where((l) => l.opIndex == k).firstOrNull;
-      if (line != null) return '${line.left} ${sym(k)} ${line.right}';
-    }
+    // 牌面只写原式里该运算符左右的数，不替学生算好：
+    // 写成「8 + 6」「14 − 4」会把正确次序直接亮在牌上（MA-192）。
     final p = parens;
     if (p != null) {
       if (k == p.end) left = group(p);
@@ -120,6 +115,34 @@ class ExprItem {
     }
     return b.toString();
   }
+}
+
+/// 运算牌在「牌堆」里的摆放次序：按题目固定（同一题每次一样），但不等于正确次序，
+/// 学生不能照着从左到右点牌就过关（MA-192）。
+List<int> exprDisplayOrder(ExprItem item) {
+  final n = item.opCount;
+  final base = [for (var k = 0; k < n; k++) k];
+  if (n < 2) return base;
+  var seed = item.id.codeUnits.fold<int>(
+    7,
+    (a, c) => (a * 31 + c) & 0x7fffffff,
+  );
+  bool bad(List<int> l, bool strict) =>
+      _sameList(l, item.order) ||
+      (strict && item.equivalentOrders.any((e) => _sameList(l, e)));
+  // 先找「既不是正解也不是等价次序」的摆法；找不到（如两步同级、哪种都算对）再只避开正解。
+  for (var attempt = 0; attempt < 48; attempt++) {
+    final l = [...base];
+    for (var i = n - 1; i > 0; i--) {
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+      final j = seed % (i + 1);
+      final t = l[i];
+      l[i] = l[j];
+      l[j] = t;
+    }
+    if (!bad(l, attempt < 24)) return l;
+  }
+  return [...base.reversed];
 }
 
 class ExprResult {

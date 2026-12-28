@@ -29,6 +29,7 @@ class T4CurvePage extends StatefulWidget {
     this.checkMappingSource,
     this.titleOverride,
     this.phase = 1,
+    this.checkSeed = 0,
   });
 
   /// 章 Boss 借用本玩法时，页头换成 Boss 的名字与「闯」阶段；为空用玩法自己的标题。
@@ -42,6 +43,9 @@ class T4CurvePage extends StatefulWidget {
   /// 测试注入：考验题库与映射 JSON。
   final String? checkSource;
   final String? checkMappingSource;
+
+  /// 考验抽题种子：同题库的不同控温台入口用不同种子，避免考验题完全相同。
+  final int checkSeed;
 
   final String? sceneId;
 
@@ -75,6 +79,7 @@ class _T4CurvePageState extends State<T4CurvePage> {
   int _hits = 0;
   int _prevBoil = 0;
   final List<bool> _results = [];
+  var _checksDone = false;
   final List<SettlementLearnedItem> _learned = [];
   String? _tip;
   String? _reason;
@@ -127,10 +132,14 @@ class _T4CurvePageState extends State<T4CurvePage> {
       : simulateHeating(s.substance, seq, 1);
 
   /// 降温场景优先用带 Cool 后缀的文案（没有就用加热版）。
-  String _tx(HeatControlData d, HeatScene s, String key, [Map<String, Object> args = const {}]) =>
-      s.cooling && d.texts.containsKey('${key}Cool')
-          ? d.text('${key}Cool', args)
-          : d.text(key, args);
+  String _tx(
+    HeatControlData d,
+    HeatScene s,
+    String key, [
+    Map<String, Object> args = const {},
+  ]) => s.cooling && d.texts.containsKey('${key}Cool')
+      ? d.text('${key}Cool', args)
+      : d.text(key, args);
 
   void _enter(HeatScene s) {
     _timer?.cancel();
@@ -253,7 +262,8 @@ class _T4CurvePageState extends State<T4CurvePage> {
         _complete(s, _tx(d, s, 'askRight'));
       } else {
         _misses++;
-        _tip = _tx(d, s, 'askWrong') + (_misses >= 2 ? d.text('tipLowered') : '');
+        _tip =
+            _tx(d, s, 'askWrong') + (_misses >= 2 ? d.text('tipLowered') : '');
       }
       _syncTimer();
     });
@@ -286,6 +296,7 @@ class _T4CurvePageState extends State<T4CurvePage> {
     setState(() {
       _played.clear();
       _results.clear();
+      _checksDone = false;
       _learned.clear();
       _hits = 0;
       _finished = false;
@@ -388,21 +399,29 @@ class _T4CurvePageState extends State<T4CurvePage> {
                 if (widget.check != null)
                   TemplateChecks(
                     onFirstTry: (r) {
-                    if (mounted) setState(() => _results.addAll(r));
-                  },
-                  spec: widget.check!,
+                      if (mounted) {
+                        setState(() {
+                          _results.addAll(r);
+                          _checksDone = true;
+                        });
+                      }
+                    },
+                    spec: widget.check!,
+                    seed: widget.checkSeed,
                     onPassed: widget.onCheckPassed ?? () {},
                     source: widget.checkSource,
                     mappingSource: widget.checkMappingSource,
                   ),
                 const SizedBox(height: 12),
-                PhysicsSettlement(
-                  key: const Key('heat-settlement'),
-                  results: _results,
-                  learned: _learned,
-                  onReplay: _again,
-                  onBackToLesson: () => Navigator.of(context).maybePop(),
-                ),
+                // 有考验题时，答完才出星级与结算，避免未答先出星。
+                if (widget.check == null || _checksDone)
+                  PhysicsSettlement(
+                    key: const Key('heat-settlement'),
+                    results: _results,
+                    learned: _learned,
+                    onReplay: _again,
+                    onBackToLesson: () => Navigator.of(context).maybePop(),
+                  ),
               ],
             )
           : ListView(

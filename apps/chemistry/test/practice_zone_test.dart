@@ -19,8 +19,11 @@ Map<String, String> _levelKp() {
   for (final f in [
     'chemistry_fragment_words.json',
     'chemistry_triple_match.json',
-    // 只考「情境对应规则」的倒水分类关也可标练一练（如 ps-u01-kp005）。
+    // 倒水分类关里纯记忆、重复的也归练一练（如 ps-u01-kp005、第一到三单元补关）。
     'chemistry_pour_sort.json',
+    'chemistry_pour_sort_u1_3.json',
+    'chemistry_pour_sort_u1_3_u02.json',
+    'chemistry_pour_sort_u1_3_u03.json',
   ]) {
     final m = jsonDecode(File('$_data$f').readAsStringSync()) as Map;
     for (final l in m['levels'] as List) {

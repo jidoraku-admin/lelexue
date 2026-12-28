@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 /// 按停秒表时允许的误差（模拟秒）：真值的 20%，且不小于 0.3 s。
-double timingTolerance(double trueTimeS) => math.max(0.3, trueTimeS * 0.2);
+double timingTolerance(double trueTimeS) => math.max(0.5, trueTimeS * 0.25);
 
 /// 刻度尺一小格（米）：取整齐的数，全程约 12～25 格，标记刚好能对准终点线。
 double rulerStep(double distanceM) {
@@ -105,10 +105,9 @@ class _P2MeasureBenchState extends State<P2MeasureBench>
       });
     } else {
       setState(() {
-        _msg = widget.text(
-          _marker < d ? 'benchDistShort' : 'benchDistLong',
-          {'x': _fmt(_marker)},
-        );
+        _msg = widget.text(_marker < d ? 'benchDistShort' : 'benchDistLong', {
+          'x': _fmt(_marker),
+        });
       });
     }
   }
@@ -211,7 +210,9 @@ class _P2MeasureBenchState extends State<P2MeasureBench>
           ),
           Text(widget.text('benchStep2')),
           Text(
-            widget.text('benchStopwatch', {'t': _simElapsed.toStringAsFixed(1)}),
+            widget.text('benchStopwatch', {
+              't': _simElapsed.toStringAsFixed(1),
+            }),
             key: const Key('p2-stopwatch'),
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
           ),
@@ -241,17 +242,24 @@ class _P2MeasureBenchState extends State<P2MeasureBench>
               label: Text(widget.text('measureTime', {'v': _fmt(_t!)})),
             ),
         ],
-        if (_msg != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text(
-              _msg!,
-              key: const Key('p2-bench-msg'),
-              style: TextStyle(
-                color: (_msg!.contains('✓')) ? LxColors.correct : LxColors.error,
-              ),
-            ),
-          ),
+        // 提示行始终占着位置：出现或消失时，按钮不跟着上下跳。
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: _msg == null
+              ? null
+              : Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    _msg!,
+                    key: const Key('p2-bench-msg'),
+                    style: TextStyle(
+                      color: (_msg!.contains('✓'))
+                          ? LxColors.correct
+                          : LxColors.error,
+                    ),
+                  ),
+                ),
+        ),
       ],
     );
   }
@@ -279,7 +287,11 @@ class _TrackPainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: s,
-        style: TextStyle(fontFamily: LxTheme.fontFamily, color: color ?? const Color(0xFF263238), fontSize: size),
+        style: TextStyle(
+          fontFamily: LxTheme.fontFamily,
+          color: color ?? const Color(0xFF263238),
+          fontSize: size,
+        ),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
@@ -320,13 +332,25 @@ class _TrackPainter extends CustomPainter {
     final carX = xOf(distanceM * carFrac);
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromCenter(center: Offset(carX, trackY - 8), width: 26, height: 14),
+        Rect.fromCenter(
+          center: Offset(carX, trackY - 8),
+          width: 26,
+          height: 14,
+        ),
         const Radius.circular(4),
       ),
       Paint()..color = const Color(0xFF1E88E5),
     );
-    canvas.drawCircle(Offset(carX - 7, trackY), 4, Paint()..color = Colors.black87);
-    canvas.drawCircle(Offset(carX + 7, trackY), 4, Paint()..color = Colors.black87);
+    canvas.drawCircle(
+      Offset(carX - 7, trackY),
+      4,
+      Paint()..color = Colors.black87,
+    );
+    canvas.drawCircle(
+      Offset(carX + 7, trackY),
+      4,
+      Paint()..color = Colors.black87,
+    );
     // 刻度尺：零刻线对准起点，一小格 = 路程 / 20。
     const rulerY = 70.0;
     canvas.drawRect(
@@ -349,11 +373,7 @@ class _TrackPainter extends CustomPainter {
       );
       if (major) {
         final v = i * step;
-        _text(
-          canvas,
-          _trim(v),
-          Offset(x, rulerY + 24),
-        );
+        _text(canvas, _trim(v), Offset(x, rulerY + 24));
       }
     }
     // 标记。
