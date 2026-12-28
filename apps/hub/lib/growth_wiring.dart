@@ -25,11 +25,15 @@ class SubjectGrowthData {
     required this.names,
     required this.total,
     required this.dueCount,
+    this.startedCount,
   });
 
   final Map<String, String> names;
   final int total;
   final Future<int> Function(String userId) dueCount;
+
+  /// 本机已开始学的知识点数（可选，S-81-m）；首页卡与服务端已学数取较大值。
+  final Future<int> Function(String userId)? startedCount;
 }
 
 /// 注入 [GrowthPage] 的两样东西：名称表与总数，待复习数来源。
@@ -48,6 +52,7 @@ final Map<SubjectCode, SubjectGrowthLoader> defaultGrowthLoaders = {
         names: await english.englishKnowledgePointNames(),
         total: await english.englishKnowledgePointTotal(),
         dueCount: english.dueCount,
+        startedCount: english.englishStartedCount,
       ),
   SubjectCode.math: () async {
     final c = await loadMathCatalog(loadMathAsset);
@@ -115,6 +120,10 @@ Future<GrowthWiring> loadGrowthWiring({
       totalOnline: {
         for (final e in data.entries)
           if (e.value.total > 0) e.key: e.value.total,
+      },
+      localStarted: {
+        for (final e in data.entries)
+          if (e.value.startedCount != null) e.key: e.value.startedCount!,
       },
     ),
     reviewDue: SubjectsReviewDueSource({

@@ -232,6 +232,7 @@ class _HubHomePageState extends State<HubHomePage> {
       if (_learned.isNotEmpty) setState(() => _learned = const {});
       return;
     }
+    var learned = <SubjectCode, int>{};
     try {
       final records = await src.fetch(userId);
       if (!mounted || _progressUser != userId) return;
@@ -241,11 +242,23 @@ class _HubHomePageState extends State<HubHomePage> {
         totalOnline: widget.growthCatalog.totalOnline,
         now: DateTime.now().toUtc(),
       );
-      setState(() => _learned = {
-            for (final s in summary.subjects) s.subject: s.learnedCount,
-          });
+      learned = {
+        for (final s in summary.subjects) s.subject: s.learnedCount,
+      };
     } catch (_) {
-      // 进度只是展示，读取失败不阻塞首页，卡片保持「还没开始」。
+      // 进度只是展示，读取失败不阻塞首页；服务端读不到时仍可用本机进度补上。
+    }
+    // 学科本机已开始学的知识点数（S-81-m）：取两者较大值，读不到就只用服务端数。
+    for (final e in widget.growthCatalog.localStarted.entries) {
+      try {
+        final local = await e.value(userId);
+        if (!mounted || _progressUser != userId) return;
+        if (local > (learned[e.key] ?? 0)) learned[e.key] = local;
+      } catch (_) {}
+    }
+    if (!mounted || _progressUser != userId) return;
+    if (learned.isNotEmpty || _learned.isNotEmpty) {
+      setState(() => _learned = learned);
     }
   }
 
