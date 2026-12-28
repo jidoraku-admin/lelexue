@@ -146,6 +146,7 @@
     ]},
     {"id": "u04.l2", "title": "课题2 水的组成", "kind": "lesson", "points": ["u04.k005"], "practiceIds": ["U4-X4-4-h2", "fw-u04-k005", "fw-u04-k005-l2", "tm-u04-k005", "tm-u04-k005-b"], "coversLevels": {"u04.k005": [3]}, "plays": ["S4-3", "U4-X4-4-h2"]},
     {"id": "u04.l3", "title": "课题3 物质组成的表示", "kind": "lesson", "points": ["u04.k006", "u04.k007", "u04.k008"], "practiceIds": ["fw-u04-k006", "fw-u04-k007", "fw-u04-k007-l2", "fw-u04-k008", "fw-u04-k006-l2", "fw-u04-k008-l2", "tm-u04-k006", "tm-u04-k006-b", "tm-u04-k007", "tm-u04-k007-b", "tm-u04-k008", "tm-u04-k008-b"], "coversLevels": {"u04.k006": [1], "u04.k007": [1], "u04.k008": [1]}, "plays": ["F4-1", "F4-2", "F4-3", "F4-4", "F4-5", "F4-6", "F4-7"], "entries": [
+      {"kind": "valence", "label": "化合价积木：由化合价拼化学式", "page": "valence-u04"},
       {"kind": "basket", "label": "U4 分类篮 单质与化合物", "page": "basket-u04-element"},
       {"kind": "basket", "label": "U4 分类篮 化学式里数字的意思", "page": "basket-u04-number"},
       {"kind": "basket", "label": "U4 分类篮 化合价的正与负", "page": "basket-u04-valence"}
