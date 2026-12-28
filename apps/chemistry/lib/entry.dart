@@ -548,6 +548,22 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             },
           ),
         );
+      case 'trial':
+        // 实践活动 5、6 试验：自选做法、试运行看结果再改；def.page 为 trial-<名字>，数据在 chemistry_trial_<名字>.json。
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: experimentLabel(def.label),
+            onTap: () async {
+              final spec = await loadTrial(
+                chemistryBundle,
+                def.page.replaceFirst('trial-', ''),
+              );
+              if (!mounted) return;
+              await _open(() => OxygenMakerPage(scoring: _scoring, spec: spec));
+            },
+          ),
+        );
       case 'oxygenmaker':
         // 实践活动4 简易供氧器试验：自选做法、试运行看气泡和漏气，数据在 chemistry_oxygen_maker.json。
         return Padding(
@@ -1097,7 +1113,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       final w = _entryButton(def);
       if (w == null) continue;
       // 只考记忆的入口（分类篮、现象播放、安全讲解等）按 page（无 page 用 label）列入 practiceIds，归练一练。
-      if (lesson.practiceIds.contains(def.page.isEmpty ? def.label : def.page)) {
+      if (lesson.practiceIds.contains(
+        def.page.isEmpty ? def.label : def.page,
+      )) {
         practiceButtons.add(w);
         continue;
       }

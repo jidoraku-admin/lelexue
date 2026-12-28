@@ -12,6 +12,7 @@ OxygenSpec _spec() => parseOxygenMaker(
 );
 
 void main() {
+  trialTests();
   test('加湿仓有无两种做法都能过；药品不对、漏气、堵住都过不了', () {
     final s = _spec();
     expect(
@@ -98,4 +99,29 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
   });
+}
+
+void trialTests() {
+  for (final name in ['lowcarbon', 'fuel']) {
+    test('实践活动试验 $name：数据可解析，全选合理做法通过，选错一处不通过', () {
+      final s = parseOxygenMaker(
+        File('assets/rj/g9a/data/chemistry_trial_$name.json')
+            .readAsStringSync(),
+      );
+      Map<String, String> pick(String? wrongSlot) => {
+        for (final slot in s.slots)
+          slot.id:
+              (slot.id == wrongSlot
+                      ? slot.options.firstWhere((o) => !o.ok)
+                      : slot.options.firstWhere((o) => o.ok))
+                  .id,
+      };
+      expect(runOxygenMaker(s, pick(null)).passed, isTrue);
+      expect(runOxygenMaker(s, pick(null)).bubbles, greaterThan(1));
+      for (final slot in s.slots) {
+        final r = runOxygenMaker(s, pick(slot.id));
+        expect(r.passed, isFalse, reason: '${slot.id} 选错应不通过');
+      }
+    });
+  }
 }

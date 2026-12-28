@@ -64,7 +64,10 @@ class _OxygenMakerPageState extends State<OxygenMakerPage> {
           firstTryCorrect: first ? 1 : 3,
           total: first ? 1 : 5,
           learned: [
-            SettlementLearnedItem(title: '简易供氧器', explanation: s.explain),
+            SettlementLearnedItem(
+              title: s.learnedTitle,
+              explanation: s.explain,
+            ),
           ],
         ),
       );
@@ -81,11 +84,10 @@ class _OxygenMakerPageState extends State<OxygenMakerPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              '设计一个能持续供氧的简易供氧器：三处各选一种做法，点「试运行」看出气口的气泡，'
-              '漏气或没气就回去改。（课本这个活动只给任务，这里是一种可行做法的示意，不是课本步骤。）',
-              key: Key('ox-intro'),
-              style: TextStyle(color: LxColors.text),
+            Text(
+              s.intro,
+              key: const Key('ox-intro'),
+              style: const TextStyle(color: LxColors.text),
             ),
             for (final slot in s.slots) ...[
               const SizedBox(height: 12),
@@ -111,7 +113,7 @@ class _OxygenMakerPageState extends State<OxygenMakerPage> {
             if (r != null) ...[
               Row(
                 children: [
-                  const Text('出气口：'),
+                  Text(s.metricLabel),
                   for (var i = 0; i < 3; i++)
                     Padding(
                       padding: const EdgeInsets.only(right: 6),
@@ -138,7 +140,7 @@ class _OxygenMakerPageState extends State<OxygenMakerPage> {
                 ),
               const SizedBox(height: 6),
               Text(
-                r.passed ? '试运行成功！气泡稳定，没有漏气。' : '还有不合适的地方，回去改一改再试。',
+                r.passed ? s.passText : s.failText,
                 key: const Key('ox-verdict'),
                 style: TextStyle(
                   color: r.passed
@@ -153,7 +155,7 @@ class _OxygenMakerPageState extends State<OxygenMakerPage> {
                 FilledButton(
                   key: const Key('ox-run'),
                   onPressed: _ready ? _go : null,
-                  child: const Text('试运行'),
+                  child: Text(s.runLabel),
                 ),
                 const Spacer(),
                 if (r != null && r.passed)
@@ -165,9 +167,9 @@ class _OxygenMakerPageState extends State<OxygenMakerPage> {
               ],
             ),
             const SizedBox(height: 8),
-            const Text(
-              '仅作教材活动示意，不在家自制；不涉及药品获取与用量。',
-              style: TextStyle(color: LxColors.text, fontSize: 12),
+            Text(
+              s.footer,
+              style: const TextStyle(color: LxColors.text, fontSize: 12),
             ),
           ],
         ),

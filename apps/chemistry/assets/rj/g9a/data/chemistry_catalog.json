@@ -144,12 +144,12 @@
     {"id": "u03.x2", "title": "跨学科实践活动2 模型与科学家历程", "kind": "practice", "entries": [
       {"kind": "atommodel", "label": "原子模型：选模型、用实验现象检验", "page": "atom-model-u03"}
     ]},
-    {"id": "u04.l1", "title": "课题1 水资源及其利用", "kind": "lesson", "points": ["u04.k001", "u04.k002", "u04.k003", "u04.k004"], "practiceIds": ["ps4-u04-k004-l3", "ps-u04-k001-b", "X4-1", "S4-1", "U4-X4-1-alum", "fw-u04-k003", "fw-u04-k004", "fw-u04-k001", "fw-u04-k002", "fw-u04-k004-l2", "tm-u04-k004", "tm-u04-k001", "tm-u04-k002", "tm-u04-k003", "tm-u04-k004-hard"], "coversLevels": {"u04.k002": [1], "u04.k003": [2, 3], "u04.k004": [1]}, "plays": ["X4-1", "S4-1", "S4-2", "U4-X4-1-alum", "U4-X4-1-a"], "entries": [
+    {"id": "u04.l1", "title": "课题1 水资源及其利用", "kind": "lesson", "points": ["u04.k001", "u04.k002", "u04.k003", "u04.k004"], "practiceIds": ["basket-u04-adsorb", "S4-2", "ps4-u04-k004-l3", "ps-u04-k001-b", "X4-1", "S4-1", "U4-X4-1-alum", "fw-u04-k003", "fw-u04-k004", "fw-u04-k001", "fw-u04-k002", "fw-u04-k004-l2", "tm-u04-k004", "tm-u04-k001", "tm-u04-k002", "tm-u04-k003", "tm-u04-k004-hard"], "coversLevels": {"u04.k002": [1], "u04.k003": [2, 3], "u04.k004": [1]}, "plays": ["X4-1", "S4-1", "S4-2", "U4-X4-1-alum", "U4-X4-1-a"], "entries": [
       {"kind": "basket", "label": "U4 分类篮 净化的每一步解决什么问题", "page": "basket-u04-purify"},
       {"kind": "basket", "label": "U4 分类篮 活性炭吸附与蒸馏", "page": "basket-u04-adsorb"}
     ]},
-    {"id": "u04.l2", "title": "课题2 水的组成", "kind": "lesson", "points": ["u04.k005"], "practiceIds": ["U4-X4-4-h2", "fw-u04-k005", "fw-u04-k005-l2", "tm-u04-k005", "tm-u04-k005-b"], "coversLevels": {"u04.k005": [3]}, "plays": ["S4-3", "U4-X4-4-h2"]},
-    {"id": "u04.l3", "title": "课题3 物质组成的表示", "kind": "lesson", "points": ["u04.k006", "u04.k007", "u04.k008"], "practiceIds": ["ps4-u04-k006-l3", "ps4-u04-k008-l3", "fw-u04-k006", "fw-u04-k007", "fw-u04-k007-l2", "fw-u04-k008", "fw-u04-k006-l2", "fw-u04-k008-l2", "tm-u04-k006", "tm-u04-k006-b", "tm-u04-k007", "tm-u04-k007-b", "tm-u04-k008", "tm-u04-k008-b"], "coversLevels": {"u04.k006": [1], "u04.k007": [1], "u04.k008": [1]}, "plays": ["F4-1", "F4-2", "F4-3", "F4-4", "F4-5", "F4-6", "F4-7"], "entries": [
+    {"id": "u04.l2", "title": "课题2 水的组成", "kind": "lesson", "points": ["u04.k005"], "practiceIds": ["S4-3", "U4-X4-4-h2", "fw-u04-k005", "fw-u04-k005-l2", "tm-u04-k005", "tm-u04-k005-b"], "coversLevels": {"u04.k005": [3]}, "plays": ["S4-3", "U4-X4-4-h2"]},
+    {"id": "u04.l3", "title": "课题3 物质组成的表示", "kind": "lesson", "points": ["u04.k006", "u04.k007", "u04.k008"], "practiceIds": ["basket-u04-element", "basket-u04-number", "basket-u04-valence", "ps4-u04-k006-l3", "ps4-u04-k008-l3", "fw-u04-k006", "fw-u04-k007", "fw-u04-k007-l2", "fw-u04-k008", "fw-u04-k006-l2", "fw-u04-k008-l2", "tm-u04-k006", "tm-u04-k006-b", "tm-u04-k007", "tm-u04-k007-b", "tm-u04-k008", "tm-u04-k008-b"], "coversLevels": {"u04.k006": [1], "u04.k007": [1], "u04.k008": [1]}, "plays": ["F4-1", "F4-2", "F4-3", "F4-4", "F4-5", "F4-6", "F4-7"], "entries": [
       {"kind": "valence", "label": "化合价积木：由化合价拼化学式", "page": "valence-u04"},
       {"kind": "basket", "label": "U4 分类篮 单质与化合物", "page": "basket-u04-element"},
       {"kind": "basket", "label": "U4 分类篮 化学式里数字的意思", "page": "basket-u04-number"},
@@ -165,13 +165,17 @@
       {"kind": "oxygenmaker", "label": "简易供氧器：自选做法、试运行看气泡", "page": "oxygen-maker-u05"}
     ]},
     {"id": "u06.l1", "title": "课题1 碳单质的多样性", "kind": "lesson", "points": ["u06.k001", "u06.k002", "u06.k003"], "practiceIds": ["fw-u06-k002", "fw-u06-k003", "fw-u06-k003-l2", "fw-u06-k001", "fw-u06-k002-l2", "fw-u06-k001-l2", "tm-u06-k001", "tm-u06-k003", "tm-u06-k002"], "plays": ["U6-X6-6-1", "U6-X6-6-2"]},
-    {"id": "u06.l2", "title": "课题2 碳的氧化物", "kind": "lesson", "points": ["u06.k004", "u06.k005", "u06.k007", "u06.k009", "u06.k010"], "practiceIds": ["ps4-u06-k007-l3", "ps4-u06-k004-l3", "fw-u06-k005", "fw-u06-k004", "fw-u06-k007", "fw-u06-k009", "fw-u06-k010", "fw-u06-k004-l2", "fw-u06-k005-l2", "fw-u06-k007-l2", "tm-u06-k004", "tm-u06-k005", "tm-u06-k007", "tm-u06-k009", "tm-u06-k010", "tm-u06-k004-b"], "plays": ["U6-X6-1-a", "U6-X6-1-b", "U6-X6-6-4", "S6-2"]},
-    {"id": "u06.l3", "title": "课题3 二氧化碳的实验室制取", "kind": "lesson", "points": ["u06.k008"], "practiceIds": ["ps4-u06-k008-l3", "fw-u06-k008", "fw-u06-k008-l2", "tm-u06-k008"], "plays": ["B6-1", "S6-1"]},
+    {"id": "u06.l2", "title": "课题2 碳的氧化物", "kind": "lesson", "points": ["u06.k004", "u06.k005", "u06.k007", "u06.k009", "u06.k010"], "practiceIds": ["S6-2", "ps4-u06-k007-l3", "ps4-u06-k004-l3", "fw-u06-k005", "fw-u06-k004", "fw-u06-k007", "fw-u06-k009", "fw-u06-k010", "fw-u06-k004-l2", "fw-u06-k005-l2", "fw-u06-k007-l2", "tm-u06-k004", "tm-u06-k005", "tm-u06-k007", "tm-u06-k009", "tm-u06-k010", "tm-u06-k004-b"], "plays": ["U6-X6-1-a", "U6-X6-1-b", "U6-X6-6-4", "S6-2"]},
+    {"id": "u06.l3", "title": "课题3 二氧化碳的实验室制取", "kind": "lesson", "points": ["u06.k008"], "practiceIds": ["S6-1", "ps4-u06-k008-l3", "fw-u06-k008", "fw-u06-k008-l2", "tm-u06-k008"], "plays": ["B6-1", "S6-1"]},
     {"id": "u06.a3", "title": "实验活动3 二氧化碳的实验室制取与性质", "kind": "activity", "practiceIds": ["U6-X6-2-a"], "plays": ["U6-X6-2-a"]},
-    {"id": "u06.x5", "title": "跨学科实践活动5 低碳行动方案", "kind": "practice", "points": ["u06.k006", "u06.k011"], "practiceIds": ["fw-u06-k006", "tm-u06-k006", "tm-u06-k011", "tm-u06-k006-b"]},
+    {"id": "u06.x5", "title": "跨学科实践活动5 低碳行动方案", "kind": "practice", "points": ["u06.k006", "u06.k011"], "practiceIds": ["fw-u06-k006", "tm-u06-k006", "tm-u06-k011", "tm-u06-k006-b"], "entries": [
+      {"kind": "trial", "label": "低碳行动方案：自选做法、看排放与吸收", "page": "trial-lowcarbon"}
+    ]},
     {"id": "u07.l1", "title": "课题1 燃料的燃烧", "kind": "lesson", "points": ["u07.k001", "u07.k002", "u07.k003", "u07.k004", "u07.k005"], "practiceIds": ["fw-u07-k005", "fw-u07-k005-l2", "fw-u07-k004", "fw-u07-k001", "fw-u07-k001-l2", "fw-u07-k002", "fw-u07-k003", "tm-u07-k001", "tm-u07-k004", "tm-u07-k002", "tm-u07-k003", "tm-u07-k005", "tm-u07-k001-b", "tm-u07-k002-b", "tm-u07-k003-b"], "plays": ["U7-X7-3-a", "S7-1", "U7-X7-2-a", "U7-P161-extinguisher", "U7-P-burn-cond"]},
     {"id": "u07.l2", "title": "课题2 化石能源的合理利用", "kind": "lesson", "points": ["u07.k006", "u07.k007"], "practiceIds": ["ps4-u07-k006-l2", "ps4-u07-k006-l3", "ps4-u07-k007-l2", "U7-X7-7-2", "fw-u07-k007", "fw-u07-k006", "tm-u07-k007", "tm-u07-k006"], "plays": ["U7-X7-7-2"]},
     {"id": "u07.a4", "title": "实验活动4 燃烧条件的探究", "kind": "activity", "practiceIds": ["U7-X7-1-a"], "plays": ["U7-X7-1-a"]},
-    {"id": "u07.x6", "title": "跨学科实践活动6 家用燃料的变迁", "kind": "practice", "points": ["u07.k008"], "practiceIds": ["fw-u07-k008", "tm-u07-k008"]}
+    {"id": "u07.x6", "title": "跨学科实践活动6 家用燃料的变迁", "kind": "practice", "points": ["u07.k008"], "practiceIds": ["fw-u07-k008", "tm-u07-k008"], "entries": [
+      {"kind": "trial", "label": "家用燃料：选燃料、燃具、进风口，点火看看", "page": "trial-fuel"}
+    ]}
   ]
 }

@@ -1,3 +1,4 @@
+import 'pair_play_helper.dart';
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -224,13 +225,7 @@ void main() {
       final d = _unit(1).forLesson(1);
       await t.tap(find.byKey(const ValueKey('step-match')));
       await t.pumpAndSettle();
-      for (final p in d.matchPairs) {
-        await t.ensureVisible(find.byKey(ValueKey('left-${p.id}')));
-        await t.tap(find.byKey(ValueKey('left-${p.id}')));
-        await t.ensureVisible(find.byKey(ValueKey('right-${p.id}')));
-        await t.tap(find.byKey(ValueKey('right-${p.id}')));
-        await t.pumpAndSettle();
-      }
+      await playPairEliminate(t, [for (final p in d.matchPairs) p.id]);
       await t.tap(find.byKey(const Key('lesson-close')));
       await t.pumpAndSettle();
       expect(find.byKey(const ValueKey('step-match-done')), findsOneWidget);

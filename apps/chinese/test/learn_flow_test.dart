@@ -7,7 +7,7 @@ import 'package:lelexue_chinese/domain/lesson_progress.dart';
 import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/entry.dart';
 import 'package:lelexue_chinese/ui/learn_page.dart';
-import 'package:lelexue_chinese/ui/match_page.dart';
+import 'package:lelexue_chinese/ui/pair_eliminate_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
@@ -93,7 +93,7 @@ void main() {
     await t.tap(find.byKey(const ValueKey('step-match')));
     await t.pumpAndSettle();
     expect(find.byType(LearnPage), findsOneWidget);
-    expect(find.byType(MatchPage), findsNothing);
+    expect(find.byType(PairEliminatePage), findsNothing);
 
     final screens = _learn().forLesson(1)!.screens;
     for (final s in screens) {
@@ -128,7 +128,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('step-match')));
     await t.pumpAndSettle();
-    expect(find.byType(MatchPage), findsOneWidget);
+    expect(find.byType(PairEliminatePage), findsOneWidget);
   });
 
   testWidgets('跳到要点可直接完成但不领卡', (t) async {
@@ -168,14 +168,14 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('step-match')));
     await t.pumpAndSettle();
-    expect(find.byType(MatchPage), findsOneWidget);
+    expect(find.byType(PairEliminatePage), findsOneWidget);
     // 练习页顶部保留「先去学」：点后进学习关，返回仍在练习页。
     await t.tap(find.byKey(const ValueKey('practice-go-learn')));
     await t.pumpAndSettle();
     expect(find.byType(LearnPage), findsOneWidget);
     await t.tap(find.byKey(const Key('lesson-close')));
     await t.pumpAndSettle();
-    expect(find.byType(MatchPage), findsOneWidget);
+    expect(find.byType(PairEliminatePage), findsOneWidget);
   });
 
   testWidgets('答错带「回到学习」：跳到对应屏，返回仍在练习页', (t) async {
@@ -201,8 +201,9 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('back-to-learn')), findsNothing);
 
-    await t.tap(find.byKey(ValueKey('left-${a.id}')));
-    await t.tap(find.byKey(ValueKey('right-${b.id}')));
+    await t.tap(find.byKey(ValueKey('pair-pick-${a.id}')));
+    await t.pump();
+    await t.tap(find.byKey(ValueKey('pair-tap-${b.id}')));
     await t.pump();
     expect(find.byKey(const ValueKey('back-to-learn')), findsOneWidget);
 
@@ -215,7 +216,7 @@ void main() {
 
     await t.tap(find.byKey(const Key('lesson-close')));
     await t.pumpAndSettle();
-    expect(find.byType(MatchPage), findsOneWidget);
+    expect(find.byType(PairEliminatePage), findsOneWidget);
   });
 
   testWidgets('没有学习数据的单元不拦练习、不显示「学」', (t) async {
