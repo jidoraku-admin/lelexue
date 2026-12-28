@@ -47,6 +47,11 @@ void main() {
           expect(seen.add(id), isTrue, reason: '$id 重复标注');
           continue;
         }
+        if (RegExp(r'^extra-[123]$').hasMatch(id)) {
+          // 按课补的三选一步骤（extra-星级）只考记忆，也可标练一练。
+          expect(seen.add('${l.id}/$id'), isTrue, reason: '$id 重复标注');
+          continue;
+        }
         if (l.plays.contains(id)) {
           // 玩法条目（预测、搭建、排序、旋钮）也可标练一练，按本课玩法键归属。
           expect(seen.add(id), isTrue, reason: '$id 重复标注');
