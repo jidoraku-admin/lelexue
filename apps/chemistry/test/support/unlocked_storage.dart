@@ -91,7 +91,7 @@ Future<void> findInEntry(WidgetTester tester, Finder finder) async {
   // C-IN-120 ③：入口多的课把后面的入口折进「更多练习」；沿途遇到就展开，再继续找。
   final scrollable = find.byType(Scrollable).first;
   for (var i = 0; i < 400 && finder.evaluate().isEmpty; i++) {
-    final more = find.textContaining('更多练习');
+    final more = find.textContaining('更多练');
     if (more.evaluate().isNotEmpty) {
       await tester.tap(more.first, warnIfMissed: false);
       await tester.pumpAndSettle();
