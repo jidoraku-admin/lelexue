@@ -184,7 +184,7 @@ class _BuildRunPageState extends State<BuildRunPage> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
-                    '装置还没运行成功，直接调整零件再试试（不扣分）。',
+                    '装置还没运行成功，直接调整零件再试试（成绩按第一次算）。',
                     style: const TextStyle(color: LxColors.text),
                   ),
                 ),

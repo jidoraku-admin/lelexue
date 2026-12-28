@@ -34,6 +34,9 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
   late bool _safetyRead = !widget.experiment.needsSafetyGate;
   _Phase _phase = _Phase.predict;
   int? _selected;
+
+  /// 第一次选的项：计分只看第一次，之后改选不改变成绩。
+  int? _first;
   int _frame = 0;
 
   void _next() {
@@ -43,7 +46,9 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
         _frame++;
       } else {
         _phase = _Phase.compare;
-        widget.onAnswered?.call(widget.experiment.isCorrect(_selected!));
+        widget.onAnswered?.call(
+          widget.experiment.isCorrect(_first ?? _selected!),
+        );
       }
     });
   }
@@ -58,7 +63,7 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
       onClose: () => Navigator.of(context).maybePop(),
       body: _phase == _Phase.compare
           ? ChemSettlement(
-              firstTryCorrect: e.isCorrect(_selected!) ? 1 : 0,
+              firstTryCorrect: e.isCorrect(_first ?? _selected!) ? 1 : 0,
               total: 1,
               learned: [
                 SettlementLearnedItem(
@@ -112,10 +117,14 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
                   ? ChoiceState.selected
                   : ChoiceState.normal,
               onTap: _phase == _Phase.predict
-                  ? () => setState(() => _selected = i)
+                  ? () => setState(() {
+                      _first ??= i;
+                      _selected = i;
+                    })
                   : null,
             ),
           ),
+        if (_phase == _Phase.predict && _selected != null) _feedback(e),
         if (_phase == _Phase.predict)
           LxButton.primary(
             key: const Key('phenomenon-start'),
@@ -131,12 +140,33 @@ class _PhenomenonPageState extends State<PhenomenonPage> {
           LxButton.primary(
             key: const Key('phenomenon-next'),
             onPressed: _next,
-            label: _frame < frames.length - 1 ? '动手做下一步' : '对照预测',
+            label: _frame < frames.length - 1 ? '看下一幕' : '对照预测',
           ),
         ],
         const SizedBox(height: 12),
         const Text('仅作教材实验示意，不在家操作', style: TextStyle(color: LxColors.text)),
       ],
+    );
+  }
+
+  /// 选完当场告诉对错（不扣分、不揭晓答案；可改选，成绩只记第一次）。
+  Widget _feedback(PredictionExperiment e) {
+    final ok = e.isCorrect(_selected!);
+    final text = ok
+        ? (_first == _selected
+              ? '答对了！点「开始看现象」验证一下。'
+              : '这次对了。第一次没选对，成绩按第一次算；点「开始看现象」验证一下。')
+        : '这个不对哦。可以再想想改选，也可以直接点「开始看现象」看真实现象。';
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Text(
+        text,
+        key: const Key('phenomenon-feedback'),
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+          color: ok ? LxColors.text : const Color(0xFFB3261E),
+        ),
+      ),
     );
   }
 
