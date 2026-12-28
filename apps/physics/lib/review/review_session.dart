@@ -16,11 +16,16 @@ class ReviewCard {
     required this.knowledgePointId,
     required this.title,
     required this.items,
+    this.pairExtra,
   });
 
   final String knowledgePointId;
   final String title;
   final List<BankItem> items;
+  final List<BankItem>? pairExtra;
+
+  /// 配对巩固用的题：同一知识点里刚才没答过的题；题库不够时才退回刚答过的题。
+  List<BankItem> get pairItems => pairExtra ?? items;
 }
 
 /// 一次复习：若干张复习卡。
@@ -84,9 +89,24 @@ class ReviewSelector {
         knowledgePointId: kp,
         title: names[kp] ?? kp,
         items: items,
+        pairExtra: _pairExtra(kp, items),
       ));
     }
     return ReviewSession(cards);
+  }
+
+  /// 配对用的另一批题：同知识点、选择题、不在刚答的题里；少于 2 道则返回 null（退回原题）。
+  List<BankItem>? _pairExtra(String kp, List<BankItem> asked) {
+    final ids = {for (final it in asked) it.id};
+    final extra = [
+      for (final it in bank.items)
+        if (it.knowledgePoint == kp &&
+            it.answerKind == 'choice' &&
+            !ids.contains(it.id))
+          it,
+    ];
+    if (extra.length < 2) return null;
+    return extra.take(questionsPerPoint).toList();
   }
 
   List<BankItem> _pick(String kp, Set<String> wrong, int count) {
