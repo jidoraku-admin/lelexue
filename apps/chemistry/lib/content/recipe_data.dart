@@ -58,6 +58,13 @@ const Map<String, String> recipeZoneLabels = {
   'dC': '大烧杯罩',
   'dK': '试管',
   'dN': '实验记录',
+  // 石蕊纸花台面（litmus）
+  'lf1': '第一朵纸花',
+  'lf2': '第二朵纸花',
+  'lf3': '第三朵纸花',
+  'ljar': '集气瓶',
+  'ldry': '吹风机',
+  'lnote': '实验记录',
 };
 
 /// 台面画法：heat＝加热试管，change＝辨别变化，gas＝气体制取装置，co2＝二氧化碳制取，water＝电解水，burn＝燃烧条件。
@@ -69,6 +76,7 @@ const Set<String> recipeBenchScenes = {
   'water',
   'burn',
   'diffuse',
+  'litmus',
 };
 
 /// 一步里要完成的一次真操作：把「卡」放到台面的「位置」，成功后台面状态按 [effect] 更新。
