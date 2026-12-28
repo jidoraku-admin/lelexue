@@ -19,10 +19,10 @@ class ChemSvg extends StatelessWidget {
   /// 每个父资源包只包一次，保证 flutter_svg 的缓存键稳定（避免每次重建重新加载）。
   static final Expando<AssetBundle> _wrapped = Expando<AssetBundle>();
 
-  /// hub 里化学资源只在 packages/lelexue_chemistry/ 下（C-IN-230）：在默认包外套一层，先原路径、失败回退包路径。
+  /// hub 里化学资源只在 packages/lelexue_chemistry/ 下（C-IN-230）：在默认包外套一层，清单里有包路径资源就直接先读包路径，否则先原路径、失败回退。
   static AssetBundle bundleFor(AssetBundle parent) {
     if (parent is ChemistryAssetBundle) return parent;
-    return _wrapped[parent] ??= ChemistryAssetBundle(parent);
+    return _wrapped[parent] ??= ChemistryAssetBundle(parent, true);
   }
 
   @override

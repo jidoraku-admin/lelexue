@@ -56,6 +56,26 @@ void main() {
     expect(plain, isEmpty, reason: '不应请求原路径：${parent.requested}');
   });
 
+  // 清单里有包路径资源：第一次读取就直接走包路径，一次原路径请求都没有（控制台不再 404）。
+  test('hub 清单预判：首次读取不发原路径请求', () async {
+    ChemistryAssetBundle.resetOrder();
+    addTearDown(ChemistryAssetBundle.resetOrder);
+    final parent = _HubBundle(withManifest: true);
+    final b = ChemistryAssetBundle(parent, true);
+    for (var i = 1; i <= 7; i++) {
+      await b.load('assets/rj/g9a/images/units/unit0$i.svg');
+    }
+    final plain = parent.requested.where(
+      (k) => !k.startsWith('packages/') && k != 'AssetManifest.bin',
+    );
+    expect(plain, isEmpty, reason: '不应请求原路径：${parent.requested}');
+    expect(
+      parent.requested.where((k) => k == 'AssetManifest.bin').length,
+      1,
+      reason: '清单只查一次',
+    );
+  });
+
   // 修后单元图的 golden：hub 式资源包（只有包路径）下，单元图真的画出来。
   testWidgets('hub 式资源包下单元图正常显示（golden）', (tester) async {
     ChemistryAssetBundle.resetOrder();
@@ -85,7 +105,7 @@ void main() {
       find.byType(ChemSvg),
       matchesGoldenFile('goldens/chem_svg_hub_unit01.png'),
     );
-    // 首次读取先试一次原路径（用来判断是不是在 hub 里），回退成功后包路径优先。
+    // 无清单时首次先试一次原路径，回退成功后包路径优先。
     expect(
       parent.requested.last,
       'packages/lelexue_chemistry/assets/rj/g9a/images/units/unit01.svg',
@@ -95,12 +115,23 @@ void main() {
 
 /// 模拟 hub：只有 packages/lelexue_chemistry/ 下读得到，读真实文件内容。
 class _HubBundle extends CachingAssetBundle {
+  _HubBundle({this.withManifest = false});
+  final bool withManifest;
   final List<String> requested = [];
   static const _prefix = 'packages/lelexue_chemistry/';
 
   @override
   Future<ByteData> load(String key) async {
     requested.add(key);
+    if (withManifest && key == 'AssetManifest.bin') {
+      return const StandardMessageCodec().encodeMessage(<String, Object>{
+        '${_prefix}assets/rj/g9a/images/units/unit01.svg': <Object>[
+          <String, Object>{
+            'asset': '${_prefix}assets/rj/g9a/images/units/unit01.svg',
+          },
+        ],
+      })!;
+    }
     if (!key.startsWith(_prefix)) {
       throw FlutterError('Unable to load asset: $key (404)');
     }
