@@ -45,3 +45,14 @@ ai-gateway 只监听 127.0.0.1，不对外（ai-gateway.md 第 9 节）。
 
 - `GET /api/data-platform/mastery/summary?userId=`（Authorization: Bearer）已在 DataPlatformServer 注册（家长关联读 identity_account，与会话核对同库），Caddyfile 白名单只加这一条具体路径。
 - 实测结果（services/data-platform 全量 `mvn test`，真实 MySQL 8）：本人可读、家长读名下学生、家长或他生读非名下 403、无令牌/失效令牌 401、空结果 `{"subjects":{}}`、库故障 503。
+
+## 发版步骤（先比对后端，再发前端）
+
+每次发布测试站前按顺序做，任何一步不过就不发：
+
+1. **先比对线上后端**：运行 `powershell -ExecutionPolicy Bypass -File release-check.ps1 -Runtime <Runtime>`（只读，不读口令文件、不重建、不重启）。它把 `<Runtime>\app\<服务>\` 里 jar 的时间与 origin/main 上 `services/<服务>` 的最新提交比较，并不带令牌抽查数据平台路由（应为 401/405，404 即异常）。`services/` 有变动（提示「需要重建」）就连同前端一起重建并重启；data-platform 由运行目录里 pin 住的 `DataPlatformServer.java` 启动，若新提交只在入口没用到的类里，重建对线上没有效果，看提交内容再定。
+2. **重建后端前先备份数据库**：用 mysqldump 导出 identity、data_platform 两个库到 `<Runtime>\db-backup\<yyyyMMdd-HHmm>\`（只放本机，不进仓库）。口令只走环境变量：在当前 PowerShell 会话里从 `lelexue.env` 取值赋给 `MYSQL_PWD`，不回显、不写命令行参数、不写日志；备份完清掉该变量。示例（`$bin` 为 MySQL 的 bin 目录，`$port` 为 `MYSQL_PORT`，`$u` 为库用户名）：`& "$bin\mysqldump.exe" -h 127.0.0.1 -P $port -u $u --single-transaction --databases identity data_platform --result-file "<目录>\dump.sql"`。
+3. **重建并重启**：按上文第 1 步构建后端，换包（运行中的 jar 被锁，见换包经验），用计划任务 `lelexue-restart-backend` 重启，再确认 Flyway 迁移跑完（`logs\data-platform.err.log`）。
+4. **前端**：基于最新 origin/main 用 `build-web.ps1` 构建（该脚本同时给 hub 传 `DATA_PLATFORM_BASE_URL=<API 域名>/api/data-platform`，否则「我的成长」会请求前端域名而 404），再 `wrangler pages deploy`，保留上一版目录以便回滚。
+5. **发布后抽查**：用测试账号登录取得令牌（令牌不打印、不入日志），对 `/api/data-platform/mastery/summary?userId=<测试账号 userId>`、`/api/data-platform/progress/snapshots` 发请求，应返回 200；再打开「我的成长」页确认正常。
+6. **走查标准**：控制台与网络里出现任何 `fonts.gstatic.com` 或 `fonts.googleapis.com` 请求都算不合格（字体应随包内置，缺字交给对应学科补字符集）；同时不应有 4xx/5xx。
