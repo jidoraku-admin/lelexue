@@ -131,7 +131,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
         : q.sentence;
   }
 
-  /// 填空题（句中有空位）才给「带框的词」提示；选择题不框出答案。
+  /// 填空题（句中有空位）才给「带框的选项」提示；选择题不框出答案。
   static bool _isBlankQuestion(SentenceFillQuestion q) =>
       q.sentence.contains('（') ||
       q.sentence.contains('___') ||
@@ -187,7 +187,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
           if (!_wrongNow && q != null && _streak.needsHint)
             Text(
               _isBlankQuestion(q)
-                  ? '没关系，这一题给你个提示：看带框的词。'
+                  ? '没关系，这一题给你个提示：看带框的选项。'
                   : '没关系，这一题再把题目读一读，想想本课要点卡里的方法。',
               key: ValueKey('hint-note'),
               style: TextStyle(color: LxColors.text),

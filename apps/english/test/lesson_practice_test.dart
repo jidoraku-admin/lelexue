@@ -43,8 +43,10 @@ void main() {
         stepGamesByLesson: byLesson,
         unavailable: const {},
       );
+      // 同一课里两个步骤用同一个玩法时合成一关（第 1 课认读、听选都是词卡拖拼），
+      // 但原来的四个步骤一个不丢：合并进 alsoSteps，成绩一起记。
       expect(
-        [for (final s in stages) s.step.kind],
+        [for (final s in stages) ...s.allSteps.map((e) => e.kind)],
         [
           LessonStepKind.word,
           LessonStepKind.listen,
@@ -53,6 +55,8 @@ void main() {
         ],
         reason: '第$n课',
       );
+      final ids = [for (final s in stages) s.gameId];
+      expect(ids.toSet().length, ids.length, reason: '第$n课不出现重复的关');
       for (final s in stages) {
         expect(lessonEmbeddedBuilders.containsKey(s.gameId), isTrue);
       }
@@ -119,8 +123,15 @@ void main() {
     expect(find.text('game-a'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('finish')));
     await tester.pumpAndSettle();
-    // 第一关结束没有结算页，直接进下一关。
+    // 第一关结束先出本关结算（星级），点「下一步」再进下一关；总结算只出一次。
     expect(find.byKey(const ValueKey('practice-result')), findsNothing);
+    expect(
+      find.byKey(const ValueKey('practice-stage-result-0')),
+      findsOneWidget,
+    );
+    expect(find.text('game-b'), findsNothing);
+    await tester.tap(find.text('下一步'));
+    await tester.pumpAndSettle();
     expect(find.text('game-b'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('finish')));
     await tester.pumpAndSettle();
@@ -130,6 +141,42 @@ void main() {
     await tester.tap(find.text('再练一次'));
     await tester.pumpAndSettle();
     expect(find.text('game-a'), findsOneWidget);
+  });
+
+  testWidgets('本关结算里点「再玩一次这一关」重玩本关，不丢上一关的成绩', (tester) async {
+    final stages = [
+      PracticeStage(step: _step(1, LessonStepKind.word), gameId: 'a'),
+      PracticeStage(step: _step(1, LessonStepKind.quiz), gameId: 'b'),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LessonPracticePage(
+          assetPath: 'x',
+          lesson: 1,
+          stages: stages,
+          builders: {
+            'a': (p, n, f) => fake('a', f),
+            'b': (p, n, f) => fake('b', f),
+          },
+          onStage: (s, o) async {},
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('finish')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('再玩一次这一关'));
+    await tester.pumpAndSettle();
+    expect(find.text('game-a'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('finish')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('下一步'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('finish')));
+    await tester.pumpAndSettle();
+    final result = find.byKey(const ValueKey('practice-result'));
+    expect(result, findsOneWidget);
+    // 总结算按每关最后一次成绩合计：a 2/2 + b 1/2。
+    expect(find.textContaining('3'), findsWidgets);
   });
 
   testWidgets('从没玩过的那一关接着玩（startAt），中途退出不丢已回写的关', (tester) async {
