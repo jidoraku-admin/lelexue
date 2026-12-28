@@ -74,6 +74,15 @@ void main() {
     await tester.tap(find.byKey(const Key('lesson-phase-0')));
     await tester.pump();
     expect(find.text('这一步已完成'), findsOneWidget);
+    expect(find.byKey(const Key('lesson-phase-lock-2')), findsOneWidget);
+    expect(find.byKey(const Key('lesson-phase-lock-1')), findsNothing);
+    // S-80-b：提示在被点药丸正下方，不在屏幕底部。
+    final pill = tester.getRect(find.byKey(const Key('lesson-phase-0')));
+    final bubble = tester.getRect(find.byKey(const Key('lesson-phase-hint')));
+    expect(bubble.top, greaterThanOrEqualTo(pill.bottom));
+    expect(bubble.top, lessThan(pill.bottom + 20));
+    await tester.pump(LessonPhaseStrip.hintDuration);
+    await tester.pump();
   }
 
   testWidgets('S-80-a：360×640 点闯/学出现提示', (t) => hint(t, const Size(360, 640)));
@@ -100,5 +109,25 @@ void main() {
     ));
     await tester.tap(find.byKey(const Key('lesson-phase-2')));
     expect(got, 2);
+    await tester.pump(LessonPhaseStrip.hintDuration);
+    await tester.pump();
+  });
+
+  testWidgets('S-80-b：提示至少停留 2.5 秒，之后消失', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      theme: UiTokens.theme(),
+      home: LessonScaffold(
+          subject: 'math', title: 't', onClose: () {}, body: const SizedBox()),
+    ));
+    await tester.tap(find.byKey(const Key('lesson-phase-2')));
+    await tester.pump();
+    expect(find.byKey(const Key('lesson-phase-hint')), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 2400));
+    expect(find.byKey(const Key('lesson-phase-hint')), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump();
+    expect(find.byKey(const Key('lesson-phase-hint')), findsNothing);
+    expect(LessonPhaseStrip.hintDuration.inMilliseconds,
+        greaterThanOrEqualTo(2500));
   });
 }

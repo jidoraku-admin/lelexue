@@ -942,10 +942,16 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
 
   /// 第四～七单元（C-IN-111～113）：某一星级的三选一，其知识点在该星级都已有操作式玩法
   /// （倒水分类、碎片拼词、三合一）时不再出三选一入口，题目仍留在题库里。
-  bool _coveredByPlay(int unit, List<Question> qs, int level) {
+  bool _coveredByPlay(
+    int unit,
+    List<Question> qs,
+    int level, [
+    ChemistryLesson? lesson,
+  ]) {
     if (qs.isEmpty) return false;
     return qs.every((q) {
       final kp = q.knowledgePointId;
+      if (lesson?.coversPlay(kp, level) ?? false) return true;
       return _pours.any((p) => p.knowledgePointId == kp && p.level == level) ||
           _fragments.any((f) => f.knowledgePointId == kp && f.level == level) ||
           _triples.any((t) => t.knowledgePointId == kp && t.level == level);
@@ -1039,7 +1045,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         final qs = mine(questions.of(entry.set));
         if (qs.isEmpty || ChemistryUnitGate.levelOf(qs) != level) continue;
         if ((n < 4 && level == 1 && level1Covered(qs)) ||
-            _coveredByPlay(n, qs, level)) {
+            _coveredByPlay(n, qs, level, lesson)) {
           continue;
         }
         if (gate.blockers(n, qs).isNotEmpty) {
@@ -1085,7 +1091,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               .expand((l) => l)
               .where((q) => q.level == 2 && q.knowledgePointId == pointId)
               .toList();
-          if (_coveredByPlay(n, qs, 2)) continue;
+          if (_coveredByPlay(n, qs, 2, lesson)) continue;
           if (gate.blockers(n, qs).isNotEmpty) {
             buttons.add(_lockedButton(stepLabel(2, item.title), 1, level: 2));
             continue;
@@ -1114,7 +1120,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       final step = extra.where((q) => q.level == level).toList();
       if (step.isEmpty) continue;
       if ((n < 4 && level == 1 && level1Covered(step)) ||
-          _coveredByPlay(n, step, level)) {
+          _coveredByPlay(n, step, level, lesson)) {
         continue;
       }
       final label = stepLabel(level, lessonShortName(lesson));

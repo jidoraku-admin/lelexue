@@ -48,6 +48,10 @@ build_app() {
     echo "构建检查失败：apps/$app 的 main.dart.js 仍引用 www.gstatic.com/flutter-canvaskit（是否漏了 --no-web-resources-cdn）" >&2
     exit 1
   fi
+  # 资源 404 检查（S-81-h）：hub 构建里声明过的资源逐个请求，404 即失败（放行清单 scripts/web/asset_404_allowlist.txt）。
+  if [ "$app" = "hub" ]; then
+    python3 "$ROOT/scripts/web/check_hub_assets.py" "$bw" || { echo "构建检查失败：hub 有声明资源 404" >&2; exit 1; }
+  fi
   local dest="$OUT${sub:+/$sub}"
   mkdir -p "$dest"
   cp -R "$ROOT/apps/$app/build/web/." "$dest/"

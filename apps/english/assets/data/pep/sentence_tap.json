@@ -73,7 +73,7 @@
     {
      "id": "u2-s5",
      "en": "This is my grandma.",
-     "zh": "这是我的奶奶。",
+     "zh": "这是我的奶奶（口语 grandma）。",
      "lesson": 1
     },
     {
@@ -91,37 +91,37 @@
     {
      "id": "u2-s8",
      "en": "This is my dad.",
-     "zh": "这是我的爸爸。",
+     "zh": "这是我的爸爸（口语 dad）。",
      "lesson": 1
     },
     {
      "id": "u2-s9",
      "en": "This is my mum.",
-     "zh": "这是我的妈妈。",
+     "zh": "这是我的妈妈（口语 mum）。",
      "lesson": 1
     },
     {
      "id": "u2-s10",
      "en": "This is my mother.",
-     "zh": "这是我的母亲。",
+     "zh": "这是我的母亲（较正式 mother）。",
      "lesson": 1
     },
     {
      "id": "u2-s11",
      "en": "This is my father.",
-     "zh": "这是我的父亲。",
+     "zh": "这是我的父亲（较正式 father）。",
      "lesson": 1
     },
     {
      "id": "u2-s12",
      "en": "This is my grandmother.",
-     "zh": "这是我的祖母。",
+     "zh": "这是我的祖母（较正式 grandmother）。",
      "lesson": 1
     },
     {
      "id": "u2-s13",
      "en": "This is my grandfather.",
-     "zh": "这是我的祖父。",
+     "zh": "这是我的祖父（较正式 grandfather）。",
      "lesson": 1
     },
     {
@@ -427,12 +427,6 @@
      "lesson": 1
     },
     {
-     "id": "u4-s12",
-     "en": "Do you like the farm?",
-     "zh": "你喜欢农场吗？",
-     "lesson": 1
-    },
-    {
      "id": "u4-s13",
      "en": "Plants need air.",
      "zh": "植物需要空气。",
@@ -542,12 +536,6 @@
      "id": "u5-s6",
      "en": "It's red and pink.",
      "zh": "它是红色和粉色的。",
-     "lesson": 1
-    },
-    {
-     "id": "u5-s7",
-     "en": "What colour is blue?",
-     "zh": "蓝色是什么颜色？",
      "lesson": 1
     },
     {
