@@ -39,6 +39,24 @@ class ChineseGrowth {
     return u;
   }
 
+  /// CH-205（总监决定）：做完一个练习步骤即给知识点 [kp] 1★（已有 ≥1★ 不变，不改 2★、3★ 门槛）。
+  /// 经验按 1★ 首次达到计一次，新星级交给调用方上报掌握事件。
+  MasteryUpdate grantFirstStar(ChineseMastery m, String kp) {
+    final s = states[kp] ?? const KnowledgeState();
+    if (s.stars >= 1) {
+      return MasteryUpdate(state: s, newStars: const [], xpGained: 0);
+    }
+    final xp = m.xpPerStar[1] ?? 0;
+    final u = MasteryUpdate(
+      state: s.copyWith(stars: 1),
+      newStars: const [1],
+      xpGained: xp,
+    );
+    states[kp] = u.state;
+    totalXp += xp;
+    return u;
+  }
+
   /// 步骤星级 = 该步骤全部知识点中最低的星级（未作答的知识点按 0 星）。
   int starsOf(ChineseKnowledgeMap map, int unit, String step) {
     var min = 99;
