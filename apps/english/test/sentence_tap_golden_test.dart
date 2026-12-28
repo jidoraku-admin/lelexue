@@ -19,7 +19,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       const MaterialApp(
-        home: SentenceTapPage(assetPath: 'assets/data/pep/unit1.json'),
+        home: SentenceTapPage(assetPath: 'assets/data/pep/unit1.json', seed: 1),
       ),
     );
     for (var i = 0; i < 25; i++) {
@@ -39,14 +39,14 @@ void main() {
         i.zh: i,
     };
     for (var n = 0; n < 5; n++) {
-      final zh = (tester.widget(find.byKey(const ValueKey('sentence-tap-zh')))
-              as Text)
-          .data!;
+      final zh = (tester.widget(
+        find.byKey(const ValueKey('sentence-tap-zh')),
+      ) as Text).data!;
       for (final w in byZh[zh]!.words) {
         await tester.pump(const Duration(seconds: 2));
-        await tester.tap(find
-            .descendant(of: find.byType(Wrap), matching: find.text(w))
-            .first);
+        await tester.tap(
+          find.descendant(of: find.byType(Wrap), matching: find.text(w)).first,
+        );
         await tester.pump();
       }
       await tester.pump(const Duration(seconds: 1));
