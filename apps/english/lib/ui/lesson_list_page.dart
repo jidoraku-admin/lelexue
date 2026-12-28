@@ -554,6 +554,24 @@ class _LessonListPageState extends State<LessonListPage> {
     return x.learn && x.practice;
   }
 
+  /// 玩了一部分但还没全部玩完：课上的星取各步最低，会显示 0 颗，
+  /// 这里写明「已完成 k/N 步，全部完成后给星」，满分的孩子才不会困惑（重玩复验）。
+  List<Widget> _partialHint(_Loaded d, Lesson lesson, int stars) {
+    final n = lesson.steps.length;
+    final done = lesson.steps
+        .where((s) => lessonStepStars(d.progress, s, d.unit) > 0)
+        .length;
+    if (stars > 0 || done == 0 || done >= n) return const [];
+    return [
+      const SizedBox(height: 4),
+      Text(
+        '已完成 $done/$n 步，全部完成后给星',
+        key: ValueKey<String>('lesson-${lesson.number}-partial'),
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+    ];
+  }
+
   Widget _lessonCard(_Loaded d, List<Lesson> lessons, int i) {
     final lesson = lessons[i];
     final stars = lessonStars(d.progress, lesson, unit: d.unit);
@@ -583,6 +601,7 @@ class _LessonListPageState extends State<LessonListPage> {
             ),
             const SizedBox(height: 4),
             _lights(d, lesson),
+            ..._partialHint(d, lesson, stars),
             const SizedBox(height: 8),
             _primaryButton(d, lessons, i),
             const SizedBox(height: 8),
