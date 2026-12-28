@@ -10,7 +10,8 @@ const _dir = 'assets/rj/g9a';
 void main() {
   test('T12 fw-u05-k007：目标不含「纯净物」，换成质量比', () {
     final all = jsonDecode(
-        File('$_dir/data/chemistry_fragment_words.json').readAsStringSync());
+      File('$_dir/data/chemistry_fragment_words.json').readAsStringSync(),
+    );
     final text = jsonEncode(all);
     final start = text.indexOf('"id":"fw-u05-k007"');
     expect(start, greaterThan(0));

@@ -70,11 +70,7 @@ void main() {
     final s = fresh();
     for (final k in ['u01.k001', 'u01.k002', 'u01.k003']) {
       star(s, k, 2);
-      s.recordReview(
-        knowledgePointId: id(k),
-        correct: true,
-        answeredAt: later,
-      );
+      s.recordReview(knowledgePointId: id(k), correct: true, answeredAt: later);
     }
     final r = build(s, later);
     expect(r.learnedCount, 3);

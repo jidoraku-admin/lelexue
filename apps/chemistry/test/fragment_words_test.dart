@@ -22,7 +22,14 @@ void main() {
     };
     expect(texts['name-h2o2'], '过氧化氢');
     expect(texts['name-mno2'], '二氧化锰');
-    for (final id in ['h2o2', 'kmno4', 'k2mno4', 'no2-u2k6b', 'o3-u2k6b', 'co-u2k6']) {
+    for (final id in [
+      'h2o2',
+      'kmno4',
+      'k2mno4',
+      'no2-u2k6b',
+      'o3-u2k6b',
+      'co-u2k6',
+    ]) {
       expect(texts.containsKey(id), isFalse, reason: '$id 第二单元超纲化学式已换成名称');
     }
     expect(texts['co2'], 'CO₂');

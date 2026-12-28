@@ -10,8 +10,8 @@ void main() {
   });
 
   test('第一单元物理/化学变化分类篮不含干冰', () {
-    final s =
-        File('assets/rj/g9a/data/chemistry_basket.json').readAsStringSync();
+    final s = File('assets/rj/g9a/data/chemistry_basket.json')
+        .readAsStringSync();
     final start = s.indexOf('basket-u01-change');
     expect(start, greaterThanOrEqualTo(0));
     final end = s.indexOf('basket-u02', start);
