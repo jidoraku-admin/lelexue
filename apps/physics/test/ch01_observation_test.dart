@@ -149,10 +149,13 @@ void main() {
       await pump(tester);
       await tester.tap(find.byKey(const Key('obs-predict-slower')));
       await tester.pump();
-      final other = tester.widget<LxButton>(
-        find.byKey(const Key('obs-predict-faster')),
+      final other = tester.widget<ChoiceTile>(
+        find.descendant(
+          of: find.byKey(const Key('obs-predict-faster')),
+          matching: find.byType(ChoiceTile),
+        ),
       );
-      expect(other.onPressed, isNull);
+      expect(other.onTap, isNull);
       tester.widget<Slider>(find.byKey(const Key('obs-slider'))).onChanged!(1);
       await tester.pump();
       await tester.ensureVisible(find.byKey(const Key('obs-compare')));

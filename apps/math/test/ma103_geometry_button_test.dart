@@ -18,8 +18,8 @@ void main() {
               GeometryItem(
                 id: 'g1',
                 knowledgePointId: 'math.g3.v1.u05.k001',
-                prompt: '摆出一条线段',
-                targetKind: LineKind.segment,
+                prompt: '摆出一条直线',
+                targetKind: LineKind.line,
               ),
             ],
             groupSize: 1,
