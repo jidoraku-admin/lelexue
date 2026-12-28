@@ -1,4 +1,6 @@
 // S-81-m：用真实内容包名称表核对首页卡片的「已学课数」（hub 首页与成长页同口径）。
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_hub/growth_wiring.dart';
 import 'package:lelexue_physics/growth/growth.dart'
@@ -40,5 +42,27 @@ void main() {
     // boss（k900）与页面键（哈希）上报的编号不在名称表内，首页不计入：真因在物理侧事件键。
     expect(d.names.containsKey(physicsKnowledgePointId('ch01', 'boss')), isFalse);
     expect(learned(build([physicsKnowledgePointId('ch01', 'boss')])), 0);
+  });
+
+  test('降级：物理名称表读取超时或为空时，该科缺席，其余科照常', () async {
+    final real = await defaultGrowthLoaders[SubjectCode.math]!();
+    final w = await loadGrowthWiring(
+      timeout: const Duration(milliseconds: 50),
+      loaders: {
+        SubjectCode.math: () async => real,
+        // 物理读取超时。
+        SubjectCode.physics: () =>
+            Completer<SubjectGrowthData>().future,
+        // 英语名称表为空。
+        SubjectCode.english: () async => SubjectGrowthData(
+              names: const {},
+              total: 0,
+              dueCount: (_) async => 0,
+            ),
+      },
+    );
+    expect(w.catalog.names.containsKey(SubjectCode.math), isTrue);
+    expect(w.catalog.names.containsKey(SubjectCode.physics), isFalse);
+    expect(w.catalog.names.containsKey(SubjectCode.english), isFalse);
   });
 }
