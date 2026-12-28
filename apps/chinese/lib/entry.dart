@@ -68,7 +68,6 @@ import 'ui/film_or_animation_page.dart';
 import 'ui/dictation_page.dart';
 import 'ui/growth_panel.dart';
 import 'ui/learn_page.dart';
-import 'ui/match_page.dart';
 import 'ui/minor_mode_scope.dart';
 import 'ui/radical_grid_page.dart';
 import 'ui/radical_pick_page.dart';
@@ -1640,21 +1639,25 @@ class _ChineseEntryState extends State<ChineseEntry> {
       const Padding(
         padding: EdgeInsets.only(bottom: 8),
         child: Text(
-          '巩固：选几道题',
+          '巩固：再玩几步',
           key: ValueKey('practice-review-title'),
           style: TextStyle(color: LxColors.text, fontWeight: FontWeight.w800),
         ),
       ),
       _stepButton(
         'match',
-        '字音配对（第一步 字义与词义）',
+        '配对消除：字音连线（第一步 字义与词义）',
         d.matchPairs.isEmpty
             ? null
             : () => _pushPractice(
                 lesson,
-                MatchPage(
-                  config: buildMatchConfig(d, _reporter(unit, 'match')),
-                  groupAbove: 14,
+                // CH-211：字音连线改用已合格的配对消除（每组 5 对、一屏放得下），
+                // 与原「玩一玩：配对消除」同一批字音数据，并成一个入口。
+                PairEliminatePage(
+                  mode: PairMode.pinyin,
+                  matchConfig: buildMatchConfig(d, _reporter(unit, 'match')),
+                  groupSize: 5,
+                  onExit: () => Navigator.of(context).maybePop(),
                   onComplete: () => done('match'),
                 ),
               ),
@@ -1664,21 +1667,36 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
       _stepButton(
         'radical',
-        '字音字形辨认（第一步 字义与词义）',
+        '找字：听读音找字（字音字形辨认）',
         data.cardsOfLesson(lesson).isEmpty
             ? null
-            : () => _pushPractice(
-                lesson,
-                RadicalPickPage(
-                  config: buildRadicalPickConfig(
-                    data,
-                    _reporter(unit, 'radical'),
-                    lesson: lesson,
-                    clues: _radicalClues(lesson),
-                  ),
-                  onComplete: () => done('radical'),
-                ),
-              ),
+            : () {
+                // CH-211：优先用已合格的「找字」格子玩法；本课带拼音的字太少时退回原三选一。
+                final grid = buildRadicalSoundGrid(
+                  data,
+                  _reporter(unit, 'radical'),
+                  lesson: lesson,
+                );
+                _pushPractice(
+                  lesson,
+                  grid != null
+                      ? RadicalGridPage(
+                          key: const ValueKey('radical-sound-grid'),
+                          config: grid.config,
+                          question: grid.question,
+                          onComplete: () => done('radical'),
+                        )
+                      : RadicalPickPage(
+                          config: buildRadicalPickConfig(
+                            data,
+                            _reporter(unit, 'radical'),
+                            lesson: lesson,
+                            clues: _radicalClues(lesson),
+                          ),
+                          onComplete: () => done('radical'),
+                        ),
+                );
+              },
         lesson: lesson,
         stars: stars('radical'),
       ),
@@ -1788,26 +1806,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
         onPressed: () => _push(page()),
       ),
     );
-    final tiles = wordTileFromUnitRecords(d.sentenceFills);
     return [
-      if (d.matchPairs.isNotEmpty)
-        entry(
-          'game-pair-$lesson',
-          '玩一玩：配对消除',
-          () => PairEliminatePage(
-            mode: PairMode.pinyin,
-            matchConfig: buildMatchConfig(d, _reporter(unit, 'match')),
-            groupSize: 5,
-            onExit: () => Navigator.of(context).maybePop(),
-          ),
-        ),
-      if (tiles.isNotEmpty)
-        entry(
-          'game-tile-$lesson',
-          '玩一玩：词卡拖拼',
-          () =>
-              WordTilePage(items: tiles, onAnswer: _reporter(unit, 'sentence')),
-        ),
+      // CH-211：「玩一玩：配对消除」「玩一玩：词卡拖拼」与「巩固」里的字音连线、句中用词
+      // 是同一批题，并成一个入口：留在「巩固」的步骤里（带进度与星级），这里不再重复。
       // 词牌搭路不再放进「玩一玩」：每课接龙题只有 1～6 条，各单元用生字卡和词语表
       // 也凑不满 8 条不同的路（1～5 条），重复多、趣味不够。字词改由配对消除·字词覆盖；
       // 「巩固」里的「词语接龙练习」步骤保留，只当练习，不算游戏。
