@@ -43,6 +43,12 @@ class _ViewFake implements StoryFilmBackend, StoryFilmViewProvider {
   Future<void> dispose() async {}
 }
 
+/// 打开就失败的后端。
+class _FailOpen extends _ViewFake {
+  @override
+  Future<void> open(Uri uri) async => throw StateError('no');
+}
+
 /// 没有画面能力的后端：保持原样，不出画面。
 class _Plain implements StoryFilmBackend {
   final _inner = _ViewFake();
@@ -129,6 +135,40 @@ void main() {
     expect(viewY, lessThan(seekY));
     final sz = t.getSize(find.byKey(const Key('explainVideoView')));
     expect((sz.width / sz.height - 16 / 9).abs(), lessThan(0.01));
+  });
+
+  testWidgets('没播放过：盖封面与「点这里开始看」，点后开始播放并撤掉封面', (t) async {
+    final b = _ViewFake();
+    await t.pumpWidget(
+        _wrap(ExplainPlayer(lesson: _lesson(), backendFactory: () => b)));
+    await t.pump();
+    expect(find.byKey(const Key('explainVideoCover')), findsOneWidget);
+    expect(find.text('点这里开始看'), findsOneWidget);
+    await t.tap(find.byKey(const Key('explainVideoCover')));
+    await t.pump();
+    expect(b.playing, isTrue);
+    expect(find.byKey(const Key('explainVideoCover')), findsNothing);
+  });
+
+  testWidgets('加载中有提示；打开失败有提示，点「重试」重新打开', (t) async {
+    var n = 0;
+    final failing = _FailOpen();
+    await t.pumpWidget(_wrap(ExplainPlayer(
+        lesson: _lesson(),
+        backendFactory: () {
+          n++;
+          return n == 1 ? failing : _ViewFake();
+        })));
+    expect(find.byKey(const Key('explainLoading')), findsOneWidget);
+    await t.pump();
+    await t.pump();
+    expect(find.byKey(const Key('explainOpenFailed')), findsOneWidget);
+    await t.tap(find.byKey(const Key('explainRetry')));
+    await t.pump();
+    await t.pump();
+    expect(n, 2);
+    expect(find.byKey(const Key('explainOpenFailed')), findsNothing);
+    expect(find.byKey(const Key('explainVideoCover')), findsOneWidget);
   });
 
   testWidgets('后端没有画面能力：保持原样，不出画面', (t) async {

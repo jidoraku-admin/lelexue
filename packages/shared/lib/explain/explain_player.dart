@@ -51,6 +51,9 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
   /// 可点选演示已做对：下方的「下一步」代替「学会了」，不重复显示。
   bool _demoDone = false;
 
+  /// 已经开始播放过：之后撤掉「点这里开始看」的封面。
+  bool _everPlayed = false;
+
   ExplainClip? get _clip => widget.lesson.playableClip;
 
   /// 本课这段的起点（没填或看整部时为 0）。
@@ -96,8 +99,27 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
     if (mounted) setState(() {});
   }
 
+  /// 片子打不开时点「重试」：丢掉旧后端，重新打开。
+  void _retry() {
+    final clip = _clip;
+    if (clip == null) return;
+    final old = _backend;
+    if (old != null) {
+      old.removeListener(_tick);
+      old.dispose();
+      _backend = null;
+    }
+    setState(() {
+      _failed = false;
+      _ready = false;
+      _everPlayed = false;
+    });
+    _open(clip);
+  }
+
   void _tick() {
     final b = _backend, e = _end;
+    if (b != null && b.isPlaying) _everPlayed = true;
     // 播到本课这段的止点：自动暂停（不往下放别的课）
     if (b != null && e != null && b.isPlaying && b.position >= e) {
       _guard(b.pause);
@@ -166,11 +188,37 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
             constraints: const BoxConstraints(maxHeight: 200),
             child: AspectRatio(
               aspectRatio: 16 / 9,
-              child: ColoredBox(
-                key: const Key('explainVideoView'),
-                color: const Color(0xFF000000),
-                child: Center(child: view),
-              ),
+              child: Stack(fit: StackFit.expand, children: [
+                ColoredBox(
+                  key: const Key('explainVideoView'),
+                  color: const Color(0xFF000000),
+                  child: Center(child: view),
+                ),
+                // 还没播放过：盖一层浅色封面和大播放按钮，不让孩子对着一整块黑屏
+                if (!_everPlayed && !b.isPlaying)
+                  Material(
+                    key: const Key('explainVideoCover'),
+                    color: LxColors.explainBg,
+                    child: InkWell(
+                      onTap: () {
+                        setState(() => _everPlayed = true);
+                        _guard(b.play);
+                      },
+                      child: const Center(
+                        child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.play_circle_fill,
+                                  size: 64, color: LxColors.brandStart),
+                              SizedBox(height: 6),
+                              Text('点这里开始看',
+                                  style: TextStyle(
+                                      fontSize: 18, color: LxColors.text)),
+                            ]),
+                      ),
+                    ),
+                  ),
+              ]),
             ),
           ),
         ),
@@ -268,11 +316,28 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
                 color: LxColors.text)),
         const SizedBox(height: 8),
         if (waiting)
-          const Center(child: CircularProgressIndicator())
+          const Center(
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+            CircularProgressIndicator(),
+            SizedBox(height: 8),
+            Text('正在准备片子…',
+                key: Key('explainLoading'),
+                style: TextStyle(fontSize: 16, color: LxColors.text)),
+          ]))
         else if (showVideo)
           _video(b)
-        else
+        else ...[
+          if (_clip != null) ...[
+            const Text('片子暂时打不开，先看文字讲解，也可以重试。',
+                key: Key('explainOpenFailed'),
+                style: TextStyle(fontSize: 16, color: LxColors.text)),
+            const SizedBox(height: 6),
+            LxButton.secondary(
+                key: const Key('explainRetry'), label: '重试', onPressed: _retry),
+            const SizedBox(height: 8),
+          ],
           _text(),
+        ],
         if (demo != null) ...[
           const SizedBox(height: 12),
           ExplainDemoView(
