@@ -56,27 +56,6 @@
       ]
     },
     {
-      "buildKey": "B4-4",
-      "ok": {
-        "sceneKey": "water_clear",
-        "caption": "试运行成功：水一层层滤过，浑水变清。"
-      },
-      "failReasons": [
-        {
-          "slotId": "sl1",
-          "wrongPartId": "p4",
-          "sceneKey": "water_cloudy",
-          "message": "大块石头缝隙太大，细小的杂质直接漏下去，水还是浑的。"
-        },
-        {
-          "slotId": "sl2",
-          "wrongPartId": "p3",
-          "sceneKey": "water_cloudy",
-          "message": "纯棉布层吸不走水里的颜色和异味，水还是黄的。"
-        }
-      ]
-    },
-    {
       "buildKey": "B6-1",
       "ok": {
         "sceneKey": "bubbles",

@@ -129,7 +129,14 @@ class _TextbookActivityPageState extends State<TextbookActivityPage> {
           if (left != null) '左边是 $left',
           if (right != null) '右边是 $right',
         ].join('、');
-        return '再想想：缺口$near，数列每次加 2（倒着数就是减 2），隔一个数写下去；选项里不只一个单（双）数，要看跟左右数接不接得上。';
+        final ansOdd = (int.tryParse(q.answer) ?? 0).isOdd;
+        final sameParity = q.options
+            .where((o) => (int.tryParse(o.id) ?? 0).isOdd == ansOdd)
+            .length;
+        final more = sameParity > 1
+            ? '选项里有 $sameParity 个${ansOdd ? '单' : '双'}数，要看哪个跟左右数接得上。'
+            : '';
+        return '再想想：缺口$near，数列每次加 2（倒着数就是减 2），隔一个数写下去。$more';
       }
       if (q.kind == 'pick') {
         final parity = '${q.raw['parity']}';
