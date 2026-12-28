@@ -142,7 +142,7 @@ class _LessonPracticePageState extends State<LessonPracticePage> {
         firstTryCorrect: sr.firstTryCorrect,
         total: sr.total,
         learned: sr.learned,
-        replayLabel: '再玩一次这一关',
+        replayLabel: '再玩本关',
         onReplay: _replayStage,
         onNext: _nextStage,
         onBack: () => Navigator.of(context).maybePop(),
