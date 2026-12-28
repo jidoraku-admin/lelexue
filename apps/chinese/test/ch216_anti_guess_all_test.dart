@@ -155,4 +155,20 @@ void main() {
       expect(pos.length, greaterThan(1), reason: '第 ${l.lesson} 课答案位置单一');
     }
   });
+
+  test('CH-216 答案位置不是固定的首、中、末循环：各组排布不全相同', () {
+    final lessons = parseAfterClassItems(
+      _read('chinese-g3a-after-class-items.json'),
+    );
+    final patterns = <String>{};
+    for (final l in lessons) {
+      final cfg = buildTextbookPointChoiceConfig(l.group, (_) {});
+      if (cfg == null || cfg.questions.length < 3) continue;
+      patterns.add(
+        [for (final q in cfg.questions.take(3)) q.options.indexOf(q.answer)]
+            .join(),
+      );
+    }
+    expect(patterns.length, greaterThan(3), reason: '前 3 题的答案位置排布：$patterns');
+  });
 }
