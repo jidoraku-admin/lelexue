@@ -1,6 +1,7 @@
 import 'content/chemistry_assets.dart';
 import 'content/fragment_words_model.dart';
 import 'content/pour_sort_model.dart';
+import 'content/valence_build_model.dart';
 import 'content/triple_match_model.dart';
 
 import 'package:http/http.dart' as http;
@@ -13,6 +14,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'config.dart';
 import 'slices/fragment_words/fragment_words_page.dart';
 import 'slices/pour_sort/balance_level_page.dart';
+import 'slices/valence/valence_build_page.dart';
 import 'slices/pour_sort/collect_level_page.dart';
 import 'slices/pour_sort/invariant_level_page.dart';
 import 'slices/pour_sort/pour_sort_page.dart';
@@ -497,6 +499,19 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 return;
               }
               await _open(() => BasketPage(scoring: _scoring, question: q));
+            },
+          ),
+        );
+      case 'valence':
+        // 化合价积木：由化合价搭化学式，题面全在 chemistry_valence_build.json。
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: experimentLabel(def.label),
+            onTap: () async {
+              final lv = await loadValenceLevel(chemistryBundle);
+              if (!mounted) return;
+              await _open(() => ValenceBuildPage(scoring: _scoring, level: lv));
             },
           ),
         );
