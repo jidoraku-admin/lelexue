@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/build/geometry_judge.dart';
 import 'package:lelexue_math/build/geometry_page.dart';
 import 'package:lelexue_math/mastery/mastery_tracker.dart';
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _path = 'assets/pep/g3a/data/math-g3-unit05-geometry-items.json';
@@ -68,8 +69,9 @@ String _feedbackText(WidgetTester t) =>
     t.widget<Text>(find.byKey(const Key('geometry-feedback'))).data!;
 
 void main() {
+  _goldenGroup();
   group('判定', () {
-    final items = _all();
+    final items = [..._all(), ...parseGeometryItems(_otherLesson)];
     GeometryItem kind(LineKind k, [LineEnd? d]) =>
         items.firstWhere((i) => i.targetKind == k && i.rayDirection == d);
     test('线段：两端都停住才对，任一端延伸判错', () {
@@ -139,11 +141,26 @@ void main() {
   });
 
   group('数据', () {
-    test('asset 能解析，id 不重复，每题可解，三种线型都有', () {
+    test('asset 能解析，id 不重复，每题可解，一组至少 4 种 mode，起始不等于目标', () {
       final items = _all();
       expect(items.length, greaterThanOrEqualTo(5));
       expect(items.map((i) => i.id).toSet().length, items.length);
-      expect(items.map((i) => i.targetKind).toSet().length, 3);
+      expect(geometryModesCovered(items.take(5).toList()), isTrue);
+      expect(items.map((i) => i.mode).toSet(), GeometryMode.values.toSet());
+      for (final i in items) {
+        if (i.mode == GeometryMode.free || i.mode == GeometryMode.claim) {
+          continue;
+        }
+        expect(
+          judgeGeometry(
+            i,
+            leftExtended: i.start.left,
+            rightExtended: i.start.right,
+          ).correct,
+          isFalse,
+          reason: '${i.id} 起始不得等于目标',
+        );
+      }
       for (final i in items) {
         final solvable = [false, true].any(
           (l) => [false, true].any(
@@ -191,6 +208,35 @@ void main() {
       });
       expect(() => parseGeometryItems(dup), throwsFormatException);
     });
+    test('MA-197 新字段校验：mode、start、claim、起始等于目标', () {
+      expect(
+        () => parseGeometryItems(_one({'mode': 'swim'})),
+        throwsFormatException,
+      );
+      expect(
+        () => parseGeometryItems(
+          _one({
+            'mode': 'target',
+            'start': {'left': false, 'right': false},
+          }),
+        ),
+        throwsA(isA<FormatException>()),
+        reason: '线段目标 + 两端停住 = 起始就是答案',
+      );
+      expect(
+        () => parseGeometryItems(_one({'mode': 'claim'})),
+        throwsFormatException,
+        reason: 'claim 题须有说法',
+      );
+      expect(
+        () => parseGeometryItems(_one({'start': 'x'})),
+        throwsFormatException,
+      );
+      expect(geometryModesCovered(parseGeometryItems(_otherLesson)), isFalse);
+      expect(rulerReading(LineKind.segment, 6), '6 厘米');
+      expect(rulerReading(LineKind.ray, 6), '量不完');
+      expect(rulerReading(LineKind.line, 6), '量不了');
+    });
     test('groupSize 缺省为 5，非法抛错', () {
       expect(parseGeometryGroupSize(_one({})), 5);
       expect(parseGeometryGroupSize(_otherLesson), 2);
@@ -202,7 +248,8 @@ void main() {
   });
 
   test('反馈文案：只说哪一端再想想，不说答案线型', () {
-    final it = _all().firstWhere((i) => i.targetKind == LineKind.line);
+    final it = parseGeometryItems(_otherLesson)
+        .firstWhere((i) => i.targetKind == LineKind.line);
     final f = geometryFeedback(it, leftExtended: true, rightExtended: false);
     expect(f, contains('右边'));
     for (final w in ['直线', '射线', '线段']) {
@@ -218,25 +265,136 @@ void main() {
     );
   });
 
-  testWidgets('能进入；摆对后出现「下一题」，摆错只给方向', (t) async {
+  testWidgets('能进入；摆错只给方向，只记第一次作答', (t) async {
     final tr = MasteryTracker();
-    await _pump(t, _all(), tracker: tr);
-    expect(find.byKey(const Key('geometry-prompt')), findsOneWidget);
-    expect(find.byKey(const Key('geometry-next')), findsNothing);
-    // 第 1 题：线段。起始是两端都延伸（直线），先只收回右端，左端还伸着。
-    expect(find.byKey(const Key('geometry-left-arrow')), findsOneWidget);
-    expect(find.byKey(const Key('geometry-right-arrow')), findsOneWidget);
-    await _tapKey(t, 'geometry-right');
-    expect(find.byKey(const Key('geometry-left-arrow')), findsOneWidget);
-    await _tapKey(t, 'geometry-check');
-    expect(_feedbackText(t), contains('左边'));
-    expect(find.byKey(const Key('geometry-next')), findsNothing);
+    final items = _all();
+    await _pump(t, [items[1], items[2]], tracker: tr);
+    // 第 1 题（情景）：光向右射出，射线。先只伸出左端，方向错。
     await _tapKey(t, 'geometry-left');
+    await _tapKey(t, 'geometry-check');
+    expect(_feedbackText(t), contains('再想想'));
+    expect(find.byKey(const Key('geometry-next')), findsNothing);
+    expect(find.byKey(const Key('geometry-hint')), findsNothing);
+    await _tapKey(t, 'geometry-left');
+    await _tapKey(t, 'geometry-right');
     await _tapKey(t, 'geometry-check');
     expect(_feedbackText(t), contains('对'));
     expect(find.byKey(const Key('geometry-next')), findsOneWidget);
     expect(tr.totalAttempts, 1);
-    expect(tr.totalCorrect, 0, reason: '只记第一次作答');
+    expect(tr.totalCorrect, 0, reason: '只记第一次');
+  });
+
+  testWidgets('错 3 次出现视视提示', (t) async {
+    await _pump(t, [_all()[1]]);
+    for (var i = 0; i < 3; i++) {
+      await _tapKey(t, 'geometry-check');
+    }
+    expect(find.byKey(const Key('geometry-hint')), findsOneWidget);
+  });
+
+  testWidgets('拖手柄：往外拖伸出去，往里拖收回来', (t) async {
+    await _pump(t, [_all()[1]]);
+    expect(find.byKey(const Key('geometry-right-dot')), findsOneWidget);
+    await t.drag(
+      find.byKey(const Key('geometry-handle-right')),
+      const Offset(40, 0),
+    );
+    await t.pump();
+    expect(find.byKey(const Key('geometry-right-arrow')), findsOneWidget);
+    await t.drag(
+      find.byKey(const Key('geometry-handle-right')),
+      const Offset(-40, 0),
+    );
+    await t.pump();
+    expect(find.byKey(const Key('geometry-right-dot')), findsOneWidget);
+  });
+
+  testWidgets('尺子：线段有读数，射线量不完，直线变灰', (t) async {
+    await _pump(t, [_all()[1]]);
+    expect(find.text('尺子：6 厘米'), findsOneWidget);
+    await _tapKey(t, 'geometry-right');
+    expect(find.text('尺子：量不完'), findsOneWidget);
+    await _tapKey(t, 'geometry-left');
+    expect(find.text('尺子：量不了'), findsOneWidget);
+    expect(find.byKey(const Key('geometry-ruler-line')), findsOneWidget);
+  });
+
+  for (final size in const [Size(360, 640), Size(390, 844)]) {
+    testWidgets('五种操作整组走到结算页（${size.width.toInt()}×${size.height.toInt()}）', (
+      t,
+    ) async {
+      t.view.physicalSize = size;
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: GeometryPracticePage(items: _all())),
+        ),
+      );
+      Future<void> tap(String k) async {
+        // 底栏按钮必须在屏内、不被遮挡。
+        final r = t.getRect(find.byKey(Key(k)));
+        expect(r.bottom, lessThanOrEqualTo(size.height), reason: k);
+        await _tapKey(t, k);
+      }
+
+      // 1 自由试：没摆全就点「我发现了」不算；三种线各摆一次才行。
+      await tap('geometry-check');
+      expect(find.byKey(const Key('geometry-next')), findsNothing);
+      await tap('geometry-left'); // 射线
+      await tap('geometry-right'); // 直线
+      await tap('geometry-left'); // 射线
+      await tap('geometry-right'); // 线段
+      await tap('geometry-check');
+      expect(find.byKey(const Key('geometry-next')), findsOneWidget);
+      await tap('geometry-next');
+      // 2 情景：射线向右。
+      await tap('geometry-right');
+      await tap('geometry-check');
+      await tap('geometry-next');
+      // 3 量一量：没量先摆，被拦；量了再摆线段。
+      expect(find.byKey(const Key('geometry-ruler-hidden')), findsOneWidget);
+      await tap('geometry-left');
+      await tap('geometry-right');
+      await tap('geometry-check');
+      expect(find.byKey(const Key('geometry-next')), findsNothing);
+      expect(_feedbackText(t), contains('量一量'));
+      await tap('geometry-measure');
+      expect(find.text('尺子：6 厘米'), findsOneWidget);
+      await tap('geometry-check');
+      await tap('geometry-next');
+      // 4 逆向：直线收回右端变向左射线，页面复述收回了哪一端。
+      await tap('geometry-right');
+      expect(find.text('你收回了右端。'), findsOneWidget);
+      await tap('geometry-check');
+      await tap('geometry-next');
+      // 5 判断并改正：先错判「对」，再判「不对」，再改线。
+      expect(find.byKey(const Key('geometry-left')), findsNothing);
+      await tap('geometry-claim-true');
+      expect(find.byKey(const Key('geometry-next')), findsNothing);
+      await tap('geometry-claim-false');
+      await tap('geometry-right');
+      await tap('geometry-check');
+      expect(find.byKey(const Key('geometry-next')), findsOneWidget);
+      await tap('geometry-next');
+      expect(find.byKey(const Key('geometry-rest')), findsOneWidget);
+    });
+  }
+
+  testWidgets('读屏：端点按钮有语义标签，可语义点按', (t) async {
+    final handle = t.ensureSemantics();
+    await _pump(t, [_all()[1]]);
+    expect(find.bySemanticsLabel('右端：伸出去'), findsOneWidget);
+    final n = t.getSemantics(find.byKey(const Key('geometry-right')));
+    expect(n.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+    t.semantics.performAction(
+      find.semantics.byPredicate((x) => x.id == n.id),
+      SemanticsAction.tap,
+    );
+    await t.pump();
+    expect(find.bySemanticsLabel('右端：收回来'), findsOneWidget);
+    expect(find.bySemanticsLabel('尺子：量不完'), findsOneWidget);
+    handle.dispose();
   });
 
   testWidgets('答错有回去看讲解的入口', (t) async {
@@ -311,5 +469,40 @@ void main() {
         reason: it.id,
       );
     }
+  });
+}
+
+// 决定 0094 补充：修好那一处的 golden 图（量一量后的尺子读数、判断说法阶段）。
+void _goldenGroup() {
+  testWidgets('golden：量一量后尺子读数（360×640）', (t) async {
+    t.view.physicalSize = const Size(360, 640);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: GeometryPracticePage(items: [_all()[2]])),
+      ),
+    );
+    await _tapKey(t, 'geometry-measure');
+    await _tapKey(t, 'geometry-left');
+    await _tapKey(t, 'geometry-right');
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/geometry_measure_360x640.png'),
+    );
+  });
+  testWidgets('golden：判断说法阶段（390×844）', (t) async {
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: GeometryPracticePage(items: [_all()[4]])),
+      ),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/geometry_claim_390x844.png'),
+    );
   });
 }

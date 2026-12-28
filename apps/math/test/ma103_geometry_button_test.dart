@@ -35,12 +35,12 @@ void main() {
       final text = t.widget<Text>(label.first);
       final ro = t.renderObject<RenderParagraph>(label.first);
       expect(ro.didExceedMaxLines, isFalse, reason: '$k 文字被截断');
-      expect(text.data, contains('点延伸'));
+      expect(text.data, contains('伸出去'));
     }
     await t.tap(find.byKey(const Key('geometry-left')));
     await t.pump();
-    expect(find.textContaining('左端：延伸（点收回）'), findsOneWidget);
-    expect(find.textContaining('右端：端点（点延伸）'), findsOneWidget);
+    expect(find.textContaining('左端：收回来'), findsOneWidget);
+    expect(find.textContaining('右端：伸出去'), findsOneWidget);
     expect(t.takeException(), isNull);
     await expectLater(
       find.byType(MaterialApp),
