@@ -1394,13 +1394,13 @@ final Map<String, Widget Function()> _pageRegistry = {
       check: c,
       onCheckPassed: f,
       sceneIds: const ['ice', 'wax', 'freeze'],
+      checkSeed: 2,
     ),
-    seed: 1,
   ),
   't4_curve_boil': () => _CheckedGame(
     'heat_control',
-    (c, f) => T4CurvePage(check: c, onCheckPassed: f, sceneId: 'keep'),
-    seed: 2,
+    (c, f) =>
+        T4CurvePage(check: c, onCheckPassed: f, sceneId: 'keep', checkSeed: 1),
   ),
   't4_state_conveyor': () => const StateConveyorPage(),
   // 第六章第 1 课（质量）的练：只称质量（天平读数，砝码加游码），不再与测密度同一场景。
@@ -1504,8 +1504,8 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
         titleOverride: title,
         phase: 2,
         sceneIds: const ['water', 'freeze', 'wax', 'keep'],
+        checkSeed: 4,
       ),
-      seed: 4,
     ),
   ),
   'ch04_boss' => BasketBossLoader(

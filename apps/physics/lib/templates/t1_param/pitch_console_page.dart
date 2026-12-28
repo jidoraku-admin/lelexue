@@ -284,6 +284,7 @@ class _PitchConsolePageState extends State<PitchConsolePage>
                     if (mounted) setState(() => _results.addAll(r));
                   },
                   spec: widget.check!,
+                  seed: widget.check!.seed,
                   onPassed: () {
                     widget.onCheckPassed?.call();
                     if (mounted) setState(() => _quizDone = true);

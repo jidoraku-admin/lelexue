@@ -316,7 +316,8 @@ void main() {
       ),
     );
     var guard = 0;
-    while (passed == 0 && guard++ < 8) {
+    while (find.byKey(const Key('checks-passed')).evaluate().isEmpty &&
+        guard++ < 8) {
       await t.ensureVisible(find.byKey(const Key('checks-option-0')));
       await t.tap(find.byKey(const Key('checks-option-0')));
       await t.pump();
@@ -324,11 +325,49 @@ void main() {
       await t.tap(find.byKey(const Key('checks-next')));
       await t.pump(const Duration(milliseconds: 300));
     }
-    // 考验答完才进结算：考验题已收起，结算页出现。
+    expect(find.byKey(const Key('checks-passed')), findsOneWidget);
     expect(passed, 1);
-    expect(find.byKey(const Key('checks-option-0')), findsNothing);
+    // PH-IN-159：考验答完后才出结算与星级。
     expect(find.byKey(const Key('heat-settlement')), findsOneWidget);
     await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('PH-IN-159：考验未答完时不出结算星级', (t) async {
+    final bank = File('assets/pep/g8a/data/ch03-temperature-concept.json')
+        .readAsStringSync();
+    final mapping = File('assets/pep/g8a/data/check_mapping.json')
+        .readAsStringSync();
+    await reachFinished(
+      t,
+      MaterialApp(
+        home: T4CurvePage(
+          source: src,
+          sceneId: 'wax',
+          check: const CheckSpec(
+            bankId: 'ch03-temperature-concept',
+            count: 2,
+            knowledgeIds: [],
+          ),
+          checkSource: bank,
+          checkMappingSource: mapping,
+        ),
+      ),
+    );
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('checks-option-0')), findsOneWidget);
+    expect(find.byKey(const Key('heat-settlement')), findsNothing);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  test('PH-IN-159：不同种子抽到不同考验题', () {
+    final bank = [
+      for (var i = 0; i < 10; i++)
+        {'id': 'q$i', 'lesson': 'a', 'options': ['x', 'y'], 'answer': 0},
+    ];
+    const spec = CheckSpec(bankId: 'b', count: 2, knowledgeIds: []);
+    final a = pickChecks(bank, spec, seed: 1).map((q) => q['id']).toList();
+    final b = pickChecks(bank, spec, seed: 2).map((q) => q['id']).toList();
+    expect(a, isNot(equals(b)));
   });
 
   testWidgets('不传 check：结算页没有过关考验', (t) async {
