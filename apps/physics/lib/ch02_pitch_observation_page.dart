@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'ch02_pitch_observation.dart';
+import 'ch02_pluck_bar.dart';
 import 'physics_settlement.dart';
 import 'feedback_entry.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
@@ -51,6 +52,7 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
   PitchPrediction? _prediction;
   int _level = 0;
   final Set<int> _touchedLevels = {};
+  final Set<int> _pluckedLevels = {};
   bool _compared = false;
 
   @override
@@ -108,8 +110,8 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
     });
   }
 
-  // 规则 2：至少调节 2 个不同档位后才可对照。
-  bool get _canCompare => _touchedLevels.length >= 2 && !_compared;
+  // 规则 2：至少在 2 个不同档位各拨动一次后才可对照（PH-IN-163：自己动手拨，再对照）。
+  bool get _canCompare => _pluckedLevels.length >= 2 && !_compared;
 
   void _compare(PitchScenario s) {
     if (!_canCompare) return;
@@ -133,6 +135,7 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
       _prediction = null;
       _compared = false;
       _touchedLevels.clear();
+      _pluckedLevels.clear();
       if (_index < all.length) _level = all[_index].minLevel;
     });
   }
@@ -237,6 +240,7 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
           _prediction = null;
           _compared = false;
           _touchedLevels.clear();
+          _pluckedLevels.clear();
           _level = all.first.minLevel;
         }),
         onBackToLesson: () => Navigator.of(context).maybePop(),
@@ -300,6 +304,14 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
               'level': _level,
               'cycles': cycles,
             }),
+          ),
+          const SizedBox(height: 8),
+          PluckBar(
+            key: const Key('pitch-pluck-area'),
+            cycles: cycles,
+            label: _t('pluckHint'),
+            pluckLabel: _t('pluck'),
+            onPlucked: () => setState(() => _pluckedLevels.add(_level)),
           ),
           const SizedBox(height: 8),
           LxCard(

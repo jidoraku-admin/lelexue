@@ -41,6 +41,8 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
   SpeedTrend? _prediction;
   int _index = 0;
   final Set<int> _seen = {0};
+  // 亲手放过小车的档位（PH-IN-163）。
+  final Set<int> _played = {};
   bool _compared = false;
 
   ObservationScenario get _s => widget.scenario;
@@ -60,7 +62,7 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
   }
 
   void _compare() {
-    if (_seen.length < 2 || _compared) return;
+    if (_played.length < 2 || _compared) return;
     setState(() => _compared = true);
   }
 
@@ -120,14 +122,15 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
           trial: trial,
           service: widget.animationService,
           ui: widget.ui,
+          onPlayed: () => setState(() => _played.add(trial.level)),
         ),
         const SizedBox(height: 8),
         LxButton.primary(
           key: const Key('obs-compare'),
-          onPressed: (_seen.length >= 2 && !_compared) ? _compare : null,
+          onPressed: (_played.length >= 2 && !_compared) ? _compare : null,
           label: _t('compare'),
         ),
-        if (_seen.length < 2) Text(_t('needTwoLevels')),
+        if (_played.length < 2) Text(_t('needTwoLevels')),
         if (_compared) ...[
           const SizedBox(height: 12),
           Text(key: const Key('obs-conclusion'), _s.conclusion(_prediction!, widget.ui)),
@@ -149,6 +152,7 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
                 _seen
                   ..clear()
                   ..add(0);
+                _played.clear();
                 _compared = false;
               }),
               onBackToLesson: () => Navigator.of(context).maybePop(),
