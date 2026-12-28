@@ -50,13 +50,51 @@ class SentenceTapRound {
   bool get itemDone => placed >= current.words.length;
   bool get isFinished => index >= items.length - 1 && itemDone;
 
-  /// 已拼出的前半句。
-  List<String> get built => current.words.sublist(0, placed);
+  /// 「A and B.」这样结尾的并列句：A、B 两个词的序号（B 是最后一词）；否则 null。
+  /// 并列的两个词先点哪个都对（重玩复验：I like brown and purple. 不该判错）。
+  ({int p, int q})? get _conj {
+    final w = current.words;
+    if (w.length < 4) return null;
+    final and = w[w.length - 2].toLowerCase();
+    if (and != 'and') return null;
+    final p = w.length - 3, q = w.length - 1;
+    if (w[p] == w[q]) return null;
+    return (p: p, q: q);
+  }
+
+  /// 本句并列词已按「先 B 后 A」点了。
+  bool _swapped = false;
+
+  /// 目前要求的点词顺序：并列词换过序时 A、B 对调。
+  List<String> get _order {
+    final w = current.words;
+    final c = _conj;
+    if (!_swapped || c == null) return w;
+    final o = List.of(w);
+    o[c.p] = w[c.q];
+    o[c.q] = w[c.p];
+    return o;
+  }
+
+  /// 已拼出的前半句（并列词换序后，标点仍留在句末）。
+  List<String> get built {
+    final shown = List.of(_order.sublist(0, placed));
+    final c = _conj;
+    if (_swapped && c != null) {
+      final w = current.words;
+      final tail = RegExp(r'[.,?!]+$').firstMatch(w[c.q])?.group(0) ?? '';
+      if (placed > c.p) {
+        shown[c.p] = w[c.q].replaceFirst(RegExp(r'[.,?!]+$'), '');
+      }
+      if (placed > c.q) shown[c.q] = '${w[c.p]}$tail';
+    }
+    return shown;
+  }
 
   /// 下一张该点的词卡序号（相同文字的词卡任取第一张未用的）；本句已完成返回 null。
   int? get nextCard {
     if (itemDone) return null;
-    final want = current.words[placed];
+    final want = _order[placed];
     for (var i = 0; i < cards.length; i++) {
       if (!used[i] && cards[i] == want) return i;
     }
@@ -68,7 +106,12 @@ class SentenceTapRound {
     if (itemDone || card < 0 || card >= cards.length || used[card]) {
       return false;
     }
-    if (cards[card] == current.words[placed]) {
+    final c = _conj;
+    if (c != null && !_swapped && placed == c.p) {
+      // 并列的两个词：先点 B 也对，之后 A、B 对调。
+      if (cards[card] == current.words[c.q]) _swapped = true;
+    }
+    if (cards[card] == _order[placed]) {
       used[card] = true;
       placed++;
       if (itemDone) learned.add(current);
@@ -105,6 +148,7 @@ class SentenceTapRound {
       if (cards.join(' ') != w.join(' ')) break;
     }
     used = List.filled(cards.length, false);
+    _swapped = false;
     placed = 0;
     wrongInItem = 0;
   }
