@@ -39,6 +39,8 @@ class _Ch03BoilingObservationPageState
   BoilingPrediction? _prediction;
   int _minute = 0;
   bool _compared = false;
+  // 学生亲手记下的分钟（PH-IN-163：自己按时记温度、自己描点）。
+  final Set<int> _recorded = {};
   final Map<int, int> _answers = {};
   // 每道小题首次作答是否答对（统一结算页的星级依据）。
   final Map<int, bool> _firstTry = {};
@@ -67,6 +69,7 @@ class _Ch03BoilingObservationPageState
 
   void _next(BoilingObservation obs) {
     if (_minute >= obs.points.length - 1 || _compared) return;
+    if (!_recorded.contains(_minute)) return;
     setState(() => _minute++);
   }
 
@@ -103,7 +106,11 @@ class _Ch03BoilingObservationPageState
   Widget _body(BuildContext context, BoilingObservation obs) {
     final boiling = obs.isBoilingAt(_minute);
     // 至少看完沸腾后的一个点才可对照。
-    final canCompare = _predicted && !_compared && obs.isBoilingAt(_minute);
+    final canCompare =
+        _predicted &&
+        !_compared &&
+        obs.isBoilingAt(_minute) &&
+        _recorded.contains(_minute);
     // 对照后的小题：沸点判读（由数据推出）+ 数据文件中的小题。
     final bp = obs.boilingPointQuestion();
     final quiz = <BoilingQuestion>[
@@ -122,15 +129,24 @@ class _Ch03BoilingObservationPageState
       children: [
         Text(obs.prompt),
         const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
+        Row(
           children: [
             for (final p in BoilingPrediction.values)
-              LxButton.secondary(
-                key: Key('boil-predict-${p.name}'),
-                onPressed: _predicted ? null : () => _predict(p),
-                label: obs.predictionLabel(p),
-                expand: false,
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: KeyedSubtree(
+                    key: Key('boil-predict-${p.name}'),
+                    child: ChoiceTile(
+                      subject: 'physics',
+                      label: obs.predictionLabel(p),
+                      state: _prediction == p
+                          ? ChoiceState.selected
+                          : ChoiceState.normal,
+                      onTap: _predicted ? null : () => _predict(p),
+                    ),
+                  ),
+                ),
               ),
           ],
         ),
@@ -165,7 +181,10 @@ class _Ch03BoilingObservationPageState
             child: CustomPaint(
               key: const Key('boil-curve'),
               painter: _CurvePainter(
-                obs.revealedPoints(_minute),
+                [
+                  for (final p in obs.revealedPoints(_minute))
+                    if (_recorded.contains(p.minute)) p,
+                ],
                 total: obs.points.length,
                 minTemp: obs.points.first.temp,
                 maxTemp: obs.points.last.temp,
@@ -175,13 +194,26 @@ class _Ch03BoilingObservationPageState
             ),
           ),
           const SizedBox(height: 8),
+          Text(obs.text('recordHint')),
+          const SizedBox(height: 8),
           Wrap(
             spacing: 8,
             children: [
+              LxButton.primary(
+                key: const Key('boil-record'),
+                expand: false,
+                onPressed: (!_recorded.contains(_minute) && !_compared)
+                    ? () => setState(() => _recorded.add(_minute))
+                    : null,
+                label: obs.text('record'),
+              ),
               LxButton.secondary(
                 key: const Key('boil-next'),
                 expand: false,
-                onPressed: (_minute < obs.points.length - 1 && !_compared)
+                onPressed:
+                    (_minute < obs.points.length - 1 &&
+                        !_compared &&
+                        _recorded.contains(_minute))
                     ? () => _next(obs)
                     : null,
                 label: obs.text('forward'),
@@ -190,7 +222,12 @@ class _Ch03BoilingObservationPageState
                 key: const Key('boil-skip'),
                 expand: false,
                 onPressed: (_minute < obs.points.length - 1 && !_compared)
-                    ? () => setState(() => _minute = obs.points.length - 1)
+                    ? () => setState(() {
+                        _minute = obs.points.length - 1;
+                        _recorded.addAll(
+                          List.generate(obs.points.length, (i) => i),
+                        );
+                      })
                     : null,
                 label: obs.text('skip'),
               ),
@@ -244,6 +281,7 @@ class _Ch03BoilingObservationPageState
         onReplay: () => setState(() {
           _prediction = null;
           _minute = 0;
+          _recorded.clear();
           _compared = false;
           _answers.clear();
           _firstTry.clear();
@@ -341,8 +379,9 @@ class _CurvePainter extends CustomPainter {
     );
     // 平台段用虚线叠加标注，不只依赖颜色。
     final s = plateauStart;
-    if (s != null && points.length - 1 > s) {
-      final a = _at(size, points[s]);
+    final si = s == null ? -1 : points.indexWhere((p) => p.minute >= s);
+    if (si >= 0 && points.length - 1 > si) {
+      final a = _at(size, points[si]);
       final b = _at(size, points.last);
       const dash = 6.0;
       var x = a.dx;
@@ -359,5 +398,7 @@ class _CurvePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_CurvePainter old) =>
-      old.points.length != points.length || old.color != color;
+      old.points.length != points.length ||
+      old.color != color ||
+      old.points != points;
 }

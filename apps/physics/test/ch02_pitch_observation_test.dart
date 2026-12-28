@@ -224,11 +224,19 @@ void main() {
         );
         slider.onChanged!(s.minLevel.toDouble());
         await tester.pump();
+        // 只调档位不拨动：仍不能对照（PH-IN-163）
+        expect(tester.widget<LxButton>(compare).onPressed, isNull);
+        await tester.tap(find.byKey(const Key('pitch-pluck')));
+        await tester.pump();
         expect(tester.widget<LxButton>(compare).onPressed, isNull);
         tester.widget<Slider>(find.byKey(const Key('pitch-slider'))).onChanged!(
           s.maxLevel.toDouble(),
         );
         await tester.pump();
+        await tester.tap(find.byKey(const Key('pitch-pluck')));
+        await tester.pump(const Duration(milliseconds: 600));
+        // 拨动中途振动条已偏离静止位置，随后停下
+        await tester.pumpAndSettle();
         expect(tester.widget<LxButton>(compare).onPressed, isNotNull);
 
         await tester.ensureVisible(compare);
