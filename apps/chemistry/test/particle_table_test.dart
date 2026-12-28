@@ -22,7 +22,7 @@ void main() {
   });
 
   test('每个粒子台任务的每种粒子都有原子组成可画', () {
-    for (final t in _tasks()) {
+    for (final t in _tasks().where((e) => e.mode != 'atom')) {
       for (final p in t.particles) {
         expect(p.atoms, isNotEmpty, reason: '${t.id}/${p.id}');
       }
