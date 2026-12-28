@@ -1651,7 +1651,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
             ? null
             : () => _pushPractice(
                 lesson,
-<<<<<<< HEAD
                 // CH-211：字音连线改用已合格的配对消除（每组 5 对、一屏放得下），
                 // 与原「玩一玩：配对消除」同一批字音数据，并成一个入口。
                 PairEliminatePage(
@@ -1659,11 +1658,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   matchConfig: buildMatchConfig(d, _reporter(unit, 'match')),
                   groupSize: 5,
                   onExit: () => Navigator.of(context).maybePop(),
-=======
-                MatchPage(
-                  config: buildMatchConfig(d, _reporter(unit, 'match')),
-                  groupAbove: 14,
->>>>>>> origin/main
                   onComplete: () => done('match'),
                 ),
               ),
