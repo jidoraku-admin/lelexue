@@ -122,29 +122,132 @@ void main() {
   });
 
   group('数据', () {
-    test('asset 能解析，id 不重复，每题可解，全是点涂题（MA-107③ 不再 3 选 1）', () {
+    test('asset 能解析，id 不重复，每题可解，每组 5 题至少 4 种操作，不用三选一（MA-107③、MA-199）', () {
       final items = _all();
-      expect(items.length, greaterThanOrEqualTo(5));
+      expect(items.length, greaterThanOrEqualTo(10));
       expect(items.map((i) => i.id).toSet().length, items.length);
-      expect(
-        items.where((i) => i.mode == FractionOpsMode.compare),
-        isEmpty,
-      );
+      expect(items.where((i) => i.mode == FractionOpsMode.compare), isEmpty);
+      expect(checkFractionOpsGroups(items, 5), isEmpty);
+      // 前两组每组都有拼成 1、排大小、验算三种新操作。
+      for (final g in [0, 5]) {
+        final kinds = {for (final i in items.sublist(g, g + 5)) i.mode};
+        expect(
+          kinds,
+          containsAll([
+            FractionOpsMode.fillWhole,
+            FractionOpsMode.order,
+            FractionOpsMode.verify,
+          ]),
+        );
+      }
       for (final i in items) {
-        if (i.mode == FractionOpsMode.compare) {
-          expect(
-            judgeFractionCompare(i, compareFractions(i)),
-            isTrue,
-            reason: i.id,
-          );
-        } else {
-          expect(
-            judgeFractionShade(i, i.targetShaded).correct,
-            isTrue,
-            reason: i.id,
-          );
+        switch (i.mode) {
+          case FractionOpsMode.compare:
+            expect(judgeFractionCompare(i, compareFractions(i)), isTrue);
+          case FractionOpsMode.order:
+            expect(judgeFractionOrder(i, i.orderAnswer), isTrue, reason: i.id);
+          case FractionOpsMode.verify:
+            expect(
+              judgeFractionVerify(i, i.targetShaded, i.claimCorrect),
+              isTrue,
+              reason: i.id,
+            );
+          default:
+            expect(
+              judgeFractionShade(i, i.targetShaded).correct,
+              isTrue,
+              reason: i.id,
+            );
         }
       }
+    });
+    test('每组至少 4 种操作：全是涂格子的一组被查出来', () {
+      final items = parseFractionOpsItems(
+        jsonEncode({
+          'items': [
+            for (var n = 0; n < 5; n++)
+              {
+                'id': 'x$n',
+                'itemType': 'math.build',
+                'variant': n < 3 ? 'fraction_add_same' : 'fraction_sub_same',
+                'knowledgePoint': 'math.g3.v1.u06.k006',
+                'prompt': 'p',
+                'denominator': 8,
+                'a': 3,
+                'b': 2,
+              },
+          ],
+        }),
+      );
+      // 5 题只有 add/sub 两种操作，不合格。
+      expect(checkFractionOpsGroups(items, 5), isNotEmpty);
+    });
+    test('新玩法非法数据抛错：拼成 1 已涂满、order 份数重复或越界、verify 缺说法', () {
+      expect(
+        () => parseFractionOpsItems(
+          _one({'variant': 'fraction_fill_whole', 'a': 8}),
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => parseFractionOpsItems(
+          _one({
+            'variant': 'fraction_order',
+            'parts': [2, 2, 3],
+          }),
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => parseFractionOpsItems(
+          _one({
+            'variant': 'fraction_order',
+            'parts': [2, 3, 9],
+          }),
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => parseFractionOpsItems(
+          _one({
+            'variant': 'fraction_order',
+            'parts': [2, 3],
+          }),
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => parseFractionOpsItems(
+          _one({'variant': 'fraction_verify', 'op': 'add'}),
+        ),
+        throwsFormatException,
+        reason: '没有 claimNumerator/claimDenominator',
+      );
+      expect(
+        () => parseFractionOpsItems(
+          _one({
+            'variant': 'fraction_verify',
+            'op': 'mul',
+            'claimNumerator': 5,
+            'claimDenominator': 8,
+          }),
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => parseFractionOpsItems(
+          _one({
+            'variant': 'fraction_verify',
+            'op': 'add',
+            'a': 5,
+            'b': 4,
+            'claimNumerator': 9,
+            'claimDenominator': 8,
+          }),
+        ),
+        throwsFormatException,
+        reason: '5/8+4/8 超过一整条',
+      );
     });
     test('非法数据抛 FormatException', () {
       expect(() => parseFractionOpsItems('{}'), throwsFormatException);
@@ -236,7 +339,7 @@ void main() {
     expect(tr.totalCorrect, 0);
   });
 
-  testWidgets('减法：点已涂格子拿走；加法：点格子涂', (t) async {
+  testWidgets('减法：点已涂格子拿走；拼成 1：已涂的是给定的，只在空格里涂', (t) async {
     final items = _all();
     await _pump(t, items);
     // 跳过第 1 题。
@@ -252,15 +355,116 @@ void main() {
     await _tapKey(t, 'fops-check');
     expect(_feedbackText(t), contains('对'));
     await _tapKey(t, 'fops-next');
-    // 第 3 题：2/5 + 3/5，先涂错再改对，全程点格子。
+    // 第 3 题：拼成 1，一条 8 份已涂 3 份；点已涂的格子不会拿走。
+    expect(find.text('再涂了 0 份，现在涂了 3 份'), findsOneWidget);
     await _tapKey(t, 'fops-result-cell-0');
+    expect(find.text('再涂了 0 份，现在涂了 3 份'), findsOneWidget, reason: '给定的份不能取消');
+    await _tapKey(t, 'fops-result-cell-3');
     await _tapKey(t, 'fops-check');
     expect(_feedbackText(t), contains('少'));
-    for (var i = 1; i < 5; i++) {
+    expect(find.byKey(const Key('fops-whole-one')), findsNothing);
+    for (var i = 4; i < 8; i++) {
       await _tapKey(t, 'fops-result-cell-$i');
     }
+    expect(
+      find.byKey(const Key('fops-whole-one')),
+      findsOneWidget,
+      reason: '涂满出现「= 1」',
+    );
     await _tapKey(t, 'fops-check');
     expect(find.byKey(const Key('fops-next')), findsOneWidget);
+    expect(find.textContaining('= 1'), findsWidgets);
+    expect(
+      t.widget<Text>(find.byKey(const Key('fops-gain'))).data,
+      contains('8/8 = 1'),
+    );
+  });
+
+  testWidgets('排大小：点选排序，排错只给方向，点已排的位置可取回，排对后亮出份数', (t) async {
+    final items = _all();
+    final order = items.firstWhere((i) => i.mode == FractionOpsMode.order);
+    await _pump(t, [order]);
+    expect(order.parts, [5, 2, 3]);
+    // 还没排完就检查：只提示，不记作答。
+    await _tapKey(t, 'fops-order-bar-0');
+    await _tapKey(t, 'fops-check');
+    expect(_feedbackText(t), contains('没排完'));
+    // 排错：先最长再 2/6、3/6。
+    await _tapKey(t, 'fops-order-bar-1');
+    await _tapKey(t, 'fops-order-bar-2');
+    await _tapKey(t, 'fops-check');
+    expect(_feedbackText(t), contains('最短'));
+    expect(_feedbackText(t), isNot(contains('5')));
+    expect(find.byKey(const Key('fops-next')), findsNothing);
+    expect(
+      find.byKey(const Key('fops-order-label-0')),
+      findsNothing,
+      reason: '排对前不亮份数',
+    );
+    // 取回第 1 位（最长那条），其余补位，再按对的顺序放。
+    await _tapKey(t, 'fops-order-slot-0');
+    await _tapKey(t, 'fops-order-slot-0');
+    await _tapKey(t, 'fops-order-slot-0');
+    for (final i in order.orderAnswer) {
+      await _tapKey(t, 'fops-order-bar-$i');
+    }
+    await _tapKey(t, 'fops-check');
+    expect(_feedbackText(t), contains('对'));
+    expect(find.byKey(const Key('fops-next')), findsOneWidget);
+    expect(
+      t.widget<Text>(find.byKey(const Key('fops-order-label-0'))).data,
+      '2/6',
+    );
+    expect(
+      t.widget<Text>(find.byKey(const Key('fops-order-label-2'))).data,
+      '5/6',
+    );
+  });
+
+  testWidgets('验算说法：说法错的要涂出正确份数并判不对；说法对的涂出份数并判对', (t) async {
+    final items = _all();
+    final wrong = items.firstWhere(
+      (i) => i.mode == FractionOpsMode.verify && !i.claimCorrect,
+    );
+    final right = items.firstWhere(
+      (i) => i.mode == FractionOpsMode.verify && i.claimCorrect,
+    );
+    final tr = MasteryTracker();
+    await _pump(t, [wrong, right], groupSize: 2, tracker: tr);
+    // 说法错：2/5 + 1/5 = 3/10。什么都不做就检查：只提示，不记作答。
+    await _tapKey(t, 'fops-check');
+    expect(_feedbackText(t), contains('先涂一涂'));
+    expect(tr.totalAttempts, 0);
+    expect(find.text('她写的：2/5 + 1/5 = 3/10'), findsOneWidget);
+    // 涂对 3 份，但选了「她的答案对」：只提示不一样吗。
+    for (var i = 0; i < 3; i++) {
+      await _tapKey(t, 'fops-result-cell-$i');
+    }
+    await _tapKey(t, 'fops-verify-right');
+    await _tapKey(t, 'fops-check');
+    expect(_feedbackText(t), contains('一样'));
+    expect(find.byKey(const Key('fops-next')), findsNothing);
+    // 改选「不对」。
+    await _tapKey(t, 'fops-verify-wrong');
+    await _tapKey(t, 'fops-check');
+    expect(_feedbackText(t), contains('对啦'));
+    expect(
+      t.widget<Text>(find.byKey(const Key('fops-gain'))).data,
+      contains('3/5'),
+    );
+    expect(tr.totalAttempts, 1);
+    expect(tr.totalCorrect, 0, reason: '只记第一次作答，第一次错了');
+    await _tapKey(t, 'fops-next');
+    // 说法对：7/8 − 3/8 = 4/8，开局已涂 7 份，拿走 3 份，判「对」。
+    expect(find.text('你涂出了 7/8'), findsOneWidget);
+    for (var i = 0; i < 3; i++) {
+      await _tapKey(t, 'fops-result-cell-$i');
+    }
+    await _tapKey(t, 'fops-verify-right');
+    await _tapKey(t, 'fops-check');
+    expect(find.byKey(const Key('fops-next')), findsOneWidget);
+    expect(tr.totalAttempts, 2);
+    expect(tr.totalCorrect, 1);
   });
 
   testWidgets('答错有回去看讲解的入口', (t) async {

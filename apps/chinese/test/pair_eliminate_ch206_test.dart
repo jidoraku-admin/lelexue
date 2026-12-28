@@ -59,4 +59,30 @@ void main() {
       expect(done, 1);
     });
   }
+
+  testWidgets('配对棋盘内容超出窗口时显示「往下滑，还有」，滑到底后消失', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final d = all.forLesson(all.lessonNos.first);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PairEliminatePage(
+          mode: PairMode.pinyin,
+          matchConfig: buildMatchConfig(d, (_) {}),
+          groupSize: 10,
+          onComplete: () {},
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final hint = find.byKey(const ValueKey('pair-scroll-hint'));
+    expect(hint, findsOneWidget);
+    await tester.drag(
+      find.byType(SingleChildScrollView).first,
+      const Offset(0, -2000),
+    );
+    await tester.pumpAndSettle();
+    expect(hint, findsNothing);
+  });
 }

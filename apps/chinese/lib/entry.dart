@@ -170,6 +170,7 @@ Widget buildSubjectEntry({
   MinorStateTransport? minorStateTransport,
   DateTime Function()? clock,
   String? Function()? sessionToken,
+  Future<String?> Function(String? failed)? renewToken,
   ChineseProgressSync? progressSync,
   Future<List<ConceptAnimation>> Function()? animationLoader,
   Future<UnitLearn?> Function(int unit)? unitLearnLoader,
@@ -195,7 +196,10 @@ Widget buildSubjectEntry({
     // CH-60-e：默认取 hub 注入的持久化存储（S-47-a），重启不清空；未注入时回退进程内存储。
     storage: storage ?? ProgressStorageHolder.current,
     masterySender:
-        masterySender ?? createMasterySender(sessionToken: sessionToken),
+        masterySender ?? createMasterySender(
+          sessionToken: sessionToken,
+          renewToken: renewToken,
+        ),
     knowledgeMapLoader:
         knowledgeMapLoader ??
         () => loadChineseKnowledgeMap(edition: ed, volume: vol),
@@ -207,6 +211,7 @@ Widget buildSubjectEntry({
         ChineseProgressSync(
           userId: userId.value,
           sessionToken: sessionToken,
+          renewToken: renewToken,
           edition: ed,
           volume: vol,
         ),
@@ -1231,6 +1236,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 for (final c in l.writeChars)
                   if (l.charCards[c] != null) l.charCards[c]!,
               ],
+              onSpeakChar: CharVoice.ready ? _charVoice.play : null,
               onExit: () => Navigator.of(context).maybePop(),
             ),
           ),
@@ -1261,6 +1267,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
             DictationPage(
               cards: cards,
               rng: Random(),
+              onSpeakChar: CharVoice.ready ? _charVoice.play : null,
               onExit: () => Navigator.of(context).maybePop(),
             ),
           ),
