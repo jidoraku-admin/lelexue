@@ -177,12 +177,12 @@
         {
           "id": "U2-X2-2-a",
           "kind": "prediction",
-          "label": "X2-2 现象预测"
+          "label": "X2-2 现象预测·木炭在氧气中燃烧"
         },
         {
           "id": "U2-X2-2-b",
           "kind": "prediction",
-          "label": "X2-2 现象预测"
+          "label": "X2-2 现象预测·铁丝在氧气中燃烧"
         },
         {
           "id": "U2-X2-3",
@@ -314,12 +314,12 @@
         {
           "id": "U3-X3-1-a",
           "kind": "prediction",
-          "label": "X3-1 现象预测"
+          "label": "X3-1 现象预测·酚酞与浓氨水"
         },
         {
           "id": "U3-X3-1-b",
           "kind": "prediction",
-          "label": "X3-1 现象预测"
+          "label": "X3-1 现象预测·对照烧杯"
         },
         {
           "id": "U3-X3-0",
@@ -445,11 +445,6 @@
       "experiments": [
         {
           "id": "U4-X4-3-a",
-          "kind": "prediction",
-          "label": "X4-3 现象预测"
-        },
-        {
-          "id": "U4-X4-3-b",
           "kind": "prediction",
           "label": "X4-3 现象预测"
         },
@@ -606,11 +601,6 @@
       ],
       "experiments": [
         {
-          "id": "U5-X5-1-a",
-          "kind": "prediction",
-          "label": "红磷密闭称量 现象预测"
-        },
-        {
           "id": "U5-X5-2-a",
           "kind": "prediction",
           "label": "实验 5-2 现象预测"
@@ -738,19 +728,14 @@
           "label": "实验 6-4 现象预测"
         },
         {
-          "id": "U6-P159-soda",
-          "kind": "prediction",
-          "label": "汽水含二氧化碳 现象预测"
-        },
-        {
           "id": "U6-X6-1-a",
           "kind": "prediction",
-          "label": "X6-1 现象预测"
+          "label": "X6-1 现象预测·二氧化碳灭蜡烛"
         },
         {
           "id": "U6-X6-1-b",
           "kind": "prediction",
-          "label": "X6-1 现象预测"
+          "label": "X6-1 现象预测·石灰水与石蕊"
         },
         {
           "id": "U6-X6-2-a",
@@ -887,11 +872,6 @@
         },
         {
           "id": "U7-X7-1-a",
-          "kind": "variableControl",
-          "label": "X7-1 变量控制"
-        },
-        {
-          "id": "U7-X7-1-b",
           "kind": "variableControl",
           "label": "X7-1 变量控制"
         },

@@ -114,6 +114,25 @@ void main() {
     expect(find.textContaining(e.explain), findsOneWidget);
   });
 
+  testWidgets('选完当场告诉对错；改选后成绩仍按第一次算', (tester) async {
+    final e = _pred(2, 0);
+    bool? got;
+    await tester.pumpWidget(_app(e, onAnswered: (c) => got = c));
+    await _readSafety(tester);
+    expect(find.byKey(const Key('phenomenon-feedback')), findsNothing);
+    final wrong = e.options[(e.answerIndex + 1) % e.options.length];
+    await tester.tap(find.text(wrong));
+    await tester.pump();
+    expect(find.textContaining('这个不对'), findsOneWidget);
+    await tester.tap(find.text(e.options[e.answerIndex]));
+    await tester.pump();
+    expect(find.textContaining('这次对了'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('phenomenon-start')));
+    await tester.pump();
+    await _playAll(tester);
+    expect(got, isFalse, reason: '第一次选错，成绩按第一次算');
+  });
+
   testWidgets('只换数据：u6 预测喂同一页面跑通', (tester) async {
     final e = _pred(6, 0);
     await tester.pumpWidget(_app(e));
