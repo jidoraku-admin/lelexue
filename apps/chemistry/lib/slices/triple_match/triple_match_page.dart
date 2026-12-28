@@ -87,13 +87,22 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
     });
   }
 
-  void _record(bool ok, String qid) => widget.scoring.recordAnswer(
-    knowledgePointId: widget.level.knowledgePointId,
-    level: widget.level.level,
-    correct: ok,
-    answeredAt: DateTime.now().toUtc(),
-    questionId: qid,
-  );
+  /// 记分出错不能让页面卡在 setState 里冻结（C-IN-207：3★ 漏传 newContext 曾致冻结），
+  /// 记分失败只丢这一条记录，学生继续玩。
+  void _record(bool ok, String qid) {
+    try {
+      widget.scoring.recordAnswer(
+        knowledgePointId: widget.level.knowledgePointId,
+        level: widget.level.level,
+        newContext: widget.level.level == 3,
+        correct: ok,
+        answeredAt: DateTime.now().toUtc(),
+        questionId: qid,
+      );
+    } on Object catch (e) {
+      debugPrint('记分失败，已跳过：$e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
