@@ -52,3 +52,13 @@ bool unitCompleteByLessons(Set<String> done, List<int> lessons) =>
     lessons.every(
       (l) => chineseLessonSteps.any((s) => lessonStepDone(done, l, s)),
     );
+
+/// CH-205：课后题要点步骤名（计入「练」灯，不进六步星级）。
+const String chineseAfterClassStep = 'afterclass';
+
+/// CH-205：本课自己做完过任一练习步骤（六步或课后题要点）。只认 `lesson<N>.<step>` 新键，
+/// 旧整单元步骤名不算，免得串到别的课（CH-182 ⑤）。
+bool lessonPracticeDone(Set<String> done, int lesson) => [
+  ...chineseLessonSteps,
+  chineseAfterClassStep,
+].any((s) => done.contains(lessonStepKey(lesson, s)));
