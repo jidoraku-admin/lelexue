@@ -8,7 +8,7 @@ import 'package:lelexue_english/domain/spell_spot_round.dart';
 import 'package:lelexue_english/ui/spell_spot_page.dart';
 import 'package:material_ui/material_ui.dart';
 
-// EN-T-708：找拼写错加一种玩法——每局第 3、6 题换成「三种拼法选哪个拼对了」。
+// EN-T-708：找拼写错加一种玩法——每局随机两题换成「三种拼法选哪个拼对了」。
 void main() {
   setUp(() => (rootBundle as CachingAssetBundle).clear());
 
@@ -33,21 +33,27 @@ void main() {
     });
   }
 
-  test('一局 8 题里第 3、6 题是三选一，第 1 题永远是找字母', () {
+  test('一局 8 题里恰有 2 题是三选一：位置随种子变化、不相邻、不在第 1 题', () {
     final data = jsonDecode(
       File('assets/data/pep/unit4.json').readAsStringSync(),
     ) as Map<String, dynamic>;
-    final r = SpellSpotRound(
-      items: spellSpotItemsFromJson(data, seed: 3)!,
-      questions: 8,
-      seed: 3,
-    );
-    expect(
-      [for (var i = 0; i < 8; i++) r.isPickAt(i)],
-      [
-        false, false, true, false, false, true, false, false, //
-      ],
-    );
+    final seen = <String>{};
+    for (var seed = 1; seed < 60; seed++) {
+      final r = SpellSpotRound(
+        items: spellSpotItemsFromJson(data, seed: seed)!,
+        questions: 8,
+        seed: seed,
+      );
+      final at = [
+        for (var i = 0; i < 8; i++)
+          if (r.isPickAt(i)) i,
+      ];
+      expect(at.length, 2, reason: 'seed $seed');
+      expect(at.first, greaterThan(0), reason: 'seed $seed');
+      expect(at.last - at.first, greaterThan(1), reason: 'seed $seed');
+      seen.add(at.join(','));
+    }
+    expect(seen.length, greaterThan(3), reason: '位置不能总是同一种');
     final short = SpellSpotRound(
       items: spellSpotItemsFromJson(data, seed: 3)!,
       questions: 5,

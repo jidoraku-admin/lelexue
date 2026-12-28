@@ -53,7 +53,7 @@ void main() {
     final h = t.ensureSemantics();
     final l = parseTripleLevels(
       File('assets/rj/g9a/data/chemistry_triple_match.json').readAsStringSync(),
-    ).firstWhere((l) => l.id == 'tm-u03-k007-d');
+    ).firstWhere((l) => l.id == 'tm-u03-k007-b');
     await t.binding.setSurfaceSize(const Size(390, 1000));
     addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(
@@ -64,12 +64,12 @@ void main() {
         ),
       ),
     );
-    expect(find.bySemanticsLabel('名称：钡'), findsOneWidget);
-    expect(find.bySemanticsLabel('符号：Ba'), findsOneWidget);
-    await t.tap(find.bySemanticsLabel('名称：钡'));
-    await t.tap(find.bySemanticsLabel('符号：Ba'));
+    expect(find.bySemanticsLabel('名称：汞'), findsOneWidget);
+    expect(find.bySemanticsLabel('符号：Hg'), findsOneWidget);
+    await t.tap(find.bySemanticsLabel('名称：汞'));
+    await t.tap(find.bySemanticsLabel('符号：Hg'));
     await t.pump();
-    await t.tap(find.byKey(const Key('tm-card-el4-ba-picture')));
+    await t.tap(find.byKey(const Key('tm-card-el2-hg-picture')));
     await t.pump();
     expect(find.textContaining('已消 1/3'), findsOneWidget);
     h.dispose();
