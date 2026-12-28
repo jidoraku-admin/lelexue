@@ -77,9 +77,8 @@ class _TripleMatchPageState extends State<TripleMatchPage> {
               'w-${cards.map((x) => x.groupId).toSet().toList()..sort()}';
           if (_scored.add(key)) _record(false, cards.first.groupId);
         }
-        for (final x in cards) {
-          _missed.add(x.groupId);
-        }
+        // 一次凑错只记一组（与记分同一组）：以前三张各算一组，三组的关错一次就 0 星。
+        _missed.add(cards.first.groupId);
         _note = r.wrongNote;
         _reason = null;
       }

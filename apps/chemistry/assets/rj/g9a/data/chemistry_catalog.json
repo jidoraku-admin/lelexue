@@ -130,7 +130,7 @@
       {"kind": "safety", "label": "U1 安全讲解"}
     ]},
     {"id": "u02.l1", "title": "课题1 我们周围的空气", "kind": "lesson", "points": ["u02.k005", "u02.k006", "u02.k013", "u02.k014", "u02.k015"], "practiceIds": ["fw-u02-k005", "fw-u02-k006", "fw-u02-k005-l2", "fw-u02-k006-l2", "tm-u02-k014", "tm-u02-k005-b", "tm-u02-k006", "tm-u02-k013", "tm-u02-k015"], "plays": ["B2-3"]},
-    {"id": "u02.l2", "title": "课题2 氧气", "kind": "lesson", "points": ["u02.k001", "u02.k004", "u02.k007", "u02.k011"], "practiceIds": ["fw-u02-k004", "fw-u02-k001", "fw-u02-k001-l2", "fw-u02-k004-l2", "tm-u02-k001", "tm-u02-k007", "tm-u02-k004", "tm-u02-k011"], "plays": ["U2-X2-2-a", "U2-X2-2-b", "U2-X2-3"], "entries": [
+    {"id": "u02.l2", "title": "课题2 氧气", "kind": "lesson", "points": ["u02.k001", "u02.k004", "u02.k007", "u02.k011"], "practiceIds": ["fw-u02-k004", "fw-u02-k001", "fw-u02-k001-l2", "fw-u02-k004-l2", "tm-u02-k001", "tm-u02-k007", "tm-u02-k004", "tm-u02-k011"], "plays": ["U2-X2-2-b", "U2-X2-3"], "entries": [
       {"kind": "phenomenon", "label": "U2 现象播放 木炭在氧气中燃烧", "page": "U2-X2-2-a"}
     ]},
     {"id": "u02.l3", "title": "课题3 制取氧气", "kind": "lesson", "points": ["u02.k002", "u02.k003", "u02.k008", "u02.k009", "u02.k010", "u02.k016", "u02.k017"], "practiceIds": ["fw-u02-k002", "fw-u02-k003", "fw-u02-k003-l2", "fw-u02-k002-l2", "fw-u02-k008-l2", "fw-u02-k016-l2", "fw-u02-k016-l3", "fw-u02-k017-l3", "tm-u02-k010", "tm-u02-k009", "tm-u02-k008", "tm-u02-k002", "tm-u02-k003", "tm-u02-k016", "tm-u02-k017"], "plays": ["B2-1", "B2-2", "S2-2"]},

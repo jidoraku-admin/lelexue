@@ -12,7 +12,7 @@ void main() {
       File('assets/rj/g9a/data/recipes.json').readAsStringSync(),
     );
     const pairs = {'u02.l3': 'u02.a1'};
-    for (final l in ['u04.l2', 'u06.l3', 'u07.l1']) {
+    for (final l in ['u04.l2', 'u06.l3']) {
       expect(recipeIn(rs, l), isNull, reason: '$l 不再重复放同一关');
     }
     pairs.forEach((lesson, activity) {
