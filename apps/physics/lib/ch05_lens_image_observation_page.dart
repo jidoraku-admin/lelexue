@@ -271,6 +271,20 @@ class _LensPainter extends CustomPainter {
       for (final sign in [-1, 1]) {
         final x = mid + sign * k * focal * unit;
         canvas.drawLine(Offset(x, y - 4), Offset(x, y + 4), thin);
+        // 刻度旁标「F」「2F」文字（PH-IN-178）。
+        final tp = TextPainter(
+          text: TextSpan(
+            text: k == 1 ? 'F' : '2F',
+            style: TextStyle(
+              fontFamily: LxTheme.fontFamily,
+              color: color,
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        tp.paint(canvas, Offset(x - tp.width / 2, y + 6));
       }
     }
     // 物体箭头（向上）
