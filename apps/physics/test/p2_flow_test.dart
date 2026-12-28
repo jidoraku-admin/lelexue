@@ -128,7 +128,11 @@ void main() {
   testWidgets('单位反馈：缺单位、非速度单位', (tester) async {
     await _open(tester);
     await _submit(tester, _fmt(p2SpeedQuestions.first.trueSpeedMps));
+    // PH-IN-166：漏写单位只提示，不记错、不锁定，补上单位再交即算对。
     expect(find.textContaining('别忘了写单位'), findsOneWidget);
+    expect(find.text('下一题'), findsNothing);
+    await _submit(tester, '${_fmt(p2SpeedQuestions.first.trueSpeedMps)} m/s');
+    expect(find.textContaining('回答正确'), findsOneWidget);
     await tester.tap(find.text('下一题'));
     await tester.pump();
     await _submit(tester, '${_fmt(p2SpeedQuestions[1].trueSpeedMps)} m');
