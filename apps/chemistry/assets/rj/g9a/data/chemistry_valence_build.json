@@ -1,0 +1,16 @@
+{
+  "title": "化合价积木：拼出化学式",
+  "knowledgePointId": "chemistry.g9.v1.u04.k008",
+  "level": 1,
+  "explain": "化合物里各元素化合价的代数和为 0：正价写左、负价写右，两边总数相等且取最小整数比，原子个数就写在元素符号右下角（1 不写）。",
+  "items": [
+    {"id": "val-p-o", "pos": {"sym": "P", "name": "磷", "v": 5}, "neg": {"sym": "O", "name": "氧", "v": 2}, "formula": "P₂O₅", "name": "五氧化二磷", "why": "磷 +5、氧 −2，总数的最小公倍数是 10：磷 2 个、氧 5 个，写成 P₂O₅。"},
+    {"id": "val-na-br", "pos": {"sym": "Na", "name": "钠", "v": 1}, "neg": {"sym": "Br", "name": "溴", "v": 1}, "formula": "NaBr", "name": "溴化钠", "why": "钠 +1、溴 −1，各 1 个就平衡，1 不写，写成 NaBr。"},
+    {"id": "val-ca-cl", "pos": {"sym": "Ca", "name": "钙", "v": 2}, "neg": {"sym": "Cl", "name": "氯", "v": 1}, "formula": "CaCl₂", "name": "氯化钙", "why": "钙 +2、氯 −1，1 个钙配 2 个氯，写成 CaCl₂。"},
+    {"id": "val-al-o", "pos": {"sym": "Al", "name": "铝", "v": 3}, "neg": {"sym": "O", "name": "氧", "v": 2}, "formula": "Al₂O₃", "name": "氧化铝", "why": "铝 +3、氧 −2，最小公倍数 6：铝 2 个、氧 3 个，写成 Al₂O₃。"},
+    {"id": "val-n-o", "pos": {"sym": "N", "name": "氮", "v": 4}, "neg": {"sym": "O", "name": "氧", "v": 2}, "formula": "NO₂", "name": "二氧化氮", "why": "氮 +4、氧 −2，1 个氮配 2 个氧，写成 NO₂；氧化物里氧写在右边。"},
+    {"id": "val-c-o", "pos": {"sym": "C", "name": "碳", "v": 4}, "neg": {"sym": "O", "name": "氧", "v": 2}, "formula": "CO₂", "name": "二氧化碳", "why": "碳 +4、氧 −2，1 个碳配 2 个氧，写成 CO₂。"},
+    {"id": "val-na-o", "pos": {"sym": "Na", "name": "钠", "v": 1}, "neg": {"sym": "O", "name": "氧", "v": 2}, "formula": "Na₂O", "name": "氧化钠", "why": "钠 +1、氧 −2，2 个钠配 1 个氧，写成 Na₂O。"},
+    {"id": "val-mg-o", "pos": {"sym": "Mg", "name": "镁", "v": 2}, "neg": {"sym": "O", "name": "氧", "v": 2}, "formula": "MgO", "name": "氧化镁", "why": "镁 +2、氧 −2，各 1 个就平衡，写成 MgO。"}
+  ]
+}
