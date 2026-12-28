@@ -115,12 +115,12 @@
     }
   },
   "lessons": [
-    {"id": "u01.l1", "title": "课题1 物质的变化和性质", "kind": "lesson", "points": ["u01.k001"], "entries": [
+    {"id": "u01.l1", "title": "课题1 物质的变化和性质", "kind": "lesson", "points": ["u01.k001"], "practiceIds": ["fw-u01-k001", "fw-u01-k001-l2", "tm-u01-k001", "tm-u01-k001-b", "tm-u01-k001-c", "tm-u01-k001-d", "tm-u01-k001-e"], "entries": [
       {"kind": "basket", "label": "U1 分类篮 物理变化与化学变化", "page": "basket-u01-change"},
       {"kind": "basket2", "label": "U1 分类篮 应用 物理变化与化学变化（2★）", "page": "basket-u01-change-2"},
       {"kind": "basket2", "label": "U1 分类篮 应用 物理性质与化学性质（2★）", "page": "basket-u01-property"}
     ]},
-    {"id": "u01.l2", "title": "课题2 化学实验与科学探究", "kind": "lesson", "points": ["u01.k002"], "plays": ["S1-1"], "entries": [
+    {"id": "u01.l2", "title": "课题2 化学实验与科学探究", "kind": "lesson", "points": ["u01.k002"], "practiceIds": ["fw-u01-k002", "tm-u01-k002", "tm-u01-k002-b", "tm-u01-k002-c", "tm-u01-k002-d", "tm-u01-k002-e", "tm-u01-k002-f", "tm-u01-k002-g"], "plays": ["S1-1"], "entries": [
       {"kind": "phenomenon", "label": "U1 现象播放 实验 1-3", "page": "U1-X1-3"},
       {"kind": "phenomenon", "label": "U1 现象播放 实验 1-4", "page": "U1-X1-4"},
       {"kind": "phenomenon", "label": "U1 现象播放 实验 1-6", "page": "U1-X1-6"},
@@ -129,16 +129,16 @@
       {"kind": "basket", "label": "U1 仪器归位 按用途放好", "page": "basket-u01-instrument", "introTitle": "仪器用途 讲解"},
       {"kind": "safety", "label": "U1 安全讲解"}
     ]},
-    {"id": "u02.l1", "title": "课题1 我们周围的空气", "kind": "lesson", "points": ["u02.k005", "u02.k006", "u02.k013", "u02.k014", "u02.k015"], "plays": ["B2-3"]},
-    {"id": "u02.l2", "title": "课题2 氧气", "kind": "lesson", "points": ["u02.k001", "u02.k004", "u02.k007", "u02.k011"], "plays": ["U2-X2-2-b", "U2-X2-3"], "entries": [
+    {"id": "u02.l1", "title": "课题1 我们周围的空气", "kind": "lesson", "points": ["u02.k005", "u02.k006", "u02.k013", "u02.k014", "u02.k015"], "practiceIds": ["fw-u02-k005", "fw-u02-k006", "fw-u02-k005-l2", "fw-u02-k006-l2", "tm-u02-k014", "tm-u02-k005-b", "tm-u02-k006", "tm-u02-k013", "tm-u02-k015"], "plays": ["B2-3"]},
+    {"id": "u02.l2", "title": "课题2 氧气", "kind": "lesson", "points": ["u02.k001", "u02.k004", "u02.k007", "u02.k011"], "practiceIds": ["fw-u02-k004", "fw-u02-k001", "fw-u02-k001-l2", "fw-u02-k004-l2", "tm-u02-k001", "tm-u02-k007", "tm-u02-k004", "tm-u02-k011"], "plays": ["U2-X2-2-b", "U2-X2-3"], "entries": [
       {"kind": "phenomenon", "label": "U2 现象播放 木炭在氧气中燃烧", "page": "U2-X2-2-a"}
     ]},
-    {"id": "u02.l3", "title": "课题3 制取氧气", "kind": "lesson", "points": ["u02.k002", "u02.k003", "u02.k008", "u02.k009", "u02.k010", "u02.k016", "u02.k017"], "plays": ["B2-1", "B2-2", "S2-2"]},
+    {"id": "u02.l3", "title": "课题3 制取氧气", "kind": "lesson", "points": ["u02.k002", "u02.k003", "u02.k008", "u02.k009", "u02.k010", "u02.k016", "u02.k017"], "practiceIds": ["fw-u02-k002", "fw-u02-k003", "fw-u02-k003-l2", "fw-u02-k002-l2", "fw-u02-k008-l2", "fw-u02-k016-l2", "fw-u02-k016-l3", "fw-u02-k017-l3", "tm-u02-k010", "tm-u02-k009", "tm-u02-k008", "tm-u02-k002", "tm-u02-k003", "tm-u02-k016", "tm-u02-k017"], "plays": ["B2-1", "B2-2", "S2-2"]},
     {"id": "u02.a1", "title": "实验活动1 氧气的实验室制取与性质", "kind": "activity", "plays": ["S2-1"]},
-    {"id": "u02.x1", "title": "跨学科实践活动1 微型空气质量检测站", "kind": "practice", "points": ["u02.k012"]},
-    {"id": "u03.l1", "title": "课题1 分子和原子", "kind": "lesson", "points": ["u03.k001", "u03.k002", "u03.k003"], "plays": ["U3-X3-1-a", "U3-X3-1-b", "U3-X3-0"]},
-    {"id": "u03.l2", "title": "课题2 原子结构", "kind": "lesson", "points": ["u03.k004", "u03.k005", "u03.k006"]},
-    {"id": "u03.l3", "title": "课题3 元素", "kind": "lesson", "points": ["u03.k007", "u03.k008", "u03.k009"]},
+    {"id": "u02.x1", "title": "跨学科实践活动1 微型空气质量检测站", "kind": "practice", "points": ["u02.k012"], "practiceIds": ["tm-u02-k012"]},
+    {"id": "u03.l1", "title": "课题1 分子和原子", "kind": "lesson", "points": ["u03.k001", "u03.k002", "u03.k003"], "practiceIds": ["fw-u03-k003", "fw-u03-k001", "fw-u03-k002", "fw-u03-k003-l3", "tm-u03-1", "tm-u03-2", "tm-u03-3", "tm-u03-k002", "tm-u03-k002-b", "tm-u03-k003", "tm-u03-k003-b"], "plays": ["U3-X3-1-a", "U3-X3-1-b", "U3-X3-0"]},
+    {"id": "u03.l2", "title": "课题2 原子结构", "kind": "lesson", "points": ["u03.k004", "u03.k005", "u03.k006"], "practiceIds": ["fw-u03-k004", "fw-u03-k005", "fw-u03-k006", "fw-u03-k004-l3", "fw-u03-k005-l3", "tm-u03-ion", "tm-u03-k004", "tm-u03-k005", "tm-u03-k005-b", "tm-u03-k004-b"]},
+    {"id": "u03.l3", "title": "课题3 元素", "kind": "lesson", "points": ["u03.k007", "u03.k008", "u03.k009"], "practiceIds": ["fw-u03-k007", "fw-u03-k008", "fw-u03-k009", "tm-u03-k007-b", "tm-u03-k007-f", "tm-u03-k008", "tm-u03-k009"]},
     {"id": "u03.x2", "title": "跨学科实践活动2 模型与科学家历程", "kind": "practice"},
     {"id": "u04.l1", "title": "课题1 水资源及其利用", "kind": "lesson", "points": ["u04.k001", "u04.k002", "u04.k003", "u04.k004"], "practiceIds": ["fw-u04-k003", "fw-u04-k004", "fw-u04-k001", "fw-u04-k002", "fw-u04-k004-l2", "tm-u04-k004", "tm-u04-k001", "tm-u04-k002", "tm-u04-k003", "tm-u04-k004-hard"], "coversLevels": {"u04.k002": [1], "u04.k003": [2, 3], "u04.k004": [1]}, "plays": ["X4-1", "S4-1", "S4-2", "U4-X4-1-alum", "U4-X4-1-a"], "entries": [
       {"kind": "basket", "label": "U4 分类篮 净化的每一步解决什么问题", "page": "basket-u04-purify"},
