@@ -161,6 +161,8 @@ void main() {
     for (final e in files) {
       if (e is! File) continue;
       final p = '/${e.path.replaceAll('\\', '/')}';
+      // 构建产物不是源数据（自托管运行器可能残留旧 build 目录）。
+      if (p.contains('/build/') || p.contains('/.dart_tool/')) continue;
       final isData = p.contains('/assets/') &&
           (p.endsWith('.json') || p.endsWith('.csv') || p.endsWith('.txt'));
       // S-56-c：界面字符串（各科 lib 下的 .dart）也要在自带字体里。
