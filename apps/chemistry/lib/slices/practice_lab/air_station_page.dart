@@ -32,6 +32,15 @@ class _AirStationPageState extends State<AirStationPage> {
   String? _evalMsg;
   bool _done = false;
 
+  /// 这里两种污染物都要测：缺一种传感器，读数不全，不能评价。
+  List<String> get _missing => [
+    for (final e in widget.spec.pollutants.entries)
+      if (!widget.spec.sensors.any(
+        (x) => _chosen.contains(x.id) && x.detects == e.key,
+      ))
+        e.value,
+  ];
+
   void _test(StationSite site) {
     final r = readStation(widget.spec, _chosen, _chain, site);
     setState(() {
@@ -127,6 +136,9 @@ class _AirStationPageState extends State<AirStationPage> {
                       selected: _chosen.contains(e.id),
                       onSelected: (v) => setState(() {
                         v ? _chosen.add(e.id) : _chosen.remove(e.id);
+                        // 换了传感器，之前的读数作废，要重新测。
+                        _tested.clear();
+                        _lastReading = null;
                       }),
                     ),
                   ),
@@ -188,7 +200,17 @@ class _AirStationPageState extends State<AirStationPage> {
                   ),
                 ),
               ),
-            if (_tested.length >= 2) ...[
+            if (_tested.length >= 2 && _missing.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Text(
+                  '学校这里要查的污染物有：${s.pollutants.values.join('、')}。还没有测到：${_missing.join('、')}，'
+                  '回去加上对应的传感器，再把地点重新测一遍，才能比较。',
+                  key: const Key('as-missing'),
+                  style: const TextStyle(color: Color(0xFFC62828)),
+                ),
+              ),
+            if (_tested.length >= 2 && _missing.isEmpty) ...[
               const SizedBox(height: 12),
               Text(
                 '已测的读数：',
