@@ -37,6 +37,7 @@ class LearnScreen {
     this.check,
     this.keyPoints = const [],
     this.visual,
+    this.figure,
   });
 
   final LearnScreenType type;
@@ -50,8 +51,11 @@ class LearnScreen {
   /// 本屏配的小演示（PH-IN-102）：共通演示模板名＋数据，校验通过才有；sim 屏用 simId，不需要。
   final ExplainDemoSpec? visual;
 
+  /// 本屏配图：册根下已有插图的相对路径（如 `art/ch01.svg`）；缺省为 null。PH-IN-157。
+  final String? figure;
+
   /// 本屏有图或可拖/点的演示：有合法 visual，或本身是 sim 屏。
-  bool get hasVisual => visual != null || (simId != null && simId!.isNotEmpty);
+  bool get hasVisual => visual != null || figure != null || (simId != null && simId!.isNotEmpty);
 }
 
 class LearnLesson {
@@ -129,6 +133,7 @@ LearnScreen _parseScreen(Map<String, dynamic> s, int Function() nextCheck) {
           ),
     keyPoints: ((s['keyPoints'] as List?) ?? const []).cast<String>(),
     visual: _visual(s['visual']),
+    figure: s['figure'] as String?,
   );
 }
 
