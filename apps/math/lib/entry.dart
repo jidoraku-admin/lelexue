@@ -367,13 +367,19 @@ class _MathEntryState extends State<MathEntry> {
 
   // 错题本：每题首次作答后记录，答对移出（MA-46-e）。
   void _onItemResult(LessonSpec lesson, String itemId, bool correct) {
-    _wrongBook = recordWrongBook(
+    final next = recordWrongBook(
       _wrongBook,
       learnLessonId(lesson),
       itemId,
       correct,
     );
-    _wrongRepo?.save(_wrongBook);
+    // MA-191：答错后课页要当场出现「错题回收小关」，故走 setState（原先只改字段，列表不重绘）。
+    if (mounted) {
+      setState(() => _wrongBook = next);
+    } else {
+      _wrongBook = next;
+    }
+    _wrongRepo?.save(next);
   }
 
   // 错题回收小关：本课仍答错的基础练习题，最多 3 道。
