@@ -288,6 +288,60 @@
    "hint": "只有乘除时，从左往右一步一步来。"
   },
   {
+   "id": "math.g3.v1.u02.e030",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k001",
+   "prompt": "60 块饼干每 4 块装一盒，3 盒送给班里，再平均分给 5 组。只有乘除，一共三步怎么排？",
+   "tokens": [
+    "60",
+    "÷",
+    "4",
+    "×",
+    "3",
+    "÷",
+    "5"
+   ],
+   "order": [
+    0,
+    1,
+    2
+   ],
+   "steps": [
+    15,
+    45,
+    9
+   ],
+   "hint": "只有乘除时，从左往右一步一步来，三步都不能跳。"
+  },
+  {
+   "id": "math.g3.v1.u02.e031",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k001",
+   "prompt": "书架有 50 本书，借走 12 本，还回 9 本，又借走 7 本。只有加减，三步怎么排？",
+   "tokens": [
+    "50",
+    "-",
+    "12",
+    "+",
+    "9",
+    "-",
+    "7"
+   ],
+   "order": [
+    0,
+    1,
+    2
+   ],
+   "steps": [
+    38,
+    47,
+    40
+   ],
+   "hint": "只有加减时，从左往右一步一步来。"
+  },
+  {
    "id": "math.g3.v1.u02.e012",
    "itemType": "math.build",
    "variant": "expr_order",
@@ -767,6 +821,60 @@
     "start": 1,
     "end": 2
    }
+  },
+  {
+   "id": "math.g3.v1.u02.e032",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k004",
+   "prompt": "40 元买本子，花 6 元，又收到 9 元，再买一支 3 元的笔。只有加减，从左往右三步。",
+   "tokens": [
+    "40",
+    "-",
+    "6",
+    "+",
+    "9",
+    "-",
+    "3"
+   ],
+   "order": [
+    0,
+    1,
+    2
+   ],
+   "steps": [
+    34,
+    43,
+    40
+   ],
+   "hint": "同级运算从左往右，每一步的结果接着往下算。"
+  },
+  {
+   "id": "math.g3.v1.u02.e033",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k004",
+   "prompt": "每盒 5 个，买 4 盒，平均分给 2 个班，再多加 6 个。先算乘除，再算加法。",
+   "tokens": [
+    "5",
+    "×",
+    "4",
+    "÷",
+    "2",
+    "+",
+    "6"
+   ],
+   "order": [
+    0,
+    1,
+    2
+   ],
+   "steps": [
+    20,
+    10,
+    16
+   ],
+   "hint": "先从左往右算乘除，最后再加。"
   }
  ]
 }

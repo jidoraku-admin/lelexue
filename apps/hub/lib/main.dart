@@ -48,6 +48,7 @@ Future<void> main() async {
   );
   // 决定 0084：刷新或重开后用已保存令牌恢复登录。
   await auth.restore();
+  WidgetsBinding.instance.addObserver(_TabSync(auth));
   runApp(HubApp(
     growthCatalog: growth.catalog,
     growthReviewDue: growth.reviewDue,
@@ -57,6 +58,16 @@ Future<void> main() async {
       ProgressStorageHolder.current,
     ),
   ));
+}
+
+/// 标签页重新可见或获得焦点时，从存储同步别的标签页换发的令牌（S-81-k）。
+class _TabSync with WidgetsBindingObserver {
+  _TabSync(this.auth);
+  final AuthController auth;
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) auth.syncFromStore();
+  }
 }
 
 class HubApp extends StatelessWidget {
@@ -119,11 +130,13 @@ class HubApp extends StatelessWidget {
                   HttpLinkedStudentsSource(
                     baseUrl: _identityBaseUrl,
                     tokenProvider: () => auth.session?.sessionToken,
+                    renewToken: auth.renewToken,
                   ),
               source: growthSource ??
                   HttpMasterySummarySource(
                     baseUrl: dataPlatformBaseUrl,
                     tokenProvider: () => auth.session?.sessionToken,
+                    renewToken: auth.renewToken,
                   ),
             ),
           );
