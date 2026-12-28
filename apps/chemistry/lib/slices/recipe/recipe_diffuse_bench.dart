@@ -2,13 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/lx_ui.dart';
 
 /// 「闯·实验配方」的分子运动台面（氨水与酚酞：A 杯酚酞溶液、B 杯浓氨水，用大烧杯罩住，
-/// 两杯不接触；另有罩外的对照杯和实验记录）。
+/// 两杯不接触；另有取 A 杯溶液滴氨水的试管和实验记录）。
 /// 台面状态（字符串键值，坐标系同 [recipeBenchSize]）：
 /// - a：0 / water（A 杯有蒸馏水）/ ph（再滴了酚酞，无色）
 /// - b：0 / nh3（B 杯装了浓氨水）
 /// - cover：0 / 1（A、B 两杯放在一起，用大烧杯罩住）
 /// - wait：0 / 1（静置了几分钟）；A 杯在 a=ph、b=nh3、cover=1、wait=1 时变红
-/// - ctrl：0 / 1（罩外放了一杯滴了酚酞的蒸馏水）；ctrlLook：0 / 1（看了对照杯，仍无色）
+/// - ctrl：0 / 1（从 A 杯取了少量溶液放进试管，无色）；ctrlLook：0 / 1（试管里滴了浓氨水，变红）
 /// - note：0 / 1 / 2（实验记录写了几条结论）
 /// 只用 CustomPaint 静态画，柔和色，不闪烁（0043）。
 
@@ -107,12 +107,26 @@ void paintDiffuseScene(Canvas canvas, Map<String, String> st) {
   }
   if (red) text('变红', const Offset(82, 104), 9);
 
-  // 罩外的对照杯：只有蒸馏水和酚酞，始终无色
+  // 试管：取了少量 A 杯溶液（无色），滴入浓氨水后变红
   if (s('ctrl', '0') == '1') {
-    cup(const Rect.fromLTWH(246, 122, 30, 50), const Color(0x66DCEFFB), '对照杯');
-    if (s('ctrlLook', '0') == '1') {
-      text('仍无色', const Offset(246, 106), 9);
-    }
+    final tube = RRect.fromRectAndCorners(
+      const Rect.fromLTWH(254, 116, 18, 56),
+      bottomLeft: const Radius.circular(9),
+      bottomRight: const Radius.circular(9),
+    );
+    canvas.drawRRect(tube, Paint()..color = _glass.withValues(alpha: 0.3));
+    final looked = s('ctrlLook', '0') == '1';
+    canvas.save();
+    canvas.clipRRect(tube);
+    canvas.drawRect(
+      const Rect.fromLTWH(254, 142, 18, 30),
+      Paint()
+        ..color = looked ? const Color(0xAAE57373) : const Color(0x66DCEFFB),
+    );
+    canvas.restore();
+    canvas.drawRRect(tube, line);
+    text('试管', const Offset(252, 174), 9);
+    if (looked) text('变红', const Offset(252, 102), 9);
   }
 
   // 记录本

@@ -56,7 +56,7 @@ const Map<String, String> recipeZoneLabels = {
   'dA': 'A 烧杯',
   'dB': 'B 烧杯',
   'dC': '大烧杯罩',
-  'dK': '对照杯',
+  'dK': '试管',
   'dN': '实验记录',
 };
 
