@@ -1,17 +1,23 @@
 {
   "_meta": {
-    "format": "question-model v1，itemType=math.build，variant=fraction_add_same/fraction_sub_same/fraction_compare",
-    "subject": "math",
-    "unit": "第 6 单元 分数的初步认识",
-    "note": "MA-61 R5 分数条拼板；原创；status=draft"
+      "format": "question-model v1，itemType=math.build，variant=fraction_add_same/sub_same/fill_whole/order/verify",
+      "subject": "math",
+      "unit": "第 6 单元 分数的初步认识",
+      "note": "MA-61 R5 分数条拼板；MA-199 改版为分数条工坊（每组 5 题至少 4 种操作）；原创；status=draft"
   },
   "groupSize": 5,
   "items": [
     {"id": "math.g3.v1.u06.o001", "itemType": "math.build", "variant": "fraction_add_same", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "第一条涂了 3 份，第二条涂了 2 份（都是把一整条平均分成 8 份）。把两条接起来，涂出一共有几份。", "denominator": 8, "a": 3, "b": 2, "hint": "同样大的份，接起来数一数。"},
     {"id": "math.g3.v1.u06.o002", "itemType": "math.build", "variant": "fraction_sub_same", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "一条平均分成 8 份，已经涂了 5 份。拿走 2 份，看看还剩几份。", "denominator": 8, "a": 5, "b": 2, "hint": "点一点涂色的格子，把它拿走。"},
+    {"id": "math.g3.v1.u06.o007", "itemType": "math.build", "variant": "fraction_fill_whole", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "一条平均分成 8 份，已经涂了 3 份。再涂几份，刚好把整条涂满？", "denominator": 8, "a": 3, "hint": "整条是 8 份，数一数还空着几份。"},
+    {"id": "math.g3.v1.u06.o008", "itemType": "math.build", "variant": "fraction_order", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "三条同样长的分数条，都平均分成 6 份，涂的份数不一样。按涂色从短到长，依次点选排好。", "denominator": 6, "parts": [5, 2, 3], "hint": "涂的份数越多，涂色部分越长。"},
+    {"id": "math.g3.v1.u06.o009", "itemType": "math.build", "variant": "fraction_verify", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "小红算：2/5 + 1/5 = 3/10。涂一涂验证，她的答案对不对？", "denominator": 5, "op": "add", "a": 2, "b": 1, "claimNumerator": 3, "claimDenominator": 10, "hint": "同样大的份接起来，份的大小没变，变的是份数。"},
     {"id": "math.g3.v1.u06.o003", "itemType": "math.build", "variant": "fraction_add_same", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "第一条涂了 2 份，第二条涂了 3 份（都是平均分成 5 份）。把两条接起来，涂出一共有几份。", "denominator": 5, "a": 2, "b": 3, "hint": "同样大的份，接起来数一数。"},
-    {"id": "math.g3.v1.u06.o004", "itemType": "math.build", "variant": "fraction_add_same", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "第一条涂了 1 份，第二条涂了 4 份（都是平均分成 7 份）。涂出两条合起来的份数。", "denominator": 7, "a": 1, "b": 4, "hint": "把两条头尾接起来。"},
     {"id": "math.g3.v1.u06.o005", "itemType": "math.build", "variant": "fraction_sub_same", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "一条平均分成 6 份，已经涂了 5 份。拿走 4 份，看看还剩几份。", "denominator": 6, "a": 5, "b": 4, "hint": "点一点涂色的格子，把它拿走。"},
+    {"id": "math.g3.v1.u06.o010", "itemType": "math.build", "variant": "fraction_fill_whole", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "一条平均分成 6 份，已经涂了 4 份。再涂几份，刚好把整条涂满？", "denominator": 6, "a": 4, "hint": "整条是 6 份，数一数还空着几份。"},
+    {"id": "math.g3.v1.u06.o011", "itemType": "math.build", "variant": "fraction_order", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "三条同样长的分数条，都平均分成 8 份，涂的份数不一样。按涂色从短到长，依次点选排好。", "denominator": 8, "parts": [6, 2, 4], "hint": "涂的份数越多，涂色部分越长。"},
+    {"id": "math.g3.v1.u06.o012", "itemType": "math.build", "variant": "fraction_verify", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "小明算：7/8 − 3/8 = 4/8。涂一涂验证，他的答案对不对？", "denominator": 8, "op": "sub", "a": 7, "b": 3, "claimNumerator": 4, "claimDenominator": 8, "hint": "先涂出 7 份，再拿走 3 份，数一数剩几份。"},
+    {"id": "math.g3.v1.u06.o004", "itemType": "math.build", "variant": "fraction_add_same", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "第一条涂了 1 份，第二条涂了 4 份（都是平均分成 7 份）。涂出两条合起来的份数。", "denominator": 7, "a": 1, "b": 4, "hint": "把两条头尾接起来。"},
     {"id": "math.g3.v1.u06.o006", "itemType": "math.build", "variant": "fraction_sub_same", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "一条平均分成 6 份，已经涂了 4 份。拿走 3 份，看看还剩几份。", "denominator": 6, "a": 4, "b": 3, "hint": "点一点涂色的格子，把它拿走。"}
   ]
 }
