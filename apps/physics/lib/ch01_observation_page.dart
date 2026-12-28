@@ -70,14 +70,24 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
     final children = <Widget>[
       Text(_s.prompt),
       const SizedBox(height: 12),
-      Wrap(
-        spacing: 8,
+      Row(
         children: [
           for (final p in SpeedTrend.values)
-            LxButton.secondary(
-              key: Key('obs-predict-${p.name}'),
-              onPressed: _predicted ? null : () => _predict(p),
-              label: p.label(widget.ui),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: KeyedSubtree(
+                  key: Key('obs-predict-${p.name}'),
+                  child: ChoiceTile(
+                    subject: 'physics',
+                    label: p.label(widget.ui),
+                    state: _prediction == p
+                        ? ChoiceState.selected
+                        : ChoiceState.normal,
+                    onTap: _predicted ? null : () => _predict(p),
+                  ),
+                ),
+              ),
             ),
         ],
       ),

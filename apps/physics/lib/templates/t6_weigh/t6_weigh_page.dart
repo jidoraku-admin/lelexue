@@ -913,23 +913,19 @@ class _T6WeighPageState extends State<T6WeighPage> {
         padding: const EdgeInsets.all(16),
         children: [
           Text(d.text('finished', {'n': _hits}), key: const Key('w-finished')),
-          if (widget.check != null)
-            TemplateChecks(
-              onFirstTry: (r) {
-                    if (mounted) setState(() => _results.addAll(r));
-                  },
-                  spec: widget.check!,
-              onPassed: widget.onCheckPassed ?? () {},
-              source: widget.checkSource,
-              mappingSource: widget.checkMappingSource,
-            ),
           const SizedBox(height: 12),
-          PhysicsSettlement(
-            key: const Key('w-settlement'),
-            results: _results,
-            learned: _learned,
-            onReplay: _again,
-            onBackToLesson: () => Navigator.of(context).maybePop(),
+          ChecksThenSettle(
+            spec: widget.check,
+            onPassed: widget.onCheckPassed,
+            source: widget.checkSource,
+            mappingSource: widget.checkMappingSource,
+            settle: (c) => PhysicsSettlement(
+              key: const Key('w-settlement'),
+              results: [..._results, ...c],
+              learned: _learned,
+              onReplay: _again,
+              onBackToLesson: () => Navigator.of(context).maybePop(),
+            ),
           ),
         ],
       );
@@ -1129,7 +1125,11 @@ class CylinderPainter extends CustomPainter {
         final tp = TextPainter(
           text: TextSpan(
             text: v.round().toString(),
-            style: TextStyle(fontFamily: LxTheme.fontFamily, color: ink, fontSize: 11),
+            style: TextStyle(
+              fontFamily: LxTheme.fontFamily,
+              color: ink,
+              fontSize: 11,
+            ),
           ),
           textDirection: TextDirection.ltr,
         )..layout();

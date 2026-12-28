@@ -480,30 +480,28 @@ class _CameraStudioPageState extends State<CameraStudioPage> {
           ? ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                PhysicsSettlement(
-                  key: const Key('cam-finished'),
-                  results: _results.isEmpty ? [true] : _results,
-                  summaryLine: d.text('finished', {'n': _hits}),
-                  onBackToLesson: () => Navigator.of(context).maybePop(),
-                  learned: [
-                    for (final id in _played)
-                      if (_sceneById(d, id) case final sc?)
-                        SettlementLearnedItem(
-                          title: d.text('pageTitle'),
-                          explanation: sc.explain,
-                        ),
-                  ],
-                ),
-                if (widget.check != null)
-                  TemplateChecks(
-                    onFirstTry: (r) {
-                    if (mounted) setState(() => _results.addAll(r));
-                  },
-                  spec: widget.check!,
-                    onPassed: widget.onCheckPassed ?? () {},
-                    source: widget.checkSource,
-                    mappingSource: widget.checkMappingSource,
+                ChecksThenSettle(
+                  spec: widget.check,
+                  onPassed: widget.onCheckPassed,
+                  source: widget.checkSource,
+                  mappingSource: widget.checkMappingSource,
+                  settle: (c) => PhysicsSettlement(
+                    key: const Key('cam-finished'),
+                    results: [..._results, ...c].isEmpty
+                        ? [true]
+                        : [..._results, ...c],
+                    summaryLine: d.text('finished', {'n': _hits}),
+                    onBackToLesson: () => Navigator.of(context).maybePop(),
+                    learned: [
+                      for (final id in _played)
+                        if (_sceneById(d, id) case final sc?)
+                          SettlementLearnedItem(
+                            title: d.text('pageTitle'),
+                            explanation: sc.explain,
+                          ),
+                    ],
                   ),
+                ),
                 const SizedBox(height: 12),
                 LxButton.primary(
                   key: const Key('cam-again'),

@@ -125,7 +125,7 @@ void paintCuoScene(Canvas canvas, Map<String, String> st) {
         ),
         Paint()..color = const Color(0xFFE4B25A),
       );
-      text(closed ? '弹簧夹（夹紧）' : '弹簧夹（打开）', const Offset(172, 88), 8.5);
+      text('弹簧夹', const Offset(172, 88), 8.5);
       if (s('lime', 'clear') == 'milky' && !out) {
         for (var i = 0; i < 3; i++) {
           canvas.drawCircle(

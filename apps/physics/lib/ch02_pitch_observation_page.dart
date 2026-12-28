@@ -255,15 +255,24 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
         const SizedBox(height: 8),
         Text(s.prompt),
         const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
+        Row(
           children: [
             for (final p in PitchPrediction.values)
-              LxButton.secondary(
-                key: Key('pitch-predict-${p.name}'),
-                onPressed: _predicted ? null : () => _predict(p),
-                label: _t(p.textKey),
-                expand: false,
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: KeyedSubtree(
+                    key: Key('pitch-predict-${p.name}'),
+                    child: ChoiceTile(
+                      subject: 'physics',
+                      label: _t(p.textKey),
+                      state: _prediction == p
+                          ? ChoiceState.selected
+                          : ChoiceState.normal,
+                      onTap: _predicted ? null : () => _predict(p),
+                    ),
+                  ),
+                ),
               ),
           ],
         ),
@@ -293,15 +302,30 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
             }),
           ),
           const SizedBox(height: 8),
-          SizedBox(
-            height: 120,
-            width: double.infinity,
-            child: CustomPaint(
-              key: const Key('pitch-wave'),
-              painter: _WavePainter(
-                wavePoints(cycles: cycles),
-                color: Theme.of(context).colorScheme.primary,
-              ),
+          LxCard(
+            child: Row(
+              children: [
+                _PitchMeter(
+                  key: const Key('pitch-meter'),
+                  ratio: s.maxLevel == s.minLevel
+                      ? 0.5
+                      : (_level - s.minLevel) / (s.maxLevel - s.minLevel),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: SizedBox(
+                    height: 120,
+                    child: CustomPaint(
+                      key: const Key('pitch-wave'),
+                      size: const Size(double.infinity, 120),
+                      painter: _WavePainter(
+                        wavePoints(cycles: cycles),
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 16),
@@ -322,6 +346,37 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
           ],
         ],
       ],
+    );
+  }
+}
+
+/// 音高条：档位越高，亮格越多，与波形疏密同步；只靠格数与位置表达，不依赖颜色。
+class _PitchMeter extends StatelessWidget {
+  const _PitchMeter({super.key, required this.ratio});
+
+  final double ratio;
+
+  @override
+  Widget build(BuildContext context) {
+    const cells = 6;
+    final lit = 1 + (ratio * (cells - 1)).round();
+    return SizedBox(
+      width: 22,
+      height: 120,
+      child: Column(
+        children: [
+          for (var i = cells - 1; i >= 0; i--)
+            Expanded(
+              child: Container(
+                margin: const EdgeInsets.symmetric(vertical: 2),
+                decoration: BoxDecoration(
+                  color: i < lit ? LxColors.brandAccent : LxColors.starOff,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

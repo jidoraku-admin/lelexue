@@ -15,9 +15,13 @@ class CheckSpec {
     required this.bankId,
     required this.count,
     required this.knowledgeIds,
+    this.seed = 0,
   });
 
   final String bankId;
+
+  /// 抽题种子：同一题库被几个玩法共用时，各玩法用不同种子，考验题就不会完全一样。
+  final int seed;
   final int count;
 
   /// 知识点（题库里的 lesson 键）；空表示整个题库。
@@ -371,4 +375,49 @@ Map<String, dynamic> _shuffled(Map<String, dynamic> q) {
     for (final o in opts) o as String,
   ], ans);
   return {...q, 'options': sh.options, 'answer': sh.answer};
+}
+
+/// 结算前先做考验：有考验时先只显示考验题，答完才进结算（星级随首次正确率，含考验题）；
+/// 没有考验就直接结算。避免「考验还没答，结算与星级已经出来」。
+class ChecksThenSettle extends StatefulWidget {
+  const ChecksThenSettle({
+    super.key,
+    required this.settle,
+    this.spec,
+    this.onPassed,
+    this.source,
+    this.mappingSource,
+  });
+
+  final CheckSpec? spec;
+  final VoidCallback? onPassed;
+  final String? source;
+  final String? mappingSource;
+
+  /// 考验答完（或没有考验）后显示的结算；参数为考验题的首次作答结果，要并入结算成绩。
+  final Widget Function(List<bool> checkResults) settle;
+
+  @override
+  State<ChecksThenSettle> createState() => _ChecksThenSettleState();
+}
+
+class _ChecksThenSettleState extends State<ChecksThenSettle> {
+  late bool _done = widget.spec == null;
+  List<bool> _results = const [];
+
+  @override
+  Widget build(BuildContext context) {
+    if (_done) return widget.settle(_results);
+    return TemplateChecks(
+      spec: widget.spec!,
+      source: widget.source,
+      mappingSource: widget.mappingSource,
+      onFirstTry: (r) => _results = r,
+      seed: widget.spec!.seed,
+      onPassed: () {
+        widget.onPassed?.call();
+        if (mounted) setState(() => _done = true);
+      },
+    );
+  }
 }

@@ -33,6 +33,20 @@ class _ValenceBuildPageState extends State<ValenceBuildPage> {
   int _idx = 0;
   int _p = 1;
   int _n = 1;
+
+  /// 开局个数：各 1 个；若 1:1 本来就是答案，改成正价元素 2 个，必须动手调。
+  void _resetCounts() {
+    final it = _item;
+    _p = it.posCount == 1 && it.negCount == 1 ? 2 : 1;
+    _n = 1;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _resetCounts();
+  }
+
   bool _hinted = false;
   bool _showHint = false;
   int _firstTry = 0;
@@ -61,8 +75,7 @@ class _ValenceBuildPageState extends State<ValenceBuildPage> {
     );
     setState(() {
       _idx++;
-      _p = 1;
-      _n = 1;
+      if (_idx < widget.level.items.length) _resetCounts();
       _hinted = false;
       _showHint = false;
     });
