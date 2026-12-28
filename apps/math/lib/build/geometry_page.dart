@@ -94,8 +94,13 @@ class _GeometryPracticePageState extends State<GeometryPracticePage> {
   bool _solved = false;
   bool _checked = false;
   String? _feedback;
-  bool _left = false;
-  bool _right = false;
+  // MA-192：起始摆法不能直接就是答案——要摆线段的题从两端都延伸（直线）开始，
+  // 得先把两端都收回；其余题从两端点（线段）开始。
+  late bool _left = _startExtended(widget.items.first);
+  late bool _right = _startExtended(widget.items.first);
+
+  static bool _startExtended(GeometryItem it) =>
+      it.targetKind == LineKind.segment;
 
   int get _count => widget.items.length < widget.groupSize
       ? widget.items.length
@@ -142,8 +147,10 @@ class _GeometryPracticePageState extends State<GeometryPracticePage> {
       _solved = false;
       _checked = false;
       _feedback = null;
-      _left = false;
-      _right = false;
+      if (_index < _count) {
+        _left = _startExtended(_item);
+        _right = _startExtended(_item);
+      }
     });
   }
 

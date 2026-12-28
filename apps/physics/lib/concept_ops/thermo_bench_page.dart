@@ -39,7 +39,15 @@ class ThermoTask {
 }
 
 class ThermoBenchData {
-  ThermoBenchData._(this.title, this.intro, this.min, this.max, this.texts, this.tasks, this.learn);
+  ThermoBenchData._(
+    this.title,
+    this.intro,
+    this.min,
+    this.max,
+    this.texts,
+    this.tasks,
+    this.learn,
+  );
 
   final String title;
   final String intro;
@@ -66,7 +74,16 @@ class ThermoBenchData {
         if (lo > hi || lo < min || hi > max) {
           throw FormatException('温度范围超出量程：${t['prompt']}');
         }
-        tasks.add(ThermoTask(kind: kind, prompt: t['prompt'] as String, why: t['why'] as String, lo: lo, hi: hi, tip: (t['tip'] as String?) ?? ''));
+        tasks.add(
+          ThermoTask(
+            kind: kind,
+            prompt: t['prompt'] as String,
+            why: t['why'] as String,
+            lo: lo,
+            hi: hi,
+            tip: (t['tip'] as String?) ?? '',
+          ),
+        );
       } else {
         final pos = {
           for (final p in (t['positions'] as List).cast<Map<String, dynamic>>())
@@ -76,12 +93,30 @@ class ThermoBenchData {
           for (final p in (t['positions'] as List).cast<Map<String, dynamic>>())
             if (p['hint'] != null) p['id'] as String: p['hint'] as String,
         };
-        if (!pos.containsKey(t['answer'])) throw const FormatException('放法答案不在选项里');
-        tasks.add(ThermoTask(kind: kind, prompt: t['prompt'] as String, why: t['why'] as String, answer: t['answer'] as String, positions: pos, hints: hints));
+        if (!pos.containsKey(t['answer'])) {
+          throw const FormatException('放法答案不在选项里');
+        }
+        tasks.add(
+          ThermoTask(
+            kind: kind,
+            prompt: t['prompt'] as String,
+            why: t['why'] as String,
+            answer: t['answer'] as String,
+            positions: pos,
+            hints: hints,
+          ),
+        );
       }
     }
-    return ThermoBenchData._(j['title'] as String, j['intro'] as String, min, max,
-        j['texts'] as Map<String, dynamic>, tasks, j['learn'] as String);
+    return ThermoBenchData._(
+      j['title'] as String,
+      j['intro'] as String,
+      min,
+      max,
+      j['texts'] as Map<String, dynamic>,
+      tasks,
+      j['learn'] as String,
+    );
   }
 }
 
@@ -149,7 +184,8 @@ class _ThermoBenchPageState extends State<ThermoBenchPage> {
     if (t.kind == 'temp') {
       ok = _temp >= t.lo && _temp <= t.hi;
       if (!ok) {
-        hint = '${_d.text('now', {'t': _temp})}${_temp < t.lo ? _d.text('high') : _d.text('low')}${t.tip}';
+        hint =
+            '${_d.text('now', {'t': _temp})}${_temp < t.lo ? _d.text('high') : _d.text('low')}${t.tip}';
       }
     } else {
       if (_pos == null) return;
@@ -224,7 +260,9 @@ class _ThermoBenchPageState extends State<ThermoBenchPage> {
             _msg!,
             key: const Key('thermo-feedback'),
             style: TextStyle(
-              color: _solved ? const Color(0xFF2E7D32) : const Color(0xFFC62828),
+              color: _solved
+                  ? const Color(0xFF2E7D32)
+                  : const Color(0xFFC62828),
             ),
           ),
         const SizedBox(height: 8),
@@ -274,6 +312,29 @@ class _ThermoBenchPageState extends State<ThermoBenchPage> {
       label: '$_temp ℃',
       onChanged: _solved ? null : (v) => setState(() => _temp = v.round()),
     ),
+    // 手机上滑块每度只有两三个像素，拖不准：加每次一度的微调按钮。
+    Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        IconButton(
+          key: const Key('thermo-minus'),
+          tooltip: '降低 1 ℃',
+          icon: const Icon(Icons.remove_circle_outline),
+          onPressed: _solved || _temp <= _d.min
+              ? null
+              : () => setState(() => _temp--),
+        ),
+        const SizedBox(width: 24),
+        IconButton(
+          key: const Key('thermo-plus'),
+          tooltip: '升高 1 ℃',
+          icon: const Icon(Icons.add_circle_outline),
+          onPressed: _solved || _temp >= _d.max
+              ? null
+              : () => setState(() => _temp++),
+        ),
+      ],
+    ),
   ];
 
   List<Widget> _posControls(ThermoTask t) => [
@@ -291,10 +352,14 @@ class _ThermoBenchPageState extends State<ThermoBenchPage> {
               width: 104,
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
-                color: _pos == e.key ? const Color(0xFFFFF3CD) : const Color(0xFFE3F2FD),
+                color: _pos == e.key
+                    ? const Color(0xFFFFF3CD)
+                    : const Color(0xFFE3F2FD),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: _pos == e.key ? const Color(0xFF2962FF) : const Color(0xFF90A4AE),
+                  color: _pos == e.key
+                      ? const Color(0xFF2962FF)
+                      : const Color(0xFF90A4AE),
                   width: _pos == e.key ? 3 : 1.5,
                 ),
               ),
@@ -306,7 +371,11 @@ class _ThermoBenchPageState extends State<ThermoBenchPage> {
                     child: CustomPaint(painter: CupPainter(e.key)),
                   ),
                   const SizedBox(height: 4),
-                  Text(e.value, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12)),
+                  Text(
+                    e.value,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 12),
+                  ),
                 ],
               ),
             ),
@@ -318,7 +387,12 @@ class _ThermoBenchPageState extends State<ThermoBenchPage> {
 
 /// 温度计：玻璃管里的红色液柱高度与温度成正比，左侧画刻度（每 10 ℃ 一格，0 ℃ 和 100 ℃ 标数字）。
 class ThermometerPainter extends CustomPainter {
-  ThermometerPainter({required this.temp, required this.min, required this.max, required this.depth});
+  ThermometerPainter({
+    required this.temp,
+    required this.min,
+    required this.max,
+    required this.depth,
+  });
 
   final int temp;
   final int min;
@@ -333,7 +407,13 @@ class ThermometerPainter extends CustomPainter {
     final top = 8.0;
     final bottom = bulbC.dy - bulbR + 2;
     double yOf(num t) => bottom - (t - min) / (max - min) * (bottom - top);
-    final tube = RRect.fromLTRBR(cx - 7, top - 4, cx + 7, bottom + 6, const Radius.circular(7));
+    final tube = RRect.fromLTRBR(
+      cx - 7,
+      top - 4,
+      cx + 7,
+      bottom + 6,
+      const Radius.circular(7),
+    );
     canvas.drawRRect(tube, Paint()..color = const Color(0xFFEEF3F8));
     canvas.drawRRect(
       tube,
@@ -344,17 +424,32 @@ class ThermometerPainter extends CustomPainter {
     );
     final red = Paint()..color = const Color(0xFFE53935);
     canvas.drawCircle(bulbC, bulbR, red);
-    canvas.drawRect(Rect.fromLTRB(cx - 3.5, yOf(temp), cx + 3.5, bulbC.dy), red);
+    canvas.drawRect(
+      Rect.fromLTRB(cx - 3.5, yOf(temp), cx + 3.5, bulbC.dy),
+      red,
+    );
     final tick = Paint()
       ..color = const Color(0xFF455A64)
       ..strokeWidth = 1.2;
     for (var t = (min / 10).ceil() * 10; t <= max; t += 10) {
       final y = yOf(t);
       final major = t == 0 || t == 100;
-      canvas.drawLine(Offset(cx - 7 - (major ? 12 : 7), y), Offset(cx - 9, y), tick);
+      canvas.drawLine(
+        Offset(cx - 7 - (major ? 12 : 7), y),
+        Offset(cx - 9, y),
+        tick,
+      );
       if (t % 20 == 0) {
         final tp = TextPainter(
-          text: TextSpan(text: '$t', style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF000000))),
+          text: TextSpan(
+            text: '$t',
+            style: TextStyle(
+              fontFamily: LxTheme.fontFamily,
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF000000),
+            ),
+          ),
           textDirection: TextDirection.ltr,
         )..layout();
         tp.paint(canvas, Offset(cx - 22 - tp.width, y - tp.height / 2));
@@ -375,8 +470,10 @@ class CupPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
     final cup = Rect.fromLTRB(w * 0.12, h * 0.22, w * 0.88, h * 0.95);
-    canvas.drawRect(Rect.fromLTRB(cup.left + 1, h * 0.45, cup.right - 1, cup.bottom - 1),
-        Paint()..color = const Color(0xFF90CAF9));
+    canvas.drawRect(
+      Rect.fromLTRB(cup.left + 1, h * 0.45, cup.right - 1, cup.bottom - 1),
+      Paint()..color = const Color(0xFF90CAF9),
+    );
     canvas.drawRect(
       cup,
       Paint()
@@ -391,10 +488,18 @@ class CupPainter extends CustomPainter {
       _ => h * 0.7,
     };
     final x = w * 0.5;
-    canvas.drawLine(Offset(x, 2), Offset(x, bulbY), Paint()
-      ..color = const Color(0xFF607D8B)
-      ..strokeWidth = 5);
-    canvas.drawCircle(Offset(x, bulbY), 7, Paint()..color = const Color(0xFFE53935));
+    canvas.drawLine(
+      Offset(x, 2),
+      Offset(x, bulbY),
+      Paint()
+        ..color = const Color(0xFF607D8B)
+        ..strokeWidth = 5,
+    );
+    canvas.drawCircle(
+      Offset(x, bulbY),
+      7,
+      Paint()..color = const Color(0xFFE53935),
+    );
   }
 
   @override

@@ -135,135 +135,152 @@ class _TilePracticePageState extends State<TilePracticePage> {
     // MA-173：题面、棋盘、拼块在上面单独滚动；格数、提示、「摆好了」固定在底部。
     return Column(
       children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Text(
+            item.prompt,
+            key: const Key('tile-prompt'),
+            textAlign: TextAlign.center,
+          ),
+        ),
+        // MA-192：棋盘与拼块作为一个整体，放不下就等比缩小，拼块始终完整露在屏内、能拖到棋盘上；
+        // 数格选项不再盖住拼块。
         Expanded(
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(item.prompt, key: const Key('tile-prompt')),
-                DragTarget<TilePiece>(
-                  onAcceptWithDetails: (d) {
-                    final box =
-                        _boardKey.currentContext!.findRenderObject()
-                            as RenderBox;
-                    final local = box.globalToLocal(d.offset);
-                    final anchor = (
-                      (local.dy / cellSize).round(),
-                      (local.dx / cellSize).round(),
-                    );
-                    setState(() {
-                      _placed[d.data.id] = anchor;
-                      _placeHint = null;
-                      _selected = null;
-                      _checked = false;
-                      _count = null;
-                      _countWrong = false;
-                    });
-                  },
-                  // MA-108：棋盘过宽时整体缩小，保证所有列都在屏幕内。
-                  builder: (context, _, _) => FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: SizedBox(
-                      key: _boardKey,
-                      width: cols * cellSize,
-                      height: rows * cellSize,
-                      child: Stack(
-                        key: const Key('tile-board'),
-                        children: [
-                          for (var r = 0; r < rows; r++)
-                            for (var c = 0; c < cols; c++)
-                              Positioned(
-                                left: c * cellSize,
-                                top: r * cellSize,
-                                child: Semantics(
-                                  label:
-                                      '第${r + 1}行第${c + 1}列，'
-                                      '${covered.contains((r, c)) ? '已摆方块' : '空格'}',
-                                  button: true,
-                                  excludeSemantics: true,
-                                  child: GestureDetector(
-                                    behavior: HitTestBehavior.opaque,
-                                    onTap: () => _tapCell((r, c)),
-                                    child: Container(
-                                      key: Key('tile-cell-$r-$c'),
-                                      width: cellSize,
-                                      height: cellSize,
-                                      decoration: BoxDecoration(
-                                        color: _cellColor(
-                                          (r, c),
-                                          item,
-                                          covered,
-                                          result,
-                                        ),
-                                        border: Border.all(
-                                          color: const Color(0xFFB0BEC5),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  DragTarget<TilePiece>(
+                    onAcceptWithDetails: (d) {
+                      final box =
+                          _boardKey.currentContext!.findRenderObject()
+                              as RenderBox;
+                      final local = box.globalToLocal(d.offset);
+                      final anchor = (
+                        (local.dy / cellSize).round(),
+                        (local.dx / cellSize).round(),
+                      );
+                      setState(() {
+                        _placed[d.data.id] = anchor;
+                        _placeHint = null;
+                        _selected = null;
+                        _checked = false;
+                        _count = null;
+                        _countWrong = false;
+                      });
+                    },
+                    // MA-108：棋盘过宽时整体缩小，保证所有列都在屏幕内。
+                    builder: (context, _, _) => FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: SizedBox(
+                        key: _boardKey,
+                        width: cols * cellSize,
+                        height: rows * cellSize,
+                        child: Stack(
+                          key: const Key('tile-board'),
+                          children: [
+                            for (var r = 0; r < rows; r++)
+                              for (var c = 0; c < cols; c++)
+                                Positioned(
+                                  left: c * cellSize,
+                                  top: r * cellSize,
+                                  child: Semantics(
+                                    label:
+                                        '第${r + 1}行第${c + 1}列，'
+                                        '${covered.contains((r, c)) ? '已摆方块' : '空格'}',
+                                    button: true,
+                                    excludeSemantics: true,
+                                    child: GestureDetector(
+                                      behavior: HitTestBehavior.opaque,
+                                      onTap: () => _tapCell((r, c)),
+                                      child: Container(
+                                        key: Key('tile-cell-$r-$c'),
+                                        width: cellSize,
+                                        height: cellSize,
+                                        decoration: BoxDecoration(
+                                          color: _cellColor(
+                                            (r, c),
+                                            item,
+                                            covered,
+                                            result,
+                                          ),
+                                          border: Border.all(
+                                            color: const Color(0xFFB0BEC5),
+                                          ),
                                         ),
                                       ),
                                     ),
                                   ),
                                 ),
-                              ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-                // MA-109：拼块排成一行，太宽时整体缩小，不再上下堆成 L 形。
-                // MA-138：块全放下后这一行也占着原高度，下面的按钮不位移。
-                SizedBox(
-                  height: trayHeight,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (final p in unplaced)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4),
-                            child: Draggable<TilePiece>(
-                              key: Key('tile-piece-${p.id}'),
-                              data: p,
-                              feedback: _PieceShape(
-                                piece: p,
-                                size: cellSize,
-                                opacity: .7,
+                  // MA-109：拼块排成一行，太宽时整体缩小，不再上下堆成 L 形。
+                  // MA-138：块全放下后这一行也占着原高度，下面的按钮不位移。
+                  SizedBox(
+                    height: trayHeight,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          for (final p in unplaced)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
                               ),
-                              childWhenDragging: const SizedBox.shrink(),
-                              child: Semantics(
-                                label:
-                                    '拼块，共${p.cells.length}格'
-                                    '${_selected == p.id ? '，已选中' : ''}',
-                                button: true,
-                                excludeSemantics: true,
-                                child: GestureDetector(
-                                  key: Key('tile-pick-${p.id}'),
-                                  onTap: () => setState(() {
-                                    _selected = _selected == p.id ? null : p.id;
-                                    _placeHint = null;
-                                  }),
-                                  child: DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      border: _selected == p.id
-                                          ? Border.all(
-                                              color: const Color(0xFFFFB300),
-                                              width: 3,
-                                            )
-                                          : null,
-                                    ),
-                                    child: _PieceShape(
-                                      piece: p,
-                                      size: cellSize,
+                              child: Draggable<TilePiece>(
+                                key: Key('tile-piece-${p.id}'),
+                                data: p,
+                                feedback: _PieceShape(
+                                  piece: p,
+                                  size: cellSize,
+                                  opacity: .7,
+                                ),
+                                childWhenDragging: const SizedBox.shrink(),
+                                child: Semantics(
+                                  label:
+                                      '拼块，共${p.cells.length}格'
+                                      '${_selected == p.id ? '，已选中' : ''}',
+                                  button: true,
+                                  excludeSemantics: true,
+                                  child: GestureDetector(
+                                    key: Key('tile-pick-${p.id}'),
+                                    onTap: () => setState(() {
+                                      _selected = _selected == p.id
+                                          ? null
+                                          : p.id;
+                                      _placeHint = null;
+                                    }),
+                                    child: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        border: _selected == p.id
+                                            ? Border.all(
+                                                color: const Color(0xFFFFB300),
+                                                width: 3,
+                                              )
+                                            : null,
+                                      ),
+                                      child: _PieceShape(
+                                        piece: p,
+                                        size: cellSize,
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -272,25 +289,67 @@ class _TilePracticePageState extends State<TilePracticePage> {
           children: [
             const SizedBox(height: 4),
             const Text('先数一数：摆上去的方块一共几格？', key: Key('tile-count-ask')),
-            Wrap(
-              spacing: 4,
-              runSpacing: 0,
-              children: [
-                for (var n = 0; n <= totalCells; n++)
-                  ChoiceChip(
-                    showCheckmark: false,
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    visualDensity: VisualDensity.compact,
-                    key: Key('tile-count-$n'),
-                    label: Text('$n'),
-                    selected: _count == n,
-                    onSelected: (_) => setState(() {
-                      _count = n;
-                      _countWrong = false;
-                    }),
+            if (totalCells > 12)
+              // MA-192：格数多时不排一长串数字（会占掉好几行、压缩棋盘），改成一行加减。
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    key: const Key('tile-count-minus'),
+                    tooltip: '少一格',
+                    icon: const Icon(Icons.remove_circle_outline),
+                    onPressed: (_count ?? 0) > 0
+                        ? () => setState(() {
+                            _count = (_count ?? 0) - 1;
+                            _countWrong = false;
+                          })
+                        : null,
                   ),
-              ],
-            ),
+                  SizedBox(
+                    width: 56,
+                    child: Text(
+                      _count == null ? '?' : '$_count',
+                      key: const Key('tile-count-value'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    key: const Key('tile-count-plus'),
+                    tooltip: '多一格',
+                    icon: const Icon(Icons.add_circle_outline),
+                    onPressed: (_count ?? 0) < totalCells
+                        ? () => setState(() {
+                            _count = (_count ?? 0) + 1;
+                            _countWrong = false;
+                          })
+                        : null,
+                  ),
+                ],
+              )
+            else
+              Wrap(
+                spacing: 4,
+                runSpacing: 0,
+                children: [
+                  for (var n = 0; n <= totalCells; n++)
+                    ChoiceChip(
+                      showCheckmark: false,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      visualDensity: VisualDensity.compact,
+                      key: Key('tile-count-$n'),
+                      label: Text('$n'),
+                      selected: _count == n,
+                      onSelected: (_) => setState(() {
+                        _count = n;
+                        _countWrong = false;
+                      }),
+                    ),
+                ],
+              ),
             // MA-138：提示位固定高度，出现提示时下面的按钮不位移。
             SizedBox(
               height: 48,

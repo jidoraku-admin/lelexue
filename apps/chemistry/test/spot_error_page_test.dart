@@ -113,6 +113,11 @@ void main() {
       expect(r.top, closeTo(stage.top + h.rect!.y * stage.height, 0.5));
       expect(r.width, closeTo(h.rect!.w * stage.width, 0.5));
     }
+    // 装置图经化学资源包异步读取（C-IN-230），截图前等它加载完。
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await tester.pump();
     await expectLater(
       find.byKey(const Key('spot-stage')),
       matchesGoldenFile('goldens/spot_error_figure.png'),

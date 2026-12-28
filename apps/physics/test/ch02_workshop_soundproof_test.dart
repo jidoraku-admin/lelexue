@@ -86,4 +86,33 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('w2-build')), findsOneWidget);
   });
+
+  testWidgets('结算：有重试按钮；预测无标准答案时不计入答对数（PH-IN-159）', (tester) async {
+    tester.view.physicalSize = const Size(900, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    var replayed = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: Ch02WorkshopDoneView(
+              data: data,
+              predictionOk: false,
+              predictionGraded: false,
+              attempt: 5,
+              onReplay: () => replayed++,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('一次答对 0 / 2 题'), findsNothing);
+    expect(find.text('一次答对 0 / 1 题'), findsOneWidget);
+    final replay = find.textContaining('再玩');
+    expect(replay, findsWidgets);
+    await tester.tap(replay.first);
+    expect(replayed, 1);
+  });
 }
