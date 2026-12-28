@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chinese/domain/lesson_learn.dart';
 import 'package:lelexue_chinese/domain/textbook_toc.dart';
 import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/domain/word_chain_session.dart';
@@ -11,6 +12,7 @@ import 'package:lelexue_chinese/domain/word_tile_adapter.dart';
 import 'package:lelexue_chinese/domain/mastery.dart';
 import 'package:lelexue_chinese/entry.dart';
 import 'package:lelexue_chinese/ui/pair_eliminate_page.dart';
+import 'package:lelexue_chinese/ui/radical_grid_page.dart';
 import 'package:lelexue_chinese/ui/word_tile_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
@@ -22,6 +24,9 @@ Map<String, dynamic> _json(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
 
 final _toc = TextbookToc.fromJson(_json('$testVolumeDir/toc.json'));
+UnitLearn _learn(int n) =>
+    UnitLearn.fromJson(_json('$testVolumeDir/chinese-learn-unit$n.json'));
+
 ChineseUnitData _unit(int n) =>
     ChineseUnitData.fromJson(_json('$testVolumeDir/chinese-unit$n.json'));
 List<WordChainRound> _chain(int n) => parseWordChainRounds(
@@ -31,8 +36,10 @@ List<WordChainRound> _chain(int n) => parseWordChainRounds(
 void main() {
   final cases = <String, Type>{
     'game-pair-word-1': PairEliminatePage,
-    'game-pair-1': PairEliminatePage,
-    'game-tile-1': WordTilePage,
+    // CH-208：字音连线、句中用词并入「巩固」步骤（带进度与星级），字音字形辨认改「找字」格子。
+    'step-match': PairEliminatePage,
+    'step-sentence': WordTilePage,
+    'step-radical': RadicalGridPage,
   };
   for (final c in cases.entries) {
     testWidgets('第 1 课入口 ${c.key} 能打开游戏页', (t) async {
@@ -55,6 +62,8 @@ void main() {
             unitLoader: (n) async => _unit(n),
             unitWordChainLoader: (n) async => _chain(n),
             storage: InMemoryProgressStorage(),
+            unitLearnLoader: (n) async => _learn(n),
+            unlockAll: true,
           ),
         ),
       );
@@ -101,15 +110,33 @@ void main() {
           unitLoader: (n) async => _unit(n),
           unitWordChainLoader: (n) async => _chain(n),
           storage: InMemoryProgressStorage(),
+          unitLearnLoader: (n) async => _learn(n),
+          unlockAll: true,
         ),
       ),
     );
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lesson-1')));
     await t.pumpAndSettle();
+    // 教材点数据异步读入，字词配对入口等它到位。
+    for (var i = 0; i < 25; i++) {
+      if (find
+          .byKey(const ValueKey('game-pair-word-1'))
+          .evaluate()
+          .isNotEmpty) {
+        break;
+      }
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 200)),
+      );
+      await t.pumpAndSettle();
+    }
     double y(String k) => t.getTopLeft(find.byKey(ValueKey(k))).dy;
-    expect(y('practice-play-title'), lessThan(y('game-pair-1')));
-    expect(y('game-pair-1'), lessThan(y('practice-review-title')));
+    expect(y('practice-play-title'), lessThan(y('game-pair-word-1')));
+    expect(y('game-pair-word-1'), lessThan(y('practice-review-title')));
+    // CH-208：与步骤重复的「玩一玩」配对消除、词卡拖拼已并入步骤，不再重复出现。
+    expect(find.byKey(const ValueKey('game-pair-1')), findsNothing);
+    expect(find.byKey(const ValueKey('game-tile-1')), findsNothing);
     expect(y('practice-review-title'), lessThan(y('step-match')));
     // 课后题要点入口也在「巩固」之前（若本课有课后题数据）。
     final ac = find.byKey(const ValueKey('step-after-class'));
@@ -143,6 +170,7 @@ void main() {
           unitLoader: (n) async => _unit(n),
           unitWordChainLoader: (n) async => _chain(n),
           storage: InMemoryProgressStorage(),
+          unitLearnLoader: (n) async => _learn(n),
         ),
       ),
     );
@@ -175,6 +203,8 @@ void main() {
           unitLoader: (n) async => _unit(n),
           unitWordChainLoader: (n) async => _chain(n),
           storage: InMemoryProgressStorage(),
+          unitLearnLoader: (n) async => _learn(n),
+          unlockAll: true,
         ),
       ),
     );
@@ -230,13 +260,15 @@ void main() {
           unitLoader: (n) async => _unit(n),
           unitWordChainLoader: (n) async => _chain(n),
           storage: InMemoryProgressStorage(),
+          unitLearnLoader: (n) async => _learn(n),
+          unlockAll: true,
         ),
       ),
     );
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lesson-1')));
     await t.pumpAndSettle();
-    final f = find.byKey(const ValueKey('game-pair-1'));
+    final f = find.byKey(const ValueKey('step-match'));
     await t.ensureVisible(f);
     await t.tap(f);
     await t.pumpAndSettle();
@@ -280,13 +312,15 @@ void main() {
           unitLoader: (n) async => _unit(n),
           unitWordChainLoader: (n) async => _chain(n),
           storage: InMemoryProgressStorage(),
+          unitLearnLoader: (n) async => _learn(n),
+          unlockAll: true,
         ),
       ),
     );
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lesson-1')));
     await t.pumpAndSettle();
-    final f = find.byKey(const ValueKey('game-tile-1'));
+    final f = find.byKey(const ValueKey('step-sentence'));
     await t.ensureVisible(f);
     await t.tap(f);
     await t.pumpAndSettle();

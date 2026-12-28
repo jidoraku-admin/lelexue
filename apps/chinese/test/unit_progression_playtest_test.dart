@@ -20,6 +20,8 @@ import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'pair_play_helper.dart';
+
 // 全面自评（0053 第 2 条）脚本化试玩（非真人，0069）：
 // 从语文入口开始，全对学生按顺序通关第 1 单元的 7 个步骤，
 // 检查经验与星级、第 2 单元开放、换单元后题目与剧情随单元变化、重进入口进度保留。
@@ -77,17 +79,25 @@ class _Student {
 
   Future<void> match(ChineseUnitData d) async {
     await tapKey('step-match');
-    for (final p in d.matchPairs) {
-      await tapKey('left-${p.id}');
-      await tapKey('right-${p.id}');
-      answers++;
-    }
-    expect(find.text('全部配对完成！'), findsOneWidget);
+    await playPairEliminate(t, [for (final p in d.matchPairs) p.id]);
+    answers += d.matchPairs.length;
+    expect(find.byKey(const ValueKey('session-result')), findsOneWidget);
     await back();
   }
 
   Future<void> radical(ChineseUnitData d, int lesson) async {
     await tapKey('step-radical');
+    // CH-208：本课带拼音的字够多时是「找字」格子：把读音对应的字都点出来。
+    final grid = buildRadicalSoundGrid(d, (_) {}, lesson: lesson);
+    if (grid != null) {
+      for (final target in grid.config.targets) {
+        await tapKey('pick-${target.id}');
+        answers++;
+      }
+      expect(find.byKey(const ValueKey('pick-settlement')), findsOneWidget);
+      await back();
+      return;
+    }
     for (final q in buildRadicalPickConfig(
       d,
       (_) {},

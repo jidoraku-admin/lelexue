@@ -113,3 +113,52 @@ String? _clueFor(String char, ({String meaning, List<String> words})? c) {
   ];
   return parts.isEmpty ? null : parts.join('，');
 }
+
+/// CH-208：字音字形辨认改用「找字」的静止格子玩法（已合格），数据仍是本课生字卡。
+/// 题干列出本课几个字的读音，学生在格子里把这些读音对应的字都点出来；
+/// 格子里混入本单元其他课、读音不同的字作干扰。
+/// 本课带拼音的字不足 [radicalSoundGridMinTargets] 个时返回 null，调用方退回原三选一页。
+const int radicalSoundGridMinTargets = 2;
+
+/// 一局最多找几个字，格子保持一屏放得下。
+const int radicalSoundGridMaxTargets = 5;
+
+/// 干扰字个数：与目标字个数相同，至少 3 个，至多 5 个。
+({FallingChoiceConfig config, String question})? buildRadicalSoundGrid(
+  ChineseUnitData data,
+  AnswerReporter onAnswer, {
+  required int lesson,
+}) {
+  final pool = <({String id, String char, String radical})>[];
+  final seen = <String>{};
+  for (final c in [data.cardStart, ...data.cardHand]) {
+    if (seen.add(c.id)) pool.add(c);
+  }
+  final mine = [
+    for (final c in pool)
+      if (data.lessons[c.id] == lesson && data.cardPinyin[c.id] != null) c,
+  ].take(radicalSoundGridMaxTargets).toList();
+  if (mine.length < radicalSoundGridMinTargets) return null;
+  final sounds = {for (final c in mine) data.cardPinyin[c.id]!};
+  final others = [
+    for (final c in pool)
+      if (data.lessons[c.id] != lesson &&
+          data.cardPinyin[c.id] != null &&
+          !sounds.contains(data.cardPinyin[c.id]))
+        c,
+  ];
+  final nDis = mine.length.clamp(3, 5);
+  GameItem item(({String id, String char, String radical}) c) =>
+      GameItem(id: c.id, prompt: c.char, hint: data.cardPinyin[c.id]);
+  final distractors = others.take(nDis).map(item).toList();
+  if (distractors.isEmpty) return null;
+  final order = sounds.toList();
+  return (
+    config: FallingChoiceConfig(
+      onAnswer: onAnswer,
+      targets: mine.map(item).toList(),
+      distractors: distractors,
+    ),
+    question: '点出读音是「${order.join('、')}」的字',
+  );
+}

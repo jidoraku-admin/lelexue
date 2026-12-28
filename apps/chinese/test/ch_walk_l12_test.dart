@@ -11,7 +11,7 @@ import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:lelexue_chinese/entry.dart';
 import 'package:lelexue_chinese/data/textbook_point_items.dart';
 import 'package:lelexue_chinese/domain/textbook_point_adapter.dart';
-import 'package:lelexue_chinese/ui/radical_pick_page.dart';
+import 'package:lelexue_chinese/ui/radical_grid_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -60,7 +60,8 @@ void main() {
     await t.ensureVisible(f);
     await t.tap(f);
     await t.pumpAndSettle();
-    expect(find.byType(RadicalPickPage), findsOneWidget);
+    // CH-208：第 12 课有足够带拼音的字，字音字形辨认改为「找字」格子。
+    expect(find.byType(RadicalGridPage), findsOneWidget);
   });
 
   test('A1 第 2 课「假」连线与配对池都读 jià（放假的假）', () {
