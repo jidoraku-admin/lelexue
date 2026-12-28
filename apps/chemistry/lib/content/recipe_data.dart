@@ -63,6 +63,13 @@ const Map<String, String> recipeZoneLabels = {
   'kc2': '第二支蜡烛',
   'kc3': '第三支蜡烛',
   'knote': '实验记录',
+  // 石蕊纸花台面（litmus）
+  'lf1': '第一朵纸花',
+  'lf2': '第二朵纸花',
+  'lf3': '第三朵纸花',
+  'ljar': '集气瓶',
+  'ldry': '吹风机',
+  'lnote': '实验记录',
   // 木炭还原氧化铜台面（cuo）
   'utube': '试管',
   'ulime': '澄清石灰水',
@@ -75,6 +82,11 @@ const Map<String, String> recipeZoneLabels = {
   'mscale': '天平',
   'mgauze': '陶土网上',
   'mnote': '实验记录',
+  // 甲烷燃烧台面（methane）
+  'qpipe': '导管尖嘴',
+  'qflame': '火焰上方',
+  'qbeaker': '烧杯',
+  'qnote': '实验记录',
 };
 
 /// 台面画法：heat＝加热试管，change＝辨别变化，gas＝气体制取装置，co2＝二氧化碳制取，water＝电解水，burn＝燃烧条件，mass＝质量守恒（铜粉加热称量）。
@@ -87,8 +99,10 @@ const Set<String> recipeBenchScenes = {
   'burn',
   'diffuse',
   'candle',
+  'litmus',
   'cuo',
   'mass',
+  'methane',
 };
 
 /// 一步里要完成的一次真操作：把「卡」放到台面的「位置」，成功后台面状态按 [effect] 更新。
