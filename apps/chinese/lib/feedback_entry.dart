@@ -9,10 +9,7 @@ FeedbackClient chineseFeedbackClient = FakeFeedbackClient();
 
 /// 本科常见错误项：字与拼音（元素 id 稳定，供后台归类）。
 const chineseFeedbackTemplates = FeedbackTemplatePack(
-  commonErrors: [
-    FeedbackElement('char', '字'),
-    FeedbackElement('pinyin', '拼音'),
-  ],
+  commonErrors: [FeedbackElement('char', '字'), FeedbackElement('pinyin', '拼音')],
   correctionExample: '这个字的拼音错了，应该读 shān。',
   ratingExample: '我觉得这一段好懂，因为字词讲得很清楚。',
 );

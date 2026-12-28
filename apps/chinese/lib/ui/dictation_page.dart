@@ -37,7 +37,7 @@ class DictationPage extends StatefulWidget {
     this.rng,
     CaptionSettings? captions,
   }) : captions = captions ?? chineseCaptions,
-       cards ={for (final c in cards) c.char: c};
+       cards = {for (final c in cards) c.char: c};
 
   /// 候选字卡（已按会写字筛好）；按 [pickDictationChars] 取至多 5 个。
   final Map<String, CharCard> cards;

@@ -166,7 +166,8 @@ class _SpotPageState extends State<SpotPage> {
         kind: FeedbackTargetKind.game,
       ),
       phase: 1,
-      step: _index,
+      // CH-205：改完当前这篇的错字，进度条就记这一篇已完成，不等点「下一篇」。
+      step: _index + (_s.isComplete ? 1 : 0),
       total: widget.passages.length,
       onClose: exit,
       body: SingleChildScrollView(
