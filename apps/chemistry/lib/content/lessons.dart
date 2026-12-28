@@ -32,6 +32,7 @@ class ChemistryLesson {
     this.plays = const [],
     this.entries = const [],
     this.coversLevels = const {},
+    this.practiceIds = const [],
   });
 
   /// 如 u03.l2。
@@ -51,6 +52,10 @@ class ChemistryLesson {
   /// 本课已有操作玩法（现象预测、查错、配对、拖拽搭建等）覆盖的知识点与星级，
   /// 键形如 u04.k003。这些星级不再出三选一补题入口（目录数据 coversLevels）。
   final Map<String, List<int>> coversLevels;
+
+  /// 本课里只考记忆、名称与符号配对的玩法关卡 id（碎片拼词、三合一、倒水分类）。
+  /// 它们照常存在、照常计分与掌握度，只是单独放在「练一练」区，不算游戏。
+  final List<String> practiceIds;
 
   /// [knowledgePointId] 的 [level] 星是否由本课的操作玩法覆盖。
   bool coversPlay(String knowledgePointId, int level) => coversLevels.entries
