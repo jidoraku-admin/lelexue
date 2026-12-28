@@ -84,11 +84,10 @@ void main() {
     expect(bad, isEmpty, reason: bad.join('\n'));
   });
 
-  test('每个入口里答案唯一最长的题不超过一半', () {
+  test('每个入口（含课后题每课）里答案唯一最长的题不超过一半', () {
     final bad = <String>[];
     for (final e in entries.entries) {
-      // 课后题按整课出题（题数多、复验按另一口径查），这里只管园地与专练入口。
-      if (e.value.length < 2 || e.key.startsWith('课后题')) continue;
+      if (e.value.length < 2) continue;
       var longest = 0;
       for (final it in e.value) {
         final a = (it['answer'] as String).runes.length;
