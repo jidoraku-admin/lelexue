@@ -94,6 +94,7 @@ class PourItem {
     this.art = '',
     this.artFill = 0.5,
     this.artFlame = false,
+    this.fx = '',
     this.hint = '',
     this.row = '',
   });
@@ -111,6 +112,9 @@ class PourItem {
   /// 线图里液体占的比例（0～1）和酒精灯是否点着。
   final double artFill;
   final bool artFlame;
+
+  /// 放对后瓶里演示的后果小动画：stain 污染变浑、overflow 溢出浪费、blister 伤手起泡、ok 没问题；空为不演示。
+  final String fx;
 
   /// 只有 mode=invariant 的关卡才有：放错时提示去看哪一行读数（不直接说答案）。
   final String hint;
@@ -225,6 +229,7 @@ List<PourLevel> parsePourLevels(String raw) {
           art: (i['art'] as String?) ?? '',
           artFill: (i['artFill'] as num?)?.toDouble() ?? 0.5,
           artFlame: i['artFlame'] == true,
+          fx: (i['fx'] as String?) ?? '',
           hint: isInv ? _str(i, 'hint') : '',
           row: isInv ? _str(i, 'row') : '',
         ),

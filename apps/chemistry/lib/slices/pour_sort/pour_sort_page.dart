@@ -41,7 +41,7 @@ class _Flight {
 }
 
 class _PourSortPageState extends State<PourSortPage>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _anim = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 700),
@@ -51,12 +51,21 @@ class _PourSortPageState extends State<PourSortPage>
   final Map<String, GlobalKey> _bottleKeys = {};
   _Flight? _flight;
 
+  /// 放对后瓶里演示后果的小动画（污染变浑、溢出、起泡、没问题）。
+  late final AnimationController _fx = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  )..addStatusListener((_) => setState(() {}));
+  String? _fxBottle;
+  String _fxKind = '';
+
   GlobalKey _ik(String id) => _itemKeys.putIfAbsent(id, GlobalKey.new);
   GlobalKey _bk(String id) => _bottleKeys.putIfAbsent(id, GlobalKey.new);
 
   @override
   void dispose() {
     _anim.dispose();
+    _fx.dispose();
     super.dispose();
   }
 
@@ -96,7 +105,7 @@ class _PourSortPageState extends State<PourSortPage>
   Iterable<PourItem> get _left =>
       widget.level.items.where((i) => !_in.values.any((l) => l.contains(i)));
 
-  bool get _done => _left.isEmpty;
+  bool get _done => _left.isEmpty && !_fx.isAnimating;
 
   void _pour(PourBottle b) {
     final sel = _selected;
@@ -119,6 +128,11 @@ class _PourSortPageState extends State<PourSortPage>
       _selected = null;
       if (r.ok) {
         (_in[b.id] ??= []).add(item);
+        if (item.fx.isNotEmpty) {
+          _fxBottle = b.id;
+          _fxKind = item.fx;
+          _fx.forward(from: 0);
+        }
         _cloudy = null;
         _note = null;
         _reason = '✓ ${r.note}';
@@ -465,6 +479,15 @@ class _PourSortPageState extends State<PourSortPage>
                           ),
                         ),
                       ),
+                      if (_fxBottle == b.id && _fx.isAnimating)
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: CustomPaint(
+                              key: Key('ps-fx-${b.id}'),
+                              painter: _FxPainter(_fxKind, _fx.value),
+                            ),
+                          ),
+                        ),
                       Padding(
                         padding: const EdgeInsets.all(8),
                         child: Column(
@@ -514,4 +537,79 @@ class _PourSortPageState extends State<PourSortPage>
       ),
     );
   }
+}
+
+/// 放对后在瓶里演示这个做法的后果（一次性小动画，约 1.4 秒）。
+class _FxPainter extends CustomPainter {
+  _FxPainter(this.kind, this.t);
+  final String kind;
+  final double t; // 0～1
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final fade = t < 0.75 ? 1.0 : (1 - t) / 0.25;
+    final w = size.width;
+    final h = size.height;
+    switch (kind) {
+      case 'stain':
+        // 污染：墨色从瓶底向上扩散，把药液染浑。
+        final p = Paint()
+          ..color = const Color(0xFF6D4C41).withValues(alpha: 0.55 * fade);
+        final r = (0.2 + 0.8 * t) * w;
+        canvas.drawCircle(Offset(w * 0.5, h * 0.85), r, p);
+        canvas.drawCircle(Offset(w * 0.3, h * 0.7), r * 0.5, p);
+        canvas.drawCircle(Offset(w * 0.75, h * 0.6), r * 0.4, p);
+      case 'overflow':
+        // 浪费：药液涨过瓶口，溢出来。
+        final top = h * (1 - 0.35 - 0.7 * t).clamp(0.0, 1.0);
+        canvas.drawRect(
+          Rect.fromLTRB(0, top, w, h),
+          Paint()
+            ..color = const Color(0xFF4FC3F7).withValues(alpha: 0.55 * fade),
+        );
+        final drop = Paint()
+          ..color = const Color(0xFF4FC3F7).withValues(alpha: fade);
+        for (var k = 0; k < 4; k++) {
+          canvas.drawCircle(
+            Offset(
+              w * (0.2 + 0.2 * k),
+              h * 0.1 + h * 0.6 * t * (0.6 + 0.2 * k),
+            ),
+            4,
+            drop,
+          );
+        }
+      case 'blister':
+        // 伤手：红色灼伤斑点起泡。
+        final red = Paint()
+          ..color = const Color(0xFFE53935).withValues(alpha: 0.6 * fade);
+        final ring = Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2
+          ..color = const Color(0xFFFFCDD2).withValues(alpha: fade);
+        for (var k = 0; k < 5; k++) {
+          final c = Offset(w * (0.2 + 0.15 * k), h * (0.35 + 0.12 * (k % 3)));
+          final r = 3 + 9 * t * (0.6 + 0.1 * k);
+          canvas.drawCircle(c, r, red);
+          canvas.drawCircle(c, r, ring);
+        }
+      case 'ok':
+        // 没问题：绿色对勾放大后淡出。
+        final p = Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 5
+          ..strokeCap = StrokeCap.round
+          ..color = const Color(0xFF2E7D32).withValues(alpha: fade);
+        final s = 0.6 + 0.4 * t;
+        final c = Offset(w * 0.5, h * 0.55);
+        final path = Path()
+          ..moveTo(c.dx - 24 * s, c.dy)
+          ..lineTo(c.dx - 6 * s, c.dy + 18 * s)
+          ..lineTo(c.dx + 26 * s, c.dy - 20 * s);
+        canvas.drawPath(path, p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_FxPainter old) => old.t != t || old.kind != kind;
 }
