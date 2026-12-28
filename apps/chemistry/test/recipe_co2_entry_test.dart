@@ -21,7 +21,7 @@ void main() {
       expect(r!.lessonShortId, activity, reason: '进度记在实验活动名下');
       expect(identical(r, recipeIn(rs, activity)), isTrue);
     });
-    expect(rs.length, 7, reason: '没有复制出第二份配方');
+    expect(rs.length, 8, reason: '没有复制出第二份配方');
   });
 
   test('alsoLessons 与别的配方重复会被拒绝', () {
