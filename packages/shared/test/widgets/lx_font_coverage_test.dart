@@ -16,12 +16,6 @@ const _knownGaps = <int>{
   0x23E9, 0x20E3,
   // U+9FFF 是语文 word_chain_rule.dart 里的 CJK 区间上界，仅比较用，不显示（S-56-c）。
   0x9FFF,
-  // S-81-c：收紧检查后新暴露的文本符号，其余已由 add_fallback_glyphs.py 补入字体。
-  // DejaVu 也没有的字符，需各科改用图标或字体已有字符（属各科范围）：
-  // ⛰ U+26F0 现只在注释里出现，已不需要豁免（S-81-e）。
-  // S-81-e：开始扫描 packages/shared/lib 后新暴露：lx_ui.dart 的 ▾ U+25BE（教材横幅胶囊）。
-  // #8266 补字形合并后字体含此字，届时本行会提示删除；补字形属共通，不在各科行。
-  0x25BE,
 };
 
 Set<int> _cmap(Uint8List d) {
@@ -161,6 +155,8 @@ void main() {
     for (final e in files) {
       if (e is! File) continue;
       final p = '/${e.path.replaceAll('\\', '/')}';
+      // 构建产物不是源数据（自托管运行器可能残留旧 build 目录）。
+      if (p.contains('/build/') || p.contains('/.dart_tool/')) continue;
       final isData = p.contains('/assets/') &&
           (p.endsWith('.json') || p.endsWith('.csv') || p.endsWith('.txt'));
       // S-56-c：界面字符串（各科 lib 下的 .dart）也要在自带字体里。
