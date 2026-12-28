@@ -58,6 +58,12 @@ const Map<String, String> recipeZoneLabels = {
   'dC': '大烧杯罩',
   'dK': '试管',
   'dN': '实验记录',
+  // 铁丝在氧气中燃烧台面（iron）
+  'iWire': '铁丝',
+  'iLamp': '酒精灯',
+  'iMatch': '火柴',
+  'iBottle': '氧气瓶',
+  'iNote': '实验记录',
   // 木炭还原氧化铜台面（cuo）
   'utube': '试管',
   'ulime': '澄清石灰水',
@@ -81,6 +87,7 @@ const Set<String> recipeBenchScenes = {
   'water',
   'burn',
   'diffuse',
+  'iron',
   'cuo',
   'mass',
 };
