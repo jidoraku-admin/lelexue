@@ -33,6 +33,25 @@ String exprFeedback(
       '换一换先算哪一步，看看结果会不会不一样。';
 }
 
+/// 执行记录一行：牌面写的是原式里该运算符左右的数。学生先放别的牌时，这张牌两边
+/// 此刻的数可能已经变了（如先算了 6−4=2，「20 − 6」这时是 20 和 2），文案要说清，
+/// 不能让牌上的 6 和算式里的 2 对不上（MA-192）。
+String exprTraceText(
+  ExprItem item,
+  int i,
+  ExprStepLine line,
+  ParenSpan? parens,
+) {
+  final label = item.cardLabel(line.opIndex, parens: parens);
+  final op = line.op == '-' ? '−' : line.op;
+  final actual = '${line.left} $op ${line.right}';
+  if (label.replaceAll(' ', '') == actual.replaceAll(' ', '')) {
+    return '第 ${i + 1} 步：${line.text}';
+  }
+  return '第 ${i + 1} 步：你放的牌「$label」，这时它两边是 ${line.left} 和 ${line.right}，'
+      '算出 ${line.text}';
+}
+
 class ExprPracticeLoader extends StatelessWidget {
   const ExprPracticeLoader({
     super.key,
@@ -237,7 +256,7 @@ class _ExprPracticePageState extends State<ExprPracticePage> {
               children: [
                 for (var i = 0; i < trace.length; i++)
                   Text(
-                    '第 ${i + 1} 步：${trace[i].text}',
+                    exprTraceText(item, i, trace[i], _parens),
                     key: Key('expr-trace-$i'),
                   ),
               ],
