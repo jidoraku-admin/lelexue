@@ -173,7 +173,12 @@ class ProgressPullClient {
     required this.baseUrl,
     required this.httpGet,
     required this.tokenOf,
+    this.renewToken,
   });
+
+  /// 401 后取别的标签页换发的新令牌（S-81-k）；返回与 failed 不同的令牌才重发，
+  /// 每次取回最多重发一次，返回 null 或同一令牌则按真失效处理。
+  final Future<String?> Function(String? failed)? renewToken;
 
   final SubjectCode subject;
 
@@ -196,7 +201,13 @@ class ProgressPullClient {
     final basePath = base.path.endsWith('/') ? base.path.substring(0, base.path.length - 1) : base.path;
     final uri = base.replace(path: basePath + '/api/data-platform/progress/snapshots');
     try {
-      final res = await httpGet(uri, {'Authorization': 'Bearer ' + token});
+      var res = await httpGet(uri, {'Authorization': 'Bearer ' + token});
+      if (res.status == 401 && renewToken != null) {
+        final fresh = await renewToken!(token);
+        if (fresh != null && fresh.isNotEmpty && fresh != token) {
+          res = await httpGet(uri, {'Authorization': 'Bearer ' + fresh});
+        }
+      }
       if (res.status == 401) {
         _rejectedToken = token;
         return const ProgressPullResult(ProgressPullStatus.unauthorized);

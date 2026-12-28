@@ -106,4 +106,13 @@ void main() {
     expect(b.isLoggedIn, isFalse);
     expect(await store.load(), isNull);
   });
+
+  test('syncFromStore：标签页重新可见时采用别的标签页换发的新令牌', () async {
+    final old = a.session!.sessionToken;
+    final b = AuthController(server, store: store);
+    await b.restore();
+    await a.syncFromStore();
+    expect(a.session!.sessionToken, b.session!.sessionToken);
+    expect(a.session!.sessionToken, isNot(old));
+  });
 }

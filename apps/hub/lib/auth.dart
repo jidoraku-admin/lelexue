@@ -315,6 +315,14 @@ class AuthController extends ChangeNotifier {
     return now.sessionToken;
   }
 
+  /// 标签页重新获得焦点或可见时调用（网页版 storage 变化的等价同步，S-81-k）：
+  /// 存储里的令牌与内存不同就采用存储里的。
+  Future<void> syncFromStore() async {
+    final s = _session;
+    if (s == null) return;
+    await renewToken(s.sessionToken);
+  }
+
   /// 会话失效时问身份服务账号是否已被删除；是则清除本机数据并留提示。
   /// 返回 false 表示暂时无法确认（网络），调用方应保留已存会话以便下次再查。
   Future<bool> _eraseIfDeleted(String? userId) async {
