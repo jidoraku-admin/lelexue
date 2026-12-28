@@ -612,6 +612,10 @@ class _MathEntryState extends State<MathEntry> {
           phase: dare ? 2 : 1,
           body: MathStepFlow(
             isLast: openNext == null,
+            onSettled:
+                kind == LessonStepKind.observe || kind == LessonStepKind.apply
+                ? null
+                : () => _markLearned(stepDoneId(lesson, kind)),
             onNext: () {
               final nav = Navigator.of(context);
               nav.pop();

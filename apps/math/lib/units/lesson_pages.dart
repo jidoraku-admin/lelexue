@@ -411,6 +411,10 @@ class _SkeletonBlock extends StatelessWidget {
 String practiceDoneId(LessonSpec l) => '${learnLessonId(l)}#practice';
 String dareDoneId(LessonSpec l) => '${learnLessonId(l)}#dare';
 
+/// 操作玩法（主练习等）结算后记的事实键（MA-191）：课页该行打 ✓，刷新后仍在。
+String stepDoneId(LessonSpec l, LessonStepKind kind) =>
+    '${learnLessonId(l)}#step-${kind.name}';
+
 /// 本课三盏灯：走共享统一判定（S-81-b）。练＝星≥1 或练习已结算；闯＝星≥2 或应用挑战/闯关已结算。
 LessonLampState lessonLampState(
   LessonSpec lesson,
@@ -516,6 +520,34 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
     widget.onSettled?.call(lesson, dare: dare);
     if (mounted) setState(() {});
   }
+
+  Animation<double>? _covered;
+
+  // 上面的练习页盖住又退出后重建本页，操作玩法行上的 ✓ 当场出现（MA-191）。
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final a = ModalRoute.of(context)?.secondaryAnimation;
+    if (identical(a, _covered)) return;
+    _covered?.removeStatusListener(_onCoverStatus);
+    _covered = a?..addStatusListener(_onCoverStatus);
+  }
+
+  void _onCoverStatus(AnimationStatus st) {
+    if (st == AnimationStatus.dismissed && mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _covered?.removeStatusListener(_onCoverStatus);
+    super.dispose();
+  }
+
+  // 操作玩法（非「观察/应用」两个选择步骤）结算后打 ✓（MA-191）。
+  bool _stepDone(LessonSpec lesson, LessonStepKind kind) =>
+      kind != LessonStepKind.observe &&
+      kind != LessonStepKind.apply &&
+      (widget.learned?.call().contains(stepDoneId(lesson, kind)) ?? false);
 
   bool get _isLearned =>
       widget.learned?.call().contains(learnLessonId(widget.lesson)) ?? false;
@@ -662,6 +694,8 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                 trailing: kind == LessonStepKind.observe && _lamps.practice
                     ? '✓'
                     : kind == LessonStepKind.apply && _lamps.dare
+                    ? '✓'
+                    : _stepDone(lesson, kind)
                     ? '✓'
                     : null,
                 subtitle: practiceOpen
