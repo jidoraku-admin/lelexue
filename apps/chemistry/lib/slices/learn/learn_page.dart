@@ -144,7 +144,13 @@ class _LearnPageState extends State<LearnPage> {
               ),
             ),
             if (_video != null) _video!.buildView(),
-            ExplainPlayer(lesson: lesson, backendFactory: _makeBackend),
+            ExplainPlayer(
+              lesson: lesson,
+              backendFactory: _makeBackend,
+              // 与底部固定的「上一屏/下一屏」区分（窄屏实测两排按钮叠在一起易点错）。
+              stepPrevLabel: '上一小步',
+              stepNextLabel: '下一小步',
+            ),
             ..._lessonDemoLink(),
           ],
         ),
@@ -239,12 +245,19 @@ class _LearnPageState extends State<LearnPage> {
       if (spec != null && s.type == LearnScreenType.phenomenon)
         SizedBox(
           height: 320,
-          child: UnitAnimation(key: ValueKey('anim-$_index'), spec: spec),
+          child: UnitAnimation(
+            key: ValueKey('anim-$_index'),
+            spec: spec,
+            embedded: true,
+          ),
         ),
       if (s.type == LearnScreenType.labdemo && s.labId == 'u1_safety')
         SizedBox(
           height: 320,
-          child: HeatTubeAnimation(key: ValueKey('lab-$_index')),
+          child: HeatTubeAnimation(
+            key: ValueKey('lab-$_index'),
+            embedded: true,
+          ),
         ),
       // 没有动画的讲解屏补一张本课配图，下半屏不留空白（缺图回退学科主插画）。
       if (learnVisualOf(s) == LearnVisual.illustration &&
