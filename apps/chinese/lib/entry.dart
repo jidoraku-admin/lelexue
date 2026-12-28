@@ -1231,6 +1231,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 for (final c in l.writeChars)
                   if (l.charCards[c] != null) l.charCards[c]!,
               ],
+              onSpeakChar: CharVoice.ready ? _charVoice.play : null,
               onExit: () => Navigator.of(context).maybePop(),
             ),
           ),
@@ -1261,6 +1262,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
             DictationPage(
               cards: cards,
               rng: Random(),
+              onSpeakChar: CharVoice.ready ? _charVoice.play : null,
               onExit: () => Navigator.of(context).maybePop(),
             ),
           ),
