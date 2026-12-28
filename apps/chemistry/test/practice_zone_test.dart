@@ -24,6 +24,7 @@ Map<String, String> _levelKp() {
     'chemistry_pour_sort_u1_3.json',
     'chemistry_pour_sort_u1_3_u02.json',
     'chemistry_pour_sort_u1_3_u03.json',
+    'chemistry_pour_sort_u4_7.json',
   ]) {
     final m = jsonDecode(File('$_data$f').readAsStringSync()) as Map;
     for (final l in m['levels'] as List) {
@@ -86,7 +87,12 @@ void main() {
     await findInEntry(tester, find.byKey(const Key('chem-lesson-u04.l1')));
     final l1 = chemistryLessons.firstWhere((l) => l.id == 'u04.l1');
     final kp = _levelKp();
-    expect(l1.practiceIds.where(kp.containsKey).length, greaterThan(2));
+    expect(
+      l1.practiceIds
+          .where((id) => kp.containsKey(id) && !id.startsWith('ps'))
+          .length,
+      greaterThan(2),
+    );
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 500)),
     );
@@ -116,6 +122,11 @@ void main() {
         .map((e) => (e.widget.key as ValueKey<String>).value)
         .toSet();
     // 展开后，标为练一练的关卡一个不少。
-    expect(shown.length, l1.practiceIds.where(kp.containsKey).length);
+    expect(
+      shown.length,
+      l1.practiceIds
+          .where((id) => kp.containsKey(id) && !id.startsWith('ps'))
+          .length,
+    );
   });
 }

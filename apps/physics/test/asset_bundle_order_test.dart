@@ -32,4 +32,28 @@ void main() {
     expect(fake.calls, ['packages/lelexue_physics/assets/b.json']);
     PhysicsAssetBundle.resetOrder();
   });
+
+  test('资源清单只在根目录：包路径优先后也不请求包路径下的清单（不再 404）', () async {
+    PhysicsAssetBundle.resetOrder();
+    final fake = _RootManifest();
+    final b = PhysicsAssetBundle(fake);
+    await b.load('assets/a.json'); // 先成功一次包路径，进入包路径优先
+    fake.calls.clear();
+    await b.load('AssetManifest.bin.json');
+    expect(fake.calls, ['AssetManifest.bin.json']);
+    PhysicsAssetBundle.resetOrder();
+  });
+}
+
+class _RootManifest extends CachingAssetBundle {
+  final calls = <String>[];
+  @override
+  Future<ByteData> load(String key) async {
+    calls.add(key);
+    final ok =
+        key.startsWith('packages/lelexue_physics/assets/') ||
+        key == 'AssetManifest.bin.json';
+    if (!ok) throw StateError('missing $key');
+    return ByteData.sublistView(Uint8List.fromList(utf8.encode('ok')));
+  }
 }
