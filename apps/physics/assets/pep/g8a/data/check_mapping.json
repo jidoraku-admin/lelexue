@@ -108,6 +108,20 @@
       "bankFile": "ch06-density-application.json",
       "count": 3,
       "knowledgeIds": []
+    },
+    {
+      "gameId": "camera_studio_scene",
+      "bankId": "ch05-camera-check",
+      "bankFile": "ch05-camera-check.json",
+      "count": 2,
+      "knowledgeIds": []
+    },
+    {
+      "gameId": "heat_control_scene",
+      "bankId": "ch03-heat-check",
+      "bankFile": "ch03-heat-check.json",
+      "count": 2,
+      "knowledgeIds": []
     }
   ]
 }

@@ -83,6 +83,10 @@ void main() {
     await tester.tap(find.byKey(const Key('light-compare')));
     await tester.pump();
     expect(find.textContaining('预测正确'), findsOneWidget);
+    // 对照时复述自己试过的孔位（第 3 档有光斑、第 4 档被挡住），再给题目原来孔位的结论（PH-IN-173）。
+    expect(find.textContaining('你试过的孔位'), findsOneWidget);
+    expect(find.textContaining('第 3 档有光斑'), findsOneWidget);
+    expect(find.textContaining('题目原来的孔位'), findsOneWidget);
   });
 
   test('星级：5 题答对 ≥4 得 1★', () {

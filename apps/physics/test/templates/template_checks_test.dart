@@ -21,9 +21,9 @@ void main() {
   ];
 
   group('数据', () {
-    test('覆盖 12 个题库且知识点在题库里存在', () {
-      expect(mapping.games.length, 12);
-      expect(mapping.hiddenBankIds.length, 12);
+    test('覆盖 14 个题库且知识点在题库里存在（含 PH-IN-173 两个场景题库）', () {
+      expect(mapping.games.length, 14);
+      expect(mapping.hiddenBankIds.length, 14);
       for (final g in mapping.games) {
         final bank = loadBank(g.bankFile);
         final lessons = {for (final q in bank) q['lesson']};
