@@ -30,11 +30,16 @@ class PitchConsolePage extends StatefulWidget {
     this.checkMappingSource,
     this.titleOverride,
     this.phase = 1,
+    this.sceneOrder,
   });
 
   /// 章 Boss 借用本玩法时，页头换成 Boss 的名字与「闯」阶段；为空用玩法自己的标题。
   final String? titleOverride;
   final int phase;
+
+  /// 场景出场顺序（场景编码）；章 Boss 用它换成自己的开场，不再与练习首屏相同。
+  /// 未列出的场景排在后面，保持原顺序。
+  final List<String>? sceneOrder;
 
   /// 过关考验（R10）：给出则一组结束后在结算处接 2–3 道题；为空保持原流程。
   final CheckSpec? check;
@@ -105,15 +110,26 @@ class _PitchConsolePageState extends State<PitchConsolePage>
     super.dispose();
   }
 
+  List<PitchScene> _scenes(PitchConsoleData d) {
+    final order = widget.sceneOrder;
+    if (order == null) return d.scenes;
+    int rank(PitchScene s) {
+      final i = order.indexOf(s.id);
+      return i < 0 ? order.length : i;
+    }
+
+    return [...d.scenes]..sort((a, b) => rank(a).compareTo(rank(b)));
+  }
+
   void _init(PitchConsoleData d) {
     _data = d;
     final id = widget.sceneId;
     _enter(
       id == null
-          ? d.scenes.first
+          ? _scenes(d).first
           : d.scenes.firstWhere(
               (s) => s.id == id,
-              orElse: () => d.scenes.first,
+              orElse: () => _scenes(d).first,
             ),
     );
   }
@@ -190,7 +206,7 @@ class _PitchConsolePageState extends State<PitchConsolePage>
       });
       return;
     }
-    final left = d.scenes.where((s) => !_played.contains(s.id)).toList();
+    final left = _scenes(d).where((s) => !_played.contains(s.id)).toList();
     if (left.isEmpty) {
       setState(() {
         _finished = true;
@@ -211,7 +227,7 @@ class _PitchConsolePageState extends State<PitchConsolePage>
       _finished = false;
       _quizStep = false;
       _quizDone = false;
-      _enter(d.scenes.first);
+      _enter(_scenes(d).first);
     });
   }
 

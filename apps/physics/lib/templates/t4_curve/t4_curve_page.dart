@@ -127,10 +127,14 @@ class _T4CurvePageState extends State<T4CurvePage> {
       : simulateHeating(s.substance, seq, 1);
 
   /// 降温场景优先用带 Cool 后缀的文案（没有就用加热版）。
-  String _tx(HeatControlData d, HeatScene s, String key, [Map<String, Object> args = const {}]) =>
-      s.cooling && d.texts.containsKey('${key}Cool')
-          ? d.text('${key}Cool', args)
-          : d.text(key, args);
+  String _tx(
+    HeatControlData d,
+    HeatScene s,
+    String key, [
+    Map<String, Object> args = const {},
+  ]) => s.cooling && d.texts.containsKey('${key}Cool')
+      ? d.text('${key}Cool', args)
+      : d.text(key, args);
 
   void _enter(HeatScene s) {
     _timer?.cancel();
@@ -253,7 +257,8 @@ class _T4CurvePageState extends State<T4CurvePage> {
         _complete(s, _tx(d, s, 'askRight'));
       } else {
         _misses++;
-        _tip = _tx(d, s, 'askWrong') + (_misses >= 2 ? d.text('tipLowered') : '');
+        _tip =
+            _tx(d, s, 'askWrong') + (_misses >= 2 ? d.text('tipLowered') : '');
       }
       _syncTimer();
     });
@@ -385,23 +390,19 @@ class _T4CurvePageState extends State<T4CurvePage> {
                   d.text('finished', {'n': _hits}),
                   key: const Key('heat-finished'),
                 ),
-                if (widget.check != null)
-                  TemplateChecks(
-                    onFirstTry: (r) {
-                    if (mounted) setState(() => _results.addAll(r));
-                  },
-                  spec: widget.check!,
-                    onPassed: widget.onCheckPassed ?? () {},
-                    source: widget.checkSource,
-                    mappingSource: widget.checkMappingSource,
-                  ),
                 const SizedBox(height: 12),
-                PhysicsSettlement(
-                  key: const Key('heat-settlement'),
-                  results: _results,
-                  learned: _learned,
-                  onReplay: _again,
-                  onBackToLesson: () => Navigator.of(context).maybePop(),
+                ChecksThenSettle(
+                  spec: widget.check,
+                  onPassed: widget.onCheckPassed,
+                  source: widget.checkSource,
+                  mappingSource: widget.checkMappingSource,
+                  settle: (c) => PhysicsSettlement(
+                    key: const Key('heat-settlement'),
+                    results: [..._results, ...c],
+                    learned: _learned,
+                    onReplay: _again,
+                    onBackToLesson: () => Navigator.of(context).maybePop(),
+                  ),
                 ),
               ],
             )

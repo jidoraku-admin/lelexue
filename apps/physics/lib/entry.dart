@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-
 import 'pitch_studio/pitch_studio_page.dart';
 import 'learn/learn_sim_registry.dart';
 
@@ -20,8 +19,7 @@ import 'package:shared/explain/explain.dart';
 import 'learn/learn_explain.dart';
 import 'physics_toast.dart';
 import 'boss/basket_boss.dart';
-import 'story/story_chain.dart'
-    show echoAnimationKey, echoServiceFor;
+import 'story/story_chain.dart' show echoAnimationKey, echoServiceFor;
 import 'concept_ops/color_bench_page.dart';
 import 'concept_ops/density_lab_page.dart';
 import 'concept_ops/lens_bench_page.dart';
@@ -445,53 +443,68 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
             ),
           ]),
           child: ChoiceLevelPage(
-          lampTexts: lampTexts,
-          level: lesson == null
-              ? level
-              : level.forLesson(lessonKey(chapter, lesson)),
-          onGoLearn:
-              lesson != null && _learn.containsKey(lessonKey(chapter, lesson))
-              ? (screen) => _openLearn(chapter, lesson, screen: screen)
-              : null,
-          initialIndex: lesson == null
-              ? 0
-              : _progress.partial[lessonStepKey(chapter, lesson, level.id)] ??
-                    0,
-          onProgress: lesson == null
-              ? null
-              : (n) {
-                  if (mounted) {
-                    _update(
-                      _progress.withPartial(
-                        lessonStepKey(chapter, lesson, level.id),
-                        n,
-                      ),
-                    );
-                  }
-                },
-          onFinished: lesson == null
-              ? null
-              : () {
-                  if (mounted) {
-                    _update(
-                      _progress.withLessonStep(chapter, lesson, level.id),
-                    );
-                  }
-                },
-          story: story,
-        ),
+            lampTexts: lampTexts,
+            level: lesson == null
+                ? level
+                : level.forLesson(lessonKey(chapter, lesson)),
+            onGoLearn:
+                lesson != null && _learn.containsKey(lessonKey(chapter, lesson))
+                ? (screen) => _openLearn(chapter, lesson, screen: screen)
+                : null,
+            initialIndex: lesson == null
+                ? 0
+                : _progress.partial[lessonStepKey(chapter, lesson, level.id)] ??
+                      0,
+            onProgress: lesson == null
+                ? null
+                : (n) {
+                    if (mounted) {
+                      _update(
+                        _progress.withPartial(
+                          lessonStepKey(chapter, lesson, level.id),
+                          n,
+                        ),
+                      );
+                    }
+                  },
+            onFinished: lesson == null
+                ? null
+                : () {
+                    if (mounted) {
+                      _update(
+                        _progress.withLessonStep(chapter, lesson, level.id),
+                      );
+                    }
+                  },
+            story: story,
+          ),
         ),
       ),
     );
   }
 
   Future<void> _open(SliceLevel level) async {
-    final passed = await Navigator.of(context)
-        .push<bool>(physicsRoute<bool>(_pageFor(level)));
-    if (passed == true && mounted) {
-      _update(_progress.withSlice(level));
-      _grant(grantsForSlice(level.name));
-    }
+    // 进结算页就记通关（玩家可能点右上角关闭而不是「回到课」，不能因此丢记录）。
+    final passed = await Navigator.of(context).push<bool>(
+      physicsRoute<bool>(
+        PhysicsSettleScope(
+          onSettled: (r) {
+            final correct = r.where((x) => x).length;
+            if (passesSliceLevel(correct: correct, total: r.length)) {
+              _markSlicePassed(level);
+            }
+          },
+          child: _pageFor(level),
+        ),
+      ),
+    );
+    if (passed == true) _markSlicePassed(level);
+  }
+
+  void _markSlicePassed(SliceLevel level) {
+    if (!mounted || _progress.slice.isPassed(level)) return;
+    _update(_progress.withSlice(level));
+    _grant(grantsForSlice(level.name));
   }
 
   // 玩法打完进结算页（PH-IN-153）：记课内步骤（触发 progress/sync），并发掌握事件（mastery/events）。
@@ -1129,7 +1142,15 @@ class _Ch01ObservationLoader extends StatelessWidget {
 /// 第二轮游戏页接过关考验（R10）：按 check_mapping.json 取该游戏的第一条题库；
 /// 映射读不到时照常进入游戏、不挂考验。同一游戏的其余题库待页面支持多考验后再接。
 class _CheckedGame extends StatelessWidget {
-  const _CheckedGame(this.gameId, this.pageOf, {this.knowledgeIds});
+  const _CheckedGame(
+    this.gameId,
+    this.pageOf, {
+    this.knowledgeIds,
+    this.seed = 0,
+  });
+
+  /// 同一题库被几个入口共用时，各用不同种子抽题，考验题不重复。
+  final int seed;
 
   final String gameId;
 
@@ -1147,11 +1168,12 @@ class _CheckedGame extends StatelessWidget {
             if (l.isEmpty) return null;
             final spec = l.first.spec;
             final only = knowledgeIds;
-            if (only == null) return spec;
+            if (only == null && seed == 0) return spec;
             return CheckSpec(
               bankId: spec.bankId,
               count: spec.count,
-              knowledgeIds: only,
+              knowledgeIds: only ?? spec.knowledgeIds,
+              seed: seed,
             );
           })
           .catchError((Object _) => null),
@@ -1271,7 +1293,8 @@ class GameBossState extends State<GameBoss> {
       );
     } on Object {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(physicsToast('练一练暂时没有加载出来，请稍后再试。'));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(physicsToast('练一练暂时没有加载出来，请稍后再试。'));
     }
   }
 
@@ -1329,6 +1352,7 @@ final Map<String, Widget Function()> _pageRegistry = {
   't1_pitch_console_vibration': () => _CheckedGame(
     'pitch_console',
     (c, f) => PitchConsolePage(check: c, onCheckPassed: f, sceneId: 'l1'),
+    seed: 1,
   ),
   // PH-IN-73：第四章第 2、3 课的练直接落在光路台对应场景（反射→转镜引光，平面镜→摆蜡烛对准像）。
   't2_light_reflect': () => _CheckedGame(
@@ -1366,12 +1390,17 @@ final Map<String, Widget Function()> _pageRegistry = {
   // PH-IN-73：第三章第 2、3 课的练直接落在控温台对应场景（熔化→蜡/冰，沸腾→保持沸腾）。
   't4_curve_melt': () => _CheckedGame(
     'heat_control',
-    (c, f) =>
-        T4CurvePage(check: c, onCheckPassed: f, sceneIds: const ['ice', 'wax', 'freeze']),
+    (c, f) => T4CurvePage(
+      check: c,
+      onCheckPassed: f,
+      sceneIds: const ['ice', 'wax', 'freeze'],
+    ),
+    seed: 1,
   ),
   't4_curve_boil': () => _CheckedGame(
     'heat_control',
     (c, f) => T4CurvePage(check: c, onCheckPassed: f, sceneId: 'keep'),
+    seed: 2,
   ),
   't4_state_conveyor': () => const StateConveyorPage(),
   // 第六章第 1 课（质量）的练：只称质量（天平读数，砝码加游码），不再与测密度同一场景。
@@ -1456,7 +1485,9 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
         onDone: done,
         titleOverride: title,
         phase: 2,
+        sceneOrder: const ['b1', 'l2', 'p2', 'l1', 'p1'],
       ),
+      seed: 2,
     ),
   ),
   'ch03_boss' => GameBoss(
@@ -1474,6 +1505,7 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
         phase: 2,
         sceneIds: const ['water', 'freeze', 'wax', 'keep'],
       ),
+      seed: 4,
     ),
   ),
   'ch04_boss' => BasketBossLoader(
