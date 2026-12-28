@@ -33,6 +33,7 @@ class DataPlatformClient {
   DataPlatformClient({
     required this.baseUrl,
     required this.sessionToken,
+    this.renewToken,
     http.Client? client,
     void Function(String message)? log,
   }) : _client = client ?? http.Client(),
@@ -40,6 +41,10 @@ class DataPlatformClient {
 
   final String baseUrl;
   final String? Function() sessionToken;
+
+  /// 401 后取别的标签页换发的新令牌（S-81-k，hub 注入 AuthController.renewToken）。
+  /// 返回与失败令牌不同的非空令牌才重发，每次请求最多重发一次（MA-193）。
+  final Future<String?> Function(String? failed)? renewToken;
   final http.Client _client;
   final void Function(String) _log;
   String? _rejectedToken;
@@ -62,19 +67,28 @@ class DataPlatformClient {
       throw StateError('data platform not available');
     }
     final base = u.toString().replaceAll(RegExp(r'/+$'), '');
-    final res = await _client
+    Future<http.Response> send(String t) => _client
         .post(
           Uri.parse(base + path),
           headers: {
             'content-type': 'application/json',
-            'Authorization': 'Bearer $token',
+            'Authorization': 'Bearer $t',
           },
           body: jsonEncode(body),
         )
         .timeout(const Duration(seconds: 10));
+    var res = await send(token);
+    var usedToken = token;
+    if (res.statusCode == 401 && renewToken != null) {
+      final fresh = await renewToken!(token);
+      if (fresh != null && fresh.isNotEmpty && fresh != token) {
+        usedToken = fresh;
+        res = await send(fresh);
+      }
+    }
     final code = res.statusCode;
     if (code >= 200 && code < 300) return;
-    if (code == 401) _rejectedToken = token;
+    if (code == 401) _rejectedToken = usedToken;
     if ((code == 400 || code == 403) && !_loggedContractError) {
       _loggedContractError = true;
       _log('math sync contract error $code on $path');
