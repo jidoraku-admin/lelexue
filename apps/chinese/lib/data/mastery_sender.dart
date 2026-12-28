@@ -52,7 +52,7 @@ ChineseMasterySender? createMasterySender({
         )
         .timeout(const Duration(seconds: 10));
     var res = await send(token);
-    // CH-210：401 后换令牌重发一次，仍失败才抛错（发布器保留队列）。
+    // CH-208：401 后取别的标签页换发的新令牌，只重发一次。
     if (res.statusCode == 401 && renewToken != null) {
       final fresh = await renewToken(token);
       if (fresh != null && fresh.isNotEmpty && fresh != token) {

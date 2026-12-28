@@ -1,5 +1,8 @@
-// 第 6 单元 R5「分数条拼板」练习页（MA-61）。
-// 加法：点格子把两条接起来涂出总份数；减法：点已涂的格子拿走几份；比较：两条并排看谁长再选符号。
+// 第 6 单元 R5「分数条拼板」练习页（MA-61；MA-199 改版为「分数条工坊」）。
+// 合并涂：点格子把两条接起来涂出总份数；拿走涂：点已涂的格子拿走几份；
+// 拼成 1：已涂一部分，再涂几份刚好满一整条；排大小：三条同分母分数条从短到长依次点选排好；
+// 验算说法：涂一涂验证同学的算式，判断对不对（错的把答案改对）。
+// 全部用点按完成（读屏、键盘同样可用），界面刷新只靠 setState，不依赖指针抬手。
 // 无倒计时、无排名、答错不扣分；反馈只说「多了/少了/再看看」，不说答案份数。
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -14,14 +17,33 @@ String fractionOpsFeedback(
   FractionOpsItem item, {
   int? shaded,
   FractionCompare? choice,
+  List<int>? picked,
+  bool? saysRight,
 }) {
   if (item.mode == FractionOpsMode.compare) {
     return judgeFractionCompare(item, choice) ? '选对啦！' : '再看看，两条哪条涂得更长？';
   }
+  if (item.mode == FractionOpsMode.order) {
+    final p = picked ?? const <int>[];
+    if (p.length < 3) return '还没排完，三条都要排上去。';
+    return judgeFractionOrder(item, p) ? '排对啦！' : '再看看，哪一条涂得最短、哪一条最长？';
+  }
+  if (item.mode == FractionOpsMode.verify) {
+    final s = shaded ?? 0;
+    if (saysRight == null || s == 0) return '先涂一涂，再选她的答案对不对。';
+    if (s != item.targetShaded) {
+      return s > item.targetShaded ? '涂得有点多了，再调一调。' : '涂得有点少了，再调一调。';
+    }
+    return judgeFractionVerify(item, s, saysRight)
+        ? '判断对啦！'
+        : '再看看：你涂出来的，和她写的答案一样吗？';
+  }
   final s = shaded ?? 0;
   final r = judgeFractionShade(item, s);
   if (r.correct) return '摆对啦！';
-  if (s == 0) return '先点一点格子试试吧。';
+  if (s == 0 && item.mode != FractionOpsMode.fillWhole) {
+    return '先点一点格子试试吧。';
+  }
   return r.tooMany ? '涂得有点多了，再调一调。' : '涂得有点少了，再调一调。';
 }
 
@@ -97,6 +119,8 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
   String? _feedback;
   late Set<int> _shaded = _initialShaded();
   FractionCompare? _choice;
+  List<int> _picked = <int>[];
+  bool? _saysRight;
 
   int get _count => widget.items.length < widget.groupSize
       ? widget.items.length
@@ -110,8 +134,37 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
 
   void _toggleCell(int i) {
     if (_solved) return;
+    // 拼成 1：题面上已涂的份是给定的，只能在空格里继续涂。
+    if (_item.mode == FractionOpsMode.fillWhole && i < _item.a) return;
     setState(() {
       if (!_shaded.remove(i)) _shaded.add(i);
+      _checked = false;
+      _feedback = null;
+    });
+  }
+
+  void _pickBar(int i) {
+    if (_solved || _picked.contains(i) || _picked.length >= 3) return;
+    setState(() {
+      _picked = [..._picked, i];
+      _checked = false;
+      _feedback = null;
+    });
+  }
+
+  void _unpick(int slot) {
+    if (_solved || slot >= _picked.length) return;
+    setState(() {
+      _picked = [..._picked]..removeAt(slot);
+      _checked = false;
+      _feedback = null;
+    });
+  }
+
+  void _say(bool right) {
+    if (_solved) return;
+    setState(() {
+      _saysRight = right;
       _checked = false;
       _feedback = null;
     });
@@ -128,9 +181,33 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
 
   void _check() {
     final item = _item;
-    final correct = item.mode == FractionOpsMode.compare
-        ? judgeFractionCompare(item, _choice)
-        : judgeFractionShade(item, _shaded.length).correct;
+    // 还没做完整（排序没排满、验算没涂或没选）：只提示，不记作答。
+    final incomplete =
+        (item.mode == FractionOpsMode.order && _picked.length < 3) ||
+        (item.mode == FractionOpsMode.verify &&
+            (_saysRight == null || _shaded.isEmpty));
+    if (incomplete) {
+      setState(() {
+        _checked = false;
+        _feedback = fractionOpsFeedback(
+          item,
+          shaded: _shaded.length,
+          picked: _picked,
+          saysRight: _saysRight,
+        );
+      });
+      return;
+    }
+    final correct = switch (item.mode) {
+      FractionOpsMode.compare => judgeFractionCompare(item, _choice),
+      FractionOpsMode.order => judgeFractionOrder(item, _picked),
+      FractionOpsMode.verify => judgeFractionVerify(
+        item,
+        _shaded.length,
+        _saysRight,
+      ),
+      _ => judgeFractionShade(item, _shaded.length).correct,
+    };
     if (!_recorded) {
       _recorded = true;
       _tracker.record(item.knowledgePointId, correct);
@@ -144,6 +221,8 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
         item,
         shaded: _shaded.length,
         choice: _choice,
+        picked: _picked,
+        saysRight: _saysRight,
       );
     });
   }
@@ -156,6 +235,8 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
       _checked = false;
       _feedback = null;
       _choice = null;
+      _picked = <int>[];
+      _saysRight = null;
       _shaded = _initialShaded();
     });
   }
@@ -173,9 +254,16 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
       );
     }
     final item = _item;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
+    final board = switch (item.mode) {
+      FractionOpsMode.compare => Column(children: _compareBoard(item)),
+      FractionOpsMode.order => _orderBoard(item),
+      FractionOpsMode.verify => _verifyBoard(item),
+      FractionOpsMode.fillWhole => _fillBoard(item),
+      _ => _shadeBoard(item),
+    };
+    return MathPinnedActions(
+      key: ValueKey('fops-q$_index'), // 换题时滚动回顶部
+      header: Column(
         children: [
           Text('第 ${_index + 1} / $_count 题', key: const Key('fops-progress')),
           const SizedBox(height: 8),
@@ -184,14 +272,22 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
             key: const Key('fops-prompt'),
             style: const TextStyle(fontSize: 20),
           ),
-          const SizedBox(height: 16),
-          if (item.mode == FractionOpsMode.compare)
-            ..._compareBoard(item)
-          else
-            _shadeBoard(item),
+        ],
+      ),
+      content: Column(
+        children: [
+          board,
+          if (_solved && _gain(item) != null) ...[
+            const SizedBox(height: 8),
+            MathEnsureVisible(
+              child: Text(_gain(item)!, key: const Key('fops-gain')),
+            ),
+          ],
           if (_feedback != null) ...[
             const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('fops-feedback')),
+            MathEnsureVisible(
+              child: Text(_feedback!, key: const Key('fops-feedback')),
+            ),
             if (!_solved && _checked && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('fops-hint')),
             if (!_solved && _checked && widget.onBackToLearn != null)
@@ -201,22 +297,35 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
                 onPressed: widget.onBackToLearn,
               ),
           ],
-          const SizedBox(height: 12),
-          if (_solved)
-            LxButton.primary(
+        ],
+      ),
+      actions: _solved
+          ? LxButton.primary(
               key: const Key('fops-next'),
               onPressed: _next,
               label: _index + 1 < _count ? '下一题' : '完成',
             )
-          else
-            LxButton.primary(
+          : LxButton.primary(
               key: const Key('fops-check'),
               label: '摆好了',
               onPressed: _check,
             ),
-        ],
-      ),
     );
+  }
+
+  /// 答对后复述正确的说法（验算、拼成 1 题）。
+  String? _gain(FractionOpsItem item) {
+    final d = item.denominator;
+    switch (item.mode) {
+      case FractionOpsMode.verify:
+        final op = item.verifySub ? '−' : '+';
+        return '正确的是：${item.a}/$d $op ${item.b}/$d = ${item.targetShaded}/$d，'
+            '加减时分母不变，只算份数。';
+      case FractionOpsMode.fillWhole:
+        return '${item.a}/$d + ${d - item.a}/$d = $d/$d = 1，涂满整条就是 1。';
+      default:
+        return null;
+    }
   }
 
   /// 一条分数条：[filled] 为涂色格子集合；[onTap] 为空则只读。
@@ -225,26 +334,50 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
     int cells,
     Set<int> filled, {
     void Function(int)? onTap,
+    double? cellSize,
   }) {
+    // 窄屏（360）上 12 格也要放得下：格子随屏宽缩小，最大 32。
+    final w = MediaQuery.sizeOf(context).width;
+    final size = cellSize ?? ((w - 72) / cells - 2).clamp(16.0, 32.0);
     return Row(
       key: Key('$keyPrefix-strip'),
       mainAxisSize: MainAxisSize.min,
       children: [
         for (var i = 0; i < cells; i++)
-          GestureDetector(
-            key: Key('$keyPrefix-cell-$i'),
-            onTap: onTap == null ? null : () => onTap(i),
-            child: Container(
-              width: 32,
-              height: 32,
-              margin: const EdgeInsets.all(1),
-              decoration: BoxDecoration(
-                color: filled.contains(i) ? LxColors.brandAccent : null,
-                border: Border.all(color: LxColors.brandAccent),
-              ),
+          if (onTap == null)
+            // 只读的条不进读屏的逐格列表（条下方的文字已说明份数），避免和可点的结果条混在一起。
+            ExcludeSemantics(child: _cell(keyPrefix, i, filled, size, null))
+          else
+            Semantics(
+              button: true,
+              label: '第 ${i + 1} 格，${filled.contains(i) ? '已涂' : '空'}',
+              excludeSemantics: true,
+              onTap: () => onTap(i),
+              child: _cell(keyPrefix, i, filled, size, onTap),
             ),
-          ),
       ],
+    );
+  }
+
+  Widget _cell(
+    String keyPrefix,
+    int i,
+    Set<int> filled,
+    double size,
+    void Function(int)? onTap,
+  ) {
+    return GestureDetector(
+      key: Key('$keyPrefix-cell-$i'),
+      onTap: onTap == null ? null : () => onTap(i),
+      child: Container(
+        width: size,
+        height: size,
+        margin: const EdgeInsets.all(1),
+        decoration: BoxDecoration(
+          color: filled.contains(i) ? LxColors.brandAccent : null,
+          border: Border.all(color: LxColors.brandAccent),
+        ),
+      ),
     );
   }
 
@@ -282,6 +415,199 @@ class _FractionOpsPageState extends State<FractionOpsPracticePage> {
         _strip('fops-result', d, _shaded, onTap: _toggleCell),
         const SizedBox(height: 4),
         Text('现在涂了 ${_shaded.length} 份', key: const Key('fops-count')),
+      ],
+    );
+  }
+
+  /// 拼成 1：上面是题面给的已涂份数（只读），下面的结果条里前面已涂的是给定的，再涂满它。
+  Widget _fillBoard(FractionOpsItem item) {
+    final d = item.denominator;
+    return Column(
+      children: [
+        _labeled('fops-a', d, item.a, '已涂'),
+        const SizedBox(height: 12),
+        const Text('再涂几份，刚好涂满整条：'),
+        const SizedBox(height: 4),
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          children: [
+            _strip('fops-result', d, _shaded, onTap: _toggleCell),
+            if (_shaded.length == d)
+              const Text(
+                '= 1',
+                key: Key('fops-whole-one'),
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text(
+          '再涂了 ${_shaded.length - item.a} 份，现在涂了 ${_shaded.length} 份',
+          key: const Key('fops-count'),
+        ),
+      ],
+    );
+  }
+
+  /// 排大小：三条同分母的分数条（题面顺序），依次点选排进「短 → 长」的三个位置；点已排的位置可取回。
+  Widget _orderBoard(FractionOpsItem item) {
+    final d = item.denominator;
+    final solved = _solved;
+    return Column(
+      children: [
+        const Text('点选分数条，从最短排到最长：'),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 12,
+          runSpacing: 2,
+          alignment: WrapAlignment.center,
+          children: [
+            for (var i = 0; i < 3; i++)
+              Opacity(
+                opacity: _picked.contains(i) ? 0.35 : 1,
+                child: Semantics(
+                  button: true,
+                  excludeSemantics: true,
+                  label: '分数条 ${i + 1}，涂了 ${item.parts[i]} 格，共 $d 格',
+                  onTap: () => _pickBar(i),
+                  child: GestureDetector(
+                    key: Key('fops-order-bar-$i'),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => _pickBar(i),
+                    child: Padding(
+                      padding: const EdgeInsets.all(2),
+                      child: _strip(
+                        'fops-order-src-$i',
+                        d,
+                        {for (var k = 0; k < item.parts[i]; k++) k},
+                        cellSize:
+                            ((MediaQuery.sizeOf(context).width - 72) / d - 2)
+                                .clamp(14.0, 22.0),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        const Text('短  →  长'),
+        const SizedBox(height: 4),
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          alignment: WrapAlignment.center,
+          children: [
+            for (var k = 0; k < 3; k++)
+              Semantics(
+                button: k < _picked.length,
+                excludeSemantics: true,
+                label: k < _picked.length
+                    ? '第 ${k + 1} 位，已放，点一下取回'
+                    : '第 ${k + 1} 位，空',
+                onTap: k < _picked.length ? () => _unpick(k) : null,
+                child: GestureDetector(
+                  key: Key('fops-order-slot-$k'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: k < _picked.length ? () => _unpick(k) : null,
+                  child: Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: LxColors.brandAccent),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: k < _picked.length
+                        ? Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _strip(
+                                'fops-order-slot-$k',
+                                d,
+                                {
+                                  for (
+                                    var j = 0;
+                                    j < item.parts[_picked[k]];
+                                    j++
+                                  )
+                                    j,
+                                },
+                                cellSize:
+                                    ((MediaQuery.sizeOf(context).width - 96) /
+                                                d -
+                                            2)
+                                        .clamp(12.0, 18.0),
+                              ),
+                              // 排对之后「份数」才亮出来。
+                              if (solved)
+                                Text(
+                                  '${item.parts[_picked[k]]}/$d',
+                                  key: Key('fops-order-label-$k'),
+                                ),
+                            ],
+                          )
+                        : const SizedBox(
+                            width: 60,
+                            height: 28,
+                            child: Center(child: Text('空')),
+                          ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  /// 验算说法：同学的算式写在上面；参照条只读，自己涂一涂验证，再判断她的答案对不对。
+  Widget _verifyBoard(FractionOpsItem item) {
+    final d = item.denominator;
+    return Column(
+      children: [
+        Wrap(
+          spacing: 16,
+          runSpacing: 8,
+          alignment: WrapAlignment.center,
+          children: [
+            _labeled('fops-a', d, item.a, item.verifySub ? '被减的条' : '第一条'),
+            if (!item.verifySub) _labeled('fops-b', d, item.b, '第二条'),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Text(item.verifySub ? '点涂色的格子，拿走 ${item.b} 份，看剩几份：' : '涂出接起来的份数：'),
+        const SizedBox(height: 4),
+        _strip('fops-result', d, _shaded, onTap: _toggleCell),
+        const SizedBox(height: 4),
+        Text('你涂出了 ${_shaded.length}/$d', key: const Key('fops-count')),
+        const SizedBox(height: 12),
+        Text(
+          '她写的：${item.a}/$d ${item.verifySub ? '−' : '+'} ${item.b}/$d = '
+          '${item.claimNumerator}/${item.claimDenominator}',
+          key: const Key('fops-claim'),
+          style: const TextStyle(fontSize: 18),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 12,
+          children: [
+            for (final right in const [true, false])
+              _saysRight == right
+                  ? LxButton.primary(
+                      key: Key('fops-verify-${right ? 'right' : 'wrong'}'),
+                      label: right ? '她的答案对' : '她的答案不对',
+                      expand: false,
+                      onPressed: _solved ? null : () => _say(right),
+                    )
+                  : LxButton.secondary(
+                      key: Key('fops-verify-${right ? 'right' : 'wrong'}'),
+                      label: right ? '她的答案对' : '她的答案不对',
+                      expand: false,
+                      onPressed: _solved ? null : () => _say(right),
+                    ),
+          ],
+        ),
       ],
     );
   }

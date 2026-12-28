@@ -43,9 +43,13 @@ void main() {
       await tester.tap(find.byKey(Key('melt-predict-$a')));
       await tester.pump();
       for (var i = 0; i < 10; i++) {
+        await tester.tap(find.byKey(const Key('melt-record')));
+        await tester.pump();
         await tester.tap(find.byKey(const Key('melt-step')));
         await tester.pump();
       }
+      await tester.tap(find.byKey(const Key('melt-record')));
+      await tester.pump();
       await tester.ensureVisible(find.byKey(const Key('melt-compare')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('melt-compare')));

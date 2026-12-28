@@ -39,11 +39,11 @@ class ChineseProgressSync {
   ChineseProgressSync({
     required this.userId,
     required this.sessionToken,
-    this.renewToken,
     String baseUrl = dataPlatformBaseUrlFromEnv,
     http.Client? client,
     this.edition = defaultChineseEdition,
     this.volume = defaultChineseVolume,
+    this.renewToken,
   }) : _base = parseDataPlatformBaseUrl(baseUrl)
            ?.toString()
            .replaceAll(RegExp(r'/+$'), ''),
@@ -54,8 +54,7 @@ class ChineseProgressSync {
   final String volume;
   final String? Function()? sessionToken;
 
-  /// 401 后取别的标签页换发的新令牌（S-81-k，hub 注入 AuthController.renewToken）。
-  /// 返回与失败令牌不同的非空令牌才重发，每次请求最多一次（CH-210）。
+  /// 401 后取别的标签页换发的新令牌（S-81-k，CH-208）；每次请求最多重发一次。
   final Future<String?> Function(String? failed)? renewToken;
   final String? _base;
   final http.Client _client;
@@ -125,10 +124,9 @@ class ChineseProgressSync {
 
   Future<void> flush() async {
     if (!enabled || _flushing) return;
-    final current = sessionToken!();
-    if (current == null || current.isEmpty) return;
-    var token = current;
-    if (_rejectedToken == current) return;
+    final token = sessionToken!();
+    if (token == null || token.isEmpty) return;
+    if (_rejectedToken == token) return;
     _flushing = true;
     try {
       for (final unit in _pending.keys.toList()) {
@@ -157,14 +155,13 @@ class ChineseProgressSync {
           if (res.statusCode == 401 && renewToken != null) {
             final fresh = await renewToken!(token);
             if (fresh != null && fresh.isNotEmpty && fresh != token) {
-              token = fresh;
               res = await send(fresh);
             }
           }
           if (res.statusCode >= 200 && res.statusCode < 300) {
             if (identical(_pending[unit], steps)) _pending.remove(unit);
           } else if (res.statusCode == 401) {
-            _rejectedToken = current;
+            _rejectedToken = token;
             return;
           } else if (res.statusCode == 400 || res.statusCode == 403) {
             _pending.remove(unit);

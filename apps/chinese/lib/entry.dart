@@ -196,8 +196,7 @@ Widget buildSubjectEntry({
     // CH-60-e：默认取 hub 注入的持久化存储（S-47-a），重启不清空；未注入时回退进程内存储。
     storage: storage ?? ProgressStorageHolder.current,
     masterySender:
-        masterySender ??
-        createMasterySender(
+        masterySender ?? createMasterySender(
           sessionToken: sessionToken,
           renewToken: renewToken,
         ),
