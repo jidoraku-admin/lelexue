@@ -3,18 +3,13 @@
     "format": "question-model v1，itemType=math.build（game-kit §10.5）",
     "subject": "math",
     "unit": "第 3 单元 毫米、分米和千米（人教版三年级上册）",
-    "note": "MA-13 第二批方块搭建 B4 条块搭长度 6 题；部件 1 毫米条、1 厘米条、1 分米条，单行 ≤10 槽；按总长度（毫米）判定；原创（0003）；status=draft"
+    "note": "MA-198 量具房：一组 5 题 5 种操作（measure 拼量 / estimate 先估后量 / exchange 换条 / compare 比长短 / limit 限块数）；部件 1 毫米条、1 厘米条、1 分米条，单行 ≤10 槽；按总长度（毫米）整数判定；设计见 docs/product/math-three-games-redesign.md 第三节；原创（0003）；status=draft"
   },
   "items": [
-    {"id": "math.g3.v1.u03.b001", "itemType": "math.build", "variant": "B4", "knowledgePoint": "math.g3.v1.u03.k001", "prompt": "请帮视视用 1 毫米条拼出 5 毫米长的小纸条。", "hint": "每一块都是 1 毫米，想想要几块。", "targetMm": 5, "allowedUnits": ["mm"]},
-    {"id": "math.g3.v1.u03.b002", "itemType": "math.build", "variant": "B4", "knowledgePoint": "math.g3.v1.u03.k001", "prompt": "搭出 3 厘米 5 毫米。", "hint": "先放厘米条，再补毫米条。", "targetMm": 35, "allowedUnits": ["mm", "cm"]},
-    {"id": "math.g3.v1.u03.b003", "itemType": "math.build", "variant": "B4", "knowledgePoint": "math.g3.v1.u03.k002", "prompt": "只用厘米条，拼出 1 分米。", "hint": "一块厘米条是 10 毫米，1 分米比一比。", "targetMm": 100, "allowedUnits": ["cm"]},
-    {"id": "math.g3.v1.u03.b004", "itemType": "math.build", "variant": "B4", "knowledgePoint": "math.g3.v1.u03.k002", "prompt": "用 1 分米条和厘米条，拼出 1 分米 4 厘米。", "hint": "大的先放，再补小的。", "targetMm": 140, "allowedUnits": ["cm", "dm"]},
-    {"id": "math.g3.v1.u03.b005", "itemType": "math.build", "variant": "B4", "knowledgePoint": "math.g3.v1.u03.k003", "prompt": "拼出 2 厘米 3 毫米，多几块也算对。", "hint": "厘米条和毫米条一起用。", "targetMm": 23, "allowedUnits": ["mm", "cm"]},
-    {"id": "math.g3.v1.u03.b006", "itemType": "math.build", "variant": "B4", "knowledgePoint": "math.g3.v1.u03.k003", "prompt": "搭出一条 1 分米 2 厘米 5 毫米长的彩带。", "hint": "三种条块都可以用，一种一种数。", "targetMm": 125, "allowedUnits": ["mm", "cm", "dm"]},
-    {"id": "math.g3.v1.u03.b007", "itemType": "math.build", "variant": "B4", "knowledgePoint": "math.g3.v1.u03.k003", "prompt": "只用厘米条，拼出 8 厘米，再想想是几毫米。", "hint": "每块厘米条 10 毫米。", "targetMm": 80, "allowedUnits": ["cm"]},
-    {"id": "math.g3.v1.u03.b008", "itemType": "math.build", "variant": "B4", "knowledgePoint": "math.g3.v1.u03.k004", "prompt": "铅笔盒长约 1 分米 5 厘米，用条块搭出它的长度。", "hint": "先放分米条，再补厘米条。", "targetMm": 150, "allowedUnits": ["cm", "dm"]},
-    {"id": "math.g3.v1.u03.b009", "itemType": "math.build", "variant": "B4", "knowledgePoint": "math.g3.v1.u03.k005", "prompt": "搭出一条比 1 分米长 3 厘米的纸条。", "hint": "1 分米是 10 厘米，再多 3 厘米。", "targetMm": 130, "allowedUnits": ["cm", "dm"]},
-    {"id": "math.g3.v1.u03.b010", "itemType": "math.build", "variant": "B4", "knowledgePoint": "math.g3.v1.u03.k001", "prompt": "小橡皮条长 1 厘米 8 毫米，用厘米条和毫米条把它搭出来。", "hint": "1 厘米条一块，再数几块 1 毫米条。", "targetMm": 18, "allowedUnits": ["mm", "cm"]}
+    {"id": "math.g3.v1.u03.b001", "itemType": "math.build", "variant": "B4", "mode": "measure", "knowledgePoint": "math.g3.v1.u03.k001", "prompt": "小橡皮摆在这里，拼出和它一样长的条。", "hint": "1 厘米条一块，再数几块 1 毫米条。", "object": {"name": "小橡皮", "icon": "🧽"}, "targetMm": 18, "allowedUnits": ["mm", "cm"]},
+    {"id": "math.g3.v1.u03.b002", "itemType": "math.build", "variant": "B4", "mode": "estimate", "knowledgePoint": "math.g3.v1.u03.k004", "prompt": "先估一估铅笔有多长，再用条块量一量。", "hint": "1 分米是 10 厘米，先放分米条再补厘米条。", "object": {"name": "铅笔", "icon": "✏️"}, "estimateOptions": ["约 17 毫米", "约 17 厘米", "约 17 分米"], "optionAnswer": 1, "targetMm": 170, "allowedUnits": ["cm", "dm"]},
+    {"id": "math.g3.v1.u03.b003", "itemType": "math.build", "variant": "B4", "mode": "exchange", "knowledgePoint": "math.g3.v1.u03.k002", "prompt": "只有厘米条：先拼出 1 分米，再把它们并成 1 块分米条。", "hint": "1 分米里有几个 1 厘米？", "targetMm": 100, "allowedUnits": ["cm", "dm"], "maxPieces": 1},
+    {"id": "math.g3.v1.u03.b004", "itemType": "math.build", "variant": "B4", "mode": "compare", "knowledgePoint": "math.g3.v1.u03.k005", "prompt": "分别拼出铅笔和语文书的长度，再比一比。", "hint": "把两条拼板上的条块一块一块对齐着看。", "object": {"name": "铅笔", "icon": "✏️"}, "compareObject": {"name": "语文书", "icon": "📘"}, "targetMm": 120, "compareTarget": 150, "allowedUnits": ["cm", "dm"], "estimateOptions": ["3 厘米", "30 厘米", "3 分米"], "optionAnswer": 0},
+    {"id": "math.g3.v1.u03.b005", "itemType": "math.build", "variant": "B4", "mode": "limit", "knowledgePoint": "math.g3.v1.u03.k003", "prompt": "搭出一条 1 分米 2 厘米 5 毫米长的彩带，最多只准用 8 块。", "hint": "先用大条块，三种条块各一种一种数。", "object": {"name": "彩带", "icon": "🎀"}, "targetMm": 125, "allowedUnits": ["mm", "cm", "dm"], "maxPieces": 8}
   ]
 }

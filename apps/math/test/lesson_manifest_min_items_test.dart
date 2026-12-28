@@ -100,9 +100,11 @@ void main() {
       for (final l in lessonsOfUnit(u)) {
         final total = l.kpIds.fold<int>(0, (s, id) => s + (counts[id] ?? 0));
         if (total > 0) {
+          // MA-198：第 3 单元条块搭长度改为「一组 5 题 5 种操作」，两课共用这一组，
+          // 每课只要求 ≥1 题（两课合计由 lesson_min_items_test 把关）。
           expect(
             total,
-            greaterThanOrEqualTo(3),
+            greaterThanOrEqualTo(u == 3 ? 1 : 3),
             reason: 'u$u 第 ${l.lessonNo} 课搭建类',
           );
         }
