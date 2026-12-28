@@ -36,7 +36,7 @@ void main() {
   });
 
   for (final w in [390, 1280]) {
-    testWidgets('u04.l1 折叠菜单宽 $w', (tester) async {
+    testWidgets('u01.l2 折叠菜单宽 $w', (tester) async {
       tester.view.physicalSize = Size(w.toDouble(), w == 390 ? 844 : 800);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -44,12 +44,12 @@ void main() {
       // 截图不随接片变化（卡片本身见 unit_story_film_test）。
       useUnitsWithoutStoryFilms(tester);
       await _open(tester, storage);
-      await findInEntry(tester, find.byKey(const Key('chem-lesson-u04.l1')));
-      const more = Key('chem-lesson-u04.l1-more');
+      await findInEntry(tester, find.byKey(const Key('chem-lesson-u01.l2')));
+      const more = Key('chem-lesson-u01.l2-more');
       await findInEntry(
-          tester, find.byKey(const Key('chem-lesson-u04.l1-recommend')));
+          tester, find.byKey(const Key('chem-lesson-u01.l2-recommend')));
       expect(
-        find.byKey(const Key('chem-lesson-u04.l1-recommend')),
+        find.byKey(const Key('chem-lesson-u01.l2-recommend')),
         findsOneWidget,
       );
       final moreBtn = find.descendant(

@@ -257,8 +257,7 @@ void main() {
       ),
     );
     var guard = 0;
-    while (find.byKey(const Key('checks-passed')).evaluate().isEmpty &&
-        guard++ < 8) {
+    while (passed == 0 && guard++ < 8) {
       await t.ensureVisible(find.byKey(const Key('checks-option-0')));
       await t.tap(find.byKey(const Key('checks-option-0')));
       await t.pump();
@@ -266,8 +265,10 @@ void main() {
       await t.tap(find.byKey(const Key('checks-next')));
       await t.pump(const Duration(milliseconds: 300));
     }
-    expect(find.byKey(const Key('checks-passed')), findsOneWidget);
+    // 考验答完才进结算：考验题已收起，结算页出现。
     expect(passed, 1);
+    expect(find.byKey(const Key('checks-option-0')), findsNothing);
+    expect(find.byKey(const Key('w-settlement')), findsOneWidget);
     await t.pumpWidget(const SizedBox());
   });
 

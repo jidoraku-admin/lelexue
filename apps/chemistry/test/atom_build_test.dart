@@ -107,4 +107,32 @@ void main() {
     await _check(t);
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
   });
+
+  testWidgets('搭离子题干写明目标离子；电子可一次加 5 个', (t) async {
+    await t.pumpWidget(
+      MaterialApp(
+        home: ParticleBenchPage(
+          scoring: ChemistryScoring(userId: UserId('u')),
+          task: _task('atom-u03-cl-ion'),
+        ),
+      ),
+    );
+    expect(
+      t.widget<Text>(find.byKey(const Key('particle-atom-goal'))).data,
+      contains('氯离子 Cl⁻'),
+    );
+    for (var i = 0; i < 3; i++) {
+      await t.ensureVisible(find.byKey(const Key('particle-plus5-e')));
+      await t.tap(find.byKey(const Key('particle-plus5-e')));
+      await t.pump();
+    }
+    expect(find.text('15'), findsWidgets);
+    await t.ensureVisible(find.byKey(const Key('particle-plus5-e')));
+    await t.tap(find.byKey(const Key('particle-plus5-e')));
+    await t.pump();
+    expect(
+      t.widget<Text>(find.byKey(const Key('particle-count-e'))).data,
+      '20',
+    );
+  });
 }

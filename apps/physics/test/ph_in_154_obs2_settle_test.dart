@@ -54,10 +54,14 @@ void main() {
           .widget<Slider>(find.byKey(const Key('pitch-slider')))
           .onChanged!(s.minLevel.toDouble());
       await tester.pump();
+      await tester.tap(find.byKey(const Key('pitch-pluck')));
+      await tester.pump();
       tester
           .widget<Slider>(find.byKey(const Key('pitch-slider')))
           .onChanged!(s.maxLevel.toDouble());
       await tester.pump();
+      await tester.tap(find.byKey(const Key('pitch-pluck')));
+      await tester.pumpAndSettle();
       final compare = find.byKey(const Key('pitch-compare'));
       await tester.ensureVisible(compare);
       await tester.tap(compare);
@@ -79,10 +83,16 @@ void main() {
     await tester.tap(find.byKey(const Key('boil-predict-constant')));
     await tester.pump();
     for (var i = 0; i < 5; i++) {
+      await tester.ensureVisible(find.byKey(const Key('boil-record')));
+      await tester.tap(find.byKey(const Key('boil-record')));
+      await tester.pump();
       await tester.ensureVisible(find.byKey(const Key('boil-next')));
       await tester.tap(find.byKey(const Key('boil-next')));
       await tester.pump();
     }
+    await tester.ensureVisible(find.byKey(const Key('boil-record')));
+    await tester.tap(find.byKey(const Key('boil-record')));
+    await tester.pump();
     final compare = find.byKey(const Key('boil-compare'));
     await tester.ensureVisible(compare);
     await tester.tap(compare);

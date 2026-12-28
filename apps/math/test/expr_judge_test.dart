@@ -40,28 +40,49 @@ void main() {
     }
   });
 
-  test('MA-107：不选括号的题，每张牌文字 = 正确次序下该步的左右数', () {
-    var checked = 0;
+  test('MA-192：不选括号的题，牌面只写原式里该运算符左右的数，不亮出次序', () {
     for (final it in items.where((i) => !i.askParens)) {
-      for (final l in traceSteps(it, it.order)!) {
-        final sym = l.op == '-' ? '−' : l.op;
+      for (var k = 0; k < it.opCount; k++) {
+        final sym = it.operatorAt(k) == '-' ? '−' : it.operatorAt(k);
         expect(
-          it.cardLabel(l.opIndex),
-          '${l.left} $sym ${l.right}',
+          it.cardLabel(k),
+          '${it.tokens[2 * k]} $sym ${it.tokens[2 * k + 2]}',
           reason: it.id,
         );
-        checked++;
       }
     }
-    expect(checked, greaterThan(20));
+    // 8 + 2 × 3：「+」牌写 8 + 2，不再写 8 + 6（那样先乘的答案就写在牌上了）。
     expect(
       items.firstWhere((i) => i.id.endsWith('e001')).cardLabel(0),
-      '8 + 6',
+      '8 + 2',
     );
     expect(
-      items.firstWhere((i) => i.id.endsWith('e006')).cardLabel(1),
-      '18 + 2',
+      items.firstWhere((i) => i.id.endsWith('e003')).cardLabel(1),
+      '6 − 4',
     );
+  });
+
+  test('MA-192：牌堆摆放次序固定但不等于正确次序，也不是同级等价次序', () {
+    for (final it in items) {
+      final d = exprDisplayOrder(it);
+      expect([...d]..sort(), [for (var k = 0; k < it.opCount; k++) k]);
+      expect(exprDisplayOrder(it), d, reason: '同一题每次一样 ${it.id}');
+      if (it.opCount >= 2) {
+        expect(d, isNot(it.order), reason: it.id);
+        if (it.opCount >= 3) {
+          for (final e in it.equivalentOrders) {
+            expect(d, isNot(e), reason: it.id);
+          }
+        }
+      }
+    }
+  });
+
+  test('MA-192：先放第 2 张牌时，第 1 步写的就是那张牌上的算式（不再把 14−4 当成 6−4）', () {
+    final it = items.firstWhere((i) => i.id.endsWith('e003')); // 20 − 6 − 4
+    final t = traceSteps(it, [1, 0])!;
+    expect(it.cardLabel(1), '6 − 4');
+    expect(t.first.text, '6 − 4 = 2');
   });
 
   test('运算牌：括号圈住的一段在牌上写成整体', () {

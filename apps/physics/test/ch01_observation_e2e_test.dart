@@ -73,6 +73,9 @@ void main() {
     final t = s.trialAt(last);
     expect(find.textContaining('用时 ${t.timeS} s'), findsWidgets);
     expect(find.textContaining('已用时 0.0 s / ${t.timeS} s'), findsOneWidget);
+    // 末档也要亲手放一次小车（PH-IN-163），之后才可对照。
+    await tester.tap(find.byKey(const Key('obs-sim-play')));
+    await tester.pump();
 
     // 看过两档后可对照，结论与判定一致。
     await tester.ensureVisible(find.byKey(const Key('obs-compare')));

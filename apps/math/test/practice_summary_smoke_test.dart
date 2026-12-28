@@ -20,7 +20,9 @@ void main() {
             .readAsStringSync(),
       ).firstWhere((i) => !i.foldable);
       await t.pumpWidget(
-        MaterialApp(home: Scaffold(body: NetPracticePage(items: [it]))),
+        MaterialApp(
+          home: Scaffold(body: NetPracticePage(items: [it])),
+        ),
       );
       await t.tap(find.byKey(const Key('net-cannot')));
       await t.pump();
@@ -40,8 +42,14 @@ void main() {
             .readAsStringSync(),
       ).firstWhere((i) => i.targetKind == LineKind.segment);
       await t.pumpWidget(
-        MaterialApp(home: Scaffold(body: GeometryPracticePage(items: [it]))),
+        MaterialApp(
+          home: Scaffold(body: GeometryPracticePage(items: [it])),
+        ),
       );
+      // 线段题起始是两端都延伸，要先把两端收回。
+      await t.tap(find.byKey(const Key('geometry-left')));
+      await t.tap(find.byKey(const Key('geometry-right')));
+      await t.pump();
       await t.tap(find.byKey(const Key('geometry-check')));
       await t.pump();
       await t.tap(find.byKey(const Key('geometry-next')));
