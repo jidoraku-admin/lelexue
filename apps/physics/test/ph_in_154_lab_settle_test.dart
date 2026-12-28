@@ -99,6 +99,25 @@ void main() {
     _expectReportedOnce(calls);
   });
 
+  testWidgets('第一章实验解谜：先没中后命中，结算不写「还没过」（PH-IN-159）', (t) async {
+    final src = File('assets/pep/g8a/data/ch01_lab_puzzle.json')
+        .readAsStringSync();
+    final calls = await _mount(t, Ch01LabPuzzlePage(source: src, onSolved: () {}));
+    // 默认坡度 0、起点 0 不在目标区间：先跑一次没中。
+    await t.tap(find.byKey(const Key('puzzle-run')));
+    await t.pump();
+    expect(find.byType(PhysicsSettlement), findsNothing);
+    t.widget<Slider>(find.byKey(const Key('puzzle-slope'))).onChanged!(1);
+    await t.pump();
+    t.widget<Slider>(find.byKey(const Key('puzzle-start'))).onChanged!(1);
+    await t.pump();
+    await t.tap(find.byKey(const Key('puzzle-run')));
+    await t.pump();
+    _expectReportedOnce(calls);
+    expect(find.textContaining('还没过'), findsNothing);
+    expect(find.textContaining('命中目标'), findsOneWidget);
+  });
+
   testWidgets('斜面测速台：算完三问后上报', (t) async {
     final calls = await _mount(t, P2SlopeLabPage(texts: _texts));
     await measureP2(t);
