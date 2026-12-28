@@ -1,0 +1,21 @@
+{
+  "title": "原子模型：用实验现象检验三种模型",
+  "knowledgePointId": "chemistry.g9.v1.u03.k004",
+  "level": 2,
+  "note": "课本实践活动2：用橡皮泥、绿豆、小米等做道尔顿、汤姆孙、卢瑟福三种原子模型，说明实验、推理和假说的作用。这里把做模型改成点选，再用实验现象检验，只是示意。",
+  "models": [
+    {"id": "dalton", "name": "实心球模型（道尔顿）", "desc": "原子是一个不可再分的实心小球"},
+    {"id": "thomson", "name": "枣糕模型（汤姆孙）", "desc": "原子是带正电的球，带负电的电子嵌在里面，像枣糕里的枣"},
+    {"id": "rutherford", "name": "核式模型（卢瑟福）", "desc": "原子中心有体积很小、带正电的原子核，电子在核外运动"}
+  ],
+  "phenomena": [
+    {"id": "neutral", "name": "整个原子不显电性", "desc": "物质通常不显电性，原子也不带电。", "explains": {"dalton": true, "thomson": true, "rutherford": true},
+     "why": {"dalton": "实心球本身不带电，说得通。", "thomson": "正电和负电一样多，抵消了，说得通。", "rutherford": "核的正电和电子的负电一样多，抵消了，说得通。"}},
+    {"id": "electron", "name": "发现了比原子小得多、带负电的电子", "desc": "实验证明原子里有带负电的更小粒子——电子。", "explains": {"dalton": false, "thomson": true, "rutherford": true},
+     "why": {"dalton": "实心球不可再分，里面不会有更小的粒子，说不通。", "thomson": "电子嵌在原子里，说得通。", "rutherford": "电子在核外运动，说得通。"}},
+    {"id": "alpha", "name": "α 粒子轰击金箔：绝大多数直接穿过，少数发生大角度偏转，极少数被弹回", "desc": "1909 年的 α 粒子散射实验现象。", "explains": {"dalton": false, "thomson": false, "rutherford": true},
+     "why": {"dalton": "原子是实心的，α 粒子大多数应该被挡住，说不通。", "thomson": "正电均匀分布，α 粒子不会被大角度弹回，说不通。", "rutherford": "原子内大部分是空的，所以绝大多数穿过；中心的小核带正电又很集中，少数粒子靠近它才会偏转或弹回，说得通。"}}
+  ],
+  "finalModel": "rutherford",
+  "explain": "科学家通过实验得到现象，再推理、提出模型（假说），新的实验现象解释不了旧模型，模型就要修改：实心球不能解释电子的发现，枣糕模型不能解释 α 粒子散射，核式结构才都说得通。"
+}
