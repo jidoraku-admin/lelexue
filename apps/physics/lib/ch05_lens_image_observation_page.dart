@@ -1,6 +1,7 @@
 // 第五章「凸透镜成像的规律」观测关页面：先预测档位 A 的成像性质，调节至少 3 档后对照。
 // 模拟当前用 widget 回退绘制（设计 2.2：S-12-d 未登记时回退 widget）。
 import 'core/catalog.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
@@ -77,7 +78,10 @@ class _Ch05LensImageObservationPageState
     final firstResult = d.resultFor(first);
     return LessonScaffold(
       subject: 'physics',
-      title: d.text('title', {'unit': PhysicsCatalog.current.unit(5).title, 'lesson': PhysicsCatalog.current.unit(5).lessons[2].title}),
+      title: d.text('title', {
+        'unit': PhysicsCatalog.current.unit(5).title,
+        'lesson': PhysicsCatalog.current.unit(5).lessons[2].title,
+      }),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
@@ -108,7 +112,10 @@ class _Ch05LensImageObservationPageState
           Wrap(
             spacing: 8,
             children: [
-              for (final (v, t) in [(true, d.text('upright')), (false, d.text('inverted'))])
+              for (final (v, t) in [
+                (true, d.text('upright')),
+                (false, d.text('inverted')),
+              ])
                 ChoiceChip(
                   key: Key('lens-upright-$v'),
                   label: Text(t),
@@ -123,7 +130,10 @@ class _Ch05LensImageObservationPageState
           Wrap(
             spacing: 8,
             children: [
-              for (final (v, t) in [(false, d.text('realImage')), (true, d.text('virtualImage'))])
+              for (final (v, t) in [
+                (false, d.text('realImage')),
+                (true, d.text('virtualImage')),
+              ])
                 ChoiceChip(
                   key: Key('lens-virtual-$v'),
                   label: Text(t),
@@ -150,7 +160,12 @@ class _Ch05LensImageObservationPageState
                 for (final s in d.stages)
                   ChoiceChip(
                     key: Key('lens-set-${s.label}'),
-                    label: Text(d.text('stageChip', {'label': s.label, 'object': s.object})),
+                    label: Text(
+                      d.text('stageChip', {
+                        'label': s.label,
+                        'object': s.object,
+                      }),
+                    ),
                     selected: _stage == s.label,
                     onSelected: _compared
                         ? null
@@ -200,7 +215,15 @@ class _Ch05LensImageObservationPageState
             ),
           ),
         ),
-        Text(d.text('reading', {'object': s.object, 'result': d.describe(r), 'where': where})),
+        Text(
+          d.text('reading', {
+            'object': s.object,
+            'result': d.describe(r),
+            'where': where,
+          }),
+        ),
+        // 每一档都直说本档的成像规律（PH-IN-180）。
+        Text(d.rule(s.object), key: const Key('lens-rule')),
       ],
     );
   }
@@ -212,13 +235,15 @@ class _Ch05LensImageObservationPageState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (!all)
-          Text(d.text('correctItems', {
-            'items': [
-              if (j.size) d.text('itemSize'),
-              if (j.upright) d.text('itemUpright'),
-              if (j.virtual) d.text('itemVirtual'),
-            ].join(d.text('itemSep')),
-          })),
+          Text(
+            d.text('correctItems', {
+              'items': [
+                if (j.size) d.text('itemSize'),
+                if (j.upright) d.text('itemUpright'),
+                if (j.virtual) d.text('itemVirtual'),
+              ].join(d.text('itemSep')),
+            }),
+          ),
         Text(d.conclusion(all, r, object: d.stages.first.object)),
         PhysicsSettlement(
           key: const Key('ch5l-settlement'),
@@ -264,7 +289,11 @@ class _LensPainter extends CustomPainter {
       ..strokeWidth = 1;
     // 主光轴与透镜
     canvas.drawLine(Offset(8, y), Offset(size.width - 8, y), thin);
-    canvas.drawLine(Offset(mid, 4), Offset(mid, size.height - 4), line..strokeWidth = 3);
+    canvas.drawLine(
+      Offset(mid, 4),
+      Offset(mid, size.height - 4),
+      line..strokeWidth = 3,
+    );
     line.strokeWidth = 2;
     // 焦点 F、2F 小刻度
     for (final k in [1, 2]) {
@@ -306,9 +335,27 @@ class _LensPainter extends CustomPainter {
       // 光线 2：过光心的光线直接射向像尖方向。
       final center = Offset(mid, y);
       if (dashed) {
-        canvas.drawLine(lensTop, Offset(size.width - 8, y - h + (size.width - 8 - mid) * (itip.dy - lensTop.dy) / (itip.dx - mid)), line);
+        canvas.drawLine(
+          lensTop,
+          Offset(
+            size.width - 8,
+            y -
+                h +
+                (size.width - 8 - mid) *
+                    (itip.dy - lensTop.dy) /
+                    (itip.dx - mid),
+          ),
+          line,
+        );
         _dashed(canvas, lensTop, itip, thin);
-        canvas.drawLine(tip, Offset(size.width - 8, y + (size.width - 8 - ox) * (center.dy - tip.dy) / (mid - ox)), line);
+        canvas.drawLine(
+          tip,
+          Offset(
+            size.width - 8,
+            y + (size.width - 8 - ox) * (center.dy - tip.dy) / (mid - ox),
+          ),
+          line,
+        );
         _dashed(canvas, center, itip, thin);
       } else {
         canvas.drawLine(lensTop, itip, line);
@@ -318,7 +365,11 @@ class _LensPainter extends CustomPainter {
         canvas,
         Offset(ix, y),
         itip,
-        dashed ? (Paint()..color = color.withValues(alpha: 0.6)..strokeWidth = 2) : line,
+        dashed
+            ? (Paint()
+                ..color = color.withValues(alpha: 0.6)
+                ..strokeWidth = 2)
+            : line,
         dashed: dashed,
       );
     } else {
@@ -329,7 +380,13 @@ class _LensPainter extends CustomPainter {
     }
   }
 
-  void _arrow(Canvas c, Offset from, Offset to, Paint p, {bool dashed = false}) {
+  void _arrow(
+    Canvas c,
+    Offset from,
+    Offset to,
+    Paint p, {
+    bool dashed = false,
+  }) {
     if (dashed) {
       _dashed(c, from, to, p);
     } else {
