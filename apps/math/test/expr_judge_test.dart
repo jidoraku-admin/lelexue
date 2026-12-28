@@ -112,9 +112,13 @@ void main() {
   });
 
   test('同级运算：从左往右与允许的等价次序都对，多余次序不对', () {
-    final it = byTokens('10+5-3');
-    expect(judgeExpr(it, [0, 1], null).correct, isTrue);
-    expect(judgeExpr(it, [1, 0], null).correct, isTrue);
+    final it = byTokens('4×3+5×2');
+    expect(judgeExpr(it, [0, 2, 1], null).correct, isTrue);
+    expect(judgeExpr(it, [2, 0, 1], null).correct, isTrue);
+    // 只有加减且先后会改变结果的题：先算后面两个就不对（MA-192：不能靠蒙）。
+    final minusPlus = byTokens('40-15+9');
+    expect(judgeExpr(minusPlus, [0, 1], null).correct, isTrue);
+    expect(judgeExpr(minusPlus, [1, 0], null).correct, isFalse);
     final three = byTokens('5+3×4-2');
     expect(judgeExpr(three, [1, 0, 2], null).correct, isTrue);
     expect(judgeExpr(three, [1, 2, 0], null).correct, isTrue);

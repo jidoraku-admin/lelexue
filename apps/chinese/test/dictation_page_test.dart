@@ -96,6 +96,21 @@ void main() {
     );
   });
 
+  testWidgets('CH-213：只给 onSpeakChar 也出喇叭，点一下读出要写的那个字', (t) async {
+    final chars = <String>[];
+    await t.pumpWidget(
+      MaterialApp(
+        home: DictationPage(
+          cards: [_c('清', '清水'), _c('晴', '晴天')],
+          onSpeakChar: chars.add,
+        ),
+      ),
+    );
+    expect(find.byKey(const ValueKey('dictation-pinyin')), findsNothing);
+    await t.tap(find.byKey(const ValueKey('dictation-speak')));
+    expect(chars, ['清']);
+  });
+
   testWidgets('CH-136 ④：没有录音时改看拼音写字，仍可走完', (t) async {
     await t.pumpWidget(
       MaterialApp(home: DictationPage(cards: [_c('清', '清水')])),

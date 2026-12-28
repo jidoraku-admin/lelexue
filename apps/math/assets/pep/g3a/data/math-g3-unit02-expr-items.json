@@ -102,6 +102,40 @@
    "hint": "先分，再减。乘除和加减在一起，先看乘除。"
   },
   {
+   "id": "math.g3.v1.u02.e034",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k005",
+   "prompt": "把分步算式合并成一个综合算式 18 ÷ 3 + 4 × 2，三步怎么排？",
+   "tokens": [
+    "18",
+    "÷",
+    "3",
+    "+",
+    "4",
+    "×",
+    "2"
+   ],
+   "order": [
+    0,
+    2,
+    1
+   ],
+   "steps": [
+    6,
+    8,
+    14
+   ],
+   "hint": "先算两个乘除，最后再加。",
+   "equivalentOrders": [
+    [
+     2,
+     0,
+     1
+    ]
+   ]
+  },
+  {
    "id": "math.g3.v1.u02.e005",
    "itemType": "math.build",
    "variant": "expr_order",
@@ -123,6 +157,33 @@
     16
    ],
    "hint": "除法比减法先算。"
+  },
+  {
+   "id": "math.g3.v1.u02.e035",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k006",
+   "prompt": "小华算 7 + 12 ÷ 3 × 2，先后顺序排一排，看看结果。",
+   "tokens": [
+    "7",
+    "+",
+    "12",
+    "÷",
+    "3",
+    "×",
+    "2"
+   ],
+   "order": [
+    1,
+    2,
+    0
+   ],
+   "steps": [
+    4,
+    8,
+    15
+   ],
+   "hint": "先从左往右算乘除，最后加。"
   },
   {
    "id": "math.g3.v1.u02.e006",
@@ -179,29 +240,23 @@
    "itemType": "math.build",
    "variant": "expr_order",
    "knowledgePoint": "math.g3.v1.u02.k007",
-   "prompt": "先有 10 个，又来 5 个，再用掉 3 个。",
+   "prompt": "停车场有 40 辆车，先开走 15 辆，又开来 9 辆。",
    "tokens": [
-    "10",
-    "+",
-    "5",
+    "40",
     "-",
-    "3"
+    "15",
+    "+",
+    "9"
    ],
    "order": [
     0,
     1
    ],
    "steps": [
-    15,
-    12
+    25,
+    34
    ],
-   "hint": "只有加减，从左往右最稳；先算后两个也对。",
-   "equivalentOrders": [
-    [
-     1,
-     0
-    ]
-   ]
+   "hint": "只有加减，要从左往右算；先算后面两个，结果就不一样了。"
   },
   {
    "id": "math.g3.v1.u02.e009",
@@ -549,29 +604,23 @@
    "itemType": "math.build",
    "variant": "expr_order",
    "knowledgePoint": "math.g3.v1.u02.k007",
-   "prompt": "原有 30 个，又来 12 个，再卖出 8 个。",
+   "prompt": "仓库原有 60 箱，卖出 25 箱，又运来 10 箱。",
    "tokens": [
-    "30",
-    "+",
-    "12",
+    "60",
     "-",
-    "8"
+    "25",
+    "+",
+    "10"
    ],
    "order": [
     0,
     1
    ],
    "steps": [
-    42,
-    34
+    35,
+    45
    ],
-   "hint": "只有加减，从左往右最稳；先算后两个也对。",
-   "equivalentOrders": [
-    [
-     1,
-     0
-    ]
-   ]
+   "hint": "只有加减，要从左往右算；先算后面两个，结果就不一样了。"
   },
   {
    "id": "math.g3.v1.u02.e021",
