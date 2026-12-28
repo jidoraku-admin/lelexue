@@ -16,9 +16,12 @@ class MirrorReading {
 }
 
 class MirrorQuestion {
-  const MirrorQuestion(this.q, this.options, this.answer);
+  const MirrorQuestion(this.q, this.options, this.answer, [this.why = '']);
 
   final String q;
+
+  /// 答错时的讲解（为空只给正确答案）。
+  final String why;
   final List<String> options;
   final int answer;
 
@@ -126,5 +129,10 @@ MirrorQuestion _mirrorQ(Map q) {
   final sh = shuffleOptions(q['q'] as String, [
     for (final o in q['options'] as List) o as String,
   ], (q['answer'] as num).toInt());
-  return MirrorQuestion(q['q'] as String, sh.options, sh.answer);
+  return MirrorQuestion(
+    q['q'] as String,
+    sh.options,
+    sh.answer,
+    (q['why'] as String?) ?? '',
+  );
 }

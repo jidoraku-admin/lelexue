@@ -188,7 +188,8 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
             Text(
               q.isCorrect(_picked!)
                   ? d.text('correct')
-                  : d.text('wrong', {'answer': q.options[q.answer]}),
+                  : d.text('wrong', {'answer': q.options[q.answer]}) +
+                        (q.why.isEmpty ? '' : ' ${q.why}'),
             ),
             LxButton.primary(
               key: const Key('mirror-series-next'),
