@@ -160,7 +160,7 @@ void main() {
     for (final k in heatControlTextKeys) {
       expect(d.text(k), isNotEmpty);
     }
-    expect(d.scenes.length, 5);
+    expect(d.scenes.length, 10);
     final noKey = jsonDecode(src) as Map<String, dynamic>;
     (noKey['texts'] as Map).remove('ask');
     expect(
