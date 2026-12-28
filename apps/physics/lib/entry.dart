@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-
 import 'pitch_studio/pitch_studio_page.dart';
 import 'learn/learn_sim_registry.dart';
 
@@ -20,8 +19,7 @@ import 'package:shared/explain/explain.dart';
 import 'learn/learn_explain.dart';
 import 'physics_toast.dart';
 import 'boss/basket_boss.dart';
-import 'story/story_chain.dart'
-    show echoAnimationKey, echoServiceFor;
+import 'story/story_chain.dart' show echoAnimationKey, echoServiceFor;
 import 'concept_ops/color_bench_page.dart';
 import 'concept_ops/density_lab_page.dart';
 import 'concept_ops/lens_bench_page.dart';
@@ -445,41 +443,41 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
             ),
           ]),
           child: ChoiceLevelPage(
-          lampTexts: lampTexts,
-          level: lesson == null
-              ? level
-              : level.forLesson(lessonKey(chapter, lesson)),
-          onGoLearn:
-              lesson != null && _learn.containsKey(lessonKey(chapter, lesson))
-              ? (screen) => _openLearn(chapter, lesson, screen: screen)
-              : null,
-          initialIndex: lesson == null
-              ? 0
-              : _progress.partial[lessonStepKey(chapter, lesson, level.id)] ??
-                    0,
-          onProgress: lesson == null
-              ? null
-              : (n) {
-                  if (mounted) {
-                    _update(
-                      _progress.withPartial(
-                        lessonStepKey(chapter, lesson, level.id),
-                        n,
-                      ),
-                    );
-                  }
-                },
-          onFinished: lesson == null
-              ? null
-              : () {
-                  if (mounted) {
-                    _update(
-                      _progress.withLessonStep(chapter, lesson, level.id),
-                    );
-                  }
-                },
-          story: story,
-        ),
+            lampTexts: lampTexts,
+            level: lesson == null
+                ? level
+                : level.forLesson(lessonKey(chapter, lesson)),
+            onGoLearn:
+                lesson != null && _learn.containsKey(lessonKey(chapter, lesson))
+                ? (screen) => _openLearn(chapter, lesson, screen: screen)
+                : null,
+            initialIndex: lesson == null
+                ? 0
+                : _progress.partial[lessonStepKey(chapter, lesson, level.id)] ??
+                      0,
+            onProgress: lesson == null
+                ? null
+                : (n) {
+                    if (mounted) {
+                      _update(
+                        _progress.withPartial(
+                          lessonStepKey(chapter, lesson, level.id),
+                          n,
+                        ),
+                      );
+                    }
+                  },
+            onFinished: lesson == null
+                ? null
+                : () {
+                    if (mounted) {
+                      _update(
+                        _progress.withLessonStep(chapter, lesson, level.id),
+                      );
+                    }
+                  },
+            story: story,
+          ),
         ),
       ),
     );
@@ -1271,7 +1269,8 @@ class GameBossState extends State<GameBoss> {
       );
     } on Object {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(physicsToast('练一练暂时没有加载出来，请稍后再试。'));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(physicsToast('练一练暂时没有加载出来，请稍后再试。'));
     }
   }
 
@@ -1366,12 +1365,17 @@ final Map<String, Widget Function()> _pageRegistry = {
   // PH-IN-73：第三章第 2、3 课的练直接落在控温台对应场景（熔化→蜡/冰，沸腾→保持沸腾）。
   't4_curve_melt': () => _CheckedGame(
     'heat_control',
-    (c, f) =>
-        T4CurvePage(check: c, onCheckPassed: f, sceneIds: const ['ice', 'wax', 'freeze']),
+    (c, f) => T4CurvePage(
+      check: c,
+      onCheckPassed: f,
+      sceneIds: const ['ice', 'wax', 'freeze'],
+      checkSeed: 2,
+    ),
   ),
   't4_curve_boil': () => _CheckedGame(
     'heat_control',
-    (c, f) => T4CurvePage(check: c, onCheckPassed: f, sceneId: 'keep'),
+    (c, f) =>
+        T4CurvePage(check: c, onCheckPassed: f, sceneId: 'keep', checkSeed: 1),
   ),
   't4_state_conveyor': () => const StateConveyorPage(),
   // 第六章第 1 课（质量）的练：只称质量（天平读数，砝码加游码），不再与测密度同一场景。
