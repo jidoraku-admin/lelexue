@@ -46,7 +46,7 @@ void main() {
     expect(find.textContaining('第 2 / 5 题'), findsOneWidget);
   });
 
-  testWidgets('P2 漏写单位时提示，不进入下一题', (tester) async {
+  testWidgets('P2 漏写单位时提示，不记错也不进入下一题', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: P2SpeedPage(questions: p2SpeedQuestions, texts: ch01.p2Texts),
@@ -59,7 +59,8 @@ void main() {
     await tester.tap(find.text('确认'));
     await tester.pump();
     expect(find.textContaining('别忘了写单位'), findsOneWidget);
-    expect(find.text('下一题'), findsOneWidget);
+    expect(find.text('下一题'), findsNothing);
+    expect(find.text('确认'), findsOneWidget);
   });
 
   testWidgets('从入口进入 P1 首关', (tester) async {
