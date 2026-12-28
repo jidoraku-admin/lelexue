@@ -407,7 +407,7 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
               for (var i = 0; i < _placed.length; i++)
                 Semantics(
                   button: true,
-                  label: '撤回${lengthBarLabel[_placed[i]]}',
+                  label: '撤回这根${_unitShort[_placed[i]]}条',
                   child: InkWell(
                     key: Key('length-placed-$i'),
                     onTap: () => _removeAt(i),
