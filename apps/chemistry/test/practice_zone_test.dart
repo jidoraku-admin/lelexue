@@ -19,6 +19,8 @@ Map<String, String> _levelKp() {
   for (final f in [
     'chemistry_fragment_words.json',
     'chemistry_triple_match.json',
+    // 只考「情境对应规则」的倒水分类关也可标练一练（如 ps-u01-kp005）。
+    'chemistry_pour_sort.json',
   ]) {
     final m = jsonDecode(File('$_data$f').readAsStringSync()) as Map;
     for (final l in m['levels'] as List) {
@@ -29,7 +31,7 @@ Map<String, String> _levelKp() {
 }
 
 void main() {
-  test('practiceIds：每个 id 都是本课知识点下真实存在的碎片拼词或三合一关卡，且不跨课重复', () {
+  test('practiceIds：每个 id 都是本课知识点下真实存在的碎片拼词、三合一或倒水分类关卡，且不跨课重复', () {
     final kp = _levelKp();
     final seen = <String>{};
     var total = 0;
