@@ -43,9 +43,36 @@ KnowledgeRule findAngleKnowledge(String prompt) {
   return (title: '认识直角', explanation: '直角像书本的角，方方正正；用三角尺的直角比一比，正好重合的才是直角。');
 }
 
-KnowledgeRule fractionOpsKnowledge(String prompt) => prompt.contains('拿走')
-    ? (title: '同分母分数相减', explanation: '分母相同，把份数相减就行，分母不变。如 5/8 去掉 2/8，还剩 3/8。')
-    : (title: '同分母分数相加', explanation: '分母相同，把份数相加就行，分母不变。如 3/8 加 2/8 是 5/8。');
+KnowledgeRule fractionOpsKnowledge(String prompt) {
+  if (prompt.contains('对不对')) {
+    return (
+      title: '验算同分母分数的加减',
+      explanation: '同分母分数相加减，分母不变，只把份数相加或相减。如 2/5 加 1/5 是 3/5，不是 3/10。',
+    );
+  }
+  if (prompt.contains('刚好把整条涂满')) {
+    return (
+      title: '几分之几加几分之几等于 1',
+      explanation: '一整条平均分成几份，涂满就是几份都涂上，也就是 1。如 3/8 再加 5/8 就是 8/8，等于 1。',
+    );
+  }
+  if (prompt.contains('从短到长')) {
+    return (
+      title: '同分母分数比大小',
+      explanation: '分母相同时，涂的份数越多，分数越大。如 5/6 比 3/6 大，3/6 比 2/6 大。',
+    );
+  }
+  if (prompt.contains('拿走')) {
+    return (
+      title: '同分母分数相减',
+      explanation: '分母相同，把份数相减就行，分母不变。如 5/8 去掉 2/8，还剩 3/8。',
+    );
+  }
+  return (
+    title: '同分母分数相加',
+    explanation: '分母相同，把份数相加就行，分母不变。如 3/8 加 2/8 是 5/8。',
+  );
+}
 
 KnowledgeRule tileKnowledge(String prompt) => prompt.contains('/')
     ? (

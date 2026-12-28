@@ -1,72 +1,224 @@
 {
-  "id": "ch03-melting-observation",
-  "ui": {
-    "loadFailed": "关卡数据读取失败，请稍后再试。",
-    "settleTitle": "结算",
-    "resultTemplate": "答对 {correct} / {total} 题",
-    "next": "下一题",
-    "finish": "结算",
-    "questionTitle": "小题 {n}",
-    "correct": "回答正确。",
-    "wrongTemplate": "回答不对，正确答案：{answer}。",
-    "observeSuffix": "（观测）",
-    "promptTemplate": "灯灯：匀速加热{substance}，熔化过程中温度会怎样变化？（情境为界面模拟）",
-    "predictionTemplate": "你的预测：{label}。",
-    "step": "前进 1 分钟",
-    "skip": "快进到最后一分钟",
-    "minuteTemplate": "第 {minute} 分钟：{temp} ℃，状态：{state}",
-    "compare": "对照预测",
-    "plateau": "平台段：温度不变",
-    "trendRising": "一直升高",
-    "trendPlateau": "中间有一段不变",
-    "trendFallThenRise": "先升后降",
-    "stateSoftening": "逐渐变软",
-    "stateLiquid": "液",
-    "stateSolid": "固",
-    "stateMixed": "固液共存",
-    "factAmorphous": "温度一直变化，没有固定熔点（非晶体）。",
-    "factCrystal": "第 {from}–{to} 分钟温度不变，为 {point} ℃（固定熔点，晶体）。",
-    "conclusionRight": "预测正确。{fact}",
-    "conclusionWrong": "预测与曲线不一致。{fact} 想一想：吸收的热量用在了哪里？"
+ "id": "ch03-melting-observation",
+ "ui": {
+  "loadFailed": "关卡数据读取失败，请稍后再试。",
+  "settleTitle": "结算",
+  "resultTemplate": "答对 {correct} / {total} 题",
+  "next": "下一题",
+  "finish": "结算",
+  "questionTitle": "小题 {n}",
+  "correct": "回答正确。",
+  "wrongTemplate": "回答不对，正确答案：{answer}。",
+  "observeSuffix": "（观测）",
+  "promptTemplate": "灯灯：匀速加热{substance}，熔化过程中温度会怎样变化？（情境为界面模拟）",
+  "predictionTemplate": "你的预测：{label}。",
+  "step": "继续加热 1 分钟",
+  "skip": "快进到最后一分钟",
+  "minuteTemplate": "第 {minute} 分钟：{temp} ℃，状态：{state}",
+  "compare": "对照预测",
+  "plateau": "平台段：温度不变",
+  "trendRising": "一直升高",
+  "trendPlateau": "中间有一段不变",
+  "trendFallThenRise": "先升后降",
+  "stateSoftening": "逐渐变软",
+  "stateLiquid": "液",
+  "stateSolid": "固",
+  "stateMixed": "固液共存",
+  "factAmorphous": "温度一直变化，没有固定熔点（非晶体）。",
+  "factCrystal": "第 {from}–{to} 分钟温度不变，为 {point} ℃（固定熔点，晶体）。",
+  "conclusionRight": "预测正确。{fact}",
+  "conclusionWrong": "预测与曲线不一致。{fact} 想一想：吸收的热量用在了哪里？",
+  "recordHint": "每过一分钟，先读温度计，再点「记下温度」在图上描一个点；记下了才能继续加热。",
+  "record": "记下这一分钟的温度"
+ },
+ "curves": [
+  {
+   "substance": "海波（升温熔化）",
+   "kind": "crystal",
+   "points": [
+    [
+     0,
+     30
+    ],
+    [
+     1,
+     36
+    ],
+    [
+     2,
+     42
+    ],
+    [
+     3,
+     48
+    ],
+    [
+     4,
+     48
+    ],
+    [
+     5,
+     48
+    ],
+    [
+     6,
+     48
+    ],
+    [
+     7,
+     54
+    ],
+    [
+     8,
+     60
+    ],
+    [
+     9,
+     66
+    ],
+    [
+     10,
+     72
+    ]
+   ]
   },
-  "curves": [
-    {
-      "substance": "海波（升温熔化）",
-      "kind": "crystal",
-      "points": [[0, 30], [1, 36], [2, 42], [3, 48], [4, 48], [5, 48], [6, 48], [7, 54], [8, 60], [9, 66], [10, 72]]
-    },
-    {
-      "substance": "石蜡（升温熔化）",
-      "kind": "amorphous",
-      "points": [[0, 30], [1, 34], [2, 38], [3, 42], [4, 46], [5, 50], [6, 54], [7, 58], [8, 62], [9, 66], [10, 70]]
-    },
-    {
-      "substance": "海波（降温凝固）",
-      "kind": "crystal",
-      "points": [[0, 72], [1, 66], [2, 60], [3, 54], [4, 48], [5, 48], [6, 48], [7, 48], [8, 42], [9, 36], [10, 30]]
-    }
-  ],
-  "questions": [
-    {
-      "id": "mp",
-      "prompt": "海波熔化时，温度保持在多少摄氏度不变？（熔点）",
-      "options": ["42 ℃", "48 ℃", "54 ℃", "72 ℃"],
-      "correctIndex": 1,
-      "curveIndex": 0
-    },
-    {
-      "id": "kind",
-      "prompt": "加热石蜡时温度一直上升、没有固定熔点，它属于哪一类？",
-      "options": ["晶体", "非晶体", "都不是", "无法判断"],
-      "correctIndex": 1,
-      "curveIndex": 1
-    },
-    {
-      "id": "fp",
-      "prompt": "海波降温凝固时，温度保持不变的那一段对应多少摄氏度？（凝固点）",
-      "options": ["30 ℃", "42 ℃", "48 ℃", "72 ℃"],
-      "correctIndex": 2,
-      "curveIndex": 2
-    }
-  ]
+  {
+   "substance": "石蜡（升温熔化）",
+   "kind": "amorphous",
+   "points": [
+    [
+     0,
+     30
+    ],
+    [
+     1,
+     34
+    ],
+    [
+     2,
+     38
+    ],
+    [
+     3,
+     42
+    ],
+    [
+     4,
+     46
+    ],
+    [
+     5,
+     50
+    ],
+    [
+     6,
+     54
+    ],
+    [
+     7,
+     58
+    ],
+    [
+     8,
+     62
+    ],
+    [
+     9,
+     66
+    ],
+    [
+     10,
+     70
+    ]
+   ]
+  },
+  {
+   "substance": "海波（降温凝固）",
+   "kind": "crystal",
+   "points": [
+    [
+     0,
+     72
+    ],
+    [
+     1,
+     66
+    ],
+    [
+     2,
+     60
+    ],
+    [
+     3,
+     54
+    ],
+    [
+     4,
+     48
+    ],
+    [
+     5,
+     48
+    ],
+    [
+     6,
+     48
+    ],
+    [
+     7,
+     48
+    ],
+    [
+     8,
+     42
+    ],
+    [
+     9,
+     36
+    ],
+    [
+     10,
+     30
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "mp",
+   "prompt": "海波熔化时，温度保持在多少摄氏度不变？（熔点）",
+   "options": [
+    "42 ℃",
+    "48 ℃",
+    "54 ℃",
+    "72 ℃"
+   ],
+   "correctIndex": 1,
+   "curveIndex": 0
+  },
+  {
+   "id": "kind",
+   "prompt": "加热石蜡时温度一直上升、没有固定熔点，它属于哪一类？",
+   "options": [
+    "晶体",
+    "非晶体",
+    "都不是",
+    "无法判断"
+   ],
+   "correctIndex": 1,
+   "curveIndex": 1
+  },
+  {
+   "id": "fp",
+   "prompt": "海波降温凝固时，温度保持不变的那一段对应多少摄氏度？（凝固点）",
+   "options": [
+    "30 ℃",
+    "42 ℃",
+    "48 ℃",
+    "72 ℃"
+   ],
+   "correctIndex": 2,
+   "curveIndex": 2
+  }
+ ]
 }

@@ -42,6 +42,19 @@ void main() {
     expect(cfg!.questions.every((q) => q.sentence.endsWith('___')), isTrue);
   });
 
+  test('CH-213：近义词题每题 3 个像样的选项，答案不全在同一位置', () {
+    final g = groups.firstWhere((g) => g.id == 'synonym-u8');
+    expect(g.items.length, 5);
+    for (final i in g.items) {
+      expect(i.options.length, 3, reason: i.id);
+      expect(i.options.toSet().length, 3, reason: i.id);
+      expect(i.options, contains(i.answer), reason: i.id);
+    }
+    final cfg = buildTextbookPointFillConfig(g, (_) {})!;
+    final pos = {for (final q in cfg.questions) q.options.indexOf(q.answer)};
+    expect(pos.length, greaterThan(1));
+  });
+
   test('连线组没有句中选词题，返回 null', () {
     final dict = groups.firstWhere((g) => g.id == 'dict-lookup-u3');
     expect(buildTextbookPointFillConfig(dict, (_) {}), isNull);

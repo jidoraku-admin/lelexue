@@ -7,6 +7,7 @@ import 'package:lelexue_physics/ch04_reflection_observation_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'support/refl_measure.dart';
 import 'support/settlement_expect.dart';
 
 void main() {
@@ -26,7 +27,7 @@ void main() {
   });
 
   test('观测页文案来自数据，缺键解析即报错', () {
-    expect(data.text('adjustHint'), '调节入射角（至少试 2 档）：');
+    expect(data.text('adjustHint'), startsWith('自己转动激光笔'));
     expect(data.relationLabel(AngleRelation.equal), '反射角等于入射角');
     expect(reflectionConclusion(AngleRelation.equal, data), startsWith('预测正确。'));
     expect(reflectionConclusion(AngleRelation.less, data), contains('想一想'));
@@ -66,14 +67,12 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const Key('refl-deg-20')));
     await tester.pump();
-    await tester.tap(find.byKey(const Key('refl-set-30')));
-    await tester.pump();
+    await reflMeasure(tester, 30);
     var btn = tester.widget<LxButton>(
       find.byKey(const Key('refl-compare')),
     );
     expect(btn.onPressed, isNull);
-    await tester.tap(find.byKey(const Key('refl-set-45')));
-    await tester.pump();
+    await reflMeasure(tester, 45);
     await tester.tap(find.byKey(const Key('refl-compare')));
     await tester.pump();
     expect(find.textContaining('预测正确。反射角'), findsOneWidget);
@@ -91,10 +90,8 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const Key('refl-deg-20')));
     await tester.pump();
-    await tester.tap(find.byKey(const Key('refl-set-30')));
-    await tester.pump();
-    await tester.tap(find.byKey(const Key('refl-set-45')));
-    await tester.pump();
+    await reflMeasure(tester, 30);
+    await reflMeasure(tester, 45);
     await tester.tap(find.byKey(const Key('refl-compare')));
     await tester.pump();
     expectSettlementShown();

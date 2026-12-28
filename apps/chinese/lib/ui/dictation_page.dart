@@ -32,6 +32,7 @@ class DictationPage extends StatefulWidget {
     super.key,
     required List<CharCard> cards,
     this.onSpeak,
+    this.onSpeakChar,
     this.onExit,
     this.onFinished,
     this.rng,
@@ -44,6 +45,9 @@ class DictationPage extends StatefulWidget {
 
   /// 读出一段文字（词）；为空时喇叭置灰。
   final void Function(String text)? onSpeak;
+
+  /// CH-213：读出要写的那个字（本字已有单字读音文件）；与 [onSpeak] 任一有值就出喇叭。
+  final void Function(String char)? onSpeakChar;
   final VoidCallback? onExit;
 
   /// 本组结束时回调「再看看」过的字，供错字复习存布尔标记。
@@ -159,7 +163,7 @@ class _DictationPageState extends State<DictationPage> {
 
   Widget _listen(String ch) {
     // CH-136 ④：没有录音时改「看拼音写字」，不再出现点不了的喇叭。
-    if (widget.onSpeak == null) {
+    if (widget.onSpeak == null && widget.onSpeakChar == null) {
       final clue = _clue(ch);
       final hint = clue == ch ? '' : clue.replaceAll(ch, '□');
       return Column(
@@ -198,7 +202,8 @@ class _DictationPageState extends State<DictationPage> {
           tooltip: '再听一遍',
           icon: Icons.volume_up,
           onPressed: () {
-            widget.onSpeak!(_clue(ch));
+            widget.onSpeak?.call(_clue(ch));
+            widget.onSpeakChar?.call(ch);
             setState(() => _plays++);
           },
         ),
@@ -244,6 +249,7 @@ class _DictationPageState extends State<DictationPage> {
         key: ValueKey('dictation-card-$ch'),
         card: widget.cards[ch]!,
         showStrokes: !widget.cards[ch]!.hasStrokes,
+        onSpeak: widget.onSpeakChar,
       ),
       Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
