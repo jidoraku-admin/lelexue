@@ -6,6 +6,10 @@ import 'game_kit_bridge.dart' show EnglishKitScorer;
 
 /// 选项字母代入后会变成另一个真单词的词形（重玩复验见到的 net、sin、dock、beg 等），选项里要避开。
 const spellSpotOptionRealWords = {
+  'did',
+  'rec',
+  'titer',
+  'dox',
   'con',
   'nile',
   'nine',
@@ -219,6 +223,23 @@ class SpellSpotItem {
     return [...list.skip(shift), ...list.take(shift)];
   }
 
+  /// 「三个拼法选哪个拼对了」的三个候选（正确拼法、屏幕上的错形、再一个错形），顺序按词固定。
+  /// 再一个错形用改正选项里的干扰字母换出，不会成真词。
+  List<String> get pickForms {
+    final bad = shown[wrongIndex];
+    final other = options.firstWhere(
+      (c) => c != word[wrongIndex] && c != bad,
+      orElse: () => options.last,
+    );
+    final third =
+        word.substring(0, wrongIndex) + other + word.substring(wrongIndex + 1);
+    final list = <String>[word, shown];
+    if (third != word && third != shown) list.add(third);
+    final shift =
+        (word.codeUnits.fold<int>(0, (a, b) => a + b) + 1) % list.length;
+    return [...list.skip(shift), ...list.take(shift)];
+  }
+
   static int _diff(String a, String b) {
     if (a.length != b.length) throw ArgumentError('长度需相同');
     final idx = <int>[];
@@ -249,6 +270,10 @@ class SpellSpotRound {
   }
 
   late final List<SpellSpotItem> queue;
+
+  /// 第几题换成「三个拼法选哪个拼对了」（0 起；一局够长才换，第一题永远是找错字母）。
+  /// 玩法有变化：找字母、改字母之外，再有两题直接认出正确拼法。
+  bool isPickAt(int pos) => queue.length >= 6 && (pos == 2 || pos == 5);
   final List<String> learned = [];
   final EnglishKitScorer scorer = EnglishKitScorer();
   int misses = 0;

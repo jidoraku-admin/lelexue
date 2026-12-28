@@ -124,6 +124,20 @@ void main() {
       return g > 0 && g < sq.length - 1;
     });
     expect(inner.length, greaterThanOrEqualTo(2));
+    // 至少两道是 4 个选项：同奇偶的选项不止一个，不能只靠单双蒙对。
+    expect(
+      round.where((q) => q.kind == 'seq' && q.options.length >= 4).length,
+      greaterThanOrEqualTo(2),
+    );
+    // 多个 seed 都满足
+    for (var sd = 1; sd < 12; sd++) {
+      final r2 = activityQuestionsFromJson(data, 'unit6', 'odd_even', seed: sd);
+      expect(
+        r2.where((q) => q.kind == 'seq' && q.options.length >= 4).length,
+        greaterThanOrEqualTo(2),
+        reason: 'seed $sd',
+      );
+    }
   });
 
   test('听做：五个动作对五个动物；选项只有动物词，动作词不当干扰项', () {
