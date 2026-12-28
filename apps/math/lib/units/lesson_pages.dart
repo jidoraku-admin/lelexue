@@ -1,5 +1,7 @@
 // 按课入口页面（MA-43-c）：单元 → 课列表（星级、锁）→ 课页（该课掌握步骤按钮）。
 // 数据读取与玩法打开由 entry.dart 注入，本文件只负责目录与筛选展示。
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/story_film/story_film_all.dart';
@@ -103,6 +105,28 @@ class LessonCatalog {
   /// 本课某步骤的筛选后数据。
   String filtered(LessonSpec lesson, LessonStepKind kind) =>
       filterItemsByKnowledgePoints(_sources[kind]!, lesson.kpIds);
+
+  /// 「闯」用的题：同一课同一步骤的题，但不是练习那一盘——题多时从练习那一组之后接着出，
+  /// 题不够多时倒过来出，至少不再一模一样（MA-192）。
+  String challenge(LessonSpec lesson, LessonStepKind kind) =>
+      rotateForChallenge(filtered(lesson, kind));
+}
+
+/// 把题目数据里的 items 换到「练习之后的那一组」在前；读不懂的数据原样返回。
+String rotateForChallenge(String source) {
+  try {
+    final d = jsonDecode(source);
+    if (d is! Map<String, dynamic> || d['items'] is! List) return source;
+    final items = List<dynamic>.of(d['items'] as List);
+    if (items.length < 2) return source;
+    final g = d['groupSize'] is int ? d['groupSize'] as int : 5;
+    final rotated = items.length > g
+        ? [...items.sublist(g), ...items.sublist(0, g)]
+        : items.reversed.toList();
+    return jsonEncode({...d, 'items': rotated});
+  } catch (_) {
+    return source;
+  }
 }
 
 String starText(int stars) => '★' * stars + '☆' * (2 - stars);
@@ -594,7 +618,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                       (widget.openChallengeStep ?? widget.openStep)(
                         lesson,
                         kind,
-                        widget.catalog.filtered(lesson, kind),
+                        widget.catalog.challenge(lesson, kind),
                         () => onDone(true),
                       ),
                 ),
