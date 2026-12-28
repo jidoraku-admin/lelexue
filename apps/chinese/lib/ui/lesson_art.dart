@@ -1,9 +1,9 @@
 // 每课学习页配图（CH-71，视觉 v2 §4「学习内容图」）：每课 1 张原创扁平矢量图，
 // 放在册目录 lesson/ 下；缺图时回退学科主插画，不显示占位字。
 import 'package:flutter/widgets.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../data/asset_paths.dart';
+import 'resolved_svg.dart';
 import 'unit_thumb.dart';
 
 /// 课号 → 所在单元（统编版三年级上册）。
@@ -59,20 +59,7 @@ class LessonArt extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     height: height,
     // 单独运行时资源在本包根下；被 hub 引用时在 packages/lelexue_chinese 下，
-    // 先试原路径，读不到再试包路径，最后回退主插画，避免 hub 里顶部留白。
-    child: SvgPicture.asset(
-      lessonArtAsset(lesson),
-      fit: BoxFit.contain,
-      errorBuilder: (_, _, _) => SvgPicture.asset(
-        lessonArtAsset(lesson),
-        package: 'lelexue_chinese',
-        fit: BoxFit.contain,
-        errorBuilder: (_, _, _) => SvgPicture.asset(
-          unitThumbFallback,
-          package: 'lelexue_chinese',
-          errorBuilder: (_, _, _) => SvgPicture.asset(unitThumbFallback),
-        ),
-      ),
-    ),
+    // 按 AssetManifest 一次选对键（CH-204），缺图回退主插画，不再先 404。
+    child: ResolvedSvg(paths: [lessonArtAsset(lesson), unitThumbFallback]),
   );
 }
