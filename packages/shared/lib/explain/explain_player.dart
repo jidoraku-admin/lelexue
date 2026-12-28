@@ -25,7 +25,13 @@ class ExplainPlayer extends StatefulWidget {
     required this.lesson,
     required this.backendFactory,
     this.onDone,
+    this.stepPrevLabel = '上一步',
+    this.stepNextLabel = '下一步',
   });
+
+  /// 分步演示自带前后按钮的文字（默认「上一步/下一步」）；嵌在带「上一屏/下一屏」的页里时改词区分。
+  final String stepPrevLabel;
+  final String stepNextLabel;
 
   final ExplainLesson lesson;
   final StoryFilmBackendFactory backendFactory;
@@ -277,6 +283,8 @@ class _ExplainPlayerState extends State<ExplainPlayer> {
           const SizedBox(height: 12),
           ExplainDemoView(
             spec: demo,
+            stepPrevLabel: widget.stepPrevLabel,
+            stepNextLabel: widget.stepNextLabel,
             onNext: widget.onDone,
             onCorrect: () => setState(() => _demoDone = true),
           ),

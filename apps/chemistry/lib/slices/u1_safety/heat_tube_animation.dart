@@ -61,7 +61,15 @@ const List<HeatTubeScene> heatTubeScenes = [
 
 /// 占位动画：文字与色块示意，无火焰、无烟雾、无溅出、无闪烁；安全提示条常驻。
 class HeatTubeAnimation extends StatefulWidget {
-  const HeatTubeAnimation({super.key, this.onFinished, this.service});
+  const HeatTubeAnimation({
+    super.key,
+    this.onFinished,
+    this.service,
+    this.embedded = false,
+  });
+
+  /// 嵌在「学」的一屏里时为真：按钮改叫「上一幕/下一幕/重播」，与外层「上一屏/下一屏」区分。
+  final bool embedded;
 
   /// 动画服务；默认使用 [buildHeatTubeAnimationService]。
   final AnimationService? service;
@@ -156,19 +164,19 @@ class _HeatTubeAnimationState extends State<HeatTubeAnimation> {
                 key: const Key('heat-tube-prev'),
                 expand: false,
                 onPressed: _index > 0 ? () => _goto(_index - 1) : null,
-                label: '上一步',
+                label: widget.embedded ? '上一幕' : '上一步',
               ),
               LxButton.secondary(
                 key: const Key('heat-tube-replay'),
                 expand: false,
                 onPressed: () => _goto(0),
-                label: '重看',
+                label: widget.embedded ? '重播' : '重看',
               ),
               LxButton.secondary(
                 key: const Key('heat-tube-next'),
                 expand: false,
                 onPressed: last ? null : () => _goto(_index + 1),
-                label: '下一步',
+                label: widget.embedded ? '下一幕' : '下一步',
               ),
             ],
           ),
