@@ -68,4 +68,30 @@ void main() {
       expect(rule(), contains(e.value), reason: '档 ${e.key}');
     }
   });
+
+  testWidgets('对照时图和读数回到预测的那一档，并标明物距（PH-IN-181）', (tester) async {
+    await open(tester, 'A');
+    for (final k in ['C', 'D', 'E']) {
+      await tester.tap(find.byKey(Key('lens-set-$k')));
+      await tester.pump();
+    }
+    await tester.ensureVisible(find.byKey(const Key('lens-compare')));
+    await tester.tap(find.byKey(const Key('lens-compare')));
+    await tester.pump();
+    expect(find.byKey(const Key('lens-compare-stage')), findsOneWidget);
+    final stage = tester
+        .widget<Text>(find.byKey(const Key('lens-compare-stage')))
+        .data!;
+    expect(stage, contains('物距 30 厘米'));
+    // 读数与规律句也回到 A 档（30 厘米，大于 2F），与对照文字同一个物距。
+    expect(
+      tester.widget<Text>(find.byKey(const Key('lens-rule'))).data!,
+      contains('大于 2F'),
+    );
+    expect(find.textContaining('读数：物距 30 厘米'), findsOneWidget);
+    await expectLater(
+      find.byKey(const Key('shot')),
+      matchesGoldenFile('goldens/ph_in_181_lens_compare.png'),
+    );
+  });
 }

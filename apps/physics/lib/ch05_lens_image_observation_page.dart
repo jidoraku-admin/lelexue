@@ -181,7 +181,11 @@ class _Ch05LensImageObservationPageState
             LxButton.primary(
               key: const Key('lens-compare'),
               onPressed: canCompare(_tried) && !_compared
-                  ? () => setState(() => _compared = true)
+                  ? () => setState(() {
+                      _compared = true;
+                      // 对照说的是预测的那一档：图和读数回到该档，三者同一个物距（PH-IN-181）。
+                      _stage = d.stages.first.label;
+                    })
                   : null,
               label: d.text('compare'),
             ),
@@ -234,14 +238,20 @@ class _Ch05LensImageObservationPageState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Text(
+          d.text('compareStage', {'object': d.stages.first.object}),
+          key: const Key('lens-compare-stage'),
+        ),
         if (!all)
           Text(
             d.text('correctItems', {
-              'items': [
-                if (j.size) d.text('itemSize'),
-                if (j.upright) d.text('itemUpright'),
-                if (j.virtual) d.text('itemVirtual'),
-              ].join(d.text('itemSep')),
+              'items': (j.size || j.upright || j.virtual)
+                  ? [
+                      if (j.size) d.text('itemSize'),
+                      if (j.upright) d.text('itemUpright'),
+                      if (j.virtual) d.text('itemVirtual'),
+                    ].join(d.text('itemSep'))
+                  : d.text('itemNone'),
             }),
           ),
         Text(d.conclusion(all, r, object: d.stages.first.object)),
