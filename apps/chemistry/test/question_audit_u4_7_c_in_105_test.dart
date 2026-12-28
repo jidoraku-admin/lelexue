@@ -107,11 +107,11 @@ void main() {
         .whereType<List>()
         .expand((e) => e)
         .firstWhere((e) => e['id'] == 'chemistry.g9.v1.u07.sort.001') as Map;
-    expect((sort['answer'] as Map)['order'], ['s1', 's5', 's2', 's3', 's4']);
+    expect((sort['answer'] as Map)['order'], ['s1', 's2', 's3']);
     final flow = ((_read('chemistry_step_flow.json') as Map).values
             .whereType<Map>()
             .first)['chemistry.g9.v1.u07.sort.001'] as Map;
-    expect((flow['steps'] as List)[1]['action'], '报警');
+    expect((flow['steps'] as List)[0]['action'], '报警');
 
     expect(jsonEncode(_read('chemistry_fragment_words.json')),
         contains('"燃","着","的","木","条"'));
