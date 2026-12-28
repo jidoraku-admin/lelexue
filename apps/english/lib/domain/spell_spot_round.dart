@@ -6,6 +6,10 @@ import 'game_kit_bridge.dart' show EnglishKitScorer;
 
 /// 选项字母代入后会变成另一个真单词的词形（重玩复验见到的 net、sin、dock、beg 等），选项里要避开。
 const spellSpotOptionRealWords = {
+  'did',
+  'rec',
+  'titer',
+  'dox',
   'con',
   'nile',
   'nine',
