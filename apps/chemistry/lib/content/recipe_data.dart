@@ -70,6 +70,12 @@ const Map<String, String> recipeZoneLabels = {
   'ljar': '集气瓶',
   'ldry': '吹风机',
   'lnote': '实验记录',
+  // 铁丝在氧气中燃烧台面（iron）
+  'iWire': '铁丝',
+  'iLamp': '酒精灯',
+  'iMatch': '火柴',
+  'iBottle': '氧气瓶',
+  'iNote': '实验记录',
   // 测定空气里氧气含量台面（air）
   'aJar': '集气瓶',
   'aStopper': '瓶口塞子',
@@ -107,6 +113,7 @@ const Set<String> recipeBenchScenes = {
   'burn',
   'diffuse',
   'air',
+  'iron',
   'candle',
   'litmus',
   'cuo',
