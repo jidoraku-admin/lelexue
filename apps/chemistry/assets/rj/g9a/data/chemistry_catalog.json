@@ -120,7 +120,7 @@
       {"kind": "basket2", "label": "U1 分类篮 应用 物理变化与化学变化（2★）", "page": "basket-u01-change-2"},
       {"kind": "basket2", "label": "U1 分类篮 应用 物理性质与化学性质（2★）", "page": "basket-u01-property"}
     ]},
-    {"id": "u01.l2", "title": "课题2 化学实验与科学探究", "kind": "lesson", "points": ["u01.k002"], "practiceIds": ["fw-u01-k002", "tm-u01-k002", "tm-u01-k002-b", "tm-u01-k002-c", "tm-u01-k002-d", "tm-u01-k002-e", "tm-u01-k002-f", "tm-u01-k002-g"], "plays": ["S1-1"], "entries": [
+    {"id": "u01.l2", "title": "课题2 化学实验与科学探究", "kind": "lesson", "points": ["u01.k002"], "practiceIds": ["ps-u01-kp005", "fw-u01-k002", "tm-u01-k002", "tm-u01-k002-b", "tm-u01-k002-c", "tm-u01-k002-d", "tm-u01-k002-e", "tm-u01-k002-f", "tm-u01-k002-g"], "plays": ["S1-1"], "entries": [
       {"kind": "phenomenon", "label": "U1 现象播放 实验 1-3", "page": "U1-X1-3"},
       {"kind": "phenomenon", "label": "U1 现象播放 实验 1-4", "page": "U1-X1-4"},
       {"kind": "phenomenon", "label": "U1 现象播放 实验 1-6", "page": "U1-X1-6"},
