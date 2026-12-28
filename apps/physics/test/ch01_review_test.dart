@@ -28,7 +28,7 @@ DailyReviewPlan _plan(List<String> ids) =>
 /// 配对巩固：按「题→它的答案」逐对点完，再点继续。
 Future<void> _doPairing(WidgetTester tester, ReviewCard card) async {
   expect(find.byKey(const Key('pair-title')), findsOneWidget);
-  for (var i = 0; i < card.items.length; i++) {
+  for (var i = 0; i < card.pairItems.length; i++) {
     await tester.tap(find.byKey(Key('pair-q-$i')));
     await tester.pump();
     await tester.tap(find.byKey(Key('pair-a-$i')));
@@ -212,7 +212,7 @@ void main() {
       await tester.pump();
     }
     expect(find.byKey(const Key('pair-continue')), findsNothing);
-    final answers = [for (final it in card.items) it.options[it.correctIndex!]];
+    final answers = [for (final it in card.pairItems) it.options[it.correctIndex!]];
     expect(answers[0] == answers[1], isFalse);
     await tester.tap(find.byKey(const Key('pair-q-0')));
     await tester.pump();
@@ -222,6 +222,21 @@ void main() {
     expect(find.byKey(const Key('pair-continue')), findsNothing);
     await _doPairing(tester, card);
     expect(find.text('复习完成'), findsOneWidget);
+  });
+
+  test('配对巩固用同知识点里没答过的题，题库不够才退回原题（PH-IN-168）', () {
+    final s = ReviewSelector(_bank(), names: kpNames('ch01'))
+        .build(_plan([_k1, _k3, _k4]));
+    for (final c in s.cards) {
+      final asked = {for (final it in c.items) it.id};
+      expect(c.pairItems.length, 2);
+      expect(c.pairItems.any((it) => asked.contains(it.id)), isFalse,
+          reason: '${c.knowledgePointId} 配对题不应是刚答过的题');
+    }
+    final small = ReviewSelector(_bank(), names: kpNames('ch01'))
+        .build(_plan([_k2]));
+    expect(small.cards.single.pairItems.map((e) => e.id),
+        small.cards.single.items.map((e) => e.id));
   });
 
   testWidgets('界面：无到期知识点时给出提示', (tester) async {
