@@ -143,7 +143,7 @@ void main() {
     expect(find.text('game-a'), findsOneWidget);
   });
 
-  testWidgets('本关结算里点「再玩一次这一关」重玩本关，不丢上一关的成绩', (tester) async {
+  testWidgets('本关结算里点「再玩本关」重玩本关，不丢上一关的成绩', (tester) async {
     final stages = [
       PracticeStage(step: _step(1, LessonStepKind.word), gameId: 'a'),
       PracticeStage(step: _step(1, LessonStepKind.quiz), gameId: 'b'),
@@ -164,7 +164,7 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('finish')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('再玩一次这一关'));
+    await tester.tap(find.text('再玩本关'));
     await tester.pumpAndSettle();
     expect(find.text('game-a'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('finish')));
