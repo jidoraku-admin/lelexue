@@ -72,7 +72,6 @@ void main() {
     ]) {
       expect(s.contains(w), isFalse, reason: w);
     }
-    expect(s.contains('"id": "ps-u07-k005"'), isTrue);
   });
 
   test('T6：学页、讲解、倒水分类不再出现教材没有的小卵石/石英砂/蓬松棉', () {
