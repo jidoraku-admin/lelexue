@@ -45,16 +45,12 @@ void main() {
       useUnitsWithoutStoryFilms(tester);
       await _open(tester, storage);
       await findInEntry(tester, find.byKey(const Key('chem-lesson-u01.l2')));
-      const more = Key('chem-lesson-u01.l2-more');
-      await findInEntry(
-          tester, find.byKey(const Key('chem-lesson-u01.l2-recommend')));
-      expect(
-        find.byKey(const Key('chem-lesson-u01.l2-recommend')),
-        findsOneWidget,
-      );
+      // 游戏区入口已不多于 6 个，折叠改看「练一练」区（更多练一练）。
+      const more = Key('chem-lesson-u01.l2-practice-more');
+      await findInEntry(tester, find.byKey(more));
       final moreBtn = find.descendant(
         of: find.byKey(more),
-        matching: find.textContaining('更多练习（'),
+        matching: find.textContaining('更多练一练'),
       );
       expect(moreBtn, findsOneWidget);
       expect(find.text('收起'), findsNothing);

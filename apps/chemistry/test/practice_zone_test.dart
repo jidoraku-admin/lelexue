@@ -42,6 +42,11 @@ void main() {
     for (final l in chemistryLessons) {
       for (final id in l.practiceIds) {
         total++;
+        if (l.entries.any((e) => (e.page.isEmpty ? e.label : e.page) == id)) {
+          // 课内入口（分类篮、现象播放、安全讲解等）按 page（无 page 用 label）标练一练。
+          expect(seen.add(id), isTrue, reason: '$id 重复标注');
+          continue;
+        }
         if (l.plays.contains(id)) {
           // 玩法条目（预测、搭建、排序、旋钮）也可标练一练，按本课玩法键归属。
           expect(seen.add(id), isTrue, reason: '$id 重复标注');
