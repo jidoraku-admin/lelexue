@@ -24,6 +24,7 @@ typedef StagedSubjectEntryBuilder = Widget Function({
   required VoidCallback onExit,
   Stage? stage,
   String? Function()? sessionToken,
+  Future<String?> Function(String? failed)? renewToken,
 });
 
 /// 带版本与册的入口签名（textbook-edition-contract 2.2）：在 [StagedSubjectEntryBuilder]
@@ -34,6 +35,7 @@ typedef VolumeSubjectEntryBuilder = Widget Function({
   required VoidCallback onExit,
   Stage? stage,
   String? Function()? sessionToken,
+  Future<String?> Function(String? failed)? renewToken,
   String? edition,
   String? volume,
 });
@@ -102,6 +104,7 @@ class SubjectModule {
     String? initialTaskKey,
     void Function(DailyTaskResult)? onTaskGroupDone,
     String? Function()? sessionToken,
+    Future<String?> Function(String? failed)? renewToken,
     String? edition,
     String? volume,
   }) {
@@ -113,6 +116,7 @@ class SubjectModule {
         onExit: onExit,
         stage: stage,
         sessionToken: sessionToken,
+        renewToken: renewToken,
         edition: edition,
         volume: volume,
       );
@@ -136,6 +140,7 @@ class SubjectModule {
         onExit: onExit,
         stage: stage,
         sessionToken: sessionToken,
+        renewToken: renewToken,
       );
     }
     final legacy = entry;

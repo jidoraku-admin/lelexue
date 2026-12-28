@@ -417,7 +417,7 @@ class _MatchPageState extends State<MatchPage> {
                           child: IgnorePointer(
                             child: Center(
                               child: Text(
-                                '▼ 往下滑，还有',
+                                '↓ 往下滑，还有',
                                 style: TextStyle(
                                   color: LxColors.textSecondary,
                                   backgroundColor: Color(0xE6FFFFFF),
