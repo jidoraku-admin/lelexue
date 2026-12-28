@@ -1007,6 +1007,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final learnTitle = lesson.title;
     final buttons = <Widget>[];
     final challengeButtons = <Widget>[];
+    // 「练一练」：只考记忆、名称与符号配对的关卡，目录 practiceIds 指定，不算游戏。
+    final practiceButtons = <Widget>[];
+    List<Widget> bucket(String id) =>
+        lesson.practiceIds.contains(id) ? practiceButtons : buttons;
 
     List<Question> mine(List<Question> qs) =>
         qs.where((q) => lesson.ownsPoint(q.knowledgePointId)).toList();
@@ -1285,7 +1289,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       for (final f in _fragments.where(
         (f) => lesson.ownsPoint(f.knowledgePointId),
       )) {
-        buttons.add(
+        bucket(f.id).add(
           _button(
             experimentLabel(f.title),
             () => FragmentWordsPage(scoring: _scoring, level: f),
@@ -1299,7 +1303,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       for (final p in _pours.where(
         (p) => lesson.ownsPoint(p.knowledgePointId),
       )) {
-        buttons.add(
+        bucket(p.id).add(
           _button(
             experimentLabel(p.title),
             () => p.mode == 'balance'
@@ -1316,7 +1320,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       for (final t in _triples.where(
         (t) => lesson.ownsPoint(t.knowledgePointId),
       )) {
-        buttons.add(
+        bucket(t.id).add(
           _button(
             experimentLabel(t.title),
             () => TripleMatchPage(scoring: _scoring, level: t),
@@ -1434,7 +1438,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                     explain: _explainLib[lesson.id],
                   ),
                 ),
-          onPractice: practiceGated ? null : _firstEntryTap(buttons),
+          onPractice: practiceGated
+              ? null
+              : _firstEntryTap([...buttons, ...practiceButtons]),
           practiceHint: practiceGated ? '先学完再练' : '本课练习准备中',
           onChallenge: _firstEntryTap(challengeButtons),
           challengeHint: '先学完本单元知识卡再闯',
@@ -1450,7 +1456,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             style: const TextStyle(color: LxColors.text),
           ),
         )
-      else if (buttons.isEmpty)
+      else if (buttons.isEmpty && practiceButtons.isEmpty)
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: Text(
@@ -1470,6 +1476,20 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             ),
           ),
         ..._foldEntries(lesson.id, _dedupeEntries(buttons)),
+        if (practiceButtons.isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.only(top: 4, bottom: 8),
+            child: Text(
+              '练一练（记忆与配对，不算游戏）',
+              key: Key('chem-lesson-${lesson.id}-practice-title'),
+              style: const TextStyle(
+                color: LxColors.text,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          ..._foldPractice(lesson.id, _dedupeEntries(practiceButtons)),
+        ],
       ],
       ...challengeButtons,
     ];
@@ -1533,9 +1553,29 @@ List<Widget> _foldEntries(String lessonId, List<Widget> items) {
   ];
 }
 
+/// 「练一练」默认显示 [_practiceShown] 关，其余折叠到「更多练一练」。
+const _practiceShown = 2;
+
+List<Widget> _foldPractice(String lessonId, List<Widget> items) {
+  if (items.length <= _practiceShown + 1) return items;
+  return [
+    ...items.take(_practiceShown),
+    _MoreEntries(
+      key: Key('chem-lesson-$lessonId-practice-more'),
+      label: '更多练一练',
+      children: items.sublist(_practiceShown),
+    ),
+  ];
+}
+
 class _MoreEntries extends StatefulWidget {
-  const _MoreEntries({super.key, required this.children});
+  const _MoreEntries({
+    super.key,
+    required this.children,
+    this.label = '更多练习',
+  });
   final List<Widget> children;
+  final String label;
 
   @override
   State<_MoreEntries> createState() => _MoreEntriesState();
@@ -1553,7 +1593,7 @@ class _MoreEntriesState extends State<_MoreEntries> {
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: _EntryCard(
-            label: _open ? '收起' : '更多练习（${widget.children.length}）',
+            label: _open ? '收起' : '${widget.label}（${widget.children.length}）',
             onTap: () => setState(() => _open = !_open),
           ),
         ),

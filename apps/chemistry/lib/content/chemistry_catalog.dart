@@ -170,6 +170,10 @@ ChemistryCatalog parseChemistryCatalog(
     final covers = <String, List<int>>{
       for (final e in coversRaw.entries) e.key: (e.value as List).cast<int>(),
     };
+    final practiceRaw = l['practiceIds'] ?? const <dynamic>[];
+    if (practiceRaw is! List) {
+      throw FormatException('课 $id 的 practiceIds 必须是数组');
+    }
     final entriesRaw = l['entries'] ?? const [];
     if (entriesRaw is! List) throw const FormatException('entries 必须是数组');
     final entries = <LessonEntryDef>[];
@@ -198,6 +202,7 @@ ChemistryCatalog parseChemistryCatalog(
         plays: plays.cast<String>(),
         entries: entries,
         coversLevels: covers,
+        practiceIds: practiceRaw.cast<String>(),
       ),
     );
   }
