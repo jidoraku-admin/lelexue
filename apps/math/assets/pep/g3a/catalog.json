@@ -572,8 +572,8 @@
       "storyFilm": {
         "id": "math.g3.v1.u04.story",
         "title": "丰收节的果篮",
-        "url": "ma/ma-u4-story-01-769c8ccb-v1.mp4",
-        "durationSec": 149,
+        "url": "ma/ma-u4-story-01-707959f0-v2.mp4",
+        "durationSec": 154,
         "subtitles": [
           {
             "startMs": 0,
@@ -597,46 +597,46 @@
           },
           {
             "startMs": 44790,
-            "endMs": 56370,
+            "endMs": 56790,
             "text": "写成竖式，从个位乘起"
           },
           {
-            "startMs": 56370,
-            "endMs": 69370,
+            "startMs": 56790,
+            "endMs": 69790,
             "text": "满几十，就向前一位进几"
           },
           {
-            "startMs": 69370,
-            "endMs": 84000,
+            "startMs": 69790,
+            "endMs": 85210,
             "text": "先估一估"
           },
           {
-            "startMs": 84000,
-            "endMs": 97920,
+            "startMs": 85210,
+            "endMs": 99130,
             "text": "估算用来检查"
           },
           {
-            "startMs": 97920,
-            "endMs": 110460,
+            "startMs": 99130,
+            "endMs": 111670,
             "text": "笔算乘法的两条方法"
           },
           {
-            "startMs": 110460,
-            "endMs": 119750,
+            "startMs": 111670,
+            "endMs": 122960,
             "text": "0和任何数相乘都得0"
           },
           {
-            "startMs": 119750,
-            "endMs": 137710,
+            "startMs": 122960,
+            "endMs": 140920,
             "text": "中间有0的乘法"
           },
           {
-            "startMs": 137710,
-            "endMs": 146880,
+            "startMs": 140920,
+            "endMs": 151500,
             "text": "从个位乘起，满几十进几"
           }
         ],
-        "version": 1
+        "version": 2
       }
     },
     {
@@ -1039,71 +1039,106 @@
       "storyFilm": {
         "id": "math.g3.v1.u07.story",
         "title": "归航的地图",
-        "url": "ma/ma-u7-story-01-93ce8d5d-v1.mp4",
-        "durationSec": 158,
+        "url": "ma/ma-u7-story-01-ed3a58a6-v5.mp4",
+        "durationSec": 227,
         "subtitles": [
           {
             "startMs": 0,
-            "endMs": 10170,
+            "endMs": 12540,
             "text": "复习与关联"
           },
           {
-            "startMs": 10170,
-            "endMs": 20960,
-            "text": "2加3等于5"
+            "startMs": 12540,
+            "endMs": 18580,
+            "text": "乐乐画地图"
           },
           {
-            "startMs": 20960,
-            "endMs": 29790,
-            "text": "2件上装、3件下装"
+            "startMs": 18580,
+            "endMs": 27500,
+            "text": "一共有几种选择？"
           },
           {
-            "startMs": 29790,
-            "endMs": 44040,
-            "text": "不重复，不遗漏"
+            "startMs": 27500,
+            "endMs": 36790,
+            "text": "2加3等于5，有5种"
           },
           {
-            "startMs": 44040,
-            "endMs": 63460,
-            "text": "组成两位数"
+            "startMs": 36790,
+            "endMs": 46920,
+            "text": "一共有多少种搭配？"
           },
           {
-            "startMs": 63460,
-            "endMs": 76420,
+            "startMs": 46920,
+            "endMs": 62670,
+            "text": "按顺序，不重复，不遗漏"
+          },
+          {
+            "startMs": 62670,
+            "endMs": 71000,
+            "text": "能组成多少个两位数？"
+          },
+          {
+            "startMs": 71000,
+            "endMs": 86080,
+            "text": "十位是几？一个一个找"
+          },
+          {
+            "startMs": 86080,
+            "endMs": 97250,
             "text": "填上合适的单位"
           },
           {
-            "startMs": 76420,
-            "endMs": 97380,
+            "startMs": 97250,
+            "endMs": 107790,
+            "text": "多飞了多少千米？"
+          },
+          {
+            "startMs": 107790,
+            "endMs": 120710,
+            "text": "一共飞了多少千米？"
+          },
+          {
+            "startMs": 120710,
+            "endMs": 129340,
             "text": "多飞了55千米"
           },
           {
-            "startMs": 97380,
-            "endMs": 109010,
+            "startMs": 129340,
+            "endMs": 148970,
             "text": "先乘、除，后加、减"
           },
           {
-            "startMs": 109010,
-            "endMs": 120890,
+            "startMs": 148970,
+            "endMs": 165260,
             "text": "先算括号里面的"
           },
           {
-            "startMs": 120890,
-            "endMs": 127970,
-            "text": "分数墙"
+            "startMs": 165260,
+            "endMs": 184590,
+            "text": "看分数墙"
           },
           {
-            "startMs": 127970,
-            "endMs": 142300,
+            "startMs": 184590,
+            "endMs": 192630,
+            "text": "一共踢几场？"
+          },
+          {
+            "startMs": 192630,
+            "endMs": 201590,
+            "text": "按顺序连一连"
+          },
+          {
+            "startMs": 201590,
+            "endMs": 207800,
             "text": "一共踢6场"
           },
           {
-            "startMs": 142300,
-            "endMs": 155880,
+            "startMs": 207800,
+            "endMs": 224800,
             "text": "按顺序，不重复，不遗漏"
           }
         ],
-        "version": 1
+        "version": 5
       }
     }
   ]
