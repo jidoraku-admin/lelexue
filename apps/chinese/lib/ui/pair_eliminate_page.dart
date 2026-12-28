@@ -269,7 +269,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
     bool glow = false,
     bool hint = false,
   }) => SizedBox(
-    width: 96,
+    width: 120,
     child: IgnorePointer(
       child: ChoiceTile(
         key: ValueKey(key),
@@ -425,9 +425,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
               .length;
     return LessonScaffold(
       subject: 'chinese',
-      title: _isPinyin
-          ? (widget.wordLink ? '配对消除 · 字词' : '配对消除 · 字音')
-          : '配对消除 · 找字',
+      title: _isPinyin ? (widget.wordLink ? '消除·字词' : '消除·字音') : '消除·找字',
       report: chineseReportButton(
         targetId: 'pair_eliminate',
         kind: FeedbackTargetKind.game,
