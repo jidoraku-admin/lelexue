@@ -525,13 +525,33 @@ class _PourSortPageState extends State<PourSortPage>
                                                 size: 14,
                                                 color: LxColors.textSecondary,
                                               )
-                                            : InstrumentArt(
-                                                LabInstrument.values.byName(
-                                                  i.art,
-                                                ),
-                                                size: 30,
-                                                fill: i.artFill,
-                                                flame: i.artFlame,
+                                            : Stack(
+                                                children: [
+                                                  InstrumentArt(
+                                                    LabInstrument.values.byName(
+                                                      i.art,
+                                                    ),
+                                                    size: 30,
+                                                    fill: i.artFill,
+                                                    flame: i.artFlame,
+                                                  ),
+                                                  // 后果直接画在药品图上，留作记号。
+                                                  if (i.fx.isNotEmpty &&
+                                                      i.fx != 'ok')
+                                                    Positioned.fill(
+                                                      child: IgnorePointer(
+                                                        child: CustomPaint(
+                                                          key: Key(
+                                                            'ps-mark-${i.id}',
+                                                          ),
+                                                          painter: _FxPainter(
+                                                            i.fx,
+                                                            0.7,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                ],
                                               ),
                                       ),
                                   ],
