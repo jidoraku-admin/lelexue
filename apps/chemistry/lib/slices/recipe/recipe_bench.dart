@@ -13,6 +13,7 @@ import 'recipe_mass_bench.dart';
 import 'recipe_methane_bench.dart';
 import 'recipe_water_bench.dart';
 import 'recipe_diffuse_bench.dart';
+import 'recipe_air_bench.dart';
 
 /// 「闯·实验配方」的实验台画面：状态是一组字符串键值（见 recipes.json 的 benchInit 与 ops.effect），
 /// 每次操作成功后换状态，台面跟着变（试管位置、液体、酒精灯、火焰、冰块、蜡烛、烧杯、铁钉……）。
@@ -57,6 +58,8 @@ Rect recipeZoneRect(String id, Map<String, String> st) {
   if (mass != null) return mass;
   final methane = methaneZoneRect(id);
   if (methane != null) return methane;
+  final air = airZoneRect(id);
+  if (air != null) return air;
   final diffuse = diffuseZoneRect(id);
   if (diffuse != null) return diffuse;
   final water = waterZoneRect(id);
@@ -160,6 +163,8 @@ class RecipeBenchPainter extends CustomPainter {
       paintMassScene(canvas, st);
     } else if (scene == 'methane') {
       paintMethaneScene(canvas, st);
+    } else if (scene == 'air') {
+      paintAirScene(canvas, st);
     } else if (scene == 'diffuse') {
       paintDiffuseScene(canvas, st);
     } else if (scene == 'co2') {
