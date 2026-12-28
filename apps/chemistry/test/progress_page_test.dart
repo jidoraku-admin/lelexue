@@ -18,7 +18,28 @@ void _masterLevel1(ChemistryScoring s, String kp) {
   }
 }
 
+void _masterLevel2(ChemistryScoring s, String kp) {
+  for (var i = 0; i < ChemistryScoring.minAttempts; i++) {
+    s.recordAnswer(
+      knowledgePointId: kp,
+      level: 2,
+      correct: true,
+      answeredAt: DateTime.utc(2026, 12, 2, 1),
+      questionId: 'q$i',
+    );
+  }
+}
+
 void main() {
+  testWidgets('3★ 未掌握但 2★ 已达成：提示隔一天再答对复习题，判定不变', (tester) async {
+    final s = ChemistryScoring(userId: UserId('u-progress-hint'));
+    _masterLevel2(s, _k001);
+    await tester.pumpWidget(MaterialApp(home: ProgressPage(scoring: s)));
+    expect(s.isMastered(_k001, 3), isFalse);
+    expect(find.text('3★ 迁移：未掌握（2★ 已达成，隔一天再答对一次复习题就掌握）'), findsOneWidget);
+    expect(find.text('3★ 迁移：未掌握'), findsNWidgets(63));
+  });
+
   final user = UserId('u-progress-1');
 
   test('isMastered 只在达到门槛后为真，且按知识点与等级区分', () {
