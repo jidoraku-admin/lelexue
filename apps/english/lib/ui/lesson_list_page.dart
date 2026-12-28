@@ -309,10 +309,15 @@ class _LessonListPageState extends State<LessonListPage> {
           onStage: (stage, o) async {
             // 玩到这一关结束就算练过：至少 1★，答得好再加星（与原来各步骤一致）。
             final stars = bankStepStars(o.firstTryCorrect, o.total).clamp(1, 3);
-            if (stars > lessonStepStars(d.progress, stage.step, d.unit)) {
-              d.progress.record(stage.step.level.id, stars);
-              await d.store.save(d.progress);
+            // 同一课里用同一个玩法的几个步骤（第 1 课认读、听选）一起记。
+            var changed = false;
+            for (final st in stage.allSteps) {
+              if (stars > lessonStepStars(d.progress, st, d.unit)) {
+                d.progress.record(st.level.id, stars);
+                changed = true;
+              }
             }
+            if (changed) await d.store.save(d.progress);
           },
         ),
       ),
