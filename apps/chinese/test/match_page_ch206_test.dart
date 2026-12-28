@@ -1,4 +1,5 @@
 // CH-206：字音连线 23 对分组、能走到结算、反馈卡「我知道了」完整可点、滚动提示。
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chinese/ui/match_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -72,5 +73,27 @@ void main() {
     await pump(t, const Size(360, 640));
     await t.pump();
     expect(find.byKey(const ValueKey('match-more-below')), findsOneWidget);
+  });
+
+  testWidgets('「我知道了」无障碍矩形与画面矩形一致（偏差 ≤ 2px）', (t) async {
+    final h = t.ensureSemantics();
+    await pump(t, const Size(360, 640));
+    await t.tap(find.byKey(const ValueKey('left-c0')));
+    await t.ensureVisible(find.byKey(const ValueKey('right-c1')));
+    await t.tap(find.byKey(const ValueKey('right-c1')));
+    await t.pump(const Duration(seconds: 1));
+    final btn = find.byKey(const ValueKey('feedback-continue'));
+    final screen = t.getRect(btn);
+    final sem = t.getSemantics(btn);
+    var r = sem.rect;
+    for (SemanticsNode? n = sem; n != null; n = n.parent) {
+      final m = n.transform;
+      if (m != null) r = MatrixUtils.transformRect(m, r);
+    }
+    // ignore: avoid_print
+    print('screen=$screen semantics=$r');
+    expect((r.top - screen.top).abs(), lessThanOrEqualTo(2));
+    expect((r.bottom - screen.bottom).abs(), lessThanOrEqualTo(2));
+    h.dispose();
   });
 }
