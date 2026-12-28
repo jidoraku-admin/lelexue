@@ -154,4 +154,22 @@ void main() {
       matchesGoldenFile('goldens/sort_settlement.png'),
     );
   });
+
+  testWidgets('页面：排错时指出哪几步不在位，并说明至少 2 星', (tester) async {
+    final q = _load()[0];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SortPage(
+          scoring: ChemistryScoring(userId: UserId('u')),
+          question: q,
+        ),
+      ),
+    );
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
+    await tester.tap(find.text('检查'));
+    await tester.pump();
+    expect(find.textContaining('这几步还不在位'), findsOneWidget);
+    expect(find.textContaining('至少 2 星'), findsOneWidget);
+  });
 }
