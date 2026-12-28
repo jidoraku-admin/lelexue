@@ -177,12 +177,12 @@
         {
           "id": "U2-X2-2-a",
           "kind": "prediction",
-          "label": "X2-2 现象预测"
+          "label": "X2-2 现象预测·木炭在氧气中燃烧"
         },
         {
           "id": "U2-X2-2-b",
           "kind": "prediction",
-          "label": "X2-2 现象预测"
+          "label": "X2-2 现象预测·铁丝在氧气中燃烧"
         },
         {
           "id": "U2-X2-3",
@@ -314,12 +314,12 @@
         {
           "id": "U3-X3-1-a",
           "kind": "prediction",
-          "label": "X3-1 现象预测"
+          "label": "X3-1 现象预测·酚酞与浓氨水"
         },
         {
           "id": "U3-X3-1-b",
           "kind": "prediction",
-          "label": "X3-1 现象预测"
+          "label": "X3-1 现象预测·对照烧杯"
         },
         {
           "id": "U3-X3-0",
@@ -730,12 +730,12 @@
         {
           "id": "U6-X6-1-a",
           "kind": "prediction",
-          "label": "X6-1 现象预测"
+          "label": "X6-1 现象预测·二氧化碳灭蜡烛"
         },
         {
           "id": "U6-X6-1-b",
           "kind": "prediction",
-          "label": "X6-1 现象预测"
+          "label": "X6-1 现象预测·石灰水与石蕊"
         },
         {
           "id": "U6-X6-2-a",
