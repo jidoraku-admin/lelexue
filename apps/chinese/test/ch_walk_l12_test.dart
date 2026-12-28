@@ -60,7 +60,7 @@ void main() {
     await t.ensureVisible(f);
     await t.tap(f);
     await t.pumpAndSettle();
-    // CH-208：第 12 课有足够带拼音的字，字音字形辨认改为「找字」格子。
+    // CH-211：第 12 课有足够带拼音的字，字音字形辨认改为「找字」格子。
     expect(find.byType(RadicalGridPage), findsOneWidget);
   });
 

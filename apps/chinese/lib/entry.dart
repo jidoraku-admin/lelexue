@@ -1651,13 +1651,19 @@ class _ChineseEntryState extends State<ChineseEntry> {
             ? null
             : () => _pushPractice(
                 lesson,
-                // CH-208：字音连线改用已合格的配对消除（每组 5 对、一屏放得下），
+<<<<<<< HEAD
+                // CH-211：字音连线改用已合格的配对消除（每组 5 对、一屏放得下），
                 // 与原「玩一玩：配对消除」同一批字音数据，并成一个入口。
                 PairEliminatePage(
                   mode: PairMode.pinyin,
                   matchConfig: buildMatchConfig(d, _reporter(unit, 'match')),
                   groupSize: 5,
                   onExit: () => Navigator.of(context).maybePop(),
+=======
+                MatchPage(
+                  config: buildMatchConfig(d, _reporter(unit, 'match')),
+                  groupAbove: 14,
+>>>>>>> origin/main
                   onComplete: () => done('match'),
                 ),
               ),
@@ -1671,7 +1677,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
         data.cardsOfLesson(lesson).isEmpty
             ? null
             : () {
-                // CH-208：优先用已合格的「找字」格子玩法；本课带拼音的字太少时退回原三选一。
+                // CH-211：优先用已合格的「找字」格子玩法；本课带拼音的字太少时退回原三选一。
                 final grid = buildRadicalSoundGrid(
                   data,
                   _reporter(unit, 'radical'),
@@ -1807,7 +1813,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
     );
     return [
-      // CH-208：「玩一玩：配对消除」「玩一玩：词卡拖拼」与「巩固」里的字音连线、句中用词
+      // CH-211：「玩一玩：配对消除」「玩一玩：词卡拖拼」与「巩固」里的字音连线、句中用词
       // 是同一批题，并成一个入口：留在「巩固」的步骤里（带进度与星级），这里不再重复。
       // 词牌搭路不再放进「玩一玩」：每课接龙题只有 1～6 条，各单元用生字卡和词语表
       // 也凑不满 8 条不同的路（1～5 条），重复多、趣味不够。字词改由配对消除·字词覆盖；

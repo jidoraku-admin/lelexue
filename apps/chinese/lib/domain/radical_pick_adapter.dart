@@ -114,7 +114,7 @@ String? _clueFor(String char, ({String meaning, List<String> words})? c) {
   return parts.isEmpty ? null : parts.join('，');
 }
 
-/// CH-208：字音字形辨认改用「找字」的静止格子玩法（已合格），数据仍是本课生字卡。
+/// CH-211：字音字形辨认改用「找字」的静止格子玩法（已合格），数据仍是本课生字卡。
 /// 题干列出本课几个字的读音，学生在格子里把这些读音对应的字都点出来；
 /// 格子里混入本单元其他课、读音不同的字作干扰。
 /// 本课带拼音的字不足 [radicalSoundGridMinTargets] 个时返回 null，调用方退回原三选一页。

@@ -87,7 +87,7 @@ class _Student {
 
   Future<void> radical(ChineseUnitData d, int lesson) async {
     await tapKey('step-radical');
-    // CH-208：本课带拼音的字够多时是「找字」格子：把读音对应的字都点出来。
+    // CH-211：本课带拼音的字够多时是「找字」格子：把读音对应的字都点出来。
     final grid = buildRadicalSoundGrid(d, (_) {}, lesson: lesson);
     if (grid != null) {
       for (final target in grid.config.targets) {

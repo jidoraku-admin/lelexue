@@ -270,7 +270,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
     bool glow = false,
     bool hint = false,
   }) => SizedBox(
-    width: 96,
+    width: 120,
     child: IgnorePointer(
       child: ChoiceTile(
         key: ValueKey(key),
@@ -426,9 +426,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
               .length;
     return LessonScaffold(
       subject: 'chinese',
-      title: _isPinyin
-          ? (widget.wordLink ? '配对消除 · 字词' : '配对消除 · 字音')
-          : '配对消除 · 找字',
+      title: _isPinyin ? (widget.wordLink ? '消除·字词' : '消除·字音') : '消除·找字',
       report: chineseReportButton(
         targetId: 'pair_eliminate',
         kind: FeedbackTargetKind.game,
@@ -461,7 +459,7 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
             ),
           ),
           if (_bounce) const SizedBox(key: ValueKey('pair-bounce'), height: 4),
-          // CH-208：字音连线并入配对消除后，答错仍可「回到学习」看对应的字卡（有学习数据时才显示）。
+          // CH-211：字音连线并入配对消除后，答错仍可「回到学习」看对应的字卡（有学习数据时才显示）。
           if (_bounce && _isPinyin)
             BackToLearnButton(kind: widget.wordLink ? 'word' : 'char'),
           const SizedBox(height: 12),

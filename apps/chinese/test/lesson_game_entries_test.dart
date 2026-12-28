@@ -36,7 +36,7 @@ List<WordChainRound> _chain(int n) => parseWordChainRounds(
 void main() {
   final cases = <String, Type>{
     'game-pair-word-1': PairEliminatePage,
-    // CH-208：字音连线、句中用词并入「巩固」步骤（带进度与星级），字音字形辨认改「找字」格子。
+    // CH-211：字音连线、句中用词并入「巩固」步骤（带进度与星级），字音字形辨认改「找字」格子。
     'step-match': PairEliminatePage,
     'step-sentence': WordTilePage,
     'step-radical': RadicalGridPage,
@@ -134,7 +134,7 @@ void main() {
     double y(String k) => t.getTopLeft(find.byKey(ValueKey(k))).dy;
     expect(y('practice-play-title'), lessThan(y('game-pair-word-1')));
     expect(y('game-pair-word-1'), lessThan(y('practice-review-title')));
-    // CH-208：与步骤重复的「玩一玩」配对消除、词卡拖拼已并入步骤，不再重复出现。
+    // CH-211：与步骤重复的「玩一玩」配对消除、词卡拖拼已并入步骤，不再重复出现。
     expect(find.byKey(const ValueKey('game-pair-1')), findsNothing);
     expect(find.byKey(const ValueKey('game-tile-1')), findsNothing);
     expect(y('practice-review-title'), lessThan(y('step-match')));

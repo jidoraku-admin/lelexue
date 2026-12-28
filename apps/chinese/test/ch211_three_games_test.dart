@@ -7,7 +7,7 @@ import 'package:lelexue_chinese/domain/unit_data.dart';
 
 import 'volume_paths.dart';
 
-/// CH-208：字音字形辨认改「找字」格子玩法（按读音找字）。26 课的数据一起检查。
+/// CH-211：字音字形辨认改「找字」格子玩法（按读音找字）。26 课的数据一起检查。
 ChineseUnitData _unit(int n) => ChineseUnitData.fromJson(
   jsonDecode(File('$testVolumeDir/chinese-unit$n.json').readAsStringSync())
       as Map<String, dynamic>,
