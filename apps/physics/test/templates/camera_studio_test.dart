@@ -207,7 +207,11 @@ void main() {
     expect(find.byKey(const Key('cam-goal')), findsOneWidget);
   });
 
-  Future<void> reachFinished(WidgetTester t, Widget w) async {
+  Future<void> reachFinished(
+    WidgetTester t,
+    Widget w, {
+    String shown = 'cam-finished',
+  }) async {
     tall(t);
     await t.pumpWidget(w);
     await tapKey(t, 'cam-eye');
@@ -216,7 +220,7 @@ void main() {
     await tapKey(t, 'cam-real-virtual');
     await tapKey(t, 'cam-check');
     await tapKey(t, 'cam-next');
-    expect(find.byKey(const Key('cam-finished')), findsOneWidget);
+    expect(find.byKey(Key(shown)), findsOneWidget);
   }
 
   testWidgets('过关考验：结算处接 TemplateChecks，答完只上报一次', (t) async {
@@ -243,10 +247,10 @@ void main() {
           onCheckPassed: () => passed++,
         ),
       ),
+      shown: 'checks-option-0',
     );
     var guard = 0;
-    while (find.byKey(const Key('checks-passed')).evaluate().isEmpty &&
-        guard++ < 8) {
+    while (passed == 0 && guard++ < 8) {
       await t.ensureVisible(find.byKey(const Key('checks-option-0')));
       await t.tap(find.byKey(const Key('checks-option-0')));
       await t.pump();
@@ -254,8 +258,10 @@ void main() {
       await t.tap(find.byKey(const Key('checks-next')));
       await t.pump(const Duration(milliseconds: 300));
     }
-    expect(find.byKey(const Key('checks-passed')), findsOneWidget);
+    // 考验答完才进结算：考验题已收起，结算页出现。
     expect(passed, 1);
+    expect(find.byKey(const Key('checks-option-0')), findsNothing);
+    expect(find.byKey(const Key('cam-finished')), findsOneWidget);
     await t.pumpWidget(const SizedBox());
   });
 
