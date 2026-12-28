@@ -203,8 +203,8 @@ class _MatchPageState extends State<MatchPage> {
     });
   }
 
-  // 字音连线的讲解短，留 190；字词连线讲解长（含合起来的词），留 260。
-  double get _feedbackSlotHeight => _isWord ? 260.0 : 190.0;
+  // 字音连线留 240，字词连线（讲解含合起来的词）留 300；CH-206 后反馈卡实高约 236，留足才不挤动列表（CH-141）。
+  double get _feedbackSlotHeight => _isWord ? 300.0 : 240.0;
 
   bool get _isWord => widget.kind == MatchKind.word;
 
