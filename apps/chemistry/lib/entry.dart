@@ -118,6 +118,8 @@ Widget buildSubjectEntry({
   MasteryEventSource? masteryEvents,
   // 会话令牌（hub-contract.md §9，S-49-a）：每次发请求时调用取当前值；null 或函数返回 null 时不发服务端请求，只存本地。
   String? Function()? sessionToken,
+  // 401 后取新令牌重发一次（S-81-k、C-IN-262）；hub 注入 AuthController.renewToken，未传入则不重发。
+  Future<String?> Function(String? failed)? renewToken,
   // 数据平台地址与 HTTP 客户端：默认取 LELEXUE_DATA_PLATFORM_BASE_URL；仅测试注入。
   String? dataPlatformBaseUrl,
   http.Client? httpClient,
@@ -130,6 +132,7 @@ Widget buildSubjectEntry({
     storage: storage,
     masteryEvents: masteryEvents,
     sessionToken: sessionToken,
+    renewToken: renewToken,
     dataPlatformBaseUrl: dataPlatformBaseUrl,
     httpClient: httpClient,
     learnBundle: learnBundle,
@@ -199,6 +202,7 @@ class _ChemistryEntry extends StatefulWidget {
     this.storage,
     this.masteryEvents,
     this.sessionToken,
+    this.renewToken,
     this.dataPlatformBaseUrl,
     this.httpClient,
     this.learnBundle,
@@ -207,6 +211,7 @@ class _ChemistryEntry extends StatefulWidget {
   final AssetBundle? learnBundle;
   final MasteryEventSource? masteryEvents;
   final String? Function()? sessionToken;
+  final Future<String?> Function(String? failed)? renewToken;
   final String? dataPlatformBaseUrl;
   final http.Client? httpClient;
 
@@ -239,6 +244,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       userId: widget.userId,
       baseUrl: base,
       sessionToken: token,
+      renewToken: widget.renewToken,
       client: widget.httpClient,
     );
   }
@@ -255,6 +261,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     if (base == null) return null;
     return ChemistryProgressPull(
       sessionToken: token,
+      renewToken: widget.renewToken,
       baseUrl: base,
       client: widget.httpClient,
     );
@@ -545,6 +552,22 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               final spec = await loadAtomModel(chemistryBundle);
               if (!mounted) return;
               await _open(() => AtomModelPage(scoring: _scoring, spec: spec));
+            },
+          ),
+        );
+      case 'trial':
+        // 实践活动 5、6 试验：自选做法、试运行看结果再改；def.page 为 trial-<名字>，数据在 chemistry_trial_<名字>.json。
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: experimentLabel(def.label),
+            onTap: () async {
+              final spec = await loadTrial(
+                chemistryBundle,
+                def.page.replaceFirst('trial-', ''),
+              );
+              if (!mounted) return;
+              await _open(() => OxygenMakerPage(scoring: _scoring, spec: spec));
             },
           ),
         );
@@ -1097,7 +1120,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       final w = _entryButton(def);
       if (w == null) continue;
       // 只考记忆的入口（分类篮、现象播放、安全讲解等）按 page（无 page 用 label）列入 practiceIds，归练一练。
-      if (lesson.practiceIds.contains(def.page.isEmpty ? def.label : def.page)) {
+      if (lesson.practiceIds.contains(
+        def.page.isEmpty ? def.label : def.page,
+      )) {
         practiceButtons.add(w);
         continue;
       }

@@ -52,6 +52,11 @@ void main() {
           expect(seen.add(id), isTrue, reason: '$id 重复标注');
           continue;
         }
+        if (l.entries.any((e) => e.page == id)) {
+          // 分类篮等专用入口也可标练一练，按本课入口的 page 归属。
+          expect(seen.add(id), isTrue, reason: '$id 重复标注');
+          continue;
+        }
         expect(kp.containsKey(id), isTrue, reason: '${l.id} 的 $id 不存在');
         expect(l.ownsPoint(kp[id]!), isTrue, reason: '$id 不属于 ${l.id}');
         expect(seen.add(id), isTrue, reason: '$id 重复标注');

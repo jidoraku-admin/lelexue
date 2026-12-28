@@ -11,6 +11,7 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
 
+import 'pair_play_helper.dart';
 import 'toc_fixture.dart';
 
 // CH-205：正式入口（buildSubjectEntry，默认加载器）下，做完一课配对后「练」灯亮。
@@ -54,11 +55,7 @@ void main() {
     await tapKey(t, 'lesson-1');
     expect(find.byKey(const ValueKey('step-match')), findsOneWidget);
     await tapKey(t, 'step-match');
-    for (final p in d.forLesson(1).matchPairs) {
-      await tapKey(t, 'left-${p.id}');
-      await tapKey(t, 'right-${p.id}');
-    }
-    expect(find.text('全部配对完成！'), findsOneWidget);
+    await playPairEliminate(t, d.forLesson(1).matchPairs.map((p) => p.id));
     final close = find.byKey(const Key('lesson-close'));
     if (close.evaluate().isNotEmpty) {
       await t.tap(close);

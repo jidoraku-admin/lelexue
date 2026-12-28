@@ -46,7 +46,23 @@ class OxygenSpec {
     required this.level,
     required this.slots,
     required this.explain,
+    this.intro =
+        '设计一个能持续供氧的简易供氧器：三处各选一种做法，点「试运行」看出气口的气泡，'
+        '漏气或没气就回去改。（课本这个活动只给任务，这里是一种可行做法的示意，不是课本步骤。）',
+    this.metricLabel = '出气口：',
+    this.passText = '试运行成功！气泡稳定，没有漏气。',
+    this.failText = '还有不合适的地方，回去改一改再试。',
+    this.footer = '仅作教材活动示意，不在家自制；不涉及药品获取与用量。',
+    this.learnedTitle = '简易供氧器',
+    this.runLabel = '试运行',
   });
+  final String intro;
+  final String metricLabel;
+  final String passText;
+  final String failText;
+  final String footer;
+  final String learnedTitle;
+  final String runLabel;
   final String title;
   final String knowledgePointId;
   final int level;
@@ -124,7 +140,22 @@ OxygenSpec parseOxygenMaker(String source) {
     }
     slots.add(TrialSlot(id: id, title: sl['title'] as String, options: opts));
   }
+  String opt(String k, String d) => (m[k] as String?) ?? d;
+  final def = OxygenSpec(
+    title: '',
+    knowledgePointId: '',
+    level: 0,
+    slots: const [],
+    explain: '',
+  );
   return OxygenSpec(
+    intro: opt('intro', def.intro),
+    metricLabel: opt('metricLabel', def.metricLabel),
+    passText: opt('passText', def.passText),
+    failText: opt('failText', def.failText),
+    footer: opt('footer', def.footer),
+    learnedTitle: opt('learnedTitle', def.learnedTitle),
+    runLabel: opt('runLabel', def.runLabel),
     title: m['title'] as String,
     knowledgePointId: m['knowledgePointId'] as String,
     level: m['level'] as int,
@@ -135,3 +166,11 @@ OxygenSpec parseOxygenMaker(String source) {
 
 Future<OxygenSpec> loadOxygenMaker(AssetBundle bundle) async =>
     parseOxygenMaker(await bundle.loadString(oxygenMakerAssetPath));
+
+/// 其他「自选做法、试运行、看结果再改」的实践活动试验，数据在 `chemistry_trial_NAME.json`，
+/// 与简易供氧器共用同一套模型和页面。
+String trialAssetPath(String name) =>
+    chemistryAssetPath('data/chemistry_trial_$name.json');
+
+Future<OxygenSpec> loadTrial(AssetBundle bundle, String name) async =>
+    parseOxygenMaker(await bundle.loadString(trialAssetPath(name)));

@@ -36,6 +36,20 @@ void main() {
     expect(sets.toSet().length, 4, reason: '$sets');
   });
 
+  test('PH-IN-167：摄影棚四个入口、称量台三个入口的考验题不全相同', () {
+    final cam = [
+      for (final seed in [0, 1, 2, 3])
+        _picked('ch05-lens-concept.json', seed, 2).join('|'),
+    ];
+    final weigh = [
+      for (final seed in [0, 1, 2])
+        _picked('ch06-mass-density.json', seed, 2).join('|'),
+    ];
+    // 题库题量有限，允许偶尔撞一组，但不能再四个/三个入口全是同两题。
+    expect(cam.toSet().length, greaterThanOrEqualTo(3), reason: '$cam');
+    expect(weigh.toSet().length, greaterThanOrEqualTo(2), reason: '$weigh');
+  });
+
   test('调音台三个入口（总览、第 1 节、Boss）的考验题两两不同', () {
     final sets = [
       for (final seed in [0, 1, 2])

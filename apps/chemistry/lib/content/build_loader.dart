@@ -243,8 +243,8 @@ List<BuildQuestion> parseBuildQuestions(String raw) {
                 name: (extra['target'] as Map)['name'] as String,
                 formula: (extra['target'] as Map)['formula'] as String,
                 atoms: {
-                  for (final e in ((extra['target'] as Map)['atoms'] as Map)
-                      .entries)
+                  for (final e
+                      in ((extra['target'] as Map)['atoms'] as Map).entries)
                     e.key as String: (e.value as num).toInt(),
                 },
               )

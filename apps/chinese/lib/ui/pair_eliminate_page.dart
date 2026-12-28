@@ -20,6 +20,7 @@ import '../domain/match_session.dart';
 import 'match_page.dart' show fillWordBlank;
 import '../domain/streak.dart';
 import '../feedback_entry.dart';
+import 'learn_page.dart' show BackToLearnButton;
 
 import 'package:shared/feedback/feedback.dart' show FeedbackTargetKind;
 
@@ -512,6 +513,9 @@ class _PairEliminatePageState extends State<PairEliminatePage> {
             ),
           ),
           if (_bounce) const SizedBox(key: ValueKey('pair-bounce'), height: 4),
+          // CH-211：字音连线并入配对消除后，答错仍可「回到学习」看对应的字卡（有学习数据时才显示）。
+          if (_bounce && _isPinyin)
+            BackToLearnButton(kind: widget.wordLink ? 'word' : 'char'),
           const SizedBox(height: 12),
           Expanded(
             child: _done
