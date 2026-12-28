@@ -9,6 +9,7 @@ import 'package:shared/widgets/lx_ui.dart';
 import 'package:shared/widgets/mascot.dart';
 
 import 'package:shared/daily_task/daily_task.dart';
+import 'package:shared/core/subject_code.dart';
 import 'package:shared/growth/growth_summary.dart';
 
 import 'auth.dart';
@@ -95,7 +96,16 @@ class HubApp extends StatelessWidget {
         if (name == '/') {
           return MaterialPageRoute(
             settings: settings,
-            builder: (_) => HubHomePage(auth: auth),
+            builder: (_) => HubHomePage(
+              auth: auth,
+              // S-81-l：学科卡进度与成长页同源（服务端掌握度汇总 + 各科已上线总数）。
+              growthSource: growthSource ??
+                  HttpMasterySummarySource(
+                    baseUrl: dataPlatformBaseUrl,
+                    tokenProvider: () => auth.session?.sessionToken,
+                  ),
+              growthCatalog: growthCatalog,
+            ),
           );
         }
         if (name == '/growth') {
@@ -162,9 +172,19 @@ String? _arg(RouteSettings settings, String key) {
 
 /// 入口页：顶栏账号区 + 今日任务卡 + 五张学科卡片（契约第 1 节、daily-task.md）。
 class HubHomePage extends StatefulWidget {
-  const HubHomePage({super.key, required this.auth, this.taskController});
+  const HubHomePage({
+    super.key,
+    required this.auth,
+    this.taskController,
+    this.growthSource,
+    this.growthCatalog = const GrowthCatalog(),
+  });
 
   final AuthController auth;
+
+  /// 学科卡进度来源；null 时所有卡显示「还没开始」。
+  final MasterySummarySource? growthSource;
+  final GrowthCatalog growthCatalog;
 
   /// 测试可注入；默认用注册表与本机进度存储。
   final DailyTaskController? taskController;
@@ -180,11 +200,40 @@ class _HubHomePageState extends State<HubHomePage> {
         storage: ProgressStorageHolder.current,
       );
 
+  /// 各科已学课数（已有名称的知识点）；读不到时为空，卡片显示「还没开始」。
+  Map<SubjectCode, int> _learned = const {};
+  String? _progressUser;
+
   @override
   void initState() {
     super.initState();
     widget.auth.addListener(_refreshTasks);
     _refreshTasks();
+  }
+
+  Future<void> _refreshProgress() async {
+    final src = widget.growthSource;
+    final userId = widget.auth.userId?.value;
+    _progressUser = userId;
+    if (src == null || userId == null) {
+      if (_learned.isNotEmpty) setState(() => _learned = const {});
+      return;
+    }
+    try {
+      final records = await src.fetch(userId);
+      if (!mounted || _progressUser != userId) return;
+      final summary = GrowthSummary.build(
+        records: records,
+        names: widget.growthCatalog.names,
+        totalOnline: widget.growthCatalog.totalOnline,
+        now: DateTime.now().toUtc(),
+      );
+      setState(() => _learned = {
+            for (final s in summary.subjects) s.subject: s.learnedCount,
+          });
+    } catch (_) {
+      // 进度只是展示，读取失败不阻塞首页，卡片保持「还没开始」。
+    }
   }
 
   @override
@@ -195,6 +244,7 @@ class _HubHomePageState extends State<HubHomePage> {
   }
 
   void _refreshTasks() {
+    _refreshProgress();
     _tasks.refresh(widget.auth.userId ?? currentDevUserId(), widget.auth.stage);
   }
 
@@ -346,6 +396,11 @@ class _HubHomePageState extends State<HubHomePage> {
           illustrationSize: columns >= 3 ? 96 : 64,
           showDot: _tasks.view == DailyTaskView.hasTask &&
               _tasks.offer?.subject == m.code,
+          learned: _learned[m.code] ?? 0,
+          // 没学过时不传总数，卡片显示「还没开始」。
+          total: (_learned[m.code] ?? 0) > 0
+              ? (widget.growthCatalog.totalOnline[m.code] ?? 0)
+              : 0,
         ),
     ];
     return GridView.count(
@@ -361,12 +416,17 @@ class _HubHomePageState extends State<HubHomePage> {
 }
 
 Widget _subjectCard(BuildContext context, SubjectModule module,
-    {bool showDot = false, double illustrationSize = 64}) {
+    {bool showDot = false,
+    double illustrationSize = 64,
+    int learned = 0,
+    int total = 0}) {
   final code = module.code.wireName;
   return SubjectGradientCard(
     subject: code,
     name: module.displayName,
     subtitle: showDot ? '今日小任务' : null,
+    learned: learned,
+    total: total,
     illustration: kSubjectIllustrationCodes.contains(code)
         ? SubjectIllustration(code, size: illustrationSize)
         : null,
