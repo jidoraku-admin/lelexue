@@ -47,7 +47,9 @@ void main() {
       await findInEntry(tester, find.byKey(const Key('chem-lesson-u01.l2')));
       const more = Key('chem-lesson-u01.l2-more');
       await findInEntry(
-          tester, find.byKey(const Key('chem-lesson-u01.l2-recommend')));
+        tester,
+        find.byKey(const Key('chem-lesson-u01.l2-recommend')),
+      );
       expect(
         find.byKey(const Key('chem-lesson-u01.l2-recommend')),
         findsOneWidget,
@@ -70,11 +72,12 @@ void main() {
         find.byType(Scaffold).first,
         matchesGoldenFile('goldens/c120_fold_open_$w.png'),
       );
-      for (var i = 0;
-          i < 40 && tester.getCenter(find.text('收起')).dy > 700;
-          i++) {
-        await tester.drag(
-            find.byType(Scrollable).first, const Offset(0, -300));
+      for (
+        var i = 0;
+        i < 40 && tester.getCenter(find.text('收起')).dy > 700;
+        i++
+      ) {
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
         await tester.pumpAndSettle();
       }
       await tester.tap(find.text('收起'));
@@ -103,8 +106,7 @@ void main() {
       final k = w.key;
       return k is ValueKey<String> && headerRe.hasMatch(k.value);
     }).evaluate()) {
-      headers[(e.widget.key as ValueKey<String>).value] =
-          _top(e);
+      headers[(e.widget.key as ValueKey<String>).value] = _top(e);
     }
     final order = headers.keys.toList()
       ..sort((a, b) => headers[a]!.compareTo(headers[b]!));
@@ -113,19 +115,25 @@ void main() {
       expect(headers.containsKey(key), isTrue, reason: '$key 应已渲染');
       final top = headers[key]!;
       final idx = order.indexOf(key);
-      final bottom =
-          idx + 1 < order.length ? headers[order[idx + 1]]! : double.infinity;
+      final bottom = idx + 1 < order.length
+          ? headers[order[idx + 1]]!
+          : double.infinity;
       final labels = <String>[];
-      for (final e in find
-          .descendant(of: find.byType(LxCard), matching: find.byType(Text))
-          .evaluate().toSet()) {
+      for (final e
+          in find
+              .descendant(of: find.byType(LxCard), matching: find.byType(Text))
+              .evaluate()
+              .toSet()) {
         final t = e.widget as Text;
         final dy = _top(e);
         if (dy > top && dy < bottom && t.data != null) labels.add(t.data!);
       }
       expect(labels, isNotEmpty, reason: '$id 应有入口');
-      expect(labels.toSet().length, labels.length,
-          reason: '$id 入口标题重复：$labels');
+      expect(
+        labels.toSet().length,
+        labels.length,
+        reason: '$id 入口标题重复：$labels',
+      );
     }
   });
 }

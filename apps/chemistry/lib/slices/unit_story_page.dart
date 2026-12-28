@@ -92,11 +92,10 @@ class _UnitStoryPageState extends State<UnitStoryPage> {
                 onFinishedGoLesson: _leave,
                 onSkip: _leave,
                 // 没地址、不可达、加载失败：留在原页显示退回卡片，不空白、不自动关页。
-                onFallback: () => WidgetsBinding.instance.addPostFrameCallback((
-                  _,
-                ) {
-                  if (mounted) setState(() => _failed = true);
-                }),
+                onFallback: () =>
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      if (mounted) setState(() => _failed = true);
+                    }),
               ),
           ],
         ),

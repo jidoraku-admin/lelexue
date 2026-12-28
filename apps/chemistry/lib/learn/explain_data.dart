@@ -18,7 +18,8 @@ const chemistrySelfCheckMark = '自查定稿，未经真人签字';
 const chemistrySelfCheckAt = '2026-12-26T00:00:00Z';
 
 /// 成片清单（C-IN-89）：lessonId → explainFilm。成片版本以清单为准，换版本只改清单数据。
-String filmManifestAssetPath() => chemistryAssetPath('learn/film_manifest.json');
+String filmManifestAssetPath() =>
+    chemistryAssetPath('learn/film_manifest.json');
 
 Map<String, Map> parseFilmManifest(String? raw) {
   final out = <String, Map>{};

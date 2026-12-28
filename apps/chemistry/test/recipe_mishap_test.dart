@@ -27,7 +27,9 @@ void main() {
       userId: UserId('u-mishap'),
     );
     await tester.pumpWidget(
-      MaterialApp(home: RecipePage(recipe: r, progress: p)),
+      MaterialApp(
+        home: RecipePage(recipe: r, progress: p),
+      ),
     );
     await tester.tap(find.byKey(const Key('recipe-tier-basic')));
     await tester.pumpAndSettle();

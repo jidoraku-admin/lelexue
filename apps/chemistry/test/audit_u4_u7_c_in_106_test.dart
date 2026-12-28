@@ -17,9 +17,11 @@ void main() {
       'chemistry_unit5_experiments.json',
       'chemistry_phenomena.json',
     ]) {
-      expect(File('assets/rj/g9a/data/$f').readAsStringSync().contains('铜丝'),
-          isFalse,
-          reason: f);
+      expect(
+        File('assets/rj/g9a/data/$f').readAsStringSync().contains('铜丝'),
+        isFalse,
+        reason: f,
+      );
     }
   });
 
@@ -41,8 +43,7 @@ void main() {
     expect(ps.contains('把二氧化碳和水转化为有机物'), isFalse);
     final fw = File('${d}chemistry_fragment_words.json').readAsStringSync();
     expect(fw.contains('转化为有机物'), isFalse);
-    final ps47 =
-        File('${d}chemistry_pour_sort_u4_7.json').readAsStringSync();
+    final ps47 = File('${d}chemistry_pour_sort_u4_7.json').readAsStringSync();
     expect(ps.contains('合成有机物'), isFalse);
     expect(ps47.contains('转变成有机物'), isFalse);
     expect(ps47.contains('把有机物氧化'), isFalse);
@@ -59,17 +60,10 @@ void main() {
   });
 
   test('T9b/O8/O9：能量变化倒水分类只留教材例子，k005-b 整关删除', () {
-    final s =
-        File('assets/rj/g9a/data/chemistry_pour_sort.json').readAsStringSync();
+    final s = File('assets/rj/g9a/data/chemistry_pour_sort.json')
+        .readAsStringSync();
     expect(s.contains('ps-u07-k005-b'), isFalse);
-    for (final w in [
-      '干电池给手电筒',
-      '铅酸蓄电池',
-      '煅烧石灰石',
-      '化学能变电能',
-      '氢氧燃料电池',
-      '纽扣电池',
-    ]) {
+    for (final w in ['干电池给手电筒', '铅酸蓄电池', '煅烧石灰石', '化学能变电能', '氢氧燃料电池', '纽扣电池']) {
       expect(s.contains(w), isFalse, reason: w);
     }
   });
@@ -92,14 +86,14 @@ void main() {
       'assets/rj/g9a/learn/unit05.json',
       'assets/rj/g9a/growth/codex-pages.json',
     ]) {
-      expect(File(f).readAsStringSync().contains('稳定、可控'), isFalse,
-          reason: f);
+      expect(File(f).readAsStringSync().contains('稳定、可控'), isFalse, reason: f);
     }
     expect(
-        File('assets/rj/g9a/learn/unit05.json')
-            .readAsStringSync()
-            .contains('携带方便、操作简单、安全可靠、成本较低'),
-        isTrue);
+      File('assets/rj/g9a/learn/unit05.json')
+          .readAsStringSync()
+          .contains('携带方便、操作简单、安全可靠、成本较低'),
+      isTrue,
+    );
   });
 
   test('O1：lq-u04-l2-30 不再考电解水体积比，改考负极产生氢气', () {

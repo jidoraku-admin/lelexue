@@ -58,9 +58,10 @@ class ChemistryLesson {
   final List<String> practiceIds;
 
   /// [knowledgePointId] 的 [level] 星是否由本课的操作玩法覆盖。
-  bool coversPlay(String knowledgePointId, int level) => coversLevels.entries
-      .any(
-        (e) => knowledgePointId.endsWith('.${e.key}') && e.value.contains(level),
+  bool coversPlay(String knowledgePointId, int level) =>
+      coversLevels.entries.any(
+        (e) =>
+            knowledgePointId.endsWith('.${e.key}') && e.value.contains(level),
       );
 
   int get unit => int.parse(id.substring(1, 3));
