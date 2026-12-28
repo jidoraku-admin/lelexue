@@ -52,25 +52,32 @@ Future<int> englishDueCount(String userId, {DateTime? now}) async {
   return due.length;
 }
 
-/// 已开始学的知识点数：本机各单元作答记录（含已掌握）里出现过的知识点，按 id 去重（S-81-m）。
+/// 已开始学的数（S-81-m）：本机各单元里作答过或已掌握的知识点，加上拿过星的课（按「单元#课号」去重），
+/// 不超过名称表里的知识点总数。
 ///
-/// 英语的服务端掌握记录要「应用题 5 题、正确率 ≥ 80%」才有 2★ 事件，只做了一两课时首页卡
-/// 会一直显示「还没开始」，而课程页已显示进度；hub 用本数补上（取两者较大值）。
-/// 只读，不写任何存储；只数内容包里有名称的知识点。
+/// 英语的服务端掌握记录要「应用题 5 题、正确率 ≥ 80%」才有 2★ 事件，词卡拖拼等玩法只记星不记逐题作答，
+/// 所以只做了一两课时首页卡会一直显示「还没开始」，而课程页已显示进度；hub 用本数补上（取两者较大值）。
+/// 只读，不写任何存储。
 Future<int> englishStartedCount(String userId) async {
   final names = await englishKnowledgePointNames();
   final started = <String>{};
+  final lessonOf = RegExp(r'^lesson-(\d+)-');
   for (final unit in await const UnitIndex().load()) {
     final progress = await ProgressStore(unitCode: unit.code).load();
     for (final a in progress.attempts) {
-      started.add(a.knowledgePointId);
+      if (names.containsKey(a.knowledgePointId)) started.add(a.knowledgePointId);
     }
     for (final key in progress.mastered) {
       final i = key.lastIndexOf('#');
-      started.add(i < 0 ? key : key.substring(0, i));
+      final id = i < 0 ? key : key.substring(0, i);
+      if (names.containsKey(id)) started.add(id);
+    }
+    for (final e in progress.stars.entries) {
+      final m = lessonOf.firstMatch(e.key);
+      if (m != null && e.value > 0) started.add('${unit.code}#lesson${m.group(1)}');
     }
   }
-  return started.where(names.containsKey).length;
+  return started.length > names.length ? names.length : started.length;
 }
 
 /// hub 约定名：`Future<int> dueCount(String userId)`。

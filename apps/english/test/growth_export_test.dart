@@ -75,4 +75,18 @@ void main() {
     await const ProgressStore(unitCode: 'Unit 1').save(progress);
     expect(await englishStartedCount('u1'), 1);
   });
+
+  test('词卡拖拼等玩法只记星不记逐题作答：拿过星的课也算已开始，同一课多步骤只算一次', () async {
+    SharedPreferences.setMockInitialValues({});
+    final progress = Progress(
+      stars: {
+        'lesson-1-word': 3,
+        'lesson-1-listen': 3,
+        'lesson-2-word': 0, // 没拿星不算
+        'boss': 2, // 不是课步骤，不算
+      },
+    );
+    await const ProgressStore(unitCode: 'Unit 1').save(progress);
+    expect(await englishStartedCount('u1'), 1);
+  });
 }
