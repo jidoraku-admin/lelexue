@@ -19,6 +19,7 @@ import 'slices/fragment_words/fragment_words_page.dart';
 import 'slices/pour_sort/balance_level_page.dart';
 import 'slices/valence/valence_build_page.dart';
 import 'slices/gas_trial/oxygen_maker_page.dart';
+import 'slices/sim_trial/sim_trial_page.dart';
 import 'slices/practice_lab/air_station_page.dart';
 import 'slices/practice_lab/atom_model_page.dart';
 import 'slices/water_filter/water_filter_page.dart';
@@ -555,19 +556,18 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             },
           ),
         );
-      case 'trial':
-        // 实践活动 5、6 试验：自选做法、试运行看结果再改；def.page 为 trial-<名字>，数据在 chemistry_trial_<名字>.json。
+      case 'sim':
+        // 实践活动 5、6：可调参数的小模拟，def.page 为 sim-lowcarbon / sim-fuel。
         return Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: _EntryCard(
             label: experimentLabel(def.label),
             onTap: () async {
-              final spec = await loadTrial(
-                chemistryBundle,
-                def.page.replaceFirst('trial-', ''),
+              await _open(
+                () => def.page == 'sim-fuel'
+                    ? HomeFuelPage(scoring: _scoring)
+                    : LowCarbonPage(scoring: _scoring),
               );
-              if (!mounted) return;
-              await _open(() => OxygenMakerPage(scoring: _scoring, spec: spec));
             },
           ),
         );
