@@ -44,7 +44,8 @@
                 "text": "月亮自己不发光，只是反射太阳光"
               }
             }
-          }
+          },
+          "figure": "art/ch04.svg"
         },
         {
           "type": "card",
@@ -67,7 +68,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch04.svg"
         },
         {
           "type": "check",
@@ -94,7 +96,8 @@
                 "text": "介质不均匀（如冷热不均的空气）时，光会弯折"
               }
             }
-          }
+          },
+          "figure": "art/ch04.svg"
         },
         {
           "type": "keypoints",
@@ -128,7 +131,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch04.svg"
         }
       ]
     },
@@ -200,7 +204,8 @@
                 "text": "射到粗糙表面，反射光射向各个方向，每条光线仍遵守反射定律"
               }
             }
-          }
+          },
+          "figure": "art/ch04.svg"
         },
         {
           "type": "check",
@@ -271,7 +276,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch04.svg"
         }
       ]
     },
@@ -396,7 +402,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch04.svg"
         }
       ]
     },
@@ -441,7 +448,8 @@
                 "text": "光垂直射入水中，方向不变"
               }
             }
-          }
+          },
+          "figure": "art/ch04.svg"
         },
         {
           "type": "check",
@@ -468,7 +476,8 @@
                 "text": "方向不变，沿原路前进"
               }
             }
-          }
+          },
+          "figure": "art/ch04.svg"
         },
         {
           "type": "keypoints",
@@ -501,7 +510,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch04.svg"
         }
       ]
     },
@@ -556,7 +566,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch04.svg"
         },
         {
           "type": "check",
@@ -583,7 +594,8 @@
                 "text": "能消毒、验钞，过量照射有害"
               }
             }
-          }
+          },
+          "figure": "art/ch04.svg"
         },
         {
           "type": "keypoints",
@@ -617,7 +629,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch04.svg"
         }
       ]
     }

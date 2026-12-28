@@ -87,7 +87,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch02.svg"
         },
         {
           "type": "keypoints",
@@ -111,7 +112,8 @@
                 "text": "真空"
               }
             }
-          }
+          },
+          "figure": "art/ch02.svg"
         }
       ]
     },
@@ -199,7 +201,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch02.svg"
         },
         {
           "type": "keypoints",
@@ -223,7 +226,8 @@
                 "text": "振动幅度，影响响度"
               }
             }
-          }
+          },
+          "figure": "art/ch02.svg"
         }
       ]
     },
@@ -312,7 +316,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch02.svg"
         },
         {
           "type": "keypoints",
@@ -336,7 +341,8 @@
                 "text": "超声清洗、超声碎石"
               }
             }
-          }
+          },
+          "figure": "art/ch02.svg"
         }
       ]
     },
@@ -424,7 +430,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch02.svg"
         },
         {
           "type": "keypoints",
@@ -448,7 +455,8 @@
                 "text": "波形杂乱、没有规律"
               }
             }
-          }
+          },
+          "figure": "art/ch02.svg"
         }
       ]
     },
@@ -503,7 +511,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch02.svg"
         },
         {
           "type": "check",
@@ -536,7 +545,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch02.svg"
         },
         {
           "type": "keypoints",
@@ -560,7 +570,8 @@
                 "text": "找原因，改进方案再检验"
               }
             }
-          }
+          },
+          "figure": "art/ch02.svg"
         }
       ]
     }

@@ -131,7 +131,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch01.svg"
         },
         {
           "type": "keypoints",
@@ -155,7 +156,8 @@
                 "text": "读错、放歪造成的，可以避免"
               }
             }
-          }
+          },
+          "figure": "art/ch01.svg"
         }
       ]
     },
@@ -202,7 +204,8 @@
                 "text": "汽车和乘客位置不变，汽车是静止的"
               }
             }
-          }
+          },
+          "figure": "art/ch01.svg"
         },
         {
           "type": "check",
@@ -235,7 +238,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch01.svg"
         },
         {
           "type": "keypoints",
@@ -258,7 +262,8 @@
                 "text": "物体是静止的"
               }
             }
-          }
+          },
+          "figure": "art/ch01.svg"
         }
       ]
     },
@@ -383,7 +388,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch01.svg"
         }
       ]
     },
@@ -474,7 +480,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "art/ch01.svg"
         },
         {
           "type": "keypoints",
@@ -498,7 +505,8 @@
                 "text": "测时间 t"
               }
             }
-          }
+          },
+          "figure": "art/ch01.svg"
         }
       ]
     }
