@@ -27,7 +27,7 @@
     "itemSize": "大小",
     "itemUpright": "正倒",
     "itemVirtual": "虚实",
-    "itemSep": "、",
+    "compareStage": "对照的是你预测的那一档（物距 {object} 厘米），图和读数已回到这一档。", "itemNone": "暂时没有", "itemSep": "、",
     "resultSep": "、",
     "fact": "该档成像：{result}。",
     "virtualExtra": "虚像在光屏上接不到，要透过透镜向物体一侧观察。",
