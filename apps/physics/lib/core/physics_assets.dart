@@ -10,6 +10,12 @@ const String physicsPackage = 'lelexue_physics';
 
 String physicsPackagedKey(String key) => 'packages/$physicsPackage/$key';
 
+bool _isRootManifest(String key) =>
+    key == 'AssetManifest.bin' ||
+    key == 'AssetManifest.bin.json' ||
+    key == 'AssetManifest.json' ||
+    key == 'FontManifest.json';
+
 /// 先按原路径读，失败再按包路径读。
 /// 不继承 CachingAssetBundle：缓存交给 rootBundle，避免测试中缓存挂起（英语、化学踩过）。
 class PhysicsAssetBundle extends AssetBundle {
@@ -26,6 +32,8 @@ class PhysicsAssetBundle extends AssetBundle {
   @override
   Future<ByteData> load(String key) async {
     if (key.startsWith('packages/')) return _parent.load(key);
+    // 资源清单、字体清单只在根目录，不走包路径（否则 hub 里每次先 404 一次）。
+    if (_isRootManifest(key)) return _parent.load(key);
     if (_packagedFirst) {
       try {
         return await _parent.load(physicsPackagedKey(key));
@@ -44,8 +52,9 @@ class PhysicsAssetBundle extends AssetBundle {
 
   @override
   Future<T> loadStructuredData<T>(
-          String key, Future<T> Function(String value) parser) async =>
-      parser(await loadString(key));
+    String key,
+    Future<T> Function(String value) parser,
+  ) async => parser(await loadString(key));
 }
 
 /// 读取文本资源（两种路径依次尝试）。
