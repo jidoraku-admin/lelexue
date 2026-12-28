@@ -63,6 +63,31 @@ void main() {
     }
   });
 
+  test('Boss（k900）与页面键散列出的 id 换算后一定在知识点名称表内（PH-IN-172）', () {
+    final cat = PhysicsCatalog.current;
+    final names = {for (final p in table.points) p.id};
+    final emitted = <String>[];
+    for (var ch = 1; ch <= cat.unitCount; ch++) {
+      final u = cat.unit(ch);
+      emitted.add(physicsKnowledgePointId(u.code, 'boss'));
+      for (final s in u.steps) {
+        if (s.page != null) emitted.add(physicsKnowledgePointId(u.code, s.page!));
+      }
+      for (final l in u.levels) {
+        emitted.add(physicsKnowledgePointId(u.code, l.id));
+      }
+    }
+    var outsideTable = 0;
+    for (final id in emitted) {
+      if (!names.contains(id)) outsideTable++;
+      final out = serverKnowledgePointId(table, id);
+      expect(out, isNotNull, reason: id);
+      expect(names.contains(out), isTrue, reason: '$id → $out 不在名称表内，hub 不会计入已学');
+      expect(out!.split('.')[3], id.split('.')[3], reason: '应归到同一单元');
+    }
+    expect(outsideTable, greaterThan(0), reason: '本测试要覆盖到表外 id');
+  });
+
   test('发布队列丢弃不合格 id，不发请求', () async {
     final sent = <Map<String, Object?>>[];
     final pub = PhysicsMasteryPublisher(
