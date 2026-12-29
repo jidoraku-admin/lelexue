@@ -142,4 +142,44 @@ void main() {
     );
     expect(find.text('已学 2 / 4 课'), findsOneWidget);
   });
+
+  // S-81-m：物理掌握事件的 id 在名称表内才计入已学；名称表缺失（读取超时）时降级为还没开始。
+  MasteryRecord physRec(String id) => MasteryRecord(
+      knowledgePointId: id,
+      level: 1,
+      achievedAt: DateTime.utc(2026, 12, 28));
+
+  testWidgets('物理有掌握事件且 id 在名称表内时首页卡显示已学数（S-81-m）', (t) async {
+    await _pump(
+      t,
+      _Src(() async => {
+            SubjectCode.physics: [physRec('p1'), physRec('p2')],
+          }),
+      catalog: GrowthCatalog(
+        names: {
+          SubjectCode.physics: {'p1': '凸透镜', 'p2': '光的反射'},
+        },
+        totalOnline: {SubjectCode.physics: 4},
+      ),
+    );
+    expect(find.text('已学 2 / 4 课'), findsOneWidget);
+  });
+
+  testWidgets('物理名称表缺失或 id 不在表内时降级为还没开始，首页正常（S-81-m）', (t) async {
+    await _pump(
+      t,
+      _Src(() async => {
+            SubjectCode.physics: [physRec('k900')],
+          }),
+      catalog: GrowthCatalog(
+        names: {
+          SubjectCode.physics: {'p1': '凸透镜'},
+        },
+        totalOnline: {SubjectCode.physics: 4},
+      ),
+    );
+    expect(find.textContaining('已学'), findsNothing);
+    expect(find.text('还没开始'), findsWidgets);
+    expect(find.text('我的科目'), findsOneWidget);
+  });
 }
