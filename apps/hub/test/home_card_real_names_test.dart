@@ -62,6 +62,31 @@ void main() {
     expect(learned(['not-in-table']), 0);
   });
 
+  for (final s in [
+    SubjectCode.math,
+    SubjectCode.chinese,
+    SubjectCode.chemistry,
+  ]) {
+    test('${s.name}：名称表内的知识点编号计入已学，表外编号不计', () async {
+      final d = await defaultGrowthLoaders[s]!();
+      final now = DateTime.utc(2026, 12, 29);
+      int learned(List<String> ids) => GrowthSummary.build(
+            records: {
+              s: [
+                for (final id in ids)
+                  MasteryRecord(knowledgePointId: id, level: 1, achievedAt: now),
+              ],
+            },
+            names: {s: d.names},
+            totalOnline: {s: d.total},
+            now: now,
+          ).subjects.firstWhere((e) => e.subject == s).learnedCount;
+      expect(learned([d.names.keys.first]), 1);
+      expect(learned(d.names.keys.take(2).toList()), 2);
+      expect(learned(['not-in-table']), 0);
+    });
+  }
+
   test('降级：物理名称表读取超时或为空时，该科缺席，其余科照常', () async {
     final real = await defaultGrowthLoaders[SubjectCode.math]!();
     final w = await loadGrowthWiring(
