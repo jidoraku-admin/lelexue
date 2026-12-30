@@ -13,7 +13,7 @@ void main() {
   for (final c in _cases.entries) {
     for (final e in {
       'wide': const Size(1000, 460),
-      'phone': const Size(360, 200),
+      'phone': const Size(360, 320),
     }.entries) {
       testWidgets('${c.value.$1} 舞台装置 · ${e.key}', (t) async {
         t.view.physicalSize = e.value;
@@ -53,7 +53,7 @@ void main() {
 void _oldMain() {
   for (final e in {
     'wide': const Size(1000, 460),
-    'phone': const Size(360, 200),
+    'phone': const Size(360, 320),
   }.entries) {
     testWidgets('u02.l3 舞台装置 · ${e.key}', (t) async {
       t.view.physicalSize = e.value;
