@@ -15,7 +15,7 @@
       "volume": 1,
       "unit": "u06",
       "knowledgePoints": [
-        "chinese.g3.v1.u06.k061"
+        "chinese.g3.v1.u06.k202"
       ],
       "itemType": "chinese.word_chain",
       "difficulty": 2,
@@ -76,7 +76,7 @@
       "volume": 1,
       "unit": "u06",
       "knowledgePoints": [
-        "chinese.g3.v1.u06.k062"
+        "chinese.g3.v1.u06.k205"
       ],
       "itemType": "chinese.word_chain",
       "difficulty": 2,
@@ -141,7 +141,7 @@
       "volume": 1,
       "unit": "u06",
       "knowledgePoints": [
-        "chinese.g3.v1.u06.k063"
+        "chinese.g3.v1.u06.k208"
       ],
       "itemType": "chinese.word_chain",
       "difficulty": 2,
@@ -202,7 +202,7 @@
       "volume": 1,
       "unit": "u06",
       "knowledgePoints": [
-        "chinese.g3.v1.u06.k064"
+        "chinese.g3.v1.u06.k211"
       ],
       "itemType": "chinese.word_chain",
       "difficulty": 2,
