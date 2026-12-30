@@ -8,77 +8,77 @@
  },
  "knowledgePoints": [
   {
-   "id": "zh.g3a.u07.l01.pinyin",
+   "id": "chinese.g3.v1.u07.k201",
    "name": "第20课 古诗三首·字音",
    "lesson": "20",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u07.l01.word",
+   "id": "chinese.g3.v1.u07.k202",
    "name": "第20课 古诗三首·词语",
    "lesson": "20",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u07.l01.sentence",
+   "id": "chinese.g3.v1.u07.k203",
    "name": "第20课 古诗三首·句子",
    "lesson": "20",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u07.l02.pinyin",
+   "id": "chinese.g3.v1.u07.k204",
    "name": "第21课 大自然的声音·字音",
    "lesson": "21",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u07.l02.word",
+   "id": "chinese.g3.v1.u07.k205",
    "name": "第21课 大自然的声音·词语",
    "lesson": "21",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u07.l02.sentence",
+   "id": "chinese.g3.v1.u07.k206",
    "name": "第21课 大自然的声音·句子",
    "lesson": "21",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u07.l03.pinyin",
+   "id": "chinese.g3.v1.u07.k207",
    "name": "第22课 读不完的大书·字音",
    "lesson": "22",
    "type": "pinyin",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u07.l03.word",
+   "id": "chinese.g3.v1.u07.k208",
    "name": "第22课 读不完的大书·词语",
    "lesson": "22",
    "type": "word",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u07.l03.sentence",
+   "id": "chinese.g3.v1.u07.k209",
    "name": "第22课 读不完的大书·句子",
    "lesson": "22",
    "type": "sentence",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u07.l04.extend",
+   "id": "chinese.g3.v1.u07.k210",
    "name": "语文园地七·积累运用",
    "lesson": "园地七",
    "type": "extend",
    "itemCount": 3
   },
   {
-   "id": "zh.g3a.u07.l04.element",
+   "id": "chinese.g3.v1.u07.k211",
    "name": "语文园地七·语文要素（积累生动语言）",
    "lesson": "园地七",
    "type": "element",

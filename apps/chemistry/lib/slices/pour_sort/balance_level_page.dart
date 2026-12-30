@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../../content/atom_palette.dart';
 import '../../content/pour_sort_model.dart';
 import '../../scoring/chemistry_scoring.dart';
 import '../chem_settlement.dart';
@@ -52,15 +53,6 @@ const _atomName = {
   'Al': '铝',
   'P': '磷',
 };
-const _atomColor = {
-  'H': Color(0xFF64B5F6),
-  'O': Color(0xFFE57373),
-  'C': Color(0xFF8D8D8D),
-  'Mg': Color(0xFF81C784),
-  'Fe': Color(0xFFFFB74D),
-  'Al': Color(0xFFBA68C8),
-  'P': Color(0xFFFFD54F),
-};
 
 class _BalanceLevelPageState extends State<BalanceLevelPage> {
   int _idx = 0;
@@ -98,6 +90,13 @@ class _BalanceLevelPageState extends State<BalanceLevelPage> {
       answeredAt: DateTime.now().toUtc(),
       questionId: it.id,
     );
+    widget.scoring.recordAppliedToo(
+      knowledgePointId: widget.level.knowledgePointId,
+      level: widget.level.level,
+      correct: ok,
+      answeredAt: DateTime.now().toUtc(),
+      questionId: it.id,
+    );
     setState(() {
       _idx++;
       _showHint = false;
@@ -119,7 +118,7 @@ class _BalanceLevelPageState extends State<BalanceLevelPage> {
       return LessonScaffold(
         subject: 'chemistry',
         title: lv.title,
-        report: ChemReportButton(targetId: lv.title),
+        report: ChemReportButton(targetId: lv.title, questionId: lv.id),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
@@ -167,7 +166,7 @@ class _BalanceLevelPageState extends State<BalanceLevelPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: lv.title,
-      report: ChemReportButton(targetId: lv.title),
+      report: ChemReportButton(targetId: lv.title, questionId: lv.id),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
@@ -302,7 +301,7 @@ class _BalanceLevelPageState extends State<BalanceLevelPage> {
   );
 
   Widget _atomRow(String e, int l, int r) {
-    final color = _atomColor[e] ?? const Color(0xFF90A4AE);
+    final color = atomColorOf(e);
     Widget dots(int n) => Wrap(
       spacing: 3,
       runSpacing: 3,
@@ -311,7 +310,11 @@ class _BalanceLevelPageState extends State<BalanceLevelPage> {
           Container(
             width: 12,
             height: 12,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            decoration: BoxDecoration(
+              color: color,
+              shape: BoxShape.circle,
+              border: Border.all(color: const Color(0x66506080)),
+            ),
           ),
       ],
     );

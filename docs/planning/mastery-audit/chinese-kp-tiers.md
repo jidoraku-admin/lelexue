@@ -106,7 +106,7 @@
 | zh.g3a.u03.unit.composition | composition | 不考 | 习作 | chinese.g3.v1.u03.k222 |
 | zh.g3a.u04.unit.composition | composition | 不考 | 习作 | chinese.g3.v1.u04.k221 |
 | zh.g3a.u04.unit.reading | reading | 了解 |  | chinese.g3.v1.u04.k222 |
-| zh.g3a.u04.unit.booklist | booklist | 了解 |  | chinese.g3.v1.u04.k223 |
+| zh.g3a.u04.unit.booklist | booklist | 了解、不考 | 书目（了解类，不要求练习） | chinese.g3.v1.u04.k223 |
 | zh.g3a.u05.unit.composition | composition | 不考 | 习作 | chinese.g3.v1.u05.k214 |
 | zh.g3a.u05.unit.sample | sample | 不考 | 例文任务（开放交流） | chinese.g3.v1.u05.k215 |
 | zh.g3a.u06.unit.composition | composition | 不考 | 习作 | chinese.g3.v1.u06.k226 |

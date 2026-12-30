@@ -221,7 +221,10 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
           for (var i = 0; i < _count; i++)
             (title: widget.items[i].prompt, hint: widget.items[i].hint),
         ]),
-        onBack: widget.onBackToLearn,
+        // MA-301：结算页「回到课」是回课页（退出本页），不是再开一层「学」页叠在结算上。
+        onBack: widget.onBackToLearn == null
+            ? null
+            : () => Navigator.of(context).maybePop(),
       );
     }
     final item = _item;
@@ -248,6 +251,11 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
             style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
+          // MA-302：合成区放在数位列的上面（手机一屏里和「拿十块去换」同屏），拖的方向是往上。
+          if (item.carryPlaces.isNotEmpty) ...[
+            _mergeZone(),
+            const SizedBox(height: 12),
+          ],
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -257,7 +265,6 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
             ],
           ),
           const SizedBox(height: 12),
-          if (item.carryPlaces.isNotEmpty) _mergeZone(),
           if (_note != null && _feedback == null) ...[
             const SizedBox(height: 8),
             MathEnsureVisible(child: Text(_note!, key: const Key('pv-note'))),
@@ -388,11 +395,14 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
         _merge(int.parse(d.data.substring(placeValueTenPrefix.length))),
     builder: (context, candidate, rejected) => LxCard(
       key: const Key('pv-merge-zone'),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       outlineColor: candidate.isNotEmpty ? LxColors.brandAccent : null,
       child: const SizedBox(
         width: double.infinity,
-        child: Text('合成区：把十块往下拖进来，换成高一位的一块', textAlign: TextAlign.center),
+        child: Text(
+          '合成区：满十块后，把「拿十块去换」往上拖到这里（也可以直接点它），换成高一位的一块',
+          textAlign: TextAlign.center,
+        ),
       ),
     ),
   );

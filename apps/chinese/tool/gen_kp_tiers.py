@@ -70,13 +70,13 @@ for (tag,sk),mem in sorted(bylesson.items()):
     if len(mem)>=2:
         assert len(mem)<=3
         groups['zh.g3a.%s.%s'%(tag,sk)]={'members':mem}
-UNIT={'composition':('N','习作'),'speak':('N','口语交际'),'sample':('N','例文任务（开放交流）'),'reading':('A',''),'booklist':('A',''),'poem':('T','')}
+UNIT={'composition':('N','习作'),'speak':('N','口语交际'),'sample':('N','例文任务（开放交流）'),'reading':('A',''),'booklist':('AN','书目（了解类，不要求练习）'),'poem':('T','')}
 urows=[]
 for mid,sid in idm.items():
     if '.unit.' in mid:
         kind=mid.split('.')[-1]; t,why=UNIT[kind]
-        if t=='N': untested[sid]=why
-        if t=='A': aware.add(sid)
+        if 'N' in t: untested[sid]=why
+        if 'A' in t: aware.add(sid)
         urows.append((mid,kind,t,why,sid))
 note='语文三上分层与掌握分组（协调者 12-30 决定）：aware＝了解类；untested＝不考（朗读、背诵、开放表达、习作、口语交际，只在学/练里出现，原因见 untestedReason）；groups＝课后点按同课同技能并组，每组 ≤3 点，按组考。编码不动。由 apps/chinese/tool/gen_kp_tiers.py 生成。'
 aware|=set(untested)
@@ -94,6 +94,6 @@ for k,i,tb,j,sk,why,sid in rows:
     md.append(f'| {k} | {i} | {tb} | {j} | {g or (sk or "")} | {why} | {sid} |')
 md+=['','## 单元级','','| mapId | 类 | 判定 | 原因 | serviceId |','|---|---|---|---|---|']
 for mid,kind,t,why,sid in urows:
-    md.append(f"| {mid} | {kind} | {dict(T='考',N='不考',A='了解')[t]} | {why} | {sid} |")
+    md.append(f"| {mid} | {kind} | {dict(T='考',N='不考',A='了解',AN='了解、不考')[t]} | {why} | {sid} |")
 pathlib.Path('docs/planning/mastery-audit/chinese-kp-tiers.md').write_text('\n'.join(md)+'\n',encoding='utf-8')
 print('ac',len(rows),'考',nT,'不考',nN,'groups',len(groups),'aware',len(aware),'untested',len(untested))

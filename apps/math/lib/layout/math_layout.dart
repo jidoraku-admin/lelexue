@@ -5,7 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/ux_labels.dart';
 import 'package:shared/widgets/widgets.dart'
-    show LessonCard, LessonScaffold, LxColors, LxTheme, SceneAssets;
+    show LessonScaffold, LxCard, LxColors, LxTheme, SceneAssets;
 
 /// 视觉 v2 顶栏：v2 底色、无阴影与滚动着色、标题加粗用 v2 文字色。
 /// 把 Material 自带的英文「Back」换成「返回」：只改返回按钮的提示和读屏文字。
@@ -46,18 +46,9 @@ class MathBackButton extends StatelessWidget {
 AppBar mathAppBar(String title, {List<Widget>? actions}) => AppBar(
   leading: const MathBackButton(),
   actions: actions,
-  // 标题长时最多两行显示全，不再变成省略号。
-  toolbarHeight: 64,
   title: Text(
     title,
-    maxLines: 2,
-    overflow: TextOverflow.ellipsis,
-    style: const TextStyle(
-      fontSize: 18,
-      height: 1.2,
-      fontWeight: FontWeight.w800,
-      color: LxColors.text,
-    ),
+    style: const TextStyle(fontWeight: FontWeight.w800, color: LxColors.text),
   ),
   backgroundColor: LxColors.background,
   surfaceTintColor: LxColors.background,
@@ -171,7 +162,7 @@ class _MathEnsureVisibleState extends State<MathEnsureVisible> {
   Widget build(BuildContext context) => widget.child;
 }
 
-class MathPinnedActions extends StatelessWidget {
+class MathPinnedActions extends StatefulWidget {
   const MathPinnedActions({
     super.key,
     required this.content,
@@ -201,39 +192,74 @@ class MathPinnedActions extends StatelessWidget {
   /// 内容区左右留白；窄屏上并排多列时可调小。
   final double horizontal;
 
-  Widget _maybeScrollbar(Widget child) => controller == null
+  @override
+  State<MathPinnedActions> createState() => _MathPinnedActionsState();
+}
+
+class _MathPinnedActionsState extends State<MathPinnedActions> {
+  // MA-301：内容缩短（反馈消失、重新排）而滚动位置被回弹时，读屏语义矩形会停在旧位置
+  // （偏差 −55～+104px，点读屏会点偏）。检测到「滚动区变短」就换滚动区的 key，整个重建。
+  int _epoch = 0;
+  double _lastMax = 0;
+
+  bool _onMetrics(ScrollMetricsNotification n) {
+    final max = n.metrics.maxScrollExtent;
+    final shrunk = max < _lastMax - 0.5;
+    _lastMax = max;
+    if (shrunk) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() => _epoch++);
+      });
+    }
+    return false;
+  }
+
+  Widget _maybeScrollbar(Widget child) => widget.controller == null
       ? child
-      : Scrollbar(controller: controller, thumbVisibility: true, child: child);
+      : Scrollbar(
+          controller: widget.controller,
+          thumbVisibility: true,
+          child: child,
+        );
 
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      if (header != null)
+      if (widget.header != null)
         // 不透明底：内容滚到题干下面时不和题干文字叠在一起。
         ColoredBox(
           color: Theme.of(context).scaffoldBackgroundColor,
           child: Padding(
-            padding: EdgeInsets.fromLTRB(horizontal, 16, horizontal, 8),
-            child: header,
+            padding: EdgeInsets.fromLTRB(
+              widget.horizontal,
+              16,
+              widget.horizontal,
+              8,
+            ),
+            child: widget.header,
           ),
         ),
       Expanded(
-        child: _maybeScrollbar(
-          SingleChildScrollView(
-            controller: controller,
-            padding: EdgeInsets.fromLTRB(
-              horizontal,
-              topPadding ?? (header == null ? 24 : 12),
-              horizontal,
-              bottomPadding,
+        child: NotificationListener<ScrollMetricsNotification>(
+          onNotification: _onMetrics,
+          child: _maybeScrollbar(
+            SingleChildScrollView(
+              key: ValueKey('math-pinned-scroll-$_epoch'),
+              controller: widget.controller,
+              padding: EdgeInsets.fromLTRB(
+                widget.horizontal,
+                widget.topPadding ?? (widget.header == null ? 24 : 12),
+                widget.horizontal,
+                widget.bottomPadding,
+              ),
+              child: widget.content,
             ),
-            child: content,
           ),
         ),
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(24, 4, 24, 16),
-        child: actions,
+        child: widget.actions,
       ),
     ],
   );
@@ -251,7 +277,6 @@ class MathEntryCard extends StatelessWidget {
     this.thumb,
     this.thumbFallback,
     this.sceneUnit,
-    this.sceneLesson,
     this.trailingKey,
     this.bottom,
     this.onTap,
@@ -269,9 +294,6 @@ class MathEntryCard extends StatelessWidget {
 
   /// 单元序号：登记了该单元场景图时，缩略图改用场景图（SceneAssets.unit）。
   final int? sceneUnit;
-
-  /// （单元序号，课序号）：登记了该课情景图时，缩略图用这张图（比单元图更贴本课）。
-  final (int, int)? sceneLesson;
   final Key? trailingKey;
 
   /// 标题与副标题下方的附加内容（如课站点的三盏灯）。
@@ -284,49 +306,98 @@ class MathEntryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = LxColors.subjectColor('math');
-    Widget? lead;
-    if (sceneLesson != null &&
-        (SceneAssets.lessonPath('math', sceneLesson!.$1, sceneLesson!.$2) != null ||
-            (sceneLesson!.$1 == 7 && SceneAssets.unitPath('math', 7) != null))) {
-      lead = LessonCard.thumb(
-        key: const Key('entry-lesson-thumb'),
-        // 没有本课情景图（如第 7 单元）：用单元图，按课序横向裁不同的一块。
-        SceneAssets.lesson('math', sceneLesson!.$1, sceneLesson!.$2) ??
-            SceneAssets.unit(
-              'math',
-              sceneLesson!.$1,
-              alignment: Alignment(-0.6 + 0.4 * ((sceneLesson!.$2 - 1) % 4), 0.3),
-            ),
-      );
-    } else if (thumb != null) {
-      lead = LessonCard.thumb(
-        key: const Key('entry-thumb'),
-        width: 48,
-        height: 48,
-        SceneAssets.unitThumb('math', sceneUnit) ??
-            MathSvg(
-              thumb!,
-              width: 48,
-              height: 48,
-              errorBuilder: (context, error, stack) => thumbFallback == null
-                  ? Icon(leading ?? Icons.menu_book, color: color)
-                  : MathSvg(thumbFallback!),
-            ),
-      );
-    } else if (leading != null) {
-      lead = LessonCard.iconBlock('math', leading!);
-    }
-    return LessonCard(
-      subject: 'math',
-      lead: lead,
-      title: title,
-      subtitle: subtitle,
-      trailing: trailing,
-      trailingKey: trailingKey,
-      bottom: bottom,
-      onTap: onTap,
-      locked: locked,
+    final card = Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: LxCard(
+        onTap: onTap,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 56),
+          child: Row(
+            children: [
+              if (thumb != null) ...[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: SizedBox(
+                    key: const Key('entry-thumb'),
+                    width: 48,
+                    height: 48,
+                    child: SceneAssets.unitThumb(
+                          'math',
+                          sceneUnit,
+                        ) ??
+                        MathSvg(
+                          thumb!,
+                          width: 48,
+                          height: 48,
+                          errorBuilder: (context, error, stack) =>
+                              thumbFallback == null
+                              ? Icon(leading ?? Icons.menu_book, color: color)
+                              : MathSvg(thumbFallback!),
+                        ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+              ] else if (leading != null) ...[
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: LxColors.subjectTint('math'),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Icon(leading, color: color),
+                ),
+                const SizedBox(width: 12),
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                        color: LxColors.text,
+                      ),
+                    ),
+                    if (subtitle != null)
+                      Text(
+                        subtitle!,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          color: LxColors.textSecondary,
+                        ),
+                      ),
+                    ?bottom,
+                  ],
+                ),
+              ),
+              if (trailing != null) ...[
+                const SizedBox(width: 8),
+                Text(
+                  trailing!,
+                  key: trailingKey,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                    color: color,
+                  ),
+                ),
+              ],
+              const SizedBox(width: 4),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: LxColors.textSecondary,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
+    return locked ? Opacity(opacity: 0.55, child: card) : card;
   }
 }
 
@@ -342,7 +413,6 @@ class MathOptionGrid extends StatelessWidget {
         final two = c.maxWidth >= mathTwoColumnBreakpoint;
         final w = two ? (c.maxWidth - 12) / 2 : c.maxWidth;
         return Wrap(
-          alignment: WrapAlignment.center,
           spacing: 12,
           runSpacing: 8,
           children: [for (final ch in children) SizedBox(width: w, child: ch)],

@@ -8,6 +8,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch03-l1",
           "text": "手摸冷水和热水，感觉不一样，可手感不准。想知道冷热到底是多少，要靠什么？",
           "visual": {
             "template": "compare",
@@ -22,48 +23,21 @@
               }
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_hand_feel"
         },
         {
           "type": "sim",
-          "simId": "ch03_thermometer",
-          "text": "把温度计放进不同的水里，先猜液柱会升到哪里，再读数。"
+          "text": "把温度计放进不同的水里，先猜液柱会升到哪里，再读数。",
+          "figure": "code:ch03_thermo_read"
         },
         {
           "type": "card",
           "text": "液体温度计利用液体热胀冷缩的性质制成。摄氏温度规定：标准大气压下冰水混合物为 0 摄氏度，沸水为 100 摄氏度。",
-          "visual": {
-            "template": "drag_param",
-            "data": {
-              "label": "液柱对应的摄氏温度",
-              "unit": "℃",
-              "min": 0,
-              "max": 100,
-              "step": 10,
-              "initial": 0,
-              "readouts": [
-                {
-                  "label": "比冰水混合物（0 ℃）高",
-                  "expr": "x",
-                  "unit": "℃"
-                },
-                {
-                  "label": "离沸水（100 ℃）还差",
-                  "expr": "100-x",
-                  "unit": "℃"
-                },
-                {
-                  "label": "占 0～100 ℃ 全程的比例",
-                  "expr": "x",
-                  "unit": "%"
-                }
-              ]
-            }
-          }
+          "figure": "code:ch03_thermo_scale"
         },
         {
           "type": "card",
-          "text": "用温度计之前，先看它的测量范围（量程）和分度值：被测温度不能超出量程，分度值决定读数能读到多细。读数时视线与液柱上表面相平。体温计量程 35～42 ℃，分度值 0.1 ℃，玻璃泡上方有狭道，可离开人体读数，用前要先甩一甩。拓展：电子体温计用温度传感器测温，直接显示数字；测温枪能隔着一段距离测额温；炉温等很高的温度，可用热电偶等其他温度计。课本还让你用温度计测冰箱冷藏室、冷冻室不同位置的温度：先选量程合适的温度计，会发现不同位置温度不同，所以不同的食物要放在不同位置。",
+          "text": "用温度计之前，先看它的测量范围（量程）和分度值：被测温度不能超出量程，分度值决定读数能读到多细。读数时视线与液柱上表面相平。体温计量程 35～42 ℃，分度值 0.1 ℃，玻璃泡上方有狭道，可离开人体读数，用前要先甩一甩。拓展：电子体温计用温度传感器测温，直接显示数字；测温枪能隔着一段距离测额温；炉温等很高的温度，可用热电偶等其他温度计。课本还让你用温度计测冰箱冷藏室、冷冻室不同位置的温度：先选量程合适的温度计，会发现不同位置温度不同，所以不同的食物要放在不同位置。拓展：自制温度计。小瓶里装满带颜色的水，用带细玻璃管的塞子塞紧，管里会有一段液柱。放进热水，液柱上升；放进冷水，液柱下降，这是液体的热胀冷缩。细管越细，液柱升降越明显；标刻度时可以先放进冰水混合物和沸水里，定出两个位置。",
           "visual": {
             "template": "step_through",
             "data": {
@@ -87,7 +61,7 @@
               ]
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_thermo_use"
         },
         {
           "type": "check",
@@ -121,7 +95,7 @@
               ]
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_bottle_thermo"
         },
         {
           "type": "keypoints",
@@ -146,7 +120,7 @@
               }
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_thermo_scale"
         }
       ]
     },
@@ -155,6 +129,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch03-l2",
           "text": "冰块放在桌上会变成水，蜡烛烧一会儿也会软、会流。它们熔化时一样吗？",
           "visual": {
             "template": "compare",
@@ -169,12 +144,13 @@
               }
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_ice_wax"
         },
         {
           "type": "sim",
           "simId": "ch03_melting_observation",
-          "text": "给冰和蜡慢慢加热，先猜温度怎么变，再看记录出来的曲线。"
+          "text": "给冰和蜡慢慢加热，先猜温度怎么变，再看记录出来的曲线。",
+          "figure": "code:ch03_melt_setup"
         },
         {
           "type": "card",
@@ -192,7 +168,7 @@
               }
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_melt_curves"
         },
         {
           "type": "card",
@@ -220,7 +196,7 @@
               ]
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_melting_points"
         },
         {
           "type": "check",
@@ -254,7 +230,7 @@
               ]
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_melt_setup_ice"
         },
         {
           "type": "keypoints",
@@ -279,7 +255,7 @@
               }
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_melt_curves"
         }
       ]
     },
@@ -288,6 +264,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch03-l3",
           "text": "烧水时，壶底先冒小泡，后来整锅水翻滚。继续加热，水温还会升高吗？",
           "visual": {
             "template": "compare",
@@ -302,7 +279,7 @@
               }
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_boil_bubbles"
         },
         {
           "type": "sim",
@@ -312,29 +289,7 @@
         {
           "type": "card",
           "text": "液体沸腾时温度保持不变，这个温度叫沸点，但需要持续吸热。气体变成液体叫液化，会放出热量。拓展：①不同液体沸点不同，如酒精比水低，沸点表可查，选什么液体要看温度范围；②纸锅里装水烧，水沸腾后温度不再升高，低于纸的着火点，纸就烧不着；③电冰箱的制冷液在冷冻室汽化吸热、在箱外管子里液化放热；液化石油气就是靠常温下压缩体积装进罐里的；青藏铁路的热棒也是靠液体汽化吸热、液化放热把路基的热量带走。",
-          "visual": {
-            "template": "drag_param",
-            "data": {
-              "label": "水沸腾后继续加热的时间（标准大气压）",
-              "unit": "min",
-              "min": 0,
-              "max": 10,
-              "step": 1,
-              "initial": 0,
-              "readouts": [
-                {
-                  "label": "水的温度（沸点不变）",
-                  "expr": "100",
-                  "unit": "℃"
-                },
-                {
-                  "label": "吸收的热量相对值（持续吸热）",
-                  "expr": "x*100",
-                  "unit": "份"
-                }
-              ]
-            }
-          }
+          "figure": "code:ch03_boil_hold"
         },
         {
           "type": "card",
@@ -352,7 +307,7 @@
               }
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_evap_boil"
         },
         {
           "type": "check",
@@ -386,7 +341,7 @@
               ]
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_boil_off"
         },
         {
           "type": "keypoints",
@@ -411,7 +366,7 @@
               }
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_evap_boil"
         }
       ]
     },
@@ -420,6 +375,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch03-l4",
           "text": "冬天的窗玻璃内侧会结上一层冰花，衣柜里的樟脑丸放久了会变小。它们没有变成水，去哪了？",
           "visual": {
             "template": "compare",
@@ -434,16 +390,16 @@
               }
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_frost_camphor"
         },
         {
           "type": "sim",
-          "simId": "ch03_sublimation",
-          "text": "看一看碘从固态直接变气态的演示，先猜中间有没有变成液体。"
+          "text": "看一看碘从固态直接变气态的演示，先猜中间有没有变成液体。",
+          "figure": "code:ch03_iodine"
         },
         {
           "type": "card",
-          "text": "固态直接变成气态叫升华，气态直接变成固态叫凝华。水在自然界里按固、液、气三态循环。拓展：可直接利用的淡水并不多，水虽循环不息，仍要节约用水。节水从身边做起，一水多用，是水资源保护的好办法。",
+          "text": "固态直接变成气态叫升华，气态直接变成固态叫凝华。水在自然界里按固、液、气三态循环。拓展：可直接利用的淡水并不多，水虽循环不息，仍要节约用水。节水从身边做起，一水多用，是水资源保护的好办法。拓展：在易拉罐里放碎冰和盐，搅一搅，过一会儿罐外壁会出现白色的霜。加盐能让罐里更冷，空气中的水蒸气碰到很冷的罐壁，直接凝华成小冰晶，就是霜。",
           "visual": {
             "template": "step_through",
             "data": {
@@ -467,7 +423,7 @@
               ]
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_six_changes"
         },
         {
           "type": "check",
@@ -501,7 +457,7 @@
               ]
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_frost_window"
         },
         {
           "type": "keypoints",
@@ -525,7 +481,7 @@
               }
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_six_changes"
         }
       ]
     },
@@ -534,6 +490,7 @@
       "screens": [
         {
           "type": "phenomenon",
+          "scene": "ch03-l5",
           "text": "厨房里有很多物态变化：冰箱里的冰、锅里冒的白气、结在锅盖上的水珠。",
           "visual": {
             "template": "step_through",
@@ -554,12 +511,13 @@
               ]
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_kitchen"
         },
         {
           "type": "sim",
           "simId": "ch03_kitchen_workshop",
-          "text": "找一找厨房里的几个场景，先猜每一个是什么物态变化，再核对。"
+          "text": "找一找厨房里的几个场景，先猜每一个是什么物态变化，再核对。",
+          "figure": "code:ch03_kitchen_ask"
         },
         {
           "type": "card",
@@ -587,7 +545,7 @@
               ]
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_six_changes_kitchen"
         },
         {
           "type": "check",
@@ -621,7 +579,7 @@
               ]
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_pot_lid"
         },
         {
           "type": "keypoints",
@@ -645,7 +603,7 @@
               }
             }
           },
-          "figure": "art/ch03.svg"
+          "figure": "code:ch03_six_changes_kitchen"
         }
       ]
     }

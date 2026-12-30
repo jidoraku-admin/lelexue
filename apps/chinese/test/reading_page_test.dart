@@ -18,6 +18,26 @@ ReadingData loadReading() => ReadingData.fromJson(
 );
 
 void main() {
+  test('CH-263：八个单元的阅读题每题都有讲解，且讲解不是空话', () {
+    var total = 0;
+    for (var u = 1; u <= 8; u++) {
+      final data = ReadingData.fromJson(
+        (jsonDecode(
+              File('$testVolumeDir/chinese-unit$u.json').readAsStringSync(),
+            ) as Map<String, dynamic>)['stepD_reading']
+            as Map<String, dynamic>,
+        unit: u,
+      );
+      for (final q in data.questions) {
+        total++;
+        expect(q.why, isNotNull, reason: 'u$u ${q.id} 缺讲解');
+        expect(q.why!.length, greaterThanOrEqualTo(12), reason: 'u$u ${q.id}');
+        expect(q.why!.endsWith('。'), isTrue, reason: 'u$u ${q.id} 应以句号结尾');
+      }
+    }
+    expect(total, 45);
+  });
+
   testWidgets('阅读选择：先选错、再选对，进度加一并上报', (tester) async {
     final data = loadReading();
     final answers = <GameAnswer>[];
@@ -32,6 +52,14 @@ void main() {
     await tester.tap(find.byKey(ValueKey('reading-option-$wrong')));
     await tester.pump();
     expect(find.textContaining('点「我知道了」'), findsOneWidget);
+    // CH-262：答错要告诉学生答案。
+    expect(
+      find.textContaining('这题的答案是「${q.options[q.answerIndex]}」'),
+      findsOneWidget,
+    );
+    // CH-263：再给一句讲解：为什么是这个答案、依据在短文哪一句。
+    expect(q.why, isNotNull);
+    expect(find.textContaining(q.why!), findsOneWidget);
     expect(answers.single.correct, isFalse);
     expect(answers.single.itemId, q.id);
 

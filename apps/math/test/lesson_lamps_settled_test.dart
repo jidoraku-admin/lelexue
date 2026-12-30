@@ -10,7 +10,6 @@ import 'package:lelexue_math/units/lesson_manifest.dart';
 import 'package:lelexue_math/units/lesson_pages.dart';
 import 'package:lelexue_math/units/unit_manifest.dart';
 import 'package:material_ui/material_ui.dart';
-import 'lesson_nav.dart' show tapVisible;
 
 const _games = {'apply_choice', 'apply_fill'};
 
@@ -78,15 +77,16 @@ void main() {
     expect(_lamp('lamp-练-on'), findsOneWidget);
   });
 
-  testWidgets('应用挑战结算事实：「闯」亮，三灯齐亮；单元横幅按「学完且练到 1★」计，这里没有 1★ 故仍为 0', (t) async {
+  testWidgets('应用挑战结算事实：「闯」亮，学练闯三灯齐则单元计 1 课', (t) async {
     await t.pumpWidget(
       _page({learnLessonId(first), practiceDoneId(first), dareDoneId(first)}),
     );
     await t.pumpAndSettle();
     expect(_lamp('lamp-闯-on'), findsOneWidget);
-    // 单元横幅写「已完成 N / M 课」（完成＝学完且练到 1★，与首页同口径）；
-    // 这里只有灯的事实、没有经验账本里的 1★，所以是 0 课。
-    expect(find.textContaining('已完成 0 / '), findsOneWidget);
+    final text = (t.widget(
+      find.byKey(const Key('unit-learned-progress')),
+    ) as Text).data!;
+    expect(text, startsWith('这个单元学了 1 / '));
   });
 
   testWidgets('Unit01Page：做完应用挑战进入结算时回调 onSettled(true) 且只一次', (t) async {
@@ -146,7 +146,7 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    await tapVisible(t, find.byKey(const Key('math-lesson-1-1')));
+    await t.tap(find.byKey(const Key('math-lesson-1-1')));
     await t.pumpAndSettle();
   }
 
@@ -177,5 +177,29 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  // MA-304：高级的过了，低级的也要勾（2★ 包含 1★）。灯仍只由各自事实点亮，只改步骤行的 ✓。
+  testWidgets('课程页：只有应用挑战/闯的事实时，「基础练习」行也打 ✓，灯「练」不被推断', (t) async {
+    await openLesson(t, () => {learnLessonId(first), dareDoneId(first)});
+    for (final key in ['lesson-step-observe', 'lesson-step-challenge']) {
+      expect(
+        find.descendant(
+          of: find.byKey(Key(key)),
+          matching: find.text('✓'),
+        ),
+        findsOneWidget,
+        reason: key,
+      );
+    }
+    final s = lessonLampState(first, 0, {dareDoneId(first)});
+    expect([s.practice, s.dare], [false, true]);
+  });
+
+  test('课行星星只画 2 颗，2 颗是满星，不出现第 3 颗', () {
+    expect(starText(0), '☆☆');
+    expect(starText(1), '★☆');
+    expect(starText(2), '★★');
+    expect(starText(3), '★★');
   });
 }

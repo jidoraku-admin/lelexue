@@ -133,7 +133,7 @@ class _StoryPageState extends State<StoryPage> {
         targetId: 'story',
         kind: FeedbackTargetKind.game,
       ),
-      phase: 1,
+      phase: 2, // CH-262：剧情是「闯」，不是「练」
       step: _index + 1,
       total: lines.length,
       onClose: () => Navigator.of(context).maybePop(),

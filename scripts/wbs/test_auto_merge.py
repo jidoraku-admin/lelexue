@@ -1,5 +1,6 @@
 import unittest
 
+import auto_merge
 from auto_merge import checks_ok, classify, decide
 
 SHA = "abcdef1234567890"
@@ -71,6 +72,30 @@ class AutoMergeTest(unittest.TestCase):
         self.assertFalse(checks_ok([], runs, ["apps/english/lib/a.dart"])[0])
         self.assertTrue(checks_ok([], runs, ["docs/planning/wbs-english.md"])[0])
         self.assertFalse(checks_ok([], runs, ["docs/planning/wbs-english.md", "a.md"])[0])
+
+
+class FreezeTest(unittest.TestCase):
+    import datetime as _d
+    NOW = _d.datetime(2026, 12, 30, 19, 0, tzinfo=_d.timezone.utc)
+    FZ = {"until": "2026-12-30T20:35:00Z", "allow_prs": [8860], "paths": ["apps/", "packages/shared/"]}
+
+    def test_frozen_for_app_code(self):
+        self.assertTrue(auto_merge.frozen({"number": 1}, ["apps/math/lib/a.dart"], self.NOW, self.FZ))
+
+    def test_allow_pr_exempt(self):
+        self.assertIsNone(auto_merge.frozen({"number": 8860}, ["apps/math/lib/a.dart"], self.NOW, self.FZ))
+
+    def test_test_only_and_data_exempt_but_goldens_not(self):
+        self.assertIsNone(auto_merge.frozen({"number": 1}, ["apps/math/test/a_test.dart", "apps/math/assets/q.json", "docs/x.md"], self.NOW, self.FZ))
+        self.assertTrue(auto_merge.frozen({"number": 1}, ["apps/math/test/goldens/a.png"], self.NOW, self.FZ))
+
+    def test_expired_lifts(self):
+        import datetime
+        later = datetime.datetime(2026, 12, 30, 21, 0, tzinfo=datetime.timezone.utc)
+        self.assertIsNone(auto_merge.frozen({"number": 1}, ["apps/math/lib/a.dart"], later, self.FZ))
+
+    def test_other_dirs_not_frozen(self):
+        self.assertIsNone(auto_merge.frozen({"number": 1}, ["scripts/wbs/x.py", "docs/a.md"], self.NOW, self.FZ))
 
 
 if __name__ == "__main__":

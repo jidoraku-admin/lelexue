@@ -55,6 +55,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
 
   AcceptancePaper? _paper;
   String? _blocked;
+  bool _remediationDone = false;
   int _index = 0;
   final Map<String, int> _answers = {};
   AcceptanceResult? _result;
@@ -160,9 +161,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
     final paper = _paper!;
     final result = _gate.grade(paper, _answers);
     if (!result.passed) {
-      final ids = _gate
-          .remediationQuestions(_merged, result)
-          .map((q) => q.id);
+      final ids = _gate.remediationQuestions(_merged, result).map((q) => q.id);
       widget.progress.startAcceptanceRemediation(ids);
       await widget.store.save(widget.progress);
     } else {
@@ -198,8 +197,24 @@ class _AcceptancePageState extends State<AcceptancePage> {
     );
     if (!mounted) return;
     if (done == true) {
-      setState(_prepare);
+      setState(() {
+        _remediationDone = true;
+        _prepare();
+      });
     }
+  }
+
+  /// 补救完成后「再考一次」：回到开始页（或显示还要等多久）。
+  void _retake() {
+    setState(() {
+      _result = null;
+      _saved = false;
+      _index = 0;
+      _answers.clear();
+      _boss = null;
+      _bossNote = null;
+      _prepare();
+    });
   }
 
   String _kpName(String id) {
@@ -243,6 +258,14 @@ class _AcceptancePageState extends State<AcceptancePage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (_remediationDone && !widget.progress.remediationPending) ...[
+                const Text(
+                  '补救已完成！',
+                  key: ValueKey<String>('acceptance-remediation-done'),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
+              ],
               Text(_blocked!, textAlign: TextAlign.center),
               if (widget.progress.remediationPending) ...[
                 const SizedBox(height: 24),
@@ -341,6 +364,38 @@ class _AcceptancePageState extends State<AcceptancePage> {
     );
   }
 
+  /// 交卷后逐题显示对错：你选的、正确答案、讲解（做题时不提示对错，按考试处理）。
+  Widget _answerReview(BuildContext context, int i, Question q) {
+    final picked = _answers[q.id];
+    final right = picked == q.answer;
+    String opt(int? k) =>
+        k == null || k < 0 || k >= q.options.length ? '没有作答' : q.options[k];
+    final explanation = q.explanation.trim();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: LxCard(
+        key: ValueKey<String>('acceptance-review-$i'),
+        padding: EdgeInsets.zero,
+        color: right ? LxColors.correctBg : LxColors.explainBg,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('第 ${i + 1} 题 ${right ? '✓ 答对' : '✗ 答错'}'),
+              const SizedBox(height: 4),
+              Text(q.prompt),
+              const SizedBox(height: 4),
+              Text('你选的：${opt(picked)}'),
+              if (!right) Text('正确答案：${opt(q.answer)}'),
+              if (!right && explanation.isNotEmpty) Text('讲解：$explanation'),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _bossBar(BossBattle boss) {
     final health = boss.health;
     return Padding(
@@ -372,7 +427,12 @@ class _AcceptancePageState extends State<AcceptancePage> {
     final theme = Theme.of(context);
     final percent = (result.rate * 100).round();
     final failed = result.failedKnowledgePointIds;
-    final stars = settlementStars(result.correct, result.total);
+    // 未通过不给星：通过才按正确率给星，未通过只写还差几题。
+    final stars = result.passed
+        ? settlementStars(result.correct, result.total)
+        : 0;
+    final needMore =
+        (acceptancePassRate * result.total).ceil() - result.correct;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -391,11 +451,17 @@ class _AcceptancePageState extends State<AcceptancePage> {
                     key: const ValueKey<String>('acceptance-mascot'),
                   ),
                   const SizedBox(height: 8),
-                  LxStars(
-                    count: stars,
-                    size: 36,
-                    key: const ValueKey<String>('acceptance-stars'),
-                  ),
+                  if (result.passed)
+                    LxStars(
+                      count: stars,
+                      size: 36,
+                      key: const ValueKey<String>('acceptance-stars'),
+                    )
+                  else
+                    Text(
+                      '还差 ${needMore < 1 ? 1 : needMore} 题就通过',
+                      key: const ValueKey<String>('acceptance-need-more'),
+                    ),
                   const SizedBox(height: 8),
                   Text(
                     result.passed
@@ -415,6 +481,11 @@ class _AcceptancePageState extends State<AcceptancePage> {
               ),
             ),
           ),
+          const SizedBox(height: 16),
+          Text('逐题对错', style: theme.textTheme.titleMedium),
+          const SizedBox(height: 8),
+          for (var i = 0; i < _paper!.questions.length; i++)
+            _answerReview(context, i, _paper!.questions[i]),
           if (!result.passed && failed.isNotEmpty) ...[
             const SizedBox(height: 16),
             Text('失分知识点', style: theme.textTheme.titleMedium),
@@ -427,9 +498,23 @@ class _AcceptancePageState extends State<AcceptancePage> {
                 label: '开始补救',
                 onPressed: _openRemediation,
               )
-            else
-              const Text('这次没有可安排的补救题，休息一会儿再来挑战验收。',
-                  key: ValueKey<String>('acceptance-no-remediation')),
+            else if (!_remediationDone)
+              const Text(
+                '这次没有可安排的补救题，休息一会儿再来挑战验收。',
+                key: ValueKey<String>('acceptance-no-remediation'),
+              )
+            else ...[
+              const Text(
+                '补救已完成！',
+                key: ValueKey<String>('acceptance-remediation-done'),
+              ),
+              const SizedBox(height: 8),
+              LxButton.primary(
+                key: const ValueKey<String>('acceptance-retake'),
+                label: '再考一次',
+                onPressed: _retake,
+              ),
+            ],
           ],
           const SizedBox(height: 24),
           LxButton.primary(

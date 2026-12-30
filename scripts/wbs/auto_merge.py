@@ -78,6 +78,36 @@ def checks_ok(check_runs, runs, files):
     return True, "检查通过"
 
 
+FREEZE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
+                           "docs", "automation", "merge-freeze.json")
+# 冻结时不受影响的改动：只加测试（不碰基准图）、只改数据、文档。
+FREEZE_EXEMPT = re.compile(
+    r"^(docs/|(apps/[^/]+|packages/[^/]+)/(assets/|test/(?!goldens/)))")
+
+
+def frozen(pr, files, now=None, freeze=None):
+    """合并冻结（临时、可撤回）：删掉 docs/automation/merge-freeze.json 或过了 until 即解除。
+    返回原因字符串（冻结中）或 None。"""
+    if freeze is None:
+        try:
+            freeze = json.load(open(FREEZE_FILE, encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+    import datetime
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    try:
+        until = datetime.datetime.fromisoformat(freeze["until"].replace("Z", "+00:00"))
+    except (KeyError, ValueError):
+        return None
+    if now >= until or pr.get("number") in freeze.get("allow_prs", []):
+        return None
+    prefixes = tuple(freeze.get("paths", ["apps/", "packages/shared/"]))
+    hit = [f for f in files if f.startswith(prefixes) and not FREEZE_EXEMPT.match(f)]
+    if hit:
+        return f"合并冻结至 {freeze['until']}（{freeze.get('reason', '')}）"
+    return None
+
+
 def decide(pr, files, bodies, check_runs=(), runs=()):
     """返回 (是否合并, 原因)。"""
     if pr.get("state") != "open":
@@ -88,6 +118,9 @@ def decide(pr, files, bodies, check_runs=(), runs=()):
         return False, "分支为 main"
     if any(f.startswith(".github/workflows/") for f in files):
         return False, "改动 .github/workflows，不自动合并"
+    fz = frozen(pr, files)
+    if fz:
+        return False, fz
     v = classify(bodies, pr["head"]["sha"])
     if v != "pass":
         return False, f"当前 head 审核结论为 {v}"

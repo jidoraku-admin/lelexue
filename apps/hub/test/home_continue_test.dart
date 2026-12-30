@@ -170,9 +170,9 @@ void main() {
   testWidgets('科目卡已学 N / M 课：按课表算，不拿知识点数冒充课', (t) async {
     await _pump(t, const Size(1300, 900));
     // 数学：m1、m2 学会 → 第 2 单元前两课；总课数 4（不是知识点总数 70）。
-    expect(find.text('已完成 2 / 4 课'), findsOneWidget);
+    expect(find.text('已学 2 / 4 课'), findsOneWidget);
     // 英语：e1 学会 → 第 1 课；总课数 3（不是 32）。
-    expect(find.text('已完成 1 / 3 课'), findsOneWidget);
+    expect(find.text('已学 1 / 3 课'), findsOneWidget);
     expect(find.textContaining('/ 70'), findsNothing);
     expect(find.textContaining('/ 32'), findsNothing);
   });
@@ -186,7 +186,7 @@ void main() {
         learned: {SubjectCode.math: (u) async => {'1-1', '2-3'}},
       ),
     );
-    expect(find.text('已完成 2 / 4 课'), findsOneWidget);
+    expect(find.text('已学 2 / 4 课'), findsOneWidget);
     // 没有时间戳时，本机已学里序号最靠后的一课当作最近学的。
     expect(find.text('继续学 数学 · 第2单元 混合运算'), findsOneWidget);
   });

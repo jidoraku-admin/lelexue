@@ -1638,6 +1638,7 @@
           "没有说明"
         ],
         "answerIndex": 1,
+        "why": "短文说“他凑近听，什么声音也没有”，所以没有听到声音。",
         "knowledgePoints": [
           "chinese.g3.v1.u05.k207"
         ]
@@ -1651,6 +1652,7 @@
           "在花坛里打架"
         ],
         "answerIndex": 0,
+        "why": "短文说“一队蚂蚁正抬着一粒饭渣往洞里走”，是排队抬着饭渣回洞。",
         "knowledgePoints": [
           "chinese.g3.v1.u05.k207"
         ]
@@ -1664,6 +1666,7 @@
           "凉凉的"
         ],
         "answerIndex": 2,
+        "why": "短文说“用手轻轻摸了摸旁边的叶子，叶面凉凉的”，所以是凉凉的。",
         "knowledgePoints": [
           "chinese.g3.v1.u05.k207"
         ]
@@ -1677,6 +1680,21 @@
           "忘记了"
         ],
         "answerIndex": 1,
+        "why": "短文最后一句说“他把看到的和摸到的都记在了本子上”，是记在本子上。",
+        "knowledgePoints": [
+          "chinese.g3.v1.u05.k207"
+        ]
+      },
+      {
+        "id": "r5",
+        "question": "小明用了哪些办法来观察蚂蚁和叶子？",
+        "options": [
+          "看、听、摸都用上了",
+          "只看了看，没有听也没有摸",
+          "看了也听了，但是没有摸"
+        ],
+        "answerIndex": 0,
+        "why": "短文里他先“看”了很久，又凑近“听”，还用手“摸”了叶子，三种办法都用了。",
         "knowledgePoints": [
           "chinese.g3.v1.u05.k207"
         ]

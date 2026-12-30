@@ -25,20 +25,6 @@ int lessonStars(
   return stars;
 }
 
-/// 一课「完成」（五科统一口径）＝学完且练到 1★；「闯」是加分项，不影响完成。
-/// [learned] 为本课「学」是否已学完；[kpsWithItems] 为本单元有基础练习题的知识点。
-/// 本课没有可练的题（挂的知识点都没有题）时，没有 1★ 可拿，学完即算完成。
-bool lessonCompleted(
-  LessonSpec lesson, {
-  required bool learned,
-  required Set<String> awarded,
-  required Set<String> kpsWithItems,
-}) {
-  if (!learned) return false;
-  if (lesson.kpIds.intersection(kpsWithItems).isEmpty) return true;
-  return lessonStars(lesson, awarded, kpsWithItems: kpsWithItems) >= 1;
-}
-
 /// 课是否开放：全开开关，或其前面的非拓展课都已 ≥1★。
 /// 拓展课（综合与实践）不卡其后一课。
 bool isLessonUnlocked(

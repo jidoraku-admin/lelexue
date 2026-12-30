@@ -158,13 +158,13 @@ void main() {
         totalOnline: {for (final c in SubjectCode.values) c: 40},
       );
       await _pump(t, size, src: _SrcAll(), catalog: catalog);
-      final texts = find.text('已完成 12 / 40 课');
+      final texts = find.text('已学 12 / 40 课');
       expect(texts, findsNWidgets(5));
       for (final card in find.byType(SubjectGradientCard).evaluate()) {
         final cardF = find.byWidget(card.widget);
         final text = find.descendant(
           of: cardF,
-          matching: find.text('已完成 12 / 40 课'),
+          matching: find.text('已学 12 / 40 课'),
         );
         final tr = t.getRect(text);
         final cr = t.getRect(cardF);

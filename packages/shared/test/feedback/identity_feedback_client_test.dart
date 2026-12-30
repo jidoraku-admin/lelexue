@@ -78,4 +78,73 @@ void main() {
     expect(IdentityFeedbackClient.wireToken('a' * 90)!.length, 64);
     expect(IdentityFeedbackClient.wireToken(null), isNull);
   });
+
+  group('没发出去的反馈：存本机、自动重发', () {
+    IdentityFeedbackClient mk(
+      MemoryFeedbackOutbox box,
+      List<int> statuses,
+      List<String> bodies, {
+      String? who = 'u1',
+      bool throwing = false,
+    }) => IdentityFeedbackClient(
+      baseUrl: Uri.parse('https://x.test'),
+      sessionToken: () => 't',
+      outbox: box,
+      owner: () => who,
+      httpPost: (u, h, b) async {
+        bodies.add(b);
+        if (throwing) throw Exception('offline');
+        return (status: statuses.isEmpty ? 201 : statuses.removeAt(0), body: '');
+      },
+    );
+
+    test('断网：存起来并返回 queued；网络恢复后 flush 发出并清空', () async {
+      final box = MemoryFeedbackOutbox();
+      final bodies = <String>[];
+      var offline = true;
+      final c = IdentityFeedbackClient(
+        baseUrl: Uri.parse('https://x.test'),
+        sessionToken: () => 't',
+        outbox: box,
+        owner: () => 'u1',
+        httpPost: (u, h, b) async {
+          bodies.add(b);
+          if (offline) throw Exception('offline');
+          return (status: 201, body: '');
+        },
+      );
+      expect(await c.submit(_sub()), FeedbackResult.queued);
+      expect(box.data['u1'], hasLength(1));
+      offline = false;
+      await c.flush();
+      expect(box.data['u1'], isEmpty);
+      expect(bodies.length, 2);
+      expect(bodies.last, bodies.first);
+    });
+
+    test('服务端 500 也存；400 非敏感拒收不存（重发不会成）', () async {
+      final box = MemoryFeedbackOutbox();
+      expect(await mk(box, [500], []).submit(_sub()), FeedbackResult.queued);
+      final box2 = MemoryFeedbackOutbox();
+      expect(await mk(box2, [400], []).submit(_sub()), FeedbackResult.failed);
+      expect(box2.data['u1'] ?? [], isEmpty);
+    });
+
+    test('没登录（无账号）不存，返回 failed', () async {
+      final box = MemoryFeedbackOutbox();
+      expect(await mk(box, [], [], who: null, throwing: true).submit(_sub()), FeedbackResult.failed);
+    });
+
+    test('flush 仍失败时保留；按账号分开，不会发到别人名下', () async {
+      final box = MemoryFeedbackOutbox()..data['u2'] = ['{"x":1}'];
+      final bodies = <String>[];
+      final c = mk(box, [500, 500], bodies);
+      await c.submit(_sub());
+      expect(box.data['u1'], hasLength(1));
+      await c.flush();
+      expect(box.data['u1'], hasLength(1));
+      expect(box.data['u2'], ['{"x":1}']);
+      expect(bodies.where((b) => b == '{"x":1}'), isEmpty);
+    });
+  });
 }

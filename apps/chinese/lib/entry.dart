@@ -7,6 +7,7 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/feedback/learning_location.dart';
 import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
+import 'package:shared/exam.dart' show ExamScope;
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/lesson_lamps.dart';
@@ -38,6 +39,7 @@ import 'data/mastery_sender.dart';
 import 'data/progress_sync.dart';
 import 'data/story_loader.dart';
 import 'data/unit_loader.dart';
+import 'exam/chinese_exam.dart';
 import 'domain/chinese_growth.dart';
 import 'domain/chinese_progress.dart';
 import 'domain/unit_data.dart';
@@ -406,6 +408,12 @@ class ChineseEntry extends StatefulWidget {
 class _ChineseEntryState extends State<ChineseEntry> {
   final CharVoice _charVoice = CharVoice();
 
+  /// CH-256：单元页与课页共用这一个列表；切换单元或进出某课时回到顶部，
+  /// 否则从单元页底部点进末几课，课页会停在中间，看不到课名、返回键和「学」。
+  final ScrollController _listScroll = ScrollController();
+  Object? _listScrollTarget;
+  final GlobalKey _lessonTopKey = GlobalKey();
+
   /// 未成年人模式提示是否已被关闭（一次性提示，CH-64-b）。
   bool _noticeDismissed = false;
 
@@ -654,6 +662,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
   void dispose() {
     if (_phaseNav != null) LessonPhaseNav.remove(_phaseNav!);
     _charVoice.dispose();
+    _listScroll.dispose();
     super.dispose();
   }
 
@@ -949,6 +958,82 @@ class _ChineseEntryState extends State<ChineseEntry> {
     _growthRepo?.save(_growth);
     if (widget.masterySender != null) _publisher.flush();
   }
+
+  /// 考试：本课是否「学」过且「练」过（≈2★）。
+  bool _lessonReadyForExam(int unit, int lesson) {
+    final done = _done[unit] ?? const <String>{};
+    return lessonLearned(done, lesson) && lessonPracticeDone(done, lesson);
+  }
+
+  /// 打开单元测试、期中、期末：读 spec 与题库，算还差几课，不锁死（全解锁恒开放）。
+  Future<void> _openExam(ExamScope scope, String title) async {
+    try {
+      final spec = await loadChineseExamSpec(edition: widget.edition, volume: widget.volume);
+      final unitIds = [for (final u in spec.unitsIn(scope)) u.unitId];
+      final bank = await loadChineseExamBank(unitIds, volume: widget.volume);
+      var remaining = 0;
+      for (final id in unitIds) {
+        final n = chineseExamUnitNo(id);
+        if (n == null) continue;
+        for (final l in _toc!.lessonsOf(n)) {
+          if (!_lessonReadyForExam(n, l.no)) remaining++;
+        }
+      }
+      if (!mounted) return;
+      await openChineseExam(
+        context,
+        userId: widget.userId,
+        storage: widget.storage ?? ProgressStorageHolder.current,
+        scope: scope,
+        title: title,
+        spec: spec,
+        bank: bank,
+        readiness: chineseExamReadiness(remaining, unlockAll: widget.unlockAll),
+        onStudyLesson: (id) {
+          final ref = chineseExamLessonRef(id);
+          if (ref == null || !mounted) return;
+          setState(() {
+            if (ref.unit != _unit) {
+              _unit = ref.unit;
+              _rounds = const [];
+              _data = _loadUnit(ref.unit);
+            }
+            _lesson = ref.lesson;
+          });
+          _loadRounds(ref.unit);
+        },
+      );
+    } catch (_) {
+      _lampHint('考试题暂时读不到，稍后再试');
+    }
+  }
+
+  Widget _examButton(Key key, String label, ExamScope scope, String title) => Padding(
+    padding: const EdgeInsets.only(right: 8, bottom: 8),
+    child: LxButton.secondary(
+      key: key,
+      label: label,
+      expand: false,
+      onPressed: () => _openExam(scope, title),
+    ),
+  );
+
+  /// 单元页末尾：本单元的单元测试，以及期中、期末。
+  List<Widget> _examEntries(int unit) => [
+    const SizedBox(height: 8),
+    Wrap(
+      children: [
+        _examButton(
+          const ValueKey('open-unit-exam'),
+          '单元测试',
+          ExamScope.unit('u${unit.toString().padLeft(2, '0')}'),
+          '第 $unit 单元 单元测试',
+        ),
+        _examButton(const ValueKey('open-midterm-exam'), '期中考试', const ExamScope.midterm(), '期中考试'),
+        _examButton(const ValueKey('open-final-exam'), '期末考试', const ExamScope.final_(), '期末考试'),
+      ],
+    ),
+  ];
 
   void _push(Widget page) =>
       Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
@@ -1540,7 +1625,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
   }
 
   /// CH-137：课内「练」里的文字找茬与教材点连线入口（本单元数据，换数据不增加练习总量）。
-  List<Widget> _lessonSpotAndLinkEntries() {
+  List<Widget> _lessonSpotAndLinkEntries(int lesson) {
     final spot = [
       for (final p in _spotPassages)
         if (p.unit == _unit) p,
@@ -1563,7 +1648,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
         ),
       // 字词连线（趣味 3 分、不合格）由课内「配对消除 · 字词」取代，同一批本单元字词数据。
       for (final g in pinyinGroups(_pointGroups, unit: _unit))
+        // CH-257：课页只列本课生字的连线，不再把整单元的都列在每一课。
         if (!isWordLinkGroup(g) &&
+            pointGroupLesson(g) == lesson &&
             buildTextbookPointMatchConfig(g, _reporter(_unit, 'link')) != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
@@ -1916,7 +2003,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
         ),
       ...games,
       // 文字找茬、字音连线是动手玩的游戏，和上面的玩法放在一起。
-      ..._lessonSpotAndLinkEntries(),
+      ..._lessonSpotAndLinkEntries(lesson),
       // 读题做题的几类（课后题要点、语文园地、教材点专练、单元阅读、单元听写）不算游戏，单独成栏。
       const Padding(
         padding: EdgeInsets.only(bottom: 8),
@@ -2243,12 +2330,36 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 );
               }
               final m = _m;
+              final scrollTarget = (_unit, _lesson);
+              if (_listScrollTarget != scrollTarget) {
+                final prev = _listScrollTarget as (int, int?)?;
+                _listScrollTarget = scrollTarget;
+                final enterLesson = _lesson != null;
+                final unitChanged = prev == null || prev.$1 != _unit;
+                if (enterLesson || unitChanged) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (!mounted || !_listScroll.hasClients) return;
+                    final top = _lessonTopKey.currentContext;
+                    if (enterLesson && top != null) {
+                      // 课页：把「回到课列表」和课名放到屏幕顶部（单元条在它上面，小屏上会占满一屏）。
+                      Scrollable.ensureVisible(top, alignment: 0);
+                    } else {
+                      _listScroll.jumpTo(0);
+                    }
+                  });
+                }
+              }
               return Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
                   key: const ValueKey('content-width'),
                   constraints: const BoxConstraints(maxWidth: 840),
                   child: ListView(
+                    controller: _listScroll,
+                    // 课页内容在单元条之下，多建一些，才能在打开时直接定位到课名。
+                    scrollCacheExtent: _lesson != null
+                        ? const ScrollCacheExtent.pixels(3000)
+                        : null,
                     padding: const EdgeInsets.all(16),
                     children: [
                       _unitBar(),
@@ -2343,12 +2454,16 @@ class _ChineseEntryState extends State<ChineseEntry> {
                           ),
                         ),
                         ..._unitPlayEntries(),
+                        ..._examEntries(unit),
                       ] else ...[
-                        LxButton.secondary(
-                          key: const ValueKey('lesson-back'),
-                          label: '‹ 回到课列表',
-                          expand: false,
-                          onPressed: () => setState(() => _lesson = null),
+                        KeyedSubtree(
+                          key: _lessonTopKey,
+                          child: LxButton.secondary(
+                            key: const ValueKey('lesson-back'),
+                            label: '‹ 回到课列表',
+                            expand: false,
+                            onPressed: () => setState(() => _lesson = null),
+                          ),
                         ),
                         Text(
                           _lessonLabel(unit, _lesson!),

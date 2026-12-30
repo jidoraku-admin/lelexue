@@ -272,11 +272,12 @@ class _LearnPageState extends State<LearnPage> {
             ),
             IconButton(
               key: const ValueKey('learn-speaker'),
-              tooltip: '朗读',
+              tooltip: _playable(s.speak).isEmpty ? '这几个字的读音还没录好' : '朗读',
               icon: const Icon(Icons.volume_up),
-              onPressed: widget.onSpeak == null || s.speak.isEmpty
+              // CH-260：没有录音的读法（如第 15 课「蒲」）不再点了没声音：没有可播的字就置灰。
+              onPressed: widget.onSpeak == null || _playable(s.speak).isEmpty
                   ? null
-                  : () => _speakAll(s.speak),
+                  : () => _speakAll(_playable(s.speak)),
             ),
           ],
         ),
@@ -314,6 +315,15 @@ class _LearnPageState extends State<LearnPage> {
       ],
     );
   }
+
+  /// 这一屏要读的字里，有录音可播的（字卡上的读法没停用）。
+  List<String> _playable(List<String> chars) => [
+    for (final c in chars)
+      if (CharVoice.hasVoice(c) &&
+          (widget.lesson.charCards[c] == null ||
+              CharVoice.hasReading(widget.lesson.charCards[c]!.pinyin)))
+        c,
+  ];
 
   /// 逐字播放读音（间隔稍长，避免后一个打断前一个）。
   Future<void> _speakAll(List<String> chars) async {
@@ -435,6 +445,9 @@ class _LearnPageState extends State<LearnPage> {
       report: chineseReportButton(
         targetId: 'learn',
         kind: FeedbackTargetKind.game,
+        // 带上课和第几屏：反馈收到后能对到具体哪一屏（单元由学习位置补）。
+        lesson: '${widget.lesson.lesson}',
+        sceneId: () => 'learn:s${_i + 1}',
       ),
       phase: 0,
       step: _i + 1,
@@ -661,6 +674,7 @@ class KnowledgeCardBookPage extends StatelessWidget {
       report: chineseReportButton(
         targetId: 'learn',
         kind: FeedbackTargetKind.game,
+        sceneId: () => 'learn:cards',
       ),
       phase: 0,
       onClose: () => Navigator.maybeOf(context)?.maybePop(),

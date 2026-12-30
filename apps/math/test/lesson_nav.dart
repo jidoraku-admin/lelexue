@@ -15,19 +15,9 @@ Future<void> enterLessonStep(
   int lessonNo, {
   String step = 'observe',
 }) async {
-  await tapVisible(tester, find.byKey(Key('math-lesson-$unitNo-$lessonNo')));
-  await tapVisible(tester, find.byKey(Key('lesson-step-$step')));
-}
-
-/// 单元页、课页顶上有横幅，卡片可能在首屏之外：先滚到可见再点。
-Future<void> tapVisible(WidgetTester tester, Finder f) async {
-  if (f.evaluate().isEmpty) {
-    await tester.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
-  } else {
-    await tester.ensureVisible(f);
-  }
+  await tester.tap(find.byKey(Key('math-lesson-$unitNo-$lessonNo')));
   await tester.pumpAndSettle();
-  await tester.tap(f);
+  await tester.tap(find.byKey(Key('lesson-step-$step')));
   await tester.pumpAndSettle();
 }
 

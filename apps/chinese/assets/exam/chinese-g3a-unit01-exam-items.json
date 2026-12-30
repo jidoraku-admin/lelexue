@@ -3,7 +3,7 @@
     "format": "question-model v1（单元测试专用题）",
     "subject": "chinese",
     "unit": "第 1 单元",
-    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；每个知识点 3 题，共 33 题"
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；共 41 题，每个知识点至少 3 题（CH-225 补课后练习知识点题）"
   },
   "items": [
     {
@@ -14,7 +14,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l01.pinyin"
+        "chinese.g3.v1.u01.k324"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -58,7 +58,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l01.pinyin"
+        "chinese.g3.v1.u01.k324"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -102,7 +102,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l01.pinyin"
+        "chinese.g3.v1.u01.k324"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 3,
@@ -146,7 +146,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l01.word"
+        "chinese.g3.v1.u01.k325"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -190,7 +190,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l01.word"
+        "chinese.g3.v1.u01.k325"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -234,7 +234,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l01.word"
+        "chinese.g3.v1.u01.k325"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -278,7 +278,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l01.sentence"
+        "chinese.g3.v1.u01.k326"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -322,7 +322,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l01.sentence"
+        "chinese.g3.v1.u01.k326"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -366,7 +366,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l01.sentence"
+        "chinese.g3.v1.u01.k326"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -410,7 +410,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l02.pinyin"
+        "chinese.g3.v1.u01.k327"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -454,7 +454,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l02.pinyin"
+        "chinese.g3.v1.u01.k327"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -498,7 +498,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l02.pinyin"
+        "chinese.g3.v1.u01.k327"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -542,7 +542,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l02.word"
+        "chinese.g3.v1.u01.k328"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -586,7 +586,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l02.word"
+        "chinese.g3.v1.u01.k328"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -630,7 +630,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l02.word"
+        "chinese.g3.v1.u01.k328"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -674,7 +674,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l02.sentence"
+        "chinese.g3.v1.u01.k329"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -718,7 +718,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l02.sentence"
+        "chinese.g3.v1.u01.k329"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -762,7 +762,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l02.sentence"
+        "chinese.g3.v1.u01.k329"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -806,7 +806,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l03.pinyin"
+        "chinese.g3.v1.u01.k330"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -850,7 +850,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l03.pinyin"
+        "chinese.g3.v1.u01.k330"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -894,7 +894,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l03.pinyin"
+        "chinese.g3.v1.u01.k330"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -938,7 +938,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l03.word"
+        "chinese.g3.v1.u01.k331"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -982,7 +982,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l03.word"
+        "chinese.g3.v1.u01.k331"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1026,7 +1026,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l03.word"
+        "chinese.g3.v1.u01.k331"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1070,7 +1070,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l03.sentence"
+        "chinese.g3.v1.u01.k332"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -1114,7 +1114,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l03.sentence"
+        "chinese.g3.v1.u01.k332"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -1158,7 +1158,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l03.sentence"
+        "chinese.g3.v1.u01.k332"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -1202,7 +1202,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l04.extend"
+        "chinese.g3.v1.u01.k333"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1246,7 +1246,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l04.extend"
+        "chinese.g3.v1.u01.k333"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -1290,7 +1290,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l04.element"
+        "chinese.g3.v1.u01.k334"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -1334,7 +1334,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l04.element"
+        "chinese.g3.v1.u01.k334"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1378,7 +1378,7 @@
       "volume": 1,
       "unit": "u01",
       "knowledgePoints": [
-        "zh.g3a.u01.l04.element"
+        "chinese.g3.v1.u01.k334"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1405,6 +1405,402 @@
       },
       "explanation": {
         "text": "句子把风写成会“挠痒痒”的人，所以很有新鲜感。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u01.e034",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k336"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "读课文时，下面哪种词句最值得画下来当作“有新鲜感”的？"
+      },
+      "options": [
+        {
+          "text": "课文里一再出现、人人天天都在说的普通词句"
+        },
+        {
+          "text": "平时很少这样说、读来让人眼前一亮的词句"
+        },
+        {
+          "text": "字数最多、读起来最费劲又难懂的长句子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "有新鲜感的词句是平时少见、一读就让人眼前一亮的；常见的、只是长的都不算新鲜。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u01.e035",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k336"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明画下了一个让他眼前一亮的句子，和同学交流时，他接着最应该说？"
+      },
+      "options": [
+        {
+          "text": "这个句子在第几自然段的第几行"
+        },
+        {
+          "text": "这个句子一共有多少个字"
+        },
+        {
+          "text": "这个句子新在哪里、好在哪里"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "交流有新鲜感的词句，除了读出来，还要说说它新在哪、好在哪。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u01.e036",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k339"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "下面哪一组词语都带有“昂”字？"
+      },
+      "options": [
+        {
+          "text": "昂扬、昂贵、昂首挺胸"
+        },
+        {
+          "text": "飘扬、表扬、神采飞扬"
+        },
+        {
+          "text": "摇晃、晃动、摇头晃脑"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“昂扬、昂贵、昂首挺胸”都含“昂”；另两组分别含“扬”和“晃”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u01.e037",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k339"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“飘扬、表扬、神采飞扬”被分成一组读记，是因为它们都含有哪个字？"
+      },
+      "options": [
+        {
+          "text": "飘"
+        },
+        {
+          "text": "神"
+        },
+        {
+          "text": "扬"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "三个词里都有“扬”字，分组读记就是把同一个字组成的好几个词放在一起。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u01.e038",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k341"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "体会句子中加点词的好处，下面哪种办法最有效？"
+      },
+      "options": [
+        {
+          "text": "换一个意思差不多的词，比一比哪个更准确"
+        },
+        {
+          "text": "把加点的词直接擦掉，不再去读也不再去想它"
+        },
+        {
+          "text": "只数一数加点的词一共有几笔几画就可以了"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "把词换一换、比一比，才能看出原来的词好在哪。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u01.e039",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k341"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“风一吹，树叶簌簌地往下落。”其中加点词“簌簌地”主要写出了？"
+      },
+      "options": [
+        {
+          "text": "树叶的颜色变得一片金黄又明亮的样子"
+        },
+        {
+          "text": "落叶时发出的细碎轻微的声音"
+        },
+        {
+          "text": "树叶掉得又多又重、砸在地上的声音"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“簌簌”形容风吹树叶等发出的细碎声音，让句子有了声音和画面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u01.e040",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k344"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "默读《不懂就要问》这样的课文时，下面哪种做法是对的？"
+      },
+      "options": [
+        {
+          "text": "不出声、不指读，边读边想"
+        },
+        {
+          "text": "用手指着字，一个一个轻声念"
+        },
+        {
+          "text": "读得越快越好，不用去想内容"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "默读要做到不出声、不指读，边读边想。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u01.e041",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k344"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "读课文遇到不懂的地方，下面哪种做法最好？"
+      },
+      "options": [
+        {
+          "text": "先跳过去不理会它，等老师讲到再说，不再去问"
+        },
+        {
+          "text": "先圈出来，再想想问谁、怎样问才清楚"
+        },
+        {
+          "text": "先随便猜一个意思，也不再去核对书上的注释"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "遇到不懂的地方先圈出来，想清楚问谁、怎么问，再去请教。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 1 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u01.e042",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "chinese.g3.v1.u01.k345"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "读到下面哪一句，最适合画下来当作有新鲜感的句子？"
+      },
+      "options": [
+        {
+          "text": "“今天是星期一，天气很好，我们都在上课。”"
+        },
+        {
+          "text": "“我们都在教室里上课，同学们坐得很整齐。”"
+        },
+        {
+          "text": "“小雨点是天空写给大地的一封封短信。”"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "把雨点说成“写给大地的信”，说法新鲜、有画面；另两句是平常的说法。"
       },
       "source": {
         "origin": "original",

@@ -80,6 +80,7 @@ void main() {
             reason: tag,
           );
         }
+        await t.ensureVisible(find.byKey(const Key('learn-speaker')));
         await t.tap(find.byKey(const Key('learn-speaker')));
         await t.pump();
         // 测试机无朗读能力：提示出现，不假装在读。
@@ -99,6 +100,7 @@ void main() {
         await t.pumpAndSettle();
       }
     }
-    expect(demos, 21); // PH-IN-195：新增 4 屏都带演示
+    // 配图整改（PH-IN-218）会把部分抽象演示换成代码画的图，演示屏数只设下限，不再写死。
+    expect(demos, greaterThanOrEqualTo(10));
   });
 }

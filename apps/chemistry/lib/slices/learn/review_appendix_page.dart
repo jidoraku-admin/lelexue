@@ -110,10 +110,11 @@ class _ReviewAppendixPageState extends State<ReviewAppendixPage> {
                         ),
                         child: Text(
                           _tabs[i],
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: LxColors.text,
+                            // 选中的页签是绿底，字用白色；原来深色字压在绿底上看不清（宽屏实测）。
+                            color: i == _tab ? Colors.white : LxColors.text,
                           ),
                         ),
                       ),

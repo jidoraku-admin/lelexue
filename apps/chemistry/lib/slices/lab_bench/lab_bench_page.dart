@@ -78,7 +78,7 @@ class _LabBenchPageState extends State<LabBenchPage> {
       return LessonScaffold(
         subject: 'chemistry',
         title: q.title,
-        report: ChemReportButton(targetId: q.title),
+        report: ChemReportButton(targetId: q.title, questionId: q.id),
         phase: 1,
         onClose: () => Navigator.of(context).maybePop(),
         body: Padding(
@@ -105,7 +105,7 @@ class _LabBenchPageState extends State<LabBenchPage> {
       return LessonScaffold(
         subject: 'chemistry',
         title: q.title,
-        report: ChemReportButton(targetId: q.title),
+        report: ChemReportButton(targetId: q.title, questionId: q.id),
         onClose: () => Navigator.of(context).maybePop(),
         body: ChemSettlement(
           firstTryCorrect: _m.total - _missedSteps.length,
@@ -120,7 +120,7 @@ class _LabBenchPageState extends State<LabBenchPage> {
     return LessonScaffold(
       subject: 'chemistry',
       title: q.title,
-      report: ChemReportButton(targetId: q.title),
+      report: ChemReportButton(targetId: q.title, questionId: q.id),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
