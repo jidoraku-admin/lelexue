@@ -1,0 +1,151 @@
+{
+ "subject": "chinese",
+ "stage": "primary",
+ "grade": 4,
+ "volume": 2,
+ "unit": 1,
+ "status": "fixture",
+ "note": "自编假册数据，仅测试用",
+ "stepA_match": {
+  "pairs": [
+   {
+    "id": "p0",
+    "char": "山",
+    "pinyin": "shān",
+    "lesson": 1
+   },
+   {
+    "id": "p1",
+    "char": "水",
+    "pinyin": "shuǐ",
+    "lesson": 2
+   },
+   {
+    "id": "p2",
+    "char": "火",
+    "pinyin": "huǒ",
+    "lesson": 1
+   },
+   {
+    "id": "p3",
+    "char": "木",
+    "pinyin": "mù",
+    "lesson": 2
+   }
+  ]
+ },
+ "stepB_cardplay": {
+  "start": {
+   "id": "c0",
+   "char": "山",
+   "pinyin": "shān",
+   "radical": "生字",
+   "lesson": 1
+  },
+  "hand": [
+   {
+    "id": "c1",
+    "char": "水",
+    "pinyin": "shuǐ",
+    "radical": "生字",
+    "lesson": 1
+   },
+   {
+    "id": "c2",
+    "char": "火",
+    "pinyin": "huǒ",
+    "radical": "生字",
+    "lesson": 2
+   }
+  ]
+ },
+ "stepC_falling": {
+  "targets": [
+   {
+    "id": "t0",
+    "char": "山",
+    "radical": "生字",
+    "lesson": 1
+   }
+  ],
+  "distractors": [
+   {
+    "id": "d0",
+    "char": "火",
+    "radical": "他课字",
+    "lesson": 2
+   }
+  ],
+  "question": "选出本课要认的字",
+  "lessonGroups": [
+   {
+    "lesson": 1,
+    "question": "选出第 1 课要认的字",
+    "targets": [
+     {
+      "id": "g1t0",
+      "char": "山",
+      "radical": "生字",
+      "lesson": 1
+     }
+    ],
+    "distractors": [
+     {
+      "id": "g1d0",
+      "char": "火",
+      "radical": "他课字",
+      "lesson": 2
+     }
+    ]
+   }
+  ]
+ },
+ "stepSentenceFill": {
+  "note": "自编",
+  "questions": [
+   {
+    "id": "sf1",
+    "lesson": 1,
+    "sentence": "远处有一座高高的___。",
+    "options": [
+     "山",
+     "水",
+     "火"
+    ],
+    "answerIndex": 0
+   }
+  ]
+ },
+ "stepTransfer": {
+  "note": "自编",
+  "questions": [
+   {
+    "id": "tr1",
+    "lesson": 1,
+    "sentence": "河里流着清清的___。",
+    "options": [
+     "火",
+     "水",
+     "木"
+    ],
+    "answerIndex": 1
+   }
+  ]
+ },
+ "stepD_reading": {
+  "note": "自编",
+  "passage": "小河边有一座小山，山上有一棵树。",
+  "questions": [
+   {
+    "id": "r1",
+    "question": "小河边有什么？",
+    "options": [
+     "一座小山",
+     "一片大海",
+     "一间房子"
+    ],
+    "answerIndex": 0
+   }
+  ]
+ }
+}

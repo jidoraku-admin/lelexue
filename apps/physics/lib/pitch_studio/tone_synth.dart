@@ -4,6 +4,9 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:shared/audio/audio_failure.dart';
+
+import '../audio/audio_guard.dart';
 
 const int kSampleRate = 22050;
 const double kMaxPeak = 0.5;
@@ -85,9 +88,16 @@ class AudioToneSink implements ToneSink {
   Future<void> play(Uint8List wav) async {
     try {
       _p ??= AudioPlayer();
-      await _p!.stop();
-      await _p!.play(BytesSource(wav, mimeType: 'audio/wav'));
-    } catch (_) {}
+      final p = _p!;
+      await p.stop();
+      await guardedPlay(
+        what: '音高工作室合成音',
+        start: () => p.play(BytesSource(wav, mimeType: 'audio/wav')),
+        states: p.onPlayerStateChanged,
+      );
+    } catch (e) {
+      AudioFailureReporter.report('音高工作室合成音', e);
+    }
   }
 
   @override
