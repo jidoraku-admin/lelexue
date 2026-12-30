@@ -1,3 +1,5 @@
+import 'package:lelexue_physics/core/physics_assets.dart'
+    show PhysicsAssetBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/feedback/feedback.dart';
@@ -31,6 +33,8 @@ const _identityBaseUrl =
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // hub 里物理资源只在包路径下：直接包路径优先，不再先探测一次不存在的 assets/editions.json（404）。
+  PhysicsAssetBundle.preferPackaged();
   // S-47-a：注入持久化进度存储，学科入口经 ProgressStorageHolder.current 读取，重启不清空。
   await installPersistentProgressStorage();
   // S-61-a：读五科名称表、已上线总数，并组成待复习数来源；某科读不到只让该科缺席。

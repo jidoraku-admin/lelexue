@@ -1,0 +1,109 @@
+{
+ "_meta": {
+  "subject": "chinese",
+  "grade": 3,
+  "volume": 1,
+  "unit": "u06",
+  "note": "kp id 格式 zh.g3a.u06.lNN.<type>，lNN 为本单元内第 NN 项（l01 起，按课文顺序，园地/习作单元排在课文之后），lesson 字段为教材课号；type: pinyin 字音/word 词语/sentence 句子/extend 积累运用/element 语文要素"
+ },
+ "knowledgePoints": [
+  {
+   "id": "zh.g3a.u06.l01.pinyin",
+   "name": "第16课 富饶的西沙群岛·字音",
+   "lesson": "16",
+   "type": "pinyin",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u06.l01.word",
+   "name": "第16课 富饶的西沙群岛·词语",
+   "lesson": "16",
+   "type": "word",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u06.l01.sentence",
+   "name": "第16课 富饶的西沙群岛·句子",
+   "lesson": "16",
+   "type": "sentence",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u06.l02.pinyin",
+   "name": "第17课 海滨小城·字音",
+   "lesson": "17",
+   "type": "pinyin",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u06.l02.word",
+   "name": "第17课 海滨小城·词语",
+   "lesson": "17",
+   "type": "word",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u06.l02.sentence",
+   "name": "第17课 海滨小城·句子",
+   "lesson": "17",
+   "type": "sentence",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u06.l03.pinyin",
+   "name": "第18课 美丽的小兴安岭·字音",
+   "lesson": "18",
+   "type": "pinyin",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u06.l03.word",
+   "name": "第18课 美丽的小兴安岭·词语",
+   "lesson": "18",
+   "type": "word",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u06.l03.sentence",
+   "name": "第18课 美丽的小兴安岭·句子",
+   "lesson": "18",
+   "type": "sentence",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u06.l04.pinyin",
+   "name": "第19课 香港，璀璨的明珠·字音",
+   "lesson": "19",
+   "type": "pinyin",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u06.l04.word",
+   "name": "第19课 香港，璀璨的明珠·词语",
+   "lesson": "19",
+   "type": "word",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u06.l04.sentence",
+   "name": "第19课 香港，璀璨的明珠·句子",
+   "lesson": "19",
+   "type": "sentence",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u06.l05.extend",
+   "name": "语文园地六·积累运用",
+   "lesson": "园地六",
+   "type": "extend",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u06.l05.element",
+   "name": "语文园地六·语文要素（借助关键语句理解一段话）",
+   "lesson": "园地六",
+   "type": "element",
+   "itemCount": 3
+  }
+ ]
+}

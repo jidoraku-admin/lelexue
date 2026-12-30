@@ -33,6 +33,7 @@ flutter:
         - asset: assets/fonts/Roboto-Bold-latin.ttf
           weight: 700
   assets:
+    - assets/exam/
     - mastery-rules/
     - assets/art/
     - assets/audio/

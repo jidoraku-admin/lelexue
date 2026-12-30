@@ -1,0 +1,1462 @@
+{
+  "_meta": {
+    "format": "question-model v1（单元测试专用题）",
+    "subject": "chinese",
+    "unit": "第 3 单元",
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；每个知识点 3 题，共 33 题"
+  },
+  "items": [
+    {
+      "id": "chinese.g3.v1.u03.e001",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“眯着眼睛”的“眯”读音是？"
+      },
+      "options": [
+        {
+          "text": "mī"
+        },
+        {
+          "text": "mí"
+        },
+        {
+          "text": "mǐ"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“眯着眼睛”的“眯”读 mī。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e002",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“孵小鸡”的“孵”读音是？"
+      },
+      "options": [
+        {
+          "text": "fú"
+        },
+        {
+          "text": "fū"
+        },
+        {
+          "text": "fù"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“孵”读 fū。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e003",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l01.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“偶尔”的“偶”读音是？"
+      },
+      "options": [
+        {
+          "text": "ōu"
+        },
+        {
+          "text": "óu"
+        },
+        {
+          "text": "ǒu"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“偶”读 ǒu，“偶尔”读 ǒu ěr。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e004",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“吃力”的反义词是？"
+      },
+      "options": [
+        {
+          "text": "费力"
+        },
+        {
+          "text": "轻松"
+        },
+        {
+          "text": "艰难"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“吃力”指费力，反义词是“轻松”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e005",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“安心”的意思是？"
+      },
+      "options": [
+        {
+          "text": "心里非常着急"
+        },
+        {
+          "text": "心里十分害怕"
+        },
+        {
+          "text": "心里安定，没有顾虑"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“安心”指心情安定、没有顾虑。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e006",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l01.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“漂亮”的近义词是？"
+      },
+      "options": [
+        {
+          "text": "美丽"
+        },
+        {
+          "text": "破旧"
+        },
+        {
+          "text": "难看"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“漂亮”与“美丽”意思相近。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e007",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "明天要考试了，我要提前（  ）好文具。"
+      },
+      "options": [
+        {
+          "text": "注意"
+        },
+        {
+          "text": "再见"
+        },
+        {
+          "text": "准备"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“准备”指事先安排好，与“提前”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e008",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "过马路时要（  ）来往的车辆。"
+      },
+      "options": [
+        {
+          "text": "注意"
+        },
+        {
+          "text": "准备"
+        },
+        {
+          "text": "漂亮"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“注意”指把心思放在某方面，过马路要留意车辆。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e009",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l01.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "他扛着很重的箱子，走得很（  ）。"
+      },
+      "options": [
+        {
+          "text": "安心"
+        },
+        {
+          "text": "吃力"
+        },
+        {
+          "text": "漂亮"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“吃力”指费力，与“扛着很重的箱子”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e010",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“陶器”的“陶”读音是？"
+      },
+      "options": [
+        {
+          "text": "táo"
+        },
+        {
+          "text": "tāo"
+        },
+        {
+          "text": "dáo"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“陶”读 táo。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e011",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“括号”的“括”读音是？"
+      },
+      "options": [
+        {
+          "text": "guā"
+        },
+        {
+          "text": "kuò"
+        },
+        {
+          "text": "kuō"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“括”读 kuò。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e012",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l02.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“几乎”的“几”读音是？"
+      },
+      "options": [
+        {
+          "text": "jǐ"
+        },
+        {
+          "text": "jì"
+        },
+        {
+          "text": "jī"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“几乎”的“几”读 jī，表示“差不多”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e013",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“庆典”的意思是？"
+      },
+      "options": [
+        {
+          "text": "普通的上课时间"
+        },
+        {
+          "text": "隆重的庆祝活动"
+        },
+        {
+          "text": "紧张的考试"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“庆典”指隆重的庆祝活动。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e014",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“旅途”的“途”意思是？"
+      },
+      "options": [
+        {
+          "text": "汽车"
+        },
+        {
+          "text": "食物"
+        },
+        {
+          "text": "道路"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“途”指道路，“旅途”就是旅行的路程。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e015",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l02.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“适合”的近义词是？"
+      },
+      "options": [
+        {
+          "text": "合适"
+        },
+        {
+          "text": "不合"
+        },
+        {
+          "text": "难受"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“适合”与“合适”意思相近。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e016",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "这一路的（  ）很辛苦，他一到家就睡着了。"
+      },
+      "options": [
+        {
+          "text": "庆典"
+        },
+        {
+          "text": "陶器"
+        },
+        {
+          "text": "旅途"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“旅途”指旅行的路程，与“这一路”“辛苦”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e017",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "国庆节，广场上举行盛大的（  ）。"
+      },
+      "options": [
+        {
+          "text": "庆典"
+        },
+        {
+          "text": "旅途"
+        },
+        {
+          "text": "陶器"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“庆典”指隆重的庆祝活动，与“国庆节”相合。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e018",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l02.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "妈妈的年龄是我的 3（  ）。"
+      },
+      "options": [
+        {
+          "text": "官"
+        },
+        {
+          "text": "倍"
+        },
+        {
+          "text": "婚"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "表示“几倍”要用“倍”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e019",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“陌生”的“陌”读音是？"
+      },
+      "options": [
+        {
+          "text": "mò"
+        },
+        {
+          "text": "mó"
+        },
+        {
+          "text": "mù"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“陌”读 mò。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e020",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“搞笑”的“搞”读音是？"
+      },
+      "options": [
+        {
+          "text": "gāo"
+        },
+        {
+          "text": "gǎo"
+        },
+        {
+          "text": "kǎo"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“搞”读 gǎo。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e021",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l03.pinyin"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“汪汪”的“汪”读音是？"
+      },
+      "options": [
+        {
+          "text": "wáng"
+        },
+        {
+          "text": "wǎng"
+        },
+        {
+          "text": "wāng"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“汪”读 wāng，是狗叫声。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e022",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“讨厌”的近义词是？"
+      },
+      "options": [
+        {
+          "text": "喜爱"
+        },
+        {
+          "text": "厌恶"
+        },
+        {
+          "text": "喜欢"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“讨厌”与“厌恶”意思相近。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e023",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“委屈”的意思是？"
+      },
+      "options": [
+        {
+          "text": "非常高兴"
+        },
+        {
+          "text": "非常骄傲"
+        },
+        {
+          "text": "受了冤枉或不公平对待，心里难过"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“委屈”指受到不应有的责备或对待，心里难受。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e024",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l03.word"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“陌生”的反义词是？"
+      },
+      "options": [
+        {
+          "text": "熟悉"
+        },
+        {
+          "text": "生疏"
+        },
+        {
+          "text": "新鲜"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“陌生”的反义词是“熟悉”；“生疏”与“陌生”接近。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e025",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明被冤枉了，心里很（  ）。"
+      },
+      "options": [
+        {
+          "text": "得意"
+        },
+        {
+          "text": "骄傲"
+        },
+        {
+          "text": "委屈"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "被冤枉的人会感到“委屈”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e026",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小狗（  ）（  ）地叫个不停。"
+      },
+      "options": [
+        {
+          "text": "汪汪"
+        },
+        {
+          "text": "喵喵"
+        },
+        {
+          "text": "叽叽"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "狗的叫声是“汪汪”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e027",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l03.sentence"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "他从来没见过这个人，对他很（  ）。"
+      },
+      "options": [
+        {
+          "text": "熟悉"
+        },
+        {
+          "text": "陌生"
+        },
+        {
+          "text": "亲切"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“从来没见过”所以是“陌生”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e028",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l04.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“恒心”的“恒”读音是？"
+      },
+      "options": [
+        {
+          "text": "héng"
+        },
+        {
+          "text": "hèng"
+        },
+        {
+          "text": "hēng"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“恒”读 héng。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e029",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l04.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "提示语在话的前面，提示语后面应该用什么标点？“妈妈笑着说（  ）“你真棒！””"
+      },
+      "options": [
+        {
+          "text": "顿号"
+        },
+        {
+          "text": "冒号"
+        },
+        {
+          "text": "书名号"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "提示语在前面时，后面用冒号。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e030",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l04.extend"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "提示语在话的后面时，句末应该用什么标点？“早点睡吧，”妈妈说（  ）"
+      },
+      "options": [
+        {
+          "text": "冒号"
+        },
+        {
+          "text": "顿号"
+        },
+        {
+          "text": "句号"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "提示语在话的后面，句末用句号。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e031",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l04.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪项不是预测故事内容的依据？"
+      },
+      "options": [
+        {
+          "text": "题目"
+        },
+        {
+          "text": "与故事毫无关系的随便想法"
+        },
+        {
+          "text": "插图"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "预测可以依据题目、插图和已读内容的线索。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e032",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l04.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "预测完后读到结尾，应该怎么做？"
+      },
+      "options": [
+        {
+          "text": "不管对不对，不再想"
+        },
+        {
+          "text": "马上停止阅读"
+        },
+        {
+          "text": "和原文对照，看自己猜得对不对"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "预测后要对照原文，检验并修正自己的预测。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u03.e033",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "zh.g3a.u03.l04.element"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "看到题目《总也倒不了的老屋》，下面哪个预测最能从题目中得到依据？"
+      },
+      "options": [
+        {
+          "text": "老屋可能有原因，一直没有倒"
+        },
+        {
+          "text": "故事讲的是一次太空旅行"
+        },
+        {
+          "text": "故事讲的是一场数学考试"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "题目说“总也倒不了”，可以据此猜想老屋为什么不倒。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 3 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
