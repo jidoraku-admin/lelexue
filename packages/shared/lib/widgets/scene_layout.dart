@@ -248,7 +248,11 @@ class StageCard extends StatelessWidget {
     this.contentPadding = const EdgeInsets.all(20),
     this.bubbleBeside = false,
     this.characterSize = 96,
+    this.bubbleFontSize = 18,
   });
+
+  /// 气泡文字字号；矮屏（360×640）上各科可调小一点，缺省 18 不变。
+  final double bubbleFontSize;
 
   /// true：气泡与 [scene]（角色）并排排在场景里（角色在左、气泡在右，场景高度随文字自适应），
   /// 气泡不再浮在场景上方盖住角色或背景；false：气泡浮在场景顶部居中。
@@ -278,8 +282,8 @@ class StageCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
         ),
         child: Text(bubble!,
-            style: const TextStyle(
-                fontSize: 18,
+            style: TextStyle(
+                fontSize: bubbleFontSize,
                 height: 1.5,
                 fontWeight: FontWeight.w700,
                 color: LxColors.text)),

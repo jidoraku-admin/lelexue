@@ -112,6 +112,9 @@ void main() {
     testWidgets('入口可进入 Boss 页', (tester) async {
       await tester.pumpWidget(_app());
       await tester.scrollUntilVisible(find.text('第一章 章 Boss：机械运动综合挑战'), 600);
+      // 学科页左栏整列一次建好，scrollUntilVisible 只保证「已建出」，再滚到可点位置。
+      await tester.ensureVisible(find.text('第一章 章 Boss：机械运动综合挑战'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('第一章 章 Boss：机械运动综合挑战'));
       await tester.pumpAndSettle();
       // PH-IN-110：入口的章 Boss 已换成归类闯关。

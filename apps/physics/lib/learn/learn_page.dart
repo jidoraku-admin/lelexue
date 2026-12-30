@@ -30,7 +30,13 @@ class LearnLessonPage extends StatefulWidget {
     this.texts,
     this.explain,
     this.explainBackendFactory,
+    this.chapter,
+    this.lessonNo,
   });
+
+  /// 本课所在章、节序号（从 1 起）：宽屏右栏据此列出本章课表；缺省则不列。
+  final int? chapter;
+  final int? lessonNo;
 
   final String title;
   final LearnLesson lesson;
@@ -133,6 +139,470 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybeFinish());
   }
 
+  static const _typeLabels = {
+    LearnScreenType.phenomenon: '看现象',
+    LearnScreenType.sim: '动手试',
+    LearnScreenType.card: '想一想',
+    LearnScreenType.check: '小检查',
+    LearnScreenType.keypoints: '本课要点',
+  };
+
+  /// 气泡里的话（角色讲的那一句）：检查屏是题干，要点屏是标题，其余是本屏文字。
+  String _bubble(LearnScreen s, LearnTexts tx) => switch (s.type) {
+    LearnScreenType.check => s.check!.stem,
+    LearnScreenType.keypoints => tx['keypointsTitle'],
+    _ => s.text,
+  };
+
+  Widget? _figureOf(LearnScreen s) => s.figure == null
+      ? null
+      : SvgPicture.asset(
+          '${PhysicsCatalog.current.root}${s.figure}',
+          key: ValueKey('learn-figure-$_i'),
+          fit: BoxFit.contain,
+          placeholderBuilder: (_) => const SizedBox.shrink(),
+        );
+
+  Widget? _visualOf(LearnScreen s) {
+    final v = s.visual;
+    if (v == null) return null;
+    return v.template == ExplainTemplates.stepThrough
+        ? _LearnStepList(key: ValueKey('learn-visual-$_i'), data: v.data)
+        : ExplainDemoView(key: ValueKey('learn-visual-$_i'), spec: v);
+  }
+
+  Widget _speakerButton() => IconButton(
+    // 点击区 ≥ 44：矮屏也不再用紧凑密度缩到 40。
+    constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+    key: const Key('learn-speaker'),
+    tooltip: '朗读这一屏',
+    icon: const Icon(Icons.volume_up),
+    onPressed: _readAloud,
+  );
+
+  Widget _speakerRow() => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Align(alignment: Alignment.centerLeft, child: _speakerButton()),
+      if (_speakerHint)
+        const Text(
+          '这台设备暂时不能朗读，请自己读一读。',
+          key: Key('learn-speaker-hint'),
+        ),
+    ],
+  );
+
+  /// 角色：讲解屏是陈老师，动手屏是紫萱拿着器材；没有图退回乐乐。
+  Widget _character(LearnScreen s) =>
+      SceneAssets.character(
+        s.type == LearnScreenType.sim ? 'ph_zixuan_hand' : 'ph_chen_explain',
+      ) ??
+      const Mascot(MascotPose.think);
+
+  /// 纯文字屏（没有图、演示、选项）：角色在上、大字居中，整屏不留上重下空。
+  bool _textOnly(LearnScreen s) =>
+      s.figure == null &&
+      s.visual == null &&
+      (s.type == LearnScreenType.phenomenon ||
+          (s.type == LearnScreenType.card && s.formula == null)) &&
+      !(_i == 0 && widget.explain != null);
+
+  Widget _textOnlyStage(LearnScreen s, {required bool compact}) => DecoratedBox(
+    key: const Key('learn-stage'),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(LxTheme.largeCardRadius),
+    ),
+    child: Center(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              width: compact ? 64 : 96,
+              height: compact ? 64 : 96,
+              child: ExcludeSemantics(child: _character(s)),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              s.text,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: compact ? 18 : 24, height: 1.5),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  /// 同屏版（宽屏、高度够）：气泡 + 图 + 演示都在舞台卡里不滚动，按钮在页底。
+  /// 图与演示并排，各自占一半；检查屏的选项放在舞台下半，过高时只在选项区内部滚动。
+  Widget _fitStage(LearnScreen s, LearnTexts tx) {
+    if (_textOnly(s)) {
+      return Stack(
+        children: [
+          Positioned.fill(child: _textOnlyStage(s, compact: false)),
+          Positioned(top: 4, left: 4, child: _speakerButton()),
+        ],
+      );
+    }
+    final fig = _figureOf(s);
+    final vis = _visualOf(s);
+    final det = _details(s, tx, false);
+    final hasDet = s.type == LearnScreenType.check ||
+        s.type == LearnScreenType.keypoints ||
+        (s.type == LearnScreenType.card && s.formula != null);
+    return StageCard(
+      key: const Key('learn-stage'),
+      bubble: _bubble(s, tx),
+      bubbleBeside: true,
+      characterSize: 88,
+      sceneFlex: 1,
+      contentFlex: 1,
+      colors: const [Color(0xFFE3F0FF), Color(0xFFCFE4FF)],
+      scene: _character(s),
+      contentPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          Widget? hero;
+          final ex = _i == 0 ? widget.explain : null;
+          if (ex != null) {
+            // 第一屏有本课讲解：左边小图 + 演示，右边讲解（视频或文字讲解），仍同屏不滚动整页。
+            hero = Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: 5,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (fig != null) SizedBox(height: 112, child: fig),
+                      if (vis != null)
+                        Expanded(
+                          child: SingleChildScrollView(
+                            child: Center(child: vis),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  flex: 6,
+                  child: SingleChildScrollView(
+                    child: ExplainPlayer(
+                      key: const Key('learn-explain'),
+                      lesson: ex,
+                      backendFactory:
+                          widget.explainBackendFactory ??
+                          VideoPlayerStoryFilmBackend.new,
+                    ),
+                  ),
+                ),
+              ],
+            );
+          } else if (fig != null && vis != null) {
+            hero = Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: fig),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: SingleChildScrollView(child: Center(child: vis)),
+                ),
+              ],
+            );
+          } else if (fig != null) {
+            hero = fig;
+          } else if (vis != null) {
+            hero = SingleChildScrollView(child: Center(child: vis));
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _speakerRow(),
+              if (hero != null) Expanded(child: hero),
+              if (hasDet)
+                hero == null
+                    ? Expanded(child: SingleChildScrollView(child: det))
+                    : ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxHeight: (c.maxHeight * 0.55).clamp(120, 9999),
+                        ),
+                        child: SingleChildScrollView(child: det),
+                      ),
+              if (!hasDet && hero == null) const Spacer(),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  /// 其余情况（手机、矮屏、动手屏、有讲解视频）：舞台卡随内容长高，整页可滚动。
+  Widget _scrollStage(
+    LearnScreen s,
+    LearnTexts tx, {
+    required bool compact,
+    required double minHeight,
+  }) {
+    if (_textOnly(s)) {
+      return ConstrainedBox(
+        constraints: BoxConstraints(minHeight: minHeight),
+        child: IntrinsicHeight(child: _textOnlyStage(s, compact: compact)),
+      );
+    }
+    final fig = _figureOf(s);
+    final vis = _visualOf(s);
+    return StageCard(
+      key: const Key('learn-stage'),
+      bubble: _bubble(s, tx),
+      bubbleBeside: true,
+      characterSize: compact ? 52 : 96,
+      bubbleFontSize: compact ? 16 : 18,
+      colors: const [Color(0xFFE3F0FF), Color(0xFFCFE4FF)],
+      scene: _character(s),
+      contentPadding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (fig != null &&
+              !(compact && s.type == LearnScreenType.check)) ...[
+            SizedBox(height: compact ? 104 : 160, child: fig),
+            const SizedBox(height: 12),
+          ],
+          if (_i == 0 && widget.explain != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              // 讲解片段随整屏一起滚动，不再固定 300 高自己内部滚（PH-IN-100）。
+              child: ExplainPlayer(
+                key: const Key('learn-explain'),
+                lesson: widget.explain!,
+                backendFactory:
+                    widget.explainBackendFactory ??
+                    VideoPlayerStoryFilmBackend.new,
+              ),
+            ),
+          _details(s, tx, compact),
+          if (vis != null) ...[const SizedBox(height: 16), vis],
+        ],
+      ),
+    );
+  }
+
+  /// 宽屏右栏：本课目标、本课 N 屏路线、本章课表（高亮当前课）。
+  Widget _sidePanel(LearnTexts tx) {
+    final color = LxColors.subjectColor('physics');
+    final goal = widget.lesson.goal ?? '';
+    final total = widget.lesson.screens.length;
+    final ch = widget.chapter;
+    List<String> lessons = const [];
+    String chapterTitle = '';
+    if (ch != null) {
+      try {
+        final u = PhysicsCatalog.current.unit(ch);
+        lessons = [for (final l in u.lessons) l.title];
+        chapterTitle = u.title;
+      } catch (_) {
+        lessons = const [];
+      }
+    }
+    return Column(
+      key: const Key('learn-side'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (goal.isNotEmpty) ...[
+          Container(
+            key: const Key('learn-goal-side'),
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LxColors.subjectGradient('physics'),
+              borderRadius: BorderRadius.circular(LxTheme.largeCardRadius),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  '本课学习目标',
+                  style: TextStyle(fontSize: 14, color: Colors.white),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  goal,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    height: 1.5,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+        ],
+        LxCard(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      '这一课怎么学',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                        color: LxColors.text,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    '共 $total 屏',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: LxColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              for (var k = 0; k < total; k++)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 3),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 22,
+                        height: 22,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: k == _i
+                              ? color
+                              : (k < _i
+                                    ? LxColors.subjectTint('physics')
+                                    : const Color(0xFFEEF1F8)),
+                        ),
+                        child: Text(
+                          '${k + 1}',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: k == _i ? Colors.white : color,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        _typeLabels[widget.lesson.screens[k].type] ?? '',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: k == _i
+                              ? FontWeight.w800
+                              : FontWeight.w500,
+                          color: LxColors.text,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+        if (lessons.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          LxCard(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '$chapterTitle · ${lessons.length} 节',
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                for (var l = 0; l < lessons.length; l++)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Row(
+                      children: [
+                        Icon(
+                          l + 1 == widget.lessonNo
+                              ? Icons.play_circle_fill_rounded
+                              : Icons.circle_outlined,
+                          size: 20,
+                          color: l + 1 == widget.lessonNo
+                              ? color
+                              : LxColors.textSecondary,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            lessons[l],
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: l + 1 == widget.lessonNo
+                                  ? FontWeight.w800
+                                  : FontWeight.w500,
+                              color: LxColors.text,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  /// 整页滚动版的顶行：左边本课目标（只在第一屏、窄屏），右边朗读按钮；朗读提示在其下。
+  /// 朗读放在舞台卡外面，气泡再长它也不会被挤到屏外。
+  Widget _topBar({required bool showGoal}) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: showGoal
+                  ? Text(
+                      widget.lesson.goal!,
+                      key: const Key('learn-goal'),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        height: 1.35,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+            ),
+            _speakerButton(),
+          ],
+        ),
+        if (_speakerHint)
+          const Text(
+            '这台设备暂时不能朗读，请自己读一读。',
+            key: Key('learn-speaker-hint'),
+          ),
+      ],
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final tx = _tx;
@@ -154,162 +624,126 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
     final isLast = _i == total - 1;
     final checkOpen =
         s.type == LearnScreenType.check && _picked != s.check!.answer;
+    final hasGoal = _i == 0 && widget.lesson.goal != null;
     return LessonScaffold(
       subject: 'physics',
-      title: tx.fill('lessonTitle', {'title': widget.title}),
+      // 页头标题用课名；「第 N / M 屏」只在页头进度处出现一次。
+      title: widget.title,
       phase: 0,
       step: _i + 1,
       total: total,
+      stepUnit: '屏',
+      phaseBarHeight: 44, // 学练闯药丸点击区 ≥ 44
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
         targetId: widget.lesson.lessonId,
         kind: FeedbackTargetKind.video,
         sceneId: () => '${widget.lesson.lessonId}#${_i + 1}',
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              tx.fill('progress', {'n': _i + 1, 'total': total}),
-              key: const Key('learn-progress'),
-            ),
-            const SizedBox(height: 12),
-            if (_i == 0 && widget.lesson.goal != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Text(
-                  widget.lesson.goal!,
-                  key: const Key('learn-goal'),
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            if (_replayHint)
-              Text(tx['replayHint'], key: const Key('learn-replay-hint')),
-            Expanded(
-              child: LayoutBuilder(
-                builder: (context, c) {
-                  // 矮视口（360×640 手机）：缩小配图与字号，检查屏不放配图，
-                  // 让题干和选项不被底栏截断（PH-IN-177）。
-                  final compact = c.maxHeight < 420;
-                  return Scrollbar(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, c) {
+                // 矮视口（360×640 手机）：缩小配图与字号，检查屏不放配图（PH-IN-177）。
+                final compact = c.maxHeight < 420;
+                final wide = c.maxWidth >= 960;
+                // 宽屏且高度够、本屏不是动手屏/讲解屏：题目、图、按钮同屏不滚动。
+                final fit = wide &&
+                    c.maxHeight >= 470 &&
+                    s.type != LearnScreenType.sim &&
+                    // 气泡话太长（>120 字）时同屏放不下，退回整页可滚动。
+                    _bubble(s, tx).length <= 120;
+                final Widget main;
+                if (fit) {
+                  main = Column(
+                    key: const Key('learn-screen'),
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (_replayHint)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Text(
+                            tx['replayHint'],
+                            key: const Key('learn-replay-hint'),
+                          ),
+                        ),
+                      Expanded(child: _fitStage(s, tx)),
+                    ],
+                  );
+                } else {
+                  main = Scrollbar(
                     controller: _scroll,
                     thumbVisibility: true,
                     child: SingleChildScrollView(
+                      key: const Key('learn-screen'),
                       controller: _scroll,
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(minHeight: c.maxHeight),
-                        // 纯文字屏内容居中放大，下半屏不留整块空白（PH-IN-42）；
-                        // 检查屏、动手屏内容靠上，偏高视口不会整块往下沉出大片空白。
-                        child: Column(
-                          mainAxisAlignment: _centered(s)
-                              ? MainAxisAlignment.center
-                              : MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            if (s.figure != null &&
-                                !(compact &&
-                                    s.type == LearnScreenType.check)) ...[
-                              SizedBox(
-                                height: compact ? 104 : 140,
-                                child: SvgPicture.asset(
-                                  '${PhysicsCatalog.current.root}${s.figure}',
-                                  key: ValueKey('learn-figure-$_i'),
-                                  fit: BoxFit.contain,
-                                  placeholderBuilder: (_) =>
-                                      const SizedBox.shrink(),
-                                ),
-                              ),
-                              const SizedBox(height: 12),
-                            ],
-                            if (_i == 0 && widget.explain != null)
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 16),
-                                // 讲解片段随整屏一起滚动，不再固定 300 高自己内部滚（PH-IN-100）。
-                                child: ExplainPlayer(
-                                  key: const Key('learn-explain'),
-                                  lesson: widget.explain!,
-                                  backendFactory:
-                                      widget.explainBackendFactory ??
-                                      VideoPlayerStoryFilmBackend.new,
-                                ),
-                              ),
-                            Align(
-                              alignment: Alignment.centerLeft,
-                              child: IconButton(
-                                visualDensity: compact
-                                    ? VisualDensity.compact
-                                    : VisualDensity.standard,
-                                key: const Key('learn-speaker'),
-                                tooltip: '朗读这一屏',
-                                icon: const Icon(Icons.volume_up),
-                                onPressed: _readAloud,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _topBar(showGoal: !wide && hasGoal),
+                          if (_replayHint)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: Text(
+                                tx['replayHint'],
+                                key: const Key('learn-replay-hint'),
                               ),
                             ),
-                            if (_speakerHint)
-                              const Text(
-                                '这台设备暂时不能朗读，请自己读一读。',
-                                key: Key('learn-speaker-hint'),
-                              ),
-                            _centered(s)
-                                ? Center(child: _body(s, tx, compact))
-                                : Align(
-                                    alignment: Alignment.topCenter,
-                                    child: _body(s, tx, compact),
-                                  ),
-                            if (s.visual != null) ...[
-                              const SizedBox(height: 16),
-                              if (s.visual!.template ==
-                                  ExplainTemplates.stepThrough)
-                                _LearnStepList(
-                                  key: ValueKey('learn-visual-$_i'),
-                                  data: s.visual!.data,
-                                )
-                              else
-                                ExplainDemoView(
-                                  key: ValueKey('learn-visual-$_i'),
-                                  spec: s.visual!,
-                                ),
-                            ],
-                          ],
-                        ),
+                          _scrollStage(
+                            s,
+                            tx,
+                            compact: compact,
+                            minHeight: c.maxHeight - 60,
+                          ),
+                        ],
                       ),
                     ),
                   );
-                },
-              ),
+                }
+                if (!wide) return main;
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: 7, child: main),
+                    const SizedBox(width: 20),
+                    SizedBox(
+                      width: 380,
+                      child: SingleChildScrollView(child: _sidePanel(tx)),
+                    ),
+                  ],
+                );
+              },
             ),
-            Row(
-              children: [
-                LxButton.secondary(
-                  key: const Key('learn-prev'),
-                  onPressed: _i > 0 ? () => _go(_i - 1) : null,
-                  label: tx['prev'],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              LxButton.secondary(
+                key: const Key('learn-prev'),
+                onPressed: _i > 0 ? () => _go(_i - 1) : null,
+                label: tx['prev'],
+                expand: false,
+              ),
+              const Spacer(),
+              if (isLast)
+                LxButton.primary(
+                  key: const Key('learn-done'),
+                  onPressed: () => _finish(tx),
+                  label: tx['done'],
+                  expand: false,
+                )
+              else if (!checkOpen)
+                LxButton.primary(
+                  key: const Key('learn-next'),
+                  onPressed: () => _go(_i + 1),
+                  label: tx['next'],
                   expand: false,
                 ),
-                const Spacer(),
-                if (isLast)
-                  LxButton.primary(
-                    key: const Key('learn-done'),
-                    onPressed: () => _finish(tx),
-                    label: tx['done'],
-                    expand: false,
-                  )
-                else if (!checkOpen)
-                  LxButton.primary(
-                    key: const Key('learn-next'),
-                    onPressed: () => _go(_i + 1),
-                    label: tx['next'],
-                    expand: false,
-                  ),
-              ],
-            ),
-          ],
-        ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -336,24 +770,14 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
     if (mounted) Navigator.of(context).pop(go == true);
   }
 
-  bool _centered(LearnScreen s) =>
-      s.type == LearnScreenType.phenomenon ||
-      s.type == LearnScreenType.card ||
-      s.type == LearnScreenType.keypoints;
-
-  Widget _body(LearnScreen s, LearnTexts tx, [bool compact = false]) {
-    final big = TextStyle(
-      fontSize: compact ? 16 : (_centered(s) ? 24 : 20),
-      height: compact ? 1.35 : 1.5,
-    );
+  /// 舞台里气泡以外的内容：检查屏选项、要点列表、公式、动手屏模拟。
+  Widget _details(LearnScreen s, LearnTexts tx, bool compact) {
     switch (s.type) {
       case LearnScreenType.check:
         final c = s.check!;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(c.stem, style: big),
-            const SizedBox(height: 12),
             for (var k = 0; k < c.options.length; k++)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
@@ -380,22 +804,22 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(tx['keypointsTitle'], style: big),
             for (final p in s.keyPoints)
               Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text('• $p', style: big),
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Text(
+                  '• $p',
+                  style: TextStyle(fontSize: compact ? 16 : 18, height: 1.45),
+                ),
               ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 6),
             Text(tx['cardEarned'], key: const Key('learn-card-earned')),
           ],
         );
       case LearnScreenType.card:
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (s.formula != null)
-              Text(
+        return s.formula == null
+            ? const SizedBox.shrink()
+            : Text(
                 s.formula!,
                 key: const Key('learn-formula'),
                 textAlign: TextAlign.center,
@@ -403,38 +827,23 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                   fontSize: compact ? 24 : 28,
                   fontWeight: FontWeight.bold,
                 ),
-              ),
-            const SizedBox(height: 8),
-            Text(s.text, style: big),
-          ],
-        );
+              );
       case LearnScreenType.sim:
         final id = s.simId;
         final b = widget.simBuilder;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(s.text, style: big),
-            if (id == 'ch01_observation') ...[
-              const SizedBox(height: 12),
-              const _Ch01SimEmbed(),
-            ] else if (id != null && b != null) ...[
-              const SizedBox(height: 16),
-              LxButton.primary(
-                key: const Key('learn-open-sim'),
-                onPressed: () =>
-                    Navigator.of(context)
-                        .push(MaterialPageRoute<void>(builder: (_) => b(id))),
-                label: tx['trySim'],
-              ),
-            ] else if (id != null) ...[
-              const SizedBox(height: 12),
-              LearnSimView(key: ValueKey('sim-$_i'), simId: id),
-            ],
-          ],
-        );
+        if (id == 'ch01_observation') return const _Ch01SimEmbed();
+        if (id != null && b != null) {
+          return LxButton.primary(
+            key: const Key('learn-open-sim'),
+            onPressed: () => Navigator.of(context)
+                .push(MaterialPageRoute<void>(builder: (_) => b(id))),
+            label: tx['trySim'],
+          );
+        }
+        if (id != null) return LearnSimView(key: ValueKey('sim-$_i'), simId: id);
+        return const SizedBox.shrink();
       case LearnScreenType.phenomenon:
-        return Text(s.text, style: big);
+        return const SizedBox.shrink();
     }
   }
 }

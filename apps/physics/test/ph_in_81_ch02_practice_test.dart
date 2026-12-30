@@ -73,6 +73,7 @@ void main() {
     await tester.pumpAndSettle();
     final entry = find.byKey(const Key('entry-ch02-pitch-console-l1'));
     await tester.scrollUntilVisible(entry, 200);
+    await tester.ensureVisible(entry); // 左栏整列一次建好，再滚到该入口
     await tester.pumpAndSettle();
     await expectLater(
       find.byType(MaterialApp),

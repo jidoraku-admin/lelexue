@@ -1207,7 +1207,11 @@ class LessonPhaseStrip extends StatefulWidget {
     this.showHints = false,
     this.lockedSlots = const {},
     this.unlockAll = lessonStripUnlockAllBuild,
+    this.pillHeight = 32,
   });
+
+  /// 药丸高度（点击区高度）。缺省 32 不变；要 ≥44 点击区的页面传 44。
+  final double pillHeight;
 
   /// 构建时 `--dart-define=LELEXUE_UNLOCK_ALL=true`（测试站）：学练闯一律不画锁、不弹「先学完再练」。
   static const lessonStripUnlockAllBuild = bool.fromEnvironment(
@@ -1351,7 +1355,7 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
                     animation: _pulse,
                     builder: (context, child) => Container(
                       key: Key('lesson-phase-$i'),
-                      height: 32,
+                      height: widget.pillHeight,
                       margin: EdgeInsets.only(right: i < 2 ? 8 : 0),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
@@ -1421,7 +1425,11 @@ class LessonScaffold extends StatelessWidget {
     this.feedback,
     this.report,
     this.onPhaseSelect,
+    this.phaseBarHeight = 32,
   });
+
+  /// 学练闯药丸高度；缺省 32（各科现状不变），课页要求 ≥44 点击区时传 44。
+  final double phaseBarHeight;
 
   /// 页头进度「第 N / M ▢」里的量词（题、屏、组、关…）。进度只在页头画一处，页内不再重复。
   final String stepUnit;
@@ -1462,11 +1470,17 @@ class LessonScaffold extends StatelessWidget {
         subject: subject,
         phase: phase,
         onSelect: onPhaseSelect,
+        pillHeight: phaseBarHeight,
       );
     }
     final nav = LessonPhaseNav.active;
     if (nav == null) {
-      return LessonPhaseStrip(subject: subject, phase: phase, showHints: true);
+      return LessonPhaseStrip(
+        subject: subject,
+        phase: phase,
+        showHints: true,
+        pillHeight: phaseBarHeight,
+      );
     }
     return LessonPhaseTabs(
       subject: subject,
@@ -1474,6 +1488,7 @@ class LessonScaffold extends StatelessWidget {
       states: nav.states(),
       unlockAll: nav.unlockAll,
       extraLock: nav.extraLock,
+      pillHeight: phaseBarHeight,
       // 有题数的按进度判断；没传题数的玩法页无法得知，玩法环节（练、闯）一律当作进行中。
       isMidPlay: () => total > 0 ? step > 0 && step < total : phase >= 1,
       onSelect: (slot) => nav.select(context, slot),

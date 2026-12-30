@@ -21,7 +21,11 @@ class LessonPhaseTabs extends StatelessWidget {
     this.confirmLeave,
     this.extraLock,
     this.unlockAll = lessonUnlockAllBuild,
+    this.pillHeight = 32,
   });
+
+  /// 药丸高度（点击区），缺省 32 不变。
+  final double pillHeight;
 
   /// 学科自己的附加锁（如化学「集齐知识卡才开放闯」）：返回非空文案＝锁住并提示。
   /// [unlockAll] 为真时不查。
@@ -126,6 +130,7 @@ class LessonPhaseTabs extends StatelessWidget {
     subject: subject,
     phase: current,
     lockedSlots: _locked,
+    pillHeight: pillHeight,
     onSelect: (i) => _tap(context, i),
   );
 }
