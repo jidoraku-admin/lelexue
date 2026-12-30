@@ -15,10 +15,18 @@ class CatalogLesson {
 
 /// 单元内的一个数据关卡登记（关卡数据文件由 levels.json 给出）。
 class CatalogLevel {
-  const CatalogLevel(this.id, this.lesson, this.extraLessons);
+  const CatalogLevel(
+    this.id,
+    this.lesson,
+    this.extraLessons, [
+    this.lessonGroups = const {},
+  ]);
   final String id;
   final int lesson;
   final List<int> extraLessons;
+
+  /// 某课的题分成几组各出一关（课号 → 组名，如 1 → [a, b]；PH-IN-195）；没写的课只有一组。
+  final Map<int, List<String>> lessonGroups;
 }
 
 /// 单元内的入口步骤。[type]：slice（P1–P4 闯关）、page（页面注册表里的页面）、levels（本单元的数据关卡）。
@@ -169,6 +177,11 @@ class PhysicsCatalog {
                 l['id'] as String,
                 (l['lesson'] as int?) ?? 1,
                 ((l['extraLessons'] as List?) ?? const []).cast<int>(),
+                {
+                  for (final e
+                      in ((l['lessonGroups'] as Map?) ?? const {}).entries)
+                    int.parse('${e.key}'): (e.value as List).cast<String>(),
+                },
               ),
           ],
           steps: [
