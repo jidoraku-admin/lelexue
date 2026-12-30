@@ -228,6 +228,16 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
             key: const Key('pairing-prompt'),
             style: const TextStyle(fontSize: 20),
           ),
+          // MA-303：说明行和场数跟题干一起固定在上面；答错后反馈滚入可见时，
+          // 它们不再被滚到题干下面只露半截（360×640）。
+          if (item.mode != PairingMode.product) ...[
+            const SizedBox(height: 4),
+            Text(
+              _pickA == null ? '点一队，再点另一队，连一条线＝比一场。' : '再点另一队，和它连线。',
+              key: const Key('pairing-guide'),
+            ),
+            Text('已连出 ${_chosen.length} 场', key: const Key('pairing-count')),
+          ],
         ],
       ),
       content: Column(
@@ -235,11 +245,6 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
           if (item.mode == PairingMode.product)
             ..._productBody(item)
           else ...[
-            Text(
-              _pickA == null ? '点一队，再点另一队，连一条线＝比一场。' : '再点另一队，和它连线。',
-              key: const Key('pairing-guide'),
-            ),
-            Text('已连出 ${_chosen.length} 场', key: const Key('pairing-count')),
             const SizedBox(height: 8),
             _teamGraph(item),
           ],

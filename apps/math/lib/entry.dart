@@ -680,6 +680,7 @@ class _MathEntryState extends State<MathEntry> {
             lesson,
             lessonLearn,
             lessonLearn.screenForGame(kind.name, lesson.kpIds),
+            phase: dare ? 2 : 1,
           );
     Future<String> src() => Future.value(source);
     final Widget body;
@@ -704,7 +705,8 @@ class _MathEntryState extends State<MathEntry> {
           learnLesson: learn,
           onBackToLearn: learn == null
               ? null
-              : (screen) => _openLearnAt(lesson, learn!, screen),
+              : (screen) =>
+                    _openLearnAt(lesson, learn!, screen, phase: dare ? 2 : 1),
           onLessonSummary: _registerReviews,
         );
       case LessonStepKind.net:
@@ -839,18 +841,27 @@ class _MathEntryState extends State<MathEntry> {
   }
 
   // 打开学习页并跳到指定屏（答错回讲解）。
-  void _openLearnAt(LessonSpec lesson, LearnLesson learn, int screen) =>
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => LearnPage(
-            title: '学：${lesson.name}',
-            lesson: learn,
-            jumpTo: screen,
-            goal: lessonGoal(lesson.unitNo, lesson.lessonNo),
-            onLearned: () => _markLearned(learnLessonId(lesson)),
-          ),
-        ),
-      );
+  // [phase] 来自练习（1）或闯（2）时，学页多一个「回到刚才那题」，步骤条保持原状态。
+  void _openLearnAt(
+    LessonSpec lesson,
+    LearnLesson learn,
+    int screen, {
+    int? phase,
+  }) => Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (ctx) => LearnPage(
+        title: '学：${lesson.name}',
+        lesson: learn,
+        jumpTo: screen,
+        phase: phase ?? 0,
+        onBackToQuestion: phase == null
+            ? null
+            : () => Navigator.of(ctx).maybePop(),
+        goal: lessonGoal(lesson.unitNo, lesson.lessonNo),
+        onLearned: () => _markLearned(learnLessonId(lesson)),
+      ),
+    ),
+  );
 
   // 本课学习数据；没有或损坏时返回 null（练习页不显示「回到学习」）。
   Future<LearnLesson?> _readLearnLesson(LessonSpec lesson) async {
