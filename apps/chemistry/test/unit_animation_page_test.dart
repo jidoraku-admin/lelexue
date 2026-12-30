@@ -23,7 +23,7 @@ void main() {
     expect(find.byKey(const Key('chem-settlement')), findsOneWidget);
     expect(find.byType(Mascot), findsOneWidget);
     expect(find.byType(LxStars), findsOneWidget);
-    expect(find.text('下一步'), findsOneWidget);
+    expect(find.text('完成，回到课'), findsOneWidget);
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/unit_animation_settlement.png'),

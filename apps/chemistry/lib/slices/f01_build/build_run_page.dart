@@ -165,7 +165,7 @@ class _BuildRunPageState extends State<BuildRunPage> {
                 LxButton.primary(
                   key: const Key('run-to-settlement'),
                   onPressed: () => setState(() => _showSettlement = true),
-                  label: '看本局结算',
+                  label: UxLabels.viewResult,
                 ),
               ] else ...[
                 for (final r in o.reasons)
