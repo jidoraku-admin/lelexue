@@ -6,6 +6,7 @@
 library;
 
 import 'package:shared/core/user_id.dart';
+import 'package:shared/growth/lesson_index.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 
@@ -58,7 +59,11 @@ class ChineseGrowthExport {
     required this.knowledgePointNames,
     required this.publishedCount,
     required this.dueCount,
+    this.lessons = const [],
   });
+
+  /// 本册课表（课本目录里的课，课序号为全册连续编号）；每课挂「课次 + 100」号知识点（识字）。
+  final List<LessonRef> lessons;
 
   /// 知识点名称表：knowledgePointId → 名称。
   final Map<String, String> knowledgePointNames;
@@ -89,7 +94,9 @@ Future<ChineseGrowthExport> loadChineseGrowthExport({
       await (tocLoader ??
           () => loadTextbookToc(edition: edition, volume: volume))();
   final store = storage ?? ProgressStorageHolder.current;
+  final names = chineseKnowledgePointNames(map, toc);
   return ChineseGrowthExport(
+    lessons: chineseLessonRefs(toc, names.keys),
     knowledgePointNames: Map.unmodifiable(chineseKnowledgePointNames(map, toc)),
     publishedCount: map.allKnowledgePoints.where(_isPublished).length,
     dueCount: (userId) async {
@@ -101,4 +108,31 @@ Future<ChineseGrowthExport> loadChineseGrowthExport({
       return book.planToday((today ?? DateTime.now)()).knowledgePointIds.length;
     },
   );
+}
+
+/// 课表：课本目录里的每一课，挂该课的识字知识点（`...uNN.k(100+课次)`，名称表里有才挂）。
+List<LessonRef> chineseLessonRefs(TextbookToc toc, Iterable<String> kpIds) {
+  final ids = kpIds.toSet();
+  String? find(int unit, int lessonNo) {
+    for (final id in ids) {
+      final m = _kpId.firstMatch(id);
+      if (m != null &&
+          int.parse(m.group(1)!) == unit &&
+          int.parse(m.group(2)!) == 100 + lessonNo) {
+        return id;
+      }
+    }
+    return null;
+  }
+
+  return [
+    for (final u in toc.units)
+      for (final l in u.lessons)
+        LessonRef(
+          unitNo: u.no,
+          lessonNo: l.no,
+          name: l.title,
+          kpIds: [?find(u.no, l.no)],
+        ),
+  ];
 }

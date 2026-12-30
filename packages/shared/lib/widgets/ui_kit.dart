@@ -18,6 +18,10 @@ class UiTokens {
   /// 宽屏（≥1000）版心。
   static const double desktopBreakpoint = 1000;
   static const double desktopMaxContentWidth = 1200;
+
+  /// 超宽屏（≥1600）：版心 1580，文字 ×1.15（同 LxTheme.ultra*）。
+  static const double ultraBreakpoint = LxTheme.ultraBreakpoint;
+  static const double ultraMaxContentWidth = LxTheme.ultraMaxContentWidth;
   static const double minTouch = 48;
   static const double primaryButtonHeight = 56;
   static const double bodyFont = 16;
@@ -53,7 +57,7 @@ class UiTokens {
   static ThemeData theme() => LxTheme.theme();
 }
 
-/// 页面内容居中限宽 960（§2）；宽屏 ≥1000 为 1200。
+/// 页面内容居中限宽 960（§2）；宽屏 ≥1000 为 1200，≥1600 为 1580 且文字 ×1.15。
 class UiContentFrame extends StatelessWidget {
   const UiContentFrame({super.key, required this.child});
 
@@ -64,11 +68,9 @@ class UiContentFrame extends StatelessWidget {
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
           constraints: BoxConstraints(
-              maxWidth: MediaQuery.sizeOf(context).width >=
-                      UiTokens.desktopBreakpoint
-                  ? UiTokens.desktopMaxContentWidth
-                  : UiTokens.maxContentWidth),
-          child: child,
+              maxWidth: LxTheme.contentWidthFor(MediaQuery.sizeOf(context).width,
+                  narrow: UiTokens.maxContentWidth)),
+          child: LxTheme.ultraScaled(context, child),
         ),
       );
 }
