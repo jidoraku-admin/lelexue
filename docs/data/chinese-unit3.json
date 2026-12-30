@@ -2513,6 +2513,76 @@
         "knowledgePoints": [
           "chinese.g3.v1.u03.k209"
         ]
+      },
+      {
+        "id": "tr38",
+        "lesson": 9,
+        "sentence": "学校举行开学___，同学们都穿上了新校服。",
+        "options": [
+          "典礼",
+          "路途",
+          "官员"
+        ],
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u03.k206"
+        ]
+      },
+      {
+        "id": "tr39",
+        "lesson": 9,
+        "sentence": "从家到学校的___不远，走路十分钟就到了。",
+        "options": [
+          "典礼",
+          "路途",
+          "官员"
+        ],
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u03.k206"
+        ]
+      },
+      {
+        "id": "tr40",
+        "lesson": 9,
+        "sentence": "无论遇到什么困难，我们都要___锻炼身体。",
+        "options": [
+          "包括",
+          "史书",
+          "坚持"
+        ],
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u03.k206"
+        ]
+      },
+      {
+        "id": "tr41",
+        "lesson": 9,
+        "sentence": "这双鞋大小很___我的脚，穿着一点也不挤。",
+        "options": [
+          "适合",
+          "陶器",
+          "官员"
+        ],
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u03.k206"
+        ]
+      },
+      {
+        "id": "tr42",
+        "lesson": 10,
+        "sentence": "听到这个好笑的故事，他实在___不住，哈哈大笑起来。",
+        "options": [
+          "访",
+          "忍",
+          "讨"
+        ],
+        "answerIndex": 1,
+        "knowledgePoints": [
+          "chinese.g3.v1.u03.k209"
+        ]
       }
     ]
   },
@@ -2553,6 +2623,32 @@
           "小熊接下来会坐车出发去新家",
           "小熊会变成一只小鸟",
           "小熊会飞上月亮"
+        ],
+        "answerIndex": 0,
+        "knowledgePoints": [
+          "chinese.g3.v1.u03.k211"
+        ]
+      },
+      {
+        "id": "r4",
+        "question": "读到「天快黑了」，小雨可以预测小熊接下来最可能怎样？",
+        "options": [
+          "马上变成大鸟飞走了",
+          "忽然回到书店的柜台前",
+          "很快坐车出发去新的地方"
+        ],
+        "answerIndex": 2,
+        "knowledgePoints": [
+          "chinese.g3.v1.u03.k211"
+        ]
+      },
+      {
+        "id": "r5",
+        "question": "小雨翻开书之前就能猜一猜，靠的是什么信息？",
+        "options": [
+          "书名和封面上的小熊画面",
+          "书的价格和书页的厚薄",
+          "书店老板说过的一些话"
         ],
         "answerIndex": 0,
         "knowledgePoints": [
