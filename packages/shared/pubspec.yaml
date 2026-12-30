@@ -33,6 +33,13 @@ flutter:
         pluginClass: ReadAlongPlugin
   assets:
     - assets/brand/
+    - assets/scenes/home/
+    - assets/scenes/math/
+    - assets/scenes/english/
+    - assets/scenes/chinese/
+    - assets/scenes/physics/
+    - assets/scenes/chemistry/
+    - assets/characters/
   fonts:
     - family: NotoSansSC
       fonts:

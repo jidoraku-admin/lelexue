@@ -804,20 +804,36 @@ class _MathEntryState extends State<MathEntry> {
       ...lessonsOfUnit(u.unitNo).where((l) => !l.extension),
   ].where((l) => _learned.contains(learnLessonId(l))).length;
 
-  /// 场景横幅：数学主题色 + 视视；没有场景图时不留占位。
+  /// 数学横幅上的深色字（在浅薄荷底与白色底衬上 ≥ 4.5:1，实测约 11:1）。
+  static const Color _bannerInk = Color(0xFF0F3D2E);
+
+  /// 场景横幅：数学横幅图 + 视视拿笔；没有图时退回数学主题色渐变 + 乐乐。
   Widget _banner() {
     final cur = _currentUnit();
     final total = _totalLessons;
     final done = _learnedLessons;
+    // 窄屏标题压在图上：取图左侧的纯色墙面（黑板在右、被卡片遮住的部分不露在字后面）；
+    // 宽屏标题在右侧文字区，图靠右露出黑板、书架。
+    final wide = MediaQuery.sizeOf(context).width >= 700;
+    final bg = SceneAssets.banner(
+      'math',
+      alignment: wide ? Alignment.centerRight : Alignment.centerLeft,
+    );
+    final ink = bg == null ? Colors.white : _bannerInk;
     return SceneBanner(
       key: const Key('math-banner'),
       minHeight: 220,
       colors: LxColors.gradientOf('math'),
       title: cur.entryText,
       subtitle: total > 0 ? '已学 $done / $total 课' : null,
-      titleColor: Colors.white,
-      subtitleColor: Colors.white,
-      character: const Mascot(MascotPose.cheer, size: 200),
+      // 横幅图底色偏浅（薄荷绿），标题用深色字并加浅色底衬（对比度 ≥ 4.5）。
+      background: bg,
+      textBackdrop: bg == null ? null : const Color(0xCCFFFFFF),
+      titleColor: ink,
+      subtitleColor: ink,
+      character:
+          SceneAssets.character('shishi_pencil') ??
+          const Mascot(MascotPose.cheer, size: 200),
       characterSize: 176,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),
@@ -829,10 +845,13 @@ class _MathEntryState extends State<MathEntry> {
               borderRadius: BorderRadius.circular(5),
               child: Stack(
                 children: [
-                  Container(height: 10, color: const Color(0x4DFFFFFF)),
+                  Container(
+                    height: 10,
+                    color: bg == null ? const Color(0x4DFFFFFF) : const Color(0x330F3D2E),
+                  ),
                   FractionallySizedBox(
                     widthFactor: (done / total).clamp(0.0, 1.0),
-                    child: Container(height: 10, color: Colors.white),
+                    child: Container(height: 10, color: ink),
                   ),
                 ],
               ),

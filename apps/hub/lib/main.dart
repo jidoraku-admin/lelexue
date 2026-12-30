@@ -11,6 +11,7 @@ import 'package:shared/widgets/ui_kit.dart';
 import 'package:shared/widgets/lx_ui.dart';
 import 'package:shared/widgets/mascot.dart';
 import 'package:shared/widgets/scene_layout.dart';
+import 'package:shared/widgets/scene_assets.dart';
 
 import 'package:shared/daily_task/daily_task.dart';
 import 'package:shared/core/subject_code.dart';
@@ -448,19 +449,27 @@ class _HubHomePageState extends State<HubHomePage> {
     ],
   );
 
-  /// §5.1-2 问候横幅：共用 [SceneBanner]（暂无场景图，用暖橙渐变 + 乐乐），内嵌今日小任务。
+  /// §5.1-2 问候横幅：共用 [SceneBanner]（首页横幅图 + 乐乐挥手；无图退回暖橙渐变 + 乐乐），内嵌今日小任务。
   Widget _greetingBanner(BuildContext context, bool wide) {
     final loggedOut = _tasks.view == DailyTaskView.loggedOut;
     final (title, sub) = _greeting();
     return SceneBanner(
       titleKey: const Key('hub-greeting'),
-      minHeight: wide ? 300 : 0,
+      minHeight: wide ? 320 : 0,
       title: title,
       subtitle: sub,
-      character: Mascot(
-        loggedOut ? MascotPose.hello : MascotPose.cheer,
-        size: 200,
+      // 首页背景图（太阳在左上、校舍在右）：窄屏高而窄，裁图靠右保住校舍；宽屏居中偏上保住太阳。
+      background: SceneAssets.banner(
+        'home',
+        alignment: wide ? const Alignment(0, -0.35) : const Alignment(0.85, 0),
       ),
+      textBackdrop: const Color(0xC7FFFFFF),
+      character:
+          SceneAssets.character('lele_wave') ??
+          Mascot(
+            loggedOut ? MascotPose.hello : MascotPose.cheer,
+            size: 200,
+          ),
       characterSize: 200,
       child: _tasks.view == DailyTaskView.hidden
           ? _pickSubjectCard()
@@ -540,7 +549,7 @@ class _HubHomePageState extends State<HubHomePage> {
     return GrowthCard(
       key: const Key('hub-growth-card'),
       compact: !wide,
-      minHeight: wide ? 300 : 0,
+      minHeight: wide ? 320 : 0,
       stars: _stars,
       learnedLessons: _stars == null && lessons == 0 ? null : lessons,
       masteredPoints: _mastered,

@@ -30,6 +30,7 @@ class SceneBanner extends StatelessWidget {
     this.wideBreakpoint = 640,
     this.titleKey,
     this.minHeight = 0,
+    this.textBackdrop,
   });
 
   final String title;
@@ -59,6 +60,9 @@ class SceneBanner extends StatelessWidget {
 
   /// 最小高度（宽屏与右侧卡等高用）；内容矮时垂直居中。
   final double minHeight;
+
+  /// 标题文字区的半透明底衬色（如白色 0.78 透明度）；null 不加。背景是图片时用来保证文字对比度。
+  final Color? textBackdrop;
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +94,23 @@ class SceneBanner extends StatelessWidget {
     );
   }
 
-  Widget _texts({required double titleSize, required double subSize}) => Column(
+  Widget _texts({required double titleSize, required double subSize}) {
+    final col = _textsColumn(titleSize: titleSize, subSize: subSize);
+    if (textBackdrop == null) return col;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: textBackdrop,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        child: col,
+      ),
+    );
+  }
+
+  Widget _textsColumn({required double titleSize, required double subSize}) =>
+      Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [

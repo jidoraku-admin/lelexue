@@ -23,6 +23,7 @@ import 'learn_speaker.dart';
 import 'demo_frames.dart';
 import 'demo_frames_data.dart';
 import 'learn_visual.dart';
+import 'lesson_stage.dart';
 import 'angle_demo.dart';
 import 'fraction_demo.dart';
 import 'steps_demo.dart';
@@ -105,6 +106,16 @@ class _LearnPageState extends State<LearnPage> {
     _speaker.stop();
     _scroll.dispose();
     super.dispose();
+  }
+
+  /// 本课「学」第一屏的情境舞台图（按单元、课取图）；没有图返回 null，退回主题色 + 视视。
+  Widget? _stageArt() {
+    final ul =
+        (widget.unitNo != null && widget.lessonNo != null)
+            ? (widget.unitNo!, widget.lessonNo!)
+            : parseLessonId(widget.lesson.lessonId);
+    if (ul == null) return null;
+    return mathLessonStage(ul.$1, ul.$2);
   }
 
   void _readAloud() {
@@ -427,7 +438,9 @@ class _LearnPageState extends State<LearnPage> {
                                   Color(0xFFFFF1DC),
                                   Color(0xFFFFE3BC),
                                 ],
-                                scene: const Mascot(MascotPose.think),
+                                scene:
+                                    SceneAssets.character('shishi_explain') ??
+                                    const Mascot(MascotPose.think),
                                 contentPadding: const EdgeInsets.fromLTRB(
                                   16,
                                   4,
@@ -450,6 +463,10 @@ class _LearnPageState extends State<LearnPage> {
                                         onPressed: _readAloud,
                                       ),
                                     ),
+                                    if (_i == 0 && _stageArt() != null) ...[
+                                      _stageArt()!,
+                                      const SizedBox(height: 12),
+                                    ],
                                     if (_speakerHint)
                                       const Text(
                                         '这台设备暂时不能朗读，请自己读一读。',
