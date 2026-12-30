@@ -39,10 +39,10 @@
   "数学": [],
   "语文": [
     {
-      "title": "单字读音录音（带调音节）",
-      "source": "GitHub hugolpz/audio-cmn，带调音节录音（64k/syllabs/），朗读者 Chen Wang；我们做过去静音、统一音量、转 24 kHz 单声道 mp3 的处理，未改变音色、语速和内容（见 docs/data/chinese-syllable-voice/LICENSE.md，决定 0098）",
-      "license": "CC BY-SA 4.0（署名—相同方式共享）",
-      "credit": "Audio-CMN (CC BY-SA 4.0, 2015), Chen Wang, Hugo Pierre Lopez.",
+      "title": "单字读音录音（audio-cmn）",
+      "source": "GitHub hugolpz/audio-cmn（带调音节录音，朗读 Chen Wang；轻声「匙」用 hsk 词语录音，朗读 Yue Tan、Nicolas Vion）。我们的处理：剪前后静音、统一音量、转 24 kHz 单声道 mp3，个别音节从词语录音切出（见 docs/data/chinese-syllable-voice/LICENSE.md，决定 0098，PR #8831）",
+      "license": "CC BY-SA 4.0（允许商用，须署名，改动后的音频须以同协议共享）",
+      "credit": "Audio-CMN (CCBYSA-4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez.\n音节录音：Audio-CMN (CCBYSA-4.0, 2015), Chen Wang, Hugo Pierre Lopez.\nhsk 单字/词语录音（轻声「匙」）：Audio-CMN (CCBYSA-4.0, 2015), Yue Tan, Nicolas Vion, Hugo Pierre Lopez.",
       "url": "https://github.com/hugolpz/audio-cmn"
     }
   ],

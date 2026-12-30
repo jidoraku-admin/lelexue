@@ -35,15 +35,19 @@ void main() {
     expect(() => parseAttributions('{"生物":[]}'), throwsFormatException);
   });
 
-  test('语文录音条目存在，署名与 docs 一致', () {
+  test('语文录音条目存在，署名与 #8831 / docs 一致', () {
     final e = _load()['语文']!.singleWhere((a) => a.title.contains('单字读音'));
     expect(e.license, contains('CC BY-SA 4.0'));
+    expect(e.credit.split('\n'), containsAll([
+      'Audio-CMN (CCBYSA-4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez.',
+      '音节录音：Audio-CMN (CCBYSA-4.0, 2015), Chen Wang, Hugo Pierre Lopez.',
+      'hsk 单字/词语录音（轻声「匙」）：Audio-CMN (CCBYSA-4.0, 2015), Yue Tan, Nicolas Vion, Hugo Pierre Lopez.',
+    ]));
+    expect(e.source, contains('剪前后静音'));
+    // docs 里的 README 原文署名（音节录音）须与页面一致。
     final lic = File('../../docs/data/chinese-syllable-voice/LICENSE.md')
         .readAsStringSync();
-    final m = RegExp(r'署名[^\n]*：(Audio-CMN[^\n]*?) https://github\.com/hugolpz/audio-cmn')
-        .firstMatch(lic);
-    expect(m, isNotNull, reason: 'LICENSE.md 找不到署名行');
-    expect(e.credit, m!.group(1));
+    expect(lic, contains('Audio-CMN (CCBYSA-4.0, 2015), Chen Wang, Hugo Pierre Lopez.'));
     expect(e.url, 'https://github.com/hugolpz/audio-cmn');
   });
 
@@ -68,7 +72,7 @@ void main() {
         );
         expect(find.byKey(Key('about-subject-$s')), findsOneWidget);
       }
-      final tile = find.byKey(const Key('about-entry-语文-单字读音录音（带调音节）'));
+      final tile = find.byKey(const Key('about-entry-语文-单字读音录音（audio-cmn）'));
       await tester.scrollUntilVisible(tile, 200,
           scrollable: find.descendant(
               of: find.byKey(const Key('about-list')),
