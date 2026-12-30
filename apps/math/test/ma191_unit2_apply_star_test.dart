@@ -80,7 +80,17 @@ void main() {
     expect(_stars(tester), '★☆');
 
     await enterLessonStep(tester, 2, 3, step: 'apply');
+    // 应用挑战分局（#8944）：一局≤10 题，做完一局点「下一局」，全部局做完才给总星。
     await _playAll(tester, apply);
+    var rounds = 0;
+    while (find.byKey(const Key('apply-next-round')).evaluate().isNotEmpty &&
+        rounds < 10) {
+      await tester.tap(find.byKey(const Key('apply-next-round')));
+      await tester.pumpAndSettle();
+      await _playAll(tester, apply);
+      rounds++;
+    }
+    expect(rounds, greaterThan(0), reason: '2-3 的应用题超过 10 题，应分成多局');
     expect(find.byKey(const Key('apply-summary')), findsOneWidget);
     await goBack(tester);
     await tester.pumpAndSettle();
