@@ -791,9 +791,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
 
   /// CH-67：从服务端取回进度，与本地取并集后写回并刷新单元地图；成功后才上传（整份替换）。
   /// 失败（断网、401…）返回 false 且不上传；之后完成一步时会再试，网络恢复后本次进度即补传。
-  Future<bool> _pullMerge() => _pulling ??= _doPullMerge().whenComplete(
-    () => _pulling = null,
-  );
+  Future<bool> _pullMerge() =>
+      _pulling ??= _doPullMerge().whenComplete(() => _pulling = null);
 
   Future<bool> _doPullMerge() async {
     final pr = _progressRepo;
@@ -1564,9 +1563,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
         if (buildTextbookPointFillConfig(g, widget.onAnswer) != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: LxButton.secondary(
+            child: _pointPracticeTile(
+              g.point,
               key: ValueKey('point-${g.id}'),
-              label: '教材点专练：${g.point}',
               onPressed: () {
                 final cfg = buildTextbookPointFillConfig(g, widget.onAnswer);
                 if (cfg == null) return;
@@ -1586,9 +1585,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
         if (buildTextbookPointChoiceConfig(g, widget.onAnswer) != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: LxButton.secondary(
+            child: _pointPracticeTile(
+              g.point,
               key: ValueKey('point-${g.id}'),
-              label: '教材点专练：${g.point}',
               onPressed: () {
                 final cfg = buildTextbookPointChoiceConfig(g, widget.onAnswer);
                 if (cfg == null) return;
@@ -2298,4 +2297,27 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ),
     );
   }
+}
+
+/// 教材点专练入口：点名可能很长（如「园地一·成语特点」），按钮一行放不下会被截成省略号、分不清哪一项。
+/// 点名放在按钮上方并允许换行，按钮只写「教材点专练」。
+Widget _pointPracticeTile(
+  String point, {
+  required Key key,
+  required VoidCallback onPressed,
+}) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 6),
+        child: Text(
+          point,
+          softWrap: true,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        ),
+      ),
+      LxButton.secondary(key: key, label: '教材点专练', onPressed: onPressed),
+    ],
+  );
 }
