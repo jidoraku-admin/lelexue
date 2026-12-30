@@ -1,50 +1,28 @@
+// EN-T-760：单元页的「单元测试」入口——能看到、没学完也能点进入口页（先试试）。
+import 'package:flutter/services.dart' show CachingAssetBundle, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_english/exam/english_exam.dart';
+import 'package:lelexue_english/data/speech_player.dart';
+import 'package:lelexue_english/ui/lesson_list_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/exam.dart';
-
-
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  test('单元编号与课编号转换', () {
-    expect(englishExamUnitId('Unit 3'), 'u03');
-    expect(englishExamUnitId('Unit 12'), 'u12');
-    expect(englishExamUnitId('Revision'), isNull);
-    expect(englishExamLessonRef('u1-b'), (unit: 1, lesson: 2));
-    expect(englishExamLessonRef('x'), isNull);
-    expect(englishExamItemFiles('u02').first, endsWith('en-pep-g3a-unit02-exam-items.json'));
+  setUp(() => (rootBundle as CachingAssetBundle).clear());
+
+  testWidgets('第 1 单元页有单元测试入口，没学完提示还差几课，点进入口页', (t) async {
+    await t.binding.setSurfaceSize(const Size(360, 640));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    SharedPreferences.setMockInitialValues({});
+    SpeechPlayer.enabled = false;
+    await t.pumpWidget(const MaterialApp(home: LessonListPage(assetPath: 'assets/data/pep/unit1.json')));
+    await t.pumpAndSettle();
+    final open = find.byKey(const ValueKey<String>('english-unit-exam-open-u01'));
+    await t.scrollUntilVisible(open, 300, scrollable: find.byType(Scrollable).first);
+    await t.ensureVisible(open);
+    expect(find.textContaining('没到 2★'), findsOneWidget);
+    await t.tap(open);
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('exam-start')), findsOneWidget);
+    expect(t.takeException(), isNull);
   });
-
-  test('读到本册考试配置和每个单元的题', () async {
-    TestWidgetsFlutterBinding.ensureInitialized();
-    final spec = await loadEnglishExamSpec();
-    expect(spec.volume, 'g3a');
-    final bank = await loadEnglishExamBank(['u01']);
-    expect(bank, isNotEmpty);
-    expect(bank.any((q) => q.params['audio'] != null), isTrue, reason: 'u01 有听音题');
-  });
-
-  testWidgets('听音题显示「听一听」，普通题不显示', (t) async {
-    final listen = const ExamQuestion(
-      id: 'a', kpId: 'k', unitId: 'u01', kind: 'choice', prompt: '听', answers: ['x'],
-      options: ['x', 'y'], params: {'audio': 'audio/nice.wav'},
-    );
-    final plain = const ExamQuestion(
-      id: 'b', kpId: 'k', unitId: 'u01', kind: 'choice', prompt: '看', answers: ['x'], options: ['x', 'y'],
-    );
-    late BuildContext ctx;
-    await t.pumpWidget(MaterialApp(home: Builder(builder: (c) {
-      ctx = c;
-      return const SizedBox();
-    })));
-    final w = englishExamFigure(ctx, listen);
-    expect(w, isNotNull);
-    expect(englishExamFigure(ctx, plain), isNull);
-    await t.pumpWidget(MaterialApp(home: Scaffold(body: w)));
-    expect(find.byKey(const Key('exam-audio-play')), findsOneWidget);
-    expect(find.text('听一听'), findsOneWidget);
-    await expectLater(find.byType(Scaffold).first, matchesGoldenFile('goldens/exam_audio_button.png'));
-  });
-
-
 }

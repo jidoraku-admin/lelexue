@@ -17,10 +17,15 @@ import '../data/unit_repository.dart';
 import '../data/english_assets.dart';
 import '../data/english_edition.dart';
 import '../domain/learn_content.dart';
+import '../domain/unlock_all.dart';
+import '../exam/english_exam_data.dart';
+import '../exam/english_exam_flow.dart';
+import 'english_session.dart';
+import 'package:shared/core/core.dart' show UserId;
+import 'package:shared/exam.dart';
+import 'package:shared/progress/persistent_progress_storage.dart' show ProgressStorageHolder;
 import '../domain/learn_script.dart';
 import '../domain/lesson_catalog.dart';
-import '../exam/english_exam.dart';
-import 'package:shared/exam.dart' show ExamScope;
 import '../domain/lesson_play.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
@@ -99,6 +104,9 @@ class _LessonListPageState extends State<LessonListPage> {
   /// 展开了「更多玩法」的课号（EN-T-455）。
   final Set<int> _moreOpen = {};
 
+  /// 本册考试规则（EN-T-760）；读不到时不显示单元测试入口。
+  ExamSpec? _examSpec;
+
   Future<_Loaded> _load() async {
     final unit = await const UnitRepository().load(widget.assetPath);
     // 当前学习位置（反馈入口据此补单元、课）。
@@ -147,6 +155,11 @@ class _LessonListPageState extends State<LessonListPage> {
       byLesson = parseLessonStepGamesByLesson(src);
       maxGames = parseLessonMaxGames(src);
     } catch (_) {}
+    try {
+      _examSpec = await loadEnglishExamSpec(englishBundle.loadString);
+    } catch (_) {
+      _examSpec = null;
+    }
     final unavailable = await unavailableLessonGames(widget.assetPath, [
       for (final ids in play.values) ...ids,
       ...stepGames.values,
@@ -461,39 +474,6 @@ class _LessonListPageState extends State<LessonListPage> {
     if (changed == true) _reload();
   }
 
-  /// 单元测试：读英语考试数据，整场流程在共通；没学完只提示，不锁。
-  Future<void> _openUnitExam(_Loaded d, List<Lesson> lessons) async {
-    final unitId = englishExamUnitId(d.unit.code);
-    final messenger = ScaffoldMessenger.of(context);
-    if (unitId == null) return;
-    try {
-      final spec = await loadEnglishExamSpec();
-      final bank = await loadEnglishExamBank([unitId]);
-      if (!mounted) return;
-      if (bank.isEmpty || !spec.units.any((u) => u.unitId == unitId)) {
-        messenger.showSnackBar(const SnackBar(content: Text('这一单元的测试还在准备')));
-        return;
-      }
-      await openEnglishExam(
-        context,
-        scope: ExamScope.unit(unitId),
-        title: '${d.unit.code} 单元测试',
-        spec: spec,
-        bank: bank,
-        readiness: englishUnitReadiness(d.unit, d.progress, d.banks),
-        onStudyLesson: (lessonId) {
-          final ref = englishExamLessonRef(lessonId);
-          if (ref == null || !mounted) return;
-          final hit = lessons.where((l) => l.number == ref.lesson);
-          if (hit.isNotEmpty) _openLearn(d, hit.first);
-        },
-      );
-    } catch (_) {
-      messenger.showSnackBar(const SnackBar(content: Text('测试暂时打不开，请稍后再试')));
-    }
-    if (mounted) _reload();
-  }
-
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<_Loaded>(
@@ -644,20 +624,92 @@ class _LessonListPageState extends State<LessonListPage> {
             ),
             const SizedBox(height: 8),
             for (var i = 0; i < lessons.length; i++) _lessonCard(d, lessons, i),
-            const SizedBox(height: 16),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: LxButton.secondary(
-                key: const ValueKey<String>('open-unit-exam'),
-                label: '单元测试',
-                expand: false,
-                onPressed: () => _openUnitExam(d, lessons),
-              ),
-            ),
+            ..._examEntry(d, lessons),
           ],
         ),
       ),
     );
+  }
+
+  /// EN-T-760：单元测试入口。没学完也可以进（先试试），提示还差几课。
+  List<Widget> _examEntry(_Loaded d, List<Lesson> lessons) {
+    final spec = _examSpec;
+    final unitId = englishExamUnitId(d.unit.code);
+    if (spec == null || unitId == null || !spec.units.any((u) => u.unitId == unitId)) {
+      return const [];
+    }
+    final scope = ExamScope.unit(unitId);
+    final readiness = LessonStarsGate(
+      spec: spec,
+      unlockAll: englishUnlockAll,
+      // 本单元里没有题的课不挡开考。
+      starsOf: (id) {
+        final l = englishExamLessonOf(id);
+        final lesson = l == null ? null : lessons.where((x) => x.number == l.lesson).firstOrNull;
+        return lesson == null || lesson.steps.isEmpty ? 2 : lessonStars(d.progress, lesson, unit: d.unit);
+      },
+    ).readiness(scope);
+    return [
+      LxCard(
+        key: ValueKey<String>('english-unit-exam-$unitId'),
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('单元测试', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 18)),
+            const SizedBox(height: 4),
+            Text(
+              readiness.ready
+                  ? '这个单元都学会啦，来考一考，看看得多少分'
+                  : '还有 ${readiness.remainingLessons} 课没到 2★，先学更稳；也可以先试试',
+            ),
+            const SizedBox(height: 8),
+            LxButton.secondary(
+              key: ValueKey<String>('english-unit-exam-open-$unitId'),
+              label: '去测试',
+              expand: false,
+              onPressed: () => _openExam(d, lessons, spec, scope, readiness),
+            ),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  Future<void> _openExam(
+    _Loaded d,
+    List<Lesson> lessons,
+    ExamSpec spec,
+    ExamScope scope,
+    ExamReadiness readiness,
+  ) async {
+    final unitNo = int.tryParse(scope.unitId!.substring(1));
+    if (unitNo == null) return;
+    final bank = await loadEnglishExamBank([unitNo], englishBundle.loadString);
+    if (!mounted) return;
+    final userId = EnglishSession.identityOf(context).userId;
+    final nav = Navigator.of(context);
+    await nav.push<void>(
+      MaterialPageRoute(
+        builder: (ctx) => EnglishExamFlow(
+          scope: scope,
+          title: '单元测试',
+          spec: spec,
+          bank: bank,
+          userId: UserId(userId ?? 'local'),
+          storage: ProgressStorageHolder.current,
+          readiness: readiness,
+          onExit: () => Navigator.of(ctx).pop(),
+          onStudyLesson: (lessonId) {
+            Navigator.of(ctx).pop();
+            final n = englishExamLessonOf(lessonId)?.lesson;
+            final lesson = lessons.where((x) => x.number == n).firstOrNull;
+            if (lesson != null) _openLearn(d, lesson);
+          },
+        ),
+      ),
+    );
+    if (mounted) _reload();
   }
 
   final Map<int, GlobalKey> _lessonKeys = {};

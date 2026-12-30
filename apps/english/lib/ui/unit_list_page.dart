@@ -37,6 +37,10 @@ import 'lesson_list_page.dart';
 import 'pep_appendix_page.dart';
 import '../domain/unlock_all.dart';
 import '../exam/english_exam.dart';
+import '../exam/english_exam_data.dart';
+import '../exam/english_exam_flow.dart';
+import 'package:shared/core/core.dart' show UserId;
+import 'package:shared/progress/persistent_progress_storage.dart' show ProgressStorageHolder;
 import 'package:shared/exam.dart' show ExamKind, ExamScope;
 
 /// 学生登录对外开放日（决定 0028）；此前入口只显示未开放说明，不发请求。
@@ -251,10 +255,11 @@ class _UnitListPageState extends State<UnitListPage> {
   Future<void> _openMidFinal(List<UnitIndexEntry> units, ExamKind kind) async {
     final messenger = ScaffoldMessenger.of(context);
     try {
-      final spec = await loadEnglishExamSpec();
+      final spec = await loadEnglishExamSpec(englishBundle.loadString);
       final scope = kind == ExamKind.midterm ? const ExamScope.midterm() : const ExamScope.final_();
       final ids = [for (final u in spec.unitsIn(scope)) u.unitId];
-      final bank = await loadEnglishExamBank(ids);
+      final unitNos = [for (final id in ids) int.parse(id.substring(1))];
+      final bank = await loadEnglishExamBank(unitNos, englishBundle.loadString);
       final inScope = [
         for (final e in units)
           if (ids.contains(englishExamUnitId(e.code))) e,
@@ -265,23 +270,31 @@ class _UnitListPageState extends State<UnitListPage> {
         messenger.showSnackBar(const SnackBar(content: Text('这场考试还在准备')));
         return;
       }
-      await openEnglishExam(
-        context,
-        scope: scope,
-        title: kind == ExamKind.midterm ? '期中考试' : '期末考试',
-        spec: spec,
-        bank: bank,
-        readiness: readiness,
-        onStudyLesson: (lessonId) {
-          final ref = englishExamLessonRef(lessonId);
-          if (ref == null || !mounted) return;
-          for (final e in units) {
-            if (englishExamUnitId(e.code) == 'u${ref.unit.toString().padLeft(2, '0')}') {
-              _openUnit(e, false);
-              return;
-            }
-          }
-        },
+      final uid = EnglishSession.identityOf(context).userId;
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (ctx) => EnglishExamFlow(
+            scope: scope,
+            title: kind == ExamKind.midterm ? '期中考试' : '期末考试',
+            spec: spec,
+            bank: bank,
+            userId: UserId((uid == null || uid.trim().isEmpty) ? 'local' : uid),
+            storage: ProgressStorageHolder.current,
+            readiness: readiness,
+            onExit: () => Navigator.of(ctx).pop(),
+            onStudyLesson: (lessonId) {
+              Navigator.of(ctx).pop();
+              final ref = englishExamLessonOf(lessonId);
+              if (ref == null || !mounted) return;
+              for (final e in units) {
+                if (englishExamUnitId(e.code) == 'u${ref.unit.toString().padLeft(2, '0')}') {
+                  _openUnit(e, false);
+                  return;
+                }
+              }
+            },
+          ),
+        ),
       );
     } catch (_) {
       messenger.showSnackBar(const SnackBar(content: Text('考试暂时打不开，请稍后再试')));
