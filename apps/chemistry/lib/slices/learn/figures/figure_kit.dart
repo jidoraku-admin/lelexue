@@ -57,7 +57,7 @@ class FigurePanel extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontFamily: LxTheme.fontFamily,
-                  fontSize: 12,
+                  fontSize: 13,
                   color: Color(0xFF5B6B7F),
                 ),
               ),

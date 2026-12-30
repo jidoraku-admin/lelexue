@@ -301,7 +301,8 @@ class _LearnPageState extends State<LearnPage> {
       if (screenFigureOf(context, widget.lesson.shortId, _index + 1)
           case final fig?)
         Padding(
-          key: const Key('learn-figure'),
+          // 每屏一个 key：换屏时图的状态（滑块位置、选中的元素）不带到下一屏
+          key: ValueKey('learn-figure-$_index'),
           padding: const EdgeInsets.only(bottom: 12),
           child: fig,
         )
