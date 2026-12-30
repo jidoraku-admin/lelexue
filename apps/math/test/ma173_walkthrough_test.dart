@@ -52,15 +52,15 @@ void main() {
   mathAutoAdvanceDelay = null;
   mathGroupSize = null;
 
-  testWidgets('课页有「闯」，点开是本课的闯关地图', (t) async {
+  testWidgets('课页有「闯」，只有一关时点「闯」直接开始（不再绕地图和简介）', (t) async {
     await _openLesson(t);
     await t.ensureVisible(find.byKey(const Key('lesson-step-challenge')));
     await t.tap(find.byKey(const Key('lesson-step-challenge')));
     await t.pumpAndSettle();
-    expect(find.text('第 1 课 闯一闯'), findsOneWidget);
-    // MA-187：本课没有操作玩法时，闯＝应用挑战，不再是基础练习同一套题。
-    expect(find.byKey(const Key('map-stage-apply')), findsOneWidget);
-    expect(find.byKey(const Key('map-stage-observe')), findsNothing);
+    // MA-300：本课闯＝应用挑战，只有 1 关，点一下就进题目。
+    expect(find.text('第 1 课 闯一闯'), findsNothing);
+    expect(find.byKey(const Key('map-stage-apply')), findsNothing);
+    expect(find.byKey(const Key('item-progress')), findsOneWidget);
   });
 
   for (final size in const [Size(390, 844), Size(360, 640)]) {

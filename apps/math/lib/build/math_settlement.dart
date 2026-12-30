@@ -14,6 +14,7 @@ class MathStepFlow extends InheritedWidget {
     required this.isLast,
     required super.child,
     this.onSettled,
+    this.onResult,
   });
 
   final VoidCallback onNext;
@@ -22,6 +23,18 @@ class MathStepFlow extends InheritedWidget {
   /// 本步结算页出现时调用（MA-191）：上层据此记「这一步做完了」，课页行上打 ✓，刷新后仍在。
   final VoidCallback? onSettled;
 
+  /// 结算页出现时报告本局成绩（首次答对数、总题数）：闯关地图据此判「这一关过没过」，不再只要走到结算就算过。
+  final void Function(int firstTryCorrect, int total)? onResult;
+
+  /// 结算页出现后上报成绩（下一帧，避免在 build 里改状态）。
+  void reportResult(int firstTryCorrect, int total) {
+    final f = onResult;
+    if (f == null) return;
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => f(firstTryCorrect, total),
+    );
+  }
+
   static MathStepFlow? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<MathStepFlow>();
 
@@ -29,7 +42,8 @@ class MathStepFlow extends InheritedWidget {
   bool updateShouldNotify(MathStepFlow old) =>
       old.onNext != onNext ||
       old.isLast != isLast ||
-      old.onSettled != onSettled;
+      old.onSettled != onSettled ||
+      old.onResult != onResult;
 }
 
 /// 过关页。保持各玩法原有的 `<prefix>-rest` / `<prefix>-summary` Key；
@@ -52,6 +66,10 @@ Widget mathSettlement({
         // 结算页一出现就记事实；上层按「已记过」去重，重复重建不会重复写。
         WidgetsBinding.instance.addPostFrameCallback((_) => settled());
       }
+      flow?.reportResult(
+        firstTryCorrect ?? tracker.totalCorrect,
+        total ?? tracker.totalAttempts,
+      );
       return _settlement(
         prefix: prefix,
         tracker: tracker,

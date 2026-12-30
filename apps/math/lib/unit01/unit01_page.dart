@@ -433,6 +433,10 @@ class _Unit01PageState extends State<Unit01Page> {
       if (_applyPhase) {
         // MA-106：应用挑战结算也用共通结算页（乐乐、星级随首次正确率、下一步）。
         final flow = MathStepFlow.maybeOf(context);
+        flow?.reportResult(
+          _applyTracker.totalCorrect,
+          _applyTracker.totalAttempts,
+        );
         final compact = mathCompactSettlement(context);
         final body = mathSettlementBody(
           firstTryCorrect: _applyTracker.totalCorrect,
@@ -483,6 +487,7 @@ class _Unit01PageState extends State<Unit01Page> {
       }
       // MA-67：结算统一用共通 ResultScaffold（吉祥物、星级、奖励、再来一次）。
       final flow = MathStepFlow.maybeOf(context);
+      flow?.reportResult(_roundCorrect, _roundTotal);
       final compact = mathCompactSettlement(context);
       final body = mathSettlementBody(
         firstTryCorrect: _roundCorrect,
@@ -613,6 +618,17 @@ class _Unit01PageState extends State<Unit01Page> {
               const SizedBox(height: 8),
             ],
             Text(
+              _index < _base.length
+                  ? '第 ${_index + 1} / ${_base.length} 题'
+                  : '错题再做一次（${_index - _base.length + 1} / ${_retry.where((i) => _applyPhase == widget.applyItems.contains(i)).length}）',
+              key: const Key('item-progress'),
+              style: const TextStyle(
+                fontSize: 14,
+                color: LxColors.textSecondary,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
               item.prompt,
               key: const Key('prompt'),
               style: const TextStyle(fontSize: 20),
@@ -675,12 +691,26 @@ class _Unit01PageState extends State<Unit01Page> {
                         key: const Key('feedback'),
                         message: _feedback!,
                       )
-                    else
+                    else ...[
+                      // 答错也告诉孩子正确答案是什么，不只给一句泛泛的提示。
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Text(
+                          '正确答案：${item.answer}',
+                          key: const Key('correct-answer'),
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: LxColors.correct,
+                          ),
+                        ),
+                      ),
                       FeedbackSheet.explain(
                         key: const Key('feedback'),
                         message: _feedback!,
                         onContinue: _next,
                       ),
+                    ],
                     const SizedBox(height: 8),
                     if (!_solved &&
                         _wrongRun >= 2 &&
