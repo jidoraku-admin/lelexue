@@ -192,6 +192,32 @@ void main() {
     expect(ids, ['w1', 'w2', 's1', 's2']);
   });
 
+  test('补救题每个知识点最多 3 题、一次最多 10 题', () {
+    final big = unitWith([
+      for (var k = 0; k < 6; k++)
+        for (var n = 0; n < 8; n++) q('q${k}_$n', 'k$k'),
+    ]);
+    final one = acceptance.remediationQuestions(
+      big,
+      const AcceptanceResult(
+        correct: 5,
+        total: 6,
+        failedKnowledgePointIds: ['k0'],
+      ),
+    );
+    expect(one.length, 3);
+    final many = acceptance.remediationQuestions(
+      big,
+      AcceptanceResult(
+        correct: 0,
+        total: 6,
+        failedKnowledgePointIds: [for (var k = 0; k < 6; k++) 'k$k'],
+      ),
+    );
+    expect(many.length, 10);
+    expect(many.map((q) => q.id).toSet().length, 10);
+  });
+
   test('补救未完成时不可再次验收', () {
     expect(
       acceptance.canAttempt(attemptsToday: 1, remediationPending: true),

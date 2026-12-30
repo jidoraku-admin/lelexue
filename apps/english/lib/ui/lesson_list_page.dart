@@ -916,10 +916,15 @@ class _LessonListPageState extends State<LessonListPage> {
                     runSpacing: 8,
                     children: [
                       for (var j = 0; j < lesson.steps.length; j++)
-                        if (!_practiceStages(
-                          d,
-                          lesson,
-                        ).any((p) => p.step.kind == lesson.steps[j].kind))
+                        // 和练一练里同一玩法合并的步骤（第 1 课认读与听选共用词卡拖拼）
+                        // 不再单列：否则「听选」进去其实是词卡拖拼，名称与内容对不上。
+                        if (!_practiceStages(d, lesson).any(
+                          (p) =>
+                              p.step.kind == lesson.steps[j].kind ||
+                              p.allSteps.any(
+                                (st) => st.kind == lesson.steps[j].kind,
+                              ),
+                        ))
                           _stepButton(d, lessons, i, j),
                     ],
                   ),
