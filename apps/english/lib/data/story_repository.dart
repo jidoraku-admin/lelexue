@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'english_assets.dart';
+import 'english_edition.dart';
 
 import '../domain/story_player.dart';
 
@@ -9,7 +10,8 @@ import '../domain/story_player.dart';
 class StoryRepository {
   const StoryRepository();
 
-  static const u1Path = 'assets/data/pep/story_open_u1.json';
+  static String get u1Path =>
+      '${englishEditionBase('assets/data')}/story_open_u1.json';
 
   /// 单元数据路径对应的故事数据路径：各单元读同目录 story_open_uN.json
   /// （第 1 单元即 [u1Path]）；没有故事的单元返回 null（决定 0082：按单元数据路径推出，不写死版本）。
@@ -20,8 +22,8 @@ class StoryRepository {
     return '${m.group(1)}story_open_u$n.json';
   }
 
-  Future<List<StorySegment>> load([String path = u1Path]) async =>
-      parse(await englishBundle.loadString(path));
+  Future<List<StorySegment>> load([String? path]) async =>
+      parse(await englishBundle.loadString(path ?? u1Path));
 
   static List<StorySegment> parse(String raw) {
     final j = jsonDecode(raw) as Map<String, dynamic>;

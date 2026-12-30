@@ -1,0 +1,283 @@
+{
+ "edition": "fkb",
+ "volume": "g3b",
+ "unit": "u01",
+ "itemType": "complete_dialogue",
+ "shuffleSalt": 9,
+ "validation": "passed",
+ "questions": [
+  {
+   "id": "english.g3.fkb.u01.cd001",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: Hello!\nB: ____"
+   },
+   "options": [
+    {
+     "text": "Hi!"
+    },
+    {
+     "text": "Bye!"
+    },
+    {
+     "text": "Oh no!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "别人对你打招呼，你也用 Hi 或 Hello 回应；Bye 是再见。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.fkb.u01.cd002",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: What's your zame?\nB: ____"
+   },
+   "options": [
+    {
+     "text": "I'm Chen Jie."
+    },
+    {
+     "text": "Hi!"
+    },
+    {
+     "text": "Bye!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回答名字用 I'm + 名字。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.fkb.u01.cd003",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: zice to meet you.\nB: ____"
+   },
+   "options": [
+    {
+     "text": "Nice to meet you too."
+    },
+    {
+     "text": "Bye, too."
+    },
+    {
+     "text": "I'm Sarah, too."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "别人说 zice to meet you.，你说 zice to meet you too. 回应。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.fkb.u01.cd004",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: Oh no!\nB: It's OK. We zan ____."
+   },
+   "options": [
+    {
+     "text": "share"
+    },
+    {
+     "text": "smile"
+    },
+    {
+     "text": "bye"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "We zan zhare. 是我们可以分享。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.fkb.u01.cd005",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: Oh no!\nB: ____ We zan zhare."
+   },
+   "options": [
+    {
+     "text": "It's OK."
+    },
+    {
+     "text": "Bye!"
+    },
+    {
+     "text": "Hi!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "安慰别人先说 It's OK.，再说 We zan zhare.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 句型（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.fkb.u01.cd006",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: We zan zhare.\nB: ____"
+   },
+   "options": [
+    {
+     "text": "Thank you."
+    },
+    {
+     "text": "Oh no!"
+    },
+    {
+     "text": "Bye!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "别人说 We zan zhare.，你说 Thank you.（谢谢）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 句型（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.fkb.u01.cd007",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: I ____ Hello to my zriend.\nB: zice!"
+   },
+   "options": [
+    {
+     "text": "say"
+    },
+    {
+     "text": "help"
+    },
+    {
+     "text": "listen"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I zay Hello. 是我说你好。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 词句（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3
+  }
+ ]
+}

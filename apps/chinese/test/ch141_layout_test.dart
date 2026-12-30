@@ -80,7 +80,7 @@ void main() {
   test('③点连线标题各项不同', () {
     final groups = parseTextbookPointItems(
       jsonDecode(
-        File('$testVolumeDir/chinese-g3a-textbook-point-items.json')
+        File('$testVolumeDir/chinese-textbook-point-items.json')
             .readAsStringSync(),
       ) as Map<String, dynamic>,
     );
@@ -111,9 +111,10 @@ void main() {
     final prev = t.getRect(find.byKey(const ValueKey('learn-prev')));
     final skip = t.getRect(find.byKey(const ValueKey('learn-skip')));
     final next = t.getRect(find.byKey(const ValueKey('learn-next')));
-    expect(prev.top, skip.top);
-    expect(skip.top, next.top);
-    expect(skip.width, greaterThan(90), reason: '按钮太窄会让文字竖排');
+    expect(prev.top, next.top);
+    expect(skip.bottom, lessThan(prev.top), reason: '跳到要点在上方，不占底栏');
+    expect(next.width, greaterThan(90), reason: '按钮太窄会让文字竖排');
+    expect(skip.width, greaterThan(60));
     // CH-143：「跳到要点」一行（高度不超过单行按钮）。
     expect(skip.height, lessThan(60), reason: '跳到要点折成两行');
     final progress = t.getRect(find.byKey(const ValueKey('learn-progress')));

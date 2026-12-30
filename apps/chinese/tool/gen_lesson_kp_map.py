@@ -50,7 +50,7 @@ for _u in range(1, 9):
         LEARN[_l['lesson']] = _l
 
 
-AFTER = {x['lesson']: x['cards'] for x in json.loads((data / 'chinese-g3a-after-class-items.json').read_text(encoding='utf-8'))['lessons']}
+AFTER = {x['lesson']: x['cards'] for x in json.loads((data / 'chinese-after-class-items.json').read_text(encoding='utf-8'))['lessons']}
 
 
 def _grams(t):

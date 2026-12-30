@@ -465,14 +465,21 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     if (mounted) setState(() {});
   }
 
-  /// 练习答错后「回到学习」：打开该课学习关，落在第一个小检查所指的屏（无小检查则第 1 屏）。
-  Future<void> _backToLearn(LearnLesson lesson, String title) {
+  /// 练习答错后「回到学习」：打开该课学习关，落在讲这道题的那一屏（C-IN-284，按题干、
+  /// 解释、正确选项与讲解屏的相似度找）；找不到时落在第一个小检查所指的屏（无小检查则第 1 屏）。
+  Future<void> _backToLearn(LearnLesson lesson, String title, [Question? q]) {
     var at = 0;
     for (final s in lesson.screens) {
       if (s.check != null) {
         at = s.check!.replayScreen;
         break;
       }
+    }
+    if (q != null) {
+      final hit = lesson.screenFor(
+        '${q.prompt}${q.explanation}${q.options[q.answerIndex]}',
+      );
+      if (hit != null) at = hit;
     }
     return Navigator.of(context).push(
       MaterialPageRoute(
@@ -1064,7 +1071,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final questions = data.questions[n]!;
     final children = <Widget>[header];
 
-    // 单元页顶部「这个单元学了 N / M 课」（C-IN-103）：学、练、闯都过才算一课。
+    // 单元页顶部「已完成 N / M 课」（C-IN-103、C-IN-324）：学完且练到 1★ 算完成，闯是加分项。
     final unitLessons = lessonsOfUnit(n);
     children.add(
       UnitLessonsDone(
@@ -1423,7 +1430,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             scoring: _scoring,
             onBackToLearn: learnLesson == null
                 ? null
-                : (q) => _backToLearn(learnLesson, learnTitle),
+                : (q) => _backToLearn(learnLesson, learnTitle, q),
           ),
           key: Key('chem-lesson-${lesson.id}-extra-$level'),
         ),

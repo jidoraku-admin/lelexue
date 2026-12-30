@@ -2645,6 +2645,138 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e070",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k017"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "沼气与天然气的主要成分相同，都是？"
+   },
+   "options": [
+    {
+     "text": "甲烷"
+    },
+    {
+     "text": "一氧化碳"
+    },
+    {
+     "text": "氢气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沼气和天然气的主要成分都是甲烷（CH₄）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e071",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k017"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "在甲烷火焰上方罩干冷烧杯，内壁出现水雾；再换涂有澄清石灰水的烧杯，石灰水变浑浊。说明甲烷燃烧生成？"
+   },
+   "options": [
+    {
+     "text": "水和一氧化碳"
+    },
+    {
+     "text": "二氧化碳和氢气"
+    },
+    {
+     "text": "水和二氧化碳"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水雾说明有水生成，石灰水变浑浊说明有二氧化碳生成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e072",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k017"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "点燃甲烷前要先验纯，是因为？"
+   },
+   "options": [
+    {
+     "text": "不纯的甲烷燃烧不放热"
+    },
+    {
+     "text": "不纯的甲烷点燃可能爆炸"
+    },
+    {
+     "text": "纯甲烷会腐蚀燃烧器"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "甲烷与空气混合达到一定比例时遇明火会爆炸，所以点燃前必须检验纯度。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }

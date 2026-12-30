@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/data/user_scope.dart';
 import 'package:lelexue_english/entry.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
@@ -11,6 +12,8 @@ import 'package:shared/playtime/playtime.dart';
 import 'package:shared/playtime/playtime_config_source.dart';
 
 void main() {
+  // 入口先让本地数据属于当前学生（读存储）；这里直接标成已就绪，测试不关心换学生。
+  setUp(() => markEnglishUserScopedForTest('stu-001'));
   testWidgets('返回键调用 onExit，且不直接弹出路由', (tester) async {
     var exits = 0;
     await tester.pumpWidget(
@@ -114,6 +117,7 @@ void main() {
     expect(c.dailyLimit, const Duration(minutes: 40));
     expect(c.warnBefore, const Duration(minutes: 5));
 
+    markEnglishUserScopedForTest('stu-002');
     final empty = _FakeSource(null);
     await tester.pumpWidget(
       MaterialApp(
