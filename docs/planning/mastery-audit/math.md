@@ -93,7 +93,7 @@ v2 带来的变化：
 
 ---
 
-（以下为 v1 原判与明细，作对照；其中红黄灯以上面 v2 为准。WBS 草案已落为 docs/planning/wbs-math.md 的 MA-203～MA-216 与 MA-RV-261～MA-RV-274，第四节仅作草稿对照。）
+（以下为 v1 原判与明细，作对照；其中红黄灯以上面 v2 为准。WBS 草案已落为 docs/planning/wbs-math.md 的 MA-203～MA-216 与 MA-RV-281～MA-RV-294，第四节仅作草稿对照。）
 
 ## ① 一页总表（v1 判，对照）
 
