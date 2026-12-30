@@ -45,7 +45,8 @@ void main() {
         examIds.add((k as Map)['id'] as String);
       }
     }
-    expect(mapIds.containsAll(examIds), isTrue);
+    // 考试清单已改用服务端码（S-82）：每个点都在映射的 serviceId 里。
+    expect(serviceIds.containsAll(examIds), isTrue);
     expect(examIds.length, 93);
   });
 }
