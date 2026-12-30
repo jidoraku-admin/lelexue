@@ -5,6 +5,7 @@
 输出：docs/data/narration/<科目>-narration.json 与 reading-rules-<科目>.md
 指纹：fp = sha1(页面交给朗读的原文，UTF-8) 的前 16 位十六进制；文字改了指纹就变，
       对不上打包音频时页面自动退回浏览器语音，不会读旧稿。
+--audio：对照各科 assets/narration/<科目>/manifest.json，列出缺音频、过期音频、缺文件（过期或缺文件退出码 1，缺音频只报数量）。
 --check：不写文件，只检查已提交的清单是否与现有文字一致，并列出念法没覆盖的符号（有则退出码 1）。
 """
 import collections
@@ -234,7 +235,39 @@ def report(subject, doc, rd):
     return "\n".join(L) + "\n"
 
 
+def audio_report(subject, doc):
+    """对照 assets/narration/<科目>/manifest.json：缺音频、文字改了音频没更新、清单指到不存在的文件。"""
+    base = os.path.join(ROOT, "apps", subject, "assets", "narration", subject)
+    path = os.path.join(base, "manifest.json")
+    fps = {it["fp"]: it for it in doc["items"]}
+    if not os.path.exists(path):
+        return {"has_manifest": False, "missing": list(fps), "stale": [], "nofile": []}
+    man = json.load(open(path, encoding="utf-8"))
+    return {
+        "has_manifest": True,
+        "missing": [f for f in fps if f not in man],
+        "stale": [f for f in man if f not in fps],
+        "nofile": [f for f, n in man.items() if not os.path.exists(os.path.join(base, n))],
+    }
+
+
 def main():
+    if "--audio" in sys.argv:
+        bad = 0
+        for sub in SUBJECTS:
+            doc, _ = build(sub)
+            r = audio_report(sub, doc)
+            total = doc["count"]
+            if not r["has_manifest"]:
+                print("%s：还没有配音清单，%d 条全部缺音频（朗读时退回浏览器语音）" % (sub, total))
+                continue
+            print("%s：共 %d 条，已配音 %d，缺音频 %d，文字改了音频没更新 %d，清单指到不存在的文件 %d" % (
+                sub, total, total - len(r["missing"]), len(r["missing"]), len(r["stale"]), len(r["nofile"])))
+            for k in ("stale", "nofile"):
+                for f in r[k]:
+                    print("  [%s] %s" % ({"stale": "过期", "nofile": "无文件"}[k], f))
+            bad += len(r["stale"]) + len(r["nofile"])
+        sys.exit(1 if bad else 0)
     check = "--check" in sys.argv
     bad = 0
     os.makedirs(OUT, exist_ok=True)
