@@ -167,20 +167,29 @@ def main():
                     break
             if won:
                 break
+        unverified = False
+        if not won and t.get('new') and not t.get('manual'):
+            # 页面新增的词，识别器认不出（生僻短词，如 vat、yum、zig）：用默认参数的一版先放进去，标「未核」，交真人听
+            ls, ns, nw = 1.0, 0.667, 0.8
+            form = t['text'].rstrip('.!?,') + '!'
+            sr, pcm = synth(voice, form, ls, ns, nw)
+            ws, zs = asr.run(to16k(pcm, sr))
+            won = (sr, pcm, form, ls, ns, nw, ws, zs)
+            unverified = True
         rec = dict(file=t['file'], text=t['text'], manual=t.get('manual', False), tried=tried)
         if won and not t.get('manual'):
             sr, pcm, form, ls, ns, nw, ws, zs = won
             save(ASSETS / t['file'], sr, pcm)
             idx = json.loads((ASSETS / 'audio_index.json').read_text(encoding='utf-8'))
-            if t.get('new'):
+            if t.get('new') and not unverified:  # 未核的词不接到按钮上，只留文件待核
                 idx['slow|' + t['text']] = 'slow/' + t['file']
                 idx[t['text']] = t['file']
                 (ASSETS / 'audio_index.json').write_text(json.dumps(idx, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-            if any(k.startswith('slow|') and v == 'slow/' + t['file'] for k, v in idx.items()):  # 只重做索引里登记过的慢速档
+            if not unverified and any(k.startswith('slow|') and v == 'slow/' + t['file'] for k, v in idx.items()):  # 只重做索引里登记过的慢速档
                 sr2, x = read(str(ASSETS / t['file']))
                 y = stretch(x, 0.7)
                 save(ASSETS / 'slow' / t['file'], sr2, np.frombuffer(y.tobytes(), dtype=np.int16))
-            rec.update(status='adopted', form=form, length_scale=ls, noise_scale=ns, noise_w=nw, whisper=ws, zipformer=zs)
+            rec.update(status='adopted_unverified' if unverified else 'adopted', form=form, length_scale=ls, noise_scale=ns, noise_w=nw, whisper=ws, zipformer=zs)
         else:
             rec.update(status='manual' if t.get('manual') else 'failed')
         report.append(rec)
