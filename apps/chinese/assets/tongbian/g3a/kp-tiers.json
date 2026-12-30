@@ -25,7 +25,6 @@
   "chinese.g3.v1.u01.k343",
   "chinese.g3.v1.u01.k346",
   "chinese.g3.v1.u01.k347",
-  "chinese.g3.v1.u02.k214",
   "chinese.g3.v1.u02.k217",
   "chinese.g3.v1.u02.k220",
   "chinese.g3.v1.u02.k221",
@@ -56,7 +55,6 @@
   "chinese.g3.v1.u06.k223",
   "chinese.g3.v1.u06.k224",
   "chinese.g3.v1.u06.k226",
-  "chinese.g3.v1.u07.k212",
   "chinese.g3.v1.u07.k214",
   "chinese.g3.v1.u07.k217",
   "chinese.g3.v1.u07.k218",
@@ -68,7 +66,6 @@
   "chinese.g3.v1.u08.k216",
   "chinese.g3.v1.u08.k217",
   "chinese.g3.v1.u08.k221",
-  "chinese.g3.v1.u08.k224",
   "chinese.g3.v1.u08.k226",
   "chinese.g3.v1.u08.k227",
   "chinese.g3.v1.u08.k228"
@@ -82,7 +79,6 @@
   "chinese.g3.v1.u01.k343": "资料袋",
   "chinese.g3.v1.u01.k346": "口语交际",
   "chinese.g3.v1.u01.k347": "习作",
-  "chinese.g3.v1.u02.k214": "朗读背诵默写",
   "chinese.g3.v1.u02.k217": "朗读抄写",
   "chinese.g3.v1.u02.k220": "选做写话",
   "chinese.g3.v1.u02.k221": "阅读链接",
@@ -113,7 +109,6 @@
   "chinese.g3.v1.u06.k223": "开放表达",
   "chinese.g3.v1.u06.k224": "选做",
   "chinese.g3.v1.u06.k226": "习作",
-  "chinese.g3.v1.u07.k212": "朗读背诵默写",
   "chinese.g3.v1.u07.k214": "朗读背诵",
   "chinese.g3.v1.u07.k217": "阅读链接",
   "chinese.g3.v1.u07.k218": "选做写话",
@@ -125,7 +120,6 @@
   "chinese.g3.v1.u08.k216": "背诵",
   "chinese.g3.v1.u08.k217": "开放表达（讲故事）",
   "chinese.g3.v1.u08.k221": "开放表达",
-  "chinese.g3.v1.u08.k224": "开放表达（交流）",
   "chinese.g3.v1.u08.k226": "查资料介绍",
   "chinese.g3.v1.u08.k227": "口语交际",
   "chinese.g3.v1.u08.k228": "习作"
@@ -154,6 +148,12 @@
    "members": [
     "chinese.g3.v1.u06.k218",
     "chinese.g3.v1.u06.k219"
+   ]
+  },
+  "zh.g3a.l25.词句": {
+   "members": [
+    "chinese.g3.v1.u08.k223",
+    "chinese.g3.v1.u08.k224"
    ]
   }
  }
