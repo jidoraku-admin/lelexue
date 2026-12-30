@@ -3,7 +3,7 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
-    show LessonEntryCard, LessonScaffold, LxColors, LxTheme, SceneAssets;
+    show LessonCard, LessonScaffold, LxColors, LxTheme, SceneAssets;
 
 /// 视觉 v2 顶栏：v2 底色、无阴影与滚动着色、标题加粗用 v2 文字色。
 AppBar mathAppBar(String title, {List<Widget>? actions}) => AppBar(
@@ -224,7 +224,7 @@ class MathEntryCard extends StatelessWidget {
     if (sceneLesson != null &&
         (SceneAssets.lessonPath('math', sceneLesson!.$1, sceneLesson!.$2) != null ||
             (sceneLesson!.$1 == 7 && SceneAssets.unitPath('math', 7) != null))) {
-      lead = LessonEntryCard.thumb(
+      lead = LessonCard.thumb(
         key: const Key('entry-lesson-thumb'),
         // 没有本课情景图（如第 7 单元）：用单元图，按课序横向裁不同的一块。
         SceneAssets.lesson('math', sceneLesson!.$1, sceneLesson!.$2) ??
@@ -235,7 +235,7 @@ class MathEntryCard extends StatelessWidget {
             ),
       );
     } else if (thumb != null) {
-      lead = LessonEntryCard.thumb(
+      lead = LessonCard.thumb(
         key: const Key('entry-thumb'),
         width: 48,
         height: 48,
@@ -250,9 +250,9 @@ class MathEntryCard extends StatelessWidget {
             ),
       );
     } else if (leading != null) {
-      lead = LessonEntryCard.iconBlock('math', leading!);
+      lead = LessonCard.iconBlock('math', leading!);
     }
-    return LessonEntryCard(
+    return LessonCard(
       subject: 'math',
       lead: lead,
       title: title,

@@ -19,16 +19,16 @@ const double kTemplatePhoneMaxWidth = 840;
 ///
 /// 用法（课卡）：
 /// ```dart
-/// LessonEntryCard(
+/// LessonCard(
 ///   subject: 'chemistry',
-///   lead: LessonEntryCard.thumb(SceneAssets.lesson('chemistry', 1, 2)!),
+///   lead: LessonCard.thumb(SceneAssets.lesson('chemistry', 1, 2)!),
 ///   title: '第 2 课 氧气', subtitle: '本课学习目标一句话',
 ///   trailing: '★★', onTap: open,
 /// )
 /// ```
 /// [locked] 为真时整张卡压淡（仍可点，由调用方给提示）。
-class LessonEntryCard extends StatelessWidget {
-  const LessonEntryCard({
+class LessonCard extends StatelessWidget {
+  const LessonCard({
     super.key,
     required this.subject,
     required this.title,
@@ -50,7 +50,7 @@ class LessonEntryCard extends StatelessWidget {
   final String? trailing;
   final Key? trailingKey;
 
-  /// 左侧：用 [LessonEntryCard.thumb] 或 [LessonEntryCard.iconBlock] 生成。
+  /// 左侧：用 [LessonCard.thumb] 或 [LessonCard.iconBlock] 生成。
   final Widget? lead;
 
   /// 标题与副标题下方的附加内容（如「学、练、闯」三盏灯）。
@@ -153,8 +153,8 @@ class LessonEntryCard extends StatelessWidget {
 /// ```dart
 /// UnitPageLayout(
 ///   listKey: Key('lesson-list-3'),
-///   banner: SceneBanner(...), tiles: [LessonEntryCard(...), ...],
-///   story: StoryFilmCard(...), album: LessonEntryCard(...),
+///   banner: SceneBanner(...), tiles: [LessonCard(...), ...],
+///   story: StoryFilmCard(...), album: LessonCard(...),
 /// )
 /// ```
 /// 宽屏第 i 行的 Key 为 `lesson-row-i`。
@@ -238,7 +238,7 @@ class UnitPageLayout extends StatelessWidget {
 /// 各自滚动；手机：单列 图 → 标题 → 步骤卡。
 ///
 /// 用法：`LessonStepsLayout(art: LessonStepsLayout.art(image), heading: LessonStepsLayout.heading(
-/// ordinal: '第 2 课', title: '氧气', goal: '一句话学习目标'), steps: [LessonEntryCard(...)])`。
+/// ordinal: '第 2 课', title: '氧气', goal: '一句话学习目标'), steps: [LessonCard(...)])`。
 class LessonStepsLayout extends StatelessWidget {
   const LessonStepsLayout({
     super.key,

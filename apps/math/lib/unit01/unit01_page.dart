@@ -503,7 +503,7 @@ class _Unit01PageState extends State<Unit01Page> {
               '应用题答对 ${_applyTracker.totalCorrect} / ${_applyTracker.totalAttempts} 题',
               key: const Key('apply-summary'),
             ),
-            PinnedActionBar(
+            LessonBottomBar(
               reached: applyReached,
               replay: applyReplay,
               forward: applyForward,
@@ -599,7 +599,7 @@ class _Unit01PageState extends State<Unit01Page> {
             ),
           ),
           // 两个按钮固定在底栏：主按钮实心，另一个白底。
-          PinnedActionBar(reached: reached, replay: replay, forward: forward),
+          LessonBottomBar(reached: reached, replay: replay, forward: forward),
         ],
       );
     }
@@ -786,7 +786,7 @@ class _Unit01PageState extends State<Unit01Page> {
     final inRetry = _index >= _base.length;
     final retryNo = inRetry ? _index - _base.length + 1 : 0;
     final done = _index.clamp(0, total);
-    return PracticePageLayout(
+    return PracticeCardLayout(
       card: cardOf,
       feedback: feedback,
       tight: tight,

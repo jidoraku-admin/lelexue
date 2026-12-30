@@ -522,8 +522,8 @@ class PracticeQuestionCard extends StatelessWidget {
 /// 手机单列，[narrowInfo] 在题卡上方，反馈固定在题卡下方。
 ///
 /// [card] 收到「宽屏无反馈时撑满一屏所需的最小高度」，传给 [PracticeQuestionCard.minHeight]。
-class PracticePageLayout extends StatelessWidget {
-  const PracticePageLayout({
+class PracticeCardLayout extends StatelessWidget {
+  const PracticeCardLayout({
     super.key,
     required this.card,
     this.feedback,

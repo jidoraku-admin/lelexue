@@ -14,13 +14,13 @@ void _size(WidgetTester t, double w, double h) {
 }
 
 void main() {
-  testWidgets('LessonEntryCard 显示标题、副标题、右侧文字，可点', (tester) async {
+  testWidgets('LessonCard 显示标题、副标题、右侧文字，可点', (tester) async {
     _size(tester, 1280, 800);
     var tapped = 0;
     await tester.pumpWidget(_host(
-      LessonEntryCard(
+      LessonCard(
         subject: 'chemistry',
-        lead: LessonEntryCard.iconBlock('chemistry', Icons.menu_book),
+        lead: LessonCard.iconBlock('chemistry', Icons.menu_book),
         title: '第 1 课 氧气',
         subtitle: '一句话目标',
         trailing: '★★',
@@ -100,9 +100,9 @@ void main() {
     }
   });
 
-  testWidgets('PracticePageLayout 宽屏有右栏，反馈紧跟题卡', (tester) async {
+  testWidgets('PracticeCardLayout 宽屏有右栏，反馈紧跟题卡', (tester) async {
     _size(tester, 1280, 800);
-    await tester.pumpWidget(_host(PracticePageLayout(
+    await tester.pumpWidget(_host(PracticeCardLayout(
       card: (h) => PracticeQuestionCard(
         wide: true,
         stem: const Text('题干'),
@@ -117,12 +117,12 @@ void main() {
     expect(find.byKey(const Key('fb')), findsOneWidget);
   });
 
-  testWidgets('PinnedActionBar：没到 1★ 主按钮是再练，到了是下一步', (tester) async {
+  testWidgets('LessonBottomBar：没到 1★ 主按钮是再练，到了是下一步', (tester) async {
     _size(tester, 1280, 800);
     SettlementAction a(String l, String k) =>
         (label: l, key: Key(k), onTap: () {});
     for (final reached in [false, true]) {
-      await tester.pumpWidget(_host(PinnedActionBar(
+      await tester.pumpWidget(_host(LessonBottomBar(
         reached: reached,
         replay: a('再练一组', 'r'),
         forward: a('下一步', 'f'),

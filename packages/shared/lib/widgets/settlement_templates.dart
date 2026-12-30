@@ -14,8 +14,8 @@ typedef SettlementAction = ({String label, Key key, VoidCallback onTap});
 /// 没到 1★，主按钮（实心）是 [replay]（「再练一组」），[forward] 为白底；
 /// 到了 1★，主按钮是 [forward]（「下一步…」），[replay]（「再玩一组」）为白底。
 /// 两个按钮并排居中，窄屏自动换行，宽 300、最大总宽 640。
-class PinnedActionBar extends StatelessWidget {
-  const PinnedActionBar({
+class LessonBottomBar extends StatelessWidget {
+  const LessonBottomBar({
     super.key,
     required this.reached,
     required this.replay,
@@ -67,7 +67,7 @@ class PinnedActionBar extends StatelessWidget {
 }
 
 /// 结算主区：宽屏左边乐乐、星级和对错数，右边一张卡列错题与对应知识点；窄屏单列。
-/// [learned] 为空时不分栏。按钮由外面的 [PinnedActionBar] 固定在下面。
+/// [learned] 为空时不分栏。按钮由外面的 [LessonBottomBar] 固定在下面。
 ///
 /// 用法：`Expanded(child: SettlementLayout(firstTryCorrect: 4, total: 6, rewardText: '还要再练：本课名',
 /// learned: [SettlementLearnedItem(...)], learnedTitle: '这一局的错题'))`。
