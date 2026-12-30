@@ -69,8 +69,8 @@ class StoryFilm {
     try {
       final j = Map<String, dynamic>.from(raw);
       final cues = (j['subtitles'] as List? ?? const [])
-          .map((e) =>
-              StoryFilmCue.fromJson(Map<String, dynamic>.from(e as Map)))
+          .map(
+              (e) => StoryFilmCue.fromJson(Map<String, dynamic>.from(e as Map)))
           .toList()
         ..sort((a, b) => a.start.compareTo(b.start));
       return StoryFilm(
