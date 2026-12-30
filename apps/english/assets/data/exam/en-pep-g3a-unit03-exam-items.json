@@ -2351,7 +2351,7 @@
    "itemType": "english.exam_choice",
    "difficulty": 1,
    "stem": {
-    "text": "Jim 的第一个音是 /dʒ/，对应哪个字母？"
+    "text": "Jim 以哪个字母开头？"
    },
    "options": [
     {
@@ -2372,7 +2372,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "/dʒ/ 对应字母 j，所以 Jim 以 j 开头。"
+    "text": "Jim 以字母 j 开头。"
    },
    "source": {
     "origin": "original",
@@ -2416,7 +2416,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "dig 和 Jim 中间都是 i，读 /ɪ/。"
+    "text": "dig 和 Jim 中间都是字母 i。"
    },
    "source": {
     "origin": "original",
@@ -2439,7 +2439,7 @@
    "itemType": "english.exam_choice",
    "difficulty": 1,
    "stem": {
-    "text": "下面哪个词以字母 j 的音 /dʒ/ 开头？"
+    "text": "下面哪个词以字母 j 开头？"
    },
    "options": [
     {
@@ -2460,7 +2460,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "jet 以 /dʒ/ 开头；leg 以 l，kite 以 k 开头。"
+    "text": "jet 以 j 开头；leg 以 l，kite 以 k 开头。"
    },
    "source": {
     "origin": "original",
@@ -2527,7 +2527,7 @@
    "itemType": "english.exam_choice",
    "difficulty": 2,
    "stem": {
-    "text": "下面哪个词里有字母 i，并且读 /ɪ/？"
+    "text": "下面哪个词的中间是字母 i？"
    },
    "options": [
     {
@@ -2548,7 +2548,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "kid 中间的 i 读 /ɪ/；job 里是 o，leg 里是 e。"
+    "text": "kid 中间是 i；job 里是 o，leg 里是 e。"
    },
    "source": {
     "origin": "original",

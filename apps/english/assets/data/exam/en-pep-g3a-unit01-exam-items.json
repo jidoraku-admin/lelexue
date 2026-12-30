@@ -1932,7 +1932,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "c、a、b 依次读 /k/、/æ/、/b/，连起来是 cab。"
+    "text": "c、a、b 连起来拼读是 cab。"
    },
    "source": {
     "origin": "original",
@@ -1999,7 +1999,7 @@
    "itemType": "english.exam_choice",
    "difficulty": 2,
    "stem": {
-    "text": "bad 中间的字母 a 读 /æ/，下面哪个词里的 a 读音和它一样？"
+    "text": "下面哪个词里的字母 a 和 bad 里的 a 读音一样？"
    },
    "options": [
     {
@@ -2020,7 +2020,7 @@
     "examPool": true
    },
    "explanation": {
-    "text": "apple 开头的 a 读 /æ/，和 bad 里的 a 一样；egg 是 /e/，dog 是 /ɒ/。"
+    "text": "apple 开头的 a 和 bad 里的 a 读音一样；egg 里是 e，dog 里是 o。"
    },
    "source": {
     "origin": "original",
