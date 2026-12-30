@@ -238,4 +238,38 @@ void main() {
     expect(find.textContaining('第 2 课'), findsWidgets);
     expect(find.byKey(const Key('lesson-step-challenge')), findsOneWidget);
   });
+
+  testWidgets('结算页写「还没过」（0 星）时不记做完；答对拿到星才记', (t) async {
+    Future<List<bool>> play(bool right) async {
+      final calls = <bool>[];
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            key: UniqueKey(),
+            body: Unit01Page(
+              items: const [],
+              applyItems: items,
+              startInApply: true,
+              showConcepts: false,
+              onSettled: calls.add,
+            ),
+          ),
+        ),
+      );
+      await t.pump();
+      for (var i = 0; i < 2; i++) {
+        await t.tap(find.byKey(Key(right ? 'option-三位数' : 'option-两位数')));
+        await t.pump();
+        await t.tap(
+          right ? find.byKey(const Key('math-next-item')) : find.text('我知道了'),
+        );
+        await t.pumpAndSettle();
+      }
+      await t.pumpAndSettle();
+      return calls;
+    }
+
+    expect(await play(false), isEmpty);
+    expect(await play(true), [true]);
+  });
 }

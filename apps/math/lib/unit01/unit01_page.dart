@@ -198,8 +198,10 @@ class _Unit01PageState extends State<Unit01Page> {
   bool _settledPractice = false;
   bool _settledApply = false;
 
-  void _notifySettled(bool apply, int total) {
+  void _notifySettled(bool apply, int correct, int total) {
     if (total <= 0 || widget.onSettled == null) return;
+    // 结算页写「这一关还没过」（首次答对 0 题、0 星）时不记「做完」：课页灯和 ✓ 与结算页说法一致，再玩一组拿到星才点亮。
+    if (settlementStars(correct, total) == 0) return;
     if (apply ? _settledApply : _settledPractice) return;
     if (apply) {
       _settledApply = true;
@@ -428,6 +430,7 @@ class _Unit01PageState extends State<Unit01Page> {
       final spec = widget.spec ?? mathUnitManifest.first;
       _notifySettled(
         _applyPhase,
+        _applyPhase ? _applyTracker.totalCorrect : _roundCorrect,
         _applyPhase ? _applyTracker.totalAttempts : _roundTotal,
       );
       if (_applyPhase) {
