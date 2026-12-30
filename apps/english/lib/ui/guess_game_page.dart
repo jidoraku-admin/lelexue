@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'en_content_width.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -107,24 +109,26 @@ class _GuessGamePageState extends State<GuessGamePage> {
         title: const Text('20 个问题'),
         actions: [englishReportButton(gameId: 'guess_game')],
       ),
-      body: FutureBuilder<(Unit, Map<String, dynamic>)>(
-        future: _future,
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return Center(child: Text('加载失败：${snapshot.error}'));
-          }
-          if (!snapshot.hasData) return const LxLoadingView();
-          final (unit, json) = snapshot.data!;
-          final r = _round ??= _newRound(json);
-          if (r == null) {
-            return const Center(
-              key: Key('guess-empty'),
-              child: Text('这个单元暂时没有 20 个问题'),
-            );
-          }
-          if (r.over) return _result(r, unit, json);
-          return _play(r);
-        },
+      body: EnContentWidth(
+        child: FutureBuilder<(Unit, Map<String, dynamic>)>(
+          future: _future,
+          builder: (context, snapshot) {
+            if (snapshot.hasError) {
+              return Center(child: Text('加载失败：${snapshot.error}'));
+            }
+            if (!snapshot.hasData) return const LxLoadingView();
+            final (unit, json) = snapshot.data!;
+            final r = _round ??= _newRound(json);
+            if (r == null) {
+              return const Center(
+                key: Key('guess-empty'),
+                child: Text('这个单元暂时没有 20 个问题'),
+              );
+            }
+            if (r.over) return _result(r, unit, json);
+            return _play(r);
+          },
+        ),
       ),
     );
   }
