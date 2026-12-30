@@ -55,6 +55,15 @@ typedef LessonStepOpener = void Function(
   VoidCallback? openNext,
 );
 
+/// 闯关里打开一个步骤：[onFinish] 在结算页点「下一步」时调用，参数是这一关算不算过
+/// （首次答对至少拿 1 星才算过；走到结算但全错＝没过）。
+typedef LessonChallengeOpener = void Function(
+  LessonSpec lesson,
+  LessonStepKind kind,
+  String filteredSource,
+  void Function(bool passed) onFinish,
+);
+
 /// 一个单元的题目数据目录：每种步骤的全文与覆盖的知识点。
 class LessonCatalog {
   LessonCatalog._(this.unitNo, this._sources, this._kps);
@@ -140,6 +149,7 @@ class LessonListPage extends StatefulWidget {
     required this.awardedKeys,
     required this.openStep,
     this.openChallengeStep,
+    this.openChallenge,
     this.onSettled,
     this.unlockAll = mathUnlockAll,
     this.readLearn,
@@ -176,6 +186,7 @@ class LessonListPage extends StatefulWidget {
 
   /// 从「闯」进入的关；为空用 [openStep]。
   final LessonStepOpener? openChallengeStep;
+  final LessonChallengeOpener? openChallenge;
 
   /// 闯关地图全部通过时回调（记「闯」灯事实）。
   final void Function(LessonSpec lesson, {required bool dare})? onSettled;
@@ -251,35 +262,49 @@ class _LessonListPageState extends State<LessonListPage> {
     );
   }
 
-  void _openLesson(LessonCatalog catalog, LessonSpec lesson) {
-    Navigator.of(context)
-        .push(
-          MaterialPageRoute(
-            builder: (_) => LessonStepsPage(
-              lesson: lesson,
-              catalog: catalog,
-              openStep: widget.openStep,
-              openChallengeStep: widget.openChallengeStep,
-              onSettled: widget.onSettled,
-              starsOf: () => lessonStars(
-                lesson,
-                widget.awardedKeys(),
-                kpsWithItems: catalog.kpsWithItems,
-              ),
-              learn: _learn[learnLessonId(lesson)],
-              learned: widget.learned,
-              onLearned: widget.onLearned,
-              unlockAll: widget.unlockAll,
-              wrongIds: widget.wrongIds == null
-                  ? null
-                  : () => widget.wrongIds!(lesson),
-              onRecycle: widget.onRecycle,
-            ),
-          ),
+  void _openLesson(
+    LessonCatalog catalog,
+    LessonSpec lesson, {
+    bool replace = false,
+  }) {
+    // 下一课：本单元里排在后面、有题的第一课；学练闯三灯都亮后课页显示入口。
+    final next = lessonsOfUnit(widget.unitNo)
+        .where(
+          (l) => l.lessonNo > lesson.lessonNo && catalog.stepsOf(l).isNotEmpty,
         )
-        .then((_) {
-          if (mounted) setState(() {});
-        });
+        .firstOrNull;
+    final route = MaterialPageRoute<void>(
+      builder: (_) => LessonStepsPage(
+        lesson: lesson,
+        catalog: catalog,
+        nextLesson: next,
+        onNextLesson: next == null
+            ? null
+            : () => _openLesson(catalog, next, replace: true),
+        openStep: widget.openStep,
+        openChallengeStep: widget.openChallengeStep,
+        openChallenge: widget.openChallenge,
+        onSettled: widget.onSettled,
+        starsOf: () => lessonStars(
+          lesson,
+          widget.awardedKeys(),
+          kpsWithItems: catalog.kpsWithItems,
+        ),
+        learn: _learn[learnLessonId(lesson)],
+        learned: widget.learned,
+        onLearned: widget.onLearned,
+        unlockAll: widget.unlockAll,
+        wrongIds: widget.wrongIds == null
+            ? null
+            : () => widget.wrongIds!(lesson),
+        onRecycle: widget.onRecycle,
+      ),
+    );
+    final nav = Navigator.of(context);
+    // 从「下一课」进来时替换当前课页，返回仍回到单元页。
+    (replace ? nav.pushReplacement(route) : nav.push(route)).then((_) {
+      if (mounted) setState(() {});
+    });
   }
 
   @override
@@ -467,6 +492,7 @@ class LessonStepsPage extends StatefulWidget {
     required this.catalog,
     required this.openStep,
     this.openChallengeStep,
+    this.openChallenge,
     this.onSettled,
     this.starsOf,
     this.learn,
@@ -475,7 +501,13 @@ class LessonStepsPage extends StatefulWidget {
     this.unlockAll = false,
     this.wrongIds,
     this.onRecycle,
+    this.nextLesson,
+    this.onNextLesson,
   });
+
+  /// 本单元里的下一课；学练闯三灯都亮后课页底部给「下一课」入口。
+  final LessonSpec? nextLesson;
+  final VoidCallback? onNextLesson;
 
   /// 本课仍答错的题号与打开「错题回收」小关（MA-46-e）；无错题时不显示入口。
   final Set<String> Function()? wrongIds;
@@ -485,6 +517,7 @@ class LessonStepsPage extends StatefulWidget {
   final LessonCatalog catalog;
   final LessonStepOpener openStep;
   final LessonStepOpener? openChallengeStep;
+  final LessonChallengeOpener? openChallenge;
   final void Function(LessonSpec lesson, {required bool dare})? onSettled;
 
   /// 本课当前星级（MA-189：行上的 ✓ 与单元页灯走同一判定 [lessonLampState]）；为空按 0★。
@@ -631,11 +664,35 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
           itemTo: 0,
         ),
     ];
+    void startStage(MapStage stage, void Function(bool passed) onDone) {
+      final kind = kinds.firstWhere((k) => k.name == stage.id);
+      final src = widget.catalog.challenge(lesson, kind);
+      final open = widget.openChallenge;
+      if (open != null) {
+        open(lesson, kind, src, onDone);
+        return;
+      }
+      (widget.openChallengeStep ?? widget.openStep)(
+        lesson,
+        kind,
+        src,
+        () => onDone(true),
+      );
+    }
+
+    // 只有一关时不再绕「地图→简介→开始」：点「闯」直接开始这一关，做完回到本课页。
+    if (stages.length == 1) {
+      startStage(stages.first, (passed) {
+        if (passed) _onSettled(lesson, dare: true);
+      });
+      return;
+    }
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => FinalMapPage(
           title: '第 ${lesson.lessonNo} 课 闯一闯',
           intro: '把这一课的玩法一关一关闯过去，慢慢来，答错也没关系。',
+          doneText: '这一课的闯关都通过啦！回到课页，看看下一课吧。',
           stageLabels: [for (final k in kinds) k.label],
           stages: stages,
           onVolumeDone: () => _onSettled(lesson, dare: true),
@@ -670,13 +727,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                         key: Key('challenge-start-${kind.name}'),
                         label: '开始这一关',
                         expand: false,
-                        onPressed: () =>
-                            (widget.openChallengeStep ?? widget.openStep)(
-                              lesson,
-                              kind,
-                              widget.catalog.challenge(lesson, kind),
-                              () => onDone(true),
-                            ),
+                        onPressed: () => startStage(stage, onDone),
                       ),
                     ],
                   ),
@@ -795,6 +846,18 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                   }
                   _openChallenge(lesson, steps);
                 },
+              ),
+            if (widget.nextLesson != null &&
+                widget.onNextLesson != null &&
+                _lamps.allDone)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: LxButton.primary(
+                  key: const Key('lesson-next'),
+                  label:
+                      '下一课：第 ${widget.nextLesson!.lessonNo} 课 ${widget.nextLesson!.name}',
+                  onPressed: widget.onNextLesson,
+                ),
               ),
           ],
         ),
