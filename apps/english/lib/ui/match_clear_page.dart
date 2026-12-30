@@ -1,3 +1,4 @@
+import '../domain/item_result.dart';
 import '../feedback_entry.dart';
 
 import 'dart:convert';
@@ -64,6 +65,7 @@ class _MatchClearPageState extends State<MatchClearPage> {
   String? _notice;
   bool _finished = false;
   int _firstTry = 0;
+  final List<ItemResult> _items = [];
   bool _missed = false;
 
   @override
@@ -96,6 +98,7 @@ class _MatchClearPageState extends State<MatchClearPage> {
     _notice = null;
     _finished = false;
     _firstTry = 0;
+    _items.clear();
     _missed = false;
   }
 
@@ -119,6 +122,9 @@ class _MatchClearPageState extends State<MatchClearPage> {
       if (res == MatchTap.wrong) _missed = true;
       if (res == MatchTap.cleared) {
         if (!_missed) _firstTry++;
+        if (r.learned.isNotEmpty) {
+          _items.add(ItemResult(r.learned.last, firstTry: !_missed));
+        }
         _missed = false;
       }
       _notice = switch (res) {
@@ -172,6 +178,7 @@ class _MatchClearPageState extends State<MatchClearPage> {
             onEmbeddedFinish: widget.onFinished,
             key: const ValueKey('match-clear-result'),
             firstTryCorrect: _firstTry,
+            items: _items,
             total: _totalPairs,
             learned: [
               for (var i = 0; i < _learnedEn.length; i++)

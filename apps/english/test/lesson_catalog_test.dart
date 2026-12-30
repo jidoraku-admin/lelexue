@@ -83,9 +83,8 @@ void main() {
 
   test('EN-T-490⑤：U1 第 2 课认读含教材 B 部分动作词 smile/listen/help/share', () {
     final ls = lessonsOf(load(1));
-    final w2 = [
-      for (final q in ls[1].steps.first.level.questions) q.id,
-    ].join(' ');
+    final w2 = [for (final q in ls[1].steps.first.level.questions) q.id]
+        .join(' ');
     for (final w in ['smile', 'listen', 'help', 'share']) {
       expect(w2.contains('-$w'), isTrue, reason: w);
     }
@@ -177,9 +176,16 @@ void main() {
 
   test('题型作答结果换星级', () {
     expect(bankStepStars(6, 6), 3);
-    expect(bankStepStars(5, 6), 2);
-    expect(bankStepStars(4, 6), 1);
+    expect(bankStepStars(5, 6), 1); // 83%
+    expect(bankStepStars(4, 6), 0); // 67%，不再给 1★（EN-T-804）
     expect(bankStepStars(3, 6), 0);
     expect(bankStepStars(0, 0), 0);
+    // EN-T-804 边界：79% 不给星、80% 1★、89% 1★、90% 2★、100% 3★。
+    expect(bankStepStars(79, 100), 0);
+    expect(bankStepStars(80, 100), 1);
+    expect(bankStepStars(89, 100), 1);
+    expect(bankStepStars(90, 100), 2);
+    expect(bankStepStars(100, 100), 3);
+    expect(bankStepStars(0, 100), 0);
   });
 }

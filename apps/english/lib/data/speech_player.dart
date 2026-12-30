@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:shared/audio/audio_failure.dart';
 
 import 'english_assets.dart';
 
@@ -22,10 +23,10 @@ class SpeechPlayer {
     return _index!;
   }
 
-  /// 文本没有对应语音时静默跳过。
+  /// 文本没有对应语音、或播放失败时：写 [audio-fail] 日志并提示（AudioFailureReporter），不再静默。
   Future<void> speak(String text) => _play(text);
 
-  /// 慢速档（索引键 `slow|文本`）；没有慢速音时静默跳过。
+  /// 慢速档（索引键 `slow|文本`）；没有慢速音时同样报告失败。
   Future<void> speakSlow(String text) => _play('slow|$text');
 
   Future<void> _play(String text) async {
@@ -33,13 +34,27 @@ class SpeechPlayer {
     final index = await _load();
     // 先按原文找；句型模板（「Hello! / Hi!」「I'm ___.」）按 [speakableText] 的读法再找一次。
     final file = index[text] ?? index[_speakableKey(text)];
-    if (file == null) return;
+    if (file == null) {
+      // 没有这条音频：不再静默，写日志并提示（测试能抓到）
+      AudioFailureReporter.report('语音索引里没有「$text」');
+      return;
+    }
+
     try {
       _player ??= AudioPlayer();
       await _player!.stop();
+      // Web 上文件 404 时 play 不抛错：先挂住状态，几秒内没进入播放/完成就算失败。
+      final started = _player!.onPlayerStateChanged
+          .firstWhere(
+            (s) => s == PlayerState.playing || s == PlayerState.completed,
+          )
+          .timeout(const Duration(seconds: 4));
+      // play 自己抛错时这个 future 不会被 await，超时异常要吞掉免得变成未处理错误。
+      started.ignore();
       await playEnglishAsset(_player!, 'audio/$file');
-    } catch (_) {
-      // 音频失败不影响答题流程。
+      await started;
+    } catch (e) {
+      AudioFailureReporter.report('播放失败「$text」（$file）', e);
     }
   }
 
