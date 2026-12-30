@@ -1,0 +1,1858 @@
+{
+ "_meta": {
+  "format": "question-model v1（单元测试专用题）",
+  "subject": "chemistry",
+  "unit": "第 5 单元 化学反应的定量关系",
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+ },
+ "items": [
+  {
+   "id": "chemistry.g9.v1.u05.e001",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k001"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "拉瓦锡加热氧化汞得到汞和氧气，该反应属于？"
+   },
+   "options": [
+    {
+     "text": "分解反应"
+    },
+    {
+     "text": "化合反应"
+    },
+    {
+     "text": "置换反应"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧化汞受热分解为汞和氧气，一变多，是分解反应。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e002",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k001"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "拉瓦锡把得到的汞和氧气再加热合成氧化汞，该反应属于？"
+   },
+   "options": [
+    {
+     "text": "分解反应"
+    },
+    {
+     "text": "化合反应"
+    },
+    {
+     "text": "物理变化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "汞和氧气生成一种物质氧化汞，是化合反应。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e003",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k001"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "拉瓦锡用氧化汞分解与合成的定量实验，体现了化学研究重视？"
+   },
+   "options": [
+    {
+     "text": "只靠观察颜色"
+    },
+    {
+     "text": "只凭猜想不做实验"
+    },
+    {
+     "text": "对反应物、生成物的精确称量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "定量实验通过称量研究物质变化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e004",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k002"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "铁钉浸入硫酸铜溶液中，观察到的现象是？"
+   },
+   "options": [
+    {
+     "text": "铁钉变成蓝色"
+    },
+    {
+     "text": "铁钉表面出现红色固体，溶液蓝色变浅"
+    },
+    {
+     "text": "产生大量气泡"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "铁置换出铜，附在铁钉表面，溶液颜色变浅。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e005",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k002"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "在密闭容器中加热铜粉，反应前后容器内物质的总质量？"
+   },
+   "options": [
+    {
+     "text": "变大"
+    },
+    {
+     "text": "变小"
+    },
+    {
+     "text": "不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "密闭容器中没有物质进出，总质量不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e006",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k002"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "铜粉在密闭容器中与氧气完全反应，6.4 g 铜最多生成氧化铜多少克？（铜按 64 计算，氧按 16 计算）"
+   },
+   "options": [
+    {
+     "text": "8.0 g"
+    },
+    {
+     "text": "6.4 g"
+    },
+    {
+     "text": "7.2 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "2Cu+O2 加热 2CuO，128 份铜生成 160 份氧化铜，6.4 g 铜生成 8.0 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e007",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k010"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "质量守恒定律的内容是？"
+   },
+   "options": [
+    {
+     "text": "反应前后物质种类不变"
+    },
+    {
+     "text": "反应物质量一定大于生成物质量"
+    },
+    {
+     "text": "参加化学反应的各物质的质量总和等于反应后生成的各物质的质量总和"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "这是质量守恒定律的内容。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e008",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k010"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "12 g 碳与 32 g 氧气恰好完全反应，生成二氧化碳的质量是？"
+   },
+   "options": [
+    {
+     "text": "44 g"
+    },
+    {
+     "text": "20 g"
+    },
+    {
+     "text": "32 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "12 g+32 g=44 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e009",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k010"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "质量守恒定律适用于？"
+   },
+   "options": [
+    {
+     "text": "一切变化，包括物理变化"
+    },
+    {
+     "text": "一切化学变化"
+    },
+    {
+     "text": "只有燃烧反应"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "质量守恒定律适用于化学变化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e010",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k011"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "在敞口烧杯中，碳酸钠与稀盐酸反应后称量，总质量比反应前？"
+   },
+   "options": [
+    {
+     "text": "减小"
+    },
+    {
+     "text": "增大"
+    },
+    {
+     "text": "不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "生成的二氧化碳气体逸出，称得质量减小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e011",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k011"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "上述实验中质量减小的原因是？"
+   },
+   "options": [
+    {
+     "text": "反应物消失了"
+    },
+    {
+     "text": "生成的二氧化碳逸散到空气中"
+    },
+    {
+     "text": "盐酸变成了水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "气体逸出使剩余物质质量变小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e012",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k011"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "验证有气体参加或生成的反应是否遵守质量守恒定律，应？"
+   },
+   "options": [
+    {
+     "text": "在敞口容器中进行"
+    },
+    {
+     "text": "用更大的烧杯"
+    },
+    {
+     "text": "在密闭容器中进行"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "密闭容器不让气体逸出，才能称得总质量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e013",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "镁条在空气中燃烧的现象是？"
+   },
+   "options": [
+    {
+     "text": "产生蓝紫色火焰"
+    },
+    {
+     "text": "发出耀眼白光，生成白色固体"
+    },
+    {
+     "text": "火星四射，生成黑色固体"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "镁燃烧发出耀眼白光，生成白色固体。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e014",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "镁条燃烧后生成的白色固体质量大于镁条质量，原因是？"
+   },
+   "options": [
+    {
+     "text": "镁变多了"
+    },
+    {
+     "text": "反应违背质量守恒定律"
+    },
+    {
+     "text": "参加反应的氧气质量计入了生成物"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧气参加反应，生成物质量等于镁与氧气质量之和。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e015",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "若镁条燃烧后收集到的固体质量小于镁条质量，可能的原因是？"
+   },
+   "options": [
+    {
+     "text": "部分白烟（氧化镁）散失到空气中"
+    },
+    {
+     "text": "氧气没有参加反应"
+    },
+    {
+     "text": "镁条质量变小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "白烟逸出使称量的固体减少。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e016",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k003"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "化学反应前后一定不变的是？"
+   },
+   "options": [
+    {
+     "text": "分子的种类"
+    },
+    {
+     "text": "物质的种类"
+    },
+    {
+     "text": "原子的种类、数目和质量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化学反应中原子重新组合，种类、数目、质量不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e017",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k003"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "化学反应前后一定改变的是？"
+   },
+   "options": [
+    {
+     "text": "分子的种类"
+    },
+    {
+     "text": "原子的种类"
+    },
+    {
+     "text": "原子的数目"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化学反应生成新分子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e018",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k003"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列各项在化学反应前后一定不变的是：①原子种类 ②分子种类 ③原子数目 ④物质种类 ⑤元素种类？"
+   },
+   "options": [
+    {
+     "text": "②④"
+    },
+    {
+     "text": "①③⑤"
+    },
+    {
+     "text": "①②③"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "分子、物质种类一定变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e019",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k013"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "金属在敞口容器中加热后质量增大，曾使人误以为质量不守恒，其实是因为？"
+   },
+   "options": [
+    {
+     "text": "空气中的氧气参加了反应"
+    },
+    {
+     "text": "金属自身变多"
+    },
+    {
+     "text": "反应违背质量守恒定律"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧气参加反应，质量加到了固体中。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e020",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k013"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "在密闭容器中加热金属，反应前后总质量？"
+   },
+   "options": [
+    {
+     "text": "变大"
+    },
+    {
+     "text": "不变"
+    },
+    {
+     "text": "变小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "密闭容器中物质总质量守恒。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e021",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k013"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "质量守恒定律的发现过程说明？"
+   },
+   "options": [
+    {
+     "text": "结论可以不凭实验得出"
+    },
+    {
+     "text": "实验方法不重要"
+    },
+    {
+     "text": "严谨的定量实验对科学发现很重要"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "该发现建立在精确称量的基础上。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e022",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k007"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "化学方程式是？"
+   },
+   "options": [
+    {
+     "text": "用文字表示反应的式子"
+    },
+    {
+     "text": "用化学式表示化学反应的式子"
+    },
+    {
+     "text": "表示物质颜色的式子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化学方程式用化学式表示化学反应。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e023",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k007"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列属于化学方程式的是？"
+   },
+   "options": [
+    {
+     "text": "氢气+氧气 点燃 水"
+    },
+    {
+     "text": "H2O"
+    },
+    {
+     "text": "2H2+O2 点燃 2H2O"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化学方程式要用化学式。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e024",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k007"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "化学方程式中的“=”表示？"
+   },
+   "options": [
+    {
+     "text": "生成"
+    },
+    {
+     "text": "数学相等"
+    },
+    {
+     "text": "加热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "“=”读作生成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e025",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k008"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "2H2+O2 点燃 2H2O 表示的意义是？"
+   },
+   "options": [
+    {
+     "text": "2 个氢和 1 个氧生成 2 个水元素"
+    },
+    {
+     "text": "氢气和氧气混合"
+    },
+    {
+     "text": "氢气和氧气在点燃条件下反应生成水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "这是该方程式的读法。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e026",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k008"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "2H2+O2 点燃 2H2O 中，H2、O2、H2O 的质量比（H-1，O-16）为？"
+   },
+   "options": [
+    {
+     "text": "1:8:9"
+    },
+    {
+     "text": "2:1:2"
+    },
+    {
+     "text": "4:2:4"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "4:32:36=1:8:9。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e027",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k008"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "2H2+O2 点燃 2H2O 中，氢分子与氧分子的个数比为？"
+   },
+   "options": [
+    {
+     "text": "1:2"
+    },
+    {
+     "text": "2:1"
+    },
+    {
+     "text": "1:1"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "系数比即分子个数比。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e028",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k009"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "书写化学方程式必须遵守的两个原则是？"
+   },
+   "options": [
+    {
+     "text": "以客观事实为基础，遵守质量守恒定律"
+    },
+    {
+     "text": "反应要剧烈，颜色要明显"
+    },
+    {
+     "text": "条件要多，系数要大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "这是书写化学方程式的两个原则。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e029",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k009"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "方程式“Mg+O2 点燃 MgO2”的错误是？"
+   },
+   "options": [
+    {
+     "text": "没有配平"
+    },
+    {
+     "text": "违背客观事实（氧化镁化学式写错）"
+    },
+    {
+     "text": "没有写条件"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧化镁应为 MgO。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e030",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k009"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列化学方程式违背质量守恒定律的是？"
+   },
+   "options": [
+    {
+     "text": "2H2+O2 点燃 2H2O"
+    },
+    {
+     "text": "C+O2 点燃 CO2"
+    },
+    {
+     "text": "H2+O2 点燃 H2O"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "H2+O2 点燃 H2O 左右氧原子数不等。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e031",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k005"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "书写化学方程式的正确顺序是？"
+   },
+   "options": [
+    {
+     "text": "配平→写化学式→注条件"
+    },
+    {
+     "text": "写化学式→配平→注明条件和状态符号"
+    },
+    {
+     "text": "注条件→配平→写化学式"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "先写出反应物和生成物的化学式，再配平。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e032",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k005"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "配平 H2+O2→H2O 后，H2、O2、H2O 的化学计量数依次是？"
+   },
+   "options": [
+    {
+     "text": "1、1、1"
+    },
+    {
+     "text": "2、2、1"
+    },
+    {
+     "text": "2、1、2"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "2H2+O2=2H2O。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e033",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k005"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "配平 Fe+O2→Fe3O4 后，Fe、O2、Fe3O4 的化学计量数依次是？"
+   },
+   "options": [
+    {
+     "text": "3、2、1"
+    },
+    {
+     "text": "1、2、3"
+    },
+    {
+     "text": "3、1、1"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "3Fe+2O2=Fe3O4。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e034",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k006"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列化学方程式气体符号标注正确的是？"
+   },
+   "options": [
+    {
+     "text": "S+O2 点燃 SO2↑"
+    },
+    {
+     "text": "2H2+O2 点燃 2H2O↑"
+    },
+    {
+     "text": "2H2O2 二氧化锰 2H2O+O2↑"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "只有反应物无气体时，生成的气体才标↑。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e035",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k006"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "S+O2 点燃 SO2 中，SO2 后不标“↑”，原因是？"
+   },
+   "options": [
+    {
+     "text": "反应物中有气体"
+    },
+    {
+     "text": "SO2 是固体"
+    },
+    {
+     "text": "SO2 不是气体"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "反应物有气体时，生成气体不标↑。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e036",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k006"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "CO2+Ca(OH)2=CaCO3↓+H2O 中“↓”表示？"
+   },
+   "options": [
+    {
+     "text": "碳酸钙是气体"
+    },
+    {
+     "text": "碳酸钙是沉淀"
+    },
+    {
+     "text": "碳酸钙被消耗"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "“↓”表示生成物是沉淀。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e037",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k014"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "6.8 g 过氧化氢完全分解，最多生成氧气多少克？（H-1，O-16；2H2O2 二氧化锰 2H2O+O2↑）"
+   },
+   "options": [
+    {
+     "text": "3.2 g"
+    },
+    {
+     "text": "1.6 g"
+    },
+    {
+     "text": "6.4 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "68 份过氧化氢生成 32 份氧气，6.8 g 生成 3.2 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e038",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k014"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "4.8 g 镁在氧气中完全燃烧，生成氧化镁多少克？（Mg-24，O-16；2Mg+O2 点燃 2MgO）"
+   },
+   "options": [
+    {
+     "text": "4.0 g"
+    },
+    {
+     "text": "8.0 g"
+    },
+    {
+     "text": "9.6 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "48 份镁生成 80 份氧化镁，4.8 g 生成 8.0 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e039",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k014"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "根据化学方程式计算，第一步是？"
+   },
+   "options": [
+    {
+     "text": "写化学方程式"
+    },
+    {
+     "text": "列比例式"
+    },
+    {
+     "text": "设未知量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "步骤是设、写、找、列、答。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e043",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k015"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列最适合作简易供氧器制氧药品的是？"
+   },
+   "options": [
+    {
+     "text": "二氧化碳和石灰水"
+    },
+    {
+     "text": "氮气和水"
+    },
+    {
+     "text": "过氧化氢溶液和二氧化锰"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "过氧化氢在二氧化锰作用下常温分解产生氧气。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e044",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k015"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "简易供氧器中的加湿仓，作用之一是？"
+   },
+   "options": [
+    {
+     "text": "湿润氧气，并通过气泡观察产生速率"
+    },
+    {
+     "text": "产生氧气"
+    },
+    {
+     "text": "吸收氧气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧气通过水可湿润，并看气泡。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u05.e045",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u05.k015"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "设计简易供氧器时，下列考虑合理的是？"
+   },
+   "options": [
+    {
+     "text": "必须使用有毒原料"
+    },
+    {
+     "text": "原料安全易得，反应速率可控"
+    },
+    {
+     "text": "反应越剧烈越好"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "设计要兼顾安全、易得和可控。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 5 单元 化学反应的定量关系（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

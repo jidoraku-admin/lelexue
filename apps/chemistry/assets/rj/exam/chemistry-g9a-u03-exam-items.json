@@ -1,0 +1,3574 @@
+{
+ "_meta": {
+  "format": "question-model v1（单元测试专用题）",
+  "subject": "chemistry",
+  "unit": "第 3 单元 物质构成的奥秘",
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+ },
+ "items": [
+  {
+   "id": "chemistry.g9.v1.u03.e001",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k001"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "把一滴品红滴入静置的水中，不搅拌，一段时间后观察到的现象是？"
+   },
+   "options": [
+    {
+     "text": "整杯水逐渐变红"
+    },
+    {
+     "text": "品红始终沉在杯底不变"
+    },
+    {
+     "text": "水变成无色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "品红粒子不断运动，扩散到整杯水中。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e002",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k001"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "品红在水中扩散的实验说明？"
+   },
+   "options": [
+    {
+     "text": "品红会变成水"
+    },
+    {
+     "text": "构成物质的粒子在不断运动"
+    },
+    {
+     "text": "水分子会消失"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "扩散现象说明粒子在不断运动。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e003",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k001"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "把等量品红分别加入冷水和热水中，扩散更快的是？"
+   },
+   "options": [
+    {
+     "text": "冷水"
+    },
+    {
+     "text": "一样快"
+    },
+    {
+     "text": "热水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "温度越高，粒子运动越快。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e004",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k002"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "构成物质的微观粒子有？"
+   },
+   "options": [
+    {
+     "text": "只有分子"
+    },
+    {
+     "text": "分子、原子、离子"
+    },
+    {
+     "text": "只有电子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "物质可由分子、原子、离子构成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e005",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k002"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列物质由原子直接构成的是？"
+   },
+   "options": [
+    {
+     "text": "氧气"
+    },
+    {
+     "text": "水"
+    },
+    {
+     "text": "铁"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "铁是金属，由铁原子直接构成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e006",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k002"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列物质由分子构成的是？"
+   },
+   "options": [
+    {
+     "text": "氧气"
+    },
+    {
+     "text": "铜"
+    },
+    {
+     "text": "氯化钠"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧气由氧分子构成；铜由原子构成，氯化钠由离子构成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e007",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k010"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "一滴水中含有大量水分子，这说明分子？"
+   },
+   "options": [
+    {
+     "text": "在不断运动"
+    },
+    {
+     "text": "之间有间隔"
+    },
+    {
+     "text": "质量和体积都很小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "一滴水中分子数极多，说明每个分子极小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e008",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k010"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "肉眼看不到单个分子，主要原因是？"
+   },
+   "options": [
+    {
+     "text": "分子的质量和体积都很小"
+    },
+    {
+     "text": "分子不会运动"
+    },
+    {
+     "text": "分子之间没有间隔"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "分子极小，无法用肉眼看到。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e009",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k010"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列事实能说明分子很小的是？"
+   },
+   "options": [
+    {
+     "text": "墨水在水中扩散"
+    },
+    {
+     "text": "一滴水中约含 10 的 21 次方个水分子"
+    },
+    {
+     "text": "气体容易被压缩"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "一滴水含有大量分子，说明分子很小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e010",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k011"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "远远闻到花香，说明？"
+   },
+   "options": [
+    {
+     "text": "分子在不断运动"
+    },
+    {
+     "text": "分子很大"
+    },
+    {
+     "text": "分子间没有间隔"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "花香分子运动到鼻腔。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e011",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k011"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "湿衣服在夏天比冬天干得快，说明？"
+   },
+   "options": [
+    {
+     "text": "分子变大了"
+    },
+    {
+     "text": "温度越高，分子运动越快"
+    },
+    {
+     "text": "分子数目变多"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "夏天温度高，水分子运动更快。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e012",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k011"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列现象不能说明分子在不断运动的是？"
+   },
+   "options": [
+    {
+     "text": "墨水滴入水中逐渐扩散"
+    },
+    {
+     "text": "酒精瓶打开能闻到气味"
+    },
+    {
+     "text": "扫地时灰尘飞扬"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "灰尘是宏观小颗粒，不是分子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e013",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "大烧杯内放盛有酚酞溶液的小烧杯 A 和盛浓氨水的小烧杯 B，一段时间后看到？"
+   },
+   "options": [
+    {
+     "text": "B 烧杯中浓氨水变无色"
+    },
+    {
+     "text": "A 烧杯中酚酞溶液变红"
+    },
+    {
+     "text": "A 烧杯中没有任何变化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氨分子运动到 A 中，使酚酞变红。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e014",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "该实验说明？"
+   },
+   "options": [
+    {
+     "text": "酚酞会运动"
+    },
+    {
+     "text": "浓氨水能变成酚酞"
+    },
+    {
+     "text": "氨分子在不断运动"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "A、B 不接触而 A 变红，说明氨分子运动过去。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e015",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "把该装置放入热水中，酚酞变红的速度会？"
+   },
+   "options": [
+    {
+     "text": "变快"
+    },
+    {
+     "text": "变慢"
+    },
+    {
+     "text": "不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "温度升高，分子运动加快。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e016",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k013"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "气体容易被压缩，说明？"
+   },
+   "options": [
+    {
+     "text": "分子很大"
+    },
+    {
+     "text": "分子不运动"
+    },
+    {
+     "text": "分子之间有间隔"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "气体分子间隔大，加压间隔变小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e017",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k013"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "温度升高时物体体积膨胀，是因为？"
+   },
+   "options": [
+    {
+     "text": "分子之间的间隔变大"
+    },
+    {
+     "text": "分子体积变大"
+    },
+    {
+     "text": "分子数目增多"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "热胀冷缩是分子间隔改变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e018",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k013"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "水变成水蒸气，体积变大，是因为？"
+   },
+   "options": [
+    {
+     "text": "水分子体积变大"
+    },
+    {
+     "text": "水分子之间的间隔变大"
+    },
+    {
+     "text": "水分子数目增多"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "状态改变时分子间隔改变，分子本身不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e019",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k003"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "保持水的化学性质的最小粒子是？"
+   },
+   "options": [
+    {
+     "text": "水分子"
+    },
+    {
+     "text": "氢原子"
+    },
+    {
+     "text": "氢原子和氧原子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "由分子构成的物质，其化学性质由分子保持。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e020",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k003"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "保持氧气化学性质的最小粒子是？"
+   },
+   "options": [
+    {
+     "text": "氧原子"
+    },
+    {
+     "text": "氧分子"
+    },
+    {
+     "text": "氧元素"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧气由氧分子构成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e021",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k003"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "物理变化中分子的种类发生改变"
+    },
+    {
+     "text": "保持二氧化碳化学性质的最小粒子是碳原子"
+    },
+    {
+     "text": "化学变化中分子的种类发生改变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化学变化生成新分子；物理变化分子不变；二氧化碳由二氧化碳分子保持其性质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e022",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k014"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "一个水分子由什么构成？"
+   },
+   "options": [
+    {
+     "text": "一个氢分子和一个氧原子"
+    },
+    {
+     "text": "两个氢原子和一个氧原子"
+    },
+    {
+     "text": "两个氢元素和一个氧元素"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水分子由 2 个氢原子和 1 个氧原子构成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e023",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k014"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "一个二氧化碳分子由什么构成？"
+   },
+   "options": [
+    {
+     "text": "两个碳原子和一个氧原子"
+    },
+    {
+     "text": "一个碳分子和一个氧分子"
+    },
+    {
+     "text": "一个碳原子和两个氧原子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "二氧化碳的化学式为 CO2。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e024",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k014"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一个氨分子（NH3）由什么构成？"
+   },
+   "options": [
+    {
+     "text": "一个氮原子和三个氢原子"
+    },
+    {
+     "text": "三个氮原子和一个氢原子"
+    },
+    {
+     "text": "一个氮分子和三个氢分子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "NH3 表示每个分子含 1 个 N 原子和 3 个 H 原子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e025",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k015"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "化学变化的微观实质是？"
+   },
+   "options": [
+    {
+     "text": "原子变成别的原子"
+    },
+    {
+     "text": "分子变小"
+    },
+    {
+     "text": "分子分成原子，原子重新组合成新分子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化学变化中分子分成原子，原子再重新组合。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e026",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k015"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "化学变化中的最小粒子是？"
+   },
+   "options": [
+    {
+     "text": "原子"
+    },
+    {
+     "text": "分子"
+    },
+    {
+     "text": "质子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "原子在化学变化中不能再分。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e027",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k015"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "氧化汞受热分解生成汞和氧气的过程中，没有改变的粒子是？"
+   },
+   "options": [
+    {
+     "text": "氧化汞分子"
+    },
+    {
+     "text": "汞原子和氧原子"
+    },
+    {
+     "text": "氧分子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化学变化中原子不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e028",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k016"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "氢气在氯气中燃烧生成氯化氢，这个变化中一定改变的是？"
+   },
+   "options": [
+    {
+     "text": "分子的种类"
+    },
+    {
+     "text": "原子的种类"
+    },
+    {
+     "text": "原子的数目"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化学变化中分子种类改变，原子种类和数目不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e029",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k016"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "氢气在氯气中燃烧，反应前后不变的粒子是？"
+   },
+   "options": [
+    {
+     "text": "氢分子"
+    },
+    {
+     "text": "氢原子和氯原子"
+    },
+    {
+     "text": "氯分子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化学变化中原子不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e030",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k016"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "每个氯化氢分子由什么构成？"
+   },
+   "options": [
+    {
+     "text": "一个氢分子和一个氯分子"
+    },
+    {
+     "text": "两个氢原子和两个氯原子"
+    },
+    {
+     "text": "一个氢原子和一个氯原子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氯化氢化学式为 HCl。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e031",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k017"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "19 世纪初，道尔顿提出原子论，认为？"
+   },
+   "options": [
+    {
+     "text": "原子由质子、中子和电子构成"
+    },
+    {
+     "text": "物质由原子构成，原子是不可再分的实心球"
+    },
+    {
+     "text": "原子的内部是空心的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "道尔顿的原子论认为原子是不可再分的实心球。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e032",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k017"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "古希腊哲学家德谟克利特提出，物质由不可再分的微粒组成，这种微粒他称为？"
+   },
+   "options": [
+    {
+     "text": "分子"
+    },
+    {
+     "text": "电子"
+    },
+    {
+     "text": "原子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "德谟克利特提出了“原子”的猜想。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e033",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k017"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "人们对原子的认识过程说明？"
+   },
+   "options": [
+    {
+     "text": "科学认识会随着实验证据不断发展"
+    },
+    {
+     "text": "科学认识一旦提出永远不变"
+    },
+    {
+     "text": "原子的猜想从未得到证实"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "从猜想到实验证实再到修正，体现科学认识的发展。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e034",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "原子由什么构成？"
+   },
+   "options": [
+    {
+     "text": "质子和中子"
+    },
+    {
+     "text": "分子和电子"
+    },
+    {
+     "text": "原子核和核外电子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "原子由原子核和核外电子构成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e035",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "原子核由什么构成？"
+   },
+   "options": [
+    {
+     "text": "质子和中子"
+    },
+    {
+     "text": "电子和中子"
+    },
+    {
+     "text": "质子和电子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "原子核由质子和中子构成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e036",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列粒子中，带正电的是？"
+   },
+   "options": [
+    {
+     "text": "中子"
+    },
+    {
+     "text": "质子"
+    },
+    {
+     "text": "电子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "质子带正电，中子不带电，电子带负电。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e037",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k019"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "钠原子核内有 11 个质子，则其核外电子数是？"
+   },
+   "options": [
+    {
+     "text": "11"
+    },
+    {
+     "text": "12"
+    },
+    {
+     "text": "23"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "原子中质子数等于核外电子数。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e038",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k019"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "原子不显电性的原因是？"
+   },
+   "options": [
+    {
+     "text": "原子里没有带电的粒子"
+    },
+    {
+     "text": "质子所带正电荷与电子所带负电荷数量相等、电性相反"
+    },
+    {
+     "text": "中子带负电荷"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "质子数等于电子数，正负电荷抵消。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e039",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k019"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "关于原子，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "质子数一定等于中子数"
+    },
+    {
+     "text": "电子数一定等于中子数"
+    },
+    {
+     "text": "核电荷数等于核内质子数"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "核电荷数=质子数=核外电子数。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e040",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "原子核外电子分层排布，第一层最多容纳的电子数是？"
+   },
+   "options": [
+    {
+     "text": "8"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "18"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "第一层最多容纳 2 个电子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e041",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "原子核外第二层最多容纳的电子数是？"
+   },
+   "options": [
+    {
+     "text": "2"
+    },
+    {
+     "text": "18"
+    },
+    {
+     "text": "8"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "第二层最多 8 个电子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e042",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "原子核外电子排布时，通常先排布在？"
+   },
+   "options": [
+    {
+     "text": "离核近的内层"
+    },
+    {
+     "text": "离核最远的外层"
+    },
+    {
+     "text": "任意一层"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "电子总是先排满能量低、离核近的内层。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e043",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k021"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "原子结构示意图中，圆圈内的数字表示？"
+   },
+   "options": [
+    {
+     "text": "中子数"
+    },
+    {
+     "text": "相对原子质量"
+    },
+    {
+     "text": "质子数（核电荷数）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "圆圈内数字是核电荷数，即质子数。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e044",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k021"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "原子结构示意图中，弧线上的数字表示？"
+   },
+   "options": [
+    {
+     "text": "该电子层上的电子数"
+    },
+    {
+     "text": "质子数"
+    },
+    {
+     "text": "中子数"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "弧线表示电子层，数字为该层电子数。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e045",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k021"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "某原子结构示意图中，圆圈内为 +11，弧线上的数字依次为 2、8、1，该原子的最外层电子数是？"
+   },
+   "options": [
+    {
+     "text": "2"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "8"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "最外层是第三层，有 1 个电子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e046",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k005"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "最外层电子数为 1 的原子，在化学反应中容易？"
+   },
+   "options": [
+    {
+     "text": "失去电子"
+    },
+    {
+     "text": "得到电子"
+    },
+    {
+     "text": "不得失电子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "最外层电子少于 4 个，一般易失去电子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e047",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k005"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "决定元素化学性质的主要因素是原子的？"
+   },
+   "options": [
+    {
+     "text": "中子数"
+    },
+    {
+     "text": "最外层电子数"
+    },
+    {
+     "text": "相对原子质量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "原子的化学性质主要由最外层电子数决定。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e048",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k005"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列原子中化学性质最稳定的是？"
+   },
+   "options": [
+    {
+     "text": "最外层只有 1 个电子的原子"
+    },
+    {
+     "text": "最外层有 6 个电子的原子"
+    },
+    {
+     "text": "最外层有 8 个电子的原子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "最外层 8 电子是相对稳定结构。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e049",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k006"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "原子失去电子后形成的是？"
+   },
+   "options": [
+    {
+     "text": "阴离子"
+    },
+    {
+     "text": "阳离子"
+    },
+    {
+     "text": "电中性原子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "失去电子带正电，形成阳离子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e050",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k006"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "氯原子得到一个电子形成的离子是？"
+   },
+   "options": [
+    {
+     "text": "带一个单位正电荷的阳离子"
+    },
+    {
+     "text": "不带电的原子"
+    },
+    {
+     "text": "带一个单位负电荷的阴离子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "得到电子形成阴离子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e051",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k006"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "氯化钠是由什么构成的？"
+   },
+   "options": [
+    {
+     "text": "钠离子和氯离子"
+    },
+    {
+     "text": "钠原子和氯原子"
+    },
+    {
+     "text": "氯化钠分子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "钠原子失去电子形成钠离子，氯原子得到电子形成氯离子，二者构成氯化钠。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e052",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k022"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "相对原子质量是以什么为标准得出的？"
+   },
+   "options": [
+    {
+     "text": "氢原子质量"
+    },
+    {
+     "text": "氧原子质量的 1/12"
+    },
+    {
+     "text": "碳 12 原子质量的 1/12"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "相对原子质量以碳 12 原子质量的 1/12 为标准。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e053",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k022"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "相对原子质量的单位是？"
+   },
+   "options": [
+    {
+     "text": "1（通常省略不写）"
+    },
+    {
+     "text": "克"
+    },
+    {
+     "text": "千克"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "相对原子质量是比值，单位为 1，通常省略。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e054",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k022"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "相对原子质量实际上是？"
+   },
+   "options": [
+    {
+     "text": "原子的实际质量"
+    },
+    {
+     "text": "一个比值"
+    },
+    {
+     "text": "原子的质子数"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "相对原子质量是原子质量与标准之比。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e055",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k023"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "汤姆孙在原子研究中的重要发现是？"
+   },
+   "options": [
+    {
+     "text": "电子"
+    },
+    {
+     "text": "原子核"
+    },
+    {
+     "text": "中子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "汤姆孙发现了电子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e056",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k023"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "卢瑟福通过实验提出的原子模型，认为原子中心有一个？"
+   },
+   "options": [
+    {
+     "text": "实心球"
+    },
+    {
+     "text": "很小的原子核"
+    },
+    {
+     "text": "等量的电子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "卢瑟福的 α 粒子散射实验发现了原子核。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e057",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k023"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "关于科学模型，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "模型一经建立就不能改变"
+    },
+    {
+     "text": "模型就是实物本身"
+    },
+    {
+     "text": "模型可随新证据不断修正"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "科学模型是对事物的描述，会不断修正完善。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e058",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k025"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "元素是具有相同什么的一类原子的总称？"
+   },
+   "options": [
+    {
+     "text": "中子数"
+    },
+    {
+     "text": "质子数（核电荷数）"
+    },
+    {
+     "text": "电子数"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "质子数相同的一类原子属于同种元素。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e059",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k025"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "决定元素种类的是原子的？"
+   },
+   "options": [
+    {
+     "text": "中子数"
+    },
+    {
+     "text": "最外层电子数"
+    },
+    {
+     "text": "质子数"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "元素种类由质子数决定。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e060",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k025"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列两种粒子，一定属于同一种元素的是？"
+   },
+   "options": [
+    {
+     "text": "质子数均为 11 的两种粒子"
+    },
+    {
+     "text": "中子数均为 12 的两种粒子"
+    },
+    {
+     "text": "电子数均为 10 的两种粒子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "质子数相同才是同种元素。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e061",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k007"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "地壳中含量最多的元素是？"
+   },
+   "options": [
+    {
+     "text": "硅"
+    },
+    {
+     "text": "铝"
+    },
+    {
+     "text": "氧"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "地壳中含量最多的是氧元素。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e062",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k007"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "地壳中含量最多的金属元素是？"
+   },
+   "options": [
+    {
+     "text": "铝"
+    },
+    {
+     "text": "铁"
+    },
+    {
+     "text": "钙"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "地壳中含量最多的金属元素是铝。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e063",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k007"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "地壳中含量由多到少前四位元素依次是？"
+   },
+   "options": [
+    {
+     "text": "硅、氧、铝、铁"
+    },
+    {
+     "text": "氧、硅、铝、铁"
+    },
+    {
+     "text": "氧、铝、硅、铁"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "前四位依次是氧、硅、铝、铁。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e064",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k026"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "化学变化中，不变的是？"
+   },
+   "options": [
+    {
+     "text": "元素的种类"
+    },
+    {
+     "text": "分子的种类"
+    },
+    {
+     "text": "物质的种类"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化学变化前后元素种类不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e065",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k026"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列物质由离子构成的是？"
+   },
+   "options": [
+    {
+     "text": "氧气"
+    },
+    {
+     "text": "氯化钠"
+    },
+    {
+     "text": "铁"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氯化钠由钠离子和氯离子构成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e066",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k026"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列关于氧气的叙述正确的是？"
+   },
+   "options": [
+    {
+     "text": "氧气由两个氧原子组成"
+    },
+    {
+     "text": "一个氧分子由氧元素组成"
+    },
+    {
+     "text": "氧气由氧元素组成"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "元素讲种类，原子讲个数；氧气宏观上由氧元素组成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e067",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k027"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列元素符号书写正确的是？"
+   },
+   "options": [
+    {
+     "text": "MG"
+    },
+    {
+     "text": "Mg"
+    },
+    {
+     "text": "mg"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "元素符号第一个字母大写，第二个字母小写。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e068",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k027"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "元素符号 O 可以表示？"
+   },
+   "options": [
+    {
+     "text": "氧气"
+    },
+    {
+     "text": "一个氧分子"
+    },
+    {
+     "text": "氧元素和一个氧原子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "O 表示氧元素和 1 个氧原子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e069",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k027"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "元素符号 Cu 不能表示？"
+   },
+   "options": [
+    {
+     "text": "一个铜分子"
+    },
+    {
+     "text": "铜元素"
+    },
+    {
+     "text": "一个铜原子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "铜由原子直接构成，没有铜分子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e070",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k008"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "名称带“钅”字旁的元素一般是？"
+   },
+   "options": [
+    {
+     "text": "气态非金属元素"
+    },
+    {
+     "text": "稀有气体元素"
+    },
+    {
+     "text": "金属元素"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "钅字旁表示金属元素。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e071",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k008"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "碳、硅、磷带“石”字旁，表示它们是？"
+   },
+   "options": [
+    {
+     "text": "固态非金属元素"
+    },
+    {
+     "text": "金属元素"
+    },
+    {
+     "text": "气态非金属元素"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "石字旁表示固态非金属元素。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e072",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k008"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "氢、氧、氮带“气”字头，表示它们通常是？"
+   },
+   "options": [
+    {
+     "text": "金属元素"
+    },
+    {
+     "text": "气态非金属元素"
+    },
+    {
+     "text": "固态非金属元素"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "气字头表示气态非金属元素。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e073",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k009"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "元素周期表共有多少个周期（横行）？"
+   },
+   "options": [
+    {
+     "text": "7"
+    },
+    {
+     "text": "8"
+    },
+    {
+     "text": "18"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "周期表有 7 个周期。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e074",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k009"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "元素周期表中的原子序数等于？"
+   },
+   "options": [
+    {
+     "text": "中子数"
+    },
+    {
+     "text": "核电荷数（质子数）"
+    },
+    {
+     "text": "相对原子质量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "原子序数等于质子数。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e075",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k009"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "元素周期表中元素是按什么顺序排列的？"
+   },
+   "options": [
+    {
+     "text": "元素名称笔画"
+    },
+    {
+     "text": "发现的先后顺序"
+    },
+    {
+     "text": "原子序数递增"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "周期表按原子序数递增排列。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e076",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k028"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "制作原子模型展示科学家探索历程，按时间先后排序正确的是？"
+   },
+   "options": [
+    {
+     "text": "卢瑟福发现原子核→汤姆孙发现电子→道尔顿的实心球"
+    },
+    {
+     "text": "道尔顿的实心球→汤姆孙发现电子→卢瑟福发现原子核"
+    },
+    {
+     "text": "汤姆孙发现电子→道尔顿的实心球→卢瑟福发现原子核"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "原子模型依次由道尔顿、汤姆孙、卢瑟福发展。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e077",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k028"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "制作模型的作用是？"
+   },
+   "options": [
+    {
+     "text": "代替真实的原子"
+    },
+    {
+     "text": "证明原子可以看见"
+    },
+    {
+     "text": "直观地表示微观粒子的结构"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "模型帮助我们直观认识微观世界。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e078",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k028"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "科学家对原子结构认识的变化说明？"
+   },
+   "options": [
+    {
+     "text": "科学认识随新证据不断修正"
+    },
+    {
+     "text": "科学认识永远不变"
+    },
+    {
+     "text": "不需要实验证据"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "每次新发现都修正旧模型。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e079",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k018"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "分子探针的主要作用是？"
+   },
+   "options": [
+    {
+     "text": "识别所有分子"
+    },
+    {
+     "text": "制造新分子"
+    },
+    {
+     "text": "识别特定的目标分子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "分子探针能与特定目标分子结合并识别它。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e080",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k018"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "分子探针可用于？"
+   },
+   "options": [
+    {
+     "text": "医学和科学研究中识别特定分子"
+    },
+    {
+     "text": "制造炸药"
+    },
+    {
+     "text": "加快食物变质"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "分子探针用于识别疾病相关分子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u03.e081",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u03.k018"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "分子探针能识别目标分子，体现了？"
+   },
+   "options": [
+    {
+     "text": "所有分子都相同"
+    },
+    {
+     "text": "不同分子有不同的结构和性质，可被选择性识别"
+    },
+    {
+     "text": "分子不运动"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "不同分子性质不同，探针才能选择性识别。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 3 单元 物质构成的奥秘（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}
