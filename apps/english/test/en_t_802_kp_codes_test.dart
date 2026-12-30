@@ -5,22 +5,28 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/domain/kp_codes.dart';
 
 void main() {
-  final raw = jsonDecode(
-    File('assets/data/pep/kp_codes.json').readAsStringSync(),
-  ) as Map<String, dynamic>;
-  final codes = KpCodes.fromJson(raw);
+  final codes = KpCodes.fromJson(
+    jsonDecode(File('assets/data/pep/kp-idmap.json').readAsStringSync())
+        as Map<String, dynamic>,
+    jsonDecode(File('assets/data/pep/kp-terms.json').readAsStringSync())
+        as Map<String, dynamic>,
+  );
   final kp = jsonDecode(
     File('../../docs/data/english-pep-g3a-lesson-kp-map.json')
         .readAsStringSync(),
   ) as Map<String, dynamic>;
 
-  test('63 个点全部有编码且无重复，格式合法', () {
+  test('kp-map 全部点（含 backMatter）都有编码且无重复，格式合法', () {
     final ids = [
       for (final u in kp['units'] as List)
         for (final p in u['parts'] as List)
           for (final q in p['points'] as List) q['id'] as String,
     ];
-    expect(ids.length, 63);
+    final backIds = [
+      for (final b in kp['backMatter'] as List) b['id'] as String,
+    ];
+    ids.addAll(backIds);
+    expect(ids.length, 111);
     final byPoint = {for (final p in codes.points) p.point: p.code};
     for (final id in ids) {
       expect(byPoint[id], isNotNull, reason: id);
