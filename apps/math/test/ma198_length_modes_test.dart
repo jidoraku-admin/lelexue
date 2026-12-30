@@ -386,6 +386,9 @@ void main() {
       final wrong = [0, 1, 2].firstWhere((i) => i != it.estimateAnswer);
       await _tap(t, 'length-estimate-$wrong');
       expect(find.byKey(const Key('length-feedback')), findsOneWidget);
+      // MA-303：估错也算错：出 ✗ 和回去看讲解。
+      expect(find.byKey(const Key('verdict-wrong')), findsOneWidget);
+      expect(find.byKey(const Key('length-hint')), findsOneWidget);
       expect(find.byKey(const Key('length-add-cm')), findsNothing);
       await _tap(t, 'length-estimate-${it.estimateAnswer}');
       expect(find.byKey(const Key('length-add-cm')), findsOneWidget);

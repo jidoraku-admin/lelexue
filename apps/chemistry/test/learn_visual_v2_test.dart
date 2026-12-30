@@ -45,7 +45,12 @@ void main() {
     testWidgets('学页 ${size.width.toInt()} 宽：进度条随屏数前进，有配图', (tester) async {
       await _open(tester, size);
       expect(find.byType(LessonProgressBar), findsOneWidget);
-      expect(find.byKey(const Key('learn-illustration')), findsOneWidget);
+      expect(
+        find.byKey(const Key('learn-illustration')).evaluate().length +
+            find.byKey(const Key('learn-stage')).evaluate().length,
+        1,
+        reason: '有场景图的课出场景图，否则出主插画',
+      );
       expect(find.text('第 1 / 2 题'), findsOneWidget);
       await tester.tap(find.byKey(const Key('learn-next')));
       await tester.pumpAndSettle();

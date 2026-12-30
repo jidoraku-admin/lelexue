@@ -3,7 +3,7 @@
     "format": "question-model v1（单元测试专用题）",
     "subject": "chinese",
     "unit": "第 2 单元",
-    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；每个知识点 3 题，共 39 题"
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；共 55 题（CH-225 补课后练习与古诗默写知识点题）"
   },
   "items": [
     {
@@ -14,7 +14,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l01.pinyin"
+        "chinese.g3.v1.u02.k201"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -58,7 +58,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l01.pinyin"
+        "chinese.g3.v1.u02.k201"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -102,7 +102,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l01.pinyin"
+        "chinese.g3.v1.u02.k201"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -146,7 +146,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l01.word"
+        "chinese.g3.v1.u02.k202"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -190,7 +190,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l01.word"
+        "chinese.g3.v1.u02.k202"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -234,7 +234,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l01.sentence"
+        "chinese.g3.v1.u02.k203"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -278,7 +278,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l01.sentence"
+        "chinese.g3.v1.u02.k203"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -322,7 +322,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l01.sentence"
+        "chinese.g3.v1.u02.k203"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -366,7 +366,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l02.pinyin"
+        "chinese.g3.v1.u02.k204"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -410,7 +410,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l02.pinyin"
+        "chinese.g3.v1.u02.k204"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -454,7 +454,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l02.pinyin"
+        "chinese.g3.v1.u02.k204"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -498,7 +498,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l02.word"
+        "chinese.g3.v1.u02.k205"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -542,7 +542,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l02.word"
+        "chinese.g3.v1.u02.k205"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -586,7 +586,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l02.word"
+        "chinese.g3.v1.u02.k205"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -630,7 +630,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l02.sentence"
+        "chinese.g3.v1.u02.k206"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -674,7 +674,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l02.sentence"
+        "chinese.g3.v1.u02.k206"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -718,7 +718,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l02.sentence"
+        "chinese.g3.v1.u02.k206"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -762,7 +762,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l03.pinyin"
+        "chinese.g3.v1.u02.k207"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -806,7 +806,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l03.pinyin"
+        "chinese.g3.v1.u02.k207"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -850,7 +850,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l03.pinyin"
+        "chinese.g3.v1.u02.k207"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -894,7 +894,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l03.word"
+        "chinese.g3.v1.u02.k208"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -938,7 +938,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l03.word"
+        "chinese.g3.v1.u02.k208"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -982,7 +982,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l03.word"
+        "chinese.g3.v1.u02.k208"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1026,7 +1026,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l03.sentence"
+        "chinese.g3.v1.u02.k209"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1070,7 +1070,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l03.sentence"
+        "chinese.g3.v1.u02.k209"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1114,7 +1114,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l03.sentence"
+        "chinese.g3.v1.u02.k209"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1158,7 +1158,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l04.pinyin"
+        "chinese.g3.v1.u02.k210"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -1202,7 +1202,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l04.pinyin"
+        "chinese.g3.v1.u02.k210"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -1246,7 +1246,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l04.pinyin"
+        "chinese.g3.v1.u02.k210"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -1290,7 +1290,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l04.word"
+        "chinese.g3.v1.u02.k211"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1334,7 +1334,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l04.word"
+        "chinese.g3.v1.u02.k211"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1378,7 +1378,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l04.word"
+        "chinese.g3.v1.u02.k211"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1422,7 +1422,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l05.extend"
+        "chinese.g3.v1.u02.k212"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1466,7 +1466,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l05.extend"
+        "chinese.g3.v1.u02.k212"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1510,7 +1510,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l05.element"
+        "chinese.g3.v1.u02.k213"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1554,7 +1554,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l05.element"
+        "chinese.g3.v1.u02.k213"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1598,7 +1598,7 @@
       "volume": 1,
       "unit": "u02",
       "knowledgePoints": [
-        "zh.g3a.u02.l05.element"
+        "chinese.g3.v1.u02.k213"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1629,6 +1629,803 @@
       "source": {
         "origin": "original",
         "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e040",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k214",
+        "chinese.g3.v1.u02.k229"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "默写《山行》，“停车坐爱枫林____”，空里应填哪个字？"
+      },
+      "options": [
+        {
+          "text": "挽"
+        },
+        {
+          "text": "晚"
+        },
+        {
+          "text": "碗"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“枫林晚”指傍晚的枫林；挽、碗和“晚”只是形近，不能填。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e041",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k214",
+        "chinese.g3.v1.u02.k229"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“远上寒山石径____”，下面哪个字才是《山行》里的字？"
+      },
+      "options": [
+        {
+          "text": "斜"
+        },
+        {
+          "text": "科"
+        },
+        {
+          "text": "料"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“石径斜”是说石头小路弯弯斜斜地通向山上；科、料是形近字。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e042",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k214",
+        "chinese.g3.v1.u02.k229"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪一句《山行》诗句没有错别字？"
+      },
+      "options": [
+        {
+          "text": "停车座爱枫林晚"
+        },
+        {
+          "text": "停车坐爱枫林挽"
+        },
+        {
+          "text": "停车坐爱枫林晚"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“坐”是“因为”的意思，不能写成“座”；“晚”也不能写成“挽”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e043",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k214",
+        "chinese.g3.v1.u02.k229"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 3,
+      "stem": {
+        "text": "把词语排成《山行》中的一句：①枫林  ②坐爱  ③晚  ④停车。顺序正确的是？"
+      },
+      "options": [
+        {
+          "text": "②④①③"
+        },
+        {
+          "text": "④②①③"
+        },
+        {
+          "text": "④①②③"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "排好就是“停车坐爱枫林晚”，顺序是④②①③。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e044",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k215"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "《望洞庭》《山行》《夜书所见》三首诗写的都是哪个季节？"
+      },
+      "options": [
+        {
+          "text": "春天"
+        },
+        {
+          "text": "冬天"
+        },
+        {
+          "text": "秋天"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "三首诗写的都是秋天，可以从诗里的景物看出来。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e045",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k215"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "说《山行》写的是秋天，可以指出下面哪一样景物？"
+      },
+      "options": [
+        {
+          "text": "枫林里经霜变红的叶子"
+        },
+        {
+          "text": "山顶上远远飘着的一朵朵白云和山间的雾"
+        },
+        {
+          "text": "山上弯弯曲曲、斜着通向远处的石头小路"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "经霜变红的枫叶是秋天的景物；白云、石径看不出季节。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e046",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k215",
+        "chinese.g3.v1.u02.k216"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "《夜书所见》中“梧叶送寒声”里的“寒”，让人感受到的是？"
+      },
+      "options": [
+        {
+          "text": "夏天的闷热"
+        },
+        {
+          "text": "春雨带来的湿润"
+        },
+        {
+          "text": "秋风带来的凉意"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“寒”写出秋风中的凉意，也说明诗写的是秋天。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e047",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k216"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 3,
+      "stem": {
+        "text": "结合注释读《山行》，“远上寒山石径斜”里的“寒山”指的是？"
+      },
+      "options": [
+        {
+          "text": "深秋时节带着凉意的山"
+        },
+        {
+          "text": "冬天落满积雪的山"
+        },
+        {
+          "text": "山顶上很冷的一块石头"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "结合注释，“寒山”指深秋带着凉意的山，不是冬天的雪山。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e048",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k218"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小红想弄懂“凌乱”的意思，她想到了“整齐”，这用的是哪种理解词语的方法？"
+      },
+      "options": [
+        {
+          "text": "联系上下文来猜"
+        },
+        {
+          "text": "找反义词来对比"
+        },
+        {
+          "text": "查字典看部首"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“凌乱”和“整齐”意思相反，想反义词是理解词语的一种方法。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e049",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k218"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“落叶排得很规则，不像刚才那样凌乱。”结合上下文，“规则”最接近哪种意思？"
+      },
+      "options": [
+        {
+          "text": "整齐，有一定的次序"
+        },
+        {
+          "text": "颜色特别鲜艳、让人一眼就能看见的样子"
+        },
+        {
+          "text": "轻轻地从树上飘落下来、落到地面的样子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "句子说“不像……凌乱”，由此联系上下文可以猜出“规则”是整齐、有次序。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e050",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k219"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "下面哪一组词语都带有“印”字？"
+      },
+      "options": [
+        {
+          "text": "凌晨、凌空、盛气凌人"
+        },
+        {
+          "text": "脚印、印章、印刷"
+        },
+        {
+          "text": "增添、增加、与日俱增"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "脚印、印章、印刷都含“印”；另两组含“凌”和“增”。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e051",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k219"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "“增添、增加、与日俱增”这一组词语共同含有的字是？"
+      },
+      "options": [
+        {
+          "text": "添"
+        },
+        {
+          "text": "加"
+        },
+        {
+          "text": "增"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "三个词里都有“增”字；“添”只在“增添”里，“加”只在“增加”里。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e052",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k223"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "《秋天的雨》写秋雨里藏着许多颜色和味道，这是从哪两个方面写的？"
+      },
+      "options": [
+        {
+          "text": "年龄和身高"
+        },
+        {
+          "text": "颜色和气味"
+        },
+        {
+          "text": "笔画和部首"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "读写景的文字，可以找颜色、气味等方面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e053",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k223"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "要说清课文从哪几方面写秋天，较好的办法是？"
+      },
+      "options": [
+        {
+          "text": "列提纲：每段分别写了什么，写了几个方面"
+        },
+        {
+          "text": "只读第一段就概括全篇，不再读后面的各段"
+        },
+        {
+          "text": "只数一数课文共有多少个段落，其他不管"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "先找出每段写了什么，再数数共有几个方面，才能说清。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e054",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k225"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明读旁批，学会了用“换近义词”的方法理解词语，他下一步最好？"
+      },
+      "options": [
+        {
+          "text": "把旁批原样抄在课文旁边，其余的都不用再做"
+        },
+        {
+          "text": "把课文里的生字再多抄十遍，其余的不再管"
+        },
+        {
+          "text": "找别的难懂的词，用这个方法试一试"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "学到方法后用在别的词语上，才算真正学会。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e055",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k229"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "默写《舟夜书所见》，“月黑见渔灯，孤光一点____”，空里应填哪个字？"
+      },
+      "options": [
+        {
+          "text": "萤"
+        },
+        {
+          "text": "营"
+        },
+        {
+          "text": "莹"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“孤光一点萤”是说渔灯的光像一点萤火；营、莹是形近字，不能填。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元语文园地日积月累（古诗，公有领域）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e056",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k229"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "“微微风簇浪，散作满河____”，下面哪个字才是《舟夜书所见》里的字？"
+      },
+      "options": [
+        {
+          "text": "惺"
+        },
+        {
+          "text": "腥"
+        },
+        {
+          "text": "星"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“散作满河星”是说灯光碎在水里像满河的星星；惺、腥和“星”只是形近。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元语文园地日积月累（古诗，公有领域）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u02.e057",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k229"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "下面哪一句《舟夜书所见》诗句没有错别字？"
+      },
+      "options": [
+        {
+          "text": "月黑现渔灯"
+        },
+        {
+          "text": "月黑见渔灯"
+        },
+        {
+          "text": "月黑见鱼灯"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "“见”读 xiàn，是“出现”的意思，“渔灯”是渔船上的灯，两个字都不能写错。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 2 单元语文园地日积月累（古诗，公有领域）",
         "generator": "manual"
       },
       "version": 1,

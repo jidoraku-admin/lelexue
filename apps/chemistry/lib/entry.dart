@@ -1,3 +1,8 @@
+import 'exam/chemistry_exam.dart';
+import 'package:shared/exam.dart' show ExamScope;
+import 'dart:math' as math;
+
+import 'content/game_shuffle.dart';
 import 'content/play_coverage.dart';
 import 'content/chemistry_assets.dart';
 import 'content/fragment_words_model.dart';
@@ -519,35 +524,42 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         f.knowledgePointId,
         f.level,
         f.title,
-        (back) =>
-            FragmentWordsPage(scoring: _scoring, level: f, onBackToLearn: back),
+        (back, r) => FragmentWordsPage(
+          scoring: _scoring,
+          level: r == null ? f : shuffledFragments(f, r),
+          onBackToLearn: back,
+        ),
       ),
     for (final p in [..._pours, ..._pourTwins])
-      _GameRef(
-        p.id,
-        p.knowledgePointId,
-        p.level,
-        p.title,
-        (back) => p.mode == 'balance'
-            ? BalanceLevelPage(scoring: _scoring, level: p)
+      _GameRef(p.id, p.knowledgePointId, p.level, p.title, (back, r) {
+        final lv = r == null ? p : shuffledPour(p, r);
+        return p.mode == 'balance'
+            ? BalanceLevelPage(scoring: _scoring, level: lv)
             : p.mode == 'invariant'
             ? InvariantLevelPage(
                 scoring: _scoring,
-                level: p,
+                level: lv,
                 onBackToLearn: back,
               )
             : p.mode == 'collect'
-            ? CollectLevelPage(scoring: _scoring, level: p, onBackToLearn: back)
-            : PourSortPage(scoring: _scoring, level: p, onBackToLearn: back),
-      ),
+            ? CollectLevelPage(
+                scoring: _scoring,
+                level: lv,
+                onBackToLearn: back,
+              )
+            : PourSortPage(scoring: _scoring, level: lv, onBackToLearn: back);
+      }),
     for (final t in [..._triples, ..._tripleTwins])
       _GameRef(
         t.id,
         t.knowledgePointId,
         t.level,
         t.title,
-        (back) =>
-            TripleMatchPage(scoring: _scoring, level: t, onBackToLearn: back),
+        (back, r) => TripleMatchPage(
+          scoring: _scoring,
+          level: r == null ? t : shuffledTriple(t, r),
+          onBackToLearn: back,
+        ),
       ),
     for (final b in _baskets)
       _GameRef(
@@ -555,8 +567,11 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         b.knowledgePointId,
         b.level,
         '${b.title}${b.items.map((i) => i.label).join()}',
-        (back) =>
-            BasketPage(scoring: _scoring, question: b, onBackToLearn: back),
+        (back, r) => BasketPage(
+          scoring: _scoring,
+          question: r == null ? b : shuffledBasket(b, r),
+          onBackToLearn: back,
+        ),
       ),
   ];
 
@@ -587,7 +602,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       await _backToLearnText(lesson, title, text);
       if (!mounted) return;
       _gamesSeen.add(id);
-      final next = _twinGame(id, kp, level);
+      // 有同考点另一关就换它；没有就重玩同一关，题目和选项顺序打乱（协调者 12/30 定）。
+      final next =
+          _twinGame(id, kp, level) ??
+          _gameRefs.where((g) => g.id == id).firstOrNull;
       if (next == null) return;
       _gamesSeen.add(next.id);
       await Navigator.of(context).pushReplacement(
@@ -601,6 +619,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               next.level,
               next.text,
             ),
+            math.Random(),
           ),
         ),
       );
@@ -1115,6 +1134,14 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 const SizedBox(height: 12),
                 for (final unit in data.manifest)
                   ..._unitSection(context, unit, data, gate),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    _examButton(const Key('chem-midterm-exam'), '期中考试', const ExamScope.midterm(), '期中考试'),
+                    _examButton(const Key('chem-final-exam'), '期末考试', const ExamScope.final_(), '期末考试'),
+                  ],
+                ),
               ],
             );
           },
@@ -1147,6 +1174,70 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       ],
     );
   }
+
+  // 考试：本课 2★ 达标才算够开考（没到不锁，只提示还差几课；LELEXUE_UNLOCK_ALL 恒开放）。
+  Future<void> _openExam(ExamScope scope, String title) async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final spec = await loadChemistryExamSpec();
+      final unitIds = [for (final u in spec.unitsIn(scope)) u.unitId];
+      final bank = await loadChemistryExamBank(unitIds);
+      final data = await _units;
+      if (!mounted) return;
+      if (bank.isEmpty || unitIds.isEmpty) {
+        messenger.showSnackBar(const SnackBar(content: Text('这场考试还在准备')));
+        return;
+      }
+      var remaining = 0;
+      for (final id in unitIds) {
+        final n = int.parse(id.substring(1));
+        final qs = data.questions[n]?.sets.values.expand((l) => l) ?? const <Question>[];
+        for (final l in lessonsOfUnit(n)) {
+          if (!chemistryLessonReadyForExam(l, qs, _scoring)) remaining++;
+        }
+      }
+      await openChemistryExam(
+        context,
+        userId: widget.userId,
+        storage: widget.storage ?? ProgressStorageHolder.current,
+        scope: scope,
+        title: title,
+        spec: spec,
+        bank: bank,
+        readiness: chemistryExamReadiness(remaining, unlockAll: chemistryUnlockAll),
+        onStudyLesson: (lessonId) {
+          final lesson = _learnLib[lessonId];
+          if (lesson == null || !mounted) return;
+          _open(
+            () => LearnPage(
+              lesson: lesson,
+              explain: _explainLib[lessonId],
+              title: lessonsOfUnit(int.parse(lessonId.substring(1, 3)))
+                  .where((l) => l.id == lessonId)
+                  .map((l) => l.title)
+                  .firstOrNull ?? '',
+              progress: _learn,
+            ),
+          );
+        },
+      );
+    } catch (_) {
+      messenger.showSnackBar(const SnackBar(content: Text('考试暂时打不开，请稍后再试')));
+    }
+  }
+
+  Widget _examButton(Key key, String label, ExamScope scope, String title) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: Align(
+      alignment: Alignment.centerLeft,
+      child: LxButton.secondary(
+        key: key,
+        label: label,
+        expand: false,
+        onPressed: () => _openExam(scope, title),
+      ),
+    ),
+  );
 
   List<Widget> _unitSection(
     BuildContext context,
@@ -1324,6 +1415,12 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                     stray,
                     _lessonSection(context, unit, stray, data, gate, d, lq),
                   ),
+                _examButton(
+                  Key('chem-unit-$n-exam'),
+                  '单元测试',
+                  ExamScope.unit('u${n.toString().padLeft(2, '0')}'),
+                  '第 $n 单元 单元测试',
+                ),
               ],
             );
           },
@@ -1753,6 +1850,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       _gamesSeen.add(g.id);
       return g.page(
         _gameBackFor(learnLesson, learnTitle, g.id, g.kp, g.level, g.text),
+        null,
       );
     }
 
@@ -2241,5 +2339,5 @@ class _GameRef {
 
   /// 用来在学页里找落点的文字（关名，分类篮再加物品名）。
   final String text;
-  final Widget Function(VoidCallback? back) page;
+  final Widget Function(VoidCallback? back, math.Random? shuffle) page;
 }

@@ -230,7 +230,7 @@ class _PracticeSetPageState extends State<PracticeSetPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.title),
-        actions: [englishReportButton(gameId: 'review_practice')],
+        actions: [englishReportButton(gameId: 'review_practice', questionId: q.id)],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),

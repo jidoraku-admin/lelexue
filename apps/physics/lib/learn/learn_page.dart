@@ -1,5 +1,6 @@
 // 学习关播放（PH-IN-15）：一屏一件事，可暂停重看；小检查答错只重放对应屏，不出失败画面。
 import '../core/catalog.dart';
+import 'learn_code_figure.dart';
 import '../core/physics_assets.dart';
 
 import 'package:flutter_svg/flutter_svg.dart';
@@ -164,7 +165,10 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
       report: physicsReportButton(
         targetId: widget.lesson.lessonId,
         kind: FeedbackTargetKind.video,
-        sceneId: () => '${widget.lesson.lessonId}#${_i + 1}',
+        unit: widget.lesson.lessonId.split('-').first,
+        lesson: widget.lesson.lessonId,
+        // 第几屏：服务端标识只收字母数字和 _.:-，不能带 #。
+        sceneId: () => '${widget.lesson.lessonId}:s${_i + 1}',
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -214,6 +218,12 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                             if (s.figure != null &&
                                 !(compact &&
                                     s.type == LearnScreenType.check)) ...[
+                              if (isCodeFigure(s.figure))
+                                KeyedSubtree(
+                                  key: ValueKey('learn-figure-$_i'),
+                                  child: learnCodeFigure(s.figure!),
+                                )
+                              else
                               SizedBox(
                                 height: compact ? 104 : 140,
                                 child: SvgPicture.asset(

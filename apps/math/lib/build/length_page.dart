@@ -14,6 +14,7 @@ import '../mastery/mastery_tracker.dart';
 import 'build_button_theme.dart';
 import 'math_settlement.dart';
 import 'length_judge.dart';
+import 'math_verdict.dart';
 
 // —— 数据与判定规则在 length_judge.dart（#2758），此处只做按比例画条块与反馈文案 ——
 const Map<String, String> lengthBarLabel = {
@@ -153,10 +154,12 @@ class LengthPracticeLoader extends StatelessWidget {
     super.key,
     required this.loadSource,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
 
   final Future<String> Function() loadSource;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+  final VoidCallback? onBackToLearn;
 
   @override
   Widget build(BuildContext context) {
@@ -184,6 +187,7 @@ class LengthPracticeLoader extends StatelessWidget {
           items: parseLengthItems(snap.data!),
           groupSize: lengthGroupSizeOf(snap.data!),
           onMasteryDrafts: onMasteryDrafts,
+          onBackToLearn: onBackToLearn,
         );
       },
     );
@@ -197,6 +201,7 @@ class LengthPracticePage extends StatefulWidget {
     this.groupSize = 5,
     this.tracker,
     this.onMasteryDrafts,
+    this.onBackToLearn,
   });
 
   final List<LengthItem> items;
@@ -205,6 +210,9 @@ class LengthPracticePage extends StatefulWidget {
   final int groupSize;
   final MasteryTracker? tracker;
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+
+  /// 答错时「回去看讲解」的入口（MA-303）。
+  final VoidCallback? onBackToLearn;
 
   @override
   State<LengthPracticePage> createState() => _LengthPracticePageState();
@@ -278,8 +286,12 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
     setState(() {
       if (i == _item.estimateAnswer) {
         _estimateOk = true;
+        _missed = false;
         _feedback = null;
       } else {
+        // MA-303：估错也算错：记一次失误（影响星数），并出 ✗ 和回去看讲解。
+        _record(false);
+        _missed = true;
         _feedback = '再想想：这件东西大概有多长？换一个估计试试。';
       }
     });
@@ -634,14 +646,24 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
                   if (_feedback != null) ...[
                     const SizedBox(height: 8),
                     MathEnsureVisible(
-                      child: Text(
-                        _feedback!,
-                        key: const Key('length-feedback'),
-                      ),
+                      child: (_missed || _completed)
+                          ? MathVerdict(
+                              ok: !_missed,
+                              child: Text(
+                                _feedback!,
+                                key: const Key('length-feedback'),
+                              ),
+                            )
+                          : Text(_feedback!, key: const Key('length-feedback')),
                     ),
                   ],
-                  if (hint != null)
-                    Text('视视提示：$hint', key: const Key('length-hint')),
+                  if (_missed && !_completed)
+                    MathWrongHelp(
+                      hint: hint,
+                      hintKey: const Key('length-hint'),
+                      onBackToLearn: widget.onBackToLearn,
+                      backKey: const Key('length-learn'),
+                    ),
                 ],
               ),
             );

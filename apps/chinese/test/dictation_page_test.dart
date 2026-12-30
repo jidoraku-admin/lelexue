@@ -87,14 +87,64 @@ void main() {
 
     expect(find.byKey(const ValueKey('dictation-done')), findsOneWidget);
     expect(reported, {'清'});
-    // CH-139：走到共通统一结算页。
-    expect(find.byType(SettlementPanel), findsOneWidget);
-    expect(find.text('别灰心，再来一次'), findsNothing); // CH-198：做完一组传 completed: true
-    await expectLater(
-      find.byType(SettlementPanel),
-      matchesGoldenFile('goldens/ch139_dictation_settlement.png'),
-    );
+    // 听写按设计不打星：不再用带星级的共通结算页，只写「写对 N 个」和还要再练的字。
+    expect(find.byType(SettlementPanel), findsNothing);
+    expect(find.text('写对 1 个'), findsOneWidget);
+    expect(find.text('还要再练：清'), findsOneWidget);
   });
+
+  testWidgets('听写结算：列出要再练的字，「再练这几个字」只重来这几个', (t) async {
+    await t.pumpWidget(
+      MaterialApp(home: DictationPage(cards: [_c('清', '清水'), _c('晴', '晴天')])),
+    );
+    await _round(t, correct: false); // 清
+    await _round(t, correct: true); // 晴
+    await _round(t, correct: true); // 清 重听（写对）
+    expect(find.text('写对 1 个'), findsOneWidget); // 按第一次就写对算
+    expect(find.text('还要再练：清'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('dictation-redo-wrong')));
+    await t.pump();
+    expect(find.text('第 1 个 / 共 1 个'), findsOneWidget);
+    await _round(t, correct: true); // 只重练「清」，这次写对
+    expect(find.text('写对 1 个'), findsOneWidget);
+    expect(find.textContaining('还要再练'), findsNothing);
+    await t.tap(find.byKey(const ValueKey('dictation-replay')));
+    await t.pump();
+    expect(find.text('第 1 个 / 共 2 个'), findsOneWidget); // 整组再写一遍
+  });
+
+  for (final size in const [Size(360, 640), Size(390, 844)]) {
+    testWidgets(
+      '听写「对」一步 ${size.width.toInt()}×${size.height.toInt()}：写对了/再看看固定在底部、完整可点',
+      (t) async {
+        t.view.physicalSize = size;
+        t.view.devicePixelRatio = 1;
+        addTearDown(t.view.reset);
+        await t.pumpWidget(
+          MaterialApp(home: DictationPage(cards: [_c('清', '清水')])),
+        );
+        await t.tap(find.byKey(const ValueKey('dictation-to-write')));
+        await t.pump();
+        await t.tap(find.byKey(const ValueKey('dictation-written')));
+        await t.pump();
+        for (final k in ['dictation-right', 'dictation-again']) {
+          final r = t.getRect(find.byKey(ValueKey(k)));
+          expect(r.bottom, lessThanOrEqualTo(size.height), reason: k);
+          expect(r.top, greaterThanOrEqualTo(0), reason: k);
+          expect(r.height, greaterThan(30), reason: k);
+          // 固定在滚动区外：内容再长也不会把按钮顶出屏幕或压在底栏下。
+          expect(
+            find.ancestor(
+              of: find.byKey(ValueKey(k)),
+              matching: find.byType(SingleChildScrollView),
+            ),
+            findsNothing,
+            reason: k,
+          );
+        }
+      },
+    );
+  }
 
   testWidgets('CH-213：只给 onSpeakChar 也出喇叭，点一下读出要写的那个字', (t) async {
     final chars = <String>[];
@@ -120,6 +170,6 @@ void main() {
     expect(find.text('□水'), findsOneWidget);
     await _round(t, correct: true);
     expect(find.byKey(const ValueKey('dictation-done')), findsOneWidget);
-    expect(find.byType(SettlementPanel), findsOneWidget);
+    expect(find.text('写对 1 个'), findsOneWidget);
   });
 }

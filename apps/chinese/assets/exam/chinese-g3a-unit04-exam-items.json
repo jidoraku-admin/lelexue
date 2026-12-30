@@ -3,7 +3,7 @@
     "format": "question-model v1（单元测试专用题）",
     "subject": "chinese",
     "unit": "第 4 单元",
-    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；每个知识点 3 题，共 33 题"
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；status=draft；共 38 题，每个知识点至少 3 题（CH-225 补课后练习知识点题）"
   },
   "items": [
     {
@@ -14,7 +14,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l01.pinyin"
+        "chinese.g3.v1.u04.k201"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -58,7 +58,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l01.pinyin"
+        "chinese.g3.v1.u04.k201"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -102,7 +102,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l01.pinyin"
+        "chinese.g3.v1.u04.k201"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -146,7 +146,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l01.word"
+        "chinese.g3.v1.u04.k202"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -190,7 +190,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l01.word"
+        "chinese.g3.v1.u04.k202"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -234,7 +234,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l01.sentence"
+        "chinese.g3.v1.u04.k203"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -278,7 +278,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l01.sentence"
+        "chinese.g3.v1.u04.k203"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -322,7 +322,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l01.sentence"
+        "chinese.g3.v1.u04.k203"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -366,7 +366,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.pinyin"
+        "chinese.g3.v1.u04.k204"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -410,7 +410,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.pinyin"
+        "chinese.g3.v1.u04.k204"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -454,7 +454,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.pinyin"
+        "chinese.g3.v1.u04.k204"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -498,7 +498,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.word"
+        "chinese.g3.v1.u04.k205"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -542,7 +542,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.word"
+        "chinese.g3.v1.u04.k205"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -586,7 +586,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.word"
+        "chinese.g3.v1.u04.k205"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -630,7 +630,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.sentence"
+        "chinese.g3.v1.u04.k206"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -674,7 +674,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.sentence"
+        "chinese.g3.v1.u04.k206"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -718,7 +718,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l02.sentence"
+        "chinese.g3.v1.u04.k206"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -762,7 +762,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.pinyin"
+        "chinese.g3.v1.u04.k207"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -806,7 +806,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.pinyin"
+        "chinese.g3.v1.u04.k207"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -850,7 +850,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.pinyin"
+        "chinese.g3.v1.u04.k207"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 1,
@@ -894,7 +894,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.word"
+        "chinese.g3.v1.u04.k208"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -938,7 +938,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.word"
+        "chinese.g3.v1.u04.k208"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -982,7 +982,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.word"
+        "chinese.g3.v1.u04.k208"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1026,7 +1026,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.sentence"
+        "chinese.g3.v1.u04.k209"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1070,7 +1070,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.sentence"
+        "chinese.g3.v1.u04.k209"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1114,7 +1114,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l03.sentence"
+        "chinese.g3.v1.u04.k209"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1158,7 +1158,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l04.extend"
+        "chinese.g3.v1.u04.k210"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1202,7 +1202,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l04.extend"
+        "chinese.g3.v1.u04.k210"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1246,7 +1246,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l04.extend"
+        "chinese.g3.v1.u04.k210"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1290,7 +1290,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l04.element"
+        "chinese.g3.v1.u04.k211"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1334,7 +1334,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l04.element"
+        "chinese.g3.v1.u04.k211"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1378,7 +1378,7 @@
       "volume": 1,
       "unit": "u04",
       "knowledgePoints": [
-        "zh.g3a.u04.l04.element"
+        "chinese.g3.v1.u04.k211"
       ],
       "itemType": "chinese.exam_choice",
       "difficulty": 2,
@@ -1405,6 +1405,270 @@
       },
       "explanation": {
         "text": "神奇的葫芦能变出东西，需要丰富的想象。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e034",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "chinese.g3.v1.u04.k213"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "要说清奶奶讲了哪些宝葫芦的故事，第一步比较好的做法是？"
+      },
+      "options": [
+        {
+          "text": "先说一说自己最喜欢哪一个故事的结局是什么"
+        },
+        {
+          "text": "先把听到的故事一个个列出来"
+        },
+        {
+          "text": "先数一数课文一共有几个自然段、每段有几句"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "先列出故事，才能再说哪个最神奇、为什么。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e035",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "chinese.g3.v1.u04.k213"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "想感受童话故事想象的神奇，可以重点找哪样的情节？"
+      },
+      "options": [
+        {
+          "text": "在现实里不可能发生的奇妙情节"
+        },
+        {
+          "text": "课文里出现的所有生字和新词语的各种读音"
+        },
+        {
+          "text": "和自己平时生活一模一样、天天都能见到的事"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "童话的想象神奇，就在于现实中不会发生的奇妙事。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e036",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "chinese.g3.v1.u04.k217"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小林说青头和红头是非常要好的朋友，下面哪一件事最能证明？"
+      },
+      "options": [
+        {
+          "text": "青头和红头都是小青虫，长得也都差不多一样"
+        },
+        {
+          "text": "红头比青头爬得更快，总是跑在青头的前面"
+        },
+        {
+          "text": "红头遇险时，青头着急并鼓励它"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "能证明好朋友的是彼此关心、帮助的事。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e037",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "chinese.g3.v1.u04.k217"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用文中的事说明“它们是好朋友”，下面哪种说法最完整？"
+      },
+      "options": [
+        {
+          "text": "青头和红头是好朋友，所以它们经常一起玩耍"
+        },
+        {
+          "text": "从青头着急、鼓励红头，可以看出它们是好朋友"
+        },
+        {
+          "text": "我觉得它们是好朋友，因为我自己也喜欢它们"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "说理由要用“从……可以看出……”，把依据和结论连起来。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e038",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "chinese.g3.v1.u04.k219"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "默读《一块奶酪》，围绕这块奶酪讲的事，起因是？"
+      },
+      "options": [
+        {
+          "text": "大家一起开了一次热闹的运动会和联欢会"
+        },
+        {
+          "text": "小蚂蚁搬了一次家，把全部东西都带走了"
+        },
+        {
+          "text": "小蚂蚁发现了一块奶酪"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "这个故事是从小蚂蚁发现一块奶酪开始的。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "统编版三年级上册第 4 单元（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3.v1.u04.e039",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "chinese.g3.v1.u04.k219"
+      ],
+      "itemType": "chinese.exam_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "说一说围绕一块奶酪讲了什么事，下面哪种说法更好？"
+      },
+      "options": [
+        {
+          "text": "按起因、经过、结果，用自己的话简要说"
+        },
+        {
+          "text": "把课文一句一句、一字不差地背给同学听"
+        },
+        {
+          "text": "只说自己喜欢哪个角色，不说其他的内容了"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "概括一件事要抓住起因、经过、结果，并用自己的话说。"
       },
       "source": {
         "origin": "original",

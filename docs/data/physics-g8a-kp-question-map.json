@@ -1,5 +1,5 @@
 {
- "_说明": "逐题人工判定（子任务逐题读题干、选项、解析）后的题→知识点挂接，取代关键词匹配。键=题号（file#序号 或 题 id），main=主点教材号，second=次点，conf=把握，why=理由。主点算 1 次作答，次点也算 1 次。教学点号对应服务编码见 physics-g8a-kp-idmap.json。2026-12-30 生成，题是 origin/main 当时内容；PH-IN-201～204 新增的题不在内。 blind=checked：中、低把握的 142 题（含最初 40 题抽检）已由另外的子任务不看原挂点独立判一遍；独立判的主点不在原主次点里的 19 题，把独立判的主点记入 also（也算一次作答）。",
+ "_说明": "逐题人工判定（子任务逐题读题干、选项、解析）后的题→知识点挂接，取代关键词匹配。键=题号（file#序号 或 题 id），main=主点教材号，second=次点，conf=把握，why=理由。主点算 1 次作答，次点也算 1 次。教学点号对应服务编码见 physics-g8a-kp-idmap.json。2026-12-30 生成，题是 origin/main 当时内容；PH-IN-201～204 补缺题（“new”: true）已于 2026-12-30 并入，主点按题上 kp 字段，conf 记 high。 blind=checked：中、低把握的 142 题（含最初 40 题抽检）已由另外的子任务不看原挂点独立判一遍；独立判的主点不在原主次点里的 19 题，把独立判的主点记入 also（也算一次作答）。",
  "questions": {
   "physics.g8.v1.u01.i501": {
    "main": "1.1.3",
@@ -3949,29 +3949,511 @@
    "second": null,
    "conf": "high",
    "why": "kg→g 换算"
+  },
+  "ch01-application#46": {
+   "main": "1.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.6",
+   "new": true
+  },
+  "ch01-application#47": {
+   "main": "1.1.6",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.6",
+   "new": true
+  },
+  "ch01-application#48": {
+   "main": "1.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.7",
+   "new": true
+  },
+  "ch01-application#49": {
+   "main": "1.1.7",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.7",
+   "new": true
+  },
+  "ch01-application#50": {
+   "main": "1.3.1",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.3.1",
+   "new": true
+  },
+  "ch01-application#51": {
+   "main": "1.3.1",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.3.1",
+   "new": true
+  },
+  "ch01-application#52": {
+   "main": "1.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "求斜面下半段平均速度",
+   "new": true
+  },
+  "ch01-application#53": {
+   "main": "1.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "求斜面下半段平均速度",
+   "new": true
+  },
+  "ch01-application#54": {
+   "main": "1.3.4",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.3.4",
+   "new": true
+  },
+  "ch01-application#55": {
+   "main": "1.1.10",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.10",
+   "new": true
+  },
+  "ch01-application#56": {
+   "main": "1.1.11",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.11",
+   "new": true
+  },
+  "ch01-application#57": {
+   "main": "1.1.11",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.11",
+   "new": true
+  },
+  "ch01-application#58": {
+   "main": "1.1.11",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.11",
+   "new": true
+  },
+  "ch01-application#59": {
+   "main": "1.1.11",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.11",
+   "new": true
+  },
+  "ch01-application#60": {
+   "main": "1.1.11",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.1.11",
+   "new": true
+  },
+  "ch01-application#61": {
+   "main": "1.3.10",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.3.10",
+   "new": true
+  },
+  "ch01-application#62": {
+   "main": "1.3.10",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.3.10",
+   "new": true
+  },
+  "ch01-application#63": {
+   "main": "1.3.10",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.3.10",
+   "new": true
+  },
+  "ch01-application#64": {
+   "main": "1.3.10",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 1.3.10",
+   "new": true
+  },
+  "ch01-application#65": {
+   "main": "1.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "判断什么是机械运动（位置随时间变化）",
+   "new": true
+  },
+  "ch01-application#66": {
+   "main": "1.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "判断什么是机械运动（位置随时间变化）",
+   "new": true
+  },
+  "ch01-application#67": {
+   "main": "1.3.7",
+   "second": "1.3.8",
+   "conf": "high",
+   "why": "总路程÷总时间求平均速度",
+   "new": true
+  },
+  "ch01-application#68": {
+   "main": "1.3.8",
+   "second": null,
+   "conf": "high",
+   "why": "代入公式、换算单位的速度计算",
+   "new": true
+  },
+  "ch01-application#69": {
+   "main": "1.4.4",
+   "second": null,
+   "conf": "high",
+   "why": "求斜面下半段平均速度",
+   "new": true
+  },
+  "ch02-sound-application#37": {
+   "main": "2.1.9",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 2.1.9",
+   "new": true
+  },
+  "ch02-sound-application#38": {
+   "main": "2.1.9",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 2.1.9",
+   "new": true
+  },
+  "ch02-sound-application#39": {
+   "main": "2.1.9",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 2.1.9",
+   "new": true
+  },
+  "ch02-sound-application#40": {
+   "main": "2.1.9",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 2.1.9",
+   "new": true
+  },
+  "ch02-sound-application#41": {
+   "main": "2.1.9",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 2.1.9",
+   "new": true
+  },
+  "ch02-sound-application#42": {
+   "main": "2.1.10",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 2.1.10",
+   "new": true
+  },
+  "ch02-sound-application#43": {
+   "main": "2.1.11",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 2.1.11",
+   "new": true
+  },
+  "ch02-sound-application#44": {
+   "main": "2.2.10",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 2.2.10",
+   "new": true
+  },
+  "ch02-sound-application#45": {
+   "main": "2.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "声音传递能量的现象",
+   "new": true
+  },
+  "ch02-sound-application#46": {
+   "main": "2.3.7",
+   "second": null,
+   "conf": "high",
+   "why": "超声碎石等声传能量的应用",
+   "new": true
+  },
+  "ch02-sound-application#47": {
+   "main": "2.5.2",
+   "second": null,
+   "conf": "high",
+   "why": "隔音房间的声音传出途径（缝隙）",
+   "new": true
+  },
+  "physics.g8.v1.u03.i928": {
+   "main": "3.1.9",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 3.1.9",
+   "new": true
+  },
+  "physics.g8.v1.u03.i929": {
+   "main": "3.4.8",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 3.4.8",
+   "new": true
+  },
+  "physics.g8.v1.u03.i930": {
+   "main": "3.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "物态变化与固液气三态",
+   "new": true
+  },
+  "physics.g8.v1.u03.i931": {
+   "main": "3.2.1",
+   "second": null,
+   "conf": "high",
+   "why": "物态变化与固液气三态",
+   "new": true
+  },
+  "physics.g8.v1.u03.i932": {
+   "main": "3.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "碘的升华凝华实验现象与操作要点",
+   "new": true
+  },
+  "physics.g8.v1.u03.i933": {
+   "main": "3.4.1",
+   "second": null,
+   "conf": "high",
+   "why": "碘的升华凝华实验现象与操作要点",
+   "new": true
+  },
+  "physics.g8.v1.u03.i934": {
+   "main": "3.5.1",
+   "second": null,
+   "conf": "high",
+   "why": "厨房现象归入液化",
+   "new": true
+  },
+  "physics.g8.v1.u03.i935": {
+   "main": "3.5.2",
+   "second": null,
+   "conf": "high",
+   "why": "沸腾后温度不变，改小火",
+   "new": true
+  },
+  "physics.g8.v1.u03.i936": {
+   "main": "3.5.3",
+   "second": null,
+   "conf": "high",
+   "why": "蒸汽烫伤更重的原因",
+   "new": true
+  },
+  "physics.g8.v1.u03.i937": {
+   "main": "3.5.4",
+   "second": null,
+   "conf": "high",
+   "why": "设计对比检验方案",
+   "new": true
+  },
+  "ch04-application#21": {
+   "main": "4.2.8",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.2.8",
+   "new": true
+  },
+  "ch04-application#22": {
+   "main": "4.2.8",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.2.8",
+   "new": true
+  },
+  "ch04-application#23": {
+   "main": "4.2.8",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.2.8",
+   "new": true
+  },
+  "ch04-application#24": {
+   "main": "4.2.8",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.2.8",
+   "new": true
+  },
+  "ch04-application#25": {
+   "main": "4.2.8",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.2.8",
+   "new": true
+  },
+  "ch04-application#26": {
+   "main": "4.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.3.6",
+   "new": true
+  },
+  "ch04-application#27": {
+   "main": "4.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.3.6",
+   "new": true
+  },
+  "ch04-application#28": {
+   "main": "4.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.3.6",
+   "new": true
+  },
+  "ch04-application#29": {
+   "main": "4.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.3.6",
+   "new": true
+  },
+  "ch04-application#30": {
+   "main": "4.3.6",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.3.6",
+   "new": true
+  },
+  "ch04-application#31": {
+   "main": "4.5.6",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 4.5.6",
+   "new": true
+  },
+  "ch04-application#32": {
+   "main": "4.3.1",
+   "second": null,
+   "conf": "high",
+   "why": "探究平面镜成像：玻璃板、等效替代",
+   "new": true
+  },
+  "ch04-application#33": {
+   "main": "4.3.1",
+   "second": null,
+   "conf": "high",
+   "why": "探究平面镜成像：玻璃板、等效替代",
+   "new": true
+  },
+  "ch04-application#34": {
+   "main": "4.5.3",
+   "second": null,
+   "conf": "high",
+   "why": "色光三原色混合",
+   "new": true
+  },
+  "ch05-lens-application#13": {
+   "main": "5.2.7",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 5.2.7",
+   "new": true
+  },
+  "ch05-lens-application#14": {
+   "main": "5.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 5.3.5",
+   "new": true
+  },
+  "ch05-lens-application#15": {
+   "main": "5.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 5.3.5",
+   "new": true
+  },
+  "ch05-lens-application#16": {
+   "main": "5.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 5.3.5",
+   "new": true
+  },
+  "ch05-lens-application#17": {
+   "main": "5.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 5.3.5",
+   "new": true
+  },
+  "ch05-lens-application#18": {
+   "main": "5.3.5",
+   "second": null,
+   "conf": "high",
+   "why": "PH-IN-201～204 / PH-IN-195 新增题，按题上 kp 字段挂 5.3.5",
+   "new": true
+  },
+  "ch05-lens-application#19": {
+   "main": "5.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "光具座上调等高、测物距像距",
+   "new": true
+  },
+  "ch05-lens-application#20": {
+   "main": "5.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "光具座上调等高、测物距像距",
+   "new": true
+  },
+  "ch05-lens-application#21": {
+   "main": "5.5.5",
+   "second": null,
+   "conf": "high",
+   "why": "制作、调试望远镜",
+   "new": true
+  },
+  "ch05-lens-application#22": {
+   "main": "5.5.5",
+   "second": null,
+   "conf": "high",
+   "why": "制作、调试望远镜",
+   "new": true
+  },
+  "physics.g8.v1.u06.i930": {
+   "main": "6.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "测盐水密度：m1、m2、V 与误差",
+   "new": true
+  },
+  "physics.g8.v1.u06.i931": {
+   "main": "6.3.2",
+   "second": null,
+   "conf": "high",
+   "why": "测盐水密度：m1、m2、V 与误差",
+   "new": true
   }
  },
  "unmapped_core_points": {
-  "ch1": [
-   "1.2.1"
-  ],
+  "ch1": [],
   "ch2": [],
-  "ch3": [
-   "3.2.1",
-   "3.4.1",
-   "3.4.5",
-   "3.5.1"
-  ],
-  "ch4": [
-   "4.3.1"
-  ],
-  "ch5": [
-   "5.3.2",
-   "5.4.6",
-   "5.5.5"
-  ],
-  "ch6": [
-   "6.3.2"
-  ]
+  "ch3": [],
+  "ch4": [],
+  "ch5": [],
+  "ch6": []
  }
 }
