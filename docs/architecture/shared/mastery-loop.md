@@ -21,3 +21,17 @@
 
 ## 各科接入行
 EN-T-800/802、MA-204/205/208、CH-231/232、C-IN-284/285、PH-IN-196/198；接口合并后由各科线程接入。
+
+## 知识点编码：kp-map 与服务端对齐（总监 12-30）
+现状（代码核对）：
+- 数学：kp-map 的点本来就是服务端码 `math.g3.v1.uNN.kNNN`，无需映射；新增缺口点续编。
+- 英语：kp-map 用 `en.g3a.uNN.<part>.<slug>`，服务端和掌握记录用 `english.g3.v1.uNN.kNNN`，两套。
+- 化学：kp-map 用 `KP-001…`，服务端用 `chemistry.g9.v1.uNN.kNNN`，两套，kp-map 里没有对应关系。
+- 物理：kp-map 用教材序号 `ref`（如 1.1.1），服务端 `physics.g8.v1.uNN.kNNN`，两套；growth.dart 里的「来源键 p1～p9→k001～」是装备用的另一种对应，不等于教材点。
+- 语文：kp-map 以教材条目→productIds 为主，没有点编码；服务端 `chinese.g3.v1.uNN.kNNN` 与字词题库已有，须先给每个点编号再映射。
+
+统一做法（五科一样，单元考试也用同一份）：
+1. 服务端编码为准；每册一份映射 `docs/data/<科>-<版本册>-kp-idmap.json`：`{"subject","edition","map":[{"mapId","serviceId","class"}]}`，一对一，核心点（A 类）不合并。
+2. kp-map 里新增而服务端没有的点，在该单元已有最大 k 序号之后续编，不占用旧号。
+3. 检查：`python3 scripts/check_kp_idmap.py <映射文件> --kpmap <kp-map 文件>`（唯一性、格式、完整性）；英语、化学、物理已支持，语文待先编点号。
+4. 掌握记录、`SamePointQuestions`、课末登记复习、单元考试全部只用 serviceId；kp-map 的旧码只用来对教材。
