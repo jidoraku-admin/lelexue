@@ -1,3 +1,5 @@
+import 'exam/physics_exam.dart';
+import 'package:shared/exam.dart' show ExamReadiness, ExamScope;
 import 'dart:async';
 import 'dart:convert';
 
@@ -11,10 +13,12 @@ import 'package:shared/widgets/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/progress/resume_target.dart';
 import 'package:shared/progress/persistent_progress_storage.dart'
     show ProgressStorageHolder;
 
 import 'package:shared/explain/explain.dart';
+import 'package:shared/feedback/feedback.dart' show LearningLocation;
 
 import 'learn/learn_explain.dart';
 import 'physics_toast.dart';
@@ -218,6 +222,61 @@ class _PhysicsEntry extends StatefulWidget {
 typedef _Item = ({Key? key, String label, VoidCallback? onTap, int lesson});
 
 class _PhysicsEntryState extends State<_PhysicsEntry> {
+  // 课内玩法页顶部「学练闯」胶囊的登记（共用 LessonPhaseTabs）。
+  LessonPhaseNav? _phaseNav;
+  int _navCh = 0;
+  int _navLesson = 0;
+
+  LessonLampState _navStates() => _navLesson == 0
+      ? judgeLessonLamps(
+          const LessonLampFacts(learned: false, practiced: false, dared: false),
+        )
+      : _lampsOf(_navCh, _navLesson);
+
+  // 本课第一个还能进的闯关（slice）；没有则 null。
+  VoidCallback? _navDare() {
+    for (final s in PhysicsCatalog.current.unit(_navCh).steps) {
+      if (s.type != 'slice' || s.lesson != _navLesson) continue;
+      final level = SliceLevel.values.byName(s.level!);
+      if (_sliceOpen(_progress.slice, level)) return () => _open(level);
+    }
+    return null;
+  }
+
+  void _navOpen(LessonLampSlot slot) {
+    if (!mounted || _navLesson == 0) return;
+    switch (slot) {
+      case LessonLampSlot.learn:
+        _openLearn(_navCh, _navLesson);
+      case LessonLampSlot.practice:
+        break; // 已退回课页，本课的练习步骤就在这里。
+      case LessonLampSlot.dare:
+        _navDare()?.call();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_phaseNav == null) {
+      final route = ModalRoute.of(context);
+      _phaseNav = LessonPhaseNav(
+        states: _navStates,
+        open: _navOpen,
+        unlockAll: widget.unlockAll,
+        route: route,
+        enabled: () => _navLesson > 0 && !(route?.isCurrent ?? true),
+      );
+      LessonPhaseNav.install(_phaseNav!);
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_phaseNav != null) LessonPhaseNav.remove(_phaseNav!);
+    super.dispose();
+  }
+
   ChapterProgress _progress = const ChapterProgress();
   // 存储键带版本与册（PH-IN-25），目录加载后才能确定。
   late ChapterProgressRepository _repo;
@@ -284,9 +343,47 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     }
   }
 
+  /// 首页「继续学」带来的位置；进度与学习数据都读完后打开那一课（取一次）。
+  ResumeTarget? _resume;
+  bool _progressLoaded = false;
+
+  void _tryResume() {
+    final t = _resume;
+    if (t == null ||
+        !mounted ||
+        !_progressLoaded ||
+        !_catalogReady ||
+        _learn.isEmpty) {
+      return;
+    }
+    _resume = null;
+    final ch = t.unitNo;
+    if (ch < 1 || ch > physicsChapterCount || !_chapterOpen(ch)) return;
+    var lesson = t.lessonNo;
+    if (lesson == null) {
+      // 物理的知识点按章不按课：落到本章第一节还没学的课，都学过就回第一节。
+      final lessons = physicsLessons[ch]!.length;
+      int? firstWithData;
+      for (var l = 1; l <= lessons; l++) {
+        final k = lessonKey(ch, l);
+        if (!_learn.containsKey(k)) continue;
+        firstWithData ??= l;
+        if (!_learned(k)) {
+          lesson = l;
+          break;
+        }
+      }
+      lesson ??= firstWithData;
+    }
+    if (lesson == null || !_learn.containsKey(lessonKey(ch, lesson))) return;
+    _openLearn(ch, lesson);
+  }
+
   @override
   void initState() {
     super.initState();
+    _resume = ResumeRequest.take('physics');
+    LearningLocation.enterSubject('physics');
     PhysicsCatalog.ensureLoaded(edition: widget.edition, volume: widget.volume)
         .then((_) {
           _initRepos();
@@ -302,6 +399,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         })
         .then((d) {
           if (mounted) setState(() => _learn = d);
+          _tryResume();
           loadExplainScripts().then((m) {
             if (mounted) setState(() => _explain = m);
           });
@@ -346,6 +444,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         _repo.save(pulled);
       }
       widget.progressSync?.sync(_progress.toJson());
+    }).whenComplete(() {
+      _progressLoaded = true;
+      _tryResume();
     });
   }
 
@@ -572,6 +673,8 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   }
 
   Future<void> _openLearn(int ch, int lesson, {int screen = 0}) async {
+    _navCh = ch;
+    _navLesson = lesson;
     final k = lessonKey(ch, lesson);
     final data = _learn[k];
     if (data == null) return;
@@ -775,7 +878,22 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           ));
       }
     }
-    return [...steps, review, _boss(ch)];
+    // 点进任何一课内的入口，就记下「现在在 ch 章第几课」，进玩法页后顶部胶囊据此判定。
+    return [
+      for (final i in [...steps, review, _boss(ch)])
+        (
+          key: i.key,
+          label: i.label,
+          onTap: i.onTap == null
+              ? null
+              : () {
+                  _navCh = ch;
+                  _navLesson = i.lesson;
+                  return i.onTap!();
+                },
+          lesson: i.lesson,
+        ),
+    ];
   }
 
   // 第一章 P1–P4 闯关项：所在课由目录给出，顺序解锁。
@@ -824,21 +942,30 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   List<List<Widget>> _lessonBlocks(int ch, List<_Item> items) => [
     for (var l = 1; l <= physicsLessons[ch]!.length; l++)
       [
-        Padding(
-          padding: const EdgeInsets.only(top: 16),
-          child: _lessonTile(ch, l),
+        _locate(
+          ch,
+          l,
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: _lessonTile(ch, l),
+          ),
         ),
-        if (_learn.containsKey(lessonKey(ch, l))) _button(_learnItem(ch, l)),
+        if (_learn.containsKey(lessonKey(ch, l)))
+          _locate(ch, l, _button(_learnItem(ch, l))),
         for (final i in items.where((i) => i.lesson == l))
-          _button(
-            _practiceLocked(ch, l)
-                ? (
-                    key: i.key,
-                    label: i.label + _h('learnFirstSuffix'),
-                    onTap: null,
-                    lesson: i.lesson,
-                  )
-                : i,
+          _locate(
+            ch,
+            l,
+            _button(
+              _practiceLocked(ch, l)
+                  ? (
+                      key: i.key,
+                      label: i.label + _h('learnFirstSuffix'),
+                      onTap: null,
+                      lesson: i.lesson,
+                    )
+                  : i,
+            ),
           ),
       ],
   ];
@@ -858,13 +985,94 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           ),
         ),
       ),
-      _button(i),
+      _locate(ch, 0, _button(i)),
     ],
     for (final i in items.where((i) => i.lesson == 0 && !_isReview(i)))
-      _button(i),
+      _locate(ch, 0, _button(i)),
   ];
 
+  /// 手指按下时先记下当前学习位置（章=单元、课；章末项记为「<单元>-end」），之后任何页面里的「报告问题」据此补单元、课。
+  Widget _locate(int ch, int l, Widget child) => Listener(
+    behavior: HitTestBehavior.translucent,
+    onPointerDown: (_) {
+      final unit = 'ch${ch.toString().padLeft(2, '0')}';
+      // 章末的复习、Boss 等不属于某一课：课记为「<单元>-end」，反馈里不留空。
+      LearningLocation.enterLesson(
+        'physics',
+        unit,
+        l == 0 ? '$unit-end' : '$unit-l$l',
+      );
+    },
+    child: child,
+  );
+
   bool _isReview(_Item i) => '${i.key}'.contains('entry-review-');
+
+  // 考试：本课「学」「练」两盏灯都亮才算够开考（≈2★）；没到不锁，只提示。
+  bool _lessonReadyForExam(int ch, int l) {
+    final lamps = _lampsOf(ch, l);
+    return lamps.learn && lamps.practice;
+  }
+
+  ExamReadiness _examReadiness(Iterable<int> chapters) => physicsExamReadiness(
+    chapters: chapters,
+    lessonReady: _lessonReadyForExam,
+    lessonCount: (ch) => physicsLessons[ch]!.length,
+    unlockAll: widget.unlockAll,
+  );
+
+  Future<void> _openExam(ExamScope scope, String title) async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final spec = await loadPhysicsExamSpec();
+      final unitIds = [for (final u in spec.unitsIn(scope)) u.unitId];
+      final bank = await loadPhysicsExamBank(unitIds);
+      if (!mounted) return;
+      if (bank.isEmpty || unitIds.isEmpty) {
+        messenger.showSnackBar(const SnackBar(content: Text('这场考试还在准备')));
+        return;
+      }
+      final chapters = [
+        for (var ch = 1; ch <= physicsChapterCount; ch++)
+          if (unitIds.contains(PhysicsCatalog.current.unitKey(ch))) ch,
+      ];
+      await openPhysicsExam(
+        context,
+        userId: widget.userId,
+        storage: widget.storage,
+        scope: scope,
+        title: title,
+        spec: spec,
+        bank: bank,
+        readiness: _examReadiness(chapters),
+        onStudyLesson: (key) {
+          for (final ch in chapters) {
+            for (var l = 1; l <= physicsLessons[ch]!.length; l++) {
+              if (lessonKey(ch, l) == key) {
+                if (_learn.containsKey(key)) _openLearn(ch, l);
+                return;
+              }
+            }
+          }
+        },
+      );
+    } catch (_) {
+      messenger.showSnackBar(const SnackBar(content: Text('考试暂时打不开，请稍后再试')));
+    }
+  }
+
+  Widget _examButton(Key key, String label, ExamScope scope, String title) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: Align(
+      alignment: Alignment.centerLeft,
+      child: LxButton.secondary(
+        key: key,
+        label: label,
+        expand: false,
+        onPressed: () => _openExam(scope, title),
+      ),
+    ),
+  );
 
   // 三盏灯统一走共享判定（PH-IN-155）：闯灯只看本课的闯关（slice）步骤是否全部通过，
   // 本课没有闯关则没有闯灯；整章 Boss 不再算到每一课上。
@@ -883,6 +1091,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         learned: _learned(k),
         practiced: practiced,
         dared: slices.isNotEmpty && slices.every(_progress.slice.isPassed),
+        hasLearn: _learn.containsKey(k),
         hasDare: slices.isNotEmpty,
       ),
     );
@@ -912,10 +1121,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       key: Key('lesson-$ch-$l'),
       subject: 'physics',
       title: _lessonHeading(ch, l),
-      thumbnail: SvgPicture.asset(
-        PhysicsCatalog.current.thumbAsset(ch),
-        fit: BoxFit.cover,
-        placeholderBuilder: (_) => const SizedBox.shrink(),
+      thumbnail: SceneAssets.unitThumb(
+        'physics',
+        ch,
+        fallback: SvgPicture.asset(
+          PhysicsCatalog.current.thumbAsset(ch),
+          fit: BoxFit.cover,
+          placeholderBuilder: (_) => const SizedBox.shrink(),
+        ),
       ),
       status: switch (lamps.status) {
         LessonLampStatus.done => UnitStatus.done,
@@ -1031,7 +1244,18 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       lastLearned: _progress.bosses.isEmpty
           ? null
           : _chapterName(_progress.bosses.last),
-      onContinue: target?.onTap ?? () {},
+      onContinue: () {
+        // 直达的步骤也要记位置，之后页面里的「报告问题」才带单元和课。
+        final t = target;
+        if (t == null) return;
+        final unit = 'ch${ch.toString().padLeft(2, '0')}';
+        LearningLocation.enterLesson(
+          'physics',
+          unit,
+          t.lesson == 0 ? '$unit-end' : '$unit-l${t.lesson}',
+        );
+        t.onTap?.call();
+      },
     );
   }
 
@@ -1160,8 +1384,22 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                         ),
                       _unitLearned(ch),
                       ..._lessonSections(ch, _itemsOf(ch, data)),
+                      _examButton(
+                        Key('entry-unit-exam-$ch'),
+                        '单元测试',
+                        ExamScope.unit(PhysicsCatalog.current.unitKey(ch)),
+                        '${_chapterName(ch)} 单元测试',
+                      ),
                     ],
                   ],
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      _examButton(const Key('entry-midterm-exam'), '期中考试', const ExamScope.midterm(), '期中考试'),
+                      _examButton(const Key('entry-final-exam'), '期末考试', const ExamScope.final_(), '期末考试'),
+                    ],
+                  ),
                 ],
               ),
             ),

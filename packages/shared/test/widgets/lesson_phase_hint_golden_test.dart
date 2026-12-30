@@ -8,9 +8,9 @@ void main() {
   for (final s in [const Size(360, 640), const Size(1280, 900)]) {
     testWidgets('golden 学练闯提示 ${s.width.toInt()}', (tester) async {
       tester.view.devicePixelRatio = 1;
-      await tester.binding.setSurfaceSize(s);
+      tester.view.physicalSize = s;
       addTearDown(tester.view.resetDevicePixelRatio);
-      addTearDown(() => tester.binding.setSurfaceSize(null));
+      addTearDown(tester.view.resetPhysicalSize);
       await tester.pumpWidget(MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: UiTokens.theme(),

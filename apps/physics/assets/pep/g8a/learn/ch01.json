@@ -9,32 +9,10 @@
       "screens": [
         {
           "type": "phenomenon",
-          "figure": "art/ch01.svg",
+          "scene": "ch01-l1",
+          "figure": "code:ch01_ruler_read",
           "shotKey": "K1",
-          "text": "小灯想量一量课桌多长。同一把尺，有人读 60.1 厘米，有人读 60.3 厘米。到底谁对？先看看尺子上的格子，再看看尺是怎么放的。",
-          "visual": {
-            "template": "drag_param",
-            "data": {
-              "label": "木块右端对着的刻线",
-              "unit": "cm",
-              "min": 0,
-              "max": 10,
-              "step": 0.1,
-              "initial": 5.2,
-              "readouts": [
-                {
-                  "label": "读数（左端对零刻线）",
-                  "expr": "x",
-                  "unit": "cm"
-                },
-                {
-                  "label": "换算成毫米",
-                  "expr": "x*10",
-                  "unit": "mm"
-                }
-              ]
-            }
-          }
+          "text": "灯灯想量一量课桌多长。同一把尺，有人读 60.1 厘米，有人读 60.3 厘米。到底谁对？先看看尺子上的格子，再看看尺是怎么放的。"
         },
         {
           "type": "sim",
@@ -44,33 +22,11 @@
         {
           "type": "card",
           "text": "分度值：尺上最小一格代表的长度。用尺先看零刻线、量程和分度值；尺要放正，有刻度的一边紧靠物体；视线正对刻线；记录要带单位。",
-          "visual": {
-            "template": "drag_param",
-            "data": {
-              "label": "尺的分度值",
-              "unit": "mm",
-              "min": 1,
-              "max": 10,
-              "step": 1,
-              "initial": 1,
-              "readouts": [
-                {
-                  "label": "10 cm 长的尺一共有",
-                  "expr": "100/x",
-                  "unit": "格"
-                },
-                {
-                  "label": "最小能读到",
-                  "expr": "x",
-                  "unit": "mm"
-                }
-              ]
-            }
-          }
+          "figure": "code:ch01_ruler_scale"
         },
         {
           "type": "card",
-          "text": "测量就是把待测的量和一个公认的标准量（单位）比较，长度、时间、速度都是物理量。长度单位要会换：1 km = 1000 m，1 m = 10 dm = 100 cm = 1000 mm，1 mm = 1000 μm，1 μm = 1000 nm。拓展：没有尺时，可以先量出一拃、一步等身体部位的长度，再用它估测；国际单位制中长度的基本单位是米（m），时间的基本单位是秒（s）。",
+          "text": "测量就是把待测的量和一个公认的标准量（单位）比较，长度、时间、速度都是物理量。长度单位要会换：1 km = 1000 m，1 m = 10 dm = 100 cm = 1000 mm，1 mm = 1000 μm，1 μm = 1000 nm。国际单位制中长度的基本单位是米（m），时间的基本单位是秒（s）。拓展：没有尺时，可以先量出一拃、一步等身体部位的长度，再用它估测。测作业本的长、宽、厚，要分别按尺的使用规则量，每个数都带单位。太小或不好直接量的长度，可以换个办法。累积法：把许多相同的小量叠在一起，量出总长再除以个数，例如 100 张纸叠起来量总厚度，除以 100 得一张纸的厚度。辅助法：借别的物体把难量的长度变成好量的，例如把细铜丝在铅笔上紧密绕若干圈，量线圈总长再除以圈数得直径；曲线的长度（如硬币周长）可用细线绕一圈，再拉直去量。",
           "visual": {
             "template": "drag_param",
             "data": {
@@ -98,34 +54,13 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "code:ch01_unit_ladder"
         },
         {
           "type": "card",
           "text": "时间的单位有 h、min、s：1 h = 60 min，1 min = 60 s。古代用日晷、沙漏计时，现在用石英钟、电子表和秒表；第一次用秒表，先按按钮练习，观察指针怎么走，再正式测时间。",
-          "visual": {
-            "template": "drag_param",
-            "data": {
-              "label": "时间",
-              "unit": "min",
-              "min": 0,
-              "max": 10,
-              "step": 0.5,
-              "initial": 3,
-              "readouts": [
-                {
-                  "label": "等于",
-                  "expr": "x*60",
-                  "unit": "s"
-                },
-                {
-                  "label": "等于",
-                  "expr": "x/60",
-                  "unit": "h"
-                }
-              ]
-            }
-          }
+          "figure": "code:ch01_clock"
         },
         {
           "type": "card",
@@ -148,7 +83,8 @@
                 }
               ]
             }
-          }
+          },
+          "figure": "code:ch01_repeat"
         },
         {
           "type": "check",
@@ -182,7 +118,7 @@
               ]
             }
           },
-          "figure": "art/ch01.svg"
+          "figure": "code:ch01_sight"
         },
         {
           "type": "keypoints",
@@ -207,7 +143,7 @@
               }
             }
           },
-          "figure": "art/ch01.svg"
+          "figure": "code:ch01_ruler_scale"
         }
       ]
     },
@@ -217,45 +153,20 @@
       "screens": [
         {
           "type": "phenomenon",
-          "figure": "art/ch01.svg",
+          "scene": "ch01-l2",
+          "figure": "code:ch01_frame_faster",
           "shotKey": "K3",
-          "text": "小灯坐在行驶的列车里，看着旁边的列车，觉得自己在后退，可站台明明没动。是谁在动？",
-          "visual": {
-            "template": "compare",
-            "data": {
-              "a": {
-                "label": "以旁边的列车为参照物",
-                "text": "我和旁边的列车位置在变，觉得自己在后退"
-              },
-              "b": {
-                "label": "以站台为参照物",
-                "text": "我的位置和站台没有变化，站台没动"
-              }
-            }
-          }
+          "text": "灯灯坐在行驶的列车里，看着旁边的列车，觉得自己在后退，可站台明明没动。是谁在动？"
         },
         {
           "type": "sim",
-          "simId": "ch01_frame",
-          "text": "选一个参照物：站台、座位、窗外的树、旁边同速的列车。先猜你是动还是静，再看结果。"
+          "text": "选一个参照物：站台、座位、窗外的树、旁边同速的列车。先猜你是动还是静，再看结果。",
+          "figure": "code:ch01_frame_same"
         },
         {
           "type": "card",
           "text": "说一个物体动不动，要先选一个参照物。选的参照物不同，说法可以不同。",
-          "visual": {
-            "template": "compare",
-            "data": {
-              "a": {
-                "label": "以路边的树为参照物",
-                "text": "汽车的位置在变，汽车是运动的"
-              },
-              "b": {
-                "label": "以车里的乘客为参照物",
-                "text": "汽车和乘客位置不变，汽车是静止的"
-              }
-            }
-          },
-          "figure": "art/ch01.svg"
+          "figure": "code:ch01_frame_car"
         },
         {
           "type": "check",
@@ -289,7 +200,7 @@
               ]
             }
           },
-          "figure": "art/ch01.svg"
+          "figure": "code:ch01_frame_quiz"
         },
         {
           "type": "keypoints",
@@ -313,7 +224,7 @@
               }
             }
           },
-          "figure": "art/ch01.svg"
+          "figure": "code:ch01_frame_same"
         }
       ]
     },
@@ -323,60 +234,21 @@
       "screens": [
         {
           "type": "phenomenon",
-          "figure": "art/ch01.svg",
+          "scene": "ch01-l3",
+          "figure": "code:ch01_race",
           "shotKey": "K4",
-          "text": "红车和蓝车在赛道上赛跑，谁快？有时时间相同比路程，有时路程相同比时间，还有两样都不同的呢？",
-          "visual": {
-            "template": "drag_param",
-            "data": {
-              "label": "同样用时 10 s，跑的路程",
-              "unit": "m",
-              "min": 0,
-              "max": 100,
-              "step": 5,
-              "initial": 50,
-              "readouts": [
-                {
-                  "label": "速度",
-                  "expr": "x/10",
-                  "unit": "m/s"
-                }
-              ]
-            }
-          }
+          "text": "红车和蓝车在赛道上赛跑，谁快？有时时间相同比路程，有时路程相同比时间，还有两样都不同的呢？"
         },
         {
           "type": "sim",
-          "simId": "ch01_speed_compare",
-          "text": "选一种比赛，先猜哪辆车快，再点「看结果」，核对「路程 ÷ 时间」算出的速度。"
+          "text": "选一种比赛，先猜哪辆车快，再点「看结果」，核对「路程 ÷ 时间」算出的速度。",
+          "figure": "code:ch01_race_choose"
         },
         {
           "type": "card",
           "formula": "v = s / t",
-          "text": "速度等于路程除以时间。10 秒走 5 米，速度是 0.5 米每秒，也就是每秒走 0.5 米。速度的单位有 m/s 和 km/h，1 m/s = 3.6 km/h。",
-          "visual": {
-            "template": "drag_param",
-            "data": {
-              "label": "跑 5 m 所用的时间",
-              "unit": "s",
-              "min": 1,
-              "max": 20,
-              "step": 1,
-              "initial": 10,
-              "readouts": [
-                {
-                  "label": "速度 v = s / t",
-                  "expr": "5/x",
-                  "unit": "m/s"
-                },
-                {
-                  "label": "换算成",
-                  "expr": "5/x*3.6",
-                  "unit": "km/h"
-                }
-              ]
-            }
-          }
+          "text": "速度等于路程除以时间。10 秒走 5 米，速度是 0.5 米每秒，也就是每秒走 0.5 米。速度的单位有 m/s 和 km/h，1 m/s = 3.6 km/h。拓展：汽车上的速度表直接显示此刻的速度，读数时先看单位（km/h 还是 m/s），再看指针对着的刻度。常见速度的数量级：人步行约 1 m/s，骑自行车约 5 m/s，高速公路上的小汽车约 30 m/s，客机约 250 m/s；估一估数量级，能检查算出的速度合不合理。",
+          "figure": "code:ch01_uniform_run"
         },
         {
           "type": "card",
@@ -386,36 +258,20 @@
             "data": {
               "a": {
                 "label": "匀速直线运动",
-                "text": "每隔相同时间，走过的路程相等"
+                "text": "任意相等的时间内，路程都相等"
               },
               "b": {
                 "label": "变速直线运动",
-                "text": "每隔相同时间，走过的路程不相等"
+                "text": "相等的时间内，路程不总相等"
               }
             }
-          }
+          },
+          "figure": "code:ch01_motion_kind"
         },
         {
           "type": "card",
           "text": "变速运动可以用平均速度粗略描述：总路程除以总时间，它只表示这段路程内平均有多快，不代表每一刻的速度。导航里“两地车程 1 小时”只说明走完全程用了约 1 小时，路上可快可慢，算出的是平均快慢。",
-          "visual": {
-            "template": "drag_param",
-            "data": {
-              "label": "跑完 100 m 所用的时间",
-              "unit": "s",
-              "min": 5,
-              "max": 25,
-              "step": 1,
-              "initial": 20,
-              "readouts": [
-                {
-                  "label": "平均速度",
-                  "expr": "100/x",
-                  "unit": "m/s"
-                }
-              ]
-            }
-          }
+          "figure": "code:ch01_average_speed"
         },
         {
           "type": "check",
@@ -430,24 +286,7 @@
             "answer": 0,
             "replayScreen": 2
           },
-          "visual": {
-            "template": "drag_param",
-            "data": {
-              "label": "10 s 内走过的路程",
-              "unit": "m",
-              "min": 0,
-              "max": 100,
-              "step": 5,
-              "initial": 50,
-              "readouts": [
-                {
-                  "label": "速度 v = s / t",
-                  "expr": "x/10",
-                  "unit": "m/s"
-                }
-              ]
-            }
-          }
+          "figure": "code:ch01_check_run"
         },
         {
           "type": "keypoints",
@@ -478,7 +317,7 @@
               ]
             }
           },
-          "figure": "art/ch01.svg"
+          "figure": "code:ch01_uniform_run"
         }
       ]
     },
@@ -488,27 +327,9 @@
       "screens": [
         {
           "type": "phenomenon",
-          "figure": "art/ch01.svg",
+          "figure": "code:ch01_incline_watch",
           "shotKey": "K6",
-          "text": "小车从斜面顶端滑下来，越滑越快。想知道它全程有多快，得量哪两样东西？",
-          "visual": {
-            "template": "drag_param",
-            "data": {
-              "label": "小车滑下的时间",
-              "unit": "s",
-              "min": 1,
-              "max": 10,
-              "step": 0.5,
-              "initial": 4,
-              "readouts": [
-                {
-                  "label": "全程 2 m 的平均速度",
-                  "expr": "2/x",
-                  "unit": "m/s"
-                }
-              ]
-            }
-          }
+          "text": "小车从斜面顶端滑下来，越滑越快。想知道它全程有多快，得量哪两样东西？"
         },
         {
           "type": "sim",
@@ -519,24 +340,7 @@
           "type": "card",
           "formula": "v = s / t",
           "text": "测速度要用刻度尺量路程、用秒表测时间，再用 v = s / t 算。小车的速度算出来是平均速度。计算要按格式写：先写公式 v = s / t，再代入带单位的数，最后结果也带单位，例如 v = 1800 m / 300 s = 6 m/s。高速公路的区间测速也是这个道理：记下车通过两个监测点的时间，用两点间的路程除以时间，得到的平均速度超过限速就算超速。拓展：现在也可以用传感器配合电脑测速度；超声波测距是向目标发出超声波，测出声音往返的时间，再用声速算出距离。小车从斜面顶端滑到底端，上半段的平均速度和全程的平均速度一般不同：分别量出上半段、全程的路程和对应时间，各算一次 v = s / t，不能把两段速度直接相加再平均。",
-          "visual": {
-            "template": "drag_param",
-            "data": {
-              "label": "斜面全程路程",
-              "unit": "m",
-              "min": 0,
-              "max": 5,
-              "step": 0.1,
-              "initial": 1.2,
-              "readouts": [
-                {
-                  "label": "用时 4 s 的平均速度",
-                  "expr": "x/4",
-                  "unit": "m/s"
-                }
-              ]
-            }
-          }
+          "figure": "code:ch01_incline_measure"
         },
         {
           "type": "check",
@@ -570,7 +374,7 @@
               ]
             }
           },
-          "figure": "art/ch01.svg"
+          "figure": "code:ch01_incline_quiz"
         },
         {
           "type": "keypoints",
@@ -595,7 +399,7 @@
               }
             }
           },
-          "figure": "art/ch01.svg"
+          "figure": "code:ch01_incline_measure"
         }
       ]
     }

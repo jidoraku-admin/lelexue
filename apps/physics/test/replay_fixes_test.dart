@@ -45,6 +45,8 @@ void main() {
     );
     await t.binding.setSurfaceSize(const Size(390, 2000));
     await t.pumpWidget(MaterialApp(home: DensityLabPage(data: d)));
+    // 手机上托盘与第 1 格可能隔着一屏：页面上写明点选办法，不必边拖边滚。
+    expect(find.textContaining('先点一个步骤，再点要放的格子'), findsOneWidget);
     // 故意把第 2、3 步对调。
     final order = ['s1', 's3', 's2', 's4', 's5'];
     final slots = ['s1', 's2', 's3', 's4', 's5'];

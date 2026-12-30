@@ -3,7 +3,7 @@
     "format": "question-model v1（单元测试专用题，MA-201，决定 0096）",
     "subject": "math",
     "unit": "第 5 单元 线和角",
-    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；每个知识点 3 题，共 27 题"
+    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；每个知识点 3 题，共 33 题（MA-202 补缺口点题）"
   },
   "items": [
     {
@@ -1185,6 +1185,270 @@
       },
       "explanation": {
         "text": "三角尺有 3 个角，1 个直角，其余 2 个都比直角小，是锐角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.e028",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "把一个角的两条边都画得更长，这个角的大小会怎样？"
+      },
+      "options": [
+        {
+          "text": "变大"
+        },
+        {
+          "text": "变小"
+        },
+        {
+          "text": "不变"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "角的大小只看两条边张开的大小，和边画得多长没有关系。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.e029",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "判断：角的两条边画得越长，这个角就越大。这句话对吗？"
+      },
+      "options": [
+        {
+          "text": "对"
+        },
+        {
+          "text": "不对"
+        },
+        {
+          "text": "不一定"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "角的大小只和张口大小有关，与边的长短无关。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.e030",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用放大镜看一个角，角的两条边看起来变长了。这个角的大小怎样？"
+      },
+      "options": [
+        {
+          "text": "比原来小"
+        },
+        {
+          "text": "比原来大"
+        },
+        {
+          "text": "和原来一样大"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "放大镜只是把边看起来变长，两条边张开的大小没变，所以角的大小不变。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.e031",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一张纸上画了两条相交的直线，交点周围一共有几个角？"
+      },
+      "options": [
+        {
+          "text": "3 个"
+        },
+        {
+          "text": "4 个"
+        },
+        {
+          "text": "2 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "两条直线相交，交点处一共组成 4 个角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.e032",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "把两条相交的直线中的一条擦掉，剩下的图形里还有角吗？"
+      },
+      "options": [
+        {
+          "text": "没有角了，只剩一条直线"
+        },
+        {
+          "text": "还有 2 个角"
+        },
+        {
+          "text": "还有 4 个角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "角要有一个顶点和两条射线；只剩一条直线，就没有角了。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.e033",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "把两支笔交叉摆成“十”字，交叉的地方有几个角？"
+      },
+      "options": [
+        {
+          "text": "2 个"
+        },
+        {
+          "text": "4 个"
+        },
+        {
+          "text": "3 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "examPool": true
+      },
+      "explanation": {
+        "text": "两支笔交叉，像两条直线相交，交叉处组成 4 个角。"
       },
       "source": {
         "origin": "original",

@@ -133,7 +133,7 @@ class _StoryPageState extends State<StoryPage> {
         targetId: 'story',
         kind: FeedbackTargetKind.game,
       ),
-      phase: 1,
+      phase: 2, // CH-262：剧情是「闯」，不是「练」
       step: _index + 1,
       total: lines.length,
       onClose: () => Navigator.of(context).maybePop(),
@@ -142,12 +142,6 @@ class _StoryPageState extends State<StoryPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              '${_index + 1} / ${lines.length}',
-              key: const ValueKey('story-progress'),
-              style: const TextStyle(color: LxColors.text),
-            ),
-            const SizedBox(height: 12),
             // 配图（CH-03-e、CH-50）：第 N 章第 k 句对应 art/story/chN/N-k.svg。
             Expanded(
               flex: 3,

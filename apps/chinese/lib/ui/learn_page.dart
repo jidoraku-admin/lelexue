@@ -445,6 +445,9 @@ class _LearnPageState extends State<LearnPage> {
       report: chineseReportButton(
         targetId: 'learn',
         kind: FeedbackTargetKind.game,
+        // 带上课和第几屏：反馈收到后能对到具体哪一屏（单元由学习位置补）。
+        lesson: '${widget.lesson.lesson}',
+        sceneId: () => 'learn:s${_i + 1}',
       ),
       phase: 0,
       step: _i + 1,
@@ -455,27 +458,20 @@ class _LearnPageState extends State<LearnPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                Text(
-                  '${_i + 1} / $_count',
-                  key: const ValueKey('learn-progress'),
-                  style: const TextStyle(color: LxColors.textSecondary),
-                ),
-                const Spacer(),
-                // 末屏就是要点，不再显示「跳到要点」。
-                if (!_isSummary)
-                  TextButton(
-                    key: const ValueKey('learn-skip'),
-                    onPressed: () => _go(_count - 1),
-                    style: TextButton.styleFrom(
-                      minimumSize: const Size(64, 44),
-                      foregroundColor: LxColors.textSecondary,
-                    ),
-                    child: const Text('跳到要点'),
+            // 进度只在页头显示一处；末屏就是要点，不再显示「跳到要点」。
+            if (!_isSummary)
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  key: const ValueKey('learn-skip'),
+                  onPressed: () => _go(_count - 1),
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(64, 44),
+                    foregroundColor: LxColors.textSecondary,
                   ),
-              ],
-            ),
+                  child: const Text('跳到要点'),
+                ),
+              ),
             const SizedBox(height: 12),
             Expanded(
               // CH-141：内容靠上排，顶部不留大块空白（原 CH-91 垂直居中会把内容推到屏中）。
@@ -678,6 +674,7 @@ class KnowledgeCardBookPage extends StatelessWidget {
       report: chineseReportButton(
         targetId: 'learn',
         kind: FeedbackTargetKind.game,
+        sceneId: () => 'learn:cards',
       ),
       phase: 0,
       onClose: () => Navigator.maybeOf(context)?.maybePop(),

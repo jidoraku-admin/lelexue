@@ -10,6 +10,7 @@ import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'math_settlement.dart';
 import 'pairing_judge.dart';
+import 'math_verdict.dart';
 
 String pairingFeedback(PairingItem item, Set<(int, int)> chosen, {int? total}) {
   final r = judgePairing(item, chosen);
@@ -227,6 +228,16 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
             key: const Key('pairing-prompt'),
             style: const TextStyle(fontSize: 20),
           ),
+          // MA-303：说明行和场数跟题干一起固定在上面；答错后反馈滚入可见时，
+          // 它们不再被滚到题干下面只露半截（360×640）。
+          if (item.mode != PairingMode.product) ...[
+            const SizedBox(height: 4),
+            Text(
+              _pickA == null ? '点一队，再点另一队，连一条线＝比一场。' : '再点另一队，和它连线。',
+              key: const Key('pairing-guide'),
+            ),
+            Text('已连出 ${_chosen.length} 场', key: const Key('pairing-count')),
+          ],
         ],
       ),
       content: Column(
@@ -234,26 +245,31 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
           if (item.mode == PairingMode.product)
             ..._productBody(item)
           else ...[
-            Text(
-              _pickA == null ? '点一队，再点另一队，连一条线＝比一场。' : '再点另一队，和它连线。',
-              key: const Key('pairing-guide'),
-            ),
-            Text('已连出 ${_chosen.length} 场', key: const Key('pairing-count')),
             const SizedBox(height: 8),
             _teamGraph(item),
           ],
           if (_feedback != null) ...[
             const SizedBox(height: 8),
             MathEnsureVisible(
-              child: Text(_feedback!, key: const Key('pairing-feedback')),
+              child: (_solved || _checked)
+                  ? MathVerdict(
+                      ok: _solved,
+                      child: Text(
+                        _feedback!,
+                        key: const Key('pairing-feedback'),
+                      ),
+                    )
+                  : Text(_feedback!, key: const Key('pairing-feedback')),
             ),
             if (!_solved && _checked && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('pairing-hint')),
             if (!_solved && _checked && widget.onBackToLearn != null)
-              LxButton.secondary(
-                key: const Key('pairing-learn'),
-                label: '回去看讲解',
-                onPressed: widget.onBackToLearn,
+              MathEnsureVisible(
+                child: LxButton.secondary(
+                  key: const Key('pairing-learn'),
+                  label: '回去看讲解',
+                  onPressed: widget.onBackToLearn,
+                ),
               ),
           ],
         ],
@@ -328,9 +344,21 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
                     ),
                   ),
                   child: Center(
+                    // MA-302：字色随底色深浅取黑或白，红/蓝底上也看得清。
                     child: Text(
                       item.groupA[i],
-                      style: const TextStyle(fontSize: 13),
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color:
+                            _garmentColor(
+                                  item.groupA[i],
+                                  i,
+                                ).computeLuminance() <
+                                0.45
+                            ? const Color(0xFFFFFFFF)
+                            : const Color(0xDD000000),
+                      ),
                     ),
                   ),
                 ),
@@ -503,7 +531,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('├─'),
+          const ExcludeSemantics(child: Text('├─')),
           CustomPaint(
             size: const Size(28, 28),
             painter: _GarmentPainter(
@@ -513,7 +541,7 @@ class _PairingPracticePageState extends State<PairingPracticePage> {
               color: _garmentColor(item.groupA[i], i),
             ),
           ),
-          const Text('─┬'),
+          const ExcludeSemantics(child: Text('─┬')),
           Expanded(
             child: Wrap(
               spacing: 6,

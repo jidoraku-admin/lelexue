@@ -157,7 +157,11 @@ String rotateForChallenge(String source) {
   }
 }
 
-String starText(int stars) => '★' * stars + '☆' * (2 - stars);
+/// 课行星星：只画 2 颗，2 颗就是本课满星；3★ 暂未启用，页面上不提（总监 12-30 裁定）。
+String starText(int stars) {
+  final s = stars.clamp(0, 2);
+  return '★' * s + '☆' * (2 - s);
+}
 
 /// 单元页：课列表。
 class LessonListPage extends StatefulWidget {
@@ -178,8 +182,12 @@ class LessonListPage extends StatefulWidget {
     this.onRecycle,
     this.storyFilm,
     this.storyBackendFactory,
+    this.initialLesson,
     this.openExam,
   });
+
+  /// 首页「继续学」直达：单元页一加载完就打开这一课（课序号，从 1 起）；找不到这一课就停在课列表。
+  final int? initialLesson;
 
   /// 单元测试入口（MA-201）：为空或本单元未开放时不显示卡片。
   final void Function(MathExamLaunch launch)? openExam;
@@ -232,7 +240,22 @@ class _LessonListPageState extends State<LessonListPage> {
     super.initState();
     // 当前学习位置（反馈入口据此补单元、课）。
     LearningLocation.enterUnit('math', '${widget.unitNo}');
-    _loadLearn();
+    _loadLearn().then((_) => _openInitialLesson());
+  }
+
+  Future<void> _openInitialLesson() async {
+    final n = widget.initialLesson;
+    if (n == null) return;
+    try {
+      final catalog = await _catalog;
+      if (!mounted) return;
+      final lesson = lessonsOfUnit(widget.unitNo)
+          .where((l) => l.lessonNo == n)
+          .firstOrNull;
+      if (lesson != null) _openLesson(catalog, lesson);
+    } catch (_) {
+      // 读不到就停在课列表。
+    }
   }
 
   Future<void> _loadLearn() async {
@@ -624,6 +647,19 @@ List<LessonStepKind> orderStepsForLesson(
   ];
 }
 
+/// 「闯」地图上的关：本课全部操作玩法（最多 [kMaxChallengeStages] 关，不静默截断声明过的玩法）；
+/// 没有操作玩法时闯＝应用挑战，没有应用挑战就用全部步骤。
+const int kMaxChallengeStages = 6;
+
+List<LessonStepKind> challengeKindsOf(List<LessonStepKind> steps) {
+  final ops = steps.where((k) => !_isChoiceStep(k)).toList();
+  // 没有操作玩法时闯＝应用挑战（不再把基础练习同一套题当闯）。
+  final choice = steps.contains(LessonStepKind.apply)
+      ? [LessonStepKind.apply]
+      : steps;
+  return (ops.isEmpty ? choice : ops).take(kMaxChallengeStages).toList();
+}
+
 class _LessonStepsPageState extends State<LessonStepsPage> {
   @override
   void initState() {
@@ -641,6 +677,44 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
     widget.learned?.call() ?? const <String>{},
   );
 
+  // 课内玩法页顶部「学练闯」胶囊的登记（共用 LessonPhaseTabs）：
+  // 没有学习数据的课，「学」不存在，练习不拦。
+  LessonPhaseNav? _nav;
+
+  LessonLampState _navStates() {
+    final l = widget.lesson;
+    final done = widget.learned?.call() ?? const <String>{};
+    final stars = widget.starsOf?.call() ?? 0;
+    return judgeLessonLamps(
+      LessonLampFacts(
+        learned: done.contains(learnLessonId(l)),
+        practiced: stars >= 1 || done.contains(practiceDoneId(l)),
+        dared: stars >= 2 || done.contains(dareDoneId(l)),
+        hasLearn: widget.learn != null,
+      ),
+    );
+  }
+
+  void _navOpen(LessonLampSlot slot) {
+    if (!mounted) return;
+    final lesson = widget.lesson;
+    final steps = orderStepsForLesson(lesson, widget.catalog.stepsOf(lesson));
+    switch (slot) {
+      case LessonLampSlot.learn:
+        if (widget.learn != null) _openLearn();
+      case LessonLampSlot.practice:
+        if (steps.isNotEmpty) {
+          _openStepFlow(
+            lesson,
+            steps,
+            mainGameKind(lesson, steps) ?? steps.first,
+          );
+        }
+      case LessonLampSlot.dare:
+        if (steps.isNotEmpty) _openChallenge(lesson, steps);
+    }
+  }
+
   // 结算后先交给上层记事实，再重建本页，行上的 ✓ 当场出现（刷新后由持久化的事实还原）。
   void _onSettled(LessonSpec lesson, {required bool dare}) {
     widget.onSettled?.call(lesson, dare: dare);
@@ -653,6 +727,15 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    if (_nav == null) {
+      _nav = LessonPhaseNav(
+        states: _navStates,
+        open: _navOpen,
+        unlockAll: widget.unlockAll,
+        route: ModalRoute.of(context),
+      );
+      LessonPhaseNav.install(_nav!);
+    }
     final a = ModalRoute.of(context)?.secondaryAnimation;
     if (identical(a, _covered)) return;
     _covered?.removeStatusListener(_onCoverStatus);
@@ -665,6 +748,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
 
   @override
   void dispose() {
+    if (_nav != null) LessonPhaseNav.remove(_nav!);
     _covered?.removeStatusListener(_onCoverStatus);
     super.dispose();
   }
@@ -684,7 +768,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
         .push(
           MaterialPageRoute(
             builder: (_) => LearnPage(
-              title: '学：${widget.lesson.name}',
+              title: widget.lesson.name,
               lesson: learn,
               goal: lessonGoal(widget.lesson.unitNo, widget.lesson.lessonNo),
               unitNo: widget.lesson.unitNo,
@@ -718,12 +802,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
 
   // 「闯」：本课操作玩法串成一张地图（没有操作玩法时用全部步骤），做完一关回到地图。
   void _openChallenge(LessonSpec lesson, List<LessonStepKind> steps) {
-    final ops = steps.where((k) => !_isChoiceStep(k)).toList();
-    // 没有操作玩法时闯＝应用挑战（不再把基础练习同一套题当闯）。
-    final choice = steps.contains(LessonStepKind.apply)
-        ? [LessonStepKind.apply]
-        : steps;
-    final kinds = (ops.isEmpty ? choice : ops).take(4).toList();
+    final kinds = challengeKindsOf(steps);
     final stages = [
       for (final k in kinds)
         MapStage(
@@ -863,7 +942,8 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                     ? Icons.play_circle_outline
                     : Icons.lock_outline,
                 title: kind.label,
-                trailing: kind == LessonStepKind.observe && _lamps.practice
+                trailing: kind == LessonStepKind.observe &&
+                        (_lamps.practice || _lamps.dare)
                     ? '✓'
                     : kind == LessonStepKind.apply && _lamps.dare
                     ? '✓'

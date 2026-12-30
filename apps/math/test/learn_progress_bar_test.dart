@@ -23,7 +23,7 @@ void main() {
         ),
       );
       expect(find.byType(LessonProgressBar), findsOneWidget);
-      expect(find.text('第 1 / 2 题'), findsOneWidget);
+      expect(find.text('第 1 / 2 屏'), findsOneWidget);
     });
   }
 }

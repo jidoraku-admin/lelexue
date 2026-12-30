@@ -3451,6 +3451,7 @@
           "他忘了带书"
         ],
         "answerIndex": 0,
+        "why": "短文第一句说“小华摔伤了腿，不能下楼做操”。",
         "knowledgePoints": [
           "chinese.g3.v1.u08.k214"
         ]
@@ -3464,6 +3465,7 @@
           "替他做操"
         ],
         "answerIndex": 0,
+        "why": "短文说小林“把课堂笔记认真地抄一份”送到小华家，“还帮他复习功课”。",
         "knowledgePoints": [
           "chinese.g3.v1.u08.k214"
         ]
@@ -3477,6 +3479,7 @@
           "没有参加考试"
         ],
         "answerIndex": 0,
+        "why": "短文说“小华回到学校，成绩一点儿也没有落下”。",
         "knowledgePoints": [
           "chinese.g3.v1.u08.k214"
         ]
@@ -3490,6 +3493,7 @@
           "骄傲自大"
         ],
         "answerIndex": 0,
+        "why": "小林每天抄笔记、送到家、帮同桌复习，说明他乐于助人。",
         "knowledgePoints": [
           "chinese.g3.v1.u08.k214"
         ]
@@ -3503,6 +3507,7 @@
           "小华说谢谢"
         ],
         "answerIndex": 0,
+        "why": "答案在“小林每天都把课堂笔记认真地抄一份……还帮他复习功课”这一句，写的就是小林怎样帮助小华。",
         "knowledgePoints": [
           "chinese.g3.v1.u08.k214"
         ]
@@ -3516,6 +3521,7 @@
           "老师放假了"
         ],
         "answerIndex": 1,
+        "why": "短文说小林每天送笔记、帮他复习，所以小华成绩才没落下。",
         "knowledgePoints": [
           "chinese.g3.v1.u08.k214"
         ]
