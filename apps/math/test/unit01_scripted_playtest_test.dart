@@ -23,7 +23,13 @@ import 'package:shared/progress/progress_store.dart';
 
 final _source = File('assets/pep/g3a/data/math-g3-unit01-items.json')
     .readAsStringSync();
-final _items = parseUnit01Items(_source);
+// 答错后补做的是同点备用题（MA-205），不在首轮题文件里，一并查。
+final _items = [
+  ...parseUnit01Items(_source),
+  ...parseUnit01Items(
+    File('assets/pep/g3a/data/math-g3-unit01-variants.json').readAsStringSync(),
+  ),
+];
 
 const _think = Duration(seconds: 8);
 const _readHint = Duration(seconds: 5);
@@ -165,9 +171,9 @@ class Player {
       final fb = tester
           .widget<Text>(find.descendant(
               of: find.byKey(const Key('feedback')),
-              matching: find.text(item.hint ?? '别着急，换个角度再看一次。')))
+              matching: find.textContaining(item.hint ?? '别着急，换个角度再看一次。')))
           .data!;
-      expect(fb, item.hint ?? '别着急，换个角度再看一次。');
+      expect(fb, contains(item.hint ?? '别着急，换个角度再看一次。'));
       await wait(_readHint);
     }
     await overlays();

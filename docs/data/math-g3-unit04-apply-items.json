@@ -3350,7 +3350,7 @@
         "itemType": "math.apply_fill",
         "difficulty": 2,
         "stem": {
-            "text": "编班级号：6 个年级，每个年级最多 9 个班，号码是「年级＋班级」。填空：年级用 __ 位，班级用 __ 位，一共 __ 位。"
+            "text": "编班级号：6 个年级，每年级最多 9 个班，号码是「年级＋班级」。填空：年级 __ 位，班级 __ 位，共 __ 位。"
         },
         "answer": {
             "kind": "fill",
@@ -3388,7 +3388,7 @@
         "itemType": "math.apply_choice",
         "difficulty": 2,
         "stem": {
-            "text": "给 150 名运动员编号，小乐选 2 位号，小欣选 3 位号。选谁的方案，并说明理由？"
+            "text": "给 150 名运动员编号，小乐选 2 位号，小欣选 3 位号。选谁的方案？"
         },
         "options": [
             {
@@ -3433,7 +3433,7 @@
         "itemType": "math.apply_fill",
         "difficulty": 2,
         "stem": {
-            "text": "学校有 300 名同学参加运动会，要给每人编号。填空：最大的号是 300，它是 __ 位数，所以号码至少要用 __ 位。"
+            "text": "300 名同学参加运动会，每人一个号。填空：最大号是 300，它是 __ 位数，号码至少要 __ 位。"
         },
         "answer": {
             "kind": "fill",
@@ -3500,6 +3500,141 @@
         },
         "version": 1,
         "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.a079",
+      "legacyId": "math.g3.v1.u04.k013",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k013"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "每盒饼干 29 块，买 4 盒。小红笔算得 16 块。用估算 30 × 4 = 120 检验，她的结果怎么样？"
+      },
+      "options": [
+        {
+          "text": "不对，和 120 差得很远，要重算"
+        },
+        {
+          "text": "对，16 是对的"
+        },
+        {
+          "text": "估算不能检验"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：把 29 看成 30，估一估大概有多少块。"
+      },
+      "explanation": {
+        "text": "估算约 120 块，16 块差得太远，要重算。29 × 4 = 116。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.a080",
+      "legacyId": "math.g3.v1.u04.k013",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k013"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "笔算 52 × 7 得 364。用估算检验：把 52 看成 50，50 × 7 = 350。364 合理吗？"
+      },
+      "options": [
+        {
+          "text": "合理，和 350 很接近"
+        },
+        {
+          "text": "不合理，比 350 大很多"
+        },
+        {
+          "text": "不合理，比 350 小很多"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：364 和 350 差多少？"
+      },
+      "explanation": {
+        "text": "364 和估算值 350 很接近，结果合理。52 × 7 = 364。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.a081",
+      "legacyId": "math.g3.v1.u04.k013",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k013"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一套书 38 元，买 6 套。小华笔算得 2028 元，用估算 40 × 6 = 240 检验，对吗？"
+      },
+      "options": [
+        {
+          "text": "不对，比估算大很多，要重算"
+        },
+        {
+          "text": "对"
+        },
+        {
+          "text": "不能检验"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：把 38 看成 40，估一估要花多少钱。"
+      },
+      "explanation": {
+        "text": "估算约 240 元，2028 元大太多，一定算错了。38 × 6 = 228。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
     }
   ]
 }

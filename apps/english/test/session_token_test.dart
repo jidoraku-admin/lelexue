@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/data/user_scope.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lelexue_english/data/mastery_sender.dart';
@@ -13,6 +14,8 @@ import 'package:shared/playtime/local_playtime_tracker.dart';
 
 /// EN-T-240：会话令牌与请求头（hub-contract.md 第 9 节）。
 void main() {
+  // 入口先让本地数据属于当前学生（读存储）；这里直接标成已就绪，测试不关心换学生。
+  setUp(() => markEnglishUserScopedForTest('stu-001'));
   test('掌握事件带 Authorization: Bearer；无令牌不发请求；非 2xx 抛错', () async {
     final heads = <Map<String, String>>[];
     var status = 200;

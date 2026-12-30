@@ -16,6 +16,7 @@ class UnitSummary {
     this.lessonsLearned = 0,
     this.lessonsDone = 0,
     this.lessonStarsSum = 0,
+    this.lessonLearnedFlags = const [],
   });
 
   final int starsEarned;
@@ -32,6 +33,9 @@ class UnitSummary {
 
   /// 各课星级之和（每课 0～3）。
   final int lessonStarsSum;
+
+  /// 每课是否已学（按课序，给学科页右侧进度卡打对勾）。
+  final List<bool> lessonLearnedFlags;
 
   factory UnitSummary.of(
     Unit unit,
@@ -57,8 +61,10 @@ class UnitSummary {
     var lessonsLearned = 0;
     var lessonsDone = 0;
     var lessonStarsSum = 0;
+    final flags = <bool>[];
     for (final l in lessons) {
       final x = lessonLights(progress, l, unit: unit);
+      flags.add(x.learn);
       if (x.learn) lessonsLearned++;
       if (x.learn && x.practice) lessonsDone++;
       lessonStarsSum += lessonStars(progress, l, unit: unit);
@@ -68,6 +74,7 @@ class UnitSummary {
       lessonsLearned: lessonsLearned,
       lessonsDone: lessonsDone,
       lessonStarsSum: lessonStarsSum,
+      lessonLearnedFlags: flags,
       starsEarned: earned,
       starsTotal: unit.levels.length * 3,
       wordsLearned: learned,

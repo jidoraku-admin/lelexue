@@ -69,9 +69,8 @@ void main() {
     await t.tap(find.byKey(const Key('lesson-phase-1')));
     await t.pump();
     expect(find.text('先学一学这一课，练习就开了'), findsOneWidget);
-    await t.tap(find.byKey(const Key('lesson-phase-2')));
-    await t.pump();
-    expect(find.text('这一课暂时没有闯'), findsOneWidget);
+    // 本课没有闯：闯药丸整个不出现。
+    expect(find.byKey(const Key('lesson-phase-2')), findsNothing);
   });
 
   testWidgets('unlockAll：练页点「学」半途先确认，确认后切到学页', (t) async {

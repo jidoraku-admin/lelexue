@@ -263,7 +263,7 @@
    "itemType": "math.build",
    "variant": "expr_order",
    "knowledgePoint": "math.g3.v1.u02.k008",
-   "prompt": "5 元的笔，加 3 本每本 4 元的本子，再减去优惠的 2 元。",
+   "prompt": "5 元的笔，加 3 本每本 4 元的本子，再少付 2 元。",
    "tokens": [
     "5",
     "+",
@@ -631,7 +631,7 @@
    "itemType": "math.build",
    "variant": "expr_order",
    "knowledgePoint": "math.g3.v1.u02.k007",
-   "prompt": "有 25 元，再赚 4 次每次 6 元。",
+   "prompt": "有 25 元，又得到 4 次，每次 6 元。",
    "tokens": [
     "25",
     "+",

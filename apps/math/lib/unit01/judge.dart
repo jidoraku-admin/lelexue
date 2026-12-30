@@ -14,12 +14,15 @@ class Unit01Item {
     required this.answer,
     required this.distractors,
     this.hint,
+    this.explanation,
     this.imageAsset,
     this.blanks,
     this.sourceId,
     this.seq,
   });
 
+  /// 知识点 id（掌握度、概念动画、课内筛选按它聚合）。同一知识点的多道题 id 相同；
+  /// 按「题」记的地方（补做去重、错题本、错题回收、「本次答对」）一律用 [itemId]（MA-203）。
   final String id;
   final String game;
   final String prompt;
@@ -28,6 +31,9 @@ class Unit01Item {
 
   /// 答错后的观察角度提示（向导「视视」定稿文案，可为空）。
   final String? hint;
+
+  /// 这道题的解析（数据里 explanation.text，答错后展示，MA-205）；没有时为空。
+  final String? explanation;
 
   /// 题干配图资源路径（可选，第 5、6 单元用）。
   final String? imageAsset;
@@ -42,6 +48,13 @@ class Unit01Item {
 
   /// 这道题在数据文件里的先后序号（从 0 起，MA-136 按它分块均衡答案位置）。
   final int? seq;
+
+  /// 知识点 id，等同 [id]；新代码写 [kpId] 以免和题号混用。
+  String get kpId => id;
+
+  /// 这道题自己的稳定题号：数据文件里的 id（[sourceId]）；数据没写时用「知识点｜题干」，
+  /// 同一份数据每次加载都一样，换版本只换数据即可。
+  String get itemId => sourceId ?? '$id|$prompt';
 
   bool get isFill => blanks != null;
 

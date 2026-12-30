@@ -3,7 +3,7 @@
     "format": "question-model v1（MA-34；2★ 应用题，规则见 docs/product/math-2star-3star-draft.md）",
     "subject": "math",
     "unit": "第 7 单元 复习与关联（人教版三年级上册）",
-    "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；13 个知识点各 6 题共 78 题；status=draft，发布需真人题库审核（0016）；MA-34 第 6 批（第 7 单元），第 1 单元后续批次导入"
+    "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；13 个知识点各 6 题共 78 题；status=draft，发布需真人题库审核（0016）；MA-34 第 6 批（第 7 单元），第 1 单元后续批次导入；MA-222 补 k014、k015 各 3 题（共 84 题）"
   },
   "items": [
     {
@@ -3507,6 +3507,276 @@
       },
       "explanation": {
         "text": "(36 − 4) ÷ 4 = 8。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a079",
+      "legacyId": "math.g3.v1.u07.k014",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k014"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用 2、5、7 组成没有重复数字的两位数，最小的是几？"
+      },
+      "options": [
+        {
+          "text": "22"
+        },
+        {
+          "text": "25"
+        },
+        {
+          "text": "27"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：十位放最小的 2，个位放剩下里较小的 5。"
+      },
+      "explanation": {
+        "text": "十位放 2，个位放 5，得 25。22 的数字重复，不可以。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a080",
+      "legacyId": "math.g3.v1.u07.k014",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k014"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪个数，不能用 2、5、7 里的数字组成（每个数字只能用一次）？"
+      },
+      "options": [
+        {
+          "text": "57"
+        },
+        {
+          "text": "72"
+        },
+        {
+          "text": "55"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：看看有没有同一个数字用了两次。"
+      },
+      "explanation": {
+        "text": "55 用了两次 5，所以不能组成。57 和 72 都可以。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a081",
+      "legacyId": "math.g3.v1.u07.k014",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k014"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用 2、5、7 组两位数，十位放 2，个位有几种放法？"
+      },
+      "options": [
+        {
+          "text": "1 种"
+        },
+        {
+          "text": "2 种"
+        },
+        {
+          "text": "3 种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：个位不能再用 2 了。"
+      },
+      "explanation": {
+        "text": "十位已经用了 2，个位只能放 5 或 7，有 2 种：25、27。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a082",
+      "legacyId": "math.g3.v1.u07.k015",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k015"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "有 4 种汤和 3 种饭，一种汤配一种饭，有几种搭配？"
+      },
+      "options": [
+        {
+          "text": "7 种"
+        },
+        {
+          "text": "1 种"
+        },
+        {
+          "text": "12 种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：每种汤都能配每种饭。"
+      },
+      "explanation": {
+        "text": "一种汤配一种饭，分两步，用乘法：4 × 3 = 12，有 12 种。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a083",
+      "legacyId": "math.g3.v1.u07.k015",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k015"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "苹果有 3 个品种，梨有 2 个品种，只挑 1 个品种的水果，算品种数该用哪个算式？"
+      },
+      "options": [
+        {
+          "text": "3 × 2"
+        },
+        {
+          "text": "3 + 2"
+        },
+        {
+          "text": "3 − 2"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：只挑一个，是「选一种」还是「分两步」？"
+      },
+      "explanation": {
+        "text": "只挑一个品种，不用分步，把品种数合起来，用加法 3 + 2 = 5。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a084",
+      "legacyId": "math.g3.v1.u07.k015",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k015"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "买 1 件上衣（5 件可选）再买 1 条裤子（2 条可选），各买一件，算买法的种数该用哪个算式？"
+      },
+      "options": [
+        {
+          "text": "5 + 2 = 7"
+        },
+        {
+          "text": "5 − 2 = 3"
+        },
+        {
+          "text": "5 × 2 = 10"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：上衣和裤子都要买，分两步选。"
+      },
+      "explanation": {
+        "text": "先选上衣再选裤子，分两步，用乘法：5 × 2 = 10，有 10 种。"
       },
       "source": {
         "origin": "original",

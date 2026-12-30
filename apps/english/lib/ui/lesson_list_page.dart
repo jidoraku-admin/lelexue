@@ -5,8 +5,8 @@ import '../domain/kp_codes.dart';
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/feedback/learning_location.dart';
+import 'package:shared/progress/lesson_lamps.dart';
 import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
@@ -16,6 +16,7 @@ import '../data/question_type_bank.dart';
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
 import '../data/english_assets.dart';
+import '../data/english_edition.dart';
 import '../domain/learn_content.dart';
 import '../domain/learn_script.dart';
 import '../domain/lesson_catalog.dart';
@@ -188,7 +189,11 @@ class _LessonListPageState extends State<LessonListPage> {
     final activities = <String>{};
     try {
       final src = await englishBundle.loadString(
-        'assets/data/lesson_play.json',
+        englishVolumeFile(
+          'assets/data/lesson_play.json',
+          'data',
+          'lesson_play.json',
+        ),
       );
       play = parseLessonPlay(src);
       // 只在本单元出现的活动（EN-T-511）：并进本课的玩法清单。
@@ -252,8 +257,8 @@ class _LessonListPageState extends State<LessonListPage> {
     Lesson lesson, {
     LearnScreenType? startAt,
   }) async {
-    _markActive(d, lesson);
     _enterLesson(d, lesson);
+    _markActive(d, lesson);
     final content = learnContentForUnit(d.unit.code);
     if (content == null) return;
     Future<void> done() async {
@@ -296,6 +301,18 @@ class _LessonListPageState extends State<LessonListPage> {
                 script: script,
                 onComplete: done,
                 initialScreen: _screenIndexOf(script, startAt),
+                title: '${d.unit.code} · ${lesson.title}',
+                unitLessons: [
+                  for (final l in lessonsOf(d.unit, banks: d.banks))
+                    LearnSideLesson(
+                      l.title,
+                      lessonLearned(d.progress, l, unit: d.unit),
+                    ),
+                ],
+                currentLesson: lessonsOf(
+                  d.unit,
+                  banks: d.banks,
+                ).indexWhere((l) => l.number == lesson.number),
               )
             : LearnCardsPage(content: content, onComplete: done),
       ),
@@ -364,8 +381,8 @@ class _LessonListPageState extends State<LessonListPage> {
     Lesson lesson, {
     bool resume = true,
   }) async {
-    _markActive(d, lesson);
     _enterLesson(d, lesson);
+    _markActive(d, lesson);
     if (lessonNeedsLearnFirst(
       d.progress,
       lesson,
@@ -445,8 +462,8 @@ class _LessonListPageState extends State<LessonListPage> {
   }
 
   Future<void> _openStep(_Loaded d, Lesson lesson, LessonStep step) async {
-    _markActive(d, lesson);
     _enterLesson(d, lesson);
+    _markActive(d, lesson);
     if (lessonNeedsLearnFirst(
       d.progress,
       lesson,
@@ -535,49 +552,6 @@ class _LessonListPageState extends State<LessonListPage> {
         return Scaffold(
           appBar: AppBar(
             title: Text(d == null ? '' : '${d.unit.code} ${d.unit.title}'),
-            // EN-T-323：按钮放到标题下一行，窄屏标题不再被挤成「Un…」。
-            bottom: d == null
-                ? null
-                : PreferredSize(
-                    preferredSize: const Size.fromHeight(64),
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (d.scripts.isNotEmpty)
-                              LxButton.secondary(
-                                key: const ValueKey<String>(
-                                  'open-knowledge-album',
-                                ),
-                                label: _albumLabel(d),
-                                expand: false,
-                                onPressed: () => _openAlbum(d),
-                              ),
-                            const SizedBox(width: 8),
-                            LxButton.secondary(
-                              key: const ValueKey<String>('open-unit-overview'),
-                              label: '单元总览',
-                              expand: false,
-                              onPressed: () async {
-                                await Navigator.of(context).push<void>(
-                                  MaterialPageRoute(
-                                    builder: (_) => UnitMapPage(
-                                      assetPath: widget.assetPath,
-                                      firstLevelLocked: widget.firstLevelLocked,
-                                    ),
-                                  ),
-                                );
-                                if (mounted) _reload();
-                              },
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
           ),
           body: _body(snap, d),
         );
@@ -622,6 +596,11 @@ class _LessonListPageState extends State<LessonListPage> {
                 child: StoryFilmCard(
                   key: const ValueKey<String>('story-film-card'),
                   film: d.unit.storyFilm,
+                  fallbackCover: SceneAssets.unit(
+                    'english',
+                    int.tryParse(d.unit.code.replaceAll(RegExp(r'\D'), '')) ??
+                        1,
+                  ),
                   onOpen: () => _openStoryFilm(d, d.unit.storyFilm!),
                 ),
               ),
@@ -640,39 +619,75 @@ class _LessonListPageState extends State<LessonListPage> {
               style: TextStyle(fontFamily: LxTheme.fontFamily, fontSize: 16),
             ),
             const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: LxButton.secondary(
-                key: const ValueKey<String>('open-unit-sentences'),
-                label: '本单元重点句型',
-                expand: false,
-                onPressed: () => Navigator.of(context).push<void>(
-                  MaterialPageRoute(
-                    builder: (_) => UnitSentencesPage(
-                      unitCode: d.unit.code,
-                      assetPath: widget.assetPath,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: LxButton.secondary(
-                key: const ValueKey<String>('open-pep-extras'),
-                label: '字母与阅读',
-                expand: false,
-                onPressed: () => Navigator.of(context).push<void>(
-                  MaterialPageRoute(
-                    builder: (_) => PepExtrasPage(
-                      unitCode: d.unit.code,
-                      progress: d.progress,
-                      onProgress: () => d.store.save(d.progress),
-                    ),
-                  ),
-                ),
-              ),
+            LayoutBuilder(
+              builder: (context, c) {
+                final w = c.maxWidth >= 600
+                    ? (c.maxWidth - 10) / 2
+                    : c.maxWidth;
+                return Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    for (final e in [
+                      if (d.scripts.isNotEmpty)
+                        _EntryRow(
+                          key: const ValueKey<String>('open-knowledge-album'),
+                          icon: Icons.collections_bookmark_rounded,
+                          title: _albumLabel(d),
+                          subtitle: '每学完一课收一张要点卡',
+                          onTap: () => _openAlbum(d),
+                        ),
+                      _EntryRow(
+                        key: const ValueKey<String>('open-unit-overview'),
+                        icon: Icons.map_rounded,
+                        title: '单元总览',
+                        subtitle: '关卡、验收和更多玩法',
+                        onTap: () async {
+                          await Navigator.of(context).push<void>(
+                            MaterialPageRoute(
+                              builder: (_) => UnitMapPage(
+                                assetPath: widget.assetPath,
+                                firstLevelLocked: widget.firstLevelLocked,
+                              ),
+                            ),
+                          );
+                          if (mounted) _reload();
+                        },
+                      ),
+                      _EntryRow(
+                        key: const ValueKey<String>('open-unit-sentences'),
+                        icon: Icons.record_voice_over_rounded,
+                        title: '本单元重点句型',
+                        subtitle: '点开听一听、跟着说',
+                        onTap: () => Navigator.of(context).push<void>(
+                          MaterialPageRoute(
+                            builder: (_) => UnitSentencesPage(
+                              unitCode: d.unit.code,
+                              assetPath: widget.assetPath,
+                            ),
+                          ),
+                        ),
+                      ),
+                      _EntryRow(
+                        key: const ValueKey<String>('open-pep-extras'),
+                        icon: Icons.menu_book_rounded,
+                        title: '字母与阅读',
+                        subtitle: '字母歌、阅读小故事',
+                        onTap: () => Navigator.of(context).push<void>(
+                          MaterialPageRoute(
+                            builder: (_) => PepExtrasPage(
+                              unitCode: d.unit.code,
+                              progress: d.progress,
+                              onProgress: () => d.store.save(d.progress),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ])
+                      SizedBox(width: w, child: e),
+                  ],
+                );
+              },
             ),
             const SizedBox(height: 8),
             for (var i = 0; i < lessons.length; i++) _lessonCard(d, lessons, i),
@@ -970,12 +985,12 @@ class _LessonListPageState extends State<LessonListPage> {
               label: '玩 · ${g.value.title}',
               expand: false,
               onPressed: () {
-                _markActive(d, lesson);
                 LearningLocation.enterLesson(
                   'english',
                   d.unit.code,
                   '${lesson.number}',
                 );
+                _markActive(d, lesson);
                 Navigator.of(context).push<void>(
                   MaterialPageRoute(
                     builder: (_) =>
@@ -1147,6 +1162,72 @@ class _DelayedSkeletonsState extends State<_DelayedSkeletons> {
           child: LxSkeleton(height: 120, delay: Duration.zero),
         ),
       ],
+    );
+  }
+}
+
+/// 单元页入口行（与数学「知识卡册」同款）：左图标、标题与副行、右箭头；点击区 ≥ 64 高。
+class _EntryRow extends StatelessWidget {
+  const _EntryRow({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return LxCard(
+      onTap: onTap,
+      padding: const EdgeInsets.all(12),
+      child: Row(
+        children: [
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: LxColors.subjectTint('english'),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Icon(icon, color: LxColors.subjectTextColor('english')),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontFamily: LxTheme.fontFamily,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
+                  ),
+                ),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    fontFamily: LxTheme.fontFamily,
+                    fontSize: 14,
+                    color: LxColors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Icon(
+            Icons.chevron_right_rounded,
+            color: LxColors.textSecondary,
+          ),
+        ],
+      ),
     );
   }
 }

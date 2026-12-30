@@ -144,7 +144,8 @@ void main() {
           status: UnitStatus.locked,
           onTap: () => n += 10),
     ])));
-    expect(find.text('4 课 · 进行中'), findsOneWidget);
+    expect(find.text('4 课'), findsOneWidget);
+    expect(find.text('进行中'), findsOneWidget); // 状态只写一处（右侧标签）
     expect(find.byIcon(Icons.lock_rounded), findsOneWidget);
     await tester.tap(find.text('第一章'));
     await tester.tap(find.text('第二章'));

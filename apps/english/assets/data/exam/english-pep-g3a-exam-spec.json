@@ -100,6 +100,18 @@
      "name": "Reading time（Zoom 的故事）",
      "lessonId": "u1-c",
      "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u01.k017",
+     "name": "Letters and sounds 字母音与例词",
+     "lessonId": "u1-a",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "english.g3.v1.u01.k018",
+     "name": "Letters and sounds：Can you read the words（拼读）",
+     "lessonId": "u1-a",
+     "kpClass": "A"
     }
    ]
   },
@@ -177,6 +189,18 @@
      "kpId": "english.g3.v1.u02.k010",
      "name": "Reading time",
      "lessonId": "u2-c",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u02.k014",
+     "name": "Letters and sounds 字母音与例词",
+     "lessonId": "u2-a",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "english.g3.v1.u02.k015",
+     "name": "Letters and sounds：Can you read the words（拼读）",
+     "lessonId": "u2-a",
      "kpClass": "A"
     }
    ]
@@ -256,6 +280,24 @@
      "name": "Listen and do：run、sleep、sing、hop、swim",
      "lessonId": "u3-a",
      "kpClass": "C"
+    },
+    {
+     "kpId": "english.g3.v1.u03.k015",
+     "name": "Letters and sounds 字母音与例词",
+     "lessonId": "u3-a",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "english.g3.v1.u03.k016",
+     "name": "Letters and sounds：Can you read the words（拼读）",
+     "lessonId": "u3-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u03.k017",
+     "name": "词 go",
+     "lessonId": "u3-b",
+     "kpClass": "B"
     }
    ]
   },
@@ -316,6 +358,24 @@
      "name": "Start to read：Plants can give us many things",
      "lessonId": "u4-b",
      "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u04.k013",
+     "name": "Letters and sounds 字母音与例词",
+     "lessonId": "u4-a",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "english.g3.v1.u04.k014",
+     "name": "Letters and sounds：Can you read the words（拼读）",
+     "lessonId": "u4-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u04.k015",
+     "name": "词 them（We can help them）",
+     "lessonId": "u4-b",
+     "kpClass": "B"
     }
    ]
   },
@@ -381,6 +441,24 @@
      "kpId": "english.g3.v1.u05.k010",
      "name": "Reading time",
      "lessonId": "u5-c",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u05.k013",
+     "name": "Letters and sounds 字母音与例词（Qq 的音为 /kw/）",
+     "lessonId": "u5-a",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "english.g3.v1.u05.k014",
+     "name": "Letters and sounds：Can you read the words（拼读）",
+     "lessonId": "u5-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u05.k015",
+     "name": "Let's draw some ___",
+     "lessonId": "u5-b",
      "kpClass": "A"
     }
    ]
@@ -460,6 +538,24 @@
      "name": "odd / even 单双数分组",
      "lessonId": "u6-b",
      "kpClass": "C"
+    },
+    {
+     "kpId": "english.g3.v1.u06.k017",
+     "name": "Letters and sounds 字母音与例词",
+     "lessonId": "u6-a",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "english.g3.v1.u06.k018",
+     "name": "Letters and sounds：Can you read the words（拼读）",
+     "lessonId": "u6-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u06.k019",
+     "name": "go to the shop",
+     "lessonId": "u6-b",
+     "kpClass": "A"
     }
    ]
   }
