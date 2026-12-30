@@ -1,0 +1,440 @@
+[
+ {
+  "file": "am.wav",
+  "text": "am",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "an-apples.wav",
+  "text": "an apples",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "an.wav",
+  "text": "an",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "and.wav",
+  "text": "and",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "are.wav",
+  "text": "are",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "aunt.wav",
+  "text": "aunt",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "bag.wav",
+  "text": "bag",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "bear.wav",
+  "text": "bear",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "boy.wav",
+  "text": "boy",
+  "manual": false,
+  "from_slow": true
+ },
+ {
+  "file": "bye-mike.wav",
+  "text": "Bye, Mike!",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "cab.wav",
+  "text": "cab",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "chen-jie.wav",
+  "text": "Chen Jie",
+  "manual": true,
+  "from_slow": false
+ },
+ {
+  "file": "cup.wav",
+  "text": "cup",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "dig.wav",
+  "text": "dig",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "egg.wav",
+  "text": "egg",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "eight-eyes.wav",
+  "text": "eight eyes",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "eight-legs.wav",
+  "text": "eight legs",
+  "manual": false,
+  "from_slow": true
+ },
+ {
+  "file": "eight-wings.wav",
+  "text": "eight wings",
+  "manual": false,
+  "from_slow": true
+ },
+ {
+  "file": "fast.wav",
+  "text": "fast",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "fish.wav",
+  "text": "fish",
+  "manual": false,
+  "from_slow": true
+ },
+ {
+  "file": "flower.wav",
+  "text": "flower",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "for.wav",
+  "text": "for",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "gab.wav",
+  "text": "gab",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "goodbye.wav",
+  "text": "Goodbye",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "grandpa.wav",
+  "text": "grandpa",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "had.wav",
+  "text": "had",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "happy-birthday.wav",
+  "text": "Happy birthday!",
+  "manual": false,
+  "from_slow": true
+ },
+ {
+  "file": "have.wav",
+  "text": "have",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "hello-miss-cat.wav",
+  "text": "Hello, Miss Cat!",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "hello-miss-zoo.wav",
+  "text": "Hello, Miss Zoo!",
+  "manual": true,
+  "from_slow": false
+ },
+ {
+  "file": "hi-what-s-sarah.wav",
+  "text": "Hi, What's Sarah?",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "i-am.wav",
+  "text": "I am",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "i-like-a-zoo.wav",
+  "text": "I like a zoo.",
+  "manual": false,
+  "from_slow": true
+ },
+ {
+  "file": "i-like-blue.wav",
+  "text": "I like blue.",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "i-like-red-and-pink.wav",
+  "text": "I like red and pink.",
+  "manual": false,
+  "from_slow": true
+ },
+ {
+  "file": "i-m-black.wav",
+  "text": "I'm black.",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "i-m-chen-jie.wav",
+  "text": "I'm Chen Jie.",
+  "manual": true,
+  "from_slow": false
+ },
+ {
+  "file": "i-m.wav",
+  "text": "I'm",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "i.wav",
+  "text": "I",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "is-that-your-aunt.wav",
+  "text": "Is that your aunt?",
+  "manual": false,
+  "from_slow": true
+ },
+ {
+  "file": "is-that-your-brother.wav",
+  "text": "Is that your brother?",
+  "manual": false,
+  "from_slow": true
+ },
+ {
+  "file": "is-this-your.wav",
+  "text": "Is this your",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "it-s-a-cat.wav",
+  "text": "It's a cat.",
+  "manual": false,
+  "from_slow": true
+ },
+ {
+  "file": "it-s-a.wav",
+  "text": "It's a",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "it-s-eight-o-clock.wav",
+  "text": "It's eight o'clock.",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "it-s.wav",
+  "text": "It's",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "it.wav",
+  "text": "it",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "job.wav",
+  "text": "job",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "lab.wav",
+  "text": "lab",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "led.wav",
+  "text": "led",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "lion.wav",
+  "text": "lion",
+  "manual": false,
+  "from_slow": true
+ },
+ {
+  "file": "look.wav",
+  "text": "Look",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "men.wav",
+  "text": "men",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "nest.wav",
+  "text": "nest",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "o-clock.wav",
+  "text": "o'clock",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "ruler.wav",
+  "text": "ruler",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "sad.wav",
+  "text": "sad",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "sit.wav",
+  "text": "sit",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "six.wav",
+  "text": "six",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "tap.wav",
+  "text": "tap",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "that-s-ten-yuan-please.wav",
+  "text": "That's ten yuan, please.",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "the.wav",
+  "text": "the",
+  "manual": false,
+  "from_slow": true
+ },
+ {
+  "file": "tub.wav",
+  "text": "tub",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "two.wav",
+  "text": "two",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "up.wav",
+  "text": "up",
+  "manual": false,
+  "from_slow": true
+ },
+ {
+  "file": "van.wav",
+  "text": "van",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "vet.wav",
+  "text": "vet",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "win.wav",
+  "text": "win",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "wu-binbin.wav",
+  "text": "Wu Binbin",
+  "manual": true,
+  "from_slow": true
+ },
+ {
+  "file": "yo-yo.wav",
+  "text": "yo-yo",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "your.wav",
+  "text": "your",
+  "manual": false,
+  "from_slow": true
+ },
+ {
+  "file": "zip.wav",
+  "text": "Zip",
+  "manual": false,
+  "from_slow": false
+ },
+ {
+  "file": "zoo.wav",
+  "text": "zoo",
+  "manual": false,
+  "from_slow": true
+ }
+]

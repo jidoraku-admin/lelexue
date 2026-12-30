@@ -468,7 +468,10 @@ class _CameraStudioPageState extends State<CameraStudioPage> {
     }[img?.device];
     return LessonScaffold(
       subject: 'physics',
-      title: d.text('pageTitle'),
+      // 同一个页面模板有四个入口，标题带上器材名，学生分得清（走查：5 条都叫「摄影棚」）。
+      title: widget.sceneId == null
+          ? d.text('pageTitle')
+          : '${d.text('pageTitle')}：${const {'c': '照相机', 'p': '投影仪', 'm': '放大镜'}[widget.sceneId![0]] ?? ''}',
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       report: physicsReportButton(
