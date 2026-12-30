@@ -10,6 +10,7 @@ import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'math_settlement.dart';
 import 'geometry_judge.dart';
+import 'math_verdict.dart';
 
 String geometryFeedback(
   GeometryItem item, {
@@ -334,14 +335,26 @@ class _GeometryPracticePageState extends State<GeometryPracticePage> {
           ),
           if (_feedback != null) ...[
             const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('geometry-feedback')),
+            MathEnsureVisible(
+              child: (_solved || _checked)
+                  ? MathVerdict(
+                      ok: _solved,
+                      child: Text(
+                        _feedback!,
+                        key: const Key('geometry-feedback'),
+                      ),
+                    )
+                  : Text(_feedback!, key: const Key('geometry-feedback')),
+            ),
             if (!_solved && _checked && _wrong >= 3 && item.hint != null)
               Text('视视提示：${item.hint}', key: const Key('geometry-hint')),
             if (!_solved && _checked && widget.onBackToLearn != null)
-              LxButton.secondary(
-                key: const Key('geometry-learn'),
-                label: '回去看讲解',
-                onPressed: widget.onBackToLearn,
+              MathEnsureVisible(
+                child: LxButton.secondary(
+                  key: const Key('geometry-learn'),
+                  label: '回去看讲解',
+                  onPressed: widget.onBackToLearn,
+                ),
               ),
           ],
         ],
