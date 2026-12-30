@@ -1,3442 +1,3442 @@
 {
-  "_meta": {
-    "format": "question-model v1（单元测试专用题）",
-    "subject": "chemistry",
-    "unit": "第 1 单元 走进化学世界",
-    "note": "考试专用池：params.examPool=true，平时练习不抽；原创题，不复制教材原文；status=draft，需独立核对后方可发布；覆盖 KP-001～KP-031 共 31 个知识点，每个知识点 2～3 题（3 题的：KP-002、KP-003、KP-004、KP-007、KP-008、KP-010、KP-011、KP-013、KP-016、KP-018、KP-020、KP-021、KP-024、KP-025、KP-029；其余 2 题），共 78 题"
-  },
-  "items": [
-    {
-      "id": "chemistry.g9.v1.u01.e001",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-001"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "下列哪一项属于化学研究的内容？"
-      },
-      "options": [
-        {
-          "text": "研究物质的组成、结构、性质及其变化规律"
-        },
-        {
-          "text": "研究星体的运行规律"
-        },
-        {
-          "text": "研究生物的遗传与进化"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "化学研究物质的组成、结构、性质和变化。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e002",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-001"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "下列生活现象中，与化学研究关系最直接的是？"
-      },
-      "options": [
-        {
-          "text": "用放大镜聚光点火"
-        },
-        {
-          "text": "用天然气做饭、用洗涤剂去油污"
-        },
-        {
-          "text": "用滑轮提升重物"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "燃料燃烧、洗涤去污都涉及物质的变化与性质。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e004",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-002"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "门捷列夫在化学发展史上的重要贡献是？"
-      },
-      "options": [
-        {
-          "text": "发现元素周期律并编制元素周期表"
-        },
-        {
-          "text": "提出原子论"
-        },
-        {
-          "text": "提出分子学说"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "门捷列夫发现了元素周期律并编制出元素周期表。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e008",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-004"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "把氢氧化钠溶液滴入硫酸铜溶液中，最明显的现象是？"
-      },
-      "options": [
-        {
-          "text": "产生大量气泡"
-        },
-        {
-          "text": "产生蓝色沉淀"
-        },
-        {
-          "text": "溶液变为无色并放出热"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "二者反应生成蓝色的氢氧化铜沉淀。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e009",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-004"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "向盛有大理石的试管中加入稀盐酸，观察到的现象是？"
-      },
-      "options": [
-        {
-          "text": "生成蓝色沉淀"
-        },
-        {
-          "text": "大理石立即熔化"
-        },
-        {
-          "text": "有气泡产生"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "大理石与盐酸反应放出气体，表现为冒气泡。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e010",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-004"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "给水加热至沸腾，水变成水蒸气，这一过程中最关键的结论是？"
-      },
-      "options": [
-        {
-          "text": "没有生成新物质"
-        },
-        {
-          "text": "生成了氢气和氧气"
-        },
-        {
-          "text": "生成了新的液体"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "水沸腾只是状态改变，仍是水分子构成的水。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e011",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-005"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "实验中看到“热烫”图标，主要提醒你什么？"
-      },
-      "options": [
-        {
-          "text": "需要戴护目镜"
-        },
-        {
-          "text": "注意高温，防止烫伤"
-        },
-        {
-          "text": "实验后要洗手"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "热烫图标提示加热后的仪器温度很高，要防烫伤。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e012",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-005"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "做化学实验时，戴护目镜主要是为了？"
-      },
-      "options": [
-        {
-          "text": "防止闻到气味"
-        },
-        {
-          "text": "避免实验仪器沾上指纹"
-        },
-        {
-          "text": "防止液体溅入眼睛"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "护目镜用于保护眼睛免受飞溅物伤害。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e013",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-006"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "描述“镁条燃烧”的实验现象，下列说法最规范的是？"
-      },
-      "options": [
-        {
-          "text": "发出耀眼白光，放出热量，生成白色固体"
-        },
-        {
-          "text": "镁和氧气反应生成了氧化镁"
-        },
-        {
-          "text": "镁条燃烧是化学变化"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "现象是看到、听到、感觉到的；“生成氧化镁”是结论。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e014",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-006"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "下列属于实验现象（而不是结论）的是？"
-      },
-      "options": [
-        {
-          "text": "该气体是二氧化碳"
-        },
-        {
-          "text": "澄清石灰水变浑浊"
-        },
-        {
-          "text": "该变化是化学变化"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "“变浑浊”是看到的；“是二氧化碳”是推理得出的结论。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e015",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-007"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "下列变化中，属于物理变化的是？"
-      },
-      "options": [
-        {
-          "text": "铁生锈"
-        },
-        {
-          "text": "木炭燃烧"
-        },
-        {
-          "text": "冰雪融化"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "冰融化只是状态改变，没有新物质。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e016",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-007"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "下列过程中，只发生物理变化的是？"
-      },
-      "options": [
-        {
-          "text": "酒精挥发"
-        },
-        {
-          "text": "食物腐烂"
-        },
-        {
-          "text": "纸张燃烧"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "酒精挥发只是由液态变为气态。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e017",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-007"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "判断物理变化最关键的依据是？"
-      },
-      "options": [
-        {
-          "text": "物质的形状改变"
-        },
-        {
-          "text": "没有新物质生成"
-        },
-        {
-          "text": "没有颜色变化"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "有没有新物质生成才是区分物理变化与化学变化的关键。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e018",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-008"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "下列变化中，属于化学变化的是？"
-      },
-      "options": [
-        {
-          "text": "汽油挥发"
-        },
-        {
-          "text": "玻璃破碎"
-        },
-        {
-          "text": "铁钉生锈"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "铁生锈生成了铁锈这种新物质。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e019",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-008"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "判断一个变化是化学变化，最可靠的依据是？"
-      },
-      "options": [
-        {
-          "text": "有新物质生成"
-        },
-        {
-          "text": "有气泡冒出"
-        },
-        {
-          "text": "颜色发生了改变"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "冒气泡、变色不一定是化学变化，如水沸腾也有气泡。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e020",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-008"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "下列现象中，不能单独证明发生了化学变化的是？"
-      },
-      "options": [
-        {
-          "text": "铁丝在氧气中燃烧火星四射"
-        },
-        {
-          "text": "水加热后冒出大量气泡"
-        },
-        {
-          "text": "白色硫酸铜粉末遇水变蓝"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "水沸腾的气泡是水蒸气，没有新物质。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e021",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-009"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "蜡烛燃烧时，下列说法正确的是？"
-      },
-      "options": [
-        {
-          "text": "只发生化学变化"
-        },
-        {
-          "text": "只发生物理变化"
-        },
-        {
-          "text": "既发生化学变化，又发生物理变化"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "石蜡受热熔化是物理变化，燃烧生成二氧化碳和水是化学变化。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e022",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-009"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "蜡烛燃烧过程中，属于物理变化的是？"
-      },
-      "options": [
-        {
-          "text": "石蜡受热熔化"
-        },
-        {
-          "text": "石蜡燃烧生成水"
-        },
-        {
-          "text": "石蜡燃烧生成二氧化碳"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "熔化只是状态改变，没有新物质。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e023",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-010"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "下列属于物质化学性质的是？"
-      },
-      "options": [
-        {
-          "text": "熔点"
-        },
-        {
-          "text": "可燃性"
-        },
-        {
-          "text": "密度"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "可燃性要通过燃烧这一化学变化才能表现出来。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e024",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-010"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "下列描述中，属于铁的化学性质的是？"
-      },
-      "options": [
-        {
-          "text": "铁是银白色固体"
-        },
-        {
-          "text": "铁能被磁铁吸引"
-        },
-        {
-          "text": "铁在潮湿空气中易生锈"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "生锈是化学变化，能表现出的性质是化学性质。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e025",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-010"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "“化学性质”的含义是？"
-      },
-      "options": [
-        {
-          "text": "物质在化学变化中表现出来的性质"
-        },
-        {
-          "text": "物质不需要变化就能表现的性质"
-        },
-        {
-          "text": "物质发生变化的快慢"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "化学性质必须在化学变化中才表现出来。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e026",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-011"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "下列属于物理性质的是？"
-      },
-      "options": [
-        {
-          "text": "氢气能燃烧"
-        },
-        {
-          "text": "氧气是无色无味的气体"
-        },
-        {
-          "text": "铁易生锈"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "颜色、气味、状态不需发生化学变化就能表现出来。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e027",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-011"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "下列性质中，属于物理性质的是？"
-      },
-      "options": [
-        {
-          "text": "木炭能燃烧"
-        },
-        {
-          "text": "铜绿受热易分解"
-        },
-        {
-          "text": "酒精易挥发"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "挥发性无需化学变化即可表现。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e028",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-011"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "描述一种物质的密度时，应当注意？"
-      },
-      "options": [
-        {
-          "text": "注明温度、压强等条件"
-        },
-        {
-          "text": "只要写数值就行"
-        },
-        {
-          "text": "不需要单位"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "密度会随温度、压强变化，描述时应注明条件。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e029",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-012"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "把燃着的木条分别伸入盛有氧气和二氧化碳的集气瓶中，现象是？"
-      },
-      "options": [
-        {
-          "text": "在两瓶中燃烧一样旺"
-        },
-        {
-          "text": "在氧气中燃烧更旺，在二氧化碳中熄灭"
-        },
-        {
-          "text": "在氧气中熄灭，在二氧化碳中燃烧更旺"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "氧气助燃，二氧化碳不燃烧也不支持燃烧。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e030",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-012"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "检验二氧化碳通常使用的试剂是？"
-      },
-      "options": [
-        {
-          "text": "带火星的木条"
-        },
-        {
-          "text": "紫色石蕊溶液"
-        },
-        {
-          "text": "澄清石灰水"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "二氧化碳使澄清石灰水变浑浊，这是特征现象。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e031",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-013"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "干冰可用于人工降雨，主要利用了它的什么性质？"
-      },
-      "options": [
-        {
-          "text": "升华时吸收大量热"
-        },
-        {
-          "text": "能支持燃烧"
-        },
-        {
-          "text": "是白色固体"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "干冰升华吸热，使水蒸气凝结。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e032",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-013"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "氮气常用作食品包装中的保护气，是因为氮气？"
-      },
-      "options": [
-        {
-          "text": "密度比空气小"
-        },
-        {
-          "text": "化学性质不活泼"
-        },
-        {
-          "text": "能供给呼吸"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "化学性质不活泼，能防止食品氧化变质。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e033",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-013"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "石墨可以做电极，利用了它的什么性质？"
-      },
-      "options": [
-        {
-          "text": "质地很软"
-        },
-        {
-          "text": "呈深灰色"
-        },
-        {
-          "text": "能导电"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "做电极是利用其导电性。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e034",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-014"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "下列关于化学实验室的说法，正确的是？"
-      },
-      "options": [
-        {
-          "text": "化学实验室是科学探究的重要场所"
-        },
-        {
-          "text": "化学实验室只用来存放药品"
-        },
-        {
-          "text": "化学实验室里不需要遵守规则"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "实验室是进行科学探究、获取证据的重要场所。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e035",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-014"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "化学被称为一门“以实验为基础的科学”，这说明？"
-      },
-      "options": [
-        {
-          "text": "化学不需要理论"
-        },
-        {
-          "text": "许多化学规律是通过实验探究发现的"
-        },
-        {
-          "text": "化学只能在实验室里学习"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "实验是获得化学知识和验证结论的重要手段。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e036",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-015"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "下列做法符合实验室规则的是？"
-      },
-      "options": [
-        {
-          "text": "在实验室里奔跑打闹"
-        },
-        {
-          "text": "尝一尝药品的味道"
-        },
-        {
-          "text": "实验结束后清理桌面并洗手"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "实验后整理桌面、洗手是基本要求。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e037",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-015"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "进入化学实验室后，首先应该做的是？"
-      },
-      "options": [
-        {
-          "text": "了解安全出口、灭火器材的位置"
-        },
-        {
-          "text": "直接动手做实验"
-        },
-        {
-          "text": "随意挪动药品位置"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "熟悉疏散通道和灭火器材，遇事才能应对。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e038",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-016"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "取用粉末状固体药品，最常用的仪器是？"
-      },
-      "options": [
-        {
-          "text": "量筒"
-        },
-        {
-          "text": "药匙"
-        },
-        {
-          "text": "胶头滴管"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "药匙用来取用粉末状或小颗粒固体。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e039",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-016"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "下列仪器中，用于量取一定体积液体的是？"
-      },
-      "options": [
-        {
-          "text": "烧杯"
-        },
-        {
-          "text": "集气瓶"
-        },
-        {
-          "text": "量筒"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "量筒可以较准确地量取液体体积。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e040",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-016"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "下列仪器中，用于收集和储存少量气体的是？"
-      },
-      "options": [
-        {
-          "text": "集气瓶"
-        },
-        {
-          "text": "试管夹"
-        },
-        {
-          "text": "蒸发皿"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "集气瓶用于收集或储存气体。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e041",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-017"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "盛放浓硫酸的试剂瓶上应贴的危险化学品标志是？"
-      },
-      "options": [
-        {
-          "text": "易燃液体"
-        },
-        {
-          "text": "腐蚀品"
-        },
-        {
-          "text": "自燃物品"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "浓硫酸具有强腐蚀性。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e042",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-017"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "酒精灯里的酒精属于哪类危险化学品？"
-      },
-      "options": [
-        {
-          "text": "腐蚀品"
-        },
-        {
-          "text": "爆炸品"
-        },
-        {
-          "text": "易燃液体"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "酒精易燃烧，属于易燃液体。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e043",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-018"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "没有说明用量时，取用液体药品应取？"
-      },
-      "options": [
-        {
-          "text": "1～2 mL"
-        },
-        {
-          "text": "盛满试管"
-        },
-        {
-          "text": "越多越好"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "节约药品，液体一般取 1～2 mL。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e044",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-018"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "实验后剩余的药品应该？"
-      },
-      "options": [
-        {
-          "text": "倒回原试剂瓶"
-        },
-        {
-          "text": "放入指定的容器中"
-        },
-        {
-          "text": "带回家继续使用"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "剩余药品不能放回原瓶，防止污染，也不能随意丢弃。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e045",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-018"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "下列做法中，违反药品取用“三不”原则的是？"
-      },
-      "options": [
-        {
-          "text": "用药匙取用固体"
-        },
-        {
-          "text": "取完药品后盖好瓶塞"
-        },
-        {
-          "text": "用鼻子直接凑近容器口闻气体"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "“三不”：不接触、不凑近闻、不品尝。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e046",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-019"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "向试管中加入块状固体，正确的操作顺序是？"
-      },
-      "options": [
-        {
-          "text": "试管横放，用镊子把固体放在试管口，再慢慢竖立"
-        },
-        {
-          "text": "试管竖直，把固体直接扔入"
-        },
-        {
-          "text": "试管竖直，用手捏着放入"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "防止块状固体直接坠落打破试管底。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e047",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-019"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "向试管中加入粉末状固体，应使用？"
-      },
-      "options": [
-        {
-          "text": "镊子夹起放入"
-        },
-        {
-          "text": "药匙或纸槽，将试管横放送入试管底部"
-        },
-        {
-          "text": "直接倒入竖直的试管"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "药匙或纸槽送入，防止粉末沾在管壁上。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e048",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-020"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "倾倒液体时，瓶塞应该？"
-      },
-      "options": [
-        {
-          "text": "正放在桌面上"
-        },
-        {
-          "text": "拿在手里或随意放"
-        },
-        {
-          "text": "倒放在桌面上"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "瓶塞倒放可避免沾上脏物污染药品。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e049",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-020"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "倾倒液体时，试剂瓶标签应该？"
-      },
-      "options": [
-        {
-          "text": "朝向手心"
-        },
-        {
-          "text": "朝向外侧"
-        },
-        {
-          "text": "没有要求"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "防止残留液体腐蚀标签。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e050",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-020"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "向试管里倾倒液体时，正确做法是？"
-      },
-      "options": [
-        {
-          "text": "试管竖直，瓶口离试管口较远"
-        },
-        {
-          "text": "试管略倾斜，瓶口紧挨试管口"
-        },
-        {
-          "text": "试管平放在桌面上"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "瓶口紧挨试管口，可防止液体洒出。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e051",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-021"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "用量筒量取液体时，视线应与哪一处保持水平？"
-      },
-      "options": [
-        {
-          "text": "液面的最高处"
-        },
-        {
-          "text": "量筒的口部"
-        },
-        {
-          "text": "凹液面的最低处"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "读数以凹液面最低处为准。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e052",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-021"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "量取液体时仰视读数，读出的体积会比实际体积？"
-      },
-      "options": [
-        {
-          "text": "偏小"
-        },
-        {
-          "text": "偏大"
-        },
-        {
-          "text": "一样大"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "仰视使读数偏小，即读数小于实际体积。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e053",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-021"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "用量筒量取 8 mL 液体，选哪一种量筒更合适？"
-      },
-      "options": [
-        {
-          "text": "100 mL"
-        },
-        {
-          "text": "10 mL"
-        },
-        {
-          "text": "50 mL"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "选量程略大于所需体积的量筒，误差较小。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e054",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-022"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "使用胶头滴管滴加液体时，应该？"
-      },
-      "options": [
-        {
-          "text": "伸入容器内部"
-        },
-        {
-          "text": "紧靠容器内壁"
-        },
-        {
-          "text": "垂直悬空在容器口上方"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "滴管不能伸入容器或接触内壁，防止污染。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e055",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-022"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "用过的普通胶头滴管（非滴瓶专用滴管），下列处理正确的是？"
-      },
-      "options": [
-        {
-          "text": "立即用清水冲洗干净"
-        },
-        {
-          "text": "平放在桌面上"
-        },
-        {
-          "text": "把滴管倒置，胶帽向下"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "滴管不能平放或倒置，防止液体腐蚀胶帽；用后要立即洗净。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e057",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-023"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "向碳酸钠粉末中加入稀盐酸，观察到的现象是？"
-      },
-      "options": [
-        {
-          "text": "生成蓝色沉淀"
-        },
-        {
-          "text": "溶液变红"
-        },
-        {
-          "text": "有气泡产生"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "碳酸钠与稀盐酸反应放出二氧化碳气体。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e058",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-024"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "熄灭酒精灯，正确的方法是？"
-      },
-      "options": [
-        {
-          "text": "用灯帽盖灭"
-        },
-        {
-          "text": "用嘴吹灭"
-        },
-        {
-          "text": "用湿抹布抽打"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "用灯帽盖灭，防止引起火灾。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e059",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-024"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "酒精灯里的酒精量不足时，应当？"
-      },
-      "options": [
-        {
-          "text": "直接添加酒精"
-        },
-        {
-          "text": "熄灭后再添加酒精"
-        },
-        {
-          "text": "用嘴吹灭后马上添加"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "绝不能向燃着的酒精灯里添加酒精。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e060",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-024"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "酒精洒在桌面上燃烧起来，应立即？"
-      },
-      "options": [
-        {
-          "text": "用嘴吹"
-        },
-        {
-          "text": "用水浇"
-        },
-        {
-          "text": "用湿抹布盖灭"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "湿抹布隔绝氧气灭火。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e061",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-025"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "给试管里的液体加热，液体体积一般不超过试管容积的？"
-      },
-      "options": [
-        {
-          "text": "1/3"
-        },
-        {
-          "text": "2/3"
-        },
-        {
-          "text": "1/2"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "液体太多加热时容易沸腾溅出。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e062",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-025"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "给试管里的液体加热，应用酒精灯火焰的哪一部分？"
-      },
-      "options": [
-        {
-          "text": "内焰"
-        },
-        {
-          "text": "外焰"
-        },
-        {
-          "text": "焰心"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "外焰温度最高。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e063",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-025"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "给试管内的液体加热时，试管口应该？"
-      },
-      "options": [
-        {
-          "text": "向下倾斜，对着自己"
-        },
-        {
-          "text": "垂直朝上，朝向旁人"
-        },
-        {
-          "text": "向上倾斜，不对着人"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "试管口不能对着自己或别人，防止液体喷出伤人。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e064",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-026"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "把玻璃管插入橡胶塞孔时，正确的做法是？"
-      },
-      "options": [
-        {
-          "text": "先把玻璃管一端用水润湿，再旋转着插入"
-        },
-        {
-          "text": "用力直接猛插"
-        },
-        {
-          "text": "把橡胶塞放在桌上用力按下"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "润湿起润滑作用，旋转插入，防止玻璃管折断伤手。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e065",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-026"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "在容器口塞橡胶塞时，正确的做法是？"
-      },
-      "options": [
-        {
-          "text": "把容器放在桌面上，使劲压橡胶塞"
-        },
-        {
-          "text": "手持容器，把橡胶塞慢慢转动着塞进容器口"
-        },
-        {
-          "text": "用锤子敲入"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "容器放桌上硬压易使容器破裂。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e066",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-027"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "用手握法检查装置气密性，装置不漏气时的现象是？"
-      },
-      "options": [
-        {
-          "text": "导管口没有气泡"
-        },
-        {
-          "text": "试管内液体立即沸腾"
-        },
-        {
-          "text": "导管口有气泡冒出"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "手握使管内气体受热膨胀，从导管口逸出，形成气泡。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e067",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-027"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "检查气密性时，先把导管一端浸入水中，再用手紧握试管，这样做的目的是？"
-      },
-      "options": [
-        {
-          "text": "便于观察导管口是否有气泡冒出"
-        },
-        {
-          "text": "防止水倒吸"
-        },
-        {
-          "text": "使试管内压强变小"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "先浸入水中才能看到气泡。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e068",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-028"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "玻璃仪器洗涤干净的标志是？"
-      },
-      "options": [
-        {
-          "text": "内壁没有任何水"
-        },
-        {
-          "text": "内壁附着的水既不聚成水滴，也不成股流下"
-        },
-        {
-          "text": "用手摸起来不滑"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "水均匀附着在内壁上，说明已洗净。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e069",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-028"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "试管内壁附有难以洗掉的物质时，应该？"
-      },
-      "options": [
-        {
-          "text": "用手指硬抠"
-        },
-        {
-          "text": "用力摇晃"
-        },
-        {
-          "text": "用试管刷转动着刷洗"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "可用试管刷刷洗，但用力不能过猛，防止试管破裂。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e070",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-029"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "把一小块石蜡放入水中，石蜡浮在水面上，这说明石蜡？"
-      },
-      "options": [
-        {
-          "text": "密度比水小，难溶于水"
-        },
-        {
-          "text": "密度比水大"
-        },
-        {
-          "text": "易溶于水"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "能浮于水面说明密度小于水。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e071",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-029"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "观察蜡烛火焰，温度最高的部分是？"
-      },
-      "options": [
-        {
-          "text": "焰心"
-        },
-        {
-          "text": "外焰"
-        },
-        {
-          "text": "内焰"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "外焰与空气接触充分，燃烧最完全，温度最高。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e072",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-029"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "在蜡烛火焰上方罩一个干燥的冷烧杯，烧杯内壁出现的现象是？"
-      },
-      "options": [
-        {
-          "text": "有黑色固体"
-        },
-        {
-          "text": "没有变化"
-        },
-        {
-          "text": "有水雾"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "蜡烛燃烧生成水，遇冷凝结成水雾。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e073",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-030"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "下列说法中，符合科学探究要求的是？"
-      },
-      "options": [
-        {
-          "text": "通过实验获得证据，再分析推理得出结论"
-        },
-        {
-          "text": "先确定结论，再编造实验现象"
-        },
-        {
-          "text": "凭个人想象不用实验就下结论"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "探究要以证据为基础，重视观察与推理。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e074",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-030"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 3,
-      "stem": {
-        "text": "科学探究中，设计实验的目的通常是？"
-      },
-      "options": [
-        {
-          "text": "证明自己一定是对的"
-        },
-        {
-          "text": "检验提出的猜想是否成立"
-        },
-        {
-          "text": "让实验步骤越复杂越好"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "实验用来检验猜想和假设。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e075",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-031"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "一份完整的化学实验报告，通常应包含？"
-      },
-      "options": [
-        {
-          "text": "只写结论"
-        },
-        {
-          "text": "只写实验用了多长时间"
-        },
-        {
-          "text": "实验目的、用品、步骤、现象与结论"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "实验报告要记录目的、用品、步骤、现象及结论等。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e076",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-031"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "填写实验报告时，“实验现象”一栏应该写？"
-      },
-      "options": [
-        {
-          "text": "观察到的真实现象"
-        },
-        {
-          "text": "预期想看到的现象"
-        },
-        {
-          "text": "课本上的结论"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "必须如实记录，不能照抄预期。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e077",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-002"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "编制元素周期表的科学家是？"
-      },
-      "options": [
-        {
-          "text": "道尔顿"
-        },
-        {
-          "text": "门捷列夫"
-        },
-        {
-          "text": "拉瓦锡"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "门捷列夫发现元素周期律并编制了元素周期表。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e078",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-002"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "下列哪项是门捷列夫的贡献？"
-      },
-      "options": [
-        {
-          "text": "提出分子学说"
-        },
-        {
-          "text": "发现元素周期律"
-        },
-        {
-          "text": "发明炸药"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 1
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "门捷列夫发现了元素周期律。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e079",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-023"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "向碳酸钠粉末中加稀盐酸，下列说法正确的是？"
-      },
-      "options": [
-        {
-          "text": "有气泡产生"
-        },
-        {
-          "text": "无明显现象"
-        },
-        {
-          "text": "生成红色固体"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "碳酸钠与盐酸反应放出二氧化碳，有气泡产生。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e080",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-023"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "碳酸钠与盐酸反应的现象中，没有出现的是？"
-      },
-      "options": [
-        {
-          "text": "固体逐渐减少"
-        },
-        {
-          "text": "有气泡冒出"
-        },
-        {
-          "text": "溶液变成蓝色"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 2
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "该反应有气泡、固体减少，溶液不会变蓝。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e081",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-003"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "下列哪一项属于我国古代在化学工艺方面的重大成就？"
-      },
-      "options": [
-        {
-          "text": "烧制陶瓷"
-        },
-        {
-          "text": "发射人造卫星"
-        },
-        {
-          "text": "发现电子"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "烧制陶瓷是我国古代重要的化学工艺成就；发射卫星和发现电子不属于古代化学工艺。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e082",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-003"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 1,
-      "stem": {
-        "text": "我国科学家屠呦呦因发现哪种药物而获得诺贝尔奖？"
-      },
-      "options": [
-        {
-          "text": "青蒿素"
-        },
-        {
-          "text": "青霉素"
-        },
-        {
-          "text": "阿司匹林"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "屠呦呦发现青蒿素，用于治疗疟疾，并因此获得诺贝尔生理学或医学奖。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
-    },
-    {
-      "id": "chemistry.g9.v1.u01.e083",
-      "subject": "chemistry",
-      "stage": "junior",
-      "grade": 9,
-      "volume": 1,
-      "unit": "u01",
-      "knowledgePoints": [
-        "chemistry.g9.v1.u01.KP-003"
-      ],
-      "itemType": "chemistry.exam_choice",
-      "difficulty": 2,
-      "stem": {
-        "text": "下列哪一项属于我国古代四大发明中与化学密切相关的成就？"
-      },
-      "options": [
-        {
-          "text": "火药"
-        },
-        {
-          "text": "指南针"
-        },
-        {
-          "text": "地动仪"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "index": 0
-      },
-      "params": {
-        "examPool": true
-      },
-      "explanation": {
-        "text": "火药的制造涉及物质的化学变化；指南针利用磁性，地动仪是测地震的仪器，且不在四大发明之列。"
-      },
-      "source": {
-        "origin": "original",
-        "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
-        "generator": "manual"
-      },
-      "version": 1,
-      "status": "draft"
+ "_meta": {
+  "format": "question-model v1（单元测试专用题）",
+  "subject": "chemistry",
+  "unit": "第 1 单元 走进化学世界",
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+ },
+ "items": [
+  {
+   "id": "chemistry.g9.v1.u01.e001",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k001"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列哪一项属于化学研究的内容？"
+   },
+   "options": [
+    {
+     "text": "研究物质的组成、结构、性质及其变化规律"
+    },
+    {
+     "text": "研究星体的运行规律"
+    },
+    {
+     "text": "研究生物的遗传与进化"
     }
-  ]
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化学研究物质的组成、结构、性质和变化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e002",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k001"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列生活现象中，与化学研究关系最直接的是？"
+   },
+   "options": [
+    {
+     "text": "用放大镜聚光点火"
+    },
+    {
+     "text": "用天然气做饭、用洗涤剂去油污"
+    },
+    {
+     "text": "用滑轮提升重物"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "燃料燃烧、洗涤去污都涉及物质的变化与性质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e004",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k003"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "门捷列夫在化学发展史上的重要贡献是？"
+   },
+   "options": [
+    {
+     "text": "发现元素周期律并编制元素周期表"
+    },
+    {
+     "text": "提出原子论"
+    },
+    {
+     "text": "提出分子学说"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "门捷列夫发现了元素周期律并编制出元素周期表。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e008",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k005"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "把氢氧化钠溶液滴入硫酸铜溶液中，最明显的现象是？"
+   },
+   "options": [
+    {
+     "text": "产生大量气泡"
+    },
+    {
+     "text": "产生蓝色沉淀"
+    },
+    {
+     "text": "溶液变为无色并放出热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "二者反应生成蓝色的氢氧化铜沉淀。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e009",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k005"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "向盛有大理石的试管中加入稀盐酸，观察到的现象是？"
+   },
+   "options": [
+    {
+     "text": "生成蓝色沉淀"
+    },
+    {
+     "text": "大理石立即熔化"
+    },
+    {
+     "text": "有气泡产生"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "大理石与盐酸反应放出气体，表现为冒气泡。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e010",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k005"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "给水加热至沸腾，水变成水蒸气，这一过程中最关键的结论是？"
+   },
+   "options": [
+    {
+     "text": "没有生成新物质"
+    },
+    {
+     "text": "生成了氢气和氧气"
+    },
+    {
+     "text": "生成了新的液体"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水沸腾只是状态改变，仍是水分子构成的水。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e011",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k006"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "实验中看到“热烫”图标，主要提醒你什么？"
+   },
+   "options": [
+    {
+     "text": "需要戴护目镜"
+    },
+    {
+     "text": "注意高温，防止烫伤"
+    },
+    {
+     "text": "实验后要洗手"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "热烫图标提示加热后的仪器温度很高，要防烫伤。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e012",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k006"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "做化学实验时，戴护目镜主要是为了？"
+   },
+   "options": [
+    {
+     "text": "防止闻到气味"
+    },
+    {
+     "text": "避免实验仪器沾上指纹"
+    },
+    {
+     "text": "防止液体溅入眼睛"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "护目镜用于保护眼睛免受飞溅物伤害。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e013",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k007"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "描述“镁条燃烧”的实验现象，下列说法最规范的是？"
+   },
+   "options": [
+    {
+     "text": "发出耀眼白光，放出热量，生成白色固体"
+    },
+    {
+     "text": "镁和氧气反应生成了氧化镁"
+    },
+    {
+     "text": "镁条燃烧是化学变化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "现象是看到、听到、感觉到的；“生成氧化镁”是结论。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e014",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k007"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列属于实验现象（而不是结论）的是？"
+   },
+   "options": [
+    {
+     "text": "该气体是二氧化碳"
+    },
+    {
+     "text": "澄清石灰水变浑浊"
+    },
+    {
+     "text": "该变化是化学变化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "“变浑浊”是看到的；“是二氧化碳”是推理得出的结论。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e015",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k008"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列变化中，属于物理变化的是？"
+   },
+   "options": [
+    {
+     "text": "铁生锈"
+    },
+    {
+     "text": "木炭燃烧"
+    },
+    {
+     "text": "冰雪融化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "冰融化只是状态改变，没有新物质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e016",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k008"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "下列过程中，只发生物理变化的是？"
+   },
+   "options": [
+    {
+     "text": "酒精挥发"
+    },
+    {
+     "text": "食物腐烂"
+    },
+    {
+     "text": "纸张燃烧"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "酒精挥发只是由液态变为气态。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e017",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k008"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "判断物理变化最关键的依据是？"
+   },
+   "options": [
+    {
+     "text": "物质的形状改变"
+    },
+    {
+     "text": "没有新物质生成"
+    },
+    {
+     "text": "没有颜色变化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "有没有新物质生成才是区分物理变化与化学变化的关键。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e018",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k009"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列变化中，属于化学变化的是？"
+   },
+   "options": [
+    {
+     "text": "汽油挥发"
+    },
+    {
+     "text": "玻璃破碎"
+    },
+    {
+     "text": "铁钉生锈"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "铁生锈生成了铁锈这种新物质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e019",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k009"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "判断一个变化是化学变化，最可靠的依据是？"
+   },
+   "options": [
+    {
+     "text": "有新物质生成"
+    },
+    {
+     "text": "有气泡冒出"
+    },
+    {
+     "text": "颜色发生了改变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "冒气泡、变色不一定是化学变化，如水沸腾也有气泡。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e020",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k009"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列现象中，不能单独证明发生了化学变化的是？"
+   },
+   "options": [
+    {
+     "text": "铁丝在氧气中燃烧火星四射"
+    },
+    {
+     "text": "水加热后冒出大量气泡"
+    },
+    {
+     "text": "白色硫酸铜粉末遇水变蓝"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水沸腾的气泡是水蒸气，没有新物质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e021",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k010"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "蜡烛燃烧时，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "只发生化学变化"
+    },
+    {
+     "text": "只发生物理变化"
+    },
+    {
+     "text": "既发生化学变化，又发生物理变化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "石蜡受热熔化是物理变化，燃烧生成二氧化碳和水是化学变化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e022",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k010"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "蜡烛燃烧过程中，属于物理变化的是？"
+   },
+   "options": [
+    {
+     "text": "石蜡受热熔化"
+    },
+    {
+     "text": "石蜡燃烧生成水"
+    },
+    {
+     "text": "石蜡燃烧生成二氧化碳"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "熔化只是状态改变，没有新物质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e023",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k011"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "下列属于物质化学性质的是？"
+   },
+   "options": [
+    {
+     "text": "熔点"
+    },
+    {
+     "text": "可燃性"
+    },
+    {
+     "text": "密度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "可燃性要通过燃烧这一化学变化才能表现出来。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e024",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k011"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列描述中，属于铁的化学性质的是？"
+   },
+   "options": [
+    {
+     "text": "铁是银白色固体"
+    },
+    {
+     "text": "铁能被磁铁吸引"
+    },
+    {
+     "text": "铁在潮湿空气中易生锈"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "生锈是化学变化，能表现出的性质是化学性质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e025",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k011"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“化学性质”的含义是？"
+   },
+   "options": [
+    {
+     "text": "物质在化学变化中表现出来的性质"
+    },
+    {
+     "text": "物质不需要变化就能表现的性质"
+    },
+    {
+     "text": "物质发生变化的快慢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化学性质必须在化学变化中才表现出来。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e026",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "下列属于物理性质的是？"
+   },
+   "options": [
+    {
+     "text": "氢气能燃烧"
+    },
+    {
+     "text": "氧气是无色无味的气体"
+    },
+    {
+     "text": "铁易生锈"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "颜色、气味、状态不需发生化学变化就能表现出来。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e027",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列性质中，属于物理性质的是？"
+   },
+   "options": [
+    {
+     "text": "木炭能燃烧"
+    },
+    {
+     "text": "铜绿受热易分解"
+    },
+    {
+     "text": "酒精易挥发"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "挥发性无需化学变化即可表现。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e028",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "描述一种物质的密度时，应当注意？"
+   },
+   "options": [
+    {
+     "text": "注明温度、压强等条件"
+    },
+    {
+     "text": "只要写数值就行"
+    },
+    {
+     "text": "不需要单位"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "密度会随温度、压强变化，描述时应注明条件。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e029",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k013"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "把燃着的木条分别伸入盛有氧气和二氧化碳的集气瓶中，现象是？"
+   },
+   "options": [
+    {
+     "text": "在两瓶中燃烧一样旺"
+    },
+    {
+     "text": "在氧气中燃烧更旺，在二氧化碳中熄灭"
+    },
+    {
+     "text": "在氧气中熄灭，在二氧化碳中燃烧更旺"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧气助燃，二氧化碳不燃烧也不支持燃烧。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e030",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k013"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "检验二氧化碳通常使用的试剂是？"
+   },
+   "options": [
+    {
+     "text": "带火星的木条"
+    },
+    {
+     "text": "紫色石蕊溶液"
+    },
+    {
+     "text": "澄清石灰水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "二氧化碳使澄清石灰水变浑浊，这是特征现象。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e031",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k014"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "干冰可用于人工降雨，主要利用了它的什么性质？"
+   },
+   "options": [
+    {
+     "text": "升华时吸收大量热"
+    },
+    {
+     "text": "能支持燃烧"
+    },
+    {
+     "text": "是白色固体"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "干冰升华吸热，使水蒸气凝结。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e032",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k014"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "氮气常用作食品包装中的保护气，是因为氮气？"
+   },
+   "options": [
+    {
+     "text": "密度比空气小"
+    },
+    {
+     "text": "化学性质不活泼"
+    },
+    {
+     "text": "能供给呼吸"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化学性质不活泼，能防止食品氧化变质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e033",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k014"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "石墨可以做电极，利用了它的什么性质？"
+   },
+   "options": [
+    {
+     "text": "质地很软"
+    },
+    {
+     "text": "呈深灰色"
+    },
+    {
+     "text": "能导电"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "做电极是利用其导电性。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e034",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k002"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列关于化学实验室的说法，正确的是？"
+   },
+   "options": [
+    {
+     "text": "化学实验室是科学探究的重要场所"
+    },
+    {
+     "text": "化学实验室只用来存放药品"
+    },
+    {
+     "text": "化学实验室里不需要遵守规则"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "实验室是进行科学探究、获取证据的重要场所。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e035",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k002"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "化学被称为一门“以实验为基础的科学”，这说明？"
+   },
+   "options": [
+    {
+     "text": "化学不需要理论"
+    },
+    {
+     "text": "许多化学规律是通过实验探究发现的"
+    },
+    {
+     "text": "化学只能在实验室里学习"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "实验是获得化学知识和验证结论的重要手段。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e036",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k016"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列做法符合实验室规则的是？"
+   },
+   "options": [
+    {
+     "text": "在实验室里奔跑打闹"
+    },
+    {
+     "text": "尝一尝药品的味道"
+    },
+    {
+     "text": "实验结束后清理桌面并洗手"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "实验后整理桌面、洗手是基本要求。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e037",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k016"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "进入化学实验室后，首先应该做的是？"
+   },
+   "options": [
+    {
+     "text": "了解安全出口、灭火器材的位置"
+    },
+    {
+     "text": "直接动手做实验"
+    },
+    {
+     "text": "随意挪动药品位置"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "熟悉疏散通道和灭火器材，遇事才能应对。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e038",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k017"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "取用粉末状固体药品，最常用的仪器是？"
+   },
+   "options": [
+    {
+     "text": "量筒"
+    },
+    {
+     "text": "药匙"
+    },
+    {
+     "text": "胶头滴管"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "药匙用来取用粉末状或小颗粒固体。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e039",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k017"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列仪器中，用于量取一定体积液体的是？"
+   },
+   "options": [
+    {
+     "text": "烧杯"
+    },
+    {
+     "text": "集气瓶"
+    },
+    {
+     "text": "量筒"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "量筒可以较准确地量取液体体积。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e040",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k017"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列仪器中，用于收集和储存少量气体的是？"
+   },
+   "options": [
+    {
+     "text": "集气瓶"
+    },
+    {
+     "text": "试管夹"
+    },
+    {
+     "text": "蒸发皿"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "集气瓶用于收集或储存气体。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e041",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k018"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "盛放浓硫酸的试剂瓶上应贴的危险化学品标志是？"
+   },
+   "options": [
+    {
+     "text": "易燃液体"
+    },
+    {
+     "text": "腐蚀品"
+    },
+    {
+     "text": "自燃物品"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "浓硫酸具有强腐蚀性。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e042",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k018"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "酒精灯里的酒精属于哪类危险化学品？"
+   },
+   "options": [
+    {
+     "text": "腐蚀品"
+    },
+    {
+     "text": "爆炸品"
+    },
+    {
+     "text": "易燃液体"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "酒精易燃烧，属于易燃液体。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e043",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k019"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "没有说明用量时，取用液体药品应取？"
+   },
+   "options": [
+    {
+     "text": "1～2 mL"
+    },
+    {
+     "text": "盛满试管"
+    },
+    {
+     "text": "越多越好"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "节约药品，液体一般取 1～2 mL。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e044",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k019"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "实验后剩余的药品应该？"
+   },
+   "options": [
+    {
+     "text": "倒回原试剂瓶"
+    },
+    {
+     "text": "放入指定的容器中"
+    },
+    {
+     "text": "带回家继续使用"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "剩余药品不能放回原瓶，防止污染，也不能随意丢弃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e045",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k019"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列做法中，违反药品取用“三不”原则的是？"
+   },
+   "options": [
+    {
+     "text": "用药匙取用固体"
+    },
+    {
+     "text": "取完药品后盖好瓶塞"
+    },
+    {
+     "text": "用鼻子直接凑近容器口闻气体"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "“三不”：不接触、不凑近闻、不品尝。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e046",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "向试管中加入块状固体，正确的操作顺序是？"
+   },
+   "options": [
+    {
+     "text": "试管横放，用镊子把固体放在试管口，再慢慢竖立"
+    },
+    {
+     "text": "试管竖直，把固体直接扔入"
+    },
+    {
+     "text": "试管竖直，用手捏着放入"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "防止块状固体直接坠落打破试管底。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e047",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "向试管中加入粉末状固体，应使用？"
+   },
+   "options": [
+    {
+     "text": "镊子夹起放入"
+    },
+    {
+     "text": "药匙或纸槽，将试管横放送入试管底部"
+    },
+    {
+     "text": "直接倒入竖直的试管"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "药匙或纸槽送入，防止粉末沾在管壁上。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e048",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k021"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "倾倒液体时，瓶塞应该？"
+   },
+   "options": [
+    {
+     "text": "正放在桌面上"
+    },
+    {
+     "text": "拿在手里或随意放"
+    },
+    {
+     "text": "倒放在桌面上"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "瓶塞倒放可避免沾上脏物污染药品。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e049",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k021"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "倾倒液体时，试剂瓶标签应该？"
+   },
+   "options": [
+    {
+     "text": "朝向手心"
+    },
+    {
+     "text": "朝向外侧"
+    },
+    {
+     "text": "没有要求"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "防止残留液体腐蚀标签。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e050",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k021"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "向试管里倾倒液体时，正确做法是？"
+   },
+   "options": [
+    {
+     "text": "试管竖直，瓶口离试管口较远"
+    },
+    {
+     "text": "试管略倾斜，瓶口紧挨试管口"
+    },
+    {
+     "text": "试管平放在桌面上"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "瓶口紧挨试管口，可防止液体洒出。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e051",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k022"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "用量筒量取液体时，视线应与哪一处保持水平？"
+   },
+   "options": [
+    {
+     "text": "液面的最高处"
+    },
+    {
+     "text": "量筒的口部"
+    },
+    {
+     "text": "凹液面的最低处"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "读数以凹液面最低处为准。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e052",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k022"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "量取液体时仰视读数，读出的体积会比实际体积？"
+   },
+   "options": [
+    {
+     "text": "偏小"
+    },
+    {
+     "text": "偏大"
+    },
+    {
+     "text": "一样大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "仰视使读数偏小，即读数小于实际体积。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e053",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k022"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "用量筒量取 8 mL 液体，选哪一种量筒更合适？"
+   },
+   "options": [
+    {
+     "text": "100 mL"
+    },
+    {
+     "text": "10 mL"
+    },
+    {
+     "text": "50 mL"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "选量程略大于所需体积的量筒，误差较小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e054",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k023"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "使用胶头滴管滴加液体时，应该？"
+   },
+   "options": [
+    {
+     "text": "伸入容器内部"
+    },
+    {
+     "text": "紧靠容器内壁"
+    },
+    {
+     "text": "垂直悬空在容器口上方"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "滴管不能伸入容器或接触内壁，防止污染。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e055",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k023"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "用过的普通胶头滴管（非滴瓶专用滴管），下列处理正确的是？"
+   },
+   "options": [
+    {
+     "text": "立即用清水冲洗干净"
+    },
+    {
+     "text": "平放在桌面上"
+    },
+    {
+     "text": "把滴管倒置，胶帽向下"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "滴管不能平放或倒置，防止液体腐蚀胶帽；用后要立即洗净。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e057",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k024"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "向碳酸钠粉末中加入稀盐酸，观察到的现象是？"
+   },
+   "options": [
+    {
+     "text": "生成蓝色沉淀"
+    },
+    {
+     "text": "溶液变红"
+    },
+    {
+     "text": "有气泡产生"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "碳酸钠与稀盐酸反应放出二氧化碳气体。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e058",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k025"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "熄灭酒精灯，正确的方法是？"
+   },
+   "options": [
+    {
+     "text": "用灯帽盖灭"
+    },
+    {
+     "text": "用嘴吹灭"
+    },
+    {
+     "text": "用湿抹布抽打"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "用灯帽盖灭，防止引起火灾。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e059",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k025"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "酒精灯里的酒精量不足时，应当？"
+   },
+   "options": [
+    {
+     "text": "直接添加酒精"
+    },
+    {
+     "text": "熄灭后再添加酒精"
+    },
+    {
+     "text": "用嘴吹灭后马上添加"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "绝不能向燃着的酒精灯里添加酒精。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e060",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k025"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "酒精洒在桌面上燃烧起来，应立即？"
+   },
+   "options": [
+    {
+     "text": "用嘴吹"
+    },
+    {
+     "text": "用水浇"
+    },
+    {
+     "text": "用湿抹布盖灭"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "湿抹布隔绝氧气灭火。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e061",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k026"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "给试管里的液体加热，液体体积一般不超过试管容积的？"
+   },
+   "options": [
+    {
+     "text": "1/3"
+    },
+    {
+     "text": "2/3"
+    },
+    {
+     "text": "1/2"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "液体太多加热时容易沸腾溅出。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e062",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k026"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "给试管里的液体加热，应用酒精灯火焰的哪一部分？"
+   },
+   "options": [
+    {
+     "text": "内焰"
+    },
+    {
+     "text": "外焰"
+    },
+    {
+     "text": "焰心"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "外焰温度最高。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e063",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k026"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "给试管内的液体加热时，试管口应该？"
+   },
+   "options": [
+    {
+     "text": "向下倾斜，对着自己"
+    },
+    {
+     "text": "垂直朝上，朝向旁人"
+    },
+    {
+     "text": "向上倾斜，不对着人"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "试管口不能对着自己或别人，防止液体喷出伤人。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e064",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k027"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "把玻璃管插入橡胶塞孔时，正确的做法是？"
+   },
+   "options": [
+    {
+     "text": "先把玻璃管一端用水润湿，再旋转着插入"
+    },
+    {
+     "text": "用力直接猛插"
+    },
+    {
+     "text": "把橡胶塞放在桌上用力按下"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "润湿起润滑作用，旋转插入，防止玻璃管折断伤手。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e065",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k027"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "在容器口塞橡胶塞时，正确的做法是？"
+   },
+   "options": [
+    {
+     "text": "把容器放在桌面上，使劲压橡胶塞"
+    },
+    {
+     "text": "手持容器，把橡胶塞慢慢转动着塞进容器口"
+    },
+    {
+     "text": "用锤子敲入"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "容器放桌上硬压易使容器破裂。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e066",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k028"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "用手握法检查装置气密性，装置不漏气时的现象是？"
+   },
+   "options": [
+    {
+     "text": "导管口没有气泡"
+    },
+    {
+     "text": "试管内液体立即沸腾"
+    },
+    {
+     "text": "导管口有气泡冒出"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "手握使管内气体受热膨胀，从导管口逸出，形成气泡。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e067",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k028"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "检查气密性时，先把导管一端浸入水中，再用手紧握试管，这样做的目的是？"
+   },
+   "options": [
+    {
+     "text": "便于观察导管口是否有气泡冒出"
+    },
+    {
+     "text": "防止水倒吸"
+    },
+    {
+     "text": "使试管内压强变小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "先浸入水中才能看到气泡。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e068",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k029"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "玻璃仪器洗涤干净的标志是？"
+   },
+   "options": [
+    {
+     "text": "内壁没有任何水"
+    },
+    {
+     "text": "内壁附着的水既不聚成水滴，也不成股流下"
+    },
+    {
+     "text": "用手摸起来不滑"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水均匀附着在内壁上，说明已洗净。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e069",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k029"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "试管内壁附有难以洗掉的物质时，应该？"
+   },
+   "options": [
+    {
+     "text": "用手指硬抠"
+    },
+    {
+     "text": "用力摇晃"
+    },
+    {
+     "text": "用试管刷转动着刷洗"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "可用试管刷刷洗，但用力不能过猛，防止试管破裂。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e070",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k030"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "把一小块石蜡放入水中，石蜡浮在水面上，这说明石蜡？"
+   },
+   "options": [
+    {
+     "text": "密度比水小，难溶于水"
+    },
+    {
+     "text": "密度比水大"
+    },
+    {
+     "text": "易溶于水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "能浮于水面说明密度小于水。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e071",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k030"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "观察蜡烛火焰，温度最高的部分是？"
+   },
+   "options": [
+    {
+     "text": "焰心"
+    },
+    {
+     "text": "外焰"
+    },
+    {
+     "text": "内焰"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "外焰与空气接触充分，燃烧最完全，温度最高。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e072",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k030"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "在蜡烛火焰上方罩一个干燥的冷烧杯，烧杯内壁出现的现象是？"
+   },
+   "options": [
+    {
+     "text": "有黑色固体"
+    },
+    {
+     "text": "没有变化"
+    },
+    {
+     "text": "有水雾"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "蜡烛燃烧生成水，遇冷凝结成水雾。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e073",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k031"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列说法中，符合科学探究要求的是？"
+   },
+   "options": [
+    {
+     "text": "通过实验获得证据，再分析推理得出结论"
+    },
+    {
+     "text": "先确定结论，再编造实验现象"
+    },
+    {
+     "text": "凭个人想象不用实验就下结论"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "探究要以证据为基础，重视观察与推理。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e074",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k031"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 3,
+   "stem": {
+    "text": "科学探究中，设计实验的目的通常是？"
+   },
+   "options": [
+    {
+     "text": "证明自己一定是对的"
+    },
+    {
+     "text": "检验提出的猜想是否成立"
+    },
+    {
+     "text": "让实验步骤越复杂越好"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "实验用来检验猜想和假设。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e075",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k032"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一份完整的化学实验报告，通常应包含？"
+   },
+   "options": [
+    {
+     "text": "只写结论"
+    },
+    {
+     "text": "只写实验用了多长时间"
+    },
+    {
+     "text": "实验目的、用品、步骤、现象与结论"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "实验报告要记录目的、用品、步骤、现象及结论等。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e076",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k032"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "填写实验报告时，“实验现象”一栏应该写？"
+   },
+   "options": [
+    {
+     "text": "观察到的真实现象"
+    },
+    {
+     "text": "预期想看到的现象"
+    },
+    {
+     "text": "课本上的结论"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "必须如实记录，不能照抄预期。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e077",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k003"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "编制元素周期表的科学家是？"
+   },
+   "options": [
+    {
+     "text": "道尔顿"
+    },
+    {
+     "text": "门捷列夫"
+    },
+    {
+     "text": "拉瓦锡"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "门捷列夫发现元素周期律并编制了元素周期表。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e078",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k003"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列哪项是门捷列夫的贡献？"
+   },
+   "options": [
+    {
+     "text": "提出分子学说"
+    },
+    {
+     "text": "发现元素周期律"
+    },
+    {
+     "text": "发明炸药"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "门捷列夫发现了元素周期律。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e079",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k024"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "向碳酸钠粉末中加稀盐酸，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "有气泡产生"
+    },
+    {
+     "text": "无明显现象"
+    },
+    {
+     "text": "生成红色固体"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "碳酸钠与盐酸反应放出二氧化碳，有气泡产生。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e080",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k024"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "碳酸钠与盐酸反应的现象中，没有出现的是？"
+   },
+   "options": [
+    {
+     "text": "固体逐渐减少"
+    },
+    {
+     "text": "有气泡冒出"
+    },
+    {
+     "text": "溶液变成蓝色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "该反应有气泡、固体减少，溶液不会变蓝。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e081",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列哪一项属于我国古代在化学工艺方面的重大成就？"
+   },
+   "options": [
+    {
+     "text": "烧制陶瓷"
+    },
+    {
+     "text": "发射人造卫星"
+    },
+    {
+     "text": "发现电子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "烧制陶瓷是我国古代重要的化学工艺成就；发射卫星和发现电子不属于古代化学工艺。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e082",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "我国科学家屠呦呦因发现哪种药物而获得诺贝尔奖？"
+   },
+   "options": [
+    {
+     "text": "青蒿素"
+    },
+    {
+     "text": "青霉素"
+    },
+    {
+     "text": "阿司匹林"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "屠呦呦发现青蒿素，用于治疗疟疾，并因此获得诺贝尔生理学或医学奖。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u01.e083",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u01",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u01.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列哪一项属于我国古代四大发明中与化学密切相关的成就？"
+   },
+   "options": [
+    {
+     "text": "火药"
+    },
+    {
+     "text": "指南针"
+    },
+    {
+     "text": "地动仪"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "火药的制造涉及物质的化学变化；指南针利用磁性，地动仪是测地震的仪器，且不在四大发明之列。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 1 单元 走进化学世界（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
 }

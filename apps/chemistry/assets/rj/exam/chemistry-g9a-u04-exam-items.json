@@ -1,0 +1,4102 @@
+{
+ "_meta": {
+  "format": "question-model v1（单元测试专用题）",
+  "subject": "chemistry",
+  "unit": "第 4 单元 自然界的水",
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+ },
+ "items": [
+  {
+   "id": "chemistry.g9.v1.u04.e001",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k001"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "关于地球上的水，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "水储量很大，但可利用的淡水很少"
+    },
+    {
+     "text": "地球上的水几乎全是淡水"
+    },
+    {
+     "text": "淡水占水总量的绝大部分"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "地球水多为海水，可利用淡水很少。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e002",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k001"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "地球上储量最多的水是？"
+   },
+   "options": [
+    {
+     "text": "河水"
+    },
+    {
+     "text": "海水"
+    },
+    {
+     "text": "地下淡水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "海水占全球水量的绝大部分。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e003",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k001"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "我国的水资源状况是？"
+   },
+   "options": [
+    {
+     "text": "人均水资源量居世界第一"
+    },
+    {
+     "text": "各地水资源分布均匀"
+    },
+    {
+     "text": "人均水资源量远低于世界平均水平"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "我国水资源总量不少，但人均占有量少。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e004",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k009"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列方法可用于海水淡化的是？"
+   },
+   "options": [
+    {
+     "text": "过滤"
+    },
+    {
+     "text": "蒸馏"
+    },
+    {
+     "text": "吸附"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "蒸馏可以把水与盐分离，得到淡水。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e005",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k009"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "海水淡化的目的是？"
+   },
+   "options": [
+    {
+     "text": "得到海盐"
+    },
+    {
+     "text": "增加水的盐分"
+    },
+    {
+     "text": "得到淡水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "海水淡化是获取淡水资源。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e006",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k009"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "过滤不能使海水淡化，原因是？"
+   },
+   "options": [
+    {
+     "text": "食盐溶解在水中，能穿过滤纸"
+    },
+    {
+     "text": "海水不能通过滤纸"
+    },
+    {
+     "text": "滤纸会吸收水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "溶解在水里的盐可以随水通过滤纸。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e007",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k010"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列做法有利于节约用水的是？"
+   },
+   "options": [
+    {
+     "text": "长时间开着水龙头刷牙"
+    },
+    {
+     "text": "用大量水冲洗路面"
+    },
+    {
+     "text": "用洗菜水浇花"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "一水多用可节约用水。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e008",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k010"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列做法会造成水体污染的是？"
+   },
+   "options": [
+    {
+     "text": "工业废水未经处理直接排放"
+    },
+    {
+     "text": "生活污水集中处理后排放"
+    },
+    {
+     "text": "洗菜水浇花"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "未处理的工业废水会污染水体。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e009",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k010"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "保护水资源要从哪两个方面着手？"
+   },
+   "options": [
+    {
+     "text": "大量开采地下水和填湖造田"
+    },
+    {
+     "text": "节约用水和防治水体污染"
+    },
+    {
+     "text": "多建工厂和多排污水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "保护水资源要节约用水，并防止污染。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e010",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k011"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "南水北调工程的主要目的是？"
+   },
+   "options": [
+    {
+     "text": "缓解北方地区缺水"
+    },
+    {
+     "text": "增加海水量"
+    },
+    {
+     "text": "发电"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "通过调水缓解水资源分布不均。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e011",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k011"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "我国水资源分布的特点是？"
+   },
+   "options": [
+    {
+     "text": "北方多、南方少"
+    },
+    {
+     "text": "南方多、北方少"
+    },
+    {
+     "text": "各地均匀"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "我国水资源南多北少。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e012",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k011"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列属于调水工程的是？"
+   },
+   "options": [
+    {
+     "text": "西气东输"
+    },
+    {
+     "text": "青藏铁路"
+    },
+    {
+     "text": "南水北调"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "南水北调是调水，西气东输输送天然气。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e013",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k002"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "自来水厂净水过程中，除去水中不溶性大颗粒杂质的步骤主要是？"
+   },
+   "options": [
+    {
+     "text": "蒸馏"
+    },
+    {
+     "text": "沉降和过滤"
+    },
+    {
+     "text": "电解"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沉降、过滤可除去不溶性杂质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e014",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k002"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列不属于自来水厂净水步骤的是？"
+   },
+   "options": [
+    {
+     "text": "过滤"
+    },
+    {
+     "text": "吸附"
+    },
+    {
+     "text": "蒸馏"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "自来水厂一般不用蒸馏。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e015",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k002"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "自来水厂净水的合理顺序是？"
+   },
+   "options": [
+    {
+     "text": "沉降→过滤→吸附→消毒"
+    },
+    {
+     "text": "消毒→沉降→吸附→过滤"
+    },
+    {
+     "text": "吸附→沉降→消毒→过滤"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "先除杂再吸附，最后消毒。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e016",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "净水时加入明矾的作用是？"
+   },
+   "options": [
+    {
+     "text": "杀菌消毒"
+    },
+    {
+     "text": "使硬水变软水"
+    },
+    {
+     "text": "吸附悬浮杂质，使其沉降"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "明矾溶于水形成胶状物吸附悬浮杂质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e017",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "在浑浊的河水中加入明矾，静置后看到？"
+   },
+   "options": [
+    {
+     "text": "水中悬浮的小颗粒逐渐沉到底部"
+    },
+    {
+     "text": "水变成蓝色"
+    },
+    {
+     "text": "水中产生大量气泡"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "明矾使悬浮杂质沉降。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e018",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "明矾净水不能做到的是？"
+   },
+   "options": [
+    {
+     "text": "使悬浮杂质沉降"
+    },
+    {
+     "text": "杀灭水中细菌"
+    },
+    {
+     "text": "使水变得较澄清"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "明矾只促进沉降，不能杀菌。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e019",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k003"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "过滤操作中，玻璃棒的作用是？"
+   },
+   "options": [
+    {
+     "text": "引流"
+    },
+    {
+     "text": "搅拌加快过滤"
+    },
+    {
+     "text": "加热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "玻璃棒引导液体流入漏斗。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e020",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k003"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "过滤时，漏斗下端管口应紧靠？"
+   },
+   "options": [
+    {
+     "text": "烧杯中心"
+    },
+    {
+     "text": "烧杯内壁"
+    },
+    {
+     "text": "玻璃棒上端"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "紧靠内壁防止液滴溅出。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e021",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k003"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "过滤后滤液仍浑浊，可能的原因是？"
+   },
+   "options": [
+    {
+     "text": "漏斗下端紧靠烧杯内壁"
+    },
+    {
+     "text": "液面低于滤纸边缘"
+    },
+    {
+     "text": "滤纸破损"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "滤纸破损会使杂质漏过。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e022",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k013"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "活性炭在净水中的作用是？"
+   },
+   "options": [
+    {
+     "text": "杀菌消毒"
+    },
+    {
+     "text": "吸附色素和异味"
+    },
+    {
+     "text": "使硬水软化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "活性炭疏松多孔，吸附色素和异味。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e023",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k013"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "活性炭吸附水中色素和异味，该过程？"
+   },
+   "options": [
+    {
+     "text": "有新物质生成"
+    },
+    {
+     "text": "属于化合反应"
+    },
+    {
+     "text": "没有新物质生成"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "吸附是物理过程。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e024",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k013"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列物质能吸附水中色素的是？"
+   },
+   "options": [
+    {
+     "text": "活性炭"
+    },
+    {
+     "text": "明矾"
+    },
+    {
+     "text": "石灰石"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "活性炭可吸附色素；明矾促进沉降。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e025",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k014"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "硬水是指？"
+   },
+   "options": [
+    {
+     "text": "不含任何杂质的水"
+    },
+    {
+     "text": "含有大量泥沙的水"
+    },
+    {
+     "text": "含较多可溶性钙、镁化合物的水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "硬水含较多钙镁化合物。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e026",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k014"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "取水样加入肥皂水搅拌，泡沫少、浮渣多的水样是？"
+   },
+   "options": [
+    {
+     "text": "硬水"
+    },
+    {
+     "text": "软水"
+    },
+    {
+     "text": "蒸馏水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "硬水遇肥皂水泡沫少、浮渣多。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e027",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k014"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "长期使用硬水的危害之一是？"
+   },
+   "options": [
+    {
+     "text": "使衣物更洁白"
+    },
+    {
+     "text": "锅炉易结水垢，浪费燃料"
+    },
+    {
+     "text": "水垢减少"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "硬水加热会产生水垢，影响锅炉。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e028",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "蒸馏时在烧瓶中加入几粒沸石或碎瓷片，目的是？"
+   },
+   "options": [
+    {
+     "text": "防止暴沸"
+    },
+    {
+     "text": "加快冷凝"
+    },
+    {
+     "text": "吸附杂质"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沸石可防止液体剧烈暴沸。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e029",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "蒸馏分离水和杂质，是利用它们的？"
+   },
+   "options": [
+    {
+     "text": "颜色不同"
+    },
+    {
+     "text": "沸点不同"
+    },
+    {
+     "text": "密度相同"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "蒸馏利用各成分沸点不同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e030",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "蒸馏自来水制取蒸馏水时，弃去开始馏出的少量液体，原因是？"
+   },
+   "options": [
+    {
+     "text": "它温度最高"
+    },
+    {
+     "text": "它质量最大"
+    },
+    {
+     "text": "可能含有较多杂质"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "开始馏出的部分可能混有杂质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e031",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k015"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "关于氢气，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "有刺激性气味"
+    },
+    {
+     "text": "无色无味，难溶于水，密度很小"
+    },
+    {
+     "text": "易溶于水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氢气是无色无味、难溶于水的气体。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e032",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k015"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "氢气在空气中燃烧的火焰颜色是？"
+   },
+   "options": [
+    {
+     "text": "黄色"
+    },
+    {
+     "text": "蓝紫色"
+    },
+    {
+     "text": "淡蓝色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氢气燃烧产生淡蓝色火焰。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e033",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k015"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "相同条件下，密度最小的气体是？"
+   },
+   "options": [
+    {
+     "text": "氢气"
+    },
+    {
+     "text": "氧气"
+    },
+    {
+     "text": "二氧化碳"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氢气是密度最小的气体。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e034",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k016"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "点燃氢气前必须？"
+   },
+   "options": [
+    {
+     "text": "加水"
+    },
+    {
+     "text": "加入二氧化锰"
+    },
+    {
+     "text": "检验纯度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氢气与空气混合点燃可能爆炸。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e035",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k016"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用试管收集氢气，靠近火焰听到尖锐的爆鸣声，说明？"
+   },
+   "options": [
+    {
+     "text": "氢气不纯"
+    },
+    {
+     "text": "氢气很纯"
+    },
+    {
+     "text": "收集的是氧气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "爆鸣说明混有空气。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e036",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k016"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "氢气与空气（或氧气）混合，点燃时可能发生？"
+   },
+   "options": [
+    {
+     "text": "熄灭"
+    },
+    {
+     "text": "爆炸"
+    },
+    {
+     "text": "结晶"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氢气是可燃性气体，混合后点燃易爆炸。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e037",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k017"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "在氢气燃烧的火焰上方罩一个干燥的烧杯，烧杯内壁出现？"
+   },
+   "options": [
+    {
+     "text": "水雾"
+    },
+    {
+     "text": "黑烟"
+    },
+    {
+     "text": "白色粉末"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氢气燃烧生成水。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e038",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k017"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "氢气燃烧实验说明生成物是？"
+   },
+   "options": [
+    {
+     "text": "二氧化碳"
+    },
+    {
+     "text": "水"
+    },
+    {
+     "text": "氧气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "内壁有水雾说明生成了水。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e039",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k017"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "氢气燃烧实验用的烧杯要干燥，原因是？"
+   },
+   "options": [
+    {
+     "text": "防止烧杯炸裂"
+    },
+    {
+     "text": "使氢气更纯"
+    },
+    {
+     "text": "避免原有的水干扰对生成物的判断"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "烧杯不干燥无法判断水是否来自反应。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e040",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k005"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "电解水时，与电源负极相连的玻璃管中产生的气体是？"
+   },
+   "options": [
+    {
+     "text": "氧气"
+    },
+    {
+     "text": "氢气"
+    },
+    {
+     "text": "氮气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "负极产生氢气。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e041",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k005"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "电解水时，正极与负极产生气体的体积比约为？"
+   },
+   "options": [
+    {
+     "text": "2:1"
+    },
+    {
+     "text": "1:1"
+    },
+    {
+     "text": "1:2"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "正极氧气，负极氢气，体积比约 1:2。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e042",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k005"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "检验电解水时正极产生的气体，用？"
+   },
+   "options": [
+    {
+     "text": "带火星的木条，看是否复燃"
+    },
+    {
+     "text": "澄清石灰水"
+    },
+    {
+     "text": "闻气味"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "正极是氧气，能使带火星的木条复燃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e043",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k018"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "拉瓦锡对水组成的研究证明？"
+   },
+   "options": [
+    {
+     "text": "水是一种元素"
+    },
+    {
+     "text": "水由氮元素和氧元素组成"
+    },
+    {
+     "text": "水由氢元素和氧元素组成"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "拉瓦锡证明水不是元素，而是由氢、氧组成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e044",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k018"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "氢气燃烧生成水，水通电分解生成氢气和氧气，这两个实验共同说明？"
+   },
+   "options": [
+    {
+     "text": "水由氢元素和氧元素组成"
+    },
+    {
+     "text": "水是由氢气和氧气混合而成"
+    },
+    {
+     "text": "水是单质"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "两个实验共同证明了水的组成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e045",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k018"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "得出“水的组成”结论依靠的是？"
+   },
+   "options": [
+    {
+     "text": "凭想象"
+    },
+    {
+     "text": "多个实验的事实证据"
+    },
+    {
+     "text": "只看水的颜色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "科学结论建立在实验证据上。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e046",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k019"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "水电解的微观过程是？"
+   },
+   "options": [
+    {
+     "text": "水分子分成氢原子和氧原子，原子重新组合成氢分子和氧分子"
+    },
+    {
+     "text": "水分子变成氢分子"
+    },
+    {
+     "text": "氢原子和氧原子变成水分子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化学变化中分子分成原子，原子重新组合。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e047",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k019"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "两个水分子分解，得到？"
+   },
+   "options": [
+    {
+     "text": "一个氢分子和两个氧分子"
+    },
+    {
+     "text": "两个氢分子和一个氧分子"
+    },
+    {
+     "text": "两个氢原子和两个氧分子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "2H2O 通电 2H2+O2。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e048",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k019"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "水电解过程中，发生变化的粒子是？"
+   },
+   "options": [
+    {
+     "text": "氢原子"
+    },
+    {
+     "text": "氧原子"
+    },
+    {
+     "text": "水分子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水分子被破坏，原子不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e049",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列属于单质的是？"
+   },
+   "options": [
+    {
+     "text": "水"
+    },
+    {
+     "text": "氧气"
+    },
+    {
+     "text": "空气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧气只含氧元素，是单质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e050",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列属于氧化物的是？"
+   },
+   "options": [
+    {
+     "text": "氧气"
+    },
+    {
+     "text": "高锰酸钾"
+    },
+    {
+     "text": "二氧化碳"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧化物是含两种元素且其中一种是氧元素的化合物。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e051",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列属于化合物的是？"
+   },
+   "options": [
+    {
+     "text": "水"
+    },
+    {
+     "text": "氢气"
+    },
+    {
+     "text": "液氧"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水由两种元素组成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e052",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k021"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "纯净物按元素组成可分为？"
+   },
+   "options": [
+    {
+     "text": "氧化物和混合物"
+    },
+    {
+     "text": "分子和原子"
+    },
+    {
+     "text": "单质和化合物"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "纯净物分为单质和化合物。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e053",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k021"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "氧化物一定含有氧元素"
+    },
+    {
+     "text": "含氧元素的化合物一定是氧化物"
+    },
+    {
+     "text": "只含一种元素的物质一定是单质"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧化物必含氧；高锰酸钾含氧但不是氧化物；氧气与臭氧混合物只含氧元素但不是单质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e054",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k021"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列物质分类正确的是？"
+   },
+   "options": [
+    {
+     "text": "空气是化合物"
+    },
+    {
+     "text": "过氧化氢是氧化物"
+    },
+    {
+     "text": "高锰酸钾是氧化物"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "过氧化氢由氢、氧两种元素组成，是氧化物。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e055",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k006"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "化学式是？"
+   },
+   "options": [
+    {
+     "text": "用元素符号和数字表示物质组成的式子"
+    },
+    {
+     "text": "表示物质颜色的式子"
+    },
+    {
+     "text": "表示反应条件的式子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化学式表示物质的组成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e056",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k006"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "H2O 中的“2”表示？"
+   },
+   "options": [
+    {
+     "text": "2 个水分子"
+    },
+    {
+     "text": "一个水分子中含有 2 个氢原子"
+    },
+    {
+     "text": "2 个氢元素"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "右下角数字表示一个分子中该原子的个数。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e057",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k006"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "关于 H2O，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "表示水由氢气和氧气组成"
+    },
+    {
+     "text": "表示一个水分子由一个氢分子和一个氧原子构成"
+    },
+    {
+     "text": "表示水这种物质"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "H2O 可表示水，也表示一个水分子和水的元素组成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e058",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k022"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“2H”表示？"
+   },
+   "options": [
+    {
+     "text": "两个氢分子"
+    },
+    {
+     "text": "两个氢原子"
+    },
+    {
+     "text": "氢气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "2H 表示两个氢原子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e059",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k022"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“2H2”表示？"
+   },
+   "options": [
+    {
+     "text": "两个氢原子"
+    },
+    {
+     "text": "两个氢元素"
+    },
+    {
+     "text": "两个氢分子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "2H2 表示两个氢分子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e060",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k022"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "能表示一个氢分子的是？"
+   },
+   "options": [
+    {
+     "text": "H2"
+    },
+    {
+     "text": "2H"
+    },
+    {
+     "text": "2H2"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "H2 表示氢气，也表示一个氢分子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e061",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k023"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "氦气的化学式是？"
+   },
+   "options": [
+    {
+     "text": "He2"
+    },
+    {
+     "text": "2He"
+    },
+    {
+     "text": "He"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "稀有气体由原子直接构成，化学式用元素符号。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e062",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k023"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "铜的化学式是？"
+   },
+   "options": [
+    {
+     "text": "Cu"
+    },
+    {
+     "text": "Cu2"
+    },
+    {
+     "text": "CU"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "金属单质用元素符号表示化学式。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e063",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k023"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "氮气的化学式是？"
+   },
+   "options": [
+    {
+     "text": "N"
+    },
+    {
+     "text": "N2"
+    },
+    {
+     "text": "2N"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氮气由氮分子构成，每个分子含两个氮原子。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e064",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k007"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "CO2 读作？"
+   },
+   "options": [
+    {
+     "text": "二氧化碳"
+    },
+    {
+     "text": "碳二氧"
+    },
+    {
+     "text": "一碳二氧"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化合物从右向左读作“某化某”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e065",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k007"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "氧化镁的化学式是？"
+   },
+   "options": [
+    {
+     "text": "Mg2O"
+    },
+    {
+     "text": "MgO"
+    },
+    {
+     "text": "MgO2"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氧化镁中镁+2，氧-2。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e066",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k007"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "P2O5 读作？"
+   },
+   "options": [
+    {
+     "text": "二磷五氧"
+    },
+    {
+     "text": "磷五氧二"
+    },
+    {
+     "text": "五氧化二磷"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "读出原子个数，读作五氧化二磷。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e067",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k024"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "在化合物中，各元素正负化合价的代数和为？"
+   },
+   "options": [
+    {
+     "text": "1"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "-1"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化合物中正负化合价代数和为零。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e068",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k024"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "单质中元素的化合价为？"
+   },
+   "options": [
+    {
+     "text": "+1"
+    },
+    {
+     "text": "-1"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "单质中元素化合价为 0。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e069",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k024"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "水中氢元素显 +1 价，氧元素的化合价是？"
+   },
+   "options": [
+    {
+     "text": "-2"
+    },
+    {
+     "text": "+2"
+    },
+    {
+     "text": "-1"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "H2O 中 (+1)×2+x=0，x=-2。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e070",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k008"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "镁元素在化合物中通常显？"
+   },
+   "options": [
+    {
+     "text": "+1 价"
+    },
+    {
+     "text": "+3 价"
+    },
+    {
+     "text": "+2 价"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "镁常显 +2 价。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e071",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k008"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "氢氧根（OH）的化合价是？"
+   },
+   "options": [
+    {
+     "text": "-1"
+    },
+    {
+     "text": "-2"
+    },
+    {
+     "text": "+1"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氢氧根显 -1 价。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e072",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k008"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "硫酸根（SO4）的化合价是？"
+   },
+   "options": [
+    {
+     "text": "-1"
+    },
+    {
+     "text": "-2"
+    },
+    {
+     "text": "+2"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "硫酸根显 -2 价。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e073",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k025"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "铝显 +3 价，氧显 -2 价，氧化铝的化学式是？"
+   },
+   "options": [
+    {
+     "text": "Al2O3"
+    },
+    {
+     "text": "AlO"
+    },
+    {
+     "text": "Al3O2"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "(+3)×2+(-2)×3=0。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e074",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k025"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "钠显 +1 价，氯显 -1 价，氯化钠的化学式是？"
+   },
+   "options": [
+    {
+     "text": "Na2Cl"
+    },
+    {
+     "text": "NaCl"
+    },
+    {
+     "text": "NaCl2"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "正负化合价代数和为零。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e075",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k025"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "钙显 +2 价，氢氧根显 -1 价，氢氧化钙的化学式是？"
+   },
+   "options": [
+    {
+     "text": "CaOH"
+    },
+    {
+     "text": "CaOH2"
+    },
+    {
+     "text": "Ca(OH)2"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "2 个 OH 需加括号。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e076",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k026"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "计算 CO2 的相对分子质量（C-12，O-16）？"
+   },
+   "options": [
+    {
+     "text": "28"
+    },
+    {
+     "text": "44"
+    },
+    {
+     "text": "32"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "12+16×2=44。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e077",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k026"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "计算 H2O 的相对分子质量（H-1，O-16）？"
+   },
+   "options": [
+    {
+     "text": "17"
+    },
+    {
+     "text": "34"
+    },
+    {
+     "text": "18"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "1×2+16=18。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e078",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k026"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "计算 Ca(OH)2 的相对分子质量（Ca-40，O-16，H-1）？"
+   },
+   "options": [
+    {
+     "text": "74"
+    },
+    {
+     "text": "57"
+    },
+    {
+     "text": "58"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "40+(16+1)×2=74。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e079",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k027"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "H2O 中氢元素与氧元素的质量比（H-1，O-16）？"
+   },
+   "options": [
+    {
+     "text": "2:1"
+    },
+    {
+     "text": "1:16"
+    },
+    {
+     "text": "1:8"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "(1×2):16=1:8。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e080",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k027"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "CO2 中碳元素与氧元素的质量比（C-12，O-16）？"
+   },
+   "options": [
+    {
+     "text": "3:8"
+    },
+    {
+     "text": "1:2"
+    },
+    {
+     "text": "3:4"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "12:(16×2)=3:8。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e081",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k027"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Fe2O3 中铁元素与氧元素的质量比（Fe-56，O-16）？"
+   },
+   "options": [
+    {
+     "text": "2:3"
+    },
+    {
+     "text": "7:3"
+    },
+    {
+     "text": "7:2"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "(56×2):(16×3)=112:48=7:3。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e082",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k028"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "H2O 中氢元素的质量分数约为（H-1，O-16）？"
+   },
+   "options": [
+    {
+     "text": "11.1%"
+    },
+    {
+     "text": "5.6%"
+    },
+    {
+     "text": "88.9%"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "2/18×100%≈11.1%。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e083",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k028"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "CO2 中氧元素的质量分数约为（C-12，O-16）？"
+   },
+   "options": [
+    {
+     "text": "27.3%"
+    },
+    {
+     "text": "72.7%"
+    },
+    {
+     "text": "50%"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "32/44×100%≈72.7%。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e084",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k028"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "硝酸铵 NH4NO3 中氮元素的质量分数是（N-14，H-1，O-16）？"
+   },
+   "options": [
+    {
+     "text": "17.5%"
+    },
+    {
+     "text": "28%"
+    },
+    {
+     "text": "35%"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "28/80×100%=35%。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e085",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k029"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "某钙片标签：每片含碳酸钙 0.5 g。碳酸钙 CaCO3 中钙的质量分数为 40%（Ca-40，C-12，O-16），每片含钙元素的质量为？"
+   },
+   "options": [
+    {
+     "text": "0.5 g"
+    },
+    {
+     "text": "0.2 g"
+    },
+    {
+     "text": "0.4 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "0.5 g×40%=0.2 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e086",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k029"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "某食盐标签标注氯化钠含量不低于 98%，500 g 这种食盐中氯化钠至少为？"
+   },
+   "options": [
+    {
+     "text": "98 g"
+    },
+    {
+     "text": "500 g"
+    },
+    {
+     "text": "490 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "500 g×98%=490 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e087",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k029"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "某食品标签：每 100 g 含蛋白质 12 g，则 250 g 该食品含蛋白质？"
+   },
+   "options": [
+    {
+     "text": "30 g"
+    },
+    {
+     "text": "12 g"
+    },
+    {
+     "text": "24 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "12 g×2.5=30 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e088",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k030"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "电解水实验中，水中常加入少量氢氧化钠，目的是？"
+   },
+   "options": [
+    {
+     "text": "加快水的沸腾"
+    },
+    {
+     "text": "使氢气变多"
+    },
+    {
+     "text": "增强水的导电性"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "纯水导电性很弱，加入少量氢氧化钠可增强。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e089",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k030"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "检验电解水时正极产生的气体，现象是？"
+   },
+   "options": [
+    {
+     "text": "带火星的木条复燃"
+    },
+    {
+     "text": "气体燃烧产生淡蓝色火焰"
+    },
+    {
+     "text": "澄清石灰水变浑浊"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "正极产生氧气，使带火星的木条复燃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e090",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k030"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "氢气燃烧与电解水两个实验，共同说明？"
+   },
+   "options": [
+    {
+     "text": "水由氢气和氧气组成"
+    },
+    {
+     "text": "水由氢元素和氧元素组成"
+    },
+    {
+     "text": "水是单质"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氢气燃烧生成水，水分解生成氢气和氧气。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e091",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k031"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "自制简易净水器中，活性炭的作用是？"
+   },
+   "options": [
+    {
+     "text": "吸附色素和异味"
+    },
+    {
+     "text": "杀菌"
+    },
+    {
+     "text": "软化硬水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "活性炭有吸附性。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e092",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k031"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "用自制净水器净化得到的水，一定可以直接饮用吗？"
+   },
+   "options": [
+    {
+     "text": "一定可以"
+    },
+    {
+     "text": "不一定，还需要消毒和检测"
+    },
+    {
+     "text": "一定不能"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "自制净水器无法确保水质安全，需消毒检测。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u04.e093",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u04.k031"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "检验自制净水器出水是硬水还是软水，可用？"
+   },
+   "options": [
+    {
+     "text": "紫色石蕊"
+    },
+    {
+     "text": "带火星木条"
+    },
+    {
+     "text": "肥皂水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "肥皂水可区分硬水和软水。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 4 单元 自然界的水（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}
