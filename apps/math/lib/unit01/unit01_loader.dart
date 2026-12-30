@@ -38,11 +38,15 @@ class Unit01Loader extends StatefulWidget {
     this.initialIndex = 0,
     this.onPositionChanged,
     this.onItemResult,
+    this.onItemAnswered,
     this.onSettled,
   });
 
   /// 每题首次作答回调（题号，是否答对），用于错题本（MA-46-e）。
   final void Function(String itemId, bool correct)? onItemResult;
+
+  /// 每题首次作答后回调整题（题号 itemId 与知识点 kpId 分开，错题本用，MA-203）。
+  final void Function(Unit01Item item, bool correct)? onItemAnswered;
 
   /// 结算页出现时回调（参数＝是否应用挑战）。
   final void Function(bool applyPhase)? onSettled;
@@ -178,6 +182,7 @@ class _Unit01LoaderState extends State<Unit01Loader> {
             spec: unitSpecFor(widget.unitNo),
             onMasteryDrafts: widget.onMasteryDrafts,
             onItemResult: widget.onItemResult,
+            onItemAnswered: widget.onItemAnswered,
             onSettled: widget.onSettled,
           ),
         );
