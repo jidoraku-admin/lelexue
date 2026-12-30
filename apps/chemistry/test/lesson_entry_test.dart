@@ -19,7 +19,11 @@ void main() {
   test('课表：28 课，id 唯一，知识点不重复归属', () {
     expect(chemistryLessons.length, 28);
     expect({for (final l in chemistryLessons) l.id}.length, 28);
-    final points = [for (final l in chemistryLessons) ...l.points];
+    // 实践活动课没有自己的知识点，points 借用所练课的细点（C-IN-316），只查正课不重复归属。
+    final points = [
+      for (final l in chemistryLessons.where((l) => l.kind == LessonKind.lesson))
+        ...l.points,
+    ];
     expect(points.toSet().length, points.length);
     expect(
       chemistryLessons.where((l) => l.kind == LessonKind.lesson).length,
@@ -37,7 +41,9 @@ void main() {
     final l1 = lessonsOfUnit(4).firstWhere((l) => l.id == 'u04.l1');
     expect(l1.coversPlay('chemistry.g9.v1.u04.k003', 2), isTrue);
     expect(l1.coversPlay('chemistry.g9.v1.u04.k003', 3), isTrue);
-    expect(l1.coversPlay('chemistry.g9.v1.u04.k003', 1), isFalse);
+    // C-IN-316：细分后 k003 的 1★ 也有操作玩法；k010 仍没有玩法覆盖。
+    expect(l1.coversPlay('chemistry.g9.v1.u04.k003', 1), isTrue);
+    expect(l1.coversPlay('chemistry.g9.v1.u04.k010', 1), isFalse);
     expect(l1.coversPlay('chemistry.g9.v1.u04.k001', 2), isFalse);
     expect(
       lessonsOfUnit(1).first.coversPlay('chemistry.g9.v1.u01.k001', 1),
