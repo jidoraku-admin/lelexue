@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 // PH-IN-39 R0：学习屏内嵌密度应用只读演示。
 void main() {
   test('密度与对照', () {
-    expect(densityOf(78, 10), closeTo(7.8, 1e-9));
+    expect(densityOf(79, 10), closeTo(7.9, 1e-9));
     for (final s in kDensityAppSamples) {
       expect(s.$1, startsWith(densityMatch(densityOf(s.$2, s.$3))));
     }
@@ -30,7 +30,7 @@ void main() {
     );
     String readout() =>
         (t.widget(find.byKey(const Key('densapp-readout'))) as Text).data!;
-    expect(readout(), contains('7.8'));
+    expect(readout(), contains('7.9'));
     await t.tap(find.byKey(const Key('densapp-3')));
     await t.pump();
     expect(readout(), contains('0.9'));

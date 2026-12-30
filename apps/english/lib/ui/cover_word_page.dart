@@ -1,4 +1,5 @@
 import '../feedback_entry.dart';
+import 'en_content_width.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -87,35 +88,37 @@ class _CoverWordPageState extends State<CoverWordPage> {
         title: const Text('遮词自测'),
         actions: [englishReportButton(gameId: 'cover_word')],
       ),
-      body: FutureBuilder<Unit>(
-        future: _future,
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return Center(child: Text('加载失败：${snapshot.error}'));
-          }
-          if (!snapshot.hasData) {
-            return const LxLoadingView();
-          }
-          if (_round == null) {
-            _words = snapshot.data!.words;
-            _start();
-          }
-          final r = _round!;
-          if (r.total > 0 && r.finished) return _result(r);
-          return Column(
-            children: [
-              _sideToggle(),
-              if (r.total == 0)
-                const Expanded(
-                  child: Center(
-                    child: Text('这个单元还没有词表。', key: Key('cover-empty')),
-                  ),
-                )
-              else
-                Expanded(child: _card(r)),
-            ],
-          );
-        },
+      body: EnContentWidth(
+        child: FutureBuilder<Unit>(
+          future: _future,
+          builder: (context, snapshot) {
+            if (snapshot.hasError) {
+              return Center(child: Text('加载失败：${snapshot.error}'));
+            }
+            if (!snapshot.hasData) {
+              return const LxLoadingView();
+            }
+            if (_round == null) {
+              _words = snapshot.data!.words;
+              _start();
+            }
+            final r = _round!;
+            if (r.total > 0 && r.finished) return _result(r);
+            return Column(
+              children: [
+                _sideToggle(),
+                if (r.total == 0)
+                  const Expanded(
+                    child: Center(
+                      child: Text('这个单元还没有词表。', key: Key('cover-empty')),
+                    ),
+                  )
+                else
+                  Expanded(child: _card(r)),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

@@ -1,10 +1,12 @@
 // 成长一页接入（MA-55，growth-page.md §2、S-51-b）：导出三项供 hub 注入。
 // 全部来自本科内容包（MathCatalog）或本科自己的存储，不硬编码；hub 注入由 S-61-a 做。
 import 'package:shared/core/user_id.dart';
+import 'package:shared/growth/lesson_index.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'catalog/math_catalog.dart';
+import 'learn/learn_state.dart';
 import 'progress/math_progress.dart';
 import 'progress/progress_scope.dart';
 
@@ -78,4 +80,43 @@ Future<int> dueCount(String userId) async {
   } catch (_) {
     return 0;
   }
+}
+
+/// ④ 本册课表（含综合与实践拓展课，共 40 课，与数学首页「已学 N / M 课」同口径）：
+/// 单元序号、课序号、课名、挂的完整知识点编号。
+List<LessonRef> mathLessonRefs([MathCatalog? catalog]) {
+  final c = catalog ?? MathCatalogRegistry.current;
+  return [
+    for (final l in c.lessons)
+      LessonRef(
+        unitNo: l.unitNo,
+        lessonNo: l.lessonNo,
+        name: l.name,
+        kpIds: (l.kpIds.toList()..sort()),
+      ),
+  ];
+}
+
+/// ⑤ 本机已「学」完的课（键 `单元-课`）：与数学首页「已学 N / M 课」读同一份本机存储。
+Future<Set<String>> mathLearnedLessonKeys(
+  String userId, {
+  MathCatalog? catalog,
+  ProgressStorage? storage,
+}) async {
+  if (userId.trim().isEmpty) return const {};
+  final c = catalog ?? MathCatalogRegistry.current;
+  final ids = await LearnStateRepository(
+    storage ?? ProgressStorageHolder.current,
+    userId: UserId(userId),
+    scope: MathProgressScope(edition: c.edition, volume: c.volume),
+  ).load();
+  final out = <String>{};
+  for (final l in c.lessons) {
+    final u = l.unitNo.toString().padLeft(2, '0');
+    final n = l.lessonNo.toString().padLeft(2, '0');
+    if (ids.contains('${l.kpPrefix}.u$u.l$n')) {
+      out.add(LessonRef.lessonKey(l.unitNo, l.lessonNo));
+    }
+  }
+  return out;
 }

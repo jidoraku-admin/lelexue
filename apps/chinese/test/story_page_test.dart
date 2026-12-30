@@ -128,7 +128,7 @@ void main() {
         ),
       ),
     );
-    expect(find.text('1 / ${c.lines.length}'), findsOneWidget);
+    expect(find.text('第 1 / ${c.lines.length} 题'), findsOneWidget);
     for (var i = 1; i < c.lines.length; i++) {
       await tester.tap(find.byKey(const ValueKey('story-next')));
       await tester.pump();

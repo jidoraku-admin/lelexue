@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_hub/auth.dart';
 import 'package:lelexue_hub/main.dart';
+import 'package:shared/widgets/lx_ui.dart';
 import 'package:shared/widgets/ui_kit.dart';
 
 Widget _wrap(Widget child) =>
@@ -69,10 +70,12 @@ void main() {
       await tester.binding.setSurfaceSize(Size(entry.key, 1200));
       await tester.pumpWidget(HubApp(auth: AuthController(_NoopAuthClient())));
       expect(tester.takeException(), isNull);
-      final grid = tester.widget<GridView>(find.byType(GridView));
-      final delegate =
-          grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount;
-      expect(delegate.crossAxisCount, entry.value);
+      // 首页学科卡不再用 GridView：按第一行卡片数判断列数（同一 y 坐标的卡数）。
+      final tops = [
+        for (final e in find.byType(SubjectGradientCard).evaluate())
+          tester.getTopLeft(find.byWidget(e.widget)).dy
+      ];
+      expect(tops.where((y) => y == tops.first).length, entry.value);
       for (final n in ['英语', '数学', '语文', '物理', '化学']) {
         expect(find.text(n), findsOneWidget);
       }
