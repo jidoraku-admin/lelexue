@@ -46,7 +46,7 @@ for f in sorted(glob.glob(D + '*.json')):
 KNOW = {
  'u01': [1,2,3,4,32], 'u02': [5,6,10,13,14,17,18,21,22,23,24,25,34,37,38],
  'u03': [7,8,9,17,18,23,24,28], 'u04': [1,9,10,11,18,21,29,31],
- 'u05': [1,13,15], 'u06': [6,11,12,13,24,26,27,36], 'u07': [6,7,15,16,18,19,21,22,23,24]}
+ 'u05': [1,13,15], 'u06': [6,11,12,13,24,26,27,36], 'u07': [6,7,15,16,18,19,20,21,22,23,24]}
 know = {f'{PFX}{u}.k{n:03d}' for u, ns in KNOW.items() for n in ns}
 def tier(sid): return 'C' if sid in know or idmap[sid]['class'] == 'C' else 'A'
 # 分组：同一课里按课本顺序（KP 序号）相邻的核心点，每组最多 3 个、掌握判定合计 5 次；实验活动/跨学科里的点各自成组
@@ -60,7 +60,7 @@ for ls, ids in sorted(bylesson.items()):
         g = f'G-{ls}-{i//3+1}'; groups[g] = ids[i:i+3]
         for x in groups[g]: gof[x] = g
 # 人工调整：顺序相邻但不是同一种会做的事的，拆开（2026-12-30 过一遍 56 组）
-SPLIT = {'G-u06.l2-3': [['u06.k025', 'u06.k009'], ['u06.k005']], 'G-u07.l2-1': [['u07.k017', 'u07.k008'], ['u07.k020']],
+SPLIT = {'G-u06.l2-3': [['u06.k025', 'u06.k009'], ['u06.k005']],
          'G-u05.l2-2': [['u05.k005', 'u05.k006'], ['u05.k014']], 'G-u04.l3-3': [['u04.k025'], ['u04.k026', 'u04.k027']]}
 for g, parts in SPLIT.items():
     del groups[g]
@@ -83,7 +83,7 @@ NAMES = {
  'G-u06.l2-2':'二氧化碳与水、石灰水','G-u06.l2-3a':'二氧化碳的用途与温室效应','G-u06.l2-3b':'一氧化碳的性质','G-u06.l2-4':'一氧化碳中毒与防治',
  'G-u06.l3-1':'制二氧化碳的原理与装置','G-u06.l3-2':'检验、验满与制气思路','G-u06.l3-3':'制二氧化碳的实验步骤','G-u06.a3-1':'二氧化碳性质探究',
  'G-u07.l1-1':'燃烧的条件','G-u07.l1-2':'灭火的原理与灭火器','G-u07.l1-3':'火险处理与充分燃烧','G-u07.l1-4':'燃烧中的能量变化',
- 'G-u07.l2-1a':'天然气与氢能','G-u07.l2-1b':'化石能源与环境'}
+ 'G-u07.l2-1':'天然气与氢能'}
 gids = {g: 'g%02d' % (i + 1) for i, g in enumerate(groups)}
 json.dump({'subject': 'chemistry', 'edition': 'g9a', 'note': '核心/了解分层与掌握分组（编码不动；格式见 packages/shared MasteryTiers，docs/architecture/shared/mastery-loop.md）；由 apps/chemistry/tool/kp_coverage.py 生成',
            'aware': sorted(know),

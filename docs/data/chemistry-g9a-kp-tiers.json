@@ -56,6 +56,7 @@
   "chemistry.g9.v1.u07.k016",
   "chemistry.g9.v1.u07.k018",
   "chemistry.g9.v1.u07.k019",
+  "chemistry.g9.v1.u07.k020",
   "chemistry.g9.v1.u07.k021",
   "chemistry.g9.v1.u07.k022",
   "chemistry.g9.v1.u07.k023",
@@ -500,12 +501,6 @@
    "members": [
     "chemistry.g9.v1.u07.k017",
     "chemistry.g9.v1.u07.k008"
-   ]
-  },
-  "g60": {
-   "name": "化石能源与环境",
-   "members": [
-    "chemistry.g9.v1.u07.k020"
    ]
   }
  }
