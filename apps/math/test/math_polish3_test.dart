@@ -150,7 +150,7 @@ void main() {
     await t.tap(find.byKey(const Key('find-angle-check')));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('find-angle-next')), findsNothing);
-    expect(find.textContaining('先拖一拖活动角'), findsOneWidget);
+    expect(find.textContaining('拖一拖活动角'), findsOneWidget);
     await doFindAngleTool(t);
     await t.tap(find.byKey(const Key('find-angle-check')));
     await t.pumpAndSettle();
