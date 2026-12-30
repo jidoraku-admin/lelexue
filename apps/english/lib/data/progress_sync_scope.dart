@@ -90,6 +90,7 @@ class _SyncHandle extends InheritedWidget {
 class _ProgressSyncScopeState extends State<ProgressSyncScope>
     with WidgetsBindingObserver {
   ProgressSync? _sync;
+  bool _pullOk = true;
 
   @override
   void initState() {
@@ -98,7 +99,7 @@ class _ProgressSyncScopeState extends State<ProgressSyncScope>
     final up = widget.uploader;
     if (up != null) _sync = ProgressSync(uploader: up);
     // 启动时先等服务端进度取回合并完（EN-T-257），再补传，避免本地旧数据覆盖服务端。
-    _flush(before: ProgressPullScope.doneOf(context));
+    _flush(before: ProgressPullScope.okOf(context));
   }
 
   @override
@@ -112,8 +113,16 @@ class _ProgressSyncScopeState extends State<ProgressSyncScope>
     if (state == AppLifecycleState.resumed) _flush();
   }
 
-  Future<void> _flush({Future<void>? before}) async {
-    if (before != null) await before;
+  Future<void> _flush({Future<bool>? before}) async {
+    // 启动补传要等取回；取回失败后本次运行都不上传。
+    if (before != null) _pullOk = await before;
+    if (!_pullOk) {
+      // 取回没成功过：先重试取回（回到前台、一局结算时）；成功并合并后才上传，
+      // 免得本机旧数据整份替换服务端另一台设备的进度。网络恢复后进度即补传。
+      if (!mounted) return;
+      _pullOk = await ProgressPullScope.retryOf(context);
+      if (!_pullOk) return;
+    }
     final sync = _sync;
     if (sync == null || widget.userId() == null) return;
     try {

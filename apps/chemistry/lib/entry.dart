@@ -286,13 +286,16 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     );
   }
 
+  /// 启动取回没成功时为 false：本次运行不上传得分快照。
+  bool _uploadOk = true;
+
   late final ChemistryScoring _scoring = ChemistryScoring(
     userId: widget.userId,
     reviewInterval: chemistryReviewInterval,
     onChanged: () async {
       // 本地存储为准：先落本地，再尝试上传。
       await _repo.save(_scoring);
-      await _sync?.onProgressChanged(_scoring);
+      if (_uploadOk) await _sync?.onProgressChanged(_scoring);
     },
   );
   // 先学后练（C-IN-12）：学习进度与学习数据；数据缺失时该课不出现「学」，练习照常。
@@ -341,7 +344,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             // 合并结果不合法：保留本地进度。
           }
         }
-        _sync?.enqueueFullProgress(_scoring);
+        // 取回失败（断网、401…）不上传：上传是按单元整份替换，会盖掉服务端另一台设备的进度。
+        final pl = _pull;
+        _uploadOk = pl == null || pl.lastPullOk;
+        if (_uploadOk) _sync?.enqueueFullProgress(_scoring);
         await _learn.load();
         // 学完的课：并入别的设备上学完的；取回成功后才开始上传（取回失败不传，免得盖掉服务端的）。
         final pull = _pull;
@@ -353,6 +359,15 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           }
         }
         await _challenge.load();
+        // 「闯」进度同理：并入别的设备的，取回成功后才上传。
+        if (pull != null) {
+          final rd = pull.remoteDare;
+          if (rd != null) await _challenge.mergeRemote(rd);
+          if (pull.lastPullOk) {
+            _challenge.onChanged = (snap) => _sync?.enqueueDare(snap);
+            _sync?.enqueueDare(_challenge.snapshot());
+          }
+        }
         // 学习数据后台加载，到位后刷新；不挡住练习入口。
         loadGuides(widget.learnBundle ?? chemistryBundle).then((_) {
           if (mounted) setState(() {});
