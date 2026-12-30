@@ -59,22 +59,22 @@ void main() {
       ),
     );
     final r = await s.pull([1, 2]);
-    expect(r[1], {'match', 'radical'});
+    expect(r![1], {'match', 'radical'});
     expect(r[2], {'story'});
   });
 
-  test('无令牌不发请求；断网、401 返回空表', () async {
+  test('无令牌不发请求；断网、401 返回 null（取回失败，调用方不上传）', () async {
     var calls = 0;
     final none = syncWith(() => null, (_) async {
       calls++;
       return http.Response('[]', 200);
     });
-    expect(await none.pull([1]), isEmpty);
+    expect(await none.pull([1]), isNull);
     expect(calls, 0);
     final down = syncWith(() => 't', (_) async => throw Exception('offline'));
-    expect(await down.pull([1]), isEmpty);
+    expect(await down.pull([1]), isNull);
     final unauth = syncWith(() => 't', (_) async => http.Response('', 401));
-    expect(await unauth.pull([1]), isEmpty);
+    expect(await unauth.pull([1]), isNull);
   });
 
   testWidgets('从 entry.dart 进入：本地与服务端各有部分进度，合并不丢并写回本地', (tester) async {
