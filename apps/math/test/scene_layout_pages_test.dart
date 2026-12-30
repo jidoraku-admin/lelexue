@@ -103,7 +103,7 @@ void main() {
       expect((f.dx - r.left) / r.width, closeTo(0.34, 0.01));
       expect((f.dy - r.top) / r.height, closeTo(0.075, 0.01));
       final p12 = t.getCenter(find.byKey(const Key('stage-label-12 元')));
-      expect((p12.dx - r.left) / r.width, closeTo(0.70, 0.01));
+      expect((p12.dx - r.left) / r.width, closeTo(0.68, 0.01));
       // 视视（角色槽）与舞台图、黑板都不相交
       final shishi = t.getRect(find
           .descendant(of: find.byType(StageCard), matching: find.byType(Image))

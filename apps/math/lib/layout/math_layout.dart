@@ -178,6 +178,7 @@ class MathEntryCard extends StatelessWidget {
     this.thumb,
     this.thumbFallback,
     this.sceneUnit,
+    this.sceneLesson,
     this.trailingKey,
     this.bottom,
     this.onTap,
@@ -195,6 +196,9 @@ class MathEntryCard extends StatelessWidget {
 
   /// 单元序号：登记了该单元场景图时，缩略图改用场景图（SceneAssets.unit）。
   final int? sceneUnit;
+
+  /// （单元序号，课序号）：登记了该课情景图时，缩略图用这张图（比单元图更贴本课）。
+  final (int, int)? sceneLesson;
   final Key? trailingKey;
 
   /// 标题与副标题下方的附加内容（如课站点的三盏灯）。
@@ -216,7 +220,23 @@ class MathEntryCard extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: 56),
           child: Row(
             children: [
-              if (thumb != null) ...[
+              if (sceneLesson != null &&
+                  SceneAssets.lessonPath('math', sceneLesson!.$1, sceneLesson!.$2) != null) ...[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: SizedBox(
+                    key: const Key('entry-lesson-thumb'),
+                    width: 88,
+                    height: 52,
+                    child: SceneAssets.lesson(
+                      'math',
+                      sceneLesson!.$1,
+                      sceneLesson!.$2,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+              ] else if (thumb != null) ...[
                 ClipRRect(
                   borderRadius: BorderRadius.circular(14),
                   child: SizedBox(

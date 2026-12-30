@@ -340,8 +340,8 @@ class _MathEntryState extends State<MathEntry> {
     void openUnit() => nav.push(
       MaterialPageRoute(
         builder: (_) => Scaffold(
-          appBar: AppBar(
-            title: Text('${mathUnitLabel(spec.unitNo)} ${spec.title}'),
+          appBar: mathAppBar(
+            '乐乐学 · 数学',
             actions: [if (spec.tool != null) _toolButton(spec)],
           ),
           body: LessonListPage(

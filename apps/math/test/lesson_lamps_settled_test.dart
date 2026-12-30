@@ -77,16 +77,15 @@ void main() {
     expect(_lamp('lamp-练-on'), findsOneWidget);
   });
 
-  testWidgets('应用挑战结算事实：「闯」亮，学练闯三灯齐则单元计 1 课', (t) async {
+  testWidgets('应用挑战结算事实：「闯」亮，三灯齐亮；单元横幅按「学完且练到 1★」计，这里没有 1★ 故仍为 0', (t) async {
     await t.pumpWidget(
       _page({learnLessonId(first), practiceDoneId(first), dareDoneId(first)}),
     );
     await t.pumpAndSettle();
     expect(_lamp('lamp-闯-on'), findsOneWidget);
-    final text = (t.widget(
-      find.byKey(const Key('unit-learned-progress')),
-    ) as Text).data!;
-    expect(text, startsWith('这个单元学了 1 / '));
+    // 单元横幅写「已完成 N / M 课」（完成＝学完且练到 1★，与首页同口径）；
+    // 这里只有灯的事实、没有经验账本里的 1★，所以是 0 课。
+    expect(find.textContaining('已完成 0 / '), findsOneWidget);
   });
 
   testWidgets('Unit01Page：做完应用挑战进入结算时回调 onSettled(true) 且只一次', (t) async {

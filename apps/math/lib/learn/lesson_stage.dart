@@ -36,9 +36,9 @@ const double kStageH = 400;
 const Map<(int, int), List<StageLabel>> kStageLabels = {
   (2, 1): [
     StageLabel('36 − 12 + 8', 0.34, 0.075, 0.24, 36, StageLabelKind.board),
-    StageLabel('36 元', 0.90, 0.40, 0.105, 28, StageLabelKind.tag),
-    StageLabel('12 元', 0.70, 0.50, 0.105, 28, StageLabelKind.tag),
-    StageLabel('8 元', 0.79, 0.16, 0.09, 28, StageLabelKind.tag),
+    StageLabel('36 元', 0.89, 0.42, 0.105, 28, StageLabelKind.tag),
+    StageLabel('12 元', 0.68, 0.58, 0.105, 28, StageLabelKind.tag),
+    StageLabel('8 元', 0.755, 0.26, 0.09, 28, StageLabelKind.tag),
   ],
 };
 

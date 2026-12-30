@@ -13,6 +13,7 @@ import '../layout/math_layout.dart';
 import '../learn/learn_data.dart';
 import '../learn/learn_page.dart';
 import 'lesson_manifest.dart';
+import 'unit_manifest.dart';
 import 'final_map.dart';
 import 'lesson_progress.dart';
 import 'story_film_page.dart';
@@ -328,63 +329,108 @@ class _LessonListPageState extends State<LessonListPage> {
         final awarded = widget.awardedKeys();
         int starsOf(LessonSpec l) =>
             lessonStars(l, awarded, kpsWithItems: catalog.kpsWithItems);
-        return MathContentWidth(
-          child: ListView(
-            key: Key('lesson-list-${widget.unitNo}'),
-            padding: const EdgeInsets.all(16),
-            children: [
-              _progressLine(catalog, starsOf),
-              if (widget.storyFilm != null)
-                Padding(
-                  key: const Key('story-film-card'),
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: StoryFilmCard(
-                    film: widget.storyFilm,
-                    onOpen: () => _openStory(catalog, widget.storyFilm!),
-                  ),
+        final lessons = [
+          for (final lesson in lessonsOfUnit(widget.unitNo))
+            if (catalog.stepsOf(lesson).isNotEmpty) lesson,
+        ];
+        final story = widget.storyFilm == null
+            ? null
+            : Padding(
+                key: const Key('story-film-card'),
+                padding: const EdgeInsets.only(bottom: 12),
+                child: StoryFilmCard(
+                  film: widget.storyFilm,
+                  onOpen: () => _openStory(catalog, widget.storyFilm!),
                 ),
-              if (_learn.isNotEmpty)
-                MathEntryCard(
-                  key: const Key('knowledge-album'),
-                  leading: Icons.collections_bookmark,
-                  title: '知识卡册',
-                  subtitle: '每学完一课收一张本课要点卡',
-                  onTap: _openAlbum,
+              );
+        final album = _learn.isEmpty
+            ? null
+            : MathEntryCard(
+                key: const Key('knowledge-album'),
+                leading: Icons.collections_bookmark,
+                title: '知识卡册',
+                subtitle: '每学完一课收一张本课要点卡',
+                onTap: _openAlbum,
+              );
+        final tiles = [
+          for (final lesson in lessons) _tile(catalog, lesson, starsOf, awarded),
+        ];
+        return LayoutBuilder(
+          builder: (context, box) {
+            final wide = box.maxWidth >= 900;
+            final banner = _unitBanner(catalog, lessons, awarded);
+            return Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: wide ? LxContentFrame.maxWidthFor(box.maxWidth) : mathMaxContentWidth,
                 ),
-              for (final lesson in lessonsOfUnit(widget.unitNo))
-                if (catalog.stepsOf(lesson).isNotEmpty)
-                  _tile(catalog, lesson, starsOf, awarded),
-            ],
-          ),
+                child: ListView(
+                  key: Key('lesson-list-${widget.unitNo}'),
+                  padding: const EdgeInsets.all(16),
+                  children: [
+                    banner,
+                    const SizedBox(height: 16),
+                    if (wide)
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(flex: 3, child: Column(children: tiles)),
+                          const SizedBox(width: 20),
+                          Expanded(
+                            flex: 2,
+                            child: Column(children: [?story, ?album]),
+                          ),
+                        ],
+                      )
+                    else ...[?story, ?album, ...tiles],
+                  ],
+                ),
+              ),
+            );
+          },
         );
       },
     );
   }
 
-  // MA-133：单元页顶部「这个单元学了 N / M 课」。学完＝学、练、闯三盏灯都亮；只说已学。
-  Widget _progressLine(
+  /// 单元横幅：本单元场景图 + 单元名 +「已完成 N / M 课」（完成＝学完且练到 1★，与数学首页同口径）。
+  Widget _unitBanner(
     LessonCatalog catalog,
-    int Function(LessonSpec) starsOf,
+    List<LessonSpec> lessons,
+    Set<String> awarded,
   ) {
-    final done = widget.learned?.call() ?? const <String>{};
-    final shown = [
-      for (final l in lessonsOfUnit(widget.unitNo))
-        if (catalog.stepsOf(l).isNotEmpty) l,
-    ];
-    final n = countDoneLessons([
-      for (final l in shown) lessonLampState(l, starsOf(l), done),
-    ]);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Text(
-        '这个单元学了 $n / ${shown.length} 课',
-        key: const Key('unit-learned-progress'),
-        style: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: LxColors.textSecondary,
-        ),
-      ),
+    final learned = widget.learned?.call() ?? const <String>{};
+    final done = [
+      for (final l in lessons)
+        if (lessonCompleted(
+          l,
+          learned: learned.contains(learnLessonId(l)),
+          awarded: awarded,
+          kpsWithItems: catalog.kpsWithItems,
+        ))
+          l,
+    ].length;
+    final bg = SceneAssets.unit('math', widget.unitNo,
+        alignment: const Alignment(0.7, 0));
+    const ink = Color(0xFF0F3D2E);
+    final spec = mathUnitManifest.where((u) => u.unitNo == widget.unitNo);
+    return SceneBanner(
+      key: const Key('unit-banner'),
+      minHeight: 150,
+      colors: LxColors.gradientOf('math'),
+      title: spec.isEmpty
+          ? mathUnitLabel(widget.unitNo)
+          : spec.first.displayTitle,
+      subtitle: '已完成 $done / ${lessons.length} 课',
+      titleKey: const Key('unit-banner-title'),
+      background: bg,
+      textBackdrop: bg == null ? null : const Color(0xCCFFFFFF),
+      titleColor: bg == null ? Colors.white : ink,
+      subtitleColor: bg == null ? Colors.white : ink,
+      character: SceneAssets.character('shishi_pencil') ??
+          const Mascot(MascotPose.cheer, size: 120),
+      characterSize: 120,
     );
   }
 
@@ -399,6 +445,7 @@ class _LessonListPageState extends State<LessonListPage> {
     return MathEntryCard(
       key: Key('math-lesson-${lesson.unitNo}-${lesson.lessonNo}'),
       locked: !open,
+      sceneLesson: (lesson.unitNo, lesson.lessonNo),
       leading: open ? Icons.menu_book : Icons.lock,
       title: '第 ${lesson.lessonNo} 课 ${lesson.name}',
       subtitle: open ? '点开选择练习步骤' : '先拿到上一课的 1★ 再来',
@@ -729,6 +776,25 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
     );
   }
 
+  /// 课页横幅：本课情景图（没有就用本单元场景图）+ 课名；字用深色加浅色底衬保证对比度。
+  Widget _lessonBanner(LessonSpec lesson) {
+    final bg =
+        SceneAssets.lesson('math', lesson.unitNo, lesson.lessonNo) ??
+        SceneAssets.unit('math', lesson.unitNo, alignment: const Alignment(0.7, 0));
+    return SceneBanner(
+      key: const Key('lesson-banner'),
+      minHeight: 140,
+      colors: LxColors.gradientOf('math'),
+      title: lesson.name,
+      subtitle: '第 ${lesson.lessonNo} 课',
+      titleKey: const Key('lesson-banner-title'),
+      background: bg,
+      textBackdrop: bg == null ? null : const Color(0xCCFFFFFF),
+      titleColor: bg == null ? Colors.white : const Color(0xFF0F3D2E),
+      subtitleColor: bg == null ? Colors.white : const Color(0xFF0F3D2E),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final lesson = widget.lesson;
@@ -738,7 +804,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
     final practiceOpen = !hasLearn || _isLearned || widget.unlockAll;
     return Scaffold(
       appBar: mathAppBar(
-        '第 ${lesson.lessonNo} 课 ${lesson.name}',
+        '${mathUnitLabel(lesson.unitNo)} · 第 ${lesson.lessonNo} 课',
         actions: [
           MathFeedback.forGame(
             gameId: 'lesson-steps',
@@ -751,6 +817,8 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            _lessonBanner(lesson),
+            const SizedBox(height: 12),
             if (hasLearn)
               MathEntryCard(
                 key: const Key('lesson-step-learn'),
