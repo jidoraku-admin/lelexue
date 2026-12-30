@@ -72,6 +72,11 @@ void main() {
                 : s.type == LearnScreenType.keypoints
                 ? s.keyPoints.first
                 : s.text;
+            // 检查屏只念题干，不念选项（选项页面会打乱，念出来会和屏上顺序对不上，还可能泄露答案）。
+            if (s.type == LearnScreenType.check &&
+                fake.said.last.trim() != s.check!.stem.trim()) {
+              bad.add('${e.key} 屏${i + 1} 检查屏朗读文字含选项：${fake.said.last}');
+            }
             if (!fake.said.last.contains(want.substring(0, 4))) {
               bad.add('${e.key} 屏${i + 1} 朗读的不是本屏文字：${fake.said.last}');
             }
