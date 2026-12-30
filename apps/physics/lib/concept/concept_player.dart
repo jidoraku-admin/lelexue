@@ -7,6 +7,7 @@ import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../audio/story_voice.dart';
 import '../core/common_texts.dart';
 import '../story/race_story.dart';
 
@@ -17,6 +18,8 @@ class ConceptPlayer extends StatefulWidget {
     required this.animationKey,
     required this.service,
     this.onFinished,
+    this.voiceDir,
+    this.voice,
   });
 
   final StorySegment segment;
@@ -25,6 +28,12 @@ class ConceptPlayer extends StatefulWidget {
 
   /// 播完或跳过后回调；参数 true 表示被跳过。
   final void Function(bool skipped)? onFinished;
+
+  /// 配音目录名（如 ch2）；不为空时每个分镜进入就播放对应配音（PH-IN-183）。
+  final String? voiceDir;
+
+  /// 配音出口；为空且有 [voiceDir] 时用默认播放器（测试可注入假实现）。
+  final StoryVoice? voice;
 
   @override
   State<ConceptPlayer> createState() => _ConceptPlayerState();
@@ -35,20 +44,31 @@ class _ConceptPlayerState extends State<ConceptPlayer> {
   Timer? _timer;
   int _index = 0;
   bool _done = false;
+  StoryVoice? _voice;
+
+  void _speak() {
+    final dir = widget.voiceDir;
+    if (dir == null) return;
+    _voice?.play(storyVoiceAsset(dir, widget.segment.shots[_index].state));
+  }
 
   @override
   void initState() {
     super.initState();
+    if (widget.voiceDir != null) _voice = widget.voice ?? AudioStoryVoice();
     // 键未登记时仍按占位镜头表播放（widget 回退，0023 第 4 条）。
     if (widget.service.isAvailable(widget.animationKey)) {
       _handle = widget.service.create(widget.animationKey)..play();
     }
+    _speak();
     _schedule();
   }
 
   void _schedule() {
     _timer = Timer(
-        Duration(seconds: widget.segment.shots[_index].seconds), _advance);
+      Duration(seconds: widget.segment.shots[_index].seconds),
+      _advance,
+    );
   }
 
   void _advance() {
@@ -56,6 +76,7 @@ class _ConceptPlayerState extends State<ConceptPlayer> {
       _finish(false);
     } else {
       setState(() => _index++);
+      _speak();
       _schedule();
     }
   }
@@ -65,6 +86,7 @@ class _ConceptPlayerState extends State<ConceptPlayer> {
     _timer?.cancel();
     _handle?.dispose();
     _handle = null;
+    _voice?.stop();
     setState(() => _done = true);
     widget.onFinished?.call(skipped);
   }
@@ -73,6 +95,8 @@ class _ConceptPlayerState extends State<ConceptPlayer> {
   void dispose() {
     _timer?.cancel();
     _handle?.dispose();
+    _voice?.stop();
+    if (widget.voice == null) _voice?.dispose();
     super.dispose();
   }
 
