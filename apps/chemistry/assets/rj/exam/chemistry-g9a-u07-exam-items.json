@@ -1,0 +1,3046 @@
+{
+ "_meta": {
+  "format": "question-model v1（单元测试专用题）",
+  "subject": "chemistry",
+  "unit": "第 7 单元 能源的合理利用与开发",
+  "note": "考试专用池；knowledgePoints 为服务端编码（kp-idmap）；原创题，status=draft，发布需审核记录"
+ },
+ "items": [
+  {
+   "id": "chemistry.g9.v1.u07.e001",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k001"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "铜片上的白磷燃烧而红磷不燃烧，说明燃烧需要？"
+   },
+   "options": [
+    {
+     "text": "温度达到可燃物的着火点"
+    },
+    {
+     "text": "与氧气接触"
+    },
+    {
+     "text": "有可燃物"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "两者都与空气接触，白磷着火点低，红磷未达到着火点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e002",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k001"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "热水中的白磷不燃烧，向其通入氧气后燃烧，说明燃烧需要？"
+   },
+   "options": [
+    {
+     "text": "温度达到着火点"
+    },
+    {
+     "text": "与氧气（或空气）接触"
+    },
+    {
+     "text": "催化剂"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "热水中温度够但无氧气，通入氧气后燃烧。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e003",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k001"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "该探究实验中，铜片的作用主要是？"
+   },
+   "options": [
+    {
+     "text": "提供氧气"
+    },
+    {
+     "text": "提供可燃物"
+    },
+    {
+     "text": "传导热量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "铜具有良好的导热性。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e004",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k003"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "燃烧需要同时满足的三个条件是？"
+   },
+   "options": [
+    {
+     "text": "可燃物、催化剂、温度达到着火点"
+    },
+    {
+     "text": "可燃物、与氧气接触、温度达到着火点"
+    },
+    {
+     "text": "氧气、水、温度达到着火点"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "这是燃烧的三个条件。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e005",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k003"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "着火点是指？"
+   },
+   "options": [
+    {
+     "text": "可燃物燃烧时的最高温度"
+    },
+    {
+     "text": "物质的熔点"
+    },
+    {
+     "text": "可燃物开始燃烧所需的最低温度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "着火点是燃烧所需最低温度。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e006",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k003"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "纸在空气中不点燃就不会燃烧，是因为？"
+   },
+   "options": [
+    {
+     "text": "温度没有达到着火点"
+    },
+    {
+     "text": "没有可燃物"
+    },
+    {
+     "text": "没有氧气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "纸可燃、空气中有氧气，缺少温度条件。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e007",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k009"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "探究燃烧是否需要氧气，应怎样设计对比实验？"
+   },
+   "options": [
+    {
+     "text": "同时改变多个条件"
+    },
+    {
+     "text": "不设对比"
+    },
+    {
+     "text": "只改变是否有氧气，其他条件相同"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "控制变量法要求一次只改变一个条件。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e008",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k009"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "控制变量法的做法是？"
+   },
+   "options": [
+    {
+     "text": "每次只改变一个条件，其他条件保持相同"
+    },
+    {
+     "text": "同时改变所有条件"
+    },
+    {
+     "text": "不改变任何条件"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "控制变量法一次只变一个量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e009",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k009"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "探究温度对反应速率的影响，应保持相同的是？"
+   },
+   "options": [
+    {
+     "text": "温度"
+    },
+    {
+     "text": "反应物的种类和用量"
+    },
+    {
+     "text": "所有条件都不同"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "只改变温度，其他保持相同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e010",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k010"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "森林火灾中砍出隔离带，灭火的原理是？"
+   },
+   "options": [
+    {
+     "text": "清除可燃物"
+    },
+    {
+     "text": "隔绝氧气"
+    },
+    {
+     "text": "降低着火点"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "移走可燃物。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e011",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k010"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "油锅着火后盖上锅盖，灭火的原理是？"
+   },
+   "options": [
+    {
+     "text": "清除可燃物"
+    },
+    {
+     "text": "隔绝氧气"
+    },
+    {
+     "text": "降低可燃物着火点"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "盖上锅盖使油与空气隔绝。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e012",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k010"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用水灭火的主要原理是？"
+   },
+   "options": [
+    {
+     "text": "降低可燃物的着火点"
+    },
+    {
+     "text": "清除可燃物"
+    },
+    {
+     "text": "使温度降到着火点以下"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "水汽化吸热使温度降低；着火点不会改变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e013",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k002"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "简易灭火器中，碳酸钠与稀盐酸反应产生的灭火气体是？"
+   },
+   "options": [
+    {
+     "text": "氧气"
+    },
+    {
+     "text": "二氧化碳"
+    },
+    {
+     "text": "氢气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "碳酸钠与盐酸反应生成二氧化碳。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e014",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k002"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "简易灭火器能灭火，利用二氧化碳的性质是？"
+   },
+   "options": [
+    {
+     "text": "可燃性"
+    },
+    {
+     "text": "助燃性"
+    },
+    {
+     "text": "不燃烧也不支持燃烧，密度比空气大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "二氧化碳覆盖在可燃物表面隔绝空气。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e015",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k002"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "碳酸钠与稀盐酸反应的化学方程式是？"
+   },
+   "options": [
+    {
+     "text": "Na2CO3+2HCl=2NaCl+H2O+CO2↑"
+    },
+    {
+     "text": "Na2CO3+HCl=NaCl+H2O+CO2↑"
+    },
+    {
+     "text": "Na2CO3+2HCl=NaCl2+H2O+CO2↑"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "A 项配平且化学式正确。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e016",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "图书、档案着火时，较适宜使用？"
+   },
+   "options": [
+    {
+     "text": "直接浇水"
+    },
+    {
+     "text": "沙土覆盖整本书"
+    },
+    {
+     "text": "二氧化碳灭火器"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "二氧化碳灭火后不留痕迹，不损坏图书档案。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e017",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "使用灭火器灭火时，应将喷嘴对准火焰的？"
+   },
+   "options": [
+    {
+     "text": "根部"
+    },
+    {
+     "text": "顶部"
+    },
+    {
+     "text": "上方空中"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "对准根部才能有效灭火。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e018",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k004"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "通过喷出液态二氧化碳汽化吸热并隔绝空气灭火的是？"
+   },
+   "options": [
+    {
+     "text": "干粉灭火器"
+    },
+    {
+     "text": "二氧化碳灭火器"
+    },
+    {
+     "text": "水基型灭火器"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "二氧化碳灭火器喷出 CO2。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e019",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k011"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "发现火灾需要报警，应拨打？"
+   },
+   "options": [
+    {
+     "text": "119"
+    },
+    {
+     "text": "110"
+    },
+    {
+     "text": "120"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "119 是火警电话。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e020",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k011"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "高楼火灾逃生时，较正确的做法是？"
+   },
+   "options": [
+    {
+     "text": "乘坐电梯下楼"
+    },
+    {
+     "text": "用湿毛巾捂住口鼻，弯腰沿安全通道撤离"
+    },
+    {
+     "text": "站在原地等待"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "湿毛巾可过滤烟尘，不能乘电梯。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e021",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k011"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "身上衣服着火时，正确的做法是？"
+   },
+   "options": [
+    {
+     "text": "奔跑"
+    },
+    {
+     "text": "用嘴吹"
+    },
+    {
+     "text": "就地打滚压灭火焰"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "奔跑会使火更旺。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e022",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "加油站要严禁烟火，是因为？"
+   },
+   "options": [
+    {
+     "text": "汽油有颜色"
+    },
+    {
+     "text": "汽油蒸气与空气混合遇明火可能爆炸"
+    },
+    {
+     "text": "汽油密度小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "可燃气体与空气混合遇明火易爆炸。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e023",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "发现家中煤气泄漏，正确的做法是？"
+   },
+   "options": [
+    {
+     "text": "立即点火查看"
+    },
+    {
+     "text": "打开排气扇"
+    },
+    {
+     "text": "立即关闭阀门并开窗通风，不开关电器"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "避免产生火花。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e024",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k012"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "爆炸极限是指？"
+   },
+   "options": [
+    {
+     "text": "可燃性气体与空气混合后遇明火会发生爆炸的浓度范围"
+    },
+    {
+     "text": "气体的最低温度"
+    },
+    {
+     "text": "气体的密度范围"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "爆炸极限指浓度范围。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e025",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k005"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "使燃料充分燃烧的措施是？"
+   },
+   "options": [
+    {
+     "text": "减少空气"
+    },
+    {
+     "text": "缩小接触面积"
+    },
+    {
+     "text": "提供足够的空气，增大燃料与空气的接触面积"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "充分燃烧需足够氧气和充分接触。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e026",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k005"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "把煤块粉碎成煤粉燃烧，目的是？"
+   },
+   "options": [
+    {
+     "text": "增大与空气的接触面积，使燃烧更充分"
+    },
+    {
+     "text": "降低着火点"
+    },
+    {
+     "text": "增加煤的质量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "粉碎增大接触面积。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e027",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k005"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "燃料不充分燃烧的后果是？"
+   },
+   "options": [
+    {
+     "text": "能量更多"
+    },
+    {
+     "text": "浪费资源，并产生一氧化碳污染空气"
+    },
+    {
+     "text": "产物只有二氧化碳"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "不充分燃烧会产生 CO。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e028",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k013"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "燃烧时的能量变化是？"
+   },
+   "options": [
+    {
+     "text": "放出热量"
+    },
+    {
+     "text": "吸收热量"
+    },
+    {
+     "text": "没有能量变化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "燃烧是放热反应。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e029",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k013"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "乙醇燃烧时，主要的能量转化是？"
+   },
+   "options": [
+    {
+     "text": "电能转化为化学能"
+    },
+    {
+     "text": "化学能转化为热能"
+    },
+    {
+     "text": "热能转化为化学能"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "燃烧放热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e030",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k013"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "关于化学反应的能量变化，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "所有化学反应都放热"
+    },
+    {
+     "text": "化学反应都没有能量变化"
+    },
+    {
+     "text": "化学反应常伴随能量变化，有的放热，有的吸热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化学反应通常伴随能量变化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e031",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k014"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "生石灰与水反应的现象是？"
+   },
+   "options": [
+    {
+     "text": "吸收大量热"
+    },
+    {
+     "text": "放出大量热"
+    },
+    {
+     "text": "产生蓝色沉淀"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "生石灰与水反应放热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e032",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k014"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "生石灰与水反应的化学方程式是？"
+   },
+   "options": [
+    {
+     "text": "CaO+H2O=CaOH"
+    },
+    {
+     "text": "Ca+H2O=Ca(OH)2"
+    },
+    {
+     "text": "CaO+H2O=Ca(OH)2"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "A 项配平且化学式正确。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e033",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k014"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "生石灰与水的反应属于？"
+   },
+   "options": [
+    {
+     "text": "化合反应"
+    },
+    {
+     "text": "分解反应"
+    },
+    {
+     "text": "物理变化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "两种物质生成一种物质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e034",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k006"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列属于化石燃料的是？"
+   },
+   "options": [
+    {
+     "text": "太阳能、风能、潮汐能"
+    },
+    {
+     "text": "氢气、氧气、氮气"
+    },
+    {
+     "text": "煤、石油、天然气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化石燃料包括煤、石油和天然气。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e035",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k006"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列属于不可再生能源的是？"
+   },
+   "options": [
+    {
+     "text": "石油"
+    },
+    {
+     "text": "风能"
+    },
+    {
+     "text": "太阳能"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "石油短期内不能再生。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e036",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k006"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "化石能源属于不可再生能源，原因是？"
+   },
+   "options": [
+    {
+     "text": "储量无限"
+    },
+    {
+     "text": "形成需要极长的时间，消耗速度远快于形成速度"
+    },
+    {
+     "text": "可以迅速再生"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化石燃料形成周期很长。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e037",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k007"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "煤综合利用可得到的产品有？"
+   },
+   "options": [
+    {
+     "text": "焦炭、煤焦油、煤气"
+    },
+    {
+     "text": "汽油、柴油"
+    },
+    {
+     "text": "氧气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "这是煤综合利用的产品。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e038",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k007"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "煤属于？"
+   },
+   "options": [
+    {
+     "text": "纯净物"
+    },
+    {
+     "text": "混合物"
+    },
+    {
+     "text": "单质"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "煤含多种物质。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e039",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k007"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "煤分解得到焦炭、煤焦油、煤气，该过程属于？"
+   },
+   "options": [
+    {
+     "text": "物理变化"
+    },
+    {
+     "text": "分离变化"
+    },
+    {
+     "text": "化学变化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "有新物质生成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e040",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k015"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "石油分馏是利用石油各成分的？"
+   },
+   "options": [
+    {
+     "text": "颜色不同"
+    },
+    {
+     "text": "沸点不同"
+    },
+    {
+     "text": "密度相同"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "分馏依据沸点不同。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e041",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k015"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "石油分馏可得到的产品有？"
+   },
+   "options": [
+    {
+     "text": "焦炭"
+    },
+    {
+     "text": "煤气"
+    },
+    {
+     "text": "汽油、煤油、柴油"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "石油分馏得到汽油等。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e042",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k015"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "石油的分馏属于？"
+   },
+   "options": [
+    {
+     "text": "物理变化"
+    },
+    {
+     "text": "化学变化"
+    },
+    {
+     "text": "分解反应"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "分馏没有新物质生成。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e043",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k016"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "液化石油气主要来自？"
+   },
+   "options": [
+    {
+     "text": "煤的干馏"
+    },
+    {
+     "text": "光合作用"
+    },
+    {
+     "text": "石油炼制"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "液化石油气是石油炼制产品。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e044",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k016"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "液化石油气可加压后储存在钢瓶中，说明？"
+   },
+   "options": [
+    {
+     "text": "气体加压时分子间隔变小"
+    },
+    {
+     "text": "分子变小"
+    },
+    {
+     "text": "分子消失"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "加压使气体液化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e045",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k016"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "闻到液化石油气泄漏，正确的做法是？"
+   },
+   "options": [
+    {
+     "text": "立即开灯检查"
+    },
+    {
+     "text": "关闭阀门并开窗通风"
+    },
+    {
+     "text": "点火检查"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "避免明火和电火花。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e046",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k017"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "天然气的主要成分是？"
+   },
+   "options": [
+    {
+     "text": "甲烷"
+    },
+    {
+     "text": "氢气"
+    },
+    {
+     "text": "一氧化碳"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "天然气主要成分是甲烷 CH4。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e047",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k017"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "甲烷燃烧的化学方程式是？"
+   },
+   "options": [
+    {
+     "text": "CH4+O2 点燃 CO2+H2O"
+    },
+    {
+     "text": "CH4+2O2 点燃 CO2+2H2O"
+    },
+    {
+     "text": "CH4+2O2 点燃 CO+2H2O"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "A 项配平且产物正确。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e048",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k017"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "点燃甲烷前必须？"
+   },
+   "options": [
+    {
+     "text": "加水"
+    },
+    {
+     "text": "加催化剂"
+    },
+    {
+     "text": "检验纯度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "可燃性气体不纯点燃可能爆炸。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e049",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k018"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "沼气的主要成分是？"
+   },
+   "options": [
+    {
+     "text": "氧气"
+    },
+    {
+     "text": "甲烷"
+    },
+    {
+     "text": "二氧化碳"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "沼气主要成分是甲烷。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e050",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k018"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "可燃冰主要含有？"
+   },
+   "options": [
+    {
+     "text": "二氧化碳"
+    },
+    {
+     "text": "氧气"
+    },
+    {
+     "text": "甲烷水合物"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "可燃冰是甲烷与水形成的固体。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e051",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k018"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "大规模开采可燃冰需要谨慎，原因之一是？"
+   },
+   "options": [
+    {
+     "text": "甲烷泄漏会加剧温室效应"
+    },
+    {
+     "text": "可燃冰不能燃烧"
+    },
+    {
+     "text": "可燃冰有毒"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "甲烷是温室气体。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e052",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k019"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "化石能源的储量？"
+   },
+   "options": [
+    {
+     "text": "无限"
+    },
+    {
+     "text": "可迅速再生"
+    },
+    {
+     "text": "有限"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "化石能源是有限资源。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e053",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k019"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "由于化石能源可开采年限有限，我们应？"
+   },
+   "options": [
+    {
+     "text": "节约使用并开发新能源"
+    },
+    {
+     "text": "大量开采"
+    },
+    {
+     "text": "放弃使用能源"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "应当合理利用并开发新能源。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e054",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k019"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列有助于缓解化石能源紧张的做法是？"
+   },
+   "options": [
+    {
+     "text": "不节约能源"
+    },
+    {
+     "text": "开发利用太阳能、风能等新能源"
+    },
+    {
+     "text": "大量开采不顾后果"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "开发新能源可替代。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e055",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "煤燃烧排放的哪种气体会形成酸雨？"
+   },
+   "options": [
+    {
+     "text": "二氧化硫"
+    },
+    {
+     "text": "氧气"
+    },
+    {
+     "text": "氮气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "煤中含硫，燃烧产生二氧化硫。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e056",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "减少煤燃烧产生二氧化硫的措施是？"
+   },
+   "options": [
+    {
+     "text": "增加煤用量"
+    },
+    {
+     "text": "脱硫"
+    },
+    {
+     "text": "不处理直接排放"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "燃煤脱硫可减少 SO2。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e057",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k020"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "化石燃料燃烧导致温室效应增强，主要原因是排放了？"
+   },
+   "options": [
+    {
+     "text": "氧气"
+    },
+    {
+     "text": "氮气"
+    },
+    {
+     "text": "二氧化碳"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "燃烧生成二氧化碳。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e058",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k008"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "氢能源的优点是？"
+   },
+   "options": [
+    {
+     "text": "燃烧产生二氧化碳"
+    },
+    {
+     "text": "燃烧产物只有水，无污染"
+    },
+    {
+     "text": "不能燃烧"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "氢气燃烧生成水。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e059",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k008"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "实验室用锌和稀硫酸制取氢气的化学方程式是？"
+   },
+   "options": [
+    {
+     "text": "Zn+H2SO4=ZnSO4+H2O"
+    },
+    {
+     "text": "Zn+H2SO4=ZnSO4+O2↑"
+    },
+    {
+     "text": "Zn+H2SO4=ZnSO4+H2↑"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "A 项符合事实且配平。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e060",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k008"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "目前制约氢能大规模应用的问题之一是？"
+   },
+   "options": [
+    {
+     "text": "制取成本高，储存运输困难"
+    },
+    {
+     "text": "氢气不能燃烧"
+    },
+    {
+     "text": "氢气有剧毒"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "成本与储运是主要难题。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e061",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k021"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下列属于新能源的是？"
+   },
+   "options": [
+    {
+     "text": "煤"
+    },
+    {
+     "text": "石油"
+    },
+    {
+     "text": "太阳能"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "太阳能是新能源。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e062",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k021"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "太阳能的优点是？"
+   },
+   "options": [
+    {
+     "text": "取之不尽，清洁无污染"
+    },
+    {
+     "text": "污染严重"
+    },
+    {
+     "text": "不可再生"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "太阳能清洁可持续。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e063",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k021"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "风力发电是将？"
+   },
+   "options": [
+    {
+     "text": "化学能转化为电能"
+    },
+    {
+     "text": "风能转化为电能"
+    },
+    {
+     "text": "电能转化为风能"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "风力发电利用风能。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e064",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k022"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "加热小木块和小煤块，先燃烧的是？"
+   },
+   "options": [
+    {
+     "text": "小木块"
+    },
+    {
+     "text": "小煤块"
+    },
+    {
+     "text": "同时燃烧"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "木块着火点低于煤。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e065",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k022"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "该实验说明？"
+   },
+   "options": [
+    {
+     "text": "所有可燃物着火点相同"
+    },
+    {
+     "text": "不同可燃物的着火点不同"
+    },
+    {
+     "text": "燃烧不需要温度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "小木块先燃烧说明着火点低。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e066",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k022"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用烧杯罩住燃着的蜡烛，蜡烛熄灭，说明燃烧需要？"
+   },
+   "options": [
+    {
+     "text": "水"
+    },
+    {
+     "text": "二氧化碳"
+    },
+    {
+     "text": "氧气"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "烧杯内氧气耗尽，蜡烛熄灭。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e067",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k023"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "家用燃料变迁的趋势是？"
+   },
+   "options": [
+    {
+     "text": "越来越污染"
+    },
+    {
+     "text": "越来越清洁、高效"
+    },
+    {
+     "text": "越来越原始"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "燃料向清洁高效发展。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e068",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k023"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "燃气灶火焰呈黄色，锅底出现黑色，说明？"
+   },
+   "options": [
+    {
+     "text": "燃烧完全"
+    },
+    {
+     "text": "燃气是氢气"
+    },
+    {
+     "text": "空气不足，燃烧不充分"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "应调大进风口。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "chemistry.g9.v1.u07.e069",
+   "subject": "chemistry",
+   "stage": "junior",
+   "grade": 9,
+   "volume": 1,
+   "unit": "u07",
+   "knowledgePoints": [
+    "chemistry.g9.v1.u07.k023"
+   ],
+   "itemType": "chemistry.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "家庭使用燃气时，下列做法正确的是？"
+   },
+   "options": [
+    {
+     "text": "保持通风，防止一氧化碳中毒"
+    },
+    {
+     "text": "关闭所有窗户"
+    },
+    {
+     "text": "在厨房吸烟"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "通风可保证充分燃烧。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版九年级上册第 7 单元 能源的合理利用与开发（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

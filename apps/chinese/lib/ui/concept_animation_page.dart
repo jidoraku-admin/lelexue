@@ -190,50 +190,57 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
               ),
             ),
             const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
+            // 一行排开：手机宽 360 时原来每格固定 72 px 会折成两行，把画面挤得只剩一条。
+            Row(
               children: [
                 for (var i = 0; i < _shots.length; i++)
-                  SizedBox(
-                    width: 72,
-                    child: ChoiceTile(
-                      key: ValueKey('anim-jump-${_shots[i].name}'),
-                      subject: 'chinese',
-                      label: i == _shots.length - 1 ? '完' : '${i + 1}',
-                      state: i == _shot
-                          ? ChoiceState.selected
-                          : ChoiceState.normal,
-                      onTap: () => _jump(i),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                      child: ChoiceTile(
+                        key: ValueKey('anim-jump-${_shots[i].name}'),
+                        subject: 'chinese',
+                        label: i == _shots.length - 1 ? '完' : '${i + 1}',
+                        state: i == _shot
+                            ? ChoiceState.selected
+                            : ChoiceState.normal,
+                        onTap: () => _jump(i),
+                      ),
                     ),
                   ),
               ],
             ),
             const SizedBox(height: 8),
-            Wrap(
-              alignment: WrapAlignment.center,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 8,
-              runSpacing: 8,
+            // 暂停、重看并排（原来各占一整行）。
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                if (!finished)
-                  LxButton.secondary(
-                    key: const ValueKey('anim-pause'),
-                    label: _paused ? '继续' : '暂停',
-                    expand: false,
-                    onPressed: _toggle,
-                  ),
-                LxButton.secondary(
-                  key: const ValueKey('anim-replay'),
-                  label: '重看',
-                  expand: false,
-                  onPressed: () {
-                    _paused = false;
-                    _jump(0);
-                  },
-                ),
-                if (last)
+                if (!finished) ...[
                   SizedBox(
-                    width: 160,
+                    width: 96,
+                    child: LxButton.secondary(
+                      key: const ValueKey('anim-pause'),
+                      label: _paused ? '继续' : '暂停',
+                      onPressed: _toggle,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                ],
+                SizedBox(
+                  width: 96,
+                  child: LxButton.secondary(
+                    key: const ValueKey('anim-replay'),
+                    label: '重看',
+                    onPressed: () {
+                      _paused = false;
+                      _jump(0);
+                    },
+                  ),
+                ),
+                if (last) ...[
+                  const SizedBox(width: 8),
+                  SizedBox(
+                    width: 112,
                     child: LxButton.primary(
                       key: const ValueKey('anim-try'),
                       label: '去试试',
@@ -243,6 +250,7 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
                       },
                     ),
                   ),
+                ],
               ],
             ),
           ],

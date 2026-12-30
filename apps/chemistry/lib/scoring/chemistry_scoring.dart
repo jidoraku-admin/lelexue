@@ -190,6 +190,11 @@ class ChemistryScoring {
     },
   };
 
+  /// 旧粗编码 → 细分后新编码（C-IN-316，来自 assets kp-legacy-split.json，应用启动时装入）。
+  /// 恢复旧进度时，旧编码已有的作答与掌握一次性继承给它的新编码（新编码自己没有记录时才继承），
+  /// 已有的星和进度不丢；继承后新编码各自累计，不再回头读旧编码。
+  static Map<String, List<String>> legacySplit = const {};
+
   /// 从快照恢复。内容不合法时抛 [FormatException]，且不改动当前状态（全部解析成功才替换）。
   void restore(Map<String, Object?> json) {
     try {
@@ -226,6 +231,7 @@ class ChemistryScoring {
             for (final id in e.value as List) id as String,
           },
       };
+      _inheritLegacy(tallies, mastered, twoStarAt, reviewPassed, ids);
       _tallies
         ..clear()
         ..addAll(tallies);
@@ -245,6 +251,43 @@ class ChemistryScoring {
       rethrow;
     } catch (e) {
       throw FormatException('invalid chemistry progress: $e');
+    }
+  }
+
+  static void _inheritLegacy(
+    Map<_Key, _Tally> tallies,
+    Set<_Key> mastered,
+    Map<String, DateTime> twoStarAt,
+    Set<String> reviewPassed,
+    Map<String, Set<String>> level2Ids,
+  ) {
+    for (final e in legacySplit.entries) {
+      final old = e.key;
+      for (final child in e.value) {
+        for (final k in tallies.keys.where((k) => k.knowledgePointId == old).toList()) {
+          final ck = _Key(child, k.level);
+          if (tallies.containsKey(ck) || mastered.contains(ck)) continue;
+          final t = tallies[k]!;
+          tallies[ck] = _Tally()
+            ..attempts = t.attempts
+            ..correct = t.correct;
+        }
+        for (final k in mastered.where((k) => k.knowledgePointId == old).toList()) {
+          final ck = _Key(child, k.level);
+          if (!tallies.containsKey(ck)) {
+            final t = tallies[k];
+            tallies[ck] = _Tally()
+              ..attempts = t?.attempts ?? minAttempts
+              ..correct = t?.correct ?? minAttempts;
+          }
+          mastered.add(ck);
+        }
+        if (twoStarAt.containsKey(old)) twoStarAt.putIfAbsent(child, () => twoStarAt[old]!);
+        if (reviewPassed.contains(old)) reviewPassed.add(child);
+        if (level2Ids.containsKey(old)) {
+          level2Ids.putIfAbsent(child, () => {...level2Ids[old]!});
+        }
+      }
     }
   }
 
