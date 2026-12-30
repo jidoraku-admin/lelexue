@@ -63,7 +63,7 @@ du4	cmn-du4.mp3	1	T4	通过
 duan4	cmn-duan4.mp3	2	T4	通过
 dun4	cmn-dun4.mp3	2	T4	通过
 duo2	cmn-duo2.mp3	0	T2	识别未命中，曲线相符，待真人确认
-er3	hsk/cmn-偶尔.mp3（切后一个音节）（同库另一位朗读者 Yue Tan，替换原音节录音）	0	T2	识别部分命中/曲线相符，待真人确认
+er3	cmn-er3.mp3	0	T2	停用喇叭（同库另一录音识别也未命中，待真人听；录音存项目文件夹「语文单字读音/待听录音」）
 fa2	cmn-fa2.mp3	0	T2	识别未命中，曲线相符，待真人确认
 fan1	cmn-fan1.mp3	0	T1	识别未命中，曲线相符，待真人确认
 fan2	cmn-fan2.mp3	1	T2	通过
@@ -264,7 +264,7 @@ tu2	cmn-tu2.mp3	2	T2	通过
 tui4	cmn-tui4.mp3	2	T4	通过
 tun1	cmn-tun1.mp3	2	T1	通过
 tuo3	cmn-tuo3.mp3	2	T3	通过
-wa1	hsk/cmn-挖.mp3（同库另一位朗读者 Yue Tan，替换原音节录音）	0	T2	识别部分命中/曲线相符，待真人确认
+wa1	cmn-wa1.mp3	0	T2	停用喇叭（同库另一录音识别也未命中，待真人听；录音存项目文件夹「语文单字读音/待听录音」）
 wa3	cmn-wa3.mp3	0	T3	识别未命中，曲线相符，待真人确认
 wang1	cmn-wang1.mp3	0	T2	停用喇叭（未通过核对，待真人听）
 wang4	cmn-wang4.mp3	1	T3	通过

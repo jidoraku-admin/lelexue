@@ -13,7 +13,17 @@ class CharVoice {
 
   /// 暂未通过核对（两种识别和声调曲线都对不上）的音节：喇叭停用，等真人听过再放开。
   static const Set<String> unverifiedSyllables = {
-    'ao4', 'bei0', 'bi4', 'ju4', 'liao4', 'ou3', 'pin2', 'pu2', 'wang1', //
+    'ao4',
+    'bei0',
+    'bi4',
+    'er3',
+    'ju4',
+    'liao4',
+    'ou3',
+    'pin2',
+    'pu2',
+    'wa1',
+    'wang1',
   };
 
   /// 兼容旧接口：按字停用（现为空）。

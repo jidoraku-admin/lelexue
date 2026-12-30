@@ -1,7 +1,7 @@
 # 单字读音录音：来源与许可
 
 - 来源：GitHub hugolpz/audio-cmn（https://github.com/hugolpz/audio-cmn），带调音节录音（`64k/syllabs/`），朗读者 Chen Wang。
-- 另有同库 `hsk/` 目录（Yue Tan 朗读，同为 CC BY-SA 4.0，署名：Audio-CMN (CCBYSA-4.0, 2015), Yue Tan, Nicolas Vion, Hugo Pierre Lopez）：音节录音对不上的 8 个（ba4 cai3 jiu4 luo4 nao4 wa1 er3 kui4）改用其中单字或词语录音（er3、kui4 由词语切出一个音节）。
+- 另有同库 `hsk/` 目录（Yue Tan 朗读，同为 CC BY-SA 4.0，署名：Audio-CMN (CCBYSA-4.0, 2015), Yue Tan, Nicolas Vion, Hugo Pierre Lopez）：音节录音对不上的 6 个（ba4 cai3 jiu4 luo4 nao4 kui4）改用其中单字或词语录音（kui4 由词语切出一个音节）；wa1、er3 也试过，识别仍未命中，未启用。
 - 许可：CC BY-SA 4.0（署名—相同方式共享）。原仓库 README 的许可说明原文：
   「Audio-CMN (CCBYSA-4.0, 2015), Chen Wang, Hugo Pierre Lopez.」使用时「项目应包含完整引用」，可在「关于」页等处清楚显示。
 - 署名（应用「关于/版权」页须显示）：Audio-CMN (CC BY-SA 4.0, 2015), Chen Wang, Hugo Pierre Lopez. https://github.com/hugolpz/audio-cmn
