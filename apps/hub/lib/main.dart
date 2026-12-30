@@ -1,3 +1,5 @@
+import 'package:lelexue_physics/core/physics_assets.dart'
+    show PhysicsAssetBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/feedback/feedback.dart';
@@ -14,6 +16,7 @@ import 'package:shared/growth/growth_summary.dart';
 
 import 'auth.dart';
 import 'feedback_audio.dart';
+import 'feedback_wiring.dart';
 import 'daily_task_card.dart';
 import 'edition_nav.dart';
 import 'edition_pages.dart';
@@ -31,6 +34,8 @@ const _identityBaseUrl =
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // hub 里物理资源只在包路径下：直接包路径优先，不再先探测一次不存在的 assets/editions.json（404）。
+  PhysicsAssetBundle.preferPackaged();
   // S-47-a：注入持久化进度存储，学科入口经 ProgressStorageHolder.current 读取，重启不清空。
   await installPersistentProgressStorage();
   // S-61-a：读五科名称表、已上线总数，并组成待复习数来源；某科读不到只让该科缺席。
@@ -48,6 +53,8 @@ Future<void> main() async {
   );
   // 决定 0084：刷新或重开后用已保存令牌恢复登录。
   await auth.restore();
+  // 五科的「报告问题」「评价」此前用的是假客户端（显示已收到但没发出）：换成真实的身份服务客户端。
+  installFeedbackClients(buildFeedbackClient(auth, _identityBaseUrl));
   WidgetsBinding.instance.addObserver(_TabSync(auth));
   runApp(HubApp(
     growthCatalog: growth.catalog,
