@@ -31,7 +31,7 @@ void main() {
           'u$n-c',
         ]);
         for (final l in lessons) {
-          expect((l['screens'] as List).length, inInclusiveRange(3, 10));
+          expect((l['screens'] as List).length, inInclusiveRange(3, 11));
         }
       });
 

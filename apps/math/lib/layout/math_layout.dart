@@ -1,12 +1,50 @@
 // 数学统一布局（MA-44-b，五科口径）：宽屏内容区最大宽 840 居中；
 // 目录/课/关卡入口用左对齐卡片；作答选项（共通 ChoiceTile）高≥48，手机单列、宽屏两列。
+import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/ux_labels.dart';
 import 'package:shared/widgets/widgets.dart'
     show LessonScaffold, LxCard, LxColors, LxTheme, SceneAssets;
 
 /// 视觉 v2 顶栏：v2 底色、无阴影与滚动着色、标题加粗用 v2 文字色。
+/// 把 Material 自带的英文「Back」换成「返回」：只改返回按钮的提示和读屏文字。
+class _BackZh extends DefaultMaterialLocalizations {
+  const _BackZh();
+  @override
+  String get backButtonTooltip => UxLabels.back;
+}
+
+class _BackZhDelegate extends LocalizationsDelegate<MaterialLocalizations> {
+  const _BackZhDelegate();
+  @override
+  bool isSupported(Locale locale) => true;
+  @override
+  Future<MaterialLocalizations> load(Locale locale) =>
+      SynchronousFuture<MaterialLocalizations>(const _BackZh());
+  @override
+  bool shouldReload(covariant LocalizationsDelegate<MaterialLocalizations> o) =>
+      false;
+}
+
+/// 页间「返回」：仍是系统返回按钮（手势、测试里的 pageBack 照常），提示和读屏文字写「返回」，
+/// 不留英文 Back；没有上一页时不显示。
+class MathBackButton extends StatelessWidget {
+  const MathBackButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!Navigator.canPop(context)) return const SizedBox.shrink();
+    return Localizations.override(
+      context: context,
+      delegates: const [_BackZhDelegate()],
+      child: const BackButton(key: Key('math-back')),
+    );
+  }
+}
+
 AppBar mathAppBar(String title, {List<Widget>? actions}) => AppBar(
+  leading: const MathBackButton(),
   actions: actions,
   title: Text(
     title,
@@ -83,8 +121,15 @@ class MathSvg extends StatelessWidget {
 /// 任何屏高（含 360×640 小屏）下按钮都在屏内，孩子不会以为卡住。
 /// 出现或内容变化时，把自己滚进可见区（反馈文字别被固定按钮挡在屏外）。
 class MathEnsureVisible extends StatefulWidget {
-  const MathEnsureVisible({super.key, required this.child});
+  const MathEnsureVisible({
+    super.key,
+    required this.child,
+    this.enabled = true,
+  });
   final Widget child;
+
+  /// 为 false 时只是个透明外壳，不滚动。
+  final bool enabled;
 
   @override
   State<MathEnsureVisible> createState() => _MathEnsureVisibleState();
@@ -92,7 +137,7 @@ class MathEnsureVisible extends StatefulWidget {
 
 class _MathEnsureVisibleState extends State<MathEnsureVisible> {
   void _show() => WidgetsBinding.instance.addPostFrameCallback((_) {
-    if (mounted) {
+    if (mounted && widget.enabled) {
       Scrollable.ensureVisible(
         context,
         duration: const Duration(milliseconds: 200),
@@ -124,16 +169,32 @@ class MathPinnedActions extends StatelessWidget {
     required this.actions,
     this.horizontal = 24,
     this.header,
+    this.controller,
+    this.topPadding,
+    this.bottomPadding = 24,
   });
 
   final Widget content;
   final Widget actions;
+
+  /// 给了控制器就在滚动区右侧常显滚动条（矮屏上提示「下面还有」）。
+  final ScrollController? controller;
+
+  /// 滚动区上留白；不给就按有无 [header] 取 12 或 24。
+  final double? topPadding;
+
+  /// 滚动区下留白。
+  final double bottomPadding;
 
   /// 固定在顶部、不随内容滚动的部分（如题号和题干），反馈出现时题干不会滚出屏。
   final Widget? header;
 
   /// 内容区左右留白；窄屏上并排多列时可调小。
   final double horizontal;
+
+  Widget _maybeScrollbar(Widget child) => controller == null
+      ? child
+      : Scrollbar(controller: controller, thumbVisibility: true, child: child);
 
   @override
   Widget build(BuildContext context) => Column(
@@ -148,14 +209,17 @@ class MathPinnedActions extends StatelessWidget {
           ),
         ),
       Expanded(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(
-            horizontal,
-            header == null ? 24 : 12,
-            horizontal,
-            24,
+        child: _maybeScrollbar(
+          SingleChildScrollView(
+            controller: controller,
+            padding: EdgeInsets.fromLTRB(
+              horizontal,
+              topPadding ?? (header == null ? 24 : 12),
+              horizontal,
+              bottomPadding,
+            ),
+            child: content,
           ),
-          child: content,
         ),
       ),
       Padding(

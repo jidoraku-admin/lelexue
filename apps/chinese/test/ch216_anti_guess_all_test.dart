@@ -57,7 +57,7 @@ List<_Q> _all() {
   }
 
   for (final l
-      in _read('chinese-g3a-after-class-items.json')['lessons'] as List) {
+      in _read('chinese-after-class-items.json')['lessons'] as List) {
     for (final it in (l as Map)['items'] as List) {
       add(it as Map<String, dynamic>);
     }
@@ -70,7 +70,7 @@ List<_Q> _all() {
     }
   }
   for (final g
-      in _read('chinese-g3a-textbook-point-items.json')['groups'] as List) {
+      in _read('chinese-textbook-point-items.json')['groups'] as List) {
     for (final it in (g as Map)['items'] as List) {
       final m = it as Map<String, dynamic>;
       if (m['options'] is List && m['answer'] != null) add(m);
@@ -146,7 +146,7 @@ void main() {
 
   test('CH-216 课后题要点出题后，每课（3 题以上）答案不都在同一位置', () {
     final lessons = parseAfterClassItems(
-      _read('chinese-g3a-after-class-items.json'),
+      _read('chinese-after-class-items.json'),
     );
     for (final l in lessons) {
       if (l.group.items.length < 3) continue;
@@ -158,7 +158,7 @@ void main() {
 
   test('CH-216 答案位置不是固定的首、中、末循环：各组排布不全相同', () {
     final lessons = parseAfterClassItems(
-      _read('chinese-g3a-after-class-items.json'),
+      _read('chinese-after-class-items.json'),
     );
     final patterns = <String>{};
     for (final l in lessons) {

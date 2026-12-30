@@ -1545,6 +1545,1062 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e028",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "legs 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "腿"
+    },
+    {
+     "text": "翅膀"
+    },
+    {
+     "text": "眼睛"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "legs 是腿。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e029",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "wings 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "脚趾"
+    },
+    {
+     "text": "翅膀"
+    },
+    {
+     "text": "腿"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "wings 是翅膀。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e030",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "toes 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "耳朵"
+    },
+    {
+     "text": "手"
+    },
+    {
+     "text": "脚趾"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "toes 是脚趾。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e031",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "bee 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "熊"
+    },
+    {
+     "text": "蜜蜂"
+    },
+    {
+     "text": "鸭子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "bee 是蜜蜂。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e032",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "How many eyes do you have? 应该回答："
+   },
+   "options": [
+    {
+     "text": "Five."
+    },
+    {
+     "text": "Ten."
+    },
+    {
+     "text": "Two."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "人有两只眼睛，所以回答 Two.。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e033",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k011"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "odd number 是什么数？"
+   },
+   "options": [
+    {
+     "text": "单数（奇数）"
+    },
+    {
+     "text": "十"
+    },
+    {
+     "text": "双数（偶数）"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "odd 表示单数。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e034",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k011"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "even number 是什么数？"
+   },
+   "options": [
+    {
+     "text": "单数（奇数）"
+    },
+    {
+     "text": "双数（偶数）"
+    },
+    {
+     "text": "一"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "even 表示双数。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e035",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k011"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "哪个是双数（even）？"
+   },
+   "options": [
+    {
+     "text": "seven"
+    },
+    {
+     "text": "three"
+    },
+    {
+     "text": "four"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "4 是双数；3 和 7 是单数。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e036",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k011"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "哪个是单数（odd）？"
+   },
+   "options": [
+    {
+     "text": "six"
+    },
+    {
+     "text": "five"
+    },
+    {
+     "text": "four"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "5 是单数；4 和 6 是双数。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e037",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“It's seven o'clock.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "我七岁了。"
+    },
+    {
+     "text": "我有七块钱。"
+    },
+    {
+     "text": "现在七点钟。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "o'clock 表示“……点钟”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e038",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "朋友过生日，你应该对他说："
+   },
+   "options": [
+    {
+     "text": "Nice to meet you!"
+    },
+    {
+     "text": "Happy birthday!"
+    },
+    {
+     "text": "Oh no!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Happy birthday! 是“生日快乐”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e039",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "朋友对你说：“Happy birthday!”你应该回答："
+   },
+   "options": [
+    {
+     "text": "Thank you!"
+    },
+    {
+     "text": "Oh no!"
+    },
+    {
+     "text": "Sit down."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "别人祝福你，要说 Thank you!。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e040",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "cake 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "蛋糕"
+    },
+    {
+     "text": "香蕉"
+    },
+    {
+     "text": "苹果"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "cake 是蛋糕。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e041",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“Cut the cake.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "画蛋糕。"
+    },
+    {
+     "text": "吃蛋糕。"
+    },
+    {
+     "text": "切蛋糕。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "cut 是切，eat 是吃，draw 是画。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e042",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "eat 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "画"
+    },
+    {
+     "text": "吃"
+    },
+    {
+     "text": "切"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "eat 是吃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Useful numbers（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e904",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k018"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "把 y - u - m 拼读出来，是哪个词？"
+   },
+   "options": [
+    {
+     "text": "yes"
+    },
+    {
+     "text": "won"
+    },
+    {
+     "text": "yum"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "y、u、m 连起来拼读是 yum。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e905",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k018"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "zig 的第一个音是 /z/，对应哪个字母？"
+   },
+   "options": [
+    {
+     "text": "z"
+    },
+    {
+     "text": "s"
+    },
+    {
+     "text": "g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "/z/ 对应字母 z，所以 zig 以 z 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e906",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k018"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "vat 和 won 的第一个字母分别是什么？"
+   },
+   "options": [
+    {
+     "text": "w 和 v"
+    },
+    {
+     "text": "v 和 w"
+    },
+    {
+     "text": "y 和 v"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "vat 以 v 开头，won 以 w 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e907",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k019"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "go to the shop 的意思是："
+   },
+   "options": [
+    {
+     "text": "去动物园"
+    },
+    {
+     "text": "去商店"
+    },
+    {
+     "text": "去学校"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "shop 是商店，go to the shop 是“去商店”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e908",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k019"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "Let's go ___ the shop.（我们去商店吧。）空格里填："
+   },
+   "options": [
+    {
+     "text": "in"
+    },
+    {
+     "text": "at"
+    },
+    {
+     "text": "to"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "“去某地”用 go to，所以是 go to the shop。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e909",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k019"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“我去商店。”用英语说是："
+   },
+   "options": [
+    {
+     "text": "I go to the shop."
+    },
+    {
+     "text": "I go to the zoo."
+    },
+    {
+     "text": "I have a shop."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "“我去”是 I go，商店是 the shop；zoo 是动物园，have 是“有”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e910",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k017"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "van 和 vet 都以哪个字母开头？"
+   },
+   "options": [
+    {
+     "text": "w"
+    },
+    {
+     "text": "b"
+    },
+    {
+     "text": "v"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "van 和 vet 开头都读 /v/，字母是 v。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e911",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k017"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "下面哪个词以字母 y 的音 /j/ 开头？"
+   },
+   "options": [
+    {
+     "text": "box"
+    },
+    {
+     "text": "yellow"
+    },
+    {
+     "text": "win"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "yellow 以 /j/ 开头；box 以 b，win 以 w 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u06.e912",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k017"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "box 和 six 结尾的音是 /ks/，对应哪个字母？"
+   },
+   "options": [
+    {
+     "text": "x"
+    },
+    {
+     "text": "z"
+    },
+    {
+     "text": "s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "字母 x 读 /ks/，box、six 都以 x 结尾。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 6 Letters and sounds（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }

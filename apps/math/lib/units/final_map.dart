@@ -163,8 +163,20 @@ class FinalMapPage extends StatefulWidget {
     this.onVolumeDone,
     this.onBackToLearn,
     this.title = '期末闯关',
+    this.intro = '期末闯关地图：挑一关，慢慢来。',
+    this.doneText = '本册学完啦！休息一下，看看远处吧。',
+    this.stageLabels,
   });
   final String title;
+
+  /// 地图页顶部的一句话说明（课内「闯一闯」用本课口径，不再写「期末」）。
+  final String intro;
+
+  /// 全部小关通过后的一句话（期末用「本册学完啦」，课内闯关换成本课口径）。
+  final String doneText;
+
+  /// 每一关的名字（与 [stages] 一一对应）；没有就只写「第 N 关」。
+  final List<String>? stageLabels;
   final List<MapStage> stages;
   final Widget Function(
     BuildContext context,
@@ -183,6 +195,7 @@ class FinalMapPage extends StatefulWidget {
 
 class _FinalMapPageState extends State<FinalMapPage> {
   final Set<String> _passed = {};
+  final Set<String> _failed = {};
   bool _eventSent = false;
 
   void _open(MapStage stage) {
@@ -190,8 +203,14 @@ class _FinalMapPageState extends State<FinalMapPage> {
       MaterialPageRoute<void>(
         builder: (ctx) => widget.stageBuilder(ctx, stage, (passed) {
           Navigator.of(ctx).pop();
-          if (!passed) return;
-          setState(() => _passed.add(stage.id));
+          if (!passed) {
+            setState(() => _failed.add(stage.id));
+            return;
+          }
+          setState(() {
+            _passed.add(stage.id);
+            _failed.remove(stage.id);
+          });
           if (!_eventSent && _passed.length == widget.stages.length) {
             _eventSent = true;
             widget.onVolumeDone?.call();
@@ -206,6 +225,7 @@ class _FinalMapPageState extends State<FinalMapPage> {
     final all = _passed.length == widget.stages.length;
     return Scaffold(
       appBar: AppBar(
+        leading: const MathBackButton(),
         title: Text(widget.title),
         actions: [MathFeedback.forGame(gameId: 'final-map')],
       ),
@@ -214,7 +234,7 @@ class _FinalMapPageState extends State<FinalMapPage> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              const Text('期末闯关地图：挑一关，慢慢来。'),
+              Text(widget.intro),
               const SizedBox(height: 12),
               for (var i = 0; i < widget.stages.length; i++)
                 Padding(
@@ -225,9 +245,13 @@ class _FinalMapPageState extends State<FinalMapPage> {
                       children: [
                         Expanded(
                           child: Text(
-                            _passed.contains(widget.stages[i].id)
-                                ? '第 ${i + 1} 关 已通过'
-                                : '第 ${i + 1} 关',
+                            '第 ${i + 1} 关'
+                            '${widget.stageLabels == null ? '' : '：${widget.stageLabels![i]}'}'
+                            '${_passed.contains(widget.stages[i].id)
+                                ? ' 已通过'
+                                : _failed.contains(widget.stages[i].id)
+                                ? ' 还没过，再试一次'
+                                : ''}',
                           ),
                         ),
                         LxButton.secondary(
@@ -242,9 +266,9 @@ class _FinalMapPageState extends State<FinalMapPage> {
                   ),
                 ),
               if (all)
-                const LxCard(
-                  key: Key('map-volume-done'),
-                  child: Text('本册学完啦！休息一下，看看远处吧。'),
+                LxCard(
+                  key: const Key('map-volume-done'),
+                  child: Text(widget.doneText),
                 ),
               if (widget.onBackToLearn != null)
                 LxButton.secondary(

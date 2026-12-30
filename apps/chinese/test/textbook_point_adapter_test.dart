@@ -8,7 +8,7 @@ import 'package:lelexue_chinese/domain/textbook_point_adapter.dart';
 void main() {
   final groups = parseTextbookPointItems(
     jsonDecode(
-      File('assets/tongbian/g3a/chinese-g3a-textbook-point-items.json')
+      File('assets/tongbian/g3a/chinese-textbook-point-items.json')
           .readAsStringSync(),
     ) as Map<String, dynamic>,
   );

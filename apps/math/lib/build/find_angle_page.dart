@@ -24,33 +24,36 @@ String findAngleFeedback(FindAngleItem item, Set<String> selected) {
   return '还有没找到的角，再找找看。';
 }
 
-/// 每个选项配一个生活物品小图（emoji）；没有登记的物品用 📐。
-const Map<String, String> findAngleIcons = {
-  '三角尺最大的一角': '📐',
-  '三角尺最尖的一角': '📐',
-  '三角尺的一角': '📐',
-  '三角尺上较小的一角': '📐',
-  '书本的一角': '📖',
-  '剪刀张开的口': '✂️',
-  '半开的门缝': '🚪',
-  '地砖的一角': '🟫',
-  '屋顶的尖角': '🏠',
-  '平放的折叠椅': '🪑',
-  '打开的书页': '📖',
-  '打开的折扇': '🪭',
-  '打开的笔记本电脑': '💻',
-  '梯子靠墙的角': '🪜',
-  '椅子靠背与坐垫': '🪑',
-  '窗户的一角': '🪟',
-  '红旗的尖角': '🚩',
-  '红领巾的尖角': '🧣',
-  '课桌的一角': '🏫',
-  '铅笔尖': '✏️',
-  '镜框的一角': '🖼️',
-  '黑板的一角': '🧑\u200d🏫',
+/// 每个选项配一个生活物品小图（Material 图标，随包带字体）；没有登记的物品用三角尺。
+/// 不用 emoji：emoji 不在打包字体里，浏览器会去 fonts.gstatic.com 现取彩色表情字体，
+/// 网络不通时显示成方框。
+const Map<String, IconData> findAngleIcons = {
+  '三角尺最大的一角': Icons.square_foot,
+  '三角尺最尖的一角': Icons.square_foot,
+  '三角尺的一角': Icons.square_foot,
+  '三角尺上较小的一角': Icons.square_foot,
+  '书本的一角': Icons.menu_book,
+  '剪刀张开的口': Icons.content_cut,
+  '半开的门缝': Icons.door_front_door,
+  '地砖的一角': Icons.grid_view,
+  '屋顶的尖角': Icons.home,
+  '平放的折叠椅': Icons.event_seat,
+  '打开的书页': Icons.auto_stories,
+  '打开的折扇': Icons.filter_vintage,
+  '打开的笔记本电脑': Icons.laptop_mac,
+  '梯子靠墙的角': Icons.stairs,
+  '椅子靠背与坐垫': Icons.chair,
+  '窗户的一角': Icons.window,
+  '红旗的尖角': Icons.flag,
+  '红领巾的尖角': Icons.checkroom,
+  '课桌的一角': Icons.table_restaurant,
+  '铅笔尖': Icons.edit,
+  '镜框的一角': Icons.image,
+  '黑板的一角': Icons.school,
 };
 
-String findAngleIcon(String label) => findAngleIcons[label] ?? '📐';
+IconData findAngleIcon(String label) =>
+    findAngleIcons[label] ?? Icons.square_foot;
 
 class FindAnglePracticeLoader extends StatelessWidget {
   const FindAnglePracticeLoader({
@@ -146,7 +149,7 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
       setState(() {
         _checked = false;
         _feedback =
-            '先拖一拖活动角，拼出一个${_goalText(_toolGoals[_index % _toolGoals.length])}的角，再点「找好了」。';
+            '拖一拖活动角，拼出一个${_goalText(_toolGoals[_index % _toolGoals.length])}的角，点「找好了」。';
       });
       return;
     }
@@ -189,6 +192,15 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
       );
     }
     final item = _item;
+    // MA-300：矮屏（手机）上活动角固定在题干下面不随页面滚动，下面的图片区单独滑动，
+    // 边看图边量不用来回滚。
+    final compact = MediaQuery.sizeOf(context).height < 700;
+    final tool = MovableAngleTool(
+      key: ValueKey('tool-$_index'),
+      goal: _toolGoals[_index % _toolGoals.length],
+      onGoalReached: () => _toolDone = true,
+      compact: compact,
+    );
     return MathPinnedActions(
       key: ValueKey('find-angle-q$_index'), // 换题时滚动回顶部
       header: Column(
@@ -201,23 +213,20 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
           Text(
             item.prompt,
             key: const Key('find-angle-prompt'),
-            style: const TextStyle(fontSize: 20),
+            style: TextStyle(fontSize: compact ? 17 : 20),
           ),
+          if (compact) ...[const SizedBox(height: 4), tool],
         ],
       ),
       content: Column(
         children: [
           Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: [for (final c in item.corners) _corner(c)],
+            // 手机上内容区只有 280 宽：卡片 128 宽、间距 8，两张并排，滑动时一屏能看到两张。
+            spacing: compact ? 8 : 12,
+            runSpacing: compact ? 8 : 12,
+            children: [for (final c in item.corners) _corner(c, compact)],
           ),
-          const SizedBox(height: 12),
-          MovableAngleTool(
-            key: ValueKey('tool-$_index'),
-            goal: _toolGoals[_index % _toolGoals.length],
-            onGoalReached: () => _toolDone = true,
-          ),
+          if (!compact) ...[const SizedBox(height: 12), tool],
           if (_solved) ...[
             const SizedBox(height: 8),
             MathEnsureVisible(
@@ -258,7 +267,7 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
     );
   }
 
-  Widget _corner(FindAngleCorner c) {
+  Widget _corner(FindAngleCorner c, [bool compact = false]) {
     final on = _selected.contains(c.id);
     // 检查后，选错的角圈红；已答对时不圈。
     final wrong = _checked && !_solved && on && !_item.answerIds.contains(c.id);
@@ -266,7 +275,7 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
       key: Key('find-angle-corner-${c.id}'),
       onTap: _solved ? null : () => _toggle(c.id),
       child: Container(
-        width: 140,
+        width: compact ? 128 : 140,
         decoration: wrong
             ? BoxDecoration(
                 border: Border.all(color: const Color(0xFFD32F2F), width: 3),
@@ -275,10 +284,11 @@ class _FindAnglePracticePageState extends State<FindAnglePracticePage> {
             : null,
         child: Column(
           children: [
-            Text(
+            Icon(
               findAngleIcon(c.label),
               key: Key('find-angle-icon-${c.id}'),
-              style: const TextStyle(fontSize: 32),
+              size: 32,
+              color: LxColors.brandAccent,
             ),
             if (wrong)
               Text(
@@ -365,8 +375,23 @@ String _goalText(AngleTarget g) => switch (g) {
   AngleTarget.obtuse => '比直角大',
 };
 
+final ButtonStyle _compactBtn = OutlinedButton.styleFrom(
+  minimumSize: const Size(0, 30),
+  padding: const EdgeInsets.symmetric(horizontal: 8),
+  visualDensity: VisualDensity.compact,
+  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+);
+
 class MovableAngleTool extends StatefulWidget {
-  const MovableAngleTool({super.key, this.goal, this.onGoalReached});
+  const MovableAngleTool({
+    super.key,
+    this.goal,
+    this.onGoalReached,
+    this.compact = false,
+  });
+
+  /// 矮屏紧凑版：去掉说明标题、画布和按钮并排，占高约一半。
+  final bool compact;
 
   /// 拼出任务要求的角时回调（只回调一次）。
   final VoidCallback? onGoalReached;
@@ -381,8 +406,9 @@ class MovableAngleTool extends StatefulWidget {
 class _MovableAngleToolState extends State<MovableAngleTool> {
   // 起始角不能直接满足任务：要求锐角时从钝角起，其余从锐角起，必须拖过才算。
   late double _deg = widget.goal == AngleTarget.acute ? 120 : 60;
-  static const double _w = 180, _h = 110;
-  Offset get _v => const Offset(40, _h - 12);
+  double get _w => widget.compact ? 140 : 180;
+  double get _h => widget.compact ? 92 : 110;
+  Offset get _v => Offset(40, _h - 12);
 
   void _drag(Offset p) {
     final d = p - _v;
@@ -420,67 +446,119 @@ class _MovableAngleToolState extends State<MovableAngleTool> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      key: const Key('find-angle-tool'),
-      children: [
-        const Text('活动角：拖一拖橙色的边，和虚线的直角比一比'),
-        if (widget.goal != null)
-          Text(
+    final compact = widget.compact;
+    final pad = RawGestureDetector(
+      key: const Key('find-angle-tool-pad'),
+      gestures: {
+        EagerGestureRecognizer:
+            GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(
+              EagerGestureRecognizer.new,
+              (_) {},
+            ),
+      },
+      child: Listener(
+        onPointerDown: (e) => _drag(e.localPosition),
+        onPointerMove: (e) => _drag(e.localPosition),
+        child: SizedBox(
+          width: _w,
+          height: _h,
+          child: CustomPaint(painter: _ToolPainter(_deg, _v, _h - 20)),
+        ),
+      ),
+    );
+    final goalText = widget.goal == null
+        ? null
+        : Text(
             _reached
                 ? '拼出来了！这个角${_goalText(widget.goal!)}。'
                 : '试一试：拖出一个${_goalText(widget.goal!)}的角',
             key: const Key('find-angle-tool-goal'),
             style: const TextStyle(fontWeight: FontWeight.w800),
-          ),
-        // 放在可滚动页面里：用「立即认领」手势，拖活动角时页面不跟着滚。
-        RawGestureDetector(
-          key: const Key('find-angle-tool-pad'),
-          gestures: {
-            EagerGestureRecognizer:
-                GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(
-                  EagerGestureRecognizer.new,
-                  (_) {},
+          );
+    final label = Text(_label, key: const Key('find-angle-tool-label'));
+    final less = TextButton(
+      key: const Key('find-angle-tool-less'),
+      onPressed: () => _step(-15),
+      child: const Text('角小一点'),
+    );
+    final more = TextButton(
+      key: const Key('find-angle-tool-more'),
+      onPressed: () => _step(15),
+      child: const Text('角大一点'),
+    );
+    if (compact) {
+      // 手机：任务一行放在上面，下面左边画布、右边读数和两个小按钮上下排，整块约 120 高。
+      return Column(
+        key: const Key('find-angle-tool'),
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (widget.goal != null)
+            Text(
+              _reached
+                  ? '拼出来了！这个角${_goalText(widget.goal!)}。'
+                  : '试一试：拖出一个${_goalText(widget.goal!)}的角',
+              key: const Key('find-angle-tool-goal'),
+              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
+            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              pad,
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      _label,
+                      key: const Key('find-angle-tool-label'),
+                      style: const TextStyle(fontSize: 13),
+                    ),
+                    const SizedBox(height: 4),
+                    OutlinedButton(
+                      key: const Key('find-angle-tool-less'),
+                      style: _compactBtn,
+                      onPressed: () => _step(-15),
+                      child: const Text('角小一点'),
+                    ),
+                    const SizedBox(height: 4),
+                    OutlinedButton(
+                      key: const Key('find-angle-tool-more'),
+                      style: _compactBtn,
+                      onPressed: () => _step(15),
+                      child: const Text('角大一点'),
+                    ),
+                  ],
                 ),
-          },
-          child: Listener(
-            onPointerDown: (e) => _drag(e.localPosition),
-            onPointerMove: (e) => _drag(e.localPosition),
-            child: SizedBox(
-              width: _w,
-              height: _h,
-              child: CustomPaint(painter: _ToolPainter(_deg, _v)),
-            ),
+              ),
+            ],
           ),
-        ),
-        Text(_label, key: const Key('find-angle-tool-label')),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextButton(
-              key: const Key('find-angle-tool-less'),
-              onPressed: () => _step(-15),
-              child: const Text('角小一点'),
-            ),
-            TextButton(
-              key: const Key('find-angle-tool-more'),
-              onPressed: () => _step(15),
-              child: const Text('角大一点'),
-            ),
-          ],
-        ),
+        ],
+      );
+    }
+    return Column(
+      key: const Key('find-angle-tool'),
+      children: [
+        const Text('活动角：拖一拖橙色的边，和虚线的直角比一比'),
+        ?goalText,
+        // 放在可滚动页面里：用「立即认领」手势，拖活动角时页面不跟着滚。
+        pad,
+        label,
+        Row(mainAxisSize: MainAxisSize.min, children: [less, more]),
       ],
     );
   }
 }
 
 class _ToolPainter extends CustomPainter {
-  _ToolPainter(this.deg, this.v);
+  _ToolPainter(this.deg, this.v, this.len);
   final double deg;
   final Offset v;
+  final double len;
 
   @override
   void paint(Canvas canvas, Size size) {
-    const len = 90.0;
     final base = Paint()
       ..color = LxColors.brandAccent
       ..strokeWidth = 4
@@ -499,7 +577,7 @@ class _ToolPainter extends CustomPainter {
       Rect.fromLTWH(v.dx, v.dy - 10, 10, 10),
       ref..style = PaintingStyle.stroke,
     );
-    canvas.drawLine(v, v + const Offset(len, 0), base);
+    canvas.drawLine(v, v + Offset(len, 0), base);
     final rad = deg * math.pi / 180;
     final tip = v + Offset(len * math.cos(rad), -len * math.sin(rad));
     canvas.drawLine(v, tip, arm);
@@ -507,5 +585,5 @@ class _ToolPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_ToolPainter old) => old.deg != deg;
+  bool shouldRepaint(_ToolPainter old) => old.deg != deg || old.len != len;
 }

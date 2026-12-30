@@ -10,7 +10,7 @@ import 'volume_paths.dart';
 void main() {
   final lessons = parseAfterClassItems(
     jsonDecode(
-      File('$testVolumeDir/chinese-g3a-after-class-items.json')
+      File('$testVolumeDir/chinese-after-class-items.json')
           .readAsStringSync(),
     ) as Map<String, dynamic>,
   );

@@ -7,22 +7,29 @@ import 'package:shared/widgets/widgets.dart' show LxColors;
 /// 汉字工坊挑战关完成的步骤名（进度键 `lesson<N>.workshop`）。
 const String chineseWorkshopStep = 'workshop';
 
+/// 闯：本课对应的剧情章节读完（进度键 `lesson<N>.dare`）。只有挂了剧情的课才有「闯」。
+const String chineseDareStep = 'dare';
+
 class LessonLights extends StatelessWidget {
   const LessonLights({
     super.key,
     required this.learned,
     required this.practiced,
     required this.challenged,
+    this.hasChallenge = true,
     this.onTap,
   });
 
   /// CH-203：点灯回调，参数为灯名「学」「练」「闯」；null 时灯只显示状态。
   final void Function(String lamp)? onTap;
 
-  /// 学：学习关完成；练：六步任一步 ≥1★；闯：本课汉字工坊通关。
+  /// 学：学习关完成；练：六步任一步 ≥1★；闯：本课剧情读完（没有对应剧情的课不显示）。
   final bool learned;
   final bool practiced;
   final bool challenged;
+
+  /// 本课有没有「闯」可玩；没有就不画这盏灯（不放永远锁着的灯）。
+  final bool hasChallenge;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +38,7 @@ class LessonLights extends StatelessWidget {
       children: [
         _lamp('学', learned),
         _lamp('练', practiced),
-        _lamp('闯', challenged),
+        if (hasChallenge) _lamp('闯', challenged),
       ],
     );
   }

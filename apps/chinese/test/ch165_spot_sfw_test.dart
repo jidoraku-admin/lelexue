@@ -7,7 +7,7 @@ void main() {
   const dir = 'assets/tongbian/g3a/';
   test('CH-165 spot-u5-2/4/5 按第二轮结论换题，错字位置与选项唯一', () {
     final d = jsonDecode(
-        File('${dir}chinese-g3a-spot-items.json').readAsStringSync());
+        File('${dir}chinese-spot-items.json').readAsStringSync());
     final found = <String, Map<String, dynamic>>{};
     void walk(dynamic o) {
       if (o is Map<String, dynamic>) {

@@ -1,6 +1,7 @@
 // MA-105「凑数框选」练习页：数字方阵里滑动（或先点一角再点对角）框出相邻的数，
 // 加起来等于目标数就消掉；消够组数过关。无倒计时、无体力、无排行；框错不扣分，只给方向提示。
 // 过关页列出这一局学到的内容，点开看解释。
+import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -187,62 +188,79 @@ class _SumPickPageState extends State<SumPickPracticePage> {
   Widget build(BuildContext context) {
     if (_index >= _count) return _summary();
     final item = _item;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        children: [
-          Text(
-            '第 ${_index + 1} / $_count 关',
-            key: const Key('sum-pick-progress'),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            item.prompt,
-            key: const Key('sum-pick-prompt'),
-            style: const TextStyle(fontSize: 20),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            '目标：${item.target}　已消 $_groups / ${item.needGroups} 组',
-            key: const Key('sum-pick-target'),
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 12),
-          _grid(item),
-          if (_index == 0 && _groups == 0)
-            const Padding(
-              padding: EdgeInsets.only(top: 8),
-              child: Row(
-                key: Key('sum-pick-tutorial'),
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.touch_app, size: 32),
-                  SizedBox(width: 8),
-                  Text('用手指在数字上滑一下，框住相邻的数'),
-                ],
-              ),
+    // MA-300：「重新摆/下一关」固定在底栏，提示出现时不再把它推出 360×640 屏外。
+    final header = Text(
+      '第 ${_index + 1} / $_count 关',
+      key: const Key('sum-pick-progress'),
+    );
+    final content = Column(
+      children: [
+        Text(
+          item.prompt,
+          key: const Key('sum-pick-prompt'),
+          style: const TextStyle(fontSize: 20),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          '目标：${item.target}　已消 $_groups / ${item.needGroups} 组',
+          key: const Key('sum-pick-target'),
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 12),
+        _grid(item),
+        if (_index == 0 && _groups == 0)
+          const Padding(
+            padding: EdgeInsets.only(top: 8),
+            child: Row(
+              key: Key('sum-pick-tutorial'),
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.touch_app, size: 32),
+                SizedBox(width: 8),
+                // MA-300：窄屏上这句被裁成「框住相邻的…」，放进 Flexible 让它换行。
+                Flexible(child: Text('用手指在数字上滑一下，框住相邻的数')),
+              ],
             ),
-          if (_feedback != null) ...[
-            const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('sum-pick-feedback')),
-            if (!_passed && _missed && item.hint != null)
-              Text('视视提示：${item.hint}', key: const Key('sum-pick-hint')),
-          ],
-          const SizedBox(height: 12),
-          if (_passed)
-            LxButton.primary(
-              key: const Key('sum-pick-next'),
-              onPressed: _next,
-              label: _index + 1 < _count ? '下一关' : '完成',
-            )
-          else
-            LxButton.secondary(
-              key: const Key('sum-pick-restart'),
-              label: '重新摆',
-              onPressed: _restart,
-            ),
+          ),
+        if (_feedback != null) ...[
+          const SizedBox(height: 8),
+          Text(_feedback!, key: const Key('sum-pick-feedback')),
+          if (!_passed && _missed && item.hint != null)
+            Text('视视提示：${item.hint}', key: const Key('sum-pick-hint')),
         ],
-      ),
+      ],
+    );
+    final actions = _passed
+        ? LxButton.primary(
+            key: const Key('sum-pick-next'),
+            onPressed: _next,
+            label: _index + 1 < _count ? '下一关' : '完成',
+          )
+        : LxButton.secondary(
+            key: const Key('sum-pick-restart'),
+            label: '重新摆',
+            onPressed: _restart,
+          );
+    // MA-300：矮屏上操作按钮固定在底栏（提示出现也不被推出屏）；高屏沿用原排法，按钮紧跟内容。
+    if (MediaQuery.sizeOf(context).height >= 700) {
+      return SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            header,
+            const SizedBox(height: 8),
+            content,
+            const SizedBox(height: 12),
+            actions,
+          ],
+        ),
+      );
+    }
+    return MathPinnedActions(
+      key: ValueKey('sum-pick-$_index'),
+      header: header,
+      content: content,
+      actions: actions,
     );
   }
 
@@ -256,6 +274,7 @@ class _SumPickPageState extends State<SumPickPracticePage> {
         return GestureDetector(
           key: const Key('sum-pick-grid'),
           behavior: HitTestBehavior.opaque,
+          dragStartBehavior: DragStartBehavior.down,
           onPanStart: (d) {
             final p = _cellAt(d.localPosition, cell);
             if (p != null) setState(() => _dragFrom = p);
@@ -355,8 +374,11 @@ class _SumPickPageState extends State<SumPickPracticePage> {
     prefix: 'sum-pick',
     tracker: _tracker,
     onReplay: _again,
+    // 同一条讲解只列一次（几道题共用同一条「学到了什么」时不重复）。
     learned: [
-      for (final d in _done)
+      for (final d in {
+        for (final d in _done) '${d.learnedTitle}\n${d.learnedExplain}': d,
+      }.values)
         SettlementLearnedItem(
           title: d.learnedTitle,
           explanation: d.learnedExplain,

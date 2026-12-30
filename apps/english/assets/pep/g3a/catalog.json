@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "edition": "pep",
+  "volume": "g3a",
+  "title": "人教版三年级上",
+  "note": "契约视图；运行时单元清单读同册数据目录的 index.json（缺省册为 assets/data/pep/index.json），两者由测试核对一致",
+  "units": [
+    {
+      "code": "u01",
+      "unitCode": "Unit 1",
+      "title": "Making friends",
+      "file": "unit1.json"
+    },
+    {
+      "code": "u02",
+      "unitCode": "Unit 2",
+      "title": "Different families",
+      "file": "unit2.json"
+    },
+    {
+      "code": "u03",
+      "unitCode": "Unit 3",
+      "title": "Our animal friends",
+      "file": "unit3.json"
+    },
+    {
+      "code": "u04",
+      "unitCode": "Unit 4",
+      "title": "Plants around us",
+      "file": "unit4.json"
+    },
+    {
+      "code": "u05",
+      "unitCode": "Unit 5",
+      "title": "The colourful world",
+      "file": "unit5.json"
+    },
+    {
+      "code": "u06",
+      "unitCode": "Unit 6",
+      "title": "Useful numbers",
+      "file": "unit6.json"
+    }
+  ]
+}

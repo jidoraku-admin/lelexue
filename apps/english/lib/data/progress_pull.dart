@@ -80,14 +80,26 @@ Map<String, Object?> mergeEnglishProgress({
 Future<List<String>> pullAndMergeProgress({
   required ProgressPullClient client,
   required Iterable<String> unitCodes,
+}) async => (await pullAndMergeProgressChecked(
+  client: client,
+  unitCodes: unitCodes,
+)).changed;
+
+/// 同 [pullAndMergeProgress]，另外告诉调用方取回是否成功：失败时（断网、401、非 2xx）[ok] 为 false，
+/// 调用方不得上传本机进度（上传是整份替换，本机比服务端少时会盖掉另一台设备的进度）。
+Future<({bool ok, List<String> changed})> pullAndMergeProgressChecked({
+  required ProgressPullClient client,
+  required Iterable<String> unitCodes,
 }) async {
   final ProgressPullResult result;
   try {
     result = await client.pull();
   } catch (_) {
-    return const [];
+    return (ok: false, changed: const <String>[]);
   }
-  if (result.status != ProgressPullStatus.ok) return const [];
+  if (result.status != ProgressPullStatus.ok) {
+    return (ok: false, changed: const <String>[]);
+  }
   final known = unitCodes.toSet();
   final changed = <String>[];
   for (final snap in result.snapshots) {
@@ -98,7 +110,7 @@ Future<List<String>> pullAndMergeProgress({
       // 单个单元合并失败不影响其他单元，本地保持不变。
     }
   }
-  return changed;
+  return (ok: true, changed: changed);
 }
 
 Future<bool> _mergeOne(ProgressSnapshot snap) async {

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:lelexue_english/data/user_scope.dart' show markEnglishUserScopedForTest;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -119,6 +120,7 @@ void main() {
       await tester.binding.setSurfaceSize(const Size(800, 1200));
       final auth = AuthController(_FakeAuthClient());
       await auth.login(type: 'student', loginName: 'kid1', password: 'pw');
+      markEnglishUserScopedForTest('s-1'); // 入口按学生换本机英语数据，测试里直接视为已切换
       await tester.pumpWidget(
         MaterialApp(
           home: SubjectEntryPage(module: findSubject('english')!, auth: auth),

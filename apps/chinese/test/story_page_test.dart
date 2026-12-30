@@ -20,7 +20,11 @@ void main() {
     ) as Map<String, dynamic>;
     final c = StoryChapter.fromJson(j);
     expect(c.voiceStale, isFalse);
-    expect(c.voicePending, {4});
+    expect(c.voicePending, isEmpty); // 12-30 三句重配核对通过后已清空
+    expect(
+      StoryChapter.fromJson(Map.of(j)..['voicePending'] = [4]).voicePending,
+      {4},
+    );
     expect(
       StoryChapter.fromJson(Map.of(j)..['voiceStale'] = true).voiceStale,
       isTrue,
