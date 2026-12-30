@@ -1899,6 +1899,99 @@
           "reason": "液化气是可燃性气体，漏出遇火会爆炸；受热压强变大也有危险，所以要远离火源、避免暴晒。"
         }
       ]
+    },
+    {
+      "id": "tm-u05-k002-tw",
+      "knowledgePointId": "chemistry.g9.v1.u05.k003",
+      "level": 1,
+      "title": "三合一消除：质量守恒的微观原因（换一关）",
+      "explain": "化学反应的实质是原子重新组合：原子的质量、元素的种类都不变，所以总质量不变；物质的种类一定改变。",
+      "twinOnly": true,
+      "groups": [
+        {
+          "id": "tw-atom-mass",
+          "name": "原子的质量",
+          "symbol": "与反应前相等",
+          "picture": "⚖️",
+          "reason": "反应只是原子重新组合，原子的种类、数目和每个原子的质量都没有变，所以总质量也不变。"
+        },
+        {
+          "id": "tw-element-kind",
+          "name": "元素的种类",
+          "symbol": "反应前后不变",
+          "picture": "🔤",
+          "reason": "反应前后原子种类不变，所以元素的种类也不变。"
+        },
+        {
+          "id": "tw-substance-kind",
+          "name": "物质的种类",
+          "symbol": "反应前后一定改变",
+          "picture": "🔀",
+          "reason": "反应生成了新物质，所以物质的种类一定改变。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u05-k001-b-tw",
+      "knowledgePointId": "chemistry.g9.v1.u05.k003",
+      "level": 2,
+      "title": "三合一消除：化学反应前后什么变什么不变（换一关）",
+      "explain": "化学反应前后，元素的质量不变，分子的种类一定改变，分子的数目可能改变。",
+      "twinOnly": true,
+      "groups": [
+        {
+          "id": "tw2-element-mass",
+          "name": "元素的质量",
+          "symbol": "反应前后不变",
+          "picture": "⚖️",
+          "reason": "原子的种类、数目和质量都不变，所以每种元素的质量也不变。"
+        },
+        {
+          "id": "tw2-molecule-num",
+          "name": "分子的数目",
+          "symbol": "可能改变",
+          "picture": "🔢",
+          "reason": "有的反应前后分子数目相等，有的增多或减少，所以分子数目可能改变。"
+        },
+        {
+          "id": "tw2-molecule-kind",
+          "name": "分子的种类",
+          "symbol": "一定改变",
+          "picture": "🔀",
+          "reason": "旧分子拆成原子后重新组成新分子，所以分子种类一定改变。"
+        }
+      ]
+    },
+    {
+      "id": "tm-u05-k006-tw",
+      "knowledgePointId": "chemistry.g9.v1.u05.k006",
+      "level": 1,
+      "title": "三合一消除：配平、沉淀符号与等号（换一关）",
+      "explain": "化学方程式用等号连接两边，等号两边每种原子的个数相等；配平的系数写成最简整数比；溶液中生成沉淀，在沉淀的化学式后标「↓」。",
+      "twinOnly": true,
+      "groups": [
+        {
+          "id": "tw-eq-equal",
+          "name": "等号",
+          "symbol": "两边原子个数相等",
+          "picture": "⚖️",
+          "reason": "化学方程式用等号连接反应物和生成物，等号两边每种原子的个数相等，体现质量守恒。"
+        },
+        {
+          "id": "tw-eq-coef",
+          "name": "系数",
+          "symbol": "写成最简整数比",
+          "picture": "🔢",
+          "reason": "配平后的系数要化成最简整数比，且只能改系数，不能改化学式里的小数字。"
+        },
+        {
+          "id": "tw-eq-ppt",
+          "name": "沉淀符号",
+          "symbol": "↓",
+          "picture": "⬇️",
+          "reason": "溶液中的反应，反应物没有固体而生成物中有固体沉淀时，在沉淀的化学式后标「↓」。"
+        }
+      ]
     }
   ]
 }
