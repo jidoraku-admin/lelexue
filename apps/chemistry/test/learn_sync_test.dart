@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lelexue_chemistry/data/platform_sync.dart';
+import 'package:lelexue_chemistry/learn/challenge_progress.dart';
 import 'package:lelexue_chemistry/learn/learn_progress.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -80,5 +81,85 @@ void main() {
     expect(body['unit'], 'chemistry:learn');
     expect((body['unit'] as String).length, lessThanOrEqualTo(32));
     expect((body['progress'] as Map)['learned'], ['u01.l1', 'u02.l1']);
+  });
+
+  test('取回：「闯」进度快照单独取出', () async {
+    final p = _pull(
+      _snaps([
+        {
+          'unit': 'chemistry:dare',
+          'progress': {
+            'version': 1,
+            'cleared': ['u01.l1'],
+            'tier': {'u01.l1': 'hard'},
+            'wrong': <String, Object?>{},
+            'at': '2026-12-30T10:00:00Z',
+          },
+          'updatedAt': '2026-12-30T10:00:00Z',
+        },
+      ]),
+    );
+    await p.pullAndMerge({'version': 1});
+    expect(p.remoteDare!['cleared'], ['u01.l1']);
+  });
+
+  test('「闯」进度：通关取并集；错步以改动更晚的一边为准（清掉的不会被带回）', () async {
+    final a = ChallengeProgress(
+      storage: InMemoryProgressStorage(),
+      userId: UserId('u1'),
+    );
+    await a.markCleared('u01.l1', 'easy');
+    await a.addWrong('u01.l1', 's1');
+    // 另一台设备较晚改动：通关了 u02.l1，并清掉了 s1
+    final later = DateTime.now().toUtc().add(const Duration(minutes: 5));
+    final calls = <Map<String, Object?>>[];
+    a.onChanged = calls.add;
+    await a.mergeRemote({
+      'version': 1,
+      'cleared': ['u01.l1', 'u02.l1'],
+      'tier': {'u01.l1': 'easy', 'u02.l1': 'hard'},
+      'wrong': <String, Object?>{},
+      'at': later.toIso8601String(),
+    });
+    expect(a.isCleared('u02.l1'), isTrue);
+    expect(a.tierOf('u02.l1'), 'hard');
+    expect(a.wrongSteps('u01.l1'), isEmpty); // 清掉的没有被本机旧数据带回
+    expect(calls, hasLength(1));
+    // 较早的远端快照：错步以本机为准，不回退；通关仍并集
+    await a.addWrong('u02.l1', 's9');
+    await a.mergeRemote({
+      'version': 1,
+      'cleared': ['u03.l1'],
+      'tier': <String, Object?>{},
+      'wrong': <String, Object?>{},
+      'at': '2020-01-01T00:00:00Z',
+    });
+    expect(a.isCleared('u03.l1'), isTrue);
+    expect(a.wrongSteps('u02.l1'), {'s9'});
+    // 重开后还在（含 at）
+    final again = ChallengeProgress(
+      storage: a.storage,
+      userId: UserId('u1'),
+    );
+    await again.load();
+    expect(again.isCleared('u02.l1'), isTrue);
+    expect(again.wrongSteps('u02.l1'), {'s9'});
+  });
+
+  test('上传：「闯」进度入队后以 chemistry:dare 发出', () async {
+    final log = <http.Request>[];
+    final s = ChemistryPlatformSync(
+      userId: UserId('u1'),
+      baseUrl: _base,
+      sessionToken: () => 'tok',
+      client: MockClient((r) async {
+        log.add(r);
+        return http.Response('{}', 200);
+      }),
+    );
+    await s.enqueueDare({'version': 1, 'cleared': ['u01.l1']});
+    final body = jsonDecode(log.single.body) as Map;
+    expect(body['unit'], 'chemistry:dare');
+    expect((body['unit'] as String).length, lessThanOrEqualTo(32));
   });
 }

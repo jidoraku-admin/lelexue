@@ -189,12 +189,23 @@ void main() {
 
   testWidgets('语文：从 hub 入口进词卡拖拼，答错一次、答对一次，记分有变化', (t) async {
     await openFromHub(t, 'chinese');
+    // 单元数据与题库是真实异步读取（题库带知识点编码后体积变大），先让出真实时间。
+    await _settleReal(t);
     await _tapKey(t, 'minor-notice-dismiss');
+    await _settle(t);
+    // 数据读完后「练」要先学：先点「学」灯学完第 1 课，再点「练」灯。
+    await _tapKey(t, 'lamp-tap-学');
+    await _settle(t);
+    await _tapKey(t, 'learn-skip');
+    await _settle(t);
+    await _tapKey(t, 'learn-finish');
     await _settle(t);
     await _tapKey(t, 'lamp-tap-练');
     await _settle(t);
+    await _settleReal(t);
     await _tapKey(t, 'step-sentence');
     await _settle(t);
+    await _settleReal(t);
     final before = storage.writes.length;
     // 答错：「花香___来了一群蜜蜂」填「风笛」。
     await _tapKey(t, 'wt-word-风笛');
