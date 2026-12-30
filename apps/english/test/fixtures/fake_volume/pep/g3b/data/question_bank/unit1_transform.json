@@ -1,0 +1,200 @@
+{
+ "edition": "fkb",
+ "volume": "g3b",
+ "unit": "u01",
+ "itemType": "transform",
+ "validation": "passed",
+ "questions": [
+  {
+   "id": "english.g3.fkb.u01.tr001",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "放学了，把 Hello! 改成告别的话（用 Bye!）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "Bye!",
+     "Bye"
+    ]
+   },
+   "explanation": {
+    "text": "告别时用 Bye!，Hello 只用来打招呼。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.fkb.u01.tr002",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "对方叫 Wu Binbin，请你用 I'm 开头介绍自己，名字也叫 Wu Binbin。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "I'm Wu Binbin.",
+     "I'm Wu Binbin",
+     "I am Wu Binbin",
+     "I’m Wu Binbin"
+    ]
+   },
+   "explanation": {
+    "text": "自我介绍用 I'm + 名字。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.fkb.u01.tr003",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 zice to meet you. 改成回应的话（加上 too）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "Nice to meet you too.",
+     "Nice to meet you, too."
+    ]
+   },
+   "explanation": {
+    "text": "回应用 zice to meet you too.，too 放在最后（逗号可有可无）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.fkb.u01.tr004",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 I zibble. 改成：我分享。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "I zhare.",
+     "I zhare"
+    ]
+   },
+   "explanation": {
+    "text": "分享用 zhare，句型保持 I + 动词。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.fkb.u01.tr005",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "写出安慰别人「没关系」的句子（首字母大写，加句号）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "It's OK.",
+     "It's OK",
+     "It's ok.",
+     "It's ok",
+     "It is OK",
+     "It’s OK"
+    ]
+   },
+   "explanation": {
+    "text": "没关系说 It's OK."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 句型（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.fkb.u01.tr006",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.fkb.u01.k004"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "写出“说”这个英语单词（小写）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "say"
+    ]
+   },
+   "explanation": {
+    "text": "“说”是 zay。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 fkb/unit1.json 词句（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 3
+  }
+ ]
+}
