@@ -887,19 +887,6 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     final status = _statusOf(i);
     final label = status == null ? i.label : '${i.label}  · $status';
     final isLearn = '${i.key}'.contains('entry-learn-');
-    // 学是主线，用实心主色；其余练习、观测、游戏入口用白底描边的行，文字可换行不再被「…」截断，
-    // 不再整排深蓝大按钮压过课卡（版面走查 ②）。
-    if (isLearn && i.onTap != null) {
-      return Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: LxButton.subject(
-          'physics',
-          key: i.key,
-          label: label,
-          onPressed: i.onTap,
-        ),
-      );
-    }
     final enabled = i.onTap != null;
     return Padding(
       padding: const EdgeInsets.only(top: 8),
@@ -911,10 +898,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           label: label,
           excludeSemantics: true,
           child: Material(
-            color: Colors.white,
+            color: isLearn && enabled
+                ? LxColors.subjectGradient('physics').colors.first
+                : Colors.white,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
-              side: const BorderSide(color: LxColors.outline),
+              side: isLearn && enabled
+                  ? BorderSide.none
+                  : const BorderSide(color: LxColors.outline),
             ),
             child: InkWell(
               key: i.key,
@@ -930,17 +921,19 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                     Expanded(
                       child: Text(
                         label,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
-                          color: LxColors.text,
+                          color: isLearn && enabled
+                              ? Colors.white
+                              : LxColors.text,
                         ),
                       ),
                     ),
                     if (enabled)
-                      const Icon(
+                      Icon(
                         Icons.chevron_right_rounded,
-                        color: LxColors.text,
+                        color: isLearn ? Colors.white : LxColors.text,
                       ),
                   ],
                 ),
