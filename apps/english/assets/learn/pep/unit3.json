@@ -46,6 +46,7 @@
           "type": "pattern",
           "text": "Listen and do：听指令做动作。老师说 Run! 就跑，Sleep! 就假装睡觉，Sing! 就唱歌，Hop! 就跳一跳，Swim! 就做游泳的动作。这五个动作词听懂、会做就行。"
         },
+        {"type": "pattern", "text": "课本开头的几个小活动：开篇页看图想一想，跟着 chant 和动物歌说一说；做小调查，问问同学喜欢什么动物，用 I like ___. 回答。是热身和调查，不考。"},
         {
           "type": "check",
           "text": "小检查：选一选。",
@@ -109,6 +110,7 @@
             "animal"
           ]
         },
+        {"type": "pattern", "text": "这一课的小活动：用手影变出动物，跟着 chant 问 What's this?，再读一读、圈出动物并分组。用到的词都学过，边玩边说，不考。"},
         {
           "type": "check",
           "text": "小检查：选一选。",

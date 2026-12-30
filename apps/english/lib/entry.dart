@@ -11,7 +11,9 @@ import 'data/english_assets.dart';
 import 'data/english_edition.dart';
 import 'data/english_editions.dart';
 import 'data/mastery_sender.dart';
+import 'data/feedback_backfill.dart';
 import 'data/progress_pull.dart';
+import 'data/user_scope.dart';
 import 'data/progress_pull_scope.dart';
 import 'data/progress_sync_scope.dart';
 import 'domain/identity_service_config.dart';
@@ -43,7 +45,9 @@ Widget buildSubjectEntry({
 }) {
   // hub 以包依赖引用英语时，资源在 packages/lelexue_english/ 下（见 data/english_assets.dart）。
   return withEnglishAssets(
-    _VolumeGate(
+    EnglishUserScopeGate(
+      userId: userId.value,
+      child: _VolumeGate(
       edition: edition,
       volume: volume,
       child: EnglishSession(
@@ -67,7 +71,8 @@ Widget buildSubjectEntry({
                 renewToken: renewToken,
               ),
               userId: () => userId.value,
-              child: ProgressSyncScope(
+              child: FeedbackBackfillScope(
+                child: ProgressSyncScope(
                 uploader: createProgressUploader(
                   userId: () => userId.value,
                   sessionToken: sessionToken,
@@ -82,9 +87,11 @@ Widget buildSubjectEntry({
                       createPlaytimeConfigSource(sessionToken: sessionToken),
                 ),
               ),
+              ),
             ),
           ),
         ),
+      ),
       ),
     ),
   );
