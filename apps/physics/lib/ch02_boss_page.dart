@@ -137,6 +137,7 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
             segments: [story[3]],
             service: echoServiceFor(),
             animationKey: echoAnimationKey,
+            voiceDir: 'ch2',
             onFinished: (_) => Navigator.of(ctx).pop(),
           ),
         ),

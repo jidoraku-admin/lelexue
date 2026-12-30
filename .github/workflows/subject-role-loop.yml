@@ -203,7 +203,8 @@ jobs:
   loop:
     name: 科目循环（${{ needs.resolve.outputs.label }}）
     needs: resolve
-    if: needs.resolve.outputs.mode != 'none'
+    # 工作模式槽数为 0（subjects.json 的 slots=0）时整科暂停开发；审核模式不受影响（slot_count 恒为 1）
+    if: needs.resolve.outputs.mode != 'none' && needs.resolve.outputs.slot_count != '0'
     # 按作业分流到 Lisa 自托管运行器：仓库变量 SELF_HOSTED_JOBS 为逗号分隔、无空格的清单（工作模式按「科目-槽」，如 english-7,english-8），
     # 命中的作业用 [self-hosted, lelexue]，其余照旧托管；清空变量即全部退回托管。fork 的 PR 一律托管。
     runs-on: ${{ (contains(format(',{0},', vars.SELF_HOSTED_JOBS), format(',{0}-{1},', needs.resolve.outputs.subject, matrix.slot)) && needs.resolve.outputs.mode == 'work') && fromJSON('["self-hosted","lelexue"]') || 'ubuntu-latest' }}
