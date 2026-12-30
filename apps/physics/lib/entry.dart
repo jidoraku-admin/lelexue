@@ -613,12 +613,18 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     if (goPractice == true && mounted) {
       final levels = await _dataLevels;
       if (!mounted) return;
-      for (final i in _itemsOf(ch, levels)) {
-        if (i.lesson == lesson && i.onTap != null) {
-          i.onTap!();
-          return;
-        }
-      }
+      // 先找「练」：闯关（P1–P4 切片）排在后面，不能当作「去练习」的第一站。
+      final mine = [
+        for (final i in _itemsOf(ch, levels))
+          if (i.lesson == lesson && i.onTap != null) i,
+      ];
+      final practice = mine.where(
+        (i) => !(i.key.toString().contains('entry-slice-')),
+      );
+      final target = practice.isNotEmpty
+          ? practice.first
+          : (mine.isNotEmpty ? mine.first : null);
+      target?.onTap!();
     }
   }
 
