@@ -219,7 +219,7 @@ void main() {
     await _settle(t);
     await _tapKey(t, 'diagnostic-stop');
     await _settle(t);
-    await t.pageBack();
+    t.state<NavigatorState>(find.byType(Navigator).last).pop();
     await _settle(t);
     await t.tap(find.text('Unit 1 Making friends'));
     await _settleReal(t);
@@ -298,7 +298,11 @@ void main() {
     await t.tap(find.text('学').at(1));
     await _settle(t);
     await _finishLearn(t);
-    await _tapKey(t, 'learn-done-back');
+    // 学完弹窗现在只有「去练习」（PH-IN-212）：点了直接进本节练习，
+    // 先退回入口列表，再进量具读数台。
+    await _tapKey(t, 'learn-done-practice');
+    await _settle(t);
+    t.state<NavigatorState>(find.byType(Navigator).last).pop();
     await _settle(t);
     await _tapKey(t, 'entry-ch01-gauge');
     await _settle(t);
