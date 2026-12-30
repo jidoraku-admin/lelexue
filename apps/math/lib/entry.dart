@@ -793,6 +793,204 @@ class _MathEntryState extends State<MathEntry> {
     u.unitNo == 1 ? _openUnit(u) : _openIsland(u);
   }
 
+  /// 本册课数（不含综合与实践拓展课）与已学课数。
+  int get _totalLessons => [
+    for (final u in mathUnitManifest)
+      ...lessonsOfUnit(u.unitNo).where((l) => !l.extension),
+  ].length;
+
+  int get _learnedLessons => [
+    for (final u in mathUnitManifest)
+      ...lessonsOfUnit(u.unitNo).where((l) => !l.extension),
+  ].where((l) => _learned.contains(learnLessonId(l))).length;
+
+  /// 场景横幅：数学主题色 + 视视；没有场景图时不留占位。
+  Widget _banner() {
+    final cur = _currentUnit();
+    final total = _totalLessons;
+    final done = _learnedLessons;
+    return SceneBanner(
+      key: const Key('math-banner'),
+      minHeight: 220,
+      colors: LxColors.gradientOf('math'),
+      title: cur.entryText,
+      subtitle: total > 0 ? '已学 $done / $total 课' : null,
+      titleColor: Colors.white,
+      subtitleColor: Colors.white,
+      character: const Mascot(MascotPose.cheer, size: 200),
+      characterSize: 176,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (total > 0) ...[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(5),
+              child: Stack(
+                children: [
+                  Container(height: 10, color: const Color(0x4DFFFFFF)),
+                  FractionallySizedBox(
+                    widthFactor: (done / total).clamp(0.0, 1.0),
+                    child: Container(height: 10, color: Colors.white),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
+          Align(
+            alignment: Alignment.centerLeft,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 360),
+              child: LxButton.secondary(
+                key: const Key('math-continue'),
+                label: '继续学习',
+                onPressed: _openContinue,
+              ),
+            ),
+          ),
+        ],
+      ),
+      ),
+    );
+  }
+
+  /// 右侧进度卡：进度环 + 等级经验 + 当前单元各课（对勾＝已学）。
+  Widget _progressCard() {
+    final total = _totalLessons;
+    final done = _learnedLessons;
+    final cur = _currentUnit();
+    final lessons = lessonsOfUnit(cur.unitNo).where((l) => !l.extension);
+    final color = LxColors.subjectColor('math');
+    return LxCard(
+      large: true,
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              ProgressRing(
+                done: done,
+                total: total,
+                size: 88,
+                color: color,
+                trackColor: LxColors.subjectTint('math'),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '等级 ${_ledger.level}｜经验 ${_ledger.xp}',
+                      key: const Key('math-level'),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                        color: LxColors.text,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    XpBar(
+                      progress: xpProgress(
+                        _ledger.xp,
+                        _ledger.config.xpPerLevel,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (lessons.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text(
+              '${mathUnitLabel(cur.unitNo)} · ${lessons.length} 课',
+              style: const TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w800,
+                color: LxColors.text,
+              ),
+            ),
+            const SizedBox(height: 6),
+            for (final l in lessons)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    Icon(
+                      _learned.contains(learnLessonId(l))
+                          ? Icons.check_circle_rounded
+                          : Icons.radio_button_unchecked_rounded,
+                      size: 20,
+                      color: _learned.contains(learnLessonId(l))
+                          ? color
+                          : LxColors.textSecondary,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          color: LxColors.text,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _unitCatalog() => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const Padding(
+        padding: EdgeInsets.only(bottom: 6),
+        child: Text(
+          '单元目录',
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w800,
+            color: LxColors.text,
+          ),
+        ),
+      ),
+      MathEntryCard(
+        key: const Key('math-unit01'),
+        leading: Icons.menu_book,
+        thumb: _unitThumb(unitSpecFor(1)!),
+        thumbFallback: MathCatalogRegistry.current.subjectArt,
+        title: unitSpecFor(1)!.entryText,
+        onTap: () => _openUnit(unitSpecFor(1)!),
+      ),
+      for (final u in mathUnitManifest.where((u) => u.unitNo > 1))
+        MathEntryCard(
+          key: Key('math-island-${u.unitNo}'),
+          leading: _unlocks.isUnlocked(u.unitNo, _ledger.level)
+              ? Icons.menu_book
+              : Icons.lock,
+          thumb: _unitThumb(u),
+          thumbFallback: MathCatalogRegistry.current.subjectArt,
+          locked: !_unlocks.isUnlocked(u.unitNo, _ledger.level),
+          // 已开放的单元和第 1 单元一样带「（N 个知识点，M 题）」；未开放的写升级条件。
+          title: _unlocks.isUnlocked(u.unitNo, _ledger.level)
+              ? u.entryText
+              : '${mathUnitLabel(u.unitNo)} ${u.title}（升到 ${_unlocks.levelFor(u.unitNo)} 级开放）',
+          onTap: () => _openIsland(u),
+        ),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
     final onExit = widget.onExit;
@@ -805,54 +1003,24 @@ class _MathEntryState extends State<MathEntry> {
           onPressed: onExit,
         ),
       ),
-      body: MathContentWidth(
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            SubjectBanner(
-              key: const Key('math-banner'),
-              subject: 'math',
-              unitTitle: _currentUnit().entryText,
-              onContinue: () => _openContinue(),
-              mascot: const Mascot(MascotPose.cheer, size: 88),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              '等级 ${_ledger.level}｜经验 ${_ledger.xp}',
-              key: const Key('math-level'),
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
-                color: LxColors.text,
+      body: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1200),
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              _banner(),
+              const SizedBox(height: 16),
+              // 宽屏：左单元目录、右进度；窄屏：目录在上，进度卡排在目录后面。
+              TwoColumnLayout(
+                sideOnTopWhenNarrow: false,
+                gap: 20,
+                main: _unitCatalog(),
+                side: _progressCard(),
               ),
-            ),
-            const SizedBox(height: 8),
-            XpBar(progress: xpProgress(_ledger.xp, _ledger.config.xpPerLevel)),
-            const SizedBox(height: 12),
-            MathEntryCard(
-              key: const Key('math-unit01'),
-              leading: Icons.menu_book,
-              thumb: _unitThumb(unitSpecFor(1)!),
-              thumbFallback: MathCatalogRegistry.current.subjectArt,
-              title: unitSpecFor(1)!.entryText,
-              onTap: () => _openUnit(unitSpecFor(1)!),
-            ),
-            for (final u in mathUnitManifest.where((u) => u.unitNo > 1))
-              MathEntryCard(
-                key: Key('math-island-${u.unitNo}'),
-                leading: _unlocks.isUnlocked(u.unitNo, _ledger.level)
-                    ? Icons.menu_book
-                    : Icons.lock,
-                thumb: _unitThumb(u),
-                thumbFallback: MathCatalogRegistry.current.subjectArt,
-                locked: !_unlocks.isUnlocked(u.unitNo, _ledger.level),
-                // 已开放的单元和第 1 单元一样带「（N 个知识点，M 题）」；未开放的写升级条件。
-                title: _unlocks.isUnlocked(u.unitNo, _ledger.level)
-                    ? u.entryText
-                    : '${mathUnitLabel(u.unitNo)} ${u.title}（升到 ${_unlocks.levelFor(u.unitNo)} 级开放）',
-                onTap: () => _openIsland(u),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );

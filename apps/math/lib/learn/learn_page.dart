@@ -8,6 +8,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/explain/explain_all.dart';
 
 import '../units/film_manifest.dart';
+import '../units/lesson_manifest.dart';
+import '../units/unit_manifest.dart' show mathUnitLabel;
 
 import 'package:shared/story_film/story_film_all.dart'
     show StoryFilmBackendFactory, VideoPlayerStoryFilmBackend;
@@ -171,6 +173,173 @@ class _LearnPageState extends State<LearnPage> {
     return true;
   }
 
+  /// 宽屏右栏：本课目标、本课 N 屏路线、本单元课表（高亮当前课）。
+  Widget _sidePanel(int total) {
+    final color = LxColors.subjectColor('math');
+    final goal = widget.goal ?? '';
+    final unit = widget.unitNo;
+    final lessons = unit == null
+        ? const <LessonSpec>[]
+        : lessonsOfUnit(unit).where((l) => !l.extension).toList();
+    return Column(
+      key: const Key('learn-side'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (goal.isNotEmpty)
+          Container(
+            key: const Key('learn-goal-side'),
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LxColors.subjectGradient('math'),
+              borderRadius: BorderRadius.circular(LxTheme.largeCardRadius),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  '本课学习目标',
+                  style: TextStyle(fontSize: 14, color: Colors.white),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  goal,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    height: 1.5,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        if (goal.isNotEmpty) const SizedBox(height: 14),
+        LxCard(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      '这一课怎么学',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                        color: LxColors.text,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    '共 $total 屏',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: LxColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              for (var k = 0; k < total; k++)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 3),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 22,
+                        height: 22,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: k == _i
+                              ? color
+                              : (k < _i
+                                    ? LxColors.subjectTint('math')
+                                    : const Color(0xFFEEF1F8)),
+                        ),
+                        child: Text(
+                          '${k + 1}',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: k == _i ? Colors.white : color,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        _typeLabels[widget.lesson.screens[k].type] ?? '',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: k == _i
+                              ? FontWeight.w800
+                              : FontWeight.w500,
+                          color: LxColors.text,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+        if (lessons.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          LxCard(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${mathUnitLabel(unit!)} · ${lessons.length} 课',
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                for (final l in lessons)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Row(
+                      children: [
+                        Icon(
+                          l.lessonNo == widget.lessonNo
+                              ? Icons.play_circle_fill_rounded
+                              : Icons.circle_outlined,
+                          size: 20,
+                          color: l.lessonNo == widget.lessonNo
+                              ? color
+                              : LxColors.textSecondary,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            l.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: l.lessonNo == widget.lessonNo
+                                  ? FontWeight.w800
+                                  : FontWeight.w500,
+                              color: LxColors.text,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = _s;
@@ -197,7 +366,8 @@ class _LearnPageState extends State<LearnPage> {
                 // MA-200：矮屏（360×640）上内容区只剩约 400 高：字号、配图收一点，
                 // 并常显滚动条，孩子知道往下还有内容（选项、按钮提示不再藏在底栏下面）。
                 final compact = box.maxHeight < 470;
-                return Scrollbar(
+                final wide = box.maxWidth >= 960;
+                final main = Scrollbar(
                   controller: _scroll,
                   thumbVisibility: true,
                   child: SingleChildScrollView(
@@ -214,13 +384,14 @@ class _LearnPageState extends State<LearnPage> {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            const SizedBox(height: 4),
                             Text(
                               '第 ${_i + 1} / $total 屏｜${_typeLabels[s.type] ?? ''}',
                               key: const Key('learn-progress'),
                               style: const TextStyle(fontSize: 14),
                             ),
                             const SizedBox(height: 12),
-                            if (_i == 0 && (widget.goal ?? '').isNotEmpty) ...[
+                            if (!wide && _i == 0 && (widget.goal ?? '').isNotEmpty) ...[
                               Row(
                                 key: const Key('learn-goal'),
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -246,6 +417,92 @@ class _LearnPageState extends State<LearnPage> {
                               ),
                               const SizedBox(height: 12),
                             ],
+                            if (s.type == 'scene')
+                              StageCard(
+                                key: const Key('learn-stage'),
+                                bubble: s.text,
+                                bubbleBeside: true,
+                                characterSize: compact ? 52 : 96,
+                                colors: const [
+                                  Color(0xFFFFF1DC),
+                                  Color(0xFFFFE3BC),
+                                ],
+                                scene: const Mascot(MascotPose.think),
+                                contentPadding: const EdgeInsets.fromLTRB(
+                                  16,
+                                  4,
+                                  16,
+                                  12,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: IconButton(
+                                        visualDensity: compact
+                                            ? VisualDensity.compact
+                                            : VisualDensity.standard,
+                                        key: const Key('learn-speaker'),
+                                        tooltip: '朗读这一屏',
+                                        icon: const Icon(Icons.volume_up),
+                                        onPressed: _readAloud,
+                                      ),
+                                    ),
+                                    if (_speakerHint)
+                                      const Text(
+                                        '这台设备暂时不能朗读，请自己读一读。',
+                                        key: Key('learn-speaker-hint'),
+                                      ),
+                                    const SizedBox(height: 8),
+                                    if (learnVisualKnown(s.visual)) ...[
+                                      if (compact &&
+                                          !learnDraggableIds.contains(s.visual))
+                                        // 矮屏上静态配图等比收到 100 高，选项和按钮不再被推到底栏下面。
+                                        SizedBox(
+                                          height: 100,
+                                          child: FittedBox(
+                                            child: SizedBox(
+                                              width: box.maxWidth - 32,
+                                              height: 140,
+                                              child: LearnVisual(id: s.visual!),
+                                            ),
+                                          ),
+                                        )
+                                      else
+                                        LearnVisual(id: s.visual!),
+                                      SizedBox(height: compact ? 8 : 16),
+                                    ],
+                                    if (_i == 0 && _explain != null)
+                                      SizedBox(
+                                        key: const Key('learn-explain'),
+                                        height: 420,
+                                        child: ExplainPlayer(
+                                          lesson: _explain!,
+                                          backendFactory: widget.explainBackendFactory,
+                                        ),
+                                      ),
+                                    if (s.type == 'demo' &&
+                                        !learnDraggableIds.contains(s.visual))
+                                      _demo(),
+                                    if (s.type == 'check' && s.check != null)
+                                      _check(s.check!),
+                                    if (s.type == 'keypoints')
+                                      for (final k in s.keyPoints)
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 4,
+                                          ),
+                                          child: Text(
+                                            '• $k',
+                                            style: const TextStyle(fontSize: 18),
+                                          ),
+                                        ),
+                                  ],
+                                ),
+                              )
+                            else ...[
                             Text(
                               s.text,
                               style: TextStyle(
@@ -314,11 +571,26 @@ class _LearnPageState extends State<LearnPage> {
                                     style: const TextStyle(fontSize: 18),
                                   ),
                                 ),
+                            ],
                           ],
                         ),
                       ),
                     ),
                   ),
+                );
+                if (!wide) return main;
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: 7, child: main),
+                    SizedBox(
+                      width: 380,
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.fromLTRB(0, 16, 16, 16),
+                        child: _sidePanel(total),
+                      ),
+                    ),
+                  ],
                 );
               },
             ),

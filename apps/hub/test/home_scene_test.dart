@@ -10,6 +10,7 @@ import 'package:shared/core/user_id.dart';
 import 'package:shared/growth/growth_summary.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/widgets/lx_ui.dart';
+import 'package:shared/widgets/mascot.dart';
 import 'package:shared/widgets/scene_layout.dart';
 
 class _Auth implements AuthClient {
@@ -48,10 +49,26 @@ class _Src implements MasterySummarySource {
   };
 }
 
+class _SrcAll implements MasterySummarySource {
+  @override
+  Future<Map<SubjectCode, List<MasteryRecord>>> fetch(String u) async => {
+    for (final c in SubjectCode.values)
+      c: [
+        for (var i = 1; i <= 12; i++)
+          MasteryRecord(
+            knowledgePointId: '${c.wireName}$i',
+            level: i % 3 + 1,
+            achievedAt: DateTime.utc(2026, 12, 20),
+          ),
+      ],
+  };
+}
+
 Future<void> _pump(
   WidgetTester t,
   Size size, {
   MasterySummarySource? src,
+  GrowthCatalog? catalog,
 }) async {
   t.view.physicalSize = size;
   t.view.devicePixelRatio = 1;
@@ -63,12 +80,14 @@ Future<void> _pump(
       home: HubHomePage(
         auth: auth,
         growthSource: src,
-        growthCatalog: const GrowthCatalog(
-          names: {
-            SubjectCode.english: {'e1': '问候', 'e2': '颜色'},
-          },
-          totalOnline: {SubjectCode.english: 4},
-        ),
+        growthCatalog:
+            catalog ??
+            const GrowthCatalog(
+              names: {
+                SubjectCode.english: {'e1': '问候', 'e2': '颜色'},
+              },
+              totalOnline: {SubjectCode.english: 4},
+            ),
         taskController: DailyTaskController(
           modules: subjectRegistry,
           storage: InMemoryProgressStorage(),
@@ -126,5 +145,51 @@ void main() {
   testWidgets('今天没有小任务时横幅仍有一个主按钮「选一科开始」', (t) async {
     await _pump(t, const Size(1300, 900));
     expect(find.byKey(const Key('home-pick-subject')), findsOneWidget);
+  });
+
+  for (final size in const [Size(360, 640), Size(390, 844), Size(1300, 900)]) {
+    testWidgets('有进度：「已学 N / M 课」完整显示，不被右上插画盖住（${size.width.toInt()}）',
+        (t) async {
+      final catalog = GrowthCatalog(
+        names: {
+          for (final c in SubjectCode.values)
+            c: {for (var i = 1; i <= 12; i++) '${c.wireName}$i': '课$i'},
+        },
+        totalOnline: {for (final c in SubjectCode.values) c: 40},
+      );
+      await _pump(t, size, src: _SrcAll(), catalog: catalog);
+      final texts = find.text('已学 12 / 40 课');
+      expect(texts, findsNWidgets(5));
+      for (final card in find.byType(SubjectGradientCard).evaluate()) {
+        final cardF = find.byWidget(card.widget);
+        final text = find.descendant(
+          of: cardF,
+          matching: find.text('已学 12 / 40 课'),
+        );
+        final tr = t.getRect(text);
+        final cr = t.getRect(cardF);
+        // 文字完整落在卡内、没有被截成省略号（宽度够放下整句）。
+        expect(tr.right, lessThanOrEqualTo(cr.right - 8));
+        for (final img in find.descendant(
+          of: cardF,
+          matching: find.byType(SubjectIllustration),
+        ).evaluate()) {
+          final ir = t.getRect(find.byWidget(img.widget));
+          expect(ir.overlaps(tr), isFalse, reason: '插画与进度文字重叠');
+        }
+        // 真实数据：星星与掌握数
+        expect(
+          find.descendant(of: cardF, matching: find.textContaining('掌握 ')),
+          findsOneWidget,
+        );
+      }
+      expect(t.takeException(), isNull);
+    });
+  }
+
+  testWidgets('没有进度：科目卡显示「还没开始」，不出现星星和掌握数', (t) async {
+    await _pump(t, const Size(360, 640));
+    expect(find.text('还没开始'), findsNWidgets(5));
+    expect(find.textContaining('掌握 '), findsNothing);
   });
 }

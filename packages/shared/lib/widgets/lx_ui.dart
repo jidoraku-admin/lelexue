@@ -534,6 +534,8 @@ class SubjectGradientCard extends StatelessWidget {
     this.unitName,
     this.unitThumb,
     this.tag,
+    this.stars = 0,
+    this.mastered = 0,
   });
 
   final String subject;
@@ -548,9 +550,14 @@ class SubjectGradientCard extends StatelessWidget {
   final String? tag;
   final int learned;
   final int total;
+
+  /// 本科已得星星数、已掌握（3 星）知识点数；都为 0 时不显示。只传真实数据。
+  final int stars;
+  final int mastered;
   final VoidCallback onTap;
 
-  /// 右下角学科主插画（S-58-d 的 SubjectIllustration）；缺省不显示。
+  /// 学科主插画（S-58-d 的 SubjectIllustration），放在右上角；缺省不显示。
+  /// 放右上而不是右下，避免盖住底部「已学 N / M 课」。
   final Widget? illustration;
 
   /// 插画槽边长；宽屏卡片变矮后由首页放大（S-66-b）。
@@ -559,6 +566,142 @@ class SubjectGradientCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ratio = total <= 0 ? 0.0 : (learned / total).clamp(0.0, 1.0);
+    final started = total > 0;
+    final illuW = illustration != null ? illustrationSize + 8 : 0.0;
+    final head = Padding(
+      padding: EdgeInsets.only(right: illuW),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w800,
+              color: Colors.white,
+            ),
+          ),
+          if (subtitle != null)
+            Text(
+              subtitle!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 14,
+                color: Colors.white,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          if (tag != null) ...[
+            const SizedBox(height: 6),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(tag!,
+                    style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
+                        color: LxColors.subjectTextColor(subject))),
+              ),
+            ),
+          ],
+          if (unitName != null) ...[
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                if (unitThumb != null) ...[
+                  SizedBox(width: 28, height: 28, child: unitThumb),
+                  const SizedBox(width: 8),
+                ],
+                Expanded(
+                  child: Text(unitName!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontSize: 14,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700)),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+    final foot = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(5),
+          child: Stack(
+            children: [
+              Container(height: 10, color: const Color(0x4DFFFFFF)),
+              FractionallySizedBox(
+                widthFactor: ratio,
+                child: Container(height: 10, color: Colors.white),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 6),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                lxProgressText(learned, total),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: Colors.white,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            if (started && stars > 0) ...[
+              const SizedBox(width: 6),
+              Semantics(
+                label: '星星 $stars',
+                child: ExcludeSemantics(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.star_rounded,
+                          size: 16, color: Colors.white),
+                      const SizedBox(width: 2),
+                      Text('$stars',
+                          style: const TextStyle(
+                              fontSize: 14,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w800)),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+        if (started && mastered > 0)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text('掌握 $mastered 个知识点',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 12, color: Colors.white)),
+          ),
+      ],
+    );
     return LxCard(
       onTap: onTap,
       large: true,
@@ -569,95 +712,30 @@ class SubjectGradientCard extends StatelessWidget {
           if (illustration != null)
             Positioned(
               right: 8,
-              bottom: 8,
+              top: 8,
               width: illustrationSize,
               height: illustrationSize,
               child: ExcludeSemantics(child: illustration!),
             ),
           Padding(
             padding: const EdgeInsets.all(16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  style: const TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.white,
-                  ),
-                ),
-                if (subtitle != null)
-                  Text(
-                    subtitle!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: Colors.white,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                if (tag != null) ...[
-                  const SizedBox(height: 6),
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(tag!,
-                        style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            color: LxColors.subjectTextColor(subject))),
-                  ),
-                ],
-                if (unitName != null) ...[
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      if (unitThumb != null) ...[
-                        SizedBox(width: 28, height: 28, child: unitThumb),
-                        const SizedBox(width: 8),
-                      ],
-                      Expanded(
-                        child: Text(unitName!,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                                fontSize: 14,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w700)),
-                      ),
-                    ],
-                  ),
-                ],
-                SizedBox(height: unitName != null ? 12 : 14),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(5),
-                  child: Stack(
-                    children: [
-                      Container(height: 10, color: const Color(0x4DFFFFFF)),
-                      FractionallySizedBox(
-                        widthFactor: ratio,
-                        child: Container(height: 10, color: Colors.white),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  lxProgressText(learned, total),
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
+            child: LayoutBuilder(
+              builder: (context, c) {
+                // 卡高固定时：科名在上、进度贴底（插画在右上，不压进度文字）；
+                // 高度不限时（成长页）自然堆叠。
+                if (c.hasBoundedHeight) {
+                  return Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [head, foot],
+                  );
+                }
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [head, const SizedBox(height: 14), foot],
+                );
+              },
             ),
           ),
         ],

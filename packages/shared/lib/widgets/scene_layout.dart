@@ -226,7 +226,16 @@ class StageCard extends StatelessWidget {
     this.contentFlex = 3,
     this.sceneHeight = 180,
     this.contentPadding = const EdgeInsets.all(20),
+    this.bubbleBeside = false,
+    this.characterSize = 96,
   });
+
+  /// true：气泡与 [scene]（角色）并排排在场景里（角色在左、气泡在右，场景高度随文字自适应），
+  /// 气泡不再浮在场景上方盖住角色或背景；false：气泡浮在场景顶部居中。
+  final bool bubbleBeside;
+
+  /// [bubbleBeside] 时角色槽的边长。
+  final double characterSize;
 
   /// 下半内容区。
   final Widget child;
@@ -241,6 +250,46 @@ class StageCard extends StatelessWidget {
   final int contentFlex;
   final double sceneHeight;
   final EdgeInsetsGeometry contentPadding;
+
+  Widget _bubbleBox() => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Text(bubble!,
+            style: const TextStyle(
+                fontSize: 18,
+                height: 1.5,
+                fontWeight: FontWeight.w700,
+                color: LxColors.text)),
+      );
+
+  Widget _sceneBeside() => DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: colors.length >= 2 ? colors : [colors.first, colors.first],
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              if (scene != null) ...[
+                SizedBox(
+                    width: characterSize,
+                    height: characterSize,
+                    child: ExcludeSemantics(child: scene!)),
+                const SizedBox(width: 12),
+              ],
+              Expanded(child: _bubbleBox()),
+            ],
+          ),
+        ),
+      );
 
   Widget _scene() => DecoratedBox(
         decoration: BoxDecoration(
@@ -292,7 +341,9 @@ class StageCard extends StatelessWidget {
             mainAxisSize: bounded ? MainAxisSize.max : MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (bounded)
+              if (bubbleBeside && bubble != null)
+                _sceneBeside()
+              else if (bounded)
                 Expanded(flex: sceneFlex, child: _scene())
               else
                 SizedBox(height: sceneHeight, child: _scene()),

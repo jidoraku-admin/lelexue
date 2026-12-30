@@ -55,8 +55,8 @@ void main() {
     expect(wide.height, lessThan(wide.width * 0.6));
     expect(illu(), 96);
     final narrow = await cardSize(390);
-    expect(narrow.width / narrow.height, closeTo(1.3, 0.05));
-    expect(illu(), 64);
+    expect(narrow.width / narrow.height, closeTo(1.1, 0.05));
+    expect(illu(), 56);
     expect(tester.takeException(), isNull);
   });
 

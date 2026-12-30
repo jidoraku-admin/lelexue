@@ -343,7 +343,7 @@ class HubTaskCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (heading, button) = switch (state) {
-      TaskCardState.available => (title, '开始'),
+      TaskCardState.available => (title, '继续'),
       TaskCardState.done => ('今天完成了', '再来一组'),
       TaskCardState.signedOut => ('登录后开始今天的小任务', '登录'),
     };

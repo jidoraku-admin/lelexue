@@ -233,6 +233,10 @@ class _HubHomePageState extends State<HubHomePage> {
   /// 已掌握=达到 3 星的知识点数）；读不到为 null，成长卡显示空状态。
   int? _stars;
   int? _mastered;
+
+  /// 各科星星数与已掌握（3 星）知识点数；同样只来自成长汇总。
+  Map<SubjectCode, int> _starsBy = const {};
+  Map<SubjectCode, int> _masteredBy = const {};
   String? _progressUser;
   final GlobalKey _gridKey = GlobalKey();
 
@@ -253,6 +257,8 @@ class _HubHomePageState extends State<HubHomePage> {
           _learned = const {};
           _stars = null;
           _mastered = null;
+          _starsBy = const {};
+          _masteredBy = const {};
         });
       }
       return;
@@ -260,6 +266,8 @@ class _HubHomePageState extends State<HubHomePage> {
     var learned = <SubjectCode, int>{};
     int? stars;
     int? mastered;
+    var starsBy = <SubjectCode, int>{};
+    var masteredBy = <SubjectCode, int>{};
     try {
       final records = await src.fetch(userId);
       if (!mounted || _progressUser != userId) return;
@@ -273,6 +281,11 @@ class _HubHomePageState extends State<HubHomePage> {
       final points = [for (final s in summary.subjects) ...s.learned];
       stars = points.fold<int>(0, (a, p) => a + p.level.clamp(1, 3));
       mastered = points.where((p) => p.level >= 3).length;
+      for (final sub in summary.subjects) {
+        starsBy[sub.subject] =
+            sub.learned.fold<int>(0, (a, p) => a + p.level.clamp(1, 3));
+        masteredBy[sub.subject] = sub.learned.where((p) => p.level >= 3).length;
+      }
     } catch (_) {
       // 进度只是展示，读取失败不阻塞首页；服务端读不到时仍可用本机进度补上。
     }
@@ -290,6 +303,8 @@ class _HubHomePageState extends State<HubHomePage> {
         _learned = learned;
         _stars = stars;
         _mastered = mastered;
+        _starsBy = starsBy;
+        _masteredBy = masteredBy;
       });
     }
   }
@@ -535,6 +550,8 @@ class _HubHomePageState extends State<HubHomePage> {
         showDot: isTask,
         unitName: isTask ? _tasks.offer?.title : null,
         learned: n,
+        stars: _starsBy[m.code] ?? 0,
+        mastered: _masteredBy[m.code] ?? 0,
         // 没学过时不传总数，卡片显示「还没开始」。
         total: n > 0 ? (widget.growthCatalog.totalOnline[m.code] ?? 0) : 0,
       );
@@ -545,8 +562,8 @@ class _HubHomePageState extends State<HubHomePage> {
     final cellW = (width - gap * (perRow - 1)) / perRow;
     final cardH = desktop
         ? (cellW * 0.56).clamp(150.0, 200.0)
-        : (wide ? 170.0 : cellW / 1.3);
-    final illu = desktop ? 96.0 : (wide ? 96.0 : 64.0);
+        : (wide ? 170.0 : cellW / 1.1);
+    final illu = desktop ? 96.0 : (wide ? 96.0 : 56.0);
     final rows = <Widget>[];
     for (var i = 0; i < mods.length; i += perRow) {
       final chunk = mods.sublist(i, (i + perRow).clamp(0, mods.length));
@@ -579,6 +596,8 @@ Widget _subjectCard(
   String? unitName,
   int learned = 0,
   int total = 0,
+  int stars = 0,
+  int mastered = 0,
 }) {
   final code = module.code.wireName;
   return SubjectGradientCard(
@@ -602,6 +621,8 @@ Widget _subjectCard(
           ),
     learned: learned,
     total: total,
+    stars: stars,
+    mastered: mastered,
     illustration: kSubjectIllustrationCodes.contains(code)
         ? SubjectIllustration(code, size: illustrationSize)
         : null,
