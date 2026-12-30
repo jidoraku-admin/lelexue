@@ -11,6 +11,7 @@ import 'package:lelexue_chinese/ui/fragment_word_page.dart';
 import 'package:lelexue_chinese/ui/learn_page.dart';
 import 'package:lelexue_chinese/ui/match_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LessonProgressBar;
 
 import 'volume_paths.dart';
 
@@ -116,9 +117,11 @@ void main() {
     expect(skip.width, greaterThan(90), reason: '按钮太窄会让文字竖排');
     // CH-143：「跳到要点」一行（高度不超过单行按钮）。
     expect(skip.height, lessThan(60), reason: '跳到要点折成两行');
-    final progress = t.getRect(find.byKey(const ValueKey('learn-progress')));
+    // 进度只在页头画一处；内容靠上排，离页头进度条不远。
     final content = t.getTopLeft(find.byKey(const ValueKey('learn-screen-0')));
-    expect(content.dy - progress.bottom, lessThan(80));
+    final bar = t.getRect(find.byType(LessonProgressBar).first);
+    expect(content.dy - bar.bottom, lessThan(80));
+    expect(find.byKey(const ValueKey('learn-progress')), findsNothing);
   });
 
   testWidgets('⑤字音连线：配到结算页，不再叠反馈条盖住底部', (t) async {

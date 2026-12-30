@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../feedback/feedback_sound.dart';
 import '../feedback/feedback_tones.dart';
+import 'lesson_phase_tabs.dart';
 import 'lx_frame.dart';
 import 'mascot.dart' show brandAssetPath;
 
@@ -942,7 +943,11 @@ class LessonPhaseStrip extends StatefulWidget {
     required this.phase,
     this.onSelect,
     this.showHints = false,
+    this.lockedSlots = const {},
   });
+
+  /// 带小锁的药丸序号（0 学、1 练、2 闯）；只画锁，点击由 [onSelect] 自行处理。
+  final Set<int> lockedSlots;
 
   /// 提示气泡停留时长（走查要求至少 2.5 秒）。
   static const hintDuration = Duration(milliseconds: 3000);
@@ -1059,7 +1064,7 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
                       ? "，当前"
                       : i < phase
                       ? "，已完成"
-                      : widget.showHints
+                      : (widget.showHints || widget.lockedSlots.contains(i))
                       ? "，未解锁"
                       : ""}',
               excludeSemantics: true,
@@ -1094,7 +1099,8 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (widget.showHints && i > phase)
+                        if ((widget.showHints && i > phase) ||
+                            widget.lockedSlots.contains(i))
                           Padding(
                             padding: const EdgeInsets.only(right: 4),
                             child: Icon(
@@ -1137,11 +1143,15 @@ class LessonScaffold extends StatelessWidget {
     this.phase = 0,
     this.step = 0,
     this.total = 0,
+    this.stepUnit = '题',
     this.trailing,
     this.feedback,
     this.report,
     this.onPhaseSelect,
   });
+
+  /// 页头进度「第 N / M ▢」里的量词（题、屏、组、关…）。进度只在页头画一处，页内不再重复。
+  final String stepUnit;
 
   static const phases = ['学', '练', '闯'];
 
@@ -1171,6 +1181,32 @@ class LessonScaffold extends StatelessWidget {
   /// 顶栏「报告问题」入口（FeedbackButton，S-72-b）；放在标题与右槽之间，不挡题干与操作区。
   final Widget? report;
 
+  /// 环节条：各科传了 [onPhaseSelect] 用旧行为；否则课页登记了 [LessonPhaseNav] 就用共用胶囊
+  /// （能点就切换、锁住提示还差什么、玩到一半先确认）；都没有时走默认提示条。
+  Widget _phaseBar(BuildContext context) {
+    if (onPhaseSelect != null) {
+      return LessonPhaseStrip(
+        subject: subject,
+        phase: phase,
+        onSelect: onPhaseSelect,
+      );
+    }
+    final nav = LessonPhaseNav.active;
+    if (nav == null) {
+      return LessonPhaseStrip(subject: subject, phase: phase, showHints: true);
+    }
+    return LessonPhaseTabs(
+      subject: subject,
+      current: phase.clamp(0, 2),
+      states: nav.states(),
+      unlockAll: nav.unlockAll,
+      extraLock: nav.extraLock,
+      // 有题数的按进度判断；没传题数的玩法页无法得知，玩法环节（练、闯）一律当作进行中。
+      isMidPlay: () => total > 0 ? step > 0 && step < total : phase >= 1,
+      onSelect: (slot) => nav.select(context, slot),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final ratio = total <= 0 ? 0.0 : (step / total).clamp(0.0, 1.0);
@@ -1191,15 +1227,8 @@ class LessonScaffold extends StatelessWidget {
                       onPressed: onClose,
                     ),
                     Expanded(
-                      child: Text(
+                      child: LessonTitleText(
                         '$title · ${phases[phase.clamp(0, 2)]}',
-                        textAlign: TextAlign.center,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
-                          color: LxColors.text,
-                        ),
                       ),
                     ),
                     if (report != null) report!,
@@ -1212,12 +1241,7 @@ class LessonScaffold extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: LessonPhaseStrip(
-                  subject: subject,
-                  phase: phase,
-                  onSelect: onPhaseSelect,
-                  showHints: onPhaseSelect == null,
-                ),
+                child: _phaseBar(context),
               ),
               if (total > 0)
                 Padding(
@@ -1233,7 +1257,7 @@ class LessonScaffold extends StatelessWidget {
                       ),
                       const SizedBox(width: 10),
                       Text(
-                        '第 ${step.clamp(0, total)} / $total 题',
+                        '第 ${step.clamp(0, total)} / $total $stepUnit',
                         style: const TextStyle(
                           fontSize: 14,
                           color: LxColors.textSecondary,
@@ -1253,6 +1277,65 @@ class LessonScaffold extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// 课页页头标题：最多两行，放不下再逐档缩小字号（20→12），不省略、不丢字。
+/// 缩到 12 仍放不下时不再限行数，宁可多一行也不截断。
+class LessonTitleText extends StatelessWidget {
+  const LessonTitleText(this.text, {super.key});
+
+  final String text;
+
+  static const sizes = <double>[20, 18, 16, 14, 12];
+
+  static TextStyle _style(double size) => TextStyle(
+        fontFamily: LxTheme.fontFamily,
+        fontSize: size,
+        fontWeight: FontWeight.w800,
+        color: LxColors.text,
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    return LayoutBuilder(
+      builder: (context, c) {
+        double chosen = sizes.last;
+        var limit = false;
+        for (final size in sizes) {
+          final tp = TextPainter(
+            text: TextSpan(
+              text: text,
+              style: DefaultTextStyle.of(context)
+                  .style
+                  .merge(_style(size))
+                  .copyWith(
+                    fontFamily: DefaultTextStyle.of(context).style.fontFamily,
+                  ),
+            ),
+            textDirection: Directionality.of(context),
+            textScaler: scaler,
+            maxLines: 2,
+          )..layout(maxWidth: c.maxWidth.isFinite ? c.maxWidth : 10000);
+          final over = tp.didExceedMaxLines;
+          tp.dispose();
+          if (!over) {
+            chosen = size;
+            limit = true;
+            break;
+          }
+        }
+        return Text(
+          text,
+          key: const Key('lesson-scaffold-title'),
+          textAlign: TextAlign.center,
+          maxLines: limit ? 2 : null,
+          overflow: TextOverflow.visible,
+          style: _style(chosen),
+        );
+      },
     );
   }
 }

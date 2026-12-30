@@ -84,7 +84,7 @@ void main() {
     for (var i = 0; i < rounds.length; i++) {
       final r = rounds[i];
       expect(
-        find.textContaining('第 ${i + 1}/${rounds.length} 题'),
+        find.text('第 ${i + 1} / ${rounds.length} 题'),
         findsOneWidget,
       );
       for (final c in r.hand.where((c) => c.key == r.start.key)) {
@@ -111,7 +111,7 @@ void main() {
     );
     await tester.tap(find.text('再玩一组'));
     await tester.pump();
-    expect(find.textContaining('第 1/${rounds.length} 题'), findsOneWidget);
+    expect(find.text('第 1 / ${rounds.length} 题'), findsOneWidget);
     expect(find.text('接错 0 次'), findsOneWidget);
   });
 
