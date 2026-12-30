@@ -67,6 +67,10 @@ List<Question> parseAcceptanceBank(String source) {
         answer: sh.answerIndex,
         explanation: ((raw['explanation'] as Map?)?['text'] as String?) ?? '',
         knowledgePointId: kps.first as String,
+        knowledgePointIdsV1: [
+          for (final k in (raw['knowledgePointsV1'] as List? ?? const []))
+            if (k is String) k,
+        ],
       ),
     );
   }

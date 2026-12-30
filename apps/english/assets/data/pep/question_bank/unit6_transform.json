@@ -274,6 +274,44 @@
    "knowledgePointsV1": [
     "english.g3.v1.u06.k009"
    ]
+  },
+  {
+   "id": "english.g3.pep.u06.tr100",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k006"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "写出“我们去商店吧”的句子（首字母大写，加句号）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "Let's go to the shop.",
+     "Let's go to the shop",
+     "Let’s go to the shop.",
+     "Let’s go to the shop",
+     "Let's go to the shop!",
+     "Let’s go to the shop!"
+    ]
+   },
+   "explanation": {
+    "text": "说 Let's go to the shop."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unitN.json 句型（EN-T-830/832/834 补学练考）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "passed",
+   "lesson": 2,
+   "knowledgePointsV1": [
+    "english.g3.v1.u06.k019"
+   ]
   }
  ]
 }
