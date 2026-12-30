@@ -15,6 +15,9 @@ class _Player implements NarrationClipPlayer {
 
   @override
   Future<void> stop() async {}
+  final preloaded = <String>[];
+  @override
+  Future<void> preload(String ref) async => preloaded.add(ref);
 }
 
 void main() {
@@ -91,5 +94,47 @@ void main() {
     );
     expect(await c.play('一句话'), isTrue);
     expect(loaded, ['assets/narration/math/manifest.json']);
+  });
+
+  test('音频地址可配置：给了地址就从 <地址>/<科目>/<文件> 取，清单仍在包内', () async {
+    final fp = narrationFingerprint('一句话');
+    final player = _Player();
+    final c = AssetNarrationClips(
+      subject: 'math',
+      baseUrl: 'https://cdn.example/narration/',
+      player: player,
+      loadString: (k) async => k.endsWith('manifest.json') ? jsonEncode({fp: 'c3.mp3'}) : throw Exception('no'),
+    );
+    expect(await c.play('一句话'), isTrue);
+    expect(player.played.single, 'https://cdn.example/narration/math/c3.mp3');
+  });
+
+  test('念法随包：有念法文件时按指纹给出；没有就是 null（读原文）', () async {
+    final fp = narrationFingerprint('v = s / t');
+    final c = AssetNarrationClips(
+      subject: 'physics',
+      player: _Player(),
+      loadString: (k) async {
+        if (k.endsWith('manifest.json')) return jsonEncode({});
+        if (k.endsWith('spoken.json')) return jsonEncode({fp: 'v 等于 s 除以 t'});
+        throw Exception('no');
+      },
+    );
+    expect(await c.spokenFor('v = s / t'), 'v 等于 s 除以 t');
+    expect(await c.spokenFor('别的'), isNull);
+  });
+
+  test('预加载：有配音才取，同一条只取一次；没有配音不动作', () async {
+    final fp = narrationFingerprint('一句话');
+    final player = _Player();
+    final c = AssetNarrationClips(
+      subject: 'math',
+      player: player,
+      loadString: (k) async => k.endsWith('manifest.json') ? jsonEncode({fp: 'd4.mp3'}) : throw Exception('no'),
+    );
+    await c.preload('一句话');
+    await c.preload('一句话');
+    await c.preload('没有配音的话');
+    expect(player.preloaded, ['assets/narration/math/d4.mp3']);
   });
 }

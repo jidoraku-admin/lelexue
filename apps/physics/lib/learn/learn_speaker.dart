@@ -8,6 +8,9 @@ abstract class LearnSpeaker {
   bool get supported;
   void speak(String text);
   void stop();
+
+  /// 进屏时调用：提前取这几段文字的配音（没有配音的不处理）。
+  void prefetch(Iterable<String> texts);
 }
 
 class _SharedLearnSpeaker implements LearnSpeaker {
@@ -27,6 +30,8 @@ class _SharedLearnSpeaker implements LearnSpeaker {
   void speak(String text) => _s.speak(text);
   @override
   void stop() => _s.stop();
+  @override
+  void prefetch(Iterable<String> texts) => _s.preload(texts);
 }
 
 LearnSpeaker createDeviceSpeaker() => _SharedLearnSpeaker();

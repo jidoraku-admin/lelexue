@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:shared/audio/audio_failure.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/learn/learn_data.dart';
 import 'package:lelexue_physics/learn/learn_page.dart';
@@ -80,12 +81,13 @@ void main() {
             reason: tag,
           );
         }
+        AudioFailureReporter.resetForTest();
         await t.tap(find.byKey(const Key('learn-speaker')));
         await t.pump();
-        // 测试机无朗读能力：提示出现，不假装在读。
+        // 测试机无朗读能力、这屏也没有配音：走统一的失败提示，不假装在读。
         expect(
-          find.byKey(const Key('learn-speaker-hint')),
-          findsOneWidget,
+          AudioFailureReporter.failures,
+          isNotEmpty,
           reason: tag,
         );
         final c = lesson.screens[i].check;

@@ -3,6 +3,9 @@
 // 清单 `assets/narration/<科目>/manifest.json`：{"<指纹>": "<文件名>"}，音频与清单同目录。
 // 文字改了指纹就变，对不上就返回 false，由 NarrationSpeaker 退回浏览器语音，不会读旧稿。
 // 没有清单（还没出配音）同样返回 false。
+// 音频放哪里可配置：编译时 `--dart-define=LELEXUE_NARRATION_BASE_URL=https://…/narration`，
+// 音频就从 `<地址>/<科目>/<文件>` 取（正式上线改放对象存储只换这个地址）；不给就用包内资源。
+// 念法 `assets/narration/<科目>/spoken.json`：{"<指纹>": "<念法>"}，没有配音时浏览器语音也读念法。
 import 'dart:convert';
 
 import 'package:audioplayers/audioplayers.dart';
@@ -14,9 +17,17 @@ import 'narration_speaker.dart';
 /// 播放一个打包音频。[assetKey] 是完整资源路径（含 `packages/…/` 前缀时由调用方给全）。
 /// 返回 true 表示已经开始播放；放不出来（文件缺失、网页 404 不抛错）返回 false。
 abstract class NarrationClipPlayer {
-  Future<bool> play(String assetKey);
+  Future<bool> play(String ref);
   Future<void> stop();
+
+  /// 提前取到这个音频。
+  Future<void> preload(String ref);
 }
+
+/// 编译时给的音频地址（空 = 用包内资源）。
+const String kNarrationBaseUrl = String.fromEnvironment('LELEXUE_NARRATION_BASE_URL');
+
+bool narrationRefIsUrl(String ref) => ref.startsWith('http') || ref.startsWith('/');
 
 AssetManifest? _bundleManifest;
 
@@ -33,7 +44,11 @@ class AssetNarrationClips implements NarrationClips {
     required NarrationClipPlayer player,
     this.prefixes = const [''],
     this.exists,
+    this.baseUrl = kNarrationBaseUrl,
   }) : _player = player;
+
+  /// 音频所在地址（不含科目目录）。空 = 用包内资源。
+  final String baseUrl;
 
   final String subject;
 
@@ -48,6 +63,7 @@ class AssetNarrationClips implements NarrationClips {
   final Future<bool> Function(String key)? exists;
 
   Map<String, String>? _manifest;
+  Map<String, String> _spoken = const {};
   String _prefix = '';
   Future<void>? _loading;
 
@@ -59,6 +75,14 @@ class AssetNarrationClips implements NarrationClips {
         final raw = await loadString(key);
         _manifest = (jsonDecode(raw) as Map<String, dynamic>).cast<String, String>();
         _prefix = p;
+        try {
+          final sk = '${p}assets/narration/$subject/spoken.json';
+          if (exists == null || await exists!(sk)) {
+            _spoken = (jsonDecode(await loadString(sk)) as Map<String, dynamic>).cast<String, String>();
+          }
+        } catch (_) {
+          // 没有念法文件：浏览器语音读原文。
+        }
         return;
       } catch (_) {
         // 这个前缀下没有清单，试下一个。
@@ -70,12 +94,34 @@ class AssetNarrationClips implements NarrationClips {
   /// 这段文字有没有打包配音（已加载清单后才准确）。
   bool hasClip(String text) => _manifest?.containsKey(narrationFingerprint(text)) ?? false;
 
+  String _ref(String file) {
+    if (baseUrl.isEmpty) return '${_prefix}assets/narration/$subject/$file';
+    final b = baseUrl.endsWith('/') ? baseUrl.substring(0, baseUrl.length - 1) : baseUrl;
+    return '$b/$subject/$file';
+  }
+
   @override
   Future<bool> play(String text) async {
     await (_loading ??= _load());
     final file = _manifest?[narrationFingerprint(text)];
     if (file == null) return false;
-    return _player.play('${_prefix}assets/narration/$subject/$file');
+    return _player.play(_ref(file));
+  }
+
+  @override
+  Future<String?> spokenFor(String text) async {
+    await (_loading ??= _load());
+    return _spoken[narrationFingerprint(text)];
+  }
+
+  final Set<String> _preloaded = {};
+
+  @override
+  Future<void> preload(String text) async {
+    await (_loading ??= _load());
+    final file = _manifest?[narrationFingerprint(text)];
+    if (file == null || !_preloaded.add(file)) return;
+    await _player.preload(_ref(file));
   }
 
   @override
@@ -96,7 +142,7 @@ class AudioplayersClipPlayer implements NarrationClipPlayer {
           .firstWhere((s) => s == PlayerState.playing || s == PlayerState.completed)
           .timeout(const Duration(seconds: 4));
       started.ignore();
-      await p.play(AssetSource(assetKey));
+      await p.play(narrationRefIsUrl(assetKey) ? UrlSource(assetKey) : AssetSource(assetKey));
       await started;
       return true;
     } catch (_) {
@@ -106,4 +152,20 @@ class AudioplayersClipPlayer implements NarrationClipPlayer {
 
   @override
   Future<void> stop() async => _p?.stop();
+
+  @override
+  Future<void> preload(String ref) async {
+    // 取一次放进浏览器缓存，点喇叭时同一地址直接命中。包内资源走资源包、地址走播放器自己的读取。
+    try {
+      if (narrationRefIsUrl(ref)) {
+        final w = AudioPlayer();
+        await w.setSourceUrl(ref);
+        await w.dispose();
+      } else {
+        await rootBundle.load(ref);
+      }
+    } catch (_) {
+      // 预加载失败不提示；真正点喇叭时会走正常的失败提示。
+    }
+  }
 }

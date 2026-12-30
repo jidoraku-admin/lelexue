@@ -28,8 +28,14 @@ class _Voice implements DeviceVoice {
 }
 
 class _Clips implements NarrationClips {
-  _Clips(this.has);
+  _Clips(this.has, {this.spoken});
   final bool has;
+  final String? spoken;
+  final preloaded = <String>[];
+  @override
+  Future<String?> spokenFor(String text) async => spoken;
+  @override
+  Future<void> preload(String text) async => preloaded.add(text);
   final played = <String>[];
   @override
   Future<bool> play(String text) async {
@@ -107,5 +113,20 @@ void main() {
       a.flushMicrotasks();
       expect(v2.said, ['没配音']);
     });
+  });
+
+  test('没有配音但有念法：浏览器语音读念法，不读原文', () {
+    fakeAsync((a) {
+      final v = _Voice();
+      NarrationSpeaker(voice: v, clips: _Clips(false, spoken: 'v 等于 s 除以 t')).speak('v = s / t');
+      a.flushMicrotasks();
+      expect(v.said, ['v 等于 s 除以 t']);
+    });
+  });
+
+  test('进屏预加载：把当前屏和下一屏的文字交给配音', () {
+    final c = _Clips(true);
+    NarrationSpeaker(voice: _Voice(), clips: c).preload(['这屏', '下一屏']);
+    expect(c.preloaded, ['这屏', '下一屏']);
   });
 }

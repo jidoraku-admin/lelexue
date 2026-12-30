@@ -89,6 +89,12 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
     }
   }
 
+  /// 进屏时提前取本屏和下一屏的配音，点喇叭就不用等网络。
+  void _prefetchSpeech() {
+    final n = widget.lesson.screens;
+    _speaker.prefetch([_spoken(n[_i]), if (_i + 1 < n.length) _spoken(n[_i + 1])]);
+  }
+
   void _readAloud() {
     if (!_speaker.supported) {
       setState(() => _speakerHint = true);
@@ -107,6 +113,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
       _speakerHint = false;
     });
     _speaker.stop();
+    _prefetchSpeech();
     _maybeFinish();
   }
 
@@ -120,6 +127,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
   @override
   void initState() {
     super.initState();
+    _prefetchSpeech();
     _tx = widget.texts;
     if (_tx == null) {
       loadLearnTexts()

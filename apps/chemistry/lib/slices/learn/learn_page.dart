@@ -112,7 +112,12 @@ class _LearnPageState extends State<LearnPage> {
   }
 
   /// 朗读喇叭：设备无朗读能力时隐藏（不假装在读）。
-  Widget _speak(String text, {Key? key}) => SpeakButton(
+  Widget _speak(String text, {Key? key}) {
+    _speaker.prefetch([text]); // 这一屏出现的朗读文字，进屏就提前取配音
+    return _speakButton(text, key: key);
+  }
+
+  Widget _speakButton(String text, {Key? key}) => SpeakButton(
     key: key,
     onSpeak: _speaker.supported ? () async => _speaker.speak(text) : null,
   );

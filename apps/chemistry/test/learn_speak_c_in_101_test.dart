@@ -22,6 +22,8 @@ class _Fake implements LearnSpeaker {
   void speak(String text) => said.add(text);
   @override
   void stop() {}
+  @override
+  void prefetch(Iterable<String> texts) {}
 }
 
 void main() {

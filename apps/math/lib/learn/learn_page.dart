@@ -118,6 +118,13 @@ class _LearnPageState extends State<LearnPage> {
     super.initState();
     _explain = widget.explain;
     if (_explain == null) _loadExplain();
+    _prefetchSpeech();
+  }
+
+  /// 进屏时提前取本屏和下一屏的配音，点喇叭就不用等网络。
+  void _prefetchSpeech() {
+    final n = widget.lesson.screens;
+    _speaker.prefetch([n[_i].text, if (_i + 1 < n.length) n[_i + 1].text]);
   }
 
   Future<void> _loadExplain() async {
@@ -153,6 +160,7 @@ class _LearnPageState extends State<LearnPage> {
     _framesStep = 0;
     _speakerHint = false;
     _speaker.stop();
+    _prefetchSpeech();
   });
 
   void _next() {

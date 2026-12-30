@@ -2,6 +2,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:shared/audio/audio_failure.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/learn/learn_data.dart';
 import 'package:lelexue_math/learn/learn_page.dart';
@@ -77,9 +78,11 @@ void main() {
         home: LearnPage(title: '测试', lesson: lesson, onLearned: () {}),
       ),
     );
+    AudioFailureReporter.resetForTest();
     await t.tap(find.byKey(const Key('learn-speaker')));
     await t.pump();
-    expect(find.byKey(const Key('learn-speaker-hint')), findsOneWidget);
+    // 朗读口有预先配音通道，这句没有配音又没有设备朗读：走统一的失败提示，不假装在读。
+    expect(AudioFailureReporter.failures.single, contains('本机没有朗读能力'));
   });
 
   testWidgets('展开演示：拖到底显示 6 个面', (t) async {

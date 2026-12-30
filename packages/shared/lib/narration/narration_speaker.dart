@@ -14,6 +14,12 @@ import 'device_voice.dart';
 abstract class NarrationClips {
   Future<bool> play(String text);
   Future<void> stop();
+
+  /// 这段文字的「念法」（公式、单位、符号换成中文读法）。没有就返回 null，设备朗读读原文。
+  Future<String?> spokenFor(String text);
+
+  /// 提前把这段文字的配音拿到手（进屏时调用，点喇叭就不用等网络）。没有这条配音什么也不做。
+  Future<void> preload(String text);
 }
 
 class NarrationSpeaker {
@@ -45,16 +51,32 @@ class NarrationSpeaker {
       _device(text, mine);
       return;
     }
-    c.play(text).then((played) {
+    c.play(text).then((played) async {
       if (mine != _seq) return;
-      if (!played) _device(text, mine);
+      if (played) return;
+      // 没有配音：浏览器语音也读「念法」，不读公式符号原文。
+      String? spoken;
+      try {
+        spoken = await c.spokenFor(text);
+      } catch (_) {}
+      if (mine != _seq) return;
+      _device(text, mine, say: spoken);
     }, onError: (Object e) {
       if (mine != _seq) return;
       _device(text, mine);
     });
   }
 
-  void _device(String text, int mine) {
+  /// 进屏时调用：先把当前屏和下一屏的配音拿到手。
+  void preload(Iterable<String> texts) {
+    final c = clips;
+    if (c == null) return;
+    for (final t in texts) {
+      c.preload(t).catchError((Object _) {});
+    }
+  }
+
+  void _device(String text, int mine, {String? say}) {
     final what = _label(text);
     if (!_voice.supported) {
       AudioFailureReporter.report(what, '本机没有朗读能力');
@@ -62,7 +84,7 @@ class NarrationSpeaker {
     }
     var started = false;
     _voice.speak(
-      text,
+      say ?? text,
       lang: lang,
       onStart: () => started = true,
       onError: (code) {
