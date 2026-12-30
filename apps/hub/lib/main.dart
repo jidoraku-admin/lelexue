@@ -1,6 +1,7 @@
 import 'package:lelexue_physics/core/physics_assets.dart'
     show PhysicsAssetBundle;
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/audio/audio_failure.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/feedback/feedback.dart';
 import 'package:shared/identity/local_data_eraser.dart';
@@ -16,6 +17,7 @@ import 'package:shared/growth/growth_summary.dart';
 
 import 'auth.dart';
 import 'feedback_audio.dart';
+import 'feedback_wiring.dart';
 import 'daily_task_card.dart';
 import 'edition_nav.dart';
 import 'edition_pages.dart';
@@ -52,6 +54,8 @@ Future<void> main() async {
   );
   // 决定 0084：刷新或重开后用已保存令牌恢复登录。
   await auth.restore();
+  // 五科的「报告问题」「评价」此前用的是假客户端（显示已收到但没发出）：换成真实的身份服务客户端。
+  installFeedbackClients(buildFeedbackClient(auth, _identityBaseUrl));
   WidgetsBinding.instance.addObserver(_TabSync(auth));
   runApp(HubApp(
     growthCatalog: growth.catalog,
@@ -103,6 +107,7 @@ class HubApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      scaffoldMessengerKey: AudioFailureReporter.messengerKey,
       title: '乐乐学',
       theme: UiTokens.theme(),
       initialRoute: '/',

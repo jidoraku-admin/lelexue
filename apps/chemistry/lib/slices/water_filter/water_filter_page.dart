@@ -209,7 +209,7 @@ class _WaterFilterPageState extends State<WaterFilterPage> {
                   FilledButton(
                     key: const Key('wf-next'),
                     onPressed: () => setState(() => _done = true),
-                    child: const Text('看本局结算'),
+                    child: const Text(UxLabels.viewResult),
                   ),
               ],
             ),

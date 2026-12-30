@@ -364,7 +364,8 @@ class _RecipePageState extends State<RecipePage> {
           if (!s.handsOn) ..._messageCard(),
           if (_hintShown)
             Text(
-              '想一想：${s.hint}',
+              // 数据里有的提示本身已带「想一想：」，不再重复加前缀。
+              '想一想：${s.hint.replaceFirst(RegExp(r'^想一想[：:]\s*'), '')}',
               key: const Key('recipe-hint'),
               style: const TextStyle(color: LxColors.text),
             )
@@ -584,7 +585,7 @@ class _RecipePageState extends State<RecipePage> {
         LxButton.subject(
           'chemistry',
           key: const Key('recipe-finish'),
-          label: '看总结',
+          label: UxLabels.viewResult,
           onPressed: () => setState(() => _done = true),
         ),
       ],
