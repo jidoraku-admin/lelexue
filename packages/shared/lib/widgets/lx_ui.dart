@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../feedback/feedback_sound.dart';
 import '../feedback/feedback_tones.dart';
+import 'lesson_phase_tabs.dart';
 import 'lx_frame.dart';
 import 'mascot.dart' show brandAssetPath;
 
@@ -942,7 +943,11 @@ class LessonPhaseStrip extends StatefulWidget {
     required this.phase,
     this.onSelect,
     this.showHints = false,
+    this.lockedSlots = const {},
   });
+
+  /// 带小锁的药丸序号（0 学、1 练、2 闯）；只画锁，点击由 [onSelect] 自行处理。
+  final Set<int> lockedSlots;
 
   /// 提示气泡停留时长（走查要求至少 2.5 秒）。
   static const hintDuration = Duration(milliseconds: 3000);
@@ -1059,7 +1064,7 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
                       ? "，当前"
                       : i < phase
                       ? "，已完成"
-                      : widget.showHints
+                      : (widget.showHints || widget.lockedSlots.contains(i))
                       ? "，未解锁"
                       : ""}',
               excludeSemantics: true,
@@ -1094,7 +1099,8 @@ class _LessonPhaseStripState extends State<LessonPhaseStrip>
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (widget.showHints && i > phase)
+                        if ((widget.showHints && i > phase) ||
+                            widget.lockedSlots.contains(i))
                           Padding(
                             padding: const EdgeInsets.only(right: 4),
                             child: Icon(
@@ -1171,6 +1177,30 @@ class LessonScaffold extends StatelessWidget {
   /// 顶栏「报告问题」入口（FeedbackButton，S-72-b）；放在标题与右槽之间，不挡题干与操作区。
   final Widget? report;
 
+  /// 环节条：各科传了 [onPhaseSelect] 用旧行为；否则课页登记了 [LessonPhaseNav] 就用共用胶囊
+  /// （能点就切换、锁住提示还差什么、玩到一半先确认）；都没有时走默认提示条。
+  Widget _phaseBar(BuildContext context) {
+    if (onPhaseSelect != null) {
+      return LessonPhaseStrip(
+        subject: subject,
+        phase: phase,
+        onSelect: onPhaseSelect,
+      );
+    }
+    final nav = LessonPhaseNav.active;
+    if (nav == null) {
+      return LessonPhaseStrip(subject: subject, phase: phase, showHints: true);
+    }
+    return LessonPhaseTabs(
+      subject: subject,
+      current: phase.clamp(0, 2),
+      states: nav.states(),
+      unlockAll: nav.unlockAll,
+      isMidPlay: () => total > 0 && step > 0 && step < total,
+      onSelect: (slot) => nav.select(context, slot),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final ratio = total <= 0 ? 0.0 : (step / total).clamp(0.0, 1.0);
@@ -1212,12 +1242,7 @@ class LessonScaffold extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: LessonPhaseStrip(
-                  subject: subject,
-                  phase: phase,
-                  onSelect: onPhaseSelect,
-                  showHints: onPhaseSelect == null,
-                ),
+                child: _phaseBar(context),
               ),
               if (total > 0)
                 Padding(
