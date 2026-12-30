@@ -230,18 +230,28 @@ class MathEntryCard extends StatelessWidget {
           child: Row(
             children: [
               if (sceneLesson != null &&
-                  SceneAssets.lessonPath('math', sceneLesson!.$1, sceneLesson!.$2) != null) ...[
+                  (SceneAssets.lessonPath('math', sceneLesson!.$1, sceneLesson!.$2) != null ||
+                      (sceneLesson!.$1 == 7 && SceneAssets.unitPath('math', 7) != null))) ...[
                 ClipRRect(
                   borderRadius: BorderRadius.circular(14),
                   child: SizedBox(
                     key: const Key('entry-lesson-thumb'),
                     width: 88,
                     height: 52,
+                    // 没有本课情景图（如第 7 单元）：用单元图，按课序横向裁不同的一块。
                     child: SceneAssets.lesson(
-                      'math',
-                      sceneLesson!.$1,
-                      sceneLesson!.$2,
-                    ),
+                          'math',
+                          sceneLesson!.$1,
+                          sceneLesson!.$2,
+                        ) ??
+                        SceneAssets.unit(
+                          'math',
+                          sceneLesson!.$1,
+                          alignment: Alignment(
+                            -0.6 + 0.4 * ((sceneLesson!.$2 - 1) % 4),
+                            0.3,
+                          ),
+                        ),
                   ),
                 ),
                 const SizedBox(width: 12),
