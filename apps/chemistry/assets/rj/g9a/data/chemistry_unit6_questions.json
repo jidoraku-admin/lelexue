@@ -74,7 +74,7 @@
         },
         {
           "id": "u6a-q6",
-          "knowledgePointId": "chemistry.g9.v1.u06.k003",
+          "knowledgePointId": "chemistry.g9.v1.u06.k014",
           "level": 1,
           "prompt": "古代字画能长期保存，是因为常温下碳的化学性质？",
           "options": [
@@ -105,7 +105,7 @@
         },
         {
           "id": "u6b-q2",
-          "knowledgePointId": "chemistry.g9.v1.u06.k003",
+          "knowledgePointId": "chemistry.g9.v1.u06.k015",
           "level": 1,
           "prompt": "木炭与氧化铜在高温下反应，体现了碳的什么性质？",
           "options": [
@@ -144,7 +144,7 @@
         },
         {
           "id": "u6b-q5",
-          "knowledgePointId": "chemistry.g9.v1.u06.k004",
+          "knowledgePointId": "chemistry.g9.v1.u06.k020",
           "level": 1,
           "prompt": "向装满二氧化碳的塑料瓶加水振荡，瓶子变瘪，说明？",
           "options": [
@@ -157,7 +157,7 @@
         },
         {
           "id": "u6b-q6",
-          "knowledgePointId": "chemistry.g9.v1.u06.k005",
+          "knowledgePointId": "chemistry.g9.v1.u06.k023",
           "level": 1,
           "prompt": "检验二氧化碳常用什么试剂？",
           "options": [
@@ -175,7 +175,7 @@
       "questions": [
         {
           "id": "u6c-q1",
-          "knowledgePointId": "chemistry.g9.v1.u06.k005",
+          "knowledgePointId": "chemistry.g9.v1.u06.k007",
           "level": 1,
           "prompt": "二氧化碳与水反应生成的物质能使紫色石蕊变成？",
           "options": [
@@ -214,7 +214,7 @@
         },
         {
           "id": "u6c-q4",
-          "knowledgePointId": "chemistry.g9.v1.u06.k007",
+          "knowledgePointId": "chemistry.g9.v1.u06.k028",
           "level": 1,
           "prompt": "冬天用煤炉取暖要注意通风，是为了防止哪种气体中毒？",
           "options": [
@@ -227,7 +227,7 @@
         },
         {
           "id": "u6c-q5",
-          "knowledgePointId": "chemistry.g9.v1.u06.k007",
+          "knowledgePointId": "chemistry.g9.v1.u06.k021",
           "level": 1,
           "prompt": "关于一氧化碳，下列说法正确的是？",
           "options": [

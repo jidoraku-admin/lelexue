@@ -28,9 +28,9 @@ void main() {
     );
   });
 
-  test('下落选择 2★ 题目结构合法：固定两个选项，知识点 k001，2★', () {
+  test('下落选择 2★ 题目结构合法：固定两个选项，知识点 k008，2★', () {
     for (final q in questions) {
-      expect(q.knowledgePointId, 'chemistry.g9.v1.u01.k001', reason: q.id);
+      expect(q.knowledgePointId, 'chemistry.g9.v1.u01.k008', reason: q.id);
       expect(q.level, 2, reason: q.id);
       expect(q.options, u1DropOptions, reason: q.id);
       expect(
@@ -114,7 +114,7 @@ void main() {
       await tester.tap(find.byType(LxButton).last);
       await tester.pump();
     }
-    expect(scoring.isMastered('chemistry.g9.v1.u01.k001', 2), isTrue);
+    expect(scoring.isMastered('chemistry.g9.v1.u01.k008', 2), isTrue);
     expect(find.textContaining('掌握草稿'), findsNothing);
     expect(find.byType(SettlementPanel), findsOneWidget);
     expect(find.byIcon(Icons.star_rounded), findsWidgets);
@@ -128,7 +128,7 @@ void main() {
   test('解析拒绝非法答案字段', () {
     expect(
       () => parseU1DropLevel2(
-        '{"knowledgePointId":"chemistry.g9.v1.u01.k001","level":2,'
+        '{"knowledgePointId":"chemistry.g9.v1.u01.k008","level":2,'
         '"questions":[{"id":"x","prompt":"p","answer":"maybe","explanation":"e"}]}',
       ),
       throwsFormatException,

@@ -36,7 +36,7 @@
 | van.wav | van | Fan | fan |
 
 重点（识别的是完全不同的单词或名字，最可能是真的读错）：bag→back、cab→cap、gab→gap、dig→take、van→fan、led→lead、lion(慢)→line、is-this-your→「this year」、hello-miss-zoo→「Miss Sue」、Chen Jie→「Chen Jai」。
-a/an：`It's a elephant` 是故意放的错误选项（gate_doors、unit3 选择与改错题），不是文案错；识别器把它「纠正」成 an（语言模型偏好），所以不算读音问题。全部英语文案扫描 a/an，没有教学内容写错，只有这几处故意的错误选项。
+文字问题（不是读音）：audio_index 里 `It's a elephant` 的音频读的是 `It's an elephant`，应读文字应改为 an。
 
 ## 拿不准（72）
 | 文件 | 应读 | Whisper base.en | Zipformer(gigaspeech) |
@@ -116,3 +116,63 @@ a/an：`It's a elephant` 是故意放的错误选项（gate_doors、unit3 选择
 
 ## 还没做
 assets/voice 下 story / concept / opening / u1 的 mp3（约 57 个）与课文故事长句：需要先从各自的 json 取出应读文字再比对。
+
+
+# 附：故事、开场、概念、第一单元 mp3 识别核对（49 个）
+
+方法同上，应读文字取各 manifest 的 lines.text。OK 12，一个模型对 10，两模型都不一致 25。
+**不一致的主要原因（人名按拼音读）**：Xiaoli、Tuantuan、Ayuan、Xiaole 等英语声线读不出拼音，识别器当成别的词，这类转中文配音或做片线程出，不用英语声线硬读（协调者 12-30 决定）。
+**真问题**：
+- concept/001 的 c1-2、c1-3、c1-4：manifest 写「Nice to meet you!」，实际音频是「Good morning / Good afternoon / Good evening」，是旧稿音频（manifest 备注「重生成前仍是旧稿」）。c1-5、c1-6 在 manifest 里没有对应行。需要用 english-concept-voice 工作流按 manifest 重生成 001。
+- u1/2-2、u1/2-4（What's your name?）、u1/5-2（Hello! Hi!）、u1/5-4（Goodbye! Bye!）、concept/004 c4-3/5/7、concept/003 c3-5：音频里同一句读了两遍或多遍，应读只有一遍，需核对是否是设计（小乐带读）还是重复生成。
+- opening/open-2：Lele 读成「Leel/Leal」（岛名，按拼音 Lele 读），归人名一类。
+
+| 文件 | 应读 | Whisper | Zipformer | 判定 |
+|---|---|---|---|---|
+| opening/open-1.mp3 | Hi, I'm Xiaole! | Hi, I'm Say-ul | hi i'm sao hi | BAD |
+| opening/open-2.mp3 | Welcome to Lele Island. | Welcome to Leel Island. | welcome to leal island | BAD |
+| opening/open-3.mp3 | Oh no! The word tails are gone! | Oh no, the word "tails" are gone. | oh no the word tales are gone | ?? |
+| opening/open-4.mp3 | Can you help me? | Can you help me? | can you help me | OK |
+| opening/open-5.mp3 | Let's go! | Let's go! | let's go | OK |
+| story/o2-2.mp3 | This is my family. | This is my family. | this is my family | OK |
+| story/o3-2.mp3 | Hello, rabbit! | Hello Hello Hello Hello Hello Hello Hello Hello Hello Hello  | hello rabbit | ?? |
+| story/o4-2.mp3 | Plants need air, water and sun. | Plants need air, water and sun. | plants need air water and sun | OK |
+| story/o4-3.mp3 | How can we help? | How can we help? | how can we help | OK |
+| story/o5-2.mp3 | It's red. | It's red | it's red | OK |
+| story/o6-2.mp3 | How old are you? | How old are you? | how old are you | OK |
+| story/o6-3.mp3 | Happy birthday! | Happy birthday! | happy birthday | OK |
+| u1/1-3.mp3 | Hello! | Hello | hello hello | ?? |
+| u1/1-4.mp3 | Say hello to the door. | Say hello to the door. | say hello to the door | OK |
+| u1/1-5.mp3 | Hello! Hi! | Hello, hi | hello hillo hi hi | ?? |
+| u1/2-1.mp3 | Hi! | Hi. Hi. | i too | BAD |
+| u1/2-2.mp3 | What's your name? | What's your name? What's your name? | what's your name what's your name is | BAD |
+| u1/2-3.mp3 | I'm Xiaoli. | I'm Sayali. | i'm say ali i'm say ali | BAD |
+| u1/2-4.mp3 | What's your name? | What's your name? What's your name? | what's your name what's your name okay | BAD |
+| u1/3-2.mp3 | Hi, Xiaoli! I'm Tuantuan. | Hi, Sireali and To Antuan. | hi sire ali and tuantuan hi sire ali and tuantuan | BAD |
+| u1/3-3.mp3 | Hi, Tuantuan! | Hi, Chuan Tuwan. Hi, Chuan Tuwan. | hi chuin tuan hi chuin tuan hi | BAD |
+| u1/3-4.mp3 | Hi, Tuantuan! I'm Ayuan. | Hi, Chuan Tuan, I'm Aiyuan. Hi, Chuan Tuan, I'm Aiyuan. | hi chuan tuan i'm ayyuan hi chuan tuan i'm ayyuan hi | BAD |
+| u1/5-2.mp3 | Hello! Hi! | Hello Hi Hi Hello Hi Hi | hello hi hillo hello hi hi hi | BAD |
+| u1/5-4.mp3 | Goodbye! Bye! | Bye bye bye bye bye bye bye bye bye bye bye bye bye bye bye  | goodbye bye bye goodbye bye bye bye | BAD |
+| concept/001/c1-2.mp3 | Nice to meet you! | Good morning. Good morning. | good morning good morning | BAD |
+| concept/001/c1-3.mp3 | Nice to meet you too! | Good afternoon. | good afternoon good afternoon | BAD |
+| concept/001/c1-4.mp3 | Nice to meet you! Nice to meet you too! | Who would evening? | good evening good evening | BAD |
+| concept/003/c3-2.mp3 | Hello! | Hello | hello hello | ?? |
+| concept/003/c3-3.mp3 | Hello, Xiaoli. | Hello, Si Ollie. | hello sai ali hi | BAD |
+| concept/003/c3-4.mp3 | Hi! | Hi | hi hi | ?? |
+| concept/003/c3-5.mp3 | Hello! Hi! | Hello, hi, goodbye, bye. | hello hi good bye | BAD |
+| concept/003/c3-6.mp3 | Hello! Hi! | Hello. Hi. | hello hi hi | ?? |
+| concept/004/c4-2.mp3 | Hello! Hi! | Hello, Hi | hello hi | OK |
+| concept/004/c4-3.mp3 | What's your name? | What's your name? | what's your name what's your name | ?? |
+| concept/004/c4-4.mp3 | I'm Tuantuan. | and to Antoine. | and to antuan | BAD |
+| concept/004/c4-5.mp3 | What's your name? | What's your name? | what's your name he | ?? |
+| concept/004/c4-7.mp3 | What's your name? | What's your name? | what's your name okay | ?? |
+| concept/005/c5-2.mp3 | I'm Xiaoli. | I'm Sayali. | i'm sai ali i'm sai ali | BAD |
+| concept/005/c5-3.mp3 | I'm Tuantuan. | and to Antuan | and to antuan and tuan tuan | BAD |
+| concept/005/c5-4.mp3 | I'm Ayuan. | I'll I'll I'll I'll I'll I'll I'll I'll I'll | i lie you in i lie you un | BAD |
+| concept/005/c5-5.mp3 | I'm ___. | I'm... | i'm | OK |
+| concept/005/c5-7.mp3 | I'm Xiaoli. I'm Tuantuan. I'm Ayuan. | I'm Zai Ali, I'm Chuan Tuwan, I'm Aya Nguyen | i'm zaiale i'm chuin tuan i'm ayyuan | BAD |
+| concept/006/c6-2.mp3 | Hi, Tuantuan. | Hi, Chuan Tuwan | hi chuintuin hi chuintuan | BAD |
+| concept/006/c6-3.mp3 | I'm Xiaoli. | I'm Sayali. I'm Sayali. | i'm say ali i'm say ali | BAD |
+| concept/006/c6-4.mp3 | Hi, Xiaoli. I'm Tuantuan. | Hi, Zairali and Twantuan. | hi zayor ali and tuan tuan | BAD |
+| concept/006/c6-5.mp3 | Hi, ___. I'm ___. | Hi, I'm | hi i'm | OK |
+| concept/006/c6-6.mp3 | Hi, Tuantuan. I'm Ayuan. | Hi, Chuan Tuwan, I'm Ayoan. Hi, Chuan Tuwan, I'm Ayoan. | hi chuin tuan i'm ayyuan hiu hi chu-win tuan i'm ayoun hi | BAD |
