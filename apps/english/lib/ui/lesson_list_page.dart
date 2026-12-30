@@ -160,11 +160,8 @@ class _LessonListPageState extends State<LessonListPage> {
     );
   }
 
-  void _enterLesson(_Loaded d, Lesson lesson) => LearningLocation.enterLesson(
-    'english',
-    d.unit.code,
-    '${lesson.number}',
-  );
+  void _enterLesson(_Loaded d, Lesson lesson) =>
+      LearningLocation.enterLesson('english', d.unit.code, '${lesson.number}');
 
   void _reload() {
     final next = _load();
@@ -596,7 +593,11 @@ class _LessonListPageState extends State<LessonListPage> {
                 expand: false,
                 onPressed: () => Navigator.of(context).push<void>(
                   MaterialPageRoute(
-                    builder: (_) => PepExtrasPage(unitCode: d.unit.code),
+                    builder: (_) => PepExtrasPage(
+                      unitCode: d.unit.code,
+                      progress: d.progress,
+                      onProgress: () => d.store.save(d.progress),
+                    ),
                   ),
                 ),
               ),

@@ -345,6 +345,15 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         }
         _sync?.enqueueFullProgress(_scoring);
         await _learn.load();
+        // 学完的课：并入别的设备上学完的；取回成功后才开始上传（取回失败不传，免得盖掉服务端的）。
+        final pull = _pull;
+        if (pull != null) {
+          await _learn.mergeLearned(pull.remoteLearned);
+          if (pull.lastPullOk) {
+            _learn.onLearnedChanged = (l) => _sync?.enqueueLearned(l);
+            _sync?.enqueueLearned(_learn.learnedLessons);
+          }
+        }
         await _challenge.load();
         // 学习数据后台加载，到位后刷新；不挡住练习入口。
         loadGuides(widget.learnBundle ?? chemistryBundle).then((_) {
