@@ -13,7 +13,7 @@ kmap = json.load(open(R / 'docs/data/physics-g8a-lesson-kp-map.json'))
 qmap = json.load(open(R / 'docs/data/physics-g8a-kp-question-map.json'))['questions']
 byref = {}
 for q, v in qmap.items():
-    for r in (v['main'], v['second']):
+    for r in [v['main'], v['second']] + v.get('also', []):
         if r: byref.setdefault(r, set()).add(q)
 pts = {p['ref']: p for ch in kmap['chapters'] for l in ch['lessons'] for p in l['points']}
 G = [
@@ -71,7 +71,7 @@ for i, (n, ms) in enumerate(G):
 md = ['# 物理知识点题量表（按分组，PH-IN-201 前置）', '',
       '口径（2026-12-30）：核心 = 要会用、会算、会做（idmap 类别 A，%d 点）；了解 = 史实、数据、阅读栏目、小资料（类别 B/C，%d 点，学到、问到一次即可，不计缺题）。' % (len(core), len(aware)),
       '分组 %d 组：同课内同一种「会做的事」，每组 ≤3 点，编码不动；判定同共用件 MasteryTiers：组内合计 ≥5 次作答、组内每点至少答过 1 次。' % len(G), '',
-      '**数的是什么**：每组「题」= 逐题人工判定（docs/data/physics-g8a-kp-question-map.json，主点和次点各算）挂到组内各点的不同题目数（同一题挂组内多点只算一次）。**小游戏作答未计入**：小游戏题目没有逐题标 kp 字段，其过关考验题取自同一批题库（已在题数里），其他操作式游戏的作答不能折算到点，待 PH-IN-196 给每题标 kp 后重算。因此下表缺口是上限，不是最终缺口。', '',
+      '**数的是什么**：每组「题」= 逐题人工判定（docs/data/physics-g8a-kp-question-map.json，主点、次点、also 各算）挂到组内各点的不同题目数（同一题挂组内多点只算一次）。**小游戏作答未计入**：小游戏题目没有逐题标 kp 字段，其过关考验题取自同一批题库（已在题数里），其他操作式游戏的作答不能折算到点，待 PH-IN-196 给每题标 kp 后重算。因此下表缺口是上限，不是最终缺口。', '',
       '核心点 %d 个、分组 %d 组；题数 <5 或组内有点完全没有题的组 %d 个（下表）。' % (len(core), len(G), len(short)), '',
       '## 题数不足 5 的组', '', '| 组 | 名称 | 点 | 各点题数 | 组内不同题数 | 还差 |', '|---|---|---|---|---|---|']
 for g, n, ms, c in short:
