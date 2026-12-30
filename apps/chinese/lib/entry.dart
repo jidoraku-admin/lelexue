@@ -277,8 +277,7 @@ Widget _buildChineseEntry({
     volume: vol,
     userId: userId,
     onExit: onExit,
-    tocLoader:
-        tocLoader ?? () => loadTextbookToc(edition: ed, volume: vol),
+    tocLoader: tocLoader ?? () => loadTextbookToc(edition: ed, volume: vol),
     loader: loader,
     unitLoader: (unit) => loadUnitData(unit, null, ed, vol),
     unitWordChainLoader: (unit) => loadWordChainRounds(unit, null, ed, vol),
@@ -289,10 +288,8 @@ Widget _buildChineseEntry({
     // CH-60-e：默认取 hub 注入的持久化存储（S-47-a），重启不清空；未注入时回退进程内存储。
     storage: storage ?? ProgressStorageHolder.current,
     masterySender:
-        masterySender ?? createMasterySender(
-          sessionToken: sessionToken,
-          renewToken: renewToken,
-        ),
+        masterySender ??
+        createMasterySender(sessionToken: sessionToken, renewToken: renewToken),
     knowledgeMapLoader:
         knowledgeMapLoader ??
         () => loadChineseKnowledgeMap(edition: ed, volume: vol),
@@ -550,21 +547,20 @@ class _ChineseEntryState extends State<ChineseEntry> {
     return [
       Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: Row(
-          children: [
-            Expanded(
-              child: _stepRow(
-                key: const ValueKey('step-learn'),
-                iconKey: ValueKey('step-learn-${learned ? 'done' : 'todo'}'),
-                done: learned,
-                label: learned ? '学（已学，可重看）' : '第一步 学：先看一看这课',
-                onPressed: () => _openLearn(lesson, l),
-              ),
-            ),
-            LxButton.secondary(
+        // 手机宽 360 时「第一步 学…」被知识卡册按钮挤成「第一步 …」：窄屏上下排，宽屏并排。
+        child: LayoutBuilder(
+          builder: (context, c) {
+            final stepRow = _stepRow(
+              key: const ValueKey('step-learn'),
+              iconKey: ValueKey('step-learn-${learned ? 'done' : 'todo'}'),
+              done: learned,
+              label: learned ? '学（已学，可重看）' : '第一步 学：先看一看这课',
+              onPressed: () => _openLearn(lesson, l),
+            );
+            final cardBook = LxButton.secondary(
               key: const ValueKey('card-book'),
               label: '知识卡册',
-              expand: false,
+              expand: c.maxWidth < 480,
               onPressed: () => _push(
                 KnowledgeCardBookPage(
                   lessons: u.lessons,
@@ -572,8 +568,20 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   cardFor: _afterClassFor,
                 ),
               ),
-            ),
-          ],
+            );
+            if (c.maxWidth < 480) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [stepRow, const SizedBox(height: 8), cardBook],
+              );
+            }
+            return Row(
+              children: [
+                Expanded(child: stepRow),
+                cardBook,
+              ],
+            );
+          },
         ),
       ),
     ];
@@ -1431,7 +1439,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
               key: ValueKey('lesson-point-match-${g.id}'),
               label: pointMatchLabel(g),
               onPressed: () {
-                final cfg = buildTextbookPointMatchConfig(g, _reporter(_unit, 'link'));
+                final cfg = buildTextbookPointMatchConfig(
+                  g,
+                  _reporter(_unit, 'link'),
+                );
                 if (cfg == null) return;
                 // 字音连线趣味 3 分、不合格：同一批字音数据改用已合格的配对消除。
                 _push(
@@ -1508,8 +1519,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 if (cfg == null) return;
                 _push(
                   SentenceFillPage(
-                    title: '教材点专练 · ${g.point}',
-                    hint: '读一读题目，选出正确的答案',
+                    // 手机上标题放不下「教材点专练 · …」会被截成省略号：标题只放点名，全名写进提示行。
+                    title: g.point,
+                    hint: '教材点专练：${g.point}。读一读题目，选出正确的答案',
                     config: cfg,
                     onExit: () => Navigator.of(context).maybePop(),
                   ),
@@ -1529,8 +1541,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 if (cfg == null) return;
                 _push(
                   SentenceFillPage(
-                    title: '教材点专练 · ${g.point}',
-                    hint: '读一读题目，选出正确的答案',
+                    // 手机上标题放不下「教材点专练 · …」会被截成省略号：标题只放点名，全名写进提示行。
+                    title: g.point,
+                    hint: '教材点专练：${g.point}。读一读题目，选出正确的答案',
                     config: cfg,
                     onExit: () => Navigator.of(context).maybePop(),
                   ),
@@ -1546,7 +1559,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
               key: ValueKey('point-match-${g.id}'),
               label: pointMatchLabel(g),
               onPressed: () {
-                final cfg = buildTextbookPointMatchConfig(g, _reporter(_unit, 'link'));
+                final cfg = buildTextbookPointMatchConfig(
+                  g,
+                  _reporter(_unit, 'link'),
+                );
                 if (cfg == null) return;
                 // 字音连线趣味 3 分、不合格：同一批字音数据改用已合格的配对消除。
                 _push(
