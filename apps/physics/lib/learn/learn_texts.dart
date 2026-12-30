@@ -15,7 +15,7 @@ const learnTextKeys = [
   'cardEarned',
   'doneTitle',
   'doneBody',
-  'doneBack',
+  'donePractice',
   'trySim',
   'albumTitle',
   'albumLocked',

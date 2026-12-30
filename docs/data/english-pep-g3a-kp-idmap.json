@@ -1,0 +1,561 @@
+{
+ "subject": "english",
+ "edition": "pep-g3a",
+ "map": [
+  {
+   "mapId": "en.g3a.u01.a.open",
+   "serviceId": "english.g3.v1.u01.k013",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u01.a.hello-hi",
+   "serviceId": "english.g3.v1.u01.k001",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u01.a.introduce",
+   "serviceId": "english.g3.v1.u01.k002",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u01.a.nice-to-meet",
+   "serviceId": "english.g3.v1.u01.k003",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u01.a.body-words",
+   "serviceId": "english.g3.v1.u01.k004",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u01.a.listen-do",
+   "serviceId": "english.g3.v1.u01.k005",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u01.a.listen-do-cmds",
+   "serviceId": "english.g3.v1.u01.k006",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u01.a.letters-a-d",
+   "serviceId": "english.g3.v1.u01.k007",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u01.a.nice-to-meet-too",
+   "serviceId": "english.g3.v1.u01.k014",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u01.a.words-name-nice",
+   "serviceId": "english.g3.v1.u01.k015",
+   "class": "B"
+  },
+  {
+   "mapId": "en.g3a.u01.a.role-play",
+   "serviceId": "english.g3.v1.u01.k016",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u01.a.letters-sounds",
+   "serviceId": "english.g3.v1.u01.k017",
+   "class": "B"
+  },
+  {
+   "mapId": "en.g3a.u01.a.letters-read",
+   "serviceId": "english.g3.v1.u01.k018",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u01.b.share-thanks",
+   "serviceId": "english.g3.v1.u01.k008",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u01.b.good-friend-verbs",
+   "serviceId": "english.g3.v1.u01.k009",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u01.b.start-to-read",
+   "serviceId": "english.g3.v1.u01.k010",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u01.b.word-can",
+   "serviceId": "english.g3.v1.u01.k019",
+   "class": "B"
+  },
+  {
+   "mapId": "en.g3a.u01.b.activities",
+   "serviceId": "english.g3.v1.u01.k020",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u01.c.project-self",
+   "serviceId": "english.g3.v1.u01.k011",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u01.r.reading",
+   "serviceId": "english.g3.v1.u01.k012",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u02.a.open",
+   "serviceId": "english.g3.v1.u02.k011",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u02.a.this-is",
+   "serviceId": "english.g3.v1.u02.k001",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u02.a.family-words-a",
+   "serviceId": "english.g3.v1.u02.k004",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u02.a.greet-chant",
+   "serviceId": "english.g3.v1.u02.k005",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u02.a.letters-e-h",
+   "serviceId": "english.g3.v1.u02.k006",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u02.a.look-family",
+   "serviceId": "english.g3.v1.u02.k012",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u02.a.sing-play",
+   "serviceId": "english.g3.v1.u02.k013",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u02.a.letters-sounds",
+   "serviceId": "english.g3.v1.u02.k014",
+   "class": "B"
+  },
+  {
+   "mapId": "en.g3a.u02.a.letters-read",
+   "serviceId": "english.g3.v1.u02.k015",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u02.b.is-this-your",
+   "serviceId": "english.g3.v1.u02.k002",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u02.b.family-words-b",
+   "serviceId": "english.g3.v1.u02.k007",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u02.b.i-have",
+   "serviceId": "english.g3.v1.u02.k003",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u02.b.start-to-read",
+   "serviceId": "english.g3.v1.u02.k008",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u02.b.words-have-big",
+   "serviceId": "english.g3.v1.u02.k016",
+   "class": "B"
+  },
+  {
+   "mapId": "en.g3a.u02.b.activities",
+   "serviceId": "english.g3.v1.u02.k017",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u02.c.project-self",
+   "serviceId": "english.g3.v1.u02.k009",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u02.r.reading",
+   "serviceId": "english.g3.v1.u02.k010",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u03.a.open",
+   "serviceId": "english.g3.v1.u03.k012",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u03.a.pet-dialog",
+   "serviceId": "english.g3.v1.u03.k002",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u03.a.i-like",
+   "serviceId": "english.g3.v1.u03.k003",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u03.a.pet-words",
+   "serviceId": "english.g3.v1.u03.k004",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u03.a.listen-do",
+   "serviceId": "english.g3.v1.u03.k005",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u03.a.letters-i-l",
+   "serviceId": "english.g3.v1.u03.k006",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u03.a.good-morning-have",
+   "serviceId": "english.g3.v1.u03.k013",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u03.a.survey",
+   "serviceId": "english.g3.v1.u03.k014",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u03.a.letters-sounds",
+   "serviceId": "english.g3.v1.u03.k015",
+   "class": "B"
+  },
+  {
+   "mapId": "en.g3a.u03.a.letters-read",
+   "serviceId": "english.g3.v1.u03.k016",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u03.b.zoo-dialog",
+   "serviceId": "english.g3.v1.u03.k007",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u03.b.wild-words",
+   "serviceId": "english.g3.v1.u03.k008",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u03.b.its-a-an",
+   "serviceId": "english.g3.v1.u03.k001",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u03.b.start-to-read",
+   "serviceId": "english.g3.v1.u03.k009",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u03.b.word-go",
+   "serviceId": "english.g3.v1.u03.k017",
+   "class": "B"
+  },
+  {
+   "mapId": "en.g3a.u03.b.activities",
+   "serviceId": "english.g3.v1.u03.k018",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u03.c.project-self",
+   "serviceId": "english.g3.v1.u03.k010",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u03.r.reading",
+   "serviceId": "english.g3.v1.u03.k011",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u04.a.open",
+   "serviceId": "english.g3.v1.u04.k011",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u04.a.do-you-like",
+   "serviceId": "english.g3.v1.u04.k001",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u04.a.fruit-words",
+   "serviceId": "english.g3.v1.u04.k005",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u04.a.letters-m-p",
+   "serviceId": "english.g3.v1.u04.k006",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u04.a.activities",
+   "serviceId": "english.g3.v1.u04.k012",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u04.a.letters-sounds",
+   "serviceId": "english.g3.v1.u04.k013",
+   "class": "B"
+  },
+  {
+   "mapId": "en.g3a.u04.a.letters-read",
+   "serviceId": "english.g3.v1.u04.k014",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u04.b.we-can-help",
+   "serviceId": "english.g3.v1.u04.k003",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u04.b.plant-words",
+   "serviceId": "english.g3.v1.u04.k007",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u04.b.plants-need",
+   "serviceId": "english.g3.v1.u04.k004",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u04.b.start-to-read",
+   "serviceId": "english.g3.v1.u04.k008",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u04.b.word-them",
+   "serviceId": "english.g3.v1.u04.k015",
+   "class": "B"
+  },
+  {
+   "mapId": "en.g3a.u04.b.activities",
+   "serviceId": "english.g3.v1.u04.k016",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u04.c.project-self",
+   "serviceId": "english.g3.v1.u04.k009",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u04.r.reading",
+   "serviceId": "english.g3.v1.u04.k010",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u05.a.open",
+   "serviceId": "english.g3.v1.u05.k011",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u05.a.what-colour",
+   "serviceId": "english.g3.v1.u05.k001",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u05.a.mix-colours",
+   "serviceId": "english.g3.v1.u05.k003",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u05.a.colour-words-a",
+   "serviceId": "english.g3.v1.u05.k004",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u05.a.letters-q-u",
+   "serviceId": "english.g3.v1.u05.k005",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u05.a.activities",
+   "serviceId": "english.g3.v1.u05.k012",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u05.a.letters-sounds",
+   "serviceId": "english.g3.v1.u05.k013",
+   "class": "B"
+  },
+  {
+   "mapId": "en.g3a.u05.a.letters-read",
+   "serviceId": "english.g3.v1.u05.k014",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u05.b.colours-you-like",
+   "serviceId": "english.g3.v1.u05.k002",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u05.b.colour-words-b",
+   "serviceId": "english.g3.v1.u05.k006",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u05.b.listen-do",
+   "serviceId": "english.g3.v1.u05.k007",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u05.b.start-to-read",
+   "serviceId": "english.g3.v1.u05.k008",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u05.b.draw-some",
+   "serviceId": "english.g3.v1.u05.k015",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u05.b.activities",
+   "serviceId": "english.g3.v1.u05.k016",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u05.c.project-self",
+   "serviceId": "english.g3.v1.u05.k009",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u05.r.reading",
+   "serviceId": "english.g3.v1.u05.k010",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u06.a.open",
+   "serviceId": "english.g3.v1.u06.k014",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u06.a.how-old",
+   "serviceId": "english.g3.v1.u06.k005",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u06.a.numbers-1-5",
+   "serviceId": "english.g3.v1.u06.k004",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u06.a.letters-v-z",
+   "serviceId": "english.g3.v1.u06.k008",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u06.a.words-old-year",
+   "serviceId": "english.g3.v1.u06.k015",
+   "class": "B"
+  },
+  {
+   "mapId": "en.g3a.u06.a.activities",
+   "serviceId": "english.g3.v1.u06.k016",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u06.a.letters-sounds",
+   "serviceId": "english.g3.v1.u06.k017",
+   "class": "B"
+  },
+  {
+   "mapId": "en.g3a.u06.a.letters-read",
+   "serviceId": "english.g3.v1.u06.k018",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u06.b.how-many",
+   "serviceId": "english.g3.v1.u06.k001",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u06.b.yuan",
+   "serviceId": "english.g3.v1.u06.k006",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u06.b.numbers-6-10",
+   "serviceId": "english.g3.v1.u06.k009",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u06.b.chant-body",
+   "serviceId": "english.g3.v1.u06.k010",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u06.b.odd-even",
+   "serviceId": "english.g3.v1.u06.k011",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u06.b.start-to-read",
+   "serviceId": "english.g3.v1.u06.k007",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u06.b.go-to-shop",
+   "serviceId": "english.g3.v1.u06.k019",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u06.b.activities",
+   "serviceId": "english.g3.v1.u06.k020",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.u06.c.project-self",
+   "serviceId": "english.g3.v1.u06.k012",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.u06.r.reading",
+   "serviceId": "english.g3.v1.u06.k013",
+   "class": "A"
+  },
+  {
+   "mapId": "en.g3a.back.revision",
+   "serviceId": "english.g3.v1.u06.k021",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.back.app1-songs",
+   "serviceId": "english.g3.v1.u06.k022",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.back.app2-chants",
+   "serviceId": "english.g3.v1.u06.k023",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.back.app3-unit-words",
+   "serviceId": "english.g3.v1.u06.k024",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.back.app4-vocabulary",
+   "serviceId": "english.g3.v1.u06.k025",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.back.app5-expressions",
+   "serviceId": "english.g3.v1.u06.k026",
+   "class": "C"
+  },
+  {
+   "mapId": "en.g3a.back.app6-alphabet",
+   "serviceId": "english.g3.v1.u06.k027",
+   "class": "C"
+  }
+ ]
+}

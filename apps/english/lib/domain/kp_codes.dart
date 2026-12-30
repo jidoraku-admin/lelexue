@@ -8,21 +8,31 @@ class KpCodes {
 
   final List<KpPoint> points;
 
+  /// 读 kp-idmap.json（统一格式：mapId→serviceId）与 kp-terms.json（点对应的词句），都在 assets，随册走。
   static Future<KpCodes> load(AssetBundle bundle) async {
-    final raw = jsonDecode(
-      await bundle.loadString('assets/data/pep/kp_codes.json'),
+    final idmap = jsonDecode(
+      await bundle.loadString('assets/data/pep/kp-idmap.json'),
     ) as Map<String, dynamic>;
-    return KpCodes.fromJson(raw);
+    final terms = jsonDecode(
+      await bundle.loadString('assets/data/pep/kp-terms.json'),
+    ) as Map<String, dynamic>;
+    return KpCodes.fromJson(idmap, terms);
   }
 
-  factory KpCodes.fromJson(Map<String, dynamic> raw) => KpCodes([
-    for (final p in raw['points'] as List)
-      KpPoint(
-        point: p['point'] as String,
-        code: p['code'] as String,
-        terms: [for (final t in p['terms'] as List) t as String],
-      ),
-  ]);
+  factory KpCodes.fromJson(
+    Map<String, dynamic> idmap,
+    Map<String, dynamic> terms,
+  ) {
+    final t = terms['terms'] as Map<String, dynamic>;
+    return KpCodes([
+      for (final e in idmap['map'] as List)
+        KpPoint(
+          point: e['mapId'] as String,
+          code: e['serviceId'] as String,
+          terms: [for (final x in (t[e['mapId']] as List? ?? [])) x as String],
+        ),
+    ]);
+  }
 
   static String _norm(String s) => s
       .toLowerCase()
