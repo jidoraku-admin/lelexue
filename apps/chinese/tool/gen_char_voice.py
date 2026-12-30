@@ -22,7 +22,12 @@ TOTAL_BYTES = 2 * 1024 * 1024
 
 
 def run(cmd, **kw):
-    return subprocess.run(cmd, check=True, **kw)
+    try:
+        return subprocess.run(cmd, check=True, **kw)
+    except subprocess.CalledProcessError as e:
+        err = e.stderr.decode('utf-8', 'replace') if isinstance(e.stderr, bytes) else (e.stderr or '')
+        print('命令失败：', ' '.join(map(str, cmd)), '\n', err[-1500:], file=sys.stderr)
+        raise
 
 
 def collect(data_dir):
