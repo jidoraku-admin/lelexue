@@ -1,0 +1,1726 @@
+{
+ "_meta": {
+  "format": "question-model v1（单元测试专用题）",
+  "subject": "english",
+  "unit": "Unit 4 Plants around us",
+  "note": "考试专用池：params.examPool=true，平时练习不抽；原创题；知识点号用服务端编码（kp-idmap）；status=draft；；盲核后 36 题；盲核后 36 题"
+ },
+ "items": [
+  {
+   "id": "en.g3a.v1.u04.e001",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "同学问：“Do you like apples?”你喜欢苹果，应该回答："
+   },
+   "options": [
+    {
+     "text": "I have apples."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "No, I don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "喜欢就回答 Yes, I do.。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e002",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "你不喜欢香蕉，回答“Do you like bananas?”时应该说："
+   },
+   "options": [
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Nice to meet you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "不喜欢就回答 No, I don't.。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e003",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“Do you like fresh air?” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "你需要水吗？"
+    },
+    {
+     "text": "你喜欢苹果吗？"
+    },
+    {
+     "text": "你喜欢新鲜空气吗？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "fresh air 是新鲜空气，Do you like ...? 是问“你喜欢……吗”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e004",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "填空：___ you like grapes? — Yes, I do."
+   },
+   "options": [
+    {
+     "text": "Do"
+    },
+    {
+     "text": "Is"
+    },
+    {
+     "text": "Am"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "问“你喜欢……吗”用 Do you like ...?。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e005",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“I like oranges.” 是什么意思？（oranges 指水果）"
+   },
+   "options": [
+    {
+     "text": "你喜欢橙子吗？"
+    },
+    {
+     "text": "我有橙子。"
+    },
+    {
+     "text": "我喜欢橙子。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "I like ... 表示“我喜欢……”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e006",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "apple 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "香蕉"
+    },
+    {
+     "text": "苹果"
+    },
+    {
+     "text": "葡萄"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "apple 是苹果。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e007",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“香蕉”？"
+   },
+   "options": [
+    {
+     "text": "apple"
+    },
+    {
+     "text": "grape"
+    },
+    {
+     "text": "banana"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "banana 是香蕉，apple 是苹果，grape 是葡萄。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e008",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "grapes 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "葡萄"
+    },
+    {
+     "text": "苹果"
+    },
+    {
+     "text": "橙子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "grape 是葡萄，grapes 是它的复数。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e009",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "orange 当作水果时，意思是："
+   },
+   "options": [
+    {
+     "text": "橙子"
+    },
+    {
+     "text": "葡萄"
+    },
+    {
+     "text": "香蕉"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "orange 作水果是橙子（作颜色是橙色）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e010",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "farm 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "学校"
+    },
+    {
+     "text": "动物园"
+    },
+    {
+     "text": "农场"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "farm 是农场。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e011",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "air 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "阳光"
+    },
+    {
+     "text": "空气"
+    },
+    {
+     "text": "水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "air 是空气。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e012",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "字母顺序 M, N, O, ___，空格里应填："
+   },
+   "options": [
+    {
+     "text": "M"
+    },
+    {
+     "text": "N"
+    },
+    {
+     "text": "P"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "字母表中 O 后面是 P。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e013",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个单词以字母 P 开头？"
+   },
+   "options": [
+    {
+     "text": "tiger"
+    },
+    {
+     "text": "panda"
+    },
+    {
+     "text": "monkey"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "panda 以 P 开头；monkey 以 M 开头；tiger 以 T 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e014",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个单词以字母 M 开头？"
+   },
+   "options": [
+    {
+     "text": "monkey"
+    },
+    {
+     "text": "orange"
+    },
+    {
+     "text": "panda"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "monkey 以 M 开头；orange 以 O 开头；panda 以 P 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e015",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个单词以字母 O 开头？"
+   },
+   "options": [
+    {
+     "text": "banana"
+    },
+    {
+     "text": "apple"
+    },
+    {
+     "text": "orange"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "orange 以 O 开头；apple 以 A 开头；banana 以 B 开头。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e016",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k006"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪一组大写和小写是正确的搭配？"
+   },
+   "options": [
+    {
+     "text": "M p"
+    },
+    {
+     "text": "N n"
+    },
+    {
+     "text": "O q"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "N 对应 n；M 对应 m；O 对应 o。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e017",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“The school gardens need help.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "学校里有很多朋友。"
+    },
+    {
+     "text": "我们要去动物园。"
+    },
+    {
+     "text": "学校的花园需要帮助。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "need help 是需要帮助。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e018",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“We can water the flowers.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "我们可以给花浇水。"
+    },
+    {
+     "text": "我们可以摘花。"
+    },
+    {
+     "text": "我们可以种树。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "water 在这里是“浇水”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e019",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "想问“我们怎样帮忙？”，应该说："
+   },
+   "options": [
+    {
+     "text": "How are you?"
+    },
+    {
+     "text": "How can we help?"
+    },
+    {
+     "text": "What's this?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "How can we help? 是问“我们怎样帮忙”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e020",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "想说“我们可以种新树”，应该说："
+   },
+   "options": [
+    {
+     "text": "We can share."
+    },
+    {
+     "text": "We can plant new trees."
+    },
+    {
+     "text": "We can water the flowers."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "plant 是种，new 是新的，trees 是树。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e021",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "sun 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "太阳"
+    },
+    {
+     "text": "草"
+    },
+    {
+     "text": "水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "sun 是太阳。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e022",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "tree 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "花"
+    },
+    {
+     "text": "树"
+    },
+    {
+     "text": "草"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "tree 是树，flower 是花，grass 是草。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e023",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“草”？"
+   },
+   "options": [
+    {
+     "text": "tree"
+    },
+    {
+     "text": "flower"
+    },
+    {
+     "text": "grass"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "grass 是草。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e024",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "garden 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "学校"
+    },
+    {
+     "text": "农场"
+    },
+    {
+     "text": "花园"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "garden 是花园。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e025",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "new 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "大的"
+    },
+    {
+     "text": "新的"
+    },
+    {
+     "text": "小的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "new 是新的。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e026",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k007"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词表示“花”？"
+   },
+   "options": [
+    {
+     "text": "flower"
+    },
+    {
+     "text": "grass"
+    },
+    {
+     "text": "tree"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "flower 是花。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e027",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“Plants need air, water and sun.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "植物需要空气、水和阳光。"
+    },
+    {
+     "text": "植物喜欢吃苹果。"
+    },
+    {
+     "text": "动物需要空气、水和阳光。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "plants 是植物，need 是需要。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e028",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "植物需要什么？“Plants need ___.”"
+   },
+   "options": [
+    {
+     "text": "ears, eyes and mouth"
+    },
+    {
+     "text": "sun, water and air"
+    },
+    {
+     "text": "dad, mum and sister"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "植物需要阳光、水和空气。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e029",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "填空：Plants need ___, water and sun."
+   },
+   "options": [
+    {
+     "text": "arm"
+    },
+    {
+     "text": "ear"
+    },
+    {
+     "text": "air"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "air 是空气；ear 是耳朵；arm 是手臂。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e030",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "想让花园里的花长得好，需要给它："
+   },
+   "options": [
+    {
+     "text": "water and sun"
+    },
+    {
+     "text": "smile and share"
+    },
+    {
+     "text": "hello and bye"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "花需要水和阳光（water and sun）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e034",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "做纸花园，要画哪些东西？"
+   },
+   "options": [
+    {
+     "text": "ears, eyes and mouth"
+    },
+    {
+     "text": "mum, dad and sister"
+    },
+    {
+     "text": "flowers, trees and grass"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "花园里有花、树和草。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e035",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "向朋友介绍你的纸花园，可以说："
+   },
+   "options": [
+    {
+     "text": "Oh no!"
+    },
+    {
+     "text": "This is my garden."
+    },
+    {
+     "text": "Bye."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "This is my ... 用来介绍“这是我的……”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e036",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k009"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "想问朋友喜不喜欢花，应该说："
+   },
+   "options": [
+    {
+     "text": "Do you like flowers?"
+    },
+    {
+     "text": "Nice to meet you."
+    },
+    {
+     "text": "Is this your sister?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Do you like ...? 用来问“你喜欢……吗”。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e037",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Sam: The school garden needs help. Amy: We can water the flowers. Amy 想做什么？"
+   },
+   "options": [
+    {
+     "text": "摘苹果"
+    },
+    {
+     "text": "给花浇水"
+    },
+    {
+     "text": "种树"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "Amy 说 We can water the flowers.。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e038",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "I have a farm. I have apples, bananas and grapes. 文中没有提到哪种水果？"
+   },
+   "options": [
+    {
+     "text": "橙子"
+    },
+    {
+     "text": "苹果"
+    },
+    {
+     "text": "葡萄"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "文中有 apples、bananas、grapes，没有 oranges。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e039",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k010"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "Plants need air, water and sun. Trees give us apples. 树能给我们什么？"
+   },
+   "options": [
+    {
+     "text": "阳光"
+    },
+    {
+     "text": "水"
+    },
+    {
+     "text": "苹果"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "文中说 Trees give us apples.。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e031",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "“Plants can give us many things.” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "植物想和我们做朋友。"
+    },
+    {
+     "text": "植物需要我们的帮助。"
+    },
+    {
+     "text": "植物能给我们很多东西。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "give us 是“给我们”，many things 是很多东西。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e032",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 1,
+   "stem": {
+    "text": "“give us” 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "帮助我们"
+    },
+    {
+     "text": "给我们"
+    },
+    {
+     "text": "告诉我们"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "give 是给，us 是我们。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "en.g3a.v1.u04.e033",
+   "subject": "english",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k008"
+   ],
+   "itemType": "english.exam_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "填空：Apple trees give us ___."
+   },
+   "options": [
+    {
+     "text": "apples"
+    },
+    {
+     "text": "dogs"
+    },
+    {
+     "text": "arms"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "examPool": true
+   },
+   "explanation": {
+    "text": "苹果树给我们苹果（apples）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册 Unit 4 Plants around us（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

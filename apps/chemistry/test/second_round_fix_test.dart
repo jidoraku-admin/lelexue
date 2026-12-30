@@ -59,8 +59,8 @@ void main() {
         reason: id,
       );
     }
-    // C-IN-109：u02.l1 的 1★ 三选一已被倒水分类、碎片拼词覆盖，不再单列。
-    expect(find.byKey(const Key('chem-lesson-u02.l1-extra-1')), findsNothing);
+    // C-IN-316：知识点细分后，u02.l1 有的细点玩法作答不足 5 次，1★ 三选一入口保留（补齐前不撤）。
+    expect(find.byKey(const Key('chem-lesson-u02.l1-extra-1')), findsOneWidget);
     // C-IN-281：u02.l1 的 2★ 有的点玩法作答不足 5 次，三选一入口恢复。
     expect(find.byKey(const Key('chem-lesson-u02.l1-extra-2')), findsOneWidget);
     expect(find.byKey(const Key('chem-lesson-u03.l1-extra-2')), findsOneWidget);

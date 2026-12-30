@@ -1,0 +1,467 @@
+{
+ "editionId": "pep",
+ "volume": "g3a",
+ "midtermUnitIds": [
+  "u01",
+  "u02",
+  "u03"
+ ],
+ "units": [
+  {
+   "unitId": "u01",
+   "title": "Making friends",
+   "points": [
+    {
+     "kpId": "english.g3.v1.u01.k001",
+     "name": "打招呼",
+     "lessonId": "u1-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u01.k002",
+     "name": "说名字与自我介绍",
+     "lessonId": "u1-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u01.k003",
+     "name": "初次见面问候",
+     "lessonId": "u1-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u01.k004",
+     "name": "身体部位词",
+     "lessonId": "u1-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u01.k005",
+     "name": "Listen and do 指令",
+     "lessonId": "u1-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u01.k006",
+     "name": "Listen and do 其余指令（眼、耳、口、手、手臂）",
+     "lessonId": "u1-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u01.k007",
+     "name": "Letters and sounds Aa–Dd",
+     "lessonId": "u1-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u01.k014",
+     "name": "Nice to meet you too（应答）",
+     "lessonId": "u1-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u01.k015",
+     "name": "词 name、nice",
+     "lessonId": "u1-a",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "english.g3.v1.u01.k008",
+     "name": "Oh no! / It's OK. / We can share. / Thank you",
+     "lessonId": "u1-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u01.k009",
+     "name": "做好朋友的动作词",
+     "lessonId": "u1-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u01.k010",
+     "name": "Start to read：say、friend、good",
+     "lessonId": "u1-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u01.k019",
+     "name": "词 can",
+     "lessonId": "u1-b",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "english.g3.v1.u01.k011",
+     "name": "Project 交友思维导图与 Self-check",
+     "lessonId": "u1-c",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u01.k012",
+     "name": "Reading time（Zoom 的故事）",
+     "lessonId": "u1-c",
+     "kpClass": "A"
+    }
+   ]
+  },
+  {
+   "unitId": "u02",
+   "title": "Different families",
+   "points": [
+    {
+     "kpId": "english.g3.v1.u02.k001",
+     "name": "This is my ___. / Nice to meet you",
+     "lessonId": "u2-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u02.k004",
+     "name": "家人词 grandma、grandpa、mum、dad、sister",
+     "lessonId": "u2-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u02.k005",
+     "name": "chant：How do you do? / How are you?",
+     "lessonId": "u2-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u02.k006",
+     "name": "Letters and sounds Ee–Hh",
+     "lessonId": "u2-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u02.k012",
+     "name": "Look! This is my family / 词 family",
+     "lessonId": "u2-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u02.k002",
+     "name": "Is this/that your ___? Yes, it is. / No, it's my ___.",
+     "lessonId": "u2-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u02.k007",
+     "name": "uncle、aunt、cousin、baby sister、brother",
+     "lessonId": "u2-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u02.k003",
+     "name": "I have a/an ___.",
+     "lessonId": "u2-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u02.k008",
+     "name": "Start to read：big/small family、They love each other",
+     "lessonId": "u2-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u02.k016",
+     "name": "词 have、big",
+     "lessonId": "u2-b",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "english.g3.v1.u02.k009",
+     "name": "Project 家庭树与 Self-check",
+     "lessonId": "u2-c",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u02.k010",
+     "name": "Reading time",
+     "lessonId": "u2-c",
+     "kpClass": "A"
+    }
+   ]
+  },
+  {
+   "unitId": "u03",
+   "title": "Our animal friends",
+   "points": [
+    {
+     "kpId": "english.g3.v1.u03.k002",
+     "name": "Good morning! Come in. / I like your dog. / Do you have a pet?",
+     "lessonId": "u3-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u03.k003",
+     "name": "I like ___.",
+     "lessonId": "u3-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u03.k004",
+     "name": "pet、dog、cat、fish、bird、rabbit",
+     "lessonId": "u3-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u03.k006",
+     "name": "Letters and sounds Ii–Ll",
+     "lessonId": "u3-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u03.k013",
+     "name": "Good morning! / Yes, I do. I have a ___.",
+     "lessonId": "u3-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u03.k007",
+     "name": "Let's go to the zoo! / What's this? / What's that? It's cute!",
+     "lessonId": "u3-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u03.k008",
+     "name": "panda、red panda、monkey、tiger、elephant、lion、fox、zoo、Miss",
+     "lessonId": "u3-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u03.k001",
+     "name": "It's a/an ___.",
+     "lessonId": "u3-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u03.k009",
+     "name": "Start to read：giraffe、tall、fast、big、small",
+     "lessonId": "u3-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u03.k010",
+     "name": "Project 动物图画书与 Self-check",
+     "lessonId": "u3-c",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u03.k011",
+     "name": "Reading time",
+     "lessonId": "u3-c",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u03.k005",
+     "name": "Listen and do：run、sleep、sing、hop、swim",
+     "lessonId": "u3-a",
+     "kpClass": "C"
+    }
+   ]
+  },
+  {
+   "unitId": "u04",
+   "title": "Plants around us",
+   "points": [
+    {
+     "kpId": "english.g3.v1.u04.k001",
+     "name": "Do you like ___? Yes, I do. / No, I don't. I like ___.",
+     "lessonId": "u4-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u04.k005",
+     "name": "apples、bananas、grapes、oranges、farm、air",
+     "lessonId": "u4-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u04.k006",
+     "name": "Letters and sounds Mm–Pp",
+     "lessonId": "u4-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u04.k003",
+     "name": "The school gardens need help. / We can water the flowers. / How can we help?",
+     "lessonId": "u4-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u04.k007",
+     "name": "sun、air、water、trees、flowers、grass、garden、plant",
+     "lessonId": "u4-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u04.k004",
+     "name": "Plants need air, water and sun.",
+     "lessonId": "u4-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u04.k009",
+     "name": "Project 纸花园与 Self-check",
+     "lessonId": "u4-c",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u04.k010",
+     "name": "Reading time",
+     "lessonId": "u4-c",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u04.k008",
+     "name": "Start to read：Plants can give us many things",
+     "lessonId": "u4-b",
+     "kpClass": "A"
+    }
+   ]
+  },
+  {
+   "unitId": "u05",
+   "title": "The colourful world",
+   "points": [
+    {
+     "kpId": "english.g3.v1.u05.k001",
+     "name": "What colour is it? It's ___.",
+     "lessonId": "u5-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u05.k003",
+     "name": "Red and blue make purple.",
+     "lessonId": "u5-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u05.k004",
+     "name": "green、blue、purple、brown、yellow、duck、bear、sea",
+     "lessonId": "u5-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u05.k005",
+     "name": "Letters and sounds Qq–Uu",
+     "lessonId": "u5-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u05.k002",
+     "name": "What colours do you like? I like red and pink.",
+     "lessonId": "u5-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u05.k006",
+     "name": "pink、orange、red、white、black、colour、draw、some（colour、orange、red 首现 p52）",
+     "lessonId": "u5-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u05.k007",
+     "name": "Listen and do：Black, black, sit down 类动作指令",
+     "lessonId": "u5-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u05.k008",
+     "name": "Start to read：颜色含义与混色（No!、Go!、Be careful、Use again!）",
+     "lessonId": "u5-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u05.k009",
+     "name": "Project 颜色书与 Self-check",
+     "lessonId": "u5-c",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u05.k010",
+     "name": "Reading time",
+     "lessonId": "u5-c",
+     "kpClass": "A"
+    }
+   ]
+  },
+  {
+   "unitId": "u06",
+   "title": "Useful numbers",
+   "points": [
+    {
+     "kpId": "english.g3.v1.u06.k005",
+     "name": "How old are you? I'm five years old. Me too.",
+     "lessonId": "u6-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u06.k004",
+     "name": "one、two、three、four、five",
+     "lessonId": "u6-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u06.k008",
+     "name": "Letters and sounds Vv–Zz",
+     "lessonId": "u6-a",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u06.k015",
+     "name": "词 old、year",
+     "lessonId": "u6-a",
+     "kpClass": "B"
+    },
+    {
+     "kpId": "english.g3.v1.u06.k001",
+     "name": "How many ___? Two. / Three.",
+     "lessonId": "u6-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u06.k006",
+     "name": "I have ten yuan. / That's ten yuan, please. / Here you are.",
+     "lessonId": "u6-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u06.k009",
+     "name": "six、seven、eight、nine、ten",
+     "lessonId": "u6-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u06.k012",
+     "name": "Project 生日卡与 Self-check",
+     "lessonId": "u6-c",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u06.k013",
+     "name": "Reading time",
+     "lessonId": "u6-c",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u06.k007",
+     "name": "Start to read：o'clock、Happy birthday、cut、eat、cake、It's seven o'clock、Hurry!",
+     "lessonId": "u6-b",
+     "kpClass": "A"
+    },
+    {
+     "kpId": "english.g3.v1.u06.k010",
+     "name": "Listen and chant：数身体部位与动物腿数（含 head、child、spider）",
+     "lessonId": "u6-b",
+     "kpClass": "C"
+    },
+    {
+     "kpId": "english.g3.v1.u06.k011",
+     "name": "odd / even 单双数分组",
+     "lessonId": "u6-b",
+     "kpClass": "C"
+    }
+   ]
+  }
+ ]
+}

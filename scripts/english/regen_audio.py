@@ -97,6 +97,30 @@ def save(path, sr, pcm):
         w.writeframes(pcm.tobytes())
 
 
+def carrier(a, voice, asr, targets):
+    """孤立单词识别不稳：把词放进固定句式读出来，两个模型都在句里识别到这个词，
+    说明声线读得出这个词，孤立识别失败多半是识别器对短词的偏差；句内也识别不到的才算真有问题。"""
+    failed = {r['file'] for r in json.loads(pathlib.Path(a.carrier_for).read_text(encoding='utf-8')) if r['status'] == 'failed'}
+    out = []
+    for t in targets:
+        if t['file'] not in failed:
+            continue
+        word = t['text'].rstrip('.!?,')
+        want = canon(word)
+        hits = total = 0
+        for frame in ('Say {w}, please.', 'I can say {w}.', 'The word is {w}.'):
+            for ls, ns, nw in variants(3, 7):
+                total += 1
+                sr, pcm = synth(voice, frame.format(w=word), ls, ns, nw, tail=0.0)
+                ws, zs = asr.run(to16k(pcm, sr))
+                if want in canon(ws) and want in canon(zs):
+                    hits += 1
+        out.append(dict(file=t['file'], text=t['text'], carrier_hits=hits, carrier_total=total,
+                        verdict='句内两模型都识别到' if hits >= total // 2 else '句内也识别不到' if hits == 0 else '句内部分识别到'))
+        print(out[-1], flush=True)
+    pathlib.Path(a.report).write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--model', required=True)
@@ -105,14 +129,29 @@ def main():
     ap.add_argument('--report', default=str(ROOT / 'docs/data/english-audio-regen-report.json'))
     ap.add_argument('--variants', type=int, default=12)
     ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--carrier-for', default='', help='报告 json 路径：只对其中 failed 的条目做句内验证，不改音频')
     a = ap.parse_args()
     from piper import PiperVoice
     from gen_slow_audio import read, stretch
     voice = PiperVoice.load(a.model)
     asr = Asr(a.asr_dir)
     targets = json.loads(pathlib.Path(a.targets).read_text(encoding='utf-8'))
+    # 新词（英语页新增、索引里还没有的词）：docs/data/english-audio-new-words.json，择优通过后补进 audio_index.json
+    newf = ROOT / 'docs/data/english-audio-new-words.json'
+    idx_path = ASSETS / 'audio_index.json'
+    if newf.exists():
+        idx0 = json.loads(idx_path.read_text(encoding='utf-8'))
+        targets = targets + [t for t in json.loads(newf.read_text(encoding='utf-8'))
+                             if t['text'] not in idx0]
+        rp = pathlib.Path(a.report)
+        if rp.exists():  # 已采用的旧条目不重做（再跑只做新词）
+            done = {r['file'] for r in json.loads(rp.read_text(encoding='utf-8')) if r.get('status') == 'adopted'}
+            targets = [t for t in targets if t.get('new') or t['file'] not in done]
     if a.limit:
         targets = targets[:a.limit]
+    if a.carrier_for:
+        carrier(a, voice, asr, targets)
+        return
     report = []
     for t in targets:
         want = canon(t['text'])
@@ -132,15 +171,25 @@ def main():
         if won and not t.get('manual'):
             sr, pcm, form, ls, ns, nw, ws, zs = won
             save(ASSETS / t['file'], sr, pcm)
-            tmp = ASSETS / t['file']
-            sr2, x = read(str(tmp))
-            y = stretch(x, 0.7)
-            save(ASSETS / 'slow' / t['file'], sr2, np.frombuffer(y.tobytes(), dtype=np.int16))
+            idx = json.loads((ASSETS / 'audio_index.json').read_text(encoding='utf-8'))
+            if t.get('new'):
+                idx['slow|' + t['text']] = 'slow/' + t['file']
+                idx[t['text']] = t['file']
+                (ASSETS / 'audio_index.json').write_text(json.dumps(idx, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+            if any(k.startswith('slow|') and v == 'slow/' + t['file'] for k, v in idx.items()):  # 只重做索引里登记过的慢速档
+                sr2, x = read(str(ASSETS / t['file']))
+                y = stretch(x, 0.7)
+                save(ASSETS / 'slow' / t['file'], sr2, np.frombuffer(y.tobytes(), dtype=np.int16))
             rec.update(status='adopted', form=form, length_scale=ls, noise_scale=ns, noise_w=nw, whisper=ws, zipformer=zs)
         else:
             rec.update(status='manual' if t.get('manual') else 'failed')
         report.append(rec)
         print(rec['status'], t['file'], tried, flush=True)
+    rp = pathlib.Path(a.report)
+    if rp.exists():  # 只做新词时保留以前的记录
+        old = json.loads(rp.read_text(encoding='utf-8'))
+        new_files = {r['file'] for r in report}
+        report = [r for r in old if r['file'] not in new_files] + report
     pathlib.Path(a.report).write_text(json.dumps(report, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     from collections import Counter
     print(Counter(r['status'] for r in report))

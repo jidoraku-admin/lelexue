@@ -150,6 +150,12 @@ class ChemistryEditions {
   }
 }
 
+/// 册还没装入时（hub 成长页等不经入口的读取）装入缺省册；已装入则不动。
+Future<void> ensureChemistryEdition(AssetBundle bundle) async {
+  if (ChemistryEdition.current.edition.isNotEmpty) return;
+  (await loadChemistryEditions(bundle)).install(null, null);
+}
+
 Future<ChemistryEditions> loadChemistryEditions(AssetBundle bundle) async =>
     ChemistryEditions.parse(
       await bundle.loadString(ChemistryEditions.assetPath),

@@ -59,6 +59,13 @@ void main() {
             )
             .toList()
           ..sort();
-    expect(missing, isEmpty);
+    // C-IN-316：知识点细分到 203 个后，有些细点＋星级只有三选一、还没有操作式关卡；
+    // 这些点的三选一入口会保留（C-IN-281：玩法作答不足 5 次不收起），已登记在
+    // test/fixtures/kp_play_gaps.json。这里只拦「新增缺口」，补上操作式关后请同步删掉登记。
+    final known = (jsonDecode(File('test/fixtures/kp_play_gaps.json').readAsStringSync())
+            as List)
+        .cast<String>()
+        .toSet();
+    expect(missing.where((k) => !known.contains(k)).toList(), isEmpty);
   });
 }
