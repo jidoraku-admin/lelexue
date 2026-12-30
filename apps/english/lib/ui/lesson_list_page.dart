@@ -1,3 +1,6 @@
+import 'english_settlement.dart' show GameOutcome;
+import '../domain/kp_codes.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -317,12 +320,35 @@ class _LessonListPageState extends State<LessonListPage> {
                 changed = true;
               }
             }
-            if (changed) await d.store.save(d.progress);
+            // 每个词/句的首答按知识点记下，达到 2★ 的点登记间隔复习（EN-T-802）。
+            final recorded = await _recordItems(d, stage, o);
+            if (changed || recorded) await d.store.save(d.progress);
           },
         ),
       ),
     );
     if (mounted) _reload();
+  }
+
+  static Future<KpCodes>? _kpCodes;
+
+  Future<bool> _recordItems(
+    _Loaded d,
+    PracticeStage stage,
+    GameOutcome o,
+  ) async {
+    if (o.items.isEmpty) return false;
+    final codes = await (_kpCodes ??= KpCodes.load(englishBundle));
+    final digits = RegExp(r'\d+').firstMatch(d.unit.code)?.group(0);
+    if (digits == null) return false;
+    return d.progress.recordGameItems(
+          o.items,
+          codes,
+          unitNo: 'u${digits.padLeft(2, '0')}',
+          levelId: stage.step.level.id,
+          now: DateTime.now(),
+        ) >
+        0;
   }
 
   Future<void> _openStep(_Loaded d, Lesson lesson, LessonStep step) async {
