@@ -1,0 +1,67 @@
+{
+ "_meta": {
+  "subject": "chinese",
+  "grade": 3,
+  "volume": 1,
+  "unit": "u05",
+  "note": "kp id 格式 zh.g3a.u05.lNN.<type>，lNN 为本单元内第 NN 项（l01 起，按课文顺序，园地/习作单元排在课文之后），lesson 字段为教材课号；type: pinyin 字音/word 词语/sentence 句子/extend 积累运用/element 语文要素"
+ },
+ "knowledgePoints": [
+  {
+   "id": "zh.g3a.u05.l01.pinyin",
+   "name": "第14课 搭船的鸟·字音",
+   "lesson": "14",
+   "type": "pinyin",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u05.l01.word",
+   "name": "第14课 搭船的鸟·词语",
+   "lesson": "14",
+   "type": "word",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u05.l01.sentence",
+   "name": "第14课 搭船的鸟·句子",
+   "lesson": "14",
+   "type": "sentence",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u05.l02.pinyin",
+   "name": "第15课 金色的草地·字音",
+   "lesson": "15",
+   "type": "pinyin",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u05.l02.word",
+   "name": "第15课 金色的草地·词语",
+   "lesson": "15",
+   "type": "word",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u05.l02.sentence",
+   "name": "第15课 金色的草地·句子",
+   "lesson": "15",
+   "type": "sentence",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u05.l03.element",
+   "name": "习作单元·语文要素（留心观察）",
+   "lesson": "习作单元",
+   "type": "element",
+   "itemCount": 3
+  },
+  {
+   "id": "zh.g3a.u05.l03.extend",
+   "name": "习作单元·初试身手（用几句话写观察）",
+   "lesson": "习作单元",
+   "type": "extend",
+   "itemCount": 3
+  }
+ ]
+}
