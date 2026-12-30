@@ -51,7 +51,7 @@ TOKEN = re.compile(
     + r"|(?P<latin>[A-Za-z]+)"
     + r"|(?P<sup>[%s]+)" % _sup
     + r"|(?P<sub>[%s]+)" % _sub
-    + r"|(?P<sym>[×÷+=<>≈≠≤≥π√%%°−\-()（）℃/])"
+    + r"|(?P<sym>[×÷+=<>≈≠≤≥π√%%°−\-()（）℃/○∠])"
 )
 OPS = "=/×÷+−-(（·"
 OPS_AFTER = "=/×÷+−-)）·"
@@ -95,6 +95,10 @@ class Reader:
                 self._hit("公式括号读「括号…括号」", m.group(0))
                 return " 括号 " + inner + " 括号 "
             return m.group(0)
+        def unit_paren(m):
+            self._hit("数字后括号里只有单位或量词：去掉括号（20（支）→ 二十支）", m.group(0))
+            return m.group(1)
+        text = re.sub(r"(?<=[0-9])\s*[（(]([一-鿿]{1,3})[）)]", unit_paren, text)
         text = re.sub(r"[（(]([^（()）]*)[）)]", paren, text)
 
         if "～" in text or "~" in text:
@@ -156,14 +160,14 @@ class Reader:
                     pre = "零下"
                 else:
                     pre = "负" if neg else ""
-                num = "两" if n == "2" and u not in _NOT_TWO_UNITS else R.cn_num(n)
+                num = "两" if n == "2" and u not in _NOT_TWO_UNITS else R.cn_num(n, liang=u not in _NOT_TWO_UNITS)
                 return pre + num + R.UNITS[u]
             if k == "num":
                 self._hit("数字读汉字", t)
                 nxt = text[m.end():].lstrip()[:1]
                 if t == "2" and nxt and nxt in MEASURE_AFTER_TWO:
                     return "两"
-                return R.cn_num(t)
+                return R.cn_num(t, liang=bool(nxt) and nxt in MEASURE_AFTER_TWO)
             if k == "chem":
                 return self._chem(t, text, m)
             if k == "latin":
@@ -181,6 +185,13 @@ class Reader:
                         return "杠"
                     self._hit("减号（前后有空格）- → 减", t)
                     return "减"
+                if t == "∠":
+                    after = m.string[m.end():m.end() + 1]
+                    if after.isdigit() or (after.isascii() and after.isalpha() and after):
+                        self._hit("∠1 → 角一（后面跟数字或字母）", "∠1")
+                        return "角"
+                    self._hit("单独的 ∠ → 角符号", t)
+                    return "角符号"
                 if t in "()（）":
                     self._hit("括号读成停顿", t)
                 else:

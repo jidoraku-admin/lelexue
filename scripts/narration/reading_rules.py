@@ -24,8 +24,10 @@ def _below_10000(g: int) -> str:
     return s
 
 
-def cn_int(n: int) -> str:
-    """整数念法：36 → 三十六；110 → 一百一十；2000 → 两千；20 → 二十。"""
+def cn_int(n: int, liang: bool = False) -> str:
+    """整数念法：36 → 三十六；110 → 一百一十；20 → 二十。
+    liang=True（数量后面紧跟单位、量词）时整百整千口语读「两」：200 米 → 两百米；
+    算式和单独的数仍读「二」：150 + 120 = 270 → 二百七十。"""
     if n == 0:
         return "零"
     if n >= 10**12:
@@ -42,18 +44,19 @@ def cn_int(n: int) -> str:
         out += ("零" if (out and not out.endswith("零") and ge < 1000) else "") + _below_10000(ge)
     if out.startswith("一十"):
         out = out[1:]
-    out = re.sub(r"^二(?=[百千万亿])", "两", out)
-    out = re.sub(r"(?<=[亿万零])二(?=千)", "两", out)
+    if liang:
+        out = re.sub(r"^二(?=[百千万亿])", "两", out)
+        out = re.sub(r"(?<=[亿万零])二(?=千)", "两", out)
     return out
 
 
-def cn_num(s: str) -> str:
+def cn_num(s: str, liang: bool = False) -> str:
     """数字串念法：12 → 十二；0.26 → 零点二六；1,000 → 一千。"""
     s = s.replace(",", "")
     if "." in s:
         a, b = s.split(".", 1)
         return cn_int(int(a or "0")) + "点" + "".join(DIG[int(c)] for c in b)
-    return cn_int(int(s))
+    return cn_int(int(s), liang)
 
 
 # 单位：长度、时间、质量、体积、温度、频率、声强、电学……（长的在前，按长度匹配）
@@ -69,7 +72,7 @@ UNITS = {
 SYMBOLS = {
     "×": "乘", "÷": "除以", "+": "加", "=": "等于", "<": "小于", ">": "大于", "≈": "约等于",
     "≠": "不等于", "≤": "小于等于", "≥": "大于等于", "π": "派", "√": "根号", "%": "百分之",
-    "°": "度", "−": "减", "-": "减", "/": "除以", "(": "，", ")": "，", "（": "，", "）": "，",
+    "°": "度", "○": "圈", "∠": "角", "−": "减", "-": "减", "/": "除以", "(": "，", ")": "，", "（": "，", "）": "，",
 }
 
 # 公式里的变量：按字母名读（不是单位）。单个拉丁字母出现在 = / × ÷ + − 旁边、下标前、
