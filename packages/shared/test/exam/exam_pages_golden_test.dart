@@ -32,8 +32,9 @@ Widget _app(Widget home) => MaterialApp(debugShowCheckedModeBanner: false, theme
 
 void main() {
   testWidgets('golden 入口页 360×640', (t) async {
-    await t.binding.setSurfaceSize(const Size(360, 640));
-    addTearDown(() => t.binding.setSurfaceSize(null));
+    t.view.physicalSize = const Size(360, 640);
+    t.view.devicePixelRatio = 1.0;
+    addTearDown(t.view.reset);
     await t.pumpWidget(_app(ExamIntroPage(
       scope: ExamScope.unit('u01'), title: '第一单元', spec: _spec,
       readiness: const ExamReadiness(ready: false, remainingLessons: 2), onStart: () {},
@@ -42,16 +43,18 @@ void main() {
   });
 
   testWidgets('golden 作答页 360×640（已选一项，不显示对错）', (t) async {
-    await t.binding.setSurfaceSize(const Size(360, 640));
-    addTearDown(() => t.binding.setSurfaceSize(null));
+    t.view.physicalSize = const Size(360, 640);
+    t.view.devicePixelRatio = 1.0;
+    addTearDown(t.view.reset);
     final c = ExamController(paper: _paper, defaults: _spec.defaults)..choose('k1.0', '100 厘米');
     await t.pumpWidget(_app(ExamPaperPage(controller: c, title: '第一单元', onSubmitted: (_) {})));
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/exam_paper_360.png'));
   });
 
   testWidgets('golden 结果页 360×640（一个知识点没掌握，有补学入口）', (t) async {
-    await t.binding.setSurfaceSize(const Size(360, 640));
-    addTearDown(() => t.binding.setSurfaceSize(null));
+    t.view.physicalSize = const Size(360, 640);
+    t.view.devicePixelRatio = 1.0;
+    addTearDown(t.view.reset);
     final r = scoreExam(_paper, {'k1.0': ['10 厘米'], 'k1.1': ['10 厘米'], 'k2.0': ['10 厘米'], 'k2.1': ['1 厘米']}, _spec.defaults);
     await t.pumpWidget(_app(ExamResultPage(
       title: '第一单元', spec: _spec, paper: _paper, result: r,
@@ -59,4 +62,38 @@ void main() {
     )));
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/exam_result_360.png'));
   });
+
+  for (final wh in [const Size(1905, 840)]) {
+    testWidgets('golden 入口页 ${wh.width.toInt()}×${wh.height.toInt()}', (t) async {
+      t.view.physicalSize = wh;
+      t.view.devicePixelRatio = 1.0;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(_app(ExamIntroPage(
+        scope: const ExamScope.midterm(), title: '期中考试', spec: _spec, subjectCode: 'math',
+        readiness: const ExamReadiness(ready: true, remainingLessons: 0), onStart: () {},
+      )));
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/exam_intro_wide.png'));
+    });
+
+    testWidgets('golden 作答页 ${wh.width.toInt()}×${wh.height.toInt()}（答题卡）', (t) async {
+      t.view.physicalSize = wh;
+      t.view.devicePixelRatio = 1.0;
+      addTearDown(t.view.reset);
+      final c = ExamController(paper: _paper, defaults: _spec.defaults)..choose('k1.0', '100 厘米');
+      await t.pumpWidget(_app(ExamPaperPage(controller: c, title: '第一单元', onSubmitted: (_) {})));
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/exam_paper_wide.png'));
+    });
+
+    testWidgets('golden 结果页 ${wh.width.toInt()}×${wh.height.toInt()}（两栏）', (t) async {
+      t.view.physicalSize = wh;
+      t.view.devicePixelRatio = 1.0;
+      addTearDown(t.view.reset);
+      final r = scoreExam(_paper, {'k1.0': ['10 厘米'], 'k1.1': ['10 厘米'], 'k2.0': ['10 厘米'], 'k2.1': ['1 厘米']}, _spec.defaults);
+      await t.pumpWidget(_app(ExamResultPage(
+        title: '第一单元', spec: _spec, paper: _paper, result: r,
+        onStudyLesson: (_) {}, onRetake: () {}, onRetakeWeak: (_) {}, onExit: () {},
+      )));
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/exam_result_wide.png'));
+    });
+  }
 }
